@@ -23,39 +23,84 @@ class Drawing:
  def finish(self):
   self.a.append('</svg>');s='\n'.join(self.a);(P/(self.name+'.svg')).write_text(s);return s
 
-# 1. All physical dimensions share one scale; no fabricated clearance is implied.
-d=Drawing('six-solar-layout',1120)
-d.text(25,38,'Six existing mesh carriers · one narrow PV module in each',31,'bold')
-d.text(25,73,'Proposed module: 330 mm wide × 810 mm high · advertised 50 W / 18 V',23)
-d.text(25,108,'Example opening 2680 × 1110 mm; shop confirms seated dimensions before fabrication.',21)
-def elevation(x,y,k,active):
- ow,oh=2680*k,1110*k; face=25*k; edge=20*k; cw=(2680-50)/6*k; ch=1060*k
- d.rect(x,y,ow,oh,'#202b31','#202b31',0)
- for i in range(6):
-  cx=x+face+i*cw;cy=y+face
-  d.rect(cx+2,cy+2,cw-4,ch-4,'#a8bbb4','#17242a',0)
-  # Mesh lines visible around modules; retained mesh sits behind PV, not on sun-facing surface.
-  for n in range(1,int((cw-2*edge)/8)):
-   xx=cx+edge+n*8;d.path(f'M{xx} {cy+edge}V{cy+ch-edge}', '#91a69d',.6)
-  for n in range(1,int((ch-2*edge)/8)):
-   yy=cy+edge+n*8;d.path(f'M{cx+edge} {yy}H{cx+cw-edge}', '#91a69d',.6)
-  if i in active:
-   px=cx+(cw-330*k)/2;py=cy+ch-edge-20*k-810*k
-   d.rect(px,py,330*k,810*k,'#183e61','#608ca8',1)
-   for n in range(1,4):d.path(f'M{px+n*330*k/4} {py}V{py+810*k}', '#6b94b0',.8)
-   for n in range(1,13):d.path(f'M{px} {py+n*810*k/13}H{px+330*k}', '#6b94b0',.8)
-   d.text(cx+cw/2,cy+ch/2,f'PV{i+1}',20,'bold','#ffffff','middle')
-  d.text(cx+cw/2,cy+ch+30,str(i+1),20,'bold',NEG,'middle')
- d.path(f'M{x} {y-15}V{y-35}H{x+ow}V{y-15}',BLUE,2)
- d.text(x+ow/2,y-45,'2680 mm example opening',22,'bold',BLUE,'middle')
-elevation(95,195,.375,set(range(6)))
-d.text(25,680,'Six modules populated: advertised 300 W total',27,'bold')
-d.text(25,718,'Each carrier ≈438 × 1060 mm; example clear face ≈398 × 1020 mm.',22)
-d.text(25,751,'A 330 × 810 mm module leaves ≈34 mm each side and 210 mm total vertical allowance.',22)
-d.text(25,784,'Those margins are for the example only; allow backing, retainers, cable bends and inward removal.',21)
-elevation(95,865,.16,{0})
-d.lines(570,870,['One-panel proof configuration:', 'PV1 fitted; five mesh carriers remain.', 'Advertised array power: 50 W.', 'Same controller and protected DC system.', 'Select a battery with suitable charging limits.'],21,33)
-d.text(25,1090,'PV faces outdoors; mesh stays behind. Backing, fillers and seals must complete the rain barrier.',21,'bold')
+# 1. Dimensions: measured opening, listed module, and explicitly illustrative frame geometry.
+d=Drawing('six-solar-layout',1450)
+d.text(25,38,'Six-frame solar layout · dimensions in millimetres',31,'bold')
+d.text(25,76,'Opening: measured by Will. PV: seller size. Carrier profiles/gaps remain illustrative assumptions.',21)
+d.text(25,108,'A4 at 100%: full opening 1:20; enlarged carrier 1:12.5. Do not scale cuts from a viewer.',20)
+def hdim(x1,x2,yy,origin,label,size=21):
+ d.path(f'M{x1} {origin}V{yy+8}M{x2} {origin}V{yy+8}M{x1} {yy}H{x2}',BLUE,1.7)
+ d.path(f'M{x1-5} {yy+5}L{x1+5} {yy-5}M{x2-5} {yy+5}L{x2+5} {yy-5}',BLUE,2)
+ d.text((x1+x2)/2,yy-12,label,size,'bold',BLUE,'middle')
+def vdim(y1,y2,xx,origin,label,size=21):
+ d.path(f'M{origin} {y1}H{xx+8}M{origin} {y2}H{xx+8}M{xx} {y1}V{y2}',BLUE,1.7)
+ d.path(f'M{xx-5} {y1+5}L{xx+5} {y1-5}M{xx-5} {y2+5}L{xx+5} {y2-5}',BLUE,2)
+ tx=xx-12;ty=(y1+y2)/2
+ d.a.append(f'<text x="{tx}" y="{ty}" transform="rotate(-90 {tx} {ty})" font-family="sans-serif" font-size="{size}" font-weight="bold" fill="{BLUE}" text-anchor="middle">{escape(label)}</text>')
+def pv(px,py,k,label):
+ d.rect(px,py,330*k,810*k,'#183e61','#608ca8',1)
+ for n in range(1,4):d.path(f'M{px+n*330*k/4} {py}V{py+810*k}', '#6b94b0',.8)
+ for n in range(1,13):d.path(f'M{px} {py+n*810*k/13}H{px+330*k}', '#6b94b0',.8)
+ d.text(px+165*k,py+405*k,label,21,'bold','#fff','middle')
+# Complete opening: six positions at one consistent scale.
+x,y,k=95,180,.3125
+ow,oh=2680*k,1110*k;face=25*k;edge=20*k;cw=(2680-50)/6*k;ch=1060*k
+d.rect(x,y,ow,oh,'#202b31','#202b31',0)
+for i in range(6):
+ cx=x+face+i*cw;cy=y+face
+ d.rect(cx,cy,cw,ch,'#26343d','#26343d',0)
+ d.rect(cx+edge,cy+edge,cw-2*edge,ch-2*edge,'#d6e1df','#8a9b99',0)
+ px=cx+(cw-330*k)/2;py=cy+ch-edge-20*k-810*k
+ pv(px,py,k,f'PV{i+1}')
+ d.text(cx+cw/2,y+oh+31,f'Carrier {i+1}',18,'bold',NEG,'middle')
+hdim(x,x+ow,145,y,'2680 · opening width · measured',23)
+vdim(y,y+oh,1090,x+ow,'1110 · opening height · measured',22)
+# Width of a carrier is not the same dimension as the solar module.
+hdim(x+face,x+face+cw,640,y+oh,'≈438.3 · one carrier',20)
+d.text(530,625,'Six × 50 W advertised = 300 W total',23,'bold')
+d.text(530,660,'No permanent mullions between the six carriers.',20)
+d.text(25,707,'One carrier enlarged · 1:12.5 at A4 100%',26,'bold')
+# Enlarged carrier and actual listed module share one consistent scale.
+ex,ey,ek=750,790,.50
+cw=438.333333*ek;ch=1060*ek;edge=20*ek
+ix,iy=ex+edge,ey+edge;iw,ih=cw-2*edge,ch-2*edge
+px=ex+(cw-330*ek)/2;py=ey+ch-edge-20*ek-810*ek
+d.rect(ex,ey,cw,ch,'#26343d','#26343d',0)
+d.rect(ix,iy,iw,ih,'#d6e1df','#8a9b99',0)
+pv(px,py,ek,'50 W PV')
+hdim(ex,ex+cw,763,ey,'≈438.3 · carrier outside width',20)
+vdim(ey,ey+ch,700,ex,'≈1060 · carrier outside height',20)
+vdim(iy,iy+ih,1015,ex+cw,'≈1020 · clear face height',20)
+vdim(py,py+810*ek,1120,px+330*ek,'810 · solar panel height',22)
+hdim(ix,ix+iw,1360,ey+ch,'≈398.3 · clear face width',20)
+hdim(px,px+330*ek,1417,ey+ch,'330 · solar panel width',22)
+# Gap callouts avoid text squeezed inside the narrow clearance.
+d.text(ex+cw/2,iy+40,'190 above PV',19,'bold',BLUE,'middle')
+d.text(ex+cw/2,iy+66,'example gap',18,anchor='middle')
+d.path(f'M{ix} {py+220}H{px}M{ix} {py+212}V{py+228}M{px} {py+212}V{py+228}',BLUE,2)
+d.path(f'M{(ix+px)/2} {py+220}H620V1125',BLUE,1.7)
+d.text(350,1114,'≈34.2 each side',21,'bold',BLUE)
+d.text(350,1143,'between clear face edge and PV',18)
+bottom=py+810*ek
+d.path(f'M{px+50} {bottom}V{iy+ih}M{px+43} {bottom}H{px+57}M{px+43} {iy+ih}H{px+57}',BLUE,2)
+d.path(f'M{px+50} {(bottom+iy+ih)/2}H620V1245',BLUE,1.7)
+d.text(350,1235,'20 below PV',21,'bold',BLUE)
+d.text(350,1264,'example lower mounting clearance',18)
+d.box(25,775,555,265,'What each dimension means',[
+ '2680 × 1110: the measured wall opening.',
+ '≈438.3 × 1060: example carrier envelope.',
+ '≈398.3 × 1020: example visible clear face.',
+ '330 × 810: listed solar module size.',
+ '25: assumed perimeter face width.',
+ '20: assumed carrier edge width.',
+ '45: proposed frame depth, into the room.',
+],fill='#f0f5f8')
+d.lines(25,1320,[
+ 'Gaps need backing/fillers and rain seals.',
+ '190 + 810 + 20 = 1020 height (example).',
+ '34.2 + 330 + 34.2 ≈ 398.3 width.',
+ 'Shop confirms rebates and cutting sizes.'
+],19,30)
 layout=d.finish()
 
 # 2. Six independent removable modules, all parallel, branch protection, isolator, surge protection.
@@ -154,55 +199,63 @@ loads=d.finish()
 
 # Mounting detail: an explicit proposal, not a claim that the purchased panel has suitable holes.
 d=Drawing('six-solar-mounting-detail',1170)
-d.text(25,38,'How it is fixed · proposed support plate and screw-on retaining strips',28,'bold')
+d.text(25,38,'How it is fixed · removable cassette and captive turn clips',28,'bold')
 d.text(25,76,'The flexible panel is not structural. The mesh carries none of its weight.',23)
 d.text(25,110,'This detail is for the revised quote; actual panel attachment and frame section remain unconfirmed.',20)
 # Front elevation of one carrier, same physical aspect ratio as the full elevation.
 x,y,k=80,185,.50;cw=438.333*k;ch=1060*k
-platex,platey=x+10,y+10;platew,plateh=cw-20,ch-20
-px,py=platex+(platew-330*k)/2,platey+plateh-810*k-22
+platex,platey=x+10*k,y+10*k;platew,plateh=cw-20*k,ch-20*k
+px,py=platex+(platew-330*k)/2,y+210*k
 # Support plate fills the carrier; grey area remains above and beside the PV.
 d.rect(x,y,cw,ch,'#26343d','#26343d',0)
 d.rect(platex,platey,platew,plateh,'#d7dfe4','#78909f',0)
 d.rect(px,py,330*k,810*k,'#183e61','#608ca8',1)
 for n in range(1,4):d.path(f'M{px+n*330*k/4} {py}V{py+810*k}', '#6b94b0',.8)
 for n in range(1,12):d.path(f'M{px} {py+n*810*k/12}H{px+330*k}', '#6b94b0',.8)
-# Strips capture backing-plate margins and fasten into the carrier, not the PV.
-for xx in [x+4,x+cw-14]:
- d.rect(xx,y+6,10,ch-12,'#667983','#26343d',0)
- for yy in [y+38,y+ch/2,y+ch-38]:
-  d.a.append(f'<circle cx="{xx+5}" cy="{yy}" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>')
-  d.path(f'M{xx+2} {yy}H{xx+8}',NEG,1.5)
+# Catch dots are locations, not unverified physical hardware shapes.
+for xx,yy in [(5,180),(5,530),(5,880),(438.333-5,180),(438.333-5,530),(438.333-5,880),(438.333/2,5),(438.333/2,1055)]:
+ d.dot(x+xx*k,y+yy*k,'#c67a22')
 d.text(x+cw/2,y+ch/2,'SOLAR',21,'bold','#fff','middle')
 d.text(x+cw/2,y+ch/2+30,'PANEL',21,'bold','#fff','middle')
 d.text(70,160,'OUTDOOR FACE · one carrier',22,'bold')
 d.path(f'M{x+cw-9} {y+38}H370V220',BLUE,2)
-d.lines(385,205,['1 · Screws go into aluminium carrier.', 'They secure the retaining strips.', 'They do not pass through solar cells.'],21,30)
+d.lines(385,205,['1 · Captive clips attach to the carrier.', 'Turn them by hand to release the cassette.', 'Their screws stay fixed during normal use.'],21,30)
 d.path(f'M{platex+platew/2} {platey+25}H370V325',BLUE,2)
-d.lines(385,310,['2 · Rigid support plate behind panel.', 'Its edges sit against frame stops.', 'Retaining strips prevent it lifting out.'],21,30)
+d.lines(385,310,['2 · Rigid support plate behind panel.', 'Its edges sit against fixed frame stops.', 'Closed clips retain the cassette securely.'],21,30)
 d.path(f'M{px+165*k} {py+220*k}H370V425',BLUE,2)
 d.lines(385,415,['3 · Panel attaches to support plate.', 'Use only an approved bonding system', 'or the panel’s existing fixing holes.', 'Exact method needs its mounting guide.'],21,30)
-d.text(70,755,'Screw positions and number are illustrative; shop sizes them for wind and handling.',20)
-# Readable exploded side section below the front-view explanation.
-d.text(25,810,'SIDE VIEW · layers shown apart for clarity',24,'bold')
-d.text(70,850,'OUTDOORS / SUN',21,'bold',BLUE)
-d.text(870,850,'ROOM SIDE',21,'bold',GREEN)
-for xx,ww,fill in [(220,12,'#183e61'),(460,20,'#aebdc8')]:
- d.rect(xx,890,ww,190,fill,fill,0)
-d.path('M760 890V1080',GREEN,3,'5 5')
-d.path('M245 980H435M495 980H735', '#899eac',2,'6 5')
-d.lines(65,1120,['PV module','faces outdoors'],20,25)
-d.lines(365,1120,['Rigid support plate','captured at its edges'],20,25)
-d.lines(690,1120,['Retained pet mesh','in its own groove'],20,25)
-d.box(850,900,320,150,'Load path',['Panel → support plate','→ retaining strips / stops','→ aluminium carrier','Mesh supports nothing.'])
+d.text(70,755,'Clip positions and number are illustrative; shop proves wind retention and tool-free handling.',20)
+# Dimensioned top section: equal world-unit scaling in width and depth.
+# PV/backing thickness and actual groove position are not specified; show face planes only.
+d.text(25,810,'TOP SECTION · scale 1:5 at A4 100% · width and depth use the same scale',22,'bold')
+tx,ty,tk=310,910,1.25;tw=438.333333*tk;td=45*tk;te=20*tk
+# Bounding frame profiles are illustrative envelopes, not an extrusion machining section.
+d.rect(tx,ty,te,td,'#26343d','#26343d',0)
+d.rect(tx+tw-te,ty,te,td,'#26343d','#26343d',0)
+d.rect(tx+10*tk,ty-5*tk,tw-20*tk,2*tk,'#91a3b1','#8195a4',0)
+d.path(f'M{tx+(438.333333-330)*tk/2} {ty-5*tk}H{tx+(438.333333+330)*tk/2}', '#183e61',5)
+d.path(f'M{tx+te} {ty+td}H{tx+tw-te}',GREEN,2,'5 5')
+d.text(tx+tw/2,875,'OUTDOORS · cassette face plane',21,'bold',BLUE,'middle')
+d.text(tx+tw/2,1020,'ROOM · mesh plane at rear face in this example',20,'bold',GREEN,'middle')
+vdim(ty,ty+td,950,tx+tw,'45 · frame depth',20)
+d.lines(25,1070,[
+ 'Backing 2 mm, front 5 mm outdoors of frame seat; PV thickness remains TBC.',
+ 'Inset frame seat so PV/hardware stay inside wall; complete assembly depth ≤100 mm.',
+ 'This section shows the declared 45 mm frame envelope, not an unverified layer gap.',
+ 'Profile outlines are envelopes; the actual aluminium extrusion section is TBC.'
+],19,30)
 mounting=d.finish()
+
+from build_solar_mounting_3d import build_3d
+views3d=build_3d(Drawing)
 
 style='''<style>
 .solar-dpage{font:10pt/1.28 sans-serif;color:#213746;break-before:page;break-inside:avoid}.solar-dpage:first-child{break-before:auto}.solar-dpage h1{font-size:17pt;margin:0 0 3mm}.solar-dpage h2{font-size:11pt;margin:3mm 0 1mm}.solar-dpage p{font-size:9pt;line-height:1.35;margin:2mm 0}.solar-dpage svg{display:block;width:100%;height:auto}.solar-dpage table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.25}.solar-dpage td,.solar-dpage th{border:1px solid #9cabb5;padding:1.4mm;text-align:left}.solar-dpage th{background:#eaf0f4}.solar-dpage tr{break-inside:avoid}.solar-dpage thead{display:table-header-group}.solar-dpage a{color:#0057b8}.solar-dpage .note{padding:2mm;background:#eef4f8;border-left:3px solid #0057b8}.solar-dpage small{font-size:8pt}
 </style>'''
 sections=[]
 sections.append('<section class="solar-dpage"><h1>10 · Six-frame solar layout</h1>'+layout+'<p class="note">Proposal for the installer’s revised quote: retain the six mesh carriers and provide removable solar support, backing and retention. No separate weather-sheet purchase; confirm complete solar/rain assembly fit. Dimensions shown are proportions, not a cutting schedule. Sealing and panel weight require the actual product and shop sections.</p></section>')
-sections.append('<section class="solar-dpage"><h1>10b · Solar mounting detail · proposal</h1>'+mounting+'<p class="note"><b>Removal:</b> unplug the isolated PV branch, bring the whole carrier indoors, then remove the retaining strips from its outdoor face. Lift out the supported solar assembly; the mesh stays fitted. The installer must demonstrate a workable sequence and specify the frame stops, screw engagement and plate stiffness. The plate and fillers are intended to form the rain barrier, with seals and drainage; their material and quoted cost remain open. Solar panels alone do not fill the opening.</p></section>')
+sections.append('<section class="solar-dpage"><h1>10b · Solar mounting detail · proposal</h1>'+mounting+'<p class="note"><b>Removal:</b> unplug the isolated PV branch, bring the whole carrier indoors, then release the captive clips by hand on its outdoor face. Lift off the supported solar/rain cassette; the mesh stays fitted. No routine screw removal. The installer must demonstrate a workable sequence and specify the stops, clip security, permanent fixing engagement, handles, seals and plate stiffness. The plate and fillers are intended to form the rain barrier, with seals and drainage; the proposed aluminium material/gauges need prototype proof and an itemized quote. Solar panels alone do not fill the opening.</p></section>')
+sections.append('<section class="solar-dpage"><h1>4b · Three-dimensional mounting views</h1>'+views3d+'<p class="note">Mesh-only is the usual state. The supported solar/rain cassette is an occasional attachment. Tool-free catches replace screw-off strips as the proposed routine release. With PV on the outdoor side of the mesh, removal requires bringing the carrier indoors first. A room-side in-place cassette is an alternative only if mesh shading and different sealing/access details are accepted. Ease, weight, latch security and rain performance remain unproved until the shop demonstrates a full-size sample.</p></section>')
 sections.append('<section class="solar-dpage"><h1>11 · Solar modules and charge-controller connections</h1>'+array+'<p class="note"><b>Solar OFF:</b> open SW-PV. No solar charging or solar-delivered power; panels stay facing outdoors. Battery-powered loads remain available. Illuminated PV-side wiring stays live. <b>Solar ON:</b> close SW-PV with battery connected and controller configured. One-panel proof uses PV1 only; isolate and cap unused branches. Do not connect USB outputs to the MPPT or use the bundled controllers in this shared-controller circuit. Match a locking outdoor DC connector and polarity to the actual rear interface; do not assume it is MC4.</p></section>')
 sections.append('<section class="solar-dpage"><h1>12 · Battery, protection and regulated DC</h1>'+battery+'<p class="note">The battery BMS provides cell protection; the separate LVD handles normal load cutoff. MPPT LOAD terminals are unused in this external-distribution design. A small AGM proof battery is an alternative only with its own verified charge profile, current limit and adequate load capacity. Do not parallel unlike battery chemistries.</p></section>')
 rows=[('PV1–PV6 → MPPT','Each raw PV + through its branch fuse to PV+ combiner; each PV − to PV− combiner; both through SW-PV to MPPT PV+/PV−.'),('Battery + → bus','Battery + → F0 close to terminal → SW-BAT → B+ bus. Battery BMS remains part of battery protection.'),('Battery − → bus','Battery − → B− bus; all charging and converter input returns terminate here.'),('MPPT → battery','MPPT BAT+ → FC → B+ bus; MPPT BAT− → B− bus. Charging remains available when LVD disconnects loads.'),('Buses → regulators','B+ → FD → positive-switching LVD → F12 → R12 IN+ and F24 → R24 IN+. Both IN− terminals → B− bus.'),('Regulators → applications','Each regulator OUT+ → branch fuse → user switch → load +. Load − → that regulator OUT−. Size regulators and wires to actual watts and run lengths.'),('PE / surge / housing','PV SPD → protective earth; controller housing earthing and module bonding follow manufacturer instructions and site design. PE is not a mains power feed.'),('Controller setup','EPEVER XTRA4210N G3 BLE reference: 40 A charge, 40 A maximum PV input current, 520 W PV at 12 V; MPPT battery+2 V to 72 V; PV Voc ≤92 V at 25°C and ≤100 V at cold limit. Set lithium voltage/profile explicitly. G3 brochure confirms adjustable charge current; exact minimum setting not established. BLE provides app access.'),('Before connection','Verify raw-output Vmp/Voc/Isc, reverse-current rating, polarity, connector and parallel suitability. Check aggregate Isc, cold Voc and hot Vmp against controller. Fuse values, cable sizes, converter wattages and battery charge limit remain product/load dependent.')]

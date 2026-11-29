@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1310" viewBox="0 0 1200 1310"><rect width="1200" height="1310" fill="white"/>
+<text x="25" y="35" font-family="sans-serif" font-size="28" fill="#213746">CASSETTE · enlarged edge section · proposed dimensions</text>
+<text x="25" y="72" font-family="sans-serif" font-size="21" fill="#213746">Scale 1:1 at A4 100% · looking down at left edge, between the horizontal ribs.</text>
+<text x="25" y="107" font-family="sans-serif" font-size="21" fill="#213746">Profile is an interface envelope, NOT a selected aluminium extrusion.</text>
+<rect x="240.0" y="360.0" width="125.0" height="281.25" fill="#e7ecef" stroke="#526778" stroke-width="1"/>
+<text x="40" y="540" font-family="sans-serif" font-size="19" fill="#213746">Carrier edge</text>
+<text x="40" y="570" font-family="sans-serif" font-size="19" fill="#213746">20 × 45 envelope</text>
+<rect x="308.75" y="341.25" width="50.0" height="18.75" fill="#6da180" stroke="#526778" stroke-width="1"/>
+<rect x="302.5" y="328.75" width="500.0" height="12.5" fill="#b8cbd6" stroke="#526778" stroke-width="1"/>
+<rect x="900" y="520" width="93.75" height="9.375" fill="#8098a9" stroke="#526778" stroke-width="1"/>
+<rect x="900" y="529.375" width="9.375" height="84.375" fill="#8098a9" stroke="#526778" stroke-width="1"/>
+<path d="M365.0 641.25L740.0 641.25" fill="none" stroke="#26794c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M302.5 260L365.0 260" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M298.5 265L306.5 255" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M361.0 265L369.0 255" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="303.75" y="250" font-family="sans-serif" font-size="19" fill="#0057b8">10 lap</text>
+<path d="M308.75 300L358.75 300" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M304.75 305L312.75 295" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M354.75 305L362.75 295" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="303.75" y="290" font-family="sans-serif" font-size="19" fill="#0057b8">8 seal</text>
+<text x="800" y="355" font-family="sans-serif" font-size="22" fill="#213746">2 mm backing</text>
+<path d="M646.25 335.0L790 345" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="800" y="410" font-family="sans-serif" font-size="21" fill="#213746">Gasket: 4 → 3 mm</text>
+<text x="800" y="440" font-family="sans-serif" font-size="19" fill="#213746">25% trial compression</text>
+<path d="M333.75 350.625L790 405" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="800" y="485" font-family="sans-serif" font-size="21" fill="#213746">Separate rib end view</text>
+<text x="800" y="650" font-family="sans-serif" font-size="20" fill="#213746">15 × 15 × 1.5 · also 1:1</text>
+<text x="400" y="705" font-family="sans-serif" font-size="20" fill="#26794c">Mesh plane at depth 45 mm: example only; actual groove TBC.</text>
+<text x="25" y="180" font-family="sans-serif" font-size="20" fill="#213746">OUTDOORS: PV, its approved attachment and any ventilation spacing are OUTSIDE the backing.</text>
+<text x="25" y="215" font-family="sans-serif" font-size="20" fill="#213746">PV thickness / adhesive / junction box are not drawn: seller dimensions still missing.</text>
+<text x="25" y="770" font-family="sans-serif" font-size="21" fill="#213746">Depth chain in this proposal (mm): backing front −5 → rear −3 → frame seat 0 → mesh 45.</text>
+<text x="25" y="810" font-family="sans-serif" font-size="21" fill="#213746">Rib rear reaches depth 12; example rib-to-mesh clearance = 45 − 12 = 33 mm.</text>
+<text x="25" y="850" font-family="sans-serif" font-size="21" fill="#213746">This 33 mm is NOT a promise that the unknown connector, cable or junction box fits.</text>
+<text x="25" y="905" font-family="sans-serif" font-size="21" fill="#213746">HOLDING: fixed padded bottom seats carry weight; rated captive hand catches resist pull-off.</text>
+<text x="25" y="945" font-family="sans-serif" font-size="21" fill="#213746">Catches pull the metal backing onto the gasket; they must not touch cells or rely on friction.</text>
+<text x="25" y="985" font-family="sans-serif" font-size="21" fill="#213746">Catch bodies / pivots / fastener holes are not drawn until a model fits the 20 mm edge.</text>
+<text x="25" y="1040" font-family="sans-serif" font-size="21" fill="#213746">WATER: continuous rear gasket blocks entry at the cassette perimeter; seal every penetration.</text>
+<text x="25" y="1080" font-family="sans-serif" font-size="21" fill="#213746">Do not cut a drain through this gasket. Drain the separate outer sill channel to outdoors.</text>
+<text x="25" y="1120" font-family="sans-serif" font-size="21" fill="#213746">Any junction-box opening needs a sealed shroud/gland detail, not an open hole through the plate.</text>
+<text x="25" y="1180" font-family="sans-serif" font-size="21" fill="#213746">Verify rail/catch sweep and inward removal; no part may project beyond the exterior wall.</text>
+<text x="25" y="1220" font-family="sans-serif" font-size="20" fill="#213746">Seat datum is NOT wall face: inset the complete assembly; total depth must stay within 100 mm.</text>
+<text x="25" y="1260" font-family="sans-serif" font-size="20" fill="#213746">No structural rating is assigned here; shop must specify wind load and retention.</text>
+</svg>

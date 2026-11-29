@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1640" viewBox="0 0 1200 1640"><rect width="1200" height="1640" fill="white"/>
+<text x="25" y="32" font-family="sans-serif" font-size="27" fill="#213746">Tilt options · SIDE SECTIONS looking north · all physical geometry 1:12.5</text>
+<text x="25" y="66" font-family="sans-serif" font-size="21" fill="#213746">A4 at 100% · 1040 mm cassette · ALL parts must remain 0–100 mm inside exterior wall · units mm</text>
+<text x="25" y="98" font-family="sans-serif" font-size="19" fill="#213746">Lines show surfaces/face planes, not material thickness. Hardware and wedge closures need shop sections.</text>
+<text x="30" y="140" font-family="sans-serif" font-size="24" fill="#213746">A · Vertical reference</text>
+<rect x="275" y="185" width="50" height="555" fill="#edf2f5"/>
+<path d="M325.0 185.0L325.0 740.0" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M275.0 185.0L450.0 185.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<text x="295" y="173" font-family="sans-serif" font-size="19" fill="#213746">350 inward soffit</text>
+<path d="M275.0 740.0L325.0 740.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M275.0 185.0L275.0 740.0" stroke="#8998a1" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M297.5 197.5L297.5 727.5" stroke="#26794c" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M275.0 202.5L275.0 722.5" stroke="#8fa4b2" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M275.0 302.5L275.0 707.5" stroke="#183e61" stroke-width="5" stroke-dasharray="" fill="none"/>
+<text x="30" y="770" font-family="sans-serif" font-size="19" fill="#213746">0° from vertical · horizontal offset 0.0 mm</text>
+<text x="30" y="798" font-family="sans-serif" font-size="18" fill="#213746">Projected height 1040.0 mm · height reduction 0.0 mm</text>
+<text x="30" y="827" font-family="sans-serif" font-size="18" fill="#213746">Current 45 mm proposal; outermost parts must stay inside wall.</text>
+<text x="620" y="140" font-family="sans-serif" font-size="24" fill="#213746">B · Small inward tilt</text>
+<rect x="865" y="185" width="50" height="555" fill="#edf2f5"/>
+<path d="M915.0 185.0L915.0 740.0" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M865.0 185.0L1040.0 185.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<text x="885" y="173" font-family="sans-serif" font-size="19" fill="#213746">350 inward soffit</text>
+<path d="M865.0 740.0L915.0 740.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M865.0 185.0L865.0 740.0" stroke="#8998a1" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M887.5 197.5L887.5 727.5" stroke="#26794c" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M878.612013120094 202.67819101271027L865.0 722.5" stroke="#8fa4b2" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M875.9943182893068 302.643923510266L865.3926542246181 707.5051401253667" stroke="#183e61" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M865.0 185.0L940.0 260.0" stroke="#c58019" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M865.0 755.0L878.612013120094 755.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<path d="M863.5 753.0L866.5 757.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<path d="M877.112013120094 753.0L880.112013120094 757.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<text x="620" y="770" font-family="sans-serif" font-size="19" fill="#213746">1.5° from vertical · horizontal offset 27.2 mm</text>
+<text x="620" y="798" font-family="sans-serif" font-size="18" fill="#213746">Projected height 1039.6 mm · height reduction 0.4 mm</text>
+<text x="620" y="827" font-family="sans-serif" font-size="18" fill="#213746">100 mm total limit: 72.8 mm left for ALL other parts.</text>
+<text x="30" y="870" font-family="sans-serif" font-size="24" fill="#213746">C · 3° inward candidate</text>
+<rect x="275" y="915" width="50" height="555" fill="#edf2f5"/>
+<path d="M325.0 915.0L325.0 1470.0" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M275.0 915.0L450.0 915.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<text x="295" y="903" font-family="sans-serif" font-size="19" fill="#213746">350 inward soffit</text>
+<path d="M275.0 1470.0L325.0 1470.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M275.0 915.0L275.0 1470.0" stroke="#8998a1" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M297.5 927.5L297.5 1457.5" stroke="#26794c" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M302.2146972463308 933.2126419276216L275.0 1452.5" stroke="#8fa4b2" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M296.9811016220364 1033.075595403079L275.78503934364414 1437.5205569786813" stroke="#183e61" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M275.0 915.0L350.0 990.0" stroke="#c58019" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M275.0 1485.0L302.2146972463308 1485.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<path d="M273.5 1483.0L276.5 1487.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<path d="M300.7146972463308 1483.0L303.7146972463308 1487.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<text x="30" y="1500" font-family="sans-serif" font-size="19" fill="#213746">3° from vertical · horizontal offset 54.4 mm</text>
+<text x="30" y="1528" font-family="sans-serif" font-size="18" fill="#213746">Projected height 1038.6 mm · height reduction 1.4 mm</text>
+<text x="30" y="1557" font-family="sans-serif" font-size="18" fill="#213746">100 mm total limit: 45.6 mm left for ALL other parts.</text>
+<text x="620" y="870" font-family="sans-serif" font-size="24" fill="#213746">D · 3.8° conditional fit only</text>
+<rect x="865" y="915" width="50" height="555" fill="#edf2f5"/>
+<path d="M915.0 915.0L915.0 1470.0" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M865.0 915.0L1040.0 915.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<text x="885" y="903" font-family="sans-serif" font-size="19" fill="#213746">350 inward soffit</text>
+<path d="M865.0 1470.0L915.0 1470.0" stroke="#71818b" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M865.0 915.0L865.0 1470.0" stroke="#8998a1" stroke-width="1" stroke-dasharray="5 5" fill="none"/>
+<path d="M887.5 927.5L887.5 1457.5" stroke="#26794c" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M899.4624282080001 933.643236488134L865.0 1452.5" stroke="#8fa4b2" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M892.8350381680001 1033.423383317339L865.994108506 1437.5329779756194" stroke="#183e61" stroke-width="5" stroke-dasharray="" fill="none"/>
+<path d="M865.0 915.0L940.0 990.0" stroke="#c58019" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M865.0 1485.0L899.4624282080001 1485.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<path d="M863.5 1483.0L866.5 1487.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<path d="M897.9624282080001 1483.0L900.9624282080001 1487.0" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="" fill="none"/>
+<text x="620" y="1500" font-family="sans-serif" font-size="19" fill="#213746">3.8° from vertical · horizontal offset 68.9 mm</text>
+<text x="620" y="1528" font-family="sans-serif" font-size="18" fill="#213746">Projected height 1037.7 mm · height reduction 2.3 mm</text>
+<text x="620" y="1557" font-family="sans-serif" font-size="18" fill="#213746">100 mm total limit: 31.1 mm left for ALL other parts.</text>
+<text x="25" y="1610" font-family="sans-serif" font-size="19" fill="#213746">Grey band = permitted 0–100 mm depth. Green dashed = current mesh at 45 mm; position must be revised.</text>
+</svg>

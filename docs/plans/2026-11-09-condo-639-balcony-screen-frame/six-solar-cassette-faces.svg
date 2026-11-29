@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1330" viewBox="0 0 1200 1330"><rect width="1200" height="1330" fill="white"/>
+<text x="25" y="35" font-family="sans-serif" font-size="27" fill="#213746">CASSETTE · front and rear · proposed prototype, not a production cut sheet</text>
+<text x="25" y="70" font-family="sans-serif" font-size="20" fill="#213746">Both views 1:10 at A4 100%. Every outlined part uses the same world-unit scale.</text>
+<text x="25" y="103" font-family="sans-serif" font-size="20" fill="#213746">Solid geometry = proposed sizes; orange dots = catch locations only, not hardware outlines.</text>
+<text x="90" y="150" font-family="sans-serif" font-size="23" fill="#213746">OUTDOOR FACE · solar side</text>
+<rect x="120" y="210" width="273.95833312499997" height="662.5" fill="#e7ecef" stroke="#526778" stroke-width="1"/>
+<rect x="132.5" y="222.5" width="248.958333125" height="637.5" fill="white" stroke="#526778" stroke-width="1"/>
+<rect x="126.25" y="216.25" width="261.45833312499997" height="650.0" fill="#cbd8df" stroke="#526778" stroke-width="1"/>
+<rect x="126.875" y="216.875" width="260.20833312499997" height="5.0" fill="#afc8b8" stroke="#526778" stroke-width="1"/>
+<rect x="126.875" y="860.625" width="260.20833312499997" height="5.0" fill="#afc8b8" stroke="#526778" stroke-width="1"/>
+<rect x="126.875" y="221.875" width="5.0" height="638.75" fill="#afc8b8" stroke="#526778" stroke-width="1"/>
+<rect x="382.08333312499997" y="221.875" width="5.0" height="638.75" fill="#afc8b8" stroke="#526778" stroke-width="1"/>
+<rect x="153.85416656249998" y="341.25" width="206.25" height="506.25" fill="#183e61" stroke="#526778" stroke-width="1"/>
+<text x="170.85416656249998" y="591.25" font-family="sans-serif" font-size="20" fill="white">330 × 810 PV</text>
+<path d="M153.85416656249998 316.25L360.1041665625 316.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M149.85416656249998 321.25L157.85416656249998 311.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M356.1041665625 321.25L364.1041665625 311.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="226.97916656249998" y="306.25" font-family="sans-serif" font-size="19" fill="#0057b8">330 PV</text>
+<path d="M85 341.25L85 847.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M81 346.25L89 336.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M81 852.5L89 842.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="75" y="594.375" transform="rotate(-90 75 594.375)" font-family="sans-serif" font-size="19" fill="#0057b8" text-anchor="middle">810 PV height</text>
+<circle cx="123.125" cy="322.5" r="4" fill="#b76516"/>
+<circle cx="123.125" cy="541.25" r="4" fill="#b76516"/>
+<circle cx="123.125" cy="760.0" r="4" fill="#b76516"/>
+<circle cx="390.83333312499997" cy="322.5" r="4" fill="#b76516"/>
+<circle cx="390.83333312499997" cy="541.25" r="4" fill="#b76516"/>
+<circle cx="390.83333312499997" cy="760.0" r="4" fill="#b76516"/>
+<circle cx="256.9791665625" cy="213.125" r="4" fill="#b76516"/>
+<circle cx="256.9791665625" cy="869.375" r="4" fill="#b76516"/>
+<path d="M126.25 932.5L387.70833312499997 932.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M122.25 937.5L130.25 927.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M383.70833312499997 937.5L391.70833312499997 927.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="151.97916656249998" y="922.5" font-family="sans-serif" font-size="19" fill="#0057b8">418.3 · backing width</text>
+<path d="M438.95833312499997 216.25L438.95833312499997 866.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M434.95833312499997 221.25L442.95833312499997 211.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M434.95833312499997 871.25L442.95833312499997 861.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="428.95833312499997" y="541.25" transform="rotate(-90 428.95833312499997 541.25)" font-family="sans-serif" font-size="19" fill="#0057b8" text-anchor="middle">1040 backing height</text>
+<text x="100" y="968.5" font-family="sans-serif" font-size="19" fill="#213746">Carrier 438.3 W × 1060 H</text>
+<text x="680" y="150" font-family="sans-serif" font-size="23" fill="#213746">REAR · mesh-facing side</text>
+<rect x="710" y="210" width="273.95833312499997" height="662.5" fill="#e7ecef" stroke="#526778" stroke-width="1"/>
+<rect x="722.5" y="222.5" width="248.958333125" height="637.5" fill="white" stroke="#526778" stroke-width="1"/>
+<rect x="716.25" y="216.25" width="261.45833312499997" height="650.0" fill="#cbd8df" stroke="#526778" stroke-width="1"/>
+<rect x="716.875" y="216.875" width="260.20833312499997" height="5.0" fill="#5c9b75" stroke="#526778" stroke-width="1"/>
+<rect x="716.875" y="860.625" width="260.20833312499997" height="5.0" fill="#5c9b75" stroke="#526778" stroke-width="1"/>
+<rect x="716.875" y="221.875" width="5.0" height="638.75" fill="#5c9b75" stroke="#526778" stroke-width="1"/>
+<rect x="972.083333125" y="221.875" width="5.0" height="638.75" fill="#5c9b75" stroke="#526778" stroke-width="1"/>
+<rect x="728.75" y="424.0625" width="236.458333125" height="9.375" fill="#8098a9" stroke="#526778" stroke-width="1"/>
+<text x="735" y="455.75" font-family="sans-serif" font-size="18" fill="#213746">Rib centre y = 350</text>
+<rect x="728.75" y="674.0625" width="236.458333125" height="9.375" fill="#8098a9" stroke="#526778" stroke-width="1"/>
+<text x="735" y="705.75" font-family="sans-serif" font-size="18" fill="#213746">Rib centre y = 750</text>
+<text x="745" y="330" font-family="sans-serif" font-size="20" fill="#213746">No load on mesh</text>
+<circle cx="713.125" cy="322.5" r="4" fill="#b76516"/>
+<circle cx="713.125" cy="541.25" r="4" fill="#b76516"/>
+<circle cx="713.125" cy="760.0" r="4" fill="#b76516"/>
+<circle cx="980.833333125" cy="322.5" r="4" fill="#b76516"/>
+<circle cx="980.833333125" cy="541.25" r="4" fill="#b76516"/>
+<circle cx="980.833333125" cy="760.0" r="4" fill="#b76516"/>
+<circle cx="846.9791665625" cy="213.125" r="4" fill="#b76516"/>
+<circle cx="846.9791665625" cy="869.375" r="4" fill="#b76516"/>
+<path d="M716.25 932.5L977.708333125 932.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M712.25 937.5L720.25 927.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M973.708333125 937.5L981.708333125 927.5" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="741.9791665625" y="922.5" font-family="sans-serif" font-size="19" fill="#0057b8">418.3 · backing width</text>
+<path d="M1028.958333125 216.25L1028.958333125 866.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M1024.958333125 221.25L1032.958333125 211.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<path d="M1024.958333125 871.25L1032.958333125 861.25" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="1018.9583331250001" y="541.25" transform="rotate(-90 1018.9583331250001 541.25)" font-family="sans-serif" font-size="19" fill="#0057b8" text-anchor="middle">1040 backing height</text>
+<text x="690" y="968.5" font-family="sans-serif" font-size="19" fill="#213746">Carrier 438.3 W × 1060 H</text>
+<text x="25" y="1020" font-family="sans-serif" font-size="23" fill="#213746">Backing: 418.3 W × 1040 H × 2 thick; 10 mm overlap onto each assumed carrier edge.</text>
+<text x="25" y="1060" font-family="sans-serif" font-size="22" fill="#213746">PV offsets from backing: 44.2 left/right · 200 above · 30 below. Units: mm.</text>
+<text x="25" y="1100" font-family="sans-serif" font-size="21" fill="#213746">Rear ribs: two 15 × 15 × 1.5 aluminium angles, 378.3 long, centred at y = 350 / 750.</text>
+<text x="25" y="1140" font-family="sans-serif" font-size="21" fill="#213746">y is measured down from carrier top. Shift ribs for the actual junction box before drilling.</text>
+<text x="25" y="1180" font-family="sans-serif" font-size="21" fill="#213746">Eight proposed catches: 3 per side + 1 top + 1 bottom; rated model and spacing TBC.</text>
+<text x="25" y="1220" font-family="sans-serif" font-size="21" fill="#213746">Rear view omits mesh for clarity: it stays separately fixed to the carrier, behind the ribs.</text>
+<text x="25" y="1260" font-family="sans-serif" font-size="20" fill="#213746">Backing size follows the proposed lap interface. Installer must accept/change this interface first.</text>
+</svg>
