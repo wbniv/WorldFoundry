@@ -1,40 +1,206 @@
 # Condo 639 balcony: six removable mesh carriers with solar/rain assemblies
 
-**Current design proposal:** a black aluminium perimeter frame, 45 mm deep, with no permanent mullions, and six identical inward-removable carriers using the installer's existing plastic pet mesh. Each carrier can accept a supported narrow solar module and a complete rain barrier while leaving the mesh fitted. Separate polycarbonate weather sheets and four additional solar carriers are excluded from the current purchase scope. Mounting and rain sealing are proposals requiring installer confirmation, not proven fabrication details.
+**Recommended base design:** six identical rigid, inward-removable mesh carriers, each mechanically retained in the fixed perimeter; magnetic joints couple neighbouring carrier edges. Plain, outdoor UV-protected 6 mm hollow polycarbonate rain sheets sit behind the mesh and are retained by captive hand-turn clips on the balcony side, with bottom supports and thermal clearance. This is the first material/configuration to quote, subject to the actual sheet/profile wind suitability. Solar and perforated solid-sheet experiments remain optional studies, not base purchases. Everything stays inside the exterior wall and within 100 mm total depth; nominal vertical frame depth is 45 mm.
 
 Review the [current specification PDF](../rfq/2026-11-29-639-balcony-screen-frame-spec-v5.pdf) ([HTML](../rfq/2026-11-29-639-balcony-screen-frame-spec-v5.html)). It contains the frame requirements, all mounting/electrical diagrams and current budget in one document. [Earlier solar research](2026-11-11-condo-639-balcony-solar-research.md) is historical evidence, not current instructions. The [closeout checklist](2026-11-29-condo-639-balcony-design-closure.md) tracks outstanding proof.
 
+## Rain-only baseline and incremental solar premium
+
+**Quote the complete alternatives on the same basis.** The common window, six existing plastic-pet-mesh carriers and awning removal are not the solar premium. Compare rain sheets plus their necessary retention/seals with the complete solar/rain system, including all solar-specific mechanics and electronics. No purchase or final cancellation of the solar alternative is recorded.
+
+| Rain-sheet material option | Planning material amount | Evidence and limitations |
+|---|---|---|
+| HomePro preferred SUNSHIELD 6 mm hollow UV polycarbonate, pearl tea/brown, SKU 1039464; two 1.22 × 2.44 m sheets | **฿1,718 <small>≈$49</small>** | [Current public listing](https://www.homepro.co.th/p/1039464): ฿859 each <small>≈$25</small>. Two-sheet cutting benchmark, not a verified rain-sheet cut list. Inspect sample; final stock, discounts, cut sizes and delivery remain open |
+| Earlier preferred Lazada listing; three 1.2 × 1.2 m sheets at the previously shown ฿300 each | **Illustrative ฿900 <small>≈$26</small>**, before discounts/delivery | [Preferred listing / variant enquiry](https://www.lazada.co.th/products/6-polycarbonate-9-uv-i4994786277-s22360847838.html). Historical screenshot price, not a live verified quote for this exact variant. Confirm UV protection, actual thickness, colour, size and stock; the earlier selected clear-pearl screenshot variant was out of stock |
+
+**Where the waste comes from:** using the solar backing's proposed 418.3 × 1040 mm outline only as a provisional rain-blank benchmark, a 1.22 × 2.44 m sheet yields two across × two high = four pieces, so six pieces require two sheets with vertical flute orientation. Six pieces use about 2.61 m² from 5.95 m² purchased. A 1.2 × 1.2 m sheet yields two such pieces, so three sheets suffice. Rain-only blanks may have a different verified size/profile; do not order from the solar backing drawing. Do not rotate hollow sheets merely to improve yield without checking the manufacturer's drainage/orientation instructions.
+
+**Material basis:** The quoted 6 mm prices apply to hollow sheet only. Solid sheet is now the preferred material for perforation trials; its appropriate thickness and price are separate, unconfirmed choices, not automatically 6 mm or equivalent to 6 mm hollow. Do not substitute short-life indoor corrugated plastic for outdoor UV-rated polycarbonate. No particular cheaper offer is yet confirmed equivalent.
+
+| Comparison with the two-HomePro-sheet material benchmark | Selected 60 W solar cost basis | Extra over rain material alone |
+|---|---|---|
+| Six Invictus 60 W modules | Delivered six-panel price **P: TBD**; foreign VAT-inclusive shelf reference ฿15,525 <small>≈$444</small>, before Thailand freight/import | **P − ฿1,718**; modules only |
+| Complete equipment, direct to one LiFePO4 pack | **P + ฿7,300–10,450**; hardware allowances, not a final kit price | **P + ฿5,582–8,732**, plus solar-minus-rain mechanical/labour differences |
+| AGM proof then LiFePO4 replacement | **P + ฿8,025–11,550** | **P + ฿6,307–9,832**, plus the same unpriced differences |
+
+The selected Invictus 60 W model does not use the earlier AI24Shop 50 W checkout price. A direct LiFePO4 build avoids the temporary AGM's ฿725–1,100. With a ฿900 Lazada rain-material credit, the direct solar premium is **P + ฿6,400–9,550** before mechanical/labour differences. P remains an actual delivered quote, not zero; lower rain prices reduce the avoided-cost credit. These are planning formulas, not purchase-ready kits.
+
+**Correct formula:** solar premium = solar panels + solar-only electrical equipment + installed solar mechanics − installed rain-only solution. Common frame/removal costs cancel only to the extent they really are identical. Include the entire avoided rain-sheet installation cost when quoted, but do not credit seals/catches the solar system also needs, or credit rain sheets that would still be kept/purchased alongside solar. If the solar option still needs a separate rain layer, that layer is not an avoided cost.
+
+The known shared baseline is window ฿15,000 plus awning removal ฿1,500: **฿16,500 <small>≈$471</small>** before specification changes/installation. With the two-sheet material benchmark, rain-only becomes **฿18,218 <small>≈$521</small> + rain-specific revised-quote difference + installation if extra + unpriced supply/cutting/fittings/delivery**. Allocate each quoted cost once. Ask for comparable rain-only and optional-solar quotations, then one final quote for the chosen scope; no assumed mounting surcharge is introduced.
+
+The selected 360 W/4.4° plane model gives about **191 kWh/year at 75% net use**, worth roughly **฿646–923/year** at the existing planning tariffs, before site-specific shading adjustments. Complete selected-system payback remains **TBD** until delivered panel and cassette pricing are known. The foreign retail reference is materially more expensive than the earlier 50 W set; do not transfer its earlier payback to this design.
+
 ## Goals and measured opening
 
-**Normal use is mesh only, without solar panels fitted.** Add the supported solar/rain cassettes occasionally, or remove the carriers for an open view. Use all six completed solar/rain assemblies to exclude rain while away; solar may also be used while Will is present. The grass-covered balcony needs at least 99% rain exclusion; mesh alone does not meet that goal. Solar generation can be disabled electrically without reversing or removing panels. The separate balcony side window provides ventilation; do not introduce an unnecessary vent slot into the rain barrier.
+**Recommended normal use is mesh only.** Independently retained carriers have magnetic side joints; rain sheets occupy an independently retained inside row and remove inward while the mesh stays fitted. Fit removable rain-only panels when rain exclusion is needed, or choose optional supported solar/rain cassettes after comparing complete prices; remove the carriers for an open view. All six completed rain barriers are needed while away. Solar remains optional and may also be used while Will is present. Rain target: keep most wind-driven rain out; some mist or drips are acceptable. Rain sheets must be easy to remove from inside. Mesh alone is not the rain-control solution. Solar generation can be disabled electrically without reversing or removing panels. The separate balcony side window provides ventilation; any deliberate perforations are an optional wind-relief experiment, not a separate ventilation requirement.
 
 | Item | Basis |
 |---|---|
 | Opening | Will measured 2680 mm wide × 1110 mm high, pony-wall cap to ledge soffit |
 | Location/exposure | West-facing opening, sixth floor, approximately 16 m above ground; afternoon sun, rain and wind |
-| Pony-wall cap | 100 mm deep; complete window assembly ≤100 mm, wholly inside exterior wall; 45 mm vertical reference |
+| Pony-wall cap | 100 mm deep; complete window assembly ≤100 mm, wholly inside exterior wall; 100 mm total design envelope; earlier 45 mm profile is not the complete frame |
 | Head ledge | 350 mm inward projection, outer edge flush with outside wall; shading depends on actual module setback |
 | Carriers | Six equal interchangeable positions; no permanent vertical bars remain when all carriers are out |
 | Mesh | Plastic/nonmetallic pet mesh already provided by installer; no new mesh selection |
 | Confirmed earlier price | Six-frame/window quote ฿15,000 <small>≈$429</small>; revised price required for final specification |
 | Removal / installation | Awning removal ฿1,500 <small>≈$43</small>; whether new-window installation is included remains open |
 
+## Selected solar panel and price evidence
+
+**Proposed solar panel: Invictus SRF-ME-60, 60 W, 350 × 885 × 2 mm; six panels total 360 W.** Use the proposed **4.4° internal-tray tilt** within the 100 mm total assembly depth, conditional on the actual complete stack and rear connection envelope. The 50 W AI24Shop panel is an earlier comparison only, not a second active design choice. Rain protection is installed first on the same future-solar interface; solar procurement remains separate.
+
+| Seller / exact model status | Listed panel price | Six panels, before Thailand freight/import costs |
+|---|---|---|
+| [Smart Cover: SRF-ME-60](https://www.smart-cover.gr/en/product/pv-semi-flexible-panel-invictus-srf-me-60-60w-12v-mono-dimensions-885-x-350-x-2-mm/) | €69.60 including Greek VAT; approximately **฿2,588 <small>≈$74</small>** each | €417.60; approximately **฿15,525 <small>≈$444</small>** |
+| Smart Cover's displayed VAT-exclusive reference | €56.13; approximately **฿2,087 <small>≈$60</small>** each | €336.78; approximately **฿12,520 <small>≈$358</small>**; export VAT removal not confirmed |
+| [E-kiriazis: SRF-MH-60](https://www.e-kiriazis.gr/ell/product/Fotovoltaiko-imieykampto-panel-INVICTUS-ETFE-60W-12V), same published footprint/electrical datasheet; designation differs | €95.00; approximately **฿3,532 <small>≈$101</small>** each | €570; approximately **฿21,191 <small>≈$605</small>**; confirm ME/MH identity before treating as the same supplied variant |
+
+Public prices checked 29 November. The exact-model reference is a Greek retail offer, **not a delivered Thailand quote**. The supplier's local delivery estimate is not a Thailand lead time. Thailand shipping, tax, import charges, export VAT treatment, six-unit availability and warranty handling remain unconfirmed. No exact Thai/HomePro/Lazada offer or directly priced Chinese equivalent was validated. Do not substitute an arbitrary 60 W panel that is too wide. Currency basis: [ECB 27 November, €1 = ฿37.177](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-thb.en.html); planning ฿35/$1 for small USD equivalents.
+
+At Smart Cover's VAT-inclusive shelf reference, the six modules alone cost about **4.3 times** the earlier ฿3,595 delivered 50 W set. The 60 W tilted model produces about 19.2% more than that earlier tilted alternative; its extra displaced-electricity value is only about ฿104–149/year at the existing 75% use/tariff assumptions. Thus the new price evidence is material: better output is not automatically better payback. Selection for geometry does not commit to buying at this foreign retail price.
+
+**Selected-panel budget:** let P be the delivered price for six exact 60 W modules. Direct-to-LiFePO4 equipment allowance = **P + ฿7,300–10,450** for the earlier non-panel allowances, plus unpriced mechanical/labour/equipment-delivery changes. P remains TBD. Using the VAT-inclusive foreign shelf reference solely as an illustration gives **฿22,825–25,975 <small>≈$652–742</small>**, before those additional costs. Do not reuse the old 50 W kit totals as the selected 60 W price. The old staged budget/payback tables remain explicitly labelled benchmarks pending a delivered quote.
+
+**Separate-component electrical reference (station alternative uses 2S3P below):** six parallel 60 W modules; Vmp 19 V, Imp 3.16 A, Voc 22.8 V, Isc 3.48 A each; six-panel nominal Imp 18.96 A and Isc 20.88 A. Datasheet maximum series fuse rating 10 A is a ceiling, not the selected branch fuse. Verify branch/trunk protection, temperature-adjusted voltage, hot Vmp charging headroom and battery charge-current limit. A 360 W array is below the reference controller's 520 W/12 V power rating; the complete electrical match still requires verification.
+
+## Portable power station and UPS alternative
+
+**Decision status:** compare an all-in-one portable power station against the separate MPPT/battery/DC build before purchasing electronics. No station is selected or ordered. It combines battery/BMS, solar MPPT, AC inverter and USB outputs; do not add the separate battery and MPPT budget again. Rain-first window construction and the future cassette interface remain the same.
+
+### Prices, storage and UPS value
+
+| Alternative / source | Advertised station price | Battery | Continuous AC | PV input limit |
+|---|---|---|---|---|
+| [RIVER 3 Plus, HomePro](https://www.homepro.co.th/p/1298663) / [Thai distributor](https://th.ecoflow.com/en/c/all) | ฿9,990–10,990 <small>≈$285–314</small> | 286 Wh regional reference | 600 W | 220 W; 11–55 V, 13 A |
+| [DELTA 3, Thai distributor](https://th.ecoflow.com/en/products/delta-3) | ฿30,990 <small>≈$885</small> | 1,024 Wh | 1,800 W | 500 W; 11–60 V, 15 A |
+| [BLUETTI AC70P, ProCamping](https://www.procampingthailand.com/product-page/bluetti-ac70p-portable-power-station-1000w-864wh-4-3a) | ฿19,900 <small>≈$569</small>; listed out of stock | 864 Wh | 1,000 W | 500 W; 12–58 V, 10 A; array approval not established |
+
+These are advertised price references checked 29 November, not guaranteed checkout prices; HomePro indexed listings vary, distributor stock listings can conflict, and Will's discounts remain separate. Planning conversion ฿35/$1. DELTA 3 costs **฿20,000–21,000 extra <small>≈$571–600</small>** over RIVER 3 Plus; it also buys about 3.6 times the battery storage and three times the continuous AC output. DELTA 3 Plus's second PV input is unnecessary for this 360 W array. Do not spend this premium solely to avoid solar clipping without valuing the larger battery and appliance backup.
+
+**Budget alternatives:** let P remain the delivered price of all six panels. Station equipment is **P + ฿9,990–10,990** for RIVER 3 Plus, or **P + ฿30,990** for DELTA 3, plus PV combining/isolation/protection/adapters, any 24 V conversion, filled cassettes and installation/delivery. The separate-component reference remains **P + ฿7,300–10,450**, supplying DC without the station's AC UPS capability. These alternatives replace one another; they are not additive. One-panel proof uses delivered panel price p instead of P; the same station may serve a later array subject to its limits. Include the common window/removal cost only once.
+
+**UPS benefit:** connect the station's AC input to an existing wall outlet and plug selected appliances into its AC outputs. In mains bypass they receive wall power; on an outage the station transfers to its battery. RIVER 3 Plus and DELTA 3 advertise approximately 10 ms / under-10-ms standby UPS switching; this is not zero-transfer-time online UPS operation. Confirm the exact Thai SKU and backed-up load. Solar connects to its separate PV input. Automatic solar priority, mains top-up and backup reserve depend on model/settings; UPS capability alone does not establish solar-first energy savings. Sources: [RIVER UPS FAQ](https://www.ecoflow.com/us/support/faq?category=ecoflow-river-3-plus&page=2), [DELTA UPS FAQ](https://www.ecoflow.com/us/support/faq?category=ecoflow-delta-3-plus).
+
+### Six-panel wiring and installation boundary
+
+**Proposed station wiring: 2S3P**, two panels in each series string, three strings in parallel. Both positive and negative string ends join their respective buses; each string spans one matched pair. This replaces the six-parallel layout only for the station alternative. Existing separate-MPPT diagrams and the implemented level remain the separate-component reference, not a station installation drawing.
+
+| At module standard test conditions | Six parallel, separate-MPPT reference | 2S3P station proposal |
+|---|---|---|
+| Array rated power | 360 W | 360 W |
+| Vmp / Imp | 19 V / 18.96 A | 38 V / 9.48 A |
+| Voc / Isc | 22.8 V / 20.88 A | 45.6 V / 10.44 A |
+
+[DELTA 3's published 11–60 V, 15 A, 500 W input](https://manuals.ecoflow.com/us/product/delta-3-portable-power-station?lang=en_US) accommodates these nominal figures. Final cold Voc, current allowance, wiring, branch protection, connectors and isolation still require the supplied module data. Three panels in series would already give 68.4 V Voc at standard conditions: do not use 3S with these stations. Rewiring does not change the 360 W nameplate total.
+
+[RIVER 3 Plus's published input](https://manuals.ecoflow.com/us/product/river-3-plus?lang=en_US1%2F43) accommodates the nominal 2S3P voltage/current, but its charger remains capped at 220 W. **Ask EcoFlow to confirm that this exact 360 W / 45.6 V Voc / 10.44 A Isc array is permitted, including temperature-adjusted limits and warranty, before purchase.** It is a candidate, not a verified installation. AC70P's 10 A specification is close to operating current and below array Isc; its 500 W label alone does not establish compatibility.
+
+**Energy comparison:** 360 W is rated module power, not continuous balcony output. A 220 W charger would clip only when available charging power exceeds its limit; shade, temperature, battery fullness and loads also matter. The current 190.86 kWh/year net-use illustration is not recalculated for clipping, station standby losses or mains top-up. Do not call the loss 140 W all day or 39% of annual energy. Station-specific annual harvest remains unquantified. Count UPS usefulness separately from electricity-bill payback.
+
+**Existing loads:** use USB directly where suitable. Existing 24 V strips need a correctly sized regulated 24 V converter from the station's DC outlet, or their existing AC adapter. Do not treat a 12 V car outlet or USB-C as a native fixed 24 V supply. Existing solar strings still need voltage/control identification. No new lights are budgeted.
+
+**Connection and approval scope:** wall outlet → station AC input; PV array → station PV input; station outputs → plug-in loads. The station must not feed a wall outlet, distribution board or household circuit. Wall charging/UPS bypass is allowed in this alternative; exporting PV/battery power or operating a generation inverter in parallel with the building supply is excluded. This corrects the earlier blanket wording “no grid connection”: the requirement is no generation backfeed/grid parallel operation.
+
+Will confirms condo juristic-person approval is not required for these windows; it is not an open task or quotation prerequisite. For ordinary plug-in UPS use, no special utility interconnection permission is expected: this is an inference from the manufacturer's standby/bypass arrangement and [MEA's generator-paralleling application scope](https://solarpv.mea.or.th/), not an explicit portable-device permit ruling. The [ERC notification-procedure announcement of 4 April 2025](https://www.erc.or.th/web-upload/200xf869baf82be74c18cc110e974eea8d5c/202504/m_news/9090/3208/file_download/294e20e3e486183044458cf5bc6535f2.pdf), clauses 5(1)(a)–(b), covers generation connected to utility/other networks; it does not by itself prove that every solar installation is free of all filings. No grid-parallel application or condo approval step is added for the plug-in design.
+
+- [x] Compare station prices, UPS benefit and 2S3P nominal calculations.
+- [x] Record Will's window-approval clarification and distinguish wall charging from generation backfeed.
+- [ ] Confirm exact station SKU, permitted array, solar/mains priority, low-load timeout, outage behaviour and final delivered accessory price before purchase.
+
+## Shared rain/solar interface · optimise light and power within 100 mm
+
+**Current recommendation:** one perimeter assembly using the full **100 mm total front-to-back envelope**, with six outer screen carriers and six independently supported inner insert positions. The inner position takes a flat rain insert now and a removable angled solar cassette later. Provide the common seats, lower shoes, positive head catches, joint seals and drainage now; buy only rain inserts initially. Future solar cassettes reuse these interfaces without replacing the perimeter or screen frames. Magnets remain between neighbouring screen carriers; they are not solar supports. No permanent internal mullions are introduced.
+
+This revises the earlier rain-to-screen-carrier clips and outdoor solar cassette. **Screen and insert have separate load paths into the head/sill/perimeter.** Rain-sheet header/footer shoes or edge adapters present the same mounting datums as the future cassette rim; the sheet need not receive a heavy solar frame now. No fixings pass through mesh. Each insert is removable inward with neighbouring inserts fitted. Flat rain inserts and angled solar cassettes are mutually exclusive at each position.
+
+### Operating arrangement and depth allocation
+
+| State | Outer screen position | Inner insert position | Removal / light |
+|---|---|---|---|
+| Normal mesh-only | Screen fitted | Empty | Maximum screened daylight and view |
+| Rain protection | Screen fitted | Flat rain insert | Release head catches; lift from lower shoes and bring insert inward; screen stays fitted |
+| Solar, preferred for output | Screen removed and stored inside | Angled PV cassette, with sealed solid fillers | Vacated front space permits greater tilt and avoids mesh shading; cassette must close rain/insect gaps itself |
+| Solar with screen retained | Screen fitted | Alternative reduced-tilt cassette pose | Optional study, not the preferred output configuration; mesh shading and clearance require separate assessment |
+
+Use Y = 0 at the exterior wall face, increasing inward. The dimensional allocation is a **design target**, not a verified extrusion or hardware order: screen frame/seat within Y0–25; common insert mounting rim near Y30; no installed part outside Y0–100. Screen-removed solar tray may reach forward of its vertical mounting rim into the vacated screen position, but its frontmost corner stays at Y5 or deeper. Reserve Y95–100 at the back and Y0–5 at the front; cable bends, boxes, catches and manufacturing tolerance must fit the remaining allocation. A thicker component reduces the angle; do not silently remove clearances.
+
+**A vertical outer cassette rim with an internally angled tray is preferable to tilting the whole window or mounting rim.** Fixed wedge sides/top/bottom close the gap from rim to tray; a head drip, sealed corners and bottom discharge manage runoff. The top leans inward, so the cells face outward and slightly upward. Its outer rim uses the same rain-insert seats and gasket contact. Final tray span, PV attachment, ventilation, support stiffness, wind rating, rim size and all clearances depend on the actual panel and fabricator section. A 30 mm-thick rigid module cannot use the 20 mm-stack angle unaltered.
+
+### Depth maths and working angles
+
+For a panel/support assembly of length **L** measured along the tilted surface, total normal thickness **T**, and tilt **θ** from vertical:
+
+- Depth used: **D = L sin θ + T cos θ**.
+- Projected height: **H = L cos θ + T sin θ**.
+- With front corner at Y5 and rear design limit Y95: **D ≤ 90 mm**.
+- Maximum geometric tilt: **θmax = asin(90 / √(L² + T²)) − atan(T / L)**, on the small-angle branch.
+- If the screen stays and forces the tray's front corner to Y30 instead, **D ≤ 65 mm**. Hardware at head/sill must be checked separately; the optical gap is not automatically the track width.
+
+| Panel/support length L | Stack T | Geometric max, screen removed | Working angle | Depth D | Furthest rear point | Projected height H |
+|---|---|---|---|---|---|---|
+| Earlier 50 W comparison, 810 mm | 20 mm assumed complete tray stack | 4.963° | **4.8°** | **87.71 mm** | **Y92.71 mm** | 808.83 mm |
+| Selected Invictus 60 W, 885 mm | 20 mm assumed complete tray stack | 4.541° | **4.4°** | **87.84 mm** | **Y92.84 mm** | 883.93 mm |
+| Full-height 1040 mm study; no higher-wattage product assumed | 20 mm | 3.862° | **3.8°** | **88.88 mm** | **Y93.88 mm** | 1039.04 mm |
+
+For example, 810 sin(4.8°) + 20 cos(4.8°) = **87.71 mm**; adding its 5 mm front setback gives **92.71 mm**, within the rear design limit of 95 mm. These angles are conditional upper-working targets, not structurally approved settings. Projected height must fit the cassette's actual aperture plus feet, fillers and retention; the 1040 mm study has particularly little spare height.
+
+| Stack T | 810 mm maximum tilt, no screen / retained screen | 885 mm maximum tilt, no screen / retained screen |
+|---|---|---|
+| 10 mm | 5.672° / 3.895° | 5.189° / 3.564° |
+| 20 mm | 4.963° / 3.187° | 4.541° / 2.916° |
+| 30 mm | 4.254° / 2.479° | 3.892° / 2.268° |
+
+Reference elevations above the opening sill: outer screen starts at Z25; cassette rim/rain insert at Z35; PV tray at Z65 (30 mm above cassette bottom). These are geometric study positions, not measured rail/catch clearances. The 1040 mm study cannot use the same Z65 base: start it at Z35 and confirm edge hardware fits.
+
+The 20 mm allowance includes the panel, support/ribs and any rear equipment occupying that part of the envelope. It is not the thickness of the laminate alone. Use the actual junction-box and cable minimum bend dimensions before choosing an angle. If equipment cannot fit, reduce tilt or move it to a documented edge pocket entirely within the same 100 mm envelope.
+
+![Scaled rain and optimised solar side sections](2026-11-29-balcony-window-level/shared-insert-side-sections.svg)
+
+![3D vertical shared rim and internally angled solar tray](2026-11-29-balcony-window-level/shared-insert-solar-3d.svg)
+
+### Power comparison and what is actually being optimised
+
+Prefer more verified watts in the usable face, unobstructed cells, suitable bypass layout and adequate cooling before pursuing a fraction of a degree. Removing the screen in solar mode addresses both light obstruction and depth. Keep mesh-only as the normal state when daylight/view is the goal: opaque solar modules cannot also provide the rain sheet's transmitted daylight.
+
+New PVGIS calculations use the same location, due-west orientation, ERA5, crystalline silicon, free-standing thermal model and 14% loss as the existing vertical reference. Only tilt and nameplate scaling change. These are **unobstructed plane comparisons**, not forecasts of the new recessed assembly: head ledge, side reveals, wedge shadows, mounting temperature, time fitted, actual output and partial-shade response remain separate. The earlier whole-cassette 3° shading calculation is not a validated correction for this tray geometry. The new simple head-shadow check uses opening head Z1110, panel bottom Z65 and front setback Y5. For a due-west vertical section with solar profile angle α, the highest unshaded surface coordinate is **u = (1110 − 65 − 5 tan α) / (cos θ + sin θ tan α)**; clamp shaded fraction **(L − u)/L** to 0–1. With the stated 350 mm inward soffit, both working candidates have zero direct-beam area shade at profile angles 30°, 45° and 60°. At 75°, the geometric shaded fractions are about **3.19% for 810 mm/4.8°** and **9.64% for 885 mm/4.4°**. These are geometric samples, not annual energy corrections: cell strings/bypass diodes, diffuse sky loss, side shadows and sun direction matter. Thus maximum feasible tilt is a candidate, not proof of the best installed annual yield.
+
+| Actual fitting panel option | Array | Vertical potential / year | Working tilt | Tilted potential / year | Potential tilt gain | At 75% net use |
+|---|---|---|---|---|---|---|
+| Earlier advertised 50 W × six | 300 W, output unverified | 195.94 kWh | 4.8° | **213.50 kWh** | **8.96%** | **160.13 kWh/year** |
+| Selected Invictus 60 W × six | 360 W, sourced price TBD | 235.13 kWh | 4.4° | **254.48 kWh** | **8.23%** | **190.86 kWh/year** |
+
+The 60 W/4.4° option has about **19.2% more modelled annual potential** than 50 W/4.8°, despite its smaller angle, and about **29.9% more** than the former 300 W vertical reference. At the existing planning marginal tariffs, the 75% scenarios are approximately ฿542–775/year and ฿646–923/year respectively. Larger angle does not win over higher power by itself. Compare delivered module/cassette costs before selection; no new solar purchase is authorised or assumed.
+
+Sources and reproducibility: [50 W product](https://ai24shop.com/product/38314); [60 W product/datasheet lead](https://www.smart-cover.gr/en/product/pv-semi-flexible-panel-invictus-srf-me-60-60w-12v-mono-dimensions-885-x-350-x-2-mm/); saved [4.8° PVGIS response](2026-11-29-balcony-window-level/solar-fit/pvgis-4.8.json), [4.4° response](2026-11-29-balcony-window-level/solar-fit/pvgis-4.4.json), [geometry results](2026-11-29-balcony-window-level/solar-fit/geometry.json) and [calculation/diagram generator](2026-11-29-balcony-window-level/build_solar_fit.py). Quoted electrical power does not prove installed performance.
+
+### Tracks, support and quotation
+
+Use a full-depth head/sill/perimeter arrangement with **independent lift-out screen and insert seats**, rather than two roller-running systems as the default. Six panels across cannot all slide clear on only two rows: without extra parking space they stack over one another. Lift-out supports avoid that extra hardware and preserve the depth for tilt. Screen and insert positions remain separate even though they share the outer perimeter frame. Supply positive head retention and lower locating/weight-bearing shoes for each insert; do not rely on magnets or gravity alone against suction. Side joints use removable seals/overlaps, not new fixed mullions. Catch profiles/counts and carrier/insert loads must be specified by the fabricator; lightweight screen clips are not automatically solar-rated.
+
+**Verified track sizes are examples, not selected parts:** Häfele's [Thai catalogue](https://hafelethailand.com/wp-content/uploads/2026/01/AH-DIY-2025_For-web.pdf), printed pages 155/157 (PDF pages 159/161), draws 499.40.072/.073/.074/.076 at **22 mm wide × 22.5 mm high**, and 499.40.042/.043/.044/.046 at **31 mm wide × 33 mm high**. HomePro lists approximately 25 × 25 mm and 32 × 32 mm for corresponding products; use the actual manufacturer section/sample for fit, not rounded retailer dimensions or the internal channel. Catalogue lengths include 2/3/4/6 m; a continuous 3 m piece can be cut to the opening span where suitable. Roller weight capacity is not wind/suction/weather suitability. These door tracks need no purchase in the preferred lift-out design.
+
+Ask for one revised base-window quote including the 100 mm perimeter, separate screen and insert support, common future-solar mounting datums, seals/drainage and current rain-sheet retention. Separately identify the later cost of six solar cassettes, their filled wedges/supports, added rated retention if required, cable provisions and electronics. Existing ฿15,000 window and rain-material amounts remain reference baselines, not confirmation these changes are included. Reserve/mark future cable routes now; do not buy solar hardware or cut unverified PV blanks. Before fabrication the shop must give a section proving seat interchangeability, full depth, inward removal, outward drainage and both load paths. No new carrier set or assumed mounting fee is added to totals without a quote.
+
 ## Mechanical interface and attachment
 
-One revised window quote must cover the eventual carrier, support plate, cassette clips, seals, latches, rail/jamb joints and drainage specification. No separate assumed mounting surcharge or new carrier purchase is included. The four-extra-carrier design is retained only in the cost comparison.
+For the chosen final scope, one revised window quote must cover the 100 mm complete assembly, separate screen/insert supports, common future-solar seats, current rain retention, seals, latches, rail/jamb joints and drainage; future solar trays/wedges/PV and their final rated fittings are separately quoted. No separate assumed mounting surcharge or new carrier purchase is included. The four-extra-carrier design is retained only in the cost comparison.
 
 | Requirement | Installer to demonstrate |
 |---|---|
-| Fixed perimeter | Black powder-coated aluminium, proposed 45 mm depth; complete assembly ≤100 mm inside the exterior wall, no outward projection; suitable anchorage for the 2680 mm span and site wind loads; corrosion-resistant compatible fixings |
+| Fixed perimeter | Black powder-coated aluminium, 100 mm total frame/attachment design envelope; complete assembly ≤100 mm inside the exterior wall, no outward projection; suitable anchorage for the 2680 mm span and site wind loads; corrosion-resistant compatible fixings |
 | Six carriers | Actual seated widths/heights including rebates, overlaps, gasket compression and clearances; interchangeable left/right joint profiles or clearly identified jamb adapters |
-| Removal | Release, lift and tilt inward with full hardware, support plate, PV junction box and cable sweep; a middle carrier removable with neighbours fitted; last-in/first-out order where joints require it |
-| Retention | Each carrier latches independently to continuous head/sill channels; anti-lift and positive outward retention; no reliance on an adjacent carrier |
-| Mesh protection | Secure mesh attachment and no insect/pigeon paths at joints/perimeter; preserve the existing 1 mm maximum-gap requirement. Pet mesh does not establish fall protection |
+| Removal | Screen and inner insert release independently and move inward. A middle screen/insert removes with neighbours fitted. Verify catches, lift, tray, PV junction box, cable sweep and adjacent seal clearance |
+| Carrier to fixed perimeter | Each rigid carrier seats against exterior head/sill stops and is independently secured by accessible mechanical retainers. It removes inward; its wind retention does not depend on neighbouring carriers or their magnets. Actual lift, stop and retainer sections require shop dimensions |
+| Carrier to carrier | Magnetic side joints couple adjacent removable frames for alignment/closure, with compatible joint seals. These magnets do not attach mesh to its frame or mount carriers to the fixed perimeter. Use weather-protected magnets/keepers; confirm joints separate for inward removal without permanent mullions |
+| Mesh protection | Rain-only proposal: independently retained pet mesh outdoors; rain insert behind it, with its own lower shoes and head catches into the fixed perimeter. Allow clearance/thermal movement; no quantified mesh load capacity is assumed. Preserve the existing 1 mm maximum mesh/perimeter-gap requirement; mesh does not establish fall protection |
 | Rain barrier | Complete solar/backing/filler assembly seals all remaining gaps, carrier joints, jambs and perimeter; compatible gaskets and drained sill; head drip, sealed corners and exterior discharge; brush seals alone are insufficient |
-| Proposed solar attachment | Flexible panel → rigid support plate → fixed stops and captive tool-free turn clips → aluminium carrier. Mesh has its own groove and carries no solar load |
+| Proposed solar attachment | Panel → supported angled tray and sealed wedge cassette → common inner insert rim → independent head/sill shoes and positive catches → fixed perimeter. Screen is independently removable; remove it for preferred solar output |
 | Module to plate | Only manufacturer-approved adhesive/bonding or existing mounting holes. Do not drill the solar laminate. Proposed 2 mm aluminium backing and rear ribs are detailed below; manufacturer attachment/thermal requirements and structural suitability remain unverified |
-| Plate to carrier | Fixed padded weight-bearing stops plus captive hand-operated compression catches; proposed eight catch locations. Service fasteners engage aluminium, not mesh. Shop selects rated hardware, locking, engagement and wind suitability; routine swaps require no screw removal |
+| Insert to fixed perimeter | Common lower locating/weight-bearing shoes and accessible positive head catches; screen and insert have independent retention. Catch count, engagement, hardware rating and lift clearance follow shop sections; do not reuse the earlier eight carrier-side-catch layout |
 | Weather proof | All six finished assemblies: agreed pressure-assisted water test at joints, edges and corners, plus verified outward drainage. Spray-only is an initial leak check; no monsoon-performance claim without the agreed test |
+
+**Earlier single-carrier mounting study below:** dimensional and material references only; the current independent insert seats and 100 mm optimisation above supersede its attachment arrangement.
 
 The older 25 mm head lift, 18 mm sill dam, 25 mm outer stop and specific latch/joint sketches are unverified examples, not cutting dimensions. The shop must prove seated/lifted sections, inward removal and drainage. A 45 mm frame depth alone does not prove hardware fit.
 
@@ -46,19 +212,21 @@ The dimensioned elevation distinguishes the measured 2680 × 1110 mm opening, il
 
 ![Six carriers with the proposed narrow panels](2026-11-09-condo-639-balcony-screen-frame/six-solar-layout.svg)
 
-![Proposed removable cassette and captive turn clips](2026-11-09-condo-639-balcony-screen-frame/six-solar-mounting-detail.svg)
+![Current shared rain/solar insert sections](2026-11-29-balcony-window-level/shared-insert-side-sections.svg)
 
-To remove the supported solar assembly: open SW-PV, unplug the isolated branch, bring the whole carrier indoors, release the captive clips by hand on its outdoor face and lift off the supported solar/rain cassette. Mesh stays fitted. Installer must demonstrate a workable sequence. Support plate and fillers may provide the rain barrier if properly selected, sealed and drained; this replaces the separate weather-sheet purchase, not the need for a physical rain barrier.
+To remove the current solar proposal: open SW-PV, unplug the isolated branch, release balcony-accessible insert catches and lift the cassette from its own sill shoes inward. Screen removal is independent; it is normally stored during solar use to free depth and avoid shading. The earlier carrier-first outdoor-face release is superseded. Installer must demonstrate the current sequence. Support plate and fillers may provide the rain barrier if properly selected, sealed and drained; this replaces the separate weather-sheet purchase, not the need for a physical rain barrier.
 
 ### Routine swapping · screens are the normal state
 
-The earlier screw-off strip proposal would be too fiddly for usual mesh-only use. Revise routine release to captive turn clips or quarter-turn catches holding a supported solar/rain cassette. Permanent clip-mounting screws are service fixings; they are not undone for each swap. Handles, actual weight, clip security, panel attachment and seals require the installer’s demonstrated design. Tool-free does not mean the speed or effort is already proved.
+Use captive positive head catches and lower shoes on the independent insert row for routine swaps. Permanent mounting screws are service fixings; they are not undone for each swap. Handles, actual weight, clip security, panel attachment and seals require the installer’s demonstrated design. Tool-free does not mean the speed or effort is already proved.
 
-The current access proposal keeps PV on the outdoor side of the retained mesh: isolate/unplug, bring the whole carrier indoors, release its outdoor-face clips, lift off the cassette, and return the mesh carrier. It does not promise popping the PV off in place through an intact mesh. Direct room-side cassette removal would put mesh in front of the cells unless a different carrier arrangement is designed; that would reduce output and needs a separate performance/sealing check. With all six cassettes removed, the six screens are available normally and the solar cassettes need indoor storage.
+Current access uses independent screen and insert rows as detailed above. Remove screens separately for the preferred solar mode; replace rain inserts with angled cassettes at the same inner seats. Return screens and flat rain inserts when desired. Routine swaps require no perimeter refabrication or removal of neighbouring inserts. Store unused components inside.
 
-![3D mesh-only, fitted cassette and exploded removal views](2026-11-09-condo-639-balcony-screen-frame/six-solar-mounting-3d.svg)
+![Current independent insert and tilted-tray 3D view](2026-11-29-balcony-window-level/shared-insert-solar-3d.svg)
 
-## Removable solar/rain cassette · detailed prototype proposal
+## Earlier carrier-mounted cassette · reference dimensions only
+
+**Superseded mounting topology:** the following plate/rib studies are retained as material references. Their carrier-owned side catches, outdoor mounting and whole-carrier-first removal do not specify the current independent insert row. Current common-rim and internally tilted-tray requirements above govern; do not order their cuts or hardware unchanged.
 
 A cassette is **one rigid backing plate, one solar panel, rear stiffeners and service fittings, lifted as a single unit**. It is not the mesh carrier. The carrier keeps its mesh and owns the perimeter gasket, bottom supports and captive catches. Do not buy six finished cassettes before a full-size prototype proves the interface. This is a proposed fabrication basis for an itemized installer quote, not a released cutting drawing.
 
@@ -119,7 +287,7 @@ The seat datum used in the attachment sections is local to the carrier, not the 
 
 ### Wind and monsoon assessment
 
-**Assessment: this is a workable concept to develop, but it has no demonstrated wind or monsoon performance yet.** The 2 mm backing, two ribs, eight catch locations and 45 mm perimeter depth are proposed geometry, not a storm rating. Sixth-floor exposure, building corners, local gusts and pressure differences across the balcony must be considered in a site-specific design. Check mesh-only, partly populated and all-six-closed states, including the separate side window open/closed; do not assume ventilation eliminates net pressure. No safe wind speed can be assigned from the present drawings. The 99% rain-exclusion statement is Will's goal, not a measured result or defined test criterion.
+**Assessment: this is a workable concept to develop, but it has no demonstrated wind or monsoon performance yet.** The 2 mm backing, two ribs, eight catch locations and 45 mm perimeter depth are proposed geometry, not a storm rating. Sixth-floor exposure, building corners, local gusts and pressure differences across the balcony must be considered in a site-specific design. Check mesh-only, partly populated and all-six-closed states, including the separate side window open/closed; do not assume ventilation eliminates net pressure. No safe wind speed can be assigned from the present drawings. Limited mist/drips are acceptable under the revised rain target; no numerical rejection or leakage criterion has yet been verified.
 
 The small cassette area helps limit the force on each unit, and the solid backing avoids relying on the flexible PV as a rain barrier. Existing good provisions are independent carrier retention, anti-lift, a continuous cassette gasket, a head drip and an outward-drained sill. Their exact sections, load capacity and installed performance remain unproved.
 
@@ -150,12 +318,12 @@ Calculated as force = pressure × area; these are examples, **not selected desig
 2. **Positive retention at both removable interfaces.** Specify locking hand-operated compression catches for cassette-to-carrier and positive latches/anti-lift for carrier-to-perimeter. Select model, grip, fixing engagement, rated capacities and number from the complete load path. Provide secondary captive retention against accidental outward loss, with an inside-accessible release; its attachment and rating must follow a verified load path, not the mesh. Show it on the shop drawing before installation.
 3. **Two-stage rain joints and a drained sill.** Add exterior overlaps/baffles at carrier joints and perimeter, an exterior drainage route behind the outer weather line, and a separate continuous inner compression seal. Provide a sloped sill/pan, sealed end dams, inner upstand, head drip and exterior discharge. State actual channel, outlet and upstand dimensions in the shop section, including intersections and rain running down from above. Keep drains outside the inner seal; do not cut the cassette gasket or introduce a room-side ventilation slot. Do not claim pressure equalization without a designed/tested cavity.
 4. **Prove anchorage and the selected PV attachment.** Record the substrate, anchor type/spacing/edge distances, head/sill support and carrier section/corner strength. Confirm the exact flexible panel can be installed as proposed; if its supplier cannot support exterior fixed mounting, change module/mounting rather than treating the backing as approval. Add compatible corrosion protection and replaceable, UV/weather-rated seals and cable fittings.
-5. **Record a pressure-based acceptance schedule.** A suitably qualified local designer must establish positive/negative service design pressures, structural proof loads, durations/cycling as applicable and deflection limits under the applicable Thai requirements and site exposure. Separately specify the water-test pressure, spray rate, duration and allowable leakage. These are not automatically the same pressure. Require maintained gasket compression, no release/damage, workable removal/refitting after testing and no uncontrolled water on the protected balcony side. Intended water in the exterior drain channel must discharge outdoors without overflow.
+5. **Record a pressure-based acceptance schedule.** A suitably qualified local designer must establish positive/negative service design pressures, structural proof loads, durations/cycling as applicable and deflection limits under the applicable Thai requirements and site exposure. Separately specify the water-test pressure, spray rate, duration and allowable leakage. These are not automatically the same pressure. Require maintained gasket compression, no release/damage, workable removal/refitting after testing and bulk rain exclusion with measured limited mist/drips assessed against the revised tolerance. Structural retention remains a separate requirement. Intended water in the exterior drain channel must discharge outdoors without overflow.
 
 | Verification | Evidence required |
 |---|---|
 | Representative full-size sample | Agreed positive and negative distributed-load test or applicable tested-system evidence/calculation covering the actual plate, ribs, catches, corners, latches and supports; inspect PV attachment, distortion and seal contact. Hand pushing or hanging a weight is not an equivalent distributed-pressure test |
-| Complete six-position installation | Check the middle joints, end jambs, head, sill and all intersections. Pressure-assisted water testing at the agreed pressure and duration is needed for a monsoon-performance claim. A hose/spray-only test is a useful initial leak diagnostic, not evidence of wind-driven-rain resistance |
+| Complete six-position installation | Check the middle joints, end jambs, head, sill and all intersections. Use water testing with an agreed pressure difference to quantify driving-rain performance where required. Collect and assess admitted water against the revised limited-wetting target. Hose/spray-only testing is a useful comparison/diagnostic and does not establish a gust/rain rating |
 | Repeated use | Recheck retention and water performance after an agreed set of remove/refit and latch cycles; verify debris-free drains and replaceable seals. Any new stiffener, safety restraint or baffle must preserve the demonstrated inward-removal sequence |
 | Away-use release | All six cassettes seated, locks engaged, drainage clear, cables/entries intact and the agreed installed tests recorded. No reliance on Will removing panels when a storm arrives; the intended unattended system must withstand its specified conditions |
 
@@ -165,9 +333,51 @@ Include the agreed storm-support, retention, joint/drainage and test scope in th
 
 ### Perforated backing and full-face custom solar options
 
-**Perforation:** an actually air-permeable panel can experience lower wind force, but holes in the backing do not establish a reduction for this cassette. The current PV covers 0.2673 m², about 61% of the proposed 0.4351 m² backing. Holes behind a flush-mounted solid module have no direct through-air path; any lateral flow behind a spaced module needs a designed cavity. Open holes in the exposed remainder admit wind-driven rain. If a solid secondary rain barrier is added, it still needs a load path and pressure design. Perforation also changes backing stiffness and fastening capacity. A full-face solid PV module would obstruct still more of the potential flow area.
+**Recommended rain-only fastening concept:** keep the plastic pet mesh fixed in its own rigid carrier. Couple neighbouring carrier edges with magnetic side joints, and mechanically retain each carrier in the fixed perimeter independently. Place the rain sheet on the balcony side of the mesh. Use captive hand-turn clips with broad bearing pads, a supported lower edge, and the carrier's exterior receiving stop/overlap. The screen remains outside as the additional outward barrier. Allow thermal movement and enough separation to avoid rubbing/crushing. Demonstrate the seated arrangement and inward-only routine removal; no breakaway release is intended.
 
-**Recommendation:** retain the solid rain barrier for the present unattended-use requirement. A perforated support is an alternative only with a separately designed and tested rain barrier/cavity; do not credit an assumed load reduction or weaken the present plate by drilling holes. This is not permission to perforate the solar laminate. [Wind-tunnel research on genuinely porous plates](https://doi.org/10.1016/j.engstruct.2026.123405) finds decreasing forces with increasing porosity, with direction-dependent effects; those results do not supply a reduction factor for this installed PV/window assembly.
+**Three distinct connections:** magnetic joints connect neighbouring carriers; mechanical retainers secure each carrier to the fixed head/sill/perimeter; hand-turn clips retain a rain sheet within its own carrier. Magnets are not proposed as mesh attachment or the sole means of retaining a carrier in the opening. Keep these functions separate in the shop section and price the actual hardware once. Everything stays inside the exterior wall and within 100 mm total depth.
+
+**Routine removal is inward from the balcony:** support the sheet, release its room-side clips and bring it into the balcony; leave the screen carrier fitted. Demonstrate that outward removal is blocked by the fitted screen/frame and that all routine releases are accessible indoors. This is a layout/containment requirement, not a deliberate weak-clip or breakaway design. The screen is an outward barrier; its presence alone does not assign a wind-load capacity to the combined assembly.
+
+**Why this is the recommended arrangement:** the normal state is mesh only, so rain sheets should release inward by hand without removing the carrier or undoing service screws. Captive turn clips suit that use and are familiar to the fabricator. Continuous removable glazing beads are an alternative when continuous edge capture is needed, but are generally less convenient for repeated changes; final clip/pad layout must still support the selected sheet adequately. The rain-only clips are separate from the optional solar-cassette hardware; no fixed clip count or surcharge is assumed.
+
+**What the mesh does:** it stays outside the rain sheet as an outward barrier and may intercept some drops. Its wind-load capacity and pressure reduction are unverified; no numerical structural credit is assigned to it. Check the polycarbonate, four-edge retention and carrier for the required wind load independently. Small, framed multiwall panels can carry wind loads when appropriately specified; a 6 mm label alone does not establish the capacity of the selected brand, span and clamp detail. [Palram's manufacturer guide, pp. 4–5](https://industriesfm.com/wp-content/uploads/2024/04/SUNLITE-Technical-Installation-Guide.pdf) illustrates four-sided support and product-specific load/span tables; those ratings must not be transferred to SUNSHIELD/Lazada material or a perforated sheet.
+
+**Material recommendation:** use plain UV-protected 6 mm hollow sheet as the first rain-only quotation candidate, matching the existing price comparison. Do not perforate the six base sheets. Have the fabricator confirm the actual grade, span, edge engagement and clip support; nominal thickness alone is not a wind rating.
+
+**Solid, single-skin UV-protected polycarbonate is the preferred material for the separate hole trial:** there are no hollow channels to open or collect water/dirt, and only one sheet thickness must be perforated. This is a prototype material preference, not a final thickness or strength rating. Obtain load/span guidance for the actual solid grade, edge capture and perforated condition; thinner solid sheet is not automatically as stiff as a thicker hollow panel. The retained HomePro/Lazada hollow-sheet prices do not price this solid alternative.
+
+**Minute holes are now a prototype option**, because limited mist/drips are acceptable. The aim is to pass some air while shedding most water; no force-reduction or leakage percentage is verified. Hole diameter alone is insufficient: total open area, sheet thickness/skins, mesh, downstream openings and gust response affect airflow/pressure. For a square hole grid, open fraction = πd²/(4p²):
+
+| Illustrative hole diameter / pitch | Open area | Approximate holes per 418.3 × 1040 mm sheet, before solid margins |
+|---|---|---|
+| 0.5 mm / 5 mm | 0.79% | 17,400 |
+| 0.5 mm / 2 mm | 4.91% | 108,800 |
+| 1.0 mm / 4 mm | 4.91% | 27,200 |
+
+These are geometric examples, not drilling specifications or wind-load reductions. Many minute holes can require expensive fabrication; six sheets would multiply those counts by six. Sparse holes may pass too little air quickly enough to materially relieve a gust; a denser pattern also changes stiffness and water entry. No assumption of “5% holes = 5% less force” is made.
+
+### Rain ingress evidence and gust relief
+
+Small holes can sometimes resist water through surface-tension effects, but wetting, water films, impacts and pressure can cause entry. [Experiments on holes in vertical polycarbonate](https://biblio.ugent.be/publication/2153203) found entry thresholds depend on hole geometry and water contact angle under pressure/spray; this does not establish performance for 0.5 mm holes or this two-layer assembly. In hollow sheet, drilling opens the internal channels and may admit retained water/dirt; assess channel drainage/drying and obtain the selected sheet maker's advice. Palram's guide explains downward flute orientation and condensation drainage; its standard-sheet tables do not rate a drilled pattern.
+
+**Key research finding — wet holes may stop venting:** [NRC Construction Technology Update 34, p. 3](https://publications.gc.ca/collections/collection_2008/nrc-cnrc/NR25-2-34E.pdf) warns about water bridging at small drainage/vent openings and recommends larger protected openings in its wall context. This is evidence of a failure mechanism, not a direction to make 10 mm holes in this window. A wet meniscus that restricts water can also obstruct airflow; assess ventilation when wet, not only dry. Do not count the same hole as continuously air-open and water-blocked without measurement.
+
+**Pressure relief is an assembly effect:** [NRC CTU 17](https://publications.gc.ca/collections/collection_2008/nrc-cnrc/NR25-2-17E.pdf) identifies vent resistance/area, enclosed volume, stiffness, leakage and dynamic pressure as relevant. Its controlled cavity/air-barrier system is different from pet mesh plus one perforated sheet facing a balcony. No NRC sizing ratio or pressure reduction is applied here. Check dry/wet pressure on both sides, plus the separate side window and apartment openings open/closed; do not assume a 5% open area means a 5% force reduction. The mesh is not an airtight back wall or a reliable structural brace.
+
+**Drops larger than holes can still penetrate:** [Lorenceau and Quere, experimental study](https://researchportal.ip-paris.fr/en/publications/drops-impacting-a-sieve/) found drop capture at low impact speed and ejection through small holes above an impact threshold. Together with the vertical-polycarbonate experiments, this supports a tradeoff to measure, not a universal water-blocking diameter. No guaranteed rain rejection, admitted water volume or gust rating was found for this exact mesh/solid-sheet design.
+
+**Manufacturing matters:** [HighLine polycarbonate drilling guidance](https://highlinepc.com/drilling-holes-in-polycarbonate-sheet/) emphasizes backing/support, heat control and avoiding local stress and overtightening; its ordinary drilling guidance does not verify tens of thousands of submillimetre holes. [Palram's solid-sheet product guidance](https://www.palram.com/product/palsun-polycarbonate-flat-sheets/) allows some laser processing; its [technical manual](https://www.polymerlandstore.com/pdf/monolitico/palsun/PALSUN_Technical_Manual.pdf), laser-cutting section, describes edge discoloration/stress and post-treatment considerations. A laser-cutting service must demonstrate clean holes in the actual outdoor grade and thickness, with no cracks, charring or unacceptable coating damage. Do not assume ordinary acrylic-laser work is equivalent.
+
+### Rain-panel prototype and procurement
+
+**Useful local source:** [SPS Trading solid-sheet range](https://spstrading-th.com/solidsheet/), [LINE @spstrading](https://line.me/R/ti/p/%40spstrading), 084-541-4818 / 084-541-4822. It advertises solid polycarbonate in several gauges, UV protection depending on brand, 1.22 m width and cut-to-length supply in roll/sheet formats. **Perforation capability and price are not verified.**
+
+**Potential waste saving with solid sheet:** unlike hollow sheet, it has no flute orientation. For the illustrative 418.3 × 1040 mm blank, rotate the 1040 mm dimension across a 1220 mm roll and place six 418.3 mm strips along its length. Six strips total about 2510 mm; allowing six 3 mm kerfs and 10 mm combined trim needs about 2538 mm. Therefore request a price for roughly **1.22 × 2.55–2.60 m**. This is an optional solid-roll geometry calculation, separate from the HomePro/Lazada base purchasing options. Available roll gauges, minimum sell length, trim/kerf and final rebate sizes must be confirmed. Material area would be about 3.11–3.17 m² instead of 5.95 m², but solid's different unit price may offset the saving. Do not use the hollow-sheet retail price as a solid-sheet quote.
+
+**Recommended next step:** obtain the unperforated sheet's supported load/span information and compare a plain solid-sheet offcut, with the actual mesh in front, against perforated offcuts of the same material. Include both 0.5 mm/2 mm and 1 mm/4 mm grids as equal-porosity research samples if fabrication is feasible, not final drilling specifications. A small sheltered/baffled vent area can be compared as another research option, with all parts inside the 100 mm envelope and exterior wall face. Keep the same spray/air conditions and record water collected behind each sample, airflow and pressure difference when dry and wet if measurable, hole blockage, drying, edge condition and machining cost. A desk fan/spray demonstration is comparative only and cannot establish a sixth-floor gust rating. Scale up only after useful airflow, acceptable wetting, fabrication cost and sheet retention are demonstrated; test structural retention separately on the full-sized carrier. Small incidental wetting is allowed; no assumption is made that evaporation will keep pace with repeated rain.
+
+**Optional solar backing is separate:** the current PV covers about 61% of the aluminium backing. Flush PV blocks holes behind it, so the rain-only experiment cannot be credited to that solar cassette. Retain the solid solar-backing proposal pending a separate supported design. [Research on genuinely porous plates](https://doi.org/10.1016/j.engstruct.2026.123405) does not supply a load-reduction factor for either installed window arrangement. Never drill the solar laminate.
 
 **Full-face solar:** seek six identical modules covering most of each carrier's useful face, rather than one large panel across the whole balcony. The assumed 438.3 × 1060 mm carrier envelope has about **398.3 × 1020 mm visible clear face**. Neither this visible size, the 418.3 × 1040 mm proposed backing nor the full 2680 × 1110 mm opening is a released solar order size. Ask the supplier to propose the largest practical module with its required inactive borders, support/retention zones, edge seal, thermal/assembly clearance and cable envelope. Agree the panel and installer section together before a final dimensional order.
 
@@ -185,11 +395,13 @@ Research checked 29 November 2026. Public claims and contacts are verified as no
 | **Sungold Solar · China / Indonesia** · [contact form](https://www.sungoldsolar.com/contact-us/); +86 755-2968 5821 ext. 815 or 881 | [Manufacturer FAQ](https://www.sungoldsolar.com/support/solar-panel-frequently-asked-questions/) explicitly confirms custom dimensions, cell layout/connectors and sample enquiries. **No official LINE contact verified** | MOQ project dependent; FAQ gives typical custom production 25–40 business days after design/deposit, plus shipping; confirm applicability to six units |
 | **Newlight Energy · Xiamen, China** · sales@xmnewlight.com; +86 592-6890877; [custom enquiry](https://www.xmnewlight.com/custom) | Manufacturer explicitly advertises custom overall dimensions, flexible/lightweight constructions and prototype development. **No official LINE contact verified** | Quote required; six-piece MOQ, prototype fees, delivery and tested construction unconfirmed |
 
-**Ask each supplier for:** six identical modules, separately priced one-sample-then-five and all-six orders; nearest suitable standard-size alternative; proposed overall dimensions, active-cell/border layout, thickness, finished mass and rear box/cable dimensions; Pmax/Vmp/Voc/Imp/Isc and temperature coefficients; bypass arrangement and partial-shade response; approved vertical mounting/support/clamping/adhesive and ventilation; positive/negative mechanical load ratings and applicable test documents; outdoor/UV durability, connector/gland water rating, module edge sealing, warranty; MOQ, design/tooling/sample charges, VAT, delivery to Bangkok and lead time. Standalone battery/MPPT DC use supplies regulated 12 V and 24 V loads, with no inverter or grid connection; request raw PV output, not USB-only or a built-in charge controller. Weather-infill suitability must be explicitly addressed if the module is proposed to replace the solid backing.
+**Ask each supplier for:** six identical modules, separately priced one-sample-then-five and all-six orders; nearest suitable standard-size alternative; proposed overall dimensions, active-cell/border layout, thickness, finished mass and rear box/cable dimensions; Pmax/Vmp/Voc/Imp/Isc and temperature coefficients; bypass arrangement and partial-shade response; approved vertical mounting/support/clamping/adhesive and ventilation; positive/negative mechanical load ratings and applicable test documents; outdoor/UV durability, connector/gland water rating, module edge sealing, warranty; MOQ, design/tooling/sample charges, VAT, delivery to Bangkok and lead time. Standalone battery/MPPT DC use supplies regulated 12 V and 24 V loads, or a portable power station with optional AC UPS/wall charging, without generation backfeed; request raw PV output, not USB-only or a built-in charge controller. Weather-infill suitability must be explicitly addressed if the module is proposed to replace the solid backing.
 
 Use this [Thai LINE enquiry](2026-11-09-condo-639-balcony-screen-frame/custom-solar-line-enquiry-th.txt) for first contact. These are suppliers for Will to contact, not messages already sent. Existing price totals stay unchanged until comparable written quotations and installer sections are available.
 
 ### Angled solar generation comparison
+
+**Earlier whole-cassette study, retained for comparison only.** The current 100 mm optimisation above supersedes this mounting geometry. Saved energy results remain useful plane-angle comparisons; the old shade model is not the correction for the new internal tray.
 
 **Restored inward-tilt option, within a hard 100 mm assembly depth.** Nothing may project beyond the exterior wall face, including PV, backing, catches, trim and rain baffles. All angling is inward within that depth. The older 8.7° and 20° examples require 157 and 356 mm of horizontal shift alone and are excluded. The current vertical 45 mm frame remains the reference; an angled version needs a revised, demonstrated section within 100 mm.
 
@@ -239,11 +451,9 @@ Moving the main panel down could make room for a smaller upper module. The illus
 
 ## Solar and electrical design
 
-Current module candidate: [AI24Shop exact panel-only variant, 810*330 50w 18v rear usb+dc interface](https://ai24shop.com/product/38314). Six units advertise 300 W. Will's checkout shows ฿3,156 for modules plus ฿439 shipping, **฿3,595 delivered <small>≈$103</small>**, with quoted delivery 5–10 days. This is checkout evidence, not an order confirmation. The controller-bundled variant is unnecessary for the shared-controller concept.
+**Current proposed module:** [Invictus SRF-ME-60](https://www.smart-cover.gr/en/product/pv-semi-flexible-panel-invictus-srf-me-60-60w-12v-mono-dimensions-885-x-350-x-2-mm/), 350 × 885 × 2 mm, 60 W; six panels total 360 W (6P for the separate MPPT reference, proposed 2S3P for the station alternative). See the selected-panel price evidence above. The earlier AI24Shop price is not the price for this panel. The selected unit uses raw PV through MC4 leads and one shared MPPT; no bundled per-panel controllers. Verify full stack, approved mounting and thermal/voltage requirements.
 
-**Unresolved panel data:** the listing's operating/open-circuit voltage and generic short-circuit-current figures are inconsistent. Obtain the exact variant's raw DC output circuit, Vmp, Voc, Isc, polarity, connector, reverse-current/fuse limits, outdoor rating and mounting instructions. Do not substitute the NS THAI panel's electrical data. Six-parallel wiring remains conditional on that evidence; do not combine USB outputs or per-panel charge-controller outputs.
-
-Use a standalone 12.8 V battery bank with BMS for LiFePO4, one shared MPPT, protected positive/negative buses, external load cutoff and independent regulated 12 V and 24 V converters. No inverter or connection supplying household mains/grid wiring. Battery is purchased through the Thailand market, not brought by Max. Capacity follows load watts, hours, reserve and allowed charging current; six PV modules do not automatically require more batteries.
+Use a standalone 12.8 V battery bank with BMS for LiFePO4, one shared MPPT, protected positive/negative buses, external load cutoff and independent regulated 12 V and 24 V converters. This separate-component option has no inverter. The station alternative includes an internal AC inverter for plug-in loads and may take wall power at its AC input; neither option supplies household mains/grid wiring. Battery is purchased through the Thailand market, not brought by Max. Capacity follows load watts, hours, reserve and allowed charging current; six PV modules do not automatically require more batteries.
 
 ### MPPT controller verified reference
 
@@ -280,53 +490,44 @@ Illuminated panel wiring upstream of SW-PV still carries open-circuit voltage. R
 
 ## Installer confirmation and three-stage pricing
 
-Planning exchange rate: ฿35 per US$1. Public prices/allowances are not Will's discounted checkout prices. Unknown quotes are not zero. R is the change from the earlier ฿15,000 six-frame quote; I is installation if extra; L and D are labour and unpriced delivery/tax. Backing, fillers, rain seals and final mechanical support belong in the revised window quote R. Separate polycarbonate purchases and an automatic ฿6,000 extra-carrier purchase are removed.
+### Stage 1 · Base window and rain inserts; common solar-ready interface
 
-### Stage 1 · Revised base window, mesh and rain-barrier provision
-
-| Installer item | Known earlier amount / quote status |
+| Installer item | Reference / quote status |
 |---|---|
-| Main window and six plastic-pet-mesh carriers | ฿15,000 <small>≈$429</small>; final specification repriced as R |
+| Six independent screens, 100 mm total perimeter and common inner insert seats | Earlier window quote ฿15,000 <small>≈$429</small>; revised scope and price R required |
 | Existing awning removal | ฿1,500 <small>≈$43</small> |
-| Backing/support plates, fillers, cassette clips, carrier seals and drainage | Include final agreed scope in revised window quote R; not assumed free |
-| New-window installation | Included or extra I: installer to confirm |
+| New-window installation | Included or extra I: confirm |
+| Rain sheets | HomePro two-sheet benchmark ฿1,718 <small>≈$49</small>; Lazada earlier example ฿900 <small>≈$26</small>, exact checkout pending |
 
-**Known stage 1 baseline: ฿16,500 <small>≈$471</small> + R + I.** No separate polycarbonate-sheet allowance. Stage 1 alone is not a claim that the unfinished solar/rain assembly already excludes rain. A mesh-only opening remains unsuitable for away-use rain protection until all required barriers are installed and tested.
+Known window/removal baseline **฿16,500 <small>≈$471</small> + R + I**. Common insert shoes/catches, seals and drainage belong in the revised base quote. Later filled solar cassettes are a separate quote; do not assume the original price includes them.
 
-### Stage 2 · One populated carrier and complete minimum DC proof
+### Stage 2 · One Invictus 60 W cassette and complete minimum DC proof
 
-| Purchase | Allowance | Source / basis |
-|---|---|---|
-| One narrow 50 W panel | ฿526 <small>≈$15</small> | [Panel-only variant; proof-order delivery unknown](https://ai24shop.com/product/38314) |
-| Shared 40 A-class MPPT | ฿1,500–2,500 <small>≈$43–71</small> | [Generic allowance, not a verified EPEVER price; compare China quote](https://www.epever.com/wp-content/uploads/2024/01/XTRA-N-G3-BLE-Manual-EN-V1.8.pdf) |
-| Small 12 V 20 Ah AGM proof battery | ฿725–1,100 <small>≈$21–31</small> | [Verify actual AGM SKU, charge profile/current and controller limit; not a lithium selection](https://www.lazada.co.th/tag/lithium-battery-12v-20ah/) |
-| Regulated 12 V buck–boost | ฿250–500 <small>≈$7–14</small> | [Size input range, continuous watts and cooling to loads](https://www.lazada.co.th/tag/automatic-buck-boost-converter-module/) |
-| Regulated 24 V boost | ฿300–650 <small>≈$9–19</small> | [Shared 12.8 V battery input; verify supported loads](https://www.lazada.co.th/tag/dc-to-dc-12/) |
-| Starter wiring/protection allowance | ฿300–600 <small>≈$9–17</small> | [Only an allowance: price the complete fuses, isolators, buses, LVD, SPD, enclosure and connectors before ordering](https://www.lazada.co.th/tag/house-fuse-box/) |
-| Small DC proof lights/test loads | ฿100–250 <small>≈$3–7</small> | [Both outputs tested after dark; room-lighting quantity not specified](https://www.homepro.co.th/m/search?q=led+light+strip) |
+Let **p** be the delivered price of one exact Invictus SRF-ME-60 and **P** the delivered six-panel quote. Greek retail is €69.60 per panel, approximately ฿2,588 <small>≈$74</small>, before Thailand freight/import costs; do not substitute the old 50 W checkout.
 
-**Stage 2 equipment allowance: ฿3,701–6,126 <small>≈$106–175</small> + L2 + D2.** D2 includes unpriced proof-order delivery/tax. Uses one shared MPPT from the outset; do not add a temporary PWM controller or charge for a second controller later. Mechanical support is in the revised window quote. A complete proof includes fitting/removal, charging, battery storage, regulated 12 V and 24 V, protected circuits and small-light operation after dark. Unpopulated positions remain mesh-only, so this proof does not establish full-opening rain exclusion. A very small battery is usable only if its charge-current limit and test loads are verified.
+| Additional equipment | Allowance / source basis |
+|---|---|
+| Shared 40 A MPPT | ฿1,500–2,500 <small>≈$43–71</small>; generic allowance, compare Max's quote |
+| Small AGM proof battery, only with safe charge limit | ฿725–1,100 <small>≈$21–31</small>; verify exact unit |
+| Regulated 12 V buck–boost | ฿250–500 <small>≈$7–14</small> |
+| Regulated 24 V boost | ฿300–650 <small>≈$9–19</small> |
+| Starter wiring/protection | ฿300–600 <small>≈$9–17</small>; complete BOM still unpriced |
 
-### Stage 3 · Populate the other five carriers; upgrade only what is needed
+Proof hardware allowance **฿3,075–5,350 <small>≈$88–153</small> + p**, plus one finished cassette, installation and other delivery/tax. Existing 24 V LED strips are reused with no new-light purchase. Solar-powered strings remain voltage/control-TBD. A loaded 12 V demonstration needs a compatible existing load. Proof includes charging, storage, isolation and battery-fed operation after dark, not just panel output.
 
-| Purchase | Allowance | Source / basis |
-|---|---|---|
-| Five further narrow 50 W modules | ฿2,630 <small>≈$75</small> | [Reuse carriers and MPPT; split-order delivery unknown](https://ai24shop.com/product/38314) |
-| Extra wiring/protection allowance | ฿700–1,200 <small>≈$20–34</small> | [Increment beyond proof, including added protected PV branches; complete BOM price still open](https://www.lazada.co.th/tag/house-fuse-box/) |
+### Stage 3 · Five more Invictus cassettes and conditional storage change
 
-**Stage 3 before storage change: ฿3,330–3,830 <small>≈$95–109</small> + L3 + D3.** Reuse all six base carriers, shared MPPT and existing DC converters. No new solar-carrier set is purchased.
+Five further exact modules and five filled cassettes: **quote required**. Extra wiring/protection allowance **฿700–1,200 <small>≈$20–34</small>**. Conditional AGM replacement by one 12.8 V 50 Ah LiFePO4/BMS pack **฿4,250–5,000 <small>≈$121–143</small>**, bought through the Thailand market. Do not parallel unlike chemistries. More panels alone do not determine storage capacity; use actual loads and charging limits.
 
-[Conditional battery replacement](https://www.lazada.co.th/products/pdp-i5706343045.html): **฿4,250–5,000 <small>≈$121–143</small>**, example one 12.8 V 50 Ah LiFePO4 pack with BMS, bought through the Thailand market. Replace the AGM; do not parallel the chemistries. More PV alone does not dictate more storage. Keep the AGM only with suitable charging limits and sufficient capacity. Verify the replacement battery's permitted charging current. **Stage 3 with this replacement allowance: ฿7,580–8,830 <small>≈$217–252</small> + L3 + D3.**
+### Cumulative planning totals · selected 360 W system
 
-### Cumulative planning totals
+| Scope | Equipment allowance, before solar-cassette fabrication/labour and other delivery/tax |
+|---|---|
+| Staged AGM proof then LiFePO4 replacement | **P + ฿8,025–11,550** |
+| Direct to one LiFePO4 pack; avoid temporary AGM purchase | **P + ฿7,300–10,450** |
+| Window/removal plus direct-to-LiFePO4 equipment | **P + ฿23,800–26,950 + R + I**, plus filled-cassette quote and other labour/delivery |
 
-| Scope | Known/allowance total | Additional unknowns |
-|---|---|---|
-| Stage 1 + one-panel complete proof | ฿20,201–22,626 <small>≈$577–646</small> | R + I + L2 + D2 |
-| All six populated, before conditional battery replacement | ฿23,531–26,456 <small>≈$672–756</small> | R + I + L2 + L3 + D2 + D3 |
-| All six populated, including battery replacement allowance | ฿27,781–31,456 <small>≈$794–899</small> | R + I + L2 + L3 + D2 + D3 |
-
-**Known six-panel checkout alternative:** if all six panels are bought in the single checkout already shown, panel cost is ฿3,595 <small>≈$103</small> delivered, including its ฿439 shipping. Buy five early and store them during proof; do not buy them again in stage 3. Using that checkout, full-window + all-six equipment + conditional battery replacement becomes **฿28,220–31,895 <small>≈$806–911</small> + R + I + L2 + L3 + other equipment delivery/tax**. Do not add PV delivery again. Split-order delivery may differ. These are incomplete planning allowances, not a ready-to-order verified kit; complete protection/BOM pricing remains open.
+P remains a delivered quote, not zero. At the Greek VAT-inclusive six-panel shelf reference of approximately ฿15,525 <small>≈$444</small>, direct solar/DC equipment illustrates **฿22,825–25,975 <small>≈$652–742</small>**, before Thailand freight/import and the other unknowns. The earlier 50 W kit totals are not the selected system's cost. Shared revised-window items are charged once, not repeated as a guessed mounting fee. Electronics remain allowances until the complete BOM is verified.
 
 ## Solar layout comparison
 
@@ -349,7 +550,37 @@ Sources: [Lumira 30 W listed price and dimensions](https://www.thaisolarsystem.c
 
 The previously recorded eight-module discounted checkout would make the four-carrier alternative **฿8,740 <small>≈$250</small>** including its approximate carrier cost; that historical checkout is not a current offer. The six-carrier Lumira panel cost is **฿8,260–11,060 <small>≈$236–316</small>** below the four-carrier budget comparison, before differences in the revised window quotes. All options still need battery-backed regulated 12 V / 24 V electronics and wiring; these are excluded from this table. Rated-output percentages assume comparable exposure and do not establish delivered daily energy.
 
+### Validated panel-size comparison
+
+Catalogue/datasheet existence and nominal geometric fit checked 29 November 2026. A fitting outline is not approval of the complete mounting, connector clearance or wind/rain assembly. The usable face remains approximately **398.33 W × 1020 H mm**, pending installer measurement. Only an actual documented fitting product earns an upgrade column; 80/90/100 W custom targets are not established products for this opening.
+
+| Comparison | Current narrow retail reference | Documented fitting upgrade |
+|---|---|---|
+| Product | AI24Shop 810*330 50w 18v rear usb+dc interface | **Invictus SRF-ME-60**; linked datasheet filename uses SRF_MH_60: confirm supplied designation |
+| Rated output per carrier | Advertised 50 W; electrical data inconsistent | **60 W at STC**, documented supplier-hosted product datasheet; not independently tested |
+| Module W × H × thickness | 330 × 810 mm; thickness unconfirmed | **350 × 885 × 2 mm** |
+| Nominal total spare width / height | 68.33 / 210 mm | **48.33 / 135 mm**; mounting and cables must fit within these allowances |
+| Six-module nameplate | 300 W, unverified | **360 W (+20%)** |
+| Module efficiency from overall outline | 18.7%, if advertised output is accurate | **19.4%**; datasheet's >23% is cell efficiency, not module efficiency |
+| Model potential / year | 195.94 kWh | **235.13 kWh** |
+| Usable energy / year at 75% net use | 146.96 kWh | **176.35 kWh** |
+| Annual displaced-electricity value | ฿497–711 | **฿597–853**; approximately ฿99–142/year more |
+| Delivered six-panel price | ฿3,595 <small>≈$103</small>, Will's earlier checkout | **TBD**: Thailand supply/import, tax and delivery unconfirmed |
+| Direct-to-LiFePO4 electronics/storage allowance, excluding panels | ฿7,300–10,450 <small>≈$209–299</small> | Same initial allowance for comparison; final compatibility/BOM still required |
+| Total solar/DC equipment | ฿10,895–14,045 <small>≈$311–401</small>, incomplete allowance | **TBD: delivered six-panel quote + electronics/storage** |
+| Premium over two-sheet rain-material benchmark | ฿9,177–12,327 <small>≈$262–352</small>, plus mechanical differences | **TBD: total solar/DC equipment − ฿1,718**, plus solar-minus-rain mechanical/labour differences |
+| Sourcing / technical source | [AI24Shop exact variant](https://ai24shop.com/product/38314) | [Product listing](https://www.smart-cover.gr/en/product/pv-semi-flexible-panel-invictus-srf-me-60-60w-12v-mono-dimensions-885-x-350-x-2-mm/) · [60 W product datasheet](https://www.smart-cover.gr/wp-content/uploads/2026/10/INVICTUS_SRF_MH_60_HMIEFKAMPTO_PANEL_60W.pdf) |
+
+The Invictus listing establishes an offered product in Greece, manufactured in China; it is **not a confirmed Thai purchase route**. Keep its delivered price TBD rather than use a foreign shelf price as the amount Will would pay. Datasheet: Vmp 19 V, Imp 3.16 A, Voc 22.8 V, Isc 3.48 A, mass 0.8 kg, MC4 leads. Confirm exact product designation, rear connection envelope and approved supported mounting before selection. Recheck array wiring, cold Voc, PV current, battery charging limit and protection; 360 W alone does not exceed the reference controller's 520 W rating for a 12 V battery.
+
+Energy columns scale the existing west-facing vertical PVGIS reference by rated power, with identical 75% net use and planning tariffs. They do not incorporate a new panel-specific shading model or prove the advertised output. Additional time in mesh-only mode reduces generation. The 20% gain is modest and must be weighed against the delivered price.
+
+**Higher-output leads excluded from upgrade columns:** [Sungold SGM2-90W](https://www.sungoldsolar.com/wp-content/uploads/2024/01/SGM2-90W.pdf), 590 × 815 × 30 mm, is too wide; [AHONY narrow 100 W](https://www.ahonypower.com/Narrow-Slim-100w-Back-Contact-Flexible-Solar-Panel-no-gridline-solar-panels-hpbc-flexible-for-Marine-RV-Trailer-BoatCabin-Van-Car-Uneven-Surfaces-12V-photovoltaic-panels-pd148036838.html), 400 × 1150 × 3 mm, exceeds both face dimensions; [Singfo SFM60W](https://www.singfo-solar.com/customized-solar-panels-20w-380w/26.html), 400 × 800 × 17 mm, is 1.67 mm too wide for the current clear face. These are not fitting alternatives without revising the carrier. No fitting 80, 90 or 100 W product was validated in this search; bespoke capability alone does not establish those outputs in our dimensions.
+
 ## Updated generation, value and payback
+
+**Earlier 50 W/300 W financial benchmark only:** selected 60 W/360 W geometry and price evidence are above. No selected-system payback is established without delivered pricing and installed shading/use.
+
 
 A fresh [PVGIS 5.3 API calculation](https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=13.70&lon=100.55&peakpower=0.3&loss=14&angle=90&aspect=90&pvtechchoice=crystSi&mountingplace=free&raddatabase=PVGIS-ERA5&outputformat=json) gives **195.94 kWh/year for 300 W**, approximately **0.54 kWh/day averaged over a year**, before additional off-grid storage/conversion losses or unused generation. This replaces the old 400 W / 268 kWh-year statement as the current design estimate. Saved [API response](2026-11-09-condo-639-balcony-screen-frame/pvgis-300w-west-vertical.json) and [calculation script](2026-11-09-condo-639-balcony-screen-frame/build_energy_estimates.py) make the assumptions reproducible.
 
@@ -358,7 +589,7 @@ Inputs: 13.70° N, 100.55° E; vertical (90° tilt), due west (PVGIS aspect +90�
 | Layout | Advertised nameplate | Model potential / year | Average potential / day |
 |---|---|---|---|
 | One-panel proof | 50 W | 33 kWh | 0.09 kWh |
-| Six narrow modules · current base | 300 W | 196 kWh | 0.54 kWh |
+| Six narrow 50 W modules · earlier benchmark | 300 W | 196 kWh | 0.54 kWh |
 | Six main + six upper 5 W modules · optional | 330 W | 216 kWh | 0.59 kWh |
 | Four extra carriers / eight modules · comparison | 400 W | 261 kWh | 0.72 kWh |
 
@@ -368,12 +599,12 @@ The net-use fraction below combines time fitted/enabled, curtailment when the ba
 
 | Net-use fraction of model potential | Grid energy displaced / year | Annual bill saving | Simple payback: panels only | Simple payback: staged solar/DC hardware |
 |---|---|---|---|---|
-| 100% | 196 kWh | ฿663–948 | 3.8–5.4 years | 12.4–23.2 years |
-| 75% | 147 kWh | ฿497–711 | 5.1–7.2 years | 16.5–31.0 years |
-| 50% | 98 kWh | ฿331–474 | 7.6–10.8 years | 24.7–46.4 years |
-| 25% | 49 kWh | ฿166–237 | 15.2–21.7 years | 49.5–92.9 years |
+| 100% | 196 kWh | ฿663–948 | 3.8–5.4 years | 12.3–22.8 years |
+| 75% | 147 kWh | ฿497–711 | 5.1–7.2 years | 16.3–30.5 years |
+| 50% | 98 kWh | ฿331–474 | 7.6–10.8 years | 24.5–45.7 years |
+| 25% | 49 kWh | ฿166–237 | 15.2–21.7 years | 49.0–91.4 years |
 
-Panel-only cost is **฿3,595 <small>≈$103</small> delivered**. Staged solar/DC hardware is **฿11,720–15,395 <small>≈$335–440</small>**, using the six-module single checkout, shared MPPT, both regulated outputs, proof AGM and later LiFePO4-replacement allowance, plus the current wiring/test-load allowances. This excludes extra solar-specific mechanical cost in the revised window quote, labour and other equipment delivery/tax. The base window and awning removal are common non-solar work, so are excluded from solar-only payback; do not assume the solar-specific portion of the revised quote is zero. The complete BOM is not yet price-verified. Avoided separate-sheet cost is not additionally credited because the replacement support/barrier quote is unknown.
+Panel-only cost is **฿3,595 <small>≈$103</small> delivered**. Staged solar/DC hardware is **฿11,620–15,145 <small>≈$332–433</small>**, using the six-module single checkout, shared MPPT, both regulated outputs, proof AGM and later LiFePO4-replacement allowance, plus the current wiring allowances; existing lights are reused without a new-light purchase allowance. This excludes extra solar-specific mechanical cost in the revised window quote, labour and other equipment delivery/tax. The base window and awning removal are common non-solar work, so are excluded from solar-only payback; do not assume the solar-specific portion of the revised quote is zero. The complete BOM is not yet price-verified. Avoided separate-sheet cost is not additionally credited because the replacement support/barrier quote is unknown.
 
 Simple payback holds output and tariff flat and excludes replacement/maintenance. For an explicit longer-term sensitivity, the next table uses **75% net use**, 0.5%/year module degradation, annual electricity-price growth of 0/2/4%, battery replacement at the start of years 11 and 21 (฿4,250–5,000 each), and no discounting or maintenance. It reports the first year of cumulative cost recovery within a 25-year calculation; >25 means no crossing in that horizon. These assumptions are scenarios, not a warranty, lifetime claim or prediction. Later replacement can reduce the balance again.
 
@@ -387,7 +618,12 @@ At 75% net use the system supplies about **147 kWh/year** to existing loads. Ind
 
 ## Acceptance and remaining decisions
 
-- [x] Current scope consolidated: six base mesh carriers; supported solar/rain assemblies; separate polycarbonate-sheet purchases and four additional solar carriers removed from the current scope.
+- [ ] Quote and verify the 100 mm complete perimeter with independent screen/insert seats; a flat rain insert and future angled cassette share the mounting datums.
+- [ ] Prove the selected PV stack/cable/box dimensions, ≤100 mm fitted bounds and inward removal; preferred solar mode removes the outer screen.
+- [ ] Recheck actual shading and cooling before using the new unobstructed tilt estimates as installed generation.
+
+
+- [x] Comparable alternatives recorded: six base mesh carriers with removable rain-only panels, or optional supported solar/rain assemblies; no four additional carriers assumed.
 - [x] Mesh remains fitted; plastic pet mesh is already provided by installer.
 - [x] Solar-off goal confirmed: no charging or solar delivery; open SW-PV with panels facing outward.
 - [x] Controller ratings checked; complete diagrams and mounting proposal embedded in the existing PDF.

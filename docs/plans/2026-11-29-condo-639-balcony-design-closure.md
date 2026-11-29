@@ -1,14 +1,18 @@
 # Condo 639 balcony · current design closeout
 
-The [current plan](2026-11-09-condo-639-balcony-screen-frame.md) and [existing specification PDF](../rfq/2026-11-29-639-balcony-screen-frame-spec-v5.pdf) are the authoritative current design. Earlier polycarbonate choices, four-carrier layouts, source comparisons and claimed fit/sealing conclusions are superseded; earlier dated PDFs and research remain historical records.
+The [current plan](2026-11-09-condo-639-balcony-screen-frame.md) and [existing specification PDF](../rfq/2026-11-29-639-balcony-screen-frame-spec-v5.pdf) are the authoritative current design. Rain-only panels are restored as the cost baseline, with solar retained as an optional alternative. Four-carrier layouts and claimed fit/sealing conclusions remain superseded; earlier dated PDFs and research remain historical records.
 
-## Current scope
+## Recommended base and current scope
 
-Six equal inward-removable carriers with the installer's existing plastic pet mesh, in a proposed 45 mm black aluminium perimeter without permanent mullions. Supported narrow solar modules and backing/fillers are intended to form the rain barrier; no separate polycarbonate sheets and no four additional carriers. The whole support/seal scope goes into one revised window quote. Earlier six-carrier base price is ฿15,000 <small>≈$429</small>, awning removal ฿1,500 <small>≈$43</small>; installation inclusion and revised-specification increase remain open. USD planning rate: ฿35/$1.
+Six equal inward-removable carriers with the installer's existing plastic pet mesh, in a proposed 45 mm black aluminium perimeter without permanent mullions. The recommended first quote is plain UV-protected 6 mm hollow rain sheets on the balcony side of the mesh, supported below and retained by captive hand-turn clips with broad bearing pads. Have the fabricator confirm selected-sheet/clip support in the quote. Neighbouring carriers couple through magnetic side joints, while each carrier is independently mechanically retained in the fixed perimeter. Solar modules and solid-sheet perforation tests remain optional alternatives. No four additional carriers are assumed. The whole support/seal scope goes into one revised window quote. Earlier six-carrier base price is ฿15,000 <small>≈$429</small>, awning removal ฿1,500 <small>≈$43</small>; installation inclusion and revised-specification increase remain open. USD planning rate: ฿35/$1.
 
 Proposed attachment: flexible panel to a rigid support plate using approved bonding or existing panel fixing holes; plate edges captured by stops and captive tool-free turn clips attached to the aluminium carrier. Mesh has its own groove and carries no module load. The mounting proposal is not yet confirmed buildable, weather-tight or suitable for the actual flexible module.
 
 The current specification now includes a detailed prototype proposal: 2 mm 5052 aluminium backing, two 15 × 15 × 1.5 mm rear ribs, a continuous EPDM gasket and eight proposed captive hand catches, with scaled front/rear and edge sections and a nine-step fabrication/acceptance process. The 418.3 × 1040 mm backing assumes a new 10 mm exterior lap; all sizes, catch fit/load capacity, PV attachment and water performance still require a full-size sample before repeat fabrication.
+
+## Rain-only cost comparison
+
+The current plan/PDF includes public HomePro pricing (two sheets ฿1,718 <small>≈$49</small>), the earlier Lazada three-sheet ฿900 <small>≈$26</small> example explicitly pending current variant/UV/stock/checkout confirmation. The base purchasing comparison is limited to these HomePro and Lazada sheet options. Final rain cut sizes and sealing remain unverified. Compare complete installed alternatives; do not credit shared hardware twice. The direct-to-LiFePO4 solar allowance less the two-HomePro-sheet material benchmark is ฿9,177–12,327 <small>≈$262–352</small> before unpriced mechanical differences. This is a cost review, not a purchase or final solar cancellation.
 
 ## Wind and monsoon review
 
@@ -16,7 +20,7 @@ The current proposal has no demonstrated gust rating. The specification now reco
 
 ## Perforation and custom PV enquiries
 
-Perforating the current rain backing is not selected: the existing PV blocks about 61% of its area, exposed holes admit rain, and no load-reduction factor is verified. The current specification contains a full-face custom-PV alternative and supplier/contact shortlist, prioritizing Solar PPM and ENGINEO for custom capability and LINE access, with NS THAI as an unconfirmed custom-sourcing enquiry and Sungold/Newlight as factory comparisons. Six-unit acceptance, price and final panel dimensions are open; the roughly 398 × 1020 mm visible face is not a released order size. Existing module selection/budget remains provisional and unchanged pending quotes.
+Rain-only fastening choice: polycarbonate behind the outdoor pet mesh, held by the fabricator's standard captive hand-turn clips on the balcony side with lower supports and thermal clearance. Magnetic side joints connect neighbouring rigid carriers. Mechanical retainers independently secure each carrier to the fixed perimeter. Rain-sheet hand-turn clips are a third, separate connection; magnets are not specified for mesh attachment or carrier-to-perimeter retention. Mesh remains outside as the outward barrier; routine panel removal is inward from the balcony with the mesh carrier left fitted. Confirm the clip/edge detail and normal containment during installation; the arrangement does not establish a numerical wind rating. Continuous removable glazing beads remain an alternative, but clips are preferred for frequent mesh-only use. Limited mist/drips are acceptable; the earlier 99%/zero-ingress target is superseded. No separate rain-panel prototype or formal drying test is requested for the plain-sheet base design; the perforation experiments remain optional research. Solid UV-protected single-skin polycarbonate is preferred for hole trials; gauge, price and perforation capability remain open. Research now records wet-hole bridging/blocked airflow, droplet impact penetration, assembly-dependent pressure relief, manufacturing stress and equal-open-area hole comparisons. SPS Trading LINE @spstrading is a cut-to-length solid-sheet enquiry lead; six provisional blanks may fit 1.22 × 2.55–2.60 m of roll stock, subject to actual gauge/size/kerf. Minute perforations are an offcut/prototype option to assess airflow, admitted water, surface wetting/drying, fabrication cost and strength; no pattern or wind-load reduction is yet selected. The optional solar backing remains separate and solid in the current proposal. Custom solar enquiries remain optional; no purchase or six-unit price has been confirmed.
 
 ## Inward tilt restored within the installation boundary
 
@@ -31,14 +35,14 @@ Nothing may project past the exterior wall face, and the complete assembled wind
 | Retainers and module support | Named plate material/stiffness, approved panel attachment, screw engagement/spacing, wind suitability and cable/junction-box clearance |
 | Mesh | Existing plastic pet mesh retained and attached securely; maximum 1 mm insect/pigeon paths; no implied fall protection |
 | Handling | Full-sized carrier demonstration: isolate and unplug solar, remove inward, release captive clips by hand on the outdoor face indoors, lift supported module assembly while mesh stays fitted |
-| Weather | Complete backing/fillers and continuous seals at module/plate, carrier joints and perimeter; head drip and sill drainage; installed six-assembly water test |
+| Weather | Complete backing/fillers and continuous seals at module/plate, carrier joints and perimeter; head drip and sill drainage; installed six-assembly water test against the revised limited-wetting target |
 | Flexible module | Exact-variant Vmp/Voc/Isc, raw rear output, connector/polarity, outdoor durability and reverse-current/fuse limit; current listing figures conflict |
 | Controller and battery | EPEVER XTRA4210N G3 BLE reference verified in current plan; obtain actual price and charge-current setting/range, then match battery charging allowance |
 | Protection and DC loads | Final wire lengths/gauges, fuses, isolation, buses, LVD, surge protection/PE and both regulated output wattages; price a complete BOM |
 
 ## Operating decisions and follow-up
 
-- [x] One shared 12 V-class battery system provides regulated 12 V and 24 V DC; no grid tie or AC inverter.
+- [x] Separate-component reference: shared 12 V-class battery with regulated 12 V/24 V DC. New portable-station alternative adds AC UPS and wall charging; no generation backfeed in either option.
 - [x] No-solar-delivery mode is SW-PV open with panels facing outward; battery loads remain independently available.
 - [x] All diagrams, mounting proposal, sources and pricing are in the existing specification; no separate diagram deliverable.
 - [x] Six-panel checkout cost ฿3,595 delivered <small>≈$103</small> recorded as checkout evidence, not a purchase confirmation.
@@ -49,3 +53,31 @@ Nothing may project past the exterior wall face, and the complete assembled wind
 - [ ] Record final mechanical, water and electrical acceptance.
 
 The old elevation is labelled as an archived comparison; the current proportional layout and mounting details are in the plan/PDF. No historical drawing or earlier source price overrides the current scope or establishes fabrication readiness.
+
+## Current retrofit interface
+
+- [x] Physical and World Foundry plans specify ≤100 mm total depth, independent screen and insert seats, and a flat rain insert replaceable by a vertical-rim solar cassette with an internally tilted tray.
+- [x] Geometry, scaled side/3D diagrams and new unobstructed PVGIS comparisons recorded. Preferred solar mode removes the outer screen to avoid shading and use the vacated depth.
+- [ ] Fabricator to verify common datums, actual profiles, retention, drainage, loads, full stack/cable envelope and inward removal; revised base/future-cassette prices remain open.
+
+## Native level implementation
+
+- [x] Reusable editable balcony assembly and standalone inspection level implemented with the selected Invictus 60 W geometry.
+- [x] Geometry/bytecode checks and twelve native capture/readback scenarios pass; direct keys 2–9 control inspection.
+- [ ] Generic settings-form Apply/Cancel keyboard probe remains unverified; it is not counted in native acceptance.
+- [x] Selected-panel price evidence and delivered-price budget formulas replace old 50 W totals as the current procurement basis.
+
+## Portable station / UPS comparison
+
+- [x] Main design and level plan include station prices, nominal 2S3P figures, wall-outlet UPS operation and the ฿20,000–21,000 <small>≈$571–600</small> DELTA premium.
+- [x] Condo juristic-person approval is not required for these windows, as confirmed by Will; no approval task remains.
+- [ ] Choose separate DC build or station; RIVER 3 Plus overpanelling remains manufacturer-confirmation pending.
+- [ ] If selected, revise electrical diagrams/level to the exact station and wiring; existing scene remains the separate DC reference.
+
+## Close inspection update
+
+- [x] Continuous zoom/orbit, camera reset and hold-to-cutaway implemented in level content.
+- [x] Whole scene, labels, ruler and cameras use 100 units/metre uniformly; native clipping is 10 mm and detail focus stops at 25 mm.
+- [x] Exploded rim, infill and supported PV tray are separate; head catch base and moving tab are separate, with provisional folded seats and shoe retaining lips.
+- [x] Geometry and actual exported-script checks cover zoom bounds/reset, orbit timing, hold debounce and cutaway visibility; native evidence is in the level plan.
+- [ ] Supplier/fabricator hardware dimensions and attachment/load verification remain open; enlarged provisional geometry is not a fabrication measurement.

@@ -182,9 +182,9 @@ def build():
     calculate()
     source=(P.parent/'2026-11-09-condo-639-balcony-screen-frame.md').read_text()
     def part(x,y):return markdown.markdown(source.split(x,1)[1].split(y,1)[0],extensions=['tables']).replace('href="2026-', 'href="../plans/2026-')
-    def page(title,body):return '<section class="current-page cassette"><h1>'+title+'</h1>'+body+'</section>'
-    return (page('4k · Angled solar: updated generation comparison',part('### Angled solar generation comparison','### Angled solar scaled sections'))
-            +page('4l · Angled solar mounting alternatives',diagram())
+    def page(title,body):return '<section class="current-page cassette"><h1>'+title+'</h1><p><b>Earlier whole-cassette geometry:</b> see current 100 mm internal-tray optimisation. These plane-angle results and old shading study do not verify the new installed output.</p>'+body+'</section>'
+    return (page('4k · Earlier whole-cassette angular comparison',part('### Angled solar generation comparison','### Angled solar scaled sections'))
+            +page('4l · Earlier whole-cassette sections', '<div style="width:170mm;margin:0 auto">'+diagram()+'</div>')
             +page('4m · Soffit shading and tilt calculations',part('### Angled solar shading and calculation limits','### Smaller module above the main panel')))
 
 if __name__=='__main__':

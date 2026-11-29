@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "units": "mm",
+  "world_units_per_metre": 100,
+  "opening": {
+    "width": 2680,
+    "height": 1110,
+    "depth": 100
+  },
+  "perimeter_face": 25,
+  "carrier_edge": 20,
+  "carrier_count": 6,
+  "screen_depth": 25,
+  "mesh_plane": 10,
+  "insert_rim_y": 30,
+  "insert_bottom": 35,
+  "tray_bottom": 65,
+  "tray_front": 5,
+  "rear_design_limit": 95,
+  "rain_thickness": 6,
+  "variants": {
+    "solar60": {
+      "width": 350,
+      "length": 885,
+      "stack": 20,
+      "angle": 4.4,
+      "watts": 60
+    }
+  },
+  "confidence": {
+    "opening": "Measured design input",
+    "profiles_and_seats": "Provisional geometric envelopes; shop sections required",
+    "solar_stack": "20 mm total envelope assumed; not selected module hardware",
+    "hardware": "Functional location markers; not rated manufactured fittings",
+    "mesh": "Plastic pet mesh; visual cutout pattern is indicative",
+    "rain": "6 mm hollow UV polycarbonate candidate; final rebate and cut size TBD"
+  },
+  "selected_solar": "Invictus SRF-ME-60"
+}

@@ -7,7 +7,7 @@ Y=D['outputs']['totals']['fixed']['E_y']
 RATE_LOW=(3+.1623)*1.07
 RATE_HIGH=(4.3583+.1623)*1.07
 PANEL_COST=3595
-KIT_LOW,KIT_HIGH=11720,15395
+KIT_LOW,KIT_HIGH=11620,15145
 # Nominal electricity escalation and module degradation are sensitivity inputs, not forecasts.
 def first_payback(cost,tariff,growth,battery_cost,usable=.75,years=25):
  balance=-cost
@@ -42,7 +42,7 @@ The net-use fraction below combines time fitted/enabled, curtailment when the ba
 |---|---|---|---|---|
 {chr(10).join(scenarios)}
 
-Panel-only cost is **฿3,595 <small>≈$103</small> delivered**. Staged solar/DC hardware is **฿11,720–15,395 <small>≈$335–440</small>**, using the six-module single checkout, shared MPPT, both regulated outputs, proof AGM and later LiFePO4-replacement allowance, plus the current wiring/test-load allowances. This excludes extra solar-specific mechanical cost in the revised window quote, labour and other equipment delivery/tax. The base window and awning removal are common non-solar work, so are excluded from solar-only payback; do not assume the solar-specific portion of the revised quote is zero. The complete BOM is not yet price-verified. Avoided separate-sheet cost is not additionally credited because the replacement support/barrier quote is unknown.
+Panel-only cost is **฿3,595 <small>≈$103</small> delivered**. Staged solar/DC hardware is **฿11,620–15,145 <small>≈$332–433</small>**, using the six-module single checkout, shared MPPT, both regulated outputs, proof AGM and later LiFePO4-replacement allowance, plus the current wiring allowances; existing lights are reused without a new-light purchase allowance. This excludes extra solar-specific mechanical cost in the revised window quote, labour and other equipment delivery/tax. The base window and awning removal are common non-solar work, so are excluded from solar-only payback; do not assume the solar-specific portion of the revised quote is zero. The complete BOM is not yet price-verified. Avoided separate-sheet cost is not additionally credited because the replacement support/barrier quote is unknown.
 
 Simple payback holds output and tariff flat and excludes replacement/maintenance. For an explicit longer-term sensitivity, the next table uses **75% net use**, 0.5%/year module degradation, annual electricity-price growth of 0/2/4%, battery replacement at the start of years 11 and 21 (฿4,250–5,000 each), and no discounting or maintenance. It reports the first year of cumulative cost recovery within a 25-year calculation; >25 means no crossing in that horizon. These assumptions are scenarios, not a warranty, lifetime claim or prediction. Later replacement can reduce the balance again.
 

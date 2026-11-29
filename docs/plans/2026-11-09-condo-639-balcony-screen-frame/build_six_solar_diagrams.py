@@ -25,8 +25,8 @@ class Drawing:
 
 # 1. Dimensions: measured opening, listed module, and explicitly illustrative frame geometry.
 d=Drawing('six-solar-layout',1450)
-d.text(25,38,'Six-frame solar layout · dimensions in millimetres',31,'bold')
-d.text(25,76,'Opening: measured by Will. PV: seller size. Carrier profiles/gaps remain illustrative assumptions.',21)
+d.text(25,38,'Selected Invictus 60 W · flat footprint in millimetres',31,'bold')
+d.text(25,76,'Opening: measured by Will. PV: 350 × 885 mm surface outline at zero tilt. See side sections for installed 4.4° pose.',21)
 d.text(25,108,'A4 at 100%: full opening 1:20; enlarged carrier 1:12.5. Do not scale cuts from a viewer.',20)
 def hdim(x1,x2,yy,origin,label,size=21):
  d.path(f'M{x1} {origin}V{yy+8}M{x2} {origin}V{yy+8}M{x1} {yy}H{x2}',BLUE,1.7)
@@ -38,10 +38,10 @@ def vdim(y1,y2,xx,origin,label,size=21):
  tx=xx-12;ty=(y1+y2)/2
  d.a.append(f'<text x="{tx}" y="{ty}" transform="rotate(-90 {tx} {ty})" font-family="sans-serif" font-size="{size}" font-weight="bold" fill="{BLUE}" text-anchor="middle">{escape(label)}</text>')
 def pv(px,py,k,label):
- d.rect(px,py,330*k,810*k,'#183e61','#608ca8',1)
- for n in range(1,4):d.path(f'M{px+n*330*k/4} {py}V{py+810*k}', '#6b94b0',.8)
- for n in range(1,13):d.path(f'M{px} {py+n*810*k/13}H{px+330*k}', '#6b94b0',.8)
- d.text(px+165*k,py+405*k,label,21,'bold','#fff','middle')
+ d.rect(px,py,350*k,885*k,'#183e61','#608ca8',1)
+ for n in range(1,4):d.path(f'M{px+n*350*k/4} {py}V{py+885*k}', '#6b94b0',.8)
+ for n in range(1,13):d.path(f'M{px} {py+n*885*k/13}H{px+350*k}', '#6b94b0',.8)
+ d.text(px+175*k,py+442.5*k,label,21,'bold','#fff','middle')
 # Complete opening: six positions at one consistent scale.
 x,y,k=95,180,.3125
 ow,oh=2680*k,1110*k;face=25*k;edge=20*k;cw=(2680-50)/6*k;ch=1060*k
@@ -50,38 +50,38 @@ for i in range(6):
  cx=x+face+i*cw;cy=y+face
  d.rect(cx,cy,cw,ch,'#26343d','#26343d',0)
  d.rect(cx+edge,cy+edge,cw-2*edge,ch-2*edge,'#d6e1df','#8a9b99',0)
- px=cx+(cw-330*k)/2;py=cy+ch-edge-20*k-810*k
+ px=cx+(cw-350*k)/2;py=cy+ch-edge-20*k-885*k
  pv(px,py,k,f'PV{i+1}')
  d.text(cx+cw/2,y+oh+31,f'Carrier {i+1}',18,'bold',NEG,'middle')
 hdim(x,x+ow,145,y,'2680 · opening width · measured',23)
 vdim(y,y+oh,1090,x+ow,'1110 · opening height · measured',22)
 # Width of a carrier is not the same dimension as the solar module.
 hdim(x+face,x+face+cw,640,y+oh,'≈438.3 · one carrier',20)
-d.text(530,625,'Six × 50 W advertised = 300 W total',23,'bold')
+d.text(530,625,'Six × 60 W nominal = 360 W total',23,'bold')
 d.text(530,660,'No permanent mullions between the six carriers.',20)
 d.text(25,707,'One carrier enlarged · 1:12.5 at A4 100%',26,'bold')
 # Enlarged carrier and actual listed module share one consistent scale.
 ex,ey,ek=750,790,.50
 cw=438.333333*ek;ch=1060*ek;edge=20*ek
 ix,iy=ex+edge,ey+edge;iw,ih=cw-2*edge,ch-2*edge
-px=ex+(cw-330*ek)/2;py=ey+ch-edge-20*ek-810*ek
+px=ex+(cw-350*ek)/2;py=ey+ch-edge-20*ek-885*ek
 d.rect(ex,ey,cw,ch,'#26343d','#26343d',0)
 d.rect(ix,iy,iw,ih,'#d6e1df','#8a9b99',0)
-pv(px,py,ek,'50 W PV')
+pv(px,py,ek,'60 W PV')
 hdim(ex,ex+cw,763,ey,'≈438.3 · carrier outside width',20)
 vdim(ey,ey+ch,700,ex,'≈1060 · carrier outside height',20)
 vdim(iy,iy+ih,1015,ex+cw,'≈1020 · clear face height',20)
-vdim(py,py+810*ek,1120,px+330*ek,'810 · solar panel height',22)
+vdim(py,py+885*ek,1120,px+350*ek,'885 · solar panel height',22)
 hdim(ix,ix+iw,1360,ey+ch,'≈398.3 · clear face width',20)
-hdim(px,px+330*ek,1417,ey+ch,'330 · solar panel width',22)
+hdim(px,px+350*ek,1417,ey+ch,'350 · solar panel width',22)
 # Gap callouts avoid text squeezed inside the narrow clearance.
-d.text(ex+cw/2,iy+40,'190 above PV',19,'bold',BLUE,'middle')
+d.text(ex+cw/2,iy+40,'115 above PV',19,'bold',BLUE,'middle')
 d.text(ex+cw/2,iy+66,'example gap',18,anchor='middle')
 d.path(f'M{ix} {py+220}H{px}M{ix} {py+212}V{py+228}M{px} {py+212}V{py+228}',BLUE,2)
 d.path(f'M{(ix+px)/2} {py+220}H620V1125',BLUE,1.7)
-d.text(350,1114,'≈34.2 each side',21,'bold',BLUE)
+d.text(350,1114,'≈24.2 each side',21,'bold',BLUE)
 d.text(350,1143,'between clear face edge and PV',18)
-bottom=py+810*ek
+bottom=py+885*ek
 d.path(f'M{px+50} {bottom}V{iy+ih}M{px+43} {bottom}H{px+57}M{px+43} {iy+ih}H{px+57}',BLUE,2)
 d.path(f'M{px+50} {(bottom+iy+ih)/2}H620V1245',BLUE,1.7)
 d.text(350,1235,'20 below PV',21,'bold',BLUE)
@@ -90,15 +90,15 @@ d.box(25,775,555,265,'What each dimension means',[
  '2680 × 1110: the measured wall opening.',
  '≈438.3 × 1060: example carrier envelope.',
  '≈398.3 × 1020: example visible clear face.',
- '330 × 810: listed solar module size.',
+ '350 × 885: listed solar module size.',
  '25: assumed perimeter face width.',
  '20: assumed carrier edge width.',
- '45: proposed frame depth, into the room.',
+ '100: total frame and attachment depth, into the room.',
 ],fill='#f0f5f8')
 d.lines(25,1320,[
  'Gaps need backing/fillers and rain seals.',
- '190 + 810 + 20 = 1020 height (example).',
- '34.2 + 330 + 34.2 ≈ 398.3 width.',
+ '115 + 885 + 20 = 1020 height (example).',
+ '24.2 + 350 + 24.2 ≈ 398.3 width.',
  'Shop confirms rebates and cutting sizes.'
 ],19,30)
 layout=d.finish()
@@ -109,7 +109,7 @@ d.text(25,38,'PV wiring · six removable modules → one shared MPPT',30,'bold')
 d.text(25,75,'6P concept: all positives join; all negatives join. Add modules independently.',22)
 for i in range(6):
  x=35+i*193
- d.box(x,115,165,145,f'PV{i+1}', ['330 × 810 mm','50 W advertised','RAW DC + / −'],'#e8f0f7')
+ d.box(x,115,165,145,f'PV{i+1}', ['350 × 885 mm','Invictus 60 W','19 Vmp · 3.48 A Isc'],'#e8f0f7')
  xp=x+45;xn=x+120
  d.terminal(xp,260,'+',RED);d.terminal(xn,260,'−',NEG)
  d.path(f'M{xp} 267V300',RED)
@@ -253,10 +253,8 @@ style='''<style>
 .solar-dpage{font:10pt/1.28 sans-serif;color:#213746;break-before:page;break-inside:avoid}.solar-dpage:first-child{break-before:auto}.solar-dpage h1{font-size:17pt;margin:0 0 3mm}.solar-dpage h2{font-size:11pt;margin:3mm 0 1mm}.solar-dpage p{font-size:9pt;line-height:1.35;margin:2mm 0}.solar-dpage svg{display:block;width:100%;height:auto}.solar-dpage table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.25}.solar-dpage td,.solar-dpage th{border:1px solid #9cabb5;padding:1.4mm;text-align:left}.solar-dpage th{background:#eaf0f4}.solar-dpage tr{break-inside:avoid}.solar-dpage thead{display:table-header-group}.solar-dpage a{color:#0057b8}.solar-dpage .note{padding:2mm;background:#eef4f8;border-left:3px solid #0057b8}.solar-dpage small{font-size:8pt}
 </style>'''
 sections=[]
-sections.append('<section class="solar-dpage"><h1>10 · Six-frame solar layout</h1>'+layout+'<p class="note">Proposal for the installer’s revised quote: retain the six mesh carriers and provide removable solar support, backing and retention. No separate weather-sheet purchase; confirm complete solar/rain assembly fit. Dimensions shown are proportions, not a cutting schedule. Sealing and panel weight require the actual product and shop sections.</p></section>')
-sections.append('<section class="solar-dpage"><h1>10b · Solar mounting detail · proposal</h1>'+mounting+'<p class="note"><b>Removal:</b> unplug the isolated PV branch, bring the whole carrier indoors, then release the captive clips by hand on its outdoor face. Lift off the supported solar/rain cassette; the mesh stays fitted. No routine screw removal. The installer must demonstrate a workable sequence and specify the stops, clip security, permanent fixing engagement, handles, seals and plate stiffness. The plate and fillers are intended to form the rain barrier, with seals and drainage; the proposed aluminium material/gauges need prototype proof and an itemized quote. Solar panels alone do not fill the opening.</p></section>')
-sections.append('<section class="solar-dpage"><h1>4b · Three-dimensional mounting views</h1>'+views3d+'<p class="note">Mesh-only is the usual state. The supported solar/rain cassette is an occasional attachment. Tool-free catches replace screw-off strips as the proposed routine release. With PV on the outdoor side of the mesh, removal requires bringing the carrier indoors first. A room-side in-place cassette is an alternative only if mesh shading and different sealing/access details are accepted. Ease, weight, latch security and rain performance remain unproved until the shop demonstrates a full-size sample.</p></section>')
-sections.append('<section class="solar-dpage"><h1>11 · Solar modules and charge-controller connections</h1>'+array+'<p class="note"><b>Solar OFF:</b> open SW-PV. No solar charging or solar-delivered power; panels stay facing outdoors. Battery-powered loads remain available. Illuminated PV-side wiring stays live. <b>Solar ON:</b> close SW-PV with battery connected and controller configured. One-panel proof uses PV1 only; isolate and cap unused branches. Do not connect USB outputs to the MPPT or use the bundled controllers in this shared-controller circuit. Match a locking outdoor DC connector and polarity to the actual rear interface; do not assume it is MC4.</p></section>')
+sections.append('<section class="solar-dpage"><h1>10 · Six-frame solar layout</h1>'+layout+'<p class="note">Proposal for the installer’s revised quote: retain the six mesh carriers and provide removable solar support, backing and retention. Rain inserts are purchased first; later solar cassettes reuse independent insert seats. See current 100 mm fit study for tilt and removal. Dimensions shown are proportions, not a cutting schedule. Sealing and panel weight require the actual product and shop sections.</p></section>')
+sections.append('<section class="solar-dpage"><h1>11 · Solar modules and charge-controller connections</h1>'+array+'<p class="note"><b>Solar OFF:</b> open SW-PV. No solar charging or solar-delivered power; panels stay facing outdoors. Battery-powered loads remain available. Illuminated PV-side wiring stays live. <b>Solar ON:</b> close SW-PV with battery connected and controller configured. One-panel proof uses PV1 only; isolate and cap unused branches. Selected Invictus panels use MC4 leads. Verify polarity and branch fuse ratings; do not exceed the 10 A module series-fuse ceiling.</p></section>')
 sections.append('<section class="solar-dpage"><h1>12 · Battery, protection and regulated DC</h1>'+battery+'<p class="note">The battery BMS provides cell protection; the separate LVD handles normal load cutoff. MPPT LOAD terminals are unused in this external-distribution design. A small AGM proof battery is an alternative only with its own verified charge profile, current limit and adequate load capacity. Do not parallel unlike battery chemistries.</p></section>')
 rows=[('PV1–PV6 → MPPT','Each raw PV + through its branch fuse to PV+ combiner; each PV − to PV− combiner; both through SW-PV to MPPT PV+/PV−.'),('Battery + → bus','Battery + → F0 close to terminal → SW-BAT → B+ bus. Battery BMS remains part of battery protection.'),('Battery − → bus','Battery − → B− bus; all charging and converter input returns terminate here.'),('MPPT → battery','MPPT BAT+ → FC → B+ bus; MPPT BAT− → B− bus. Charging remains available when LVD disconnects loads.'),('Buses → regulators','B+ → FD → positive-switching LVD → F12 → R12 IN+ and F24 → R24 IN+. Both IN− terminals → B− bus.'),('Regulators → applications','Each regulator OUT+ → branch fuse → user switch → load +. Load − → that regulator OUT−. Size regulators and wires to actual watts and run lengths.'),('PE / surge / housing','PV SPD → protective earth; controller housing earthing and module bonding follow manufacturer instructions and site design. PE is not a mains power feed.'),('Controller setup','EPEVER XTRA4210N G3 BLE reference: 40 A charge, 40 A maximum PV input current, 520 W PV at 12 V; MPPT battery+2 V to 72 V; PV Voc ≤92 V at 25°C and ≤100 V at cold limit. Set lithium voltage/profile explicitly. G3 brochure confirms adjustable charge current; exact minimum setting not established. BLE provides app access.'),('Before connection','Verify raw-output Vmp/Voc/Isc, reverse-current rating, polarity, connector and parallel suitability. Check aggregate Isc, cold Voc and hot Vmp against controller. Fuse values, cable sizes, converter wattages and battery charge limit remain product/load dependent.')]
 tr=''.join('<tr><td>'+escape(a)+'</td><td>'+escape(b)+'</td></tr>' for a,b in rows)

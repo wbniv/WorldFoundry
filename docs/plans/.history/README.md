@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/88befddc5) | Plan: Aquarium and Clocks screensaver chooser behind the Dream's settings link |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/8f63b30be) | Plan index: the ARMv8 32-bit Chromecast build plan |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/c71b9fa4d) | Plan index: persist level settings row |
 | [2026-11-26](https://github.com/wbniv/WorldFoundry/commit/e2fca2b56) | WF Native Tests: run native test code on the Android devices through the coordinator's check |
@@ -90,6 +91,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+88befddc5	author	Will Norris
+88befddc5	added	1
+88befddc5	deleted	0
+88befddc5	files	1
+88befddc5	body	A design plan, no code. Each app gets a plain Android list (no engine\nchange) declared through settingsActivity in a new res/xml/dream_chooser.xml,\nso Homeboard's Open <app> settings and a phone's screensaver picker open it.\nIt reads and writes the saved choice through the app's own shell-or-own-uid\nsettings provider, so the provider stays the only writer and the coordinator\nsees no change. Ten decisions for Will (D1-D10) with recommendations; seven\nself-contained mockups (TV states, phone, Thai, long names and 2.0x text)\nwith PNGs checked by Homeboard's plan-mockup-check. TODO item updated to link\nthe plan and say it waits on those decisions; plan index row added.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQzN1oGqYJXjCkzVJ1
 8f63b30be	author	Will Norris
 8f63b30be	added	1
 8f63b30be	deleted	0

@@ -1,0 +1,32 @@
+[
+  {
+    "length": 810,
+    "thickness": 20,
+    "angle": 4.8,
+    "depth": 87.70891028416563,
+    "max_angle": 4.962995183865181,
+    "front": 5,
+    "back": 92.70891028416563,
+    "power": 50
+  },
+  {
+    "length": 885,
+    "thickness": 20,
+    "angle": 4.4,
+    "depth": 87.83739493677291,
+    "max_angle": 4.540685032593341,
+    "front": 5,
+    "back": 92.83739493677291,
+    "power": 60
+  },
+  {
+    "length": 1040,
+    "thickness": 20,
+    "angle": 3.8,
+    "depth": 88.88088578184116,
+    "max_angle": 3.8618720982529178,
+    "front": 5,
+    "back": 93.88088578184116,
+    "power": null
+  }
+]

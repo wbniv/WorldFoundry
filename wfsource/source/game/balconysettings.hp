@@ -1,0 +1,18 @@
+#ifndef _BalconySettings_HP
+#define _BalconySettings_HP
+#include "actor.hp"
+// Balcony window inspection settings holder (oas/balconysettings.oas): values only. It never renders or
+// updates; the director reads its fields with property@ every frame (plan
+// docs/plans/2026-11-21-tide-harbour-clock.md, D13), so an applied edit needs no callback.
+class BalconySettings: public Actor {
+public:
+    BalconySettings(const SObjectStartupData* startupData);
+    virtual ~BalconySettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadBalconySettings(const SObjectStartupData* startupData);
+#endif

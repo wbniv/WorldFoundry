@@ -1,0 +1,20 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build the editable six-carrier balcony inspection level and standalone bundle
+    cmds:
+      - python3 wflevels/balcony_window/build.py
+  verify:
+    desc: Check the balcony level geometry, attachment interfaces and state model
+    cmds:
+      - python3 wflevels/balcony_window/verify.py
+  run:
+    desc: Open the balcony level; arrows zoom/orbit; 0 resets/holds cutaway; 2–9 inspect parts
+    dir: wfsource/source/game
+    cmds:
+      - ../../../engine/wf_game -L../../../wflevels/balcony_window-standalone.iff --vram-width=5120 --vram-height=2048 --vram-slot-width=1024 --vram-slot-height=1024 --vram-perm-width=1024 --vram-perm-height=1024 -width=1280 -height=900 {{.CLI_ARGS}}
+  capture:
+    desc: Capture actual native balcony configurations and close temporary windows
+    cmds:
+      - python3 wflevels/balcony_window/capture.py {{.CLI_ARGS}}

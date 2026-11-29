@@ -1,6 +1,9 @@
 version: '3'
 
 includes:
+  balcony:
+    taskfile: ./Taskfile.balcony.yml
+    dir: .
   shared:
     taskfile: ../python-tui-lib/Taskfile.shared.yml
     optional: true

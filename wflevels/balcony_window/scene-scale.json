@@ -1,0 +1,6 @@
+{
+  "units_per_metre": 100,
+  "ruler_width_world": 100.0,
+  "context_uniform_factor": 10.0,
+  "native_near_clip_mm": 10.0
+}

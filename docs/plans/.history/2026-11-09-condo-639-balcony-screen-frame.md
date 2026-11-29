@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-29](https://github.com/wbniv/WorldFoundry/commit/c07dc1f80) | Detail balcony cassettes, storm requirements and inward solar tilt |
 | [2026-11-29](https://github.com/wbniv/WorldFoundry/commit/1d17b0a86) | Reconcile balcony design around six solar and rain carriers |
 | [2026-11-11](https://github.com/wbniv/WorldFoundry/commit/0c04211ec) | Balcony screen frame: shop has not started cutting; v3 goes to the shop first |
 | [2026-11-11](https://github.com/wbniv/WorldFoundry/commit/e51a74d50) | Balcony solar: the ledge runs inward, so no shade; test a tilted 10 cm frame |
@@ -19,6 +20,10 @@
 | [2026-11-09](https://github.com/wbniv/WorldFoundry/commit/7a50bd79f) | Balcony: break the screen frame out as its own plan; archive A and B |
 
 <!--history-meta v1
+c07dc1f80	author	Will Norris
+c07dc1f80	added	199
+c07dc1f80	deleted	12
+c07dc1f80	files	1
 1d17b0a86	author	Will Norris
 1d17b0a86	added	167
 1d17b0a86	deleted	90

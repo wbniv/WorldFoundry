@@ -1,0 +1,15 @@
+TYPEHEADER(Balcony window,BalconySettings)
+    @include settings.inc
+PROPERTY_SHEET_HEADER(Window inspection,1)
+TYPEENTRYINT32(Configuration,,0,2,0,"Mesh only|Rain and screen|Invictus 60W screens removed",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Common inner seats accept rain or solar. Solar removes the outer screen.")
+TYPEENTRYINT32(Carrier,,0,6,0,"Whole window|C1|C2|C3|C4|C5|C6",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"Select a carrier for detail and removal.")
+TYPEENTRYINT32(View,,0,7,0,"Inside|Outside|Oblique 3D|Carrier detail|Head and catches|Sill and shoes|Neighbour magnets|Electrical equipment",SHOW_AS_DROPMENU|SHOW_AS_LIVE,"Camera presets expose both independent attachment interfaces.")
+TYPEENTRYINT32(Presentation,,0,1,0,"Fitted|Exploded",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Exploded spacing is for inspection only.")
+TYPEENTRYINT32(Handling,,0,2,0,"Fitted|Released|Removed inward",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Release head catches before lifting the insert from its shoes.")
+TYPEENTRYINT32(Labels,,0,1,1,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Part labels and dimensions include provisional measurements.")
+TYPEENTRYINT32(Solar enabled,,0,1,0,"PV isolated|PV connected",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Isolation stops PV delivery. Battery loads remain available.")
+TYPEENTRYINT32(Battery loads,,0,1,1,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Existing 24V strips use the regulated output. Strings voltage remains TBD.")
+TYPEENTRYINT32(Reset view,,0,1,0,"Normal|Reset to mesh only",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Reset overrides configuration and handling until Normal is selected.")
+PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER

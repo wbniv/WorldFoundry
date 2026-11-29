@@ -73,6 +73,7 @@ enum EActorKind {
         MirrorHazeSettings_KIND,
         CorollaGaugeSettings_KIND,
         DutchCuckooVillageSettings_KIND,
+        BalconySettings_KIND,
 	};
 
 

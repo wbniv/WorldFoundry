@@ -75,6 +75,7 @@ int collisionTable[] =
         	0,	// MirrorHazeSettings
         	0,	// CorollaGaugeSettings
         	0,	// DutchCuckooVillageSettings
+        	0,	// BalconySettings
 	
 };
 

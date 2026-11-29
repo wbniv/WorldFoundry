@@ -1,0 +1,12 @@
+/build/
+/__pycache__/
+*.blend1
+*.lev.bin
+*.lvl
+*.ini
+*.cyc
+*.ruv
+Room*.tga
+Perm.tga
+pal*.tga
+textile.log.htm

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "native_scenarios": 20,
+  "scenarios": [
+    "mesh-inside",
+    "rain-inside",
+    "solar-oblique",
+    "solar-detail",
+    "solar-exploded",
+    "rain-removed",
+    "catch-released",
+    "solar-outside",
+    "electrical",
+    "solar-connected",
+    "battery-loads-off",
+    "quick-controls",
+    "head-close-fitted",
+    "head-close-released",
+    "head-close-cutaway",
+    "sill-close-cutaway",
+    "solar-layers-exploded",
+    "solar-edge-cutaway",
+    "joint-c1-close",
+    "joint-c6-close"
+  ],
+  "engine_sha256": "d1d71fc99fcf0b43a9e7b0a9ae842f6cd1a128adaa9dd48a5eb88ce68a7afb98",
+  "level_sha256": "a5f2e763aa6bc7596ec60eaae20ce152d124dcd53b8fcb9629d1b3017ebe2522",
+  "settings_form_apply": "unverified; direct numbered and continuous zoom/orbit/cutaway controls are verified",
+  "units_per_metre": 100
+}

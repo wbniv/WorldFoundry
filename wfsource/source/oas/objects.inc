@@ -118,6 +118,8 @@
 #include "corollagaugesettings.hp"
         	
 #include "dutchcuckoovillagesettings.hp"
+        	
+#include "balconysettings.hp"
 
 
 

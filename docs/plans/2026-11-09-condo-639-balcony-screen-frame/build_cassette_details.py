@@ -114,13 +114,17 @@ def build():
     text(a,25,1260,'No structural rating is assigned here; shop must specify wind load and retention.',20)
     section=save(a,'six-solar-cassette-section.svg')
     pages=[]
-    def page(title,body):pages.append('<section class="current-page cassette"><h1>'+title+'</h1>'+body+'</section>')
+    def page(title,body):
+        if title.startswith(('4c ', '4d ', '4e ', '4f ', '4g ', '4h ', '4i ')): body='<p><b>Earlier attachment/load study:</b> current independent insert seats and internally tilted tray supersede carrier-owned catches and outdoor mounting. Dimensions/loads require the revised shop section.</p>'+body
+        pages.append('<section class="current-page cassette"><h1>'+title+'</h1>'+body+'</section>')
     page('4c · Cassette materials and measurement schedule',part('### Cassette materials and measurements','### Cassette drawings'))
     page('4d · Cassette front and rear',faces)
     page('4e · Cassette edge, seal and support section',section)
     page('4f · Cassette construction and demonstration',part('### Cassette construction and acceptance','### Wind and monsoon assessment'))
     page('4g · Wind and monsoon assessment',part('### Wind and monsoon assessment','### Proposed storm adjustments and acceptance'))
     page('4h · Proposed storm revisions and acceptance',part('### Proposed storm adjustments and acceptance','### Perforated backing and full-face custom solar options'))
-    page('4i · Perforation and custom full-face solar',part('### Perforated backing and full-face custom solar options','### Custom solar supplier shortlist and quotation request'))
+    page('4i · Rain sheet behind mesh: support and hole geometry',part('### Perforated backing and full-face custom solar options','### Rain ingress evidence and gust relief'))
+    page('4i-b · Research: wet holes, rain and gust relief',part('### Rain ingress evidence and gust relief','### Rain-panel prototype and procurement'))
+    page('4i-c · Prototype, solid-sheet sourcing and optional solar',part('### Rain-panel prototype and procurement','### Custom solar supplier shortlist and quotation request'))
     page('4j · Custom solar suppliers and quotation scope',part('### Custom solar supplier shortlist and quotation request','### Angled solar generation comparison'))
     return ''.join(pages)
