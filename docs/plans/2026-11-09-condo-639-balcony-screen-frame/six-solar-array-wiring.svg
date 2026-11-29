@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1120" viewBox="0 0 1200 1120" role="img"><rect width="1200" height="1120" fill="white"/>
+<text x="25" y="38" font-family="sans-serif" font-size="30" font-weight="bold" fill="#293b4b" text-anchor="start">PV wiring · six removable modules → one shared MPPT</text>
+<text x="25" y="75" font-family="sans-serif" font-size="22" font-weight="normal" fill="#293b4b" text-anchor="start">6P concept: all positives join; all negatives join. Add modules independently.</text>
+<rect x="35" y="115" width="165" height="145" rx="7" fill="#e8f0f7" stroke="#8195a4" stroke-width="2"/>
+<text x="50" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">PV1</text>
+<text x="50" y="174" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">330 × 810 mm</text>
+<text x="50" y="201" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">50 W advertised</text>
+<text x="50" y="228" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">RAW DC + / −</text>
+<circle cx="80" cy="260" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="80" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="155" cy="260" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="155" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<path d="M80 267V300" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="59" y="300" width="42" height="48" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="80" y="331" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">F1</text>
+<path d="M80 348V425" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="80" cy="425" r="6" fill="#bf3434"/>
+<path d="M155 267V475" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="155" cy="475" r="6" fill="#293b4b"/>
+<text x="117" y="385" font-family="sans-serif" font-size="17" font-weight="normal" fill="#293b4b" text-anchor="middle">C1: removable pair</text>
+<rect x="228" y="115" width="165" height="145" rx="7" fill="#e8f0f7" stroke="#8195a4" stroke-width="2"/>
+<text x="243" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">PV2</text>
+<text x="243" y="174" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">330 × 810 mm</text>
+<text x="243" y="201" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">50 W advertised</text>
+<text x="243" y="228" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">RAW DC + / −</text>
+<circle cx="273" cy="260" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="273" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="348" cy="260" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="348" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<path d="M273 267V300" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="252" y="300" width="42" height="48" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="273" y="331" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">F2</text>
+<path d="M273 348V425" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="273" cy="425" r="6" fill="#bf3434"/>
+<path d="M348 267V475" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="348" cy="475" r="6" fill="#293b4b"/>
+<text x="310" y="385" font-family="sans-serif" font-size="17" font-weight="normal" fill="#293b4b" text-anchor="middle">C2: removable pair</text>
+<rect x="421" y="115" width="165" height="145" rx="7" fill="#e8f0f7" stroke="#8195a4" stroke-width="2"/>
+<text x="436" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">PV3</text>
+<text x="436" y="174" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">330 × 810 mm</text>
+<text x="436" y="201" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">50 W advertised</text>
+<text x="436" y="228" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">RAW DC + / −</text>
+<circle cx="466" cy="260" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="466" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="541" cy="260" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="541" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<path d="M466 267V300" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="445" y="300" width="42" height="48" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="466" y="331" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">F3</text>
+<path d="M466 348V425" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="466" cy="425" r="6" fill="#bf3434"/>
+<path d="M541 267V475" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="541" cy="475" r="6" fill="#293b4b"/>
+<text x="503" y="385" font-family="sans-serif" font-size="17" font-weight="normal" fill="#293b4b" text-anchor="middle">C3: removable pair</text>
+<rect x="614" y="115" width="165" height="145" rx="7" fill="#e8f0f7" stroke="#8195a4" stroke-width="2"/>
+<text x="629" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">PV4</text>
+<text x="629" y="174" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">330 × 810 mm</text>
+<text x="629" y="201" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">50 W advertised</text>
+<text x="629" y="228" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">RAW DC + / −</text>
+<circle cx="659" cy="260" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="659" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="734" cy="260" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="734" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<path d="M659 267V300" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="638" y="300" width="42" height="48" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="659" y="331" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">F4</text>
+<path d="M659 348V425" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="659" cy="425" r="6" fill="#bf3434"/>
+<path d="M734 267V475" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="734" cy="475" r="6" fill="#293b4b"/>
+<text x="696" y="385" font-family="sans-serif" font-size="17" font-weight="normal" fill="#293b4b" text-anchor="middle">C4: removable pair</text>
+<rect x="807" y="115" width="165" height="145" rx="7" fill="#e8f0f7" stroke="#8195a4" stroke-width="2"/>
+<text x="822" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">PV5</text>
+<text x="822" y="174" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">330 × 810 mm</text>
+<text x="822" y="201" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">50 W advertised</text>
+<text x="822" y="228" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">RAW DC + / −</text>
+<circle cx="852" cy="260" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="852" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="927" cy="260" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="927" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<path d="M852 267V300" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="831" y="300" width="42" height="48" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="852" y="331" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">F5</text>
+<path d="M852 348V425" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="852" cy="425" r="6" fill="#bf3434"/>
+<path d="M927 267V475" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="927" cy="475" r="6" fill="#293b4b"/>
+<text x="889" y="385" font-family="sans-serif" font-size="17" font-weight="normal" fill="#293b4b" text-anchor="middle">C5: removable pair</text>
+<rect x="1000" y="115" width="165" height="145" rx="7" fill="#e8f0f7" stroke="#8195a4" stroke-width="2"/>
+<text x="1015" y="145" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">PV6</text>
+<text x="1015" y="174" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">330 × 810 mm</text>
+<text x="1015" y="201" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">50 W advertised</text>
+<text x="1015" y="228" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">RAW DC + / −</text>
+<circle cx="1045" cy="260" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="1045" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="1120" cy="260" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="1120" y="245" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<path d="M1045 267V300" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="1024" y="300" width="42" height="48" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="1045" y="331" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">F6</text>
+<path d="M1045 348V425" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="1045" cy="425" r="6" fill="#bf3434"/>
+<path d="M1120 267V475" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="1120" cy="475" r="6" fill="#293b4b"/>
+<text x="1082" y="385" font-family="sans-serif" font-size="17" font-weight="normal" fill="#293b4b" text-anchor="middle">C6: removable pair</text>
+<path d="M60 425H1130" fill="none" stroke="#bf3434" stroke-width="6"/>
+<path d="M60 475H1130" fill="none" stroke="#293b4b" stroke-width="6"/>
+<text x="30" y="415" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="start">PV+</text>
+<text x="30" y="511" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="start">PV−</text>
+<text x="25" y="560" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">F1–F6: PV-rated branch fuses; ratings follow actual module reverse-current/fuse limits.</text>
+<rect x="435" y="625" width="430" height="100" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="450" y="655" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">SW-PV · DC two-pole isolator</text>
+<text x="450" y="684" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Disconnects both PV conductors for servicing.</text>
+<path d="M550 425V625" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="550" cy="425" r="6" fill="#bf3434"/>
+<path d="M745 475V625" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="745" cy="475" r="6" fill="#293b4b"/>
+<rect x="435" y="800" width="430" height="135" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="450" y="830" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">MPPT · XTRA4210N G3 BLE</text>
+<text x="450" y="859" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">PV+ / PV− inputs at top</text>
+<text x="450" y="886" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">BAT+ / BAT− continue to battery circuit</text>
+<text x="450" y="913" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">40 A charging; 520 W PV at 12 V</text>
+<path d="M550 725V800" fill="none" stroke="#bf3434" stroke-width="4"/>
+<path d="M745 725V800" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="550" cy="800" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="550" y="785" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">PV+</text>
+<circle cx="745" cy="800" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="745" y="785" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">PV−</text>
+<path d="M550 935V985" fill="none" stroke="#bf3434" stroke-width="4"/>
+<path d="M745 935V985" fill="none" stroke="#293b4b" stroke-width="4"/>
+<text x="648" y="1025" font-family="sans-serif" font-size="23" font-weight="bold" fill="#0057b8" text-anchor="middle">BAT pair → battery/DC diagram</text>
+<rect x="30" y="625" width="315" height="135" rx="7" fill="#f4f8ed" stroke="#8195a4" stroke-width="2"/>
+<text x="45" y="655" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">SPD · PV surge arrester</text>
+<text x="45" y="684" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Across PV+ / PV−, with PE</text>
+<text x="45" y="711" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Match actual PV voltage.</text>
+<text x="45" y="738" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">For unattended operation.</text>
+<path d="M130 425V625" fill="none" stroke="#bf3434" stroke-width="3"/>
+<circle cx="130" cy="425" r="6" fill="#bf3434"/>
+<path d="M270 475V625" fill="none" stroke="#293b4b" stroke-width="3"/>
+<circle cx="270" cy="475" r="6" fill="#293b4b"/>
+<path d="M185 760V820" fill="none" stroke="#26794c" stroke-width="4"/>
+<path d="M160 820H210M168 830H202M177 840H193" fill="none" stroke="#26794c" stroke-width="3"/>
+<text x="185" y="875" font-family="sans-serif" font-size="19" font-weight="bold" fill="#26794c" text-anchor="middle">PE / protective earth</text>
+<text x="900" y="665" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Pairs connect only</text>
+<text x="900" y="697" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">at marked dots.</text>
+<text x="900" y="729" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Crossing lines</text>
+<text x="900" y="761" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">without dots</text>
+<text x="900" y="793" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">do not join.</text>
+<text x="900" y="825" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Protect / label</text>
+<text x="900" y="857" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">each connector.</text>
+<text x="25" y="1090" font-family="sans-serif" font-size="22" font-weight="bold" fill="#0057b8" text-anchor="start">Conditional: verify raw DC terminals, Vmp, Voc, Isc and parallel-operation suitability first.</text>
+</svg>

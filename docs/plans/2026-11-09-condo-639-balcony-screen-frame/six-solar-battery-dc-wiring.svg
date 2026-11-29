@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220" role="img"><rect width="1200" height="1220" fill="white"/>
+<text x="25" y="38" font-family="sans-serif" font-size="29" font-weight="bold" fill="#293b4b" text-anchor="start">Battery and DC distribution · complete positive and return paths</text>
+<text x="25" y="75" font-family="sans-serif" font-size="22" font-weight="normal" fill="#293b4b" text-anchor="start">12.8 V battery bus; regulated 12 V and 24 V outputs. Red = positive; dark = negative.</text>
+<rect x="720" y="120" width="430" height="135" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="735" y="150" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">MPPT controller</text>
+<text x="735" y="179" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">PV input from diagram 2</text>
+<text x="735" y="206" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">LiFePO4 4S; set battery charge limit</text>
+<circle cx="805" cy="255" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="805" y="240" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">BAT+</text>
+<circle cx="1060" cy="255" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="1060" y="240" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">BAT−</text>
+<rect x="30" y="120" width="340" height="135" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="45" y="150" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">BAT · battery + BMS</text>
+<text x="45" y="179" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Planning: 12.8 V 50 Ah</text>
+<text x="45" y="206" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Thailand-market purchase</text>
+<circle cx="115" cy="255" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="115" y="240" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">+</text>
+<circle cx="290" cy="255" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="290" y="240" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">−</text>
+<rect x="85" y="305" width="60" height="45" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="115" y="334" font-family="sans-serif" font-size="22" font-weight="bold" fill="#293b4b" text-anchor="middle">F0</text>
+<path d="M115 262V305" fill="none" stroke="#bf3434" stroke-width="4"/>
+<rect x="30" y="390" width="340" height="90" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="45" y="420" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">SW-BAT · battery isolator</text>
+<text x="45" y="449" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">F0 within 150 mm of battery positive.</text>
+<path d="M115 350V390" fill="none" stroke="#bf3434" stroke-width="4"/>
+<path d="M115 480V530H1130" fill="none" stroke="#bf3434" stroke-width="6"/>
+<path d="M290 262H385V585H1130" fill="none" stroke="#293b4b" stroke-width="6"/>
+<text x="385" y="517" font-family="sans-serif" font-size="23" font-weight="bold" fill="#bf3434" text-anchor="start">B+ positive bus</text>
+<text x="385" y="616" font-family="sans-serif" font-size="23" font-weight="bold" fill="#293b4b" text-anchor="start">B− negative bus</text>
+<rect x="775" y="350" width="60" height="45" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="805" y="379" font-family="sans-serif" font-size="22" font-weight="bold" fill="#293b4b" text-anchor="middle">FC</text>
+<path d="M805 262V350M805 395V530" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="805" cy="530" r="6" fill="#bf3434"/>
+<path d="M1060 262V585" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="1060" cy="585" r="6" fill="#293b4b"/>
+<rect x="475" y="655" width="60" height="45" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="505" y="684" font-family="sans-serif" font-size="22" font-weight="bold" fill="#293b4b" text-anchor="middle">FD</text>
+<path d="M505 530V655" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="505" cy="530" r="6" fill="#bf3434"/>
+<rect x="390" y="745" width="310" height="90" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="405" y="775" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">LVD · low-voltage cutoff</text>
+<text x="405" y="804" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Loads off; charging stays on.</text>
+<path d="M505 700V745M505 835V880H1000" fill="none" stroke="#bf3434" stroke-width="4"/>
+<path d="M650 585V745" fill="none" stroke="#293b4b" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="650" cy="585" r="6" fill="#293b4b"/>
+<text x="690" y="725" font-family="sans-serif" font-size="18" font-weight="normal" fill="#293b4b" text-anchor="start">B− sensing / supply</text>
+<rect x="172" y="905" width="56" height="40" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="200" y="932" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">F12</text>
+<path d="M200 880V905M200 945V975" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="200" cy="880" r="6" fill="#bf3434"/>
+<path d="M405 585H350V950H405V975" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="405" cy="585" r="6" fill="#293b4b"/>
+<rect x="130" y="975" width="335" height="105" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="145" y="1005" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">R12 · buck–boost</text>
+<text x="145" y="1034" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Regulated 12 V</text>
+<text x="145" y="1061" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Battery voltage varies.</text>
+<circle cx="200" cy="975" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="200" y="960" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">IN+</text>
+<circle cx="405" cy="975" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="405" y="960" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">IN−</text>
+<path d="M200 1080V1120" fill="none" stroke="#bf3434" stroke-width="4"/>
+<path d="M405 1080V1120" fill="none" stroke="#293b4b" stroke-width="4"/>
+<text x="297" y="1155" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0057b8" text-anchor="middle">OUT+ / OUT− → fused load circuits</text>
+<rect x="817" y="905" width="56" height="40" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="845" y="932" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">F24</text>
+<path d="M845 880V905M845 945V975" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="845" cy="880" r="6" fill="#bf3434"/>
+<path d="M1050 585V975" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="1050" cy="585" r="6" fill="#293b4b"/>
+<rect x="775" y="975" width="335" height="105" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="790" y="1005" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">R24 · boost</text>
+<text x="790" y="1034" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Regulated 24 V</text>
+<text x="790" y="1061" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Same 12.8 V battery input.</text>
+<circle cx="845" cy="975" r="7" fill="white" stroke="#bf3434" stroke-width="3"/>
+<text x="845" y="960" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="middle">IN+</text>
+<circle cx="1050" cy="975" r="7" fill="white" stroke="#293b4b" stroke-width="3"/>
+<text x="1050" y="960" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="middle">IN−</text>
+<path d="M845 1080V1120" fill="none" stroke="#bf3434" stroke-width="4"/>
+<path d="M1050 1080V1120" fill="none" stroke="#293b4b" stroke-width="4"/>
+<text x="942" y="1155" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0057b8" text-anchor="middle">OUT+ / OUT− → fused load circuits</text>
+<path d="M200 880H505" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="505" cy="880" r="6" fill="#bf3434"/>
+<text x="25" y="1200" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">FC = charge-branch fuse; FD = distribution fuse. F0, FC, FD, F12/F24 sized to actual cables/devices.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img"><rect width="1200" height="690" fill="white"/>
+<text x="25" y="38" font-family="sans-serif" font-size="29" font-weight="bold" fill="#293b4b" text-anchor="start">The two output rails · switches, branch fuses and load returns</text>
+<rect x="30" y="95" width="530" height="90" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="45" y="125" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">R12 · buck–boost</text>
+<text x="45" y="154" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">IN from battery/LVD; OUT is regulated 12 V.</text>
+<path d="M125 185V240H500" fill="none" stroke="#bf3434" stroke-width="5"/>
+<path d="M520 185V500H125" fill="none" stroke="#293b4b" stroke-width="5"/>
+<text x="40" y="233" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="start">OUT+</text>
+<text x="430" y="535" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="start">OUT−</text>
+<path d="M130 240V280" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="130" cy="240" r="6" fill="#bf3434"/>
+<rect x="100" y="280" width="60" height="40" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="130" y="307" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">Fuse</text>
+<path d="M130 320V345L146 375M130 380V400" fill="none" stroke="#bf3434" stroke-width="4"/>
+<text x="155" y="369" font-family="sans-serif" font-size="18" font-weight="normal" fill="#293b4b" text-anchor="start">Switch</text>
+<rect x="60" y="400" width="190" height="65" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="75" y="430" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">12 V lights</text>
+<path d="M225 465V500" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="225" cy="500" r="6" fill="#293b4b"/>
+<path d="M385 240V280" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="385" cy="240" r="6" fill="#bf3434"/>
+<rect x="355" y="280" width="60" height="40" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="385" y="307" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">Fuse</text>
+<path d="M385 320V345L401 375M385 380V400" fill="none" stroke="#bf3434" stroke-width="4"/>
+<text x="410" y="369" font-family="sans-serif" font-size="18" font-weight="normal" fill="#293b4b" text-anchor="start">Switch</text>
+<rect x="315" y="400" width="190" height="65" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="330" y="430" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">12 V DC socket</text>
+<path d="M480 465V500" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="480" cy="500" r="6" fill="#293b4b"/>
+<text x="50" y="585" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Output fuses protect each outgoing cable.</text>
+<text x="50" y="620" font-family="sans-serif" font-size="19" font-weight="normal" fill="#293b4b" text-anchor="start">Use different / clearly keyed sockets for 12 V and 24 V.</text>
+<rect x="625" y="95" width="530" height="90" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="640" y="125" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">R24 · boost</text>
+<text x="640" y="154" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">IN from battery/LVD; OUT is regulated 24 V.</text>
+<path d="M720 185V240H1095" fill="none" stroke="#bf3434" stroke-width="5"/>
+<path d="M1115 185V500H720" fill="none" stroke="#293b4b" stroke-width="5"/>
+<text x="635" y="233" font-family="sans-serif" font-size="20" font-weight="bold" fill="#bf3434" text-anchor="start">OUT+</text>
+<text x="1025" y="535" font-family="sans-serif" font-size="20" font-weight="bold" fill="#293b4b" text-anchor="start">OUT−</text>
+<path d="M725 240V280" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="725" cy="240" r="6" fill="#bf3434"/>
+<rect x="695" y="280" width="60" height="40" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="725" y="307" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">Fuse</text>
+<path d="M725 320V345L741 375M725 380V400" fill="none" stroke="#bf3434" stroke-width="4"/>
+<text x="750" y="369" font-family="sans-serif" font-size="18" font-weight="normal" fill="#293b4b" text-anchor="start">Switch</text>
+<rect x="655" y="400" width="190" height="65" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="670" y="430" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">24 V lights</text>
+<path d="M820 465V500" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="820" cy="500" r="6" fill="#293b4b"/>
+<path d="M980 240V280" fill="none" stroke="#bf3434" stroke-width="4"/>
+<circle cx="980" cy="240" r="6" fill="#bf3434"/>
+<rect x="950" y="280" width="60" height="40" rx="0" fill="#fff4e6" stroke="#9c7335" stroke-width="2"/>
+<text x="980" y="307" font-family="sans-serif" font-size="18" font-weight="bold" fill="#293b4b" text-anchor="middle">Fuse</text>
+<path d="M980 320V345L996 375M980 380V400" fill="none" stroke="#bf3434" stroke-width="4"/>
+<text x="1005" y="369" font-family="sans-serif" font-size="18" font-weight="normal" fill="#293b4b" text-anchor="start">Switch</text>
+<rect x="910" y="400" width="190" height="65" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="925" y="430" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">24 V DC socket</text>
+<path d="M1075 465V500" fill="none" stroke="#293b4b" stroke-width="4"/>
+<circle cx="1075" cy="500" r="6" fill="#293b4b"/>
+<text x="645" y="585" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Output fuses protect each outgoing cable.</text>
+<text x="645" y="620" font-family="sans-serif" font-size="19" font-weight="normal" fill="#293b4b" text-anchor="start">Use different / clearly keyed sockets for 12 V and 24 V.</text>
+<text x="25" y="675" font-family="sans-serif" font-size="22" font-weight="bold" fill="#0057b8" text-anchor="start">Each load gets its own + and − pair. Never join the 12 V and 24 V positive rails.</text>
+</svg>

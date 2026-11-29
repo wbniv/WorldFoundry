@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1170" viewBox="0 0 1200 1170" role="img"><rect width="1200" height="1170" fill="white"/>
+<text x="25" y="38" font-family="sans-serif" font-size="28" font-weight="bold" fill="#293b4b" text-anchor="start">How it is fixed · proposed support plate and screw-on retaining strips</text>
+<text x="25" y="76" font-family="sans-serif" font-size="23" font-weight="normal" fill="#293b4b" text-anchor="start">The flexible panel is not structural. The mesh carries none of its weight.</text>
+<text x="25" y="110" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">This detail is for the revised quote; actual panel attachment and frame section remain unconfirmed.</text>
+<rect x="80" y="185" width="219.1665" height="530.0" rx="0" fill="#26343d" stroke="#26343d" stroke-width="2"/>
+<rect x="90" y="195" width="199.1665" height="510.0" rx="0" fill="#d7dfe4" stroke="#78909f" stroke-width="2"/>
+<rect x="107.08325" y="278.0" width="165.0" height="405.0" rx="1" fill="#183e61" stroke="#608ca8" stroke-width="2"/>
+<path d="M148.33325000000002 278.0V683.0" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M189.58325000000002 278.0V683.0" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M230.83325000000002 278.0V683.0" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 311.75H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 345.5H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 379.25H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 413.0H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 446.75H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 480.5H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 514.25H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 548.0H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 581.75H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 615.5H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<path d="M107.08325 649.25H272.08325" fill="none" stroke="#6b94b0" stroke-width="0.8"/>
+<rect x="84" y="191" width="10" height="518.0" rx="0" fill="#667983" stroke="#26343d" stroke-width="2"/>
+<circle cx="89" cy="223" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>
+<path d="M86 223H92" fill="none" stroke="#293b4b" stroke-width="1.5"/>
+<circle cx="89" cy="450.0" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>
+<path d="M86 450.0H92" fill="none" stroke="#293b4b" stroke-width="1.5"/>
+<circle cx="89" cy="677.0" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>
+<path d="M86 677.0H92" fill="none" stroke="#293b4b" stroke-width="1.5"/>
+<rect x="285.16650000000004" y="191" width="10" height="518.0" rx="0" fill="#667983" stroke="#26343d" stroke-width="2"/>
+<circle cx="290.16650000000004" cy="223" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>
+<path d="M287.16650000000004 223H293.16650000000004" fill="none" stroke="#293b4b" stroke-width="1.5"/>
+<circle cx="290.16650000000004" cy="450.0" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>
+<path d="M287.16650000000004 450.0H293.16650000000004" fill="none" stroke="#293b4b" stroke-width="1.5"/>
+<circle cx="290.16650000000004" cy="677.0" r="4.5" fill="white" stroke="#26343d" stroke-width="2"/>
+<path d="M287.16650000000004 677.0H293.16650000000004" fill="none" stroke="#293b4b" stroke-width="1.5"/>
+<text x="189.58325000000002" y="450.0" font-family="sans-serif" font-size="21" font-weight="bold" fill="#fff" text-anchor="middle">SOLAR</text>
+<text x="189.58325000000002" y="480.0" font-family="sans-serif" font-size="21" font-weight="bold" fill="#fff" text-anchor="middle">PANEL</text>
+<text x="70" y="160" font-family="sans-serif" font-size="22" font-weight="bold" fill="#293b4b" text-anchor="start">OUTDOOR FACE · one carrier</text>
+<path d="M290.16650000000004 223H370V220" fill="none" stroke="#0057b8" stroke-width="2"/>
+<text x="385" y="205" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">1 · Screws go into aluminium carrier.</text>
+<text x="385" y="235" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">They secure the retaining strips.</text>
+<text x="385" y="265" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">They do not pass through solar cells.</text>
+<path d="M189.58325000000002 220H370V325" fill="none" stroke="#0057b8" stroke-width="2"/>
+<text x="385" y="310" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">2 · Rigid support plate behind panel.</text>
+<text x="385" y="340" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Its edges sit against frame stops.</text>
+<text x="385" y="370" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Retaining strips prevent it lifting out.</text>
+<path d="M189.58325000000002 388.0H370V425" fill="none" stroke="#0057b8" stroke-width="2"/>
+<text x="385" y="415" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">3 · Panel attaches to support plate.</text>
+<text x="385" y="445" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Use only an approved bonding system</text>
+<text x="385" y="475" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">or the panel’s existing fixing holes.</text>
+<text x="385" y="505" font-family="sans-serif" font-size="21" font-weight="normal" fill="#293b4b" text-anchor="start">Exact method needs its mounting guide.</text>
+<text x="70" y="755" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Screw positions and number are illustrative; shop sizes them for wind and handling.</text>
+<text x="25" y="810" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">SIDE VIEW · layers shown apart for clarity</text>
+<text x="70" y="850" font-family="sans-serif" font-size="21" font-weight="bold" fill="#0057b8" text-anchor="start">OUTDOORS / SUN</text>
+<text x="870" y="850" font-family="sans-serif" font-size="21" font-weight="bold" fill="#26794c" text-anchor="start">ROOM SIDE</text>
+<rect x="220" y="890" width="12" height="190" rx="0" fill="#183e61" stroke="#183e61" stroke-width="2"/>
+<rect x="460" y="890" width="20" height="190" rx="0" fill="#aebdc8" stroke="#aebdc8" stroke-width="2"/>
+<path d="M760 890V1080" fill="none" stroke="#26794c" stroke-width="3" stroke-dasharray="5 5"/>
+<path d="M245 980H435M495 980H735" fill="none" stroke="#899eac" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="65" y="1120" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">PV module</text>
+<text x="65" y="1145" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">faces outdoors</text>
+<text x="365" y="1120" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Rigid support plate</text>
+<text x="365" y="1145" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">captured at its edges</text>
+<text x="690" y="1120" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Retained pet mesh</text>
+<text x="690" y="1145" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">in its own groove</text>
+<rect x="850" y="900" width="320" height="150" rx="7" fill="#f0f5f8" stroke="#8195a4" stroke-width="2"/>
+<text x="865" y="930" font-family="sans-serif" font-size="24" font-weight="bold" fill="#293b4b" text-anchor="start">Load path</text>
+<text x="865" y="959" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Panel → support plate</text>
+<text x="865" y="986" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">→ retaining strips / stops</text>
+<text x="865" y="1013" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">→ aluminium carrier</text>
+<text x="865" y="1040" font-family="sans-serif" font-size="20" font-weight="normal" fill="#293b4b" text-anchor="start">Mesh supports nothing.</text>
+</svg>

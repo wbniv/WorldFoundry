@@ -2,6 +2,10 @@
 
 11 November 2026 · Research behind the solar summary in the [screen-frame plan](2026-11-09-condo-639-balcony-screen-frame.md#solar-inserts): what fits the frame, what can be bought in Thailand, why the ledge does not shade them, whether tilting them helps, and what the panels are worth.
 
+**Historical research — superseded as design instructions.** Use the [current six-carrier plan](2026-11-09-condo-639-balcony-screen-frame.md) and [current specification PDF](../rfq/2026-11-29-639-balcony-screen-frame-spec-v5.pdf). Current proposal: one supported narrow module in each reused mesh carrier, with backing/fillers/seals forming the rain barrier; no separate polycarbonate sheets or four new carriers. Earlier fit, sealing, yield/payback and 20 A controller assertions below are archived research, not proved dimensions or current purchasing guidance. Current controller reference and prices are verified/qualified in the plan. Battery purchase stays through the Thailand market; China MPPT savings remain unverified.
+
+**Updated current energy/payback:** [300 W six-carrier calculation and sensitivity tables](2026-11-09-condo-639-balcony-screen-frame.md#updated-generation-value-and-payback) use fresh PVGIS output, delivered panel price and the revised DC budget. Historical figures below remain for comparison.
+
 ## Custom laminate in the six positions
 
 **Request** (Will, 2026‑11‑09): the option to fit solar panels in the frame instead of the screens or the weather inserts, using new panels made for it, or the six existing positions if that can seal the opening in place of polycarbonate.
