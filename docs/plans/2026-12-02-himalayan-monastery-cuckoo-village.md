@@ -52,15 +52,40 @@ Two changes to the shared [sky builder](../../wflevels/clock_common/sky_dome.py)
 
 Near cloud: a few translucent sheets drifting below the cliff, moved by the clock.
 
-## Between performances
+## Animation
 
-| What | Motion |
-|---|---|
-| Prayer flags | Each string ripples; colours in the order blue, white, red, green, yellow ([Prayer flag](https://en.wikipedia.org/wiki/Prayer_flag)) |
-| Yak caravan | Crosses the bridge during the hourly show: one way on even hours, back on odd |
-| Clouds | Slow drift below |
-| Prayer wheels | A row beside the stair turns steadily |
-| Lamps and windows | Light from dusk with a fixed stagger |
+Everything below is a function of the local clock, like the performance. Counts are starting points; the grey-box device check sets the real budget.
+
+### Yaks
+
+Will, 2026‑12‑02: yaks in the level. They are part of the village all the time, not only on the hour.
+
+| Yaks | What they do | When |
+|---|---|---|
+| Grazing herd, 5 on the terraces, 2 of them calves | Head dips to graze and lifts, tail swishes, ears flick, a few slow steps; each on its own phase | Always |
+| Caravan, 3 with loads | Walks the gorge bridge with swinging legs and bobbing heads; a herder follows | Every five minutes, alternating direction |
+| Stable yak, the big one | Dozes and chews in the stable; on the hour steps out and calls the count, with breath puffs and a swinging bell | Always; performs on the hour |
+| Pack yak on the stair | Climbs slowly with a load, rests on a landing | Now and then |
+
+### Everything else
+
+| Thing | Motion | When |
+|---|---|---|
+| **Prayer flags** | Every string ripples, with gusts running along it; colours in the order blue, white, red, green, yellow ([Prayer flag](https://en.wikipedia.org/wiki/Prayer_flag)) | Always; stronger on the hour |
+| Clouds | The sea of cloud drifts below; wisps pass the cliff | Always |
+| Snow plume | Wind tears snow off the highest summit | Always |
+| Waterfall | Falls from a ledge into the cloud, with spray | Always |
+| Water wheel | Turns under the waterfall and drives a prayer wheel | Always |
+| Prayer wheels | A row beside the stair turns steadily; a passing villager sets one spinning faster | Always |
+| Birds | Two large vultures circle on the updraught, tilting as they turn | Daytime |
+| Chimney smoke and incense | Puffs rise and bend with the wind | Mornings and evenings |
+| Villagers | Climb the stair with baskets; one hangs washing that flaps | Daytime |
+| Bridge | Sags and sways under the caravan | With the caravan |
+| Lamps and windows | Light from dusk with a fixed stagger, then flicker | Dusk to dawn |
+| Long horns, temple doors | Slide out, lift and open | Quarter and hour |
+| Dancers, drummer, cymbals | Whirl with flaring robes; strike | Quarter and hour |
+
+**How, and what is unproven.** Legs, heads, tails, wheels and horns are separate pivoted pieces moved by the director, which the other villages already do. Falling water and snow use the Dutch rain technique; smoke and cloud use fading translucent puffs. **The flags are the unknown:** many small moving pennants could be too costly as separate pieces. The grey-box has to try a mesh deformer against a few swinging segments per string and measure both. The bridge sway depends on the same answer.
 
 ## The cast
 
@@ -146,11 +171,11 @@ flowchart TD
     E --> F["PC review, then devices and 3D Clocks"]
 ```
 
-1. **Grey-box** the cliff, tower, courtyard and full camera route; check the performance view and the climb before modelling anything.
+1. **Grey-box** the cliff, tower, courtyard and full camera route, plus one rippling flag string and one walking yak; check the performance view and the climb before modelling anything.
 2. **Sky:** Codex paints day and dusk panoramas with the cloud sea; extend the sky builder.
 3. **Device check** of the grey-box with sky and cloud, so cost is known early.
 4. **Clock:** `timeline.py`, then the director and its VM test.
-5. **Cast:** horns, dancers with flaring robes, drummer, yak, caravan, flags.
+5. **Cast and life:** horns, dancers with flaring robes, drummer, all the yaks, flags, then the rest of the [animation list](#animation).
 6. **Detail:** terraces, houses, stair, prayer wheels, lamps, settings, sound.
 7. **Verify**, then pack and devices as in the [HOWTO](../howto/cuckoo-clock-village.md#adding-a-village-to-the-3d-clocks-package).
 
@@ -171,7 +196,7 @@ No engine changes beyond the pre-approved settings holder. The level lives in `w
 4. Clock jumps forward and back give the correct pose with no burst of sound.
 5. Desktop captures show day, dusk and night, each solo and the full performance, with the dial at least 10% of picture height and uncovered.
 6. A full camera loop clips nothing, and no view shows a seam or hole in the sky or cloud.
-7. Every setting visibly changes the running level.
+7. Every setting visibly changes the running level, and every item in the animation list is seen moving in a recorded loop.
 8. On the Chromecasts: record a quarter and an hour, with frame rate and memory over a sustained run.
 
 ## Open questions
