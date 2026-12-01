@@ -117,7 +117,7 @@ def parade():
 
 
 def form():
-    rows = [('Sound', 'On', True), ('Window lights', 'On', False), ('Camera motion', 'Journey', False), ('Domes', None, False)]
+    rows = [('Sound', 'On', True), ('Window lights', 'On', False), ('Camera motion', 'Journey', False), ('Sky', 'Staged', False), ('Domes', None, False)]
     s = '<svg width="1440" height="900" viewBox="0 0 1440 900"><rect width="1440" height="900" fill="#070d14"/><rect x="120" y="70" width="1200" height="760" fill="#152d27"/>'
     s += '<text x="160" y="130" font-size="34" font-weight="600" fill="#efeee4">Level Settings</text>'
     s += '<rect x="150" y="175" width="270" height="52" fill="#203b33"/><text x="170" y="210" font-size="24" fill="#efeee4">Moon colony</text><text x="170" y="275" font-size="24" fill="#efeee4">Display</text><text x="170" y="350" font-size="24" fill="#6f7d74">↺  Defaults</text>'
@@ -127,7 +127,7 @@ def form():
             s += f'<rect x="450" y="{y}" width="840" height="58" fill="#4a7f52"/>'
         text = f'{name}: {val}' if val else name
         s += f'<text x="475" y="{y+38}" font-size="26" fill="#efeee4">{text}</text>'
-    y = 175 + 3*72
+    y = 175 + 4*72
     s += f'<rect x="700" y="{y+25}" width="450" height="8" rx="4" fill="#203b33"/><rect x="700" y="{y+25}" width="300" height="8" rx="4" fill="#f1d48a"/><circle cx="1000" cy="{y+29}" r="14" fill="#efeee4"/><text x="1185" y="{y+38}" font-size="26" fill="#efeee4">8</text>'
     s += '<text x="475" y="720" font-size="20" fill="#a9b3aa">Cuckoo-style barks on the hour. The dog still bobs when muted.</text></svg>'
     return s

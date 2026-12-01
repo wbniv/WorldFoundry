@@ -1,6 +1,6 @@
 # Cuckoo clock village ideas
 
-2026‑12‑01. Fifty-one candidate villages (51, added later, sits beside its closest relative, 40) for the next cuckoo clock level. Each needs a collection of people or things that parades on the interval (usually hourly) and a cuckoo or other animal. German alpine and Dutch are omitted because both already exist.
+2026‑12‑01. Fifty-seven candidate villages (51, added later, sits beside its closest relative, 40) for the next cuckoo clock level. Each needs a collection of people or things that parades on the interval (usually hourly) and a cuckoo or other animal. German alpine and Dutch are omitted because both already exist.
 
 ## Europe
 
@@ -71,7 +71,29 @@
 | 47 | Halloween hollow | Costumed children and pumpkin carriers | Black cat arches and yowls |
 | 48 | Santa's workshop | Elves with parcels, reindeer | Snowy owl |
 | 49 | Dinosaur cave village | Cave folk with a baby triceratops | Pterodactyl |
-| 50 | Moon colony | Astronauts, rovers, robots | Space dog in a bubble helmet |
+| 50 | Moon colony | Astronauts, rovers, robots | Undecided (no real dogs) |
+
+## Film and television
+
+Added 2026‑12‑01. These are someone else’s property (Star Wars is Lucasfilm’s, Star Trek is Paramount’s). The [HOWTO](../howto/cuckoo-clock-village.md#assets-and-care) bars protected designs, so a released level would need a licence or an original village in the same spirit. The right-hand column of the second table suggests one.
+
+| # | Village | Parade | Hour animal |
+|--:|---|---|---|
+| 52 | Moisture farm on Tatooine (Uncle Owen and Aunt Beru’s homestead) | Jawas and their droids for sale, with the sandcrawler | Womp rat pops from a burrow |
+| 53 | Mos Eisley spaceport | Cantina band, droids, sand troopers | Dewback bellows |
+| 54 | Cloud City (*The Empire Strikes Back*) | Ugnaughts, cloud-car pilots, city guards | Flying manta-like beldon |
+| 55 | Hoth ice base (*The Empire Strikes Back*) | Snow troops, droids, tauntaun riders | Tauntaun |
+| 56 | Dagobah swamp (*The Empire Strikes Back*) | Swamp creatures behind a small green teacher | Bogwing |
+| 57 | Starfleet Academy (*Star Trek*) | Cadets in colour-coded uniforms, instructors, little service robots | A tribble that multiplies once per call |
+
+| # | Original village in the same spirit |
+|--:|---|
+| 52 | Twin-sun desert homestead with vaporator towers and a junk traders’ parade |
+| 53 | Frontier desert spaceport with an alien street band |
+| 54 | Floating mining city above the clouds |
+| 55 | Ice-planet outpost with riders on woolly beasts |
+| 56 | Misty swamp hermitage with lantern creatures |
+| 57 | Space cadet academy with a fluffy creature that multiplies |
 
 ## Decision
 

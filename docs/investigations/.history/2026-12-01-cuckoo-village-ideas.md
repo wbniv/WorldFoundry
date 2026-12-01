@@ -1,0 +1,11 @@
+| Date | Change |
+|------|--------|
+| [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/11d2afbcd) | Plan the Moon Colony cuckoo village and write the cuckoo village HOWTO |
+
+<!--history-meta v1
+11d2afbcd	author	Will Norris
+11d2afbcd	added	84
+11d2afbcd	deleted	0
+11d2afbcd	files	1
+11d2afbcd	body	51 village ideas, a HOWTO with standards (parading troupe, hour animal,\nskydome on every village), the Moon Colony plan with layout and mockups,\nand TODO entries for Moon Colony and the Dutch village's missing skydome.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+-->

@@ -132,6 +132,29 @@ Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**,
 
 Each village lives in `wflevels/<name>/` with `build.sh`, `timeline.py`, `forth.py`, the Blender generator and a `README.md`.
 
+## Adding a village to the 3D Clocks package
+
+The package is `org.worldfoundry.game.clocks`. General packaging is in the [pack and settings HOWTO](combine-levels-chooser-and-screensaver-launch.md); these are the village’s steps. In Will’s clock batches, do steps 5 to 8 only when he says to deploy.
+
+```mermaid
+flowchart LR
+    L["build.sh<br/>id-standalone.iff"] --> M[clocks-menu.manifest]
+    M --> B["task clocks-bundle<br/>clocks-cd.iff"]
+    B --> A["task build-clocks-apk"]
+    A --> D[Install through the coordinator]
+```
+
+1. **Level.** `wflevels/<id>/build.sh` produces `wflevels/<id>-standalone.iff`. The id is the file name without `-standalone.iff`, and saved Dream choices use it, so never rename it.
+2. **Settings.** Add the `<Name>Settings` holder, ending in `@include global_settings.inc`, and its capabilities asset ([six pieces](combine-levels-chooser-and-screensaver-launch.md#5-give-every-level-settings-and-a-way-to-open-them)). Run `python3 scripts/audit-level-settings.py --roster clocks`.
+3. **Roster.** Append one line to [clocks-menu.manifest](../../wflevels/clocks-menu.manifest): `level <id>-standalone.iff | <menu name> | <Dream label>`. Append at the **end**: the position is the level’s index.
+4. **Fit the video memory.** The package’s [wf_args.txt](../../android/screensaver/src/clocks/assets/wf_args.txt) gives 2048 × 1024 slots, with a 1024 × 1024 permanent slot by default. A village whose textures exceed that needs the file changed and every clock rechecked. Check the standalone’s `ROOM` allocation too.
+5. **Bundle.** `task clocks-bundle` packs the committed standalones into `wflevels/clocks-cd.iff`. After changing a level’s inputs, rebuild its standalone first (or `task clocks-regenerate` for all). Commit the standalone and the bundle together.
+6. **APK.** `task build-clocks-apk` builds `android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk` for both Chromecast and phone ABIs. It builds the engine from the working tree: if another session has uncommitted engine or schema changes, build from a clean worktree of `HEAD`.
+7. **Check the bytes.** Confirm the APK’s `assets/cd.iff` is the bundle you just packed; a successful build can still carry an old one.
+8. **Devices.** Install through the coordinator on every available device, then test the launcher, chooser and Dream, and record frame rate and memory ([device testing](combine-levels-chooser-and-screensaver-launch.md#6-test-it-on-a-real-chromecast-through-the-coordinator)). Ask before a job that takes the Pixel’s screen. Record devices that were unavailable.
+
+**Known gap:** `task clocks-check` archives only the inputs listed in [clocks-levels.sh](../../scripts/clocks-levels.sh), which names the older clocks. A new village’s directory and outputs need adding there.
+
 ## Acceptance checklist
 
 - [ ] 10:08 reads correctly by day and at dusk.

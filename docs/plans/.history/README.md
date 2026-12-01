@@ -1,6 +1,5 @@
 | Date | Change |
 |------|--------|
-| [2026-11-29](https://github.com/wbniv/WorldFoundry/commit/61cf93617) | Add balcony inspection level with close-up assembly views and UPS comparison |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/88befddc5) | Plan: Aquarium and Clocks screensaver chooser behind the Dream's settings link |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/8f63b30be) | Plan index: the ARMv8 32-bit Chromecast build plan |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/c71b9fa4d) | Plan index: persist level settings row |
@@ -92,10 +91,6 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
-61cf93617	author	Will Norris
-61cf93617	added	1
-61cf93617	deleted	0
-61cf93617	files	1
 88befddc5	author	Will Norris
 88befddc5	added	1
 88befddc5	deleted	0

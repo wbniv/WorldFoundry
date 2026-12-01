@@ -1,0 +1,40 @@
+Concept art for a moon village cuckoo clock level in a 3D game screensaver. Use your built-in image
+generation tool. Make eleven separate landscape 16:9 images and save them in the current directory
+with exactly the filenames given.
+
+Shared style: photorealistic, believable near-future lunar engineering, like location photography of a
+real Moon base: fine grey regolith with footprints and wheel tracks, white fabric inflatable habitats
+with seams and straps, brushed aluminium and white composite structures, crinkled gold and silver
+multilayer insulation foil, dark solar panels, sintered-regolith shielding and paths, practical LED
+lights, hard sunlight with deep sharp shadows. NOT steampunk, NOT Jules Verne: no brass, no wood, no
+rivets, no ornate Victorian or retro styling, not a toy. Still warm and friendly. A LARGE, sprawling
+village with several districts, many habitats, tracks, vehicles and small figures, big enough for a
+camera to tour through it. The ground runs out continuously to a lunar horizon of grey ridges, under
+an open black starry sky with one Earth. NO glass dome or bell jar, NO plinth or table edge, no room,
+no text labels, no logos, no flags, no space agency marks. Clock faces are clean modern high-contrast
+dials showing 10:08 with numerals 1 to 12. The hour animal is a friendly four-legged ROBOT dog
+(clearly mechanical: white and graphite panels, visible joints, glowing sensor eyes). NO real dogs or
+other real animals anywhere.
+
+LAYOUTS (high wide view of the whole village; clock tower is a simple upright lander rocket with a dial):
+layout-a-crater-town.png - town inside a big crater: clock on the central peak, domes terraced up the
+  crater walls, a ring road round the crater floor with a parade on it.
+layout-b-rille-canyon.png - town along both sides of a winding lava channel canyon joined by bridges.
+layout-c-mountain-climb.png - spaceport on the plain, streets winding up a mountain to an observatory.
+layout-d-skylight-town.png - surface base around a large skylight pit, with a warm glowing garden town
+  visible inside the lava tube below (cutaway view).
+layout-e-outposts.png - separate farm, mine, observatory and spaceport outposts joined by a monorail.
+
+CLOCKS (closer view of the clock landmark in the village, space dog emerging, 8 to 12 parading
+astronauts, rovers and robots on the ground around its base):
+clock-1-rocket.png - upright modern lander rocket with a dial on each of its visible sides, hatches open, dog
+  leaning out, steam puffs at the engines.
+clock-2-observatory.png - observatory dome with the dial on its drum, dome split open, dog riding out
+  on the telescope.
+clock-3-radio-dish.png - giant radio dish whose bowl is the dial, tipped to face the viewer, dog
+  popping out of the feed horn.
+clock-4-orrery.png - orrery tower with machined metal Earth and Moon models circling above the dial, dog circling in a
+  tiny capsule.
+clock-5-gantry.png - launch gantry with a dial and a lift beside it carrying the dog upward.
+clock-6-ground-dial.png - huge clock face set into the crater floor with light-beam hands, parade
+  marching round the numerals, seen from a high angle.
