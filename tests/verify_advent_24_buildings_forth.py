@@ -145,7 +145,9 @@ def run_app(tmp: Path):
               (1, L.BTN_UP), (2, 0), (1, L.BTN_UP), (2, 0), (1, L.BTN_DOWN), (2, 0),       # 13 -> 5 -> 5 -> 13
               (1, L.BTN_LEFT), (2, 0), (1, L.BTN_LEFT), (20, L.BTN_LEFT), (2, 0),          # held key: one step
               (1, L.BTN_A), (60 * 18, 0),                                                  # 11: auto-close after 12 s
-              (1, L.BTN_DOWN), (2, 0), (1, L.BTN_DOWN), (2, 0), (1, L.BTN_RIGHT), (2, 0)]  # clamp at the bottom row
+              (1, L.BTN_DOWN), (2, 0), (1, L.BTN_DOWN), (2, 0), (1, L.BTN_RIGHT), (2, 0),  # clamp at the bottom row
+              (1, L.BTN_UP), (2, 0), (70, L.BTN_A), (30, 0),                               # a long OK: the form's, no door
+              (20, L.BTN_A), (60 * 6, 0)]                                                  # a 1/3 s press: opens
     frames = 0
     for count, raw in script:
         for _ in range(count):

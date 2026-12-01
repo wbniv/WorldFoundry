@@ -71,6 +71,9 @@ CLOSE_OFFSET = (3.6, -8.2, 1.6)                       # three-quarter close-up e
 CLOSE_LOOK = (-0.4, 0.0, 0.3)
 ARC_IN, ARC_OUT = 10.0, -8.0                          # sideways bow of the fly-in and fly-out, metres
 T_FLY, T_SWING, T_HOLD_MAX, T_SHAKE = 2.5, 1.5, 12.0, 0.4
+# Holding OK for 1 s opens the engine's Level Settings form (engine/runtime_property_host.cpp, Host::gesture), so the
+# level acts on Select only when a press is released sooner: a long press stays the form's.
+T_SETTINGS_HOLD = 1.0
 PACE, HOLD_END, T_CLOSE = 20.0, 60.0, 2.0             # Dream: one slot per door, the final hold, the cycle's close
 
 
@@ -79,6 +82,7 @@ VIS_SURPRISE0 = 300            # 300..323: door n's surprise is visible
 VIS_WINDOWS0 = 330             # 330..353: door n's building windows are lit
 VIS_FOCUS, VIS_LOCK, VIS_CARD, VIS_TREE = 360, 361, 362, 363
 C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 603, 604, 605, 606
+C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)
 C_SWING0 = 670                 # 670..693: door n's swing 0..1 this frame (scratch)
 C_TMP0 = 700                   # 700..: scratch

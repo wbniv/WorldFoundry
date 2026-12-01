@@ -162,6 +162,7 @@ class App:
         self.phase = L.PH_WIDE
         self.timer = 0.0
         self.active = 0
+        self.ahold = 0.0
         self.opened = {d: 0 for d in range(1, 25)}
 
     def step(self, day: int, sod: float, dt: float, raw: int, still: bool = False) -> Frame:
@@ -171,7 +172,14 @@ class App:
                 self.opened[d] = 1 if d < n else 0
             self.focus = max(1, n)
             self.started = True
-        edge = raw & ~self.prev
+        a_now, a_was = raw & L.BTN_A, self.prev & L.BTN_A
+        select = 0
+        if a_now:
+            self.ahold = f32(self.ahold + f32(dt))
+        else:
+            select = L.BTN_A if (a_was and self.ahold < L.T_SETTINGS_HOLD) else 0
+            self.ahold = 0.0
+        edge = (raw & ~self.prev & ~L.BTN_A) | select     # Select acts on the release of a short press
         self.prev = raw
         self.timer = f32(self.timer + f32(dt))
         if self.phase == L.PH_WIDE or self.phase == L.PH_SHAKE:
@@ -283,13 +291,19 @@ def selftest() -> int:
     check('outside December: card shown', dream(day_number(2026, 11, 30), 100).card, 1)
     check('24 Dec: tree shown', dream(day_number(2026, 12, 24), 5000).tree, 1)
     # App: launch state, focus graph, open, close, shake
+    def tap(app, day_, t_, bits):
+        app.step(day_, t_, 1 / 60, bits)
+        return app.step(day_, t_, 1 / 60, 0)
+
     a = App()
     day = day_number(2026, 12, 12)
     f = a.step(day, 64800, 1 / 60, 0)
     check('launch focus = today', f.focus, 12)
     check('D6: door 11 open at launch', f.swing[11], 1.0)
     check('D6: door 12 shut at launch', f.swing[12], 0.0)
-    f = a.step(day, 64800, 1 / 60, L.BTN_A)
+    a.step(day, 64800, 1 / 60, L.BTN_A)
+    check('Select acts on release, not on press', a.phase, L.PH_WIDE)
+    f = a.step(day, 64800, 1 / 60, 0)
     check('Select on 12 starts the fly-in', a.phase, L.PH_IN)
     t = 0.0
     while a.phase != L.PH_OPEN and t < 5:
@@ -298,14 +312,14 @@ def selftest() -> int:
         f = a.step(day, 64800, 1 / 60, 0)
     check('door 12 swung open', f.swing[12], 1.0)
     check('surprise 12 visible', f.surprise[12], 1)
-    a.step(day, 64800, 1 / 60, L.BTN_A)
+    tap(a, day, 64800, L.BTN_A)
     check('Select again closes the close-up', a.phase, L.PH_OUT)
     for _ in range(200):
         f = a.step(day, 64800, 1 / 60, 0)
     check('back in the wide shot', a.phase, L.PH_WIDE)
     check('door 12 stays open', f.swing[12], 1.0)
     a.step(day, 64800, 1 / 60, L.BTN_RIGHT); a.step(day, 64800, 1 / 60, 0)
-    f = a.step(day, 64800, 1 / 60, L.BTN_A)
+    f = tap(a, day, 64800, L.BTN_A)
     check('Select on future door 13 shakes', a.phase, L.PH_SHAKE)
     check('lock shown on 13', f.lock, 1)
     for _ in range(40):
@@ -319,13 +333,18 @@ def selftest() -> int:
     a.step(day, 64800, 1 / 60, L.BTN_LEFT)          # held: no new edge
     check('held button does not repeat', a.focus, 4)
     # auto close after 12 s
-    b = App(); b.step(day, 0, 1 / 60, 0); b.step(day, 0, 1 / 60, L.BTN_A)
+    b = App(); b.step(day, 0, 1 / 60, 0); tap(b, day, 0, L.BTN_A)
     for _ in range(int((L.T_FLY + L.T_SWING + L.T_HOLD_MAX + 0.5) * 60)):
         b.step(day, 0, 1 / 60, 0)
     check('close-up closes itself after 12 s', b.phase in (L.PH_OUT, L.PH_WIDE), True)
-    c = App(); f = c.step(day_number(2026, 11, 30), 0, 1 / 60, L.BTN_A)
+    c = App(); f = tap(c, day_number(2026, 11, 30), 0, L.BTN_A)
     check('outside December: Select does nothing', c.phase, L.PH_WIDE)
     check('outside December: no focus marker', f.focus, 0)
+    h = App(); h.step(day, 0, 1 / 60, 0)
+    for _ in range(70):                                  # held 70 frames (> 1 s): the settings form's, not ours
+        h.step(day, 0, 1 / 60, L.BTN_A)
+    h.step(day, 0, 1 / 60, 0)
+    check('a long press of OK does not open a door', h.phase, L.PH_WIDE)
     for line in fails:
         print('FAIL', line)
     print(f'timeline selftest: {"FAIL" if fails else "PASS"} ({len(fails)} failures)')

@@ -89,7 +89,7 @@ def start_words() -> List[str]:
     centres = " ".join(f"{lit(v)} {CENTRE0 + 3 * (d - 1) + i} av!" for d in range(1, 25) for i, v in enumerate(L.plaque_centre(d)))
     opens = " ".join(f"{d} {C_N} av@ < if 1 else 0 then {L.C_OPEN0 + d - 1} av!" for d in range(1, 25))
     return [f": av-start {centres} {opens} {C_N} av@ 1 max {L.C_FOCUS} av! 0 {L.C_PHASE} av! 0 {L.C_TIMER} av! "
-            f"0 {L.C_ACTIVE} av! 0 {L.C_PREV} av! 1 {L.C_STARTED} av! ;"]
+            f"0 {L.C_ACTIVE} av! 0 {L.C_PREV} av! 0 {L.C_AHOLD} av! 1 {L.C_STARTED} av! ;"]
 
 
 def clock_words() -> List[str]:
@@ -124,7 +124,11 @@ def app_words() -> List[str]:
     PH = L
     edges = " ".join(
         f"{RAW} av@ {bit} av-b {L.C_PREV} av@ {bit} av-b 0 = if 1 else 0 then * {cell} av!"
-        for bit, cell in ((L.BTN_A, E_A), (L.BTN_LEFT, E_L), (L.BTN_RIGHT, E_R), (L.BTN_UP, E_U), (L.BTN_DOWN, E_D)))
+        for bit, cell in ((L.BTN_LEFT, E_L), (L.BTN_RIGHT, E_R), (L.BTN_UP, E_U), (L.BTN_DOWN, E_D)))
+    # Select: on the release of a press shorter than T_SETTINGS_HOLD (a longer hold opens the Level Settings form)
+    edges += (f" {RAW} av@ {L.BTN_A} av-b if {L.C_AHOLD} av@ {C_DT} av@ + {L.C_AHOLD} av! 0 {E_A} av! "
+              f"else {L.C_PREV} av@ {L.BTN_A} av-b {L.C_AHOLD} av@ {lit(L.T_SETTINGS_HOLD)} < * if 1 else 0 then {E_A} av! "
+              f"0 {L.C_AHOLD} av! then")
     phase = f"{L.C_PHASE} av@"
     timer = f"{L.C_TIMER} av@"
     focus = f"{L.C_FOCUS} av@"
