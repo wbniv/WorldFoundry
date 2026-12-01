@@ -39,6 +39,7 @@ Each decision has a recommendation, marked ✓. **Will accepted every ✓ on 202
 | D10 | Outside December | ✓ **The level draws its closed state** (dimmed, every plaque shut, one card). The package's Java gate stops the app and Dream from starting at all. The level's own state covers a run that crosses 1 January. | The level does nothing outside December and relies on the host. |
 | D11 | Orientation | ✓ **Landscape only, forced** (Will, 2026‑12‑01: "just force landscape"). The level ignores the orientation setting. | — |
 | D12 | Engine changes | ✓ **None.** Everything below uses mailboxes and words that exist today. The settings holder is pre-approved by the [cuckoo HOWTO](../howto/cuckoo-clock-village.md#assets-and-care). | — |
+| D13 | Texture budget | ✓ **As big as cast1 can handle** (Will, 2026‑12‑02: "as big as can handle. it's the only thing in the level. it is the level"). Measured in the [texture probe](#texture-budget-probe-2026-12-02): a 2048² room page is the largest without an engine change. | Stock 2 × 1024². |
 
 ## The set
 
@@ -255,6 +256,21 @@ Work happens in a sparse worktree (about 720 MB) on a branch from `2026-new-lev
 5. **The background colour does not draw**: the sky is black in every capture. Phase 2's skydome replaces it; the cause has not been investigated.
 6. **Back-row numerals are small**, about 14–16 px tall at 1080p against the 22 px target. Phase 1 enlarges the back-row plaques, and the build will check the numeral height.
 7. **Device test APK:** `device_test_apk.sh` reuses the lava lamp spike APK with its package renamed in place to `org.worldfoundry.adventspk`, because the coordinator retired `tidespike` and `lavaspike` is registered to the lava lamp. It is registered as `advent-spike` and is still installed on cast1. The Dream selection on cast1 was not touched.
+
+### Texture-budget probe (2026‑12‑02)
+
+Will, on the budget: "as big as can handle. it's the only thing in the level. it is the level" (D13). `probe_build.sh N` builds the grey-box Dream with one N × N test card behind the set (a colour grid, N in block digits and 1‑pixel line patterns) into its own level. `device_test_apk.sh probeN` adds the matching `wf_args.txt` slot sizes, and `check-advent-24-buildings.py --probe N` captures it on the desktop.
+
+| Room page | Desktop | cast1 (2 × 30 s `profile`) |
+|---|---|---|
+| 1024² (stock, grey box) | renders | 59.7 fps, 0.3–0.5 % missed, PSS 45 MB, graphics 16 MB (J‑dccd5a64fcf1) |
+| **2048²** | **renders**: full card, correct way round, line patterns sharp ([capture](2026-12-01-advent-24-buildings/evidence-phase0/probe2048-wide.png)) | **59.6 fps, 0.6 % missed, PSS 105 MB, graphics 45 MB**; the card shows on the TV (J‑e2d6af048d1f) |
+| 4096² | **does not load**: `Lmalloc … out of memory` | not tried: the level cannot load |
+
+**Why 4096² stops: the engine's level heap.** On Android it is a fixed 64 MB (`cbHalLmalloc`, `wfsource/source/hal/hal.cc`; Android's `platform.cc` takes no argument for it), and a room page costs about 8 bytes of that heap per texel at load. 2048² fits; 4096² asks for 138 MB. The desktop's `-halmem=` exists only in designer builds, so the container engine ignores it too. The level's own `ROOM` memory (the standalone wrapper's RAM chunk) is configuration, and the probe raises it to N² × 2 + 12 MB.
+
+**So, without an engine change, the budget is one 2048² room page plus the 1024² perm page: 5.2 Mpx, 2.6 × the stock budget.** cast1 runs it at full frame rate with memory to spare. Going further needs Will's permission for an engine change (D12): let the Android host take the heap size from the flavour's `wf_args.txt` (a `--halmem=` line, default unchanged), then repeat the probe at 4096² (and 4096 × 2048) on cast1.
+
 
 ## Verification
 

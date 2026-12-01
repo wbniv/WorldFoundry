@@ -32,6 +32,9 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 MODE = next((a.split('=', 1)[1] for a in argv if a.startswith('--mode=')), 'app')
 assert MODE in ('app', 'dream'), MODE
 NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensaver'
+import os  # noqa: E402
+if os.environ.get('ADVENT_PROBE_TEX'):           # the texture-budget probe builds into its own level (probe_build.sh)
+    NAME = f"advent_24_buildings_probe{int(os.environ['ADVENT_PROBE_TEX'])}"
 OUT = ROOT / 'wflevels' / NAME
 OUT.mkdir(exist_ok=True)
 OAS = ROOT / 'wfsource/source/oas'
@@ -290,6 +293,30 @@ for k, (r_, h_, z_) in enumerate(((3.8, 4.5, -1.0), (2.9, 4.0, 2.2), (1.9, 3.4, 
     tree.cone(0, -6, z_, r_, h_, hexrgb('#1f5a3a'), n=10, snowy=False)
 tree.box(0, -6, 8.6, 0.6, 0.6, 0.6, hexrgb('#ffe27a'), emit=True)
 platform('Tree', tree, vis=L.VIS_TREE)
+
+# Texture-budget probe (not part of a normal build): ADVENT_PROBE_TEX=N adds a backdrop behind the set carrying the
+# N x N test card probe_N.tga (probe_texture.py; the probe build also writes textile.flags with N-sized pages).
+import os  # noqa: E402
+PROBE = int(os.environ.get('ADVENT_PROBE_TEX', '0'))
+if PROBE:
+    img = bpy.data.images.load(str(OUT / f'probe_{PROBE}.tga'), check_existing=True)
+    img.filepath = f'//probe_{PROBE}.tga'
+    pm = bpy.data.materials.new('probe')
+    pm.use_nodes = True
+    tex = pm.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = img
+    pm.node_tree.links.new(tex.outputs['Color'], next(n for n in pm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'])
+    pm['wf_double_sided'] = True
+    pdata = bpy.data.meshes.new('probe')
+    S_, Y_ = 30.0, 34.0
+    pdata.from_pydata([(-S_, Y_, 4.0), (S_, Y_, 4.0), (S_, Y_, 4.0 + 2 * S_ * 0.56), (-S_, Y_, 4.0 + 2 * S_ * 0.56)], [], [(0, 1, 2, 3)])
+    pdata.materials.append(pm)
+    pdata.update()
+    uvl = pdata.uv_layers.new(name='UVMap')
+    for li, (u_, v_) in zip(pdata.polygons[0].loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
+        uvl.data[li].uv = (u_, v_)
+    probe = actor('Probe', 'platform', pdata, fields={'Visibility Mailbox': 1})
+    probe.pop('wf_baked_vertex_color', None)
 
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')

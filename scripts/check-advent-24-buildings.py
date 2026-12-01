@@ -8,6 +8,8 @@ with WF_WALL_CLOCK set, waits on the engine's own mailboxes (never on a fixed de
                   in its final hold and mid-reveal; checks the director's cells (eligible doors open, card, tree)
   --app           12 December, a scripted remote through the bridge's joystick injection: Select on today's door
                   (fly-in, swing, hold), Select to close, Right to a future door and Select (shake and padlock)
+  --probe N       the texture-budget probe level (probe_build.sh N) with N-sized room slots: one capture of the
+                  wide shot, to see the N x N test card at full resolution
 
     scripts/in-linux-container.sh bash -c 'timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" python3 scripts/check-advent-24-buildings.py --capture-set --app'
 
@@ -37,16 +39,16 @@ LEVELS = {'app': 'advent_24_buildings', 'dream': 'advent_24_buildings_screensave
 
 
 class Run:
-    def __init__(self, mode: str, clock: str, out: Path, name: str, size: str):
+    def __init__(self, mode: str, clock: str, out: Path, name: str, size: str, extra=()):
         self.out, self.name = out, name
-        level = LEVELS[mode]
+        level = LEVELS.get(mode, mode)
         self.ids = json.loads((ROOT / f'wflevels/{level}/actor-map.json').read_text())['indices']
         self.director = self.ids['Director']
         self.log = (out / f'{name}.log').open('w')
         env = dict(os.environ, WF_REST_PORT='0', WF_WALL_CLOCK=clock)
         w, h = size.split('x')
         cmd = [ENGINE, '-L' + str(ROOT / f'wflevels/{level}-standalone.iff'), '--debug-port', str(PORT),
-               '--debug-bind', '127.0.0.1', f'-width={w}', f'-height={h}', '--no-fps']
+               '--debug-bind', '127.0.0.1', f'-width={w}', f'-height={h}', '--no-fps', *extra]
         self.proc = subprocess.Popen(cmd, env=env, stdout=self.log, stderr=subprocess.STDOUT, cwd=str(ROOT / 'wfsource/source/game'))
         self.c = BridgeClient(port=PORT, timeout=90)
         self.watched = set()
@@ -174,10 +176,27 @@ def app_run(args, fails):
         r.close()
 
 
+def probe_run(args, fails):
+    n = args.probe
+    extra = [f'--vram-slot-width={n}', f'--vram-slot-height={n}', '--vram-perm-width=1024', '--vram-perm-height=1024',
+             f'--vram-width={2 * n}', f'--vram-height={2 * n}']
+    if args.halmem:                 # desktop only (DESIGNER_CHEATS): the engine heap Android fixes at 64 MB
+        extra.append(f'-halmem={args.halmem}')
+    r = Run(f'advent_24_buildings_probe{n}', '2026-12-12T18:04:10', args.out, f'probe{n}', args.size, extra)
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        r.wait_wall(1.0, 'a second')
+        r.shot('wide')
+    finally:
+        r.close()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--capture-set', action='store_true')
     ap.add_argument('--app', action='store_true')
+    ap.add_argument('--probe', type=int, default=0, metavar='N')
+    ap.add_argument('--halmem', type=int, default=0, metavar='BYTES', help='with --probe: the engine heap (desktop only)')
     ap.add_argument('--out', type=Path, default=Path('/build/advent-24/captures') if Path('/build').is_dir()
                     else ROOT / 'build-docker/advent-24/captures')
     ap.add_argument('--size', default='1920x1080')
@@ -188,6 +207,8 @@ def main() -> int:
         capture_set(args, fails)
     if args.app:
         app_run(args, fails)
+    if args.probe:
+        probe_run(args, fails)
     print('PASS' if not fails else f'FAIL ({len(fails)}): ' + ', '.join(fails))
     return 1 if fails else 0
 
