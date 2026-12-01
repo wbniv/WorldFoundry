@@ -681,6 +681,8 @@ A playful world of shapes, patterns, equations and puzzles offers a mathematical
 
 A festive cityscape features 24 distinct buildings, each numbered and each offering its own daily architectural discovery.
 
+**Being built** as a World Foundry level: [Advent calendar: 24 Buildings](2026-12-01-advent-24-buildings.md) (plan for review, 2026‑12‑01).
+
 
 ### Faery Garden
 

@@ -1,0 +1,269 @@
+# Advent calendar: 24 Buildings, a World Foundry level
+
+**Status: plan for Will's review, 2026‑12‑01. Nothing is built.** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
+
+**Who does what** (Will, 2026‑12‑01: "you do the modeling and have codex render the texture maps"): Claude writes the Blender generator, the 24 buildings, the 24 surprises, the director and the tests. **Codex makes every texture map** with its built-in image generator, from prompts this plan's Phase 2 writes. Claude checks each map in an engine capture before using it.
+
+[![The concept the level is built from](2026-11-21-advent-calendar/24-buildings.png)](2026-11-21-advent-calendar/24-buildings.png)
+
+*The concept image (Codex, 2026‑11‑21): three snowy terraces of eight buildings, a frozen river, a bridge, a castle on the far hill. It is the visual target, not an engine capture; the level keeps its layout, its numbering and its building types.*
+
+## What Will sees
+
+Each mockup is a **live 3D page**. A small inline renderer (`scene3d.js`) draws the 24 buildings as solid flat-shaded models through the level's camera, so the camera motion and the 3D look show for real. Colours are placeholders; the textured look comes from Codex's maps. Click a thumbnail to open its page. In the wide and demo pages, the arrow keys move focus and Enter opens an eligible door.
+
+| | |
+|---|---|
+| [![1 December at launch](2026-12-01-advent-24-buildings/wide-dec01.png)](2026-12-01-advent-24-buildings/wide-dec01.html) **1 December, launch.** The camera looks down at a three-quarter angle and drifts slowly, so roofs, side walls and the depth between terraces all show. Focus starts on today's door with a warm halo and a chevron. | [![Camera and door demo, 25 s loop](2026-12-01-advent-24-buildings/camera-demo.png)](2026-12-01-advent-24-buildings/camera-demo.html) **Camera and door (12 December, 25 s loop).** The camera drifts, then arcs round to a three-quarter close-up. The plaque swings open, the camera holds, then swings back out. Door 12 stays open and the station's windows light up. |
+| [![Focus on a future door](2026-12-01-advent-24-buildings/focus-locked.png)](2026-12-01-advent-24-buildings/focus-locked.html) **A future door (7 on 1 December).** The plaque is dimmed and shows a padlock glyph. Select shakes it and nothing opens. There is no text. | [![Close-up of door 12](2026-12-01-advent-24-buildings/reveal-closeup.png)](2026-12-01-advent-24-buildings/reveal-closeup.html) **Close-up, 12 December.** The station is seen at a three-quarter angle, so its glass vault and depth show. The plaque has swung open on its left hinge and the star turns in a lit niche. |
+| [![24 December finale](2026-12-01-advent-24-buildings/finale-dec24.png)](2026-12-01-advent-24-buildings/finale-dec24.html) **24 December finale.** All 24 doors are open and every window is lit. A tall tree on the riverbank glows and casts a shared light. This holds through 31 December. | [![Dream storyboard](2026-12-01-advent-24-buildings/dream-storyboard.png)](2026-12-01-advent-24-buildings/dream-storyboard.html) **Dream storyboard (9 December).** One reveal slot, shown as six live 3D panels: drift, arcing fly-in, swing, hold, fly-out, drift with the door open. |
+| [![Outside December](2026-12-01-advent-24-buildings/outside-december.png)](2026-12-01-advent-24-buildings/outside-december.html) **Outside December.** Every plaque is shut, the scene is dimmed, and one card says "Available in December". | [![Level Settings form](2026-12-01-advent-24-buildings/settings.png)](2026-12-01-advent-24-buildings/settings.html) **Level Settings.** The standard form, with Ambient motion, Camera drift, Snowfall, Window lights and Reveal pace. |
+
+The mockups are regenerated with `python3 build_mockups.py && ./render_pngs.sh` in the bundle directory.
+
+## Decisions for Will
+
+Each decision has a recommendation; a ✓ is what this plan assumes until Will says otherwise.
+
+| # | Question | Recommendation | Alternative |
+|--:|---|---|---|
+| D1 | Door order | ✓ **As in the concept:** back terrace 1–8, middle 9–16, front 17–24, left to right. Anyone can find today's door. | Scattered numbers, like a paper calendar. This is more of a hunt, but the focus graph is less obvious. |
+| D2 | What opens | ✓ **A numbered plaque on each façade swings open on a hinge** and shows a lit niche holding the day's surprise as a small turning 3D model. The building's windows then light. | Each building's front doors open onto a lit interior. That means 24 interiors, at roughly four times the modelling work and triangle count. |
+| D3 | Surprises | ✓ **The shared list of 24 objects** from the umbrella plan (1 Candle … 24 Glowing tree), each modelled once. The 24th also adds the riverbank tree and a scene-wide glow. | A "daily architectural discovery" per building, which is what the concept's caption suggests. That would depart from the list every style shares. |
+| D4 | Camera | ✓ **An elevated three-quarter wide shot that drifts slowly**: about ±7 m sideways and ±1.5 m in height over 30 s or so, always keeping all 24 plaques in frame. Each reveal is a 2.5 s fly-in that **arcs round** to a three-quarter close-up and orbits gently while the surprise turns, then arcs back out the other way. **Camera drift: Still** in settings holds the wide shot fixed. | A slow tour like the cuckoo villages. At TV size it hides where today's door is. A fixed front-on shot makes the set read as flat cut-outs. |
+| D5 | App and Dream | ✓ **Two levels built by one generator:** `advent_24_buildings` (remote-driven) and `advent_24_buildings_screensaver` (automatic). This follows the aquarium precedent. | One level with a hidden Mode setting. That needs the host to set the setting at launch, which is not possible today. |
+| D6 | Remembering opened doors | ✓ **Until saved settings exist:** at launch, doors before today are already open and today's door is shut, waiting to be opened. A door opened during a run stays open while the level stays loaded. Full persistence follows the [persist-settings plan](2026-11-27-persist-level-settings.md), as a hidden 24-bit field. | Wait for persistence before shipping. Or start every launch with all doors shut. |
+| D7 | Back button | ✓ **Leave Back to the host** (it returns to the chooser). Select opens a door and Select again closes the close-up, which also closes itself after 12 s. No Java change is needed. | Forward Back into the level, so it closes the vignette as the umbrella plan says. That is a host change in `LauncherActivity`. |
+| D8 | Door numerals | ✓ **Drawn by script, not by Codex:** OFL DejaVu Serif Bold numerals are composited onto Codex's plaque artwork. Image generators misdraw digits, and a "13" that reads "18" is a defect. | Ask Codex for numbered plaques and reject bad ones. That takes more rounds and is never certain. |
+| D9 | Time of day | ✓ **Fixed blue-hour dusk**, as in the concept, with window lights following the doors. | Follow the local clock (day, dusk, night) like the villages. That needs two sets of façade maps or a lit/unlit pair. |
+| D10 | Outside December | ✓ **The level draws its closed state** (dimmed, every plaque shut, one card). The package's Java gate stops the app and Dream from starting at all. The level's own state covers a run that crosses 1 January. | The level does nothing outside December and relies on the host. |
+| D11 | Orientation | ✓ **Landscape only, forced** (Will, 2026‑12‑01: "just force landscape"). The level ignores the orientation setting. | — |
+| D12 | Engine changes | ✓ **None.** Everything below uses mailboxes and words that exist today. The settings holder is pre-approved by the [cuckoo HOWTO](../howto/cuckoo-clock-village.md#assets-and-care). | — |
+
+## The set
+
+There are three terraces of eight, stepped up the hill as in the concept, with snow on every ledge, lamps and firs between buildings, the river and bridge in front, and the castle on the hill behind. Each building has its own silhouette at thumbnail size, and its ambient motion is a pure function of the clock (see [Time](#time)).
+
+| Door | Building | Ambient motion | Surprise |
+|--:|---|---|---|
+| 1 | Alpine chalet | chimney smoke | Candle |
+| 2 | Baroque palace | — | Robin |
+| 3 | Dutch canal house | — | Holly |
+| 4 | Paris townhouse | — | Rocking horse |
+| 5 | Round tower | pennant flutters | Mitten |
+| 6 | Golden-dome palace | dome glints | St Nicholas |
+| 7 | Tudor house | chimney smoke | Wrapped present |
+| 8 | Greek temple | — | Candy cane |
+| 9 | Castle keep | banner sways | Drum |
+| 10 | Patisserie | awning flaps | Bell |
+| 11 | Ivy bookshop | — | Snowman |
+| 12 | Railway station | train steams in and out; the clock shows local time | Star |
+| 13 | Gothic hall (no religious symbols) | rose window shimmers | Train |
+| 14 | Pagoda | lanterns sway | Music box |
+| 15 | Observatory | dome turns, telescope sweeps | Squirrel |
+| 16 | Watermill | wheel turns, water falls | Stocking |
+| 17 | Glasshouse | — | Gingerbread house |
+| 18 | Timbered cottage | chimney smoke | Lantern |
+| 19 | Library | — | Skates |
+| 20 | Windmill | sails turn | Wreath |
+| 21 | Theatre | curtain stirs | Toy soldier |
+| 22 | Blue-dome pavilion | — | Sleigh |
+| 23 | Lighthouse | beam sweeps | Angel |
+| 24 | Log lodge | chimney smoke | Glowing Christmas tree |
+
+Each door is one actor built from three parts. The **plaque** is pivoted on its left edge, so the director turns it from 0 to −0.31 rev. The **niche** is a lit box behind the plaque. The **surprise** sits in the niche, hidden until the plaque passes 45°, then turning at 0.1 rev/s. Window lights per building are a visibility switch over an emissive window mesh, as in the cuckoo village.
+
+### Budget
+
+These are starting targets; Phase 0 measures the real limits on cast1 and the tablet before any dressing.
+
+| Item | Target |
+|---|---|
+| Triangles, whole set | ≤ 60 000 (24 buildings × ~1 500, surprises × ~300, terrain, river, castle, trees) |
+| Draw calls | ≤ 150 (shared atlas pages, one material per page) |
+| Texture pages | ≤ 10 at 1024² (see [Textures](#textures-by-codex)) |
+| Frame rate | ≥ 30 fps sustained on cast1 in the wide shot with all 24 open and snow falling; 60 fps desirable |
+
+## Modelling (Claude)
+
+The Blender generator `blender_create_advent_24_buildings.py` builds everything in Python, like the cuckoo village. It runs headless in the `blender` container. Every building is a function of shared parts: walls, gables, domes, turrets, columns, windows and the plaque assembly. That keeps triangles and atlas use shared, and keeps the 24 distinct.
+
+- **Mesh origins:** every building and surprise has its base at local z = 0 (the repo convention). Plaques pivot on their hinge edge.
+- **Coordinates:** WF and Blender share axes. The camera sits at −Y looking toward +Y, as in the side-scroller recipe in the project CLAUDE.md, and the terraces step up in +Y and +Z.
+- **UVs:** every face maps into one of the atlas pages, with `v` measured from the atlas's top edge. The texture FAQ's preview-only flip applies.
+- **Reads as 3D, not cut-outs:** every building is a closed solid at least 4.4 m deep, with modelled side walls, roofs, eaves, chimneys, domes and columns. There are no façade cards. The wide camera is about 18° above the set and drifts sideways, so roofs and one side wall of every building are always in view.
+- **Shading:** the renderer only Gouraud-shades prelit materials (found in the [lava lamp plan](2026-11-26-lava-lamp.md), D4), so the generator bakes a key light (front left, warm, from above) and a cool fill into the vertex colours. Fronts, sides and roofs then differ in brightness, as they do in the mockup, and the Codex maps multiply over that. The first engine capture in Phase 0 checks this.
+- **Build checks:** the generator asserts that the plaques are where `timeline.py` expects them, that the near plane clears geometry at every camera pose, that every plaque is unobstructed in the wide shot, and that the triangle and draw-call counts are within budget.
+
+## Textures (by Codex)
+
+Codex generates source images from prompts kept in `wflevels/advent_24_buildings/textures/prompts/*.txt`. Each prompt states the image size, whether it tiles, the layout grid, the palette (the concept's dusk tones), "no text, no numbers, no logos", and the face it maps onto. A pack script slices and packs the sources into engine pages, composites the numerals (D8), and writes `textures/PROVENANCE.md`, which records the model, date, prompt and SHA‑256 of every source. Sources are PNG.
+
+| Page (1024²) | Contents | From Codex |
+|---|---|---|
+| `facades_a` … `facades_f` | 24 buildings, four per page: the front elevation at 512 × 384 and a side-wall strip at 512 × 128. Lit and unlit window variants are flipped by UV offset | 24 images, each a front elevation and a side elevation on one 1024² sheet, downsampled by the pack script |
+| `roofs_trim` | slate, tile, thatch-snow, copper, gold leaf, timber, ivy, glass, stone courses (tiling strips) | 1 tiling sheet |
+| `plaques` | plaque face, brass ring, hinge, niche interior; numerals 1–24 composited on top | 1 sheet without numerals |
+| `surprises` | 24 small object textures in a 6 × 4 grid | 1 sheet |
+| `ground_sky` | snow, terrace stone, ice and river, bridge stone; the dusk skydome panorama is a separate 2048 × 1024 page if VRAM allows | 2 images |
+
+```mermaid
+flowchart LR
+    P["prompts/*.txt<br/>(Claude writes)"] --> C["codex exec<br/>image generator"]
+    C --> S["textures/src/*.png<br/>+ PROVENANCE.md"]
+    S --> K["pack_textures.py<br/>slice, pack, numerals"]
+    K --> T["atlas pages<br/>1024² PNG"]
+    B["blender_create_advent_24_buildings.py<br/>(Claude models)"] --> L[".lev"]
+    T --> L
+    L --> V["levcomp-rs → .lvl"] --> I["iffcomp-rs → .iff"]
+    I --> D["desktop capture<br/>check-advent-24-buildings.py"]
+    I --> A["APK / Dream<br/>cast1, tablet"]
+    D -.->|"wrong colours or UVs"| P
+```
+
+A map is accepted only after a cooked engine capture shows it on the right faces in the right orientation. A Blender preview is not enough (see the [atlas notes](../level-building.md#textured-blender-assets-atlas-and-runtime-checks)).
+
+## Time
+
+All dates come from the engine's `WALL_DAY` mailbox, which counts whole local days since 2000‑01‑01 and is sampled once per frame together with the hour, minute and second. On the desktop, `WF_WALL_CLOCK=2026-12-12T18:00:00` starts the clock on any date. The director converts the day number to a year, month and day with the civil-from-days algorithm (the inverse of the engine's `DaysFromCivil`). `timeline.py` holds the same arithmetic, and the VM test compares the two.
+
+```mermaid
+flowchart TD
+    W["WALL_DAY, WALL_HOUR,<br/>WALL_MINUTE, WALL_SECOND"] --> Y["civil date:<br/>year, month, day"]
+    Y --> G{"month = 12?"}
+    G -- no --> X["closed state:<br/>dim, all shut, card"]
+    G -- yes --> N["eligible N = min(day, 24)"]
+    N --> M{"level"}
+    M -- app --> AP["focus graph,<br/>Select, close-up"]
+    M -- screensaver --> DR["Dream cycle<br/>(pure function of clock)"]
+    N --> F{"day ≥ 24?"}
+    F -- yes --> FI["finale: tree, glow,<br/>all windows lit"]
+```
+
+Ambient motion (smoke, sails, waterwheel, train, beam, snow) and the camera drift are functions of seconds since local midnight, so a resume or clock change is right immediately. With **Ambient motion: Still**, everything freezes at a fixed pose.
+
+## App mode
+
+The level starts in the wide shot with focus on door `min(day, 24)`. Left and Right move to *n* − 1 and *n* + 1. Up and Down move ±8, between terraces. Moves stop at the edges and do not wrap. Every door can receive focus, including future ones, which show the padlock.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Wide
+    Wide --> Wide: D-pad moves focus
+    Wide --> Shake: Select on a future door
+    Shake --> Wide: 0.4 s
+    Wide --> FlyIn: Select on an eligible door
+    FlyIn --> Open: 2.5 s
+    Open --> FlyOut: Select, or 12 s
+    FlyOut --> Wide: 2.5 s, door stays open
+    Wide --> Closed: date leaves December
+    Closed --> Wide: date returns to December
+```
+
+The app keeps a small amount of state: the focused door, the animation phase, and the doors opened this run (D6). Every input is edge-triggered on `HARDWARE_JOYSTICK1_RAW`, using the existing bits: `EJ_BUTTONF_UP/DOWN/LEFT/RIGHT`, and `EJ_BUTTONF_A`, which the Android key map gives the TV remote's OK. Desktop arrow keys and Enter map to the same bits.
+
+## Dream mode
+
+Android remote input wakes the Dream, so it takes no input. The whole show is a pure function of the local clock, anchored at local midnight:
+
+- **Cycle length:** `C = N × pace + 60 s`, where *pace* is the Reveal pace setting (20 s by default). On 9 December that is 240 s; on 24–31 December it is 540 s.
+- **Phase:** `p = (seconds since midnight) mod C`.
+- **Each slot of length *pace*:** 2 s for the open doors to close together (first slot only), 2.5 s to fly in, 1.5 s for the plaque to swing, a hold with the surprise turning, and 2.5 s to fly out. The door stays open.
+- **After the last slot:** hold the completed-to-date scene for 60 s.
+- **Midnight:** the phase starts again at 0 with *N* one higher, so the new door is revealed in the very next cycle. Nothing needs reconciling, and a future door can never appear.
+- **Finale:** from 24 December the last slot ends on the tree lighting and the glow, and the hold keeps it.
+
+```mermaid
+sequenceDiagram
+    participant Clock as Local clock
+    participant Dir as Dream director
+    participant Set as Doors and camera
+    Clock->>Dir: 23:59:50, 8 Dec (N = 8)
+    Dir->>Set: pose for phase p in cycle C(8)
+    Clock->>Dir: 00:00:00, 9 Dec (N = 9)
+    Dir->>Set: p = 0: doors close together
+    Dir->>Set: reveal 1 … 8 as before
+    Dir->>Set: reveal 9 (new today)
+    Dir->>Set: hold 60 s
+```
+
+Dream reveals never mark doors as opened (umbrella plan rule). The screensaver level shares the app's set and director words; only the top-level loop differs.
+
+## Settings
+
+The settings holder adds four fields to the standard Level Settings form (mockup above). Changes apply at once while the level runs.
+
+| Setting | Values | Default |
+|---|---|---|
+| Ambient motion | On / Still | On |
+| Snowfall | On / Off | On |
+| Camera drift | On / Still | On |
+| Window lights | On / Off | On |
+| Reveal pace | 12–40 s, slider | 20 s |
+| Show framerate | On / Off | Off (the global sheet) |
+
+There is no Sound setting until there is sound. Opened doors are deliberately not a visible setting. When persistence lands they become a hidden field (D6).
+
+## Files
+
+All files live in `wflevels/advent_24_buildings/`. The screensaver level is a sibling directory holding only its build entry point.
+
+| File | What |
+|---|---|
+| `README.md` | What the level is, how to build and check it, what is verified |
+| `build.sh` | Blender in the container, then `build_level_binary.sh`; writes `wflevels/advent_24_buildings{,-standalone}.iff` |
+| `timeline.py` | Reference model: civil date, eligibility, every door, camera and ambient pose as a function of the clock (Dream) and of the input sequence (app) |
+| `forth.py` | Generates the zForth director from the same formulas |
+| `blender_create_advent_24_buildings.py` | The set, the 24 buildings, plaques, niches, surprises, camera, settings holder; writes the `.lev` |
+| `buildings.py`, `surprises.py` | Pure-Python geometry for the 24 buildings and the 24 objects |
+| `textures/prompts/*.txt`, `textures/src/`, `textures/PROVENANCE.md` | Codex prompts, the images it returned, and their provenance |
+| `pack_textures.py` | Slices and packs pages and composites numerals |
+| `../../scripts/check-advent-24-buildings.py` | Desktop engine check: `--compare` against `timeline.py` on chosen dates, `--capture` PNGs |
+| `../advent_24_buildings_screensaver/build.sh` | Same generator, `--mode=dream` |
+
+## Phases
+
+Work happens in a sparse worktree (about 720 MB) on a branch from `2026-new-level`. Pushing to `2026-new-level` is the finish line.
+
+0. **Grey box and contract.** Build 24 boxes on three terraces with plaques and a camera. The director reads `WALL_DAY` and computes the civil date. Prove on the desktop that focus, Select, the camera drift and the arcing close-up work, and that `WF_WALL_CLOCK` dates of 30 Nov, 1, 12, 24 and 31 Dec and 1 Jan give the right state. On cast1 and the tablet, measure texture-page VRAM, the frame rate with 24 boxes plus snow, and that the TV remote's OK reaches the level as `EJ_BUTTONF_A`. Then fix the budget.
+1. **Model.** Build the 24 buildings, terraces, river, bridge, castle, firs and lamps, plus the 24 surprises and the riverbank tree, all with flat placeholder colours. Make Cycles review renders of the wide shot and three close-ups, and compare them with the concept.
+2. **Textures.** Write the prompts and run Codex. Pack the pages and composite the numerals. Check the cooked engine capture against named test colours first, then against the real maps. Redo any map that fails, with a corrected prompt.
+3. **Director.** Write `timeline.py` and `forth.py` for the app and the Dream, run the VM comparison, and build the screensaver level.
+4. **Life and finale.** Add ambient motion, snow, window lights, the settings holder, the finale glow, the camera drift and the closed state.
+5. **Verify** on the PC, then on cast1 and the tablet through the coordinator, and record the evidence in this plan.
+
+## Verification
+
+1. The level builds from clean in the container and both bundles exist.
+   `bash wflevels/advent_24_buildings/build.sh && bash wflevels/advent_24_buildings_screensaver/build.sh && ls -la wflevels/advent_24_buildings*.iff`
+2. The reference model's date and eligibility cases pass: 30 Nov → closed; 1 Dec → N = 1; 23 → 24 Dec; 24 → 25 Dec; 31 Dec → 1 Jan closed; a leap year (2028‑02‑29 → closed); and a time-zone shift across midnight.
+   `python3 wflevels/advent_24_buildings/timeline.py --selftest`
+3. The zForth director matches `timeline.py` within 0.01 m and 0.01° for every door, the camera and the ambient actors, on 1 Dec 18:00:00, 12 Dec 00:00:05, 24 Dec 23:59:59 and 31 Dec 12:00:00, in both levels.
+   `python3 scripts/check-advent-24-buildings.py --compare --dates 2026-12-01T18:00:00,2026-12-12T00:00:05,2026-12-24T23:59:59,2026-12-31T12:00:00`
+4. In the Dream there is no future door at any second across the 8 → 9 December midnight. The new door is revealed in the first cycle after midnight.
+   `python3 scripts/check-advent-24-buildings.py --dream --scan 2026-12-08T23:55:00/2026-12-09T00:10:00`
+5. The app accepts a scripted input sequence (move to 12, Select, wait, Select; move to 13, Select) on 12 Dec. Door 12 opens and closes, door 13 shakes, and a capture is saved at each step.
+   `python3 scripts/check-advent-24-buildings.py --app --date 2026-12-12T18:00:00 --keys right*11,ok,wait12,ok,right,ok --capture docs/plans/2026-12-01-advent-24-buildings/evidence/`
+6. Captures of the wide shot on 1, 12 and 24 Dec, the close-up of every door, the closed state on 15 Nov, and a 30 s drift clip that shows the side walls reading. All 24 numerals must be readable at 1080p.
+   `python3 scripts/check-advent-24-buildings.py --capture-set docs/plans/2026-12-01-advent-24-buildings/evidence/`
+7. The build passes its triangle, draw-call, near-plane and plaque-visibility checks, and records their counts.
+   `grep -E 'triangles|draw calls|near plane|plaque' wflevels/advent_24_buildings/build.log`
+8. Every texture page has a provenance row with model, date, prompt and SHA‑256, and the hashes match.
+   `python3 wflevels/advent_24_buildings/pack_textures.py --verify`
+9. On cast1 (a short run) and the tablet (a 30‑minute Dream), through the coordinator: the frame rate is recorded on cast1, the remote OK opens a door, the Dream runs a full cycle, and nothing appears in logcat on exit.
+   `task chromecast:record` on cast1 with the advent APK staged, and a coordinator Dream job on the tablet
+
+## Risks
+
+- **VRAM on cast1.** Ten 1024² pages may not fit next to the engine's other slots. Phase 0 measures this first. The fallbacks, in order, are 512² façades, merging the roof and ground pages, and dropping the skydome page in favour of a gradient.
+- **Codex image fidelity.** Façades may come back in perspective rather than flat, or with stray text. The prompts ask for orthographic, front-on, text-free sheets, and every map is checked in an engine capture. A failed map is regenerated, never hand-painted.
+- **Legibility of the back row.** The back terrace is about 80 % of front-row scale. Plaques on that row get a slightly larger ring, and the build checks the numeral height in pixels at 1080p (≥ 22 px).
+- **Back on the remote.** D7 avoids the problem. If Will wants Back to close the vignette, that is a host change to be planned separately.
+
+## Cost
+
+No AWS or paid services are involved. Codex image generations use Will's existing Codex plan: about 30 images for one full pass (24 façades and six sheets), plus regenerations.
+
+## Not in this plan
+
+These belong to the umbrella plan: the Advent package's manifest, chooser and Dream service; the Java December gate; the persistence engine work; and the other styles.

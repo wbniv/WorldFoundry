@@ -2,6 +2,8 @@
 
 ## Open
 
+- [T4] **Advent calendar: 24 Buildings WF level.** First Advent style as a World Foundry level: three terraces of 24 solid buildings, hinged plaques, the shared 24 surprises, drifting three-quarter camera with arcing fly-ins, app + Dream levels, December-only from `WALL_DAY`, landscape only. Claude models; Codex makes every texture map. **Awaiting Will's review** (D1–D12). T4: new level art, director and camera design, VRAM unknown on cast1. [Plan](docs/plans/2026-12-01-advent-24-buildings.md)
+
 - [T4] **Moon colony cuckoo clock.** Third cuckoo village: moon base, astronaut/rover/robot parade with low-gravity bounds, hour animal undecided (no real dogs). **Awaiting Will's review** (Q1–Q4). T4: new level art, director and camera design. [Plan](docs/plans/2026-12-01-moon-colony-cuckoo-village.md)
 
 - [T1] **Install Clocks, Aquarium and Seahorse Grid on the tablet once the coordinator bug is fixed.** All three failed on 2026‑11‑28/29 with `plugin-error` and no command run (filed: `~/chromecast-coordinator/docs/inbox/2026-11-29-tablet-install-plugin-error-no-commands.md`, `fd23a662`). Cast1, Cast2 and the Pixel have them. APKs: `~/tmp/wf-apk-frozen/screensaver-{clocks-release-d1aaa4ac0,aquarium-release-8bf85e672,seahorse-release-8bf85e672}.apk`. T1: known recipe, one submit per app.
@@ -632,6 +634,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** Package Android/TV only if requested as a target. Use `task chromecast:devices` and `task chromecast:queue`, then one complete coordinator-owned job, watch and evidence. Service downtime has no direct-device fallback. Device tests are authorized, but this planning task does not need a device session. — _from [2026-11-29-balcony-window-world-foundry-level.md](docs/plans/2026-11-29-balcony-window-world-foundry-level.md)_  <!-- fp:c1b883218a715179 -->
 - [ ] **(triage)** Add final fabricator dimensions when available, regenerate views and rerun geometric checks. — _from [2026-11-29-balcony-window-world-foundry-level.md](docs/plans/2026-11-29-balcony-window-world-foundry-level.md)_  <!-- fp:a678692cc8f665e4 -->
 - [verify] **2026-12-01-moon-colony-cuckoo-village** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-01-moon-colony-cuckoo-village.md](docs/plans/2026-12-01-moon-colony-cuckoo-village.md)_  <!-- fp:a414eacee4914c3b -->
+- [verify] **2026-12-01-advent-24-buildings** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-01-advent-24-buildings.md](docs/plans/2026-12-01-advent-24-buildings.md)_  <!-- fp:9ed6a587b9186912 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->
