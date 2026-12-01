@@ -257,6 +257,34 @@ def poses(f: Frame, sod: float):
     return out, cells
 
 
+def screen(eye, look, p):
+    """Normalised screen position (-1..1 across and up) of point p, at the engine's view: 60 degrees vertical, 16:9
+    (the device logs VIEW hfov=91.5 vfov=60.0 surface=1920x1080, the same as the desktop)."""
+    f = [look[i] - eye[i] for i in range(3)]
+    n = math.sqrt(sum(v * v for v in f)); f = [v / n for v in f]
+    r = [f[1], -f[0], 0.0]; rn = math.hypot(r[0], r[1]); r = [v / rn for v in r]
+    u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    d = [p[i] - eye[i] for i in range(3)]
+    z = sum(d[i] * f[i] for i in range(3))
+    tv = math.tan(math.radians(30))
+    return sum(d[i] * r[i] for i in range(3)) / (z * tv * 16 / 9), sum(d[i] * u[i] for i in range(3)) / (z * tv)
+
+
+def wide_margin() -> float:
+    """The largest |screen coordinate| of any building corner in the wide shot over a whole drift cycle (180 s)."""
+    worst = 0.0
+    for k in range(361):
+        eye, look = wide_cam(k * 0.5)
+        for n in range(1, 25):
+            x, y, z = L.building_origin(n)
+            w, d, h, _ = L.BODY[n]
+            for px in (x - w / 2, x + w / 2):
+                for pz in (z, z + h):
+                    a, b = screen(eye, look, (px, y - d / 2, pz))
+                    worst = max(worst, abs(a), abs(b))
+    return worst
+
+
 # ---------------------------------------------------------------- self-test (plan Verification 2)
 def selftest() -> int:
     fails = []
@@ -340,6 +368,8 @@ def selftest() -> int:
     c = App(); f = tap(c, day_number(2026, 11, 30), 0, L.BTN_A)
     check('outside December: Select does nothing', c.phase, L.PH_WIDE)
     check('outside December: no focus marker', f.focus, 0)
+    m = wide_margin()
+    check(f'wide shot keeps every building in frame over the drift (worst {m:.3f})', m <= 0.92, True)
     h = App(); h.step(day, 0, 1 / 60, 0)
     for _ in range(70):                                  # held 70 frames (> 1 s): the settings form's, not ours
         h.step(day, 0, 1 / 60, L.BTN_A)

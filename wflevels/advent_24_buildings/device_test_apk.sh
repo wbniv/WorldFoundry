@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Throwaway Phase 0 device APK: the lava lamp spike APK (the tidespike activities: level 0) with assets/cd.iff replaced
+# by one Advent level and its package renamed org.worldfoundry.lavaspike -> org.worldfoundry.adventspk (the same length,
+# swapped in the binary manifest and resource table), re-aligned and signed with the debug key. Not the Advent package.
+#   bash wflevels/advent_24_buildings/device_test_apk.sh [dream|app]
+# docs/plans/2026-12-01-advent-24-buildings.md, Phase 0.
+set -euo pipefail
+case "${1:-}" in
+    -h|--help) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; echo "Env: BASE_APK, OUT_DIR, ANDROID_BUILD_TOOLS"; exit 0 ;;
+esac
+MODE="${1:-dream}"
+case "$MODE" in dream) LEVEL=advent_24_buildings_screensaver ;; app) LEVEL=advent_24_buildings ;; *) echo "mode: dream|app" >&2; exit 2 ;; esac
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT"
+TOOLS="${ANDROID_BUILD_TOOLS:-/home/will/android-sdk-local/build-tools/34.0.0}"
+BASE_APK="${BASE_APK:-$ROOT/android/screensaver/build/outputs/apk/lavaspike/release/screensaver-lavaspike-release.apk}"
+OUT_DIR="${OUT_DIR:-$ROOT/build/coordinator-artifacts/advent-24-phase0}"
+mkdir -p "$OUT_DIR" build-docker/advent-24
+scripts/in-linux-container.sh bash -c "set -euo pipefail; test -x wftools/cdpack-rs/target/release/cdpack || cargo build --release --quiet --manifest-path wftools/cdpack-rs/Cargo.toml
+  wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/$LEVEL-standalone.iff -o /build/advent-24/$LEVEL-cd.iff"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+cp "build-docker/advent-24/$LEVEL-cd.iff" "$WORK/cd.iff"
+python3 -I - "$BASE_APK" "$WORK" <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+import sys
+src = Path(sys.argv[1]); out = Path(sys.argv[2]); level = (out / 'cd.iff').read_bytes(); count = 0
+with ZipFile(src) as a, ZipFile(out / 'unsigned.apk', 'w') as b:
+    for entry in a.infolist():
+        if entry.filename.startswith('META-INF/') and entry.filename.upper().endswith(('.RSA', '.DSA', '.EC', '.SF', 'MANIFEST.MF')):
+            continue
+        payload = level if entry.filename == 'assets/cd.iff' else a.read(entry.filename)
+        count += entry.filename == 'assets/cd.iff'
+        if entry.filename in ('AndroidManifest.xml', 'resources.arsc'):
+            for enc in ('utf-16-le', 'utf-8'):
+                old_, new_ = 'org.worldfoundry.lavaspike'.encode(enc), 'org.worldfoundry.adventspk'.encode(enc)
+                assert len(old_) == len(new_)
+                payload = payload.replace(old_, new_)
+            assert 'org.worldfoundry.lavaspike'.encode('utf-16-le') not in payload
+        b.writestr(entry, payload)
+assert count == 1, count
+PY
+"$TOOLS/zipalign" -p -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
+"$TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android \
+    --out "$OUT_DIR/advent-$MODE.apk" "$WORK/aligned.apk"
+"$TOOLS/apksigner" verify "$OUT_DIR/advent-$MODE.apk"
+sha256sum "$OUT_DIR/advent-$MODE.apk"

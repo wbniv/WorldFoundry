@@ -1,6 +1,6 @@
 # Advent calendar: 24 Buildings, a World Foundry level
 
-**Status: accepted 2026‑12‑02 (Will: "approved all with your recommendations"; D6 "yes"). Phase 0 in progress.** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
+**Status: accepted 2026‑12‑02 (Will: "approved all with your recommendations"; D6 "yes"). Phase 0 done 2026‑12‑02 ([result](#phase-0-result-2026-12-02)); one open question on the texture budget before Phase 2.** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
 
 **Who does what** (Will, 2026‑12‑01: "you do the modeling and have codex render the texture maps"): Claude writes the Blender generator, the 24 buildings, the 24 surprises, the director and the tests. **Codex makes every texture map** with its built-in image generator, from prompts this plan's Phase 2 writes. Claude checks each map in an engine capture before using it.
 
@@ -81,7 +81,7 @@ These are starting targets; Phase 0 measures the real limits on cast1 and the ta
 |---|---|
 | Triangles, whole set | ≤ 60 000 (24 buildings × ~1 500, surprises × ~300, terrain, river, castle, trees) |
 | Draw calls | ≤ 150 (shared atlas pages, one material per page) |
-| Texture pages | ≤ 10 at 1024² (see [Textures](#textures-by-codex)) |
+| Texture pages | ~~≤ 10 at 1024²~~ **2 × 1024² on the stock host** (one room slot and one perm slot; see [Phase 0 result](#phase-0-result-2026-12-02)), or more if the flavour's `wf_args.txt` raises the slots (open question) |
 | Frame rate | ≥ 30 fps sustained on cast1 in the wide shot with all 24 open and snow falling; 60 fps desirable |
 
 ## Modelling (Claude)
@@ -231,6 +231,30 @@ Work happens in a sparse worktree (about 720 MB) on a branch from `2026-new-lev
 3. **Director.** Write `timeline.py` and `forth.py` for the app and the Dream, run the VM comparison, and build the screensaver level.
 4. **Life and finale.** Add ambient motion, snow, window lights, the settings holder, the finale glow, the camera drift and the closed state.
 5. **Verify** on the PC, then on cast1 and the tablet through the coordinator, and record the evidence in this plan.
+
+### Phase 0 result (2026‑12‑02)
+
+**Done**, in commits `fe9b21fb6`, `94aa3ca8d` and `d25081343` on `2026-new-level`, plus this record. There are no engine changes. Everything below ran in containers; the device run went through the coordinator.
+
+| Check | Result |
+|---|---|
+| `timeline.py --selftest`: civil dates, eligibility, the Dream's 8 → 9 Dec midnight, app focus, Select, shake, auto-close, long OK press, framing | **PASS** (0 failures) |
+| zForth VM vs `timeline.py` (`tests/verify_advent_24_buildings_forth.py`) | **PASS**: 1 044 Dream frames, worst 1.8 mm and 1.8×10⁻⁵ rev; 2 244 app frames, worst 6 µm; stacks balanced |
+| Desktop engine (`scripts/check-advent-24-buildings.py --capture-set --app`): dates 1, 12 and 24 Dec and 15 Nov, the Dream's hold and a mid-reveal frame, and a scripted remote (open 12, close it, shake on future 13) | **PASS**: every cell check ([captures](2026-12-01-advent-24-buildings/evidence-phase0/)) |
+| cast1, the grey-box Dream (coordinator job J‑dccd5a64fcf1, `profile`, 2 × 30 s) | **59.7 fps median** (59.8 and 59.6), 0.3 % and 0.5 % of refreshes missed, worst frame 33 ms |
+| Budget | 105 actors, 96 meshes, 2 604 triangles |
+
+[![1 December](2026-12-01-advent-24-buildings/evidence-phase0/app-dec01-wide.png)](2026-12-01-advent-24-buildings/evidence-phase0/app-dec01-wide.png) [![12 December, door 12 open](2026-12-01-advent-24-buildings/evidence-phase0/app-keys-1-door12-open.png)](2026-12-01-advent-24-buildings/evidence-phase0/app-keys-1-door12-open.png) [![24 December finale](2026-12-01-advent-24-buildings/evidence-phase0/app-dec24-wide.png)](2026-12-01-advent-24-buildings/evidence-phase0/app-dec24-wide.png)
+
+**What Phase 0 found:**
+
+1. **The engine's view is always 60° vertical** (91.5° across at 16:9, the same on cast1). The wide camera stands 46 m in front of the front row at (0, −46, 30), looking at (0, 12, 5), with a ±4 m drift. The self-test checks that every building corner stays inside the frame over the whole drift cycle; the worst case is 0.87.
+2. **Select acts on the release of a press shorter than 1 s.** Holding OK for 1 s opens the engine's Level Settings form (`Host::gesture`), and acting on press-down would also open a door.
+3. **The remote reaches a level only in menu mode.** In `dream_host.cc`, keys are injected only when the app was started from its launcher and chooser. A single-level APK plays the Dream but takes no input, so Select can't be tested on the device until the Advent package exists. On the desktop, the bridge injects the same joystick bits and the full app flow passes.
+4. **Texture budget.** The host's page is 2048², with a 1024² room slot and a 1024² perm slot, so a single-room level has 2 × 1024² of texture. The Codex plan above assumed ten 1024² pages. **Open question for Will:** keep within 2 × 1024², with façades at about 256² each, sharp in the wide shot and soft in close-ups; or raise the room slot to 2048² in the flavour's `wf_args.txt` (configuration, not engine code) and measure memory and fps on cast1 first. My recommendation is to measure the 2048² slot on cast1 before Phase 2, because the close-ups would show 256² façades as blurry.
+5. **The background colour does not draw**: the sky is black in every capture. Phase 2's skydome replaces it; the cause has not been investigated.
+6. **Back-row numerals are small**, about 14–16 px tall at 1080p against the 22 px target. Phase 1 enlarges the back-row plaques, and the build will check the numeral height.
+7. **Device test APK:** `device_test_apk.sh` reuses the lava lamp spike APK with its package renamed in place to `org.worldfoundry.adventspk`, because the coordinator retired `tidespike` and `lavaspike` is registered to the lava lamp. It is registered as `advent-spike` and is still installed on cast1. The Dream selection on cast1 was not touched.
 
 ## Verification
 

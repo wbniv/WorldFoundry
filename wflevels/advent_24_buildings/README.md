@@ -1,0 +1,33 @@
+# Advent 24 Buildings level
+
+Plan: [docs/plans/2026-12-01-advent-24-buildings.md](../../docs/plans/2026-12-01-advent-24-buildings.md). This is the first Advent calendar style built as a World Foundry level. **Phase 0, the grey box, is done:** three terraces, 24 box buildings at the agreed footprints, hinged numbered plaques, niches, placeholder surprises, the camera rig and the director. Phase 1 replaces the boxes with modelled buildings, and Phase 2 adds Codex's texture maps.
+
+There are two levels, both made by one generator: `advent_24_buildings` is the app, driven by the remote, and `advent_24_buildings_screensaver` is the Dream, which plays itself (`../advent_24_buildings_screensaver/build.sh`).
+
+## Files
+
+| File | What |
+|---|---|
+| `layout.py` | The set's numbers: terraces, footprints, plaque hinges, the camera rig, timings and mailbox cells |
+| `timeline.py` | The reference model: civil date from `WALL_DAY`, the December gate, the Dream cycle as a pure function of the clock, the app state machine, and the framing check. `--selftest` |
+| `forth.py` | Generates the zForth director (`--mode` app or dream) that mirrors `timeline.py` |
+| `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev`, the `.blend` and `actor-map.json` |
+| `build.sh` | Blender, then `build_level_binary.sh`. Writes `wflevels/advent_24_buildings{,-standalone}.iff` |
+| `device_test_apk.sh` | Builds a throwaway device APK: the lava lamp spike APK with this level as `cd.iff`, its package renamed to `org.worldfoundry.adventspk` |
+| `../../tests/verify_advent_24_buildings_forth.py` | Runs both directors in the real zForth VM and compares them with `timeline.py` frame by frame |
+| `../../scripts/check-advent-24-buildings.py` | Runs the desktop engine in the container: dated captures and a scripted remote over the bridge |
+
+## Checks
+
+```sh
+python3 wflevels/advent_24_buildings/timeline.py --selftest
+bash wflevels/advent_24_buildings/build.sh && bash wflevels/advent_24_buildings_screensaver/build.sh
+scripts/in-linux-container.sh bash -c 'cd /src && python3 tests/verify_advent_24_buildings_forth.py'
+scripts/in-linux-container.sh bash -c 'cd /src && timeout 1400 xvfb-run -a -s "-screen 0 1920x1080x24" python3 scripts/check-advent-24-buildings.py --capture-set --app'
+```
+
+## Things to know
+
+- **Select acts on release.** Holding OK for 1 s opens the engine's Level Settings form, so a door opens only when a press shorter than that is released.
+- **Device input only reaches a level in menu mode.** The TV remote gets to a level only when the app was started in menu mode, from the launcher and chooser (`dream_host.cc`, `menuMode`). The single-level test APK therefore shows the Dream, but its remote input can't be tested on the device until the Advent package exists.
+- **Texture budget.** The host's texture page is 2048², with a 1024² room slot and a 1024² perm slot. A single-room level gets 2 × 1024² unless the flavour's `wf_args.txt` raises the slot sizes.
