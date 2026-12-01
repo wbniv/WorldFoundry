@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/56366899e) | Plans index: add the Advent 24 Buildings plan |
 | [2026-11-29](https://github.com/wbniv/WorldFoundry/commit/61cf93617) | Add balcony inspection level with close-up assembly views and UPS comparison |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/88befddc5) | Plan: Aquarium and Clocks screensaver chooser behind the Dream's settings link |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/8f63b30be) | Plan index: the ARMv8 32-bit Chromecast build plan |
@@ -92,6 +93,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+56366899e	author	Will Norris
+56366899e	added	1
+56366899e	deleted	0
+56366899e	files	1
+56366899e	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 61cf93617	author	Will Norris
 61cf93617	added	1
 61cf93617	deleted	0
