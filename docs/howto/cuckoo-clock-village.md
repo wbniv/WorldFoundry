@@ -15,6 +15,7 @@ Will, 2026‑12‑01: one of the most important things is a collection of people
 | C1 | A **troupe** of at least four performers that belong to the place, each with a prop or shape that reads in silhouette. |
 | C2 | One **hour animal** with a door, hatch or hiding place it emerges from. |
 | C3 | The troupe stays visible between performances, each in its own bay. |
+| C5 | The hour animal is chosen per village. No real dogs on the Moon (Will, 2026‑12‑01); robot ones are allowed, not required. |
 | C4 (new) | The troupe and animal are chosen and mocked up before the scenery. A village idea without a good parade is dropped. |
 
 Guidelines: give the performers different kinds of movement, not four copies of one walk; give the parade one thing only this place could do (low-gravity bounds on the Moon, a lifting bridge on the Dutch canal).
@@ -112,6 +113,9 @@ Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**,
 
 - Codex paints it, with `gpt-6.1-terra` at high effort (Will, 2026‑12‑01). Pass the model and effort on the command line.
 - Give it a layout drawing to follow, run it in a scratch directory, and keep the prompts beside the plan.
+- Offer several options (layouts, clocks) as separate images, beside the tables they illustrate.
+- To revise an image, give Codex the original too and name exactly what to change and what to keep. Check every result by eye: Codex may not be able to inspect its own output.
+- A remark such as “robot dogs are fine” permits something; it does not require it everywhere.
 - Say what must **not** appear. A “skydome” in a prompt can come back as a glass bell jar: ask for an open sky.
 - Ask for the look explicitly (handcrafted, or realistic materials), and label results as visual targets, not captures.
 
@@ -149,7 +153,7 @@ flowchart LR
 3. **Roster.** Append one line to [clocks-menu.manifest](../../wflevels/clocks-menu.manifest): `level <id>-standalone.iff | <menu name> | <Dream label>`. Append at the **end**: the position is the level’s index.
 4. **Fit the video memory.** The package’s [wf_args.txt](../../android/screensaver/src/clocks/assets/wf_args.txt) gives 2048 × 1024 slots, with a 1024 × 1024 permanent slot by default. A village whose textures exceed that needs the file changed and every clock rechecked. Check the standalone’s `ROOM` allocation too.
 5. **Bundle.** `task clocks-bundle` packs the committed standalones into `wflevels/clocks-cd.iff`. After changing a level’s inputs, rebuild its standalone first (or `task clocks-regenerate` for all). Commit the standalone and the bundle together.
-6. **APK.** `task build-clocks-apk` builds `android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk` for both Chromecast and phone ABIs. It builds the engine from the working tree: if another session has uncommitted engine or schema changes, build from a clean worktree of `HEAD`.
+6. **APK.** In a clean worktree, `ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk`; copy `android/local.properties` into it first. It builds `android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk` for both Chromecast and phone ABIs. It builds the engine from the working tree: if another session has uncommitted engine or schema changes, build from a clean worktree of `HEAD`.
 7. **Check the bytes.** Confirm the APK’s `assets/cd.iff` is the bundle you just packed; a successful build can still carry an old one.
 8. **Devices.** Install through the coordinator on every available device, then test the launcher, chooser and Dream, and record frame rate and memory ([device testing](combine-levels-chooser-and-screensaver-launch.md#6-test-it-on-a-real-chromecast-through-the-coordinator)). Ask before a job that takes the Pixel’s screen. Record devices that were unavailable.
 

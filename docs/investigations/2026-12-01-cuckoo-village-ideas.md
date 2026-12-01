@@ -97,7 +97,7 @@ Added 2026‑12‑01. These are someone else’s property (Star Wars is Lucasfil
 
 ## Decision
 
-**Moon colony (50) is next** (Will, 2026‑12‑01).
+Moon colony (50) was picked and then **parked** (Will, 2026‑12‑01). The next village is not chosen.
 
 ## Earlier suggestions
 

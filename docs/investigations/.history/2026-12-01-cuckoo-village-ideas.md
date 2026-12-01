@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/2c3000f4b) | Moon Colony redo: bigger-village options with Codex concepts |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/11d2afbcd) | Plan the Moon Colony cuckoo village and write the cuckoo village HOWTO |
 
 <!--history-meta v1
+2c3000f4b	author	Will Norris
+2c3000f4b	added	24
+2c3000f4b	deleted	2
+2c3000f4b	files	1
+2c3000f4b	body	Five layouts, five skylight dial designs and six clocks, realistic\nmaterials, Sky: Staged / Real setting, hour animal open. Film and TV\nvillage ideas. HOWTO: adding a village to the 3D Clocks package.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 11d2afbcd	author	Will Norris
 11d2afbcd	added	84
 11d2afbcd	deleted	0

@@ -1,6 +1,6 @@
 # Moon Colony: a cuckoo clock village
 
-**Status: being redone, 2026‑12‑01. Will rejected the first layout as too small; the layout and clock are open. Nothing is built.**
+**Status: parked, 2026‑12‑01 (Will).** Nothing is built. The layout, clock and hour animal are not chosen. To resume, start from [Redo: layout and clock options](#redo-layout-and-clock-options).
 
 It follows the [cuckoo clock village HOWTO](../howto/cuckoo-clock-village.md). Idea 50 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md). It is the next cuckoo clock after the [German](2026-11-21-cuckoo-village.md) and [Dutch](2026-11-24-dutch-cuckoo-village.md) villages: a tabletop moon base around a lander-mast clock tower. Astronauts, a rover and a robot parade on the hour, and an hour animal (to be chosen) calls the count.
 
