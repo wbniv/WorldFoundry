@@ -42,7 +42,7 @@ Each decision has a recommendation; a ✓ is what this plan assumes until Will s
 
 ## The set
 
-There are three terraces of eight, stepped up the hill as in the concept, with snow on every ledge, lamps and firs between buildings, the river and bridge in front, and the castle on the hill behind. Each building has its own silhouette at thumbnail size, and its ambient motion is a pure function of the clock (see [Time](#time)).
+There are three terraces of eight, stepped up the hill as in the concept, with snow on every ledge, lamps and firs between buildings, the river and bridge in front, and the castle behind on a ridge of low snowy hills. The hills are irregular low-poly terrain, never a single dome, and the Codex skydome painting continues them into the distance. Each building has its own silhouette at thumbnail size, and its ambient motion is a pure function of the clock (see [Time](#time)).
 
 | Door | Building | Ambient motion | Surprise |
 |--:|---|---|---|
