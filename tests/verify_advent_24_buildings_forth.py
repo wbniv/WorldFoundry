@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Run the generated Advent 24 Buildings directors in the real zForth VM and compare them with timeline.py.
+
+No engine, no display: Minute Machine's VM host (tests/verify_minute_machine_forth.py) with the advent tick word,
+and the visibility cells printed as well as the actor writes. Plan docs/plans/2026-12-01-advent-24-buildings.md,
+Verification 3 and 4:
+
+  - dream: every frame of the 8 -> 9 December midnight at 0.5 s, slot boundaries on 1, 12 and 24 December, the
+    final hold, 31 December and outside December; camera, plaque and surprise headings, focus and lock, and the
+    visibility cells against timeline.dream; never a future door;
+  - app: a scripted remote (move, Select, wait, Select; Select on a future door; Up/Down; held keys; the 12 s
+    auto-close) at 60 frames a second, frame by frame against timeline.App;
+  - the stacks stay balanced every frame.
+
+    python3 tests/verify_advent_24_buildings_forth.py
+"""
+from __future__ import annotations
+
+import math
+import subprocess
+import sys
+import tempfile
+import types
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+import level_modules  # noqa: E402
+import verify_minute_machine_forth as mm  # noqa: E402
+
+L, tl, AF = level_modules.load("advent_24_buildings", "layout", "timeline", "forth")
+
+HOST = (mm.HOST
+        .replace('eval("mm-tick")', 'eval("av-tick")')
+        .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
+                 'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
+                 '      for (auto& kv : mbx) if (kv.first >= 300 && kv.first < 400) printf("V %d %.9g\\n", kv.first, kv.second);'))
+assert 'eval("av-tick")' in HOST and '"V %d' in HOST, 'the Minute Machine host changed: patch points not found'
+CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
+             "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW"]
+
+
+class Host:
+    def __init__(self, tmp: Path, ids):
+        self.ids = ids
+        self.proc = subprocess.Popen([str(tmp / "host"), str(tmp / "bootstrap.fth"), str(tmp / "director.fth")],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+
+    def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0):
+        h, m = int(sod // 3600) % 24, int(sod // 60) % 60
+        sec = sod % 60.0
+        for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
+                        ("DELTA_TIME", dt), ("HARDWARE_JOYSTICK1_RAW", raw)):
+            self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
+        self.proc.stdin.write("T\n")
+        self.proc.stdin.flush()
+        head = self.proc.stdout.readline().split()
+        if not head or head[0] != "RESULT":
+            raise RuntimeError(f"host: {head}")
+        writes, cells = {}, {}
+        while True:
+            line = self.proc.stdout.readline().split()
+            if line[0] == "END":
+                break
+            if line[0] == "W":
+                writes[(int(line[1]), int(line[2]))] = float(line[3])
+            else:
+                cells[int(line[1])] = float(line[2])
+        return int(head[1]), int(head[3]), int(head[5]), writes, cells
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait(timeout=10)
+
+
+def build(tmp: Path, mode: str):
+    shim = types.SimpleNamespace(definitions=lambda ix: AF.definitions(ix, mode), default_indices=AF.default_indices)
+    ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
+    return ids, ix
+
+
+def compare_frame(tag, got, frame, sod, ix, ids, bad, worst):
+    r, dsp, rsp, writes, cells = got
+    if r != 0 or dsp != 0 or rsp != 0:
+        bad.append(f"{tag}: VM result {r}, data stack {dsp}, return stack {rsp}")
+        return
+    poses, want_cells = tl.poses(frame, sod)
+    for name, pose in poses.items():
+        actor = ix[name]
+        checks = [("ROTATION_C", 3)] if name.startswith(("Plaque", "Surprise")) else [("X_POS", 0), ("Y_POS", 1), ("Z_POS", 2)]
+        for fname, k in checks:
+            key = (actor, ids[fname])
+            if key not in writes:
+                bad.append(f"{tag} {name}.{fname}: not written")
+                continue
+            want, have = pose[k], writes[key]
+            if fname.startswith("ROTATION"):
+                d, kind, lim = abs((have - want + .5) % 1.0 - .5), "rot", 1e-4
+            else:
+                # The director's clock is a float32 second of the hour (ulp 2.4e-4 s below 3600); the camera flies at up
+                # to about 20 m/s, so 5 mm is the most a correct float32 director can differ from the float64 model.
+                d, kind, lim = abs(have - want), "pos", 5e-3
+            worst[kind] = max(worst[kind], d)
+            if d > lim:
+                bad.append(f"{tag} {name}.{fname}: forth {have:.6f} reference {want:.6f}")
+    for c, want in want_cells.items():
+        have = cells.get(c)
+        if have is None or abs(have - want) > 1e-6:
+            bad.append(f"{tag} cell {c}: forth {have} reference {want}")
+
+
+def run_dream(tmp: Path):
+    ids, ix = build(tmp, "dream")
+    host = Host(tmp, ids)
+    bad, worst = [], {"pos": 0.0, "rot": 0.0}
+    D = tl.day_number
+    cases = []
+    d8, d9 = D(2026, 12, 8), D(2026, 12, 9)
+    cases += [(d8, 86400 - 30 + 0.5 * i) for i in range(60)] + [(d9, 0.5 * i) for i in range(500)]
+    for day in (D(2026, 12, 1), D(2026, 12, 12), D(2026, 12, 24)):
+        n = tl.eligible(day)
+        cyc = n * L.PACE + L.HOLD_END
+        for k in range(n + 1):
+            for du in (-0.01, 0.01, 1.0, 2.2, 3.3, 4.7, 6.0, 10.0, 17.4, 17.6, 19.0):
+                t = 3 * cyc + k * L.PACE + du
+                cases.append((day, t))
+    cases += [(D(2026, 12, 31), 43200.0 + i * 3.1) for i in range(40)]
+    cases += [(D(2026, 11, 30), 100.0), (D(2027, 1, 1), 5.0), (D(2028, 2, 29), 7.0), (D(2028, 12, 9), 50000.0)]
+    for day, sod in cases:
+        got = host.frame(day, sod)
+        compare_frame(f"dream {tl.civil_from_day(day)} {sod:.2f}", got, tl.dream(day, sod), sod, ix, ids, bad, worst)
+    host.close()
+    return len(cases), worst, bad
+
+
+def run_app(tmp: Path):
+    ids, ix = build(tmp, "app")
+    host = Host(tmp, ids)
+    model = tl.App()
+    bad, worst = [], {"pos": 0.0, "rot": 0.0}
+    day, sod, dt = tl.day_number(2026, 12, 12), 64800.0, 1 / 60
+    # (frames, raw) segments: each press is one frame down then released
+    script = [(30, 0), (1, L.BTN_A), (60 * 5, 0), (1, L.BTN_A), (60 * 4, 0),          # open 12, close it
+              (1, L.BTN_RIGHT), (2, 0), (1, L.BTN_A), (60, 0),                            # 13 is future: shake
+              (1, L.BTN_UP), (2, 0), (1, L.BTN_UP), (2, 0), (1, L.BTN_DOWN), (2, 0),       # 13 -> 5 -> 5 -> 13
+              (1, L.BTN_LEFT), (2, 0), (1, L.BTN_LEFT), (20, L.BTN_LEFT), (2, 0),          # held key: one step
+              (1, L.BTN_A), (60 * 18, 0),                                                  # 11: auto-close after 12 s
+              (1, L.BTN_DOWN), (2, 0), (1, L.BTN_DOWN), (2, 0), (1, L.BTN_RIGHT), (2, 0)]  # clamp at the bottom row
+    frames = 0
+    for count, raw in script:
+        for _ in range(count):
+            sod += dt
+            got = host.frame(day, sod, dt, raw)
+            want = model.step(day, sod, dt, raw)
+            compare_frame(f"app frame {frames} raw {raw}", got, want, sod, ix, ids, bad, worst)
+            frames += 1
+            if len(bad) > 20:
+                host.close()
+                return frames, worst, bad
+    host.close()
+    return frames, worst, bad
+
+
+def main() -> int:
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        return 0
+    failed = False
+    for name, run in (("dream", run_dream), ("app", run_app)):
+        with tempfile.TemporaryDirectory(prefix=f"advent-forth-{name}-") as t:
+            n, worst, bad = run(Path(t))
+        print(f"{name}: {n} frames, worst position {worst['pos']:.2e} m, worst heading {worst['rot']:.2e} rev, "
+              f"{len(bad)} mismatches")
+        for line in bad[:20]:
+            print("  ", line)
+        failed |= bool(bad)
+    print("PASS" if not failed else "FAIL")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

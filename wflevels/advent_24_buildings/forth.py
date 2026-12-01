@@ -1,0 +1,217 @@
+"""Advent 24 Buildings: the zForth director, written by this generator.
+
+docs/plans/2026-12-01-advent-24-buildings.md. Every word mirrors timeline.py (Dream: `dream`, app: `App.step`, both
+then `_finish` and `poses`), so tests/verify_advent_24_buildings_forth.py can run the script in the real zForth VM
+and compare its writes with the reference frame by frame.
+
+Guides (docs/level-design-troubleshooting.md): ASCII only, one backslash comment on the first line, no and/or (use
+& and |), no <= (use > not), definitions first and the call last. A zForth comparison pushes -1 for true, so flags
+are turned into 1/0 with if/else before they are stored or multiplied. The 24 doors are unrolled, their cell
+numbers written in. State lives in the level's user mailboxes (layout.py, "mailbox cells").
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Dict, List
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout as L  # noqa: E402
+
+# scratch cells
+T0, T1, T2, T3, T4, T5, T6, T7, T8, T9 = range(L.C_TMP0, L.C_TMP0 + 10)
+E_A, E_L, E_R, E_U, E_D, RAW = range(L.C_TMP0 + 10, L.C_TMP0 + 16)
+C_SOD, C_N, C_DT, C_FOCVIS, C_SHAKE = range(L.C_TMP0 + 20, L.C_TMP0 + 25)
+F_VAL, F_LIM = L.C_TMP0 + 30, L.C_TMP0 + 31     # av-fill's own scratch
+C_MS, C_H = L.C_TMP0 + 32, L.C_TMP0 + 33        # second of the hour, and the hour in seconds: both exact in float32,
+                                                # where the second of the day (to 86400) keeps only about 1/128 s
+OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
+W_E, W_L = 620, 623              # the wide shot
+K_E, K_L = 626, 629              # the close-up of the door being revealed
+CENTRE0 = 800                    # 800..871: the 24 plaque centres, x y z
+
+
+def lit(v: float) -> str:
+    s = f"{v:.6f}".rstrip('0').rstrip('.')
+    return s if s not in ('', '-0') else '0'
+
+
+def base_words() -> List[str]:
+    return [
+        ": av@ read-mailbox ;",
+        ": av! write-mailbox ;",
+        ": av-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;",
+        ": av-mod over over / floor * - ;",
+        ": av-b & 0 = if 0 else 1 then ;",
+        # ( day -- m d ): civil_from_days, as timeline.civil_from_day (the year is not needed)
+        f": av-civil 730425 + dup 146097 / floor 146097 * - dup {T0} av! "
+        f"dup 1460 / floor - {T0} av@ 36524 / floor + {T0} av@ 146096 / floor - 365 / floor "
+        f"dup 365 * over 4 / floor + swap 100 / floor - {T0} av@ swap - "
+        f"dup 5 * 2 + 153 / floor dup 153 * 2 + 5 / floor rot swap - 1 + "
+        f"swap dup 10 < if 3 + else 9 - then swap ;",
+        ": av-elig av-civil swap 12 = if 24 min else drop 0 then ;",
+        # ( val limit -- ): swing of doors 1..limit = val
+        ": av-fill " + f"{F_LIM} av! {F_VAL} av! " +
+        " ".join(f"{d} {F_LIM} av@ > not if {F_VAL} av@ {L.C_SWING0 + d - 1} av! then" for d in range(1, 25)) + " ;",
+        ": av-zero " + " ".join(f"0 {L.C_SWING0 + d - 1} av!" for d in range(1, 25)) + " ;",
+    ]
+
+
+def camera_words() -> List[str]:
+    e, k = L.WIDE_EYE, L.WIDE_LOOK
+    out = [
+        f": av-wide {C_MS} av@ {lit(L.DRIFT_PX)} / sin-rev dup {lit(L.DRIFT_X)} * {lit(e[0])} + {W_E} av! "
+        f"{lit(L.DRIFT_LOOK_X)} * {lit(k[0])} + {W_L} av! {lit(e[1])} {W_E + 1} av! "
+        f"{C_MS} av@ {lit(L.DRIFT_PZ)} / sin-rev {lit(L.DRIFT_Z)} * {lit(e[2])} + {W_E + 2} av! "
+        f"{lit(k[1])} {W_L + 1} av! {lit(k[2])} {W_L + 2} av! ;",
+        # ( n -- ): the close-up of door n into K
+        f": av-close 1 - 3 * {CENTRE0} + "
+        f"dup av@ dup {lit(L.CLOSE_OFFSET[0])} + {K_E} av! {lit(L.CLOSE_LOOK[0])} + {K_L} av! "
+        f"dup 1 + av@ dup {lit(L.CLOSE_OFFSET[1])} + {K_E + 1} av! {lit(L.CLOSE_LOOK[1])} + {K_L + 1} av! "
+        f"2 + av@ dup {lit(L.CLOSE_OFFSET[2])} + {K_E + 2} av! {lit(L.CLOSE_LOOK[2])} + {K_L + 2} av! ;",
+        ": av-cam-w " + " ".join(f"{W_E + i} av@ {OUT_E + i} av!" for i in range(6)) + " ;",
+        ": av-cam-k " + " ".join(f"{K_E + i} av@ {OUT_E + i} av!" for i in range(6)) + " ;",
+    ]
+    for name, src, dst, arc in (("av-fly-in", W_E, K_E, L.ARC_IN), ("av-fly-out", K_E, W_E, L.ARC_OUT)):
+        parts = [f": {name} av-sm {T1} av! {T1} av@ .5 * sin-rev {lit(arc)} * {T2} av!"]
+        for i in range(6):
+            parts.append(f"{src + i} av@ {dst + i} av@ {src + i} av@ - {T1} av@ * +")
+            if i == 0:
+                parts.append(f"{T2} av@ +")
+            if i == 2:
+                parts.append(f"{T2} av@ abs .3 * +")
+            parts.append(f"{OUT_E + i} av!")
+        out.append(" ".join(parts) + " ;")
+    return out
+
+
+def start_words() -> List[str]:
+    centres = " ".join(f"{lit(v)} {CENTRE0 + 3 * (d - 1) + i} av!" for d in range(1, 25) for i, v in enumerate(L.plaque_centre(d)))
+    opens = " ".join(f"{d} {C_N} av@ < if 1 else 0 then {L.C_OPEN0 + d - 1} av!" for d in range(1, 25))
+    return [f": av-start {centres} {opens} {C_N} av@ 1 max {L.C_FOCUS} av! 0 {L.C_PHASE} av! 0 {L.C_TIMER} av! "
+            f"0 {L.C_ACTIVE} av! 0 {L.C_PREV} av! 1 {L.C_STARTED} av! ;"]
+
+
+def clock_words() -> List[str]:
+    return [f": av-clock INDEXOF_WALL_HOUR av@ 3600 * {C_H} av! INDEXOF_WALL_MINUTE av@ 60 * INDEXOF_WALL_SECOND av@ + {C_MS} av! "
+            f"{C_H} av@ {C_MS} av@ + {C_SOD} av! "
+            f"INDEXOF_WALL_DAY av@ av-elig {C_N} av! INDEXOF_DELTA_TIME av@ {C_DT} av! 0 {C_FOCVIS} av! 0 {C_SHAKE} av! ;"]
+
+
+def dream_words() -> List[str]:
+    P, HE, TC, TF = L.PACE, L.HOLD_END, L.T_CLOSE, L.T_FLY
+    return [
+        # slot k of cycle T3 at phase T4; u = T6, door = T7, t0 = T8
+        f": av-dream-slot {T4} av@ {T5} av@ {lit(P)} * - {T6} av! {T5} av@ 1 + {T7} av! 0 {T8} av! "
+        f"{T5} av@ 0 = if "
+        f"  {C_SOD} av@ {T3} av@ < if INDEXOF_WALL_DAY av@ 1 - av-elig else {C_N} av@ then {T0} av! "
+        f"  1 {T6} av@ {lit(TC)} / av-sm - {T0} av@ av-fill {lit(TC)} {T8} av! "
+        f"then "
+        f"1 {T7} av@ 1 - av-fill "
+        f"{T7} av@ av-close "
+        f"{T6} av@ {T8} av@ < if else "
+        f"{T6} av@ {T8} av@ {lit(TF)} + < if {T6} av@ {T8} av@ - {lit(TF)} / av-fly-in 0 {T7} av@ 1 - {L.C_SWING0} + av! else "
+        f"{T6} av@ {lit(P - TF)} < if av-cam-k {T6} av@ {T8} av@ - {lit(TF)} - {lit(L.T_SWING)} / av-sm {T7} av@ 1 - {L.C_SWING0} + av! else "
+        f"{T6} av@ {lit(P - TF)} - {lit(TF)} / av-fly-out 1 {T7} av@ 1 - {L.C_SWING0} + av! "
+        f"then then then ;",
+        f": av-dream av-wide av-cam-w av-zero {C_N} av@ 0 = if else "
+        f"{C_N} av@ {lit(P)} * {lit(HE)} + {T3} av! {C_H} av@ {T3} av@ av-mod {C_MS} av@ + {T3} av@ av-mod {T4} av! {T4} av@ {lit(P)} / floor {T5} av! "
+        f"{T5} av@ {C_N} av@ < if av-dream-slot else 1 {C_N} av@ av-fill then then ;",
+    ]
+
+
+def app_words() -> List[str]:
+    PH = L
+    edges = " ".join(
+        f"{RAW} av@ {bit} av-b {L.C_PREV} av@ {bit} av-b 0 = if 1 else 0 then * {cell} av!"
+        for bit, cell in ((L.BTN_A, E_A), (L.BTN_LEFT, E_L), (L.BTN_RIGHT, E_R), (L.BTN_UP, E_U), (L.BTN_DOWN, E_D)))
+    phase = f"{L.C_PHASE} av@"
+    timer = f"{L.C_TIMER} av@"
+    focus = f"{L.C_FOCUS} av@"
+    nav = (f"{E_L} av@ if {focus} 1 - 1 max {L.C_FOCUS} av! else "
+           f"{E_R} av@ if {focus} 1 + 24 min {L.C_FOCUS} av! else "
+           f"{E_U} av@ if {focus} 8 > if {focus} 8 - {L.C_FOCUS} av! then else "
+           f"{E_D} av@ if {focus} 17 < if {focus} 8 + {L.C_FOCUS} av! then else "
+           f"{E_A} av@ {C_N} av@ 0 > * if "
+           f"  {focus} {C_N} av@ > if {PH.PH_SHAKE} {L.C_PHASE} av! 0 {L.C_TIMER} av! "
+           f"  else {PH.PH_IN} {L.C_PHASE} av! 0 {L.C_TIMER} av! {focus} {L.C_ACTIVE} av! then "
+           f"then then then then then")
+    logic = (
+        f"{phase} {PH.PH_WIDE} = {phase} {PH.PH_SHAKE} = | if "
+        f"  {phase} {PH.PH_SHAKE} = if {timer} {lit(L.T_SHAKE)} < not if {PH.PH_WIDE} {L.C_PHASE} av! then then "
+        f"  {phase} {PH.PH_WIDE} = if {nav} then "
+        f"else {phase} {PH.PH_IN} = if "
+        f"  {timer} {lit(L.T_FLY)} < not if {PH.PH_OPEN} {L.C_PHASE} av! 0 {L.C_TIMER} av! 1 {L.C_ACTIVE} av@ 1 - {L.C_OPEN0} + av! then "
+        f"else {phase} {PH.PH_OPEN} = if "
+        f"  {timer} {lit(L.T_SWING)} < not if {E_A} av@ {timer} {lit(L.T_SWING + L.T_HOLD_MAX)} < not if 1 else 0 then | if "
+        f"    {PH.PH_OUT} {L.C_PHASE} av! 0 {L.C_TIMER} av! then then "
+        f"else {phase} {PH.PH_OUT} = if "
+        f"  {timer} {lit(L.T_FLY)} < not if {PH.PH_WIDE} {L.C_PHASE} av! 0 {L.C_TIMER} av! 0 {L.C_ACTIVE} av! then "
+        f"then then then then")
+    base_swing = " ".join(f"{L.C_OPEN0 + d - 1} av@ {d} {C_N} av@ > not if else drop 0 then {L.C_SWING0 + d - 1} av!"
+                          for d in range(1, 25))
+    act = f"{L.C_ACTIVE} av@"
+    frame = (
+        f"av-wide av-cam-w {base_swing} "
+        f"{phase} {PH.PH_IN} = if {act} av-close {timer} {lit(L.T_FLY)} / av-fly-in 0 {act} 1 - {L.C_SWING0} + av! then "
+        f"{phase} {PH.PH_OPEN} = if {act} av-close av-cam-k {timer} {lit(L.T_SWING)} / av-sm {act} 1 - {L.C_SWING0} + av! then "
+        f"{phase} {PH.PH_OUT} = if {act} av-close {timer} {lit(L.T_FLY)} / av-fly-out then "
+        f"{C_N} av@ 0 > {phase} {PH.PH_WIDE} = {phase} {PH.PH_SHAKE} = | * if 1 {C_FOCVIS} av! then "
+        f"{phase} {PH.PH_SHAKE} = if {timer} 10 * sin-rev .02 * 1 {timer} {lit(L.T_SHAKE)} / - * {C_SHAKE} av! then")
+    return [
+        f": av-edges INDEXOF_HARDWARE_JOYSTICK1_RAW av@ {RAW} av! {edges} {RAW} av@ {L.C_PREV} av! ;",
+        f": av-logic {logic} ;",
+        f": av-app av-edges {timer} {C_DT} av@ + {L.C_TIMER} av! av-logic {frame} ;",
+    ]
+
+
+def finish_words(ix: Dict[str, int]) -> List[str]:
+    out = []
+    per_door = []
+    for d in range(1, 25):
+        s = f"{L.C_SWING0 + d - 1} av@"
+        plaque, surprise = ix[f'Plaque{d:02}'], ix[f'Surprise{d:02}']
+        per_door.append(
+            f"{s} .35 > if 1 else 0 then {L.VIS_SURPRISE0 + d - 1} av! "
+            f"{s} .5 > {C_N} av@ 23 > | {C_N} av@ 0 > * if 1 else 0 then {L.VIS_WINDOWS0 + d - 1} av! "
+            f"{lit(L.OPEN_REV)} {s} * {C_FOCVIS} av@ {L.C_FOCUS} av@ {d} = * if {C_SHAKE} av@ + then INDEXOF_ROTATION_C {plaque} write-actor-mailbox "
+            f"{C_MS} av@ .1 * dup floor - INDEXOF_ROTATION_C {surprise} write-actor-mailbox")
+    out.append(": av-doors " + " ".join(per_door) + " ;")
+    foc, lock, shot, look = ix['Focus'], ix['Lock'], ix['cs_wide'], ix['LookAt']
+    out.append(
+        f": av-marks {C_FOCVIS} av@ if {L.C_FOCUS} av@ else 1 then 1 - 3 * {CENTRE0} + {T0} av! "
+        f"{T0} av@ av@ INDEXOF_X_POS {foc} write-actor-mailbox {T0} av@ 1 + av@ -.2 + INDEXOF_Y_POS {foc} write-actor-mailbox "
+        f"{T0} av@ 2 + av@ 1.6 + INDEXOF_Z_POS {foc} write-actor-mailbox "
+        f"{T0} av@ av@ .8 + INDEXOF_X_POS {lock} write-actor-mailbox {T0} av@ 1 + av@ -.3 + INDEXOF_Y_POS {lock} write-actor-mailbox "
+        f"{T0} av@ 2 + av@ .8 + INDEXOF_Z_POS {lock} write-actor-mailbox "
+        f"{C_FOCVIS} av@ {L.VIS_FOCUS} av! {C_FOCVIS} av@ {L.C_FOCUS} av@ {C_N} av@ > * if 1 else 0 then {L.VIS_LOCK} av! "
+        f"{C_N} av@ 0 = if 1 else 0 then {L.VIS_CARD} av! {C_N} av@ 23 > if 1 else 0 then {L.VIS_TREE} av! "
+        f"{OUT_E} av@ INDEXOF_X_POS {shot} write-actor-mailbox {OUT_E + 1} av@ INDEXOF_Y_POS {shot} write-actor-mailbox "
+        f"{OUT_E + 2} av@ INDEXOF_Z_POS {shot} write-actor-mailbox "
+        f"{OUT_L} av@ INDEXOF_X_POS {look} write-actor-mailbox {OUT_L + 1} av@ INDEXOF_Y_POS {look} write-actor-mailbox "
+        f"{OUT_L + 2} av@ INDEXOF_Z_POS {look} write-actor-mailbox ;")
+    return out
+
+
+def definitions(ix: Dict[str, int], mode: str) -> str:
+    assert mode in ('app', 'dream')
+    lines = [f"\\ Advent 24 Buildings director ({mode}; generated by wflevels/advent_24_buildings/forth.py; do not edit)"]
+    lines += base_words() + camera_words() + start_words() + clock_words() + finish_words(ix)
+    lines += dream_words() if mode == 'dream' else app_words()
+    body = "av-dream" if mode == 'dream' else "av-app"
+    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks ;")
+    return "\n".join(lines)
+
+
+def director_script(ix: Dict[str, int], mode: str) -> str:
+    return definitions(ix, mode) + "\nav-tick\n"
+
+
+def default_indices() -> Dict[str, int]:
+    """Actor indices for tests run without a generated level (the generator passes the real map)."""
+    names = ['cs_wide', 'LookAt', 'Focus', 'Lock'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)]
+    return {n: 10 + k for k, n in enumerate(names)}
+
+
+if __name__ == '__main__':
+    print(director_script(default_indices(), sys.argv[1] if len(sys.argv) > 1 else 'app'))

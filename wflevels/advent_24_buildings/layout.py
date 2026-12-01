@@ -1,0 +1,86 @@
+"""Advent 24 Buildings: the set's numbers, shared by timeline.py, forth.py and generate.py.
+
+docs/plans/2026-12-01-advent-24-buildings.md. Metres, WF axes (X right, Y depth away from the camera, Z up).
+Door n (1-24): back terrace 1-8, middle 9-16, front 17-24, left to right (D1). Every plaque is on its building's
+front (-Y) face, hinged on its left edge. Mailbox cells and the camera rig live here too, so the director and the
+reference model can never disagree about them.
+"""
+from __future__ import annotations
+
+import math
+
+# ---------------------------------------------------------------- the set
+ROWS = ((26.0, 12.0), (13.0, 6.0), (0.0, 0.0))     # (y, ground z) of the back, middle and front terraces
+COLW = 10.4                                         # column spacing
+TERRACE_DEPTH = 9.0
+
+# Grey-box building bodies (width, depth, height, plaque height above ground), one per door, after the mockup's
+# 24 kinds; Phase 1 replaces the boxes with the modelled buildings at the same footprints and plaque points.
+BODY = {
+    1: (6.5, 5.0, 5.0, 2.6), 2: (8.4, 5.0, 6.0, 3.4), 3: (5.4, 5.0, 9.0, 4.6), 4: (7.6, 5.0, 8.0, 4.2),
+    5: (5.0, 5.0, 10.0, 5.4), 6: (7.6, 5.0, 5.0, 2.7), 7: (6.6, 5.0, 6.0, 3.1), 8: (8.0, 6.0, 4.6, 2.8),
+    9: (5.6, 5.6, 10.0, 8.2), 10: (7.0, 5.0, 6.0, 4.4), 11: (7.0, 5.0, 6.4, 3.4), 12: (10.0, 6.0, 4.0, 2.6),
+    13: (6.4, 6.0, 7.0, 4.2), 14: (6.0, 5.0, 3.4, 2.1), 15: (6.0, 6.0, 5.0, 3.0), 16: (6.6, 5.0, 5.0, 2.6),
+    17: (9.0, 6.0, 4.0, 2.4), 18: (6.2, 5.0, 4.6, 2.6), 19: (9.0, 6.0, 5.4, 3.0), 20: (4.4, 4.4, 7.5, 1.5),
+    21: (9.0, 6.0, 6.8, 4.8), 22: (7.6, 5.0, 5.0, 3.0), 23: (3.8, 3.8, 11.0, 3.2), 24: (9.0, 6.0, 4.8, 2.8),
+}
+PLAQUE_R = 0.85
+OPEN_REV = -0.30                  # the plaque's heading when fully open: the free edge swings toward the camera (-Y)
+
+
+def door_row_col(n: int):
+    return (n - 1) // 8, (n - 1) % 8
+
+
+def building_origin(n: int):
+    """Ground centre of door n's building."""
+    r, c = door_row_col(n)
+    y, z = ROWS[r]
+    return ((c - 3.5) * COLW, y, z)
+
+
+def plaque_hinge(n: int):
+    """The plaque actor's origin: its hinge, on the left edge of the plaque, just proud of the front face."""
+    x, y, z = building_origin(n)
+    w, d, h, ph = BODY[n]
+    return (x - PLAQUE_R, y - d / 2 - 0.08, z + ph)
+
+
+def plaque_centre(n: int):
+    hx, hy, hz = plaque_hinge(n)
+    return (hx + PLAQUE_R, hy, hz)
+
+
+# ---------------------------------------------------------------- the camera rig
+# The engine draws every view at 60 degrees vertical (gfx/authored_view.hp; a camshot's FOV is not read), so
+# 16:9 is about 91.5 degrees across. The wide shot looks down about 18 degrees from 47 m in front of the middle row.
+WIDE_EYE = (0.0, -31.0, 24.0)
+WIDE_LOOK = (0.0, 13.0, 7.0)
+DRIFT_X, DRIFT_Z, DRIFT_LOOK_X = 7.0, 1.5, 5.0        # metres
+DRIFT_PX, DRIFT_PZ = 30.0, 36.0                       # periods, seconds: both divide 3600, so the director can use
+                                                      # the second of the hour (exact in float32) instead of the second of the day
+CLOSE_OFFSET = (3.6, -8.2, 1.6)                       # three-quarter close-up eye, from the plaque centre (front right)
+CLOSE_LOOK = (-0.4, 0.0, 0.3)
+ARC_IN, ARC_OUT = 10.0, -8.0                          # sideways bow of the fly-in and fly-out, metres
+T_FLY, T_SWING, T_HOLD_MAX, T_SHAKE = 2.5, 1.5, 12.0, 0.4
+PACE, HOLD_END, T_CLOSE = 20.0, 60.0, 2.0             # Dream: one slot per door, the final hold, the cycle's close
+
+
+# ---------------------------------------------------------------- mailbox cells (the level's user mailboxes)
+VIS_SURPRISE0 = 300            # 300..323: door n's surprise is visible
+VIS_WINDOWS0 = 330             # 330..353: door n's building windows are lit
+VIS_FOCUS, VIS_LOCK, VIS_CARD, VIS_TREE = 360, 361, 362, 363
+C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 603, 604, 605, 606
+C_OPEN0 = 640                  # 640..663: door n has been opened (app)
+C_SWING0 = 670                 # 670..693: door n's swing 0..1 this frame (scratch)
+C_TMP0 = 700                   # 700..: scratch
+
+PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE = 0, 1, 2, 3, 4
+
+# Joystick bits (wfsource/source/hal/sjoystic.h): EJ_BUTTONB_A 0, UP 11, DOWN 12, RIGHT 13, LEFT 14
+BTN_A, BTN_UP, BTN_DOWN, BTN_RIGHT, BTN_LEFT = 1, 0x0800, 0x1000, 0x2000, 0x4000
+
+
+def smooth(u: float) -> float:
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)

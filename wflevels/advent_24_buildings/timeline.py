@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Advent 24 Buildings: the reference model the zForth director (forth.py) is tested against.
+
+docs/plans/2026-12-01-advent-24-buildings.md ("Time", "App mode", "Dream mode"). Everything the level shows is a
+function of the local wall clock (WALL_DAY and the time of day) and, in the app, of the remote's button presses:
+
+  - civil date from WALL_DAY (whole local days since 2000-01-01), December gate, eligible N = min(day, 24);
+  - Dream: a pure function of the clock, one 20 s slot per eligible door in a cycle anchored at local midnight;
+  - app: a small state machine (focus, fly-in, open, fly-out, shake) stepped once per frame.
+
+poses() turns either into the actor writes the director makes, so the VM test compares them one for one.
+
+    python3 wflevels/advent_24_buildings/timeline.py --selftest
+"""
+from __future__ import annotations
+
+import math
+import struct
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout as L  # noqa: E402
+
+
+def f32(x: float) -> float:
+    """x rounded to a float32, as a mailbox holds it: the app's timer accumulates in float32 in the director."""
+    return struct.unpack('f', struct.pack('f', x))[0]
+
+
+# ---------------------------------------------------------------- the calendar
+def civil_from_day(day: int):
+    """(year, month, day) of WALL_DAY `day` (days since 2000-01-01): Howard Hinnant's civil_from_days."""
+    z = day + 10957 + 719468
+    era = (z if z >= 0 else z - 146096) // 146097
+    doe = z - era * 146097
+    yoe = (doe - doe // 1460 + doe // 36524 - doe // 146096) // 365
+    y = yoe + era * 400
+    doy = doe - (365 * yoe + yoe // 4 - yoe // 100)
+    mp = (5 * doy + 2) // 153
+    d = doy - (153 * mp + 2) // 5 + 1
+    m = mp + 3 if mp < 10 else mp - 9
+    return (y + (1 if m <= 2 else 0), m, d)
+
+
+def day_number(y: int, m: int, d: int) -> int:
+    """WALL_DAY of a date (the engine's DayNumber)."""
+    y -= m <= 2
+    era = (y if y >= 0 else y - 399) // 400
+    yoe = y - era * 400
+    doy = (153 * (m + (-3 if m > 2 else 9)) + 2) // 5 + d - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468 - 10957
+
+
+def eligible(day: int) -> int:
+    """Doors that may be open on WALL_DAY `day`: min(day, 24) in December, else none."""
+    _, m, d = civil_from_day(day)
+    return min(d, 24) if m == 12 else 0
+
+
+# ---------------------------------------------------------------- the camera
+def wide_cam(sod: float, still: bool = False):
+    if still:
+        return L.WIDE_EYE, L.WIDE_LOOK
+    sx = math.sin(2 * math.pi * sod / L.DRIFT_PX)
+    sz = math.sin(2 * math.pi * sod / L.DRIFT_PZ)
+    eye = (L.WIDE_EYE[0] + L.DRIFT_X * sx, L.WIDE_EYE[1], L.WIDE_EYE[2] + L.DRIFT_Z * sz)
+    look = (L.WIDE_LOOK[0] + L.DRIFT_LOOK_X * sx, L.WIDE_LOOK[1], L.WIDE_LOOK[2])
+    return eye, look
+
+
+def close_cam(n: int):
+    c = L.plaque_centre(n)
+    return (tuple(c[i] + L.CLOSE_OFFSET[i] for i in range(3)), tuple(c[i] + L.CLOSE_LOOK[i] for i in range(3)))
+
+
+def fly(u: float, a, b, arc: float):
+    """Camera between shots a -> b at eased u, bowing `arc` metres sideways (and 0.3 of it up) mid-way."""
+    s = L.smooth(u)
+    bow = math.sin(math.pi * s) * arc
+    eye = tuple(a[0][i] + (b[0][i] - a[0][i]) * s for i in range(3))
+    look = tuple(a[1][i] + (b[1][i] - a[1][i]) * s for i in range(3))
+    return (eye[0] + bow, eye[1], eye[2] + 0.3 * abs(bow)), look
+
+
+# ---------------------------------------------------------------- the frame state
+@dataclass
+class Frame:
+    swing: dict = field(default_factory=dict)       # door -> 0..1
+    windows: dict = field(default_factory=dict)     # door -> lit 0/1
+    surprise: dict = field(default_factory=dict)    # door -> visible 0/1
+    eye: tuple = L.WIDE_EYE
+    look: tuple = L.WIDE_LOOK
+    focus: int = 0                                   # 0 = no marker
+    lock: int = 0
+    shake: float = 0.0                               # extra heading on the focused plaque
+    card: int = 0
+    tree: int = 0
+
+
+def _finish(f: Frame, n_elig: int, december: bool):
+    for d in range(1, 25):
+        s = f.swing.get(d, 0.0)
+        f.swing[d] = s
+        f.surprise[d] = 1 if s > 0.35 else 0
+        f.windows[d] = 1 if (s > 0.5 or n_elig >= 24) and december else 0
+    f.card = 0 if december else 1
+    f.tree = 1 if n_elig >= 24 else 0
+    return f
+
+
+def dream(day: int, sod: float, still: bool = False) -> Frame:
+    """The Dream at WALL_DAY `day`, `sod` seconds after local midnight (plan: "Dream mode")."""
+    n = eligible(day)
+    f = Frame()
+    wide = wide_cam(sod, still)
+    f.eye, f.look = wide
+    if n == 0:
+        return _finish(f, 0, False)
+    cycle = n * L.PACE + L.HOLD_END
+    p = math.fmod(sod, cycle)
+    k = int(p // L.PACE)                     # the slot: door k + 1 is revealed in it
+    if k >= n:                               # the final hold: everything eligible open
+        for d in range(1, n + 1):
+            f.swing[d] = 1.0
+        return _finish(f, n, True)
+    u = p - k * L.PACE
+    door = k + 1
+    t0 = 0.0
+    if k == 0:                               # the cycle's first slot starts by closing what the last cycle opened
+        prev_n = eligible(day - 1) if sod < cycle else n
+        close = 1.0 - L.smooth(u / L.T_CLOSE)
+        for d in range(1, prev_n + 1):
+            f.swing[d] = close
+        t0 = L.T_CLOSE
+    for d in range(1, door):
+        f.swing[d] = 1.0
+    shot = close_cam(door)
+    if u < t0:
+        pass
+    elif u < t0 + L.T_FLY:
+        f.eye, f.look = fly((u - t0) / L.T_FLY, wide, shot, L.ARC_IN)
+        f.swing[door] = 0.0
+    elif u < L.PACE - L.T_FLY:
+        f.eye, f.look = shot
+        f.swing[door] = L.smooth((u - t0 - L.T_FLY) / L.T_SWING)
+    else:
+        f.eye, f.look = fly((u - (L.PACE - L.T_FLY)) / L.T_FLY, shot, wide, L.ARC_OUT)
+        f.swing[door] = 1.0
+    return _finish(f, n, True)
+
+
+class App:
+    """The remote-driven level (plan: "App mode"), stepped once per frame like the director."""
+
+    def __init__(self):
+        self.started = False
+        self.focus = 1
+        self.prev = 0
+        self.phase = L.PH_WIDE
+        self.timer = 0.0
+        self.active = 0
+        self.opened = {d: 0 for d in range(1, 25)}
+
+    def step(self, day: int, sod: float, dt: float, raw: int, still: bool = False) -> Frame:
+        n = eligible(day)
+        if not self.started:                         # D6: doors before today already open, today's shut
+            for d in range(1, 25):
+                self.opened[d] = 1 if d < n else 0
+            self.focus = max(1, n)
+            self.started = True
+        edge = raw & ~self.prev
+        self.prev = raw
+        self.timer = f32(self.timer + f32(dt))
+        if self.phase == L.PH_WIDE or self.phase == L.PH_SHAKE:
+            if self.phase == L.PH_SHAKE and self.timer >= L.T_SHAKE:
+                self.phase = L.PH_WIDE
+            if self.phase == L.PH_WIDE:
+                if edge & L.BTN_LEFT:
+                    self.focus = max(1, self.focus - 1)
+                elif edge & L.BTN_RIGHT:
+                    self.focus = min(24, self.focus + 1)
+                elif edge & L.BTN_UP:
+                    self.focus = self.focus - 8 if self.focus > 8 else self.focus
+                elif edge & L.BTN_DOWN:
+                    self.focus = self.focus + 8 if self.focus <= 16 else self.focus
+                elif edge & L.BTN_A and n > 0:
+                    if self.focus <= n:
+                        self.phase, self.timer, self.active = L.PH_IN, 0.0, self.focus
+                    else:
+                        self.phase, self.timer = L.PH_SHAKE, 0.0
+        elif self.phase == L.PH_IN:
+            if self.timer >= L.T_FLY:
+                self.phase, self.timer = L.PH_OPEN, 0.0
+                self.opened[self.active] = 1
+        elif self.phase == L.PH_OPEN:
+            if self.timer >= L.T_SWING and (edge & L.BTN_A or self.timer >= L.T_SWING + L.T_HOLD_MAX):
+                self.phase, self.timer = L.PH_OUT, 0.0
+        elif self.phase == L.PH_OUT:
+            if self.timer >= L.T_FLY:
+                self.phase, self.timer, self.active = L.PH_WIDE, 0.0, 0
+        # the frame
+        december = n > 0
+        f = Frame()
+        wide = wide_cam(sod, still)
+        f.eye, f.look = wide
+        for d in range(1, 25):
+            f.swing[d] = 1.0 if (self.opened[d] and d <= n) else 0.0
+        if self.phase == L.PH_IN:
+            f.eye, f.look = fly(self.timer / L.T_FLY, wide, close_cam(self.active), L.ARC_IN)
+            f.swing[self.active] = 0.0
+        elif self.phase == L.PH_OPEN:
+            f.eye, f.look = close_cam(self.active)
+            f.swing[self.active] = L.smooth(self.timer / L.T_SWING)
+        elif self.phase == L.PH_OUT:
+            f.eye, f.look = fly(self.timer / L.T_FLY, close_cam(self.active), wide, L.ARC_OUT)
+        if december and self.phase in (L.PH_WIDE, L.PH_SHAKE):
+            f.focus = self.focus
+            f.lock = 1 if self.focus > n else 0
+        if self.phase == L.PH_SHAKE:
+            f.shake = 0.02 * math.sin(2 * math.pi * 10 * self.timer) * (1 - self.timer / L.T_SHAKE)
+        return _finish(f, n, december)
+
+
+def poses(f: Frame, sod: float):
+    """The actor writes the director makes for frame f: name -> (x, y, z, heading_rev) or visibility cells."""
+    out = {}
+    for d in range(1, 25):
+        hx, hy, hz = L.plaque_hinge(d)
+        heading = L.OPEN_REV * f.swing[d] + (f.shake if d == f.focus else 0.0)
+        out[f'Plaque{d:02}'] = (hx, hy, hz, heading)
+        c = L.plaque_centre(d)
+        out[f'Surprise{d:02}'] = (c[0], c[1] + 0.45, c[2] - 0.45, math.fmod(sod * 0.1, 1.0))
+    fc = L.plaque_centre(f.focus if f.focus else 1)
+    out['Focus'] = (fc[0], fc[1] - 0.2, fc[2] + 1.6, 0.0)
+    out['Lock'] = (fc[0] + 0.8, fc[1] - 0.3, fc[2] + 0.8, 0.0)
+    out['cs_wide'] = (*f.eye, 0.0)
+    out['LookAt'] = (*f.look, 0.0)
+    cells = {}
+    for d in range(1, 25):
+        cells[L.VIS_SURPRISE0 + d - 1] = f.surprise[d]
+        cells[L.VIS_WINDOWS0 + d - 1] = f.windows[d]
+    cells[L.VIS_FOCUS] = 1 if f.focus else 0
+    cells[L.VIS_LOCK] = f.lock
+    cells[L.VIS_CARD] = f.card
+    cells[L.VIS_TREE] = f.tree
+    return out, cells
+
+
+# ---------------------------------------------------------------- self-test (plan Verification 2)
+def selftest() -> int:
+    fails = []
+
+    def check(what, got, want):
+        if got != want:
+            fails.append(f'{what}: got {got!r}, want {want!r}')
+
+    for (y, m, d) in ((2000, 1, 1), (2026, 11, 30), (2026, 12, 1), (2026, 12, 24), (2026, 12, 31), (2027, 1, 1), (2028, 2, 29), (2099, 12, 31)):
+        check(f'round trip {y}-{m}-{d}', civil_from_day(day_number(y, m, d)), (y, m, d))
+    check('2000-01-01 is day 0', day_number(2000, 1, 1), 0)
+    check('2026-01-01 is 9497 (lava lamp CLOCK_SET_DAY)', day_number(2026, 1, 1), 9497)
+    for (date, want) in (((2026, 11, 30), 0), ((2026, 12, 1), 1), ((2026, 12, 23), 23), ((2026, 12, 24), 24),
+                         ((2026, 12, 25), 24), ((2026, 12, 31), 24), ((2027, 1, 1), 0), ((2028, 2, 29), 0), ((2028, 12, 9), 9)):
+        check(f'eligible {date}', eligible(day_number(*date)), want)
+    # A time-zone shift across midnight is a different WALL_DAY: the engine latches day and time together, so the
+    # model only has to agree with whatever day it is given.
+    # Dream: never a future door, and the new door is revealed in the first cycle after midnight.
+    d8, d9 = day_number(2026, 12, 8), day_number(2026, 12, 9)
+    for day, n in ((d8, 8), (d9, 9)):
+        for t in range(0, 86400, 7):
+            f = dream(day, t + 0.25)
+            bad = [d for d in range(n + 1, 25) if f.swing[d] > 0 or f.surprise[d]]
+            if bad:
+                fails.append(f'dream day {n} t={t}: future doors {bad} shown')
+                break
+    revealed = any(dream(d9, t).swing[9] > 0.99 for t in range(0, int(9 * L.PACE + L.HOLD_END)))
+    check('door 9 revealed in the first cycle of 9 Dec', revealed, True)
+    f = dream(d9, 0.1)
+    check('9 Dec 00:00:00.1: door 9 still shut', f.swing[9], 0.0)
+    check('9 Dec 00:00:00.1: door 8 closing from open', f.swing[8] > 0.9, True)
+    check('outside December: card shown', dream(day_number(2026, 11, 30), 100).card, 1)
+    check('24 Dec: tree shown', dream(day_number(2026, 12, 24), 5000).tree, 1)
+    # App: launch state, focus graph, open, close, shake
+    a = App()
+    day = day_number(2026, 12, 12)
+    f = a.step(day, 64800, 1 / 60, 0)
+    check('launch focus = today', f.focus, 12)
+    check('D6: door 11 open at launch', f.swing[11], 1.0)
+    check('D6: door 12 shut at launch', f.swing[12], 0.0)
+    f = a.step(day, 64800, 1 / 60, L.BTN_A)
+    check('Select on 12 starts the fly-in', a.phase, L.PH_IN)
+    t = 0.0
+    while a.phase != L.PH_OPEN and t < 5:
+        a.step(day, 64800, 1 / 60, 0); t += 1 / 60
+    for _ in range(120):
+        f = a.step(day, 64800, 1 / 60, 0)
+    check('door 12 swung open', f.swing[12], 1.0)
+    check('surprise 12 visible', f.surprise[12], 1)
+    a.step(day, 64800, 1 / 60, L.BTN_A)
+    check('Select again closes the close-up', a.phase, L.PH_OUT)
+    for _ in range(200):
+        f = a.step(day, 64800, 1 / 60, 0)
+    check('back in the wide shot', a.phase, L.PH_WIDE)
+    check('door 12 stays open', f.swing[12], 1.0)
+    a.step(day, 64800, 1 / 60, L.BTN_RIGHT); a.step(day, 64800, 1 / 60, 0)
+    f = a.step(day, 64800, 1 / 60, L.BTN_A)
+    check('Select on future door 13 shakes', a.phase, L.PH_SHAKE)
+    check('lock shown on 13', f.lock, 1)
+    for _ in range(40):
+        a.step(day, 64800, 1 / 60, 0)
+    check('shake ends', a.phase, L.PH_WIDE)
+    a.step(day, 64800, 1 / 60, L.BTN_UP); a.step(day, 64800, 1 / 60, 0)
+    check('Up from 13 goes to 5', a.focus, 5)
+    a.step(day, 64800, 1 / 60, L.BTN_UP); a.step(day, 64800, 1 / 60, 0)
+    check('Up from 5 stays', a.focus, 5)
+    a.step(day, 64800, 1 / 60, L.BTN_LEFT | L.BTN_RIGHT)
+    a.step(day, 64800, 1 / 60, L.BTN_LEFT)          # held: no new edge
+    check('held button does not repeat', a.focus, 4)
+    # auto close after 12 s
+    b = App(); b.step(day, 0, 1 / 60, 0); b.step(day, 0, 1 / 60, L.BTN_A)
+    for _ in range(int((L.T_FLY + L.T_SWING + L.T_HOLD_MAX + 0.5) * 60)):
+        b.step(day, 0, 1 / 60, 0)
+    check('close-up closes itself after 12 s', b.phase in (L.PH_OUT, L.PH_WIDE), True)
+    c = App(); f = c.step(day_number(2026, 11, 30), 0, 1 / 60, L.BTN_A)
+    check('outside December: Select does nothing', c.phase, L.PH_WIDE)
+    check('outside December: no focus marker', f.focus, 0)
+    for line in fails:
+        print('FAIL', line)
+    print(f'timeline selftest: {"FAIL" if fails else "PASS"} ({len(fails)} failures)')
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    if '-h' in sys.argv or '--help' in sys.argv:
+        print(__doc__)
+        sys.exit(0)
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
+    print(__doc__)
