@@ -1,0 +1,31 @@
+Concept art for the Moon colony cuckoo clock village. Use your built-in image generation tool.
+The attached image is the top-down layout: follow its placement of the tower, domes, greenhouse,
+radio dish, rover garage, landing pad, solar array and tracks. Do not reproduce its labels, camera
+route or flat diagram style.
+
+Shared style for every image: a stylized, tactile concept render for a 16:9 television miniature
+clock. A handmade mechanical tabletop diorama of a friendly retro-futurist moon colony: painted
+wood, enamel and brass toy craftsmanship, grey regolith with shallow craters, white pressure domes
+with round windows. The diorama sits inside a full skydome: a lunar horizon of grey ridges and
+crater rims, a black star field and one Earth. No other buildings on the horizon, no room, no
+table, no text, no logos, no flags, no real space agency marks.
+
+The clock tower: an open lattice lander mast carrying a white capsule with a large cream round dial,
+numerals 1 to 12, two dark hands. An orange domed cap. A closed or open round hatch for the dog
+below the dial. Below it a balcony with exactly four small performers in four bays: an astronaut
+commander with an orange stripe, a small six-wheel rover with a dish, a boxy teal robot, and an
+astronaut cadet with a blue stripe.
+
+Make these four images, each landscape 16:9, and save them in the current directory with exactly
+these names:
+
+1. village-wide-day.png - whole village from high above the near edge, tower facing the viewer,
+   lunar day with hard warm sunlight and long shadows. Dial shows 10:08. Earth up and to the right
+   of the tower.
+2. village-wide-night.png - the same composition at night: warm amber dome windows, cool dim
+   Earth-light on the ground and ridges, dial and performers still clearly readable.
+3. hourly-parade.png - front view of the tower at 12:00. A cheerful space dog in a round bubble
+   helmet leans out of the open hatch mid-bark. The four performers parade round the balcony loop,
+   the astronauts in slow floating low-gravity bounds. The whole dial stays uncovered.
+4. street-level.png - a low moving-camera view from beside the glowing greenhouse, looking past a
+   dome and a rover track towards the tower, with ridges and Earth behind.
