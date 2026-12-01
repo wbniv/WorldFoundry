@@ -32,7 +32,7 @@ Every cuckoo village has a skydome ([HOWTO](../howto/cuckoo-clock-village.md#wor
 
 The panorama is [Codex art](../../wflevels/dutch_cuckoo_village/dutch-panorama-source.png) (`gpt-6.1-terra`, high); [sky_dome.py](../../wflevels/clock_common/sky_dome.py) tints night and twilight from it. The level now uses 1024 × 1024 texture pages and a 48 MB room. Captures taken before this date, including those below, show the old flat sky. Chromecast frame rate and memory with the dome are not yet measured.
 
-**Deployed 2026‑12‑02** (Clocks APK from `757024a20`): installed on cast1 (job `J‑9ea45c09ce0d`) the tablet (`J‑c720790861e6`) and the Pixel (`J‑c843c63b5662`); cast2 was offline. On cast1 the level rendered at night with lit windows (`J‑8004b5c5e1c4`, one screenshot of a street view).
+**Deployed 2026‑12‑02** (Clocks APK from `757024a20`): installed on cast1 (job `J‑9ea45c09ce0d`), the tablet (`J‑c720790861e6`) and the Pixel (`J‑c843c63b5662`); cast2 was offline. On cast1 the level rendered at night with lit windows (`J‑8004b5c5e1c4`, one screenshot of a street view).
 
 ## Visual target
 
