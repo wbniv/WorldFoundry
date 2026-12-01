@@ -27,7 +27,7 @@ Concept art by Codex (`gpt-6.1-terra`, high) from the drawings below and [these 
 ![Top-down layout with a six-stop camera route circling the village, cliff, monastery and gorge bridge](2026-12-02-himalayan-monastery-cuckoo-village/layout.png)
 
 - **Footprint** about 52 × 40 units and **about 26 high**, against roughly 4 of rise in the German village.
-- **Journey** (about four minutes) is a climb: start low looking up, pass along the terraces, rise beside the stair, swing high behind the roofs, descend past the far cliff and run along the bridge.
+- **Journey** (the [floating lap](#camera)) is a climb: start low looking up, pass along the terraces, rise beside the stair, swing high behind the roofs, descend past the far cliff and run along the bridge.
 - **Still** holds the first view.
 
 | Stop | The moving camera sees |
@@ -40,6 +40,38 @@ Concept art by Codex (`gpt-6.1-terra`, high) from the drawings below and [these 
 | 6 | Along the bridge with the yak caravan |
 
 The performance view frames the gate tower, horns, courtyard and yak stable together. It must be built and checked first: the composition is tall, and the dial still has to be at least 10% of picture height on a 16:9 screen.
+
+## Camera
+
+Two behaviours, both pure functions of the local clock: **floating** between events, and **planned shots** for events. The horizon stays level and there are no hard cuts.
+
+### Floating (between events)
+
+The camera circles the six-stop route above, with a slow rise, fall and sway on top, like riding the updraught. It slows near each stop to look, and never stops dead. There are **three laps in every quarter hour**, a little under five minutes each, so that it reaches the bridge (stop 6) just as the caravan crosses.
+
+### Event shots
+
+| Local time | Shot | The camera sees |
+|---|---|---|
+| `:00`, 26 s | **The show** | Front view: dial, long horns, courtyard and stable together |
+| `:15`, 10 s | **Horns** | Closer on the roof, a horn pair crossing the frame under the dial |
+| `:30`, 10 s | **Drum** | Down into the courtyard, drummer in front, dial above |
+| `:45`, 10 s | **Dancer** | Low and near the spinning robe, tower rising behind |
+| Every 5 minutes | **Caravan** | Part of the lap: along the bridge beside the yaks |
+| Dawn and dusk (05:30–06:30, 17:30–18:30) | **Alpenglow** | One stop in each lap turns out to the pink peaks for a few seconds |
+| Night | **Lamps** | The same route, flown a little lower past the lit windows |
+
+The camera starts gliding toward a quarter or hour shot about 20 s early, so it has arrived before anything moves, and eases back to the route afterwards. In every quarter and hour shot the dial stays in frame.
+
+```mermaid
+flowchart LR
+    H["10:00<br/>show, 26 s"] --> L1["3 laps<br/>caravan passes"]
+    L1 --> Q1["10:15<br/>horns"] --> L2[3 laps] --> Q2["10:30<br/>drum"] --> L3[3 laps] --> Q3["10:45<br/>dancer"] --> L4[3 laps] --> H2["11:00<br/>show"]
+```
+
+Starting the screensaver at any moment, or correcting the clock, puts the camera where it belongs for that second. **Still** holds the front view throughout, and everything else keeps moving.
+
+This differs from the [HOWTO](../howto/cuckoo-clock-village.md#dial-and-camera) in one way: each solo gets its own shot instead of the single front view. The German and Dutch villages use one performance view.
 
 ## The sky
 
@@ -195,7 +227,7 @@ No engine changes beyond the pre-approved settings holder. The level lives in `w
 3. At 12:00 the yak calls 12 times and at 13:00 once; muted, it lifts its head the same number of times. A start at `00:10` past plays only the remaining calls.
 4. Clock jumps forward and back give the correct pose with no burst of sound.
 5. Desktop captures show day, dusk and night, each solo and the full performance, with the dial at least 10% of picture height and uncovered.
-6. A full camera loop clips nothing, and no view shows a seam or hole in the sky or cloud.
+6. Each event shot arrives before its action, keeps the dial in frame and returns smoothly, including after entering mid-shot; the lap meets the caravan at the bridge. A full camera loop clips nothing, and no view shows a seam or hole in the sky or cloud.
 7. Every setting visibly changes the running level, and every item in the animation list is seen moving in a recorded loop.
 8. On the Chromecasts: record a quarter and an hour, with frame rate and memory over a sustained run.
 

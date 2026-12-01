@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/0d271d1b8) | Monastery plan: yaks all the time, and the full animation list |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+0d271d1b8	author	Will Norris
+0d271d1b8	added	36
+0d271d1b8	deleted	11
+0d271d1b8	files	1
+0d271d1b8	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 6a120c8b3	author	Will Norris
 6a120c8b3	added	182
 6a120c8b3	deleted	0
