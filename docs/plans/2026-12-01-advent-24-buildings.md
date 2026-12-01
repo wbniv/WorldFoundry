@@ -1,6 +1,6 @@
 # Advent calendar: 24 Buildings, a World Foundry level
 
-**Status: plan for Will's review, 2026‑12‑01. Nothing is built.** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
+**Status: accepted 2026‑12‑02 (Will: "approved all with your recommendations"; D6 "yes"). Phase 0 in progress.** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
 
 **Who does what** (Will, 2026‑12‑01: "you do the modeling and have codex render the texture maps"): Claude writes the Blender generator, the 24 buildings, the 24 surprises, the director and the tests. **Codex makes every texture map** with its built-in image generator, from prompts this plan's Phase 2 writes. Claude checks each map in an engine capture before using it.
 
@@ -23,7 +23,7 @@ The mockups are regenerated with `python3 build_mockups.py && ./render_pngs.sh` 
 
 ## Decisions for Will
 
-Each decision has a recommendation; a ✓ is what this plan assumes until Will says otherwise.
+Each decision has a recommendation, marked ✓. **Will accepted every ✓ on 2026‑12‑02**, D6 explicitly.
 
 | # | Question | Recommendation | Alternative |
 |--:|---|---|---|

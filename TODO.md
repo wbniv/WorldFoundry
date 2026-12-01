@@ -2,7 +2,7 @@
 
 ## Open
 
-- [T4] **Advent calendar: 24 Buildings WF level.** First Advent style as a World Foundry level: three terraces of 24 solid buildings, hinged plaques, the shared 24 surprises, drifting three-quarter camera with arcing fly-ins, app + Dream levels, December-only from `WALL_DAY`, landscape only. Claude models; Codex makes every texture map. **Awaiting Will's review** (D1–D12). T4: new level art, director and camera design, VRAM unknown on cast1. [Plan](docs/plans/2026-12-01-advent-24-buildings.md)
+- [wip T4] **Advent calendar: 24 Buildings WF level.** First Advent style as a World Foundry level: three terraces of 24 solid buildings, hinged plaques, the shared 24 surprises, drifting three-quarter camera with arcing fly-ins, app + Dream levels, December-only from `WALL_DAY`, landscape only. Claude models; Codex makes every texture map. D1–D12 accepted 2026‑12‑02; Phase 0 next. T4: new level art, director and camera design, VRAM unknown on cast1. [Plan](docs/plans/2026-12-01-advent-24-buildings.md)
 
 
 - [T1] **Install Clocks, Aquarium and Seahorse Grid on the tablet once the coordinator bug is fixed.** All three failed on 2026‑11‑28/29 with `plugin-error` and no command run (filed: `~/chromecast-coordinator/docs/inbox/2026-11-29-tablet-install-plugin-error-no-commands.md`, `fd23a662`). Cast1, Cast2 and the Pixel have them. APKs: `~/tmp/wf-apk-frozen/screensaver-{clocks-release-d1aaa4ac0,aquarium-release-8bf85e672,seahorse-release-8bf85e672}.apk`. T1: known recipe, one submit per app.
