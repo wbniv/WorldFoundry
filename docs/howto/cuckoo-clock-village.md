@@ -85,6 +85,22 @@ Guideline: let the tour reveal several districts with something happening in eac
     - It has no other buildings or villages, no obvious mirroring or seams and no black gaps, and it never competes with the dial.
     - Its texture pages and memory are counted in the village’s budget.
 
+### Day and night recipe
+
+Compute two numbers from the local second of the day, with the usual smooth step:
+
+- **daylight** rises 0 to 1 over 05:30–06:30 and falls over 17:30–18:30;
+- **warmth** = 4 × daylight × (1 − daylight), so it peaks half way through dawn and dusk.
+
+| Written every frame | Night | Day adds | Warmth adds |
+|---|---|---|---|
+| Day dome opacity (mailbox 3051) | 0 | 1 | none |
+| Twilight dome opacity (3051) | 0 | none | 0.45 |
+| Sun colour (3048–3050) | 0.20, 0.24, 0.36 | up to 0.78, 0.76, 0.69 | 0.14, 0.04, 0 |
+| Ambient colour (3048–3050) | 0.28, 0.31, 0.42 | up to 0.64, 0.63, 0.62 | 0.04, 0.01, 0 |
+
+These are the Dutch village’s values (`LIGHTS` in its [director.py](../../wflevels/dutch_cuckoo_village/director.py)); tune them per village. “Day adds” gives the value reached at full daylight. Night and twilight sky textures are tints of the day panorama (night: × 0.14, 0.20, 0.36), set in the sky builder.
+
 ### Building a skydome
 
 1. **Paint one daylight panorama**, about 3:1 (2172 × 724), with no buildings, people, animals, vehicles or text, and plain ground along the bottom. Save it as `<name>-panorama-source.png` in the level directory.
