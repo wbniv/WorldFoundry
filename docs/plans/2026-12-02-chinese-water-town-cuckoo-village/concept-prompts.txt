@@ -1,0 +1,33 @@
+Concept art for "Lantern Bridge", a Chinese water-town cuckoo clock village (a 3D clock screensaver for a television).
+Use your built-in image generation tool. The attached image is the top-down layout: follow its placement of the canal
+across the foreground, the arched stone bridge at the left, the willow and boat landing in the broad water at the right,
+the waterfront performance square in the middle of the far bank, the clock gable at the back of the square, the five
+performer bays in the square's back wall (left to right: lion, pearl bearer, a long low dragon bay, drummer, lion), and
+the small stone-rimmed carp pool at the front right of the square. Do not reproduce its labels, camera route, colours
+or flat diagram style.
+
+Shared style for every image: a stylized, tactile concept render for a 16:9 television miniature clock. A handmade
+mechanical tabletop diorama of a fictional Jiangnan water town: whitewashed walls, dark grey tile roofs with gently
+upturned eave ends, carved wooden window lattices, grey stone quays and steps, a stone arch bridge, red paper lanterns,
+a weeping willow, a small wooden boat. Painted wood, lacquer and brass toy craftsmanship. The diorama sits inside a full
+skydome of low misty green hills, still water and sky. No other buildings on the horizon, no room, no table. No text,
+no Chinese characters, no signs, no logos, no religious or temple iconography.
+
+The clock: a white gable with a dark tiled roof above the square, carrying a large cream round dial with twelve plain
+dot markers (no numerals, no characters) and two dark hands. Below it, in five arched wooden bays: a red-and-gold lion
+costume (two-person), a pearl bearer in blue holding a golden pearl on a pole, a long green-and-gold dragon folded along
+its bay with its head at one end and four poles, a drummer in plum with a round drum, and a second lion in gold and red.
+The figures are friendly, carved, toy-like, not caricatures.
+
+Make these three images, each landscape 16:9, and save them in the current directory with exactly these names:
+
+1. village-day.png - the whole town from a high front view across the canal, clock facing the viewer, soft daylight.
+   Dial shows 10:08. The performers stand in their bays. A boat under the bridge.
+2. village-night.png - the same composition at night: warm lantern and window light reflected in the canal, cool blue
+   dusk on the walls and hills. The dial, the bays and the carp pool still clearly readable.
+3. hourly-parade.png - a closer front view of the square at 12:00. The pearl bearer leads the dragon in a shallow S across
+   the square, held up on four poles by its carriers, rippling; one lion dances on each side on its own mark; the
+   drummer strikes the drum; a golden carp arcs up out of the open lids of the small carp pool, mid-leap. The whole dial
+   stays uncovered; the dragon stays below it.
+
+Then stop. Write nothing else.
