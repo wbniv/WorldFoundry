@@ -1,0 +1,31 @@
+Concept art for a "cuckoo clock village" level in a 3D game screensaver: an original, fictional
+Himalayan cliff monastery above a sea of cloud. Use your built-in image generation tool. The first
+attached image is a side elevation and the second a top-down layout: follow their arrangement
+(terraced village low on the left, switchback stair climbing the cliff, monastery and courtyard on top,
+a red gate tower carrying the clock above it, a yak stable below the courtyard on the right, a long
+suspension bridge across the gorge with a yak caravan, strings of prayer flags, cloud below
+everything). Do not reproduce labels, route lines or flat diagram style.
+
+The point of this village is HEIGHT and drama: tall cliff, deep gorge, huge snow peaks all round, an
+open sky, cloud sea below. It must look very different from a flat European village.
+
+Style: a stylized, tactile, handcrafted model village: carved and painted wood, whitewashed stone with
+dark red upper bands and gilded roof ornaments, butter-lamp warm windows, wind in the flags. Prayer
+flags in the order blue, white, red, green, yellow. The clock is a clear round dial with numerals 1 to
+12 on the gate tower, showing 10:08.
+
+Be respectful: monks and dancers are dignified people, never caricatured. Masked dancers wear flowing
+brocade robes with wide sleeves and original, calm, non-fearsome carved masks that copy no real deity or
+tradition. No real monastery is copied. No religious paintings, statues of deities, mandalas or sacred
+symbols used as decoration or as the clock face. No text, logos or flags of countries. No glass dome,
+plinth or table edge.
+
+Make four landscape 16:9 images, saved in the current directory with exactly these names:
+1. village-day.png - wide view of the whole cliff village by day, tower facing the viewer.
+2. village-dusk.png - the same composition at dusk: pink alpenglow on the peaks, lamps lit, cloud sea
+   turning violet.
+3. hourly-parade.png - closer view at 12:00: two very long gilded horns extend from the monastery roof,
+   six masked dancers whirl in the courtyard with robes flaring, a drummer and cymbal player, and a
+   large shaggy yak with a bell steps out of its stable and calls. The dial is uncovered.
+4. bridge-view.png - low dramatic camera view from the gorge bridge looking up past the yak caravan and
+   flags to the monastery.

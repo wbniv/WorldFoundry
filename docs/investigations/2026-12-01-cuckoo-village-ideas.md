@@ -97,7 +97,7 @@ Added 2026‑12‑01. These are someone else’s property (Star Wars is Lucasfil
 
 ## Decision
 
-Moon colony (50) was picked and then **parked** (Will, 2026‑12‑01). The Japanese mountain onsen (19) was planned and then **parked** (Will, 2026‑12‑02, [plan](../plans/2026-12-02-japanese-onsen-cuckoo-village.md)). The next village is not chosen.
+Moon colony (50) was picked and then **parked** (Will, 2026‑12‑01). The Japanese mountain onsen (19) was planned and then **parked** (Will, 2026‑12‑02, [plan](../plans/2026-12-02-japanese-onsen-cuckoo-village.md)). **Next to plan: the Himalayan monastery (26)**, [plan](../plans/2026-12-02-himalayan-monastery-cuckoo-village.md) (2026‑12‑02).
 
 ## Earlier suggestions
 

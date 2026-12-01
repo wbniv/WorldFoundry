@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/cba6784b9) | Park the onsen cuckoo village |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/7d0c26e38) | Plan the Yukemuri Onsen cuckoo village; record the Dutch deploy |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/41847bbc4) | Park the Moon colony plan; tidy the cuckoo HOWTO |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/2c3000f4b) | Moon Colony redo: bigger-village options with Codex concepts |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/11d2afbcd) | Plan the Moon Colony cuckoo village and write the cuckoo village HOWTO |
 
 <!--history-meta v1
+cba6784b9	author	Will Norris
+cba6784b9	added	1
+cba6784b9	deleted	1
+cba6784b9	files	1
+cba6784b9	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 7d0c26e38	author	Will Norris
 7d0c26e38	added	1
 7d0c26e38	deleted	1
