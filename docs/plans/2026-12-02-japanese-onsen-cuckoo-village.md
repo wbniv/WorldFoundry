@@ -1,6 +1,6 @@
 # Yukemuri Onsen: a cuckoo clock village in the snow
 
-**Status: plan written 2026‑12‑02, awaiting Will’s review. Nothing is built.** “Yukemuri” (the steam off a hot spring) is a working name.
+**Status: parked, 2026‑12‑02 (Will: “meh”).** Nothing is built. “Yukemuri” (the steam off a hot spring) is a working name.
 
 Idea 19 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md): a Japanese mountain hot spring town in winter, with steam, snow, lantern light and a rocking portable shrine. It follows the [cuckoo clock village HOWTO](../howto/cuckoo-clock-village.md). The earlier villages are the [German](2026-11-21-cuckoo-village.md) and the [Dutch](2026-11-24-dutch-cuckoo-village.md).
 
