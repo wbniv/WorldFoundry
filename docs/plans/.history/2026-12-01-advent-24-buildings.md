@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/ab58cea85) | Advent 24 Buildings: texture probe result (2048^2 holds 60 fps; 4096^2 halves it) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e2ac217f4) | Advent 24 Buildings: texture-budget probe (2048^2 on cast1 at 59.6 fps) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/3dc8f0811) | Advent 24 Buildings: Phase 0 result (cast1 59.7 fps, findings, framing check) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bcc6bb3d6) | Advent 24 Buildings: Will accepted D1-D12; start Phase 0 |
@@ -7,6 +8,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+ab58cea85	author	Will Norris
+ab58cea85	added	10
+ab58cea85	deleted	4
+ab58cea85	files	1
+ab58cea85	body	Correct the memory explanation after Will asked why texture memory comes out of\nthe heap: it only passes through it. LoadRoomSlot reads a whole room chunk into\na temporary heap buffer and AssetSlot sends the texture page from there to its\nvideo slot; the ROOM block never holds it. The 4096^2 failures were the probe's\nown: a ROOM block sized for the texture, tripled by the default three room\nslots. With 'SLOT' 1 and the stock 12 MB ROOM block, 4096^2 loads on the desktop\nand cast1. In a held wide shot cast1 runs 2048^2 at 59.5 fps (J‑e5fd455e4f18)\nand 4096^2 at 30.0 (J‑2acad24c660a): the engine samples without mipmaps.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 e2ac217f4	author	Will Norris
 e2ac217f4	added	16
 e2ac217f4	deleted	0

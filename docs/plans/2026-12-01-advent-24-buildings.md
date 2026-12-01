@@ -1,6 +1,6 @@
 # Advent calendar: 24 Buildings, a World Foundry level
 
-**Status: accepted 2026‑12‑02 (Will: "approved all with your recommendations"; D6 "yes"). Phase 0 done 2026‑12‑02 ([result](#phase-0-result-2026-12-02)); one open question on the texture budget before Phase 2.** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
+**Status: accepted 2026‑12‑02 (Will: "approved all with your recommendations"; D6 "yes"). Phase 0 done 2026‑12‑02 ([result](#phase-0-result-2026-12-02)); texture budget settled (D13).** This is the first style of the [Advent Calendar plan](2026-11-21-advent-calendar.md) to be made, from its [24 Buildings concept](2026-11-21-advent-calendar.md#24-buildings). The calendar rules come from that plan: local date, December only, door *n* opens when *n* ≤ today's date, and the shared 24 surprises. This plan covers the **World Foundry level**: the 3D set, the 24 doors, the director script, the Dream mode and the textures. The Advent package (menu, chooser, December gate in Java, Dream service) is the umbrella plan's Phase 3 and is not part of this plan.
 
 **Who does what** (Will, 2026‑12‑01: "you do the modeling and have codex render the texture maps"): Claude writes the Blender generator, the 24 buildings, the 24 surprises, the director and the tests. **Codex makes every texture map** with its built-in image generator, from prompts this plan's Phase 2 writes. Claude checks each map in an engine capture before using it.
 
@@ -39,7 +39,7 @@ Each decision has a recommendation, marked ✓. **Will accepted every ✓ on 202
 | D10 | Outside December | ✓ **The level draws its closed state** (dimmed, every plaque shut, one card). The package's Java gate stops the app and Dream from starting at all. The level's own state covers a run that crosses 1 January. | The level does nothing outside December and relies on the host. |
 | D11 | Orientation | ✓ **Landscape only, forced** (Will, 2026‑12‑01: "just force landscape"). The level ignores the orientation setting. | — |
 | D12 | Engine changes | ✓ **None.** Everything below uses mailboxes and words that exist today. The settings holder is pre-approved by the [cuckoo HOWTO](../howto/cuckoo-clock-village.md#assets-and-care). | — |
-| D13 | Texture budget | ✓ **As big as cast1 can handle** (Will, 2026‑12‑02: "as big as can handle. it's the only thing in the level. it is the level"). Measured in the [texture probe](#texture-budget-probe-2026-12-02). | Stock 2 × 1024². |
+| D13 | Texture budget | ✓ **One 2048² room page plus the 1024² perm page, `'SLOT' 1`** (Will, 2026‑12‑02: "as big as can handle. it's the only thing in the level. it is the level"; the [texture probe](#texture-budget-probe-2026-12-02) found 2048² the largest that holds 60 fps on cast1). Opt-in mipmaps, which would allow 4096², are parked (Will: "no … not now, anyway"). No engine changes. | Stock 2 × 1024². |
 
 ## The set
 
@@ -82,7 +82,7 @@ These are starting targets; Phase 0 measures the real limits on cast1 and the ta
 |---|---|
 | Triangles, whole set | ≤ 60 000 (24 buildings × ~1 500, surprises × ~300, terrain, river, castle, trees) |
 | Draw calls | ≤ 150 (shared atlas pages, one material per page) |
-| Texture pages | ~~≤ 10 at 1024²~~ **2 × 1024² on the stock host** (one room slot and one perm slot; see [Phase 0 result](#phase-0-result-2026-12-02)), or more if the flavour's `wf_args.txt` raises the slots (open question) |
+| Texture pages | ~~≤ 10 at 1024²~~ **one 2048² room page + one 1024² perm page** (D13): `textile.flags` `PAGEX=PAGEY=2048`, `'SLOT' 1` in the level's RAM chunk, and `--vram-slot-width/height=2048`, `--vram-width=4096`, `--vram-height=2048` in the Advent flavour's `wf_args.txt` |
 | Frame rate | ≥ 30 fps sustained on cast1 in the wide shot with all 24 open and snow falling; 60 fps desirable |
 
 ## Modelling (Claude)
