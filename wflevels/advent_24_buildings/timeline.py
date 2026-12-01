@@ -232,7 +232,7 @@ def poses(f: Frame, sod: float):
         heading = L.OPEN_REV * f.swing[d] + (f.shake if d == f.focus else 0.0)
         out[f'Plaque{d:02}'] = (hx, hy, hz, heading)
         c = L.plaque_centre(d)
-        out[f'Surprise{d:02}'] = (c[0], c[1] + 0.45, c[2] - 0.45, math.fmod(sod * 0.1, 1.0))
+        out[f'Surprise{d:02}'] = (*L.surprise_pos(d), math.fmod(sod * 0.1, 1.0))
     fc = L.plaque_centre(f.focus if f.focus else 1)
     out['Focus'] = (fc[0], fc[1] - 0.2, fc[2] + 1.6, 0.0)
     out['Lock'] = (fc[0] + 0.8, fc[1] - 0.3, fc[2] + 0.8, 0.0)

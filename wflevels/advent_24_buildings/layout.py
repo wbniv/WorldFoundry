@@ -51,12 +51,20 @@ def plaque_centre(n: int):
     return (hx + PLAQUE_R, hy, hz)
 
 
+def surprise_pos(n: int):
+    """The placeholder surprise: centred in the niche, in front of the wall, behind where the shut plaque hangs."""
+    cx, cy, cz = plaque_centre(n)
+    return (cx, cy - 0.30, cz)
+
+
 # ---------------------------------------------------------------- the camera rig
 # The engine draws every view at 60 degrees vertical (gfx/authored_view.hp; a camshot's FOV is not read), so
-# 16:9 is about 91.5 degrees across. The wide shot looks down about 18 degrees from 47 m in front of the middle row.
-WIDE_EYE = (0.0, -31.0, 24.0)
-WIDE_LOOK = (0.0, 13.0, 7.0)
-DRIFT_X, DRIFT_Z, DRIFT_LOOK_X = 7.0, 1.5, 5.0        # metres
+# 16:9 is about 91.5 degrees across. The wide shot looks down about 25 degrees from 46 m in front of the front row,
+# far enough that the front row's 92 m fits across with the drift (first engine capture, 2026-12-02: from 31 m the
+# outer columns were cut off).
+WIDE_EYE = (0.0, -46.0, 30.0)
+WIDE_LOOK = (0.0, 12.0, 5.0)
+DRIFT_X, DRIFT_Z, DRIFT_LOOK_X = 4.0, 1.5, 3.0        # metres
 DRIFT_PX, DRIFT_PZ = 30.0, 36.0                       # periods, seconds: both divide 3600, so the director can use
                                                       # the second of the hour (exact in float32) instead of the second of the day
 CLOSE_OFFSET = (3.6, -8.2, 1.6)                       # three-quarter close-up eye, from the plaque centre (front right)

@@ -1,0 +1,320 @@
+"""Author the Advent 24 Buildings level in Blender (Phase 0: the grey box).
+
+docs/plans/2026-12-01-advent-24-buildings.md. Run by build.sh in the Blender container:
+
+    blender --background --python-exit-code 1 --python wflevels/advent_24_buildings/blender_create_advent_24_buildings.py -- [--mode=app|dream]
+
+Three snowy terraces, 24 grey-box buildings (a body and a gable roof each, at the agreed footprints), a hinged plaque
+actor per door with its number in dot-matrix squares, a lit niche behind it, a placeholder surprise, the focus
+chevron, the padlock, the closed-season card, the finale tree, and the camera rig the director drives. Shading is
+baked into vertex colours (a warm key light from the front left, a cool fill), because the renderer only Gouraud-
+shades prelit materials. Phase 1 replaces the boxes with the modelled buildings at the same plaque points.
+
+--mode=app writes wflevels/advent_24_buildings/; --mode=dream writes wflevels/advent_24_buildings_screensaver/.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path[:0] = [str(ROOT / 'wftools'), str(HERE)]
+import wf_blender  # noqa: E402
+import wf_core  # noqa: E402
+from wf_blender.export_level import _seed_defaults  # noqa: E402
+import forth  # noqa: E402
+import layout as L  # noqa: E402
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+MODE = next((a.split('=', 1)[1] for a in argv if a.startswith('--mode=')), 'app')
+assert MODE in ('app', 'dream'), MODE
+NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensaver'
+OUT = ROOT / 'wflevels' / NAME
+OUT.mkdir(exist_ok=True)
+OAS = ROOT / 'wfsource/source/oas'
+TAG = f'[{NAME}]'
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+wf_blender.register()
+
+# ---------------------------------------------------------------- shading
+LIGHT = (-0.45, -0.6, 0.66)
+_ll = math.sqrt(sum(v * v for v in LIGHT))
+LIGHT = tuple(v / _ll for v in LIGHT)
+SNOW = (0.95, 0.96, 0.98)
+
+
+def hexrgb(h):
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+def shade(rgb, normal, snowy=True, emit=False):
+    """A face's baked colour: emissive faces keep their colour; others get key + fill, and snow on top faces."""
+    if emit:
+        return rgb
+    nz = normal[2]
+    if snowy and nz > 0.55:
+        rgb = tuple(c + (s - c) * 0.75 for c, s in zip(rgb, SNOW))
+    k = max(0.0, sum(a * b for a, b in zip(normal, LIGHT)))
+    lum = 0.50 + 0.62 * k
+    tint = (1.03, 0.97, 1.0)
+    return tuple(min(1.0, c * lum * t) for c, t in zip(rgb, tint))
+
+
+def normal_of(p):
+    ax, ay, az = (p[1][i] - p[0][i] for i in range(3))
+    bx, by, bz = (p[2][i] - p[0][i] for i in range(3))
+    n = (ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx)
+    ln = math.sqrt(sum(v * v for v in n)) or 1.0
+    return tuple(v / ln for v in n)
+
+
+class Geo:
+    """Flat-shaded geometry: every face has its own vertices, so a per-vertex colour is a per-face colour."""
+
+    def __init__(self):
+        self.v, self.f, self.c = [], [], []
+
+    def face(self, pts, rgb, snowy=True, emit=False, outward=None):
+        pts = [tuple(p) for p in pts]
+        n = normal_of(pts)
+        if outward is not None and sum(a * b for a, b in zip(n, outward)) < 0:
+            pts = pts[::-1]
+            n = tuple(-x for x in n)
+        col = shade(rgb, n, snowy, emit)
+        base = len(self.v)
+        self.v += pts
+        self.c += [col] * len(pts)
+        self.f.append(tuple(range(base, base + len(pts))))
+
+    def box(self, cx, cy, z0, w, d, h, rgb, **kw):
+        x0, x1, y0, y1, z1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z0 + h
+        self.face([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], rgb, outward=(0, -1, 0), **kw)
+        self.face([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 1, 0), **kw)
+        self.face([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], rgb, outward=(-1, 0, 0), **kw)
+        self.face([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], rgb, outward=(1, 0, 0), **kw)
+        self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 0, 1), **kw)
+
+    def gable(self, cx, cy, z0, w, d, rh, rgb):
+        o = 0.4
+        x0, x1, y0, y1, zr = cx - w / 2 - o, cx + w / 2 + o, cy - d / 2 - o, cy + d / 2 + o, z0 + rh
+        self.face([(x0, y0, z0), (x1, y0, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, -1, 1))
+        self.face([(x0, y1, z0), (x1, y1, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, 1, 1))
+        self.face([(cx - w / 2, cy - d / 2, z0), (cx - w / 2, cy + d / 2, z0), (cx - w / 2, cy, zr)], rgb, outward=(-1, 0, 0))
+        self.face([(cx + w / 2, cy - d / 2, z0), (cx + w / 2, cy + d / 2, z0), (cx + w / 2, cy, zr)], rgb, outward=(1, 0, 0))
+
+    def cone(self, cx, cy, z0, r, h, rgb, n=8, **kw):
+        for i in range(n):
+            a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0), z0)
+            p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1), z0)
+            mid = ((a0 + a1) / 2)
+            self.face([p0, p1, (cx, cy, z0 + h)], rgb, outward=(math.cos(mid), math.sin(mid), 0.3), **kw)
+
+    def disc(self, cx, y, cz, r, rgb, n=16, **kw):
+        pts = [(cx + r * math.cos(2 * math.pi * i / n), y, cz + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+        self.face(pts, rgb, outward=(0, -1, 0), snowy=False, **kw)
+
+
+# ---------------------------------------------------------------- materials and actors
+def material(name, double=False):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat['wf_prelit'] = True
+    mat['wf_baked_vertex_color'] = True
+    mat['wf_double_sided'] = double
+    return mat
+
+
+MATS = {'set': material('set'), 'thin': material('thin', double=True)}
+
+
+def actor(name, cls, data=None, pos=(0, 0, 0), fields=None, bounds=None):
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = pos
+    schema = OAS / (cls + '.oad')
+    obj['wf_schema_path'] = str(schema)
+    _seed_defaults(obj, wf_core.load_schema(str(schema)))
+    values = {'Mobility': 'Anchored', 'Mass': 0., 'Model Type': 'Mesh' if data else 'None',
+              'Visibility Mailbox': 1 if data else 0, 'Script': '', 'Script Controls Input': 'False',
+              'Moves Between Rooms': 'False', 'Number Of Local Mailboxes': 0}
+    values.update(fields or {})
+    for key, value in values.items():
+        obj['wf_' + key] = value
+    if bounds or not data:
+        obj['wf_original_bbox'] = tuple(bounds or (-.05, -.05, -.05, .05, .05, .05))
+        obj['wf_had_authored_bbox'] = True
+    if data is not None:
+        obj['wf_baked_vertex_color'] = 'shade'
+        obj['wf_Mesh Name'] = data.name + '.iff'
+        obj['wf_original_mesh_name'] = data.name + '.iff'
+    return obj
+
+
+def mesh(name, geo, mat='set'):
+    data = bpy.data.meshes.new(name)
+    data.from_pydata(geo.v, [], geo.f)
+    data.materials.append(MATS[mat])
+    data.update()
+    layer = data.color_attributes.new('shade', 'BYTE_COLOR', 'CORNER')
+    for loop in data.loops:
+        layer.data[loop.index].color_srgb = (*geo.c[loop.vertex_index], 1.)
+    return data
+
+
+def platform(name, geo, pos=(0, 0, 0), mat='set', vis=1, bounds=None):
+    return actor(name, 'platform', mesh(name, geo, mat), pos=pos, fields={'Visibility Mailbox': vis}, bounds=bounds)
+
+
+# ---------------------------------------------------------------- the set
+COLOURS = ['#7a4e2d', '#efe3c4', '#9b3b32', '#e7e4dc', '#9c958b', '#e6cf9a', '#f1ebdf', '#efe8d6',
+           '#8f887e', '#f2b7c9', '#3f6b45', '#5d6470', '#ece9e3', '#b3302a', '#b9b2a6', '#8d8172',
+           '#a9d4a6', '#f1ebdf', '#ded6c3', '#c9bba3', '#a3262b', '#5fb3c4', '#f2f2f2', '#6b4428']
+ROOF = hexrgb('#4a3426')
+STONE, WALLTOP = hexrgb('#b6bccb'), hexrgb('#dfe5f0')
+LIT, DARK = hexrgb('#ffcf6e'), hexrgb('#46507a')
+NICHE = hexrgb('#ffb54a')
+FONT = {
+    '0': ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+    '1': ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    '2': ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+    '3': ["11111", "00010", "00100", "00010", "00001", "10001", "01110"],
+    '4': ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    '5': ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    '6': ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+    '7': ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    '8': ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    '9': ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+}
+
+# terraces: stone walls with snowy tops, back to front
+terrain = Geo()
+for r, (y, z) in enumerate(L.ROWS):
+    yb = 80.0 if r == 0 else L.ROWS[r - 1][0] - 4.0
+    terrain.box(0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE)
+terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False)       # frozen river
+terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW)                                 # near bank
+platform('Terraces', terrain)
+
+for n in range(1, 25):
+    x, y, z = L.building_origin(n)
+    w, d, h, ph = L.BODY[n]
+    rgb = hexrgb(COLOURS[n - 1])
+    g = Geo()
+    g.box(x, y, z, w, d, h, rgb)
+    g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF)
+    fy = y - d / 2
+    cx, cy, cz = L.plaque_centre(n)
+    s = L.PLAQUE_R * 1.18
+    g.face([(cx - s, fy - 0.02, cz - s), (cx + s, fy - 0.02, cz - s), (cx + s, fy - 0.02, cz + s), (cx - s, fy - 0.02, cz + s)],
+           NICHE, emit=True, snowy=False, outward=(0, -1, 0))
+    # unlit windows on the body (the lit set shows over them when the door has been opened)
+    cols = max(2, int(w // 2.2))
+    for i in range(cols):
+        wx = x - w / 2 + (i + 0.5) * w / cols
+        if abs(wx - cx) < s + 0.4:
+            continue
+        g.face([(wx - 0.35, fy - 0.03, z + 1.0), (wx + 0.35, fy - 0.03, z + 1.0), (wx + 0.35, fy - 0.03, z + 2.0), (wx - 0.35, fy - 0.03, z + 2.0)],
+               DARK, snowy=False, outward=(0, -1, 0))
+    platform(f'Building{n:02}', g)
+    lit = Geo()
+    for i in range(cols):
+        wx = x - w / 2 + (i + 0.5) * w / cols
+        if abs(wx - cx) < s + 0.4:
+            continue
+        lit.face([(wx - 0.35, fy - 0.05, z + 1.0), (wx + 0.35, fy - 0.05, z + 1.0), (wx + 0.35, fy - 0.05, z + 2.0), (wx - 0.35, fy - 0.05, z + 2.0)],
+                 LIT, emit=True, snowy=False, outward=(0, -1, 0))
+    if lit.f:
+        platform(f'Windows{n:02}', lit, vis=L.VIS_WINDOWS0 + n - 1)
+
+    # the plaque: origin on its hinge, the disc extending +X, the number in front (-Y)
+    p = Geo()
+    p.disc(L.PLAQUE_R, 0.0, 0.0, L.PLAQUE_R * 1.12, hexrgb('#c9a24a'), emit=True)
+    p.disc(L.PLAQUE_R, -0.01, 0.0, L.PLAQUE_R, hexrgb('#f5efe0'), emit=True)
+    text = str(n)
+    cell = 0.105 if len(text) == 2 else 0.13
+    width = (len(text) * 6 - 1) * cell
+    for k, ch in enumerate(text):
+        for row, bits in enumerate(FONT[ch]):
+            for col, bit in enumerate(bits):
+                if bit != '1':
+                    continue
+                qx = L.PLAQUE_R - width / 2 + (k * 6 + col) * cell
+                qz = 3.5 * cell - row * cell
+                p.face([(qx, -0.02, qz - cell), (qx + cell * 0.92, -0.02, qz - cell), (qx + cell * 0.92, -0.02, qz - cell * 0.08), (qx, -0.02, qz - cell * 0.08)],
+                       hexrgb('#1c1712'), emit=True, snowy=False, outward=(0, -1, 0))
+    platform(f'Plaque{n:02}', p, pos=L.plaque_hinge(n), mat='thin', bounds=(-.1, -2.0, -1.2, 2.0, 2.0, 1.2))
+
+    # the placeholder surprise: a small turning octahedron in the niche, in front of the wall
+    q = Geo()
+    hue = (n - 1) / 24
+    rgb_s = tuple(0.55 + 0.45 * math.cos(2 * math.pi * (hue + o)) for o in (0, 1 / 3, 2 / 3))
+    rr = 0.42
+    tips = [(0, 0, rr), (0, 0, -rr)]
+    ring = [(rr * math.cos(a), rr * math.sin(a), 0) for a in (0, math.pi / 2, math.pi, 3 * math.pi / 2)]
+    for t in tips:
+        for i in range(4):
+            q.face([ring[i], ring[(i + 1) % 4], t], rgb_s, snowy=False,
+                   outward=tuple((ring[i][j] + ring[(i + 1) % 4][j] + t[j]) for j in range(3)))
+    platform(f'Surprise{n:02}', q, pos=L.surprise_pos(n), vis=L.VIS_SURPRISE0 + n - 1, bounds=(-.6, -.6, -.6, .6, .6, .6))
+
+# focus chevron, padlock, closed card, finale tree
+chev = Geo()
+chev.face([(-0.45, 0, 0.5), (0.45, 0, 0.5), (0, 0, -0.1)], hexrgb('#fff3c4'), emit=True, snowy=False, outward=(0, -1, 0))
+chev.face([(-0.45, 0.15, 0.5), (0.45, 0.15, 0.5), (0, 0.15, -0.1)], hexrgb('#fff3c4'), emit=True, snowy=False, outward=(0, 1, 0))
+platform('Focus', chev, pos=L.plaque_centre(1), mat='thin', vis=L.VIS_FOCUS, bounds=(-.6, -.6, -.6, .6, .6, .6))
+lock = Geo()
+lock.box(0, 0, -0.25, 0.5, 0.15, 0.4, hexrgb('#f1d48a'), emit=True)
+lock.box(0, 0, 0.15, 0.36, 0.1, 0.22, hexrgb('#151922'), emit=True)
+platform('Lock', lock, pos=L.plaque_centre(1), vis=L.VIS_LOCK, bounds=(-.6, -.6, -.6, .6, .6, .6))
+card = Geo()
+ex, ey, ez = L.WIDE_EYE
+lx, ly, lz = L.WIDE_LOOK
+dirv = (lx - ex, ly - ey, lz - ez)
+dl = math.sqrt(sum(v * v for v in dirv))
+cxp, cyp, czp = (ex + dirv[0] / dl * 12, ey + dirv[1] / dl * 12, ez + dirv[2] / dl * 12)
+card.face([(cxp - 3.2, cyp, czp - 1.8), (cxp + 3.2, cyp, czp - 1.8), (cxp + 3.2, cyp, czp + 1.8), (cxp - 3.2, cyp, czp + 1.8)],
+          hexrgb('#141a2c'), emit=True, snowy=False, outward=(0, -1, 0))
+card.face([(cxp - 0.7, cyp - 0.02, czp - 0.5), (cxp + 0.7, cyp - 0.02, czp - 0.5), (cxp + 0.7, cyp - 0.02, czp + 0.9), (cxp - 0.7, cyp - 0.02, czp + 0.9)],
+          hexrgb('#f5efe0'), emit=True, snowy=False, outward=(0, -1, 0))
+card.face([(cxp - 0.7, cyp - 0.03, czp + 0.6), (cxp + 0.7, cyp - 0.03, czp + 0.6), (cxp + 0.7, cyp - 0.03, czp + 0.9), (cxp - 0.7, cyp - 0.03, czp + 0.9)],
+          hexrgb('#b3302a'), emit=True, snowy=False, outward=(0, -1, 0))
+platform('Card', card, mat='thin', vis=L.VIS_CARD)
+tree = Geo()
+tree.box(0, -6, -2.0, 0.8, 0.8, 1.2, ROOF)
+for k, (r_, h_, z_) in enumerate(((3.8, 4.5, -1.0), (2.9, 4.0, 2.2), (1.9, 3.4, 5.2))):
+    tree.cone(0, -6, z_, r_, h_, hexrgb('#1f5a3a'), n=10, snowy=False)
+tree.box(0, -6, 8.6, 0.6, 0.6, 0.6, hexrgb('#ffe27a'), emit=True)
+platform('Tree', tree, vis=L.VIS_TREE)
+
+# ---------------------------------------------------------------- level, camera, director
+actor('Level', 'levelobj')
+actor('Room', 'room', bounds=(-90, -70, -15, 90, 100, 80))
+director = actor('Director', 'director')
+actor('Player', 'player', pos=(0, 40, 14))
+actor('Camera', 'camera', pos=L.WIDE_EYE,
+      fields={'Mobility': 'Camera', 'Moves Between Rooms': 'True', 'FoggingStartDistance': 900., 'FoggingCompleteDistance': 1000.})
+actor('LookAt', 'target', pos=L.WIDE_LOOK, bounds=(-.1, -.1, -.1, .1, .1, .1))
+actor('cs_wide', 'camshot', pos=L.WIDE_EYE,
+      fields={'Follow': 'LookAt', 'Target': 'LookAt', 'Track Object': 'LookAt', 'Rotation': 'Fixed', 'Position X': 'Absolute',
+              'Position Y': 'Absolute', 'Position Z': 'Absolute', 'Hither': 0.5, 'Yon': 400., 'FOV': 60., 'Pan Time In Seconds': 0.})
+actor('Ambient', 'light', fields={'lightType': 'Ambient', 'lightRed': .5, 'lightGreen': .5, 'lightBlue': .5})
+actor('Background', 'matte', fields={'Matte Type': 'Color', 'Background Color': 0x5a4a8a})
+
+bpy.context.view_layer.update()
+objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
+idx = {o.name: i + 1 for i, o in enumerate(objects)}
+director['wf_Script'] = forth.director_script(idx, MODE)
+
+tris = sum(len(p.vertices) - 2 for o in objects if o.type == 'MESH' for p in o.data.polygons)
+meshes = sum(1 for o in objects if o.type == 'MESH')
+print(f'{TAG} {len(objects)} actors, {meshes} meshes, {tris} triangles')
+assert tris <= 60000, f'triangle budget: {tris} > 60000'
+(OUT / 'actor-map.json').write_text(json.dumps({'indices': idx, 'mode': MODE, 'triangles': tris, 'meshes': meshes}, indent=1) + '\n')
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f'{NAME}.blend'))
+bpy.ops.wf.export_level(filepath=str(OUT / f'{NAME}.lev'))
+print(f'{TAG} done')
