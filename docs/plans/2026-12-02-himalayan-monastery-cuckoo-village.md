@@ -119,7 +119,7 @@ Will, 2026‑12‑02: yaks in the level. They are part of the village all the ti
 
 **Flag shapes: a mix** (Will, 2026‑12‑02). Prayer strings are square or rectangular cloths, as real ones are. Triangular pennants are separate decoration: bunting across the lanes and courtyard, and long tapering pennants on poles at the bridge ends and roof corners, which show the wind direction.
 
-**How, and what is unproven.** Legs, heads, tails, wheels and horns are separate pivoted pieces moved by the director, which the other villages already do. Falling water and snow use the Dutch rain technique; smoke and cloud use fading translucent puffs. **The flags are the unknown:** many small moving pennants could be too costly as separate pieces. The grey-box has to try a mesh deformer against a few swinging segments per string and measure both. The bridge sway depends on the same answer.
+**How.** Legs, heads, tails, wheels and horns are separate pivoted pieces moved by the director, which the other villages already do. Falling water and snow use the Dutch rain technique; smoke and cloud use fading translucent puffs. **Flags: settled by a [spike on cast1](../investigations/2026-12-02-prayer-flag-spike.md).** One coarse mesh per string, moved by the existing fin deformer: about 0.3 ms of CPU a frame for 240 flags, no engine change. One actor per flag cost about 10 ms and is ruled out. The bridge sway and the walking yak are still untested.
 
 ## The cast
 
@@ -205,7 +205,7 @@ flowchart TD
     E --> F["PC review, then devices and 3D Clocks"]
 ```
 
-1. **Grey-box** the cliff, tower, courtyard and full camera route, plus one rippling flag string and one walking yak; check the performance view and the climb before modelling anything.
+1. **Grey-box** the cliff, tower, courtyard and full camera route, plus a few flag strings (as the [spike](../investigations/2026-12-02-prayer-flag-spike.md) did) and one walking yak; check the performance view and the climb before modelling anything.
 2. **Sky:** Codex paints day and dusk panoramas with the cloud sea; extend the sky builder.
 3. **Device check** of the grey-box with sky and cloud, so cost is known early.
 4. **Clock:** `timeline.py`, then the director and its VM test.
@@ -219,7 +219,7 @@ No engine changes beyond the pre-approved settings holder. The level lives in `w
 |---|---|
 | Tall composition makes the dial small | Gate 1, before any art |
 | Camera clips the cliff or flags | The build checks the whole route, as the Dutch village does |
-| Translucent cloud and many flags cost frame time | Gate 2; flags share one mesh per string |
+| Translucent cloud costs frame time | Gate 2; the flag cost is already measured |
 | A cliff looks like a grey lump | Layered ledges, snow lines, flags and lamps; review at gate 1 |
 
 ## Verification
