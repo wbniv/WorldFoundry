@@ -27,7 +27,7 @@ cp "build-docker/advent-24/$LEVEL-cd.iff" "$WORK/cd.iff"
 if [[ "$MODE" == probe* ]]; then
     N="${MODE#probe}"
     printf -- '--vram-slot-width=%s\n--vram-slot-height=%s\n--vram-perm-width=1024\n--vram-perm-height=1024\n--vram-width=%s\n--vram-height=%s\n' \
-        "$N" "$N" "$((2 * N))" "$((2 * N))" > "$WORK/wf_args.txt"
+        "$N" "$N" "$((2 * N))" "$N" > "$WORK/wf_args.txt"
 fi
 python3 -I - "$BASE_APK" "$WORK" <<'PY'
 from pathlib import Path

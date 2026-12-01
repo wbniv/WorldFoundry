@@ -179,7 +179,7 @@ def app_run(args, fails):
 def probe_run(args, fails):
     n = args.probe
     extra = [f'--vram-slot-width={n}', f'--vram-slot-height={n}', '--vram-perm-width=1024', '--vram-perm-height=1024',
-             f'--vram-width={2 * n}', f'--vram-height={2 * n}']
+             f'--vram-width={2 * n}', f'--vram-height={n}']      # the box must be wider than a page, and as tall
     if args.halmem:                 # desktop only (DESIGNER_CHEATS): the engine heap Android fixes at 64 MB
         extra.append(f'-halmem={args.halmem}')
     r = Run(f'advent_24_buildings_probe{n}', '2026-12-12T18:04:10', args.out, f'probe{n}', args.size, extra)

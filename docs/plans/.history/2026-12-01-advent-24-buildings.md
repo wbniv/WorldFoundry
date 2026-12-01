@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e2ac217f4) | Advent 24 Buildings: texture-budget probe (2048^2 on cast1 at 59.6 fps) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/3dc8f0811) | Advent 24 Buildings: Phase 0 result (cast1 59.7 fps, findings, framing check) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bcc6bb3d6) | Advent 24 Buildings: Will accepted D1-D12; start Phase 0 |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/58b4a67e7) | Advent 24 Buildings mockups: castle hill as a ridge of low hills, not a dome |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+e2ac217f4	author	Will Norris
+e2ac217f4	added	16
+e2ac217f4	deleted	0
+e2ac217f4	files	1
+e2ac217f4	body	Will: the budget is "as big as can handle" (D13). probe_build.sh N builds the\ngrey-box Dream with one N x N test card into its own level; device_test_apk.sh\nprobeN adds the matching wf_args.txt slot sizes; check-advent-24-buildings.py\n--probe N captures it. A 2048^2 room page renders on the desktop and runs on\ncast1 at a median 59.6 fps (PSS 105 MB, J‑e2d6af048d1f). 4096^2 cannot load:\nthe engine's level heap is a fixed 64 MB on Android (cbHalLmalloc) and a room\npage costs about 8 bytes of it per texel. scripts/level-build.sh forwards\nADVENT_* generator knobs into the Blender container.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 3dc8f0811	author	Will Norris
 3dc8f0811	added	26
 3dc8f0811	deleted	2

@@ -39,7 +39,7 @@ Each decision has a recommendation, marked ✓. **Will accepted every ✓ on 202
 | D10 | Outside December | ✓ **The level draws its closed state** (dimmed, every plaque shut, one card). The package's Java gate stops the app and Dream from starting at all. The level's own state covers a run that crosses 1 January. | The level does nothing outside December and relies on the host. |
 | D11 | Orientation | ✓ **Landscape only, forced** (Will, 2026‑12‑01: "just force landscape"). The level ignores the orientation setting. | — |
 | D12 | Engine changes | ✓ **None.** Everything below uses mailboxes and words that exist today. The settings holder is pre-approved by the [cuckoo HOWTO](../howto/cuckoo-clock-village.md#assets-and-care). | — |
-| D13 | Texture budget | ✓ **As big as cast1 can handle** (Will, 2026‑12‑02: "as big as can handle. it's the only thing in the level. it is the level"). Measured in the [texture probe](#texture-budget-probe-2026-12-02): a 2048² room page is the largest without an engine change. | Stock 2 × 1024². |
+| D13 | Texture budget | ✓ **As big as cast1 can handle** (Will, 2026‑12‑02: "as big as can handle. it's the only thing in the level. it is the level"). Measured in the [texture probe](#texture-budget-probe-2026-12-02). | Stock 2 × 1024². |
 
 ## The set
 
@@ -265,11 +265,17 @@ Will, on the budget: "as big as can handle. it's the only thing in the level. it
 |---|---|---|
 | 1024² (stock, grey box) | renders | 59.7 fps, 0.3–0.5 % missed, PSS 45 MB, graphics 16 MB (J‑dccd5a64fcf1) |
 | **2048²** | **renders**: full card, correct way round, line patterns sharp ([capture](2026-12-01-advent-24-buildings/evidence-phase0/probe2048-wide.png)) | **59.6 fps, 0.6 % missed, PSS 105 MB, graphics 45 MB**; the card shows on the TV (J‑e2d6af048d1f) |
-| 4096² | **does not load**: `Lmalloc … out of memory` | not tried: the level cannot load |
+| 4096² | **renders** with the level's `'SLOT' 1` ([capture](2026-12-01-advent-24-buildings/evidence-phase0/probe4096-wide.png)) | Dream (camera moving): 38.5 and 59.6 fps, PSS 203 MB, graphics 75 MB (J‑ea2b2d48397c) |
+| **Held wide shot** (the app level, so every run sees the same picture) | | **2048²: 59.4 and 59.5 fps** (J‑e5fd455e4f18). **4096²: 30.0 and 30.0 fps**, every refresh missed (J‑2acad24c660a) |
 
-**Why 4096² stops: the engine's level heap.** On Android it is a fixed 64 MB (`cbHalLmalloc`, `wfsource/source/hal/hal.cc`; Android's `platform.cc` takes no argument for it), and a room page costs about 8 bytes of that heap per texel at load. 2048² fits; 4096² asks for 138 MB. The desktop's `-halmem=` exists only in designer builds, so the container engine ignores it too. The level's own `ROOM` memory (the standalone wrapper's RAM chunk) is configuration, and the probe raises it to N² × 2 + 12 MB.
+**Result: 2048² is the largest page that holds 60 fps on cast1.** A 4096² page loads, draws correctly, and costs 203 MB, but halves the frame rate whenever it covers part of the wide shot. The engine samples level textures with `GL_LINEAR` and **no mipmaps** (`backend_modern.cc`, `CreateTexture`), so a page shown smaller than its size is read at full resolution: the frame costs bandwidth in proportion to the page, and fine detail shimmers as the camera drifts (the moiré in the desktop capture). The cause is a strong inference, not yet proven: proving it needs a build with mipmaps, which is an engine change.
 
-**So, without an engine change, the budget is one 2048² room page plus the 1024² perm page: 5.2 Mpx, 2.6 × the stock budget.** cast1 runs it at full frame rate with memory to spare. Going further needs Will's permission for an engine change (D12): let the Android host take the heap size from the flavour's `wf_args.txt` (a `--halmem=` line, default unchanged), then repeat the probe at 4096² (and 4096 × 2048) on cast1.
+**Where the memory goes (corrected 2026‑12‑02, after Will asked "why does texture memory come out of the heap at all?").** It doesn't stay there. `AssetManager::LoadRoomSlot` (`wfsource/source/asset/assets.cc`) reads a whole room chunk from the level file into one temporary buffer on the engine heap (64 MB on Android). `AssetSlot` then sends the texture page from that buffer straight to its video slot (`LoadTexture` → `GetSlotTexturePixelMap`), copies only meshes and other assets into the level's ROOM block, and the buffer is freed. My first 4096² failures were self-inflicted:
+
+1. I sized the probe's ROOM block to hold the texture, which it never does.
+2. The level kept the default of three room slots, so the engine reserved PERM + 3 × ROOM up front (138 663 296 = 3 × 45 554 432 + 2 000 000).
+
+A single-room level declares `'SLOT' 1` in its RAM chunk, as `filesys` and the aquarium tanks already do (Will: "some levels only have 1 or 2 rooms"). With that and the stock 12 MB ROOM block, the 33.7 MB read buffer fits and 4096² loads, with no engine change. The Advent levels take `'SLOT' 1`.
 
 
 ## Verification
