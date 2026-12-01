@@ -1,0 +1,25 @@
+Concept art for a "cuckoo clock village" level in a 3D game screensaver: a Japanese mountain hot
+spring (onsen) town in winter. Use your built-in image generation tool. The attached image is the
+top-down layout: follow its placement of the river with two red arched bridges, the rows of three and
+four storey wooden ryokan inns, the central field of wooden hot-water channels with steam, the
+bathhouse clock tower behind it, the open-air stone bath to the tower's right, the troupe house to its
+left and the shrine up a stone stair with a torii. Do not reproduce labels, camera route or diagram style.
+
+Shared style: a stylized, tactile, handcrafted model village: carved and painted wood, plaster, stone,
+thick snow on tiled roofs, warm paper lanterns and gas street lamps, drifting steam, gently falling
+snow. A large, sprawling village a camera can tour. A continuous winter sky and snowy forested
+mountains all round it, with no other buildings on the horizon. No glass dome, no plinth or table
+edge, no text, signs with lettering, logos or flags. The clock is a clear round dial with numerals 1
+to 12 on the bathhouse tower, showing 10:08.
+
+Be respectful and accurate about customs: the mikoshi is a sacred portable shrine, carried level on
+two long poles on the shoulders of bearers in plain happi coats; it is not a toy or a joke, and no
+animal touches it. People are friendly and varied, never caricatured.
+
+Make four landscape 16:9 images and save them in the current directory with exactly these names:
+1. village-day.png - high wide view of the whole village by day, tower facing the viewer.
+2. village-night.png - the same composition at night: lantern light, lit windows, steam, snow.
+3. hourly-parade.png - closer view at 12:00: a snow monkey rises from the open-air bath beside the
+   tower and calls, while the mikoshi bearers, a taiko drummer on a hand cart, a flute player and
+   lantern bearers (about ten people) process round the hot-water field. The dial is uncovered.
+4. street-level.png - low camera view along the river street at dusk, past a red bridge towards the tower.

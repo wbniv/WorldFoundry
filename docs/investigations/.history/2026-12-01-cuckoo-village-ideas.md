@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/41847bbc4) | Park the Moon colony plan; tidy the cuckoo HOWTO |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/2c3000f4b) | Moon Colony redo: bigger-village options with Codex concepts |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/11d2afbcd) | Plan the Moon Colony cuckoo village and write the cuckoo village HOWTO |
 
 <!--history-meta v1
+41847bbc4	author	Will Norris
+41847bbc4	added	1
+41847bbc4	deleted	1
+41847bbc4	files	1
+41847bbc4	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 2c3000f4b	author	Will Norris
 2c3000f4b	added	24
 2c3000f4b	deleted	2
