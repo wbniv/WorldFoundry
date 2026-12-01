@@ -93,3 +93,45 @@ The table covers the offsets in the installed IANA database in 2026, including s
 The [Bangkok noon](2026-11-23-globe-sun-ring/pc-noon.png), [Bangkok midnight](2026-11-23-globe-sun-ring/pc-midnight.png), and [Kathmandu noon](2026-11-23-globe-sun-ring/pc-nepal-noon.png) captures were made in the real desktop engine. At UTC+07:00, its Earth rotation mailbox read 0.720825 turns at noon and 0.220825 at midnight; the Bangkok city-light mailbox changed from 0 to on, and setting City lights to Off returned it to 0. At UTC+05:45 the home longitude mailbox read 0.237 turns (Kathmandu), and accelerated wall time advanced the actual Earth rotation. At a frozen noon the camera shot's X position was 0.18 with drift on and 0 with drift off. Holding A opened the [settings UI](2026-11-23-globe-sun-ring/pc-settings.png). The mockup is an art target; the PC captures show the current implementation.
 
 The offset-derived home is only an estimate, and its longitude calibrates the dial to local civil time; the resulting terminator and city time readings are approximate, not an astronomical simulation or a time-zone database. The current visual uses directional lighting and selected city-light clusters, rather than a comprehensive map of night lights.
+
+## Hour numbers and re-verification, 2026‑12‑01
+
+Will asked for the hour numbers to face away from the planet, in the same flat plane as before and tangential to the circle. Each now has its top toward the globe and its bottom outward. The four `pc-*.png` captures above were replaced with ones from the rebuilt level.
+
+**1. Real 3D geometry and real local wall time; settings in a settings holder; no other engine code.**
+
+```text
+$ TZ=Asia/Bangkok capture_pc.py 12:00:00@600 v-accel.png
+home longitude in turns and Earth rotation: {(7, 3009): -0.179009, (12, 3014): 0.777435, (3, 700): 0.0, (3, 650): 0.279172}
+Earth rotation after two seconds: 0.791336
+```
+
+PASS. The Earth advances with the clock; this change touched only the level generator and its outputs.
+
+**2. Alignment across midnight, noon and fractional offsets; rotation and day/night; captures at several times; settings interaction.**
+
+```text
+$ python3 -m pytest -q tests/test_globe_sun_ring.py
+6 passed in 0.85s
+$ TZ=Asia/Bangkok capture_pc.py 12:00:00 v-bkk-noon.png
+home longitude in turns and Earth rotation: {(7, 3009): 0.18, (12, 3014): 0.720825, (3, 700): 0.0, (3, 650): 0.279172}
+$ TZ=Asia/Bangkok capture_pc.py 00:00:00 v-bkk-midnight.png
+home longitude in turns and Earth rotation: {(7, 3009): 0.18, (12, 3014): 0.220825, (3, 700): -1.0, (3, 650): 0.279172}
+$ TZ=Asia/Kathmandu capture_pc.py 12:00:00 v-ktm-noon.png
+home longitude in turns and Earth rotation: {(7, 3009): 0.18, (12, 3014): 0.762985, (3, 700): 0.0, (3, 650): 0.237}
+$ TZ=Asia/Bangkok capture_pc.py 12:00:00 v-settings.png --test-settings-ui
+home longitude in turns and Earth rotation: {(7, 3009): 0.18, (12, 3014): 0.720825, (3, 700): 0.0, (3, 650): 0.279172}
+```
+
+PARTIAL. Tests and captures match the values recorded earlier, and the settings form opens. Changing City lights and Camera drift in the running level was not re-run.
+
+**3. No pack manifest, bundle, APK, Chromecast or deploy changes during the batch.**
+
+```text
+$ git status --short wflevels/clocks-menu.manifest wflevels/clocks-cd.iff android
+(no output)
+```
+
+PASS.
+
+The item stays `[verify]` until the settings changes in step 2 are exercised.

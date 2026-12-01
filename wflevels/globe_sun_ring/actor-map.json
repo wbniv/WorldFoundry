@@ -192,6 +192,7 @@
     "Globe": 130,
     "City lights": 131,
     "Display": 132,
-    "Show framerate": 133
+    "Show framerate": 133,
+    "Maximum surface height": 134
   }
 }
