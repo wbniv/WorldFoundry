@@ -2,9 +2,7 @@
 
 ## Open
 
-- [T3] **Dutch Cuckoo Village skydome.** It has a flat overcast colour; add a day/night Dutch polder sky dome like the German village's (Will, 2026‑12‑01: skydome on all cuckoo levels). T3: multi-file, against a settled standard. [HOWTO](docs/howto/cuckoo-clock-village.md#world-and-light)
-
-- [T4] **Moon colony cuckoo clock.** Third cuckoo village: moon base, astronaut/rover/robot parade with low-gravity bounds, space dog barks the hour. **Awaiting Will's review** (Q1–Q3). T4: new level art, director and camera design. [Plan](docs/plans/2026-12-01-moon-colony-cuckoo-village.md)
+- [T4] **Moon colony cuckoo clock.** Third cuckoo village: moon base, astronaut/rover/robot parade with low-gravity bounds, hour animal undecided (no real dogs). **Awaiting Will's review** (Q1–Q4). T4: new level art, director and camera design. [Plan](docs/plans/2026-12-01-moon-colony-cuckoo-village.md)
 
 - [T1] **Install Clocks, Aquarium and Seahorse Grid on the tablet once the coordinator bug is fixed.** All three failed on 2026‑11‑28/29 with `plugin-error` and no command run (filed: `~/chromecast-coordinator/docs/inbox/2026-11-29-tablet-install-plugin-error-no-commands.md`, `fd23a662`). Cast1, Cast2 and the Pixel have them. APKs: `~/tmp/wf-apk-frozen/screensaver-{clocks-release-d1aaa4ac0,aquarium-release-8bf85e672,seahorse-release-8bf85e672}.apk`. T1: known recipe, one submit per app.
 - **Camera collisions for authored journeys.** In Tulpenkade, test the moving camera and its near clipping plane against roofs, façades, awnings, bridge parts and both turning mills. Resolve an obstruction smoothly and rejoin the authored shot. Check mid-lap starts, clock jumps and Still/Journey switches. [Dutch village camera](docs/plans/2026-11-24-dutch-cuckoo-village.md#camera-and-controls)
@@ -261,6 +259,7 @@
 
 ## Done
 
+- ✅ 2026-12-01 — [dutch-skydome] Tulpenkade day/night polder skydome. See [plan](docs/plans/2026-11-24-dutch-cuckoo-village.md).
 - ✅ 2026-11-28 — [keep-fix-levels] fl-scan sizes once (`94fb22fb9`); dome, filelight, treemap, moon_site01 get Level Settings (`65d4ba3d3`).
 - ✅ 2026-11-28 — [retire-gha] no GitHub Actions left: local CI steps, Codemagic timer, `task apt:publish` (SSM), secrets deleted. See [plan](docs/plans/2026-11-27-retire-github-actions.md).
 - ✅ 2026-11-27 — [chooser-layout] 2.0x focused row scrolls fully into view (`6f37fb4fe`); Cast1 + Cast2 PASS, Cast2 reflow withdrawn. See [plan](docs/plans/2026-11-27-screensaver-chooser.md).

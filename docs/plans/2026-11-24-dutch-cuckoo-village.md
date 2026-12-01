@@ -22,6 +22,16 @@ details. Rain rings and window reflections are modeled strips. The audible call 
 general camera collision detection are deferred. Pack and TV integration follow the
 clock batch workflow. [Build and run](../../wflevels/dutch_cuckoo_village/README.md) · [TODO](../../TODO.md)
 
+## Polder skydome, 2026‑12‑01
+
+Every cuckoo village has a skydome ([HOWTO](../howto/cuckoo-clock-village.md#world-and-light)). Tulpenkade now has one in place of its flat overcast colour: a flat polder horizon with meadows, ditches, pollard willows, poplars and tulip stripes under a spring sky, with no buildings. Day, twilight and night crossfade on local time (dawn 05:30–06:30, dusk 17:30–18:30), the sun and ambient light follow, and the windows stay lit after dark.
+
+![Desktop engine captures: the Still view at 12:00 and 23:00, and the Journey view at 12:03 and 19:30](2026-11-24-dutch-cuckoo-village/skydome-pc.png)
+
+*Actual desktop-engine frames. The high Still view looks down, so it shows the horizon only at the top.*
+
+The panorama is [Codex art](../../wflevels/dutch_cuckoo_village/dutch-panorama-source.png) (`gpt-6.1-terra`, high); [sky_dome.py](../../wflevels/clock_common/sky_dome.py) tints night and twilight from it. The level now uses 1024 × 1024 texture pages and a 48 MB room. Captures taken before this date, including those below, show the old flat sky. Chromecast frame rate and memory with the dome are not yet measured.
+
 ## Visual target
 
 ![Tulpenkade seen above the bulb beds, with the Delft-inspired belfry on the quay, a red post mill by the tulips at lower left and a dark polder mill at the far right.](2026-11-24-dutch-cuckoo-village/town-wide-two-mills.png)

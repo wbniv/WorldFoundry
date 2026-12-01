@@ -16,6 +16,10 @@ view across the tulip beds. Hold OK for one second to choose the camera or toggl
 lights. Both modes use local time. On even hours the loaded barge travels east, and on odd
 hours it returns west. Sound and general camera collision detection are tracked in [TODO](../../TODO.md).
 
+A polder skydome (`clock_common/sky_dome.py`, from `dutch-panorama-source.png`) crossfades through
+day, twilight and night with the local clock. It needs 1024-pixel VRAM slots, which the capture script
+passes; `--engine` selects another engine build.
+
 To reproduce the captures and clock checks, run
 
 ```sh

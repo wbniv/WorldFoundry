@@ -77,6 +77,26 @@ def rainfall_words(ix):
     return out+[' ;']
 
 
+SKY_CELLS = (284, 285, 286)     # visibility mailboxes of the night, day and twilight domes
+# Light colours: night base, what day adds on top of it, and the extra warmth at dawn and dusk.
+LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0)),
+          ('Ambient', (.28, .31, .42), (.64, .63, .62), (.04, .01, 0)))
+
+
+def sky_words(ix):
+    # Same envelope as the German village (cuckoo_village/daynight.py): dawn 05:30-06:30, dusk 17:30-18:30.
+    out = [': quay-sky',
+           ' cv-hr cv@ 3600 * cv-tm cv@ + cv-s cv!',
+           ' cv-s cv@ 19800 - 3600 / cv-sm 1 cv-s cv@ 63000 - 3600 / cv-sm - * cv-f cv!',   # daylight
+           ' cv-f cv@ 1 cv-f cv@ - * 4 * cv-w cv!',                                          # twilight warmth
+           f' cv-f cv@ 3051 {ix["DutchSkyDay"]} write-actor-mailbox',
+           f' cv-w cv@ .45 * 3051 {ix["DutchSkyWarm"]} write-actor-mailbox']
+    out += [f' {night} cv-f cv@ {day-night:.4f} * + cv-w cv@ {warm} * + {cell} {ix[actor]} write-actor-mailbox'
+            for actor, night_rgb, day_rgb, warm_rgb in LIGHTS
+            for cell, night, day, warm in zip((3048, 3049, 3050), night_rgb, day_rgb, warm_rgb)]
+    return out + [' ' + ' '.join(f'1 {c} cv!' for c in SKY_CELLS) + ' ;']
+
+
 def script(ix,fields):
     who=ix['DutchCuckooVillageSettings']
     out=forth.common_words()+[': cv-sgn 1 ;']
@@ -84,6 +104,7 @@ def script(ix,fields):
         out.append(f': {word} {who} {fields[label]} property@ if else drop {default} then ;')
     out+=forth.hand_words(ix)+forth.clockwork_words(ix)
     out+=camera_words(ix)
+    out+=sky_words(ix)
     out+=rainfall_words(ix)
     x,y,z=BRIDGE
     mx,my=MARKET
@@ -125,5 +146,5 @@ def script(ix,fields):
           ' cv-mi cv@ 60 * cv-sc cv@ + cv-tm cv!',
           f' cv-tm cv@ 48 / cv-frac {ix["PostMillSails"]} cv-wb',
           f' cv-tm cv@ 72 / .087 + cv-frac {ix["PolderMillSails"]} cv-wb',
-          ' cv-hands cv-figs cv-bird quay-crossing quay-market quay-weather quay-camera ;','quay-tick']
+          ' cv-hands cv-figs cv-bird quay-crossing quay-market quay-weather quay-sky quay-camera ;','quay-tick']
     return '\n'.join(out)+'\n'

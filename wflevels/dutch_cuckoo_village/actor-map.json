@@ -122,6 +122,9 @@
     "RainFlight20": 120,
     "RainFlight21": 121,
     "RainFlight22": 122,
-    "RainFlight23": 123
+    "RainFlight23": 123,
+    "DutchSkyNight": 124,
+    "DutchSkyDay": 125,
+    "DutchSkyWarm": 126
   }
 }

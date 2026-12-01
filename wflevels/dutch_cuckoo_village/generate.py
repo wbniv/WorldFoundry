@@ -13,7 +13,7 @@ ROOT = HERE.parents[1]
 OAS = ROOT/'wfsource/source/oas'
 sys.path[:0] = [str(ROOT/'wftools'), str(HERE)]
 from town import add_rain, build
-from director import script, ROUTE
+from director import script, ROUTE, SKY_CELLS
 from materials import SIZE, pixels, uv_material
 import wf_blender
 import wf_core
@@ -74,11 +74,15 @@ town=build()
 check(town.models)
 # The camera can pass through falling water. Check the solid town first.
 add_rain(town)
+glow=material.copy()
+glow.name='quay-glow'
+glow['wf_prelit']=True
 for name,(m,at,cell) in town.models.items():
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices,[],m.faces)
     mesh.update()
-    mesh.materials.append(material)
+    lit=name.startswith(('LitWindows','Lamplight'))
+    mesh.materials.append(glow if lit else material)
     uv=mesh.uv_layers.new(name='UVMap')
     for poly,color in zip(mesh.polygons,m.colors):
         # Project along the dominant normal to retain detail on roofs and façades.
@@ -93,6 +97,10 @@ for name,(m,at,cell) in town.models.items():
             # textile writes rows in image order; the runtime addresses row zero at the top.
             uv.data[i].uv=(atlas_u,1-atlas_v)
     actor(name,'platform',at,mesh,**{'Visibility Mailbox':cell})
+# The skydome (HOWTO standard): a polder horizon all round, inside the room and the camera's far clip.
+sys.path.insert(0,str(HERE.parent/'clock_common'))
+import sky_dome
+sky_dome.build(ROOT,HERE,'dutch-panorama-source.png','DutchSky',SKY_CELLS,radius=30,centre_z=4,height=20,horizon_v=.83)
 indices={obj.name:i for i,obj in enumerate(bpy.context.scene.objects,1)}
 figs=[indices['tower_figure_'+str(i)] for i in range(1,5)]
 assert figs==list(range(figs[0],figs[0]+4))

@@ -55,6 +55,15 @@ def check_director(tmp_path, monkeypatch):
             host.proc.stdin.flush()
             return float(host.proc.stdout.readline().split()[-1])
 
+        # Skydome: opaque night dome, with day and twilight crossfading over it; the lights follow.
+        for hour, minute, day, warm, sun_red in ((0,0,0,0,.20),(6,0,.5,.45,.63),(12,0,1,0,.78),
+                                                 (18,0,.5,.45,.63),(23,59,0,0,.20)):
+            writes = host.frame(hour*3600 + minute*60)[3]
+            assert writes[ix['DutchSkyDay'], 3051] == pytest.approx(day, abs=.001)
+            assert writes[ix['DutchSkyWarm'], 3051] == pytest.approx(warm, abs=.001)
+            assert writes[ix['Sun'], 3048] == pytest.approx(sun_red, abs=.001)
+        assert [cell(c) for c in director.SKY_CELLS] == [1, 1, 1]
+
         for hour, start, end in ((10,-9.45,3.75),(11,3.75,-9.45),(0,-9.45,3.75)):
             for sec, lift in ((24,0),(0,0),(2,.108),(4,.216),(10,.216),(16,.216),(21,0)):
                 pose = sample(hour,0,sec)

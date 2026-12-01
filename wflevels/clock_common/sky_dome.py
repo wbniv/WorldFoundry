@@ -1,0 +1,120 @@
+"""Day / night / twilight panorama domes for a clock village.
+
+One daylight panorama is the source; night and twilight are tints of it, so the three
+layers stay aligned. The director crossfades them: night is opaque, day and twilight
+sit just inside it and take an opacity mailbox. (The German village's alpine_sky.py
+is the first version of this; it has not been moved here yet.)
+"""
+import math
+
+import bpy
+import bmesh
+import numpy as np
+
+SEGMENTS, RINGS = 64, 24
+SEAM = 48                       # columns cross-faded so the panorama's two edges meet
+
+
+def _dome(name, radius, centre_z, height, horizon_v):
+    """horizon_v: how far down the panorama (0 top, 1 bottom) its horizon is painted."""
+    verts, uvs, faces = [], [], []
+    for i in range(RINGS + 1):
+        phi = -math.pi/2 + math.pi*i/RINGS
+        for j in range(SEGMENTS + 1):
+            theta = math.tau*j/SEGMENTS
+            verts.append((radius*math.cos(theta)*math.cos(phi), -radius*math.sin(theta)*math.cos(phi),
+                          centre_z + height*math.sin(phi)))
+            uvs.append((j/SEGMENTS, max(.02, min(.95, horizon_v - (horizon_v - .02)*phi/(math.pi/2)))))
+    cols = SEGMENTS + 1
+    for i in range(RINGS):
+        for j in range(SEGMENTS):
+            a = i*cols + j
+            b, d = a + 1, (i + 1)*cols + j
+            c = d + 1
+            faces.append((a, d, c) if i == 0 else (a, d, b) if i == RINGS - 1 else (a, d, c, b))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    uv = mesh.uv_layers.new(name='UVMap')
+    for loop in mesh.loops:
+        uv.data[loop.index].uv = uvs[loop.vertex_index]
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    return mesh
+
+
+def _seamless(pixels):
+    """pixels: (rows, cols, 4). Fade the last SEAM columns into the first column's neighbourhood."""
+    out = pixels.copy()
+    ramp = np.linspace(0, 1, SEAM, dtype=np.float32)[None, :, None]
+    mirrored = pixels[:, :SEAM][:, ::-1]
+    out[:, -SEAM:] = pixels[:, -SEAM:]*(1 - ramp) + mirrored*ramp
+    return out
+
+
+def _flat_nadir(pixels):
+    """The rows below the dome's lowest UV smear into radial streaks; fade the ground to one colour.
+    Blender's pixel row 0 is the bottom of the picture."""
+    out = pixels.copy()
+    ground = pixels[:20].mean(axis=(0, 1))
+    weight = np.clip((40 - np.arange(pixels.shape[0], dtype=np.float32))/24, 0, 1)[:, None, None]
+    return out*(1 - weight) + ground*weight
+
+
+def _save(here, name, pixels, size):
+    image = bpy.data.images.new(name, width=pixels.shape[1], height=pixels.shape[0], alpha=True)
+    image.pixels.foreach_set(pixels.astype(np.float32).ravel())
+    if (image.size[0], image.size[1]) != size:
+        image.scale(*size)
+    image.filepath_raw = str(here/(name.lower() + '.tga'))
+    image.file_format = 'TARGA'
+    image.save()
+    return image
+
+
+def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v):
+    """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes."""
+    day = bpy.data.images.load(str(here/source), check_existing=True)
+    day.scale(1024, 256)
+    pixels = np.empty(1024*256*4, dtype=np.float32)
+    day.pixels.foreach_get(pixels)
+    day_pixels = _flat_nadir(_seamless(pixels.reshape((256, 1024, 4))))
+    night_pixels = day_pixels.copy()
+    night_pixels[..., :3] *= np.array((.14, .20, .36), dtype=np.float32)
+    warm_pixels = day_pixels.copy()
+    warm_pixels[..., :3] = np.clip(warm_pixels[..., :3]*np.array((.95, .60, .38), dtype=np.float32)
+                                   + np.array((.06, .015, 0), dtype=np.float32), 0, 1)
+    mesh = _dome(prefix.lower(), radius, centre_z, height, horizon_v)
+    layers = (('Night', night_pixels, (1024, 256), 1.0, None),
+              ('Day', day_pixels, (1024, 256), .997, .999),
+              ('Warm', warm_pixels, (512, 256), .994, .999))
+    for (kind, data, size, scale, opacity), cell in zip(layers, cells):
+        name = prefix + kind
+        image = _save(here, name, data, size)
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        mat.diffuse_color = (1, 1, 1, 1)
+        mat['wf_prelit'] = True
+        if opacity:
+            mat['wf_opacity'] = opacity
+        tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+        tex.image = image
+        mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+        part = mesh.copy()
+        part.materials.append(mat)
+        obj = bpy.data.objects.new(name, part)
+        bpy.context.scene.collection.objects.link(obj)
+        obj.scale = (scale, scale, scale)
+        obj['wf_schema_path'] = str(root/'wfsource/source/oas/platform.oad')
+        obj['wf_Mobility'] = 'Anchored'
+        obj['wf_Model Type'] = 'Mesh'
+        obj['wf_Mass'] = 0.0
+        obj['wf_Moves Between Rooms'] = 'True'
+        obj['wf_Visibility Mailbox'] = cell
+        obj['wf_Mesh Name'] = name + '.iff'
+        obj['wf_original_mesh_name'] = name + '.iff'

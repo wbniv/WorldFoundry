@@ -15,6 +15,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('out',type=Path)
 parser.add_argument('times',nargs='+',metavar='HH:MM:SS')
 parser.add_argument('--still',action='store_true')
+parser.add_argument('--engine',type=Path,default=ROOT/'engine/wf_game')
 parser.add_argument('--port',type=int,default=17971)
 args=parser.parse_args()
 args.out=args.out.resolve()
@@ -23,8 +24,11 @@ for i,stamp in enumerate(args.times):
     path=args.out/(stamp.replace(':','-')+('-still' if args.still else '')+'.png')
     port=args.port+i
     env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
-    cmd=[str(ROOT/'engine/wf_game'),'-L'+str(ROOT/'wflevels/dutch_cuckoo_village-standalone.iff'),
-         '-rate20','-width=1280','-height=720','--no-fps','--debug-bind','127.0.0.1','--debug-port',str(port)]
+    cmd=[str(args.engine.resolve()),'-L'+str(ROOT/'wflevels/dutch_cuckoo_village-standalone.iff'),
+         '-rate20','-width=1280','-height=720','--no-fps',
+         '--vram-width=4096','--vram-height=2048',   # room for the skydome textures
+         '--vram-slot-width=1024','--vram-slot-height=1024','--vram-perm-width=1024','--vram-perm-height=1024',
+         '--debug-bind','127.0.0.1','--debug-port',str(port)]
     if args.still:
         cmd.append('--property=DutchCuckooVillageSettings.Camera motion=1')
     with path.with_suffix('.log').open('w') as log:

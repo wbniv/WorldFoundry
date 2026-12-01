@@ -69,6 +69,11 @@ flowchart LR
 
 Guideline: let the tour reveal several districts with something happening in each, and let the tower go out of sight once.
 
+## Size
+
+- **Standard:** at least as large as the existing villages, and larger is welcome, because the camera pans and tours through it (Will, 2026‑12‑01). The German village’s terrain is about 38 × 24 units. A first Moon layout at 16.4 × 13.4 was rejected as too small.
+- **Guideline:** let the ground run out to the skydome, with several districts and height changes for the camera to reveal.
+
 ## World and light
 
 - **Standard:** day, dusk, night and dawn on local time, with dusk 17:30–18:30 and dawn 05:30–06:30. Windows come on with a fixed stagger.
@@ -78,6 +83,18 @@ Guideline: let the tour reveal several districts with something happening in eac
     - It changes with day, dusk, night and dawn in step with the village.
     - It has no other buildings or villages, no obvious mirroring or seams and no black gaps, and it never competes with the dial.
     - Its texture pages and memory are counted in the village’s budget.
+
+### Building a skydome
+
+1. **Paint one daylight panorama**, about 3:1 (2172 × 724), with no buildings, people, animals, vehicles or text, and plain ground along the bottom. Save it as `<name>-panorama-source.png` in the level directory.
+2. **Note where its horizon is**, as a fraction from the top (`horizon_v`: 0.83 for the Dutch polder).
+3. **Call the shared builder**, [sky_dome.py](../../wflevels/clock_common/sky_dome.py). It joins the seam, tints night and twilight from the same panorama so the three stay aligned, and adds the three domes. Give it three free visibility mailboxes and a radius and height that keep every camera position inside.
+4. **Make room for the textures:** in `textile.flags` a 1024 × 1024 page and permanent page at least, and in the standalone wrapper a 48 MB `ROOM`. On the desktop, pass the matching `--vram-*` sizes, as the Dutch [capture.py](../../wflevels/dutch_cuckoo_village/capture.py) does.
+5. **Drive it from the director:** the day and twilight layers take opacity mailbox 3051, and light actors take RGB mailboxes 3048 to 3050. The Dutch [director.py](../../wflevels/dutch_cuckoo_village/director.py) `sky_words` is the example.
+6. **Keep lights lit:** give windows and lamps a `wf_prelit` material, or they darken with the night.
+7. **Check the real engine** at 06:00, 12:00, 18:00 and 23:00, and along the whole camera route.
+
+The German village still uses its own [alpine_sky.py](../../wflevels/cuckoo_village/alpine_sky.py).
 - **Guideline:** add continuous life between performances (mills, water, smoke, weather), as a function of the clock.
 
 ## Settings and sound
@@ -89,7 +106,14 @@ Guideline: let the tour reveal several districts with something happening in eac
 | Camera motion | Journey / Still | Journey | Standard |
 | Show framerate | On / Off | Off | Standard: the global sheet |
 
-Village-specific settings are welcome. Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
+Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**, for art-directed or true Sun and Earth positions). Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
+
+## Concept art
+
+- Codex paints it, with `gpt-6.1-terra` at high effort (Will, 2026‑12‑01). Pass the model and effort on the command line.
+- Give it a layout drawing to follow, run it in a scratch directory, and keep the prompts beside the plan.
+- Say what must **not** appear. A “skydome” in a prompt can come back as a glass bell jar: ask for an open sky.
+- Ask for the look explicitly (handcrafted, or realistic materials), and label results as visual targets, not captures.
 
 ## Assets and care
 
@@ -121,7 +145,7 @@ Each village lives in `wflevels/<name>/` with `build.sh`, `timeline.py`, `forth.
 
 - `wflevels/cuckoo_village/timeline.py` embeds the German tower’s coordinates and figure names. Supplying them per village would give one implementation of the clock maths.
 - Neither existing village has finished audio.
-- The Dutch village has no skydome yet, only a flat overcast background colour.
+- The German village has not moved to the shared sky builder.
 
 ## To decide
 
