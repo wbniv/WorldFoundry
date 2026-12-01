@@ -117,6 +117,8 @@ Will, 2026‑12‑02: yaks in the level. They are part of the village all the ti
 | Long horns, temple doors | Slide out, lift and open | Quarter and hour |
 | Dancers, drummer, cymbals | Whirl with flaring robes; strike | Quarter and hour |
 
+**Flag shapes: a mix** (Will, 2026‑12‑02). Prayer strings are square or rectangular cloths, as real ones are. Triangular pennants are separate decoration: bunting across the lanes and courtyard, and long tapering pennants on poles at the bridge ends and roof corners, which show the wind direction.
+
 **How, and what is unproven.** Legs, heads, tails, wheels and horns are separate pivoted pieces moved by the director, which the other villages already do. Falling water and snow use the Dutch rain technique; smoke and cloud use fading translucent puffs. **The flags are the unknown:** many small moving pennants could be too costly as separate pieces. The grey-box has to try a mesh deformer against a few swinging segments per string and measure both. The bridge sway depends on the same answer.
 
 ## The cast
