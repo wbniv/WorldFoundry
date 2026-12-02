@@ -58,7 +58,9 @@ YAK_CALL_FIRST, YAK_CALL_GAP, YAK_CALL_LEN = 1.0, 1.4, .8
 DANCERS = 6
 SNOW_GROUPS = 8
 SNOW_TOP, SNOW_FALL = 36.0, 40.0
-WHEELS = [(-7.3 + .75 * i, 3.6, 18.0) for i in range(5)]
+# The prayer-wheel bases sit on the upper stair landing (x -4.9..-.3,
+# y -.4..1.2, z 18), alongside the walking route.
+WHEELS = [(-4.5 + .75 * i, .7, 18.0) for i in range(5)]
 
 # Flags: (x0, y0, z0, x1, y1, z1, sag); flags hang from the cord.
 STRINGS = [(2.6, 12.6, 35.2, -17.0, 6.0, 12.0, 1.6), (11.4, 12.6, 35.2, 26.0, 8.0, 20.0, 1.6),
