@@ -328,3 +328,38 @@ Will: “finish all level animations, deploy everywhere”. Commits `ac4709167` 
 ### cast2 deferred (2026‑12‑02)
 
 Will: “skip cast2, we'll pick it up at some later point.” cast2 (`chromecast-test-02`) is on the older build: Wireless debugging is not advertising and the coordinator marks it `needs-administrator`. When it is woken with its remote (or Wireless debugging is turned on), run `task chromecast:readd DEVICE=chromecast-test-02`, then install `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa3-3afde1452.apk` (or a newer pack). Sound and the cultural review also remain open.
+
+### Fourth pass: the yaks, as the stars (2026‑12‑02)
+
+Will: “the yaks need waaaaaay more detail, both in polys and texture” and “i'd argue the yaks are the star of this level”. Commits `4c3d397d9` (level), `1d00ab317` (bundle). The poses and the director are unchanged; only the yak meshes and a new painted texture sheet changed.
+
+**What changed.** `yaks.py` builds each yak from lofted parts with explicit UVs: a torso with a heavy shoulder hump; four layers of drooping fur locks down each flank (so the skirt reaches nearly to the ground) plus mane, brisket and rump locks; a bushy tail; legs that taper to a cannon, feathered fetlocks and cloven hooves; a broad head with a muzzle pad, nostrils, eyes, ears, a forelock, a beard and a neck ruff; ridged curving horns; a brass bell on a woven collar for the hour yak; and for the caravan and pack yaks a woven blanket and two roped packs. `yaktex.py` paints a 1024 × 512 sheet (original procedural art: hanging-strand fur, root-to-tip colour, rust brow and pale muzzle, ringed horn with a dark tip, glossy hoof, striped cloth, brass, rope, eye with a highlight). `detail` 2 is used for the stable yak, the three caravan yaks and the pack yak (about 3 000 to 4 200 triangles each) and `detail` 1 for the five far herd yaks (about 1 100 each). Town triangles went from 15 504 to 34 568. Solids are single-sided; loose fur locks are double-sided (a second material slot).
+
+Close-ups (Cycles, `yak_preview.sh`; the stable yak with its bell, a caravan yak with its load, a herd yak):
+
+| Before | After |
+|---|---|
+| ![Before: the three yaks side by side](2026-12-02-himalayan-monastery-cuckoo-village/yaks/before-line.png) | ![After: the same three yaks](2026-12-02-himalayan-monastery-cuckoo-village/yaks/after-line.png) |
+| ![Before: the stable yak up close](2026-12-02-himalayan-monastery-cuckoo-village/yaks/before-stable.png) | ![After: the stable yak up close](2026-12-02-himalayan-monastery-cuckoo-village/yaks/after-stable.png) |
+| ![Before: a caravan yak with its load](2026-12-02-himalayan-monastery-cuckoo-village/yaks/before-caravan.png) | ![After: a caravan yak with its blanket and packs](2026-12-02-himalayan-monastery-cuckoo-village/yaks/after-caravan.png) |
+
+In the engine (container, xvfb), the caravan on the bridge at `10:18:43`, before ([pc2-caravan-bridge-1018.png](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-caravan-bridge-1018.png)) and after:
+
+![After: the caravan on the bridge, in the engine](2026-12-02-himalayan-monastery-cuckoo-village/yaks/engine-caravan-1018.png)
+
+**Verification**
+
+1. `bash wflevels/monastery_village/build.sh`: **PASS**: `Journey clearance: 4.51 m minimum eye distance; 20286 near-plane samples clear`, `Cloudgate Gompa: 121 actors, 34568 town triangles`, standalone 5 306 368 bytes. The yak sheet had to be 1024 × 512: a 1024 × 1024 sheet does not fit the 1024 room page beside the 512 × 512 atlas (`TEXTILE error: couldn't fit texture "gompa.tga"`).
+2. `python3 tests/verify_monastery_village_forth.py`: **PASS**: `3777 frames; worst position 0.865 mm, rotation 3.60e-05 rev; 0 mismatches`. `python3 -m pytest -q tests/test_monastery_village.py`: `9 passed`.
+3. **cast1 (Chromecast HD), one-level probe APK with `--frame-profile`, 100 s Journey run** (`J‑0c6c1fb7ab41`; the same method and window as the third pass, `gompa-ev7`):
+
+| | frames a second from the profile windows | CPU ms a frame, p50 (p95) | triangles drawn a frame | app memory (PSS) |
+|---|--:|--:|--:|--:|
+| German village | (see above) | 19.6 | | 155.6 MB |
+| Third pass (`gompa-ev7`) | 42.2 (29.9–44.1) | 11.1–11.5 (12.4–13.5) | 10 250 | 83.7 MB |
+| **Fourth pass, detailed yaks** | **41.6** (36.6–43.6) | **11.8–12.3** (13.1–14.4; max 17 ms) | 14 100 | **93.5 MB** |
+
+The frame rate from the profile windows is unchanged within the run-to-run spread (the earlier “59.9” figures came from a different counter; this table uses one counter for both rows). The yaks cost about 0.6 ms of CPU a frame, about 4 000 drawn triangles on the Journey view and 10 MB of memory (the 1024 × 512 sheet and the meshes), well inside the German village’s 19.6 ms and 156 MB. **Gate 2: PASS.** GPU time is not measured by this profile; the frame rate held.
+4. **Deployed.** Probe APK `~/tmp/wf-apk-frozen/probe-monastery-yaks.apk` (measurement only). Real APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa5-1d00ab317.apk`, built from a clean worktree of `1d00ab317` (sha256 `ce883e4d…`); its `assets/cd.iff` sha256 `d576e882…` equals `wflevels/clocks-cd.iff`. Installed on **cast1** (`J‑040e0493613f`, ready). **Not installed:** the **tablet** (`J‑478d6140b077`, `J‑301a40315268`: `install-resolver-visible`, a system dialog is visible on it) and the **Pixel** (`J‑764693a79217` `device-locked`; `J‑66c5c92171a4` `install-foreground-changed`, the phone was in use). Both need the screen clear and the phone unlocked and left alone, then `task chromecast:screensaver:install DEVICE=… APK=` the file above. cast2 is deferred.
+
+**Open.** At the hour the front camera is far from the stable yak, so it is small while it calls; a yak-call camera shot (a push-in at `:01` to `:17`) would give the star its moment. The herd yaks on the far terraces are detail 1 and only seen from the Journey’s farthest legs. Legs are still paired (not four independent legs), and the fur locks are flat double-sided strips, so seen edge-on from above they thin out.

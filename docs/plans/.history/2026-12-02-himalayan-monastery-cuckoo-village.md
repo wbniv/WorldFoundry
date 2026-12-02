@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f3c06f116) | Monastery plan: cast2 deploy deferred by Will |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/363ba602d) | Gompa plan: third pass results, cast1 gate 2, Pixel deployed |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1646201ca) | Cloudgate Gompa: second-pass plan results, cast1 gate 2 PASS (59.9 fps), HOWTO pitfalls |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/216486fb1) | Monastery plan: record packaging and device results; HOWTO known gap note |
@@ -12,6 +13,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+f3c06f116	author	Will Norris
+f3c06f116	added	4
+f3c06f116	deleted	0
+f3c06f116	files	1
+f3c06f116	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 363ba602d	author	Will Norris
 363ba602d	added	21
 363ba602d	deleted	3
