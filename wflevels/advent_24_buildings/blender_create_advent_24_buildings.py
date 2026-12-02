@@ -242,22 +242,29 @@ for n in range(1, 25):
     s = L.PLAQUE_R * 1.18
     g.face([(cx - s, fy - 0.02, cz - s), (cx + s, fy - 0.02, cz - s), (cx + s, fy - 0.02, cz + s), (cx - s, fy - 0.02, cz + s)],
            NICHE, emit=True, snowy=False, outward=(0, -1, 0))
-    # unlit windows on the body (the lit set shows over them when the door has been opened)
+    # Window rows share one list for unlit and illuminated geometry. Exclude
+    # the entire plaque aperture in both dimensions so the reveal stays clear.
     cols = max(2, int(w // 2.2))
-    for i in range(cols):
-        wx = x - w / 2 + (i + 0.5) * w / cols
-        if abs(wx - cx) < s + 0.4:
+    windows = []
+    for level in range(max(1, int((h - 0.5) // 2.0))):
+        bottom = z + .7 + level * 2.0
+        if bottom + .9 > z + h - .2:
             continue
-        g.face([(wx - 0.35, fy - 0.03, z + 1.0), (wx + 0.35, fy - 0.03, z + 1.0), (wx + 0.35, fy - 0.03, z + 2.0), (wx - 0.35, fy - 0.03, z + 2.0)],
-               DARK, snowy=False, outward=(0, -1, 0))
+        for i in range(cols):
+            wx = x - w / 2 + (i + .5) * w / cols
+            if abs(wx - cx) < s + .40 and bottom < cz + s + .15 and bottom + .9 > cz - s - .15:
+                continue
+            windows.append((wx, bottom))
+    def window_face(geometry, wx, bottom, depth, colour, emit=False):
+        geometry.face([(wx - .32, depth, bottom), (wx + .32, depth, bottom),
+                       (wx + .32, depth, bottom + .9), (wx - .32, depth, bottom + .9)],
+                      colour, emit=emit, snowy=False, outward=(0, -1, 0))
+    for wx, bottom in windows:
+        window_face(g, wx, bottom, fy - .03, DARK)
     platform(f'Building{n:02}', g)
     lit = Geo()
-    for i in range(cols):
-        wx = x - w / 2 + (i + 0.5) * w / cols
-        if abs(wx - cx) < s + 0.4:
-            continue
-        lit.face([(wx - 0.35, fy - 0.05, z + 1.0), (wx + 0.35, fy - 0.05, z + 1.0), (wx + 0.35, fy - 0.05, z + 2.0), (wx - 0.35, fy - 0.05, z + 2.0)],
-                 LIT, emit=True, snowy=False, outward=(0, -1, 0))
+    for wx, bottom in windows:
+        window_face(lit, wx, bottom, fy - .05, LIT, emit=True)
     if lit.f:
         platform(f'Windows{n:02}', lit, vis=L.VIS_WINDOWS0 + n - 1)
 

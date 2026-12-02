@@ -12,6 +12,17 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour):
     stone = colour('#aaa9a2')
     dark = colour('#343b50')
     top = z + h
+    front = y - d / 2
+    # Frame only the sides and upper edge: the numbered door and swing remain clear.
+    if n in (1, 7, 18, 24):
+        for side in (-1, 1):
+            g.box(x + side * (w/2 - .20), front + .08, z, .26, .20, h, roof, snowy=False)
+        g.box(x, front + .08, top - .30, w, .20, .26, roof, snowy=False)
+    elif n in (2, 4, 8, 12, 19, 21):
+        g.box(x, front + .08, top - .30, w, .20, .24, gold if n == 21 else snow, snowy=False)
+    elif n in (3, 10, 11, 13, 16):
+        for side in (-1, 1):
+            g.box(x + side * (w/2 - .18), front + .08, z, .22, .20, h, stone, snowy=False)
     if n in (1, 7, 18, 24):
         # Chimney is behind the eave and away from the plaque's swing.
         g.box(x + w * .28, y + d * .14, top, .65, .65, 2.0, stone)
@@ -53,13 +64,18 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour):
             g.box(x, y, top + .6 + i*1.05, w*(.95-i*.17), d*(.95-i*.17), .22, roof)
     elif n == 16:
         g.box(x+w*.3, y, top, .55, .55, 1.5, stone)
+        # A small side wheel, outside the reveal door's swing.
+        g.disc(x + w*.35, front - .02, z + 2.1, .85, roof, n=12)
+        for dz in (-.45, .45):
+            g.box(x + w*.35, front - .07, z + 2.1 + dz, .12, .08, .42, gold, snowy=False)
     elif n == 17:
         for dx in (-.35, -.18, 0, .18, .35):
             g.box(x+dx*w, y-d/2+.12, z, .15, .2, h, snow)
     elif n == 20:
-        # Fixed sails mark the windmill until the separate animated actor is added.
-        for dx in (-.25, .25):
-            g.box(x+dx*w, y, top, .25, .25, 2.5, roof)
+        # Fixed sails are a modelling placeholder for the planned rotating actor.
+        g.box(x, front - .05, top + .5, .24, .12, 2.7, roof, snowy=False)
+        g.box(x, front - .05, top + 1.72, 2.8, .12, .24, roof, snowy=False)
+        g.disc(x, front - .13, top + 1.84, .23, gold, n=12)
     elif n == 21:
         g.box(x, y, top, w*.82, d*.6, 1.0, rgb)
         g.box(x, y-d*.31, top+.7, w*.9, .25, .3, gold)

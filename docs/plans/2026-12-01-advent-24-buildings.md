@@ -8,6 +8,12 @@
 
 *The concept image (Codex, 2026‑11‑21): three snowy terraces of eight buildings, a frozen river, a bridge, a castle on the far hill. It is the visual target, not an engine capture; the level keeps its layout, its numbering and its building types.*
 
+## Launcher artwork
+
+![Proposed Advent launcher icon: snowy village and a golden reveal door](2026-12-01-advent-24-buildings/advent-icon-concept.png)
+
+Generated icon concept, 2026‑12‑02. The preview APK still has the temporary spike artwork; this image is not installed or integrated into the future Advent package. Check legibility and TV launcher cropping at final icon sizes before shipping.
+
 ## What Will sees
 
 Each mockup is a **live 3D page**. A small inline renderer (`scene3d.js`) draws the 24 buildings as solid flat-shaded models through the level's camera, so the camera motion and the 3D look show for real. Colours are placeholders; the textured look comes from Codex's maps. Click a thumbnail to open its page. In the wide and demo pages, the arrow keys move focus and Enter opens an eligible door.
@@ -235,7 +241,7 @@ Work happens in a sparse worktree (about 720 MB) on a branch from `2026-new-lev
 
 ### Phase 1 first pass (2026‑12‑02)
 
-**In progress; not accepted.** First-pass roof features, 24 simple surprise meshes, a bridge, firs, lanterns, ridge and castle are built in both modes. A generated [winter panorama](../../wflevels/advent_24_buildings/textures/src/winter-sky.png) renders in the engine, using a 512 × 128 texture on a 1024² room page; provenance is [recorded](../../wflevels/advent_24_buildings/textures/PROVENANCE.md). The [desktop capture](../diagnostics/advent-winter-sky-2026-12-02/app-dec12-wide.png) predates the firs and lamps and still looks like a grey box. Both builds pass the desktop date, door and remote capture set, timeline self-test and real VM comparison; the final firs and lamps have not yet been captured. The Advent preview APK is a test wrapper, not the finished Advent package. No Phase 1 visual acceptance or new device performance result is claimed. Remaining: refine buildings, surprises and scenery, review close-ups and plaque sightlines, add façade textures and life, implement the full settings and Advent package, and finish device tests.
+**In progress; not accepted.** First-pass roof features, facade trim, additional window rows, 24 simple surprise meshes, a bridge, firs, lanterns, ridge and castle are built in both modes. A generated [winter panorama](../../wflevels/advent_24_buildings/textures/src/winter-sky.png) renders in the engine, using a 512 × 128 texture on a 1024² room page; provenance is [recorded](../../wflevels/advent_24_buildings/textures/PROVENANCE.md). The latest [desktop capture](../diagnostics/advent-windows-2026-12-02/app-dec12-wide.png) still looks like a grey box. Both builds pass the desktop date, door and remote capture set; timeline self-test and real VM comparison passed before these visual changes. No Phase 1 visual acceptance is claimed. The updated preview APK is built but has not been installed: another owned Advent benchmark is using cast1. Remaining: refine buildings, surprises and scenery, review close-ups and plaque sightlines, add facade textures and life, implement the full settings and Advent package, and finish device tests.
 
 ### Phase 0 result (2026‑12‑02)
 

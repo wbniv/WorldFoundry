@@ -191,8 +191,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1363636363636364(1.15.16) } { 'STR' "-0.136364" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2003695964813232(1.15.16) } { 'STR' "0.200370" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1282051282051282(1.15.16) } { 'STR' "-0.128205" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1899520800663875(1.15.16) } { 'STR' "0.189952" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -201,7 +201,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -38.3750000000000000(1.15.16) 23.4500007629394531(1.15.16) 13.0000000000000000(1.15.16) -34.4249992370605469(1.15.16) 23.4500007629394531(1.15.16) 14.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -38.3450012207031250(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) -34.4550018310546875(1.15.16) 23.4500007629394531(1.15.16) 15.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows01.iff" } }
@@ -583,8 +583,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1304347826086956(1.15.16) } { 'STR' "-0.130435" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1739130408867546(1.15.16) } { 'STR' "0.173913" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1935483870967742(1.15.16) } { 'STR' "-0.193548" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1612903206579147(1.15.16) } { 'STR' "0.161290" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -593,7 +593,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -29.1499996185302734(1.15.16) 23.4500007629394531(1.15.16) 13.0000000000000000(1.15.16) -22.8500003814697266(1.15.16) 23.4500007629394531(1.15.16) 14.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -29.1200008392333984(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) -22.8799991607666016(1.15.16) 23.4500007629394531(1.15.16) 15.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows02.iff" } }
@@ -887,7 +887,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -18.2999992370605469(1.15.16) 23.4799995422363281(1.15.16) 12.0000000000000000(1.15.16) -12.8999996185302734(1.15.16) 28.5000000000000000(1.15.16) 22.9500007629394531(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -18.2999992370605469(1.15.16) 23.4699993133544922(1.15.16) 12.0000000000000000(1.15.16) -12.8999996185302734(1.15.16) 28.5000000000000000(1.15.16) 22.9500007629394531(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "building03.iff" } }
@@ -975,8 +975,106 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0476190476190476(1.15.16) } { 'STR' "-0.047619" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1904761876378741(1.15.16) } { 'STR' "0.190476" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1428571428571428(1.15.16) } { 'STR' "-0.142857" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1714285663196019(1.15.16) } { 'STR' "0.171429" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+	}
+	{ 'OBJ'
+		{ 'NAME' "Windows03" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
+		} }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
+		} }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -17.2700004577636719(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) -13.9300003051757812(1.15.16) 23.4500007629394531(1.15.16) 19.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
+		} }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows03.iff" } }
+		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
+		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
+		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
+		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
+		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
+		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
+		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
+		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
+		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
+		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
+		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "Windows03.iff" } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 332l } { 'STR' "332" } }
+		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
+		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
+		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
+		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
+		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
+		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
+		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
+		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -1.0000000000000000(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -1269,8 +1367,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1111111111111111(1.15.16) } { 'STR' "-0.111111" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1960549354553223(1.15.16) } { 'STR' "0.196055" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.2162162162162162(1.15.16) } { 'STR' "-0.216216" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1700941420890190(1.15.16) } { 'STR' "0.170094" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -1279,7 +1377,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -8.0833330154418945(1.15.16) 23.4500007629394531(1.15.16) 13.0000000000000000(1.15.16) -2.3166666030883789(1.15.16) 23.4500007629394531(1.15.16) 14.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -8.0533332824707031(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) -2.3466665744781494(1.15.16) 23.4500007629394531(1.15.16) 17.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows04.iff" } }
@@ -1573,7 +1671,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 2.7000000476837158(1.15.16) 23.4799995422363281(1.15.16) 12.0000000000000000(1.15.16) 7.6999998092651367(1.15.16) 28.5000000000000000(1.15.16) 23.3500003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 2.7000000476837158(1.15.16) 23.4699993133544922(1.15.16) 12.0000000000000000(1.15.16) 7.6999998092651367(1.15.16) 28.5000000000000000(1.15.16) 23.3500003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "building05.iff" } }
@@ -1661,8 +1759,106 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0322580645161290(1.15.16) } { 'STR' "-0.032258" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1935483870967742(1.15.16) } { 'STR' "0.193548" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1891891891891892(1.15.16) } { 'STR' "-0.189189" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1621621621621622(1.15.16) } { 'STR' "0.162162" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+	}
+	{ 'OBJ'
+		{ 'NAME' "Windows05" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
+		} }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
+		} }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 3.6300001144409180(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) 6.7699999809265137(1.15.16) 23.4500007629394531(1.15.16) 19.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
+		} }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows05.iff" } }
+		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
+		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
+		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
+		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
+		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
+		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
+		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
+		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
+		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
+		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
+		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "Windows05.iff" } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 334l } { 'STR' "334" } }
+		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
+		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
+		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
+		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
+		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
+		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
+		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
+		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -1.0000000000000000(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -1954,9 +2150,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000278155009(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1000000000000000(1.15.16) } { 'STR' "-0.100000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.3132032692432404(1.15.16) } { 'STR' "0.313203" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000260770321(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1562500000000000(1.15.16) } { 'STR' "-0.156250" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2936280649155378(1.15.16) } { 'STR' "0.293628" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -1965,7 +2161,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 12.7166662216186523(1.15.16) 23.4500007629394531(1.15.16) 13.0000000000000000(1.15.16) 18.4833335876464844(1.15.16) 23.4500007629394531(1.15.16) 14.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 12.7466669082641602(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) 18.4533329010009766(1.15.16) 23.4500007629394531(1.15.16) 15.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows06.iff" } }
@@ -2347,8 +2543,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1363636363636364(1.15.16) } { 'STR' "-0.136364" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1998749835924669(1.15.16) } { 'STR' "0.199875" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1282051282051282(1.15.16) } { 'STR' "-0.128205" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1896730646108970(1.15.16) } { 'STR' "0.189673" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -2357,7 +2553,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.0000000000000000(1.15.16) 23.4500007629394531(1.15.16) 13.0000000000000000(1.15.16) 28.0000000000000000(1.15.16) 23.4500007629394531(1.15.16) 14.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.0300006866455078(1.15.16) 23.4500007629394531(1.15.16) 12.6999998092651367(1.15.16) 27.9699993133544922(1.15.16) 23.4500007629394531(1.15.16) 15.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows07.iff" } }
@@ -2739,8 +2935,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1304347826086956(1.15.16) } { 'STR' "-0.130435" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1739130434782609(1.15.16) } { 'STR' "0.173913" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1935483870967742(1.15.16) } { 'STR' "-0.193548" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1612903225806452(1.15.16) } { 'STR' "0.161290" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -2749,7 +2945,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 33.3833351135253906(1.15.16) 22.9500007629394531(1.15.16) 13.0000000000000000(1.15.16) 39.4166679382324219(1.15.16) 22.9500007629394531(1.15.16) 14.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 33.4133338928222656(1.15.16) 22.9500007629394531(1.15.16) 12.6999998092651367(1.15.16) 39.3866653442382812(1.15.16) 22.9500007629394531(1.15.16) 15.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows08.iff" } }
@@ -3043,7 +3239,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -39.2000007629394531(1.15.16) 10.1800003051757812(1.15.16) 6.0000000000000000(1.15.16) -33.5999984741210938(1.15.16) 15.8000001907348633(1.15.16) 17.3500003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -39.2000007629394531(1.15.16) 10.1700000762939453(1.15.16) 6.0000000000000000(1.15.16) -33.5999984741210938(1.15.16) 15.8000001907348633(1.15.16) 17.3500003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "building09.iff" } }
@@ -3131,8 +3327,106 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0322580645161290(1.15.16) } { 'STR' "-0.032258" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1935483870967742(1.15.16) } { 'STR' "0.193548" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1891891891891892(1.15.16) } { 'STR' "-0.189189" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1621621621621622(1.15.16) } { 'STR' "0.162162" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+	}
+	{ 'OBJ'
+		{ 'NAME' "Windows09" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
+		} }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
+		} }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -38.1199989318847656(1.15.16) 10.1499996185302734(1.15.16) 6.6999998092651367(1.15.16) -34.6800003051757812(1.15.16) 10.1499996185302734(1.15.16) 11.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
+		} }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows09.iff" } }
+		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
+		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
+		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
+		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
+		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
+		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
+		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
+		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
+		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
+		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
+		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "Windows09.iff" } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 338l } { 'STR' "338" } }
+		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
+		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
+		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
+		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
+		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
+		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
+		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
+		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -1.0000000000000000(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -3425,8 +3719,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1764705882352941(1.15.16) } { 'STR' "-0.176471" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1973305204335381(1.15.16) } { 'STR' "0.197331" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.2000000000000000(1.15.16) } { 'STR' "-0.200000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1784872909386953(1.15.16) } { 'STR' "0.178487" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -3435,7 +3729,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -28.6833324432373047(1.15.16) 10.4499998092651367(1.15.16) 7.0000000000000000(1.15.16) -23.3166675567626953(1.15.16) 10.4499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -28.6533336639404297(1.15.16) 10.4499998092651367(1.15.16) 6.6999998092651367(1.15.16) -23.3466663360595703(1.15.16) 10.4499998092651367(1.15.16) 9.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows10.iff" } }
@@ -3817,8 +4111,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1363636363636364(1.15.16) } { 'STR' "-0.136364" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1979372122071006(1.15.16) } { 'STR' "0.197937" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1714285714285714(1.15.16) } { 'STR' "-0.171429" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1815605316843305(1.15.16) } { 'STR' "0.181561" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -3827,7 +4121,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -18.2833328247070312(1.15.16) 10.4499998092651367(1.15.16) 7.0000000000000000(1.15.16) -12.9166669845581055(1.15.16) 10.4499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -18.2533340454101562(1.15.16) 10.4499998092651367(1.15.16) 6.6999998092651367(1.15.16) -12.9466667175292969(1.15.16) 10.4499998092651367(1.15.16) 9.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows11.iff" } }
@@ -4209,8 +4503,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1764705882352941(1.15.16) } { 'STR' "-0.176471" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2290176433675429(1.15.16) } { 'STR' "0.229018" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1363636363636364(1.15.16) } { 'STR' "-0.136364" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2224227244203741(1.15.16) } { 'STR' "0.222423" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -4219,7 +4513,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -9.3000001907348633(1.15.16) 9.9499998092651367(1.15.16) 7.0000000000000000(1.15.16) -1.1000000238418579(1.15.16) 9.9499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -9.2700004577636719(1.15.16) 9.9499998092651367(1.15.16) 6.6999998092651367(1.15.16) -1.1299999952316284(1.15.16) 9.9499998092651367(1.15.16) 7.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows12.iff" } }
@@ -4601,8 +4895,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0909090909090909(1.15.16) } { 'STR' "-0.090909" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1818181818181818(1.15.16) } { 'STR' "0.181818" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1489361702127660(1.15.16) } { 'STR' "-0.148936" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1702127659574468(1.15.16) } { 'STR' "0.170213" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -4611,7 +4905,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 3.2500000000000000(1.15.16) 9.9499998092651367(1.15.16) 7.0000000000000000(1.15.16) 7.1500000953674316(1.15.16) 9.9499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 3.2799999713897705(1.15.16) 9.9499998092651367(1.15.16) 6.6999998092651367(1.15.16) 7.1199998855590820(1.15.16) 9.9499998092651367(1.15.16) 11.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows13.iff" } }
@@ -5003,7 +5297,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 13.7500000000000000(1.15.16) 10.4499998092651367(1.15.16) 7.0000000000000000(1.15.16) 17.4500007629394531(1.15.16) 10.4499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 13.7799997329711914(1.15.16) 10.4499998092651367(1.15.16) 6.6999998092651367(1.15.16) 17.4200000762939453(1.15.16) 10.4499998092651367(1.15.16) 7.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows14.iff" } }
@@ -5385,8 +5679,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1000000000000000(1.15.16) } { 'STR' "-0.100000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.3412116785844167(1.15.16) } { 'STR' "0.341212" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1562500000000000(1.15.16) } { 'STR' "-0.156250" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.3198859486728907(1.15.16) } { 'STR' "0.319886" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -5395,7 +5689,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.1499996185302734(1.15.16) 9.9499998092651367(1.15.16) 7.0000000000000000(1.15.16) 27.8500003814697266(1.15.16) 9.9499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.1800003051757812(1.15.16) 9.9499998092651367(1.15.16) 6.6999998092651367(1.15.16) 27.8199996948242188(1.15.16) 9.9499998092651367(1.15.16) 9.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows15.iff" } }
@@ -5777,8 +6071,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1764705882352941(1.15.16) } { 'STR' "-0.176471" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1998382105546839(1.15.16) } { 'STR' "0.199838" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1500000000000000(1.15.16) } { 'STR' "-0.150000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1849312337555734(1.15.16) } { 'STR' "0.184931" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -5787,7 +6081,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 34.4000015258789062(1.15.16) 10.4499998092651367(1.15.16) 7.0000000000000000(1.15.16) 38.4000015258789062(1.15.16) 10.4499998092651367(1.15.16) 8.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 34.4300003051757812(1.15.16) 10.4499998092651367(1.15.16) 6.6999998092651367(1.15.16) 38.3699989318847656(1.15.16) 10.4499998092651367(1.15.16) 9.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows16.iff" } }
@@ -6179,7 +6473,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -40.1250000000000000(1.15.16) -3.0499999523162842(1.15.16) 1.0000000000000000(1.15.16) -32.6749992370605469(1.15.16) -3.0499999523162842(1.15.16) 2.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -40.0950012207031250(1.15.16) -3.0499999523162842(1.15.16) 0.6999999880790710(1.15.16) -32.7050018310546875(1.15.16) -3.0499999523162842(1.15.16) 1.6000000238418579(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows17.iff" } }
@@ -6561,8 +6855,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1363636363636364(1.15.16) } { 'STR' "-0.136364" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2018765590407632(1.15.16) } { 'STR' "0.201877" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1282051282051282(1.15.16) } { 'STR' "-0.128205" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1908021584535256(1.15.16) } { 'STR' "0.190802" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -6571,7 +6865,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -27.8999996185302734(1.15.16) -2.5499999523162842(1.15.16) 1.0000000000000000(1.15.16) -24.1000003814697266(1.15.16) -2.5499999523162842(1.15.16) 2.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -27.8700008392333984(1.15.16) -2.5499999523162842(1.15.16) 0.6999999880790710(1.15.16) -24.1299991607666016(1.15.16) -2.5499999523162842(1.15.16) 3.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows18.iff" } }
@@ -6953,8 +7247,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1304347826086956(1.15.16) } { 'STR' "-0.130435" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1739130434782609(1.15.16) } { 'STR' "0.173913" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.2187500000000000(1.15.16) } { 'STR' "-0.218750" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1562499981373549(1.15.16) } { 'STR' "0.156250" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -6963,7 +7257,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -19.3250007629394531(1.15.16) -3.0499999523162842(1.15.16) 1.0000000000000000(1.15.16) -11.8750000000000000(1.15.16) -3.0499999523162842(1.15.16) 2.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -19.2950000762939453(1.15.16) -3.0499999523162842(1.15.16) 0.6999999880790710(1.15.16) -11.9049997329711914(1.15.16) -3.0499999523162842(1.15.16) 3.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows19.iff" } }
@@ -7257,7 +7551,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -7.8000001907348633(1.15.16) -2.5999999046325684(1.15.16) 0.0000000000000000(1.15.16) -2.5999999046325684(1.15.16) 2.5999999046325684(1.15.16) 10.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -7.8000001907348633(1.15.16) -2.5999999046325684(1.15.16) 0.0000000000000000(1.15.16) -2.5999999046325684(1.15.16) 2.5999999046325684(1.15.16) 10.6999998092651367(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "building20.iff" } }
@@ -7345,8 +7639,106 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0500000000000000(1.15.16) } { 'STR' "-0.050000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2295572280883789(1.15.16) } { 'STR' "0.229557" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.2400000000000000(1.15.16) } { 'STR' "-0.240000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1836457674474775(1.15.16) } { 'STR' "0.183646" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+	}
+	{ 'OBJ'
+		{ 'NAME' "Windows20" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
+		} }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
+		} }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -6.6199998855590820(1.15.16) -2.2500000000000000(1.15.16) 2.7000000476837158(1.15.16) -3.7799999713897705(1.15.16) -2.2500000000000000(1.15.16) 5.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
+		} }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows20.iff" } }
+		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
+		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
+		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
+		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
+		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
+		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
+		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
+		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
+		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
+		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
+		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "Windows20.iff" } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 349l } { 'STR' "349" } }
+		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
+		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
+		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
+		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
+		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
+		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
+		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
+		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -1.0000000000000000(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -7639,8 +8031,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1666666666666667(1.15.16) } { 'STR' "-0.166667" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1666666666666667(1.15.16) } { 'STR' "0.166667" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.3548387096774194(1.15.16) } { 'STR' "-0.354839" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1290322561417857(1.15.16) } { 'STR' "0.129032" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -7649,7 +8041,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 1.4750000238418579(1.15.16) -3.0499999523162842(1.15.16) 1.0000000000000000(1.15.16) 8.9250001907348633(1.15.16) -3.0499999523162842(1.15.16) 2.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 1.5049999952316284(1.15.16) -3.0499999523162842(1.15.16) 0.6999999880790710(1.15.16) 8.8950004577636719(1.15.16) -3.0499999523162842(1.15.16) 5.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows21.iff" } }
@@ -8030,9 +8422,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000238418579(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1000000000000000(1.15.16) } { 'STR' "-0.100000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.3132033785184224(1.15.16) } { 'STR' "0.313203" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000216744163(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1818181818181818(1.15.16) } { 'STR' "-0.181818" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2847303441076567(1.15.16) } { 'STR' "0.284730" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -8041,7 +8433,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 12.7166662216186523(1.15.16) -2.5499999523162842(1.15.16) 1.0000000000000000(1.15.16) 18.4833335876464844(1.15.16) -2.5499999523162842(1.15.16) 2.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 12.7466669082641602(1.15.16) -2.5499999523162842(1.15.16) 0.6999999880790710(1.15.16) 18.4533329010009766(1.15.16) -2.5499999523162842(1.15.16) 3.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows22.iff" } }
@@ -8335,7 +8727,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.1000003814697266(1.15.16) -1.9199999570846558(1.15.16) 0.0000000000000000(1.15.16) 27.8999996185302734(1.15.16) 1.8999999761581421(1.15.16) 13.3000001907348633(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.1000003814697266(1.15.16) -1.9299999475479126(1.15.16) 0.0000000000000000(1.15.16) 27.8999996185302734(1.15.16) 1.8999999761581421(1.15.16) 13.3000001907348633(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "building23.iff" } }
@@ -8423,8 +8815,106 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0526315789473684(1.15.16) } { 'STR' "-0.052632" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.4528572057422839(1.15.16) } { 'STR' "0.452857" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.3333333333333333(1.15.16) } { 'STR' "-0.333333" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.3186772929297553(1.15.16) } { 'STR' "0.318677" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+	}
+	{ 'OBJ'
+		{ 'NAME' "Windows23" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
+		} }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
+		} }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 24.7299995422363281(1.15.16) -1.9500000476837158(1.15.16) 0.6999999880790710(1.15.16) 27.2700004577636719(1.15.16) -1.9500000476837158(1.15.16) 9.6000003814697266(1.15.16)  //min(x,y,z)-max(x,y,z)
+		} }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows23.iff" } }
+		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
+		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
+		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
+		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
+		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
+		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
+		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
+		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
+		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
+		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
+		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "Windows23.iff" } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
+		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 352l } { 'STR' "352" } }
+		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
+		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
+		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
+		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
+		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
+		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
+		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
+		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -1.0000000000000000(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -8717,8 +9207,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1363636363636364(1.15.16) } { 'STR' "-0.136364" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1997077898545699(1.15.16) } { 'STR' "0.199708" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1707317073170732(1.15.16) } { 'STR' "-0.170732" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.1803310062827134(1.15.16) } { 'STR' "0.180331" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -8727,7 +9217,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 32.6749992370605469(1.15.16) -3.0499999523162842(1.15.16) 1.0000000000000000(1.15.16) 40.1250000000000000(1.15.16) -3.0499999523162842(1.15.16) 2.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 32.7050018310546875(1.15.16) -3.0499999523162842(1.15.16) 0.6999999880790710(1.15.16) 40.0950012207031250(1.15.16) -3.0499999523162842(1.15.16) 3.5999999046325684(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "windows24.iff" } }
@@ -9799,7 +10289,7 @@
 		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Advent 24 Buildings director (app; generated by wflevels/advent_24_buildings/forth.py; do not edit)\n: av@ read-mailbox ;\n: av! write-mailbox ;\n: av-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;\n: av-mod over over / floor * - ;\n: av-b & 0 = if 0 else 1 then ;\n: av-civil 730425 + dup 146097 / floor 146097 * - dup 700 av! dup 1460 / floor - 700 av@ 36524 / floor + 700 av@ 146096 / floor - 365 / floor dup 365 * over 4 / floor + swap 100 / floor - 700 av@ swap - dup 5 * 2 + 153 / floor dup 153 * 2 + 5 / floor rot swap - 1 + swap dup 10 < if 3 + else 9 - then swap ;\n: av-elig av-civil swap 12 = if 24 min else drop 0 then ;\n: av-fill 731 av! 730 av! 1 731 av@ > not if 730 av@ 670 av! then 2 731 av@ > not if 730 av@ 671 av! then 3 731 av@ > not if 730 av@ 672 av! then 4 731 av@ > not if 730 av@ 673 av! then 5 731 av@ > not if 730 av@ 674 av! then 6 731 av@ > not if 730 av@ 675 av! then 7 731 av@ > not if 730 av@ 676 av! then 8 731 av@ > not if 730 av@ 677 av! then 9 731 av@ > not if 730 av@ 678 av! then 10 731 av@ > not if 730 av@ 679 av! then 11 731 av@ > not if 730 av@ 680 av! then 12 731 av@ > not if 730 av@ 681 av! then 13 731 av@ > not if 730 av@ 682 av! then 14 731 av@ > not if 730 av@ 683 av! then 15 731 av@ > not if 730 av@ 684 av! then 16 731 av@ > not if 730 av@ 685 av! then 17 731 av@ > not if 730 av@ 686 av! then 18 731 av@ > not if 730 av@ 687 av! then 19 731 av@ > not if 730 av@ 688 av! then 20 731 av@ > not if 730 av@ 689 av! then 21 731 av@ > not if 730 av@ 690 av! then 22 731 av@ > not if 730 av@ 691 av! then 23 731 av@ > not if 730 av@ 692 av! then 24 731 av@ > not if 730 av@ 693 av! then ;\n: av-zero 0 670 av! 0 671 av! 0 672 av! 0 673 av! 0 674 av! 0 675 av! 0 676 av! 0 677 av! 0 678 av! 0 679 av! 0 680 av! 0 681 av! 0 682 av! 0 683 av! 0 684 av! 0 685 av! 0 686 av! 0 687 av! 0 688 av! 0 689 av! 0 690 av! 0 691 av! 0 692 av! 0 693 av! ;\n: av-wide 732 av@ 30 / sin-rev dup 4 * 0 + 620 av! 3 * 0 + 623 av! -46 621 av! 732 av@ 36 / sin-rev 1.5 * 30 + 622 av! 12 624 av! 5 625 av! ;\n: av-close 1 - 3 * 800 + dup av@ dup 3.6 + 626 av! -0.4 + 629 av! dup 1 + av@ dup -8.2 + 627 av! 0 + 630 av! 2 + av@ dup 1.6 + 628 av! 0.3 + 631 av! ;\n: av-cam-w 620 av@ 614 av! 621 av@ 615 av! 622 av@ 616 av! 623 av@ 617 av! 624 av@ 618 av! 625 av@ 619 av! ;\n: av-cam-k 626 av@ 614 av! 627 av@ 615 av! 628 av@ 616 av! 629 av@ 617 av! 630 av@ 618 av! 631 av@ 619 av! ;\n: av-fly-in av-sm 701 av! 701 av@ .5 * sin-rev 10 * 702 av! 620 av@ 626 av@ 620 av@ - 701 av@ * + 702 av@ + 614 av! 621 av@ 627 av@ 621 av@ - 701 av@ * + 615 av! 622 av@ 628 av@ 622 av@ - 701 av@ * + 702 av@ abs .3 * + 616 av! 623 av@ 629 av@ 623 av@ - 701 av@ * + 617 av! 624 av@ 630 av@ 624 av@ - 701 av@ * + 618 av! 625 av@ 631 av@ 625 av@ - 701 av@ * + 619 av! ;\n: av-fly-out av-sm 701 av! 701 av@ .5 * sin-rev -8 * 702 av! 626 av@ 620 av@ 626 av@ - 701 av@ * + 702 av@ + 614 av! 627 av@ 621 av@ 627 av@ - 701 av@ * + 615 av! 628 av@ 622 av@ 628 av@ - 701 av@ * + 702 av@ abs .3 * + 616 av! 629 av@ 623 av@ 629 av@ - 701 av@ * + 617 av! 630 av@ 624 av@ 630 av@ - 701 av@ * + 618 av! 631 av@ 625 av@ 631 av@ - 701 av@ * + 619 av! ;\n: av-start -36.4 800 av! 23.42 801 av! 14.6 802 av! -26 803 av! 23.42 804 av! 15.4 805 av! -15.6 806 av! 23.42 807 av! 16.6 808 av! -5.2 809 av! 23.42 810 av! 16.2 811 av! 5.2 812 av! 23.42 813 av! 17.4 814 av! 15.6 815 av! 23.42 816 av! 14.7 817 av! 26 818 av! 23.42 819 av! 15.1 820 av! 36.4 821 av! 22.92 822 av! 14.8 823 av! -36.4 824 av! 10.12 825 av! 14.2 826 av! -26 827 av! 10.42 828 av! 10.4 829 av! -15.6 830 av! 10.42 831 av! 9.4 832 av! -5.2 833 av! 9.92 834 av! 8.6 835 av! 5.2 836 av! 9.92 837 av! 10.2 838 av! 15.6 839 av! 10.42 840 av! 8.1 841 av! 26 842 av! 9.92 843 av! 9 844 av! 36.4 845 av! 10.42 846 av! 8.6 847 av! -36.4 848 av! -3.08 849 av! 2.4 850 av! -26 851 av! -2.58 852 av! 2.6 853 av! -15.6 854 av! -3.08 855 av! 3 856 av! -5.2 857 av! -2.28 858 av! 1.5 859 av! 5.2 860 av! -3.08 861 av! 4.8 862 av! 15.6 863 av! -2.58 864 av! 3 865 av! 26 866 av! -1.98 867 av! 3.2 868 av! 36.4 869 av! -3.08 870 av! 2.8 871 av! 1 721 av@ < if 1 else 0 then 640 av! 2 721 av@ < if 1 else 0 then 641 av! 3 721 av@ < if 1 else 0 then 642 av! 4 721 av@ < if 1 else 0 then 643 av! 5 721 av@ < if 1 else 0 then 644 av! 6 721 av@ < if 1 else 0 then 645 av! 7 721 av@ < if 1 else 0 then 646 av! 8 721 av@ < if 1 else 0 then 647 av! 9 721 av@ < if 1 else 0 then 648 av! 10 721 av@ < if 1 else 0 then 649 av! 11 721 av@ < if 1 else 0 then 650 av! 12 721 av@ < if 1 else 0 then 651 av! 13 721 av@ < if 1 else 0 then 652 av! 14 721 av@ < if 1 else 0 then 653 av! 15 721 av@ < if 1 else 0 then 654 av! 16 721 av@ < if 1 else 0 then 655 av! 17 721 av@ < if 1 else 0 then 656 av! 18 721 av@ < if 1 else 0 then 657 av! 19 721 av@ < if 1 else 0 then 658 av! 20 721 av@ < if 1 else 0 then 659 av! 21 721 av@ < if 1 else 0 then 660 av! 22 721 av@ < if 1 else 0 then 661 av! 23 721 av@ < if 1 else 0 then 662 av! 24 721 av@ < if 1 else 0 then 663 av! 721 av@ 1 max 601 av! 0 603 av! 0 604 av! 0 605 av! 0 602 av! 0 607 av! 1 600 av! ;\n: av-clock INDEXOF_WALL_HOUR av@ 3600 * 733 av! INDEXOF_WALL_MINUTE av@ 60 * INDEXOF_WALL_SECOND av@ + 732 av! 733 av@ 732 av@ + 720 av! INDEXOF_WALL_DAY av@ av-elig 721 av! INDEXOF_DELTA_TIME av@ 722 av! 0 723 av! 0 724 av! ;\n: av-doors 670 av@ .35 > if 1 else 0 then 300 av! 670 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 330 av! -0.3 670 av@ * 723 av@ 601 av@ 1 = * if 724 av@ + then INDEXOF_ROTATION_C 4 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 5 write-actor-mailbox 671 av@ .35 > if 1 else 0 then 301 av! 671 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 331 av! -0.3 671 av@ * 723 av@ 601 av@ 2 = * if 724 av@ + then INDEXOF_ROTATION_C 8 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 9 write-actor-mailbox 672 av@ .35 > if 1 else 0 then 302 av! 672 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 332 av! -0.3 672 av@ * 723 av@ 601 av@ 3 = * if 724 av@ + then INDEXOF_ROTATION_C 11 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 12 write-actor-mailbox 673 av@ .35 > if 1 else 0 then 303 av! 673 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 333 av! -0.3 673 av@ * 723 av@ 601 av@ 4 = * if 724 av@ + then INDEXOF_ROTATION_C 15 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 16 write-actor-mailbox 674 av@ .35 > if 1 else 0 then 304 av! 674 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 334 av! -0.3 674 av@ * 723 av@ 601 av@ 5 = * if 724 av@ + then INDEXOF_ROTATION_C 18 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 19 write-actor-mailbox 675 av@ .35 > if 1 else 0 then 305 av! 675 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 335 av! -0.3 675 av@ * 723 av@ 601 av@ 6 = * if 724 av@ + then INDEXOF_ROTATION_C 22 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 23 write-actor-mailbox 676 av@ .35 > if 1 else 0 then 306 av! 676 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 336 av! -0.3 676 av@ * 723 av@ 601 av@ 7 = * if 724 av@ + then INDEXOF_ROTATION_C 26 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 27 write-actor-mailbox 677 av@ .35 > if 1 else 0 then 307 av! 677 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 337 av! -0.3 677 av@ * 723 av@ 601 av@ 8 = * if 724 av@ + then INDEXOF_ROTATION_C 30 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 31 write-actor-mailbox 678 av@ .35 > if 1 else 0 then 308 av! 678 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 338 av! -0.3 678 av@ * 723 av@ 601 av@ 9 = * if 724 av@ + then INDEXOF_ROTATION_C 33 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 34 write-actor-mailbox 679 av@ .35 > if 1 else 0 then 309 av! 679 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 339 av! -0.3 679 av@ * 723 av@ 601 av@ 10 = * if 724 av@ + then INDEXOF_ROTATION_C 37 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 38 write-actor-mailbox 680 av@ .35 > if 1 else 0 then 310 av! 680 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 340 av! -0.3 680 av@ * 723 av@ 601 av@ 11 = * if 724 av@ + then INDEXOF_ROTATION_C 41 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 42 write-actor-mailbox 681 av@ .35 > if 1 else 0 then 311 av! 681 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 341 av! -0.3 681 av@ * 723 av@ 601 av@ 12 = * if 724 av@ + then INDEXOF_ROTATION_C 45 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 46 write-actor-mailbox 682 av@ .35 > if 1 else 0 then 312 av! 682 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 342 av! -0.3 682 av@ * 723 av@ 601 av@ 13 = * if 724 av@ + then INDEXOF_ROTATION_C 49 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 50 write-actor-mailbox 683 av@ .35 > if 1 else 0 then 313 av! 683 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 343 av! -0.3 683 av@ * 723 av@ 601 av@ 14 = * if 724 av@ + then INDEXOF_ROTATION_C 53 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 54 write-actor-mailbox 684 av@ .35 > if 1 else 0 then 314 av! 684 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 344 av! -0.3 684 av@ * 723 av@ 601 av@ 15 = * if 724 av@ + then INDEXOF_ROTATION_C 57 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 58 write-actor-mailbox 685 av@ .35 > if 1 else 0 then 315 av! 685 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 345 av! -0.3 685 av@ * 723 av@ 601 av@ 16 = * if 724 av@ + then INDEXOF_ROTATION_C 61 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 62 write-actor-mailbox 686 av@ .35 > if 1 else 0 then 316 av! 686 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 346 av! -0.3 686 av@ * 723 av@ 601 av@ 17 = * if 724 av@ + then INDEXOF_ROTATION_C 65 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 66 write-actor-mailbox 687 av@ .35 > if 1 else 0 then 317 av! 687 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 347 av! -0.3 687 av@ * 723 av@ 601 av@ 18 = * if 724 av@ + then INDEXOF_ROTATION_C 69 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 70 write-actor-mailbox 688 av@ .35 > if 1 else 0 then 318 av! 688 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 348 av! -0.3 688 av@ * 723 av@ 601 av@ 19 = * if 724 av@ + then INDEXOF_ROTATION_C 73 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 74 write-actor-mailbox 689 av@ .35 > if 1 else 0 then 319 av! 689 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 349 av! -0.3 689 av@ * 723 av@ 601 av@ 20 = * if 724 av@ + then INDEXOF_ROTATION_C 76 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 77 write-actor-mailbox 690 av@ .35 > if 1 else 0 then 320 av! 690 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 350 av! -0.3 690 av@ * 723 av@ 601 av@ 21 = * if 724 av@ + then INDEXOF_ROTATION_C 80 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 81 write-actor-mailbox 691 av@ .35 > if 1 else 0 then 321 av! 691 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 351 av! -0.3 691 av@ * 723 av@ 601 av@ 22 = * if 724 av@ + then INDEXOF_ROTATION_C 84 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 85 write-actor-mailbox 692 av@ .35 > if 1 else 0 then 322 av! 692 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 352 av! -0.3 692 av@ * 723 av@ 601 av@ 23 = * if 724 av@ + then INDEXOF_ROTATION_C 87 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 88 write-actor-mailbox 693 av@ .35 > if 1 else 0 then 323 av! 693 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 353 av! -0.3 693 av@ * 723 av@ 601 av@ 24 = * if 724 av@ + then INDEXOF_ROTATION_C 91 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 92 write-actor-mailbox ;\n: av-marks 723 av@ if 601 av@ else 1 then 1 - 3 * 800 + 700 av! 700 av@ av@ INDEXOF_X_POS 93 write-actor-mailbox 700 av@ 1 + av@ -.2 + INDEXOF_Y_POS 93 write-actor-mailbox 700 av@ 2 + av@ 1.6 + INDEXOF_Z_POS 93 write-actor-mailbox 700 av@ av@ .8 + INDEXOF_X_POS 94 write-actor-mailbox 700 av@ 1 + av@ -.3 + INDEXOF_Y_POS 94 write-actor-mailbox 700 av@ 2 + av@ .8 + INDEXOF_Z_POS 94 write-actor-mailbox 723 av@ 360 av! 723 av@ 601 av@ 721 av@ > * if 1 else 0 then 361 av! 721 av@ 0 = if 1 else 0 then 362 av! 721 av@ 23 > if 1 else 0 then 363 av! 614 av@ INDEXOF_X_POS 104 write-actor-mailbox 615 av@ INDEXOF_Y_POS 104 write-actor-mailbox 616 av@ INDEXOF_Z_POS 104 write-actor-mailbox 617 av@ INDEXOF_X_POS 103 write-actor-mailbox 618 av@ INDEXOF_Y_POS 103 write-actor-mailbox 619 av@ INDEXOF_Z_POS 103 write-actor-mailbox ;\n: av-edges INDEXOF_HARDWARE_JOYSTICK1_RAW av@ 715 av! 715 av@ 16384 av-b 602 av@ 16384 av-b 0 = if 1 else 0 then * 711 av! 715 av@ 8192 av-b 602 av@ 8192 av-b 0 = if 1 else 0 then * 712 av! 715 av@ 2048 av-b 602 av@ 2048 av-b 0 = if 1 else 0 then * 713 av! 715 av@ 4096 av-b 602 av@ 4096 av-b 0 = if 1 else 0 then * 714 av! 715 av@ 1 av-b if 607 av@ 722 av@ + 607 av! 0 710 av! else 602 av@ 1 av-b 607 av@ 1 < * if 1 else 0 then 710 av! 0 607 av! then 715 av@ 602 av! ;\n: av-logic 603 av@ 0 = 603 av@ 4 = | if   603 av@ 4 = if 604 av@ 0.4 < not if 0 603 av! then then   603 av@ 0 = if 711 av@ if 601 av@ 1 - 1 max 601 av! else 712 av@ if 601 av@ 1 + 24 min 601 av! else 713 av@ if 601 av@ 8 > if 601 av@ 8 - 601 av! then else 714 av@ if 601 av@ 17 < if 601 av@ 8 + 601 av! then else 710 av@ 721 av@ 0 > * if   601 av@ 721 av@ > if 4 603 av! 0 604 av!   else 1 603 av! 0 604 av! 601 av@ 605 av! then then then then then then then else 603 av@ 1 = if   604 av@ 2.5 < not if 2 603 av! 0 604 av! 1 605 av@ 1 - 640 + av! then else 603 av@ 2 = if   604 av@ 1.5 < not if 710 av@ 604 av@ 13.5 < not if 1 else 0 then | if     3 603 av! 0 604 av! then then else 603 av@ 3 = if   604 av@ 2.5 < not if 0 603 av! 0 604 av! 0 605 av! then then then then then ;\n: av-app av-edges 604 av@ 722 av@ + 604 av! av-logic av-wide av-cam-w 640 av@ 1 721 av@ > not if else drop 0 then 670 av! 641 av@ 2 721 av@ > not if else drop 0 then 671 av! 642 av@ 3 721 av@ > not if else drop 0 then 672 av! 643 av@ 4 721 av@ > not if else drop 0 then 673 av! 644 av@ 5 721 av@ > not if else drop 0 then 674 av! 645 av@ 6 721 av@ > not if else drop 0 then 675 av! 646 av@ 7 721 av@ > not if else drop 0 then 676 av! 647 av@ 8 721 av@ > not if else drop 0 then 677 av! 648 av@ 9 721 av@ > not if else drop 0 then 678 av! 649 av@ 10 721 av@ > not if else drop 0 then 679 av! 650 av@ 11 721 av@ > not if else drop 0 then 680 av! 651 av@ 12 721 av@ > not if else drop 0 then 681 av! 652 av@ 13 721 av@ > not if else drop 0 then 682 av! 653 av@ 14 721 av@ > not if else drop 0 then 683 av! 654 av@ 15 721 av@ > not if else drop 0 then 684 av! 655 av@ 16 721 av@ > not if else drop 0 then 685 av! 656 av@ 17 721 av@ > not if else drop 0 then 686 av! 657 av@ 18 721 av@ > not if else drop 0 then 687 av! 658 av@ 19 721 av@ > not if else drop 0 then 688 av! 659 av@ 20 721 av@ > not if else drop 0 then 689 av! 660 av@ 21 721 av@ > not if else drop 0 then 690 av! 661 av@ 22 721 av@ > not if else drop 0 then 691 av! 662 av@ 23 721 av@ > not if else drop 0 then 692 av! 663 av@ 24 721 av@ > not if else drop 0 then 693 av! 603 av@ 1 = if 605 av@ av-close 604 av@ 2.5 / av-fly-in 0 605 av@ 1 - 670 + av! then 603 av@ 2 = if 605 av@ av-close av-cam-k 604 av@ 1.5 / av-sm 605 av@ 1 - 670 + av! then 603 av@ 3 = if 605 av@ av-close 604 av@ 2.5 / av-fly-out then 721 av@ 0 > 603 av@ 0 = 603 av@ 4 = | * if 1 723 av! then 603 av@ 4 = if 604 av@ 10 * sin-rev .02 * 1 604 av@ 0.4 / - * 724 av! then ;\n: av-tick av-clock 600 av@ 0 = if av-start then av-app av-doors av-marks ;\nav-tick\n" } }
+		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Advent 24 Buildings director (app; generated by wflevels/advent_24_buildings/forth.py; do not edit)\n: av@ read-mailbox ;\n: av! write-mailbox ;\n: av-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;\n: av-mod over over / floor * - ;\n: av-b & 0 = if 0 else 1 then ;\n: av-civil 730425 + dup 146097 / floor 146097 * - dup 700 av! dup 1460 / floor - 700 av@ 36524 / floor + 700 av@ 146096 / floor - 365 / floor dup 365 * over 4 / floor + swap 100 / floor - 700 av@ swap - dup 5 * 2 + 153 / floor dup 153 * 2 + 5 / floor rot swap - 1 + swap dup 10 < if 3 + else 9 - then swap ;\n: av-elig av-civil swap 12 = if 24 min else drop 0 then ;\n: av-fill 731 av! 730 av! 1 731 av@ > not if 730 av@ 670 av! then 2 731 av@ > not if 730 av@ 671 av! then 3 731 av@ > not if 730 av@ 672 av! then 4 731 av@ > not if 730 av@ 673 av! then 5 731 av@ > not if 730 av@ 674 av! then 6 731 av@ > not if 730 av@ 675 av! then 7 731 av@ > not if 730 av@ 676 av! then 8 731 av@ > not if 730 av@ 677 av! then 9 731 av@ > not if 730 av@ 678 av! then 10 731 av@ > not if 730 av@ 679 av! then 11 731 av@ > not if 730 av@ 680 av! then 12 731 av@ > not if 730 av@ 681 av! then 13 731 av@ > not if 730 av@ 682 av! then 14 731 av@ > not if 730 av@ 683 av! then 15 731 av@ > not if 730 av@ 684 av! then 16 731 av@ > not if 730 av@ 685 av! then 17 731 av@ > not if 730 av@ 686 av! then 18 731 av@ > not if 730 av@ 687 av! then 19 731 av@ > not if 730 av@ 688 av! then 20 731 av@ > not if 730 av@ 689 av! then 21 731 av@ > not if 730 av@ 690 av! then 22 731 av@ > not if 730 av@ 691 av! then 23 731 av@ > not if 730 av@ 692 av! then 24 731 av@ > not if 730 av@ 693 av! then ;\n: av-zero 0 670 av! 0 671 av! 0 672 av! 0 673 av! 0 674 av! 0 675 av! 0 676 av! 0 677 av! 0 678 av! 0 679 av! 0 680 av! 0 681 av! 0 682 av! 0 683 av! 0 684 av! 0 685 av! 0 686 av! 0 687 av! 0 688 av! 0 689 av! 0 690 av! 0 691 av! 0 692 av! 0 693 av! ;\n: av-wide 732 av@ 30 / sin-rev dup 4 * 0 + 620 av! 3 * 0 + 623 av! -46 621 av! 732 av@ 36 / sin-rev 1.5 * 30 + 622 av! 12 624 av! 5 625 av! ;\n: av-close 1 - 3 * 800 + dup av@ dup 3.6 + 626 av! -0.4 + 629 av! dup 1 + av@ dup -8.2 + 627 av! 0 + 630 av! 2 + av@ dup 1.6 + 628 av! 0.3 + 631 av! ;\n: av-cam-w 620 av@ 614 av! 621 av@ 615 av! 622 av@ 616 av! 623 av@ 617 av! 624 av@ 618 av! 625 av@ 619 av! ;\n: av-cam-k 626 av@ 614 av! 627 av@ 615 av! 628 av@ 616 av! 629 av@ 617 av! 630 av@ 618 av! 631 av@ 619 av! ;\n: av-fly-in av-sm 701 av! 701 av@ .5 * sin-rev 10 * 702 av! 620 av@ 626 av@ 620 av@ - 701 av@ * + 702 av@ + 614 av! 621 av@ 627 av@ 621 av@ - 701 av@ * + 615 av! 622 av@ 628 av@ 622 av@ - 701 av@ * + 702 av@ abs .3 * + 616 av! 623 av@ 629 av@ 623 av@ - 701 av@ * + 617 av! 624 av@ 630 av@ 624 av@ - 701 av@ * + 618 av! 625 av@ 631 av@ 625 av@ - 701 av@ * + 619 av! ;\n: av-fly-out av-sm 701 av! 701 av@ .5 * sin-rev -8 * 702 av! 626 av@ 620 av@ 626 av@ - 701 av@ * + 702 av@ + 614 av! 627 av@ 621 av@ 627 av@ - 701 av@ * + 615 av! 628 av@ 622 av@ 628 av@ - 701 av@ * + 702 av@ abs .3 * + 616 av! 629 av@ 623 av@ 629 av@ - 701 av@ * + 617 av! 630 av@ 624 av@ 630 av@ - 701 av@ * + 618 av! 631 av@ 625 av@ 631 av@ - 701 av@ * + 619 av! ;\n: av-start -36.4 800 av! 23.42 801 av! 14.6 802 av! -26 803 av! 23.42 804 av! 15.4 805 av! -15.6 806 av! 23.42 807 av! 16.6 808 av! -5.2 809 av! 23.42 810 av! 16.2 811 av! 5.2 812 av! 23.42 813 av! 17.4 814 av! 15.6 815 av! 23.42 816 av! 14.7 817 av! 26 818 av! 23.42 819 av! 15.1 820 av! 36.4 821 av! 22.92 822 av! 14.8 823 av! -36.4 824 av! 10.12 825 av! 14.2 826 av! -26 827 av! 10.42 828 av! 10.4 829 av! -15.6 830 av! 10.42 831 av! 9.4 832 av! -5.2 833 av! 9.92 834 av! 8.6 835 av! 5.2 836 av! 9.92 837 av! 10.2 838 av! 15.6 839 av! 10.42 840 av! 8.1 841 av! 26 842 av! 9.92 843 av! 9 844 av! 36.4 845 av! 10.42 846 av! 8.6 847 av! -36.4 848 av! -3.08 849 av! 2.4 850 av! -26 851 av! -2.58 852 av! 2.6 853 av! -15.6 854 av! -3.08 855 av! 3 856 av! -5.2 857 av! -2.28 858 av! 1.5 859 av! 5.2 860 av! -3.08 861 av! 4.8 862 av! 15.6 863 av! -2.58 864 av! 3 865 av! 26 866 av! -1.98 867 av! 3.2 868 av! 36.4 869 av! -3.08 870 av! 2.8 871 av! 1 721 av@ < if 1 else 0 then 640 av! 2 721 av@ < if 1 else 0 then 641 av! 3 721 av@ < if 1 else 0 then 642 av! 4 721 av@ < if 1 else 0 then 643 av! 5 721 av@ < if 1 else 0 then 644 av! 6 721 av@ < if 1 else 0 then 645 av! 7 721 av@ < if 1 else 0 then 646 av! 8 721 av@ < if 1 else 0 then 647 av! 9 721 av@ < if 1 else 0 then 648 av! 10 721 av@ < if 1 else 0 then 649 av! 11 721 av@ < if 1 else 0 then 650 av! 12 721 av@ < if 1 else 0 then 651 av! 13 721 av@ < if 1 else 0 then 652 av! 14 721 av@ < if 1 else 0 then 653 av! 15 721 av@ < if 1 else 0 then 654 av! 16 721 av@ < if 1 else 0 then 655 av! 17 721 av@ < if 1 else 0 then 656 av! 18 721 av@ < if 1 else 0 then 657 av! 19 721 av@ < if 1 else 0 then 658 av! 20 721 av@ < if 1 else 0 then 659 av! 21 721 av@ < if 1 else 0 then 660 av! 22 721 av@ < if 1 else 0 then 661 av! 23 721 av@ < if 1 else 0 then 662 av! 24 721 av@ < if 1 else 0 then 663 av! 721 av@ 1 max 601 av! 0 603 av! 0 604 av! 0 605 av! 0 602 av! 0 607 av! 1 600 av! ;\n: av-clock INDEXOF_WALL_HOUR av@ 3600 * 733 av! INDEXOF_WALL_MINUTE av@ 60 * INDEXOF_WALL_SECOND av@ + 732 av! 733 av@ 732 av@ + 720 av! INDEXOF_WALL_DAY av@ av-elig 721 av! INDEXOF_DELTA_TIME av@ 722 av! 0 723 av! 0 724 av! ;\n: av-doors 670 av@ .35 > if 1 else 0 then 300 av! 670 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 330 av! -0.3 670 av@ * 723 av@ 601 av@ 1 = * if 724 av@ + then INDEXOF_ROTATION_C 4 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 5 write-actor-mailbox 671 av@ .35 > if 1 else 0 then 301 av! 671 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 331 av! -0.3 671 av@ * 723 av@ 601 av@ 2 = * if 724 av@ + then INDEXOF_ROTATION_C 8 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 9 write-actor-mailbox 672 av@ .35 > if 1 else 0 then 302 av! 672 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 332 av! -0.3 672 av@ * 723 av@ 601 av@ 3 = * if 724 av@ + then INDEXOF_ROTATION_C 12 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 13 write-actor-mailbox 673 av@ .35 > if 1 else 0 then 303 av! 673 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 333 av! -0.3 673 av@ * 723 av@ 601 av@ 4 = * if 724 av@ + then INDEXOF_ROTATION_C 16 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 17 write-actor-mailbox 674 av@ .35 > if 1 else 0 then 304 av! 674 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 334 av! -0.3 674 av@ * 723 av@ 601 av@ 5 = * if 724 av@ + then INDEXOF_ROTATION_C 20 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 21 write-actor-mailbox 675 av@ .35 > if 1 else 0 then 305 av! 675 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 335 av! -0.3 675 av@ * 723 av@ 601 av@ 6 = * if 724 av@ + then INDEXOF_ROTATION_C 24 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 25 write-actor-mailbox 676 av@ .35 > if 1 else 0 then 306 av! 676 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 336 av! -0.3 676 av@ * 723 av@ 601 av@ 7 = * if 724 av@ + then INDEXOF_ROTATION_C 28 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 29 write-actor-mailbox 677 av@ .35 > if 1 else 0 then 307 av! 677 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 337 av! -0.3 677 av@ * 723 av@ 601 av@ 8 = * if 724 av@ + then INDEXOF_ROTATION_C 32 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 33 write-actor-mailbox 678 av@ .35 > if 1 else 0 then 308 av! 678 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 338 av! -0.3 678 av@ * 723 av@ 601 av@ 9 = * if 724 av@ + then INDEXOF_ROTATION_C 36 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 37 write-actor-mailbox 679 av@ .35 > if 1 else 0 then 309 av! 679 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 339 av! -0.3 679 av@ * 723 av@ 601 av@ 10 = * if 724 av@ + then INDEXOF_ROTATION_C 40 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 41 write-actor-mailbox 680 av@ .35 > if 1 else 0 then 310 av! 680 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 340 av! -0.3 680 av@ * 723 av@ 601 av@ 11 = * if 724 av@ + then INDEXOF_ROTATION_C 44 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 45 write-actor-mailbox 681 av@ .35 > if 1 else 0 then 311 av! 681 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 341 av! -0.3 681 av@ * 723 av@ 601 av@ 12 = * if 724 av@ + then INDEXOF_ROTATION_C 48 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 49 write-actor-mailbox 682 av@ .35 > if 1 else 0 then 312 av! 682 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 342 av! -0.3 682 av@ * 723 av@ 601 av@ 13 = * if 724 av@ + then INDEXOF_ROTATION_C 52 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 53 write-actor-mailbox 683 av@ .35 > if 1 else 0 then 313 av! 683 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 343 av! -0.3 683 av@ * 723 av@ 601 av@ 14 = * if 724 av@ + then INDEXOF_ROTATION_C 56 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 57 write-actor-mailbox 684 av@ .35 > if 1 else 0 then 314 av! 684 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 344 av! -0.3 684 av@ * 723 av@ 601 av@ 15 = * if 724 av@ + then INDEXOF_ROTATION_C 60 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 61 write-actor-mailbox 685 av@ .35 > if 1 else 0 then 315 av! 685 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 345 av! -0.3 685 av@ * 723 av@ 601 av@ 16 = * if 724 av@ + then INDEXOF_ROTATION_C 64 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 65 write-actor-mailbox 686 av@ .35 > if 1 else 0 then 316 av! 686 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 346 av! -0.3 686 av@ * 723 av@ 601 av@ 17 = * if 724 av@ + then INDEXOF_ROTATION_C 68 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 69 write-actor-mailbox 687 av@ .35 > if 1 else 0 then 317 av! 687 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 347 av! -0.3 687 av@ * 723 av@ 601 av@ 18 = * if 724 av@ + then INDEXOF_ROTATION_C 72 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 73 write-actor-mailbox 688 av@ .35 > if 1 else 0 then 318 av! 688 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 348 av! -0.3 688 av@ * 723 av@ 601 av@ 19 = * if 724 av@ + then INDEXOF_ROTATION_C 76 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 77 write-actor-mailbox 689 av@ .35 > if 1 else 0 then 319 av! 689 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 349 av! -0.3 689 av@ * 723 av@ 601 av@ 20 = * if 724 av@ + then INDEXOF_ROTATION_C 80 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 81 write-actor-mailbox 690 av@ .35 > if 1 else 0 then 320 av! 690 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 350 av! -0.3 690 av@ * 723 av@ 601 av@ 21 = * if 724 av@ + then INDEXOF_ROTATION_C 84 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 85 write-actor-mailbox 691 av@ .35 > if 1 else 0 then 321 av! 691 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 351 av! -0.3 691 av@ * 723 av@ 601 av@ 22 = * if 724 av@ + then INDEXOF_ROTATION_C 88 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 89 write-actor-mailbox 692 av@ .35 > if 1 else 0 then 322 av! 692 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 352 av! -0.3 692 av@ * 723 av@ 601 av@ 23 = * if 724 av@ + then INDEXOF_ROTATION_C 92 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 93 write-actor-mailbox 693 av@ .35 > if 1 else 0 then 323 av! 693 av@ .5 > 721 av@ 23 > | 721 av@ 0 > * if 1 else 0 then 353 av! -0.3 693 av@ * 723 av@ 601 av@ 24 = * if 724 av@ + then INDEXOF_ROTATION_C 96 write-actor-mailbox 732 av@ .1 * dup floor - INDEXOF_ROTATION_C 97 write-actor-mailbox ;\n: av-marks 723 av@ if 601 av@ else 1 then 1 - 3 * 800 + 700 av! 700 av@ av@ INDEXOF_X_POS 98 write-actor-mailbox 700 av@ 1 + av@ -.2 + INDEXOF_Y_POS 98 write-actor-mailbox 700 av@ 2 + av@ 1.6 + INDEXOF_Z_POS 98 write-actor-mailbox 700 av@ av@ .8 + INDEXOF_X_POS 99 write-actor-mailbox 700 av@ 1 + av@ -.3 + INDEXOF_Y_POS 99 write-actor-mailbox 700 av@ 2 + av@ .8 + INDEXOF_Z_POS 99 write-actor-mailbox 723 av@ 360 av! 723 av@ 601 av@ 721 av@ > * if 1 else 0 then 361 av! 721 av@ 0 = if 1 else 0 then 362 av! 721 av@ 23 > if 1 else 0 then 363 av! 614 av@ INDEXOF_X_POS 109 write-actor-mailbox 615 av@ INDEXOF_Y_POS 109 write-actor-mailbox 616 av@ INDEXOF_Z_POS 109 write-actor-mailbox 617 av@ INDEXOF_X_POS 108 write-actor-mailbox 618 av@ INDEXOF_Y_POS 108 write-actor-mailbox 619 av@ INDEXOF_Z_POS 108 write-actor-mailbox ;\n: av-edges INDEXOF_HARDWARE_JOYSTICK1_RAW av@ 715 av! 715 av@ 16384 av-b 602 av@ 16384 av-b 0 = if 1 else 0 then * 711 av! 715 av@ 8192 av-b 602 av@ 8192 av-b 0 = if 1 else 0 then * 712 av! 715 av@ 2048 av-b 602 av@ 2048 av-b 0 = if 1 else 0 then * 713 av! 715 av@ 4096 av-b 602 av@ 4096 av-b 0 = if 1 else 0 then * 714 av! 715 av@ 1 av-b if 607 av@ 722 av@ + 607 av! 0 710 av! else 602 av@ 1 av-b 607 av@ 1 < * if 1 else 0 then 710 av! 0 607 av! then 715 av@ 602 av! ;\n: av-logic 603 av@ 0 = 603 av@ 4 = | if   603 av@ 4 = if 604 av@ 0.4 < not if 0 603 av! then then   603 av@ 0 = if 711 av@ if 601 av@ 1 - 1 max 601 av! else 712 av@ if 601 av@ 1 + 24 min 601 av! else 713 av@ if 601 av@ 8 > if 601 av@ 8 - 601 av! then else 714 av@ if 601 av@ 17 < if 601 av@ 8 + 601 av! then else 710 av@ 721 av@ 0 > * if   601 av@ 721 av@ > if 4 603 av! 0 604 av!   else 1 603 av! 0 604 av! 601 av@ 605 av! then then then then then then then else 603 av@ 1 = if   604 av@ 2.5 < not if 2 603 av! 0 604 av! 1 605 av@ 1 - 640 + av! then else 603 av@ 2 = if   604 av@ 1.5 < not if 710 av@ 604 av@ 13.5 < not if 1 else 0 then | if     3 603 av! 0 604 av! then then else 603 av@ 3 = if   604 av@ 2.5 < not if 0 603 av! 0 604 av! 0 605 av! then then then then then ;\n: av-app av-edges 604 av@ 722 av@ + 604 av! av-logic av-wide av-cam-w 640 av@ 1 721 av@ > not if else drop 0 then 670 av! 641 av@ 2 721 av@ > not if else drop 0 then 671 av! 642 av@ 3 721 av@ > not if else drop 0 then 672 av! 643 av@ 4 721 av@ > not if else drop 0 then 673 av! 644 av@ 5 721 av@ > not if else drop 0 then 674 av! 645 av@ 6 721 av@ > not if else drop 0 then 675 av! 646 av@ 7 721 av@ > not if else drop 0 then 676 av! 647 av@ 8 721 av@ > not if else drop 0 then 677 av! 648 av@ 9 721 av@ > not if else drop 0 then 678 av! 649 av@ 10 721 av@ > not if else drop 0 then 679 av! 650 av@ 11 721 av@ > not if else drop 0 then 680 av! 651 av@ 12 721 av@ > not if else drop 0 then 681 av! 652 av@ 13 721 av@ > not if else drop 0 then 682 av! 653 av@ 14 721 av@ > not if else drop 0 then 683 av! 654 av@ 15 721 av@ > not if else drop 0 then 684 av! 655 av@ 16 721 av@ > not if else drop 0 then 685 av! 656 av@ 17 721 av@ > not if else drop 0 then 686 av! 657 av@ 18 721 av@ > not if else drop 0 then 687 av! 658 av@ 19 721 av@ > not if else drop 0 then 688 av! 659 av@ 20 721 av@ > not if else drop 0 then 689 av! 660 av@ 21 721 av@ > not if else drop 0 then 690 av! 661 av@ 22 721 av@ > not if else drop 0 then 691 av! 662 av@ 23 721 av@ > not if else drop 0 then 692 av! 663 av@ 24 721 av@ > not if else drop 0 then 693 av! 603 av@ 1 = if 605 av@ av-close 604 av@ 2.5 / av-fly-in 0 605 av@ 1 - 670 + av! then 603 av@ 2 = if 605 av@ av-close av-cam-k 604 av@ 1.5 / av-sm 605 av@ 1 - 670 + av! then 603 av@ 3 = if 605 av@ av-close 604 av@ 2.5 / av-fly-out then 721 av@ 0 > 603 av@ 0 = 603 av@ 4 = | * if 1 723 av! then 603 av@ 4 = if 604 av@ 10 * sin-rev .02 * 1 604 av@ 0.4 / - * 724 av! then ;\n: av-tick av-clock 600 av@ 0 = if av-start then av-app av-doors av-marks ;\nav-tick\n" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
