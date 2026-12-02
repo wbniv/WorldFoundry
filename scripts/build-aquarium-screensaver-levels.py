@@ -222,7 +222,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tanks", nargs="*", choices=(*TANKS, "planted"),
                         help="Default: every tank in the manifest. 'planted' builds only the Planted Tank screensaver bundle")
+    parser.add_argument("--aquarium-only", action="store_true",
+                        help="Build the Aquarium variants and bundle without rebuilding Seahorse Grid")
     args = parser.parse_args()
+    if args.aquarium_only and args.tanks:
+        parser.error("--aquarium-only builds the complete Aquarium roster; do not specify tanks")
     if "planted" in args.tanks:
         if len(args.tanks) != 1:
             parser.error("'planted' builds on its own")
@@ -233,11 +237,11 @@ def main() -> None:
         print(f"Screensaver level: {tank}", flush=True)
         print(build(tank), flush=True)
     if not args.tanks:
-        subprocess.run(["python3", "scripts/build-seahorse-grid-level.py"], cwd=ROOT, check=True)
-        for flavor, levels in (
-            ("aquarium", [LEVELS / (tank + "_screensaver-standalone.iff") for tank in TANKS]),
-            ("seahorse", [LEVELS / "seahorse_grid-standalone.iff"]),
-        ):
+        bundles = [("aquarium", [LEVELS / (tank + "_screensaver-standalone.iff") for tank in TANKS])]
+        if not args.aquarium_only:
+            subprocess.run(["python3", "scripts/build-seahorse-grid-level.py"], cwd=ROOT, check=True)
+            bundles.append(("seahorse", [LEVELS / "seahorse_grid-standalone.iff"]))
+        for flavor, levels in bundles:
             bundle = LEVELS / f"{flavor}-screensaver-cd.iff"
             subprocess.run([
                 str(ROOT / "wftools/cdpack-rs/target/release/cdpack"),
