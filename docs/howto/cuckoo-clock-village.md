@@ -114,6 +114,10 @@ These are the Dutch village’s values (`LIGHTS` in its [director.py](../../wfle
 The German village still uses its own [alpine_sky.py](../../wflevels/cuckoo_village/alpine_sky.py).
 - **Guideline:** add continuous life between performances (mills, water, smoke, weather), as a function of the clock.
 
+### Cloth, flags and other flexible things
+
+Never make one actor per flag: on cast1, 240 flag actors cost about 10 ms a frame. Make **one coarse mesh per string** and move it with the engine’s fin deformer (about 0.3 ms for 240 flags). See the [prayer-flag spike](../investigations/2026-12-02-prayer-flag-spike.md) for the recipe and limits. Mix shapes: square cloths on strings, triangular pennants as bunting.
+
 ## Settings and sound
 
 | Setting | Values | Default | Status |
@@ -123,7 +127,7 @@ The German village still uses its own [alpine_sky.py](../../wflevels/cuckoo_vill
 | Camera motion | Journey / Still | Journey | Standard |
 | Show framerate | On / Off | Off | Standard: the global sheet |
 
-Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**, for art-directed or true Sun and Earth positions). Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
+Weather has a standard shape: **Winter months / On / Off** (or the village’s season), defaulting to the local date, so a snow village snows only in winter unless the setting forces it. Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**, for art-directed or true Sun and Earth positions). Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
 
 ## Concept art
 
@@ -145,7 +149,7 @@ Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**,
 ## Process
 
 1. **Plan** with mockups (day, night, performance, settings form) and diagrams.
-2. **Grey-box** the sightlines and camera route.
+2. **Spike what is risky first**, on a device (many animated cloths, translucent steam, a very tall layout), before committing the design to it. **Grey-box** the sightlines and camera route.
 3. **Clock first:** `timeline.py`, director and VM test.
 4. **Dress** the troupe and animal, then the village.
 5. **Verify on the PC**, then batch to devices and the pack.
@@ -171,9 +175,9 @@ flowchart LR
 5. **Bundle.** `task clocks-bundle` packs the committed standalones into `wflevels/clocks-cd.iff`. After changing a level’s inputs, rebuild its standalone first (or `task clocks-regenerate` for all). Commit the standalone and the bundle together.
 6. **APK.** In a clean worktree, `ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk`; copy `android/local.properties` into it first. It builds `android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk` for both Chromecast and phone ABIs. It builds the engine from the working tree: if another session has uncommitted engine or schema changes, build from a clean worktree of `HEAD`.
 7. **Check the bytes.** Confirm the APK’s `assets/cd.iff` is the bundle you just packed; a successful build can still carry an old one.
-8. **Devices.** Install through the coordinator on every available device, then test the launcher, chooser and Dream, and record frame rate and memory ([device testing](combine-levels-chooser-and-screensaver-launch.md#6-test-it-on-a-real-chromecast-through-the-coordinator)). Ask before a job that takes the Pixel’s screen. Record devices that were unavailable.
+8. **Devices.** Install through the coordinator on every available device, then test the launcher, chooser and Dream, and record frame rate and memory ([device testing](combine-levels-chooser-and-screensaver-launch.md#6-test-it-on-a-real-chromecast-through-the-coordinator)). Install on the Pixel without asking; give a heads-up only before a job that records or injects touches. Record devices that were unavailable.
 
-**Known gap:** `task clocks-check` archives only the inputs listed in [clocks-levels.sh](../../scripts/clocks-levels.sh), which names the older clocks. A new village’s directory and outputs need adding there.
+**Known gap:** `task clocks-check` archives only the inputs listed in [clocks-levels.sh](../../scripts/clocks-levels.sh), which names the older clocks. A new village’s directory and outputs need adding there (Cloudgate Gompa’s were added 2026‑12‑02; the Dutch village’s are still missing).
 
 ## Acceptance checklist
 
@@ -189,6 +193,7 @@ flowchart LR
 - `wflevels/cuckoo_village/timeline.py` embeds the German tower’s coordinates and figure names. Supplying them per village would give one implementation of the clock maths.
 - Neither existing village has finished audio.
 - The German village has not moved to the shared sky builder.
+- A village that goes up rather than out (Cloudgate Gompa) puts its cloud sea in the lower half of the dome; the shared builder’s dusk panorama and nadir flattening are not yet separate options.
 
 ## To decide
 
