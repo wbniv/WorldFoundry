@@ -116,13 +116,14 @@ def troupe_words(ix):
         ': lb-pearl',
         f'  {n(hx)} {put("bx")} {n(hy)} {put("by")} 0 {put("bc")} 0 {put("tilt")} 0 {put("spin")} 0 {put("bz")}',
         f'  {get("t")} 24 < if',
-        f'    {get("t")} 1.2 / lb-sm 1 {get("t")} 21 - 1.5 / lb-sm - * {put("f")}',
+        f'    {get("t")} 1.2 / lb-sm 1 {get("t")} 21.8 - 1 / lb-sm - * {put("f")}',
+        f'    {get("t")} 1 - 1.2 / lb-sm 1 {get("t")} 20.6 - 1.2 / lb-sm - * {put("go")}',
         f'    {get("sh")} {n(L.PEARL_LEAD)} + lb-path',
-        f'    {get("px")} {n(hx)} - {get("f")} * {n(hx)} + {put("bx")}',
-        f'    {get("py")} {n(hy)} - {get("f")} * {n(hy)} + {put("by")}',
-        f'    {get("pc")} .25 + {get("f")} * {put("bc")}',
+        f'    {n(L.PEARL_STEP[0] - hx)} {get("f")} * {n(hx)} + {get("px")} {n(L.PEARL_STEP[0])} - {get("go")} * + {put("bx")}',
+        f'    {n(L.PEARL_STEP[1] - hy)} {get("f")} * {n(hy)} + {get("py")} {n(L.PEARL_STEP[1])} - {get("go")} * + {put("by")}',
+        f'    {get("pc")} .25 + {get("go")} * {put("bc")}',
         f'    {get("wave")} .04 * {get("t")} .55 / sin-rev abs * {put("bz")}',
-        f'    {get("f")} .06 * {put("tilt")} {get("t")} .6 * {put("spin")}',
+        f'    {get("go")} .06 * {put("tilt")} {get("t")} .6 * {put("spin")}',
         f'  else {get("mi")} 15 = {get("sc")} 8 < & if',
         f'    {get("sc")} lb-solo {put("f")}',
         f'    {n(hy)} {n(L.SOLO_STEP["pearl"])} {get("f")} * - {put("by")}',
@@ -144,15 +145,17 @@ def troupe_words(ix):
             f': lb-{word}',
             f'  {n(hx)} {put("x")} {n(hy)} {put("y")} 0 {put("z")} 0 {put("c")} 0 {put("nod")} 0 {put("shake")}',
             f'  {get("t")} 24 < if',
-            f'    {get("t")} .5 - 3.5 / lb-sm {get("t")} 17 - 3.5 / lb-sm - {put("go")}',
-            f'    {n(mx - hx)} {get("go")} * {n(hx)} + {put("x")} {n(my - hy)} {get("go")} * {n(hy)} + {put("y")}',
+            f'    {get("t")} .5 - 3.5 / lb-sm {put("go")} {get("t")} 17 - 2.8 / lb-sm {put("k")} {get("t")} 21.5 - 2 / lb-sm {put("n")}',
+            f'    {n(mx - hx)} {get("go")} * {n(hx)} + {n(hx - mx)} {get("k")} * + {put("x")}',
+            f'    {n(my - hy)} {get("go")} * {n(hy)} + {n(L.PRE_HOME_Y - my)} {get("k")} * + {n(hy - L.PRE_HOME_Y)} {get("n")} * + {put("y")}',
             f'    {get("t")} 4 - {put("u")}',
             f'    {get("u")} .8 / lb-sm 1 {get("t")} 15.2 - .8 / lb-sm - * {put("dance")}',
             f'    {get("t")} .5 - .6 / lb-sm 1 {get("t")} 3.4 - .6 / lb-sm - * '
-            f'{get("t")} 17 - .6 / lb-sm 1 {get("t")} 19.9 - .6 / lb-sm - * + {put("walk")}',
+            f'{get("t")} 17 - .6 / lb-sm 1 {get("t")} 19.2 - .6 / lb-sm - * + '
+            f'{get("t")} 21.5 - .5 / lb-sm 1 {get("t")} 23 - .5 / lb-sm - * + {put("walk")}',
             f'    -.16 {get("dance")} * .5 .5 {get("u")} 1.5 / cos-rev * - * '
             f'.06 {get("walk")} * {get("t")} .45 / sin-rev abs * + {put("z")}',
-            f'    .5 {get("t")} 16 - lb-sm * .5 {get("t")} 20.5 - 1.5 / lb-sm * + '
+            f'    .5 {get("t")} 16 - lb-sm * .5 {get("t")} 19.8 - 1.5 / lb-sm * + '
             f'.05 {get("dance")} * {get("u")} 3 / sin-rev * + {n(-side)} * {put("c")}',
             f'    .05 {get("dance")} * {get("u")} .75 / sin-rev * {put("nod")}',
             f'    .07 {get("dance")} * {get("u")} 1.1 / sin-rev * {put("shake")}',
@@ -174,9 +177,10 @@ def troupe_words(ix):
         ': lb-drummer',
         f'  {n(hx)} {put("x")} {n(hy)} {put("y")} 0 {put("c")} 0 {put("strike")} 0 {put("rock")}',
         f'  {get("t")} 24 < if',
-        f'    {get("t")} 1 - 3 / lb-sm {get("t")} 17.3 - 3.5 / lb-sm - {put("go")}',
-        f'    {n(mx - hx)} {get("go")} * {n(hx)} + {put("x")} {n(my - hy)} {get("go")} * {n(hy)} + {put("y")}',
-        f'    .5 {get("t")} 16.5 - .8 / lb-sm * .5 {get("t")} 21 - lb-sm * + {put("c")}',
+        f'    {get("t")} 1 - 3 / lb-sm {put("go")} {get("t")} 17.3 - 1.8 / lb-sm {put("k")} {get("t")} 20.3 - 1.8 / lb-sm {put("n")}',
+        f'    {n(mx - hx)} {get("go")} * {n(hx)} + {n(hx - mx)} {get("k")} * + {put("x")}',
+        f'    {n(my - hy)} {get("go")} * {n(hy)} + {n(L.PRE_HOME_Y - my)} {get("k")} * + {n(hy - L.PRE_HOME_Y)} {get("n")} * + {put("y")}',
+        f'    .5 {get("t")} 16.5 - .8 / lb-sm * .5 {get("t")} 19.1 - lb-sm * + {put("c")}',
         f'    {get("t")} 4 - {put("u")}',
         f'    {get("u")} .6 / lb-sm 1 {get("t")} 15.5 - .6 / lb-sm - * {put("f")}',
         f'    {get("f")} .1 .1 {get("u")} .5 / sin-rev * + * {put("strike")}',
@@ -250,7 +254,10 @@ def world_words(ix):
         for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
             out.append(f'  {n(a)} {get("day")} {n(b - a)} * + {get("warm")} {n(g)} * + {cell} {ix[actor]} '
                        'write-actor-mailbox')
-    out.append('  ' + ' '.join(f'1 {c} lb!' for c in L.SKY_CELLS))
+    night_cell, day_cell, warm_cell = L.SKY_CELLS
+    out += [f'  {get("day")} .999 < if 1 else 0 then {night_cell} lb!',
+            f'  {get("day")} .001 > if 1 else 0 then {day_cell} lb!',
+            f'  {get("warm")} .005 > if 1 else 0 then {warm_cell} lb!']
     for i in range(L.LIT_GROUPS):
         stagger = (i * 5 % 8) * 7.5
         out.append(f'  {get("mday")} {n(1050 + stagger)} >= {get("mday")} {n(330 + stagger)} < | lb-lights & '

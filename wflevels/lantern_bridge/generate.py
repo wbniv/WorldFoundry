@@ -40,7 +40,9 @@ material.use_nodes = True
 tex = material.node_tree.nodes.new('ShaderNodeTexImage')
 tex.image = image
 material.node_tree.links.new(tex.outputs['Color'], material.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-material['wf_double_sided'] = True
+# Budget probes (plan "Built", Device): LANTERN_DOUBLE_SIDED=1 restores the Dutch village's double-sided material,
+# LANTERN_SKY_LAYERS=1 or 0 draws only the night dome or none, LANTERN_STILL=1 makes Still the default camera.
+material['wf_double_sided'] = os.environ.get('LANTERN_DOUBLE_SIDED') == '1'
 glow = material.copy()
 glow.name = 'LanternBridge-glow'
 glow['wf_prelit'] = True
@@ -112,6 +114,11 @@ for name, (m, at, cell) in town.models.items():
 # The skydome (HOWTO standard): misty Jiangnan hills and still water all round, inside the room and the far clip.
 sky_dome.build(ROOT, HERE, 'lantern-panorama-source.png', 'LanternSky', L.SKY_CELLS, radius=34, centre_z=3.5,
                height=24, horizon_v=.80)
+layers = int(os.environ.get('LANTERN_SKY_LAYERS', '3'))
+for kind in ('Night', 'Day', 'Warm')[layers:] if layers < 3 else ():
+    bpy.data.objects['LanternSky' + kind]['wf_Visibility Mailbox'] = 0      # never drawn
+if os.environ.get('LANTERN_STILL') == '1':
+    director.SETTINGS = (('still', 'Camera motion', 1),) + director.SETTINGS[1:]
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices and not (PROBE and n == 'LanternBridgeSettings')]
 assert not missing, f'actors the director writes are missing: {missing}'

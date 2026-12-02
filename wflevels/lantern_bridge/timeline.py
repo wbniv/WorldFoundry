@@ -184,11 +184,14 @@ def frame(hour, minute, second, still=0, lights=1):
     hx, hy = L.HOME['pearl']
     bx, by, bc, tilt, spin, bz = hx, hy, 0.0, 0.0, 0.0, 0.0
     if t < 24:
-        wp = sm(t / 1.2) * (1 - sm((t - 21) / 1.5))
+        # out of its own bay to PEARL_STEP (a), from there onto the loop just ahead of the head (b); the reverse at the end
+        a = sm(t / 1.2) * (1 - sm((t - 21.8) / 1.0))
+        b = sm((t - 1) / 1.2) * (1 - sm((t - 20.6) / 1.2))
         px, py, pth = path(sh + L.PEARL_LEAD)
-        bx, by, bc = hx + (px - hx) * wp, hy + (py - hy) * wp, (pth + 0.25) * wp
+        sx, sy = L.PEARL_STEP
+        bx, by, bc = hx + (sx - hx) * a + (px - sx) * b, hy + (sy - hy) * a + (py - sy) * b, (pth + 0.25) * b
         bz = wave * 0.04 * abs(sinr(t / 0.55))
-        tilt, spin = 0.06 * wp, 0.6 * t
+        tilt, spin = 0.06 * b, 0.6 * t
     elif 900 <= tm < 900 + SOLO_LEN:
         f = solo(tm - 900)
         by = hy - L.SOLO_STEP['pearl'] * f
@@ -204,14 +207,18 @@ def frame(hour, minute, second, still=0, lights=1):
         hx, hy = L.HOME[name]
         x, y, z, c, nod, shake = hx, hy, 0.0, 0.0, 0.0, 0.0
         if t < 24:
+            # out to the mark; home: turn, walk to the square in front of the bay, turn back, and back in facing the
+            # camera (turning inside the 2.6 m bay swept its sides)
             mx, my = L.LION_MARKS[name]
-            go = sm((t - 0.5) / 3.5) - sm((t - 17) / 3.5)
-            x, y = hx + (mx - hx) * go, hy + (my - hy) * go
+            o, r1, r2 = sm((t - 0.5) / 3.5), sm((t - 17) / 2.8), sm((t - 21.5) / 2)
+            x = hx + (mx - hx) * o + (hx - mx) * r1
+            y = hy + (my - hy) * o + (L.PRE_HOME_Y - my) * r1 + (hy - L.PRE_HOME_Y) * r2
             u = t - 4
             dance = sm(u / 0.8) * (1 - sm((t - 15.2) / 0.8))
-            walk = sm((t - 0.5) / 0.6) * (1 - sm((t - 3.4) / 0.6)) + sm((t - 17) / 0.6) * (1 - sm((t - 19.9) / 0.6))
+            walk = (sm((t - 0.5) / 0.6) * (1 - sm((t - 3.4) / 0.6)) + sm((t - 17) / 0.6) * (1 - sm((t - 19.2) / 0.6))
+                    + sm((t - 21.5) / 0.5) * (1 - sm((t - 23) / 0.5)))
             z = -0.16 * dance * (0.5 - 0.5 * cosr(u / 1.5)) + 0.06 * walk * abs(sinr(t / 0.45))
-            c = -side * (0.5 * sm(t - 16) + 0.5 * sm((t - 20.5) / 1.5) + 0.05 * dance * sinr(u / 3))
+            c = -side * (0.5 * sm(t - 16) + 0.5 * sm((t - 19.8) / 1.5) + 0.05 * dance * sinr(u / 3))
             nod, shake = 0.05 * dance * sinr(u / 0.75), 0.07 * dance * sinr(u / 1.1)
         elif 1800 <= tm < 1800 + SOLO_LEN and (hour % 2 == 0) == (side < 0):
             s = tm - 1800
@@ -228,9 +235,10 @@ def frame(hour, minute, second, still=0, lights=1):
     x, y, c, strike, rock = hx, hy, 0.0, 0.0, 0.0
     if t < 24:
         mx, my = L.DRUMMER_MARK
-        go = sm((t - 1) / 3) - sm((t - 17.3) / 3.5)
-        x, y = hx + (mx - hx) * go, hy + (my - hy) * go
-        c = 0.5 * sm((t - 16.5) / 0.8) + 0.5 * sm(t - 21)
+        o, r1, r2 = sm((t - 1) / 3), sm((t - 17.3) / 1.8), sm((t - 20.3) / 1.8)
+        x = hx + (mx - hx) * o + (hx - mx) * r1
+        y = hy + (my - hy) * o + (L.PRE_HOME_Y - my) * r1 + (hy - L.PRE_HOME_Y) * r2
+        c = 0.5 * sm((t - 16.5) / 0.8) + 0.5 * sm(t - 19.1)
         u = t - 4
         play = sm(u / 0.6) * (1 - sm((t - 15.5) / 0.6))
         strike, rock = play * (0.10 + 0.10 * sinr(u / 0.5)), play * 0.06 * sinr(u)
@@ -296,8 +304,13 @@ def frame(hour, minute, second, still=0, lights=1):
     for actor, night, full, glow in L.LIGHTS:
         for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
             w[actor, cell] = a + day * (b - a) + warm * g
-    for c in L.SKY_CELLS:
-        cells[c] = 1
+    # Draw only the dome layers this moment needs: on cast1 the three stacked full-screen domes cost 6 to 7 fps
+    # (plan "Built", Device). By day the day dome alone, by night the night dome alone; all three only while
+    # dawn or dusk crossfades them.
+    night_cell, day_cell, warm_cell = L.SKY_CELLS
+    cells[night_cell] = 1 if day < 0.999 else 0
+    cells[day_cell] = 1 if day > 0.001 else 0
+    cells[warm_cell] = 1 if warm > 0.005 else 0
     mod = hour * 60 + minute
     for i in range(L.LIT_GROUPS):
         stagger = (i * 5 % 8) * 7.5
@@ -321,13 +334,13 @@ def selftest():
     for i in range(1, 3142):
         cur = path(i * LOOP / 3141)
         assert math.dist(prev[:2], cur[:2]) < 0.011, i
-        assert abs(frac(cur[2] - prev[2] + 0.5) - 0.5) < 0.002, i
+        assert abs(frac(cur[2] - prev[2] + 0.5) - 0.5) < 0.003, i     # a 0.7 m turn: 0.0022 rev per step
         prev = cur
     assert abs(head_distance(T1) - LOOP) < 1e-9 and abs(head_distance(T1 - RAMP) - (LOOP - SPEED * RAMP / 2)) < 1e-9
     # at rest the dragon lies folded along its bay, the head at its home
     w, _ = frame(10, 8, 0)
     assert math.dist((w['Dragon0', 'x'], w['Dragon0', 'y']), L.HEAD_HOME) < 1e-6
-    assert abs(w['Dragon4', 'x'] - (L.HEAD_HOME[0] - 4 * L.DRAGON_SPACING)) < 1e-6
+    assert math.dist((w['Dragon4', 'x'], w['Dragon4', 'y']), path(LOOP - 4 * L.DRAGON_SPACING)[:2]) < 1e-6
     for t in (0.0, 24.0, 30.0):
         a, _ = frame(10, 0, t)
         assert all(abs(a[k] - w[k]) < 1e-9 for k in a if k[0].startswith(('Dragon', 'Carrier', 'Lion', 'Drummer'))), t
@@ -346,6 +359,38 @@ def selftest():
                 d = math.dist((p[na, 'x'], p[na, 'y']), (p[nb, 'x'], p[nb, 'y'])) - bodies[na] - bodies[nb]
                 near = min(near, d)
                 assert d > 0.05, (t, na, nb, d)
+    # nobody walks through a wall: whatever reaches past the back wall's face stays inside a bay opening (Will,
+    # 2026-12-02: the first loop's dragon "entered thru a wall, missed the door by a little")
+    openings = [(cx - w / 2 + 0.12, cx + w / 2 - 0.12) for _, cx, w, _ in L.BAYS]
+
+    def outline(p, name):
+        x, y = p[name, 'x'], p[name, 'y']
+        c = p.get((name, 'c'), 0.0)
+        if name.startswith('Dragon'):
+            return [(x + dx, y + dy, 0.28) for dx, dy in (rot2(0, -0.56, c), rot2(0, 0.56, c))]
+        if name.startswith('Carrier'):
+            dx, dy = rot2(-0.32, 0.05, c)
+            return [(x + dx, y + dy, 0.25)]
+        if name in ('LionL', 'LionR'):
+            # the 1.74 m by 0.94 m body: three circles along it, reaching its ends and sides
+            return [(x + dx, y + dy, 0.5) for dx, dy in (rot2(0, -0.37, c), rot2(0, 0, c), rot2(0, 0.37, c))]
+        if name == 'Drummer':
+            dx, dy = rot2(0, -0.5, c)
+            return [(x, y, 0.3), (x + dx, y + dy, 0.32)]
+        return [(x, y, 0.3)]
+
+    walls = 9.9
+    movers = ['Dragon%d' % k for k in range(5)] + ['Carrier%d' % k for k in range(5)] + ['PearlBearer', 'LionL', 'LionR', 'Drummer']
+    times = [(10, 0, i / 50) for i in range(1201)] + [(h, m, i / 20) for h, m in ((10, 15), (10, 30), (11, 30), (10, 45)) for i in range(161)]
+    for h, m, sec in times:
+        p, _ = frame(h, m, sec)
+        for name in movers:
+            for x, y, r in outline(p, name):
+                if y + r > L.WALL_Y0:
+                    room = max(min(x - r - a, b - (x + r)) for a, b in openings)
+                    room = min(room, L.WALL_Y1 - (y + r))                           # and short of the bay's back
+                    walls = min(walls, room)
+                    assert room > 0, (h, m, sec, name, round(x, 2), round(y, 2))
     # the carp: twelve leaps at noon, the last starting at :16.4; one at 13:00; none replayed after the show
     def leaping(h, s):
         return frame(h, 0, s)[0]['Carp', 'z'] > L.CARP_READY_Z + 0.05
@@ -363,7 +408,7 @@ def selftest():
         cur = camera(int(t // 60), t % 60, 0)
         assert math.dist(prev[:3], cur[:3]) < 0.25, i
         prev = cur
-    print(f'timeline selftest: OK (loop {LOOP:.2f} m at up to {SPEED:.2f} m/s; closest performers {near:.2f} m apart; '
+    print(f'timeline selftest: OK (loop {LOOP:.2f} m at up to {SPEED:.2f} m/s; closest performers {near:.2f} m apart; tightest door {walls:.2f} m; '
           f'dial {L.dial_fraction() * 100:.1f} % of picture height)')
 
 

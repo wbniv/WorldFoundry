@@ -61,31 +61,46 @@ LANTERN_POSTS = [(-10.1, -9.0, 0.6), (-6.9, -9.0, -0.6)]       # x, y, arm reach
 HOME = {'lion_left': (-8.0, BAY_STAND), 'drummer': (-5.0, BAY_STAND), 'pearl': (5.0, BAY_STAND),
         'lion_right': (8.0, BAY_STAND)}
 LION_MARKS = {'lion_left': (-7.4, 1.0), 'lion_right': (7.4, 1.0)}
-DRUMMER_MARK = (-6.2, 3.6)
+PRE_HOME_Y = 4.6              # where a lion or the drummer turns back to face the camera before backing in
+DRUMMER_MARK = (-5.4, 3.2)          # straight out of its bay, so the drum clears the posts both ways
 SOLO_STEP = {'pearl': 2.2, 'lion': 2.4, 'drummer': 2.0}
 
-# The dragon's closed loop, traversed from its head's home at the right end of the dragon bay: out to the right,
-# down, a shallow S of three half circles westward across the square, up the left side and home along the bay.
-# Each piece is ('arc', centre x, centre y, radius, start angle, signed sweep) or ('line', x0, y0, x1, y1);
-# angles in radians from +x, sweep negative for a right (clockwise) turn.
+# The dragon's closed loop, traversed from its head's home at the right end of the dragon bay. It leaves and enters
+# the bay on straight lines at x = +-2.4, inside the 6 m opening (Will, 2026-12-02: the first loop "entered thru a
+# wall, missed the door by a little": its turns crossed the wall face at x = +-3.9). Below the wall an S-bend steps
+# out to x = +-4, then a shallow S of three half circles runs westward across the square, and the loop comes home
+# along the bay. Each piece is ('arc', centre x, centre y, radius, start angle, signed sweep) or
+# ('line', x0, y0, x1, y1); angles in radians from +x, sweep negative for a right (clockwise) turn.
 DRAGON_SEGMENTS = 5            # the head and four body pieces, each on a pole with its carrier
 DRAGON_SPACING = 1.2           # metres along the loop between pole points
 DRAGON_Z = 1.75                # the body's centre at rest; the poles top out below the bay lintel (2.4 m)
-TURN_R = 1.7
+DRAGON_HOME_Y = 7.2            # deep in its bay
+BAY_TURN = 0.7                 # the turns inside the bay
+DOOR_X = 2.3                   # the straights through the opening
+JOG = 0.85                     # the S-bend below the wall
+WAVE_X = 4.0
 WAVE_Y = 1.0
-WAVE_R = 8.2 / 6
-HEAD_HOME = (2.4, BAY_STAND)
+WAVE_R = 2 * WAVE_X / 6
+HEAD_HOME = (DOOR_X - BAY_TURN, DRAGON_HOME_Y)
+_y_jog = DRAGON_HOME_Y - BAY_TURN - 0.8              # where the straight through the opening ends
 PATH = [
-    ('arc', 2.4, BAY_STAND - TURN_R, TURN_R, math.pi / 2, -math.pi / 2),
-    ('line', 4.1, BAY_STAND - TURN_R, 4.1, WAVE_Y),
-    ('arc', 4.1 - WAVE_R, WAVE_Y, WAVE_R, 0.0, -math.pi),
-    ('arc', 4.1 - 3 * WAVE_R, WAVE_Y, WAVE_R, 0.0, math.pi),
-    ('arc', 4.1 - 5 * WAVE_R, WAVE_Y, WAVE_R, 0.0, -math.pi),
-    ('line', -4.1, WAVE_Y, -4.1, BAY_STAND - TURN_R),
-    ('arc', -2.4, BAY_STAND - TURN_R, TURN_R, math.pi, -math.pi / 2),
-    ('line', -2.4, BAY_STAND, 2.4, BAY_STAND),
+    ('arc', HEAD_HOME[0], DRAGON_HOME_Y - BAY_TURN, BAY_TURN, math.pi / 2, -math.pi / 2),
+    ('line', DOOR_X, DRAGON_HOME_Y - BAY_TURN, DOOR_X, _y_jog),
+    ('arc', DOOR_X + JOG, _y_jog, JOG, math.pi, math.pi / 2),
+    ('arc', DOOR_X + JOG, _y_jog - 2 * JOG, JOG, math.pi / 2, -math.pi / 2),
+    ('line', WAVE_X, _y_jog - 2 * JOG, WAVE_X, WAVE_Y),
+    ('arc', WAVE_X - WAVE_R, WAVE_Y, WAVE_R, 0.0, -math.pi),
+    ('arc', WAVE_X - 3 * WAVE_R, WAVE_Y, WAVE_R, 0.0, math.pi),
+    ('arc', WAVE_X - 5 * WAVE_R, WAVE_Y, WAVE_R, 0.0, -math.pi),
+    ('line', -WAVE_X, WAVE_Y, -WAVE_X, _y_jog - 2 * JOG),
+    ('arc', -DOOR_X - JOG, _y_jog - 2 * JOG, JOG, math.pi, -math.pi / 2),
+    ('arc', -DOOR_X - JOG, _y_jog, JOG, -math.pi / 2, math.pi / 2),
+    ('line', -DOOR_X, _y_jog, -DOOR_X, DRAGON_HOME_Y - BAY_TURN),
+    ('arc', -HEAD_HOME[0], DRAGON_HOME_Y - BAY_TURN, BAY_TURN, math.pi, -math.pi / 2),
+    ('line', -HEAD_HOME[0], DRAGON_HOME_Y, HEAD_HOME[0], DRAGON_HOME_Y),
 ]
-PEARL_LEAD = 1.6               # the pearl bearer walks this far ahead of the dragon's head
+PEARL_STEP = (5.0, 5.0)        # the pearl bearer steps out of its bay to here before it joins the loop, and after
+PEARL_LEAD = 2.4               # the pearl bearer walks this far ahead of the dragon's head
 
 # ---- the hour animal ----------------------------------------------------------------------------------------------
 CARP_HIDDEN_Z = -0.75

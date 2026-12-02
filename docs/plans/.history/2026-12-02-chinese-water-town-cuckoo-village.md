@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a35731190) | Lantern Bridge: device probe results (tablet 60.8 fps, cast1 43.7 fps median) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/5d8cd8764) | Build Lantern Bridge, the Chinese water-town cuckoo clock (idea 21) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/44abad632) | Plan the Lantern Bridge Chinese water-town cuckoo clock (idea 21) |
 
 <!--history-meta v1
+a35731190	author	Will Norris
+a35731190	added	3
+a35731190	deleted	1
+a35731190	files	1
+a35731190	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 5d8cd8764	author	Will Norris
 5d8cd8764	added	23
 5d8cd8764	deleted	7

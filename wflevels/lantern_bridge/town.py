@@ -96,36 +96,45 @@ def quad_up(m, x0, y0, x1, y1, z, color, cell=None):
 # ---- the town -----------------------------------------------------------------------------------------------------
 def ground(t):
     g = t.mesh('Ground')
-    box(g, -24, -16, -1.8, 24, -12, 0, 'quay')                                  # the near bank
+    # Every land block's own top lies 5 cm under the paving drawn on it: layers a centimetre apart flickered on the
+    # device, whose depth buffer cannot separate them at 25 m.
+    box(g, -24, -16, -1.8, 24, -12, -0.05, 'quay')                              # the near bank
     quad_up(g, -24, -16, 24, -12.3, 0.006, 'quay', 2.0)
     x0, y0, x1, y1 = L.BASIN
-    box(g, -24, -6, -1.8, x0, 18, 0, 'pave')
-    box(g, x0, y1, -1.8, 24, 18, 0, 'pave')
+    box(g, -24, -6, -1.8, x0, 18, -0.05, 'pave')
+    box(g, x0, y1, -1.8, 24, 18, -0.05, 'pave')
+    quad_up(g, x0 + 0.3, y1, 24, 18, 0.006, 'pave', 2.0)
     sx0, sy0, sx1, sy1 = L.SQUARE
     quad_up(g, sx0, sy0, sx1, sy1 + 1.8, 0.012, 'square', 1.6)                      # the performance square's paving
     for xa, xb in ((-24, sx0), (sx1, x0)):
         quad_up(g, xa, -6, xb, 18, 0.006, 'pave', 2.0)
     quad_up(g, sx0, sy1 + 1.8, sx1, 18, 0.006, 'pave', 2.0)
     for xa, xb in ((-24, x0),):                                                 # coping along the far quay
-        box(g, xa, -6.0, 0, xb, -5.7, 0.14, 'stone')
-    box(g, -24, -12.3, 0, 24, -12.0, 0.14, 'stone')
-    box(g, x0, y1 - 0.3, 0, 24, y1, 0.14, 'stone')
-    box(g, x0, y1, 0, x0 + 0.3, -6, 0.14, 'stone')
+        box(g, xa, -6.0, -0.05, xb, -5.7, 0.14, 'stone')
+    box(g, -24, -12.3, -0.05, 24, -12.0, 0.14, 'stone')
+    box(g, x0, y1 - 0.3, -0.05, 24, y1, 0.14, 'stone')
+    box(g, x0, y1, -0.05, x0 + 0.3, -6, 0.14, 'stone')
     # steps down to the water at the near bank, either side of the bridge
     for x in (-14.0, -3.0):
         for i in range(5):
             box(g, x, -12.0 - 0.0, -0.25 * (i + 1), x + 2.0, -12.0 + 0.35 * (i + 1), -0.25 * i, 'stone')
     w = t.mesh('Water')
-    # the town stands in a lake that runs out to the skydome's own still water
-    ring = [(32 * math.cos(TAU * (k + .5) / 16), 32 * math.sin(TAU * (k + .5) / 16), L.WATER_Z - 0.01) for k in range(16)]
-    w.face(ring, 'water')
+    # The town stands in a lake that runs out to the skydome's own still water: 2 m cells outside the footprint, level
+    # with the canal and never under it (a lake 1 cm below the canal showed through it on the device).
+    fx0, fy0, fx1, fy1 = L.FOOTPRINT
+    for i in range(-16, 16):
+        for j in range(-16, 16):
+            cx, cy = 2 * i + 1, 2 * j + 1
+            if fx0 < cx < fx1 and fy0 < cy < fy1 or math.hypot(cx, cy) > 32.5:
+                continue
+            quad_up(w, 2 * i, 2 * j, 2 * i + 2, 2 * j + 2, L.WATER_Z, 'water')
     quad_up(w, -24, -12, 24, -6, L.WATER_Z, 'water', 3.0)
     quad_up(w, x0, -6, 24, y1, L.WATER_Z, 'water', 3.0)
     g2 = t.mesh('WaterGlints')
     for i in range(46):
         x = -23 + (i * 7.31) % 46
         y = -11.6 + (i * 2.17) % 5.4
-        quad_up(g2, x, y, x + 1.2 + (i % 3) * .5, y + 0.05, L.WATER_Z + 0.01, 'ripple')
+        quad_up(g2, x, y, x + 1.2 + (i % 3) * .5, y + 0.05, L.WATER_Z + 0.04, 'ripple')
 
 
 def back_wall(t):
@@ -152,7 +161,9 @@ def back_wall(t):
         box(w, a + 0.2, y0 - 0.07, bh + 0.15, b - 0.2, y0 + 0.02, bh + 0.32, 'gold')
         x = b
     solid(x, 10.0, 0)
-    box(w, -10.0, y0 - 0.02, 0, 10.0, y1 + 0.02, 0.35, 'stone')                 # plinth
+    edges = [-10.0] + [e for _, cx, bw, _ in sorted(L.BAYS, key=lambda b: b[1]) for e in (cx - bw / 2, cx + bw / 2)] + [10.0]
+    for a, b in zip(edges[0::2], edges[1::2]):                                  # the plinth, between the openings
+        box(w, a, y0 - 0.04, 0, b, y1 + 0.02, 0.35, 'stone')
     # the eave over the side walls, dark tiles with upturned ends
     for xa, xb in ((-10.4, -4.0), (4.0, 10.4)):
         prism(w, [(xa, y0 - 0.75, L.WALL_H - 0.05), (xa, y1 + 0.3, L.WALL_H + 0.65), (xa, y1 + 0.3, L.WALL_H - 0.05)],
@@ -179,8 +190,8 @@ def back_wall(t):
         box(w, -2.5 + i * 0.38, g['y0'] - 0.24, 5.4, -2.45 + i * 0.38, g['y0'] - 0.18, 5.9, 'red')
     d = L.DIAL
     dial = t.mesh('Dial')
-    dial.disc_y(d['x'], d['z'], d['r'] + 0.16, d['y'] + 0.03, 'gold', 32)
-    dial.disc_y(d['x'], d['z'], d['r'], d['y'] + 0.015, 'cream', 32)
+    dial.disc_y(d['x'], d['z'], d['r'] + 0.16, d['y'] + 0.06, 'gold', 32)
+    dial.disc_y(d['x'], d['z'], d['r'], d['y'] + 0.03, 'cream', 32)
     for i in range(12):
         a = TAU * i / 12
         r = d['r'] * 0.84
@@ -235,7 +246,9 @@ def house(m, lit, cx, cy, w, d, h, index):
                     key = 'darkwood'
                 else:
                     pts = [(c - 0.38, z0), (c + 0.38, z0), (c + 0.38, z1), (c - 0.38, z1)]
-                for off, mesh, colour in ((0.02, m, key), (0.05, lit, 'glow')):
+                # The plinth stands 0.02 m proud of the wall: a door in that plane fought it (Will, 2026-12-02: "all of
+                # the doors are flickering at the bottom"). Doors at 0.05 m, panes at 0.02, lit panes at 0.07.
+                for off, mesh, colour in ((0.05 if key == 'darkwood' else 0.02, m, key), (0.07, lit, 'glow')):
                     if colour == 'glow' and key == 'darkwood':
                         continue
                     if axis == 'y':
@@ -367,13 +380,13 @@ def lanterns(t):
         for k in range(5):
             w = 0.5 - k * 0.07
             yy = y - 2.6 + k * 0.42
-            quad_up(r, x - w / 2, yy, x + w / 2, yy + 0.16, L.WATER_Z + 0.02, 'reflect')
+            quad_up(r, x - w / 2, yy, x + w / 2, yy + 0.16, L.WATER_Z + 0.07, 'reflect')
     for cx, cy, w, d, h in L.HOUSES:
         if cy - d / 2 < -3.5:                                     # houses near the canal mirror their windows
             for k in range(int(w // 1.9)):
                 xx = cx - w / 2 + (k + 0.5) * w / int(w // 1.9)
                 for j in range(3):
-                    quad_up(r, xx - 0.3 + j * .05, -6.6 - j * 0.5, xx + 0.3 - j * .05, -6.5 - j * 0.5, L.WATER_Z + 0.02, 'reflect')
+                    quad_up(r, xx - 0.3 + j * .05, -6.6 - j * 0.5, xx + 0.3 - j * .05, -6.5 - j * 0.5, L.WATER_Z + 0.07, 'reflect')
 
 
 # ---- the troupe ---------------------------------------------------------------------------------------------------
@@ -451,9 +464,10 @@ def troupe(t):
             if k == L.DRAGON_SEGMENTS - 1:
                 prism(d, [(-0.03, 0.5, 0.0), (-0.03, 1.05, 0.35), (-0.03, 1.0, -0.2)], (0.06, 0, 0), 'gold')
         c = t.mesh(f'Carrier{k}', at(f'Carrier{k}'))
-        figure(c, (0.32, 0.05, 0), 'yellow', 'red', arms=False)
-        bar(c, (0.18, 0.0, 1.25), (0.04, 0.0, 1.0), 0.09, 'yellow')
-        bar(c, (0.46, 0.0, 1.25), (0.08, -0.05, 1.12), 0.09, 'yellow')
+        # each carrier walks on the inner side of its pole, so the team clears the bay's posts going in and out
+        figure(c, (-0.32, 0.05, 0), 'yellow', 'red', arms=False)
+        bar(c, (-0.18, 0.0, 1.25), (-0.04, 0.0, 1.0), 0.09, 'yellow')
+        bar(c, (-0.46, 0.0, 1.25), (-0.08, -0.05, 1.12), 0.09, 'yellow')
     # the lions: a two-person costume body and a head that nods and shakes
     for act, body, trim in (('LionL', 'lionred', 'liongold'), ('LionR', 'liongold', 'lionred')):
         m = t.mesh(act, at(act))
