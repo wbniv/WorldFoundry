@@ -262,8 +262,8 @@ Will, 2026‑12‑02:
 **Cuts and simplifications**
 
 - **Sound is not built.** The engine can play a sound from a script (`EMAILBOX_SOUND` on an actor, `SfxLibrary::Play`), but it loads sounds only from paths hard-coded in `game.cc` (the Q\*bert effects), never from a level or from `cd.iff`. A per-level sound bank is an engine change; no village has audio yet, and a Sound setting that does nothing would be a trap, so there is none. Open item.
-- **Walking is a glide with a bob.** The yaks and villagers are single rigid models: their legs do not swing. Articulated legs would need a pivoted actor per leg.
-- **Cymbals, a prayer wheel driven by the water wheel, and a villager spinning the wheels** are not built.
+- ~~**Walking is a glide with a bob.**~~ Third pass: every walking yak (stable, caravan, pack) has a front and a rear leg pair, and the herder and villagers a leg each, pivoted at the hip and swung by the director from the distance walked.
+- ~~**Cymbals, a prayer wheel driven by the water wheel, and a villager spinning the wheels**~~ Third pass: a cymbal player joins the drummer (`:00`, `:30`); a prayer drum sits on the water wheel's own axle; each villager passing a prayer wheel sets it spinning one full turn.
 - **The caravan lap shot** is the Journey itself: the camera passes over the bridge when the caravan is on it, and no separate shot is cut.
 - **The painted dusk is a different painting from the day panorama** (same horizon and scale, different peaks), so the crossfade is a dissolve between two skies, not a relight.
 - **The village is still simple boxes.**
@@ -271,7 +271,7 @@ Will, 2026‑12‑02:
 ### Open items
 
 1. Sound (engine: a per-level sound bank).
-2. Articulated legs; cymbals; the water wheel driving a prayer wheel; a villager setting the wheels spinning.
+2. ~~Articulated legs; cymbals; the water wheel driving a prayer wheel; a villager setting the wheels spinning.~~ Done in the third pass (below). Legs are paired (front pair against rear pair), not four independent legs.
 3. An art review of the box village and of the route; flags are not part of the clearance check.
 4. **Cultural review** of the dancers, masks and horns by someone who knows the tradition, before any wider release (still outstanding).
 5. A realistic-materials variant (TODO).
@@ -306,3 +306,21 @@ Steps are the plan’s own, numbered as in **Verification** above.
 - **Tablet** (`tablet-lenovo-tab-p11-pro-19a57145`): installed (`J‑7bb6e0213185`, ready). `screensaver:show` with a level is rejected for the tablet, so its frames were not watched.
 - **Pixel** (`phone-pixel-8-pro`): the first APK of the day is on it (`J‑7940e8e4aab8`, after it was unlocked), but the phone then left the network (Wireless debugging not advertising; last seen charging at 72 %), so `gompa2` is **not** on it. `task chromecast:readd DEVICE=phone-pixel-8-pro` once it is back, then the install; the queued install job `bsfyxtxpq` was waiting on it.
 - **cast2** (`chromecast-test-02`): still offline (`readd` ends `ambiguous-endpoint`: Wireless debugging is not advertising, but the device answers on the network). It needs Wireless debugging turned on at the device, then `task chromecast:readd DEVICE=chromecast-test-02` and the install.
+
+### Third pass: legs, cymbals, mill drum, spinning wheels (2026‑12‑02)
+
+Will: “finish all level animations, deploy everywhere”. Commits `ac4709167` (level) and `3afde1452` (bundle).
+
+1. `bash wflevels/monastery_village/build.sh`: **PASS** (standalone rebuilt; clearance passes inside the generator).
+2. `python3 tests/verify_monastery_village_forth.py`: **PASS**, `3777 frames; worst position 0.865 mm, rotation 3.60e-05 rev; 0 mismatches` (the new leg, cymbal, mill and wheel writes are in the compared programme). `python3 -m pytest -q tests/test_monastery_village.py`: `8 passed`. `timeline.selftest()` now also asserts: the stable yak's legs swing while it walks and are still in the stable, front and rear pairs are opposite, the cymbals open wider than 0.7 m and close below 0.3 m, the mill drum turns with the water wheel, and the wheel push is within two turns.
+3. Desktop captures (container, xvfb): caravan crossing at `10:18:30` (legs on the three yaks and the herder, attached to the bodies), `10:30:04` (drummer with cymbal player), `12:00:07` (the mill drum on the water wheel, bottom right).
+4. **Gate 2 on cast1 (60 fps display)**, one-level probe APK (the real APK with a one-level bundle and `--frame-profile`; same method as before), 100 s runs:
+
+| | fps median (min–max) | CPU ms a frame, p50 | app memory (PSS) |
+|---|--:|--:|--:|
+| German village | 59.9 | 19.6 | 155.6 MB |
+| Cloudgate Gompa, third pass, Journey (`J‑4385e5e9920d`) | **59.9** (59.6–60.0) | **11.3** | **83.7 MB** |
+| Cloudgate Gompa across `17:00` (hour show, 110 s from 16:59:25, `J‑03ca92ad2c1c`) | **59.9** (59.7–60.0) | **11.0–11.5** (p95 12.4–13.0, max 17 ms) | not recorded |
+
+**PASS** (no worse than the German village). The new legs, cymbals and drum cost about 2.5 ms of CPU a frame (8.8 ms before this pass).
+5. **Deployed** (APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa3-3afde1452.apk`, sha256 `01157ef8…`, built from a clean worktree of `3afde1452`; its `assets/cd.iff` equals `wflevels/clocks-cd.iff`, sha256 `cebbae7e…`; `levels.manifest` ends `monastery_village`, `lantern_bridge`; the bundle now has 18 entries because Lantern Bridge was appended by another session): cast1 `J‑bdbb5e1cd737`, tablet `J‑6d28f5cfcf0a`, **Pixel `J‑6a124aefb14b`** (all ready). **cast2** is still offline: `readd` ends `ambiguous-endpoint` (Wireless debugging is not advertising; it needs turning on at the device).

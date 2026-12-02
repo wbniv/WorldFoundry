@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1646201ca) | Cloudgate Gompa: second-pass plan results, cast1 gate 2 PASS (59.9 fps), HOWTO pitfalls |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/216486fb1) | Monastery plan: record packaging and device results; HOWTO known gap note |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a4caad986) | Build Cloudgate Gompa, the Himalayan monastery cuckoo village (first release) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/fbda83bd3) | Monastery plan: record Will's answers; add snow setting and realistic-version TODO |
@@ -10,6 +11,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+1646201ca	author	Will Norris
+1646201ca	added	53
+1646201ca	deleted	24
+1646201ca	files	1
+1646201ca	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 216486fb1	author	Will Norris
 216486fb1	added	9
 216486fb1	deleted	0
