@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
 from clock_mesh import Mesh  # noqa: E402
 import layout as L  # noqa: E402
+import yaks  # noqa: E402
 
 TAU = math.tau
 
@@ -19,8 +20,8 @@ class Town:
     def __init__(self):
         self.models = {}
 
-    def mesh(self, name, at=(0, 0, 0), visibility=1):
-        m = Mesh(name)
+    def mesh(self, name, at=(0, 0, 0), visibility=1, kind=Mesh):
+        m = kind(name)
         self.models[name] = (m, tuple(at), visibility)
         return m
 
@@ -242,27 +243,13 @@ def horn(t, name):
     along_x(m, d * L.HORN_LEN * .92, d * L.HORN_LEN, 0, 0, .2, .52, 'gold')
 
 
-def yak(t, name, scale=1.0, visibility=1, legs=True):
-    """A yak about its ground-contact centre, facing -y; the head is a second model pivoting at the neck."""
-    m = t.mesh(name, visibility=visibility)
-    s = scale
-    ellipsoid(m, (0, 0, .95 * s), (.55 * s, .95 * s, .5 * s), 'yak', 10, 6)
-    ellipsoid(m, (0, .1 * s, .5 * s), (.62 * s, .9 * s, .28 * s), 'yakpale', 10, 4)             # the shaggy skirt
-    ellipsoid(m, (0, -.3 * s, 1.35 * s), (.38 * s, .45 * s, .3 * s), 'yak', 8, 5)                # the hump
-    if legs:
-        for sx in (-.3, .3):
-            for sy in (-.55, .6):
-                m.column_z(sx * s, sy * s, 0, .6 * s, .1 * s, 'yak', 6)
-    box(m, -.03 * s, .88 * s, .75 * s, .03 * s, .98 * s, 1.15 * s, 'yak')                         # the tail
-    h = t.mesh(name + 'Head', (0, -.85 * s, 1.15 * s), visibility)
-    ellipsoid(h, (0, -.15 * s, -.1 * s), (.24 * s, .3 * s, .24 * s), 'yak', 8, 5)
-    ellipsoid(h, (0, -.38 * s, -.18 * s), (.15 * s, .18 * s, .13 * s), 'yakpale', 6, 4)
-    for sx in (-1, 1):
-        box(h, sx * .22 * s, -.1 * s, .02 * s, sx * .4 * s, -.04 * s, .1 * s, 'horn')
-        box(h, sx * .38 * s, -.1 * s, .05 * s, sx * .43 * s, -.04 * s, .3 * s, 'horn')
-        box(h, sx * .2 * s, .0, -.08 * s, sx * .3 * s, .05 * s, -.02 * s, 'yakpale')
-    if name == 'Yak0':
-        ellipsoid(h, (0, -.05 * s, -.38 * s), (.07, .07, .09), 'bell', 6, 4)
+def yak(t, name, scale=1.0, visibility=1, legs=True, detail=2):
+    """A yak about its ground-contact centre, facing -y; the head is a second model pivoting at the neck (yaks.py)."""
+    rng = random.Random(sum(map(ord, name)))
+    m = t.mesh(name, visibility=visibility, kind=yaks.UVMesh)
+    yaks.build_body(m, scale, detail, rng, with_legs=legs)
+    h = t.mesh(name + 'Head', (0, -.85 * scale, 1.15 * scale), visibility, kind=yaks.UVMesh)
+    yaks.build_head(h, scale, detail, rng, bell=(name == 'Yak0'))
 
 
 def wheels(t):
@@ -341,25 +328,11 @@ def plume(t):
             ellipsoid(m, (1.1 * j, 0, .3 * j), (1.2, .8, .5), 'cloud', 8, 5)
 
 
-def walker_yak(t, name, scale=1.0, load=False, visibility=1):
+def walker_yak(t, name, scale=1.0, load=False, visibility=1, detail=2):
     """A yak that walks as one piece, head included (the head lowered a little, as it plods)."""
-    m = t.mesh(name, visibility=visibility)
-    s = scale
-    ellipsoid(m, (0, 0, .95 * s), (.55 * s, .95 * s, .5 * s), 'yak', 10, 6)
-    ellipsoid(m, (0, .1 * s, .5 * s), (.62 * s, .9 * s, .28 * s), 'yakpale', 10, 4)
-    ellipsoid(m, (0, -.3 * s, 1.35 * s), (.38 * s, .45 * s, .3 * s), 'yak', 8, 5)
-    box(m, -.03 * s, .88 * s, .75 * s, .03 * s, .98 * s, 1.15 * s, 'yak')
-    hx, hy, hz = 0, -.85 * s, 1.0 * s
-    ellipsoid(m, (hx, hy - .15 * s, hz - .1 * s), (.24 * s, .3 * s, .24 * s), 'yak', 8, 5)
-    ellipsoid(m, (hx, hy - .38 * s, hz - .18 * s), (.15 * s, .18 * s, .13 * s), 'yakpale', 6, 4)
-    for sx in (-1, 1):
-        box(m, sx * .22 * s, hy - .1 * s, hz + .02 * s, sx * .4 * s, hy - .04 * s, hz + .1 * s, 'horn')
-        box(m, sx * .38 * s, hy - .1 * s, hz + .05 * s, sx * .43 * s, hy - .04 * s, hz + .3 * s, 'horn')
-    if load:
-        box(m, -.5 * s, -.35 * s, 1.3 * s, .5 * s, .45 * s, 1.75 * s, 'red')
-        box(m, -.5 * s, -.35 * s, 1.75 * s, .5 * s, .45 * s, 1.85 * s, 'gold')
-        box(m, -.55 * s, -.3 * s, 1.0 * s, -.4 * s, .4 * s, 1.3 * s, 'blue')
-        box(m, .4 * s, -.3 * s, 1.0 * s, .55 * s, .4 * s, 1.3 * s, 'blue')
+    rng = random.Random(sum(map(ord, name)))
+    m = t.mesh(name, visibility=visibility, kind=yaks.UVMesh)
+    yaks.build_body(m, scale, detail, rng, load_on=load, head_at=(0, -.85, 1.0), bell=load and name == 'CaravanYak0')
 
 
 def person(t, name, hat='roofred', basket=False, visibility=1):
@@ -385,13 +358,12 @@ def vulture(t, i):
 
 
 
-def yak_legs(t, name, scale, visibility):
+def yak_legs(t, name, scale, visibility, detail=2):
     """A walking yak's legs as two pairs, each a model pivoting about the hip line (pitched by the director)."""
-    s = scale
+    rng = random.Random(sum(map(ord, name)) + 7)
     for tag, sy in (('F', -.55), ('R', .6)):
-        m = t.mesh(f'{name}Legs{tag}', (0, sy * s, L.YAK_HIP * s), visibility)
-        for sx in (-.3, .3):
-            m.column_z(sx * s, 0, -L.YAK_HIP * s, 0, .1 * s, 'yak', 6)
+        m = t.mesh(f'{name}Legs{tag}', (0, sy * scale, L.YAK_HIP * scale), visibility, kind=yaks.UVMesh)
+        yaks.build_leg_pair(m, scale, sy, detail, rng)
 
 
 def person_legs(t, name, visibility):
@@ -444,7 +416,7 @@ def build():
     yak(t, 'Yak0', 1.3, legs=False)
     yak_legs(t, 'Yak0', 1.3, 1)
     for i, (_, _, _, _, s) in enumerate(L.HERD):
-        yak(t, f'HerdYak{i}', s)
+        yak(t, f'HerdYak{i}', s, detail=1)
     snow(t)
     smoke(t)
     lamps(t)

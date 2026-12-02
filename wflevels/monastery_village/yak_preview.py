@@ -1,0 +1,132 @@
+"""Render close-ups of the Gompa yaks with Cycles (CPU) so their modelling and texture can be judged without the engine.
+
+    bash wflevels/monastery_village/yak_preview.sh OUT_PREFIX     (runs this in the Blender container)
+
+Three yaks stand side by side as the level builds them: the stable yak (static body, head pivot, leg pairs), a caravan yak
+with its load, and a herd yak. Two cameras: a three-quarter view of all three, and a head-on close-up of the stable yak.
+"""
+import math
+import os
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Vector
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / 'clock_common')]
+if os.environ.get('YAK_SRC'):            # render an older town.py (the 'before' pictures)
+    sys.path.insert(0, os.environ['YAK_SRC'])
+import layout as L  # noqa: E402
+from town import build  # noqa: E402
+from materials import SIZE, pixels, uv_material  # noqa: E402
+
+OUT = Path(os.environ.get('YAK_OUT', '/tmp/yak'))
+bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def image_material(name, img):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = img
+    tex.interpolation = 'Linear'
+    mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    mat.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value = .9
+    return mat
+
+
+atlas = bpy.data.images.new('gompa.tga', width=SIZE, height=SIZE, alpha=False)
+atlas.pixels.foreach_set(pixels())
+mats = [image_material('atlas', atlas)]
+town = build()
+if hasattr(town.models['Yak0'][0], 'uvs'):          # the painted yak sheet, when the yaks have their own UVs
+    import yaktex
+    yak_img = bpy.data.images.new('yak.tga', width=yaktex.W, height=yaktex.H, alpha=False)
+    yak_img.pixels.foreach_set(yaktex.pixels())
+    mats = [image_material('yak', yak_img), image_material('yakfur', yak_img)]
+
+
+
+def convert(name, m, at, rot=0.0, scale=1.0):
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(m.vertices, [], m.faces)
+    mesh.update()
+    uv = mesh.uv_layers.new(name='UVMap')
+    explicit = hasattr(m, 'uvs')
+    for k, (poly, color) in enumerate(zip(mesh.polygons, m.colors)):
+        if explicit:
+            poly.material_index = m.slots[k]
+            for i, (u, v) in zip(poly.loop_indices, m.uvs[k]):
+                uv.data[i].uv = (u, 1 - v)
+        else:
+            axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
+            axes.sort()
+            coords = [tuple(m.vertices[mesh.loops[i].vertex_index][j] for j in axes) for i in poly.loop_indices]
+            low = tuple(map(min, zip(*coords)))
+            high = tuple(map(max, zip(*coords)))
+            for i, p in zip(poly.loop_indices, coords):
+                u, v = ((p[j] - low[j]) / max(.0001, high[j] - low[j]) for j in (0, 1))
+                au, av = uv_material(color, u, v)
+                uv.data[i].uv = (au, av)         # the atlas is painted bottom-up; the engine flips it back, Blender does not
+    for mat in mats:
+        mesh.materials.append(mat)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = at
+    obj.rotation_euler = (0, 0, math.tau * rot)
+    return obj
+
+
+def place(prefix, at, scale):
+    """Add a yak's models about `at`, facing the camera (-y)."""
+    for name in (prefix, prefix + 'Head', prefix + 'LegsF', prefix + 'LegsR'):
+        if name in town.models:
+            m, origin, _ = town.models[name]
+            convert(name, m, tuple(o + a for o, a in zip(origin, at)))
+    return at
+
+
+for prefix, at in (('Yak0', (-3.2, 0, 0)), ('CaravanYak0', (0, 0, 0)), ('HerdYak0', (3.2, 0, 0))):
+    place(prefix, at, 1)
+
+floor = bpy.data.meshes.new('floor')
+floor.from_pydata([(-12, -12, 0), (12, -12, 0), (12, 12, 0), (-12, 12, 0)], [], [(0, 1, 2, 3)])
+fo = bpy.data.objects.new('floor', floor)
+bpy.context.scene.collection.objects.link(fo)
+fm = bpy.data.materials.new('snow')
+fm.use_nodes = True
+fm.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (.82, .84, .88, 1)
+floor.materials.append(fm)
+
+sc = bpy.context.scene
+sc.render.engine = 'CYCLES'
+sc.cycles.device = 'CPU'
+sc.cycles.samples = int(os.environ.get('YAK_SAMPLES', '48'))
+sc.cycles.use_denoising = False
+sc.render.resolution_x, sc.render.resolution_y = 1280, 720
+sc.world = bpy.data.worlds.new('w')
+sc.world.use_nodes = True
+bg = sc.world.node_tree.nodes['Background']
+bg.inputs['Color'].default_value = (.62, .72, .9, 1)
+bg.inputs['Strength'].default_value = 1.1
+sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN'))
+sun.data.energy = 3.2
+sun.rotation_euler = (math.radians(55), 0, math.radians(-35))
+sc.collection.objects.link(sun)
+
+
+def shoot(tag, eye, target, lens=40):
+    cam = bpy.data.objects.new('cam' + tag, bpy.data.cameras.new('cam' + tag))
+    cam.data.lens = lens
+    sc.collection.objects.link(cam)
+    cam.location = eye
+    cam.rotation_euler = (Vector(target) - Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
+    sc.camera = cam
+    sc.render.filepath = f'{OUT}-{tag}.png'
+    bpy.ops.render.render(write_still=True)
+
+
+shoot('line', (-4.5, -7.2, 2.6), (0, 0, .95), 32)
+shoot('stable', (-3.2 - 1.6, -3.6, 1.6), (-3.2, -.3, 1.05), 40)
+shoot('caravan', (2.6, -3.2, 1.8), (0, 0, 1.0), 40)

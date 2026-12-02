@@ -22,6 +22,7 @@ import timeline as tl  # noqa: E402
 import director  # noqa: E402
 from town import build  # noqa: E402
 from materials import COLORS, SIZE, pixels, uv_material  # noqa: E402
+import yaktex  # noqa: E402
 from clearance import check  # noqa: E402
 import sky_dome  # noqa: E402
 import wf_blender  # noqa: E402
@@ -49,6 +50,25 @@ def textured(name, double=True, **flags):
     return mat
 
 
+yak_image = bpy.data.images.new('yak.tga', width=yaktex.W, height=yaktex.H, alpha=False)
+yak_image.pixels.foreach_set(yaktex.pixels())
+yak_image.filepath_raw = str(HERE / 'yak.tga')
+yak_image.file_format = 'TARGA_RAW'
+yak_image.save()
+
+
+def yak_material(name, double):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = yak_image
+    mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    mat['wf_double_sided'] = double
+    return mat
+
+
+yak_solid = yak_material('Yak', False)             # the yaks' solid parts, wound outward
+yak_fur = yak_material('Yak-fur', True)            # loose fur locks: seen from both sides
 material = textured('Gompa', double=False)        # solid models are wound outward: single-sided saves fill rate on the Chromecast
 flat = textured('Gompa-flat')                      # models made of loose flat faces: wings
 
@@ -105,9 +125,18 @@ for name, (m, at, cell) in town.models.items():
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall'))
-    mesh.materials.append(flat if name.startswith(('Vulture', 'WaterWheel')) else glow if lit else cloud if (name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray')) and name != 'CloudSea') else material)
+    explicit = hasattr(m, 'uvs')                       # the yaks carry their own UVs into the yak sheet
+    plain = flat if name.startswith(('Vulture', 'WaterWheel')) else glow if lit else cloud if (
+        name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray')) and name != 'CloudSea') else material
+    for mat in ((yak_solid, yak_fur) if explicit else (plain,)):
+        mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name='UVMap')
-    for poly, color in zip(mesh.polygons, m.colors):
+    for k, (poly, color) in enumerate(zip(mesh.polygons, m.colors)):
+        if explicit:
+            poly.material_index = m.slots[k]
+            for i, (u, v) in zip(poly.loop_indices, m.uvs[k]):
+                uv.data[i].uv = (u, 1 - v)
+            continue
         axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
         axes.sort()
         coords = [tuple(m.vertices[mesh.loops[i].vertex_index][j] for j in axes) for i in poly.loop_indices]
