@@ -130,3 +130,5 @@ def shoot(tag, eye, target, lens=40):
 shoot('line', (-4.5, -7.2, 2.6), (0, 0, .95), 32)
 shoot('stable', (-3.2 - 1.6, -3.6, 1.6), (-3.2, -.3, 1.05), 40)
 shoot('caravan', (2.6, -3.2, 1.8), (0, 0, 1.0), 40)
+shoot('top', (-3.2 + 1.5, -6.5, 6.5), (-3.2, 0, .9), 32)          # from above, as the hour-call camera sees the stable yak
+shoot('close', (-3.2 - 3.4, -3.8, 1.5), (-3.2, -.2, 1.3), 40)       # the close shot's low three-quarter view of the head

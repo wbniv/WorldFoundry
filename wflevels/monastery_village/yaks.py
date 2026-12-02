@@ -180,29 +180,61 @@ def torso(m, T, detail):
 
 
 # ---- fur strips ---------------------------------------------------------------------------------------------------
-def tuft(m, T, top, width, length, out, rng, segments=2, region='skirt', along=(0, 1, 0), slot=FUR):
-    """A drooping fur lock: a tapering strip from `top` (its middle edge), `length` down, bowed `out` (x, y) at the tip."""
+def tuft(m, T, top, width, length, out, rng, segments=2, region='skirt', along=(0, 1, 0), slot=FUR, cross=False):
+    """A drooping fur lock: a tapering strip from `top` (its middle edge), `length` down, bowed `out` (x, y) at the tip.
+    With `cross` a second strip at right angles makes it a lock with body, which still reads when seen edge-on from above."""
     ax, ay, az = along
     uf = rng.uniform(0, .93)
     uw = .06
-    rows = []
-    for r in range(segments + 1):
-        f = r / segments
-        w = width * (1 - .78 * f * f)
-        drop = length * f
-        bow = f * f
-        cx, cy, cz = top[0] + out[0] * bow, top[1] + out[1] * bow, top[2] - drop
-        rows.append(((cx - ax * w / 2, cy - ay * w / 2, cz), (cx + ax * w / 2, cy + ay * w / 2, cz)))
-    for r in range(segments):
-        a0, b0 = rows[r]
-        a1, b1 = rows[r + 1]
-        uvs = [uvr(region, uf, r / segments), uvr(region, uf + uw, r / segments),
-               uvr(region, uf + uw, (r + 1) / segments), uvr(region, uf, (r + 1) / segments)]
-        m.uface([T(*b0), T(*a0), T(*a1), T(*b1)], uvs, slot)
+    directions = [(ax, ay, 0.0)]
+    if cross:
+        directions.append((-ay, ax, 0.0) if (ax or ay) else (1.0, 0.0, 0.0))
+        if not (ax or ay):
+            directions[0] = (0.0, 1.0, 0.0)
+    for di, (dx, dy, dz) in enumerate(directions):
+        rows = []
+        for r in range(segments + 1):
+            f = r / segments
+            w = width * (1 - .78 * f * f) * (1 if di == 0 else .8)
+            drop = length * f
+            bow = f * f
+            cx, cy, cz = top[0] + out[0] * bow, top[1] + out[1] * bow, top[2] - drop
+            rows.append(((cx - dx * w / 2, cy - dy * w / 2, cz), (cx + dx * w / 2, cy + dy * w / 2, cz)))
+        for r in range(segments):
+            a0, b0 = rows[r]
+            a1, b1 = rows[r + 1]
+            uvs = [uvr(region, uf, r / segments), uvr(region, uf + uw, r / segments),
+                   uvr(region, uf + uw, (r + 1) / segments), uvr(region, uf, (r + 1) / segments)]
+            m.uface([T(*b0), T(*a0), T(*a1), T(*b1)], uvs, slot)
+
+
+def drape(m, T, detail):
+    """A continuous apron of hair under the locks, hanging from the flank and flaring to near the ground, so the skirt has a
+    mass when seen from above and the gaps between locks show fur rather than the bare torso."""
+    count = 14 if detail >= 2 else 7
+    phis = (.55, .1, -.45) if detail >= 2 else (.35, -.4)
+    for side in (-1, 1):
+        prev = None
+        for k in range(count + 1):
+            y = .86 - k * (1.7 / count)
+            pts = []
+            for ang in phis:
+                phi = ang if side > 0 else math.pi - ang
+                x, _, z = surface(y, phi, detail, .045)
+                pts.append((x, y, z))
+            x, _, z = pts[-1]
+            pts.append((x + side * .2, y, .16))                   # the hem: out and down, nearly to the ground
+            if prev is not None:
+                for f in range(len(pts) - 1):
+                    uvs = [uvr('skirt', (k - 1) / count * .9, f / (len(pts) - 1)), uvr('skirt', k / count * .9, f / (len(pts) - 1)),
+                           uvr('skirt', k / count * .9, (f + 1) / (len(pts) - 1)), uvr('skirt', (k - 1) / count * .9, (f + 1) / (len(pts) - 1))]
+                    m.uface([T(*prev[f]), T(*pts[f]), T(*pts[f + 1]), T(*prev[f + 1])], uvs, FUR)
+            prev = pts
 
 
 def skirt(m, T, detail, rng):
     """Three rows of drooping locks along each flank, reaching almost to the ground."""
+    drape(m, T, detail)
     layers = (.25, -.15, -.55, -.95) if detail >= 2 else (0, -.7)
     count = 18 if detail >= 2 else 8
     seg = 2 if detail >= 2 else 1
@@ -214,13 +246,15 @@ def skirt(m, T, detail, rng):
                 phi = ang if side > 0 else math.pi - ang
                 x, _, z = surface(y, phi, detail, .02 + .03 * li)
                 length = max(.3, z - rng.uniform(.1, .26)) * (1 - .04 * li)
-                tuft(m, T, (x, y, z), .13 * (1 + .1 * li), length, (side * rng.uniform(.03, .16), rng.uniform(-.09, .09)), rng, seg)
+                flare = 1 + .55 * li
+                tuft(m, T, (x, y, z), .13 * (1 + .1 * li), length, (side * rng.uniform(.03, .16) * flare, rng.uniform(-.09, .09)), rng, seg,
+                     cross=detail >= 2)
     # brisket and rump
     for y, sy in ((-.86, -1), (.92, 1)):
         for ix in range(5 if detail >= 2 else 3):
             x = (ix - (4 if detail >= 2 else 2) / 2) * .13
             z = torso_at(y, detail)[1] - .15
-            tuft(m, T, (x, y + sy * .02, z), .16, rng.uniform(.4, .6), (rng.uniform(-.03, .03), sy * .08), rng, seg, along=(1, 0, 0))
+            tuft(m, T, (x, y + sy * .02, z), .16, rng.uniform(.4, .6), (rng.uniform(-.03, .03), sy * .08), rng, seg, along=(1, 0, 0), cross=detail >= 2)
 
 
 def mane(m, T, detail, rng):
@@ -230,7 +264,7 @@ def mane(m, T, detail, rng):
         for side in (-1, 1):
             phi = math.radians(60) if side > 0 else math.radians(120)
             x, _, z = surface(y, phi, detail, .01)
-            tuft(m, T, (x, y, z), .2, rng.uniform(.4, .6), (side * .09, 0), rng, 2 if detail >= 2 else 1)
+            tuft(m, T, (x, y, z), .2, rng.uniform(.4, .6), (side * .09, 0), rng, 2 if detail >= 2 else 1, cross=detail >= 2)
 
 
 def tail(m, T, detail, rng):

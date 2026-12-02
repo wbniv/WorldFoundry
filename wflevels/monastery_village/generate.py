@@ -135,7 +135,7 @@ for name, (m, at, cell) in town.models.items():
         if explicit:
             poly.material_index = m.slots[k]
             for i, (u, v) in zip(poly.loop_indices, m.uvs[k]):
-                uv.data[i].uv = (u, 1 - v)
+                uv.data[i].uv = (u, v)
             continue
         axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
         axes.sort()

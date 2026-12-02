@@ -77,6 +77,8 @@ FLAG_COLOURS = ('flagblue', 'flagwhite', 'flagred', 'flaggreen', 'flagyellow')
 FRONT = (7.0, -34.0, 12.0, 7.0, 11.0, 22.0)
 # The hour call: the camera pushes in on the stable yak (it stands at x 13.8 after stepping out) while it calls.
 YAK_SHOT = (10.0, -4.5, 25.4, 12.8, 5.5, 19.3)
+# ... and lands on a closer, low three-quarter view of the head, horns, ruff and bell for the first calls.
+YAK_CLOSE = (11.9, 9.2, 20.4, 12.6, 5.5, 19.4)
 SHOTS = {15: (7.0, -9.0, 22.5, 7.0, 11.0, 26.0), 30: (7.0, -7.5, 22.0, 7.0, 7.0, 23.0),
          45: (7.0, -8.0, 21.5, 7.0, 6.0, 22.0)}
 JOURNEY = [

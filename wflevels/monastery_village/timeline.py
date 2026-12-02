@@ -67,6 +67,7 @@ def chain(var, values, edges):
 
 
 OPEN = .22                      # the door leaves swing 79 degrees
+YAK_ARCH = 24.0                  # the hour dolly's extra height at mid-flight (4 x 6 m), to clear the wheel row
 YAK_OUT = 3.2                   # how far the stable yak walks out
 CARAVAN_SECONDS = 56.0          # a crossing of the bridge
 PACK_UP, PACK_REST, PACK_DOWN = 70.0, 25.0, 70.0
@@ -488,8 +489,14 @@ def program():
     set_('qn', ite(tq < 450, P.var('qi'), fmod(P.var('qi') + 1, 4)))
     qn = P.var('qn')
     set_('shotw', ite(tq < 450, 1 - sm((tq - H) / L.SHOT_RELEASE), sm((tq - (900 - L.SHOT_LEAD)) / L.SHOT_LEAD)))
-    # the hour call: push in on the stable yak from its first call to its last, then ease back to the wide view
-    set_('push', ite(show, sm(t / 11.0) * (1 - sm((t - ite(n * L.YAK_CALL_GAP < 11.5, L.YAK_CALL_FIRST + n * L.YAK_CALL_GAP, 12.5)) / 11.0)), 0))
+    # the hour call: the camera eases in on the stable yak from the last seconds before the hour, to a raised shot over the
+    # courtyard and then a close low three-quarter view of its head for the first calls, then eases back to the wide view
+    set_('th', ite(t > 3500, t - 3600, t))
+    th = P.var('th')
+    set_('tout', ite(n * L.YAK_CALL_GAP < 8.5, 9.0, ite(n * L.YAK_CALL_GAP < 9.5, L.YAK_CALL_FIRST + n * L.YAK_CALL_GAP, 10.0)))
+    active = (th > -20) & (th < SHOW)
+    set_('push', ite(active, sm((th + 18) / 20.0) * (1 - sm((th - P.var('tout')) / 13.5)), 0))
+    set_('close', ite(active, sm((th + 6) / 10.0), 0))
     still = prop(None, 'Camera motion', 0)
     coefs = [coefficients(i) for i in range(legs)]
     names = ('x', 'y', 'z')
@@ -498,7 +505,8 @@ def program():
         for ci in range(4):
             cub.append(chain(U, [coefs[i][k][ci] for i in range(legs)], tau[1:legs]))
         journey = ((cub[0] * uu + cub[1]) * uu + cub[2]) * uu + cub[3]
-        shot = ite(qn < .5, L.FRONT[k] + (L.YAK_SHOT[k] - L.FRONT[k]) * P.var('push'), ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
+        arch = YAK_ARCH * P.var('push') * (1 - P.var('push')) if k == 2 else 0      # the dolly arcs over the courtyard's front wheel row
+        shot = ite(qn < .5, L.FRONT[k] + (L.YAK_SHOT[k] + (L.YAK_CLOSE[k] - L.YAK_SHOT[k]) * P.var('close') - L.FRONT[k]) * P.var('push') + arch, ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
         pose = journey + (shot - journey) * P.var('shotw')
         if k == 2:
             pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
@@ -573,8 +581,10 @@ def selftest():
     assert math.dist(cam(10, 0, 25), fr[:3]) < 1e-3 and math.dist(cam(10, 7, 0), fr[:3]) > 1
     assert math.dist(cam(10, 7, 0, still=1), fr[:3]) < 1e-6
     # the hour call: the camera pushes in on the stable yak while it calls, and is back at the wide view afterwards
-    assert math.dist(cam(10, 0, 8), L.YAK_SHOT[:3]) < math.dist(cam(10, 0, 8), fr[:3]) and math.dist(cam(10, 0, 0), fr[:3]) < 1e-6
-    assert math.dist(cam(12, 0, 12), L.YAK_SHOT[:3]) < .1 * math.dist(fr[:3], L.YAK_SHOT[:3]) and math.dist(cam(12, 0, 25.9), fr[:3]) < 1e-3
+    assert math.dist(cam(10, 0, 0), L.YAK_SHOT[:3]) < math.dist(cam(10, 0, 0), fr[:3])          # already easing in at the hour
+    for hour in (12, 13, 3):                                         # the close shot is reached by 5 s, however many calls
+        assert math.dist(cam(hour, 0, 5), L.YAK_CLOSE[:3]) < 1e-6, hour
+    assert math.dist(cam(12, 0, 25.9), fr[:3]) < 1e-3 and math.dist(cam(1, 0, 25.9), fr[:3]) < 1e-3
     assert math.dist(cam(10, 15, 3), L.SHOTS[15][:3]) < 1e-6
     # the temple doors open for a show or a solo that walks out, and are shut otherwise
     assert abs(frame(12, 0, 4.0)[0]['DoorL', 'c'] + OPEN) < 1e-6 and abs(frame(12, 0, 4.0)[0]['DoorR', 'c'] - OPEN) < 1e-6
@@ -639,6 +649,13 @@ def selftest():
         step = max(step, math.dist(prev, cur))
         prev = cur
     assert step < 0.5, step
+    for hour in (12, 1, 3):                                          # the hour call, from before the hour, for short and long counts
+        prev = cam(hour - 1, 59, 30.0)
+        for i in range(1, 700):
+            sec = 30.0 + i / 10
+            cur = cam(hour - 1, 59, sec) if sec < 60 else cam(hour, 0, sec - 60)
+            assert math.dist(prev, cur) < 0.5, (hour, sec, math.dist(prev, cur))
+            prev = cur
     print(f'timeline selftest: OK (closest dancers {near:.2f} m; dial {L.dial_fraction() * 100:.1f} % of picture height; '
           f'camera moves at most {step * 10:.2f} m/s)')
 
