@@ -373,3 +373,36 @@ Will: the yak call needs a push-in on the stable yak. During the hour show the c
 Before (same times, no push-in): ![The same times without the push-in](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-before-push-in.png)
 
 Checks: `timeline.selftest()` OK (camera moves at most 4.44 m/s, the push-in at the hour and back at the front view by `:25`); `verify_monastery_village_forth.py` 3777 frames, 0 mismatches; clearance 4.51 m. Still to try: a second, closer shot that the first call lands on.
+
+### Close second yak shot and fur volume (2026‑12‑02)
+
+Will asked for “a closer second shot on the stable yak, and the flat fur locks seen edge-on.” Commits `899c95395` (level) and `b6632fc12` (bundle).
+
+**Closer shot.** The hour call now starts easing the camera in 20 s before the hour, to the raised shot over the courtyard (`YAK_SHOT`) and on to a low three-quarter view of the stable yak’s head, horns, ruff and bell, 3.7 m away (`YAK_CLOSE`, 11.9, 9.2, 20.4 looking at 12.6, 5.5, 19.4). It is reached by 5 s, so the first calls are seen close, with the dancers turning behind the yak. From 10 s (earlier for short hours) it eases back over 13.5 s, arching over the courtyard’s front wheel row, and is at the front view again by 23.5 s. The camera never exceeds 5 m/s (`timeline.selftest()`: 4.96 m/s), and the hour paths for 12, 1, 3 and 6 calls are now part of the clearance check, from 12 s before the hour to the end of the show (`Journey clearance: 1.66 m minimum eye distance; 33282 near-plane samples clear`). The dial is readable at both ends of the hold (front view). The earlier tries are why the shot sits where it does: from the left the drummer and dancers filled the frame, and from the front the bunting string and stable roof hid the yak.
+
+![The hour call: 12:00:03, 12:00:08, 12:00:16, 12:00:22, 11:59:55 and 13:00:06](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-close-shot.png)
+
+**Fur volume.** From above the flank locks were edge-on strips that read as spikes. Each close yak now has a continuous apron of hair under its locks (it flares from the flank to near the ground), crossed locks (two strips at right angles) on the stable, caravan and pack yaks, and a flared lower skirt. Blender previews from above (`yak_preview.sh`, new `top` and `close` cameras):
+
+![From above, before](2026-12-02-himalayan-monastery-cuckoo-village/yaks/fur-top-before.png)
+![From above, after](2026-12-02-himalayan-monastery-cuckoo-village/yaks/fur-top-after.png)
+
+**A texture bug found on the way.** In the engine the yak sheet was sampled with V flipped: horns dark, locks striped with the blanket and brass tiles, the face the wrong tile (the Blender previews were right, which is why it went unseen). `generate.py` now writes the yaks’ UVs as the engine expects (V unchanged, not `1 − v`); the previews keep their own flip. Before (engine, 12:00:06) and after:
+
+![Engine, before the V fix](2026-12-02-himalayan-monastery-cuckoo-village/yaks/engine-close-texture-flipped.png)
+![Engine, after the V fix](2026-12-02-himalayan-monastery-cuckoo-village/yaks/engine-close-after.png)
+
+**Cost on cast1** (one-level probe APK `probe-monastery-fur.apk` with `--frame-profile`, 100 s Journey run, last 22 windows, the same method as before; this build also contains the prayer-wheel row and sightline changes of `c603504e4`):
+
+| | CPU ms a frame, median of p50 (p95) | frames a window | triangles drawn | app memory (PSS) |
+|---|--:|--:|--:|--:|
+| German village | 19.6 | | | 155.6 MB |
+| Third pass | 11.4 (13.5) | 150–221 | 10 250 | 83.7 MB |
+| Fourth pass, detailed yaks | 11.8–12.3 | | 14 100 | 93.5 MB |
+| **Now: close shot, fur volume, wheel row** | **13.7** (15.1; one 92 ms hitch window) | 187–232 | **16 500** | **106.4 MB** |
+
+About 2 ms more CPU a frame, 2 400 more drawn triangles and 13 MB more memory than the fourth pass, part of it the other session’s 25 prayer wheels. Still well inside the German village’s 19.6 ms and 156 MB, and the frame rate per window is unchanged. GPU time is not measured. Town triangles 41 634, 147 actors.
+
+**Checks.** `verify_monastery_village_forth.py`: 3777 frames, worst 0.865 mm, 0 mismatches. `timeline.selftest()` OK. The pytest file skips in the clean sparse worktree (it needs the built Rust tools); the earlier run in the full tree passed except the actor-map check, which was the other session’s in-progress state.
+
+**Still open on the yaks:** the legs swing in pairs; the far herd is seen only from the Journey’s farthest legs.

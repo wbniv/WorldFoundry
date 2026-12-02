@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/c8be43f76) | Gompa: the hour call pushes the camera in on the stable yak |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1c90546c3) | Gompa plan: the yaks as the stars, before and after, cast1 numbers |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f3c06f116) | Monastery plan: cast2 deploy deferred by Will |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/363ba602d) | Gompa plan: third pass results, cast1 gate 2, Pixel deployed |
@@ -14,6 +15,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+c8be43f76	author	Will Norris
+c8be43f76	added	10
+c8be43f76	deleted	0
+c8be43f76	files	1
+c8be43f76	body	The camera dollies from the front view to a raised shot over the courtyard\nwhile the yak calls, then eases back before the show ends (11 s in, 11 s out).\nThe yak shot joins the clearance check.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 1c90546c3	author	Will Norris
 1c90546c3	added	35
 1c90546c3	deleted	0
