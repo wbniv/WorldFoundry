@@ -105,6 +105,10 @@ def stair(t):
     wheels = t.mesh('WheelHousings')
     for x, y, z in L.WHEELS:
         box(wheels, x - .3, y - .3, z, x + .3, y + .3, z + .12, 'darkwood')
+    x0, y, z = L.COURT_WHEELS[0]
+    x1 = L.COURT_WHEELS[-1][0]
+    box(wheels, x0 - .34, y + .27, z, x1 + .34, y + .35, z + 1.1, 'darkwood')
+    box(wheels, x0 - .34, y - .35, z + 1.03, x1 + .34, y + .35, z + 1.12, 'roofred')
 
 
 def village(t):
@@ -290,16 +294,24 @@ def lamps(t):
 
 def waterfall(t):
     f = L.FALL
+    # Keep a continuous lip behind the falling streaks so their periodic
+    # wrap cannot expose the cliff at the top of the cascade.
+    lip = t.mesh('WaterfallLip')
+    lip.face([(f['x'] - f['w']/2, f['y'] + .04, f['z0']),
+              (f['x'] + f['w']/2, f['y'] + .04, f['z0']),
+              (f['x'] + f['w']/2, f['y'] + .04, f['z0'] - 2.4),
+              (f['x'] - f['w']/2, f['y'] + .04, f['z0'] - 2.4)], 'water')
     for g in range(L.FALL_GROUPS):
         m = t.mesh(f'Fall{g}', visibility=1)
         spacing, height = 2.4, 1.5
+        layer_y = f['y'] - .01 * (g + 1)
         for col in range(9):
             x = f['x'] - f['w'] / 2 + f['w'] * (col + .5) / 9 + (.05 if col % 2 else -.05)
             z = f['z0']
             k = col % 3
             while z - height > f['z1'] - 2.4:
-                m.face([(x - .08, f['y'], z), (x + .08, f['y'], z), (x + .08, f['y'], z - height + k * .2),
-                        (x - .08, f['y'], z - height + k * .2)], 'foam' if col % 2 else 'water')
+                m.face([(x - .08, layer_y, z), (x + .08, layer_y, z), (x + .08, layer_y, z - height + k * .2),
+                        (x - .08, layer_y, z - height + k * .2)], 'foam' if col % 2 else 'water')
                 z -= spacing
     cx, cy, cz, r = L.WATERWHEEL
     wh = t.mesh('WaterWheel', (cx, cy, cz))

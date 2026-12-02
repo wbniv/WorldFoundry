@@ -60,12 +60,16 @@ SNOW_GROUPS = 8
 SNOW_TOP, SNOW_FALL = 36.0, 40.0
 # The prayer-wheel bases sit on the upper stair landing (x -4.9..-.3,
 # y -.4..1.2, z 18), alongside the walking route.
-WHEELS = [(-4.5 + .75 * i, .7, 18.0) for i in range(5)]
+STAIR_WHEELS = [(-4.5 + .75 * i, .7, 18.0) for i in range(5)]
+# A longer row along the supported edge of the courtyard, as on monastery
+# circumambulation routes. Keep it below the performers' sightline.
+COURT_WHEELS = [(.25 + .75 * i, -.05, COURT_Z) for i in range(25)]
+WHEELS = STAIR_WHEELS + COURT_WHEELS
 
 # Flags: (x0, y0, z0, x1, y1, z1, sag); flags hang from the cord.
 STRINGS = [(2.6, 12.6, 35.2, -17.0, 6.0, 12.0, 1.6), (11.4, 12.6, 35.2, 26.0, 8.0, 20.0, 1.6),
            (-0.3, 11.0, 24.6, -13.0, 4.0, 11.5, 1.2), (15.0, 11.0, 24.6, 30.0, 7.0, 14.4, 1.2),
-           (0.0, 0.2, 21.0, 19.5, 0.2, 21.0, .6), (26.0, 6.0, 16.0, 49.0, 6.0, 20.2, 1.2)]
+           (0.0, 10.7, 23.0, 19.5, 10.7, 23.0, .6), (26.0, 6.0, 16.0, 49.0, 6.0, 20.2, 1.2)]
 FLAG_PITCH, FLAG_W, FLAG_H = .60, .52, .56
 FLAG_COLOURS = ('flagblue', 'flagwhite', 'flagred', 'flaggreen', 'flagyellow')
 
@@ -109,7 +113,7 @@ CARAVAN_CELL, PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, SMOKE_CELL, DIALLIT_CELL,
 SPLASH_CELL = 214
 
 # The bridge: its centre, so the whole deck can dip and sway as an actor about it.
-BRIDGE = {'x0': 25.5, 'x1': 37.0, 'y': 6.0, 'z': 12.6, 'sag': 1.0}
+BRIDGE = {'x0': 26.0, 'x1': 36.0, 'y': 6.0, 'z': 12.6, 'sag': 1.0}
 CARAVAN_YAKS = 3
 CARAVAN_GAP = 2.6                 # metres between yaks
 CARAVAN_X0, CARAVAN_X1 = 21.5, 38.0   # from the shoulder to the far rock face

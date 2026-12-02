@@ -390,8 +390,9 @@ def program():
                     sinr(P.var(f'vl{i}c')), cosr(P.var(f'vl{i}c')), P.var(f'vl{i}s') / .9, 1.0, sc_)
     # prayer wheels turn, and a villager passing sets each one spinning a full turn (so the pose is the same once they are gone)
     for i in range(len(L.WHEELS)):
-        push = sm((P.var('vl0s') - WHEEL_S[i]) / 1.2) + sm((P.var('vl1s') - WHEEL_S[i]) / 1.2)
-        w(f'Wheel{i}', 'c', (0.08 + 0.01 * i) * t + push)
+        push = (sm((P.var('vl0s') - WHEEL_S[i]) / 1.2) + sm((P.var('vl1s') - WHEEL_S[i]) / 1.2)
+                if i < len(L.STAIR_WHEELS) else 0)
+        w(f'Wheel{i}', 'c', (0.08 + 0.01 * (i % 4)) * t + push)
 
     # two vultures circle on the updraught by day; their periods divide an hour, so they never jump
     for i, ((vx, vy), r, vz, period) in enumerate(L.VULTURES):

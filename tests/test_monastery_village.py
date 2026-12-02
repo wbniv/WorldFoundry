@@ -31,6 +31,43 @@ def test_the_reference_model_checks_itself():
     tl.selftest()
 
 
+def test_prayer_wheels_rest_on_the_upper_landing():
+    layout = level_modules.load("monastery_village", "layout")
+    x0, x1, y0, y1, height = layout.LANDINGS[-1]
+    for x, y, z in layout.STAIR_WHEELS:
+        assert x0 <= x - .3 and x + .3 <= x1
+        assert y0 <= y - .3 and y + .3 <= y1
+        assert z == height
+    cx0, cy0, cx1, cy1 = layout.COURT
+    for x, y, z in layout.COURT_WHEELS:
+        assert cx0 <= x - .3 and x + .3 <= cx1
+        assert cy0 <= y - .3 and y + .3 <= cy1
+        assert z == layout.COURT_Z
+
+
+def test_bridge_meets_the_cliff_edges_and_flags_clear_the_dancers():
+    layout = level_modules.load("monastery_village", "layout")
+    shoulder, far_cliff = layout.ROCK[-3:-1]
+    assert layout.BRIDGE['x0'] == shoulder[2]
+    assert layout.BRIDGE['x1'] == far_cliff[0]
+    stage_flags = layout.STRINGS[4]
+    lowest_flag = min(stage_flags[2], stage_flags[5]) - stage_flags[6] - layout.FLAG_H
+    assert lowest_flag > layout.COURT_Z + 2.2
+    assert min(stage_flags[1], stage_flags[4]) > layout.DANCE_C[1] + 2.4
+
+
+def test_waterfall_has_a_stable_lip_and_separate_depth_layers():
+    layout, town = level_modules.load("monastery_village", "layout", "town")
+    scene = town.Town()
+    town.waterfall(scene)
+    lip = scene.models['WaterfallLip'][0]
+    assert min(v[2] for v in lip.vertices) <= layout.FALL['z0'] - 2.4
+    assert max(v[2] for v in lip.vertices) == layout.FALL['z0']
+    depths = [scene.models[f'Fall{i}'][0].vertices[0][1] for i in range(layout.FALL_GROUPS)]
+    assert len(set(depths)) == layout.FALL_GROUPS
+    assert max(depths) < min(v[1] for v in lip.vertices)
+
+
 def test_the_director_matches_the_reference_model_in_the_real_vm():
     import verify_monastery_village_forth as v
     with tempfile.TemporaryDirectory() as tmp:

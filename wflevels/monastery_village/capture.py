@@ -25,7 +25,7 @@ for i,stamp in enumerate(args.times):
     port=args.port+i
     env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
     cmd=[str(args.engine.resolve()),'-L'+str(ROOT/'wflevels/monastery_village-standalone.iff'),
-         '-rate20','-width=1280','-height=720','--no-fps',
+         '-rate20','-width=1280','-height=720','--property=MonasterySettings.Show framerate=1',
          '--vram-width=4096','--vram-height=2048',   # room for the skydome textures
          '--vram-slot-width=1024','--vram-slot-height=1024','--vram-perm-width=1024','--vram-perm-height=1024',
          '--debug-bind','127.0.0.1','--debug-port',str(port)]
