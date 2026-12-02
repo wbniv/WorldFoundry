@@ -132,6 +132,7 @@ def path_pose(P, tag, s):
     set_(tag + 'h', h)
 
 
+LIFT = .06                      # how high a swinging foot lifts, in metres at scale 1
 GAIT = .07                      # the swing of a yak's legs, in revolutions
 STRIDE = 1.5                    # metres in one gait cycle
 YAK_SY = {'F': -.55, 'R': .6}
@@ -153,16 +154,23 @@ mn_, mx_ = min, max
 WHEEL_S = [wheel_stair_distance(p) for p in L.WHEELS]
 
 
+YAK_LEGS = (('FL', -.3, -.55, 0.0), ('FR', .3, -.55, .5), ('RL', -.3, .6, .75), ('RR', .3, .6, .25))   # tag, x, y, phase lag
+                                                                                                          # (lateral-sequence walk)
+
+
 def yak_legs(P, body, s, bx, by, bz, c, csin, ccos, phase, amp, scale):
-    """Pose a walking yak's two leg pairs about its hips: the front and rear pairs swing against each other."""
+    """Pose a walking yak's four legs about their own hips in a lateral-sequence walk (LF, RH, RF, LH a quarter cycle apart);
+    each foot lifts while it swings forward."""
     w = P.write
-    for tag, sign in (('F', 1), ('R', -1)):
+    k = s * scale
+    for tag, sx, sy, lag in YAK_LEGS:
         name = f'{body}Legs{tag}'
-        off = YAK_SY[tag] * s * scale
-        w(name, 'x', bx - off * csin)
-        w(name, 'y', by + off * ccos)
-        w(name, 'z', bz + L.YAK_HIP * s * scale)
-        w(name, 'a', sign * GAIT * amp * sinr(phase))
+        w(name, 'x', bx + sx * k * ccos - sy * k * csin)
+        w(name, 'y', by + sx * k * csin + sy * k * ccos)
+        cyc = phase - lag
+        swing = -cosr(cyc)                                           # positive while the foot swings forward
+        w(name, 'z', bz + L.YAK_HIP * k + amp * LIFT * k * ite(swing > 0, swing, 0))
+        w(name, 'a', GAIT * amp * sinr(cyc))
         w(name, 'c', c)
         for cell in (3040, 3041, 3042):
             w(name, cell, scale)
@@ -620,10 +628,16 @@ def selftest():
     assert frame(21, 40, 0, lights=0)[1][L.DIALLIT_CELL] == 0
     assert sum(frame(21, 40, i / 3)[1][L.LAMP_CELL0 + 1] for i in range(60)) in range(40, 60) and frame(12, 0, 0)[1][L.LAMP_CELL0] == 0
     # legs swing while a yak walks out (and are still in its stable), cymbals clash, the mill drum turns with the water wheel
-    swing = [frame(12, 0, i / 10)[0]['Yak0LegsF', 'a'] for i in range(0, 200)]
-    assert max(swing) > .04 and min(swing) < -.04, (max(swing), min(swing))
-    assert all(frame(12, 0, i / 10)[0]['Yak0LegsF', 'a'] == -frame(12, 0, i / 10)[0]['Yak0LegsR', 'a'] for i in range(0, 200, 7))
-    assert frame(12, 0, 30.0)[0]['Yak0LegsF', 'a'] == 0 and frame(10, 8, 0)[0]['Yak0LegsF', 'a'] == 0
+    walk = {t: [frame(12, 0, i / 10)[0][f'Yak0Legs{t}', 'a'] for i in range(0, 200)] for t, *_ in YAK_LEGS}
+    assert all(max(v) > .04 and min(v) < -.04 for v in walk.values()), {t: (max(v), min(v)) for t, v in walk.items()}
+    # the four legs are independent: no two swing in step (a lateral-sequence walk puts each a quarter cycle from the next)
+    for i, (ta, *_) in enumerate(YAK_LEGS):
+        for tb, *_ in YAK_LEGS[i + 1:]:
+            assert any(abs(a - b) > .02 for a, b in zip(walk[ta], walk[tb])), (ta, tb)
+    # a swinging foot lifts, a planted one does not
+    rise = [frame(12, 0, i / 10)[0]['Yak0LegsFL', 'z'] - L.COURT_Z for i in range(5, 30)]
+    assert max(rise) - min(rise) > .03, (max(rise), min(rise))
+    assert all(frame(12, 0, 30.0)[0][f'Yak0Legs{t}', 'a'] == 0 for t, *_ in YAK_LEGS) and frame(10, 8, 0)[0]['Yak0LegsFL', 'a'] == 0
     gap = [abs(frame(10, 30, 3 + i / 20)[0]['CymbalR', 'x'] - frame(10, 30, 3 + i / 20)[0]['CymbalL', 'x']) for i in range(0, 60)]
     assert max(gap) > .7 and min(gap) < .3, (max(gap), min(gap))
     assert frame(10, 8, 0)[0]['MillWheel', 'b'] == frame(10, 8, 0)[0]['WaterWheel', 'b']

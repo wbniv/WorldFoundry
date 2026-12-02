@@ -14,10 +14,10 @@ import timeline as tl
 INPUTS = {'hr': 'INDEXOF_WALL_HOUR', 'mi': 'INDEXOF_WALL_MINUTE', 'sc': 'INDEXOF_WALL_SECOND', 'day': 'INDEXOF_WALL_DAY'}
 
 ACTORS = (['minute_hand', 'hour_hand', 'HornL', 'HornR'] + list(L.DOOR_LEAVES) + [f'Dancer{k}' for k in range(L.DANCERS)]
-          + ['Drummer', 'Cymbalist', 'CymbalL', 'CymbalR', 'Yak0', 'Yak0Head', 'Yak0LegsF', 'Yak0LegsR'] + [f'HerdYak{i}Head' for i in range(len(L.HERD))]
+          + ['Drummer', 'Cymbalist', 'CymbalL', 'CymbalR', 'Yak0', 'Yak0Head'] + [f'Yak0Legs{t}' for t in ('FL', 'FR', 'RL', 'RR')] + [f'HerdYak{i}Head' for i in range(len(L.HERD))]
           + ['Bridge'] + [f'CaravanYak{i}' for i in range(L.CARAVAN_YAKS)] + ['Herder', 'PackYak']
-          + [f'CaravanYak{i}Legs{t}' for i in range(L.CARAVAN_YAKS) for t in 'FR'] + [f'HerderLeg{t}' for t in 'LR']
-          + [f'PackYakLegs{t}' for t in 'FR'] + [f'Villager{i}Leg{t}' for i in range(L.VILLAGERS) for t in 'LR']
+          + [f'CaravanYak{i}Legs{t}' for i in range(L.CARAVAN_YAKS) for t in ('FL', 'FR', 'RL', 'RR')] + [f'HerderLeg{t}' for t in 'LR']
+          + [f'PackYakLegs{t}' for t in ('FL', 'FR', 'RL', 'RR')] + [f'Villager{i}Leg{t}' for i in range(L.VILLAGERS) for t in 'LR']
           + [f'Villager{i}' for i in range(L.VILLAGERS)] + [f'Vulture{i}' for i in range(len(L.VULTURES))]
           + [f'Smoke{i}' for i in range(len(L.CHIMNEYS))] + [f'Plume{i}' for i in range(2)]
           + [f'Fall{i}' for i in range(L.FALL_GROUPS)] + ['WaterWheel', 'MillWheel', 'Spray'] + [f'Line{i}' for i in range(len(L.LINES))]

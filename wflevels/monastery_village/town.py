@@ -370,12 +370,15 @@ def vulture(t, i):
 
 
 
+YAK_LEGS = (('FL', -.3, -.55), ('FR', .3, -.55), ('RL', -.3, .6), ('RR', .3, .6))
+
+
 def yak_legs(t, name, scale, visibility, detail=2):
-    """A walking yak's legs as two pairs, each a model pivoting about the hip line (pitched by the director)."""
+    """A walking yak's four legs, each its own model pivoting about its hip (pitched and lifted by the director)."""
     rng = random.Random(sum(map(ord, name)) + 7)
-    for tag, sy in (('F', -.55), ('R', .6)):
-        m = t.mesh(f'{name}Legs{tag}', (0, sy * scale, L.YAK_HIP * scale), visibility, kind=yaks.UVMesh)
-        yaks.build_leg_pair(m, scale, sy, detail, rng)
+    for tag, sx, sy in YAK_LEGS:
+        m = t.mesh(f'{name}Legs{tag}', (sx * scale, sy * scale, L.YAK_HIP * scale), visibility, kind=yaks.UVMesh)
+        yaks.build_single_leg(m, scale, sx, sy, detail, rng)
 
 
 def person_legs(t, name, visibility):

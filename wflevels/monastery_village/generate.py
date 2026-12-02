@@ -147,8 +147,11 @@ for name, (m, at, cell) in town.models.items():
             atlas_u, atlas_v = uv_material(color, u, v)
             uv.data[i].uv = (atlas_u, 1 - atlas_v)
     pos, rotc = at, 0.0
-    if name == 'Yak0LegsF' or name == 'Yak0LegsR':
-        pos, rotc = (L.YAK_STABLE[0], L.YAK_STABLE[1] + (-.55 if name[-1] == 'F' else .6) * 1.3, L.COURT_Z + L.YAK_HIP * 1.3), .75
+    if name.startswith('Yak0Legs'):
+        import town as _town
+        sx, sy = next((x, y) for tag, x, y in _town.YAK_LEGS if tag == name[len('Yak0Legs'):])
+        ox, oy = rot2(sx * 1.3, sy * 1.3, .75)
+        pos, rotc = (L.YAK_STABLE[0] + ox, L.YAK_STABLE[1] + oy, L.COURT_Z + L.YAK_HIP * 1.3), .75
     elif name.startswith(('Yak0', 'HerdYak')):
         base = name[:-4] if name.endswith('Head') else name
         if base == 'Yak0':

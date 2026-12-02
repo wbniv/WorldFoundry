@@ -455,6 +455,12 @@ def build_head(m, s, detail, rng, bell=False):
     head(m, lambda x, y, z: (x * s, y * s, z * s), detail, rng, bell)
 
 
+def build_single_leg(m, s, sx, sy, detail, rng):
+    """One leg about its own hip at (sx, sy): z = 0 at the hip, the ground at -HIP, as the director pivots it."""
+    T = lambda x, y, z: ((x - sx) * s, (y - sy) * s, (z - HIP) * s)
+    leg(m, T, sx, sy, detail, rng)
+
+
 def build_leg_pair(m, s, sy, detail, rng):
     """A pair of legs about the hip line at y = sy, as the director pivots them: z = 0 at the hip, the ground at -HIP."""
     T = lambda x, y, z: (x * s, (y - sy) * s, (z - HIP) * s)

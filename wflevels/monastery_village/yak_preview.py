@@ -80,7 +80,7 @@ def convert(name, m, at, rot=0.0, scale=1.0):
 
 def place(prefix, at, scale):
     """Add a yak's models about `at`, facing the camera (-y)."""
-    for name in (prefix, prefix + 'Head', prefix + 'LegsF', prefix + 'LegsR'):
+    for name in (prefix, prefix + 'Head', *(prefix + 'Legs' + t for t in ('FL', 'FR', 'RL', 'RR'))):
         if name in town.models:
             m, origin, _ = town.models[name]
             convert(name, m, tuple(o + a for o, a in zip(origin, at)))
@@ -127,6 +127,24 @@ def shoot(tag, eye, target, lens=40):
     bpy.ops.render.render(write_still=True)
 
 
+if os.environ.get('YAK_PHASE'):
+    # the gait: pose the caravan yak's four legs at the given cycle phases (as timeline.yak_legs does) and shoot it from the side
+    import timeline as tl
+    for ob in [o for o in bpy.data.objects if o.name.startswith(('Yak0', 'HerdYak'))]:      # nothing in front of the caravan yak
+        bpy.data.objects.remove(ob)
+    for ph in map(float, os.environ['YAK_PHASE'].split(',')):
+        for tag, sx, sy, lag in tl.YAK_LEGS:
+            if os.environ.get('YAK_PAIRS'):                # the old gait: front and rear pairs swing against each other, no lift
+                lag = 0.0 if tag[0] == 'F' else .5
+            ob = bpy.data.objects[f'CaravanYak0Legs{tag}']
+            if '_z0' not in ob:
+                ob['_z0'] = ob.location.z
+            base = ob['_z0']
+            ang = tl.GAIT * math.sin(math.tau * (ph - lag))
+            ob.rotation_euler = (math.tau * ang, 0, 0)
+            ob.location.z = base + (0.0 if os.environ.get('YAK_PAIRS') else tl.LIFT * max(0.0, -math.cos(math.tau * (ph - lag))))
+        shoot(('pairs' if os.environ.get('YAK_PAIRS') else 'gait') + f'{int(ph * 100):02d}', (8.5, -.6, .55), (0, 0, .5), 42)
+    raise SystemExit
 shoot('line', (-4.5, -7.2, 2.6), (0, 0, .95), 32)
 shoot('stable', (-3.2 - 1.6, -3.6, 1.6), (-3.2, -.3, 1.05), 40)
 shoot('caravan', (2.6, -3.2, 1.8), (0, 0, 1.0), 40)
