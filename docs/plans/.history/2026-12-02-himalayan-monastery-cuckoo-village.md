@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1c90546c3) | Gompa plan: the yaks as the stars, before and after, cast1 numbers |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f3c06f116) | Monastery plan: cast2 deploy deferred by Will |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/363ba602d) | Gompa plan: third pass results, cast1 gate 2, Pixel deployed |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1646201ca) | Cloudgate Gompa: second-pass plan results, cast1 gate 2 PASS (59.9 fps), HOWTO pitfalls |
@@ -13,6 +14,10 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+1c90546c3	author	Will Norris
+1c90546c3	added	35
+1c90546c3	deleted	0
+1c90546c3	files	1
 f3c06f116	author	Will Norris
 f3c06f116	added	4
 f3c06f116	deleted	0

@@ -487,6 +487,8 @@ def program():
     set_('qn', ite(tq < 450, P.var('qi'), fmod(P.var('qi') + 1, 4)))
     qn = P.var('qn')
     set_('shotw', ite(tq < 450, 1 - sm((tq - H) / L.SHOT_RELEASE), sm((tq - (900 - L.SHOT_LEAD)) / L.SHOT_LEAD)))
+    # the hour call: push in on the stable yak from its first call to its last, then ease back to the wide view
+    set_('push', ite(show, sm(t / 11.0) * (1 - sm((t - ite(n * L.YAK_CALL_GAP < 11.5, L.YAK_CALL_FIRST + n * L.YAK_CALL_GAP, 12.5)) / 11.0)), 0))
     still = prop(None, 'Camera motion', 0)
     coefs = [coefficients(i) for i in range(legs)]
     names = ('x', 'y', 'z')
@@ -495,7 +497,7 @@ def program():
         for ci in range(4):
             cub.append(chain(U, [coefs[i][k][ci] for i in range(legs)], tau[1:legs]))
         journey = ((cub[0] * uu + cub[1]) * uu + cub[2]) * uu + cub[3]
-        shot = ite(qn < .5, L.FRONT[k], ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
+        shot = ite(qn < .5, L.FRONT[k] + (L.YAK_SHOT[k] - L.FRONT[k]) * P.var('push'), ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
         pose = journey + (shot - journey) * P.var('shotw')
         if k == 2:
             pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
@@ -567,8 +569,11 @@ def selftest():
     # the camera: the front view for each show, still holds it, the Journey moves and is continuous
     fr = L.FRONT
     cam = lambda h, m, s, **k: tuple(frame(h, m, s, **k)[0][a, ax] for a, ax in (('Camera', 'x'), ('Camera', 'y'), ('Camera', 'z')))
-    assert math.dist(cam(10, 0, 10), fr[:3]) < 1e-6 and math.dist(cam(10, 7, 0), fr[:3]) > 1
+    assert math.dist(cam(10, 0, 25), fr[:3]) < 1e-3 and math.dist(cam(10, 7, 0), fr[:3]) > 1
     assert math.dist(cam(10, 7, 0, still=1), fr[:3]) < 1e-6
+    # the hour call: the camera pushes in on the stable yak while it calls, and is back at the wide view afterwards
+    assert math.dist(cam(10, 0, 8), L.YAK_SHOT[:3]) < math.dist(cam(10, 0, 8), fr[:3]) and math.dist(cam(10, 0, 0), fr[:3]) < 1e-6
+    assert math.dist(cam(12, 0, 12), L.YAK_SHOT[:3]) < .1 * math.dist(fr[:3], L.YAK_SHOT[:3]) and math.dist(cam(12, 0, 25.9), fr[:3]) < 1e-3
     assert math.dist(cam(10, 15, 3), L.SHOTS[15][:3]) < 1e-6
     # the temple doors open for a show or a solo that walks out, and are shut otherwise
     assert abs(frame(12, 0, 4.0)[0]['DoorL', 'c'] + OPEN) < 1e-6 and abs(frame(12, 0, 4.0)[0]['DoorR', 'c'] - OPEN) < 1e-6
@@ -632,7 +637,7 @@ def selftest():
         cur = cam(10, int(i / 10 // 60) % 60, (i / 10) % 60)
         step = max(step, math.dist(prev, cur))
         prev = cur
-    assert step < 0.4, step
+    assert step < 0.5, step
     print(f'timeline selftest: OK (closest dancers {near:.2f} m; dial {L.dial_fraction() * 100:.1f} % of picture height; '
           f'camera moves at most {step * 10:.2f} m/s)')
 

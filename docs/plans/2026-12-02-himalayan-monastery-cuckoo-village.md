@@ -363,3 +363,13 @@ The frame rate from the profile windows is unchanged within the run-to-run sprea
 4. **Deployed.** Probe APK `~/tmp/wf-apk-frozen/probe-monastery-yaks.apk` (measurement only). Real APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa5-1d00ab317.apk`, built from a clean worktree of `1d00ab317` (sha256 `ce883e4d…`); its `assets/cd.iff` sha256 `d576e882…` equals `wflevels/clocks-cd.iff`. Installed on **cast1** (`J‑040e0493613f`, ready). **Not installed:** the **tablet** (`J‑478d6140b077`, `J‑301a40315268`: `install-resolver-visible`, a system dialog is visible on it) and the **Pixel** (`J‑764693a79217` `device-locked`; `J‑66c5c92171a4` `install-foreground-changed`, the phone was in use). Both need the screen clear and the phone unlocked and left alone, then `task chromecast:screensaver:install DEVICE=… APK=` the file above. cast2 is deferred.
 
 **Open.** At the hour the front camera is far from the stable yak, so it is small while it calls; a yak-call camera shot (a push-in at `:01` to `:17`) would give the star its moment. The herd yaks on the far terraces are detail 1 and only seen from the Journey’s farthest legs. Legs are still paired (not four independent legs), and the fur locks are flat double-sided strips, so seen edge-on from above they thin out.
+
+### Hour-call push-in (2026‑12‑02)
+
+Will: the yak call needs a push-in on the stable yak. During the hour show the camera now dollies from the front view to a raised shot over the courtyard (`layout.YAK_SHOT`, 10, −4.5, 25.4 looking at the yak at 12.8, 5.5, 19.3), holds there while the yak calls, and eases back before the show ends at 24 s (in 11 s, out 11 s, so the camera never exceeds 4.5 m/s). It keeps the dancers in frame on the left. The shot stays above the courtyard bunting string (z 21). Short hours (1, 2, … calls) start the ease-out when their last call ends.
+
+![Hour call at 12:00:09, 12:00:12, 12:00:15 and 12:00:19 with the push-in](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-push-in.png)
+
+Before (same times, no push-in): ![The same times without the push-in](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-before-push-in.png)
+
+Checks: `timeline.selftest()` OK (camera moves at most 4.44 m/s, the push-in at the hour and back at the front view by `:25`); `verify_monastery_village_forth.py` 3777 frames, 0 mismatches; clearance 4.51 m. Still to try: a second, closer shot that the first call lands on.

@@ -25,7 +25,7 @@ def check(models):
         faces.extend(tuple(offset + i for i in face) for face in mesh.faces)
     world = BVHTree.FromPolygons(points, faces)
     nearest, samples, bad = float('inf'), 0, {}
-    shots = [L.SHOTS[q] for q in L.SHOTS]
+    shots = [L.SHOTS[q] for q in L.SHOTS] + [L.YAK_SHOT]
     for leg, drop in ((leg, drop) for leg in range(len(L.JOURNEY)) for drop in (0.0, tl.NIGHT_DROP)):    # the night route flies lower
         co = tl.coefficients(leg)
         for step in range(161):
