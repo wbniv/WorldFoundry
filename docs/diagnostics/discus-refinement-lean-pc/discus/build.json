@@ -1,0 +1,7 @@
+{
+  "standalone_sha256": "f2e49ed16cf43af2f31e0e4834ffdc471b1b92a32a416560d320b09a50d98f10",
+  "engine_sha256": "5d78732b77990eb5572ab23172ec4617dda2a6903670264e85f85c650318004a",
+  "fixed_dt": 0.05,
+  "video_fps": 10,
+  "quick": true
+}

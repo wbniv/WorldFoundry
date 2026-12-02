@@ -1,0 +1,90 @@
+material: texture=""  bTranslucent=0  bitdepth=16  flags_in=0x2
+material: texture=""  bTranslucent=0  bitdepth=16  flags_in=0x2
+audio: miniaudio v0.11.25 ready
+UI_FONT 1024x2048 atlas, 2770432 bytes
+jolt: RegisterDefaultAllocator
+jolt: Factory
+jolt: RegisterTypes
+jolt: RunSelftest
+jolt: selftest ok (sphere fell to z=5.098)
+jolt: backend init
+jolt: init complete
+Level::Level: leveldata= 0x795131cf7480, object count  = 31
+PixelMap::Load: this = 0x7951313f4368
+PixelMap::Load: this = 0x7951313f43a0
+[Actor] idx=1 class=13 commonOff=86820 NumberOfLocalMailboxes=0
+this = 0x7951313f7750,setting _memory to 0x7951313f73d0
+[Actor] idx=2 class=20 commonOff=87136 NumberOfLocalMailboxes=0
+[Actor] idx=4 class=11 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=5 class=16 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=6 class=3 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=22 commonOff=88032 NumberOfLocalMailboxes=6
+[Actor] idx=9 class=23 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=10 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=11 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=88604 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=5 commonOff=88912 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=5 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=5 commonOff=88956 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=5 commonOff=89000 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=3 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=25 class=5 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=26 class=5 commonOff=89044 NumberOfLocalMailboxes=0
+[Actor] idx=27 class=23 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=28 class=7 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=29 class=16 commonOff=86820 NumberOfLocalMailboxes=0
+[Actor] idx=30 class=39 commonOff=86820 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+PixelMap::Load: this = 0x7951313f43d8
+PixelMap::Load: this = 0x7951313f4410
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+material: texture="discus-index-rgb555.png"  bTranslucent=0  bitdepth=15  flags_in=0x8e
+fennel: loaded (143294 bytes embedded)
+quickjs: runtime initialised
+quickjs smoke: 1+2 -> 3 (expect 3)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+audio: MusicPlayer — soundfont not found: florestan-subset.sf2
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+rest_api: listening on http://127.0.0.1:0
+[debug] listening on :38005
+[debug] client connected fd=9 from 127.0.0.1
+delta too large: 0.3187103271
+timeofday:1795412302:207534
+lasttimeofday: 1795412301:888820
+deltatime:0:318714
+delta: 0.3187103271
+VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1280x720 viewport=0,0,1280x720 pillarbox=0 source=default
+delta too large: 0.2552185059
+timeofday:1795412303:738380
+lasttimeofday: 1795412303:483160
+deltatime:0:255220
+delta: 0.2552185059
+delta too large: 0.216506958
+timeofday:1795412305:380391
+lasttimeofday: 1795412305:163884
+deltatime:0:216507
+delta: 0.216506958
+[debug] client disconnected fd=9

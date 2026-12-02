@@ -1,0 +1,48 @@
+/*============================================================================*/
+/* movie.ht: created from OADTYPES.S and movie.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef movie_HT
+#define movie_HT
+ struct _Movie {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+			int32 Frame0;	/* This is a packedAssetID */
+        fixed32 Frame0Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame0Delay() const { return Scalar::FromFixed32(Frame0Delay); }
+			int32 Frame1;	/* This is a packedAssetID */
+        fixed32 Frame1Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame1Delay() const { return Scalar::FromFixed32(Frame1Delay); }
+			int32 Frame2;	/* This is a packedAssetID */
+        fixed32 Frame2Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame2Delay() const { return Scalar::FromFixed32(Frame2Delay); }
+			int32 Frame3;	/* This is a packedAssetID */
+        fixed32 Frame3Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame3Delay() const { return Scalar::FromFixed32(Frame3Delay); }
+			int32 Frame4;	/* This is a packedAssetID */
+        fixed32 Frame4Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame4Delay() const { return Scalar::FromFixed32(Frame4Delay); }
+			int32 Frame5;	/* This is a packedAssetID */
+        fixed32 Frame5Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame5Delay() const { return Scalar::FromFixed32(Frame5Delay); }
+			int32 Frame6;	/* This is a packedAssetID */
+        fixed32 Frame6Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame6Delay() const { return Scalar::FromFixed32(Frame6Delay); }
+			int32 Frame7;	/* This is a packedAssetID */
+        fixed32 Frame7Delay;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 100 * 65536.0)) */
+    Scalar GetFrame7Delay() const { return Scalar::FromFixed32(Frame7Delay); }
+	int32 LoopMovie;        /* Default: 1 */
+			int32 PlayOnTexture;	/* This is a packedAssetID */
+	int32 InitialFrame;               /* Minumum: 0 Maximum: 7 Default: 0 */
+};
+/*============================================================================*/
+#endif         /* movie_HT */
+/*============================================================================*/

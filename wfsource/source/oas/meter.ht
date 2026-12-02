@@ -1,0 +1,34 @@
+/*============================================================================*/
+/* meter.ht: created from OADTYPES.S and meter.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef meter_HT
+#define meter_HT
+ struct _Meter {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+  int32 Object;                               /* index into master object list, = OBJECT_NULL if no reference */
+  int32 MailboxToDisplay;               /* Minumum: 0 Maximum: 3999 Default: 0 */
+	int32 MailboxType;               /* Minumum: 0 Maximum: 1 Default: 0 */
+  fixed32 PathXStart;         /* Minumum: ( ((long) -200 * 65536.0)) Maximum: ( ((long) 200 * 65536.0)) */
+    Scalar GetPathXStart() const { return Scalar::FromFixed32(PathXStart); }
+  fixed32 PathYStart;         /* Minumum: ( ((long) -200 * 65536.0)) Maximum: ( ((long) 200 * 65536.0)) */
+    Scalar GetPathYStart() const { return Scalar::FromFixed32(PathYStart); }
+		int32 IncrementBeforeDisplay;               /* Minumum: 0 Maximum: 1000 Default: 1 */
+		int32 PauseAtKeyframe;               /* Minumum: 0 Maximum: 1000 Default: 1 */
+		fixed32 DisplayPauseDuration;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 32000 * 65536.0)) */
+    Scalar GetDisplayPauseDuration() const { return Scalar::FromFixed32(DisplayPauseDuration); }
+  int32 TextXOffset;               /* Minumum: 0 Maximum: 319 Default: 15 */
+  int32 TextYOffset;               /* Minumum: 0 Maximum: 223 Default: 2 */
+};
+/*============================================================================*/
+#endif         /* meter_HT */
+/*============================================================================*/

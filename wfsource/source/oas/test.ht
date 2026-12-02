@@ -1,0 +1,38 @@
+/*============================================================================*/
+/* test.ht: created from OADTYPES.S and test.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef test_HT
+#define test_HT
+ struct _Test {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+	int32 PowerupsMenu;               /* Minumum: 0 Maximum: 3 Default: 2 */
+	int32 PowerupsSlider;               /* Minumum: 0 Maximum: 3 Default: 2 */
+	int32 Powerups;               /* Minumum: 0 Maximum: 3 Default: 2 */
+	int32 Field1;        /* Default: 1 */
+	int32 LookAt;                               /* index into master object list, = OBJECT_NULL if no reference */
+	TYPEENTRYSTRING(String,,25)
+	TYPEENTRYSTRING(String, ,25,helpstring , , , ,FalseTrue,SHOW_AS_DROPMENU)
+	int32 Numberofpowerups;               /* Minumum: 1 Maximum: 100 Default: 42 */
+	int32 Numberofpowerupsslider;               /* Minumum: 1 Maximum: 100 Default: 1 */
+	int32 Numberofpowerupsmenu;               /* Minumum: 0 Maximum: 4 Default: 1 */
+	int32 Numberofpowerupstoggle;               /* Minumum: 0 Maximum: 4 Default: 1 */
+	int32 Damage;               /* Minumum: 10 Maximum: 100 Default: 65 */
+	int32 Damageslider;               /* Minumum: 10 Maximum: 100 Default: 15 */
+	fixed32 Aperture;         /* Minumum: ( ((long) 20 * 65536.0)) Maximum: ( ((long) 500 * 65536.0)) */
+    Scalar GetAperture() const { return Scalar::FromFixed32(Aperture); }	/* in millimeters */
+	fixed32 Speed;         /* Minumum: ( ((long) 0.1 * 65536.0)) Maximum: ( ((long) 100.0 * 65536.0)) */
+    Scalar GetSpeed() const { return Scalar::FromFixed32(Speed); }
+};
+/*============================================================================*/
+#endif         /* test_HT */
+/*============================================================================*/
