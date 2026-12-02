@@ -1,6 +1,6 @@
 # Cloudgate Gompa: a cuckoo clock monastery above the clouds
 
-**Status: plan written 2026‑12‑02, awaiting Will’s review. Nothing is built.** “Cloudgate Gompa” is a working name for a fictional monastery.
+**Status: first release built 2026‑12‑02 (grey-box plus; see [Built](#built)). Unfinished items are listed there.** “Cloudgate Gompa” is a working name for a fictional monastery.
 
 Idea 26 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md): masked dancers, long horns and a yak. It follows the [cuckoo clock village HOWTO](../howto/cuckoo-clock-village.md).
 
@@ -243,3 +243,28 @@ Will, 2026‑12‑02:
 2. **Look:** handcrafted model village like the others. A realistic version is a separate TODO item.
 3. **Weather:** falling snow in the winter months (Dec–Feb, by the local date), with a Level Settings option: Winter months / On / Off.
 4. **Name:** “Cloudgate Gompa” stays.
+
+## Built
+
+First release, built on Will’s word to “just bundle and deploy” (2026‑12‑02): `wflevels/monastery_village/`, packed into the 3D Clocks package as the last roster entry. Original procedural geometry, a Codex panorama for the skydome (cloud sea in its lower half), and one `clockexpr` programme that is both the reference model and the zForth director (3629 frames in the real VM, worst 0.64 mm).
+
+![Front view at 10:08](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-front-1008.png)
+![The noon show: dancers in the courtyard, the yak in its stable](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-noon-show.png)
+![The quarter-past shot, with the long horns out](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-horns-1015.png)
+![The Journey at the bridge](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-journey.png)
+![Night, windows lit](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-night.png)
+
+**Done:** terraced village (9 houses, lit windows at dusk), switchback stair, cliff and courtyard, hall and gate tower with a 10.7 % dial and moving hands, six flag strings (fin-deformed), long horns that slide out and lift (hour and `:15`), six masked dancers whirling round the courtyard (hour) and one alone (`:45`), a drummer (hour and `:30`), the stable yak that lifts its head once per hour counted, five grazing yaks, prayer wheels, drifting clouds, a rope bridge, falling snow with the Winter months / On / Off setting, day, dusk and night skydome, the Journey with a quarter-hour event shot at `:00` (front), `:15` (horns), `:30` (drum) and `:45` (dancer), Still, and `MonasterySettings`.
+
+### Open items (not built)
+
+1. Sound (no audio, and so no Sound setting).
+2. The yak does not step out of the stable, and the caravan, the pack yak on the stair, villagers, the walking-yak animation and the bridge sway are not built.
+3. Temple doors do not open: dancers and the drummer appear at the door position rather than walking out of it.
+4. Vultures, chimney smoke, the waterfall and water wheel, washing, snow plume are not built.
+5. The village is simple boxes: no prayer-flag bunting across lanes, no butter-lamp flicker, the dial is not self-lit at night.
+6. Camera: no caravan-timed lap, no alpenglow or lamps variants, and the route has had no art review. Flags are not part of the clearance check.
+7. Skydome: the dusk is a tint of the day panorama (no separate alpenglow painting); the panorama’s seam is crossfaded.
+8. **Gate 2 (Chromecast frame rate against the German village) is not yet measured**, nor memory over a sustained run; cast2 was offline.
+9. Cultural review of the dancers, masks and horns before any wider release.
+10. A realistic-materials variant (TODO).

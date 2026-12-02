@@ -1,0 +1,193 @@
+"""A tiny expression language that is both the reference model and the zForth director.
+
+A village's clock programme is written once, as statements over named scratch cells and actor writes. The
+same list is evaluated in Python (the reference: `run`) and compiled to zForth (`forth`), so the two cannot
+differ except in float32 rounding, which tests/verify_*_forth.py bounds by running the compiled script in the
+engine's real VM.
+
+    P = Program(prefix='mg')
+    t = P.var('t');  P.set('t', minute * 60 + second)
+    P.write('Dial', 'b', sm(t / 10))            # actor axis x y z a b c, or a mailbox number
+    P.cell(200, ite(t < 5, 1, 0))               # a global user mailbox (visibility cells)
+"""
+from __future__ import annotations
+
+import math
+
+TAU = math.tau
+
+
+def _x(v):
+    return v if isinstance(v, X) else X('c', v)
+
+
+class X:
+    def __init__(self, op, *args):
+        self.op, self.args = op, args
+
+    # arithmetic
+    def __add__(s, o): return X('+', s, _x(o))
+    def __radd__(s, o): return X('+', _x(o), s)
+    def __sub__(s, o): return X('-', s, _x(o))
+    def __rsub__(s, o): return X('-', _x(o), s)
+    def __mul__(s, o): return X('*', s, _x(o))
+    def __rmul__(s, o): return X('*', _x(o), s)
+    def __truediv__(s, o): return X('/', s, _x(o))
+    def __rtruediv__(s, o): return X('/', _x(o), s)
+    def __neg__(s): return X('neg', s)
+    # comparisons give conditions
+    def __lt__(s, o): return X('<', s, _x(o))
+    def __gt__(s, o): return X('>', s, _x(o))
+    def __ge__(s, o): return X('>=', s, _x(o))
+    def __le__(s, o): return X('<=', s, _x(o))
+    def __and__(s, o): return X('&', s, _x(o))
+    def __or__(s, o): return X('|', s, _x(o))
+
+
+def sm(a): return X('sm', _x(a))
+def sinr(a): return X('sin', _x(a))
+def cosr(a): return X('cos', _x(a))
+def absx(a): return X('abs', _x(a))
+def floor(a): return X('floor', _x(a))
+def frac(a): return X('frac', _x(a))
+def fmod(a, b): return X('mod', _x(a), _x(b))
+def mn(a, b): return X('min', _x(a), _x(b))
+def mx(a, b): return X('max', _x(a), _x(b))
+def ite(c, a, b): return X('ite', c, _x(a), _x(b))
+def prop(who, field, default): return X('prop', who, field, default)
+
+
+def n(v):
+    s = f'{v:.9f}'.rstrip('0').rstrip('.')
+    return '0' if s in ('', '-0') else s
+
+
+class Program:
+    def __init__(self, prefix, cell0=600, cells_max=99):
+        self.prefix, self.cell0, self.cells_max = prefix, cell0, cells_max
+        self.stmts = []                       # ('set', name, expr) | ('write', actor, axis, expr) | ('cell', id, expr)
+        self.names = []
+
+    def var(self, name):
+        if name not in self.names:
+            self.names.append(name)
+            assert len(self.names) <= self.cells_max, 'too many scratch cells'
+        return X('v', name)
+
+    def set(self, name, expr):
+        self.stmts.append(('set', self.var(name).args[0], _x(expr)))
+
+    def write(self, actor, axis, expr):
+        self.stmts.append(('write', actor, axis, _x(expr)))
+
+    def fin(self, actor, phase, amplitude):
+        """The engine's fin deformer: phase amplitude sweep spread actor fin-deform (sweep .03, spread 1)."""
+        self.stmts.append(('fin', actor, _x(phase), _x(amplitude)))
+
+    def cell(self, cell, expr):
+        self.stmts.append(('cell', cell, _x(expr)))
+
+    # ---- reference evaluation ------------------------------------------------------------------------------
+    def run(self, inputs, settings):
+        """inputs: {'hr','mi','sc','day'}; settings: {field label: value} (a missing one answers its default)."""
+        env = dict(inputs)
+        writes, cells = {}, {}
+        for st in self.stmts:
+            if st[0] == 'set':
+                env[st[1]] = self._ev(st[2], env, settings)
+            elif st[0] == 'write':
+                writes[(st[1], st[2])] = self._ev(st[3], env, settings)
+            elif st[0] == 'fin':
+                writes[(st[1], 'fin_phase')] = self._ev(st[2], env, settings)
+                writes[(st[1], 'fin_amp')] = self._ev(st[3], env, settings)
+            else:
+                cells[st[1]] = self._ev(st[2], env, settings)
+        return writes, cells
+
+    def _ev(self, e, env, settings):
+        op, a = e.op, e.args
+        if op == 'c':
+            return float(a[0])
+        if op == 'v':
+            return env[a[0]]
+        if op == 'prop':
+            return float(settings.get(a[1], a[2]))
+        if op == 'ite':
+            return self._ev(a[1], env, settings) if self._ev(a[0], env, settings) else self._ev(a[2], env, settings)
+        v = [self._ev(x, env, settings) for x in a]
+        if op == '+': return v[0] + v[1]
+        if op == '-': return v[0] - v[1]
+        if op == '*': return v[0] * v[1]
+        if op == '/': return v[0] / v[1]
+        if op == 'neg': return -v[0]
+        if op == '<': return v[0] < v[1]
+        if op == '>': return v[0] > v[1]
+        if op == '>=': return v[0] >= v[1]
+        if op == '<=': return v[0] <= v[1]
+        if op == '&': return bool(v[0]) and bool(v[1])
+        if op == '|': return bool(v[0]) or bool(v[1])
+        if op == 'sm':
+            u = min(1.0, max(0.0, v[0]))
+            return u * u * (3 - 2 * u)
+        if op == 'sin': return math.sin(TAU * v[0])
+        if op == 'cos': return math.cos(TAU * v[0])
+        if op == 'abs': return abs(v[0])
+        if op == 'floor': return float(math.floor(v[0]))
+        if op == 'frac': return v[0] - math.floor(v[0])
+        if op == 'mod': return v[0] - v[1] * math.floor(v[0] / v[1])
+        if op == 'min': return min(v)
+        if op == 'max': return max(v)
+        raise ValueError(op)
+
+    # ---- zForth ---------------------------------------------------------------------------------------------
+    def _f(self, e, ix):
+        op, a = e.op, e.args
+        p = self.prefix
+        if op == 'c': return n(a[0])
+        if op == 'v':
+            return f'{self.cell0 + self.names.index(a[0])} {p}@' if a[0] in self.names else f'{p}-in-{a[0]}'
+        if op == 'prop': return f'{p}-who {self.fields[a[1]]} property@ if else drop {n(a[2])} then'
+        if op == 'ite': return f'{self._f(a[0], ix)} if {self._f(a[1], ix)} else {self._f(a[2], ix)} then'
+        words = {'+': '+', '-': '-', '*': '*', '/': '/', 'neg': 'negate', '<': '<', '>': '>', '>=': '>=', '&': '&',
+                 '|': '|', 'sm': f'{p}-sm', 'sin': 'sin-rev', 'cos': 'cos-rev', 'abs': 'abs', 'floor': 'floor',
+                 'frac': f'{p}-frac', 'mod': f'{p}-mod', 'min': 'min', 'max': 'max'}
+        if op == '<=':                                     # a <= b  is  not (a > b): b a >=
+            return f'{self._f(a[1], ix)} {self._f(a[0], ix)} >='
+        return ' '.join(self._f(x, ix) for x in a) + ' ' + words[op]
+
+    def forth(self, ix, inputs, settings_who, header, fields, chunk=40):
+        """ix: actor name -> index. inputs: {name: mailbox constant word}. Returns the whole script."""
+        p = self.prefix
+        self.fields = fields
+        out = [f'\\ {header}', f': {p}@ read-mailbox ; : {p}! write-mailbox ;',
+               f': {p}-who {settings_who} ;']
+        out += [f': {p}-in-{k} {v} read-mailbox ;' for k, v in inputs.items()]
+        out += [f': {p}-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;', f': {p}-frac dup floor - ;',
+                f': {p}-mod ( a b -- r ) over over / floor * - ;']
+        for axis, word in zip('xyzabc', ('X_POS', 'Y_POS', 'Z_POS', 'ROTATION_A', 'ROTATION_B', 'ROTATION_C')):
+            out.append(f': {p}-w{axis} ( v actor -- ) INDEXOF_{word} swap write-actor-mailbox ;')
+        # variables live in scratch cells; `set` of an input name shadows nothing because inputs are words
+        names = list(self.names)
+        lines = []
+        for st in self.stmts:
+            if st[0] == 'set':
+                lines.append(f'{self._f(st[2], ix)} {self.cell0 + names.index(st[1])} {p}!')
+            elif st[0] == 'write':
+                actor, axis = st[1], st[2]
+                if isinstance(axis, str):
+                    lines.append(f'{self._f(st[3], ix)} {ix[actor]} {p}-w{axis}')
+                else:
+                    lines.append(f'{self._f(st[3], ix)} {axis} {ix[actor]} write-actor-mailbox')
+            elif st[0] == 'fin':
+                lines.append(f'{self._f(st[2], ix)} {self._f(st[3], ix)} .03 1 {ix[st[1]]} fin-deform')
+            else:
+                lines.append(f'{self._f(st[2], ix)} {st[1]} {p}!')
+        words = []
+        for i in range(0, len(lines), chunk):
+            words.append(f'{p}-s{i // chunk}')
+            out.append(f': {words[-1]}')
+            out += ['  ' + line for line in lines[i:i + chunk]]
+            out.append(' ;')
+        out.append(f': {p}-tick ' + ' '.join(words) + ' ;')
+        out.append(f'{p}-tick')
+        return '\n'.join(out) + '\n'

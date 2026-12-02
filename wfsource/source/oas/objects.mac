@@ -83,6 +83,7 @@ OBJECTSHEADER
         OBJECTENTRY(DutchCuckooVillageSettings,0)
         OBJECTENTRY(BalconySettings,0)
         OBJECTENTRY(LanternBridgeSettings,0)
+        OBJECTENTRY(MonasterySettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

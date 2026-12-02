@@ -122,6 +122,8 @@
 #include "balconysettings.hp"
         	
 #include "lanternbridgesettings.hp"
+        	
+#include "monasterysettings.hp"
 
 
 

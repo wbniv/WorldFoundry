@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/fbda83bd3) | Monastery plan: record Will's answers; add snow setting and realistic-version TODO |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6cfbb64dd) | Spike: prayer flags are cheap as one deformed mesh per string |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/ec3a0760b) | Monastery plan: a mix of rectangular prayer flags and triangular pennants |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/961e510f2) | Monastery plan: the camera plan, floating laps and timed event shots |
@@ -7,6 +8,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+fbda83bd3	author	Will Norris
+fbda83bd3	added	9
+fbda83bd3	deleted	5
+fbda83bd3	files	1
+fbda83bd3	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 6cfbb64dd	author	Will Norris
 6cfbb64dd	added	3
 6cfbb64dd	deleted	3

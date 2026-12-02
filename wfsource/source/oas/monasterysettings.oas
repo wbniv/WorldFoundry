@@ -1,0 +1,10 @@
+@* Cloudgate Gompa clock settings (docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md, "Settings").
+TYPEHEADER(Monastery Settings,MonasterySettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Cloudgate Gompa,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Climb and circle the monastery or hold the front view")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the windows at dusk")
+    TYPEENTRYINT32(Snowfall,,0,2,0,"Winter months|On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Falling snow in December to February only or always or never")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER

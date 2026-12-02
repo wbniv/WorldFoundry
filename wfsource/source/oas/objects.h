@@ -75,6 +75,7 @@ enum EActorKind {
         DutchCuckooVillageSettings_KIND,
         BalconySettings_KIND,
         LanternBridgeSettings_KIND,
+        MonasterySettings_KIND,
 	};
 
 

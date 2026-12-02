@@ -3,7 +3,7 @@
 ## Open
 
 - [T4] **Chinese water-town cuckoo village (Lantern Bridge).** Built 2026‑12‑02 (`wflevels/lantern_bridge/`); VM, clearance and desktop checks pass. Device: tablet 60.8 fps; cast1 only 43.7 fps median, so next is the budget pass (sky domes, double-sided material, actors), then the 3D Clocks package when Will says deploy. T4: cast1 cost unknown. [Plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md)
-- [T4] **Himalayan monastery cuckoo village (Cloudgate Gompa).** Vertical cliff monastery above cloud: long horns, masked dancers, a yak calls the hour. **Awaiting Will's review** (Q1–Q4). T4: new level art, director, sky and camera design. [Plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md)
+- [T4] **Himalayan monastery cuckoo village (Cloudgate Gompa).** Vertical cliff monastery above cloud: long horns, masked dancers, a yak calls the hour. **First release built and in the 3D Clocks package 2026‑12‑02** (Will: “just bundle and deploy”). Open: sound, yak stepping out, caravan, doors, vultures/smoke/waterfall, gate 2 frame-rate and memory on the Chromecasts, cultural review (list in the plan's Built section). [Plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md)
 
 
 - [T4] **Advent calendar: 24 Buildings WF level.** First Advent style as a World Foundry level: three terraces of 24 solid buildings, hinged plaques, the shared 24 surprises, drifting three-quarter camera with arcing fly-ins, app + Dream levels, December-only from `WALL_DAY`, landscape only. Claude models; Codex makes every texture map. D1–D12 accepted; Phase 0 (grey box, director, VM/engine checks, cast1 59.7 fps) done 2026‑12‑02. Texture budget settled: one 2048² room page + the 1024² perm page, `'SLOT' 1` (holds 60 fps on cast1; mipmaps parked, Will: "no … not now, anyway"). Next: Phase 1 modelling. T4: new level art, director and camera design. [Plan](docs/plans/2026-12-01-advent-24-buildings.md)
@@ -200,6 +200,8 @@
 
 
 ## Parked
+
+- [T4] **Cloudgate Gompa, realistic version.** Added 2026‑12‑02 (Will): after the handcrafted level ships, a realistic-materials variant of the same village. Decisions in the [plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md).
 
 - [T4] **Onsen cuckoo village (Yukemuri Onsen).** Parked 2026‑12‑02 (Will: “meh”). Plan, layout and concept art are in the [plan](docs/plans/2026-12-02-japanese-onsen-cuckoo-village.md); nothing is built.
 

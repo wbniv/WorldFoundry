@@ -1,0 +1,15 @@
+#ifndef _MonasterySettings_HP
+#define _MonasterySettings_HP
+#include "actor.hp"
+class MonasterySettings : public Actor {
+public:
+    MonasterySettings(const SObjectStartupData* startupData);
+    virtual ~MonasterySettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadMonasterySettings(const SObjectStartupData* startupData);
+#endif
