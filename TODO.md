@@ -2,7 +2,7 @@
 
 ## Open
 
-- [T4] **Chinese water-town cuckoo village (Lantern Bridge).** Built 2026‑12‑02 (`wflevels/lantern_bridge/`); VM, clearance, wall and desktop checks pass; Will's door, water and dragon-wall fixes in. Device: tablet 60.8 fps, cast1 57 fps after the budget pass (single-sided, sky layers by time of day). Within Will's frame-rate guidance (60 ideal, 30 floor); next is the 3D Clocks package when Will says deploy. [Plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md)
+- [T4] **Chinese water-town cuckoo village (Lantern Bridge).** Built 2026‑12‑02 (`wflevels/lantern_bridge/`); VM, clearance, wall and desktop checks pass; Will's door, water and dragon-wall fixes in. Device: tablet 60.8 fps, cast1 57 fps after the budget pass (single-sided, sky layers by time of day). Deployed 2026‑12‑02 in the 3D Clocks package (cast1, tablet); the Pixel's install waits for its Wireless debugging, cast2 is unreachable. [Plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md)
 - [T4] **Himalayan monastery cuckoo village (Cloudgate Gompa).** Vertical cliff monastery above cloud: long horns, masked dancers, a yak calls the hour. **First release built and in the 3D Clocks package 2026‑12‑02** (Will: “just bundle and deploy”). Deployed to cast1 and the tablet; Pixel unconfirmed (device-locked), cast2 offline. Open: sound, yak stepping out, caravan, doors, vultures/smoke/waterfall, gate 2 frame-rate and memory on the Chromecasts, cultural review (list in the plan's Built section). [Plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md)
 
 

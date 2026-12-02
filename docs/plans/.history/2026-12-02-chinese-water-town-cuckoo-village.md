@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/8af98ca5f) | Lantern Bridge: cast1 budget pass and Will's fixes (doors, water, dragon through the wall) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a35731190) | Lantern Bridge: device probe results (tablet 60.8 fps, cast1 43.7 fps median) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/5d8cd8764) | Build Lantern Bridge, the Chinese water-town cuckoo clock (idea 21) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/44abad632) | Plan the Lantern Bridge Chinese water-town cuckoo clock (idea 21) |
 
 <!--history-meta v1
+8af98ca5f	author	Will Norris
+8af98ca5f	added	5
+8af98ca5f	deleted	0
+8af98ca5f	files	1
+8af98ca5f	body	Budget (cast1, front view held): double-sided with three sky layers 47.2 fps, single-sided 52.8, one opaque\ndome 58.6, no dome 59.3. The level is now single-sided and the director draws only the dome layers each\nmoment needs (day by day, night by night, all three only through dawn and dusk): 56.6 fps held, 57.1 on the\nJourney, up from 43.7 (J‑c560f4f93187, J‑f17857a5bfb8).\n\nWill, on the device:\n- "all of the doors are flickering at the bottom": doors lay in their plinth's plane; now 5 cm proud.\n- "water has gaps": the lake lay 1 cm under the canal; it is now cells outside the footprint, level with\n  the canal, and the glints, reflections, paving and dial layers stand clear of what they lie on.\n- "dragon parade entered thru a wall, missed the door by a little": the loop's turns crossed the wall face\n  at x = +-3.9. It now leaves and enters on straights at x = +-2.3 with an S-bend below the wall; the lions\n  and drummer turn on the square and back into their bays; the pearl bearer steps out before joining.\n  Regression guard: timeline.py's self-test fails if anything reaching past the wall face leaves a bay\n  opening or touches a bay's back.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 a35731190	author	Will Norris
 a35731190	added	3
 a35731190	deleted	1
