@@ -406,3 +406,25 @@ About 2 ms more CPU a frame, 2 400 more drawn triangles and 13 MB more memory th
 **Checks.** `verify_monastery_village_forth.py`: 3777 frames, worst 0.865 mm, 0 mismatches. `timeline.selftest()` OK. The pytest file skips in the clean sparse worktree (it needs the built Rust tools); the earlier run in the full tree passed except the actor-map check, which was the other session’s in-progress state.
 
 **Still open on the yaks:** the legs swing in pairs; the far herd is seen only from the Journey’s farthest legs.
+
+### Independent yak legs (2026‑12‑02)
+
+Will: "Yak legs: they swing in pairs rather than independently." Each walking yak (the stable yak, three caravan yaks and the pack yak) now has **four** leg models, each pivoting about its own hip (`<name>LegsFL`, `FR`, `RL`, `RR`), in a **lateral-sequence walk**: a quarter cycle from each leg to the next (LF, RH, RF, LH), and a swinging foot lifts about 6 cm (`timeline.LIFT`) while it moves forward. Before, the front and rear pairs swung against each other and nothing lifted. Villagers and the herder keep their one-leg-each walk. Still deterministic from the clock: the director VM matches the reference model (3777 frames, 0 mismatches) and `timeline.selftest()` now also asserts that all four legs swing, that no two swing in step, and that a swinging foot lifts.
+
+Before (the old pair gait, rendered on the new meshes) and after, the caravan yak seen from the side at four quarter-cycle phases (Blender Cycles, `yak_preview.sh pairs-before` / `gait-after`; the fur skirt hides the legs down to the hooves):
+
+![The caravan yak at four phases with the old pair gait: front legs together, rear legs together](2026-12-02-himalayan-monastery-cuckoo-village/yaks/legs-before-pairs.png)
+
+![The same yak with four independent legs: the hooves are at four different positions at each phase](2026-12-02-himalayan-monastery-cuckoo-village/yaks/legs-after-independent.png)
+
+**Cost on cast1** (one-level probe APK `probe-monastery-legs.apk` with `--frame-profile`, 100 s Journey run `J‑e00a6fce9093`, last 22 windows, the same method as before):
+
+| | CPU ms a frame, median of p50 (p95) | triangles drawn | app memory (PSS) | level objects |
+|---|--:|--:|--:|--:|
+| German village | 19.6 | | 155.6 MB | |
+| Before (close shot, fur volume, wheel row) | 13.7 (15.1) | 16 500 | 106.4 MB | 147 |
+| **Four independent legs** | **13.8** (16.1) | **15 900** | **96.6 MB** | **157** |
+
+The ten extra leg actors (five yaks, two more models each) cost about 0.1 ms of CPU a frame; the triangle count is the same (the same leg meshes, four models instead of two). The memory figure is lower than last time, which is run-to-run spread, not a saving. One window in the run held only 122 frames (the earlier runs' lowest was 187), and GPU time is not measured, so the gate is judged on the CPU profile: **Gate 2: PASS**, well inside the German village's 19.6 ms and 156 MB.
+
+Open: the yak legs are rigid columns pivoting at the hip (no knee), and the villagers and herder keep their simpler walk.

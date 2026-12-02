@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/557dc24af) | Gompa plan: close second yak shot, fur volume, the V fix, cast1 cost |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/c8be43f76) | Gompa: the hour call pushes the camera in on the stable yak |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1c90546c3) | Gompa plan: the yaks as the stars, before and after, cast1 numbers |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f3c06f116) | Monastery plan: cast2 deploy deferred by Will |
@@ -15,6 +16,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+557dc24af	author	Will Norris
+557dc24af	added	33
+557dc24af	deleted	0
+557dc24af	files	1
+557dc24af	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 c8be43f76	author	Will Norris
 c8be43f76	added	10
 c8be43f76	deleted	0
