@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/216486fb1) | Monastery plan: record packaging and device results; HOWTO known gap note |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a4caad986) | Build Cloudgate Gompa, the Himalayan monastery cuckoo village (first release) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/fbda83bd3) | Monastery plan: record Will's answers; add snow setting and realistic-version TODO |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6cfbb64dd) | Spike: prayer flags are cheap as one deformed mesh per string |
@@ -9,6 +10,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+216486fb1	author	Will Norris
+216486fb1	added	9
+216486fb1	deleted	0
+216486fb1	files	1
+216486fb1	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 a4caad986	author	Will Norris
 a4caad986	added	26
 a4caad986	deleted	1

@@ -246,34 +246,63 @@ Will, 2026‑12‑02:
 
 ## Built
 
-First release, built on Will’s word to “just bundle and deploy” (2026‑12‑02): `wflevels/monastery_village/`, packed into the 3D Clocks package as the last roster entry. Original procedural geometry, a Codex panorama for the skydome (cloud sea in its lower half), and one `clockexpr` programme that is both the reference model and the zForth director (3629 frames in the real VM, worst 0.64 mm).
+**First release** (2026‑12‑02, on Will’s word to “just bundle and deploy”): `wflevels/monastery_village/`, packed into the 3D Clocks package as a roster entry. Original procedural geometry, a Codex panorama for the skydome (cloud sea in its lower half), and one `clockexpr` programme that is both the reference model and the zForth director.
 
-![Front view at 10:08](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-front-1008.png)
-![The noon show: dancers in the courtyard, the yak in its stable](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-noon-show.png)
-![The quarter-past shot, with the long horns out](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-horns-1015.png)
-![The Journey at the bridge](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-journey.png)
-![Night, windows lit](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc-night.png)
+**Second pass** (2026‑12‑02, Will: “finish all level animations, deploy everywhere”): everything in the first release’s open list that the engine can do today.
 
-**Done:** terraced village (9 houses, lit windows at dusk), switchback stair, cliff and courtyard, hall and gate tower with a 10.7 % dial and moving hands, six flag strings (fin-deformed), long horns that slide out and lift (hour and `:15`), six masked dancers whirling round the courtyard (hour) and one alone (`:45`), a drummer (hour and `:30`), the stable yak that lifts its head once per hour counted, five grazing yaks, prayer wheels, drifting clouds, a rope bridge, falling snow with the Winter months / On / Off setting, day, dusk and night skydome, the Journey with a quarter-hour event shot at `:00` (front), `:15` (horns), `:30` (drum) and `:45` (dancer), Still, and `MonasterySettings`.
+![The noon show: dancers walking out of the opened doors, the yak out in the courtyard](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-show-doors-1200.png)
+![The caravan on the swaying bridge, the camera over it](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-caravan-bridge-1018.png)
+![The painted dusk, the dial glowing, a villager on the stair](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-painted-dusk-1755.png)
+![Night: lit windows, the dial, butter lamps, chimney smoke](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-night-lit-dial-2140.png)
+![Morning: smoke from a chimney, vultures overhead, the waterfall and its wheel](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-morning-smoke-0700.png)
+![The :30 drummer from the half-past shot, bunting across the courtyard](2026-12-02-himalayan-monastery-cuckoo-village/pc/pc2-drummer-1030.png)
 
-### Open items (not built)
+**Done:** terraced village (9 houses, lit windows at dusk, three chimneys), switchback stair, cliff and courtyard, hall and gate tower with a 10.7 % dial that glows from dusk, six flag strings, bunting and a washing line (fin-deformed), long horns, **temple doors that swing open before the dancers step out and close behind them**, six masked dancers who file out one by one, split round the ring and file back (one dances alone at `:45`), a drummer (hour and `:30`), the stable yak **stepping out into the courtyard for the count and back in**, five grazing yaks, a **three-yak caravan with a herder that crosses the bridge three times a quarter, timed to the Journey and alternating direction, while the bridge sags and sways**, a **pack yak and two villagers with baskets on the stair**, two vultures, chimney smoke (mornings and evenings), a summit plume, the waterfall with a turning water wheel and spray, butter lamps that flicker, drifting clouds, prayer wheels, falling snow with Winter months / On / Off, a **separately painted (Codex) dusk panorama** over the day and night domes, a camera that flies a metre lower at night and looks up at dawn and dusk, the Journey with quarter-hour event shots, Still, and `MonasterySettings`.
 
-1. Sound (no audio, and so no Sound setting).
-2. The yak does not step out of the stable, and the caravan, the pack yak on the stair, villagers, the walking-yak animation and the bridge sway are not built.
-3. Temple doors do not open: dancers and the drummer appear at the door position rather than walking out of it.
-4. Vultures, chimney smoke, the waterfall and water wheel, washing, snow plume are not built.
-5. The village is simple boxes: no prayer-flag bunting across lanes, no butter-lamp flicker, the dial is not self-lit at night.
-6. Camera: no caravan-timed lap, no alpenglow or lamps variants, and the route has had no art review. Flags are not part of the clearance check.
-7. Skydome: the dusk is a tint of the day panorama (no separate alpenglow painting); the panorama’s seam is crossfaded.
-8. **Gate 2 (Chromecast frame rate against the German village) is not yet measured**, nor memory over a sustained run; cast2 was offline.
-9. Cultural review of the dancers, masks and horns before any wider release.
-10. A realistic-materials variant (TODO).
+**Cuts and simplifications**
+
+- **Sound is not built.** The engine can play a sound from a script (`EMAILBOX_SOUND` on an actor, `SfxLibrary::Play`), but it loads sounds only from paths hard-coded in `game.cc` (the Q\*bert effects), never from a level or from `cd.iff`. A per-level sound bank is an engine change; no village has audio yet, and a Sound setting that does nothing would be a trap, so there is none. Open item.
+- **Walking is a glide with a bob.** The yaks and villagers are single rigid models: their legs do not swing. Articulated legs would need a pivoted actor per leg.
+- **Cymbals, a prayer wheel driven by the water wheel, and a villager spinning the wheels** are not built.
+- **The caravan lap shot** is the Journey itself: the camera passes over the bridge when the caravan is on it, and no separate shot is cut.
+- **The painted dusk is a different painting from the day panorama** (same horizon and scale, different peaks), so the crossfade is a dissolve between two skies, not a relight.
+- **The village is still simple boxes.**
+
+### Open items
+
+1. Sound (engine: a per-level sound bank).
+2. Articulated legs; cymbals; the water wheel driving a prayer wheel; a villager setting the wheels spinning.
+3. An art review of the box village and of the route; flags are not part of the clearance check.
+4. **Cultural review** of the dancers, masks and horns by someone who knows the tradition, before any wider release (still outstanding).
+5. A realistic-materials variant (TODO).
+
+### Verification results (second pass, 2026‑12‑02)
+
+Steps are the plan’s own, numbered as in **Verification** above.
+
+1. `bash wflevels/monastery_village/build.sh`: **PASS**: `Journey clearance: 4.51 m minimum eye distance; 20286 near-plane samples clear` (the route also checked a metre lower for the night flight), `Cloudgate Gompa: 101 actors, 14816 town triangles`, standalone 3 180 544 bytes.
+2. `python3 tests/verify_monastery_village_forth.py`: **PASS**: `3777 frames; worst position 0.865 mm, rotation 3.60e-05 rev; 0 mismatches`. `scripts/in-linux-container.sh python3 -m pytest -q tests/test_monastery_village.py`: `8 passed`. The reference model’s self-test also asserts the doors, the stable yak, three caravan crossings per quarter with alternating direction, the pack yak, villagers, vultures, smoke, lamps, the lit dial, the lower night flight and that no actor ever leaves the room.
+3. The yak’s twelve lifts at noon, one at 13:00 and none after the show: asserted in `timeline.selftest()` (unchanged); there is no sound to mute.
+4. Clock jumps both ways: the VM test’s jump cases (`10:00:00`, `09:59:59.5`, `10:00:12`, `10:00:03`): **PASS**.
+5. Desktop captures (container, xvfb): the six frames above. Day, dusk and night, the `:30` drummer and the noon show are seen; the `:45` dancer shot was captured at `10:45:03` after the room-bounds fix. **PASS**, with the dial at 10.7 % of picture height.
+6. The caravan meets the camera at the bridge (frame above, `10:18:43`); a full Journey loop clips nothing (clearance). **PASS**.
+7. Settings: unchanged from the first release and covered by the VM test’s Still, lights-off and snow modes. Every animation in the list is seen in the frames above except the vultures’ and pack yak’s motion, which the reference model’s tests cover.
+8. **cast1 (Chromecast HD)**, one-level probe APK with `--frame-profile`, 75 s runs, the same method as the German village for comparison:
+
+| | fps median (min–max) | CPU ms a frame, median p50 | app memory (PSS) |
+|---|--:|--:|--:|
+| German village (`cuckoo_village`), `J‑282580a7c60e` | 59.9 (59.9–60.0) | 19.6 | 155.6 MB |
+| **Cloudgate Gompa**, Journey, `J‑412f3b39b827` | **59.9** (59.7–60.0) | **8.8** | **83.4 MB** |
+| **Cloudgate Gompa across `13:15`** (horns shot, 100 s), `J‑5d70aa6260b8` | **59.9** (59.7–60.0) | 8.8 (worst window p95 53 ms) | 84.7 MB |
+| **Cloudgate Gompa across `14:00`** (the hour show, 110 s from 13:59:30), `J‑7431ca35c230` | **59.9** (59.6–60.0) | 10.0–11.2 (worst window p95 15 ms, one 46 ms frame) | 81.6 MB |
+
+**Gate 2: PASS** (at least as good as the German village). Two things cost frames and were fixed first: three stacked full-screen sky layers (now only the layers each moment needs are drawn) and double-sided solids (now single-sided). An earlier build had an engine abort at `10:15:10` and similar times (an actor parked outside the room); found with a desktop capture, fixed by clamping, and now tested.
 
 ### Packaged and deployed (2026‑12‑02)
 
-- Roster: appended to `wflevels/clocks-menu.manifest` as the 17th entry (“Cloudgate Gompa”); bundle repacked (`wflevels/clocks-cd.iff` sha256 `b4e26ca7…`, 17 entries); `scripts/clocks-levels.sh` INPUTS now name the village. Commits a4caad986 and b8bde7129.
-- APK built from a clean sparse worktree of `b8bde7129` (`ANDROID_HOME=/home/will/android-sdk-local`, 10 min 57 s); its `assets/cd.iff` hash equals the bundle’s and `levels.manifest` ends with the village. Frozen as `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa-b8bde7129.apk` (sha256 `c83fb4f9…`).
-- cast1 (`chromecast-test-01`): installed and launch verified (J‑15a6b16920f9); the chooser shows “1 / 17”; `screensaver:show` with `WF_CC_LEVEL=monastery_village` runs the level (J‑91587e5ec67d, Journey at the bridge). Frame rate and memory are **not** measured (gate 2 open).
-- Tablet (`tablet-lenovo-tab-p11-pro-19a57145`): installed and launch verified (J‑cb75ac1f3873); `screensaver:show` with a level is rejected by the coordinator for the tablet (`invalid-request`), so the level was not watched there.
-- Pixel (`phone-pixel-8-pro`): two install attempts (J‑ab5ef4ada7e8, J‑6f98dc6d98b4) stopped at `device-locked` in verify-launch; whether the new APK is on the phone is **unconfirmed**. Retry with the phone unlocked.
-- cast2 (`chromecast-test-02`): offline (`recovery-required`, `ambiguous-endpoint`; one `readd` failed): **not deployed**.
+- Roster: unchanged (the village is entry 17 in `wflevels/clocks-menu.manifest`); bundle repacked with the finished level (`wflevels/clocks-cd.iff` sha256 `85b9a54b…`), commit `6e44d16bf`.
+- APK built from the clean sparse clone at `6e44d16bf` (`ANDROID_HOME=/home/will/android-sdk-local`): `assets/cd.iff` hash equals the bundle’s; frozen as `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa2-6e44d16bf.apk` (sha256 `0bc951f2…`).
+- **cast1** (`chromecast-test-01`): the real APK installed after the probes (`J‑c1b4aabcf65a`, ready); `WF_CC_LEVEL=monastery_village task chromecast:screensaver:show` rendered the village on the Journey at the bridge (`J‑32c149af49d7`).
+- **Tablet** (`tablet-lenovo-tab-p11-pro-19a57145`): installed (`J‑7bb6e0213185`, ready). `screensaver:show` with a level is rejected for the tablet, so its frames were not watched.
+- **Pixel** (`phone-pixel-8-pro`): the first APK of the day is on it (`J‑7940e8e4aab8`, after it was unlocked), but the phone then left the network (Wireless debugging not advertising; last seen charging at 72 %), so `gompa2` is **not** on it. `task chromecast:readd DEVICE=phone-pixel-8-pro` once it is back, then the install; the queued install job `bsfyxtxpq` was waiting on it.
+- **cast2** (`chromecast-test-02`): still offline (`readd` ends `ambiguous-endpoint`: Wireless debugging is not advertising, but the device answers on the network). It needs Wireless debugging turned on at the device, then `task chromecast:readd DEVICE=chromecast-test-02` and the install.

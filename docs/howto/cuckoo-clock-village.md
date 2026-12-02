@@ -179,6 +179,13 @@ flowchart LR
 
 **Known gap:** `task clocks-check` archives only the inputs listed in [clocks-levels.sh](../../scripts/clocks-levels.sh), which names the older clocks. A new village’s directory and outputs need adding there (Cloudgate Gompa’s were added 2026‑12‑02; the Dutch village’s are still missing).
 
+### Pitfalls the engine does not explain
+
+- **Keep every actor inside its room, even when hidden.** An actor the director parks outside the room's bounds (for example a caravan whose "progress" runs far negative before its window) makes the engine abort with no message, and only at the clock times when the director does it. Clamp parked positions, and make the reference model's self-test sample random times and assert every position lies in the room ([Cloudgate Gompa's](../../wflevels/monastery_village/timeline.py) does).
+- **Repeating patterns, not unbounded counters.** Anything that cycles (vultures, smoke, a waterfall's streaks) should use a period that divides 3600 s and `t` (seconds since the hour), not seconds since midnight: a 32-bit float second of the day is only good to 8 ms, which is centimetres of a circling bird. A sawtooth that wraps by exactly one pattern period is not a jump; compare it modulo the period in the VM test.
+- **Frame budget on cast1 (Lantern Bridge's pass).** Draw only the sky layers each moment needs (night alone, day alone, all three only while crossfading), make solid models single-sided, and keep models built from loose flat faces (wings, wheels, leaves) on a double-sided material.
+- **Capture needs an engine that knows your settings type.** Rebuild it with `scripts/in-linux-container.sh scripts/build-wf-game-container.sh` after adding a `<Name>Settings` holder, or the engine stops at "Missing editable descriptors".
+
 ## Acceptance checklist
 
 - [ ] 10:08 reads correctly by day and at dusk.
