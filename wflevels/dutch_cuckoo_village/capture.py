@@ -27,7 +27,7 @@ for i,stamp in enumerate(args.times):
     cmd=[str(args.engine.resolve()),'-L'+str(ROOT/'wflevels/dutch_cuckoo_village-standalone.iff'),
          '-rate20','-width=1280','-height=720','--no-fps',
          '--vram-width=4096','--vram-height=2048',   # room for the skydome textures
-         '--vram-slot-width=1024','--vram-slot-height=1024','--vram-perm-width=1024','--vram-perm-height=1024',
+         '--vram-slot-width=2048','--vram-slot-height=1024','--vram-perm-width=1024','--vram-perm-height=1024',
          '--debug-bind','127.0.0.1','--debug-port',str(port)]
     if args.still:
         cmd.append('--property=DutchCuckooVillageSettings.Camera motion=1')

@@ -18,6 +18,7 @@ import director as _director
 _director.SKY_ALL=os.environ.get('DUTCH_SKY_ALL')=='1'
 _director.STILL_DEFAULT=int(os.environ.get('DUTCH_STILL','0'))
 from materials import SIZE, pixels, uv_material
+import house_textures
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
@@ -82,14 +83,61 @@ add_rain(town)
 glow=material.copy()
 glow.name='quay-glow'
 glow['wf_prelit']=True
+# The house walls and roofs have their own 1024 px page of Codex textures (house_textures.py), in the room's
+# 2048 x 1024 page beside the atlas and the sky.
+houses_image=bpy.data.images.load(str(house_textures.ATLAS))
+houses_image.scale(*houses_image.size)          # loads the pixels, as sky_dome.py does; a lazy image saves nothing
+houses_image.filepath_raw=str(HERE/'houses.tga')
+houses_image.file_format='TARGA_RAW'
+houses_image.save()
+houses=bpy.data.materials.new('TulpenkadeHouses')
+houses.use_nodes=True
+htex=houses.node_tree.nodes.new('ShaderNodeTexImage')
+htex.image=houses_image
+houses.node_tree.links.new(htex.outputs['Color'],houses.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+houses['wf_double_sided']=material['wf_double_sided']
+HOUSE_KEYS=set(house_textures.KEYS)
+
+
+def house_uv(mesh,poly,key):
+    """Map a house face at a constant real-world size: u along the face's level edge, v up it (up the slope on a
+    roof, so the courses run along the eaves). A face larger than the tile stretches to fit; a smaller one takes a
+    part of the tile chosen by its position, so neighbouring windows' strips do not all show the same corner."""
+    from mathutils import Vector
+    n=poly.normal
+    tu=Vector((0,0,1)).cross(n)
+    tu=Vector((1,0,0)) if tu.length<1e-4 else tu.normalized()
+    tv=n.cross(tu).normalized()
+    pts=[mesh.vertices[mesh.loops[i].vertex_index].co for i in poly.loop_indices]
+    us=[p.dot(tu) for p in pts]; vs=[p.dot(tv) for p in pts]
+    out=[]
+    S=house_textures.METRES
+    spans=[]
+    for vals in (us,vs):
+        lo,size=min(vals),max(vals)-min(vals)
+        span=max(size,S)
+        start=(lo/S-math.floor(lo/S))*S
+        start=min(start,span-size)
+        spans.append((lo,span,start))
+    for i,(a,b) in zip(poly.loop_indices,zip(us,vs)):
+        (lu,su,ou),(lv,sv,ov)=spans
+        out.append((i,house_textures.uv(key,(a-lu+ou)/su,(b-lv+ov)/sv)))
+    return out
 for name,(m,at,cell) in town.models.items():
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices,[],m.faces)
     mesh.update()
     lit=name.startswith(('LitWindows','Lamplight'))
     mesh.materials.append(glow if lit else material)
+    if not lit and HOUSE_KEYS & set(m.colors):
+        mesh.materials.append(houses)
     uv=mesh.uv_layers.new(name='UVMap')
     for poly,color in zip(mesh.polygons,m.colors):
+        if color in HOUSE_KEYS:
+            poly.material_index=1
+            for i,(atlas_u,atlas_v) in house_uv(mesh,poly,color):
+                uv.data[i].uv=(atlas_u,1-atlas_v)       # textile's row order, as for the atlas below
+            continue
         # Project along the dominant normal to retain detail on roofs and façades.
         axes=sorted(range(3),key=lambda j:abs(poly.normal[j]))[:2]
         axes.sort()

@@ -7,6 +7,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent/'clock_common'), str(HERE.parent/'cuckoo_village')]
 from clock_mesh import Mesh
+from house_textures import WALLS, ROOFS
 import timeline as village
 
 
@@ -47,8 +48,11 @@ def spar(m, start, end, width, color):
         m.face([rings[0][i],rings[0][j],rings[1][j],rings[1][i]],color)
 
 
-def roof(m,x,y,z,w,d,h,color):
+def roof(m,x,y,z,w,d,h,color,end=None):
+    first=len(m.faces)
     m.prism_xz([(x-w/2,z),(x+w/2,z),(x,z+h)], y-d/2,y+d/2,color)
+    if end:
+        m.colors[first]=m.colors[first+1]=end      # the gable ends are wall, not roof
 
 
 def pane(m,x,y,z,w,h,color):
@@ -61,7 +65,7 @@ def pane(m,x,y,z,w,h,color):
 def house(m,lit,x,y,w,d,h,kind,wall):
     front=y-d/2
     board(m,x,y,.12,w,d,h,wall)
-    roof(m,x,y,.12+h,w*1.07,d+.09,w*.46,'tile' if kind%2 else 'slate')
+    roof(m,x,y,.12+h,w*1.07,d+.09,w*.46,ROOFS[(kind*3+1)%len(ROOFS)],end=wall)
     # The raised front gables mask the sloping roof, with limestone coping along each step.
     for tier in range(3 if kind%3==0 else 0):
         width=w*(.70-tier*.20)
@@ -458,7 +462,7 @@ def build():
             # Lit panes share a visibility actor per stagger; convert their local vertices to world space.
             lit=lights[count%len(lights)]
             offset=len(lit.vertices)
-            house(m,lit,0,0,1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,('brick','rose','umber','brick')[count%4])
+            house(m,lit,0,0,1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,WALLS[(count*5)%len(WALLS)])
             for i in range(offset,len(lit.vertices)):
                 a,b,c=lit.vertices[i]
                 lit.vertices[i]=(a+x,b+row,c)

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/b562df337) | Dutch Cuckoo Village: cast1 budget, nothing in the canals, hoists on every tall house |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/d4ff5fe3d) | Dutch deploy note: punctuation |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/13e86e10f) | Dutch skydome deploy: installed on the Pixel |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/7d0c26e38) | Plan the Yukemuri Onsen cuckoo village; record the Dutch deploy |
@@ -9,6 +10,11 @@
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/bb5afed8d) | Plan Dutch Cuckoo Village and its animated canal town |
 
 <!--history-meta v1
+b562df337	author	Will Norris
+b562df337	added	17
+b562df337	deleted	0
+b562df337	files	1
+b562df337	body	- Single-sided material and only the dome layers the time needs (day by day, night by night, all three\n  through dawn and dusk): cast1 32.6 -> 43.8 fps on the front view, 44.0 on the Journey (J‑b16528f44735).\n  A frame diff against the old double-sided build shows no missing faces.\n- Will: "some objects extend into the water". The tenth back-row house stood 0.15 m in the side canal\n  (now x 5.74), the boat shed's legs stood in it (now x 5.9 with rails and boat), and the quay coping and\n  bollards sat half over the water and across the side canal's mouth. Glints, wake, lamp reflections and\n  rain rings now stand 3-4.5 cm above the water. New test: nothing but boats, bridges, the landing stage and\n  the slipway rails may reach over a canal below 0.6 m.\n- Will: "all tall buildings in dutch village need winch/hoist". 21 of 28 houses now carry a loft door, a\n  hoist beam near the gable top with a brace, a pulley block and a hooked rope.\n- scripts/level-build.sh forwards DUTCH_* (budget probes: DUTCH_DOUBLE_SIDED, DUTCH_SKY_ALL, DUTCH_STILL).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 d4ff5fe3d	author	Will Norris
 d4ff5fe3d	added	1
 d4ff5fe3d	deleted	1

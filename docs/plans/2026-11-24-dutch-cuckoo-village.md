@@ -311,6 +311,13 @@ Will asked for the fixes Lantern Bridge needed on the device to be applied here 
     The water's glints, wake, lamp reflections and rain rings now stand 3 to 4.5 cm above it rather than 1 to 2 cm, which flickered on the device at Lantern Bridge. `tests/test_dutch_cuckoo_village.py` fails if anything but the boats, bridges, landing stage and slipway rails reaches over a canal below 0.6 m.
 - **"All tall buildings need winch/hoist":** every house taller than the lowest kind (21 of 28) now has a loft door, a hoist beam near the gable top with a brace, a pulley block, and a rope with a hook. Before, every fourth house had a short beam low in its gable.
 
+- **"The house walls and roofs could use texture improvement. Give more space and have Codex make a variety of new and upgraded textures":**
+    - Codex (`gpt-6.1-terra`, high) painted ten tileable textures: red, rose, umber, yellow and tarred brick, cream plaster, orange and black pantiles, blue diamond slate and grey slate.
+    - They are packed into `houses-atlas.png` (four by four 256 px tiles; `house_textures.py` rebuilds it from the 1024 px sources), on their own page in a room page widened to 2048 × 1024, the 3D Clocks package's slot size.
+    - Each house takes one wall and one roof, so neighbours differ. The gable ends of the roof prisms are now wall rather than roof.
+    - Faces map at a constant 2 m per tile, so a brick is the same size on every wall, and roof courses run along the eaves.
+    - `dutch-panorama-source.png`, which the build reads, had never been committed; it is now tracked with the atlas.
+
 ## Acceptance
 
 - **Can you read it from the sofa?** Capture 10:08 in daylight and repeat the front view
