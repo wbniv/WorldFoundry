@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bd096c69a) | Lantern Bridge and Gompa: the Pixel runs the gompa3 Clocks build |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e21fa016c) | Lantern Bridge: deployed in the 3D Clocks package (cast1, tablet) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/8af98ca5f) | Lantern Bridge: cast1 budget pass and Will's fixes (doors, water, dragon through the wall) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a35731190) | Lantern Bridge: device probe results (tablet 60.8 fps, cast1 43.7 fps median) |
@@ -7,6 +8,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/44abad632) | Plan the Lantern Bridge Chinese water-town cuckoo clock (idea 21) |
 
 <!--history-meta v1
+bd096c69a	author	Will Norris
+bd096c69a	added	1
+bd096c69a	deleted	1
+bd096c69a	files	1
+bd096c69a	body	The Pixel's Clocks install of e12e3b44f (J‑bbc7ce31c074) briefly replaced the newer\ngompa3-3afde1452 build another session had installed; J‑be79c8ed5ee1 put gompa3 back.\nIt carries Lantern Bridge as well. Cast2 remains unreachable.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 e21fa016c	author	Will Norris
 e21fa016c	added	1
 e21fa016c	deleted	1

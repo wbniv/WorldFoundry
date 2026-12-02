@@ -15,13 +15,16 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('out',type=Path)
 parser.add_argument('times',nargs='+',metavar='HH:MM:SS')
 parser.add_argument('--still',action='store_true')
+parser.add_argument('--property',action='append',default=[],metavar='OBJECT.FIELD=VALUE',
+                    help='extra engine --property, e.g. "LanternBridgeSettings.Window and lantern lights=0"')
+parser.add_argument('--tag',default='',help='suffix for the file names')
 parser.add_argument('--engine',type=Path,default=ROOT/'engine/wf_game')
 parser.add_argument('--port',type=int,default=17981)
 args=parser.parse_args()
 args.out=args.out.resolve()
 args.out.mkdir(parents=True,exist_ok=True)
 for i,stamp in enumerate(args.times):
-    path=args.out/(stamp.replace(':','-')+('-still' if args.still else '')+'.png')
+    path=args.out/(stamp.replace(':','-')+('-still' if args.still else '')+args.tag+'.png')
     port=args.port+i
     env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
     cmd=[str(args.engine.resolve()),'-L'+str(ROOT/'wflevels/lantern_bridge-standalone.iff'),
@@ -31,6 +34,7 @@ for i,stamp in enumerate(args.times):
          '--debug-bind','127.0.0.1','--debug-port',str(port)]
     if args.still:
         cmd.append('--property=LanternBridgeSettings.Camera motion=1')
+    cmd+=['--property='+prop for prop in args.property]
     with path.with_suffix('.log').open('w') as log:
         proc=subprocess.Popen(cmd,cwd=ROOT/'wfsource/source/game',env=env,stdout=log,stderr=subprocess.STDOUT)
         try:

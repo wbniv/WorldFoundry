@@ -2,7 +2,6 @@
 
 ## Open
 
-- [T4] **Chinese water-town cuckoo village (Lantern Bridge).** Built 2026‑12‑02 (`wflevels/lantern_bridge/`); VM, clearance, wall and desktop checks pass; Will's door, water and dragon-wall fixes in. Device: tablet 60.8 fps, cast1 57 fps after the budget pass (single-sided, sky layers by time of day). Deployed 2026‑12‑02 in the 3D Clocks package: cast1, tablet and Pixel (now the Gompa `gompa3-3afde1452` build, which includes it); cast2 is unreachable. [Plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md)
 - [T4] **Icelandic cuckoo village (Yule Lads' Cove).** Thirteen Yule Lads parade among turf houses while a puffin calls the hour. Plan awaiting review; concept art is included; layout and settings mockups remain. [Plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md)
 - [T4] **Himalayan monastery cuckoo village (Cloudgate Gompa).** Vertical cliff monastery above cloud. **Second pass built 2026‑12‑02:** doors, walking stable yak, bridge caravan, stair yak and villagers, vultures, smoke, waterfall, lamps, painted dusk; cast1 59.9 fps (as the German village). `gompa3` (`3afde1452`) installed on cast1, the tablet and the Pixel; cast2 is off the network (install `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa3-3afde1452.apk` once it is back). Open: sound (needs an engine per-level sound bank), articulated legs, art review, cultural review. [Plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md)
 
@@ -272,6 +271,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑02 — [lantern-bridge] Chinese water-town clock built, deployed in 3D Clocks (cast1, tablet, Pixel), all six acceptance checks pass. See [plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md).
 - ✅ 2026-12-02 — [tablet-installs] Clocks, Aquarium (`J‑1fd8de953219`) and Seahorse Grid (`J‑5c495dfed65a`) installed and launch-verified on the tablet.
 - ✅ 2026-12-01 — [dutch-skydome] Tulpenkade day/night polder skydome. See [plan](docs/plans/2026-11-24-dutch-cuckoo-village.md).
 - ✅ 2026-11-28 — [keep-fix-levels] fl-scan sizes once (`94fb22fb9`); dome, filelight, treemap, moon_site01 get Level Settings (`65d4ba3d3`).

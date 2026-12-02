@@ -1,6 +1,6 @@
 # Lantern Bridge: a Chinese water-town cuckoo clock
 
-**Status: built, and deployed in the 3D Clocks package, 2026‑12‑02** (Will: "implement clock", then "deploy"; [Built](#built)). Roster index 17, bundle and APK from a clean clone of `e12e3b44f`, its `cd.iff` byte-identical to `wflevels/clocks-cd.iff`; installed on cast1 (`J‑6280cf1f3c38`) and the tablet (`J‑8ef8650a4a51`), and shown from the package on cast1 (`J‑bd733da822c6`). The Pixel's first install (`J‑d350c9100fa4`) stopped when its Wireless debugging dropped; it now runs the later Gompa build `gompa3-3afde1452`, which carries Lantern Bridge too (`J‑be79c8ed5ee1`). Cast2 is unreachable. Idea 21 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md) ("Chinese water town · Dragon dance and lion dancers · Golden carp leaps"), following the [cuckoo village HOWTO](../howto/cuckoo-clock-village.md). A Codex session began this plan; Claude took it over at Will's request ("you do it") and added the layout drawings, the live 3D mockups, the concept art, the decisions and the diagrams. "Lantern Bridge" is the working name of a fictional town, inspired by Jiangnan rather than copied from a real place.
+**Status: built, deployed in the 3D Clocks package and accepted, 2026‑12‑02** ([Acceptance](#acceptance): all six pass) (Will: "implement clock", then "deploy"; [Built](#built)). Roster index 17, bundle and APK from a clean clone of `e12e3b44f`, its `cd.iff` byte-identical to `wflevels/clocks-cd.iff`; installed on cast1 (`J‑6280cf1f3c38`) and the tablet (`J‑8ef8650a4a51`), and shown from the package on cast1 (`J‑bd733da822c6`). The Pixel's first install (`J‑d350c9100fa4`) stopped when its Wireless debugging dropped; it now runs the later Gompa build `gompa3-3afde1452`, which carries Lantern Bridge too (`J‑be79c8ed5ee1`). Cast2 is unreachable. Idea 21 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md) ("Chinese water town · Dragon dance and lion dancers · Golden carp leaps"), following the [cuckoo village HOWTO](../howto/cuckoo-clock-village.md). A Codex session began this plan; Claude took it over at Will's request ("you do it") and added the layout drawings, the live 3D mockups, the concept art, the decisions and the diagrams. "Lantern Bridge" is the working name of a fictional town, inspired by Jiangnan rather than copied from a real place.
 
 ## The idea
 
@@ -182,12 +182,33 @@ Engine changes beyond the pre-approved settings holder need Will's explicit perm
 
 ## Acceptance
 
-- [ ] Day, dusk and night captures show 10:08 and the whole held composition, the dial at least 10 % of picture height, nothing covering it, the troupe or the pool.
-- [ ] All three solos, a one-leap hour and a twelve-leap hour captured; the last leap starts at `:16.4`, everyone is home by `:24`, and the muted carp still leaps.
-- [ ] The real VM agrees with `timeline.py` at the action boundaries and between them, including entry at `09:59:59`, `10:00:10`, `10:30:04` and `23:59:59`, noon, midnight and clock jumps both ways; no replay burst.
-- [ ] A complete Journey and every transition clear the geometry, keep the horizon level and show no sky seam; Still holds the front; the boat passes under the bridge without clipping.
-- [ ] Every setting visibly changes the running level; volume, mute and audio focus checked if sound ships; lights off leaves the clock readable.
-- [ ] Quarter and hour recorded on the available Chromecasts, with sustained frame time, memory, actor, triangle and texture counts against a measured baseline; unavailable devices recorded.
+Checked 2026‑12‑02 on the shipped build (`e12e3b44f` level data). Desktop frames from the engine with Camera motion Still, 1280 × 720 (`wflevels/lantern_bridge/capture.py`); device runs on cast1 with the probe build of the same level (the test app's engine predates the settings holder).
+
+[![Acceptance frames](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-acceptance-sheet.png)](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-acceptance-sheet.png)
+
+**Acceptance frames, left to right, top to bottom:**
+- 10:08;
+- the solos at 10:15:04 (pearl), 10:30:04 (left lion, even hour), 10:45:04 (drummer) and 11:30:04 (right lion, odd hour);
+- 12:00:16.8, the twelfth leap;
+- 12:00:24.5, everyone home;
+- 13:00:01.4, the single leap;
+- 18:00;
+- 21:40 with the lights off;
+- 21:40.
+
+- [x] ~~Day, dusk and night captures show 10:08 and the whole held composition, the dial at least 10 % of picture height, nothing covering it, the troupe or the pool.~~ The 10:08 frame reads 10:08. The dial's ring spans 93 of 720 rows (12.9 %; the timeline selftest's projection gives 10.6 %). The 18:00 and 21:40 frames hold the same composition, and the dial, the troupe and the pool are uncovered in all three.
+- [x] ~~All three solos, a one-leap hour and a twelve-leap hour captured; the last leap starts at `:16.4`, everyone is home by `:24`, and the muted carp still leaps.~~ Captured as listed above, with both lions. `timeline.py`'s selftest asserts the noon leaps (twelve, the last airborne at :16.8 and down by :18.0) and the single leap at 13:00:01.4. No sound ships, so "muted" is the only state, and the carp leaps in it.
+- [x] ~~The real VM agrees with `timeline.py` at the action boundaries and between them, including entry at `09:59:59`, `10:00:10`, `10:30:04` and `23:59:59`, noon, midnight and clock jumps both ways; no replay burst.~~ `tests/test_lantern_bridge.py` gives `8 passed in 46.77s`; its VM comparison covers 3 283 frames, worst 0.03 mm (see [Built](#built)). The selftest prints `timeline selftest: OK (loop 30.91 m at up to 1.72 m/s; closest performers 0.31 m apart; tightest door 0.03 m; dial 10.6 % of picture height)`.
+- [x] ~~A complete Journey and every transition clear the geometry, keep the horizon level and show no sky seam; Still holds the front; the boat passes under the bridge without clipping.~~ `clearance.py` checks the Journey at build time: at least 0.91 m to any surface and 17 388 near-plane rays clear. The [Journey frames](#built) show a level horizon and no seam. Every Still frame above holds the identical front. The boat clears the arch by 0.88 m.
+- [x] ~~Every setting visibly changes the running level; volume, mute and audio focus checked if sound ships; lights off leaves the clock readable.~~ Camera motion: the Still frames against the Journey frames. Window and lantern lights: 21:40 with them off against on, with the dial still readable. Show framerate is the global overlay. No sound ships, so there's no audio to check.
+- [x] ~~Quarter and hour recorded on the available Chromecasts, with sustained frame time, memory, actor, triangle and texture counts against a measured baseline; unavailable devices recorded.~~ cast1, Journey camera, five 120 s runs each:
+    - **Quarter** (`J‑8715c74b093b`, 19:41 to 19:53): median **56.1 fps**. Across the 19:45 drummer solo it ran 54.2 fps with 10.2 % of refreshes missed, against 55.0 fps and 9.0 % in the 30 s before.
+    - **Hour** (`J‑ba1efe623e3a`, 19:57 to 20:08): median **56.4 fps**. The 20:00 show (eight leaps, dragon, lions, drummer) ran 55.1 fps with 8.8 % missed, against 57.3 fps and 4.5 % in the 70 s after it.
+    - **Slow run.** The first hour run, 19:57 to 19:59, dropped to 49 to 52 fps. It wasn't heat (thermal status 0, chip at 45 °C) and it wasn't the scene: the same Journey stretch 15 min earlier, the quarter job's first run, held 56.6. The cause is unknown.
+    - **Memory:** 90 MB proportional share, 25 MB of it graphics.
+    - **Counts:** 78 actors; 14 024 town triangles plus the skydome; a 512² material atlas and three 1024 × 256 sky layers.
+    - **Baseline:** 43.7 fps before the budget pass, and 59.7 fps for the Advent grey box on the same device.
+    - **Unavailable:** cast2, Wireless debugging not advertising.
 
 ## Questions for review
 
