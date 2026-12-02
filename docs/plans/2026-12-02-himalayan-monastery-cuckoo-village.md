@@ -268,3 +268,12 @@ First release, built on Will’s word to “just bundle and deploy” (2026‑12
 8. **Gate 2 (Chromecast frame rate against the German village) is not yet measured**, nor memory over a sustained run; cast2 was offline.
 9. Cultural review of the dancers, masks and horns before any wider release.
 10. A realistic-materials variant (TODO).
+
+### Packaged and deployed (2026‑12‑02)
+
+- Roster: appended to `wflevels/clocks-menu.manifest` as the 17th entry (“Cloudgate Gompa”); bundle repacked (`wflevels/clocks-cd.iff` sha256 `b4e26ca7…`, 17 entries); `scripts/clocks-levels.sh` INPUTS now name the village. Commits a4caad986 and b8bde7129.
+- APK built from a clean sparse worktree of `b8bde7129` (`ANDROID_HOME=/home/will/android-sdk-local`, 10 min 57 s); its `assets/cd.iff` hash equals the bundle’s and `levels.manifest` ends with the village. Frozen as `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa-b8bde7129.apk` (sha256 `c83fb4f9…`).
+- cast1 (`chromecast-test-01`): installed and launch verified (J‑15a6b16920f9); the chooser shows “1 / 17”; `screensaver:show` with `WF_CC_LEVEL=monastery_village` runs the level (J‑91587e5ec67d, Journey at the bridge). Frame rate and memory are **not** measured (gate 2 open).
+- Tablet (`tablet-lenovo-tab-p11-pro-19a57145`): installed and launch verified (J‑cb75ac1f3873); `screensaver:show` with a level is rejected by the coordinator for the tablet (`invalid-request`), so the level was not watched there.
+- Pixel (`phone-pixel-8-pro`): two install attempts (J‑ab5ef4ada7e8, J‑6f98dc6d98b4) stopped at `device-locked` in verify-launch; whether the new APK is on the phone is **unconfirmed**. Retry with the phone unlocked.
+- cast2 (`chromecast-test-02`): offline (`recovery-required`, `ambiguous-endpoint`; one `readd` failed): **not deployed**.

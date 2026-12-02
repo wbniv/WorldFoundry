@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a4caad986) | Build Cloudgate Gompa, the Himalayan monastery cuckoo village (first release) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/fbda83bd3) | Monastery plan: record Will's answers; add snow setting and realistic-version TODO |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6cfbb64dd) | Spike: prayer flags are cheap as one deformed mesh per string |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/ec3a0760b) | Monastery plan: a mix of rectangular prayer flags and triangular pennants |
@@ -8,6 +9,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+a4caad986	author	Will Norris
+a4caad986	added	26
+a4caad986	deleted	1
+a4caad986	files	1
+a4caad986	body	wflevels/monastery_village/: terraced village, switchback stair, cliff monastery with a gate-tower dial, flag strings\n(engine fin deformer), long horns, masked dancers, drummer, hour yak and herd, snow with a Winter months/On/Off\nsetting, skydome from a Codex panorama, Journey with quarter shots. One clockexpr programme is both the reference model\nand the zForth director (3629 frames in the real VM, worst 0.64 mm). MonasterySettings registered after\nLanternBridgeSettings. Open items (sound, doors, caravan, gate 2 device measurement) are in the plan's Built section.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 fbda83bd3	author	Will Norris
 fbda83bd3	added	9
 fbda83bd3	deleted	5
