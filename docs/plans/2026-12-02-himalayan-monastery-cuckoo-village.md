@@ -324,3 +324,7 @@ Will: “finish all level animations, deploy everywhere”. Commits `ac4709167` 
 
 **PASS** (no worse than the German village). The new legs, cymbals and drum cost about 2.5 ms of CPU a frame (8.8 ms before this pass).
 5. **Deployed** (APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa3-3afde1452.apk`, sha256 `01157ef8…`, built from a clean worktree of `3afde1452`; its `assets/cd.iff` equals `wflevels/clocks-cd.iff`, sha256 `cebbae7e…`; `levels.manifest` ends `monastery_village`, `lantern_bridge`; the bundle now has 18 entries because Lantern Bridge was appended by another session): cast1 `J‑bdbb5e1cd737`, tablet `J‑6d28f5cfcf0a`, **Pixel `J‑6a124aefb14b`** (all ready). **cast2** is still offline: `readd` ends `ambiguous-endpoint` (Wireless debugging is not advertising; it needs turning on at the device).
+
+### cast2 deferred (2026‑12‑02)
+
+Will: “skip cast2, we'll pick it up at some later point.” cast2 (`chromecast-test-02`) is on the older build: Wireless debugging is not advertising and the coordinator marks it `needs-administrator`. When it is woken with its remote (or Wireless debugging is turned on), run `task chromecast:readd DEVICE=chromecast-test-02`, then install `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa3-3afde1452.apk` (or a newer pack). Sound and the cultural review also remain open.
