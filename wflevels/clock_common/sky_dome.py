@@ -77,8 +77,9 @@ def _save(here, name, pixels, size):
     return image
 
 
-def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v):
-    """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes."""
+def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None):
+    """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes.
+    dusk_source: an optional separately painted dusk panorama of the same composition for the Warm layer (otherwise a tint of the day)."""
     day = bpy.data.images.load(str(here/source), check_existing=True)
     day.scale(1024, 256)
     pixels = np.empty(1024*256*4, dtype=np.float32)
@@ -89,6 +90,12 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
     warm_pixels = day_pixels.copy()
     warm_pixels[..., :3] = np.clip(warm_pixels[..., :3]*np.array((.95, .60, .38), dtype=np.float32)
                                    + np.array((.06, .015, 0), dtype=np.float32), 0, 1)
+    if dusk_source:
+        dusk = bpy.data.images.load(str(here/dusk_source), check_existing=True)
+        dusk.scale(1024, 256)
+        dpix = np.empty(1024*256*4, dtype=np.float32)
+        dusk.pixels.foreach_get(dpix)
+        warm_pixels = _flat_nadir(_seamless(dpix.reshape((256, 1024, 4))))
     mesh = _dome(prefix.lower(), radius, centre_z, height, horizon_v)
     layers = (('Night', night_pixels, (1024, 256), 1.0, None),
               ('Day', day_pixels, (1024, 256), .997, .999),

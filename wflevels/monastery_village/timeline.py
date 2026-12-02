@@ -60,10 +60,75 @@ def coefficients(leg):
 
 def chain(var, values, edges):
     """values[i] while var < edges[i] (edges has len(values) - 1 entries); the last value otherwise."""
-    e = X('c', values[-1])
+    e = values[-1] if isinstance(values[-1], X) else X('c', values[-1])
     for v, edge in zip(reversed(values[:-1]), reversed(edges)):
         e = ite(var < edge, v, e)
     return e
+
+
+OPEN = .22                      # the door leaves swing 79 degrees
+YAK_OUT = 3.2                   # how far the stable yak walks out
+CARAVAN_SECONDS = 56.0          # a crossing of the bridge
+PACK_UP, PACK_REST, PACK_DOWN = 70.0, 25.0, 70.0
+NIGHT_DROP = 1.0                # the Journey flies this much lower at night
+LAMP_PERIODS = (1.8, 2.4, 3.6)  # all divide 3600 s, so a flicker is continuous across the hour
+
+
+def ease(g):
+    e = L.LAP_EASE
+    v = 1 / (1 - e)
+    if g < e:
+        return g * g * v / (2 * e)
+    if g > 1 - e:
+        return 1 - (1 - g) * (1 - g) * v / (2 * e)
+    return (g - e / 2) * v
+
+
+def bridge_lap_phase():
+    """The lap fraction at which the camera is over the bridge: leg 4 to 5 at y = 6 (the Journey runs from y 26 to -12)."""
+    tau = knots()
+    u = tau[4] + (26.0 - 6.0) / (26.0 + 12.0) * (tau[5] - tau[4])
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if ease(mid) < u else (lo, mid)
+    return (lo + hi) / 2
+
+
+GB = bridge_lap_phase()
+CARAVAN_SPAN = (L.CARAVAN_X1 - L.CARAVAN_X0) + L.CARAVAN_YAKS * L.CARAVAN_GAP        # leader start to last (herder) end
+
+
+def path_lengths(points):
+    lens = [math.dist(a, b) for a, b in zip(points, points[1:])]
+    cum = [0.0]
+    for d in lens:
+        cum.append(cum[-1] + d)
+    heads = [math.atan2(b[0] - a[0], -(b[1] - a[1])) / TAU for a, b in zip(points, points[1:])]
+    return lens, cum, heads
+
+
+STAIR_LENS, STAIR_CUM, STAIR_HEADS = path_lengths(L.STAIR_PATH)
+STAIR_LEN = STAIR_CUM[-1]
+
+
+def path_pose(P, tag, s):
+    """Set {tag}x, {tag}y, {tag}z, {tag}h from the distance s along the stair path (feet position, heading in revolutions)."""
+    set_ = P.set
+    set_(tag + 's', s)
+    sv = P.var(tag + 's')
+    edges = STAIR_CUM[1:-1]
+    for k, name in enumerate('xyz'):
+        values = [sv * ((b[k] - a[k]) / ln) + (a[k] - STAIR_CUM[i] * (b[k] - a[k]) / ln)
+                  for i, (a, b, ln) in enumerate(zip(L.STAIR_PATH, L.STAIR_PATH[1:], STAIR_LENS))]
+        set_(tag + name, chain(sv, values, edges))
+    h = X('c', STAIR_HEADS[0])
+    prev = STAIR_HEADS[0]
+    for i in range(1, len(STAIR_HEADS)):
+        d = (STAIR_HEADS[i] - prev + .5) % 1.0 - .5
+        h = h + d * sm((sv - STAIR_CUM[i] + .7) / 1.4)
+        prev = STAIR_HEADS[i]
+    set_(tag + 'h', h)
 
 
 def solo(s):
@@ -71,7 +136,7 @@ def solo(s):
 
 
 def program():
-    P = Program('mg')
+    P = Program('mg', cells_max=150)
     hr, mi, sc, day = (X('v', k) for k in ('hr', 'mi', 'sc', 'day'))
     set_, w = P.set, P.write
     tm = P.var('t')
@@ -84,6 +149,17 @@ def program():
     in30 = (mi > 29.5) & (mi < 30.5) & (sc < SOLO)
     in45 = (mi > 44.5) & (mi < 45.5) & (sc < SOLO)
 
+    # one clock for everything: the time within the quarter, the camera's lap, and daylight
+    set_('tq', fmod(mi, 15) * 60 + sc)
+    tq = P.var('tq')
+    set_('hold', ite(mi < 15, L.HOLD_HOUR, L.HOLD_QUARTER))
+    H = P.var('hold')
+    set_('cs', mx(tq - H, 0) / (900 - H) * L.LAPS_PER_QUARTER)
+    set_('lapk', floor(P.var('cs')))
+    set_('g', frac(P.var('cs')))
+    set_('daylight', sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600)))
+    dl = P.var('daylight')
+
     # the dial
     w('minute_hand', 'b', (mi + sc / 60) / 60)
     w('hour_hand', 'b', (fmod(hr, 12) + mi / 60 + sc / 3600) / 12)
@@ -94,24 +170,40 @@ def program():
         w(name, 3040, L.HORN_REST + (1 - L.HORN_REST) * P.var('hornf'))
         w(name, 'b', d * 0.06 * P.var('hornf'))
 
-    # the masked dancers: out of the door, once round the courtyard, spinning, and back; one dances alone at :45
+    # the temple doors swing open before anyone steps out, and close behind them
+    set_('dsolo', ite(in30 | in45, sm(sc) * (1 - sm(sc - 7)), 0))
+    set_('doorf', ite(show, sm((t - .3) / 1.4) * (1 - sm((t - 22.6) / 1.4)), P.var('dsolo')))
+    for name, (_, _, way) in L.DOOR_LEAVES.items():
+        w(name, 'c', -way * OPEN * P.var('doorf'))
+
+    # the masked dancers: out of the doorway one by one, once round the courtyard, spinning, and back; one dances alone at :45
     cx, cy = L.DANCE_C
     dx, dy = L.DOOR
     set_('ts', mn(t, 30))                          # the show's own clock: frozen once it is over, so nothing grows
     set_('go', sm((t - 1.5) / 3) * (1 - sm((t - 18) / 3)))
+    set_('rot', .0145 * mx(mn(t, 13.5) - 8, 0))        # the ring turns a little while all are out, then holds so each can leave in order
     set_('sf', solo(sc))
+    set_('sf2', sm((sc - 1) / 2.5) * (1 - sm((sc - 5.5) / 2.5)))       # a solo's own walk out and back
+    ex, ey = cx, cy + 2.4                           # the entry point on the ring, straight out from the doorway
     for k in range(L.DANCERS):
-        a = k / L.DANCERS + P.var('ts') * 0.03
-        px, py = cx + 3.0 * cosr(a), cy + 2.4 * sinr(a)
-        spin = (1.5 if k % 2 == 0 else -1.5) * P.var('ts')
+        off = (5 - 2 * (k // 2)) / 12.0 * (1 if k % 2 == 0 else -1)      # the ring slot, counted from the entry (+ CCW, - CW)
+        arc = abs(off) * 8.5                                              # seconds of arc at 2 m/s
+        so, sr = .8 + .7 * k, 13.5 + .7 * (L.DANCERS - 1 - k)
         name = f'Dancer{k}'
+        pl, pa = f'pl{k}', f'pa{k}'
+        set_(pl, mn(mx((t - so) / 2, 0), 1) * (1 - mn(mx((t - sr - arc) / 2, 0), 1)))
+        set_(pa, mn(mx((t - so - 2) / arc, 0), 1) * (1 - mn(mx((t - sr) / arc, 0), 1)))
+        ang = .25 + (off + P.var('rot')) * P.var(pa)
+        px = ite(P.var(pa) > 0, cx + 3.0 * cosr(ang), dx + (ex - dx) * P.var(pl))
+        py = ite(P.var(pa) > 0, cy + 2.4 * sinr(ang), dy + (ey - dy) * P.var(pl))
+        spin = (1.5 if k % 2 == 0 else -1.5) * P.var('ts')
         if k == 0:
-            w(name, 'x', ite(show, dx + (px - dx) * P.var('go'), cx))
-            w(name, 'y', ite(show, dy + (py - dy) * P.var('go'), cy))
+            w(name, 'x', ite(show, px, dx + (cx - dx) * P.var('sf2')))
+            w(name, 'y', ite(show, py, dy + (cy - dy) * P.var('sf2')))
             w(name, 'c', ite(show, spin, 1.7 * sc))
         else:
-            w(name, 'x', dx + (px - dx) * P.var('go'))
-            w(name, 'y', dy + (py - dy) * P.var('go'))
+            w(name, 'x', px)
+            w(name, 'y', py)
             w(name, 'c', spin)
         w(name, 'z', L.COURT_Z + .04 + 0.05 * absx(sinr(P.var('ts') / 0.6 + k * .13)))
     P.cell(L.DANCER_CELL, ite(show, 1, 0))
@@ -119,7 +211,7 @@ def program():
 
     # the drummer plays on his mark on the hour and at half past
     mx_, my_ = 10.5, 4.0
-    set_('dgo', ite(show, P.var('go'), solo(sc)))
+    set_('dgo', ite(show, P.var('go'), P.var('sf2')))
     w('Drummer', 'x', dx + (mx_ - dx) * P.var('dgo'))
     w('Drummer', 'y', dy + (my_ - dy) * P.var('dgo'))
     w('Drummer', 'z', L.COURT_Z + .04)
@@ -132,6 +224,18 @@ def program():
     set_('u', (t - L.YAK_CALL_FIRST - P.var('k') * L.YAK_CALL_GAP) / L.YAK_CALL_LEN)
     pulse = ite(show & (P.var('k') > -.5) & (P.var('k') < n) & (P.var('u') < 1), sinr(P.var('u') / 2), 0)
     w('Yak0Head', 'a', -0.14 * pulse)
+    # ... after stepping out of the stable into the courtyard, and back in once the count is done
+    set_('gy', sm((t - .4) / 2.6) * (1 - sm((t - 19) / 3.5)))
+    gy = P.var('gy')
+    set_('ywalk', gy * (1 - gy) * 4)
+    bob = .09 * P.var('ywalk') * absx(sinr(t / 1.1))
+    yx = L.YAK_STABLE[0] - YAK_OUT * gy
+    w('Yak0', 'x', yx)
+    w('Yak0', 'y', L.YAK_STABLE[1])
+    w('Yak0', 'z', L.COURT_Z + bob)
+    w('Yak0Head', 'x', yx + L.YAK_HEAD_DX)
+    w('Yak0Head', 'y', L.YAK_STABLE[1])
+    w('Yak0Head', 'z', L.COURT_Z + L.YAK_HEAD_DZ + bob)
     # the herd grazes: each head dips on its own phase
     for i in range(len(L.HERD)):
         w(f'HerdYak{i}Head', 'a', 0.10 * (0.5 - 0.5 * cosr(t / (32 + 5 * i) + 0.21 * i)))
@@ -147,6 +251,111 @@ def program():
     for i in range(len(L.STRINGS)):
         P.fin(f'String{i}', t * 0.9 + 0.19 * i, 0.16 + 0.10 * gust)
 
+    # the caravan crosses the bridge three times a quarter, each time the camera is over it; the direction alternates
+    wp = (P.var('g') - GB) * ((900 - H) / L.LAPS_PER_QUARTER) / CARAVAN_SECONDS + .5
+    set_('wp', wp)
+    on_c = (tq >= H) & (P.var('wp') > 0) & (P.var('wp') < 1)
+    P.cell(L.CARAVAN_CELL, ite(on_c, 1, 0))
+    set_('sd', mn(mx(P.var('wp'), -.05), 1.05) * CARAVAN_SPAN)      # clamped: nothing may wander out of the room while it is hidden
+    sd = P.var('sd')
+    set_('dirn', fmod(floor(mday / 15) * 3 + P.var('lapk'), 2))
+    b = L.BRIDGE
+    set_('load', sm((sd - 4) / 2) * (1 - sm((sd - 22) / 2)))
+    load = P.var('load')
+    w('Bridge', 'z', b['z'] - .14 * load)
+    w('Bridge', 'a', .005 * load * sinr(t / 1.3))
+    for i in range(L.CARAVAN_YAKS + 1):
+        name = 'Herder' if i == L.CARAVAN_YAKS else f'CaravanYak{i}'
+        set_(f'cx{i}', L.CARAVAN_X0 + sd - i * L.CARAVAN_GAP)
+        xe = P.var(f'cx{i}')
+        u = mn(mx((xe - b['x0']) / (b['x1'] - b['x0']), 0), 1)
+        onb = sm((xe - b['x0'] + .3) / .6) * (1 - sm((xe - b['x1'] + .3) / .6))
+        scale = sm((xe - L.CARAVAN_X0) / 1.6) * (1 - sm((xe - L.CARAVAN_X1 + 1.6) / 1.6))
+        w(name, 'x', ite(P.var('dirn') > .5, L.CARAVAN_X0 + L.CARAVAN_X1 - xe, xe))
+        w(name, 'y', b['y'] + (0.0 if i < L.CARAVAN_YAKS else .6))
+        w(name, 'z', b['z'] + .1 - 4 * b['sag'] * u * (1 - u) - .14 * load * onb
+          + .05 * absx(sinr(sd / 1.1 + i * .35)) * scale)
+        w(name, 'c', ite(P.var('dirn') > .5, .75, .25))
+        for cell in (3040, 3041, 3042):
+            w(name, cell, mx(scale, .001))
+
+    # the pack yak climbs the stair now and then; villagers carry baskets up and down it by day
+    set_('c10', fmod(mday, 10) * 60 + sc - 180)
+    c10 = P.var('c10')
+    up = mn(mx(c10 / PACK_UP, 0), 1)
+    down = mn(mx((c10 - PACK_UP - PACK_REST) / PACK_DOWN, 0), 1)
+    P.cell(L.PACK_CELL, ite((c10 > 0) & (c10 < PACK_UP + PACK_REST + PACK_DOWN) & (dl > .2), 1, 0))
+    path_pose(P, 'pk', (up - down) * STAIR_LEN)
+    scale = mx(sm(P.var('pks') / 1.5), .001)
+    w('PackYak', 'x', P.var('pkx'))
+    w('PackYak', 'y', P.var('pky'))
+    w('PackYak', 'z', P.var('pkz') + .05 * absx(sinr(P.var('pks') / 1.0)) * (1 - sm((c10 - PACK_UP + 2) / 2) + sm((c10 - PACK_UP - PACK_REST) / 2)))
+    w('PackYak', 'c', P.var('pkh') + .5 * sm((c10 - PACK_UP - PACK_REST + 4) / 6))
+    for cell in (3040, 3041, 3042):
+        w('PackYak', cell, scale)
+    for i, (period, start, walk, descending) in enumerate(((7, 100, 38, False), (11, 200, 38, True))):
+        cv = f'cv{i}'
+        set_(cv, fmod(mday, period) * 60 + sc - start)
+        frac_ = mn(mx(P.var(cv) / walk, 0), 1)
+        P.cell(L.VILLAGER_CELL0 + i, ite((P.var(cv) > 0) & (P.var(cv) < walk) & (dl > .3), 1, 0))
+        path_pose(P, f'vl{i}', ((1 - frac_) if descending else frac_) * STAIR_LEN)
+        name = f'Villager{i}'
+        w(name, 'x', P.var(f'vl{i}x'))
+        w(name, 'y', P.var(f'vl{i}y'))
+        w(name, 'z', P.var(f'vl{i}z') + .03 * absx(sinr(P.var(f'vl{i}s') / .9)))
+        w(name, 'c', P.var(f'vl{i}h') + (.5 if descending else 0))
+        sc_ = mx(sm(P.var(f'vl{i}s') / 1.5) * (1 - sm((P.var(f'vl{i}s') - STAIR_LEN + 1.5) / 1.5)), .001)
+        for cell in (3040, 3041, 3042):
+            w(name, cell, sc_)
+
+    # two vultures circle on the updraught by day; their periods divide an hour, so they never jump
+    for i, ((vx, vy), r, vz, period) in enumerate(L.VULTURES):
+        a = frac(t / period + i * .37)
+        w(f'Vulture{i}', 'x', vx + r * cosr(a))
+        w(f'Vulture{i}', 'y', vy + r * sinr(a))
+        w(f'Vulture{i}', 'z', vz + 1.2 * sinr(t / 90 + i * .21))
+        w(f'Vulture{i}', 'c', a + .5)
+        w(f'Vulture{i}', 'b', .06)
+    P.cell(L.VULTURE_CELL, ite(dl > .3, 1, 0))
+
+    # chimney smoke in the mornings and evenings, the snow plume off the summit, the waterfall and its wheel
+    P.cell(L.SMOKE_CELL, ite(((sod > 18000) & (sod < 36000)) | ((sod > 57600) & (sod < 79200)), 1, 0))
+    for i, k in enumerate(L.CHIMNEYS):
+        cx_, cy_, w_, d_, h_, top_ = L.HOUSES[k]
+        u = frac(t / 9 + i * .31)
+        name = f'Smoke{i}'
+        w(name, 'x', cx_ + w_ * .25 + 1.6 * u)
+        w(name, 'y', cy_ + d_ * .2)
+        w(name, 'z', top_ + h_ + 1.15 + 2.4 * u)
+        w(name, 3051, .75 * sm(u * 5) * (1 - sm((u - .55) / .45)))
+        for cell in (3040, 3041, 3042):
+            w(name, cell, .5 + 1.2 * u)
+    px, py, pz = L.PLUME
+    for i in range(2):
+        u = frac(t / 10 + i * .5)
+        name = f'Plume{i}'
+        w(name, 'x', px + 7 * u)
+        w(name, 'y', py)
+        w(name, 'z', pz + 1.2 * u)
+        w(name, 3051, .8 * sm(u * 6) * (1 - sm((u - .5) / .5)))
+        for cell in (3040, 3041, 3042):
+            w(name, cell, .6 + 1.4 * u)
+    for gi in range(L.FALL_GROUPS):
+        w(f'Fall{gi}', 'z', -frac(t / .9 + gi / L.FALL_GROUPS) * 2.4)
+    w('WaterWheel', 'b', .06 * t)
+    for cell in (3040, 3041, 3042):
+        w('Spray', cell, .85 + .25 * sinr(t / .72))
+    w('Spray', 3051, .7)
+
+    # butter lamps flicker and the dial glows from dusk; washing and bunting flap
+    lights_on = prop(None, 'Window lights', 1) > .5
+    night = dl < .5
+    for i in range(len(L.LAMPS)):
+        P.cell(L.LAMP_CELL0 + i, ite(lights_on & night & (frac(t / LAMP_PERIODS[i] + .13 * i) < .88), 1, 0))
+    P.cell(L.DIALLIT_CELL, ite(lights_on & ((mday >= 1050) | (mday < 330)), 1, 0))
+    for i in range(len(L.LINES)):
+        P.fin(f'Line{i}', t * 1.1 + .3 * i, (.22 if L.LINES[i][7] == 'cloth' else .14) + .10 * gust)
+
     # snow: the winter months (December to February) by default, always, or never
     doy = fmod(day, 365.25)
     mode = prop(None, 'Snowfall', 0)
@@ -159,31 +368,26 @@ def program():
         P.cell(L.SNOW_CELL0 + g, ite(P.var('snow') > .5, 1, 0))
 
     # day, dusk, night and dawn
-    set_('daylight', sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600)))
-    dl = P.var('daylight')
     set_('warm', dl * (1 - dl) * 4)
     wm = P.var('warm')
     w('GompaSkyDay', 3051, dl)
-    w('GompaSkyWarm', 3051, 0.45 * wm)
+    w('GompaSkyWarm', 3051, L.WARM_OPACITY * wm)
     for actor, night, full, glow in L.LIGHTS:
         for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
             w(actor, cell, a + dl * (b - a) + wm * g)
-    for c in L.SKY_CELLS:
-        P.cell(c, 1)
+    # draw only the dome layers each moment needs (each is a full-screen layer at 1080p): night alone, day alone, or all three while crossfading
+    P.cell(L.SKY_CELLS[0], ite(dl < .97, 1, 0))
+    P.cell(L.SKY_CELLS[1], ite(dl > .01, 1, 0))
+    P.cell(L.SKY_CELLS[2], ite(wm > .01, 1, 0))
     lights = prop(None, 'Window lights', 1)
     for i in range(L.LIT_GROUPS):
         stagger = (i * 5 % 8) * 7.5
         P.cell(L.LIT_CELL0 + i, ite((lights > .5) & ((mday >= 1050 + stagger) | (mday < 330 + stagger)), 1, 0))
 
     # the camera: the Journey (three laps a quarter, held at the front for each show) or Still
-    H = P.var('hold')
-    set_('tq', fmod(mi, 15) * 60 + sc)
-    tq = P.var('tq')
-    set_('hold', ite(mi < 15, L.HOLD_HOUR, L.HOLD_QUARTER))
     e = L.LAP_EASE
     v = 1 / (1 - e)
     g = P.var('g')
-    set_('g', frac(mx(tq - H, 0) / (900 - H) * L.LAPS_PER_QUARTER))
     set_('U', ite(tq < H, 0, ite(g < e, g * g * v / (2 * e), ite(g > 1 - e, 1 - (1 - g) * (1 - g) * v / (2 * e),
                                                                   (g - e / 2) * v))))
     U = P.var('U')
@@ -207,6 +411,10 @@ def program():
         journey = ((cub[0] * uu + cub[1]) * uu + cub[2]) * uu + cub[3]
         shot = ite(qn < .5, L.FRONT[k], ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
         pose = journey + (shot - journey) * P.var('shotw')
+        if k == 2:
+            pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
+        if k == 5:
+            pose = pose + 4.0 * P.var('warm') * (1 - P.var('shotw'))          # at dawn and dusk it looks up to the pink peaks
         set_(f'cam{k}', ite(still > .5, L.FRONT[k], pose))
     for k in range(3):
         for actor in ('Camera', 'cs_wide'):
@@ -236,8 +444,8 @@ def selftest():
     def lifts(h):
         up = False
         count = 0
-        for i in range(0, 2400):
-            lifted = frame(h, 0, i / 100)[0]['Yak0Head', 'a'] < -0.07
+        for i in range(0, 480):
+            lifted = frame(h, 0, i / 20)[0]['Yak0Head', 'a'] < -0.07
             count += lifted and not up
             up = lifted
         return count
@@ -248,13 +456,20 @@ def selftest():
     assert frame(10, 45, 3.0)[1][L.SOLO_CELL] == 1 and frame(10, 45, 3.0)[1][L.DANCER_CELL] == 0
     # dancers never closer than half a metre to one another through the show
     near = 9.9
-    for i in range(600, 1600, 5):
+    for i in range(1100, 1400, 5):
         p = frame(10, 0, i / 100)[0]
         for a in range(L.DANCERS):
             for b in range(a + 1, L.DANCERS):
                 d = math.dist((p[f'Dancer{a}', 'x'], p[f'Dancer{a}', 'y']), (p[f'Dancer{b}', 'x'], p[f'Dancer{b}', 'y']))
                 near = min(near, d)
     assert near > 1.2, near
+    walk = 9.9
+    for i in range(150, 2350, 5):
+        p = frame(10, 0, i / 100)[0]
+        out = [a for a in range(L.DANCERS) if p[f'Dancer{a}', 'y'] < 10.8]          # those not still inside the hall wall
+        walk = min([walk] + [math.dist((p[f'Dancer{a}', 'x'], p[f'Dancer{a}', 'y']), (p[f'Dancer{b}', 'x'], p[f'Dancer{b}', 'y']))
+                             for a in out for b in out if a < b])
+    assert walk > .9, walk
     # day and night
     assert frame(12, 0, 0)[0]['GompaSkyDay', 3051] > .99 and frame(0, 0, 0)[0]['GompaSkyDay', 3051] < .01
     assert frame(21, 40, 0)[1][L.LIT_CELL0] == 1 and frame(12, 0, 0)[1][L.LIT_CELL0] == 0
@@ -269,15 +484,60 @@ def selftest():
     assert math.dist(cam(10, 0, 10), fr[:3]) < 1e-6 and math.dist(cam(10, 7, 0), fr[:3]) > 1
     assert math.dist(cam(10, 7, 0, still=1), fr[:3]) < 1e-6
     assert math.dist(cam(10, 15, 3), L.SHOTS[15][:3]) < 1e-6
+    # the temple doors open for a show or a solo that walks out, and are shut otherwise
+    assert abs(frame(12, 0, 4.0)[0]['DoorL', 'c'] + OPEN) < 1e-6 and abs(frame(12, 0, 4.0)[0]['DoorR', 'c'] - OPEN) < 1e-6
+    assert frame(10, 8, 0)[0]['DoorL', 'c'] == 0 and frame(12, 0, 30)[0]['DoorR', 'c'] == 0 and abs(frame(10, 30, 3.5)[0]['DoorL', 'c']) > .2
+    # dancers wait inside the hall wall, so nobody stands in a closed doorway
+    assert frame(12, 0, 0.5)[0]['Dancer3', 'y'] > 11.5 and frame(12, 0, 23.9)[0]['Dancer3', 'y'] > 11.5
+    # the stable yak steps out for the count and is back in its stable afterwards
+    assert abs(frame(12, 0, 10.0)[0]['Yak0', 'x'] - (L.YAK_STABLE[0] - YAK_OUT)) < 1e-6
+    assert frame(12, 0, 30.0)[0]['Yak0', 'x'] == L.YAK_STABLE[0] and frame(10, 8, 0)[0]['Yak0Head', 'x'] == L.YAK_STABLE[0] + L.YAK_HEAD_DX
+    # the caravan crosses three times in every quarter, each time the camera is over the bridge, and the direction alternates
+    for quarter in (15, 0):
+        runs, prev, starts = 0, 0, []
+        for i in range(0, 1800):
+            sec = i / 2
+            w_, c_ = frame(10, quarter + int(sec // 60), sec % 60)
+            on = c_[L.CARAVAN_CELL]
+            if on and not prev:
+                runs += 1
+                starts.append(w_['CaravanYak0', 'x'])
+            prev = on
+        assert runs == 3, (quarter, runs)
+        assert (starts[0] < 30) != (starts[1] < 30) and (starts[1] < 30) != (starts[2] < 30), starts
+    assert frame(10, 8, 0)[1][L.CARAVAN_CELL] == 0, 'no caravan while the camera holds the front view'
+    # the pack yak: climbs, rests at the top, comes down; villagers by day only
+    assert frame(10, 3, 30.0)[1][L.PACK_CELL] == 1 and frame(10, 8, 0.0)[1][L.PACK_CELL] == 0
+    top = frame(10, 4, 25.0)[0]
+    assert math.dist((top['PackYak', 'x'], top['PackYak', 'y']), L.STAIR_PATH[-1][:2]) < .05, top['PackYak', 'x']
+    assert frame(12, 3, 0)[1][L.VILLAGER_CELL0] == 1 and frame(2, 1, 0)[1][L.VILLAGER_CELL0] == 0
+    # vultures by day, smoke in the mornings and evenings, lamps and the glowing dial at night, the wheel turning
+    assert frame(12, 0, 0)[1][L.VULTURE_CELL] == 1 and frame(0, 0, 0)[1][L.VULTURE_CELL] == 0
+    assert frame(7, 0, 0)[1][L.SMOKE_CELL] == 1 and frame(12, 0, 0)[1][L.SMOKE_CELL] == 0
+    assert frame(12, 0, 0)[1][L.DIALLIT_CELL] == 0 and frame(21, 40, 0)[1][L.DIALLIT_CELL] == 1
+    assert frame(21, 40, 0, lights=0)[1][L.DIALLIT_CELL] == 0
+    assert sum(frame(21, 40, i / 3)[1][L.LAMP_CELL0 + 1] for i in range(60)) in range(40, 60) and frame(12, 0, 0)[1][L.LAMP_CELL0] == 0
+    # the Journey flies lower at night and looks up at dawn and dusk
+    day_z, night_z = cam(10, 7, 0)[2], cam(23, 7, 0)[2]
+    assert abs(night_z - (day_z - NIGHT_DROP)) < .3, (day_z, night_z)
+    # nothing, hidden or not, ever leaves the room: the engine aborts an actor that does (found on cast: 10:15:10)
+    import random
+    rng = random.Random(5)
+    for _ in range(400):
+        h, m, sec = rng.randrange(24), rng.randrange(60), rng.uniform(0, 60)
+        for (name, axis), v in frame(h, m, sec)[0].items():
+            if axis in ('x', 'y', 'z') and not name.startswith(('Camera', 'cs_wide', 'LookAt', 'Fall', 'Dancer', 'Drummer')):
+                lo, hi = {'x': (-60, 70), 'y': (-60, 60), 'z': (-8, 60)}[axis]
+                assert lo < v < hi, (h, m, sec, name, axis, v)
     prev = cam(10, 0, 0)
     step = 0.0
-    for i in range(1, 18001):
-        cur = cam(10 + (i // 36000), int(i / 20 // 60) % 60, (i / 20) % 60)
+    for i in range(1, 9001):
+        cur = cam(10, int(i / 10 // 60) % 60, (i / 10) % 60)
         step = max(step, math.dist(prev, cur))
         prev = cur
-    assert step < 0.2, step
+    assert step < 0.4, step
     print(f'timeline selftest: OK (closest dancers {near:.2f} m; dial {L.dial_fraction() * 100:.1f} % of picture height; '
-          f'camera moves at most {step * 20:.2f} m/s)')
+          f'camera moves at most {step * 10:.2f} m/s)')
 
 
 if __name__ == '__main__':

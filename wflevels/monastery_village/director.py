@@ -13,8 +13,12 @@ import timeline as tl
 
 INPUTS = {'hr': 'INDEXOF_WALL_HOUR', 'mi': 'INDEXOF_WALL_MINUTE', 'sc': 'INDEXOF_WALL_SECOND', 'day': 'INDEXOF_WALL_DAY'}
 
-ACTORS = (['minute_hand', 'hour_hand', 'HornL', 'HornR'] + [f'Dancer{k}' for k in range(L.DANCERS)]
-          + ['Drummer', 'Yak0Head'] + [f'HerdYak{i}Head' for i in range(len(L.HERD))]
+ACTORS = (['minute_hand', 'hour_hand', 'HornL', 'HornR'] + list(L.DOOR_LEAVES) + [f'Dancer{k}' for k in range(L.DANCERS)]
+          + ['Drummer', 'Yak0', 'Yak0Head'] + [f'HerdYak{i}Head' for i in range(len(L.HERD))]
+          + ['Bridge'] + [f'CaravanYak{i}' for i in range(L.CARAVAN_YAKS)] + ['Herder', 'PackYak']
+          + [f'Villager{i}' for i in range(L.VILLAGERS)] + [f'Vulture{i}' for i in range(len(L.VULTURES))]
+          + [f'Smoke{i}' for i in range(len(L.CHIMNEYS))] + [f'Plume{i}' for i in range(2)]
+          + [f'Fall{i}' for i in range(L.FALL_GROUPS)] + ['WaterWheel', 'Spray'] + [f'Line{i}' for i in range(len(L.LINES))]
           + [f'Wheel{i}' for i in range(len(L.WHEELS))] + [f'Cloud{i}' for i in range(len(L.CLOUDS))]
           + [f'String{i}' for i in range(len(L.STRINGS))] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
           + ['GompaSkyDay', 'GompaSkyWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt', 'MonasterySettings'])

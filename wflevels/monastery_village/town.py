@@ -116,6 +116,8 @@ def village(t):
         box(m, x0 - .3, y0 - .3, top + h + .22, x1 + .3, y1 + .3, top + h + .5, 'roofred')
         box(m, x0 - .02, y0 - .02, top + h - .55, x1 + .02, y1 + .02, top + h - .08, 'darkred')       # the dark band
         box(m, cx - .45, y0 - .4, top + h * .5, cx + .45, y0, top + h * .5 + .1, 'darkwood')           # balcony
+        if k in L.CHIMNEYS:
+            box(m, cx + w * .25 - .18, cy + d * .2 - .18, top + h + .45, cx + w * .25 + .18, cy + d * .2 + .18, top + h + 1.15, 'stone')
         g = lit[k % L.LIT_GROUPS]
         for dx in (-.9, .9):
             box(g, cx + dx - .3, y0 - .05, top + h * .55, cx + dx + .3, y0 - .03, top + h * .55 + .6, 'glow')
@@ -133,6 +135,13 @@ def monastery(t):
     # the doors' recess and pillars along the front
     for i in range(6):
         box(m, x0 + .6 + i * 2.5, y0 - .4, z, x0 + .9 + i * 2.5, y0, z + 3.0, 'darkwood')
+    dx = L.DOOR[0]
+    box(m, dx - L.DOOR_W, y0 - .05, z, dx + L.DOOR_W, y0, z + L.DOOR_H, 'black')                  # the dark doorway
+    for name, (hx, hy, way) in L.DOOR_LEAVES.items():
+        leaf = t.mesh(name, (hx, hy, z))
+        box(leaf, 0, -.08, 0, way * L.DOOR_W, 0, L.DOOR_H, 'darkwood')
+        box(leaf, way * .08, -.1, .15, way * (L.DOOR_W - .08), -.08, L.DOOR_H - .15, 'wood')
+        ellipsoid(leaf, (way * (L.DOOR_W - .25), -.13, L.DOOR_H * .45), (.07, .05, .07), 'gold', 6, 4)
     tx0, ty0, tx1, ty1 = L.TOWER
     base = z + 7.6
     box(m, tx0, ty0, base, tx1, ty1, base + 9.6, 'darkred')
@@ -153,6 +162,8 @@ def monastery(t):
         s = .14 if i % 3 == 0 else .09
         dial.disc_y(d['x'] + r * math.sin(a), d['z'] + r * math.cos(a), s, d['y'], 'dark', 8)
     dial.disc_y(d['x'], d['z'], .11, d['y'] - .1, 'gold', 10)
+    lit = t.mesh('DialLit', visibility=L.DIALLIT_CELL)                       # the face glows from dusk (self-lit)
+    lit.disc_y(d['x'], d['z'], d['r'], d['y'] + .008, 'cream', 36)
     for name, length, width, dy in (('hour_hand', 1.1, .17, -.03), ('minute_hand', 1.6, .11, -.06)):
         h = t.mesh(name, (d['x'], d['y'], d['z']))
         h.box((-width / 2, dy - .03, -.2), (width / 2, dy, length), 'dark')
@@ -166,9 +177,11 @@ def monastery(t):
 
 
 def bridge(t):
-    m = t.mesh('Bridge')
-    x0, x1, y = 25.5, 37.0, 6.0
-    z = 12.6
+    b = L.BRIDGE
+    x0, x1, y, z = b['x0'], b['x1'], b['y'], b['z']
+    cx, cz = (x0 + x1) / 2, z
+    m = t.mesh('Bridge', (cx, y, cz))
+    x0, x1, y, z = x0 - cx, x1 - cx, 0.0, 0.0
     n = 24
     for i in range(n):
         a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
@@ -270,6 +283,110 @@ def snow(t):
             m.face([(x, y - w, z), (x, y + w, z), (x, y, z + w * 1.6)], 'snowflake')
 
 
+
+# ---- the second pass --------------------------------------------------------------------------------------------
+def smoke(t):
+    for i, k in enumerate(L.CHIMNEYS):
+        cx, cy, w, d, h, top = L.HOUSES[k]
+        m = t.mesh(f'Smoke{i}', (cx + w * .25, cy + d * .2, top + h + 1.15), L.SMOKE_CELL)
+        for j in range(L.SMOKE_PUFFS):
+            ellipsoid(m, (.12 * j, 0, .55 * j), (.3 + .1 * j, .3 + .1 * j, .26 + .08 * j), 'cloud', 8, 5)
+
+
+def lamps(t):
+    for g, points in enumerate(L.LAMPS):
+        m = t.mesh(f'Lamps{g}', visibility=L.LAMP_CELL0 + g)
+        for x, y, z in points:
+            box(m, x - .09, y - .09, z, x + .09, y + .09, z + .26, 'glow')
+
+
+def waterfall(t):
+    f = L.FALL
+    for g in range(L.FALL_GROUPS):
+        m = t.mesh(f'Fall{g}', visibility=1)
+        spacing, height = 2.4, 1.5
+        for col in range(9):
+            x = f['x'] - f['w'] / 2 + f['w'] * (col + .5) / 9 + (.05 if col % 2 else -.05)
+            z = f['z0']
+            k = col % 3
+            while z - height > f['z1'] - 2.4:
+                m.face([(x - .08, f['y'], z), (x + .08, f['y'], z), (x + .08, f['y'], z - height + k * .2),
+                        (x - .08, f['y'], z - height + k * .2)], 'foam' if col % 2 else 'water')
+                z -= spacing
+    cx, cy, cz, r = L.WATERWHEEL
+    wh = t.mesh('WaterWheel', (cx, cy, cz))
+    sides = 12
+    for i in range(sides):
+        a, b = TAU * i / sides, TAU * (i + 1) / sides
+        wh.face([(r * math.sin(a), 0, r * math.cos(a)), (r * math.sin(b), 0, r * math.cos(b)),
+                 (r * math.sin(b), -.2, r * math.cos(b)), (r * math.sin(a), -.2, r * math.cos(a))], 'darkwood')
+        wh.face([(r * math.sin(a), -.2, r * math.cos(a)), (r * math.sin(a), -.45, r * math.cos(a)),
+                 ((r + .25) * math.sin(a), -.45, (r + .25) * math.cos(a)), ((r + .25) * math.sin(a), -.2, (r + .25) * math.cos(a))], 'wood')
+    box(wh, -.12, -.05, -.12, .12, -.5, .12, 'gold')
+    for i in range(4):
+        a = TAU * i / 4 + .4
+        wh.face([(.1 * math.sin(a), -.1, .1 * math.cos(a)), (r * math.sin(a), -.1, r * math.cos(a)),
+                 (r * math.sin(a + .16), -.1, r * math.cos(a + .16)), (.1 * math.sin(a + .16), -.1, .1 * math.cos(a + .16))], 'wood')
+    spray = t.mesh('Spray', (f['x'], f['y'] - .2, f['z1'] + .3), 1)
+    for j in range(4):
+        ellipsoid(spray, (.35 * math.cos(TAU * j / 4), 0, .15 * j), (.7, .5, .45), 'cloud', 8, 5)
+
+
+def plume(t):
+    px, py, pz = L.PLUME
+    for i in range(2):
+        m = t.mesh(f'Plume{i}', (px, py, pz), 1)
+        for j in range(2):
+            ellipsoid(m, (1.1 * j, 0, .3 * j), (1.2, .8, .5), 'cloud', 8, 5)
+
+
+def walker_yak(t, name, scale=1.0, load=False, visibility=1):
+    """A yak that walks as one piece, head included (the head lowered a little, as it plods)."""
+    m = t.mesh(name, visibility=visibility)
+    s = scale
+    ellipsoid(m, (0, 0, .95 * s), (.55 * s, .95 * s, .5 * s), 'yak', 10, 6)
+    ellipsoid(m, (0, .1 * s, .5 * s), (.62 * s, .9 * s, .28 * s), 'yakpale', 10, 4)
+    ellipsoid(m, (0, -.3 * s, 1.35 * s), (.38 * s, .45 * s, .3 * s), 'yak', 8, 5)
+    for sx in (-.3, .3):
+        for sy in (-.55, .6):
+            m.column_z(sx * s, sy * s, 0, .6 * s, .1 * s, 'yak', 6)
+    box(m, -.03 * s, .88 * s, .75 * s, .03 * s, .98 * s, 1.15 * s, 'yak')
+    hx, hy, hz = 0, -.85 * s, 1.0 * s
+    ellipsoid(m, (hx, hy - .15 * s, hz - .1 * s), (.24 * s, .3 * s, .24 * s), 'yak', 8, 5)
+    ellipsoid(m, (hx, hy - .38 * s, hz - .18 * s), (.15 * s, .18 * s, .13 * s), 'yakpale', 6, 4)
+    for sx in (-1, 1):
+        box(m, sx * .22 * s, hy - .1 * s, hz + .02 * s, sx * .4 * s, hy - .04 * s, hz + .1 * s, 'horn')
+        box(m, sx * .38 * s, hy - .1 * s, hz + .05 * s, sx * .43 * s, hy - .04 * s, hz + .3 * s, 'horn')
+    if load:
+        box(m, -.5 * s, -.35 * s, 1.3 * s, .5 * s, .45 * s, 1.75 * s, 'red')
+        box(m, -.5 * s, -.35 * s, 1.75 * s, .5 * s, .45 * s, 1.85 * s, 'gold')
+        box(m, -.55 * s, -.3 * s, 1.0 * s, -.4 * s, .4 * s, 1.3 * s, 'blue')
+        box(m, .4 * s, -.3 * s, 1.0 * s, .55 * s, .4 * s, 1.3 * s, 'blue')
+
+
+def person(t, name, hat='roofred', basket=False, visibility=1):
+    m = t.mesh(name, visibility=visibility)
+    cone(m, 0, 0, 0, 1.0, .32, .18, 'plum' if hat == 'roofred' else 'blue')
+    ellipsoid(m, (0, 0, 1.2), (.15, .15, .17), 'skin', 8, 5)
+    cone(m, 0, 0, 1.3, 1.5, .24, .05, hat, 8)
+    if basket:
+        box(m, -.2, .12, .5, .2, .38, 1.05, 'wood')
+        box(m, -.2, .12, 1.05, .2, .38, 1.1, 'gold')
+    else:
+        box(m, .16, -.08, 0, .2, -.04, 1.5, 'darkwood')              # a herder's staff
+
+
+def vulture(t, i):
+    m = t.mesh(f'Vulture{i}', visibility=L.VULTURE_CELL)
+    ellipsoid(m, (0, 0, 0), (.14, .45, .12), 'vulture', 8, 5)
+    ellipsoid(m, (0, -.5, .05), (.07, .1, .07), 'skin', 6, 4)
+    for sx in (-1, 1):
+        m.face([(sx * .1, -.2, 0), (sx * 1.35, -.3, .1), (sx * 1.3, .3, .06), (sx * .1, .35, 0)], 'vulture')
+        m.face([(sx * .1, -.2, 0), (sx * .1, .35, 0), (sx * 1.3, .3, .06), (sx * 1.35, -.3, .1)], 'vulture')
+    m.face([(-.12, .4, 0), (.12, .4, 0), (.05, .85, 0), (-.05, .85, 0)], 'vulture')
+
+
+
 def build():
     t = Town()
     rock(t)
@@ -288,6 +405,18 @@ def build():
     for i, (_, _, _, _, s) in enumerate(L.HERD):
         yak(t, f'HerdYak{i}', s)
     snow(t)
+    smoke(t)
+    lamps(t)
+    waterfall(t)
+    plume(t)
+    for i in range(L.CARAVAN_YAKS):
+        walker_yak(t, f'CaravanYak{i}', 1.0 - .05 * i, load=True, visibility=L.CARAVAN_CELL)
+    person(t, 'Herder', 'blue', visibility=L.CARAVAN_CELL)
+    walker_yak(t, 'PackYak', .9, load=True, visibility=L.PACK_CELL)
+    for i in range(L.VILLAGERS):
+        person(t, f'Villager{i}', ('roofred', 'blue')[i % 2], basket=True, visibility=L.VILLAGER_CELL0 + i)
+    for i in range(len(L.VULTURES)):
+        vulture(t, i)
     return t
 
 

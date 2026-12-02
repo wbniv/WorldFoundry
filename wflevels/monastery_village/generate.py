@@ -37,19 +37,21 @@ image.file_format = 'TARGA_RAW'
 image.save()
 
 
-def textured(name, **flags):
+def textured(name, double=True, **flags):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
     tex.image = image
     mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-    mat['wf_double_sided'] = True
+    mat['wf_double_sided'] = double
     for k, v in flags.items():
         mat['wf_' + k] = v
     return mat
 
 
-material = textured('Gompa')
+material = textured('Gompa', double=False)        # solid models are wound outward: single-sided saves fill rate on the Chromecast
+flat = textured('Gompa-flat')                      # models made of loose flat faces: wings
+
 glow = textured('Gompa-glow', prelit=True)
 cloud = textured('Gompa-cloud', opacity=.82)
 
@@ -102,8 +104,8 @@ for name, (m, at, cell) in town.models.items():
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
-    lit = name.startswith(('LitWindows', 'SnowFlight'))
-    mesh.materials.append(glow if lit else cloud if name.startswith('Cloud') and name != 'CloudSea' else material)
+    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall'))
+    mesh.materials.append(flat if name.startswith(('Vulture', 'WaterWheel')) else glow if lit else cloud if (name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray')) and name != 'CloudSea') else material)
     uv = mesh.uv_layers.new(name='UVMap')
     for poly, color in zip(mesh.polygons, m.colors):
         axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
@@ -173,8 +175,48 @@ for si, (x0, y0, z0, x1, y1, z1, sag) in enumerate(L.STRINGS):
     mesh.update()
     actor(f'String{si}', 'platform', (0, 0, 0), mesh)
 
+# washing and bunting: the same coarse fin-deformed strings; 'cloth' is square, 'pennant' a triangle
+for li, (x0, y0, z0, x1, y1, z1, sag, kind) in enumerate(L.LINES):
+    length = math.dist((x0, y0, z0), (x1, y1, z1))
+    pitch = .85 if kind == 'cloth' else .55
+    count = max(3, int(length / pitch))
+    verts, uvs, faces, colours = [], [], [], []
+    for f in range(count):
+        base = len(verts)
+        ua, ub = (f + .1) / count, (f + .9) / count
+        um = (ua + ub) / 2
+        def at(u, drop, v):
+            verts.append((x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u - sag * 4 * u * (1 - u) - drop))
+            uvs.append((u, v))
+        if kind == 'cloth':
+            h = .9
+            for r in range(3):
+                at(ua, h * r / 2, r / 2)
+                at(ub, h * r / 2, r / 2)
+            for r in range(2):
+                a = base + r * 2
+                faces.append((a, a + 1, a + 3, a + 2))
+                colours.append(0 if (f + li) % 3 else 2)
+        else:
+            at(ua, 0, 0)
+            at(ub, 0, 0)
+            at(um, .45, 1)
+            faces.append((base, base + 1, base + 2))
+            colours.append(f % 5)
+    mesh = bpy.data.meshes.new(f'Line{li}')
+    mesh.from_pydata(verts, [], faces)
+    for mat in FLAG_MATS:
+        mesh.materials.append(mat)
+    layer = mesh.uv_layers.new(name='FinWeights')
+    for poly, colour in zip(mesh.polygons, colours):
+        poly.material_index = colour
+        for lp in poly.loop_indices:
+            layer.data[lp].uv = uvs[mesh.loops[lp].vertex_index]
+    mesh.update()
+    actor(f'Line{li}', 'platform', (0, 0, 0), mesh)
+
 sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS, radius=88, centre_z=10, height=60,
-               horizon_v=.55)
+               horizon_v=.55, dusk_source=L.DUSK_SOURCE if (HERE / L.DUSK_SOURCE).exists() else None)
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices]
 assert not missing, f'actors the director writes are missing: {missing}'

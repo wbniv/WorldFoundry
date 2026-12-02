@@ -99,6 +99,7 @@ def cases():
     out += [(9, 59, 59.0), (10, 0, 10.0), (10, 30, 4.0), (23, 59, 59.0), (0, 0, 0.0)]
     out += [(10, 0, 0.0), (9, 59, 59.5), (10, 0, 12.0), (10, 0, 3.0)]      # jumps both ways mid-show
     out += [(14, m, s) for m in range(15) for s in (0.3, 13.7, 29.1, 44.9, 58.2)]  # a whole Journey quarter
+    out += [(h, m, s) for h in (11, 22) for m in range(0, 60, 2) for s in (0.0, 41.0)]            # caravan, pack yak, villagers, smoke, lamps
     out += [(h, m, 0.0) for h, m in ((5, 30), (6, 0), (6, 31), (17, 20), (17, 45), (18, 0), (18, 31), (23, 0))]
     return out
 
@@ -119,6 +120,8 @@ def compare(tag, got, want, ids, ix, bad, worst):
         have = writes[key]
         if axis in ("a", "b", "c"):
             d, kind, lim = abs((have - value + .5) % 1.0 - .5), "rot", 2e-4
+        elif name.startswith("Fall"):                             # a sawtooth whose period is the streak pattern: a wrap is no jump
+            d, kind, lim = abs((have - value + 1.2) % 2.4 - 1.2), "pos", 2e-3
         else:
             # A float32 clock second (ulp 6e-5 s near 900) and float32 coefficients: 2 mm is the most a correct
             # director can differ from the float64 model here; the camera's fastest is 2.5 m/s.

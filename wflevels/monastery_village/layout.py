@@ -32,9 +32,12 @@ DANCE_C = (7.0, 5.0)
 HALL = (-0.3, 11.0, 15.0, 19.0)
 TOWER = (2.6, 11.4, 11.4, 17.0)
 DIAL = {'x': 7.0, 'y': 11.34, 'z': 29.0, 'r': 3.0}
-DOOR = (7.0, 10.7)
+DOOR = (6.7, 12.0)             # dancers and the drummer wait inside the hall wall and step out of the doorway; the leaves swing open first
+DOOR_LEAVES = {'DoorL': (5.65, 10.9, 1), 'DoorR': (7.75, 10.9, -1)}   # hinge x, y, which way the closed leaf extends
+DOOR_W, DOOR_H = 1.05, 2.6
 STABLE = (14.0, 2.0, 19.2, 9.0)
 YAK_STABLE = (17.0, 5.5)
+YAK_HEAD_DX, YAK_HEAD_DZ = -1.105, 1.495      # the stable yak's head pivot from its body (heading 0.75, scale 1.3)
 
 HORNS = {'HornL': (3.0, 10.2, 26.3, -1), 'HornR': (11.0, 10.2, 26.3, 1)}   # base x, y, z, which way it points
 HORN_LEN, HORN_REST, HORN_OUT = 5.2, .55, 1.0
@@ -94,3 +97,51 @@ def dial_fraction():
     eye = FRONT[:3]
     d = math.dist(eye, (DIAL['x'], DIAL['y'], DIAL['z']))
     return 2 * DIAL['r'] / (2 * d * math.tan(math.radians(30)))
+
+
+# ---- the second pass: things that walk, fly, drift and light up ---------------------------------------------------
+# Cells 204 to 229 are the visibility cells of the new movers.
+CARAVAN_CELL, PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, SMOKE_CELL, DIALLIT_CELL, LAMP_CELL0 = 204, 205, 206, 208, 209, 210, 211
+SPLASH_CELL = 214
+
+# The bridge: its centre, so the whole deck can dip and sway as an actor about it.
+BRIDGE = {'x0': 25.5, 'x1': 37.0, 'y': 6.0, 'z': 12.6, 'sag': 1.0}
+CARAVAN_YAKS = 3
+CARAVAN_GAP = 2.6                 # metres between yaks
+CARAVAN_X0, CARAVAN_X1 = 21.5, 38.0   # from the shoulder to the far rock face
+
+# The stair path for the pack yak and the villagers (x, y, z of the feet), up from the terrace to the courtyard.
+STAIR_PATH = [(-11.0, -2.8, 10.8), (-8.5, -2.8, 11.1), (-4.9, -2.8, 13.2), (-4.0, -2.8, 13.2), (-4.0, -1.2, 13.2),
+              (-4.9, -1.2, 13.5), (-8.5, -1.2, 15.6), (-9.4, -1.2, 15.6), (-9.4, 0.4, 15.6), (-8.5, 0.4, 15.9),
+              (-4.9, 0.4, 18.0), (-2.5, 0.4, 18.0)]
+VILLAGERS = 2
+
+# Vultures: orbit centre, radius, height, period in seconds.
+VULTURES = [((12.0, 8.0), 17.0, 31.0, 47.0), ((10.0, 6.0), 22.0, 36.0, 61.0)]
+
+# Chimneys (house index, local x offset): smoke rises from them in the mornings and evenings.
+CHIMNEYS = [0, 4, 7]
+SMOKE_PUFFS = 3
+
+# The waterfall, the water wheel and the summit plume.
+FALL = {'x': 21.0, 'y': -3.05, 'z0': 12.6, 'z1': CLOUD_Z, 'w': 1.5}
+WATERWHEEL = (23.6, -3.4, 8.6, 1.6)           # x, y, z centre, radius; the axle runs along y
+FALL_GROUPS = 3
+PLUME = (43.5, 7.0, 17.2)                     # the highest summit's crest
+
+# Washing and bunting: strings with the fin deformer, like the prayer flags. kind 'cloth' (square) or 'pennant' (triangle).
+LINES = [  # x0, y0, z0, x1, y1, z1, sag, kind
+    (-16.0, 12.0, 14.2, -13.4, 14.6, 14.0, .5, 'cloth'),
+    (-27.0, 2.0, 8.0, -22.0, 5.0, 8.6, .5, 'pennant'),
+    (-21.0, 9.5, 10.8, -15.0, 10.0, 11.2, .5, 'pennant'),
+]
+PENNANT_COLOURS = ('flagred', 'flagyellow', 'flagblue', 'flagwhite', 'flaggreen')
+LAMPS = [  # butter lamps: x, y, z per flicker group
+    [(-8.4, -3.7, 11.9), (-4.4, -3.7, 13.9), (-8.4, -0.5, 15.0)],
+    [(-4.2, 1.3, 18.0), (0.8, 0.0, 18.1), (3.0, 0.0, 18.1)],
+    [(11.0, 0.2, 18.1), (15.0, 0.2, 18.1), (18.5, 0.2, 18.1)],
+]
+
+# Skydome: the dusk layer is a separately painted alpenglow panorama (Codex), laid over the day and night domes.
+DUSK_SOURCE = 'gompa-dusk-source.png'
+WARM_OPACITY = .85

@@ -11,7 +11,8 @@ from mathutils.bvhtree import BVHTree
 import layout as L
 import timeline as tl
 
-MOVERS = ('Dancer', 'Drummer', 'Horn', 'Yak', 'HerdYak', 'Wheel', 'Cloud', 'Snow', 'minute_hand', 'hour_hand')
+MOVERS = ('Dancer', 'Drummer', 'Horn', 'Yak', 'HerdYak', 'Wheel', 'Cloud', 'Snow', 'minute_hand', 'hour_hand', 'Door', 'Caravan',
+          'Herder', 'Pack', 'Villager', 'Vulture', 'Smoke', 'Plume', 'Fall', 'Spray', 'WaterWheel', 'DialLit')
 
 
 def check(models):
@@ -25,11 +26,12 @@ def check(models):
     world = BVHTree.FromPolygons(points, faces)
     nearest, samples, bad = float('inf'), 0, {}
     shots = [L.SHOTS[q] for q in L.SHOTS]
-    for leg in range(len(L.JOURNEY)):
+    for leg, drop in ((leg, drop) for leg in range(len(L.JOURNEY)) for drop in (0.0, tl.NIGHT_DROP)):    # the night route flies lower
         co = tl.coefficients(leg)
         for step in range(161):
             u = step / 160
             pose = [((a * u + b) * u + c) * u + d for a, b, c, d in co]
+            pose[2] -= drop
             eye = Vector(pose[:3])
             forward = (Vector(pose[3:]) - eye).normalized()
             right = forward.cross(Vector((0, 0, 1))).normalized()
