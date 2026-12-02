@@ -317,6 +317,7 @@ Will asked for the fixes Lantern Bridge needed on the device to be applied here 
     - Each house takes one wall and one roof, so neighbours differ. The gable ends of the roof prisms are now wall rather than roof.
     - Faces map at a constant 2 m per tile, so a brick is the same size on every wall, and roof courses run along the eaves.
     - `dutch-panorama-source.png`, which the build reads, had never been committed; it is now tracked with the atlas.
+    - **cast1 with the textures** (2048-wide slots, 45 s runs, `J‑e055998e299d`): Journey 45.9 and 47.1 fps (44.0 before the textures); Still 44.6 and 34.3. The 34.3 run is unexplained: it fell outside the showers (minutes 0–2 of each ten), and the job records nothing else unusual. Both views stay above the 30 fps floor.
 
 ## Acceptance
 

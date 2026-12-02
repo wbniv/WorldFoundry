@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/4aca75613) | Dutch Cuckoo Village: Codex-painted brick, plaster and roof textures on every house |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/b562df337) | Dutch Cuckoo Village: cast1 budget, nothing in the canals, hoists on every tall house |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/d4ff5fe3d) | Dutch deploy note: punctuation |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/13e86e10f) | Dutch skydome deploy: installed on the Pixel |
@@ -10,6 +11,11 @@
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/bb5afed8d) | Plan Dutch Cuckoo Village and its animated canal town |
 
 <!--history-meta v1
+4aca75613	author	Will Norris
+4aca75613	added	7
+4aca75613	deleted	0
+4aca75613	files	1
+4aca75613	body	Will: "the house walls and roofs could use texture improvement. give more space and have codex make a\nvariety new and upgraded textures". Codex (gpt-6.1-terra, high) painted ten tileable textures: five brick\nwalls, cream plaster, orange and black pantiles, blue diamond slate and grey slate. house_textures.py packs\nthem into houses-atlas.png (4 x 4 tiles of 256 px), on its own page in a room page widened to 2048 x 1024 (the\n3D Clocks package's slot); capture.py passes the matching slot size. Each house takes one wall and one roof so\nneighbours differ; roof prisms' gable ends are now wall; faces map at a constant 2 m per tile with roof\ncourses along the eaves. dutch-panorama-source.png, which the build reads, was never committed: now tracked.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 b562df337	author	Will Norris
 b562df337	added	17
 b562df337	deleted	0
