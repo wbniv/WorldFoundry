@@ -80,5 +80,7 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour):
         g.box(x, y, top, w*.82, d*.6, 1.0, rgb)
         g.box(x, y-d*.31, top+.7, w*.9, .25, .3, gold)
     elif n == 23:
+        for fraction in (.28, .62):
+            g.cylinder(x, y, z + h*fraction, w + .03, d + .03, .32, colour('#b33a37'))
         g.box(x, y, top, w*.72, d*.72, 1.1, dark)
         g.cone(x, y, top+1.1, w*.5, 1.2, roof, n=8, snowy=False)

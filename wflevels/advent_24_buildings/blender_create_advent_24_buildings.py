@@ -38,6 +38,10 @@ MODE = next((a.split('=', 1)[1] for a in argv if a.startswith('--mode=')), 'app'
 assert MODE in ('app', 'dream'), MODE
 NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensaver'
 import os  # noqa: E402
+if os.environ.get('ADVENT_SHOW_FPS') == '1':
+    NAME += '_fps'  # isolated review build; normal app and Dream keep their default setting
+if os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
+    NAME += '_texture_probe'  # isolated UV/material trial, never part of the normal build
 if os.environ.get('ADVENT_PROBE_TEX'):           # the texture-budget probe builds into its own level (probe_build.sh)
     NAME = f"advent_24_buildings_probe{int(os.environ['ADVENT_PROBE_TEX'])}"
 OUT = ROOT / 'wflevels' / NAME
@@ -105,6 +109,19 @@ class Geo:
         self.face([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], rgb, outward=(-1, 0, 0), **kw)
         self.face([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], rgb, outward=(1, 0, 0), **kw)
         self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 0, 1), **kw)
+
+    def cylinder(self, cx, cy, z0, w, d, h, rgb, n=16):
+        """Closed elliptical tower, with an edge centred on the front plane."""
+        # Half-segment rotation puts a vertex at the front and keeps the plaque
+        # flush with the frontmost point, at cy - d/2.
+        angles = [2 * math.pi * i / n - math.pi / 2 for i in range(n)]
+        ring = [(cx + w / 2 * math.cos(a), cy + d / 2 * math.sin(a)) for a in angles]
+        for i, (x0, y0) in enumerate(ring):
+            x1, y1 = ring[(i + 1) % n]
+            mid = angles[i] + math.pi / n
+            self.face([(x0, y0, z0), (x1, y1, z0), (x1, y1, z0 + h), (x0, y0, z0 + h)],
+                      rgb, outward=(math.cos(mid), math.sin(mid), 0))
+        self.face([(a, b, z0 + h) for a, b in ring], rgb, outward=(0, 0, 1))
 
     def gable(self, cx, cy, z0, w, d, rh, rgb):
         o = 0.4
@@ -233,15 +250,18 @@ for n in range(1, 25):
     w, d, h, ph = L.BODY[n]
     rgb = hexrgb(COLOURS[n - 1])
     g = Geo()
-    g.box(x, y, z, w, d, h, rgb)
+    if n in (5, 9, 20, 23):
+        g.cylinder(x, y, z, w, d, h, rgb)
+    else:
+        g.box(x, y, z, w, d, h, rgb)
     if n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
         g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF)
     buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb)
     fy = y - d / 2
     cx, cy, cz = L.plaque_centre(n)
     s = L.PLAQUE_R * 1.18
-    g.face([(cx - s, fy - 0.02, cz - s), (cx + s, fy - 0.02, cz - s), (cx + s, fy - 0.02, cz + s), (cx - s, fy - 0.02, cz + s)],
-           NICHE, emit=True, snowy=False, outward=(0, -1, 0))
+    # Round niche behind the hinged round plaque: no square orange corners.
+    g.disc(cx, fy - .02, cz, s, NICHE, n=24, emit=True)
     # Window rows share one list for unlit and illuminated geometry. Exclude
     # the entire plaque aperture in both dimensions so the reveal stays clear.
     cols = max(2, int(w // 2.2))
@@ -254,17 +274,56 @@ for n in range(1, 25):
             wx = x - w / 2 + (i + .5) * w / cols
             if abs(wx - cx) < s + .40 and bottom < cz + s + .15 and bottom + .9 > cz - s - .15:
                 continue
-            windows.append((wx, bottom))
-    def window_face(geometry, wx, bottom, depth, colour, emit=False):
-        geometry.face([(wx - .32, depth, bottom), (wx + .32, depth, bottom),
-                       (wx + .32, depth, bottom + .9), (wx - .32, depth, bottom + .9)],
+            if n in (5, 9, 20, 23):
+                # The end points follow the curved wall. A flat plane at the
+                # tower's frontmost depth otherwise floats visibly at the sides.
+                def curved_y(edge_x):
+                    u = max(-1.0, min(1.0, (edge_x - x) / (w / 2)))
+                    return y - d / 2 * math.sqrt(max(0.0, 1.0 - u * u))
+                left_depth, right_depth = curved_y(wx - .32), curved_y(wx + .32)
+            else:
+                left_depth = right_depth = fy
+            windows.append((wx, bottom, left_depth, right_depth))
+    def window_face(geometry, wx, bottom, left_depth, right_depth, offset, colour, emit=False):
+        geometry.face([(wx - .32, left_depth - offset, bottom), (wx + .32, right_depth - offset, bottom),
+                       (wx + .32, right_depth - offset, bottom + .9), (wx - .32, left_depth - offset, bottom + .9)],
                       colour, emit=emit, snowy=False, outward=(0, -1, 0))
-    for wx, bottom in windows:
-        window_face(g, wx, bottom, fy - .03, DARK)
+    if n == 1 and os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
+        windows = []  # the matched painted layers supply the review windows
+    for wx, bottom, left_depth, right_depth in windows:
+        window_face(g, wx, bottom, left_depth, right_depth, .03, DARK)
     platform(f'Building{n:02}', g)
+    if n == 1 and os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
+        # Two coincident, separately switchable facade layers keep the texture's
+        # own window placements aligned; the niche remains in front of both.
+        for layer, filename, depth, vis in (
+            ('Unlit', 'chalet-facade-unlit-concept.png', fy - .010, 1),
+            ('Lit', 'chalet-facade-concept.png', fy - .015, L.VIS_WINDOWS0),
+        ):
+            image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
+            image.scale(256, 256)
+            image.filepath_raw = str(OUT / f'chalet_{layer.lower()}.tga')
+            image.file_format = 'TARGA'
+            image.save()
+            facade_mat = bpy.data.materials.new(f'chalet_{layer.lower()}')
+            facade_mat.use_nodes = True
+            facade_mat['wf_prelit'] = True
+            texture = facade_mat.node_tree.nodes.new('ShaderNodeTexImage')
+            texture.image = image
+            facade_mat.node_tree.links.new(texture.outputs['Color'], facade_mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+            facade_mesh = bpy.data.meshes.new(f'chalet_{layer.lower()}')
+            facade_mesh.from_pydata([(x-w/2, depth, z), (x+w/2, depth, z),
+                                     (x+w/2, depth, z+h), (x-w/2, depth, z+h)], [], [(0, 1, 2, 3)])
+            facade_mesh.materials.append(facade_mat)
+            facade_mesh.update()
+            uv = facade_mesh.uv_layers.new(name='UVMap')
+            for li, coords in zip(facade_mesh.polygons[0].loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
+                uv.data[li].uv = coords
+            facade = actor(f'ChaletFacade{layer}', 'platform', facade_mesh, fields={'Visibility Mailbox': vis})
+            facade.pop('wf_baked_vertex_color', None)
     lit = Geo()
-    for wx, bottom in windows:
-        window_face(lit, wx, bottom, fy - .05, LIT, emit=True)
+    for wx, bottom, left_depth, right_depth in windows:
+        window_face(lit, wx, bottom, left_depth, right_depth, .05, LIT, emit=True)
     if lit.f:
         platform(f'Windows{n:02}', lit, vis=L.VIS_WINDOWS0 + n - 1)
 
@@ -365,6 +424,8 @@ sky_actor.pop('wf_baked_vertex_color', None)
 
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')
+if os.environ.get('ADVENT_SHOW_FPS') == '1':
+    actor('ReviewSettings', 'levelsettings', fields={'Show framerate': 1})
 actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))

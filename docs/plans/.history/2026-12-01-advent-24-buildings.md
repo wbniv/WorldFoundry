@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/cb7b9fb5a) | Advent preview: add windows and launcher concept |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/3bd79f7cb) | Advent calendar: add initial models and winter sky |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bcfdf4294) | Advent 24 Buildings: texture budget settled at 2048^2 (D13); park mipmaps and texture-copy work |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/ab58cea85) | Advent 24 Buildings: texture probe result (2048^2 holds 60 fps; 4096^2 halves it) |
@@ -10,6 +11,10 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+cb7b9fb5a	author	Will Norris
+cb7b9fb5a	added	7
+cb7b9fb5a	deleted	1
+cb7b9fb5a	files	1
 3bd79f7cb	author	Will Norris
 3bd79f7cb	added	4
 3bd79f7cb	deleted	0
