@@ -7,3 +7,5 @@ A cuckoo clock monastery above the clouds: a terraced village, a switchback stai
 - `timeline.py` is the reference model and `director.py` compiles the same programme (via `wflevels/clock_common/clockexpr.py`) to zForth; `tests/verify_monastery_village_forth.py` runs it in the engine's VM.
 - Settings (`MonasterySettings`): Camera motion, Window lights, Snowfall (Winter months / On / Off), Show framerate.
 - Desktop captures: `capture.py OUT HH:MM:SS... [--still]` (inside the Linux container under xvfb with the dev engine).
+
+**The yaks** (Will: "the yaks are the star of this level") are built in `yaks.py` (geometry: lofted torso with a hump, layered fur locks, mane, tail, legs with hooves and feathering, a broad head with horns, ears, eyes, forelock, beard and ruff, a woven blanket and roped packs) with explicit UVs into the painted 1024 x 512 sheet from `yaktex.py` (original procedural art). `detail` 2 is for the yaks the camera passes close to, 1 for the far herd. `bash wflevels/monastery_village/yak_preview.sh OUT` renders close-ups with Cycles in the Blender container.
