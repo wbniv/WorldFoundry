@@ -118,7 +118,9 @@ for name, (m, at, cell) in town.models.items():
             atlas_u, atlas_v = uv_material(color, u, v)
             uv.data[i].uv = (atlas_u, 1 - atlas_v)
     pos, rotc = at, 0.0
-    if name.startswith(('Yak0', 'HerdYak')):
+    if name == 'Yak0LegsF' or name == 'Yak0LegsR':
+        pos, rotc = (L.YAK_STABLE[0], L.YAK_STABLE[1] + (-.55 if name[-1] == 'F' else .6) * 1.3, L.COURT_Z + L.YAK_HIP * 1.3), .75
+    elif name.startswith(('Yak0', 'HerdYak')):
         base = name[:-4] if name.endswith('Head') else name
         if base == 'Yak0':
             (x, y), z, c, s = L.YAK_STABLE, L.COURT_Z, .75, 1.3

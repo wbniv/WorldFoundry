@@ -115,6 +115,8 @@ STAIR_PATH = [(-11.0, -2.8, 10.8), (-8.5, -2.8, 11.1), (-4.9, -2.8, 13.2), (-4.0
               (-4.9, -1.2, 13.5), (-8.5, -1.2, 15.6), (-9.4, -1.2, 15.6), (-9.4, 0.4, 15.6), (-8.5, 0.4, 15.9),
               (-4.9, 0.4, 18.0), (-2.5, 0.4, 18.0)]
 VILLAGERS = 2
+PERSON_HEM = .42                  # a walker's robe stops here; the legs swing below it
+YAK_HIP = .6                      # a yak's hip height at scale 1
 
 # Vultures: orbit centre, radius, height, period in seconds.
 VULTURES = [((12.0, 8.0), 17.0, 31.0, 47.0), ((10.0, 6.0), 22.0, 36.0, 61.0)]

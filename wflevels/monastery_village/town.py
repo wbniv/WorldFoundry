@@ -242,16 +242,17 @@ def horn(t, name):
     along_x(m, d * L.HORN_LEN * .92, d * L.HORN_LEN, 0, 0, .2, .52, 'gold')
 
 
-def yak(t, name, scale=1.0, visibility=1):
+def yak(t, name, scale=1.0, visibility=1, legs=True):
     """A yak about its ground-contact centre, facing -y; the head is a second model pivoting at the neck."""
     m = t.mesh(name, visibility=visibility)
     s = scale
     ellipsoid(m, (0, 0, .95 * s), (.55 * s, .95 * s, .5 * s), 'yak', 10, 6)
     ellipsoid(m, (0, .1 * s, .5 * s), (.62 * s, .9 * s, .28 * s), 'yakpale', 10, 4)             # the shaggy skirt
     ellipsoid(m, (0, -.3 * s, 1.35 * s), (.38 * s, .45 * s, .3 * s), 'yak', 8, 5)                # the hump
-    for sx in (-.3, .3):
-        for sy in (-.55, .6):
-            m.column_z(sx * s, sy * s, 0, .6 * s, .1 * s, 'yak', 6)
+    if legs:
+        for sx in (-.3, .3):
+            for sy in (-.55, .6):
+                m.column_z(sx * s, sy * s, 0, .6 * s, .1 * s, 'yak', 6)
     box(m, -.03 * s, .88 * s, .75 * s, .03 * s, .98 * s, 1.15 * s, 'yak')                         # the tail
     h = t.mesh(name + 'Head', (0, -.85 * s, 1.15 * s), visibility)
     ellipsoid(h, (0, -.15 * s, -.1 * s), (.24 * s, .3 * s, .24 * s), 'yak', 8, 5)
@@ -347,9 +348,6 @@ def walker_yak(t, name, scale=1.0, load=False, visibility=1):
     ellipsoid(m, (0, 0, .95 * s), (.55 * s, .95 * s, .5 * s), 'yak', 10, 6)
     ellipsoid(m, (0, .1 * s, .5 * s), (.62 * s, .9 * s, .28 * s), 'yakpale', 10, 4)
     ellipsoid(m, (0, -.3 * s, 1.35 * s), (.38 * s, .45 * s, .3 * s), 'yak', 8, 5)
-    for sx in (-.3, .3):
-        for sy in (-.55, .6):
-            m.column_z(sx * s, sy * s, 0, .6 * s, .1 * s, 'yak', 6)
     box(m, -.03 * s, .88 * s, .75 * s, .03 * s, .98 * s, 1.15 * s, 'yak')
     hx, hy, hz = 0, -.85 * s, 1.0 * s
     ellipsoid(m, (hx, hy - .15 * s, hz - .1 * s), (.24 * s, .3 * s, .24 * s), 'yak', 8, 5)
@@ -366,7 +364,7 @@ def walker_yak(t, name, scale=1.0, load=False, visibility=1):
 
 def person(t, name, hat='roofred', basket=False, visibility=1):
     m = t.mesh(name, visibility=visibility)
-    cone(m, 0, 0, 0, 1.0, .32, .18, 'plum' if hat == 'roofred' else 'blue')
+    cone(m, 0, 0, L.PERSON_HEM, 1.0, .3, .18, 'plum' if hat == 'roofred' else 'blue')
     ellipsoid(m, (0, 0, 1.2), (.15, .15, .17), 'skin', 8, 5)
     cone(m, 0, 0, 1.3, 1.5, .24, .05, hat, 8)
     if basket:
@@ -387,6 +385,46 @@ def vulture(t, i):
 
 
 
+def yak_legs(t, name, scale, visibility):
+    """A walking yak's legs as two pairs, each a model pivoting about the hip line (pitched by the director)."""
+    s = scale
+    for tag, sy in (('F', -.55), ('R', .6)):
+        m = t.mesh(f'{name}Legs{tag}', (0, sy * s, L.YAK_HIP * s), visibility)
+        for sx in (-.3, .3):
+            m.column_z(sx * s, 0, -L.YAK_HIP * s, 0, .1 * s, 'yak', 6)
+
+
+def person_legs(t, name, visibility):
+    for tag, sx in (('L', -.09), ('R', .09)):
+        m = t.mesh(f'{name}Leg{tag}', (sx, 0, L.PERSON_HEM + .03), visibility)
+        m.column_z(0, 0, -L.PERSON_HEM - .03, 0, .06, 'darkwood', 6)
+        box(m, -.07, -.14, -L.PERSON_HEM - .03, .07, .06, -L.PERSON_HEM + .04, 'darkwood')      # a boot
+
+
+def cymbalist(t):
+    m = t.mesh('Cymbalist', visibility=L.DRUM_CELL)
+    cone(m, 0, 0, 0, 1.0, .5, .24, 'blue')
+    ellipsoid(m, (0, 0, 1.3), (.2, .2, .22), 'skin', 8, 5)
+    box(m, -.14, -.16, 1.5, .14, .16, 1.7, 'gold')
+    for tag in 'LR':
+        c = t.mesh(f'Cymbal{tag}', visibility=L.DRUM_CELL)
+        along_x(c, -.02, .02, 0, 0, .3, .3, 'brass', 14)
+        along_x(c, .02, .05, 0, 0, .06, .06, 'gold', 8)
+
+
+def millwheel(t):
+    """A prayer drum on the water wheel's own axle, so the wheel turns it."""
+    cx, cy, cz, r = L.WATERWHEEL
+    m = t.mesh('MillWheel', (cx, cy - 1.0, cz))
+    m.cylinder_y(0, 0, .5, -.28, .28, 'red', 12)
+    m.cylinder_y(0, 0, .53, -.32, -.28, 'gold', 12)
+    m.cylinder_y(0, 0, .53, .28, .32, 'gold', 12)
+    for i in range(6):
+        a = TAU * i / 6
+        box(m, .5 * math.sin(a) - .07, -.2, .5 * math.cos(a) - .07, .56 * math.sin(a) + .07, .2, .56 * math.cos(a) + .07, 'gold')
+    box(m, -.1, 0, -.1, .1, .95, .1, 'gold')
+
+
 def build():
     t = Town()
     rock(t)
@@ -399,9 +437,12 @@ def build():
     for k in range(L.DANCERS):
         dancer(t, k)
     drummer(t)
+    cymbalist(t)
+    millwheel(t)
     for name in L.HORNS:
         horn(t, name)
-    yak(t, 'Yak0', 1.3)
+    yak(t, 'Yak0', 1.3, legs=False)
+    yak_legs(t, 'Yak0', 1.3, 1)
     for i, (_, _, _, _, s) in enumerate(L.HERD):
         yak(t, f'HerdYak{i}', s)
     snow(t)
@@ -411,10 +452,14 @@ def build():
     plume(t)
     for i in range(L.CARAVAN_YAKS):
         walker_yak(t, f'CaravanYak{i}', 1.0 - .05 * i, load=True, visibility=L.CARAVAN_CELL)
+        yak_legs(t, f'CaravanYak{i}', 1.0 - .05 * i, L.CARAVAN_CELL)
     person(t, 'Herder', 'blue', visibility=L.CARAVAN_CELL)
+    person_legs(t, 'Herder', L.CARAVAN_CELL)
     walker_yak(t, 'PackYak', .9, load=True, visibility=L.PACK_CELL)
+    yak_legs(t, 'PackYak', .9, L.PACK_CELL)
     for i in range(L.VILLAGERS):
         person(t, f'Villager{i}', ('roofred', 'blue')[i % 2], basket=True, visibility=L.VILLAGER_CELL0 + i)
+        person_legs(t, f'Villager{i}', L.VILLAGER_CELL0 + i)
     for i in range(len(L.VULTURES)):
         vulture(t, i)
     return t

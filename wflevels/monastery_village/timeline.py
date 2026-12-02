@@ -131,12 +131,61 @@ def path_pose(P, tag, s):
     set_(tag + 'h', h)
 
 
+GAIT = .07                      # the swing of a yak's legs, in revolutions
+STRIDE = 1.5                    # metres in one gait cycle
+YAK_SY = {'F': -.55, 'R': .6}
+
+
+def wheel_stair_distance(p):
+    """The distance along the stair path of the point nearest to p (a prayer wheel beside the stair)."""
+    best, at = 1e9, 0.0
+    for a, b, base in zip(L.STAIR_PATH, L.STAIR_PATH[1:], STAIR_CUM):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        u = mn_(mx_((p[0] - a[0]) * dx + (p[1] - a[1]) * dy, 0), dx * dx + dy * dy) / (dx * dx + dy * dy)
+        d = math.dist((a[0] + u * dx, a[1] + u * dy), p[:2])
+        if d < best:
+            best, at = d, base + u * math.hypot(dx, dy)
+    return at
+
+
+mn_, mx_ = min, max
+WHEEL_S = [wheel_stair_distance(p) for p in L.WHEELS]
+
+
+def yak_legs(P, body, s, bx, by, bz, c, csin, ccos, phase, amp, scale):
+    """Pose a walking yak's two leg pairs about its hips: the front and rear pairs swing against each other."""
+    w = P.write
+    for tag, sign in (('F', 1), ('R', -1)):
+        name = f'{body}Legs{tag}'
+        off = YAK_SY[tag] * s * scale
+        w(name, 'x', bx - off * csin)
+        w(name, 'y', by + off * ccos)
+        w(name, 'z', bz + L.YAK_HIP * s * scale)
+        w(name, 'a', sign * GAIT * amp * sinr(phase))
+        w(name, 'c', c)
+        for cell in (3040, 3041, 3042):
+            w(name, cell, scale)
+
+
+def person_legs(P, body, bx, by, bz, c, csin, ccos, phase, amp, scale):
+    w = P.write
+    for tag, sx, sign in (('L', -.09, 1), ('R', .09, -1)):
+        name = f'{body}Leg{tag}'
+        w(name, 'x', bx + sx * scale * ccos)
+        w(name, 'y', by + sx * scale * csin)
+        w(name, 'z', bz + (L.PERSON_HEM + .03) * scale)
+        w(name, 'a', sign * GAIT * 1.1 * amp * sinr(phase))
+        w(name, 'c', c)
+        for cell in (3040, 3041, 3042):
+            w(name, cell, scale)
+
+
 def solo(s):
     return sm(s / 1.5) * (1 - sm((s - 6) / 1.5))
 
 
 def program():
-    P = Program('mg', cells_max=150)
+    P = Program('mg', cells_max=230)
     hr, mi, sc, day = (X('v', k) for k in ('hr', 'mi', 'sc', 'day'))
     set_, w = P.set, P.write
     tm = P.var('t')
@@ -217,6 +266,19 @@ def program():
     w('Drummer', 'z', L.COURT_Z + .04)
     w('Drummer', 'a', P.var('dgo') * 0.025 * sinr(ite(show, P.var('ts'), sc) * 1.9))
     P.cell(L.DRUM_CELL, ite(show | in30, 1, 0))
+    # a cymbal player joins him: the cymbals clash twice a second, opening wide and rising between
+    cmx = mx_ - 1.7
+    pace = ite(show, P.var('ts'), sc)
+    w('Cymbalist', 'x', dx + (cmx - dx) * P.var('dgo'))
+    w('Cymbalist', 'y', dy + (my_ - dy) * P.var('dgo'))
+    w('Cymbalist', 'z', L.COURT_Z + .04)
+    w('Cymbalist', 'a', P.var('dgo') * 0.02 * sinr(pace / 1.2))
+    set_('clash', absx(sinr(pace / 2.4)))
+    for tag, sgn in (('L', -1), ('R', 1)):
+        w(f'Cymbal{tag}', 'x', dx + (cmx - dx) * P.var('dgo') + sgn * (.1 + .38 * P.var('clash')))
+        w(f'Cymbal{tag}', 'y', dy + (my_ - dy) * P.var('dgo') - .28)
+        w(f'Cymbal{tag}', 'z', L.COURT_Z + .04 + 1.0 + .22 * P.var('clash'))
+        w(f'Cymbal{tag}', 'c', sgn * .04 * P.var('clash'))
 
     # the stable yak calls the hour: n lifts of the head, the first at :01, 1.4 s apart
     n = ite(fmod(hr, 12) < 0.5, 12, fmod(hr, 12))
@@ -236,12 +298,11 @@ def program():
     w('Yak0Head', 'x', yx + L.YAK_HEAD_DX)
     w('Yak0Head', 'y', L.YAK_STABLE[1])
     w('Yak0Head', 'z', L.COURT_Z + L.YAK_HEAD_DZ + bob)
+    yak_legs(P, 'Yak0', 1.3, yx, L.YAK_STABLE[1], L.COURT_Z + bob, .75, math.sin(TAU * .75), math.cos(TAU * .75),
+             YAK_OUT * gy / STRIDE, P.var('ywalk'), 1.0)
     # the herd grazes: each head dips on its own phase
     for i in range(len(L.HERD)):
         w(f'HerdYak{i}Head', 'a', 0.10 * (0.5 - 0.5 * cosr(t / (32 + 5 * i) + 0.21 * i)))
-    # prayer wheels turn
-    for i in range(len(L.WHEELS)):
-        w(f'Wheel{i}', 'c', (0.08 + 0.01 * i) * t)
     # clouds drift
     for i, (x, y, z, r) in enumerate(L.CLOUDS):
         w(f'Cloud{i}', 'x', x + 4.0 * sinr(t / (150 + 20 * i) + .3 * i))
@@ -271,13 +332,24 @@ def program():
         u = mn(mx((xe - b['x0']) / (b['x1'] - b['x0']), 0), 1)
         onb = sm((xe - b['x0'] + .3) / .6) * (1 - sm((xe - b['x1'] + .3) / .6))
         scale = sm((xe - L.CARAVAN_X0) / 1.6) * (1 - sm((xe - L.CARAVAN_X1 + 1.6) / 1.6))
-        w(name, 'x', ite(P.var('dirn') > .5, L.CARAVAN_X0 + L.CARAVAN_X1 - xe, xe))
-        w(name, 'y', b['y'] + (0.0 if i < L.CARAVAN_YAKS else .6))
-        w(name, 'z', b['z'] + .1 - 4 * b['sag'] * u * (1 - u) - .14 * load * onb
-          + .05 * absx(sinr(sd / 1.1 + i * .35)) * scale)
-        w(name, 'c', ite(P.var('dirn') > .5, .75, .25))
+        set_(f'bx{i}', ite(P.var('dirn') > .5, L.CARAVAN_X0 + L.CARAVAN_X1 - xe, xe))
+        by_ = b['y'] + (0.0 if i < L.CARAVAN_YAKS else .6)
+        set_(f'bz{i}', b['z'] + .1 - 4 * b['sag'] * u * (1 - u) - .14 * load * onb
+             + .05 * absx(sinr(sd / 1.1 + i * .35)) * scale)
+        set_(f'bc{i}', ite(P.var('dirn') > .5, .75, .25))
+        sc_n = mx(scale, .001)
+        w(name, 'x', P.var(f'bx{i}'))
+        w(name, 'y', by_)
+        w(name, 'z', P.var(f'bz{i}'))
+        w(name, 'c', P.var(f'bc{i}'))
         for cell in (3040, 3041, 3042):
-            w(name, cell, mx(scale, .001))
+            w(name, cell, sc_n)
+        csn, ccs = sinr(P.var(f'bc{i}')), cosr(P.var(f'bc{i}'))
+        if i < L.CARAVAN_YAKS:
+            yak_legs(P, name, 1.0 - .05 * i, P.var(f'bx{i}'), by_, P.var(f'bz{i}'), P.var(f'bc{i}'), csn, ccs,
+                     (sd - i * L.CARAVAN_GAP) / STRIDE, 1.0, sc_n)
+        else:
+            person_legs(P, name, P.var(f'bx{i}'), by_, P.var(f'bz{i}'), P.var(f'bc{i}'), csn, ccs, sd / .9, 1.0, sc_n)
 
     # the pack yak climbs the stair now and then; villagers carry baskets up and down it by day
     set_('c10', fmod(mday, 10) * 60 + sc - 180)
@@ -289,10 +361,15 @@ def program():
     scale = mx(sm(P.var('pks') / 1.5), .001)
     w('PackYak', 'x', P.var('pkx'))
     w('PackYak', 'y', P.var('pky'))
-    w('PackYak', 'z', P.var('pkz') + .05 * absx(sinr(P.var('pks') / 1.0)) * (1 - sm((c10 - PACK_UP + 2) / 2) + sm((c10 - PACK_UP - PACK_REST) / 2)))
-    w('PackYak', 'c', P.var('pkh') + .5 * sm((c10 - PACK_UP - PACK_REST + 4) / 6))
+    set_('pkmove', 1 - sm((c10 - PACK_UP + 2) / 2) + sm((c10 - PACK_UP - PACK_REST) / 2))
+    set_('pkbz', P.var('pkz') + .05 * absx(sinr(P.var('pks') / 1.0)) * P.var('pkmove'))
+    set_('pkc', P.var('pkh') + .5 * sm((c10 - PACK_UP - PACK_REST + 4) / 6))
+    w('PackYak', 'z', P.var('pkbz'))
+    w('PackYak', 'c', P.var('pkc'))
     for cell in (3040, 3041, 3042):
         w('PackYak', cell, scale)
+    yak_legs(P, 'PackYak', .9, P.var('pkx'), P.var('pky'), P.var('pkbz'), P.var('pkc'), sinr(P.var('pkc')), cosr(P.var('pkc')),
+             P.var('pks') / STRIDE, P.var('pkmove'), scale)
     for i, (period, start, walk, descending) in enumerate(((7, 100, 38, False), (11, 200, 38, True))):
         cv = f'cv{i}'
         set_(cv, fmod(mday, period) * 60 + sc - start)
@@ -302,11 +379,19 @@ def program():
         name = f'Villager{i}'
         w(name, 'x', P.var(f'vl{i}x'))
         w(name, 'y', P.var(f'vl{i}y'))
-        w(name, 'z', P.var(f'vl{i}z') + .03 * absx(sinr(P.var(f'vl{i}s') / .9)))
-        w(name, 'c', P.var(f'vl{i}h') + (.5 if descending else 0))
+        set_(f'vl{i}bz', P.var(f'vl{i}z') + .03 * absx(sinr(P.var(f'vl{i}s') / .9)))
+        set_(f'vl{i}c', P.var(f'vl{i}h') + (.5 if descending else 0))
+        w(name, 'z', P.var(f'vl{i}bz'))
+        w(name, 'c', P.var(f'vl{i}c'))
         sc_ = mx(sm(P.var(f'vl{i}s') / 1.5) * (1 - sm((P.var(f'vl{i}s') - STAIR_LEN + 1.5) / 1.5)), .001)
         for cell in (3040, 3041, 3042):
             w(name, cell, sc_)
+        person_legs(P, name, P.var(f'vl{i}x'), P.var(f'vl{i}y'), P.var(f'vl{i}bz'), P.var(f'vl{i}c'),
+                    sinr(P.var(f'vl{i}c')), cosr(P.var(f'vl{i}c')), P.var(f'vl{i}s') / .9, 1.0, sc_)
+    # prayer wheels turn, and a villager passing sets each one spinning a full turn (so the pose is the same once they are gone)
+    for i in range(len(L.WHEELS)):
+        push = sm((P.var('vl0s') - WHEEL_S[i]) / 1.2) + sm((P.var('vl1s') - WHEEL_S[i]) / 1.2)
+        w(f'Wheel{i}', 'c', (0.08 + 0.01 * i) * t + push)
 
     # two vultures circle on the updraught by day; their periods divide an hour, so they never jump
     for i, ((vx, vy), r, vz, period) in enumerate(L.VULTURES):
@@ -343,6 +428,7 @@ def program():
     for gi in range(L.FALL_GROUPS):
         w(f'Fall{gi}', 'z', -frac(t / .9 + gi / L.FALL_GROUPS) * 2.4)
     w('WaterWheel', 'b', .06 * t)
+    w('MillWheel', 'b', .06 * t)
     for cell in (3040, 3041, 3042):
         w('Spray', cell, .85 + .25 * sinr(t / .72))
     w('Spray', 3051, .7)
@@ -517,6 +603,17 @@ def selftest():
     assert frame(12, 0, 0)[1][L.DIALLIT_CELL] == 0 and frame(21, 40, 0)[1][L.DIALLIT_CELL] == 1
     assert frame(21, 40, 0, lights=0)[1][L.DIALLIT_CELL] == 0
     assert sum(frame(21, 40, i / 3)[1][L.LAMP_CELL0 + 1] for i in range(60)) in range(40, 60) and frame(12, 0, 0)[1][L.LAMP_CELL0] == 0
+    # legs swing while a yak walks out (and are still in its stable), cymbals clash, the mill drum turns with the water wheel
+    swing = [frame(12, 0, i / 10)[0]['Yak0LegsF', 'a'] for i in range(0, 200)]
+    assert max(swing) > .04 and min(swing) < -.04, (max(swing), min(swing))
+    assert all(frame(12, 0, i / 10)[0]['Yak0LegsF', 'a'] == -frame(12, 0, i / 10)[0]['Yak0LegsR', 'a'] for i in range(0, 200, 7))
+    assert frame(12, 0, 30.0)[0]['Yak0LegsF', 'a'] == 0 and frame(10, 8, 0)[0]['Yak0LegsF', 'a'] == 0
+    gap = [abs(frame(10, 30, 3 + i / 20)[0]['CymbalR', 'x'] - frame(10, 30, 3 + i / 20)[0]['CymbalL', 'x']) for i in range(0, 60)]
+    assert max(gap) > .7 and min(gap) < .3, (max(gap), min(gap))
+    assert frame(10, 8, 0)[0]['MillWheel', 'b'] == frame(10, 8, 0)[0]['WaterWheel', 'b']
+    # a villager passing sets a wheel spinning a full turn
+    w0 = frame(12, 3, 0)[0]['Wheel0', 'c'] - .08 * 180
+    assert -.01 <= w0 <= 2.01, w0
     # the Journey flies lower at night and looks up at dawn and dusk
     day_z, night_z = cam(10, 7, 0)[2], cam(23, 7, 0)[2]
     assert abs(night_z - (day_z - NIGHT_DROP)) < .3, (day_z, night_z)
