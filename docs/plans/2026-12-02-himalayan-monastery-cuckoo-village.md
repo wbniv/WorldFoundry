@@ -106,6 +106,7 @@ Will, 2026‑12‑02: yaks in the level. They are part of the village all the ti
 | **Prayer flags** | Every string ripples, with gusts running along it; colours in the order blue, white, red, green, yellow ([Prayer flag](https://en.wikipedia.org/wiki/Prayer_flag)) | Always; stronger on the hour |
 | Clouds | The sea of cloud drifts below; wisps pass the cliff | Always |
 | Snow plume | Wind tears snow off the highest summit | Always |
+| Falling snow | Batched flakes drifting past the cliff (the Dutch rain technique, slower) | Winter months (Dec–Feb) by default; the setting can force On or Off |
 | Waterfall | Falls from a ledge into the cloud, with spray | Always |
 | Water wheel | Turns under the waterfall and drives a prayer wheel | Always |
 | Prayer wheels | A row beside the stair turns steadily; a passing villager sets one spinning faster | Always |
@@ -188,6 +189,7 @@ One `MonasterySettings` object, opened by holding the remote’s OK button for o
 | Sound | On / Off | On |
 | Window lights | On / Off | On |
 | Camera motion | Journey / Still | Journey |
+| Snowfall | Winter months / On / Off | Winter months |
 | Show framerate | On / Off | Off (the global sheet) |
 
 ## Build, with gates
@@ -233,9 +235,11 @@ No engine changes beyond the pre-approved settings holder. The level lives in `w
 7. Every setting visibly changes the running level, and every item in the animation list is seen moving in a recorded loop.
 8. On the Chromecasts: record a quarter and an hour, with frame rate and memory over a sustained run.
 
-## Open questions
+## Decisions
 
-1. **Dancers:** the masked dance with the rules above (recommended), or the non-religious festival fallback?
-2. **Look:** handcrafted model, like the German and Dutch villages (recommended), or realistic?
-3. **Weather:** clear skies (recommended), or add falling snow as a setting?
-4. **Name:** “Cloudgate Gompa”, or something else?
+Will, 2026‑12‑02:
+
+1. **Dancers:** masked dancers, with the care rules above.
+2. **Look:** handcrafted model village like the others. A realistic version is a separate TODO item.
+3. **Weather:** falling snow in the winter months (Dec–Feb, by the local date), with a Level Settings option: Winter months / On / Off.
+4. **Name:** “Cloudgate Gompa” stays.
