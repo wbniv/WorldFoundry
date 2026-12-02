@@ -15,7 +15,7 @@
 # build script carries on. Environment:
 #   WF_LEVEL_BUILD_HOST=1  skip the container and run on the host (the pre-container
 #                          route; kept for the byte-identical comparison)
-#   TANK_* AQUARIUM_* LIONFISH_* BETTA_* PLANTED_* SHRIMP_* ADVENT_*
+#   TANK_* AQUARIUM_* LIONFISH_* BETTA_* PLANTED_* SHRIMP_* ADVENT_* LANTERN_*
 #                          generator knobs; exported ones are forwarded into the container
 set -euo pipefail
 
@@ -29,7 +29,7 @@ Runs in the Blender container (wf-blender:local, built on first use).
 
 Environment:
   WF_LEVEL_BUILD_HOST=1   run on the host with the host's blender instead
-  TANK_* AQUARIUM_* LIONFISH_* BETTA_* PLANTED_* SHRIMP_* ADVENT_*
+  TANK_* AQUARIUM_* LIONFISH_* BETTA_* PLANTED_* SHRIMP_* ADVENT_* LANTERN_*
                           generator settings, forwarded into the container
 EOF
 }
@@ -72,7 +72,7 @@ wf_level_build() {
     local env=(CARGO_HOME=/build/cargo-home) name
     while IFS= read -r name; do
         case "$name" in
-            TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*|ADVENT_*) env+=("$name") ;;
+            TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*|ADVENT_*|LANTERN_*) env+=("$name") ;;
         esac
     done < <(compgen -e)
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="${env[*]}" \

@@ -1,6 +1,6 @@
 # Lantern Bridge: a Chinese water-town cuckoo clock
 
-**Status: plan for Will's review, 2026‑12‑02. Nothing is built.** Idea 21 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md) ("Chinese water town · Dragon dance and lion dancers · Golden carp leaps"), following the [cuckoo village HOWTO](../howto/cuckoo-clock-village.md). A Codex session began this plan; Claude took it over at Will's request ("you do it") and added the layout drawings, the live 3D mockups, the concept art, the decisions and the diagrams. "Lantern Bridge" is the working name of a fictional town, inspired by Jiangnan rather than copied from a real place.
+**Status: decisions accepted and the clock built and verified on the PC, 2026‑12‑02** (Will: "implement clock"; [Built](#built)). Not yet in the 3D Clocks package, which waits for Will's word to deploy. Idea 21 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md) ("Chinese water town · Dragon dance and lion dancers · Golden carp leaps"), following the [cuckoo village HOWTO](../howto/cuckoo-clock-village.md). A Codex session began this plan; Claude took it over at Will's request ("you do it") and added the layout drawings, the live 3D mockups, the concept art, the decisions and the diagrams. "Lantern Bridge" is the working name of a fictional town, inspired by Jiangnan rather than copied from a real place.
 
 ## The idea
 
@@ -17,7 +17,7 @@ Concept art by Codex (`gpt-6.1-terra`, high effort, its built-in image generator
 
 ## Decisions for Will
 
-Each decision has a recommendation, marked ✓.
+Each decision has a recommendation, marked ✓. Will accepted them all on 2026‑12‑02 ("implement clock").
 
 | # | Question | Recommendation | Alternative |
 |--:|---|---|---|
@@ -51,7 +51,7 @@ The footprint is **48 × 34 m**, larger than the German village's 38 × 24 (
 ```mermaid
 flowchart TB
     A[Rear lanes, courtyards and dark tile roofs] --> B[Clock gable, dial at 8.2 m]
-    B --> C["Five bays: lion · pearl · dragon · drummer · lion"]
+    B --> C["Five bays: lion · drummer · dragon · pearl · lion"]
     C --> D["Clear waterfront square · carp pool front right"]
     D --> E[Canal and boat route]
     E --> F["Bridge at the left corner · willow and landing at the right"]
@@ -72,7 +72,7 @@ The four units wait in their bays between shows (standard C3); the dragon folds 
 | `:45` | The drummer raises the sticks, strikes a short visible pattern and returns within 8 s. |
 | `:00` | The pearl bearer leads the dragon, both lions dance, the drummer plays, and the carp counts the hour. |
 
-At `:00` the bays and the pool's lids open. From `:01` to `:04` the pearl bearer and dragon team move to the head of the dragon's lane, the lions to their marks left and right, and the drummer to its mark. From `:04` to `:16` the pearl leads a shallow S across the square; the five pole points follow it with a phase offset so the dragon ripples from head to tail, the lions nod, crouch and rise, and the drummer strikes in broad alternating strokes. From `:16` to `:22` everyone returns to their bays, and all settle by `:24`. The paths never cross, and the dragon stays below the dial.
+At `:00` the pool's lids open; the bays are open arches, so the troupe stays in view between shows (C3). From `:00` to `:04` the lions walk to their marks left and right and the drummer to its mark, and the pearl bearer steps from the next bay onto the dragon's loop just ahead of its head. From `:01` to `:21` the dragon goes once round a closed 31.4 m loop: out of the right end of its bay, down the right side, a shallow S of three half circles westward across the square, up the left side and home along its bay, the pearl 1.6 m ahead all the way. The five pole points ripple head to tail; the lions nod, crouch, rise and shake their heads; the drummer strikes in broad alternating strokes. From `:16` to `:22` the lions and the drummer turn and walk home, and all settle by `:24`. The grey box moved the drummer's bay to the left and the pearl's to the right of the dragon, so the bearer starts and finishes beside the dragon's head; `timeline.py` checks that no two performers ever come within 5 cm (the closest is 0.71 m), and the dragon stays below the dial.
 
 The carp rises at `:00` and makes one compact leap per count from `:01`, **1.4 s** apart: twelve at noon and midnight, one at 13:00. Each leap is 0.8 s (rise, arc, return), leaving 0.6 s; the last of twelve starts at `:16.4` and ends at `:17.2`. The lids close by `:24`. The leap counts visibly with the sound muted. No missed leap is replayed on resume or a clock correction.
 
@@ -92,7 +92,7 @@ gantt
     dateFormat X
     axisFormat %S
     section Troupe
-    Bays open, units to their marks :a1, 0, 4s
+    Lids open, units to their marks :a1, 0, 4s
     Pearl leads the dragon's S, lions dance, drum :a2, 4, 12s
     Return to the bays :a3, 16, 6s
     Settled :a4, 22, 2s
@@ -126,6 +126,22 @@ Each mockup is a **live 3D page**: a small inline renderer ([`town3d.js`](2026-1
 | [![Journey](2026-12-02-chinese-water-town-cuckoo-village/journey.png)](2026-12-02-chinese-water-town-cuckoo-village/journey.html) **Journey, live at 6× speed.** Here coming off the bridge towards the bays. | [![Level Settings](2026-12-02-chinese-water-town-cuckoo-village/settings.png)](2026-12-02-chinese-water-town-cuckoo-village/settings.html) **Level Settings.** The standard form. |
 
 Rebuild everything with `python3 layout_data.py && python3 build_layout.py && python3 build_mockups.py && ./render_pngs.sh` in the bundle directory.
+
+## Built
+
+The level is [`wflevels/lantern_bridge/`](../../wflevels/lantern_bridge/README.md), built as the Dutch village is (a Python model exported by Blender, then levcomp and iffcomp): 78 actors, 14 024 town triangles plus the skydome, one room, `'SLOT' 1`, a 512² material atlas and the three 1024 × 256 sky layers, within D8's pages. The settings holder `LanternBridgeSettings` (Camera motion, Window and lantern lights, and the global Show framerate) is registered after `BalconySettings`, as the HOWTO's six pieces require.
+
+| | |
+|---|---|
+| [![10:08, Still](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-front-1008.png)](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-front-1008.png) **10:08, the front view** (desktop engine). The dial reads 10:08; the troupe stands in its five bays; the bridge at the left, the willow at the right, the carp pool closed. | [![12:00:08](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-noon-show.png)](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-noon-show.png) **12:00:08, the hour show.** The pearl leads the dragon on its poles, the lions dance on their marks, the drummer plays, and the carp is in its fifth leap above the open lids. |
+| [![Dusk and night](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-dusk-night.png)](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-dusk-night.png) **18:00 and 21:40.** The twilight dome and warm light at dusk, the windows lighting in their stagger, the lanterns lit at night; the dial and bays still read. | [![Journey](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-journey.png)](2026-12-02-chinese-water-town-cuckoo-village/pc/pc-journey.png) **Journey, 10:00:44 to 10:03:44 every 20 s.** The front, the left lane, out over the lake behind, over the roofs (the dial out of sight), round the eastern houses, the willow and landing, low along the canal, and back to the front. |
+
+What the build checks, and what it found:
+
+- **Clock (HOWTO T4).** `tests/verify_lantern_bridge_forth.py` runs the generated director in the engine's zForth VM against `timeline.py`: the hour show frame by frame at 00:00, 01:00, 10:00 and 12:00, all three solos with both lions, the entries at 09:59:59, 10:00:10, 10:30:04 and 23:59:59, jumps both ways, a whole Journey quarter, Still, dawn and dusk, the lights off and no settings object: 3 283 frames, worst 0.03 mm and 1.5 × 10⁻⁵ revolutions, stacks balanced. The solos take their time from the second of the minute: from the second of the hour, float32 cost the drummer's fast strokes 2 × 10⁻⁴ revolutions.
+- **Journey (D5).** `clearance.py` samples every leg against the scenery at build time: the eye keeps at least 0.91 m from every surface and 17 388 near-plane rays are clear. The first route failed in four places (a 3 m lane too narrow for the near plane, a roof on the climb out, two eaves); the lane is now 4 m, and the route leaves the lane's far end over a lake before climbing. The town now stands in that lake, which runs out to the panorama's own still water, so the camera never looks at the edge of the land.
+- **Boat.** It clears the arch by 0.88 m.
+- **Device.** A frame-rate probe on cast1 is pending; see the TODO item.
 
 ## Water, sky and life
 
@@ -168,5 +184,5 @@ Engine changes beyond the pre-approved settings holder need Will's explicit perm
 
 ## Questions for review
 
-1. Do the decisions above stand, in particular D3 (everyone every hour) and D7 (the bridge moved into the front view)?
-2. Should the `:30` solo alternate between the two lions hour by hour (as written), or always be the same lion?
+1. ~~Do the decisions above stand?~~ Yes, all of them (2026‑12‑02, "implement clock").
+2. ~~Should the `:30` solo alternate between the lions?~~ Built as written: the left lion on even hours, the right on odd.

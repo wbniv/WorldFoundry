@@ -120,6 +120,8 @@
 #include "dutchcuckoovillagesettings.hp"
         	
 #include "balconysettings.hp"
+        	
+#include "lanternbridgesettings.hp"
 
 
 

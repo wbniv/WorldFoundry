@@ -233,6 +233,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadBalconySettings(startData); 
 			break;
+        	case Actor::LanternBridgeSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadLanternBridgeSettings(startData); 
+			break;
 
 
 
@@ -464,6 +468,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::BalconySettings_KIND:
 			object = OadBalconySettings(startData); 
+			break;
+        	case Actor::LanternBridgeSettings_KIND:
+			object = OadLanternBridgeSettings(startData); 
 			break;
 
 

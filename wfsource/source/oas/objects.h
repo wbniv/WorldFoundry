@@ -74,6 +74,7 @@ enum EActorKind {
         CorollaGaugeSettings_KIND,
         DutchCuckooVillageSettings_KIND,
         BalconySettings_KIND,
+        LanternBridgeSettings_KIND,
 	};
 
 

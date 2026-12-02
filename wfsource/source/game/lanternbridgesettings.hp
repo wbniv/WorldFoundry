@@ -1,0 +1,15 @@
+#ifndef _LanternBridgeSettings_HP
+#define _LanternBridgeSettings_HP
+#include "actor.hp"
+class LanternBridgeSettings : public Actor {
+public:
+    LanternBridgeSettings(const SObjectStartupData* startupData);
+    virtual ~LanternBridgeSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadLanternBridgeSettings(const SObjectStartupData* startupData);
+#endif

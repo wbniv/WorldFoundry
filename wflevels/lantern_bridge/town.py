@@ -1,0 +1,516 @@
+"""Model Lantern Bridge: the water town, its clock gable and bays, and the troupe, as plain Python meshes.
+
+Pure Python (no Blender), so the build can check winding and budgets. Every model is (Mesh, origin, visibility
+cell); a moving actor is modelled about its pivot, facing -y (the camera) at heading 0, as the director poses
+it. Colours are material keys in materials.COLORS. Original procedural assets.
+"""
+import math
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'clock_common'))
+from clock_mesh import Mesh, face_normal  # noqa: E402
+import layout as L  # noqa: E402
+
+TAU = math.tau
+
+
+class Town:
+    def __init__(self):
+        self.models = {}
+
+    def mesh(self, name, at=(0, 0, 0), visibility=1):
+        m = Mesh(name)
+        self.models[name] = (m, tuple(at), visibility)
+        return m
+
+
+# ---- helpers ------------------------------------------------------------------------------------------------------
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def face_out(m, pts, color, out):
+    """Add a planar face, wound so its normal points along `out`."""
+    pts = list(pts)
+    if dot(face_normal(pts), out) < 0:
+        pts.reverse()
+    m.face(pts, color)
+
+
+def prism(m, base, offset, color, top_color=None):
+    """A closed prism: a planar convex polygon `base` swept by `offset`, every face wound outward."""
+    top = [tuple(p[i] + offset[i] for i in range(3)) for p in base]
+    centre = [sum(p[i] for p in base + top) / (2 * len(base)) for i in range(3)]
+    face_out(m, base, color, tuple(-o for o in offset))
+    face_out(m, top, top_color or color, offset)
+    n = len(base)
+    for i in range(n):
+        j = (i + 1) % n
+        quad = [base[i], base[j], top[j], top[i]]
+        mid = [sum(p[k] for p in quad) / 4 for k in range(3)]
+        face_out(m, quad, color, tuple(mid[k] - centre[k] for k in range(3)))
+
+
+def box(m, x0, y0, z0, x1, y1, z1, color):
+    m.box((min(x0, x1), min(y0, y1), min(z0, z1)), (max(x0, x1), max(y0, y1), max(z0, z1)), color)
+
+
+def bar(m, p, q, w, color):
+    """A square bar of width w between two points."""
+    d = [q[i] - p[i] for i in range(3)]
+    length = math.sqrt(dot(d, d))
+    d = [c / length for c in d]
+    a = (1, 0, 0) if abs(d[0]) < .9 else (0, 1, 0)
+    u = [a[1] * d[2] - a[2] * d[1], a[2] * d[0] - a[0] * d[2], a[0] * d[1] - a[1] * d[0]]
+    un = math.sqrt(dot(u, u))
+    u = [c / un * w / 2 for c in u]
+    v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]]
+    base = [tuple(p[i] + su * u[i] + sv * v[i] for i in range(3)) for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    prism(m, base, tuple(q[i] - p[i] for i in range(3)), color)
+
+
+def ellipsoid(m, centre, size, color, segments=10, rings=6):
+    first = len(m.vertices)
+    m.sphere((0, 0, 0), 1, color, segments=segments, rings=rings)
+    for i in range(first, len(m.vertices)):
+        m.vertices[i] = tuple(centre[j] + v * size[j] for j, v in enumerate(m.vertices[i]))
+
+
+def column(m, cx, cy, z0, z1, r, color, sides=10):
+    m.column_z(cx, cy, z0, z1, r, color, sides)
+
+
+def quad_up(m, x0, y0, x1, y1, z, color, cell=None):
+    """An upward face; with `cell`, a grid of cells that size, so the material's pattern repeats at its scale."""
+    nx = max(1, round((x1 - x0) / cell)) if cell else 1
+    ny = max(1, round((y1 - y0) / cell)) if cell else 1
+    for i in range(nx):
+        for j in range(ny):
+            a, b = x0 + (x1 - x0) * i / nx, x0 + (x1 - x0) * (i + 1) / nx
+            c, d = y0 + (y1 - y0) * j / ny, y0 + (y1 - y0) * (j + 1) / ny
+            m.face([(a, c, z), (b, c, z), (b, d, z), (a, d, z)], color)
+
+
+# ---- the town -----------------------------------------------------------------------------------------------------
+def ground(t):
+    g = t.mesh('Ground')
+    box(g, -24, -16, -1.8, 24, -12, 0, 'quay')                                  # the near bank
+    quad_up(g, -24, -16, 24, -12.3, 0.006, 'quay', 2.0)
+    x0, y0, x1, y1 = L.BASIN
+    box(g, -24, -6, -1.8, x0, 18, 0, 'pave')
+    box(g, x0, y1, -1.8, 24, 18, 0, 'pave')
+    sx0, sy0, sx1, sy1 = L.SQUARE
+    quad_up(g, sx0, sy0, sx1, sy1 + 1.8, 0.012, 'square', 1.6)                      # the performance square's paving
+    for xa, xb in ((-24, sx0), (sx1, x0)):
+        quad_up(g, xa, -6, xb, 18, 0.006, 'pave', 2.0)
+    quad_up(g, sx0, sy1 + 1.8, sx1, 18, 0.006, 'pave', 2.0)
+    for xa, xb in ((-24, x0),):                                                 # coping along the far quay
+        box(g, xa, -6.0, 0, xb, -5.7, 0.14, 'stone')
+    box(g, -24, -12.3, 0, 24, -12.0, 0.14, 'stone')
+    box(g, x0, y1 - 0.3, 0, 24, y1, 0.14, 'stone')
+    box(g, x0, y1, 0, x0 + 0.3, -6, 0.14, 'stone')
+    # steps down to the water at the near bank, either side of the bridge
+    for x in (-14.0, -3.0):
+        for i in range(5):
+            box(g, x, -12.0 - 0.0, -0.25 * (i + 1), x + 2.0, -12.0 + 0.35 * (i + 1), -0.25 * i, 'stone')
+    w = t.mesh('Water')
+    # the town stands in a lake that runs out to the skydome's own still water
+    ring = [(32 * math.cos(TAU * (k + .5) / 16), 32 * math.sin(TAU * (k + .5) / 16), L.WATER_Z - 0.01) for k in range(16)]
+    w.face(ring, 'water')
+    quad_up(w, -24, -12, 24, -6, L.WATER_Z, 'water', 3.0)
+    quad_up(w, x0, -6, 24, y1, L.WATER_Z, 'water', 3.0)
+    g2 = t.mesh('WaterGlints')
+    for i in range(46):
+        x = -23 + (i * 7.31) % 46
+        y = -11.6 + (i * 2.17) % 5.4
+        quad_up(g2, x, y, x + 1.2 + (i % 3) * .5, y + 0.05, L.WATER_Z + 0.01, 'ripple')
+
+
+def back_wall(t):
+    w = t.mesh('BackWall')
+    y0, y1 = L.WALL_Y0, L.WALL_Y1
+    gx0, gx1 = L.GABLE['x0'], L.GABLE['x1']
+
+    def solid(xa, xb, z0):
+        """Wall from xa to xb above z0: up to the gable's eave inside the gable, the side walls' height outside."""
+        for a, b, top in ((xa, min(xb, gx0), L.WALL_H), (max(xa, gx0), min(xb, gx1), L.GABLE['eave']),
+                          (max(xa, gx1), xb, L.WALL_H)):
+            if b > a + 1e-6:
+                box(w, a, y0, z0, b, y1, top, 'white')
+
+    x = -10.0
+    for name, cx, bw, bh in sorted(L.BAYS, key=lambda b: b[1]):
+        a, b = cx - bw / 2, cx + bw / 2
+        solid(x, a, 0)                                                          # the pier before the bay
+        solid(a, b, bh)                                                         # above the opening
+        box(w, a, y1, 0, b, y1 + 0.2, bh, 'red')                               # the bay's lacquered back
+        for xx in (a, b - 0.12):                                                # red frame posts and lintel
+            box(w, xx, y0 - 0.06, 0, xx + 0.12, y0 + 0.1, bh, 'red')
+        box(w, a, y0 - 0.06, bh - 0.12, b, y0 + 0.1, bh + 0.05, 'red')
+        box(w, a + 0.2, y0 - 0.07, bh + 0.15, b - 0.2, y0 + 0.02, bh + 0.32, 'gold')
+        x = b
+    solid(x, 10.0, 0)
+    box(w, -10.0, y0 - 0.02, 0, 10.0, y1 + 0.02, 0.35, 'stone')                 # plinth
+    # the eave over the side walls, dark tiles with upturned ends
+    for xa, xb in ((-10.4, -4.0), (4.0, 10.4)):
+        prism(w, [(xa, y0 - 0.75, L.WALL_H - 0.05), (xa, y1 + 0.3, L.WALL_H + 0.65), (xa, y1 + 0.3, L.WALL_H - 0.05)],
+              (xb - xa, 0, 0), 'tile')
+        end = xa if xa < 0 else xb
+        bar(w, (end, y0 - 0.7, L.WALL_H), (end + (-0.35 if xa < 0 else 0.35), y0 - 0.85, L.WALL_H + 0.3), 0.16, 'ridge')
+    # the gable: solid behind the dragon bay, a pentagon face, the dial, a tiled roof
+    g = L.GABLE
+    box(w, -3.0, y1 + 0.2, 0, 3.0, g['y1'], L.BAYS[2][3], 'white')
+    box(w, g['x0'], y1, L.BAYS[2][3], g['x1'], g['y1'], g['eave'], 'white')
+    prism(w, [(g['x0'], g['y0'], g['eave']), (g['x1'], g['y0'], g['eave']), (0, g['y0'], g['apex'])],
+          (0, g['y1'] - g['y0'], 0), 'white')
+    for s in (-1, 1):
+        bar(w, (s * (g['x1'] + 0.7), g['y0'] - 0.5, g['eave'] - 0.35), (0, g['y0'] - 0.5, g['apex'] + 0.2), 0.3, 'tile')
+        prism(w, [(s * (g['x1'] + 0.7), g['y0'] - 0.5, g['eave'] - 0.45), (0, g['y0'] - 0.5, g['apex'] + 0.1),
+                  (0, g['y0'] - 0.5, g['apex'] + 0.35), (s * (g['x1'] + 0.7), g['y0'] - 0.5, g['eave'] - 0.2)],
+              (0, g['y1'] - g['y0'] + 1.0, 0), 'tile')
+        bar(w, (s * (g['x1'] + 0.7), g['y0'] - 0.5, g['eave'] - 0.32), (s * (g['x1'] + 1.15), g['y0'] - 0.75, g['eave']),
+            0.2, 'ridge')
+    box(w, -0.2, g['y0'] - 0.5, g['apex'] + 0.2, 0.2, g['y1'] + 0.5, g['apex'] + 0.5, 'ridge')
+    # a little tiled hood over the dial, and a balcony rail under it
+    box(w, -2.6, g['y0'] - 0.25, 5.9, 2.6, g['y0'], 6.05, 'red')
+    for i in range(14):
+        box(w, -2.5 + i * 0.38, g['y0'] - 0.24, 5.4, -2.45 + i * 0.38, g['y0'] - 0.18, 5.9, 'red')
+    d = L.DIAL
+    dial = t.mesh('Dial')
+    dial.disc_y(d['x'], d['z'], d['r'] + 0.16, d['y'] + 0.03, 'gold', 32)
+    dial.disc_y(d['x'], d['z'], d['r'], d['y'] + 0.015, 'cream', 32)
+    for i in range(12):
+        a = TAU * i / 12
+        r = d['r'] * 0.84
+        s = 0.11 if i % 3 == 0 else 0.07
+        dial.disc_y(d['x'] + r * math.sin(a), d['z'] + r * math.cos(a), s, d['y'], 'dark', 8)
+    dial.disc_y(d['x'], d['z'], 0.09, d['y'] - 0.1, 'gold', 10)
+
+
+def hands(t):
+    d = L.DIAL
+    for name, length, width, dy in (('hour_hand', 0.82, 0.13, -0.03), ('minute_hand', 1.18, 0.08, -0.06)):
+        m = t.mesh(name, (d['x'], d['y'], d['z']))
+        prism(m, [(-width / 2, dy, -0.16), (width / 2, dy, -0.16), (width * 0.25, dy, length), (-width * 0.25, dy, length)],
+              (0, -0.025, 0), 'dark')
+
+
+def house(m, lit, cx, cy, w, d, h, index):
+    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2
+    box(m, x0, y0, 0, x1, y1, h, 'white')
+    box(m, x0 - 0.02, y0 - 0.02, 0, x1 + 0.02, y1 + 0.02, 0.45, 'stone')
+    along_x = w >= d
+    rise = 0.42 * (d if along_x else w)
+    over = 0.45
+    if along_x:
+        prism(m, [(x0, y0, h), (x0, y1, h), (x0, cy, h + rise)], (w, 0, 0), 'wallshade')
+        for s in (-1, 1):
+            edge = y0 - over if s < 0 else y1 + over
+            prism(m, [(x0 - over, edge, h - 0.2), (x0 - over, cy, h + rise + 0.05), (x0 - over, cy, h + rise + 0.28),
+                      (x0 - over, edge, h + 0.02)], (w + 2 * over, 0, 0), 'tile')
+            for xe in (x0 - over, x1 + over):
+                bar(m, (xe, edge, h - 0.1), (xe + (-0.3 if xe < cx else 0.3), edge + s * 0.2, h + 0.22), 0.14, 'ridge')
+        box(m, x0 - over, cy - 0.12, h + rise + 0.1, x1 + over, cy + 0.12, h + rise + 0.36, 'ridge')
+    else:
+        prism(m, [(x0, y0, h), (x1, y0, h), (cx, y0, h + rise)], (0, d, 0), 'wallshade')
+        for s in (-1, 1):
+            edge = x0 - over if s < 0 else x1 + over
+            prism(m, [(edge, y0 - over, h - 0.2), (cx, y0 - over, h + rise + 0.05), (cx, y0 - over, h + rise + 0.28),
+                      (edge, y0 - over, h + 0.02)], (0, d + 2 * over, 0), 'tile')
+            for ye in (y0 - over, y1 + over):
+                bar(m, (edge, ye, h - 0.1), (edge + s * 0.2, ye + (-0.3 if ye < cy else 0.3), h + 0.22), 0.14, 'ridge')
+        box(m, cx - 0.12, y0 - over, h + rise + 0.1, cx + 0.12, y1 + over, h + rise + 0.36, 'ridge')
+    # windows and a door on the faces the routes see: lattice panes, lit copies just outside them
+    faces = [('y', y0, -1), ('y', y1, 1), ('x', x0, -1), ('x', x1, 1)]
+    for axis, at, s in faces:
+        span = (x0, x1) if axis == 'y' else (y0, y1)
+        n = max(1, int((span[1] - span[0]) // 1.9))
+        for k in range(n):
+            c = span[0] + (k + 0.5) * (span[1] - span[0]) / n
+            for z0, z1, key in ((1.0, 2.0, 'lattice'), (h - 1.7, h - 0.8, 'lattice')):
+                if key == 'lattice' and z0 < 1.2 and k == n // 2 and axis == 'y' and s < 0:
+                    pts = [(c - 0.45, 0.0), (c + 0.45, 0.0), (c + 0.45, 2.1), (c - 0.45, 2.1)]
+                    key = 'darkwood'
+                else:
+                    pts = [(c - 0.38, z0), (c + 0.38, z0), (c + 0.38, z1), (c - 0.38, z1)]
+                for off, mesh, colour in ((0.02, m, key), (0.05, lit, 'glow')):
+                    if colour == 'glow' and key == 'darkwood':
+                        continue
+                    if axis == 'y':
+                        quad = [(u, at + s * off, z) for u, z in pts]
+                        face_out(mesh, quad, colour, (0, s, 0))
+                    else:
+                        quad = [(at + s * off, u, z) for u, z in pts]
+                        face_out(mesh, quad, colour, (s, 0, 0))
+
+
+def houses(t):
+    groups = {}
+    for i in range(L.LIT_GROUPS):
+        groups[i] = t.mesh(f'LitWindows{i}', visibility=L.LIT_CELL0 + i)
+    parts = {'HousesWest': t.mesh('HousesWest'), 'HousesBack': t.mesh('HousesBack'), 'HousesEast': t.mesh('HousesEast')}
+    for i, (cx, cy, w, d, h) in enumerate(L.HOUSES):
+        part = parts['HousesWest' if cx < -9 else 'HousesEast' if cx > 9 else 'HousesBack']
+        house(part, groups[i % L.LIT_GROUPS], cx, cy, w, d, h, i)
+
+
+def bridge(t):
+    b = L.BRIDGE
+    m = t.mesh('Bridge')
+    x0, x1 = b['x'] - b['w'] / 2, b['x'] + b['w'] / 2
+    cy = (b['y0'] + b['y1']) / 2
+    half = (b['y1'] - b['y0']) / 2
+    crown = b['arch_cz'] + b['arch_r']
+    top_mid = crown + b['deck']
+    n = 26
+    for i in range(n):
+        ya, yb = b['y0'] + 2 * half * i / n, b['y0'] + 2 * half * (i + 1) / n
+        ym = (ya + yb) / 2
+        u = (ym - cy) / half
+        top = top_mid * (1 - u * u)
+        dy = abs(ym - cy)
+        bottom = b['arch_cz'] + math.sqrt(b['arch_r'] ** 2 - dy * dy) if dy < b['arch_r'] else -1.8
+        if top - bottom < 0.15:
+            bottom = top - 0.15
+        box(m, x0, ya, bottom, x1, yb, top, 'stone')
+        for xa, xb in ((x0, x0 + 0.22), (x1 - 0.22, x1)):
+            box(m, xa, ya, top, xb, yb, top + 0.55, 'quay')
+    # the arch's ring of voussoirs on both faces
+    for x in (x0 - 0.03, x1 + 0.03):
+        for k in range(14):
+            a0, a1 = math.pi * k / 14, math.pi * (k + 1) / 14
+            r0, r1 = b['arch_r'], b['arch_r'] + 0.35
+            pts = [(cy + r0 * math.cos(a0), b['arch_cz'] + r0 * math.sin(a0)), (cy + r1 * math.cos(a0), b['arch_cz'] + r1 * math.sin(a0)),
+                   (cy + r1 * math.cos(a1), b['arch_cz'] + r1 * math.sin(a1)), (cy + r0 * math.cos(a1), b['arch_cz'] + r0 * math.sin(a1))]
+            face_out(m, [(x, y, z) for y, z in pts], 'pave' if k % 2 else 'stone', (1 if x > b['x'] else -1, 0, 0))
+    for x, y, reach in L.LANTERN_POSTS:
+        u = (y - cy) / half
+        top = top_mid * (1 - u * u) + 0.55
+        box(m, x - 0.08, y - 0.08, top, x + 0.08, y + 0.08, 3.75, 'darkwood')
+        box(m, x - 0.05, min(y, y + reach) - 0.05, 3.62, x + 0.05, max(y, y + reach) + 0.05, 3.72, 'darkwood')
+
+
+def pool(t):
+    p = L.POOL
+    m = t.mesh('Pool')
+    h, s, rw = p['rim_h'], p['size'] / 2, p['rim_w']
+    x, y = p['x'], p['y']
+    box(m, x - s, y - s, 0, x + s, y - s + rw, h, 'stone')
+    box(m, x - s, y + s - rw, 0, x + s, y + s, h, 'stone')
+    box(m, x - s, y - s + rw, 0, x - s + rw, y + s - rw, h, 'stone')
+    box(m, x + s - rw, y - s + rw, 0, x + s, y + s - rw, h, 'stone')
+    quad_up(m, x - s + rw, y - s + rw, x + s - rw, y + s - rw, p['water_z'], 'poolwater')
+    for name, hinge, sign in (('LidL', x - s, 1), ('LidR', x + s, -1)):
+        lid = t.mesh(name, (hinge, y, h))
+        box(lid, 0, -s, 0, sign * s, s, 0.07, 'darkwood')
+        for k in range(4):
+            box(lid, 0, -s + 0.3 + k * 0.5, 0.07, sign * (s - 0.05), -s + 0.36 + k * 0.5, 0.1, 'brass')
+    carp = t.mesh('Carp', (x, y, L.CARP_HIDDEN_Z))
+    ellipsoid(carp, (0, 0, 0), (0.42, 0.13, 0.19), 'orange', 12, 7)
+    prism(carp, [(-0.38, -0.02, 0), (-0.72, -0.02, 0.24), (-0.66, -0.02, 0), (-0.72, -0.02, -0.24)], (0, 0.04, 0), 'gold')
+    prism(carp, [(-0.15, -0.015, 0.15), (0.12, -0.015, 0.17), (-0.05, -0.015, 0.32)], (0, 0.03, 0), 'gold')
+    for sy in (-1, 1):
+        ellipsoid(carp, (0.3, sy * 0.1, 0.05), (0.035, 0.02, 0.035), 'black', 6, 4)
+        bar(carp, (0.38, sy * 0.06, -0.06), (0.5, sy * 0.16, -0.16), 0.015, 'gold')
+
+
+def willow(t):
+    x, y = L.WILLOW
+    trunk = t.mesh('WillowTrunk')
+    bar(trunk, (x, y, 0), (x - 0.3, y - 0.2, 3.2), 0.5, 'bark')
+    bar(trunk, (x - 0.3, y - 0.2, 3.2), (x + 0.2, y - 0.6, 5.2), 0.36, 'bark')
+    bar(trunk, (x - 0.3, y - 0.2, 3.0), (x - 1.2, y + 0.3, 4.8), 0.26, 'bark')
+    crown = (x, y - 0.4, 5.3)
+    for g in range(3):
+        m = t.mesh(f'Willow{g}', crown)
+        ellipsoid(m, (0.4 * math.cos(g * 2.1), 0.4 * math.sin(g * 2.1), 0.2), (1.5, 1.5, 0.8), 'leaf', 9, 5)
+        for k in range(16):
+            a = TAU * (k + g / 3) / 16
+            r = 0.9 + 1.2 * ((k * 7 + g * 3) % 5) / 4
+            sx, sy = r * math.cos(a), r * math.sin(a)
+            length = 2.6 + 1.3 * ((k * 3 + g) % 4) / 3
+            bar(m, (sx, sy, 0.1), (sx * 1.08, sy * 1.08, -length), 0.13, 'leaf')
+
+
+def jetty_and_boat(t):
+    m = t.mesh('Jetty')
+    for y0 in range(-9, -1):
+        box(m, 18.4, y0 + 0.04, -0.62, 19.4, y0 + 0.96, -0.5, 'wood')
+    for y in (-9.4, -6.5, -3.5, -1.7):
+        for xx in (18.45, 19.25):
+            box(m, xx, y, -1.6, xx + 0.12, y + 0.12, -0.2, 'darkwood')
+    boat = t.mesh('Boat', (L.BOAT_EAST, L.BOAT_Y, L.WATER_Z))
+    hull = [(-1.75, 0), (-1.3, -0.55), (1.3, -0.55), (1.85, 0), (1.3, 0.55), (-1.3, 0.55)]
+    prism(boat, [(x, y, -0.15) for x, y in hull], (0, 0, 0.45), 'wood', 'darkwood')
+    for x in (-0.7, 0.0, 0.7):
+        bar(boat, (x, -0.5, 0.3), (x, -0.42, 1.05), 0.06, 'darkwood')
+        bar(boat, (x, 0.5, 0.3), (x, 0.42, 1.05), 0.06, 'darkwood')
+    prism(boat, [(-0.85, -0.55, 0.95), (-0.85, 0, 1.25), (-0.85, 0.55, 0.95)], (1.7, 0, 0), 'canopy')
+    figure(boat, (-1.35, 0, 0.3), 'blue', 'pants', hat='straw', scale=0.85)
+    bar(boat, (-1.25, -0.25, 1.1), (-0.4, -0.6, -0.9), 0.05, 'wood')
+
+
+def lanterns(t):
+    for i, (x, y, z) in enumerate(L.LANTERNS):
+        m = t.mesh(f'Lantern{i}', (x, y, z))
+        box(m, -0.015, -0.015, -0.12, 0.015, 0.015, 0, 'dark')
+        column(m, 0, 0, -0.2, -0.12, 0.12, 'gold', 8)
+        ellipsoid(m, (0, 0, -0.42), (0.23, 0.23, 0.25), 'red', 10, 6)
+        column(m, 0, 0, -0.72, -0.64, 0.12, 'gold', 8)
+        bar(m, (0, 0, -0.72), (0, 0, -0.95), 0.05, 'gold')
+        lit = t.mesh(f'LanternLit{i}', (x, y, z), L.LANTERN_CELL)
+        ellipsoid(lit, (0, 0, -0.42), (0.245, 0.245, 0.265), 'glow', 10, 6)
+    r = t.mesh('LanternReflections', visibility=L.LANTERN_CELL)
+    for x, y, z in L.LANTERNS[6:]:
+        for k in range(5):
+            w = 0.5 - k * 0.07
+            yy = y - 2.6 + k * 0.42
+            quad_up(r, x - w / 2, yy, x + w / 2, yy + 0.16, L.WATER_Z + 0.02, 'reflect')
+    for cx, cy, w, d, h in L.HOUSES:
+        if cy - d / 2 < -3.5:                                     # houses near the canal mirror their windows
+            for k in range(int(w // 1.9)):
+                xx = cx - w / 2 + (k + 0.5) * w / int(w // 1.9)
+                for j in range(3):
+                    quad_up(r, xx - 0.3 + j * .05, -6.6 - j * 0.5, xx + 0.3 - j * .05, -6.5 - j * 0.5, L.WATER_Z + 0.02, 'reflect')
+
+
+# ---- the troupe ---------------------------------------------------------------------------------------------------
+def figure(m, at, robe, trim, hat=None, scale=1.0, arms=True):
+    """A carved toy figure facing -y, feet at `at`."""
+    x, y, z = at
+    s = scale
+
+    def b(x0, y0, z0, x1, y1, z1, c):
+        box(m, x + x0 * s, y + y0 * s, z + z0 * s, x + x1 * s, y + y1 * s, z + z1 * s, c)
+
+    b(-0.2, -0.13, 0, -0.04, 0.1, 0.12, 'dark')
+    b(0.04, -0.13, 0, 0.2, 0.1, 0.12, 'dark')
+    prism(m, [(x - 0.25 * s, y - 0.17 * s, z + 0.1 * s), (x + 0.25 * s, y - 0.17 * s, z + 0.1 * s),
+              (x + 0.25 * s, y + 0.15 * s, z + 0.1 * s), (x - 0.25 * s, y + 0.15 * s, z + 0.1 * s)], (0, 0, 0.85 * s), robe)
+    b(-0.21, -0.14, 0.95, 0.21, 0.12, 1.32, robe)
+    b(-0.22, -0.15, 0.88, 0.22, 0.13, 0.97, trim)
+    if arms:
+        b(-0.31, -0.08, 0.72, -0.2, 0.06, 1.3, robe)
+        b(0.2, -0.08, 0.72, 0.31, 0.06, 1.3, robe)
+    ellipsoid(m, (x, y, z + 1.47 * s), (0.15 * s, 0.14 * s, 0.16 * s), 'skin', 9, 6)
+    ellipsoid(m, (x, y + 0.03 * s, z + 1.54 * s), (0.155 * s, 0.14 * s, 0.11 * s), 'black', 9, 5)
+    for sx in (-1, 1):
+        b(sx * 0.07 - 0.02, -0.15, 1.47, sx * 0.07 + 0.02, -0.13, 1.51, 'black')
+    if hat == 'straw':
+        prism(m, [(x + 0.38 * s * math.cos(TAU * k / 10), y + 0.38 * s * math.sin(TAU * k / 10), z + 1.6 * s) for k in range(10)],
+              (0, 0, 0.04 * s), 'gold')
+        prism(m, [(x - 0.12 * s, y - 0.12 * s, z + 1.64 * s), (x + 0.12 * s, y - 0.12 * s, z + 1.64 * s),
+                  (x, y + 0.1 * s, z + 1.64 * s)], (0, 0, 0.14 * s), 'gold')
+    elif hat == 'cap':
+        ellipsoid(m, (x, y, z + 1.62 * s), (0.13 * s, 0.13 * s, 0.07 * s), trim, 8, 4)
+
+
+def troupe(t):
+    rest, _ = __import__('timeline').frame(10, 8, 0)
+
+    def at(name):
+        return rest.get((name, 'x'), 0.0), rest.get((name, 'y'), 0.0), rest.get((name, 'z'), 0.0)
+
+    # the pearl bearer and the pearl on its pole
+    m = t.mesh('PearlBearer', at('PearlBearer'))
+    figure(m, (0, 0, 0), 'blue', 'gold', hat='cap')
+    p = t.mesh('PearlPole', at('PearlPole'))
+    bar(p, (0, 0, -0.35), (0, 0, 1.25), 0.05, 'red')
+    ellipsoid(p, (0, 0, 1.45), (0.22, 0.22, 0.22), 'pearl', 12, 8)
+    for k in range(6):
+        a = TAU * k / 6
+        bar(p, (0, 0, 1.3), (0.3 * math.cos(a), 0.3 * math.sin(a), 1.62), 0.025, 'red')
+    # the dragon: a head and four body pieces, each on its pole, and their carriers
+    for k in range(L.DRAGON_SEGMENTS):
+        d = t.mesh(f'Dragon{k}', at(f'Dragon{k}'))
+        bar(d, (0, 0, -1.05), (0, 0, -0.2), 0.06, 'darkwood')
+        if k == 0:
+            box(d, -0.3, -0.35, -0.24, 0.3, 0.45, 0.26, 'green')                 # the head, snout toward -y
+            box(d, -0.24, -0.78, -0.12, 0.24, -0.35, 0.18, 'green')
+            box(d, -0.22, -0.8, -0.26, 0.22, -0.35, -0.12, 'red')                 # the open jaw
+            box(d, -0.26, -0.82, 0.18, 0.26, -0.5, 0.24, 'gold')
+            for sx in (-1, 1):
+                ellipsoid(d, (sx * 0.2, -0.38, 0.2), (0.09, 0.07, 0.09), 'white', 8, 5)
+                ellipsoid(d, (sx * 0.22, -0.43, 0.21), (0.045, 0.04, 0.045), 'black', 6, 4)
+                bar(d, (sx * 0.15, 0.05, 0.25), (sx * 0.32, 0.45, 0.7), 0.06, 'gold')        # horns
+                bar(d, (sx * 0.24, -0.72, 0.0), (sx * 0.6, -0.95, -0.15), 0.025, 'gold')      # whiskers
+                box(d, sx * 0.3, -0.2, -0.2, sx * 0.4, 0.4, 0.18, 'fringe')                    # mane
+            box(d, -0.08, -0.3, 0.26, 0.08, 0.5, 0.42, 'red')
+        else:
+            r = 0.27 if k < 4 else 0.22
+            d.cylinder_y(0, 0, r, -0.56, 0.56, 'green', 10)
+            box(d, -r * 0.7, -0.56, -r - 0.02, r * 0.7, 0.56, -r * 0.4, 'gold')
+            for j in range(3):
+                yj = -0.38 + j * 0.38
+                prism(d, [(-0.03, yj - 0.12, r - 0.02), (-0.03, yj + 0.12, r - 0.02), (-0.03, yj + 0.08, r + 0.2)],
+                      (0.06, 0, 0), 'red')
+            for sx in (-1, 1):
+                box(d, sx * r - 0.02, -0.5, -0.05, sx * (r + 0.05), 0.5, 0.05, 'fringe')
+            if k == L.DRAGON_SEGMENTS - 1:
+                prism(d, [(-0.03, 0.5, 0.0), (-0.03, 1.05, 0.35), (-0.03, 1.0, -0.2)], (0.06, 0, 0), 'gold')
+        c = t.mesh(f'Carrier{k}', at(f'Carrier{k}'))
+        figure(c, (0.32, 0.05, 0), 'yellow', 'red', arms=False)
+        bar(c, (0.18, 0.0, 1.25), (0.04, 0.0, 1.0), 0.09, 'yellow')
+        bar(c, (0.46, 0.0, 1.25), (0.08, -0.05, 1.12), 0.09, 'yellow')
+    # the lions: a two-person costume body and a head that nods and shakes
+    for act, body, trim in (('LionL', 'lionred', 'liongold'), ('LionR', 'liongold', 'lionred')):
+        m = t.mesh(act, at(act))
+        box(m, -0.45, -0.85, 0.58, 0.45, 0.85, 1.12, body)
+        box(m, -0.47, -0.87, 0.48, 0.47, 0.87, 0.62, 'fringe')
+        box(m, -0.12, -0.8, 1.12, 0.12, 0.85, 1.22, trim)
+        for sy in (-0.55, 0.55):
+            for sx in (-0.22, 0.22):
+                box(m, sx - 0.11, sy - 0.11, 0.1, sx + 0.11, sy + 0.11, 0.55, 'pants')
+                box(m, sx - 0.12, sy - 0.15, 0, sx + 0.12, sy + 0.12, 0.1, 'black')
+        prism(m, [(-0.05, 0.85, 0.9), (-0.05, 1.25, 1.15), (-0.05, 1.2, 0.75)], (0.1, 0, 0), 'fringe')
+        h = t.mesh(act + 'Head', at(act + 'Head'))
+        box(h, -0.4, -0.5, -0.3, 0.4, 0.12, 0.42, body)
+        box(h, -0.36, -0.53, -0.05, 0.36, -0.49, 0.38, trim)
+        box(h, -0.3, -0.56, -0.3, 0.3, -0.45, -0.1, 'red')
+        box(h, -0.26, -0.57, -0.27, 0.26, -0.5, -0.13, 'black')
+        for sx in (-1, 1):
+            ellipsoid(h, (sx * 0.18, -0.55, 0.22), (0.11, 0.06, 0.1), 'white', 8, 5)
+            ellipsoid(h, (sx * 0.18, -0.6, 0.22), (0.05, 0.03, 0.05), 'black', 6, 4)
+            prism(h, [(sx * 0.3, -0.1, 0.42), (sx * 0.42, 0.05, 0.42), (sx * 0.38, -0.05, 0.62)], (0, 0.06, 0), trim)
+            box(h, sx * 0.4 - 0.06, -0.5, -0.3, sx * 0.4 + 0.06, 0.1, 0.4, 'fringe')
+        bar(h, (0, -0.35, 0.42), (0, -0.45, 0.72), 0.1, 'gold')
+        ellipsoid(h, (0, -0.47, 0.75), (0.07, 0.07, 0.07), 'red', 6, 4)
+        box(h, -0.42, -0.5, 0.42, 0.42, 0.12, 0.5, 'fringe')
+    # the drummer, its drum, and the sticks that strike it
+    m = t.mesh('Drummer', at('Drummer'))
+    figure(m, (0, 0, 0), 'plum', 'gold', hat='cap', arms=False)
+    m.column_z(0, -0.5, 0.62, 1.02, 0.3, 'red', 14)
+    m.column_z(0, -0.5, 1.02, 1.04, 0.3, 'cream', 14)
+    for k in range(3):
+        a = TAU * k / 3 + 0.5
+        bar(m, (0.27 * math.cos(a), -0.5 + 0.27 * math.sin(a), 0), (0.25 * math.cos(a), -0.5 + 0.25 * math.sin(a), 0.65), 0.04, 'darkwood')
+    s = t.mesh('Sticks', at('Sticks'))
+    for sx in (-1, 1):
+        bar(s, (sx * 0.22, 0, 0), (sx * 0.16, -0.22, 0.08), 0.1, 'plum')
+        bar(s, (sx * 0.16, -0.22, 0.08), (sx * 0.12, -0.4, 0.25), 0.035, 'wood')
+        ellipsoid(s, (sx * 0.12, -0.4, 0.25), (0.04, 0.04, 0.04), 'red', 6, 4)
+
+
+def build():
+    t = Town()
+    ground(t)
+    back_wall(t)
+    hands(t)
+    houses(t)
+    bridge(t)
+    pool(t)
+    willow(t)
+    jetty_and_boat(t)
+    lanterns(t)
+    troupe(t)
+    return t
+
+
+if __name__ == '__main__':
+    town = build()
+    tris = sum(sum(len(f) - 2 for f in m.faces) for m, _, _ in town.models.values())
+    print(f'{len(town.models)} models, {tris} triangles')
+    for name, (m, _, _) in sorted(town.models.items(), key=lambda kv: -len(kv[1][0].faces))[:8]:
+        print(f'  {name}: {sum(len(f) - 2 for f in m.faces)} triangles')

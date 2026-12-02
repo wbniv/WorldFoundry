@@ -82,6 +82,7 @@ OBJECTSHEADER
         OBJECTENTRY(CorollaGaugeSettings,0)
         OBJECTENTRY(DutchCuckooVillageSettings,0)
         OBJECTENTRY(BalconySettings,0)
+        OBJECTENTRY(LanternBridgeSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

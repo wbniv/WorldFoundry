@@ -2,7 +2,7 @@
 
 ## Open
 
-- [T4] **Chinese water-town cuckoo village (Lantern Bridge).** Dragon and lion dancers perform beside a canal; a golden carp leaps the hour. **Awaiting Will's review** (D1–D12, two questions): concept art, layout drawings and live 3D mockups included. T4: new level art, director, sky and camera design. [Plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md)
+- [T4] **Chinese water-town cuckoo village (Lantern Bridge).** Built 2026‑12‑02 (`wflevels/lantern_bridge/`): director = reference model in the VM (3 283 frames), Journey clearance gate, desktop day/show/dusk/night captures. Next: cast1 frame-rate probe, then the 3D Clocks package when Will says deploy (roster, bundle, APK). T4: device budget unknown. [Plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md)
 - [T4] **Himalayan monastery cuckoo village (Cloudgate Gompa).** Vertical cliff monastery above cloud: long horns, masked dancers, a yak calls the hour. **Awaiting Will's review** (Q1–Q4). T4: new level art, director, sky and camera design. [Plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md)
 
 
