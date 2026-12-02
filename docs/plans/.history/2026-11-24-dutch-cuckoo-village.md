@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/d4ff5fe3d) | Dutch deploy note: punctuation |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/13e86e10f) | Dutch skydome deploy: installed on the Pixel |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/7d0c26e38) | Plan the Yukemuri Onsen cuckoo village; record the Dutch deploy |
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/757024a20) | Dutch Cuckoo Village: day/night polder skydome |
@@ -8,6 +9,11 @@
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/bb5afed8d) | Plan Dutch Cuckoo Village and its animated canal town |
 
 <!--history-meta v1
+d4ff5fe3d	author	Will Norris
+d4ff5fe3d	added	1
+d4ff5fe3d	deleted	1
+d4ff5fe3d	files	1
+d4ff5fe3d	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 13e86e10f	author	Will Norris
 13e86e10f	added	1
 13e86e10f	deleted	1

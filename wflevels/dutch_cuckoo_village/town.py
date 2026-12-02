@@ -75,10 +75,18 @@ def house(m,lit,x,y,w,d,h,kind,wall):
         for p,q in zip(poly[2:],poly[3:]):
             m.beam(p,q,.047,front-.105,front-.055,'stone')
         m.disc_y(x,h+.62*w,.085,front-.11,'cream')
-    if kind%4==2:
-        board(m,x,front-.08,h-.37,.32,.065,.41,'green')
-        spar(m,(x,front-.07,h+.23),(x,front-.53,h+.23),.074,'wood')
-        spar(m,(x,front-.50,h+.23),(x,front-.50,h-.04),.016,'dark')
+    if h>1.7:
+        # Every tall house carries a hoist (Will, 2026-12-02: "all tall buildings in dutch village need winch/hoist"):
+        # a loft door under a beam near the top of the gable, a pulley block, and a rope with its hook.
+        beam=h+.12+(.40 if kind%3 in (0,1) else .20)
+        board(m,x,front-.08,beam-.66,.32,.065,.44,'green')
+        spar(m,(x,front-.07,beam),(x,front-.55,beam),.074,'wood')
+        spar(m,(x,front-.12,beam-.02),(x,front-.40,beam+.12),.03,'wood')            # the brace under it
+        board(m,x,front-.50,beam-.13,.07,.07,.09,'dark')                              # the pulley block
+        spar(m,(x,front-.50,beam-.13),(x,front-.50,beam-.62-.18*(kind%3)),.014,'dark')
+        hook=beam-.62-.18*(kind%3)
+        spar(m,(x,front-.50,hook),(x,front-.47,hook-.05),.02,'dark')
+        spar(m,(x,front-.47,hook-.05),(x,front-.52,hook-.08),.02,'dark')
     board(m,x,front-.055,h+.08,w+.06,.09,.055,'slate')
     board(m,x+w*.47,front-.07,.15,.035,.036,h-.016,'slate')
     board(m,x+w*.27,y+d*.18,h+.39,.17,.20,.52,wall)
@@ -296,12 +304,17 @@ def waterways(t):
     board(land,0,1.5-FIELD_EXTENSION/2,-.15,23.85,18.85+FIELD_EXTENSION,.15,'water')
     for x,y,w,d,col in [(0,-6.12-FIELD_EXTENSION/2,23.75,3.55+FIELD_EXTENSION,'grass'),(-2.65,4.57,18.45,12.54,'pave'),(10.08,4.57,3.55,12.54,'grass')]:
         board(land,x,y,-.07,w,d,.20,col)
-    for y in (-4.36,-1.71):
+    # The coping and bollards sat centred on the quay edges (y -4.345 and -1.70), half over the water; now they sit on
+    # the quay with a 2 cm lip, and the bollards wholly on land.
+    for y,inward in ((-4.36,-1),(-1.71,1)):
+        edge=-4.345 if inward<0 else -1.70
         for i in range(41):
             x=-11.65+i*.58
-            board(land,x,y,.032,.566,.14,.108,'stone')
+            if inward>0 and x+.283>6.575 and x-.283<8.305:
+                continue                      # the side canal's mouth: no stones across open water
+            board(land,x,edge+inward*.05,.032,.566,.14,.108,'stone')
             if i%4==0:
-                land.column_z(x,y,.04,.42,.06,'oak',8)
+                land.column_z(x,edge+inward*.08,.04,.42,.06,'oak',8)
     for y in (4.5,9.2):
         # Masonry arch, with a through opening above the canal.
         for i in range(12):
@@ -331,7 +344,7 @@ def waterways(t):
     board(land,x,y,2.21,1.42,.16,.10,'white')
     barge=t.mesh('BulbBarge',(BERTHS[0],WATER_Y,0))
     boat(barge,2.05,.65,True)
-    wake=t.mesh('Wake',(BERTHS[0],WATER_Y,.012),215)
+    wake=t.mesh('Wake',(BERTHS[0],WATER_Y,.035),215)
     for sign in (-1,1):
         for end in (-1,1):
             spar(wake,(end*.65,sign*.30,0),(end*1.17,sign*.48,0),.026,'ripple')
@@ -435,7 +448,9 @@ def build():
     lights=[t.mesh('LitWindows'+str(i),visibility=200+i) for i in range(8)]
     rows=[(-.22,[-10.7,-8.85,-7.0,-4.08,-2.42,2.49,4.29]),
           (3.30,[-10.7,-8.92,-4.68,4.98,9.8]),(6.14,[-10.7,-8.92,-4.68,4.98,9.8]),
-          (9.28,[-10.7,-8.8,-6.96,-5.11,-3.27,-1.43,.41,2.25,4.09,5.9,9.85])]
+          # The tenth back-row house sat at 5.9; at 1.64 m wide it stood 0.15 m in the side canal (Will, 2026-12-02:
+          # "some objects extend into the water"). At 5.74 its wall stops at the canal edge; only its eave, 2 m up, overhangs.
+          (9.28,[-10.7,-8.8,-6.96,-5.11,-3.27,-1.43,.41,2.25,4.09,5.74,9.85])]
     count=0
     for row,xx in rows:
         for x in xx:
@@ -457,13 +472,15 @@ def build():
         board(m,xx+.14,4.54,.42,.065,.84,.30,'green')
     m.column_z(-6.81,3.69,.13,.88,.10,'dark')
     spar(m,(-6.81,3.69,.83),(-6.50,3.69,.55),.05,'dark')
+    # The shed's right-hand legs stood at x 6.6, in the side canal (it starts at 6.575; Will, 2026-12-02); at 5.9 they
+    # stand on the quay, and only the rails run down into the main canal.
     yard=t.mesh('Slipway')
     for dx in (-.61,.61):
         for dy in (-.57,.57):
-            board(yard,5.99+dx,.04+dy,.14,.09,.09,1.18,'oak')
-        spar(yard,(5.99+dx,-1.89,.04),(5.99+dx,.75,.47),.075,'wood')
-    roof(yard,5.99,.04,1.33,1.57,1.47,.54,'tile')
-    boat(t.mesh('YardHull',(5.99,.04,.42)),1.45,.53)
+            board(yard,5.9+dx,.04+dy,.14,.09,.09,1.18,'oak')
+        spar(yard,(5.9+dx,-1.89,.04),(5.9+dx,.75,.47),.075,'wood')
+    roof(yard,5.9,.04,1.33,1.57,1.47,.54,'tile')
+    boat(t.mesh('YardHull',(5.9,.04,.42)),1.45,.53)
     for xx,yy in ((5.7,3.31),(9.11,6.12),(4.44,-.99)):
         spar(yard,(xx,yy,.14),(xx,yy,2.24),.09,'wood')
         spar(yard,(xx,yy,2.21),(xx-.52,yy,2.21),.075,'wood')
@@ -480,11 +497,11 @@ def build():
     for i in range(8):
         x=-9.85+i*2.76
         for j in range(5):
-            board(reflections[i],x+.11*math.sin(j*2.3),-1.92-j*.15,.016,.26-.024*j,.034,.002,'glow')
+            board(reflections[i],x+.11*math.sin(j*2.3),-1.92-j*.15,.045,.26-.024*j,.034,.002,'glow')
     for i in range(64):
         xx=rng.uniform(-11.45,11.45)
         yy=rng.uniform(-4.19,-1.88)
-        board(water,xx,yy,.009,.20+rng.random()*.36,.028,.005,'ripple')
+        board(water,xx,yy,.03,.20+rng.random()*.36,.028,.005,'ripple')   # 3 cm up: a centimetre over the water flickered on the device (Lantern Bridge)
     # Each impact grows about a fixed point, then rests before the next drop.
     for i in range(120):
         if i < 88:
@@ -499,7 +516,7 @@ def build():
             mesh = rings[(phase+age)%RING_FRAMES]
             for j in range(8):
                 a,b = j*math.tau/8, (j+1)*math.tau/8
-                mesh.face([(x+r*math.cos(angle),y+r*math.sin(angle),.018)
+                mesh.face([(x+r*math.cos(angle),y+r*math.sin(angle),.04)
                            for r,angle in ((inner,a),(radius,a),(radius,b),(inner,b))], 'ripple')
     drip=t.mesh('Runoff',(-4.01,2.49,0),216)
     for i in range(6):

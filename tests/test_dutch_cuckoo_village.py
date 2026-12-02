@@ -55,14 +55,15 @@ def check_director(tmp_path, monkeypatch):
             host.proc.stdin.flush()
             return float(host.proc.stdout.readline().split()[-1])
 
-        # Skydome: opaque night dome, with day and twilight crossfading over it; the lights follow.
+        # Skydome: the night dome, with day and twilight crossfading over it; the lights follow.
         for hour, minute, day, warm, sun_red in ((0,0,0,0,.20),(6,0,.5,.45,.63),(12,0,1,0,.78),
                                                  (18,0,.5,.45,.63),(23,59,0,0,.20)):
             writes = host.frame(hour*3600 + minute*60)[3]
             assert writes[ix['DutchSkyDay'], 3051] == pytest.approx(day, abs=.001)
             assert writes[ix['DutchSkyWarm'], 3051] == pytest.approx(warm, abs=.001)
             assert writes[ix['Sun'], 3048] == pytest.approx(sun_red, abs=.001)
-        assert [cell(c) for c in director.SKY_CELLS] == [1, 1, 1]
+            # only the layers this moment needs: night by night, day by day, all three through dawn and dusk
+            assert [cell(c) for c in director.SKY_CELLS] == [int(day < .999), int(day > .001), int(warm > .005)]
 
         for hour, start, end in ((10,-9.45,3.75),(11,3.75,-9.45),(0,-9.45,3.75)):
             for sec, lift in ((24,0),(0,0),(2,.108),(4,.216),(10,.216),(16,.216),(21,0)):
@@ -126,3 +127,37 @@ def check_director(tmp_path, monkeypatch):
         assert cell(200)==0
     finally:
         host.close()
+
+
+def test_nothing_stands_in_the_canals():
+    """Will, 2026-12-02: "on the dutch level, some objects extend into the water". A back-row house stood 0.15 m in the
+    side canal and the quay coping and bollards sat half over the water. Nothing but the boats, the bridges, the
+    landing stage, the slipway and the water's own glints may reach more than 2.5 cm over a canal below 0.6 m."""
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        town = level_modules.load('dutch_cuckoo_village', 'town')
+        models = town.build().models
+    lip = 0.025
+
+    def in_canal(x, y):
+        front = -4.345 + lip < y < -1.70 - lip and -11.9 < x < 11.9
+        side = 6.575 + lip < x < 8.305 - lip and -1.70 <= y < 10.84
+        return front or side
+
+    def meant_to_be_there(x, y):
+        bridge = abs(x - town.BRIDGE[0]) < 0.75 and -4.6 < y < -1.5           # the lifting bridge and its posts
+        stage = 3.0 < x < 4.8 and -4.6 < y < -3.6                                # the landing stage on its posts
+        arches = any(abs(y - a) < 0.45 for a in (4.5, 9.2)) and 6.0 < x < 8.9    # the two arch bridges over the side canal
+        rails = 5.0 < x < 6.575 and y < -1.70                                    # the slipway's rails, into the main canal only
+        return bridge or stage or arches or rails
+
+    # The slipway's shed and the boat on it are checked like everything else: its legs once stood in the side canal.
+    allowed = ('BulbBarge', 'Wake', 'Dinghy', 'Bridge', 'WaterGlints', 'Rain', 'Lamplight')
+    bad = []
+    for name, (mesh, at, _) in models.items():
+        if name.startswith(allowed):
+            continue
+        for v in mesh.vertices:
+            x, y, z = (v[i] + at[i] for i in range(3))
+            if 0.02 < z < 0.6 and in_canal(x, y) and not meant_to_be_there(x, y):
+                bad.append((name, round(x, 2), round(y, 2), round(z, 2)))
+    assert not bad, bad[:10]

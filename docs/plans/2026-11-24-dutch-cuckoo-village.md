@@ -294,6 +294,23 @@ the viewer’s preference for the other village.
    documented standing permission for routine settings holders needs a concrete
    proposal and Will’s explicit approval before editing engine code.
 
+## Remediation, 2026‑12‑02
+
+Will asked for the fixes Lantern Bridge needed on the device to be applied here too, and reported more by eye.
+
+- **Frame rate on cast1** (front view held, 45 s runs, `J‑b16528f44735`): 32.6 fps before, **43.8 fps** after, and 44.0 on the Journey. Two changes made the difference:
+    - the material is single-sided (the faces were already wound outward; a frame diff against the old double-sided build shows no missing faces);
+    - the director draws only the dome layers the time needs: day by day, night by night, all three only through dawn and dusk.
+
+    The rest is geometry: 65 000 triangles, of which the tulip beds are 20 400, the gables 12 800 and the rain rings 9 600. Thinning those changes the look, so it waits for Will.
+- **"Some objects extend into the water":**
+    - the tenth back-row house stood 0.15 m in the side canal (now at x 5.74, its wall at the canal edge);
+    - the boat shed's legs stood in the side canal (now at x 5.9 with its rails and boat);
+    - the quay coping and bollards sat half over the water, and a row of coping crossed the side canal's mouth (now on the quay with a 2 cm lip, and none across the mouth).
+
+    The water's glints, wake, lamp reflections and rain rings now stand 3 to 4.5 cm above it rather than 1 to 2 cm, which flickered on the device at Lantern Bridge. `tests/test_dutch_cuckoo_village.py` fails if anything but the boats, bridges, landing stage and slipway rails reaches over a canal below 0.6 m.
+- **"All tall buildings need winch/hoist":** every house taller than the lowest kind (21 of 28) now has a loft door, a hoist beam near the gable top with a brace, a pulley block, and a rope with a hook. Before, every fourth house had a short beam low in its gable.
+
 ## Acceptance
 
 - **Can you read it from the sofa?** Capture 10:08 in daylight and repeat the front view

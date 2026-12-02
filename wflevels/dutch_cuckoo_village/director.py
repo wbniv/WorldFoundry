@@ -78,6 +78,10 @@ def rainfall_words(ix):
 
 
 SKY_CELLS = (284, 285, 286)     # visibility mailboxes of the night, day and twilight domes
+# Budget probes (generate.py sets them from DUTCH_SKY_ALL and DUTCH_STILL): draw all three domes all the time, as
+# the level first did, and make Still the default camera so runs compare one fixed view.
+SKY_ALL = False
+STILL_DEFAULT = 0
 # Light colours: night base, what day adds on top of it, and the extra warmth at dawn and dusk.
 LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0)),
           ('Ambient', (.28, .31, .42), (.64, .63, .62), (.04, .01, 0)))
@@ -94,13 +98,20 @@ def sky_words(ix):
     out += [f' {night} cv-f cv@ {day-night:.4f} * + cv-w cv@ {warm} * + {cell} {ix[actor]} write-actor-mailbox'
             for actor, night_rgb, day_rgb, warm_rgb in LIGHTS
             for cell, night, day, warm in zip((3048, 3049, 3050), night_rgb, day_rgb, warm_rgb)]
-    return out + [' ' + ' '.join(f'1 {c} cv!' for c in SKY_CELLS) + ' ;']
+    if SKY_ALL:
+        return out + [' ' + ' '.join(f'1 {c} cv!' for c in SKY_CELLS) + ' ;']
+    # Only the layers this moment needs (as Lantern Bridge found on cast1, three stacked full-screen domes cost
+    # 6 to 7 fps): the day dome by day, the night dome by night, all three only while dawn or dusk crossfades them.
+    night, day, warm = SKY_CELLS
+    return out + [f' cv-f cv@ .999 < if 1 else 0 then {night} cv!',
+                  f' cv-f cv@ .001 > if 1 else 0 then {day} cv!',
+                  f' cv-w cv@ .005 > if 1 else 0 then {warm} cv! ;']
 
 
 def script(ix,fields):
     who=ix['DutchCuckooVillageSettings']
     out=forth.common_words()+[': cv-sgn 1 ;']
-    for word,label,default in [('quay-still','Camera motion',0),('quay-lights','Window lights',1)]:
+    for word,label,default in [('quay-still','Camera motion',STILL_DEFAULT),('quay-lights','Window lights',1)]:
         out.append(f': {word} {who} {fields[label]} property@ if else drop {default} then ;')
     out+=forth.hand_words(ix)+forth.clockwork_words(ix)
     out+=camera_words(ix)

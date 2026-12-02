@@ -14,6 +14,9 @@ OAS = ROOT/'wfsource/source/oas'
 sys.path[:0] = [str(ROOT/'wftools'), str(HERE)]
 from town import add_rain, build
 from director import script, ROUTE, SKY_CELLS
+import director as _director
+_director.SKY_ALL=os.environ.get('DUTCH_SKY_ALL')=='1'
+_director.STILL_DEFAULT=int(os.environ.get('DUTCH_STILL','0'))
 from materials import SIZE, pixels, uv_material
 import wf_blender
 import wf_core
@@ -32,7 +35,9 @@ tex=material.node_tree.nodes.new('ShaderNodeTexImage')
 tex.image=image
 shader=material.node_tree.nodes.get('Principled BSDF')
 material.node_tree.links.new(tex.outputs['Color'],shader.inputs['Base Color'])
-material['wf_double_sided']=True
+# Single-sided: the town's faces are wound outward, and drawing both sides doubled the Chromecast's work
+# (Lantern Bridge on cast1: 47 to 53 fps). DUTCH_DOUBLE_SIDED=1 restores the old material for a budget probe.
+material['wf_double_sided']=os.environ.get('DUTCH_DOUBLE_SIDED')=='1'
 
 
 def actor(name, cls, at=(0,0,0), data=None, bounds=None, **fields):
