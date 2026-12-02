@@ -28,6 +28,9 @@ if [[ "$MODE" == probe* ]]; then
     N="${MODE#probe}"
     printf -- '--vram-slot-width=%s\n--vram-slot-height=%s\n--vram-perm-width=1024\n--vram-perm-height=1024\n--vram-width=%s\n--vram-height=%s\n' \
         "$N" "$N" "$((2 * N))" "$N" > "$WORK/wf_args.txt"
+else
+    printf '%s\n' '--vram-slot-width=1024' '--vram-slot-height=1024' '--vram-perm-width=1024' \
+        '--vram-perm-height=1024' '--vram-width=2048' '--vram-height=1024' > "$WORK/wf_args.txt"
 fi
 python3 -I - "$BASE_APK" "$WORK" <<'PY'
 from pathlib import Path
@@ -39,7 +42,7 @@ with ZipFile(src) as a, ZipFile(out / 'unsigned.apk', 'w') as b:
     for entry in a.infolist():
         if entry.filename.startswith('META-INF/') and entry.filename.upper().endswith(('.RSA', '.DSA', '.EC', '.SF', 'MANIFEST.MF')):
             continue
-        payload = level if entry.filename == 'assets/cd.iff' else a.read(entry.filename)
+        payload = level if entry.filename == 'assets/cd.iff' else args if entry.filename == 'assets/wf_args.txt' else a.read(entry.filename)
         count += entry.filename == 'assets/cd.iff'
         if entry.filename in ('AndroidManifest.xml', 'resources.arsc'):
             for enc in ('utf-16-le', 'utf-8'):

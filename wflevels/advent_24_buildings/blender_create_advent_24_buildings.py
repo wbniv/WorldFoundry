@@ -27,6 +27,11 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import layout as L  # noqa: E402
+import buildings  # noqa: E402
+import surprises  # noqa: E402
+sys.path.insert(0, str(ROOT / "wflevels/clock_common"))
+import sky_dome  # noqa: E402
+import numpy as np  # noqa: E402
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 MODE = next((a.split('=', 1)[1] for a in argv if a.startswith('--mode=')), 'app')
@@ -201,6 +206,26 @@ for r, (y, z) in enumerate(L.ROWS):
     terrain.box(0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE)
 terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False)       # frozen river
 terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW)                                 # near bank
+# Bridge across the frozen foreground river, offset from the finale tree.
+terrain.box(19, -9, -1.7, 7.0, 11.0, .5, STONE)
+for side in (-1, 1):
+    terrain.box(19 + side * 3.3, -9, -1.2, .3, 11.0, .65, STONE)
+# A small ridge behind the village and a distant castle silhouette.
+for x_, radius_, height_ in ((-55, 18, 6), (-18, 22, 7), (18, 20, 6), (53, 18, 7)):
+    terrain.cone(x_, 52, 10, radius_, height_, hexrgb('#cbd3df'), n=8)
+terrain.box(0, 55, 12, 9, 5, 5, STONE)
+for x_ in (-3.5, 3.5):
+    terrain.box(x_, 55, 12, 2, 2, 8, STONE)
+    terrain.cone(x_, 55, 20, 1.5, 2, ROOF, n=8)
+# Small evergreens and lanterns stand at the ends of each terrace, outside
+# the plaque sightlines. Keep them in the static terrain mesh.
+for y_, z_ in L.ROWS:
+    for x_ in (-45.5, 45.5):
+        terrain.box(x_, y_ + 1.4, z_, .38, .38, .8, ROOF, snowy=False)
+        for dz_, r_ in ((.55, 1.5), (1.4, 1.15), (2.2, .8)):
+            terrain.cone(x_, y_ + 1.4, z_ + dz_, r_, 1.8, hexrgb('#315d45'), n=8, snowy=False)
+        terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_, .16, .16, 1.7, ROOF, snowy=False)
+        terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_ + 1.7, .5, .5, .6, LIT, emit=True, snowy=False)
 platform('Terraces', terrain)
 
 for n in range(1, 25):
@@ -209,7 +234,9 @@ for n in range(1, 25):
     rgb = hexrgb(COLOURS[n - 1])
     g = Geo()
     g.box(x, y, z, w, d, h, rgb)
-    g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF)
+    if n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
+        g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF)
+    buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb)
     fy = y - d / 2
     cx, cy, cz = L.plaque_centre(n)
     s = L.PLAQUE_R * 1.18
@@ -252,17 +279,9 @@ for n in range(1, 25):
                        hexrgb('#1c1712'), emit=True, snowy=False, outward=(0, -1, 0))
     platform(f'Plaque{n:02}', p, pos=L.plaque_hinge(n), mat='thin', bounds=(-.1, -2.0, -1.2, 2.0, 2.0, 1.2))
 
-    # the placeholder surprise: a small turning octahedron in the niche, in front of the wall
+    # The dated surprise is a separate rotating actor inside the niche.
     q = Geo()
-    hue = (n - 1) / 24
-    rgb_s = tuple(0.55 + 0.45 * math.cos(2 * math.pi * (hue + o)) for o in (0, 1 / 3, 2 / 3))
-    rr = 0.42
-    tips = [(0, 0, rr), (0, 0, -rr)]
-    ring = [(rr * math.cos(a), rr * math.sin(a), 0) for a in (0, math.pi / 2, math.pi, 3 * math.pi / 2)]
-    for t in tips:
-        for i in range(4):
-            q.face([ring[i], ring[(i + 1) % 4], t], rgb_s, snowy=False,
-                   outward=tuple((ring[i][j] + ring[(i + 1) % 4][j] + t[j]) for j in range(3)))
+    surprises.make(q, n, hexrgb)
     platform(f'Surprise{n:02}', q, pos=L.surprise_pos(n), vis=L.VIS_SURPRISE0 + n - 1, bounds=(-.6, -.6, -.6, .6, .6, .6))
 
 # focus chevron, padlock, closed card, finale tree
@@ -318,9 +337,28 @@ if PROBE:
     probe = actor('Probe', 'platform', pdata, fields={'Visibility Mailbox': 1})
     probe.pop('wf_baked_vertex_color', None)
 
+# Fixed blue-hour sky; the source is shared by app and Dream, while generated
+# TGA and mesh live in each output directory for the normal texture cooker.
+sky_source = bpy.data.images.load(str(HERE / 'textures/src/winter-sky.png'), check_existing=True)
+sky_source.scale(512, 128)
+sky_pixels = np.empty(512 * 128 * 4, dtype=np.float32)
+sky_source.pixels.foreach_get(sky_pixels)
+sky_pixels = sky_dome._flat_nadir(sky_dome._seamless(sky_pixels.reshape((128, 512, 4))))
+sky_image = sky_dome._save(OUT, 'winter_sky', sky_pixels, (512, 128))
+sky_mat = bpy.data.materials.new('winter_sky')
+sky_mat.use_nodes = True
+sky_mat['wf_prelit'] = True
+sky_tex = sky_mat.node_tree.nodes.new('ShaderNodeTexImage')
+sky_tex.image = sky_image
+sky_mat.node_tree.links.new(sky_tex.outputs['Color'], sky_mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+sky_mesh = sky_dome._dome('winter_sky', 150, 8, 110, .78)
+sky_mesh.materials.append(sky_mat)
+sky_actor = actor('WinterSky', 'platform', sky_mesh)
+sky_actor.pop('wf_baked_vertex_color', None)
+
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')
-actor('Room', 'room', bounds=(-90, -70, -15, 90, 100, 80))
+actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))
 actor('Camera', 'camera', pos=L.WIDE_EYE,

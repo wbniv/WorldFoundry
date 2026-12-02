@@ -96,17 +96,18 @@
   "Lock": 94,
   "Card": 95,
   "Tree": 96,
-  "Level": 97,
-  "Room": 98,
-  "Director": 99,
-  "Player": 100,
-  "Camera": 101,
-  "LookAt": 102,
-  "cs_wide": 103,
-  "Ambient": 104,
-  "Background": 105
+  "WinterSky": 97,
+  "Level": 98,
+  "Room": 99,
+  "Director": 100,
+  "Player": 101,
+  "Camera": 102,
+  "LookAt": 103,
+  "cs_wide": 104,
+  "Ambient": 105,
+  "Background": 106
  },
  "mode": "app",
- "triangles": 2604,
- "meshes": 96
+ "triangles": 7282,
+ "meshes": 97
 }

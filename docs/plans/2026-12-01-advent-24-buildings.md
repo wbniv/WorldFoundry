@@ -233,6 +233,10 @@ Work happens in a sparse worktree (about 720 MB) on a branch from `2026-new-lev
 4. **Life and finale.** Add ambient motion, snow, window lights, the settings holder, the finale glow, the camera drift and the closed state.
 5. **Verify** on the PC, then on cast1 and the tablet through the coordinator, and record the evidence in this plan.
 
+### Phase 1 first pass (2026‑12‑02)
+
+**In progress; not accepted.** First-pass roof features, 24 simple surprise meshes, a bridge, firs, lanterns, ridge and castle are built in both modes. A generated [winter panorama](../../wflevels/advent_24_buildings/textures/src/winter-sky.png) renders in the engine, using a 512 × 128 texture on a 1024² room page; provenance is [recorded](../../wflevels/advent_24_buildings/textures/PROVENANCE.md). The [desktop capture](../diagnostics/advent-winter-sky-2026-12-02/app-dec12-wide.png) predates the firs and lamps and still looks like a grey box. Both builds pass the desktop date, door and remote capture set, timeline self-test and real VM comparison; the final firs and lamps have not yet been captured. The Advent preview APK is a test wrapper, not the finished Advent package. No Phase 1 visual acceptance or new device performance result is claimed. Remaining: refine buildings, surprises and scenery, review close-ups and plaque sightlines, add façade textures and life, implement the full settings and Advent package, and finish device tests.
+
 ### Phase 0 result (2026‑12‑02)
 
 **Done**, in commits `fe9b21fb6`, `94aa3ca8d` and `d25081343` on `2026-new-level`, plus this record. There are no engine changes. Everything below ran in containers; the device run went through the coordinator.

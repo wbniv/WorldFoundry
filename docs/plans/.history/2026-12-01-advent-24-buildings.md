@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bcfdf4294) | Advent 24 Buildings: texture budget settled at 2048^2 (D13); park mipmaps and texture-copy work |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/ab58cea85) | Advent 24 Buildings: texture probe result (2048^2 holds 60 fps; 4096^2 halves it) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e2ac217f4) | Advent 24 Buildings: texture-budget probe (2048^2 on cast1 at 59.6 fps) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/3dc8f0811) | Advent 24 Buildings: Phase 0 result (cast1 59.7 fps, findings, framing check) |
@@ -8,6 +9,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+bcfdf4294	author	Will Norris
+bcfdf4294	added	3
+bcfdf4294	deleted	3
+bcfdf4294	files	1
+bcfdf4294	body	Will: "no to both ... not now, anyway". The level takes one 2048^2 room page\nplus the 1024^2 perm page with 'SLOT' 1 (holds 60 fps on cast1); no engine\nchanges. Opt-in mipmaps and the engine texture-copy investigation move to\nParked with his words, tiers kept.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 ab58cea85	author	Will Norris
 ab58cea85	added	10
 ab58cea85	deleted	4

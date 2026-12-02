@@ -1,6 +1,6 @@
 # Advent 24 Buildings level
 
-Plan: [docs/plans/2026-12-01-advent-24-buildings.md](../../docs/plans/2026-12-01-advent-24-buildings.md). This is the first Advent calendar style built as a World Foundry level. **Phase 0, the grey box, is done:** three terraces, 24 box buildings at the agreed footprints, hinged numbered plaques, niches, placeholder surprises, the camera rig and the director. Phase 1 replaces the boxes with modelled buildings, and Phase 2 adds Codex's texture maps.
+Plan: [docs/plans/2026-12-01-advent-24-buildings.md](../../docs/plans/2026-12-01-advent-24-buildings.md). This is the first Advent calendar style built as a World Foundry level. **Phase 0, the grey box, is done:** three terraces, 24 box buildings at the agreed footprints, hinged numbered plaques, niches, placeholder surprises, the camera rig and the director. Phase 1 has a first pass of roof details and surprise shapes, but the buildings and scenery are not finished or visually accepted; Phase 2 adds texture maps.
 
 There are two levels, both made by one generator: `advent_24_buildings` is the app, driven by the remote, and `advent_24_buildings_screensaver` is the Dream, which plays itself (`../advent_24_buildings_screensaver/build.sh`).
 

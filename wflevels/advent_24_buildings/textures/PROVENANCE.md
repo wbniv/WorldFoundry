@@ -1,0 +1,3 @@
+# Texture source provenance
+
+- `src/winter-sky.png`: generated 2026‑12‑02 with the built-in image generator. SHA‑256 `6a3f9151371f6237064bf92a0e86ae69b8cc2e646f3a6be8a940279efe76492e`. Prompt: “A seamless wide panoramic backdrop texture for a miniature snowy European village at blue hour, 3:1 landscape. Soft deep blue twilight sky fills upper two thirds; low rolling snow covered hills and a few distant dark pine silhouettes along the bottom third, calm soft pink glow at horizon, no sun, painterly realistic miniature aesthetic, gently matching left and right edges. No buildings, no people, no text, no moon, no logos. This image will be wrapped around a 3D sky dome.” The build makes a 512 × 128 TGA with a blended seam and flattened lower edge.
