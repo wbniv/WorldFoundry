@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e21fa016c) | Lantern Bridge: deployed in the 3D Clocks package (cast1, tablet) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/8af98ca5f) | Lantern Bridge: cast1 budget pass and Will's fixes (doors, water, dragon through the wall) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/a35731190) | Lantern Bridge: device probe results (tablet 60.8 fps, cast1 43.7 fps median) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/5d8cd8764) | Build Lantern Bridge, the Chinese water-town cuckoo clock (idea 21) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/44abad632) | Plan the Lantern Bridge Chinese water-town cuckoo clock (idea 21) |
 
 <!--history-meta v1
+e21fa016c	author	Will Norris
+e21fa016c	added	1
+e21fa016c	deleted	1
+e21fa016c	files	1
+e21fa016c	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 8af98ca5f	author	Will Norris
 8af98ca5f	added	5
 8af98ca5f	deleted	0
