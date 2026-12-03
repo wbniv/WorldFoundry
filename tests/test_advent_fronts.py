@@ -101,3 +101,19 @@ def test_phase_three_landmarks_are_small_shallow_and_on_their_walls():
     extras = fronts.tudor_extras(w, d, h, -d / 2)
     assert min(y for pts, _, _ in extras for _, y, _ in pts) >= -d / 2 - 0.6             # the hood stands 0.55 m out
     assert sum(len(pts) - 2 for pts, _, _ in extras) <= 120
+
+
+def test_the_plinth_is_low_shallow_and_snowy_on_top():
+    w, d, h, _ = L.BODY[3]
+    faces = fronts.plinth(w, d, -d / 2)
+    assert max(z for pts, _ in faces for _, _, z in pts) == pytest.approx(fronts.PLINTH_H)
+    assert min(y for pts, _ in faces for _, y, _ in pts) == pytest.approx(-d / 2 - fronts.PLINTH_OUT)
+    assert sum(1 for _, o in faces if o == (0, 0, 1)) == 3, 'the tops that take the snow'
+
+
+def test_the_yaw_is_small_seeded_and_does_not_touch_the_cylinders():
+    import random
+    src = (ROOT / 'wflevels/advent_24_buildings/blender_create_advent_24_buildings.py').read_text()
+    assert 'YAW_MAX_DEG = 0.8' in src and 'random.Random(7919 * n)' in src and 'n in (5, 20, 23)' in src
+    angles = [random.Random(7919 * n).uniform(-0.8, 0.8) for n in range(1, 25)]
+    assert all(abs(a) <= 0.8 for a in angles) and len({round(a, 3) for a in angles}) == 24

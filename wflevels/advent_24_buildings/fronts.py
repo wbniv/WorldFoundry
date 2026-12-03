@@ -519,3 +519,20 @@ def tudor_extras(W: float, d: float, wall_h: float, fy: float):
         f += [([(x0, fy - 0.08, zz - 0.11), (x1, fy - 0.08, zz - 0.11), (x1, fy - 0.08, zt), (x0, fy - 0.08, zt)], 'timber', (0, -1, 0)),
               ([(x0, fy - 0.08, zt), (x1, fy - 0.08, zt), (x1, fy, zt), (x0, fy, zt)], 'timber', (0, 0, 1))]
     return f
+
+
+PLINTH_H, PLINTH_OUT = 0.28, 0.09
+
+
+def plinth(W: float, d: float, fy: float):
+    """A base course round the front and the two sides, standing 0.09 m proud of the wall and 0.28 m high (Building detail).
+    Returns [(points, outward)]; the tops take the snow."""
+    o, h = PLINTH_OUT, PLINTH_H
+    x0, x1, yb = -W / 2 - o, W / 2 + o, fy + d
+    yf = fy - o
+    return [([(x0, yf, 0), (x1, yf, 0), (x1, yf, h), (x0, yf, h)], (0, -1, 0)),
+            ([(x0, yf, 0), (x0, yb, 0), (x0, yb, h), (x0, yf, h)], (-1, 0, 0)),
+            ([(x1, yf, 0), (x1, yf, h), (x1, yb, h), (x1, yb, 0)], (1, 0, 0)),
+            ([(x0, yf, h), (x1, yf, h), (x1, fy, h), (x0, fy, h)], (0, 0, 1)),
+            ([(x0, fy, h), (-W / 2, fy, h), (-W / 2, yb, h), (x0, yb, h)], (0, 0, 1)),
+            ([(W / 2, fy, h), (x1, fy, h), (x1, yb, h), (W / 2, yb, h)], (0, 0, 1))]

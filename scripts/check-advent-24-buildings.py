@@ -93,7 +93,9 @@ class Run:
         self.until(WALL['WALL_SECOND'], lambda _v: self.wall() - start >= seconds or self.wall() < start, what, timeout=seconds + 60)
 
     def press(self, bits: int):
-        self.c.inject_input('joystick1_raw', bits, duration_frames=2)
+        # One frame: Select acts only on a press shorter than 1 s (layout.T_SETTINGS_HOLD) and the software renderer takes
+        # 0.3 s a frame on a full level, so two frames came close to the long press that opens the settings form.
+        self.c.inject_input('joystick1_raw', bits, duration_frames=1)
 
     def shot(self, tag: str) -> Path:
         path = self.out / f'{self.name}-{tag}.png'
@@ -155,7 +157,9 @@ def capture_set(args, fails):
 
 
 def app_run(args, fails):
-    r = Run('app', '2026-12-12T18:00:00', args.out, 'app-keys', args.size)
+    # The scripted remote runs at 1280x720: on the software renderer a full level at 1920x1080 takes over 0.3 s a frame, and a
+    # press then no longer lands as the short press Select needs (2026-12-03: it passed at 13 000 triangles, failed at 22 000).
+    r = Run('app', '2026-12-12T18:00:00', args.out, 'app-keys', '1280x720')
     try:
         r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
         r.shot('0-launch')

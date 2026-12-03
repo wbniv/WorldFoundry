@@ -94,6 +94,28 @@ def normal_of(p):
     return tuple(v / ln for v in n)
 
 
+# Each building is turned a little about its own centre (a seeded yaw of at most YAW_MAX_DEG), so the row is not ruled with a
+# set square (Will, 2026-12-03: "they're PERFECTLY square"). The turn is baked into the geometry while a building's loop runs:
+# YAW[0] is (cx, cy, angle) then, and every face, quad and facade vertex of the building goes through rot().
+YAW_MAX_DEG = 0.8
+YAW = [None]
+
+
+def rot(pts):
+    if YAW[0] is None:
+        return [tuple(p) for p in pts]
+    cx, cy, a = YAW[0]
+    c, s_ = math.cos(a), math.sin(a)
+    return [(cx + (px - cx) * c - (py - cy) * s_, cy + (px - cx) * s_ + (py - cy) * c, pz) for px, py, pz in pts]
+
+
+def rot_dir(v):
+    if YAW[0] is None:
+        return v
+    a = YAW[0][2]
+    return (v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a), v[2])
+
+
 class Geo:
     """Flat-shaded geometry: every face has its own vertices, so a per-vertex colour is a per-face colour."""
 
@@ -101,7 +123,8 @@ class Geo:
         self.v, self.f, self.c = [], [], []
 
     def face(self, pts, rgb, snowy=True, emit=False, outward=None):
-        pts = [tuple(p) for p in pts]
+        pts = rot(pts)
+        outward = None if outward is None else rot_dir(outward)
         n = normal_of(pts)
         if outward is not None and sum(a * b for a, b in zip(n, outward)) < 0:
             pts = pts[::-1]
@@ -383,6 +406,7 @@ for n in range(1, 25):
     x, y, z = L.building_origin(n)
     w, d, h, ph = L.BODY[n]
     rgb = hexrgb(COLOURS[n - 1])
+    YAW[0] = None if n in (5, 20, 23) else (x, y, math.radians(random.Random(7919 * n).uniform(-YAW_MAX_DEG, YAW_MAX_DEG)))
     g = Geo()
     fit = fronts.fit(n, w, d, h) if (full_art and n in fronts.KINDS) else None
     if fit is not None:
@@ -394,9 +418,8 @@ for n in range(1, 25):
                       'glass': hexrgb('#9cc2b4'), 'slate': hexrgb('#3d4a68')}[key]
             if side_key and key == 'wall' and abs(outward[0]) == 1 and outward[2] == 0 and abs(pts[0][2]) < 1e-6 and max(p[2] for p in pts) == fit.wall_h:
                 plain[side_key].face(shift(pts), colour, outward=outward)       # the side walls take the wood or plaster texture
-                (wood_sides if side_key == 'wood_sides' else plaster_sides).append(
-                    [(px + (.01 if outward[0] > 0 else -.01), py, pz) for px, py, pz in shift(pts)] if outward[0] > 0 else
-                    [(px - .01, py, pz) for px, py, pz in shift(pts)])
+                (wood_sides if side_key == 'wood_sides' else plaster_sides).append(rot(
+                    [(px + (.01 if outward[0] > 0 else -.01), py, pz) for px, py, pz in shift(pts)]))
             else:
                 g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
@@ -406,7 +429,7 @@ for n in range(1, 25):
             quad = [(px + outward[0] * .025, py + outward[1] * .025, pz + outward[2] * .025) for px, py, pz in shift(pts)]
             if sum(a * b for a, b in zip(normal_of(quad), outward)) < 0:
                 quad.reverse()                                   # wind it so the face points outward (back faces are culled)
-            roof_quads.append(quad)
+            roof_quads.append(rot(quad))
     elif n in (5, 20, 23) or (n == 9 and fit is None):
         g.cylinder(x, y, z, w, d, h, rgb)
     else:
@@ -415,8 +438,8 @@ for n in range(1, 25):
         if full_art and side_target is not None:
             plain['wood_sides' if side_target is wood_sides else 'plaster_sides'].box(x, y, z, w, d, h, rgb, only=('left', 'right'))
             x0, x1, y0, y1 = x-w/2-.01, x+w/2+.01, y-d/2, y+d/2
-            side_target.extend([[(x0, y1, z), (x0, y0, z), (x0, y0, z+h), (x0, y1, z+h)],
-                                [(x1, y0, z), (x1, y1, z), (x1, y1, z+h), (x1, y0, z+h)]])
+            side_target.extend([rot([(x0, y1, z), (x0, y0, z), (x0, y0, z+h), (x0, y1, z+h)]),
+                                rot([(x1, y0, z), (x1, y1, z), (x1, y1, z+h), (x1, y0, z+h)])])
     if fit is None and n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
         g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, omit_slopes=full_art)
         if full_art:
@@ -425,8 +448,8 @@ for n in range(1, 25):
             x0, x1 = x - w / 2 - .4, x + w / 2 + .4
             y0, y1, top = y - d / 2 - .4, y + d / 2 + .4, z + h
             ridge = top + min(3.5, w * .45)
-            roof_quads.extend([[(x0, y0, top+.025), (x1, y0, top+.025), (x1, y, ridge+.025), (x0, y, ridge+.025)],
-                               [(x1, y1, top+.025), (x0, y1, top+.025), (x0, y, ridge+.025), (x1, y, ridge+.025)]])
+            roof_quads.extend([rot([(x0, y0, top+.025), (x1, y0, top+.025), (x1, y, ridge+.025), (x0, y, ridge+.025)]),
+                               rot([(x1, y1, top+.025), (x0, y1, top+.025), (x0, y, ridge+.025), (x1, y, ridge+.025)])])
     buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb, fitted=(L.CHIMNEY_DZ.get(n, 2.0) if fit is not None else None))
     fy = y - d / 2
     cx, cy, cz = L.plaque_centre(n)
@@ -483,6 +506,9 @@ for n in range(1, 25):
         extras = (fronts.pagoda_skirts(w, -d / 2) if n == 14 else fronts.tudor_extras(w, d, h, -d / 2) if n == 7 else [])
         for pts, key, outward in extras:
             dg.face(at(pts), extra[key], snowy=key in ('skirt', 'hood', 'slate'), outward=outward)
+        if n not in (5, 20, 23):                          # the base course (cylinders have none)
+            for pts, outward in fronts.plinth(w, d, -d / 2):
+                dg.face(at(pts), tuple(c * .8 for c in frame) if n not in (1, 7, 16, 18, 24) else hexrgb('#5a4a3c'), outward=outward)
         if n == 10:
             awning_tex, awning_plain = fronts.awning(w, h, -d / 2)
             for pts, key, outward in awning_plain:
@@ -530,7 +556,7 @@ for n in range(1, 25):
                 for pts, uvs, normal in fit.facade:
                     nl = math.sqrt(sum(c * c for c in normal))
                     base = len(verts)
-                    verts += [(x + px + normal[0] / nl * offset, y + py + normal[1] / nl * offset, z + pz + normal[2] / nl * offset) for px, py, pz in pts]
+                    verts += rot([(x + px + normal[0] / nl * offset, y + py + normal[1] / nl * offset, z + pz + normal[2] / nl * offset) for px, py, pz in pts])
                     polys.append(tuple(range(base, base + len(pts))))
                     uvs_all.append(uvs)
                 facade_mesh.from_pydata(verts, [], polys)
@@ -557,8 +583,8 @@ for n in range(1, 25):
                     vi = loop.vertex_index
                     uv.data[loop.index].uv = ((vi // 2) / segments, 1 if vi % 2 == 0 else 0)
             else:
-                facade_mesh.from_pydata([(x-w/2, fy-offset, z), (x+w/2, fy-offset, z),
-                                         (x+w/2, fy-offset, z+h), (x-w/2, fy-offset, z+h)], [], [(0, 1, 2, 3)])
+                facade_mesh.from_pydata(rot([(x-w/2, fy-offset, z), (x+w/2, fy-offset, z),
+                                             (x+w/2, fy-offset, z+h), (x-w/2, fy-offset, z+h)]), [], [(0, 1, 2, 3)])
                 facade_mesh.update()
                 uv = facade_mesh.uv_layers.new(name='UVMap')
                 for li, coords in zip(facade_mesh.polygons[0].loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
@@ -570,8 +596,8 @@ for n in range(1, 25):
         # the awning of day 10: a sloped, scalloped mesh mapped with the front's own striped band (Building detail)
         verts, polys, uvs_all = [], [], []
         for pts, uvs, outward in awning_tex:
-            quad = [(x + px, y + py, z + pz) for px, py, pz in pts]
-            if sum(a * b for a, b in zip(normal_of(quad), outward)) < 0:
+            quad = rot([(x + px, y + py, z + pz) for px, py, pz in pts])
+            if sum(a * b for a, b in zip(normal_of(quad), rot_dir(outward))) < 0:
                 quad.reverse()
                 uvs = uvs[::-1]
             polys.append(tuple(range(len(verts), len(verts) + len(quad))))
@@ -593,6 +619,7 @@ for n in range(1, 25):
     if lit.f:
         platform(f'Windows{n:02}', lit, vis=(L.VIS_PLAIN_WIN0 if full_art else L.VIS_WINDOWS0) + n - 1)
 
+    YAW[0] = None                                    # the plaque, the surprise and the props are not turned with the building
     # the plaque: origin on its hinge, the disc extending +X, the number in front (-Y)
     p = Geo()
     p.disc(L.PLAQUE_R, 0.0, 0.0, L.PLAQUE_R * 1.12, hexrgb('#c9a24a'), emit=True)

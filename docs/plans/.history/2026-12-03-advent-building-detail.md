@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/8f20893b6) | Advent: the day 10 awning, the day 14 skirts and the day 7 hood, dormers and beams |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9d6b86277) | Plan: window relief measured on cast1 at 39.7 fps (44.8 without) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c31d9edc1) | Advent: window relief for 21 buildings behind one Building detail checkbox |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/136b7635f) | Advent: triangle cap 38 000 (the device cannot load more than about 42 000); probe results in the plan |
@@ -10,6 +11,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+8f20893b6	author	Will Norris
+8f20893b6	added	1
+8f20893b6	deleted	1
+8f20893b6	files	1
+8f20893b6	body	All behind the one Building detail checkbox (about 370 triangles). The awning is a sloped, scalloped mesh mapped with the\nfront's own striped band; the pagoda gets curved skirts at its four snow ledges; the Tudor house gets a door hood, two\ndormers on the slate slope and three floor beams. Desktop capture set, key run and the review levels pass.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 9d6b86277	author	Will Norris
 9d6b86277	added	1
 9d6b86277	deleted	1
