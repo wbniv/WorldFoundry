@@ -9,17 +9,19 @@ the strands into meshes, tests/test_monastery_village.py checks them.
 
 Plan: docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md.
 
-Jitter: each flag draws its width, height, lean and a shift of up to JITTER of the pitch from its grid place. Then the
-smallest move (least squares, by isotonic regression) leaves GAP between neighbours at the cord and at the tip and keeps
-every flag on the cord, so crowded neighbours part equally and the string shows bunches and wider gaps. Every draw
-comes from one Random per strand, seeded SEED:kind:index, so every build gives the same strings.
+Jitter (Will: "organic, but not sloppy"): each flag draws its width (±SIZE), height and lean; each gap between
+neighbours is drawn between GAP_MIN and GAP_MAX of the narrower flag's width, at the cord and at the tip, and the gaps
+are shifted together so the string fills its cord. Neighbours' leans are kept close (LEAN_STEP), so tips keep inside
+the same gap limits. Every draw comes from one Random per strand, seeded SEED:kind:index, so every build gives the same
+strings. The jittered cords carry round(length / (width x (1 + mean gap))) flags.
 
 Texture (Will: one texture, several palettes, as Discus): flagtex.py paints fifteen flags into one index image, design
 j in colour bank j % 5. The engine keeps one UV per vertex and the fin deformer reads it (fin_deform.h: delay =
 2.4 v + 3 pi u; v must be 0 at the cord and 1 at the tip), so a flag can reach its bank only through u. A printed flag's
 u runs (f + string + t) / 15 for t from 0.06 to 0.94: the renderer drops each triangle's whole part of u before it
 samples the atlas (Material::InitPrimitive), so the flag shows design (f + string) % 15, whose bank is its colour, and
-the deformer sees a wave that advances 0.2 pi a flag along the string. A palette table is a whole colour set; the
+the deformer sees a wave that advances 0.2 pi a flag along the string. Every other round of designs is mirrored.
+The bottom edge of every design is torn (flagtex.tatters(): black texels, holes through ALPHA_CUTOUT). A palette table is a whole colour set; the
 level has one active table (wfpalette::active()), table 0 unless a settings field selects another. The flags use
 indices 128..247; 0..127 belong to the yak coat sheet.
 """
@@ -27,6 +29,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import math
+import os
 import random
 
 import layout as L
@@ -34,11 +37,14 @@ from materials import COLORS
 
 VARIANTS = ('grid', 'jitter', 'printed')
 SEED = 20261203
-JITTER = .25            # of the pitch, either way along the cord
 SIZE = .06              # width and height vary by up to 6 %
 LEAN = 3.0              # degrees off vertical, the tip moving along the cord
-GAP = .03               # metres clear between neighbours, at the cord and at the tip
-EDGE = .02              # metres of bare cord kept at each end
+GAP_MIN = .04           # the narrowest gap between neighbours, of the narrower flag's width, at the cord and the tip
+# Will, 2026-12-03: "try max of 20%": the widest gap, of the narrower flag's width (12 % was the first suggestion;
+# GOMPA_FLAG_CAP=.12 builds that one for comparison)
+GAP_MAX = float(os.environ.get('GOMPA_FLAG_CAP', '.20'))
+LEAN_STEP = .35         # neighbours' tip shifts differ by at most this share of the gap range, so tips keep the gaps
+WIDTH = {'prayer': L.FLAG_W, 'cloth': .68, 'pennant': .44}   # metres along the cord, before the size variation
 DESIGNS, BANKS, LEVELS, FLOOR = 15, 5, 24, .18   # flagtex.py's layout: 15 designs, 5 banks of 24 levels from grey .18
 # The level's one 256-colour table is shared with the yak coat sheet (plan docs/plans/2026-12-03-gompa-yak-coats.md):
 # yak coats own indices 0..127, the flags 128..255. The flags use BASE .. BASE + BANKS * LEVELS - 1 (128..247).
@@ -137,56 +143,72 @@ def _grid(count, kind):
     return [((f + .1) / count, (f + .9) / count) for f in range(count)]
 
 
-def _isotonic(values):
-    """Least-squares nondecreasing fit (pool adjacent violators)."""
-    blocks = []                       # [mean, weight]
-    for v in values:
-        blocks.append([v, 1])
-        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
-            (m1, w1), (m2, w2) = blocks.pop(-2), blocks.pop()
-            blocks.append([(m1 * w1 + m2 * w2) / (w1 + w2), w1 + w2])
-    return [m for m, w in blocks for _ in range(w)]
+def _between(lo, hi, raw, total):
+    """Gaps g_i = lo_i + t_i (hi_i - lo_i), t_i = clamp(raw_i + d), with the one shift d that makes them sum to total."""
+    def summed(d):
+        return sum(l + min(1, max(0, r + d)) * (h - l) for l, h, r in zip(lo, hi, raw))
+    a, b = -1.0, 1.0
+    for _ in range(60):
+        m = (a + b) / 2
+        a, b = (m, b) if summed(m) < total else (a, m)
+    d = (a + b) / 2
+    return [l + min(1, max(0, r + d)) * (h - l) for l, h, r in zip(lo, hi, raw)]
+
+
+def jitter_count(kind, length):
+    """How many flags a jittered cord carries: the flag width plus the mean gap, (GAP_MIN + GAP_MAX) / 2."""
+    return max(3, round(length / (WIDTH[kind] * (1 + (GAP_MIN + GAP_MAX) / 2))))
 
 
 def _jitter(count, kind, length, horiz, height, rng):
-    """Each flag aims at its grid place plus a shift drawn from +-JITTER of the pitch; then the fewest-metres move
-    (least squares) that leaves GAP between neighbours at the cord and at the tip and keeps every flag on the cord.
-    Unbiased: a crowded pair moves apart equally, so bunches and wider gaps both appear."""
-    span = .84 if kind == 'prayer' else .8
-    gap, edge = GAP / horiz, EDGE / length
-    # every draw up front, in a fixed order: width, height, lean, shift
-    draws = [(span / count * (1 + rng.uniform(-SIZE, SIZE)), height * (1 + rng.uniform(-SIZE, SIZE)),
-              rng.uniform(-LEAN, LEAN), rng.uniform(-JITTER, JITTER)) for _ in range(count)]
-    wb = [0.0 if kind == 'pennant' else w for w, *_ in draws]          # widths at the tip
-    for scale in (1.0, .5, 0.0):                                      # leans that cannot fit are halved, then dropped
-        sigma = [h * math.tan(math.radians(lean * scale)) / horiz for _, h, lean, _ in draws]
-        # least spacing between centres f and f + 1: clear at the cord and at the tip
-        spacing = [max((draws[f][0] + draws[f + 1][0]) / 2, (wb[f] + wb[f + 1]) / 2 + sigma[f] - sigma[f + 1]) + gap
-                   for f in range(count - 1)]
-        offset = [0.0]
-        for s in spacing:
-            offset.append(offset[-1] + s)
-        lo = edge + max(draws[0][0] / 2, wb[0] / 2 - sigma[0])                        # the first flag on the cord
-        hi = 1 - edge - max(draws[-1][0] / 2, wb[-1] / 2 + sigma[-1]) - offset[-1]    # the last flag on the cord
-        if lo <= hi:
-            break
-    else:
-        raise ValueError(f'no room for {count} flags on a {length:.2f} m cord')
-    target = [(f + .5 + draws[f][3]) / count - offset[f] for f in range(count)]
-    y = [min(hi, max(lo, v)) for v in _isotonic(target)]
-    return [(y[f] + offset[f] - draws[f][0] / 2, y[f] + offset[f] + draws[f][0] / 2, sigma[f] * horiz, draws[f][1])
-            for f in range(count)]
+    """Organic, not sloppy: each flag draws its width, height and lean; each gap is drawn between GAP_MIN and GAP_MAX
+    of the narrower neighbour's width, at the cord and at the tip, and all the gaps are shifted together so the
+    string fills its cord (the ends keep half a mean gap of bare cord). Neighbours' leans differ by at most
+    LEAN_STEP of the gap range, so a pair never leans together into a gap or apart out of the cap."""
+    draws = [(WIDTH[kind] / length * (1 + rng.uniform(-SIZE, SIZE)), height * (1 + rng.uniform(-SIZE, SIZE)),
+              rng.uniform(-LEAN, LEAN), rng.random()) for _ in range(count)]
+    w = [d[0] for d in draws]
+    pointed = kind == 'pennant'                     # a pennant's tip is a point: only its cord edge has a gap
+    sigma = []
+    for f, (wf, h, lean, _) in enumerate(draws):
+        s = h * math.tan(math.radians(lean)) / horiz
+        if sigma and not pointed:
+            step = LEAN_STEP * (GAP_MAX - GAP_MIN) * min(wf, w[f - 1])
+            s = max(sigma[-1] - step, min(sigma[-1] + step, s))
+        sigma.append(s)
+    lo, hi = [], []
+    for f in range(count - 1):
+        narrow = min(w[f], w[f + 1])
+        a, b = GAP_MIN * narrow, GAP_MAX * narrow
+        if not pointed:                             # the tip gap is the cord gap + (sigma[f+1] - sigma[f])
+            delta = sigma[f + 1] - sigma[f]
+            a, b = max(a, a - delta), min(b, b - delta)
+        lo.append(a)
+        hi.append(b)
+    margin = (GAP_MIN + GAP_MAX) / 4 * WIDTH[kind] / length
+    total = 1 - sum(w) - 2 * margin
+    gaps = _between(lo, hi, [d[3] for d in draws[:-1]], max(sum(lo), min(sum(hi), total)))
+    left = margin + (total - sum(gaps)) / 2          # a cord too long or short for the gaps keeps its flags centred
+    out = []
+    for f in range(count):
+        out.append((left, left + w[f], sigma[f] * horiz, draws[f][1]))
+        if f < count - 1:
+            left += w[f] + gaps[f]
+    return out
 
 
 def printed_u(f, index):
-    """A printed flag's left and right u: design (f + index) % DESIGNS, whose bank (f + index) % 5 is its colour."""
-    return (f + index + T0) / DESIGNS, (f + index + T1) / DESIGNS
+    """A printed flag's left and right u: design (f + index) % DESIGNS, whose bank (f + index) % 5 is its colour.
+    Every other round of the fifteen designs is mirrored (left and right swapped), so a flag's print and torn edge
+    repeat only every 30 flags along a string."""
+    a, b = (f + index + T0) / DESIGNS, (f + index + T1) / DESIGNS
+    return (b, a) if (f + index) // DESIGNS % 2 else (a, b)
 
 
 def strand(name, spec, kind, index, variant):
     x0, y0, z0, x1, y1, z1, sag, length, horiz = _cord(spec)
     pitch = L.FLAG_PITCH if kind == 'prayer' else (.85 if kind == 'cloth' else .55)
-    count = max(3, int(length / pitch))
+    count = max(3, int(length / pitch)) if variant == 'grid' else jitter_count(kind, length)
     height = {'prayer': L.FLAG_H, 'cloth': .9, 'pennant': .45}[kind]
     rng = random.Random(f'{SEED}:{kind}:{index}')
     if variant == 'grid':

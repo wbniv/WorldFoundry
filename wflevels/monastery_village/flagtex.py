@@ -26,7 +26,7 @@ W, H = 512, 128
 SS = 4                             # supersampling for the shapes
 INK = .30
 SLEEVE = 9                         # rows of folded sleeve at the top, where the cord runs through
-FRAY = 121                         # the frayed bottom edge starts here
+FRAY = 112                         # the cloth darkens and frays from here down to the tatters
 
 
 def _ellipse(x, y, cx, cy, rx, ry, angle=0.0):
@@ -127,12 +127,12 @@ def _design(x, y, j, width, rng):
         ink |= _wind_horse(x, y, width / 2 + 1.2, 32, .24)
         for a, b, c, d in ((m0, 14, m1, 14), (m0, 54, m1, 54), (m0, 14, m0, 54), (m1, 14, m1, 54)):
             ink |= _stroke(x, y, a, b, c, d, .8)
-        rows = range(62, 118, 9)
+        rows = range(62, 106, 9)
     elif variant == 1:
-        rows = range(16, 118, 9)
+        rows = range(16, 106, 9)
     else:
         ink |= _jewels(x, y, width / 2, 33, .48)
-        rows = range(62, 118, 9)
+        rows = range(62, 106, 9)
     for top in rows:
         ink |= _script_row(x, y, rng, m0, m1, top)
     grain = np.convolve(rng.normal(0, 1, y.shape[0]), np.ones(7) / 7, 'same')[:, None]
@@ -153,22 +153,51 @@ def array():
     return fine.reshape(H, SS, W, SS).mean(axis=(1, 3))
 
 
+TATTER_MIN, TATTER_MAX = .02, .12      # of the height: how deep the torn bottom edge reaches (Will: alpha tatters)
+
+
+def tatters():
+    """(H, W) bool: the holes torn out of each design's bottom edge (encoded black, so ALPHA_CUTOUT cuts them).
+    A ragged base line, a few V tears and the odd surviving thread; every design its own; the top and the sides of
+    every flag stay whole."""
+    holes = np.zeros((H, W), bool)
+    rows = np.arange(H)[:, None]
+    for j in range(DESIGNS):
+        rng = np.random.RandomState(20261203 + 977 * (j + 1))
+        x0, x1 = int(round(j * W / DESIGNS)), int(round((j + 1) * W / DESIGNS))
+        n = x1 - x0
+        lo, hi = TATTER_MIN * H, TATTER_MAX * H
+        base = rng.uniform(lo + 1, lo + .45 * (hi - lo))
+        depth = base + np.convolve(rng.normal(0, 1.3, n + 4), np.ones(3) / 3, 'same')[2:-2]
+        for _ in range(rng.randint(2, 5)):                      # V tears
+            at, half, deep = rng.uniform(3, n - 3), rng.uniform(1.5, 3.5), rng.uniform(.6, 1) * hi
+            depth = np.maximum(depth, deep * np.clip(1 - np.abs(np.arange(n) - at) / half, 0, 1))
+        for c in rng.choice(n, size=rng.randint(1, 4), replace=False):   # threads hanging into a tear
+            depth[c] = min(depth[c], lo)
+        depth = np.clip(np.round(depth), round(lo), round(hi)).astype(int)
+        holes[:, x0:x1] = rows >= H - depth[None, :]
+    return holes
+
+
 def bank_of_column(c):
     return min(DESIGNS - 1, int((c + .5) // (W / DESIGNS))) % BANKS
 
 
 def indices():
-    """Palette indices: a design's pixels in bank design % 5, level 0 (ink) .. LEVELS - 1 (brightest cloth)."""
+    """Palette indices: a design's pixels in bank design % 5, level 0 (ink) .. LEVELS - 1 (brightest cloth); -1 for a
+    torn-away texel (tatters())."""
     level = np.clip(np.round((array() - FLOOR) / (1 - FLOOR) * (LEVELS - 1)), 0, LEVELS - 1).astype(int)
     bank = np.array([bank_of_column(c) for c in range(W)])
-    return BASE + bank[None, :] * LEVELS + level
+    return np.where(tatters(), -1, BASE + bank[None, :] * LEVELS + level)
 
 
 def encoded():
-    """Discus's RGB555 index encoding: five high bits in red, three low in green, blue kept nonzero."""
+    """Discus's RGB555 index encoding: five high bits in red, three low in green, blue kept nonzero; a hole is black,
+    the zero texel textile gives alpha 0."""
     idx = indices()
     rgb = np.zeros((H, W, 3), np.uint8)
-    rgb[..., 0], rgb[..., 1], rgb[..., 2] = (idx >> 3) << 3, (idx & 7) << 3, 8
+    real = idx >= 0
+    rgb[..., 0], rgb[..., 1], rgb[..., 2] = np.where(real, (idx >> 3) << 3, 0), np.where(real, (idx & 7) << 3, 0), np.where(real, 8, 0)
     return rgb
 
 
@@ -186,4 +215,6 @@ if __name__ == '__main__':
     if len(sys.argv) > 2:
         import flags
         table = np.frombuffer(flags.palette_tables()[0][1], np.uint8).reshape(256, 3)
-        Image.fromarray(table[indices()]).resize((W * 2, H * 2), Image.NEAREST).save(sys.argv[2])
+        idx = indices()
+        rgb = np.where((idx >= 0)[..., None], table[np.maximum(idx, 0)], 255).astype(np.uint8)
+        Image.fromarray(rgb).resize((W * 2, H * 2), Image.NEAREST).save(sys.argv[2])

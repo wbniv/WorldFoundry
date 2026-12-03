@@ -4,11 +4,11 @@
 #include <cstdio>
 
 // The level's one palette table holds a table per combination of its indexed
-// banks: indices 0-127 the yak coat, 128-255 reserved for the prayer flags
-// (docs/plans/2026-12-03-gompa-yak-coats.md, "Bank layout"). Table number =
+// banks: indices 0-127 the yak coat, 128-255 the prayer flags
+// (docs/plans/2026-12-03-gompa-yak-coats.md, "Bank layout";
+// docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md). Table number =
 // coat * flag sets + flag set. The table count is coats x flag sets, so the
-// number of flag sets is read from the table; until a flag setting exists the
-// level shows flag set 0.
+// number of flag sets is read from the table.
 static constexpr std::size_t kYakCoats = 5;     // monasterysettings.oas "Yak coat"
 
 MonasterySettings::MonasterySettings(const SObjectStartupData* data) : Actor(data) {}
@@ -25,7 +25,12 @@ void MonasterySettings::update() {
                          kYakCoats, palette.count());
             std::abort();
         }
-        const auto selected = static_cast<std::size_t>(settings->Yakcoat) * flagSets;
+        const auto flagSet = static_cast<std::size_t>(settings->Flagcolours >= 0 ? settings->Flagcolours : 0);
+        if (flagSet >= flagSets) {
+            std::fprintf(stderr, "INDEXED_PALETTE monastery flag colours %zu of %zu sets\n", flagSet, flagSets);
+            std::abort();
+        }
+        const auto selected = static_cast<std::size_t>(settings->Yakcoat) * flagSets + flagSet;
         if (palette.current() != selected && palette.select(selected))
             std::fprintf(stderr, "INDEXED_PALETTE selection=%zu\n", selected);
     }

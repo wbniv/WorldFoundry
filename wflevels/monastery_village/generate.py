@@ -207,6 +207,7 @@ if FLAG_VARIANT == 'printed':
     printed['wf_prelit'] = True
     printed['wf_double_sided'] = True
     printed['wf_indexed_palette'] = True       # the image stores exact RGB555-encoded indices
+    printed['wf_alpha_cutout'] = True          # the torn bottom edges: black texels are holes (flagtex.tatters())
 for strand in flags.strands(FLAG_VARIANT):
     mesh = bpy.data.meshes.new(strand.name)
     mesh.from_pydata(strand.vertices, [], strand.faces)

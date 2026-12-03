@@ -6,6 +6,7 @@ TYPEHEADER(Monastery Settings,MonasterySettings)
     TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the windows at dusk")
     TYPEENTRYINT32(Snowfall,,0,2,0,"Winter months|On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Falling snow in December to February only or always or never")
     TYPEENTRYINT32(Yak coat,,0,4,0,"Black|Brown|Grey|Honey|White",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Coat colour of the whole yak herd")
+    TYPEENTRYINT32(Flag colours,,0,4,0,"Traditional|Sun-faded|Pastel|Weathered|Deep dye",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Dye colours of the prayer flags")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER
