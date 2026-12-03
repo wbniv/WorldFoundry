@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application android:label="Advent Calendar"
+        android:icon="@drawable/advent_icon"
+        android:roundIcon="@drawable/advent_icon"
+        android:banner="@drawable/advent_banner">
+        <!-- The shared preview activity has no seasonal gate. -->
+        <activity android:name=".ScreensaverPreviewActivity" tools:node="remove" />
+        <activity android:name=".AdventActivity" android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AdventOptionsActivity" android:exported="true"
+            android:label="Advent Calendar settings" />
+        <service android:name=".AdventDreamService" android:label="Advent Calendar"
+            android:process=":dream" android:exported="true"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/advent_dream" />
+        </service>
+    </application>
+</manifest>
