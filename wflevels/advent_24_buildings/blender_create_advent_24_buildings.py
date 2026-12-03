@@ -389,14 +389,15 @@ for n in range(1, 25):
         side_key = 'wood_sides' if n in (1, 18, 24) else 'plaster_sides' if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
         shift = lambda pts: [(x + px, y + py, z + pz) for px, py, pz in pts]
         for pts, key, outward in fit.solid:
-            colour = {'wall': rgb, 'trim': hexrgb('#4a3426')}[key]
+            colour = {'wall': rgb, 'trim': hexrgb('#4a3426'), 'gold': hexrgb('#d5ab4a'), 'stone': hexrgb('#aaa9a2'),
+                      'glass': hexrgb('#9cc2b4'), 'slate': hexrgb('#3d4a68')}[key]
             if side_key and key == 'wall' and abs(outward[0]) == 1 and outward[2] == 0 and abs(pts[0][2]) < 1e-6 and max(p[2] for p in pts) == fit.wall_h:
                 plain[side_key].face(shift(pts), colour, outward=outward)       # the side walls take the wood or plaster texture
                 (wood_sides if side_key == 'wood_sides' else plaster_sides).append(
                     [(px + (.01 if outward[0] > 0 else -.01), py, pz) for px, py, pz in shift(pts)] if outward[0] > 0 else
                     [(px - .01, py, pz) for px, py, pz in shift(pts)])
             else:
-                g.face(shift(pts), colour, outward=outward)
+                g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
             g.face(shift(pts), ROOF if normal[2] > .3 else rgb, outward=normal)
         for pts, outward in fit.roof:
@@ -405,7 +406,7 @@ for n in range(1, 25):
             if sum(a * b for a, b in zip(normal_of(quad), outward)) < 0:
                 quad.reverse()                                   # wind it so the face points outward (back faces are culled)
             roof_quads.append(quad)
-    elif n in (5, 9, 20, 23):
+    elif n in (5, 20, 23) or (n == 9 and fit is None):
         g.cylinder(x, y, z, w, d, h, rgb)
     else:
         side_target = wood_sides if n in (1, 18, 24) else plaster_sides if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
@@ -445,7 +446,7 @@ for n in range(1, 25):
             wx = x - w / 2 + (i + .5) * w / cols
             if abs(wx - cx) < s + .40 and bottom < cz + s + .15 and bottom + .9 > cz - s - .15:
                 continue
-            if n in (5, 9, 20, 23):
+            if n in (5, 20, 23) or (n == 9 and fit is None):
                 # The end points follow the curved wall. A flat plane at the
                 # tower's frontmost depth otherwise floats visibly at the sides.
                 def curved_y(edge_x):
@@ -514,7 +515,7 @@ for n in range(1, 25):
                 for poly, uvs in zip(facade_mesh.polygons, uvs_all):
                     for li, (u_, v_) in zip(poly.loop_indices, uvs):
                         uv.data[li].uv = (u_, v_)
-            elif n in (5, 9, 20, 23):
+            elif n in (5, 20, 23) or (n == 9 and fit is None):
                 # Front half of the cylinder, with UVs distributed by angle.
                 # The plaque remains in front of the shell's nearest point.
                 segments = 8

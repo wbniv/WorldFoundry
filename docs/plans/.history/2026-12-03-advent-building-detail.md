@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c48ce2945) | Plan: one Building detail checkbox for all the additions |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/594d0874e) | Advent: fitted fronts for days 3, 7 and 24 (outline from the painted art, real roofs, plaques on the medallions) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+c48ce2945	author	Will Norris
+c48ce2945	added	5
+c48ce2945	deleted	5
+c48ce2945	files	1
+c48ce2945	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 594d0874e	author	Will Norris
 594d0874e	added	4
 594d0874e	deleted	4

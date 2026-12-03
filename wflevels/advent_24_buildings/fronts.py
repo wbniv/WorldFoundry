@@ -136,19 +136,221 @@ def cross_gable(W: float, d: float, wall_v: float = 0.285) -> Fit:
     return fit
 
 
-KINDS = {3: 'stepped', 7: 'cross_gable', 24: 'gable_end'}
+import math
 
-# The blank medallion (or blank panel) of each art that the plaque hangs on: (u, v, half-width in u of the clear area).
-# layout.BODY's ph is derived from it, so the plaque sits on the art and not over a painted window (Will 2026-12-03: "MOVING").
-MEDALLION = {3: (0.5, 0.42, 0.15), 7: (0.5, 0.41, 0.17), 24: (0.5, 0.45, 0.18)}
+
+def low_roof(W: float, d: float, wall_h: float, rise: float = 0.7, inset: float = 0.6, top_v: float = 0.0,
+             glass: bool = False) -> Fit:
+    """Flat-topped art (2, 10, 11, 17, 19, 21, 22): the art covers the whole wall, and a low hip roof sits behind the painted
+    cornice instead of a generic slate gable. glass: the roof is vertex-coloured glazing, not the slate texture."""
+    fy = -d / 2
+    fit = Fit(wall_h, rise)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, top_v), (0, top_v)]))
+    _frustum(fit, W, d, fy, wall_h, rise, inset, glass)
+    return fit
+
+
+def _frustum(fit, W, d, fy, z0, rise, inset, glass=False, front_uv=None):
+    """A hip roof: the wall top rectangle rises to a smaller one. front_uv: UVs of the front slope when the art paints it."""
+    z1 = z0 + rise
+    a, b = W / 2, W / 2 - inset
+    y0, y1, y2, y3 = fy, fy + inset, fy + d - inset, fy + d
+    faces = [([(-a, y0, z0), (a, y0, z0), (b, y1, z1), (-b, y1, z1)], (0, -0.6, 0.8)),
+             ([(-a, y3, z0), (-b, y2, z1), (b, y2, z1), (a, y3, z0)], (0, 0.6, 0.8)),
+             ([(-a, y0, z0), (-b, y1, z1), (-b, y2, z1), (-a, y3, z0)], (-0.6, 0, 0.8)),
+             ([(a, y0, z0), (a, y3, z0), (b, y2, z1), (b, y1, z1)], (0.6, 0, 0.8)),
+             ([(-b, y1, z1), (b, y1, z1), (b, y2, z1), (-b, y2, z1)], (0, 0, 1))]
+    for k, (pts, outward) in enumerate(faces):
+        if k == 0 and front_uv is not None:
+            fit.facade.append((pts, front_uv, outward))
+        elif glass:
+            fit.solid.append((pts, 'glass', outward))
+        else:
+            fit.roof.append((pts, outward))
+
+
+def mansard(W: float, d: float, top_v: float = 0.13) -> Fit:
+    """Day 4: uniform scale (W high). The painted slate band with its dormers is the steep front slope of a mansard."""
+    fy = -d / 2
+    H = W
+    wall_h = (1 - top_v) * H
+    rise = top_v * H
+    fit = Fit(wall_h, rise)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, top_v), (0, top_v)]))
+    inset = 0.7
+    ub = (W / 2 - inset) / W
+    _frustum(fit, W, d, fy, wall_h, rise, inset, front_uv=[(0, top_v), (1, top_v), (0.5 + ub, 0.0), (0.5 - ub, 0.0)])
+    return fit
+
+
+def dome(cx, cy, z0, r, h, n=12, rings=4):
+    """A hemisphere-like dome as (points, outward) faces: rings of n-gons, a cap of triangles."""
+    faces = []
+    ring = lambda k: [(cx + r * math.cos(2 * math.pi * i / n) * math.cos(math.pi / 2 * k / rings),
+                       cy + r * math.sin(2 * math.pi * i / n) * math.cos(math.pi / 2 * k / rings),
+                       z0 + h * math.sin(math.pi / 2 * k / rings)) for i in range(n)]
+    for k in range(rings):
+        lo, hi = ring(k), ring(k + 1)
+        for i in range(n):
+            j = (i + 1) % n
+            mid = 2 * math.pi * (i + .5) / n
+            out = (math.cos(mid), math.sin(mid), 0.6)
+            if k == rings - 1:
+                faces.append(([lo[i], lo[j], (cx, cy, z0 + h)], out))
+            else:
+                faces.append(([lo[i], lo[j], hi[j], hi[i]], out))
+    return faces
+
+
+def _drum(cx, cy, z0, r, h, n=12):
+    faces = []
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+        mid = (a0 + a1) / 2
+        p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0)); p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1))
+        faces.append(([(p0[0], p0[1], z0), (p1[0], p1[1], z0), (p1[0], p1[1], z0 + h), (p0[0], p0[1], z0 + h)], (math.cos(mid), math.sin(mid), 0)))
+    return faces
+
+
+def domes(W: float, d: float, wall_h: float, spec, top_v: float = 0.0) -> Fit:
+    """Days 6, 15 and 22: a low roof and real domes. spec: [(u, radius_in_W, drum_h, dome_h)] placed on the roof, on the front's line."""
+    fit = low_roof(W, d, wall_h, rise=0.4, inset=0.5, top_v=top_v)
+    fy = -d / 2
+    top = wall_h + 0.4
+    for u, rr, drum_h, dome_h in spec:
+        cx, cy, r = (u - .5) * W, fy + max(rr * W + 0.5, d * .35), rr * W
+        for pts, out in _drum(cx, cy, top, r, drum_h):
+            fit.solid.append((pts, 'stone', out))
+        for pts, out in dome(cx, cy, top + drum_h, r, dome_h):
+            fit.solid.append((pts, 'gold', out))
+        fit.solid.append(([(cx - .06, cy - .06, top + drum_h + dome_h), (cx + .06, cy - .06, top + drum_h + dome_h),
+                           (cx + .06, cy + .06, top + drum_h + dome_h + .5), (cx - .06, cy + .06, top + drum_h + dome_h + .5)], 'gold', (0, -1, 0)))
+    fit.rise = 0.4 + max(dh + dm for _, _, dh, dm in spec) + 0.5
+    return fit
+
+
+def arched(W: float, d: float, wall_h: float, arc: float = 0.88, n: int = 10, edge_v: float = 0.15, top_v: float = 0.04) -> Fit:
+    """Day 12: the art's top is a shallow arch (a train shed): a front plate with an arched top, a barrel roof behind it."""
+    fy = -d / 2
+    fit = Fit(wall_h, arc)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, edge_v), (0, edge_v)]))
+    xs = [-W / 2 + W * i / n for i in range(n + 1)]
+    zs = [wall_h + arc * (1 - (2 * x / W) ** 2) for x in xs]
+    for i in range(n):
+        x0, x1, z0, z1 = xs[i], xs[i + 1], zs[i], zs[i + 1]
+        u0, u1 = 0.5 + x0 / W, 0.5 + x1 / W
+        v0 = edge_v - (edge_v - top_v) * (1 - (2 * x0 / W) ** 2)
+        v1 = edge_v - (edge_v - top_v) * (1 - (2 * x1 / W) ** 2)
+        fit.facade.append(_quad([(x0, fy, wall_h), (x1, fy, wall_h), (x1, fy, z1), (x0, fy, z0)], (0, -1, 0), [(u0, edge_v), (u1, edge_v), (u1, v1), (u0, v0)]))
+        # the barrel roof behind the plate
+        mid = (x0 + x1) / 2
+        out = (-(mid / (W / 2)) * 0.6, 0, 0.8)
+        fit.roof.append(([(x0, fy + 0.3, z0), (x1, fy + 0.3, z1), (x1, fy + d, z1), (x0, fy + d, z0)], out))
+    return fit
+
+
+def pagoda(W: float, d: float, top_v: float = 0.15) -> Fit:
+    """Day 14: the art is a red four-storey front under one curved hip roof with upturned corners. Uniform scale (W high)."""
+    fy = -d / 2
+    H = W
+    wall_h = (1 - top_v) * H
+    rise = top_v * H
+    fit = Fit(wall_h, rise + 0.2 + 0.7 + 0.5 * 0)    # the roof, then the finials
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, top_v), (0, top_v)]))
+    # curved hip roof: eaves overhang 0.55 m, the ridge a short line, the surface concave, the corners turned up
+    N = 10
+    a, b = W / 2 + 0.55, d / 2 + 0.55
+    ra = a * 0.35                                     # half the ridge length
+    top = wall_h + rise + 0.2
+    z_at = lambda x, y: wall_h - 0.05 + (top - wall_h) * (1 - min(1.0, max((abs(x) - ra) / (a - ra), abs(y) / b))) ** 1.7 \
+        + 1.1 * (abs(x) / a) ** 4 * (abs(y) / b) ** 2
+    grid = [[(-a + 2 * a * i / N, -b + 2 * b * j / N) for i in range(N + 1)] for j in range(N + 1)]
+    for j in range(N):
+        for i in range(N):
+            q = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
+            p3 = [(x, y, z_at(x, y)) for x, y in q]
+            cx, cy = sum(x for x, _ in q) / 4, sum(y for _, y in q) / 4
+            out = (cx / a * .5, cy / b * .5, 0.85)
+            fit.solid.append(([p3[0], p3[1], p3[2]], 'slate', out))
+            fit.solid.append(([p3[0], p3[2], p3[3]], 'slate', out))
+    # ridge finials: a gold post at each end of the ridge
+    for sx in (-1, 1):
+        fit.solid.append(([(sx * ra - .1, -.1, top - .1), (sx * ra + .1, -.1, top - .1), (sx * ra + .1, .1, top + .7), (sx * ra - .1, .1, top + .7)], 'gold', (0, -1, 0)))
+    return fit
+
+
+def gatehouse(W: float, d: float, wall_v: float = 0.10, tower_u: float = 0.17) -> Fit:
+    """Day 9: the art is a square gatehouse, a crenellated curtain between two taller square towers, with an arched door."""
+    fy = -d / 2
+    H = W
+    wall_h = (1 - wall_v) * H
+    fit = Fit(wall_h, 0.98 * H + 0.5 - wall_h)       # the tower tops and their merlons
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
+    tw = tower_u * W
+    th = 0.98 * H
+    for sx in (-1, 1):
+        x0, x1 = (sx * (W / 2 - tw), sx * W / 2) if sx > 0 else (-W / 2, -(W / 2 - tw))
+        # the tower rises above the curtain: front, top and sides (the front takes the art's tower top)
+        u0, u1 = (0.5 + x0 / W), (0.5 + x1 / W)
+        fit.facade.append(_quad([(x0, fy, wall_h), (x1, fy, wall_h), (x1, fy, th), (x0, fy, th)], (0, -1, 0), [(u0, wall_v), (u1, wall_v), (u1, 0.02), (u0, 0.02)]))
+        fit.solid += [([(x0, fy, th), (x1, fy, th), (x1, fy + d, th), (x0, fy + d, th)], 'stone', (0, 0, 1)),
+                      ([(x0, fy, wall_h), (x0, fy + d, wall_h), (x0, fy + d, th), (x0, fy, th)], 'wall', (-1, 0, 0)),
+                      ([(x1, fy, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x1, fy, th)], 'wall', (1, 0, 0)),
+                      ([(x0, fy + d, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x0, fy + d, th)], 'wall', (0, 1, 0))]
+        for k in range(3):                              # merlons on the tower top
+            mx = x0 + (k + 0.5) * (x1 - x0) / 3
+            fit.solid.append(([(mx - .25, fy + .1, th), (mx + .25, fy + .1, th), (mx + .25, fy + .1, th + .5), (mx - .25, fy + .1, th + .5)], 'stone', (0, -1, 0)))
+    # the curtain top between the towers: a flat roof with merlons along the front
+    fit.solid.append(([(-W / 2 + tw, fy, wall_h), (W / 2 - tw, fy, wall_h), (W / 2 - tw, fy + d, wall_h), (-W / 2 + tw, fy + d, wall_h)], 'stone', (0, 0, 1)))
+    return fit
+
+
+KINDS = {1: 'gable_end', 2: 'low_roof', 3: 'stepped', 4: 'mansard', 6: 'domes', 7: 'cross_gable', 8: 'gable_end', 9: 'gatehouse',
+         10: 'low_roof', 11: 'low_roof', 12: 'arched', 14: 'pagoda', 15: 'domes', 17: 'low_roof', 19: 'low_roof', 21: 'low_roof',
+         22: 'domes', 24: 'gable_end'}
+TOP_V = {6: 0.2}                                   # art rows above the wall that are painted roof (replaced by real domes)
+PEAK_U = {1: 0.5, 8: 0.5, 24: 0.37}
+EAVE_V = {1: 0.12, 8: 0.15, 24: 0.19}
+DOMES = {6: [(0.5, 0.12, 0.5, 1.0), (0.06, 0.04, 0.3, 0.45), (0.94, 0.04, 0.3, 0.45), (0.27, 0.05, 0.3, 0.55), (0.73, 0.05, 0.3, 0.55)],
+         15: [(0.5, 0.17, 0.4, 1.4)], 22: [(0.5, 0.10, 0.3, 0.9)]}
+GLASS = (17,)
+
+# The blank medallion (or blank panel) each plaque hangs on: (u, v, clear half-width in u). layout.BODY's ph is derived from it
+# (medallion_z), so the plaque sits on the art and not over a painted window (Will 2026-12-03: "MOVING").
+MEDALLION = {1: (0.5, 0.5, 0.2), 2: (0.5, 0.42, 0.11), 3: (0.5, 0.42, 0.15), 4: (0.5, 0.43, 0.12), 6: (0.5, 0.40, 0.12), 7: (0.5, 0.41, 0.17),
+             8: (0.5, 0.48, 0.14), 9: (0.5, 0.38, 0.11), 10: (0.5, 0.27, 0.11), 11: (0.5, 0.62, 0.15), 12: (0.5, 0.42, 0.10),
+             14: (0.5, 0.53, 0.15), 15: (0.5, 0.33, 0.12), 17: (0.5, 0.37, 0.10), 19: (0.5, 0.20, 0.07), 21: (0.5, 0.33, 0.15),
+             22: (0.5, 0.50, 0.10), 24: (0.5, 0.45, 0.18)}
 
 
 def medallion_z(n: int, W: float, wall_h: float) -> float:
     """The height above the ground of door n's medallion centre."""
     u, v, _ = MEDALLION[n]
-    if KINDS[n] == 'gable_end':
-        return wall_h + (0.19 - v) * wall_h / (1 - 0.19)
-    return (1 - v) * W
+    kind = KINDS[n]
+    if kind == 'gable_end':
+        eave = EAVE_V[n]
+        return wall_h + (eave - v) * wall_h / (1 - eave)
+    if kind in ('stepped', 'cross_gable'):
+        return (1 - v) * W
+    if kind == 'mansard':
+        return (1 - v) * W
+    if kind in ('pagoda', 'gatehouse'):
+        return (1 - v) * W
+    if kind == 'arched':
+        return (1 - v) / (1 - 0.15) * wall_h
+    if kind == 'domes' and n in TOP_V:
+        return (1 - v) * W
+    return (1 - v) * wall_h                                          # the art covers the whole wall
 
 
 def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
@@ -156,5 +358,17 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
     if kind == 'stepped':
         return stepped(W, d)
     if kind == 'gable_end':
-        return gable_end(W, d, wall_h)
-    return cross_gable(W, d)
+        return gable_end(W, d, wall_h, EAVE_V[n], PEAK_U[n])
+    if kind == 'cross_gable':
+        return cross_gable(W, d)
+    if kind == 'low_roof':
+        return low_roof(W, d, wall_h, glass=n in GLASS)
+    if kind == 'mansard':
+        return mansard(W, d)
+    if kind == 'domes':
+        return domes(W, d, wall_h, DOMES[n], TOP_V.get(n, 0.0))
+    if kind == 'arched':
+        return arched(W, d, wall_h)
+    if kind == 'pagoda':
+        return pagoda(W, d)
+    return gatehouse(W, d)
