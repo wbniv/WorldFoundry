@@ -1,7 +1,9 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1a8a32ff3) | Plan: yak head and fur, rebased hashes, the bundle and the checks on the merged tree |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a22557f12) | Plan index: link the Gompa layout 2 plan's commit |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ffccf9b14) | Plan: Cloudgate Gompa layout 2 and walker paths, with a live 3D mockup |
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b70f3ab0a) | Plan index: the yak head and fur |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2197f72b2) | Plan index: the yak gait study |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/70982bdad) | Update plan index with missing committed plans |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1cbb075b7) | Plans index: add Lantern Bridge |
@@ -98,6 +100,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+1a8a32ff3	author	Will Norris
+1a8a32ff3	added	1
+1a8a32ff3	deleted	1
+1a8a32ff3	files	1
+1a8a32ff3	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 a22557f12	author	Will Norris
 a22557f12	added	1
 a22557f12	deleted	1
@@ -108,6 +115,11 @@ ffccf9b14	added	1
 ffccf9b14	deleted	0
 ffccf9b14	files	1
 ffccf9b14	body	The shipped Gompa scales its caravan, pack yak and villagers in and out\nbecause none of them has anywhere to go; it buries three of its nine\nhouses in the terrace above them and its cloud sea is an opaque disc.\n\nLayout 2, as placeholder blocks in a generated WebGL mockup:\n- village terraces T1-T5 in the concept's lower left, 24 house sites in a\n  fixed placement order behind a live Houses setting (0-24, default 14),\n  changed through a Level Settings form replica\n- gatehouse, spiral tunnel inside the pillar and a stable well, so the\n  caravan crosses the bridge into the rock and comes up into its stalls\n- door and well portals instead of scaling; trip-level daylight gating\n- translucent cloud layers over an opaque floor\n- Still view fitted to the concept painting (dial 11.7 %, as painted)\n\nbuild_mockup.py runs twelve checks (supported, unobstructed routes; no\nburied houses; no walkers touching at any Houses value; portal depth;\nshow windows; grades; framing); all pass. capture.py renders the PNGs\nfrom the live page, waiting on its frame-ready promise.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
+b70f3ab0a	author	Will Norris
+b70f3ab0a	added	1
+b70f3ab0a	deleted	0
+b70f3ab0a	files	1
+b70f3ab0a	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 2197f72b2	author	Will Norris
 2197f72b2	added	1
 2197f72b2	deleted	0

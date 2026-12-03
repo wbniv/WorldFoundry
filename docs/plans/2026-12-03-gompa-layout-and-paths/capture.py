@@ -27,7 +27,9 @@ PAGES = {
     'view-xray': {'view': 'xray', 't': 128, 'mode': 'xray'},
     'view-stable': {'view': 'stable', 't': 200},
     'view-village': {'view': 'village', 't': 150},
+    'view-kora': {'view': 'kora', 't': 236},
     'houses-form': {'view': 'concept', 't': 150, 'settings': 1, 'houses': 6},
+    'wheels-form': {'view': 'kora', 't': 236, 'settings': 1, 'wheels': 250, 'focus': 4},
     'before-top': {'layout': 'old', 'view': 'top', 't': 100},
 }
 # Picture-only shots (1440x810, as the TV sees it), composed into comparison sheets below
@@ -40,9 +42,17 @@ PICTURES = {
     'p-h6': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'houses': 6},
     'p-h14': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'houses': 14},
     'p-h24': {'view': 'village', 't': 150, 'labels': 0, 'hidden': 0, 'houses': 24},
+    'p-w0': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'wheels': 0},
+    'p-w108': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'wheels': 108},
+    'p-w250': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'wheels': 250},
+    'p-w500': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'wheels': 500},
+    'p-cloud-t': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'paths': 0, 'cloud': 0},
+    'p-cloud-o': {'view': 'concept', 't': 150, 'labels': 0, 'hidden': 0, 'paths': 0, 'cloud': 1},
+    'p-cloud-bt': {'view': 'bridge', 't': 88, 'labels': 0, 'hidden': 0, 'paths': 0, 'cloud': 0},
+    'p-cloud-bo': {'view': 'bridge', 't': 88, 'labels': 0, 'hidden': 0, 'paths': 0, 'cloud': 1},
 }
 RESET = {'layout': 'new', 'mode': 'solid', 'labels': 1, 'paths': 1, 'hidden': 1, 'route': 0, 'flags': 1, 'night': 0,
-         'speed': 0, 'settings': 0, 'capture': 0, 'houses': 14}
+         'speed': 0, 'settings': 0, 'capture': 0, 'houses': 14, 'wheels': 108, 'cloud': 0, 'focus': 3}
 
 
 def font(size, bold=False):
@@ -115,9 +125,19 @@ def main():
                    2, 712, 400, 'The bridge view: concept and layout 2', HERE / 'compare-bridge.png')
     total += sheet([(shots['p-h0'], 'Houses 0: the monastery, the stair, the byre and the empty terraces'),
                     (shots['p-h6'], 'Houses 6: sites 1–6, the heart of the village'),
-                    (shots['p-h14'], 'Houses 14 (default): every site the Still view sees'),
-                    (shots['p-h24'], 'Houses 24 (maximum), from the village view: the west terraces and T1 fill')],
+                    (shots['p-h14'], 'Houses 14 (default): the Still view frames all fourteen'),
+                    (shots['p-h24'], 'Houses 24 (maximum), from the village view: the far terraces fill')],
                    2, 712, 400, 'The Houses setting: the next site appears or goes, the rest never move', HERE / 'houses-range.png')
+    total += sheet([(shots['p-w0'], 'Prayer wheels 0: no galleries'),
+                    (shots['p-w108'], 'Prayer wheels 108 (default): the courtyard front, the chorten ring, the west kora'),
+                    (shots['p-w250'], 'Prayer wheels 250: the whole kora and both courtyard rows, then lane C'),
+                    (shots['p-w500'], 'Prayer wheels 500 (maximum): both sides of the village lanes')],
+                   2, 712, 400, 'The Prayer wheels setting: slots fill in a fixed order, the rest never move', HERE / 'wheels-range.png')
+    total += sheet([(shots['p-cloud-t'], 'Cloud sea: Translucent (default): mist layers over a deeper floor'),
+                    (shots['p-cloud-o'], 'Cloud sea: Opaque: one solid sea, as the level ships'),
+                    (shots['p-cloud-bt'], 'Translucent, from the bridge view: the cliff fades into the mist'),
+                    (shots['p-cloud-bo'], 'Opaque, from the bridge view: the cliff stands in a white floor')],
+                   2, 712, 400, 'The Cloud sea setting, for evaluation on the TV', HERE / 'cloud-setting.png')
     for p in sorted(HERE.glob('*.png')):
         print(f'{p.name}: {p.stat().st_size / 1024:.0f} KB')
     print(f'PNG total {total / 1024 / 1024:.2f} MB')

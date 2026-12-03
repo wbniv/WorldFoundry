@@ -28,7 +28,8 @@ COL = {
     'rock': '#8b837a', 'rockdark': '#6e675f', 'earth': '#a39069', 'grass': '#8f9a5a', 'wall': '#b7ab97',
     'court': '#d3c5aa', 'stone': '#c9bfae', 'white': '#efe9dc', 'roofred': '#8c2f2a', 'darkred': '#73231f',
     'gold': '#d8a52e', 'wood': '#86603b', 'darkwood': '#4e3626', 'black': '#0d0d0f', 'snow': '#f4f6fa',
-    'cream': '#f6f1e2', 'water': '#9cc8ea', 'glow': '#f2b84a',
+    'cream': '#f6f1e2', 'water': '#9cc8ea', 'glow': '#f2b84a', 'grass2': '#8fa45c', 'shrub': '#6f8a3c',
+    'shrubred': '#b0503e', 'chorten': '#f3efe6',
 }
 
 
@@ -38,30 +39,92 @@ def sm(u):
 
 
 # ---- scene: placeholder geometry plus the volumes the checks need ---------------------------------------------------
+def rect_xy(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def flat(poly):
+    return [round(c, 3) for pt in poly for c in pt]
+
+
+def unflat(f):
+    return [(f[i], f[i + 1]) for i in range(0, len(f), 2)]
+
+
+def ear_clip(poly):
+    """Triangles (index triples) covering a simple polygon, for drawing its top."""
+    n = len(poly)
+    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n))
+    idx = list(range(n)) if area > 0 else list(range(n))[::-1]
+    tris = []
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    def inside_tri(pt, a, b, c):
+        return cross(a, b, pt) >= 0 and cross(b, c, pt) >= 0 and cross(c, a, pt) >= 0
+    guard = 0
+    while len(idx) > 3 and guard < 10000:
+        guard += 1
+        for k in range(len(idx)):
+            i0, i1, i2 = idx[k - 1], idx[k], idx[(k + 1) % len(idx)]
+            a, b, c = poly[i0], poly[i1], poly[i2]
+            if cross(a, b, c) <= 1e-9:
+                continue
+            if any(inside_tri(poly[j], a, b, c) for j in idx if j not in (i0, i1, i2)):
+                continue
+            tris.append([i0, i1, i2])
+            idx.pop(k)
+            break
+        else:
+            break
+    if len(idx) == 3:
+        tris.append(idx[:])
+    return tris
+
+
 class Scene:
     def __init__(self):
         self.boxes = []        # [x0, y0, z0, x1, y1, z1, top colour, side colour, flags, house]  flags: 1 solid, 2 no outline;
         #                        house: 0, or the site number (1-24) of the house it belongs to (the Houses setting)
+        self.prisms = []       # [flat outline, z0, z1, top colour, side colour, flags, house, top triangles]
         self.grp = 0           # the house group new geometry goes into
         self.discs = []        # [x, y, z, r, colour, n]: a disc facing -Y (the dial)
         self.quads = []        # [[12 floats], colour]
-        self.carve = []        # openings walkers may pass through (doorways, the well, the gatehouse passage)
-        self.floors = []       # floors inside openings, for the support check: (x0, y0, x1, y1, z)
-        self.labels = []       # [text, x, y, z, size]
-        self.portals = []      # [x0, y0, z0, x1, y1, z1, name]
+        self.carve = []        # openings walkers may pass through: (outline, z0, z1)
+        self.floors = []       # floors inside openings, for the support check: (outline, z)
+        self.labels = []       # [text, x, y, z, size, house]
+        self.portals = []      # [flat outline, z0, z1, name, house]
         self.zones = []        # [x0, y0, z0, x1, y1, z1, colour]: translucent marker volumes (the shipped layout)
 
     def box(self, x0, y0, z0, x1, y1, z1, top, side=None, solid=True, outline=True):
         self.boxes.append([round(v, 3) for v in (x0, y0, z0, x1, y1, z1)] + [top, side or top, (1 if solid else 0) | (0 if outline else 2),
                                                                            self.grp])
 
+    def prism(self, poly, z0, z1, top, side=None, solid=True, outline=True):
+        self.prisms.append([flat(poly), round(z0, 3), round(z1, 3), top, side or top, (1 if solid else 0) | (0 if outline else 2),
+                            self.grp, ear_clip(poly)])
+        return poly
+
+    def obox(self, cx, cy, yaw, u0, v0, u1, v1, z0, z1, top, side=None, solid=True, outline=True):
+        """A box in a turned frame (centre cx, cy; heading yaw degrees; local u along the front, v toward the back)."""
+        poly = [NL.local_xy(cx, cy, yaw, u, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+        return self.prism(poly, z0, z1, top, side, solid, outline)
+
     def recess(self, x0, y0, z0, x1, y1, z1, name=None, carve_pad=0.0):
         """A dark opening: drawn black, not solid, and carved out for the checks."""
         self.box(x0, y0, z0, x1, y1, z1, 'black', solid=False, outline=False)
-        self.carve.append((x0 - carve_pad, y0 - carve_pad, z0 - 0.05, x1 + carve_pad, y1 + carve_pad, z1))
-        self.floors.append((x0, y0, x1, y1, z0))
+        self.carve.append((rect_xy(x0 - carve_pad, y0 - carve_pad, x1 + carve_pad, y1 + carve_pad), z0 - 0.05, z1))
+        self.floors.append((rect_xy(x0, y0, x1, y1), z0))
         if name:
-            self.portals.append([x0, y0, z0, x1, y1, z1, name, self.grp])
+            self.portals.append([flat(rect_xy(x0, y0, x1, y1)), z0, z1, name, self.grp])
+
+    def orecess(self, cx, cy, yaw, u0, v0, u1, v1, z0, z1, name=None):
+        poly = self.obox(cx, cy, yaw, u0, v0, u1, v1, z0, z1, 'black', solid=False, outline=False)
+        self.carve.append((poly, z0 - 0.05, z1))
+        self.floors.append((poly, z0))
+        if name:
+            self.portals.append([flat(poly), z0, z1, name, self.grp])
 
     def label(self, text, x, y, z, size=1):
         self.labels.append([text, round(x, 2), round(y, 2), round(z, 2), size, self.grp])
@@ -80,21 +143,30 @@ class Scene:
                                colours[(i - 1) % 5]])
 
 
-def house(S, name, cx, cy, w, d, h, z, door='S', walls='white', roof='roofred', windows=True):
-    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2
-    S.box(x0, y0, z, x1, y1, z + h, walls)
-    S.box(x0 - .02, y0 - .02, z + h - .55, x1 + .02, y1 + .02, z + h - .1, 'darkred', solid=False, outline=False)
-    S.box(x0 - .3, y0 - .3, z + h, x1 + .3, y1 + .3, z + h + .35, roof)
+def house(S, h, door='S', walls='white', roof='roofred', windows=True):
+    """A house (or the byre) in its own turned frame: walls, the dark-red band under the eaves, a flat roof, a dark
+    doorway on its front (local -v) face and lit windows on every face (so a house seen from behind still reads)."""
+    name, typ, cx, cy, yaw, w, d, hh, z = h
+    S.obox(cx, cy, yaw, -w / 2, -d / 2, w / 2, d / 2, z, z + hh, walls)
+    S.obox(cx, cy, yaw, -w / 2 - .02, -d / 2 - .02, w / 2 + .02, d / 2 + .02, z + hh - .55, z + hh - .1, 'darkred', solid=False, outline=False)
+    S.obox(cx, cy, yaw, -w / 2 - .3, -d / 2 - .3, w / 2 + .3, d / 2 + .3, z + hh, z + hh + .35, roof)
     if door == 'S':
-        S.recess(cx - .45, y0 - .04, z, cx + .45, y0 + 1.3, z + 1.9, name)
-        if windows:
-            for dx in (-w * .3, w * .3):
-                S.box(cx + dx - .25, y0 - .05, z + h * .55, cx + dx + .25, y0, z + h * .55 + .55, 'glow', solid=False, outline=False)
-            if h > 3.2:                                 # an upper window on the taller houses
-                S.box(cx - .25, y0 - .05, z + h - 1.15, cx + .25, y0, z + h - .7, 'glow', solid=False, outline=False)
+        S.orecess(cx, cy, yaw, -.45, -d / 2 - .04, .45, -d / 2 + 1.3, z, z + 1.9, name)
     elif door == 'B':                                   # the byre: a wide door, deep enough for the whole pack yak
-        S.recess(cx - .7, y0 - .04, z, cx + .7, y0 + 2.6, z + 2.0, name)
-    S.label(name, cx, y0, z + h + .9, 0)
+        S.orecess(cx, cy, yaw, -.7, -d / 2 - .04, .7, -d / 2 + 2.6, z, z + 2.0, name)
+    if windows:
+        wz = z + hh * .55
+        for du in (-w * .3, w * .3):
+            S.obox(cx, cy, yaw, du - .25, -d / 2 - .05, du + .25, -d / 2, wz, wz + .55, 'glow', solid=False, outline=False)
+            S.obox(cx, cy, yaw, du - .22, d / 2, du + .22, d / 2 + .05, wz, wz + .5, 'glow', solid=False, outline=False)
+        for su in (-1, 1):
+            S.obox(cx, cy, yaw, su * w / 2 - (.05 if su > 0 else 0) + (0 if su > 0 else -.05), -.22,
+                   su * w / 2 + (.05 if su > 0 else 0), .22, wz, wz + .5, 'glow', solid=False, outline=False)
+        if hh > 3.6:                                    # an upper floor on the tall houses
+            for du in (-w * .3, w * .3):
+                S.obox(cx, cy, yaw, du - .25, -d / 2 - .05, du + .25, -d / 2, z + hh - 1.25, z + hh - .75, 'glow', solid=False, outline=False)
+    lx, ly = NL.local_xy(cx, cy, yaw, 0, -d / 2)
+    S.label(name, lx, ly, z + hh + .9, 0)
 
 
 def stair_flight(S, xa, xb, y0, y1, zb, base, steps, rise, tread, parapet=True):
@@ -107,15 +179,43 @@ def stair_flight(S, xa, xb, y0, y1, zb, base, steps, rise, tread, parapet=True):
             S.box(min(a, b2), y0 - .14, top, max(a, b2), y0, top + .75, 'white', solid=True, outline=False)
 
 
-def step_flight(S, x0, x1, ya, yb, za, zb):
-    n = max(1, round((za - zb) / 0.32))
-    rise, tread = (za - zb) / n, abs(yb - ya) / n
-    for i in range(n):
-        y_hi, y_lo = ya - tread * i, ya - tread * (i + 1)
-        S.box(x0, y_lo, zb, x1, y_hi, za - rise * (i + 1), 'stone', 'wall')
+def lane_flight(S, a, b, hw=0.5):
+    """A flight of steps from lane point a down (or up) to b: n steps of the rise STEP_RISE standing on the lower level."""
+    top, bot = (a, b) if a[2] > b[2] else (b, a)
+    n = max(1, round((top[2] - bot[2]) / NL.STEP_RISE))
+    rise = (top[2] - bot[2]) / n
+    L = math.hypot(bot[0] - top[0], bot[1] - top[1])
+    ux, uy = (bot[0] - top[0]) / L, (bot[1] - top[1]) / L
+    nx, ny = -uy, ux
+    tread = L / n
+    for i in range(n - 1):
+        s0, s1 = tread * i, tread * (i + 1)
+        poly = [(top[0] + ux * s0 + nx * hw, top[1] + uy * s0 + ny * hw), (top[0] + ux * s1 + nx * hw, top[1] + uy * s1 + ny * hw),
+                (top[0] + ux * s1 - nx * hw, top[1] + uy * s1 - ny * hw), (top[0] + ux * s0 - nx * hw, top[1] + uy * s0 - ny * hw)]
+        S.prism(poly, bot[2] - .02, top[2] - rise * (i + 1), 'stone', 'wall', outline=False)
 
 
-def monastery(S, stable, wheel_row_to=None):
+def flight_outline(a, b, hw=0.5):
+    top, bot = (a, b) if a[2] > b[2] else (b, a)
+    L = math.hypot(bot[0] - top[0], bot[1] - top[1])
+    ux, uy = (bot[0] - top[0]) / L, (bot[1] - top[1]) / L
+    nx, ny = -uy, ux
+    return [(top[0] + nx * hw, top[1] + ny * hw), (bot[0] + nx * hw, bot[1] + ny * hw), (bot[0] - nx * hw, bot[1] - ny * hw),
+            (top[0] - nx * hw, top[1] - ny * hw)]
+
+
+def chorten(S, cx, cy, z):
+    """A stupa: two square steps, a dome, the harmika and a gilded spire."""
+    S.box(cx - 1.3, cy - 1.3, z, cx + 1.3, cy + 1.3, z + 1.0, 'chorten')
+    S.box(cx - 1.0, cy - 1.0, z + 1.0, cx + 1.0, cy + 1.0, z + 1.6, 'chorten')
+    S.prism([(cx + .95 * math.cos(k * math.pi / 4 + math.pi / 8), cy + .95 * math.sin(k * math.pi / 4 + math.pi / 8)) for k in range(8)],
+            z + 1.6, z + 3.0, 'chorten')
+    S.box(cx - .45, cy - .45, z + 3.0, cx + .45, cy + .45, z + 3.5, 'gold')
+    S.box(cx - .17, cy - .17, z + 3.5, cx + .17, cy + .17, z + 5.6, 'gold')
+    S.box(cx - .5, cy - .5, z + 5.6, cx + .5, cy + .5, z + 5.75, 'gold', solid=False)
+
+
+def monastery(S, stable, wheel_row_to=None, wheel_row=True):
     """The shipped monastery top: courtyard, hall, gate tower, dial, doors, horns, wheel row and the stable."""
     z = OLD.COURT_Z
     x0, y0, x1, y1 = OLD.COURT
@@ -141,9 +241,10 @@ def monastery(S, stable, wheel_row_to=None):
     for name, (bx, by, bz, way) in OLD.HORNS.items():
         xa, xb = (bx, bx + way * OLD.HORN_LEN * OLD.HORN_REST)
         S.box(min(xa, xb), by - .12, bz - .12, max(xa, xb), by + .12, bz + .12, 'gold', solid=False, outline=False)
-    wx0, wy, wz = OLD.COURT_WHEELS[0]
-    wx1 = OLD.COURT_WHEELS[-1][0] if wheel_row_to is None else wheel_row_to
-    S.box(wx0 - .34, wy - .35, wz, wx1 + .34, wy + .35, wz + 1.12, 'darkwood', 'roofred')
+    if wheel_row:
+        wx0, wy, wz = OLD.COURT_WHEELS[0]
+        wx1 = OLD.COURT_WHEELS[-1][0] if wheel_row_to is None else wheel_row_to
+        S.box(wx0 - .34, wy - .35, wz, wx1 + .34, wy + .35, wz + 1.12, 'darkwood', 'roofred')
     # the stable
     sx0, sy0, sx1, sy1 = stable
     S.box(sx0, sy1 - .4, z, sx1, sy1, z + 3.0, 'wood')
@@ -170,25 +271,36 @@ def build_new():
         S.box(x0, y0, z0, x1, y1, z1, c)
     for x0, y0, x1, y1, z0, z1 in NL.SNOWCAPS:
         S.box(x0, y0, z0, x1, y1, z1, 'snow')
-    for name, x0, y0, x1, y1, top in NL.TERRACES:
-        S.box(x0, y0, NL.BASE, x1, y1, top, 'grass', 'wall')
+    for k, (name, z, front, back) in enumerate(NL.BANDS):
+        S.prism(NL.BAND_POLY[name], NL.BASE, z, 'grass' if k % 2 == 0 else 'grass2', 'wall')
+    for x0, y0, x1, y1, z0, z1, c in NL.VILLAGE_ROCK:
+        S.box(x0, y0, z0, x1, y1, z1, c)
     for (xa, xb, y0, y1, zb) in NL.FLIGHTS:
         stair_flight(S, xa, xb, y0, y1, zb, NL.STAIR_BASE, NL.STAIR_STEPS, NL.STAIR_RISE, NL.STAIR_TREAD)
     for k, (x0, x1, y0, y1, z) in enumerate(NL.LANDINGS):
         S.box(x0, y0, NL.STAIR_BASE, x1, y1, z + .001, 'stone', 'wall')
         if k:
             S.box(x0, y0 - .14, z, x1, y0, z + .75, 'white', outline=False)
-    for f in NL.STEP_FLIGHTS:
-        step_flight(S, *f)
+    for a, b, ln in NL.LANE_SEGS:
+        if NL.is_flight(a, b):
+            lane_flight(S, a, b)
+    for cx, cy, z, L, hd in NL.WALLS:
+        S.obox(cx, cy, hd, -L / 2, -.12, L / 2, .12, z, z + .5, 'stone', 'wall', outline=False)
+    for kind, x, y, z, w, d, h, hd in NL.DECOR:
+        if kind == 'boulder':
+            S.obox(x, y, hd, -w / 2, -d / 2, w / 2, d / 2, z - .1, z + h, 'rockdark', 'rock')
+        else:
+            S.prism([(x + w / 2 * math.cos(k * math.pi / 3 + hd), y + w / 2 * math.sin(k * math.pi / 3 + hd)) for k in range(6)],
+                    z, z + h, 'shrubred' if int(x * 10) % 3 == 0 else 'shrub', outline=False)
     for k, h in enumerate(NL.HOUSES):
         S.grp = k + 1
-        house(S, *h)
+        house(S, h)
     S.grp = 0
-    name, cx, cy, w, d, h, z = NL.BYRE
-    house(S, name, cx, cy, w, d, h, z, door='B', walls='darkwood', roof='wood', windows=False)
+    house(S, NL.BYRE, door='B', walls='darkwood', roof='wood', windows=False)
     for x, y, z, hgt in NL.FLAG_POLES:
         S.box(x - .07, y - .07, z, x + .07, y + .07, z + hgt, 'darkwood', solid=False, outline=False)
-    monastery(S, NL.STABLE)
+    chorten(S, NL.CHORTEN[0], NL.CHORTEN[1], NL.COURT_Z)
+    monastery(S, NL.STABLE, wheel_row=False)
     # the hall's west door, the stable's stalls and the well
     hx, hy = NL.HALL_WEST_DOOR
     S.recess(hx - 1.0, hy - .04, NL.COURT_Z, hx + 1.0, hy + 2.6, NL.COURT_Z + 2.6, 'Hall west door')
@@ -196,9 +308,9 @@ def build_new():
         S.box(sx - .05, 7.6, NL.COURT_Z, sx + .05, 9.6, NL.COURT_Z + 1.2, 'darkwood')
     wx0, wy0, wx1, wy1, wz0, wz1 = NL.WELL
     S.box(wx0, wy0, wz1 - .02, wx1, wy1, wz1 + .025, 'black', solid=False, outline=False)
-    S.carve.append((wx0, wy0, wz0 - .05, wx1, wy1, wz1 + .1))
-    S.carve.append((19.0, -0.4, wz0 - .05, 23.0, wy0 + .1, wz0 + 2.0))    # the passage at the well's foot, into the tunnel
-    S.portals.append([wx0, wy0, wz1, wx1, wy1, wz1 + .05, 'Stable well'])
+    S.carve.append((rect_xy(wx0, wy0, wx1, wy1), wz0 - .05, wz1 + .1))
+    S.carve.append((rect_xy(19.0, -0.4, 23.0, wy0 + .1), wz0 - .05, wz0 + 2.0))    # the passage at the well's foot, into the tunnel
+    S.portals.append([flat(rect_xy(wx0, wy0, wx1, wy1)), wz1, wz1 + .05, 'Stable well', 0])
     n = 6
     for i in range(n):      # the well's steps, for the checks (out of sight under the floor)
         ya, yb = wy0 + (wy1 - wy0) * i / n, wy0 + (wy1 - wy0) * (i + 1) / n
@@ -229,8 +341,11 @@ def build_new():
     for text, x, y, z in (('Gate tower and dial (unchanged)', 7.0, 11.3, 33.5), ('Courtyard (unchanged)', 7.0, 3.0, 18.6),
                           ('Stable: stalls and tunnel well', 19.0, 3.0, 22.3), ('Gatehouse: tunnel mouth', 25.2, -1.7, 8.6),
                           ('Gorge bridge, 18 m', 36.0, 0.5, 5.6), ('Far gate: the road beyond', 47.0, 0.5, 9.0),
-                          ('Switchback stair, 4 flights', -9.0, -5.4, 17.0), ('Village terraces T1–T5', -30.0, -16.0, 9.0),
-                          ('Byre: the pack yak', NL.BYRE[1], NL.BYRE[2] - 1.6, 11.6), ('Hall west door', NL.HALL_WEST_DOOR[0], NL.HALL_WEST_DOOR[1], 21.6),
+                          ('Switchback stair, 4 flights', -9.0, -5.4, 17.0), ('Village: terrace pieces at nine heights', -30.0, -20.0, 9.0),
+                          ('Byre: the pack yak', NL.BYRE[2], NL.BYRE[3] - 1.6, 11.6), ('Hall west door', NL.HALL_WEST_DOOR[0], NL.HALL_WEST_DOOR[1], 21.6),
+                          ('Chorten in its ring of prayer wheels', NL.CHORTEN[0], NL.CHORTEN[1], 25.2),
+                          ('Kora: the circuit round the hall and chorten', -1.2, 15.0, 21.4),
+                          ('Prayer-wheel gallery, two rows', 11.0, -0.1, 20.4),
                           ('Spiral tunnel inside the rock', 13.0, 1.0, 10.0), ('Water wheel', 25.0, -3.0, 8.0),
                           ('Cloud sea, 26 m below the courtyard', -2.0, -24.0, NL.CLOUD_Z + .5)):
         S.label(text, x, y, z, 1)
@@ -378,6 +493,16 @@ def trip(w, legs, t0, speed=None, day=False, steady=False):
     return {'w': w, 'e': ids, 't': [round(t, 3) for t in ts], 'day': 1 if day else 0}
 
 
+KORA_WAY = ['TL2'] + [k[0] for k in NL.KORA] + ['CN']     # the villager going up walks the kora before going in
+
+
+def route_via(points):
+    legs = []
+    for a, b in zip(points, points[1:]):
+        legs += route(a, b)
+    return legs
+
+
 def dist_to(legs, name):
     """Distance along a route until it reaches node `name`."""
     acc = 0.0
@@ -415,7 +540,8 @@ def timetable(n_houses=NL.HOUSES_DEFAULT, villagers=True, others=True):
                     trips.append(trip(w, legs[src], T + j * gap_t + (far - to_well[src]) / v, speed=v, steady=True))
         if villagers and n_houses:
             t_up, picks_up = NL.VILLAGER_UP
-            trips.append(trip('Villager0', route(NL.HOUSES[picks_up[q] % n_houses][0] + 'i', 'HDi'), base + t_up, day=True))
+            home = NL.HOUSES[picks_up[q] % n_houses][0] + 'i'
+            trips.append(trip('Villager0', route(home, 'TL2') + route_via(KORA_WAY) + route('CN', 'HDi'), base + t_up, day=True))
             t_dn, picks_dn = NL.VILLAGER_DOWN
             trips.append(trip('Villager1', route('HDi', NL.HOUSES[picks_dn[q] % n_houses][0] + 'i'), base + t_dn, day=True))
         if not others:
@@ -535,33 +661,103 @@ def old_paths_and_trips():
 
 
 # ---- checks ----------------------------------------------------------------------------------------------------------
-def inside(p, bx, pad=0.0):
-    return bx[0] - pad <= p[0] <= bx[3] + pad and bx[1] - pad <= p[1] <= bx[4] + pad and bx[2] - pad <= p[2] <= bx[5] + pad
+def _bb(poly):
+    xs = [q[0] for q in poly]
+    ys = [q[1] for q in poly]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def _edge_dist(poly, x, y):
+    return min(NL.seg_dist((x, y), poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly)))
+
+
+def _in(poly, bb, x, y, pad=0.0):
+    """Is (x, y) inside the outline grown by pad (pad < 0: shrunk by -pad)?"""
+    g = max(pad, 0.0)
+    if not (bb[0] - g <= x <= bb[2] + g and bb[1] - g <= y <= bb[3] + g):
+        return False
+    ins = NL.pip(poly, x, y)
+    if pad == 0:
+        return ins
+    if pad > 0:
+        return ins or _edge_dist(poly, x, y) <= pad
+    return ins and _edge_dist(poly, x, y) >= -pad
+
+
+class Grid:
+    """Items with an xy bounding box ('bb'), bucketed in square cells for nearby lookups."""
+    def __init__(self, items, cell=2.0):
+        self.c = cell
+        self.g = {}
+        for it in items:
+            bb = it['bb']
+            for i in range(int(math.floor(bb[0] / cell)), int(math.floor(bb[2] / cell)) + 1):
+                for j in range(int(math.floor(bb[1] / cell)), int(math.floor(bb[3] / cell)) + 1):
+                    self.g.setdefault((i, j), []).append(it)
+
+    def near(self, x, y):
+        return self.g.get((int(math.floor(x / self.c)), int(math.floor(y / self.c))), [])
+
+
+def solids_of(S):
+    out = []
+    for b in S.boxes:
+        if b[8] & 1:
+            out.append({'poly': rect_xy(b[0], b[1], b[3], b[4]), 'bb': (b[0], b[1], b[3], b[4]), 'z0': b[2], 'z1': b[5], 'src': b[:6]})
+    for pr in S.prisms:
+        if pr[5] & 1:
+            poly = unflat(pr[0])
+            out.append({'poly': poly, 'bb': _bb(poly), 'z0': pr[1], 'z1': pr[2], 'src': [round(c, 1) for c in _bb(poly)] + pr[1:3]})
+    return out
+
+
+def wheel_footprint(w, pad=0.0):
+    """A prayer wheel's outline (drum and roof): 0.5 m along its gallery, 0.3 m behind the drum's axis to 0.25 m in front."""
+    x, y, z, fx, fy = w[:5]
+    ux, uy = -fy, fx
+    return [(x + ux * a + fx * b, y + uy * a + fy * b)
+            for a, b in ((-.25 - pad, -.3 - pad), (.25 + pad, -.3 - pad), (.25 + pad, .25 + pad), (-.25 - pad, .25 + pad))]
+
+
+def sat_overlap(p1, p2):
+    """Do two convex outlines overlap (more than touch)? Separating-axis test."""
+    for poly in (p1, p2):
+        n = len(poly)
+        for i in range(n):
+            ex, ey = poly[(i + 1) % n][0] - poly[i][0], poly[(i + 1) % n][1] - poly[i][1]
+            ax, ay = -ey, ex
+            a = [ax * q[0] + ay * q[1] for q in p1]
+            b = [ax * q[0] + ay * q[1] for q in p2]
+            if max(a) <= min(b) + 1e-6 or max(b) <= min(a) + 1e-6:
+                return False
+    return True
 
 
 def checks(S):
     out = []
-    solids = [b for b in S.boxes if b[8] & 1]
-    carves = [(c[0], c[1], c[2], c[3], c[4], c[5]) for c in S.carve]
+    solids = solids_of(S)
+    grid = Grid(solids)
+    carves = [{'poly': c[0], 'bb': _bb(c[0]), 'z0': c[1], 'z1': c[2]} for c in S.carve]
+    floors = [{'poly': f[0], 'bb': _bb(f[0]), 'z': f[1]} for f in S.floors]
 
     def support_ok(p):
         if abs(p[1] - NL.BRIDGE['y']) <= NL.BRIDGE['half_w'] and NL.BRIDGE['x0'] - .01 <= p[0] <= NL.BRIDGE['x1'] + .01:
             return abs(p[2] - bridge_z(p[0])) < .12
-        best = None
-        for f in S.floors:
-            if f[0] - .02 <= p[0] <= f[2] + .02 and f[1] - .02 <= p[1] <= f[3] + .02 and abs(p[2] - f[4]) <= .36:
+        for f in floors:
+            if abs(p[2] - f['z']) <= .36 and _in(f['poly'], f['bb'], p[0], p[1], .02):
                 return True
-        for bx in solids:
-            if bx[0] - .02 <= p[0] <= bx[3] + .02 and bx[1] - .02 <= p[1] <= bx[4] + .02 and bx[5] <= p[2] + .36:
-                best = bx[5] if best is None else max(best, bx[5])
+        best = None
+        for it in grid.near(p[0], p[1]):
+            if it['z1'] <= p[2] + .36 and _in(it['poly'], it['bb'], p[0], p[1], .02):
+                best = it['z1'] if best is None else max(best, it['z1'])
         return best is not None and p[2] - best <= .36
 
     def blocked(p):
-        if any(inside(p, c) for c in carves):
+        if any(c['z0'] <= p[2] <= c['z1'] and _in(c['poly'], c['bb'], p[0], p[1]) for c in carves):
             return None
-        for bx in solids:
-            if bx[0] + .04 < p[0] < bx[3] - .04 and bx[1] + .04 < p[1] < bx[4] - .04 and bx[2] + .04 < p[2] < bx[5] - .04:
-                return bx
+        for it in grid.near(p[0], p[1]):
+            if it['z0'] + .04 < p[2] < it['z1'] - .04 and _in(it['poly'], it['bb'], p[0], p[1], -.04):
+                return it
         return None
 
     # 1. every trip starts and ends out of sight, or at a stall / the herder's spot
@@ -573,9 +769,9 @@ def checks(S):
             e = EDGES[abs(ref) - 1]
             at_a = (ref < 0) if end == 'end' else (ref > 0)
             name = e['a'] if at_a else e['b']
-            s = 0.0 if at_a else e['len']
-            pos, _ = edge_pose(e, s)
-            if name not in rests and visible_on(e, s, pos, WK[tr['w']]):
+            s_ = 0.0 if at_a else e['len']
+            pos, _ = edge_pose(e, s_)
+            if name not in rests and visible_on(e, s_, pos, WK[tr['w']]):
                 bad.append(f"{tr['w']} {end}s in the open at {name}")
     out.append((not bad, 'Every trip begins and ends out of sight (inside a door, the hall, the tunnel) or at a stall: '
                 + (f'{len(TRIPS)} trips an hour at the default {NL.HOUSES_DEFAULT} houses, {len(all_trips)} across all 25 Houses values'
@@ -587,16 +783,18 @@ def checks(S):
         for ref in tr['e']:
             used.setdefault(abs(ref) - 1, set()).add(tr['w'])
     n_samples, unsupported, hits = 0, [], []
+    samples = []          # (point, direction, the largest walker using the edge), for the wheel check below
     for i, ws in used.items():
         e = EDGES[i]
         big = max((WK[w] for w in ws), key=lambda k: k['len'])
         steps = max(2, int(e['len'] / .25))
         for j in range(steps + 1):
-            s = e['len'] * j / steps
-            p, dr = edge_pose(e, s)
-            if not visible_on(e, s, p, big):
+            s_ = e['len'] * j / steps
+            p, dr = edge_pose(e, s_)
+            if not visible_on(e, s_, p, big):
                 continue
             n_samples += 1
+            samples.append((p, dr, big))
             if not support_ok(p):
                 unsupported.append(f"{e['a']}-{e['b']} at ({p[0]:.1f}, {p[1]:.1f}, {p[2]:.2f})")
             probes = [(p[0], p[1], p[2] + .45), (p[0], p[1], p[2] + 1.3)]
@@ -607,66 +805,125 @@ def checks(S):
             for pr in probes:
                 bx = blocked(pr)
                 if bx:
-                    hits.append(f"{e['a']}-{e['b']} ({pr[0]:.1f}, {pr[1]:.1f}, {pr[2]:.1f}) in box {bx[:6]}")
+                    hits.append(f"{e['a']}-{e['b']} ({pr[0]:.1f}, {pr[1]:.1f}, {pr[2]:.1f}) in {bx['src']}")
                     break
-    out.append((not unsupported, f'Every visible step of every route stands on rock, a stair, a floor or the bridge deck: '
+    out.append((not unsupported, f'Every visible step of every route stands on rock, a terrace, a stair, a floor or the bridge deck: '
                 f'{n_samples} samples' + ('' if not unsupported else f'; unsupported: {"; ".join(unsupported[:3])}')))
-    out.append((not hits, 'No visible route passes through a wall, a house, a parapet or the rock'
+    out.append((not hits, 'No visible route passes through a wall, a house, a boulder, a parapet or the rock'
                 + ('' if not hits else f': {len(hits)} hits, e.g. {"; ".join(hits[:2])}')))
 
-    # 3b. no house is buried in the terrace above it
-    def buried(houses, blocks):
-        out_ = []
-        for name, cx, cy, w, d, h, z in houses:
-            x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2
-            for bx in blocks:
-                ox = min(x1, bx[2]) - max(x0, bx[0])
-                oy = min(y1, bx[3]) - max(y0, bx[1])
-                if ox > 0 and oy > 0 and ox * oy > .1 * w * d and bx[5] > z + .05:
-                    out_.append(f'{name} ({ox * oy / (w * d) * 100:.0f} % of it under a block rising {bx[5] - z:.1f} m)')
-                    break
-        return out_
-    blocks = [(x0, y0, x1, y1, z0, z1) for x0, y0, x1, y1, z0, z1, _ in NL.PILLAR + NL.FAR]
-    blocks += [(x0, y0, x1, y1, NL.BASE, top) for _, x0, y0, x1, y1, top in NL.TERRACES]
-    sunk = buried(NL.HOUSES + [NL.BYRE], blocks)
-    old_blocks = [(x0, y0, x1, y1, z0, z1) for x0, y0, x1, y1, z0, z1, _ in OLD.ROCK]
-    old_sunk = buried([(f'house {k}', cx, cy, w, d, h, top) for k, (cx, cy, w, d, h, top) in enumerate(OLD.HOUSES)], old_blocks)
-    out.append((not sunk, f'Every house stands clear of the terrace above it: {len(NL.HOUSES)} houses and the byre'
+    # 3b. no house is buried in the ground above it
+    terrain = [(NL.BAND_POLY[n], z) for n, z, _, _ in NL.BANDS]
+    terrain += [(rect_xy(x0, y0, x1, y1), z1) for x0, y0, x1, y1, z0, z1, _ in NL.PILLAR + NL.VILLAGE_ROCK + NL.FAR]
+
+    def buried(houses, terr):
+        res = []
+        for name, cx, cy, yaw, w, d, z in houses:
+            n_in, worst = 0, 0.0
+            for i in range(7):
+                for j in range(7):
+                    x, y = NL.local_xy(cx, cy, yaw, (i / 6 - .5) * w, (j / 6 - .5) * d)
+                    hi = [zt for poly, zt in terr if zt > z + .05 and NL.pip(poly, x, y)]
+                    if hi:
+                        n_in += 1
+                        worst = max(worst, max(hi) - z)
+            if n_in / 49 > .1:
+                res.append(f'{name} ({n_in / 49 * 100:.0f} % of it under ground rising {worst:.1f} m)')
+        return res
+    sunk = buried([(h[0], h[2], h[3], h[4], h[5], h[6], h[8]) for h in NL.HOUSES + [NL.BYRE]], terrain)
+    old_terr = [(rect_xy(x0, y0, x1, y1), z1) for x0, y0, x1, y1, z0, z1, _ in OLD.ROCK]
+    old_sunk = buried([(f'house {k}', cx, cy, 0.0, w, d, top) for k, (cx, cy, w, d, h, top) in enumerate(OLD.HOUSES)], old_terr)
+    out.append((not sunk, f'Every house stands clear of the ground above it: {len(NL.HOUSES)} houses and the byre'
                 + ('' if not sunk else '; buried: ' + ', '.join(sunk)) + f' (the shipped layout buries {len(old_sunk)} of its '
                 f'{len(OLD.HOUSES)}: {", ".join(old_sunk)})'))
 
-    # 3c. house sites stand clear of each other, the byre, the stair, the step flights and the grazing herd
-    def fp(cx, cy, w, d, pad=0.0):
-        return (cx - w / 2 - pad, cy - d / 2 - pad, cx + w / 2 + pad, cy + d / 2 + pad)
-    def overlap(a, b):
-        return min(a[2], b[2]) - max(a[0], b[0]) > 1e-6 and min(a[3], b[3]) - max(a[1], b[1]) > 1e-6
-    things = [(h[0], fp(h[1], h[2], h[3], h[4], .15), h[6]) for h in NL.HOUSES + [NL.BYRE]]
-    others = [('stair flight', (min(xa, xb), y0, max(xa, xb), y1), zb) for xa, xb, y0, y1, zb in NL.FLIGHTS]
-    others += [('landing', (x0, y0, x1, y1), z) for x0, x1, y0, y1, z in NL.LANDINGS]
-    others += [('step flight', (x0, min(ya, yb), x1, max(ya, yb)), zb) for x0, x1, ya, yb, za, zb in NL.STEP_FLIGHTS]
-    others += [('grazing yak', fp(x, y, 2.4 * s, 2.4 * s), z) for x, y, z, hd, s in NL.HERD]
-    others += [('flag pole', fp(x, y, .2, .2), z) for x, y, z, hgt in NL.FLAG_POLES]
+    # 3c. house sites and wheel slots stand clear of each other and of everything else on the ground
+    things = [(h[0], NL.rect_poly(h[2], h[3], h[5], h[6], h[4], .15), h[8]) for h in NL.HOUSES + [NL.BYRE]]
+    others = [('stair flight', rect_xy(min(xa, xb), y0, max(xa, xb), y1), zb) for xa, xb, y0, y1, zb in NL.FLIGHTS]
+    others += [('landing', rect_xy(x0, y0, x1, y1), z) for x0, x1, y0, y1, z in NL.LANDINGS]
+    others += [('steps', flight_outline(a, b), min(a[2], b[2])) for a, b, ln in NL.LANE_SEGS if NL.is_flight(a, b)]
+    others += [('grazing yak', NL.rect_poly(x, y, 2.4 * sc, 2.4 * sc, 0), z) for x, y, z, hd, sc in NL.HERD]
+    others += [('flag pole', NL.rect_poly(x, y, .2, .2, 0), z) for x, y, z, hgt in NL.FLAG_POLES]
+    others += [('wall', NL.rect_poly(cx, cy, L, .24, hd), z) for cx, cy, z, L, hd in NL.WALLS]
+    others += [(kind, NL.rect_poly(x, y, w, d, hd if kind == 'boulder' else 0), z) for kind, x, y, z, w, d, h, hd in NL.DECOR]
+    others += [('the chorten', rect_xy(NL.CHORTEN[0] - 1.3, NL.CHORTEN[1] - 1.3, NL.CHORTEN[0] + 1.3, NL.CHORTEN[1] + 1.3), NL.COURT_Z)]
+    wheel_fp = [(f'wheel {k + 1}', wheel_footprint(w), w[2], w[5]) for k, w in enumerate(NL.WHEELS)]
     clashes = []
     for i, (n1, f1, z1) in enumerate(things):
-        for n2, f2, z2 in things[i + 1:] + others:
-            if overlap(f1, f2) and abs(z1 - z2) < 3.0:
+        for n2, f2, z2 in things[i + 1:] + others + [(a, b, c) for a, b, c, _ in wheel_fp]:
+            if abs(z1 - z2) < 3.0 and sat_overlap(f1, f2):
                 clashes.append(f'{n1} and {n2}')
-    out.append((not clashes, f'All {NL.HOUSES_MAX} house sites and the byre stand clear of each other, the stair, the step '
-                'flights, the flag poles and the grazing yaks' + ('' if not clashes else ': ' + ', '.join(clashes[:4]))))
+    wclash = []
+    wgrid = Grid([{'bb': _bb(f), 'k': k} for k, (n, f, z, run) in enumerate(wheel_fp)], 2.0)
+    for n2, f2, z2 in others:
+        bb = _bb(f2)
+        cand = set()
+        for x in (bb[0], bb[2], (bb[0] + bb[2]) / 2):
+            for y in (bb[1], bb[3], (bb[1] + bb[3]) / 2):
+                cand.update(it['k'] for it in wgrid.near(x, y))
+        for k in cand:
+            n1, f1, z1, run = wheel_fp[k]
+            if abs(z1 - z2) < 1.0 and sat_overlap(f1, f2):
+                wclash.append(f'{n1} and {n2}')
+    for k, (n1, f1, z1, r1) in enumerate(wheel_fp):
+        for it in wgrid.near(*NL.WHEELS[k][:2]):
+            j = it['k']
+            if j > k and wheel_fp[j][3] != r1 and abs(wheel_fp[j][2] - z1) < 1.0 and sat_overlap(f1, wheel_fp[j][1]):
+                wclash.append(f'{n1} and {wheel_fp[j][0]}')
+    out.append((not clashes, f'All {NL.HOUSES_MAX} house sites and the byre stand clear of each other, the stair, the steps, '
+                'the walls, the boulders and shrubs, the flag poles, the grazing yaks and every prayer wheel'
+                + ('' if not clashes else ': ' + ', '.join(clashes[:4]))))
+
+    # 3d. the prayer wheels: 500 slots on the ground, clear of everything, the default ending at the end of a run
+    off = [k + 1 for k, w in enumerate(NL.WHEELS) if NL.top_z(w[0], w[1]) != w[2]]
+    d0 = NL.PRAYER_WHEELS_DEFAULT
+    clean = NL.WHEELS[d0 - 1][5] != NL.WHEELS[d0][5]
+    runs = []
+    for w in NL.WHEELS:
+        if not runs or runs[-1][0] != w[5]:
+            runs.append([w[5], 0])
+        runs[-1][1] += 1
+    ok = len(NL.WHEELS) >= NL.PRAYER_WHEELS_MAX and not off and not wclash and clean
+    out.append((ok, f'{len(NL.WHEELS)} prayer-wheel slots for the setting\'s 0–{NL.PRAYER_WHEELS_MAX}, every one on the ground and '
+                f'clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default '
+                f'{d0} is whole runs (the courtyard front row, the chorten ring, the west side of the kora)'
+                + ('' if not off else f'; off the ground: {off[:6]}') + ('' if not wclash else '; ' + ', '.join(wclash[:4]))
+                + ('' if clean else f'; the default stops part-way along {NL.WHEELS[d0][5]}')))
+
+    # 3e. no walker brushes a prayer wheel
+    wg = Grid([{'bb': (w[0] - .3, w[1] - .3, w[0] + .3, w[1] + .3), 'w': w} for w in NL.WHEELS], 1.5)
+    closest = (9.0, '')
+    for p, dr, big in samples:
+        pts = [p]
+        if big['kind'] == 'yak':
+            f = .8 * big['scale']
+            pts += [(p[0] + dr[0] * f, p[1] + dr[1] * f, p[2]), (p[0] - dr[0] * f, p[1] - dr[1] * f, p[2])]
+        for q in pts:
+            for dx in (-1.5, 0, 1.5):
+                for dy in (-1.5, 0, 1.5):
+                    for it in wg.near(q[0] + dx, q[1] + dy):
+                        w = it['w']
+                        if abs(w[2] - q[2]) > 1.2:
+                            continue
+                        m = math.hypot(q[0] - w[0], q[1] - w[1]) - big['w'] / 2 - NL.WHEEL_R
+                        if m < closest[0]:
+                            closest = (m, f"{big['label']} at ({q[0]:.1f}, {q[1]:.1f}, {q[2]:.1f})")
+    out.append((closest[0] >= .03, f'No walker brushes a prayer wheel: the nearest drum is {closest[0]:.2f} m from a walker\'s side '
+                f'({closest[1]}), with all {len(NL.WHEELS)} wheels in place'))
 
     # 4. no two walkers touch, all hour (yaks as two spheres, people as one)
     def spheres(w, p, dr):
         k = WK[w]
         if k['kind'] == 'yak':
-            s = k['scale']
-            return [((p[0] + dr[0] * .62 * s * a, p[1] + dr[1] * .62 * s * a, p[2] + .8 * s), .5 * s) for a in (1, -1)]
+            sc = k['scale']
+            return [((p[0] + dr[0] * .62 * sc * a, p[1] + dr[1] * .62 * sc * a, p[2] + .8 * sc), .5 * sc) for a in (1, -1)]
         return [((p[0], p[1], p[2] + .9), .28)]
 
     def stable_yak(t):
         gy = sm((t - .4) / 2.6) * (1 - sm((t - 19) / 3.5)) if t < 30 else 0.0
         x = OLD.YAK_STABLE[0] - 3.2 * gy
-        s = 1.3
-        return [((x - .62 * s, OLD.YAK_STABLE[1], NL.COURT_Z + .8 * s), .5 * s), ((x + .62 * s, OLD.YAK_STABLE[1], NL.COURT_Z + .8 * s), .5 * s)]
+        sc = 1.3
+        return [((x - .62 * sc, OLD.YAK_STABLE[1], NL.COURT_Z + .8 * sc), .5 * sc), ((x + .62 * sc, OLD.YAK_STABLE[1], NL.COURT_Z + .8 * sc), .5 * sc)]
 
     worst = (9.0, '')
     vill = {'Villager0', 'Villager1'}
@@ -711,7 +968,7 @@ def checks(S):
     out.append((not shallow, 'Every doorway and the well are deep enough to swallow the largest walker using them'
                 + ('' if not shallow else ': ' + ', '.join(shallow))))
 
-    # 6. nobody crosses the courtyard during a show, and nothing moves in the stable during the hour show
+    # 6. nobody crosses the courtyard or walks the kora during a show, and nothing moves in the stable during the hour show
     clash = []
     t = 0.0
     by_all = [by_walker(BASE_TRIPS + VILL_TRIPS[n_h]) for n_h in range(NL.HOUSES_MAX + 1)]
@@ -720,17 +977,17 @@ def checks(S):
         quarter_show = tq < 30 or tq >= 880
         hour_show = t < 30 or t >= 3580
         for n_h, by_w in enumerate(by_all):
-          for w in by_w:
-            if n_h and w not in vill:
-                continue
-            pos, dr, vis, ei, moving = pose(w, t, by_w)
-            kind = EDGES[ei]['kind']
-            if quarter_show and moving and kind == 'court':
-                clash.append(f'{w} on the courtyard at {int(t // 60):02d}:{t % 60:02.0f}')
-            if hour_show and moving and kind in ('stable', 'well'):
-                clash.append(f'{w} moving in the stable at {int(t // 60):02d}:{t % 60:02.0f}')
+            for w in by_w:
+                if n_h and w not in vill:
+                    continue
+                pos, dr, vis, ei, moving = pose(w, t, by_w)
+                kind = EDGES[ei]['kind']
+                if quarter_show and moving and kind in ('court', 'kora'):
+                    clash.append(f'{w} on the courtyard at {int(t // 60):02d}:{t % 60:02.0f}')
+                if hour_show and moving and kind in ('stable', 'well'):
+                    clash.append(f'{w} moving in the stable at {int(t // 60):02d}:{t % 60:02.0f}')
         t += 1.0
-    out.append((not clash, 'Nobody crosses the courtyard during a show, and the stable is still during the hour show'
+    out.append((not clash, 'Nobody crosses the courtyard or walks the kora during a show, and the stable is still during the hour show'
                 + ('' if not clash else ': ' + '; '.join(clash[:3]))))
 
     # 7. grades
@@ -741,54 +998,48 @@ def checks(S):
             if h < 1e-6:
                 continue
             g = abs(q[2] - p[2]) / h
-            if e['kind'] in ('lane', 'court', 'landing', 'ledge', 'stable'):
+            if e['kind'] in ('lane', 'court', 'kora', 'landing', 'ledge', 'stable'):
                 worst_flat = max(worst_flat, g)
             if e['kind'] == 'tunnel':
                 worst_tun = max(worst_tun, g)
-    out.append((worst_flat <= .03 and worst_tun <= .25, f'Lanes, landings and floors are level (steepest {worst_flat * 100:.1f} %); '
+    out.append((worst_flat <= .03 and worst_tun <= .25, f'Lanes, the kora, landings and floors are level (steepest {worst_flat * 100:.1f} %); '
                 f'the spiral tunnel climbs at most {worst_tun * 100:.0f} %, inside the 25 % a laden yak can walk'))
 
-    # 8. camera: the dial in the Still view, and every Journey stop clear of the rock
+    # 8. camera: the dial in the Still view, houses framed, and every Journey stop clear of the rock
     ex, ey, ez, tx, ty, tz = NL.CONCEPT_VIEW
     d = OLD.DIAL
     fwd = (tx - ex, ty - ey, tz - ez)
     fl = math.sqrt(sum(c * c for c in fwd))
     fwd = tuple(c / fl for c in fwd)
+    right = (fwd[1], -fwd[0], 0.0)
+    rl = math.hypot(*right)
+    right = (right[0] / rl, right[1] / rl, 0.0)
+    up = (right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2], right[0] * fwd[1] - right[1] * fwd[0])
+    T30 = math.tan(math.radians(30))
 
-    def ndc_y(p):
+    def ndc(p):
         v = (p[0] - ex, p[1] - ey, p[2] - ez)
         depth = sum(v[k] * fwd[k] for k in range(3))
-        right = (fwd[1], -fwd[0], 0.0)
-        rl = math.hypot(*right)
-        right = (right[0] / rl, right[1] / rl, 0.0)
-        up = (right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2], right[0] * fwd[1] - right[1] * fwd[0])
-        return sum(v[k] * up[k] for k in range(3)) / (depth * math.tan(math.radians(30)))
-    frac = (ndc_y((d['x'], d['y'], d['z'] + d['r'])) - ndc_y((d['x'], d['y'], d['z'] - d['r']))) / 2
+        return (sum(v[k] * right[k] for k in range(3)) / (depth * T30 * 16 / 9), sum(v[k] * up[k] for k in range(3)) / (depth * T30))
+    frac = (ndc((d['x'], d['y'], d['z'] + d['r']))[1] - ndc((d['x'], d['y'], d['z'] - d['r']))[1]) / 2
     out.append((frac >= .10, f"The dial is {frac * 100:.1f} % of picture height in the Still view (needs 10 %)"))
-
-    def ndc_x(p):
-        v = (p[0] - ex, p[1] - ey, p[2] - ez)
-        depth = sum(v[k] * fwd[k] for k in range(3))
-        right = (fwd[1], -fwd[0], 0.0)
-        rl = math.hypot(*right)
-        return (v[0] * right[0] / rl + v[1] * right[1] / rl) / (depth * math.tan(math.radians(30)) * 16 / 9)
     framed = []
-    for k, (name, cx, cy, w, dd, h, z) in enumerate(NL.HOUSES):
-        front = [(cx + sx * w / 2, cy - dd / 2, z + sz) for sx in (-1, 1) for sz in (0.0, h)]
-        inside_ = sum(1 for p in front if abs(ndc_x(p)) <= 1 and abs(ndc_y(p)) <= 1)
-        if inside_ >= 3:
+    for k, (name, typ, cx, cy, yaw, w, dd, h, z) in enumerate(NL.HOUSES):
+        front = [NL.local_xy(cx, cy, yaw, su * w / 2, -dd / 2) + (z + sz,) for su in (-1, 1) for sz in (0.0, h)]
+        if sum(1 for p in front if all(abs(c) <= 1 for c in ndc(p))) >= 3:
             framed.append(k + 1)
     at_default = [k for k in framed if k <= NL.HOUSES_DEFAULT]
-    out.append((len(at_default) >= 9, f'The Still view frames {len(at_default)} houses at the default {NL.HOUSES_DEFAULT} '
+    out.append((len(at_default) >= NL.HOUSES_DEFAULT, f'The Still view frames all {len(at_default)} of the default {NL.HOUSES_DEFAULT} houses '
                 f'(the concept shows about nine): sites {", ".join(map(str, framed))}'))
     near = []
     for k, stop in enumerate(NL.JOURNEY):
         eye = stop[:3]
         dmin = 99.0
-        for bx in solids:
-            dx = max(bx[0] - eye[0], 0, eye[0] - bx[3])
-            dy = max(bx[1] - eye[1], 0, eye[1] - bx[4])
-            dz = max(bx[2] - eye[2], 0, eye[2] - bx[5])
+        for it in solids:
+            bb = it['bb']
+            dx = max(bb[0] - eye[0], 0, eye[0] - bb[2])
+            dy = max(bb[1] - eye[1], 0, eye[1] - bb[3])
+            dz = max(it['z0'] - eye[2], 0, eye[2] - it['z1'])
             dmin = min(dmin, math.sqrt(dx * dx + dy * dy + dz * dz))
         near.append(dmin)
     out.append((min(near) >= 1.5, 'Every Journey stop is at least 1.5 m from the rock and buildings: '
@@ -798,7 +1049,8 @@ def checks(S):
 
 # ---- output --------------------------------------------------------------------------------------------------------
 # The Level Settings form: the fields of wfsource/source/oas/monasterysettings.oas and global_settings.inc, plus the
-# proposed Houses slider (the German village's TYPEENTRYINT32(Houses,,0,24,13,...) pattern, here 0-24 with default 14).
+# proposed Houses slider (the German village's TYPEENTRYINT32(Houses,,0,24,13,...) pattern, here 0-24 with default 14),
+# Prayer wheels slider (0-500, default 108) and Cloud sea choice (Translucent | Opaque, for evaluation on the device).
 SETTINGS_FORM = [
     {'title': 'Cloudgate Gompa', 'fields': [
         {'key': 'Camera motion', 'kind': 'choice', 'options': ['Journey', 'Still'], 'def': 0,
@@ -808,6 +1060,10 @@ SETTINGS_FORM = [
          'help': 'Falling snow in December to February only or always or never'},
         {'key': 'Houses', 'kind': 'slider', 'min': 0, 'max': NL.HOUSES_MAX, 'def': NL.HOUSES_DEFAULT,
          'help': 'Number of houses in the village; the monastery, the byre and the stair remain'},
+        {'key': 'Prayer wheels', 'kind': 'slider', 'min': 0, 'max': NL.PRAYER_WHEELS_MAX, 'def': NL.PRAYER_WHEELS_DEFAULT,
+         'help': 'Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes'},
+        {'key': 'Cloud sea', 'kind': 'choice', 'options': ['Translucent', 'Opaque'], 'def': 0,
+         'help': 'Mist the cliff fades into, or a solid sea of cloud'},
     ]},
     {'title': 'Display', 'fields': [
         {'key': 'Show framerate', 'kind': 'bool', 'def': 0, 'help': 'Show the frames per second overlay at the bottom right'},
@@ -828,7 +1084,7 @@ def camera_spline(stops, per=20):
 
 def pack(S, edges, trips, journey, cloud_z, herd, stable, cloud=None):
     return {
-        'boxes': S.boxes, 'discs': S.discs, 'quads': S.quads, 'labels': S.labels, 'portals': S.portals, 'zones': S.zones,
+        'boxes': S.boxes, 'prisms': S.prisms, 'discs': S.discs, 'quads': S.quads, 'labels': S.labels, 'portals': S.portals, 'zones': S.zones,
         'edges': [{'a': e['a'], 'b': e['b'], 'kind': e['kind'], 'where': e['where'], 'vis': e['vis'],
                    'pts': [[round(c, 3) for c in p] for p in e['pts']]} for e in edges],
         'trips': trips, 'journey': [list(s) for s in journey], 'route': camera_spline(journey), 'cloud': cloud_z,
@@ -853,11 +1109,14 @@ def main():
             'side': {'eye': [8, -200, 8], 'target': [8, 0, 8], 'ortho': 116},
             'xray': {'eye': [37, -17, 15], 'target': [17, 4, 10.5], 'fov': 60, 'mode': 'xray'},
             'stable': {'eye': [22.6, 1.7, 20.7], 'target': [18.0, 8.6, 18.0], 'fov': 60},   # from the stable's south-east corner, over the well
-            'village': {'eye': [-44, -46, 17], 'target': [-16, -8, 6], 'fov': 60},
+            'village': {'eye': [-48, -48, 19], 'target': [-18, -8, 5], 'fov': 60},
+            'kora': {'eye': [32.0, 30.0, 30.5], 'target': [12.0, 13.5, 18.5], 'fov': 60},
             'shipped': {'eye': OLD.FRONT[:3], 'target': OLD.FRONT[3:], 'fov': 60},
         },
         'new': dict(pack(new, EDGES, BASE_TRIPS, NL.JOURNEY, NL.CLOUD_Z, NL.HERD, NL.STABLE,
-                         cloud={'layers': [list(l) for l in NL.CLOUD_LAYERS], 'floor': NL.CLOUD_FLOOR}), vtrips=VILL_TRIPS),
+                         cloud={'layers': [list(l) for l in NL.CLOUD_LAYERS], 'floor': NL.CLOUD_FLOOR}), vtrips=VILL_TRIPS,
+                    wheels=[[w[0], w[1], w[2], round(w[3], 3), round(w[4], 3)] for w in NL.WHEELS]),
+        'wheels': {'min': 0, 'max': NL.PRAYER_WHEELS_MAX, 'def': NL.PRAYER_WHEELS_DEFAULT, 'r': NL.WHEEL_R},
         'houses': {'min': 0, 'max': NL.HOUSES_MAX, 'def': NL.HOUSES_DEFAULT},
         'settings': SETTINGS_FORM,
         'old': pack(old, *old_paths_and_trips(), OLD.JOURNEY, OLD.CLOUD_Z, OLD.HERD, OLD.STABLE),
@@ -871,7 +1130,7 @@ def main():
     (HERE / 'checks.json').write_text(json.dumps(data['checks'], indent=1) + '\n')
     for ok, text in results:
         print(('PASS ' if ok else 'FAIL ') + text)
-    print(f"layout-3d.html: {len(html) / 1024:.0f} KB, {len(new.boxes)} blocks (layout 2), {len(old.boxes)} (shipped), "
+    print(f"layout-3d.html: {len(html) / 1024:.0f} KB, {len(new.boxes)} blocks and {len(new.prisms)} prisms (layout 2), {len(old.boxes)} (shipped), "
           f"{len(EDGES)} path edges, {len(TRIPS)} trips an hour")
     return 0 if all(ok for ok, _ in results) else 1
 

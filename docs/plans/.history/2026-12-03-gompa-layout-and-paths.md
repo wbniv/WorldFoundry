@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/79171a6ea) | Gompa layout 2 plan: cite timeline.py's scaling lines as they stand after the planted-hoof merge |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ffccf9b14) | Plan: Cloudgate Gompa layout 2 and walker paths, with a live 3D mockup |
 
 <!--history-meta v1
+79171a6ea	author	Will Norris
+79171a6ea	added	4
+79171a6ea	deleted	4
+79171a6ea	files	1
+79171a6ea	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
 ffccf9b14	author	Will Norris
 ffccf9b14	added	240
 ffccf9b14	deleted	0

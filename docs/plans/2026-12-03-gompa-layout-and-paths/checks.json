@@ -5,19 +5,27 @@
  },
  {
   "ok": true,
-  "text": "Every visible step of every route stands on rock, a stair, a floor or the bridge deck: 705 samples"
+  "text": "Every visible step of every route stands on rock, a terrace, a stair, a floor or the bridge deck: 1171 samples"
  },
  {
   "ok": true,
-  "text": "No visible route passes through a wall, a house, a parapet or the rock"
+  "text": "No visible route passes through a wall, a house, a boulder, a parapet or the rock"
  },
  {
   "ok": true,
-  "text": "Every house stands clear of the terrace above it: 24 houses and the byre (the shipped layout buries 3 of its 9: house 1 (100 % of it under a block rising 2.4 m), house 3 (100 % of it under a block rising 2.4 m), house 5 (100 % of it under a block rising 3.4 m))"
+  "text": "Every house stands clear of the ground above it: 24 houses and the byre (the shipped layout buries 4 of its 9: house 1 (100 % of it under ground rising 2.4 m), house 2 (14 % of it under ground rising 2.4 m), house 3 (100 % of it under ground rising 5.8 m), house 5 (100 % of it under ground rising 3.4 m))"
  },
  {
   "ok": true,
-  "text": "All 24 house sites and the byre stand clear of each other, the stair, the step flights, the flag poles and the grazing yaks"
+  "text": "All 24 house sites and the byre stand clear of each other, the stair, the steps, the walls, the boulders and shrubs, the flag poles, the grazing yaks and every prayer wheel"
+ },
+ {
+  "ok": true,
+  "text": "500 prayer-wheel slots for the setting's 0\u2013500, every one on the ground and clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default 108 is whole runs (the courtyard front row, the chorten ring, the west side of the kora)"
+ },
+ {
+  "ok": true,
+  "text": "No walker brushes a prayer wheel: the nearest drum is 0.15 m from a walker's side (Pack yak at (-15.9, -7.1, 8.0)), with all 500 wheels in place"
  },
  {
   "ok": true,
@@ -29,11 +37,11 @@
  },
  {
   "ok": true,
-  "text": "Nobody crosses the courtyard during a show, and the stable is still during the hour show"
+  "text": "Nobody crosses the courtyard or walks the kora during a show, and the stable is still during the hour show"
  },
  {
   "ok": true,
-  "text": "Lanes, landings and floors are level (steepest 0.0 %); the spiral tunnel climbs at most 24 %, inside the 25 % a laden yak can walk"
+  "text": "Lanes, the kora, landings and floors are level (steepest 0.0 %); the spiral tunnel climbs at most 24 %, inside the 25 % a laden yak can walk"
  },
  {
   "ok": true,
@@ -41,10 +49,10 @@
  },
  {
   "ok": true,
-  "text": "The Still view frames 14 houses at the default 14 (the concept shows about nine): sites 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20"
+  "text": "The Still view frames all 14 of the default 14 houses (the concept shows about nine): sites 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18"
  },
  {
   "ok": true,
-  "text": "Every Journey stop is at least 1.5 m from the rock and buildings: 1: 25.1 m, 2: 9.3 m, 3: 4.8 m, 4: 17.6 m, 5: 9.2 m, 6: 12.1 m, 7: 20.9 m"
+  "text": "Every Journey stop is at least 1.5 m from the rock and buildings: 1: 22.3 m, 2: 7.6 m, 3: 3.0 m, 4: 17.6 m, 5: 9.2 m, 6: 12.1 m, 7: 20.9 m"
  }
 ]
