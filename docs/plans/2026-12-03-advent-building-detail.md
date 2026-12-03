@@ -72,7 +72,7 @@ flowchart LR
     G --> P["plain twin<br/>(today's box)"]
     X --> D["director<br/>forth.look_words"]
     P --> D
-    S["Level Settings<br/>4 new checkboxes"] --> D
+    S["Level Settings<br/>1 new checkbox: Building detail"] --> D
     D --> R["draw one of each pair"]
 ```
 
@@ -83,7 +83,7 @@ flowchart LR
 4. **Day 14 pagoda.** Three tiers matched to the art's eave lines, each a hip roof whose eave edges rise toward the corners (a smooth cubic, at least 8 segments per edge) with upturned tips, a ridge finial, simple bracket blocks under the eaves, a railed balcony, red columns (8-sided), and a stepped base. About 1 200 triangles. (Day 8 is the classical temple; the Japanese one is day 14.)
 5. **Frames that are not perfectly square, subtly.** Each body gets 0.10 m bevels on its vertical edges, a 0.12 m plinth, a 1 % batter (the top is inset), and a yaw of at most 0.8° and a ridge sag of 0.05 m, all from a seeded random per door so the same build gives the same houses. The plaque stays 0.12 m proud of the front (it is 0.08 m today) so a 0.8° yaw cannot bury its edge. Limits are written into the generator as constants and tested.
 6. **Triangle budget and cost.** Estimate: today 13 000; fitted outlines and bevels +3 000; window relief +10 000; landmarks +3 000; about 29 000. The assert stays at 60 000. The renderer on cast1 is texture-bound (the stone fronts alone cost 8 fps), so Phase 0 measures triangles on their own: three probe builds that add +10 000, +20 000 and +40 000 plain triangles behind the set, 30 s runs on cast1. If a triangle costs more than expected, the checkboxes below let Will see which detail is worth it.
-7. **Every detail has a checkbox.** Following Will's rule that anything we want to test is a live setting ([texture settings](2026-12-01-advent-24-buildings.md#texture-settings-2026-12-03)), each new modelled detail is built next to its plain twin (today's box and roof) and switched by a Level Settings row through the same visibility cells: **Window and door relief**, **Awnings, hoods and dormers**, **Pagoda roofs**, **Soft corners and lean**. Fitted building shapes have **no checkbox**: they fix a defect, and a plain twin of every fitted body would need its own twin of every texture checkbox. All four default on if Phase 0's measurement leaves the app above 45 fps with them on, otherwise the costly ones default off.
+7. **One checkbox for all the additions** (Will, 2026‑12‑03: "put ALL of these additions behind 1 checkox"). **Building detail** switches window and door relief, awnings, hoods and dormers, the day 14 pagoda roofs, and the plinth, quoins and eave additions, together, through the same visibility cells as the texture rows ([texture settings](2026-12-01-advent-24-buildings.md#texture-settings-2026-12-03)). Each addition is built as its own actor (or, for the pagoda, next to a twin of today's three tiers), so "off" is today's building. Fitted building shapes have **no checkbox**: they fix a defect, and a plain twin of every fitted body would need its own twin of every texture checkbox. The **bevelled corners, the 1 % batter and the yaw** are part of each body's own geometry, so they are always on at their small limits (they are the answer to "perfectly square"); if you want them switchable too, say so and each fitted body gets a plain twin. The row defaults on if Phase 0's measurement leaves the app above 45 fps with it on; otherwise it defaults off and Will turns it on.
 
 [![Planned geometry and the Level Settings rows](2026-12-03-advent-building-detail/planned-geometry.png)](2026-12-03-advent-building-detail/planned-geometry.html)
 
@@ -109,7 +109,7 @@ flowchart TD
 | 2 | Window and door relief for all buildings | T3 | desktop captures show relief at the wide shot and at a close-up; fps recorded |
 | 3 | Day 14 pagoda, day 10 awning, day 7 timber, hood and dormers | T4 | captures of each beside its art; fps recorded |
 | 4 | Bevels, plinth, eave, lean and yaw with the limits as tests | T3 | tests pass; captures show the corners without reading as crooked |
-| 5 | Four settings rows and twins, tests, README and plan, release APK, cast1 profile, installs | T2 | the verification steps below pass |
+| 5 | The Building detail row and twins, tests, README and plan, release APK, cast1 profile, installs | T2 | the verification steps below pass |
 
 Each phase ends with its own commit, the desktop capture check, and a 30 s cast1 profile (the app, default settings), so a phase that costs too much is found before the next one is built on it.
 
@@ -125,10 +125,10 @@ Each phase ends with its own commit, the desktop capture check, and a 30 s cast1
 
 ## Verification (to run at Phase 5; none run yet)
 
-1. `python3 -m pytest tests/test_advent_building_fit.py tests/test_advent_settings.py -q`: every non-cylinder body's face is the art's proportion within 1 %; every outline polygon is simple and closed; the new rows exist as live checkboxes; the new cells collide with no other mailbox; bevel, plinth, lean and yaw stay within their limits.
+1. `python3 -m pytest tests/test_advent_building_fit.py tests/test_advent_settings.py -q`: every non-cylinder body's face is the art's proportion within 1 %; every outline polygon is simple and closed; the Building detail row exists as a live checkbox; the new cells collide with no other mailbox; bevel, plinth, lean and yaw stay within their limits.
 2. `scripts/check-advent-24-buildings.py --capture-set --app` PASS on the default level, and `--looks 0` and `--looks 1` PASS with the new rows included.
 3. Captures of days 3, 7, 10, 14 and 24 at the wide shot and at the close-up, each beside its painted front, with the geometry registered to the art within 2 px of 1254.
-4. `task build-advent-apk`, then a 30 s cast1 profile with default settings and with each new row off, for the cost of each detail; the default stays above 45 fps or the costly rows default off.
+4. `task build-advent-apk`, then a 30 s cast1 profile with default settings and with Building detail off, for the cost of all the details together; the default stays above 45 fps or Building detail defaults off.
 5. The Pixel and the tablet launch the release build once they are lent.
 
 ## Not in scope

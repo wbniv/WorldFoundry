@@ -113,21 +113,18 @@ def planned():
               '<text x="100" y="22" text-anchor="middle" fill="currentColor" font-size="10">section: wall, 0.10 m reveal, glass, 0.12 m sill</text></svg>').replace("@S@", svg_style)
     shapes = [('Day 3 fitted outline', dutch), ('Day 7 gable front', tudor), ('Day 14 curved roofs', pagoda),
               ('Day 10 awning', awning), ('Frames not square', frame), ('Window relief', window)]
-    rows = [('Window and door relief', 'reveals, sills, lintels, shutters', 'on'),
-            ('Awnings, hoods and dormers', 'day 10 awning, day 7 hood and dormers, eaves', 'on'),
-            ('Pagoda roofs', 'day 14 curved tiers', 'on'),
-            ('Soft corners and lean', 'bevelled corners, plinth, slight lean', 'on')]
+    rows = [('Building detail', 'window and door relief, awnings, hoods and dormers, pagoda roofs, plinth, quoins and eaves', 'on')]
     html = [f'<!doctype html><meta charset="utf-8"><title>Advent building detail: planned geometry</title><style>{CSS}'
             '.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.shapes .card{min-height:0;padding:8px}.shapes svg{height:170px;color:var(--ink)}'
             '.form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}'
             '.row{display:flex;align-items:center;gap:10px;padding:5px 4px;border-bottom:1px solid var(--line)}.row b{width:240px}.row span{color:var(--dim);flex:1}'
             '.box{font-style:normal;flex:none;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;display:inline-block;text-align:center;line-height:12px;font-size:13px}</style>',
             '<h1>Planned geometry, and the Level Settings rows that switch it</h1>'
-            '<p class="sub">Schematic elevations (not renders). Every new modelled detail has a plain twin and a live checkbox in the Advent Calendar sheet, so each can be tried on the TV and measured.</p>'
+            '<p class="sub">Schematic elevations (not renders). All the modelled additions sit behind one live checkbox in the Advent Calendar sheet, so the whole set can be tried on the TV and measured.</p>'
             '<div class="shapes">']
     for title, svg in shapes:
         html.append(f'<div class="card"><h2>{title}</h2>{svg}</div>')
-    html.append('</div><div class="form"><h2 style="margin:0 0 4px;color:var(--acc);font-size:15px">Level Settings: Advent Calendar (new rows after the texture rows)</h2>')
+    html.append('</div><div class="form"><h2 style="margin:0 0 4px;color:var(--acc);font-size:15px">Level Settings: Advent Calendar (new row after the texture rows)</h2>')
     for name, what, default in rows:
         html.append(f'<div class="row"><i class="box">{"✓" if default == "on" else ""}</i><b>{name}</b><span>{what}</span></div>')
     html.append('</div>')
