@@ -780,6 +780,29 @@ sky_mesh.materials.append(sky_mat)
 sky_actor = actor('WinterSky', 'platform', sky_mesh)
 sky_actor.pop('wf_baked_vertex_color', None)
 
+# Triangle-cost probe (not part of a normal build): ADVENT_TRI_PROBE=N adds N small plain triangles on a panel behind the
+# set, in the wide shot's view, so a cast1 profile shows what triangles cost on their own (plan 2026-12-03-advent-building-detail.md,
+# Phase 0). The panel is split into actors of at most 4 000 triangles.
+TRI_PROBE = int(os.environ.get('ADVENT_TRI_PROBE', '0'))
+if TRI_PROBE:
+    per = 4000
+    side = int(math.ceil(math.sqrt(TRI_PROBE / 2)))
+    cell_w, cell_h = 260.0 / side, 110.0 / side
+    probe_rng = random.Random(7)
+    tri_i = 0
+    for chunk in range(0, TRI_PROBE, per):
+        pg = Geo()
+        for t in range(chunk, min(TRI_PROBE, chunk + per)):
+            cell, half = divmod(t, 2)
+            cx, cz = cell % side, cell // side
+            x0, z0 = -130 + cx * cell_w, -10 + cz * cell_h
+            c = (0.55 + .1 * probe_rng.random(), 0.45 + .1 * probe_rng.random(), 0.7 + .1 * probe_rng.random())
+            pts = ([(x0, 105.0, z0), (x0 + cell_w, 105.0, z0), (x0, 105.0, z0 + cell_h)] if half == 0 else
+                   [(x0 + cell_w, 105.0, z0), (x0 + cell_w, 105.0, z0 + cell_h), (x0, 105.0, z0 + cell_h)])
+            pg.face(pts, c, snowy=False, emit=True, outward=(0, -1, 0))
+        platform(f'TriProbe{tri_i:02}', pg)
+        tri_i += 1
+
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')
 look_start = dict(zip(L.LOOKS, forth.LOOK_DEFAULTS))       # the texture checkboxes' own defaults; ADVENT_LOOKS overrides them
