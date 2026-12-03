@@ -18,12 +18,14 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: scripts/aquarium-levels.sh [-h|--help] regenerate
+Usage: scripts/aquarium-levels.sh [-h|--help] regenerate|update [TANK]
        scripts/aquarium-levels.sh [-h|--help] check [--ref REF] [--keep]
 
   regenerate    rebuild the eight Aquarium tanks and both aquarium bundles in the
                 Blender container and write the tracked wflevels/ outputs here
                 (task aquarium-regenerate); commit what changes
+  update        rebuild changed tanks and bundles using content-based build nodes
+                optionally update one named tank without packing bundles
   check         rebuild REF's committed inputs (default HEAD) in a scratch copy under
                 build-docker/level-check/ and compare every tracked file with REF;
                 exit 1 and list the stale files (task aquarium-check)
@@ -39,10 +41,6 @@ EOF
 # The committed inputs a rebuild reads (git pathspecs); check archives exactly these.
 INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wflevels/discus_asset
         wflevels/aquarium-menu.manifest ':(glob)wflevels/aquarium*/**' ':(glob)wflevels/aquarium*.iff')
-# The seven tanks that have their own build.sh (scripts/level-build.sh).
-TANKS=(aquarium_blue_shrimp aquarium_betta aquarium_jellyfish aquarium_lionfish
-       aquarium_plants aquarium_arowana aquarium_tiger_barbs aquarium_thai_reef aquarium_thai_reef_anime aquarium_sea_stars
-       aquarium_discus)
 REGENERATE_CMD="task aquarium-regenerate"
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -51,45 +49,165 @@ log() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) aquarium-levels: $*" >&2; }
 # Build steps log to build-docker/aquarium-levels.log; a failing step prints its tail.
 step() {
     local logf="$root/build-docker/aquarium-levels.log"
-    "$@" >>"$logf" 2>&1 || { local rc=$?; tail -30 "$logf" >&2; log "FAILED ($rc): $*"; return "$rc"; }
+    "$@" >>"$logf" 2>&1 || {
+        local rc=$?
+        if [[ "$rc" == 75 ]]; then
+            log "level needs additional schema inputs"
+        else
+            tail -30 "$logf" >&2
+            log "FAILED ($rc): $*"
+        fi
+        return "$rc"
+    }
 }
 
 regenerate_in_container() {
+    local mode="${1:-regenerate}"
+    local selected="${2:-}"
     cd "$root"
     mkdir -p build-docker; : > build-docker/aquarium-levels.log
     # shellcheck source=scripts/level-build.sh
     source scripts/level-build.sh
+    # The manifest is the authoritative roster, including tanks added after
+    # this script was written. The clownfish tank uses its own recipe below.
+    local -a TANKS
+    mapfile -t TANKS < <(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print("\n".join(i for i in level_manifest.read().ids if i != "aquarium"))')
+    [[ ${#TANKS[@]} -gt 0 ]] || { log "manifest has no non-clownfish tanks"; return 1; }
+    if [[ -n "$selected" && "$selected" != aquarium ]]; then
+        local found=0 item
+        for item in "${TANKS[@]}"; do [[ "$item" == "$selected" ]] && found=1; done
+        [[ "$found" == 1 ]] || { log "tank not in manifest: $selected"; return 1; }
+    fi
     log "tools (cargo, $(cargo --version | cut -d' ' -f2)); $(blender --version | head -1)"
     step wf_level_build_tools "$root"
     step cargo build -q --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml
+    step cargo build -q --release --locked --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog
+    export WF_BUILD_BLENDER_VERSION
+    WF_BUILD_BLENDER_VERSION="$(blender --version)"
+    local common=(--input scripts/level-build.sh --input wftools/wf_blender
+        --input wftools/iffcomp-rs/target/release/iffcomp
+        --input wftools/levcomp-rs/target/release/levcomp
+        --input wftools/textile-rs/target/release/textile
+        --input wftools/wf_attr_edit/target/release/catalog
+        --input wftools/wf_oad/tests/fixtures
+        --input wflevels/snowgoons-blender --input docker/Dockerfile.blender)
     # The clownfish tank: task aquarium-level's recipe (keyboard profile), here in the container.
-    log "aquarium (clownfish)"
-    step env AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 \
-        --python wflevels/aquarium/blender_create_aquarium.py
-    test -s wflevels/aquarium/aquarium.lev
-    step bash wftools/wf_blender/build_level_binary.sh aquarium
+    if [[ -z "$selected" || "$selected" == aquarium ]]; then
+      log "aquarium (clownfish)"
+      if [[ "$mode" == update ]]; then
+        local aquarium_inputs=("${common[@]}") dependency shared
+        shared="$(python3 scripts/tank_dependencies.py aquarium)" || return
+        while IFS= read -r dependency; do [[ -z "$dependency" ]] || aquarium_inputs+=(--input "$dependency"); done <<< "$shared"
+        step python3 scripts/build_node.py --state build-docker/build-nodes/tank-aquarium.json \
+            "${aquarium_inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
+            --schema-level wflevels/aquarium/aquarium.lev --trace-schemas \
+            --artifact-level wflevels/aquarium/aquarium.lev \
+            --env-prefix AQUARIUM_ --env-prefix TANK_ \
+            --exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm' \
+            --exclude '*screensaver*.fth' \
+            --output wflevels/aquarium/aquarium.lev --output wflevels/aquarium.iff --output wflevels/aquarium-standalone.iff -- \
+            bash -c 'set -e; AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 --python wflevels/aquarium/blender_create_aquarium.py; test -s wflevels/aquarium/aquarium.lev; bash wftools/wf_blender/build_level_binary.sh aquarium'
+      else
+        step env AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 \
+            --python wflevels/aquarium/blender_create_aquarium.py
+        test -s wflevels/aquarium/aquarium.lev
+        step bash wftools/wf_blender/build_level_binary.sh aquarium
+      fi
+    fi
     local t
     for t in "${TANKS[@]}"; do
+        [[ -z "$selected" || "$t" == "$selected" ]] || continue
         log "$t"
-        step bash "wflevels/$t/build.sh"
+        if [[ "$t" == aquarium_plants ]]; then
+            step python3 scripts/update-plant-atlas.py
+        fi
+        if [[ "$mode" == update ]]; then
+            local inputs=("${common[@]}")
+            case "$t" in
+                aquarium_blue_shrimp)
+                    local dependency shared
+                    shared="$(python3 scripts/tank_dependencies.py "$t")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
+                aquarium_betta|aquarium_jellyfish|aquarium_lionfish|aquarium_plants)
+                    local shared dependency
+                    shared="$(python3 scripts/tank_dependencies.py "$t")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
+                aquarium_arowana)
+                    local shared dependency
+                    shared="$(python3 scripts/tank_dependencies.py "$t")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
+                aquarium_tiger_barbs|aquarium_discus)
+                    local shared dependency
+                    shared="$(python3 scripts/tank_dependencies.py "$t")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
+                aquarium_thai_reef|aquarium_thai_reef_anime)
+                    local shared dependency
+                    shared="$(python3 scripts/tank_dependencies.py "$t")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
+                aquarium_sea_stars)
+                    local shared dependency
+                    shared="$(python3 scripts/tank_dependencies.py "$t")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$shared" ;;
+                *) log "no audited dependency mapping for tank: $t"; return 1 ;;
+            esac
+            local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
+            [[ "$t" == aquarium_sea_stars ]] || excludes+=(--exclude '*screensaver*.fth')
+            local tool_environment=()
+            case "$t" in
+                aquarium_lionfish|aquarium_plants|aquarium_tiger_barbs|aquarium_discus)
+                    export WF_BUILD_PILLOW_VERSION
+                    WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
+                    tool_environment+=(--env WF_BUILD_PILLOW_VERSION) ;;
+            esac
+            step python3 scripts/build_node.py --state "build-docker/build-nodes/tank-$t.json" \
+                "${inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
+                --schema-level "wflevels/$t/$t.lev" --trace-schemas \
+                --artifact-level "wflevels/$t/$t.lev" \
+                --env-prefix AQUARIUM_ --env-prefix TANK_ --env-prefix LIONFISH_ --env-prefix BETTA_ \
+                --env-prefix PLANTED_ --env-prefix SHRIMP_ \
+                "${excludes[@]}" "${tool_environment[@]}" \
+                --output "wflevels/$t/$t.lev" --output "wflevels/$t.iff" --output "wflevels/$t-standalone.iff" -- bash "wflevels/$t/build.sh"
+        else
+            step bash "wflevels/$t/build.sh"
+        fi
     done
+    if [[ -n "$selected" ]]; then log "done: $selected"; return; fi
     log "bundles: wflevels/aquarium-cd.iff, wflevels/aquarium-menu-cd.iff"
-    step wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/aquarium-standalone.iff \
+    local packer=wftools/cdpack-rs/target/release/cdpack
+    local pack_common=(--input "$packer" --input wfsource/source/game/ui-font.wfga)
+    step python3 scripts/build_node.py --state build-docker/build-nodes/aquarium-single-bundle.json \
+        "${pack_common[@]}" --input wfsource/source/game/shell.fth --input wflevels/aquarium-standalone.iff \
+        --output wflevels/aquarium-cd.iff -- "$packer" wfsource/source/game/shell.fth wflevels/aquarium-standalone.iff \
         -o wflevels/aquarium-cd.iff
-    step wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell-menu.fth \
+    local menu_inputs=("${pack_common[@]}" --input wfsource/source/game/shell-menu.fth
+        --input wflevels/aquarium-menu.manifest --input wflevels/aquarium-standalone.iff)
+    for t in "${TANKS[@]}"; do menu_inputs+=(--input "wflevels/$t-standalone.iff"); done
+    step python3 scripts/build_node.py --state build-docker/build-nodes/aquarium-menu-bundle.json \
+        "${menu_inputs[@]}" --output wflevels/aquarium-menu-cd.iff -- \
+        "$packer" wfsource/source/game/shell-menu.fth \
         --manifest wflevels/aquarium-menu.manifest -o wflevels/aquarium-menu-cd.iff
     log "done"
 }
 
 regenerate() {
+    local mode="${1:-regenerate}"
+    local selected="${2:-}"
     if [ -n "${WF_IN_CONTAINER:-}" ]; then
-        regenerate_in_container
+        regenerate_in_container "$mode" "$selected"
         return
+    fi
+    if [[ "${WF_SCHEMA_VIEW_ACTIVE:-}" != 1 ]]; then
+        if [[ "$mode" == update ]]; then
+            local profile=aquarium
+            [[ -z "$selected" ]] || profile="aquarium:$selected"
+            WF_SCHEMA_PROFILE="$profile" exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/aquarium-levels.sh" "$mode" "$selected"
+        fi
+        exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/aquarium-levels.sh" "$mode" "$selected"
     fi
     # Same container settings as scripts/level-build.sh: crate cache in build-docker/,
     # host networking for a missing locked crate. No generator knobs are forwarded.
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="CARGO_HOME=/build/cargo-home" \
-        "$root/scripts/in-linux-container.sh" bash scripts/aquarium-levels.sh regenerate
+        "$root/scripts/in-linux-container.sh" bash scripts/aquarium-levels.sh "$mode" "$selected"
 }
 
 check() {
@@ -119,7 +237,8 @@ check() {
 
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
-    regenerate) shift; [ $# -eq 0 ] || { usage >&2; exit 2; }; regenerate ;;
+    regenerate|update) mode="$1"; shift; [ $# -le 1 ] || { usage >&2; exit 2; };
+        [[ "$mode" == update || -z "${1:-}" ]] || { usage >&2; exit 2; }; regenerate "$mode" "${1:-}" ;;
     check) shift; check "$@" ;;
     *) usage >&2; exit 2 ;;
 esac

@@ -72,6 +72,9 @@ extra=()
 for entry in ${WF_CONTAINER_ENV:-}; do
     extra+=(-e "$entry")
 done
+if [[ -n "${WF_SCHEMA_MISSING_FILE:-}" ]]; then
+    extra+=(-e WF_SCHEMA_MISSING_FILE)
+fi
 for entry in ${WF_CONTAINER_LABELS:-}; do
     extra+=(--label "$entry")
 done

@@ -218,7 +218,12 @@ fn main() {
     eprintln!("  loaded {} classes", classes.names.len());
 
     let schemas = if let Some(d) = oad_dir {
-        let s = oad_loader::OadSchemas::load_dir(d)
+        let mut needed: std::collections::HashSet<String> = objects.iter()
+            .map(|obj| obj.class_name.to_lowercase()).collect();
+        // The default holder can be appended after the export is parsed;
+        // Actor and LevelObj support editable settings descriptors.
+        needed.extend(["actor", "levelobj", "levelsettings"].iter().map(|s| s.to_string()));
+        let s = oad_loader::OadSchemas::load_selected(d, &needed)
         .unwrap_or_else(|e| {
             eprintln!("error: {}", e);
             process::exit(1);

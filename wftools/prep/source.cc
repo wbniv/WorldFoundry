@@ -33,6 +33,7 @@
 #include <pigsys/assert.hp>
 #include <stdlib.h>
 #include <string>
+#include <fstream>
 #include <iomanip>
 #include <strstream>
 #include <map>
@@ -874,6 +875,23 @@ source::OpenFile(const string& filename)
 {
 	input[includeDepth] = new inputFile(filename.c_str());
 	assert(input[includeDepth]);
+	// Optional per-invocation trace for incremental schema builds. The caller
+	// supplies a fresh file and resolves these names relative to prep's cwd.
+	if (const char* depfile = getenv("WF_PREP_DEPFILE"))
+	{
+		std::ofstream dependencies(depfile, std::ios::app);
+		if (!dependencies || filename.find('\n') != string::npos)
+		{
+			std::cerr << "prep: cannot record dependency " << filename << std::endl;
+			exit(1);
+		}
+		dependencies << filename << '\n';
+		if (!dependencies)
+		{
+			std::cerr << "prep: cannot write dependency file " << depfile << std::endl;
+			exit(1);
+		}
+	}
 	DBSTREAM2( cdebug << "Opened file <" << filename << ">" << endl; )
 }
 

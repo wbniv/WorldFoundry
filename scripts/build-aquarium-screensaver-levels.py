@@ -13,9 +13,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from level_asset_links import link_source_assets
 import level_manifest
+import build_node
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ROOT / "wflevels"
@@ -101,6 +103,38 @@ def planted_saltwater_variant(level_text: str) -> str:
     return "\t{ 'OBJ'".join(blocks)
 
 
+def asset_names(asset_list: Path) -> set[str]:
+    names = set(re.findall(r"ROOM_ENTRY\(\s*([^,\s]+)\s*,", asset_list.read_text()))
+    if not names or any(Path(name).name != name for name in names):
+        raise ValueError(f"{asset_list}: invalid or empty mesh list")
+    return names
+
+
+def dream_source_assets(tank: str) -> list[Path]:
+    """Canonical level, wrapper, referenced meshes and their texture inputs."""
+    source = LEVELS / tank
+    asset_list = source / "asset.inc"
+    paths = {source / (tank + ".lev"), source / (tank + "-standalone.iff.txt"),
+             source / "textile.flags", source / "mesh.flags", asset_list}
+    for name in asset_names(asset_list):
+        mesh = source / name
+        paths.add(mesh)
+        if not mesh.is_file():
+            raise FileNotFoundError(mesh)
+        for texture in re.findall(rb"[A-Za-z0-9_-]+\.(?:tga|png|jpg)", mesh.read_bytes(), re.I):
+            paths.add(source / texture.decode("ascii"))
+    if tank == "aquarium_discus":
+        paths.add(source / "discus-palettes.bin")
+    return sorted(paths)
+
+
+def check_dream_assets(tank: str) -> None:
+    source = LEVELS / tank / "asset.inc"
+    target = LEVELS / (tank + "_screensaver") / "asset.inc"
+    if asset_names(source) != asset_names(target):
+        raise ValueError(f"{tank}: Dream mesh dependencies differ from the canonical level")
+
+
 def build(tank: str) -> Path:
     source = LEVELS / tank
     target_name = tank + "_screensaver"
@@ -181,7 +215,7 @@ def check_planted(level_text: str, actor_map: dict, asset_inc: str) -> None:
         raise ValueError(f"{PLANTED}: END_OF_LEVEL must only be written with 1, found {writes}")
 
 
-def build_planted() -> Path:
+def build_planted(pack_bundle: bool = True) -> Path:
     """Build the plants-only screensaver and its actor-derived provider metadata."""
     source = LEVELS / PLANTED
     lev = source / (PLANTED + ".lev")
@@ -202,6 +236,8 @@ def build_planted() -> Path:
                     "--exclude", "Seahorses", "--exclude", "Greeting", "--out",
                     str(ROOT / "android/screensaver/src/planted/assets/planted-settings.json")],
                    cwd=ROOT, check=True)
+    if not pack_bundle:
+        return standalone
     subprocess.run([str(ROOT / "wftools/cdpack-rs/target/release/cdpack"),
                     str(ROOT / "wfsource/source/game/shell.fth"), str(standalone),
                     "-o", str(PLANTED_BUNDLE)], cwd=ROOT, check=True)
@@ -224,18 +260,40 @@ def main() -> None:
                         help="Default: every tank in the manifest. 'planted' builds only the Planted Tank screensaver bundle")
     parser.add_argument("--aquarium-only", action="store_true",
                         help="Build the Aquarium variants and bundle without rebuilding Seahorse Grid")
+    parser.add_argument("--incremental", action="store_true",
+                        help="Update only changed Aquarium variants and bundle; requires --aquarium-only")
     args = parser.parse_args()
     if args.aquarium_only and args.tanks:
         parser.error("--aquarium-only builds the complete Aquarium roster; do not specify tanks")
+    if args.incremental and not args.aquarium_only:
+        parser.error("--incremental requires --aquarium-only")
     if "planted" in args.tanks:
         if len(args.tanks) != 1:
             parser.error("'planted' builds on its own")
-        print(f"planted screensaver bundle: {build_planted()}", flush=True)
+        print(f"planted screensaver output: {build_planted(os.environ.get('WF_PLANTED_SKIP_BUNDLE') != '1')}", flush=True)
         return
     check_roster(TANKS)
     for tank in args.tanks or TANKS:
         print(f"Screensaver level: {tank}", flush=True)
-        print(build(tank), flush=True)
+        if args.incremental:
+            source = LEVELS / tank
+            driver_source = (LEVELS / "aquarium" if tank == "aquarium_tiger_barbs" else
+                             LEVELS / "aquarium_thai_reef" if tank == "aquarium_thai_reef_anime" else source)
+            inputs = [Path(__file__), ROOT / "scripts/level_asset_links.py", ROOT / "scripts/attach_indexed_palette.py",
+                      ROOT / "wftools/wf_blender/build_level_binary.sh",
+                      ROOT / "wftools/iffcomp-rs/target/release/iffcomp",
+                      ROOT / "wftools/levcomp-rs/target/release/levcomp",
+                      ROOT / "wftools/textile-rs/target/release/textile", *dream_source_assets(tank),
+                      driver_source / SCRIPT_NAMES.get(tank, "screensaver_player.fth")]
+            outputs = [LEVELS / (tank + "_screensaver.iff"), LEVELS / (tank + "_screensaver-standalone.iff"),
+                       LEVELS / (tank + "_screensaver") / "asset.inc"]
+            build_node.run(ROOT / "build-docker/build-nodes" / ("dream-" + tank + ".json"), inputs, outputs,
+                           ["python3", str(Path(__file__)), tank], ["WF_LEVCOMP_ARGS"],
+                           excludes=["__pycache__", "*.pyc", "*.md", "*.log", "*.log.htm"],
+                           schema_level=source / (tank + ".lev"), allow_schema_only=True, trace_schemas=True)
+            check_dream_assets(tank)
+        else:
+            print(build(tank), flush=True)
     if not args.tanks:
         bundles = [("aquarium", [LEVELS / (tank + "_screensaver-standalone.iff") for tank in TANKS])]
         if not args.aquarium_only:
@@ -243,22 +301,34 @@ def main() -> None:
             bundles.append(("seahorse", [LEVELS / "seahorse_grid-standalone.iff"]))
         for flavor, levels in bundles:
             bundle = LEVELS / f"{flavor}-screensaver-cd.iff"
-            subprocess.run([
+            command = [
                 str(ROOT / "wftools/cdpack-rs/target/release/cdpack"),
                 str(ROOT / "wfsource/source/game/shell.fth"),
                 *(str(level) for level in levels),
                 "-o", str(bundle),
-            ], cwd=ROOT, check=True)
+            ]
+            if args.incremental:
+                build_node.run(ROOT / "build-docker/build-nodes/aquarium-dream-bundle.json",
+                               [ROOT / "wfsource/source/game/shell.fth", ROOT / "wfsource/source/game/ui-font.wfga",
+                                ROOT / "wftools/cdpack-rs/target/release/cdpack", *levels],
+                               [bundle], command, [])
+            else:
+                subprocess.run(command, cwd=ROOT, check=True)
             if b"UIFT" not in bundle.read_bytes()[:2048]:
                 raise RuntimeError("cdpack is stale: rebuild wftools/cdpack-rs to include the UI font")
             assets = ROOT / f"android/screensaver/src/{flavor}/assets"
             assets.mkdir(parents=True, exist_ok=True)
             link = assets / "cd.iff"
-            if link.is_symlink() or link.exists():
-                link.unlink()
-            link.symlink_to(Path(os.path.relpath(bundle, assets)))
+            relative = Path(os.path.relpath(bundle, assets))
+            if not link.is_symlink() or Path(os.readlink(link)) != relative:
+                if link.is_symlink() or link.exists():
+                    link.unlink()
+                link.symlink_to(relative)
             print(f"{flavor} screensaver bundle: {bundle}", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except build_node.FullSchemaViewRequired as error:
+        sys.exit(build_node.report_schema_retry(error))

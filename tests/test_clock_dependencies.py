@@ -1,0 +1,105 @@
+import importlib.util
+from pathlib import Path
+import re
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("clock_dependencies", ROOT / "scripts/clock_dependencies.py")
+deps = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(deps)
+
+
+def test_bamboo_tracks_used_textures_not_unrelated_art():
+    names = {path.name for path in deps.dependencies("bamboo_tipper_pond")}
+    assert {"generate.py", "model.py", "water-source.png", "stone-grain-source.png"} <= names
+    assert "stone-source.png" not in names
+    assert "bamboo_tipper_pond.blend" not in names
+
+
+def test_new_local_import_and_texture_are_discovered(tmp_path):
+    directory = tmp_path / "wflevels/bamboo_tipper_pond"
+    directory.mkdir(parents=True)
+    (directory / "generate.py").write_text("import model\n")
+    (directory / "model.py").write_text("TEXTURE = 'new.png'\n")
+    names = {path.name for path in deps.dependencies("bamboo_tipper_pond", tmp_path)}
+    assert {"generate.py", "model.py", "new.png"} <= names
+
+
+def test_cross_level_and_nested_authored_assets_are_tracked():
+    tide = deps.dependencies("tide_harbour")
+    assert ROOT / "wflevels/tide_harbour/fonts/NotoSansThai-Bold.ttf" in tide
+    assert ROOT / "wflevels/tide_harbour/tide_constants.json" in tide
+    assert ROOT / "wflevels/hour_tree/hour_tree_art.blend" in deps.dependencies("hour_tree")
+    assert ROOT / "wflevels/triple_axis_tourbillon/brass-source.png" in deps.dependencies("moon_lantern")
+    cuckoo = deps.dependencies("cuckoo_village")
+    assert ROOT / "wflevels/cuckoo_village/alpine-panorama-source.png" in cuckoo
+    assert ROOT / "wflevels/cuckoo_village/alpine-night-source.png" not in cuckoo
+    assert ROOT / "wflevels/dutch_cuckoo_village/houses-atlas.png" in deps.dependencies("dutch_cuckoo_village")
+    assert ROOT / "wflevels/monastery_village/yak.png" not in deps.dependencies("monastery_village")
+
+
+def test_every_audited_generator_has_a_real_entrypoint():
+    manifest = (ROOT / "wflevels/clocks-menu.manifest").read_text()
+    roster = set(re.findall(r"^level ([a-z0-9_]+)-standalone\.iff", manifest, re.M))
+    assert set(deps.ENTRYPOINTS) == roster
+    for name, entrypoints in deps.ENTRYPOINTS.items():
+        paths = deps.dependencies(name)
+        for entrypoint in entrypoints:
+            assert ROOT / "wflevels" / name / entrypoint in paths
+
+
+def test_dutch_director_tracks_shared_cuckoo_forth():
+    paths = deps.dependencies("dutch_cuckoo_village")
+    assert ROOT / "wflevels/cuckoo_village/forth.py" in paths
+    assert ROOT / "wflevels/cuckoo_village/timeline.py" in paths
+
+
+def test_unknown_import_fails_closed(tmp_path):
+    directory = tmp_path / "wflevels/bamboo_tipper_pond"
+    directory.mkdir(parents=True)
+    (directory / "generate.py").write_text("import mysterious_new_module\n")
+    with pytest.raises(ValueError, match="not audited"):
+        deps.dependencies("bamboo_tipper_pond", tmp_path)
+
+
+def test_dynamic_import_is_followed_or_rejected(tmp_path):
+    directory = tmp_path / "wflevels/bamboo_tipper_pond"
+    directory.mkdir(parents=True)
+    entry = directory / "generate.py"
+    entry.write_text("module = __import__('new_module')\n")
+    module = directory / "new_module.py"
+    module.write_text("VALUE = 1\n")
+    assert module in deps.dependencies("bamboo_tipper_pond", tmp_path)
+    entry.write_text("module = __import__(variable_name)\n")
+    with pytest.raises(ValueError, match="dynamically computed import"):
+        deps.dependencies("bamboo_tipper_pond", tmp_path)
+    entry.write_text("from . import new_module\n")
+    with pytest.raises(ValueError, match="relative import"):
+        deps.dependencies("bamboo_tipper_pond", tmp_path)
+
+
+def test_dutch_shared_forth_change_invalidates_its_node(tmp_path):
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_node
+    directory = tmp_path / "wflevels/dutch_cuckoo_village"
+    shared = tmp_path / "wflevels/cuckoo_village"
+    directory.mkdir(parents=True)
+    shared.mkdir(parents=True)
+    (directory / "generate.py").write_text("import director\n")
+    (directory / "director.py").write_text("import forth\n")
+    forth = shared / "forth.py"
+    forth.write_text("VERSION = 1\n")
+    output, count = tmp_path / "out", tmp_path / "count"
+    command = [sys.executable, "-c", "from pathlib import Path; import sys; "
+               "o,c=map(Path,sys.argv[1:]); o.write_text('built'); "
+               "c.write_text(c.read_text()+'x' if c.exists() else 'x')", str(output), str(count)]
+    def build():
+        return build_node.run(tmp_path / "state.json", deps.dependencies("dutch_cuckoo_village", tmp_path),
+                              [output], command, [])
+    assert build()
+    assert not build()
+    forth.write_text("VERSION = 2\n")
+    assert build()
+    assert count.read_text() == "xx"

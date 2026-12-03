@@ -17,12 +17,13 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: scripts/clocks-levels.sh [-h|--help] regenerate
+Usage: scripts/clocks-levels.sh [-h|--help] regenerate|update
        scripts/clocks-levels.sh [-h|--help] check [--ref REF] [--keep]
 
   regenerate    rebuild every clock of wflevels/clocks-menu.manifest and wflevels/clocks-cd.iff in
                 the Blender container and write the tracked wflevels/ outputs here
                 (task clocks-regenerate); commit what changes
+  update        rebuild changed clocks and the bundle using content-based build nodes
   check         rebuild REF's committed inputs (default HEAD) in a scratch copy under
                 build-docker/level-check/ and compare every tracked output with REF;
                 exit 1 and list the stale files (task clocks-check)
@@ -50,10 +51,20 @@ log() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) clocks-levels: $*" >&2; }
 
 step() {
     local logf="$root/build-docker/clocks-levels.log"
-    "$@" >>"$logf" 2>&1 || { local rc=$?; tail -30 "$logf" >&2; log "FAILED ($rc): $*"; return "$rc"; }
+    "$@" >>"$logf" 2>&1 || {
+        local rc=$?
+        if [[ "$rc" == 75 ]]; then
+            log "level needs additional schema inputs"
+        else
+            tail -30 "$logf" >&2
+            log "FAILED ($rc): $*"
+        fi
+        return "$rc"
+    }
 }
 
 regenerate_in_container() {
+    local mode="${1:-regenerate}"
     cd "$root"
     mkdir -p build-docker; : > build-docker/clocks-levels.log
     # shellcheck source=scripts/level-build.sh
@@ -61,23 +72,118 @@ regenerate_in_container() {
     log "tools (cargo, $(cargo --version | cut -d' ' -f2)); $(blender --version | head -1)"
     step wf_level_build_tools "$root"
     step cargo build -q --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml
+    step cargo build -q --release --locked --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog
     local id
+    export WF_BUILD_BLENDER_VERSION
+    WF_BUILD_BLENDER_VERSION="$(blender --version)"
     for id in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print(" ".join(level_manifest.read("wflevels/clocks-menu.manifest").ids))'); do
         log "$id"
-        step bash "wflevels/$id/build.sh"
+        if [[ "$id" == dutch_cuckoo_village ]]; then
+            local atlas_inputs=(--input wflevels/dutch_cuckoo_village/house_textures.py)
+            local texture
+            while IFS= read -r texture; do
+                atlas_inputs+=(--input "wflevels/dutch_cuckoo_village/textures/$texture.png")
+            done < <(python3 -c 'import runpy; m=runpy.run_path("wflevels/dutch_cuckoo_village/house_textures.py"); print("\n".join(name for _,name in m["TEXTURES"]))')
+            export WF_BUILD_PILLOW_VERSION
+            WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
+            step python3 scripts/build_node.py --state build-docker/build-nodes/dutch-house-atlas.json \
+                "${atlas_inputs[@]}" --env WF_BUILD_PILLOW_VERSION \
+                --output wflevels/dutch_cuckoo_village/houses-atlas.png -- \
+                python3 wflevels/dutch_cuckoo_village/house_textures.py wflevels/dutch_cuckoo_village/textures
+        fi
+        if [[ "$mode" == update ]]; then
+            local inputs=(--input scripts/level-build.sh --input wftools/wf_blender
+                --input wftools/iffcomp-rs/target/release/iffcomp
+                --input wftools/levcomp-rs/target/release/levcomp
+                --input wftools/textile-rs/target/release/textile
+                --input wftools/wf_attr_edit/target/release/catalog
+                --input wftools/wf_oad/tests/fixtures
+                --input docker/Dockerfile.blender)
+            case "$id" in
+                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge)
+                    local discovered dependency
+                    discovered="$(python3 scripts/clock_dependencies.py "$id")" || return
+                    while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$discovered" ;;
+                *) inputs+=(--input "wflevels/$id") ;;
+            esac
+            local module
+            for module in clockexpr clock_mesh sky_dome; do
+                if grep -R -q -E --include='*.py' "(^|[^[:alnum:]_])${module}([^[:alnum:]_]|$)" "wflevels/$id"; then
+                    local common_module="wflevels/clock_common/$module.py" already_present=0 input
+                    for input in "${inputs[@]}"; do
+                        [[ "$input" != "$common_module" ]] || already_present=1
+                    done
+                    [[ "$already_present" == 1 ]] || inputs+=(--input "$common_module")
+                else
+                    local grep_status=$?
+                    [[ "$grep_status" == 1 ]] || return "$grep_status"
+                fi
+            done
+            if grep -q 'scripts/gen-settings-capabilities\.py' "wflevels/$id/build.sh"; then
+                inputs+=(--input scripts/gen-settings-capabilities.py)
+            fi
+            if grep -q 'scripts/attach_indexed_palette\.py' "wflevels/$id/build.sh"; then
+                inputs+=(--input scripts/attach_indexed_palette.py)
+            fi
+            case "$id" in
+                minute_machine) inputs+=(--input wflevels/snowgoons-blender) ;;
+                cuckoo_village) inputs+=(--input wflevels/cuckoo_village_layout/generate.py
+                    --input wflevels/cuckoo_village_layout/tower_art.py --input wflevels/cuckoo_village_layout/tower-carved-wood.tga
+                    --input wflevels/cuckoo_village_assets/village_assets.blend --input wflevels/cuckoo_village_assets/village_atlas.tga) ;;
+                dutch_cuckoo_village) ;;
+                moon_lantern) inputs+=(--input wflevels/triple_axis_tourbillon/brass-source.png) ;;
+                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge) ;;
+                *) log "no audited dependency mapping for clock: $id"; return 1 ;;
+            esac
+            local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
+            [[ "$id" != dutch_cuckoo_village ]] || excludes+=(--exclude textures --exclude .gitignore)
+            local tool_environment=()
+            if [[ "$id" == corolla_gauge || "$id" == monastery_village ]]; then
+                export WF_BUILD_PILLOW_VERSION
+                WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
+                tool_environment+=(--env WF_BUILD_PILLOW_VERSION)
+            fi
+            step python3 scripts/build_node.py --state "build-docker/build-nodes/clock-$id.json" \
+                "${inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
+                --schema-level "wflevels/$id/$id.lev" --trace-schemas \
+                --artifact-level "wflevels/$id/$id.lev" \
+                --env-prefix LANTERN_ --env-prefix DUTCH_ --env-prefix LAVA_ --env-prefix CUCKOO_ --env-prefix TULPENKADE_ \
+                "${tool_environment[@]}" "${excludes[@]}" \
+                --output "wflevels/$id/$id.lev" --output "wflevels/$id.iff" --output "wflevels/$id-standalone.iff" -- \
+                bash "wflevels/$id/build.sh"
+        else
+            step bash "wflevels/$id/build.sh"
+        fi
     done
     log "bundle: wflevels/clocks-cd.iff"
-    step env WF_CDPACK=wftools/cdpack-rs/target/release/cdpack python3 scripts/pack-clocks-bundle.py
+    local bundle_inputs=(--input scripts/pack-clocks-bundle.py --input scripts/level_manifest.py
+        --input wftools/cdpack-rs/target/release/cdpack --input wflevels/clocks-menu.manifest
+        --input wfsource/source/game/shell-menu.fth --input wfsource/source/game/ui-font.wfga)
+    for id in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print(" ".join(level_manifest.read("wflevels/clocks-menu.manifest").ids))'); do
+        bundle_inputs+=(--input "wflevels/$id-standalone.iff")
+    done
+    step python3 scripts/build_node.py --state build-docker/build-nodes/clocks-bundle.json \
+        "${bundle_inputs[@]}" --output wflevels/clocks-cd.iff -- \
+        env WF_CDPACK=wftools/cdpack-rs/target/release/cdpack python3 scripts/pack-clocks-bundle.py
+    # Restore a missing or changed asset link even when the bundle is current.
+    step python3 -c 'import runpy; from pathlib import Path; m = runpy.run_path("scripts/pack-clocks-bundle.py"); m["link"](Path("wflevels/clocks-cd.iff").resolve())'
     log "done"
 }
 
 regenerate() {
+    local mode="${1:-regenerate}"
     if [ -n "${WF_IN_CONTAINER:-}" ]; then
-        regenerate_in_container
+        regenerate_in_container "$mode"
         return
     fi
+    if [[ "${WF_SCHEMA_VIEW_ACTIVE:-}" != 1 ]]; then
+        if [[ "$mode" == update ]]; then
+            WF_SCHEMA_PROFILE=clocks exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/clocks-levels.sh" "$mode"
+        fi
+        exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/clocks-levels.sh" "$mode"
+    fi
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="CARGO_HOME=/build/cargo-home" \
-        "$root/scripts/in-linux-container.sh" bash scripts/clocks-levels.sh regenerate
+        "$root/scripts/in-linux-container.sh" bash scripts/clocks-levels.sh "$mode"
 }
 
 check() {
@@ -91,6 +197,13 @@ check() {
     done
     local sha
     sha="$(git -C "$root" rev-parse --verify "$ref^{commit}")"
+    # Include every clock named by the checked revision, including clocks added
+    # since this script's original fixed list was written.
+    local id
+    while IFS= read -r id; do
+        INPUTS+=("wflevels/$id" ":(glob)wflevels/$id*.iff")
+    done < <(git -C "$root" show "$sha:wflevels/clocks-menu.manifest" |
+        sed -nE 's/^level ([A-Za-z0-9_-]+)-standalone\.iff[[:space:]]*\|.*/\1/p')
     mkdir -p "$root/build-docker/level-check"
     local scratch
     scratch="$(mktemp -d "$root/build-docker/level-check/clocks-${sha:0:12}.XXXXXX")"
@@ -107,7 +220,7 @@ check() {
 
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
-    regenerate) shift; [ $# -eq 0 ] || { usage >&2; exit 2; }; regenerate ;;
+    regenerate|update) mode="$1"; shift; [ $# -eq 0 ] || { usage >&2; exit 2; }; regenerate "$mode" ;;
     check) shift; check "$@" ;;
     *) usage >&2; exit 2 ;;
 esac

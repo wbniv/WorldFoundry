@@ -11,3 +11,7 @@
 !settings-capabilities.json
 !dutch-panorama-source.png
 !houses-atlas.png
+!textures/
+!textures/*.png
+!textures/prompt.txt
+!textures/PROVENANCE.md

@@ -1,0 +1,29 @@
+Make texture maps for "Tulpenkade", a Dutch canal-town cuckoo clock screensaver: a handcrafted tabletop diorama of
+narrow brick canal houses with stepped and bell gables. The attached image shows the current flat-coloured houses;
+the new textures replace their walls and roofs. Use your built-in image generation tool for each texture.
+
+Every texture: a flat, straight-on orthographic view of a surface (no perspective, no vanishing lines, no shadows
+cast by anything outside it, no vignette, no border, no text, no logos), even soft lighting, painted-miniature
+character with real material detail, SEAMLESSLY TILEABLE on both axes. Fill the whole square. After generating
+each one, use Python (PIL) to make it tile seamlessly if it does not already (offset by half, blend the seams,
+keep the pattern's rows straight and evenly spaced), and resize it to exactly 1024 x 1024. Save as PNG with exactly
+the names below in the current directory.
+
+Walls. Each square covers about 1.6 m x 1.6 m of wall, so about 24 brick courses top to bottom; bricks are small
+Dutch "waalformaat" bricks in running bond with thin mortar joints; the courses run horizontally:
+1. wall-brick-red.png: deep red-brown brick, cream-grey mortar, gentle variation brick to brick.
+2. wall-brick-rose.png: warm rose-orange brick, pale mortar.
+3. wall-brick-umber.png: dark purple-brown clinker brick, some darker burnt bricks, grey mortar.
+4. wall-brick-yellow.png: yellow-ochre Frisian brick, white mortar.
+5. wall-brick-dark.png: near-black tarred brick with faint highlights, light grey mortar.
+6. wall-plaster-cream.png: cream lime-painted plaster over brick, soft weathering, a few faint brick outlines.
+
+Roofs. Each square covers about 1.6 m x 1.6 m of roof; the courses run horizontally (the eave is at the bottom, the
+ridge at the top), about 8 to 9 courses:
+7. roof-pantile-orange.png: orange-red Dutch S-shaped pantiles, each course overlapping the one below.
+8. roof-pantile-black.png: black glazed pantiles with soft blue-grey sheen.
+9. roof-slate-blue.png: blue-grey natural slates laid in a Dutch diamond (rhombus) pattern.
+10. roof-slate-grey.png: grey rectangular slates in straight courses, slight colour variation.
+
+Then make contact-sheet.png: all ten at 256 x 256 in a 5 x 2 grid with nothing else. Then stop and write nothing
+else.

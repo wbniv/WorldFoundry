@@ -15,11 +15,30 @@
 use std::path::Path;
 use wf_oad::{ButtonType, OadEntry, OadFile};
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use crate::asset_registry::AssetRegistry;
 use crate::common_block::CommonBlockBuilder;
 use crate::lev_parser::{field_data, field_str_child_only, field_str_value, LevObject};
+
+#[cfg(test)]
+mod load_tests {
+    use super::*;
+
+    #[test]
+    fn selected_load_ignores_unrelated_but_rejects_used_invalid_schema() {
+        let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+        let dir = std::env::temp_dir().join(format!("levcomp-selected-{}-{unique}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("unrelated.oad"), b"invalid").unwrap();
+        let selected = HashSet::from(["player".to_string()]);
+        assert!(OadSchemas::load_selected(&dir, &selected).is_ok());
+        assert!(OadSchemas::load_dir(&dir).is_err());
+        std::fs::write(dir.join("player.oad"), b"invalid").unwrap();
+        assert!(OadSchemas::load_selected(&dir, &selected).is_err());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
 
 /// Per-class schema bundle — maps a class name to its parsed `.oad` file.
 pub struct OadSchemas {
@@ -34,6 +53,16 @@ impl OadSchemas {
     /// Load every `<class>.oad` file found in `dir`.  Class name is the file
     /// stem, lowercased, to match how objects.lc records class identity.
     pub fn load_dir(dir: &Path) -> Result<Self, String> {
+        Self::load_filtered(dir, None)
+    }
+
+    /// Compile only needs descriptors for exported classes and the shared
+    /// settings machinery. Decompilation continues to load the whole roster.
+    pub fn load_selected(dir: &Path, classes: &HashSet<String>) -> Result<Self, String> {
+        Self::load_filtered(dir, Some(classes))
+    }
+
+    fn load_filtered(dir: &Path, selected: Option<&HashSet<String>>) -> Result<Self, String> {
         let mut by_class = std::collections::HashMap::new();
         for entry in std::fs::read_dir(dir).map_err(|e| format!("read_dir {}: {e}", dir.display()))? {
             let entry = entry.map_err(|e| e.to_string())?;
@@ -48,6 +77,9 @@ impl OadSchemas {
                 .unwrap_or_default();
             if stem.is_empty() || stem == "common" {
                 continue;  // skip common.oad — handled separately for common block fields
+            }
+            if selected.is_some_and(|classes| !classes.contains(&stem)) {
+                continue;
             }
             let bytes = std::fs::read(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
             let oad = OadFile::read(&mut std::io::Cursor::new(&bytes))

@@ -1,9 +1,8 @@
-# Rebuilding Aquarium and 3D Clocks
+# Building the screensaver APKs
 
-This source snapshot contains the 2026-11-24 development build inputs for the
-Aquarium and 3D Clocks Android packages. It includes work in progress from the
-shared checkout; it is not a statement that the levels have passed release
-acceptance.
+These commands build the development versions of Aquarium, WF Clocks, Seahorse
+Grid, Planted Tank and the Advent Calendar. Building an APK does not establish visual, performance or
+device acceptance.
 
 On Linux, install Docker, Task, Rust, Python 3, Java 21 and the Android SDK
 (including the CMake and NDK versions required by `android/screensaver`). Build
@@ -14,17 +13,117 @@ the project's Blender and Linux test container images using the instructions in
 export ANDROID_HOME=/path/to/android-sdk
 task build-clocks-apk
 task build-aquarium-screensaver-apk
+task build-seahorse-screensaver-apk
+task build-planted-apk
+task build-advent-apk
 ```
 
-The tasks unpack the bundled Jolt archive when necessary. Gradle can download
-dependencies on its first run; set `WF_GRADLE_OFFLINE=--offline` only when its
-dependencies are already cached. APKs land under
-`android/screensaver/build/outputs/apk/{clocks,aquarium}/release/`. Signing uses
-the local debug keystore, so another computer's APK signatures and byte hashes
-can differ. Freeze and hash the APKs before device installation.
+The tasks update their level inputs and bundles before running Gradle. Aquarium
+updates the canonical tanks, playable menu and Dream variants; Seahorse updates
+its planted-tank source and Seahorse bundle; Planted builds its own level and
+bundle; Clocks updates the clocks in `wflevels/clocks-menu.manifest`; Advent
+updates its interactive and Dream levels and the `advent-assets` bundles. Each APK
+task checks that its packaged bundle and applicable roster match the build
+outputs. The tasks unpack the bundled Jolt archive when necessary.
 
-The Clocks package task rebuilds Minute Machine and Tide Harbour and packages
-the checked-in standalone outputs for the rest of the roster. For reauthoring
-all levels rather than packaging those outputs, consult `task clocks-regenerate`
-and each level's build instructions and assets. Do not confuse package build
-success with visual, performance or device acceptance.
+Gradle can download dependencies on its first run. When the Android SDK and
+Gradle dependencies are already installed, set `WF_GRADLE_OFFLINE=--offline` for
+the Aquarium, Clocks, Seahorse and Advent tasks; the Planted task already uses offline
+Gradle. The release APKs are written to:
+
+| App | APK |
+| --- | --- |
+| Aquarium | `android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk` |
+| WF Clocks | `android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk` |
+| Seahorse Grid | `android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk` |
+| Planted Tank | `android/screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk` |
+| Advent Calendar | `android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk` |
+
+Signing uses the local debug keystore, so another computer's APK signature and
+byte hash can differ. Freeze a copy and hash it before a device test; use the
+[shared Chromecast coordinator](../device-coordinator.md) for installation
+and testing.
+
+## Incremental builds
+
+`task clocks-update`, `task aquarium-update` and `task advent-update` update
+changed levels and their bundles without packaging an APK. `task build-planted-level` updates the Planted
+level and bundle. `task build-cd-iff-aquarium` also reuses the single Aquarium
+bundle when its inputs have not changed. Each build node compares its source inputs, relevant options,
+tools and outputs by content, with disposable state in
+`build-docker/build-nodes/`. Missing state or outputs cause the affected node to
+build. A changed level only repacks a bundle if the resulting bundle inputs
+change. Gradle makes its own up-to-date decisions, and may still run inexpensive
+configuration or native build checks on a no-change invocation.
+
+Aquarium, Clocks, Seahorse, Planted and Advent level nodes track the compiled schemas
+for their exported object classes, together with the shared Actor, LevelObj and
+LevelSettings schemas. If an export is missing or incomplete, the build falls
+back to tracking all compiled schemas. The class list is refreshed after a
+level build, and the generated Aquarium and Clock `.lev` files are checked as
+outputs so missing or damaged exports are rebuilt. Advent also tracks its
+authored level exports and scene files.
+Aquarium, Clocks and Advent also check generated asset lists, referenced meshes
+and textures, so the owning level can repair an intermediate before a Dream
+variant uses it.
+
+Clock source discovery follows local and audited shared Python imports,
+including literal dynamic imports. It stops on an unrecognized import instead
+of silently omitting it. Dutch Cuckoo Village uses the shared Cuckoo Village
+Forth generator, and changes to it update both villages. The Corolla Gauge and
+Cloudgate Gompa nodes also track the Pillow version used to generate textures.
+The Lionfish, Plants, Tiger Barbs and Discus tank nodes track it for the same
+reason; a Pillow update does not invalidate the other Aquarium tanks.
+The Aquarium generator audits follow local Python imports and reject
+unrecognized dynamic imports rather than silently omitting them. This covers
+the shared tank generator and the Clownfish, Tiger Barbs and Discus family;
+Thai Reef's package audit also fails on a missing imported module.
+
+Advent has two level nodes (`advent-app`, `advent-dream`) and separate Dream
+bundle, menu bundle and argument-file nodes under
+`android/screensaver/build/advent-assets/`. A change to one level repacks only
+the bundle that uses it.
+Both levels come from one generator, so `scripts/advent_dependencies.py` lists
+what a build reads: the generator and the local modules it imports (including
+`wflevels/clock_common/sky_dome.py`), the texture files it names under
+`wflevels/advent_24_buildings/textures/src`, and each level's own `build.sh`,
+`textile.flags` and `-standalone.iff.txt`. `timeline.py` is the reference model
+for the VM test and is not an input. The audit refuses an import it cannot place,
+a texture that does not exist, and a texture name built at run time, so a new
+dependency fails the build instead of going unnoticed; add a Blender or
+container module to `EXTERNAL` in that script when it is deliberate. The
+`ADVENT_*` knobs (FPS counter, texture and atlas probes) build separately named
+review levels through `fps_build.sh`, `fps_app_build.sh` and the probe scripts;
+`task advent-update` stops while one is set. Advent commits its `.lev`, `.blend`
+and `actor-map.json` but not its engine files, so it has no `check` task.
+
+`task clocks-regenerate` and `task aquarium-regenerate` explicitly rebuild the
+full respective rosters. `task clocks-check` and `task aquarium-check` rebuild
+committed inputs in a scratch tree and compare tracked outputs; these are
+freshness checks, not incremental builds of the current working tree.
+
+Aquarium, Clocks, Seahorse, Planted and Advent builds prepare a read-only schema view
+before starting their level containers. Matching `.oas` sources are compiled
+into `build-docker/schema-cache/`; the preprocessor records the includes each
+schema actually reads, and unchanged schemas and views are reused. Checked-in
+`.oad` files are not overwritten. A descriptor without a matching source is
+copied from the checkout. The view is mounted over the schema directory inside
+the build container; avoid configuring a second mount at that same path.
+Planted, Advent, Clocks, Aquarium and Seahorse reuse the schemas proven by their
+last successful level builds when their other inputs and outputs are unchanged.
+The level nodes trace schema reads during a build and retry with newly needed
+descriptors; the trace records direct reads for future builds. If the trace
+cannot be trusted or the previous class list is unavailable, the task falls
+back to the complete view. That fallback can still regenerate an unused
+schema; bundles skip when their actual inputs are unchanged.
+The preparation step also checks each generated native `.ht` header and the
+object registry against their sources. If one is missing or stale, it stops
+before packaging; regenerate and review the affected native files through the
+project's schema workflow, then retry.
+
+The dependency audit is still in progress.
+Generated schemas can differ from the checked-in descriptors. In an isolated
+Planted build, for example, regeneration changed the settings object's internal
+MovementClass default from 0 to its class ID. Review the
+[schema dependency diagnostic](../diagnostics/2026-12-03-schema-build-dependencies.md)
+and verify the resulting build on the target device before release.

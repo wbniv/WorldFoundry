@@ -1154,14 +1154,11 @@ tasks:
       # the aquarium never writes it, so the game stays in the tank. Deterministic output; the tracked
       # wflevels/aquarium-cd.iff is checked against wflevels/aquarium-standalone.iff by
       # tests/test_aquarium_android.py, so rebuild it (task aquarium-level does) whenever the level changes.
-      - mkdir -p "$(dirname '{{.CD_OUT}}')"
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/aquarium-standalone.iff -o '{{.CD_OUT}}'
+      - python3 scripts/pack-single-aquarium.py '{{.CD_OUT}}'
 
   build-cd-iff-aquarium-menu:
-    desc: "Package the Aquarium tanks with the selector for Android (standalone/Apple bundle remains aquarium-cd.iff)"
-    deps: [tools-build, aquarium-level, aquarium-blue-shrimp-level, aquarium-betta-level, aquarium-jellyfish-level, aquarium-lionfish-level, aquarium-plants-level, aquarium-arowana-level, aquarium-tiger-barbs-level, aquarium-thai-reef-level, aquarium-thai-reef-anime-level, aquarium-sea-stars-level, aquarium-discus-level]
-    cmds:
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell-menu.fth --manifest wflevels/aquarium-menu.manifest -o wflevels/aquarium-menu-cd.iff
+    desc: "Update Aquarium levels and their menu bundle using content-based dependencies."
+    deps: [aquarium-update]
 
   build-cd-iff-condo:
     desc: "Assemble the condo-only cd.iff (shell.fth boots TOC level 0 = wflevels/condo_639_640-standalone.iff) via cdpack-rs → wflevels/condo-cd.iff, or CD_OUT=<path>. The Android condo app bundles it (docs/plans/2026-10-01-condo-chromecast.md)"
@@ -1171,8 +1168,7 @@ tasks:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
       # Same recipe as build-cd-iff-aquarium. The tracked wflevels/condo-cd.iff is checked against
       # wflevels/condo_639_640-standalone.iff by tests/test_condo_android.py: rebuild it whenever the level changes.
-      - mkdir -p "$(dirname '{{.CD_OUT}}')"
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/condo_639_640-standalone.iff -o '{{.CD_OUT}}'
+      - python3 scripts/pack-game-bundle.py condo '{{.CD_OUT}}'
 
   # One cd.iff per game for the Android apps (docs/plans/2026-10-01-split-cd-iff-one-app-per-game.md); the desktop's
   # multi-level build-cd-iff above is unchanged. Same recipe as build-cd-iff-condo. The tracked outputs are checked against
@@ -1183,8 +1179,7 @@ tasks:
       CD_OUT: '{{.CD_OUT | default "wflevels/smb-cd.iff"}}'
     cmds:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
-      - mkdir -p "$(dirname '{{.CD_OUT}}')"
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/smb_w1_1-standalone.iff wflevels/smb_w1_2-standalone.iff wflevels/smb_w1_3-standalone.iff wflevels/smb_w1_4-standalone.iff -o '{{.CD_OUT}}'
+      - python3 scripts/pack-game-bundle.py smb '{{.CD_OUT}}'
 
   snowgoons-yard:
     desc: "Generate the classic Snowgoons acre yard, snowgoon and authored layout"
@@ -1230,8 +1225,7 @@ tasks:
       CD_OUT: '{{.CD_OUT | default "wflevels/snowgoons-cd.iff"}}'
     cmds:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
-      - mkdir -p "$(dirname '{{.CD_OUT}}')"
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/snowgoons-standalone.iff -o '{{.CD_OUT}}'
+      - python3 scripts/pack-game-bundle.py snowgoons '{{.CD_OUT}}'
 
   build-cd-iff-qbert:
     desc: "Assemble the Q*bert-only cd.iff (TOC 0 = wflevels/qbert_practice-standalone.iff, which writes no LEVEL_TO_RUN) via cdpack-rs → wflevels/qbert-cd.iff, or CD_OUT=<path>. The Android qbert app bundles it"
@@ -1239,8 +1233,7 @@ tasks:
       CD_OUT: '{{.CD_OUT | default "wflevels/qbert-cd.iff"}}'
     cmds:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
-      - mkdir -p "$(dirname '{{.CD_OUT}}')"
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth wflevels/qbert_practice-standalone.iff -o '{{.CD_OUT}}'
+      - python3 scripts/pack-game-bundle.py qbert '{{.CD_OUT}}'
 
   run-marble-3d-astra:
     desc: "Run Astra Marble Madness from cd.iff (level 6; arrows roll, Space restarts)"
@@ -1809,17 +1802,18 @@ tasks:
       - python3 -m pytest -q tests/test_tide_constants.py
 
   build-planted-level:
-    desc: "Build the Planted Tank screensaver level and bundle (wflevels/planted-screensaver-cd.iff, linked into the planted flavor) via wflevels/planted_tank_screensaver/build.sh, which runs Blender in its container (docs/plans/2026-10-21-planted-tank-screensaver.md)."
+    desc: "Update the Planted Tank screensaver level and bundle when their inputs change."
     cmds:
-      - bash wflevels/planted_tank_screensaver/build.sh
+      - bash scripts/update-planted-level.sh
 
   build-aquarium-screensaver-apk:
-    desc: "Aquarium release APK (arm64-v8a + armeabi-v7a). Rebuilds the tanks and launcher menu bundle, then the Dream levels and bundle, before packaging both. Output: android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk; freeze a copy before coordinator jobs."
+    desc: "Aquarium release APK (arm64-v8a + armeabi-v7a). Updates changed tanks and bundles before packaging. Output: android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk; freeze a copy before coordinator jobs."
     # A fresh worktree has no unpacked Jolt, and CMake configure stops on Jolt.cmake without it.
-    deps: [aquarium-regenerate, vendor-unpack-archives]
+    deps: [aquarium-update, vendor-unpack-archives]
     cmds:
-      - scripts/in-linux-container.sh python3 scripts/build-aquarium-screensaver-levels.py --aquarium-only
+      - WF_SCHEMA_PROFILE=aquarium-dream bash scripts/run-with-schema-view.sh scripts/in-linux-container.sh python3 scripts/build-aquarium-screensaver-levels.py --aquarium-only --incremental
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleAquariumRelease ${WF_GRADLE_OFFLINE:-}
+      - python3 scripts/check-screensaver-apk-assets.py aquarium android/screensaver/build/outputs/apk/aquarium/release/screensaver-aquarium-release.apk
 
   test-level-catalog:
     desc: "LevelCatalog (the screensaver's generic level roster) in plain Java: parser cases, plus the real wflevels/aquarium-menu.manifest and wflevels/clocks-menu.manifest, and the Aquarium's order against the order build-aquarium-screensaver-levels.py packs the Dream bundle in. Repo mounted read-only."
@@ -1843,10 +1837,13 @@ tasks:
       - docker run --rm --ulimit core=0 -v "$PWD":/src:ro wf-linux-test:local bash -c 'set -euo pipefail; d=/src/android/screensaver/src; j="$d"/main/java/org/worldfoundry/screensaver; javac -d /tmp/out "$j"/LaunchMode.java "$j"/LevelCatalog.java "$d"/test/java/org/worldfoundry/screensaver/LaunchModeTest.java && java -cp /tmp/out org.worldfoundry.screensaver.LaunchModeTest /src/wflevels/aquarium-menu.manifest "$j"'
 
   build-seahorse-screensaver-apk:
-    desc: "Seahorse Grid Dream screensaver APK as a Release build (CMake Release: -O3 + thin LTO; debug-keystore signed for sideload; arm64-v8a + armeabi-v7a). Debug 4.2 FPS, Release 29.6 FPS on cast1 (docs/diagnostics/dream-release-2026-11-09). Builds the Dream levels and bundles in the Linux container first. Lands at android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk; freeze a copy before submitting coordinator jobs."
+    desc: "Build the Seahorse Grid release APK, updating its planted-tank source and Seahorse bundle only when their inputs change."
+    deps: [vendor-unpack-archives]
     cmds:
-      - scripts/in-linux-container.sh python3 scripts/build-aquarium-screensaver-levels.py
-      - cd android && ANDROID_HOME=/usr/lib/android-sdk ./gradlew :screensaver:assembleSeahorseRelease --offline
+      - bash scripts/aquarium-levels.sh update aquarium_plants
+      - WF_SCHEMA_PROFILE=seahorse bash scripts/run-with-schema-view.sh scripts/in-linux-container.sh python3 scripts/update-seahorse-grid.py
+      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleSeahorseRelease ${WF_GRADLE_OFFLINE:-}
+      - python3 scripts/check-screensaver-apk-assets.py seahorse android/screensaver/build/outputs/apk/seahorse/release/screensaver-seahorse-release.apk
 
   minute-machine-level:
     desc: "Build the Minute Machine level (Blender container -> wflevels/minute_machine-standalone.iff); plan docs/plans/2026-11-21-sixty-second-chain-reaction.md"
@@ -1869,16 +1866,37 @@ tasks:
       - scripts/in-linux-container.sh scripts/build-wf-game-container.sh --dev
       - WF_CONTAINER_ENV="WF_GAME=/build/wf-game-dev/src/engine/wf_game" scripts/in-linux-container.sh bash -c 'timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" python3 scripts/check-tide-harbour.py --compare --options'
 
-  clocks-bundle:
-    desc: "Pack the WF Clocks bundle: every clock of wflevels/clocks-menu.manifest, in manifest order, with shell-menu.fth and the MENU chunk, into wflevels/clocks-cd.iff, linked as android/screensaver/src/clocks/assets/cd.iff (Linux container; a manifest id with no built level stops it). Plan docs/plans/2026-11-21-tide-harbour-clock.md"
-    deps: [minute-machine-level, tide-harbour-level]
+  advent-update:
+    desc: "Update the Advent 24 Buildings levels (interactive and Dream) and android/screensaver/build/advent-assets using content-based dependency state (scripts/advent-levels.sh; inputs from scripts/advent_dependencies.py). Refuses while an ADVENT_* FPS/probe knob is set."
     cmds:
-      - scripts/in-linux-container.sh bash -c 'set -euo pipefail; cargo build --release --quiet --manifest-path wftools/cdpack-rs/Cargo.toml; python3 scripts/pack-clocks-bundle.py'
+      - bash scripts/advent-levels.sh update
+
+  build-advent-apk:
+    desc: "Advent Calendar release APK (org.worldfoundry.game.advent, arm64-v8a + armeabi-v7a). Updates changed levels and bundles before packaging. Output: android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk."
+    deps: [advent-update, vendor-unpack-archives]
+    cmds:
+      - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleAdventRelease ${WF_GRADLE_OFFLINE:-}
+      - python3 scripts/check-screensaver-apk-assets.py advent android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
+      - |
+        set -euo pipefail
+        apk=android/screensaver/build/outputs/apk/advent/release/screensaver-advent-release.apk
+        for abi in arm64-v8a armeabi-v7a; do
+          unzip -l "$apk" | grep "lib/$abi/libwf_dream.so" >/dev/null || { echo "$apk has no lib/$abi/libwf_dream.so" >&2; exit 1; }
+        done
+
+  clocks-bundle:
+    desc: "Update the WF Clocks levels and bundle using content-based dependencies."
+    deps: [clocks-update]
 
   clocks-regenerate:
     desc: "Rebuild every clock of wflevels/clocks-menu.manifest and wflevels/clocks-cd.iff in the Blender container, writing the committed wflevels/ outputs; commit what changes. task clocks-check verifies them (plan docs/plans/2026-11-21-tide-harbour-clock.md, Q12)"
     cmds:
       - bash scripts/clocks-levels.sh regenerate
+
+  clocks-update:
+    desc: "Update changed clock levels and repack the Clocks bundle using content-based dependency state."
+    cmds:
+      - bash scripts/clocks-levels.sh update
 
   clocks-check:
     desc: "Check the committed WF Clocks outputs are fresh: rebuild HEAD's inputs in a scratch copy (build-docker/level-check/) and compare every tracked file, as task aquarium-check does; fails listing the stale files: task clocks-check [-- --ref REF --keep]"
@@ -1886,10 +1904,11 @@ tasks:
       - bash scripts/clocks-levels.sh check {{.CLI_ARGS}}
 
   build-clocks-apk:
-    desc: "WF Clocks release APK (org.worldfoundry.game.clocks, arm64-v8a + armeabi-v7a). Rebuilds every manifest clock and the bundle before packaging. Output: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk."
-    deps: [clocks-regenerate, vendor-unpack-archives]
+    desc: "WF Clocks release APK (org.worldfoundry.game.clocks, arm64-v8a + armeabi-v7a). Updates changed clocks and the bundle before packaging. Output: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk."
+    deps: [clocks-update, vendor-unpack-archives]
     cmds:
       - cd android && ANDROID_HOME=${ANDROID_HOME:-/usr/lib/android-sdk} ./gradlew :screensaver:assembleClocksRelease ${WF_GRADLE_OFFLINE:-}
+      - python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
       - |
         set -euo pipefail
         apk=android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
@@ -1937,6 +1956,7 @@ tasks:
     dir: android
     cmds:
       - ./gradlew :screensaver:assemblePlantedRelease --offline
+      - python3 ../scripts/check-screensaver-apk-assets.py planted screensaver/build/outputs/apk/planted/release/screensaver-planted-release.apk
 
   test-screensaver-orientation:
     desc: "Plain-Java OrientationChoiceTest for the screensavers' orientation setting (docs/plans/2026-10-24-screensaver-landscape-orientation.md): values, parsing, saved-value fallback and the ActivityInfo mapping. Repo mounted read-only."
@@ -2378,10 +2398,9 @@ tasks:
       CD_OUT: '{{.CD_OUT | default "wflevels/smb-menu-cd.iff"}}'
     cmds:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
-      - mkdir -p "$(dirname '{{.CD_OUT}}')"
       # The manifest lists the levels (paths relative to it) and their menu names; shell-menu.fth
       # writes LEVEL_TO_RUN = -1 so the engine shows the menu (game/level_menu.cc).
-      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell-menu.fth --manifest wflevels/smb-menu.manifest -o '{{.CD_OUT}}'
+      - python3 scripts/pack-game-bundle.py smb-menu '{{.CD_OUT}}'
 
   run-smb-menu:
     desc: "Run wf_game on the SMB world-select bundle (from build-smb-menu/, gitignored): Up/Down choose, Space starts, Backspace in a level returns to the menu"
@@ -2430,6 +2449,11 @@ tasks:
     desc: "Rebuild the eight Aquarium tanks and both aquarium bundles (aquarium-cd.iff, aquarium-menu-cd.iff) in the Blender container, writing the tracked wflevels/ outputs; commit what changes. task aquarium-check verifies them"
     cmds:
       - bash scripts/aquarium-levels.sh regenerate
+
+  aquarium-update:
+    desc: "Update changed Aquarium tanks and bundles using content-based dependency state."
+    cmds:
+      - bash scripts/aquarium-levels.sh update
 
   aquarium-check:
     desc: "Check the committed Aquarium outputs are fresh: rebuild HEAD's inputs in a scratch copy (build-docker/level-check/) and compare every tracked file; fails listing the stale files. The local CI's aquarium-check step runs it (scripts/local-ci.sh): task aquarium-check [-- --ref REF --keep]"

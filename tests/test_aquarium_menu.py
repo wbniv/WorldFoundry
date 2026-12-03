@@ -48,15 +48,14 @@ def test_both_apk_builds_use_the_single_eight_tank_menu_task():
         # The android/app aquarium flavor is retired, so these builds no longer need the menu bundle.
         assert 'build-cd-iff-aquarium-menu' not in tasks[name]['deps']
         assert not any('five-tank' in dep for dep in tasks[name]['deps'])
-    assert 'aquarium-arowana-level' in tasks['build-cd-iff-aquarium-menu']['deps']
-    assert 'aquarium-plants-level' in tasks['build-cd-iff-aquarium-menu']['deps']
+    assert tasks['build-cd-iff-aquarium-menu']['deps'] == ['aquarium-update']
     assert 'build-cd-iff-aquarium-five-tanks' not in tasks
 
 
 def test_menu_build_includes_new_tiger_barb_task():
     import yaml
     tasks=yaml.safe_load((ROOT/'Taskfile.yml').read_text())['tasks']
-    assert 'aquarium-tiger-barbs-level' in tasks['build-cd-iff-aquarium-menu']['deps']
+    assert 'aquarium_tiger_barbs' in level_manifest.read().ids
 
 
 def test_run_aquarium_menu_task_runs_the_shipped_bundle_with_the_android_flags():

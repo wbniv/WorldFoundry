@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/1323b23a4) | Screensaver chooser: one "use for screensaver" list for every pack |
 | [2026-11-26](https://github.com/wbniv/WorldFoundry/commit/5a117e85d) | Screensaver Dreams declare their preview activity for Homeboard |
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/7ed6d60c5) | Check in Aquarium and Clocks development build inputs |
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/f59b5b8fa) | Capture Aquarium and Clocks rebuild inputs |
@@ -29,6 +30,11 @@
 | [2026-10-18](https://github.com/wbniv/WorldFoundry/commit/54f44b515) | Add live aquarium screensaver with per-tank players |
 
 <!--history-meta v1
+1323b23a4	author	Will Norris
+1323b23a4	added	27
+1323b23a4	deleted	1
+1323b23a4	files	1
+1323b23a4	body	ScreensaverChooserActivity is the screen a Dream's settingsActivity opens, from\nHomeboard's Open <app> settings button or a phone's screensaver picker. It\nlists the pack's roster (levels.manifest) by Dream label with the saved level\nmarked; OK or a tap saves at once through the pack's own settings provider\n(setSetting level:<id>), with Undo on that row until you leave; Preview plays a\nlevel once through ScreensaverPreviewActivity with LEVEL=<id>; Back leaves.\nNo Random row (Will, 2026-11-27, D4): with nothing chosen the list marks no\nrow and says a random level plays; Undo can return to that. A saved level the\nroster no longer holds is named in a notice and kept (D9). TV remote focus\n(Up/Down rows, Right to Preview then Undo, Back to the row) and touch; a\nnarrow or 1.5x-text screen stacks the title above the list. Words in English,\nThai and Spanish (drafts), none naming a pack.\n\nNothing in it is pack-specific (Will, 2026-11-27: one chooser for Aquarium,\nClocks and every future bundle): the provider comes from the Dream's\nSETTINGS_AUTHORITY meta-data. Aquarium and Clocks point their Dream at the new\nres/xml/dream_chooser.xml (settingsActivity = the full class name) and declare\nthe activity (:chooser process, exported, no intent filter); Seahorse Grid and\nPlanted keep the empty dream.xml. The rule is data: a roster of more than one\nlevel offers it. README: "Choosing the screensaver", with how to add it to a\nnew pack.\n\nTests: task test-screensaver-chooser (ChooserModelTest: rows and save calls\nfrom any roster and setting id, Undo, missing level, the shipped rosters, and a\nguard that the chooser names no pack; test_screensaver_chooser_metadata.py:\nwhich packs declare it, the full class name, the providers' shared calls).\nLaunchModeTest: the chooser writes only through the provider.\ndocs/plans/2026-11-27-screensaver-chooser.md.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQzN1oGqYJXjCkzVJ1
 5a117e85d	author	Will Norris
 5a117e85d	added	12
 5a117e85d	deleted	0

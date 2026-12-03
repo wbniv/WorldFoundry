@@ -6,10 +6,12 @@ manifest is the only place a level is added. The bundle is a plain pack (no menu
 paths go to cdpack as positional arguments, not through `cdpack --manifest`.
 """
 import argparse
+import hashlib
 import importlib.util
 from pathlib import Path
-import subprocess
 import sys
+
+import build_node
 
 ROOT = Path(__file__).resolve().parents[1]
 SHELL = ROOT / "wfsource/source/game/shell.fth"
@@ -33,7 +35,10 @@ def main():
     levels = manifest_module().load()
     command = [str(CDPACK), str(SHELL)] + [str(level.path) for level in levels] + ["-o", str(args.output)]
     print("main cd.iff: %d levels from wflevels/main-cd.manifest" % len(levels))
-    sys.exit(subprocess.run(command).returncode)
+    key = hashlib.sha256(str(args.output.resolve()).encode()).hexdigest()[:16]
+    state = ROOT / "build-docker/build-nodes" / f"main-cd-{key}.json"
+    build_node.run(state, [CDPACK, SHELL, ROOT / "wfsource/source/game/ui-font.wfga",
+                           *(level.path for level in levels)], [args.output], command, [])
 
 
 if __name__ == "__main__":

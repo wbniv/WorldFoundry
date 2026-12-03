@@ -13,6 +13,12 @@ cargo build --release --offline --manifest-path wftools/wf_attr_edit/Cargo.toml
 blender --background --python-exit-code 1 --python wflevels/aquarium_tanks/generate.py -- planted_tank_screensaver
 cargo build --release --offline --manifest-path wftools/oas2oad-rs/Cargo.toml
 cargo build --release --offline --manifest-path wftools/cdpack-rs/Cargo.toml
-# prep is a C++ tool; build it here so it matches the libstdc++ it runs against.
-bash wftools/prep/build.sh
+# prep must match the container's C++ toolchain, but its source rarely changes.
+export WF_PREP_CXX_VERSION
+WF_PREP_CXX_VERSION="$(g++ --version)"
+python3 scripts/build_node.py --state build-docker/build-nodes/prep.json \
+    --input wftools/prep --input wfsource/source/pigsys --input wfsource/source/cpplib \
+    --input wfsource/source/streams --env WF_PREP_CXX_VERSION \
+    --exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' \
+    --output wftools/prep/prep -- bash wftools/prep/build.sh
 python3 scripts/build-aquarium-screensaver-levels.py planted

@@ -43,6 +43,36 @@ macro::macro()
 
 #define EMPTY_DEFAULT_ARGUMENT ")"
 
+// A macro argument can contain commas in quoted strings or nested calls.
+// Advance past the previous delimiter, preserving empty positional arguments.
+static string NextMacroArgument(const string& remaining, size_t& offset, bool& first)
+{
+    size_t pos = offset;
+    if (!first && pos < remaining.size() && remaining[pos] == ',') ++pos;
+    first = false;
+    while (pos < remaining.size() && string(whiteChars).find(remaining[pos]) != string::npos) ++pos;
+    const size_t start = pos;
+    char quote = 0;
+    bool escaped = false;
+    unsigned depth = 0;
+    for (; pos < remaining.size(); ++pos)
+    {
+        const char ch = remaining[pos];
+        if (quote)
+        {
+            if (escaped) escaped = false;
+            else if (ch == '\\') escaped = true;
+            else if (ch == quote) quote = 0;
+        }
+        else if (ch == '"' || ch == '\'') quote = ch;
+        else if (ch == '(') ++depth;
+        else if (ch == ')' && depth) --depth;
+        else if (ch == ',' && !depth) break;
+    }
+    offset = pos;
+    return remaining.substr(start, pos - start);
+}
+
 macro::macro(const string& newName,const string& newValue, const string& newParameters, const string& newWhereDefined)
 {
 	name = newName;
@@ -179,13 +209,14 @@ macro::DoSubstitution(ktsRWCTokenizer& next,int& substCount)
 		next+=1;				// skip )
 		DBSTREAM2( cdebug << "paramaters exist: <" << params << ">" << endl; )
 		// here we create a new dictionary of parameters
-		ktsRWCTokenizer nextParam(params);
+		size_t argumentOffset = 0;
+		bool firstArgument = true;
 		map<string,string, less<string> > paramDict;
 		for(unsigned int parameterIndex=0;parameterIndex<ParameterCount();)
 		{
 			DBSTREAM2( cdebug << "default argument for index <" << parameterIndex << "> is <" << DefaultArgument(parameterIndex) << ">" << endl; )
 
-		if(((token = nextParam(",",whiteChars)).length() == 0) && (DefaultArgument(parameterIndex).length() == 0))
+		if(((token = NextMacroArgument(params, argumentOffset, firstArgument)).length() == 0) && (DefaultArgument(parameterIndex).length() == 0))
 				cerror << SourceError() << "Incorrect # of parameters in macro invocation <"
 				<< next.restOfString() << ">, expected " << ParameterCount()
 				<< ", only found " << parameterIndex << endl;

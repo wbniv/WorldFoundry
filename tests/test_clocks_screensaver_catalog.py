@@ -91,7 +91,11 @@ def test_dream_plays_the_saved_choice_never_the_chooser():
 def test_only_the_settings_provider_writes_the_saved_choice():
     writers = sorted(p.name for p in JAVA.glob('*.java')
                      if 'TankChoice.set(' in p.read_text() and p.name != 'TankChoice.java')
-    assert writers == ['ClocksSettingsProvider.java', 'TankSettingsProvider.java'], writers
+    assert writers == ['LevelChoiceCalls.java'], writers
+    callers = sorted(p.name for p in JAVA.glob('*.java')
+                     if ('LevelChoiceCalls.save(' in p.read_text() or 'LevelChoiceCalls.handle(' in p.read_text())
+                     and p.name != 'LevelChoiceCalls.java')
+    assert callers == ['ClocksSettingsProvider.java', 'TankSettingsProvider.java'], callers
 
 
 def test_settings_provider_offers_random_and_every_clock_and_rejects_unknown_ids():
@@ -100,7 +104,9 @@ def test_settings_provider_offers_random_and_every_clock_and_rejects_unknown_ids
     assert 'AUTHORITY' not in java            # the authority is the manifest's ${applicationId}.settings, not a constant
     assert 'TankChoice.RANDOM' in java and 'clocks.ids()' in java
     assert 'TankSettingsProvider.orientationSetting(' in java
-    assert re.search(r'if \(!TankChoice\.valid\(getContext\(\), id\)\) throw new IllegalArgumentException', java)
+    assert 'LevelChoiceCalls.save(getContext(), id, result, CLOCK,' in java
+    shared = (JAVA / 'LevelChoiceCalls.java').read_text()
+    assert re.search(r'if \(!TankChoice\.valid\(context, id\)\) throw new IllegalArgumentException', shared)
 
 
 def test_manifest_ids_are_stable_lowercase_and_not_the_reserved_random():
@@ -113,10 +119,10 @@ def test_build_clocks_apk_packs_the_bundle_and_checks_both_abis():
     """The Chromecasts are armeabi-v7a only; the Pixel 8 Pro and the Lenovo tablet are arm64-v8a."""
     import yaml
     tasks = yaml.safe_load((ROOT / 'Taskfile.yml').read_text())['tasks']
-    assert tasks['clocks-bundle']['deps'] == ['minute-machine-level', 'tide-harbour-level']
-    assert 'python3 scripts/pack-clocks-bundle.py' in ' '.join(tasks['clocks-bundle']['cmds'])
+    assert tasks['clocks-bundle']['deps'] == ['clocks-update']
     apk = tasks['build-clocks-apk']
-    assert apk['deps'] == ['clocks-bundle', 'vendor-unpack-archives']    # the vendored Jolt archive, unpacked (7ed6d60c5)
+    assert apk['deps'] == ['clocks-update', 'vendor-unpack-archives']
+    assert 'scripts/clocks-levels.sh update' in ' '.join(tasks['clocks-update']['cmds'])
     script = '\n'.join(str(c) for c in apk['cmds'])
     # Offline is opt-in since 7ed6d60c5 (docs/howto/rebuild-aquarium-and-clocks.md: the first run downloads dependencies)
     assert ':screensaver:assembleClocksRelease ${WF_GRADLE_OFFLINE:-}' in script

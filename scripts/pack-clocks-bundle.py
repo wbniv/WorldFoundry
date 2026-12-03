@@ -54,9 +54,12 @@ def pack(manifest: Path, output: Path, cdpack: Path) -> None:
 def link(bundle: Path, assets: Path = ASSETS) -> None:
     assets.mkdir(parents=True, exist_ok=True)
     target = assets / "cd.iff"
+    relative = Path(os.path.relpath(bundle, assets))
+    if target.is_symlink() and Path(os.readlink(target)) == relative:
+        return
     if target.is_symlink() or target.exists():
         target.unlink()
-    target.symlink_to(Path(os.path.relpath(bundle, assets)))
+    target.symlink_to(relative)
 
 
 def main(argv: list[str] | None = None) -> int:

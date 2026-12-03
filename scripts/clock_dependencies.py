@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Discover audited local source dependencies for selected clock generators."""
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+ENTRYPOINTS = {
+    "minute_machine": ("blender_create_minute_machine.py",),
+    "tide_harbour": ("blender_create_tide_harbour.py",),
+    "cuckoo_village": ("blender_create_cuckoo_village.py",),
+    "corolla_gauge": ("generate.py", "palette_assets.py"),
+    **{name: ("generate.py",) for name in (
+        "train_loops", "bamboo_tipper_pond", "triple_axis_tourbillon", "moon_lantern",
+        "metronome_forest", "lighthouse", "anamorphic_shards", "hour_tree", "mirror_haze",
+        "globe_sun_ring", "lava_lamp", "monastery_village", "lantern_bridge", "dutch_cuckoo_village")},
+}
+ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
+EXTERNAL = {"PIL", "addon_utils", "bmesh", "bpy", "bpy_extras", "mathutils", "numpy", "wf_blender", "wf_core"}
+SHARED = {"clock_mesh": "wflevels/clock_common/clock_mesh.py",
+          "clockexpr": "wflevels/clock_common/clockexpr.py",
+          "sky_dome": "wflevels/clock_common/sky_dome.py"}
+CROSS_LEVEL = {"cuckoo_village": {"flowers": "wflevels/cuckoo_village_assets/flowers.py"},
+               "dutch_cuckoo_village": {"forth": "wflevels/cuckoo_village/forth.py",
+                                         "timeline": "wflevels/cuckoo_village/timeline.py"}}
+
+
+def executed_nodes(tree: ast.AST, is_entrypoint: bool):
+    """Skip CLI-only branches of modules imported by the generator."""
+    stack = [tree]
+    while stack:
+        node = stack.pop()
+        yield node
+        if isinstance(node, ast.keyword) and node.arg in {"metavar", "help"}:
+            continue  # argparse display text, not a file opened by the generator
+        if (not is_entrypoint and isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
+                and isinstance(node.test.left, ast.Name) and node.test.left.id == "__name__"
+                and len(node.test.ops) == 1 and isinstance(node.test.ops[0], ast.Eq)
+                and len(node.test.comparators) == 1 and isinstance(node.test.comparators[0], ast.Constant)
+                and node.test.comparators[0].value == "__main__"):
+            stack.extend(node.orelse)
+        else:
+            stack.extend(ast.iter_child_nodes(node))
+
+
+def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
+    if clock not in ENTRYPOINTS:
+        raise ValueError(f"clock source discovery has not been audited: {clock}")
+    directory = root / "wflevels" / clock
+    result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags"}
+    pending = [directory / name for name in ENTRYPOINTS[clock]]
+    while pending:
+        path = pending.pop()
+        if path in result:
+            continue
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        result.add(path)
+        tree = ast.parse(path.read_text(), filename=str(path))
+        for item in executed_nodes(tree, path.name in ENTRYPOINTS[clock]):
+            if isinstance(item, ast.Import):
+                modules = [alias.name.split(".")[0] for alias in item.names]
+            elif isinstance(item, ast.ImportFrom) and item.level:
+                raise ValueError(f"{path}:{item.lineno}: relative import is not audited")
+            elif isinstance(item, ast.ImportFrom) and item.module:
+                modules = [item.module.split(".")[0]]
+            elif (isinstance(item, ast.Call) and
+                  ((isinstance(item.func, ast.Name) and item.func.id == "__import__") or
+                   (isinstance(item.func, ast.Attribute) and item.func.attr == "import_module"))):
+                if not item.args or not isinstance(item.args[0], ast.Constant) or not isinstance(item.args[0].value, str):
+                    raise ValueError(f"{path}:{item.lineno}: dynamically computed import is not audited")
+                modules = [item.args[0].value.split(".")[0]]
+            else:
+                modules = []
+            for module in modules:
+                candidates = [path.parent / (module + ".py"), directory / (module + ".py")]
+                shared = CROSS_LEVEL.get(clock, {}).get(module, SHARED.get(module))
+                if shared:
+                    candidates.append(root / shared)
+                candidate = next((item for item in candidates if item.is_file()), None)
+                if candidate is not None:
+                    pending.append(candidate)
+                elif module not in EXTERNAL and module not in sys.stdlib_module_names:
+                    raise ValueError(f"{path}: import of {module!r} is not audited")
+            if isinstance(item, ast.Constant) and isinstance(item.value, str):
+                value = item.value
+                if Path(value).suffix.lower() not in ASSET_EXTENSIONS or "\n" in value:
+                    continue
+                candidate = root / value if value.startswith("wflevels/") else directory / value
+                # Generator output metadata is written, not read, during the build.
+                if candidate.name in {"actor-map.json", clock + ".blend"}:
+                    continue
+                # Assets such as the Thai font may live in a subdirectory even
+                # when the filename is a separate literal in a Path expression.
+                matches = list(directory.rglob(value)) if "/" not in value else []
+                result.update(matches or [candidate])
+    return sorted(result)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: clock_dependencies.py CLOCK")
+    for dependency in dependencies(sys.argv[1]):
+        print(dependency.relative_to(ROOT))

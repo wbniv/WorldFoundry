@@ -85,8 +85,8 @@ def test_regenerate_builds_every_tank_of_the_menu_bundle():
     manifest = (ROOT / "wflevels" / "aquarium-menu.manifest").read_text()
     menu = [m.group(1) for m in re.finditer(r"^level (\S+)-standalone\.iff", manifest, re.M)]
     script = LEVELS_SH.read_text()
-    tanks = re.search(r"^TANKS=\(([^)]*)\)", script, re.M).group(1).split()
-    assert sorted(["aquarium", *tanks]) == sorted(menu)
+    assert "level_manifest.read().ids" in script
+    tanks = [tank for tank in menu if tank != "aquarium"]
     assert "blender_create_aquarium.py" in script  # the clownfish tank, which has no build.sh
     for tank in tanks:
         assert (ROOT / "wflevels" / tank / "build.sh").is_file()
