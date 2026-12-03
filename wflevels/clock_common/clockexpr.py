@@ -47,6 +47,8 @@ class X:
 def sm(a): return X('sm', _x(a))
 def sinr(a): return X('sin', _x(a))
 def cosr(a): return X('cos', _x(a))
+def asinr(a): return X('asin', _x(a))      # arcsine in revolutions, -1/4 to 1/4 (zForth asin-rev)
+def sqrtx(a): return X('sqrt', _x(a))      # square root (zForth sqrt)
 def absx(a): return X('abs', _x(a))
 def floor(a): return X('floor', _x(a))
 def frac(a): return X('frac', _x(a))
@@ -111,6 +113,8 @@ class Program:
         if op == 'sm': return f'_sm({v[0]})'
         if op == 'sin': return f'_sin(TAU * {v[0]})'
         if op == 'cos': return f'_cos(TAU * {v[0]})'
+        if op == 'asin': return f'(_asin({v[0]}) / TAU)'
+        if op == 'sqrt': return f'_sqrt({v[0]})'
         if op == 'abs': return f'abs({v[0]})'
         if op == 'floor': return f'float(_floor({v[0]}))'
         if op == 'frac': return f'({v[0]} - _floor({v[0]}))'
@@ -137,7 +141,8 @@ class Program:
         def _sm(x):
             u = min(1.0, max(0.0, x))
             return u * u * (3 - 2 * u)
-        scope = {'TAU': TAU, '_sm': _sm, '_sin': math.sin, '_cos': math.cos, '_floor': math.floor,
+        scope = {'TAU': TAU, '_sm': _sm, '_sin': math.sin, '_cos': math.cos, '_asin': math.asin, '_sqrt': math.sqrt,
+                 '_floor': math.floor,
                  '_mod': lambda a, b: a - b * math.floor(a / b)}
         exec('\n'.join(lines), scope)
         self._compiled, self._compiled_len = scope['run'], len(self.stmts)
@@ -184,6 +189,8 @@ class Program:
             return u * u * (3 - 2 * u)
         if op == 'sin': return math.sin(TAU * v[0])
         if op == 'cos': return math.cos(TAU * v[0])
+        if op == 'asin': return math.asin(v[0]) / TAU
+        if op == 'sqrt': return math.sqrt(v[0])
         if op == 'abs': return abs(v[0])
         if op == 'floor': return float(math.floor(v[0]))
         if op == 'frac': return v[0] - math.floor(v[0])
@@ -202,7 +209,7 @@ class Program:
         if op == 'prop': return f'{p}-who {self.fields[a[1]]} property@ if else drop {n(a[2])} then'
         if op == 'ite': return f'{self._f(a[0], ix)} if {self._f(a[1], ix)} else {self._f(a[2], ix)} then'
         words = {'+': '+', '-': '-', '*': '*', '/': '/', 'neg': 'negate', '<': '<', '>': '>', '>=': '>=', '&': '&',
-                 '|': '|', 'sm': f'{p}-sm', 'sin': 'sin-rev', 'cos': 'cos-rev', 'abs': 'abs', 'floor': 'floor',
+                 '|': '|', 'sm': f'{p}-sm', 'sin': 'sin-rev', 'cos': 'cos-rev', 'asin': 'asin-rev', 'sqrt': 'sqrt', 'abs': 'abs', 'floor': 'floor',
                  'frac': f'{p}-frac', 'mod': f'{p}-mod', 'min': 'min', 'max': 'max'}
         if op == '<=':                                     # a <= b  is  not (a > b): b a >=
             return f'{self._f(a[1], ix)} {self._f(a[0], ix)} >='

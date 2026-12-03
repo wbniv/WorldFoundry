@@ -88,8 +88,25 @@ def one_frame(engine, png, seconds, port, width, height):
     log.unlink()
 
 
+def fingerprint(args):
+    """What the frames depend on: the level file, the engine and the frame size. Frames left by an earlier run are reused
+    (a run can resume) only while this is unchanged; otherwise a rebuilt level would be filmed with the old one's frames."""
+    import hashlib
+    h = hashlib.sha256()
+    for path in (ROOT / 'wflevels/yak_gait_study-standalone.iff', args.engine.resolve()):
+        h.update(path.read_bytes())
+    h.update(f'{args.width}x{args.height}'.encode())
+    return h.hexdigest()
+
+
 def frames(args):
     out = args.out.resolve() / 'frames'
+    stamp_file, mark = out / 'fingerprint', fingerprint(args)
+    if out.exists() and (not stamp_file.exists() or stamp_file.read_text().strip() != mark):
+        print(f'{out}: frames are from another level or engine build: rendering them all again', flush=True)
+        shutil.rmtree(out)
+    out.mkdir(parents=True, exist_ok=True)
+    stamp_file.write_text(mark + '\n')
     todo = []
     for shot, i, seconds in instants(args.fps, args.seconds):
         png = out / shot / f'f{i:04}.png'

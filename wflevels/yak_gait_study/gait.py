@@ -7,12 +7,12 @@ compiles the same statements to the level's zForth director; tests/verify_yak_ga
 script in the engine's VM against `frame`. The gait is not copied: `gompa.yak_legs` is the village's own function
 (wflevels/monastery_village/timeline.py), so the study shows exactly what the village does.
 
-The walk loops seamlessly. The yak crosses a TRACK of four strides in LAP seconds and jumps back; the camera jumps
+The walk loops seamlessly. The yak crosses a TRACK of nine strides in LAP seconds and jumps back; the camera jumps
 with it, and the ground's stripes repeat every stride, so the footfalls and the ground repeat exactly (only the sky box's
 far corners shift on the horizon). The two shots alternate lap by lap, side-on then three-quarter front, so in the
 running level the jump always falls on the cut.
 
-    python3 wflevels/yak_gait_study/gait.py        # self-test, and the planted-hoof slip report
+    python3 wflevels/yak_gait_study/gait.py        # self-test, and the gait's measurements (duty factor, slide, swing)
 """
 from __future__ import annotations
 
@@ -51,13 +51,13 @@ L, gompa = village('layout', 'timeline')
 YAK = 'CaravanYak0'                       # the village's lead caravan yak: the same name gives the same mesh and fur
 LEGS = [f'{YAK}Legs{tag}' for tag, *_ in gompa.YAK_LEGS]
 HEADING = .25                             # revolutions: the yak faces +x (screen-right in the side shot)
-CYCLE = 3.6                               # seconds per gait cycle; divides 3600 (the caravan's is about 3.5 s)
-SPEED = gompa.STRIDE / CYCLE              # 0.417 m/s
-CYCLES_PER_LAP = 4
-TRACK = CYCLES_PER_LAP * gompa.STRIDE     # 6 m
+CYCLE = 1.6                               # seconds per gait cycle; divides 3600 (the caravan's is 1.61 s)
+SPEED = gompa.STRIDE / CYCLE              # 0.4375 m/s (the caravan walks at 0.434 m/s)
+CYCLES_PER_LAP = 9
+TRACK = CYCLES_PER_LAP * gompa.STRIDE     # 6.3 m
 LAP = CYCLES_PER_LAP * CYCLE              # 14.4 s; two laps (one per shot) divide 3600
 BOB = .04                                 # the body rises this much twice a cycle
-STRIPE = .25                              # the ground's stripes: two tones, period 2 * STRIPE, a marker every stride
+STRIPE = gompa.STRIDE / 4                 # the ground's stripes (17.5 cm): two tones, period 2 * STRIPE, a marker every stride
 # Eye and look-at, relative to the yak's ground point. The desktop view is a fixed 60 degree vertical field with a 1 m near
 # plane (gfx/authored_view.hp, gfx/gl/display.cc; the camshot's FOV and Hither are not used), so the side shot, kept low
 # to see the hooves under the fur skirt, loses the ground within 1 m of the lens: a black band along the frame's bottom,
@@ -79,8 +79,8 @@ def program():
     t = P.var('t')
     set_('lt', fmod(t, LAP))                                     # time within the lap
     lt = P.var('lt')
-    set_('bx', lt * SPEED - TRACK / 2)                           # the yak's ground point runs -3 m to +3 m
-    set_('ph', lt / CYCLE)                                       # gait phase in cycles (0 to 4; yak_legs takes it mod 1)
+    set_('bx', lt * SPEED - TRACK / 2)                           # the yak's ground point runs -3.15 m to +3.15 m
+    set_('ph', lt / CYCLE)                                       # gait phase in cycles (0 to 9), for the body's bob
     set_('bz', BOB * absx(sinr(P.var('ph'))))
     set_('shot', fmod(floor(t / LAP), 2))                        # 0 side, 1 three-quarter
     bx, ph, bz, shot = P.var('bx'), P.var('ph'), P.var('bz'), P.var('shot')
@@ -90,7 +90,8 @@ def program():
     w(YAK, 'c', HEADING)
     for cell in (3040, 3041, 3042):
         w(YAK, cell, 1.0)
-    gompa.yak_legs(P, YAK, 1.0, bx, 0.0, bz, HEADING, math.sin(math.tau * HEADING), math.cos(math.tau * HEADING), ph, 1.0, 1.0)
+    gompa.yak_legs(P, YAK, 1.0, bx, 0.0, 0.0, HEADING, math.sin(math.tau * HEADING), math.cos(math.tau * HEADING),
+                   bx + TRACK / 2, 1.0)                          # on the ground at z = 0, having walked bx + 3.15 m
     side, tq = SHOTS['side'], SHOTS['three-quarter']
     for k, axis in enumerate('xyz'):
         base = bx if axis == 'x' else 0.0
@@ -149,7 +150,7 @@ def selftest():
     # the shots alternate lap by lap
     assert abs(at(1.0)['Camera', 'y'] - SHOTS['side'][0][1]) < 1e-9
     assert abs(at(LAP + 1.0)['Camera', 'y'] - SHOTS['three-quarter'][0][1]) < 1e-9
-    # all four legs swing, a quarter cycle apart (lateral sequence: LF, RH, RF, LH), and a swinging hoof lifts
+    # all four legs swing, a quarter cycle apart (lateral sequence: LH, LF, RH, RF)
     lag = {f'{YAK}Legs{tag}': lg for tag, _, _, lg in gompa.YAK_LEGS}
     for name in LEGS:
         swing = [at(i * CYCLE / 40)[name, 'a'] for i in range(40)]
@@ -158,8 +159,26 @@ def selftest():
             s = .37 + i * .29
             shifted = at(s + lag[name] * CYCLE)[name, 'a']
             assert abs(shifted - at(s)[LEGS[0], 'a']) < 1e-9, name
-    rise = [at(i * CYCLE / 40)[LEGS[0], 'z'] - at(i * CYCLE / 40)[YAK, 'z'] - L.YAK_HIP for i in range(40)]
-    assert max(rise) > .05 and min(rise) == 0.0, (max(rise), min(rise))
+    # the gait as measured on the hooves over one cycle: duty factor, no planted slide, footfall order, lift, swing speed
+    m = measure()
+    for name in LEGS:
+        assert abs(m['duty'][name] - gompa.DUTY) < 2 / SAMPLES, (name, m['duty'][name])
+        assert m['slide'][name] < .01, (name, m['slide'][name])                 # m/s: a planted hoof keeps still
+        assert m['sink'][name] < 1e-6, (name, m['sink'][name])                  # ... and stays on the ground
+        assert abs(m['lift'][name] - gompa.LIFT) < 1e-3, (name, m['lift'][name])
+        assert m['swing_speed'][name] < min(3.0, 7 * SPEED), (name, m['swing_speed'][name])
+        assert m['angle'][name] < 27, (name, m['angle'][name])                  # degrees either side of the vertical
+    order = sorted(LEGS, key=lambda n_: m['touchdown'][n_])
+    k = order.index(f'{YAK}LegsRL')
+    assert order[k:] + order[:k] == [f'{YAK}Legs{t_}' for t_ in ('RL', 'FL', 'RR', 'FR')], order      # LH, LF, RH, RF
+    gaps = sorted(m['touchdown'][n_] for n_ in LEGS)
+    assert all(abs(b_ - a_ - .25) < 2 / SAMPLES for a_, b_ in zip(gaps, gaps[1:])), gaps
+    # the four legs are independent: no two share a pose for more than a passing instant
+    for i, a_ in enumerate(LEGS):
+        for b_ in LEGS[i + 1:]:
+            same = sum(abs(at(1 + j * .05)[a_, 'a'] - at(1 + j * .05)[b_, 'a']) < 1e-3
+                       and abs(at(1 + j * .05)[a_, 'z'] - at(1 + j * .05)[b_, 'z']) < 1e-4 for j in range(64))
+            assert same <= 1, (a_, b_, same)
     # no hoof sinks below the ground, and everything stays inside the room
     x0, y0, z0, x1, y1, z1 = ROOM
     for i in range(2 * 288):
@@ -169,23 +188,40 @@ def selftest():
             assert x0 < p[name, 'x'] < x1 and y0 < p[name, 'y'] < y1 and z0 < p[name, 'z'] < z1, (name, i)
 
 
-def stance_slip(name, samples=1440):
-    """Metres a hoof slides forward over the ground while it is planted (not lifting), over one gait cycle."""
-    dt = CYCLE / samples
-    moved, prev = 0.0, None
-    for i in range(samples + 1):
-        p = at(.5 + i * dt)
-        x = hooves(p)[name][0]
-        planted = p[name, 'z'] - p[YAK, 'z'] - L.YAK_HIP < 1e-9
-        if prev is not None and planted and prev[1]:
-            moved += x - prev[0]
-        prev = (x, planted)
-    return moved
+SAMPLES = 1600                              # per cycle, for measure()
+
+
+def measure(start=.5):
+    """The gait measured on the hooves over one cycle from `start` seconds, per leg: duty factor (fraction of the cycle
+    on the ground), the fastest a planted hoof moves over the ground (m/s), how far below the ground a planted hoof's sole
+    sits (m), the highest lift (m), the fastest swinging hoof over the ground (m/s), the largest leg angle (degrees),
+    touchdown (fraction of the cycle after `start`), and the total distance a planted hoof slides per step (m)."""
+    dt = CYCLE / SAMPLES
+    poses = [at(start + i * dt) for i in range(SAMPLES + 1)]
+    out = {key: {} for key in ('duty', 'slide', 'sink', 'lift', 'swing_speed', 'angle', 'touchdown', 'slip')}
+    for name in LEGS:
+        feet = [hooves(p)[name] for p in poses]
+        down = [z < 1e-9 for _, z in feet]
+        speed = [abs(b[0] - a[0]) / dt for a, b in zip(feet, feet[1:])]
+        planted = [speed[i] for i in range(SAMPLES) if down[i] and down[i + 1]]
+        out['duty'][name] = sum(down[:SAMPLES]) / SAMPLES
+        out['slide'][name] = max(planted)
+        out['slip'][name] = sum(planted) * dt                    # one stance a cycle
+        out['sink'][name] = max(-z for _, z in feet)
+        out['lift'][name] = max(z for _, z in feet)
+        out['swing_speed'][name] = max(speed)
+        out['angle'][name] = max(abs(p[name, 'a']) for p in poses) * 360
+        out['touchdown'][name] = next(i for i in range(1, SAMPLES + 1) if down[i] and not down[i - 1]) / SAMPLES
+    return out
 
 
 if __name__ == '__main__':
     selftest()
     print('gait.py selftest: OK')
+    m = measure()
+    print(f'stride {gompa.STRIDE * 100:.0f} cm, cycle {CYCLE} s, {SPEED:.4f} m/s; swing {(1 - gompa.DUTY) * CYCLE:.2f} s')
     for name in LEGS:
-        print(f'{name}: planted hoof slides {stance_slip(name) * 100:.1f} cm per step '
-              f'(stride {gompa.STRIDE * 100:.0f} cm)')
+        print(f"{name}: duty factor {m['duty'][name]:.4f}; planted hoof slides {m['slip'][name] * 100:.4f} cm per step "
+              f"(fastest {m['slide'][name] * 1000:.4f} mm/s); touchdown at {m['touchdown'][name]:.4f} of the cycle; "
+              f"lift {m['lift'][name] * 100:.1f} cm; swing peak {m['swing_speed'][name]:.2f} m/s; "
+              f"angle up to {m['angle'][name]:.1f} degrees")
