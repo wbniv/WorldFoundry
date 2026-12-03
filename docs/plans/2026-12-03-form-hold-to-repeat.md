@@ -57,20 +57,24 @@ flowchart LR
 
 [`hold-repeat.html`](2026-12-03-form-hold-to-repeat/hold-repeat.html) runs the rule frame by frame. Hold an arrow key, or a Hold button, to step Prayer wheels or move through the rows. You can change the frame rate (60, 30 or 15) and the step. Under the form, a timeline marks every step the hold took, and red ticks show repeats at an end stop that changed nothing. Captures go through `window.__set('#key=R&hold=3000&fps=30')`.
 
-**Still to do:** the PNG thumbnail and the state sheet (`capture.py`, as in the slider-steps bundle).
+[![The form while Right is held for 1.5 s, with the timeline of steps](2026-12-03-form-hold-to-repeat/hold-repeat.png)](2026-12-03-form-hold-to-repeat/hold-repeat.html)
+
+The states are: a tap, a 1&nbsp;s hold and a 3&nbsp;s hold at 60 and 15&nbsp;fps; the end stop at 500; Left held at 0; Down held to the last row; no steps declared; and 108 to 500 with steps of 5. `capture.py` regenerates both PNGs.
+
+[![Nine states of hold to repeat](2026-12-03-form-hold-to-repeat/states.png)](2026-12-03-form-hold-to-repeat/hold-repeat.html#key=R&hold=3000&fps=15)
 
 ## Tests and verification
 
 1. In `tests/object_property_core_test.cpp`, using explicit times:
     - a tap acts once;
-    - holding Right for 1000&nbsp;ms acts 8 times (a press plus 7 repeats);
+    - Right held, with inputs every 50&nbsp;ms from 0 to 1000&nbsp;ms inclusive, acts 8 times: the press, then repeats at 400, 500 … 1000. If it is released at 1000&nbsp;ms, it acts 7 times;
     - holding Left at min never sets `rail`;
     - holding Down stops at the last row;
     - a second direction restarts the timing;
     - buttons held at open never repeat;
     - with frames 200&nbsp;ms apart there is one repeat per frame and no burst.
 2. Existing behaviour is unchanged: the whole existing core test passes with `input(buttons)`.
-3. Headless desktop run of the field-types level: holding Right on `int-slider-stepped` for 1&nbsp;s goes 7 → 12 → …, 8 steps in all.
+3. Headless desktop run of the field-types level: holding Right on `int-slider-stepped` for 1&nbsp;s takes 7 or 8 steps from 7 (to 42 or 47), depending on whether the release lands before the 1000&nbsp;ms repeat.
 4. On cast1, through the coordinator's remote input with a long press: hold Right on Prayer wheels (or the stepped fixture), take a screenshot, and record the value.
 
 Tier: **T3**. The design is settled here, and the work is one subsystem, done by the agent that already holds it.
