@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a828c5460) | Advent plan: release APK installed on cast1, the Pixel and the tablet |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f43ea5341) | Advent: a real castle and a dressed foreground |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2048c2be4) | Advent plan: 24 Buildings progress through 2026-12-03, plus concept art and handoff |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f9fb82bef) | Advent: prototype generated chalet facade and FPS review |
@@ -14,6 +15,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+a828c5460	author	Will Norris
+a828c5460	added	4
+a828c5460	deleted	0
+a828c5460	files	1
+a828c5460	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 f43ea5341	author	Will Norris
 f43ea5341	added	4
 f43ea5341	deleted	0
