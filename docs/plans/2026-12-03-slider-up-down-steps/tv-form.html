@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- Mockup for docs/plans/2026-12-03-slider-up-down-steps.md. Self-contained, 1440x900.
+     State in the hash: x (step up), y (step down), v (value), rule (anchored | plain), error=1, log=0.
+     window.__ready resolves once the page has drawn; window.__set(hash) redraws for captures. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: slider steps up and down</title>
+<style>
+:root{--bg:#070d14;--panel:#152d27;--rail:#203b33;--focus:#4a7f52;--fg:#efeee4;--muted:#a9b3aa;--hint:#f1d48a;--dim:#6f7d74;
+      --note:#93a0bd;--card:#0f1824;--bar:#8aab8a;--fill:#e4efd9;--knob:#efce83}
+*{box-sizing:border-box}
+body{margin:0;width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,"Segoe UI",sans-serif}
+h1{margin:0;padding:16px 28px 2px;font-size:22px}
+p.sub{margin:0;padding:0 28px 10px;color:var(--note);font-size:14px}
+.stage{display:flex;gap:24px;padding:0 28px}
+.cap{color:var(--note);font-size:13px;margin:6px 0 0}
+/* the TV: a 1920x1080 screen drawn at 0.5 */
+.tv{width:960px;height:540px;background:#05090e;border:6px solid #1b1f26;border-radius:10px;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#24324a,#05090e 75%)}
+.scene .pillar{position:absolute;left:640px;top:170px;width:170px;height:300px;background:#3a3f48}
+.scene .gompa{position:absolute;left:660px;top:110px;width:130px;height:62px;background:#7a2a24}
+.scene .tower{position:absolute;left:700px;top:60px;width:50px;height:52px;background:#7a2a24}
+.form{position:absolute;left:46px;top:30px;width:868px;height:478px;background:var(--panel);padding:14px 22px}
+.form h2{margin:0;font-size:23px;font-weight:600}
+.rail{position:absolute;left:18px;top:62px;width:160px}
+.rail div{padding:6px 10px;margin-bottom:6px;font-size:16px}
+.rail div.sel{background:var(--rail)}
+.rail .defaults{margin-top:16px;color:var(--dim)}
+.rows{position:absolute;left:196px;top:62px;right:18px}
+.row{padding:6px 12px;margin-bottom:6px;font-size:16px;height:33px}
+.row.slider{height:68px}
+.row.focus{background:var(--focus)}
+.row .top{display:flex;justify-content:space-between}
+.bar{position:relative;margin:13px 4px 0 4px;height:2px;background:var(--bar)}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:var(--fill)}
+.bar .k{position:absolute;top:-6px;width:7px;height:14px;margin-left:-3px;background:var(--knob)}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fg);margin:5px 0 0}
+.help{position:absolute;left:208px;bottom:46px;right:18px;color:var(--muted);font-size:14px}
+.foot{position:absolute;left:22px;right:22px;bottom:14px;display:flex;justify-content:space-between;font-size:14px}
+.foot .h{color:var(--hint);white-space:pre}
+.press{position:absolute;right:20px;top:18px;font-size:13px;color:#cfe3d4;background:rgba(0,0,0,.25);padding:2px 10px;border-radius:4px;display:none}
+/* the touch form underneath (phone or tablet): unchanged */
+.touch{width:960px;margin-top:14px;background:var(--card);border:1px solid #23314a;border-radius:10px;padding:10px 16px}
+.touch h4,.card h4{margin:0 0 6px;font-size:12px;color:var(--note);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.trow{display:flex;align-items:center;gap:18px}
+.tbar{position:relative;flex:1;height:44px;cursor:pointer}
+.tbar .line{position:absolute;left:0;right:0;top:21px;height:3px;background:#5d7a68}
+.tbar .f{position:absolute;left:0;top:21px;height:3px;background:#e4efd9}
+.tbar .tick{position:absolute;top:13px;width:2px;height:18px;background:#e4efd9}
+.tbar .k{position:absolute;top:10px;width:16px;height:24px;margin-left:-8px;background:#e4efd9;border-radius:3px}
+.tval{width:60px;text-align:right;font-variant-numeric:tabular-nums}
+.tnote{color:var(--muted);font-size:13px;margin-top:2px}
+/* outside the device */
+.side{width:400px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid #23314a;border-radius:10px;padding:12px 14px}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;font-size:14px}
+input[type=number]{width:80px;background:#0a121c;color:var(--fg);border:1px solid #2c3b55;border-radius:5px;padding:3px 6px;font:inherit}
+label.rule{display:block;font-size:14px;margin:3px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns span{background:#22305a;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:14px;user-select:none}
+.btns span.p{background:#4a7f52}
+pre{margin:0;font:12.5px/1.45 ui-monospace,"DejaVu Sans Mono",monospace;color:#cfe3d4;white-space:pre-wrap;word-break:break-all}
+table.counts{width:100%;border-collapse:collapse;font-size:14px}
+table.counts td{padding:2px 0;border-top:1px solid #1e2b3e}
+table.counts td.n{text-align:right;font-variant-numeric:tabular-nums}
+.bad{color:#ff9b8f}
+.log{font:12.5px/1.5 ui-monospace,monospace;color:#9fb1c8;min-height:96px}
+.err{display:none;border-color:#7a3b35;background:#1a0f12}
+.err pre{color:#ffb4a8}
+</style>
+</head>
+<body>
+<h1>Slider steps: Right goes up X, Left goes down Y</h1>
+<p class="sub">Cloudgate Gompa's Prayer wheels (0 to 500, default 108) with <code>stepUp=&gt;5, stepDown=&gt;5</code>. Press ← / → (or the buttons) to step; change X, Y and the rule on the right. The TV shows the form at half size.</p>
+<div class="stage">
+ <div>
+  <div class="tv">
+   <div class="scene"><div class="pillar"></div><div class="gompa"></div><div class="tower"></div></div>
+   <div class="form">
+    <h2>Level Settings</h2>
+    <div class="press" id="press"></div>
+    <div class="rail"><div class="sel">Cloudgate Gompa</div><div>Display</div><div class="defaults">↺ Defaults</div></div>
+    <div class="rows" id="rows"></div>
+    <div class="help" id="help">Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes</div>
+    <div class="foot"><span class="h" id="hint"></span><span>&#8672;&nbsp;&nbsp;Apply / close</span></div>
+   </div>
+  </div>
+  <div class="touch">
+   <h4>The touch form on a phone or tablet: unchanged</h4>
+   <div class="trow"><span>Prayer wheels</span><div class="tbar" id="tbar"><div class="line"></div><div class="f" id="tfill"></div><div id="tticks"></div><div class="k" id="tknob"></div></div><span class="tval" id="tval"></span></div>
+   <div class="tnote">A tap or drag on the bar sets any value (here: drag it); a tap elsewhere on the row opens the exact editor. Ticks every quarter, as now. Steps change only the arrows.</div>
+  </div>
+ </div>
+ <div class="side">
+  <div class="card">
+   <h4>Try it (outside the device)</h4>
+   <div class="grid">
+    <span>Step up, X</span><input type="number" id="x" min="1" max="500" value="5">
+    <span>Step down, Y</span><input type="number" id="y" min="1" max="500" value="5">
+   </div>
+   <label class="rule"><input type="radio" name="rule" value="anchored" checked> Anchored to the default (recommended)</label>
+   <label class="rule"><input type="radio" name="rule" value="min"> Anchored to the minimum</label>
+   <label class="rule"><input type="radio" name="rule" value="plain"> Plain: value ± step</label>
+   <div class="btns"><span id="bl">◀ Left</span><span id="br" class="p">Right ▶</span><span id="b108">Value 108</span><span id="b500">Value 500</span><span id="b111">Touch sets 111</span></div>
+  </div>
+  <div class="card">
+   <h4>Presses with these steps</h4>
+   <table class="counts" id="counts"></table>
+  </div>
+  <div class="card">
+   <h4>The OAS line</h4>
+   <pre id="oas"></pre>
+  </div>
+  <div class="card" id="logcard">
+   <h4>Last presses</h4>
+   <div class="log" id="log"></div>
+  </div>
+  <div class="card err" id="err">
+   <h4>Build error: a step the compiler refuses</h4>
+   <pre>$ task oad -- monasterysettings
+catalog: monasterysettings.oad: Prayer wheels: stepUp 600 is larger than the range 0–500
+catalog: monasterysettings.oad: Snowfall: stepUp is for SHOW_AS_SLIDER fields; this field is SHOW_AS_RADIOBUTTONS
+task: Failed to run task "oad": exit status 1</pre>
+  </div>
+ </div>
+</div>
+<script>
+const F = {min: 0, max: 500, def: 108};
+const S = {x: 5, y: 5, v: 108, rule: 'anchored', log: [], error: false};
+// The proposed rule, as Form::change would do it. Anchored: Right goes to the next point of the lattice a + k*X above
+// the value, Left to the next point of a + k*Y below it, where the anchor a is the default (recommended) or the minimum;
+// min and max are always end stops. Plain: v + X or v - Y.
+function step(v, dir) {
+  const X = Math.max(1, S.x), Y = Math.max(1, S.y);
+  let n;
+  if (S.rule === 'plain') n = v + (dir > 0 ? X : -Y);
+  else {
+    const a = S.rule === 'min' ? F.min : F.def;
+    n = dir > 0 ? a + (Math.floor((v - a) / X) + 1) * X : a + (Math.ceil((v - a) / Y) - 1) * Y;
+  }
+  return Math.max(F.min, Math.min(F.max, n));
+}
+function presses(from, to) {                          // how many presses to reach `to`, or null if it is never hit
+  let v = from, n = 0;
+  const dir = to > from ? 1 : -1;
+  while (v !== to && n < 2000) {
+    const w = step(v, dir);
+    if (w === v || (dir > 0 ? w > to : w < to)) return null;
+    v = w; n++;
+  }
+  return v === to ? n : null;
+}
+function rowHtml(label, value, focus) { return `<div class="row${focus ? ' focus' : ''}"><div class="top"><span>${label}: ${value}</span></div></div>`; }
+function sliderHtml(label, v, min, max, focus) {
+  const pc = (v - min) / (max - min) * 100;
+  return `<div class="row slider${focus ? ' focus' : ''}"><div class="top"><span>${label}</span><span>${v}</span></div>`
+    + `<div class="bar"><div class="f" style="width:${pc}%"></div><div class="k" style="left:${pc}%"></div></div>`
+    + `<div class="ends"><span>${min}</span><span>${max}</span></div></div>`;
+}
+function draw() {
+  document.getElementById('rows').innerHTML = rowHtml('Camera motion', 'Journey') + rowHtml('Window lights', 'On')
+    + rowHtml('Snowfall', 'Winter months') + sliderHtml('Houses', 14, 0, 24) + sliderHtml('Prayer wheels', S.v, F.min, F.max, true)
+    + rowHtml('Cloud sea', 'Translucent');
+  const X = Math.max(1, S.x), Y = Math.max(1, S.y);
+  document.getElementById('hint').textContent = X === 1 && Y === 1 ? 'Up / down: select   Left / right: change'
+    : `Up / down: select   Left: −${Y}   Right: +${X}`;
+  const pc = (S.v - F.min) / (F.max - F.min) * 100;
+  document.getElementById('tfill').style.width = pc + '%';
+  document.getElementById('tknob').style.left = pc + '%';
+  document.getElementById('tval').textContent = S.v;
+  document.getElementById('tticks').innerHTML = [0, 1, 2, 3, 4].map(k => `<div class="tick" style="left:${k * 25}%"></div>`).join('');
+  const steps = [];
+  if (X !== 1) steps.push(`stepUp=>${X}`);
+  if (Y !== 1) steps.push(`stepDown=>${Y}`);
+  document.getElementById('oas').textContent = 'TYPEENTRYINT32(Prayer wheels,,0,500,108,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,\n  "Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes"'
+    + (steps.length ? ',\n  ' + steps.join(',') : '') + ')';
+  const cell = n => n === null ? '<td class="n bad">never lands on it</td>' : `<td class="n">${n}</td>`;
+  document.getElementById('counts').innerHTML =
+    `<tr><td>108 → 500 (Right)</td>${cell(presses(108, 500))}</tr>`
+    + `<tr><td>500 → 108 (Left)</td>${cell(presses(500, 108))}</tr>`
+    + `<tr><td>108 → 0 (Left)</td>${cell(presses(108, 0))}</tr>`
+    + `<tr><td>0 → 108 (Right)</td>${cell(presses(0, 108))}</tr>`
+    + `<tr><td>Today, steps of 1: 108 → 500</td><td class="n">392</td></tr>`;
+  document.getElementById('log').innerHTML = S.log.slice(-6).map(l => l).join('<br>') || '—';
+  document.getElementById('err').style.display = S.error ? 'block' : 'none';
+  document.getElementById('logcard').style.display = S.error ? 'none' : 'block';
+  document.getElementById('x').value = S.x; document.getElementById('y').value = S.y;
+  document.querySelectorAll('input[name=rule]').forEach(r => { r.checked = r.value === S.rule; });
+}
+function press(dir) {
+  const before = S.v;
+  S.v = step(S.v, dir);
+  S.log.push(`${dir > 0 ? 'Right' : 'Left '}: ${before} → ${S.v}${S.v === before ? ' (end stop)' : ''}`);
+  const p = document.getElementById('press');
+  p.textContent = dir > 0 ? `Right  ${before} → ${S.v}` : `Left  ${before} → ${S.v}`;
+  p.style.display = 'block';
+  draw();
+}
+function setValue(v, why) { S.log.push(`${why}: ${S.v} → ${v}`); S.v = v; draw(); }
+document.getElementById('bl').onclick = () => press(-1);
+document.getElementById('br').onclick = () => press(1);
+document.getElementById('b108').onclick = () => setValue(108, 'Set');
+document.getElementById('b500').onclick = () => setValue(500, 'Set');
+document.getElementById('b111').onclick = () => setValue(111, 'Touch');
+document.getElementById('x').oninput = e => { S.x = Math.max(1, Math.min(500, +e.target.value || 1)); draw(); };
+document.getElementById('y').oninput = e => { S.y = Math.max(1, Math.min(500, +e.target.value || 1)); draw(); };
+document.querySelectorAll('input[name=rule]').forEach(r => r.onchange = () => { S.rule = r.value; draw(); });
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type === 'number') return;
+  if (e.key === 'ArrowLeft') { press(-1); e.preventDefault(); }
+  if (e.key === 'ArrowRight') { press(1); e.preventDefault(); }
+});
+const tb = document.getElementById('tbar');
+let dragging = false;
+const fromX = ev => { const r = tb.getBoundingClientRect(); return Math.round(F.min + (F.max - F.min) * Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width))); };
+tb.addEventListener('mousedown', ev => { dragging = true; S.v = fromX(ev); draw(); });
+window.addEventListener('mousemove', ev => { if (dragging) { S.v = fromX(ev); draw(); } });
+window.addEventListener('mouseup', () => { if (dragging) { dragging = false; S.log.push(`Touch: set ${S.v}`); draw(); } });
+// captures: a state from the hash, then a sequence of presses ("R" right, "L" left), drawn before resolving
+window.__set = hash => {
+  const h = new URLSearchParams(hash.replace(/^#/, ''));
+  S.x = +(h.get('x') || 5); S.y = +(h.get('y') || 5); S.v = +(h.get('v') || 108); S.rule = h.get('rule') || 'anchored';
+  S.error = h.get('error') === '1'; S.log = [];
+  document.getElementById('press').style.display = 'none';
+  for (const c of (h.get('keys') || '')) press(c === 'R' ? 1 : -1);
+  draw();
+  return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
+};
+window.__ready = window.__set(location.hash);
+</script>
+</body>
+</html>

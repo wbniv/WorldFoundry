@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a7c49082c) | Gompa layout 2 mockup: the stable yak walks out before the hour, as timeline.py now does |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7ab08a0ef) | Gompa layout 2: organic village, kora and chorten, Prayer wheels and Cloud sea settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/79171a6ea) | Gompa layout 2 plan: cite timeline.py's scaling lines as they stand after the planted-hoof merge |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ffccf9b14) | Plan: Cloudgate Gompa layout 2 and walker paths, with a live 3D mockup |
 
 <!--history-meta v1
+a7c49082c	author	Will Norris
+a7c49082c	added	5
+a7c49082c	deleted	5
+a7c49082c	files	1
+a7c49082c	body	Follows ce3cdb8c1 (the stable yak leaves 8 s before the hour and backs in from 17.5 s): the\nmockup's walker-separation check and its renderer use the same timing, and the plan cites\ntimeline.py's scaling and wheel-spin lines as they stand after it (+10 lines). All 14\nchecks still pass; the closest pair is unchanged at 0.16 m.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
 7ab08a0ef	author	Will Norris
 7ab08a0ef	added	164
 7ab08a0ef	deleted	79

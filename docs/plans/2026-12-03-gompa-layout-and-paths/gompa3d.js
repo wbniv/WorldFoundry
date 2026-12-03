@@ -473,8 +473,10 @@ const S = {
 // ------------------------------------------------------------------ the Level Settings form (a replica of the engine's)
 // Its fields are the Gompa settings object's (wfsource/source/oas/monasterysettings.oas) plus the proposed Houses and
 // Prayer wheels sliders and the Cloud sea choice. Those three are SHOW_AS_LIVE, so the scene changes as the value moves,
-// as on the TV; the other fields only change their text here. As on the TV, a slider with more than 24 steps moves a
-// quarter of its range per arrow press; a tap on its track sets an exact value.
+// as on the TV; the other fields only change their text here. Left and Right move a slider by 1, as the engine does
+// today, unless the field declares stepUp / stepDown: then they follow docs/plans/2026-12-03-slider-up-down-steps.md
+// (the next point above or below on a lattice anchored at the default, min and max as end stops). A tap on the track
+// sets an exact value.
 const FORM = { sheet: 0, focus: 3, values: D.settings.map(sh => sh.fields.map(f => f.def)) };
 function fieldText(f, v) {
   if (f.kind === 'bool') return `${f.key}: ${v ? 'On' : 'Off'}`;
@@ -515,10 +517,9 @@ function formStep(i, d) {
   if (f.kind === 'bool') v = v ? 0 : 1;
   else if (f.kind === 'choice') v = (v + d + f.options.length) % f.options.length;
   else {
-    const span = f.max - f.min, step = span > 24 ? span / 4 : 1;
-    const q = (v - f.min) / step;
-    v = span > 24 ? f.min + step * Math.max(0, Math.min(4, d > 0 ? Math.floor(q + 1e-9) + 1 : Math.ceil(q - 1e-9) - 1)) : v + d;
-    v = Math.max(f.min, Math.min(f.max, Math.round(v)));
+    const up = f.stepUp || 1, down = f.stepDown || up;
+    v = d > 0 ? f.def + (Math.floor((v - f.def) / up) + 1) * up : f.def + (Math.ceil((v - f.def) / down) - 1) * down;
+    v = Math.max(f.min, Math.min(f.max, v));
   }
   FORM.values[FORM.sheet][i] = v;
   liveField(f, v);

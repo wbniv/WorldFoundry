@@ -1051,7 +1051,8 @@ def checks(S):
 # ---- output --------------------------------------------------------------------------------------------------------
 # The Level Settings form: the fields of wfsource/source/oas/monasterysettings.oas and global_settings.inc, plus the
 # proposed Houses slider (the German village's TYPEENTRYINT32(Houses,,0,24,13,...) pattern, here 0-24 with default 14),
-# Prayer wheels slider (0-500, default 108) and Cloud sea choice (Translucent | Opaque, for evaluation on the device).
+# Prayer wheels slider (0-500, default 108, stepping 5 a press with the slider-steps plan) and Cloud sea choice
+# (Translucent | Opaque, for evaluation on the device).
 SETTINGS_FORM = [
     {'title': 'Cloudgate Gompa', 'fields': [
         {'key': 'Camera motion', 'kind': 'choice', 'options': ['Journey', 'Still'], 'def': 0,
@@ -1062,6 +1063,7 @@ SETTINGS_FORM = [
         {'key': 'Houses', 'kind': 'slider', 'min': 0, 'max': NL.HOUSES_MAX, 'def': NL.HOUSES_DEFAULT,
          'help': 'Number of houses in the village; the monastery, the byre and the stair remain'},
         {'key': 'Prayer wheels', 'kind': 'slider', 'min': 0, 'max': NL.PRAYER_WHEELS_MAX, 'def': NL.PRAYER_WHEELS_DEFAULT,
+         'stepUp': 5, 'stepDown': 5,       # proposed: docs/plans/2026-12-03-slider-up-down-steps.md
          'help': 'Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes'},
         {'key': 'Cloud sea', 'kind': 'choice', 'options': ['Translucent', 'Opaque'], 'def': 0,
          'help': 'Mist the cliff fades into, or a solid sea of cloud'},

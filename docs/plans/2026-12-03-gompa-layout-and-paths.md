@@ -158,10 +158,10 @@ The mockup's checks 1, 8 and 10 run at every value from 0 to 24.
 **How many.** The **Prayer wheels** setting shows the first N slots, 0 to 500. Raising it adds the next slot in the order above; lowering it removes the last; no wheel moves. The default is **108**, the sacred number (a mala has 108 beads), and it falls exactly where a gallery ends: the courtyard front row, the chorten ring and the whole west side of the kora (check 6). The shipped level has 30.
 
 ```
-TYPEENTRYINT32(Prayer wheels,,0,500,108,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes")
+TYPEENTRYINT32(Prayer wheels,,0,500,108,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes",stepUp=>5)
 ```
 
-On the TV a slider with more than 24 steps moves a quarter of its range per arrow press (0, 125, 250, 375, 500); the exact value, 108 included, is set from the row's editor, as for the other wide sliders. The mockup's form does the same, and a tap on its track sets any value.
+On the TV, Left and Right move a slider by exactly 1 today, with no repeat while held and no exact-value editor, so 108 to 500 is 392 presses. [Slider steps up and down](2026-12-03-slider-up-down-steps.md) adds `stepUp` and `stepDown` to the OAS field; this field will declare `stepUp=>5`, which makes it 79 presses and keeps 108 on every path back down. The mockup's form already steps that way; on a phone or tablet a tap on the track sets any value, as now.
 
 [![The Level Settings form at Prayer wheels 250](2026-12-03-gompa-layout-and-paths/wheels-form.png)](2026-12-03-gompa-layout-and-paths/layout-3d.html#view=kora&t=236&settings=1&wheels=250)
 
