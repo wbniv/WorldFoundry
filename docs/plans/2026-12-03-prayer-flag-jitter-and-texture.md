@@ -259,6 +259,21 @@ Every set at the same two shots, the engine of this push, the level's own settin
 | Very close | [![Very close, Grid](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png) | [![Very close, Round 1](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter1.png) | [![Very close, Round 2](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) | [![Very close, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed1.png) | [![Very close, Print 2 (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png) |
 | Long, crop | [![Long, crop, Grid](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png) | [![Long, crop, Round 1](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter1.png) | [![Long, crop, Round 2](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) | [![Long, crop, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed1.png) | [![Long, crop, Print 2 (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png) |
 
+### Cost on cast1 (round 2)
+
+One‑level probe on chromecast‑test‑01, the method of the yak coats' plan: `screensaver-clocks-release-gompa10-53b962d63.apk` with only `assets/cd.iff` (this level alone at `be919941d`, cdpack with `shell.fth`) and `assets/wf_args.txt` (`--frame-profile` added) swapped by `scripts/swap-apk-assets.py`; probe `~/tmp/wf-apk-frozen/probe-monastery-r2flags.apk`, sha256 `0a9efc62…`. Two 100 s `check` jobs, started at the baselines' lap phase (≡ 05:34:00Z mod 300 s); the first waited behind another job, so it began 16 s late in the lap, and the second covers lap 4:19 to 1:04, views the baselines do not have. Flag colours left at the default (Traditional); another set was not measured, since the coordinator cannot change an in‑level setting.
+
+| Run (job) | CPU ms a frame: median of the windows' p50 (p95) | triangles drawn | app PSS | frames a 5 s window |
+|---|---|---|---|---|
+| Before both changes (`J‑1858d75a130f`, recorded) | 13.88 (15.38) | 18 188 | 107.2 MB | 150–223 |
+| Round 1 + coats + head (`J‑88d92241949a`, recorded) | 14.02 (15.62) | 18 200 | 104.7 MB | 125–210 |
+| **Round 2**, lap 0:16–2:02 (`J‑62c42574d4d9`) | **14.09 (15.61)** | 18 238 | 94.8 MB | 150–208 |
+| **Round 2**, lap 4:19–1:04 (`J‑94b8e906391a`) | 14.90 (16.31), worst window 21.7 | 21 348 | 108.0 MB | 155–206 |
+| Round 2 against Before, 33 windows paired within 2 s of lap phase | **+0.30 ms (+0.48)**; paired 13.86 → 14.19 (15.34 → 15.68) | +82 | | |
+| Round 2 against Round 1, 32 paired windows | **+0.07 ms (−0.06)** | +90 | | |
+
+Round 2 costs nothing measurable over round 1 and about 0.3 ms over the level before the coats and flags. It stays under the German village's 19.6 ms CPU and 156 MB; the frame counts a window are in the baselines' range. The higher numbers of `J‑94b8e906391a` come from the end of the lap, which neither baseline covers (earlier runs' worst windows were 18.0 to 23.6 ms too). cast1 was restored afterwards to the gompa10 APK (`J‑896e0f37741d`, installed sha256 `25759c26…`), Clock still `monastery_village`.
+
 ## Mockups
 
 Two live mockups.
@@ -324,4 +339,4 @@ Round 2, run 2026‑12‑03 on the tree rebased on the yak coats (`b0df8f2be`) p
 ## Open
 
 - **Devices.** The Flag colours field and the tatters' cut need the engine in this push (and the yak coats' indexed alpha): a new Clocks APK, which the coordinator deploys. Not installed here.
-- **cast1 cost.** Not measured: no device installs until Will has seen this report.
+- ~~**cast1 cost.**~~ Measured 2026‑12‑03 on a one‑level probe: +0.30 ms against the level before the coats, +0.07 ms against round 1 (see "Cost on cast1 (round 2)").
