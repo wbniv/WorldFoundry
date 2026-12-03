@@ -363,3 +363,14 @@ J‑ca712f9d460f, the interactive release APK `e7e2a1fb4123…` on cast1, 30 s a
 ### cast1 baseline, the build before the castle and foreground (2026‑12‑03)
 
 J‑bca5f86045cc: the same interactive app and the same 30 s profile (10 s warm-up) on cast1, with `assets/cd.iff` and `menu-cd.iff` built from the generator at `4a91eb433`, the commit before the castle and foreground, in an otherwise identical APK (`6c0a5f0465e3…`, assets checked equal to the baseline build before install). Result: **43.5 fps**, p50 16.7 ms, 37.8% of refreshes missed ([summary](../diagnostics/advent-baseline-profile-2026-12-03/summary.json), [screen](../diagnostics/advent-baseline-profile-2026-12-03/screenshot.png)), against 39.7 fps and 51.0% missed for the build with the castle and foreground (J‑ca712f9d460f). So the castle and the textured bank cost about 4 fps (about 9%) in this pair of runs, and most of the gap from the earlier 56.2 and 58.8 fps readings was already present before them. Each figure is one run: the 4 fps difference has not been shown to exceed run-to-run variation, and the earlier readings were a different mode (the Dream) or a single frame. Next: repeat both builds to measure the spread, then find what slowed the interactive app between the grey-box and `4a91eb433` (the facade textures and window layers are the obvious suspects, but unmeasured), and profile the Dream with this build.
+
+### Repeats: the castle and foreground cost about 4 fps (2026‑12‑03)
+
+Two more 30 s runs of each build on cast1 (J‑b446e36d61ca for the current build, [summary](../diagnostics/advent-release-profile-2026-12-03/summary-repeat.json); J‑fc8bc0ab0748 for the baseline `4a91eb433`, [summary](../diagnostics/advent-baseline-profile-2026-12-03/summary-repeat.json)). Three runs each:
+
+| Build | Runs (fps) | Mean | p50 frame | Missed refreshes |
+| --- | --- | --- | --- | --- |
+| Baseline `4a91eb433` | 43.5, 42.3, 43.7 | 43.2 | 16.7 ms | 37 to 42% |
+| With castle and foreground | 39.7, 38.3, 39.3 | 39.1 | 33.4 ms | 51 to 57% |
+
+The spread within a build is about 1.4 fps and the two ranges do not overlap, so the castle and the textured bank cost about 4 fps (about 9%) on cast1. The larger shortfall is older: the baseline is itself about 13 fps under the earlier 56.2 fps Dream reading. That reading and this one differ in mode (Dream against interactive app), so the shortfall is not yet attributed. A Dream-mode run of this build was attempted with `device_test_apk.sh dream` (APK built, sha256 `a95c523fa00e…`), but the coordinator would not register its throwaway package `org.worldfoundry.adventspk`, which is registered under an id that could not be looked up, so it was not run. Open: Dream-mode profile of this build; what slowed the interactive app between the grey-box and `4a91eb433`; whether the castle and bank can regain the 4 fps.

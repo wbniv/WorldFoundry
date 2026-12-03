@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7040a4352) | Advent: cast1 baseline profile (before castle and foreground), 43.5 fps vs 39.7 |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/52fa60fb9) | Advent: cast1 profile of the release build, 39.7 fps (below the earlier readings) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2fec4358a) | Advent plan: launch verified on the Pixel and the tablet |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a828c5460) | Advent plan: release APK installed on cast1, the Pixel and the tablet |
@@ -17,6 +18,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+7040a4352	author	Will Norris
+7040a4352	added	4
+7040a4352	deleted	0
+7040a4352	files	1
+7040a4352	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 52fa60fb9	author	Will Norris
 52fa60fb9	added	4
 52fa60fb9	deleted	0
