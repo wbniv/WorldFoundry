@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7ab08a0ef) | Gompa layout 2: organic village, kora and chorten, Prayer wheels and Cloud sea settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/79171a6ea) | Gompa layout 2 plan: cite timeline.py's scaling lines as they stand after the planted-hoof merge |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ffccf9b14) | Plan: Cloudgate Gompa layout 2 and walker paths, with a live 3D mockup |
 
 <!--history-meta v1
+7ab08a0ef	author	Will Norris
+7ab08a0ef	added	164
+7ab08a0ef	deleted	79
+7ab08a0ef	files	1
+7ab08a0ef	body	Second round of the Cloudgate Gompa layout plan, on Will's review of the first mockup:\n\n- The village is no longer in rows: nine staggered terrace pieces at nine heights with\n  wandering fronts, eighteen bending lanes and eight flights of steps, 24 houses of four\n  kinds each turned to its lane (two on spurs facing back up), dry-stone walls, boulders\n  and shrubs. Sites frozen in newlayout.py; the Still view frames all 14 defaults.\n- Prayer wheels: 500 slots in a fixed order (courtyard gallery, chorten ring, the kora\n  clockwise round the hall and a new chorten, then the village lanes) behind a Prayer\n  wheels setting, 0-500, default 108, which ends at the end of a gallery. Wheels rest\n  until a person passes within 1 m, then make one clockwise turn. The villager going up\n  walks the kora before entering the hall.\n- Cloud sea becomes a setting (Translucent default, Opaque) for evaluation on the TV.\n- Decisions recorded: Houses field yes, cloud as a setting, bridge view OK.\n- The mockup draws prisms (turned houses, terrace outlines), wheel drums that turn on a\n  pass, and the two new form fields; checks are polygon-aware, with new wheel checks\n  (on the ground, clear of everything, no walker brushes one). 14 checks pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
 79171a6ea	author	Will Norris
 79171a6ea	added	4
 79171a6ea	deleted	4

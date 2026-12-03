@@ -920,7 +920,8 @@ def checks(S):
         return [((p[0], p[1], p[2] + .9), .28)]
 
     def stable_yak(t):
-        gy = sm((t - .4) / 2.6) * (1 - sm((t - 19) / 3.5)) if t < 30 else 0.0
+        th = t - 3600 if t > 3500 else t                 # as timeline.py since 2026-12-03: out in the 8 s before the hour,
+        gy = sm((th + 8.0) / 8.0) * (1 - sm((th - 17.5) / 6.5))   # back in from 17.5 s, home by 24 s
         x = OLD.YAK_STABLE[0] - 3.2 * gy
         sc = 1.3
         return [((x - .62 * sc, OLD.YAK_STABLE[1], NL.COURT_Z + .8 * sc), .5 * sc), ((x + .62 * sc, OLD.YAK_STABLE[1], NL.COURT_Z + .8 * sc), .5 * sc)]

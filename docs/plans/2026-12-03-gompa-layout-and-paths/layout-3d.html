@@ -572,7 +572,8 @@ function walkerState(L, w, t, night) {
   return { p: ps.p, dir, hidden: !vis, scale, where, moving: active };
 }
 function stableYak(t) {
-  const gy = t < 30 ? sm((t - 0.4) / 2.6) * (1 - sm((t - 19) / 3.5)) : 0;
+  const th = t > 3500 ? t - 3600 : t;              // as timeline.py: out in the 8 s before the hour, back in from 17.5 s
+  const gy = sm((th + 8) / 8) * (1 - sm((th - 17.5) / 6.5));
   return [17.0 - 3.2 * gy, 5.5, 18.0];
 }
 
