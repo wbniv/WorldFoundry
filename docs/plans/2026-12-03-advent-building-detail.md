@@ -1,0 +1,136 @@
+# Advent 24 Buildings: modelled detail, fitted bodies and real geometry
+
+**TODO:** "Advent building detail: modelled geometry, fitted bodies" (T4), in [`TODO.md`](../../TODO.md). Parent plan: [Advent 24 Buildings](2026-12-01-advent-24-buildings.md).
+
+**Will, 2026‑12‑03:** "textures look really good, but models are too basic. increase the number of polygons used. some things need to be turned into 3d themselves (eg, awning on day 10, tudor house, perhaps all the windows in general? not sure. don't make them exagerated. same also applies to the building frames themselves. they're PERFECTLY square). also day 14 japanese temple needs more detail and refinement in the model. it's completely flat yet there should be many curved parts at the ends. also, the building for day 24 doesn't fit correctly. house 3's roof is bizaree. the box is the wrong shape and there's a texture for the roof already (not used), then something supposed to resemble the steep roof was placed on top. you have the texture already; just fix the geometry."
+
+**Status:** decisions made 2026‑12‑03 (Will): **grow** days 12 and 17 to the art's proportions, **move** the plaques to the painted medallions, window relief on **all** buildings with windows, triangle target **about 35 000**; Q5 (day 9 gatehouse) not yet answered, built to the recommendation behind its checkbox until Will says otherwise. Phase 0 and 1 in progress; nothing else is built. Rank T4 (design and implementation, cross-cutting, and a wrong turn is expensive); once Phase 1's rules are agreed the later phases are T3.
+
+## What Will asked for, and what the evidence says
+
+| # | Will's point | Finding (from the code, the art and the engine capture) | Plan |
+|---|---|---|---|
+| 1 | Models too basic; more polygons | 13 006 triangles of a 60 000 budget (`blender_create_advent_24_buildings.py` asserts it). Every body is a box plus a few added boxes ([`buildings.py`](../../wflevels/advent_24_buildings/buildings.py)). | Raise to about 30 000 to 45 000 triangles, spent where it shows, in staged steps that are each measured on cast1 (Phase 0 first measures what a triangle costs there) |
+| 2 | Awning (10), Tudor house (7), windows, frames | The art is painted flat: awning, half-timbering, dormers, door hood, shutters and every window. All 24 bodies are axis-aligned boxes with square corners. | Real geometry for the awning, hood, dormers, timber, window reveals and sills; bevelled corners, plinth, eave and a slight lean, all small |
+| 3 | Day 14 flat, needs curves | Three stacked boxes and flat slabs; the art shows three tiers with curved, upturned eaves. The box is 6.0 × 3.4 m and the square art is squashed to 0.57 of its height. | A pagoda built from curved hips and upturned tips, tiers matched to the art |
+| 4 | Day 24 does not fit (Will, later the same day: "i suppose it does, after all"; the real fault is the **snow painted in the top corners**, which looks disconnected in 3D) | The box reads fine. The art paints a gable edge with snow along it; on a flat wall under a differently shaped modelled roof that snow floats. | Day 24 keeps its box; its front becomes a gable end whose outline is the painted one, so the painted snow sits on a real roof edge |
+| 5 | House 3's roof | Box is 5.4 × 9.0 m (art stretched 1.7× upward). The art already paints the stepped Dutch gable; the model stacks three boxes on top, so the gable is drawn twice. | The body's outline **is** the painted outline; the stacked boxes go |
+
+[![What the painted fronts expect and what the model gives](2026-12-03-advent-building-detail/current-state.png)](2026-12-03-advent-building-detail/current-state.html)
+
+### Sweep of all 24 (Will: "do a sweep of all the buildings; i just gave you some examples")
+
+Every model was set beside its painted front ([days 1 to 12](2026-12-03-advent-building-detail/sweep-1.html), [days 13 to 24](2026-12-03-advent-building-detail/sweep-2.html)). Three faults recur, plus flat detail:
+
+- **Roofline disagrees with the art** (the most common and the most visible). The art paints its own roof or gable (3 stepped gable, 4 mansard with dormers, 6 domes, 7 slate roof with dormers, 8 pediment, 12 arched shed, 13 gothic gable, 14 curved tiers, 15 arched top, 24 snowy gable), and the model adds a different roof on top or behind: a generic slate gable (1, 4, 10, 11, 17, 24), a cone on a slab (6, 15, 22), stacked boxes (3, 14), crenellated blocks (13). The painted roof is then drawn twice, or its snow floats.
+- **Fit** (square art on a box of another shape). All 24 painted fronts are 1254 × 1254 squares and the grey-box sizes in [`layout.py`](../../wflevels/advent_24_buildings/layout.py) (`BODY`) were chosen before the art. The numbers are worst for 12 (0.40 of the art's height), 17 (0.44), 8 and 14 (0.57), 19 (0.60) and 3 (stretched 1.67×). Some squashes read acceptably by eye (Will on day 24), so the plan fixes the ones that visibly distort and leaves the rest to Phase 1's skyline review (Q1).
+- **Wrong kind of building: day 9.** The art is a square gatehouse with two corner towers and an arch; it is modelled as one round tower with a half-cylinder mapping. It leaves the cylinder group.
+- **Flat detail**: awning (10), shutters and window boxes (1, 10), half-timbering (7, 16, 18), carved frontages (2, 19, 21), arrow slits (5), lantern room (23), and every window.
+
+| Day | box w × h (m) | h / w | roofline | fit | type | flat detail |
+|---|---|---|---|---|---|---|
+| 1 chalet | 6.5 × 5.0 | 0.77 | slate gable over barge-boards | mild | | shutters, carving |
+| 2 palace | 8.4 × 6.0 | 0.71 | flat | mild | | balustrade, cornice |
+| 3 Dutch | 5.4 × 9.0 | 1.67 | **stacked boxes over painted gable** | **bad** | | |
+| 4 Paris | 7.6 × 8.0 | 1.05 | **slate gable over painted mansard** | ok | | dormers, balconies |
+| 5 tower | 5.0 × 10.0 (cyl.) | | flat | | | arrow slits |
+| 6 golden palace | 7.6 × 5.0 | 0.66 | **one cone for five painted domes** | mild | | |
+| 7 Tudor | 6.6 × 6.0 | 0.91 | **ridge the wrong way, no dormers** | ok | | timber, hood |
+| 8 temple | 8.0 × 4.6 | 0.57 | **flat slab under painted pediment** | **bad** | | columns, steps |
+| 9 gatehouse | 5.6 × 10.0 (cyl.) | | | | **round tower for a gatehouse** | arch, towers |
+| 10 patisserie | 7.0 × 6.0 | 0.86 | slate gable over flat-topped art | ok | | **awning**, shutters |
+| 11 ivy house | 7.0 × 6.4 | 0.91 | slate gable over flat cornice | ok | | |
+| 12 station | 10.0 × 4.0 | 0.40 | **box and gable over painted arch** | **bad** | | |
+| 13 gothic | 6.4 × 7.0 | 1.09 | **crenellations for a painted gable** | ok | | tracery |
+| 14 pagoda | 6.0 × 3.4 | 0.57 | **flat slabs for curved tiers** | **bad** | | brackets, balcony |
+| 15 observatory | 6.0 × 5.0 | 0.83 | cone over painted arch | ok | | |
+| 16 mill | 6.6 × 5.0 | 0.76 | slate gable | mild | | timber |
+| 17 conservatory | 9.0 × 4.0 | 0.44 | **heavy slate over a glass house** | **bad** | | |
+| 18 cottage | 6.2 × 4.6 | 0.74 | slate gable | mild | | timber |
+| 19 library | 9.0 × 5.4 | 0.60 | flat | **bad** | | carving |
+| 20 windmill | 4.4 × 7.5 (cyl.) | | cone and sails | | | windows |
+| 21 theatre | 9.0 × 6.8 | 0.76 | flat band | mild | | gilt trim |
+| 22 pavilion | 7.6 × 5.0 | 0.66 | **cone on a slab** | mild | | |
+| 23 lighthouse | 3.8 × 11.0 (cyl.) | | cone | | | lantern room, gallery |
+| 24 lodge | 9.0 × 4.8 | 0.53 | **painted snow corners on a flat wall** | reads fine | | log ends, carving |
+
+[![Sweep of days 1 to 12](2026-12-03-advent-building-detail/sweep-1.png)](2026-12-03-advent-building-detail/sweep-1.html)
+[![Sweep of days 13 to 24](2026-12-03-advent-building-detail/sweep-2.png)](2026-12-03-advent-building-detail/sweep-2.html)
+
+## Design
+
+```mermaid
+flowchart LR
+    A["painted fronts<br/>24 square PNGs"] --> T["tracer<br/>(tools, run once, output committed)"]
+    T --> O["outline polygons<br/>(UV space)"]
+    T --> W["window rectangles<br/>(from lit minus unlit)"]
+    T --> M["medallion and door<br/>centres"]
+    O --> G["generator<br/>blender_create_advent_24_buildings.py"]
+    W --> G
+    M --> G
+    G --> X["detailed actor<br/>(new geometry)"]
+    G --> P["plain twin<br/>(today's box)"]
+    X --> D["director<br/>forth.look_words"]
+    P --> D
+    S["Level Settings<br/>5 new checkboxes"] --> D
+    D --> R["draw one of each pair"]
+```
+
+1. **Fitted fronts (the base of everything).** Where the fit visibly distorts (3, 8, 12, 14, 17, 19 and any the skyline review adds), a front elevation is drawn at the art's own proportions: the face height equals the face width times the art's height over its width (1.0). The painted roofline is part of the face, so the **face is an extrusion of the painted outline** (traced once into a table of polygons in UV space, committed under `wflevels/advent_24_buildings/`) instead of a rectangle, and the facade planes (unlit, lit) take the same polygon. The roofline cases in the sweep (3, 4, 6, 7, 8, 12, 13, 14, 15, 24 and the generic slate gables of 1, 10, 11, 17) then come from the art, not from stacked boxes, and day 24's painted snow sits on a real gable edge with its box left as it is. Today's modelled roofs (`gable`, the textured roof skin) are kept only where the art shows a hip or gable seen from the side.
+   - Widths stay within the 10.4 m column spacing (at most 9.4 m); heights follow the art. Illustrative: day 3 about 7.0 × 7.0 m, day 14 about 6.4 × 6.4 m (the same as today's three tiers); day 24 keeps 9.0 × 4.8 m; days 12 and 17 need a decision (Q1). Day 9 is rebuilt as a square gatehouse with two corner towers and an arch. Phase 1 ends with a one-page skyline mock-up for Will to approve before anything else builds on it.
+2. **Windows and doors in relief (day by day, not exaggerated).** The lit and unlit art of each pair already differ exactly at the windows (the generator's composite step uses that mask), so connected components of that mask give every window rectangle with no hand tracing. Each gets a reveal (0.10 m deep), a sill (0.12 m projecting) and, where the art has one, a lintel or shutters; doors get a reveal and a step. The glass stays painted. About 18 windows a building, 20 to 30 triangles each: roughly 10 000 triangles in all.
+3. **Real awning, hood and dormers.** Day 10: a sloped awning (0.9 m out, 0.45 m down) cut from the art's own striped band, with a scalloped valance of 12 lobes and two side gussets, over the shop windows. Day 7: the door hood, the two dormers (small gables standing on the roof plane over the painted dormers), floor-line beams and posts as 0.08 m relief; the diagonal bracing stays paint. Eaves on the gabled houses overhang 0.30 m.
+4. **Day 14 pagoda.** Three tiers matched to the art's eave lines, each a hip roof whose eave edges rise toward the corners (a smooth cubic, at least 8 segments per edge) with upturned tips, a ridge finial, simple bracket blocks under the eaves, a railed balcony, red columns (8-sided), and a stepped base. About 1 200 triangles. (Day 8 is the classical temple; the Japanese one is day 14.)
+5. **Frames that are not perfectly square, subtly.** Each body gets 0.10 m bevels on its vertical edges, a 0.12 m plinth, a 1 % batter (the top is inset), and a yaw of at most 0.8° and a ridge sag of 0.05 m, all from a seeded random per door so the same build gives the same houses. The plaque stays 0.12 m proud of the front (it is 0.08 m today) so a 0.8° yaw cannot bury its edge. Limits are written into the generator as constants and tested.
+6. **Triangle budget and cost.** Estimate: today 13 000; fitted outlines and bevels +3 000; window relief +10 000; landmarks +3 000; about 29 000. The assert stays at 60 000. The renderer on cast1 is texture-bound (the stone fronts alone cost 8 fps), so Phase 0 measures triangles on their own: three probe builds that add +10 000, +20 000 and +40 000 plain triangles behind the set, 30 s runs on cast1. If a triangle costs more than expected, the checkboxes below let Will see which detail is worth it.
+7. **Every detail has a checkbox.** Following Will's rule that anything we want to test is a live setting ([texture settings](2026-12-01-advent-24-buildings.md#texture-settings-2026-12-03)), each new modelled detail is built next to its plain twin (today's box and roof) and switched by a Level Settings row through the same visibility cells: **Fitted building shapes**, **Window and door relief**, **Awnings, hoods and dormers**, **Pagoda roofs**, **Soft corners and lean**. All five default on if Phase 0's measurement leaves the app above 45 fps with them on, otherwise the costly ones default off.
+
+[![Planned geometry and the Level Settings rows](2026-12-03-advent-building-detail/planned-geometry.png)](2026-12-03-advent-building-detail/planned-geometry.html)
+
+## Phases
+
+```mermaid
+flowchart TD
+    P0["Phase 0 (T3)<br/>triangle cost on cast1;<br/>tracer and aspect table"] --> G0{{"budget set"}}
+    G0 --> P1["Phase 1 (T4)<br/>fit rule + outline extrusion,<br/>all 24; skyline mock-up"]
+    P1 --> G1{{"Will approves the skyline"}}
+    G1 --> P2["Phase 2 (T3)<br/>window and door relief"]
+    G1 --> P3["Phase 3 (T4)<br/>days 14, 10, 7 landmarks"]
+    G1 --> P4["Phase 4 (T3)<br/>soft corners, plinth, lean"]
+    P2 --> P5["Phase 5 (T2)<br/>settings rows, twins, tests, docs,<br/>cast1 fps, install"]
+    P3 --> P5
+    P4 --> P5
+```
+
+| Phase | Work | Tier | Done when |
+|---|---|---|---|
+| 0 | Three triangle-count probe builds profiled on cast1; the tracer for outlines, windows and medallions; the aspect table as a test | T3 | the cost per 10 000 triangles is recorded and the budget set |
+| 1 | Fitted fronts and outline polygons for the roofline cases, bodies and facade planes from them, days 3, 7, 8, 9 and 24 fixed, plaque and medallion alignment (Q2), skyline mock-up | T4 | Will approves the skyline; desktop check passes; fps recorded |
+| 2 | Window and door relief for all buildings | T3 | desktop captures show relief at the wide shot and at a close-up; fps recorded |
+| 3 | Day 14 pagoda, day 10 awning, day 7 timber, hood and dormers | T4 | captures of each beside its art; fps recorded |
+| 4 | Bevels, plinth, eave, lean and yaw with the limits as tests | T3 | tests pass; captures show the corners without reading as crooked |
+| 5 | Five settings rows and twins, tests, README and plan, release APK, cast1 profile, installs | T2 | the verification steps below pass |
+
+Each phase ends with its own commit, the desktop capture check, and a 30 s cast1 profile (the app, default settings), so a phase that costs too much is found before the next one is built on it.
+
+## Questions for Will
+
+| # | Question | Recommendation |
+|---|---|---|
+| ~~Q1~~ | A square art on a very wide body (day 12 station 10 × 4 m, day 17 conservatory 9 × 4 m, day 19 library 9 × 5.4 m) either **grows** the building to the art's proportions (about 8 m tall) or **crops** the art to a band. Some squashes read fine (day 24), so where is the line? | Grow 12 and 17, the worst. A crop would cut the painted roofline off. Leave a squash alone unless it visibly distorts, and judge the rest on the Phase 1 skyline mock-up. **Will: "GROWING".** |
+| ~~Q2~~ | Most arts leave a blank round medallion for the plaque (7, 10, 14, 4, 6, 11, 13, 15 and others), but plaques sit at the old grey-box heights, on top of painted windows. Moving each plaque to its medallion changes the close-up camera framing. | Yes, move them; the close-up camera already derives from `plaque_centre`. **Will: "MOVING".** |
+| ~~Q3~~ | Triangle target: about 30 000 (recommended) or up to 45 000. | Decide after Phase 0's measurement. **Will: about 35 000.** |
+| ~~Q4~~ | Window relief on all 21 buildings with windows or only on the landmarks. | All; it is the largest part of "more polygons" and it is one checkbox. **Will: all** ("on all 20 non-cylinder buildings"; the count is 21 with windows once day 9's gatehouse is built). |
+| Q5 | Day 9 is a square gatehouse in the art but a round tower in the model. | Rebuild it as the gatehouse; the plaque keeps its place on the front. |
+
+## Verification (to run at Phase 5; none run yet)
+
+1. `python3 -m pytest tests/test_advent_building_fit.py tests/test_advent_settings.py -q`: every non-cylinder body's face is the art's proportion within 1 %; every outline polygon is simple and closed; the new rows exist as live checkboxes; the new cells collide with no other mailbox; bevel, plinth, lean and yaw stay within their limits.
+2. `scripts/check-advent-24-buildings.py --capture-set --app` PASS on the default level, and `--looks 0` and `--looks 1` PASS with the new rows included.
+3. Captures of days 3, 7, 10, 14 and 24 at the wide shot and at the close-up, each beside its painted front, with the geometry registered to the art within 2 px of 1254.
+4. `task build-advent-apk`, then a 30 s cast1 profile with default settings and with each new row off, for the cost of each detail; the default stays above 45 fps or the costly rows default off.
+5. The Pixel and the tablet launch the release build once they are lent.
+
+## Not in scope
+
+New textures, new surprises, the plaque swing or the camera rig (other than the plaque move in Q2), and the mapping of the three cylindrical towers (5, 20, 23).
