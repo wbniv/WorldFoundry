@@ -117,3 +117,42 @@ def test_the_yaw_is_small_seeded_and_does_not_touch_the_cylinders():
     assert 'YAW_MAX_DEG = 0.8' in src and 'random.Random(7919 * n)' in src and 'n in (5, 20, 23)' in src
     angles = [random.Random(7919 * n).uniform(-0.8, 0.8) for n in range(1, 25)]
     assert all(abs(a) <= 0.8 for a in angles) and len({round(a, 3) for a in angles}) == 24
+
+
+def test_day_thirteen_is_fitted_to_the_art_and_its_skyline_follows_the_painted_one():
+    """Day 13 (gothic hall): the face is the art's own proportion, the modelled skyline (parapet, pinnacles, finials and the
+    gable finial) follows the painted one traced by trace_outline.py, and the crenellated blocks are gone."""
+    import json
+    fit, (w, d, h, _) = build(13)
+    assert fronts.KINDS[13] == 'gothic_gable'
+    # the art is square (1254 x 1254), so the face must be uniform scale: every facade vertex maps back to its UV with the
+    # same metres per unit in u and in v (no squash, no stretch), and the face is as tall as it is wide where the art reaches
+    for pts, uvs, _ in fit.facade:
+        for (x, y, z), (u, v) in zip(pts, uvs):
+            assert x == pytest.approx((u - 0.5) * w, abs=1e-6) and z == pytest.approx((1 - v) * w, abs=1e-6)
+    top_v = min(v for _, uvs, _ in fit.facade for _, v in uvs)
+    assert max(z for pts, _, _ in fit.facade for _, _, z in pts) / w == pytest.approx(1 - top_v, abs=1e-6)
+    assert top_v <= 0.01, 'the gable finial reaches the top of the art'
+    # the modelled skyline against the painted one: mean and 90th-percentile error in art units (1.0 = the face width)
+    trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())['13']
+    cols = trace['columns']
+    err = sorted(abs(fronts.gothic_envelope((k + .5) / cols) - t) for k, t in enumerate(trace['top_v']))
+    mean, p90 = sum(err) / cols, err[int(0.9 * cols)]
+    flat = sum(abs(fronts.GOTHIC_13['parapet_v'] - t) for t in trace['top_v']) / cols
+    assert mean <= 0.01 and p90 <= 0.025, (mean, p90)
+    assert mean < 0.5 * flat, 'the pinnacles and the gable must follow the art, not just the parapet line'
+    # every piece is convex (counter-clockwise seen from the front) with a level base edge, so its extrusion is closed
+    for poly, depth in fronts.gothic_pieces():
+        assert poly[0][1] == poly[1][1] and max(v for _, v in poly) <= fronts.GOTHIC_13['parapet_v']
+        p = [(u, -v) for u, v in poly]                                    # z up
+        n = len(p)
+        for i in range(n):
+            (x0, y0), (x1, y1), (x2, y2) = p[i], p[(i + 1) % n], p[(i + 2) % n]
+            assert (x1 - x0) * (y2 - y1) - (y1 - y0) * (x2 - x1) > 0, poly
+        assert 0 < depth * w <= 0.35
+    # the slate the art paints above the parapet is a real hip roof, rising behind the front plane
+    assert len(fit.roof) == 5 and min(z for pts, _ in fit.roof for _, _, z in pts) == pytest.approx(fit.wall_h, abs=1e-6)
+    assert max(z for pts, _ in fit.roof for _, _, z in pts) == pytest.approx(fit.wall_h + fronts.GOTHIC_13['roof_rise'])
+    # the triangle budget: the old box and crenellations were about 60 triangles; the fitted front may spend a few hundred
+    tris = sum(len(pts) - 2 for pts, *_ in fit.facade + fit.solid + fit.roof)
+    assert tris <= 300, tris
