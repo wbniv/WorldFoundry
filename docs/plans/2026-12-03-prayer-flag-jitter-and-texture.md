@@ -4,7 +4,7 @@
 
 TODO: the Cloudgate Gompa item's follow‑up "Prayer flags off the grid, then printed" in [TODO.md](../../TODO.md). Parent plan: [2026‑12‑02 Himalayan monastery](2026-12-02-himalayan-monastery-cuckoo-village.md); the flag mesh recipe comes from the [prayer‑flag spike](../investigations/2026-12-02-prayer-flag-spike.md).
 
-**Status:** built 2026‑12‑03 and pushed to `2026-new-level`; report below. Waiting on Will: the colour‑set selector (engine + APK), and any device install. Built on top of the yak head and fur and planted‑hoof work (rebased before the final build); the report renders were made on the tree before that rebase (`2197f72b2`), so the yaks in them are the earlier ones.
+**Status:** round 2 built 2026‑12‑03 and pushed to `2026-new-level`: gaps capped at 20 % of the flag width, torn bottom edges cut with alpha, and a live Flag colours setting (Will: "SUPER NICE", "organic, but not sloppy", "try max of 20%", "yes, flag colors"). Rebased on the yak coats (`b0df8f2be`), which share the palette table and supply the indexed alpha. Devices: the coordinator deploys; no APK built here.
 
 ## Where the flags are today
 
@@ -12,45 +12,59 @@ TODO: the Cloudgate Gompa item's follow‑up "Prayer flags off the grid, then pr
 
 ## Part 1: jitter
 
-Each flag moves a little along its cord, left or right, from its grid place; it also varies a little in size and leans a little off vertical. All of it is seeded, so every build gives the same strings.
+Each flag varies a little in width, height and lean, and the gaps between neighbours vary, so the strings stop looking snapped to a grid. All of it is seeded, so every build gives the same strings.
 
-| Parameter | Value | Why |
-|---|---|---|
-| Shift along the cord | uniform, up to ±25 % of the pitch (±15 cm) | Will's "a bit left or right"; reads at the front camera's distance |
-| Width, height | ±6 % each | hand‑cut cloth |
-| Lean | ±3° off vertical, the tip moving along the cord | flags pulled by their neighbours |
-| Minimum gap | 3 cm at the cord and at the tip | never overlapping neighbours |
-| Seed | `20261203`, then the string's kind and index | reproducible; a different seed per string |
+**Round 2 (Will, after the first report: "SUPER NICE", then "organic, but not sloppy", "try max of 20%").** The first jitter let a few gaps open to about a third of a flag width (up to 73 % on the steep strings), as in his close‑up of the courtyard string. The gaps are now capped: **no gap between neighbouring flags, at the cord or at the tip, is wider than 20 % of the narrower flag's width**, and none narrower than 4 %. The sizes and the lean stay. A 12 % cap was rendered too, for comparison; **20 % ships**.
 
-**The no‑overlap rule, by construction.** Each flag first draws its width, height, lean and a target shift. Then one least‑squares solve moves the flags as little as possible so that every neighbour pair keeps 3 cm clear at the cord and at the tip, and the end flags stay on the cord. The constraints are a minimum spacing between consecutive centres, so the solve is an isotonic regression (pool adjacent violators): exact, deterministic, and unbiased, since a crowded pair parts equally. The flags are 84 % of the pitch wide, so the free play between two flags is only about 7 cm: wherever two targets crowd, the pair bunches at the 3 cm minimum and a wider gap opens nearby. That is what real strings do. If the leans ever made the string too long for its cord, they would be halved, then dropped; on the six strings they never are. The same code places the washing and the bunting.
+| Parameter | Round 1 (first report) | **Round 2 (ships)** | Why |
+|---|---|---|---|
+| Gap between neighbours | any, ≥ 3 cm (shift up to ±25 % of the pitch) | **4 % to 20 % of the narrower flag's width**, cord and tip | organic, not sloppy |
+| Flags on a cord | the grid's count (pitch 0.6 m) | round(length / (0.52 m × 1.12)): the flag width plus the mean gap | the cap sets the mean gap |
+| Width, height | ±6 % | ±6 % | hand‑cut cloth |
+| Lean | ±3° | ±3°, neighbours' tip shifts kept within 35 % of the gap range of each other | so leaning pairs keep their tips inside the cap |
+| Seed | `20261203`, then the string's kind and index | same | reproducible |
 
-**Rejected:** placing flags left to right, each drawing its shift from what the previous flag left free. It needs no solver, but it pushes almost every flag right of its grid place (the mean shift came out at +16 % of the pitch) and squeezes the last flags against the end of the cord.
+**How it is placed.** Each flag draws its width, height and lean; each gap draws a place between its lower and upper bounds (4 % and 20 % of the narrower flag, narrowed further where the two flags lean towards or away from each other, so the tip gap obeys them too). Then one shift, applied to every gap's draw at once and found by bisection, makes the gaps fill the cord exactly, with half a mean gap of bare cord at each end. Every gap is inside its bounds by construction; the tests check each one at the cord and at the tip.
 
-On the built strings the shifts reach ±24 % of the pitch (standard deviation 10 %), 23 % of the gaps sit at the 3 cm minimum and the widest is 35 cm, where the old gaps were all 6 to 10 cm (the horizontal gap is smaller on the steep strings).
+**Rejected** (round 2): keeping round 1's shifts and clipping the wide gaps afterwards. That leaves the string too long or too short for its cord and pushes the error to its ends. Rejected in round 1: placing flags left to right from what the previous flag left free (every flag drifted right). Round 1 itself used a least‑squares spacing (isotonic regression) with a minimum gap and no maximum; that is what let gaps open wide.
+
+[![Gap distributions: the grid at one value, round 1 spread to 73 %, the 12 % and 20 % caps](2026-12-03-prayer-flag-jitter-and-texture/gap-histogram.png)](2026-12-03-prayer-flag-jitter-and-texture/gap-histogram.png)
+
+| Prayer‑flag strings | Gaps | Narrowest | Widest | Mean |
+|---|--:|--:|--:|--:|
+| Grid (before) | 212 | 19 % | 19 % | 19 % |
+| Round 1 jitter, no cap | 212 | 6 % | 73 % | 19 % |
+| Cap 12 % (comparison) | 232 | 4 % | 12 % | 8 % |
+| **Cap 20 % (ships)** | 223 | 4 % | 20 % | 12 % |
+
+Gaps at the cord, as a share of the narrower flag's width; from [`gap_histogram.py`](2026-12-03-prayer-flag-jitter-and-texture/gap_histogram.py).
 
 ```mermaid
 flowchart LR
-    S["String i<br/>ends, sag, count"] --> R["Random(seed:kind:i)"]
-    R --> D["each flag draws<br/>width, height, lean, target shift ±25 %"]
-    D --> C["least spacing between neighbours:<br/>3 cm at the cord and at the tip,<br/>widths and leans included"]
-    C --> I["isotonic regression:<br/>the fewest metres of movement<br/>that meet every spacing"]
-    I --> E["clamp to the cord"]
-    E -->|too long| H["halve the leans, then drop them"]
-    H --> C
-    E --> M["mesh: 6 vertices a flag<br/>UV for the fin deformer"]
+    S["String i<br/>ends, sag, length"] --> N["flags = round(length / (0.52 m × 1.12))"]
+    N --> R["Random(seed:kind:i)"]
+    R --> D["each flag draws<br/>width ±6 %, height ±6 %, lean ±3°"]
+    D --> L["neighbours' tip shifts<br/>kept close"]
+    L --> B["each gap's bounds:<br/>4 % to 20 % of the narrower flag,<br/>at the cord and at the tip"]
+    B --> G["each gap draws its place in its bounds;<br/>one shared shift (bisection)<br/>makes the gaps fill the cord"]
+    G --> M["mesh: 6 vertices a flag<br/>UV for the fin deformer"]
 ```
 
 ```mermaid
 flowchart LR
-    subgraph Before["Before: one pitch, one gap"]
+    subgraph Before["Grid: one pitch, one gap"]
         direction LR
-        a0[flag] ---|10 cm| a1[flag] ---|10 cm| a2[flag] ---|10 cm| a3[flag] ---|10 cm| a4[flag]
+        a0[flag] ---|19 %| a1[flag] ---|19 %| a2[flag] ---|19 %| a3[flag] ---|19 %| a4[flag]
     end
-    subgraph After["After: each flag shifted, sized and leaning on its own"]
+    subgraph Round1["Round 1: shifted, no cap"]
         direction LR
-        b0[flag] ---|4 cm| b1["flag, leans 2°"] ---|21 cm| b2[flag, 5 % wider] ---|3 cm| b3[flag] ---|14 cm| b4["flag, leans −3°"]
+        c0[flag] ---|6 %| c1[flag] ---|55 %| c2[flag] ---|6 %| c3[flag] ---|30 %| c4[flag]
     end
-    Before --> After
+    subgraph After["Round 2: gaps 4 % to 20 % of the flag width"]
+        direction LR
+        b0[flag] ---|7 %| b1["flag, leans 2°"] ---|18 %| b2[flag, 5 % wider] ---|4 %| b3[flag] ---|14 %| b4["flag, leans −1°"]
+    end
+    Before --> Round1 --> After
 ```
 
 ## Part 2: one texture, several palettes
@@ -65,17 +79,27 @@ Will: one texture and several palettes, the way Discus does it, on the engine's 
 | Index encoding | five high bits in red, three low in green, blue 8 (Corolla Gauge's `encode`) | exact through Blender's 8‑bit TGA and textile's RGB555 |
 | Lookup | `backend_modern.cc`: `texelFetch` of the nearest texel, then `u_index_palette` | no filtering between indices, so the image can share Room0 with the other textures |
 | Tables | DPLT v1, up to 256 tables of 256 colours, attached to the standalone level as `IPLT` by `scripts/attach_indexed_palette.py` | one table is active per level (`wfpalette::active()`), table 0 by default |
-| Choosing a table | a settings actor calls `wfpalette::active().select()` (`discussettings.cc`, `corollagaugesettings.cc`) | MonasterySettings has no such field yet; see Open |
+| Choosing a table | a settings actor calls `wfpalette::active().select()` (`discussettings.cc`, `corollagaugesettings.cc`) | MonasterySettings does, from Yak coat and Flag colours: table = coat × 5 + flag set (below) |
 
-**Five colours at once from one table.** One string shows blue, white, red, green and yellow together, and only one table is active, so the colours are **banked inside the one image**: the 256 indices hold five banks of 24 levels, bank *b* for colour family *b*, level 0 the darkest ink and level 23 the brightest cloth. The table is shared with the yak coat sheet ([yak coats plan](2026-12-03-gompa-yak-coats.md), agreed with that session): **indices 0 to 127 are the yak coats', 128 to 255 the flags'** (the flags use 128 to 247), and once both are in, table = coat × flag sets + flag set. Until the yak coats land, the yak half of each table is black and unused. Corolla Gauge banks its two petal images the same way (offsets 0 and 128 in one table). A **palette is then a whole colour set**: every bank's ramp from ink to cloth in that set's dyes.
+**Five colours at once from one table.** One string shows blue, white, red, green and yellow together, and only one table is active, so the colours are **banked inside the one image**: the 256 indices hold five banks of 24 levels, bank *b* for colour family *b*, level 0 the darkest ink and level 23 the brightest cloth. The table is shared with the yak coat sheet ([yak coats plan](2026-12-03-gompa-yak-coats.md), agreed with that session): **indices 0 to 127 are the yak coats', 128 to 255 the flags'** (the flags use 128 to 247), and once both are in, table = coat × flag sets + flag set. The yak coats have landed: the level's 25 tables are 5 coats × these 5 flag sets, built by their `palettes.py` from `flags.flag_bank()`. Corolla Gauge banks its two petal images the same way (offsets 0 and 128 in one table). A **palette is then a whole colour set**: every bank's ramp from ink to cloth in that set's dyes.
 
-| Table | Colour set |
+| Flag set | Colour set |
 |---|---|
-| 0 | **Traditional** (what the level shows): the level's flag colours |
+| 0 | **Traditional** (the default): the level's flag colours |
 | 1 | Sun‑faded: 35 % towards undyed cotton |
 | 2 | Pastel: 55 % towards a pale cream |
 | 3 | Weathered: 45 % towards undyed cotton, and darker |
 | 4 | Deep dye: more saturated, a little darker |
+
+### The Flag colours setting (round 2)
+
+Will approved it ("yes, flag colors"). **Flag colours** is a live field on MonasterySettings, after Yak coat: *Traditional* (default, what the level showed), *Sun‑faded*, *Pastel*, *Weathered*, *Deep dye*, help text "Dye colours of the prayer flags". It is renderer‑only: `MonasterySettings::update()` selects table `coat × flag sets + flag set` (flag sets = tables / 5 coats), so changing it switches the table without reloading the level; the director does not read it. The yak coats work laid the table out (yak indices 0–127, flags 128–255; `palettes.py` builds 25 tables from `flags.flag_bank()`), so the field is the only engine change: `monasterysettings.oas` (the field), the regenerated `.oad`, `.ht` (`Flagcolours`) and `.cc` (the select, stopping loudly if the set is out of range).
+
+**The washing and the bunting keep their own colours.** They are not prayer flags: the washing is laundry, the bunting festive pennants, and both keep their flat materials (Traditional colours), not the printed index texture, so the setting does not touch them. Making them follow would put the pennants on the indexed print (and the laundry in prayer‑flag dyes), which is not what either is.
+
+[![The Level Settings form with the Flag colours row, beside the engine's frame in the applied set](2026-12-03-prayer-flag-jitter-and-texture/settings-flag-colours.png)](2026-12-03-prayer-flag-jitter-and-texture/settings-flag-colours.html)
+
+The form replica ([`settings-flag-colours.html`](2026-12-03-prayer-flag-jitter-and-texture/settings-flag-colours.html), built by [`build_settings.py`](2026-12-03-prayer-flag-jitter-and-texture/build_settings.py) after the yak coats plan's): states Default, Pending change, Applied, Phone (narrow) and Error (a table that does not hold 5 coats × flag sets stops the engine), with the engine's own frame of each set.
 
 ### How a flag reaches its bank
 
@@ -121,133 +145,153 @@ sequenceDiagram
 - *Banks chosen by `v`*: impossible, `v` is the fin deformer's tip weight.
 - *Five pre‑tinted copies of the image*: five textures, not one.
 
+### Tatters (round 2)
+
+Will: tatters on the **bottom** edge of each flag, cut with the alpha channel, in the same single indexed texture so the palettes still work; a different pattern per flag; modest depth; the top and the sides clean.
+
+- **In the image.** `flagtex.tatters()` tears each of the fifteen designs' bottom edge on its own: a ragged base line, two to four V tears and the odd thread left hanging into a tear, from 2 % to 12 % of the flag's height (3 to 15 of 128 rows). A torn texel is written black (0, 0, 0). Every other texel keeps blue = 8, so no real index is ever black.
+- **The cut.** Textile cooks a black texel to the zero texel, alpha 0. The flag material adds `wf_alpha_cutout` to `wf_indexed_palette`, so the GL shader discards it, as it does for the yaks' `Yak-fur-cut` locks. The indexed lookup must keep the index texel's alpha: `texel = vec4(table.rgb, index_texel.a)`, the engine change the yak coats work landed in `backend_modern.cc` (before it, the table's alpha of 1 replaced the texel's and the tears drew as table entry 0).
+- **A pattern per flag.** Only `u` can choose (the fin deformer owns `v`), and one image holds fifteen designs, so a flag's print and tear come from its design. **Every other round of the fifteen is mirrored** (the flag's left and right `u` swapped), so a print and its tear repeat only every 30 flags along a string, and neighbours always differ. Exactly unique tears per flag would need more designs in the same 512 texels (narrower prints), or engine work.
+- **The fin deformer** moves vertices only; the cut is per fragment, so the ripple is unaffected (the VM check and the engine frames below).
+- **Apple:** the Metal backend has no texture‑alpha cutout (it discards only for `use_tex == 4`), so on iOS and macOS the tears are not cut, as the yak fur's are not.
+
+[![flags.tga decoded through table 0, 2×: fifteen prints, their torn bottom edges in white](2026-12-03-prayer-flag-jitter-and-texture/flag-texture.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-texture.png)
+
 ### Budgets
 
-- **VRAM:** no new page. Room0 is 1024 × 1024 and held the yak sheet (1024 × 512) and the atlas (512 × 512); `flags.tga` (512 × 128) takes a quarter of the free corner. The palette tables add 3.8 KB to the level.
-- **cast1 CPU:** unchanged vertex and triangle counts (6 vertices and 4 triangles a flag), no new actors, and each string drops from five materials to one. The extra GPU work is one texture fetch and one table fetch per flag fragment. Will asked for no device installs before he has seen the report, so cast1 is not re‑measured; that stays open below.
+- **VRAM:** no new page. Room0 is 1024 × 1024 and held the yak sheet (1024 × 512) and the atlas (512 × 512); `flags.tga` (512 × 128) takes a quarter of the free corner. The flag banks fill half of each of the level's 25 tables (19 KB with the yak coats').
+- **cast1 CPU:** unchanged vertices and triangles per flag (6 and 4), no new actors, and each string drops from five materials to one; the 20 % cap adds 11 flags in all (229 prayer flags, was 218). The extra GPU work is one texture fetch and one table fetch per flag fragment, and the cutout: a `discard` in the flags' fragments, which on a tiled mobile GPU can cost early depth rejection for those fragments. The tears are at most 12 % of a flag, and the flags are a small part of the screen. Measured by the yak coats work on cast1: round 1's flags plus the coats cost +0.21 ms a frame (14.02 ms p50, matched lap phase, J‑88d92241949a against J‑1858d75a130f). Round 2's cut and its 11 extra flags are **not measured**: no device installs here (the coordinator deploys). Will asked for no device installs before he has seen the report, so cast1 is not re‑measured; that stays open below.
 
 ## Report 1: jitter
 
-**How the shots were made.** Two sources, same camera and same frame in every pair:
+**How the shots were made.** Two sources, same camera and same frame in every row:
 
-- **Cycles stills** (CPU, 40 samples, denoised, 1280 × 720, cut to 720 × 405 here) of the scene `generate.py` builds, with every string posed by a Python copy of the engine's fin deformer at the clock 10:20:30 (the same pose for every variant). [`render_flags.py`](2026-12-03-prayer-flag-jitter-and-texture/render_flags.py) runs in the Blender container with `GOMPA_FLAGS` set to the variant; it flips `v` for Blender, since the level's images are authored for the engine's top‑down `v`. Cycles can stand anywhere, so **all the close shots come from Cycles**. Lighting is a sun and a sky colour; the engine's flags are prelit, so Cycles shades them more than the engine does.
-- **Engine frames** (`capture.py`, the real `wf_game` in the Linux container under Xvfb with Mesa llvmpipe, clock frozen) of the three built standalone levels. The engine's camera only goes where the director takes it, so these are the Still view (long) and the Journey's closest pass to a string (mid). **These are what the level really looks like**, and they confirm the texture and the jitter survive the export and the engine's own deformer.
+- **Cycles stills** (CPU, 32 to 40 samples, denoised, 1280 × 720, cut to 640 × 360 here) of the scene `generate.py` builds, every string posed by a Python copy of the engine's fin deformer at the clock 10:20:30, the same pose for every variant. [`render_flags.py`]({B}render_flags.py) runs in the Blender container with `GOMPA_FLAGS` (and `GOMPA_FLAG_CAP`) set; it flips `v` for Blender, since the level's images are authored for the engine's top‑down `v`, and cuts the tears through the material's alpha. Cycles can stand anywhere, so **the close shots come from Cycles**. All the stills, both rounds, were rendered on one tree (`2197f72b2`, before the yak coats), so the yaks in them are the earlier ones and only the flags change between columns.
+- **Engine frames** (`capture.py`, the real `wf_game` in the Linux container under Xvfb with Mesa llvmpipe, clock frozen). Round 1's frames ran the engine of the time on round 1's builds; round 2's frames run the engine of this push (the Flag colours field and the yak coats' indexed alpha) on the final level, coats and all. **These are what the level really looks like.**
 
-Click any image for the full size. [`compose_report.py`](2026-12-03-prayer-flag-jitter-and-texture/compose_report.py) cuts them from the renders.
-
-### Cycles
-
-| Shot | Before: grid | After: jitter |
-|---|---|---|
-| Long: the front view, the whole monastery | [![Long: the front view, the whole monastery, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/front-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-grid.png) | [![Long: the front view, the whole monastery, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png) |
-| Long, 2× crop on the strings | [![Long, 2× crop on the strings, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png) | [![Long, 2× crop on the strings, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) |
-| Long: the Journey stop over the bridge | [![Long: the Journey stop over the bridge, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-grid.png) | [![Long: the Journey stop over the bridge, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png) |
-| Long, crop on strings 3 and 5 | [![Long, crop on strings 3 and 5, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-grid.png) | [![Long, crop on strings 3 and 5, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png) |
-| Mid: string 0 down from the tower | [![Mid: string 0 down from the tower, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/tower-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-grid.png) | [![Mid: string 0 down from the tower, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png) |
-| Mid, crop | [![Mid, crop, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-grid.png) | [![Mid, crop, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png) |
-| Close: the courtyard string, about 6 m | [![Close: the courtyard string, about 6 m, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png) | [![Close: the courtyard string, about 6 m, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) |
-| Very close: a few flags, about 2 m | [![Very close: a few flags, about 2 m, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png) | [![Very close: a few flags, about 2 m, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) |
-
-### Engine
-
-| Shot | Before: grid | After: jitter |
-|---|---|---|
-| Engine, long: the Still view at 10:20:30 | [![Engine, long: the Still view at 10:20:30, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-grid.png) | [![Engine, long: the Still view at 10:20:30, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-jitter.png) |
-| Engine, long, crop | [![Engine, long, crop, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-grid.png) | [![Engine, long, crop, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png) |
-| Engine, mid: the Journey at 10:13:42, string 5 | [![Engine, mid: the Journey at 10:13:42, string 5, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-grid.png) | [![Engine, mid: the Journey at 10:13:42, string 5, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-jitter.png) |
-| Engine, mid, crop | [![Engine, mid, crop, Before: grid](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-grid.png) | [![Engine, mid, crop, After: jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png) |
-
-**What the pairs show.**
-- **Close shots carry the difference.** In the courtyard and detail shots the grid's even rhythm (every gap about 10 cm, every flag the same size) gives way to pairs bunched at 3 cm, gaps opening to 20 to 30 cm, flags a little taller or shorter than their neighbours and a slight lean. That is the look Will asked for.
-- **Mid shot:** on string 0 against the sky the irregular spacing reads clearly; the leans are too small to see at that distance.
-- **Long shots:** at the front camera's distance a string is a dotted line a few pixels high, and the jitter shows only as uneven dots in the 2× crops. Nothing else in the frames changes.
-- **Engine frames** agree with Cycles: the same strings, the same uneven spacing, the fin deformer working (the frozen clock poses both variants identically, since jitter does not change the flags' UVs beyond their new places).
-
-## Report 2: texture
-
-The same shots, the jittered strings before and after the print: one index texture, table 0 (Traditional).
+Columns: **Grid** is the level before this work; **Round 1** is the first report's jitter (no cap); **Round 2** is the jitter with gaps capped at 20 % of the flag width, the one that ships; **Print 1** and **Print 2** add the indexed print, round 2 with the torn bottom edges. Click any image for the full size; [`compose_report.py`]({B}compose_report.py) cuts them.
 
 ### Cycles
 
-| Shot | Jitter | Jitter + print |
-|---|---|---|
-| Long: the front view, the whole monastery | [![Long: the front view, the whole monastery, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png) | [![Long: the front view, the whole monastery, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/front-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-printed.png) |
-| Long, 2× crop on the strings | [![Long, 2× crop on the strings, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) | [![Long, 2× crop on the strings, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png) |
-| Long: the Journey stop over the bridge | [![Long: the Journey stop over the bridge, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png) | [![Long: the Journey stop over the bridge, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-printed.png) |
-| Long, crop on strings 3 and 5 | [![Long, crop on strings 3 and 5, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png) | [![Long, crop on strings 3 and 5, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed.png) |
-| Mid: string 0 down from the tower | [![Mid: string 0 down from the tower, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png) | [![Mid: string 0 down from the tower, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/tower-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-printed.png) |
-| Mid, crop | [![Mid, crop, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png) | [![Mid, crop, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-printed.png) |
-| Close: the courtyard string, about 6 m | [![Close: the courtyard string, about 6 m, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) | [![Close: the courtyard string, about 6 m, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png) |
-| Very close: a few flags, about 2 m | [![Very close: a few flags, about 2 m, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) | [![Very close: a few flags, about 2 m, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png) |
-
-### Engine
-
-| Shot | Jitter | Jitter + print |
-|---|---|---|
-| Engine, long: the Still view at 10:20:30 | [![Engine, long: the Still view at 10:20:30, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-jitter.png) | [![Engine, long: the Still view at 10:20:30, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-printed.png) |
-| Engine, long, crop | [![Engine, long, crop, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png) | [![Engine, long, crop, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed.png) |
-| Engine, mid: the Journey at 10:13:42, string 5 | [![Engine, mid: the Journey at 10:13:42, string 5, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-jitter.png) | [![Engine, mid: the Journey at 10:13:42, string 5, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-printed.png) |
-| Engine, mid, crop | [![Engine, mid, crop, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png) | [![Engine, mid, crop, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed.png) |
-
-**What the pairs show.**
-- **Close shots:** each flag now carries a print: the framed wind horse, rows of script, or the three jewels, in dark ink of its own colour, with a sleeve at the cord and a frayed hem. Neighbouring flags of one colour never repeat a print within three flags of that colour.
-- **Long shots:** at a distance the print darkens the flags slightly and breaks up their flat colour; the strings read as cloth rather than plastic.
-- **Engine:** the indexed path draws the print and the colours exactly as Cycles decodes them, and the per‑set test builds show the table recolouring every flag at once. In the Journey crop several printed flags are edge‑on to the high camera: the print's layout moves the ripple's phase along the string (0.2π a flag, see "What the strip costs"), so the frozen clock catches different flags mid‑swing than in the jittered build.
-- **Colour sets:** Traditional is the level's palette; Sun‑faded and Weathered age the dyes; Pastel lightens them; Deep dye is richer. Only table 0 shows until a settings field selects others (Open).
-
-### The colour sets (palette tables)
-
-The level ships five tables; the engine shows table 0. To show the other sets in the engine without a settings field, each was put first in its own test build (`build-docker/sets.sh` in the work tree: the same level, the tables reordered); the Cycles close‑ups decode the same image through each table.
-
-| Table | Engine, Still view, crop | Cycles, the courtyard string |
-|---|---|---|
-| 0 · Traditional | [![Engine, colour set Traditional](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set0-zoom.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set0-zoom.png) | [![Cycles, colour set Traditional](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set0.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set0.png) |
-| 1 · Sun‑faded | [![Engine, colour set Sun‑faded](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set1-zoom.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set1-zoom.png) | [![Cycles, colour set Sun‑faded](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set1.png) |
-| 2 · Pastel | [![Engine, colour set Pastel](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set2-zoom.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set2-zoom.png) | [![Cycles, colour set Pastel](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set2.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set2.png) |
-| 3 · Weathered | [![Engine, colour set Weathered](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set3-zoom.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set3-zoom.png) | [![Cycles, colour set Weathered](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set3.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set3.png) |
-| 4 · Deep dye | [![Engine, colour set Deep dye](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set4-zoom.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-set4-zoom.png) | [![Cycles, colour set Deep dye](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set4.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-set4.png) |
-
-### All three side by side
-
-| Shot | Grid (before) | Jitter | Jitter + print |
+| Shot | Grid (before) | Round 1: no cap | Round 2: cap 20 % (ships) |
 |---|---|---|---|
-| Long, 2× crop on the strings | [![Long, 2× crop on the strings, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png) | [![Long, 2× crop on the strings, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) | [![Long, 2× crop on the strings, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png) |
-| Long, crop on strings 3 and 5 | [![Long, crop on strings 3 and 5, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-grid.png) | [![Long, crop on strings 3 and 5, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png) | [![Long, crop on strings 3 and 5, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed.png) |
-| Close: the courtyard string, about 6 m | [![Close: the courtyard string, about 6 m, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png) | [![Close: the courtyard string, about 6 m, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) | [![Close: the courtyard string, about 6 m, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png) |
-| Very close: a few flags, about 2 m | [![Very close: a few flags, about 2 m, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png) | [![Very close: a few flags, about 2 m, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) | [![Very close: a few flags, about 2 m, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png) |
-| Engine, long, crop | [![Engine, long, crop, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-grid.png) | [![Engine, long, crop, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png) | [![Engine, long, crop, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed.png) |
-| Engine, mid, crop | [![Engine, mid, crop, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-grid.png) | [![Engine, mid, crop, Jitter](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png) | [![Engine, mid, crop, Jitter + print](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed.png) |
+| Long: the front view | [![Long: the front view, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/front-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-grid.png) | [![Long: the front view, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter1.png) | [![Long: the front view, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png) |
+| Long, 2× crop on the strings | [![Long, 2× crop on the strings, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png) | [![Long, 2× crop on the strings, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter1.png) | [![Long, 2× crop on the strings, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) |
+| Long: the Journey stop over the bridge | [![Long: the Journey stop over the bridge, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-grid.png) | [![Long: the Journey stop over the bridge, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter1.png) | [![Long: the Journey stop over the bridge, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png) |
+| Long, crop on strings 3 and 5 | [![Long, crop on strings 3 and 5, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-grid.png) | [![Long, crop on strings 3 and 5, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter1.png) | [![Long, crop on strings 3 and 5, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png) |
+| Mid: string 0 down from the tower | [![Mid: string 0 down from the tower, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-grid.png) | [![Mid: string 0 down from the tower, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter1.png) | [![Mid: string 0 down from the tower, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png) |
+| Mid, crop | [![Mid, crop, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-grid.png) | [![Mid, crop, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter1.png) | [![Mid, crop, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png) |
+| Close: the courtyard string, about 6 m | [![Close: the courtyard string, about 6 m, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png) | [![Close: the courtyard string, about 6 m, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter1.png) | [![Close: the courtyard string, about 6 m, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) |
+| Very close: a few flags, about 2 m | [![Very close: a few flags, about 2 m, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png) | [![Very close: a few flags, about 2 m, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter1.png) | [![Very close: a few flags, about 2 m, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) |
+
+### The 12 % cap, for comparison
+
+Will asked for 20 %; the coordinator first suggested 10 to 12 %. The 12 % cap packs the flags tighter (232 prayer flags against 223) and nearly evens out the gaps; **20 % ships**.
+
+| Shot | Cap 20 % (ships) | Cap 12 % (comparison) |
+|---|---|---|
+| Close: the courtyard string | [![Close: the courtyard string, Cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) | [![Close: the courtyard string, Cap 12 % (comparison)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter12.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter12.png) |
+| Very close | [![Very close, Cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) | [![Very close, Cap 12 % (comparison)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter12.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter12.png) |
+| Long, crop | [![Long, crop, Cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) | [![Long, crop, Cap 12 % (comparison)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter12.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter12.png) |
+
+### Engine
+
+| Shot | Grid (before) | Round 1: no cap | Round 2: cap 20 % (ships) |
+|---|---|---|---|
+| Engine, long: the Still view at 10:20:30, crop | [![Engine, long: the Still view at 10:20:30, crop, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-grid.png) | [![Engine, long: the Still view at 10:20:30, crop, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter1.png) | [![Engine, long: the Still view at 10:20:30, crop, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-jitter.png) |
+| Engine, mid: the Journey at 10:13:42, string 5, crop | [![Engine, mid: the Journey at 10:13:42, string 5, crop, Grid (before)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-grid.png) | [![Engine, mid: the Journey at 10:13:42, string 5, crop, Round 1: no cap](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter1.png) | [![Engine, mid: the Journey at 10:13:42, string 5, crop, Round 2: cap 20 % (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-jitter.png) |
+
+**What the rows show.**
+- **Close shots carry the difference.** Round 1 broke the grid's even rhythm but let a few gaps open to a third of a flag or more (the pair Will pointed at, yellow to blue, in the courtyard close‑up). Round 2 keeps the uneven rhythm, the size variation and the lean, and no gap is wider than a fifth of a flag: organic, not sloppy.
+- **Mid and long shots:** the strings read as cloth hung by hand rather than a ruler; at the front camera's distance a string is a dotted line a few pixels high, and the cap mainly shows as fewer holes in it.
+- **Engine:** the same strings in the engine, rippling with the fin deformer; the round 2 frames include the yak coats' level.
+
+## Report 2: texture, tatters and colour sets
+
+The same shots with the indexed print: Print 1 is the first report (no tatters, round 1 spacing), Print 2 ships (round 2 spacing, torn bottom edges, table 0 Traditional).
+
+### Cycles
+
+| Shot | Round 2, flat colours | Print 1 | Print 2: torn (ships) |
+|---|---|---|---|
+| Long: the front view | [![Long: the front view, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-jitter.png) | [![Long: the front view, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/front-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-printed1.png) | [![Long: the front view, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-printed.png) |
+| Long, 2× crop on the strings | [![Long, 2× crop on the strings, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) | [![Long, 2× crop on the strings, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed1.png) | [![Long, 2× crop on the strings, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png) |
+| Long: the Journey stop over the bridge | [![Long: the Journey stop over the bridge, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-jitter.png) | [![Long: the Journey stop over the bridge, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-printed1.png) | [![Long: the Journey stop over the bridge, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-printed.png) |
+| Long, crop on strings 3 and 5 | [![Long, crop on strings 3 and 5, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-jitter.png) | [![Long, crop on strings 3 and 5, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed1.png) | [![Long, crop on strings 3 and 5, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/bridge-zoom-printed.png) |
+| Mid: string 0 down from the tower | [![Mid: string 0 down from the tower, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-jitter.png) | [![Mid: string 0 down from the tower, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/tower-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-printed1.png) | [![Mid: string 0 down from the tower, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-printed.png) |
+| Mid, crop | [![Mid, crop, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-jitter.png) | [![Mid, crop, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-printed1.png) | [![Mid, crop, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/tower-zoom-printed.png) |
+| Close: the courtyard string, about 6 m | [![Close: the courtyard string, about 6 m, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) | [![Close: the courtyard string, about 6 m, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed1.png) | [![Close: the courtyard string, about 6 m, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png) |
+| Very close: a few flags, about 2 m | [![Very close: a few flags, about 2 m, Round 2, flat colours](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) | [![Very close: a few flags, about 2 m, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed1.png) | [![Very close: a few flags, about 2 m, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png) |
+
+### Engine
+
+| Shot | Print 1 | Print 2: torn (ships) |
+|---|---|---|
+| Engine, long: the Still view at 10:20:30, crop | [![Engine, long: the Still view at 10:20:30, crop, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed1.png) | [![Engine, long: the Still view at 10:20:30, crop, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-zoom-printed.png) |
+| Engine, mid: the Journey at 10:13:42, string 5, crop | [![Engine, mid: the Journey at 10:13:42, string 5, crop, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed1.png) | [![Engine, mid: the Journey at 10:13:42, string 5, crop, Print 2: torn (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-zoom-printed.png) |
+
+Full engine frames of the shipped level: [![Engine, the Still view, round 2](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-printed.png) [![Engine, the Journey at 10:13:42, round 2](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-13-42-printed.png)
+
+**What the rows show.**
+- **Close shots:** each flag carries a print (the framed wind horse, rows of script, or the three jewels, in dark ink of its own colour) and, in Print 2, a torn bottom edge: a ragged line, a V tear or two, a thread hanging into a gap; never the top or the sides. Neighbours never share a tear: a print and its tear repeat only every 30 flags.
+- **Long shots:** the print darkens the flags a little and breaks up their flat colour; the tears are too small to see at that distance, as real ones would be.
+- **Engine:** the tears cut in the engine through the indexed alpha (the yak coats' fix); before it they would have drawn as table entry 0. In the Journey crop several printed flags are edge‑on to the high camera: the print's layout moves the ripple's phase along the string (0.2π a flag), so the frozen clock catches them mid‑swing.
+
+### The Flag colours setting, in the engine
+
+Every set at the same two shots, the engine of this push, the level's own setting (`capture.py --set "Flag colours=K"`); the engine logs `INDEXED_PALETTE selection=K` for K = 1 to 4 (table = coat 0 × 5 + K).
+
+[![Contact sheet: the five Flag colours, Still view (top) and Journey (bottom)](2026-12-03-prayer-flag-jitter-and-texture/report/flag-colours-contact-sheet.png)](2026-12-03-prayer-flag-jitter-and-texture/report/flag-colours-contact-sheet.png)
+
+| Flag colours | Engine, Still view, crop |
+|---|---|
+| 0 · Traditional (default) | [![Engine, Flag colours Traditional (default)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set0.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set0.png) |
+| 1 · Sun‑faded | [![Engine, Flag colours Sun‑faded](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set1.png) |
+| 2 · Pastel | [![Engine, Flag colours Pastel](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set2.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set2.png) |
+| 3 · Weathered | [![Engine, Flag colours Weathered](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set3.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set3.png) |
+| 4 · Deep dye | [![Engine, Flag colours Deep dye](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set4.png)](2026-12-03-prayer-flag-jitter-and-texture/report/engine-10-20-30-still-set4.png) |
+
+### Grid, round 1, round 2 and both prints side by side
+
+| Shot | Grid | Round 1 | Round 2 | Print 1 | Print 2 (ships) |
+|---|---|---|---|---|---|
+| Close | [![Close, Grid](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-grid.png) | [![Close, Round 1](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter1.png) | [![Close, Round 2](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-jitter.png) | [![Close, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed1.png) | [![Close, Print 2 (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/courtyard-printed.png) |
+| Very close | [![Very close, Grid](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-grid.png) | [![Very close, Round 1](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter1.png) | [![Very close, Round 2](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-jitter.png) | [![Very close, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed1.png) | [![Very close, Print 2 (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/detail-printed.png) |
+| Long, crop | [![Long, crop, Grid](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-grid.png) | [![Long, crop, Round 1](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter1.png) | [![Long, crop, Round 2](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-jitter.png) | [![Long, crop, Print 1](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed1.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed1.png) | [![Long, crop, Print 2 (ships)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png)](2026-12-03-prayer-flag-jitter-and-texture/report/front-zoom-printed.png) |
 
 ## Mockups
 
-One live mockup, [`flag-layout.html`](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html), generated by [`build_mockup.py`](2026-12-03-prayer-flag-jitter-and-texture/build_mockup.py) with the real encoded `flags.tga` and the real palette tables inlined; the page decodes the indices itself, as the engine's shader does. It shows one string in each state, the gap to the next flag in centimetres (red where a pair has bunched at the 3 cm minimum), the fifteen designs with the hovered flag's design outlined, and the colour sets: click one to recolour every flag. The seed buttons draw other strings.
+Two live mockups.
 
-| Grid (before) | Jitter | Jitter + print (Traditional) |
+- [`flag-layout.html`](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html), generated by [`build_mockup.py`](2026-12-03-prayer-flag-jitter-and-texture/build_mockup.py) with the real encoded `flags.tga` and palette tables inlined (the page decodes the indices as the engine's shader does, holes and all): one string in each state, each gap labelled as a share of the narrower flag (green within the cap, red over it), the fifteen designs with the hovered flag's design outlined, and the colour sets; `?cap=.12` shows the comparison cap.
+- [`settings-flag-colours.html`](2026-12-03-prayer-flag-jitter-and-texture/settings-flag-colours.html): the Flag colours row in the Level Settings form (replica), beside the engine's frame in the applied set; states Default, Pending change, Applied, Phone (narrow) and Error.
+
+| Grid (before) | Jitter, cap 20 % (ships) | Jitter, cap 12 % (comparison) |
 |---|---|---|
-| [![Grid state: equal flags, equal gaps](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Jitter state: shifted, sized and leaning flags with uneven gaps](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Printed state, table 0](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) |
+| [![Grid state](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-grid.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Jitter, cap 20 %](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-jitter.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Jitter, cap 12 %](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-jitter-12.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) |
 
-| Jitter + print, table 1 (Sun‑faded) | Jitter + print, table 2 (Pastel) |
-|---|---|
-| [![Printed state, table 1](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-sun-faded.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Printed state, table 2](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-pastel.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) |
+| Print, table 0 (Traditional) | Print, table 1 (Sun‑faded) | Level Settings: Flag colours |
+|---|---|---|
+| [![Printed, torn, table 0](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Printed, table 1](2026-12-03-prayer-flag-jitter-and-texture/flag-layout-sun-faded.png)](2026-12-03-prayer-flag-jitter-and-texture/flag-layout.html) | [![Settings form](2026-12-03-prayer-flag-jitter-and-texture/settings-flag-colours.png)](2026-12-03-prayer-flag-jitter-and-texture/settings-flag-colours.html) |
 
 ## Verification
 
-Run 2026‑12‑03 on the rebased tree (`ce3cdb8c1` plus this work), unless a step says otherwise.
+Round 2, run 2026‑12‑03 on the tree rebased on the yak coats (`b0df8f2be`) plus this work. (Round 1's results, on `ce3cdb8c1`: 17 passed and 1 skipped, VM 0 mismatches, the same selftest and clearance.)
 
-1. `python3 -m pytest -q tests/test_monastery_village.py` in the Linux container: the flag layout tests (seeded and reproducible, within ±25 % of the pitch, never overlapping at cord or tip, on the cord, the grid variant identical to the old layout, the fin‑deformer UV rule) and the existing tests.
+1. `python3 -m pytest -q tests/test_monastery_village.py tests/test_monastery_yak_coats.py` in the Linux container: the flag tests (seeded and reproducible; every gap between 4 % and 20 % of the narrower flag at the cord and at the tip; on the cord; the grid variant identical to the old layout; each printed flag on its own design and colour bank; the colour sets; the engine facts, now with the indexed alpha; the texture's exact encoding with holes only along the bottom, 2 % to 12 % deep; the cooked atlas), the settings fields with Flag colours, the OAD regenerated from the OAS, and the yak coats' tests.
 
     ```
-    SKIPPED [1] tests/test_monastery_village.py:145: build oas2oad and prep first
-    17 passed, 1 skipped in 128.69s (0:02:08)
+    ...........................                                              [100%]
+    27 passed in 349.49s (0:05:49)
     ```
-    PASS (the skip is the existing OAS‑to‑OAD test, which needs the `prep` tool this work tree has not built). The new tests include the cooked‑atlas check: all 128 rows of `flags.tga`'s indices found intact in Room0. Regression guard: the jitter test, pointed at the old grid layout, fails (`AssertionError(('String0', 0.0649, 0.0649))`: every gap the same).
+    PASS (no skips: `prep` is built in this tree now, so the OAD test runs). Regression guards: round 1's flags break the gap test's 20 % bound (their widest gap is 73 % of a flag, `gap_histogram.py`), and the old grid fails its "not a grid" check (every gap the same, shown in round 1).
 
 2. `python3 tests/verify_monastery_village_forth.py` in the Linux container: 0 mismatches.
 
     ```
     4335 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
     ```
-    PASS
+    PASS (the director does not read Flag colours; it is renderer‑only).
 
 3. `python3 wflevels/monastery_village/timeline.py` (the reference model's self‑test).
 
@@ -261,24 +305,23 @@ Run 2026‑12‑03 on the rebased tree (`ce3cdb8c1` plus this work), unless a st
     ```
     Journey clearance: 1.66 m minimum eye distance; 33282 near-plane samples clear
     Cloudgate Gompa: 157 actors, 46168 town triangles
-    ✓ built /src/wflevels/monastery_village.iff (5713920 bytes)
-    ✓ built /src/wflevels/monastery_village-standalone.iff (5718016 bytes)
-    wflevels/monastery_village/flag-palettes.bin: 3848 bytes, sets Traditional, Sun-faded, Pastel, Weathered, Deep dye
+    ✓ built /src/wflevels/monastery_village.iff (5722112 bytes)
+    ✓ built /src/wflevels/monastery_village-standalone.iff (5726208 bytes)
     ```
-    PASS. Also `GOMPA_FLAGS=grid bash wflevels/monastery_village/build.sh` gives a standalone byte‑identical to the committed one before this work (`cmp`: no output), on the original base and again after the rebase.
+    PASS. A second build gives the same standalone byte for byte (`cmp`: no output). `settings-capabilities.json` now carries "Flag colours" (id 133, Traditional … Deep dye). `GOMPA_FLAGS=grid` still rebuilds the pre‑2026‑12‑03 flags exactly (the grid test).
 
 5. Engine frames of the textured level in the Linux container (`capture.py`): the flags show the print, the colours and the jitter, and nothing else in the scene changed.
 
-    The engine frames in Report 2 and the colour‑set table; the final rebased level, run again at 10:20:30 (Still) and 10:13:42, starts, draws the printed flags and logs no `INDEXED_PALETTE` error. PASS
+    The Release engine of this push (`scripts/build-wf-game-container.sh`), the final level: Report 2's frames and the Flag colours table. Each set's run logs its table (`INDEXED_PALETTE selection=1` … `=4`, twice each), none stops. PASS
 
 6. Render this plan with `md-to-html.sh`: no `mermaid.ink render failed` warnings.
 
     ```
-    /home/will/tmp/2026-12-03-prayer-flag-jitter-and-texture.html (23189 KB)
+    /home/will/tmp/2026-12-03-prayer-flag-jitter-and-texture.html (24973 KB)
     ```
-    No warnings in the output; the page holds 4 rendered Mermaid SVGs for the plan's 4 diagrams and no parse errors. PASS
+    No warnings; 4 rendered Mermaid SVGs for the plan's 4 diagrams. PASS
 
 ## Open
 
-- **Choosing a colour set in the level.** The tables ship, table 0 shows. A "Flag colours" field on MonasterySettings needs the OAS field, the regenerated OAD and a `select()` call in a MonasterySettings actor, as Discus has: an engine change and a new APK, so it waits for Will.
+- **Devices.** The Flag colours field and the tatters' cut need the engine in this push (and the yak coats' indexed alpha): a new Clocks APK, which the coordinator deploys. Not installed here.
 - **cast1 cost.** Not measured: no device installs until Will has seen this report.

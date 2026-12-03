@@ -2,7 +2,7 @@
 docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md). Builds the level's scene with generate.py (GOMPA_FLAGS picks
 the variant), poses every string with the engine's fin deformer at a frozen clock time, lights it and renders the shots.
 
-    GOMPA_FLAGS=grid|jitter|printed FLAG_SHOTS=front,bridge,... FLAG_SAMPLES=48 FLAG_OUT=/build/stills \\
+    GOMPA_FLAGS=grid|jitter|printed [GOMPA_FLAG_CAP=.12 FLAG_TAG=jitter12] [FLAG_SET=k] FLAG_SHOTS=front,... FLAG_OUT=/build/stills \\
         blender --background --python-exit-code 1 --python render_flags.py
 
 Run it in the Blender container (scripts/in-linux-container.sh with WF_CONTAINER_IMAGE=blender). CPU Cycles.
@@ -22,6 +22,7 @@ VARIANT = os.environ.get('GOMPA_FLAGS', 'printed')
 OUT = Path(os.environ.get('FLAG_OUT', '/build/stills'))
 SAMPLES = int(os.environ.get('FLAG_SAMPLES', '48'))
 SIZE = tuple(int(v) for v in os.environ.get('FLAG_SIZE', '1280x720').split('x'))
+TAG = os.environ.get('FLAG_TAG', VARIANT)     # the file name's variant part, e.g. jitter12 for GOMPA_FLAG_CAP=.12
 CLOCK = (10, 20, 30)          # the pose: the clock the engine stills were taken at
 
 # eye, look-at (WF metres: X right, Y away from the front camera, Z up); 60 degrees vertical, as the engine
@@ -91,12 +92,12 @@ def decoded_flags():
     import flagtex
     table = flags.palette_tables()[FLAG_SET][1]
     idx = flagtex.indices()[::-1]
-    image = bpy.data.images.new('flags-decoded', width=flagtex.W, height=flagtex.H, alpha=False)
+    image = bpy.data.images.new('flags-decoded', width=flagtex.W, height=flagtex.H, alpha=True)
     image.colorspace_settings.name = 'sRGB'
     px = []
     for row in idx:
-        for i in row:
-            px += [table[3 * i] / 255, table[3 * i + 1] / 255, table[3 * i + 2] / 255, 1.0]
+        for i in row:                       # a torn texel (-1) is transparent, as ALPHA_CUTOUT makes it in the engine
+            px += [table[3 * i] / 255, table[3 * i + 1] / 255, table[3 * i + 2] / 255, 1.0] if i >= 0 else [0, 0, 0, 0]
     image.pixels.foreach_set(px)
     return image
 
@@ -118,6 +119,7 @@ for mat in bpy.data.materials:
         if mat.name == 'PrayerFlag':
             # the engine resolves each encoded index through palette table FLAG_SET; Cycles gets the decoded colours
             tex.image = decoded_flags()
+            links.new(tex.outputs['Alpha'], bsdf.inputs['Alpha'])
     if bsdf:
         bsdf.inputs['Roughness'].default_value = .85
     if bsdf and mat.name.startswith('flag') and not any(n.type == 'TEX_IMAGE' for n in nodes):
@@ -174,6 +176,6 @@ for name in os.environ.get('FLAG_SHOTS', ','.join(SHOTS)).split(','):
     direction = [b - a for a, b in zip(eye, look)]
     from mathutils import Vector
     cam.rotation_euler = Vector(direction).to_track_quat('-Z', 'Y').to_euler()
-    scene.render.filepath = str(OUT / (f'{name}-{VARIANT}.png' if not FLAG_SET else f'{name}-{VARIANT}-set{FLAG_SET}.png'))
+    scene.render.filepath = str(OUT / (f'{name}-{TAG}.png' if not FLAG_SET else f'{name}-{TAG}-set{FLAG_SET}.png'))
     bpy.ops.render.render(write_still=True)
     print('rendered', scene.render.filepath, flush=True)

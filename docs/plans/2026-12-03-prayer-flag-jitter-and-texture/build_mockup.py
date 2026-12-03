@@ -75,10 +75,10 @@ HTML = r'''<!DOCTYPE html>
     <button data-state="printed">3 · Jitter + print</button>
     <div class="seed">Seed <button id="prev">−</button><span id="seed">20261203</span><button id="next">+</button></div>
     <dl>
-      <dt>Shift along the cord</dt><dd>up to ±25 % of the pitch</dd>
+      <dt>Gaps</dt><dd>4 % to 20 % of the flag width (12 %: comparison)</dd>
       <dt>Width, height</dt><dd>±6 %</dd>
       <dt>Lean</dt><dd>±3°, tip along the cord</dd>
-      <dt>Gap</dt><dd>≥ 3 cm at cord and tip</dd>
+      <dt>Bottom edge</dt><dd>torn, cut with alpha (holes in the print)</dd>
       <dt>Texture</dt><dd>one 512 × 128 index image, Discus's indexed path</dd>
       <dt>Hover a flag</dt><dd>its design in the texture</dd>
     </dl>
@@ -107,31 +107,31 @@ const TEX = '__TEXTURE__';
 const PAL = __PALETTES__, FLAT = __FLAT__;
 const NAMES = ['blue', 'white', 'red', 'green', 'yellow'];
 let set = 0; const decoded = [];
-const N = 22, LENGTH = 13.2, H = .56, X0 = 40, Y0 = 80, X1 = 1090, Y1 = 112, SAG = 60;
+const N = 22, LENGTH = 12.8, H = .56, X0 = 40, Y0 = 80, X1 = 1090, Y1 = 112, SAG = 60;
 let state = 'grid', seed = 20261203, hover = -1, flagsNow = [];
 const img = new Image(); img.src = TEX;
 function decode() { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
   const src = g.getImageData(0, 0, 512, 128);
   PAL.forEach(([, t], k) => { const out = document.createElement('canvas'); out.width = 512; out.height = 128; const o = out.getContext('2d'), d = o.createImageData(512, 128);
-    for (let i = 0; i < 512 * 128; i++) { const idx = (src.data[4 * i] >> 3) * 8 + (src.data[4 * i + 1] >> 3); d.data[4 * i] = t[3 * idx]; d.data[4 * i + 1] = t[3 * idx + 1]; d.data[4 * i + 2] = t[3 * idx + 2]; d.data[4 * i + 3] = 255; }
+    for (let i = 0; i < 512 * 128; i++) { const idx = (src.data[4 * i] >> 3) * 8 + (src.data[4 * i + 1] >> 3); d.data[4 * i] = t[3 * idx]; d.data[4 * i + 1] = t[3 * idx + 1]; d.data[4 * i + 2] = t[3 * idx + 2]; d.data[4 * i + 3] = src.data[4 * i + 2] ? 255 : 0; }
     o.putImageData(d, 0, 0); decoded[k] = out; }); }
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function iso(v) { const b = []; for (const x of v) { b.push([x, 1]); while (b.length > 1 && b[b.length - 2][0] > b[b.length - 1][0]) {
-  const [m2, w2] = b.pop(), [m1, w1] = b.pop(); b.push([(m1 * w1 + m2 * w2) / (w1 + w2), w1 + w2]); } }
-  return b.flatMap(([m, w]) => Array(w).fill(m)); }
+let CAP = .20;                       // the widest gap, of the narrower flag (Will: "try max of 20%"); 12 % for comparison
 function place() {
-  const r = rng(seed), gap = .03 / LENGTH, edge = .02 / LENGTH, out = [];
+  const r = rng(seed), out = [], W = .52 / LENGTH;
   if (state === 'grid') { for (let f = 0; f < N; f++) out.push({a: (f + .08) / N, b: (f + .92) / N, s: 0, h: H}); return out; }
-  const d = []; for (let f = 0; f < N; f++) d.push({w: .84 / N * (1 + (r() * 2 - 1) * .06), h: H * (1 + (r() * 2 - 1) * .06),
-    lean: (r() * 2 - 1) * 3, j: (r() * 2 - 1) * .25});
-  const sig = d.map(q => q.h * Math.tan(q.lean * Math.PI / 180) / LENGTH);
-  const off = [0]; for (let f = 0; f < N - 1; f++) off.push(off[f] + Math.max((d[f].w + d[f + 1].w) / 2,
-    (d[f].w + d[f + 1].w) / 2 + sig[f] - sig[f + 1]) + gap);
-  const lo = edge + Math.max(d[0].w / 2, d[0].w / 2 - sig[0]), hi = 1 - edge - Math.max(d[N - 1].w / 2, d[N - 1].w / 2 + sig[N - 1]) - off[N - 1];
-  const y = iso(d.map((q, f) => (f + .5 + q.j) / N - off[f])).map(v => Math.min(hi, Math.max(lo, v)));
-  for (let f = 0; f < N; f++) { const c = y[f] + off[f];
-    out.push({a: c - d[f].w / 2, b: c + d[f].w / 2, s: sig[f] * LENGTH, h: d[f].h}); }
+  const d = []; for (let f = 0; f < N; f++) d.push({w: W * (1 + (r() * 2 - 1) * .06), h: H * (1 + (r() * 2 - 1) * .06), lean: (r() * 2 - 1) * 3, t: r()});
+  const sig = []; d.forEach((q, f) => { let s = q.h * Math.tan(q.lean * Math.PI / 180) / LENGTH;
+    if (f) { const st = .35 * (CAP - .04) * Math.min(q.w, d[f - 1].w); s = Math.max(sig[f - 1] - st, Math.min(sig[f - 1] + st, s)); } sig.push(s); });
+  const lo = [], hi = []; for (let f = 0; f < N - 1; f++) { const nw = Math.min(d[f].w, d[f + 1].w), dl = sig[f + 1] - sig[f];
+    lo.push(Math.max(.04 * nw, .04 * nw - dl)); hi.push(Math.min(CAP * nw, CAP * nw - dl)); }
+  const margin = (.04 + CAP) / 4 * W, total = 1 - d.reduce((a, q) => a + q.w, 0) - 2 * margin;
+  const sum = k => lo.reduce((a, l, f) => a + l + Math.min(1, Math.max(0, d[f].t + k)) * (hi[f] - l), 0);
+  let a = -1, b = 1; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (sum(m) < total) a = m; else b = m; }
+  const gaps = lo.map((l, f) => l + Math.min(1, Math.max(0, d[f].t + a)) * (hi[f] - l));
+  let left = margin + (total - gaps.reduce((x, y) => x + y, 0)) / 2;
+  for (let f = 0; f < N; f++) { out.push({a: left, b: left + d[f].w, s: sig[f] * LENGTH, h: d[f].h}); left += d[f].w + (gaps[f] || 0); }
   return out; }
 const PX = (X1 - X0) / LENGTH * 1.25;
 function cord(u) { return [X0 + (X1 - X0) * u, Y0 + (Y1 - Y0) * u + SAG * 4 * u * (1 - u)]; }
@@ -155,12 +155,12 @@ function draw() {
     } else { g.fillStyle = rgb(tint); g.fill(); }
     g.restore();
     if (f === hover) { g.strokeStyle = '#0969da'; g.lineWidth = 3; g.strokeRect(Math.min(ax, ax + lean) - 4, Math.min(ay, by) - 6, bx - ax + Math.abs(lean) + 8, drop + Math.abs(by - ay) + 12); }
-    if (f < N - 1) { const n = flagsNow[f + 1], gapcm = Math.round((n.a - q.b) * LENGTH * 100), [gx, gy] = cord((q.b + n.a) / 2);
-      g.fillStyle = state === 'grid' ? '#656d76' : (gapcm <= 4 ? '#cf222e' : '#1a7f37'); g.font = '11px ui-monospace, monospace'; g.textAlign = 'center';
-      g.fillText(gapcm, gx, gy - 8); }
+    if (f < N - 1) { const n = flagsNow[f + 1], pct = Math.round(100 * (n.a - q.b) / Math.min(q.b - q.a, n.b - n.a)), [gx, gy] = cord((q.b + n.a) / 2);
+      g.fillStyle = state === 'grid' ? '#656d76' : (pct > 20 ? '#cf222e' : '#1a7f37'); g.font = '11px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText(pct, gx, gy - 8); }
   });
   g.fillStyle = '#656d76'; g.font = '12px ui-sans-serif, system-ui'; g.textAlign = 'left';
-  g.fillText('numbers: gap to the next flag in cm (red: bunched at the 3 cm minimum)', X0, 312);
+  g.fillText(`numbers: gap to the next flag, % of the narrower flag's width (cap ${Math.round(CAP * 100)} %)`, X0, 312);
   drawTex(); }
 function drawTex() {
   const cv = document.getElementById('tex'), g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
@@ -182,8 +182,8 @@ function swatches() { const el = document.getElementById('sw'); el.innerHTML = '
       NAMES.map((_, b) => { const i = 128 + b * 24 + cloth; return `<div class="sw" style="background:rgb(${t[3 * i]},${t[3 * i + 1]},${t[3 * i + 2]})"></div>`; }).join(''); });
   el.querySelectorAll('button.set').forEach(b => b.onclick = () => { set = +b.dataset.set; swatches(); draw(); }); }
 const TITLES = {grid: ['Grid: every flag the same, every gap the same', 'The current level: one pitch, one size, flat colour in strict rotation.'],
-  jitter: ['Jitter: each flag shifted, sized and leaning on its own', 'Seeded; least‑squares spacing keeps 3 cm between neighbours, so flags bunch in places and gaps open in others.'],
-  printed: ['Jitter + print: one index texture, one palette table', 'The same jittered string; each flag shows its own design of flags.tga, coloured by the active table (a whole colour set).']};
+  jitter: ['Jitter: organic, not sloppy', 'Seeded sizes and leans; every gap between 4 % and 20 % of the narrower flag, at the cord and the tip.'],
+  printed: ['Jitter + print + tatters: one index texture, one palette table', 'The same string; each flag shows its own design of flags.tga, torn along the bottom, coloured by the active table (a whole colour set).']};
 document.querySelectorAll('nav button[data-state]').forEach(b => b.onclick = () => { state = b.dataset.state;
   document.querySelectorAll('nav button[data-state]').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'page');
   document.getElementById('title').textContent = TITLES[state][0]; document.getElementById('sub').textContent = TITLES[state][1]; draw(); });
@@ -191,6 +191,7 @@ document.getElementById('prev').onclick = () => { seed--; document.getElementByI
 document.getElementById('next').onclick = () => { seed++; document.getElementById('seed').textContent = seed; draw(); };
 document.getElementById('string').onmousemove = e => { const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) * e.target.width / r.width;
   const u = (x - X0) / (X1 - X0), f = flagsNow.findIndex(q => u >= q.a - .005 && u <= q.b + .005); if (f !== hover) { hover = f; draw(); } };
+const qcap = new URLSearchParams(location.search).get('cap'); if (qcap) CAP = +qcap;
 const start = new URLSearchParams(location.search).get('state'); if (start) document.querySelector(`nav button[data-state="${start}"]`).click();
 img.onload = () => { decode(); const q = new URLSearchParams(location.search).get('set'); if (q) set = +q; swatches(); draw(); document.body.dataset.ready = '1'; }; swatches(); draw();
 </script>
