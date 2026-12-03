@@ -4,7 +4,7 @@
 
 **Will, 2026‑12‑03:** "now that we have true 3d buildings, we should do more camera motion/effects to actually show that off!!!" and "and/or a way for user to control the camera?" Also, about the yaw of the buildings (the building-detail plan asked whether it should be switchable): "why not?"
 
-**Status:** plan for review; nothing is built. Rank T4 (a new input model across the reference model, the generated director and the settings, and a wrong turn is expensive); phases after the first are T3.
+**Status:** decisions made 2026‑12‑03 (Will: "sure, take all your recommendations"): Orbit is the default with the Tour on top of it, steering is by holding the D-pad, the Tour plays in the Dream and in the app when idle, the haze is faint and a setting, touch drag and pinch follow, and the yaw becomes switchable (Phase Y). Building now; nothing is built yet. Rank T4 (a new input model across the reference model, the generated director and the settings, and a wrong turn is expensive); phases after the first are T3.
 
 ## What the camera does today
 
@@ -63,11 +63,11 @@ Each phase ends with its own commit, the desktop check, and a 30 s cast1 profile
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q1 | Default **Camera motion**: Orbit (±30° about the village), the old Drift, or Tour. | Orbit; Tour on top of it after a pause. |
-| Q2 | User control by **holding** the D-pad (taps keep their meaning), or a mode you switch into with a key. | Holding: no mode to forget, and OK and Back keep their jobs. |
-| Q3 | The Tour in the Dream only, or also in the app when idle. | Both: the app is also shown on a TV that nobody is pressing keys on. |
-| Q4 | Depth haze strength: faint (starts 120 m, full at 260 m), or none. | Faint, as a setting you can untick. |
-| Q5 | Phone and tablet: a drag orbits and a pinch dollies. | Yes, after the TV scheme works. |
+| ~~Q1~~ | Default **Camera motion**: Orbit (±30° about the village), the old Drift, or Tour. | Orbit; Tour on top of it after a pause. |
+| ~~Q2~~ | User control by **holding** the D-pad (taps keep their meaning), or a mode you switch into with a key. | Holding: no mode to forget, and OK and Back keep their jobs. |
+| ~~Q3~~ | The Tour in the Dream only, or also in the app when idle. | Both: the app is also shown on a TV that nobody is pressing keys on. |
+| ~~Q4~~ | Depth haze strength: faint (starts 120 m, full at 260 m), or none. | Faint, as a setting you can untick. |
+| ~~Q5~~ | Phone and tablet: a drag orbits and a pinch dollies. | Yes, after the TV scheme works. |
 
 ## Verification (to run at the end of each phase; none run yet)
 
