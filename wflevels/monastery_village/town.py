@@ -247,13 +247,14 @@ def horn(t, name):
     along_x(m, d * L.HORN_LEN * .92, d * L.HORN_LEN, 0, 0, .2, .52, 'gold')
 
 
-def yak(t, name, scale=1.0, visibility=1, legs=True, detail=2):
-    """A yak about its ground-contact centre, facing -y; the head is a second model pivoting at the neck (yaks.py)."""
+def yak(t, name, scale=1.0, visibility=1, legs=True, detail=2, head_detail=None):
+    """A yak about its ground-contact centre, facing -y; the head is a second model pivoting at the neck (yaks.py).
+    `head_detail` 3 is for the stable yak, whose head the hour call's close shot fills the frame with."""
     rng = random.Random(sum(map(ord, name)))
     m = t.mesh(name, visibility=visibility, kind=yaks.UVMesh)
     yaks.build_body(m, scale, detail, rng, with_legs=legs)
     h = t.mesh(name + 'Head', (0, -.85 * scale, 1.15 * scale), visibility, kind=yaks.UVMesh)
-    yaks.build_head(h, scale, detail, rng, bell=(name == 'Yak0'))
+    yaks.build_head(h, scale, head_detail or detail, rng, bell=(name == 'Yak0'))
 
 
 def wheels(t):
@@ -428,7 +429,7 @@ def build():
     millwheel(t)
     for name in L.HORNS:
         horn(t, name)
-    yak(t, 'Yak0', 1.3, legs=False)
+    yak(t, 'Yak0', 1.3, legs=False, head_detail=3)
     yak_legs(t, 'Yak0', 1.3, 1)
     for i, (_, _, _, _, s) in enumerate(L.HERD):
         yak(t, f'HerdYak{i}', s, detail=1)

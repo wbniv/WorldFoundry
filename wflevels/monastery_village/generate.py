@@ -57,18 +57,20 @@ yak_image.file_format = 'TARGA_RAW'
 yak_image.save()
 
 
-def yak_material(name, double):
+def yak_material(name, double, cutout=False):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
     tex.image = yak_image
     mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
     mat['wf_double_sided'] = double
+    mat['wf_alpha_cutout'] = cutout
     return mat
 
 
 yak_solid = yak_material('Yak', False)             # the yaks' solid parts, wound outward
 yak_fur = yak_material('Yak-fur', True)            # loose fur locks: seen from both sides
+yak_cut = yak_material('Yak-fur-cut', True, True)  # the close yaks' locks: black texels (the ragged tips' gaps) are holes
 material = textured('Gompa', double=False)        # solid models are wound outward: single-sided saves fill rate on the Chromecast
 flat = textured('Gompa-flat')                      # models made of loose flat faces: wings
 
@@ -128,7 +130,7 @@ for name, (m, at, cell) in town.models.items():
     explicit = hasattr(m, 'uvs')                       # the yaks carry their own UVs into the yak sheet
     plain = flat if name.startswith(('Vulture', 'WaterWheel')) else glow if lit else cloud if (
         name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray')) and name != 'CloudSea') else material
-    for mat in ((yak_solid, yak_fur) if explicit else (plain,)):
+    for mat in ((yak_solid, yak_fur, yak_cut) if explicit else (plain,)):
         mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name='UVMap')
     for k, (poly, color) in enumerate(zip(mesh.polygons, m.colors)):

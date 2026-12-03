@@ -72,6 +72,7 @@ def check(models):
                     samples += 1
                     if world.ray_cast(eye, ray.normalized(), ray.length + .10)[0] is not None:
                         bad.setdefault(f'hour {hour}', []).append((step / 10, tuple(round(c, 2) for c in eye), f'near plane {x},{y}'))
+    yak_head_check(models, bad)
     for shot in shots:
         eye = Vector(shot[:3])
         distance = world.find_nearest(eye)[3]
@@ -83,3 +84,35 @@ def check(models):
     if bad:
         raise ValueError(f'Journey clearance failed on legs {sorted(bad, key=str)}')
     print(f'Journey clearance: {nearest:.2f} m minimum eye distance; {samples} near-plane samples clear')
+
+
+NEAR = 1.0      # the engine's near plane (the desktop view: a fixed 60 degree field, 1 m hither; yak gait study, 2026-12-03)
+
+
+def yak_head_check(models, bad, margin=.1):
+    """The stable yak's head, horns and hair included, never comes inside the near plane during the hour call's push-in
+    and close shot (it is posed as the director poses it: nodding about its own x, then turned to the yak's heading)."""
+    import numpy as np
+    if 'Yak0Head' not in models:
+        return
+    local = np.array(models['Yak0Head'][0].vertices)
+    heading = .75 * math.tau
+    rz = np.array([[math.cos(heading), -math.sin(heading), 0], [math.sin(heading), math.cos(heading), 0], [0, 0, 1]])
+    closest = (float('inf'), None)
+    for hour in (12, 1, 3, 6):
+        for step in range(0, 361, 2):
+            sec = -12 + step / 10
+            h, m, s = (hour - 1, 59, 60 + sec) if sec < 0 else (hour, 0, sec)
+            values = tl.frame(h, m, s)[0]
+            a = values.get(('Yak0Head', 'a'), 0.0) * math.tau
+            rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+            pos = np.array([values['Yak0Head', c] for c in 'xyz'])
+            world = local @ (rz @ rx).T + pos
+            eye = np.array([values['Camera', c] for c in 'xyz'])
+            d = float(np.min(np.linalg.norm(world - eye, axis=1)))
+            if d < closest[0]:
+                closest = (d, (hour, round(sec, 1)))
+            if d < NEAR + margin:
+                bad.setdefault(f'yak head, hour {hour}', []).append((round(sec, 1), tuple(round(c, 2) for c in eye), f'head {d:.2f} m'))
+    print(f'Yak head clearance: {closest[0]:.2f} m from the camera at its closest (hour {closest[1][0]}, {closest[1][1]} s); '
+          f'near plane {NEAR} m')
