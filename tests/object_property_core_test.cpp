@@ -42,6 +42,7 @@ void focus(wfprops::Form& form,const char* key){
         if(form.edit.object()->fields[form.sections[s][r]].key==key){form.section=s;form.row=r;form.rail=false;return;}
     assert(false);
 }
+void repeat(wfprops::Registry& registry);
 long long raw(const std::string& shown){return std::llround(std::strtod(shown.c_str(),nullptr)*65536);}
 void run(const char* oadPath){
     using wfprops::floorDiv;using wfprops::ceilDiv;using wfprops::stepRaw;
@@ -104,6 +105,58 @@ void run(const char* oadPath){
     // 7: on a labelled slider (Growth: Paused|1x|2x|4x) the steps count labels.
     focus(form,"enum-slider");assert(form.value()=="1");form.change(+1);assert(form.value()=="3");form.change(+1);assert(form.value()=="3");
     form.change(-1);assert(form.value()=="1");form.change(-1);assert(form.value()=="0");form.change(+1);assert(form.value()=="1");
+    form.edit.cancel();
+    repeat(registry);
+}
+// Hold to repeat (docs/plans/2026-12-03-form-hold-to-repeat.md), with explicit times.
+void repeat(wfprops::Registry& registry){
+    const uint32_t up=1u<<11,down=1u<<12,right=1u<<13,left=1u<<14;
+    wfprops::Form form;
+    auto open=[&](const char* key,uint32_t opening=0){form.edit.cancel();assert(form.begin(registry,40,opening));focus(form,key);};
+    auto hold=[&](uint32_t buttons,uint64_t from,uint64_t to,uint64_t frame){for(uint64_t t=from;t<=to;t+=frame)form.input(buttons,t);};
+    // A tap acts once.
+    open("int-slider");assert(form.value()=="65");form.input(right,0);form.input(0,50);form.input(0,600);assert(form.value()=="66");
+    // Right held, inputs every 50 ms from 0 to 1000 inclusive: the press and repeats at 400, 500 ... 1000.
+    open("int-slider");hold(right,0,1000,50);assert(form.value()=="73");
+    // Released at 1000 ms: 7 acts.
+    open("int-slider");hold(right,0,950,50);form.input(0,1000);assert(form.value()=="72");
+    // Every 50 ms once held 2 s: 1 press + 17 repeats to 2000 + 10 more to 2500, with 10 ms frames.
+    open("int-slider");form.edit.set(form.field()->id,"0");hold(right,0,2500,10);assert(form.value()=="28");
+    // The stepped fixture: 7 + 8 acts of 5 in 1 s (hold-to-repeat verification step 3's sequence).
+    open("int-slider-stepped");hold(right,0,1000,50);assert(form.value()=="47");
+    // Holding Left at a slider's minimum never sets rail.
+    open("int-slider");form.edit.set(form.field()->id,"1");hold(left,0,3000,16);assert(form.value()=="0"&&!form.rail&&!form.list);
+    // ... nor on a choice row whose Left on the first value goes to the sections: only a press does.
+    open("enum-radio");form.edit.set(form.field()->id,"1");hold(left,0,3000,16);assert(form.value()=="0"&&!form.rail);
+    form.input(0,3100);form.input(left,3200);assert(form.rail);
+    // Left held in the sections stays there.
+    hold(left,3200,5000,16);assert(form.rail);
+    // Holding Down stops at the last row of the section.
+    open("int-number");{const size_t s=form.section;hold(down,0,6000,16);assert(form.section==s&&form.row==form.sections[s].size()-1&&!form.rail);}
+    // A second direction restarts the timing: Left at 300 acts at once, then repeats from 700.
+    open("int-slider");hold(right,0,250,50);assert(form.value()=="66");
+    form.input(left,300);assert(form.value()=="65");form.input(left,650);assert(form.value()=="65");form.input(left,700);assert(form.value()=="64");
+    // Pressing a second direction while the first is held makes it the repeating one.
+    open("int-slider");hold(right,0,450,50);assert(form.value()=="67");form.input(right|left,500);assert(form.value()=="66");
+    hold(right|left,550,850,50);assert(form.value()=="66");form.input(right|left,900);assert(form.value()=="65");
+    // Buttons held when the form opened never repeat.
+    open("int-slider",right);hold(right,0,3000,16);assert(form.value()=="65");
+    // input(buttons) never repeats.
+    open("int-slider");for(int i=0;i<100;++i)form.input(right);assert(form.value()=="66");
+    // Frames 200 ms apart: one repeat per frame (0, 400, 600, 800, 1000), no burst.
+    open("int-slider");hold(right,0,1000,200);assert(form.value()=="70");
+    // After a 1.4 s stall, one repeat, and the next is one interval later.
+    open("int-slider");form.input(right,0);form.input(right,1400);assert(form.value()=="67");
+    form.input(right,1450);assert(form.value()=="67");form.input(right,1500);assert(form.value()=="68");
+    // Up/Down repeat in an open list and stop at its end (Placement: 3 options, A opens the list).
+    open("enum-long");form.input(1,0);assert(form.list);form.input(0,10);
+    hold(down,100,4000,16);assert(form.list&&form.listIndex==2);form.input(0,4100);
+    // A Left that was held before the list opened never closes it by repeating; a press does.
+    form.input(left,4200);assert(!form.list);
+    form.edit.set(form.field()->id,"1");form.input(left,5000);assert(form.value()=="0"&&!form.rail);
+    // 5100 is also when Left's next repeat is due: the A press wins the frame.
+    form.input(left|1,5100);assert(form.list);hold(left,5200,8000,16);assert(form.list&&!form.rail);
+    form.input(0,8100);form.input(left,8200);assert(!form.list);
     form.edit.cancel();
 }
 }
