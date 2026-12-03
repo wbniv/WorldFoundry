@@ -30,8 +30,8 @@
 @define PROPERTY_SHEET_HEADER(name,active=0,szEnableExpression="1",size=0)
 @define PROPERTY_SHEET_FOOTER
 
-@define TYPEENTRYINT32(name, displayName=name, min, max, def=min,buttons="",showas=SHOW_AS_NUMBER,help="",y=-1,x=-1) (define "OAD_@+name@+" 4)               ; int32: Minumum: min Maximum: max Default: def
-@define TYPEENTRYFIXED32(name, displayName=name, min, max, def, showas=SHOW_AS_N_A,help="",y=-1,x=-1) (define "OAD_@+name@+" 4)         ; fixed32: Minumum: min Maximum: max
+@define TYPEENTRYINT32(name, displayName=name, min, max, def=min,buttons="",showas=SHOW_AS_NUMBER,help="",y=-1,x=-1,stepUp=0,stepDown=0) (define "OAD_@+name@+" 4)               ; int32: Minumum: min Maximum: max Default: def
+@define TYPEENTRYFIXED32(name, displayName=name, min, max, def, showas=SHOW_AS_N_A,help="",y=-1,x=-1,stepUp=0,stepDown=0) (define "OAD_@+name@+" 4)         ; fixed32: Minumum: min Maximum: max
 @*@define TYPEENTRYVECTOR(name, displayName=name, min, max, def,help="",y=-1,x=-1) fixed32 "OAD_@+name@+X";             ; Minumum: min Maximum: max @n fixed32 "OAD_@+name@+Y";@n fixed32 "OAD_@+name@+Z";
 
 @define TYPEENTRYSTRING(name,displayName=name, count,help="",y=-1,x=-1) (define "OAD_@+name@+" count)			; string: length = count

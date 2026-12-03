@@ -119,6 +119,8 @@ typedef struct _typeDescriptor {
             char              displayName[64];
             char              szEnableExpression[128];
             int32_t           rollUpLength;
+            int32_t           stepUp;
+            int32_t           stepDown;
         } xdata;
         struct { char pad[255]; } pad;
     };
@@ -341,6 +343,73 @@ fn main() {
         eprintln!("oas2oad: objcopy exited with {status}");
         process::exit(1);
     }
+
+    // Step 5: read the entries back and refuse slider steps the TV form cannot use.
+    let oad = fs::read(&out_path).unwrap_or_else(|e| {
+        eprintln!("oas2oad: reading {}: {e}", out_path.display());
+        process::exit(1);
+    });
+    if let Err(message) = check_steps(&oad) {
+        let _ = fs::remove_file(&out_path);
+        eprintln!("oas2oad: {}: {message}", in_path.display());
+        process::exit(1);
+    }
+}
+
+// Byte offsets inside one 1491-byte `typeDescriptor` (see OAS_COMPAT_H, packed).
+const HEADER_SIZE: usize = 80;
+const ENTRY_SIZE: usize = 1491;
+const ENTRY_TYPE: usize = 0;
+const ENTRY_NAME: usize = 1;
+const ENTRY_MIN: usize = 65;
+const ENTRY_MAX: usize = 69;
+const ENTRY_SHOW_AS: usize = 591;
+const ENTRY_UNION: usize = 724;
+const UNION_STEP_UP: usize = 201;
+const UNION_STEP_DOWN: usize = 205;
+const BUTTON_FIXED32: u8 = 1;
+const BUTTON_INT32: u8 = 4;
+const SHOW_AS_SLIDER: u8 = 2;
+const SHOW_AS_BASE_MASK: u8 = 0x3f;
+
+fn le_i32(bytes: &[u8], at: usize) -> i32 {
+    i32::from_le_bytes(bytes[at..at + 4].try_into().unwrap())
+}
+
+/// `stepUp`/`stepDown` (union bytes 201..208, docs/plans/2026-12-03-slider-up-down-steps.md):
+/// 0 means not given. A given step must be on a `SHOW_AS_SLIDER` INT32 or FIXED32 field,
+/// not negative, and no larger than `max - min`.
+fn check_steps(oad: &[u8]) -> Result<(), String> {
+    if oad.len() < HEADER_SIZE || (oad.len() - HEADER_SIZE) % ENTRY_SIZE != 0 {
+        return Err(format!("OAD is {} bytes, not {HEADER_SIZE} + {ENTRY_SIZE}·n", oad.len()));
+    }
+    for entry in oad[HEADER_SIZE..].chunks_exact(ENTRY_SIZE) {
+        let up = le_i32(entry, ENTRY_UNION + UNION_STEP_UP);
+        let down = le_i32(entry, ENTRY_UNION + UNION_STEP_DOWN);
+        if up == 0 && down == 0 {
+            continue;
+        }
+        let name_bytes = &entry[ENTRY_NAME..ENTRY_NAME + 64];
+        let end = name_bytes.iter().position(|&b| b == 0).unwrap_or(64);
+        let name = String::from_utf8_lossy(&name_bytes[..end]);
+        let kind = entry[ENTRY_TYPE];
+        let show = entry[ENTRY_SHOW_AS] & SHOW_AS_BASE_MASK;
+        if !(kind == BUTTON_INT32 || kind == BUTTON_FIXED32) || show != SHOW_AS_SLIDER {
+            return Err(format!(
+                "field '{name}': stepUp/stepDown are only allowed on SHOW_AS_SLIDER INT32 or FIXED32 fields (type {kind}, showAs {show})"
+            ));
+        }
+        let range = le_i32(entry, ENTRY_MAX) as i64 - le_i32(entry, ENTRY_MIN) as i64;
+        for (label, step) in [("stepUp", up), ("stepDown", down)] {
+            if step < 0 {
+                return Err(format!("field '{name}': {label} {step} is negative"));
+            }
+            if step as i64 > range {
+                return Err(format!("field '{name}': {label} {step} is larger than max - min ({range})"));
+            }
+        }
+    }
+    Ok(())
 }
 
 fn find_prep() -> PathBuf {

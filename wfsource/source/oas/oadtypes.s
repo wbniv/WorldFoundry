@@ -38,11 +38,11 @@
 @* only int32's are allowed until we get better structure alignment
 @*@define TYPEENTRYINT8(name, displayName=name, min, max, def,buttons="",showas,help="",y=-1,x=-1) int8 "@+name@+";               /* Minumum: min Maximum: max Default: def */
 @*@define TYPEENTRYINT16(name, displayName=name, min, max, def,buttons="",showas,help="",y=-1,x=-1) int16 "@+name@+";             /* Minumum: min Maximum: max Default: def */
-@define TYPEENTRYINT32(name, displayName=name, min, max, def=min,buttons="",showas=SHOW_AS_NUMBER,help="",szEnableExpression="",y=-1,x=-1) int32 "@+name@+";               /* Minumum: min Maximum: max Default: def */
+@define TYPEENTRYINT32(name, displayName=name, min, max, def=min,buttons="",showas=SHOW_AS_NUMBER,help="",szEnableExpression="",y=-1,x=-1,stepUp=0,stepDown=0) int32 "@+name@+";               /* Minumum: min Maximum: max Default: def */
 
 @* only fixed32's are allowed until we get better structure alignment
 @*@define TYPEENTRYFIXED16(name, displayName=name, min, max, def, showas=SHOW_AS_N_A,help="",szEnableExpression="",y=-1,x=-1) fixed16 "@+name@+";               /* Minumum: min Maximum: max */
-@define TYPEENTRYFIXED32(name, displayName=name, min, max, def, showas=SHOW_AS_N_A,help="",szEnableExpression="",y=-1,x=-1) @\
+@define TYPEENTRYFIXED32(name, displayName=name, min, max, def, showas=SHOW_AS_N_A,help="",szEnableExpression="",y=-1,x=-1,stepUp=0,stepDown=0) @\
 fixed32 "@+name@+";         /* Minumum: min Maximum: max */ @\
 @n    Scalar "Get@+name@+"() const { return Scalar::FromFixed32("@+name@+"); }
 

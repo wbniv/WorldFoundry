@@ -56,7 +56,7 @@
 @define PROPERTY_SHEET_FOOTER()	}	// PROPERTY SHEET END
 
 @* only int32's are allowed until we get better structure alignment
-@define TYPEENTRYINT32(name, displayName=name, min, max, def=min, buttons="", showas=SHOW_AS_NUMBER,help="",szEnableExpression="1",y=-1,x=-1)@\
+@define TYPEENTRYINT32(name, displayName=name, min, max, def=min, buttons="", showas=SHOW_AS_NUMBER,help="",szEnableExpression="1",y=-1,x=-1,stepUp=0,stepDown=0)@\
 @-TAB		{ 'I32'@n@\
 TAB			{ 'NAME' "@+name@+" }@n@\
 TAB			{ 'DSNM' "@+displayName@+" }@n@\
@@ -69,7 +69,7 @@ TAB			{ 'ENBL' szEnableExpression }@n@\
 TAB		}
 
 @* only fixed32's are allowed until we get better structure alignment
-@define TYPEENTRYFIXED32(name, displayName=name, min, max, def=min,showas=SHOW_AS_NUMBER,help="",szEnableExpression="1",y=-1,x=-1)@\
+@define TYPEENTRYFIXED32(name, displayName=name, min, max, def=min,showas=SHOW_AS_NUMBER,help="",szEnableExpression="1",y=-1,x=-1,stepUp=0,stepDown=0)@\
 @-TAB		{ 'F32'@n@\
 TAB			{ 'NAME' "@+name@+" }@n@\
 TAB			{ 'DSNM' "@+displayName@+" }@n@\

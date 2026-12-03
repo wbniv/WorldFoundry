@@ -27,10 +27,10 @@
 @define PROPERTY_SHEET_FOOTER
 
 @* only int32's are allowed until we get better structure alignment
-@define TYPEENTRYINT32(name, displayName=name, min, max, def=min, buttons="", showas=SHOW_AS_NUMBER,help="",szEnableExpression="1",y=-1,x=-1) { BUTTON_INT32, "@+name@+", min, max, def, 0, buttons, showas, x, y, help, { XDATA_IGNORE,0, "@+displayName@+", szEnableExpression } },
+@define TYPEENTRYINT32(name, displayName=name, min, max, def=min, buttons="", showas=SHOW_AS_NUMBER,help="",szEnableExpression="1",y=-1,x=-1,stepUp=0,stepDown=0) { BUTTON_INT32, "@+name@+", min, max, def, 0, buttons, showas, x, y, help, { XDATA_IGNORE,0, "@+displayName@+", szEnableExpression, 0, stepUp, stepDown } },
 
 @* only fixed32's are allowed until we get better structure alignment
-@define TYPEENTRYFIXED32(name, displayName=name, min, max, def=min,showas=SHOW_AS_N_A,help="",szEnableExpression="1",y=-1,x=-1) { BUTTON_FIXED32, "@+name@+", min, max, def, 0, "", showas, x, y, help, {XDATA_IGNORE,0,"@+displayName@+", szEnableExpression} },
+@define TYPEENTRYFIXED32(name, displayName=name, min, max, def=min,showas=SHOW_AS_N_A,help="",szEnableExpression="1",y=-1,x=-1,stepUp=0,stepDown=0) { BUTTON_FIXED32, "@+name@+", min, max, def, 0, "", showas, x, y, help, {XDATA_IGNORE,0,"@+displayName@+", szEnableExpression, 0, stepUp, stepDown} },
 
 @define TYPEENTRYVECTOR(name, displayName=name, min, max, def,help="",szEnableExpression="1",y=-1,x=-1) { BUTTON_FIXED32, "@+name@+X", min, max, def, "", SHOW_AS_N_A, x, y, help, {XDATA_IGNORE,0,"@+displayName@+", szEnableExpression} },
 
