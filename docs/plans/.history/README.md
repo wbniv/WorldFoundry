@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/43462655e) | Plan index: Gompa yak coats |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2797b3f47) | Cloudgate Gompa: rebuild with jittered, printed prayer flags and repack WF Clocks; plan verification and index |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7ab08a0ef) | Gompa layout 2: organic village, kora and chorten, Prayer wheels and Cloud sea settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1a8a32ff3) | Plan: yak head and fur, rebased hashes, the bundle and the checks on the merged tree |
@@ -102,6 +103,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+43462655e	author	Will Norris
+43462655e	added	1
+43462655e	deleted	0
+43462655e	files	1
+43462655e	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 2797b3f47	author	Will Norris
 2797b3f47	added	1
 2797b3f47	deleted	0
