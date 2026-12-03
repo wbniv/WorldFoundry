@@ -7,6 +7,7 @@ Plan: docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md. Modelled on t
 """
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -23,6 +24,8 @@ import director  # noqa: E402
 from town import build  # noqa: E402
 from materials import COLORS, SIZE, pixels, uv_material  # noqa: E402
 import yaktex  # noqa: E402
+import flags  # noqa: E402
+import flagtex  # noqa: E402
 from clearance import check  # noqa: E402
 import sky_dome  # noqa: E402
 import wf_blender  # noqa: E402
@@ -38,14 +41,14 @@ image.file_format = 'TARGA_RAW'
 image.save()
 
 
-def textured(name, double=True, **flags):
+def textured(name, double=True, **fields):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
     tex.image = image
     mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
     mat['wf_double_sided'] = double
-    for k, v in flags.items():
+    for k, v in fields.items():
         mat['wf_' + k] = v
     return mat
 
@@ -171,7 +174,11 @@ for name, (m, at, cell) in town.models.items():
     if name.startswith(('Dancer', 'Drummer')):
         obj.location = (L.DOOR[0], L.DOOR[1], L.COURT_Z + .04)
 
-# the prayer-flag strings: one coarse mesh each, rippled by the engine's fin deformer (docs/investigations/2026-12-02-prayer-flag-spike.md)
+# the prayer-flag strings, the washing and the bunting: one coarse mesh each, rippled by the engine's fin deformer
+# (docs/investigations/2026-12-02-prayer-flag-spike.md). flags.py places every flag off the grid and gives the UVs;
+# GOMPA_FLAGS picks the variant ('printed', the default; 'jitter' and 'grid' for the comparison renders of
+# docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md).
+FLAG_VARIANT = os.environ.get('GOMPA_FLAGS', 'printed')
 FLAG_MATS = []
 for key in L.FLAG_COLOURS:
     mat = bpy.data.materials.new(key)
@@ -182,74 +189,35 @@ for key in L.FLAG_COLOURS:
     mat['wf_prelit'] = True
     mat['wf_double_sided'] = True
     FLAG_MATS.append(mat)
-for si, (x0, y0, z0, x1, y1, z1, sag) in enumerate(L.STRINGS):
-    length = math.dist((x0, y0, z0), (x1, y1, z1))
-    count = max(3, int(length / L.FLAG_PITCH))
-    verts, uvs, faces, colours = [], [], [], []
-    for f in range(count):
-        base = len(verts)
-        for r in range(3):
-            v = r / 2
-            for ci in range(2):
-                u0 = (f + .08 + ci * .84) / count
-                px, py, pz = x0 + (x1 - x0) * u0, y0 + (y1 - y0) * u0, z0 + (z1 - z0) * u0 - sag * 4 * u0 * (1 - u0)
-                verts.append((px, py, pz - L.FLAG_H * v))
-                uvs.append((u0, v))
-        for r in range(2):
-            a = base + r * 2
-            faces.append((a, a + 1, a + 3, a + 2))
-            colours.append((f + si) % 5)
-    mesh = bpy.data.meshes.new(f'String{si}')
-    mesh.from_pydata(verts, [], faces)
-    for mat in FLAG_MATS:
+printed = None
+if FLAG_VARIANT == 'printed':
+    # one index image for every prayer flag (Discus's TEXTURE_INDEXED path): fifteen designs in five colour banks,
+    # coloured by the level's palette table (flags.palette_tables(), attached to the standalone level by build.sh)
+    flag_image = bpy.data.images.new('flags.tga', width=flagtex.W, height=flagtex.H, alpha=False)
+    flag_image.pixels.foreach_set(flagtex.pixels())
+    flag_image.filepath_raw = str(HERE / 'flags.tga')
+    flag_image.file_format = 'TARGA_RAW'
+    flag_image.save()
+    printed = bpy.data.materials.new('PrayerFlag')
+    printed.use_nodes = True
+    tex = printed.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = flag_image
+    printed.node_tree.links.new(tex.outputs['Color'], printed.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    printed['wf_prelit'] = True
+    printed['wf_double_sided'] = True
+    printed['wf_indexed_palette'] = True       # the image stores exact RGB555-encoded indices
+for strand in flags.strands(FLAG_VARIANT):
+    mesh = bpy.data.meshes.new(strand.name)
+    mesh.from_pydata(strand.vertices, [], strand.faces)
+    for mat in ((printed,) if strand.printed else FLAG_MATS):
         mesh.materials.append(mat)
-    layer = mesh.uv_layers.new(name='FinWeights')
-    for poly, colour in zip(mesh.polygons, colours):
-        poly.material_index = colour
-        for li in poly.loop_indices:
-            layer.data[li].uv = uvs[mesh.loops[li].vertex_index]
+    for poly, colour in zip(mesh.polygons, strand.materials):
+        poly.material_index = 0 if strand.printed else colour
     mesh.update()
-    actor(f'String{si}', 'platform', (0, 0, 0), mesh)
-
-# washing and bunting: the same coarse fin-deformed strings; 'cloth' is square, 'pennant' a triangle
-for li, (x0, y0, z0, x1, y1, z1, sag, kind) in enumerate(L.LINES):
-    length = math.dist((x0, y0, z0), (x1, y1, z1))
-    pitch = .85 if kind == 'cloth' else .55
-    count = max(3, int(length / pitch))
-    verts, uvs, faces, colours = [], [], [], []
-    for f in range(count):
-        base = len(verts)
-        ua, ub = (f + .1) / count, (f + .9) / count
-        um = (ua + ub) / 2
-        def at(u, drop, v):
-            verts.append((x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u - sag * 4 * u * (1 - u) - drop))
-            uvs.append((u, v))
-        if kind == 'cloth':
-            h = .9
-            for r in range(3):
-                at(ua, h * r / 2, r / 2)
-                at(ub, h * r / 2, r / 2)
-            for r in range(2):
-                a = base + r * 2
-                faces.append((a, a + 1, a + 3, a + 2))
-                colours.append(0 if (f + li) % 3 else 2)
-        else:
-            at(ua, 0, 0)
-            at(ub, 0, 0)
-            at(um, .45, 1)
-            faces.append((base, base + 1, base + 2))
-            colours.append(f % 5)
-    mesh = bpy.data.meshes.new(f'Line{li}')
-    mesh.from_pydata(verts, [], faces)
-    for mat in FLAG_MATS:
-        mesh.materials.append(mat)
     layer = mesh.uv_layers.new(name='FinWeights')
-    for poly, colour in zip(mesh.polygons, colours):
-        poly.material_index = colour
-        for lp in poly.loop_indices:
-            layer.data[lp].uv = uvs[mesh.loops[lp].vertex_index]
-    mesh.update()
-    actor(f'Line{li}', 'platform', (0, 0, 0), mesh)
+    for loop in mesh.loops:
+        layer.data[loop.index].uv = strand.uvs[loop.vertex_index]
+    actor(strand.name, 'platform', (0, 0, 0), mesh)
 
 sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS, radius=88, centre_z=10, height=60,
                horizon_v=.55, dusk_source=L.DUSK_SOURCE if (HERE / L.DUSK_SOURCE).exists() else None)

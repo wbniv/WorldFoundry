@@ -5,8 +5,10 @@ pieces). The VM comparison is tests/verify_monastery_village_forth.py; the scene
 build time (wflevels/monastery_village/clearance.py, inside Blender).
 """
 import json
+import math
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -54,6 +56,11 @@ def test_bridge_meets_the_cliff_edges_and_flags_clear_the_dancers():
     lowest_flag = min(stage_flags[2], stage_flags[5]) - stage_flags[6] - layout.FLAG_H
     assert lowest_flag > layout.COURT_Z + 2.2
     assert min(stage_flags[1], stage_flags[4]) > layout.DANCE_C[1] + 2.4
+    # ... and still with the jittered, taller-or-shorter flags as built
+    flags = level_modules.load("monastery_village", "flags")
+    built = next(s for s in flags.strands() if s.name == 'String4')
+    assert min(v[2] for v in built.vertices) > layout.COURT_Z + 2.2
+
 
 
 def test_waterfall_has_a_stable_lip_and_separate_depth_layers():
@@ -141,3 +148,182 @@ def test_the_oad_is_what_the_tool_makes_from_the_oas():
         subprocess.run([str(OAS2OAD), f"--prep={PREP}", "-o", str(out), str(OAS / "monasterysettings.oas")],
                        check=True, capture_output=True, cwd=str(OAS))
         assert out.read_bytes() == (OAS / "monasterysettings.oad").read_bytes(), "regenerate it with oas2oad"
+
+# ---- prayer flags off the grid, then printed (docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md) -------------
+
+def _old_strands(layout):
+    """The flag strings exactly as generate.py built them before 2026-12-03: one fixed pitch, one size."""
+    out = {}
+    for si, (x0, y0, z0, x1, y1, z1, sag) in enumerate(layout.STRINGS):
+        length = math.dist((x0, y0, z0), (x1, y1, z1))
+        count = max(3, int(length / layout.FLAG_PITCH))
+        verts, uvs, faces, colours = [], [], [], []
+        for f in range(count):
+            base = len(verts)
+            for r in range(3):
+                v = r / 2
+                for ci in range(2):
+                    u0 = (f + .08 + ci * .84) / count
+                    px, py, pz = x0 + (x1 - x0) * u0, y0 + (y1 - y0) * u0, z0 + (z1 - z0) * u0 - sag * 4 * u0 * (1 - u0)
+                    verts.append((px, py, pz - layout.FLAG_H * v))
+                    uvs.append((u0, v))
+            for r in range(2):
+                a = base + r * 2
+                faces.append((a, a + 1, a + 3, a + 2))
+                colours.append((f + si) % 5)
+        out[f'String{si}'] = verts, uvs, faces, colours
+    for li, (x0, y0, z0, x1, y1, z1, sag, kind) in enumerate(layout.LINES):
+        length = math.dist((x0, y0, z0), (x1, y1, z1))
+        count = max(3, int(length / (.85 if kind == 'cloth' else .55)))
+        verts, uvs, faces, colours = [], [], [], []
+        for f in range(count):
+            base = len(verts)
+            ua, ub = (f + .1) / count, (f + .9) / count
+
+            def at(u, drop, v):
+                verts.append((x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u - sag * 4 * u * (1 - u) - drop))
+                uvs.append((u, v))
+            if kind == 'cloth':
+                for r in range(3):
+                    at(ua, .9 * r / 2, r / 2)
+                    at(ub, .9 * r / 2, r / 2)
+                for r in range(2):
+                    a = base + r * 2
+                    faces.append((a, a + 1, a + 3, a + 2))
+                    colours.append(0 if (f + li) % 3 else 2)
+            else:
+                at(ua, 0, 0)
+                at(ub, 0, 0)
+                at((ua + ub) / 2, .45, 1)
+                faces.append((base, base + 1, base + 2))
+                colours.append(f % 5)
+        out[f'Line{li}'] = verts, uvs, faces, colours
+    return out
+
+
+def test_the_grid_variant_is_the_old_fixed_pitch_layout_exactly():
+    layout, flags = level_modules.load("monastery_village", "layout", "flags")
+    old = _old_strands(layout)
+    for s in flags.strands('grid'):
+        assert (s.vertices, s.uvs, s.faces, s.materials) == old[s.name], s.name
+
+
+def _cord_gaps(flags, s, spec):
+    """Horizontal clear gaps between neighbours along the cord, at the cord and at the tip, from the vertices."""
+    x0, y0, _, x1, y1, *_ = spec
+    horiz = math.hypot(x1 - x0, y1 - y0)
+    along = lambda p: ((p[0] - x0) * (x1 - x0) + (p[1] - y0) * (y1 - y0)) / horiz
+    per = 3 if s.kind == 'pennant' else 6
+    rows = []
+    for k in range(len(s.pieces)):
+        vs = s.vertices[k * per:(k + 1) * per]
+        if s.kind == 'pennant':
+            rows.append(((along(vs[0]), along(vs[1])), (along(vs[2]), along(vs[2]))))
+        else:
+            rows.append(((along(vs[0]), along(vs[1])), (along(vs[4]), along(vs[5]))))
+    top = [b[0][0] - a[0][1] for a, b in zip(rows, rows[1:])]
+    tip = [b[1][0] - a[1][1] for a, b in zip(rows, rows[1:])]
+    ends = (min(min(r[0][0], r[1][0]) for r in rows), max(max(r[0][1], r[1][1]) for r in rows), horiz)
+    return top, tip, ends
+
+
+def test_flags_are_shifted_off_the_grid_seeded_and_never_overlap():
+    """Will, 2026-12-03: "the opposite of fixed, snap grids": every flag shifted a bit left or right."""
+    layout, flags = level_modules.load("monastery_village", "layout", "flags")
+    assert [s.vertices for s in flags.strands('jitter')] == [s.vertices for s in flags.strands('jitter')]
+    assert [s.vertices for s in flags.strands('printed')] == [s.vertices for s in flags.strands('jitter')]
+    specs = {f'String{i}': spec for i, spec in enumerate(layout.STRINGS)}
+    specs.update({f'Line{i}': spec[:7] for i, spec in enumerate(layout.LINES)})
+    for s in flags.strands('jitter'):
+        n = len(s.pieces)
+        shifts = [((pc.left + pc.right) / 2 - (f + .5) / n) * n for f, pc in enumerate(s.pieces)]
+        assert max(abs(d) for d in shifts) <= flags.JITTER + 1e-9, s.name
+        top, tip, (lo, hi, horiz) = _cord_gaps(flags, s, specs[s.name])
+        assert min(top) >= flags.GAP - 1e-6 and min(tip) >= flags.GAP - 1e-6, s.name   # never overlapping
+        assert lo >= 0 and hi <= horiz, s.name                                            # on the cord
+        if n >= 10:                                                                       # and not a grid any more
+            assert max(top) - min(top) > .08, (s.name, min(top), max(top))
+            assert len({round(d, 3) for d in shifts}) > n * .8, s.name
+            assert len({round(pc.height, 4) for pc in s.pieces}) > n * .8, s.name
+        for pc in s.pieces:
+            assert abs(pc.shift) <= pc.height * math.tan(math.radians(flags.LEAN)) + 1e-9
+
+
+def test_printed_flags_show_their_own_colour_bank_of_the_one_index_texture():
+    """Will, 2026-12-03: one texture with several palettes, as Discus: each flag's design is in its colour's bank."""
+    layout, flags = level_modules.load("monastery_village", "layout", "flags")
+    for s in flags.strands('printed'):
+        assert s.printed == (s.kind == 'prayer')
+        if not s.printed:
+            continue
+        for k, pc in enumerate(s.pieces):
+            uvs = s.uvs[k * 6:(k + 1) * 6]
+            left, right = uvs[0][0], uvs[1][0]
+            assert [v for _, v in uvs] == [0, 0, .5, .5, 1, 1]           # v: 0 on the cord, 1 at the tip (fin weights)
+            assert math.floor(left) == math.floor(right)                   # one whole part of u: one design, untiled
+            design = int((left - math.floor(left)) * flags.DESIGNS)
+            assert design == int((right - math.floor(right)) * flags.DESIGNS)
+            assert design % flags.BANKS == pc.colour, (s.name, k)            # the design is printed in the flag's colour
+            assert (right - left) * 3 * math.pi < .6                         # the fin twist across one flag, radians
+
+
+def test_the_palette_tables_are_whole_colour_sets_for_the_five_banks():
+    layout, flags, materials = level_modules.load("monastery_village", "layout", "flags", "materials")
+    tables = flags.palette_tables()
+    assert [n for n, _ in tables][0] == 'Traditional' and len(tables) >= 4
+    with tempfile.TemporaryDirectory() as tmp:
+        data = flags.write_palettes(Path(tmp) / 'p.bin')
+    assert data[:4] == b'DPLT' and len(data) == 8 + 768 * len(tables)
+    cloth = round((flags.CLOTH - flags.FLOOR) / (1 - flags.FLOOR) * (flags.LEVELS - 1))
+    for b, key in enumerate(layout.FLAG_COLOURS):                       # table 0's cloth is the level's flag colour
+        i = flags.BASE + b * flags.LEVELS + cloth
+        assert all(abs(c - d) <= 3 for c, d in zip(tables[0][1][3 * i:3 * i + 3], materials.COLORS[key]))
+    assert len({t for _, t in tables}) == len(tables)                   # every set differs
+
+
+def test_the_engine_facts_the_printed_flags_rely_on():
+    """The fin deformer reads v as the tip weight, so the bank must come from u; the renderer drops each triangle's
+    whole part of u; the indexed lookup fetches the nearest texel."""
+    fin = (ROOT / "wfsource/source/renderassets/fin_deform.h").read_text()
+    assert re.search(r"delay=tip\*2\.4f\+across\*([0-9.]+)f", fin)
+    material = (ROOT / "wfsource/source/gfx/material.cc").read_text()
+    case = material[material.index("case GOURAUD_SHADED|TEXTURE_MAPPED:", material.index("Material::InitPrimitive")):]
+    assert "offsetU = Scalar(offsetU.WholePart(),0);" in case[:2500]
+    backend = (ROOT / "wfsource/source/gfx/glpipeline/backend_modern.cc").read_text()
+    assert "texelFetch(u_index_palette, ivec2(hi * 8 + lo, 0), 0)" in backend
+
+
+def test_the_flag_texture_is_exact_encoded_indices_in_room0s_free_corner():
+    flags, flagtex = level_modules.load("monastery_village", "flags", "flagtex")
+    assert flagtex.W <= 512 and flagtex.H <= 512        # Room0 1024 x 1024 holds yak.tga 1024 x 512 and gompa.tga 512 x 512
+    rgb = flagtex.encoded()
+    assert rgb.shape == (flagtex.H, flagtex.W, 3)
+    assert not (rgb[..., :2] % 8).any() and (rgb[..., 2] == 8).all()   # survives RGB555; blue never zero (not black)
+    idx = flagtex.indices()
+    for c in range(flagtex.W):
+        assert idx[:, c].min() >= flags.BASE                           # 0..127 are the yak coats'
+        banks = set(((idx[:, c] - flags.BASE) // flags.LEVELS).tolist())
+        assert banks == {flagtex.bank_of_column(c)}
+
+
+def test_the_cooked_atlas_keeps_every_flag_index_in_place():
+    """As Discus's test: textile's RGB555 page holds flags.tga's exact indices, every row, in image order (cord row first,
+    the order the yak sheet's rows have too)."""
+    flags, flagtex = level_modules.load("monastery_village", "flags", "flagtex")
+    room = ROOT / "wflevels/monastery_village/Room0.tga"
+    if not room.exists() or "flags.tga" not in (room.parent / "textile.log.htm").read_text():
+        pytest.skip("build the printed level first: bash wflevels/monastery_village/build.sh")
+    tga = room.read_bytes()
+    width, height = struct.unpack_from('<HH', tga, 12)
+    assert tga[16] == 16
+    pixels = struct.unpack_from('<' + str(width * height) + 'H', tga, 18 + tga[0])
+    rows = [pixels[r * width:(r + 1) * width] for r in range(height)]   # textile's stored order, as the engine loads it
+    want = flagtex.indices()
+    index = lambda p: ((((p >> 10) & 31) << 3) | ((p >> 5) & 31)) if (p & 31) == 1 else -1
+    first = [int(v) for v in want[0]]
+    hits = [(r, c) for r in range(height) for c in range(width - flagtex.W + 1)
+            if index(rows[r][c]) == first[0] and [index(p) for p in rows[r][c:c + flagtex.W]] == first]
+    assert len(hits) == 1, f'flags.tga first row found {len(hits)} times in Room0'
+    r0, c0 = hits[0]
+    for r in range(flagtex.H):
+        assert [index(p) for p in rows[r0 + r][c0:c0 + flagtex.W]] == [int(v) for v in want[r]], r

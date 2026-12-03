@@ -17,6 +17,8 @@ parser.add_argument('times',nargs='+',metavar='HH:MM:SS')
 parser.add_argument('--still',action='store_true')
 parser.add_argument('--engine',type=Path,default=ROOT/'engine/wf_game')
 parser.add_argument('--port',type=int,default=17981)
+parser.add_argument('--level',type=Path,default=ROOT/'wflevels/monastery_village-standalone.iff',
+                    help='the standalone level to run (default: the built one)')
 args=parser.parse_args()
 args.out=args.out.resolve()
 args.out.mkdir(parents=True,exist_ok=True)
@@ -24,7 +26,7 @@ for i,stamp in enumerate(args.times):
     path=args.out/(stamp.replace(':','-')+('-still' if args.still else '')+'.png')
     port=args.port+i
     env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
-    cmd=[str(args.engine.resolve()),'-L'+str(ROOT/'wflevels/monastery_village-standalone.iff'),
+    cmd=[str(args.engine.resolve()),'-L'+str(args.level.resolve()),
          '-rate20','-width=1280','-height=720','--property=MonasterySettings.Show framerate=1',
          '--vram-width=4096','--vram-height=2048',   # room for the skydome textures
          '--vram-slot-width=1024','--vram-slot-height=1024','--vram-perm-width=1024','--vram-perm-height=1024',
