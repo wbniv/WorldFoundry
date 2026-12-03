@@ -428,3 +428,17 @@ Before (the old pair gait, rendered on the new meshes) and after, the caravan ya
 The ten extra leg actors (five yaks, two more models each) cost about 0.1 ms of CPU a frame; the triangle count is the same (the same leg meshes, four models instead of two). The memory figure is lower than last time, which is run-to-run spread, not a saving. One window in the run held only 122 frames (the earlier runs' lowest was 187), and GPU time is not measured, so the gate is judged on the CPU profile: **Gate 2: PASS**, well inside the German village's 19.6 ms and 156 MB.
 
 Open: the yak legs are rigid columns pivoting at the hip (no knee), and the villagers and herder keep their simpler walk.
+
+### Yak gait study (2026‑12‑03)
+
+Will: "make a new 'study' by placing the camera and recording". [`wflevels/yak_gait_study/`](../../wflevels/yak_gait_study/README.md) is a standalone study level ([plan](2026-12-03-yak-gait-study.md)): the lead caravan yak (`CaravanYak0`, the village's own meshes and yak sheet) walks on a striped ground in a seamless 14.4 s loop, posed by the village's own `timeline.yak_legs` through a one-programme zForth director (VM-checked against the reference). A tracking camera films it side-on, then three-quarter front, low enough to see the hooves under the fur skirt. Each frame is its own engine run with the clock frozen at that instant (the wall clock cannot be stepped), so the video is the director's exact pose at 20 fps.
+
+[Video, both shots, 28.8 s](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4) · [GIF, one side-on cycle, looping](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-side.gif)
+
+![The yak side-on at eight eighths of a gait cycle (engine frames)](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-strip.png)
+
+![The hoof band below the skirt at each eighth of a cycle, stacked top to bottom](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-hooves.png)
+
+![Three-quarter front shot (engine frame)](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-three-quarter.png)
+
+**Found:** a planted hoof slides forward about **24 cm** over the ground each step (`python3 wflevels/yak_gait_study/gait.py` reports 23.9 cm for every leg). In a half cycle of stance the body walks half a stride (75 cm) but the hip swing carries the hoof back only 2 × 0.6 m × sin(0.07 rev) = 51 cm. Two ways to plant the feet, for Will to choose: a wider swing (`GAIT` about 0.107 rev, 38° each way) or a shorter stride (`STRIDE` about 1.02 m, so the legs move faster for the same walking speed). Not changed here.

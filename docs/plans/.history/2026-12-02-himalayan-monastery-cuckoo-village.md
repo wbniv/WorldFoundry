@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/8faa3d1c8) | Gompa: repack the bundle with independent yak legs; plan results and cast1 cost |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/557dc24af) | Gompa plan: close second yak shot, fur volume, the V fix, cast1 cost |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/c8be43f76) | Gompa: the hour call pushes the camera in on the stable yak |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1c90546c3) | Gompa plan: the yaks as the stars, before and after, cast1 numbers |
@@ -16,6 +17,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+8faa3d1c8	author	Will Norris
+8faa3d1c8	added	22
+8faa3d1c8	deleted	0
+8faa3d1c8	files	1
+8faa3d1c8	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 557dc24af	author	Will Norris
 557dc24af	added	33
 557dc24af	deleted	0

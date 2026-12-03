@@ -1,0 +1,20 @@
+{
+  "indices": {
+    "Level": 1,
+    "Room": 2,
+    "Director": 3,
+    "Player": 4,
+    "Camera": 5,
+    "LookAt": 6,
+    "cs_wide": 7,
+    "Ambient": 8,
+    "Sun": 9,
+    "Sky": 10,
+    "Ground": 11,
+    "CaravanYak0": 12,
+    "CaravanYak0LegsFL": 13,
+    "CaravanYak0LegsFR": 14,
+    "CaravanYak0LegsRL": 15,
+    "CaravanYak0LegsRR": 16
+  }
+}

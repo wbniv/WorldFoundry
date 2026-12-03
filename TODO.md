@@ -271,6 +271,7 @@
 
 ## Done
 
+- ✅ 2026-12-03 — [yak-gait-study] Study level filming Gompa's four-leg yak walk in the engine; mp4, GIF, strips. See [plan](docs/plans/2026-12-03-yak-gait-study.md).
 - ✅ 2026‑12‑02 — [lantern-bridge] Chinese water-town clock built, deployed in 3D Clocks (cast1, tablet, Pixel), all six acceptance checks pass. See [plan](docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md).
 - ✅ 2026-12-02 — [tablet-installs] Clocks, Aquarium (`J‑1fd8de953219`) and Seahorse Grid (`J‑5c495dfed65a`) installed and launch-verified on the tablet.
 - ✅ 2026-12-01 — [dutch-skydome] Tulpenkade day/night polder skydome. See [plan](docs/plans/2026-11-24-dutch-cuckoo-village.md).
