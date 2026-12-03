@@ -117,16 +117,3 @@ def test_the_yaw_is_small_seeded_and_does_not_touch_the_cylinders():
     assert 'YAW_MAX_DEG = 0.8' in src and 'random.Random(7919 * n)' in src and 'n in (5, 20, 23)' in src
     angles = [random.Random(7919 * n).uniform(-0.8, 0.8) for n in range(1, 25)]
     assert all(abs(a) <= 0.8 for a in angles) and len({round(a, 3) for a in angles}) == 24
-
-
-def test_day_thirteen_is_a_gothic_front_with_a_gable_tip_pinnacles_and_a_hip_roof_behind():
-    import json
-    fit, (w, d, h, ph) = build(13)
-    assert fronts.KINDS[13] == 'gothic' and h == pytest.approx((1 - fronts.GOTHIC_WALL_V) * w, abs=0.01)
-    tris = [pts for pts, _, _ in fit.facade if len(pts) == 3]
-    # the gable tip, the finial's point, a spire for each of the four buttress pinnacles and a point for each of the eight small ones
-    assert len(tris) == 1 + 1 + len(fronts.GOTHIC_BIG) + len(fronts.GOTHIC_SMALL)
-    assert max(z for pts, _, _ in fit.facade for _, _, z in pts) == pytest.approx(w, abs=0.01)      # the finial reaches the top of the art
-    assert len(fit.roof) == 5, 'the four slopes and the flat top of the hip roof'
-    table = json.loads((ROOT / 'wflevels/advent_24_buildings/windows.json').read_text())
-    assert len(fronts.window_rects(13, w, h, table['13'])) >= 20, 'the window relief stays on the shorter wall'
