@@ -333,24 +333,71 @@ MEDALLION = {1: (0.5, 0.5, 0.2), 2: (0.5, 0.42, 0.11), 3: (0.5, 0.42, 0.15), 4: 
              22: (0.5, 0.50, 0.10), 24: (0.5, 0.45, 0.18)}
 
 
-def medallion_z(n: int, W: float, wall_h: float) -> float:
-    """The height above the ground of door n's medallion centre."""
-    u, v, _ = MEDALLION[n]
-    kind = KINDS[n]
+def z_of_v(n: int, W: float, wall_h: float, v: float) -> float:
+    """The height above the ground of art row v (0 top, 1 bottom) on door n's front, as the facade faces map it."""
+    kind = KINDS.get(n)
     if kind == 'gable_end':
         eave = EAVE_V[n]
         return wall_h + (eave - v) * wall_h / (1 - eave)
-    if kind in ('stepped', 'cross_gable'):
-        return (1 - v) * W
-    if kind == 'mansard':
-        return (1 - v) * W
-    if kind in ('pagoda', 'gatehouse'):
+    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse'):
         return (1 - v) * W
     if kind == 'arched':
         return (1 - v) / (1 - 0.15) * wall_h
     if kind == 'domes' and n in TOP_V:
         return (1 - v) * W
     return (1 - v) * wall_h                                          # the art covers the whole wall
+
+
+def medallion_z(n: int, W: float, wall_h: float) -> float:
+    """The height above the ground of door n's medallion centre."""
+    return z_of_v(n, W, wall_h, MEDALLION[n][1])
+
+
+# ---- window relief (Phase 2): frames, reveals and sills around the painted windows, found by trace_windows.py
+RELIEF_DEPTH, RELIEF_FRAME = 0.07, 0.06
+
+
+def window_rects(n: int, W: float, wall_h: float, table) -> List[Tuple[float, float, float, float]]:
+    """World (x0, x1, z0, z1) of each window of door n that sits on the wall and has a believable size."""
+    out = []
+    for u0, v0, u1, v1 in table:
+        x0, x1 = (u0 - .5) * W, (u1 - .5) * W
+        z1, z0 = z_of_v(n, W, wall_h, v0), z_of_v(n, W, wall_h, v1)
+        if z0 < 0.15 or z1 > wall_h - 0.1 or not (0.3 <= x1 - x0 <= 2.4) or not (0.4 <= z1 - z0 <= 3.2):
+            continue
+        out.append((x0, x1, z0, z1))
+    return out
+
+
+def relief(rects, fy: float):
+    """Faces (points, outward) of a shallow frame, reveal and sill around each rectangle, on the front plane y = fy."""
+    t, f = RELIEF_DEPTH, RELIEF_FRAME
+    y0, y1 = fy - t, fy                               # the front of the relief and the wall
+    faces = []
+    for x0, x1, z0, z1 in rects:
+        q = lambda pts, out: faces.append((pts, out))
+        X0, X1, Z0, Z1 = x0 - f, x1 + f, z0 - f, z1 + f
+        # the frame ring, seen from the front
+        q([(X0, y0, z1), (X1, y0, z1), (X1, y0, Z1), (X0, y0, Z1)], (0, -1, 0))        # top bar
+        q([(X0, y0, Z0), (X1, y0, Z0), (X1, y0, z0), (X0, y0, z0)], (0, -1, 0))        # bottom bar
+        q([(X0, y0, z0), (x0, y0, z0), (x0, y0, z1), (X0, y0, z1)], (0, -1, 0))        # left bar
+        q([(x1, y0, z0), (X1, y0, z0), (X1, y0, z1), (x1, y0, z1)], (0, -1, 0))        # right bar
+        # the outside of the frame
+        q([(X0, y0, Z1), (X1, y0, Z1), (X1, y1, Z1), (X0, y1, Z1)], (0, 0, 1))
+        q([(X0, y0, Z0), (X0, y1, Z0), (X0, y1, Z1), (X0, y0, Z1)], (-1, 0, 0))
+        q([(X1, y0, Z0), (X1, y0, Z1), (X1, y1, Z1), (X1, y1, Z0)], (1, 0, 0))
+        # the reveal: the inside faces of the opening
+        q([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, -1))
+        q([(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], (0, 0, 1))
+        q([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], (1, 0, 0))
+        q([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], (-1, 0, 0))
+        # the sill: a slab below the frame that projects a little further
+        sx0, sx1, sz0, sz1, sy = X0 - 0.08, X1 + 0.08, Z0 - 0.07, Z0, fy - 0.12
+        q([(sx0, sy, sz0), (sx1, sy, sz0), (sx1, sy, sz1), (sx0, sy, sz1)], (0, -1, 0))
+        q([(sx0, sy, sz1), (sx1, sy, sz1), (sx1, y1, sz1), (sx0, y1, sz1)], (0, 0, 1))
+        q([(sx0, sy, sz0), (sx0, y1, sz0), (sx0, y1, sz1), (sx0, sy, sz1)], (-1, 0, 0))
+        q([(sx1, sy, sz0), (sx1, sy, sz1), (sx1, y1, sz1), (sx1, y1, sz0)], (1, 0, 0))
+    return faces
 
 
 def fit(n: int, W: float, d: float, wall_h: float) -> Fit:

@@ -192,6 +192,7 @@ def looks_run(args, fails):
         for i, name in enumerate(forth.LOOK_FIELDS):
             got = (int(r.value(L.VIS_LOOK0 + i)), int(r.value(L.VIS_LOOK_PLAIN0 + i)))
             expect(fails, f'{name} = {want}: (textured, plain)', got, (want, 1 - want))
+        expect(fails, f'{forth.DETAIL_FIELD} = {want}: cell', int(r.value(L.VIS_DETAIL)), want)
         lit = [d for d in range(24) if int(r.value(L.VIS_WINDOWS0 + d)) == 1]
         expect(fails, 'some building has its windows lit on 12 December', bool(lit), True)
         for d in lit[:3]:

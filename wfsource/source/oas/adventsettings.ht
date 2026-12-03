@@ -28,6 +28,7 @@
     int32 Woodsidetexture;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Plastersidetexture;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Paintedfacades;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Buildingdetail;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 };

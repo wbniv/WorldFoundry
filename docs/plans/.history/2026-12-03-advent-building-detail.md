@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/136b7635f) | Advent: triangle cap 38 000 (the device cannot load more than about 42 000); probe results in the plan |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9961f5271) | Plan: fitted fronts measured on cast1 at 44.8 fps |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/64ea7af35) | Advent: fitted fronts for 18 of the 24 buildings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c48ce2945) | Plan: one Building detail checkbox for all the additions |
@@ -7,6 +8,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+136b7635f	author	Will Norris
+136b7635f	added	2
+136b7635f	deleted	2
+136b7635f	files	1
+136b7635f	body	cast1 baseline 44.8 fps, +10 000 triangles 40.4, +20 000 triangles 40.1; a 53 700 triangle build dies at load. The desktop\nengine with Android's 64 MB heap reproduces it (41 200 run, 43 700 die: Lmalloc out of memory, Named Room #0). The room pool\nholds about 136 bytes a triangle. The old assert of 60 000 would have let a build through that cannot start.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 9961f5271	author	Will Norris
 9961f5271	added	1
 9961f5271	deleted	1

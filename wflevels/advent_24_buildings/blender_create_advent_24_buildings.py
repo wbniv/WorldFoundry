@@ -29,6 +29,7 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import fronts  # noqa: E402
+WINDOWS = json.loads((HERE / 'windows.json').read_text())   # trace_windows.py: every painted window, in art coordinates
 import layout as L  # noqa: E402
 import buildings  # noqa: E402
 import surprises  # noqa: E402
@@ -467,6 +468,16 @@ for n in range(1, 25):
     for wx, bottom, left_depth, right_depth in windows:
         window_face(plain['facades'] if full_art else g, wx, bottom, left_depth, right_depth, .03, DARK)
     platform(f'Building{n:02}', g)
+    if full_art and n not in (5, 20, 23) and str(n) in WINDOWS:
+        # Building detail (one Level Settings checkbox): shallow frames, reveals and sills around the painted windows
+        rects = fronts.window_rects(n, w, h, WINDOWS[str(n)])
+        if rects:
+            frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
+                     tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))
+            dg = Geo()
+            for pts, outward in fronts.relief(rects, -d / 2):
+                dg.face([(x + px, y + py, z + pz) for px, py, pz in pts], frame, outward=outward)
+            platform(f'Detail{n:02}', dg, vis=L.VIS_DETAIL)
     if facade_pair:
         # Paired layers occupy the same surface; the lit one takes the same
         # visibility mailbox as the building's ordinary illuminated windows.
@@ -806,13 +817,15 @@ if TRI_PROBE:
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')
 look_start = dict(zip(L.LOOKS, forth.LOOK_DEFAULTS))       # the texture checkboxes' own defaults; ADVENT_LOOKS overrides them
+look_start['detail'] = 1                                    # and Building detail, key 'detail'
 for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
     key, _, value = item.partition('=')
     assert value in ('0', '1') and (key == 'all' or key in look_start), f'ADVENT_LOOKS: {item!r}'
     look_start.update({k: int(value) for k in (look_start if key == 'all' else [key])})
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if os.environ.get('ADVENT_SHOW_FPS') == '1' else 0,
                                                  'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
-                                                 **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)}})
+                                                 **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)},
+                                                 forth.DETAIL_FIELD: look_start['detail']})
 actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))

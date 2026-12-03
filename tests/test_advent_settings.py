@@ -65,3 +65,18 @@ def test_each_look_has_a_textured_actor_and_a_plain_twin_in_the_built_level():
     for key in L.LOOKS:
         assert textured[key] in names, key
         assert f'Plain_{key}' in names, key
+
+
+def test_building_detail_is_one_default_on_live_checkbox_with_its_own_cell():
+    """One checkbox switches the window relief and every later modelled extra (Will, 2026-12-03)."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'wflevels/advent_24_buildings'))
+    import forth
+    import layout as L
+    oas = ROOT / 'wfsource/source/oas'
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    data = json.loads(subprocess.check_output([catalog, oas / 'adventsettings.oad'], text=True))
+    field = {f['key']: f for f in data['fields']}[forth.DETAIL_FIELD]
+    assert (field['kind'], field['default'], field['live'], field['index']) == ('Bool', 1, True, forth.DEFAULT_FIELDS[forth.DETAIL_FIELD])
+    taken = set(range(L.VIS_LOOK0, L.VIS_LOOK0 + len(L.LOOKS))) | set(range(L.VIS_LOOK_PLAIN0, L.VIS_LOOK_PLAIN0 + len(L.LOOKS)))
+    assert L.VIS_DETAIL not in taken and L.VIS_DETAIL not in range(L.VIS_FACADE_LIT0, L.VIS_PLAIN_WIN0 + 24)

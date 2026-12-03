@@ -31,8 +31,9 @@ C_AMBIENT, C_DRIFT, C_LIGHTS, C_PACE = range(L.C_TMP0 + 34, L.C_TMP0 + 38)
 LOOK_FIELDS = ('Terrace snow texture', 'Terrace stone texture', 'River ice texture', 'Bank snow texture', 'Roof texture',
                'Wood side texture', 'Plaster side texture', 'Painted facades')
 LOOK_DEFAULTS = (1, 0, 1, 1, 1, 1, 1, 1)
+DETAIL_FIELD = 'Building detail'      # one checkbox for every modelled extra (window relief and, later, the awning and the pagoda skirts)
 DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133,
-                  **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}}
+                  **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}, DETAIL_FIELD: 142}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed
@@ -115,6 +116,7 @@ def look_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     steps = [f"{ix['AdventSettings']} {fields[name]} property@ if else drop {default} then "
              f"dup {L.VIS_LOOK0 + i} av! 1 swap - {L.VIS_LOOK_PLAIN0 + i} av!"
              for i, (name, default) in enumerate(zip(LOOK_FIELDS, LOOK_DEFAULTS))]
+    steps.append(f"{ix['AdventSettings']} {fields[DETAIL_FIELD]} property@ if else drop 1 then {L.VIS_DETAIL} av!")
     face = L.LOOKS.index('facades')
     for d in range(1, 25):      # a door's lit windows are the painted lit layer with the facades on, the plain windows off
         lit = L.VIS_WINDOWS0 + d - 1

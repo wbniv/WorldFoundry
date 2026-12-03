@@ -15,6 +15,7 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Wood side texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Timber on the sides of the chalet and the cottage and the lodge")
     TYPEENTRYINT32(Plaster side texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Plaster on the sides of the plastered buildings")
     TYPEENTRYINT32(Painted facades,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Painted fronts with lit windows (off: plain windows)")
+    TYPEENTRYINT32(Building detail,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Relief around the windows and the other modelled extras (costs frames)")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

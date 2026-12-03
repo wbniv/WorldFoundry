@@ -66,3 +66,20 @@ def test_day_seven_has_a_cross_gable_on_a_slate_roof():
     assert sum(1 for pts, _ in fit.roof if len(pts) == 3) == 2, 'the two cross-gable slopes'
     ridge = max(z for pts, _ in fit.roof for _, _, z in pts)
     assert ridge == pytest.approx(w, abs=0.01)
+
+
+def test_window_relief_stays_shallow_on_the_wall_and_inside_the_budget():
+    import json
+    table = json.loads((ROOT / 'wflevels/advent_24_buildings/windows.json').read_text())
+    total = 0
+    for n in range(1, 25):
+        if n in (5, 20, 23):
+            continue
+        w, d, h, _ = L.BODY[n]
+        rects = fronts.window_rects(n, w, h, table[str(n)])
+        for x0, x1, z0, z1 in rects:
+            assert abs(x0) <= w / 2 and abs(x1) <= w / 2 and 0.15 <= z0 < z1 <= h - 0.1
+        faces = fronts.relief(rects, -d / 2)
+        assert all(-d / 2 - 0.13 <= y <= -d / 2 + 1e-9 for pts, _ in faces for _, y, _ in pts), 'relief must stay within 0.12 m of the wall'
+        total += 2 * len(faces)
+    assert 5000 <= total <= 11000, total          # the plan's budget for window relief is about 10 000 triangles
