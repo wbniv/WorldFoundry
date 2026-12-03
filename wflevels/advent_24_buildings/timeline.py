@@ -209,14 +209,15 @@ class App:
         wide = self.phase in (L.PH_WIDE, L.PH_SHAKE)
         for bit in self.hold:
             self.hold[bit] = f32(self.hold[bit] + dt) if (raw & bit and wide and self.control) else 0.0
-        on = {bit: 1.0 if h >= L.HOLD_START else 0.0 for bit, h in self.hold.items()}
+        on = {bit: L.smooth((h - L.HOLD_START) / L.HOLD_RAMP) for bit, h in self.hold.items()}     # eased in: no jerk when a hold starts
         self.az = f32(max(-L.STEER_AZ_MAX, min(L.STEER_AZ_MAX, self.az + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.STEER_AZ_RATE * dt)))
         self.dist = f32(max(L.STEER_D_MIN, min(L.STEER_D_MAX, self.dist + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.STEER_D_RATE * dt)))
-        steering = any(on.values())
+        steering = any(v > 0 for v in on.values())
         self.ret = 0.0 if (steering or not wide) else f32(self.ret + dt)
-        if self.ret >= L.RETURN_DELAY:
-            self.az = f32(self.az - max(-L.RETURN_AZ_RATE * dt, min(L.RETURN_AZ_RATE * dt, self.az)))
-            self.dist = f32(self.dist - max(-L.RETURN_D_RATE * dt, min(L.RETURN_D_RATE * dt, self.dist)))
+        g = L.smooth((self.ret - L.RETURN_DELAY) / L.RETURN_RAMP)                # the glide back eases in too
+        if g > 0:
+            self.az = f32(self.az - max(-L.RETURN_AZ_RATE * g * dt, min(L.RETURN_AZ_RATE * g * dt, self.az)))
+            self.dist = f32(self.dist - max(-L.RETURN_D_RATE * g * dt, min(L.RETURN_D_RATE * g * dt, self.dist)))
         self.idle = 0.0 if (raw or not wide) else f32(self.idle + dt)
         active = math.fmod(math.fmod(sod, 3600.0), L.TOUR_PERIOD) < L.TOUR_LEN
         target = 1.0 if (self.mode == L.CAM_TOUR and active and self.idle >= L.APP_IDLE and wide) else 0.0

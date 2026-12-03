@@ -189,7 +189,7 @@ def looks_run(args, fails):
     """A review level whose texture checkboxes all start at args.looks (0 or 1): the director's cells follow them."""
     import forth
     want = args.looks
-    r = Run('looks', '2026-12-12T18:00:00', args.out, f'looks-{want}', args.size)
+    r = Run('looks', f'2026-12-12T{os.environ.get("ADVENT_CLOCK", "18:00:00")}', args.out, f'looks-{want}', args.size)   # ADVENT_CLOCK=18:00:54 puts the orbit on the other side
     try:
         r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
         r.wait_wall(1.0, 'a second')

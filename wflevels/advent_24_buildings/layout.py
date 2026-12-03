@@ -104,6 +104,7 @@ STEER_AZ_RATE = 15.0 / 360.0                          # revolutions a second
 STEER_D_MIN, STEER_D_MAX, STEER_D_RATE = -36.0, 12.0, 9.0   # metres from the usual distance (22 m to 70 m), metres a second
 STEER_TILT = 0.3                                      # metres of eye height per metre of dolly: coming in lowers the eye
 RETURN_DELAY, RETURN_AZ_RATE, RETURN_D_RATE = 4.0, 12.0 / 360.0, 7.0   # after release: seconds, then the glide back
+HOLD_RAMP, RETURN_RAMP = 0.6, 1.0                     # the steer and the glide back ease in over these many seconds (no jerk at the start)
 
 
 # ---------------------------------------------------------------- mailbox cells (the level's user mailboxes)

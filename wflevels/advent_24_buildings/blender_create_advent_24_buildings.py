@@ -383,8 +383,10 @@ for n in range(1, 25):
                       'glass': hexrgb('#9cc2b4'), 'slate': hexrgb('#3d4a68')}[key]
             if side_key and key == 'wall' and abs(outward[0]) == 1 and outward[2] == 0 and abs(pts[0][2]) < 1e-6 and max(p[2] for p in pts) == fit.wall_h:
                 plain[side_key].face(shift(pts), colour, outward=outward)       # the side walls take the wood or plaster texture
-                (wood_sides if side_key == 'wood_sides' else plaster_sides).append(rot(
-                    [(px + (.01 if outward[0] > 0 else -.01), py, pz) for px, py, pz in shift(pts)]))
+                side = rot([(px + (.01 if outward[0] > 0 else -.01), py, pz) for px, py, pz in shift(pts)])
+                if sum(a * b for a, b in zip(normal_of(side), rot_dir(outward))) < 0:
+                    side.reverse()                           # wound outward: the left wall was culled from outside before the orbit showed it
+                (wood_sides if side_key == 'wood_sides' else plaster_sides).append(side)
             else:
                 g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
