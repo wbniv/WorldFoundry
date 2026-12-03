@@ -1,6 +1,6 @@
 # Cloudgate Gompa: a layout that follows the concept, and paths that go somewhere
 
-**Status: plan for review, 2026‑12‑03 (second round).** A 3D placeholder-block mockup of the new layout (layout 2) is in [the bundle](2026-12-03-gompa-layout-and-paths/layout-3d.html), with its path network, an hour of traffic, three live settings and fourteen checks that all pass. Nothing in the level has changed yet. Parent plan: [Cloudgate Gompa](2026-12-02-himalayan-monastery-cuckoo-village.md).
+**Status: built on PC, 2026‑12‑03; cast1 profile and packing still to do (phase E).** Will passed the review round on dispatch; the decisions below are final. Layout 2 is in the level: phases B to D are done and the fourteen checks now run on the level's own `layout.py` (see [Built](#built) and [Verification](#verification)). The 3D mockup is in [the bundle](2026-12-03-gompa-layout-and-paths/layout-3d.html). Parent plan: [Cloudgate Gompa](2026-12-02-himalayan-monastery-cuckoo-village.md).
 
 Will, 2026‑12‑03, first round:
 
@@ -25,6 +25,42 @@ Second round, on the first mockup:
 | The number of prayer wheels | a level setting, 0 to 500 | default 108: [Prayer wheels](#prayer-wheels-and-the-prayer-wheels-setting) |
 
 [![Concept art, layout 2 from the fitted Still camera, and the shipped layout](2026-12-03-gompa-layout-and-paths/compare-concept.png)](2026-12-03-gompa-layout-and-paths/layout-3d.html)
+
+## Built
+
+[![Before and after: the shipped front view and the fitted Still view, by day and at 21:40](2026-12-03-gompa-layout-and-paths/engine-still.png)](2026-12-03-gompa-layout-and-paths/engine-still.png)
+
+Every frame on this page marked "engine" is the real `wf_game` (container-built Release) under Xvfb in the Linux container, clock frozen, settings set with `--property` exactly as the Level Settings form sets them (`capture.py --set`).
+
+**One source of numbers.** `newlayout.py` moved into the level as [`layout.py`](../../wflevels/monastery_village/layout.py) (the monastery top kept its coordinates), and the mockup's routes and timetable moved into [`paths.py`](../../wflevels/monastery_village/paths.py). The mockup now reads both ([`newlayout.py`](2026-12-03-gompa-layout-and-paths/newlayout.py) is a two-line shim; the shipped layout is frozen in [`shipped_layout.py`](2026-12-03-gompa-layout-and-paths/shipped_layout.py) for its comparison views). Rebuilding the mockup after the move gave a byte-identical `layout-3d.html` and `checks.json`.
+
+**Walkers as tables.** The director is still one clockexpr programme compiled to zForth from [`timeline.py`](../../wflevels/monastery_village/timeline.py). Each walker is a distance `s` along its route, a function of the time in the quarter; the route itself is a table in the zForth dictionary (rows of `s, x, y, z, heading`), looked up with two new clockexpr operations, `tseg` and `tval` ([`clockexpr.py`](../../wflevels/clock_common/clockexpr.py); a row costs 25 bytes where an `ite` chain cost about 75 a vertex per axis). Tunnels and the road beyond keep only their ends, with their true lengths; the bridge is kept as its chord and its sag is added from x. A heading turns linearly over 0.7 m either side of each corner. The caravan backs out of its stall while turning round, over its first 2 m. Rejected: one `ite` chain per vertex and axis (the first attempt): with ten house routes per villager it would have overrun the 128 KB dictionary.
+
+**What is drawn.** One visibility cell per walker (the caravan's four have their own, `CARAVAN_CELLS`), set from the route's visible stretches by the portal rule of `paths.visible_spans`. No walker or leg is ever written a scale. A villager or the pack yak sets out only if daylight is above 0.3 at the trip's start, and is never cut part-way.
+
+**Settings.** `MonasterySettings` gained three fields ([`monasterysettings.oas`](../../wfsource/source/oas/monasterysettings.oas); `.ht` and `.oad` regenerated; the phone's capabilities by `build.sh`): **Houses** 0 to 24, default 14; **Prayer wheels** 0 to 500, default 108; **Cloud sea** Translucent or Opaque, default Translucent. The director reads them; `MonasterySettings::update` is unchanged (no engine logic changed, only the generated header). Houses and wheels switch whole sites through one cell each (`HOUSE_CELL0` 1520, `LIT_CELL0` 1550, `WHEEL_CELL0` 1000), set by a new clockexpr `cells_below` statement (one zForth loop). The houses are four shared meshes and the 500 wheels one shared mesh (86 triangles), placed as actors with a heading, so the level gains one `.iff` per shape, not per site.
+
+[![Houses 0, 14 and 24 in the Still view, and 24 at night](2026-12-03-gompa-layout-and-paths/engine-houses.png)](2026-12-03-gompa-layout-and-paths/engine-houses.png)
+
+[![Prayer wheels 0, 108 and 500 from Journey stop 4](2026-12-03-gompa-layout-and-paths/engine-wheels.png)](2026-12-03-gompa-layout-and-paths/engine-wheels.png)
+
+**Prayer wheels turn when passed.** A wheel rests at a whole turn; each time a villager comes within 1 m (found exactly, segment by segment, along every route a villager can take) it makes one clockwise turn eased over 3.5 s. Passes are timed from the villager's arrival at (or departure from) the stair foot, which the routes below it share, so one term serves every house whose route goes by; a pass within 3.5 s of the last is the same pass. 208 of the 500 wheels are ever passed, with 308 pass terms in all; the others are never written.
+
+[![Cloud sea: Translucent and Opaque, the Still view and the bridge view](2026-12-03-gompa-layout-and-paths/engine-cloud.png)](2026-12-03-gompa-layout-and-paths/engine-cloud.png)
+
+**Cloud sea.** Translucent shows two mist layers (opacity 0.42) and the opaque floor 6 m below; Opaque shows one sea at the cloud top. The cloud top is 26 m below the courtyard, so from the Still view and the bridge view the two differ only in the bottom fifth of the picture (above): on the TV it may be hard to tell them apart. Will picks the default on the TV (phase E).
+
+[![The Journey: the terraces, the stair, the stable and chorten, the bridge view with the gatehouse door, the hour call, night](2026-12-03-gompa-layout-and-paths/engine-journey.png)](2026-12-03-gompa-layout-and-paths/engine-journey.png)
+
+**Changed from the plan.**
+
+- ~~A Houses change while the level runs applies from the next trip~~: the director is a pure function of the clock and the settings, with no memory, so a villager out on a trip when Houses changes takes the new count's house at once (it can jump). Doing it as planned needs state the reference model cannot compare frame by frame.
+- `stepUp=>5` is **not** on the Prayer wheels field yet: [Slider steps up and down](2026-12-03-slider-up-down-steps.md) is still in flight in its own worktree, and today's `oas2oad` would reject it. Add it when that lands (one line).
+- The OAS help texts lost their commas (the preprocessor splits on them; `test_help_text_has_no_commas…`).
+- Washing lines and bunting hang between houses 6 and 10, 2 and 10, 11 and 12, each shown with the later house.
+- The waterfall moved to the crag on the pillar's front (x 20.6), the water wheel beside it; the summit plume to the far pinnacle.
+
+**Cost.** Town triangles 46 168 (shipped, all drawn) to 90 416 (all placed); about 55 900 drawn at the defaults (14 houses, 108 wheels) and 90 100 at Houses 24 and Prayer wheels 500. Actors 157 to 683 (500 of them wheels, 48 houses and their lit windows). Draw calls at the defaults: about 100 more than shipped (78 more wheels, 14 houses, 14 lit-window sets at night); at the limits about 500 more. The translucent cloud adds two alpha-blended discs over the lower part of the screen (up to about a fifth of 1080p in the views above) on top of the opaque floor. The director: 789 statements (627 shipped), 28 tables of 607 rows, 74 KB of the 128 KB dictionary (48 KB shipped), 55 KB left in the verifier's VM (the engine's own constants take some of that). Not measured on cast1: that is phase E.
 
 ## What is wrong with the shipped level
 
@@ -55,7 +91,7 @@ The concept art from the parent plan: the monastery on top of a sheer pillar, th
 
 It is generated, not hand-written: [`newlayout.py`](2026-12-03-gompa-layout-and-paths/newlayout.py) holds every number of layout 2 (rock, terrace pieces, 24 house sites, lanes and steps, walls and boulders, stair, bridge, tunnel, well, stalls, chorten, 500 wheel slots, path graph, walkers, timetable, cameras). [`build_mockup.py`](2026-12-03-gompa-layout-and-paths/build_mockup.py) turns it into blocks and prisms, routes and timed trips, runs the checks and writes the page and `checks.json`. [`capture.py`](2026-12-03-gompa-layout-and-paths/capture.py) renders every PNG here from the live page; each capture waits on the page's own frame-ready promise, not a delay. The monastery top (courtyard, hall, tower, dial, doors, horns, dance ring, the stable yak's home) is imported from the shipped `layout.py` and does not move.
 
-The checks, all passing:
+The checks, all passing (since 2026‑12‑03 on the level's own `layout.py`; the raw output is under [Verification](#verification) step 1):
 
 | # | Check | Result |
 |---|---|---|
@@ -295,21 +331,103 @@ flowchart TD
   D --> E["E. cast1 profile at the limits;<br/>Will judges the cloud sea; pack and deploy"]
 ```
 
-- **A. Review.** Will approves the organic village, the wheel placement and the paths. The Houses field, the Cloud sea setting, the Prayer wheels range and the bridge view are already decided (see [Decisions](#decisions)).
-- **B. Grey-box.** Port the numbers to `layout.py` and build the level with plain blocks. Gate: the PC Still view matches `compare-concept.png`'s layout 2 panel.
-- **C. Paths and timetable.** Implement the graph, the portals, the kora and the timetable in the reference model and the director. Gate: the new test passes; an hour on PC shows no scaling and no walker popping in the open.
-- **D. Settings and cameras.** The three fields, live changes, wheels turning on a pass, Journey stops. Gate: on PC, Houses changes live at 0, 1, 14 and 24 and Prayer wheels at 0, 108, 250 and 500, with stable placement; Cloud sea switches both ways.
+- ~~**A. Review.** Will approves the organic village, the wheel placement and the paths. The Houses field, the Cloud sea setting, the Prayer wheels range and the bridge view are already decided (see [Decisions](#decisions)).~~ (passed on dispatch, 2026‑12‑03)
+- ~~**B. Grey-box.** Port the numbers to `layout.py` and build the level with plain blocks. Gate: the PC Still view matches `compare-concept.png`'s layout 2 panel.~~ (done 2026‑12‑03, step 4)
+- ~~**C. Paths and timetable.** Implement the graph, the portals, the kora and the timetable in the reference model and the director. Gate: the new test passes; an hour on PC shows no scaling and no walker popping in the open.~~ (done 2026‑12‑03, step 3)
+- ~~**D. Settings and cameras.** The three fields, live changes, wheels turning on a pass, Journey stops. Gate: on PC, Houses changes live at 0, 1, 14 and 24 and Prayer wheels at 0, 108, 250 and 500, with stable placement; Cloud sea switches both ways.~~ (done 2026‑12‑03, step 5)
 - **E. Device.** On cast1, profile Houses 24 with Prayer wheels 500 and Cloud sea Translucent, and the defaults: 60 fps is the aim and 30 the floor. Report the measurement and expose the tested limits honestly. Will looks at both cloud seas on the TV and picks the default. Before installing, check for a newer pack APK from other sessions, then pack and deploy.
 
 ## Verification
 
 1. Build the mockup and run its checks: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py`. Expect fourteen PASS lines and exit 0.
+
+    ```
+    $ python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py   # in the Linux container, now reading wflevels/monastery_village/layout.py and paths.py
+    PASS Every trip begins and ends out of sight (inside a door, the hall, the tunnel) or at a stall: 64 trips an hour at the default 14 houses, 248 across all 25 Houses values
+    PASS Every visible step of every route stands on rock, a terrace, a stair, a floor or the bridge deck: 1171 samples
+    PASS No visible route passes through a wall, a house, a boulder, a parapet or the rock
+    PASS Every house stands clear of the ground above it: 24 houses and the byre (the shipped layout buries 4 of its 9: house 1 (100 % of it under ground rising 2.4 m), house 2 (14 % of it under ground rising 2.4 m), house 3 (100 % of it under ground rising 5.8 m), house 5 (100 % of it under ground rising 3.4 m))
+    PASS All 24 house sites and the byre stand clear of each other, the stair, the steps, the walls, the boulders and shrubs, the flag poles, the grazing yaks and every prayer wheel
+    PASS 500 prayer-wheel slots for the setting's 0–500, every one on the ground and clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default 108 is whole runs (the courtyard front row, the chorten ring, the west side of the kora)
+    PASS No walker brushes a prayer wheel: the nearest drum is 0.15 m from a walker's side (Pack yak at (-15.9, -7.1, 8.0)), with all 500 wheels in place
+    PASS No two walkers touch at any half second of the hour, at any Houses value 0–24: closest 0.16 m (CaravanYak0 and StableYak at 06:00.0 with 0 houses)
+    PASS Every doorway and the well are deep enough to swallow the largest walker using them
+    PASS Nobody crosses the courtyard or walks the kora during a show, and the stable is still during the hour show
+    PASS Lanes, the kora, landings and floors are level (steepest 0.0 %); the spiral tunnel climbs at most 24 %, inside the 25 % a laden yak can walk
+    PASS The dial is 11.7 % of picture height in the Still view (needs 10 %)
+    PASS The Still view frames all 14 of the default 14 houses (the concept shows about nine): sites 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18
+    PASS Every Journey stop is at least 1.5 m from the rock and buildings: 1: 22.3 m, 2: 7.6 m, 3: 3.0 m, 4: 17.6 m, 5: 9.2 m, 6: 12.1 m, 7: 20.9 m
+    layout-3d.html: 334 KB, 218 blocks and 437 prisms (layout 2), 179 (shipped), 225 path edges, 64 trips an hour
+    $ echo $?
+    0
+    ```
+
+    **PASS** (2026‑12‑03, after the move into the level: `layout-3d.html` and `checks.json` rebuilt byte-identical).
+
 2. Regenerate the PNGs from the live page: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/capture.py`. Expect no page errors and every PNG under 512 KB.
+
+    **Not re-run**: the page the PNGs were taken from is byte-identical to the one the level's `layout.py` now builds (`cmp` of `layout-3d.html` and `checks.json` before and after the move: identical), so the mockup PNGs still show it.
+
 3. After phase C: `python3 -m pytest tests/test_monastery_layout.py -q`. All pass, including the no-scaling guard at Houses 0, 1, 14 and 24 and the wheel guard.
+
+    ```
+    $ python3 -m pytest -q -p no:cacheprovider -s tests/test_monastery_layout.py
+    ..houses 0: worst 20.44 mm, 0 portal-instant differences
+    .houses 1: worst 20.44 mm, 0 portal-instant differences
+    .houses 14: worst 20.44 mm, 0 portal-instant differences
+    .houses 24: worst 20.44 mm, 0 portal-instant differences
+    .........
+    $ python3 -m pytest -q -p no:cacheprovider tests/test_monastery_layout.py tests/test_monastery_village.py tests/test_monastery_yaks.py tests/test_monastery_yak_coats.py tests/test_yak_gait_study.py tests/test_clock_dependencies.py tests/test_clockexpr_tables.py
+    ...............................................................          [100%]
+    63 passed in 683.15s (0:11:23)
+    $ python3 tests/verify_monastery_village_forth.py
+    5599 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    $ python3 tests/forth_dict_usage.py
+    dictionary: 2060 bytes before the director, 76150 after; director 74090 bytes; 54922 of 131072 left
+    $ python3 -c "import timeline as tl; tl.selftest()"     # in wflevels/monastery_village
+    timeline selftest: OK (closest dancers 2.40 m; dial 10.6 % of picture height; camera moves at most 4.96 m/s; planted hooves slide at most 0.0000 mm/s (stable yak), 5.2072 mm/s (caravan); the stable yak walks out in 8.0 s at 0.40 m/s, peak 0.60 m/s, shortest swing 0.38 s, and back in 6.5 s, shortest swing 0.31 s)
+    ```
+
+    **PASS**. `test_monastery_layout.py` runs the fourteen checks on `layout.py`, the director against `paths.py`'s timetable at Houses 0, 1, 14 and 24 (the 20 mm worst is on the bridge, kept as its chord), the no-scaling guard at the same four counts by day and night, the daylight rule, the wheel guard (a wheel off a whole turn only within reach of a visible villager in the last 3.5 s), the settings cells and the Still view.
+
 4. After phase B: render the Still view on PC with `wflevels/monastery_village/capture.py` and compare it with the layout 2 panel of `compare-concept.png`.
+
+    ```
+    $ bash wflevels/monastery_village/build.sh          # the Blender container
+    Yak head clearance: 1.52 m from the camera at its closest (hour 12, 12.0 s); near plane 1.0 m
+    Journey clearance: 1.34 m minimum eye distance; 33282 near-plane samples clear
+    Cloudgate Gompa: 683 actors, 90416 town triangles
+    $ xvfb-run python3 wflevels/monastery_village/capture.py /build/gompa-l2/still 10:02:45 21:40:00 --still --engine /build/wf-game/src/engine/wf_game
+    /build/gompa-l2/still/10-02-45-still.png
+    /build/gompa-l2/still/21-40-00-still.png
+    ```
+
+    **PASS** by eye: [engine-still.png](2026-12-03-gompa-layout-and-paths/engine-still.png) frames the village to the lower left, the stair, the pillar with the waterfall, the gatehouse and the bridge on the right, as the layout 2 panel of `compare-concept.png` does.
+
 5. After phase D: on PC, open the Level Settings form and, while the level runs, set Houses to 0, 1, 14 and 24 and count the visible houses; set Prayer wheels to 0, 108, 250 and 500 and count the wheels in the kora view; switch Cloud sea both ways. Check that no house or wheel moves, that every door and light follows its house, and that a wheel turns once as the villager passes it.
+
+    ```
+    $ xvfb-run python3 wflevels/monastery_village/capture.py ... --set Houses=0 | 24, --set "Prayer wheels=0" | 500, --set "Cloud sea=1"
+    /build/gompa-l2/houses0/10-02-45-still.png
+    /build/gompa-l2/houses24/10-02-45-still.png
+    /build/gompa-l2/houses24/21-40-00-still.png
+    /build/gompa-l2/wheels0/10-02-46.png
+    /build/gompa-l2/wheels500/10-02-46.png
+    /build/gompa-l2/opaque/10-02-45-still.png
+    /build/gompa-l2/opaque/10-04-22.png
+    CAPTURES-DONE
+    ```
+
+    **PASS, with two gaps.** The frames ([houses](2026-12-03-gompa-layout-and-paths/engine-houses.png), [wheels](2026-12-03-gompa-layout-and-paths/engine-wheels.png), [cloud](2026-12-03-gompa-layout-and-paths/engine-cloud.png)) show whole houses and wheels added in place and both cloud seas; the counts, the doors and lights following their houses and the wheel turning once per pass are checked in step 3 (`test_settings_switch_whole_sites_and_nothing_moves`, `test_prayer_wheels_turn_only_as_a_person_passes`) and in the VM at Houses 0, 1, 7, 14, 24 and Prayer wheels 0, 37, 108, 250, 500. Gaps: each value was set at launch (`--property`), not changed through the form while the level ran, and Prayer wheels 250 was not captured as a frame.
+
 6. After phase E: profile cast1 at Houses 24, Prayer wheels 500, Cloud sea Translucent, and at the defaults. Record the fps; 30 is the floor.
+
+    **Not run** (the orchestrator runs the cast1 cost probe).
+
 7. After phase E: pack, check that no newer pack APK exists, install, and confirm the level on cast1 and the tablet.
+
+    **Not run** (the orchestrator packs, installs and checks).
+
 
 ## Risks and open questions
 
