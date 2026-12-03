@@ -5,6 +5,7 @@
         'PERM' 2000000l
         'ROOM' 12000000l
         'FLAG' 1l 1l
+        'SLOT' 1l
     }
     { 'ALGN' .align( 2048 ) }
     [ "../advent_24_buildings.iff" ]

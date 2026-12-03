@@ -14,6 +14,8 @@ shades prelit materials. Phase 1 replaces the boxes with the modelled buildings 
 """
 import json
 import math
+import random
+import subprocess
 import sys
 from pathlib import Path
 
@@ -42,6 +44,10 @@ if os.environ.get('ADVENT_SHOW_FPS') == '1':
     NAME += '_fps'  # isolated review build; normal app and Dream keep their default setting
 if os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
     NAME += '_texture_probe'  # isolated UV/material trial, never part of the normal build
+if os.environ.get('ADVENT_ATLAS_PROBE') == '1':
+    NAME += '_atlas_probe'  # multi-facade texture and curved-mapping trial
+if os.environ.get('ADVENT_COMPOSITE_WINDOWS') == '1':
+    NAME += '_composite'  # isolated aligned-light transition trial
 if os.environ.get('ADVENT_PROBE_TEX'):           # the texture-budget probe builds into its own level (probe_build.sh)
     NAME = f"advent_24_buildings_probe{int(os.environ['ADVENT_PROBE_TEX'])}"
 OUT = ROOT / 'wflevels' / NAME
@@ -102,13 +108,17 @@ class Geo:
         self.c += [col] * len(pts)
         self.f.append(tuple(range(base, base + len(pts))))
 
-    def box(self, cx, cy, z0, w, d, h, rgb, **kw):
+    def box(self, cx, cy, z0, w, d, h, rgb, omit=(), **kw):
         x0, x1, y0, y1, z1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z0 + h
-        self.face([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], rgb, outward=(0, -1, 0), **kw)
+        if 'front' not in omit:
+            self.face([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], rgb, outward=(0, -1, 0), **kw)
         self.face([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 1, 0), **kw)
-        self.face([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], rgb, outward=(-1, 0, 0), **kw)
-        self.face([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], rgb, outward=(1, 0, 0), **kw)
-        self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 0, 1), **kw)
+        if 'left' not in omit:
+            self.face([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], rgb, outward=(-1, 0, 0), **kw)
+        if 'right' not in omit:
+            self.face([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], rgb, outward=(1, 0, 0), **kw)
+        if 'top' not in omit:
+            self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 0, 1), **kw)
 
     def cylinder(self, cx, cy, z0, w, d, h, rgb, n=16):
         """Closed elliptical tower, with an edge centred on the front plane."""
@@ -123,11 +133,12 @@ class Geo:
                       rgb, outward=(math.cos(mid), math.sin(mid), 0))
         self.face([(a, b, z0 + h) for a, b in ring], rgb, outward=(0, 0, 1))
 
-    def gable(self, cx, cy, z0, w, d, rh, rgb):
+    def gable(self, cx, cy, z0, w, d, rh, rgb, omit_slopes=False):
         o = 0.4
         x0, x1, y0, y1, zr = cx - w / 2 - o, cx + w / 2 + o, cy - d / 2 - o, cy + d / 2 + o, z0 + rh
-        self.face([(x0, y0, z0), (x1, y0, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, -1, 1))
-        self.face([(x0, y1, z0), (x1, y1, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, 1, 1))
+        if not omit_slopes:
+            self.face([(x0, y0, z0), (x1, y0, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, -1, 1))
+            self.face([(x0, y1, z0), (x1, y1, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, 1, 1))
         self.face([(cx - w / 2, cy - d / 2, z0), (cx - w / 2, cy + d / 2, z0), (cx - w / 2, cy, zr)], rgb, outward=(-1, 0, 0))
         self.face([(cx + w / 2, cy - d / 2, z0), (cx + w / 2, cy + d / 2, z0), (cx + w / 2, cy, zr)], rgb, outward=(1, 0, 0))
 
@@ -202,7 +213,6 @@ COLOURS = ['#7a4e2d', '#efe3c4', '#9b3b32', '#e7e4dc', '#9c958b', '#e6cf9a', '#f
 ROOF = hexrgb('#4a3426')
 STONE, WALLTOP = hexrgb('#b6bccb'), hexrgb('#dfe5f0')
 LIT, DARK = hexrgb('#ffcf6e'), hexrgb('#46507a')
-NICHE = hexrgb('#ffb54a')
 FONT = {
     '0': ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
     '1': ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
@@ -218,15 +228,27 @@ FONT = {
 
 # terraces: stone walls with snowy tops, back to front
 terrain = Geo()
+surface_mode = os.environ.get('ADVENT_SURFACE_MODE', 'all')
+full_art = not os.environ.get('ADVENT_PROBE_TEX') and os.environ.get('ADVENT_TEXTURE_PROBE') != '1'
+textured_surfaces = full_art and os.environ.get('ADVENT_NO_SURFACES') != '1'
+textured_ground = textured_surfaces and surface_mode in ('all', 'ground')
+textured_roofs = textured_surfaces and surface_mode in ('all', 'roof')
 for r, (y, z) in enumerate(L.ROWS):
     yb = 80.0 if r == 0 else L.ROWS[r - 1][0] - 4.0
-    terrain.box(0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE)
-terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False)       # frozen river
+    terrain.box(0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE,
+                omit=('front', 'top') if textured_ground else ())
+terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False,
+            omit=('top',) if textured_ground else ())  # frozen river
 terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW)                                 # near bank
 # Bridge across the frozen foreground river, offset from the finale tree.
 terrain.box(19, -9, -1.7, 7.0, 11.0, .5, STONE)
 for side in (-1, 1):
     terrain.box(19 + side * 3.3, -9, -1.2, .3, 11.0, .65, STONE)
+    for py in (-13.5, -10.5, -7.5, -4.5):
+        terrain.box(19 + side * 3.3, py, -1.2, .45, .45, 1.25, STONE)
+        terrain.box(19 + side * 3.3, py, .05, .52, .52, .16, SNOW)
+for py in (-13, -11, -9, -7, -5):
+    terrain.box(19, py, -1.18, 6.2, .07, .035, hexrgb('#aeb9c6'), snowy=False)
 # A small ridge behind the village and a distant castle silhouette.
 for x_, radius_, height_ in ((-55, 18, 6), (-18, 22, 7), (18, 20, 6), (53, 18, 7)):
     terrain.cone(x_, 52, 10, radius_, height_, hexrgb('#cbd3df'), n=8)
@@ -244,8 +266,41 @@ for y_, z_ in L.ROWS:
         terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_, .16, .16, 1.7, ROOF, snowy=False)
         terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_ + 1.7, .5, .5, .6, LIT, emit=True, snowy=False)
 platform('Terraces', terrain)
+roof_quads = []
+wood_sides, plaster_sides = [], []
 
+# These provisional pairs are used only by the isolated multi-facade test.
+# Their fitted views and state transitions still need review before release.
+FACADE_PAIRS = {
+    1: ('chalet-facade-unlit-concept.png', 'chalet-facade-concept.png'),
+    2: ('palace-facade-unlit-concept.png', 'palace-facade-lit-concept.png'),
+    3: ('dutch-unlit-concept.png', 'dutch-lit-concept.png'),
+    4: ('paris-unlit-concept.png', 'paris-lit-concept.png'),
+    5: ('tower-unlit-concept.png', 'tower-lit-concept.png'),
+    6: ('gold-palace-unlit-concept.png', 'gold-palace-lit-concept.png'),
+    7: ('tudor-unlit-concept.png', 'tudor-lit-concept.png'),
+    8: ('temple-unlit-concept.png', 'temple-lit-concept.png'),
+    9: ('keep-unlit-concept.png', 'keep-lit-concept.png'),
+    10: ('patisserie-unlit-concept.png', 'patisserie-lit-concept.png'),
+    11: ('bookshop-unlit-concept.png', 'bookshop-lit-concept.png'),
+    12: ('station-clockless-concept.png', 'station-lit-concept.png'),
+    13: ('gothic-unlit-concept.png', 'gothic-lit-concept.png'),
+    14: ('pagoda-unlit-concept.png', 'pagoda-lit-concept.png'),
+    15: ('observatory-unlit-concept.png', 'observatory-lit-concept.png'),
+    16: ('mill-unlit-concept.png', 'mill-lit-concept.png'),
+    17: ('greenhouse-unlit-concept.png', 'greenhouse-lit-concept.png'),
+    18: ('cottage-unlit-concept.png', 'cottage-lit-concept.png'),
+    19: ('library-unlit-concept.png', 'library-lit-concept.png'),
+    20: ('windmill-unlit-concept.png', 'windmill-lit-concept.png'),
+    21: ('theatre-unlit-concept.png', 'theatre-lit-concept.png'),
+    22: ('pavilion-unlit-concept.png', 'pavilion-lit-concept.png'),
+    23: ('lighthouse-unlit-concept.png', 'lighthouse-lit-concept.png'),
+    24: ('lodge-unlit-concept.png', 'lodge-lit-concept.png'),
+}
 for n in range(1, 25):
+    facade_pair = (FACADE_PAIRS.get(n) if full_art
+                   else FACADE_PAIRS.get(1) if n == 1 and os.environ.get('ADVENT_TEXTURE_PROBE') == '1'
+                   else None)
     x, y, z = L.building_origin(n)
     w, d, h, ph = L.BODY[n]
     rgb = hexrgb(COLOURS[n - 1])
@@ -253,15 +308,29 @@ for n in range(1, 25):
     if n in (5, 9, 20, 23):
         g.cylinder(x, y, z, w, d, h, rgb)
     else:
-        g.box(x, y, z, w, d, h, rgb)
+        side_target = wood_sides if n in (1, 18, 24) else plaster_sides if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
+        g.box(x, y, z, w, d, h, rgb, omit=('left', 'right') if textured_surfaces and side_target is not None else ())
+        if textured_surfaces and side_target is not None:
+            x0, x1, y0, y1 = x-w/2-.01, x+w/2+.01, y-d/2, y+d/2
+            side_target.extend([[(x0, y1, z), (x0, y0, z), (x0, y0, z+h), (x0, y1, z+h)],
+                                [(x1, y0, z), (x1, y1, z), (x1, y1, z+h), (x1, y0, z+h)]])
     if n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
-        g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF)
+        g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, omit_slopes=textured_roofs)
+        if textured_roofs:
+            # A thin textured skin follows each modelled roof slope.
+            x0, x1 = x - w / 2 - .4, x + w / 2 + .4
+            y0, y1, top = y - d / 2 - .4, y + d / 2 + .4, z + h
+            ridge = top + min(3.5, w * .45)
+            roof_quads.extend([[(x0, y0, top+.025), (x1, y0, top+.025), (x1, y, ridge+.025), (x0, y, ridge+.025)],
+                               [(x1, y1, top+.025), (x0, y1, top+.025), (x0, y, ridge+.025), (x1, y, ridge+.025)]])
     buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb)
     fy = y - d / 2
     cx, cy, cz = L.plaque_centre(n)
     s = L.PLAQUE_R * 1.18
-    # Round niche behind the hinged round plaque: no square orange corners.
-    g.disc(cx, fy - .02, cz, s, NICHE, n=24, emit=True)
+    # A dark rim and smaller warm inset give the reveal a readable recess
+    # around the surprise when its hinged plaque swings away.
+    g.disc(cx, fy - .020, cz, s, hexrgb('#513522'), n=24, emit=True)
+    g.disc(cx, fy - .025, cz, s * .82, hexrgb('#d89948'), n=24, emit=True)
     # Window rows share one list for unlit and illuminated geometry. Exclude
     # the entire plaque aperture in both dimensions so the reveal stays clear.
     cols = max(2, int(w // 2.2))
@@ -288,38 +357,71 @@ for n in range(1, 25):
         geometry.face([(wx - .32, left_depth - offset, bottom), (wx + .32, right_depth - offset, bottom),
                        (wx + .32, right_depth - offset, bottom + .9), (wx - .32, left_depth - offset, bottom + .9)],
                       colour, emit=emit, snowy=False, outward=(0, -1, 0))
-    if n == 1 and os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
-        windows = []  # the matched painted layers supply the review windows
+    if facade_pair:
+        windows = []  # painted layers supply the review windows
     for wx, bottom, left_depth, right_depth in windows:
         window_face(g, wx, bottom, left_depth, right_depth, .03, DARK)
     platform(f'Building{n:02}', g)
-    if n == 1 and os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
-        # Two coincident, separately switchable facade layers keep the texture's
-        # own window placements aligned; the niche remains in front of both.
-        for layer, filename, depth, vis in (
-            ('Unlit', 'chalet-facade-unlit-concept.png', fy - .010, 1),
-            ('Lit', 'chalet-facade-concept.png', fy - .015, L.VIS_WINDOWS0),
+    if facade_pair:
+        # Paired layers occupy the same surface; the lit one takes the same
+        # visibility mailbox as the building's ordinary illuminated windows.
+        for layer, filename, offset, vis in (
+            ('Unlit', facade_pair[0], .010, 1),
+            ('Lit', facade_pair[1], .015, L.VIS_WINDOWS0 + n - 1),
         ):
             image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
             image.scale(256, 256)
-            image.filepath_raw = str(OUT / f'chalet_{layer.lower()}.tga')
+            if layer == 'Lit' and (full_art or os.environ.get('ADVENT_COMPOSITE_WINDOWS') == '1'):
+                # Preserve the original facade outside dark window glass. AI
+                # edits can otherwise shift the masonry when the lights turn on.
+                base = bpy.data.images.load(str(HERE / 'textures/src' / facade_pair[0]), check_existing=True)
+                base.scale(256, 256)
+                u = np.empty(256 * 256 * 4, dtype=np.float32)
+                v = np.empty_like(u)
+                base.pixels.foreach_get(u)
+                image.pixels.foreach_get(v)
+                u, v = u.reshape((-1, 4)), v.reshape((-1, 4))
+                dark = np.max(u[:, :3], axis=1) < .32
+                warm = (v[:, 0] > v[:, 2] * 1.15) & (v[:, 0] > u[:, 0] + .035)
+                u[dark & warm, :3] = v[dark & warm, :3]
+                image = bpy.data.images.new(f'facade{n:02}_composite', width=256, height=256)
+                image.pixels.foreach_set(u.ravel())
+            image.filepath_raw = str(OUT / f'facade{n:02}_{layer.lower()}.tga')
             image.file_format = 'TARGA'
             image.save()
-            facade_mat = bpy.data.materials.new(f'chalet_{layer.lower()}')
+            facade_mat = bpy.data.materials.new(f'facade{n:02}_{layer.lower()}')
             facade_mat.use_nodes = True
             facade_mat['wf_prelit'] = True
             texture = facade_mat.node_tree.nodes.new('ShaderNodeTexImage')
             texture.image = image
             facade_mat.node_tree.links.new(texture.outputs['Color'], facade_mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-            facade_mesh = bpy.data.meshes.new(f'chalet_{layer.lower()}')
-            facade_mesh.from_pydata([(x-w/2, depth, z), (x+w/2, depth, z),
-                                     (x+w/2, depth, z+h), (x-w/2, depth, z+h)], [], [(0, 1, 2, 3)])
+            facade_mesh = bpy.data.meshes.new(f'facade{n:02}_{layer.lower()}')
+            if n in (5, 9, 20, 23):
+                # Front half of the cylinder, with UVs distributed by angle.
+                # The plaque remains in front of the shell's nearest point.
+                segments = 8
+                vertices = []
+                for i in range(segments + 1):
+                    angle = -math.pi / 2 + math.pi * i / segments
+                    px = x + (w / 2 + offset) * math.sin(angle)
+                    py = y - (d / 2 + offset) * math.cos(angle)
+                    vertices.extend(((px, py, z), (px, py, z + h)))
+                faces = [(2*i, 2*i + 2, 2*i + 3, 2*i + 1) for i in range(segments)]
+                facade_mesh.from_pydata(vertices, [], faces)
+                facade_mesh.update()
+                uv = facade_mesh.uv_layers.new(name='UVMap')
+                for loop in facade_mesh.loops:
+                    vi = loop.vertex_index
+                    uv.data[loop.index].uv = ((vi // 2) / segments, 1 if vi % 2 == 0 else 0)
+            else:
+                facade_mesh.from_pydata([(x-w/2, fy-offset, z), (x+w/2, fy-offset, z),
+                                         (x+w/2, fy-offset, z+h), (x-w/2, fy-offset, z+h)], [], [(0, 1, 2, 3)])
+                facade_mesh.update()
+                uv = facade_mesh.uv_layers.new(name='UVMap')
+                for li, coords in zip(facade_mesh.polygons[0].loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
+                    uv.data[li].uv = coords
             facade_mesh.materials.append(facade_mat)
-            facade_mesh.update()
-            uv = facade_mesh.uv_layers.new(name='UVMap')
-            for li, coords in zip(facade_mesh.polygons[0].loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
-                uv.data[li].uv = coords
-            facade = actor(f'ChaletFacade{layer}', 'platform', facade_mesh, fields={'Visibility Mailbox': vis})
+            facade = actor(f'Facade{n:02}{layer}', 'platform', facade_mesh, fields={'Visibility Mailbox': vis})
             facade.pop('wf_baked_vertex_color', None)
     lit = Geo()
     for wx, bottom, left_depth, right_depth in windows:
@@ -350,6 +452,106 @@ for n in range(1, 25):
     surprises.make(q, n, hexrgb)
     platform(f'Surprise{n:02}', q, pos=L.surprise_pos(n), vis=L.VIS_SURPRISE0 + n - 1, bounds=(-.6, -.6, -.6, .6, .6, .6))
 
+    if n == 12:
+        # The station clock is real geometry; its hands follow local wall time.
+        # The separate clock sits above the plaque so neither can obscure the other.
+        clock_pos = (x, fy - .16, z + h + .65)
+        face = Geo()
+        face.disc(0, .03, 0, .62, hexrgb('#d2a949'), emit=True)
+        face.disc(0, .01, 0, .53, hexrgb('#f4ecd9'), emit=True)
+        for k in range(12):
+            angle = math.tau * k / 12
+            face.box(.43 * math.sin(angle), -.01, .43 * math.cos(angle) - .035,
+                     .06, .025, .07, hexrgb('#252b3b'), emit=True, snowy=False)
+        platform('StationClockFace', face, pos=clock_pos, mat='thin', bounds=(-.7, -.15, -.7, .7, .15, .7))
+        for hand_name, length, width, depth in (('StationHour', .29, .07, -.04), ('StationMinute', .43, .045, -.07)):
+            hand = Geo()
+            hand.box(0, depth, -.02, width, .03, length, hexrgb('#20273a'), emit=True, snowy=False)
+            platform(hand_name, hand, pos=clock_pos, bounds=(-.5, -.15, -.5, .5, .15, .5))
+    if n == 16:
+        wheel = Geo()
+        wheel.disc(0, .02, 0, .85, ROOF, n=12)
+        for angle in range(0, 360, 45):
+            a = math.radians(angle)
+            wheel.box(.52*math.sin(a), -.02, .52*math.cos(a)-.08, .16, .08, .16,
+                      hexrgb('#d5ab4a'), snowy=False)
+        wheel.disc(0, -.07, 0, .14, hexrgb('#d5ab4a'), n=12)
+        platform('WatermillWheel', wheel, pos=(x+w*.35, fy-.1, z+2.1),
+                 mat='thin', bounds=(-1, -.2, -1, 1, .2, 1))
+    if n == 20:
+        sails = Geo()
+        sails.box(0, 0, -1.35, .24, .12, 2.7, ROOF, snowy=False)
+        sails.box(0, 0, -.12, 2.8, .12, .24, ROOF, snowy=False)
+        sails.disc(0, -.08, 0, .23, hexrgb('#d5ab4a'), n=12)
+        platform('WindmillSails', sails, pos=(x, fy-.15, z+h+1.84),
+                 mat='thin', bounds=(-1.6, -.3, -1.6, 1.6, .3, 1.6))
+    if n in L.SMOKE_DOORS:
+        smoke = Geo()
+        for dx, dy, dz, radius in ((0, 0, 0, .23), (.16, .04, .26, .29), (-.08, .03, .54, .36)):
+            smoke.cone(dx, dy, dz, radius, radius * 1.4, hexrgb('#c1c8d5'), n=8, snowy=False)
+        platform(f'Smoke{n:02}', smoke, pos=(x+w*.28, y+d*.14, z+h+2.2),
+                 bounds=(-.7, -.7, -.1, .7, .7, 4.5))
+    if n == 12:
+        train = Geo()
+        train.box(0, 0, .18, .95, .36, .32, hexrgb('#9a2d28'), snowy=False)
+        train.box(.22, 0, .50, .35, .34, .28, hexrgb('#583025'), snowy=False)
+        train.box(-.30, 0, .50, .10, .12, .23, hexrgb('#25292f'), snowy=False)
+        for dx in (-.32, .32):
+            train.disc(dx, -.20, .16, .13, hexrgb('#22252c'), n=10)
+        platform('StationTrain', train, pos=(x-4, fy-.4, z), mat='thin', vis=L.VIS_TRAIN,
+                 bounds=(-1, -.4, -.1, 9, .4, 1.2))
+
+# Shared texture trials for the actual modelled roof and terrain faces.
+if textured_surfaces:
+    def textured_quads(name, filename, quads):
+        image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
+        image.scale(256, 256)
+        image.filepath_raw = str(OUT / f'{name.lower()}.tga')
+        image.file_format = 'TARGA'
+        image.save()
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        mat['wf_prelit'] = True
+        tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+        tex.image = image
+        mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+        data = bpy.data.meshes.new(name)
+        verts = [v for quad in quads for v in quad]
+        data.from_pydata(verts, [], [tuple(range(i, i + 4)) for i in range(0, len(verts), 4)])
+        data.materials.append(mat)
+        data.update()
+        uv = data.uv_layers.new(name='UVMap')
+        for face in data.polygons:
+            for li, coords in zip(face.loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
+                uv.data[li].uv = coords
+        obj = actor(name, 'platform', data)
+        obj.pop('wf_baked_vertex_color', None)
+
+    if textured_roofs:
+        textured_quads('SnowyRoofs', 'roof-concept.png', roof_quads)
+    if wood_sides:
+        textured_quads('WoodSides', 'wood-concept.png', wood_sides)
+    if plaster_sides:
+        textured_quads('PlasterSides', 'plaster-concept.png', plaster_sides)
+    snow_quads, stone_quads = [], []
+    for r, (row_y, row_z) in enumerate(L.ROWS):
+        y0 = row_y - 4.5
+        y1 = 80.0 if r == 0 else L.ROWS[r - 1][0] - 4.0
+        bottom = -2 if r == 2 else L.ROWS[r + 1][1]
+        for i in range(15):
+            x0, x1 = -60 + i * 8, -52 + i * 8
+            snow_quads.append([(x0, y0, row_z+.025), (x1, y0, row_z+.025),
+                               (x1, y1, row_z+.025), (x0, y1, row_z+.025)])
+            stone_quads.append([(x0, y0-.025, bottom), (x1, y0-.025, bottom),
+                                (x1, y0-.025, row_z), (x0, y0-.025, row_z)])
+    if textured_ground:
+        textured_quads('TerraceSnow', 'snow-concept.png', snow_quads)
+        textured_quads('TerraceStone', 'stone-concept.png', stone_quads)
+    ice_quads = [[(-75+i*15, -13.5, -1.975), (-60+i*15, -13.5, -1.975),
+                  (-60+i*15, -4.5, -1.975), (-75+i*15, -4.5, -1.975)] for i in range(10)]
+    if textured_ground:
+        textured_quads('RiverIce', 'ice-concept.png', ice_quads)
+
 # focus chevron, padlock, closed card, finale tree
 chev = Geo()
 chev.face([(-0.45, 0, 0.5), (0.45, 0, 0.5), (0, 0, -0.1)], hexrgb('#fff3c4'), emit=True, snowy=False, outward=(0, -1, 0))
@@ -376,8 +578,33 @@ tree = Geo()
 tree.box(0, -6, -2.0, 0.8, 0.8, 1.2, ROOF)
 for k, (r_, h_, z_) in enumerate(((3.8, 4.5, -1.0), (2.9, 4.0, 2.2), (1.9, 3.4, 5.2))):
     tree.cone(0, -6, z_, r_, h_, hexrgb('#1f5a3a'), n=10, snowy=False)
-tree.box(0, -6, 8.6, 0.6, 0.6, 0.6, hexrgb('#ffe27a'), emit=True)
+    for j in range(10):
+        a = math.tau * (j + .5 * (k % 2)) / 10
+        bulb = hexrgb(('#ffe27a', '#e04b3e', '#ffd487')[j % 3])
+        tree.box(.70*r_*math.cos(a), -6 + .70*r_*math.sin(a), z_ + h_*.28,
+                 .20, .20, .20, bulb, emit=True, snowy=False)
+star = []
+for j in range(10):
+    a = math.pi / 2 + math.pi * j / 5
+    radius = .65 if j % 2 == 0 else .28
+    star.append((radius * math.cos(a), -6.05, 9.1 + radius * math.sin(a)))
+tree.face(star, hexrgb('#ffe27a'), emit=True, snowy=False, outward=(0, -1, 0))
 platform('Tree', tree, vis=L.VIS_TREE)
+
+# Cloudgate Gompa's snow effect: eight moving sheets of crossed, emissive
+# triangular flakes, distributed across this level's wider village.
+rng = random.Random(41)
+for group in range(L.SNOW_GROUPS):
+    flakes = Geo()
+    for _ in range(70):
+        x, y, z = rng.uniform(-53, 53), rng.uniform(-25, 32), rng.uniform(0, 4.5)
+        w = rng.uniform(.07, .12)
+        flakes.face([(x-w, y, z), (x+w, y, z), (x, y, z+w*1.6)], SNOW,
+                    emit=True, snowy=False, outward=(0, -1, 0))
+        flakes.face([(x, y-w, z), (x, y+w, z), (x, y, z+w*1.6)], SNOW,
+                    emit=True, snowy=False, outward=(1, 0, 0))
+    platform(f'SnowFlight{group:02}', flakes, mat='thin', vis=L.SNOW_CELL0 + group,
+             bounds=(-65, -30, -5, 65, 40, 45))
 
 # Texture-budget probe (not part of a normal build): ADVENT_PROBE_TEX=N adds a backdrop behind the set carrying the
 # N x N test card probe_N.tga (probe_texture.py; the probe build also writes textile.flags with N-sized pages).
@@ -424,8 +651,8 @@ sky_actor.pop('wf_baked_vertex_color', None)
 
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')
-if os.environ.get('ADVENT_SHOW_FPS') == '1':
-    actor('ReviewSettings', 'levelsettings', fields={'Show framerate': 1})
+actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if os.environ.get('ADVENT_SHOW_FPS') == '1' else 0,
+                                                 'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1})
 actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))
@@ -441,7 +668,10 @@ actor('Background', 'matte', fields={'Matte Type': 'Color', 'Background Color': 
 bpy.context.view_layer.update()
 objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx = {o.name: i + 1 for i, o in enumerate(objects)}
-director['wf_Script'] = forth.director_script(idx, MODE)
+catalog = json.loads(subprocess.check_output([str(ROOT / 'wftools/wf_attr_edit/target/release/catalog'),
+                                              str(OAS / 'adventsettings.oad')], text=True))
+fields = {f['key']: f['index'] for f in catalog['fields'] if f['width']}
+director['wf_Script'] = forth.director_script(idx, MODE, fields)
 
 tris = sum(len(p.vertices) - 2 for o in objects if o.type == 'MESH' for p in o.data.polygons)
 meshes = sum(1 for o in objects if o.type == 'MESH')

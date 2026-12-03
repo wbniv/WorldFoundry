@@ -36,7 +36,7 @@ HOST = (mm.HOST
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
                  '      for (auto& kv : mbx) if (kv.first >= 300 && kv.first < 400) printf("V %d %.9g\\n", kv.first, kv.second);'))
 assert 'eval("av-tick")' in HOST and '"V %d' in HOST, 'the Minute Machine host changed: patch points not found'
-CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
+CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
              "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW"]
 
 
@@ -46,12 +46,16 @@ class Host:
         self.proc = subprocess.Popen([str(tmp / "host"), str(tmp / "bootstrap.fth"), str(tmp / "director.fth")],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
-    def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0):
+    def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0, snow: int = 1,
+              ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
                         ("DELTA_TIME", dt), ("HARDWARE_JOYSTICK1_RAW", raw)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
+        self.proc.stdin.write(f"M 398 {snow}\n")  # property@ stub's live checkbox
+        for cell, value in ((397, ambient), (396, drift), (395, lights), (394, pace)):
+            self.proc.stdin.write(f"M {cell} {value}\n")
         self.proc.stdin.write("T\n")
         self.proc.stdin.flush()
         head = self.proc.stdout.readline().split()
@@ -76,6 +80,8 @@ class Host:
 def build(tmp: Path, mode: str):
     shim = types.SimpleNamespace(definitions=lambda ix: AF.definitions(ix, mode), default_indices=AF.default_indices)
     ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
+    with (tmp / "bootstrap.fth").open("a") as f:
+        f.write("\n: property@ nip 129 - 398 swap - read-mailbox 1 ;\n")
     return ids, ix
 
 
@@ -84,6 +90,16 @@ def compare_frame(tag, got, frame, sod, ix, ids, bad, worst):
     if r != 0 or dsp != 0 or rsp != 0:
         bad.append(f"{tag}: VM result {r}, data stack {dsp}, return stack {rsp}")
         return
+    for name, period in (("StationHour", 43200), ("StationMinute", 3600)):
+        got_angle = writes.get((ix[name], ids["ROTATION_B"]))
+        expected = (sod % period) / period
+        if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:
+            bad.append(f"{tag} {name}: expected {expected}, got {got_angle}")
+    for name, period in (("WatermillWheel", 20), ("WindmillSails", 30)):
+        got_angle = writes.get((ix[name], ids["ROTATION_B"]))
+        expected = (sod % period) / period
+        if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:
+            bad.append(f"{tag} {name}: expected {expected}, got {got_angle}")
     poses, want_cells = tl.poses(frame, sod)
     for name, pose in poses.items():
         actor = ix[name]
@@ -129,6 +145,36 @@ def run_dream(tmp: Path):
     for day, sod in cases:
         got = host.frame(day, sod)
         compare_frame(f"dream {tl.civil_from_day(day)} {sod:.2f}", got, tl.dream(day, sod), sod, ix, ids, bad, worst)
+    for value in (0, 1, 0, 1):
+        result = host.frame(d9, 360.0, snow=value)
+        for group in range(L.SNOW_GROUPS):
+            if result[4].get(L.SNOW_CELL0 + group) != value:
+                bad.append(f"snow setting {value} group {group}: {result[4].get(L.SNOW_CELL0 + group)}")
+    for sod in (360.0, 361.0):
+        result = host.frame(d9, sod, snow=1)
+        for group in range(L.SNOW_GROUPS):
+            phase = (sod / 20 + group / L.SNOW_GROUPS) % 1
+            expected = 36 - phase * 40
+            actual = result[3].get((ix[f'SnowFlight{group:02}'], ids['Z_POS']))
+            if actual is None or abs(actual - expected) > .01:
+                bad.append(f"snow group {group} at {sod}: expected height {expected}, got {actual}")
+    slow = host.frame(d9, 25, pace=40)
+    fast = host.frame(d9, 25, pace=12)
+    if slow[4].get(L.VIS_SURPRISE0 + 1) == fast[4].get(L.VIS_SURPRISE0 + 1):
+        bad.append('reveal pace did not change the active cycle')
+    dark = host.frame(d9, 100, lights=0)
+    if any(dark[4].get(L.VIS_WINDOWS0 + i) != 0 for i in range(24)):
+        bad.append('window lights setting did not turn the windows off')
+    still_a = host.frame(d9, 300, ambient=0)
+    still_b = host.frame(d9, 301, ambient=0)
+    for name in ('WatermillWheel', 'WindmillSails'):
+        key = (ix[name], ids['ROTATION_B'])
+        if still_a[3].get(key) != still_b[3].get(key):
+            bad.append(f'{name} moved while ambient motion was off')
+    if host.frame(d9, 301, ambient=1)[4].get(L.VIS_TRAIN) != 1:
+        bad.append('station train did not enter during its visible interval')
+    if host.frame(d9, 310, ambient=1)[4].get(L.VIS_TRAIN) != 0:
+        bad.append('station train stayed visible outside its interval')
     host.close()
     return len(cases), worst, bad
 
@@ -160,6 +206,14 @@ def run_app(tmp: Path):
                 host.close()
                 return frames, worst, bad
     host.close()
+    still = Host(tmp, ids)
+    a = still.frame(day, 300, drift=0)
+    b = still.frame(day, 301, drift=0)
+    for axis in ('X_POS', 'Y_POS', 'Z_POS'):
+        key = (ix['cs_wide'], ids[axis])
+        if a[3].get(key) != b[3].get(key):
+            bad.append(f'wide camera {axis} moved while drift was off')
+    still.close()
     return frames, worst, bad
 
 

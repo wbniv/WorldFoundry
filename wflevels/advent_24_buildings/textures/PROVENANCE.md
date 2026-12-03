@@ -11,3 +11,67 @@
 - `src/tudor-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `6ef5a85ab3262de082fe7cde66d286627a3c0c1a82bc0e63ea8efa6df6cca350`. Prompt: “Square orthographic facade texture for a miniature Advent calendar Tudor house. Cream plaster and dark timber framing, dark unlit leaded windows with subtle snowy sills, fixed blue-hour light; central area clear for a separate round reveal plaque. Flat frontal elevation; no people, text, numbers, logos or surrounding scene.” Concept only; lit version and engine check remain.
 - `src/temple-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `64684a6db4de873134d00cb893e38d1f8e02fd092e067ee437a732ea3ae36fcc`. Prompt: “Square orthographic facade texture for a miniature Advent calendar classical Greek temple. Pale stone columns and modest triangular pediment, dark unlit openings and snow along ledges, fixed blue-hour light; central area clear for a separate round reveal plaque. Flat frontal elevation; no people, text, numbers, religious figures, logos or surrounding scene.” Concept only; lit version and engine check remain.
 - `src/patisserie-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `b5be35b49e98d9886fb254591ab8fb6b910de175b99942dff59c7985f86937eb`. Prompt: “Square orthographic facade texture for a miniature Advent calendar winter patisserie. Soft rose-colored plaster, dark unlit shop windows with snowy sills, red-and-cream striped awning, elegant trim, blue-hour light, central area clear for a separate round reveal plaque. Flat frontal elevation; no people, text, numbers, logos or surrounding scene.” Concept only; lit version and engine check remain.
+
+The following lit concepts were generated 2026‑12‑02 with the built-in image generator by editing their named unlit source with the same prompt: “Edit this exact facade texture: illuminate all dark windows with a soft warm golden glow. Keep all window frames, shutters, masonry, details, snow, composition and pixels outside the window glass as close to the original as possible. Do not add text, numbers, logos or new objects.” They require alignment and engine checks before use.
+
+- `src/palace-facade-lit-concept.png`, source `palace-facade-unlit-concept.png`, SHA‑256 `74016ba957bb07421e9b8063f49cabb48418908924bbf4b0cc635d96f3c29dbe`.
+- `src/dutch-lit-concept.png`, source `dutch-unlit-concept.png`, SHA‑256 `1e3f323071b1d3d0de736ff2f2f99f5d495822afe36d099218b7c2d4fea66701`.
+- `src/paris-lit-concept.png`, source `paris-unlit-concept.png`, SHA‑256 `95d32be8dd7ec27796e0fbd2ddd8340fe136d997057329790d499f834fd5b2d6`.
+- `src/tower-lit-concept.png`, source `tower-unlit-concept.png`, SHA‑256 `a452417154e9ac54e55035b9c844707b72167fc0eb5a6188a7bbc599e66f86e8`.
+- `src/gold-palace-lit-concept.png`, source `gold-palace-unlit-concept.png`, SHA‑256 `83fa78af8c96c37b07beaa367a8568cfbf212dec6566a0b93ddacbc0effcce68`.
+- `src/tudor-lit-concept.png`, source `tudor-unlit-concept.png`, SHA‑256 `b21c251679f677a88655f7636bca9cf425563a8faec910dbe038c26c3160df0b`.
+- `src/temple-lit-concept.png`, source `temple-unlit-concept.png`, SHA‑256 `ced32ea8196853ce436aef59eeab39666cf6df1b916e4e8cdeeb5be5ca398c6e`.
+- `src/patisserie-lit-concept.png`, source `patisserie-unlit-concept.png`, SHA‑256 `94995a6a1670eb60c0da75a85a9df22f6889a8a2e135fb99665949f6258a1fce`.
+
+- `src/bookshop-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `5d44bb7ee49bc5eb698db5fea369b0d0f5942719b828b2821b97c20b8dc08c04`. Prompt: “Square flat orthographic front facade texture for an original miniature Advent calendar: ivy-covered green timber bookshop, ivy climbing either side and recessed dark shop windows; subtle snow on ledges, fixed blue-hour lighting, central area clear for a separate round reveal plaque. Dark unlit windows, no people, no text, no numbers, no logos, no perspective or surrounding scene.” Concept only; not yet mapped or tested.
+
+- `src/station-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `687d52f33b2a7a7100ac76f006c35604cb9e74ee596f668296ec1d1c56bcbc31`. Prompt: “Square flat orthographic front facade texture for an original miniature Advent calendar: historic railway station of grey stone, railway clock above central bay, broad dark unlit windows; subtle snow on ledges, fixed blue-hour lighting, central area clear for a separate round reveal plaque. Dark unlit windows, no people, no text, no numbers, no logos, no perspective or surrounding scene.” Concept only; not yet mapped or tested. The clock face is fixed and must be removed before a working clock is added.
+
+- `src/gothic-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `994c8697815c0fc6e9975af4c80dfffdf428695909354d7e12131569fe267cfc`. Prompt: “Square flat orthographic front facade texture for an original miniature Advent calendar: secular Gothic hall of pale stone, pointed windows and carved tracery, no religious symbols; subtle snow on ledges, fixed blue-hour lighting, central area clear for a separate round reveal plaque. Dark unlit windows, no people, no text, no numbers, no logos, no perspective or surrounding scene.” Concept only; not yet mapped or tested.
+
+- `src/pagoda-unlit-concept.png`: generated 2026‑12‑02 with the built-in image generator; SHA‑256 `6c2bf2fe4fc6c1859444f1f9c835a99703810aca224b33ad99fcaa90423af1d6`. Prompt: “Square flat orthographic front facade texture for an original miniature Advent calendar: red timber pavilion with layered eaves and dark unlit windows; subtle snow on ledges, fixed blue-hour lighting, central area clear for a separate round reveal plaque. Dark unlit windows, no people, no text, no numbers, no logos, no perspective or surrounding scene.” Concept only; not yet mapped or tested.
+
+The following concepts were generated 2026‑12‑02 by editing their corresponding unlit sources. For the lit versions the instruction was to illuminate the windows warmly while preserving the rest of the facade; the station edit removed the fixed clock hands so that a working clock can be modelled separately. These remain unapproved concepts pending visual and alignment checks.
+
+- `src/bookshop-lit-concept.png`, SHA‑256 `8b03f4720ed79413f7cb9dce8dc261e0387995120c0e56d2a86aa06d62a15858`.
+- `src/gothic-lit-concept.png`, SHA‑256 `78560cb0902ecc780bd915ef90b967c6b59daff3847ca468c6ace534d07abcb7`.
+- `src/pagoda-lit-concept.png`, SHA‑256 `74d373e0c7bb9641edda94d4e986324836a77fecdd3dde9f4f2d10e1d500873e`.
+- `src/station-clockless-concept.png`, SHA‑256 `4106a9ce38ef97dbad8b851c2ff4dd99e1efa9675e9a7e9a1f641f8a538e6af0`.
+
+These unlit texture concepts were generated on 2026‑12‑02 with the built-in image generator for flat, orthographic winter facades with dark windows and a clear central plaque area. They have not been fitted or checked in the level.
+
+- `src/mill-unlit-concept.png`, SHA‑256 `1a098aa4af830f5d6a2169d40f9c06e1731b646a301ef1eb781ff013fd34cc5c`: weathered stone and timber water mill.
+- `src/lighthouse-unlit-concept.png`, SHA‑256 `a78eca0aa7580beb613f9dd73b6b6556b8eb2f9f2c7727127414ead9c493009c`: white brick and horizontal red stripes for a curved lighthouse.
+- `src/greenhouse-unlit-concept.png`, SHA‑256 `785988b599e155564347986e56243971c425fad24cbc61a06c3d80289bca31de`: dark green iron Victorian greenhouse.
+- `src/observatory-unlit-concept.png`, SHA‑256 `52f26b2d267f951d4c722132520b039a306aa8b283e9932497a29d9c935c1934`: pale stone observatory with arched windows.
+- `src/library-unlit-concept.png`, SHA‑256 `1d09123cf80477ccccbf0535f386b8e50301b7b8e6fb5799fae094549172f4b0`: secular stone library with carved pilasters.
+- `src/theatre-unlit-concept.png`, SHA‑256 `6432ee275d3f7645d38f814a8cdafd5e3b722e7a816357d33aaf8fde6bab9a56`: old theatre with red and gold trim.
+- `src/cottage-unlit-concept.png`, SHA‑256 `caf1170747b99c31e97f38ae60b42746f5a7933e118222042e6d02cb4e4df8d1`: plaster and half-timbered cottage.
+- `src/keep-unlit-concept.png`, SHA‑256 `e71efd799a17191acdafe7570a42a1637687133bcb28ed3c4050e135da8ce153`: weathered medieval castle keep.
+- `src/windmill-unlit-concept.png`, SHA‑256 `b40703e55474f17163553b9349d9fbda1aedea652621926d7450635aa402865e`: whitewashed stone windmill wall.
+- `src/pavilion-unlit-concept.png`, SHA‑256 `0ddf65f739ad9de19a4f8e0d08ae01ba8c46d6651b8f550c1aceaaaaff7e4ad7`: stone pavilion with blue accents.
+- `src/lodge-unlit-concept.png`, SHA‑256 `5afc1ea2b69c50a20449e059230812035074eef1a279792fa658b0e53bfbb361`: winter log lodge.
+
+The following lit concepts were generated on 2026‑12‑02 by editing the corresponding unlit sources (the clockless station source in the last case), requesting warm lit windows and preservation of the rest of the image. They require alignment and in-engine review.
+
+- `src/mill-lit-concept.png`, SHA‑256 `88df4f2fdb5c6a48e9ac483387733cb0693f39077180b610355c50211c04a62c`.
+- `src/lighthouse-lit-concept.png`, SHA‑256 `ba84e7b5402fdb999b43136818c23e758fe86c38abfe324b00ee71d8908ad94e`.
+- `src/greenhouse-lit-concept.png`, SHA‑256 `956d00c6adb1ff4cf7fad2ee2d62d305618b3dfe27195e84783d71a7bbfc6bc0`.
+- `src/station-lit-concept.png`, SHA‑256 `b75e48c961f913e01c4720ff17511e1515a09327c5cc85f9aca0cbd37a8f75a1`.
+- `src/observatory-lit-concept.png`, SHA‑256 `1e93a45fe3efa7fc56de119b969bb8e766d5677f4690e643884b031b9a6bd35f`.
+- `src/library-lit-concept.png`, SHA‑256 `38cd1e5ce1e07490e434ff538d0146bd227e01d44c76f52f53f9b1727fd21b21`.
+- `src/theatre-lit-concept.png`, SHA‑256 `4e694774d4f6e1485ea521abad1254532469107ed0ddf856781e241ea3221906`.
+- `src/cottage-lit-concept.png`, SHA‑256 `afcb24527b9e334de1d2c7629176f7962915fea6ebbb67250cbc35926a4e902c`.
+- `src/keep-lit-concept.png`, SHA‑256 `99d9f12120f8d64d67616035552170faf948f15bca183be80a9c1b30f8caf65a`.
+- `src/windmill-lit-concept.png`, SHA‑256 `3f0591b07675d702d2a17a7cdaedbd587050c1f397257a63a63c378d47ebe4b7`.
+- `src/pavilion-lit-concept.png`, SHA‑256 `69809232ac5774ebbf5fdf0051fdf54fa359a295f1a04b625543e7330f072248`.
+- `src/lodge-lit-concept.png`, SHA‑256 `e16d6d0fddceb69484796960cc1e7a1bd5a5e330ccc352fc1a702a368f7d5b2c`.
+
+Additional 2026‑12‑02 Codex-generated tileable material concepts, awaiting in-engine review:
+
+- `src/snow-concept.png`, SHA‑256 `bbb1ed29d57f8229e2d14f3f22e14f9e21f8e381e6d9b5ef236f6bab953165a1`: fresh snow viewed from above.
+- `src/stone-concept.png`, SHA‑256 `5a4b59ab69f6f6d5213ef55af2931458b43b7d09f253ac18389876d8d02fb4e9`: grey retaining-wall blocks with snow on ledges.
+- `src/roof-concept.png`, SHA‑256 `92e76ba082ae9eed4feacef185b0141b059fcf5f8ef681a9c6c388537004dcb0`: snowy slate roof shingles.
+- `src/ice-concept.png`, SHA‑256 `285852c83e27e474ff888b808858f6786d6591d42b0e4a154daf5b3749012887`: frozen river ice from above.
+- `src/wood-concept.png`, SHA‑256 `a89c3a918bc63f4ed563501d1c466dbeab97ed9f662bc1fa512ee4881029a16b`: weathered alpine timber boards.
+- `src/plaster-concept.png`, SHA‑256 `ea59d1f58f902619a09d1131f67af18d825eb02384abf532812fd6c7cabc76e7`: aged pale plaster.

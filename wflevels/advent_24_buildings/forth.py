@@ -25,6 +25,8 @@ C_SOD, C_N, C_DT, C_FOCVIS, C_SHAKE = range(L.C_TMP0 + 20, L.C_TMP0 + 25)
 F_VAL, F_LIM = L.C_TMP0 + 30, L.C_TMP0 + 31     # av-fill's own scratch
 C_MS, C_H = L.C_TMP0 + 32, L.C_TMP0 + 33        # second of the hour, and the hour in seconds: both exact in float32,
                                                 # where the second of the day (to 86400) keeps only about 1/128 s
+C_AMBIENT, C_DRIFT, C_LIGHTS, C_PACE = range(L.C_TMP0 + 34, L.C_TMP0 + 38)
+DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed
@@ -60,9 +62,9 @@ def base_words() -> List[str]:
 def camera_words() -> List[str]:
     e, k = L.WIDE_EYE, L.WIDE_LOOK
     out = [
-        f": av-wide {C_MS} av@ {lit(L.DRIFT_PX)} / sin-rev dup {lit(L.DRIFT_X)} * {lit(e[0])} + {W_E} av! "
+        f": av-wide {C_DRIFT} av@ if {C_MS} av@ else 0 then {lit(L.DRIFT_PX)} / sin-rev dup {lit(L.DRIFT_X)} * {lit(e[0])} + {W_E} av! "
         f"{lit(L.DRIFT_LOOK_X)} * {lit(k[0])} + {W_L} av! {lit(e[1])} {W_E + 1} av! "
-        f"{C_MS} av@ {lit(L.DRIFT_PZ)} / sin-rev {lit(L.DRIFT_Z)} * {lit(e[2])} + {W_E + 2} av! "
+        f"{C_DRIFT} av@ if {C_MS} av@ else 0 then {lit(L.DRIFT_PZ)} / sin-rev {lit(L.DRIFT_Z)} * {lit(e[2])} + {W_E + 2} av! "
         f"{lit(k[1])} {W_L + 1} av! {lit(k[2])} {W_L + 2} av! ;",
         # ( n -- ): the close-up of door n into K
         f": av-close 1 - 3 * {CENTRE0} + "
@@ -92,17 +94,20 @@ def start_words() -> List[str]:
             f"0 {L.C_ACTIVE} av! 0 {L.C_PREV} av! 0 {L.C_AHOLD} av! 1 {L.C_STARTED} av! ;"]
 
 
-def clock_words() -> List[str]:
+def clock_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
+    settings = ' '.join(f"{ix['AdventSettings']} {fields[name]} property@ if else drop {default} then {cell} av!"
+                        for name, default, cell in (('Ambient motion', 1, C_AMBIENT), ('Camera drift', 1, C_DRIFT),
+                                                    ('Window lights', 1, C_LIGHTS), ('Reveal pace', 20, C_PACE)))
     return [f": av-clock INDEXOF_WALL_HOUR av@ 3600 * {C_H} av! INDEXOF_WALL_MINUTE av@ 60 * INDEXOF_WALL_SECOND av@ + {C_MS} av! "
             f"{C_H} av@ {C_MS} av@ + {C_SOD} av! "
-            f"INDEXOF_WALL_DAY av@ av-elig {C_N} av! INDEXOF_DELTA_TIME av@ {C_DT} av! 0 {C_FOCVIS} av! 0 {C_SHAKE} av! ;"]
+            f"INDEXOF_WALL_DAY av@ av-elig {C_N} av! INDEXOF_DELTA_TIME av@ {C_DT} av! 0 {C_FOCVIS} av! 0 {C_SHAKE} av! {settings} ;"]
 
 
 def dream_words() -> List[str]:
     P, HE, TC, TF = L.PACE, L.HOLD_END, L.T_CLOSE, L.T_FLY
     return [
         # slot k of cycle T3 at phase T4; u = T6, door = T7, t0 = T8
-        f": av-dream-slot {T4} av@ {T5} av@ {lit(P)} * - {T6} av! {T5} av@ 1 + {T7} av! 0 {T8} av! "
+        f": av-dream-slot {T4} av@ {T5} av@ {C_PACE} av@ * - {T6} av! {T5} av@ 1 + {T7} av! 0 {T8} av! "
         f"{T5} av@ 0 = if "
         f"  {C_SOD} av@ {T3} av@ < if INDEXOF_WALL_DAY av@ 1 - av-elig else {C_N} av@ then {T0} av! "
         f"  1 {T6} av@ {lit(TC)} / av-sm - {T0} av@ av-fill {lit(TC)} {T8} av! "
@@ -111,11 +116,11 @@ def dream_words() -> List[str]:
         f"{T7} av@ av-close "
         f"{T6} av@ {T8} av@ < if else "
         f"{T6} av@ {T8} av@ {lit(TF)} + < if {T6} av@ {T8} av@ - {lit(TF)} / av-fly-in 0 {T7} av@ 1 - {L.C_SWING0} + av! else "
-        f"{T6} av@ {lit(P - TF)} < if av-cam-k {T6} av@ {T8} av@ - {lit(TF)} - {lit(L.T_SWING)} / av-sm {T7} av@ 1 - {L.C_SWING0} + av! else "
-        f"{T6} av@ {lit(P - TF)} - {lit(TF)} / av-fly-out 1 {T7} av@ 1 - {L.C_SWING0} + av! "
+        f"{T6} av@ {C_PACE} av@ {lit(TF)} - < if av-cam-k {T6} av@ {T8} av@ - {lit(TF)} - {lit(L.T_SWING)} / av-sm {T7} av@ 1 - {L.C_SWING0} + av! else "
+        f"{T6} av@ {C_PACE} av@ {lit(TF)} - - {lit(TF)} / av-fly-out 1 {T7} av@ 1 - {L.C_SWING0} + av! "
         f"then then then ;",
         f": av-dream av-wide av-cam-w av-zero {C_N} av@ 0 = if else "
-        f"{C_N} av@ {lit(P)} * {lit(HE)} + {T3} av! {C_H} av@ {T3} av@ av-mod {C_MS} av@ + {T3} av@ av-mod {T4} av! {T4} av@ {lit(P)} / floor {T5} av! "
+        f"{C_N} av@ {C_PACE} av@ * {lit(HE)} + {T3} av! {C_H} av@ {T3} av@ av-mod {C_MS} av@ + {T3} av@ av-mod {T4} av! {T4} av@ {C_PACE} av@ / floor {T5} av! "
         f"{T5} av@ {C_N} av@ < if av-dream-slot else 1 {C_N} av@ av-fill then then ;",
     ]
 
@@ -169,7 +174,7 @@ def app_words() -> List[str]:
     ]
 
 
-def finish_words(ix: Dict[str, int]) -> List[str]:
+def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
     out = []
     per_door = []
     for d in range(1, 25):
@@ -177,10 +182,28 @@ def finish_words(ix: Dict[str, int]) -> List[str]:
         plaque, surprise = ix[f'Plaque{d:02}'], ix[f'Surprise{d:02}']
         per_door.append(
             f"{s} .35 > if 1 else 0 then {L.VIS_SURPRISE0 + d - 1} av! "
-            f"{s} .5 > {C_N} av@ 23 > | {C_N} av@ 0 > * if 1 else 0 then {L.VIS_WINDOWS0 + d - 1} av! "
+            f"{s} .5 > {C_N} av@ 23 > | {C_N} av@ 0 > * {C_LIGHTS} av@ * if 1 else 0 then {L.VIS_WINDOWS0 + d - 1} av! "
             f"{lit(L.OPEN_REV)} {s} * {C_FOCVIS} av@ {L.C_FOCUS} av@ {d} = * if {C_SHAKE} av@ + then INDEXOF_ROTATION_C {plaque} write-actor-mailbox "
-            f"{C_MS} av@ .1 * dup floor - INDEXOF_ROTATION_C {surprise} write-actor-mailbox")
+            f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then .1 * dup floor - INDEXOF_ROTATION_C {surprise} write-actor-mailbox")
+    per_door.append(f"{C_SOD} av@ 43200 av-mod 43200 / INDEXOF_ROTATION_B {ix['StationHour']} write-actor-mailbox "
+                    f"{C_MS} av@ 3600 av-mod 3600 / INDEXOF_ROTATION_B {ix['StationMinute']} write-actor-mailbox")
+    per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 20 av-mod 20 / INDEXOF_ROTATION_B {ix['WatermillWheel']} write-actor-mailbox "
+                    f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 30 av-mod 30 / INDEXOF_ROTATION_B {ix['WindmillSails']} write-actor-mailbox")
+    for door in L.SMOKE_DOORS:
+        x, y, z = L.building_origin(door)
+        w, d, h, _ = L.BODY[door]
+        per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 12 av-mod 12 / 3 * {lit(z+h+2.2)} + INDEXOF_Z_POS {ix[f'Smoke{door:02}']} write-actor-mailbox")
+    station_x, station_y, station_z = L.building_origin(12)
+    per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ 30 av-mod else 0 then dup 8 < if 1 else 0 then {L.VIS_TRAIN} av! "
+                    f"8 min {lit(station_x-4)} + INDEXOF_X_POS {ix['StationTrain']} write-actor-mailbox")
     out.append(": av-doors " + " ".join(per_door) + " ;")
+    flakes = [f"{ix['AdventSettings']} {snow_field} property@ if else drop 1 then {T9} av!"]
+    for g in range(L.SNOW_GROUPS):
+        phase = f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 20 av-mod 20 / {lit(g / L.SNOW_GROUPS)} + dup floor -"
+        flakes.append(f"{phase} dup 40 * 36 swap - INDEXOF_Z_POS {ix[f'SnowFlight{g:02}']} write-actor-mailbox "
+                      f"8 * negate {C_AMBIENT} av@ if {C_SOD} av@ else 0 then 17 av-mod 17 / {lit(g * .13)} + sin-rev 3 * + INDEXOF_X_POS {ix[f'SnowFlight{g:02}']} write-actor-mailbox "
+                      f"{T9} av@ .5 > if 1 else 0 then {L.SNOW_CELL0 + g} av!")
+    out.append(": av-snow " + " ".join(flakes) + " ;")
     foc, lock, shot, look = ix['Focus'], ix['Lock'], ix['cs_wide'], ix['LookAt']
     out.append(
         f": av-marks {C_FOCVIS} av@ if {L.C_FOCUS} av@ else 1 then 1 - 3 * {CENTRE0} + {T0} av! "
@@ -197,23 +220,23 @@ def finish_words(ix: Dict[str, int]) -> List[str]:
     return out
 
 
-def definitions(ix: Dict[str, int], mode: str) -> str:
+def definitions(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFAULT_FIELDS) -> str:
     assert mode in ('app', 'dream')
     lines = [f"\\ Advent 24 Buildings director ({mode}; generated by wflevels/advent_24_buildings/forth.py; do not edit)"]
-    lines += base_words() + camera_words() + start_words() + clock_words() + finish_words(ix)
+    lines += base_words() + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall'])
     lines += dream_words() if mode == 'dream' else app_words()
     body = "av-dream" if mode == 'dream' else "av-app"
-    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks ;")
+    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks av-snow ;")
     return "\n".join(lines)
 
 
-def director_script(ix: Dict[str, int], mode: str) -> str:
-    return definitions(ix, mode) + "\nav-tick\n"
+def director_script(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFAULT_FIELDS) -> str:
+    return definitions(ix, mode, fields) + "\nav-tick\n"
 
 
 def default_indices() -> Dict[str, int]:
     """Actor indices for tests run without a generated level (the generator passes the real map)."""
-    names = ['cs_wide', 'LookAt', 'Focus', 'Lock'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)]
+    names = ['cs_wide', 'LookAt', 'Focus', 'Lock'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)] + ['StationHour', 'StationMinute', 'WatermillWheel', 'WindmillSails', 'StationTrain', 'AdventSettings'] + [f'Smoke{d:02}' for d in L.SMOKE_DOORS] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
     return {n: 10 + k for k, n in enumerate(names)}
 
 

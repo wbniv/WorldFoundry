@@ -64,18 +64,9 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour):
             g.box(x, y, top + .6 + i*1.05, w*(.95-i*.17), d*(.95-i*.17), .22, roof)
     elif n == 16:
         g.box(x+w*.3, y, top, .55, .55, 1.5, stone)
-        # A small side wheel, outside the reveal door's swing.
-        g.disc(x + w*.35, front - .02, z + 2.1, .85, roof, n=12)
-        for dz in (-.45, .45):
-            g.box(x + w*.35, front - .07, z + 2.1 + dz, .12, .08, .42, gold, snowy=False)
     elif n == 17:
         for dx in (-.35, -.18, 0, .18, .35):
             g.box(x+dx*w, y-d/2+.12, z, .15, .2, h, snow)
-    elif n == 20:
-        # Fixed sails are a modelling placeholder for the planned rotating actor.
-        g.box(x, front - .05, top + .5, .24, .12, 2.7, roof, snowy=False)
-        g.box(x, front - .05, top + 1.72, 2.8, .12, .24, roof, snowy=False)
-        g.disc(x, front - .13, top + 1.84, .23, gold, n=12)
     elif n == 21:
         g.box(x, y, top, w*.82, d*.6, 1.0, rgb)
         g.box(x, y-d*.31, top+.7, w*.9, .25, .3, gold)

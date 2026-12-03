@@ -9,7 +9,7 @@ wf_level_build "$0" "$@"
 NAME=advent_24_buildings_screensaver_fps_texture_probe
 OUT="wflevels/$NAME"
 mkdir -p "$OUT"
-cp wflevels/advent_24_buildings_screensaver/textile.flags "$OUT/textile.flags"
+printf 'PAGEX=1024\nPAGEY=1024\nPERMPAGEX=1024\nPERMPAGEY=1024\n' > "$OUT/textile.flags"
 sed "s/advent_24_buildings_screensaver\.iff/$NAME.iff/" wflevels/advent_24_buildings_screensaver/advent_24_buildings_screensaver-standalone.iff.txt > "$OUT/$NAME-standalone.iff.txt"
 blender --background --python-exit-code 1 --python wflevels/advent_24_buildings/blender_create_advent_24_buildings.py -- --mode=dream
 bash wftools/wf_blender/build_level_binary.sh "$NAME"
