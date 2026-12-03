@@ -69,6 +69,17 @@ tank nodes. They forward explicitly exported tank options, such as
 continues to run the individual level's host build directly; that manual path
 does not use the incremental node.
 
+`task minute-machine-level` and `task tide-harbour-level` update only their
+respective clock using the same graph. `WF_LEVEL_BUILD_HOST=1` retains their
+direct host build. The other clocks can be updated individually with, for
+example, `bash scripts/clocks-levels.sh update lantern_bridge`; an individual
+update does not repack the Clocks bundle. Use `task clocks-update` to update
+the roster and its bundle.
+
+Clock settings capability JSON has its own node: a missing or changed file,
+or a change to its generator, can be repaired without rebuilding the Blender
+scene. A missing or damaged actor map requires rebuilding its clock.
+
 Aquarium, Clocks, Seahorse, Planted and Advent level nodes track the compiled schemas
 for their exported object classes, together with the shared Actor, LevelObj and
 LevelSettings schemas. If an export is missing or incomplete, the build falls

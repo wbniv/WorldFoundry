@@ -1774,12 +1774,22 @@ tasks:
   minute-machine-level:
     desc: "Build the Minute Machine level (Blender container -> wflevels/minute_machine-standalone.iff); plan docs/plans/2026-11-21-sixty-second-chain-reaction.md"
     cmds:
-      - bash wflevels/minute_machine/build.sh
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/minute_machine/build.sh
+        else
+          bash scripts/clocks-levels.sh update minute_machine
+        fi
 
   tide-harbour-level:
     desc: "Build the Tide Harbour level (Blender container -> wflevels/tide_harbour-standalone.iff, the committed output); plan docs/plans/2026-11-21-tide-harbour-clock.md, Verification 2"
     cmds:
-      - bash wflevels/tide_harbour/build.sh
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/tide_harbour/build.sh
+        else
+          bash scripts/clocks-levels.sh update tide_harbour
+        fi
 
   test-tide-harbour:
     desc: "Tide Harbour without the engine, in the Linux container: the model (tide against the printed table, sunrise and sunset against five published times, the hands, the options), the geometry (budget, winding, colour slots) and the director in the real zForth VM against the model; plan docs/plans/2026-11-21-tide-harbour-clock.md, Verification 1"

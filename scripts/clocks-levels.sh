@@ -17,13 +17,14 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: scripts/clocks-levels.sh [-h|--help] regenerate|update
+Usage: scripts/clocks-levels.sh [-h|--help] regenerate|update [CLOCK]
        scripts/clocks-levels.sh [-h|--help] check [--ref REF] [--keep]
 
   regenerate    rebuild every clock of wflevels/clocks-menu.manifest and wflevels/clocks-cd.iff in
                 the Blender container and write the tracked wflevels/ outputs here
                 (task clocks-regenerate); commit what changes
-  update        rebuild changed clocks and the bundle using content-based build nodes
+  update        rebuild changed clocks and the bundle using content-based build nodes;
+                with CLOCK, update only that clock and its settings
   check         rebuild REF's committed inputs (default HEAD) in a scratch copy under
                 build-docker/level-check/ and compare every tracked output with REF;
                 exit 1 and list the stale files (task clocks-check)
@@ -65,6 +66,7 @@ step() {
 
 regenerate_in_container() {
     local mode="${1:-regenerate}"
+    local selected="${2:-}"
     cd "$root"
     mkdir -p build-docker; : > build-docker/clocks-levels.log
     # shellcheck source=scripts/level-build.sh
@@ -77,6 +79,7 @@ regenerate_in_container() {
     export WF_BUILD_BLENDER_VERSION
     WF_BUILD_BLENDER_VERSION="$(blender --version)"
     for id in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print(" ".join(level_manifest.read("wflevels/clocks-menu.manifest").ids))'); do
+        [[ -z "$selected" || "$selected" == "$id" ]] || continue
         log "$id"
         if [[ "$id" == dutch_cuckoo_village ]]; then
             local atlas_inputs=(--input wflevels/dutch_cuckoo_village/house_textures.py)
@@ -119,9 +122,6 @@ regenerate_in_container() {
                     [[ "$grep_status" == 1 ]] || return "$grep_status"
                 fi
             done
-            if grep -q 'scripts/gen-settings-capabilities\.py' "wflevels/$id/build.sh"; then
-                inputs+=(--input scripts/gen-settings-capabilities.py)
-            fi
             if grep -q 'scripts/attach_indexed_palette\.py' "wflevels/$id/build.sh"; then
                 inputs+=(--input scripts/attach_indexed_palette.py)
             fi
@@ -138,6 +138,17 @@ regenerate_in_container() {
             local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
             [[ "$id" != dutch_cuckoo_village ]] || excludes+=(--exclude textures --exclude .gitignore)
             local tool_environment=()
+            local generated_outputs=() has_capabilities=0
+            if grep -q 'scripts/gen-settings-capabilities\.py' "wflevels/$id/build.sh"; then
+                local actor_map
+                actor_map="$(sed -nE 's/.*--actor-map[[:space:]]+([^[:space:]\\]+).*/\1/p' "wflevels/$id/build.sh")"
+                if [[ -z "$actor_map" || "$actor_map" == *$'\n'* ]]; then
+                    log "cannot identify settings outputs for clock: $id"
+                    return 1
+                fi
+                generated_outputs+=(--output "$actor_map")
+                has_capabilities=1
+            fi
             if [[ "$id" == corolla_gauge || "$id" == monastery_village ]]; then
                 export WF_BUILD_PILLOW_VERSION
                 WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
@@ -149,12 +160,16 @@ regenerate_in_container() {
                 --artifact-level "wflevels/$id/$id.lev" \
                 --env-prefix LANTERN_ --env-prefix DUTCH_ --env-prefix LAVA_ --env-prefix CUCKOO_ --env-prefix TULPENKADE_ \
                 "${tool_environment[@]}" "${excludes[@]}" \
-                --output "wflevels/$id/$id.lev" --output "wflevels/$id.iff" --output "wflevels/$id-standalone.iff" -- \
+                --output "wflevels/$id/$id.lev" --output "wflevels/$id.iff" --output "wflevels/$id-standalone.iff" "${generated_outputs[@]}" -- \
                 bash "wflevels/$id/build.sh"
+            if [[ "$has_capabilities" == 1 ]]; then
+                step python3 scripts/clock_capabilities.py "$id"
+            fi
         else
             step bash "wflevels/$id/build.sh"
         fi
     done
+    [[ -z "$selected" ]] || return 0
     log "bundle: wflevels/clocks-cd.iff"
     local bundle_inputs=(--input scripts/pack-clocks-bundle.py --input scripts/level_manifest.py
         --input wftools/cdpack-rs/target/release/cdpack --input wflevels/clocks-menu.manifest
@@ -172,18 +187,19 @@ regenerate_in_container() {
 
 regenerate() {
     local mode="${1:-regenerate}"
+    local selected="${2:-}"
     if [ -n "${WF_IN_CONTAINER:-}" ]; then
-        regenerate_in_container "$mode"
+        regenerate_in_container "$mode" "$selected"
         return
     fi
     if [[ "${WF_SCHEMA_VIEW_ACTIVE:-}" != 1 ]]; then
         if [[ "$mode" == update ]]; then
-            WF_SCHEMA_PROFILE=clocks exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/clocks-levels.sh" "$mode"
+            WF_SCHEMA_PROFILE=clocks exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/clocks-levels.sh" "$mode" "$selected"
         fi
-        exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/clocks-levels.sh" "$mode"
+        exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/clocks-levels.sh" "$mode" "$selected"
     fi
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="CARGO_HOME=/build/cargo-home" \
-        "$root/scripts/in-linux-container.sh" bash scripts/clocks-levels.sh "$mode"
+        "$root/scripts/in-linux-container.sh" bash scripts/clocks-levels.sh "$mode" "$selected"
 }
 
 check() {
@@ -220,7 +236,16 @@ check() {
 
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
-    regenerate|update) mode="$1"; shift; [ $# -eq 0 ] || { usage >&2; exit 2; }; regenerate "$mode" ;;
+    regenerate|update)
+        mode="$1"; shift
+        [ $# -le 1 ] || { usage >&2; exit 2; }
+        selected="${1:-}"
+        if [[ -n "$selected" ]]; then
+            [[ "$mode" == update ]] || { usage >&2; exit 2; }
+            cd "$root"
+            python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; sys.exit(0 if sys.argv[1] in level_manifest.read("wflevels/clocks-menu.manifest").ids else 1)' "$selected" || { log "unknown clock: $selected"; exit 2; }
+        fi
+        regenerate "$mode" "$selected" ;;
     check) shift; check "$@" ;;
     *) usage >&2; exit 2 ;;
 esac

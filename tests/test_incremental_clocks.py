@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_clock_update_skips_unchanged_and_rebuilds_only_changed_level(tmp_path):
-    for name in ("clocks-levels.sh", "build_node.py", "schema_access.py", "clock_dependencies.py", "level_schema_inputs.py", "level_artifacts.py"):
+    for name in ("clocks-levels.sh", "build_node.py", "schema_access.py", "clock_dependencies.py", "clock_capabilities.py", "level_schema_inputs.py", "level_artifacts.py"):
         dest = tmp_path / "scripts" / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "scripts" / name, dest)
@@ -19,6 +19,7 @@ def test_clock_update_skips_unchanged_and_rebuilds_only_changed_level(tmp_path):
         path.write_text(data)
         return path
     write("scripts/level-build.sh", "wf_level_build_tools() { :; }\n")
+    write("scripts/gen-settings-capabilities.py", "import pathlib,sys\np=pathlib.Path(sys.argv[sys.argv.index('--out')+1]); p.write_text('settings')\n")
     write("scripts/level_manifest.py", "class M: ids=('train_loops','bamboo_tipper_pond')\ndef read(_): return M()\n")
     write("wflevels/clocks-menu.manifest", "test manifest\n")
     write("wfsource/source/game/shell-menu.fth", "shell")
@@ -35,6 +36,7 @@ if __name__ == '__main__':
         write(f"wflevels/{name}/generate.py", "TEXTURE = 'art.png'\n")
         write(f"wflevels/{name}/{name}.lev", f'{{ \'OBJ\' {{ \'STR\' {{ \'NAME\' "Class Name" }} {{ \'DATA\' "{name}" }} }} }}')
         write(f"wfsource/source/oas/{name}.oad", "schema")
+        write("wfsource/source/oas/actor.oad", "actor")
         write(f"wflevels/{name}/build.sh", f"""#!/bin/bash
 set -e
 cat wflevels/{name}/art.png > wflevels/{name}.iff
@@ -42,13 +44,17 @@ cp wflevels/{name}.iff wflevels/{name}-standalone.iff
 cp wflevels/{name}.iff wflevels/{name}/mesh.iff
 printf 'FILE_HEADER({name},1)\\nROOM_ENTRY(mesh.iff,1)\\n' > wflevels/{name}/asset.inc
 printf x >> build-docker/{name}-count
+echo map > wflevels/{name}/actor-map.json
+python3 scripts/gen-settings-capabilities.py --actor-map wflevels/{name}/actor-map.json \\
+ --oad wfsource/source/oas/{name}.oad --inherited-oad wfsource/source/oas/actor.oad \\
+ --out wflevels/{name}/settings-capabilities.json
 """)
     for tool in ("cargo", "blender"):
         path = write(f"bin/{tool}", "#!/bin/sh\n[ \"$1\" = --version ] && echo 'fake 1'\nexit 0\n")
         path.chmod(0o755)
     env = dict(os.environ, WF_IN_CONTAINER="1", PATH=f"{tmp_path}/bin:{os.environ['PATH']}")
-    def update():
-        subprocess.run(["bash", "scripts/clocks-levels.sh", "update"], cwd=tmp_path, env=env, check=True)
+    def update(*args):
+        subprocess.run(["bash", "scripts/clocks-levels.sh", "update", *args], cwd=tmp_path, env=env, check=True)
     update()
     update()
     names = ("train_loops", "bamboo_tipper_pond", "bundle")
@@ -73,3 +79,17 @@ printf x >> build-docker/{name}-count
     write("wfsource/source/oas/bamboo_tipper_pond.oad", "changed schema")
     update()
     assert [(tmp_path / f"build-docker/{n}-count").read_text() for n in names] == ["xxx", "xxx", "xx"]
+    (tmp_path / "wflevels/train_loops/settings-capabilities.json").unlink()
+    update()
+    assert [(tmp_path / f"build-docker/{n}-count").read_text() for n in names] == ["xxx", "xxx", "xx"]
+    assert (tmp_path / "wflevels/train_loops/settings-capabilities.json").read_text() == "settings"
+    (tmp_path / "wflevels/bamboo_tipper_pond/actor-map.json").write_text("damaged")
+    update()
+    assert [(tmp_path / f"build-docker/{n}-count").read_text() for n in names] == ["xxx", "xxxx", "xx"]
+    generator = tmp_path / "scripts/gen-settings-capabilities.py"
+    generator.write_text(generator.read_text() + "# updated settings generator\n")
+    update()
+    assert [(tmp_path / f"build-docker/{n}-count").read_text() for n in names] == ["xxx", "xxxx", "xx"]
+    write("wflevels/train_loops/art.png", "changed again")
+    update("train_loops")
+    assert [(tmp_path / f"build-docker/{n}-count").read_text() for n in names] == ["xxxx", "xxxx", "xx"]
