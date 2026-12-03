@@ -337,6 +337,37 @@ flowchart TD
 - ~~**D. Settings and cameras.** The three fields, live changes, wheels turning on a pass, Journey stops. Gate: on PC, Houses changes live at 0, 1, 14 and 24 and Prayer wheels at 0, 108, 250 and 500, with stable placement; Cloud sea switches both ways.~~ (done 2026‑12‑03, step 5)
 - **E. Device.** On cast1, profile Houses 24 with Prayer wheels 500 and Cloud sea Translucent, and the defaults: 60 fps is the aim and 30 the floor. Report the measurement and expose the tested limits honestly. Will looks at both cloud seas on the TV and picks the default. Before installing, check for a newer pack APK from other sessions, then pack and deploy.
 
+## Cost on cast1 (layout 2)
+
+**Over the ceiling.** At the defaults layout 2 costs **30.4 ms of CPU a frame** on chromecast‑test‑01 (29.0 fps), against the German village's 19.6 ms ceiling and round 2's 14.09 ms. At Houses 24 and Prayer wheels 500 it costs **51.4 ms (17.6 fps)**, under the 30 fps floor. The level loads and runs in every state (684 objects, no FatalError or assert in `wf.log`), so the dictionary and the larger `MonasterySettings` struct hold on the device; the frame time does not.
+
+**Method.** The round‑2 method (one‑level probes, [prayer flags plan](2026-12-03-prayer-flag-jitter-and-texture.md), "Cost on cast1 (round 2)"): `screensaver-clocks-release-gompa11-e50f2efba.apk` with `assets/cd.iff` replaced by a one‑level bundle (cdpack, `shell.fth`) and `assets/wf_args.txt` given `--frame-profile`, by `scripts/swap-apk-assets.py`; each probe installed with `screensaver:install`, then a 100 s `check` job (`APP=clocks`). The coordinator cannot set an in‑level field and the Android host passes no `--property`, so the limits and Opaque probes carry a copy of `monastery_village-standalone.iff` (from `18fca127c`) with the settings object's three new int32 fields patched in place (offset 14884, the one match of `14, 108, 0` in the file, after Camera motion 0, Window lights 1 and the three zero choices): `24, 500, 0` and `14, 108, 1`. The triangle and draw counts below confirm the patch took. All three ran between 19:54 and 20:07 Bangkok time, so at night, with the houses' lit windows on. The first job waited behind another device job, so the runs are not at the same lap phase (defaults from 19:54:35, limits 20:00:30, Opaque 20:05:02); the gaps are far larger than lap‑to‑lap spread.
+
+| Probe (job) | CPU ms a frame: median of the windows' p50 (p95) | worst window p95 | frames a 5 s window (median fps) | triangles drawn | draws | app PSS |
+|---|---|---|---|---|---|---|
+| Round 2, shipped layout (`J‑62c42574d4d9`, recorded) | 14.09 (15.61) | | 150–208 | 18 238 | | 94.8 MB |
+| **Defaults**: Houses 14, Prayer wheels 108, Translucent (`J‑8317c69e0261`) | **30.37 (31.50)** | 35.6 | 140–159 (29.0) | 34 024 | 244 | 111.3 MB |
+| **Limits**: Houses 24, Prayer wheels 500, Translucent (`J‑e27cd311d171`) | **51.39 (55.98)** | 62.0 | 82–91 (17.6) | 42 625 | 624 | 127.0 MB |
+| **Opaque** at the defaults (`J‑ece5e709494f`) | **29.55 (31.23)** | 34.8 | 141–162 (29.4) | 31 846 | 235 | 109.0 MB |
+| Ceiling (German village) | 19.6 | | 59.9 fps | | | 156 MB |
+
+Where the time goes (median of the windows' p50, ms):
+
+| Probe | update | of which actors | of which director | render |
+|---|---|---|---|---|
+| Defaults | 8.87 | 3.03 | 5.49 | 21.49 |
+| Limits | 7.98 | 2.95 | 4.64 | 43.34 |
+| Opaque | 8.88 | 2.99 | 5.54 | 20.70 |
+
+- **Render is most of it, and it scales with draws.** 236 render actors and 233 static draws a frame at the defaults, 630 and 613 at the limits; render time goes from 21.5 to 43.3 ms, about 0.06 ms of CPU per extra draw. The wheels and houses are separate actors drawing one mesh each, so each adds a draw call.
+- **The director is about 5.5 ms** a frame (an earlier frame‑profile run of the shipped layout on cast1 showed 1.8 ms), and update 8.9 ms in all.
+- **Opaque saves about 0.8 ms** at the defaults (−2 200 triangles, −9 draws): the cloud sea is not the problem.
+- Memory stays under 156 MB at every setting (127 MB at the limits). `thermal.txt` after the defaults run: status 0, SoC 46 °C.
+
+[![cast1 during the defaults probe, 19:56, Journey camera, night](2026-12-03-gompa-layout-and-paths/cast1-defaults.png)](2026-12-03-gompa-layout-and-paths/cast1-defaults.png)
+
+**Install record (2026‑12‑03).** Bundle `e50f2efba` (`wflevels/clocks-cd.iff`, sha256 `434c14db…`; only `monastery_village-standalone.iff` differs from the gompa10 bundle `be919941d`). APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa11-e50f2efba.apk`, sha256 `bfbb7c2e…`, `assets/cd.iff` equal to the bundle, native libraries built fresh in a new worktree (53 of 53 Gradle tasks executed). Before: all three devices had gompa10 (installs at 15:22 to 15:58), no newer pack. chromecast‑test‑01: probes, then gompa11 (`J‑9342c52fe167`), Clock read back as `monastery_village`, Clocks Dream still selected, stay‑on 0. Tablet and Pixel: **not installed**; both went offline during the install (Wireless debugging not advertising; `readd` failed with `device-not-found-on-network`), so they need Will. The tablet install job `J‑9105290145aa` was left queued.
+
 ## Verification
 
 1. Build the mockup and run its checks: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py`. Expect fourteen PASS lines and exit 0.
@@ -422,11 +453,44 @@ flowchart TD
 
 6. After phase E: profile cast1 at Houses 24, Prayer wheels 500, Cloud sea Translucent, and at the defaults. Record the fps; 30 is the floor.
 
-    **Not run** (the orchestrator runs the cast1 cost probe).
+    ```
+    $ task chromecast:check DEVICE=chromecast-test-01 APP=clocks DURATION=100   # after installing each probe; summarize.py over the run's wf.log windows
+    J-8317c69e0261: completed {"error": null, "health": "ready"}
+    defaults: windows 21 (+1 dropped); p50 30.37 ms (p95 31.50); worst window p95 35.6; frames/5 s 140-159 (median 145 = 29.0 fps); triangles median 34024, draws median 244; PSS 111.3 MB
+    J-e27cd311d171: completed {"error": null, "health": "ready"}
+    limits: windows 22 (+1 dropped); p50 51.39 ms (p95 55.98); worst window p95 62.0; frames/5 s 82-91 (median 88 = 17.6 fps); triangles median 42625, draws median 624; PSS 127.0 MB
+    J-ece5e709494f: completed {"error": null, "health": "ready"}
+    opaque: windows 22 (+1 dropped); p50 29.55 ms (p95 31.23); worst window p95 34.8; frames/5 s 141-162 (median 147 = 29.4 fps); triangles median 31846, draws median 235; PSS 109.0 MB
+    ```
+
+    **FAIL** (2026‑12‑03). The defaults run at 29.0 fps (30.4 ms CPU, ceiling 19.6 ms), the limits at 17.6 fps, under the 30 floor. See [Cost on cast1 (layout 2)](#cost-on-cast1-layout-2).
 
 7. After phase E: pack, check that no newer pack APK exists, install, and confirm the level on cast1 and the tablet.
 
-    **Not run** (the orchestrator packs, installs and checks).
+    ```
+    $ scripts/in-linux-container.sh bash -c 'python3 scripts/pack-clocks-bundle.py'   # sparse worktree at 58a916262
+      L16: 5988352 bytes at sector 15384 (monastery_village-standalone.iff)
+      MENU: 431 bytes at sector 19831 ("WF Clocks", 18 entries)
+    $ sha256sum wflevels/clocks-cd.iff
+    434c14db4311c2f6971ee414b76aed5c09e8cfecf893946fe72c2ece48d94bfb  wflevels/clocks-cd.iff   # L16 byte-identical to 18fca127c's level; pushed as e50f2efba
+    $ ./gradlew :screensaver:assembleClocksRelease --offline
+    BUILD SUCCESSFUL in 24m 59s
+    53 actionable tasks: 53 executed
+    $ unzip -p screensaver-clocks-release-gompa11-e50f2efba.apk assets/cd.iff | sha256sum
+    434c14db4311c2f6971ee414b76aed5c09e8cfecf893946fe72c2ece48d94bfb  -
+    $ task chromecast:screensaver:install DEVICE=chromecast-test-01 APK=…gompa11-e50f2efba.apk
+    J-9342c52fe167: completed {"error": null, "health": "ready"}
+    $ task chromecast:screensaver:setting DEVICE=chromecast-test-01 SETTING_ID=clock VALUE=monastery_village; task chromecast:screensaver:list DEVICE=chromecast-test-01
+      "selected_component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "stay_on_while_plugged_in": 0,
+                "value": "monastery_village",
+    $ task chromecast:readd DEVICE=tablet-lenovo-tab-p11-pro-19a57145
+    J-b6e1b9ca87a6: failed: device-not-found-on-network
+    $ task chromecast:readd DEVICE=phone-pixel-8-pro
+    J-065691205b2e: failed: device-not-found-on-network
+    ```
+
+    **FAIL, partly.** No newer pack existed (all three devices had gompa10). cast1 has gompa11 and the level loads and runs there (684 objects, no FatalError, frame above). The tablet and the Pixel lost their transport during the install and need Will (Wireless debugging); the tablet capture and the Level Settings check on the tablet were not run.
 
 
 ## Why the director is 74 KB
