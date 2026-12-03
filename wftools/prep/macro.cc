@@ -257,11 +257,13 @@ macro::DoSubstitution(ktsRWCTokenizer& next,int& substCount)
                 string name = token.substr(0,delimiterIndex);
                 string value = token.substr(delimiterIndex+2);
                 
+                // trim the spaces beside "=>" (NextMacroArgument already strips the
+                // name's leading whitespace, so these are the two inner edges)
                 while(name.size() && name[name.size()-1] == ' ')
-                    value.erase(name.size()-1,1);
+                    name.erase(name.size()-1,1);
 
                 while(value.size() && value[0] == ' ')
-                    value.erase(1,1);
+                    value.erase(0,1);
 
                 // now confirm that this name matches an existing parameter
                 AssertMsg(ValidParameter(name),"There is no parameter named " << name);
