@@ -3,7 +3,8 @@
 
 No engine, no display: Minute Machine's VM host (tests/verify_minute_machine_forth.py), answering property@ from a
 table and printing the visibility cells after each frame. Plan docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md
-(Verification 2 to 4; HOWTO T4): the hour show frame by frame at noon, midnight, 01:00 and 10:00, the three solos, entry
+(Verification 2 to 4; HOWTO T4): the hour show frame by frame at noon, midnight, 01:00 and 10:00 (and the stable yak's
+walk-out in the 9 s before noon and midnight), the three solos, entry
 at 09:59:59, 10:00:10, 10:30:04 and 23:59:59, clock jumps both ways, a whole Journey quarter, dawn and dusk, the settings
 (Still, lights off, snow always and never) and winter against summer; the stacks stay balanced every frame.
 
@@ -93,6 +94,8 @@ def cases():
     out = []
     for hour in (0, 12, 1, 10):                                      # the hour show, frame by frame (25 fps)
         out += [(hour, 0, 0.013 + 0.04 * i) for i in range(626)]
+    for hour in (11, 23):                                            # the stable yak's walk-out, in the 8 s before the hour
+        out += [(hour, 59, 51.013 + 0.04 * i) for i in range(225)]
     for minute, hours in ((15, (10,)), (30, (10, 11)), (45, (10,))):  # the solos; both lions
         for hour in hours:
             out += [(hour, minute, 0.007 + 0.1 * i) for i in range(85)]

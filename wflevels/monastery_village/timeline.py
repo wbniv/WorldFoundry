@@ -69,6 +69,13 @@ def chain(var, values, edges):
 OPEN = .22                      # the door leaves swing 79 degrees
 YAK_ARCH = 24.0                  # the hour dolly's extra height at mid-flight (4 x 6 m), to clear the wheel row
 YAK_OUT = 3.2                   # how far the stable yak walks out
+# ... and when, in seconds from the hour (smoothsteps). It leaves the stable 8 s before the hour and stands in the courtyard
+# as the hour strikes, a second before its first call: 0.40 m/s on average (the caravan's 0.35 to 0.44), 0.60 m/s at most,
+# so its shortest swing is 0.38 s (cattle: 0.45 s). It backs in after the last of twelve calls (17.2 s) and is home by the
+# show's end at 24 s: 0.49 m/s on average. Until 2026-12-03 it was 2.6 s out (1.85 m/s at most, a 0.12 s swing) and 3.5 s back.
+YAK_LEAVE, YAK_OUT_SECONDS = -8.0, 8.0
+YAK_RETURN, YAK_BACK_SECONDS = 17.5, 6.5
+YAK_BOB = .065                  # the body's rise twice a gait cycle at mid-walk (the caravan's .05 at size 1, for size 1.3)
 CARAVAN_SECONDS = 56.0          # a crossing of the bridge
 PACK_UP, PACK_REST, PACK_DOWN = 70.0, 25.0, 70.0
 NIGHT_DROP = 1.0                # the Journey flies this much lower at night
@@ -365,11 +372,14 @@ def program():
     set_('u', (t - L.YAK_CALL_FIRST - P.var('k') * L.YAK_CALL_GAP) / L.YAK_CALL_LEN)
     pulse = ite(show & (P.var('k') > -.5) & (P.var('k') < n) & (P.var('u') < 1), sinr(P.var('u') / 2), 0)
     w('Yak0Head', 'a', -0.14 * pulse)
-    # ... after stepping out of the stable into the courtyard, and back in once the count is done
-    set_('gy', sm((t - .4) / 2.6) * (1 - sm((t - 19) / 3.5)))
+    # ... after stepping out of the stable into the courtyard before the hour, and backing in once the count is done
+    set_('th', ite(t > 3500, t - 3600, t))                         # seconds from the nearest hour (the camera uses it too)
+    th = P.var('th')
+    set_('gy', sm((th - YAK_LEAVE) / YAK_OUT_SECONDS) * (1 - sm((th - YAK_RETURN) / YAK_BACK_SECONDS)))
     gy = P.var('gy')
     set_('ywalk', gy * (1 - gy) * 4)
-    bob = .09 * P.var('ywalk') * absx(sinr(t / 1.1))
+    stable_stride = rest_stride(YAK_OUT, 1.3)
+    bob = YAK_BOB * P.var('ywalk') * absx(sinr(YAK_OUT * gy / stable_stride))     # locked to the gait, not the clock
     yx = L.YAK_STABLE[0] - YAK_OUT * gy
     w('Yak0', 'x', yx)
     w('Yak0', 'y', L.YAK_STABLE[1])
@@ -378,7 +388,7 @@ def program():
     w('Yak0Head', 'y', L.YAK_STABLE[1])
     w('Yak0Head', 'z', L.COURT_Z + L.YAK_HEAD_DZ + bob)
     yak_legs(P, 'Yak0', 1.3, yx, L.YAK_STABLE[1], L.COURT_Z, .75, math.sin(TAU * .75), math.cos(TAU * .75),
-             YAK_OUT * gy, 1.0, rest_stride(YAK_OUT, 1.3))
+             YAK_OUT * gy, 1.0, stable_stride)
     # the herd grazes: each head dips on its own phase
     for i in range(len(L.HERD)):
         w(f'HerdYak{i}Head', 'a', 0.10 * (0.5 - 0.5 * cosr(t / (32 + 5 * i) + 0.21 * i)))
@@ -569,8 +579,6 @@ def program():
     set_('shotw', ite(tq < 450, 1 - sm((tq - H) / L.SHOT_RELEASE), sm((tq - (900 - L.SHOT_LEAD)) / L.SHOT_LEAD)))
     # the hour call: the camera eases in on the stable yak from the last seconds before the hour, to a raised shot over the
     # courtyard and then a close low three-quarter view of its head for the first calls, then eases back to the wide view
-    set_('th', ite(t > 3500, t - 3600, t))
-    th = P.var('th')
     set_('tout', ite(n * L.YAK_CALL_GAP < 8.5, 9.0, ite(n * L.YAK_CALL_GAP < 9.5, L.YAK_CALL_FIRST + n * L.YAK_CALL_GAP, 10.0)))
     active = (th > -20) & (th < SHOW)
     set_('push', ite(active, sm((th + 18) / 20.0) * (1 - sm((th - P.var('tout')) / 13.5)), 0))
@@ -606,6 +614,11 @@ def frame(hour, minute, second, day=8000, still=0, lights=1, snow=0):
     return PROGRAM.run({'hr': hour, 'mi': minute, 'sc': second, 'day': day}, settings)
 
 
+def hour_frame(hour, sec, **k):
+    """frame() at `sec` seconds from the start of `hour` (negative: in the minute before it)."""
+    return frame((hour - 1) % 24, 59, 60 + sec, **k) if sec < 0 else frame(hour, 0, sec, **k)
+
+
 def selftest():
     w, cells = frame(10, 8, 0)
     assert abs(w['minute_hand', 'b'] - 48 / 360) < 1e-9 and abs(w['hour_hand', 'b'] - 304 / 360) < 1e-9
@@ -620,7 +633,9 @@ def selftest():
         up = False
         count = 0
         for i in range(0, 480):
-            lifted = frame(h, 0, i / 20)[0]['Yak0Head', 'a'] < -0.07
+            w_ = frame(h, 0, i / 20)[0]
+            lifted = w_['Yak0Head', 'a'] < -0.07
+            assert w_['Yak0Head', 'a'] == 0 or abs(w_['Yak0', 'x'] - (L.YAK_STABLE[0] - YAK_OUT)) < 1e-9, (h, i)   # calls standing
             count += lifted and not up
             up = lifted
         return count
@@ -669,9 +684,46 @@ def selftest():
     assert frame(10, 8, 0)[0]['DoorL', 'c'] == 0 and frame(12, 0, 30)[0]['DoorR', 'c'] == 0 and abs(frame(10, 30, 3.5)[0]['DoorL', 'c']) > .2
     # dancers wait inside the hall wall, so nobody stands in a closed doorway
     assert frame(12, 0, 0.5)[0]['Dancer3', 'y'] > 11.5 and frame(12, 0, 23.9)[0]['Dancer3', 'y'] > 11.5
-    # the stable yak steps out for the count and is back in its stable afterwards
-    assert abs(frame(12, 0, 10.0)[0]['Yak0', 'x'] - (L.YAK_STABLE[0] - YAK_OUT)) < 1e-6
-    assert frame(12, 0, 30.0)[0]['Yak0', 'x'] == L.YAK_STABLE[0] and frame(10, 8, 0)[0]['Yak0Head', 'x'] == L.YAK_STABLE[0] + L.YAK_HEAD_DX
+    # the stable yak walks out in the 8 s before the hour, stands at its mark for the count, and is back in by the show's end
+    out_x, home_x = L.YAK_STABLE[0] - YAK_OUT, L.YAK_STABLE[0]
+    yak_x = lambda hour, sec: hour_frame(hour, sec)[0]['Yak0', 'x']
+    for hour in (12, 1, 0):
+        assert yak_x(hour, YAK_LEAVE - .05) == home_x and yak_x(hour, YAK_LEAVE + .3) < home_x, hour
+        assert abs(yak_x(hour, 0.0) - out_x) < 1e-9 and abs(yak_x(hour, YAK_RETURN) - out_x) < 1e-9, hour
+        assert yak_x(hour, YAK_RETURN + .3) > out_x and yak_x(hour, SHOW) == home_x, hour
+    assert abs(frame(12, 0, 10.0)[0]['Yak0', 'x'] - out_x) < 1e-6
+    assert frame(12, 0, 30.0)[0]['Yak0', 'x'] == home_x and frame(10, 8, 0)[0]['Yak0Head', 'x'] == home_x + L.YAK_HEAD_DX
+    # ... at a walk, not a hurry: out at the caravan's pace on average, and never so fast that a swing is under 0.35 s
+    # (cattle swing a leg in about 0.45 s); back after the last of twelve calls, no swing under 0.3 s, and home by 24 s
+    stable_stride = rest_stride(YAK_OUT, 1.3)
+
+    def peak_speed(t0, seconds):
+        xs = [yak_x(12, t0 + i / 50) for i in range(int(seconds * 50) + 1)]
+        return max(abs(b - a) for a, b in zip(xs, xs[1:])) * 50
+    v_out, v_back = peak_speed(YAK_LEAVE, YAK_OUT_SECONDS), peak_speed(YAK_RETURN, YAK_BACK_SECONDS)
+    swing_out, swing_back = (1 - DUTY) * stable_stride / v_out, (1 - DUTY) * stable_stride / v_back
+    assert .35 <= YAK_OUT / YAK_OUT_SECONDS <= .45 and swing_out > .35, (v_out, swing_out)
+    assert YAK_RETURN > L.YAK_CALL_FIRST + 11 * L.YAK_CALL_GAP + L.YAK_CALL_LEN and YAK_RETURN + YAK_BACK_SECONDS <= SHOW
+    assert swing_back > .3, (v_back, swing_back)
+    # ... and stops on a quarter of its gait cycle, where all four hooves are down (the stride is chosen for it)
+    quarters = YAK_OUT / stable_stride * 4
+    assert abs(quarters - round(quarters)) < 1e-9, quarters
+    # ... in the picture: the hour camera keeps its body and head in frame while it walks out and back
+    half = math.tan(math.radians(30))
+    for sec in [YAK_LEAVE + i / 4 for i in range(int(YAK_OUT_SECONDS * 4) + 1)] + [YAK_RETURN + i / 4 for i in range(int(YAK_BACK_SECONDS * 4) + 1)]:
+        w_ = hour_frame(12, sec)[0]
+        eye = [w_['Camera', a] for a in 'xyz']
+        fwd = [w_['LookAt', a] - e for a, e in zip('xyz', eye)]
+        n_ = math.sqrt(sum(c * c for c in fwd))
+        fwd = [c / n_ for c in fwd]
+        rt = [fwd[1] / math.hypot(fwd[0], fwd[1]), -fwd[0] / math.hypot(fwd[0], fwd[1]), 0.0]
+        up = [rt[1] * fwd[2] - rt[2] * fwd[1], rt[2] * fwd[0] - rt[0] * fwd[2], rt[0] * fwd[1] - rt[1] * fwd[0]]
+        for p in ((w_['Yak0', 'x'], w_['Yak0', 'y'], w_['Yak0', 'z'] + 1.0), tuple(w_['Yak0Head', a] for a in 'xyz')):
+            d = [a - e for a, e in zip(p, eye)]
+            depth = sum(a * b for a, b in zip(d, fwd))
+            sx = sum(a * b for a, b in zip(d, rt)) / depth / (half * 16 / 9)
+            sy = sum(a * b for a, b in zip(d, up)) / depth / half
+            assert depth > 1 and abs(sx) < .8 and abs(sy) < .8, (sec, p, sx, sy)
     # the caravan crosses three times in every quarter, each time the camera is over the bridge, and the direction alternates
     for quarter in (15, 0):
         runs, prev, starts = 0, 0, []
@@ -698,24 +750,28 @@ def selftest():
     assert frame(21, 40, 0, lights=0)[1][L.DIALLIT_CELL] == 0
     assert sum(frame(21, 40, i / 3)[1][L.LAMP_CELL0 + 1] for i in range(60)) in range(40, 60) and frame(12, 0, 0)[1][L.LAMP_CELL0] == 0
     # legs swing while a yak walks out (and are still in its stable), cymbals clash, the mill drum turns with the water wheel
-    walk = {t: [frame(12, 0, i / 10)[0][f'Yak0Legs{t}', 'a'] for i in range(0, 200)] for t, *_ in YAK_LEGS}
+    walk = {t: [hour_frame(12, YAK_LEAVE + i / 10)[0][f'Yak0Legs{t}', 'a'] for i in range(0, int(YAK_OUT_SECONDS * 10))]
+            for t, *_ in YAK_LEGS}
     assert all(max(v) > .04 and min(v) < -.04 for v in walk.values()), {t: (max(v), min(v)) for t, v in walk.items()}
     # the four legs are independent: no two swing in step (a lateral-sequence walk puts each a quarter cycle from the next)
     for i, (ta, *_) in enumerate(YAK_LEGS):
         for tb, *_ in YAK_LEGS[i + 1:]:
             assert any(abs(a - b) > .02 for a, b in zip(walk[ta], walk[tb])), (ta, tb)
     # a swinging foot lifts, a planted one does not
-    rise = [frame(12, 0, i / 10)[0]['Yak0LegsFL', 'z'] - L.COURT_Z for i in range(5, 30)]
+    rise = [hour_frame(12, YAK_LEAVE + 1 + i / 10)[0]['Yak0LegsFL', 'z'] - L.COURT_Z for i in range(60)]
     assert max(rise) - min(rise) > .03, (max(rise), min(rise))
-    # standing (in its stable, or out for the count) all four hooves are on the ground and keep still
-    for when in ((12, 0, 30.0), (10, 8, 0), (12, 0, 10.0)):
+    # standing (in its stable, just before leaving it, just arrived at its mark as the hour strikes, or out for the count)
+    # all four hooves are on the ground and keep still
+    for when in ((12, 0, 30.0), (10, 8, 0), (11, 59, 50.0), (12, 0, 0.0), (12, 0, 10.0)):
         stand, later = frame(*when)[0], frame(when[0], when[1], when[2] + 1.5)[0]
         for t_, *_ in YAK_LEGS:
             assert abs(hoof(stand, f'Yak0Legs{t_}', 1.3)[2] - L.COURT_Z) < 1e-9, (when, t_)
             assert math.dist(hoof(stand, f'Yak0Legs{t_}', 1.3), hoof(later, f'Yak0Legs{t_}', 1.3)) < 1e-9, (when, t_)
     # walking, a hoof on the ground does not slide: the stable yak out and back, and the lead caravan yak on the bridge
-    worst = planted_slip('Yak0', 1.3, rest_stride(YAK_OUT, 1.3), lambda w: L.YAK_STABLE[0] - w['Yak0', 'x'],
-                         [(12, 0, .45 + i / 200) for i in range(500)] + [(12, 0, 19.05 + i / 200) for i in range(680)], L.COURT_Z)
+    worst = planted_slip('Yak0', 1.3, stable_stride, lambda w: L.YAK_STABLE[0] - w['Yak0', 'x'],
+                         [(11, 59, 60 + YAK_LEAVE - .2 + i / 200) for i in range(int((.2 - YAK_LEAVE) * 200))]
+                         + [(12, 0, i / 200) for i in range(41)]
+                         + [(12, 0, YAK_RETURN - .2 + i / 200) for i in range(int((YAK_BACK_SECONDS + .4) * 200))], L.COURT_Z)
     assert worst < .01, worst
     on = next(sec for sec in range(900, 1800) if frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 3040] == 1
               and frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 'c'] == .25)
@@ -756,7 +812,9 @@ def selftest():
             prev = cur
     print(f'timeline selftest: OK (closest dancers {near:.2f} m; dial {L.dial_fraction() * 100:.1f} % of picture height; '
           f'camera moves at most {step * 10:.2f} m/s; planted hooves slide at most {worst * 1000:.4f} mm/s (stable yak), '
-          f'{worst_c * 1000:.4f} mm/s (caravan))')
+          f'{worst_c * 1000:.4f} mm/s (caravan); the stable yak walks out in {YAK_OUT_SECONDS:.1f} s at '
+          f'{YAK_OUT / YAK_OUT_SECONDS:.2f} m/s, peak {v_out:.2f} m/s, shortest swing {swing_out:.2f} s, and back in '
+          f'{YAK_BACK_SECONDS:.1f} s, shortest swing {swing_back:.2f} s)')
 
 
 if __name__ == '__main__':

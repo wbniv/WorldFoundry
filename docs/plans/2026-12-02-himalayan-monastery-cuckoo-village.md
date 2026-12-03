@@ -443,8 +443,96 @@ Will: "make a new 'study' by placing the camera and recording". [`wflevels/yak_g
 
 **Found:** a planted hoof slides forward about **24 cm** over the ground each step (`python3 wflevels/yak_gait_study/gait.py` reports 23.9 cm for every leg). In a half cycle of stance the body walks half a stride (75 cm) but the hip swing carries the hoof back only 2 × 0.6 m × sin(0.07 rev) = 51 cm. Two ways to plant the feet, for Will to choose: a wider swing (`GAIT` about 0.107 rev, 38° each way) or a shorter stride (`STRIDE` about 1.02 m, so the legs move faster for the same walking speed).
 
-**Fixed the same day** ([study plan, "Planted hooves"](2026-12-03-yak-gait-study.md)): neither of those two, since a sinusoid slides at any width. From measured cattle (duty factor 0.66, a 0.45 s swing, 25° protraction; footfalls LH, LF, RH, RF) the yaks now walk with **duty factor 0.75** and a **0.70 m stride** at size 1. In stance a hoof's offset ahead of the hip falls linearly with the distance walked, so the leg's pitch is an arcsine and the hip rides at L√(1 − r²): the sole neither slides nor lifts (0.0000 mm/s in the reference, for the study's yak, the stable yak and the lead caravan yak). The swing is a cubic that meets the ground at zero speed, lifting 6 cm. The phase is distance over stride, so no yak's ground speed changed; the cycle is now 1.45 to 1.82 s for the caravan and the pack yak. The stable yak and the pack yak stop on a quarter phase (a stride chosen per walk), where all four hooves are down, instead of fading their legs while still moving. Open: the stable yak's walk‑out reaches 1.85 m/s (a 0.12 s swing at its peak), and the pack yak turns in place on fixed legs. Rebuilt (`monastery_village.lev`: only the director changed; the Journey clearance gate passed, 1.66 m minimum eye distance) and the WF Clocks bundle repacked (`wflevels/clocks-cd.iff`: Gompa 5 629 952 → 5 634 048 bytes, every level before it byte‑identical). Not built into an APK or installed anywhere; cast1 cost not re‑measured (director +6 % tokens).
+**Fixed the same day** ([study plan, "Planted hooves"](2026-12-03-yak-gait-study.md)): neither of those two, since a sinusoid slides at any width. From measured cattle (duty factor 0.66, a 0.45 s swing, 25° protraction; footfalls LH, LF, RH, RF) the yaks now walk with **duty factor 0.75** and a **0.70 m stride** at size 1. In stance a hoof's offset ahead of the hip falls linearly with the distance walked, so the leg's pitch is an arcsine and the hip rides at L√(1 − r²): the sole neither slides nor lifts (0.0000 mm/s in the reference, for the study's yak, the stable yak and the lead caravan yak). The swing is a cubic that meets the ground at zero speed, lifting 6 cm. The phase is distance over stride, so no yak's ground speed changed; the cycle is now 1.45 to 1.82 s for the caravan and the pack yak. The stable yak and the pack yak stop on a quarter phase (a stride chosen per walk), where all four hooves are down, instead of fading their legs while still moving. Open: ~~the stable yak's walk‑out reaches 1.85 m/s (a 0.12 s swing at its peak)~~ (resolved below, "Hour‑call walk‑out, stretched"), and the pack yak turns in place on fixed legs. Rebuilt (`monastery_village.lev`: only the director changed; the Journey clearance gate passed, 1.66 m minimum eye distance) and the WF Clocks bundle repacked (`wflevels/clocks-cd.iff`: Gompa 5 629 952 → 5 634 048 bytes, every level before it byte‑identical). Not built into an APK or installed anywhere; cast1 cost not re‑measured (director +6 % tokens).
 
 [Video after the fix](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4) · [GIF after](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-side.gif) · [video before](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-before-slide.mp4) · [GIF before](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-side-before-slide.gif)
 
 ![Each hoof along the ground against time, before and after: the planted hoof moved up to 23.9 cm before, 0.0000 cm after](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study-hoof-slide.png)
+
+### Hour‑call walk‑out, stretched (2026‑12‑03)
+
+Will: "Hour‑call walk‑out: stretch, yes ... perhaps even longer?" The length was left to us. The open item from the [gait study](2026-12-03-yak-gait-study.md) was that the stable yak walked its 3.2 m out in a 2.6 s smoothstep. That is 1.85 m/s at its peak, a 0.12 s swing in the hour‑call close‑up: a hurried shuffle.
+
+**Chosen: 8 s, ending as the hour strikes.** The yak leaves its stable at `:59:52`, stands at its mark from `:00:00` and lifts its head for the first call a second later. This keeps the story: it walks out, stands, calls the hour, walks back. It also leaves every other part of the show where it was: the calls, the horns, the doors, the dancers and the camera ramps all keep their times. The camera is already pushing in from `:59:42`, and the yak walks towards the point the shot looks at, so it stays in the picture all the way (the self‑test now checks this every 0.25 s). It backs into the stable after the last of twelve calls, from 17.5 s to 24 s (6.5 s, was 3.5 s), so the whole call still fits in the 24 s show.
+
+| | Before | After |
+|---|---|---|
+| Walk‑out | 0.4 to 3.0 s (2.6 s) | −8.0 to 0.0 s (8.0 s) |
+| Average, peak speed | 1.23, 1.85 m/s | **0.40, 0.60 m/s** (caravan: 0.35 to 0.44 m/s) |
+| Swing at the average, at the peak | 0.19, 0.12 s | **0.57, 0.38 s** (cattle: 0.45 s) |
+| Froude number at the peak | 0.45 (near a trot) | 0.05 |
+| Walk back | 19.0 to 22.5 s (3.5 s): 1.37 m/s peak, 0.17 s swing | 17.5 to 24.0 s (6.5 s): 0.74 m/s peak, 0.31 s swing |
+| First call (1.0 s) | while it was still walking | standing at its mark |
+| Body bob | 9 cm, 0.55 s period (the clock) | 6.5 cm, twice a gait cycle (the distance walked) |
+
+The stride is unchanged: `rest_stride` depends on the distance, not the time. 3.2 m is 3.5 cycles of 0.914 m, 14 quarter cycles, so the walk still ends with all four hooves down. The bob had to move to the gait: at the new pace a cycle takes 1.5 s or more, and a bob on a fixed 0.55 s period would jiggle three times per step. Its height is now the caravan yaks' 5 cm at size 1, scaled to the stable yak's 1.3.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> InStable
+    InStable --> WalkingOut: −8 s (:59:52)
+    WalkingOut --> AtMark: 0 s, four hooves down
+    AtMark --> Calling: 1.0 s + 1.4 s × k, one lift per hour counted
+    Calling --> AtMark: 0.8 s lift
+    AtMark --> BackingIn: 17.5 s (after the 12th call ends at 17.2 s)
+    BackingIn --> InStable: 24 s, four hooves down
+```
+
+**Rejected.** (1) Walking out during the calls, from 0 to 7 s: the yak would lift its head mid‑stride, and when the close shot is reached at 4 s it would not yet be at the spot the shot looks at. (2) Moving the calls later to make room: the count's end, the camera's ease‑out (`tout`) and the dancers' timings would all move, a wider change than the problem needs. (3) 7 s, the starting suggestion: 0.46 m/s on average is just above the caravan's range, and its shortest swing is 0.33 s. 9 s would bring that swing to 0.43 s, but at an average pace of 0.36 m/s, the bottom of the caravan's range, and the walk would start further out in the push‑in. 8 s sits in the middle of the caravan's pace, and its shortest swing is within 15 % of a cow's.
+
+**Changed:** `wflevels/monastery_village/timeline.py`: `YAK_LEAVE`, `YAK_OUT_SECONDS`, `YAK_RETURN`, `YAK_BACK_SECONDS` and `YAK_BOB`. The walk now runs on `th` (seconds from the nearest hour, now set before the yak and shared with the camera). New self‑test checks: when it leaves, arrives and is home again (for 12, 1 and 0 o'clock); the average and peak pace and the shortest swing out and back; the quarter‑cycle stop; hooves planted and still just before it leaves and as it arrives; no planted slide over the whole walk out and back; every head lift made standing at the mark; body and head inside the picture while it walks. `tests/verify_monastery_village_forth.py` adds the walk‑out frame by frame before noon and midnight. Level rebuilt; WF Clocks repacked.
+
+#### Verification (walk‑out)
+
+1. `python3 wflevels/monastery_village/timeline.py`
+
+    ```
+    timeline selftest: OK (closest dancers 2.40 m; dial 10.7 % of picture height; camera moves at most 4.96 m/s; planted hooves slide at most 0.0000 mm/s (stable yak), 0.0000 mm/s (caravan); the stable yak walks out in 8.0 s at 0.40 m/s, peak 0.60 m/s, shortest swing 0.38 s, and back in 6.5 s, shortest swing 0.31 s)
+    ```
+    PASS
+2. Mutation: the same self‑test with the old timing (out at 0.4 s over 2.6 s, back at 19 s over 3.5 s), then with a 3 s walk‑out that still arrives before the first call.
+
+    ```
+    AssertionError: (12, 21)                                   # a head lift at 12:00:01.05 while it was still walking
+    AssertionError: (1.5999051851837365, 0.14286560896743325)  # peak 1.60 m/s, shortest swing 0.14 s
+    ```
+    PASS (both caught)
+3. `scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py`
+
+    ```
+    4335 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    ```
+    PASS (was 3777 frames: the 450 walk‑out frames are new)
+4. `scripts/in-linux-container.sh python3 -m pytest -q tests/test_monastery_village.py` (catalog, oas2oad and prep mounted from sibling worktrees)
+
+    ```
+    11 passed in 174.27s (0:02:54)
+    ```
+    PASS
+5. Build (Blender container: `generate.py`, `build_level_binary.sh`, `gen-settings-capabilities.py`): only the director's script changed in `monastery_village.lev`.
+
+    ```
+    Yak head clearance: 1.60 m from the camera at its closest (hour 12, 12.0 s); near plane 1.0 m
+    Journey clearance: 1.66 m minimum eye distance; 33282 near-plane samples clear
+    Cloudgate Gompa: 157 actors, 46168 town triangles
+    ✓ built /src/wflevels/monastery_village-standalone.iff (5724160 bytes)
+    ```
+    PASS
+6. Head clearance with the head grown 1.1 times about its pivot (as `yaks.HEAD_SCALE = 1.1` would build it; the env override was not yet on the branch, so the probe scaled the built head mesh):
+
+    ```
+    Yak head clearance: 1.52 m from the camera at its closest (hour 12, 12.0 s); near plane 1.0 m
+    head scale 1.1: clear
+    ```
+    PASS. The closest moment is the camera's sweep at 12 s, not the walk.
+7. Engine frames (container, xvfb, `capture.py`), 11:59:50 to 12:00:24 every 2 s:
+
+    [![The walk‑out: in the stable at 11:59:50, setting off at :52, emerging under the stable roof, at its mark at 12:00:00, calling at :04, backing in from :18](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-walkout.png)](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-walkout.png)
+
+    Before and after at the same moments. Before, at 12:00:01 the hurrying yak is mid‑walk and has left the top of the picture as the camera sweeps over it. After, it is standing in frame and calling:
+
+    [![Before and after at 11:59:58, 12:00:00 and 12:00:02, then before at 12:00:01 against after at 12:00:04](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-walkout-before-after.png)](2026-12-02-himalayan-monastery-cuckoo-village/yaks/hour-call-walkout-before-after.png)
+    PASS
+
+**Not done.** No film of the walk. The gait‑study approach is one engine run per frame, about 13 s each, so 8 s at 10 fps is about 80 runs, and the disk was at 3.1 GB free. The walk back is barely seen: the camera is at or near the wide front view by then. Not built into an APK or installed anywhere.

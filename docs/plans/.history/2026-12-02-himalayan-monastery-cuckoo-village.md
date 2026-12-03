@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/e920ea8a8) | Cloudgate Gompa: rebuild with the planted-hoof walk and repack WF Clocks; plans record the gait research and results |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b3e3dbb22) | Yak gait study: film the Gompa caravan yak's four-leg walk in the engine |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/8faa3d1c8) | Gompa: repack the bundle with independent yak legs; plan results and cast1 cost |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/557dc24af) | Gompa plan: close second yak shot, fur volume, the V fix, cast1 cost |
@@ -18,6 +19,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/6a120c8b3) | Plan the Cloudgate Gompa cuckoo village (Himalayan monastery) |
 
 <!--history-meta v1
+e920ea8a8	author	Will Norris
+e920ea8a8	added	9
+e920ea8a8	deleted	3
+e920ea8a8	files	1
+e920ea8a8	body	The study plan's new "Planted hooves" section gives the data (Tijssen et al. 2021\ncattle kinematics, MSU footfall order, swing-time reviews), the chosen duty factor\n0.75 and 0.70 m stride with the rejected alternatives, and every verification step\nwith its output. The Gompa plan records the fix under the gait study's finding.\nOnly the director changed in monastery_village.lev; the bundle's other levels are\nbyte-identical.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 b3e3dbb22	author	Will Norris
 b3e3dbb22	added	14
 b3e3dbb22	deleted	0
