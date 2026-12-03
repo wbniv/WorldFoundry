@@ -246,7 +246,8 @@
     "Window lights": 130,
     "Snowfall": 131,
     "Yak coat": 132,
-    "Show framerate": 134,
-    "Maximum surface height": 135
+    "Flag colours": 133,
+    "Show framerate": 135,
+    "Maximum surface height": 136
   }
 }
