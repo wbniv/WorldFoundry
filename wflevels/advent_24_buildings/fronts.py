@@ -287,6 +287,44 @@ def pagoda(W: float, d: float, top_v: float = 0.15) -> Fit:
     return fit
 
 
+# Day 13 (measured on a 0.01 grid of the art): the wings end at the balustrade coping at v 0.088; a small gable tip peaks at
+# (0.5, 0.05) with a finial to v 0.0; four tall buttress pinnacles reach v 0.005 and eight small ones v 0.057.
+GOTHIC_WALL_V, GOTHIC_TIP = 0.088, (0.472, 0.528, 0.05)
+GOTHIC_BIG = (0.027, 0.31, 0.688, 0.972)
+GOTHIC_SMALL = (0.092, 0.168, 0.245, 0.40, 0.60, 0.755, 0.832, 0.908)
+
+
+def gothic(W: float, d: float) -> Fit:
+    """Day 13: the painted front is a gothic facade whose roof is a slate band behind a small gable tip and a row of pinnacles.
+    Uniform scale (W high). The wall is the art below the wing tops; the tip and the pinnacles stand on it as thin plates in the
+    front plane (the art above the wing tops is cut to their outlines); a steep hip roof sits behind them."""
+    fy = -d / 2
+    wv = GOTHIC_WALL_V
+    z = lambda v: (1 - v) * W
+    wall_h = z(wv)
+    fit = Fit(wall_h, 0.8)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    pt = lambda u, v: ((u - .5) * W, fy, z(v))
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, wv), (0, wv)]))
+    a, b, apex = GOTHIC_TIP
+    fit.facade.append(_quad([pt(a, wv), pt(b, wv), pt(.5, apex)], (0, -1, 0), [(a, wv), (b, wv), (.5, apex)]))
+    for quad in (((.49, apex), (.51, apex), (.52, .025), (.48, .025)),):                 # the finial: a stem and a point
+        fit.facade.append(_quad([pt(*q) for q in quad], (0, -1, 0), list(quad)))
+    fit.facade.append(_quad([pt(.48, .025), pt(.52, .025), pt(.5, 0.0)], (0, -1, 0), [(.48, .025), (.52, .025), (.5, 0.0)]))
+    for u in GOTHIC_BIG:                                                                  # the buttress pinnacles: a shaft and a spire
+        hw = 0.017
+        body = ((u - hw, wv), (u + hw, wv), (u + hw, apex), (u - hw, apex))
+        fit.facade.append(_quad([pt(*q) for q in body], (0, -1, 0), list(body)))
+        spire = ((u - hw, apex), (u + hw, apex), (u, 0.005))
+        fit.facade.append(_quad([pt(*q) for q in spire], (0, -1, 0), list(spire)))
+    for u in GOTHIC_SMALL:
+        tri = ((u - .008, wv), (u + .008, wv), (u, 0.057))
+        fit.facade.append(_quad([pt(*q) for q in tri], (0, -1, 0), list(tri)))
+    _frustum(fit, W, d, fy, wall_h, 0.8, 0.7)                                            # the slate hip roof behind them
+    return fit
+
+
 def gatehouse(W: float, d: float, wall_v: float = 0.10, tower_u: float = 0.17) -> Fit:
     """Day 9: the art is a square gatehouse, a crenellated curtain between two taller square towers, with an arched door."""
     fy = -d / 2
@@ -316,7 +354,7 @@ def gatehouse(W: float, d: float, wall_v: float = 0.10, tower_u: float = 0.17) -
 
 
 KINDS = {1: 'gable_end', 2: 'low_roof', 3: 'stepped', 4: 'mansard', 6: 'domes', 7: 'cross_gable', 8: 'gable_end', 9: 'gatehouse',
-         10: 'low_roof', 11: 'low_roof', 12: 'arched', 14: 'pagoda', 15: 'domes', 17: 'low_roof', 19: 'low_roof', 21: 'low_roof',
+         10: 'low_roof', 11: 'low_roof', 12: 'arched', 13: 'gothic', 14: 'pagoda', 15: 'domes', 17: 'low_roof', 19: 'low_roof', 21: 'low_roof',
          22: 'domes', 24: 'gable_end'}
 TOP_V = {6: 0.2}                                   # art rows above the wall that are painted roof (replaced by real domes)
 PEAK_U = {1: 0.5, 8: 0.5, 24: 0.37}
@@ -329,7 +367,7 @@ GLASS = (17,)
 # (medallion_z), so the plaque sits on the art and not over a painted window (Will 2026-12-03: "MOVING").
 MEDALLION = {1: (0.5, 0.5, 0.2), 2: (0.5, 0.42, 0.11), 3: (0.5, 0.42, 0.15), 4: (0.5, 0.43, 0.12), 6: (0.5, 0.40, 0.12), 7: (0.5, 0.41, 0.17),
              8: (0.5, 0.48, 0.14), 9: (0.5, 0.38, 0.11), 10: (0.5, 0.27, 0.11), 11: (0.5, 0.62, 0.15), 12: (0.5, 0.42, 0.10),
-             14: (0.5, 0.53, 0.15), 15: (0.5, 0.33, 0.12), 17: (0.5, 0.37, 0.10), 19: (0.5, 0.20, 0.07), 21: (0.5, 0.33, 0.15),
+             13: (0.5, 0.44, 0.14), 14: (0.5, 0.53, 0.15), 15: (0.5, 0.33, 0.12), 17: (0.5, 0.37, 0.10), 19: (0.5, 0.20, 0.07), 21: (0.5, 0.33, 0.15),
              22: (0.5, 0.50, 0.10), 24: (0.5, 0.45, 0.18)}
 
 
@@ -339,7 +377,7 @@ def z_of_v(n: int, W: float, wall_h: float, v: float) -> float:
     if kind == 'gable_end':
         eave = EAVE_V[n]
         return wall_h + (eave - v) * wall_h / (1 - eave)
-    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse'):
+    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic'):
         return (1 - v) * W
     if kind == 'arched':
         return (1 - v) / (1 - 0.15) * wall_h
@@ -418,6 +456,8 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
         return arched(W, d, wall_h)
     if kind == 'pagoda':
         return pagoda(W, d)
+    if kind == 'gothic':
+        return gothic(W, d)
     return gatehouse(W, d)
 
 

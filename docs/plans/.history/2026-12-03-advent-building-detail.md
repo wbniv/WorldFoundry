@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cd8397277) | Advent: remove the castle from the back shelf |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b2987391c) | Advent: each building turned a little, and a plinth under each (frames no longer perfectly square) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/8f20893b6) | Advent: the day 10 awning, the day 14 skirts and the day 7 hood, dormers and beams |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9d6b86277) | Plan: window relief measured on cast1 at 39.7 fps (44.8 without) |
@@ -12,6 +13,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+cd8397277	author	Will Norris
+cd8397277	added	1
+cd8397277	deleted	1
+cd8397277	files	1
+cd8397277	body	Will, 2026-12-03: "get rid of the castle on the top shelf". The snowy ridge behind the village stays. The 21 600 triangle\nlevel passes the desktop capture set and key run. Everything together measured on cast1 (the build before this removal): 39.4 fps.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 b2987391c	author	Will Norris
 b2987391c	added	1
 b2987391c	deleted	1
