@@ -110,16 +110,30 @@ STAIR_BASE = 8.0
 STAIR_STEPS, STAIR_RISE, STAIR_TREAD = 8, 0.3125, 0.45     # each flight climbs 2.5 m over 3.6 m
 FLIGHTS = [  # x from, x to, y0, y1, z at the bottom
     (-11.0, -7.4, -5.4, -3.8, 8.0),
-    (-7.4, -11.0, -3.8, -2.2, 10.5),
-    (-11.0, -7.4, -2.2, -0.6, 13.0),
-    (-5.6, -2.0, -0.6, 1.0, 15.5),
+    (-7.4, -11.0, -3.8, -2.0, 10.5),       # 1.8 m wide: its row of wheels stands along the third flight's flank
+    (-11.0, -7.4, -2.0, -0.4, 13.0),
+    (-5.6, -2.0, -0.85, 1.0, 15.5),        # 1.85 m wide: its walking line keeps the pack yak's head out of the shoulder
 ]
 LANDINGS = [  # x0, x1, y0, y1, z
     (-13.0, -11.0, -5.4, -3.8, 8.0),
     (-7.4, -5.6, -5.4, -2.2, 10.5),
-    (-12.8, -11.0, -3.8, -0.6, 13.0),
+    (-12.8, -11.0, -3.8, -0.4, 13.0),
     (-7.4, -5.6, -2.2, 1.0, 15.5),
 ]
+# Prayer wheels up the stair (the cost-cut plan): one on each tread but the lowest, on the right-hand side of a walker
+# going up, so each flight's walking line keeps 0.82 m from its row (the pack yak's side 0.17 m from a drum; a villager
+# passes within WHEEL_REACH and turns each one). (y of the wheels, y of the walking line, facing) a flight.
+STAIR_WHEEL_Y = [(-5.18, -4.36, (0.0, 1.0)), (-2.46, -3.28, (0.0, -1.0)), (-1.78, -0.96, (0.0, 1.0)), (-0.63, 0.19, (0.0, 1.0))]
+
+
+def stair_wheel_slots():
+    """The stair run's wheels, going up: (x, y, tread top z, facing x, facing y), the drum centred on its tread."""
+    out = []
+    for (x0, x1, y0, y1, zb), (wy, ly, face) in zip(FLIGHTS, STAIR_WHEEL_Y):
+        d = 1 if x1 > x0 else -1
+        for i in range(1, STAIR_STEPS):
+            out.append((round(x0 + d * STAIR_TREAD * (i + .5), 3), wy, zb + STAIR_RISE * (i + 1), face[0], face[1]))
+    return out
 
 # ---- the village ----------------------------------------------------------------------------------------------------
 # Four house shapes (width, depth, wall height), each shared by several sites: in the engine, four meshes placed as
@@ -234,13 +248,14 @@ def edge(a, b, kind, where, pts=None):
 # the stair: foot, four flights and three landings, the top landing and the courtyard's west edge
 node('SF', -12.5, -4.6, 8.0)
 fl = FLIGHTS
-node('F1a', -11.0, -4.6, 8.0); node('F1b', -7.4, -4.6, 10.5)
-node('L1a', -6.5, -4.6, 10.5); node('L1b', -6.5, -3.0, 10.5)
-node('F2a', -7.4, -3.0, 10.5); node('F2b', -11.0, -3.0, 13.0)
-node('L2a', -11.9, -3.0, 13.0); node('L2b', -11.9, -1.4, 13.0)
-node('F3a', -11.0, -1.4, 13.0); node('F3b', -7.4, -1.4, 15.5)
-node('L3a', -6.5, -1.4, 15.5); node('L3b', -6.5, 0.2, 15.5)
-node('F4a', -5.6, 0.2, 15.5); node('F4b', -2.0, 0.2, 18.0)
+_ly = [ly for wy, ly, face in STAIR_WHEEL_Y]       # each flight's walking line, 0.82 m left of its wheels
+node('F1a', -11.0, _ly[0], 8.0); node('F1b', -7.4, _ly[0], 10.5)
+node('L1a', -6.5, _ly[0], 10.5); node('L1b', -6.5, _ly[1], 10.5)
+node('F2a', -7.4, _ly[1], 10.5); node('F2b', -11.0, _ly[1], 13.0)
+node('L2a', -11.9, _ly[1], 13.0); node('L2b', -11.9, _ly[2], 13.0)
+node('F3a', -11.0, _ly[2], 13.0); node('F3b', -7.4, _ly[2], 15.5)
+node('L3a', -6.5, _ly[2], 15.5); node('L3b', -6.5, _ly[3], 15.5)
+node('F4a', -5.6, _ly[3], 15.5); node('F4b', -2.0, _ly[3], 18.0)
 node('TL', -1.2, 0.2, 18.0); node('TL2', -1.0, 1.6, 18.0)
 node('CW', 0.6, 2.2, 18.0); node('CN', 0.6, 10.4, 18.0)
 node('HDo', HALL_WEST_DOOR[0], HALL_WEST_DOOR[1], 18.0); node('HDi', HALL_WEST_DOOR[0], HALL_WEST_DOOR[1] + 1.4, 18.0)
@@ -259,7 +274,7 @@ KORA = [('KW0', -1.15, 2.4), ('KW1', -1.15, 19.9), ('KN1', 15.95, 19.9), ('KN2',
         ('KE1', 23.4, 11.0), ('KE2', 15.6, 10.6), ('KG', 13.7, 10.55), ('KF', 13.2, 10.0), ('KF2', 1.6, 10.0)]
 #   (round the chorten east of the hall too, so its ring of wheels is on the walker's right)
 CHORTEN = (19.5, 15.3)              # a stupa on the monastery top, east of the hall, ringed by prayer wheels
-CHORTEN_RING = (3.1, 39)            # ring radius (m) and wheels: 39 at 0.5 m
+CHORTEN_RING = (3.1, 35)            # ring radius (m) and wheels: 35 at 0.56 m (39 before the stair's 28 joined the default)
 for name, x, y in KORA:
     node(name, x, y, COURT_Z)
 for a, b in zip(['TL2'] + [k[0] for k in KORA], [k[0] for k in KORA] + ['CN']):
@@ -482,10 +497,11 @@ WHEEL_R = 0.2                     # drum radius; the drum spans 0.55-1.25 m abov
 PRAYER_WHEELS_MAX, PRAYER_WHEELS_DEFAULT = 500, 108
 WHEEL_RUNS = [  # name, z, slot line [(x, y)] (or a ring: centre, radius, count), facing (the side the turner stands on)
     ('the courtyard front, outer row', COURT_Z, [(0.25, -0.25), (23.0, -0.25)], (0.0, -1.0)),
+    ('the stair, right-hand side going up', None, ('stair',), None),
     ('the chorten ring', COURT_Z, ('ring', CHORTEN, CHORTEN_RING[0], CHORTEN_RING[1]), None),
+    #   the default, 108, ends here: the front row (45), the stair (28), the chorten ring (35)
     ('the kora: courtyard west edge', COURT_Z, [(-0.55, 2.75), (-0.55, 10.35)], (-1.0, 0.0)),
     ('the kora: hall west wall', COURT_Z, [(-0.55, 13.9), (-0.55, 18.9)], (-1.0, 0.0)),
-    #   the default, 108, ends here: the front row, the chorten ring, the west side of the kora
     ('the kora: behind the hall', COURT_Z, [(-0.2, 19.3), (14.9, 19.3)], (0.0, 1.0)),
     ('the kora: hall front, east of the door', COURT_Z, [(13.25, 10.75), (DOOR[0] + DOOR_W + .35, 10.75)], (0.0, -1.0)),
     ('the kora: hall front, west of the door', COURT_Z, [(DOOR[0] - DOOR_W - .35, 10.75), (1.95, 10.75)], (0.0, -1.0)),
@@ -568,6 +584,9 @@ _JUNCTIONS = _junctions()
 def _make_wheels():
     out = []      # (x, y, z, facing x, facing y, run)
     for name, z, pts, face in WHEEL_RUNS:
+        if pts[0] == 'stair':
+            out += [(x, y, z_, fx, fy, name) for x, y, z_, fx, fy in stair_wheel_slots()]
+            continue
         if pts[0] == 'ring':
             _, (cx, cy), r, n = pts
             for k in range(n):
@@ -595,6 +614,12 @@ def _make_wheels():
 
 
 WHEELS = _make_wheels()            # every slot, in placement order (the setting shows the first N)
+STAIR_RUN = WHEEL_RUNS[1][0]
+
+
+def wheel_ground(w):
+    """The floor a wheel slot stands on: its tread for the stair run, else the terrain (top_z)."""
+    return w[2] if w[5] == STAIR_RUN else top_z(w[0], w[1])
 
 # ---- low walls along the terrace edges, boulders and shrubs (for the look; all solid for the checks) ------------------
 def _make_walls():
@@ -711,9 +736,22 @@ CARAVAN_CELLS = (204, 217, 218, 219)          # caravan yaks 1 to 3, the herder
 PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, DIALLIT_CELL, LAMP_CELL0 = 205, 206, 208, 210, 211
 SMOKE_CELLS = (209, 221, 222)
 CLOUD_TRANSLUCENT_CELL, CLOUD_OPAQUE_CELL = 215, 216      # the Cloud sea setting: mist layers and floor, or one opaque sea
-WHEEL_CELL0 = 1000                                        # 500 cells, 1000-1499: prayer-wheel slot k shows while k < setting
-HOUSE_CELL0 = 1520                                        # 24 cells: house site k (walls, roof, door) shows while k < Houses
-LIT_CELL0 = 1550                                          # 24 cells: its lit windows, at dusk, while the house is there
+# The cost cut (docs/plans/2026-12-03-gompa-layout-and-paths.md, "Cost cut"): the 500 wheel slots are drawn as static
+# meshes, one per chunk of consecutive slots (WHEEL_CHUNKS; the default 108 is a chunk boundary), each shown while the
+# whole chunk is below the setting; the slots of the one part-filled chunk are shown by WHEEL_PARTS movable wheels; and
+# a wheel being turned is covered by one of WHEEL_TURNERS drums (a little wider than the drum), placed on it for its turn.
+WHEEL_CHUNKS = [0, 18, 36, 54, 72, 90, 108] + list(range(128, 500, 20)) + [500]
+WHEEL_PARTS = max(b - a for a, b in zip(WHEEL_CHUNKS, WHEEL_CHUNKS[1:])) - 1     # 19
+WHEEL_TURNERS = (14, 10)                                  # drums for the passes every trip makes, and for a house's own
+WHEEL_CHUNK_CELL0 = 1000                                  # 26 cells: chunk c shows while its last slot is below the setting
+WHEEL_PART_CELL0 = 1030                                   # 19 cells: movable wheel j stands on slot (chunk start + j)
+WHEEL_TURN_CELL0 = 1060                                   # 24 cells: a turning drum
+HOUSE_BLOCK = 4                                           # houses are drawn four at a time where a whole block is shown
+HOUSE_CELL0 = 1520                                        # 24 cells: house site k on its own (the part-filled block)
+LIT_CELL0 = 1550                                          # 24 cells: its lit windows on their own
+LINE_CELL0 = 1575                                         # 3 cells: a washing line or bunting, with the later of its houses
+HOUSE_BLOCK_CELL0 = 1580                                  # 6 cells: houses 4b to 4b+3 in one mesh, while all four are shown
+LIT_BLOCK_CELL0 = 1590                                    # 6 cells: their lit windows in one mesh, while all four are lit
 
 
 def dial_fraction(view=None):

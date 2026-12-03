@@ -140,15 +140,15 @@ def test_trips_start_only_in_daylight_and_are_never_cut():
 
 
 def test_prayer_wheels_turn_only_as_a_person_passes():
-    """At rest unless a visible villager came within reach in the last WHEEL_TURN seconds; and the walk up the kora
-    turns its wheels one after another."""
+    """At rest unless a visible villager came within reach in the last WHEEL_TURN seconds; and the walk up the stair
+    turns its wheels one after another. A turn is drawn by a turning drum on the wheel (timeline.wheel_state)."""
     turned = set()
     for sec4 in range(0, 3600 * 4, 3):
         sec = sec4 / 4
-        w, cells = tl.frame(10, int(sec // 60), sec % 60)
-        for i in tl.WHEEL_PASSES:
-            a = w[f"Wheel{i}", "c"]
-            if abs(a - round(a)) < 1e-9:
+        shown, turning = tl.wheel_state(tl.frame(10, int(sec // 60), sec % 60, wheels=L.PRAYER_WHEELS_MAX))
+        for i, a in turning.items():
+            assert i in tl.WHEEL_PASSES and i in shown, (sec, i)
+            if min(a, 1 - a) < 1e-9:
                 continue
             turned.add(i)
             ok = False
@@ -164,23 +164,65 @@ def test_prayer_wheels_turn_only_as_a_person_passes():
                 if ok:
                     break
             assert ok, (sec, i, a)
-    kora = [i for i, wl in enumerate(L.WHEELS[:L.PRAYER_WHEELS_DEFAULT]) if wl[5].startswith("the kora")]
-    assert len(set(kora) & turned) > .8 * len(kora), (len(set(kora) & turned), len(kora))
+    stair = [i for i, wl in enumerate(L.WHEELS[:L.PRAYER_WHEELS_DEFAULT]) if wl[5] == L.STAIR_RUN]
+    assert len(set(stair) & turned) > .8 * len(stair), (len(set(stair) & turned), len(stair))
     assert all(i not in tl.WHEEL_PASSES for i, wl in enumerate(L.WHEELS) if wl[5] == "the courtyard front, outer row"
                and wl[0] > 1.5), "nobody walks past the camera-side row east of the stair head"
 
 
+def test_the_stair_has_a_row_of_wheels_on_the_right_going_up():
+    """The cost-cut plan's stair run: one wheel on each tread but the lowest of the four flights (28), in the default
+    108 right after the courtyard front row, on the right of a walker going up, turned by both villagers, and clear of
+    the largest walker on the stair (the pack yak) by 0.15 m or more."""
+    run = [(k, w) for k, w in enumerate(L.WHEELS) if w[5] == L.STAIR_RUN]
+    assert len(run) == 4 * (L.STAIR_STEPS - 1) == 28
+    front = sum(1 for w in L.WHEELS if w[5] == "the courtyard front, outer row")
+    assert [k for k, w in run] == list(range(front, front + 28)) and front + 28 <= L.PRAYER_WHEELS_DEFAULT
+    yak_half = L.KINDS["yak"][1] * max(sc for wid, kind, sc, *_ in L.WALKERS if kind == "yak" and wid == "PackYak") / 2
+    for f, ((x0, x1, y0, y1, zb), (wy, ly, face)) in enumerate(zip(L.FLIGHTS, L.STAIR_WHEEL_Y)):
+        d = 1 if x1 > x0 else -1
+        right = (0.0, -d)                                   # a walker going up faces (d, 0): its right is (0, -d)
+        mine = [w for k, w in run[7 * f:7 * f + 7]]
+        for i, (x, y, z, fx, fy, name) in enumerate(mine, start=1):
+            xa, xb = sorted((x0 + d * L.STAIR_TREAD * i, x0 + d * L.STAIR_TREAD * (i + 1)))
+            assert xa + L.WHEEL_R <= x <= xb - L.WHEEL_R, (f, i, x)            # the drum on its own tread
+            assert abs(z - (zb + L.STAIR_RISE * (i + 1))) < 1e-9, (f, i, z)     # standing on it
+            assert min(y0, y1) + L.WHEEL_R <= y <= max(y0, y1) - L.WHEEL_R, (f, i, y)
+            assert (y - ly) * right[1] > 0, (f, i, "not on the walker's right")
+            assert (fx, fy) == face and (ly - y) * fy > 0, (f, i, "not facing the walking line")
+            assert abs(y - ly) - L.WHEEL_R - yak_half >= .15, (f, i, abs(y - ly))
+            assert abs(y - ly) < tl.WHEEL_REACH                                 # in reach: a villager turns it
+    for k, w in run:
+        who = {t[0] for t in tl.WHEEL_PASSES.get(k, [])}
+        assert who == {"Villager0", "Villager1"}, (k, who)
+
+
 def test_settings_switch_whole_sites_and_nothing_moves():
-    for n in (0, 1, 14, 24):
+    for n in (0, 1, 3, 4, 14, 23, 24):
         cells = tl.frame(21, 40, 0, houses=n)[1]
-        assert [cells[L.HOUSE_CELL0 + k] for k in range(24)] == [1.0] * n + [0.0] * (24 - n)
-        assert all(cells[L.LIT_CELL0 + k] == (1.0 if k < n else 0.0) for k in range(24))
-    for n in (0, 108, 250, 500):
-        cells = tl.frame(12, 7, 0, wheels=n)[1]
-        assert sum(cells[L.WHEEL_CELL0 + k] for k in range(500)) == n and all(cells[L.WHEEL_CELL0 + k] for k in range(n))
+        assert [tl.house_shown(cells, k) for k in range(24)] == [True] * n + [False] * (24 - n), n
+        assert [tl.lit_shown(cells, k) for k in range(24)] == [True] * n + [False] * (24 - n), n
+        # each house drawn once: whole blocks of four as one mesh, the rest on their own
+        own = [k for k in range(24) if cells[L.HOUSE_CELL0 + k]]
+        assert own == list(range(n - n % L.HOUSE_BLOCK, n)), (n, own)
+        assert sum(cells[L.HOUSE_BLOCK_CELL0 + b] for b in range(6)) == n // L.HOUSE_BLOCK
+        assert not any(cells[L.LIT_CELL0 + k] and cells[L.LIT_BLOCK_CELL0 + k // 4] for k in range(24))
     for cloud, (tr, op) in ((0, (1, 0)), (1, (0, 1))):
         cells = tl.frame(12, 7, 0, cloud=cloud)[1]
         assert (cells[L.CLOUD_TRANSLUCENT_CELL], cells[L.CLOUD_OPAQUE_CELL]) == (tr, op)
+
+
+def test_wheel_slots_show_exactly_below_the_setting():
+    """The cost-cut cell scheme: whole chunks (L.WHEEL_CHUNKS) as static meshes, the part-filled chunk's slots as
+    movable wheels; slot k is shown exactly while k < setting, and no slot is drawn twice."""
+    for n in (0, 1, 17, 18, 19, 107, 108, 109, 127, 128, 250, 487, 488, 499, 500):
+        w, cells = tl.frame(12, 7, 0, wheels=n)
+        shown, turning = tl.wheel_state((w, cells))
+        assert shown == set(range(n)), (n, sorted(shown ^ set(range(n)))[:5])
+        full = sum(cells[L.WHEEL_CHUNK_CELL0 + c] for c in range(len(L.WHEEL_CHUNKS) - 1))
+        parts = sum(cells[L.WHEEL_PART_CELL0 + j] for j in range(L.WHEEL_PARTS))
+        assert L.WHEEL_CHUNKS[int(full)] + parts == n and parts < L.WHEEL_PARTS + 1, (n, full, parts)
+    assert 108 in L.WHEEL_CHUNKS and L.WHEEL_CHUNKS[-1] == L.PRAYER_WHEELS_MAX
 
 
 def test_the_still_view_is_the_fitted_view():

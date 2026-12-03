@@ -597,15 +597,19 @@ def show_visibility(S, extra=(), back=0.0, segments=SHOW_SEGMENTS, step=0.5):
             targets = []
             for k in range(NL.DANCERS):
                 on = cells[NL.DANCER_CELL] or (k == 0 and cells[NL.SOLO_CELL])
+                if not on:                                          # hidden: not posed (the cost cut's director)
+                    continue
                 x, y, z = (w[f'Dancer{k}', a] for a in 'xyz')
-                if on and y < NL.HALL[1] - .2:                      # out of the doorway, in the courtyard
+                if y < NL.HALL[1] - .2:                             # out of the doorway, in the courtyard
                     targets += [(f'Dancer{k}', 'head', (x, y, z + DANCER_HEAD), DANCER_H, .25),
                                 (f'Dancer{k}', 'chest', (x, y, z + DANCER_CHEST), DANCER_H, .3)]
             if targets or cells[NL.DRUM_CELL]:
                 targets.append(('dial', 'centre', dial, 2 * NL.DIAL['r'], .15))
             for who in ('Drummer', 'Cymbalist'):
+                if not cells[NL.DRUM_CELL]:
+                    continue
                 x, y, z = (w[who, a] for a in 'xyz')
-                if cells[NL.DRUM_CELL] and y < NL.HALL[1] - .2:
+                if y < NL.HALL[1] - .2:
                     targets.append((who, 'head', (x, y, z + 1.55), 1.7, .25))
             for who, part, p, h, stop in targets:
                 if part != 'chest':
@@ -777,6 +781,9 @@ def checks(S):
                 cand.update(it['k'] for it in wgrid.near(x, y))
         for k in cand:
             n1, f1, z1, run = wheel_fp[k]
+            if run == NL.STAIR_RUN and n2 in ('stair flight', 'landing'):
+                continue                                     # the stair's wheels stand on its treads (the top one's roof
+                                                             # reaches 7.5 cm over the landing, 1.6 m up; 3e checks walkers)
             if abs(z1 - z2) < 1.0 and sat_overlap(f1, f2):
                 wclash.append(f'{n1} and {n2}')
     for k, (n1, f1, z1, r1) in enumerate(wheel_fp):
@@ -789,7 +796,7 @@ def checks(S):
                 + ('' if not clashes else ': ' + ', '.join(clashes[:4]))))
 
     # 3d. the prayer wheels: 500 slots on the ground, clear of everything, the default ending at the end of a run
-    off = [k + 1 for k, w in enumerate(NL.WHEELS) if NL.top_z(w[0], w[1]) != w[2]]
+    off = [k + 1 for k, w in enumerate(NL.WHEELS) if NL.wheel_ground(w) != w[2]]      # the stair's: on their treads
     d0 = NL.PRAYER_WHEELS_DEFAULT
     clean = NL.WHEELS[d0 - 1][5] != NL.WHEELS[d0][5]
     runs = []
@@ -800,7 +807,7 @@ def checks(S):
     ok = len(NL.WHEELS) >= NL.PRAYER_WHEELS_MAX and not off and not wclash and clean
     out.append((ok, f'{len(NL.WHEELS)} prayer-wheel slots for the setting\'s 0–{NL.PRAYER_WHEELS_MAX}, every one on the ground and '
                 f'clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default '
-                f'{d0} is whole runs (the courtyard front row, the chorten ring, the west side of the kora)'
+                f'{d0} is whole runs (the courtyard front row, the stair, the chorten ring)'
                 + ('' if not off else f'; off the ground: {off[:6]}') + ('' if not wclash else '; ' + ', '.join(wclash[:4]))
                 + ('' if clean else f'; the default stops part-way along {NL.WHEELS[d0][5]}')))
 

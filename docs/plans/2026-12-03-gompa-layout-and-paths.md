@@ -1,6 +1,6 @@
 # Cloudgate Gompa: a layout that follows the concept, and paths that go somewhere
 
-**Status: built on PC, 2026‑12‑03; cast1 profile and packing still to do (phase E).** Will passed the review round on dispatch; the decisions below are final. Layout 2 is in the level: phases B to D are done and the fourteen checks now run on the level's own `layout.py` (see [Built](#built) and [Verification](#verification)). The 3D mockup is in [the bundle](2026-12-03-gompa-layout-and-paths/layout-3d.html). Parent plan: [Cloudgate Gompa](2026-12-02-himalayan-monastery-cuckoo-village.md).
+**Status: built on PC, 2026‑12‑03; cast1 profile and packing still to do (phase E). Cost cut and stair wheels built 2026‑12‑04: see [Cost cut](#cost-cut).** Will passed the review round on dispatch; the decisions below are final. Layout 2 is in the level: phases B to D are done and the fourteen checks now run on the level's own `layout.py` (see [Built](#built) and [Verification](#verification)). The 3D mockup is in [the bundle](2026-12-03-gompa-layout-and-paths/layout-3d.html). Parent plan: [Cloudgate Gompa](2026-12-02-himalayan-monastery-cuckoo-village.md).
 
 Will, 2026‑12‑03, first round:
 
@@ -38,13 +38,13 @@ Every frame on this page marked "engine" is the real `wf_game` (container-built 
 
 **What is drawn.** One visibility cell per walker (the caravan's four have their own, `CARAVAN_CELLS`), set from the route's visible stretches by the portal rule of `paths.visible_spans`. No walker or leg is ever written a scale. A villager or the pack yak sets out only if daylight is above 0.3 at the trip's start, and is never cut part-way.
 
-**Settings.** `MonasterySettings` gained three fields ([`monasterysettings.oas`](../../wfsource/source/oas/monasterysettings.oas); `.ht` and `.oad` regenerated; the phone's capabilities by `build.sh`): **Houses** 0 to 24, default 14; **Prayer wheels** 0 to 500, default 108; **Cloud sea** Translucent or Opaque, default Translucent. The director reads them; `MonasterySettings::update` is unchanged (no engine logic changed, only the generated header). Houses and wheels switch whole sites through one cell each (`HOUSE_CELL0` 1520, `LIT_CELL0` 1550, `WHEEL_CELL0` 1000), set by a new clockexpr `cells_below` statement (one zForth loop). The houses are four shared meshes and the 500 wheels one shared mesh (86 triangles), placed as actors with a heading, so the level gains one `.iff` per shape, not per site.
+**Settings.** `MonasterySettings` gained three fields ([`monasterysettings.oas`](../../wfsource/source/oas/monasterysettings.oas); `.ht` and `.oad` regenerated; the phone's capabilities by `build.sh`): **Houses** 0 to 24, default 14; **Prayer wheels** 0 to 500, default 108; **Cloud sea** Translucent or Opaque, default Translucent. The director reads them; `MonasterySettings::update` is unchanged (no engine logic changed, only the generated header). Houses and wheels switch whole sites through one cell each (`HOUSE_CELL0` 1520, `LIT_CELL0` 1550, `WHEEL_CELL0` 1000), set by a new clockexpr `cells_below` statement (one zForth loop). The houses are four shared meshes and the 500 wheels one shared mesh (86 triangles), placed as actors with a heading, so the level gains one `.iff` per shape, not per site. *(Superseded by the [cost cut](#cost-cut): the wheels are static chunk meshes, movable wheels and turning drums, and the houses are also drawn as blocks of four, with the cells listed there.)*
 
 [![Houses 0, 14 and 24 in the Still view, and 24 at night](2026-12-03-gompa-layout-and-paths/engine-houses.png)](2026-12-03-gompa-layout-and-paths/engine-houses.png)
 
 [![Prayer wheels 0, 108 and 500 from Journey stop 4](2026-12-03-gompa-layout-and-paths/engine-wheels.png)](2026-12-03-gompa-layout-and-paths/engine-wheels.png)
 
-**Prayer wheels turn when passed.** A wheel rests at a whole turn; each time a villager comes within 1 m (found exactly, segment by segment, along every route a villager can take) it makes one clockwise turn eased over 3.5 s. Passes are timed from the villager's arrival at (or departure from) the stair foot, which the routes below it share, so one term serves every house whose route goes by; a pass within 3.5 s of the last is the same pass. 208 of the 500 wheels are ever passed, with 308 pass terms in all; the others are never written.
+**Prayer wheels turn when passed.** A wheel rests at a whole turn; each time a villager comes within 1 m (found exactly, segment by segment, along every route a villager can take) it makes one clockwise turn eased over 3.5 s. Passes are timed from the villager's arrival at (or departure from) the stair foot, which the routes below it share, so one term serves every house whose route goes by; a pass within 3.5 s of the last is the same pass. 208 of the 500 wheels are ever passed, with 308 pass terms in all; the others are never written. *(Since the [cost cut](#cost-cut): 235 slots, 363 passes, read from tables by 24 turning drums.)*
 
 [![Cloud sea: Translucent and Opaque, the Still view and the bridge view](2026-12-03-gompa-layout-and-paths/engine-cloud.png)](2026-12-03-gompa-layout-and-paths/engine-cloud.png)
 
@@ -60,7 +60,7 @@ Every frame on this page marked "engine" is the real `wf_game` (container-built 
 - Washing lines and bunting hang between houses 6 and 10, 2 and 10, 11 and 12, each shown with the later house.
 - The waterfall moved to the crag on the pillar's front (x 20.6), the water wheel beside it; the summit plume to the far pinnacle.
 
-**Cost.** Town triangles 46 168 (shipped, all drawn) to 90 416 (all placed); about 55 900 drawn at the defaults (14 houses, 108 wheels) and 90 100 at Houses 24 and Prayer wheels 500. Actors 157 to 683 (500 of them wheels, 48 houses and their lit windows). Draw calls at the defaults: about 100 more than shipped (78 more wheels, 14 houses, 14 lit-window sets at night); at the limits about 500 more. The translucent cloud adds two alpha-blended discs over the lower part of the screen (up to about a fifth of 1080p in the views above) on top of the opaque floor. The director: 789 statements (627 shipped), 28 tables of 607 rows, 74 099 bytes of the 131 072-byte dictionary (48 314 shipped), 54 922 left in the verifier's VM; [why](#why-the-director-is-74-kb). Not measured on cast1: that is phase E.
+**Cost** *(as first built; measured in [Cost on cast1](#cost-on-cast1-layout-2) and cut in [Cost cut](#cost-cut))*. Town triangles 46 168 (shipped, all drawn) to 90 416 (all placed); about 55 900 drawn at the defaults (14 houses, 108 wheels) and 90 100 at Houses 24 and Prayer wheels 500. Actors 157 to 683 (500 of them wheels, 48 houses and their lit windows). Draw calls at the defaults: about 100 more than shipped (78 more wheels, 14 houses, 14 lit-window sets at night); at the limits about 500 more. The translucent cloud adds two alpha-blended discs over the lower part of the screen (up to about a fifth of 1080p in the views above) on top of the opaque floor. The director: 789 statements (627 shipped), 28 tables of 607 rows, 74 099 bytes of the 131 072-byte dictionary (48 314 shipped), 54 922 left in the verifier's VM; [why](#why-the-director-is-74-kb). Not measured on cast1: that is phase E.
 
 ## What is wrong with the shipped level
 
@@ -179,6 +179,7 @@ The mockup's checks 1, 8 and 10 run at every value from 0 to 24.
 
 | Slots | Gallery | Count |
 |---|---|---|
+| *Superseded: since the [cost cut](#cost-cut) slots 46 to 73 are the stair and the ring has 35; the table there is current.* | | |
 | 1 to 45 | the courtyard front, outer row, facing the village and the camera | 45 |
 | 46 to 84 | the ring round the chorten | 39 |
 | 85 to 99 | the kora, along the courtyard's west edge | 15 |
@@ -191,7 +192,7 @@ The mockup's checks 1, 8 and 10 run at every value from 0 to 24.
 
 [![The kora from the north-east: the chorten ring, the hall's back and the villager walking the kora, five wheels turning](2026-12-03-gompa-layout-and-paths/view-kora.png)](2026-12-03-gompa-layout-and-paths/layout-3d.html#view=kora&t=236)
 
-**How many.** The **Prayer wheels** setting shows the first N slots, 0 to 500. Raising it adds the next slot in the order above; lowering it removes the last; no wheel moves. The default is **108**, the sacred number (a mala has 108 beads), and it falls exactly where a gallery ends: the courtyard front row, the chorten ring and the whole west side of the kora (check 6). The shipped level has 30.
+**How many.** The **Prayer wheels** setting shows the first N slots, 0 to 500. Raising it adds the next slot in the order above; lowering it removes the last; no wheel moves. The default is **108**, the sacred number (a mala has 108 beads), and it falls exactly where a gallery ends: ~~the courtyard front row, the chorten ring and the whole west side of the kora~~ the courtyard front row, the stair and the chorten ring since the [cost cut](#cost-cut) (check 6). The shipped level has 30.
 
 ```
 TYPEENTRYINT32(Prayer wheels,,0,500,108,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes",stepUp=>5)
@@ -215,7 +216,7 @@ stateDiagram-v2
   Hidden --> Resting: the setting reaches its slot again
 ```
 
-**In the engine.** Each wheel is an actor sharing one mesh (drum, posts and roof); slots beyond the setting are switched off by visibility cell, as houses are. The director writes a rotation only for the wheels a walker is passing, a handful at a time, so 500 resting wheels cost draw calls, not script time. The engine has no texture scroll, and a scrolling texture would turn every wheel all the time rather than the one being passed, so the wheels stay individual actors. If 500 actors cost too much on cast1, each gallery's posts and roof merge into one static mesh and only the drums stay actors; if that is still too slow, the measured limit becomes the setting's maximum.
+**In the engine** *(superseded by the [cost cut](#cost-cut): static chunk meshes, 19 movable wheels and 24 turning drums)*. Each wheel is an actor sharing one mesh (drum, posts and roof); slots beyond the setting are switched off by visibility cell, as houses are. The director writes a rotation only for the wheels a walker is passing, a handful at a time, so 500 resting wheels cost draw calls, not script time. The engine has no texture scroll, and a scrolling texture would turn every wheel all the time rather than the one being passed, so the wheels stay individual actors. If 500 actors cost too much on cast1, each gallery's posts and roof merge into one static mesh and only the drums stay actors; if that is still too slow, the measured limit becomes the setting's maximum.
 
 ## Paths and portals
 
@@ -339,6 +340,8 @@ flowchart TD
 
 ## Cost on cast1 (layout 2)
 
+*The numbers before the [cost cut](#cost-cut), which supersedes this section's verdict.*
+
 **Over the ceiling.** At the defaults layout 2 costs **30.4 ms of CPU a frame** on chromecast‑test‑01 (29.0 fps), against the German village's 19.6 ms ceiling and round 2's 14.09 ms. At Houses 24 and Prayer wheels 500 it costs **51.4 ms (17.6 fps)**, under the 30 fps floor. The level loads and runs in every state (684 objects, no FatalError or assert in `wf.log`), so the dictionary and the larger `MonasterySettings` struct hold on the device; the frame time does not.
 
 **Method.** The round‑2 method (one‑level probes, [prayer flags plan](2026-12-03-prayer-flag-jitter-and-texture.md), "Cost on cast1 (round 2)"): `screensaver-clocks-release-gompa11-e50f2efba.apk` with `assets/cd.iff` replaced by a one‑level bundle (cdpack, `shell.fth`) and `assets/wf_args.txt` given `--frame-profile`, by `scripts/swap-apk-assets.py`; each probe installed with `screensaver:install`, then a 100 s `check` job (`APP=clocks`). The coordinator cannot set an in‑level field and the Android host passes no `--property`, so the limits and Opaque probes carry a copy of `monastery_village-standalone.iff` (from `18fca127c`) with the settings object's three new int32 fields patched in place (offset 14884, the one match of `14, 108, 0` in the file, after Camera motion 0, Window lights 1 and the three zero choices): `24, 500, 0` and `14, 108, 1`. The triangle and draw counts below confirm the patch took. All three ran between 19:54 and 20:07 Bangkok time, so at night, with the houses' lit windows on. The first job waited behind another device job, so the runs are not at the same lap phase (defaults from 19:54:35, limits 20:00:30, Opaque 20:05:02); the gaps are far larger than lap‑to‑lap spread.
@@ -367,6 +370,197 @@ Where the time goes (median of the windows' p50, ms):
 [![cast1 during the defaults probe, 19:56, Journey camera, night](2026-12-03-gompa-layout-and-paths/cast1-defaults.png)](2026-12-03-gompa-layout-and-paths/cast1-defaults.png)
 
 **Install record (2026‑12‑03).** Bundle `e50f2efba` (`wflevels/clocks-cd.iff`, sha256 `434c14db…`; only `monastery_village-standalone.iff` differs from the gompa10 bundle `be919941d`). APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa11-e50f2efba.apk`, sha256 `bfbb7c2e…`, `assets/cd.iff` equal to the bundle, native libraries built fresh in a new worktree (53 of 53 Gradle tasks executed). Before: all three devices had gompa10 (installs at 15:22 to 15:58), no newer pack. chromecast‑test‑01: probes, then gompa11 (`J‑9342c52fe167`), Clock read back as `monastery_village`, Clocks Dream still selected, stay‑on 0. Tablet and Pixel: **not installed**; both went offline during the install (Wireless debugging not advertising; `readd` failed with `device-not-found-on-network`), so they need Will. The tablet install job `J‑9105290145aa` was left queued.
+
+## Cost cut
+
+Will, 2026‑12‑03: "sure, cost cut prayer wheels", with a row of wheels up the stair folded in. The goal: under the German village's 19.6 ms of CPU a frame on chromecast‑test‑01 at the defaults, at least 30 fps (about 33 ms) at Houses 24 and Prayer wheels 500, memory under 156 MB, and the look unchanged. The numbers before are in [Cost on cast1 (layout 2)](#cost-on-cast1-layout-2): 30.4 ms at the defaults (update 8.9, of which the director 5.5; render 21.5), 51.4 ms at the limits, 683 actors, every wheel and house its own actor and draw call.
+
+**What changed, and why it is cheaper.**
+
+1. **Prayer wheels: 500 actors become 26 static meshes, 19 movable wheels and 24 turning drums.** A wheel's geometry is the same at every slot (every wheel has heading 0), so the slots are merged, in placement order, into one static mesh per chunk of consecutive slots (`L.WHEEL_CHUNKS`: 0, 18, 36, 54, 72, 90, **108**, 128, 148 … 488, 500; the default is a chunk boundary). A chunk is drawn while its last slot is below the setting. The slots of the one part‑filled chunk (at most 19) are drawn by the movable wheels `WheelPart0..18`, which the director places on those slots from a table of slot positions. A wheel being turned is covered by a **turning drum** (`WheelTurn0..23`): the drum alone, its corners 2.2 cm further out, so that turned to any angle it hides the resting drum inside it; the director puts one on the wheel for the 3.5 s of its turn and hides it after. So a frame draws 6 wheel meshes at the defaults and 26 at the limits, plus the drums turning at that moment (none most of the time, at most 14 on the kora), instead of 108 or 500.
+2. **The turns come from tables, not from a term per pass.** `timeline.wheel_schedule()` lists every pass as (seconds from the stair foot, slot), one table for the passes every trip of a villager makes (the stair and the monastery top) and one per house site for the rest. The drums read the latest rows: drum i shows the i‑th latest pass begun, while it is under 3.5 s old. Fourteen drums serve the shared passes and ten a house's own (the most at once, asserted), and one set serves both villagers, whose trips never overlap (asserted). 235 of the 500 slots are ever passed (the 28 stair wheels by both villagers), 363 passes, 486 table rows.
+3. **Houses: drawn four at a time.** Each whole block of four sites is one merged mesh (`HouseBlock0..5`), and its lit windows another (`LitWindowsBlock0..5`) once all four are lit; a house of the part‑filled block, and the windows of a block not yet all lit (the dusk stagger), are their own actors as before. Houses 14 at night draws 3 + 2 houses and 3 + 2 window sets instead of 14 and 14. The washing lines got cells of their own, and the first three chimneys are in block 0.
+4. **The director works only on what moves or is seen.** clockexpr gained `when` blocks (a zForth `if` around a run of statements): each walker's pose is worked out only while it is under way (a hidden walker is not written; the caravan at its stalls and the stable yak in its stall write their at‑rest pose, which `Program.finish()` takes from the reference itself and checks is the same at 240 rest times), and so are the dancers and musicians (only during their show), the smoke, the vultures and the snow (only while their cell shows them). Also: `tseg` now bisects (a 68‑row table costs 7 probes, not up to 66), `trow` reads a table row exactly, the settings are read once a frame, and the chunk and part cells are one zForth loop each (`cells_below`, and a new `cells_range` for the part‑filled block's houses).
+5. **The stair run** (below) is new; it is in the default 108, so the default's turning wheels went from 35 to 38 passable slots.
+
+```mermaid
+flowchart LR
+    S["Prayer wheels setting N"] --> C["chunk cells 1000-1025:<br/>chunk c shown while N ≥ its end"]
+    S --> P["part cells 1030-1048:<br/>WheelPart j on slot (chunk start + j)<br/>while j < N − chunk start"]
+    V["villager under way:<br/>seconds from the stair foot"] --> T["pass tables:<br/>shared + this house's"]
+    T --> D["turning drums 1060-1083:<br/>drum i on the i-th latest pass<br/>while under 3.5 s old and its slot < N"]
+    S --> D
+    C --> F["frame: 6 meshes at 108, 26 at 500,<br/>+ ≤ 19 movable wheels, + the drums turning now"]
+    P --> F
+    D --> F
+```
+
+```mermaid
+sequenceDiagram
+    participant V as Villager0 (going up)
+    participant Dir as Director (zForth)
+    participant W as Static chunk mesh (slot k)
+    participant D as WheelTurn3
+    V->>Dir: comes within 1 m of slot k (its row: u s from the stair foot)
+    Dir->>D: cell on, x y z of slot k from the slot table, turn 0
+    Note over W,D: the drum hides the resting drum of slot k
+    loop 3.5 s
+        Dir->>D: turn −smoothstep((t − u) / 3.5)
+    end
+    Dir->>D: cell off (one whole turn: the same pose as the resting wheel)
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Hidden
+  Hidden --> InChunk: N reaches the end of its chunk
+  Hidden --> Movable: N passes the slot, chunk part-filled
+  Movable --> InChunk: N reaches the end of its chunk
+  InChunk --> Movable: N drops inside its chunk
+  Movable --> Hidden: N drops to the slot
+  InChunk --> Turning: a villager passes within 1 m
+  Movable --> Turning: a villager passes within 1 m
+  Turning --> InChunk: 3.5 s later (drum hidden)
+```
+
+**The cell scheme.**
+
+| Cells | Actors | Shown while |
+|---|---|---|
+| 1000–1025 | `PrayerWheels0..25`, the chunks | the setting reaches the chunk's end |
+| 1030–1048 | `WheelPart0..18` | j < setting − (start of the part‑filled chunk) |
+| 1060–1083 | `WheelTurn0..23` | a pass began under 3.5 s ago, its slot below the setting, the trip set out |
+| 1520–1543 | `House0..23` | 4 × ⌊Houses / 4⌋ ≤ k < Houses |
+| 1550–1573 | `LitWindows0..23` | its stagger group lit, k < Houses, and not shown by its block |
+| 1575–1577 | `Line0..2` | the later of its two houses is shown |
+| 1580–1585 | `HouseBlock0..5` | 4b + 4 ≤ Houses |
+| 1590–1595 | `LitWindowsBlock0..5` | 4b + 4 ≤ Houses and all four stagger groups lit |
+
+**Is the look unchanged?** The director was rebuilt first on layout 2 as it was (no stair run) and compared with the shipped director frame by frame (a scratch harness: the VM verifier's 5 600 cases thinned to 6 137 frames over Houses/Prayer wheels 14/108, 24/500, 0/0, 1/1, 7/37, 13/250 and lights off): every visible actor's pose within 1e‑6, every cell, the set of wheels shown, and every turning wheel within 4e‑4 of a turn: **0 differences**. Two things do differ by construction: a turning drum is 2.2 cm wider at its corners than the resting drum for the 3.5 s of its turn (about a pixel at 10 m on a 1080p TV), and the gold stripe now lies 3 mm proud of the drum's face (it was 2.7 cm proud, floating), so the turning drum can cover it.
+
+[![The stair run from the Journey and the Still view, and the defaults at 21:40](2026-12-03-gompa-layout-and-paths/engine-stair-wheels.png)](2026-12-03-gompa-layout-and-paths/engine-stair-wheels.png)
+
+[![Prayer wheels 0, 108 and 500 from Journey stop 4, and 500 from the Still view](2026-12-03-gompa-layout-and-paths/engine-wheels-cost-cut.png)](2026-12-03-gompa-layout-and-paths/engine-wheels-cost-cut.png)
+
+[![Houses 13 and 24 at 21:40](2026-12-03-gompa-layout-and-paths/engine-houses-cost-cut.png)](2026-12-03-gompa-layout-and-paths/engine-houses-cost-cut.png)
+
+### Prayer wheels up the stair
+
+`layout.stair_wheel_slots()`: one wheel on every tread but the lowest of each of the four flights, **28**, slots 46 to 73, right after the courtyard front row. Each stands on its tread (the drum within the tread's 0.45 m, its base at the tread's top) on the right of a walker going up: the south edge of flights 1, 3 and 4, and on flight 2 (which climbs westward) its north edge, along the third flight's flank. To keep the pack yak (0.9 m wide, the widest walker on the stair) clear, each flight's walking line now runs 0.82 m left of its row: the yak's side is 0.17 m from a drum, a villager passes within 0.82 m and so turns every wheel (both villagers turn all 28). That needed 0.2 m more on two flights: flight 2 is 1.8 m wide (to y −2.0) and the third flight moved 0.2 m north, and flight 4 is 1.85 m wide (from y −0.85), so that the pack yak's head at the last landing stays out of the shoulder rock. The top wheel of each flight reaches 7.5 cm over its landing with its roof, 1.6 m up; the clash check exempts the stair's wheels from the flights and landings they stand on, and the walker‑brush check still covers them (nearest drum 0.15 m, the pack yak on lane C as before).
+
+To keep the default at 108 and at a run's end, the chorten ring has 35 wheels (0.56 m apart; 39 before) and the kora's west side (24) now follows the default instead of ending it. The default is the courtyard front row (45), the stair (28) and the chorten ring (35). With 500 kept as the maximum, the village lanes have 231 slots (255 before); two more boulders fit where lane wheels were.
+
+| Slots | Gallery | Count |
+|---|---|---|
+| 1 to 45 | the courtyard front, outer row | 45 |
+| 46 to 73 | the stair, right-hand side going up | 28 |
+| 74 to 108 | the chorten ring | 35 |
+| 109 to 132 | the kora along the courtyard's west edge (15) and the hall's west wall (9) | 24 |
+| 133 to 178 | the kora behind the hall (30) and along the hall front (16) | 46 |
+| 179 to 223 | the courtyard front, inner row | 45 |
+| 224 to 269 | the kora's north wall, outer row | 46 |
+| 270 to 500 | the village lanes | 231 |
+
+Rejected: keeping the 235 wheels that are ever passed as actors and baking only the rest. At the limits that is still 235 draws (about 13 ms of render on cast1) and 235 written rotations; the drums keep the draws at 26 + the few turning, whatever the setting.
+
+### Verification (PC)
+
+All in the containers (`scripts/in-linux-container.sh`; the level in the Blender one), 2026‑12‑04:
+
+1. Build the level: `bash wflevels/monastery_village/build.sh`
+
+    ```
+    Yak head clearance: 1.80 m from the camera at its closest (hour 12, 1.2 s); near plane 1.0 m
+    Journey clearance: 1.34 m minimum eye distance; 42642 near-plane samples clear
+    Cloudgate Gompa: 264 actors, 95206 town triangles
+    ✓ built /src/wflevels/monastery_village-standalone.iff (8151040 bytes)
+    ```
+
+    **PASS.** 683 actors before; the Journey's clearance now includes the static wheel meshes (it skipped the wheel actors before). The standalone level grew from 6.0 to 8.2 MB (the merged wheels and house blocks are geometry of their own).
+
+2. The director in the engine's VM, and its size: `python3 tests/verify_monastery_village_forth.py`, `python3 tests/forth_dict_usage.py`
+
+    ```
+    5599 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    dictionary: 2060 bytes before the director, 82297 after; director 80237 bytes; 48775 of 131072 left
+    ```
+
+    **PASS.** The director grew by 6.0 KB (74 224 to 80 237 bytes): the slot positions (7.5 KB, a keyless array), the pass tables (4.4 KB) and the blocks' words, against the 20.4 KB of pass terms they replace. Run per statement in the VM on the PC (a scratch profiler, 195 frames of a quarter by day and night), the director costs 9.5 ms a frame there against 58.8 ms before (the PC VM is an unoptimised build; on cast1 the director went from 5.49 to 1.74 ms, below).
+
+3. The reference model and the tests: `timeline.selftest()`; `python3 -m pytest tests/test_clockexpr_tables.py tests/test_monastery_layout.py tests/test_monastery_props_on_ground.py tests/test_monastery_tower_crown.py tests/test_monastery_village.py tests/test_monastery_yaks.py tests/test_monastery_yak_coats.py`
+
+    ```
+    timeline selftest: OK (closest dancers 2.40 m; dial 10.6 % of picture height; camera moves at most 4.87 m/s; ...)
+    99 passed in 216.29s (0:03:36)
+    2 passed in 3.57s        (tests/test_clockexpr_tables.py, with the blocks, trow, bisection and cells_range)
+    ```
+
+    **PASS.** New: `test_the_stair_has_a_row_of_wheels_on_the_right_going_up` (28 wheels, one a tread, on the walker's right, facing the walking line, in reach, the pack yak ≥ 0.15 m from a drum, both villagers turn all 28) and `test_wheel_slots_show_exactly_below_the_setting` (slot k shown exactly while k < N at N = 0, 1, 17, 18, 19, 107, 108, 109, 127, 128, 250, 487, 488, 499, 500, and no slot drawn twice); `test_settings_switch_whole_sites_and_nothing_moves` now also checks each house is drawn once (block or own actor) at Houses 0, 1, 3, 4, 14, 23, 24; the wheel-turn test reads the drums.
+
+4. The mockup's 16 checks: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py`
+
+    ```
+    PASS ... the default 108 is whole runs (the courtyard front row, the stair, the chorten ring)
+    PASS No walker brushes a prayer wheel: the nearest drum is 0.15 m from a walker's side (Pack yak at (-15.9, -7.1, 8.0)), with all 500 wheels in place
+    PASS No two walkers touch at any half second of the hour, at any Houses value 0–24: closest 0.16 m (CaravanYak0 and StableYak at 06:00.0 with 0 houses)
+    PASS The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ 20 %, each dancer ≥ 8 % ...): sizes dial 22.2–61.2 %, Dancer0 8.3–35.9 %, Drummer 8.0–42.3 %, Dancer3 10.4–50.3 %
+    layout-3d.html: 334 KB, 218 blocks and 436 prisms (layout 2), 179 (shipped), 225 path edges, 64 trips an hour
+    ```
+
+    **PASS**, 16 of 16; the stair's wheels do not block the show (check 16 runs with all 500 wheels).
+
+5. Engine frames (container `wf_game` Release under Xvfb, `capture.py`): the stair run, Prayer wheels 0 / 108 / 500, Houses 13 and 24 at night (above). **PASS** by eye: the wheels step up the flights on the walker's right; 0, 108 and 500 show the runs in order; the houses and their lit windows are whole at 13 and 24.
+
+
+### On cast1
+
+**Met at the defaults and at the limits.** The same one‑level probe method as [Cost on cast1](#cost-on-cast1-layout-2): `screensaver-clocks-release-gompa11-e50f2efba.apk` with `assets/cd.iff` replaced by this level alone (cdpack, `shell.fth`) and `assets/wf_args.txt` given `--frame-profile`, by `scripts/swap-apk-assets.py`; the limits and Opaque probes patch the settings object's three int32 fields in a copy of the level (now at offset 15 256, the one match of `14, 108, 0`). Each probe installed with `screensaver:install`, then a 100 s `check` job (`APP=clocks`) on chromecast‑test‑01, at night (from 23:57 Bangkok time; the defaults job waited behind another session's Remote job, so it did not start at the lap phase).
+
+| Probe (job) | CPU ms a frame: median of the windows' p50 (p95) | worst window p95 | median fps | triangles drawn | draws | objects | app PSS |
+|---|---|---|---|---|---|---|---|
+| Before: defaults (`J‑8317c69e0261`) | 30.37 (31.50) | 35.6 | 29.0 | 34 024 | 244 | 684 | 111.3 MB |
+| **After: defaults**, Houses 14, Prayer wheels 108, Translucent (`J‑ce54646af3db`) | **15.21 (17.32)** | 20.1 | 30.2 | 23 288 | 88 | 264 | 119.4 MB |
+| Before: limits (`J‑e27cd311d171`) | 51.39 (55.98) | 62.0 | 17.6 | 42 625 | 624 | 684 | 127.0 MB |
+| **After: limits**, Houses 24, Prayer wheels 500 (`J‑1067a0aad5b0`) | **19.30 (20.67)** | 25.2 | 30.2 | 41 704 | 110 | 264 | 128.6 MB |
+| Ceiling (German village) | 19.6 | | 59.9 | | | | 156 MB |
+
+| Probe (job) | CPU ms a frame (p95) | worst window p95 | median fps | triangles drawn | draws | objects | app PSS |
+|---|---|---|---|---|---|---|---|
+| Before: Opaque at the defaults (`J‑ece5e709494f`) | 29.55 (31.23) | 34.8 | 29.4 | 31 846 | 235 | 684 | 109.0 MB |
+| **After: Opaque at the defaults** (`J‑87cc0af9a534`) | **17.75 (19.47)** | 20.6 | 30.2 | 33 701 | 121 | 264 | 115.2 MB |
+
+The Opaque probe started at the lap phase (00:14:00) and the defaults probe did not, so they saw different views (33 701 triangles and 121 draws against 23 288 and 88): the gap between them is the views, not the cloud sea. The update was 2.93 ms (actors 1.22, director 1.55) and render 14.80 ms.
+
+Where the time goes (median of the windows' p50, ms):
+
+| Probe | update | of which actors | of which director | render |
+|---|---|---|---|---|
+| Before: defaults | 8.87 | 3.03 | 5.49 | 21.49 |
+| **After: defaults** | **3.19** | **1.30** | **1.74** | **11.96** |
+| Before: limits | 7.98 | 2.95 | 4.64 | 43.34 |
+| **After: limits** | **3.03** | **1.23** | **1.64** | **16.37** |
+
+- **Both targets are met:** 15.2 ms at the defaults (under the 19.6 ms ceiling; round 2 of the old layout was 14.1) and 19.3 ms at the limits, at 30 fps. Draws fell from 244 to 88 and from 624 to 110; the director from 5.5 to 1.7 ms; the actors' update from 3.0 to 1.3 ms (264 objects, not 684); 202 actor‑mailbox writes a frame.
+- **30 fps, not 60.** Both probes ran at a steady 30.2 fps with 15–19 ms of CPU a frame, so the frame rate is now held by something other than the CPU (the GPU's fill, or the frame pacing once a frame misses 16.7 ms: the p95 is above it). The German village reaches 59.9 fps at 19.6 ms. 60 is the ideal and 30 the floor; making it 60 is not part of this cut.
+- **Memory** rose 8 MB at the defaults (the merged meshes are geometry of their own), and stays under 156 MB.
+- The coordinator marked the limits job `recovery-required` after it: the check succeeded, but restoring the Aquarium Dream another session had running failed (`cleanup-unverified`); the device was `ready` again for the next install.
+
+**With the shipped engine (gompa12), at the lap phase.** The same probes rebuilt on the gompa12 APK below (its engine and this level alone), both started at the lap phase (00:49 and 00:54 Bangkok time), so they see the same views as each other:
+
+| Probe (job) | CPU ms a frame (p95) | worst window p95 | median fps | triangles drawn | draws | update (director) | render | app PSS |
+|---|---|---|---|---|---|---|---|---|
+| Defaults (`J‑edc5ecc4618d`) | **15.18 (17.39)** | 17.9 | 30.2 | 23 927 | 88 | 3.08 (1.66) | 12.11 | 111.1 MB |
+| Limits, Houses 24, Prayer wheels 500 (`J‑455d651433af`) | **21.90 (23.02)** | 23.8 | 30.0 | 51 410 | 143 | 2.94 (1.61) | 18.94 | 138.8 MB |
+
+At the lap phase the limits see more of the village than in round 1 (51 410 triangles against 41 704), so 21.9 ms rather than 19.3; both stay at 30 fps, the floor, and under 156 MB. The defaults are under the 19.6 ms ceiling in both rounds.
+
+**Install record (2026‑12‑04).** Bundle `c60368461` (`wflevels/clocks-cd.iff`, sha256 `0a44c316…`; only `monastery_village-standalone.iff` differs from `e50f2efba`'s), packed by `scripts/pack-clocks-bundle.py` in a sparse worktree at `25afdbd63`. APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa12-c60368461.apk`, sha256 `174aa732…`, 15.9 MB, `assets/cd.iff` equal to the bundle, native libraries built fresh (53 of 53 Gradle tasks executed). No newer pack existed (gompa11 was the last).
+
+- **chromecast‑test‑01:** probes, then gompa12 (`J‑c09a9ac4834e`, ready); Clock saved and read back as `monastery_village`; Clocks Dream selected and enabled (the Aquarium Dream another session had selected was not restored by the coordinator after the first probes; Will wants Clocks, so it stays); stay‑on 0.
+- **Tablet:** install `J‑08c564ec19cc` queued; the tablet is held for Will's personal use since 22:36, so it waits for him to release it.
+- **Pixel:** not installed. It is offline (Wireless debugging not advertising); one `readd` failed with `device-not-found-on-network`. It needs Wireless debugging switched off and on, then `task chromecast:readd DEVICE=phone-pixel-8-pro` and the install.
+- chromecast‑test‑02: deferred, as asked; earlier queued gompa11 install jobs for it and the Pixel were left alone.
+
 
 ## Fix: grazing yak off the terrace
 
@@ -693,6 +887,8 @@ Will, 2026‑12‑03: "the top of the clock should be more like a dome, like the
 
 ## Why the director is 74 KB
 
+*Since the [cost cut](#cost-cut) the wheels' 308 pass terms (20.4 KB) are gone: the passes are tables (4.4 KB) read by the turning drums, with a 7.5 KB array of slot positions; the director is 80 237 bytes, 48 775 left in the verifier's VM.*
+
 Will, 2026‑12‑03: "why so much? detail that in the plan." The director is the one zForth programme that moves every actor each frame. zForth has no compression and no loops the compiler can fold, so its size follows from what is written in it: **every number is a 5 byte literal** (one opcode, one 32-bit float) and every operation is 1 or 2 bytes. Layout 2 adds three things made of numbers, and takes one away.
 
 The director compiles to **74 099 bytes** (72.4 KiB; 124 KB as text) of the dictionary's **131 072 bytes** (128 KiB): 57 % of it. The shipped director took 48 314 bytes (47.2 KiB), so layout 2 adds 25 785 bytes. Measured by [`tests/forth_dict_breakdown.py`](../../tests/forth_dict_breakdown.py), which loads the director a piece at a time and reads `here` after each (it agrees with `tests/forth_dict_usage.py` to 9 bytes; that tool's baseline includes `mg!`). The same probe on the shipped director (`b9dfe26ea`) gives the "shipped" column.
@@ -757,7 +953,7 @@ The verifier's VM has 54 922 bytes left (53.6 KiB). The engine fills part of t
 
 ## Risks and open questions
 
-- **Five hundred wheel actors on cast1.** Not measured. Resting wheels cost only draw calls, but 500 of them may still be too many; the fallbacks are in [Prayer wheels](#prayer-wheels-and-the-prayer-wheels-setting), and the measured limit becomes the range if needed.
+- ~~**Five hundred wheel actors on cast1.** Not measured. Resting wheels cost only draw calls, but 500 of them may still be too many; the fallbacks are in [Prayer wheels](#prayer-wheels-and-the-prayer-wheels-setting), and the measured limit becomes the range if needed.~~ Measured (51.4 ms at the limits) and cut: see [Cost cut](#cost-cut).
 - **Translucent cloud cost.** Two full-screen translucent layers add overdraw on cast1, and they must sort correctly with the cloud puffs. The opaque exception may have been made for one of these reasons; none is recorded, so measure both settings.
 - **Twenty-four houses on cast1.** Not measured with 24 houses. If they cost too much, ship the tested limit rather than silently showing fewer houses.
 - **Tight places.** The closest walkers come in the hour is 0.16 m (caravan yak 1 and the stable yak), and the nearest wheel to a walker is 0.15 m (the pack yak on lane C). Both pass, but the engine's yak meshes are larger than the mockup's boxes, so re-measure after phase C.

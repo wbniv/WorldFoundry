@@ -101,7 +101,8 @@ def test_boulders_and_shrubs_do_not_hang_over_an_edge():
 
 
 def test_prayer_wheels_and_walls_stand_on_their_terrace():
-    off = [k for k, w in enumerate(L.WHEELS) if L.top_z(w[0], w[1]) != w[2]
-           or any((lambda t: t is None or t < w[2] - 1e-6)(L.top_z(w[0] + dx, w[1] + dy)) for dx, dy in ((.3, 0), (-.3, 0), (0, .3), (0, -.3)))]
+    off = [k for k, w in enumerate(L.WHEELS) if w[5] != L.STAIR_RUN and (L.top_z(w[0], w[1]) != w[2]
+           or any((lambda t: t is None or t < w[2] - 1e-6)(L.top_z(w[0] + dx, w[1] + dy)) for dx, dy in ((.3, 0), (-.3, 0), (0, .3), (0, -.3))))]
+    # the stair's wheels stand on its treads (test_monastery_layout.test_the_stair_has_a_row_of_wheels_on_the_right_going_up)
     assert not off, off[:10]
     assert all(L.top_z(cx, cy) == z for cx, cy, z, length, hd in L.WALLS)

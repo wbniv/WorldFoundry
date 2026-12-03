@@ -38,8 +38,8 @@ def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
     """Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): 500 slots, each on the ground it stands on."""
     layout = level_modules.load("monastery_village", "layout")
     assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 500
-    for x, y, z, fx, fy, run in layout.WHEELS:
-        assert layout.top_z(x, y) == z, (x, y, z, run)
+    for w in layout.WHEELS:
+        assert layout.wheel_ground(w) == w[2], w             # the stair's on their treads, the rest on the ground
 
 
 def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():

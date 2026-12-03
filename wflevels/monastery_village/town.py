@@ -1,8 +1,9 @@
 """Model Cloudgate Gompa as plain Python meshes (no Blender): the cliff, the village, the stair, the monastery with
 its gate tower and dial, the cast, the yaks, the snow. Every model is (Mesh, origin, visibility cell); a moving actor is
 modelled about its pivot, facing -y (the camera) at heading 0, as the director poses it. Original procedural assets.
-Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): the houses and the 500 prayer wheels are shared meshes
-placed as actors (Town.place, with a heading), one visibility cell per site.
+Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): the houses are shared meshes placed as actors (Town.place,
+with a heading), one visibility cell per site, and also merged four at a time into block meshes; the 500 prayer wheels
+are merged into static chunk meshes, with a few movable wheels and turning drums the director places ("Cost cut").
 """
 import math
 from pathlib import Path
@@ -35,6 +36,15 @@ class Town:
     def place(self, name, m, at, visibility, heading=0.0):
         self.models[name] = (m, tuple(at), visibility)
         self.headings[name] = heading
+
+
+def merged(dst, src, at, heading=0.0):
+    """Copy the faces of mesh src into dst, turned by heading (revolutions) about z and moved to at: a static merge of
+    placed instances, drawn with one call."""
+    c, sn = math.cos(TAU * heading), math.sin(TAU * heading)
+    for f, colour in zip(src.faces, src.colors):
+        dst.face([(at[0] + v[0] * c - v[1] * sn, at[1] + v[0] * sn + v[1] * c, at[2] + v[2])
+                  for v in (src.vertices[i] for i in f)], colour)
 
 
 def box(m, x0, y0, z0, x1, y1, z1, color):
@@ -297,17 +307,25 @@ def lit_mesh(t, kind):
 
 
 def village(t):
+    """Each house site is an actor (and its lit windows another), shown on its own only in the part-filled block of four;
+    each whole block of four is one merged mesh (and its lit windows another), so 14 houses draw as 3 blocks and 2
+    houses (timeline: the cells)."""
     shapes = {kind: (house_mesh(t, kind), lit_mesh(t, kind)) for kind in L.HOUSE_TYPES if kind != 'byre'}
+    blocks = [(t.mesh(f'HouseBlock{b}', visibility=L.HOUSE_BLOCK_CELL0 + b),
+               t.mesh(f'LitWindowsBlock{b}', visibility=L.LIT_BLOCK_CELL0 + b)) for b in range(L.HOUSES_MAX // L.HOUSE_BLOCK)]
     for k, (name, kind, cx, cy, yaw, w, d, h, z) in enumerate(L.HOUSES):
         hm, lm = shapes[kind]
         t.place(f'House{k}', hm, (cx, cy, z), L.HOUSE_CELL0 + k, yaw / 360)
         t.place(f'LitWindows{k}', lm, (cx, cy, z), L.LIT_CELL0 + k, yaw / 360)
+        merged(blocks[k // L.HOUSE_BLOCK][0], hm, (cx, cy, z), yaw / 360)
+        merged(blocks[k // L.HOUSE_BLOCK][1], lm, (cx, cy, z), yaw / 360)
     name, kind, cx, cy, yaw, w, d, h, z = L.BYRE
     t.place('Byre', house_mesh(t, 'byre'), (cx, cy, z), 1, yaw / 360)
     for i, k in enumerate(L.CHIMNEYS):
         x, y, top = L.chimney(k)
-        m = t.mesh(f'Chimney{i}', (x, y, top - 1.15), L.HOUSE_CELL0 + k)
+        m = t.mesh(f'Chimney{i}', (x, y, top - 1.15), L.HOUSE_CELL0 + k)       # with its house, on its own or in its block
         box(m, -.18, -.18, -.4, .18, .18, .7, 'stone')
+        merged(blocks[k // L.HOUSE_BLOCK][0], m, (x, y, top - 1.15))
 
 
 def chorten(t):
@@ -348,26 +366,45 @@ def trade_road(t):
             (hx - 1.0, hy - .06, L.COURT_Z + 2.6)], 'black')
 
 
-def wheel_mesh(t):
-    """One hand prayer wheel, round about its spindle so the director can turn the whole actor: a red drum banded in
-    gold with a gold stripe (to show it turning) on a spindle under a little round roof. Kept to about 70 triangles,
-    since the Prayer wheels setting can place 500 of them."""
-    m = t.shared('prayer_wheel')
-    sides, r = 8, L.WHEEL_R
+TURNER_R = L.WHEEL_R + .022       # a turning drum's corner radius: its flat faces clear the resting drum's corners
+
+
+def drum(m, r, z0, z1):
+    """An eight-sided drum about the spindle, banded gold, red, gold, with a gold stripe on its -y face (to show it
+    turning) laid 3 mm proud of that face, and its top (the bottom is never seen)."""
+    sides = 8
     ring = lambda rad, z: [(rad * math.cos(TAU * (i + .5) / sides), rad * math.sin(TAU * (i + .5) / sides), z) for i in range(sides)]
-    bands = [(.55, .62, 'gold'), (.62, 1.18, 'red'), (1.18, 1.25, 'gold')]
-    for z0, z1, colour in bands:                               # the drum's side, one ring of quads a band
-        lo, hi = ring(r, z0), ring(r, z1)
+    bands = [(z0, .62, 'gold'), (.62, 1.18, 'red'), (1.18, z1, 'gold')]
+    for a, b, colour in bands:                                 # the drum's side, one ring of quads a band
+        lo, hi = ring(r, a), ring(r, b)
         for i in range(sides):
             j = (i + 1) % sides
             m.face([lo[i], lo[j], hi[j], hi[i]], colour)
-    m.face(ring(r, 1.25), 'gold')                              # its top (the bottom is never seen)
+    m.face(ring(r, z1), 'gold')
+    y = -r * math.cos(math.pi / sides) - .003
+    m.face([(-.04, y, .66), (.04, y, .66), (.04, y, 1.14), (-.04, y, 1.14)], 'gold')
+
+
+def turner_mesh(t):
+    """The drum alone, a little wider (2 cm at its corners) so that turned to any angle it covers the resting drum of
+    the wheel it is placed on; the director shows it only while that wheel turns."""
+    m = t.shared('wheel_turner')
+    drum(m, TURNER_R, .545, 1.255)
+    return m
+
+
+def wheel_mesh(t):
+    """One hand prayer wheel at rest: a red drum banded in gold with a gold stripe on a spindle under a little round
+    roof, about 86 triangles. Every slot is merged into its chunk's static mesh; the movable wheels share this mesh."""
+    m = t.shared('prayer_wheel')
+    sides, r = 8, L.WHEEL_R
+    ring = lambda rad, z: [(rad * math.cos(TAU * (i + .5) / sides), rad * math.sin(TAU * (i + .5) / sides), z) for i in range(sides)]
+    drum(m, r, .55, 1.25)
     for k in range(4):                                         # the spindle above and below it
         a0, a1 = TAU * k / 4, TAU * (k + 1) / 4
         for z0, z1 in ((0, .55), (1.25, 1.6)):
             m.face([(.035 * math.cos(a0), .035 * math.sin(a0), z0), (.035 * math.cos(a1), .035 * math.sin(a1), z0),
                     (.035 * math.cos(a1), .035 * math.sin(a1), z1), (.035 * math.cos(a0), .035 * math.sin(a0), z1)], 'darkwood')
-    m.face([(-.04, -r - .012, .66), (.04, -r - .012, .66), (.04, -r - .012, 1.14), (-.04, -r - .012, 1.14)], 'gold')
     rim, apex = ring(.3, 1.6), (0, 0, 1.74)                    # the roof: a low cone
     for i in range(sides):
         m.face([rim[i], rim[(i + 1) % sides], apex], 'roofred')
@@ -377,8 +414,15 @@ def wheel_mesh(t):
 
 def wheels(t):
     m = wheel_mesh(t)
-    for i, (x, y, z, fx, fy, run) in enumerate(L.WHEELS):
-        t.place(f'Wheel{i}', m, (x, y, z), L.WHEEL_CELL0 + i, 0.0)
+    for c, (a, b) in enumerate(zip(L.WHEEL_CHUNKS, L.WHEEL_CHUNKS[1:])):
+        g = t.mesh(f'PrayerWheels{c}', visibility=L.WHEEL_CHUNK_CELL0 + c)
+        for x, y, z, fx, fy, run in L.WHEELS[a:b]:
+            merged(g, m, (x, y, z))
+    for j in range(L.WHEEL_PARTS):
+        t.place(f'WheelPart{j}', m, L.WHEELS[j][:3], L.WHEEL_PART_CELL0 + j, 0.0)
+    tm = turner_mesh(t)
+    for i in range(sum(L.WHEEL_TURNERS)):
+        t.place(f'WheelTurn{i}', tm, L.WHEELS[i][:3], L.WHEEL_TURN_CELL0 + i, 0.0)
 
 
 def monastery(t):
