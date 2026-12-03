@@ -124,6 +124,8 @@
 #include "lanternbridgesettings.hp"
         	
 #include "monasterysettings.hp"
+        	
+#include "adventsettings.hp"
 
 
 

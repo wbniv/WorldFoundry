@@ -84,6 +84,7 @@ OBJECTSHEADER
         OBJECTENTRY(BalconySettings,0)
         OBJECTENTRY(LanternBridgeSettings,0)
         OBJECTENTRY(MonasterySettings,0)
+        OBJECTENTRY(AdventSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

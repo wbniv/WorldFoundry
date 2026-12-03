@@ -78,6 +78,7 @@
         BalconySettings_KIND,
         LanternBridgeSettings_KIND,
         MonasterySettings_KIND,
+        AdventSettings_KIND,
 
 
 

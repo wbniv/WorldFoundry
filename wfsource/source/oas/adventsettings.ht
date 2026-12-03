@@ -1,0 +1,28 @@
+/*============================================================================*/
+/* adventsettings.ht: created from OADTYPES.S and adventsettings.oas DO NOT MODIFY */
+/*============================================================================*/
+#include <pigsys/pigsys.hp>
+#include <math/scalar.hp>
+/*      maximum value of a long int     */
+/* minimum value of a long int  */
+#ifndef adventsettings_HT
+#define adventsettings_HT
+ struct _AdventSettings {
+	int32 moveblocPageOffset;                 /* offset in page data for this objects page */
+	int32 toolsetPageOffset;                 /* offset in page data for this objects page */
+	int32 commonPageOffset;                 /* offset in page data for this objects page */
+			int32 MeshName;	/* This is a packedAssetID */
+	int32 meshPageOffset;                 /* offset in page data for this objects page */
+	int32 shadowPageOffset;                 /* offset in page data for this objects page */
+	int32 TemplateObject;        /* Default: 0 */
+    int32 Snowfall;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Ambientmotion;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Cameradrift;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Windowlights;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Revealpace;               /* Minumum: 12 Maximum: 40 Default: 20 */
+	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
+};
+/*============================================================================*/
+#endif         /* adventsettings_HT */
+/*============================================================================*/

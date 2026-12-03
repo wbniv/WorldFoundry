@@ -1,0 +1,12 @@
+@* Advent Calendar level settings.
+TYPEHEADER(Advent Settings,AdventSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Advent Calendar,1)
+    TYPEENTRYINT32(Snowfall,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show falling snow")
+    TYPEENTRYINT32(Ambient motion,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the village")
+    TYPEENTRYINT32(Camera drift,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the wide camera gently")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light windows after a reveal")
+    TYPEENTRYINT32(Reveal pace,,12,40,20,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Seconds per Dream reveal")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER
