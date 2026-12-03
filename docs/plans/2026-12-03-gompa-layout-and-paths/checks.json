@@ -1,0 +1,50 @@
+[
+ {
+  "ok": true,
+  "text": "Every trip begins and ends out of sight (inside a door, the hall, the tunnel) or at a stall: 64 trips an hour at the default 14 houses, 248 across all 25 Houses values"
+ },
+ {
+  "ok": true,
+  "text": "Every visible step of every route stands on rock, a stair, a floor or the bridge deck: 705 samples"
+ },
+ {
+  "ok": true,
+  "text": "No visible route passes through a wall, a house, a parapet or the rock"
+ },
+ {
+  "ok": true,
+  "text": "Every house stands clear of the terrace above it: 24 houses and the byre (the shipped layout buries 3 of its 9: house 1 (100 % of it under a block rising 2.4 m), house 3 (100 % of it under a block rising 2.4 m), house 5 (100 % of it under a block rising 3.4 m))"
+ },
+ {
+  "ok": true,
+  "text": "All 24 house sites and the byre stand clear of each other, the stair, the step flights, the flag poles and the grazing yaks"
+ },
+ {
+  "ok": true,
+  "text": "No two walkers touch at any half second of the hour, at any Houses value 0\u201324: closest 0.16 m (CaravanYak0 and StableYak at 06:00.0 with 0 houses)"
+ },
+ {
+  "ok": true,
+  "text": "Every doorway and the well are deep enough to swallow the largest walker using them"
+ },
+ {
+  "ok": true,
+  "text": "Nobody crosses the courtyard during a show, and the stable is still during the hour show"
+ },
+ {
+  "ok": true,
+  "text": "Lanes, landings and floors are level (steepest 0.0 %); the spiral tunnel climbs at most 24 %, inside the 25 % a laden yak can walk"
+ },
+ {
+  "ok": true,
+  "text": "The dial is 11.7 % of picture height in the Still view (needs 10 %)"
+ },
+ {
+  "ok": true,
+  "text": "The Still view frames 14 houses at the default 14 (the concept shows about nine): sites 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20"
+ },
+ {
+  "ok": true,
+  "text": "Every Journey stop is at least 1.5 m from the rock and buildings: 1: 25.1 m, 2: 9.3 m, 3: 4.8 m, 4: 17.6 m, 5: 9.2 m, 6: 12.1 m, 7: 20.9 m"
+ }
+]
