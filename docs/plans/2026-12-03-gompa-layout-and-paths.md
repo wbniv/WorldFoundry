@@ -60,7 +60,7 @@ Every frame on this page marked "engine" is the real `wf_game` (container-built 
 - Washing lines and bunting hang between houses 6 and 10, 2 and 10, 11 and 12, each shown with the later house.
 - The waterfall moved to the crag on the pillar's front (x 20.6), the water wheel beside it; the summit plume to the far pinnacle.
 
-**Cost.** Town triangles 46 168 (shipped, all drawn) to 90 416 (all placed); about 55 900 drawn at the defaults (14 houses, 108 wheels) and 90 100 at Houses 24 and Prayer wheels 500. Actors 157 to 683 (500 of them wheels, 48 houses and their lit windows). Draw calls at the defaults: about 100 more than shipped (78 more wheels, 14 houses, 14 lit-window sets at night); at the limits about 500 more. The translucent cloud adds two alpha-blended discs over the lower part of the screen (up to about a fifth of 1080p in the views above) on top of the opaque floor. The director: 789 statements (627 shipped), 28 tables of 607 rows, 74 KB of the 128 KB dictionary (48 KB shipped), 55 KB left in the verifier's VM (the engine's own constants take some of that). Not measured on cast1: that is phase E.
+**Cost.** Town triangles 46 168 (shipped, all drawn) to 90 416 (all placed); about 55 900 drawn at the defaults (14 houses, 108 wheels) and 90 100 at Houses 24 and Prayer wheels 500. Actors 157 to 683 (500 of them wheels, 48 houses and their lit windows). Draw calls at the defaults: about 100 more than shipped (78 more wheels, 14 houses, 14 lit-window sets at night); at the limits about 500 more. The translucent cloud adds two alpha-blended discs over the lower part of the screen (up to about a fifth of 1080p in the views above) on top of the opaque floor. The director: 789 statements (627 shipped), 28 tables of 607 rows, 74 099 bytes of the 131 072-byte dictionary (48 314 shipped), 54 922 left in the verifier's VM; [why](#why-the-director-is-74-kb). Not measured on cast1: that is phase E.
 
 ## What is wrong with the shipped level
 
@@ -429,6 +429,70 @@ flowchart TD
     **Not run** (the orchestrator packs, installs and checks).
 
 
+## Why the director is 74 KB
+
+Will, 2026‑12‑03: "why so much? detail that in the plan." The director is the one zForth programme that moves every actor each frame. zForth has no compression and no loops the compiler can fold, so its size follows from what is written in it: **every number is a 5 byte literal** (one opcode, one 32-bit float) and every operation is 1 or 2 bytes. Layout 2 adds three things made of numbers, and takes one away.
+
+The director compiles to **74 099 bytes** (72.4 KiB; 124 KB as text) of the dictionary's **131 072 bytes** (128 KiB): 57 % of it. The shipped director took 48 314 bytes (47.2 KiB), so layout 2 adds 25 785 bytes. Measured by [`tests/forth_dict_breakdown.py`](../../tests/forth_dict_breakdown.py), which loads the director a piece at a time and reads `here` after each (it agrees with `tests/forth_dict_usage.py` to 9 bytes; that tool's baseline includes `mg!`). The same probe on the shipped director (`b9dfe26ea`) gives the "shipped" column.
+
+![Bytes of dictionary by part, shipped against layout 2](2026-12-03-gompa-layout-and-paths/dict-by-group.png)
+
+| Part | Shipped | Layout 2 | Change | What it is |
+| --- | ---: | ---: | ---: | --- |
+| Route tables | 0 | 14 665 | +14 665 | 28 tables, 607 rows, 2 849 numbers at 5 bytes, plus the 84-number index |
+| Villagers and prayer wheels | 7 521 | 25 233 | +17 712 | villagers 4 857; wheels 20 376 (208 wheels, 308 pass terms) |
+| Caravan, herder, pack yak | 19 027 | 8 474 | −10 553 | their routes moved out of the code into the tables |
+| Weather and scenery | 3 384 | 6 216 | +2 832 | waterfall, water wheel, plumes, moved to the crag, and snow |
+| Dancers, stable yak, clouds | 6 502 | 6 683 | +181 | the same |
+| Camera, cuts, visibility cells | 11 573 | 12 225 | +652 | the same, with the Houses and Prayer wheels cells |
+| Helpers and `mg-tick` | 307 | 603 | +296 | the table lookup words (`mg-row`, `mg-seg`, `mg-lerp`) |
+| **Total** | **48 314** | **74 099** | **+25 785** | |
+
+```mermaid
+pie showData title "Layout 2's 74 099 bytes by part"
+    "Villagers and prayer wheels" : 25233
+    "Route tables" : 14665
+    "Camera, cuts, cells" : 12225
+    "Caravan, herder, pack yak" : 8474
+    "Dancers, stable yak, clouds" : 6683
+    "Weather and scenery" : 6216
+    "Helpers" : 603
+```
+
+### Where the new bytes come from
+
+1. **The route tables, 14.7 KB.** A walker is a distance along a route, and the route is a table of rows (distance, x, y, z, heading), looked up with `tseg` and `tval`. The tables hold the caravan's, the pack yak's, the herder's and the villagers' routes, each as route rows plus a (time, distance) table: 28 tables, 607 rows. A route row (distance, x, y, z, heading) costs 25 bytes, and a time row 10 bytes. The first attempt wrote each route as an `ite` chain in the code at about 75 bytes a vertex per axis, which would have overrun the dictionary. This is the cheapest way found to hold the real paths; it is why the caravan's code fell by 10.6 KB while the tables grew by 14.7 KB.
+2. **The prayer wheels, 20.4 KB, the biggest single cost.** A wheel turns once each time a villager passes within 1 m. Each wheel's angle is the sum, over every pass it gets, of a term the compiler writes out in full, so its size is the number of passes times the size of a term:
+
+```mermaid
+flowchart LR
+    A["a villager passes<br/>within 1 m of a wheel"] --> B["term = ite(house site in set,<br/>smoothstep((time since the stair foot<br/>- moment of the pass) / 3.5 s), 0)"]
+    B --> C["sum of the villager's terms<br/>x gate (the trip set out)"]
+    C --> D["sum over Villager0 and Villager1"]
+    D --> E["write the wheel's turn:<br/>-total, once round per pass"]
+```
+
+   The membership test `ite(house site in set, ...)` costs two compares for each run of house sites in the set, each compare a variable read and a 5 byte literal, and the smoothstep adds three more literals, so a term is about 66 bytes (20 376 bytes for 308 terms). The 208 wheels that any trip can reach are written whatever the Prayer wheels setting says: the setting only chooses which wheel actors are visible, and the other 292 are never written. Cutting the default from 108 would not make the director smaller.
+3. **Weather and scenery, +2.8 KB.** The waterfall and water wheel moved to the crag and the summit plume to the far pinnacle, so their positions are new literals. I did not trace the rest of this increase; it is small beside the other two.
+
+What did not change is the camera, the cuts and the visibility cells (12.2 KB, 16 %), the dancers and the stable yak.
+
+![The director in program order, tables and wheels highlighted](2026-12-03-gompa-layout-and-paths/dict-by-piece.png)
+
+### What it leaves
+
+![The 128 KiB dictionary: bootstrap, director and what is left](2026-12-03-gompa-layout-and-paths/dict-budget.png)
+
+The verifier's VM has 54 922 bytes left (53.6 KiB). The engine fills part of that before the director loads: `scripting_zforth.cc` defines every `INDEXOF_*` constant as a word and loads its own bootstrap, and I could not measure that share here. The real engine did load this director: the Release `wf_game` frames above (`engine-wheels.png`, `engine-houses.png`) were rendered by it, so the director fits with the engine's own words in the same dictionary. What is unknown is how much room is left, and so how many more routes or wheels can be added.
+
+| Option | Saves | Costs | Verdict |
+| --- | ---: | --- | --- |
+| Leave it | 0 | nothing | **Take this now.** It fits in the real engine; the margin is unmeasured. |
+| Put the wheel passes in a table (row: wheel, house set, moment) and loop over them | about 11 KB (an estimate: 308 terms at about 30 instead of 66 bytes) | script time: 308 table reads a frame instead of 308 inline terms; a new clockexpr loop | Only if the measured room is under about 20 KiB or a later level needs the space. |
+| Raise `ZF_DICT_SIZE` in `engine/stubs/zfconf.h` | adds room | RAM on every level, a rebuild of every host | No: a last resort. |
+
+**To measure the room**, log `here` once after the director finishes loading, in `scripting_zforth.cc` (a diagnostic line, no change in behaviour). That is an engine change, so it is left for Will to ask for; the tablet run in Verification 5 shows only whether the director loads.
+
 ## Risks and open questions
 
 - **Five hundred wheel actors on cast1.** Not measured. Resting wheels cost only draw calls, but 500 of them may still be too many; the fallbacks are in [Prayer wheels](#prayer-wheels-and-the-prayer-wheels-setting), and the measured limit becomes the range if needed.
@@ -437,7 +501,8 @@ flowchart TD
 - **Tight places.** The closest walkers come in the hour is 0.16 m (caravan yak 1 and the stable yak), and the nearest wheel to a walker is 0.15 m (the pack yak on lane C). Both pass, but the engine's yak meshes are larger than the mockup's boxes, so re-measure after phase C.
 - **The painting is not a camera.** The fit leaves a 5 % residual. Where the two disagree, the layout follows the geometry the walkers need, not the painting.
 - **The bridge view** cannot face the dial (see Cameras).
+- **The dictionary margin.** The director takes 57 % of zForth's 128 KiB, and the engine's own constants take an unmeasured share of the rest ([Why the director is 74 KB](#why-the-director-is-74-kb)). It loads in the real engine; a new route, wheel or house set may not. Measure the room before adding to it.
 
 ## Files
 
-All in [`2026-12-03-gompa-layout-and-paths/`](2026-12-03-gompa-layout-and-paths/): `layout-3d.html` (live mockup) and `layout-3d.png`, `newlayout.py`, `build_mockup.py`, `gompa3d.js`, `layout-3d.template.html`, `capture.py`, `checks.json`, and the PNGs above.
+All in [`2026-12-03-gompa-layout-and-paths/`](2026-12-03-gompa-layout-and-paths/): `layout-3d.html` (live mockup) and `layout-3d.png`, `newlayout.py`, `build_mockup.py`, `gompa3d.js`, `layout-3d.template.html`, `capture.py`, `checks.json`, `dict_charts.py` with its three `dict-*.png` charts (the dictionary breakdown), and the PNGs above.
