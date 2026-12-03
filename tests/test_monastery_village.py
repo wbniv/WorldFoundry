@@ -25,7 +25,7 @@ CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
 OAS2OAD = ROOT / "wftools/oas2oad-rs/target/release/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "MonasterySettings"
-FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0, 2, 0)}
+FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0, 2, 0), "Yak coat": (0, 4, 0)}
 
 
 def test_the_reference_model_checks_itself():
@@ -133,11 +133,13 @@ def test_the_type_is_registered_once_and_appended_after_balcony_settings():
     assert objects_c.count(f"Oad{TYPE}(startData)") == 2
 
 
-def test_the_actor_class_is_a_trivial_settings_holder():
+def test_the_actor_class_holds_settings_and_selects_the_yak_coat_table():
+    """It renders nothing; it updates only to select the palette table for the Yak coat (2026-12-03-gompa-yak-coats)."""
     source = (GAME / "monasterysettings.cc").read_text()
     assert f"Actor* Oad{TYPE}(const SObjectStartupData* startupData);" in (GAME / "monasterysettings.hp").read_text()
     assert f"bool {TYPE}::CanRender() const {{ return false; }}" in source
-    assert f"bool {TYPE}::CanUpdate() const {{ return false; }}" in source
+    assert f"bool {TYPE}::CanUpdate() const {{ return true; }}" in source
+    assert "settings->Yakcoat" in source and "wfpalette::active()" in source
 
 
 def test_the_oad_is_what_the_tool_makes_from_the_oas():

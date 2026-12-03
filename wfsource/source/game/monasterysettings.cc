@@ -1,8 +1,35 @@
 #include <oas/monasterysettings.ht>
 #include "monasterysettings.hp"
+#include "../../../engine/indexed_palette.h"
+#include <cstdio>
+
+// The level's one palette table holds a table per combination of its indexed
+// banks: indices 0-127 the yak coat, 128-255 reserved for the prayer flags
+// (docs/plans/2026-12-03-gompa-yak-coats.md, "Bank layout"). Table number =
+// coat * flag sets + flag set. The table count is coats x flag sets, so the
+// number of flag sets is read from the table; until a flag setting exists the
+// level shows flag set 0.
+static constexpr std::size_t kYakCoats = 5;     // monasterysettings.oas "Yak coat"
+
 MonasterySettings::MonasterySettings(const SObjectStartupData* data) : Actor(data) {}
 Actor::EActorKind MonasterySettings::kind() const { return Actor::MonasterySettings_KIND; }
-void MonasterySettings::update() {}
+void MonasterySettings::update() {
+    const auto* settings = static_cast<const _MonasterySettings*>(_oadData);
+    auto& palette = wfpalette::active();
+    // A level built before the coats has no table and no indexed material; the
+    // renderer stops loudly if an indexed material ever draws without one.
+    if (settings && settings->Yakcoat >= 0 && palette.count() != 0) {
+        const std::size_t flagSets = palette.count() / kYakCoats;
+        if (palette.count() % kYakCoats != 0) {
+            std::fprintf(stderr, "INDEXED_PALETTE monastery needs %zu yak coats x flag sets, has %zu tables\n",
+                         kYakCoats, palette.count());
+            std::abort();
+        }
+        const auto selected = static_cast<std::size_t>(settings->Yakcoat) * flagSets;
+        if (palette.current() != selected && palette.select(selected))
+            std::fprintf(stderr, "INDEXED_PALETTE selection=%zu\n", selected);
+    }
+}
 bool MonasterySettings::CanRender() const { return false; }
-bool MonasterySettings::CanUpdate() const { return false; }
+bool MonasterySettings::CanUpdate() const { return true; }
 Actor* OadMonasterySettings(const SObjectStartupData* data) { return new (*data->memory) MonasterySettings(data); }

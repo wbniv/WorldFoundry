@@ -23,9 +23,10 @@ import timeline as tl  # noqa: E402
 import director  # noqa: E402
 from town import build  # noqa: E402
 from materials import COLORS, SIZE, pixels, uv_material  # noqa: E402
-import yaktex  # noqa: E402
 import flags  # noqa: E402
 import flagtex  # noqa: E402
+import yak_coats  # noqa: E402
+import palettes  # noqa: E402
 from clearance import check  # noqa: E402
 import sky_dome  # noqa: E402
 import wf_blender  # noqa: E402
@@ -53,11 +54,10 @@ def textured(name, double=True, **fields):
     return mat
 
 
-yak_image = bpy.data.images.new('yak.tga', width=yaktex.W, height=yaktex.H, alpha=False)
-yak_image.pixels.foreach_set(yaktex.pixels())
-yak_image.filepath_raw = str(HERE / 'yak.tga')
-yak_image.file_format = 'TARGA_RAW'
-yak_image.save()
+# The yak sheet is one indexed image and one table per coat, the Discus way (yak_coats.py, palettes.py): the materials
+# carry TEXTURE_INDEXED and the 'Yak coat' setting selects the table at run time. build.sh attaches the table.
+yak_image = bpy.data.images.load(str(yak_coats.write_index_image(HERE / yak_coats.INDEX_IMAGE)))
+(HERE / 'monastery-palettes.bin').write_bytes(palettes.dplt())
 
 
 def yak_material(name, double, cutout=False):
@@ -68,12 +68,13 @@ def yak_material(name, double, cutout=False):
     mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
     mat['wf_double_sided'] = double
     mat['wf_alpha_cutout'] = cutout
+    mat['wf_indexed_palette'] = True
     return mat
 
 
 yak_solid = yak_material('Yak', False)             # the yaks' solid parts, wound outward
 yak_fur = yak_material('Yak-fur', True)            # loose fur locks: seen from both sides
-yak_cut = yak_material('Yak-fur-cut', True, True)  # the close yaks' locks: black texels (the ragged tips' gaps) are holes
+yak_cut = yak_material('Yak-fur-cut', True, True)  # the close yaks' locks: transparent texels (the ragged tips' gaps) are holes
 material = textured('Gompa', double=False)        # solid models are wound outward: single-sided saves fill rate on the Chromecast
 flat = textured('Gompa-flat')                      # models made of loose flat faces: wings
 

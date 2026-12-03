@@ -19,11 +19,16 @@ parser.add_argument('--engine',type=Path,default=ROOT/'engine/wf_game')
 parser.add_argument('--port',type=int,default=17981)
 parser.add_argument('--level',type=Path,default=ROOT/'wflevels/monastery_village-standalone.iff',
                     help='the standalone level to run (default: the built one)')
+parser.add_argument('--set',action='append',default=[],metavar='KEY=VALUE',help='another MonasterySettings property')
+parser.add_argument('--coats',action='store_true',help='one frame per Yak coat at each time (HH-MM-SS-<coat>.png)')
 args=parser.parse_args()
 args.out=args.out.resolve()
 args.out.mkdir(parents=True,exist_ok=True)
-for i,stamp in enumerate(args.times):
-    path=args.out/(stamp.replace(':','-')+('-still' if args.still else '')+'.png')
+sys.path.insert(0,str(Path(__file__).parent))
+import yak_coats
+coats=list(enumerate(yak_coats.NAMES)) if args.coats else [(None,None)]
+for i,(stamp,(coat,coat_name)) in enumerate((s,c) for s in args.times for c in coats):
+    path=args.out/(stamp.replace(':','-')+('-still' if args.still else '')+('-'+coat_name.lower() if coat_name else '')+'.png')
     port=args.port+i
     env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
     cmd=[str(args.engine.resolve()),'-L'+str(args.level.resolve()),
@@ -33,6 +38,9 @@ for i,stamp in enumerate(args.times):
          '--debug-bind','127.0.0.1','--debug-port',str(port)]
     if args.still:
         cmd.append('--property=MonasterySettings.Camera motion=1')
+    cmd+=['--property=MonasterySettings.'+kv for kv in args.set]
+    if coat is not None:
+        cmd.append(f'--property=MonasterySettings.Yak coat={coat}')
     with path.with_suffix('.log').open('w') as log:
         proc=subprocess.Popen(cmd,cwd=ROOT/'wfsource/source/game',env=env,stdout=log,stderr=subprocess.STDOUT)
         try:

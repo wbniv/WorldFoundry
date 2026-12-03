@@ -1,0 +1,8 @@
+{
+  "_comment": "Cloudgate Gompa yak coats: one indexed sheet, one lookup table per coat (docs/plans/2026-12-03-gompa-yak-coats.md). Order = the 'Yak coat' setting's choices in monasterysettings.oas. Stops are the coat's colour at the black coat's root, mid-length and tip luminance (yaktex.ROOT, MID, TIP); 'keep' is how much of each texel's own departure from the black ramp (rusty tips, grey sheen) carries over.",
+  "Black":    {"identity": true},
+  "Brown":    {"root": [44, 26, 16], "mid": [98, 62, 36], "tip": [168, 116, 72], "keep": 0.8},
+  "Grey":     {"root": [50, 49, 50], "mid": [104, 101, 100], "tip": [174, 168, 162], "keep": 0.25},
+  "Honey":    {"root": [88, 58, 28], "mid": [166, 122, 66], "tip": [228, 192, 130], "keep": 0.6},
+  "White":    {"root": [148, 138, 126], "mid": [212, 204, 190], "tip": [240, 234, 222], "keep": 0.15}
+}

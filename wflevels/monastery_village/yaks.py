@@ -10,11 +10,15 @@ solids are single-sided (material slot 0), loose fur strips double-sided (slot 1
 double-sided with an alpha cutout (slot 2), so the black texels of the sheet's ragged lock tips are holes in the engine.
 """
 import math
+import os
 import random
 
 from clock_mesh import Mesh
 
 TAU = math.tau
+# The head, scaled about its neck pivot (Will, 2026-12-03, after side-by-side stills: 10 % bigger). GOMPA_HEAD_SCALE
+# overrides it for previews only.
+HEAD_SCALE = float(os.environ.get('GOMPA_HEAD_SCALE', '1.1'))
 
 # Regions of the sheet in yaktex.py (image space, v down), inset a little against bleeding.
 REG = {'body': (0, 0, .5, .5), 'skirt': (.5, 0, 1, .5), 'face': (0, .5, .5, 1), 'horn': (.5, .5, .75, .75),
@@ -744,6 +748,7 @@ def build_body(m, s, detail, rng, with_legs=False, load_on=False, head_at=None, 
 
 
 def build_head(m, s, detail, rng, bell=False):
+    s = s * HEAD_SCALE                                 # about the neck pivot, where the head joins
     head(m, lambda x, y, z: (x * s, y * s, z * s), detail, rng, bell)
 
 

@@ -18,12 +18,9 @@ if [[ ! -x wftools/wf_attr_edit/target/release/catalog ]]; then
 fi
 blender --background --python-exit-code 1 --python wflevels/monastery_village/generate.py
 bash wftools/wf_blender/build_level_binary.sh monastery_village
-if [[ "${GOMPA_FLAGS:-printed}" == printed ]]; then
-    # the prayer flags' palette tables (one colour set each; table 0 shows), attached as Discus's are
-    python3 wflevels/monastery_village/flags.py palettes wflevels/monastery_village/flag-palettes.bin
-    python3 scripts/attach_indexed_palette.py wflevels/monastery_village-standalone.iff \
-        wflevels/monastery_village/flag-palettes.bin wflevels/monastery_village-standalone.iff
-fi
+# The level's palette table (generate.py wrote it with palettes.py: yak coats x prayer-flag colour sets), after the ordinary assets, as the Discus tank does
+python3 scripts/attach_indexed_palette.py wflevels/monastery_village-standalone.iff \
+    wflevels/monastery_village/monastery-palettes.bin wflevels/monastery_village-standalone.iff
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/monasterysettings.oad \
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/monastery_village/actor-map.json \
     --actor-name MonasterySettings --type MonasterySettings --title "Cloudgate Gompa" \
