@@ -99,3 +99,34 @@ def test_the_dream_tour_pass_blends_in_and_out_from_the_clock():
     assert w0 == 0.0 and w_mid == 1.0 and w_off == 0.0
     eye, _ = tl.wide_cam(3600.0 * 5 + 13.0)
     assert eye[2] == pytest.approx(L.TOUR_EYE_Z)       # at the middle of a pass the camera is down on the front shelf
+
+
+def test_the_close_up_arcs_and_pushes_in_and_joins_the_fly_in_and_fly_out_without_a_jump():
+    start, _ = tl.close_cam(12, 0.0)
+    end, _ = tl.close_cam(12, L.T_ARC)
+    mid, _ = tl.close_cam(12, L.T_ARC / 2)
+    c = L.plaque_centre(12)
+    dist = lambda e: math.hypot(e[0] - c[0], e[1] - c[1])
+    assert dist(end) == pytest.approx(dist(start) * (1 - L.CLOSE_PUSH), rel=1e-6)           # the push-in
+    assert dist(mid) == pytest.approx(dist(start) * (1 - L.CLOSE_PUSH / 2), rel=1e-6)
+    ang = lambda e: math.degrees(math.atan2(e[0] - c[0], -(e[1] - c[1])))
+    assert ang(end) - ang(start) == pytest.approx(2 * L.CLOSE_ARC_DEG, abs=1e-6)             # the swing, +-12 degrees
+    assert tl.close_cam(12, 0.0, arc=0.0)[0] == tuple(c[i] + L.CLOSE_OFFSET[i] for i in range(3))   # Still: the old fixed shot
+    # eased: no speed at either end, so it joins the fly-in and the fly-out smoothly
+    step = lambda t: math.dist(tl.close_cam(12, t)[0], tl.close_cam(12, t + 0.01)[0])
+    assert step(0.0) < step(L.T_ARC / 2) / 20 and step(L.T_ARC - 0.01) < step(L.T_ARC / 2) / 20
+
+
+def test_the_app_flies_out_from_where_the_arc_had_got_to():
+    a = tl.App(mode=L.CAM_ORBIT)
+    run(a, 0.1)
+    a.step(DAY, SOD, 1 / 60, L.BTN_A)
+    a.step(DAY, SOD, 1 / 60, 0)                       # select door 12
+    run(a, L.T_FLY + 0.2)
+    assert a.phase == L.PH_OPEN
+    run(a, 6.0)
+    f_before = a.step(DAY, SOD, 1 / 60, 0)
+    a.step(DAY, SOD, 1 / 60, L.BTN_A)
+    f_out = a.step(DAY, SOD, 1 / 60, 0)               # close: the fly-out begins
+    assert a.phase == L.PH_OUT and a.open_end > 6.0
+    assert math.dist(f_out.eye, f_before.eye) < 0.2, 'the camera leaves from where it was, not from the arc\'s start'

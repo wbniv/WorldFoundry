@@ -27,6 +27,7 @@ C_MS, C_H = L.C_TMP0 + 32, L.C_TMP0 + 33        # second of the hour, and the ho
                                                 # where the second of the day (to 86400) keeps only about 1/128 s
 C_AMBIENT, C_DRIFT, C_LIGHTS, C_PACE = range(L.C_TMP0 + 34, L.C_TMP0 + 38)
 C_MODE, C_CTRL = L.C_TMP0 + 38, L.C_TMP0 + 39      # the Camera motion and Camera control settings
+CL0, CL1, CL2, CL3 = range(L.C_TMP0 + 40, L.C_TMP0 + 44)   # av-close's scratch
 # The texture checkboxes, in layout.LOOKS order, and their defaults (the plain stone fronts ship by default: the textured
 # ones hold the Chromecast at 30 fps, docs/plans/2026-12-01-advent-24-buildings.md, "Which ground part").
 LOOK_FIELDS = ('Terrace snow texture', 'Terrace stone texture', 'River ice texture', 'Bank snow texture', 'Roof texture',
@@ -115,11 +116,18 @@ def camera_words() -> List[str]:
         f"{C_DRIFT} av@ if {C_MODE} av@ else 0 then 3 = {C_MS} av@ {lit(L.TOUR_PERIOD)} av-mod {lit(L.TOUR_LEN)} < & "
         f"{L.C_IDLE} av@ {lit(L.APP_IDLE)} < not & {T0} av@ 0 > & if 1 else 0 then {T5} av! "
         f"{T5} av@ {L.C_TOURW} av@ - 0 {C_DT} av@ {lit(L.TOUR_RAMP)} / - max {C_DT} av@ {lit(L.TOUR_RAMP)} / min {L.C_TOURW} av@ + {L.C_TOURW} av! ;",
-        # ( n -- ): the close-up of door n into K
-        f": av-close 1 - 3 * {CENTRE0} + "
-        f"dup av@ dup {lit(L.CLOSE_OFFSET[0])} + {K_E} av! {lit(L.CLOSE_LOOK[0])} + {K_L} av! "
-        f"dup 1 + av@ dup {lit(L.CLOSE_OFFSET[1])} + {K_E + 1} av! {lit(L.CLOSE_LOOK[1])} + {K_L + 1} av! "
-        f"2 + av@ dup {lit(L.CLOSE_OFFSET[2])} + {K_E + 2} av! {lit(L.CLOSE_LOOK[2])} + {K_L + 2} av! ;",
+        # ( n tau -- ): the close-up of door n into K, tau seconds into the hold (timeline.close_cam): the eye swings round the plaque
+        # and pushes in, eased; no swing when Camera motion is Still
+        f": av-close {CL0} av! 1 - 3 * {CENTRE0} + {CL1} av! "
+        f"{C_DRIFT} av@ if {C_MODE} av@ else 0 then 0 > if 1 else 0 then {CL2} av! "
+        f"{CL0} av@ {lit(L.T_ARC)} / av-sm {CL0} av! "
+        f"{CL0} av@ 2 * 1 - {lit(L.CLOSE_ARC_DEG / 360.0)} * {CL2} av@ * {CL3} av! "
+        f"1 {lit(L.CLOSE_PUSH)} {CL0} av@ * {CL2} av@ * - {CL0} av! "
+        f"{CL1} av@ av@ {lit(L.CLOSE_OFFSET[0])} {CL3} av@ .25 + sin-rev * {lit(L.CLOSE_OFFSET[1])} {CL3} av@ sin-rev * - {CL0} av@ * + {K_E} av! "
+        f"{CL1} av@ 1 + av@ {lit(L.CLOSE_OFFSET[0])} {CL3} av@ sin-rev * {lit(L.CLOSE_OFFSET[1])} {CL3} av@ .25 + sin-rev * + {CL0} av@ * + {K_E + 1} av! "
+        f"{CL1} av@ 2 + av@ {lit(L.CLOSE_OFFSET[2])} {CL0} av@ * + {K_E + 2} av! "
+        f"{CL1} av@ av@ {lit(L.CLOSE_LOOK[0])} + {K_L} av! {CL1} av@ 1 + av@ {lit(L.CLOSE_LOOK[1])} + {K_L + 1} av! "
+        f"{CL1} av@ 2 + av@ {lit(L.CLOSE_LOOK[2])} + {K_L + 2} av! ;",
         ": av-cam-w " + " ".join(f"{W_E + i} av@ {OUT_E + i} av!" for i in range(6)) + " ;",
         ": av-cam-k " + " ".join(f"{K_E + i} av@ {OUT_E + i} av!" for i in range(6)) + " ;",
     ]
@@ -177,7 +185,7 @@ def dream_words() -> List[str]:
         f"  1 {T6} av@ {lit(TC)} / av-sm - {T0} av@ av-fill {lit(TC)} {T8} av! "
         f"then "
         f"1 {T7} av@ 1 - av-fill "
-        f"{T7} av@ av-close "
+        f"{T7} av@ {T6} av@ {T8} av@ - {lit(TF)} - 0 max {C_PACE} av@ {lit(2 * TF)} - {T8} av@ - min av-close "
         f"{T6} av@ {T8} av@ < if else "
         f"{T6} av@ {T8} av@ {lit(TF)} + < if {T6} av@ {T8} av@ - {lit(TF)} / av-fly-in 0 {T7} av@ 1 - {L.C_SWING0} + av! else "
         f"{T6} av@ {C_PACE} av@ {lit(TF)} - < if av-cam-k {T6} av@ {T8} av@ - {lit(TF)} - {lit(L.T_SWING)} / av-sm {T7} av@ 1 - {L.C_SWING0} + av! else "
@@ -217,7 +225,7 @@ def app_words() -> List[str]:
         f"  {timer} {lit(L.T_FLY)} < not if {PH.PH_OPEN} {L.C_PHASE} av! 0 {L.C_TIMER} av! 1 {L.C_ACTIVE} av@ 1 - {L.C_OPEN0} + av! then "
         f"else {phase} {PH.PH_OPEN} = if "
         f"  {timer} {lit(L.T_SWING)} < not if {E_A} av@ {timer} {lit(L.T_SWING + L.T_HOLD_MAX)} < not if 1 else 0 then | if "
-        f"    {PH.PH_OUT} {L.C_PHASE} av! 0 {L.C_TIMER} av! then then "
+        f"    {timer} {L.C_OPENEND} av! {PH.PH_OUT} {L.C_PHASE} av! 0 {L.C_TIMER} av! then then "
         f"else {phase} {PH.PH_OUT} = if "
         f"  {timer} {lit(L.T_FLY)} < not if {PH.PH_WIDE} {L.C_PHASE} av! 0 {L.C_TIMER} av! 0 {L.C_ACTIVE} av! then "
         f"then then then then")
@@ -226,9 +234,9 @@ def app_words() -> List[str]:
     act = f"{L.C_ACTIVE} av@"
     frame = (
         f"av-wide av-cam-w {base_swing} "
-        f"{phase} {PH.PH_IN} = if {act} av-close {timer} {lit(L.T_FLY)} / av-fly-in 0 {act} 1 - {L.C_SWING0} + av! then "
-        f"{phase} {PH.PH_OPEN} = if {act} av-close av-cam-k {timer} {lit(L.T_SWING)} / av-sm {act} 1 - {L.C_SWING0} + av! then "
-        f"{phase} {PH.PH_OUT} = if {act} av-close {timer} {lit(L.T_FLY)} / av-fly-out then "
+        f"{phase} {PH.PH_IN} = if {act} 0 av-close {timer} {lit(L.T_FLY)} / av-fly-in 0 {act} 1 - {L.C_SWING0} + av! then "
+        f"{phase} {PH.PH_OPEN} = if {act} {timer} av-close av-cam-k {timer} {lit(L.T_SWING)} / av-sm {act} 1 - {L.C_SWING0} + av! then "
+        f"{phase} {PH.PH_OUT} = if {act} {L.C_OPENEND} av@ av-close {timer} {lit(L.T_FLY)} / av-fly-out then "
         f"{C_N} av@ 0 > {phase} {PH.PH_WIDE} = {phase} {PH.PH_SHAKE} = | * if 1 {C_FOCVIS} av! then "
         f"{phase} {PH.PH_SHAKE} = if {timer} 10 * sin-rev .02 * 1 {timer} {lit(L.T_SHAKE)} / - * {C_SHAKE} av! then")
     return [

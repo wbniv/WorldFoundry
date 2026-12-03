@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/917062131) | Plan: the camera build measured on cast1 at 32.5 fps (39.4 before) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/eecbbb5c7) | Advent camera: Orbit and tour, hold-the-D-pad steering and a faint depth haze |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/e259257ba) | Plan: camera decisions recorded (all recommendations) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+917062131	author	Will Norris
+917062131	added	1
+917062131	deleted	1
+917062131	files	1
+917062131	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 eecbbb5c7	author	Will Norris
 eecbbb5c7	added	1
 eecbbb5c7	deleted	1

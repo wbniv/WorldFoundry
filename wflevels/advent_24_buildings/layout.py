@@ -104,6 +104,7 @@ STEER_AZ_RATE = 15.0 / 360.0                          # revolutions a second
 STEER_D_MIN, STEER_D_MAX, STEER_D_RATE = -36.0, 12.0, 9.0   # metres from the usual distance (22 m to 70 m), metres a second
 STEER_TILT = 0.3                                      # metres of eye height per metre of dolly: coming in lowers the eye
 RETURN_DELAY, RETURN_AZ_RATE, RETURN_D_RATE = 4.0, 12.0 / 360.0, 7.0   # after release: seconds, then the glide back
+CLOSE_ARC_DEG, CLOSE_PUSH, T_ARC = 12.0, 0.12, 14.0    # the close-up swings +-12 degrees round the plaque and pushes in 12 % over 14 s (eased)
 HOLD_RAMP, RETURN_RAMP = 0.6, 1.0                     # the steer and the glide back ease in over these many seconds (no jerk at the start)
 
 
@@ -127,7 +128,7 @@ C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 6
 C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)
 C_SWING0 = 670                 # 670..693: door n's swing 0..1 this frame (scratch)
-C_AZU, C_DSU, C_HL, C_HR, C_HU, C_HD, C_RET, C_IDLE, C_TOURW, C_TWE = range(880, 890)   # steering: azimuth and distance offsets, the four holds, release timer, idle, tour weight
+C_AZU, C_DSU, C_HL, C_HR, C_HU, C_HD, C_RET, C_IDLE, C_TOURW, C_TWE, C_OPENEND = range(880, 891)   # steering: azimuth and distance offsets, the four holds, release timer, idle, tour weight
 C_TMP0 = 700                   # 700..: scratch
 
 PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE = 0, 1, 2, 3, 4

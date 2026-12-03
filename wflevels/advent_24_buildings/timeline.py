@@ -105,9 +105,17 @@ def wide_cam(sod: float, still: bool = False, mode: int = L.CAM_TOUR, az_user: f
     return eye, look
 
 
-def close_cam(n: int):
+def close_cam(n: int, tau: float = 0.0, arc: float = 1.0):
+    """The three-quarter close-up of door n, tau seconds into the open hold: the eye swings round the plaque from -CLOSE_ARC_DEG to
+    +CLOSE_ARC_DEG and pushes in by CLOSE_PUSH over T_ARC seconds, eased (arc 0: the old fixed shot)."""
     c = L.plaque_centre(n)
-    return (tuple(c[i] + L.CLOSE_OFFSET[i] for i in range(3)), tuple(c[i] + L.CLOSE_LOOK[i] for i in range(3)))
+    s = L.smooth(tau / L.T_ARC)
+    th = (2 * s - 1) * L.CLOSE_ARC_DEG / 360.0 * arc
+    scale = 1.0 - L.CLOSE_PUSH * s * arc
+    ox, oy, oz = L.CLOSE_OFFSET
+    cs, sn = math.sin(2 * math.pi * (th + 0.25)), math.sin(2 * math.pi * th)
+    eye = (c[0] + (ox * cs - oy * sn) * scale, c[1] + (ox * sn + oy * cs) * scale, c[2] + oz * scale)
+    return eye, tuple(c[i] + L.CLOSE_LOOK[i] for i in range(3))
 
 
 def fly(u: float, a, b, arc: float):
@@ -171,7 +179,9 @@ def dream(day: int, sod: float, still: bool = False, mode: int = L.CAM_TOUR) -> 
         t0 = L.T_CLOSE
     for d in range(1, door):
         f.swing[d] = 1.0
-    shot = close_cam(door)
+    arc = 1.0 if mode != L.CAM_STILL else 0.0
+    tau = min(max(u - t0 - L.T_FLY, 0.0), L.PACE - 2 * L.T_FLY - t0)       # seconds into the hold, resting at its end through the fly-out
+    shot = close_cam(door, tau, arc)
     if u < t0:
         pass
     elif u < t0 + L.T_FLY:
@@ -191,7 +201,7 @@ class App:
 
     def __init__(self, mode: int = L.CAM_TOUR, control: int = 1):
         self.mode, self.control = mode, control              # the Camera motion and Camera control settings
-        self.az = self.dist = self.ret = self.idle = self.tw = 0.0     # steering offsets, release timer, idle seconds, tour weight
+        self.az = self.dist = self.ret = self.idle = self.tw = self.open_end = 0.0     # steering offsets, release timer, idle seconds, tour weight
         self.hold = {L.BTN_LEFT: 0.0, L.BTN_RIGHT: 0.0, L.BTN_UP: 0.0, L.BTN_DOWN: 0.0}
         self.started = False
         self.focus = 1
@@ -264,6 +274,7 @@ class App:
                 self.opened[self.active] = 1
         elif self.phase == L.PH_OPEN:
             if self.timer >= L.T_SWING and (edge & L.BTN_A or self.timer >= L.T_SWING + L.T_HOLD_MAX):
+                self.open_end = self.timer                # how far through the arc the camera is when it leaves
                 self.phase, self.timer = L.PH_OUT, 0.0
         elif self.phase == L.PH_OUT:
             if self.timer >= L.T_FLY:
@@ -275,14 +286,15 @@ class App:
         f.eye, f.look = wide
         for d in range(1, 25):
             f.swing[d] = 1.0 if (self.opened[d] and d <= n) else 0.0
+        arc = 1.0 if self.mode != L.CAM_STILL else 0.0
         if self.phase == L.PH_IN:
-            f.eye, f.look = fly(self.timer / L.T_FLY, wide, close_cam(self.active), L.ARC_IN)
+            f.eye, f.look = fly(self.timer / L.T_FLY, wide, close_cam(self.active, 0.0, arc), L.ARC_IN)
             f.swing[self.active] = 0.0
         elif self.phase == L.PH_OPEN:
-            f.eye, f.look = close_cam(self.active)
+            f.eye, f.look = close_cam(self.active, self.timer, arc)
             f.swing[self.active] = L.smooth(self.timer / L.T_SWING)
         elif self.phase == L.PH_OUT:
-            f.eye, f.look = fly(self.timer / L.T_FLY, close_cam(self.active), wide, L.ARC_OUT)
+            f.eye, f.look = fly(self.timer / L.T_FLY, close_cam(self.active, self.open_end, arc), wide, L.ARC_OUT)
         if december and self.phase in (L.PH_WIDE, L.PH_SHAKE):
             f.focus = self.focus
             f.lock = 1 if self.focus > n else 0
