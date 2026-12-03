@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/64ea7af35) | Advent: fitted fronts for 18 of the 24 buildings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c48ce2945) | Plan: one Building detail checkbox for all the additions |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/594d0874e) | Advent: fitted fronts for days 3, 7 and 24 (outline from the painted art, real roofs, plaques on the medallions) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+64ea7af35	author	Will Norris
+64ea7af35	added	1
+64ea7af35	deleted	1
+64ea7af35	files	1
+64ea7af35	body	Low hip roofs behind flat-topped art (2, 10, 11, 17, 19, 21), gable ends (1, 8), the Paris mansard (4), real domes\n(6, 15, 22), an arched station roof (12), a curved-eave pagoda roof (14), and a square gatehouse with two towers in place of\nthe round tower (9). Each building takes the art's proportions where it visibly distorted (12, 17, 19, 22, 8), and every\nplaque hangs on the painted medallion. Desktop capture set, key run and the all-on review level pass.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 c48ce2945	author	Will Norris
 c48ce2945	added	5
 c48ce2945	deleted	5
