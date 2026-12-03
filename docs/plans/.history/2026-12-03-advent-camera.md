@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/5ecc58d23) | Plan: the switchable yaw is dropped (the yaw stays baked in) |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8cbe3f21f) | Advent camera: the close-up swings round the plaque and pushes in over the open-door hold |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/917062131) | Plan: the camera build measured on cast1 at 32.5 fps (39.4 before) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/eecbbb5c7) | Advent camera: Orbit and tour, hold-the-D-pad steering and a faint depth haze |
@@ -7,6 +8,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+5ecc58d23	author	Will Norris
+5ecc58d23	added	1
+5ecc58d23	deleted	1
+5ecc58d23	files	1
+5ecc58d23	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 8cbe3f21f	author	Will Norris
 8cbe3f21f	added	1
 8cbe3f21f	deleted	1
