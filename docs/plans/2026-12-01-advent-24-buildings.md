@@ -387,3 +387,19 @@ The generator's own knobs, set one at a time on the current tree and profiled on
 | Everything textured (the release build) | 39.7, 38.3, 39.3 | 39.1 | J‑ca712f9d460f, J‑b446e36d61ca |
 
 The textured ground (terrace tops and stone fronts, the river ice and the near bank) costs about 15 fps; the roofs and walls cost about 2. This agrees with the Dream probes of 2026‑12‑02 (43.7 fps with textured ground and roofs drawn over the solid faces, 59.3 without). The ground is a few large quads covering much of the screen, so a fill-rate cost on this GPU is the likely mechanism, but that was not measured. Next: which ground part matters (terrace tops, stone fronts, ice, bank), and cheaper ways to keep the look (a smaller or shared texture, flat colour for the parts that read least, or fewer covered pixels).
+
+### Which ground part costs the frames: the stone fronts (2026‑12‑03)
+
+A generator knob, `ADVENT_GROUND_PARTS` (any of `snow`, `stone`, `ice`, `bank`; default all four), textures only the named ground parts; the terrace geometry is the same in every variant. Each build is the release APK with only `assets/menu-cd.iff` changed; roofs and walls stay textured. cast1, interactive app, two 30 s runs after a 10 s warm-up:
+
+| Ground textured | Runs (fps) | Mean | Data |
+| --- | --- | --- | --- |
+| none (the roof-only build above) | 55.0, 56.6 | 55.8 | [data](../diagnostics/advent-surface-experiments-2026-12-03/roof-only.json) |
+| bank only | 54.9, 55.0 | 54.9 | [data](../diagnostics/advent-ground-parts-2026-12-03/bank-only.json) |
+| ice only | 52.5, 54.2 | 53.4 | [data](../diagnostics/advent-ground-parts-2026-12-03/ice-only.json) |
+| snow (terrace tops) only | 48.8, 51.3 | 50.0 | [data](../diagnostics/advent-ground-parts-2026-12-03/snow-only.json) |
+| **stone (terrace fronts) only** | **30.0, 30.0** | **30.0** | [data](../diagnostics/advent-ground-parts-2026-12-03/stone-only.json) |
+| snow, ice and bank (all but stone) | 46.2, 47.7 | 46.9 | [data](../diagnostics/advent-ground-parts-2026-12-03/all-but-stone.json), [screen](../diagnostics/advent-ground-parts-2026-12-03/all-but-stone-screenshot.png) |
+| all four (the release build) | 39.7, 38.3, 39.3 | 39.1 | J‑ca712f9d460f, J‑b446e36d61ca |
+
+Textured stone fronts alone hold the app at exactly 30.0 fps (every frame 33.4 ms, 100% of refreshes missed), although the fronts cover only a thin band of the screen, so fill rate does not explain it and the mechanism is unknown. The costs are not additive: all-but-stone (46.9) is the sum of the other three (55.8 − 5.8 − 2.4 − 0.9), but stone alone (−25.8) is far more than its share of the full build (39.1 against 46.9, −7.8). Leaving the stone fronts untextured returns about 8 fps and keeps the stepped terraces; the fronts then show as plain lavender-grey walls ([screen](../diagnostics/advent-ground-parts-2026-12-03/all-but-stone-screenshot.png)). Not tried: stone relief as geometry (small coloured blocks), a smaller or different stone texture, and untextured snow tops (about +6 fps).

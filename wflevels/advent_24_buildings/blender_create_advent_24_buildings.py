@@ -232,15 +232,20 @@ surface_mode = os.environ.get('ADVENT_SURFACE_MODE', 'all')
 full_art = not os.environ.get('ADVENT_PROBE_TEX') and os.environ.get('ADVENT_TEXTURE_PROBE') != '1'
 textured_surfaces = full_art and os.environ.get('ADVENT_NO_SURFACES') != '1'
 textured_ground = textured_surfaces and surface_mode in ('all', 'ground')
+# Which ground parts take the texture (the cast1 profile of 2026-12-03 found the ground costs ~15 fps): any of
+# snow (terrace tops), stone (terrace fronts), ice (the river) and bank (the near bank). Default: all four.
+ground_parts = set(os.environ.get('ADVENT_GROUND_PARTS', 'snow,stone,ice,bank').split(','))
+tex_snow, tex_stone = textured_ground and 'snow' in ground_parts, textured_ground and 'stone' in ground_parts
+tex_ice, tex_bank = textured_ground and 'ice' in ground_parts, textured_ground and 'bank' in ground_parts
 textured_roofs = textured_surfaces and surface_mode in ('all', 'roof')
 for r, (y, z) in enumerate(L.ROWS):
     yb = 80.0 if r == 0 else L.ROWS[r - 1][0] - 4.0
     terrain.box(0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE,
-                omit=('front', 'top') if textured_ground else ())
+                omit=(('front',) if tex_stone else ()) + (('top',) if tex_snow else ()))
 terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False,
-            omit=('top',) if textured_ground else ())  # frozen river
+            omit=('top',) if tex_ice else ())  # frozen river
 terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW,
-            omit=('top',) if textured_ground else ())                       # near bank
+            omit=('top',) if tex_bank else ())                              # near bank
 # Bridge across the frozen foreground river, offset from the finale tree.
 terrain.box(19, -9, -1.7, 7.0, 11.0, .5, STONE)
 for side in (-1, 1):
@@ -599,20 +604,24 @@ if textured_surfaces:
         bottom = -2 if r == 2 else L.ROWS[r + 1][1]
         for i in range(15):
             x0, x1 = -60 + i * 8, -52 + i * 8
-            snow_quads.append([(x0, y0, row_z+.025), (x1, y0, row_z+.025),
-                               (x1, y1, row_z+.025), (x0, y1, row_z+.025)])
-            stone_quads.append([(x0, y0-.025, bottom), (x1, y0-.025, bottom),
-                                (x1, y0-.025, row_z), (x0, y0-.025, row_z)])
-    for i in range(20):                                              # the near bank, in the same 8 m tiles
-        for y0_, y1_ in ((-14.0, -25.0), (-25.0, -36.0)):
-            snow_quads.append([(-80 + i * 8, y1_, -1.975), (-72 + i * 8, y1_, -1.975),
-                               (-72 + i * 8, y0_, -1.975), (-80 + i * 8, y0_, -1.975)])
-    if textured_ground:
+            if tex_snow:
+                snow_quads.append([(x0, y0, row_z+.025), (x1, y0, row_z+.025),
+                                   (x1, y1, row_z+.025), (x0, y1, row_z+.025)])
+            if tex_stone:
+                stone_quads.append([(x0, y0-.025, bottom), (x1, y0-.025, bottom),
+                                    (x1, y0-.025, row_z), (x0, y0-.025, row_z)])
+    if tex_bank:
+        for i in range(20):                                          # the near bank, in the same 8 m tiles
+            for y0_, y1_ in ((-14.0, -25.0), (-25.0, -36.0)):
+                snow_quads.append([(-80 + i * 8, y1_, -1.975), (-72 + i * 8, y1_, -1.975),
+                                   (-72 + i * 8, y0_, -1.975), (-80 + i * 8, y0_, -1.975)])
+    if snow_quads:
         textured_quads('TerraceSnow', 'snow-concept.png', snow_quads)
+    if stone_quads:
         textured_quads('TerraceStone', 'stone-concept.png', stone_quads)
     ice_quads = [[(-75+i*15, -13.5, -1.975), (-60+i*15, -13.5, -1.975),
-                  (-60+i*15, -4.5, -1.975), (-75+i*15, -4.5, -1.975)] for i in range(10)]
-    if textured_ground:
+                  (-60+i*15, -4.5, -1.975), (-75+i*15, -4.5, -1.975)] for i in range(10)] if tex_ice else []
+    if ice_quads:
         textured_quads('RiverIce', 'ice-concept.png', ice_quads)
 
 # focus chevron, padlock, closed card, finale tree

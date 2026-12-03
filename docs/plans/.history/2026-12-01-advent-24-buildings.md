@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf8d34f42) | Advent: the textured ground costs about 15 fps on cast1; roofs and walls about 2 |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f7f40bd13) | Advent: three runs each on cast1; the castle and foreground cost about 4 fps |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7040a4352) | Advent: cast1 baseline profile (before castle and foreground), 43.5 fps vs 39.7 |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/52fa60fb9) | Advent: cast1 profile of the release build, 39.7 fps (below the earlier readings) |
@@ -19,6 +20,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+cf8d34f42	author	Will Norris
+cf8d34f42	added	13
+cf8d34f42	deleted	0
+cf8d34f42	files	1
+cf8d34f42	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 f7f40bd13	author	Will Norris
 f7f40bd13	added	11
 f7f40bd13	deleted	0
