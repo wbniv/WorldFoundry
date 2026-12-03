@@ -1,0 +1,51 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "frames": 1437,
+      "interval_count": 1437,
+      "fps": 47.58770737714989,
+      "refresh_ms": 16.683333,
+      "p50_ms": 16.683415,
+      "p90_ms": 33.366712,
+      "p95_ms": 33.366784,
+      "p99_ms": 33.366945,
+      "worst_ms": 33.367117,
+      "missed_refresh_percent": 25.956854558107167,
+      "duration_seconds": 30,
+      "layer": "SurfaceView[org.worldfoundry.game.advent/org.worldfoundry.screensaver.AdventActivity](BLAST)#9408",
+      "measurement_anchor_ns": 165212736312410,
+      "measurement_start_wall_time": 1796283790.607459,
+      "settling_reads": 2,
+      "sampling_holes": [],
+      "empty_sample_indices": [],
+      "latency_statistics_may_include_unobserved_bridges": false,
+      "observed_span_seconds": 30.196873924
+    },
+    {
+      "run": 2,
+      "frames": 1430,
+      "interval_count": 1430,
+      "fps": 47.53975058369324,
+      "refresh_ms": 16.683333,
+      "p50_ms": 16.683421,
+      "p90_ms": 33.366705,
+      "p95_ms": 33.366766,
+      "p99_ms": 33.366916,
+      "worst_ms": 33.367159,
+      "missed_refresh_percent": 26.083916083916083,
+      "duration_seconds": 30,
+      "layer": "SurfaceView[org.worldfoundry.game.advent/org.worldfoundry.screensaver.AdventActivity](BLAST)#9423",
+      "measurement_anchor_ns": 165277150749279,
+      "measurement_start_wall_time": 1796283855.0452392,
+      "settling_reads": 2,
+      "sampling_holes": [],
+      "empty_sample_indices": [],
+      "latency_statistics_may_include_unobserved_bridges": false,
+      "observed_span_seconds": 30.080090502
+    }
+  ],
+  "median": {
+    "fps": 47.563728980421565
+  }
+}
