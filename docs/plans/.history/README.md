@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/eb76d31cb) | Plan: hold to repeat in the Level Settings form, with an interactive mockup |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/53b962d63) | Plan index: the prayer-flag plan's round 2 commits |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/3e8165fa9) | Plan: slider steps up and down (stepUp/stepDown in OAS and OAD); Gompa form steps like the engine |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/43462655e) | Plan index: Gompa yak coats |
@@ -105,6 +106,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+eb76d31cb	author	Will Norris
+eb76d31cb	added	1
+eb76d31cb	deleted	0
+eb76d31cb	files	1
+eb76d31cb	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
 53b962d63	author	Will Norris
 53b962d63	added	1
 53b962d63	deleted	1
