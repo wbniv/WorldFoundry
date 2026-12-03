@@ -59,7 +59,7 @@ If an explicit source input changes while its build command is running, or an
 output changes while the result is being recorded, the node refuses to record
 a fresh result; rerun the task after the edit finishes.
 
-The individual `task aquarium-<tank>-level` tasks use the same incremental
+`task aquarium-level` and the individual `task aquarium-<tank>-level` tasks use the same incremental
 tank nodes. They forward explicitly exported tank options, such as
 `SHRIMP_COUNT`, and record those options as inputs. `WF_LEVEL_BUILD_HOST=1`
 continues to run the individual level's host build directly; that manual path
@@ -82,7 +82,8 @@ of silently omitting it. Dutch Cuckoo Village uses the shared Cuckoo Village
 Forth generator, and changes to it update both villages. The Corolla Gauge and
 Cloudgate Gompa nodes also track the Pillow version used to generate textures.
 The Lionfish, Plants, Tiger Barbs and Discus tank nodes track it for the same
-reason; a Pillow update does not invalidate the other Aquarium tanks.
+reason. The canonical Aquarium node also tracks it when a non-clownfish school
+is requested. A Pillow update does not invalidate tanks that do not use it.
 The Aquarium generator audits follow local Python imports and reject
 unrecognized dynamic imports rather than silently omitting them. This covers
 the shared tank generator and the Clownfish, Tiger Barbs and Discus family;
@@ -130,7 +131,8 @@ object registry against their sources. If one is missing or stale, it stops
 before packaging; regenerate and review the affected native files through the
 project's schema workflow, then retry.
 
-The dependency audit is still in progress.
+The dependency graph and its isolated build probes are recorded in the
+[incremental build plan](../plans/2026-12-03-screensaver-incremental-builds.md).
 Generated schemas can differ from the checked-in descriptors. In an isolated
 Planted build, for example, regeneration changed the settings object's internal
 MovementClass default from 0 to its class ID. Review the
