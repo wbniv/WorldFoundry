@@ -374,3 +374,16 @@ Two more 30 s runs of each build on cast1 (J‑b446e36d61ca for the current buil
 | With castle and foreground | 39.7, 38.3, 39.3 | 39.1 | 33.4 ms | 51 to 57% |
 
 The spread within a build is about 1.4 fps and the two ranges do not overlap, so the castle and the textured bank cost about 4 fps (about 9%) on cast1. The larger shortfall is older: the baseline is itself about 13 fps under the earlier 56.2 fps Dream reading. That reading and this one differ in mode (Dream against interactive app), so the shortfall is not yet attributed. A Dream-mode run of this build was attempted with `device_test_apk.sh dream` (APK built, sha256 `a95c523fa00e…`), but the coordinator would not register its throwaway package `org.worldfoundry.adventspk`, which is registered under an id that could not be looked up, so it was not run. Open: Dream-mode profile of this build; what slowed the interactive app between the grey-box and `4a91eb433`; whether the castle and bank can regain the 4 fps.
+
+### What costs the frames: the textured ground (2026‑12‑03)
+
+The generator's own knobs, set one at a time on the current tree and profiled on cast1 (two 30 s runs each, 10 s warm-up, interactive app; the knob builds are the release APK with only `assets/menu-cd.iff` changed, via `ADVENT_NO_SURFACES=1` and `ADVENT_SURFACE_MODE=ground|roof`):
+
+| Build | Runs (fps) | Mean | Job |
+| --- | --- | --- | --- |
+| No textured surfaces | 56.8, 58.4 | 57.6 | J‑4132810002cd, [data](../diagnostics/advent-surface-experiments-2026-12-03/no-surfaces.json) |
+| Roofs and walls textured only | 55.0, 56.6 | 55.8 | J‑cd5f042e6456, [data](../diagnostics/advent-surface-experiments-2026-12-03/roof-only.json) |
+| Ground textured only | 42.2, 43.0 | 42.6 | J‑6f323ee2916d, [data](../diagnostics/advent-surface-experiments-2026-12-03/ground-only.json) |
+| Everything textured (the release build) | 39.7, 38.3, 39.3 | 39.1 | J‑ca712f9d460f, J‑b446e36d61ca |
+
+The textured ground (terrace tops and stone fronts, the river ice and the near bank) costs about 15 fps; the roofs and walls cost about 2. This agrees with the Dream probes of 2026‑12‑02 (43.7 fps with textured ground and roofs drawn over the solid faces, 59.3 without). The ground is a few large quads covering much of the screen, so a fill-rate cost on this GPU is the likely mechanism, but that was not measured. Next: which ground part matters (terrace tops, stone fronts, ice, bank), and cheaper ways to keep the look (a smaller or shared texture, flat colour for the parts that read least, or fewer covered pixels).
