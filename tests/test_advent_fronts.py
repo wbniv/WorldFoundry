@@ -83,3 +83,21 @@ def test_window_relief_stays_shallow_on_the_wall_and_inside_the_budget():
         assert all(-d / 2 - 0.13 <= y <= -d / 2 + 1e-9 for pts, _ in faces for _, y, _ in pts), 'relief must stay within 0.12 m of the wall'
         total += 2 * len(faces)
     assert 5000 <= total <= 11000, total          # the plan's budget for window relief is about 10 000 triangles
+
+
+def test_phase_three_landmarks_are_small_shallow_and_on_their_walls():
+    w, d, h, _ = L.BODY[10]
+    tex, plain = fronts.awning(w, h, -d / 2)
+    pts = [p for face, *_ in tex + plain for p in face]
+    assert max(abs(x) for x, _, _ in pts) <= w / 2 + 1e-6
+    assert min(y for _, y, _ in pts) >= -d / 2 - fronts.AWNING['proj'] - 1e-6        # projects 0.95 m at most
+    assert all(0 < u < 1 and 0 < v < 1 for _, uvs, _ in tex for u, v in uvs)
+    assert any(len(face) == 4 for face, *_ in tex) and len(tex) == 1 + 4 * fronts.AWNING['lobes']
+    w, d, h, _ = L.BODY[14]
+    skirts = fronts.pagoda_skirts(w, -d / 2)
+    assert min(y for pts, _, _ in skirts for _, y, _ in pts) >= -d / 2 - 0.46            # 0.45 m deep
+    assert 2 * len(skirts) <= 400
+    w, d, h, _ = L.BODY[7]
+    extras = fronts.tudor_extras(w, d, h, -d / 2)
+    assert min(y for pts, _, _ in extras for _, y, _ in pts) >= -d / 2 - 0.6             # the hood stands 0.55 m out
+    assert sum(len(pts) - 2 for pts, _, _ in extras) <= 120

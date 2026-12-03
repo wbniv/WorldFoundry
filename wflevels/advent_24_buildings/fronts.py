@@ -419,3 +419,103 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
     if kind == 'pagoda':
         return pagoda(W, d)
     return gatehouse(W, d)
+
+
+# ---- Phase 3 landmarks (behind the Building detail checkbox): the day 10 awning, the day 14 skirts, the day 7 hood and dormers
+# All of them are extra actors drawn over the fitted front; positions are read off the art with a 0.05 grid.
+AWNING = dict(u0=0.012, u1=0.988, v_top=0.455, v_val=0.525, v_bot=0.575, lobes=15, proj=0.95)
+
+
+def awning(W: float, wall_h: float, fy: float, n: int = 10):
+    """Day 10: a sloped awning cut from the art's own striped band, with a scalloped valance. Returns
+    (textured, plain): textured is [(points, uvs, outward)] to be mapped with the front's art; plain is [(points, key, outward)]."""
+    a = AWNING
+    z = lambda v: z_of_v(n, W, wall_h, v)
+    drop = z(a['v_top']) - z(a['v_bot'])
+    P = a['proj']
+
+    def pos(u, v):
+        s = (v - a['v_top']) / (a['v_bot'] - a['v_top'])
+        return ((u - .5) * W, fy - P * s, z(a['v_top']) - drop * s)
+    out = (0, -drop, P)
+    tex = []
+    u0, u1, vt, vv, vb = a['u0'], a['u1'], a['v_top'], a['v_val'], a['v_bot']
+    tex.append(([pos(u0, vt), pos(u1, vt), pos(u1, vv), pos(u0, vv)], [(u0, vt), (u1, vt), (u1, vv), (u0, vv)], out))
+    step = (u1 - u0) / a['lobes']
+    for i in range(a['lobes']):                      # each lobe of the valance is a half-ellipse, four quads
+        ua = u0 + step * i
+        for k in range(4):
+            ta, tb = k / 4, (k + 1) / 4
+            va = vv + (vb - vv) * math.sin(math.pi * ta)
+            vbb = vv + (vb - vv) * math.sin(math.pi * tb)
+            xa, xb = ua + step * ta, ua + step * tb
+            tex.append(([pos(xa, vv), pos(xb, vv), pos(xb, vbb), pos(xa, va)], [(xa, vv), (xb, vv), (xb, vbb), (xa, va)], out))
+    plain = []
+    for sx, o in ((u0, (-1, 0, 0)), (u1, (1, 0, 0))):            # the two end gussets
+        top, bot = pos(sx, vt), pos(sx, vv)
+        plain.append(([top, (top[0], bot[1], bot[2]), (top[0], top[1], bot[2])], 'cream', o))
+    return tex, plain
+
+
+# the snow ledges of the day 14 front: (v of the ledge, u from, u to); each gets a curved skirt with turned-up ends
+PAGODA_LEDGES = ((0.245, 0.27, 0.73), (0.275, 0.0, 0.27), (0.275, 0.73, 1.0), (0.49, 0.0, 0.27), (0.49, 0.73, 1.0), (0.70, 0.0, 1.0))
+
+
+def skirt(x0: float, x1: float, z: float, fy: float, depth: float = 0.45, sag: float = 0.2, tip: float = 0.4, n: int = 8):
+    """A curved eave skirt along the front: outer edge lower than the wall by sag, the ends turned up by tip."""
+    faces = []
+    xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+    up = lambda x: tip * (abs((x - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 3)
+    for i in range(n):
+        a, b = xs[i], xs[i + 1]
+        inner = lambda x: (x, fy, z + 0.5 * up(x))
+        outer = lambda x: (x, fy - depth, z - sag + up(x))
+        faces.append(([inner(a), inner(b), outer(b), outer(a)], 'skirt', (0, -0.5, 0.85)))
+        o1, o2 = outer(a), outer(b)
+        faces.append(([o1, o2, (o2[0], o2[1], o2[2] - 0.12), (o1[0], o1[1], o1[2] - 0.12)], 'skirt', (0, -1, 0)))
+    return faces
+
+
+def pagoda_skirts(W: float, fy: float, n: int = 14):
+    z = lambda v: (1 - v) * W
+    faces = []
+    for v, ua, ub in PAGODA_LEDGES:
+        faces += skirt((ua - .5) * W, (ub - .5) * W, z(v), fy)
+    return faces
+
+
+def tudor_extras(W: float, d: float, wall_h: float, fy: float):
+    """Day 7: a door hood, two dormers on the slate slope and three floor beams, as (points, key, outward)."""
+    z = lambda v: (1 - v) * W
+    f = []
+    # the hood over the door: a small gable standing out from the wall, snow on its roof (key 'slate' is snowy off, 'hood' on)
+    hx, hz0, hz1, hp = 0.15 * W, z(0.625), z(0.565) + 0.05, 0.55
+    A, B = (0, fy - hp, z(0.565)), (0, fy, hz1)
+    L1, L2, R1, R2 = (-hx, fy - hp, hz0), (-hx, fy, hz0), (hx, fy - hp, hz0), (hx, fy, hz0)
+    f += [([L2, L1, A, B], 'hood', (-0.5, -0.3, 0.8)), ([R1, R2, B, A], 'hood', (0.5, -0.3, 0.8)),
+          ([L1, R1, A], 'cream', (0, -1, 0))]
+    # the dormers: a small gabled house front standing on the slope over each painted dormer
+    ridge = W
+    rate = (ridge - wall_h) / (-fy)
+    for sx in (-1, 1):
+        cx = sx * 0.33 * W
+        dw, dd, hw, hp = 1.3, 1.0, 0.75, 0.4         # width, depth back along the slope, wall height, gable height
+        yf = fy + 0.7
+        yb = yf + dd
+        zb = wall_h + rate * (yf - fy)              # the slope's height at the dormer front
+        zb2 = wall_h + rate * (yb - fy)
+        zt, zp = zb + hw, zb + hw + hp
+        xl, xr = cx - dw / 2, cx + dw / 2
+        f += [([(xl, yf, zb), (xr, yf, zb), (xr, yf, zt), (xl, yf, zt)], 'cream', (0, -1, 0)),
+              ([(xl, yf, zt), (xr, yf, zt), (cx, yf, zp)], 'cream', (0, -1, 0)),
+              ([(xl, yf, zb), (xl, yf, zt), (xl, yb, zb2 + hw), (xl, yb, zb2)], 'cream', (-1, 0, 0)),
+              ([(xr, yf, zb), (xr, yb, zb2), (xr, yb, zb2 + hw), (xr, yf, zt)], 'cream', (1, 0, 0)),
+              ([(xl - .08, yf - .08, zt), (cx, yf - .08, zp + .05), (cx, yb, zb2 + hw + hp + .05), (xl - .08, yb, zb2 + hw)], 'slate', (-0.5, 0, 0.8)),
+              ([(xr + .08, yf - .08, zt), (xr + .08, yb, zb2 + hw), (cx, yb, zb2 + hw + hp + .05), (cx, yf - .08, zp + .05)], 'slate', (0.5, 0, 0.8))]
+    # three floor-line beams across the front, 0.08 m proud
+    for v in (0.285, 0.595, 0.865):
+        zz = z(v)
+        x0, x1, zt = -W / 2, W / 2, zz + 0.11
+        f += [([(x0, fy - 0.08, zz - 0.11), (x1, fy - 0.08, zz - 0.11), (x1, fy - 0.08, zt), (x0, fy - 0.08, zt)], 'timber', (0, -1, 0)),
+              ([(x0, fy - 0.08, zt), (x1, fy - 0.08, zt), (x1, fy, zt), (x0, fy, zt)], 'timber', (0, 0, 1))]
+    return f

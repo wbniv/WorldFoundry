@@ -471,12 +471,23 @@ for n in range(1, 25):
     if full_art and n not in (5, 20, 23) and str(n) in WINDOWS:
         # Building detail (one Level Settings checkbox): shallow frames, reveals and sills around the painted windows
         rects = fronts.window_rects(n, w, h, WINDOWS[str(n)])
-        if rects:
-            frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
-                     tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))
-            dg = Geo()
-            for pts, outward in fronts.relief(rects, -d / 2):
-                dg.face([(x + px, y + py, z + pz) for px, py, pz in pts], frame, outward=outward)
+        frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
+                 tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))
+        dg = Geo()
+        at = lambda pts: [(x + px, y + py, z + pz) for px, py, pz in pts]
+        for pts, outward in fronts.relief(rects, -d / 2):
+            dg.face(at(pts), frame, outward=outward)
+        # Phase 3 landmarks, in the same actor so the one checkbox switches them with the relief
+        extra = {'skirt': hexrgb('#7a2a2a'), 'cream': hexrgb('#e8d9b8'), 'hood': hexrgb('#3d4a68'), 'slate': hexrgb('#3d4a68'),
+                 'timber': hexrgb('#3a2a1c')}
+        extras = (fronts.pagoda_skirts(w, -d / 2) if n == 14 else fronts.tudor_extras(w, d, h, -d / 2) if n == 7 else [])
+        for pts, key, outward in extras:
+            dg.face(at(pts), extra[key], snowy=key in ('skirt', 'hood', 'slate'), outward=outward)
+        if n == 10:
+            awning_tex, awning_plain = fronts.awning(w, h, -d / 2)
+            for pts, key, outward in awning_plain:
+                dg.face(at(pts), extra[key], snowy=False, outward=outward)
+        if dg.f:
             platform(f'Detail{n:02}', dg, vis=L.VIS_DETAIL)
     if facade_pair:
         # Paired layers occupy the same surface; the lit one takes the same
@@ -506,6 +517,8 @@ for n in range(1, 25):
             image.file_format = 'TARGA'
             image.save()
             facade_mat = bpy.data.materials.new(f'facade{n:02}_{layer.lower()}')
+            if layer == 'Unlit':
+                unlit_mat = facade_mat
             facade_mat.use_nodes = True
             facade_mat['wf_prelit'] = True
             texture = facade_mat.node_tree.nodes.new('ShaderNodeTexImage')
@@ -553,6 +566,27 @@ for n in range(1, 25):
             facade_mesh.materials.append(facade_mat)
             facade = actor(f'Facade{n:02}{layer}', 'platform', facade_mesh, fields={'Visibility Mailbox': vis})
             facade.pop('wf_baked_vertex_color', None)
+    if n == 10 and full_art and facade_pair:
+        # the awning of day 10: a sloped, scalloped mesh mapped with the front's own striped band (Building detail)
+        verts, polys, uvs_all = [], [], []
+        for pts, uvs, outward in awning_tex:
+            quad = [(x + px, y + py, z + pz) for px, py, pz in pts]
+            if sum(a * b for a, b in zip(normal_of(quad), outward)) < 0:
+                quad.reverse()
+                uvs = uvs[::-1]
+            polys.append(tuple(range(len(verts), len(verts) + len(quad))))
+            verts += quad
+            uvs_all.append(uvs)
+        awning_mesh = bpy.data.meshes.new('awning10')
+        awning_mesh.from_pydata(verts, [], polys)
+        awning_mesh.materials.append(unlit_mat)
+        awning_mesh.update()
+        uv = awning_mesh.uv_layers.new(name='UVMap')
+        for poly, uvs in zip(awning_mesh.polygons, uvs_all):
+            for li, (u_, v_) in zip(poly.loop_indices, uvs):
+                uv.data[li].uv = (u_, v_)
+        awning_obj = actor('Awning10', 'platform', awning_mesh, fields={'Visibility Mailbox': L.VIS_DETAIL})
+        awning_obj.pop('wf_baked_vertex_color', None)
     lit = Geo()
     for wx, bottom, left_depth, right_depth in windows:
         window_face(lit, wx, bottom, left_depth, right_depth, .05, LIT, emit=True)
