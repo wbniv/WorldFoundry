@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b2987391c) | Advent: each building turned a little, and a plinth under each (frames no longer perfectly square) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/8f20893b6) | Advent: the day 10 awning, the day 14 skirts and the day 7 hood, dormers and beams |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9d6b86277) | Plan: window relief measured on cast1 at 39.7 fps (44.8 without) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c31d9edc1) | Advent: window relief for 21 buildings behind one Building detail checkbox |
@@ -11,6 +12,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+b2987391c	author	Will Norris
+b2987391c	added	1
+b2987391c	deleted	1
+b2987391c	files	1
+b2987391c	body	A seeded yaw of at most 0.8 degrees about each building's own centre is baked into its geometry (cylinders and plaques are not\nturned), and a 0.28 m plinth is added behind the Building detail checkbox. The bevels and the batter of the plan are dropped:\nthe painted facades are flat over the full width, so a bevel would leave the paint floating at the corners. The desktop key\nrun now uses 1280x720: at 1920x1080 the software renderer takes over 0.3 s a frame on the full level and the press no longer\nlands as a short press.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 8f20893b6	author	Will Norris
 8f20893b6	added	1
 8f20893b6	deleted	1

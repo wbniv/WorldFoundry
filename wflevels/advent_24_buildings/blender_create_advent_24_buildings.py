@@ -289,44 +289,9 @@ for side in (-1, 1):
         terrain.box(19 + side * 3.3, py, .05, .52, .52, .16, SNOW)
 for py in (-13, -11, -9, -7, -5):
     terrain.box(19, py, -1.18, 6.2, .07, .035, hexrgb('#aeb9c6'), snowy=False)
-# A small ridge behind the village and a distant castle silhouette.
+# A small ridge behind the village (the castle that stood on the back terrace is gone: Will, 2026-12-03).
 for x_, radius_, height_ in ((-55, 18, 6), (-18, 22, 7), (18, 20, 6), (53, 18, 7)):
     terrain.cone(x_, 52, 10, radius_, height_, hexrgb('#cbd3df'), n=8)
-# The castle on the back terrace, behind the village: crenellated walls round a gate, four slate-roofed
-# corner towers, a keep with a gable roof, lit windows and banners. Its ground is the back terrace (z = 12).
-CASTLE_Y, CASTLE_Z = 55.0, 12.0
-WALL, TOWER, SLATE, BANNER = STONE, hexrgb('#a9b2c6'), hexrgb('#3b4a6b'), hexrgb('#9b2f3a')
-half_w, front_y, back_y, wall_h = 13.0, CASTLE_Y - 6.0, CASTLE_Y + 6.0, 5.0
-for x0_, x1_ in ((-half_w, -3.0), (3.0, half_w)):                                      # front wall, a gate between
-    terrain.box((x0_ + x1_) / 2, front_y, CASTLE_Z, x1_ - x0_, 2.0, wall_h, WALL)
-terrain.box(0, front_y, CASTLE_Z + 3.6, 6.0, 2.0, wall_h - 3.6, WALL)                   # lintel over the gate
-terrain.box(0, front_y - .05, CASTLE_Z, 4.4, 2.0, 3.6, DARK, snowy=False)               # the gate
-terrain.box(0, front_y - 1.02, CASTLE_Z + 1.0, 4.0, .06, .12, LIT, emit=True, snowy=False)
-terrain.box(0, back_y, CASTLE_Z, 2 * half_w, 2.0, wall_h, WALL)                          # back wall
-for side in (-1, 1):
-    terrain.box(side * half_w, CASTLE_Y, CASTLE_Z, 2.0, back_y - front_y, wall_h, WALL)  # side walls
-for k in range(-6, 7):                                                                   # merlons along the front
-    if abs(k * 2.0) > 3.4 or k == 0:
-        if k != 0:
-            terrain.box(k * 2.0, front_y - .6, CASTLE_Z + wall_h, 1.0, .8, .9, WALL)
-for x_, y_ in ((-half_w, front_y), (half_w, front_y), (-half_w, back_y), (half_w, back_y)):
-    terrain.cylinder(x_, y_, CASTLE_Z, 5.0, 5.0, 10.0, TOWER, n=12)
-    terrain.cone(x_, y_, CASTLE_Z + 10.0, 3.3, 5.0, SLATE, n=12)
-    if y_ == front_y:
-        terrain.box(x_, y_ - 2.52, CASTLE_Z + 6.0, .5, .08, 1.5, LIT, emit=True, snowy=False)
-        terrain.box(x_, y_ - 2.52, CASTLE_Z + 3.0, .5, .08, 1.2, LIT, emit=True, snowy=False)
-terrain.box(0, CASTLE_Y + 2.0, CASTLE_Z, 10.0, 7.0, 13.0, WALL)                          # the keep
-terrain.gable(0, CASTLE_Y + 2.0, CASTLE_Z + 13.0, 10.0, 7.0, 4.5, SLATE)
-terrain.box(-3.5, CASTLE_Y - 1.5, CASTLE_Z + 13.0, 1.8, 1.8, 3.0, TOWER)                 # turrets on the keep
-terrain.box(3.5, CASTLE_Y - 1.5, CASTLE_Z + 13.0, 1.8, 1.8, 3.0, TOWER)
-terrain.cone(-3.5, CASTLE_Y - 1.5, CASTLE_Z + 16.0, 1.5, 2.6, SLATE, n=4)
-terrain.cone(3.5, CASTLE_Y - 1.5, CASTLE_Z + 16.0, 1.5, 2.6, SLATE, n=4)
-for row_z_ in (6.0, 9.5):                                                                # lit windows on the keep
-    for wx_ in (-3.0, 0.0, 3.0):
-        terrain.box(wx_, CASTLE_Y - 1.52, CASTLE_Z + row_z_, 1.0, .08, 1.8, LIT, emit=True, snowy=False)
-for wx_ in (-4.0, 4.0):                                                                  # banners from the wall tops
-    terrain.box(wx_, front_y - 1.05, CASTLE_Z + 2.4, .9, .06, 2.2, BANNER, snowy=False)
-
 # Small evergreens and lanterns stand at the ends of each terrace, outside
 # the plaque sightlines. Keep them in the static terrain mesh.
 for y_, z_ in L.ROWS:
