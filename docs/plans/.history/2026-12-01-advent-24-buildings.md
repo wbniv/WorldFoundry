@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/47800fdff) | Advent: plain stone fronts measured on cast1 at 47.6 fps; decision recorded |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/073a93270) | Advent: ADVENT_GROUND_PARTS knob; the textured stone fronts cost the most (30 fps alone) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf8d34f42) | Advent: the textured ground costs about 15 fps on cast1; roofs and walls about 2 |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f7f40bd13) | Advent: three runs each on cast1; the castle and foreground cost about 4 fps |
@@ -21,6 +22,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+47800fdff	author	Will Norris
+47800fdff	added	4
+47800fdff	deleted	0
+47800fdff	files	1
+47800fdff	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 073a93270	author	Will Norris
 073a93270	added	16
 073a93270	deleted	0

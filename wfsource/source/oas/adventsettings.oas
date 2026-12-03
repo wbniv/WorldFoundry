@@ -7,6 +7,14 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Camera drift,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the wide camera gently")
     TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light windows after a reveal")
     TYPEENTRYINT32(Reveal pace,,12,40,20,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Seconds per Dream reveal")
+    TYPEENTRYINT32(Terrace snow texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Photographic snow on the terrace tops")
+    TYPEENTRYINT32(Terrace stone texture,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Photographic stone on the terrace fronts (costs about 8 fps on the Chromecast)")
+    TYPEENTRYINT32(River ice texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Photographic ice on the frozen river")
+    TYPEENTRYINT32(Bank snow texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Photographic snow on the near bank")
+    TYPEENTRYINT32(Roof texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Snowy roof tiles")
+    TYPEENTRYINT32(Wood side texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Timber on the sides of the chalet and the cottage and the lodge")
+    TYPEENTRYINT32(Plaster side texture,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Plaster on the sides of the plastered buildings")
+    TYPEENTRYINT32(Painted facades,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Painted fronts with lit windows (off: plain windows)")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

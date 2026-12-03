@@ -407,3 +407,26 @@ Textured stone fronts alone hold the app at exactly 30.0 fps (every frame 33.4 m
 ### Decision: plain stone fronts (2026‑12‑03)
 
 Will, 2026‑12‑03: "#1 now", with stone relief as geometry and the cause of the 30 fps as TODO items (see `TODO.md`). `ADVENT_GROUND_PARTS` now defaults to `snow,ice,bank`, so the terrace stone fronts are plain in the app and the Dream. The stepped terraces are unchanged. Release APK `599e68213e6d…` (J‑df3950f2a81e on cast1, two 30 s runs): **47.6 and 47.5 fps**, p50 16.7 ms, 26% of refreshes missed ([summary](../diagnostics/advent-plain-stone-release-2026-12-03/summary.json), [screen](../diagnostics/advent-plain-stone-release-2026-12-03/screenshot.png)), up from 39.1 and close to the 46.9 the experiment predicted. Installed on cast1, and on the Pixel (launch verified, J‑ba784229888d); installed on the tablet, whose launch check failed with `device-locked` (J‑10b202825788), so launch there is unverified until its screen is unlocked. The Dream-mode run is still not done.
+
+### Texture settings (2026‑12‑03)
+
+Will, 2026‑12‑03: "make all of the things we want to test turn on/off in the settings dialog box". Every textured surface is now a live checkbox in the **Advent Calendar** sheet of the Level Settings form (hold OK for 1 s), next to Snowfall and Show framerate, and the build-time knobs `ADVENT_NO_SURFACES`, `ADVENT_SURFACE_MODE` and `ADVENT_GROUND_PARTS` are gone.
+
+| Checkbox (key in `adventsettings.oas`) | What it switches | Default |
+|---|---|---|
+| Terrace snow texture | the snow on the three terrace tops | on |
+| Terrace stone texture | the stone on the terrace fronts (30 fps alone on cast1) | **off** |
+| River ice texture | the frozen river | on |
+| Bank snow texture | the near bank | on |
+| Roof texture | the snowy roof tiles | on |
+| Wood side texture | timber sides of the chalet, cottage and lodge | on |
+| Plaster side texture | plaster sides of nine buildings | on |
+| Painted facades | the 24 painted fronts and their lit-window layers; off draws plain dark and lit window panes | on |
+
+How it works: each surface is built twice, a textured actor and a plain twin (`Plain_<key>`), both in the level. The director (`forth.look_words`, called last in `av-tick`) reads each checkbox with `property@` and writes the textured actor's `Visibility Mailbox` cell and its twin's opposite cell every frame (`layout.LOOKS`, cells 380 to 397; the painted lit layers and plain lit windows follow each door's window light through cells 400 to 453). A hidden actor is not drawn, so the default costs what the plain build did, while every texture can be tried on the TV without a rebuild. Both variants share one material per source image, so the near bank and the terrace tops share one snow texture.
+
+The probe builds (`ADVENT_TEXTURE_PROBE`, `ADVENT_PROBE_TEX`) keep plain geometry only. `ADVENT_LOOKS=all=0|1` (or `key=0|1,...`) sets the checkboxes' starting values of a separate review level, `wflevels/advent_24_buildings_looks` (`looks_build.sh 0|1`).
+
+Verification: `scripts/check-advent-24-buildings.py --capture-set --app` PASS on the default level; `--looks 0` and `--looks 1` on the review levels PASS (every textured cell equals the checkbox and every twin its opposite, the lit windows swap with Painted facades; screenshots [all off](../diagnostics/advent-texture-settings-2026-12-03/looks-0-wide.png) and [all on](../diagnostics/advent-texture-settings-2026-12-03/looks-1-wide.png)). `tests/test_advent_settings.py` checks the eight fields (Bool, live, defaults, ids), that the new cells collide with no other mailbox, and that each look has a textured actor and a twin in the built level. The desktop bridge cannot change a Level Settings field (`scene:set_prop` knows only the fixed OAD blocks), so the live flip itself is checked on the TV.
+
+Frame rate on cast1 with the default settings (release APK `551afe34ba90…`, J‑b098e84fff9e, two 30 s runs): **47.3 and 47.4 fps**, against 47.6 and 47.5 before the twins, so the hidden twins cost about 0.3 fps ([summary](../diagnostics/advent-texture-settings-2026-12-03/cast1-summary.json), [screen](../diagnostics/advent-texture-settings-2026-12-03/cast1-screenshot.png)). Each checkbox's cost on the Chromecast can now be measured by flipping it on the TV and reading the Show framerate overlay.

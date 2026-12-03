@@ -84,6 +84,14 @@ VIS_FOCUS, VIS_LOCK, VIS_CARD, VIS_TREE = 360, 361, 362, 363
 SNOW_CELL0, SNOW_GROUPS = 370, 8  # Cloudgate Gompa's eight drifting flake groups
 SMOKE_DOORS = (1, 7, 18, 24)
 VIS_TRAIN = 378
+# The texture settings (Level Settings checkboxes): each look has a textured actor shown while its checkbox is on and a
+# plain twin shown while it is off. The director writes both cells every frame (forth.look_words). The painted facades
+# also need their lit layer and the plain lit windows, per door, because those follow the door's own window light.
+LOOKS = ('terrace_snow', 'terrace_stone', 'river_ice', 'bank_snow', 'roofs', 'wood_sides', 'plaster_sides', 'facades')
+VIS_LOOK0 = 380                # 380..387: the textured actor of each look is visible
+VIS_LOOK_PLAIN0 = 390          # 390..397: its plain twin is visible
+VIS_FACADE_LIT0 = 400          # 400..423: door n's painted lit facade (its window light, with the facades on)
+VIS_PLAIN_WIN0 = 430           # 430..453: door n's plain lit windows (its window light, with the facades off)
 C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 603, 604, 605, 606
 C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)

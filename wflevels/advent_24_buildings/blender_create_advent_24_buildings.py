@@ -42,6 +42,8 @@ NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensa
 import os  # noqa: E402
 if os.environ.get('ADVENT_SHOW_FPS') == '1':
     NAME += '_fps'  # isolated review build; normal app and Dream keep their default setting
+if os.environ.get('ADVENT_LOOKS'):
+    NAME += '_looks'  # isolated review build whose texture checkboxes start as given: all=0, all=1 or key=0|1,... (layout.LOOKS)
 if os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
     NAME += '_texture_probe'  # isolated UV/material trial, never part of the normal build
 if os.environ.get('ADVENT_ATLAS_PROBE') == '1':
@@ -108,11 +110,14 @@ class Geo:
         self.c += [col] * len(pts)
         self.f.append(tuple(range(base, base + len(pts))))
 
-    def box(self, cx, cy, z0, w, d, h, rgb, omit=(), **kw):
+    def box(self, cx, cy, z0, w, d, h, rgb, omit=(), only=None, **kw):
+        """A box; omit names faces to leave out, only (when given) the faces to emit: front, back, left, right, top."""
         x0, x1, y0, y1, z1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z0 + h
+        omit = tuple(omit) + (() if only is None else tuple(f for f in ('front', 'back', 'left', 'right', 'top') if f not in only))
         if 'front' not in omit:
             self.face([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], rgb, outward=(0, -1, 0), **kw)
-        self.face([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 1, 0), **kw)
+        if 'back' not in omit:
+            self.face([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 1, 0), **kw)
         if 'left' not in omit:
             self.face([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], rgb, outward=(-1, 0, 0), **kw)
         if 'right' not in omit:
@@ -133,14 +138,15 @@ class Geo:
                       rgb, outward=(math.cos(mid), math.sin(mid), 0), **kw)
         self.face([(a, b, z0 + h) for a, b in ring], rgb, outward=(0, 0, 1), **kw)
 
-    def gable(self, cx, cy, z0, w, d, rh, rgb, omit_slopes=False):
+    def gable(self, cx, cy, z0, w, d, rh, rgb, omit_slopes=False, ends=True):
         o = 0.4
         x0, x1, y0, y1, zr = cx - w / 2 - o, cx + w / 2 + o, cy - d / 2 - o, cy + d / 2 + o, z0 + rh
         if not omit_slopes:
             self.face([(x0, y0, z0), (x1, y0, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, -1, 1))
             self.face([(x0, y1, z0), (x1, y1, z0), (x1, cy, zr), (x0, cy, zr)], rgb, outward=(0, 1, 1))
-        self.face([(cx - w / 2, cy - d / 2, z0), (cx - w / 2, cy + d / 2, z0), (cx - w / 2, cy, zr)], rgb, outward=(-1, 0, 0))
-        self.face([(cx + w / 2, cy - d / 2, z0), (cx + w / 2, cy + d / 2, z0), (cx + w / 2, cy, zr)], rgb, outward=(1, 0, 0))
+        if ends:
+            self.face([(cx - w / 2, cy - d / 2, z0), (cx - w / 2, cy + d / 2, z0), (cx - w / 2, cy, zr)], rgb, outward=(-1, 0, 0))
+            self.face([(cx + w / 2, cy - d / 2, z0), (cx + w / 2, cy + d / 2, z0), (cx + w / 2, cy, zr)], rgb, outward=(1, 0, 0))
 
     def cone(self, cx, cy, z0, r, h, rgb, n=8, **kw):
         for i in range(n):
@@ -228,26 +234,27 @@ FONT = {
 
 # terraces: stone walls with snowy tops, back to front
 terrain = Geo()
-surface_mode = os.environ.get('ADVENT_SURFACE_MODE', 'all')
 full_art = not os.environ.get('ADVENT_PROBE_TEX') and os.environ.get('ADVENT_TEXTURE_PROBE') != '1'
-textured_surfaces = full_art and os.environ.get('ADVENT_NO_SURFACES') != '1'
-textured_ground = textured_surfaces and surface_mode in ('all', 'ground')
-# Which ground parts take the texture: any of snow (terrace tops), stone (terrace fronts), ice (the river) and bank
-# (the near bank). The default leaves the stone fronts plain: on cast1 (2026-12-03) the textured stone fronts alone
-# hold the app at 30.0 fps, and leaving them plain returns about 8 fps (39.1 to 46.9). Set the knob to
-# snow,stone,ice,bank for the old look. See docs/plans/2026-12-01-advent-24-buildings.md, "Which ground part".
-ground_parts = set(os.environ.get('ADVENT_GROUND_PARTS', 'snow,ice,bank').split(','))
-tex_snow, tex_stone = textured_ground and 'snow' in ground_parts, textured_ground and 'stone' in ground_parts
-tex_ice, tex_bank = textured_ground and 'ice' in ground_parts, textured_ground and 'bank' in ground_parts
-textured_roofs = textured_surfaces and surface_mode in ('all', 'roof')
+# Every textured surface has a plain twin: the textured actor and the plain actor are both in the level and the
+# director shows one of them from the matching Level Settings checkbox (layout.LOOKS, forth.look_words), so each
+# texture can be tried on the TV without a rebuild. The probe builds (full_art off) have no textures and draw the
+# plain geometry always. Hidden actors are skipped by the renderer.
+plain = {key: Geo() for key in L.LOOKS}
 for r, (y, z) in enumerate(L.ROWS):
     yb = 80.0 if r == 0 else L.ROWS[r - 1][0] - 4.0
-    terrain.box(0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE,
-                omit=(('front',) if tex_stone else ()) + (('top',) if tex_snow else ()))
-terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False,
-            omit=('top',) if tex_ice else ())  # frozen river
-terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW,
-            omit=('top',) if tex_bank else ())                              # near bank
+    args = (0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE)
+    terrain.box(*args, omit=('front', 'top') if full_art else ())
+    if full_art:
+        plain['terrace_stone'].box(*args, only=('front',))
+        plain['terrace_snow'].box(*args, only=('top',))
+args = (0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'))
+terrain.box(*args, snowy=False, omit=('top',) if full_art else ())  # frozen river
+if full_art:
+    plain['river_ice'].box(*args, snowy=False, only=('top',))
+args = (0, -40.0, -2.4, 160, 52.0, 0.4, SNOW)
+terrain.box(*args, omit=('top',) if full_art else ())                                  # near bank
+if full_art:
+    plain['bank_snow'].box(*args, only=('top',))
 # Bridge across the frozen foreground river, offset from the finale tree.
 terrain.box(19, -9, -1.7, 7.0, 11.0, .5, STONE)
 for side in (-1, 1):
@@ -332,6 +339,10 @@ terrain.cone(SNOWMAN_X, SNOWMAN_Y - .6, 1.55, .12, .9, hexrgb('#e07a2f'), n=6, s
 for bz_ in (-.1, .45, .95):
     terrain.box(SNOWMAN_X, SNOWMAN_Y - .96, bz_, .18, .06, .18, hexrgb('#22252c'), snowy=False)
 platform('Terraces', terrain)
+if full_art:
+    for key, geo in plain.items():
+        if geo.f:
+            platform(f'Plain_{key}', geo, vis=L.VIS_LOOK_PLAIN0 + L.LOOKS.index(key))
 roof_quads = []
 wood_sides, plaster_sides = [], []
 
@@ -375,14 +386,16 @@ for n in range(1, 25):
         g.cylinder(x, y, z, w, d, h, rgb)
     else:
         side_target = wood_sides if n in (1, 18, 24) else plaster_sides if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
-        g.box(x, y, z, w, d, h, rgb, omit=('left', 'right') if textured_surfaces and side_target is not None else ())
-        if textured_surfaces and side_target is not None:
+        g.box(x, y, z, w, d, h, rgb, omit=('left', 'right') if full_art and side_target is not None else ())
+        if full_art and side_target is not None:
+            plain['wood_sides' if side_target is wood_sides else 'plaster_sides'].box(x, y, z, w, d, h, rgb, only=('left', 'right'))
             x0, x1, y0, y1 = x-w/2-.01, x+w/2+.01, y-d/2, y+d/2
             side_target.extend([[(x0, y1, z), (x0, y0, z), (x0, y0, z+h), (x0, y1, z+h)],
                                 [(x1, y0, z), (x1, y1, z), (x1, y1, z+h), (x1, y0, z+h)]])
     if n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
-        g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, omit_slopes=textured_roofs)
-        if textured_roofs:
+        g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, omit_slopes=full_art)
+        if full_art:
+            plain['roofs'].gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, ends=False)
             # A thin textured skin follows each modelled roof slope.
             x0, x1 = x - w / 2 - .4, x + w / 2 + .4
             y0, y1, top = y - d / 2 - .4, y + d / 2 + .4, z + h
@@ -423,17 +436,19 @@ for n in range(1, 25):
         geometry.face([(wx - .32, left_depth - offset, bottom), (wx + .32, right_depth - offset, bottom),
                        (wx + .32, right_depth - offset, bottom + .9), (wx - .32, left_depth - offset, bottom + .9)],
                       colour, emit=emit, snowy=False, outward=(0, -1, 0))
-    if facade_pair:
-        windows = []  # painted layers supply the review windows
+    if facade_pair and not full_art:
+        windows = []  # the probe's painted layer supplies its windows
+    # With the painted facades (a Level Settings checkbox) the dark panes and the lit windows are separate actors that
+    # show when the paintings do not, so the two sets of windows never fight over the same wall.
     for wx, bottom, left_depth, right_depth in windows:
-        window_face(g, wx, bottom, left_depth, right_depth, .03, DARK)
+        window_face(plain['facades'] if full_art else g, wx, bottom, left_depth, right_depth, .03, DARK)
     platform(f'Building{n:02}', g)
     if facade_pair:
         # Paired layers occupy the same surface; the lit one takes the same
         # visibility mailbox as the building's ordinary illuminated windows.
         for layer, filename, offset, vis in (
-            ('Unlit', facade_pair[0], .010, 1),
-            ('Lit', facade_pair[1], .015, L.VIS_WINDOWS0 + n - 1),
+            ('Unlit', facade_pair[0], .010, L.VIS_LOOK0 + L.LOOKS.index('facades') if full_art else 1),
+            ('Lit', facade_pair[1], .015, L.VIS_FACADE_LIT0 + n - 1 if full_art else L.VIS_WINDOWS0 + n - 1),
         ):
             image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
             image.scale(256, 256)
@@ -493,7 +508,7 @@ for n in range(1, 25):
     for wx, bottom, left_depth, right_depth in windows:
         window_face(lit, wx, bottom, left_depth, right_depth, .05, LIT, emit=True)
     if lit.f:
-        platform(f'Windows{n:02}', lit, vis=L.VIS_WINDOWS0 + n - 1)
+        platform(f'Windows{n:02}', lit, vis=(L.VIS_PLAIN_WIN0 if full_art else L.VIS_WINDOWS0) + n - 1)
 
     # the plaque: origin on its hinge, the disc extending +X, the number in front (-Y)
     p = Geo()
@@ -567,20 +582,25 @@ for n in range(1, 25):
         platform('StationTrain', train, pos=(x-4, fy-.4, z), mat='thin', vis=L.VIS_TRAIN,
                  bounds=(-1, -.4, -.1, 9, .4, 1.2))
 
-# Shared texture trials for the actual modelled roof and terrain faces.
-if textured_surfaces:
-    def textured_quads(name, filename, quads):
-        image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
-        image.scale(256, 256)
-        image.filepath_raw = str(OUT / f'{name.lower()}.tga')
-        image.file_format = 'TARGA'
-        image.save()
-        mat = bpy.data.materials.new(name)
-        mat.use_nodes = True
-        mat['wf_prelit'] = True
-        tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
-        tex.image = image
-        mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+# The textured twins of the plain surfaces above, one actor per Level Settings checkbox (layout.LOOKS).
+if full_art:
+    shared_mats = {}                  # one material, and so one texture in the level, per source image
+
+    def textured_quads(key, name, filename, quads):
+        if filename not in shared_mats:
+            image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
+            image.scale(256, 256)
+            image.filepath_raw = str(OUT / f'{name.lower()}.tga')
+            image.file_format = 'TARGA'
+            image.save()
+            mat = bpy.data.materials.new(name)
+            mat.use_nodes = True
+            mat['wf_prelit'] = True
+            tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+            tex.image = image
+            mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+            shared_mats[filename] = mat
+        mat = shared_mats[filename]
         data = bpy.data.meshes.new(name)
         verts = [v for quad in quads for v in quad]
         data.from_pydata(verts, [], [tuple(range(i, i + 4)) for i in range(0, len(verts), 4)])
@@ -590,15 +610,12 @@ if textured_surfaces:
         for face in data.polygons:
             for li, coords in zip(face.loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
                 uv.data[li].uv = coords
-        obj = actor(name, 'platform', data)
+        obj = actor(name, 'platform', data, fields={'Visibility Mailbox': L.VIS_LOOK0 + L.LOOKS.index(key)})
         obj.pop('wf_baked_vertex_color', None)
 
-    if textured_roofs:
-        textured_quads('SnowyRoofs', 'roof-concept.png', roof_quads)
-    if wood_sides:
-        textured_quads('WoodSides', 'wood-concept.png', wood_sides)
-    if plaster_sides:
-        textured_quads('PlasterSides', 'plaster-concept.png', plaster_sides)
+    textured_quads('roofs', 'SnowyRoofs', 'roof-concept.png', roof_quads)
+    textured_quads('wood_sides', 'WoodSides', 'wood-concept.png', wood_sides)
+    textured_quads('plaster_sides', 'PlasterSides', 'plaster-concept.png', plaster_sides)
     snow_quads, stone_quads = [], []
     for r, (row_y, row_z) in enumerate(L.ROWS):
         y0 = row_y - 4.5
@@ -606,25 +623,22 @@ if textured_surfaces:
         bottom = -2 if r == 2 else L.ROWS[r + 1][1]
         for i in range(15):
             x0, x1 = -60 + i * 8, -52 + i * 8
-            if tex_snow:
-                snow_quads.append([(x0, y0, row_z+.025), (x1, y0, row_z+.025),
-                                   (x1, y1, row_z+.025), (x0, y1, row_z+.025)])
-            if tex_stone:
-                stone_quads.append([(x0, y0-.025, bottom), (x1, y0-.025, bottom),
-                                    (x1, y0-.025, row_z), (x0, y0-.025, row_z)])
-    if tex_bank:
-        for i in range(20):                                          # the near bank, in the same 8 m tiles
-            for y0_, y1_ in ((-14.0, -25.0), (-25.0, -36.0)):
-                snow_quads.append([(-80 + i * 8, y1_, -1.975), (-72 + i * 8, y1_, -1.975),
-                                   (-72 + i * 8, y0_, -1.975), (-80 + i * 8, y0_, -1.975)])
-    if snow_quads:
-        textured_quads('TerraceSnow', 'snow-concept.png', snow_quads)
-    if stone_quads:
-        textured_quads('TerraceStone', 'stone-concept.png', stone_quads)
+            snow_quads.append([(x0, y0, row_z+.025), (x1, y0, row_z+.025), (x1, y1, row_z+.025), (x0, y1, row_z+.025)])
+            stone_quads.append([(x0, y0-.025, bottom), (x1, y0-.025, bottom), (x1, y0-.025, row_z), (x0, y0-.025, row_z)])
+    bank_quads = []
+    for i in range(20):                                              # the near bank, in the same 8 m tiles
+        for y0_, y1_ in ((-14.0, -25.0), (-25.0, -36.0)):
+            bank_quads.append([(-80 + i * 8, y1_, -1.975), (-72 + i * 8, y1_, -1.975),
+                               (-72 + i * 8, y0_, -1.975), (-80 + i * 8, y0_, -1.975)])
     ice_quads = [[(-75+i*15, -13.5, -1.975), (-60+i*15, -13.5, -1.975),
-                  (-60+i*15, -4.5, -1.975), (-75+i*15, -4.5, -1.975)] for i in range(10)] if tex_ice else []
-    if ice_quads:
-        textured_quads('RiverIce', 'ice-concept.png', ice_quads)
+                  (-60+i*15, -4.5, -1.975), (-75+i*15, -4.5, -1.975)] for i in range(10)]
+    textured_quads('terrace_snow', 'TerraceSnow', 'snow-concept.png', snow_quads)
+    textured_quads('terrace_stone', 'TerraceStone', 'stone-concept.png', stone_quads)
+    textured_quads('bank_snow', 'BankSnow', 'snow-concept.png', bank_quads)
+    textured_quads('river_ice', 'RiverIce', 'ice-concept.png', ice_quads)
+    for key in ('roofs', 'wood_sides', 'plaster_sides', 'facades'):
+        if plain[key].f:
+            platform(f'Plain_{key}', plain[key], vis=L.VIS_LOOK_PLAIN0 + L.LOOKS.index(key))
 
 # focus chevron, padlock, closed card, finale tree
 chev = Geo()
@@ -725,8 +739,14 @@ sky_actor.pop('wf_baked_vertex_color', None)
 
 # ---------------------------------------------------------------- level, camera, director
 actor('Level', 'levelobj')
+look_start = dict(zip(L.LOOKS, forth.LOOK_DEFAULTS))       # the texture checkboxes' own defaults; ADVENT_LOOKS overrides them
+for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
+    key, _, value = item.partition('=')
+    assert value in ('0', '1') and (key == 'all' or key in look_start), f'ADVENT_LOOKS: {item!r}'
+    look_start.update({k: int(value) for k in (look_start if key == 'all' else [key])})
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if os.environ.get('ADVENT_SHOW_FPS') == '1' else 0,
-                                                 'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1})
+                                                 'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
+                                                 **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)}})
 actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))

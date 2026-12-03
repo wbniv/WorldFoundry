@@ -8,6 +8,9 @@ with WF_WALL_CLOCK set, waits on the engine's own mailboxes (never on a fixed de
                   in its final hold and mid-reveal; checks the director's cells (eligible doors open, card, tree)
   --app           12 December, a scripted remote through the bridge's joystick injection: Select on today's door
                   (fly-in, swing, hold), Select to close, Right to a future door and Select (shake and padlock)
+  --looks N       the review level built with ADVENT_LOOKS=all=N (every Level Settings texture checkbox starting at N): the
+                  director's cells for the textured actors and their plain twins (layout.LOOKS), the lit windows following the
+                  painted-facades checkbox, a wide capture and door 12 open
   --probe N       the texture-budget probe level (probe_build.sh N) with N-sized room slots: one capture of the
                   wide shot, to see the N x N test card at full resolution
 
@@ -35,7 +38,7 @@ import timeline as tl  # noqa: E402
 ENGINE = os.environ.get('WF_GAME') or '/build/wf-game/src/engine/wf_game'
 PORT = 17821
 WALL = {'WALL_HOUR': 1922, 'WALL_MINUTE': 1923, 'WALL_SECOND': 1924, 'WALL_DAY': 1925}
-LEVELS = {'app': 'advent_24_buildings', 'dream': 'advent_24_buildings_screensaver'}
+LEVELS = {'app': 'advent_24_buildings', 'dream': 'advent_24_buildings_screensaver', 'looks': 'advent_24_buildings_looks'}
 
 
 class Run:
@@ -178,6 +181,31 @@ def app_run(args, fails):
         r.close()
 
 
+def looks_run(args, fails):
+    """A review level whose texture checkboxes all start at args.looks (0 or 1): the director's cells follow them."""
+    import forth
+    want = args.looks
+    r = Run('looks', '2026-12-12T18:00:00', args.out, f'looks-{want}', args.size)
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        r.wait_wall(1.0, 'a second')
+        for i, name in enumerate(forth.LOOK_FIELDS):
+            got = (int(r.value(L.VIS_LOOK0 + i)), int(r.value(L.VIS_LOOK_PLAIN0 + i)))
+            expect(fails, f'{name} = {want}: (textured, plain)', got, (want, 1 - want))
+        lit = [d for d in range(24) if int(r.value(L.VIS_WINDOWS0 + d)) == 1]
+        expect(fails, 'some building has its windows lit on 12 December', bool(lit), True)
+        for d in lit[:3]:
+            expect(fails, f'door {d + 1}: (painted lit facade, plain lit windows)',
+                   (int(r.value(L.VIS_FACADE_LIT0 + d)), int(r.value(L.VIS_PLAIN_WIN0 + d))), (want, 1 - want))
+        r.shot('wide')
+        r.press(L.BTN_A)
+        r.until(L.C_PHASE, lambda v: v == L.PH_OPEN, 'the fly-in to end')
+        r.wait_wall(L.T_SWING + 1.0, 'the swing')
+        r.shot('door12')
+    finally:
+        r.close()
+
+
 def probe_run(args, fails):
     n = args.probe
     extra = [f'--vram-slot-width={n}', f'--vram-slot-height={n}', '--vram-perm-width=1024', '--vram-perm-height=1024',
@@ -197,6 +225,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--capture-set', action='store_true')
     ap.add_argument('--app', action='store_true')
+    ap.add_argument('--looks', type=int, choices=(0, 1), default=None,
+                    help='the review level built with ADVENT_LOOKS=all=N (wflevels/advent_24_buildings/build.sh)')
     ap.add_argument('--probe', type=int, default=0, metavar='N')
     ap.add_argument('--halmem', type=int, default=0, metavar='BYTES', help='with --probe: the engine heap (desktop only)')
     ap.add_argument('--out', type=Path, default=Path('/build/advent-24/captures') if Path('/build').is_dir()
@@ -209,6 +239,8 @@ def main() -> int:
         capture_set(args, fails)
     if args.app:
         app_run(args, fails)
+    if args.looks is not None:
+        looks_run(args, fails)
     if args.probe:
         probe_run(args, fails)
     print('PASS' if not fails else f'FAIL ({len(fails)}): ' + ', '.join(fails))
