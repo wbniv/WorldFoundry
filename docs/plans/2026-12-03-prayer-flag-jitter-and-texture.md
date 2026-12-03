@@ -232,12 +232,51 @@ One live mockup, [`flag-layout.html`](2026-12-03-prayer-flag-jitter-and-texture/
 
 ## Verification
 
+Run 2026‑12‑03 on the rebased tree (`ce3cdb8c1` plus this work), unless a step says otherwise.
+
 1. `python3 -m pytest -q tests/test_monastery_village.py` in the Linux container: the flag layout tests (seeded and reproducible, within ±25 % of the pitch, never overlapping at cord or tip, on the cord, the grid variant identical to the old layout, the fin‑deformer UV rule) and the existing tests.
+
+    ```
+    SKIPPED [1] tests/test_monastery_village.py:145: build oas2oad and prep first
+    17 passed, 1 skipped in 128.69s (0:02:08)
+    ```
+    PASS (the skip is the existing OAS‑to‑OAD test, which needs the `prep` tool this work tree has not built). The new tests include the cooked‑atlas check: all 128 rows of `flags.tga`'s indices found intact in Room0. Regression guard: the jitter test, pointed at the old grid layout, fails (`AssertionError(('String0', 0.0649, 0.0649))`: every gap the same).
+
 2. `python3 tests/verify_monastery_village_forth.py` in the Linux container: 0 mismatches.
+
+    ```
+    4335 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    ```
+    PASS
+
 3. `python3 wflevels/monastery_village/timeline.py` (the reference model's self‑test).
+
+    ```
+    timeline selftest: OK (closest dancers 2.40 m; dial 10.7 % of picture height; camera moves at most 4.96 m/s; planted hooves slide at most 0.0000 mm/s (stable yak), 0.0000 mm/s (caravan); the stable yak walks out in 8.0 s at 0.40 m/s, peak 0.60 m/s, shortest swing 0.38 s, and back in 6.5 s, shortest swing 0.31 s)
+    ```
+    PASS
+
 4. `bash wflevels/monastery_village/build.sh` in the Blender container: the Journey clearance passes and the level builds.
+
+    ```
+    Journey clearance: 1.66 m minimum eye distance; 33282 near-plane samples clear
+    Cloudgate Gompa: 157 actors, 46168 town triangles
+    ✓ built /src/wflevels/monastery_village.iff (5713920 bytes)
+    ✓ built /src/wflevels/monastery_village-standalone.iff (5718016 bytes)
+    wflevels/monastery_village/flag-palettes.bin: 3848 bytes, sets Traditional, Sun-faded, Pastel, Weathered, Deep dye
+    ```
+    PASS. Also `GOMPA_FLAGS=grid bash wflevels/monastery_village/build.sh` gives a standalone byte‑identical to the committed one before this work (`cmp`: no output), on the original base and again after the rebase.
+
 5. Engine frames of the textured level in the Linux container (`capture.py`): the flags show the print, the colours and the jitter, and nothing else in the scene changed.
+
+    The engine frames in Report 2 and the colour‑set table; the final rebased level, run again at 10:20:30 (Still) and 10:13:42, starts, draws the printed flags and logs no `INDEXED_PALETTE` error. PASS
+
 6. Render this plan with `md-to-html.sh`: no `mermaid.ink render failed` warnings.
+
+    ```
+    /home/will/tmp/2026-12-03-prayer-flag-jitter-and-texture.html (23189 KB)
+    ```
+    No warnings in the output; the page holds 4 rendered Mermaid SVGs for the plan's 4 diagrams and no parse errors. PASS
 
 ## Open
 
