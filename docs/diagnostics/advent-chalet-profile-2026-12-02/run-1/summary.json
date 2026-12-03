@@ -1,0 +1,22 @@
+{
+  "run": 1,
+  "frames": 1792,
+  "interval_count": 1792,
+  "fps": 59.50828029314373,
+  "refresh_ms": 16.683333,
+  "p50_ms": 16.683356,
+  "p90_ms": 16.683491,
+  "p95_ms": 16.683561,
+  "p99_ms": 16.683793,
+  "worst_ms": 33.366878,
+  "missed_refresh_percent": 0.7254464285714286,
+  "duration_seconds": 30.0,
+  "layer": "SurfaceView[org.worldfoundry.adventtex/org.worldfoundry.screensaver.TideSpikeActivity](BLAST)#3125",
+  "measurement_anchor_ns": 67791762430629,
+  "measurement_start_wall_time": 1796186369.0947924,
+  "settling_reads": 2,
+  "sampling_holes": [],
+  "empty_sample_indices": [],
+  "latency_statistics_may_include_unobserved_bridges": false,
+  "observed_span_seconds": 30.113456332
+}
