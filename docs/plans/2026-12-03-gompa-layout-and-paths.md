@@ -14,9 +14,9 @@ Will, 2026‑12‑03:
 ## What is wrong with the shipped level
 
 1. **Walkers grow out of nothing and shrink into nothing.** No walker has anywhere real to come from or go to, so the timeline fades each one in and out by scaling it:
-    - the caravan scales up at one end of the bridge and down at the other: `scale = sm((xe - L.CARAVAN_X0) / 1.6) * (1 - sm((xe - L.CARAVAN_X1 + 1.6) / 1.6))` ([`timeline.py:343`](../../wflevels/monastery_village/timeline.py));
-    - the pack yak grows out of the ground at the stair foot: `scale = mx(sm(P.var('pks') / 1.5), .001)` ([`timeline.py:370`](../../wflevels/monastery_village/timeline.py));
-    - villagers grow at the stair foot and shrink at the top: `sc_ = mx(sm(...) * (1 - sm((... - STAIR_LEN + 1.5) / 1.5)), .001)` ([`timeline.py:395`](../../wflevels/monastery_village/timeline.py)).
+    - the caravan scales up at one end of the bridge and down at the other: `scale = sm((xe - L.CARAVAN_X0) / 1.6) * (1 - sm((xe - L.CARAVAN_X1 + 1.6) / 1.6))` ([`timeline.py:413`](../../wflevels/monastery_village/timeline.py));
+    - the pack yak grows out of the ground at the stair foot: `scale = mx(sm(P.var('pks') / 1.5), .001)` ([`timeline.py:440`](../../wflevels/monastery_village/timeline.py));
+    - villagers grow at the stair foot and shrink at the top: `sc_ = mx(sm(...) * (1 - sm((... - STAIR_LEN + 1.5) / 1.5)), .001)` ([`timeline.py:465`](../../wflevels/monastery_village/timeline.py)).
 2. **The bridge goes from nowhere to nowhere.** It runs from a dead-end shoulder at z 12.6 to a blank far cliff (`BRIDGE`, `CARAVAN_X0/X1`, [`layout.py:118`](../../wflevels/monastery_village/layout.py)). Nothing joins it to the stable on the courtyard, 5.4 m higher. The concept sends the caravan into a tunnel; the level has none.
 3. **Most houses cannot be seen.** Three of the nine shipped houses stand entirely inside the terrace above them: houses 1 and 3 under rock rising 2.4 m above their floors, house 5 under 3.4 m. From the shipped front view only a few of the rest show (bottom left of the comparison above). The new check 4 (below) measures the burial against the shipped `layout.py`.
 4. **The village is too small and fixed.** Nine houses, no setting. The German village has had a live **Houses** slider (0 to 24) since 2026‑11‑24; this one should too.
@@ -196,7 +196,7 @@ The concept's bridge view looks straight along the bridge at the dial. Here the 
 | [`wfsource/source/oas/monasterysettings.oas`](../../wfsource/source/oas/monasterysettings.oas) | Add the Houses field (above); regenerate the `.ht` and `.oad` and the phone's settings capabilities (`scripts/gen-settings-capabilities.py`). |
 | [`town.py`](../../wflevels/monastery_village/town.py) | Terrace blocks, one shared house mesh placed 24 times as actors with one visibility cell each, dark door recesses, the byre, poles, gatehouse, far gate, tunnel mouths, stalls, the well opening, cloud layers and floor. |
 | [`generate.py`](../../wflevels/monastery_village/generate.py) | Drop the `CloudSea` exception; houses as actors on their cells. |
-| [`timeline.py`](../../wflevels/monastery_village/timeline.py) and the zForth director built from it | Remove every walker scale write (lines 343 to 349, 370 to 381, 395). Walkers follow the graph's polylines and switch only by the portal rule, one visibility cell per walker. Trip-level daylight gating. The Houses value drives the house cells, the window lights and the villagers' picks. |
+| [`timeline.py`](../../wflevels/monastery_village/timeline.py) and the zForth director built from it | Remove every walker scale write (lines 413 to 419, 440 to 451, 465). Walkers follow the graph's polylines and switch only by the portal rule, one visibility cell per walker. Trip-level daylight gating. The Houses value drives the house cells, the window lights and the villagers' picks. |
 | [`clearance.py`](../../wflevels/monastery_village/clearance.py) | Clearance for the new Still view and stop 6 against the new rock. |
 | `tests/test_monastery_layout.py` (new) | The mockup's checks, run against `layout.py`. Plus the regression guard for this bug: run the reference model for an hour at Houses 0, 1, 14 and 24, and fail if any walker is drawn at a scale other than 1. |
 
