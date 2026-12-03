@@ -6,7 +6,8 @@ table and printing the visibility cells after each frame. Plan docs/plans/2026-1
 (Verification 2 to 4; HOWTO T4): the hour show frame by frame at noon, midnight, 01:00 and 10:00 (and the stable yak's
 walk-out in the 9 s before noon and midnight), the three solos, entry
 at 09:59:59, 10:00:10, 10:30:04 and 23:59:59, clock jumps both ways, a whole Journey quarter, dawn and dusk, the settings
-(Still, lights off, snow always and never) and winter against summer; the stacks stay balanced every frame.
+(Still, lights off, snow always and never, Houses 0/1/7/14/24, Prayer wheels 0/37/108/250/500, both Cloud seas) and
+winter against summer; layout 2's walkers along their tables; the stacks stay balanced every frame.
 
     python3 tests/verify_monastery_village_forth.py
 """
@@ -37,12 +38,12 @@ HOST = (mm.HOST
     else if (line[0] == 'T') {''')
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if (kv.first >= 200 && kv.first < 300) printf("V %d %.9g\\n", kv.first, kv.second);')
+                 '      for (auto& kv : mbx) if ((kv.first >= 200 && kv.first < 300) || (kv.first >= 1000 && kv.first < 1600)) printf("V %d %.9g\\n", kv.first, kv.second);')
         .replace('eval("mm-tick")', 'eval("mg-tick")'))
 assert HOST.count("mg-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 
-FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131}
+FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -52,9 +53,10 @@ class Host:
         self.proc = subprocess.Popen([str(tmp / "host"), str(tmp / "bootstrap.fth"), str(tmp / "director.fth")],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
-    def settings(self, still: int, lights: int, snow: int):
+    def settings(self, still: int, lights: int, snow: int, houses: int = 14, wheels: int = 108, cloud: int = 0):
         who = self.ix["MonasterySettings"]
-        for label, value in (("Camera motion", still), ("Window lights", lights), ("Snowfall", snow)):
+        for label, value in (("Camera motion", still), ("Window lights", lights), ("Snowfall", snow), ("Houses", houses),
+                             ("Prayer wheels", wheels), ("Cloud sea", cloud)):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
 
     def frame(self, hour: int, minute: int, second: float, day: int = WINTER):
@@ -104,6 +106,10 @@ def cases():
     out += [(14, m, s) for m in range(15) for s in (0.3, 13.7, 29.1, 44.9, 58.2)]  # a whole Journey quarter
     out += [(h, m, s) for h in (11, 22) for m in range(0, 60, 2) for s in (0.0, 41.0)]            # caravan, pack yak, villagers, smoke, lamps
     out += [(h, m, 0.0) for h, m in ((5, 30), (6, 0), (6, 31), (17, 20), (17, 45), (18, 0), (18, 31), (23, 0))]
+    # layout 2's walkers: the villager up the kora (its wheels turning), the one coming down, the pack yak, the caravan
+    # out of the well and into its stalls and out again (docs/plans/2026-12-03-gompa-layout-and-paths.md)
+    out += [(10, m, s) for m in range(0, 15) for s in (7.3, 22.9, 38.1, 53.6)]
+    out += [(10, 2, 0.5 * i + .011) for i in range(240)]
     return out
 
 
@@ -142,13 +148,17 @@ def run(tmp: Path):
     host = Host(tmp, ids, ix)
     bad, worst, count = [], {"pos": 0.0, "rot": 0.0}, 0
     try:
-        modes = ((0, 1, 0, WINTER), (1, 1, 0, WINTER), (0, 0, 1, SUMMER), (0, 1, 2, WINTER), (0, 1, 0, SUMMER))
-        for still, lights, snow, day in modes:
-            host.settings(still, lights, snow)
-            for h, m, s in (cases() if (still, lights, snow, day) == modes[0] else cases()[::17]):
+        modes = ((0, 1, 0, WINTER, 14, 108, 0), (1, 1, 0, WINTER, 14, 108, 0), (0, 0, 1, SUMMER, 14, 108, 0),
+                 (0, 1, 2, WINTER, 14, 108, 0), (0, 1, 0, SUMMER, 14, 108, 0), (0, 1, 0, WINTER, 0, 0, 1),
+                 (0, 1, 0, WINTER, 24, 500, 0), (0, 1, 0, WINTER, 1, 250, 1), (0, 1, 0, WINTER, 7, 37, 0))
+        for still, lights, snow, day, houses, wheels, cloud in modes:
+            host.settings(still, lights, snow, houses, wheels, cloud)
+            for h, m, s in (cases() if (still, lights, snow, day, houses, wheels, cloud) == modes[0] else cases()[::17]):
                 count += 1
-                compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights} snow={snow} day={day}",
-                        host.frame(h, m, s, day), tl.frame(h, m, s, day=day, still=still, lights=lights, snow=snow),
+                compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights} snow={snow} day={day} houses={houses} "
+                        f"wheels={wheels} cloud={cloud}",
+                        host.frame(h, m, s, day), tl.frame(h, m, s, day=day, still=still, lights=lights, snow=snow,
+                                                           houses=houses, wheels=wheels, cloud=cloud),
                         ids, ix, bad, worst)
         host.proc.stdin.write("Q\n")                               # no settings object: the defaults apply
         count += 1
