@@ -212,7 +212,7 @@ def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
     for door in L.SMOKE_DOORS:
         x, y, z = L.building_origin(door)
         w, d, h, _ = L.BODY[door]
-        per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 12 av-mod 12 / 3 * {lit(z+h+2.2)} + INDEXOF_Z_POS {ix[f'Smoke{door:02}']} write-actor-mailbox")
+        per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 12 av-mod 12 / 3 * {lit(z+h+L.smoke_dz(door))} + INDEXOF_Z_POS {ix[f'Smoke{door:02}']} write-actor-mailbox")
     station_x, station_y, station_z = L.building_origin(12)
     per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ 30 av-mod else 0 then dup 8 < if 1 else 0 then {L.VIS_TRAIN} av! "
                     f"8 min {lit(station_x-4)} + INDEXOF_X_POS {ix['StationTrain']} write-actor-mailbox")

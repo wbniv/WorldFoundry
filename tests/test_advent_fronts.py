@@ -1,0 +1,67 @@
+"""Fitted fronts (wflevels/advent_24_buildings/fronts.py): the geometry follows the painted outline and the plaque sits on the art."""
+import math
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'wflevels/advent_24_buildings'))
+import fronts  # noqa: E402
+import layout as L  # noqa: E402
+
+
+def build(n):
+    w, d, h, ph = L.BODY[n]
+    return fronts.fit(n, w, d, h), (w, d, h, ph)
+
+
+@pytest.mark.parametrize('n', sorted(fronts.KINDS))
+def test_every_facade_face_has_uvs_in_the_art_and_points_in_the_box(n):
+    fit, (w, d, h, _) = build(n)
+    assert fit.facade
+    for pts, uvs, normal in fit.facade:
+        assert len(pts) == len(uvs) >= 3
+        assert all(0 <= u <= 1 and 0 <= v <= 1 for u, v in uvs)
+        assert all(abs(x) <= w / 2 + 1e-6 and -d / 2 - 1e-6 <= y <= d / 2 + 1e-6 and 0 <= z <= h + fit.rise + 1e-6 for x, y, z in pts)
+
+
+@pytest.mark.parametrize('n', sorted(fronts.KINDS))
+def test_the_roof_rise_in_layout_matches_the_geometry(n):
+    fit, (w, d, h, _) = build(n)
+    assert math.isclose(fit.wall_h, h, abs_tol=0.02)
+    assert math.isclose(L.ROOF_RISE[n], fit.rise, abs_tol=0.08)
+    top = max(z for pts, _ in fit.roof for _, _, z in pts)
+    assert top <= h + fit.rise + 0.06
+
+
+@pytest.mark.parametrize('n', sorted(fronts.KINDS))
+def test_the_plaque_hangs_on_the_painted_medallion(n):
+    fit, (w, d, h, ph) = build(n)
+    assert math.isclose(ph, fronts.medallion_z(n, w, h), abs_tol=0.02)
+    clear = fronts.MEDALLION[n][2] * w
+    assert L.PLAQUE_R * 1.12 <= clear + 1e-6, 'the plaque disc must fit inside the clear area of the art'
+
+
+def test_day_three_is_a_stepped_gable_in_front_of_a_gable_end_roof():
+    fit, (w, d, h, _) = build(3)
+    heights = sorted({round(z, 2) for pts, _, _ in fit.facade for _, _, z in pts})
+    assert heights[-1] == pytest.approx(w, abs=0.01)                       # the finial reaches the top of the square art
+    assert sum(1 for pts, _, _ in fit.facade if len(pts) == 4) >= 1 + len(fronts.STEPS_3)
+    assert len(fit.roof) == 2 and all(o[0] != 0 for _, o in fit.roof)
+
+
+def test_day_twenty_four_keeps_its_box_and_gets_a_real_gable_roof():
+    fit, (w, d, h, _) = build(24)
+    assert (w, h) == (9.0, 4.8)
+    xs = [x for pts, _ in fit.roof for x, _, _ in pts]
+    assert min(xs) < -w / 2 and max(xs) > w / 2                              # eaves overhang the walls
+    assert max(z for pts, _ in fit.roof for _, _, z in pts) > h + 1.4        # the roof peaks over the wall
+
+
+def test_day_seven_has_a_cross_gable_on_a_slate_roof():
+    fit, (w, d, h, _) = build(7)
+    assert any(len(pts) == 3 for pts, _, _ in fit.facade), 'the timber gable triangle'
+    assert sum(1 for pts, _ in fit.roof if len(pts) == 3) == 2, 'the two cross-gable slopes'
+    ridge = max(z for pts, _ in fit.roof for _, _, z in pts)
+    assert ridge == pytest.approx(w, abs=0.01)

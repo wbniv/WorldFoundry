@@ -4,7 +4,7 @@
 
 **Will, 2026‑12‑03:** "textures look really good, but models are too basic. increase the number of polygons used. some things need to be turned into 3d themselves (eg, awning on day 10, tudor house, perhaps all the windows in general? not sure. don't make them exagerated. same also applies to the building frames themselves. they're PERFECTLY square). also day 14 japanese temple needs more detail and refinement in the model. it's completely flat yet there should be many curved parts at the ends. also, the building for day 24 doesn't fit correctly. house 3's roof is bizaree. the box is the wrong shape and there's a texture for the roof already (not used), then something supposed to resemble the steep roof was placed on top. you have the texture already; just fix the geometry."
 
-**Status:** decisions made 2026‑12‑03 (Will): **grow** days 12 and 17 to the art's proportions, **move** the plaques to the painted medallions, window relief on **all** buildings with windows, triangle target **about 35 000**; Q5 (day 9 gatehouse) not yet answered, built to the recommendation behind its checkbox until Will says otherwise. Phase 0 and 1 in progress; nothing else is built. Rank T4 (design and implementation, cross-cutting, and a wrong turn is expensive); once Phase 1's rules are agreed the later phases are T3.
+**Status:** decisions made 2026‑12‑03 (Will): **grow** days 12 and 17 to the art's proportions, **move** the plaques to the painted medallions, window relief on **all** buildings with windows, triangle target **about 35 000**; Q5 (day 9 gatehouse) not yet answered, built to the recommendation behind its checkbox until Will says otherwise. **Phase 1 started: days 3, 7 and 24 are fitted and committed** (their fronts follow the painted outline, plaques on the medallions); the other roofline cases, relief, landmarks and frames are next. Rank T4 (design and implementation, cross-cutting, and a wrong turn is expensive); once Phase 1's rules are agreed the later phases are T3.
 
 ## What Will asked for, and what the evidence says
 
@@ -72,7 +72,7 @@ flowchart LR
     G --> P["plain twin<br/>(today's box)"]
     X --> D["director<br/>forth.look_words"]
     P --> D
-    S["Level Settings<br/>5 new checkboxes"] --> D
+    S["Level Settings<br/>4 new checkboxes"] --> D
     D --> R["draw one of each pair"]
 ```
 
@@ -83,7 +83,7 @@ flowchart LR
 4. **Day 14 pagoda.** Three tiers matched to the art's eave lines, each a hip roof whose eave edges rise toward the corners (a smooth cubic, at least 8 segments per edge) with upturned tips, a ridge finial, simple bracket blocks under the eaves, a railed balcony, red columns (8-sided), and a stepped base. About 1 200 triangles. (Day 8 is the classical temple; the Japanese one is day 14.)
 5. **Frames that are not perfectly square, subtly.** Each body gets 0.10 m bevels on its vertical edges, a 0.12 m plinth, a 1 % batter (the top is inset), and a yaw of at most 0.8° and a ridge sag of 0.05 m, all from a seeded random per door so the same build gives the same houses. The plaque stays 0.12 m proud of the front (it is 0.08 m today) so a 0.8° yaw cannot bury its edge. Limits are written into the generator as constants and tested.
 6. **Triangle budget and cost.** Estimate: today 13 000; fitted outlines and bevels +3 000; window relief +10 000; landmarks +3 000; about 29 000. The assert stays at 60 000. The renderer on cast1 is texture-bound (the stone fronts alone cost 8 fps), so Phase 0 measures triangles on their own: three probe builds that add +10 000, +20 000 and +40 000 plain triangles behind the set, 30 s runs on cast1. If a triangle costs more than expected, the checkboxes below let Will see which detail is worth it.
-7. **Every detail has a checkbox.** Following Will's rule that anything we want to test is a live setting ([texture settings](2026-12-01-advent-24-buildings.md#texture-settings-2026-12-03)), each new modelled detail is built next to its plain twin (today's box and roof) and switched by a Level Settings row through the same visibility cells: **Fitted building shapes**, **Window and door relief**, **Awnings, hoods and dormers**, **Pagoda roofs**, **Soft corners and lean**. All five default on if Phase 0's measurement leaves the app above 45 fps with them on, otherwise the costly ones default off.
+7. **Every detail has a checkbox.** Following Will's rule that anything we want to test is a live setting ([texture settings](2026-12-01-advent-24-buildings.md#texture-settings-2026-12-03)), each new modelled detail is built next to its plain twin (today's box and roof) and switched by a Level Settings row through the same visibility cells: **Window and door relief**, **Awnings, hoods and dormers**, **Pagoda roofs**, **Soft corners and lean**. Fitted building shapes have **no checkbox**: they fix a defect, and a plain twin of every fitted body would need its own twin of every texture checkbox. All four default on if Phase 0's measurement leaves the app above 45 fps with them on, otherwise the costly ones default off.
 
 [![Planned geometry and the Level Settings rows](2026-12-03-advent-building-detail/planned-geometry.png)](2026-12-03-advent-building-detail/planned-geometry.html)
 
@@ -109,7 +109,7 @@ flowchart TD
 | 2 | Window and door relief for all buildings | T3 | desktop captures show relief at the wide shot and at a close-up; fps recorded |
 | 3 | Day 14 pagoda, day 10 awning, day 7 timber, hood and dormers | T4 | captures of each beside its art; fps recorded |
 | 4 | Bevels, plinth, eave, lean and yaw with the limits as tests | T3 | tests pass; captures show the corners without reading as crooked |
-| 5 | Five settings rows and twins, tests, README and plan, release APK, cast1 profile, installs | T2 | the verification steps below pass |
+| 5 | Four settings rows and twins, tests, README and plan, release APK, cast1 profile, installs | T2 | the verification steps below pass |
 
 Each phase ends with its own commit, the desktop capture check, and a 30 s cast1 profile (the app, default settings), so a phase that costs too much is found before the next one is built on it.
 

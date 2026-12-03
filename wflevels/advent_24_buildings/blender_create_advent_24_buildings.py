@@ -28,6 +28,7 @@ import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
+import fronts  # noqa: E402
 import layout as L  # noqa: E402
 import buildings  # noqa: E402
 import surprises  # noqa: E402
@@ -382,7 +383,29 @@ for n in range(1, 25):
     w, d, h, ph = L.BODY[n]
     rgb = hexrgb(COLOURS[n - 1])
     g = Geo()
-    if n in (5, 9, 20, 23):
+    fit = fronts.fit(n, w, d, h) if (full_art and n in fronts.KINDS) else None
+    if fit is not None:
+        # A fitted front (fronts.py): the body, plate and roof take the shape the painted front draws.
+        side_key = 'wood_sides' if n in (1, 18, 24) else 'plaster_sides' if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
+        shift = lambda pts: [(x + px, y + py, z + pz) for px, py, pz in pts]
+        for pts, key, outward in fit.solid:
+            colour = {'wall': rgb, 'trim': hexrgb('#4a3426')}[key]
+            if side_key and key == 'wall' and abs(outward[0]) == 1 and outward[2] == 0 and abs(pts[0][2]) < 1e-6 and max(p[2] for p in pts) == fit.wall_h:
+                plain[side_key].face(shift(pts), colour, outward=outward)       # the side walls take the wood or plaster texture
+                (wood_sides if side_key == 'wood_sides' else plaster_sides).append(
+                    [(px + (.01 if outward[0] > 0 else -.01), py, pz) for px, py, pz in shift(pts)] if outward[0] > 0 else
+                    [(px - .01, py, pz) for px, py, pz in shift(pts)])
+            else:
+                g.face(shift(pts), colour, outward=outward)
+        for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
+            g.face(shift(pts), ROOF if normal[2] > .3 else rgb, outward=normal)
+        for pts, outward in fit.roof:
+            plain['roofs'].face(shift(pts), ROOF, outward=outward)
+            quad = [(px + outward[0] * .025, py + outward[1] * .025, pz + outward[2] * .025) for px, py, pz in shift(pts)]
+            if sum(a * b for a, b in zip(normal_of(quad), outward)) < 0:
+                quad.reverse()                                   # wind it so the face points outward (back faces are culled)
+            roof_quads.append(quad)
+    elif n in (5, 9, 20, 23):
         g.cylinder(x, y, z, w, d, h, rgb)
     else:
         side_target = wood_sides if n in (1, 18, 24) else plaster_sides if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
@@ -392,7 +415,7 @@ for n in range(1, 25):
             x0, x1, y0, y1 = x-w/2-.01, x+w/2+.01, y-d/2, y+d/2
             side_target.extend([[(x0, y1, z), (x0, y0, z), (x0, y0, z+h), (x0, y1, z+h)],
                                 [(x1, y0, z), (x1, y1, z), (x1, y1, z+h), (x1, y0, z+h)]])
-    if n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
+    if fit is None and n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
         g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, omit_slopes=full_art)
         if full_art:
             plain['roofs'].gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, ends=False)
@@ -402,7 +425,7 @@ for n in range(1, 25):
             ridge = top + min(3.5, w * .45)
             roof_quads.extend([[(x0, y0, top+.025), (x1, y0, top+.025), (x1, y, ridge+.025), (x0, y, ridge+.025)],
                                [(x1, y1, top+.025), (x0, y1, top+.025), (x0, y, ridge+.025), (x1, y, ridge+.025)]])
-    buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb)
+    buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb, fitted=(L.CHIMNEY_DZ.get(n, 2.0) if fit is not None else None))
     fy = y - d / 2
     cx, cy, cz = L.plaque_centre(n)
     s = L.PLAQUE_R * 1.18
@@ -477,7 +500,21 @@ for n in range(1, 25):
             texture.image = image
             facade_mat.node_tree.links.new(texture.outputs['Color'], facade_mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
             facade_mesh = bpy.data.meshes.new(f'facade{n:02}_{layer.lower()}')
-            if n in (5, 9, 20, 23):
+            if fit is not None:
+                verts, polys, uvs_all = [], [], []
+                for pts, uvs, normal in fit.facade:
+                    nl = math.sqrt(sum(c * c for c in normal))
+                    base = len(verts)
+                    verts += [(x + px + normal[0] / nl * offset, y + py + normal[1] / nl * offset, z + pz + normal[2] / nl * offset) for px, py, pz in pts]
+                    polys.append(tuple(range(base, base + len(pts))))
+                    uvs_all.append(uvs)
+                facade_mesh.from_pydata(verts, [], polys)
+                facade_mesh.update()
+                uv = facade_mesh.uv_layers.new(name='UVMap')
+                for poly, uvs in zip(facade_mesh.polygons, uvs_all):
+                    for li, (u_, v_) in zip(poly.loop_indices, uvs):
+                        uv.data[li].uv = (u_, v_)
+            elif n in (5, 9, 20, 23):
                 # Front half of the cylinder, with UVs distributed by angle.
                 # The plaque remains in front of the shell's nearest point.
                 segments = 8
@@ -570,7 +607,7 @@ for n in range(1, 25):
         smoke = Geo()
         for dx, dy, dz, radius in ((0, 0, 0, .23), (.16, .04, .26, .29), (-.08, .03, .54, .36)):
             smoke.cone(dx, dy, dz, radius, radius * 1.4, hexrgb('#c1c8d5'), n=8, snowy=False)
-        platform(f'Smoke{n:02}', smoke, pos=(x+w*.28, y+d*.14, z+h+2.2),
+        platform(f'Smoke{n:02}', smoke, pos=(x+w*.28, y+d*.14, z+h+L.smoke_dz(n)),
                  bounds=(-.7, -.7, -.1, .7, .7, 4.5))
     if n == 12:
         train = Geo()
@@ -603,12 +640,17 @@ if full_art:
         mat = shared_mats[filename]
         data = bpy.data.meshes.new(name)
         verts = [v for quad in quads for v in quad]
-        data.from_pydata(verts, [], [tuple(range(i, i + 4)) for i in range(0, len(verts), 4)])
+        polys, start = [], 0
+        for quad in quads:                                  # quads and triangles
+            polys.append(tuple(range(start, start + len(quad))))
+            start += len(quad)
+        data.from_pydata(verts, [], polys)
         data.materials.append(mat)
         data.update()
         uv = data.uv_layers.new(name='UVMap')
         for face in data.polygons:
-            for li, coords in zip(face.loop_indices, ((0, 1), (1, 1), (1, 0), (0, 0))):
+            tile = ((0, 1), (1, 1), (1, 0), (0, 0)) if len(face.loop_indices) == 4 else ((0, 1), (1, 1), (.5, 0))
+            for li, coords in zip(face.loop_indices, tile):
                 uv.data[li].uv = coords
         obj = actor(name, 'platform', data, fields={'Visibility Mailbox': L.VIS_LOOK0 + L.LOOKS.index(key)})
         obj.pop('wf_baked_vertex_color', None)

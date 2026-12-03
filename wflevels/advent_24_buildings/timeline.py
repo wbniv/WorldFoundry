@@ -279,7 +279,7 @@ def wide_margin() -> float:
             x, y, z = L.building_origin(n)
             w, d, h, _ = L.BODY[n]
             for px in (x - w / 2, x + w / 2):
-                for pz in (z, z + h):
+                for pz in (z, z + h + L.ROOF_RISE.get(n, 0.0)):
                     a, b = screen(eye, look, (px, y - d / 2, pz))
                     worst = max(worst, abs(a), abs(b))
     return worst

@@ -113,8 +113,7 @@ def planned():
               '<text x="100" y="22" text-anchor="middle" fill="currentColor" font-size="10">section: wall, 0.10 m reveal, glass, 0.12 m sill</text></svg>').replace("@S@", svg_style)
     shapes = [('Day 3 fitted outline', dutch), ('Day 7 gable front', tudor), ('Day 14 curved roofs', pagoda),
               ('Day 10 awning', awning), ('Frames not square', frame), ('Window relief', window)]
-    rows = [('Fitted building shapes', 'bodies take the art’s proportions; gables and roofs follow the painted outline', 'on'),
-            ('Window and door relief', 'reveals, sills, lintels, shutters', 'on'),
+    rows = [('Window and door relief', 'reveals, sills, lintels, shutters', 'on'),
             ('Awnings, hoods and dormers', 'day 10 awning, day 7 hood and dormers, eaves', 'on'),
             ('Pagoda roofs', 'day 14 curved tiers', 'on'),
             ('Soft corners and lean', 'bevelled corners, plinth, slight lean', 'on')]
