@@ -47,15 +47,18 @@ class Host:
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
     def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0, snow: int = 1,
-              ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20):
+              ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
                         ("DELTA_TIME", dt), ("HARDWARE_JOYSTICK1_RAW", raw)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
-        self.proc.stdin.write(f"M 398 {snow}\n")  # property@ stub's live checkbox
-        for cell, value in ((397, ambient), (396, drift), (395, lights), (394, pace)):
-            self.proc.stdin.write(f"M {cell} {value}\n")
+        # the property@ stub answers field N from mailbox 1000 + N: every settings field has its default unless set here
+        values = {"Snowfall": snow, "Ambient motion": ambient, "Camera drift": drift, "Window lights": lights, "Reveal pace": pace,
+                  "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: 1,
+                  **dict(zip(AF.LOOK_FIELDS, AF.LOOK_DEFAULTS))}
+        for name, index in AF.DEFAULT_FIELDS.items():
+            self.proc.stdin.write(f"M {1000 + index} {values[name]}\n")
         self.proc.stdin.write("T\n")
         self.proc.stdin.flush()
         head = self.proc.stdout.readline().split()
@@ -81,7 +84,7 @@ def build(tmp: Path, mode: str):
     shim = types.SimpleNamespace(definitions=lambda ix: AF.definitions(ix, mode), default_indices=AF.default_indices)
     ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
     with (tmp / "bootstrap.fth").open("a") as f:
-        f.write("\n: property@ nip 129 - 398 swap - read-mailbox 1 ;\n")
+        f.write("\n: property@ nip 1000 + read-mailbox 1 ;\n")
     return ids, ix
 
 
@@ -193,7 +196,9 @@ def run_app(tmp: Path):
               (1, L.BTN_A), (60 * 18, 0),                                                  # 11: auto-close after 12 s
               (1, L.BTN_DOWN), (2, 0), (1, L.BTN_DOWN), (2, 0), (1, L.BTN_RIGHT), (2, 0),  # clamp at the bottom row
               (1, L.BTN_UP), (2, 0), (70, L.BTN_A), (30, 0),                               # a long OK: the form's, no door
-              (20, L.BTN_A), (60 * 6, 0)]                                                  # a 1/3 s press: opens
+              (20, L.BTN_A), (60 * 6, 0),                                                  # a 1/3 s press: opens
+              (120, L.BTN_RIGHT), (60 * 6, 0), (90, L.BTN_UP), (60 * 2, 0), (70, L.BTN_DOWN), (60 * 8, 0),   # steer, release, glide back
+              (60 * 130, 0)]                                                               # idle: the tour passes blend in
     frames = 0
     for count, raw in script:
         for _ in range(count):
@@ -206,6 +211,19 @@ def run_app(tmp: Path):
                 host.close()
                 return frames, worst, bad
     host.close()
+    # the other Camera motion settings, and Camera control off: a hold, a release and a long idle against the same model
+    for mode, control in ((0, 1), (1, 1), (2, 1), (3, 0)):
+        other = Host(tmp, ids)
+        model = tl.App(mode=mode, control=control)
+        sod2 = 64800.0
+        for count, raw in ((30, 0), (150, L.BTN_LEFT), (60 * 8, 0), (100, L.BTN_UP), (60 * 70, 0)):
+            for _ in range(count):
+                sod2 += dt
+                got = other.frame(day, sod2, dt, raw, mode=mode, control=control)
+                want = model.step(day, sod2, dt, raw)
+                compare_frame(f"app mode {mode} control {control} frame {frames} raw {raw}", got, want, sod2, ix, ids, bad, worst)
+                frames += 1
+        other.close()
     still = Host(tmp, ids)
     a = still.frame(day, 300, drift=0)
     b = still.frame(day, 301, drift=0)

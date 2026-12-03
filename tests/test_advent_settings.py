@@ -80,3 +80,18 @@ def test_building_detail_is_one_default_on_live_checkbox_with_its_own_cell():
     assert (field['kind'], field['default'], field['live'], field['index']) == ('Bool', 1, True, forth.DEFAULT_FIELDS[forth.DETAIL_FIELD])
     taken = set(range(L.VIS_LOOK0, L.VIS_LOOK0 + len(L.LOOKS))) | set(range(L.VIS_LOOK_PLAIN0, L.VIS_LOOK_PLAIN0 + len(L.LOOKS)))
     assert L.VIS_DETAIL not in taken and L.VIS_DETAIL not in range(L.VIS_FACADE_LIT0, L.VIS_PLAIN_WIN0 + 24)
+
+
+def test_camera_motion_and_control_settings():
+    """Camera motion is four radio buttons (default Orbit and tour); Camera control is a default-on checkbox (plan 2026-12-03-advent-camera.md)."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'wflevels/advent_24_buildings'))
+    import forth
+    oas = ROOT / 'wfsource/source/oas'
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    data = json.loads(subprocess.check_output([catalog, oas / 'adventsettings.oad'], text=True))
+    fields = {f['key']: f for f in data['fields']}
+    motion, control = fields['Camera motion'], fields['Camera control']
+    assert (motion['kind'], motion['min'], motion['max'], motion['default'], motion['live']) == ('Enum', 0, 3, 3, True)
+    assert (control['kind'], control['default'], control['live']) == ('Bool', 1, True)
+    assert motion['index'] == forth.DEFAULT_FIELDS['Camera motion'] and control['index'] == forth.DEFAULT_FIELDS['Camera control']

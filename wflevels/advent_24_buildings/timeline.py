@@ -74,11 +74,9 @@ def tour_pass(sod: float):
     """(weight 0..1, eye, look) of the low pass along the front shelf at time sod: a pass every TOUR_PERIOD seconds."""
     t = math.fmod(sod, 3600.0)
     p = math.fmod(t, L.TOUR_PERIOD)
-    if p >= L.TOUR_LEN:
-        return 0.0, L.WIDE_EYE, L.WIDE_LOOK
-    u = p / L.TOUR_LEN
-    x = -L.TOUR_X + 2 * L.TOUR_X * u
-    w = L.smooth(min(p, L.TOUR_LEN - p) / L.TOUR_RAMP)
+    u = min(p, L.TOUR_LEN) / L.TOUR_LEN              # after a pass the position rests at its end, so an easing-out blend glides
+    x = -L.TOUR_X + 2 * L.TOUR_X * u                 # away from there and never jumps
+    w = L.smooth(min(p, L.TOUR_LEN - p) / L.TOUR_RAMP) if p < L.TOUR_LEN else 0.0
     return w, (x, L.TOUR_EYE_Y, L.TOUR_EYE_Z), (x + L.TOUR_LOOK_DX, L.TOUR_LOOK_Y, L.TOUR_LOOK_Z)
 
 

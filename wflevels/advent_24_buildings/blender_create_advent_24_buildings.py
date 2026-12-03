@@ -841,6 +841,9 @@ if TRI_PROBE:
         tri_i += 1
 
 # ---------------------------------------------------------------- level, camera, director
+# A faint depth haze (plan 2026-12-03-advent-camera.md): the far shelf and the ridge fade towards the horizon colour. Fixed at
+# build time: the engine has no runtime write for the camera's fog. ADVENT_NO_HAZE=1 builds without it (the old 900 to 1000 m).
+FOG_START, FOG_FULL = (900., 1000.) if os.environ.get('ADVENT_NO_HAZE') == '1' else (110., 250.)
 actor('Level', 'levelobj')
 look_start = dict(zip(L.LOOKS, forth.LOOK_DEFAULTS))       # the texture checkboxes' own defaults; ADVENT_LOOKS overrides them
 look_start['detail'] = 1                                    # and Building detail, key 'detail'
@@ -856,7 +859,8 @@ actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))
 actor('Camera', 'camera', pos=L.WIDE_EYE,
-      fields={'Mobility': 'Camera', 'Moves Between Rooms': 'True', 'FoggingStartDistance': 900., 'FoggingCompleteDistance': 1000.})
+      fields={'Mobility': 'Camera', 'Moves Between Rooms': 'True', 'FoggingColor': 0x8e88bc,
+                  'FoggingStartDistance': FOG_START, 'FoggingCompleteDistance': FOG_FULL})
 actor('LookAt', 'target', pos=L.WIDE_LOOK, bounds=(-.1, -.1, -.1, .1, .1, .1))
 actor('cs_wide', 'camshot', pos=L.WIDE_EYE,
       fields={'Follow': 'LookAt', 'Target': 'LookAt', 'Track Object': 'LookAt', 'Rotation': 'Fixed', 'Position X': 'Absolute',
