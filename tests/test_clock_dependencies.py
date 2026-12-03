@@ -26,6 +26,20 @@ def test_new_local_import_and_texture_are_discovered(tmp_path):
     assert {"generate.py", "model.py", "new.png"} <= names
 
 
+def test_generated_asset_manifest_is_general_and_validated(tmp_path):
+    directory = tmp_path / "wflevels/bamboo_tipper_pond"
+    directory.mkdir(parents=True)
+    (directory / "generate.py").write_text("TEXTURE = 'generated.png'\n")
+    manifest = directory / "generated-assets.txt"
+    manifest.write_text("# written before use\ngenerated.png\n")
+    paths = deps.dependencies("bamboo_tipper_pond", tmp_path)
+    assert manifest in paths
+    assert directory / "generated.png" not in paths
+    manifest.write_text("../elsewhere.png\n")
+    with pytest.raises(ValueError, match="invalid generated asset"):
+        deps.dependencies("bamboo_tipper_pond", tmp_path)
+
+
 def test_cross_level_and_nested_authored_assets_are_tracked():
     tide = deps.dependencies("tide_harbour")
     assert ROOT / "wflevels/tide_harbour/fonts/NotoSansThai-Bold.ttf" in tide

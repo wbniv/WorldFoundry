@@ -54,6 +54,17 @@ explicit actor settings. Desktop evidence is
 [recorded here](diagnostics/baseline/default/README.md); Chromecast acceptance
 and integration into the main CD remain pending.
 
+When starting a level, document its build dependency tree alongside the level:
+identify authored assets, imported generator and shared modules, scripts,
+schemas, tools and options; show the generated intermediates, level and bundle
+that each produces. Use that map to wire the incremental build before adding
+the level to an APK. Keep it current whenever a dependency or output changes.
+Check that an unchanged build does no rebuilding, that changing an input
+rebuilds its dependants, and that unrelated assets do not. Distinguish files a
+generator writes and then reads from authored inputs. For the existing
+screensaver graph and clock generated-asset declarations, see the
+[build HOWTO](howto/rebuild-aquarium-and-clocks.md#incremental-builds).
+
 
 Three documents to keep open while building any level. They cover
 "what actors are available," "what a finished port looks like," and

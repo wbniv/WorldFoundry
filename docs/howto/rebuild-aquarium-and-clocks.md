@@ -79,6 +79,10 @@ the roster and its bundle.
 Clock settings capability JSON has its own node: a missing or changed file,
 or a change to its generator, can be repaired without rebuilding the Blender
 scene. A missing or damaged actor map requires rebuilding its clock.
+When a clock generator writes an asset before reading it back, list its path
+relative to the clock directory in `generated-assets.txt` (one path per line).
+The dependency scanner treats those paths as generated files, while tracking
+the manifest and the authored inputs used to create them.
 
 Aquarium, Clocks, Seahorse, Planted and Advent level nodes track the compiled schemas
 for their exported object classes, together with the shared Actor, LevelObj and

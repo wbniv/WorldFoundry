@@ -50,6 +50,18 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
         raise ValueError(f"clock source discovery has not been audited: {clock}")
     directory = root / "wflevels" / clock
     result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags"}
+    generated_manifest = directory / "generated-assets.txt"
+    generated = set()
+    if generated_manifest.exists():
+        result.add(generated_manifest)
+        for line in generated_manifest.read_text().splitlines():
+            name = line.strip()
+            if not name or name.startswith("#"):
+                continue
+            path = Path(name)
+            if path.is_absolute() or ".." in path.parts:
+                raise ValueError(f"{generated_manifest}: invalid generated asset {name!r}")
+            generated.add(directory / path)
     pending = [directory / name for name in ENTRYPOINTS[clock]]
     while pending:
         path = pending.pop()
@@ -90,13 +102,12 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
                     continue
                 candidate = root / value if value.startswith("wflevels/") else directory / value
                 # Generator output metadata is written, not read, during the build.
-                if candidate.name in {"actor-map.json", clock + ".blend"} or (
-                        clock == "monastery_village" and candidate.name == "yak-index.png"):
+                if candidate.name in {"actor-map.json", clock + ".blend"} or candidate in generated:
                     continue
                 # Assets such as the Thai font may live in a subdirectory even
                 # when the filename is a separate literal in a Path expression.
                 matches = list(directory.rglob(value)) if "/" not in value else []
-                result.update(matches or [candidate])
+                result.update(path for path in (matches or [candidate]) if path not in generated)
     return sorted(result)
 
 
