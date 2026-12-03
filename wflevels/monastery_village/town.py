@@ -58,6 +58,58 @@ def cone(m, cx, cy, z0, z1, r0, r1, color, sides=12):
         m.face([lo[i], lo[j], hi[j], hi[i]], color)
 
 
+def tower_crown(m, tx0, ty0, tx1, ty1, z0):
+    """The gate tower's gilded crown, after the concept art: a broad eave sloping up from the tower's top with its four
+    corners turned up, a short drum, a squat onion dome (14 segments, 7 rings, a lathe profile) and a slim spire with a
+    ball. Elliptical in plan, to fit the tower's oblong top. Returns the lathe profile ((radius factor, height above the
+    roof deck) per ring, the drum's two first) and the spire's top, for tests/test_monastery_tower_crown.py."""
+    cx, cy = (tx0 + tx1) / 2, (ty0 + ty1) / 2
+    hx, hy = (tx1 - tx0) / 2, (ty1 - ty0) / 2
+    # the eave: an oblong skirt from 0.7 m beyond the walls up to the drum's footing, its corners lifted 0.35 m, with a
+    # 0.3 m gilded fascia round its edge
+    out = [(-hx - .7, -hy - .7), (hx + .7, -hy - .7), (hx + .7, hy + .7), (-hx - .7, hy + .7)]
+    inn = [(-hx + .5, -hy + .5), (hx - .5, -hy + .5), (hx - .5, hy - .5), (-hx + .5, hy - .5)]
+    lo = [(cx + u, cy + v, z0 + .35) for u, v in out]                 # the turned-up corners
+    mid = []                                                             # the eave's edge between them, lower
+    for i in range(4):
+        a, b = out[i], out[(i + 1) % 4]
+        mid.append((cx + (a[0] + b[0]) / 2, cy + (a[1] + b[1]) / 2, z0 + .05))
+    up = [(cx + u, cy + v, z0 + .75) for u, v in inn]
+    m.face([(cx + u, cy + v, z0 - .25) for u, v in reversed(out)], 'darkred')    # the eave's soffit, in shadow
+    for i in range(4):                                                   # a gilded fascia: what the cameras below see
+        j = (i + 1) % 4
+        for p, q in ((lo[i], mid[i]), (mid[i], lo[j])):
+            m.face([(p[0], p[1], z0 - .25), (q[0], q[1], z0 - .25), q, p], 'gold')
+    for i in range(4):
+        j = (i + 1) % 4
+        m.face([lo[i], mid[i], up[i]], 'gold')
+        m.face([mid[i], lo[j], up[j]], 'gold')
+        m.face([mid[i], up[j], up[i]], 'gold')
+    m.face(up, 'gold')                                                   # the roof deck under the drum
+    # the drum and the dome: one lathe, elliptical in plan
+    rx, ry = min(hx - 1.2, 3.0), min(hy - .45, 2.2)
+    seg = 14
+    prof = [(1.0, 0.0), (1.0, .45)]                                      # (radius factor, height above the deck): the drum
+    rings = 7
+    hd = 2.3                                                            # the dome's height
+    for k in range(1, rings + 1):
+        t = k / rings * math.pi / 2
+        r = math.cos(t) * (1 + .3 * math.sin(2 * t))                   # a squat onion: swells past the drum, then closes
+        prof.append((max(r, .06), .45 + hd * math.sin(t)))
+    zd = z0 + .75
+    loops = [[(cx + rx * f * math.cos(TAU * i / seg), cy + ry * f * math.sin(TAU * i / seg), zd + h) for i in range(seg)]
+             for f, h in prof]
+    for a, b in zip(loops, loops[1:]):
+        for i in range(seg):
+            j = (i + 1) % seg
+            m.face([a[i], a[j], b[j], b[i]], 'gold')
+    m.face(loops[-1], 'gold')
+    top = zd + prof[-1][1]
+    cone(m, cx, cy, top, top + .6, .14, .04, 'gold', 8)                 # the spire: its tip stays inside the Still view
+    ellipsoid(m, (cx, cy, top + .36), (.16, .16, .16), 'gold', 8, 5)      # its ball
+    return prof, top + .6
+
+
 def along_x(m, x0, x1, y, z, r0, r1, color, sides=10):
     """A tapering tube along x from radius r0 at x0 to r1 at x1."""
     lo = [(x0, y + r0 * math.cos(TAU * i / sides), z + r0 * math.sin(TAU * i / sides)) for i in range(sides)]
@@ -351,9 +403,7 @@ def monastery(t):
     tx0, ty0, tx1, ty1 = L.TOWER
     base = z + 7.6
     box(m, tx0, ty0, base, tx1, ty1, base + 9.6, 'darkred')
-    box(m, tx0 - .6, ty0 - .6, base + 9.6, tx1 + .6, ty1 + .6, base + 10.5, 'gold')
-    box(m, tx0 + .4, ty0 + .4, base + 10.5, tx1 - .4, ty1 - .4, base + 11.6, 'gold')
-    ellipsoid(m, ((tx0 + tx1) / 2, (ty0 + ty1) / 2, base + 12.2), (.7, .7, 1.1), 'gold', 8, 5)
+    tower_crown(m, tx0, ty0, tx1, ty1, base + 9.6)          # was two gold boxes and a ball; a dome as in the concept (Will)
     for sx in (x0 - .5, x1 + .5):
         for sy in (y0 - .4, y1 + .4):
             ellipsoid(m, (sx, sy, z + 6.2), (.3, .3, .5), 'gold', 8, 4)

@@ -428,6 +428,40 @@ Will, 2026‑12‑03: "have we verified that the clock and dancers are visible (
 - **No xfail.** The strict-xfail marker is gone; the test now passes.
 - **Negative control.** `test_the_show_check_can_fail`: a synthetic wheel put on a clear line to the dial must be reported, and moving the camera 40 m back must break the size rule.
 
+## The gate tower's crown: a dome
+
+Will, 2026‑12‑03: "the top of the clock should be more like a dome, like the concept art, not a stack of 2 blocks".
+
+[![The gate tower's top before (two gold blocks and a ball) and after (eave, drum, onion dome, spire): the :15 shot, the Still view by day and at 21:40, and the Still view enlarged](2026-12-03-gompa-layout-and-paths/engine-tower-top.png)](2026-12-03-gompa-layout-and-paths/engine-tower-top.png)
+
+`town.tower_crown()` replaces the two gold boxes and the ball on the gate tower (`town.py`). The tower's footprint, its dark-red body and the dial are unchanged. From the tower's top (z 35.2) up:
+
+| Part | Shape | Height (z) |
+|---|---|---|
+| Eave | an oblong gilded skirt 0.7 m beyond the walls (the old eave box was 0.6 m), sloping up to the drum. Its four corners turn up 0.35 m. A 0.3 m gilded fascia runs round its edge, the face the cameras below see; the soffit is dark red | edge 34.95–35.25, corners to 35.55, deck 35.95 |
+| Drum | elliptical in plan to fit the oblong top: 3.0 × 2.2 m half-axes, 14 segments | 35.95–36.40 |
+| Dome | a squat onion, a lathe of 7 rings × 14 segments. It swells to 1.11 × the drum at 1.0 m up, then closes smoothly to a point (radius factor per ring 1.10, 1.11, 1.01, 0.81, 0.54, 0.25, 0.06) | 36.40–38.70 |
+| Spire | a slim cone (0.14 m to 0.04 m) with a 0.16 m ball | 38.70–39.30 |
+
+- **Height.** The new top is 39.3, 0.4 m above the old finial's 38.9. In the Still view the spire's tip is 2.5 px inside the 720 px frame; the old finial was 9 px inside. A taller first try (top 39.8) put the tip outside the frame, so the dome was lowered.
+- **Cost.** 360 triangles for the crown, against 88 for the old boxes and ball. The town goes from 90 368 to 90 640 triangles, all gold, one material.
+- **Unchanged.** Sightlines and clearance are as before: mockup check 16 still passes (its solids are the mockup's own, which keep the old top), the yak head clearance is 1.80 m and the Journey 1.34 m. The dial is still 10.6 % in the Still view (selftest) and 11.7 % in check 12.
+- **What the frames show.** In the :15 shot the crown reads as a gilded eave under a rounded golden dome. In the Still view, by day and at 21:40, it is a small golden dome on the tower; the spire is about 2 px wide at that distance.
+- **The test.** [`tests/test_monastery_tower_crown.py`](../../tests/test_monastery_tower_crown.py) checks four things. The dome is rounded: at least 6 rings, swelling past the drum, then closing smoothly to a point. It keeps within the tower's footprint plus the eave and not below the eave's fascia. Its top is within −0.5 to +1.0 m of the old one. It stays in the Still view and costs 150–450 triangles.
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q -p no:cacheprovider -rxX tests/test_monastery_tower_crown.py tests/test_monastery_props_on_ground.py tests/test_monastery_layout.py tests/test_monastery_village.py'
+    ........................................................................ [ 91%]
+    .......                                                                  [100%]
+    79 passed in 752.18s (0:12:32)
+    $ scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py
+    5599 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    $ bash wflevels/monastery_village/build.sh          # the Blender container
+    Yak head clearance: 1.80 m from the camera at its closest (hour 12, 1.2 s); near plane 1.0 m
+    Journey clearance: 1.34 m minimum eye distance; 42642 near-plane samples clear
+    Cloudgate Gompa: 683 actors, 90640 town triangles
+    ```
+
 ## Verification
 
 1. Build the mockup and run its checks: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py`. Expect fourteen PASS lines and exit 0.
