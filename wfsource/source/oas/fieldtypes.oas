@@ -13,6 +13,7 @@ TYPEENTRYINT32(int-readonly,Current count,0,99,7,"",SHOW_AS_NUMBER,"")
 GROUP_START(Lighting)
 TYPEENTRYINT32(int-help,Intensity,0,100,75,"",SHOW_AS_NUMBER|SHOW_AS_LIVE,"How bright the lights are; 0 is off.")
 GROUP_STOP()
+TYPEENTRYINT32(int-slider-stepped,Stepped,0,100,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"",stepUp=>5,stepDown=>2)
 PROPERTY_SHEET_FOOTER
 PROPERTY_SHEET_HEADER(Choices,0)
 TYPEENTRYINT32(enum-default,Mode,0,2,0,"Calm|Lively|Stormy",SHOW_AS_N_A|SHOW_AS_LIVE,"")

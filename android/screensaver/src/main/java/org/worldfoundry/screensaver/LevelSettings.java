@@ -77,7 +77,9 @@ final class LevelSettings {
             out.add(new LevelSettingField(s.getString("key"), s.getString("label"), s.getString("type"),
                     s.getString("value"),
                     s.has("minimum") ? Long.parseLong(s.getString("minimum")) : 0L,
-                    s.has("maximum") ? Long.parseLong(s.getString("maximum")) : 0L, ids, labels));
+                    s.has("maximum") ? Long.parseLong(s.getString("maximum")) : 0L, ids, labels,
+                    s.has("stepUp") ? Long.parseLong(s.getString("stepUp")) : 1L,
+                    s.has("stepDown") ? Long.parseLong(s.getString("stepDown")) : 1L));
         }
         return out;
     }
@@ -157,6 +159,9 @@ final class LevelSettings {
             } else if (LevelSettingField.INTEGER.equals(field.type)) {
                 entry.put("minimum", Long.toString(field.minimum)).put("maximum", Long.toString(field.maximum));
             }   // a boolean has neither options nor a range
+            // Slider steps pass through only when given (not 1), like the capabilities asset.
+            if (field.stepUp != 1) entry.put("stepUp", Long.toString(field.stepUp));
+            if (field.stepDown != 1) entry.put("stepDown", Long.toString(field.stepDown));
             out.put(entry);
         }
         return out;

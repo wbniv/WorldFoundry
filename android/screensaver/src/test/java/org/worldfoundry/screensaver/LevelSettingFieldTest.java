@@ -81,8 +81,21 @@ public final class LevelSettingFieldTest {
             check(rejects(seed, bad), "seed rejects '" + bad + "'");
         }
 
+        // Slider steps (docs/plans/2026-12-03-slider-up-down-steps.md): 1 unless the asset gives them.
+        check(seed.stepUp == 1 && seed.stepDown == 1, "steps default to 1");
+        LevelSettingField wheels = new LevelSettingField("Prayer wheels", "Prayer wheels", "integer", "108", 0, 500,
+                none, none, 5, 2);
+        check(wheels.stepUp == 5 && wheels.stepDown == 2 && wheels.validate("113").equals("113"), "steps carried");
+
         // The constructor refuses what it cannot serve.
         boolean refused = false;
+        try {
+            new LevelSettingField("X", "X", "integer", "0", 0, 9, none, none, 0, 1);
+        } catch (IllegalArgumentException expected) {
+            refused = true;
+        }
+        check(refused, "step below 1 refused");
+        refused = false;
         try {
             new LevelSettingField("X", "X", "text", "", 0, 0, none, none);
         } catch (IllegalArgumentException expected) {

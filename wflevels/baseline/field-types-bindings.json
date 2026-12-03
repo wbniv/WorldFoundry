@@ -33,6 +33,9 @@
     "int-help": {
       "id": 25
     },
+    "int-slider-stepped": {
+      "id": 28
+    },
     "enum-default": {
       "id": 8
     },

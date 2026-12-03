@@ -59,7 +59,8 @@ void run(const char* oadPath){
 
     const auto oad=read(oadPath);
     auto unpatched=build(oad,40,{});
-    for(const auto& f:unpatched.fields)assert(f.stepUp==1&&f.stepDown==1);
+    // int-slider-stepped is compiled with stepUp=>5,stepDown=>2 (field_types.py); every other field has none.
+    for(const auto& f:unpatched.fields)assert(f.key=="int-slider-stepped"?f.stepUp==5&&f.stepDown==2&&f.defaultValue==7:f.stepUp==1&&f.stepDown==1);
     auto object=build(oad,41,{{"int-slider",0,500,108,5,5},{"float-slider",0,65536,42598,8192,0},{"enum-slider",0,3,1,2,0}});
     // Read through wf_attr_oad_visit and the adapter: resolved steps and the default.
     {const auto& w=field(object,"int-slider");assert(w.stepUp==5&&w.stepDown==5&&w.defaultValue==108&&w.maximum==500);}
@@ -77,6 +78,10 @@ void run(const char* oadPath){
     // 1 again, through the form: an unstepped slider moves by exactly 1.
     assert(form.begin(registry,40));focus(form,"int-slider");
     assert(form.value()=="65");form.change(+1);assert(form.value()=="66");form.change(-1);form.change(-1);assert(form.value()=="64");
+    // The compiled stepped field: 7, 12, 17 on Right and 17, 15 on Left (verification step 5's sequence).
+    focus(form,"int-slider-stepped");assert(form.value()=="7");
+    form.change(+1);assert(form.value()=="12");form.change(+1);assert(form.value()=="17");form.change(-1);assert(form.value()=="15");
+    assert(wfprops::stepHint(*form.field())=="Left: \u22122   Right: +5");
     form.edit.cancel();
     assert(form.begin(registry,41));focus(form,"int-slider");const uint32_t wheels=form.field()->id;
     // 3: the default is on both lattices; Right walks 108, 113, ... and the key path is the same.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 1700" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 1880" role="img" aria-labelledby="title desc">
 <title id="title">All sensible touch settings examples</title>
 <desc id="desc">Gallery of field presentations and edge cases from the table in the plan.</desc>
 <style>text{font-family:Arial,sans-serif}.title{font-size:23px;font-weight:bold;fill:#243f2e}.id{font-size:16px;font-weight:bold;fill:#f1f5ec}.meta{font-size:13px;fill:#b8cebd}.value{font-size:17px;fill:#f4f6ee}.selectedtext{font-size:17px;fill:#173222}.muted{font-size:16px;fill:#b8cebd}.card{fill:#142c20;stroke:#588168;stroke-width:2}.new{fill:#f4d990}.old{fill:#aad7af}</style>
@@ -153,16 +153,22 @@
 <text class="meta" x="36" y="1573">Lighting / Intensity · 75</text>
 <text x="38" y="1597" class="meta">Lighting · controls scene brightness</text><rect x="38" y="1600" width="290" height="27" rx="5" fill="#335b3e"/><text x="50" y="1620" class="value">Intensity: 75</text>
 <text class="meta" x="36" y="1642">Group heading and help below row · current presentation</text></g>
-<g data-example="action"><rect class="card" x="400" y="1498" width="355" height="158" rx="12"/>
-<text class="id" x="416" y="1526">action</text>
-<text class="meta" x="416" y="1549">Action · N_A (0)</text>
-<text class="meta" x="416" y="1573">Regenerate tank</text>
-<rect x="418" y="1584" width="290" height="39" rx="7" fill="#447a51"/><text x="434" y="1611" class="value">Regenerate tank  →</text>
-<text class="meta" x="416" y="1642">Run action after tap · current presentation</text></g>
-<g data-example="spacer"><rect class="card" x="780" y="1498" width="355" height="158" rx="12"/>
-<text class="id" x="796" y="1526">spacer</text>
-<text class="meta" x="796" y="1549">Spacer · N_A (0)</text>
-<text class="meta" x="796" y="1573">Section gap</text>
-<line x1="798" y1="1602" x2="1088" y2="1602" stroke="#72917b" stroke-dasharray="5 5"/>
-<text class="meta" x="796" y="1642">No hit target · current presentation</text></g>
+<g data-example="int-slider-stepped"><rect class="card" x="400" y="1498" width="355" height="158" rx="12"/>
+<text class="id" x="416" y="1526">int-slider-stepped</text>
+<text class="meta" x="416" y="1549">Int + steps · SLIDER (2)</text>
+<text class="meta" x="416" y="1573">Stepped · 7 / 100</text>
+<line x1="418" y1="1602" x2="708" y2="1602" stroke="#8fb99b" stroke-width="5"/><circle cx="588" cy="1602" r="12" fill="#f1d487"/>
+<text class="meta" x="416" y="1642">Drag or tap track (the TV steps +5 / −2) · current presentation</text></g>
+<g data-example="action"><rect class="card" x="780" y="1498" width="355" height="158" rx="12"/>
+<text class="id" x="796" y="1526">action</text>
+<text class="meta" x="796" y="1549">Action · N_A (0)</text>
+<text class="meta" x="796" y="1573">Regenerate tank</text>
+<rect x="798" y="1584" width="290" height="39" rx="7" fill="#447a51"/><text x="814" y="1611" class="value">Regenerate tank  →</text>
+<text class="meta" x="796" y="1642">Run action after tap · current presentation</text></g>
+<g data-example="spacer"><rect class="card" x="20" y="1678" width="355" height="158" rx="12"/>
+<text class="id" x="36" y="1706">spacer</text>
+<text class="meta" x="36" y="1729">Spacer · N_A (0)</text>
+<text class="meta" x="36" y="1753">Section gap</text>
+<line x1="38" y1="1782" x2="328" y2="1782" stroke="#72917b" stroke-dasharray="5 5"/>
+<text class="meta" x="36" y="1822">No hit target · current presentation</text></g>
 </svg>

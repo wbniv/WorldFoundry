@@ -27,9 +27,22 @@ final class LevelSettingField {
     final long maximum;
     final List<String> optionIds;
     final List<String> optionLabels;
+    /**
+     * How far the TV form's Right and Left move this slider, from the asset's optional
+     * "stepUp"/"stepDown" (docs/plans/2026-12-03-slider-up-down-steps.md); 1 when absent.
+     * Carried through to the coordinator; nothing on Android steps by them yet.
+     */
+    final long stepUp;
+    final long stepDown;
 
     LevelSettingField(String key, String label, String type, String defaultValue,
                       long minimum, long maximum, List<String> optionIds, List<String> optionLabels) {
+        this(key, label, type, defaultValue, minimum, maximum, optionIds, optionLabels, 1, 1);
+    }
+
+    LevelSettingField(String key, String label, String type, String defaultValue,
+                      long minimum, long maximum, List<String> optionIds, List<String> optionLabels,
+                      long stepUp, long stepDown) {
         if (!CHOICE.equals(type) && !INTEGER.equals(type) && !BOOLEAN.equals(type)) {
             throw new IllegalArgumentException("Unsupported setting type " + type);
         }
@@ -44,6 +57,11 @@ final class LevelSettingField {
         this.maximum = maximum;
         this.optionIds = Collections.unmodifiableList(new ArrayList<>(optionIds));
         this.optionLabels = Collections.unmodifiableList(new ArrayList<>(optionLabels));
+        if (stepUp < 1 || stepDown < 1) {
+            throw new IllegalArgumentException("Step below 1 for " + key);
+        }
+        this.stepUp = stepUp;
+        this.stepDown = stepDown;
     }
 
     /** "Chocolate-chip stars" becomes "chocolate-chip-stars": letters, digits and hyphens. */

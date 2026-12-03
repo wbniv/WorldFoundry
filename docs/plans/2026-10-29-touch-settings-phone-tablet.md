@@ -69,6 +69,7 @@ The gallery shows every sensible field type and `showAs` pairing in the current 
 | `enum-many` | Enum + 12 options | RADIOBUTTONS (5) | Scrollable choice sheet | Current visual pattern |
 | `enum-long` | Enum + long labels | DROPMENU (4) | Wrapping choice sheet | Current visual pattern |
 | `int-help` | Int + help / group | NUMBER (1) | Group heading and help below row | Current visual pattern |
+| `int-slider-stepped` | Int + steps | SLIDER (2) | Drag or tap track (the TV steps +5 / −2) | Current visual pattern |
 | `action` | Action | N_A (0) | Run action after tap | Current visual pattern |
 | `spacer` | Spacer | N_A (0) | No hit target | Current visual pattern |
 <!-- examples-table:end -->

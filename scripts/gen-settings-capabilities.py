@@ -79,6 +79,11 @@ def capabilities_oad(oad, inherited, actor, type_name, title, excluded=()):
                   field['key'], field['label'], field['help'], field['group'], field['choices'], initial)
         setting = _field(record)
         if setting is not None:
+            # Slider steps (docs/plans/2026-12-03-slider-up-down-steps.md), resolved by the catalog;
+            # only when not 1, so an asset without steps keeps its bytes.
+            for name, step in (("stepUp", field.get("step_up", 1)), ("stepDown", field.get("step_down", 1))):
+                if step != 1:
+                    setting[name] = str(step)
             settings.append(setting)
     return {'schema': 2, 'objects': [{'owner': actor, 'type': type_name, 'title': title, 'settings': settings}]}
 

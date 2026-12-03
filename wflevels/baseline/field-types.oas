@@ -12,6 +12,7 @@ PROPERTY_SHEET_HEADER(Numbers,1)
 GROUP_START(Lighting)
 {4,"int-help",0,100,75,0,"",1,-1,-1,"How bright the lights are; 0 is off.",{0,0,"Intensity","1"},""},
 GROUP_STOP()
+{4,"int-slider-stepped",0,100,7,0,"",2,-1,-1,"",{0,0,"Stepped","1",0,5,2},""},
 PROPERTY_SHEET_FOOTER
 PROPERTY_SHEET_HEADER(Choices,0)
 {4,"enum-default",0,2,0,0,"Calm|Lively|Stormy",0,-1,-1,"",{0,0,"Mode","1"},""},

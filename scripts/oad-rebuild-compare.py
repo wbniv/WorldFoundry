@@ -97,7 +97,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                      formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     parser.add_argument("--expect-changed", action="append", default=[], metavar="STEM",
-                        help="an .oas stem allowed to differ (repeatable)")
+                        help="an .oas stem allowed to differ, hyphens and underscores ignored (repeatable)")
     parser.add_argument("--reference-tree", type=Path,
                         help="build the references with this tree's toolchain and sources")
     parser.add_argument("--keep", type=Path, help="write the rebuilt OADs here instead of a temporary dir")
@@ -147,19 +147,22 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
             results = list(pool.map(one, rels))
 
-        expected = set(args.expect_changed)
+        # A stem matches without its hyphens and underscores, so "fieldtypes" names both the actor
+        # schema (fieldtypes.oas) and the baseline's catalog fixture (field-types.oas).
+        squash = lambda stem: stem.replace("-", "").replace("_", "")
+        expected = {squash(stem) for stem in args.expect_changed}
         failures = 0
         counts: dict[str, int] = {}
         for rel, status, detail in results:
             label = status
-            if status == "changed" and rel.stem in expected:
+            if status == "changed" and squash(rel.stem) in expected:
                 label = "expected"
             elif status in ("changed", "error"):
                 failures += 1
             counts[label] = counts.get(label, 0) + 1
             if label != "same":
                 print(f"{label:9} {rel}: {detail}")
-        unchanged_expected = expected - {rel.stem for rel, status, _ in results if status == "changed"}
+        unchanged_expected = expected - {squash(rel.stem) for rel, status, _ in results if status == "changed"}
         for stem in sorted(unchanged_expected):
             print(f"note      --expect-changed {stem}: it did not change")
         reference = f"OADs built from {args.reference_tree}" if reference_tree else "the committed .oad files"
