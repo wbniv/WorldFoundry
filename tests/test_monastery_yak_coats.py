@@ -39,7 +39,7 @@ def test_indices_stay_in_bank_y_and_in_their_ranges(master):
     fur, fixed = yak_coats.regions()
     assert (index[fur & ~holes] < yak_coats.FIXED).all()
     assert (index[fixed & ~holes] >= yak_coats.FIXED).all()
-    assert not ((index >= yak_coats.SPARE) & (index < yak_coats.FIXED)).any(), "48-95 are spare"
+    assert not ((index >= yak_coats.SPARE) & (index < yak_coats.FIXED)).any(), "48-95 are reserved for per-yak coats"
     assert coat_pal.shape == (yak_coats.N_COAT, 3) and fixed_pal.shape == (yak_coats.N_FIXED, 3)
 
 

@@ -4,8 +4,8 @@ The painted sheet from yaktex.py (the black coat) is quantised once into palette
 palette table (docs/plans/2026-12-03-gompa-yak-coats.md, "Bank layout"; 128-255 are the prayer flags' bank F):
 
     0  - 47    coat     the fur: body, skirt, face and the back of the ear, quantised from the black coat's colours
-    48 - 95    spare    unused by the image; each table repeats the coat colours there (they held a piebald coat's
-                        patches until Will dropped it, 2026-12-03: "rather ugly")
+    48 - 95    reserved for per-yak coats: a second sheet storing its fur indices +48 would show a second coat from the
+                        same table (TODO "Gompa per-yak coats"); until then each table repeats the coat colours there
     96 - 127   fixed    horn, hoof, blanket, brass, rope, eyes and eyelids: the same in every coat
 
 A coat is a recolouring of the 48 coat colours (yak_coats.json): Black is the sheet as painted; the others map each
@@ -31,7 +31,7 @@ if str(HERE) not in sys.path:
 import yaktex  # noqa: E402
 
 BANK = 128                      # bank Y: indices 0..127
-COAT, SPARE, FIXED = 0, 48, 96  # first index of each range
+COAT, SPARE, FIXED = 0, 48, 96  # first index of each range (SPARE: reserved for per-yak coats)
 N_COAT, N_FIXED = 48, 32
 COATS = json.loads((HERE / 'yak_coats.json').read_text())
 COATS.pop('_comment', None)

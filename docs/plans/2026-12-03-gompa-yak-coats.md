@@ -41,9 +41,11 @@ The level has **one** active table (`wfpalette::active()`), shared by every `TEX
 | Bank | Indices | Owner | Contents |
 |---|---|---|---|
 | **Y** | 0–47 | yak coat | the fur's 48 colours |
-| | 48–95 | spare | unused by the image; each table repeats the 48 fur colours here (a dropped piebald coat's patches, below) |
+| | 48–95 | reserved | reserved for per‑yak coats (a second sheet stored at +48); until then each table repeats the 48 fur colours here |
 | | 96–127 | yak fixed | horn, hoof, blanket, brass, rope, eyes, eyelids: the same in every coat |
 | **F** | 128–255 | prayer flags | `flags.flag_bank(set)`: 5 colour banks × 24 levels at 128–247, one bank per colour set (Traditional, Sun‑faded, Pastel, Weathered, Deep dye); 248–255 unused |
+
+**Indices 48–95 are kept for per‑yak coats** (the TODO item "Gompa per‑yak coats"; not built). A second copy of the yak sheet that stores every fur index +48, for example a 512 × 256 sheet for the far herd, would let one table show those yaks in a second coat with no engine change: each table's 48–95 entries then hold that second coat, and the table count becomes first coat × second coat × flag sets (5 × 5 × 5 = 125, within DPLT's 256). Its cost is the second sheet's VRAM: 256 KB at 512 × 256 × 16 bits, which fits the 512 × 384 still free in Room0's corner beside the flags, or 1 MB for a full 1024 × 512 copy, which doesn't.
 
 **Table number = coat × flag sets + flag set.** Each combination gets its own table. Bank Y's entries depend only on the coat and bank F's only on the flag set, so either setting can change without disturbing the other user's colours. With 5 coats and the flags' 5 sets that's 25 tables of 768 bytes (19 KB); DPLT allows 256 tables. `MonasterySettings::update()` takes the number of flag sets as the table count ÷ 5 coats, and stops loudly if the count isn't a multiple of 5. So whichever of the two changes lands first, the C++ needs no edit. Until a flag setting exists, flag set 0 is shown.
 
@@ -51,7 +53,7 @@ The level has **one** active table (`wfpalette::active()`), shared by every `TEX
 flowchart LR
     subgraph T["one DPLT table (256 RGB entries), table = coat × flagSets + flagSet"]
         direction LR
-        Y0["0-47<br/>yak coat"] --- Y1["48-95<br/>spare"] --- Y2["96-127<br/>yak fixed"] --- F["128-255<br/>prayer flags"]
+        Y0["0-47<br/>yak coat"] --- Y1["48-95<br/>reserved: per-yak coats"] --- Y2["96-127<br/>yak fixed"] --- F["128-255<br/>prayer flags"]
     end
     C["Yak coat setting<br/>(Black … Honey)"] -->|picks bank Y colours| Y0
     C --> Y1
@@ -85,7 +87,7 @@ flowchart TD
 
 **The other coats** don't use the Discus's hue/saturation/value rotation. Rotating the hue of a near‑black colour leaves it near black, so that can't make a black yak brown or honey. Instead, each fur colour's luminance is placed on the black coat's root → mid → tip ramp (`yaktex.ROOT`, `MID`, `TIP`) and given the coat's own colour at that point. A coat's `keep` fraction of the colour's own departure from the black ramp (sun‑bleached tips, grey sheen) carries over.
 
-**Piebald is out; White is in.** The first set had a Piebald coat: the black coat with white patches on the belly and socks, a blaze, white skirt locks and flank blotches, all on the 48–95 indices. Will, 2026‑12‑03: "Piebald looks rather ugly. may be accurate, but ugly", and "the others look quite good". So Piebald is gone, its indices are spare, and Black, Brown, Grey and Honey are byte for byte the tables they were (checked against the earlier `monastery-palettes.bin`). The fifth coat is **White**, an all‑over cream‑white coat on the same ramp, with no markings. It is a real Tibetan colouring: the Tianzhu white yak of Gansu is a white breed. A white‑socked black was the other option, but this sheet's UVs share the lower legs with the belly, and the tail with the skirt, so clean small markings can't be isolated without new UVs.
+**Piebald is out; White is in.** The first set had a Piebald coat: the black coat with white patches on the belly and socks, a blaze, white skirt locks and flank blotches, all on the 48–95 indices, which are now reserved (below). Will, 2026‑12‑03: "Piebald looks rather ugly. may be accurate, but ugly", and "the others look quite good". So Piebald is gone, its indices are spare, and Black, Brown, Grey and Honey are byte for byte the tables they were (checked against the earlier `monastery-palettes.bin`). The fifth coat is **White**, an all‑over cream‑white coat on the same ramp, with no markings. It is a real Tibetan colouring: the Tianzhu white yak of Gansu is a white breed. A white‑socked black was the other option, but this sheet's UVs share the lower legs with the belly, and the tail with the skirt, so clean small markings can't be isolated without new UVs.
 
 [![The sheet in each coat, as the engine's table resolves it](2026-12-03-gompa-yak-coats/coat-sheets.png)](2026-12-03-gompa-yak-coats/coat-sheets.png)
 
