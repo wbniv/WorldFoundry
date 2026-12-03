@@ -15,7 +15,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
-from clockexpr import Program, X, absx, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm  # noqa: E402
+from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx  # noqa: E402
 import layout as L  # noqa: E402
 
 TAU = math.tau
@@ -132,9 +132,22 @@ def path_pose(P, tag, s):
     set_(tag + 'h', h)
 
 
-LIFT = .06                      # how high a swinging foot lifts, in metres at scale 1
-GAIT = .07                      # the swing of a yak's legs, in revolutions
-STRIDE = 1.5                    # metres in one gait cycle
+# The yaks' walk (plan docs/plans/2026-12-03-yak-gait-study.md, "Planted hooves"). Each leg is a rigid column pivoting at
+# its hip. In stance (DUTY of the cycle) its hoof stays exactly where it landed: the hoof's offset ahead of the hip falls
+# linearly with the distance walked, so the leg's angle is the arcsine of that offset over the leg's length, and the hip
+# rides at L cos(angle) above the ground (the hoof neither slides nor lifts). In swing the hoof travels back to the front
+# on a cubic whose end slopes match the stance's, so it leaves and meets the ground at ground speed zero, and lifts on a
+# sine-squared arc. The phase is distance over stride, never time, so a hoof stays planted at any speed, however the
+# walk accelerates. Duty factor 0.75 and a 0.70 m stride at size 1 (a 26 degree reach either side of the vertical):
+# measured cattle walk at 0.66 with a 0.45 s swing (Tijssen et al. 2021); our yaks amble at about 0.43 m/s, and at a
+# slower walk the swing keeps its length while the stance grows, so a 1.6 s cycle with a 0.4 s swing.
+DUTY = .75                      # the fraction of the cycle a hoof is on the ground
+STRIDE = .70                    # metres walked in one gait cycle by a yak of size 1 (a yak of size s strides STRIDE * s)
+REACH = DUTY * STRIDE / (2 * L.YAK_HIP)        # sine of the leg's angle at touchdown and lift-off (0.4375: 25.9 degrees)
+LIFT = .06                      # how high a swinging foot lifts, in metres at size 1
+GAIT = .07                      # the swing of a person's legs, in revolutions
+_R = (1 - DUTY) / DUTY          # the swing cubic, from behind (-1) to ahead (+1) with end slopes matching the stance's
+SWING = (-4 - 4 * _R, 6 + 6 * _R, -2 * _R, -1.0)                 # cubic coefficients, highest power first
 YAK_SY = {'F': -.55, 'R': .6}
 
 
@@ -154,23 +167,49 @@ mn_, mx_ = min, max
 WHEEL_S = [wheel_stair_distance(p) for p in L.WHEELS]
 
 
-YAK_LEGS = (('FL', -.3, -.55, 0.0), ('FR', .3, -.55, .5), ('RL', -.3, .6, .75), ('RR', .3, .6, .25))   # tag, x, y, phase lag
-                                                                                                          # (lateral-sequence walk)
+# tag, x, y, touchdown phase: the bovine lateral-sequence walk, each hind foot followed by the fore foot on its side a
+# quarter cycle later (LH, LF, RH, RF)
+YAK_LEGS = (('RL', -.3, .6, 0.0), ('FL', -.3, -.55, .25), ('RR', .3, .6, .5), ('FR', .3, -.55, .75))
 
 
-def yak_legs(P, body, s, bx, by, bz, c, csin, ccos, phase, amp, scale):
-    """Pose a walking yak's four legs about their own hips in a lateral-sequence walk (LF, RH, RF, LH a quarter cycle apart);
-    each foot lifts while it swings forward."""
-    w = P.write
+def rest_stride(distance, s):
+    """The stride, near STRIDE * s, that walks `distance` in a whole number of quarter cycles. A yak that stops after it
+    then stands at a quarter phase, where (DUTY being 3/4) one hoof has just landed and the next not yet lifted: all four
+    are on the ground and none needs to move while it stands."""
+    return distance / (round(distance / (STRIDE * s) * 4) / 4)
+
+
+def leg_pose(cyc, reach=REACH):
+    """Plain-Python twin of yak_legs' leg, for previews and tests: (sine of the hoof's offset ahead of the hip over the
+    leg length, lift over LIFT) at a phase `cyc` (cycles since touchdown)."""
+    cyc %= 1.0
+    if cyc < DUTY:
+        return reach * (1 - 2 * cyc / DUTY), 0.0
+    g = (cyc - DUTY) / (1 - DUTY)
+    a, b, c, d = SWING
+    return reach * (((a * g + b) * g + c) * g + d), (1 - math.cos(TAU * g)) / 2
+
+
+def yak_legs(P, body, s, bx, by, gz, c, csin, ccos, dist, scale, stride=None):
+    """Pose a walking yak's four legs about their own hips (see DUTY): `dist` is how far it has walked (metres; it may run
+    backwards), `gz` the ground under it, `s` its size and `scale` its grow-in (the gait itself ignores the grow-in)."""
+    w, set_ = P.write, P.set
     k = s * scale
+    stride = STRIDE * s if stride is None else stride
+    reach = DUTY * stride / (2 * L.YAK_HIP * s)
+    a3, a2, a1, a0 = SWING
+    set_(f'{body}gp', dist / stride)                                # gait phase, in cycles
     for tag, sx, sy, lag in YAK_LEGS:
         name = f'{body}Legs{tag}'
         w(name, 'x', bx + sx * k * ccos - sy * k * csin)
         w(name, 'y', by + sx * k * csin + sy * k * ccos)
-        cyc = phase - lag
-        swing = -cosr(cyc)                                           # positive while the foot swings forward
-        w(name, 'z', bz + L.YAK_HIP * k + amp * LIFT * k * ite(swing > 0, swing, 0))
-        w(name, 'a', GAIT * amp * sinr(cyc))
+        set_(f'{name}q', frac(P.var(f'{body}gp') - lag))           # cycles since this hoof's touchdown
+        q = P.var(f'{name}q')
+        g = (q - DUTY) / (1 - DUTY)                                  # swing progress, 0 to 1
+        set_(f'{name}r', ite(q < DUTY, reach * (1 - q * (2 / DUTY)), reach * (((a3 * g + a2) * g + a1) * g + a0)))
+        r = P.var(f'{name}r')                                        # the hoof's offset ahead of the hip, over the leg length
+        w(name, 'z', gz + L.YAK_HIP * k * sqrtx(1 - r * r) + ite(q < DUTY, 0, LIFT * k * .5 * (1 - cosr(g))))
+        w(name, 'a', -asinr(r))                                      # a positive pitch swings the hoof back
         w(name, 'c', c)
         for cell in (3040, 3041, 3042):
             w(name, cell, scale)
@@ -187,6 +226,37 @@ def person_legs(P, body, bx, by, bz, c, csin, ccos, phase, amp, scale):
         w(name, 'c', c)
         for cell in (3040, 3041, 3042):
             w(name, cell, scale)
+
+
+def hoof(w, name, s):
+    """World (x, y, z) of a yak leg's hoof sole from a frame's writes: the leg pivots about its hip by its pitch `a`
+    (positive swings the hoof back, towards the tail) and turns with the body's heading `c` (the yak faces local -y)."""
+    k = s * w[name, 3040]
+    a, c = TAU * w[name, 'a'], TAU * w[name, 'c']
+    back = L.YAK_HIP * k * math.sin(a)
+    return (w[name, 'x'] - back * math.sin(c), w[name, 'y'] + back * math.cos(c), w[name, 'z'] - L.YAK_HIP * k * math.cos(a))
+
+
+def planted_slip(body, s, stride, walked, instants, ground):
+    """The fastest a planted hoof moves over the ground (m/s) across `instants` (h, m, s; evenly spaced), the phase taken
+    from the distance walked (`walked(writes)`); planted means more than 2 % of the cycle from touchdown and lift-off.
+    With `ground`, a planted hoof must also be at that height."""
+    worst, prev = 0.0, None
+    for when in instants:
+        w = frame(*when)[0]
+        phase = walked(w) / stride
+        feet = {tag: hoof(w, f'{body}Legs{tag}', s) for tag, *_ in YAK_LEGS}
+        planted = {tag: .02 < (phase - lag) % 1.0 < DUTY - .02 for tag, _, _, lag in YAK_LEGS}
+        t_ = when[0] * 3600 + when[1] * 60 + when[2]
+        if prev is not None:
+            dt = t_ - prev[0]
+            for tag in feet:
+                if planted[tag] and prev[2][tag]:
+                    worst = max(worst, math.dist(feet[tag][:2], prev[1][tag][:2]) / dt)
+                    if ground is not None:
+                        assert abs(feet[tag][2] - ground) < 1e-6, (body, when, tag, feet[tag][2])
+        prev = (t_, feet, planted)
+    return worst
 
 
 def solo(s):
@@ -307,8 +377,8 @@ def program():
     w('Yak0Head', 'x', yx + L.YAK_HEAD_DX)
     w('Yak0Head', 'y', L.YAK_STABLE[1])
     w('Yak0Head', 'z', L.COURT_Z + L.YAK_HEAD_DZ + bob)
-    yak_legs(P, 'Yak0', 1.3, yx, L.YAK_STABLE[1], L.COURT_Z + bob, .75, math.sin(TAU * .75), math.cos(TAU * .75),
-             YAK_OUT * gy / STRIDE, P.var('ywalk'), 1.0)
+    yak_legs(P, 'Yak0', 1.3, yx, L.YAK_STABLE[1], L.COURT_Z, .75, math.sin(TAU * .75), math.cos(TAU * .75),
+             YAK_OUT * gy, 1.0, rest_stride(YAK_OUT, 1.3))
     # the herd grazes: each head dips on its own phase
     for i in range(len(L.HERD)):
         w(f'HerdYak{i}Head', 'a', 0.10 * (0.5 - 0.5 * cosr(t / (32 + 5 * i) + 0.21 * i)))
@@ -343,8 +413,8 @@ def program():
         scale = sm((xe - L.CARAVAN_X0) / 1.6) * (1 - sm((xe - L.CARAVAN_X1 + 1.6) / 1.6))
         set_(f'bx{i}', ite(P.var('dirn') > .5, L.CARAVAN_X0 + L.CARAVAN_X1 - xe, xe))
         by_ = b['y'] + (0.0 if i < L.CARAVAN_YAKS else .6)
-        set_(f'bz{i}', b['z'] + .1 - 4 * b['sag'] * u * (1 - u) - .14 * load * onb
-             + .05 * absx(sinr(sd / 1.1 + i * .35)) * scale)
+        set_(f'gz{i}', b['z'] + .1 - 4 * b['sag'] * u * (1 - u) - .14 * load * onb)       # the deck under it
+        set_(f'bz{i}', P.var(f'gz{i}') + .05 * absx(sinr(sd / 1.1 + i * .35)) * scale)
         set_(f'bc{i}', ite(P.var('dirn') > .5, .75, .25))
         sc_n = mx(scale, .001)
         w(name, 'x', P.var(f'bx{i}'))
@@ -355,8 +425,8 @@ def program():
             w(name, cell, sc_n)
         csn, ccs = sinr(P.var(f'bc{i}')), cosr(P.var(f'bc{i}'))
         if i < L.CARAVAN_YAKS:
-            yak_legs(P, name, 1.0 - .05 * i, P.var(f'bx{i}'), by_, P.var(f'bz{i}'), P.var(f'bc{i}'), csn, ccs,
-                     (sd - i * L.CARAVAN_GAP) / STRIDE, 1.0, sc_n)
+            yak_legs(P, name, 1.0 - .05 * i, P.var(f'bx{i}'), by_, P.var(f'gz{i}'), P.var(f'bc{i}'), csn, ccs,
+                     sd - i * L.CARAVAN_GAP, sc_n)
         else:
             person_legs(P, name, P.var(f'bx{i}'), by_, P.var(f'bz{i}'), P.var(f'bc{i}'), csn, ccs, sd / .9, 1.0, sc_n)
 
@@ -377,8 +447,8 @@ def program():
     w('PackYak', 'c', P.var('pkc'))
     for cell in (3040, 3041, 3042):
         w('PackYak', cell, scale)
-    yak_legs(P, 'PackYak', .9, P.var('pkx'), P.var('pky'), P.var('pkbz'), P.var('pkc'), sinr(P.var('pkc')), cosr(P.var('pkc')),
-             P.var('pks') / STRIDE, P.var('pkmove'), scale)
+    yak_legs(P, 'PackYak', .9, P.var('pkx'), P.var('pky'), P.var('pkz'), P.var('pkc'), sinr(P.var('pkc')), cosr(P.var('pkc')),
+             P.var('pks'), scale, rest_stride(STAIR_LEN, .9))
     for i, (period, start, walk, descending) in enumerate(((7, 100, 38, False), (11, 200, 38, True))):
         cv = f'cv{i}'
         set_(cv, fmod(mday, period) * 60 + sc - start)
@@ -637,7 +707,21 @@ def selftest():
     # a swinging foot lifts, a planted one does not
     rise = [frame(12, 0, i / 10)[0]['Yak0LegsFL', 'z'] - L.COURT_Z for i in range(5, 30)]
     assert max(rise) - min(rise) > .03, (max(rise), min(rise))
-    assert all(frame(12, 0, 30.0)[0][f'Yak0Legs{t}', 'a'] == 0 for t, *_ in YAK_LEGS) and frame(10, 8, 0)[0]['Yak0LegsFL', 'a'] == 0
+    # standing (in its stable, or out for the count) all four hooves are on the ground and keep still
+    for when in ((12, 0, 30.0), (10, 8, 0), (12, 0, 10.0)):
+        stand, later = frame(*when)[0], frame(when[0], when[1], when[2] + 1.5)[0]
+        for t_, *_ in YAK_LEGS:
+            assert abs(hoof(stand, f'Yak0Legs{t_}', 1.3)[2] - L.COURT_Z) < 1e-9, (when, t_)
+            assert math.dist(hoof(stand, f'Yak0Legs{t_}', 1.3), hoof(later, f'Yak0Legs{t_}', 1.3)) < 1e-9, (when, t_)
+    # walking, a hoof on the ground does not slide: the stable yak out and back, and the lead caravan yak on the bridge
+    worst = planted_slip('Yak0', 1.3, rest_stride(YAK_OUT, 1.3), lambda w: L.YAK_STABLE[0] - w['Yak0', 'x'],
+                         [(12, 0, .45 + i / 200) for i in range(500)] + [(12, 0, 19.05 + i / 200) for i in range(680)], L.COURT_Z)
+    assert worst < .01, worst
+    on = next(sec for sec in range(900, 1800) if frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 3040] == 1
+              and frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 'c'] == .25)
+    worst_c = planted_slip('CaravanYak0', 1.0, STRIDE, lambda w: w['CaravanYak0', 'x'] - L.CARAVAN_X0,
+                           [(10, (on + i // 100) // 60, (on + i // 100) % 60 + (i % 100) / 100) for i in range(800)], None)
+    assert worst_c < .01, worst_c
     gap = [abs(frame(10, 30, 3 + i / 20)[0]['CymbalR', 'x'] - frame(10, 30, 3 + i / 20)[0]['CymbalL', 'x']) for i in range(0, 60)]
     assert max(gap) > .7 and min(gap) < .3, (max(gap), min(gap))
     assert frame(10, 8, 0)[0]['MillWheel', 'b'] == frame(10, 8, 0)[0]['WaterWheel', 'b']
@@ -671,7 +755,8 @@ def selftest():
             assert math.dist(prev, cur) < 0.5, (hour, sec, math.dist(prev, cur))
             prev = cur
     print(f'timeline selftest: OK (closest dancers {near:.2f} m; dial {L.dial_fraction() * 100:.1f} % of picture height; '
-          f'camera moves at most {step * 10:.2f} m/s)')
+          f'camera moves at most {step * 10:.2f} m/s; planted hooves slide at most {worst * 1000:.4f} mm/s (stable yak), '
+          f'{worst_c * 1000:.4f} mm/s (caravan))')
 
 
 if __name__ == '__main__':

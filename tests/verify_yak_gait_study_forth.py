@@ -2,7 +2,7 @@
 """Run the yak gait study's director in the engine's real zForth VM and compare every write with gait.py.
 
 No engine, no display: Minute Machine's VM host (tests/verify_minute_machine_forth.py) with this director's tick word.
-Cases: a whole gait cycle frame by frame (25 fps), both lap wraps and the shot change, entry at odd instants, the hour
+Cases: two whole gait cycles frame by frame (25 fps), both lap wraps and the shot change, entry at odd instants, the hour
 rollover; the stacks stay balanced every frame. Plan docs/plans/2026-12-03-yak-gait-study.md (HOWTO T4).
 
     python3 tests/verify_yak_gait_study_forth.py
@@ -27,7 +27,7 @@ AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTAT
 
 
 def cases():
-    out = [10 * 3600 + 7 * 60 + 0.013 + 0.04 * i for i in range(round(gait.CYCLE * 25) + 1)]       # one cycle at 25 fps
+    out = [10 * 3600 + 7 * 60 + 0.013 + 0.04 * i for i in range(round(2 * gait.CYCLE * 25) + 1)]   # two cycles at 25 fps
     for edge in (gait.LAP, 2 * gait.LAP, 125 * 2 * gait.LAP):                                      # lap wraps, the shot change, the hour
         out += [10 * 3600 + edge + d for d in (-0.02, -0.001, 0.001, 0.02)]     # not the instant itself: float32 may round it either way
     out += [9 * 3600 + 59 * 60 + 59.99, 10 * 3600 + 0.0, 23 * 3600 + 59 * 60 + 59.5, 0.0, 13 * 3600 + 31 * 60 + 41.7]

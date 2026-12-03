@@ -89,7 +89,7 @@ def ground_mesh():
     # and the sky box are plain, and the lane's edges run parallel to the walk. Both cameras stand over the lane.
     fx0, fy0, fx1, fy1, top = -19.5, -14.0, 19.5, 44.0, 14.0      # the field and the sky box, inside the room
     x0, x1, y0, y1 = fx0, fx1, -5.0, 2.5
-    cuts = {round(x0 + i * stripe, 6) for i in range(int((x1 - x0) / stripe) + 1)}
+    cuts = {x0, x1} | {round(i * stripe, 6) for i in range(math.ceil(x0 / stripe), math.floor(x1 / stripe) + 1)}      # on the stride markers
     for k in range(-20, 21):
         for e in (k * stride - half_marker, k * stride + half_marker):
             if x0 < e < x1:
