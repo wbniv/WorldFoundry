@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!-- Mockup for docs/plans/2026-12-03-form-hold-to-repeat.md. Self-contained, 1440x900.
+     The repeat rule below is the plan's rule, run frame by frame. Hold a key (or the Hold buttons) to try it.
+     Hash for captures: key=R|L|D, hold=ms, fps, v (Prayer wheels), step, row (focused row), tap=1.
+     window.__set(hash) simulates that hold at that frame rate and resolves after drawing. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: hold to repeat in the Level Settings form</title>
+<style>
+:root{--bg:#070d14;--panel:#152d27;--rail:#203b33;--focus:#4a7f52;--fg:#efeee4;--muted:#a9b3aa;--hint:#f1d48a;--dim:#6f7d74;
+      --note:#93a0bd;--card:#0f1824;--bar:#8aab8a;--fill:#e4efd9;--knob:#efce83}
+*{box-sizing:border-box}
+body{margin:0;width:1440px;height:900px;overflow:hidden;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,"Segoe UI",sans-serif}
+h1{margin:0;padding:16px 28px 2px;font-size:22px}
+p.sub{margin:0;padding:0 28px 10px;color:var(--note);font-size:14px}
+.stage{display:flex;gap:24px;padding:0 28px}
+.tv{width:960px;height:540px;background:#05090e;border:6px solid #1b1f26;border-radius:10px;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#24324a,#05090e 75%)}
+.form{position:absolute;left:46px;top:30px;width:868px;height:478px;background:var(--panel);padding:14px 22px}
+.form h2{margin:0;font-size:23px;font-weight:600}
+.rail{position:absolute;left:18px;top:62px;width:160px}
+.rail div{padding:6px 10px;margin-bottom:6px;font-size:16px}
+.rail div.sel{background:var(--rail)}
+.rail div.focus{outline:2px solid var(--focus)}
+.rail .defaults{margin-top:16px;color:var(--dim)}
+.rows{position:absolute;left:196px;top:62px;right:18px}
+.row{padding:6px 12px;margin-bottom:6px;font-size:16px;height:33px}
+.row.slider{height:68px}
+.row.focus{background:var(--focus)}
+.row .top{display:flex;justify-content:space-between}
+.bar{position:relative;margin:13px 4px 0 4px;height:2px;background:var(--bar)}
+.bar .f{position:absolute;left:0;top:0;bottom:0;background:var(--fill)}
+.bar .k{position:absolute;top:-6px;width:7px;height:14px;margin-left:-3px;background:var(--knob)}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;margin:5px 0 0}
+.help{position:absolute;left:208px;bottom:46px;right:18px;color:var(--muted);font-size:14px}
+.foot{position:absolute;left:22px;right:22px;bottom:14px;display:flex;justify-content:space-between;font-size:14px}
+.foot .h{color:var(--hint);white-space:pre}
+.held{position:absolute;right:20px;top:18px;font-size:13px;color:#cfe3d4;background:rgba(0,0,0,.25);padding:2px 10px;border-radius:4px}
+/* below the TV: the timeline of one hold */
+.tl{width:960px;margin-top:14px;background:var(--card);border:1px solid #23314a;border-radius:10px;padding:10px 16px}
+.tl h4,.card h4{margin:0 0 6px;font-size:12px;color:var(--note);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+canvas{display:block}
+.side{width:400px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid #23314a;border-radius:10px;padding:12px 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+select,input[type=number]{background:#0a121c;color:var(--fg);border:1px solid #2c3b55;border-radius:5px;padding:3px 6px;font:inherit}
+input[type=number]{width:80px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns span{background:#22305a;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:14px;user-select:none}
+.btns span.p{background:#4a7f52}
+table.t{width:100%;border-collapse:collapse}
+table.t td{padding:2px 0;border-top:1px solid #1e2b3e}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<h1>Hold to repeat: a held arrow keeps going</h1>
+<p class="sub">Prayer wheels (0 to 500, default 108). Hold ← → ↓ ↑ on the keyboard, or press and hold a button on the right. One step at once; after 0.4&nbsp;s it repeats 10 a second; after 2&nbsp;s held, 20 a second; it stops at the end, and a repeat never leaves the row.</p>
+<div class="stage">
+ <div>
+  <div class="tv">
+   <div class="scene"></div>
+   <div class="form">
+    <h2>Level Settings</h2>
+    <div class="held" id="held">nothing held</div>
+    <div class="rail" id="rail"><div class="sel">Cloudgate Gompa</div><div>Display</div><div class="defaults">↺ Defaults</div></div>
+    <div class="rows" id="rows"></div>
+    <div class="help" id="help"></div>
+    <div class="foot"><span class="h" id="hint"></span><span>&#8672;&nbsp;&nbsp;Apply / close</span></div>
+   </div>
+  </div>
+  <div class="tl">
+   <h4>This hold: each tick is one step the form took</h4>
+   <canvas id="tl" width="928" height="128"></canvas>
+  </div>
+ </div>
+ <div class="side">
+  <div class="card">
+   <h4>Try it (outside the device)</h4>
+   <div class="grid">
+    <span>Frame rate</span><select id="fps"><option value="60">60 fps</option><option value="30">30 fps</option><option value="15">15 fps</option></select>
+    <span>Prayer wheels step</span><select id="step"><option value="1">1 (no steps declared)</option><option value="5" selected>5 (stepUp=&gt;5)</option></select>
+   </div>
+   <div class="btns">
+    <span data-k="L">◀ Hold Left</span><span data-k="R" class="p">Hold Right ▶</span><span data-k="U">▲ Hold Up</span><span data-k="D">▼ Hold Down</span>
+    <span id="reset">Value 108, focus Prayer wheels</span>
+   </div>
+   <p class="small">Keyboard: hold an arrow key. The browser's own key repeat is ignored; only down and up count, as on the TV.</p>
+  </div>
+  <div class="card">
+   <h4>Holding Right from 108 to 500</h4>
+   <table class="t" id="totals"></table>
+  </div>
+  <div class="card">
+   <h4>What repeats</h4>
+   <table class="t">
+    <tr><td>Left / Right on a value row</td><td class="n">repeats, stops at min / max</td></tr>
+    <tr><td>Up / Down through rows, sections, a list</td><td class="n">repeats, stops at the end</td></tr>
+    <tr><td>Arrows on the number keypad</td><td class="n">repeats, stops at the edge</td></tr>
+    <tr><td>Left into the sections, Right out</td><td class="n">once per press</td></tr>
+    <tr><td>Left closing a list</td><td class="n">once per press</td></tr>
+    <tr><td>A, Back, hold-OK</td><td class="n">never</td></tr>
+   </table>
+  </div>
+  <div class="card">
+   <h4>Last hold</h4>
+   <div id="log" class="small">—</div>
+  </div>
+ </div>
+</div>
+<script>
+// ---------------------------------------------------------------- the plan's rule
+const DELAY = 400, SLOW = 100, FAST = 50, FAST_AFTER = 2000;
+// One direction repeats at a time: the last one pressed. A repeat is due DELAY after the press, then SLOW apart until the
+// button has been held FAST_AFTER, then FAST apart. At most one repeat per frame, and after a slow frame the next repeat
+// is due one interval later, never in a burst.
+function makeRepeater() {
+  return { dir: 0, since: 0, due: 0 };
+}
+function repeatTick(r, buttons, previous, now) {            // returns the bits to act on this frame, and whether they repeat
+  const edge = buttons & ~previous;
+  const dirs = edge & DIRS;
+  if (dirs) { r.dir = dirs & -dirs; r.since = now; r.due = now + DELAY; return { fire: edge, repeat: false }; }
+  if (!(buttons & r.dir)) { r.dir = 0; return { fire: edge, repeat: false }; }
+  if (now < r.due) return { fire: edge, repeat: false };
+  const interval = now - r.since >= FAST_AFTER ? FAST : SLOW;
+  r.due = Math.max(r.due + interval, now - interval + 1) ;
+  if (r.due <= now) r.due = now + interval;
+  return { fire: edge | r.dir, repeat: true };
+}
+// ---------------------------------------------------------------- a small form
+const L = 1, R = 2, U = 4, D = 8, DIRS = 15;
+const ROWS = [
+  { label: 'Camera motion', kind: 'choice', options: ['Journey', 'Still'], v: 0 },
+  { label: 'Window lights', kind: 'choice', options: ['Off', 'On'], v: 1 },
+  { label: 'Snowfall', kind: 'choice', options: ['Winter months', 'On', 'Off'], v: 0 },
+  { label: 'Houses', kind: 'slider', min: 0, max: 24, def: 14, v: 14, step: 1 },
+  { label: 'Prayer wheels', kind: 'slider', min: 0, max: 500, def: 108, v: 108, step: 5,
+    help: 'Number of prayer wheels: the courtyard gallery, the chorten and the kora first, then the village lanes' },
+  { label: 'Cloud sea', kind: 'choice', options: ['Translucent', 'Opaque'], v: 0 },
+];
+const F = { row: 4, rail: false };
+function stepValue(f, dir) {                                  // the slider-steps rule, anchored at the default
+  const s = f.step || 1;
+  let n = dir > 0 ? f.def + (Math.floor((f.v - f.def) / s) + 1) * s : f.def + (Math.ceil((f.v - f.def) / s) - 1) * s;
+  return Math.max(f.min, Math.min(f.max, n));
+}
+function act(fire, repeat) {                                  // Form::input, with the repeat guard on mode changes
+  const f = ROWS[F.row];
+  if (!F.rail && (fire & (L | R))) {
+    if (f.kind === 'slider') { f.v = stepValue(f, fire & R ? 1 : -1); return 'value'; }
+    const n = f.v + (fire & R ? 1 : -1);
+    if (n >= 0 && n < f.options.length) f.v = n;
+    return 'value';
+  }
+  if (fire & (U | D)) { F.row = Math.max(0, Math.min(ROWS.length - 1, F.row + (fire & D ? 1 : -1))); return 'row'; }
+  if ((fire & L) && !repeat) { F.rail = true; return 'rail'; }
+  if ((fire & R) && !repeat) { F.rail = false; return 'rows'; }
+  return 'none';
+}
+// ---------------------------------------------------------------- drawing
+function draw(hold) {
+  document.getElementById('rows').innerHTML = ROWS.map((f, i) => {
+    const foc = !F.rail && i === F.row ? ' focus' : '';
+    if (f.kind === 'slider') {
+      const pc = (f.v - f.min) / (f.max - f.min) * 100;
+      return `<div class="row slider${foc}"><div class="top"><span>${f.label}</span><span>${f.v}</span></div>`
+        + `<div class="bar"><div class="f" style="width:${pc}%"></div><div class="k" style="left:${pc}%"></div></div>`
+        + `<div class="ends"><span>${f.min}</span><span>${f.max}</span></div></div>`;
+    }
+    return `<div class="row${foc}"><div class="top"><span>${f.label}: ${f.options[f.v]}</span></div></div>`;
+  }).join('');
+  document.querySelector('#rail div').className = 'sel' + (F.rail ? ' focus' : '');
+  const f = ROWS[F.row];
+  document.getElementById('help').textContent = f.help || '';
+  const s = f.kind === 'slider' ? (f.step || 1) : 1;
+  document.getElementById('hint').textContent = F.rail ? 'Up / down: select   Right: rows'
+    : s === 1 ? 'Up / down: select   Left / right: change' : `Up / down: select   Left: −${s}   Right: +${s}`;
+  document.getElementById('held').textContent = hold && hold.key ? `${hold.name} held ${(hold.ms / 1000).toFixed(1)} s · ${hold.fires.length} steps` : 'nothing held';
+  drawTimeline(hold);
+}
+function drawTimeline(hold) {
+  const c = document.getElementById('tl'), g = c.getContext('2d');
+  const W = c.width, H = c.height, span = Math.max(3000, hold ? Math.ceil((hold.ms + 300) / 1000) * 1000 : 3000);
+  const x = t => 30 + (W - 50) * t / span;
+  g.fillStyle = '#0f1824'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(80,110,160,.18)'; g.fillRect(x(0), 18, x(DELAY) - x(0), 64);
+  g.fillStyle = 'rgba(74,127,82,.18)'; g.fillRect(x(DELAY), 18, x(FAST_AFTER) - x(DELAY), 64);
+  g.fillStyle = 'rgba(241,212,138,.14)'; g.fillRect(x(FAST_AFTER), 18, x(span) - x(FAST_AFTER), 64);
+  g.font = '12px system-ui'; g.fillStyle = '#93a0bd';
+  g.fillText('delay', x(0) + 4, 32); g.fillText('10 a second', x(DELAY) + 4, 32); g.fillText('20 a second', x(FAST_AFTER) + 4, 32);
+  g.strokeStyle = '#3a4a66'; g.beginPath(); g.moveTo(x(0), 82.5); g.lineTo(x(span), 82.5); g.stroke();
+  for (let t = 0; t <= span; t += 500) {
+    g.fillStyle = '#93a0bd'; g.fillText(t % 1000 === 0 ? `${t / 1000} s` : '', x(t) - 6, 100);
+    g.fillStyle = '#3a4a66'; g.fillRect(x(t), 82, 1, t % 1000 === 0 ? 8 : 4);
+  }
+  if (!hold) return;
+  g.fillStyle = 'rgba(239,238,228,.25)'; g.fillRect(x(0), 106, x(hold.ms) - x(0), 6);
+  g.fillStyle = '#93a0bd'; g.fillText('held', x(0), 124);
+  for (const fr of hold.fires) {
+    g.fillStyle = fr.changed ? '#e4efd9' : '#7a4a44';
+    g.fillRect(x(fr.t) - 1, fr.repeat ? 48 : 40, 2, fr.repeat ? 30 : 38);
+  }
+}
+// ---------------------------------------------------------------- simulation, used for both captures and live holds
+const KEYS = { L, R, U, D }, NAMES = { L: 'Left', R: 'Right', U: 'Up', D: 'Down' };
+function simulate(key, ms, fps, tap) {
+  const r = makeRepeater(), frame = 1000 / fps, bit = KEYS[key];
+  const hold = { key, name: NAMES[key], ms, fires: [] };
+  let prev = 0;
+  for (let k = 0, t = 0; t <= ms + frame; k++, t = k * frame) {
+    const buttons = t < ms ? bit : 0;
+    const out = repeatTick(r, buttons, prev, t);
+    prev = buttons;
+    if (out.fire) { const before = snapshot(); const what = act(out.fire, out.repeat); hold.fires.push({ t, repeat: out.repeat, changed: snapshot() !== before, what }); }
+  }
+  hold.ms = Math.min(ms, hold.ms);
+  return hold;
+}
+const snapshot = () => JSON.stringify([F.row, F.rail, ROWS.map(f => f.v)]);
+function log(hold) {
+  const steps = hold.fires.filter(f => f.changed).length, last = hold.fires[hold.fires.length - 1];
+  const stopped = hold.fires.filter(f => !f.changed).length;
+  document.getElementById('log').innerHTML = `${hold.name} held ${(hold.ms / 1000).toFixed(2)} s at ${S.fps} fps: `
+    + `${steps} step${steps === 1 ? '' : 's'}${stopped ? `, then ${stopped} repeat${stopped === 1 ? '' : 's'} at the end stop changed nothing` : ''}. `
+    + `Value ${ROWS[4].v}, focus ${F.rail ? 'the sections' : ROWS[F.row].label}.`;
+}
+function totals() {                                            // how long Right must be held for 108 -> 500
+  const rows = [];
+  for (const step of [1, 5]) for (const fps of [60, 30, 15]) {
+    const save = snapshot(); const keep = ROWS[4].step;
+    ROWS[4].step = step; ROWS[4].v = 108; F.row = 4; F.rail = false;
+    const r = makeRepeater(), frame = 1000 / fps; let prev = 0, t = 0, k = 0;
+    while (ROWS[4].v < 500 && t < 60000) { const out = repeatTick(r, R, prev, t); prev = R; if (out.fire) act(out.fire, out.repeat); k++; t = k * frame; }
+    rows.push(`<tr><td>step ${step}, ${fps} fps</td><td class="n">${(t / 1000).toFixed(1)} s</td></tr>`);
+    const [row, rail, vals] = JSON.parse(save); F.row = row; F.rail = rail; ROWS.forEach((f, i) => f.v = vals[i]); ROWS[4].step = keep;
+  }
+  document.getElementById('totals').innerHTML = rows.join('') + '<tr><td>step 1, pressing 392 times</td><td class="n">392 presses</td></tr>';
+}
+// ---------------------------------------------------------------- live: real holds, a real frame clock
+const S = { fps: 60 };
+let live = null;
+function startHold(key) {
+  if (live) return;
+  live = { key, r: makeRepeater(), prev: 0, t0: performance.now(), last: -1, hold: { key, name: NAMES[key], ms: 0, fires: [] }, down: true };
+  requestAnimationFrame(frameLoop);
+}
+function stopHold() { if (live) live.down = false; }
+function frameLoop(ts) {
+  if (!live) return;
+  const t = ts - live.t0, frame = 1000 / S.fps;
+  if (live.last >= 0 && t - live.last < frame - 1) { requestAnimationFrame(frameLoop); return; }
+  live.last = t;
+  const buttons = live.down ? KEYS[live.key] : 0;
+  const out = repeatTick(live.r, buttons, live.prev, t);
+  live.prev = buttons;
+  if (out.fire) { const before = snapshot(); const what = act(out.fire, out.repeat); live.hold.fires.push({ t, repeat: out.repeat, changed: snapshot() !== before, what }); }
+  if (live.down) live.hold.ms = t;
+  draw(live.hold);
+  if (!live.down) { log(live.hold); live = null; return; }
+  requestAnimationFrame(frameLoop);
+}
+const KEYMAP = { ArrowLeft: 'L', ArrowRight: 'R', ArrowUp: 'U', ArrowDown: 'D' };
+window.addEventListener('keydown', e => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); if (!e.repeat) startHold(k); });
+window.addEventListener('keyup', e => { if (KEYMAP[e.key]) stopHold(); });
+document.querySelectorAll('[data-k]').forEach(b => {
+  b.addEventListener('mousedown', () => startHold(b.dataset.k));
+  b.addEventListener('mouseup', stopHold); b.addEventListener('mouseleave', stopHold);
+});
+document.getElementById('reset').onclick = () => { ROWS[4].v = 108; F.row = 4; F.rail = false; draw(null); };
+document.getElementById('fps').onchange = e => { S.fps = +e.target.value; };
+document.getElementById('step').onchange = e => { ROWS[4].step = +e.target.value; totals(); draw(null); };
+// ---------------------------------------------------------------- captures
+window.__set = hash => {
+  const h = new URLSearchParams(hash.replace(/^#/, ''));
+  S.fps = +(h.get('fps') || 60); document.getElementById('fps').value = String(S.fps);
+  ROWS.forEach(f => { if (f.kind === 'slider') f.v = f.def; else f.v = f.label === 'Window lights' ? 1 : 0; });
+  ROWS[4].step = +(h.get('step') || 5); document.getElementById('step').value = String(ROWS[4].step);
+  ROWS[4].v = +(h.get('v') || 108); F.row = +(h.get('row') || 4); F.rail = false;
+  totals();
+  const key = h.get('key');
+  if (key) { const hold = simulate(key, +(h.get('hold') || 1000), S.fps); draw(hold); log(hold); }
+  else draw(null);
+  return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
+};
+window.__ready = window.__set(location.hash || '#key=R&hold=1500');
+</script>
+</body>
+</html>

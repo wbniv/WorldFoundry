@@ -1,6 +1,9 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/53b962d63) | Plan index: the prayer-flag plan's round 2 commits |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/3e8165fa9) | Plan: slider steps up and down (stepUp/stepDown in OAS and OAD); Gompa form steps like the engine |
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/43462655e) | Plan index: Gompa yak coats |
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2797b3f47) | Cloudgate Gompa: rebuild with jittered, printed prayer flags and repack WF Clocks; plan verification and index |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7ab08a0ef) | Gompa layout 2: organic village, kora and chorten, Prayer wheels and Cloud sea settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1a8a32ff3) | Plan: yak head and fur, rebased hashes, the bundle and the checks on the merged tree |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a22557f12) | Plan index: link the Gompa layout 2 plan's commit |
@@ -102,11 +105,26 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+53b962d63	author	Will Norris
+53b962d63	added	1
+53b962d63	deleted	1
+53b962d63	files	1
+53b962d63	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 3e8165fa9	author	Will Norris
 3e8165fa9	added	1
 3e8165fa9	deleted	0
 3e8165fa9	files	1
 3e8165fa9	body	Will asked for sliders that go up X and down Y at a time, declared in the\nOAS. The TV form moves a slider by exactly 1 per press today (no repeat,\nno exact editor), so Prayer wheels 108 -> 500 is 392 presses.\n\nThe plan stores int32 stepUp/stepDown in the typeDescriptor's xdata union\n(bytes 201-208, entry size unchanged, 0 = not given; all 1,544 OADs in the\ntree are zero there), passes them as prep named arguments, and steps on a\nlattice anchored at the default. Mockup bundle with nine states.\n\nAlso corrects the Gompa plan's wrong claim that the TV moves a quarter of\nthe range per press; its mockup form now steps 1, or 5 for Prayer wheels.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
+43462655e	author	Will Norris
+43462655e	added	1
+43462655e	deleted	0
+43462655e	files	1
+43462655e	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+2797b3f47	author	Will Norris
+2797b3f47	added	1
+2797b3f47	deleted	0
+2797b3f47	files	1
+2797b3f47	body	The level rebuilt on the current branch (yak head and fur, planted hooves,\nstable-yak walk-out) with the jittered strings and the indexed flag print;\nits standalone carries the five flag palette tables. GOMPA_FLAGS=grid still\nrebuilds the committed level byte for byte. Plan verification recorded:\n17 passed / 1 skipped (pre-existing), VM 0 mismatches, selftest OK,\nclearance 1.66 m.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 7ab08a0ef	author	Will Norris
 7ab08a0ef	added	1
 7ab08a0ef	deleted	1
