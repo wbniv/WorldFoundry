@@ -37,6 +37,8 @@ def test_cross_level_and_nested_authored_assets_are_tracked():
     assert ROOT / "wflevels/cuckoo_village/alpine-night-source.png" not in cuckoo
     assert ROOT / "wflevels/dutch_cuckoo_village/houses-atlas.png" in deps.dependencies("dutch_cuckoo_village")
     assert ROOT / "wflevels/monastery_village/yak.png" not in deps.dependencies("monastery_village")
+    assert ROOT / "wflevels/monastery_village/yak-index.png" not in deps.dependencies("monastery_village")
+    assert ROOT / "wflevels/monastery_village/yak_coats.json" in deps.dependencies("monastery_village")
 
 
 def test_every_audited_generator_has_a_real_entrypoint():

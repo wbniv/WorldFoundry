@@ -90,7 +90,8 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
                     continue
                 candidate = root / value if value.startswith("wflevels/") else directory / value
                 # Generator output metadata is written, not read, during the build.
-                if candidate.name in {"actor-map.json", clock + ".blend"}:
+                if candidate.name in {"actor-map.json", clock + ".blend"} or (
+                        clock == "monastery_village" and candidate.name == "yak-index.png"):
                     continue
                 # Assets such as the Thai font may live in a subdirectory even
                 # when the filename is a separate literal in a Path expression.
