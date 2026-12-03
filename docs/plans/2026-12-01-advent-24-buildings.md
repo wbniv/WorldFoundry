@@ -331,3 +331,19 @@ No AWS or paid services are involved. Codex image generations use Will's existin
 ## Not in this plan
 
 These belong to the umbrella plan: the Advent package's manifest, chooser and Dream service; the Java December gate; the persistence engine work; and the other styles.
+
+## Work in progress, 2 December
+
+The interactive and automatic levels now build with 24 Codex-generated facade pairs, roof, side, stone, snow and ice materials, and moving snowfall. Lit facade images are composited into the dark window regions to keep the surrounding masonry stable. The station has a separate clock whose hands are driven by local time; the VM comparison checks its angles. The watermill and windmill turn, chimney smoke rises and a train passes the station. Further visual review and device acceptance remain.
+
+The first 20-facade Dream trial measured **58.7 fps** on cast1 over 30 seconds, before snowfall (J‑b1e50f038af4, [profile](../diagnostics/advent-atlas20-profile-2026-12-02/run-1/summary.json)). With 24 facades and snow, the trial measured **59.3 fps** without textured ground and roofs (J‑175b8005117e) and **43.7 fps** with them overlaid (J‑66543db03bcc). Replacing the covered solid faces instead of drawing both improved the textured trial to **56.2 fps** (J‑f0959aba45be, [profile](../diagnostics/advent-atlas24-reduced-overdraw-profile-2026-12-02/run-1/summary.json)); it still needs a full-device acceptance run after the latest details. The separate grey-box interactive test showed 58.8 fps with snowfall in one frame ([capture](../diagnostics/input-frame-J-56535562859e-002.png)).
+
+The flakes reuse Cloudgate Gompa's eight drifting groups. Advent's live Snowfall setting is a checkbox, default on; its Android screensaver settings also offers an on/off switch shared by app and Dream at launch. Both choices and movement are covered by the director VM test; the on and off authored variants were also captured in the desktop renderer. The final scene and settings still need full device acceptance.
+
+On cast1, a snow-enabled grey-box interactive build displayed 58.8 fps with falling flakes ([frame](../diagnostics/input-frame-J-56535562859e-002.png)). Holding Select opened the setting; switching Snowfall off and closing the form removed the flakes, with the overlay reading 60.3 fps in the resulting frame ([frame](../diagnostics/input-frame-J-69150b743a15-005.png)). These are sampled overlay readings, not sustained measurements of the final textured scene.
+
+A dedicated Advent APK with icon and TV banner has compiled. A grey-box snow-enabled preflight has been installed on cast1, Pixel and tablet; it is not the finished release. The textured levels passed the desktop date and remote-interaction capture set. Rebuild the final APK and complete device acceptance and deployment to all three devices.
+
+### Desktop recheck (2026‑12‑03)
+
+The container engine at `/build/wf-game` predated `adventsettings.cc`, so every Advent level aborted at load with "Missing editable descriptors for actor 152" (`AdventSettings`) and `check-advent-24-buildings.py` failed with "could not connect to 127.0.0.1:17821". Rebuilding it (`scripts/in-linux-container.sh scripts/build-wf-game-container.sh`) fixed this: `--capture-set --app` now prints PASS (dates 1, 12 and 24 Dec and 15 Nov, Dream hold and reveal, door 12 open, padlock on 13). The [12 December wide shot](../../build-docker/advent-24/captures/app-dec12-wide.png) is no longer a grey box: textured facades, round towers, stone terraces, snow, river and bridge all render. Visible faults still open: the open plaques on doors 1 to 11 read as gold discs floating off the walls; the castle behind the top terrace is a bare grey block; the bottom third of the frame is empty white snow. Phase 1 stays unaccepted.
