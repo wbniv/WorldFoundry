@@ -26,7 +26,7 @@ OAS2OAD = ROOT / "wftools/oas2oad-rs/target/release/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "MonasterySettings"
 FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0, 2, 0), "Yak coat": (0, 4, 0),
-          "Flag colours": (0, 4, 0)}
+          "Flag colours": (0, 4, 0), "Houses": (0, 24, 14), "Prayer wheels": (0, 500, 108), "Cloud sea": (0, 1, 0)}
 
 
 def test_the_reference_model_checks_itself():
@@ -34,32 +34,28 @@ def test_the_reference_model_checks_itself():
     tl.selftest()
 
 
-def test_prayer_wheels_rest_on_the_upper_landing():
+def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
+    """Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): 500 slots, each on the ground it stands on."""
     layout = level_modules.load("monastery_village", "layout")
-    x0, x1, y0, y1, height = layout.LANDINGS[-1]
-    for x, y, z in layout.STAIR_WHEELS:
-        assert x0 <= x - .3 and x + .3 <= x1
-        assert y0 <= y - .3 and y + .3 <= y1
-        assert z == height
-    cx0, cy0, cx1, cy1 = layout.COURT
-    for x, y, z in layout.COURT_WHEELS:
-        assert cx0 <= x - .3 and x + .3 <= cx1
-        assert cy0 <= y - .3 and y + .3 <= cy1
-        assert z == layout.COURT_Z
+    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 500
+    for x, y, z, fx, fy, run in layout.WHEELS:
+        assert layout.top_z(x, y) == z, (x, y, z, run)
 
 
-def test_bridge_meets_the_cliff_edges_and_flags_clear_the_dancers():
+def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():
     layout = level_modules.load("monastery_village", "layout")
-    shoulder, far_cliff = layout.ROCK[-3:-1]
-    assert layout.BRIDGE['x0'] == shoulder[2]
-    assert layout.BRIDGE['x1'] == far_cliff[0]
-    stage_flags = layout.STRINGS[4]
+    east_ledge = next(r for r in layout.PILLAR if r[4] < 0 and r[5] == layout.BRIDGE['z'] and r[2] > layout.STABLE[2])
+    far_ledge = layout.FAR[2]
+    assert east_ledge[0] < layout.BRIDGE['x0'] <= east_ledge[2]
+    assert layout.BRIDGE['x1'] == far_ledge[0] and far_ledge[5] == layout.BRIDGE['z']
+    stage = len(layout.STRINGS) - 1                          # the bunting across the courtyard
+    stage_flags = layout.STRINGS[stage]
     lowest_flag = min(stage_flags[2], stage_flags[5]) - stage_flags[6] - layout.FLAG_H
     assert lowest_flag > layout.COURT_Z + 2.2
     assert min(stage_flags[1], stage_flags[4]) > layout.DANCE_C[1] + 2.4
     # ... and still with the jittered, taller-or-shorter flags as built
     flags = level_modules.load("monastery_village", "flags")
-    built = next(s for s in flags.strands() if s.name == 'String4')
+    built = next(s for s in flags.strands() if s.name == f'String{stage}')
     assert min(v[2] for v in built.vertices) > layout.COURT_Z + 2.2
 
 
@@ -250,7 +246,8 @@ def test_flags_are_shifted_off_the_grid_seeded_and_the_gaps_stay_organic_not_slo
         assert lo >= 0 and hi <= horiz, s.name                                            # on the cord
         if n >= 10:                                                                       # and not a grid any more
             assert max(top) - min(top) > .04, (s.name, min(top), max(top))
-            assert len({round(pc.right - pc.left, 5) for pc in s.pieces}) > n * .8, s.name
+            # sizes in metres (u, a fraction of the cord, is too coarse at 5 decimals on layout 2's longer strings)
+            assert len({round((pc.right - pc.left) * horiz, 4) for pc in s.pieces}) > n * .8, s.name
             assert len({round(pc.height, 4) for pc in s.pieces}) > n * .8, s.name
         for pc in s.pieces:
             assert abs(pc.shift) <= pc.height * math.tan(math.radians(flags.LEAN)) + 1e-9

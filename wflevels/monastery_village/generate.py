@@ -80,6 +80,9 @@ flat = textured('Gompa-flat')                      # models made of loose flat f
 
 glow = textured('Gompa-glow', prelit=True)
 cloud = textured('Gompa-cloud', opacity=.82)
+# the Cloud sea setting's mist layers (layout 2): translucent, so the cliff fades into them (Will: "clouds aren't
+# generally opaque, are they?"); the floor beneath them and the Opaque setting's sea stay opaque
+mist = textured('Gompa-mist', opacity=L.CLOUD_LAYERS[0][1])
 
 
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
@@ -102,7 +105,7 @@ def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
 
 
 actor('Level', 'levelobj')
-actor('Room', 'room', bounds=(-70, -70, -12, 80, 70, 70))
+actor('Room', 'room', bounds=(-70, -70, -20, 80, 70, 70))
 direct = actor('Director', 'director')
 actor('Player', 'player', (7, -2, 20), **{'Visibility Mailbox': 0})
 eye, look = L.FRONT[:3], L.FRONT[3:]
@@ -119,21 +122,22 @@ actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0x9cc2ea})
 holder = actor('MonasterySettings', 'monasterysettings', **{'Editor Label': 'Cloudgate Gompa'})
 
 town = build()
-check(town.models)
+check(town.models, town.headings)
 
 
 def rot2(x, y, c):
     return x * math.cos(math.tau * c) - y * math.sin(math.tau * c), x * math.sin(math.tau * c) + y * math.cos(math.tau * c)
 
 
-for name, (m, at, cell) in town.models.items():
+def build_mesh(name, m):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall'))
     explicit = hasattr(m, 'uvs')                       # the yaks carry their own UVs into the yak sheet
-    plain = flat if name.startswith(('Vulture', 'WaterWheel')) else glow if lit else cloud if (
-        name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray')) and name != 'CloudSea') else material
+    plain = (flat if name.startswith(('Vulture', 'WaterWheel')) else glow if lit else mist if name.startswith('CloudLayer')
+             else material if name in ('CloudSea', 'CloudFloor') else cloud if name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray'))
+             else material)
     for mat in ((yak_solid, yak_fur, yak_cut) if explicit else (plain,)):
         mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name='UVMap')
@@ -152,7 +156,15 @@ for name, (m, at, cell) in town.models.items():
             u, v = ((p[j] - low[j]) / max(.0001, high[j] - low[j]) for j in (0, 1))
             atlas_u, atlas_v = uv_material(color, u, v)
             uv.data[i].uv = (atlas_u, 1 - atlas_v)
-    pos, rotc = at, 0.0
+    return mesh
+
+
+shared = {}                 # one datablock (so one .iff) per shared mesh: the houses' shapes and the prayer wheel
+for name, (m, at, cell) in town.models.items():
+    if id(m) not in shared:
+        shared[id(m)] = build_mesh(name, m)
+    mesh = shared[id(m)]
+    pos, rotc = at, town.headings.get(name, 0.0)
     if name.startswith('Yak0Legs'):
         import town as _town
         sx, sy = next((x, y) for tag, x, y in _town.YAK_LEGS if tag == name[len('Yak0Legs'):])
@@ -219,7 +231,10 @@ for strand in flags.strands(FLAG_VARIANT):
     layer = mesh.uv_layers.new(name='FinWeights')
     for loop in mesh.loops:
         layer.data[loop.index].uv = strand.uvs[loop.vertex_index]
-    actor(strand.name, 'platform', (0, 0, 0), mesh)
+    cell = 1
+    if strand.name.startswith('Line'):                 # a washing line or bunting shows with the later of its two houses
+        cell = L.HOUSE_CELL0 + max(L.LINE_HOUSES[int(strand.name[4:])])
+    actor(strand.name, 'platform', (0, 0, 0), mesh, **{'Visibility Mailbox': cell})
 
 sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS, radius=88, centre_z=10, height=60,
                horizon_v=.55, dusk_source=L.DUSK_SOURCE if (HERE / L.DUSK_SOURCE).exists() else None)

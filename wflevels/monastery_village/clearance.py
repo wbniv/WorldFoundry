@@ -15,13 +15,17 @@ MOVERS = ('Dancer', 'Drummer', 'Horn', 'Yak', 'HerdYak', 'Wheel', 'Cloud', 'Snow
           'Herder', 'Pack', 'Villager', 'Vulture', 'Smoke', 'Plume', 'Fall', 'Spray', 'WaterWheel', 'DialLit')
 
 
-def check(models):
+def check(models, headings=None):
     points, faces = [], []
+    headings = headings or {}
     for name, (mesh, origin, _) in models.items():
         if name.startswith(MOVERS):
             continue
         offset = len(points)
-        points.extend(tuple(a + b for a, b in zip(p, origin)) for p in mesh.vertices)
+        c = math.tau * headings.get(name, 0.0)             # placed instances of shared meshes (houses) carry a heading
+        cs, sn = math.cos(c), math.sin(c)
+        points.extend((origin[0] + p[0] * cs - p[1] * sn, origin[1] + p[0] * sn + p[1] * cs, origin[2] + p[2])
+                      for p in mesh.vertices)
         faces.extend(tuple(offset + i for i in face) for face in mesh.faces)
     world = BVHTree.FromPolygons(points, faces)
     nearest, samples, bad = float('inf'), 0, {}

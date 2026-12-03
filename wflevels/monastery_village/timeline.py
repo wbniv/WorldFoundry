@@ -5,7 +5,10 @@ The programme is written once with clockexpr (shared with the other villages' to
 statement list, `frame()` evaluates it in Python (the reference) and director.py compiles the very same list to
 zForth. tests/verify_monastery_village_forth.py runs that script in the engine's VM against `frame`.
 
-Plan: docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md.
+Plans: docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md; layout 2, the walkers' paths and portals, and the
+Houses, Prayer wheels and Cloud sea settings: docs/plans/2026-12-03-gompa-layout-and-paths.md. The walkers follow the
+trips of paths.py (the same timetable the plan's mockup checks), stored as tables, and are never scaled: each appears and
+disappears only behind a door, below the stable well or in the tunnel.
 """
 from __future__ import annotations
 
@@ -15,11 +18,13 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
-from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx  # noqa: E402
+from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx, tseg, tval  # noqa: E402
 import layout as L  # noqa: E402
+import paths as PA  # noqa: E402
 
 TAU = math.tau
-SETTINGS = (('Camera motion', 0), ('Window lights', 1), ('Snowfall', 0))      # label, default
+SETTINGS = (('Camera motion', 0), ('Window lights', 1), ('Snowfall', 0), ('Houses', L.HOUSES_DEFAULT),
+            ('Prayer wheels', L.PRAYER_WHEELS_DEFAULT), ('Cloud sea', 0))      # label, default (the director reads these)
 SHOW = 24.0
 SOLO = 8.0
 
@@ -76,8 +81,6 @@ YAK_OUT = 3.2                   # how far the stable yak walks out
 YAK_LEAVE, YAK_OUT_SECONDS = -8.0, 8.0
 YAK_RETURN, YAK_BACK_SECONDS = 17.5, 6.5
 YAK_BOB = .065                  # the body's rise twice a gait cycle at mid-walk (the caravan's .05 at size 1, for size 1.3)
-CARAVAN_SECONDS = 56.0          # a crossing of the bridge
-PACK_UP, PACK_REST, PACK_DOWN = 70.0, 25.0, 70.0
 NIGHT_DROP = 1.0                # the Journey flies this much lower at night
 LAMP_PERIODS = (1.8, 2.4, 3.6)  # all divide 3600 s, so a flicker is continuous across the hour
 
@@ -90,53 +93,6 @@ def ease(g):
     if g > 1 - e:
         return 1 - (1 - g) * (1 - g) * v / (2 * e)
     return (g - e / 2) * v
-
-
-def bridge_lap_phase():
-    """The lap fraction at which the camera is over the bridge: leg 4 to 5 at y = 6 (the Journey runs from y 26 to -12)."""
-    tau = knots()
-    u = tau[4] + (26.0 - 6.0) / (26.0 + 12.0) * (tau[5] - tau[4])
-    lo, hi = 0.0, 1.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if ease(mid) < u else (lo, mid)
-    return (lo + hi) / 2
-
-
-GB = bridge_lap_phase()
-CARAVAN_SPAN = (L.CARAVAN_X1 - L.CARAVAN_X0) + L.CARAVAN_YAKS * L.CARAVAN_GAP        # leader start to last (herder) end
-
-
-def path_lengths(points):
-    lens = [math.dist(a, b) for a, b in zip(points, points[1:])]
-    cum = [0.0]
-    for d in lens:
-        cum.append(cum[-1] + d)
-    heads = [math.atan2(b[0] - a[0], -(b[1] - a[1])) / TAU for a, b in zip(points, points[1:])]
-    return lens, cum, heads
-
-
-STAIR_LENS, STAIR_CUM, STAIR_HEADS = path_lengths(L.STAIR_PATH)
-STAIR_LEN = STAIR_CUM[-1]
-
-
-def path_pose(P, tag, s):
-    """Set {tag}x, {tag}y, {tag}z, {tag}h from the distance s along the stair path (feet position, heading in revolutions)."""
-    set_ = P.set
-    set_(tag + 's', s)
-    sv = P.var(tag + 's')
-    edges = STAIR_CUM[1:-1]
-    for k, name in enumerate('xyz'):
-        values = [sv * ((b[k] - a[k]) / ln) + (a[k] - STAIR_CUM[i] * (b[k] - a[k]) / ln)
-                  for i, (a, b, ln) in enumerate(zip(L.STAIR_PATH, L.STAIR_PATH[1:], STAIR_LENS))]
-        set_(tag + name, chain(sv, values, edges))
-    h = X('c', STAIR_HEADS[0])
-    prev = STAIR_HEADS[0]
-    for i in range(1, len(STAIR_HEADS)):
-        d = (STAIR_HEADS[i] - prev + .5) % 1.0 - .5
-        h = h + d * sm((sv - STAIR_CUM[i] + .7) / 1.4)
-        prev = STAIR_HEADS[i]
-    set_(tag + 'h', h)
 
 
 # The yaks' walk (plan docs/plans/2026-12-03-yak-gait-study.md, "Planted hooves"). Each leg is a rigid column pivoting at
@@ -156,22 +112,6 @@ GAIT = .07                      # the swing of a person's legs, in revolutions
 _R = (1 - DUTY) / DUTY          # the swing cubic, from behind (-1) to ahead (+1) with end slopes matching the stance's
 SWING = (-4 - 4 * _R, 6 + 6 * _R, -2 * _R, -1.0)                 # cubic coefficients, highest power first
 YAK_SY = {'F': -.55, 'R': .6}
-
-
-def wheel_stair_distance(p):
-    """The distance along the stair path of the point nearest to p (a prayer wheel beside the stair)."""
-    best, at = 1e9, 0.0
-    for a, b, base in zip(L.STAIR_PATH, L.STAIR_PATH[1:], STAIR_CUM):
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        u = mn_(mx_((p[0] - a[0]) * dx + (p[1] - a[1]) * dy, 0), dx * dx + dy * dy) / (dx * dx + dy * dy)
-        d = math.dist((a[0] + u * dx, a[1] + u * dy), p[:2])
-        if d < best:
-            best, at = d, base + u * math.hypot(dx, dy)
-    return at
-
-
-mn_, mx_ = min, max
-WHEEL_S = [wheel_stair_distance(p) for p in L.WHEELS]
 
 
 # tag, x, y, touchdown phase: the bovine lateral-sequence walk, each hind foot followed by the fore foot on its side a
@@ -197,11 +137,11 @@ def leg_pose(cyc, reach=REACH):
     return reach * (((a * g + b) * g + c) * g + d), (1 - math.cos(TAU * g)) / 2
 
 
-def yak_legs(P, body, s, bx, by, gz, c, csin, ccos, dist, scale, stride=None):
+def yak_legs(P, body, s, bx, by, gz, c, csin, ccos, dist, scale=None, stride=None):
     """Pose a walking yak's four legs about their own hips (see DUTY): `dist` is how far it has walked (metres; it may run
     backwards), `gz` the ground under it, `s` its size and `scale` its grow-in (the gait itself ignores the grow-in)."""
     w, set_ = P.write, P.set
-    k = s * scale
+    k = s * (1.0 if scale is None else scale)
     stride = STRIDE * s if stride is None else stride
     reach = DUTY * stride / (2 * L.YAK_HIP * s)
     a3, a2, a1, a0 = SWING
@@ -218,27 +158,30 @@ def yak_legs(P, body, s, bx, by, gz, c, csin, ccos, dist, scale, stride=None):
         w(name, 'z', gz + L.YAK_HIP * k * sqrtx(1 - r * r) + ite(q < DUTY, 0, LIFT * k * .5 * (1 - cosr(g))))
         w(name, 'a', -asinr(r))                                      # a positive pitch swings the hoof back
         w(name, 'c', c)
-        for cell in (3040, 3041, 3042):
-            w(name, cell, scale)
+        if scale is not None:
+            for cell in (3040, 3041, 3042):
+                w(name, cell, scale)
 
 
-def person_legs(P, body, bx, by, bz, c, csin, ccos, phase, amp, scale):
+def person_legs(P, body, bx, by, bz, c, csin, ccos, phase, amp, scale=None):
     w = P.write
+    k = 1.0 if scale is None else scale
     for tag, sx, sign in (('L', -.09, 1), ('R', .09, -1)):
         name = f'{body}Leg{tag}'
-        w(name, 'x', bx + sx * scale * ccos)
-        w(name, 'y', by + sx * scale * csin)
-        w(name, 'z', bz + (L.PERSON_HEM + .03) * scale)
+        w(name, 'x', bx + sx * k * ccos)
+        w(name, 'y', by + sx * k * csin)
+        w(name, 'z', bz + (L.PERSON_HEM + .03) * k)
         w(name, 'a', sign * GAIT * 1.1 * amp * sinr(phase))
         w(name, 'c', c)
-        for cell in (3040, 3041, 3042):
-            w(name, cell, scale)
+        if scale is not None:
+            for cell in (3040, 3041, 3042):
+                w(name, cell, scale)
 
 
 def hoof(w, name, s):
     """World (x, y, z) of a yak leg's hoof sole from a frame's writes: the leg pivots about its hip by its pitch `a`
     (positive swings the hoof back, towards the tail) and turns with the body's heading `c` (the yak faces local -y)."""
-    k = s * w[name, 3040]
+    k = s * w.get((name, 3040), 1.0)              # walkers are never scaled (layout 2); the stable yak's legs carry 1
     a, c = TAU * w[name, 'a'], TAU * w[name, 'c']
     back = L.YAK_HIP * k * math.sin(a)
     return (w[name, 'x'] - back * math.sin(c), w[name, 'y'] + back * math.cos(c), w[name, 'z'] - L.YAK_HIP * k * math.cos(a))
@@ -250,7 +193,8 @@ def planted_slip(body, s, stride, walked, instants, ground):
     With `ground`, a planted hoof must also be at that height."""
     worst, prev = 0.0, None
     for when in instants:
-        w = frame(*when)[0]
+        w = dict(frame(*when)[0])
+        w['_t'] = when[1] * 60 + when[2]                    # seconds into the hour, for walkers whose distance is a formula
         phase = walked(w) / stride
         feet = {tag: hoof(w, f'{body}Legs{tag}', s) for tag, *_ in YAK_LEGS}
         planted = {tag: .02 < (phase - lag) % 1.0 < DUTY - .02 for tag, _, _, lag in YAK_LEGS}
@@ -266,12 +210,342 @@ def planted_slip(body, s, stride, walked, instants, ground):
     return worst
 
 
+# ---- the walkers (layout 2): the trips of paths.py, compiled to tables ------------------------------------------------
+# Plan docs/plans/2026-12-03-gompa-layout-and-paths.md, "Paths and portals" and "The timetable". Every walker is a
+# distance s along its route, a function of the time in the quarter; the route's table gives its feet and heading at s,
+# and its visible stretches give its cell. Nobody is ever scaled: a walker is switched off only once it is inside a
+# door, below the stable well or in the tunnel, and a trip starts only in daylight (villagers, the pack yak) and is
+# never cut part-way.
+CARAVAN = ('CaravanYak0', 'CaravanYak1', 'CaravanYak2', 'Herder')
+STALL_OF = {'CaravanYak0': 'SS0', 'CaravanYak1': 'SS1', 'CaravanYak2': 'SS2', 'Herder': 'HSs'}
+OUT_ORDER = ('CaravanYak2', 'CaravanYak1', 'CaravanYak0', 'Herder')     # outbound the order is reversed: nobody passes
+V_YAK = L.SPEED['yak']
+GAP_T = L.CARAVAN_GAP / V_YAK
+DAY_GATE = .3                   # a villager or the pack yak sets out only while daylight is above this
+WHEEL_REACH = 1.0               # a person within this of a prayer wheel turns it ...
+WHEEL_TURN = 3.5                # ... once round, clockwise, eased over this many seconds; each pass adds a turn
+SWITCH = .75                    # a villager changes from its house's table to the stair's this far past the stair foot
+
+
+def _same_way_back(there, start, back, end):
+    assert PA.nodes_of(back, end) == list(reversed(PA.nodes_of(there, start))), (start, end)
+
+
+def _caravan():
+    legs_out = {w: PA.route(STALL_OF[w], 'BEY') for w in CARAVAN}
+    to_well = {w: PA.dist_to(legs_out[w], 'WLt') for w in CARAVAN}
+    far = max(to_well.values())
+    out = {}
+    for j, w in enumerate(CARAVAN):
+        legs = PA.route('BEY', STALL_OF[w])
+        _same_way_back(legs, 'BEY', legs_out[w], STALL_OF[w])
+        out[w] = {'legs': legs, 'rows': PA.route_rows(legs), 'L': PA.route_length(legs), 'spans': PA.visible_spans(legs, w),
+                  'off_in': j * GAP_T, 'off_out': OUT_ORDER.index(w) * GAP_T + (far - to_well[w]) / V_YAK}
+    return out
+
+
+def _sites():
+    """The house sites a villager can ever leave or reach: its quarter's pick modulo every Houses value 1 to 24."""
+    picks = list(L.VILLAGER_UP[1]) + list(L.VILLAGER_DOWN[1])
+    sites = sorted({p % n for p in picks for n in range(1, L.HOUSES_MAX + 1)})
+    return sites
+
+
+CARAVAN_ROUTES = _caravan()
+SITES = _sites()
+SF_EXT = PA.route('SF', 'F1a')                       # the stair foot's first stretch, so a house's table turns onto it
+HOUSE_ROUTES = {}
+for _k in SITES:
+    _legs = PA.route(L.HOUSES[_k][0] + 'i', 'SF')
+    _same_way_back(_legs, L.HOUSES[_k][0] + 'i', PA.route('SF', L.HOUSES[_k][0] + 'i'), 'SF')
+    HOUSE_ROUTES[_k] = {'legs': _legs, 'rows': PA.route_rows(_legs + SF_EXT), 'L': PA.route_length(_legs),
+                        'time': PA.time_rows(_legs, 'person'), 'spans': PA.visible_spans(_legs, 'Villager0')}
+    assert len(HOUSE_ROUTES[_k]['spans']) == 1 and abs(HOUSE_ROUTES[_k]['spans'][0][0] - HOUSE_ROUTES[0]['spans'][0][0]) < 1e-9
+C0_LEGS = PA.route('SF', 'TL2') + PA.route_via(PA.KORA_WAY) + PA.route('CN', 'HDi')    # up the stair, round the kora, in
+C1_LEGS = PA.route('HDi', 'SF')                                                       # out of the hall, down the stair
+PACK_LEGS = PA.route('BYi', 'HDi')
+_same_way_back(PACK_LEGS, 'BYi', PA.route('HDi', 'BYi'), 'HDi')
+COMMON = {}
+for _tag, _legs in (('c0', C0_LEGS), ('c1', C1_LEGS), ('pk', PACK_LEGS)):
+    _kind = 'yak' if _tag == 'pk' else 'person'
+    COMMON[_tag] = {'legs': _legs, 'rows': PA.route_rows(_legs), 'L': PA.route_length(_legs),
+                    'time': PA.time_rows(_legs, _kind), 'spans': PA.visible_spans(_legs, 'PackYak' if _tag == 'pk' else 'Villager0')}
+for _k in SITES:                                     # the villagers' trips are exactly paths.py's (the mockup's) routes
+    _home = L.HOUSES[_k][0] + 'i'
+    assert PA.route(_home, 'TL2') + PA.route_via(PA.KORA_WAY) + PA.route('CN', 'HDi') == HOUSE_ROUTES[_k]['legs'] + C0_LEGS
+    assert PA.route('HDi', _home) == C1_LEGS + PA.route('SF', _home)
+
+
+def _spans_test(sv, spans, end):
+    """1 while s is on a visible stretch; a stretch that reaches the route's end stays visible at rest there."""
+    e = None
+    for a, b in spans:
+        hi = b + 1.0 if abs(b - end) < 1e-6 else b
+        t = (sv > a) & (sv < hi)
+        e = t if e is None else (e | t)
+    return e
+
+
+def _daylight(sod_x):
+    return sm((sod_x - L.DAWN) / 3600) * (1 - sm((sod_x - L.DUSK) / 3600))
+
+
+def _table_time(P, tab, tv):
+    """s at time tv from a (time, s) table."""
+    return tval(tab, tseg(tab, tv), tv, 0)
+
+
+def _entries(rows, spans, wheel):
+    """Distances along a route (rows: s, x, y, z, ... with no turn ramps) at which it comes within WHEEL_REACH of the
+    wheel on its own level, on a visible stretch: the circle is solved exactly on each segment."""
+    wx, wy, wz = wheel[:3]
+    out, inside = [], False
+    for a, b in zip(rows, rows[1:]):
+        dx, dy = b[1] - a[1], b[2] - a[2]
+        fx, fy = a[1] - wx, a[2] - wy
+        A, B, Cc = dx * dx + dy * dy, 2 * (fx * dx + fy * dy), fx * fx + fy * fy - WHEEL_REACH ** 2
+        inside = Cc <= 0
+        if A > 1e-12:
+            disc = B * B - 4 * A * Cc
+            if disc >= 0 and not inside:
+                u = (-B - math.sqrt(disc)) / (2 * A)
+                if 0 <= u <= 1:
+                    sv = a[0] + (b[0] - a[0]) * u
+                    z = a[3] + (b[3] - a[3]) * u
+                    if abs(z - wz) <= 1.0 and any(lo <= sv <= hi for lo, hi in spans):
+                        out.append(sv)
+    return out
+
+
+def _time_at(trows, sv):
+    for (ta, sa), (tb, sb) in zip(trows, trows[1:]):
+        if sv <= sb or (tb, sb) == trows[-1]:
+            return ta + (sv - sa) * (tb - ta) / (sb - sa)
+
+
+def wheel_passes():
+    """Every time a villager comes within WHEEL_REACH of a prayer wheel: {wheel: [(villager, seconds from the stair foot,
+    the house sites whose trips pass it then)]}. The time is counted from the villager's arrival at the stair foot going
+    up, or its departure from it coming down; the routes below the foot share every stretch they have in common, so a
+    pass is the same moment for every house whose route goes by. A pass within WHEEL_TURN of the last one (a walker
+    leaving the circle at a corner and coming back) is the same pass."""
+    found = {}
+    for who in ('Villager0', 'Villager1'):
+        for k in SITES:
+            h = HOUSE_ROUTES[k]
+            if who == 'Villager0':
+                legs, t_sf = h['legs'] + C0_LEGS, h['time'][-1][0]
+            else:
+                legs, t_sf = C1_LEGS + PA.route('SF', L.HOUSES[k][0] + 'i'), COMMON['c1']['time'][-1][0]
+            rows = PA.route_rows(legs, turn=0)
+            trows = PA.time_rows(legs, 'person')
+            spans = PA.visible_spans(legs, who)
+            xs, ys = [r[1] for r in rows], [r[2] for r in rows]
+            box = (min(xs) - 1.5, min(ys) - 1.5, max(xs) + 1.5, max(ys) + 1.5)
+            for i, wl in enumerate(L.WHEELS):
+                if not (box[0] <= wl[0] <= box[2] and box[1] <= wl[1] <= box[3]):
+                    continue
+                last = None
+                for sv in _entries(rows, spans, wl):
+                    tv = _time_at(trows, sv)
+                    if last is not None and tv - last < WHEEL_TURN:
+                        continue
+                    last = tv
+                    found.setdefault(i, {}).setdefault(who, []).append((tv - t_sf, k))
+    out = {}
+    for i, by in sorted(found.items()):
+        terms = []
+        for who in ('Villager0', 'Villager1'):
+            groups = []
+            for u_, k in sorted(by.get(who, [])):
+                if groups and u_ - groups[-1][0][-1] < .02:
+                    groups[-1][0].append(u_)
+                    groups[-1][1].add(k)
+                else:
+                    groups.append(([u_], {k}))
+            terms += [(who, round(sum(us) / len(us), 3), frozenset(ks)) for us, ks in groups]
+        out[i] = terms
+    return out
+
+
+WHEEL_PASSES = wheel_passes()
+
+
+def _member(var, ks):
+    """1 while var (a site index) is one of ks."""
+    if set(ks) >= set(SITES):
+        return None
+    ks = sorted(ks)
+    runs, start = [], ks[0]
+    for a, b in zip(ks, ks[1:] + [None]):
+        if b != a + 1:
+            runs.append((start, a))
+            start = b
+    e = None
+    for lo, hi in runs:
+        t = (var > lo - .5) & (var < hi + .5)
+        e = t if e is None else (e | t)
+    return e
+
+
+def walkers(P, tq, sod, t, mi):
+    set_, w = P.set, P.write
+    N = prop(None, 'Houses', L.HOUSES_DEFAULT)
+    set_('q4', floor(mi / 15))
+    q4 = P.var('q4')
+
+    # -- the caravan: three crossings a quarter at L.CROSSINGS; crossing n of the hour (3 x quarter + k) is inbound when
+    # n is even. Each walker keeps one pace, 3 m apart; outbound they leave so as to meet the well 3 m apart.
+    c = L.CROSSINGS
+    set_('ck', chain(tq, [-1, 0, 1, 2], list(c)))
+    set_('cin', ite(fmod(q4 * 3 + P.var('ck'), 2) < .5, 1, 0))
+    set_('ce', tq - chain(tq, [c[2] - 900, c[0], c[1], c[2]], list(c)))
+    ce, cin = P.var('ce'), P.var('cin')
+    for j, name in enumerate(CARAVAN):
+        R = CARAVAN_ROUTES[name]
+        tab = P.table(R['rows'])
+        Lw = R['L']
+        tag = f'cv{j}'
+        set_(tag + 's', ite(cin > .5, mn(mx(V_YAK * (ce - R['off_in']), 0), Lw), Lw - mn(mx(V_YAK * (ce - R['off_out']), 0), Lw)))
+        sv = P.var(tag + 's')
+        set_(tag + 'k', tseg(tab, sv))
+        for col, ax in enumerate('xyzh'):
+            set_(tag + ax, tval(tab, P.var(tag + 'k'), sv, col))
+        P.cell(L.CARAVAN_CELLS[j], ite(_spans_test(sv, R['spans'], Lw), 1, 0))
+        b = L.BRIDGE
+        x_ = P.var(tag + 'x')
+        set_(tag + 'onb', sm((x_ - b['x0'] + .3) / .6) * (1 - sm((x_ - b['x1'] + .3) / .6)))
+    set_('load', mn(1, .5 * (P.var('cv0onb') + P.var('cv1onb') + P.var('cv2onb') + P.var('cv3onb'))))
+    load = P.var('load')
+    w('Bridge', 'z', L.BRIDGE['z'] - .14 * load)
+    w('Bridge', 'a', .005 * load * sinr(t / 1.3))
+    for j, name in enumerate(CARAVAN):
+        R = CARAVAN_ROUTES[name]
+        tag = f'cv{j}'
+        sv = P.var(tag + 's')
+        person = name == 'Herder'
+        b = L.BRIDGE
+        set_(tag + 'u', mn(mx((P.var(tag + 'x') - b['x0']) / (b['x1'] - b['x0']), 0), 1))
+        uu = P.var(tag + 'u')
+        # on the deck: its sag (paths.deck_drop), its 0.1 m planks, and the dip under the load
+        set_(tag + 'gz', P.var(tag + 'z') + (.1 - .14 * load) * P.var(tag + 'onb') - 4 * b['sag'] * uu * (1 - uu))
+        set_(tag + 'bz', P.var(tag + 'gz') + .05 * absx(sinr(sv / 1.1 + j * .35)))
+        back, ease_ = (.2, .8) if person else (.4, 1.6)                                 # outbound: back out of the stall, turning
+        set_(tag + 'c', P.var(tag + 'h') + ite(cin > .5, 0, .5 * sm((R['L'] - sv - back) / ease_)))
+        bx, by, cc = P.var(tag + 'x'), P.var(tag + 'y'), P.var(tag + 'c')
+        w(name, 'x', bx)
+        w(name, 'y', by)
+        w(name, 'z', P.var(tag + 'bz'))
+        w(name, 'c', cc)
+        if person:
+            person_legs(P, name, bx, by, P.var(tag + 'bz'), cc, sinr(cc), cosr(cc), sv / .9, 1.0)
+        else:
+            size = 1.0 - .05 * j
+            yak_legs(P, name, size, bx, by, P.var(tag + 'gz'), cc, sinr(cc), cosr(cc), sv, None, rest_stride(R['L'], size))
+
+    # -- the pack yak: up from the byre to the hall's west door at PACK[0], inside for PACK[1] s, and back
+    R = COMMON['pk']
+    ptab, ttab = P.table(R['rows']), P.table(R['time'])
+    t_up = R['time'][-1][0]
+    start_up, start_dn = L.PACK[0], L.PACK[0] + t_up + L.PACK[1]
+    set_('pkd', ite(tq < start_dn, 0, 1))
+    set_('pktau', ite(P.var('pkd') > .5, t_up - mn(mx(tq - start_dn, 0), t_up), mn(mx(tq - start_up, 0), t_up)))
+    set_('pks', _table_time(P, ttab, P.var('pktau')))
+    sv = P.var('pks')
+    set_('pkk', tseg(ptab, sv))
+    for col, ax in enumerate('xyzh'):
+        set_('pk' + ax, tval(ptab, P.var('pkk'), sv, col))
+    set_('pkgate', ite(_daylight(sod - (tq - ite(P.var('pkd') > .5, start_dn, start_up))) > DAY_GATE, 1, 0))
+    P.cell(L.PACK_CELL, ite(_spans_test(sv, R['spans'], R['L']) & (P.var('pkgate') > .5), 1, 0))
+    set_('pkc', P.var('pkh') + .5 * P.var('pkd'))
+    set_('pkbz', P.var('pkz') + .05 * absx(sinr(sv / 1.0)))
+    pc = P.var('pkc')
+    w('PackYak', 'x', P.var('pkx'))
+    w('PackYak', 'y', P.var('pky'))
+    w('PackYak', 'z', P.var('pkbz'))
+    w('PackYak', 'c', pc)
+    yak_legs(P, 'PackYak', .9, P.var('pkx'), P.var('pky'), P.var('pkz'), pc, sinr(pc), cosr(pc), sv, None,
+             rest_stride(R['L'], .9))
+
+    # -- the villagers: one goes up at VILLAGER_UP[0] (house, lanes, stair, the kora, the hall's west door), one comes down
+    # at VILLAGER_DOWN[0] (the hall, the stair, the lanes, a house); the house is the quarter's pick modulo Houses
+    htab = {k: P.table(HOUSE_ROUTES[k]['rows']) for k in SITES}
+    httab = {k: P.table(HOUSE_ROUTES[k]['time']) for k in SITES}
+    edges = [(a + b) / 2 for a, b in zip(SITES, SITES[1:])]
+    door_in = HOUSE_ROUTES[0]['spans'][0][0]                       # visible once this far out of its own door
+    for i, (start, picks) in enumerate((L.VILLAGER_UP, L.VILLAGER_DOWN)):
+        tag = f'vl{i}'
+        C = COMMON['c0' if i == 0 else 'c1']
+        ctab, cttab = P.table(C['rows']), P.table(C['time'])
+        Lc, Tc = C['L'], C['time'][-1][0]
+        set_(tag + 'h', fmod(chain(q4, [float(p) for p in picks], [.5, 1.5, 2.5]), mx(N, 1)))
+        hv = P.var(tag + 'h')
+        set_(tag + 'T', chain(hv, [HOUSE_ROUTES[k]['time'][-1][0] for k in SITES], edges))
+        set_(tag + 'L', chain(hv, [HOUSE_ROUTES[k]['L'] for k in SITES], edges))
+        set_(tag + 'ht', chain(hv, [float(htab[k]) for k in SITES], edges))
+        set_(tag + 'tt', chain(hv, [float(httab[k]) for k in SITES], edges))
+        set_(tag + 'tau', mx(tq - start, 0))
+        tau, Th, Lh = P.var(tag + 'tau'), P.var(tag + 'T'), P.var(tag + 'L')
+        if i == 0:              # house part first (house table coordinate = s), then the stair and kora
+            set_(tag + 's', ite(tau < Th, _table_time(P, P.var(tag + 'tt'), tau),
+                                Lh + _table_time(P, cttab, mn(tau - Th, Tc))))
+            sv = P.var(tag + 's')
+            set_(tag + 'u', ite(sv < Lh + SWITCH, 1, 0))
+            set_(tag + 'p', ite(P.var(tag + 'u') > .5, sv, sv - Lh))       # coordinate on the table in use
+            set_(tag + 'sf', tau - Th)                                       # seconds since the stair foot
+            vis = (sv > door_in) & (sv < Lh + C['spans'][-1][1])
+            flip = 0
+        else:                   # down the stair first, then the house part backwards (house table coordinate from the house)
+            set_(tag + 's', ite(tau < Tc, _table_time(P, cttab, tau),
+                                Lc + Lh - _table_time(P, P.var(tag + 'tt'), mx(Th - (tau - Tc), 0))))
+            sv = P.var(tag + 's')
+            set_(tag + 'u', ite(sv < Lc - SWITCH, 0, 1))
+            set_(tag + 'p', ite(P.var(tag + 'u') > .5, Lc + Lh - sv, sv))
+            set_(tag + 'sf', tau - Tc)
+            vis = (sv > C['spans'][0][0]) & (sv < Lc + Lh - door_in)
+            flip = .5
+        u, pv = P.var(tag + 'u'), P.var(tag + 'p')
+        ht = P.var(tag + 'ht')
+        set_(tag + 'k', ite(u > .5, tseg(ht, pv), tseg(ctab, pv)))
+        for col, ax in enumerate('xyz'):
+            set_(tag + ax, ite(u > .5, tval(ht, P.var(tag + 'k'), pv, col), tval(ctab, P.var(tag + 'k'), pv, col)))
+        set_(tag + 'c', ite(u > .5, tval(ht, P.var(tag + 'k'), pv, 3) + flip, tval(ctab, P.var(tag + 'k'), pv, 3)))
+        set_(tag + 'gate', ite((_daylight(sod - (tq - start)) > DAY_GATE) & (N > .5), 1, 0))
+        P.cell(L.VILLAGER_CELL0 + i, ite(vis & (P.var(tag + 'gate') > .5), 1, 0))
+        name = f'Villager{i}'
+        set_(tag + 'bz', P.var(tag + 'z') + .03 * absx(sinr(sv / .9)))
+        cc = P.var(tag + 'c')
+        w(name, 'x', P.var(tag + 'x'))
+        w(name, 'y', P.var(tag + 'y'))
+        w(name, 'z', P.var(tag + 'bz'))
+        w(name, 'c', cc)
+        person_legs(P, name, P.var(tag + 'x'), P.var(tag + 'y'), P.var(tag + 'bz'), cc, sinr(cc), cosr(cc), sv / .9, 1.0)
+
+    # -- prayer wheels rest, and a villager passing within WHEEL_REACH turns each one once round, clockwise (so a wheel is
+    # back in the same pose once it stops); only the wheels some trip passes are written at all
+    for i, passes in WHEEL_PASSES.items():
+        total = None
+        for tag, who in (('vl0', 'Villager0'), ('vl1', 'Villager1')):
+            part = None
+            for who_, u_, ks in passes:
+                if who_ != who:
+                    continue
+                term = sm((P.var(tag + 'sf') - u_) / WHEEL_TURN)
+                m = _member(P.var(tag + 'h'), ks)
+                term = term if m is None else ite(m, term, 0)
+                part = term if part is None else part + term
+            if part is not None:
+                part = part * P.var(tag + 'gate')                   # no turns from a trip that did not set out
+                total = part if total is None else total + part
+        w(f'Wheel{i}', 'c', -total)
+
+
 def solo(s):
     return sm(s / 1.5) * (1 - sm((s - 6) / 1.5))
 
 
 def program():
-    P = Program('mg', cells_max=230)
+    P = Program('mg', cells_max=320)
     hr, mi, sc, day = (X('v', k) for k in ('hr', 'mi', 'sc', 'day'))
     set_, w = P.set, P.write
     tm = P.var('t')
@@ -401,87 +675,7 @@ def program():
     for i in range(len(L.STRINGS)):
         P.fin(f'String{i}', t * 0.9 + 0.19 * i, 0.16 + 0.10 * gust)
 
-    # the caravan crosses the bridge three times a quarter, each time the camera is over it; the direction alternates
-    wp = (P.var('g') - GB) * ((900 - H) / L.LAPS_PER_QUARTER) / CARAVAN_SECONDS + .5
-    set_('wp', wp)
-    on_c = (tq >= H) & (P.var('wp') > 0) & (P.var('wp') < 1)
-    P.cell(L.CARAVAN_CELL, ite(on_c, 1, 0))
-    set_('sd', mn(mx(P.var('wp'), -.05), 1.05) * CARAVAN_SPAN)      # clamped: nothing may wander out of the room while it is hidden
-    sd = P.var('sd')
-    set_('dirn', fmod(floor(mday / 15) * 3 + P.var('lapk'), 2))
-    b = L.BRIDGE
-    set_('load', sm((sd - 4) / 2) * (1 - sm((sd - 22) / 2)))
-    load = P.var('load')
-    w('Bridge', 'z', b['z'] - .14 * load)
-    w('Bridge', 'a', .005 * load * sinr(t / 1.3))
-    for i in range(L.CARAVAN_YAKS + 1):
-        name = 'Herder' if i == L.CARAVAN_YAKS else f'CaravanYak{i}'
-        set_(f'cx{i}', L.CARAVAN_X0 + sd - i * L.CARAVAN_GAP)
-        xe = P.var(f'cx{i}')
-        u = mn(mx((xe - b['x0']) / (b['x1'] - b['x0']), 0), 1)
-        onb = sm((xe - b['x0'] + .3) / .6) * (1 - sm((xe - b['x1'] + .3) / .6))
-        scale = sm((xe - L.CARAVAN_X0) / 1.6) * (1 - sm((xe - L.CARAVAN_X1 + 1.6) / 1.6))
-        set_(f'bx{i}', ite(P.var('dirn') > .5, L.CARAVAN_X0 + L.CARAVAN_X1 - xe, xe))
-        by_ = b['y'] + (0.0 if i < L.CARAVAN_YAKS else .6)
-        set_(f'gz{i}', b['z'] + .1 - 4 * b['sag'] * u * (1 - u) - .14 * load * onb)       # the deck under it
-        set_(f'bz{i}', P.var(f'gz{i}') + .05 * absx(sinr(sd / 1.1 + i * .35)) * scale)
-        set_(f'bc{i}', ite(P.var('dirn') > .5, .75, .25))
-        sc_n = mx(scale, .001)
-        w(name, 'x', P.var(f'bx{i}'))
-        w(name, 'y', by_)
-        w(name, 'z', P.var(f'bz{i}'))
-        w(name, 'c', P.var(f'bc{i}'))
-        for cell in (3040, 3041, 3042):
-            w(name, cell, sc_n)
-        csn, ccs = sinr(P.var(f'bc{i}')), cosr(P.var(f'bc{i}'))
-        if i < L.CARAVAN_YAKS:
-            yak_legs(P, name, 1.0 - .05 * i, P.var(f'bx{i}'), by_, P.var(f'gz{i}'), P.var(f'bc{i}'), csn, ccs,
-                     sd - i * L.CARAVAN_GAP, sc_n)
-        else:
-            person_legs(P, name, P.var(f'bx{i}'), by_, P.var(f'bz{i}'), P.var(f'bc{i}'), csn, ccs, sd / .9, 1.0, sc_n)
-
-    # the pack yak climbs the stair now and then; villagers carry baskets up and down it by day
-    set_('c10', fmod(mday, 10) * 60 + sc - 180)
-    c10 = P.var('c10')
-    up = mn(mx(c10 / PACK_UP, 0), 1)
-    down = mn(mx((c10 - PACK_UP - PACK_REST) / PACK_DOWN, 0), 1)
-    P.cell(L.PACK_CELL, ite((c10 > 0) & (c10 < PACK_UP + PACK_REST + PACK_DOWN) & (dl > .2), 1, 0))
-    path_pose(P, 'pk', (up - down) * STAIR_LEN)
-    scale = mx(sm(P.var('pks') / 1.5), .001)
-    w('PackYak', 'x', P.var('pkx'))
-    w('PackYak', 'y', P.var('pky'))
-    set_('pkmove', 1 - sm((c10 - PACK_UP + 2) / 2) + sm((c10 - PACK_UP - PACK_REST) / 2))
-    set_('pkbz', P.var('pkz') + .05 * absx(sinr(P.var('pks') / 1.0)) * P.var('pkmove'))
-    set_('pkc', P.var('pkh') + .5 * sm((c10 - PACK_UP - PACK_REST + 4) / 6))
-    w('PackYak', 'z', P.var('pkbz'))
-    w('PackYak', 'c', P.var('pkc'))
-    for cell in (3040, 3041, 3042):
-        w('PackYak', cell, scale)
-    yak_legs(P, 'PackYak', .9, P.var('pkx'), P.var('pky'), P.var('pkz'), P.var('pkc'), sinr(P.var('pkc')), cosr(P.var('pkc')),
-             P.var('pks'), scale, rest_stride(STAIR_LEN, .9))
-    for i, (period, start, walk, descending) in enumerate(((7, 100, 38, False), (11, 200, 38, True))):
-        cv = f'cv{i}'
-        set_(cv, fmod(mday, period) * 60 + sc - start)
-        frac_ = mn(mx(P.var(cv) / walk, 0), 1)
-        P.cell(L.VILLAGER_CELL0 + i, ite((P.var(cv) > 0) & (P.var(cv) < walk) & (dl > .3), 1, 0))
-        path_pose(P, f'vl{i}', ((1 - frac_) if descending else frac_) * STAIR_LEN)
-        name = f'Villager{i}'
-        w(name, 'x', P.var(f'vl{i}x'))
-        w(name, 'y', P.var(f'vl{i}y'))
-        set_(f'vl{i}bz', P.var(f'vl{i}z') + .03 * absx(sinr(P.var(f'vl{i}s') / .9)))
-        set_(f'vl{i}c', P.var(f'vl{i}h') + (.5 if descending else 0))
-        w(name, 'z', P.var(f'vl{i}bz'))
-        w(name, 'c', P.var(f'vl{i}c'))
-        sc_ = mx(sm(P.var(f'vl{i}s') / 1.5) * (1 - sm((P.var(f'vl{i}s') - STAIR_LEN + 1.5) / 1.5)), .001)
-        for cell in (3040, 3041, 3042):
-            w(name, cell, sc_)
-        person_legs(P, name, P.var(f'vl{i}x'), P.var(f'vl{i}y'), P.var(f'vl{i}bz'), P.var(f'vl{i}c'),
-                    sinr(P.var(f'vl{i}c')), cosr(P.var(f'vl{i}c')), P.var(f'vl{i}s') / .9, 1.0, sc_)
-    # prayer wheels turn, and a villager passing sets each one spinning a full turn (so the pose is the same once they are gone)
-    for i in range(len(L.WHEELS)):
-        push = (sm((P.var('vl0s') - WHEEL_S[i]) / 1.2) + sm((P.var('vl1s') - WHEEL_S[i]) / 1.2)
-                if i < len(L.STAIR_WHEELS) else 0)
-        w(f'Wheel{i}', 'c', (0.08 + 0.01 * (i % 4)) * t + push)
+    walkers(P, tq, sod, t, mi)
 
     # two vultures circle on the updraught by day; their periods divide an hour, so they never jump
     for i, ((vx, vy), r, vz, period) in enumerate(L.VULTURES):
@@ -494,14 +688,16 @@ def program():
     P.cell(L.VULTURE_CELL, ite(dl > .3, 1, 0))
 
     # chimney smoke in the mornings and evenings, the snow plume off the summit, the waterfall and its wheel
-    P.cell(L.SMOKE_CELL, ite(((sod > 18000) & (sod < 36000)) | ((sod > 57600) & (sod < 79200)), 1, 0))
+    smoky = ((sod > 18000) & (sod < 36000)) | ((sod > 57600) & (sod < 79200))
+    houses = prop(None, 'Houses', L.HOUSES_DEFAULT)
     for i, k in enumerate(L.CHIMNEYS):
-        cx_, cy_, w_, d_, h_, top_ = L.HOUSES[k]
+        P.cell(L.SMOKE_CELLS[i], ite(smoky & (houses > k + .5), 1, 0))      # its house has to be there
+        cx_, cy_, cz_ = L.chimney(k)
         u = frac(t / 9 + i * .31)
         name = f'Smoke{i}'
-        w(name, 'x', cx_ + w_ * .25 + 1.6 * u)
-        w(name, 'y', cy_ + d_ * .2)
-        w(name, 'z', top_ + h_ + 1.15 + 2.4 * u)
+        w(name, 'x', cx_ + 1.6 * u)
+        w(name, 'y', cy_)
+        w(name, 'z', cz_ + 2.4 * u)
         w(name, 3051, .75 * sm(u * 5) * (1 - sm((u - .55) / .45)))
         for cell in (3040, 3041, 3042):
             w(name, cell, .5 + 1.2 * u)
@@ -555,10 +751,18 @@ def program():
     P.cell(L.SKY_CELLS[0], ite(dl < .97, 1, 0))
     P.cell(L.SKY_CELLS[1], ite(dl > .01, 1, 0))
     P.cell(L.SKY_CELLS[2], ite(wm > .01, 1, 0))
+    # the village and the galleries: the Houses and Prayer wheels settings show the first N sites (no house or wheel moves);
+    # a house's windows light at dusk, staggered in four groups as before, while the house is there
     lights = prop(None, 'Window lights', 1)
-    for i in range(L.LIT_GROUPS):
-        stagger = (i * 5 % 8) * 7.5
-        P.cell(L.LIT_CELL0 + i, ite((lights > .5) & ((mday >= 1050 + stagger) | (mday < 330 + stagger)), 1, 0))
+    P.cells_below(L.HOUSE_CELL0, L.HOUSES_MAX, houses)
+    P.cells_below(L.WHEEL_CELL0, L.PRAYER_WHEELS_MAX, prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT))
+    for i in range(L.HOUSES_MAX):
+        stagger = ((i % 4) * 5 % 8) * 7.5
+        P.cell(L.LIT_CELL0 + i, ite((lights > .5) & (houses > i + .5) & ((mday >= 1050 + stagger) | (mday < 330 + stagger)), 1, 0))
+    # the Cloud sea setting: Translucent (mist layers over a floor) or Opaque (one solid sea, the first release's look)
+    cloudsea = prop(None, 'Cloud sea', 0)
+    P.cell(L.CLOUD_TRANSLUCENT_CELL, ite(cloudsea < .5, 1, 0))
+    P.cell(L.CLOUD_OPAQUE_CELL, ite(cloudsea > .5, 1, 0))
 
     # the camera: the Journey (three laps a quarter, held at the front for each show) or Still
     e = L.LAP_EASE
@@ -598,7 +802,7 @@ def program():
             pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
         if k == 5:
             pose = pose + 4.0 * P.var('warm') * (1 - P.var('shotw'))          # at dawn and dusk it looks up to the pink peaks
-        set_(f'cam{k}', ite(still > .5, L.FRONT[k], pose))
+        set_(f'cam{k}', ite(still > .5, L.STILL[k], pose))
     for k in range(3):
         for actor in ('Camera', 'cs_wide'):
             w(actor, names[k], P.var(f'cam{k}'))
@@ -609,8 +813,10 @@ def program():
 PROGRAM = program()
 
 
-def frame(hour, minute, second, day=8000, still=0, lights=1, snow=0):
-    settings = {'Camera motion': still, 'Window lights': lights, 'Snowfall': snow}
+def frame(hour, minute, second, day=8000, still=0, lights=1, snow=0, houses=L.HOUSES_DEFAULT,
+          wheels=L.PRAYER_WHEELS_DEFAULT, cloud=0):
+    settings = {'Camera motion': still, 'Window lights': lights, 'Snowfall': snow, 'Houses': houses, 'Prayer wheels': wheels,
+                'Cloud sea': cloud}
     return PROGRAM.run({'hr': hour, 'mi': minute, 'sc': second, 'day': day}, settings)
 
 
@@ -672,7 +878,7 @@ def selftest():
     fr = L.FRONT
     cam = lambda h, m, s, **k: tuple(frame(h, m, s, **k)[0][a, ax] for a, ax in (('Camera', 'x'), ('Camera', 'y'), ('Camera', 'z')))
     assert math.dist(cam(10, 0, 25), fr[:3]) < 1e-3 and math.dist(cam(10, 7, 0), fr[:3]) > 1
-    assert math.dist(cam(10, 7, 0, still=1), fr[:3]) < 1e-6
+    assert math.dist(cam(10, 7, 0, still=1), L.STILL[:3]) < 1e-6
     # the hour call: the camera pushes in on the stable yak while it calls, and is back at the wide view afterwards
     assert math.dist(cam(10, 0, 0), L.YAK_SHOT[:3]) < math.dist(cam(10, 0, 0), fr[:3])          # already easing in at the hour
     for hour in (12, 13, 3):                                         # the close shot is reached by 5 s, however many calls
@@ -724,28 +930,33 @@ def selftest():
             sx = sum(a * b for a, b in zip(d, rt)) / depth / (half * 16 / 9)
             sy = sum(a * b for a, b in zip(d, up)) / depth / half
             assert depth > 1 and abs(sx) < .8 and abs(sy) < .8, (sec, p, sx, sy)
-    # the caravan crosses three times in every quarter, each time the camera is over the bridge, and the direction alternates
+    # the caravan crosses three times in every quarter, and the direction alternates: in its stalls at :15 and :45, away
+    # (beyond the far gate) for the hour show
+    at_stall = lambda h, m, sec: math.dist((frame(h, m, sec)[0]['CaravanYak0', 'x'], frame(h, m, sec)[0]['CaravanYak0', 'y']),
+                                           L.STALLS[0]) < .05
+    assert at_stall(10, 15, 0) and at_stall(10, 45, 0) and not at_stall(10, 0, 0) and not at_stall(10, 30, 0)
+    assert frame(10, 0, 0)[1][L.CARAVAN_CELLS[0]] == 0 and frame(10, 15, 0)[1][L.CARAVAN_CELLS[0]] == 1
+    mid = (L.BRIDGE['x0'] + L.BRIDGE['x1']) / 2
     for quarter in (15, 0):
-        runs, prev, starts = 0, 0, []
+        crossings, ways, prev = 0, [], None
         for i in range(0, 1800):
             sec = i / 2
             w_, c_ = frame(10, quarter + int(sec // 60), sec % 60)
-            on = c_[L.CARAVAN_CELL]
-            if on and not prev:
-                runs += 1
-                starts.append(w_['CaravanYak0', 'x'])
-            prev = on
-        assert runs == 3, (quarter, runs)
-        assert (starts[0] < 30) != (starts[1] < 30) and (starts[1] < 30) != (starts[2] < 30), starts
-    assert frame(10, 8, 0)[1][L.CARAVAN_CELL] == 0, 'no caravan while the camera holds the front view'
-    # the pack yak: climbs, rests at the top, comes down; villagers by day only
-    assert frame(10, 3, 30.0)[1][L.PACK_CELL] == 1 and frame(10, 8, 0.0)[1][L.PACK_CELL] == 0
-    top = frame(10, 4, 25.0)[0]
-    assert math.dist((top['PackYak', 'x'], top['PackYak', 'y']), L.STAIR_PATH[-1][:2]) < .05, top['PackYak', 'x']
-    assert frame(12, 3, 0)[1][L.VILLAGER_CELL0] == 1 and frame(2, 1, 0)[1][L.VILLAGER_CELL0] == 0
+            east = w_['Herder', 'x'] > mid                                                   # the herder, last in or out
+            if prev is not None and east != prev:
+                crossings += 1
+                ways.append(east)
+                assert c_[L.CARAVAN_CELLS[3]] == 1, 'in view on the bridge'
+            prev = east
+        assert crossings == 3 and ways[0] != ways[1] != ways[2], (quarter, crossings, ways)
+    # the pack yak climbs from the byre to the hall and comes back; villagers by day only
+    assert frame(10, 6, 30)[1][L.PACK_CELL] == 1 and frame(10, 2, 0)[1][L.PACK_CELL] == 0
+    assert frame(12, 3, 0)[1][L.VILLAGER_CELL0] == 1 and frame(2, 3, 0)[1][L.VILLAGER_CELL0] == 0
+    assert frame(12, 3, 0, houses=0)[1][L.VILLAGER_CELL0] == 0
     # vultures by day, smoke in the mornings and evenings, lamps and the glowing dial at night, the wheel turning
     assert frame(12, 0, 0)[1][L.VULTURE_CELL] == 1 and frame(0, 0, 0)[1][L.VULTURE_CELL] == 0
-    assert frame(7, 0, 0)[1][L.SMOKE_CELL] == 1 and frame(12, 0, 0)[1][L.SMOKE_CELL] == 0
+    assert frame(7, 0, 0)[1][L.SMOKE_CELLS[0]] == 1 and frame(12, 0, 0)[1][L.SMOKE_CELLS[0]] == 0
+    assert frame(7, 0, 0, houses=0)[1][L.SMOKE_CELLS[0]] == 0
     assert frame(12, 0, 0)[1][L.DIALLIT_CELL] == 0 and frame(21, 40, 0)[1][L.DIALLIT_CELL] == 1
     assert frame(21, 40, 0, lights=0)[1][L.DIALLIT_CELL] == 0
     assert sum(frame(21, 40, i / 3)[1][L.LAMP_CELL0 + 1] for i in range(60)) in range(40, 60) and frame(12, 0, 0)[1][L.LAMP_CELL0] == 0
@@ -773,17 +984,19 @@ def selftest():
                          + [(12, 0, i / 200) for i in range(41)]
                          + [(12, 0, YAK_RETURN - .2 + i / 200) for i in range(int((YAK_BACK_SECONDS + .4) * 200))], L.COURT_Z)
     assert worst < .01, worst
-    on = next(sec for sec in range(900, 1800) if frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 3040] == 1
-              and frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 'c'] == .25)
-    worst_c = planted_slip('CaravanYak0', 1.0, STRIDE, lambda w: w['CaravanYak0', 'x'] - L.CARAVAN_X0,
+    # the lead caravan yak on the bridge, inbound in the hour's first crossing (n = 0): s = V_YAK * (t - 60)
+    R = CARAVAN_ROUTES['CaravanYak0']
+    on = next(sec for sec in range(60, 300) if L.BRIDGE['x0'] + 2 < frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 'x'] < L.BRIDGE['x1'] - 8)
+    worst_c = planted_slip('CaravanYak0', 1.0, rest_stride(R['L'], 1.0), lambda w: V_YAK * (w['_t'] - 60),
                            [(10, (on + i // 100) // 60, (on + i // 100) % 60 + (i % 100) / 100) for i in range(800)], None)
     assert worst_c < .01, worst_c
     gap = [abs(frame(10, 30, 3 + i / 20)[0]['CymbalR', 'x'] - frame(10, 30, 3 + i / 20)[0]['CymbalL', 'x']) for i in range(0, 60)]
     assert max(gap) > .7 and min(gap) < .3, (max(gap), min(gap))
     assert frame(10, 8, 0)[0]['MillWheel', 'b'] == frame(10, 8, 0)[0]['WaterWheel', 'b']
-    # a villager passing sets a wheel spinning a full turn
-    w0 = frame(12, 3, 0)[0]['Wheel0', 'c'] - .08 * 180
-    assert -.01 <= w0 <= 2.01, w0
+    # prayer wheels rest at a whole turn, and turn as a villager passes on the kora
+    kora = next(i for i in WHEEL_PASSES if L.WHEELS[i][5].startswith('the kora'))
+    angles = [frame(10, 2 + i // 60, i % 60)[0][f'Wheel{kora}', 'c'] for i in range(0, 600)]
+    assert any(abs(a - round(a)) > .1 for a in angles) and abs(angles[0] - round(angles[0])) < 1e-9
     # the Journey flies lower at night and looks up at dawn and dusk
     day_z, night_z = cam(10, 7, 0)[2], cam(23, 7, 0)[2]
     assert abs(night_z - (day_z - NIGHT_DROP)) < .3, (day_z, night_z)
