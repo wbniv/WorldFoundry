@@ -787,6 +787,10 @@ def program():
     active = (th > -20) & (th < SHOW)
     set_('push', ite(active, sm((th + 18) / 20.0) * (1 - sm((th - P.var('tout')) / 13.5)), 0))
     set_('close', ite(active, sm((th + 6) / 10.0), 0))
+    # ... and pulls back to the raised show view over the courtyard front, not to the front view 6 m below the courtyard,
+    # whose line to the dancers the courtyard's front wheel rows and edge cut (Will, 2026-12-03). The base the push
+    # starts from and returns to switches from the front view to the raised one while the camera is on the yak (push 1).
+    set_('rb', sm((th - 2) / 6.0))
     still = prop(None, 'Camera motion', 0)
     coefs = [coefficients(i) for i in range(legs)]
     names = ('x', 'y', 'z')
@@ -796,7 +800,8 @@ def program():
             cub.append(chain(U, [coefs[i][k][ci] for i in range(legs)], tau[1:legs]))
         journey = ((cub[0] * uu + cub[1]) * uu + cub[2]) * uu + cub[3]
         arch = YAK_ARCH * P.var('push') * (1 - P.var('push')) if k == 2 else 0      # the dolly arcs over the courtyard's front wheel row
-        shot = ite(qn < .5, L.FRONT[k] + (L.YAK_SHOT[k] + (L.YAK_CLOSE[k] - L.YAK_SHOT[k]) * P.var('close') - L.FRONT[k]) * P.var('push') + arch, ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
+        base = L.FRONT[k] + (L.SHOW_RAISED[k] - L.FRONT[k]) * P.var('rb')
+        shot = ite(qn < .5, base + (L.YAK_SHOT[k] + (L.YAK_CLOSE[k] - L.YAK_SHOT[k]) * P.var('close') - base) * P.var('push') + arch, ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
         pose = journey + (shot - journey) * P.var('shotw')
         if k == 2:
             pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
@@ -874,16 +879,17 @@ def selftest():
     dec, jul = 9833, 9833 - 150
     assert frame(12, 0, 0, day=dec)[1][L.SNOW_CELL0] == 1 and frame(12, 0, 0, day=jul)[1][L.SNOW_CELL0] == 0
     assert frame(12, 0, 0, day=jul, snow=1)[1][L.SNOW_CELL0] == 1 and frame(12, 0, 0, day=dec, snow=2)[1][L.SNOW_CELL0] == 0
-    # the camera: the front view for each show, still holds it, the Journey moves and is continuous
-    fr = L.FRONT
+    # the camera: the hour show eases in from the front view and ends at the raised view over the courtyard front; still holds
+    # it, the Journey moves and is continuous
+    fr, up = L.FRONT, L.SHOW_RAISED
     cam = lambda h, m, s, **k: tuple(frame(h, m, s, **k)[0][a, ax] for a, ax in (('Camera', 'x'), ('Camera', 'y'), ('Camera', 'z')))
-    assert math.dist(cam(10, 0, 25), fr[:3]) < 1e-3 and math.dist(cam(10, 7, 0), fr[:3]) > 1
+    assert math.dist(cam(10, 0, 25), up[:3]) < 1e-3 and math.dist(cam(10, 7, 0), up[:3]) > 1
     assert math.dist(cam(10, 7, 0, still=1), L.STILL[:3]) < 1e-6
-    # the hour call: the camera pushes in on the stable yak while it calls, and is back at the wide view afterwards
+    # the hour call: the camera pushes in on the stable yak while it calls, and pulls back to the raised view afterwards
     assert math.dist(cam(10, 0, 0), L.YAK_SHOT[:3]) < math.dist(cam(10, 0, 0), fr[:3])          # already easing in at the hour
     for hour in (12, 13, 3):                                         # the close shot is reached by 5 s, however many calls
         assert math.dist(cam(hour, 0, 5), L.YAK_CLOSE[:3]) < 1e-6, hour
-    assert math.dist(cam(12, 0, 25.9), fr[:3]) < 1e-3 and math.dist(cam(1, 0, 25.9), fr[:3]) < 1e-3
+    assert math.dist(cam(12, 0, 25.9), up[:3]) < 1e-3 and math.dist(cam(1, 0, 25.9), up[:3]) < 1e-3
     assert math.dist(cam(10, 15, 3), L.SHOTS[15][:3]) < 1e-6
     # the temple doors open for a show or a solo that walks out, and are shut otherwise
     assert abs(frame(12, 0, 4.0)[0]['DoorL', 'c'] + OPEN) < 1e-6 and abs(frame(12, 0, 4.0)[0]['DoorR', 'c'] - OPEN) < 1e-6

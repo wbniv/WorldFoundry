@@ -301,7 +301,7 @@ TYPEENTRYINT32(Cloud sea,,0,1,0,"Translucent|Opaque",SHOW_AS_RADIOBUTTONS|SHOW_A
 | View | Change |
 |---|---|
 | Still view and Journey stop 1 | the fitted view: eye (12, −36.2, 18), target (4.8, 7.9, 12.6) |
-| Hour show | unchanged: the shipped front view and its push-ins |
+| Hour show | the push-in on the stable yak starts from the front view as before; the pull-back now ends at the raised view over the courtyard front, eye (7, −11, 22), look-at (7, 7, 22) (`SHOW_RAISED`), not at the front view 6 m below the courtyard ([The hour show](#the-hour-show-are-the-dial-and-dancers-visible)) |
 | Journey stop 2 | low along the terraces, unchanged in place |
 | Journey stop 6 (the bridge view) | from south-east of the bridge, eye (47, −21, 10): the caravan heading for the gatehouse, the monastery and dial above, the village to the left (approved) |
 | Other Journey stops | unchanged, re-checked for clearance against the new rock |
@@ -390,12 +390,29 @@ The same sweep found ten of the 44 boulders and shrubs (`DECOR`) with part of th
 
 Will, 2026‑12‑03: "have we verified that the clock and dancers are visible (mostly closely)? last time the view was too far away AND obstructed by the prayer wheels", and "make sure that's a regression test".
 
-**No, not for most of the dance.** The engine frames below are 10:00:03 to :25 of the hour show and the solos at :15, :30 and :45, each frame from the real engine. The check measures the same thing every 0.5 s:
+**Before the fix, no, not for most of the dance.** The first engine frames (10:00:03 to :25 of the hour show and the solos at :15, :30 and :45) and the check, every 0.5 s, found this:
 
-1. **0 to 14 s: the camera is in the stable, close on the stable yak's call.** The dancers come out of the hall door beside and behind the camera. Each is big (20–44 % of picture height) but mostly out of frame: Dancer2 is in frame for 18 of its 66 samples, Dancer4 for 8 of 48, Dancer5 for 10 of 44. The dial is out of frame until 15.5 s.
-2. **15 to 17 s: the one clear moment.** As the camera pulls back over the courtyard, all six dancers, the drummer, the cymbalist and the dial are in frame and unobstructed. The dancers are 9–21 % of picture height and the dial 20–30 %.
-3. **From 17 s: the courtyard front's wheel rows hide them.** The camera eases down to the shipped front view, eye (7, −34, 12), 6 m *below* the courtyard (z 18). Every line to a dancer's chest, then head, passes through the courtyard front's outer and inner wheel rows (wheels 10–19 and 168–169, both in the default 108). From 21.5 s the courtyard's own edge hides the last dancer. By then the dancers are 4–5 % of picture height, and they are back inside by 24 s. In the Prayer wheels 0 frames the 10:00:17 dancers are unobstructed but small, and from :20 the courtyard edge hides them anyway.
-4. **The solos are fine.** At :30 the drummer and the cymbalist are 8.7–12.4 % of picture height. At :45 the solo dancer is 10.0–13.5 % and the dial 20–26 %. The sightlines to their heads and chests are clear, though the wheel row covers their legs at Prayer wheels 108 and 500. At :15 the horns play and nobody dances.
+1. **0 to 14 s: the camera is in the stable, close on the stable yak's call.** The dancers come out of the hall door beside and behind the camera, big (20–44 % of picture height) but mostly out of frame. The dial is out of frame until 15.5 s.
+2. **15 to 17 s: the one clear moment,** as the camera pulls back over the courtyard.
+3. **From 17 s: the courtyard front's wheel rows hide them.** The camera eased down to the shipped front view, eye (7, −34, 12), 6 m *below* the courtyard (z 18). Every line to a dancer's chest, then head, passed through the courtyard front's outer and inner wheel rows (wheels 10–19 and 168–169, both in the default 108), and from 21.5 s through the courtyard's own edge. The dancers were 4–5 % of picture height by then: 94 blocked sightlines, 47 in each dance hour checked (10:00 and 12:00).
+4. **The solos were fine:** at :30 the drummer and the cymbalist 8.7–12.4 %, at :45 the solo dancer 10.0–13.5 % and the dial 20–26 %.
+
+**Will's decision, 2026‑12‑03: "raise the end of the pull-back above the courtyard front".** The hour show's pull-back now ends at **`SHOW_RAISED`: eye (7, −11, 22), looking at (7, 7, 22)**. That is 4 m above the courtyard and 10.6 m in front of its edge, on the dial's centre line. It holds there until the show is over, and then releases into the Journey as before (`HOLD_HOUR` 26 s, then the 8 s release).
+
+- **How the path changed.** The push-in starts from the front view as before, so the hour call's shots are unchanged from −18 s to the start of the pull-back (`push` and `close` are untouched). While the camera is on the yak (push exactly 1, +2 to +8 s), the base it returns to eases from the front view to the raised view (`rb` in `timeline.py`), which no frame shows. The pull-back from the yak's close shot (+10 s, over 13.5 s) then lands on the raised view instead of dropping 8 m below the courtyard. The dolly's arc (`YAK_ARCH`) is kept: without it the camera passes 1.5 m from the drummer's head; with it no performer comes nearer than 3.6 m (at +3.1 s, in the unchanged push-in).
+- **How the spot was chosen.** A grid search with the check's own sampler (`show_visibility`) over eye y −14 to −3, z 20.5 to 27.5, x 7 and 8.5, and look-at y 4 to 8, z 19 to 24. Every candidate cleared every sightline. The choice is the nearest one that keeps the smallest dancer at 8 % or more and the camera within the speed limit. The release from the raised view into the Journey is the fastest stretch: 4.87 m/s, against selftest's 5 m/s ceiling (4.96 m/s before). Nearer spots give bigger dancers but break the limit (y −10: 5.03 m/s); farther ones (y −14) drop the smallest dancer to 7.4 %.
+- **What the check measures now** (every 0.5 s, hours 10 and 12 for 0–30 s and the solos, Prayer wheels 500, Houses 24): **0 blocked sightlines**. The smallest dancer is **8.3 %** (Dancer0) and the dial **22.2–61.2 %**. Drummer and cymbalist are 8.0 % at their farthest, set by the unchanged :30 shot. The dancers are in frame for more of the show than before (Dancer3 50 of 62 samples), but not during the yak's close shot (0–14 s), which is unchanged by design.
+- **Clearance.** `build.sh` passes: yak head 1.80 m from the camera at its closest (1.52 m before), Journey 1.34 m minimum eye distance. The hour camera is now sampled from −12 s to +50 s, through the hold and the release; it used to stop at +24 s.
+
+[![10:00:17, :20 and :25 at Prayer wheels 108: before (front view) and after (raised view)](2026-12-03-gompa-layout-and-paths/engine-show-before-after.png)](2026-12-03-gompa-layout-and-paths/engine-show-before-after.png)
+
+**What the engine frames show.**
+
+- **10:00:17:** the six dancers in their ring, the drummer and the yak, all large and unobstructed. The dial is above the frame for this second.
+- **:20:** the dial large at the top, the last dancers going in at the door, the front wheel row along the bottom of the frame and not in front of anyone.
+- **:25:** the raised view held; the dancers are inside.
+- **:14:** while the camera arcs back from the yak it looks steeply down onto the courtyard (dancers and yak clear, seen from above). This is the kept `YAK_ARCH`.
+- **Solos:** unchanged.
 
 [![Hour show and solos at Prayer wheels 108 (default), Houses 14](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png)](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png)
 
@@ -405,14 +422,11 @@ Will, 2026‑12‑03: "have we verified that the clock and dancers are visible (
 
 [![Hour show and solos at Houses 24](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png)](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png)
 
-The size rules (dial ≥ 10 %, each dancer ≥ 5 % at its closest and ≥ 3 % at its farthest) pass. The smallest dancer is 4.1 % and the smallest dial 10.7 %. What fails is sight: 94 blocked sightlines, 47 in each dance hour checked (10:00 and 12:00), all between +17.0 and +22.0 s.
+**The regression test.** Check 16 in `build_mockup.py` and `test_the_show_keeps_the_dial_and_dancers_in_clear_sight` in [`tests/test_monastery_layout.py`](../../tests/test_monastery_layout.py) step through timeline's own show camera every 0.5 s: hours 10 and 12 for 0–30 s, and :30 and :45 for 0–12 s, with Prayer wheels 500 and Houses 24. Each step casts lines to the dial centre and to each performer's head and chest. The solids are the mockup's (rock, terraces, houses, hall, tower, parapets), plus every prayer wheel (drum and roof, 1.72 m, the kora's included) and the flag poles.
 
-**Not fixed here: Will's call.** Moving or dropping a prop does not clear this. The blockers are the default set's first run (the courtyard front rows), and after them the courtyard edge itself, so it is the camera, not a prop. The options:
-
-- **Camera.** End the hour show's pull-back above the courtyard, for example at the :45 solo shot `SHOTS[45]` (eye z 22.5), not at the front view's eye z 12. Or start the dancers once the camera has left the stable yak.
-- **Wheels.** Move the courtyard front's wheel rows off the camera side. This changes the default set and every wheel index after it.
-
-**The regression test.** Check 16 in `build_mockup.py` and `test_the_show_keeps_the_dial_and_dancers_in_clear_sight` in [`tests/test_monastery_layout.py`](../../tests/test_monastery_layout.py) step through timeline's own show camera every 0.5 s: hours 10 and 12 for 0–30 s, :30 and :45 for 0–12 s, with Prayer wheels 500 and Houses 24. Each step casts lines to the dial centre and to each performer's head and chest. The solids are the mockup's (rock, terraces, houses, hall, tower, parapets), plus every prayer wheel (drum and roof, 1.72 m, the kora's included) and the flag poles. The test is marked `xfail(strict=True)` with the reason above, so the suite stays green while the defect is open. It fails the suite as soon as it passes, so the marker goes with the fix. `test_the_show_check_can_fail` is its negative control. A synthetic wheel put on a clear line to the dial must be reported, and moving the camera 40 m back must break the size rule.
+- **Thresholds** (`build_mockup.SHOW_MIN`) are raised to what the raised view achieves: dial 20 %, every dancer 8 %, drummer and cymbalist 7.5 %. The test also asserts they never fall below the plan's floor of 10 % and 5 % / 3 %.
+- **No xfail.** The strict-xfail marker is gone; the test now passes.
+- **Negative control.** `test_the_show_check_can_fail`: a synthetic wheel put on a clear line to the dial must be reported, and moving the camera 40 m back must break the size rule.
 
 ## Verification
 
@@ -440,6 +454,32 @@ The size rules (dial ≥ 10 %, each dancer ≥ 5 % at its closest and ≥ 3 % at
     ```
 
     **PASS** (2026‑12‑03, after the move into the level: `layout-3d.html` and `checks.json` rebuilt byte-identical).
+
+    Re-run 2026‑12‑03 after the raised show camera (16 checks since the herd fix and the show check):
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py; echo "exit $?"'
+    PASS Every trip begins and ends out of sight (inside a door, the hall, the tunnel) or at a stall: 64 trips an hour at the default 14 houses, 248 across all 25 Houses values
+    PASS Every visible step of every route stands on rock, a terrace, a stair, a floor or the bridge deck: 1171 samples
+    PASS No visible route passes through a wall, a house, a boulder, a parapet or the rock
+    PASS Every house stands clear of the ground above it: 24 houses and the byre (the shipped layout buries 4 of its 9: house 1 (100 % of it under ground rising 2.4 m), house 2 (14 % of it under ground rising 2.4 m), house 3 (100 % of it under ground rising 5.8 m), house 5 (100 % of it under ground rising 3.4 m))
+    PASS All 24 house sites and the byre stand clear of each other, the stair, the steps, the walls, the boulders and shrubs, the flag poles, the grazing yaks and every prayer wheel
+    PASS 500 prayer-wheel slots for the setting's 0–500, every one on the ground and clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default 108 is whole runs (the courtyard front row, the chorten ring, the west side of the kora)
+    PASS No walker brushes a prayer wheel: the nearest drum is 0.15 m from a walker's side (Pack yak at (-15.9, -7.1, 8.0)), with all 500 wheels in place
+    PASS No two walkers touch at any half second of the hour, at any Houses value 0–24: closest 0.16 m (CaravanYak0 and StableYak at 06:00.0 with 0 houses)
+    PASS Every doorway and the well are deep enough to swallow the largest walker using them
+    PASS Nobody crosses the courtyard or walks the kora during a show, and the stable is still during the hour show
+    PASS Lanes, the kora, landings and floors are level (steepest 0.0 %); the spiral tunnel climbs at most 24 %, inside the 25 % a laden yak can walk
+    PASS The dial is 11.7 % of picture height in the Still view (needs 10 %)
+    PASS The Still view frames all 14 of the default 14 houses (the concept shows about nine): sites 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18
+    PASS Every Journey stop is at least 1.5 m from the rock and buildings: 1: 22.3 m, 2: 7.6 m, 3: 3.0 m, 4: 17.6 m, 5: 9.2 m, 6: 12.1 m, 7: 20.9 m
+    PASS Fixed props stand on ground: all 5 grazing yaks (2.5 m x scale of ground all round), 3 flag poles (0.5 m) and 41 boulders and shrubs (their whole footprint)
+    PASS The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ 20 %, each dancer ≥ 8 % of picture height, drummer and cymbalist ≥ 7.5 %, every 0.5 s, Prayer wheels 500, Houses 24): sizes dial 22.2–61.2 %, Dancer0 8.3–35.9 %, Drummer 8.0–42.3 %, Dancer3 10.4–50.3 %; in frame dial 45/123, Dancer0 37/95, Dancer3 50/62
+    layout-3d.html: 334 KB, 218 blocks and 434 prisms (layout 2), 179 (shipped), 225 path edges, 64 trips an hour
+    exit 0
+    ```
+
+    **PASS** (2026‑12‑03): sixteen PASS lines, exit 0.
 
 2. Regenerate the PNGs from the live page: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/capture.py`. Expect no page errors and every PNG under 512 KB.
 
@@ -587,7 +627,35 @@ The size rules (dial ≥ 10 %, each dancer ≥ 5 % at its closest and ≥ 3 % at
     2 passed, 13 deselected, 1 xfailed in 54.33s
     ```
 
-    **FAIL** (2026‑12‑03), recorded as a strict xfail. The negative control (`test_the_show_check_can_fail`) passes, so the check can fail. The sizes pass. The sightlines fail from +17 s of each dance hour: the courtyard front's two wheel rows, then the courtyard edge, stand between the front view and the dancers. Step 1's `build_mockup.py` therefore exits 1 until the camera or the wheel rows change, which is Will's decision. Engine frames: [Prayer wheels 108](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png), [0](2026-12-03-gompa-layout-and-paths/engine-show-wheels0.png), [500](2026-12-03-gompa-layout-and-paths/engine-show-wheels500.png), [Houses 24](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png).
+    ~~**FAIL** (2026‑12‑03), recorded as a strict xfail.~~ Superseded by the re-run below. The negative control (`test_the_show_check_can_fail`) passes, so the check can fail. The sizes pass. The sightlines fail from +17 s of each dance hour: the courtyard front's two wheel rows, then the courtyard edge, stand between the front view and the dancers. Step 1's `build_mockup.py` therefore exits 1 until the camera or the wheel rows change, which is Will's decision. Engine frames: [Prayer wheels 108](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png), [0](2026-12-03-gompa-layout-and-paths/engine-show-wheels0.png), [500](2026-12-03-gompa-layout-and-paths/engine-show-wheels500.png), [Houses 24](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png).
+
+    Re-run 2026‑12‑03 after Will's decision (the pull-back ends at `SHOW_RAISED`), with the xfail marker removed:
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py; echo "exit $?"'
+    PASS ... (checks 1-15 as in step 1)
+    PASS The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ 20 %, each dancer ≥ 8 % of picture height, drummer and cymbalist ≥ 7.5 %, every 0.5 s, Prayer wheels 500, Houses 24): sizes dial 22.2–61.2 %, Dancer0 8.3–35.9 %, Drummer 8.0–42.3 %, Dancer3 10.4–50.3 %; in frame dial 45/123, Dancer0 37/95, Dancer3 50/62
+    exit 0
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q -p no:cacheprovider -rxX tests/test_monastery_layout.py -k "fifteen or show"'
+    ...                                                                      [100%]
+    3 passed, 13 deselected in 103.90s (0:01:43)
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q -p no:cacheprovider -rxX tests/test_monastery_props_on_ground.py tests/test_monastery_layout.py tests/test_monastery_village.py'
+    ........................................................................ [ 96%]
+    ...                                                                      [100%]
+    75 passed in 449.10s (0:07:29)
+    $ scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py
+    5599 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    $ scripts/in-linux-container.sh python3 tests/forth_dict_usage.py
+    dictionary: 2060 bytes before the director, 76284 after; director 74224 bytes; 54788 of 131072 left
+    $ bash wflevels/monastery_village/build.sh          # the Blender container
+    Yak head clearance: 1.80 m from the camera at its closest (hour 12, 1.2 s); near plane 1.0 m
+    Journey clearance: 1.34 m minimum eye distance; 42642 near-plane samples clear
+    Cloudgate Gompa: 683 actors, 90368 town triangles
+    $ scripts/in-linux-container.sh bash -c 'cd /src/wflevels/monastery_village && python3 -c "import timeline as tl; tl.selftest()"'
+    timeline selftest: OK (closest dancers 2.40 m; dial 10.6 % of picture height; camera moves at most 4.87 m/s; planted hooves slide at most 0.0000 mm/s (stable yak), 5.2072 mm/s (caravan); the stable yak walks out in 8.0 s at 0.40 m/s, peak 0.60 m/s, shortest swing 0.38 s, and back in 6.5 s, shortest swing 0.31 s)
+    ```
+
+    **PASS** (2026‑12‑03). 0 blocked sightlines. The smallest dancer is 8.3 % of picture height and the dial 22.2 %, against the raised thresholds (dial 20 %, dancer 8 %, musicians 7.5 %). The director grew by 134 bytes (74 090 to 74 224). The camera's top speed fell from 4.96 to 4.87 m/s. Engine frames: [before and after](2026-12-03-gompa-layout-and-paths/engine-show-before-after.png), [Prayer wheels 108](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png), [0](2026-12-03-gompa-layout-and-paths/engine-show-wheels0.png), [500](2026-12-03-gompa-layout-and-paths/engine-show-wheels500.png), [Houses 24](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png).
 
 ## Why the director is 74 KB
 

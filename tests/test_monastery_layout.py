@@ -43,17 +43,16 @@ def test_the_first_fifteen_checks_pass_on_the_levels_own_layout(mockup, scene):
     assert not failed, failed
 
 
-@pytest.mark.xfail(strict=True, reason="2026-12-03: from +17 s of the hour show the camera eases back down to the front view "
-                   "(eye z 12, 6 m below the courtyard), and the courtyard front's two wheel rows, then the courtyard edge, hide the "
-                   "dancers; the fix (camera or wheel rows) is Will's call. strict: this test fails the suite once it passes, so "
-                   "remove the marker with the fix")
 def test_the_show_keeps_the_dial_and_dancers_in_clear_sight(mockup, scene):
     """Will, 2026-12-03: "have we verified that the clock and dancers are visible (mostly closely)? last time the view was
     too far away AND obstructed by the prayer wheels". Every 0.5 s of the hour show (10:00 and 12:00) and the solos at :30
     and :45, with Prayer wheels at 500 and Houses at 24: no solid (a prayer wheel, the kora's included, a flag pole, a house,
     a parapet, the rock) crosses the line from the show camera to the dial centre or to a dancer's head or chest (or the
-    drummer's or cymbalist's head), the dial is at least 10 % of picture height whenever anyone performs, and each dancer
-    at least 5 % at its closest and 3 % at its farthest."""
+    drummer's or cymbalist's head), and each is large enough whenever anyone performs: the plan's floor was the dial 10 %
+    and a dancer 5 % at its closest, 3 % at its farthest; since the hour show's pull-back ends at the raised view over the
+    courtyard front (L.SHOW_RAISED, Will's decision 2026-12-03) the floor is what that achieves, build_mockup.SHOW_MIN:
+    the dial 20 %, every dancer 8 %, drummer and cymbalist 7.5 %."""
+    assert mockup.SHOW_MIN["dial"][1] >= .10 and mockup.SHOW_MIN["dancer"] >= (.05, .03)
     r = mockup.show_visibility(scene)
     assert not r["blocks"], mockup.show_visibility_text(r)
     assert not r["small"], mockup.show_visibility_text(r)

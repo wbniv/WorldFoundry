@@ -33,6 +33,7 @@ FRONT = (7.0, -34.0, 12.0, 7.0, 11.0, 22.0)
 YAK_SHOT = (10.0, -4.5, 25.4, 12.8, 5.5, 19.3)
 # ... and lands on a closer, low three-quarter view of the head, horns, ruff and bell for the first calls.
 YAK_CLOSE = (11.9, 9.2, 20.4, 12.6, 5.5, 19.4)
+SHOW_RAISED = (7.0, -11.0, 22.0, 7.0, 7.0, 22.0)  # where the hour show's pull-back ends (eye, target), 4 m above the courtyard, 10.6 m in front of it
 SHOTS = {15: (7.0, -9.0, 22.5, 7.0, 11.0, 26.0), 30: (7.0, -7.5, 22.0, 7.0, 7.0, 23.0),
          45: (7.0, -8.0, 21.5, 7.0, 6.0, 22.0)}
 TAU = 2 * math.pi
@@ -443,7 +444,7 @@ HIDE_PAD = 0.3
 # ---- the camera ---------------------------------------------------------------------------------------------------
 CONCEPT_VIEW = (12.0, -36.2, 18.0, 4.8, 7.9, 12.6)       # the Still view and Journey stop 1 (eye, target): fitted to the
 #   concept painting (dial, courtyard corners, bridge ends; 5 % rms): 18 m up, 7° down, turned 9° west; dial 11.7 % tall
-SHOW_VIEW = FRONT                                     # the hour show keeps its front view and push-ins
+SHOW_VIEW = FRONT                                     # the hour show starts from the front view and ends at SHOW_RAISED
 BRIDGE_VIEW = (47.0, -21.0, 10.0, 14.0, 4.0, 16.0)        # the concept's bridge view, as near as the layout allows: the
 #   caravan on the bridge heading for the gatehouse, the monastery and dial above, the village to the left. (The concept
 #   looks straight along the bridge at the dial; here the dial faces south and the bridge runs east-west, so the view is

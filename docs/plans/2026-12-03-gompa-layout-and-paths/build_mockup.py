@@ -526,6 +526,11 @@ def sat_overlap(p1, p2):
 
 
 DANCER_H, DANCER_HEAD, DANCER_CHEST = 2.05, 1.62, 1.25      # town.py dancer(): the hat's tip, the mask's centre, the sleeves
+# Share of picture height (at its closest, at its farthest) each must reach. The plan's floor was the dial 10 % and a
+# dancer 5 % / 3 %, Will's aim for "mostly closely" a dancer 8 % / 5 %; since the raised pull-back (2026-12-03) the show
+# gives the dial 22.2 % and every dancer 8.3 % at least, so the floor is raised to what it achieves. The musicians are
+# framed by the :30 shot, unchanged: 8.0 %.
+SHOW_MIN = {'dial': (.20, .20), 'dancer': (.08, .08), 'Drummer': (.075, .075), 'Cymbalist': (.075, .075)}
 SHOW_SEGMENTS = (('the hour show at 10:00', 10, 0, 0.0, 30.0), ('the hour show at 12:00', 12, 0, 0.0, 30.0),
                  ('the drummers at :30', 10, 30, 0.0, 12.0), ('the solo dance at :45', 10, 45, 0.0, 12.0))
 
@@ -610,11 +615,10 @@ def show_visibility(S, extra=(), back=0.0, segments=SHOW_SEGMENTS, step=0.5):
                 if b:
                     blocks.append((seg, s, f'{who} {part}', b[0], [round(c, 1) for c in b[1]]))
             s += step
-    rule = {'dial': (.10, .10)}
     small = []
     for who, v in sizes.items():
         lo, hi = min(x[0] for x in v), max(x[0] for x in v)
-        need_hi, need_lo = rule.get(who, (.05, .03))
+        need_hi, need_lo = SHOW_MIN.get(who, SHOW_MIN['dancer'])
         if hi < need_hi or lo < need_lo:
             worst = min(v)
             small.append(f'{who} {lo * 100:.1f}–{hi * 100:.1f} % ({worst[1]} +{worst[2]:.1f} s)')
@@ -635,8 +639,9 @@ def show_visibility_text(r):
             segs.setdefault(seg, []).append(t)
         return ', '.join(f'{seg} +{min(ts):.1f}–{max(ts):.1f} s' for seg, ts in segs.items())
     blk = '; '.join(f'{src} {len(v)}× ({when(v)})' for src, v in list(by.items())[:4])
-    return ('The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ 10 %, each dancer ≥ 5 % '
-            f'at its closest and ≥ 3 % at its farthest, every 0.5 s, Prayer wheels {NL.PRAYER_WHEELS_MAX}, Houses {NL.HOUSES_MAX}): '
+    return (f'The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ {SHOW_MIN["dial"][1] * 100:.0f} %, '
+            f'each dancer ≥ {SHOW_MIN["dancer"][1] * 100:.0f} % of picture height, drummer and cymbalist ≥ {SHOW_MIN["Drummer"][1] * 100:.1f} %, '
+            f'every 0.5 s, Prayer wheels {NL.PRAYER_WHEELS_MAX}, Houses {NL.HOUSES_MAX}): '
             f'sizes {sz}; in frame {fr}'
             + ('' if not r['blocks'] else f'; {len(r["blocks"])} sightlines blocked: {blk}')
             + ('' if not r['small'] else '; too small: ' + ', '.join(r['small'])))
