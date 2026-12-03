@@ -1,4 +1,4 @@
-"""Cloudgate Gompa, layout 2: the plan's fourteen checks against the level's own layout.py and paths.py, and the
+"""Cloudgate Gompa, layout 2: the plan's sixteen checks against the level's own layout.py and paths.py, and the
 regression guards for the walkers that "scale into nothing" (Will, 2026-12-03).
 
 Plan docs/plans/2026-12-03-gompa-layout-and-paths.md (Verification 3). The mockup's checks run on layout.py itself
@@ -29,11 +29,52 @@ def mockup():
     return build_mockup
 
 
-def test_the_fourteen_checks_pass_on_the_levels_own_layout(mockup):
-    results = mockup.checks(mockup.build_new())
-    assert len(results) == 14
-    failed = [r for r in results if not r[0]]
+@pytest.fixture(scope="module")
+def scene(mockup):
+    return mockup.build_new()
+
+
+def test_the_first_fifteen_checks_pass_on_the_levels_own_layout(mockup, scene):
+    """Checks 1-15 pass (the 15th, 2026-12-03: fixed props stand on ground). The 16th, the show's sightlines and sizes,
+    is test_the_show_keeps_the_dial_and_dancers_in_clear_sight below."""
+    results = mockup.checks(scene)
+    assert len(results) == 16
+    failed = [r for r in results[:15] if not r[0]]
     assert not failed, failed
+
+
+@pytest.mark.xfail(strict=True, reason="2026-12-03: from +17 s of the hour show the camera eases back down to the front view "
+                   "(eye z 12, 6 m below the courtyard), and the courtyard front's two wheel rows, then the courtyard edge, hide the "
+                   "dancers; the fix (camera or wheel rows) is Will's call. strict: this test fails the suite once it passes, so "
+                   "remove the marker with the fix")
+def test_the_show_keeps_the_dial_and_dancers_in_clear_sight(mockup, scene):
+    """Will, 2026-12-03: "have we verified that the clock and dancers are visible (mostly closely)? last time the view was
+    too far away AND obstructed by the prayer wheels". Every 0.5 s of the hour show (10:00 and 12:00) and the solos at :30
+    and :45, with Prayer wheels at 500 and Houses at 24: no solid (a prayer wheel, the kora's included, a flag pole, a house,
+    a parapet, the rock) crosses the line from the show camera to the dial centre or to a dancer's head or chest (or the
+    drummer's or cymbalist's head), the dial is at least 10 % of picture height whenever anyone performs, and each dancer
+    at least 5 % at its closest and 3 % at its farthest."""
+    r = mockup.show_visibility(scene)
+    assert not r["blocks"], mockup.show_visibility_text(r)
+    assert not r["small"], mockup.show_visibility_text(r)
+
+
+def test_the_show_check_can_fail(mockup, scene):
+    """Negative controls for the check above: a synthetic prayer wheel on a sightline that is clear is reported, and the
+    camera moved 40 m back along its view breaks the size rule."""
+    w, _ = tl.frame(10, 45, 6.0, wheels=L.PRAYER_WHEELS_MAX, houses=L.HOUSES_MAX)
+    cam = [w["Camera", a] for a in "xyz"]
+    dial = (L.DIAL["x"], L.DIAL["y"], L.DIAL["z"])
+    seg = [("the solo dance at :45", 10, 45, 6.0, 6.0)]
+    assert not mockup.show_visibility(scene, segments=seg)["blocks"]          # clear without it
+    m = [cam[i] + (dial[i] - cam[i]) * .5 for i in range(3)]
+    fp = mockup.rect_xy(m[0] - .25, m[1] - .25, m[0] + .25, m[1] + .25)
+    fake = {"poly": fp, "bb": mockup._bb(fp), "z0": m[2] - 1.0, "z1": m[2] + .72, "src": "synthetic prayer wheel"}
+    hits = mockup.show_visibility(scene, extra=[fake], segments=seg)["blocks"]
+    assert any(b[3] == "synthetic prayer wheel" and b[2] == "dial centre" for b in hits), hits
+    assert not mockup.show_visibility(scene, segments=[("the solo dance at :45", 10, 45, 0.0, 12.0)])["small"]
+    small = mockup.show_visibility(scene, back=40.0, segments=[("the solo dance at :45", 10, 45, 0.0, 12.0)])["small"]
+    assert any(s.startswith("dial") for s in small) and any(s.startswith("Dancer0") for s in small), small
 
 
 def test_the_mockup_reads_the_level_layout():

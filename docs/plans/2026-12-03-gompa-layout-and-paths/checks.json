@@ -54,5 +54,13 @@
  {
   "ok": true,
   "text": "Every Journey stop is at least 1.5 m from the rock and buildings: 1: 22.3 m, 2: 7.6 m, 3: 3.0 m, 4: 17.6 m, 5: 9.2 m, 6: 12.1 m, 7: 20.9 m"
+ },
+ {
+  "ok": true,
+  "text": "Fixed props stand on ground: all 5 grazing yaks (2.5 m x scale of ground all round), 3 flag poles (0.5 m) and 41 boulders and shrubs (their whole footprint)"
+ },
+ {
+  "ok": false,
+  "text": "The dial and the performers are in clear sight of the show cameras and large enough (dial \u2265 10 %, each dancer \u2265 5 % at its closest and \u2265 3 % at its farthest, every 0.5 s, Prayer wheels 500, Houses 24): sizes dial 10.7\u201351.9 %, Dancer0 4.1\u201335.9 %, Drummer 4.0\u201358.1 %, Dancer3 5.6\u201370.9 %; in frame dial 61/123, Dancer0 43/95, Dancer3 44/62; 94 sightlines blocked: the prayer wheels of the courtyard front, inner row 4\u00d7 (the hour show at 10:00 +17.0\u201318.0 s, the hour show at 12:00 +17.0\u201318.0 s); the prayer wheels of the courtyard front, outer row 84\u00d7 (the hour show at 10:00 +17.5\u201321.5 s, the hour show at 12:00 +17.5\u201321.5 s); the rock or a building [-2.0, -0.6, -15.0, 24.0, 22.0, 18.0] 6\u00d7 (the hour show at 10:00 +21.5\u201322.0 s, the hour show at 12:00 +21.5\u201322.0 s)"
  }
 ]

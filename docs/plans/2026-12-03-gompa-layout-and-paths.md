@@ -368,6 +368,52 @@ Where the time goes (median of the windows' p50, ms):
 
 **Install record (2026‑12‑03).** Bundle `e50f2efba` (`wflevels/clocks-cd.iff`, sha256 `434c14db…`; only `monastery_village-standalone.iff` differs from the gompa10 bundle `be919941d`). APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa11-e50f2efba.apk`, sha256 `bfbb7c2e…`, `assets/cd.iff` equal to the bundle, native libraries built fresh in a new worktree (53 of 53 Gradle tasks executed). Before: all three devices had gompa10 (installs at 15:22 to 15:58), no newer pack. chromecast‑test‑01: probes, then gompa11 (`J‑9342c52fe167`), Clock read back as `monastery_village`, Clocks Dream still selected, stay‑on 0. Tablet and Pixel: **not installed**; both went offline during the install (Wireless debugging not advertising; `readd` failed with `device-not-found-on-network`), so they need Will. The tablet install job `J‑9105290145aa` was left queued.
 
+## Fix: grazing yak off the terrace
+
+Will, 2026‑12‑03: "a yak floating in the air on the edge of the town".
+
+[![Before and after from the Journey at 10:01:32: HerdYak3 over the void, then on terrace H](2026-12-03-gompa-layout-and-paths/engine-herd-fix.png)](2026-12-03-gompa-layout-and-paths/engine-herd-fix.png)
+
+**What.** `HerdYak3`, a grazing yak, stood at (−30, −25), where `top_z` is `None`: over the void just in front of terrace H (z 1.5). It now stands at **(−32.5, −20)** on terrace H, 3.5 m from the terrace's front edge and 3.0 m from the riser of terrace F behind it. The spot was found by a search with `layout.py`'s own functions (`top_z`, `pip`, `rect_poly`, `seg_dist`, `LANE_SEGS`, `SPURS`): clear of every house site, the byre, the lanes and their spurs, the flag poles, the other yaks (4 m), the walls and the stair. Of the 115 spots that passed, it is the one with the most ground all round that leaves `WHEELS` (and so `WALLS`, the wheel passes and the director) byte‑identical.
+
+The new check below also caught `HerdYak2`: 2.05 m from the west end of terrace A, under the 2.5 m it asks for. It moved 0.8 m east to (−43.2, 9.0), with 2.85 m of ground all round, and `WHEELS` is still identical.
+
+The same sweep found ten of the 44 boulders and shrubs (`DECOR`) with part of their footprint over a terrace edge. `_make_decor()` now drops a candidate unless the ground is there under its whole footprint (`on_ground`; rock rising behind a boulder is allowed). That leaves 41, all on the ground. The scatter's random sizes follow the order of the candidates, so 18 entries changed size or place. Prayer wheels, walls, houses and walkers are unchanged.
+
+**Why the checks missed it.** Layout 2's checks covered what moves (every visible step of every route) and the house sites (check 4: not buried). Nothing checked the props that stand still. The grazing yaks appeared only as obstacles in the clearance checks (houses and wheels must not overlap them), and never against the ground.
+
+**The new check.** Check 15, "Fixed props stand on ground", in `build_mockup.py`, and [`tests/test_monastery_props_on_ground.py`](../../tests/test_monastery_props_on_ground.py) in the normal suite. Every grazing yak must have `top_z` equal to its z and ground at no lower height for 2.5 m × its scale all round, with no rock rising into its body. Every flag pole must have ground for 0.5 m. Every house site and the byre must have ground under the whole footprint. The chorten, the stable yak, the herder's spot and the stalls must stand on the courtyard. Every boulder and shrub must have ground under its footprint, and every prayer wheel and wall must stand on its terrace. Step 8 below shows it failing on the old layout and passing on the fix.
+
+**Deviation: the yak margin scales with the yak.** The brief asked for 2.5 m of ground round each yak. Applied as 2.5 m × scale, it gives 2.5 m for the full-size yaks and 1.75 m for `HerdYak4`, which is scale 0.7 and 2.05 m from the west end of terrace H. Taken literally, 2.5 m would have moved `HerdYak4` too, and terrace H has no free spot left for it: the house H24 and the lanes surround it, and `HerdYak3` now takes the open middle.
+
+## The hour show: are the dial and dancers visible?
+
+Will, 2026‑12‑03: "have we verified that the clock and dancers are visible (mostly closely)? last time the view was too far away AND obstructed by the prayer wheels", and "make sure that's a regression test".
+
+**No, not for most of the dance.** The engine frames below are 10:00:03 to :25 of the hour show and the solos at :15, :30 and :45, each frame from the real engine. The check measures the same thing every 0.5 s:
+
+1. **0 to 14 s: the camera is in the stable, close on the stable yak's call.** The dancers come out of the hall door beside and behind the camera. Each is big (20–44 % of picture height) but mostly out of frame: Dancer2 is in frame for 18 of its 66 samples, Dancer4 for 8 of 48, Dancer5 for 10 of 44. The dial is out of frame until 15.5 s.
+2. **15 to 17 s: the one clear moment.** As the camera pulls back over the courtyard, all six dancers, the drummer, the cymbalist and the dial are in frame and unobstructed. The dancers are 9–21 % of picture height and the dial 20–30 %.
+3. **From 17 s: the courtyard front's wheel rows hide them.** The camera eases down to the shipped front view, eye (7, −34, 12), 6 m *below* the courtyard (z 18). Every line to a dancer's chest, then head, passes through the courtyard front's outer and inner wheel rows (wheels 10–19 and 168–169, both in the default 108). From 21.5 s the courtyard's own edge hides the last dancer. By then the dancers are 4–5 % of picture height, and they are back inside by 24 s. In the Prayer wheels 0 frames the 10:00:17 dancers are unobstructed but small, and from :20 the courtyard edge hides them anyway.
+4. **The solos are fine.** At :30 the drummer and the cymbalist are 8.7–12.4 % of picture height. At :45 the solo dancer is 10.0–13.5 % and the dial 20–26 %. The sightlines to their heads and chests are clear, though the wheel row covers their legs at Prayer wheels 108 and 500. At :15 the horns play and nobody dances.
+
+[![Hour show and solos at Prayer wheels 108 (default), Houses 14](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png)](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png)
+
+[![Hour show and solos at Prayer wheels 0](2026-12-03-gompa-layout-and-paths/engine-show-wheels0.png)](2026-12-03-gompa-layout-and-paths/engine-show-wheels0.png)
+
+[![Hour show and solos at Prayer wheels 500](2026-12-03-gompa-layout-and-paths/engine-show-wheels500.png)](2026-12-03-gompa-layout-and-paths/engine-show-wheels500.png)
+
+[![Hour show and solos at Houses 24](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png)](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png)
+
+The size rules (dial ≥ 10 %, each dancer ≥ 5 % at its closest and ≥ 3 % at its farthest) pass. The smallest dancer is 4.1 % and the smallest dial 10.7 %. What fails is sight: 94 blocked sightlines, 47 in each dance hour checked (10:00 and 12:00), all between +17.0 and +22.0 s.
+
+**Not fixed here: Will's call.** Moving or dropping a prop does not clear this. The blockers are the default set's first run (the courtyard front rows), and after them the courtyard edge itself, so it is the camera, not a prop. The options:
+
+- **Camera.** End the hour show's pull-back above the courtyard, for example at the :45 solo shot `SHOTS[45]` (eye z 22.5), not at the front view's eye z 12. Or start the dancers once the camera has left the stable yak.
+- **Wheels.** Move the courtyard front's wheel rows off the camera side. This changes the default set and every wheel index after it.
+
+**The regression test.** Check 16 in `build_mockup.py` and `test_the_show_keeps_the_dial_and_dancers_in_clear_sight` in [`tests/test_monastery_layout.py`](../../tests/test_monastery_layout.py) step through timeline's own show camera every 0.5 s: hours 10 and 12 for 0–30 s, :30 and :45 for 0–12 s, with Prayer wheels 500 and Houses 24. Each step casts lines to the dial centre and to each performer's head and chest. The solids are the mockup's (rock, terraces, houses, hall, tower, parapets), plus every prayer wheel (drum and roof, 1.72 m, the kora's included) and the flag poles. The test is marked `xfail(strict=True)` with the reason above, so the suite stays green while the defect is open. It fails the suite as soon as it passes, so the marker goes with the fix. `test_the_show_check_can_fail` is its negative control. A synthetic wheel put on a clear line to the dial must be reported, and moving the camera 40 m back must break the size rule.
+
 ## Verification
 
 1. Build the mockup and run its checks: `python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py`. Expect fourteen PASS lines and exit 0.
@@ -492,6 +538,56 @@ Where the time goes (median of the windows' p50, ms):
 
     **FAIL, partly.** No newer pack existed (all three devices had gompa10). cast1 has gompa11 and the level loads and runs there (684 objects, no FatalError, frame above). The tablet and the Pixel lost their transport during the install and need Will (Wireless debugging); the tablet capture and the Level Settings check on the tablet were not run.
 
+
+8. Fixed props stand on ground: `python3 -m pytest -q tests/test_monastery_props_on_ground.py` fails on the layout before the fix and passes after it, and the mockup's check 15 passes.
+
+    ```
+    $ scripts/in-linux-container.sh python3 -m pytest /src/tests/test_monastery_props_on_ground.py -q -p no:cacheprovider --tb=line   # layout.py as on origin (HerdYak3 at (-30, -25))
+    /src/tests/test_monastery_props_on_ground.py:57: AssertionError: HerdYak2 at (-44.0, 9.0, 11.0): edge or void within 2.50 m at (-46.03, 9.54, None)
+    /src/tests/test_monastery_props_on_ground.py:55: AssertionError: HerdYak3 at (-30.0, -25.0) has z 1.5, ground None
+    /src/tests/test_monastery_props_on_ground.py:99: AssertionError: [('boulder', -45.38, -17.8, 1.5), ('boulder', -29.05, -20.24, 1.5), ('boulder', -29.69, -16.06, 1.5), ('boulder', -0.45, -9.5, 5.5), ('shrub', -25.92, -26.47, 0.5), ('shrub', -45.6, -13.33, 4.0), ...]
+    FAILED tests/test_monastery_props_on_ground.py::test_grazing_yak_stands_on_its_terrace[HerdYak2]
+    FAILED tests/test_monastery_props_on_ground.py::test_grazing_yak_stands_on_its_terrace[HerdYak3]
+    FAILED tests/test_monastery_props_on_ground.py::test_boulders_and_shrubs_do_not_hang_over_an_edge
+    3 failed, 38 passed in 10.47s
+    $ scripts/in-linux-container.sh python3 -m pytest /src/tests/test_monastery_props_on_ground.py -q -p no:cacheprovider   # after the fix
+    .........................................                                [100%]
+    41 passed in 10.70s
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py'
+    PASS Fixed props stand on ground: all 5 grazing yaks (2.5 m x scale of ground all round), 3 flag poles (0.5 m) and 41 boulders and shrubs (their whole footprint)
+    ```
+
+    **PASS** (2026‑12‑03). Checks 1–14 print the same text as in step 1, so the move left every route, house and wheel check unchanged. The level was rebuilt with `build.sh` ("Cloudgate Gompa: 683 actors, 90368 town triangles"). The suite, the forth verifier and the selftest:
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q -p no:cacheprovider -rxX tests/test_monastery_props_on_ground.py tests/test_monastery_layout.py tests/test_monastery_village.py'
+    ..........................................x............................. [ 96%]
+    ...                                                                      [100%]
+    =========================== short test summary info ============================
+    XFAIL tests/test_monastery_layout.py::test_the_show_keeps_the_dial_and_dancers_in_clear_sight - 2026-12-03: from +17 s of the hour show the camera eases back down to the front view (eye z 12, 6 m below the courtyard), and the courtyard front's two wheel rows, then the courtyard edge, hide the dancers; the fix (camera or wheel rows) is Will's call. strict: this test fails the suite once it passes, so remove the marker with the fix
+    74 passed, 1 xfailed in 354.47s (0:05:54)
+    $ scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py
+    5599 frames; worst position 1.023 mm, rotation 7.01e-05 rev; 0 mismatches
+    $ scripts/in-linux-container.sh bash -c 'cd /src/wflevels/monastery_village && python3 -c "import timeline as tl; tl.selftest()"'
+    timeline selftest: OK (closest dancers 2.40 m; dial 10.6 % of picture height; camera moves at most 4.96 m/s; planted hooves slide at most 0.0000 mm/s (stable yak), 5.2072 mm/s (caravan); the stable yak walks out in 8.0 s at 0.40 m/s, peak 0.60 m/s, shortest swing 0.38 s, and back in 6.5 s, shortest swing 0.31 s)
+    ```
+
+9. The dial and the dancers in clear sight of the hour-show and solo cameras, and large enough: the mockup's check 16 and `test_the_show_keeps_the_dial_and_dancers_in_clear_sight` (see [The hour show](#the-hour-show-are-the-dial-and-dancers-visible)).
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py; echo "exit $?"'
+    PASS ... (checks 1-15 as above)
+    FAIL The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ 10 %, each dancer ≥ 5 % at its closest and ≥ 3 % at its farthest, every 0.5 s, Prayer wheels 500, Houses 24): sizes dial 10.7–51.9 %, Dancer0 4.1–35.9 %, Drummer 4.0–58.1 %, Dancer3 5.6–70.9 %; in frame dial 61/123, Dancer0 43/95, Dancer3 44/62; 94 sightlines blocked: the prayer wheels of the courtyard front, inner row 4× (the hour show at 10:00 +17.0–18.0 s, the hour show at 12:00 +17.0–18.0 s); the prayer wheels of the courtyard front, outer row 84× (the hour show at 10:00 +17.5–21.5 s, the hour show at 12:00 +17.5–21.5 s); the rock or a building [-2.0, -0.6, -15.0, 24.0, 22.0, 18.0] 6× (the hour show at 10:00 +21.5–22.0 s, the hour show at 12:00 +21.5–22.0 s)
+    layout-3d.html: 335 KB, 218 blocks and 434 prisms (layout 2), 179 (shipped), 225 path edges, 64 trips an hour
+    exit 1
+    $ scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q -p no:cacheprovider -rxX tests/test_monastery_layout.py -k "fifteen or show"'
+    .x.                                                                      [100%]
+    =========================== short test summary info ============================
+    XFAIL tests/test_monastery_layout.py::test_the_show_keeps_the_dial_and_dancers_in_clear_sight - 2026-12-03: from +17 s of the hour show the camera eases back down to the front view (eye z 12, 6 m below the courtyard), and the courtyard front's two wheel rows, then the courtyard edge, hide the dancers; the fix (camera or wheel rows) is Will's call. strict: this test fails the suite once it passes, so remove the marker with the fix
+    2 passed, 13 deselected, 1 xfailed in 54.33s
+    ```
+
+    **FAIL** (2026‑12‑03), recorded as a strict xfail. The negative control (`test_the_show_check_can_fail`) passes, so the check can fail. The sizes pass. The sightlines fail from +17 s of each dance hour: the courtyard front's two wheel rows, then the courtyard edge, stand between the front view and the dancers. Step 1's `build_mockup.py` therefore exits 1 until the camera or the wheel rows change, which is Will's decision. Engine frames: [Prayer wheels 108](2026-12-03-gompa-layout-and-paths/engine-show-wheels108.png), [0](2026-12-03-gompa-layout-and-paths/engine-show-wheels0.png), [500](2026-12-03-gompa-layout-and-paths/engine-show-wheels500.png), [Houses 24](2026-12-03-gompa-layout-and-paths/engine-show-houses24.png).
 
 ## Why the director is 74 KB
 

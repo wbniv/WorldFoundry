@@ -525,6 +525,123 @@ def sat_overlap(p1, p2):
     return True
 
 
+DANCER_H, DANCER_HEAD, DANCER_CHEST = 2.05, 1.62, 1.25      # town.py dancer(): the hat's tip, the mask's centre, the sleeves
+SHOW_SEGMENTS = (('the hour show at 10:00', 10, 0, 0.0, 30.0), ('the hour show at 12:00', 12, 0, 0.0, 30.0),
+                 ('the drummers at :30', 10, 30, 0.0, 12.0), ('the solo dance at :45', 10, 45, 0.0, 12.0))
+
+
+def show_solids(S, extra=()):
+    """Everything that can stand between the show camera and the performers: the scene's solid blocks and prisms (rock,
+    terraces, houses at Houses 24, the hall, the tower, parapets), every prayer wheel at the maximum Prayer wheels (drum
+    and roof, 1.72 m), the flag poles, and any extra solids (the negative control)."""
+    sol = [dict(s, src=f'the rock or a building {s["src"]}') for s in solids_of(S)]
+    for k, w in enumerate(NL.WHEELS):
+        fp = wheel_footprint(w)
+        sol.append({'poly': fp, 'bb': _bb(fp), 'z0': w[2], 'z1': w[2] + 1.72,
+                    'src': f'prayer wheel {k + 1} ({w[5]}) at ({w[0]:.1f}, {w[1]:.1f})'})
+    for x, y, z, hgt in NL.FLAG_POLES:
+        fp = rect_xy(x - .07, y - .07, x + .07, y + .07)
+        sol.append({'poly': fp, 'bb': _bb(fp), 'z0': z, 'z1': z + hgt, 'src': f'flag pole at ({x}, {y})'})
+    return sol + list(extra)
+
+
+def show_visibility(S, extra=(), back=0.0, segments=SHOW_SEGMENTS, step=0.5):
+    """Sightlines and sizes along the hour-show and solo cameras (timeline.py's own camera, every `step` seconds, Prayer
+    wheels at the maximum, Houses 24). For each performer out of the hall (each dancer's head and chest, the drummer's
+    and the cymbalist's heads) and for the dial centre: does a straight line from the camera reach it without passing
+    through a solid, and how tall is it as a share of picture height (vertical field of view 60 degrees)? `back` moves
+    the camera that many metres back along its view (the negative control for the size rule)."""
+    import timeline as TL
+    grid = Grid(show_solids(S, extra), 2.0)
+    tan = math.tan(math.radians(30))
+    dial = (NL.DIAL['x'], NL.DIAL['y'], NL.DIAL['z'])
+
+    def blocker(a, b, stop):
+        L = math.dist(a, b)
+        for i in range(1, int((L - stop) / .1) + 1):
+            u = i * .1 / L
+            p = [a[j] + (b[j] - a[j]) * u for j in range(3)]
+            for it in grid.near(p[0], p[1]):
+                if it['z0'] < p[2] < it['z1'] and _in(it['poly'], it['bb'], p[0], p[1]):
+                    return it['src'], p
+        return None
+
+    def in_frame(cam, look, p):
+        f = [look[i] - cam[i] for i in range(3)]
+        n = math.sqrt(sum(c * c for c in f))
+        f = [c / n for c in f]
+        r = [f[1], -f[0], 0.0]
+        rn = math.hypot(r[0], r[1])
+        r = [c / rn for c in r]
+        u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+        d = [p[i] - cam[i] for i in range(3)]
+        z = sum(d[i] * f[i] for i in range(3))
+        return z > 0 and abs(sum(d[i] * r[i] for i in range(3)) / z) <= tan * 16 / 9 and abs(sum(d[i] * u[i] for i in range(3)) / z) <= tan
+
+    blocks, sizes, framed = [], {}, {}
+    for seg, hr, mi, s0, s1 in segments:
+        s = s0
+        while s <= s1 + 1e-9:
+            w, cells = TL.frame(hr, mi, s, wheels=NL.PRAYER_WHEELS_MAX, houses=NL.HOUSES_MAX)
+            cam = [w['Camera', a] for a in 'xyz']
+            look = [w['LookAt', a] for a in 'xyz']
+            if back:
+                f = [look[i] - cam[i] for i in range(3)]
+                n = math.sqrt(sum(c * c for c in f))
+                cam = [cam[i] - f[i] / n * back for i in range(3)]
+            targets = []
+            for k in range(NL.DANCERS):
+                on = cells[NL.DANCER_CELL] or (k == 0 and cells[NL.SOLO_CELL])
+                x, y, z = (w[f'Dancer{k}', a] for a in 'xyz')
+                if on and y < NL.HALL[1] - .2:                      # out of the doorway, in the courtyard
+                    targets += [(f'Dancer{k}', 'head', (x, y, z + DANCER_HEAD), DANCER_H, .25),
+                                (f'Dancer{k}', 'chest', (x, y, z + DANCER_CHEST), DANCER_H, .3)]
+            if targets or cells[NL.DRUM_CELL]:
+                targets.append(('dial', 'centre', dial, 2 * NL.DIAL['r'], .15))
+            for who in ('Drummer', 'Cymbalist'):
+                x, y, z = (w[who, a] for a in 'xyz')
+                if cells[NL.DRUM_CELL] and y < NL.HALL[1] - .2:
+                    targets.append((who, 'head', (x, y, z + 1.55), 1.7, .25))
+            for who, part, p, h, stop in targets:
+                if part != 'chest':
+                    sizes.setdefault(who, []).append((h / (2 * math.dist(cam, p) * tan), seg, s))
+                    framed.setdefault(who, []).append(in_frame(cam, look, p))
+                b = blocker(cam, p, stop)
+                if b:
+                    blocks.append((seg, s, f'{who} {part}', b[0], [round(c, 1) for c in b[1]]))
+            s += step
+    rule = {'dial': (.10, .10)}
+    small = []
+    for who, v in sizes.items():
+        lo, hi = min(x[0] for x in v), max(x[0] for x in v)
+        need_hi, need_lo = rule.get(who, (.05, .03))
+        if hi < need_hi or lo < need_lo:
+            worst = min(v)
+            small.append(f'{who} {lo * 100:.1f}–{hi * 100:.1f} % ({worst[1]} +{worst[2]:.1f} s)')
+    return {'blocks': blocks, 'sizes': sizes, 'framed': framed, 'small': small}
+
+
+def show_visibility_text(r):
+    sz = ', '.join(f'{w} {min(x[0] for x in v) * 100:.1f}–{max(x[0] for x in v) * 100:.1f} %' for w, v in r['sizes'].items()
+                   if w in ('dial', 'Dancer0', 'Dancer3', 'Drummer'))
+    fr = ', '.join(f'{w} {sum(v)}/{len(v)}' for w, v in r['framed'].items() if w in ('dial', 'Dancer0', 'Dancer3'))
+    by = {}
+    for seg, s, who, src, p in r['blocks']:
+        key = ('the prayer wheels of ' + src.split('(')[1].split(')')[0]) if src.startswith('prayer') else src
+        by.setdefault(key, []).append((seg, s))
+    def when(v):
+        segs = {}
+        for seg, t in v:
+            segs.setdefault(seg, []).append(t)
+        return ', '.join(f'{seg} +{min(ts):.1f}–{max(ts):.1f} s' for seg, ts in segs.items())
+    blk = '; '.join(f'{src} {len(v)}× ({when(v)})' for src, v in list(by.items())[:4])
+    return ('The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ 10 %, each dancer ≥ 5 % '
+            f'at its closest and ≥ 3 % at its farthest, every 0.5 s, Prayer wheels {NL.PRAYER_WHEELS_MAX}, Houses {NL.HOUSES_MAX}): '
+            f'sizes {sz}; in frame {fr}'
+            + ('' if not r['blocks'] else f'; {len(r["blocks"])} sightlines blocked: {blk}')
+            + ('' if not r['small'] else '; too small: ' + ', '.join(r['small'])))
+
+
 def checks(S):
     out = []
     solids = solids_of(S)
@@ -837,6 +954,30 @@ def checks(S):
         near.append(dmin)
     out.append((min(near) >= 1.5, 'Every Journey stop is at least 1.5 m from the rock and buildings: '
                 + ', '.join(f'{k + 1}: {v:.1f} m' for k, v in enumerate(near))))
+
+    # 9. the props that stand still stand on the ground: every grazing yak with ground at least 2.5 m x its scale all
+    # round, every flag pole with 0.5 m, every boulder and shrub with ground under its whole footprint (a grazing yak
+    # stood over the void in front of terrace H until 2026-12-03; tests/test_monastery_props_on_ground.py)
+    def gap_within(x, y, z, r):
+        for i in range(1, max(2, int(r / .1)) + 1):
+            for k in range(72):
+                px, py = x + r * i / max(2, int(r / .1)) * math.cos(k * math.tau / 72), y + r * i / max(2, int(r / .1)) * math.sin(k * math.tau / 72)
+                t = NL.top_z(px, py)
+                if t is None or t < z - 1e-6:
+                    return True
+        return False
+    afloat = [f'grazing yak {k + 1} at ({x}, {y})' for k, (x, y, z, hd, sc) in enumerate(NL.HERD)
+              if NL.top_z(x, y) != z or gap_within(x, y, z, 2.5 * sc)]
+    afloat += [f'flag pole at ({x}, {y})' for x, y, z, hgt in NL.FLAG_POLES if NL.top_z(x, y) != z or gap_within(x, y, z, .5)]
+    afloat += [f'{d[0]} at ({d[1]}, {d[2]})' for d in NL.DECOR if not NL.on_ground(d, 0.0)]
+    out.append((not afloat, f'Fixed props stand on ground: all {len(NL.HERD)} grazing yaks (2.5 m x scale of ground all round), '
+                f'{len(NL.FLAG_POLES)} flag poles (0.5 m) and {len(NL.DECOR)} boulders and shrubs (their whole footprint)'
+                + ('' if not afloat else '; off the ground: ' + ', '.join(afloat[:4]))))
+
+    # 10. the hour show and the solos: the dial and the performers in clear sight and large enough (Will, 2026-12-03:
+    # "last time the view was too far away AND obstructed by the prayer wheels"; tests/test_monastery_layout.py)
+    vis = show_visibility(S)
+    out.append((not vis['blocks'] and not vis['small'], show_visibility_text(vis)))
     return out
 
 

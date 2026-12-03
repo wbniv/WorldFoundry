@@ -144,8 +144,11 @@ HOUSES_RAW = [
 HOUSES_MAX = len(HOUSES_RAW)        # 24: the Houses setting's range is 0-24
 HOUSES_DEFAULT = 14                 # every house the Still view sees
 BYRE_RAW = ('Byre', 'byre', -22.8, -3.0, 4.0)     # on the stair terrace, wide door facing the lane; always there
-HERD = [(-6.0, -6.4, 8.0, .25, 1.0), (-2.4, -11.2, 5.5, .52, .75), (-44.0, 9.0, 11.0, .05, 1.0),
-        (-30.0, -25.0, 1.5, .62, 1.0), (-44.0, -20.0, 1.5, .20, .7)]   # grazing in place: x, y, z, heading (rev), scale
+HERD = [(-6.0, -6.4, 8.0, .25, 1.0), (-2.4, -11.2, 5.5, .52, .75), (-43.2, 9.0, 11.0, .05, 1.0),
+        (-32.5, -20.0, 1.5, .62, 1.0), (-44.0, -20.0, 1.5, .20, .7)]   # grazing in place: x, y, z, heading (rev), scale
+# Each grazing yak stands on its terrace with ground at least 2.5 m x scale all round (tests/test_monastery_layout.py):
+# HerdYak3 stood over the void in front of terrace H until 2026-12-03, and HerdYak2 2 m from the west end of terrace A; both
+# moved to spots that leave every prayer-wheel slot where it was.
 FLAG_POLES = [(-14.0, -8.4, 8.0, 4.2), (-44.0, 3.0, 9.5, 4.0), (1.4, -17.4, 3.0, 4.0)]   # x, y, foot z, height
 
 
@@ -665,11 +668,24 @@ def _make_decor():
             continue
         if kind == 'boulder':
             s_ = rng.uniform(.7, 1.7)
-            out.append(('boulder', round(x, 2), round(y, 2), z, round(s_ * rng.uniform(.8, 1.3), 2), round(s_, 2), round(s_ * rng.uniform(.45, .8), 2), round(rng.uniform(0, 90), 1)))
+            item = ('boulder', round(x, 2), round(y, 2), z, round(s_ * rng.uniform(.8, 1.3), 2), round(s_, 2), round(s_ * rng.uniform(.45, .8), 2), round(rng.uniform(0, 90), 1))
         else:
             r = rng.uniform(.45, .8)
-            out.append(('shrub', round(x, 2), round(y, 2), z, round(2 * r, 2), round(2 * r, 2), round(r * rng.uniform(1.1, 1.8), 2), round(rng.uniform(0, 45), 1)))
+            item = ('shrub', round(x, 2), round(y, 2), z, round(2 * r, 2), round(2 * r, 2), round(r * rng.uniform(1.1, 1.8), 2), round(rng.uniform(0, 45), 1))
+        if not on_ground(item):                                     # hanging over a terrace edge
+            continue
+        out.append(item)
     return out
+
+
+def on_ground(item, pad=.1):
+    """A boulder or shrub (DECOR entry) standing on its own terrace with ground under its whole footprint, plus pad, so
+    none hangs over an edge (2026-12-03: ten of the 44 did, found with the grazing yak that stood over the void). Rock
+    rising behind it is fine: a boulder may lean on the terrace riser."""
+    kind, x, y, z, w, d, h, hd = item
+    fp = rect_poly(x, y, w, d, hd if kind == 'boulder' else 0, pad)
+    pts = fp + [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(fp, fp[1:] + fp[:1])]
+    return top_z(x, y) == z and all((lambda t: t is not None and t >= z)(top_z(px, py)) for px, py in pts)
 
 
 DECOR = _make_decor()
