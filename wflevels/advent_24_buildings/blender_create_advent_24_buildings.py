@@ -836,7 +836,10 @@ director['wf_Script'] = forth.director_script(idx, MODE, fields)
 tris = sum(len(p.vertices) - 2 for o in objects if o.type == 'MESH' for p in o.data.polygons)
 meshes = sum(1 for o in objects if o.type == 'MESH')
 print(f'{TAG} {len(objects)} actors, {meshes} meshes, {tris} triangles')
-assert tris <= 60000, f'triangle budget: {tris} > 60000'
+# The room's memory pool holds about 136 bytes a triangle: the Android heap (64 MB) ran a 41 200 triangle level and died
+# at 43 700 with "Lmalloc ... out of memory ... Named Room #0" (plan 2026-12-03-advent-building-detail.md, Phase 0 probe).
+# The cap leaves about 10 % under the largest level that ran. ADVENT_TRI_PROBE builds are exempt: they exist to find the ceiling.
+assert TRI_PROBE or tris <= 38000, f'triangle budget: {tris} > 38000'
 (OUT / 'actor-map.json').write_text(json.dumps({'indices': idx, 'mode': MODE, 'triangles': tris, 'meshes': meshes}, indent=1) + '\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f'{NAME}.blend'))
 bpy.ops.wf.export_level(filepath=str(OUT / f'{NAME}.lev'))

@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9961f5271) | Plan: fitted fronts measured on cast1 at 44.8 fps |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/64ea7af35) | Advent: fitted fronts for 18 of the 24 buildings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c48ce2945) | Plan: one Building detail checkbox for all the additions |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/594d0874e) | Advent: fitted fronts for days 3, 7 and 24 (outline from the painted art, real roofs, plaques on the medallions) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+9961f5271	author	Will Norris
+9961f5271	added	1
+9961f5271	deleted	1
+9961f5271	files	1
+9961f5271	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 64ea7af35	author	Will Norris
 64ea7af35	added	1
 64ea7af35	deleted	1
