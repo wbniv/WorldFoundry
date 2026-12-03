@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b70f3ab0a) | Plan index: the yak head and fur |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2197f72b2) | Plan index: the yak gait study |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/70982bdad) | Update plan index with missing committed plans |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/1cbb075b7) | Plans index: add Lantern Bridge |
@@ -96,6 +97,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b70f3ab0a	author	Will Norris
+b70f3ab0a	added	1
+b70f3ab0a	deleted	0
+b70f3ab0a	files	1
+b70f3ab0a	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 2197f72b2	author	Will Norris
 2197f72b2	added	1
 2197f72b2	deleted	0

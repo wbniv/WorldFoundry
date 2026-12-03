@@ -4,7 +4,7 @@
 
 Cloudgate Gompa's yaks ([parent plan](2026-12-02-himalayan-monastery-cuckoo-village.md), [`yaks.py`](../../wflevels/monastery_village/yaks.py), [`yaktex.py`](../../wflevels/monastery_village/yaktex.py)). TODO: the Cloudgate Gompa item and its new “yak head and fur” entry in [TODO.md](../../TODO.md).
 
-**Status:** built and verified on the desktop and cast1 (2026‑12‑03), level commit `05560d99a`. **Not deployed:** Will decides after seeing the before and after; no APK was built for the devices beyond the cast1 probe, and cast1 runs the probe only during its jobs. Breed colours per yak need his call (below).
+**Status:** built and verified on the desktop and cast1 (2026‑12‑03), level commit `01d74f890`, rebuilt on top of the planted-hoof walk (`e920ea8a8`); WF Clocks bundle `02ae9d8ac`. **Not deployed:** Will decides after seeing the before and after; no APK was built for the devices beyond the cast1 probe, and cast1 runs the probe only during its jobs. Breed colours per yak need his call (below).
 
 ## What a yak's head looks like
 
@@ -193,14 +193,22 @@ The yaks now cost about 1.3 ms more CPU a frame, with about 2 500 more triangles
 
 7. Cost on cast1, one-level probe, matched lap phase: +1.30 ms CPU (p50), +2 490 triangles; 14.67 ms against the 19.6 ms ceiling. **PASS.**
 
-8. Bundle: BUNDLE_RESULT
+8. Bundle: `scripts/in-linux-container.sh bash -c 'python3 scripts/pack-clocks-bundle.py'` (in the sparse worktree, after rebasing on `e920ea8a8`)
+
+    ```
+      MENU: 431 bytes at sector 19702 ("WF Clocks", 18 entries)
+      UIFT: 2770440 bytes at sector 19703 (/src/wfsource/source/game/ui-font.wfga)
+    clocks bundle: /src/wflevels/clocks-cd.iff (minute_machine, tide_harbour, train_loops, bamboo_tipper_pond, triple_axis_tourbillon, cuckoo_village, moon_lantern, metronome_forest, lighthouse, anamorphic_shards, hour_tree, corolla_gauge, dutch_cuckoo_village, mirror_haze, globe_sun_ring, lava_lamp, monastery_village, lantern_bridge)
+    ```
+
+    **PASS.** 43 032 576 → 43 122 688 bytes, a gain of 90 112, the same as the monastery's standalone level, so nothing else in the bundle changed; sha256 `cef15c2b…`. After the rebase, steps 1 to 4 were run again on the merged tree: `Yak head clearance: 1.60 m`, `Journey clearance: 1.66 m`, 46 168 town triangles; `3777 frames; worst position 0.865 mm, rotation 2.90e-05 rev; 0 mismatches`; `timeline selftest: OK (… planted hooves slide at most 0.0000 mm/s (stable yak), 0.0000 mm/s (caravan))`; `8 passed`. The prayer-flag work had not landed yet; whichever of the two lands second repacks the bundle.
 
 ### Not verified
 
 - **GPU cost of the cutout.** The cut fur leaves the opaque fast path for the general program with `discard`. The profile measures CPU only, and the frame counts held. Not separated: how much of the +1.3 ms is triangles and how much is the cutout. A probe with `Yak-fur-cut` built without the cutout (holes drawn black), at the same lap phase, would split them.
 - **Memory.** PSS was 104.8 and 104.9 MB before, 103.7 and 111.4 MB after: the spread between runs is as large as any change.
 - **Far shimmer.** The sheet has no mipmaps, so cut tips far away can shimmer as the camera moves. Single frames do not show it; a moving capture of the caravan would.
-- The yak gait study's generator gets the third material, but its level was not rebuilt.
+- The yak gait study now uses the new yak (rebuilt, `896dbf23e`; VM check `98 frames; worst position 0.147 mm, rotation 6.29e-05 rev; 0 mismatches`). Its plan's films still show the old head.
 
 ## Ideas considered, not done
 
