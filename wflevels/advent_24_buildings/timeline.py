@@ -61,13 +61,49 @@ def eligible(day: int) -> int:
 
 
 # ---------------------------------------------------------------- the camera
-def wide_cam(sod: float, still: bool = False):
+def _arc(mode: int):
+    """(amplitude in revolutions, period in seconds) of the wide shot's sweep for a Camera motion mode."""
+    if mode == L.CAM_STILL:
+        return 0.0, L.DRIFT_PX
+    if mode == L.CAM_DRIFT:
+        return L.DRIFT_DEG / 360.0, L.DRIFT_PX
+    return L.ORBIT_DEG / 360.0, L.ORBIT_PERIOD
+
+
+def tour_pass(sod: float):
+    """(weight 0..1, eye, look) of the low pass along the front shelf at time sod: a pass every TOUR_PERIOD seconds."""
+    t = math.fmod(sod, 3600.0)
+    p = math.fmod(t, L.TOUR_PERIOD)
+    if p >= L.TOUR_LEN:
+        return 0.0, L.WIDE_EYE, L.WIDE_LOOK
+    u = p / L.TOUR_LEN
+    x = -L.TOUR_X + 2 * L.TOUR_X * u
+    w = L.smooth(min(p, L.TOUR_LEN - p) / L.TOUR_RAMP)
+    return w, (x, L.TOUR_EYE_Y, L.TOUR_EYE_Z), (x + L.TOUR_LOOK_DX, L.TOUR_LOOK_Y, L.TOUR_LOOK_Z)
+
+
+def wide_cam(sod: float, still: bool = False, mode: int = L.CAM_TOUR, az_user: float = 0.0, d_user: float = 0.0,
+             tour: float = -1.0):
+    """The wide shot. The eye turns round the look point (az in revolutions: the sweep plus the user's), at the usual distance plus
+    the user's dolly; Orbit, Drift and Still differ only in the sweep. tour: the blend towards the tour pass (-1: from the clock,
+    the Dream's rule; the app passes its own eased weight)."""
     if still:
-        return L.WIDE_EYE, L.WIDE_LOOK
-    sx = math.sin(2 * math.pi * sod / L.DRIFT_PX)
-    sz = math.sin(2 * math.pi * sod / L.DRIFT_PZ)
-    eye = (L.WIDE_EYE[0] + L.DRIFT_X * sx, L.WIDE_EYE[1], L.WIDE_EYE[2] + L.DRIFT_Z * sz)
-    look = (L.WIDE_LOOK[0] + L.DRIFT_LOOK_X * sx, L.WIDE_LOOK[1], L.WIDE_LOOK[2])
+        mode = L.CAM_STILL
+    amp, per = _arc(mode)
+    t = math.fmod(sod, 3600.0) if mode != L.CAM_STILL else 0.0
+    s = math.sin(2 * math.pi * t / per)
+    az = amp * s + az_user
+    r = L.ORBIT_R + d_user
+    pivot = L.WIDE_LOOK                              # the eye turns round this; Drift also slides the look point a little
+    look = (pivot[0] + (L.DRIFT_LOOK_X * s if mode == L.CAM_DRIFT else 0.0), pivot[1], pivot[2])
+    bob = L.DRIFT_Z * math.sin(2 * math.pi * t / L.DRIFT_PZ) if mode != L.CAM_STILL else 0.0
+    eye = (pivot[0] + r * math.sin(2 * math.pi * az), pivot[1] - r * math.cos(2 * math.pi * az),
+           L.WIDE_EYE[2] + bob + L.STEER_TILT * d_user)
+    if mode == L.CAM_TOUR:
+        w, te, tl = tour_pass(sod) if tour < 0 else (tour, *tour_pass(sod)[1:])
+        if w > 0:
+            eye = tuple(eye[i] + (te[i] - eye[i]) * w for i in range(3))
+            look = tuple(look[i] + (tl[i] - look[i]) * w for i in range(3))
     return eye, look
 
 
@@ -111,11 +147,11 @@ def _finish(f: Frame, n_elig: int, december: bool):
     return f
 
 
-def dream(day: int, sod: float, still: bool = False) -> Frame:
+def dream(day: int, sod: float, still: bool = False, mode: int = L.CAM_TOUR) -> Frame:
     """The Dream at WALL_DAY `day`, `sod` seconds after local midnight (plan: "Dream mode")."""
     n = eligible(day)
     f = Frame()
-    wide = wide_cam(sod, still)
+    wide = wide_cam(sod, still, mode)
     f.eye, f.look = wide
     if n == 0:
         return _finish(f, 0, False)
@@ -155,7 +191,10 @@ def dream(day: int, sod: float, still: bool = False) -> Frame:
 class App:
     """The remote-driven level (plan: "App mode"), stepped once per frame like the director."""
 
-    def __init__(self):
+    def __init__(self, mode: int = L.CAM_TOUR, control: int = 1):
+        self.mode, self.control = mode, control              # the Camera motion and Camera control settings
+        self.az = self.dist = self.ret = self.idle = self.tw = 0.0     # steering offsets, release timer, idle seconds, tour weight
+        self.hold = {L.BTN_LEFT: 0.0, L.BTN_RIGHT: 0.0, L.BTN_UP: 0.0, L.BTN_DOWN: 0.0}
         self.started = False
         self.focus = 1
         self.prev = 0
@@ -164,6 +203,26 @@ class App:
         self.active = 0
         self.ahold = 0.0
         self.opened = {d: 0 for d in range(1, 25)}
+
+    def _steer(self, raw: int, dt: float, sod: float):
+        """Holding a direction in the wide shot turns and dollies the camera; letting go glides it back after RETURN_DELAY; a long
+        idle starts the tour pass. Float32 at every store, as the director's cells are."""
+        dt = f32(dt)
+        wide = self.phase in (L.PH_WIDE, L.PH_SHAKE)
+        for bit in self.hold:
+            self.hold[bit] = f32(self.hold[bit] + dt) if (raw & bit and wide and self.control) else 0.0
+        on = {bit: 1.0 if h >= L.HOLD_START else 0.0 for bit, h in self.hold.items()}
+        self.az = f32(max(-L.STEER_AZ_MAX, min(L.STEER_AZ_MAX, self.az + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.STEER_AZ_RATE * dt)))
+        self.dist = f32(max(L.STEER_D_MIN, min(L.STEER_D_MAX, self.dist + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.STEER_D_RATE * dt)))
+        steering = any(on.values())
+        self.ret = 0.0 if (steering or not wide) else f32(self.ret + dt)
+        if self.ret >= L.RETURN_DELAY:
+            self.az = f32(self.az - max(-L.RETURN_AZ_RATE * dt, min(L.RETURN_AZ_RATE * dt, self.az)))
+            self.dist = f32(self.dist - max(-L.RETURN_D_RATE * dt, min(L.RETURN_D_RATE * dt, self.dist)))
+        self.idle = 0.0 if (raw or not wide) else f32(self.idle + dt)
+        active = math.fmod(math.fmod(sod, 3600.0), L.TOUR_PERIOD) < L.TOUR_LEN
+        target = 1.0 if (self.mode == L.CAM_TOUR and active and self.idle >= L.APP_IDLE and wide) else 0.0
+        self.tw = f32(self.tw + max(-dt / L.TOUR_RAMP, min(dt / L.TOUR_RAMP, target - self.tw)))
 
     def step(self, day: int, sod: float, dt: float, raw: int, still: bool = False) -> Frame:
         n = eligible(day)
@@ -181,6 +240,7 @@ class App:
             self.ahold = 0.0
         edge = (raw & ~self.prev & ~L.BTN_A) | select     # Select acts on the release of a short press
         self.prev = raw
+        self._steer(raw, dt, sod)
         self.timer = f32(self.timer + f32(dt))
         if self.phase == L.PH_WIDE or self.phase == L.PH_SHAKE:
             if self.phase == L.PH_SHAKE and self.timer >= L.T_SHAKE:
@@ -212,7 +272,7 @@ class App:
         # the frame
         december = n > 0
         f = Frame()
-        wide = wide_cam(sod, still)
+        wide = wide_cam(sod, still, self.mode, self.az, self.dist, L.smooth(self.tw))
         f.eye, f.look = wide
         for d in range(1, 25):
             f.swing[d] = 1.0 if (self.opened[d] and d <= n) else 0.0
@@ -271,17 +331,19 @@ def screen(eye, look, p):
 
 
 def wide_margin() -> float:
-    """The largest |screen coordinate| of any building corner in the wide shot over a whole drift cycle (180 s)."""
+    """The largest |screen coordinate| of any building corner in the wide shot over a whole cycle of each automatic path (Still,
+    Drift and Orbit; the tour pass and the user's steering leave the set on purpose)."""
     worst = 0.0
-    for k in range(361):
-        eye, look = wide_cam(k * 0.5)
-        for n in range(1, 25):
-            x, y, z = L.building_origin(n)
-            w, d, h, _ = L.BODY[n]
-            for px in (x - w / 2, x + w / 2):
-                for pz in (z, z + h + L.ROOF_RISE.get(n, 0.0)):
-                    a, b = screen(eye, look, (px, y - d / 2, pz))
-                    worst = max(worst, abs(a), abs(b))
+    for mode in (L.CAM_STILL, L.CAM_DRIFT, L.CAM_ORBIT):
+        for k in range(361):
+            eye, look = wide_cam(k * 0.2, mode=mode)
+            for n in range(1, 25):
+                x, y, z = L.building_origin(n)
+                w, d, h, _ = L.BODY[n]
+                for px in (x - w / 2, x + w / 2):
+                    for pz in (z, z + h + L.ROOF_RISE.get(n, 0.0)):
+                        a, b = screen(eye, look, (px, y - d / 2, pz))
+                        worst = max(worst, abs(a), abs(b))
     return worst
 
 
