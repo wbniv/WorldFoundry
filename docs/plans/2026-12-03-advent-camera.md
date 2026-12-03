@@ -1,0 +1,77 @@
+# Advent 24 Buildings: camera motion that shows the buildings are solid, and a way to steer it
+
+**TODO:** "Advent camera: motion, effects and user control" (T4), in [`TODO.md`](../../TODO.md). Parent plans: [Advent 24 Buildings](2026-12-01-advent-24-buildings.md), [building detail](2026-12-03-advent-building-detail.md).
+
+**Will, 2026‑12‑03:** "now that we have true 3d buildings, we should do more camera motion/effects to actually show that off!!!" and "and/or a way for user to control the camera?" Also, about the yaw of the buildings (the building-detail plan asked whether it should be switchable): "why not?"
+
+**Status:** plan for review; nothing is built. Rank T4 (a new input model across the reference model, the generated director and the settings, and a wrong turn is expensive); phases after the first are T3.
+
+## What the camera does today
+
+The wide shot sits 46 m in front of the front shelf and 30 m up, looking at the middle of the village ([`layout.py`](../../wflevels/advent_24_buildings/layout.py), `WIDE_EYE`, `WIDE_LOOK`). It drifts: the eye slides 4 m left and right over 30 s and 1.5 m up and down over 36 s, the look point 3 m. That is 8 m of travel against a 100 m wide set, so the buildings barely change angle and the facades read as flat pictures. The D-pad moves a focus ring from door to door, OK opens the door (a 2.5 s fly to a fixed three-quarter close-up, a 1.5 s swing, a hold), and holding OK for 1 s opens Level Settings ([`timeline.py`](../../wflevels/advent_24_buildings/timeline.py), `App.step`). The close-up is a fixed offset from the plaque. The renderer draws every view at 60° vertical, so there is no zoom or depth of field to play with: only the camera's position and look point, and the fog.
+
+[![Camera paths from above, the remote's controls and the new settings rows](2026-12-03-advent-camera/planned-camera.png)](2026-12-03-advent-camera/planned-camera.html)
+
+## What it needs to show off true 3D
+
+Parallax is the cue that tells the eye a building is solid: the roof, the dormers, the awning, the plinth and the side walls change as the viewpoint moves. So the camera has to **move far enough to change the angle**, not just slide. These are proposals; each is a live setting or a plain default, in the same spirit as the texture rows.
+
+1. **Orbit (the wide shot's new default).** The eye travels along an arc about the middle of the village, ±30° over about 70 s, with a slow rise and fall, instead of sliding 8 m. At ±30° the side walls, the roofs' undersides and the awning's depth come into view while the facades stay readable. The framing check in `timeline.py` (`wide_margin`) already proves no building leaves the screen over a drift cycle; it is extended to the arc, and the arc is shortened where it would fail.
+2. **Tour.** Every 90 s the camera descends to a low pass along the front shelf (eye 7 m up, 17 m out), glides left to right in about 25 s looking slightly ahead, and rises back to the wide shot. A close, low, moving view is the one that makes the awning, dormers and relief look real. In the Dream, which plays itself, it is part of the cycle; in the app it plays when nobody has pressed a key for 60 s.
+3. **Close-ups that move.** The three-quarter close-up becomes a slow arc of ±12° with a small push-in over the hold, so the open door and the building around it are seen from more than one side.
+4. **Depth haze.** Fog is effectively off today (`FoggingStartDistance` 900 m). A faint haze that starts at 120 m and is full at 260 m pushes the back shelf and the ridge into the distance, which strengthens depth and costs nothing in triangles.
+5. **User control (Will: "a way for user to control the camera?").** With only a D-pad, an OK and a Back, the cleanest scheme uses **holding**, so a tap keeps its meaning: a tap on a direction still moves the door focus; **holding** left or right (after 0.5 s) orbits, **holding** up or down dollies in and out and tilts a little, with limits (±40° and 22 to 70 m). When the key is released the camera stays for 4 s, then glides back to the automatic path. OK's tap and 1 s hold are unchanged. On the phone and tablet the same moves are a drag and a pinch (Q5).
+
+Constraints that shape all of it: the generated director must mirror `timeline.py` exactly (the zForth VM test compares them frame by frame), the engine ignores a camshot's FOV, and every moving view must keep each building inside the screen (the margin test).
+
+```mermaid
+stateDiagram-v2
+    [*] --> Auto
+    Auto: Auto<br/>Orbit, Drift, Still or Tour<br/>by the Camera motion setting
+    Manual: Manual<br/>the user holds a direction
+    Hold: Hold<br/>released, 4 s
+    Door: Door<br/>fly in, open, fly out
+    Auto --> Manual: hold a direction 0.5 s
+    Manual --> Hold: direction released
+    Hold --> Manual: hold again
+    Hold --> Auto: 4 s, glide back
+    Auto --> Door: OK tap on an open door
+    Manual --> Door: OK tap
+    Door --> Auto: fly out ends
+    Auto --> Tour: 90 s (Dream), 60 s idle (app)
+    Tour --> Auto: pass ends
+```
+
+## The yaw switch (Will: "why not?")
+
+Every building is turned by up to 0.8°, baked into its vertices. The reason it was not switchable is mechanical, not a judgment: a mesh actor turns about its own origin, and today the buildings' meshes sit in world coordinates with the actor at the origin, so a rotation would swing a building about the middle of the set. The fix is to give each building's actors their own origin at the building's centre (the geometry made local to it) and let the director write each building's heading from the **Building detail** checkbox. The shared aggregates (the roof, wood, plaster and pane meshes of all buildings) become one actor per building, which adds about 70 actors; the director writes the 170 or so headings only when the checkbox changes. The cost is measured, not assumed: actors and draw calls rise by about a third, so the phase ends with a cast1 profile, and if the draw calls cost more than 1 fps the shared meshes stay shared and the yaw stays baked in.
+
+## Phases
+
+| Phase | Work | Tier | Done when |
+|---|---|---|---|
+| C0 | The reference model: `timeline.py` gains the orbit, tour, manual steer and haze as pure functions, with the margin test over each path | T3 | the self-test and the margin test pass for every path |
+| C1 | The generated director mirrors it; the **Camera motion** setting (Still, Drift, Orbit, Tour; default Orbit) and **Depth haze** | T3 | the VM test matches the reference frame by frame; the desktop capture shows the arc |
+| C2 | **Camera control**: hold-to-steer in the reference and the director, with the settings row and the release glide | T4 | the scripted remote steers and returns; the existing key run still passes |
+| C3 | The Tour pass, the moving close-up, the idle trigger | T3 | captures along the pass; the Dream cycle still ends on time |
+| Y | The yaw switch: per-building actor origins and the heading write | T4 | the all-off review level is exactly square; the cast1 profile is recorded |
+| C4 | Phone and tablet drag and pinch (if Q5 is yes), README, install | T3 | the touch layout works on the Pixel once lent |
+
+Each phase ends with its own commit, the desktop check, and a 30 s cast1 profile of the default settings.
+
+## Questions for Will
+
+| # | Question | Recommendation |
+|---|---|---|
+| Q1 | Default **Camera motion**: Orbit (±30° about the village), the old Drift, or Tour. | Orbit; Tour on top of it after a pause. |
+| Q2 | User control by **holding** the D-pad (taps keep their meaning), or a mode you switch into with a key. | Holding: no mode to forget, and OK and Back keep their jobs. |
+| Q3 | The Tour in the Dream only, or also in the app when idle. | Both: the app is also shown on a TV that nobody is pressing keys on. |
+| Q4 | Depth haze strength: faint (starts 120 m, full at 260 m), or none. | Faint, as a setting you can untick. |
+| Q5 | Phone and tablet: a drag orbits and a pinch dollies. | Yes, after the TV scheme works. |
+
+## Verification (to run at the end of each phase; none run yet)
+
+1. `python3 wflevels/advent_24_buildings/timeline.py --selftest` and `python3 -m pytest tests/test_advent_24_buildings_forth.py -q`: every camera path keeps all 24 buildings on screen, and the generated director matches the reference frame by frame, including a scripted hold and release.
+2. `scripts/check-advent-24-buildings.py --capture-set --app`, plus a new `--camera` run that captures the arc, the tour pass and a held-key steer.
+3. `task build-advent-apk`, then a 30 s cast1 profile of the default settings (the camera must not cost frames: it moves a camera, not geometry).
+4. The Pixel and the tablet drive the same moves by touch, once lent.

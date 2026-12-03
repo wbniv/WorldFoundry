@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf0e03f0d) | Plan persisted random screensaver rotation |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/58cccad1d) | Plan index: Advent building detail |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/d1e6d1939) | Index incremental screensaver build plan |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/eb76d31cb) | Plan: hold to repeat in the Level Settings form, with an interactive mockup |
@@ -108,6 +109,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+cf0e03f0d	author	Will Norris
+cf0e03f0d	added	1
+cf0e03f0d	deleted	0
+cf0e03f0d	files	1
 58cccad1d	author	Will Norris
 58cccad1d	added	1
 58cccad1d	deleted	0
