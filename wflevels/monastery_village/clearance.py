@@ -15,17 +15,21 @@ MOVERS = ('Dancer', 'Drummer', 'Horn', 'Yak', 'HerdYak', 'Wheel', 'Cloud', 'Snow
           'Herder', 'Pack', 'Villager', 'Vulture', 'Smoke', 'Plume', 'Fall', 'Spray', 'WaterWheel', 'DialLit')
 
 
-def check(models):
+def check(models, headings=None):
     points, faces = [], []
+    headings = headings or {}
     for name, (mesh, origin, _) in models.items():
         if name.startswith(MOVERS):
             continue
         offset = len(points)
-        points.extend(tuple(a + b for a, b in zip(p, origin)) for p in mesh.vertices)
+        c = math.tau * headings.get(name, 0.0)             # placed instances of shared meshes (houses) carry a heading
+        cs, sn = math.cos(c), math.sin(c)
+        points.extend((origin[0] + p[0] * cs - p[1] * sn, origin[1] + p[0] * sn + p[1] * cs, origin[2] + p[2])
+                      for p in mesh.vertices)
         faces.extend(tuple(offset + i for i in face) for face in mesh.faces)
     world = BVHTree.FromPolygons(points, faces)
     nearest, samples, bad = float('inf'), 0, {}
-    shots = [L.SHOTS[q] for q in L.SHOTS] + [L.YAK_SHOT, L.YAK_CLOSE]
+    shots = [L.SHOTS[q] for q in L.SHOTS] + [L.YAK_SHOT, L.YAK_CLOSE, L.SHOW_RAISED]
     for leg, drop in ((leg, drop) for leg in range(len(L.JOURNEY)) for drop in (0.0, tl.NIGHT_DROP)):    # the night route flies lower
         co = tl.coefficients(leg)
         for step in range(161):
@@ -48,13 +52,14 @@ def check(models):
                     samples += 1
                     if world.ray_cast(eye, ray.normalized(), ray.length + .10)[0] is not None:
                         bad.setdefault(leg, []).append((u, tuple(round(c, 2) for c in eye), f'near plane {x},{y}'))
-    # the hour call's camera, from 12 s before the hour to the end of the show, for short and long counts
+    # the hour call's camera, from 12 s before the hour through the raised view and its release into the Journey (+50 s),
+    # for short and long counts
     def pose_at(hour, sec):
         h, m, s = (hour - 1, 59, 60 + sec) if sec < 0 else (hour, 0, sec)
         values = tl.frame(h, m, s)[0]
         return [values['Camera', a] for a in 'xyz'] + [values['LookAt', a] for a in 'xyz']
     for hour in (12, 1, 3, 6):
-        for step in range(361):
+        for step in range(621):
             pose = pose_at(hour, -12 + step / 10)
             eye = Vector(pose[:3])
             forward = (Vector(pose[3:]) - eye).normalized()

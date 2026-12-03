@@ -9,6 +9,14 @@ engine's real VM.
     t = P.var('t');  P.set('t', minute * 60 + second)
     P.write('Dial', 'b', sm(t / 10))            # actor axis x y z a b c, or a mailbox number
     P.cell(200, ite(t < 5, 1, 0))               # a global user mailbox (visibility cells)
+    P.cells_below(1000, 500, n)                 # mailboxes 1000..1499: 1 while their index is below n (settings counts)
+    T = P.table([(0, 0, 0), (2, 4, 1)])         # a piecewise-linear table: key, then columns (keys strictly increasing)
+    k = P.var('k');  P.set('k', tseg(T, s))     # the segment holding s (clamped to the first and last)
+    P.write('Walker', 'x', tval(T, k, s, 0))    # column 0 interpolated (extrapolated past the ends) at s
+
+Tables live in the zForth dictionary as fixed 5-byte cells (`,j`), found through a directory whose address the
+script stores in a mailbox (`table_cell`) when it is loaded; they let a walker follow a long polyline for a few
+bytes a vertex instead of an `ite` chain per axis.
 """
 from __future__ import annotations
 
@@ -57,6 +65,25 @@ def mn(a, b): return X('min', _x(a), _x(b))
 def mx(a, b): return X('max', _x(a), _x(b))
 def ite(c, a, b): return X('ite', c, _x(a), _x(b))
 def prop(who, field, default): return X('prop', who, field, default)
+def tseg(table, s): return X('tseg', _x(table), _x(s))                  # segment index of s in a table (see Program.table)
+def tval(table, k, s, col): return X('tval', _x(table), _x(k), _x(s), col)   # column col at s, on segment k
+
+
+def _f32(v):
+    import struct
+    return struct.unpack('<f', struct.pack('<f', float(v)))[0]
+
+
+def _tseg(rows, s):
+    k, n = 0, len(rows)
+    while k < n - 2 and not rows[k + 1][0] > s:
+        k += 1
+    return float(k)
+
+
+def _tval(rows, k, s, col):
+    a, b = rows[int(k)], rows[int(k) + 1]
+    return a[1 + col] + (s - a[0]) * (b[1 + col] - a[1 + col]) / (b[0] - a[0])
 
 
 def n(v):
@@ -65,10 +92,24 @@ def n(v):
 
 
 class Program:
-    def __init__(self, prefix, cell0=600, cells_max=99):
-        self.prefix, self.cell0, self.cells_max = prefix, cell0, cells_max
+    def __init__(self, prefix, cell0=600, cells_max=99, table_cell=599):
+        self.prefix, self.cell0, self.cells_max, self.table_cell = prefix, cell0, cells_max, table_cell
         self.stmts = []                       # ('set', name, expr) | ('write', actor, axis, expr) | ('cell', id, expr)
-        self.names = []
+        self.names = []                       #   | ('cells_below', first, count, expr)
+        self.tables = []                      # rows [key, v0, slope0, v1, slope1, ...], float32-rounded
+
+    def table(self, rows):
+        """Register a piecewise-linear table: rows of (key, value, value, ...), keys strictly increasing. Returns its id.
+        Values are kept as float32, as the dictionary holds them; past either end the end segment carries on (callers
+        clamp the key)."""
+        rows = [[_f32(v) for v in r] for r in rows]
+        assert len(rows) >= 2 and all(b[0] > a[0] for a, b in zip(rows, rows[1:])), 'table keys must increase'
+        self.tables.append(rows)
+        return len(self.tables) - 1
+
+    def cells_below(self, first, count, expr):
+        """Mailboxes first .. first + count - 1 are 1 while their offset is below expr, else 0 (a zForth loop)."""
+        self.stmts.append(('cells_below', first, count, _x(expr)))
 
     def var(self, name):
         if name not in self.names:
@@ -103,6 +144,8 @@ class Program:
         if op == 'v': return f'v_{a[0]}'
         if op == 'prop': return f'float(S.get({a[1]!r}, {float(a[2])!r}))'
         if op == 'ite': return f'({self._py(a[1])} if {self._py(a[0])} else {self._py(a[2])})'
+        if op == 'tseg': return f'_tseg(TB[int({self._py(a[0])})], {self._py(a[1])})'
+        if op == 'tval': return f'_tval(TB[int({self._py(a[0])})], {self._py(a[1])}, {self._py(a[2])}, {a[3]})'
         v = [self._py(x) for x in a]
         if op in ('+', '-', '*'): return f'({v[0]} {op} {v[1]})'
         if op == '/': return f'({v[0]} / {v[1]})'
@@ -134,6 +177,9 @@ class Program:
             elif st[0] == 'fin':
                 lines.append(f'    W[({st[1]!r}, "fin_phase")] = {self._py(st[2])}')
                 lines.append(f'    W[({st[1]!r}, "fin_amp")] = {self._py(st[3])}')
+            elif st[0] == 'cells_below':
+                lines.append(f'    _n = {self._py(st[3])}')
+                lines.append(f'    for _k in range({st[2]}): C[{st[1]} + _k] = 1.0 if _n > _k else 0.0')
             else:
                 lines.append(f'    C[{st[1]!r}] = {self._py(st[2])}')
         lines.append('    return W, C')
@@ -141,7 +187,7 @@ class Program:
         def _sm(x):
             u = min(1.0, max(0.0, x))
             return u * u * (3 - 2 * u)
-        scope = {'TAU': TAU, '_sm': _sm, '_sin': math.sin, '_cos': math.cos, '_asin': math.asin, '_sqrt': math.sqrt,
+        scope = {'TAU': TAU, '_sm': _sm, 'TB': self.tables, '_tseg': _tseg, '_tval': _tval, '_sin': math.sin, '_cos': math.cos, '_asin': math.asin, '_sqrt': math.sqrt,
                  '_floor': math.floor,
                  '_mod': lambda a, b: a - b * math.floor(a / b)}
         exec('\n'.join(lines), scope)
@@ -158,6 +204,10 @@ class Program:
             elif st[0] == 'fin':
                 writes[(st[1], 'fin_phase')] = self._ev(st[2], env, settings)
                 writes[(st[1], 'fin_amp')] = self._ev(st[3], env, settings)
+            elif st[0] == 'cells_below':
+                n_ = self._ev(st[3], env, settings)
+                for k in range(st[2]):
+                    cells[st[1] + k] = 1.0 if n_ > k else 0.0
             else:
                 cells[st[1]] = self._ev(st[2], env, settings)
         return writes, cells
@@ -172,6 +222,11 @@ class Program:
             return float(settings.get(a[1], a[2]))
         if op == 'ite':
             return self._ev(a[1], env, settings) if self._ev(a[0], env, settings) else self._ev(a[2], env, settings)
+        if op == 'tseg':
+            return _tseg(self.tables[int(self._ev(a[0], env, settings))], self._ev(a[1], env, settings))
+        if op == 'tval':
+            return _tval(self.tables[int(self._ev(a[0], env, settings))], self._ev(a[1], env, settings),
+                         self._ev(a[2], env, settings), a[3])
         v = [self._ev(x, env, settings) for x in a]
         if op == '+': return v[0] + v[1]
         if op == '-': return v[0] - v[1]
@@ -208,6 +263,8 @@ class Program:
             return f'{self.cell0 + self.names.index(a[0])} {p}@' if a[0] in self.names else f'{p}-in-{a[0]}'
         if op == 'prop': return f'{p}-who {self.fields[a[1]]} property@ if else drop {n(a[2])} then'
         if op == 'ite': return f'{self._f(a[0], ix)} if {self._f(a[1], ix)} else {self._f(a[2], ix)} then'
+        if op == 'tseg': return f'{self._f(a[1], ix)} {self._f(a[0], ix)} {p}-seg'
+        if op == 'tval': return f'{self._f(a[2], ix)} {self._f(a[0], ix)} {self._f(a[1], ix)} {a[3]} {p}-lerp'
         words = {'+': '+', '-': '-', '*': '*', '/': '/', 'neg': 'negate', '<': '<', '>': '>', '>=': '>=', '&': '&',
                  '|': '|', 'sm': f'{p}-sm', 'sin': 'sin-rev', 'cos': 'cos-rev', 'asin': 'asin-rev', 'sqrt': 'sqrt', 'abs': 'abs', 'floor': 'floor',
                  'frac': f'{p}-frac', 'mod': f'{p}-mod', 'min': 'min', 'max': 'max'}
@@ -226,6 +283,8 @@ class Program:
                 f': {p}-mod ( a b -- r ) over over / floor * - ;']
         for axis, word in zip('xyzabc', ('X_POS', 'Y_POS', 'Z_POS', 'ROTATION_A', 'ROTATION_B', 'ROTATION_C')):
             out.append(f': {p}-w{axis} ( v actor -- ) INDEXOF_{word} swap write-actor-mailbox ;')
+        if self.tables:
+            out += self._forth_tables()
         # variables live in scratch cells; `set` of an input name shadows nothing because inputs are words
         names = list(self.names)
         lines = []
@@ -240,6 +299,8 @@ class Program:
                     lines.append(f'{self._f(st[3], ix)} {axis} {ix[actor]} write-actor-mailbox')
             elif st[0] == 'fin':
                 lines.append(f'{self._f(st[2], ix)} {self._f(st[3], ix)} .03 1 {ix[st[1]]} fin-deform')
+            elif st[0] == 'cells_below':
+                lines.append(f'{self._f(st[3], ix)} {st[2]} 0 do dup i > if 1 else 0 then i {st[1]} + {p}! loop drop')
             else:
                 lines.append(f'{self._f(st[2], ix)} {st[1]} {p}!')
         words = []
@@ -251,3 +312,31 @@ class Program:
         out.append(f': {p}-tick ' + ' '.join(words) + ' ;')
         out.append(f'{p}-tick')
         return '\n'.join(out) + '\n'
+
+    def _forth_tables(self):
+        """The tables in the dictionary: at load, `here` (the directory's address) goes to the table cell; then a
+        directory entry per table (data offset from the directory, values per row, rows) and the rows, every value a
+        fixed 5-byte cell (`,j`) so that row k of table t is at base_t + 5 * k * values_t."""
+        p, cell = self.prefix, self.table_cell
+        out = [f': {p}-B {cell} {p}@ ;',
+               f': {p}-te ( id -- a ) 15 * {p}-B + ;',
+               f': {p}-tb ( id -- base ) {p}-te @ {p}-B + ;',
+               f': {p}-tc ( id -- cols ) {p}-te 5 + @ ;',
+               f': {p}-tn ( id -- n ) {p}-te 10 + @ ;',
+               f': {p}-row ( id k -- a ) over {p}-tc * 5 * swap {p}-tb + ;',
+               # the segment k (0 .. n-2) whose next key is the first above s
+               f': {p}-seg ( s id -- k ) 0 begin over {p}-tn 2 - over swap >= if 1 else '
+               f'over over 1 + {p}-row @ 3 pick > if 1 else 1 + 0 then then until swap drop swap drop ;',
+               # column c between rows k and k + 1: V0 + (s - S0) (V1 - V0) / (S1 - S0)
+               f': {p}-lerp ( s id k c -- v ) 1 + 5 * >r over over {p}-row >r 1 + {p}-row r> r> '
+               f'over over + @ >r rot dup >r + @ r> @ rot @ dup >r - rot r> - swap / swap r> dup >r - * r> + ;']
+        offset = 15 * len(self.tables)
+        words = ['here', str(cell), f'{p}!']
+        for rows in self.tables:
+            words += [n(offset), ',j', n(len(rows[0])), ',j', n(len(rows)), ',j']
+            offset += 5 * len(rows[0]) * len(rows)
+        out.append(' '.join(words))
+        for rows in self.tables:
+            for r in rows:
+                out.append(' '.join(f'{n(v)} ,j' for v in r))
+        return out

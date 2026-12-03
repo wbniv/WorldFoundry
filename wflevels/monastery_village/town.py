@@ -1,6 +1,8 @@
 """Model Cloudgate Gompa as plain Python meshes (no Blender): the cliff, the village, the stair, the monastery with
 its gate tower and dial, the cast, the yaks, the snow. Every model is (Mesh, origin, visibility cell); a moving actor is
 modelled about its pivot, facing -y (the camera) at heading 0, as the director poses it. Original procedural assets.
+Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): the houses and the 500 prayer wheels are shared meshes
+placed as actors (Town.place, with a heading), one visibility cell per site.
 """
 import math
 from pathlib import Path
@@ -19,11 +21,20 @@ TAU = math.tau
 class Town:
     def __init__(self):
         self.models = {}
+        self.headings = {}          # name -> heading in revolutions, for placed instances of shared meshes
 
     def mesh(self, name, at=(0, 0, 0), visibility=1, kind=Mesh):
         m = kind(name)
         self.models[name] = (m, tuple(at), visibility)
         return m
+
+    def shared(self, name, kind=Mesh):
+        """A mesh many actors share (one datablock, one .iff in the level): place it with place()."""
+        return kind(name)
+
+    def place(self, name, m, at, visibility, heading=0.0):
+        self.models[name] = (m, tuple(at), visibility)
+        self.headings[name] = heading
 
 
 def box(m, x0, y0, z0, x1, y1, z1, color):
@@ -62,70 +73,260 @@ def quad_up(m, x0, y0, x1, y1, z, color):
     m.face([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], color)
 
 
-# ---- the mountain -----------------------------------------------------------------------------------------------
+# ---- layout 2 helpers ---------------------------------------------------------------------------------------------
+def ear_clip(poly):
+    """Triangles (index triples, counter-clockwise) covering a simple polygon."""
+    n = len(poly)
+    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n))
+    idx = list(range(n)) if area > 0 else list(range(n))[::-1]
+    tris = []
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    def inside_tri(pt, a, b, c):
+        return cross(a, b, pt) >= 0 and cross(b, c, pt) >= 0 and cross(c, a, pt) >= 0
+    guard = 0
+    while len(idx) > 3 and guard < 10000:
+        guard += 1
+        for k in range(len(idx)):
+            i0, i1, i2 = idx[k - 1], idx[k], idx[(k + 1) % len(idx)]
+            a, b, c = poly[i0], poly[i1], poly[i2]
+            if cross(a, b, c) <= 1e-9:
+                continue
+            if any(inside_tri(poly[j], a, b, c) for j in idx if j not in (i0, i1, i2)):
+                continue
+            tris.append((i0, i1, i2))
+            idx.pop(k)
+            break
+        else:
+            break
+    if len(idx) == 3:
+        tris.append(tuple(idx))
+    return tris
+
+
+def prism(m, poly, z0, z1, top, side=None, bottom=False):
+    """An upright prism over a simple polygon: its top (triangulated) and its walls, wound outward."""
+    n = len(poly)
+    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n))
+    ring = list(poly) if area > 0 else list(reversed(poly))
+    for a, b, c in ear_clip(ring):
+        m.face([(*ring[a], z1), (*ring[b], z1), (*ring[c], z1)], top)
+        if bottom:
+            m.face([(*ring[c], z0), (*ring[b], z0), (*ring[a], z0)], side or top)
+    for i in range(n):
+        p, q = ring[i], ring[(i + 1) % n]
+        m.face([(*p, z0), (*q, z0), (*q, z1), (*p, z1)], side or top)
+
+
+def obox(m, cx, cy, yaw, u0, v0, u1, v1, z0, z1, color, side=None):
+    """A box in a frame turned yaw degrees about (cx, cy) (local u along its front, v toward its back)."""
+    poly = [L.local_xy(cx, cy, yaw, u, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+    prism(m, poly, z0, z1, color, side, bottom=True)
+
+
+# ---- the mountain (layout 2) ----------------------------------------------------------------------------------------
 def rock(t):
     r = t.mesh('Rock')
-    for x0, y0, x1, y1, z0, z1, color in L.ROCK:
+    for x0, y0, x1, y1, z0, z1, color in L.PILLAR + L.VILLAGE_ROCK + L.FAR:
         box(r, x0, y0, z0, x1, y1, z1, color)
-        # a stepped lip and a few ledges, so the faces are not flat slabs
-        box(r, x0 + .6, y0 - .5, z1 - 1.4, x1 - 1.0, y0 + .2, z1 - .1, color)
-        box(r, x0 + 2.0, y0 - .8, z0 + (z1 - z0) * .35, x0 + 5.5, y0 + .2, z0 + (z1 - z0) * .5, 'rockdark')
+        if z1 - z0 > 14:                                    # a ledge low on the tall faces, out of every walker's way
+            box(r, x0 + 2.0, y0 - .8, z0 + (z1 - z0) * .3, x0 + 5.5, y0 + .2, z0 + (z1 - z0) * .42, 'rockdark')
     s = t.mesh('Snowcaps')
     for x0, y0, x1, y1, z0, z1 in L.SNOWCAPS:
         box(s, x0, y0, z0, x1, y1, z1, 'snow')
-    for x0, y0, x1, y1, top in L.TERRACE_TOPS:
-        quad_up(r, x0, y0, x1, y1, top + .01, 'earth')
+    terr = t.mesh('Terraces')
+    for k, (name, z, front, back) in enumerate(L.BANDS):
+        prism(terr, L.BAND_POLY[name], L.BASE, z, 'earth', 'stone' if k % 2 == 0 else 'wallshade')
     quad_up(r, *L.COURT[:2], *L.COURT[2:], L.COURT_Z + .01, 'court')
-    # the dance floor ring
     c = L.DANCE_C
     ring = [(c[0] + 3.9 * math.cos(TAU * i / 24), c[1] + 3.9 * math.sin(TAU * i / 24), L.COURT_Z + .02) for i in range(24)]
     r.face(ring, 'stone')
     ring = [(c[0] + 3.5 * math.cos(TAU * i / 24), c[1] + 3.5 * math.sin(TAU * i / 24), L.COURT_Z + .03) for i in range(24)]
     r.face(ring, 'court')
+    # dry-stone walls along the terrace edges, boulders and shrubs (fixed seeds in layout.py)
+    walls = t.mesh('Walls')
+    for cx, cy, z, length, hd in L.WALLS:
+        obox(walls, cx, cy, hd, -length / 2, -.12, length / 2, .12, z, z + .5, 'stone')
+    decor = t.mesh('Boulders')
+    for kind, x, y, z, w_, d_, h_, hd in L.DECOR:
+        if kind == 'boulder':
+            obox(decor, x, y, hd, -w_ / 2, -d_ / 2, w_ / 2, d_ / 2, z - .1, z + h_, 'rockdark')
+        else:
+            a0 = math.radians(hd)
+            prism(decor, [(x + w_ / 2 * math.cos(k * math.pi / 3 + a0), y + w_ / 2 * math.sin(k * math.pi / 3 + a0)) for k in range(6)],
+                  z, z + h_, 'green')
+    poles = t.mesh('FlagPoles')
+    for x, y, z, hgt in L.FLAG_POLES:
+        box(poles, x - .07, y - .07, z, x + .07, y + .07, z + hgt, 'darkwood')
 
 
 def stair(t):
     m = t.mesh('Stair')
-    for x0, x1, y0, y1, z0 in L.FLIGHTS:
+    for x0, x1, y0, y1, zb in L.FLIGHTS:
         d = 1 if x1 > x0 else -1
-        for i in range(8):
-            xa = x0 + d * .45 * i
-            xb = x0 + d * .45 * (i + 1)
-            top = z0 + .3 * (i + 1)
+        for i in range(L.STAIR_STEPS):
+            xa, xb = x0 + d * L.STAIR_TREAD * i, x0 + d * L.STAIR_TREAD * (i + 1)
+            top = zb + L.STAIR_RISE * (i + 1)
             box(m, xa, y0, L.STAIR_BASE, xb, y1, top, 'stone')
-    for x0, x1, y0, y1, z in L.LANDINGS:
+            box(m, xa, y0 - .14, top, xb, y0, top + .75, 'white')                     # the parapet on its open side
+    for k, (x0, x1, y0, y1, z) in enumerate(L.LANDINGS):
         box(m, x0, y0, L.STAIR_BASE, x1, y1, z, 'stone')
-    # parapet along the front of every flight and landing
-    for x0, x1, y0, y1, z0 in L.FLIGHTS:
-        d = 1 if x1 > x0 else -1
-        for i in range(0, 8, 2):
-            xa = x0 + d * .45 * i
-            top = z0 + .3 * (i + 1)
-            box(m, xa, y0 - .12, top, xa + d * .9, y0, top + .7, 'white')
-    wheels = t.mesh('WheelHousings')
-    for x, y, z in L.WHEELS:
-        box(wheels, x - .3, y - .3, z, x + .3, y + .3, z + .12, 'darkwood')
-    x0, y, z = L.COURT_WHEELS[0]
-    x1 = L.COURT_WHEELS[-1][0]
-    box(wheels, x0 - .34, y + .27, z, x1 + .34, y + .35, z + 1.1, 'darkwood')
-    box(wheels, x0 - .34, y - .35, z + 1.03, x1 + .34, y + .35, z + 1.12, 'roofred')
+        if k:
+            box(m, x0, y0 - .14, z, x1, y0, z + .75, 'white')
+    # the village's own flights between terrace pieces
+    for a, b, ln in L.LANE_SEGS:
+        if not L.is_flight(a, b):
+            continue
+        top, bot = (a, b) if a[2] > b[2] else (b, a)
+        n = max(1, round((top[2] - bot[2]) / L.STEP_RISE))
+        rise = (top[2] - bot[2]) / n
+        length = math.hypot(bot[0] - top[0], bot[1] - top[1])
+        ux, uy = (bot[0] - top[0]) / length, (bot[1] - top[1]) / length
+        nx, ny, hw = -uy, ux, .5
+        tread = length / n
+        for i in range(n - 1):
+            s0, s1 = tread * i, tread * (i + 1)
+            poly = [(top[0] + ux * s0 + nx * hw, top[1] + uy * s0 + ny * hw), (top[0] + ux * s1 + nx * hw, top[1] + uy * s1 + ny * hw),
+                    (top[0] + ux * s1 - nx * hw, top[1] + uy * s1 - ny * hw), (top[0] + ux * s0 - nx * hw, top[1] + uy * s0 - ny * hw)]
+            prism(m, poly, bot[2] - .02, top[2] - rise * (i + 1), 'stone')
+
+
+# ---- the village: 24 house sites on the terrace pieces --------------------------------------------------------------
+def house_mesh(t, kind):
+    """One house shape about its floor centre, its door on the local -y face (shared by every site of that shape):
+    whitewashed walls, the dark-red band under the eaves, a flat roof, a dark doorway and dark windows by day."""
+    w, d, h = L.HOUSE_TYPES[kind]
+    byre = kind == 'byre'
+    m = t.shared(f'house_{kind}')
+    walls, roof = ('darkwood', 'wood') if byre else ('white', 'roofred')
+    box(m, -w / 2, -d / 2, 0, w / 2, d / 2, h, walls)
+    if not byre:
+        box(m, -w / 2 - .02, -d / 2 - .02, h - .55, w / 2 + .02, d / 2 + .02, h - .1, 'darkred')
+    box(m, -w / 2 - .3, -d / 2 - .3, h, w / 2 + .3, d / 2 + .3, h + .35, roof)
+    dw, dh = (.7, 2.0) if byre else (.45, 1.9)
+    m.face([(-dw, -d / 2 - .01, 0), (dw, -d / 2 - .01, 0), (dw, -d / 2 - .01, dh), (-dw, -d / 2 - .01, dh)], 'black')
+    if not byre:
+        for u0, u1, v, z0, z1 in window_quads(w, d, h):
+            m.face(quad_on_wall(u0, u1, v, z0, z1, -.012 if v < 0 else .012, w, d), 'dark')
+    return m
+
+
+def window_quads(w, d, h):
+    """(u0, u1, wall, z0, z1) of a house's windows: two on the front and the back, one on each end, and an upper row on
+    the tall houses (wall -1 front, 1 back, -2 west end, 2 east end)."""
+    wz = h * .55
+    out = []
+    for du in (-w * .3, w * .3):
+        out += [(du - .25, du + .25, -1, wz, wz + .55), (du - .22, du + .22, 1, wz, wz + .5)]
+        if h > 3.6:
+            out.append((du - .25, du + .25, -1, h - 1.25, h - .75))
+    out += [(-.22, .22, -2, wz, wz + .5), (-.22, .22, 2, wz, wz + .5)]
+    return out
+
+
+def quad_on_wall(u0, u1, wall, z0, z1, off, w, d):
+    if abs(wall) == 1:
+        y = wall * d / 2 + (off if wall > 0 else -abs(off))
+        pts = [(u0, y, z0), (u1, y, z0), (u1, y, z1), (u0, y, z1)]
+        return pts if wall < 0 else list(reversed(pts))
+    x = (wall / 2) * w / 2 + (abs(off) if wall > 0 else -abs(off))
+    pts = [(x, u0, z0), (x, u1, z0), (x, u1, z1), (x, u0, z1)]
+    return list(reversed(pts)) if wall < 0 else pts
+
+
+def lit_mesh(t, kind):
+    w, d, h = L.HOUSE_TYPES[kind]
+    m = t.shared(f'lit_{kind}')
+    for u0, u1, v, z0, z1 in window_quads(w, d, h):
+        m.face(quad_on_wall(u0, u1, v, z0, z1, .03, w, d), 'glow')
+    return m
 
 
 def village(t):
-    m = t.mesh('Houses')
-    lit = [t.mesh(f'LitWindows{i}', visibility=L.LIT_CELL0 + i) for i in range(L.LIT_GROUPS)]
-    for k, (cx, cy, w, d, h, top) in enumerate(L.HOUSES):
-        x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2
-        box(m, x0, y0, top, x1, y1, top + h, 'white')
-        box(m, x0 - .25, y0 - .25, top + h, x1 + .25, y1 + .25, top + h + .22, 'wood')
-        box(m, x0 - .3, y0 - .3, top + h + .22, x1 + .3, y1 + .3, top + h + .5, 'roofred')
-        box(m, x0 - .02, y0 - .02, top + h - .55, x1 + .02, y1 + .02, top + h - .08, 'darkred')       # the dark band
-        box(m, cx - .45, y0 - .4, top + h * .5, cx + .45, y0, top + h * .5 + .1, 'darkwood')           # balcony
-        if k in L.CHIMNEYS:
-            box(m, cx + w * .25 - .18, cy + d * .2 - .18, top + h + .45, cx + w * .25 + .18, cy + d * .2 + .18, top + h + 1.15, 'stone')
-        g = lit[k % L.LIT_GROUPS]
-        for dx in (-.9, .9):
-            box(g, cx + dx - .3, y0 - .05, top + h * .55, cx + dx + .3, y0 - .03, top + h * .55 + .6, 'glow')
+    shapes = {kind: (house_mesh(t, kind), lit_mesh(t, kind)) for kind in L.HOUSE_TYPES if kind != 'byre'}
+    for k, (name, kind, cx, cy, yaw, w, d, h, z) in enumerate(L.HOUSES):
+        hm, lm = shapes[kind]
+        t.place(f'House{k}', hm, (cx, cy, z), L.HOUSE_CELL0 + k, yaw / 360)
+        t.place(f'LitWindows{k}', lm, (cx, cy, z), L.LIT_CELL0 + k, yaw / 360)
+    name, kind, cx, cy, yaw, w, d, h, z = L.BYRE
+    t.place('Byre', house_mesh(t, 'byre'), (cx, cy, z), 1, yaw / 360)
+    for i, k in enumerate(L.CHIMNEYS):
+        x, y, top = L.chimney(k)
+        m = t.mesh(f'Chimney{i}', (x, y, top - 1.15), L.HOUSE_CELL0 + k)
+        box(m, -.18, -.18, -.4, .18, .18, .7, 'stone')
+
+
+def chorten(t):
+    cx, cy = L.CHORTEN
+    z = L.COURT_Z
+    m = t.mesh('Chorten')
+    box(m, cx - 1.3, cy - 1.3, z, cx + 1.3, cy + 1.3, z + 1.0, 'white')
+    box(m, cx - 1.0, cy - 1.0, z + 1.0, cx + 1.0, cy + 1.0, z + 1.6, 'white')
+    prism(m, [(cx + .95 * math.cos(k * math.pi / 4 + math.pi / 8), cy + .95 * math.sin(k * math.pi / 4 + math.pi / 8)) for k in range(8)],
+          z + 1.6, z + 3.0, 'white')
+    box(m, cx - .45, cy - .45, z + 3.0, cx + .45, cy + .45, z + 3.5, 'gold')
+    cone(m, cx, cy, z + 3.5, z + 5.6, .22, .08, 'gold', 8)
+    box(m, cx - .5, cy - .5, z + 5.6, cx + .5, cy + .5, z + 5.75, 'gold')
+
+
+def trade_road(t):
+    """The gatehouse at the tunnel mouth, the far gate and tunnel, the stable's well and stalls (paths.py's portals)."""
+    m = t.mesh('Gatehouse')
+    gx0, gy0, gx1, gy1, gz0, gz1 = L.GATEHOUSE
+    by = L.BRIDGE['y']
+    box(m, gx0, gy0, gz0, gx1, gy1, gz1, 'white')
+    box(m, gx0 - .3, gy0 - .3, gz1, gx1 + .35, gy1 + .3, gz1 + .45, 'roofred')
+    box(m, gx0 - .1, gy0 - .1, gz1 + .45, gx1 + .1, gy1 + .1, gz1 + .7, 'gold')
+    m.face([(gx1 + .01, by - 1.0, gz0), (gx1 + .01, by + 1.0, gz0), (gx1 + .01, by + 1.0, gz0 + 2.6), (gx1 + .01, by - 1.0, gz0 + 2.6)], 'black')
+    fx0, fy0, fx1, fy1, fz0, fz1 = L.FAR_GATE
+    box(m, fx0, fy0, fz0, fx1, fy0 + .55, fz1 - 1.2, 'white')
+    box(m, fx0, fy1 - .55, fz0, fx1, fy1, fz1 - 1.2, 'white')
+    box(m, fx0 - .2, fy0 - .2, fz1 - 1.2, fx1 + .2, fy1 + .2, fz1 - .6, 'darkred')
+    box(m, fx0 - .4, fy0 - .4, fz1 - .6, fx1 + .4, fy1 + .4, fz1, 'gold')
+    tx = L.FAR[0][0] - .01                                     # the far tunnel's mouth in the pinnacle's west face
+    m.face([(tx, by + 1.0, 4.0), (tx, by - 1.0, 4.0), (tx, by - 1.0, 6.6), (tx, by + 1.0, 6.6)], 'black')
+    wx0, wy0, wx1, wy1, wz0, wz1 = L.WELL
+    quad_up(m, wx0, wy0, wx1, wy1, wz1 + .02, 'black')         # the stable well's opening in the floor
+    for sx in (20.3, 21.7):                                    # stall partitions
+        box(m, sx - .05, 7.6, wz1, sx + .05, 9.6, wz1 + 1.2, 'darkwood')
+    hx, hy = L.HALL_WEST_DOOR                                  # the hall's west door
+    m.face([(hx - 1.0, hy - .06, L.COURT_Z), (hx + 1.0, hy - .06, L.COURT_Z), (hx + 1.0, hy - .06, L.COURT_Z + 2.6),
+            (hx - 1.0, hy - .06, L.COURT_Z + 2.6)], 'black')
+
+
+def wheel_mesh(t):
+    """One hand prayer wheel, round about its spindle so the director can turn the whole actor: a red drum banded in
+    gold with a gold stripe (to show it turning) on a spindle under a little round roof. Kept to about 70 triangles,
+    since the Prayer wheels setting can place 500 of them."""
+    m = t.shared('prayer_wheel')
+    sides, r = 8, L.WHEEL_R
+    ring = lambda rad, z: [(rad * math.cos(TAU * (i + .5) / sides), rad * math.sin(TAU * (i + .5) / sides), z) for i in range(sides)]
+    bands = [(.55, .62, 'gold'), (.62, 1.18, 'red'), (1.18, 1.25, 'gold')]
+    for z0, z1, colour in bands:                               # the drum's side, one ring of quads a band
+        lo, hi = ring(r, z0), ring(r, z1)
+        for i in range(sides):
+            j = (i + 1) % sides
+            m.face([lo[i], lo[j], hi[j], hi[i]], colour)
+    m.face(ring(r, 1.25), 'gold')                              # its top (the bottom is never seen)
+    for k in range(4):                                         # the spindle above and below it
+        a0, a1 = TAU * k / 4, TAU * (k + 1) / 4
+        for z0, z1 in ((0, .55), (1.25, 1.6)):
+            m.face([(.035 * math.cos(a0), .035 * math.sin(a0), z0), (.035 * math.cos(a1), .035 * math.sin(a1), z0),
+                    (.035 * math.cos(a1), .035 * math.sin(a1), z1), (.035 * math.cos(a0), .035 * math.sin(a0), z1)], 'darkwood')
+    m.face([(-.04, -r - .012, .66), (.04, -r - .012, .66), (.04, -r - .012, 1.14), (-.04, -r - .012, 1.14)], 'gold')
+    rim, apex = ring(.3, 1.6), (0, 0, 1.74)                    # the roof: a low cone
+    for i in range(sides):
+        m.face([rim[i], rim[(i + 1) % sides], apex], 'roofred')
+    m.face(list(reversed(rim)), 'darkwood')                    # its underside, seen from the courtyard
+    return m
+
+
+def wheels(t):
+    m = wheel_mesh(t)
+    for i, (x, y, z, fx, fy, run) in enumerate(L.WHEELS):
+        t.place(f'Wheel{i}', m, (x, y, z), L.WHEEL_CELL0 + i, 0.0)
 
 
 def monastery(t):
@@ -177,34 +378,38 @@ def monastery(t):
     s = t.mesh('Stable')
     box(s, sx0, sy1 - .4, z, sx1, sy1, z + 3.0, 'wood')
     box(s, sx1 - .4, sy0, z, sx1, sy1, z + 3.0, 'wood')
-    box(s, sx0, sy0, z, sx0 + .4, sy0 + .4, z + 3.0, 'darkwood')
-    box(s, sx0, sy0, z + 3.0, sx1 + .3, sy1 + .3, z + 3.5, 'roofred')
+    box(s, sx0, sy0, z, sx1, sy0 + .4, z + 3.0, 'wood')
+    box(s, sx0, sy0 - .1, z + 3.0, sx1 + .3, sy1 + .3, z + 3.5, 'roofred')
 
 
 def bridge(t):
     b = L.BRIDGE
-    x0, x1, y, z = b['x0'], b['x1'], b['y'], b['z']
-    cx, cz = (x0 + x1) / 2, z
-    m = t.mesh('Bridge', (cx, y, cz))
-    x0, x1, y, z = x0 - cx, x1 - cx, 0.0, 0.0
+    x0, x1, y, z, hw = b['x0'], b['x1'], b['y'], b['z'], b['half_w']
+    cx = (x0 + x1) / 2
+    m = t.mesh('Bridge', (cx, y, z))
+    x0, x1 = x0 - cx, x1 - cx
     n = 24
     for i in range(n):
-        a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
-        sag = -1.0 * 4 * ((i + .5) / n) * (1 - (i + .5) / n)
-        box(m, a, y - 1.0, z + sag, b - .03, y + 1.0, z + sag + .1, 'wood')
-    for side in (-1, 1):
-        for i in range(n):
-            a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
-            sag = -1.0 * 4 * ((i + .5) / n) * (1 - (i + .5) / n)
-            box(m, a, y + side * 1.0 - .03, z + sag + 1.0, b, y + side * 1.0 + .03, z + sag + 1.06, 'darkwood')
-        for px in (x0, x1):
-            box(m, px - .12, y + side * 1.0 - .12, z, px + .12, y + side * 1.0 + .12, z + 1.5, 'darkwood')
+        a, e = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
+        u = (i + .5) / n
+        sag = -4 * b['sag'] * u * (1 - u)
+        box(m, a, -hw, sag, e - .04, hw, sag + .1, 'wood')
+        for side in (-1, 1):
+            box(m, a, side * hw - .03, sag + 1.0, e, side * hw + .03, sag + 1.06, 'darkwood')
+    for px in (x0, x1):
+        for side in (-1, 1):
+            box(m, px - .14, side * hw - .14, 0, px + .14, side * hw + .14, 1.7, 'darkred')
 
 
 def clouds(t):
-    sea = t.mesh('CloudSea')
-    ring = [(75 * math.cos(TAU * (k + .5) / 20), 75 * math.sin(TAU * (k + .5) / 20), L.CLOUD_Z) for k in range(20)]
-    sea.face(ring, 'cloud')
+    """The Cloud sea setting's two looks: translucent mist layers over an opaque floor (the rock runs down through them),
+    or one opaque sea at the cloud top; and the drifting puffs."""
+    def disc(m, z, r=75):
+        m.face([(r * math.cos(TAU * (k + .5) / 20), r * math.sin(TAU * (k + .5) / 20), z) for k in range(20)], 'cloud')
+    for i, (z, opacity) in enumerate(L.CLOUD_LAYERS):
+        disc(t.mesh(f'CloudLayer{i}', visibility=L.CLOUD_TRANSLUCENT_CELL), z)
+    disc(t.mesh('CloudFloor', visibility=L.CLOUD_TRANSLUCENT_CELL), L.CLOUD_FLOOR)
+    disc(t.mesh('CloudSea', visibility=L.CLOUD_OPAQUE_CELL), L.CLOUD_Z)
     rng = random.Random(7)
     for i, (cx, cy, z, r) in enumerate(L.CLOUDS):
         m = t.mesh(f'Cloud{i}', (cx, cy, z))
@@ -257,20 +462,12 @@ def yak(t, name, scale=1.0, visibility=1, legs=True, detail=2, head_detail=None)
     yaks.build_head(h, scale, head_detail or detail, rng, bell=(name == 'Yak0'))
 
 
-def wheels(t):
-    for i, (x, y, z) in enumerate(L.WHEELS):
-        m = t.mesh(f'Wheel{i}', (x, y, z + .12))
-        m.column_z(0, 0, 0, .8, .24, 'red', 10)
-        m.column_z(0, 0, .8, .88, .27, 'gold', 10)
-        box(m, -.05, -.25, .2, .05, -.2, .6, 'gold')
-
-
 def snow(t):
     rng = random.Random(41)
     for g in range(L.SNOW_GROUPS):
         m = t.mesh(f'SnowFlight{g:02}', visibility=L.SNOW_CELL0 + g)
         for _ in range(70):
-            x, y, z = rng.uniform(-34, 50), rng.uniform(-14, 24), rng.uniform(0, 4.5)
+            x, y, z = rng.uniform(-47, 58), rng.uniform(-30, 24), rng.uniform(0, 4.5)
             w = rng.uniform(.07, .12)
             m.face([(x - w, y, z), (x + w, y, z), (x, y, z + w * 1.6)], 'snowflake')
             m.face([(x, y - w, z), (x, y + w, z), (x, y, z + w * 1.6)], 'snowflake')
@@ -280,8 +477,7 @@ def snow(t):
 # ---- the second pass --------------------------------------------------------------------------------------------
 def smoke(t):
     for i, k in enumerate(L.CHIMNEYS):
-        cx, cy, w, d, h, top = L.HOUSES[k]
-        m = t.mesh(f'Smoke{i}', (cx + w * .25, cy + d * .2, top + h + 1.15), L.SMOKE_CELL)
+        m = t.mesh(f'Smoke{i}', L.chimney(k), L.SMOKE_CELLS[i])
         for j in range(L.SMOKE_PUFFS):
             ellipsoid(m, (.12 * j, 0, .55 * j), (.3 + .1 * j, .3 + .1 * j, .26 + .08 * j), 'cloud', 8, 5)
 
@@ -419,6 +615,8 @@ def build():
     stair(t)
     village(t)
     monastery(t)
+    chorten(t)
+    trade_road(t)
     bridge(t)
     clouds(t)
     wheels(t)
@@ -439,10 +637,10 @@ def build():
     waterfall(t)
     plume(t)
     for i in range(L.CARAVAN_YAKS):
-        walker_yak(t, f'CaravanYak{i}', 1.0 - .05 * i, load=True, visibility=L.CARAVAN_CELL)
-        yak_legs(t, f'CaravanYak{i}', 1.0 - .05 * i, L.CARAVAN_CELL)
-    person(t, 'Herder', 'blue', visibility=L.CARAVAN_CELL)
-    person_legs(t, 'Herder', L.CARAVAN_CELL)
+        walker_yak(t, f'CaravanYak{i}', 1.0 - .05 * i, load=True, visibility=L.CARAVAN_CELLS[i])
+        yak_legs(t, f'CaravanYak{i}', 1.0 - .05 * i, L.CARAVAN_CELLS[i])
+    person(t, 'Herder', 'blue', visibility=L.CARAVAN_CELLS[3])
+    person_legs(t, 'Herder', L.CARAVAN_CELLS[3])
     walker_yak(t, 'PackYak', .9, load=True, visibility=L.PACK_CELL)
     yak_legs(t, 'PackYak', .9, L.PACK_CELL)
     for i in range(L.VILLAGERS):

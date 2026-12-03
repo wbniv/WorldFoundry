@@ -366,11 +366,6 @@ def bridge(S, x0, x1, y, z, sag, hw):
             S.box(px - .14, y + side * hw - .14, z, px + .14, y + side * hw + .14, z + 1.7, 'darkred', solid=False)
 
 
-def bridge_z(x):
-    b = NL.BRIDGE
-    u = (x - b['x0']) / (b['x1'] - b['x0'])
-    return b['z'] + .1 - 4 * b['sag'] * u * (1 - u)
-
 
 # ---- the shipped layout (for comparison) --------------------------------------------------------------------------------
 def build_old():
@@ -415,212 +410,9 @@ def build_old():
     return S
 
 
-# ---- the path network and the timetable (layout 2) ----------------------------------------------------------------
-def edge_points(a, b, kind, pts):
-    if pts:
-        return [tuple(p) for p in pts]
-    pa, pb = NL.N[a], NL.N[b]
-    if kind == 'bridge':
-        out = []
-        for i in range(25):
-            u = i / 24
-            x = pa[0] + (pb[0] - pa[0]) * u
-            out.append((x, pa[1], bridge_z(x)))
-        out[0] = pa
-        out[-1] = pb
-        return out
-    return [pa, pb]
-
-
-def plen(pts):
-    return sum(math.dist(p, q) for p, q in zip(pts, pts[1:]))
-
-
-EDGES = []
-for (a, b, kind, where, pts) in NL.E:
-    P = edge_points(a, b, kind, pts)
-    vis = 'h' if kind == 'tunnel' else ('door' if kind == 'door' else ('well' if kind == 'well' else 'v'))
-    EDGES.append({'a': a, 'b': b, 'kind': kind, 'where': where, 'pts': P, 'len': plen(P), 'vis': vis})
-
-ADJ = {}
-for i, e in enumerate(EDGES):
-    ADJ.setdefault(e['a'], []).append((i, False, e['b']))
-    ADJ.setdefault(e['b'], []).append((i, True, e['a']))
-
-
-def route(src, dst):
-    """Shortest route on the network: a list of (edge index, reversed)."""
-    best = {src: 0.0}
-    prev = {}
-    q = [(0.0, src)]
-    while q:
-        d, u = heapq.heappop(q)
-        if u == dst:
-            break
-        if d > best.get(u, 1e18):
-            continue
-        for i, rev, v in ADJ.get(u, []):
-            nd = d + EDGES[i]['len']
-            if nd < best.get(v, 1e18):
-                best[v] = nd
-                prev[v] = (u, i, rev)
-                heapq.heappush(q, (nd, v))
-    if dst not in prev and dst != src:
-        raise SystemExit(f'no route {src} -> {dst}')
-    out = []
-    v = dst
-    while v != src:
-        u, i, rev = prev[v]
-        out.append((i, rev))
-        v = u
-    return out[::-1]
-
-
-WK = {w[0]: {'id': w[0], 'kind': w[1], 'scale': w[2], 'col': w[3], 'label': w[4],
-             'len': NL.KINDS[w[1]][0] * w[2], 'w': NL.KINDS[w[1]][1] * w[2], 'h': NL.KINDS[w[1]][2] * w[2]} for w in NL.WALKERS}
-
-
-def trip(w, legs, t0, speed=None, day=False, steady=False):
-    """A walker's timed trip along a route: {'w', 'e': [signed 1-based edge ids], 't': [times at edge boundaries]}.
-    steady: one pace throughout (the caravan, so its spacing never closes up on a climb)."""
-    v = speed or NL.SPEED[WK[w]['kind']]
-    ts = [t0]
-    ids = []
-    for i, rev in legs:
-        e = EDGES[i]
-        ts.append(ts[-1] + e['len'] / (v * (1.0 if steady else NL.SLOW.get(e['kind'], 1.0))))
-        ids.append(-(i + 1) if rev else i + 1)
-    return {'w': w, 'e': ids, 't': [round(t, 3) for t in ts], 'day': 1 if day else 0}
-
-
-KORA_WAY = ['TL2'] + [k[0] for k in NL.KORA] + ['CN']     # the villager going up walks the kora before going in
-
-
-def route_via(points):
-    legs = []
-    for a, b in zip(points, points[1:]):
-        legs += route(a, b)
-    return legs
-
-
-def dist_to(legs, name):
-    """Distance along a route until it reaches node `name`."""
-    acc = 0.0
-    for i, rev in legs:
-        e = EDGES[i]
-        acc += e['len']
-        if (e['a'] if rev else e['b']) == name:
-            return acc
-    return acc
-
-
-def timetable(n_houses=NL.HOUSES_DEFAULT, villagers=True, others=True):
-    """The hour's trips with n_houses houses: the caravan and the pack yak (others) and the villagers (villagers)."""
-    trips = []
-    v = NL.SPEED['yak']
-    gap_t = NL.CARAVAN_GAP / v
-    for q in range(4):
-        base = 900.0 * q
-        for k, tq in enumerate(NL.CROSSINGS):
-            n = 3 * q + k
-            inbound = n % 2 == 0
-            T = base + tq
-            if not others:
-                continue
-            if inbound:
-                order = [('CaravanYak0', 'SS0'), ('CaravanYak1', 'SS1'), ('CaravanYak2', 'SS2'), ('Herder', 'HSs')]
-                for j, (w, dst) in enumerate(order):
-                    trips.append(trip(w, route('BEY', dst), T + j * gap_t, speed=v, steady=True))
-            else:
-                order = [('CaravanYak2', 'SS2'), ('CaravanYak1', 'SS1'), ('CaravanYak0', 'SS0'), ('Herder', 'HSs')]
-                legs = {src: route(src, 'BEY') for _, src in order}
-                to_well = {src: dist_to(l, 'WLt') for src, l in legs.items()}
-                far = max(to_well.values())
-                for j, (w, src) in enumerate(order):     # staggered so they reach the well, where the routes join, a gap apart
-                    trips.append(trip(w, legs[src], T + j * gap_t + (far - to_well[src]) / v, speed=v, steady=True))
-        if villagers and n_houses:
-            t_up, picks_up = NL.VILLAGER_UP
-            home = NL.HOUSES[picks_up[q] % n_houses][0] + 'i'
-            trips.append(trip('Villager0', route(home, 'TL2') + route_via(KORA_WAY) + route('CN', 'HDi'), base + t_up, day=True))
-            t_dn, picks_dn = NL.VILLAGER_DOWN
-            trips.append(trip('Villager1', route('HDi', NL.HOUSES[picks_dn[q] % n_houses][0] + 'i'), base + t_dn, day=True))
-        if not others:
-            continue
-        t_pk, rest = NL.PACK
-        up = trip('PackYak', route('BYi', 'HDi'), base + t_pk, day=True)
-        trips.append(up)
-        trips.append(trip('PackYak', route('HDi', 'BYi'), up['t'][-1] + rest, day=True))
-    return trips
-
-
-BASE_TRIPS = timetable(villagers=False)                                  # the caravan and the pack yak: the same at any count
-VILL_TRIPS = [timetable(n, others=False) for n in range(NL.HOUSES_MAX + 1)]   # the villagers, for each Houses value 0-24
-TRIPS = BASE_TRIPS + VILL_TRIPS[NL.HOUSES_DEFAULT]
-
-
-def edge_pose(e, s):
-    """Point and unit direction at distance s from the edge's first point."""
-    pts = e['pts']
-    s = max(0.0, min(e['len'], s))
-    acc = 0.0
-    for p, q in zip(pts, pts[1:]):
-        d = math.dist(p, q)
-        if acc + d >= s or q is pts[-1]:
-            u = 0.0 if d == 0 else (s - acc) / d
-            pos = tuple(p[k] + (q[k] - p[k]) * u for k in range(3))
-            dr = tuple((q[k] - p[k]) / (d or 1) for k in range(3))
-            return pos, dr
-        acc += d
-    return pts[-1], (1, 0, 0)
-
-
-def visible_on(e, s, pos, wk):
-    if e['vis'] == 'h':
-        return False
-    if e['vis'] == 'door':
-        return s < wk['len'] / 2 + NL.HIDE_PAD
-    if e['vis'] == 'well':
-        return e['pts'][0][2] - pos[2] < wk['h'] + .1
-    return True
-
-
-def by_walker(trips):
-    out = {}
-    for tr in sorted(trips, key=lambda r: r['t'][0]):
-        out.setdefault(tr['w'], []).append(tr)
-    return out
-
-
-BY_W = by_walker(TRIPS)
-
-
-def pose(w, t, by_w=None):
-    """(position, direction, visible, edge index, moving) of walker w at second t of the hour (hourly periodic)."""
-    trips = (by_w or BY_W)[w]
-    cur = None
-    for tr in trips:
-        if tr['t'][0] <= t:
-            cur = tr
-    if cur is None:
-        cur = trips[-1]
-    if cur['t'][0] <= t < cur['t'][-1]:
-        ts = cur['t']
-        k = max(i for i in range(len(ts) - 1) if ts[i] <= t)
-        ref = cur['e'][k]
-        e = EDGES[abs(ref) - 1]
-        frac = (t - ts[k]) / (ts[k + 1] - ts[k])
-        s = e['len'] * (1 - frac if ref < 0 else frac)
-        pos, dr = edge_pose(e, s)
-        if ref < 0:
-            dr = tuple(-c for c in dr)
-        return pos, dr, visible_on(e, s, pos, WK[w]), abs(ref) - 1, True
-    ref = cur['e'][-1]
-    e = EDGES[abs(ref) - 1]
-    s = 0.0 if ref < 0 else e['len']
-    pos, dr = edge_pose(e, s - 1e-3 if ref > 0 else 1e-3)
-    if ref < 0:
-        dr = tuple(-c for c in dr)
-    return pos, dr, visible_on(e, s, pos, WK[w]), abs(ref) - 1, False
+# ---- the path network and the timetable (layout 2): wflevels/monastery_village/paths.py ---------------------------
+from paths import (EDGES, ADJ, WK, KORA_WAY, BASE_TRIPS, VILL_TRIPS, TRIPS, BY_W, bridge_z, by_walker, dist_to,  # noqa: E402,F401
+                   edge_points, edge_pose, plen, pose, route, route_via, timetable, trip, visible_on)
 
 
 # ---- the shipped timetable (approximate, for the comparison only) ----------------------------------------------------
@@ -731,6 +523,128 @@ def sat_overlap(p1, p2):
             if max(a) <= min(b) + 1e-6 or max(b) <= min(a) + 1e-6:
                 return False
     return True
+
+
+DANCER_H, DANCER_HEAD, DANCER_CHEST = 2.05, 1.62, 1.25      # town.py dancer(): the hat's tip, the mask's centre, the sleeves
+# Share of picture height (at its closest, at its farthest) each must reach. The plan's floor was the dial 10 % and a
+# dancer 5 % / 3 %, Will's aim for "mostly closely" a dancer 8 % / 5 %; since the raised pull-back (2026-12-03) the show
+# gives the dial 22.2 % and every dancer 8.3 % at least, so the floor is raised to what it achieves. The musicians are
+# framed by the :30 shot, unchanged: 8.0 %.
+SHOW_MIN = {'dial': (.20, .20), 'dancer': (.08, .08), 'Drummer': (.075, .075), 'Cymbalist': (.075, .075)}
+SHOW_SEGMENTS = (('the hour show at 10:00', 10, 0, 0.0, 30.0), ('the hour show at 12:00', 12, 0, 0.0, 30.0),
+                 ('the drummers at :30', 10, 30, 0.0, 12.0), ('the solo dance at :45', 10, 45, 0.0, 12.0))
+
+
+def show_solids(S, extra=()):
+    """Everything that can stand between the show camera and the performers: the scene's solid blocks and prisms (rock,
+    terraces, houses at Houses 24, the hall, the tower, parapets), every prayer wheel at the maximum Prayer wheels (drum
+    and roof, 1.72 m), the flag poles, and any extra solids (the negative control)."""
+    sol = [dict(s, src=f'the rock or a building {s["src"]}') for s in solids_of(S)]
+    for k, w in enumerate(NL.WHEELS):
+        fp = wheel_footprint(w)
+        sol.append({'poly': fp, 'bb': _bb(fp), 'z0': w[2], 'z1': w[2] + 1.72,
+                    'src': f'prayer wheel {k + 1} ({w[5]}) at ({w[0]:.1f}, {w[1]:.1f})'})
+    for x, y, z, hgt in NL.FLAG_POLES:
+        fp = rect_xy(x - .07, y - .07, x + .07, y + .07)
+        sol.append({'poly': fp, 'bb': _bb(fp), 'z0': z, 'z1': z + hgt, 'src': f'flag pole at ({x}, {y})'})
+    return sol + list(extra)
+
+
+def show_visibility(S, extra=(), back=0.0, segments=SHOW_SEGMENTS, step=0.5):
+    """Sightlines and sizes along the hour-show and solo cameras (timeline.py's own camera, every `step` seconds, Prayer
+    wheels at the maximum, Houses 24). For each performer out of the hall (each dancer's head and chest, the drummer's
+    and the cymbalist's heads) and for the dial centre: does a straight line from the camera reach it without passing
+    through a solid, and how tall is it as a share of picture height (vertical field of view 60 degrees)? `back` moves
+    the camera that many metres back along its view (the negative control for the size rule)."""
+    import timeline as TL
+    grid = Grid(show_solids(S, extra), 2.0)
+    tan = math.tan(math.radians(30))
+    dial = (NL.DIAL['x'], NL.DIAL['y'], NL.DIAL['z'])
+
+    def blocker(a, b, stop):
+        L = math.dist(a, b)
+        for i in range(1, int((L - stop) / .1) + 1):
+            u = i * .1 / L
+            p = [a[j] + (b[j] - a[j]) * u for j in range(3)]
+            for it in grid.near(p[0], p[1]):
+                if it['z0'] < p[2] < it['z1'] and _in(it['poly'], it['bb'], p[0], p[1]):
+                    return it['src'], p
+        return None
+
+    def in_frame(cam, look, p):
+        f = [look[i] - cam[i] for i in range(3)]
+        n = math.sqrt(sum(c * c for c in f))
+        f = [c / n for c in f]
+        r = [f[1], -f[0], 0.0]
+        rn = math.hypot(r[0], r[1])
+        r = [c / rn for c in r]
+        u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+        d = [p[i] - cam[i] for i in range(3)]
+        z = sum(d[i] * f[i] for i in range(3))
+        return z > 0 and abs(sum(d[i] * r[i] for i in range(3)) / z) <= tan * 16 / 9 and abs(sum(d[i] * u[i] for i in range(3)) / z) <= tan
+
+    blocks, sizes, framed = [], {}, {}
+    for seg, hr, mi, s0, s1 in segments:
+        s = s0
+        while s <= s1 + 1e-9:
+            w, cells = TL.frame(hr, mi, s, wheels=NL.PRAYER_WHEELS_MAX, houses=NL.HOUSES_MAX)
+            cam = [w['Camera', a] for a in 'xyz']
+            look = [w['LookAt', a] for a in 'xyz']
+            if back:
+                f = [look[i] - cam[i] for i in range(3)]
+                n = math.sqrt(sum(c * c for c in f))
+                cam = [cam[i] - f[i] / n * back for i in range(3)]
+            targets = []
+            for k in range(NL.DANCERS):
+                on = cells[NL.DANCER_CELL] or (k == 0 and cells[NL.SOLO_CELL])
+                x, y, z = (w[f'Dancer{k}', a] for a in 'xyz')
+                if on and y < NL.HALL[1] - .2:                      # out of the doorway, in the courtyard
+                    targets += [(f'Dancer{k}', 'head', (x, y, z + DANCER_HEAD), DANCER_H, .25),
+                                (f'Dancer{k}', 'chest', (x, y, z + DANCER_CHEST), DANCER_H, .3)]
+            if targets or cells[NL.DRUM_CELL]:
+                targets.append(('dial', 'centre', dial, 2 * NL.DIAL['r'], .15))
+            for who in ('Drummer', 'Cymbalist'):
+                x, y, z = (w[who, a] for a in 'xyz')
+                if cells[NL.DRUM_CELL] and y < NL.HALL[1] - .2:
+                    targets.append((who, 'head', (x, y, z + 1.55), 1.7, .25))
+            for who, part, p, h, stop in targets:
+                if part != 'chest':
+                    sizes.setdefault(who, []).append((h / (2 * math.dist(cam, p) * tan), seg, s))
+                    framed.setdefault(who, []).append(in_frame(cam, look, p))
+                b = blocker(cam, p, stop)
+                if b:
+                    blocks.append((seg, s, f'{who} {part}', b[0], [round(c, 1) for c in b[1]]))
+            s += step
+    small = []
+    for who, v in sizes.items():
+        lo, hi = min(x[0] for x in v), max(x[0] for x in v)
+        need_hi, need_lo = SHOW_MIN.get(who, SHOW_MIN['dancer'])
+        if hi < need_hi or lo < need_lo:
+            worst = min(v)
+            small.append(f'{who} {lo * 100:.1f}–{hi * 100:.1f} % ({worst[1]} +{worst[2]:.1f} s)')
+    return {'blocks': blocks, 'sizes': sizes, 'framed': framed, 'small': small}
+
+
+def show_visibility_text(r):
+    sz = ', '.join(f'{w} {min(x[0] for x in v) * 100:.1f}–{max(x[0] for x in v) * 100:.1f} %' for w, v in r['sizes'].items()
+                   if w in ('dial', 'Dancer0', 'Dancer3', 'Drummer'))
+    fr = ', '.join(f'{w} {sum(v)}/{len(v)}' for w, v in r['framed'].items() if w in ('dial', 'Dancer0', 'Dancer3'))
+    by = {}
+    for seg, s, who, src, p in r['blocks']:
+        key = ('the prayer wheels of ' + src.split('(')[1].split(')')[0]) if src.startswith('prayer') else src
+        by.setdefault(key, []).append((seg, s))
+    def when(v):
+        segs = {}
+        for seg, t in v:
+            segs.setdefault(seg, []).append(t)
+        return ', '.join(f'{seg} +{min(ts):.1f}–{max(ts):.1f} s' for seg, ts in segs.items())
+    blk = '; '.join(f'{src} {len(v)}× ({when(v)})' for src, v in list(by.items())[:4])
+    return (f'The dial and the performers are in clear sight of the show cameras and large enough (dial ≥ {SHOW_MIN["dial"][1] * 100:.0f} %, '
+            f'each dancer ≥ {SHOW_MIN["dancer"][1] * 100:.0f} % of picture height, drummer and cymbalist ≥ {SHOW_MIN["Drummer"][1] * 100:.1f} %, '
+            f'every 0.5 s, Prayer wheels {NL.PRAYER_WHEELS_MAX}, Houses {NL.HOUSES_MAX}): '
+            f'sizes {sz}; in frame {fr}'
+            + ('' if not r['blocks'] else f'; {len(r["blocks"])} sightlines blocked: {blk}')
+            + ('' if not r['small'] else '; too small: ' + ', '.join(r['small'])))
 
 
 def checks(S):
@@ -1045,6 +959,30 @@ def checks(S):
         near.append(dmin)
     out.append((min(near) >= 1.5, 'Every Journey stop is at least 1.5 m from the rock and buildings: '
                 + ', '.join(f'{k + 1}: {v:.1f} m' for k, v in enumerate(near))))
+
+    # 9. the props that stand still stand on the ground: every grazing yak with ground at least 2.5 m x its scale all
+    # round, every flag pole with 0.5 m, every boulder and shrub with ground under its whole footprint (a grazing yak
+    # stood over the void in front of terrace H until 2026-12-03; tests/test_monastery_props_on_ground.py)
+    def gap_within(x, y, z, r):
+        for i in range(1, max(2, int(r / .1)) + 1):
+            for k in range(72):
+                px, py = x + r * i / max(2, int(r / .1)) * math.cos(k * math.tau / 72), y + r * i / max(2, int(r / .1)) * math.sin(k * math.tau / 72)
+                t = NL.top_z(px, py)
+                if t is None or t < z - 1e-6:
+                    return True
+        return False
+    afloat = [f'grazing yak {k + 1} at ({x}, {y})' for k, (x, y, z, hd, sc) in enumerate(NL.HERD)
+              if NL.top_z(x, y) != z or gap_within(x, y, z, 2.5 * sc)]
+    afloat += [f'flag pole at ({x}, {y})' for x, y, z, hgt in NL.FLAG_POLES if NL.top_z(x, y) != z or gap_within(x, y, z, .5)]
+    afloat += [f'{d[0]} at ({d[1]}, {d[2]})' for d in NL.DECOR if not NL.on_ground(d, 0.0)]
+    out.append((not afloat, f'Fixed props stand on ground: all {len(NL.HERD)} grazing yaks (2.5 m x scale of ground all round), '
+                f'{len(NL.FLAG_POLES)} flag poles (0.5 m) and {len(NL.DECOR)} boulders and shrubs (their whole footprint)'
+                + ('' if not afloat else '; off the ground: ' + ', '.join(afloat[:4]))))
+
+    # 10. the hour show and the solos: the dial and the performers in clear sight and large enough (Will, 2026-12-03:
+    # "last time the view was too far away AND obstructed by the prayer wheels"; tests/test_monastery_layout.py)
+    vis = show_visibility(S)
+    out.append((not vis['blocks'] and not vis['small'], show_visibility_text(vis)))
     return out
 
 
