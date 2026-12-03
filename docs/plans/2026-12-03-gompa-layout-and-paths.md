@@ -545,6 +545,22 @@ Where the time goes (median of the windows' p50, ms):
 - **Memory** rose 8 MB at the defaults (the merged meshes are geometry of their own), and stays under 156 MB.
 - The coordinator marked the limits job `recovery-required` after it: the check succeeded, but restoring the Aquarium Dream another session had running failed (`cleanup-unverified`); the device was `ready` again for the next install.
 
+**With the shipped engine (gompa12), at the lap phase.** The same probes rebuilt on the gompa12 APK below (its engine and this level alone), both started at the lap phase (00:49 and 00:54 Bangkok time), so they see the same views as each other:
+
+| Probe (job) | CPU ms a frame (p95) | worst window p95 | median fps | triangles drawn | draws | update (director) | render | app PSS |
+|---|---|---|---|---|---|---|---|---|
+| Defaults (`J‑edc5ecc4618d`) | **15.18 (17.39)** | 17.9 | 30.2 | 23 927 | 88 | 3.08 (1.66) | 12.11 | 111.1 MB |
+| Limits, Houses 24, Prayer wheels 500 (`J‑455d651433af`) | **21.90 (23.02)** | 23.8 | 30.0 | 51 410 | 143 | 2.94 (1.61) | 18.94 | 138.8 MB |
+
+At the lap phase the limits see more of the village than in round 1 (51 410 triangles against 41 704), so 21.9 ms rather than 19.3; both stay at 30 fps, the floor, and under 156 MB. The defaults are under the 19.6 ms ceiling in both rounds.
+
+**Install record (2026‑12‑04).** Bundle `c60368461` (`wflevels/clocks-cd.iff`, sha256 `0a44c316…`; only `monastery_village-standalone.iff` differs from `e50f2efba`'s), packed by `scripts/pack-clocks-bundle.py` in a sparse worktree at `25afdbd63`. APK `~/tmp/wf-apk-frozen/screensaver-clocks-release-gompa12-c60368461.apk`, sha256 `174aa732…`, 15.9 MB, `assets/cd.iff` equal to the bundle, native libraries built fresh (53 of 53 Gradle tasks executed). No newer pack existed (gompa11 was the last).
+
+- **chromecast‑test‑01:** probes, then gompa12 (`J‑c09a9ac4834e`, ready); Clock saved and read back as `monastery_village`; Clocks Dream selected and enabled (the Aquarium Dream another session had selected was not restored by the coordinator after the first probes; Will wants Clocks, so it stays); stay‑on 0.
+- **Tablet:** install `J‑08c564ec19cc` queued; the tablet is held for Will's personal use since 22:36, so it waits for him to release it.
+- **Pixel:** not installed. It is offline (Wireless debugging not advertising); one `readd` failed with `device-not-found-on-network`. It needs Wireless debugging switched off and on, then `task chromecast:readd DEVICE=phone-pixel-8-pro` and the install.
+- chromecast‑test‑02: deferred, as asked; earlier queued gompa11 install jobs for it and the Pixel were left alone.
+
 
 ## Fix: grazing yak off the terrace
 
