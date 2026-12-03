@@ -87,6 +87,24 @@ T_FLY, T_SWING, T_HOLD_MAX, T_SHAKE = 2.5, 1.5, 12.0, 0.4
 T_SETTINGS_HOLD = 1.0
 PACE, HOLD_END, T_CLOSE = 20.0, 60.0, 2.0             # Dream: one slot per door, the final hold, the cycle's close
 
+# ---------------------------------------------------------------- camera motion and steering (plan 2026-12-03-advent-camera.md)
+# Camera motion setting: 0 Still, 1 Drift (the old slide, now an arc of 8 m), 2 Orbit, 3 Orbit and tour (the default).
+CAM_STILL, CAM_DRIFT, CAM_ORBIT, CAM_TOUR = 0, 1, 2, 3
+ORBIT_R = WIDE_EYE[1] and (WIDE_LOOK[1] - WIDE_EYE[1])  # metres from the look point to the eye across the ground: 58
+ORBIT_DEG, ORBIT_PERIOD = 30.0, 72.0                  # the orbit sweeps +-30 degrees over 72 s (divides 3600: exact in float32)
+DRIFT_DEG = math.degrees(math.asin(DRIFT_X / ORBIT_R))  # Drift is the same arc, 4 m either side (3.95 degrees), over DRIFT_PX
+TOUR_PERIOD, TOUR_LEN, TOUR_RAMP = 90.0, 26.0, 4.0    # a pass every 90 s (divides 3600), 26 s long, eased in and out over 4 s
+TOUR_X, TOUR_EYE_Y, TOUR_EYE_Z = 52.0, -17.0, 7.0     # the pass runs along the front shelf, low and close
+TOUR_LOOK_DX, TOUR_LOOK_Y, TOUR_LOOK_Z = 10.0, 8.0, 5.0
+APP_IDLE = 60.0                                       # the app starts a tour pass after 60 s without a key
+# Holding a direction steers the wide shot: the camera turns round the look point and moves in and out.
+HOLD_START = 0.5                                      # seconds before a hold steers (a tap still moves the door focus)
+STEER_AZ_MAX = 40.0 / 360.0                           # revolutions
+STEER_AZ_RATE = 15.0 / 360.0                          # revolutions a second
+STEER_D_MIN, STEER_D_MAX, STEER_D_RATE = -36.0, 12.0, 9.0   # metres from the usual distance (22 m to 70 m), metres a second
+STEER_TILT = 0.3                                      # metres of eye height per metre of dolly: coming in lowers the eye
+RETURN_DELAY, RETURN_AZ_RATE, RETURN_D_RATE = 4.0, 12.0 / 360.0, 7.0   # after release: seconds, then the glide back
+
 
 # ---------------------------------------------------------------- mailbox cells (the level's user mailboxes)
 VIS_SURPRISE0 = 300            # 300..323: door n's surprise is visible
@@ -108,6 +126,7 @@ C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 6
 C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)
 C_SWING0 = 670                 # 670..693: door n's swing 0..1 this frame (scratch)
+C_AZU, C_DSU, C_HL, C_HR, C_HU, C_HD, C_RET, C_IDLE, C_TOURW = range(860, 869)   # steering: azimuth and distance offsets, the four holds, release timer, idle, tour weight
 C_TMP0 = 700                   # 700..: scratch
 
 PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE = 0, 1, 2, 3, 4
