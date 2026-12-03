@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/58cccad1d) | Plan index: Advent building detail |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/d1e6d1939) | Index incremental screensaver build plan |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/eb76d31cb) | Plan: hold to repeat in the Level Settings form, with an interactive mockup |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/53b962d63) | Plan index: the prayer-flag plan's round 2 commits |
@@ -107,6 +108,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+58cccad1d	author	Will Norris
+58cccad1d	added	1
+58cccad1d	deleted	0
+58cccad1d	files	1
+58cccad1d	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 d1e6d1939	author	Will Norris
 d1e6d1939	added	1
 d1e6d1939	deleted	0
