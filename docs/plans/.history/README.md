@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2797b3f47) | Cloudgate Gompa: rebuild with jittered, printed prayer flags and repack WF Clocks; plan verification and index |
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7ab08a0ef) | Gompa layout 2: organic village, kora and chorten, Prayer wheels and Cloud sea settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1a8a32ff3) | Plan: yak head and fur, rebased hashes, the bundle and the checks on the merged tree |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a22557f12) | Plan index: link the Gompa layout 2 plan's commit |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ffccf9b14) | Plan: Cloudgate Gompa layout 2 and walker paths, with a live 3D mockup |
@@ -100,6 +102,16 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+2797b3f47	author	Will Norris
+2797b3f47	added	1
+2797b3f47	deleted	0
+2797b3f47	files	1
+2797b3f47	body	The level rebuilt on the current branch (yak head and fur, planted hooves,\nstable-yak walk-out) with the jittered strings and the indexed flag print;\nits standalone carries the five flag palette tables. GOMPA_FLAGS=grid still\nrebuilds the committed level byte for byte. Plan verification recorded:\n17 passed / 1 skipped (pre-existing), VM 0 mismatches, selftest OK,\nclearance 1.66 m.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+7ab08a0ef	author	Will Norris
+7ab08a0ef	added	1
+7ab08a0ef	deleted	1
+7ab08a0ef	files	1
+7ab08a0ef	body	Second round of the Cloudgate Gompa layout plan, on Will's review of the first mockup:\n\n- The village is no longer in rows: nine staggered terrace pieces at nine heights with\n  wandering fronts, eighteen bending lanes and eight flights of steps, 24 houses of four\n  kinds each turned to its lane (two on spurs facing back up), dry-stone walls, boulders\n  and shrubs. Sites frozen in newlayout.py; the Still view frames all 14 defaults.\n- Prayer wheels: 500 slots in a fixed order (courtyard gallery, chorten ring, the kora\n  clockwise round the hall and a new chorten, then the village lanes) behind a Prayer\n  wheels setting, 0-500, default 108, which ends at the end of a gallery. Wheels rest\n  until a person passes within 1 m, then make one clockwise turn. The villager going up\n  walks the kora before entering the hall.\n- Cloud sea becomes a setting (Translucent default, Opaque) for evaluation on the TV.\n- Decisions recorded: Houses field yes, cloud as a setting, bridge view OK.\n- The mockup draws prisms (turned houses, terrace outlines), wheel drums that turn on a\n  pass, and the two new form fields; checks are polygon-aware, with new wheel checks\n  (on the ground, clear of everything, no walker brushes one). 14 checks pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
 1a8a32ff3	author	Will Norris
 1a8a32ff3	added	1
 1a8a32ff3	deleted	1
