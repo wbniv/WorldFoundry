@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f43ea5341) | Advent: a real castle and a dressed foreground |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2048c2be4) | Advent plan: 24 Buildings progress through 2026-12-03, plus concept art and handoff |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f9fb82bef) | Advent: prototype generated chalet facade and FPS review |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/cb7b9fb5a) | Advent preview: add windows and launcher concept |
@@ -13,6 +14,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+f43ea5341	author	Will Norris
+f43ea5341	added	4
+f43ea5341	deleted	0
+f43ea5341	files	1
+f43ea5341	body	The back-terrace castle is crenellated walls round a gate, four slate-coned towers, a\nkeep with a gable roof, lit windows and banners. The near bank, flat white at the foot\nof the wide shot, takes the existing terrace snow texture and gains a packed path from\nthe bridge, lanterns, firs, low drifts and a snowman. No new texture; the capture set\npasses. Geo.cylinder now accepts the same keyword options as the other primitives.\nOpen plaques are left as they are (Will, 2026-12-03).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 2048c2be4	author	Will Norris
 2048c2be4	added	16
 2048c2be4	deleted	0
