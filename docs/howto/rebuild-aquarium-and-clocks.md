@@ -55,6 +55,15 @@ tools and outputs by content, with disposable state in
 build. A changed level only repacks a bundle if the resulting bundle inputs
 change. Gradle makes its own up-to-date decisions, and may still run inexpensive
 configuration or native build checks on a no-change invocation.
+If an explicit source input changes while its build command is running, or an
+output changes while the result is being recorded, the node refuses to record
+a fresh result; rerun the task after the edit finishes.
+
+The individual `task aquarium-<tank>-level` tasks use the same incremental
+tank nodes. They forward explicitly exported tank options, such as
+`SHRIMP_COUNT`, and record those options as inputs. `WF_LEVEL_BUILD_HOST=1`
+continues to run the individual level's host build directly; that manual path
+does not use the incremental node.
 
 Aquarium, Clocks, Seahorse, Planted and Advent level nodes track the compiled schemas
 for their exported object classes, together with the shared Actor, LevelObj and

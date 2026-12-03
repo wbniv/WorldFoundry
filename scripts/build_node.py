@@ -111,6 +111,10 @@ def run(state: Path, inputs: list[Path], outputs: list[Path], command: list[str]
             return outputs + artifacts(artifact_level, strict=strict)
         active_inputs = current_inputs()
         active_outputs = current_outputs()
+        # Inputs that are also declared outputs may be deliberately refreshed by
+        # a recipe. Other explicit inputs must remain stable until it finishes.
+        stable_inputs = [path for path in inputs if path not in outputs]
+        stable_before = fingerprint(stable_inputs, excludes)
         input_details = {str(path): fingerprint([path], excludes) for path in active_inputs}
         identity = {"version": CACHE_FORMAT_VERSION, "command": command,
                     "environment": {k: os.environ.get(k) for k in sorted(names)},
@@ -198,12 +202,20 @@ def run(state: Path, inputs: list[Path], outputs: list[Path], command: list[str]
         missing = [str(p) for p in active_outputs if not p.is_file()]
         if missing:
             raise RuntimeError("build did not produce: " + ", ".join(missing))
+        final_outputs = fingerprint(active_outputs)
         # Recompute after the command: some builders deliberately refresh input
-        # assets as part of generation, and state must describe the final tree.
+        # assets as part of generation. Capture the final identity before the
+        # stability check: a later edit must not be recorded against this output.
         active_inputs = current_inputs()
-        identity["inputs"] = fingerprint(active_inputs, excludes)
-        data = {"identity": identity, "outputs": fingerprint(active_outputs),
-                "input_details": {str(path): fingerprint([path], excludes) for path in active_inputs}}
+        final_inputs = fingerprint(active_inputs, excludes)
+        final_details = {str(path): fingerprint([path], excludes) for path in active_inputs}
+        if fingerprint(stable_inputs, excludes) != stable_before:
+            raise RuntimeError("build inputs changed while the command was running; retry")
+        if fingerprint(active_outputs) != final_outputs:
+            raise RuntimeError("build outputs changed while the result was being recorded; retry")
+        identity["inputs"] = final_inputs
+        data = {"identity": identity, "outputs": final_outputs,
+                "input_details": final_details}
         if trace_schemas:
             data["schema_reads"] = sorted(schema_reads)
         proof = schema_proof()

@@ -193,6 +193,10 @@ def test_aquarium_family_uses_only_relevant_fish_sources(monkeypatch):
     assert school not in clown and school in barb and school in discus
     monkeypatch.setenv("AQUARIUM_SCHOOL_N", "3")
     assert school in deps.dependencies("aquarium")
+    monkeypatch.setenv("AQUARIUM_FOLLOWER_ASSET", "barb_mesh")
+    assert photo in deps.dependencies("aquarium")
+    monkeypatch.setenv("AQUARIUM_SCHOOL_N", "0")
+    assert photo not in deps.dependencies("aquarium")
 
 
 def test_aquarium_family_follows_new_imports_and_rejects_unknown(tmp_path, monkeypatch):

@@ -32,8 +32,9 @@ Usage: scripts/aquarium-levels.sh [-h|--help] regenerate|update [TANK]
     --ref REF   the commit to check (default HEAD)
     --keep      keep the scratch copy (default: removed when the check ends)
 
-Generator knobs (TANK_*, AQUARIUM_*, ...) are not forwarded: both commands build
-the canonical committed levels. Environment: those of scripts/in-linux-container.sh
+Generator knobs (TANK_*, AQUARIUM_*, ...) are not forwarded by default. Set
+WF_AQUARIUM_FORWARD_OPTIONS=1 for an explicitly requested variant. Environment:
+those of scripts/in-linux-container.sh
 (WF_BLENDER_DOCKERFILE=Dockerfile.blender.public where the lab registry is unreachable).
 EOF
 }
@@ -98,8 +99,14 @@ regenerate_in_container() {
         local aquarium_inputs=("${common[@]}") dependency shared
         shared="$(python3 scripts/tank_dependencies.py aquarium)" || return
         while IFS= read -r dependency; do [[ -z "$dependency" ]] || aquarium_inputs+=(--input "$dependency"); done <<< "$shared"
+        local aquarium_tools=()
+        if [[ "${AQUARIUM_FOLLOWER_ASSET:-clownfish}" != clownfish && -n "${AQUARIUM_SCHOOL_N-29}" && "${AQUARIUM_SCHOOL_N-29}" != 0 ]]; then
+            export WF_BUILD_PILLOW_VERSION
+            WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
+            aquarium_tools+=(--env WF_BUILD_PILLOW_VERSION)
+        fi
         step python3 scripts/build_node.py --state build-docker/build-nodes/tank-aquarium.json \
-            "${aquarium_inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
+            "${aquarium_inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS "${aquarium_tools[@]}" \
             --schema-level wflevels/aquarium/aquarium.lev --trace-schemas \
             --artifact-level wflevels/aquarium/aquarium.lev \
             --env-prefix AQUARIUM_ --env-prefix TANK_ \
@@ -204,9 +211,18 @@ regenerate() {
         fi
         exec bash "$root/scripts/run-with-schema-view.sh" bash "$root/scripts/aquarium-levels.sh" "$mode" "$selected"
     fi
-    # Same container settings as scripts/level-build.sh: crate cache in build-docker/,
-    # host networking for a missing locked crate. No generator knobs are forwarded.
-    WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="CARGO_HOME=/build/cargo-home" \
+    # Task-level individual builds may explicitly forward their generator knobs;
+    # the roster and APK updates remain canonical by default.
+    local -a container_env=(CARGO_HOME=/build/cargo-home)
+    local name
+    if [[ "${WF_AQUARIUM_FORWARD_OPTIONS:-0}" == 1 ]]; then
+        while IFS= read -r name; do
+            case "$name" in
+                TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*) container_env+=("$name") ;;
+            esac
+        done < <(compgen -e)
+    fi
+    WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="${container_env[*]}" \
         "$root/scripts/in-linux-container.sh" bash scripts/aquarium-levels.sh "$mode" "$selected"
 }
 

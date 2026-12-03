@@ -1322,207 +1322,133 @@ tasks:
       - wflevels/condo_639_640-standalone.iff
 
   aquarium-level:
-    desc: "Aquarium (55 gal acrylic tank, sand, rock, anemone, the canonical clownfish, camshots A + B; docs/plans/2026-09-30-aquarium-level.md): Blender build → wflevels/aquarium → standalone .iff, keyboard/gamepad profile. Needs the wf_blender add-on installed."
-    deps: [tools-build]
+    desc: "Update the canonical Aquarium tank and its single-level bundle using content-based dependencies."
     cmds:
       - |
         set -euo pipefail
-        blender --background --python-expr "import addon_utils; raise SystemExit(0 if addon_utils.enable('wf_blender', default_set=False, persistent=False) else 1)" >/dev/null 2>&1 \
-          || { echo "wf_blender add-on not installed — 'sudo apt install worldfoundry-blender-editor-exporter' (apt.worldfoundry.org) or 'task blender-install'" >&2; exit 1; }
-        AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 \
-          --python wflevels/aquarium/blender_create_aquarium.py \
-          2>&1 | { grep -E '^\[aquarium\]|^Info: Exported|Error|Traceback|Assert' || true; }
-        test -s wflevels/aquarium/aquarium.lev
-      - bash wftools/wf_blender/build_level_binary.sh aquarium
-      # Keep the aquarium-only cd.iff (the Android/macOS/iOS aquarium apps' bundle) in step with the level.
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          task tools-build
+          blender --background --python-expr "import addon_utils; raise SystemExit(0 if addon_utils.enable('wf_blender', default_set=False, persistent=False) else 1)" >/dev/null 2>&1 \
+            || { echo "wf_blender add-on not installed — 'sudo apt install worldfoundry-blender-editor-exporter' (apt.worldfoundry.org) or 'task blender-install'" >&2; exit 1; }
+          AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 \
+            --python wflevels/aquarium/blender_create_aquarium.py \
+            2>&1 | { grep -E '^\[aquarium\]|^Info: Exported|Error|Traceback|Assert' || true; }
+          test -s wflevels/aquarium/aquarium.lev
+          bash wftools/wf_blender/build_level_binary.sh aquarium
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium
+        fi
       - task: build-cd-iff-aquarium
-    sources:
-      - wflevels/aquarium/blender_create_aquarium.py
-      - wflevels/aquarium/aquarium_constants.py
-      - wflevels/aquarium/aquarium_swim.fth
-      - wflevels/aquarium/clownfish.py
-      - wflevels/aquarium/clownfish_idle.fth
-      - wflevels/aquarium/school.fth
-      - wflevels/aquarium/school_rig.fth
-      - wflevels/aquarium/barb_school_rig.fth
-      - wflevels/aquarium/tiger_barb.py
-      - wflevels/aquarium/art/tiger-barb-source.png
-      - wflevels/aquarium/aquarium-standalone.iff.txt
-      - wflevels/snowgoons-blender/snowgoons-blender.lev
-    generates:
-      - wflevels/aquarium/aquarium.lev
-      - wflevels/aquarium.iff
-      - wflevels/aquarium-standalone.iff
-      - wflevels/aquarium-cd.iff
 
   aquarium-sea-stars-level:
     desc: "Build the Sea Stars tank in the pinned Blender container"
     cmds:
-      - bash wflevels/aquarium_sea_stars/build.sh
-    sources:
-      - wflevels/aquarium_sea_stars/*.py
-      - wflevels/aquarium_sea_stars/*.fth
-      - wflevels/aquarium_sea_stars/build.sh
-      - wflevels/aquarium_sea_stars/textile.flags
-      - wflevels/aquarium_sea_stars/aquarium_sea_stars-standalone.iff.txt
-      - wfsource/source/oas/seastarssettings.oas
-      - wfsource/source/oas/seastarssettings.oad
-    generates:
-      - wflevels/aquarium_sea_stars-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_sea_stars/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_sea_stars
+        fi
 
   aquarium-thai-reef-level:
     desc: "Build the static Gulf of Thailand reef blockout in the pinned Blender container; this is a scene prototype, not the finished two-style tank"
     cmds:
-      - bash wflevels/aquarium_thai_reef/build.sh
-    sources:
-      - wflevels/aquarium_thai_reef/build.sh
-      - wflevels/aquarium_thai_reef/generate.py
-      - wflevels/aquarium_thai_reef/config.py
-      - wflevels/aquarium_thai_reef/aquarium_thai_reef-standalone.iff.txt
-      - wflevels/aquarium_thai_reef/textile.flags
-      - wflevels/aquarium_thai_reef/reef/*.py
-      - wfsource/source/oas/reefsettings.oas
-      - wfsource/source/oas/reefsettings.oad
-      - wfsource/source/oas/camera.oas
-      - wfsource/source/oas/camera.oad
-    generates:
-      - wflevels/aquarium_thai_reef.iff
-      - wflevels/aquarium_thai_reef-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_thai_reef/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_thai_reef
+        fi
 
   aquarium-thai-reef-anime-level:
     desc: "Build the anime Gulf of Thailand reef static-scene blockout in the pinned Blender container"
     cmds:
-      - bash wflevels/aquarium_thai_reef_anime/build.sh
-    sources:
-      - wflevels/aquarium_thai_reef_anime/build.sh
-      - wflevels/aquarium_thai_reef_anime/textile.flags
-      - wflevels/aquarium_thai_reef_anime/aquarium_thai_reef_anime-standalone.iff.txt
-      - wflevels/aquarium_thai_reef/generate.py
-      - wflevels/aquarium_thai_reef/config.py
-      - wflevels/aquarium_thai_reef/reef/*.py
-      - wfsource/source/oas/reefsettings.oas
-      - wfsource/source/oas/reefsettings.oad
-      - wfsource/source/oas/camera.oas
-      - wfsource/source/oas/camera.oad
-    generates:
-      - wflevels/aquarium_thai_reef_anime-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_thai_reef_anime/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_thai_reef_anime
+        fi
 
   aquarium-blue-shrimp-level:
     desc: "Build the independent blue-shrimp Aquarium tank"
     cmds:
-      - bash wflevels/aquarium_blue_shrimp/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_blue_shrimp/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium_blue_shrimp/*.py
-      - wflevels/aquarium_blue_shrimp/*.fth
-      - wflevels/aquarium_tanks/*.py
-      - wflevels/aquarium_tanks/*.fth
-    generates:
-      - wflevels/aquarium_blue_shrimp-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_blue_shrimp/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_blue_shrimp
+        fi
 
   aquarium-tiger-barbs-level:
     desc: "Build the independent 50-fish Tiger Barbs tank"
     cmds:
-      - bash wflevels/aquarium_tiger_barbs/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_tiger_barbs/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium/*.py
-      - wflevels/aquarium/*.fth
-      - wflevels/aquarium/art/tiger-barb-source.png
-    generates:
-      - wflevels/aquarium_tiger_barbs-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_tiger_barbs/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_tiger_barbs
+        fi
 
   aquarium-discus-level:
     desc: "Build the independent ten-discus Discus tank (docs/plans/2026-11-22-discus-tank.md)"
     cmds:
-      - bash wflevels/aquarium_discus/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_discus/build.sh
-      - wflevels/aquarium_discus/textile.flags
-      - scripts/level-build.sh
-      - wflevels/aquarium/*.py
-      - wflevels/aquarium/*.fth
-      - wflevels/discus_asset/discus_geometry.py
-      - wflevels/discus_asset/wild-brown.png
-    generates:
-      - wflevels/aquarium_discus-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_discus/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_discus
+        fi
 
   aquarium-betta-level:
     desc: "Build the independent betta Aquarium tank"
     cmds:
-      - bash wflevels/aquarium_betta/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_betta/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium_betta/*.py
-      - wflevels/aquarium_betta/*.fth
-      - wflevels/aquarium_tanks/*.py
-      - wflevels/aquarium_tanks/*.fth
-    generates:
-      - wflevels/aquarium_betta-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_betta/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_betta
+        fi
 
   aquarium-jellyfish-level:
     desc: "Build the independent jellyfish Aquarium tank"
     cmds:
-      - bash wflevels/aquarium_jellyfish/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_jellyfish/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium_jellyfish/*.py
-      - wflevels/aquarium_jellyfish/*.fth
-      - wfsource/source/oas/jellyfishsettings.oas
-      - wfsource/source/oas/jellyfishsettings.oad
-      - wflevels/aquarium_tanks/*.py
-      - wflevels/aquarium_tanks/*.fth
-    generates:
-      - wflevels/aquarium_jellyfish-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_jellyfish/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_jellyfish
+        fi
 
   aquarium-lionfish-level:
     desc: "Build the independent lionfish Aquarium tank"
     cmds:
-      - bash wflevels/aquarium_lionfish/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_lionfish/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium_lionfish/*.py
-      - wflevels/aquarium_lionfish/*.fth
-      - wflevels/aquarium_tanks/*.py
-      - wflevels/aquarium_tanks/*.fth
-    generates:
-      - wflevels/aquarium_lionfish-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_lionfish/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_lionfish
+        fi
 
   aquarium-plants-level:
     desc: "Build the animal-free planted Aquarium tank"
     cmds:
-      - bash wflevels/aquarium_plants/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_plants/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium_plants/*.py
-      - wfsource/source/oas/plantedtanksettings.oas
-      - wfsource/source/oas/plantedtanksettings.oad
-      - wflevels/aquarium_tanks/*.py
-      - wflevels/aquarium_tanks/*.fth
-    generates:
-      - wflevels/aquarium_plants-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_plants/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_plants
+        fi
 
   aquarium-arowana-level:
     desc: "Build Asian Arowana in a broad bare tank"
     cmds:
-      - bash wflevels/aquarium_arowana/build.sh   # in the Blender container; builds its own tools
-    sources:
-      - wflevels/aquarium_arowana/build.sh
-      - scripts/level-build.sh
-      - wflevels/aquarium_arowana/*.py
-      - wflevels/aquarium_tanks/*.py
-      - wflevels/aquarium_tanks/arowana_motion.fth
-      - wflevels/aquarium/aquarium_swim.fth
-      - wflevels/aquarium/clownfish_idle.fth
-      - wflevels/aquarium/clownfish.py
-    generates:
-      - wflevels/aquarium_arowana-standalone.iff
+      - |
+        if [[ "${WF_LEVEL_BUILD_HOST:-0}" == 1 ]]; then
+          bash wflevels/aquarium_arowana/build.sh
+        else
+          WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium_arowana
+        fi
 
   aquarium-touch-level:
     desc: "Aquarium, touch profile (phone landscape: D-pad + A/B; A cycles Swim → Depth mode, B darts) → wflevels/aquarium_touch-standalone.iff (git-ignored, regenerable). Run: LD_LIBRARY_PATH=engine/libs engine/wf_game -Lwflevels/aquarium_touch-standalone.iff"

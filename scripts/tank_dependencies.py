@@ -226,9 +226,10 @@ def aquarium_family_dependencies(tank: str, levels: Path) -> list[Path]:
     follower = ("barb_refined" if tank == "aquarium_tiger_barbs" else
                 "discus" if tank == "aquarium_discus" else
                 os.environ.get("AQUARIUM_FOLLOWER_ASSET", "clownfish"))
+    school = tank != "aquarium" or int(os.environ.get("AQUARIUM_SCHOOL_N", "29" if follower != "clownfish" else "0") or "0") > 0
     if follower != "clownfish":
         result.add(source / "tiger_barb.py")
-    if follower == "barb_refined":
+    if school and follower in {"barb_quad", "barb_mesh", "barb_refined"}:
         result.add(source / "art/tiger-barb-source.png")
     if follower == "discus":
         result.update({source / "discus_school.py", source / "discus_palettes.py",
@@ -279,7 +280,6 @@ def aquarium_family_dependencies(tank: str, levels: Path) -> list[Path]:
                     raise FileNotFoundError(imported)
                 result.add(imported)
                 pending.append(imported)
-    school = tank != "aquarium" or int(os.environ.get("AQUARIUM_SCHOOL_N", "29" if follower != "clownfish" else "0") or "0") > 0
     if school or os.environ.get("AQUARIUM_SCHOOL_BENCH") == "1":
         result.add(source / "school.fth")
     if school:

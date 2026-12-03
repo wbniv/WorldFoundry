@@ -55,6 +55,68 @@ def test_failed_build_does_not_mark_node_fresh(tmp_path):
     assert not state.exists()
 
 
+def test_input_changed_during_build_does_not_become_fresh(tmp_path):
+    source, output, state = tmp_path / "source", tmp_path / "output", tmp_path / "state.json"
+    source.write_text("before")
+    command = [sys.executable, "-c", "from pathlib import Path; import sys; "
+               "s,o=map(Path,sys.argv[1:]); o.write_text(s.read_text()); s.write_text('after')",
+               str(source), str(output)]
+    with pytest.raises(RuntimeError, match="inputs changed while"):
+        node.run(state, [source], [output], command, [])
+    assert not state.exists()
+    assert output.read_text() == "before"
+    stable = [sys.executable, "-c", "from pathlib import Path; import sys; "
+              "s,o=map(Path,sys.argv[1:]); o.write_text(s.read_text())", str(source), str(output)]
+    assert node.run(state, [source], [output], stable, [])
+    assert output.read_text() == "after"
+    previous = state.read_bytes()
+    source.write_text("changed-again")
+    with pytest.raises(RuntimeError, match="inputs changed while"):
+        node.run(state, [source], [output], command, [])
+    assert state.read_bytes() == previous
+
+
+def test_input_changed_while_recording_is_not_marked_fresh(tmp_path, monkeypatch):
+    source, output, state, finished = (tmp_path / name for name in ("source", "output", "state.json", "finished"))
+    source.write_text("before")
+    command = [sys.executable, "-c", "from pathlib import Path; import sys; "
+               "s,o,f=map(Path,sys.argv[1:]); o.write_text(s.read_text()); f.touch()",
+               str(source), str(output), str(finished)]
+    original = node.fingerprint
+    changed = False
+    def mutate_after_snapshot(paths, excludes=None):
+        nonlocal changed
+        result = original(paths, excludes)
+        if finished.exists() and source in paths and not changed:
+            source.write_text("after")
+            changed = True
+        return result
+    monkeypatch.setattr(node, "fingerprint", mutate_after_snapshot)
+    with pytest.raises(RuntimeError, match="inputs changed while"):
+        node.run(state, [source], [output], command, [])
+    assert not state.exists()
+    assert output.read_text() == "before"
+
+
+def test_output_changed_while_recording_is_not_marked_fresh(tmp_path, monkeypatch):
+    output, state = tmp_path / "output", tmp_path / "state.json"
+    command = [sys.executable, "-c", "from pathlib import Path; import sys; Path(sys.argv[1]).write_text('built')",
+               str(output)]
+    original = node.fingerprint
+    changed = False
+    def mutate_after_snapshot(paths, excludes=None):
+        nonlocal changed
+        result = original(paths, excludes)
+        if output in paths and output.exists() and not changed:
+            output.write_text("altered")
+            changed = True
+        return result
+    monkeypatch.setattr(node, "fingerprint", mutate_after_snapshot)
+    with pytest.raises(RuntimeError, match="outputs changed while"):
+        node.run(state, [], [output], command, [])
+    assert not state.exists()
+
+
 def test_environment_prefix_tracks_added_and_removed_generator_options(tmp_path, monkeypatch):
     output = tmp_path / "output"
     state = tmp_path / "state.json"

@@ -58,6 +58,24 @@ def test_menu_build_includes_new_tiger_barb_task():
     assert 'aquarium_tiger_barbs' in level_manifest.read().ids
 
 
+def test_individual_tank_tasks_use_content_dependencies():
+    import yaml
+    tasks = yaml.safe_load((ROOT / 'Taskfile.yml').read_text())['tasks']
+    names = ('sea-stars', 'thai-reef', 'thai-reef-anime', 'blue-shrimp', 'tiger-barbs',
+             'discus', 'betta', 'jellyfish', 'lionfish', 'plants', 'arowana')
+    for name in names:
+        task = tasks[f'aquarium-{name}-level']
+        assert 'sources' not in task and 'generates' not in task
+        command = '\n'.join(task['cmds'])
+        assert f'scripts/aquarium-levels.sh update aquarium_{name.replace("-", "_")}' in command
+        assert 'WF_AQUARIUM_FORWARD_OPTIONS=1' in command
+        assert 'WF_LEVEL_BUILD_HOST' in command
+    canonical = tasks['aquarium-level']
+    assert 'sources' not in canonical and 'generates' not in canonical
+    assert 'scripts/aquarium-levels.sh update aquarium' in canonical['cmds'][0]
+    assert {'task': 'build-cd-iff-aquarium'} in canonical['cmds']
+
+
 def test_run_aquarium_menu_task_runs_the_shipped_bundle_with_the_android_flags():
     """Phase 1 of docs/plans/2026-11-21-aquarium-menu-and-screensaver-launch.md: the desktop twin of run-smb-menu."""
     import yaml

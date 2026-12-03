@@ -111,3 +111,23 @@ def test_host_level_build_enters_schema_wrapper(tmp_path, script, args):
             env.pop(key)
     subprocess.run(["bash", str(scripts / script), *args], cwd=tmp_path, env=env, check=True)
     assert any(Path(arg).name == script for arg in (tmp_path / "wrapper-args").read_text().splitlines())
+
+
+@pytest.mark.parametrize("forward", [False, True])
+def test_aquarium_forwards_generator_options_only_when_requested(tmp_path, forward):
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    shutil.copy(ROOT / "scripts/aquarium-levels.sh", scripts)
+    container = scripts / "in-linux-container.sh"
+    container.write_text('#!/bin/sh\nprintf "%s" "$WF_CONTAINER_ENV" > forwarded\n')
+    container.chmod(0o755)
+    env = dict(os.environ, WF_SCHEMA_VIEW_ACTIVE="1", TANK_COUNT="9")
+    env.pop("WF_IN_CONTAINER", None)
+    if forward:
+        env["WF_AQUARIUM_FORWARD_OPTIONS"] = "1"
+    else:
+        env.pop("WF_AQUARIUM_FORWARD_OPTIONS", None)
+    subprocess.run(["bash", str(scripts / "aquarium-levels.sh"), "update", "aquarium_betta"],
+                   cwd=tmp_path, env=env, check=True)
+    names = (tmp_path / "forwarded").read_text().split()
+    assert ("TANK_COUNT" in names) is forward
