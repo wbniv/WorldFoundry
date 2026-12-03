@@ -43,7 +43,8 @@ public final class TankSettingsProvider extends ContentProvider {
                         .put("type", "choice").put("label", "Tank")
                         .put("value", TankChoice.get(getContext())).put("options", options);
                 JSONArray settings = new JSONArray().put(setting)
-                        .put(orientationSetting(OrientationSettings.load(getContext())));
+                        .put(orientationSetting(OrientationSettings.load(getContext())))
+                        .put(RotationSettings.capability(getContext()));
                 // The level settings of the tanks that have them (Sea Stars), from their OAD-generated asset.
                 JSONArray levelSettings = LevelSettings.seaStars(getContext()).capabilityEntries();
                 for (int i = 0; i < levelSettings.length(); i++) settings.put(levelSettings.get(i));
@@ -55,6 +56,10 @@ public final class TankSettingsProvider extends ContentProvider {
             }
         } else if ("getTank".equals(method)) {
             result.putString("tank", TankChoice.get(getContext()));
+        } else if ("getRotationInterval".equals(method)) {
+            result.putInt(RotationSettings.KEY, RotationSettings.load(getContext()));
+        } else if ("setSetting".equals(method) && arg != null && arg.startsWith(RotationSettings.KEY + ":")) {
+            RotationSettings.set(getContext(), result, arg.substring(RotationSettings.KEY.length() + 1));
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(LevelSettings.SEA_STARS_PREFIX)) {
             int colon = arg.indexOf(':');
             if (colon < 0) throw new IllegalArgumentException("setSetting needs id:value");

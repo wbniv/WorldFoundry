@@ -95,7 +95,7 @@ regenerate_in_container() {
                 python3 wflevels/dutch_cuckoo_village/house_textures.py wflevels/dutch_cuckoo_village/textures
         fi
         if [[ "$mode" == update ]]; then
-            local inputs=(--input scripts/level-build.sh --input wftools/wf_blender
+            local inputs=(--input scripts/level-build.sh --input scripts/rotation_timer.py --input wftools/wf_blender
                 --input wftools/iffcomp-rs/target/release/iffcomp
                 --input wftools/levcomp-rs/target/release/levcomp
                 --input wftools/textile-rs/target/release/textile
@@ -161,12 +161,12 @@ regenerate_in_container() {
                 --env-prefix LANTERN_ --env-prefix DUTCH_ --env-prefix LAVA_ --env-prefix CUCKOO_ --env-prefix TULPENKADE_ \
                 "${tool_environment[@]}" "${excludes[@]}" \
                 --output "wflevels/$id/$id.lev" --output "wflevels/$id.iff" --output "wflevels/$id-standalone.iff" "${generated_outputs[@]}" -- \
-                bash "wflevels/$id/build.sh"
+                env WF_ROTATION_TIMER=1 bash "wflevels/$id/build.sh"
             if [[ "$has_capabilities" == 1 ]]; then
                 step python3 scripts/clock_capabilities.py "$id"
             fi
         else
-            step bash "wflevels/$id/build.sh"
+            step env WF_ROTATION_TIMER=1 bash "wflevels/$id/build.sh"
         fi
     done
     [[ -z "$selected" ]] || return 0

@@ -37,15 +37,16 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private String configureLine;
     private String[] launchOverrideTriples = new String[0];
     private Runnable onEngineExit;
+    private RotationController rotation;
     private volatile boolean engineExited;
     private final boolean tvDevice;
     private int requestedWidth;
     private int requestedHeight;
 
     private static native void nativeRun(android.content.res.AssetManager assets, Surface surface,
-                                         int level, String logPath);
+                                         int level, String logPath, RotationController rotation);
     private static native void nativeConfigure(String line);
-    private static native void nativeLaunchOverride(String schema, String key, String value);
+    static native void nativeLaunchOverride(String schema, String key, String value);
     private static native void nativePrepare();
     private static native void nativeStop();
     private static native boolean nativeKey(int keyCode, boolean down);
@@ -140,6 +141,8 @@ final class TankPlayer implements SurfaceHolder.Callback {
 
     View view() { return contentView; }
 
+    void rotate(RotationController controller) { rotation = controller; }
+
     void start(int selectedLevel) {
         level = selectedLevel;
         started = true;
@@ -206,6 +209,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
         final int selected = level;
         final String configure = configureLine;
         final String[] overrides = launchOverrideTriples;
+        final RotationController rotationController = rotation;
         File logDirectory = view.getContext().getExternalFilesDir(null);
         final String logPath = logDirectory == null ? null : new File(logDirectory, "wf.log").getAbsolutePath();
         nativePrepare();
@@ -214,7 +218,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
             for (int i = 0; started && i + 2 < overrides.length; i += 3) {
                 nativeLaunchOverride(overrides[i], overrides[i + 1], overrides[i + 2]);
             }
-            if (started) nativeRun(view.getContext().getAssets(), surface, selected, logPath);
+            if (started) nativeRun(view.getContext().getAssets(), surface, selected, logPath, rotationController);
             // The renderer has process-lifetime globals. Both callers run in a
             // dedicated process, so ending a stopped player resets them safely.
             // engineExited is written before started is read, and stop() writes started before

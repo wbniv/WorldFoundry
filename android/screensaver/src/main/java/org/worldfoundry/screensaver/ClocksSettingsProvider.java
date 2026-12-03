@@ -47,7 +47,8 @@ public final class ClocksSettingsProvider extends ContentProvider {
                 JSONObject clock = new JSONObject().put("id", CLOCK).put("type", "choice")
                         .put("label", "Clock").put("value", TankChoice.get(getContext())).put("options", options);
                 JSONArray settings = new JSONArray().put(clock)
-                        .put(TankSettingsProvider.orientationSetting(OrientationSettings.load(getContext())));
+                        .put(TankSettingsProvider.orientationSetting(OrientationSettings.load(getContext())))
+                        .put(RotationSettings.capability(getContext()));
                 JSONObject document = new JSONObject().put("schema", 1).put("settings", settings);
                 result.putString("settings_b64", Base64.encodeToString(
                         document.toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
@@ -56,6 +57,10 @@ public final class ClocksSettingsProvider extends ContentProvider {
             }
         } else if ("getClock".equals(method)) {
             result.putString(CLOCK, TankChoice.get(getContext()));
+        } else if ("getRotationInterval".equals(method)) {
+            result.putInt(RotationSettings.KEY, RotationSettings.load(getContext()));
+        } else if ("setSetting".equals(method) && arg != null && arg.startsWith(RotationSettings.KEY + ":")) {
+            RotationSettings.set(getContext(), result, arg.substring(RotationSettings.KEY.length() + 1));
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(orientationPrefix)) {
             TankSettingsProvider.putOrientation(getContext(), result, arg.substring(orientationPrefix.length()));
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(clockPrefix)) {

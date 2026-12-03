@@ -65,6 +65,13 @@ generator writes and then reads from authored inputs. For the existing
 screensaver graph and clock generated-asset declarations, see the
 [build HOWTO](howto/rebuild-aquarium-and-clocks.md#incremental-builds).
 
+For a multi-level screensaver pack, use the shared random rotation policy and
+the pack's manifest as the roster. The shared Forth timer is active only when
+the Dream host supplies a positive interval. Include the timer injection and
+its generated outputs in the dependency tree, and test a complete shuffled
+cycle plus one transition, including an interruption and resume. See the
+[rotation plan](plans/2026-12-03-random-screensaver-rotation.md).
+
 
 Three documents to keep open while building any level. They cover
 "what actors are available," "what a finished port looks like," and

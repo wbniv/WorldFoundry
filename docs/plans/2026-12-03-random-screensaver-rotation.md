@@ -1,6 +1,7 @@
 # Rotate random Aquarium and 3D Clocks screensavers
 
-Status: planning; not yet implemented. Owner: World Foundry screensaver apps.
+Status: implementation in progress; full-cycle device verification is pending.
+Owner: World Foundry screensaver apps.
 
 ## Desired behavior
 
@@ -24,7 +25,7 @@ resumed level a full interval unless elapsed-time persistence is implemented and
 tested.
 
 Add a **Change after** screensaver setting in minutes to both packs, defaulting
-to **11 minutes** (660 seconds). Save it separately per app and expose it in
+to **1 minute** (60 seconds) for now. Save it separately per app and expose it in
 the device's screensaver settings, including the phone/tablet settings flow and
 the existing provider used by Homeboard. It applies only to Random; a pinned
 choice remains pinned. Propose an integer range of 1–60 minutes, validated on
@@ -58,49 +59,126 @@ level loop and a Dream-specific shell, using content and app-level changes
 where possible. If engine changes prove necessary, document the smallest
 change and obtain permission before editing engine code.
 
+### Transition integration investigation
+
+The current app passes a positional level, and `WFGame::RunGameScript` reapplies
+that fixed override before every level load. The shell can select a successor
+only when that override is absent. The persistent Forth mailboxes survive a
+level transition but not process death, and the shell has no verified access to
+Android's saved preferences or to a uniform random source. The native call
+blocks until the engine exits; the Java Dream has no existing callback proving
+that a new level actually loaded. Consequently the Forth sketch alone cannot
+persist and acknowledge the shuffle across interruptions.
+
+One possible engine change for discussion is an **opt-in level-loop bridge**:
+when random Dream rotation is enabled, obtain the next manifest index from an
+Android-owned, persisted queue rather than reapply the fixed startup override;
+notify the Android host after the selected level finishes loading, so it can
+commit that queue position. A timed exit may use the level's Forth director;
+the host must supply its configured interval and reapply per-level settings.
+Ordinary menus, pinned levels and non-Android backends retain their existing
+path. Implement only after Will explicitly authorizes the engine changes.
+An app-owned disposable renderer process is an alternative to assess; it
+would need its own proven first-frame acknowledgment, surface and lifecycle
+handling, and must not be assumed safe without testing.
+
+### Proposed implementation and platform boundaries
+
+This is a concrete proposal for review, not an implemented API. It needs
+explicit engine-change authorization before editing the files under `wfsource`.
+
+1. Define a small **platform-neutral, optional** level-loop interface in the
+   game layer. It provides a next-level request and a level-loaded notification;
+   callbacks carry a host context and the integer bundle index. No callback
+   means the present behavior. Do not introduce JNI, Android types, a random
+   generator, a clock or preference storage into the engine interface.
+2. In `wfsource/source/game/game.cc`, after the shell executes and before
+   `_overrideLevelNum` is applied, use the host-provided index only when the
+   optional rotation hook is active. Otherwise keep the existing override and
+   menu behavior exactly as today. Validate the supplied index against the
+   bundle's actual level count before opening it; a bad or unavailable request
+   must stop or keep the current level safely, never select an arbitrary one.
+3. Notify the host after `LoadLevel` has completed successfully, before the
+   first tick. The host uses that acknowledgment to atomically persist the
+   prepared queue position; a failed load leaves the previous position intact.
+   Whether construction alone is sufficient evidence of a successful start,
+   or the acknowledgment must wait until a first rendered frame, must be
+   proven in testing. Define thread ownership, callback lifetime, error handling
+   and shutdown before implementing; never call Android UI code directly on the
+   game thread.
+4. The Android app owns a shared queue controller and storage for each package.
+   It uses a cryptographically strong random source and unbiased Fisher–Yates,
+   stores manifest ids and the current position in one atomic preference update,
+   and prepares but does not commit the next position before the acknowledgment.
+   It supplies indices by resolving ids against the actual manifest; changing
+   roster entries is handled explicitly. The app owns the one-minute default,
+   1–60-minute validated setting and user interface.
+5. For the Forth timer, choose and audit a common per-level mailbox or a shared
+   settings field for the interval. The host supplies seconds after each load,
+   before the first tick; Dream variants include the timer alongside each
+   existing director without replacing the original behavior. For Clocks this
+   may require separate Dream variants rather than altering the playable bundle.
+   Confirm that elapsed level time and suspend/resume behavior meet the stated
+   interval. If a per-level injection cannot be made safe, update this proposal
+   before implementing rather than silently changing the playable levels.
+6. Android registers the hook only for Random Aquarium and Random Clocks Dreams;
+   stop/detach unregisters it and invalidates pending work. A pinned Dream,
+   launcher, preview and single-entry roster do not enable rotation. Build and
+   runtime tests must verify their behavior remains unchanged.
+
+Other platforms (Linux, macOS, iOS and Web) **do not gain automatic rotation**
+from this change. They see the existing level loop with no registered host hook
+and no Android dependencies; they must still compile and retain their current
+launch, menu and level-transition behavior. A future platform may implement the
+same optional host interface with its own persistence, random source and
+settings UI; that is separate work. The Web backend has its own inverted level
+loop, so no support there should be assumed from the native-loop hook alone.
+Add platform-neutral tests for the absent-hook path and build checks for affected
+backends, as well as the full Android device rotation test.
+
 ## Forth transition sketch
 
-This is the intended code shape, not a claim that the current bundles can run
-it unchanged. The build must supply a durable shuffled sequence and a next-id
-interface with the contract below. It must
-also arrange the first selection, run this shell without the positional override,
-and attach the timer to each Dream level's director without disturbing its
-existing behavior. Validate the exact words and mailbox access in the actual
-Forth VM and on device before treating this sketch as implemented.
+The build appends the following timer to each Dream level's director without
+replacing the existing script. The optional engine hook exposes the configured
+interval and active elapsed time as read-only mailboxes; both read as zero when
+rotation is disabled. The saved shuffle and selection happen in the host.
 
 In each Dream level's director, called every tick:
 
 ```forth
-: rotation-tick ( -- )
-  INDEXOF_TIME read-mailbox rotation-seconds >= if
-    1 INDEXOF_END_OF_LEVEL write-mailbox
-  then ;
+: wf-rotation-tick ( -- )
+  1935 read-mailbox dup 0 > if
+    1936 read-mailbox <= if
+      1 INDEXOF_END_OF_LEVEL write-mailbox
+    then
+  else drop then ;
+wf-rotation-tick
 ```
 
-`rotation-seconds` is the saved setting, converted to seconds and delivered to
-each level; its default is 660. Its transport into Forth remains to be proven.
-The level clock resets on each load. The Dream-only shell can request the next
-index from the persisted sequence:
+Mailbox 1935 is the interval in seconds (60 by default), and mailbox 1936 is
+active monotonic elapsed time, reset on each level load. A zero interval leaves
+pinned and non-Dream launches alone. The host supplies one index at a time and
+commits it after the engine reports a successful load. It resumes the saved
+current level first, then advances through the persisted sequence. Fisher–Yates
+uses Java's bounded random draw; on a new cycle it reshuffles if the first entry
+equals the last played, keeping all permissible shuffles equally likely. The
+Forth timer has a real-VM test; full device verification remains required.
 
-```forth
-\ rotation-queue-next returns the next persisted sequence index. It must not
-\ advance durable state until the selected level has actually started.
-: rotation-next ( -- )
-  rot-count 2 < if exit then
-  rotation-queue-next
-  INDEXOF_LEVEL_TO_RUN write-mailbox ;
+### Verification so far
 
-rotation-next
-```
-
-`rotation-queue-next` is a proposed interface, not an existing Forth word;
-prove how the shell can access durable state and acknowledge a successful
-level start without unauthorized engine edits. The first shell evaluation must
-resume the saved current level rather than consume the next entry. Use an
-unbiased Fisher–Yates shuffle with an unbiased bounded random source; on a new
-cycle, reject and reshuffle if the first entry equals the last played. This
-keeps every permissible shuffle equally likely. Verify the Forth words and the
-elapsed-time behavior in the VM and on device.
+Both Android APKs build with the timer in their bundled levels, and their
+bundle asset checks pass. The rotation queue, interval handling, engine hook,
+and Forth timer have local tests. On cast1, a one-minute Random Clocks Dream
+rendered and advanced through several different clocks; coordinator remote
+session J‑941ab1ce2c64 captured stills in `docs/diagnostics/rotation-test/`.
+That observation ended before a complete cycle or interruption test, so it
+does not establish rollover, persistence on the device, or frame rate. The
+full-cycle tests for both packs, FPS measurements, and Pixel/tablet checks
+remain outstanding. The phones were unavailable to the coordinator, and
+cast2 was reserved for personal use. Cast1 entered shared transport recovery;
+restoration of its 11-minute interval and ten-minute idle timeout is queued as
+J‑5111d5405674 and J‑750846317165. Its original pinned clock choice has already
+been restored.
 
 ## Work
 
@@ -131,13 +209,13 @@ elapsed-time behavior in the VM and on device.
    complete cycle, rollover to a fresh shuffle and no boundary repeat; interrupt
    and resume partway through to verify persistence. Verify correct settings, continued animation,
    cleanup, and no relaunch after dismissal. Also verify the saved default is
-   11 minutes and the timer receives 660 seconds. Respect personal
+   1 minute and the timer receives 60 seconds. Respect personal
    reservations and record any untested device.
 
 ## Acceptance
 
 - Random Aquarium and Random 3D Clocks each follow a persisted, unbiased
-  shuffled roster, transition after the saved interval (11 minutes by default),
+  shuffled roster, transition after the saved interval (1 minute by default),
   and play every entry before a repeat. A new shuffle avoids an immediate
   repeat across the boundary; interruptions resume the persisted sequence.
 - The setting is discoverable and editable on TV, Pixel and tablet, persists

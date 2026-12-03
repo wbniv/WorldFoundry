@@ -53,6 +53,7 @@ public:
 #endif
 
 	void LoadTOC(_DiskFile& diskFile,int32 tocOffset);  			// offset = where in the diskfile the toc is
+	int EntryCount() const { return _tocEntries; }
 	inline const TOCEntry& GetTOCEntry(int index);
 
 #if SW_DBSTREAM

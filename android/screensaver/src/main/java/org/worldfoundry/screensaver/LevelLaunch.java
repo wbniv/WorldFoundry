@@ -17,6 +17,17 @@ final class LevelLaunch {
 
     private LevelLaunch() { }
 
+    /** Only Dreams with a random multi-level choice rotate; pinned launches remain unchanged. */
+    static boolean startDream(Context context, TankPlayer player) {
+        LevelCatalog catalog = TankChoice.catalog(context);
+        if (TankChoice.RANDOM.equals(TankChoice.get(context)) && catalog.size() > 1) {
+            player.rotate(new RotationController(context));
+            player.start(0); // The rotation hook selects the actual first index.
+            return true;
+        }
+        return startChosen(context, player, null);
+    }
+
     /**
      * Choose the level, set its launch overrides, start it. {@code requested} is the LEVEL extra, or
      * null for the saved choice (Random is resolved once, here). An id the catalogue does not hold is

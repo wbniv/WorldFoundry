@@ -66,7 +66,17 @@
 #include <cstring>
 #endif
 #include "level_menu.h"   // the level menu (docs/plans/2026-10-01-level-menu-selector.md)
+#include "level_rotation.h"
 #include "frame_rate_checks.hp"
+
+namespace {
+const WFLevelRotationHooks* rotationHooks = nullptr;
+WFLevelRotationClock rotationClock;
+}
+
+void WFSetLevelRotationHooks(const WFLevelRotationHooks* hooks) { rotationHooks = hooks; }
+int WFLevelRotationSeconds() { return rotationHooks ? rotationHooks->intervalSeconds : 0; }
+double WFLevelRotationElapsed() { return rotationHooks ? rotationClock.elapsed() : 0; }
 
 
 
@@ -300,7 +310,16 @@ WFGame::RunGameScript()				// runs the whole game, returns when game (really) ov
 			interpreter->RunScript(pScript,0,3);  // meta script is always Forth (shell.aib)
 			MEMORY_DELETE(HALLmalloc, interpreter, ScriptInterpreter);
 
-			if(_overrideLevelNum != -1)
+			if (rotationHooks && rotationHooks->nextLevel) {
+				const int requested = rotationHooks->nextLevel(rotationHooks->context);
+#if defined(DO_CD_IFF)
+				if (!WFLevelRotationValidIndex(requested, rotationHooks->levelCount, _gameTOC.EntryCount()))
+					break;
+#else
+				if (requested < 0 || requested >= rotationHooks->levelCount) break;
+#endif
+				_desiredLevelNum = requested;
+			} else if(_overrideLevelNum != -1)
 				_desiredLevelNum = _overrideLevelNum;
 
 #if defined(DO_CD_IFF)
@@ -622,6 +641,7 @@ WFGame::FrameResult
 WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 {
 	assert(_curLevel);
+	if (rotationHooks) rotationClock.tick(std::chrono::steady_clock::now(), !HALIsSuspended());
 
 	// v2 web (plan Phase 7): no per-frame yield here — the browser calls
 	// WebTick once per animation frame and the canvas presents when WebTick
@@ -853,6 +873,13 @@ void
 WFGame::RunLevel(_DiskFile* levelFile)
 {
 	LoadLevel(levelFile);
+	rotationClock.reset();
+	if (rotationHooks && rotationHooks->levelLoaded &&
+	    !rotationHooks->levelLoaded(rotationHooks->context, _desiredLevelNum)) {
+		UnloadLevel();
+		HALRequestClose();
+		return;
+	}
 
 	while ( !LevelDone() && ContinueRequested() && !HALWindowCloseRequested() )
 	{

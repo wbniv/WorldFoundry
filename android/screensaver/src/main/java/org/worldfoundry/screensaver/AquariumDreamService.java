@@ -18,7 +18,7 @@ public final class AquariumDreamService extends DreamService {
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
-        LevelLaunch.startChosen(this, player, null);
+        LevelLaunch.startDream(this, player);
     }
 
     @Override

@@ -19,6 +19,7 @@
 #include <hal/android/key_map.h>
 #include <hal/android/touch_controls.h>
 #include <game/level_menu.h>
+#include <game/level_rotation.h>
 #include <game/bitmap_presenter.hp>   // ReaderOpen: a story card narrows the controller
 #include <game/runtime_property_touch.h>
 #include <hal/phonepad/phonepad_overlay.h>
@@ -39,6 +40,37 @@ extern "C" void WFAndroidSetBundleAsset(const char* name);   // hal/android/asse
 
 namespace {
 std::atomic<bool> closing{false};
+struct RotationBridge {
+    JNIEnv* env;
+    jobject controller;
+    jmethodID next;
+    jmethodID loaded;
+};
+
+int rotationNext(void* context) {
+    if (closing.load()) return -1;
+    auto* bridge = static_cast<RotationBridge*>(context);
+    jint next = bridge->env->CallIntMethod(bridge->controller, bridge->next);
+    if (bridge->env->ExceptionCheck()) {
+        bridge->env->ExceptionDescribe();
+        bridge->env->ExceptionClear();
+        return -1;
+    }
+    return int(next);
+}
+
+bool rotationLoaded(void* context, int index) {
+    if (closing.load()) return false;
+    auto* bridge = static_cast<RotationBridge*>(context);
+    const jboolean saved = bridge->env->CallBooleanMethod(bridge->controller, bridge->loaded, jint(index));
+    if (bridge->env->ExceptionCheck()) {
+        bridge->env->ExceptionDescribe();
+        bridge->env->ExceptionClear();
+        return false;
+    }
+    return saved == JNI_TRUE;
+}
+
 std::atomic<bool> windowReady{false};
 AAssetManager* assets = nullptr;
 ANativeWindow* activeWindow = nullptr;
@@ -492,7 +524,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeStop(JNIEnv*, jclass) {
 
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
-        JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath) {
+        JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation) {
     // The index bound is the bundle's own length (it was the Aquarium's hard-coded 10). An index
     // outside it is the caller's error: say so and start nothing, never another level.
     AAssetManager* bundleAssets = AAssetManager_fromJava(env, manager);
@@ -589,7 +621,25 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         __argv = argv;
         // Tank 0's overrides: the engine applies them when the level registry loads.
         plantedBridge.startFirstTank(launchOverrideSink);
-        HALStart(argc, argv, HAL_MAX_TASKS, HAL_MAX_MESSAGES, HAL_MAX_PORTS);
+        RotationBridge bridge{env, rotation, nullptr, nullptr};
+        WFLevelRotationHooks hooks{&bridge, levels, 0, rotationNext, rotationLoaded};
+        bool rotationReady = !rotation;
+        if (rotation) {
+            jclass type = env->GetObjectClass(rotation);
+            bridge.next = env->GetMethodID(type, "nextLevel", "()I");
+            bridge.loaded = env->GetMethodID(type, "levelLoaded", "(I)Z");
+            jmethodID interval = env->GetMethodID(type, "intervalSeconds", "()I");
+            env->DeleteLocalRef(type);
+            if (bridge.next && bridge.loaded && interval && !env->ExceptionCheck()) {
+                hooks.intervalSeconds = int(env->CallIntMethod(rotation, interval));
+                rotationReady = !env->ExceptionCheck() && hooks.intervalSeconds > 0;
+                if (rotationReady) WFSetLevelRotationHooks(&hooks);
+            }
+            if (env->ExceptionCheck()) env->ExceptionClear();
+        }
+        if (rotationReady) HALStart(argc, argv, HAL_MAX_TASKS, HAL_MAX_MESSAGES, HAL_MAX_PORTS);
+        else __android_log_print(ANDROID_LOG_ERROR, "wf_dream", "rotation initialization failed");
+        WFSetLevelRotationHooks(nullptr);
         std::fprintf(stderr, "wf_dream: HALStart returned%s\n", leaveRequested.load() ? " (Back on the menu)" : "");
         windowReady.store(false);
         activeWindow = nullptr;

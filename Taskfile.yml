@@ -661,6 +661,8 @@ tasks:
       WF_CC_FREQUENCY: '{{.FREQUENCY | default ""}}'
       WF_CC_CALLGRAPH: '{{.CALLGRAPH | default ""}}'
       WF_CC_COMPONENT: '{{.COMPONENT | default ""}}'
+      WF_CC_IDLE_MINUTES: '{{.IDLE_MINUTES | default ""}}'
+      WF_CC_REMOTE_TEXT: '{{.REMOTE_TEXT | default ""}}'
       WF_CC_SETTING_ID: '{{.SETTING_ID | default ""}}'
       WF_CC_VALUE: '{{.VALUE | default ""}}'
       WF_CC_OVERRIDES: '{{.OVERRIDES | default ""}}'
@@ -754,6 +756,13 @@ tasks:
     env: *chromecast_env
     cmds:
       - python3 scripts/chromecast.py task screensaver-select
+
+  chromecast:screensaver-configure:
+    desc: "Set the screensaver idle timeout through the coordinator (IDLE_MINUTES=1..120)"
+    silent: true
+    env: *chromecast_env
+    cmds:
+      - python3 scripts/chromecast.py task screensaver-configure
 
   chromecast:screensaver-trigger:
     desc: "Trigger the selected TV screensaver through the shared coordinator"
@@ -874,6 +883,13 @@ tasks:
     cmds:
       - python3 scripts/chromecast.py task input-frame
 
+  chromecast:remote:
+    desc: "Open an owned coordinator remote (REMOTE_TEXT=1 for its typed interface)"
+    silent: true
+    env: *chromecast_env
+    cmds:
+      - python3 scripts/chromecast.py task remote
+
   chromecast:input:touch:
     desc: "Run a verified touch RECIPE inside an owned interactive phone/tablet JOB"
     silent: true
@@ -894,6 +910,13 @@ tasks:
     env: *chromecast_env
     cmds:
       - python3 scripts/chromecast.py task input-hold
+
+  chromecast:input:sequence:
+    desc: "Send a reviewed TV key sequence inside an owned interactive JOB"
+    silent: true
+    env: *chromecast_env
+    cmds:
+      - python3 scripts/chromecast.py task input-sequence
 
   chromecast:input:finish:
     desc: "End an owned interactive record JOB now and keep its video (a cancel discards the recording)"

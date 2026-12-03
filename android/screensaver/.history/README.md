@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/d0069369b) | Track incremental level and bundle dependencies |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/1323b23a4) | Screensaver chooser: one "use for screensaver" list for every pack |
 | [2026-11-26](https://github.com/wbniv/WorldFoundry/commit/5a117e85d) | Screensaver Dreams declare their preview activity for Homeboard |
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/7ed6d60c5) | Check in Aquarium and Clocks development build inputs |
@@ -30,6 +31,10 @@
 | [2026-10-18](https://github.com/wbniv/WorldFoundry/commit/54f44b515) | Add live aquarium screensaver with per-tank players |
 
 <!--history-meta v1
+d0069369b	author	Will Norris
+d0069369b	added	1
+d0069369b	deleted	1
+d0069369b	files	1
 1323b23a4	author	Will Norris
 1323b23a4	added	27
 1323b23a4	deleted	1

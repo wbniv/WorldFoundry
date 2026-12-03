@@ -89,6 +89,7 @@
 //-----------------------------------------------------------------------------
 
 #include "level.hp"
+#include "level_rotation.h"
 #include "actor.hp"
 #include "camera.hp"
 #include "levelobj.hp"
@@ -2056,6 +2057,10 @@ Level::ReadSystemMailbox( int boxnum ) const
 
     switch(boxnum)
     {
+        case EMAILBOX_ROTATION_SECONDS:
+            return Scalar(WFLevelRotationSeconds(), 0);
+        case EMAILBOX_ROTATION_ELAPSED:
+            return Scalar::FromFloat(static_cast<float>(WFLevelRotationElapsed()));
         case EMAILBOX_END_OF_LEVEL:
             return Scalar( _done ? 1 : 0, 0 );
 

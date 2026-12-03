@@ -83,7 +83,10 @@ def test_launcher_is_the_shared_launcher_activity():
 
 def test_dream_plays_the_saved_choice_never_the_chooser():
     java = (JAVA / 'ClocksDreamService.java').read_text()
-    assert 'LevelLaunch.startChosen(this, player, null);' in java
+    assert 'LevelLaunch.startDream(this, player);' in java
+    shared = (JAVA / 'LevelLaunch.java').read_text()
+    assert 'TankChoice.RANDOM.equals(TankChoice.get(context))' in shared
+    assert 'return startChosen(context, player, null);' in shared
     assert 'startMenu' not in java and 'start(-1)' not in java and 'MENU' not in java
     assert 'setInteractive(false);' in java
 

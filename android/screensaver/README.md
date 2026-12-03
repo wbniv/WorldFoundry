@@ -1,6 +1,6 @@
 # Android TV screensaver APKs
 
-`android/screensaver` builds three Android TV applications. Aquarium (`org.worldfoundry.screensaver`) renders the tanks of `wflevels/aquarium-menu.manifest` live. As a screensaver each tank has an autonomous Player script built from its canonical gameplay export; the app chooses one tank when the Aquarium Dream starts, and the default saved `random` preference draws from every tank in the manifest.
+`android/screensaver` builds the World Foundry Android screensaver applications. Aquarium renders the tanks of `wflevels/aquarium-menu.manifest` live. In Aquarium and WF Clocks, a Random Dream follows a persisted shuffled roster, plays every entry before repeating, and avoids a repeat at shuffle boundaries. The **Change after (minutes)** screensaver setting defaults to 1 minute and accepts 1–60; it applies when a Dream next starts. Pinned levels do not rotate. An interrupted Random Dream resumes its saved level and queue.
 
 **One app, two modes** ([plan](../../docs/plans/2026-11-21-one-aquarium-app.md)). How the Aquarium is started decides what it does:
 

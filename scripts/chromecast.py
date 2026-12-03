@@ -21,7 +21,7 @@ def prepare_task_defaults(operation):
         if not isinstance(data,dict):raise ValueError('Recipe must be a JSON request object')
         if 'items' in data: return
         request.update(data)
-    if request['workflow'] in {'readd','capture'} or request.get('apk'):
+    if request['workflow'] in {'readd','capture','remote'} or request.get('apk'):
         return
     app=request['app']
     if app in {'bomberman','primes'}:
@@ -42,6 +42,8 @@ def main(argv=None):
         raise ValueError('Use task chromecast:*; service administration now belongs to /home/will/chromecast-coordinator')
     prepare_task_defaults(args[1])
     from wf_device.client import Client, task_command
+    if args[1] == 'remote' and os.environ.get('WF_CC_REMOTE_TEXT') == '1':
+        return task_command('remote', ['--text'])
     recipe=os.environ.get('WF_CC_RECIPE')
     multiple=bool(os.environ.get('WF_CC_APK_ARGS')) or bool(
         recipe and 'items' in json.loads(Path(recipe).read_text()))

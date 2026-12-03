@@ -17,6 +17,7 @@ import sys
 
 from level_asset_links import link_source_assets
 import level_manifest
+import rotation_timer
 import build_node
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -148,6 +149,7 @@ def build(tank: str) -> Path:
     if not source_lev.is_file():
         raise FileNotFoundError(f"{source_lev}: build the canonical tank first")
     level_text = player_script(source_lev.read_text(), tank, driver)
+    level_text = rotation_timer.inject(level_text)
     if tank == "aquarium_plants":
         level_text = planted_saltwater_variant(level_text)
     (target / (target_name + ".lev")).write_text(level_text)
@@ -279,7 +281,7 @@ def main() -> None:
             source = LEVELS / tank
             driver_source = (LEVELS / "aquarium" if tank == "aquarium_tiger_barbs" else
                              LEVELS / "aquarium_thai_reef" if tank == "aquarium_thai_reef_anime" else source)
-            inputs = [Path(__file__), ROOT / "scripts/level_asset_links.py", ROOT / "scripts/attach_indexed_palette.py",
+            inputs = [Path(__file__), ROOT / "scripts/level_asset_links.py", ROOT / "scripts/attach_indexed_palette.py", ROOT / "scripts/rotation_timer.py",
                       ROOT / "wftools/wf_blender/build_level_binary.sh",
                       ROOT / "wftools/iffcomp-rs/target/release/iffcomp",
                       ROOT / "wftools/levcomp-rs/target/release/levcomp",

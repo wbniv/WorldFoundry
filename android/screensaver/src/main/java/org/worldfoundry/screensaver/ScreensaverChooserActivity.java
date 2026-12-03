@@ -80,6 +80,8 @@ public final class ScreensaverChooserActivity extends Activity {
     private String pendingUndoRow;
     private CharSequence status;
     private boolean busy;
+    private int rotationMinutes = -1;
+    private TextView rotationLabel;
 
     private FrameLayout root;
     private TextView notice;
@@ -187,6 +189,29 @@ public final class ScreensaverChooserActivity extends Activity {
                 bind();
             }
         }, this::showReadError);
+        call("getRotationInterval", null, result -> {
+            rotationMinutes = result.getInt(RotationSettings.KEY, RotationInterval.DEFAULT_MINUTES);
+            updateRotationLabel();
+        }, () -> { rotationMinutes = -1; updateRotationLabel(); });
+    }
+
+    private void updateRotationLabel() {
+        if (rotationLabel != null) rotationLabel.setText(rotationMinutes < 0 ? "" :
+                "Random: change after " + rotationMinutes + " min");
+    }
+
+    private void changeRotation(int delta) {
+        if (busy || rotationMinutes < 0) return;
+        int next = Math.max(RotationInterval.MIN_MINUTES,
+                Math.min(RotationInterval.MAX_MINUTES, rotationMinutes + delta));
+        if (next == rotationMinutes) return;
+        busy = true;
+        call("setSetting", RotationSettings.KEY + ":" + next, result -> {
+            busy = false;
+            if (!result.getBoolean("saved")) { failedSave(); return; }
+            rotationMinutes = next;
+            updateRotationLabel();
+        }, () -> { busy = false; failedSave(); });
     }
 
     private void choose(String id) {
@@ -338,6 +363,21 @@ public final class ScreensaverChooserActivity extends Activity {
         TextView count = text(getResources().getQuantityString(R.plurals.chooser_count, n, n), 14, MUTED);
         count.setPadding(0, dp(6), 0, dp(4));
         right.addView(count);
+
+        LinearLayout interval = new LinearLayout(this);
+        interval.setOrientation(LinearLayout.HORIZONTAL);
+        rotationLabel = text("", 15, TEXT);
+        interval.addView(rotationLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        Button less = pill("−");
+        less.setContentDescription("Decrease change interval");
+        less.setOnClickListener(v -> changeRotation(-1));
+        interval.addView(less);
+        Button more = pill("+");
+        more.setContentDescription("Increase change interval");
+        more.setOnClickListener(v -> changeRotation(1));
+        interval.addView(more);
+        right.addView(interval);
+        updateRotationLabel();
 
         ScrollView scroll = new ScrollView(this);
         scroll.setVerticalFadingEdgeEnabled(true);

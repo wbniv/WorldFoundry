@@ -59,7 +59,13 @@ done
 cd "$LEVEL_DIR"
 
 echo "[1/5] iffcomp-rs  $LEVEL.lev  →  $LEVEL.lev.bin"
-"$IFFCOMP" -binary -o="$LEVEL.lev.bin" "$LEVEL.lev" >/dev/null
+level_input="$LEVEL.lev"
+if [[ "${WF_ROTATION_TIMER:-0}" == 1 ]]; then
+  level_input="$(mktemp "$LEVEL_DIR/.rotation.XXXXXX.lev")"
+  trap 'rm -f "$level_input"' EXIT
+  python3 "$REPO/scripts/rotation_timer.py" "$LEVEL.lev" "$level_input"
+fi
+"$IFFCOMP" -binary -o="$LEVEL.lev.bin" "$level_input" >/dev/null
 
 echo "[2/5] levcomp-rs  $LEVEL.lev.bin  →  $LEVEL.lvl + asset.inc + $LEVEL.iff.txt + $LEVEL.ini"
 # Optional shared mesh dir: wflevels/<level>/mesh.flags may set MESH_DIR (where the
