@@ -232,9 +232,11 @@ surface_mode = os.environ.get('ADVENT_SURFACE_MODE', 'all')
 full_art = not os.environ.get('ADVENT_PROBE_TEX') and os.environ.get('ADVENT_TEXTURE_PROBE') != '1'
 textured_surfaces = full_art and os.environ.get('ADVENT_NO_SURFACES') != '1'
 textured_ground = textured_surfaces and surface_mode in ('all', 'ground')
-# Which ground parts take the texture (the cast1 profile of 2026-12-03 found the ground costs ~15 fps): any of
-# snow (terrace tops), stone (terrace fronts), ice (the river) and bank (the near bank). Default: all four.
-ground_parts = set(os.environ.get('ADVENT_GROUND_PARTS', 'snow,stone,ice,bank').split(','))
+# Which ground parts take the texture: any of snow (terrace tops), stone (terrace fronts), ice (the river) and bank
+# (the near bank). The default leaves the stone fronts plain: on cast1 (2026-12-03) the textured stone fronts alone
+# hold the app at 30.0 fps, and leaving them plain returns about 8 fps (39.1 to 46.9). Set the knob to
+# snow,stone,ice,bank for the old look. See docs/plans/2026-12-01-advent-24-buildings.md, "Which ground part".
+ground_parts = set(os.environ.get('ADVENT_GROUND_PARTS', 'snow,ice,bank').split(','))
 tex_snow, tex_stone = textured_ground and 'snow' in ground_parts, textured_ground and 'stone' in ground_parts
 tex_ice, tex_bank = textured_ground and 'ice' in ground_parts, textured_ground and 'bank' in ground_parts
 textured_roofs = textured_surfaces and surface_mode in ('all', 'roof')
