@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1a8a32ff3) | Plan: yak head and fur, rebased hashes, the bundle and the checks on the merged tree |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9e129c15d) | Plan: Gompa yak head and fur, with references, before and after, and the cast1 cost |
 
 <!--history-meta v1
+1a8a32ff3	author	Will Norris
+1a8a32ff3	added	11
+1a8a32ff3	deleted	3
+1a8a32ff3	files	1
+1a8a32ff3	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 9e129c15d	author	Will Norris
 9e129c15d	added	214
 9e129c15d	deleted	0

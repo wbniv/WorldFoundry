@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Cloudgate Gompa: the Yak coat row in the level's own Level Settings form (replica), beside the TV frame showing
+     the engine's close shot in the applied coat. Built by build_assets.py from settings-yak-coat.template.html;
+     the frames are the engine's own (capture.py --coats). Self-contained, 1440 x 900. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gompa Yak coat setting</title>
+<style>
+  :root { --bg:#070d14; --panel:#152d27; --rail:#203b33; --focus:#4a7f52; --fg:#e9eef6; --muted:#a9b3aa; --dim:#6f7d74; --err:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; width:1440px; height:900px; overflow:hidden; background:var(--bg); color:var(--fg);
+         font:16px/1.4 system-ui, sans-serif; }
+  .states { position:absolute; left:40px; top:24px; display:flex; gap:8px; }
+  .states button { background:#16202b; color:var(--muted); border:1px solid #2a3a48; border-radius:14px; padding:5px 14px; font:inherit; cursor:pointer; }
+  .states button[aria-pressed="true"] { background:#2a4a6a; color:#fff; }
+  .note { position:absolute; left:40px; top:820px; width:1360px; color:var(--muted); font-size:15px; }
+  .tv { position:absolute; left:40px; top:80px; width:700px; height:440px; background:#000; border:14px solid #1b1b1b; border-radius:10px; overflow:hidden; }
+  .tv img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tv .stop { position:absolute; inset:0; background:#000; display:none; align-items:center; justify-content:center; color:#ff8a80; font:15px ui-monospace, monospace; padding:30px; text-align:center; }
+  .stand { position:absolute; left:340px; top:534px; width:100px; height:16px; background:#1b1b1b; border-radius:0 0 8px 8px; }
+  .caption { position:absolute; left:40px; top:570px; width:700px; color:var(--muted); font-size:15px; }
+  .form { position:absolute; left:780px; top:80px; width:620px; height:700px; background:var(--panel); padding:28px 26px; }
+  .form h2 { margin:0 0 22px; font-size:30px; font-weight:600; color:#efeee4; }
+  .cols { display:grid; grid-template-columns:170px 1fr; gap:18px; }
+  .rail div { padding:12px 14px; font-size:20px; }
+  .rail .on { background:var(--rail); }
+  .rail .def { color:var(--dim); margin-top:24px; }
+  .row { padding:13px 16px; font-size:21px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; }
+  .row.focus { background:var(--focus); }
+  .row .val { display:flex; gap:10px; align-items:center; }
+  .row .arrow { cursor:pointer; user-select:none; padding:0 4px; opacity:.85; }
+  .pending { color:#ffd166; font-size:14px; }
+  .help { margin-top:26px; color:var(--muted); font-size:17px; min-height:48px; }
+  .buttons { position:absolute; left:222px; bottom:28px; display:flex; gap:12px; }
+  .buttons button { font:600 18px system-ui, sans-serif; padding:10px 26px; border:0; border-radius:3px; cursor:pointer; }
+  .apply { background:var(--focus); color:#fff; } .close { background:#2d4a42; color:var(--fg); }
+  .phone { position:absolute; left:780px; top:80px; width:330px; height:700px; border:12px solid #111; border-radius:34px; background:#0f1d1a; display:none; padding:26px 16px; }
+  .phone h3 { margin:6px 0 18px; font-size:20px; }
+  .phone .opt { padding:10px 12px; margin:4px 0; background:#18302a; border-radius:8px; display:flex; gap:10px; align-items:center; font-size:17px; }
+  .phone .opt .dot { width:16px; height:16px; border-radius:50%; border:2px solid #9fc7a8; }
+  .phone .opt.sel .dot { background:#9fc7a8; }
+  .phone .apply { position:absolute; left:16px; right:16px; bottom:22px; }
+</style>
+</head>
+<body>
+<div class="states" role="group" aria-label="States">
+  <button data-s="default" aria-pressed="true">Default</button>
+  <button data-s="pending" aria-pressed="false">Pending change</button>
+  <button data-s="applied" aria-pressed="false">Applied</button>
+  <button data-s="phone" aria-pressed="false">Phone (narrow)</button>
+  <button data-s="error" aria-pressed="false">Error: table missing</button>
+</div>
+<div class="tv"><img id="scene" alt="engine close shot"><div class="stop" id="stop"></div></div>
+<div class="stand"></div>
+<div class="caption" id="caption"></div>
+<div class="form" id="form">
+  <h2>Level Settings</h2>
+  <div class="cols">
+    <div class="rail"><div class="on">Cloudgate Gompa</div><div>Display</div><div class="def">↺&nbsp;&nbsp;Defaults</div></div>
+    <div>
+      <div class="row"><span>Camera motion</span><span>Journey</span></div>
+      <div class="row"><span>Window lights</span><span>On</span></div>
+      <div class="row"><span>Snowfall</span><span>Winter months</span></div>
+      <div class="row focus"><span>Yak coat</span><span class="val"><span class="arrow" id="left">◀</span><span id="coat"></span><span class="arrow" id="right">▶</span><span class="pending" id="pend"></span></span></div>
+      <div class="help">Coat colour of the whole yak herd</div>
+    </div>
+  </div>
+  <div class="buttons"><button class="apply" id="apply">Apply</button><button class="close" id="close">Close</button></div>
+</div>
+<div class="phone" id="phone">
+  <h3>Cloudgate Gompa</h3>
+  <div style="color:var(--muted);font-size:14px;margin-bottom:8px">Yak coat</div>
+  <div id="opts"></div>
+  <button class="apply" id="papply">Apply</button>
+</div>
+<div class="note">The coat is chosen only here, in the level's own settings form: the TV opens it with a long press of OK (◀ ▶ on the focused row, then Apply); the phone shows the same field as a choice list. One coat for the whole herd. The frames are the engine's (capture.py --coats); the table switches without reloading the level.</div>
+<script>
+const FRAMES = __FRAMES__;
+const NAMES = "__CHOICES__".split("|");
+let applied = 0, pending = 0, state = "default";
+const $ = id => document.getElementById(id);
+function render() {
+  $("scene").src = FRAMES[NAMES[applied]];
+  $("coat").textContent = NAMES[pending];
+  $("pend").textContent = pending !== applied ? "●" : "";
+  const err = state === "error";
+  $("stop").style.display = err ? "flex" : "none";
+  $("stop").textContent = "wf_game stopped: INDEXED_PALETTE monastery needs 5 yak coats x flag sets, has 3 tables";
+  $("form").style.display = state === "phone" ? "none" : "block";
+  $("phone").style.display = state === "phone" ? "block" : "none";
+  $("caption").textContent = err
+    ? "A level whose table does not hold 5 coats × flag sets stops loudly at its first update; it never draws a wrong coat."
+    : "TV: the engine's close shot of the stable yak (12:00:09) in the applied coat: " + NAMES[applied] + (pending !== applied ? ".  ● = changed, not applied yet." : ".");
+  $("opts").innerHTML = NAMES.map((n, i) => `<div class="opt${i === pending ? " sel" : ""}" data-i="${i}"><span class="dot"></span>${n}</div>`).join("");
+  document.querySelectorAll(".phone .opt").forEach(o => o.onclick = () => { pending = +o.dataset.i; render(); });
+}
+function setState(s) {
+  state = s;
+  document.querySelectorAll(".states button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+  if (s === "default") { applied = pending = 0; }
+  if (s === "pending") { applied = 0; pending = 4; }
+  if (s === "applied") { applied = pending = 4; }
+  render();
+}
+document.querySelectorAll(".states button").forEach(b => b.onclick = () => setState(b.dataset.s));
+$("left").onclick = () => { pending = (pending + NAMES.length - 1) % NAMES.length; render(); };
+$("right").onclick = () => { pending = (pending + 1) % NAMES.length; render(); };
+$("apply").onclick = $("papply").onclick = () => { applied = pending; render(); };
+$("close").onclick = () => { pending = applied; render(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") $("left").onclick();
+  if (e.key === "ArrowRight") $("right").onclick();
+  if (e.key === "Enter") $("apply").onclick();
+});
+render();
+</script>
+</body>
+</html>

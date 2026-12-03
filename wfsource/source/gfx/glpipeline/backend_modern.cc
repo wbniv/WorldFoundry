@@ -219,7 +219,9 @@ static const char* kFS =
     "            vec4 index_texel = texelFetch(u_tex, p, 0);\n"
     "            int hi = int(floor(index_texel.r * 255.0 + 0.5)) / 8;\n"
     "            int lo = int(floor(index_texel.g * 255.0 + 0.5)) / 8;\n"
-    "            texel = texelFetch(u_index_palette, ivec2(hi * 8 + lo, 0), 0);\n"
+    // The table's colour, with the index texel's own alpha: a zero (black)
+    // index texel is a hole for an ALPHA_CUTOUT material, as in a direct one.
+    "            texel = vec4(texelFetch(u_index_palette, ivec2(hi * 8 + lo, 0), 0).rgb, index_texel.a);\n"
     "        }\n"
     "#ifndef WF_OPAQUE\n"
     "        if (u_alpha_cutout != 0 && (is_white > 0.5 || (WF_TEX_MODE & 2) != 0) && texel.a < 0.5) discard;\n"

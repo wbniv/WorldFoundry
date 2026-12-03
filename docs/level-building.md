@@ -430,6 +430,15 @@ once per GL context, not once per material or frame. The tested scene used only
 the specialized opaque mode, so it did not measure the extra program that a
 mixed-mode scene may create or the cost of switching between programs.
 
+### Indexed palettes (`TEXTURE_INDEXED`)
+
+One image, several colourways, chosen at run time (Discus tank, `ce269fe7a`; Cloudgate Gompa's yak coats, [plan](plans/2026-12-03-gompa-yak-coats.md)). The image stores **indices**, not colours: index *i* as red `(i >> 3) << 3`, green `(i & 7) << 3`, blue 8, written as a PNG so textile-rs keeps all eight bits. The colours are DPLT tables (`engine/indexed_palette.h`) that `scripts/attach_indexed_palette.py` attaches to the standalone level. A material opts in with `wf_indexed_palette`, and a settings actor's `update()` calls `wfpalette::active().select()`. Rules:
+
+- **One table is active per level**, for every indexed material in it. Two indexed users split the 256 indices into banks, and the table count is the product of their choices (Gompa: yak coats 0–127, prayer flags 128–255, table = coat × flag sets + flag set).
+- **Sampling is nearest.** Indices can't be filtered, so a texel can show as a square up close.
+- **Alpha comes from the index texel.** An alpha‑0 texel (the zero texel after the cook) is a hole under `ALPHA_CUTOUT`; every real index has blue 8 and stays opaque. Metal has no texture‑alpha cutout.
+- **Indexed meshes bake as static meshes** like any other: the flag is part of each run's material state, and the table is read at draw time. They used to be streamed, which cost cast1 about 5 ms a frame on the Gompa's yaks.
+
 ### No-palette opaque shader and level prewarm
 
 Eligible opaque textured draws (opaque, textured, no `TEXTURE_MODULATE`, no

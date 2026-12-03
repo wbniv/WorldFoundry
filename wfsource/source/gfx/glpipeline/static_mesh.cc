@@ -818,11 +818,11 @@ RenderObject3D::StaticBakeStale() const
 bool
 RenderObject3D::RenderStatic(const Matrix34& position)
 {
-	// The indexed material's lookup state is dynamic and is not recorded by
-	// the static-mesh bake. Stream it until the bake carries this state too.
-	for (int i = 0; i < _materialCount; ++i)
-		if (_materialList[i].GetMaterialFlags() & Material::TEXTURE_INDEXED)
-			return false;
+	// An indexed material bakes like any other: its flag is part of the
+	// group's materialFlags (a change makes the bake stale) and the run below
+	// sets it before drawing, as StreamFaces does. The table itself is level
+	// state the backend reads at draw time, so a coat change needs no rebake.
+	// (Streaming every indexed yak cost cast1 ~5 ms a frame; gompa-yak-coats.)
 	if(!StaticMeshEnabled())
 		return false;
 	if(_staticState != STATIC_BAKEABLE)
@@ -996,6 +996,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		backend.SetAlphaCutout(mat.IsAlphaCutout());
 		backend.SetTextureModulation((mat.GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
 		backend.SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE) != 0, mat.PaletteDark(), mat.PaletteLight());
+		backend.SetIndexedPalette((mat.GetMaterialFlags() & Material::TEXTURE_INDEXED) != 0);
 		// The renderers set this before every triangle; one call per run leaves
 		// the compositing layer in the same state.
 		backend.SetOpacity(g.opacity);
@@ -1050,6 +1051,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		wf_profile::count(wf_profile::StaticFacesCulled, (unsigned long)culled);
 		backend.DrawStaticTriangles(bake.mesh, surviving, count, g.texture, g.prelit != 0);
 	}
+	backend.SetIndexedPalette(false);		// as StreamFaces leaves it: later draws that never set it stay direct
 	wf_profile::count(wf_profile::StaticObjects);
 	return true;
 }

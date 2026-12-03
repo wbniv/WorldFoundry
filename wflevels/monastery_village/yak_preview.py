@@ -5,7 +5,7 @@
 Three yaks stand side by side as the level builds them: the stable yak (static body, head pivot, legs), a caravan yak
 with its load, and a herd yak. Cameras: the three together, the stable yak, the caravan yak, from above, the close shot's
 view, and three portraits of the stable yak's head (side, three-quarter, front). GOMPA_YAK_SHOTS=tag,tag renders only those;
-GOMPA_YAK_SAMPLES sets the Cycles samples (GOMPA_* reaches the container through scripts/level-build.sh). The alpha-cut fur material treats texels darker than 8/255 as holes, as the engine does.
+GOMPA_YAK_COAT=Brown renders a coat (yak_coats.py); GOMPA_YAK_SAMPLES sets the Cycles samples (GOMPA_* reaches the container through scripts/level-build.sh). The alpha-cut fur material treats texels darker than 8/255 as holes, as the engine does.
 """
 import math
 import os
@@ -61,7 +61,11 @@ town = build()
 if hasattr(town.models['Yak0'][0], 'uvs'):          # the painted yak sheet, when the yaks have their own UVs
     import yaktex
     yak_img = bpy.data.images.new('yak.tga', width=yaktex.W, height=yaktex.H, alpha=False)
-    yak_img.pixels.foreach_set(yaktex.pixels())
+    if os.environ.get('GOMPA_YAK_COAT'):          # a coat as the engine's table resolves the indexed sheet (yak_coats.py)
+        import yak_coats
+        yak_img.pixels.foreach_set(yak_coats.coat_pixels(os.environ['GOMPA_YAK_COAT']))
+    else:
+        yak_img.pixels.foreach_set(yaktex.pixels())
     mats = [image_material('yak', yak_img), image_material('yakfur', yak_img), image_material('yakcut', yak_img, cutout=True)]
 
 

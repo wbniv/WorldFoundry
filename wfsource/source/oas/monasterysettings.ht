@@ -18,6 +18,8 @@
     int32 Cameramotion;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Windowlights;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Snowfall;               /* Minumum: 0 Maximum: 2 Default: 0 */
+    int32 Yakcoat;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Flagcolours;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 };

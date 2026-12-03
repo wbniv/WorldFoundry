@@ -6,6 +6,8 @@ Cloudgate Gompa's yaks ([parent plan](2026-12-02-himalayan-monastery-cuckoo-vill
 
 **Status:** built and verified on the desktop and cast1 (2026‑12‑03), level commit `01d74f890`, rebuilt on top of the planted-hoof walk (`e920ea8a8`); WF Clocks bundle `02ae9d8ac`. **Not deployed:** Will decides after seeing the before and after; no APK was built for the devices beyond the cast1 probe, and cast1 runs the probe only during its jobs. Breed colours per yak need his call (below).
 
+**Decision, 2026‑12‑03: head scale 1.1.** Will approved a head 10 % bigger after side‑by‑side Blender stills (`/home/will/tmp/headscale-*.png`). `yaks.HEAD_SCALE` (default 1.1; `GOMPA_HEAD_SCALE` overrides it for previews only) scales the head about its neck pivot in `build_head`. Landed with the yak coats ([plan](2026-12-03-gompa-yak-coats.md)); the build's head clearance gate reads 1.52 m at its closest (it was 1.60 m at 1.0), still clear of the 1 m near plane, and the VM check passes.
+
 ## What a yak's head looks like
 
 The old head was lofted along a straight horizontal axis from a 0.5 m wide skull to a muzzle nearly as wide, 0.8 m long: a cone pointing forward. Real yaks carry a short, broad head **low and nose-down** in front of the hump.
