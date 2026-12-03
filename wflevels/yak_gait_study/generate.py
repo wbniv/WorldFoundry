@@ -34,14 +34,16 @@ yak_image.file_format = 'TARGA_RAW'
 yak_image.save()
 
 
-def yak_material(name, double):
-    """As the village's generator: the yak sheet, solid parts single-sided and loose fur locks double-sided."""
+def yak_material(name, double, cutout=False):
+    """As the village's generator: the yak sheet, solid parts single-sided, loose fur locks double-sided, and the close
+    yaks' locks also alpha-cut (black texels are holes)."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
     tex.image = yak_image
     mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
     mat['wf_double_sided'] = double
+    mat['wf_alpha_cutout'] = cutout
     return mat
 
 
@@ -55,7 +57,7 @@ def flat(name, rgb):
     return mat
 
 
-YAK_MATS = (yak_material('Yak', False), yak_material('Yak-fur', True))
+YAK_MATS = (yak_material('Yak', False), yak_material('Yak-fur', True), yak_material('Yak-fur-cut', True, True))
 GROUND_MATS = (flat('ground-light', (.58, .53, .44)), flat('ground-dark', (.50, .45, .37)),
                flat('ground-marker', (.66, .22, .16)), flat('ground-field', (.54, .50, .42)),
                flat('sky', (.61, .76, .92)))

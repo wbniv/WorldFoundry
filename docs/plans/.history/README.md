@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a22557f12) | Plan index: link the Gompa layout 2 plan's commit |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ffccf9b14) | Plan: Cloudgate Gompa layout 2 and walker paths, with a live 3D mockup |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2197f72b2) | Plan index: the yak gait study |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/70982bdad) | Update plan index with missing committed plans |
@@ -97,6 +98,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+a22557f12	author	Will Norris
+a22557f12	added	1
+a22557f12	deleted	1
+a22557f12	files	1
+a22557f12	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPyLUPsri5CqR9WK8y
 ffccf9b14	author	Will Norris
 ffccf9b14	added	1
 ffccf9b14	deleted	0

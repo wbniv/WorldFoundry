@@ -2,8 +2,10 @@
 
     bash wflevels/monastery_village/yak_preview.sh OUT_PREFIX     (runs this in the Blender container)
 
-Three yaks stand side by side as the level builds them: the stable yak (static body, head pivot, leg pairs), a caravan yak
-with its load, and a herd yak. Two cameras: a three-quarter view of all three, and a head-on close-up of the stable yak.
+Three yaks stand side by side as the level builds them: the stable yak (static body, head pivot, legs), a caravan yak
+with its load, and a herd yak. Cameras: the three together, the stable yak, the caravan yak, from above, the close shot's
+view, and three portraits of the stable yak's head (side, three-quarter, front). GOMPA_YAK_SHOTS=tag,tag renders only those;
+GOMPA_YAK_SAMPLES sets the Cycles samples (GOMPA_* reaches the container through scripts/level-build.sh). The alpha-cut fur material treats texels darker than 8/255 as holes, as the engine does.
 """
 import math
 import os
@@ -25,14 +27,30 @@ OUT = Path(os.environ.get('YAK_OUT', '/tmp/yak'))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def image_material(name, img):
+def image_material(name, img, cutout=False):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
-    tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    nt = mat.node_tree
+    tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image = img
     tex.interpolation = 'Linear'
-    mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-    mat.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value = .9
+    bsdf = nt.nodes.get('Principled BSDF')
+    nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    bsdf.inputs['Roughness'].default_value = .9
+    if cutout:                     # as the engine does: a texel whose channels are all below 8 is a hole (alpha cutout)
+        sep = nt.nodes.new('ShaderNodeSeparateColor')
+        nt.links.new(tex.outputs['Color'], sep.inputs['Color'])
+        mx1, mx2 = nt.nodes.new('ShaderNodeMath'), nt.nodes.new('ShaderNodeMath')
+        mx1.operation = mx2.operation = 'MAXIMUM'
+        nt.links.new(sep.outputs[0], mx1.inputs[0])
+        nt.links.new(sep.outputs[1], mx1.inputs[1])
+        nt.links.new(mx1.outputs[0], mx2.inputs[0])
+        nt.links.new(sep.outputs[2], mx2.inputs[1])
+        gt = nt.nodes.new('ShaderNodeMath')
+        gt.operation = 'GREATER_THAN'
+        gt.inputs[1].default_value = (8 / 255 / 12.92)      # 8 of 255 in sRGB, as the linear value the node sees
+        nt.links.new(mx2.outputs[0], gt.inputs[0])
+        nt.links.new(gt.outputs[0], bsdf.inputs['Alpha'])
     return mat
 
 
@@ -44,7 +62,7 @@ if hasattr(town.models['Yak0'][0], 'uvs'):          # the painted yak sheet, whe
     import yaktex
     yak_img = bpy.data.images.new('yak.tga', width=yaktex.W, height=yaktex.H, alpha=False)
     yak_img.pixels.foreach_set(yaktex.pixels())
-    mats = [image_material('yak', yak_img), image_material('yakfur', yak_img)]
+    mats = [image_material('yak', yak_img), image_material('yakfur', yak_img), image_material('yakcut', yak_img, cutout=True)]
 
 
 
@@ -102,8 +120,9 @@ floor.materials.append(fm)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
 sc.cycles.device = 'CPU'
-sc.cycles.samples = int(os.environ.get('YAK_SAMPLES', '48'))
+sc.cycles.samples = int(os.environ.get('GOMPA_YAK_SAMPLES', '48'))
 sc.cycles.use_denoising = False
+sc.cycles.transparent_max_bounces = 64      # many stacked cut locks: fewer bounces turn the holes black
 sc.render.resolution_x, sc.render.resolution_y = 1280, 720
 sc.world = bpy.data.worlds.new('w')
 sc.world.use_nodes = True
@@ -117,6 +136,8 @@ sc.collection.objects.link(sun)
 
 
 def shoot(tag, eye, target, lens=40):
+    if os.environ.get('GOMPA_YAK_SHOTS') and tag not in os.environ['GOMPA_YAK_SHOTS'].split(','):
+        return
     cam = bpy.data.objects.new('cam' + tag, bpy.data.cameras.new('cam' + tag))
     cam.data.lens = lens
     sc.collection.objects.link(cam)
@@ -150,3 +171,8 @@ shoot('stable', (-3.2 - 1.6, -3.6, 1.6), (-3.2, -.3, 1.05), 40)
 shoot('caravan', (2.6, -3.2, 1.8), (0, 0, 1.0), 40)
 shoot('top', (-3.2 + 1.5, -6.5, 6.5), (-3.2, 0, .9), 32)          # from above, as the hour-call camera sees the stable yak
 shoot('close', (-3.2 - 3.4, -3.8, 1.5), (-3.2, -.2, 1.3), 40)       # the close shot's low three-quarter view of the head
+# the stable yak's head alone, as a portrait: side, three-quarter and front (the plan's reference comparisons)
+HEAD = (-3.2, -.85 * 1.3 - .3, 1.15 * 1.3 - .1)
+shoot('headside', (HEAD[0] - 3.0, HEAD[1] - .1, HEAD[2] + .05), HEAD, 50)
+shoot('head34', (HEAD[0] - 1.9, HEAD[1] - 2.3, HEAD[2] + .3), HEAD, 50)
+shoot('headfront', (HEAD[0], HEAD[1] - 3.0, HEAD[2] + .05), HEAD, 50)
