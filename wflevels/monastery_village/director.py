@@ -15,7 +15,7 @@ INPUTS = {'hr': 'INDEXOF_WALL_HOUR', 'mi': 'INDEXOF_WALL_MINUTE', 'sc': 'INDEXOF
 
 # Every actor the programme writes (or deforms), in the order it first does, and the settings holder it reads: the
 # level must carry each of them (generate.py checks), and the VM verifier numbers them in this order.
-ACTORS = list(dict.fromkeys([st[1] for st in tl.PROGRAM.stmts if st[0] in ('write', 'fin')] + ['MonasterySettings']))
+ACTORS = list(dict.fromkeys([st[1] for st in tl.PROGRAM.walk() if st[0] in ('write', 'fin')] + ['MonasterySettings']))
 
 
 def script(ix, fields):

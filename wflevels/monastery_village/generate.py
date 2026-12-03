@@ -159,7 +159,7 @@ def build_mesh(name, m):
     return mesh
 
 
-shared = {}                 # one datablock (so one .iff) per shared mesh: the houses' shapes and the prayer wheel
+shared = {}                 # one datablock (so one .iff) per shared mesh: the houses' shapes, the wheel and its turner
 for name, (m, at, cell) in town.models.items():
     if id(m) not in shared:
         shared[id(m)] = build_mesh(name, m)
@@ -233,7 +233,7 @@ for strand in flags.strands(FLAG_VARIANT):
         layer.data[loop.index].uv = strand.uvs[loop.vertex_index]
     cell = 1
     if strand.name.startswith('Line'):                 # a washing line or bunting shows with the later of its two houses
-        cell = L.HOUSE_CELL0 + max(L.LINE_HOUSES[int(strand.name[4:])])
+        cell = L.LINE_CELL0 + int(strand.name[4:])
     actor(strand.name, 'platform', (0, 0, 0), mesh, **{'Visibility Mailbox': cell})
 
 sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS, radius=88, centre_z=10, height=60,
