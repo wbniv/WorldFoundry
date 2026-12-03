@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/c31d9edc1) | Advent: window relief for 21 buildings behind one Building detail checkbox |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/136b7635f) | Advent: triangle cap 38 000 (the device cannot load more than about 42 000); probe results in the plan |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9961f5271) | Plan: fitted fronts measured on cast1 at 44.8 fps |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/64ea7af35) | Advent: fitted fronts for 18 of the 24 buildings |
@@ -8,6 +9,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+c31d9edc1	author	Will Norris
+c31d9edc1	added	1
+c31d9edc1	deleted	1
+c31d9edc1	files	1
+c31d9edc1	body	A shallow frame, reveal and sill around every painted window (about 7 900 triangles, 21 600 in all), found by\ntrace_windows.py from where the lit art differs from the unlit art. One Level Settings checkbox, Building detail (default\non), switches it and every later modelled extra through its own visibility cell. Desktop capture set, key run and the\nall-on and all-off review levels pass.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 136b7635f	author	Will Norris
 136b7635f	added	2
 136b7635f	deleted	2
