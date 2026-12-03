@@ -1,6 +1,7 @@
 # Screensaver incremental builds
 
-Status: implemented and verified in isolated builds on 2026-12-03. The
+Status: implemented, verified in isolated builds, committed and pushed on
+2026-12-03. The
 [build HOWTO](../howto/rebuild-aquarium-and-clocks.md) has the commands and
 operational details.
 
@@ -26,3 +27,9 @@ The isolated outputs are test artifacts, not release builds. Generated schemas
 can change packed values, so final APKs still need the normal target-device
 verification before release; the dependency audit does not establish visual or
 performance acceptance.
+
+Implementation commits `d0069369b` and `ec0a17e4a`, and the plan and HOWTO
+updates, are on `origin/2026-new-level`. Before release, build the final APKs
+from the intended source revision, freeze the artifacts and verify them on the
+target devices. Deployment and visual and performance acceptance remain open;
+the isolated build probes do not establish their status.

@@ -4,6 +4,10 @@ These commands build the development versions of Aquarium, WF Clocks, Seahorse
 Grid, Planted Tank and the Advent Calendar. Building an APK does not establish visual, performance or
 device acceptance.
 
+The incremental dependency work is implemented and pushed. Its isolated test
+outputs are not release APKs: build and freeze the intended revision, then
+verify and deploy those artifacts on the target devices before release.
+
 On Linux, install Docker, Task, Rust, Python 3, Java 21 and the Android SDK
 (including the CMake and NDK versions required by `android/screensaver`). Build
 the project's Blender and Linux test container images using the instructions in
