@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/2048c2be4) | Advent plan: 24 Buildings progress through 2026-12-03, plus concept art and handoff |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/f9fb82bef) | Advent: prototype generated chalet facade and FPS review |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/cb7b9fb5a) | Advent preview: add windows and launcher concept |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/3bd79f7cb) | Advent calendar: add initial models and winter sky |
@@ -12,6 +13,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+2048c2be4	author	Will Norris
+2048c2be4	added	16
+2048c2be4	deleted	0
+2048c2be4	files	1
+2048c2be4	body	The plan's Phase 1 first pass, chalet trial, camera review and 2 December progress\nnotes, and the 2026-12-03 desktop recheck (stale container engine aborted every level\nat "Missing editable descriptors for actor 152"; rebuilt, capture set PASS, three\nvisual faults still open). Also the earlier Advent concept images and the Kanamara\nMatsuri handoff left untracked.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 f9fb82bef	author	Will Norris
 f9fb82bef	added	8
 f9fb82bef	deleted	0

@@ -120,7 +120,7 @@ class Geo:
         if 'top' not in omit:
             self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 0, 1), **kw)
 
-    def cylinder(self, cx, cy, z0, w, d, h, rgb, n=16):
+    def cylinder(self, cx, cy, z0, w, d, h, rgb, n=16, **kw):
         """Closed elliptical tower, with an edge centred on the front plane."""
         # Half-segment rotation puts a vertex at the front and keeps the plaque
         # flush with the frontmost point, at cy - d/2.
@@ -130,8 +130,8 @@ class Geo:
             x1, y1 = ring[(i + 1) % n]
             mid = angles[i] + math.pi / n
             self.face([(x0, y0, z0), (x1, y1, z0), (x1, y1, z0 + h), (x0, y0, z0 + h)],
-                      rgb, outward=(math.cos(mid), math.sin(mid), 0))
-        self.face([(a, b, z0 + h) for a, b in ring], rgb, outward=(0, 0, 1))
+                      rgb, outward=(math.cos(mid), math.sin(mid), 0), **kw)
+        self.face([(a, b, z0 + h) for a, b in ring], rgb, outward=(0, 0, 1), **kw)
 
     def gable(self, cx, cy, z0, w, d, rh, rgb, omit_slopes=False):
         o = 0.4
@@ -239,7 +239,8 @@ for r, (y, z) in enumerate(L.ROWS):
                 omit=('front', 'top') if textured_ground else ())
 terrain.box(0, -9.0, -2.6, 150, 9.0, 0.6, hexrgb('#3d5590'), snowy=False,
             omit=('top',) if textured_ground else ())  # frozen river
-terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW)                                 # near bank
+terrain.box(0, -40.0, -2.4, 160, 52.0, 0.4, SNOW,
+            omit=('top',) if textured_ground else ())                       # near bank
 # Bridge across the frozen foreground river, offset from the finale tree.
 terrain.box(19, -9, -1.7, 7.0, 11.0, .5, STONE)
 for side in (-1, 1):
@@ -252,10 +253,41 @@ for py in (-13, -11, -9, -7, -5):
 # A small ridge behind the village and a distant castle silhouette.
 for x_, radius_, height_ in ((-55, 18, 6), (-18, 22, 7), (18, 20, 6), (53, 18, 7)):
     terrain.cone(x_, 52, 10, radius_, height_, hexrgb('#cbd3df'), n=8)
-terrain.box(0, 55, 12, 9, 5, 5, STONE)
-for x_ in (-3.5, 3.5):
-    terrain.box(x_, 55, 12, 2, 2, 8, STONE)
-    terrain.cone(x_, 55, 20, 1.5, 2, ROOF, n=8)
+# The castle on the back terrace, behind the village: crenellated walls round a gate, four slate-roofed
+# corner towers, a keep with a gable roof, lit windows and banners. Its ground is the back terrace (z = 12).
+CASTLE_Y, CASTLE_Z = 55.0, 12.0
+WALL, TOWER, SLATE, BANNER = STONE, hexrgb('#a9b2c6'), hexrgb('#3b4a6b'), hexrgb('#9b2f3a')
+half_w, front_y, back_y, wall_h = 13.0, CASTLE_Y - 6.0, CASTLE_Y + 6.0, 5.0
+for x0_, x1_ in ((-half_w, -3.0), (3.0, half_w)):                                      # front wall, a gate between
+    terrain.box((x0_ + x1_) / 2, front_y, CASTLE_Z, x1_ - x0_, 2.0, wall_h, WALL)
+terrain.box(0, front_y, CASTLE_Z + 3.6, 6.0, 2.0, wall_h - 3.6, WALL)                   # lintel over the gate
+terrain.box(0, front_y - .05, CASTLE_Z, 4.4, 2.0, 3.6, DARK, snowy=False)               # the gate
+terrain.box(0, front_y - 1.02, CASTLE_Z + 1.0, 4.0, .06, .12, LIT, emit=True, snowy=False)
+terrain.box(0, back_y, CASTLE_Z, 2 * half_w, 2.0, wall_h, WALL)                          # back wall
+for side in (-1, 1):
+    terrain.box(side * half_w, CASTLE_Y, CASTLE_Z, 2.0, back_y - front_y, wall_h, WALL)  # side walls
+for k in range(-6, 7):                                                                   # merlons along the front
+    if abs(k * 2.0) > 3.4 or k == 0:
+        if k != 0:
+            terrain.box(k * 2.0, front_y - .6, CASTLE_Z + wall_h, 1.0, .8, .9, WALL)
+for x_, y_ in ((-half_w, front_y), (half_w, front_y), (-half_w, back_y), (half_w, back_y)):
+    terrain.cylinder(x_, y_, CASTLE_Z, 5.0, 5.0, 10.0, TOWER, n=12)
+    terrain.cone(x_, y_, CASTLE_Z + 10.0, 3.3, 5.0, SLATE, n=12)
+    if y_ == front_y:
+        terrain.box(x_, y_ - 2.52, CASTLE_Z + 6.0, .5, .08, 1.5, LIT, emit=True, snowy=False)
+        terrain.box(x_, y_ - 2.52, CASTLE_Z + 3.0, .5, .08, 1.2, LIT, emit=True, snowy=False)
+terrain.box(0, CASTLE_Y + 2.0, CASTLE_Z, 10.0, 7.0, 13.0, WALL)                          # the keep
+terrain.gable(0, CASTLE_Y + 2.0, CASTLE_Z + 13.0, 10.0, 7.0, 4.5, SLATE)
+terrain.box(-3.5, CASTLE_Y - 1.5, CASTLE_Z + 13.0, 1.8, 1.8, 3.0, TOWER)                 # turrets on the keep
+terrain.box(3.5, CASTLE_Y - 1.5, CASTLE_Z + 13.0, 1.8, 1.8, 3.0, TOWER)
+terrain.cone(-3.5, CASTLE_Y - 1.5, CASTLE_Z + 16.0, 1.5, 2.6, SLATE, n=4)
+terrain.cone(3.5, CASTLE_Y - 1.5, CASTLE_Z + 16.0, 1.5, 2.6, SLATE, n=4)
+for row_z_ in (6.0, 9.5):                                                                # lit windows on the keep
+    for wx_ in (-3.0, 0.0, 3.0):
+        terrain.box(wx_, CASTLE_Y - 1.52, CASTLE_Z + row_z_, 1.0, .08, 1.8, LIT, emit=True, snowy=False)
+for wx_ in (-4.0, 4.0):                                                                  # banners from the wall tops
+    terrain.box(wx_, front_y - 1.05, CASTLE_Z + 2.4, .9, .06, 2.2, BANNER, snowy=False)
+
 # Small evergreens and lanterns stand at the ends of each terrace, outside
 # the plaque sightlines. Keep them in the static terrain mesh.
 for y_, z_ in L.ROWS:
@@ -265,6 +297,33 @@ for y_, z_ in L.ROWS:
             terrain.cone(x_, y_ + 1.4, z_ + dz_, r_, 1.8, hexrgb('#315d45'), n=8, snowy=False)
         terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_, .16, .16, 1.7, ROOF, snowy=False)
         terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_ + 1.7, .5, .5, .6, LIT, emit=True, snowy=False)
+# The near bank, which fills the foot of the wide shot (the frame's lower edge reaches only about 10 m of it): a
+# trodden path from the bridge, lanterns along it, firs, drifts and a snowman. All of it stays below the plaque sightlines.
+PATH_X, PACKED = 19.0, hexrgb('#c4cde0')
+terrain.box(PATH_X, -26.0, -1.99, 5.4, 25.0, .05, PACKED, snowy=False)
+for py_ in (-17.0, -23.0, -29.0):
+    for side_ in (-1, 1):
+        terrain.box(PATH_X + side_ * 3.4, py_, -2.0, .16, .16, 1.6, ROOF, snowy=False)
+        terrain.box(PATH_X + side_ * 3.4, py_, -.4, .5, .5, .55, LIT, emit=True, snowy=False)
+frng = random.Random(23)
+for fx_, fy_ in ((-26, -19.0), (-22, -24.5), (-16.5, -18.5), (-10.5, -23.0), (-4.5, -18.0), (8.5, -20.5), (27.0, -19.0), (30.5, -24.0), (-32, -17.5), (35, -18.0)):
+    terrain.box(fx_, fy_, -2.0, .38, .38, .7, ROOF, snowy=False)
+    for dz_, r_ in ((.5, 1.6), (1.4, 1.25), (2.3, .9)):
+        terrain.cone(fx_, fy_, -2.0 + dz_, r_, 1.9, hexrgb('#315d45'), n=8, snowy=False)
+for _ in range(9):                                                                         # low drifts, wide and shallow
+    dx_, dy_ = frng.uniform(-34, 36), frng.uniform(-30, -15.5)
+    if abs(dx_ - PATH_X) < 6.5:
+        continue
+    terrain.cone(dx_, dy_, -2.0, frng.uniform(3.2, 5.8), frng.uniform(.22, .5), hexrgb('#dfe6f3'), n=14, snowy=False)
+SNOWMAN_X, SNOWMAN_Y = -8.0, -21.0                                                         # a snowman by the path
+terrain.cylinder(SNOWMAN_X, SNOWMAN_Y, -2.0, 2.6, 2.6, 1.7, SNOW, n=12)
+terrain.cylinder(SNOWMAN_X, SNOWMAN_Y, -.3, 1.9, 1.9, 1.3, SNOW, n=12)
+terrain.cylinder(SNOWMAN_X, SNOWMAN_Y, 1.0, 1.35, 1.35, 1.1, SNOW, n=12)
+terrain.cylinder(SNOWMAN_X, SNOWMAN_Y, 2.05, 1.5, 1.5, .12, hexrgb('#22252c'), snowy=False, n=12)   # hat brim
+terrain.cylinder(SNOWMAN_X, SNOWMAN_Y, 2.15, .9, .9, .8, hexrgb('#22252c'), snowy=False, n=12)      # hat
+terrain.cone(SNOWMAN_X, SNOWMAN_Y - .6, 1.55, .12, .9, hexrgb('#e07a2f'), n=6, snowy=False)         # carrot (points up; reads as a nose)
+for bz_ in (-.1, .45, .95):
+    terrain.box(SNOWMAN_X, SNOWMAN_Y - .96, bz_, .18, .06, .18, hexrgb('#22252c'), snowy=False)
 platform('Terraces', terrain)
 roof_quads = []
 wood_sides, plaster_sides = [], []
@@ -544,6 +603,10 @@ if textured_surfaces:
                                (x1, y1, row_z+.025), (x0, y1, row_z+.025)])
             stone_quads.append([(x0, y0-.025, bottom), (x1, y0-.025, bottom),
                                 (x1, y0-.025, row_z), (x0, y0-.025, row_z)])
+    for i in range(20):                                              # the near bank, in the same 8 m tiles
+        for y0_, y1_ in ((-14.0, -25.0), (-25.0, -36.0)):
+            snow_quads.append([(-80 + i * 8, y1_, -1.975), (-72 + i * 8, y1_, -1.975),
+                               (-72 + i * 8, y0_, -1.975), (-80 + i * 8, y0_, -1.975)])
     if textured_ground:
         textured_quads('TerraceSnow', 'snow-concept.png', snow_quads)
         textured_quads('TerraceStone', 'stone-concept.png', stone_quads)
