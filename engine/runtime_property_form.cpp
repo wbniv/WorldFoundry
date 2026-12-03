@@ -1,5 +1,7 @@
 #include "runtime_property_form.hpp"
 #include <algorithm>
+#include <cassert>
+#include <cmath>
 #include <cstdlib>
 namespace wfprops {
 bool Form::begin(Registry& registry,uint32_t actor,uint32_t openingButtons){
@@ -16,10 +18,22 @@ bool Form::begin(Registry& registry,uint32_t actor,uint32_t openingButtons){
 }
 const Field* Form::field() const {auto* o=edit.object();if(!o||section>=sections.size()||row>=sections[section].size())return nullptr;return &o->fields[sections[section][row]];}
 std::string Form::value() const {const auto* f=field();if(!f)return {};auto i=edit.draft.find(f->id);return i==edit.draft.end()?"":i->second;}
+long long floorDiv(long long a,long long b){long long q=a/b;if(a%b!=0&&((a<0)!=(b<0)))--q;return q;}
+long long ceilDiv(long long a,long long b){long long q=a/b;if(a%b!=0&&((a<0)==(b<0)))++q;return q;}
+long long stepRaw(long long v,long long def,long long minimum,long long maximum,
+                  long long stepUp,long long stepDown,int direction){
+    const long long up=stepUp?stepUp:1,down=stepDown?stepDown:up;
+    assert(up>0&&down>0);   // oas2oad refuses a negative step
+    const long long n=direction>0?def+(floorDiv(v-def,up)+1)*up:def+(ceilDiv(v-def,down)-1)*down;
+    return std::max(minimum,std::min(maximum,n));
+}
 void Form::change(int direction){const auto* f=field();if(!f||f->readonly)return;
     if(f->kind==4){edit.set(f->id,direction>0?"1":"0");return;}
-    if(f->kind==2||f->kind==0){long long n=std::strtoll(value().c_str(),nullptr,10);n=std::max<long long>(f->minimum,std::min<long long>(f->maximum,n+direction));edit.set(f->id,std::to_string(n));}
-    else if(f->kind==1){double scale=f->scale?f->scale:1;double n=std::strtod(value().c_str(),nullptr)+direction/scale;n=std::max(f->minimum/scale,std::min(f->maximum/scale,n));edit.set(f->id,std::to_string(n));}
+    if(f->kind==2||f->kind==0){long long n=std::strtoll(value().c_str(),nullptr,10);edit.set(f->id,std::to_string(stepRaw(n,f->defaultValue,f->minimum,f->maximum,f->stepUp,f->stepDown,direction)));}
+    else if(f->kind==1){
+        // FIXED32 steps are raw 16.16 units, like the field's min, max and default: step the raw value.
+        const double scale=f->scale?f->scale:1;const long long raw=std::llround(std::strtod(value().c_str(),nullptr)*scale);
+        edit.set(f->id,std::to_string(stepRaw(raw,f->defaultValue,f->minimum,f->maximum,f->stepUp,f->stepDown,direction)/scale));}
 }
 bool Form::back(){if(list){list=false;return false;}if(drawer){drawer=false;adjust=false;return false;}return true;}
 void Form::input(uint32_t buttons){uint32_t edge=buttons&~previous;previous=buttons;if(!edit.open||sections.empty())return;

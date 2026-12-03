@@ -128,6 +128,7 @@ int visit(void* opaque, const WfOadField* source) {
     field.scale = source->scale; field.width = source->width; field.maxLength = 256;
     field.key = str(source->key); field.label = str(source->label); field.help = str(source->help);
     field.group = str(source->group); field.choices = str(source->choices);
+    field.defaultValue = source->default_value; field.stepUp = source->step_up; field.stepDown = source->step_down;
     if (source->kind >= 5) { ctx.object->fields.push_back(std::move(field)); return 0; }
     if (!source->storage_width) return 0;
     if (source->index > std::numeric_limits<uint32_t>::max() - ctx.first) {

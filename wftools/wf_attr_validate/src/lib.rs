@@ -219,6 +219,8 @@ mod tests {
                     show_as:     0,
                     live:        false,
                     file_filter: String::new(),
+                    step_up:     1,
+                    step_down:   1,
                 },
             ],
         };
@@ -255,6 +257,8 @@ mod tests {
                     show_as:     0,
                     live:        false,
                     file_filter: String::new(),
+                    step_up:     1,
+                    step_down:   1,
                 },
             ],
         };

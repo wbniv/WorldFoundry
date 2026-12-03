@@ -142,6 +142,11 @@ pub struct FieldDescriptor {
     /// Derived from the OAD `lpstr_filter` Windows file-dialog filter string.
     /// Empty string for all other field kinds.
     pub file_filter: String,
+    /// How far Right moves a `SHOW_AS_SLIDER` field on the TV form, resolved:
+    /// the OAD's `stepUp`, or 1 when it is 0 (not given). Raw units (16.16 for Fixed32).
+    pub step_up: i32,
+    /// How far Left moves it, resolved: the OAD's `stepDown`, or `step_up` when it is 0.
+    pub step_down: i32,
 }
 
 impl FieldDescriptor {
@@ -252,6 +257,8 @@ pub fn from_oad(oad: &OadFile) -> Schema {
             show_as:     entry.show_as_base(),
             live:        entry.is_live(),
             file_filter,
+            step_up:     entry.resolved_steps().0,
+            step_down:   entry.resolved_steps().1,
         });
     }
 

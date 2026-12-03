@@ -41,7 +41,7 @@ pub fn check(kind: u32, low: i32, high: i32, scale: u32, width: u32,
     };
     let f = FieldDescriptor {key:"value".into(),label:"value".into(),kind:field_kind,
         help:String::new(),group:String::new(),min_raw:low,max_raw:if kind==3 {max_len as i32} else {high},
-        default_raw:0,byte_width:width as u8,fp_scale:scale as f64,show_as:0,live:false,file_filter:String::new()};
+        default_raw:0,byte_width:width as u8,fp_scale:scale as f64,show_as:0,live:false,file_filter:String::new(),step_up:1,step_down:1};
     let schema=Schema{name:String::new(),fields:vec![f]};
     let mut values=Values::new();values.insert("value".into(),parsed);
     if wf_attr_validate::validate(&schema,&values).iter().any(|i|i.is_error) {2} else {0}
@@ -81,6 +81,8 @@ pub struct OadField {
     kind: u32, show: u32, live: u32, width: u32, scale: u32, storage_width: u32,
     minimum: i32, maximum: i32, default_value: i32,
     key: OadString, label: OadString, help: OadString, group: OadString, choices: OadString,
+    // Resolved slider steps (stepUp 0 → 1, stepDown 0 → stepUp), appended last like WfOadField.
+    step_up: i32, step_down: i32,
 }
 
 /// Visit visible normalized OAD fields; borrowed strings live for one callback.
@@ -124,6 +126,7 @@ pub unsafe extern "C" fn wf_attr_oad_visit(
             key: OadString::borrowed(&field.key), label: OadString::borrowed(&field.label),
             help: OadString::borrowed(&field.help), group: OadString::borrowed(&field.group),
             choices: OadString::borrowed(&choices),
+            step_up: field.step_up, step_down: field.step_down,
         };
         if visitor.unwrap()(context, &item) != 0 { return 1; }
     }

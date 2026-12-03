@@ -5,7 +5,9 @@
 #pragma once
 #include "runtime_properties.hpp"
 #include <algorithm>
+#include <cstdio>
 #include <cstring>
+#include <string>
 namespace wfprops {
 enum class Control {
     Number,NumberWithBounds,Slider,Colour,          // kinds 0 and 1
@@ -63,6 +65,19 @@ inline Keys keys(Control c,int options=0){
     return k;
 }
 inline int optionCount(const Field& f){return f.kind==2?std::max(0,f.maximum-f.minimum+1):0;}
+// The TV hint for a slider with steps other than 1 (docs/plans/2026-12-03-slider-up-down-steps.md,
+// D5): "Left: −Y   Right: +X", in the units the row shows (FIXED32 steps are raw 16.16). Empty
+// for every other row, which keeps "Left / right: change".
+inline std::string stepHint(const Field& f){
+    const Control c=presentation(f);
+    if(c!=Control::Slider&&c!=Control::SteppedSlider)return {};
+    const long long up=f.stepUp?f.stepUp:1,down=f.stepDown?f.stepDown:up;
+    if(up==1&&down==1)return {};
+    auto shown=[&](long long raw){
+        if(f.kind!=1)return std::to_string(raw);
+        char text[32];std::snprintf(text,sizeof text,"%.6g",double(raw)/(f.scale?f.scale:1));return std::string(text);};
+    return "Left: \u2212"+shown(down)+"   Right: +"+shown(up);
+}
 inline Keys keys(const Field& f){return keys(presentation(f),optionCount(f));}
 // A relative path of names separated by '/': no leading '/', no '\', no empty, "." or ".."
 // segment, no control characters. Used for FILENAME text fields.
