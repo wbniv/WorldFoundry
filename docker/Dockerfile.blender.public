@@ -29,12 +29,18 @@ ARG NUMPY_DEB=1:2.3.5+ds-3ubuntu1
 ARG PIL_DEB=12.1.1-2ubuntu1.3
 # snapshot.ubuntu.com is HTTPS-only and the base image has no CA bundle, so
 # ca-certificates comes from the live archive first; nothing it holds affects the build.
-RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates \
+# The build tools (build-essential, git, pkg-config) come from the live archive too: the
+# ubuntu:26.04 base moves with resolute-updates, and its perl outran the snapshot's dpkg-dev
+# (2026-12-04: perl 5.40.1-7ubuntu0.3 in the base, so the snapshot could not satisfy
+# build-essential). They only build the Rust extension; Blender, Python, numpy and Pillow
+# still come from the snapshot at the pinned versions, which is what the host parity needs.
+# snapshot.ubuntu.com answers 503 under load (2026-12-04: after 50 min of downloads), so apt retries each fetch.
+RUN echo 'Acquire::Retries "10";' > /etc/apt/apt.conf.d/80-retries \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates build-essential git pkg-config \
  && apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
  && apt-get install -y --no-install-recommends --snapshot "${UBUNTU_SNAPSHOT}" \
-      "blender=${BLENDER_DEB}" "python3-numpy=${NUMPY_DEB}" "python3-pil=${PIL_DEB}" \
-      build-essential git pkg-config python3 \
+      "blender=${BLENDER_DEB}" "python3-numpy=${NUMPY_DEB}" "python3-pil=${PIL_DEB}" python3 \
  && rm -rf /var/lib/apt/lists/*
 
 # Intel Open Image Denoise (`oidnDenoise`), for cleaning Cycles grain. Ubuntu's Blender 5.0.1
