@@ -7,6 +7,9 @@
 //   gl: vendor/renderer/version, GL_MAX_TEXTURE_SIZE, GL_MAX_RENDERBUFFER_SIZE (an EGL pbuffer context, ES 3)
 //   memory: ActivityManager getMemoryClass / getLargeMemoryClass / isLowRamDevice (JNI), the system properties
 //           they are derived from, and MemTotal / MemAvailable from /proc/meminfo
+//   nocopy: 2048 x 2048 RGBA8 pages kept as the engine keeps them since the CPU copy was freed
+//           (docs/plans/2026-12-04-free-texture-cpu-copy.md): no copy, each filled through one reused
+//           256 KiB strip; after each, glGetError, PSS and MemAvailable; then deleted again
 //   page:   2048 x 2048 RGBA8 pages kept one after another, each with a 16 MiB CPU copy as the engine's
 //           PixelMap keeps, filled from that copy, sampled, finished; after each, glGetError and PSS
 //   single: (after the pages are freed) one square RGBA8 texture per edge, 1024 up to GL_MAX_TEXTURE_SIZE, each created, filled, sampled
@@ -36,6 +39,7 @@ namespace {
 
 constexpr int kPageEdge = 2048;
 constexpr int kMaxPages = 16;
+constexpr int kNoCopyPages = 4;   // as many as the copy pass kept on cast1 (2026-12-04): enough for the slope
 constexpr double kPssShare = 0.60;
 constexpr size_t kPageBytes = size_t(kPageEdge) * kPageEdge * 4;
 
@@ -231,6 +235,35 @@ int wf_nt_gl_vram_probe()
         return 2;
     }
     gl_errors();
+
+    // ---- first, in a fresh process: 2048 x 2048 pages with no CPU copy, as PixelMap::Load now fills a slot
+    {
+        const int strip_rows = int((256 * 1024) / (kPageEdge * 4));
+        std::vector<uint8_t> strip(size_t(strip_rows) * kPageEdge * 4);
+        const long pss0 = pss_kb(), avail0 = avail_kb();
+        line("nocopy: edge=%d mib_each=%zu (GPU only) strip_rows=%d baseline_pss_kb=%ld avail_kb=%ld", kPageEdge,
+             kPageBytes >> 20, strip_rows, pss0, avail0);
+        std::vector<GLuint> kept;
+        long avail = avail0;
+        for (int n = 1; n <= kNoCopyPages && max_texture >= kPageEdge; ++n) {
+            std::memset(strip.data(), 0x40 + n, strip.size());
+            GLenum e = GL_NO_ERROR;
+            GLuint t = texture(kPageEdge, strip.data(), strip_rows, e);
+            if (e == GL_NO_ERROR) {
+                sample(program, t);
+                e = gl_errors();
+            }
+            const long pss = pss_kb();
+            avail = avail_kb();
+            line("nocopy: n=%d error=%s pss_kb=%ld (+%ld) avail_kb=%ld (-%ld)", n, gl_error_name(e), pss, pss - pss0,
+                 avail, avail0 - avail);
+            kept.push_back(t);
+            if (e != GL_NO_ERROR) break;
+        }
+        line("nocopy: pages=%zu avail_kib_per_page=%ld", kept.size(), kept.empty() ? 0 : (avail0 - avail) / long(kept.size()));
+        glDeleteTextures(GLsizei(kept.size()), kept.data());
+        glFinish();
+    }
 
     // ---- 2048 x 2048 pages kept, each with its CPU copy
     const long base_pss = pss_kb();
