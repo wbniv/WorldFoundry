@@ -1,0 +1,113 @@
+# Engine: a level with one room keeps its textures in the permanent page
+
+**Status: for review, 2026‑12‑04.** Nothing is built.
+
+Will, 2026‑12‑04, on the Gompa texture plan's ask for a 2048 × 2048 room page: "so we need an engine change :-O. For levels with only 1 room, we can allocate only the PERM VRAM and none of the rooms' VRAM."
+
+This plan gates [the Gompa texture pages](2026-12-04-gompa-rocks-cliffs-wheel.md#texture-pages). It has no visible surface of its own, so it has no mockups: what it changes is where textures live in memory. The pictures it enables are that plan's.
+
+## What happens today
+
+A level's textures are cooked by `textile-rs` into one **room page** per room (`Room0.tga`, `RoomN.tga`) and one **permanent page** (`Perm.tga`) for what every room shares (Gompa's three skies). At run time `VideoMemory` (`wfsource/source/gfx/vmem.cc`) creates its slots when the engine starts, before it knows anything about the level:
+
+- **9 transient slots** (`MAX_TRANSIENT_SLOTS = 9`, raised from 3 for the moon's chunk-streaming grid), each `--vram-slot-width × --vram-slot-height`;
+- **1 permanent slot**, `--vram-perm-width × --vram-perm-height`;
+- a palette slot for each of them.
+
+Each slot is a `PixelMap` (`pixelmap.cc`) whose constructor allocates a CPU buffer of `width × height × 4` bytes. Its GL texture is created on the first load, at the slot's full size, not the loaded texture's size. A texture larger than its slot is a `FatalError` (`texture.cc`, "does not fit its … VRAM slot").
+
+The sizes are command-line options, one set per app:
+
+| Host | Transient slot | Perm slot | VRAM box |
+|---|---|---|---|
+| Desktop `capture.py` | 1024 × 1024 | 1024 × 1024 | 4096 × 2048 |
+| Dream host default (`dream_host.cc`) | 1024 × 1024 | 1024 × 1024 | 2048 × 2048 |
+| Clocks app (`src/clocks/assets/wf_args.txt`) | **2048 × 1024** (Cuckoo Village's page) | 1024 × 1024 | 2048 × 2048 |
+
+So on the TV every clock has nine 2048 × 1024 room slots: about 72 MiB of CPU buffers, in address space at least. A one-room clock fills one of them. For Gompa to get a 2048 × 2048 room page, the Clocks app's slot height would have to double for every clock, and each loaded room texture would double on the GPU with it.
+
+```mermaid
+flowchart LR
+  subgraph today["Today: sizes fixed at start-up, per app"]
+    S["engine start<br/>--vram-slot 2048×1024<br/>--vram-perm 1024×1024"] --> V["VideoMemory<br/>9 room slots + 1 perm slot<br/>allocated now"]
+    V --> L["level load"]
+    L --> R0["Room0.tga → slot 0<br/>(must fit 2048×1024)"]
+    L --> P["Perm.tga → perm slot<br/>(must fit 1024×1024)"]
+  end
+```
+
+## Proposal
+
+**A level with one room has no use for room slots.** Its one room is always resident and so is the perm page, and nothing ever streams. So:
+
+1. **Cook (textile-rs).** When the level has exactly one room, put that room's textures into the **perm page** with the shared ones, and write no room page. The perm page grows to fit, in power-of-two steps up to 2048 × 2048 (4096 × 4096 where the device allows it; see step 4). Multi-room levels cook exactly as today.
+2. **Load (engine).** Size the slots from the level, not from start-up:
+   - The **perm slot** takes the size of the level's cooked perm page, read from its chunk header when the level loads.
+   - **Room slots** are created **lazily**, the first time a room with a non-empty texture page loads, at that page's size. A one-room level therefore allocates none.
+   - `--vram-slot-*` and `--vram-perm-*` stay as **upper limits** and as the defaults for levels cooked before this change. A page larger than the limit, or than the GPU's `GL_MAX_TEXTURE_SIZE`, is still a loud `FatalError`, now naming the level and the page.
+3. **The UV box.** Today texture coordinates are normalised by the VRAM box (`Display::VRAMWidth/Height` in `material.cc`'s `CalcVRAMuv`). Each slot is its own GL texture in the GL build, so the coordinates must be normalised by the **slot's** size instead. I will confirm this, and fix it if needed, as the first step, before anything else changes: a perm page bigger than the box would otherwise sample the wrong pixels.
+4. **Device limits.** Read `GL_MAX_TEXTURE_SIZE` on cast1 (Chromecast HD), the tablet and the Pixel, record it in this plan, and cap the cooked page at the smallest. 2048 is safe on all three; 4096 is to be checked.
+
+```mermaid
+flowchart LR
+  subgraph after["After: sizes come from the level"]
+    C["textile-rs<br/>1 room? → its textures go into Perm.tga"] --> LV["level .iff<br/>Perm 2048×2048, no room page"]
+    LV --> LD["level load"]
+    LD --> PS["perm slot created at 2048×2048<br/>(the page's own size)"]
+    LD -.->|"only if a room has a page"| RS["room slot created lazily<br/>at that page's size"]
+  end
+```
+
+```mermaid
+sequenceDiagram
+  participant E as engine start
+  participant V as VideoMemory
+  participant L as level loader
+  participant G as GPU
+  E->>V: limits only (--vram-slot-*, --vram-perm-*)
+  L->>V: perm page header 2048×2048
+  V->>G: create the perm texture, 2048×2048
+  L->>V: room 0 page? none (one-room level)
+  Note over V,G: no room slot, no room texture
+```
+
+**What it buys Gompa.** All of its textures (the existing atlas, the yak sheet, the flags, the skies and the three new pages) fit one 2048 × 2048 perm page. The cost is one 2048² texture, 16 MiB on the GPU and the same in CPU buffer. Today Gompa holds a 2048 × 1024 room slot (8 MiB) plus a 1024² perm slot (4 MiB) plus the other eight unused room slots. Every other clock with one room gains the same way: no empty room slots, and a perm slot no bigger than its textures.
+
+## Compatibility and risk
+
+- **Multi-room levels** (the moon, SMB, the older games) keep their room pages and their slots, which are now created lazily at their pages' sizes. The moon's 3 × 3 streaming ring still creates its nine slots, once its rooms load.
+- **Old cooked levels** have room pages and a small perm page. They load as before. A level cooked before the change, with a perm page larger than the limit, cannot exist: today's cook would already have failed.
+- **Level switching** in one process (the Clocks chooser, the Aquarium menu): the perm slot and room slots are freed and created again at each level load, not reused at the first level's size. That is the case to test, Gompa ↔ a clock with a small page, both ways, several times.
+- **Memory.** CPU buffers fall a lot on the TV (no unused room slots). GPU textures: one per loaded page, sized to the page.
+- **Asset IDs.** Textures in the perm page already use the perm slot's index (`VideoMemory::PERMANENT_SLOT`) in their packed IDs, so moving the room's textures there is the same path the skies take today.
+
+## Phases
+
+```mermaid
+flowchart LR
+  P0["0. Review"] --> P1["1. UV normalisation<br/>by slot size (check, fix)"]
+  P1 --> P2["2. Lazy, level-sized slots<br/>(engine)"]
+  P2 --> P3["3. textile-rs: one room →<br/>perm page"]
+  P3 --> P4["4. Device limits;<br/>cast1, tablet, Pixel"]
+  P4 --> P5["5. Gompa's texture pages go in<br/>(the other plan)"]
+```
+
+1. **UV normalisation.** Read `CalcVRAMuv` and its callers. Write a desktop test: a level whose perm page is larger than the VRAM box samples named test colours correctly.
+2. **Engine.** `VideoMemory` keeps limits and creates slots on demand at a page's size, freeing them at level unload. `AssetSlot` passes the page size it read. Unit tests in the engine's test suite: one-room level, multi-room level, level switch.
+3. **textile-rs.** Single-room levels pack everything into the perm page (`textile.flags` can force either way). `cargo test`, plus a cooked Gompa that shows no `Room0.tga` and a 2048 × 2048 `Perm.tga`.
+4. **Devices.** `GL_MAX_TEXTURE_SIZE` from each device's engine log. Then the full Clocks pack on cast1: every clock loads, including from the chooser, switching back and forth. Record PSS and fps against today's (gompa17 record: 15.2 ms at the defaults).
+5. **Gompa.** Hand back to the texture plan: three extra pages, all in the perm page.
+
+## Verification
+
+1. Engine unit tests, in the Linux container: the one-room, multi-room and level-switch cases pass, and a page larger than the limit fails loudly.
+2. `cargo test --manifest-path wftools/textile-rs/Cargo.toml`, and a one-room cook writes only `Perm.tga`.
+3. Desktop: the moon (multi-room, streaming) and every clock render as before (captures compared with today's). Gompa with its old textures in the perm page is identical to gompa17.
+4. cast1: the whole Clocks pack loads and switches clocks from the chooser 10 times without a `FatalError`. PSS and fps are recorded and are no worse than today.
+
+## Files
+
+- `wfsource/source/gfx/vmem.{hp,cc}`, `pixelmap.cc`, `material.cc`, `texture.cc`, `wfsource/source/asset/assslot.cc`: the engine.
+- `wftools/textile-rs/src/main.rs` and `config.rs`: the cook.
+- `android/screensaver/src/clocks/assets/wf_args.txt`: the slot sizes become limits; probably unchanged.
+- The engine's tests, `tests/test_dream_host_vram.py`, and a new one-room cook test.
