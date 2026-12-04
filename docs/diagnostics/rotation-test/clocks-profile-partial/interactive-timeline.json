@@ -1,0 +1,696 @@
+[
+  {
+    "seq": 1,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796373987.0814693,
+    "expires": 1796374017.0814693,
+    "result": {
+      "file": "input-frame-001.png",
+      "captured": 1796373988.8537278,
+      "bytes": 115466,
+      "latency": {
+        "queued_to_picked_up": 1.772,
+        "run_seconds": 1.637,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796373998.6454856,
+    "expires": 1796374028.6454856,
+    "result": {
+      "file": "input-frame-002.png",
+      "captured": 1796373998.6977887,
+      "bytes": 117508,
+      "latency": {
+        "queued_to_picked_up": 0.052,
+        "run_seconds": 1.539,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374018.6910024,
+    "expires": 1796374048.6910024,
+    "result": {
+      "file": "input-frame-003.png",
+      "captured": 1796374018.7367845,
+      "bytes": 112465,
+      "latency": {
+        "queued_to_picked_up": 0.046,
+        "run_seconds": 1.755,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374038.6614864,
+    "expires": 1796374068.6614864,
+    "result": {
+      "file": "input-frame-004.png",
+      "captured": 1796374038.7056355,
+      "bytes": 196286,
+      "latency": {
+        "queued_to_picked_up": 0.044,
+        "run_seconds": 1.538,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374058.6675785,
+    "expires": 1796374088.6675785,
+    "result": {
+      "file": "input-frame-005.png",
+      "captured": 1796374058.7082312,
+      "bytes": 213714,
+      "latency": {
+        "queued_to_picked_up": 0.041,
+        "run_seconds": 1.544,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 6,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374078.6738036,
+    "expires": 1796374108.6738036,
+    "result": {
+      "file": "input-frame-006.png",
+      "captured": 1796374078.78866,
+      "bytes": 114570,
+      "latency": {
+        "queued_to_picked_up": 0.115,
+        "run_seconds": 1.438,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 7,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374098.6792061,
+    "expires": 1796374128.6792061,
+    "result": {
+      "file": "input-frame-007.png",
+      "captured": 1796374098.7950137,
+      "bytes": 109716,
+      "latency": {
+        "queued_to_picked_up": 0.116,
+        "run_seconds": 1.629,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 8,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374118.6909177,
+    "expires": 1796374148.6909177,
+    "result": {
+      "file": "input-frame-008.png",
+      "captured": 1796374118.759808,
+      "bytes": 106632,
+      "latency": {
+        "queued_to_picked_up": 0.069,
+        "run_seconds": 1.481,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 9,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374138.6878664,
+    "expires": 1796374168.6878664,
+    "result": {
+      "file": "input-frame-009.png",
+      "captured": 1796374138.734615,
+      "bytes": 95522,
+      "latency": {
+        "queued_to_picked_up": 0.047,
+        "run_seconds": 1.634,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 10,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374158.6953542,
+    "expires": 1796374188.6953542,
+    "result": {
+      "file": "input-frame-010.png",
+      "captured": 1796374158.748873,
+      "bytes": 103810,
+      "latency": {
+        "queued_to_picked_up": 0.054,
+        "run_seconds": 1.676,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 11,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374178.7042181,
+    "expires": 1796374208.7042181,
+    "result": {
+      "file": "input-frame-011.png",
+      "captured": 1796374178.755132,
+      "bytes": 102545,
+      "latency": {
+        "queued_to_picked_up": 0.051,
+        "run_seconds": 1.684,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 12,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374198.7119234,
+    "expires": 1796374228.7119234,
+    "result": {
+      "file": "input-frame-012.png",
+      "captured": 1796374198.7811024,
+      "bytes": 99264,
+      "latency": {
+        "queued_to_picked_up": 0.069,
+        "run_seconds": 1.722,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 13,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374218.7184026,
+    "expires": 1796374248.7184026,
+    "result": {
+      "file": "input-frame-013.png",
+      "captured": 1796374218.7729163,
+      "bytes": 168183,
+      "latency": {
+        "queued_to_picked_up": 0.055,
+        "run_seconds": 2.009,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 14,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374238.7324169,
+    "expires": 1796374268.7324169,
+    "result": {
+      "file": "input-frame-014.png",
+      "captured": 1796374238.7844672,
+      "bytes": 167825,
+      "latency": {
+        "queued_to_picked_up": 0.052,
+        "run_seconds": 1.536,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 15,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374258.7343414,
+    "expires": 1796374288.7343414,
+    "result": {
+      "file": "input-frame-015.png",
+      "captured": 1796374258.8153439,
+      "bytes": 168776,
+      "latency": {
+        "queued_to_picked_up": 0.081,
+        "run_seconds": 1.509,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 16,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374278.736577,
+    "expires": 1796374308.736577,
+    "result": {
+      "file": "input-frame-016.png",
+      "captured": 1796374278.7881923,
+      "bytes": 1718091,
+      "latency": {
+        "queued_to_picked_up": 0.052,
+        "run_seconds": 4.044,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 17,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374298.7517853,
+    "expires": 1796374328.7517853,
+    "result": {
+      "file": "input-frame-017.png",
+      "captured": 1796374298.7829053,
+      "bytes": 1835891,
+      "latency": {
+        "queued_to_picked_up": 0.031,
+        "run_seconds": 3.96,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 18,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374318.759963,
+    "expires": 1796374348.759963,
+    "result": {
+      "file": "input-frame-018.png",
+      "captured": 1796374318.8140268,
+      "bytes": 1621746,
+      "latency": {
+        "queued_to_picked_up": 0.054,
+        "run_seconds": 3.861,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 19,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374338.8761394,
+    "expires": 1796374368.8761394,
+    "result": {
+      "file": "input-frame-019.png",
+      "captured": 1796374338.9349222,
+      "bytes": 570094,
+      "latency": {
+        "queued_to_picked_up": 0.059,
+        "run_seconds": 2.631,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 20,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374358.7627857,
+    "expires": 1796374388.7627857,
+    "result": {
+      "file": "input-frame-020.png",
+      "captured": 1796374358.8071,
+      "bytes": 566766,
+      "latency": {
+        "queued_to_picked_up": 0.044,
+        "run_seconds": 2.704,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 21,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374378.7746873,
+    "expires": 1796374408.7746873,
+    "result": {
+      "file": "input-frame-021.png",
+      "captured": 1796374378.8394632,
+      "bytes": 567330,
+      "latency": {
+        "queued_to_picked_up": 0.065,
+        "run_seconds": 2.612,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 22,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374398.789049,
+    "expires": 1796374428.789049,
+    "result": {
+      "file": "input-frame-022.png",
+      "captured": 1796374398.9140694,
+      "bytes": 159473,
+      "latency": {
+        "queued_to_picked_up": 0.125,
+        "run_seconds": 1.613,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 23,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374418.8001347,
+    "expires": 1796374448.8001347,
+    "result": {
+      "file": "input-frame-023.png",
+      "captured": 1796374418.9229927,
+      "bytes": 144370,
+      "latency": {
+        "queued_to_picked_up": 0.123,
+        "run_seconds": 1.686,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 24,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374438.7922337,
+    "expires": 1796374468.7922337,
+    "result": {
+      "file": "input-frame-024.png",
+      "captured": 1796374438.8398507,
+      "bytes": 93514,
+      "latency": {
+        "queued_to_picked_up": 0.048,
+        "run_seconds": 1.541,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 25,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374458.8108857,
+    "expires": 1796374488.8108857,
+    "result": {
+      "file": "input-frame-025.png",
+      "captured": 1796374458.888899,
+      "bytes": 318275,
+      "latency": {
+        "queued_to_picked_up": 0.078,
+        "run_seconds": 1.847,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 26,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374478.8196218,
+    "expires": 1796374508.8196218,
+    "result": {
+      "file": "input-frame-026.png",
+      "captured": 1796374478.8957825,
+      "bytes": 309391,
+      "latency": {
+        "queued_to_picked_up": 0.076,
+        "run_seconds": 1.858,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 27,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374498.806928,
+    "expires": 1796374528.806928,
+    "result": {
+      "file": "input-frame-027.png",
+      "captured": 1796374498.8620193,
+      "bytes": 269570,
+      "latency": {
+        "queued_to_picked_up": 0.055,
+        "run_seconds": 1.741,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 28,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374518.8128765,
+    "expires": 1796374548.8128765,
+    "result": {
+      "file": "input-frame-028.png",
+      "captured": 1796374518.892816,
+      "bytes": 558143,
+      "latency": {
+        "queued_to_picked_up": 0.08,
+        "run_seconds": 2.637,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 29,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374538.8324163,
+    "expires": 1796374568.8324163,
+    "result": {
+      "file": "input-frame-029.png",
+      "captured": 1796374538.9155471,
+      "bytes": 537152,
+      "latency": {
+        "queued_to_picked_up": 0.083,
+        "run_seconds": 2.78,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 30,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374558.8282773,
+    "expires": 1796374588.8282773,
+    "result": {
+      "file": "input-frame-030.png",
+      "captured": 1796374558.8907654,
+      "bytes": 432200,
+      "latency": {
+        "queued_to_picked_up": 0.062,
+        "run_seconds": 2.996,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 31,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374578.8323562,
+    "expires": 1796374608.8323562,
+    "result": {
+      "file": "input-frame-031.png",
+      "captured": 1796374578.9055161,
+      "bytes": 17853,
+      "latency": {
+        "queued_to_picked_up": 0.073,
+        "run_seconds": 1.692,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 32,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374598.8546302,
+    "expires": 1796374628.8546302,
+    "result": {
+      "file": "input-frame-032.png",
+      "captured": 1796374598.910069,
+      "bytes": 17404,
+      "latency": {
+        "queued_to_picked_up": 0.055,
+        "run_seconds": 1.355,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 33,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374618.8476257,
+    "expires": 1796374648.8476257,
+    "result": {
+      "file": "input-frame-033.png",
+      "captured": 1796374618.8963969,
+      "bytes": 17537,
+      "latency": {
+        "queued_to_picked_up": 0.049,
+        "run_seconds": 1.501,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 34,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374638.8591824,
+    "expires": 1796374668.8591824,
+    "result": {
+      "file": "input-frame-034.png",
+      "captured": 1796374638.9468787,
+      "bytes": 1866220,
+      "latency": {
+        "queued_to_picked_up": 0.088,
+        "run_seconds": 4.994,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 35,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374658.8648896,
+    "expires": 1796374688.8648896,
+    "result": {
+      "file": "input-frame-035.png",
+      "captured": 1796374658.9237528,
+      "bytes": 1860702,
+      "latency": {
+        "queued_to_picked_up": 0.059,
+        "run_seconds": 5.004,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 36,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374678.8813238,
+    "expires": 1796374708.8813238,
+    "result": {
+      "file": "input-frame-036.png",
+      "captured": 1796374678.9462454,
+      "bytes": 2350958,
+      "latency": {
+        "queued_to_picked_up": 0.065,
+        "run_seconds": 5.948,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 37,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374698.8852148,
+    "expires": 1796374728.8852148,
+    "result": {
+      "file": "input-frame-037.png",
+      "captured": 1796374698.955633,
+      "bytes": 1277583,
+      "latency": {
+        "queued_to_picked_up": 0.07,
+        "run_seconds": 3.704,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 38,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796374718.900507,
+    "expires": 1796374748.900507,
+    "result": {
+      "file": "input-frame-038.png",
+      "captured": 1796374718.9425077,
+      "bytes": 1214231,
+      "latency": {
+        "queued_to_picked_up": 0.042,
+        "run_seconds": 3.518,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 39,
+    "kind": "frame",
+    "state": "rejected",
+    "created": 1796374738.8986497,
+    "expires": 1796374768.8986497,
+    "result": {
+      "error": "Private device transport unavailable"
+    }
+  }
+]

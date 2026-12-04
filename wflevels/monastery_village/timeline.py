@@ -678,7 +678,7 @@ def program():
     set_('mday', hr * 60 + mi)
     t, sod, mday = tm, P.var('sod'), P.var('mday')
     set_('nh', prop(None, 'Houses', L.HOUSES_DEFAULT))          # the settings, read once a frame (each read is a call)
-    set_('nw', prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT))
+    set_('nw', mn(mx(prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT), 0), L.PRAYER_WHEELS_MAX))   # a value saved before the maximum fell to 234 is clamped
     set_('wl', prop(None, 'Window lights', 1))
     show = t < SHOW
     in15 = (mi > 14.5) & (mi < 15.5) & (sc < SOLO)
@@ -847,8 +847,8 @@ def program():
     for gi in range(L.FALL_GROUPS):                   # steady opacity (the material's): they flow, never pulse; the
         w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)   # brink hides each wrap
     w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
-    w('WaterWheel', 'b', .06 * t)
-    w('MillWheel', 'b', .06 * t)
+    w('WaterWheel', 'b', -.06 * t)     # -b carries the wheel's east side, under the flume's pour, down: Will saw +b turn it
+    w('MillWheel', 'b', -.06 * t)      # backwards on cast1 (2026-12-04), so a +b turn lifts the east side in the engine
     for cell in (3040, 3041, 3042):
         w('Spray', cell, .85 + .25 * sinr(t / .72))
     w('Spray', 3051, .7)

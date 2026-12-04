@@ -1,0 +1,4 @@
+12-04 20:28:56.063 28642 28667 I DreamRotation: loaded=metronome_forest position=4 count=18 intervalSeconds=60
+12-04 20:30:28.910 29266 29297 I DreamRotation: loaded=metronome_forest position=4 count=18 intervalSeconds=60
+12-04 20:31:29.097 29266 29297 I DreamRotation: loaded=triple_axis_tourbillon position=5 count=18 intervalSeconds=60
+12-04 20:32:29.376 29266 29297 I DreamRotation: loaded=moon_lantern position=6 count=18 intervalSeconds=60

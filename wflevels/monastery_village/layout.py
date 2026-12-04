@@ -274,7 +274,6 @@ KORA = [('KW0', -1.15, 2.4), ('KW1', -1.15, 19.9), ('KN1', 15.95, 19.9), ('KN2',
         ('KE1', 23.4, 11.0), ('KE2', 15.6, 10.6), ('KG', 13.7, 10.55), ('KF', 13.2, 10.0), ('KF2', 1.6, 10.0)]
 #   (round the chorten east of the hall too, so its ring of wheels is on the walker's right)
 CHORTEN = (19.5, 15.3)              # a stupa on the monastery top, east of the hall, ringed by prayer wheels
-CHORTEN_RING = (3.1, 35)            # ring radius (m) and wheels: 35 at 0.56 m (39 before the stair's 28 joined the default)
 for name, x, y in KORA:
     node(name, x, y, COURT_Z)
 for a, b in zip(['TL2'] + [k[0] for k in KORA], [k[0] for k in KORA] + ['CN']):
@@ -488,18 +487,21 @@ STRINGS = [  # x0, y0, z0, x1, y1, z1, sag
 
 # ---- prayer wheels ----------------------------------------------------------------------------------------------------
 # Hand prayer wheels in open galleries: a drum on a spindle at hand height under a little roof, turned clockwise by
-# someone passing with the wheel on their right. The Prayer wheels setting (0-500, default 108, a sacred number: a mala
+# someone passing with the wheel on their right. The Prayer wheels setting (0-234, default 108, a sacred number: a mala
 # has 108 beads) shows the first N slots in this placement order: the gallery along the courtyard's front edge (the row
-# the Still view sees), then the kora round the hall, then the village lanes, nearest the stair first, then the
-# gatehouse ledge. Wheels rest until a villager passes and gives each one a turn.
+# the Still view sees), the stair, then the kora round the hall. Wheels rest until a villager passes and gives each one
+# a turn. Will, 2026-12-04: no ring round the chorten ("remove the prayer wheels in a circle") and the maximum "drop to
+# 228ish": 234 is the whole-run boundary there, so every wheel stands on the monastery top or the stair and the village
+# lanes have none (plan docs/plans/2026-12-04-gompa-rocks-cliffs-wheel.md, section 6).
 WHEEL_SPACING = 0.5
 WHEEL_R = 0.2                     # drum radius; the drum spans 0.55-1.25 m above the floor, its roof 1.6-1.72 m
-PRAYER_WHEELS_MAX, PRAYER_WHEELS_DEFAULT = 500, 108
+PRAYER_WHEELS_MAX, PRAYER_WHEELS_DEFAULT = 234, 108
+DEFAULT_ENDS_IN = 'the kora: behind the hall'      # the one run the default 108 may stop part-way along
 WHEEL_RUNS = [  # name, z, slot line [(x, y)] (or a ring: centre, radius, count), facing (the side the turner stands on)
     ('the courtyard front, outer row', COURT_Z, [(0.25, -0.25), (23.0, -0.25)], (0.0, -1.0)),
     ('the stair, right-hand side going up', None, ('stair',), None),
-    ('the chorten ring', COURT_Z, ('ring', CHORTEN, CHORTEN_RING[0], CHORTEN_RING[1]), None),
-    #   the default, 108, ends here: the front row (45), the stair (28), the chorten ring (35)
+    #   the default, 108, ends 11 wheels into 'the kora: behind the hall': the front row (45), the stair (28), the kora's
+    #   courtyard west edge (15) and hall west wall (9), then 11 of the 30 behind the hall
     ('the kora: courtyard west edge', COURT_Z, [(-0.55, 2.75), (-0.55, 10.35)], (-1.0, 0.0)),
     ('the kora: hall west wall', COURT_Z, [(-0.55, 13.9), (-0.55, 18.9)], (-1.0, 0.0)),
     ('the kora: behind the hall', COURT_Z, [(-0.2, 19.3), (14.9, 19.3)], (0.0, 1.0)),
@@ -736,11 +738,11 @@ CARAVAN_CELLS = (204, 217, 218, 219)          # caravan yaks 1 to 3, the herder
 PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, DIALLIT_CELL, LAMP_CELL0 = 205, 206, 208, 210, 211
 SMOKE_CELLS = (209, 221, 222)
 CLOUD_TRANSLUCENT_CELL, CLOUD_OPAQUE_CELL = 215, 216      # the Cloud sea setting: mist layers and floor, or one opaque sea
-# The cost cut (docs/plans/2026-12-03-gompa-layout-and-paths.md, "Cost cut"): the 500 wheel slots are drawn as static
+# The cost cut (docs/plans/2026-12-03-gompa-layout-and-paths.md, "Cost cut"): the wheel slots are drawn as static
 # meshes, one per chunk of consecutive slots (WHEEL_CHUNKS; the default 108 is a chunk boundary), each shown while the
 # whole chunk is below the setting; the slots of the one part-filled chunk are shown by WHEEL_PARTS movable wheels; and
 # a wheel being turned is covered by one of WHEEL_TURNERS drums (a little wider than the drum), placed on it for its turn.
-WHEEL_CHUNKS = [0, 18, 36, 54, 72, 90, 108] + list(range(128, 500, 20)) + [500]
+WHEEL_CHUNKS = [0, 18, 36, 54, 72, 90, 108] + list(range(128, PRAYER_WHEELS_MAX, 20)) + [PRAYER_WHEELS_MAX]
 WHEEL_PARTS = max(b - a for a, b in zip(WHEEL_CHUNKS, WHEEL_CHUNKS[1:])) - 1     # 19
 WHEEL_TURNERS = (14, 10)                                  # drums for the passes every trip makes, and for a house's own
 WHEEL_CHUNK_CELL0 = 1000                                  # 26 cells: chunk c shows while its last slot is below the setting
@@ -785,10 +787,12 @@ def chimney(k):
 
 # The waterfall pours off the crag on the pillar's front into the mist; the water wheel turns beside it.
 FALL = {'x': 20.6, 'y': -2.45, 'z0': 17.0, 'z1': CLOUD_Z, 'w': 1.5}   # z0 was 12.5: "not tall enough" (Will, 2026-12-04)
-WATERWHEEL = (19.0, -2.42, 9.0, 1.6)          # x, y, z centre, radius; the axle runs along y into the crag. Beside the fall,
-# west of it, so the water pours through the paddles on its east side and drives them down (the director turns it +b,
-# which carries the east side down); its rim and paddles straddle the water's depth. Will, 2026-12-04: "wheel is not
-# lined up with waterfall", then, of the wheel centred in the fall: "it can't be in the center of the waterflow"
+WATERWHEEL = (23.3, -2.5, 7.9, 1.6)           # x, y, z centre, radius (paddle tips at +0.25); the axle runs along y. An
+# overshot wheel (Will, 2026-12-04: "1. A") on a trestle on the crag east of the fall, its paddles clear of the fall,
+# fed over its top by FLUME; it turns -b, which carries its east side (under the pour) down (Will saw +b go backwards). History: beside the fall at x 23 ("not lined up"), centred in it ("it can't be in the
+# center of the waterflow"), west of it with the water through its paddles, then this.
+WHEEL_FOOT = 6.0                              # the crag top the trestle stands on
+FLUME = (20.9, 23.5, -2.72, 10.7, 9.95)       # x where it leaves the fall, x of its lip (past the wheel's top), y, z at each end
 FALL_GROUPS = 3
 # The streaks flow at a steady opacity (Will, 2026-12-04: the fade-in/fade-out per group "looks more like pulsating rather
 # than flowing"). Each moving layer repeats every FALL_SPACING (the front sheet every FALL_SHEET_SPACING) and falls one

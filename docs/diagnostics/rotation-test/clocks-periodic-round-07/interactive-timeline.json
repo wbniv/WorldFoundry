@@ -1,0 +1,110 @@
+[
+  {
+    "seq": 1,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796381763.3271222,
+    "expires": 1796381793.3271222,
+    "result": {
+      "file": "input-frame-001.png",
+      "captured": 1796381763.387077,
+      "bytes": 117235,
+      "latency": {
+        "queued_to_picked_up": 0.06,
+        "run_seconds": 1.579,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796381774.5374093,
+    "expires": 1796381804.5374093,
+    "result": {
+      "file": "input-frame-002.png",
+      "captured": 1796381774.5896957,
+      "bytes": 108534,
+      "latency": {
+        "queued_to_picked_up": 0.052,
+        "run_seconds": 1.635,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796381794.546357,
+    "expires": 1796381824.546357,
+    "result": {
+      "file": "input-frame-003.png",
+      "captured": 1796381794.5843513,
+      "bytes": 106105,
+      "latency": {
+        "queued_to_picked_up": 0.038,
+        "run_seconds": 1.503,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796381814.5424469,
+    "expires": 1796381844.5424469,
+    "result": {
+      "file": "input-frame-004.png",
+      "captured": 1796381814.583845,
+      "bytes": 97622,
+      "latency": {
+        "queued_to_picked_up": 0.041,
+        "run_seconds": 1.531,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796381834.55028,
+    "expires": 1796381864.55028,
+    "result": {
+      "file": "input-frame-005.png",
+      "captured": 1796381834.608087,
+      "bytes": 141829,
+      "latency": {
+        "queued_to_picked_up": 0.058,
+        "run_seconds": 1.686,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 6,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796381854.5685742,
+    "expires": 1796381884.5685742,
+    "result": {
+      "file": "input-frame-006.png",
+      "captured": 1796381854.6124723,
+      "bytes": 104231,
+      "latency": {
+        "queued_to_picked_up": 0.044,
+        "run_seconds": 1.852,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  }
+]

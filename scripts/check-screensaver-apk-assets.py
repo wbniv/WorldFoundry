@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import struct
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,8 +23,30 @@ ASSETS = {
 }
 
 
+def verify_rotation(bundle: bytes, manifest: bytes) -> None:
+    """Require the per-level timer in every level of a rotating bundle."""
+    levels = [line.split('|', 1)[0].strip().split(None, 1)[1]
+              for raw in manifest.decode('utf-8').splitlines()
+              if (line := raw.strip()).startswith('level ')]
+    if len(levels) <= 1:
+        return
+    if len(bundle) < 16 or bundle[:4] != b'GAME' or bundle[8:12] != b'TOC\0':
+        raise ValueError('rotation bundle has an invalid table of contents')
+    toc_size = struct.unpack_from('<I', bundle, 12)[0]
+    if toc_size % 12 or toc_size < 12 * (len(levels) + 1) or 16 + toc_size > len(bundle):
+        raise ValueError('rotation bundle has an invalid table of contents')
+    for index, level in enumerate(levels, 1):
+        tag = bundle[16 + 12 * index:20 + 12 * index]
+        offset, size = struct.unpack_from('<II', bundle, 20 + 12 * index)
+        if tag != b'L4\0\0' or offset + size > len(bundle):
+            raise ValueError(f'rotation bundle has an invalid entry for {level}')
+        if bundle[offset:offset + size].count(b'wf-rotation-tick') < 2:
+            raise ValueError(f'rotation timer missing from {level}')
+
+
 def verify(apk: Path, flavor: str, root: Path = ROOT) -> None:
     with zipfile.ZipFile(apk) as archive:
+        packaged = {}
         for member, source in ASSETS[flavor].items():
             try:
                 actual = archive.read(member)
@@ -31,6 +54,9 @@ def verify(apk: Path, flavor: str, root: Path = ROOT) -> None:
                 raise ValueError(f"{apk}: missing {member}") from error
             if actual != (root / source).read_bytes():
                 raise ValueError(f"{apk}: {member} differs from {source}")
+            packaged[member] = actual
+        if flavor in ('clocks', 'aquarium'):
+            verify_rotation(packaged['assets/cd.iff'], packaged['assets/levels.manifest'])
 
 
 def main() -> None:

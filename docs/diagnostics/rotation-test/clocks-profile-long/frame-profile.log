@@ -1,0 +1,182 @@
+frame-window: start-ns=270710372476958 end-ns=270715385173960
+frame-profile: total frames=87 mean=33.6967 p50=22.1105 p95=77.5375 max=156.4291 cpu-ms
+frame-window: start-ns=270715385173960 end-ns=270720392245504
+frame-profile: total frames=150 mean=21.7840 p50=21.4291 p95=23.7320 max=26.4092 cpu-ms
+frame-window: start-ns=270720392245504 end-ns=270725412393298
+frame-profile: total frames=150 mean=22.1261 p50=21.6563 p95=24.9691 max=28.7634 cpu-ms
+frame-window: start-ns=270725412393298 end-ns=270730418589176
+frame-profile: total frames=150 mean=22.4925 p50=22.3768 p95=24.1763 max=28.7825 cpu-ms
+frame-window: start-ns=270730418589176 end-ns=270735423880095
+frame-profile: total frames=150 mean=22.0954 p50=21.6568 p95=24.7079 max=30.3011 cpu-ms
+frame-window: start-ns=270735423880095 end-ns=270740428054180
+frame-profile: total frames=150 mean=22.2096 p50=21.9032 p95=24.1637 max=28.6628 cpu-ms
+frame-window: start-ns=270740428054180 end-ns=270745433327808
+frame-profile: total frames=150 mean=22.3516 p50=21.8943 p95=26.7206 max=27.8352 cpu-ms
+frame-window: start-ns=270745433327808 end-ns=270750438914060
+frame-profile: total frames=150 mean=22.2065 p50=21.9367 p95=24.0717 max=28.7092 cpu-ms
+frame-window: start-ns=270750438914060 end-ns=270755441462062
+frame-profile: total frames=149 mean=22.9493 p50=22.8298 p95=25.5485 max=27.1325 cpu-ms
+frame-window: start-ns=270755441462062 end-ns=270760465824315
+frame-profile: total frames=151 mean=22.4474 p50=21.8569 p95=26.0967 max=29.5125 cpu-ms
+frame-window: start-ns=270760465824315 end-ns=270765469785317
+frame-profile: total frames=150 mean=22.2677 p50=21.8400 p95=24.1663 max=28.8390 cpu-ms
+frame-window: start-ns=270765469785317 end-ns=270770475395403
+frame-profile: total frames=150 mean=22.0857 p50=21.7717 p95=23.8535 max=27.9979 cpu-ms
+frame-window: start-ns=270770475395403 end-ns=270775484890072
+frame-profile: total frames=201 mean=11.9656 p50=9.7226 p95=22.1601 max=33.0792 cpu-ms
+frame-window: start-ns=270775484890072 end-ns=270780487911866
+frame-profile: total frames=236 mean=9.6652 p50=9.3935 p95=11.7973 max=13.6143 cpu-ms
+frame-window: start-ns=270780487911866 end-ns=270785502957743
+frame-profile: total frames=233 mean=9.8733 p50=9.5296 p95=12.2367 max=14.7096 cpu-ms
+frame-window: start-ns=270785502957743 end-ns=270790515474538
+frame-profile: total frames=229 mean=9.7523 p50=9.5416 p95=11.4310 max=13.9519 cpu-ms
+frame-window: start-ns=270790515474538 end-ns=270795528608540
+frame-profile: total frames=234 mean=9.7425 p50=9.5561 p95=11.5884 max=14.3079 cpu-ms
+frame-window: start-ns=270795528608540 end-ns=270800545159084
+frame-profile: total frames=224 mean=9.9042 p50=9.6742 p95=11.8591 max=14.2205 cpu-ms
+frame-window: start-ns=270800545159084 end-ns=270805548217336
+frame-profile: total frames=236 mean=9.7918 p50=9.5408 p95=11.9910 max=14.0538 cpu-ms
+frame-window: start-ns=270805548217336 end-ns=270810554892839
+frame-profile: total frames=262 mean=9.4979 p50=9.2286 p95=11.1762 max=13.2414 cpu-ms
+frame-window: start-ns=270810554892839 end-ns=270815563573216
+frame-profile: total frames=235 mean=9.7803 p50=9.4905 p95=11.9497 max=14.2544 cpu-ms
+frame-window: start-ns=270815563573216 end-ns=270820581417969
+frame-profile: total frames=234 mean=9.9216 p50=9.7306 p95=11.8796 max=13.1366 cpu-ms
+frame-window: start-ns=270820581417969 end-ns=270825585595763
+frame-profile: total frames=250 mean=9.5207 p50=9.2693 p95=10.7962 max=13.4679 cpu-ms
+frame-window: start-ns=270825585595763 end-ns=270830589125682
+frame-profile: total frames=250 mean=9.6413 p50=9.3545 p95=11.8120 max=13.9355 cpu-ms
+frame-window: start-ns=270830589125682 end-ns=270835592729726
+frame-profile: total frames=199 mean=7.7809 p50=6.3457 p95=11.6970 max=27.7590 cpu-ms
+frame-window: start-ns=270835592729726 end-ns=270840600559895
+frame-profile: total frames=267 mean=6.6412 p50=6.3504 p95=8.1746 max=10.8370 cpu-ms
+frame-window: start-ns=270840600559895 end-ns=270845601459064
+frame-profile: total frames=264 mean=6.6385 p50=6.3986 p95=8.1325 max=9.5677 cpu-ms
+frame-window: start-ns=270845601459064 end-ns=270850610333233
+frame-profile: total frames=254 mean=6.7464 p50=6.6247 p95=8.0863 max=9.8080 cpu-ms
+frame-window: start-ns=270850610333233 end-ns=270855630518860
+frame-profile: total frames=237 mean=6.9857 p50=6.6598 p95=9.1465 max=10.0214 cpu-ms
+frame-window: start-ns=270855630518860 end-ns=270860634471779
+frame-profile: total frames=236 mean=6.9816 p50=6.7123 p95=9.2305 max=10.0463 cpu-ms
+frame-window: start-ns=270860634471779 end-ns=270865640665823
+frame-profile: total frames=273 mean=6.4737 p50=6.3977 p95=7.0526 max=7.8377 cpu-ms
+frame-window: start-ns=270865640665823 end-ns=270870646181201
+frame-profile: total frames=229 mean=7.0310 p50=6.8328 p95=8.8290 max=12.1400 cpu-ms
+frame-window: start-ns=270870646181201 end-ns=270875672609370
+frame-profile: total frames=214 mean=7.4314 p50=7.1352 p95=9.4598 max=12.3565 cpu-ms
+frame-window: start-ns=270875672609370 end-ns=270880697292581
+frame-profile: total frames=231 mean=7.0357 p50=6.7184 p95=9.0115 max=12.1075 cpu-ms
+frame-window: start-ns=270880697292581 end-ns=270885703918250
+frame-profile: total frames=245 mean=6.8307 p50=6.5782 p95=8.4246 max=9.8764 cpu-ms
+frame-window: start-ns=270885703918250 end-ns=270890715579919
+frame-profile: total frames=271 mean=6.5532 p50=6.3227 p95=8.1432 max=11.0149 cpu-ms
+frame-window: start-ns=270890715579919 end-ns=270895732465254
+frame-profile: total frames=222 mean=11.6883 p50=15.1128 p95=16.9019 max=65.1308 cpu-ms
+frame-window: start-ns=270895732465254 end-ns=270900749736423
+frame-profile: total frames=203 mean=16.2850 p50=15.8336 p95=19.4501 max=22.1893 cpu-ms
+frame-window: start-ns=270900749736423 end-ns=270905773246301
+frame-profile: total frames=203 mean=16.3260 p50=15.9049 p95=18.8777 max=25.2691 cpu-ms
+frame-window: start-ns=270905773246301 end-ns=270910792640470
+frame-profile: total frames=207 mean=16.1771 p50=15.7966 p95=18.6732 max=25.4309 cpu-ms
+frame-window: start-ns=270910792640470 end-ns=270915798727306
+frame-profile: total frames=204 mean=16.2057 p50=16.0583 p95=18.0050 max=21.5802 cpu-ms
+frame-window: start-ns=270915798727306 end-ns=270920819558933
+frame-profile: total frames=206 mean=16.1764 p50=15.8796 p95=18.0977 max=22.3836 cpu-ms
+frame-window: start-ns=270920819558933 end-ns=270925846129852
+frame-profile: total frames=203 mean=16.0236 p50=15.6911 p95=17.8897 max=21.8074 cpu-ms
+frame-window: start-ns=270925846129852 end-ns=270930851798646
+frame-profile: total frames=200 mean=16.0097 p50=15.7070 p95=18.3542 max=21.4226 cpu-ms
+frame-window: start-ns=270930851798646 end-ns=270935866642273
+frame-profile: total frames=200 mean=16.0021 p50=15.6760 p95=17.9987 max=21.3836 cpu-ms
+frame-window: start-ns=270935866642273 end-ns=270940881690193
+frame-profile: total frames=198 mean=16.1050 p50=15.7547 p95=18.4298 max=23.3191 cpu-ms
+frame-window: start-ns=270940881690193 end-ns=270945894045278
+frame-profile: total frames=201 mean=15.9544 p50=15.8226 p95=17.1745 max=18.9975 cpu-ms
+frame-window: start-ns=270945894045278 end-ns=270950913251239
+frame-profile: total frames=202 mean=15.9626 p50=15.6907 p95=17.5724 max=21.5907 cpu-ms
+frame-window: start-ns=270950913251239 end-ns=270955932179991
+frame-profile: total frames=220 mean=12.0572 p50=10.0033 p95=16.4782 max=33.2182 cpu-ms
+frame-window: start-ns=270955932179991 end-ns=270960935495827
+frame-profile: total frames=285 mean=9.3884 p50=9.1525 p95=10.6513 max=14.1511 cpu-ms
+frame-window: start-ns=270960935495827 end-ns=270965940081371
+frame-profile: total frames=284 mean=9.4150 p50=9.1368 p95=10.9471 max=15.4934 cpu-ms
+frame-window: start-ns=270965940081371 end-ns=270970944622540
+frame-profile: total frames=289 mean=9.2125 p50=9.0806 p95=10.2487 max=12.8607 cpu-ms
+frame-window: start-ns=270970944622540 end-ns=270975973587918
+frame-profile: total frames=282 mean=9.3249 p50=9.1411 p95=10.6202 max=15.1815 cpu-ms
+frame-window: start-ns=270975973587918 end-ns=270980975862670
+frame-profile: total frames=280 mean=9.4143 p50=9.2009 p95=10.8508 max=13.2400 cpu-ms
+frame-window: start-ns=270980975862670 end-ns=270985978658881
+frame-profile: total frames=281 mean=9.2974 p50=9.0961 p95=10.8995 max=13.6448 cpu-ms
+frame-window: start-ns=270985978658881 end-ns=270990990175091
+frame-profile: total frames=280 mean=9.3646 p50=9.1840 p95=10.7878 max=13.2869 cpu-ms
+frame-window: start-ns=270990990175091 end-ns=270996004604844
+frame-profile: total frames=279 mean=9.3886 p50=9.1751 p95=10.8229 max=13.2795 cpu-ms
+frame-window: start-ns=270996004604844 end-ns=271001008784388
+frame-profile: total frames=286 mean=9.1757 p50=9.0655 p95=9.8200 max=12.8361 cpu-ms
+frame-window: start-ns=271001008784388 end-ns=271006013937682
+frame-profile: total frames=273 mean=9.4118 p50=9.2606 p95=10.6794 max=13.0509 cpu-ms
+frame-window: start-ns=271006013937682 end-ns=271011036725184
+frame-profile: total frames=275 mean=9.3614 p50=9.1831 p95=10.6355 max=14.5451 cpu-ms
+frame-window: start-ns=271011036725184 end-ns=271016036910853
+frame-profile: total frames=273 mean=6.0707 p50=4.0834 p95=10.1527 max=11.9042 cpu-ms
+frame-window: start-ns=271016036910853 end-ns=271021041504522
+frame-profile: total frames=300 mean=3.8697 p50=3.8248 p95=4.6523 max=5.4322 cpu-ms
+frame-window: start-ns=271021041504522 end-ns=271026047716691
+frame-profile: total frames=300 mean=3.7742 p50=3.6803 p95=4.8688 max=5.3281 cpu-ms
+frame-window: start-ns=271026047716691 end-ns=271031053468819
+frame-profile: total frames=299 mean=3.9484 p50=3.8747 p95=4.9442 max=5.4702 cpu-ms
+frame-window: start-ns=271031053468819 end-ns=271036056335238
+frame-profile: total frames=299 mean=3.8209 p50=3.7152 p95=4.8276 max=5.5070 cpu-ms
+frame-window: start-ns=271036056335238 end-ns=271041062258990
+frame-profile: total frames=300 mean=3.9235 p50=3.8459 p95=4.9290 max=5.2620 cpu-ms
+frame-window: start-ns=271041062258990 end-ns=271046067379534
+frame-profile: total frames=299 mean=3.7907 p50=3.6980 p95=4.8395 max=6.8753 cpu-ms
+frame-window: start-ns=271046067379534 end-ns=271051072302662
+frame-profile: total frames=300 mean=3.4115 p50=3.3519 p95=3.9047 max=4.9612 cpu-ms
+frame-window: start-ns=271051072302662 end-ns=271056075865997
+frame-profile: total frames=300 mean=3.6657 p50=3.5569 p95=4.4825 max=6.2897 cpu-ms
+frame-window: start-ns=271056075865997 end-ns=271061082576750
+frame-profile: total frames=300 mean=3.5518 p50=3.4839 p95=4.4305 max=4.7633 cpu-ms
+frame-window: start-ns=271061082576750 end-ns=271066086914669
+frame-profile: total frames=300 mean=3.6244 p50=3.5368 p95=4.4882 max=4.7831 cpu-ms
+frame-window: start-ns=271066086914669 end-ns=271071091245713
+frame-profile: total frames=300 mean=3.6245 p50=3.5443 p95=4.4808 max=5.2358 cpu-ms
+frame-window: start-ns=271071091245713 end-ns=271076097161424
+frame-profile: total frames=285 mean=4.0012 p50=3.9027 p95=4.8435 max=14.7680 cpu-ms
+frame-window: start-ns=271076097161424 end-ns=271081106116843
+frame-profile: total frames=300 mean=4.1728 p50=4.1106 p95=4.9057 max=6.0922 cpu-ms
+frame-window: start-ns=271081106116843 end-ns=271086109172928
+frame-profile: total frames=300 mean=4.2418 p50=4.1773 p95=4.9502 max=5.7237 cpu-ms
+frame-window: start-ns=271086109172928 end-ns=271091115282139
+frame-profile: total frames=300 mean=4.2563 p50=4.1752 p95=5.4715 max=6.8214 cpu-ms
+frame-window: start-ns=271091115282139 end-ns=271096119540767
+frame-profile: total frames=300 mean=4.2545 p50=4.1956 p95=5.0580 max=5.6622 cpu-ms
+frame-window: start-ns=271096119540767 end-ns=271101124717061
+frame-profile: total frames=300 mean=4.2314 p50=4.2140 p95=4.8948 max=5.9430 cpu-ms
+frame-window: start-ns=271101124717061 end-ns=271106129854980
+frame-profile: total frames=300 mean=4.1782 p50=4.0824 p95=5.0115 max=5.7702 cpu-ms
+frame-window: start-ns=271106129854980 end-ns=271111133089357
+frame-profile: total frames=300 mean=4.2693 p50=4.1991 p95=5.4792 max=5.7418 cpu-ms
+frame-window: start-ns=271111133089357 end-ns=271116138115609
+frame-profile: total frames=300 mean=4.2115 p50=4.1218 p95=5.2454 max=5.8885 cpu-ms
+frame-window: start-ns=271116138115609 end-ns=271121143545695
+frame-profile: total frames=300 mean=4.2423 p50=4.2040 p95=4.9827 max=5.6625 cpu-ms
+frame-window: start-ns=271121143545695 end-ns=271126151620614
+frame-profile: total frames=300 mean=4.2507 p50=4.1415 p95=5.2723 max=6.2225 cpu-ms
+frame-window: start-ns=271126151620614 end-ns=271131152395783
+frame-profile: total frames=300 mean=4.2322 p50=4.1080 p95=5.0544 max=5.9515 cpu-ms
+frame-window: start-ns=271131152395783 end-ns=271136168614077
+frame-profile: total frames=258 mean=9.0195 p50=4.5112 p95=16.5247 max=27.4749 cpu-ms
+frame-window: start-ns=271136168614077 end-ns=271141187513496
+frame-profile: total frames=248 mean=15.1615 p50=14.9285 p95=17.9275 max=26.3997 cpu-ms
+frame-window: start-ns=271141187513496 end-ns=271146194667874
+frame-profile: total frames=253 mean=15.0933 p50=14.9432 p95=16.7529 max=20.2365 cpu-ms
+frame-window: start-ns=271146194667874 end-ns=271151198017376
+frame-profile: total frames=249 mean=15.2012 p50=14.8948 p95=18.1429 max=21.8119 cpu-ms
+frame-window: start-ns=271151198017376 end-ns=271156208117837
+frame-profile: total frames=250 mean=15.2104 p50=14.9436 p95=18.2984 max=21.2867 cpu-ms
+frame-window: start-ns=271156208117837 end-ns=271161217997631
+frame-profile: total frames=249 mean=15.1906 p50=14.9608 p95=17.7816 max=21.2744 cpu-ms
+frame-window: start-ns=271161217997631 end-ns=271166231057633
+frame-profile: total frames=247 mean=15.1796 p50=14.9295 p95=17.9101 max=21.1799 cpu-ms

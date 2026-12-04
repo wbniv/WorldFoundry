@@ -1,0 +1,8 @@
+12-04 20:01:28.347 23619 23642 I DreamRotation: loaded=cuckoo_village position=15 count=18 intervalSeconds=60
+12-04 20:02:28.602 23619 23642 I DreamRotation: loaded=tide_harbour position=16 count=18 intervalSeconds=60
+12-04 20:03:29.357 23619 23642 I DreamRotation: loaded=lantern_bridge position=17 count=18 intervalSeconds=60
+12-04 20:04:29.678 23619 23642 I DreamRotation: loaded=hour_tree position=0 count=18 intervalSeconds=60
+12-04 20:05:29.880 23619 23642 I DreamRotation: loaded=tide_harbour position=1 count=18 intervalSeconds=60
+12-04 20:06:30.139 23619 23642 I DreamRotation: loaded=anamorphic_shards position=2 count=18 intervalSeconds=60
+12-04 20:07:30.423 23619 23642 I DreamRotation: loaded=mirror_haze position=3 count=18 intervalSeconds=60
+12-04 20:08:30.692 23619 23642 I DreamRotation: loaded=metronome_forest position=4 count=18 intervalSeconds=60

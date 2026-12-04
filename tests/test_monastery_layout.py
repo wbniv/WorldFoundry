@@ -46,7 +46,7 @@ def test_the_first_fifteen_checks_pass_on_the_levels_own_layout(mockup, scene):
 def test_the_show_keeps_the_dial_and_dancers_in_clear_sight(mockup, scene):
     """Will, 2026-12-03: "have we verified that the clock and dancers are visible (mostly closely)? last time the view was
     too far away AND obstructed by the prayer wheels". Every 0.5 s of the hour show (10:00 and 12:00) and the solos at :30
-    and :45, with Prayer wheels at 500 and Houses at 24: no solid (a prayer wheel, the kora's included, a flag pole, a house,
+    and :45, with Prayer wheels at their maximum (234) and Houses at 24: no solid (a prayer wheel, the kora's included, a flag pole, a house,
     a parapet, the rock) crosses the line from the show camera to the dial centre or to a dancer's head or chest (or the
     drummer's or cymbalist's head), and each is large enough whenever anyone performs: the plan's floor was the dial 10 %
     and a dancer 5 % at its closest, 3 % at its farthest; since the hour show's pull-back ends at the raised view over the
@@ -215,7 +215,7 @@ def test_settings_switch_whole_sites_and_nothing_moves():
 def test_wheel_slots_show_exactly_below_the_setting():
     """The cost-cut cell scheme: whole chunks (L.WHEEL_CHUNKS) as static meshes, the part-filled chunk's slots as
     movable wheels; slot k is shown exactly while k < setting, and no slot is drawn twice."""
-    for n in (0, 1, 17, 18, 19, 107, 108, 109, 127, 128, 250, 487, 488, 499, 500):
+    for n in (0, 1, 17, 18, 19, 107, 108, 109, 127, 128, 187, 188, 227, 228, 229, 233, 234):
         w, cells = tl.frame(12, 7, 0, wheels=n)
         shown, turning = tl.wheel_state((w, cells))
         assert shown == set(range(n)), (n, sorted(shown ^ set(range(n)))[:5])

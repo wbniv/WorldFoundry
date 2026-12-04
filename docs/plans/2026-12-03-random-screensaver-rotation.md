@@ -199,6 +199,13 @@ Because the longer capture began partway through a saved shuffle, it did not
 prove all 18 entries before rollover; the interruption frames do not prove the
 exact saved queue position. Corrected Aquarium returned to Jellyfish after
 Home and a delayed idle restart (J‑f17473072f20 and J‑034993b63353).
+A later run confirmed Aquarium restored Lionfish at the same saved position 7
+of 12 and then advanced through positions 8, 9 and 10 (J‑ac153644da31).
+A subsequent cast1 test of the newer installed Clocks APK restored Cuckoo
+Village at the same saved queue position, 15 of 18, after Home and idle restart
+(J‑66125d8f514b). That session did not advance during the next approximately
+83 seconds; its installed APK has not yet been inspected, so this is a possible
+rotation regression, not a diagnosis of its cause.
 On cast1, pinned Aquarium stayed on Clownfish and pinned Clocks stayed on
 Cloudgate Gompa for over two minutes. A single-entry Aquarium test fixture
 also displayed moving Clownfish for over two minutes. A single-entry Clocks
@@ -210,6 +217,17 @@ sampled tanks; render CPU time was the largest measured component. Separate
 cast1 one-level launcher profiles measured Clocks at 29.97–57.98 FPS across
 three sampled levels. Details,
 limitations and evidence are in the [sweep record](../../diagnostics/rotation-test/README.md).
+An instrumented Dream also produced ten bounded FPS-log collections alongside
+the scene captures. The samples ranged from 7.37 to 60.06 engine FPS; a
+20-minute capture gap means this evidence does not prove a continuous shuffle.
+The slowest window straddled a transition; four windows after the load marker
+for Cuckoo Village measured 20.10–23.49 engine FPS on cast1.
+A subsequent 580-second instrumented run recorded seven further transitions,
+including a non-repeating shuffle boundary, with 91 isolated five-second
+engine FPS windows (J‑88132683dd0a). A subsequent current-source release build
+passed packaged timer checks, was installed on cast1 and advanced through two
+Dream transitions (J‑f5566938d0dd). See the sweep record for hashes, timing
+method and limits.
 On cast1, the original chooser could not reach the interval controls with a
 remote. The shared chooser focus fix passed increase, decrease and return to
 the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).
@@ -223,11 +241,13 @@ Saved values take precedence over the one-minute default.
 
 ### Pending verification
 
-- Verify a complete 18-clock shuffle and its boundary, and the exact persisted
-  queue position on interruption. Capture FPS during the Clocks Dream rotation;
-  the existing profiles are separate one-level measurements.
-- Verify no same-level reload in either single-entry case. Check subsequent
-  Aquarium queue order after its observed same-tank resume.
+- Verify a complete 18-clock shuffle and its boundary on the current release
+  build. The Dream FPS samples are intermittent and do not cover every scene.
+- Verify no same-level reload in either single-entry case.
+- Complete pinned, single-entry and touch dismissal checks on a touch device.
+  The tablet reconnected and reported the Dream service running while charging,
+  but the trigger's screenshot showed the launcher and the connection dropped;
+  its original settings were restored. See the sweep record for the jobs.
 - Complete the queued cast2 installs after recovery and verify the builds there.
 - Investigate the confirmed low cast1 Aquarium frame rates if performance work
   is requested; the profiles do not isolate the underlying cause.
