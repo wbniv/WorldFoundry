@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/5702a4676) | Document screensaver rotation verification |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a915ca9c6) | Rotate random screensaver levels through saved shuffle |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf0e03f0d) | Plan persisted random screensaver rotation |
 
 <!--history-meta v1
+5702a4676	author	Will Norris
+5702a4676	added	17
+5702a4676	deleted	3
+5702a4676	files	1
 1e502e8a6	author	Will Norris
 1e502e8a6	added	30
 1e502e8a6	deleted	11

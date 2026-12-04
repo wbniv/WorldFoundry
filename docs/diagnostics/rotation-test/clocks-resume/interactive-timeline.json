@@ -1,0 +1,137 @@
+[
+  {
+    "seq": 1,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796360300.6069715,
+    "expires": 1796360330.6069715,
+    "result": {
+      "file": "input-frame-001.png",
+      "captured": 1796360300.7127702,
+      "bytes": 107433,
+      "latency": {
+        "queued_to_picked_up": 0.106,
+        "run_seconds": 2.12,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "tap",
+    "state": "applied",
+    "created": 1796360323.0136948,
+    "expires": 1796360353.0136948,
+    "result": {
+      "key": "HOME",
+      "action": "tap",
+      "latency": {
+        "queued_to_picked_up": 0.084,
+        "run_seconds": 0.653,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796360330.2340484,
+    "expires": 1796360360.2340484,
+    "result": {
+      "file": "input-frame-003.png",
+      "captured": 1796360330.3124242,
+      "bytes": 2473025,
+      "latency": {
+        "queued_to_picked_up": 0.078,
+        "run_seconds": 6.148,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796360353.9509695,
+    "expires": 1796360383.9509695,
+    "result": {
+      "file": "input-frame-004.png",
+      "captured": 1796360354.0560372,
+      "bytes": 1278299,
+      "latency": {
+        "queued_to_picked_up": 0.105,
+        "run_seconds": 4.195,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796360378.4230244,
+    "expires": 1796360408.4230244,
+    "result": {
+      "file": "input-frame-005.png",
+      "captured": 1796360378.6439607,
+      "bytes": 1442385,
+      "latency": {
+        "queued_to_picked_up": 0.221,
+        "run_seconds": 5.362,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 6,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796360403.0738869,
+    "expires": 1796360433.0738869,
+    "result": {
+      "file": "input-frame-006.png",
+      "captured": 1796360403.2333076,
+      "bytes": 35654,
+      "latency": {
+        "queued_to_picked_up": 0.159,
+        "run_seconds": 1.723,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 7,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796360426.6814446,
+    "expires": 1796360456.6814446,
+    "result": {
+      "file": "input-frame-007.png",
+      "captured": 1796360426.733769,
+      "bytes": 36324,
+      "latency": {
+        "queued_to_picked_up": 0.052,
+        "run_seconds": 1.748,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 8,
+    "kind": "frame",
+    "state": "rejected",
+    "created": 1796360450.5971048,
+    "expires": 1796360480.5971048,
+    "result": {
+      "error": "Owner cancelled execution"
+    }
+  }
+]
