@@ -460,12 +460,13 @@ for n in range(1, 25):
     platform(f'Building{n:02}', g)
     if full_art and n not in (5, 20, 23) and str(n) in WINDOWS:
         # Building detail (one Level Settings checkbox): shallow frames, reveals and sills around the painted windows
-        rects = fronts.window_rects(n, w, h, WINDOWS[str(n)])
+        shapes = fronts.window_shapes(n, w, h, WINDOWS[str(n)])
+        rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
         frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
                  tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))
         dg = Geo()
         at = lambda pts: [(x + px, y + py, z + pz) for px, py, pz in pts]
-        for pts, outward in fronts.relief(rects, -d / 2):
+        for pts, outward in fronts.relief(rects, -d / 2, lancets):
             dg.face(at(pts), frame, outward=outward)
         # Phase 3 landmarks, in the same actor so the one checkbox switches them with the relief
         extra = {'skirt': hexrgb('#7a2a2a'), 'cream': hexrgb('#e8d9b8'), 'hood': hexrgb('#3d4a68'), 'slate': hexrgb('#3d4a68'),

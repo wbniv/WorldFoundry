@@ -463,40 +463,90 @@ def medallion_z(n: int, W: float, wall_h: float) -> float:
 RELIEF_DEPTH, RELIEF_FRAME = 0.07, 0.06
 
 
-def window_rects(n: int, W: float, wall_h: float, table) -> List[Tuple[float, float, float, float]]:
-    """World (x0, x1, z0, z1) of each window of door n that sits on the wall and has a believable size."""
+# Doors whose glazing is lancet-headed (a pointed arch): the relief follows the point instead of boxing it in. Day 13's art is
+# gothic, every window a lancet except the two flat-topped door leaves, which are listed by their (u0, v0) in windows.json.
+LANCET = {13: {'skip': ((0.4299, 0.758), (0.5064, 0.758))}}
+LANCET_RISE, LANCET_RISE_MAX = 0.6, 0.55            # the arch rises 0.6 of the window's width, but never over 0.55 of its height
+
+
+def window_shapes(n: int, W: float, wall_h: float, table):
+    """(rect, lancet) for each window of door n that sits on the wall and has a believable size; rect is (x0, x1, z0, z1) in
+    world metres and lancet says the head is a pointed arch."""
+    skip = LANCET.get(n, {}).get('skip', ())
     out = []
     for u0, v0, u1, v1 in table:
         x0, x1 = (u0 - .5) * W, (u1 - .5) * W
         z1, z0 = z_of_v(n, W, wall_h, v0), z_of_v(n, W, wall_h, v1)
         if z0 < 0.15 or z1 > wall_h - 0.1 or not (0.3 <= x1 - x0 <= 2.4) or not (0.4 <= z1 - z0 <= 3.2):
             continue
-        out.append((x0, x1, z0, z1))
+        out.append(((x0, x1, z0, z1), n in LANCET and (u0, v0) not in skip))
     return out
 
 
-def relief(rects, fy: float):
-    """Faces (points, outward) of a shallow frame, reveal and sill around each rectangle, on the front plane y = fy."""
+def window_rects(n: int, W: float, wall_h: float, table) -> List[Tuple[float, float, float, float]]:
+    """World (x0, x1, z0, z1) of each window of door n that sits on the wall and has a believable size."""
+    return [rect for rect, _ in window_shapes(n, W, wall_h, table)]
+
+
+def _lancet_faces(x0, x1, z0, z1, y0, y1, f):
+    """Faces (points, outward) of the frame, reveal and head of a pointed window: the frame follows the two arcs of the arch
+    (each drawn as one straight slope) from the springing line to the apex."""
+    rise = min(LANCET_RISE * (x1 - x0), LANCET_RISE_MAX * (z1 - z0))
+    zs, xm = z1 - rise, (x0 + x1) / 2
+    s = rise / (xm - x0)                                  # slope of the left arc; the right one mirrors it
+    c = math.hypot(1.0, s)
+    X0, X1, Z0 = x0 - f, x1 + f, z0 - f
+    zA = zs + f * (c - s)                                 # where the outer slope meets the outer side of the frame
+    Zt = z1 + f * c                                       # the outer apex
+    faces = []
+    q = lambda pts, out: faces.append((pts, out))
+    ln, rn = (-s, 0, 1), (s, 0, 1)                         # the outward normals of the left and right outer slopes
+    # the frame ring seen from the front
+    q([(X0, y0, Z0), (X1, y0, Z0), (X1, y0, z0), (X0, y0, z0)], (0, -1, 0))                # bottom bar
+    q([(X0, y0, z0), (x0, y0, z0), (x0, y0, zs), (X0, y0, zA)], (0, -1, 0))                # left bar
+    q([(x1, y0, z0), (X1, y0, z0), (X1, y0, zA), (x1, y0, zs)], (0, -1, 0))                # right bar
+    q([(X0, y0, zA), (x0, y0, zs), (xm, y0, z1), (xm, y0, Zt)], (0, -1, 0))                # left head
+    q([(x1, y0, zs), (X1, y0, zA), (xm, y0, Zt), (xm, y0, z1)], (0, -1, 0))                # right head
+    # the outside of the frame
+    q([(X0, y0, Z0), (X0, y1, Z0), (X0, y1, zA), (X0, y0, zA)], (-1, 0, 0))
+    q([(X1, y0, Z0), (X1, y0, zA), (X1, y1, zA), (X1, y1, Z0)], (1, 0, 0))
+    q([(X0, y0, zA), (X0, y1, zA), (xm, y1, Zt), (xm, y0, Zt)], ln)
+    q([(X1, y0, zA), (xm, y0, Zt), (xm, y1, Zt), (X1, y1, zA)], rn)
+    # the reveal: the inside faces of the opening
+    q([(x0, y0, z0), (x0, y0, zs), (x0, y1, zs), (x0, y1, z0)], (1, 0, 0))
+    q([(x1, y0, z0), (x1, y1, z0), (x1, y1, zs), (x1, y0, zs)], (-1, 0, 0))
+    q([(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], (0, 0, 1))
+    q([(x0, y0, zs), (x0, y1, zs), (xm, y1, z1), (xm, y0, z1)], (s, 0, -1))                # under the left arc
+    q([(x1, y0, zs), (xm, y0, z1), (xm, y1, z1), (x1, y1, zs)], (-s, 0, -1))               # under the right arc
+    return faces
+
+
+def relief(rects, fy: float, lancet=()):
+    """Faces (points, outward) of a shallow frame, reveal and sill around each rectangle, on the front plane y = fy. Where
+    lancet (window_shapes) is true for a window, its frame and reveal follow a pointed head instead of boxing it in."""
     t, f = RELIEF_DEPTH, RELIEF_FRAME
     y0, y1 = fy - t, fy                               # the front of the relief and the wall
     faces = []
-    for x0, x1, z0, z1 in rects:
+    for i, (x0, x1, z0, z1) in enumerate(rects):
         q = lambda pts, out: faces.append((pts, out))
         X0, X1, Z0, Z1 = x0 - f, x1 + f, z0 - f, z1 + f
-        # the frame ring, seen from the front
-        q([(X0, y0, z1), (X1, y0, z1), (X1, y0, Z1), (X0, y0, Z1)], (0, -1, 0))        # top bar
-        q([(X0, y0, Z0), (X1, y0, Z0), (X1, y0, z0), (X0, y0, z0)], (0, -1, 0))        # bottom bar
-        q([(X0, y0, z0), (x0, y0, z0), (x0, y0, z1), (X0, y0, z1)], (0, -1, 0))        # left bar
-        q([(x1, y0, z0), (X1, y0, z0), (X1, y0, z1), (x1, y0, z1)], (0, -1, 0))        # right bar
-        # the outside of the frame
-        q([(X0, y0, Z1), (X1, y0, Z1), (X1, y1, Z1), (X0, y1, Z1)], (0, 0, 1))
-        q([(X0, y0, Z0), (X0, y1, Z0), (X0, y1, Z1), (X0, y0, Z1)], (-1, 0, 0))
-        q([(X1, y0, Z0), (X1, y0, Z1), (X1, y1, Z1), (X1, y1, Z0)], (1, 0, 0))
-        # the reveal: the inside faces of the opening
-        q([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, -1))
-        q([(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], (0, 0, 1))
-        q([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], (1, 0, 0))
-        q([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], (-1, 0, 0))
+        if i < len(lancet) and lancet[i]:
+            faces += _lancet_faces(x0, x1, z0, z1, y0, y1, f)
+        else:
+            # the frame ring, seen from the front
+            q([(X0, y0, z1), (X1, y0, z1), (X1, y0, Z1), (X0, y0, Z1)], (0, -1, 0))        # top bar
+            q([(X0, y0, Z0), (X1, y0, Z0), (X1, y0, z0), (X0, y0, z0)], (0, -1, 0))        # bottom bar
+            q([(X0, y0, z0), (x0, y0, z0), (x0, y0, z1), (X0, y0, z1)], (0, -1, 0))        # left bar
+            q([(x1, y0, z0), (X1, y0, z0), (X1, y0, z1), (x1, y0, z1)], (0, -1, 0))        # right bar
+            # the outside of the frame
+            q([(X0, y0, Z1), (X1, y0, Z1), (X1, y1, Z1), (X0, y1, Z1)], (0, 0, 1))
+            q([(X0, y0, Z0), (X0, y1, Z0), (X0, y1, Z1), (X0, y0, Z1)], (-1, 0, 0))
+            q([(X1, y0, Z0), (X1, y0, Z1), (X1, y1, Z1), (X1, y1, Z0)], (1, 0, 0))
+            # the reveal: the inside faces of the opening
+            q([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, -1))
+            q([(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], (0, 0, 1))
+            q([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], (1, 0, 0))
+            q([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], (-1, 0, 0))
         # the sill: a slab below the frame that projects a little further
         sx0, sx1, sz0, sz1, sy = X0 - 0.08, X1 + 0.08, Z0 - 0.07, Z0, fy - 0.12
         q([(sx0, sy, sz0), (sx1, sy, sz0), (sx1, sy, sz1), (sx0, sy, sz1)], (0, -1, 0))

@@ -85,6 +85,29 @@ def test_window_relief_stays_shallow_on_the_wall_and_inside_the_budget():
     assert 5000 <= total <= 11000, total          # the plan's budget for window relief is about 10 000 triangles
 
 
+def test_day_thirteens_windows_have_pointed_frames_inside_the_boxed_ones():
+    import json
+    table = json.loads((ROOT / 'wflevels/advent_24_buildings/windows.json').read_text())
+    w, d, h, _ = L.BODY[13]
+    shapes = fronts.window_shapes(13, w, h, table['13'])
+    rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
+    assert sum(lancets) >= 20 and not all(lancets), 'the lancets are pointed, the two door leaves stay flat-topped'
+    w12, _, h12, _ = L.BODY[12]
+    other = fronts.window_shapes(12, w12, h12, table['12'])
+    assert not any(lc for _, lc in other), 'only the gothic front has lancets'
+    boxed = fronts.relief(rects, -d / 2)
+    pointed = fronts.relief(rects, -d / 2, lancets)
+    assert len(boxed) < len(pointed) <= len(boxed) + 4 * len(rects)
+    assert all(-d / 2 - 0.13 <= y <= -d / 2 + 1e-9 for pts, _ in pointed for _, y, _ in pts)
+    # the frame never rises above the boxed frame's top, so it stays on the wall and clear of the roof
+    top = max(z1 for _, _, _, z1 in rects) + fronts.RELIEF_FRAME * 1.6
+    assert max(z for pts, _ in pointed for _, _, z in pts) <= top
+    for (x0, x1, z0, z1), lc in shapes:
+        if lc:
+            apex = [pts for pts, _ in fronts.relief([(x0, x1, z0, z1)], -d / 2, [True]) if any(abs(px - (x0 + x1) / 2) < 1e-9 and pz > z1 for px, _, pz in pts)]
+            assert apex, 'every pointed window has a head that meets at its centre line'
+
+
 def test_phase_three_landmarks_are_small_shallow_and_on_their_walls():
     w, d, h, _ = L.BODY[10]
     tex, plain = fronts.awning(w, h, -d / 2)
