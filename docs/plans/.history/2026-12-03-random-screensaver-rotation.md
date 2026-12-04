@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e75edf2df) | Identify slow Dream frame samples |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f20cee771) | Record tablet Dream test retry |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/564f8ec11) | Record screensaver Dream frame rates |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/30bbcd2be) | Fix TV screensaver interval navigation |
@@ -10,6 +11,10 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf0e03f0d) | Plan persisted random screensaver rotation |
 
 <!--history-meta v1
+e75edf2df	author	Will Norris
+e75edf2df	added	2
+e75edf2df	deleted	0
+e75edf2df	files	1
 f20cee771	author	Will Norris
 f20cee771	added	4
 f20cee771	deleted	0

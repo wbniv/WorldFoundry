@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/0c21197db) | Record clock capture gap |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/4ad2e5b72) | Attribute Dream FPS windows to clocks |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e75edf2df) | Identify slow Dream frame samples |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/44c8d0874) | Document clock animation observations |
@@ -14,6 +15,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+0c21197db	author	Will Norris
+0c21197db	added	2
+0c21197db	deleted	0
+0c21197db	files	1
 4ad2e5b72	author	Will Norris
 4ad2e5b72	added	4
 4ad2e5b72	deleted	0

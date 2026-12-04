@@ -199,6 +199,11 @@ Because the longer capture began partway through a saved shuffle, it did not
 prove all 18 entries before rollover; the interruption frames do not prove the
 exact saved queue position. Corrected Aquarium returned to Jellyfish after
 Home and a delayed idle restart (J‑f17473072f20 and J‑034993b63353).
+A subsequent cast1 test of the newer installed Clocks APK restored Cuckoo
+Village at the same saved queue position, 15 of 18, after Home and idle restart
+(J‑66125d8f514b). That session did not advance during the next approximately
+83 seconds; its installed APK has not yet been inspected, so this is a possible
+rotation regression, not a diagnosis of its cause.
 On cast1, pinned Aquarium stayed on Clownfish and pinned Clocks stayed on
 Cloudgate Gompa for over two minutes. A single-entry Aquarium test fixture
 also displayed moving Clownfish for over two minutes. A single-entry Clocks
@@ -228,9 +233,9 @@ Saved values take precedence over the one-minute default.
 
 ### Pending verification
 
-- Verify a complete 18-clock shuffle and its boundary, and the exact persisted
-  queue position on interruption. The Dream FPS samples are intermittent and
-  do not cover every scene.
+- Verify a complete 18-clock shuffle and its boundary, and investigate the
+  newer installed build's failure to advance after the resumed scene. The Dream
+  FPS samples are intermittent and do not cover every scene.
 - Verify no same-level reload in either single-entry case. Check subsequent
   Aquarium queue order after its observed same-tank resume.
 - Complete pinned, single-entry and touch dismissal checks on a touch device.
