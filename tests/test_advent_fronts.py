@@ -183,7 +183,7 @@ def test_day_thirteen_is_fitted_to_the_art_and_its_skyline_follows_the_painted_o
 
 # Days revised with day 13's method (plan, "Day 13" and "The remaining fronts"): uniform scale, and the painted skyline traced
 # by trace_outline.py into outlines.json and followed by the modelled one.
-REVISED = (3, 8, 13)
+REVISED = (3, 8, 12, 13, 17, 19)
 
 
 @pytest.mark.parametrize('n', REVISED)
