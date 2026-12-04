@@ -1,6 +1,6 @@
-# Advent calendar: candles with flickering flames, and the village's settings
+# Advent calendar: a forest, candles with flickering flames, and the village's settings
 
-**Status:** plan, 2026‑12‑04. Will: "i want candles and flickering flames and settings like in german cuckoo village". Answers the same day: candles **on all the trees**; settings **Candles + Flicker** and **Time of day**; flicker by **swapping two shapes** (the village's shipped option A). Nothing is built yet. The touch session (`worldfoundry-wbniv-92`) is editing `forth.py`, `layout.py` and `timeline.py` for the camera, so the build waits for it to land. Rank **T4** (a new mailbox family across generator, reference model, director and settings, and a frame budget with no spare room).
+**Status:** plan, 2026‑12‑04. Will: "i want candles and flickering flames and settings like in german cuckoo village". Answers the same day: candles **on all the trees**; settings **Candles + Flicker** and **Time of day**; flicker by **swapping two shapes** (the village's shipped option A). **Added the same day (Will): "keep top shelf same depth but plant a *LOT* of trees (with optional candles)"; then "update plan, commit, implement, deploy everywhere, commit, push".** The back shelf therefore keeps its full depth (58 m behind its buildings; the earlier shortening is reverted, the four snow mounds stay gone) and carries a forest. Building now: the forest, the candles, the flicker and the **Forest, Candles and Flicker** settings; **Time of day** stays at its Phase 0 spike (it may need an engine write for the haze, which needs Will's explicit permission). The touch session (`worldfoundry-wbniv-92`) is editing `forth.py`, `layout.py` and `timeline.py` for the camera, so the build waits for it to land. Rank **T4** (a new mailbox family across generator, reference model, director and settings, and a frame budget with no spare room).
 
 ## Context
 
@@ -8,9 +8,9 @@ The German cuckoo village ([flicker plan](2026-11-22-cuckoo-village-candle-flick
 
 ## Candles
 
-- **Where.** Every tree: the 16 small firs (3 cone tiers each) and the finale tree. Each carries **6 candles**, not the village's 10: the firs are about 3 m tall and the frame budget is tight (below).
+- **Where.** The 17 hero trees (the 16 small firs, 3 cone tiers each, and the finale tree) carry **6 candles** each, and the 24 forest trees nearest the village carry **3** each; the rest of the forest is unlit (a candle on a tree 80 m away is a sub-pixel). The village's 10 a tree is too many for 3 m firs and this frame budget.
 - **Size.** The village's candles (stick 0.12 m, flame 0.075 m) would be 2 px and 1 px at the wide shot (a pixel is about 6 cm at 60 m). Advent's are **drawn about twice as large** (stick 0.24 m, flame 0.15 m), with an emissive flame, so they read as warm sparks from the wide shot and as candles in the close-ups. Q1 below.
-- **Shapes.** A candle stick is a 4-sided prism (10 triangles); all sticks of the level are **one static mesh**. A flame is a 6-triangle tetrahedron in two poses (tall, leaning one way; short, leaning the other), as the village's option A. Estimated **2 250 triangles** in all (17 trees × 6 candles × (10 + 2 × 6)); the level is at about 22 200 now, the cap 38 000, and the memory ceiling near 42 000.
+- **Shapes.** A candle stick is a 4-sided prism (10 triangles); all sticks of the level are **one static mesh**. A flame is a 6-triangle tetrahedron in two poses (tall, leaning one way; short, leaning the other), as the village's option A. Estimated **3 800 triangles** in all ((17 × 6 + 24 × 3) candles × (10 + 2 × 6)); the level is at about 22 200 now, the cap 38 000, and the memory ceiling near 42 000.
 - **Lit.** From dusk to dawn of the Time of day setting, and only with **Window lights** and **Candles** on. A tree lights with the building nearest it, as the village's trees light with their house, so the finale tree lights on 24 December with the other windows.
 
 ```mermaid
@@ -20,6 +20,18 @@ flowchart TD
     S["adventsettings: Candles, Flicker, Time of day"] --> F
     F --> A
     F -. "checked frame by frame" .-> V["tests/verify_advent_24_buildings_forth.py<br/>real zForth VM"]
+```
+
+## Forest
+
+The back shelf (y from 29.5 to 80, x ±58 m: 6 000 m² of bare snow once the mounds went) is planted with **about 260 firs**: positions by a seeded Poisson-disc fill (minimum spacing 3 m, a 2.5 m margin round the back row's buildings and the shelf's edge, no tree inside the 6 m behind a building front so the plaques' sightlines stay clear), sizes from 0.8 to 1.8 times a base fir that grow with distance so the far ones still read. The 30 nearest are two-tier cones (6 sides, 12 triangles); the rest are one 6-sided cone (6 triangles): about **1 700 triangles** for the lot. They are one static mesh behind a **Forest** checkbox (the plain-twin visibility technique of the other looks), on by default if cast1 holds 30 fps with it, otherwise off. Shading is the level's: the cones take the snow-lit top and the cool side from the baked key light.
+
+```mermaid
+flowchart LR
+    P["Poisson-disc fill of the shelf<br/>seed 31, spacing 3 m"] --> K["clear zones: building footprints,<br/>6 m of sightline, the edge"]
+    K --> L["tier by distance:<br/>30 two-tier, the rest one cone"]
+    L --> M["Forest mesh (1 actor, cell 456)"]
+    L --> C["24 nearest take 3 candles each"]
 ```
 
 ## Flicker
@@ -43,7 +55,8 @@ stateDiagram-v2
 
 | Setting | Kind, default | What it does |
 |---|---|---|
-| **Candles** | checkbox, on | the sticks and flames are drawn (December, from dusk). Off hides them and gives the frames back |
+| **Forest** | checkbox, on if the cast1 measurement allows | the 260 firs on the back shelf are drawn |
+| **Candles** | checkbox, on | the sticks and flames are drawn (December, from dusk) on the hero trees and the nearest forest trees. Off hides them and gives the frames back |
 | **Flicker** | checkbox, on | the flames flicker; off holds shape 1 |
 | **Time of day** | radio: Dusk, Follow the clock, Day, Night; default Dusk | below |
 | Window lights, Snowfall, Camera motion | as today | unchanged |
@@ -83,7 +96,7 @@ stateDiagram-v2
 
 | # | Phase | Tier | Done when |
 |---|---|---|---|
-| 0 | A candle probe build and the Time of day spike on cast1 and the desktop engine | T3 | candle cost and the day, veil and haze options are measured, recorded here |
+| 0 | The forest and candle cost measured on cast1 (the build itself is the probe: the checkboxes switch it); the Time of day spike | T3 | forest and candle cost are measured and recorded here; the Time of day spike waits |
 | 1 | `candles.py`, the actors, `flame_shape` in `timeline.py`, `av-flames` in `forth.py`, VM match | T3 | the VM test matches the model, a capture shows lit trees |
 | 2 | Settings: Candles, Flicker (and Time of day when Phase 0 allows) in `adventsettings.oas/.ht/.oad`, the director, the tests | T3 | each checkbox changes the capture; defaults in the generator |
 | 3 | Time of day built, to the option Phase 0 picks | T4 | the three looks and the clock follow, no flash across a jump |
