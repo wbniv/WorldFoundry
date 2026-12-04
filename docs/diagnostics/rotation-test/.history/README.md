@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/564f8ec11) | Record screensaver Dream frame rates |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/763545d3b) | Record interrupted clocks profile run |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/6eb2255ca) | Check restored screensaver rotation order |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/30bbcd2be) | Fix TV screensaver interval navigation |
@@ -7,6 +8,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+564f8ec11	author	Will Norris
+564f8ec11	added	35
+564f8ec11	deleted	0
+564f8ec11	files	1
 763545d3b	author	Will Norris
 763545d3b	added	10
 763545d3b	deleted	0

@@ -231,6 +231,10 @@ Saved values take precedence over the one-minute default.
   do not cover every scene.
 - Verify no same-level reload in either single-entry case. Check subsequent
   Aquarium queue order after its observed same-tank resume.
+- Complete pinned, single-entry and touch dismissal checks on a touch device.
+  The tablet reconnected and reported the Dream service running while charging,
+  but the trigger's screenshot showed the launcher and the connection dropped;
+  its original settings were restored. See the sweep record for the jobs.
 - Complete the queued cast2 installs after recovery and verify the builds there.
 - Investigate the confirmed low cast1 Aquarium frame rates if performance work
   is requested; the profiles do not isolate the underlying cause.
