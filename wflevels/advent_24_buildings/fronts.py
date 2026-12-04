@@ -40,6 +40,14 @@ WINGS_3 = (((0.010, 0.305), (0.062, 0.305), (0.058, 0.280), (0.036, 0.272), (0.0
            ((0.221, 0.305), (0.266, 0.305), (0.266, 0.268), (0.244, 0.267), (0.223, 0.280)))
 WALL_V_3 = 0.305
 STEPPED_PITCH, STEPPED_EAVE_INSET = 45.0, 0.14      # day 3's roof: its pitch in degrees, and how far inside the widest step its eaves stand (m)
+ART_3, HOUSES_3 = 7.0, 3              # day 3 is a row of HOUSES_3 houses, each the whole art squeezed across (the art is ART_3 m square at its own scale)
+
+
+def row_xscale(foot: float, houses: int = HOUSES_3) -> float:
+    """How far the art is squeezed across one house of a row `foot` metres wide (Will, 2026-12-04: "waaaay too wide, make it 40% the current
+    width and place 3 of them in a row together like touching"): a house is foot / houses wide, the art is ART_3 wide at its own scale."""
+    return foot / houses / ART_3
+
 
 def _quad(pts, normal, uvs=None):
     return list(pts), uvs, normal
@@ -54,36 +62,43 @@ def _wall_box(W, d, h, fy):
             ([(x1, fy, 0), (x1, y1, 0), (x1, y1, h), (x1, fy, h)], 'wall', (1, 0, 0))]
 
 
-def stepped(W: float, d: float, wall_v: float = WALL_V_3) -> Fit:
-    """Day 3: the art is square, drawn uniformly (W high). The stepped gable, its finial and the wing ends are cut from the art
-    and stand 0.3 m deep in front of a gable-end roof."""
-    fy, H = -d / 2, W
+def stepped(W: float, d: float, wall_v: float = WALL_V_3, houses: int = HOUSES_3) -> Fit:
+    """Day 3: a row of `houses` row houses across a footprint W wide, touching. Each is the whole art, which is square and drawn uniformly at
+    ART_3 high, squeezed across (row_xscale) to the house's width: the front wall takes the art, the steps, the finial and the wing ends are cut
+    from it and stand 0.3 m deep in front of a gable-end roof wholly behind them."""
+    fy, H = -d / 2, ART_3
     z = lambda v: (1 - v) * H
     wall_h = z(wall_v)
-    ridge = z(0.105) - 0.05
+    hw = W / houses
+    xs = row_xscale(W, houses)
     fit = Fit(wall_h, rise=H - wall_h)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
-    t = 0.3
-    pieces = [([(u0, vb), (u1, vb), (u1, vt), (u0, vt)], t / W) for vt, vb, u0, u1 in STEPS_3]
-    pieces.append((list(FINIAL_3), t / W))
-    for wing in WINGS_3:
-        pieces += [(list(wing), 0.2 / W), ([(1 - u, v) for u, v in wing][1::-1] + [(1 - u, v) for u, v in wing][:1:-1], 0.2 / W)]
-    extrude_pieces(fit, pieces, W, fy)
-    # The roof is a steep (STEPPED_PITCH degrees) gable-end roof wholly behind the plate: its eaves stand on the wall tops inside the
-    # widest step, so seen from the front its triangle is always inside the stepped silhouette (the old shallow roof ran out to the
-    # ends of the house, over the wings, and showed above the lower steps with the forest through the gap). The wall tops outside
-    # the eaves are capped with flat slabs and the back gable is closed, so nothing is open to the sky.
-    y0, y1 = fy + t, fy + d
-    e = (STEPS_3[0][3] - 0.5) * W - STEPPED_EAVE_INSET                  # half the roof's width at the eaves
+    t, y0, y1 = 0.3, fy + 0.3, fy + d
+    e = (STEPS_3[0][3] - 0.5) * ART_3 * xs - STEPPED_EAVE_INSET           # half the roof's width at the eaves
     ridge = wall_h + e * math.tan(math.radians(STEPPED_PITCH))
     s_, c_ = math.sin(math.radians(STEPPED_PITCH)), math.cos(math.radians(STEPPED_PITCH))
-    fit.roof += [([(-e, y0, wall_h), (0, y0, ridge), (0, y1, ridge), (-e, y1, wall_h)], (-s_, 0, c_)),
-                 ([(e, y0, wall_h), (e, y1, wall_h), (0, y1, ridge), (0, y0, ridge)], (s_, 0, c_)),
-                 ([(-W / 2, y0, wall_h), (-e, y0, wall_h), (-e, y1, wall_h), (-W / 2, y1, wall_h)], (0, 0, 1)),
-                 ([(e, y0, wall_h), (W / 2, y0, wall_h), (W / 2, y1, wall_h), (e, y1, wall_h)], (0, 0, 1))]
-    fit.solid.append(([(-e, y1, wall_h), (e, y1, wall_h), (0, y1, ridge)], 'wall', (0, 1, 0)))
+    for k in range(houses):
+        cx = (k - (houses - 1) / 2) * hw
+        xl, xr = cx - hw / 2, cx + hw / 2
+        fit.facade.append(_quad([(xl, fy, 0), (xr, fy, 0), (xr, fy, wall_h), (xl, fy, wall_h)], (0, -1, 0),
+                                [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
+        fit.solid.append(([(xl, y1, 0), (xr, y1, 0), (xr, y1, wall_h), (xl, y1, wall_h)], 'wall', (0, 1, 0)))
+        if k == 0:
+            fit.solid.append(([(xl, fy, 0), (xl, y1, 0), (xl, y1, wall_h), (xl, fy, wall_h)], 'wall', (-1, 0, 0)))
+        if k == houses - 1:
+            fit.solid.append(([(xr, fy, 0), (xr, y1, 0), (xr, y1, wall_h), (xr, fy, wall_h)], 'wall', (1, 0, 0)))
+        pieces = [([(a, vb), (b, vb), (b, vt), (a, vt)], t / ART_3) for vt, vb, a, b in STEPS_3]
+        pieces.append((list(FINIAL_3), t / ART_3))
+        for wing in WINGS_3:
+            pieces += [(list(wing), 0.2 / ART_3), ([(1 - u, v) for u, v in wing][1::-1] + [(1 - u, v) for u, v in wing][:1:-1], 0.2 / ART_3)]
+        extrude_pieces(fit, pieces, ART_3, fy, xs=xs, cx=cx)
+        # The roof is a steep (STEPPED_PITCH degrees) gable-end roof wholly behind the plate: its eaves stand on the wall tops inside the
+        # widest step, so seen from the front its triangle is always inside the stepped silhouette. The wall tops outside the eaves are
+        # capped with flat slabs and the back gable is closed, so nothing is open to the sky.
+        fit.roof += [([(cx - e, y0, wall_h), (cx, y0, ridge), (cx, y1, ridge), (cx - e, y1, wall_h)], (-s_, 0, c_)),
+                     ([(cx + e, y0, wall_h), (cx + e, y1, wall_h), (cx, y1, ridge), (cx, y0, ridge)], (s_, 0, c_)),
+                     ([(xl, y0, wall_h), (cx - e, y0, wall_h), (cx - e, y1, wall_h), (xl, y1, wall_h)], (0, 0, 1)),
+                     ([(cx + e, y0, wall_h), (xr, y0, wall_h), (xr, y1, wall_h), (cx + e, y1, wall_h)], (0, 0, 1))]
+        fit.solid.append(([(cx - e, y1, wall_h), (cx + e, y1, wall_h), (cx, y1, ridge)], 'wall', (0, 1, 0)))
     return fit                                       # rise stays H - wall_h: the finial is the highest point
 
 
@@ -407,13 +422,13 @@ def gothic_envelope(u: float, g=GOTHIC_13) -> float:
     return best
 
 
-def extrude_pieces(fit, pieces, W, fy):
+def extrude_pieces(fit, pieces, W, fy, xs=1.0, cx=0.0):
     """Cut each convex UV polygon out of a uniformly scaled art (x = (u - 0.5) W, z = (1 - v) W) and extrude it back by its
     depth (in units of W): the front takes the art, the back and the sides are the body colour. The first edge of each
     polygon sits on what is below it, so it gets no side face."""
     for poly, depth in pieces:
         t = depth * W
-        front = [((u - .5) * W, fy, (1 - v) * W) for u, v in poly]
+        front = [(cx + (u - .5) * W * xs, fy, (1 - v) * W) for u, v in poly]
         back = [(px, fy + t, pz) for px, _, pz in front]
         fit.facade.append((front, list(poly), (0, -1, 0)))
         fit.solid.append((back[::-1], 'wall', (0, 1, 0)))
@@ -519,6 +534,17 @@ def window_shapes(n: int, W: float, wall_h: float, table):
     world metres and lancet says the head is a pointed arch."""
     skip = LANCET.get(n, {}).get('skip', ())
     out = []
+    if n == 3:                                    # a row of houses: the windows of the art, once in each house, squeezed with it
+        xs, hw = row_xscale(W), W / HOUSES_3
+        for k in range(HOUSES_3):
+            cx = (k - (HOUSES_3 - 1) / 2) * hw
+            for u0, v0, u1, v1 in table:
+                x0, x1 = cx + (u0 - .5) * ART_3 * xs, cx + (u1 - .5) * ART_3 * xs
+                z1, z0 = z_of_v(n, ART_3, wall_h, v0), z_of_v(n, ART_3, wall_h, v1)
+                if z0 < 0.15 or z1 > wall_h - 0.1 or not (0.2 <= x1 - x0 <= 2.4) or not (0.4 <= z1 - z0 <= 3.2):
+                    continue
+                out.append(((x0, x1, z0, z1), False))
+        return out
     for u0, v0, u1, v1 in table:
         x0, x1 = (u0 - .5) * W, (u1 - .5) * W
         z1, z0 = z_of_v(n, W, wall_h, v0), z_of_v(n, W, wall_h, v1)

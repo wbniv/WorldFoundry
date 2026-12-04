@@ -462,6 +462,9 @@ for n in range(1, 25):
     if full_art and n not in (5, 20, 23) and str(n) in WINDOWS:
         # Building detail (one Level Settings checkbox): shallow frames, reveals and sills around the painted windows
         shapes = fronts.window_shapes(n, w, h, WINDOWS[str(n)])
+        if n == 3:      # the plaque hangs over the middle house's front: no frames round windows it covers
+            shapes = [(r, lc) for r, lc in shapes if not (r[0] < L.PLAQUE_R * 1.18 and r[1] > -L.PLAQUE_R * 1.18
+                                                          and r[2] < ph + L.PLAQUE_R * 1.18 and r[3] > ph - L.PLAQUE_R * 1.18)]
         rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
         frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
                  tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))

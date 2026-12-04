@@ -38,6 +38,10 @@ def test_the_roof_rise_in_layout_matches_the_geometry(n):
 @pytest.mark.parametrize('n', sorted(fronts.KINDS))
 def test_the_plaque_hangs_on_the_painted_medallion(n):
     fit, (w, d, h, ph) = build(n)
+    if n == 3:                                    # a row of three houses: the art is squeezed across each, and the plaque stays on the middle one
+        assert math.isclose(ph, fronts.medallion_z(n, fronts.ART_3, h), abs_tol=0.02)
+        assert 2 * L.PLAQUE_R * 1.12 <= w / fronts.HOUSES_3, 'the plaque disc is wider than the house it hangs on'
+        return
     assert math.isclose(ph, fronts.medallion_z(n, w, h), abs_tol=0.02)
     clear = fronts.MEDALLION[n][2] * w
     # the plaque covers the painted ring: its disc may be up to 1.6 times the clear radius, never more
@@ -47,9 +51,10 @@ def test_the_plaque_hangs_on_the_painted_medallion(n):
 def test_day_three_is_a_stepped_gable_in_front_of_a_gable_end_roof():
     fit, (w, d, h, _) = build(3)
     heights = sorted({round(z, 2) for pts, _, _ in fit.facade for _, _, z in pts})
-    assert heights[-1] == pytest.approx(w, abs=0.01)                       # the finial reaches the top of the square art
-    assert sum(1 for pts, _, _ in fit.facade if len(pts) == 4) >= 1 + len(fronts.STEPS_3)
-    assert len(fit.roof) == 4 and sum(1 for _, o in fit.roof if o[0] != 0) == 2     # two slopes and two caps on the wall tops
+    assert heights[-1] == pytest.approx(fronts.ART_3, abs=0.01)            # the finial reaches the top of the square art
+    assert sum(1 for pts, _, _ in fit.facade if len(pts) == 4) >= fronts.HOUSES_3 * (1 + len(fronts.STEPS_3))
+    # a row of houses: each has two slopes and two caps on the wall tops
+    assert len(fit.roof) == 4 * fronts.HOUSES_3 and sum(1 for _, o in fit.roof if o[0] != 0) == 2 * fronts.HOUSES_3
 
 
 def test_day_twenty_four_keeps_its_box_and_gets_a_real_gable_roof():
@@ -194,6 +199,10 @@ def test_a_revised_front_is_uniform_and_its_skyline_follows_the_traced_art(n):
         if tuple(normal) != (0, -1, 0):
             continue                                                       # a painted slope (7's slate) is not on the front plane
         for (x, y, z), (u, v) in zip(pts, uvs):
+            if n == 3:         # three houses, each the art squeezed across to a third of the footprint (row_xscale), a house apart
+                hw, off = w / fronts.HOUSES_3, x - (u - 0.5) * fronts.ART_3 * fronts.row_xscale(w)
+                assert min(abs(off - k * hw) for k in (-1, 0, 1)) < 0.02 and z == pytest.approx((1 - v) * fronts.ART_3, abs=0.02), (n, x, z, u, v)
+                continue
             assert x == pytest.approx((u - 0.5) * w, abs=0.02) and z == pytest.approx((1 - v) * w, abs=0.02), (n, x, z, u, v)
     trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())[str(n)]
     cols = trace['columns']
@@ -216,38 +225,62 @@ def test_day_fourteen_keeps_its_curved_roofs_and_their_silhouette_follows_the_tr
 
 def test_day_threes_roof_is_steep_wholly_behind_the_stepped_front_and_capped():
     """Will, 2026-12-04: the roof went to the ends of the building at too shallow a slope and showed above the lower steps; it must be
-    steeper, entirely behind the stepped front, and the wall tops it leaves open need caps."""
+    steeper, entirely behind the stepped front, and the wall tops it leaves open need caps. Day 3 is now a row of touching houses, each
+    with its own roof."""
     fit, (w, d, h, _) = build(3)
+    n_h, hw, xs = fronts.HOUSES_3, w / fronts.HOUSES_3, fronts.row_xscale(w)
+    art = fronts.ART_3
     slopes = [(pts, normal) for pts, normal in fit.roof if len({round(z, 6) for _, _, z in pts}) > 1]
-    assert len(slopes) == 2
-    for pts, (nx, ny, nz) in slopes:
-        run = max(abs(px) for px, _, _ in pts)
-        rise = max(z for _, _, z in pts) - min(z for _, _, z in pts)
-        assert math.degrees(math.atan2(rise, run)) >= 40, 'steeper than the old 21 degrees'
-    # the roof's profile in front view stays inside the stepped silhouette (the plate pieces) with a margin
-    def silhouette(x):
+    assert len(slopes) == 2 * n_h
+    centres = [(k - (n_h - 1) / 2) * hw for k in range(n_h)]
+
+    def silhouette(x, cx):                                      # the top of the stepped plate over x for the house centred at cx
         best = h
         for vt, vb, u0, u1 in fronts.STEPS_3:
-            if (u0 - .5) * w <= x <= (u1 - .5) * w:
-                best = max(best, (1 - vt) * w)
+            if cx + (u0 - .5) * art * xs <= x <= cx + (u1 - .5) * art * xs:
+                best = max(best, (1 - vt) * art)
         return best
-    ridge = max(z for pts, _ in slopes for _, _, z in pts)
-    for pts, _ in slopes:
-        for px, _, pz in pts:
-            assert pz <= silhouette(px) - 0.05 or abs(pz - h) < 1e-9, (px, pz)
-    for k in range(-34, 35):
-        x = k * w / 70
-        e = max(abs(px) for pts, _ in slopes for px, _, _ in pts)
-        if abs(x) <= e:
-            roof_z = h + (ridge - h) * (1 - abs(x) / e)
-            assert roof_z <= silhouette(x) - 0.05 + 1e-9, (x, roof_z, silhouette(x))
+
+    for cx in centres:
+        mine = [(pts, nm) for pts, nm in slopes if all(abs(px - cx) < hw / 2 + 1e-9 for px, _, _ in pts)]
+        assert len(mine) == 2
+        for pts, (nx, ny, nz) in mine:
+            run = max(abs(px - cx) for px, _, _ in pts)
+            rise = max(z for _, _, z in pts) - min(z for _, _, z in pts)
+            assert math.degrees(math.atan2(rise, run)) >= 40, 'steeper than the old 21 degrees'
+        ridge = max(z for pts, _ in mine for _, _, z in pts)
+        e = max(abs(px - cx) for pts, _ in mine for px, _, _ in pts)
+        for pts, _ in mine:
+            for px, _, pz in pts:
+                assert pz <= silhouette(px, cx) - 0.05 or abs(pz - h) < 1e-9, (px, pz)
+        for k in range(-34, 35):
+            x = cx + k * hw / 70
+            if abs(x - cx) <= e:
+                roof_z = h + (ridge - h) * (1 - abs(x - cx) / e)
+                assert roof_z <= silhouette(x, cx) - 0.05 + 1e-9, (x, roof_z, silhouette(x, cx))
     assert all(py >= -d / 2 + 0.3 - 1e-9 for pts, _ in fit.roof for _, py, _ in pts), 'nothing of the roof is in front of the plate'
     assert max(abs(px) for pts, _ in fit.roof for px, _, _ in pts) <= w / 2 + 1e-9, 'no overhang past the walls'
-    # the wall tops outside the eaves are capped, flat at the eave height, out to both walls and over the full depth behind the plate
+    # the wall tops outside the eaves are capped, flat at the eave height, out to the walls (and between the houses) over the full depth
     caps = [pts for pts, normal in fit.roof if normal == (0, 0, 1)]
-    assert len(caps) == 2
+    assert len(caps) == 2 * n_h
     assert sorted(min(px for px, _, _ in pts) for pts in caps)[0] == -w / 2 and max(px for pts in caps for px, _, _ in pts) == w / 2
     assert all(len({round(z, 6) for _, _, z in pts}) == 1 and abs(pts[0][2] - h) < 0.02 for pts in caps)
-    # and the back gable is closed
+    # and every house's back gable is closed
     back = [pts for pts, key, normal in fit.solid if normal == (0, 1, 0) and len(pts) == 3]
-    assert len(back) == 1 and abs(max(z for _, _, z in back[0]) - ridge) < 1e-9
+    assert len(back) == n_h and all(abs(max(z for _, _, z in b) - max(z for pts, _ in slopes for _, _, z in pts)) < 1e-9 for b in back)
+
+
+def test_day_three_is_three_houses_each_forty_percent_of_the_old_width_and_touching():
+    """Will, 2026-12-04: "that house is waaaaay too wide, make it 40% the current width and place 3 of them in a row together like
+    touching (cuz rowhouse)"."""
+    fit, (w, d, h, _) = build(3)
+    assert fronts.HOUSES_3 == 3
+    old_width = fronts.ART_3
+    assert w / fronts.HOUSES_3 == pytest.approx(0.4 * old_width)
+    fronts_ = [pts for pts, uvs, normal in fit.facade if tuple(normal) == (0, -1, 0) and len(pts) == 4 and uvs[0] == (0, 1)]
+    assert len(fronts_) == 3
+    spans = sorted((min(x for x, _, _ in p), max(x for x, _, _ in p)) for p in fronts_)
+    assert all(b[0] == pytest.approx(a[1]) for a, b in zip(spans, spans[1:])), 'the houses touch'
+    assert spans[0][0] == pytest.approx(-w / 2) and spans[-1][1] == pytest.approx(w / 2)
+    assert all(hi - lo == pytest.approx(0.4 * old_width) for lo, hi in spans)
+    assert L.BODY[3][0] == pytest.approx(3 * 0.4 * old_width)
