@@ -1,0 +1,300 @@
+frame-count: faces-culled frames=151 mean=13656.450 max=13785
+frame-count: static-objects frames=151 mean=179.000 max=179
+frame-count: static-draws frames=151 mean=184.974 max=185
+frame-count: static-faces-culled frames=151 mean=13656.450 max=13785
+frame-count: static-index-bytes frames=151 mean=124617.298 max=124818
+frame-count: static-bakes frames=151 mean=0.000 max=0
+frame-count: static-bake-us frames=151 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=151 mean=4166424.000 max=4166424
+frame-count: static-cpu-bytes frames=151 mean=1411888.000 max=1411888
+frame-count: static-excluded-objects frames=151 mean=21.000 max=21
+frame-count: static-deferred-objects frames=151 mean=0.000 max=0
+frame-count: no-palette-programs frames=151 mean=0.000 max=0
+frame-count: no-palette-draws frames=151 mean=178.974 max=179
+frame-count: mixed-palette-draws frames=151 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=151 mean=29282.000 max=29282
+frame-count: static-cull-fast-faces frames=151 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=151 mean=5144.000 max=5144
+frame-count: static-gpu-vertex-bytes frames=151 mean=4148760.000 max=4148760
+frame-count: static-gpu-index-bytes frames=151 mean=17664.000 max=17664
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+Level::Level: leveldata= 0xe5e37878, object count  = 25
+level-object: payload-bytes=584 prewarm-no-palette-program=0
+PixelMap::Load: this = 0xe38f9d90
+PixelMap::Load: this = 0xe38f9db8
+[Actor] idx=3 class=20 commonOff=6832 NumberOfLocalMailboxes=0
+[Actor] idx=4 class=22 commonOff=6984 NumberOfLocalMailboxes=0
+[Actor] idx=5 class=13 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=6 class=3 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=7 class=16 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=23 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=9 class=11 commonOff=6516 NumberOfLocalMailboxes=0
+editable-object: actor=10 type=TrainLoopsSettings label=Train Loops
+[Actor] idx=10 class=42 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=11 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=8096 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=8140 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=8340 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=8340 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=7 commonOff=6516 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=7 commonOff=8540 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+PixelMap::Load: this = 0xe38f9de0
+PixelMap::Load: this = 0xe38f9e08
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+mesh-stats: render-objects=14 asset-mesh-objects=14 procedural-objects=0 unbound-render-actors=0 rooms=1
+mesh-stats: unique-meshes=14 (by mesh asset id; every object loads its own copy of the data)
+mesh-stats: total-faces=8848 total-vertices=7433 (all render objects, procedural included: 0 faces)
+mesh-stats: unique-faces=8848 unique-vertices=7433 (asset meshes counted once)
+mesh-stats: baked-bytes-all-objects=2017344 baked-bytes-unique-meshes=2017344 (faces x 3 unshared vertices x 76 B)
+mesh-stats: top1 mesh-id=0x03000002 faces=2160 vertices=2592 instances=1 first-object=12
+mesh-stats: top2 mesh-id=0x03000003 faces=2012 vertices=1548 instances=1 first-object=13
+mesh-stats: top3 mesh-id=0x03000004 faces=864 vertices=504 instances=1 first-object=14
+mesh-stats: top4 mesh-id=0x03000001 faces=852 vertices=432 instances=1 first-object=11
+mesh-stats: top5 mesh-id=0x03000008 faces=380 vertices=218 instances=1 first-object=18
+mesh-stats: top6 mesh-id=0x0300000a faces=380 vertices=218 instances=1 first-object=20
+mesh-stats: top7 mesh-id=0x0300000e faces=328 vertices=193 instances=1 first-object=24
+mesh-stats: top8 mesh-id=0x03000009 faces=324 vertices=192 instances=1 first-object=19
+mesh-stats: top9 mesh-id=0x0300000b faces=324 vertices=192 instances=1 first-object=21
+mesh-stats: top10 mesh-id=0x0300000c faces=324 vertices=192 instances=1 first-object=22
+room-stats: room=0 total=19 collide=0 render=15 update=19 light=1 activation=0 bound-meshes=14 bound-faces=8848 adjacent=-
+level-load: index=2 start-ns=261541795239377 end-ns=261541844976961 prewarm-no-palette-program=0
+audio: MusicPlayer — soundfont not found: florestan-subset.sf2
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+frame-window: start-ns=261537771599000 end-ns=261542779881336
+frame-profile: update frames=173 mean=6.2029 p50=8.5605 p95=8.9310 max=12.9848 cpu-ms
+frame-profile: actors frames=173 mean=2.1865 p50=3.0505 p95=3.2521 max=3.4420 cpu-ms
+frame-profile: director frames=173 mean=3.7235 p50=5.1130 p95=5.2714 max=9.0846 cpu-ms
+frame-profile: render frames=173 mean=13.5008 p50=17.0587 p95=18.6755 max=19.3879 cpu-ms
+frame-profile: school frames=173 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=173 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=173 mean=0.2567 p50=0.2178 p95=0.3722 max=0.5398 cpu-ms
+frame-profile: total frames=173 mean=19.7038 p50=25.6852 p95=27.5654 max=30.1777 cpu-ms
+frame-count: level-objects frames=173 mean=473.491 max=683
+frame-count: render-actors frames=173 mean=141.913 max=202
+frame-count: draws frames=173 mean=137.821 max=196
+frame-count: triangles frames=173 mean=18719.607 max=23540
+frame-count: actor-mailbox-writes frames=173 mean=372.133 max=533
+frame-count: fish-deformations frames=173 mean=10.000 max=10
+frame-count: uploads frames=173 mean=10.370 max=11
+frame-count: upload-bytes frames=173 mean=677399.861 max=1242600
+frame-count: faces-submitted frames=173 mean=28083.746 max=37177
+frame-count: faces-culled frames=173 mean=9364.139 max=13784
+frame-count: static-objects frames=173 mean=123.358 max=179
+frame-count: static-draws frames=173 mean=127.451 max=185
+frame-count: static-faces-culled frames=173 mean=9364.139 max=13784
+frame-count: static-index-bytes frames=173 mean=94491.329 max=124746
+frame-count: static-bakes frames=173 mean=0.023 max=3
+frame-count: static-bake-us frames=173 mean=65.335 max=7318
+frame-count: static-gpu-bytes frames=173 mean=2982994.127 max=4166424
+frame-count: static-cpu-bytes frames=173 mean=1067542.150 max=1411888
+frame-count: static-excluded-objects frames=173 mean=17.185 max=21
+frame-count: static-deferred-objects frames=173 mean=0.006 max=1
+frame-count: no-palette-programs frames=173 mean=0.000 max=0
+frame-count: no-palette-draws frames=173 mean=122.092 max=179
+frame-count: mixed-palette-draws frames=173 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=173 mean=19972.694 max=29282
+frame-count: static-cull-fast-faces frames=173 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=173 mean=5140.000 max=5168
+frame-count: static-gpu-vertex-bytes frames=173 mean=2966825.618 max=4148760
+frame-count: static-gpu-index-bytes frames=173 mean=16168.509 max=17664
+frame-window: start-ns=261542779881336 end-ns=261547783126005
+frame-profile: update frames=300 mean=0.7697 p50=0.7520 p95=1.0673 max=1.1995 cpu-ms
+frame-profile: actors frames=300 mean=0.1888 p50=0.1778 p95=0.2737 max=0.4452 cpu-ms
+frame-profile: director frames=300 mean=0.5436 p50=0.5348 p95=0.7752 max=0.9110 cpu-ms
+frame-profile: render frames=300 mean=3.9397 p50=3.8262 p95=4.9818 max=5.7938 cpu-ms
+frame-profile: school frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=300 mean=0.3710 p50=0.3675 p95=0.5367 max=0.6199 cpu-ms
+frame-profile: total frames=300 mean=4.7093 p50=4.5800 p95=5.7836 max=6.4818 cpu-ms
+frame-count: level-objects frames=300 mean=24.000 max=24
+frame-count: render-actors frames=300 mean=13.000 max=13
+frame-count: draws frames=300 mean=13.000 max=13
+frame-count: triangles frames=300 mean=8606.000 max=8606
+frame-count: actor-mailbox-writes frames=300 mean=27.000 max=27
+frame-count: fish-deformations frames=300 mean=10.000 max=10
+frame-count: uploads frames=300 mean=9.000 max=9
+frame-count: upload-bytes frames=300 mean=783864.000 max=783864
+frame-count: faces-submitted frames=300 mean=8606.000 max=8606
+frame-count: faces-culled frames=300 mean=0.000 max=0
+frame-count: static-objects frames=300 mean=4.000 max=4
+frame-count: static-draws frames=300 mean=4.000 max=4
+frame-count: static-faces-culled frames=300 mean=0.000 max=0
+frame-count: static-index-bytes frames=300 mean=31008.000 max=31008
+frame-count: static-bakes frames=300 mean=0.000 max=0
+frame-count: static-bake-us frames=300 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=300 mean=447072.000 max=447072
+frame-count: static-cpu-bytes frames=300 mean=329648.000 max=329648
+frame-count: static-excluded-objects frames=300 mean=9.000 max=9
+frame-count: static-deferred-objects frames=300 mean=0.000 max=0
+frame-count: no-palette-programs frames=300 mean=0.000 max=0
+frame-count: no-palette-draws frames=300 mean=0.000 max=0
+frame-count: mixed-palette-draws frames=300 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=300 mean=5168.000 max=5168
+frame-count: static-gpu-vertex-bytes frames=300 mean=434112.000 max=434112
+frame-count: static-gpu-index-bytes frames=300 mean=12960.000 max=12960
+frame-window: start-ns=261547783126005 end-ns=261552788588133
+frame-profile: update frames=300 mean=0.7451 p50=0.7249 p95=0.9445 max=1.2039 cpu-ms
+frame-profile: actors frames=300 mean=0.1820 p50=0.1683 p95=0.2633 max=0.3519 cpu-ms
+frame-profile: director frames=300 mean=0.5260 p50=0.5081 p95=0.6655 max=0.8610 cpu-ms
+frame-profile: render frames=300 mean=3.8817 p50=3.8265 p95=4.7440 max=5.5617 cpu-ms
+frame-profile: school frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=300 mean=0.3580 p50=0.3464 p95=0.4585 max=0.5696 cpu-ms
+frame-profile: total frames=300 mean=4.6269 p50=4.5317 p95=5.3890 max=6.2737 cpu-ms
+frame-count: level-objects frames=300 mean=24.000 max=24
+frame-count: render-actors frames=300 mean=13.000 max=13
+frame-count: draws frames=300 mean=13.000 max=13
+frame-count: triangles frames=300 mean=8606.000 max=8606
+frame-count: actor-mailbox-writes frames=300 mean=27.000 max=27
+frame-count: fish-deformations frames=300 mean=10.000 max=10
+frame-count: uploads frames=300 mean=9.000 max=9
+frame-count: upload-bytes frames=300 mean=783864.000 max=783864
+frame-count: faces-submitted frames=300 mean=8606.000 max=8606
+frame-count: faces-culled frames=300 mean=0.000 max=0
+frame-count: static-objects frames=300 mean=4.000 max=4
+frame-count: static-draws frames=300 mean=4.000 max=4
+frame-count: static-faces-culled frames=300 mean=0.000 max=0
+frame-count: static-index-bytes frames=300 mean=31008.000 max=31008
+frame-count: static-bakes frames=300 mean=0.000 max=0
+frame-count: static-bake-us frames=300 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=300 mean=447072.000 max=447072
+frame-count: static-cpu-bytes frames=300 mean=329648.000 max=329648
+frame-count: static-excluded-objects frames=300 mean=9.000 max=9
+frame-count: static-deferred-objects frames=300 mean=0.000 max=0
+frame-count: no-palette-programs frames=300 mean=0.000 max=0
+frame-count: no-palette-draws frames=300 mean=0.000 max=0
+frame-count: mixed-palette-draws frames=300 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=300 mean=5168.000 max=5168
+frame-count: static-gpu-vertex-bytes frames=300 mean=434112.000 max=434112
+frame-count: static-gpu-index-bytes frames=300 mean=12960.000 max=12960
+frame-window: start-ns=261552788588133 end-ns=261557792859260
+frame-profile: update frames=300 mean=0.7415 p50=0.7090 p95=1.0034 max=1.1740 cpu-ms
+frame-profile: actors frames=300 mean=0.1813 p50=0.1670 p95=0.2725 max=0.3702 cpu-ms
+frame-profile: director frames=300 mean=0.5230 p50=0.5013 p95=0.7277 max=0.8358 cpu-ms
+frame-profile: render frames=300 mean=3.8917 p50=3.7582 p95=4.8723 max=5.9669 cpu-ms
+frame-profile: school frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=300 mean=0.3568 p50=0.3428 p95=0.4790 max=0.5716 cpu-ms
+frame-profile: total frames=300 mean=4.6332 p50=4.4855 p95=5.7355 max=6.7495 cpu-ms
+frame-count: level-objects frames=300 mean=24.000 max=24
+frame-count: render-actors frames=300 mean=13.000 max=13
+frame-count: draws frames=300 mean=13.000 max=13
+frame-count: triangles frames=300 mean=8606.000 max=8606
+frame-count: actor-mailbox-writes frames=300 mean=27.000 max=27
+frame-count: fish-deformations frames=300 mean=10.000 max=10
+frame-count: uploads frames=300 mean=9.000 max=9
+frame-count: upload-bytes frames=300 mean=783864.000 max=783864
+frame-count: faces-submitted frames=300 mean=8606.000 max=8606
+frame-count: faces-culled frames=300 mean=0.000 max=0
+frame-count: static-objects frames=300 mean=4.000 max=4
+frame-count: static-draws frames=300 mean=4.000 max=4
+frame-count: static-faces-culled frames=300 mean=0.000 max=0
+frame-count: static-index-bytes frames=300 mean=31008.000 max=31008
+frame-count: static-bakes frames=300 mean=0.000 max=0
+frame-count: static-bake-us frames=300 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=300 mean=447072.000 max=447072
+frame-count: static-cpu-bytes frames=300 mean=329648.000 max=329648
+frame-count: static-excluded-objects frames=300 mean=9.000 max=9
+frame-count: static-deferred-objects frames=300 mean=0.000 max=0
+frame-count: no-palette-programs frames=300 mean=0.000 max=0
+frame-count: no-palette-draws frames=300 mean=0.000 max=0
+frame-count: mixed-palette-draws frames=300 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=300 mean=5168.000 max=5168
+frame-count: static-gpu-vertex-bytes frames=300 mean=434112.000 max=434112
+frame-count: static-gpu-index-bytes frames=300 mean=12960.000 max=12960
+frame-window: start-ns=261557792859260 end-ns=261562798663137
+frame-profile: update frames=299 mean=0.7211 p50=0.6919 p95=0.9379 max=1.2210 cpu-ms
+frame-profile: actors frames=299 mean=0.1741 p50=0.1603 p95=0.2604 max=0.3321 cpu-ms
+frame-profile: director frames=299 mean=0.5111 p50=0.4828 p95=0.6730 max=0.8575 cpu-ms
+frame-profile: render frames=299 mean=3.9130 p50=3.8322 p95=4.7213 max=5.9772 cpu-ms
+frame-profile: school frames=299 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=299 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=299 mean=0.3469 p50=0.3261 p95=0.4565 max=0.5955 cpu-ms
+frame-profile: total frames=299 mean=4.6341 p50=4.5382 p95=5.4096 max=6.6812 cpu-ms
+frame-count: level-objects frames=299 mean=24.000 max=24
+frame-count: render-actors frames=299 mean=13.000 max=13
+frame-count: draws frames=299 mean=13.000 max=13
+frame-count: triangles frames=299 mean=8606.000 max=8606
+frame-count: actor-mailbox-writes frames=299 mean=27.000 max=27
+frame-count: fish-deformations frames=299 mean=10.000 max=10
+frame-count: uploads frames=299 mean=9.000 max=9
+frame-count: upload-bytes frames=299 mean=783864.000 max=783864
+frame-count: faces-submitted frames=299 mean=8606.000 max=8606
+frame-count: faces-culled frames=299 mean=0.000 max=0
+frame-count: static-objects frames=299 mean=4.000 max=4
+frame-count: static-draws frames=299 mean=4.000 max=4
+frame-count: static-faces-culled frames=299 mean=0.000 max=0
+frame-count: static-index-bytes frames=299 mean=31008.000 max=31008
+frame-count: static-bakes frames=299 mean=0.000 max=0
+frame-count: static-bake-us frames=299 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=299 mean=447072.000 max=447072
+frame-count: static-cpu-bytes frames=299 mean=329648.000 max=329648
+frame-count: static-excluded-objects frames=299 mean=9.000 max=9
+frame-count: static-deferred-objects frames=299 mean=0.000 max=0
+frame-count: no-palette-programs frames=299 mean=0.000 max=0
+frame-count: no-palette-draws frames=299 mean=0.000 max=0
+frame-count: mixed-palette-draws frames=299 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=299 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=299 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=299 mean=5168.000 max=5168
+frame-count: static-gpu-vertex-bytes frames=299 mean=434112.000 max=434112
+frame-count: static-gpu-index-bytes frames=299 mean=12960.000 max=12960
+frame-window: start-ns=261562798663137 end-ns=261567803438056
+frame-profile: update frames=300 mean=0.7278 p50=0.6903 p95=0.9756 max=1.2467 cpu-ms
+frame-profile: actors frames=300 mean=0.1774 p50=0.1611 p95=0.2605 max=0.4044 cpu-ms
+frame-profile: director frames=300 mean=0.5140 p50=0.4874 p95=0.6950 max=0.8403 cpu-ms
+frame-profile: render frames=300 mean=3.9217 p50=3.8268 p95=4.7715 max=5.5438 cpu-ms
+frame-profile: school frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=300 mean=0.3544 p50=0.3310 p95=0.4922 max=0.5922 cpu-ms
+frame-profile: total frames=300 mean=4.6495 p50=4.5534 p95=5.5565 max=6.6096 cpu-ms
+frame-count: level-objects frames=300 mean=24.000 max=24
+frame-count: render-actors frames=300 mean=13.000 max=13
+frame-count: draws frames=300 mean=13.000 max=13
+frame-count: triangles frames=300 mean=8606.000 max=8606
+frame-count: actor-mailbox-writes frames=300 mean=27.000 max=27
+frame-count: fish-deformations frames=300 mean=10.000 max=10
+frame-count: uploads frames=300 mean=9.000 max=9
+frame-count: upload-bytes frames=300 mean=783864.000 max=783864
+frame-count: faces-submitted frames=300 mean=8606.000 max=8606
+frame-count: faces-culled frames=300 mean=0.000 max=0
+frame-count: static-objects frames=300 mean=4.000 max=4
+frame-count: static-draws frames=300 mean=4.000 max=4
+frame-count: static-faces-culled frames=300 mean=0.000 max=0
+frame-count: static-index-bytes frames=300 mean=31008.000 max=31008
+frame-count: static-bakes frames=300 mean=0.000 max=0
+frame-count: static-bake-us frames=300 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=300 mean=447072.000 max=447072
+frame-count: static-cpu-bytes frames=300 mean=329648.000 max=329648
+frame-count: static-excluded-objects frames=300 mean=9.000 max=9
+frame-count: static-deferred-objects frames=300 mean=0.000 max=0
+frame-count: no-palette-programs frames=300 mean=0.000 max=0
+frame-count: no-palette-draws frames=300 mean=0.000 max=0
+frame-count: mixed-palette-draws frames=300 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=300 mean=5168.000 max=5168
+frame-count: static-gpu-vertex-bytes frames=300 mean=434112.000 max=434112
+frame-count: static-gpu-index-bytes frames=300 mean=12960.000 max=12960

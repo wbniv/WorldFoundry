@@ -1,0 +1,300 @@
+frame-count: static-cull-fast-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=300 mean=8768.000 max=8768
+frame-count: static-gpu-vertex-bytes frames=300 mean=736512.000 max=736512
+frame-count: static-gpu-index-bytes frames=300 mean=34584.000 max=34584
+frame-window: start-ns=261834735730809 end-ns=261839742154936
+frame-profile: update frames=300 mean=3.5112 p50=3.3732 p95=4.1546 max=5.8109 cpu-ms
+frame-profile: actors frames=300 mean=0.2918 p50=0.2715 p95=0.4021 max=0.5919 cpu-ms
+frame-profile: director frames=300 mean=3.1774 p50=3.0050 p95=3.7772 max=5.1712 cpu-ms
+frame-profile: render frames=300 mean=3.2308 p50=3.1378 p95=3.6828 max=4.1222 cpu-ms
+frame-profile: school frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=300 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=300 mean=2.6202 p50=2.4763 p95=3.1102 max=4.2915 cpu-ms
+frame-profile: total frames=300 mean=6.7420 p50=6.6500 p95=7.4183 max=8.8495 cpu-ms
+frame-count: level-objects frames=300 mean=49.000 max=49
+frame-count: render-actors frames=300 mean=5.000 max=5
+frame-count: draws frames=300 mean=12.000 max=12
+frame-count: triangles frames=300 mean=10972.000 max=10972
+frame-count: actor-mailbox-writes frames=300 mean=72.000 max=72
+frame-count: fish-deformations frames=300 mean=35.000 max=35
+frame-count: uploads frames=300 mean=8.000 max=8
+frame-count: upload-bytes frames=300 mean=502512.000 max=502512
+frame-count: faces-submitted frames=300 mean=10972.000 max=10972
+frame-count: faces-culled frames=300 mean=0.000 max=0
+frame-count: static-objects frames=300 mean=1.000 max=1
+frame-count: static-draws frames=300 mean=4.000 max=4
+frame-count: static-faces-culled frames=300 mean=0.000 max=0
+frame-count: static-index-bytes frames=300 mean=52608.000 max=52608
+frame-count: static-bakes frames=300 mean=0.000 max=0
+frame-count: static-bake-us frames=300 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=300 mean=771096.000 max=771096
+frame-count: static-cpu-bytes frames=300 mean=416648.000 max=416648
+frame-count: static-excluded-objects frames=300 mean=4.000 max=4
+frame-count: static-deferred-objects frames=300 mean=0.000 max=0
+frame-count: no-palette-programs frames=300 mean=0.000 max=0
+frame-count: no-palette-draws frames=300 mean=3.000 max=3
+frame-count: mixed-palette-draws frames=300 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=300 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=300 mean=8768.000 max=8768
+frame-count: static-gpu-vertex-bytes frames=300 mean=736512.000 max=736512
+frame-count: static-gpu-index-bytes frames=300 mean=34584.000 max=34584
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+Level::Level: leveldata= 0xe6b917f8, object count  = 79
+level-object: payload-bytes=584 prewarm-no-palette-program=0
+PixelMap::Load: this = 0xe38f9d90
+PixelMap::Load: this = 0xe38f9db8
+[Actor] idx=3 class=20 commonOff=24732 NumberOfLocalMailboxes=0
+[Actor] idx=4 class=22 commonOff=24884 NumberOfLocalMailboxes=0
+[Actor] idx=5 class=13 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=6 class=3 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=7 class=16 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=23 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=9 class=23 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=10 class=11 commonOff=24416 NumberOfLocalMailboxes=0
+editable-object: actor=11 type=LanternBridgeSettings label=Lantern Bridge
+[Actor] idx=11 class=54 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=25996 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=26196 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=26240 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=26284 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=26328 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=26372 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=26416 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=25 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=26 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=27 class=7 commonOff=27796 NumberOfLocalMailboxes=0
+[Actor] idx=28 class=7 commonOff=27840 NumberOfLocalMailboxes=0
+[Actor] idx=29 class=7 commonOff=27884 NumberOfLocalMailboxes=0
+[Actor] idx=30 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=31 class=7 commonOff=27928 NumberOfLocalMailboxes=0
+[Actor] idx=32 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=33 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=34 class=7 commonOff=27972 NumberOfLocalMailboxes=0
+[Actor] idx=35 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=36 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=37 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=38 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=39 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=40 class=7 commonOff=28016 NumberOfLocalMailboxes=0
+[Actor] idx=41 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=42 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=43 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=44 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=45 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=46 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=47 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=48 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=49 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=50 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=51 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=52 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=53 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=54 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=55 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=56 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=57 class=7 commonOff=26240 NumberOfLocalMailboxes=0
+[Actor] idx=58 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=59 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=60 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=61 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=62 class=7 commonOff=28216 NumberOfLocalMailboxes=0
+[Actor] idx=63 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=64 class=7 commonOff=28216 NumberOfLocalMailboxes=0
+[Actor] idx=65 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=66 class=7 commonOff=28260 NumberOfLocalMailboxes=0
+[Actor] idx=67 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=68 class=7 commonOff=28304 NumberOfLocalMailboxes=0
+[Actor] idx=69 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=70 class=7 commonOff=28348 NumberOfLocalMailboxes=0
+[Actor] idx=71 class=7 commonOff=28392 NumberOfLocalMailboxes=0
+[Actor] idx=72 class=7 commonOff=28348 NumberOfLocalMailboxes=0
+[Actor] idx=73 class=7 commonOff=28392 NumberOfLocalMailboxes=0
+[Actor] idx=74 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=75 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=76 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=77 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=78 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+PixelMap::Load: this = 0xe38f9de0
+PixelMap::Load: this = 0xe38f9e08
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lanternskynight.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lanternskyday.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lanternskywarm.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+mesh-stats: render-objects=67 asset-mesh-objects=67 procedural-objects=0 unbound-render-actors=0 rooms=1
+mesh-stats: unique-meshes=67 (by mesh asset id; every object loads its own copy of the data)
+mesh-stats: total-faces=23826 total-vertices=31042 (all render objects, procedural included: 0 faces)
+mesh-stats: unique-faces=23826 unique-vertices=31042 (asset meshes counted once)
+mesh-stats: baked-bytes-all-objects=5432328 baked-bytes-unique-meshes=5432328 (faces x 3 unshared vertices x 76 B)
+mesh-stats: top1 mesh-id=0x03fff001 faces=2944 vertices=1623 instances=1 first-object=76
+mesh-stats: top2 mesh-id=0x03fff002 faces=2944 vertices=1623 instances=1 first-object=77
+mesh-stats: top3 mesh-id=0x03fff003 faces=2944 vertices=1623 instances=1 first-object=78
+mesh-stats: top4 mesh-id=0x03000013 faces=1040 vertices=1396 instances=1 first-object=30
+mesh-stats: top5 mesh-id=0x03000001 faces=932 vertices=1703 instances=1 first-object=12
+mesh-stats: top6 mesh-id=0x03000010 faces=912 vertices=1569 instances=1 first-object=27
+mesh-stats: top7 mesh-id=0x03000002 faces=900 vertices=1800 instances=1 first-object=13
+mesh-stats: top8 mesh-id=0x03000004 faces=864 vertices=1170 instances=1 first-object=15
+mesh-stats: top9 mesh-id=0x03000012 faces=772 vertices=1330 instances=1 first-object=29
+mesh-stats: top10 mesh-id=0x03000011 faces=452 vertices=775 instances=1 first-object=28
+room-stats: room=0 total=73 collide=0 render=69 update=73 light=2 activation=0 bound-meshes=67 bound-faces=23826 adjacent=-
+level-load: index=17 start-ns=261844849396897 end-ns=261844976238564 prewarm-no-palette-program=0
+audio: MusicPlayer — soundfont not found: florestan-subset.sf2
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+frame-window: start-ns=261839742154936 end-ns=261844979591897
+frame-profile: update frames=287 mean=3.5720 p50=3.3908 p95=4.2113 max=5.6766 cpu-ms
+frame-profile: actors frames=287 mean=0.2910 p50=0.2745 p95=0.3949 max=0.4925 cpu-ms
+frame-profile: director frames=287 mean=3.2382 p50=3.0646 p95=3.8130 max=5.2333 cpu-ms
+frame-profile: render frames=287 mean=3.2955 p50=3.1991 p95=3.7492 max=4.2202 cpu-ms
+frame-profile: school frames=287 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=287 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=287 mean=2.6672 p50=2.5178 p95=3.1417 max=4.3434 cpu-ms
+frame-profile: total frames=287 mean=6.8675 p50=6.8497 p95=7.5817 max=8.7552 cpu-ms
+frame-count: level-objects frames=287 mean=49.000 max=49
+frame-count: render-actors frames=287 mean=5.000 max=5
+frame-count: draws frames=287 mean=12.000 max=12
+frame-count: triangles frames=287 mean=10972.000 max=10972
+frame-count: actor-mailbox-writes frames=287 mean=72.000 max=72
+frame-count: fish-deformations frames=287 mean=35.000 max=35
+frame-count: uploads frames=287 mean=8.000 max=8
+frame-count: upload-bytes frames=287 mean=502512.000 max=502512
+frame-count: faces-submitted frames=287 mean=10972.000 max=10972
+frame-count: faces-culled frames=287 mean=0.000 max=0
+frame-count: static-objects frames=287 mean=1.000 max=1
+frame-count: static-draws frames=287 mean=4.000 max=4
+frame-count: static-faces-culled frames=287 mean=0.000 max=0
+frame-count: static-index-bytes frames=287 mean=52608.000 max=52608
+frame-count: static-bakes frames=287 mean=0.000 max=0
+frame-count: static-bake-us frames=287 mean=0.000 max=0
+frame-count: static-gpu-bytes frames=287 mean=771096.000 max=771096
+frame-count: static-cpu-bytes frames=287 mean=416648.000 max=416648
+frame-count: static-excluded-objects frames=287 mean=4.000 max=4
+frame-count: static-deferred-objects frames=287 mean=0.000 max=0
+frame-count: no-palette-programs frames=287 mean=0.000 max=0
+frame-count: no-palette-draws frames=287 mean=3.000 max=3
+frame-count: mixed-palette-draws frames=287 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=287 mean=0.000 max=0
+frame-count: static-cull-fast-faces frames=287 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=287 mean=8768.000 max=8768
+frame-count: static-gpu-vertex-bytes frames=287 mean=736512.000 max=736512
+frame-count: static-gpu-index-bytes frames=287 mean=34584.000 max=34584
+delta too large: 0.4707489014
+timeofday:1796380421:873235
+lasttimeofday: 1796380421:402485
+deltatime:0:470750
+delta: 0.4707489014
+frame-window: start-ns=261844979591897 end-ns=261849984451858
+frame-profile: update frames=148 mean=1.0240 p50=1.0088 p95=1.1622 max=1.2329 cpu-ms
+frame-profile: actors frames=148 mean=0.4529 p50=0.4293 p95=0.5754 max=0.6434 cpu-ms
+frame-profile: director frames=148 mean=0.4980 p50=0.4889 p95=0.5524 max=0.6191 cpu-ms
+frame-profile: render frames=148 mean=18.9912 p50=18.5171 p95=20.0730 max=39.2541 cpu-ms
+frame-profile: school frames=148 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: pose frames=148 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: animation frames=148 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+frame-profile: total frames=148 mean=20.0153 p50=19.5082 p95=21.1980 max=40.1845 cpu-ms
+frame-count: level-objects frames=148 mean=78.000 max=78
+frame-count: render-actors frames=148 mean=62.000 max=62
+frame-count: draws frames=148 mean=59.000 max=59
+frame-count: triangles frames=148 mean=16931.953 max=16950
+frame-count: actor-mailbox-writes frames=148 mean=148.000 max=148
+frame-count: fish-deformations frames=148 mean=0.000 max=0
+frame-count: uploads frames=148 mean=1.649 max=49
+frame-count: upload-bytes frames=148 mean=1375733.514 max=3207960
+frame-count: faces-submitted frames=148 mean=23402.000 max=23402
+frame-count: faces-culled frames=148 mean=6470.047 max=6495
+frame-count: static-objects frames=148 mean=57.351 max=58
+frame-count: static-draws frames=148 mean=57.351 max=58
+frame-count: static-faces-culled frames=148 mean=6402.020 max=6495
+frame-count: static-index-bytes frames=148 mean=65388.203 max=66372
+frame-count: static-bakes frames=148 mean=0.392 max=21
+frame-count: static-bake-us frames=148 mean=317.061 max=11006
+frame-count: static-gpu-bytes frames=148 mean=1470537.081 max=1488840
+frame-count: static-cpu-bytes frames=148 mean=627117.838 max=632320
+frame-count: static-excluded-objects frames=148 mean=1.926 max=2
+frame-count: static-deferred-objects frames=148 mean=0.723 max=50
+frame-count: no-palette-programs frames=148 mean=0.000 max=0
+frame-count: no-palette-draws frames=148 mean=58.000 max=58
+frame-count: mixed-palette-draws frames=148 mean=0.000 max=0
+frame-count: static-cull-exact-faces frames=148 mean=17300.054 max=17514
+frame-count: static-cull-fast-faces frames=148 mean=0.000 max=0
+frame-count: static-cull-off-faces frames=148 mean=0.000 max=0
+frame-count: static-gpu-vertex-bytes frames=148 mean=1453204.541 max=1471176
+frame-count: static-gpu-index-bytes frames=148 mean=17332.541 max=17664
