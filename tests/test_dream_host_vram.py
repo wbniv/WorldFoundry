@@ -44,7 +44,9 @@ def test_dream_host_argument_lists_for_a_level_and_for_the_menu():
     shell-menu.fth bundle shows the chooser; any other index is the last argument, every flag kept."""
     argv, menu_argc, level_argc = host_argv()
     flags = ['wf_dream', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=1024',
-             '--vram-perm-height=1024', '--vram-width=2048', '--vram-height=2048', '--no-fps']
+             '--vram-perm-height=1024', '--vram-width=2048', '--vram-height=2048']
+    # No --no-fps: the counter follows each level's Show framerate (default On since 2026-12-04).
+    assert '--no-fps' not in argv
     assert argv == flags + ['0'], argv              # '0' stands for the formatted level index
     assert level_argc == len(argv)
     assert menu_argc == len(argv) - 1 and argv[:menu_argc] == flags

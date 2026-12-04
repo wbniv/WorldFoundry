@@ -39,7 +39,8 @@ def test_one_declaration_holds_exactly_show_framerate_today():
     # An on/off setting is a real checkbox: a 0..1 integer with the checkbox display and an EMPTY choice string.
     # TYPEENTRYBOOLEAN adds a hidden "False|True" choice list, which makes the catalog call it an Enum and the touch
     # form draw a drop-down (Will, 2026-11-22: "i wish they were all checkboxes and actually had a checkbox").
-    assert ',0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,' in line, "a live checkbox, default off"
+    # Default on (Will, 2026-12-04: "also default 'Show FPS' to on (and update HOWTO)").
+    assert ',0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,' in line, "a live checkbox, default on"
     assert "TYPEENTRYBOOLEAN(" not in text.replace("Do not use TYPEENTRYBOOLEAN", "")
 
 
@@ -103,7 +104,7 @@ def test_each_compiled_holder_lists_the_global_field_last(name):
     assert [f["key"] for f in stored[-len(globals_):]] == globals_, f"{name}.oad: regenerate it with oas2oad"
     framerate = stored[-len(globals_)]
     assert framerate["kind"] == "Bool", f"{name}.oad: Show framerate must be a real checkbox (Bool), not an Enum"
-    assert framerate["live"] and framerate["default"] in (0, "0"), name
+    assert framerate["live"] and framerate["default"] in (1, "1"), f"{name}.oad: Show framerate defaults to on; regenerate it with oas2oad"
     assert [f["key"] for f in stored].count("Show framerate") == 1
 
 

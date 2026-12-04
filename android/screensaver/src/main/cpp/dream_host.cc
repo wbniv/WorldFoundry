@@ -627,9 +627,10 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         // (rmuv.hpi asserts w < VRAMWidth); tests/test_dream_host_vram.py keeps the two in step.
         char vramWidth[] = "--vram-width=2048";
         char vramHeight[] = "--vram-height=2048";
-        char noFps[] = "--no-fps";
-        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, noFps, arg1, nullptr, nullptr};
-        int argc = menu ? 8 : 9;
+        // No --no-fps: Show framerate defaults to On (2026-12-04), so a level's own setting decides,
+        // and a saved "0" for a level is how it is turned off on the TV.
+        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr};
+        int argc = menu ? 7 : 8;
         argv[argc] = nullptr;
         // The flavor's own VRAM sizes, if it ships a wf_args.txt (argv[1..6] are slot, perm and page width/height).
         char overrides[6][48];

@@ -1,2 +1,4 @@
 --vram-slot-width=2048
 --vram-slot-height=1024
+--vram-perm-width=2048
+--vram-perm-height=2048
