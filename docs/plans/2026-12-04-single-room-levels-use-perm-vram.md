@@ -203,7 +203,17 @@ Per page, from the log: PSS 44,269 / 60,673 / 77,073 / 93,461 kB (baseline 27,21
 
 **And the cap is a policy, not a limit the device showed.** The memory class is the Java heap's limit; native and GL memory are not bound by it, and the probe saw no GL error, no kill, and 370 MB still available after four pages. The Clocks app itself already runs above 60 % of 128 MB on cast1: Gompa at 109–127 MB PSS ([gompa layout plan](2026-12-03-gompa-layout-and-paths.md)), the lava lamp at 73–75 MB. Applied to the real app rather than to the probe's 27 MB baseline, the rule would leave no budget at all.
 
-**Open for Will:** which ceiling defines the budget. Under the first reading Gompa's one 2048 × 2048 perm page (32 MiB with its copy) fits; under the second it does not, and the texture plan's half-size fallback applies. A ceiling based on what the device tolerates (MemAvailable, or a probe run past the cap until `GL_OUT_OF_MEMORY` or a kill) would be a new rule, not this plan's. Until it is chosen, the default VRAM limits stay as they are.
+**Decided, 2026‑12‑04:** Will accepted the texture-counted reading (32 MiB ceiling, 16 MiB per level), which holds once a page keeps no CPU copy ([free the texture CPU copy](2026-12-04-free-texture-cpu-copy.md)), and asked for cast1's limits to be every app's default. **Defaults change** (branch `perm-vram-defaults`, one commit on top of `perm-vram`, so it reverts alone; held off `perm-vram` until that plan's verification passes):
+
+| Limit | Before | Default now | Why |
+|---|---|---|---|
+| `--vram-width/height` (page-edge ceiling) | engine 1024 × 512, Dream host and Aquarium 2048 × 2048 | 8192 × 8192 everywhere | cast1's largest power-of-two texture (`GL_MAX_TEXTURE_SIZE` 16383). In the GL build the box allocates nothing; it bounds the range checks |
+| `--vram-perm-width/height` | engine 2048², Dream host and Aquarium 1024², Clocks 2048² | 2048 × 2048 everywhere | 16 MiB, the per-level budget. The perm slot is made at its page's size, so old cooks pay nothing more |
+| `--vram-slot-width/height` | engine 256², Dream host and Aquarium 1024², Clocks 2048 × 1024 | **unchanged** | A level cooked without `VRPG` makes every declared room slot at this size (the moon's nine) |
+
+The Clocks `wf_args.txt` keeps only its slot (2048 × 1024, Cuckoo Village's page), and the Aquarium's only its slot (1024²). Every device other than cast1 is unmeasured: the tablet (Adreno) and the Pixel (Mali‑G715) were offline, so these defaults are cast1's, not a proven minimum across the pack's devices.
+
+**Open for Will:** which ceiling defines the budget. Under the first reading Gompa's one 2048 × 2048 perm page (32 MiB with its copy) fits; under the second it does not, and the texture plan's half-size fallback applies. A ceiling based on what the device tolerates (MemAvailable, or a probe run past the cap until `GL_OUT_OF_MEMORY` or a kill) would be a new rule, not this plan's. (Chosen 2026‑12‑04: see above.)
 
 **The rule that comes out of it:**
 

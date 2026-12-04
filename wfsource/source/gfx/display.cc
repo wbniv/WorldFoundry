@@ -26,11 +26,13 @@
 
 #include <gfx/display.hp>
 
-// Runtime VRAM box dimensions. Defaults preserve the historical 1024×512
-// layout; main.cc overrides before Display construction when CLI flags
-// are passed. See docs/plans/2026-05-30-runtime-vram-cli-overrides.md.
-int Display::VRAMWidth  = 1024;
-int Display::VRAMHeight = 512;
+// Runtime VRAM box dimensions. In the GL build each slot is its own texture,
+// so the box is only the page-edge ceiling (rmuv/material range checks). The
+// default is cast1's largest power-of-two texture, 8192 (GL_MAX_TEXTURE_SIZE
+// 16383): docs/plans/2026-12-04-single-room-levels-use-perm-vram.md. main.cc
+// overrides before Display construction when CLI flags are passed.
+int Display::VRAMWidth  = 8192;
+int Display::VRAMHeight = 8192;
 
 #if defined(WF_TARGET_IOS)
 // iOS uses the Metal backend; windowing/drawable acquisition live in
