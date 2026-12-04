@@ -45,6 +45,8 @@ NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensa
 import os  # noqa: E402
 if os.environ.get('ADVENT_SHOW_FPS') == '1':
     NAME += '_fps'  # isolated review build (its own name); the normal app now shows the framerate by default too (the Dream does not)
+if os.environ.get('ADVENT_MANY_CANDLES') == '1':
+    NAME += '_many'  # isolated review build whose More forest candles checkbox starts ticked (for a cast1 profile)
 if os.environ.get('ADVENT_LOOKS'):
     NAME += '_looks'  # isolated review build whose texture checkboxes start as given: all=0, all=1 or key=0|1,... (layout.LOOKS)
 if os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
@@ -925,6 +927,7 @@ for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
     assert value in ('0', '1') and (key == 'all' or key in look_start), f'ADVENT_LOOKS: {item!r}'
     look_start.update({k: int(value) for k in (look_start if key == 'all' else [key])})
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if MODE == 'app' else 0,   # Will, 2026-12-04: "default FPS on" in the app (the Level Settings checkbox unticks it); the Dream stays clean
+                                                 forth.MANY_CANDLES_FIELD: 1 if os.environ.get('ADVENT_MANY_CANDLES') == '1' else 0,
                                                  'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
                                                  **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)},
                                                  forth.DETAIL_FIELD: look_start['detail'],
