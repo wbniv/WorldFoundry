@@ -404,12 +404,29 @@ def gothic_gable(W: float, d: float, g=GOTHIC_13) -> Fit:
     return fit
 
 
-KINDS = {1: 'gable_end', 2: 'low_roof', 3: 'stepped', 4: 'mansard', 6: 'domes', 7: 'cross_gable', 8: 'gable_end', 9: 'gatehouse',
+def pediment(W: float, d: float, eave_v: float = 0.155) -> Fit:
+    """Day 8: uniform scale (W high). The wall is the art from the cornice (eave_v) down; the pediment is the art's triangle
+    cut out and standing 0.35 m deep, and a gable roof runs back from it with its ridge at the apex."""
+    fy, H = -d / 2, W
+    wall_h = (1 - eave_v) * H
+    fit = Fit(wall_h, rise=H - wall_h)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, eave_v), (0, eave_v)]))
+    t = 0.35
+    extrude_pieces(fit, [([(0.0, eave_v), (1.0, eave_v), (0.5, 0.0)], t / W)], W, fy)
+    o, y0, y1, eave = 0.3, fy + t, fy + d + 0.3, wall_h - 0.1
+    fit.roof += [([(-W / 2 - o, y0, eave), (0, y0, H), (0, y1, H), (-W / 2 - o, y1, eave)], (-0.6, 0, 0.8)),
+                 ([(W / 2 + o, y0, eave), (W / 2 + o, y1, eave), (0, y1, H), (0, y0, H)], (0.6, 0, 0.8))]
+    return fit
+
+
+KINDS = {1: 'gable_end', 2: 'low_roof', 3: 'stepped', 4: 'mansard', 6: 'domes', 7: 'cross_gable', 8: 'pediment', 9: 'gatehouse',
          10: 'low_roof', 11: 'low_roof', 12: 'arched', 13: 'gothic_gable', 14: 'pagoda', 15: 'domes', 17: 'low_roof',
          19: 'low_roof', 21: 'low_roof', 22: 'domes', 24: 'gable_end'}
 TOP_V = {6: 0.2}                                   # art rows above the wall that are painted roof (replaced by real domes)
-PEAK_U = {1: 0.5, 8: 0.5, 24: 0.37}
-EAVE_V = {1: 0.12, 8: 0.15, 24: 0.19}
+PEAK_U = {1: 0.5, 24: 0.37}
+EAVE_V = {1: 0.12, 24: 0.19}
 DOMES = {6: [(0.5, 0.12, 0.5, 1.0), (0.06, 0.04, 0.3, 0.45), (0.94, 0.04, 0.3, 0.45), (0.27, 0.05, 0.3, 0.55), (0.73, 0.05, 0.3, 0.55)],
          15: [(0.5, 0.17, 0.4, 1.4)], 22: [(0.5, 0.10, 0.3, 0.9)]}
 GLASS = (17,)
@@ -428,7 +445,7 @@ def z_of_v(n: int, W: float, wall_h: float, v: float) -> float:
     if kind == 'gable_end':
         eave = EAVE_V[n]
         return wall_h + (eave - v) * wall_h / (1 - eave)
-    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic_gable'):
+    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic_gable', 'pediment'):
         return (1 - v) * W
     if kind == 'arched':
         return (1 - v) / (1 - 0.15) * wall_h
@@ -509,6 +526,8 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
         return pagoda(W, d)
     if kind == 'gothic_gable':
         return gothic_gable(W, d)
+    if kind == 'pediment':
+        return pediment(W, d)
     return gatehouse(W, d)
 
 
