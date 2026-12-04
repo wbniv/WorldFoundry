@@ -779,6 +779,7 @@ for tree_ in candles.forest():
         forest_geo.cone(bx_, by_, bz_ + dz_, r_, h_, green_, n=6, snowy=False)
 platform('Forest', forest_geo, vis=L.VIS_FOREST)
 STICK, FLAME = hexrgb('#efe6cf'), hexrgb('#ffd36b')
+FOREST_FLAME = hexrgb('#c98a34')     # Will, 2026-12-04: the forest's flames were "a bit too bright" (there are 560 of them): a deeper amber than a real candle's
 sticks, fin_sticks = Geo(), Geo()
 flames = {(c_, p_): Geo() for c_ in range(L.FLAME_CLASS_COUNT) for p_ in (1, 2)}
 forest_sticks = Geo()
@@ -788,7 +789,7 @@ for candle_ in candles.candles():
             {'finale': fin_sticks, 'forest': forest_sticks}.get(candle_['tree'], sticks).face(list(pts_), STICK, snowy=False, outward=out_)
     for p_ in (1, 2):
         for pts_, out_ in (candles.glow_faces if candle_['tree'] == 'many' else candles.flame_faces)(candle_['foot'], p_):
-            flames[(candle_['cls'], p_)].face(list(pts_), FLAME, emit=True, snowy=False, outward=out_)
+            flames[(candle_['cls'], p_)].face(list(pts_), FOREST_FLAME if candle_['tree'] == 'many' else FLAME, emit=True, snowy=False, outward=out_)
 platform('Candles', sticks, vis=L.VIS_CANDLES)
 platform('FinaleCandles', fin_sticks, vis=L.VIS_FIN_CANDLES)
 platform('ForestCandles', forest_sticks, vis=L.VIS_FOREST_CANDLES)
