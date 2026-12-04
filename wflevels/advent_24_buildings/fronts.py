@@ -152,9 +152,11 @@ def cross_gable(W: float, d: float, wall_v: float = 0.285) -> Fit:
     fit.facade.append(_quad([(xa, fy, wall_h), (-xa, fy, wall_h), (0, fy, ridge)], (0, -1, 0),
                             [(ub, wall_v), (1 - ub, wall_v), (0.5, 0.0)]))
     # roof faces: the back slope, the two end triangles (plain), and the two cross-gable slopes (A, B, C triangles)
-    fit.roof += [([(-W / 2, d / 2, wall_h), (W / 2, d / 2, wall_h), (W / 2, 0.0, ridge), (-W / 2, 0.0, ridge)], (0, 0.8, 0.6)),
-                 ([(xa, fy, wall_h), (0, fy, ridge), (0, 0.0, ridge)], (-0.6, 0, 0.8)),
-                 ([(-xa, fy, wall_h), (0, 0.0, ridge), (0, fy, ridge)], (0.6, 0, 0.8))]
+    fit.roof += [([(-W / 2, d / 2, wall_h), (W / 2, d / 2, wall_h), (W / 2, 0.0, ridge), (-W / 2, 0.0, ridge)], (0, 0.8, 0.6))]
+    # The cross gable's two side slopes are seen edge-on from the front: drawn with the roof texture they aliased into a shimmering dark strip
+    # beside the gable (Will, 2026-12-04: "day 7 roof has topology issues"), so they are plain slate.
+    fit.solid += [([(xa, fy, wall_h), (0, fy, ridge), (0, 0.0, ridge)], 'slate', (-0.6, 0, 0.8)),
+                  ([(-xa, fy, wall_h), (0, 0.0, ridge), (0, fy, ridge)], 'slate', (0.6, 0, 0.8))]
     fit.solid += [([(-W / 2, fy, wall_h), (-W / 2, 0.0, ridge), (-W / 2, d / 2, wall_h)], 'wall', (-1, 0, 0)),
                   ([(W / 2, fy, wall_h), (W / 2, d / 2, wall_h), (W / 2, 0.0, ridge)], 'wall', (1, 0, 0))]
     return fit
@@ -715,6 +717,9 @@ def pagoda_skirts(W: float, fy: float, n: int = 14):
     return faces
 
 
+DORMER_SETBACK = 0.42       # metres behind the front plane (it was 0.7: the painted dormer's frame showed under the box)
+
+
 def tudor_extras(W: float, d: float, wall_h: float, fy: float):
     """Day 7: a door hood, two dormers on the slate slope and three floor beams, as (points, key, outward)."""
     z = lambda v: (1 - v) * W
@@ -730,8 +735,8 @@ def tudor_extras(W: float, d: float, wall_h: float, fy: float):
     rate = (ridge - wall_h) / (-fy)
     for sx in (-1, 1):
         cx = sx * 0.33 * W
-        dw, dd, hw, hp = 1.3, 1.0, 0.75, 0.4         # width, depth back along the slope, wall height, gable height
-        yf = fy + 0.7
+        dw, dd, hw, hp = 1.3, 1.1, 0.75, 0.4         # width, depth back along the slope, wall height, gable height
+        yf = fy + DORMER_SETBACK                     # the front stands low enough on the slope to hide the painted dormer's window frame
         yb = yf + dd
         zb = wall_h + rate * (yf - fy)              # the slope's height at the dormer front
         zb2 = wall_h + rate * (yb - fy)

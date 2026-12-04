@@ -68,7 +68,7 @@ def test_day_twenty_four_keeps_its_box_and_gets_a_real_gable_roof():
 def test_day_seven_has_a_cross_gable_on_a_slate_roof():
     fit, (w, d, h, _) = build(7)
     assert any(len(pts) == 3 for pts, _, _ in fit.facade), 'the timber gable triangle'
-    assert sum(1 for pts, _ in fit.roof if len(pts) == 3) == 2, 'the two cross-gable slopes'
+    assert sum(1 for pts, key, _ in fit.solid if len(pts) == 3 and key == 'slate') == 2, 'the two cross-gable slopes, plain slate (edge-on: the texture aliased)'
     ridge = max(z for pts, _ in fit.roof for _, _, z in pts)
     assert ridge == pytest.approx(w, abs=0.01)
 
@@ -284,3 +284,24 @@ def test_day_three_is_three_houses_each_forty_percent_of_the_old_width_and_touch
     assert spans[0][0] == pytest.approx(-w / 2) and spans[-1][1] == pytest.approx(w / 2)
     assert all(hi - lo == pytest.approx(0.4 * old_width) for lo, hi in spans)
     assert L.BODY[3][0] == pytest.approx(3 * 0.4 * old_width)
+
+
+def test_day_sevens_dormers_stand_low_enough_to_cover_the_painted_dormers_and_sit_on_the_slope():
+    """Will, 2026-12-04: "day 7 roof has topology issues". The dormer boxes stood 0.7 m back on the slope, higher than the painted dormers, whose window
+    frames showed under them. Each box's front now starts at or below the bottom of the painted window and its sides end on the slope."""
+    import json
+    w, d, h, _ = L.BODY[7]
+    fy = -d / 2
+    extras = fronts.tudor_extras(w, d, h, fy)
+    rate = (w - h) / (-fy)
+    table = json.loads((ROOT / 'wflevels/advent_24_buildings/windows.json').read_text())['7']
+    slope = [r for r in table if r[3] < 0.285]                      # the painted windows in the slate band, art v above the wall
+    painted_bottom = max(r[3] for r in slope)                       # the lowest edge of a painted dormer window (largest v)
+    t = (0.285 - painted_bottom) / 0.285
+    y_painted, z_painted = fy + t * (-fy), h + t * (w - h)           # on the slope, at the painted window's bottom edge
+    fronts_ = [pts for pts, key, out in extras if key == 'cream' and tuple(out) == (0, -1, 0) and len(pts) == 4 and pts[0][1] > fy + 0.1]
+    assert len(fronts_) == 2
+    for pts in fronts_:
+        yf, zb = pts[0][1], pts[0][2]
+        assert abs(zb - (h + rate * (yf - fy))) < 1e-6, 'the box front stands on the slope'
+        assert yf <= y_painted + 1e-6 and zb <= z_painted + 1e-6, 'the box starts at or below the painted dormer window'

@@ -20,7 +20,7 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
         # A fitted front (fronts.py) carries its own roofline; only the chimney of 7 and 24 is added here, as high as that roof needs.
         if n in (1, 7, 24):
             g.box(x + w * .28, y + d * .14, top, .65, .65, fitted, stone)
-            g.box(x + w * .28, y + d * .14, top + fitted - .1, .85, .85, .22, snow)
+            g.box(x + w * .28, y + d * .14, top + fitted - .1, .85, .85, .22, snow, snowy=False)    # snowy would pile cones on the cap
         return
     # Frame only the sides and upper edge: the numbered door and swing remain clear.
     if n in (1, 7, 18, 24):

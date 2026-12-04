@@ -194,3 +194,7 @@ Desktop engine, December 13 and December 3 at 18:00, built from `37941ee04` (`ca
 
 [![day 3 as a row of three houses, wide shot](../diagnostics/advent-building-detail-2026-12-03/day3-row-houses-wide.png)](../diagnostics/advent-building-detail-2026-12-03/day3-row-houses-wide.png)
 [![day 3's row of houses, plaque open, windows lit](../diagnostics/advent-building-detail-2026-12-03/day3-row-houses-close-lit.png)](../diagnostics/advent-building-detail-2026-12-03/day3-row-houses-close-lit.png)
+
+### Day 7's roof (2026‑12‑04)
+
+**Will, 2026‑12‑04:** days 10, 14 and 24 good; "day 7 roof has topology issues, afaict, but it's hard to zoom in on that building". Enlarged engine close-ups ([before](../diagnostics/advent-building-detail-2026-12-03/day7-roof-before.png), [after](../diagnostics/advent-building-detail-2026-12-03/day7-roof-after.png)) showed: the two dormer boxes stood 0.7 m back on the slope, higher than the painted dormers, whose window frames showed under them (now `DORMER_SETBACK` 0.42 m, tested against the painted windows); the cross gable's two side slopes are seen edge-on from the front and their roof texture aliased into a shimmering dark strip (now plain slate); the chimney's snow cap was a snowy box and grew cones (now `snowy=False`). The stack of white cones above the chimney is the rising smoke effect, not geometry. 37 753 triangles. APK `f0a5bc58…`.
