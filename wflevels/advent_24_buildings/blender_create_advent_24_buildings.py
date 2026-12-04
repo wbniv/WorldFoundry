@@ -45,8 +45,8 @@ NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensa
 import os  # noqa: E402
 if os.environ.get('ADVENT_SHOW_FPS') == '1':
     NAME += '_fps'  # isolated review build (its own name); the normal app now shows the framerate by default too (the Dream does not)
-if os.environ.get('ADVENT_MANY_CANDLES') == '1':
-    NAME += '_many'  # isolated review build whose More forest candles checkbox starts ticked (for a cast1 profile)
+if os.environ.get('ADVENT_MANY_CANDLES') == '0':
+    NAME += '_nomany'  # isolated review build whose Candles on every forest tree checkbox starts unticked (for a cast1 comparison)
 if os.environ.get('ADVENT_LOOKS'):
     NAME += '_looks'  # isolated review build whose texture checkboxes start as given: all=0, all=1 or key=0|1,... (layout.LOOKS)
 if os.environ.get('ADVENT_TEXTURE_PROBE') == '1':
@@ -781,17 +781,17 @@ platform('Forest', forest_geo, vis=L.VIS_FOREST)
 STICK, FLAME = hexrgb('#efe6cf'), hexrgb('#ffd36b')
 sticks, fin_sticks = Geo(), Geo()
 flames = {(c_, p_): Geo() for c_ in range(L.FLAME_CLASS_COUNT) for p_ in (1, 2)}
-forest_sticks, many_sticks = Geo(), Geo()
+forest_sticks = Geo()
 for candle_ in candles.candles():
-    for pts_, out_ in candles.stick_faces(candle_['foot']):
-        {'finale': fin_sticks, 'forest': forest_sticks, 'many': many_sticks}.get(candle_['tree'], sticks).face(list(pts_), STICK, snowy=False, outward=out_)
+    if candle_['tree'] != 'many':       # the forest's flame-only candles have no stick: it would be a pixel from the wide shot
+        for pts_, out_ in candles.stick_faces(candle_['foot']):
+            {'finale': fin_sticks, 'forest': forest_sticks}.get(candle_['tree'], sticks).face(list(pts_), STICK, snowy=False, outward=out_)
     for p_ in (1, 2):
-        for pts_, out_ in candles.flame_faces(candle_['foot'], p_):
+        for pts_, out_ in (candles.glow_faces if candle_['tree'] == 'many' else candles.flame_faces)(candle_['foot'], p_):
             flames[(candle_['cls'], p_)].face(list(pts_), FLAME, emit=True, snowy=False, outward=out_)
 platform('Candles', sticks, vis=L.VIS_CANDLES)
 platform('FinaleCandles', fin_sticks, vis=L.VIS_FIN_CANDLES)
 platform('ForestCandles', forest_sticks, vis=L.VIS_FOREST_CANDLES)
-platform('ManyCandles', many_sticks, vis=L.VIS_MANY_CANDLES)
 for (c_, p_), geo_ in flames.items():
     platform(f'Flames{c_}_{p_}', geo_, vis=candles.flame_cell(c_, p_))
 
@@ -927,7 +927,7 @@ for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
     assert value in ('0', '1') and (key == 'all' or key in look_start), f'ADVENT_LOOKS: {item!r}'
     look_start.update({k: int(value) for k in (look_start if key == 'all' else [key])})
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if MODE == 'app' else 0,   # Will, 2026-12-04: "default FPS on" in the app (the Level Settings checkbox unticks it); the Dream stays clean
-                                                 forth.MANY_CANDLES_FIELD: 1 if os.environ.get('ADVENT_MANY_CANDLES') == '1' else 0,
+                                                 forth.MANY_CANDLES_FIELD: 0 if os.environ.get('ADVENT_MANY_CANDLES') == '0' else 1,
                                                  'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
                                                  **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)},
                                                  forth.DETAIL_FIELD: look_start['detail'],

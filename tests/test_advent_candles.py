@@ -56,7 +56,7 @@ def test_candles_are_counted_classed_and_within_the_frame_budget():
     assert {c['cls'] for c in cs if c['tree'] == 'forest'} == set(range(L.FOREST_CLASS0, L.MANY_CLASS0)), 'the forest has its own classes'
     assert {c['cls'] for c in cs if c['tree'] == 'many'} == set(range(L.MANY_CLASS0, L.FLAME_CLASS_COUNT)), 'so do the many-candles trees'
     t = candles.triangle_count()
-    assert t['forest'] + t['sticks'] + t['flames'] <= 8000, t     # the plan: about 5 500 on a level of 22 000 under a 38 000 cap; More forest candles added 2 000 (the generator asserts the level total)
+    assert t['forest'] + t['sticks'] + t['flames'] <= 8100, t     # the plan: about 5 500 on a level of 22 000 under a 38 000 cap; the every-tree flames added 2 200 (the generator asserts the level total)
 
 
 def test_sticks_and_flames_have_the_planned_triangle_counts_and_face_outward():
@@ -145,9 +145,9 @@ def test_time_of_day_is_dusk_clock_day_or_night():
     assert tl.tod_cells(43200.0, L.TOD_DAY)[L.VIS_TOD_VEIL_DAY] == 1 and tl.tod_cells(43200.0, L.TOD_DAY)[L.VIS_TOD_VEIL_NIGHT] == 0
 
 
-def test_the_many_candles_have_their_own_checkbox_need_the_forest_and_stay_apart_from_the_few():
-    """Will, 2026-12-04: two settings for the forest, a few candles and many candles. More forest candles lights one candle on each of
-    MANY_CANDLE_TREES further trees, in its own flame classes, so neither checkbox lights the other's flames."""
+def test_the_every_tree_flames_have_their_own_checkbox_need_the_forest_and_stay_apart_from_the_few():
+    """Will, 2026-12-04: "even more forest candles isn't nearly enough". Candles on every forest tree lights two small flames (no stick) on each of
+    the forest's firs, in its own flame classes, so neither checkbox lights the other's flames."""
     dec12 = tl.dream(tl.day_number(2026, 12, 12), 64800.0)
     both = tl.candle_cells(dec12, 64800.0, forest_candles=1, many_candles=1)
     assert both[L.VIS_FOREST_CANDLES] == 1 and both[L.VIS_MANY_CANDLES] == 1
@@ -161,7 +161,8 @@ def test_the_many_candles_have_their_own_checkbox_need_the_forest_and_stay_apart
     assert tl.candle_cells(dec12, 64800.0, candles=0, many_candles=1)[L.VIS_MANY_CANDLES] == 0
     cs = candles.candles()
     many = [c for c in cs if c['tree'] == 'many']
-    assert len(many) == candles.MANY_CANDLE_TREES * candles.CANDLES_PER_MANY_TREE
-    few_trees = {t['index'] for t in candles.forest_candle_trees(candles.forest())}
-    many_trees = {t['index'] for t in candles.many_candle_trees(candles.forest())}
-    assert len(many_trees) == candles.MANY_CANDLE_TREES and not (few_trees & many_trees), 'the two sets are on different trees'
+    assert len(many) == len(candles.forest()) * candles.CANDLES_PER_MANY_TREE, 'two flames on every forest tree'
+    assert len(candles.many_candle_trees(candles.forest())) == len(candles.forest())
+    faces = candles.glow_faces(many[0]['foot'], 1) + candles.glow_faces(many[0]['foot'], 2)
+    assert sum(len(pts) - 2 for pts, _ in faces) == 4, 'a flame-only candle is two triangles a pose, and has no stick'
+    assert all(abs(c['foot'][1] - t['base'][1]) <= max(r for _, r, _ in t['tiers']) + 1e-6 for c, t in zip(many[::2], candles.forest()))

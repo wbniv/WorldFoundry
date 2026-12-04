@@ -37,7 +37,7 @@ LOOK_DEFAULTS = (1, 0, 1, 1, 1, 1, 1, 1)
 CAMERA_FIELDS = (('Camera motion', 3, C_MODE), ('Camera control', 1, C_CTRL))
 DETAIL_FIELD = 'Building detail'      # one checkbox for every modelled extra (window relief and, later, the awning and the pagoda skirts)
 FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = 'Forest', 'Candles', 'Forest candles', 'Flicker', 'Time of day'
-MANY_CANDLES_FIELD = 'More forest candles'     # the forest and the candles (candle_words)
+MANY_CANDLES_FIELD = 'Candles on every forest tree'     # the forest and the candles (candle_words)
 DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133,
                   **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}, DETAIL_FIELD: 142, 'Camera motion': 143, 'Camera control': 144,
                   FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, MANY_CANDLES_FIELD: 148, FLICKER_FIELD: 149, TIME_FIELD: 150}

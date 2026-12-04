@@ -58,7 +58,9 @@ FOREST_SPACING = 3.6                    # metres between trunks, at least
 FOREST_NEAR = 30                        # the nearest this many are two-tier firs, the rest one cone
 CANDLES_PER_FOREST_TREE = 3
 FOREST_CANDLE_TREES = 24
-MANY_CANDLE_TREES, CANDLES_PER_MANY_TREE = 90, 1      # More forest candles: one candle on each of this many further trees
+CANDLES_PER_MANY_TREE = 2                              # Candles on every forest tree: this many flames on each of the forest's firs (flame only, no stick)
+GLOW_W = 0.38                                            # a forest flame's width (m): bigger than a real one, for it is seen from 30 to 80 m
+GLOW_POSES = ((0.65, 0.05), (0.48, -0.05))                # (height, lean in x) of pose 1 (tall) and pose 2 (short): a vertical diamond facing the front
 BASE_Z = L.ROWS[0][1]                   # the back shelf's snow
 
 
@@ -95,11 +97,8 @@ def forest_candle_trees(trees: List[dict]) -> List[dict]:
 
 
 def many_candle_trees(trees: List[dict]) -> List[dict]:
-    """The MANY_CANDLE_TREES forest firs of More forest candles: spread through the forest by a fixed stride, never one of the few-candle trees."""
-    taken = {t['index'] for t in forest_candle_trees(trees)}
-    rest = [t for t in trees if t['index'] not in taken]
-    step = max(1, len(rest) // MANY_CANDLE_TREES)
-    return [rest[min(len(rest) - 1, 2 + k * step)] for k in range(MANY_CANDLE_TREES)]
+    """Candles on every forest tree: all of them."""
+    return list(trees)
 
 
 # ---------------------------------------------------------------- candles
@@ -144,8 +143,8 @@ def candles() -> List[dict]:
     for t, tree in enumerate(many_candle_trees(forest())):
         for j in range(CANDLES_PER_MANY_TREE):
             tier = j % len(tree['tiers'])
-            angle = (t + 3) * GOLDEN + j * GOLDEN * 1.7
-            out.append({'foot': tier_point(tree, tier, angle, 0.3), 'cls': L.MANY_CLASS0 + k % L.MANY_FLAME_CLASSES, 'tree': 'many'})
+            angle = -math.pi / 2 + 1.1 * math.sin((t * 7 + j * 3 + 1) * GOLDEN)          # the half of the tree that faces the front
+            out.append({'foot': tier_point(tree, tier, angle, 0.35), 'cls': L.MANY_CLASS0 + k % L.MANY_FLAME_CLASSES, 'tree': 'many'})
             k += 1
     return out
 
@@ -181,6 +180,14 @@ def flame_faces(foot: Vec, pose: int) -> List[Tuple[Face, Vec]]:
     return faces
 
 
+def glow_faces(foot: Vec, pose: int) -> List[Tuple[Face, Vec]]:
+    """A forest tree's flame on `foot` in pose 1 (tall, leaning +x) or 2 (short, leaning -x): one vertical diamond facing the front (2 triangles)."""
+    height, lean = GLOW_POSES[pose - 1]
+    x, y, z = foot
+    pts = ((x, y, z), (x + GLOW_W / 2, y, z + height * 0.35), (x + lean, y, z + height), (x - GLOW_W / 2, y, z + height * 0.35))
+    return [(pts, (0.0, -1.0, 0.0))]
+
+
 def flame_cell(cls: int, pose: int) -> int:
     """The visibility cell of pose 1 or 2 of flame class cls."""
     return L.FLAME0 + 2 * cls + (pose - 1)
@@ -191,4 +198,6 @@ def triangle_count() -> dict:
     trees = forest()
     forest_tris = sum(6 * len(t['tiers']) for t in trees)
     cs = candles()
-    return {'forest': forest_tris, 'sticks': 10 * len(cs), 'flames': 2 * 6 * len(cs), 'candles': len(cs), 'trees': len(trees)}
+    real = [c for c in cs if c['tree'] != 'many']
+    many = [c for c in cs if c['tree'] == 'many']
+    return {'forest': forest_tris, 'sticks': 10 * len(real), 'flames': 2 * 6 * len(real) + 2 * 2 * len(many), 'candles': len(cs), 'trees': len(trees)}
