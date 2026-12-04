@@ -1,6 +1,6 @@
 # Cloudgate Gompa: a real water wheel, modelled rocks and shrubs, and painted textures for the whole level
 
-**Status: decided, 2026‑12‑04; nothing built yet.** Will chose the overshot wheel (D1 = A) and gave the level three extra texture pages (D3), spending some of them on more detailed textures for the clock face and the house walls and roofs ([section 4](#4-more-detailed-clock-face-house-walls-and-roofs)) and on the stairs ([section 5](#5-the-stairs)). Codex paints every texture. The chorten's ring of prayer wheels goes and the Prayer wheels maximum drops to 234 ([section 6](#6-no-ring-of-prayer-wheels-round-the-chorten)), and a sweep of the level found the other flat or under-textured surfaces ([section 7](#7-sweep-surfaces-still-flat-or-under-textured)).
+**Status: in progress, 2026‑12‑04.** Built and pushed (`db87ec88c`): the overshot wheel with its flume (phase 1), the chorten ring removed and the Prayer wheels maximum at 234 (section 6), and all 24 Codex source textures (phase 2's images; see [Progress](#progress)). Still to build: phase 2's packing and phase 3. Will chose the overshot wheel (D1 = A) and gave the level three extra texture pages (D3), spending some of them on more detailed textures for the clock face and the house walls and roofs ([section 4](#4-more-detailed-clock-face-house-walls-and-roofs)) and on the stairs ([section 5](#5-the-stairs)). Codex paints every texture. The chorten's ring of prayer wheels goes and the Prayer wheels maximum drops to 234 ([section 6](#6-no-ring-of-prayer-wheels-round-the-chorten)), and a sweep of the level found the other flat or under-textured surfaces ([section 7](#7-sweep-surfaces-still-flat-or-under-textured)).
 
 Will, 2026‑12‑04, looking at gompa16 on cast1:
 
@@ -244,6 +244,22 @@ flowchart LR
    - The suite, the VM verifier and the mockup checks (sightlines 16/16).
    - cast1 profile at the defaults and at the limits.
 5. **Ship.** Repack the bundle, build the APK, install on cast1, and show Will.
+
+## Progress
+
+| Step | State |
+|---|---|
+| ~~1. Overshot wheel, flume, trestle~~ | done (`db87ec88c`): rim 0.3 m deep, 16 raked buckets, 8 spokes, on a trestle on the crag east of the fall; flume from the fall's east edge to a lip just past the top; test `test_the_overshot_wheel_is_fed_by_its_flume_and_the_fall_is_tall` |
+| ~~6. No chorten ring, Prayer wheels 0–234~~ | done (`db87ec88c`): 258 actors, 73 220 town triangles (were 268, 95 236); director 72 267 bytes (was 80 268); the director clamps a saved value above 234; VM verifier 5823 frames, 0 mismatches |
+| ~~2a. Codex source textures~~ | done (`db87ec88c`): 24 images in `wflevels/monastery_village/textures/src/`, `run_codex.py`, `prompts.json`, `PROVENANCE.md` |
+| 2b. Texture pages and the device VRAM | to do (see the findings below) |
+| 3. Rocks, shrubs, faceted cliffs, clock face, houses, stairs, the sweep's surfaces | to do |
+| 4–5. Build, cast1 cost, ship | each step ships to cast1 as it lands |
+
+**Findings while building:**
+
+- **No wrap inside an atlas.** The engine packs every texture of a room into one page (textile), so a texture cannot repeat by UVs past 0–1, and "UVs in metres" cannot wrap. The plan's world-scaled tiling therefore splits each large face into cells the size of one texture repeat (about 4 m), each cell mapped 0–1 onto its tile. This costs triangles in proportion to area: about 2 600 for the 21 000 m² of rock, and it merges with the faceting, whose facets are already 1–2 m. `generate.py` needs an explicit-UV path for these meshes (today only the yaks carry explicit UVs).
+- **Three extra pages need a bigger device page.** Today the room page is 1024 × 1024 (`textile.flags`). The Clocks APK gives every clock a 2048 × 1024 slot in a 2048 × 2048 VRAM (`android/screensaver/src/clocks/assets/wf_args.txt`, set for Cuckoo Village). The existing atlas, the yak sheet and the flags plus three 1024² pages need a 2048 × 2048 room page. That means a 2048 × 2048 slot and a 2048 × 4096 VRAM for the whole Clocks app (the perm page needs room too), which doubles its VRAM memory. That is a device-wide change, so it is checked on cast1 before the textures go in. The fallback is a 2048 × 1024 room page (one extra page's worth) with the textures at half the planned sizes.
 
 ## Verification
 
