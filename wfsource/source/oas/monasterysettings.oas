@@ -9,7 +9,7 @@ TYPEHEADER(Monastery Settings,MonasterySettings)
     TYPEENTRYINT32(Flag colours,,0,4,0,"Traditional|Sun-faded|Pastel|Weathered|Deep dye",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Dye colours of the prayer flags")
     @* Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): read by the director, not by MonasterySettings::update.
     TYPEENTRYINT32(Houses,,0,24,14,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of houses in the village; the monastery and the byre and the stair remain")
-    TYPEENTRYINT32(Prayer wheels,,0,500,108,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of prayer wheels: the courtyard gallery and the chorten and the kora first and then the village lanes")
+    TYPEENTRYINT32(Prayer wheels,,0,234,108,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of prayer wheels: the courtyard gallery and the stair first and then the kora round the hall")
     TYPEENTRYINT32(Cloud sea,,0,1,0,"Translucent|Opaque",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Mist the cliff fades into or a solid sea of cloud")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc

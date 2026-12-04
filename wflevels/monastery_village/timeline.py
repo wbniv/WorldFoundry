@@ -678,7 +678,7 @@ def program():
     set_('mday', hr * 60 + mi)
     t, sod, mday = tm, P.var('sod'), P.var('mday')
     set_('nh', prop(None, 'Houses', L.HOUSES_DEFAULT))          # the settings, read once a frame (each read is a call)
-    set_('nw', prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT))
+    set_('nw', mn(mx(prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT), 0), L.PRAYER_WHEELS_MAX))   # a value saved before the maximum fell to 234 is clamped
     set_('wl', prop(None, 'Window lights', 1))
     show = t < SHOW
     in15 = (mi > 14.5) & (mi < 15.5) & (sc < SOLO)

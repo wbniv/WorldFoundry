@@ -26,7 +26,7 @@ OAS2OAD = ROOT / "wftools/oas2oad-rs/target/release/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "MonasterySettings"
 FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0, 2, 0), "Yak coat": (0, 4, 0),
-          "Flag colours": (0, 4, 0), "Houses": (0, 24, 14), "Prayer wheels": (0, 500, 108), "Cloud sea": (0, 1, 0)}
+          "Flag colours": (0, 4, 0), "Houses": (0, 24, 14), "Prayer wheels": (0, 234, 108), "Cloud sea": (0, 1, 0)}
 
 
 def test_the_reference_model_checks_itself():
@@ -35,9 +35,10 @@ def test_the_reference_model_checks_itself():
 
 
 def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
-    """Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): 500 slots, each on the ground it stands on."""
+    """Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): 234 slots since 2026-12-04 (no chorten ring, the
+    village lanes have none), each on the ground it stands on."""
     layout = level_modules.load("monastery_village", "layout")
-    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 500
+    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 234
     for w in layout.WHEELS:
         assert layout.wheel_ground(w) == w[2], w             # the stair's on their treads, the rest on the ground
 
@@ -396,34 +397,31 @@ def test_the_waterfall_flows_and_its_wraps_hide_behind_the_brink():
         assert max(steps) - min(steps) < 1e-6 and abs(steps[0] + spacing / 40) < 1e-6, (name, steps[:3])
 
 
-def test_the_water_wheel_is_driven_by_the_waterfall_and_the_fall_is_tall():
-    """Will, 2026-12-04, on cast1: "wheel is not lined up with waterfall", "waterfall is not tall enough", then, of the
-    wheel centred in the fall: "it can't be in the center of the waterflow". The wheel stands beside the fall with the
-    water pouring through the paddles on one side (its centre clear of the water, its paddle tips well inside it), its
-    rim and paddles spanning the water's depth, its axle reaching back into the crag; the director turns it so that the
-    side under the water moves down; the fall pours off the crag's top from within 1.5 m of the courtyard."""
+def test_the_overshot_wheel_is_fed_by_its_flume_and_the_fall_is_tall():
+    """Will, 2026-12-04: the wheel was "not lined up with waterfall", then "it can't be in the center of the waterflow",
+    then chose an overshot wheel fed by a flume (plan docs/plans/2026-12-04-gompa-rocks-cliffs-wheel.md, D1 = A). The
+    flume leaves the fall inside its width, runs downhill to a lip just past the wheel's top on the far side, 0.1-0.4 m
+    above the paddle tips; the wheel's paddles stay clear of the fall; the director's turn carries that far side down;
+    the wheel is solid (a rim 0.3 m deep, 16 buckets) and its trestle stands on the rock; the fall pours off the crag's
+    top from within 1.5 m of the courtyard."""
     layout, town, tl = level_modules.load("monastery_village", "layout", "town", "timeline")
     f = layout.FALL
     cx, cy, cz, r = layout.WATERWHEEL
+    fx0, fx1, fy, fz0, fz1 = layout.FLUME
     x0, x1 = f["x"] - f["w"] / 2, f["x"] + f["w"] / 2
-    assert not x0 - .3 < cx < x1 + .3, "the hub must stand clear of the water"
-    side = 1 if f["x"] > cx else -1                                              # +1: the water is east of the hub
-    tip = cx + side * (r + .25)                                                  # the paddles reach r + 0.25
-    assert x0 + .3 < tip < x1 + .3 if side > 0 else x0 - .3 < tip < x1 - .3, (tip, x0, x1)
-    assert f["z1"] + r < cz < f["z0"] - layout.FALL_BRINK - r                    # below the brink, above the mist
-    assert f["z0"] >= layout.COURT_Z - 1.5, f["z0"]
-    assert layout.top_z(f["x"], f["y"] + .1) == f["z0"]                         # the lip is the crag's top edge
+    assert x0 < fx0 < x1 and fz0 > fz1, "the flume starts in the fall and runs downhill"
+    side = 1 if fx1 > cx else -1
+    assert .1 < side * (fx1 - cx) < .6, "the lip is just past the wheel's top, on the far side from the fall"
+    assert .1 < fz1 - (cz + r + .25) < .4, "the lip is just above the paddle tips"
+    assert cx - side * (r + .25) > x1 + .05 if side > 0 else cx + r + .25 < x0 - .05, "the paddles clear the fall"
+    assert abs(fy - (cy - .225)) < .3, "the flume lines up with the wheel's width"
+    assert f["z0"] >= layout.COURT_Z - 1.5 and layout.top_z(f["x"], f["y"] + .1) == f["z0"]
+    assert layout.top_z(cx, cy) == layout.WHEEL_FOOT, "the trestle stands on the crag"
     scene = town.Town()
     town.waterfall(scene)
-    water = [v[1] for name in [*(f"Fall{g}" for g in range(layout.FALL_GROUPS)), "FallSheet0", "FallSheet1", "WaterfallBrink"]
-             for v in scene.models[name][0].vertices]
-    wheel, origin, _ = scene.models["WaterWheel"]
-    ys = [v[1] + origin[1] for v in wheel.vertices]
-    assert max(ys) >= f["y"] + .3, "the axle reaches into the crag behind the fall"
-    rim = [v[1] + origin[1] for v in wheel.vertices if math.hypot(v[0], v[2]) > r - .01]
-    assert min(rim) < min(water) and max(rim) > max(water) - .1, (min(rim), max(rim), min(water), max(water))
-    # +b about y carries a point on the wheel's east side (+x) down: the side under the water must be the one going down
-    b0, b1 = (tl.frame(10, 4, s)[0]["WaterWheel", "b"] for s in (40.0, 41.0))
-    turn = (b1 - b0) * math.tau
-    z_after = -side * math.sin(turn)                                             # a rim point at (side, 0) after the turn
-    assert z_after < 0, "the water side of the wheel must move down"
+    wheel = scene.models["WaterWheel"][0]
+    rim = [math.hypot(v[0], v[2]) for v in wheel.vertices]
+    assert max(rim) >= r + .2 and sum(1 for c in wheel.colors if c == "wood") >= 16 + 16
+    # +b about y carries the east side (+x) down: the side under the pour must go down
+    b0, b1 = (tl.frame(10, 4, s_)[0]["WaterWheel", "b"] for s_ in (40.0, 41.0))
+    assert -side * math.sin((b1 - b0) * math.tau) < 0, "the side under the pour must move down"

@@ -6,7 +6,7 @@ table and printing the visibility cells after each frame. Plan docs/plans/2026-1
 (Verification 2 to 4; HOWTO T4): the hour show frame by frame at noon, midnight, 01:00 and 10:00 (and the stable yak's
 walk-out in the 9 s before noon and midnight), the three solos, entry
 at 09:59:59, 10:00:10, 10:30:04 and 23:59:59, clock jumps both ways, a whole Journey quarter, dawn and dusk, the settings
-(Still, lights off, snow always and never, Houses 0/1/7/14/24, Prayer wheels 0/37/108/250/500, both Cloud seas) and
+(Still, lights off, snow always and never, Houses 0/1/7/14/24, Prayer wheels 0/37/108/200/234 and an out-of-range 500 (clamped to 234), both Cloud seas) and
 winter against summer; layout 2's walkers along their tables; the stacks stay balanced every frame.
 
     python3 tests/verify_monastery_village_forth.py
@@ -152,7 +152,7 @@ def run(tmp: Path):
     try:
         modes = ((0, 1, 0, WINTER, 14, 108, 0), (1, 1, 0, WINTER, 14, 108, 0), (0, 0, 1, SUMMER, 14, 108, 0),
                  (0, 1, 2, WINTER, 14, 108, 0), (0, 1, 0, SUMMER, 14, 108, 0), (0, 1, 0, WINTER, 0, 0, 1),
-                 (0, 1, 0, WINTER, 24, 500, 0), (0, 1, 0, WINTER, 1, 250, 1), (0, 1, 0, WINTER, 7, 37, 0))
+                 (0, 1, 0, WINTER, 24, 500, 0), (0, 1, 0, WINTER, 24, 234, 0), (0, 1, 0, WINTER, 1, 200, 1), (0, 1, 0, WINTER, 7, 37, 0))
         for still, lights, snow, day, houses, wheels, cloud in modes:
             host.settings(still, lights, snow, houses, wheels, cloud)
             for h, m, s in (cases() if (still, lights, snow, day, houses, wheels, cloud) == modes[0] else cases()[::17]):

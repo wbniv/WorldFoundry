@@ -795,10 +795,11 @@ def checks(S):
                 'the walls, the boulders and shrubs, the flag poles, the grazing yaks and every prayer wheel'
                 + ('' if not clashes else ': ' + ', '.join(clashes[:4]))))
 
-    # 3d. the prayer wheels: 500 slots on the ground, clear of everything, the default ending at the end of a run
+    # 3d. the prayer wheels: every slot on the ground, clear of everything, the default ending at the end of a run, or
+    # (since the chorten ring went, 2026-12-04) part-way along the one run behind the hall, out of the main views
     off = [k + 1 for k, w in enumerate(NL.WHEELS) if NL.wheel_ground(w) != w[2]]      # the stair's: on their treads
     d0 = NL.PRAYER_WHEELS_DEFAULT
-    clean = NL.WHEELS[d0 - 1][5] != NL.WHEELS[d0][5]
+    clean = NL.WHEELS[d0 - 1][5] != NL.WHEELS[d0][5] or NL.WHEELS[d0][5] == NL.DEFAULT_ENDS_IN
     runs = []
     for w in NL.WHEELS:
         if not runs or runs[-1][0] != w[5]:
@@ -807,7 +808,7 @@ def checks(S):
     ok = len(NL.WHEELS) >= NL.PRAYER_WHEELS_MAX and not off and not wclash and clean
     out.append((ok, f'{len(NL.WHEELS)} prayer-wheel slots for the setting\'s 0–{NL.PRAYER_WHEELS_MAX}, every one on the ground and '
                 f'clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default '
-                f'{d0} is whole runs (the courtyard front row, the stair, the chorten ring)'
+                f'{d0} is the courtyard front row, the stair and the kora as far as {NL.WHEELS[d0 - 1][5]}'
                 + ('' if not off else f'; off the ground: {off[:6]}') + ('' if not wclash else '; ' + ', '.join(wclash[:4]))
                 + ('' if clean else f'; the default stops part-way along {NL.WHEELS[d0][5]}')))
 
