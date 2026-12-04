@@ -1,6 +1,6 @@
 # Engine: a level with one room keeps its textures in the permanent page
 
-**Status: phases 2–3 built and tested on branch `perm-vram` (not pushed), 2026‑12‑04; stopped at the size check.** The core engine + cook diff is about 275 changed code lines (engine +103/−40, textile-rs +74/−15, the `VRPG` writer +43), over the ~150 this plan set as the sign of drift, so it waits for review before anything is pushed (see [Size check](#size-check-2026-12-04)). Phase 6 is partly done on the same branch (default On, holders and capabilities regenerated, HOWTOs, `--no-fps` removed pending Will's call); phase 4 and the per-level inventory are not started. Will, on the preallocation design: "sounds perfect!"
+**Status: phases 2–3 built and tested on branch `perm-vram` (not pushed), 2026‑12‑04; stopped at the size check.** The core engine + cook diff is about 275 changed code lines (engine +103/−40, textile-rs +74/−15, the `VRPG` writer +43), over the ~150 this plan set as the sign of drift, so it waits for review before anything is pushed (see [Size check](#size-check-2026-12-04)). Phase 6 is partly done on the same branch (default On, holders and capabilities regenerated, HOWTOs, `--no-fps` removed pending Will's call); the per-level inventory is done (every level of both packs already carries the sheet; Minute Machine and Cuckoo Village gained capabilities files; see [Inventory](#inventory-2026-12-04)); phase 4 is not started. Will, on the preallocation design: "sounds perfect!"
 
 Will, 2026‑12‑04, on the Gompa texture plan's ask for a 2048 × 2048 room page: "so we need an engine change :-O. For levels with only 1 room, we can allocate only the PERM VRAM and none of the rooms' VRAM."
 
@@ -90,21 +90,61 @@ Will, 2026‑12‑04: "while you're doing a pass on all the levels, also default
 - Every level is rebuilt in the same pass as the VRAM recook, so its exported settings carry the new default.
 - On the TV, a level's stored "1" turns the counter on despite `--no-fps`. A device where someone saved "0" for a level keeps it off, since a saved choice wins.
 
-**Not every level carries the sheet yet** (Will: "does this address the settings changes required for aquarium and 3d clocks?"). A grep of each level's `.lev` for the field, 2026‑12‑04, to be confirmed level by level, because a field stored by id would be missed:
+**Every level already carries the sheet** (Will: "does this address the settings changes required for aquarium and 3d clocks?"). An earlier grep of each level's `.lev` for the field's name reported Minute Machine, Cuckoo Village and all 12 tanks as missing it. That list was stale: a `.lev` stores a holder's field only when it differs from the default, so the name never appears there. Will: "seems stale".
 
-| Pack | Carries `Show framerate` | Missing |
-|---|---|---|
-| 3D Clocks (18) | 15 | Minute Machine, Cuckoo Village. Tide Harbour and Anamorphic Shards carry it but have no `settings-capabilities.json`, so the phone cannot reach it |
-| Aquarium (12 tanks) | none found | all 12 |
+### Inventory, 2026‑12‑04
+
+Resolved level by level on branch `perm-vram`: the holder is the object the level's `.lev` places whose `Class Name` is a settings holder (an `.oas` that includes `settings.inc`); "sheet" means that `.oas` includes `global_settings.inc`; "built" means `wflevels/<id>-standalone.iff` lists `Show framerate`; capabilities is the file whose owner is that object's actor index and whose type is the holder's (generator `--out` in `build.sh`, `wflevels/<id>/settings-capabilities.json`, or an Android asset). `scripts/audit-level-settings.py --roster levels` agrees: every reachable level lists the field, with snowgoons and marble-madness-3d-astra exempt as before. `tests/test_global_level_settings.py` asserts every row.
+
+| Pack | Level | Holder object (class) | Sheet | Built | Capabilities |
+|---|---|---|---|---|---|
+| 3D Clocks | Minute Machine | `MinuteMachineSettings` (levelsettings) | yes | yes | `wflevels/minute_machine/settings-capabilities.json` (new, this pass) |
+| 3D Clocks | Tide Harbour | `TideHarbourSettings` (tideharboursettings) | yes | yes | `android/screensaver/src/clocks/assets/tide-harbour-settings.json` |
+| 3D Clocks | Train Loops | `TrainLoopsSettings` (trainloopssettings) | yes | yes | `wflevels/train_loops/settings-capabilities.json` |
+| 3D Clocks | Bamboo Tipper and Pond | `BambooPondSettings` (bamboopondsettings) | yes | yes | `wflevels/bamboo_tipper_pond/settings-capabilities.json` |
+| 3D Clocks | Triple-axis Tourbillon | `TourbillonSettings` (tourbillonsettings) | yes | yes | `wflevels/triple_axis_tourbillon/settings-capabilities.json` |
+| 3D Clocks | Cuckoo Village | `CuckooVillageSettings` (cuckoovillagesettings) | yes | yes | `wflevels/cuckoo_village/settings-capabilities.json` (new, this pass) |
+| 3D Clocks | Moon Lantern | `MoonLanternSettings` (moonlanternsettings) | yes | yes | `wflevels/moon_lantern/settings-capabilities.json` |
+| 3D Clocks | Metronome Forest | `MetronomeForestSettings` (metronomeforestsettings) | yes | yes | `wflevels/metronome_forest/settings-capabilities.json` |
+| 3D Clocks | Lighthouse | `LighthouseSettings` (lighthousesettings) | yes | yes | `wflevels/lighthouse/settings-capabilities.json` |
+| 3D Clocks | Anamorphic Shards | `AnamorphicShardsSettings` (anamorphicshardssettings) | yes | yes | `android/screensaver/src/clocks/assets/anamorphic-shards-settings.json` |
+| 3D Clocks | Hour Tree | `HourTreeSettings` (hourtreesettings) | yes | yes | `wflevels/hour_tree/settings-capabilities.json` |
+| 3D Clocks | The Corolla Gauge | `CorollaGaugeSettings` (corollagaugesettings) | yes | yes | `wflevels/corolla_gauge/settings-capabilities.json` |
+| 3D Clocks | Dutch Cuckoo Village | `DutchCuckooVillageSettings` (dutchcuckoovillagesettings) | yes | yes | `wflevels/dutch_cuckoo_village/settings-capabilities.json` |
+| 3D Clocks | Mirror and Haze | `MirrorHazeSettings` (mirrorhazesettings) | yes | yes | `wflevels/mirror_haze/settings-capabilities.json` |
+| 3D Clocks | Globe in a 24‑hour Sun Ring | `GlobeSunRingSettings` (globesunringsettings) | yes | yes | `wflevels/globe_sun_ring/settings-capabilities.json` |
+| 3D Clocks | Lava lamp | `LavaLampSettings` (lavalampsettings) | yes | yes | `wflevels/lava_lamp/settings-capabilities.json` |
+| 3D Clocks | Cloudgate Gompa | `MonasterySettings` (monasterysettings) | yes | yes | `wflevels/monastery_village/settings-capabilities.json` |
+| 3D Clocks | Lantern Bridge | `LanternBridgeSettings` (lanternbridgesettings) | yes | yes | `wflevels/lantern_bridge/settings-capabilities.json` |
+| Aquarium | Clownfish & Sea Anemone | `LevelSettings` (levelsettings) | yes | yes | none (no `actor-map.json` either) |
+| Aquarium | Blue Shrimp | `LevelSettings` (levelsettings) | yes | yes | none |
+| Aquarium | Calm Betta | `LevelSettings` (levelsettings) | yes | yes | none |
+| Aquarium | Jellyfish | `JellyfishSettings` (jellyfishsettings) | yes | yes | none |
+| Aquarium | Lionfish | `LevelSettings` (levelsettings) | yes | yes | none |
+| Aquarium | Planted Tank | `PlantedTankSettings` (plantedtanksettings) | yes | yes | none (the separate Planted app's `planted-settings.json` describes its own level's object, not this tank's) |
+| Aquarium | Asian Arowana | `LevelSettings` (levelsettings) | yes | yes | none |
+| Aquarium | Tiger Barbs | `LevelSettings` (levelsettings) | yes | yes | none |
+| Aquarium | Gulf of Thailand Reef | `ReefSettings` (reefsettings) | yes | yes | none |
+| Aquarium | Gulf of Thailand Reef ‑ Anime | `ReefSettings` (reefsettings) | yes | yes | none |
+| Aquarium | Sea Stars | `SeaStarsSettings` (seastarssettings) | yes | yes | `android/screensaver/src/aquarium/assets/sea-stars-settings.json` |
+| Aquarium | Discus | `DiscusSettings` (discussettings) | yes | yes | none |
+
+What this means:
+
+- **No level needed the sheet added.** All 30 holders include `global_settings.inc` and every built level lists `Show framerate`, so no `.oas` changed and no level was rebuilt for the sheet.
+- **Tide Harbour and Anamorphic Shards had capabilities all along.** Their `build.sh` writes them to the Clocks flavor's assets rather than to `wflevels/<id>/settings-capabilities.json`. Both carry `Show framerate` On.
+- **Minute Machine and Cuckoo Village gain capabilities** in this pass: a generator command in each `build.sh` (the same form as every other clock), run through `scripts/clock_capabilities.py`.
+- **"Phone capabilities" is a file, not a working phone form.** Of all these files, only Sea Stars' is served to the phone: `TankSettingsProvider` reads `sea-stars-settings.json`, and `ClocksSettingsProvider` serves only the rotation choice. No code reads `wflevels/*/settings-capabilities.json` at runtime. **Open, for Will:** whether the 11 other tanks get capabilities files, and how the Aquarium and Clocks phone forms reach a level's settings, is a design decision this plan does not make; the test lists those 11 tanks as an expected gap (strict xfail).
+- **Built levels may still carry the old default.** Every built level predates the change to 1, and levcomp fills an unset field from the `.oad` at compile time, so a built holder probably stores "0" (not decoded here). That is harmless: the engine leaves a stored "0" alone and, with `--no-fps` gone, the counter is on. Each level picks up "1" when it is next rebuilt (the VRAM recook pass).
 
 So this pass also:
-1. **Inventory.** Writes a per-level table for both packs, kept in this plan: a settings holder with the global sheet (yes/no) and phone capabilities (yes/no).
-2. **Every level gets the sheet.** A level with its own holder adds `@include global_settings.inc`. A level with none places one minimal `LevelSettings` object, as the HOWTO already describes. Then it is rebuilt and its capabilities are regenerated.
+1. ~~**Inventory.**~~ Done 2026‑12‑04, the table above.
+2. ~~**Every level gets the sheet.**~~ Nothing to add: every level already has it (table above). The two clocks without a capabilities file got one.
 3. **`--no-fps` in the Dream host.** **Decided by Will, 2026‑12‑04:** "yes: confirming the frame-rate counter should be on by default on the TV (dropping --no-fps). yes, defaulted on in the level settings. all levels should have this setting". Done on branch `perm-vram` (`f7da54e7a`: `dream_host.cc` passes no `--no-fps`, `tests/test_dream_host_vram.py` asserts it). It goes, so On is the default on the TV and a level's saved "0" is the only way to turn the counter off. If Will wants it kept, a stored "1" still overrides it. A test asserts whichever is chosen.
 
 **HOWTO.** See [HOWTO updates](#howto-updates).
 
-**Test.** `tests/test_global_level_settings.py` gains a check that the sheet's `Show framerate` default is 1 and that every compiled holder `.oad` carries it.
+**Test.** `tests/test_global_level_settings.py` gains a check that the sheet's `Show framerate` default is 1 and that every compiled holder `.oad` carries it. For every level of both packs it also asserts that the level places one holder whose `.oas` includes the sheet, that the built level lists `Show framerate`, and that a capabilities file describes that holder with `Show framerate` On (the 11 tanks without one are a strict xfail until the phone-form decision above).
 
 ## HOWTO updates
 
