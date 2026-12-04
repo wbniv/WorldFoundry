@@ -203,7 +203,7 @@ Per page, from the log: PSS 44,269 / 60,673 / 77,073 / 93,461 kB (baseline 27,21
 
 **And the cap is a policy, not a limit the device showed.** The memory class is the Java heap's limit; native and GL memory are not bound by it, and the probe saw no GL error, no kill, and 370 MB still available after four pages. The Clocks app itself already runs above 60 % of 128 MB on cast1: Gompa at 109–127 MB PSS ([gompa layout plan](2026-12-03-gompa-layout-and-paths.md)), the lava lamp at 73–75 MB. Applied to the real app rather than to the probe's 27 MB baseline, the rule would leave no budget at all.
 
-**Decided, 2026‑12‑04:** Will accepted the texture-counted reading (32 MiB ceiling, 16 MiB per level), which holds once a page keeps no CPU copy ([free the texture CPU copy](2026-12-04-free-texture-cpu-copy.md)), and asked for cast1's limits to be every app's default. **Defaults change** (branch `perm-vram-defaults`, one commit on top of `perm-vram`, so it reverts alone; held off `perm-vram` until that plan's verification passes):
+**Decided, 2026‑12‑04:** Will accepted the texture-counted reading (32 MiB ceiling, 16 MiB per level), which holds once a page keeps no CPU copy ([free the texture CPU copy](2026-12-04-free-texture-cpu-copy.md)), and asked for cast1's limits to be every app's default. **Defaults change** (commit `143869fb1` on branch `perm-vram-defaults`, so it reverts alone; **merged locally into `perm-vram` 2026‑12‑05 as `917f3d1e6`**, after that plan's verification steps 1 and 2 passed; not pushed):
 
 | Limit | Before | Default now | Why |
 |---|---|---|---|
@@ -212,6 +212,19 @@ Per page, from the log: PSS 44,269 / 60,673 / 77,073 / 93,461 kB (baseline 27,21
 | `--vram-slot-width/height` | engine 256², Dream host and Aquarium 1024², Clocks 2048 × 1024 | **unchanged** | A level cooked without `VRPG` makes every declared room slot at this size (the moon's nine) |
 
 The Clocks `wf_args.txt` keeps only its slot (2048 × 1024, Cuckoo Village's page), and the Aquarium's only its slot (1024²). Every device other than cast1 is unmeasured: the tablet (Adreno) and the Pixel (Mali‑G715) were offline, so these defaults are cast1's, not a proven minimum across the pack's devices.
+
+After the merge (2026‑12‑05, worktree container): `pytest tests/test_dream_host_vram.py tests/test_aquarium_thai_reef.py::test_reef_room_pages_fit_aquarium_texture_slots tests/test_seahorse_asset.py` → `27 passed, 1 skipped`; the Debug + ASan engine rebuilt from the merge passes `pixelmap_context_loss_gl` (`ok`) and `level_texture_slots` (`PASS`), and its `-h` prints the new defaults:
+
+```
+	--vram-width N		Total VRAM box width  (default 8192)
+	--vram-height N		Total VRAM box height (default 8192)
+	--vram-slot-width N	Transient texture slot width  (default 256)
+	--vram-slot-height N	Transient texture slot height (default 256)
+	--vram-perm-width N	Permanent texture slot width  (default 2048)
+	--vram-perm-height N	Permanent texture slot height (default 2048)
+```
+
+`dream_host.cc` is Android-only and was not compiled here; its argv is checked by `tests/test_dream_host_vram.py`. No Clocks or Aquarium APK was built or installed with the new defaults.
 
 **Open for Will:** which ceiling defines the budget. Under the first reading Gompa's one 2048 × 2048 perm page (32 MiB with its copy) fits; under the second it does not, and the texture plan's half-size fallback applies. A ceiling based on what the device tolerates (MemAvailable, or a probe run past the cap until `GL_OUT_OF_MEMORY` or a kill) would be a new rule, not this plan's. (Chosen 2026‑12‑04: see above.)
 
