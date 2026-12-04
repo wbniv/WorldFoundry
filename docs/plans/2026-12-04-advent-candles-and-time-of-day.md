@@ -1,0 +1,105 @@
+# Advent calendar: candles with flickering flames, and the village's settings
+
+**Status:** plan, 2026‑12‑04. Will: "i want candles and flickering flames and settings like in german cuckoo village". Answers the same day: candles **on all the trees**; settings **Candles + Flicker** and **Time of day**; flicker by **swapping two shapes** (the village's shipped option A). Nothing is built yet. The touch session (`worldfoundry-wbniv-92`) is editing `forth.py`, `layout.py` and `timeline.py` for the camera, so the build waits for it to land. Rank **T4** (a new mailbox family across generator, reference model, director and settings, and a frame budget with no spare room).
+
+## Context
+
+The German cuckoo village ([flicker plan](2026-11-22-cuckoo-village-candle-flicker.md), [day and night](2026-11-24-german-cuckoo-village-day-night.md)) lights ten candles on every tree from 1 December to 6 January, flickers each flame by swapping a tall and a short built shape about seven times a second, and offers **Candles all year**, **Window lights**, **Seasonal events**, **Sound**, **Camera motion**, **Houses** and **Trees** in its Level Settings. Its sky and its lights follow the device's local clock. Advent has **Window lights**, **Snowfall**, the texture and detail checkboxes and the camera settings, a fixed blue-hour dusk, and 17 trees: six firs at the terrace ends, ten on the near bank and the finale tree. Advent runs at **31.3 fps on cast1 against a floor of 30**, so every triangle added has to be paid for.
+
+## Candles
+
+- **Where.** Every tree: the 16 small firs (3 cone tiers each) and the finale tree. Each carries **6 candles**, not the village's 10: the firs are about 3 m tall and the frame budget is tight (below).
+- **Size.** The village's candles (stick 0.12 m, flame 0.075 m) would be 2 px and 1 px at the wide shot (a pixel is about 6 cm at 60 m). Advent's are **drawn about twice as large** (stick 0.24 m, flame 0.15 m), with an emissive flame, so they read as warm sparks from the wide shot and as candles in the close-ups. Q1 below.
+- **Shapes.** A candle stick is a 4-sided prism (10 triangles); all sticks of the level are **one static mesh**. A flame is a 6-triangle tetrahedron in two poses (tall, leaning one way; short, leaning the other), as the village's option A. Estimated **2 250 triangles** in all (17 trees × 6 candles × (10 + 2 × 6)); the level is at about 22 200 now, the cap 38 000, and the memory ceiling near 42 000.
+- **Lit.** From dusk to dawn of the Time of day setting, and only with **Window lights** and **Candles** on. A tree lights with the building nearest it, as the village's trees light with their house, so the finale tree lights on 24 December with the other windows.
+
+```mermaid
+flowchart TD
+    G["blender_create_advent_24_buildings.py<br/>candles.py: sticks (1 mesh) + flames (2 poses x 2 groups per tree)"] --> A["actors: Candles, CandleFlames_a1..b2_NN<br/>visibility cells 455 and 460..527"]
+    T["timeline.py<br/>flame_shape(t, tree, group)"] --> F["forth.py<br/>av-flames: one rule per group"]
+    S["adventsettings: Candles, Flicker, Time of day"] --> F
+    F --> A
+    F -. "checked frame by frame" .-> V["tests/verify_advent_24_buildings_forth.py<br/>real zForth VM"]
+```
+
+## Flicker
+
+The village's rule, unchanged in kind: for tree `i` and group `g` (three candles each), with phase `p = frac((2i + g) x 0.618034)` and `t` the director's second of the minute, **shape 1 when sin(2π(2.3 t + p)) + sin(2π(3.7 t + 2p)) > 0, otherwise shape 2.** The two rates are whole cycles in a minute, so the flicker is continuous at the wrap; it changes shape about 7 times a second per group, about 4 frames at 30 fps. With **Flicker** off the director shows shape 1 only. The rule goes into `timeline.py` first as `flame_shape`, then into `forth.py`, and the VM test compares them, as for every other cell.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Unlit
+    Unlit --> Shape1: lit, Flicker on, x above 0
+    Unlit --> Shape2: lit, Flicker on, x at or below 0
+    Unlit --> Still: lit, Flicker off
+    Shape1 --> Shape2: x crosses zero down
+    Shape2 --> Shape1: x crosses zero up
+    Shape1 --> Unlit: dawn, Candles off, or Window lights off
+    Shape2 --> Unlit: dawn, Candles off, or Window lights off
+    Still --> Unlit: dawn, Candles off, or Window lights off
+```
+
+## Settings (the village's, as Advent needs them)
+
+| Setting | Kind, default | What it does |
+|---|---|---|
+| **Candles** | checkbox, on | the sticks and flames are drawn (December, from dusk). Off hides them and gives the frames back |
+| **Flicker** | checkbox, on | the flames flicker; off holds shape 1 |
+| **Time of day** | radio: Dusk, Follow the clock, Day, Night; default Dusk | below |
+| Window lights, Snowfall, Camera motion | as today | unchanged |
+
+Not taken from the village: **Houses** and **Trees** (Advent has 24 doors and a fixed set), **Seasonal events** and **Candles all year** (Advent is December), **Sound** (no sound yet). They are options for later.
+
+[![Level Settings with the three new rows, and the times of day](2026-12-04-advent-candles-and-time-of-day/level-settings.png)](2026-12-04-advent-candles-and-time-of-day/level-settings.html)
+
+## Time of day
+
+**What the village did.** A day, a warm and a night sky layer blended by the engine's per-material opacity, and scripted light colour from the local clock, both merged on this branch; windows and flames are self-lit, so they stay readable. The transitions are 05:30 to 06:30 and 17:30 to 18:30.
+
+**Why Advent is harder.** Advent's buildings are **prelit**: the key light and the cool fill are baked into the vertex colours and the painted fronts, and the engine only Gouraud-shades prelit materials. A light-colour mailbox therefore changes nothing on them. The fog colour (the haze) is fixed at build time (`FoggingColor 0x8e88bc`, read once in `camera.cc`), so a day sky would meet a dusk-coloured haze. What can change at runtime, without engine code, is **which sky is visible, how bright and opaque a veil or a layer is, and which actors are shown**.
+
+**Phase 0 is a spike, not a build:** try, in the desktop engine, (a) the sky crossfade alone (dusk, day, night layers by opacity), (b) a translucent dark-blue **night veil** and a pale **day veil** over the village, kept off the windows and flames by drawing them first, and (c) swapping the lit facade layer's strength. Measure each on cast1 (veils are overdraw). The haze colour is the open problem: either it stays dusk-coloured (acceptable at night, wrong by day), or the camera's fog needs a runtime write, which is an **engine change and needs Will's explicit permission** (the village's plan sets the same rule). The spike decides; Q3 below.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Dusk
+    Dusk --> Night: Follow the clock after 18:30 (fade 17:30 to 18:30)
+    Night --> Dawn: 05:30 to 06:30
+    Dawn --> Day
+    Day --> Dusk: 17:30 to 18:30
+    Dusk --> Day: Day chosen
+    Dusk --> Night: Night chosen
+    note right of Dusk: Dusk chosen holds this look all day
+```
+
+## Budget and risks
+
+- **Frames.** cast1 is at 31.3 fps against 30. The first +10 000 triangles cost 4.4 fps in the earlier probe, quantised by the 60/30 cadence, so 2 250 may cost nothing or may drop a step. **Phase 0 measures it** with a probe build before the candles are built for real; the candle count (6 a tree) and the stick (10 triangles) are the levers, then Candles default off.
+- **Memory.** About 24 500 triangles in all, far under the 38 000 cap.
+- **Cells.** 455 and 460 to 527 are free (the facades use 400 to 453, the touch steering 880 to 890, scratch 600 and up and 700 and up); `layout.py` carries them.
+- **Collision.** `forth.py`, `layout.py`, `timeline.py` and `adventsettings.*` are being edited by the touch session; the build starts after its camera commit lands.
+
+## Phases
+
+| # | Phase | Tier | Done when |
+|---|---|---|---|
+| 0 | A candle probe build and the Time of day spike on cast1 and the desktop engine | T3 | candle cost and the day, veil and haze options are measured, recorded here |
+| 1 | `candles.py`, the actors, `flame_shape` in `timeline.py`, `av-flames` in `forth.py`, VM match | T3 | the VM test matches the model, a capture shows lit trees |
+| 2 | Settings: Candles, Flicker (and Time of day when Phase 0 allows) in `adventsettings.oas/.ht/.oad`, the director, the tests | T3 | each checkbox changes the capture; defaults in the generator |
+| 3 | Time of day built, to the option Phase 0 picks | T4 | the three looks and the clock follow, no flash across a jump |
+| 4 | New APK, cast1 profile (candles on and off), install | T3 | the fps is recorded and at or above 30 with the defaults |
+
+## Questions
+
+| # | Question | Recommended |
+|---|---|---|
+| Q1 | Candles about twice life-size so the wide shot shows them? | **Yes**: at true size they are 1 to 2 px |
+| Q2 | 6 candles a tree rather than the village's 10? | **Yes**, for the budget; raise it if Phase 0 shows room |
+| Q3 | If the haze cannot follow the clock without an engine hook, allow the one-line fog write? | **Ask after the spike**, with the measured look |
+
+## Verification
+
+1. `python3 -m pytest tests/test_advent_*.py` and `timeline.py --selftest` pass, with the new tests for `flame_shape` and the cells.
+2. `tests/verify_advent_24_buildings_forth.py` compares the director with the model over the new segments: 0 mismatches.
+3. Desktop capture at dusk and at night (`ADVENT_CLOCK`), Candles on and off: the trees show lit candles, the off capture none.
+4. cast1 profile, default settings, two 30 s runs: at or above 30 fps; candles off for the comparison.

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f7afd1281) | Plan index: Advent camera commit link |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf0e03f0d) | Plan persisted random screensaver rotation |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/58cccad1d) | Plan index: Advent building detail |
@@ -110,6 +111,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+f7afd1281	author	Will Norris
+f7afd1281	added	1
+f7afd1281	deleted	1
+f7afd1281	files	1
+f7afd1281	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 1cd93667f	author	Will Norris
 1cd93667f	added	1
 1cd93667f	deleted	0
