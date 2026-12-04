@@ -69,9 +69,9 @@ sequenceDiagram
   E->>V: limits only (--vram-slot-*, --vram-perm-*)
   L->>V: perm page header 2048×2048
   V->>G: create the perm texture, 2048×2048
-  L->>V: declared room slots: 0 (one-room level, textures in perm)
+  L->>V: declared room slots 0 (one-room level, textures in perm)
   Note over V,G: no room slot, no room texture
-  Note over L,G: a multi-room level: N slots at the largest room page's size,<br/>created here, before the first frame; room changes upload into them
+  Note over L,G: a multi-room level gets N slots at its largest room page size, created here before the first frame, and room changes upload into them
 ```
 
 **What it buys Gompa.** All of its textures (the existing atlas, the yak sheet, the flags, the skies and the three new pages) fit one 2048 × 2048 perm page. The cost is one 2048² texture, 16 MiB on the GPU and the same in CPU buffer. Today Gompa holds a 2048 × 1024 room slot (8 MiB) plus a 1024² perm slot (4 MiB) plus the other eight unused room slots. Every other clock with one room gains the same way: no empty room slots, and a perm slot no bigger than its textures.
