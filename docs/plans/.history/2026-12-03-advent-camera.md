@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/7d84b379a) | Plan: the faster touch is in the candles APK, installed on cast1 |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/7c40cd64d) | Advent camera: a touch steer is three times as fast as a held key |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/573a149b3) | Plan: the touch-camera build measured on cast1 at 31.3 fps |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/ef369d5aa) | Advent camera: touch drag turns, pinch dollies (phase C4) |
@@ -12,6 +13,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+7d84b379a	author	Will Norris
+7d84b379a	added	1
+7d84b379a	deleted	1
+7d84b379a	files	1
+7d84b379a	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 7c40cd64d	author	Will Norris
 7c40cd64d	added	2
 7c40cd64d	deleted	2

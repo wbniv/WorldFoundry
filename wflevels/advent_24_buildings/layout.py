@@ -150,8 +150,10 @@ BTN_A, BTN_UP, BTN_DOWN, BTN_RIGHT, BTN_LEFT = 1, 0x0800, 0x1000, 0x2000, 0x4000
 BTN_TURN_L, BTN_TURN_R, BTN_IN, BTN_OUT = 0x10, 0x20, 0x40, 0x80
 TOUCH_EASE = 0.2                                      # seconds a touch steer eases in over (a held D-pad key waits HOLD_START, then HOLD_RAMP)
 TOUCH_START = HOLD_START + HOLD_RAMP - TOUCH_EASE     # a touch hold timer starts here: the ramp has TOUCH_EASE left
-TOUCH_GAIN = 3.0                                      # a touch steer turns and dollies this many times faster than a held key (Will: "too much motion for too little change")
+TOUCH_GAIN = 3.0                                      # a touch dolly is this many times as fast as a held key (Will: "too much motion for too little change")
+TOUCH_AZ_GAIN = 6.0                                   # a touch turn is this many times as fast (90 degrees a second; Will: "zoom is ok on both; rotate is too slow on both with touch")
 TOUCH_STEER = ((BTN_LEFT, BTN_TURN_L), (BTN_RIGHT, BTN_TURN_R), (BTN_UP, BTN_IN), (BTN_DOWN, BTN_OUT))   # (D-pad key, its touch twin)
+TOUCH_RATE = {BTN_LEFT: TOUCH_AZ_GAIN, BTN_RIGHT: TOUCH_AZ_GAIN, BTN_UP: TOUCH_GAIN, BTN_DOWN: TOUCH_GAIN}   # a touch twin's speed against its key
 
 
 def smooth(u: float) -> float:
