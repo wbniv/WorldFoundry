@@ -265,8 +265,11 @@ full_art = not os.environ.get('ADVENT_PROBE_TEX') and os.environ.get('ADVENT_TEX
 # texture can be tried on the TV without a rebuild. The probe builds (full_art off) have no textures and draw the
 # plain geometry always. Hidden actors are skipped by the renderer.
 plain = {key: Geo() for key in L.LOOKS}
+BACK_EDGE_Y = L.ROWS[0][0] - 4.5 + 14.5
 for r, (y, z) in enumerate(L.ROWS):
-    yb = 80.0 if r == 0 else L.ROWS[r - 1][0] - 4.0
+    # The back terrace ends 14.5 m behind its buildings, as deep as the middle one (it ran back to y = 80 until Will, 2026-12-04:
+    # "shorten the top shelf"); the sky shows beyond it.
+    yb = BACK_EDGE_Y if r == 0 else L.ROWS[r - 1][0] - 4.0
     args = (0, (y - 4.5 + yb) / 2, -2.0, 120, yb - (y - 4.5), z + 2.0, STONE)
     terrain.box(*args, omit=('front', 'top') if full_art else ())
     if full_art:
@@ -289,9 +292,6 @@ for side in (-1, 1):
         terrain.box(19 + side * 3.3, py, .05, .52, .52, .16, SNOW)
 for py in (-13, -11, -9, -7, -5):
     terrain.box(19, py, -1.18, 6.2, .07, .035, hexrgb('#aeb9c6'), snowy=False)
-# A small ridge behind the village (the castle that stood on the back terrace is gone: Will, 2026-12-03).
-for x_, radius_, height_ in ((-55, 18, 6), (-18, 22, 7), (18, 20, 6), (53, 18, 7)):
-    terrain.cone(x_, 52, 10, radius_, height_, hexrgb('#cbd3df'), n=8)
 # Small evergreens and lanterns stand at the ends of each terrace, outside
 # the plaque sightlines. Keep them in the static terrain mesh.
 for y_, z_ in L.ROWS:
@@ -844,7 +844,7 @@ if TRI_PROBE:
         tri_i += 1
 
 # ---------------------------------------------------------------- level, camera, director
-# A faint depth haze (plan 2026-12-03-advent-camera.md): the far shelf and the ridge fade towards the horizon colour. Fixed at
+# A faint depth haze (plan 2026-12-03-advent-camera.md): the far shelf fades towards the horizon colour. Fixed at
 # build time: the engine has no runtime write for the camera's fog. ADVENT_NO_HAZE=1 builds without it (the old 900 to 1000 m).
 FOG_START, FOG_FULL = (900., 1000.) if os.environ.get('ADVENT_NO_HAZE') == '1' else (110., 250.)
 actor('Level', 'levelobj')

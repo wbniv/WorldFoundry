@@ -1,5 +1,11 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1d84efb67) | Advent: day 19's library at the art's own proportions |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f2a4313c2) | Advent: day 17's conservatory at the art's own proportions |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/2f8cd74f1) | Advent: day 12's station skyline revised from the traced art (towers, glazed arch, pediment) |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1c522b985) | Advent: day 13's committed front measured on cast1 at 31.3 fps |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1b9e0b15d) | Advent: day 8's temple revised from the traced art (uniform scale, pediment cut from the art) |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/437edcbd8) | Advent: day 3's stepped gable revised from the traced art (steps, finial ball, wing ends) |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e1f05b7d2) | Advent: level outputs with day 13's fitted gothic front, before/after captures and plan note |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/bb4c27d47) | Revert "Advent: day 13 gets a fitted gothic front" |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/a2db4a469) | Advent: day 13 gets a fitted gothic front |
@@ -16,6 +22,36 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+1d84efb67	author	Will Norris
+1d84efb67	added	1
+1d84efb67	deleted	0
+1d84efb67	files	1
+1d84efb67	body	Day 19's art was squashed to 0.80 (7.2 m tall for 9 m wide). Its trace is flat: the\nfrieze at v 0.014, the pilaster caps at v 0. BODY 19 becomes (9.0, 6.0, 9.0, 7.2):\nuniform, with the plaque on the medallion at v 0.20. The 13 cm pilaster caps are not\ncut out. Skyline error is 0.0095 (90th percentile 0.015), just inside the test's 0.01\n(REVISED adds 19). Over every automatic wide-shot pose no plaque is hidden by another\nbuilding, including door 11 behind it. Triangles 22 632 -> 22 648 (window relief on the\ntaller wall). Checks: 112 Advent tests and timeline --selftest PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+f2a4313c2	author	Will Norris
+f2a4313c2	added	1
+f2a4313c2	deleted	0
+f2a4313c2	files	1
+f2a4313c2	body	The trace of day 17's art (outlines.json) is flat across the top (v at most 0.012), so\nthe glazed low roof is right and the only fault left was scale: 7.6 m tall for 8 m wide.\nBODY 17 becomes (8.0, 6.0, 8.0, 5.04): uniform, with the plaque on the medallion at\nv 0.37. Skyline error 0.004 (test REVISED adds 17). Over every automatic wide-shot pose,\ngrowing 17 (and 19 to 9 m next) hides no plaque. Triangles unchanged at 22 632.\nChecks: 111 Advent tests and timeline --selftest PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+2f8cd74f1	author	Will Norris
+2f8cd74f1	added	1
+2f8cd74f1	deleted	0
+2f8cd74f1	files	1
+2f8cd74f1	body	Day 12's arch was a parabola (edge v 0.15, top v 0.04). It is now the traced skyline,\nARCH_12: the left half as points, mirrored, covering the corner tower, the glazed shed's\narch with its two ribs, and the pediment up to the top of the art. arched() cuts strips\nfrom the art onto the wall top (v 0.147) and extrudes them 0.3 m, and a barrel roof with\nthe same profile runs behind. Uniform scale as before, so z_of_v puts 'arched' with the\nuniform kinds. BODY 12 h 6.82, ROOF_RISE 12 1.18, plaque unchanged.\n\ntrace_outline.py: ARTS takes an optional third field, the narrowest feature kept in px.\nDay 12 uses 27, so its thin iron cresting is left out. The other traces are unchanged.\nSkyline error 0.010 -> 0.003 (test REVISED (3, 8, 12, 13)). Triangles 22 012 -> 22 632\nin both modes. Checks: 110 Advent tests and timeline --selftest PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+1c522b985	author	Will Norris
+1c522b985	added	1
+1c522b985	deleted	1
+1c522b985	files	1
+1c522b985	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+1b9e0b15d	author	Will Norris
+1b9e0b15d	added	1
+1b9e0b15d	deleted	0
+1b9e0b15d	files	1
+1b9e0b15d	body	A new front kind, pediment (fronts.py). Day 8 had been a gable_end front with the art\nsquashed to 0.79 (5.4 m tall for 8 m wide). It is now uniform: the wall goes to the cornice\nat v 0.155 (6.76 m), and the pediment triangle is cut from the art and extruded 0.35 m,\nwith a gable roof behind ridged at the apex. BODY 8 becomes (8.0, 6.0, 6.76, 4.16) with\nthe plaque on the medallion, and ROOF_RISE 8 becomes 1.24. Day 8 drops out of PEAK_U and\nEAVE_V. Skyline error against outlines.json is 0.002 of the face width (test REVISED now\n(3, 8, 13)). Over every automatic wide-shot pose, no plaque is hidden by another\nbuilding's box, before or after.\n\nThe worktree was rebased onto ef369d5aa, so these level outputs carry that director (touch\ngestures). Triangles: 22 003 -> 22 012 in both modes. Checks: 109 Advent tests and\ntimeline --selftest PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+437edcbd8	author	Will Norris
+437edcbd8	added	6
+437edcbd8	deleted	0
+437edcbd8	files	1
+437edcbd8	body	Day 13's method applied to day 3. trace_outline.py gains a "sky" mode: the backdrop\nabove the building (here the brick) is flood-filled from the top corners after a 9 px\nblur. outlines.json now holds 3, 8, 12, 13, 14, 17 and 19, and day 13's trace is\nunchanged. The crow steps are re-read from the trace (STEPS_3; the old 0.05-grid\nsteps were narrower than the art), and the finial ball and the wing ends (a ball at each\ncorner, a scroll at each foot of the gable) are cut out and extruded through\nfronts.extrude_pieces, which day 13 now shares. The wall goes to the cornice at v 0.305\n(BODY h 4.87, ROOF_RISE 2.14).\n\nfronts.painted_envelope reads the top of the painted front from any fit's facade UVs,\nand the new parametrised test holds each revised day to its trace. Day 3's skyline error\nfalls from 0.021 to 0.002 of the face width. Triangles: 21 906 -> 22 003 in both modes.\ncapture_day13.py takes --day N. Checks: 104 Advent tests and timeline --selftest PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 e1f05b7d2	author	Will Norris
 e1f05b7d2	added	27
 e1f05b7d2	deleted	1
