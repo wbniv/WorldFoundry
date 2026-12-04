@@ -90,9 +90,31 @@ Will, 2026‑12‑04: "while you're doing a pass on all the levels, also default
 - Every level is rebuilt in the same pass as the VRAM recook, so its exported settings carry the new default.
 - On the TV, a level's stored "1" turns the counter on despite `--no-fps`. A device where someone saved "0" for a level keeps it off, since a saved choice wins.
 
-**HOWTO.** The text describing the global sheet and its default changes from off to on, in `docs/howto/combine-levels-chooser-and-screensaver-launch.md` ("The settings every level offers") and `docs/howto/cuckoo-clock-village.md` (the settings table).
+**Not every level carries the sheet yet** (Will: "does this address the settings changes required for aquarium and 3d clocks?"). A grep of each level's `.lev` for the field, 2026‑12‑04, to be confirmed level by level, because a field stored by id would be missed:
+
+| Pack | Carries `Show framerate` | Missing |
+|---|---|---|
+| 3D Clocks (18) | 15 | Minute Machine, Cuckoo Village. Tide Harbour and Anamorphic Shards carry it but have no `settings-capabilities.json`, so the phone cannot reach it |
+| Aquarium (12 tanks) | none found | all 12 |
+
+So this pass also:
+1. **Inventory.** Writes a per-level table for both packs, kept in this plan: a settings holder with the global sheet (yes/no) and phone capabilities (yes/no).
+2. **Every level gets the sheet.** A level with its own holder adds `@include global_settings.inc`. A level with none places one minimal `LevelSettings` object, as the HOWTO already describes. Then it is rebuilt and its capabilities are regenerated.
+3. **`--no-fps` in the Dream host.** It goes, so On is the default on the TV and a level's saved "0" is the only way to turn the counter off. If Will wants it kept, a stored "1" still overrides it. A test asserts whichever is chosen.
+
+**HOWTO.** See [HOWTO updates](#howto-updates).
 
 **Test.** `tests/test_global_level_settings.py` gains a check that the sheet's `Show framerate` default is 1 and that every compiled holder `.oad` carries it.
+
+## HOWTO updates
+
+Will: "and update the HOWTO, too!" In the same change as the code:
+
+- **`docs/howto/combine-levels-chooser-and-screensaver-launch.md`:**
+  - **"The settings every level offers"**: `Show framerate` defaults to **On**. Every level in a pack must carry the global sheet: its own holder includes it, or a minimal `LevelSettings` object stands in. Say what `--no-fps` does after the decision above.
+  - **The VRAM paragraph** (the per-flavor `wf_args.txt`): the sizes are now per-device upper limits, not slot sizes. A level's slots come from its own cooked pages, allocated at level load and freed at level shutdown. A one-room level's textures live in the perm page. Give the per-device maximums once measured.
+- **`docs/howto/cuckoo-clock-village.md`**: the settings table's `Show framerate` default becomes On.
+- **`docs/level-building.md`**: the "choose texture page dimensions and runtime VRAM slots together" paragraph is rewritten. Page sizes now come from the cook (one-room levels: one perm page up to the device cap), and no `--vram-slot-*` switch is needed per level. It links this plan.
 
 ## Maximum VRAM we can request, per device
 
@@ -186,5 +208,6 @@ If the core diff grows past about 150 lines, that is a sign the design has drift
 
 - `wfsource/source/gfx/vmem.{hp,cc}`, `pixelmap.cc`, `material.cc`, `texture.cc`, `wfsource/source/asset/assslot.cc`: the engine.
 - `wftools/textile-rs/src/main.rs` and `config.rs`: the cook.
-- `android/screensaver/src/clocks/assets/wf_args.txt`: the slot sizes become limits; probably unchanged.
+- `android/screensaver/src/clocks/assets/wf_args.txt` and `wflevels/aquarium-wf_args.txt`: no longer sizes forced on every level, but **per-device upper limits**, set from the measured maximums ([Maximum VRAM per device](#maximum-vram-we-can-request-per-device)).
+- `docs/howto/combine-levels-chooser-and-screensaver-launch.md`, `docs/howto/cuckoo-clock-village.md`, `docs/level-building.md`: the HOWTO updates listed under [HOWTO updates](#howto-updates).
 - The engine's tests, `tests/test_dream_host_vram.py`, and a new one-room cook test.
