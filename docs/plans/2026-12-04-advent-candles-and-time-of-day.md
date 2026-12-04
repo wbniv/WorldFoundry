@@ -141,3 +141,7 @@ PASS
 J-9a73da7712dd  run 1: 29.97 fps, run 2: 29.97 fps, median 29.97, p99 33.367 ms, worst 33.368 ms
 ```
 **PASS** (29.97 is 30 on this display's 59.94 Hz: every frame took 33.37 ms, no frame dropped to 20). The comparison with candles off was not run; the earlier forest-and-candles build (J‑893f28c751a9) read 30.16.
+
+### More forest candles, and the framerate on by default (2026‑12‑04)
+
+**Will, 2026‑12‑04:** "does that put candles on all forest trees?" (no: 3 on each of 24 of 280) and, of the options, "two settings, a few candles and many candles". **More forest candles** (off by default, costs frames) puts one candle on each of 90 further trees, in four flame classes of its own, so neither forest checkbox lights the other's flames (`candles.many_candle_trees`, `layout.MANY_CLASS0`, cells 459 and the flame cells now from 500). The level is 37 495 triangles against the 38 000 cap. The checkbox texts that said "nearest forest trees" are corrected. The same day, **Show framerate** starts ticked in the app ("default FPS on"; the Dream stays clean).

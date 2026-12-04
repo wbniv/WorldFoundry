@@ -198,3 +198,23 @@ def test_the_app_flies_out_from_where_the_arc_had_got_to():
     f_out = a.step(DAY, SOD, 1 / 60, 0)               # close: the fly-out begins
     assert a.phase == L.PH_OUT and a.open_end > 6.0
     assert math.dist(f_out.eye, f_before.eye) < 0.2, 'the camera leaves from where it was, not from the arc\'s start'
+
+
+def test_the_tour_pan_steps_evenly_when_the_wall_clock_is_sampled_unevenly():
+    """Will, 2026-12-04: "the camera is jittery on pan of first row". The tablet's recording of the tour pass (60 fps, steady) showed the picture
+    advancing 1.2, 1.5 and 2.6 px in a repeating three-frame cycle: the wall clock is sampled when a frame starts, 12.5, 12.5 and 25 ms apart,
+    while the frames are shown 16.7 ms apart. The camera's own clock (App._camclock) must smooth that: the steps of the eye along the pass stay
+    within 10 % of each other where the raw clock's differ by 100 %."""
+    model = tl.App()
+    model.idle, model.tw, model.started = 100.0, 1.0, True
+    pattern = (0.0125, 0.0125, 0.025)
+    sod, xs, raw_xs = 64800.0 + 8.0, [], []
+    for i in range(900):
+        sod += pattern[i % 3]
+        f = model.step(DAY, sod, pattern[i % 3], 0)
+        xs.append(f.eye[0])
+        raw_xs.append(tl.tour_pass(sod)[1][0])
+    steps = [b - a for a, b in zip(xs[300:], xs[301:])]
+    raw_steps = [b - a for a, b in zip(raw_xs[300:], raw_xs[301:])]
+    assert (max(steps) - min(steps)) / (sum(steps) / len(steps)) < 0.10, (min(steps), max(steps))
+    assert (max(raw_steps) - min(raw_steps)) / (sum(raw_steps) / len(raw_steps)) > 0.7, 'the raw clock would have stepped unevenly'

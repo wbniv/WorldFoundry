@@ -153,11 +153,12 @@ def _finish(f: Frame, n_elig: int, december: bool):
     return f
 
 
-def dream(day: int, sod: float, still: bool = False, mode: int = L.CAM_TOUR) -> Frame:
-    """The Dream at WALL_DAY `day`, `sod` seconds after local midnight (plan: "Dream mode")."""
+def dream(day: int, sod: float, still: bool = False, mode: int = L.CAM_TOUR, cam: float = None) -> Frame:
+    """The Dream at WALL_DAY `day`, `sod` seconds after local midnight (plan: "Dream mode"); `cam` is the camera's clock (CameraClock.update), by
+    default the wall clock itself."""
     n = eligible(day)
     f = Frame()
-    wide = wide_cam(sod, still, mode)
+    wide = wide_cam(sod if cam is None else cam, still, mode)
     f.eye, f.look = wide
     if n == 0:
         return _finish(f, 0, False)
@@ -196,12 +197,34 @@ def dream(day: int, sod: float, still: bool = False, mode: int = L.CAM_TOUR) -> 
     return _finish(f, n, True)
 
 
+class CameraClock:
+    """The camera's clock (forth.py's av-cam-time): the wall clock is sampled when a frame starts but frames are shown at the display's steady
+    pace, so a steady pan stepped unevenly (12, 15 and 23 ms between samples on the tablet, from its recording). The camera runs on a clock that
+    moves CAM_SMOOTH of the way to the wall clock each frame (ct, a second of the hour), and the steering on a smoothed frame time (sdt); a gap of
+    CAM_SNAP seconds snaps. Float32 at every store, as the director's cells are."""
+
+    def __init__(self):
+        self.ct = self.sdt = 0.0
+        self.started = False
+
+    def update(self, sod: float, dt: float) -> float:
+        ms = f32(math.fmod(sod, 3600.0))
+        err = f32(math.fmod(f32(ms - self.ct + 1800.0), 3600.0) - 1800.0)
+        if not self.started or abs(err) > L.CAM_SNAP:
+            self.ct, self.sdt, self.started = ms, f32(dt), True
+        else:
+            self.ct = f32(math.fmod(f32(self.ct + f32(err * f32(L.CAM_SMOOTH))), 3600.0))
+            self.sdt = f32(self.sdt + f32(f32(f32(dt) - self.sdt) * f32(L.CAM_SMOOTH)))
+        return self.ct
+
+
 class App:
     """The remote-driven level (plan: "App mode"), stepped once per frame like the director."""
 
     def __init__(self, mode: int = L.CAM_TOUR, control: int = 1):
         self.mode, self.control = mode, control              # the Camera motion and Camera control settings
         self.az = self.dist = self.ret = self.idle = self.tw = self.open_end = 0.0     # steering offsets, release timer, idle seconds, tour weight
+        self.clock = CameraClock()
         self.hold = {L.BTN_LEFT: 0.0, L.BTN_RIGHT: 0.0, L.BTN_UP: 0.0, L.BTN_DOWN: 0.0}
         self.started = False
         self.focus = 1
@@ -215,7 +238,7 @@ class App:
     def _steer(self, raw: int, dt: float, sod: float):
         """Holding a direction in the wide shot turns and dollies the camera; letting go glides it back after RETURN_DELAY; a long
         idle starts the tour pass. Float32 at every store, as the director's cells are."""
-        dt = f32(dt)
+        dt, sdt = f32(dt), self.clock.sdt
         wide = self.phase in (L.PH_WIDE, L.PH_SHAKE)
         for bit, touch in L.TOUCH_STEER:             # a D-pad key or its touch twin (drag, pinch) holds the same timer; touch skips the wait
             if (raw & (bit | touch)) and wide and self.control:
@@ -228,16 +251,16 @@ class App:
         for bit, touch in L.TOUCH_STEER:             # a touch steer is TOUCH_RATE times as fast: a short drag or pinch must show
             if raw & touch:
                 on[bit] = f32(on[bit] * f32(L.TOUCH_RATE[bit]))
-        self.az = f32(max(-L.STEER_AZ_MAX, min(L.STEER_AZ_MAX, self.az + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.STEER_AZ_RATE * dt)))
-        self.dist = f32(max(L.STEER_D_MIN, min(L.STEER_D_MAX, self.dist + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.STEER_D_RATE * dt)))
+        self.az = f32(max(-L.STEER_AZ_MAX, min(L.STEER_AZ_MAX, self.az + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.STEER_AZ_RATE * sdt)))
+        self.dist = f32(max(L.STEER_D_MIN, min(L.STEER_D_MAX, self.dist + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.STEER_D_RATE * sdt)))
         steering = any(v > 0 for v in on.values())
         self.ret = 0.0 if (steering or not wide) else f32(self.ret + dt)
         g = L.smooth((self.ret - L.RETURN_DELAY) / L.RETURN_RAMP)                # the glide back eases in too
         if g > 0:
-            self.az = f32(self.az - max(-L.RETURN_AZ_RATE * g * dt, min(L.RETURN_AZ_RATE * g * dt, self.az)))
-            self.dist = f32(self.dist - max(-L.RETURN_D_RATE * g * dt, min(L.RETURN_D_RATE * g * dt, self.dist)))
+            self.az = f32(self.az - max(-L.RETURN_AZ_RATE * g * sdt, min(L.RETURN_AZ_RATE * g * sdt, self.az)))
+            self.dist = f32(self.dist - max(-L.RETURN_D_RATE * g * sdt, min(L.RETURN_D_RATE * g * sdt, self.dist)))
         self.idle = 0.0 if (raw or not wide) else f32(self.idle + dt)
-        active = math.fmod(math.fmod(sod, 3600.0), L.TOUR_PERIOD) < L.TOUR_LEN
+        active = math.fmod(self.clock.ct, L.TOUR_PERIOD) < L.TOUR_LEN
         target = 1.0 if (self.mode == L.CAM_TOUR and active and self.idle >= L.APP_IDLE and wide) else 0.0
         self.tw = f32(self.tw + max(-dt / L.TOUR_RAMP, min(dt / L.TOUR_RAMP, target - self.tw)))
 
@@ -257,6 +280,7 @@ class App:
             self.ahold = 0.0
         edge = (raw & ~self.prev & ~L.BTN_A) | select     # Select acts on the release of a short press
         self.prev = raw
+        self.clock.update(sod, dt)
         self._steer(raw, dt, sod)
         self.timer = f32(self.timer + f32(dt))
         if self.phase == L.PH_WIDE or self.phase == L.PH_SHAKE:
@@ -290,7 +314,7 @@ class App:
         # the frame
         december = n > 0
         f = Frame()
-        wide = wide_cam(sod, still, self.mode, self.az, self.dist, L.smooth(self.tw))
+        wide = wide_cam(self.clock.ct, still, self.mode, self.az, self.dist, L.smooth(self.tw))
         f.eye, f.look = wide
         for d in range(1, 25):
             f.swing[d] = 1.0 if (self.opened[d] and d <= n) else 0.0
@@ -324,13 +348,13 @@ def flame_x(sod: float, cls: int) -> float:
     return (math.sin(math.tau * (L.FLAME_RATES[0] * t + p)) + math.sin(math.tau * (L.FLAME_RATES[1] * t + 2 * p)))
 
 
-def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest: int = 0):
+def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest: int = 0, lit_many: int = 0):
     """cell -> 0/1 for the flame poses: lit, lit_finale and lit_forest are the Candles and Window lights settings with the season (the finale
     tree's also with its day, the forest trees' also with Forest and Forest candles); flicker holds pose 1 when off. Classes at a sign flip
     (|x| < FLAME_MARGIN) are left out."""
     out = {}
     for cls in range(L.FLAME_CLASS_COUNT):
-        on = lit if cls < L.FLAME_CLASSES else lit_finale if cls == L.FLAME_CLASSES else lit_forest
+        on = (lit if cls < L.FLAME_CLASSES else lit_finale if cls == L.FLAME_CLASSES else lit_forest if cls < L.MANY_CLASS0 else lit_many)
         x = flame_x(sod, cls)
         if flicker and abs(x) < FLAME_MARGIN:
             continue
@@ -340,15 +364,17 @@ def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest:
     return out
 
 
-def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1, forest_candles: int = 1):
+def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1, forest_candles: int = 1, many_candles: int = 1):
     """The visibility cells of the forest and the candles for frame f: lit when Candles and Window lights are on and it is December
-    (some door is eligible); the finale tree's candles also need its day, and the forest trees' need Forest and Forest candles."""
+    (some door is eligible); the finale tree's candles also need its day, the forest trees' need Forest and Forest candles, and the
+    many-candles trees' need Forest and More forest candles."""
     december = 1 if f.card == 0 else 0
     lit = candles * lights * december
     lit_finale = lit * f.tree
     lit_forest = lit * forest * forest_candles
-    out = {L.VIS_FOREST: forest, L.VIS_CANDLES: lit, L.VIS_FIN_CANDLES: lit_finale, L.VIS_FOREST_CANDLES: lit_forest}
-    out.update(flame_cells(sod, lit, lit_finale, flicker, lit_forest))
+    lit_many = lit * forest * many_candles
+    out = {L.VIS_FOREST: forest, L.VIS_CANDLES: lit, L.VIS_FIN_CANDLES: lit_finale, L.VIS_FOREST_CANDLES: lit_forest, L.VIS_MANY_CANDLES: lit_many}
+    out.update(flame_cells(sod, lit, lit_finale, flicker, lit_forest, lit_many))
     return out
 
 

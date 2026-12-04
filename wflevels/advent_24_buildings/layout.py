@@ -127,12 +127,14 @@ VIS_DETAIL = 398               # the Building detail checkbox: the window relief
 # The forest and the candles (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): three visibility cells for the static meshes
 # and one cell for each pose of each flame class. The flames of every tree are split over FLAME_CLASSES classes, a candle k in
 # class k % FLAME_CLASSES, and each class flickers on its own phase; the finale tree's flames are one more class.
-VIS_CANDLES, VIS_FOREST, VIS_FIN_CANDLES, VIS_FOREST_CANDLES = 455, 456, 457, 458
-FLAME0 = 460                   # 460 + 2 c + (pose - 1) for class c: 0..FLAME_CLASSES - 1 the hero trees', FLAME_CLASSES the finale tree's, and
+VIS_CANDLES, VIS_FOREST, VIS_FIN_CANDLES, VIS_FOREST_CANDLES, VIS_MANY_CANDLES = 455, 456, 457, 458, 459
+FLAME0 = 500                   # 500 + 2 c + (pose - 1) for class c: 0..FLAME_CLASSES - 1 the hero trees', FLAME_CLASSES the finale tree's, and
 FLAME_CLASSES = 8              # FOREST_CLASS0 .. FLAME_CLASS_COUNT - 1 the forest trees' (their own Forest candles checkbox)
 FOREST_FLAME_CLASSES = 4
 FOREST_CLASS0 = FLAME_CLASSES + 1
-FLAME_CLASS_COUNT = FOREST_CLASS0 + FOREST_FLAME_CLASSES
+MANY_FLAME_CLASSES = 4        # the many-candles trees' flames (More forest candles, their own checkbox)
+MANY_CLASS0 = FOREST_CLASS0 + FOREST_FLAME_CLASSES
+FLAME_CLASS_COUNT = MANY_CLASS0 + MANY_FLAME_CLASSES
 FLAME_RATES = (2.3, 3.7)       # revolutions a second: whole cycles in a minute (138 and 222), so the flicker is continuous at the wrap
 FLAME_PHASE = 0.618034         # class c has phase frac(c * FLAME_PHASE)
 # Time of day (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): a day and a night sky layer over the blue-hour sky, blended by the
@@ -143,12 +145,14 @@ OPACITY_CELL = 3051            # the engine's per-actor material opacity mailbox
 TOD_DUSK, TOD_CLOCK, TOD_DAY, TOD_NIGHT = 0, 1, 2, 3
 TOD_RISE, TOD_FALL, TOD_FADE = 19800, 63000, 3600       # light rises 05:30 to 06:30 and falls 17:30 to 18:30 (seconds of the day)
 VEIL_DAY_ALPHA, VEIL_NIGHT_ALPHA = 0.25, 0.55
-C_CAND, C_FLK, C_FT, C_FX, C_FOR = 900, 901, 902, 903, 904     # director scratch: candles lit, flicker on, second of the minute, a class's x, forest candles lit
+C_CAND, C_FLK, C_FT, C_FX, C_FOR, C_MANY = 900, 901, 902, 903, 904, 905     # director scratch: candles lit, flicker on, second of the minute, a class's x, forest candles lit
 C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 603, 604, 605, 606
 C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)
 C_SWING0 = 670                 # 670..693: door n's swing 0..1 this frame (scratch)
 C_AZU, C_DSU, C_HL, C_HR, C_HU, C_HD, C_RET, C_IDLE, C_TOURW, C_TWE, C_OPENEND = range(880, 891)   # steering: azimuth and distance offsets, the four holds, release timer, idle, tour weight
+C_CT, C_CTI, C_SDT, C_CE = range(891, 895)           # the camera's clock: its smoothed second of the hour, whether it has started, the smoothed frame time, scratch
+CAM_SMOOTH, CAM_SNAP = 0.1, 1.0                       # per frame: how far the camera's clock moves towards the wall clock; the gap (s) past which it jumps there
 C_TMP0 = 700                   # 700..: scratch
 
 PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE = 0, 1, 2, 3, 4

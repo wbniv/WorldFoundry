@@ -53,9 +53,10 @@ def test_candles_are_counted_classed_and_within_the_frame_budget():
     assert sum(1 for c in cs if c['tree'] == 'forest') == candles.CANDLES_PER_FOREST_TREE * candles.FOREST_CANDLE_TREES
     assert {c['cls'] for c in cs if c['tree'] == 'hero'} == set(range(L.FLAME_CLASSES))
     assert {c['cls'] for c in cs if c['tree'] == 'finale'} == {L.FLAME_CLASSES}
-    assert {c['cls'] for c in cs if c['tree'] == 'forest'} == set(range(L.FOREST_CLASS0, L.FLAME_CLASS_COUNT)), 'the forest has its own classes'
+    assert {c['cls'] for c in cs if c['tree'] == 'forest'} == set(range(L.FOREST_CLASS0, L.MANY_CLASS0)), 'the forest has its own classes'
+    assert {c['cls'] for c in cs if c['tree'] == 'many'} == set(range(L.MANY_CLASS0, L.FLAME_CLASS_COUNT)), 'so do the many-candles trees'
     t = candles.triangle_count()
-    assert t['forest'] + t['sticks'] + t['flames'] <= 6500, t     # the plan: about 5 500 on a level of 22 000 under a 38 000 cap
+    assert t['forest'] + t['sticks'] + t['flames'] <= 8000, t     # the plan: about 5 500 on a level of 22 000 under a 38 000 cap; More forest candles added 2 000 (the generator asserts the level total)
 
 
 def test_sticks_and_flames_have_the_planned_triangle_counts_and_face_outward():
@@ -76,9 +77,9 @@ def test_sticks_and_flames_have_the_planned_triangle_counts_and_face_outward():
 
 
 def test_the_flame_cells_are_clear_of_every_other_cell():
-    used = (set(range(L.FLAME0, L.FLAME0 + 2 * L.FLAME_CLASS_COUNT)) | {L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FIN_CANDLES, L.VIS_FOREST_CANDLES}
+    used = (set(range(L.FLAME0, L.FLAME0 + 2 * L.FLAME_CLASS_COUNT)) | {L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FIN_CANDLES, L.VIS_FOREST_CANDLES, L.VIS_MANY_CANDLES}
             | {L.VIS_TOD_SKY_DAY, L.VIS_TOD_SKY_NIGHT, L.VIS_TOD_VEIL_DAY, L.VIS_TOD_VEIL_NIGHT})
-    assert len(used) == 4 + 2 * L.FLAME_CLASS_COUNT + 4, 'no two of them share a cell'
+    assert len(used) == 5 + 2 * L.FLAME_CLASS_COUNT + 4, 'no two of them share a cell'
     others = (set(range(300, 324)) | set(range(330, 354)) | set(range(360, 364)) | set(range(370, 398)) | set(range(400, 424))
               | set(range(430, 454)) | {L.VIS_DETAIL, L.VIS_TRAIN})
     assert not used & others
@@ -123,7 +124,7 @@ def test_the_forest_candles_have_their_own_checkbox_and_need_the_forest():
     assert on[L.VIS_FOREST_CANDLES] == 1 and on[L.VIS_CANDLES] == 1
     off = tl.candle_cells(dec12, 64800.0, forest_candles=0)
     assert off[L.VIS_FOREST_CANDLES] == 0 and off[L.VIS_CANDLES] == 1, 'the hero trees keep theirs'
-    assert all(off.get(L.FLAME0 + 2 * c, 0) + off.get(L.FLAME0 + 2 * c + 1, 0) == 0 for c in range(L.FOREST_CLASS0, L.FLAME_CLASS_COUNT))
+    assert all(off.get(L.FLAME0 + 2 * c, 0) + off.get(L.FLAME0 + 2 * c + 1, 0) == 0 for c in range(L.FOREST_CLASS0, L.MANY_CLASS0))
     assert any(off.get(L.FLAME0 + 2 * c, 0) + off.get(L.FLAME0 + 2 * c + 1, 0) == 1 for c in range(L.FLAME_CLASSES))
     nofor = tl.candle_cells(dec12, 64800.0, forest=0)
     assert nofor[L.VIS_FOREST] == 0 and nofor[L.VIS_FOREST_CANDLES] == 0 and nofor[L.VIS_CANDLES] == 1, 'no candles float in a hidden forest'
@@ -142,3 +143,25 @@ def test_time_of_day_is_dusk_clock_day_or_night():
     op = tl.tod_opacity(43200.0, L.TOD_DAY)
     assert op['TodSkyDay'] == 1.0 and op['TodVeilDay'] == L.VEIL_DAY_ALPHA and op['TodSkyNight'] == 0.0 and op['TodVeilNight'] == 0.0
     assert tl.tod_cells(43200.0, L.TOD_DAY)[L.VIS_TOD_VEIL_DAY] == 1 and tl.tod_cells(43200.0, L.TOD_DAY)[L.VIS_TOD_VEIL_NIGHT] == 0
+
+
+def test_the_many_candles_have_their_own_checkbox_need_the_forest_and_stay_apart_from_the_few():
+    """Will, 2026-12-04: two settings for the forest, a few candles and many candles. More forest candles lights one candle on each of
+    MANY_CANDLE_TREES further trees, in its own flame classes, so neither checkbox lights the other's flames."""
+    dec12 = tl.dream(tl.day_number(2026, 12, 12), 64800.0)
+    both = tl.candle_cells(dec12, 64800.0, forest_candles=1, many_candles=1)
+    assert both[L.VIS_FOREST_CANDLES] == 1 and both[L.VIS_MANY_CANDLES] == 1
+    few_only = tl.candle_cells(dec12, 64800.0, forest_candles=1, many_candles=0)
+    assert few_only[L.VIS_MANY_CANDLES] == 0 and few_only[L.VIS_FOREST_CANDLES] == 1
+    assert all(few_only.get(L.FLAME0 + 2 * c, 0) + few_only.get(L.FLAME0 + 2 * c + 1, 0) == 0 for c in range(L.MANY_CLASS0, L.FLAME_CLASS_COUNT))
+    many_only = tl.candle_cells(dec12, 64800.0, forest_candles=0, many_candles=1)
+    assert many_only[L.VIS_FOREST_CANDLES] == 0 and many_only[L.VIS_MANY_CANDLES] == 1
+    assert all(many_only.get(L.FLAME0 + 2 * c, 0) + many_only.get(L.FLAME0 + 2 * c + 1, 0) == 0 for c in range(L.FOREST_CLASS0, L.MANY_CLASS0))
+    assert tl.candle_cells(dec12, 64800.0, forest=0, many_candles=1)[L.VIS_MANY_CANDLES] == 0, 'no candles float in a hidden forest'
+    assert tl.candle_cells(dec12, 64800.0, candles=0, many_candles=1)[L.VIS_MANY_CANDLES] == 0
+    cs = candles.candles()
+    many = [c for c in cs if c['tree'] == 'many']
+    assert len(many) == candles.MANY_CANDLE_TREES * candles.CANDLES_PER_MANY_TREE
+    few_trees = {t['index'] for t in candles.forest_candle_trees(candles.forest())}
+    many_trees = {t['index'] for t in candles.many_candle_trees(candles.forest())}
+    assert len(many_trees) == candles.MANY_CANDLE_TREES and not (few_trees & many_trees), 'the two sets are on different trees'

@@ -58,6 +58,7 @@ FOREST_SPACING = 3.6                    # metres between trunks, at least
 FOREST_NEAR = 30                        # the nearest this many are two-tier firs, the rest one cone
 CANDLES_PER_FOREST_TREE = 3
 FOREST_CANDLE_TREES = 24
+MANY_CANDLE_TREES, CANDLES_PER_MANY_TREE = 90, 1      # More forest candles: one candle on each of this many further trees
 BASE_Z = L.ROWS[0][1]                   # the back shelf's snow
 
 
@@ -91,6 +92,14 @@ def forest_candle_trees(trees: List[dict]) -> List[dict]:
     n = len(trees)
     step = max(1, n // FOREST_CANDLE_TREES)
     return [trees[min(n - 1, 5 + k * step)] for k in range(FOREST_CANDLE_TREES)]
+
+
+def many_candle_trees(trees: List[dict]) -> List[dict]:
+    """The MANY_CANDLE_TREES forest firs of More forest candles: spread through the forest by a fixed stride, never one of the few-candle trees."""
+    taken = {t['index'] for t in forest_candle_trees(trees)}
+    rest = [t for t in trees if t['index'] not in taken]
+    step = max(1, len(rest) // MANY_CANDLE_TREES)
+    return [rest[min(len(rest) - 1, 2 + k * step)] for k in range(MANY_CANDLE_TREES)]
 
 
 # ---------------------------------------------------------------- candles
@@ -131,6 +140,12 @@ def candles() -> List[dict]:
             tier = j % len(tree['tiers'])
             angle = (t + 7) * GOLDEN + j * GOLDEN * 1.7
             out.append({'foot': tier_point(tree, tier, angle, 0.3), 'cls': L.FOREST_CLASS0 + k % L.FOREST_FLAME_CLASSES, 'tree': 'forest'})
+            k += 1
+    for t, tree in enumerate(many_candle_trees(forest())):
+        for j in range(CANDLES_PER_MANY_TREE):
+            tier = j % len(tree['tiers'])
+            angle = (t + 3) * GOLDEN + j * GOLDEN * 1.7
+            out.append({'foot': tier_point(tree, tier, angle, 0.3), 'cls': L.MANY_CLASS0 + k % L.MANY_FLAME_CLASSES, 'tree': 'many'})
             k += 1
     return out
 

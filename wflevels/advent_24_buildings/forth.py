@@ -36,10 +36,11 @@ LOOK_FIELDS = ('Terrace snow texture', 'Terrace stone texture', 'River ice textu
 LOOK_DEFAULTS = (1, 0, 1, 1, 1, 1, 1, 1)
 CAMERA_FIELDS = (('Camera motion', 3, C_MODE), ('Camera control', 1, C_CTRL))
 DETAIL_FIELD = 'Building detail'      # one checkbox for every modelled extra (window relief and, later, the awning and the pagoda skirts)
-FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = 'Forest', 'Candles', 'Forest candles', 'Flicker', 'Time of day'     # the forest and the candles (candle_words)
+FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = 'Forest', 'Candles', 'Forest candles', 'Flicker', 'Time of day'
+MANY_CANDLES_FIELD = 'More forest candles'     # the forest and the candles (candle_words)
 DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133,
                   **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}, DETAIL_FIELD: 142, 'Camera motion': 143, 'Camera control': 144,
-                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, FLICKER_FIELD: 148, TIME_FIELD: 149}
+                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, MANY_CANDLES_FIELD: 148, FLICKER_FIELD: 149, TIME_FIELD: 150}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed
@@ -77,7 +78,7 @@ def camera_words() -> List[str]:
     out = [
         # the wide shot (timeline.wide_cam): the eye turns round the look point; the tour blends towards the front-shelf pass
         f": av-wide {C_DRIFT} av@ if {C_MODE} av@ else 0 then {T0} av! "
-        f"{T0} av@ 0 > if {C_MS} av@ else 0 then {T1} av! "
+        f"{T0} av@ 0 > if {L.C_CT} av@ else 0 then {T1} av! "
         f"{T0} av@ 1 = if {lit(L.DRIFT_DEG / 360.0)} else {T0} av@ 1 > if {lit(L.ORBIT_DEG / 360.0)} else 0 then then {T2} av! "
         f"{T0} av@ 1 > if {lit(L.ORBIT_PERIOD)} else {lit(L.DRIFT_PX)} then {T3} av! "
         f"{T1} av@ {T3} av@ / sin-rev {T4} av! "
@@ -87,7 +88,7 @@ def camera_words() -> List[str]:
         f"{T0} av@ 0 > if {T1} av@ {lit(L.DRIFT_PZ)} / sin-rev {lit(L.DRIFT_Z)} * else 0 then {lit(e[2])} + {L.C_DSU} av@ {lit(L.STEER_TILT)} * + {W_E + 2} av! "
         f"{T0} av@ 1 = if {T4} av@ {lit(L.DRIFT_LOOK_X)} * else 0 then {lit(k[0])} + {W_L} av! {lit(k[1])} {W_L + 1} av! {lit(k[2])} {W_L + 2} av! "
         f"{L.C_TWE} av@ 0 > if "
-        f"{C_MS} av@ {lit(L.TOUR_PERIOD)} av-mod {lit(L.TOUR_LEN)} min {lit(L.TOUR_LEN)} / {T7} av! "
+        f"{L.C_CT} av@ {lit(L.TOUR_PERIOD)} av-mod {lit(L.TOUR_LEN)} min {lit(L.TOUR_LEN)} / {T7} av! "
         f"{T7} av@ {lit(2 * L.TOUR_X)} * {lit(-L.TOUR_X)} + {T0} av! "
         f"{W_E} av@ {T0} av@ {W_E} av@ - {L.C_TWE} av@ * + {W_E} av! "
         f"{W_E + 1} av@ {lit(L.TOUR_EYE_Y)} {W_E + 1} av@ - {L.C_TWE} av@ * + {W_E + 1} av! "
@@ -97,7 +98,7 @@ def camera_words() -> List[str]:
         f"{W_L + 2} av@ {lit(L.TOUR_LOOK_Z)} {W_L + 2} av@ - {L.C_TWE} av@ * + {W_L + 2} av! then ;",
         # the Dream's tour weight comes from the clock: a pass every TOUR_PERIOD seconds, eased in and out
         f": av-tourw-dream {C_DRIFT} av@ if {C_MODE} av@ else 0 then 3 = if "
-        f"{C_MS} av@ {lit(L.TOUR_PERIOD)} av-mod {T0} av! "
+        f"{L.C_CT} av@ {lit(L.TOUR_PERIOD)} av-mod {T0} av! "
         f"{T0} av@ {lit(L.TOUR_LEN)} < if {T0} av@ {lit(L.TOUR_LEN)} {T0} av@ - min {lit(L.TOUR_RAMP)} / av-sm else 0 then "
         f"else 0 then {L.C_TWE} av! ;",
         # the app's tour weight is the eased state kept by av-steer, and only in the tour mode
@@ -111,15 +112,15 @@ def camera_words() -> List[str]:
                    for cell, t in ((L.C_HL, T1), (L.C_HR, T2), (L.C_HU, T3), (L.C_HD, T4))) + " "
         + " ".join(f"{RAW} av@ {touch} av-b if {t} av@ {lit(L.TOUCH_RATE[bit])} * {t} av! then"
                    for (bit, touch), t in zip(L.TOUCH_STEER, (T1, T2, T3, T4))) + " "
-        f"{L.C_AZU} av@ {T2} av@ {T1} av@ - {lit(L.STEER_AZ_RATE)} * {C_DT} av@ * + {lit(-L.STEER_AZ_MAX)} max {lit(L.STEER_AZ_MAX)} min {L.C_AZU} av! "
-        f"{L.C_DSU} av@ {T4} av@ {T3} av@ - {lit(L.STEER_D_RATE)} * {C_DT} av@ * + {lit(L.STEER_D_MIN)} max {lit(L.STEER_D_MAX)} min {L.C_DSU} av! "
+        f"{L.C_AZU} av@ {T2} av@ {T1} av@ - {lit(L.STEER_AZ_RATE)} * {L.C_SDT} av@ * + {lit(-L.STEER_AZ_MAX)} max {lit(L.STEER_AZ_MAX)} min {L.C_AZU} av! "
+        f"{L.C_DSU} av@ {T4} av@ {T3} av@ - {lit(L.STEER_D_RATE)} * {L.C_SDT} av@ * + {lit(L.STEER_D_MIN)} max {lit(L.STEER_D_MAX)} min {L.C_DSU} av! "
         f"{T1} av@ {T2} av@ + {T3} av@ + {T4} av@ + 0 > if 0 else {T0} av@ 0 = if 0 else {L.C_RET} av@ {C_DT} av@ + then then {L.C_RET} av! "
         f"{L.C_RET} av@ {lit(L.RETURN_DELAY)} - {lit(L.RETURN_RAMP)} / av-sm {T6} av! "
         f"{T6} av@ 0 > if "
-        f"{L.C_AZU} av@ {L.C_AZU} av@ 0 {lit(L.RETURN_AZ_RATE)} {T6} av@ * {C_DT} av@ * - max {lit(L.RETURN_AZ_RATE)} {T6} av@ * {C_DT} av@ * min - {L.C_AZU} av! "
-        f"{L.C_DSU} av@ {L.C_DSU} av@ 0 {lit(L.RETURN_D_RATE)} {T6} av@ * {C_DT} av@ * - max {lit(L.RETURN_D_RATE)} {T6} av@ * {C_DT} av@ * min - {L.C_DSU} av! then "
+        f"{L.C_AZU} av@ {L.C_AZU} av@ 0 {lit(L.RETURN_AZ_RATE)} {T6} av@ * {L.C_SDT} av@ * - max {lit(L.RETURN_AZ_RATE)} {T6} av@ * {L.C_SDT} av@ * min - {L.C_AZU} av! "
+        f"{L.C_DSU} av@ {L.C_DSU} av@ 0 {lit(L.RETURN_D_RATE)} {T6} av@ * {L.C_SDT} av@ * - max {lit(L.RETURN_D_RATE)} {T6} av@ * {L.C_SDT} av@ * min - {L.C_DSU} av! then "
         f"{RAW} av@ 0 > {T0} av@ 0 = | if 0 else {L.C_IDLE} av@ {C_DT} av@ + then {L.C_IDLE} av! "
-        f"{C_DRIFT} av@ if {C_MODE} av@ else 0 then 3 = {C_MS} av@ {lit(L.TOUR_PERIOD)} av-mod {lit(L.TOUR_LEN)} < & "
+        f"{C_DRIFT} av@ if {C_MODE} av@ else 0 then 3 = {L.C_CT} av@ {lit(L.TOUR_PERIOD)} av-mod {lit(L.TOUR_LEN)} < & "
         f"{L.C_IDLE} av@ {lit(L.APP_IDLE)} < not & {T0} av@ 0 > & if 1 else 0 then {T5} av! "
         f"{T5} av@ {L.C_TOURW} av@ - 0 {C_DT} av@ {lit(L.TOUR_RAMP)} / - max {C_DT} av@ {lit(L.TOUR_RAMP)} / min {L.C_TOURW} av@ + {L.C_TOURW} av! ;",
         # ( n tau -- ): the close-up of door n into K, tau seconds into the hold (timeline.close_cam): the eye swings round the plaque
@@ -161,9 +162,19 @@ def clock_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     settings = ' '.join(f"{ix['AdventSettings']} {fields[name]} property@ if else drop {default} then {cell} av!"
                         for name, default, cell in (('Ambient motion', 1, C_AMBIENT), ('Camera drift', 1, C_DRIFT),
                                                     ('Window lights', 1, C_LIGHTS), ('Reveal pace', 20, C_PACE)) + CAMERA_FIELDS)
-    return [f": av-clock INDEXOF_WALL_HOUR av@ 3600 * {C_H} av! INDEXOF_WALL_MINUTE av@ 60 * INDEXOF_WALL_SECOND av@ + {C_MS} av! "
+    return [
+            # The camera's clock (timeline.App._camclock): the wall clock is sampled when each frame starts, but frames are shown at the display's
+            # steady pace, so the samples are unevenly spaced against it (12, 15 and 23 ms apart on the tablet, measured from its recording) and
+            # a steady pan steps unevenly. The camera runs on a clock that moves a tenth of the way to the wall clock each frame, and the
+            # steering on a smoothed frame time; a jump of more than a second (start, a clock change) snaps.
+            f": av-cam-time {C_MS} av@ {L.C_CT} av@ - 1800 + 3600 av-mod 1800 - {L.C_CE} av! "
+            f"{L.C_CTI} av@ 0 = {L.C_CE} av@ dup 0 < if negate then {lit(L.CAM_SNAP)} > | if "
+            f"{C_MS} av@ {L.C_CT} av! {C_DT} av@ {L.C_SDT} av! 1 {L.C_CTI} av! "
+            f"else {L.C_CT} av@ {L.C_CE} av@ {lit(L.CAM_SMOOTH)} * + 3600 av-mod {L.C_CT} av! "
+            f"{L.C_SDT} av@ {C_DT} av@ {L.C_SDT} av@ - {lit(L.CAM_SMOOTH)} * + {L.C_SDT} av! then ;",
+            f": av-clock INDEXOF_WALL_HOUR av@ 3600 * {C_H} av! INDEXOF_WALL_MINUTE av@ 60 * INDEXOF_WALL_SECOND av@ + {C_MS} av! "
             f"{C_H} av@ {C_MS} av@ + {C_SOD} av! "
-            f"INDEXOF_WALL_DAY av@ av-elig {C_N} av! INDEXOF_DELTA_TIME av@ {C_DT} av! 0 {C_FOCVIS} av! 0 {C_SHAKE} av! {settings} ;"]
+            f"INDEXOF_WALL_DAY av@ av-elig {C_N} av! INDEXOF_DELTA_TIME av@ {C_DT} av! av-cam-time 0 {C_FOCVIS} av! 0 {C_SHAKE} av! {settings} ;"]
 
 
 def look_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
@@ -287,10 +298,11 @@ def candle_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
              f"{get(FLICKER_FIELD)} {L.C_FLK} av!",
              f"{C_MS} av@ 60 av-mod {L.C_FT} av!"]
     steps.insert(2, f"{L.C_CAND} av@ {get(FOREST_FIELD)} * {get(FOREST_CANDLES_FIELD)} * {L.C_FOR} av!")
+    steps.insert(3, f"{L.C_CAND} av@ {get(FOREST_FIELD)} * {get(MANY_CANDLES_FIELD)} * {L.C_MANY} av!")
     for cls in range(L.FLAME_CLASS_COUNT):
         phase = (cls * L.FLAME_PHASE) % 1.0
         on = (f"{L.C_CAND} av@" if cls < L.FLAME_CLASSES else f"{L.C_CAND} av@ {C_N} av@ 23 > if 1 else 0 then *" if cls == L.FLAME_CLASSES
-              else f"{L.C_FOR} av@")
+              else f"{L.C_FOR} av@" if cls < L.MANY_CLASS0 else f"{L.C_MANY} av@")
         steps.append(f"{L.C_FT} av@ {lit(L.FLAME_RATES[0])} * {lit(phase)} + dup floor - sin-rev "
                      f"{L.C_FT} av@ {lit(L.FLAME_RATES[1])} * {lit((2 * phase) % 1.0)} + dup floor - sin-rev + 0 > if 1 else 0 then {L.C_FX} av!")
         steps.append(f"{on} {L.C_FLK} av@ {L.C_FX} av@ * 1 {L.C_FLK} av@ - + * {L.FLAME0 + 2 * cls} av!")
@@ -298,6 +310,7 @@ def candle_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     steps.append(f"{L.C_CAND} av@ {L.VIS_CANDLES} av!")
     steps.append(f"{L.C_CAND} av@ {C_N} av@ 23 > if 1 else 0 then * {L.VIS_FIN_CANDLES} av!")
     steps.append(f"{L.C_FOR} av@ {L.VIS_FOREST_CANDLES} av!")
+    steps.append(f"{L.C_MANY} av@ {L.VIS_MANY_CANDLES} av!")
     steps.append(f"{get(FOREST_FIELD)} {L.VIS_FOREST} av!")
     return [": av-candles " + " ".join(steps) + " ;"]
 

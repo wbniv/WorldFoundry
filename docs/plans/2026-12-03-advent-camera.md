@@ -118,3 +118,7 @@ Each phase ends with its own commit, the desktop check, and a 30 s cast1 profile
 2. `scripts/check-advent-24-buildings.py --capture-set --app`, plus a new `--camera` run that captures the arc, the tour pass and a held-key steer.
 3. `task build-advent-apk`, then a 30 s cast1 profile of the default settings (the camera must not cost frames: it moves a camera, not geometry).
 4. The Pixel and the tablet drive the same moves by touch, once lent.
+
+### Pan jitter on the tour pass: the camera's own clock (2026‑12‑04)
+
+**Will, 2026‑12‑04:** "the camera is jittery on pan of first row", the automatic pass. The tablet's frame pacing was steady (60 fps, 0.08 % missed refreshes), so a 150 s screen recording was measured instead: the picture advanced 1.2, 1.5 and 2.6 px in a repeating three-frame cycle (38 % standard deviation of the step). The cause is the wall clock being sampled when a frame starts, 12.5, 12.5 and 25 ms apart, while the frames are shown 16.7 ms apart. The fix keeps the camera on its own clock that moves a tenth of the way towards the wall clock each frame (`layout.CAM_SMOOTH`; a gap of a second snaps), and the steering on a smoothed frame time; `timeline.CameraClock` is the reference and the zForth VM matches it over 34 830 app frames. After: 11 % standard deviation and no cycle; cast1 29.97 and 30.05 fps. Numbers: [pan-steps.json](../diagnostics/advent-camera-2026-12-04/pan-steps.json); regression test `test_the_tour_pan_steps_evenly_when_the_wall_clock_is_sampled_unevenly`.

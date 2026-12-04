@@ -34,6 +34,7 @@
     int32 Forest;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Candles;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Forestcandles;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Moreforestcandles;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Flicker;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Timeofday;               /* Minumum: 0 Maximum: 3 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 0 */

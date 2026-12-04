@@ -1,0 +1,6 @@
+{
+  "what": "horizontal picture shift between consecutive recorded frames (640 px wide) during the automatic tour pass on the Lenovo tablet, 2560x1600 at 60 fps",
+  "before": {"job": "J-f616287e861f", "apk": "a5b14a5e3188", "steady_frame_pacing": true, "mean_px_per_frame": 1.75, "std_px": 0.65, "relative_std": 0.38, "pattern": "1.2, 1.5, 2.6 px repeating every three frames (period 3)", "cause": "the wall clock is sampled when a frame starts, 12.5, 12.5 and 25 ms apart, while frames are shown 16.7 ms apart"},
+  "after": {"job": "J-9dd72aed2c9b", "apk": "0ea81cb37fb2", "mean_px_per_frame": 1.2, "std_px": 0.13, "relative_std": 0.11, "pattern": "none", "fix": "the camera runs on its own clock (layout.CAM_SMOOTH 0.1 per frame towards the wall clock) and the steering on a smoothed frame time; timeline.CameraClock mirrors forth.py's av-cam-time"},
+  "cast1": {"job": "J-9db137fbe040", "apk": "0ea81cb37fb2", "fps": [29.97, 30.05], "worst_frame_ms": 33.37}
+}
