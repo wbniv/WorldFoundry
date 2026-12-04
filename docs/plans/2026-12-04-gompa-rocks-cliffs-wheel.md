@@ -1,6 +1,6 @@
 # Cloudgate Gompa: a real water wheel, modelled rocks and shrubs, and painted textures for the whole level
 
-**Status: decided, 2026‑12‑04; nothing built yet.** Will chose the overshot wheel (D1 = A) and gave the level three extra texture pages (D3), spending some of them on more detailed textures for the clock face and the house walls and roofs ([section 4](#4-more-detailed-clock-face-house-walls-and-roofs)) and on the stairs ([section 5](#5-the-stairs)). Codex paints every texture. The chorten's ring of prayer wheels goes ([section 6](#6-no-ring-of-prayer-wheels-round-the-chorten)), and a sweep of the level found the other flat or under-textured surfaces ([section 7](#7-sweep-surfaces-still-flat-or-under-textured)).
+**Status: decided, 2026‑12‑04; nothing built yet.** Will chose the overshot wheel (D1 = A) and gave the level three extra texture pages (D3), spending some of them on more detailed textures for the clock face and the house walls and roofs ([section 4](#4-more-detailed-clock-face-house-walls-and-roofs)) and on the stairs ([section 5](#5-the-stairs)). Codex paints every texture. The chorten's ring of prayer wheels goes and the Prayer wheels maximum drops to 234 ([section 6](#6-no-ring-of-prayer-wheels-round-the-chorten)), and a sweep of the level found the other flat or under-textured surfaces ([section 7](#7-sweep-surfaces-still-flat-or-under-textured)).
 
 Will, 2026‑12‑04, looking at gompa16 on cast1:
 
@@ -132,14 +132,35 @@ Will: "remove the prayer wheels in a circle".
 
 - **The ring.** `WHEEL_RUNS` puts a ring of wheels round the chorten on the monastery top (`CHORTEN_RING`). After the slot filter, 35 of them are placed.
 - **Default 108.** The default is whole runs: 45 on the courtyard front's outer row, 28 up the stair and the 35 of the ring.
-- **Slots.** 528 slots exist in all, and the setting shows the first 500.
+- **Slots.** 528 slots exist in all, and the setting shows the first 500 (range 0–500).
 
-**Change:**
+**Change** (Will: "drop to 228ish"):
 
 - **Ring.** Drop the ring from `WHEEL_RUNS`. The chorten stays, with its clear walk round it.
-- **Default.** 45 + 28 = 73 whole-run wheels remain. The next run is the kora's courtyard west edge, so the default becomes 73 plus the whole runs that bring it nearest 108; the mockup's check 5 (the default ends at a run boundary) keeps that rule. If no boundary lands near 108, the default ends partway along the kora's west edge and check 5 records that one exception.
-- **Max.** Without the ring there are 493 slots, 7 short of the setting's 500. I'd add a short gallery to make up at least 7: along the stable's south wall, or a second row on the kora's north wall, whichever the slot search fills cleanly. That keeps the Prayer wheels setting at 0–500. The alternative is to lower its maximum to 493, which changes the settings object and the phone's form.
-- **Consequences.** Every wheel index after the stair run shifts. `WHEELS`, the wheel passes, the static wheel chunks and turners from the cost cut, the actor map and the director are all regenerated. The props test, the sightline check (16) and the wheel checks (6 and 7) are re-run. The hour show's sightlines can only improve, since nothing is added near the dancers.
+- **Maximum 234.** The Prayer wheels setting's maximum falls from 500 to **234**, the whole-run boundary nearest "228ish". With the ring gone, the runs in placement order add up to:
+
+| Wheels | Run |
+|---|---|
+| 45 | the courtyard front, outer row |
+| 73 | the stair, right-hand side going up |
+| 88 | the kora: courtyard west edge |
+| 97 | the kora: hall west wall |
+| 127 | the kora: behind the hall |
+| 137 | the kora: hall front, east of the door |
+| 143 | the kora: hall front, west of the door |
+| 188 | the courtyard front, inner row |
+| **234** | the kora: its north wall, outer row |
+| 258 | lane C (the first village lane: no longer placed) |
+
+  At 234 every wheel stands on the monastery top or the stair. The village lanes and the gatehouse ledge lose their wheels (there were 266 of them). No new gallery is needed.
+
+- **Default 108, kept.** 108 falls partway along "the kora: behind the hall" (97 + 11). Today's check 5 wants the default to end at a run boundary; I'd relax it for this one run, which is behind the hall and out of the main views. The alternatives are a default of 97 or 127, both whole runs. Will's call; the recommendation is to keep 108.
+- **Settings object.** `monasterysettings.oas` changes the Prayer wheels range to 0–234 and its help text. The `.ht` and `.oad` regenerate, and so do the phone's capabilities (`settings-capabilities.json`). A device whose saved value is above 234 clamps to 234.
+- **Consequences.**
+  - Every wheel index after the stair run shifts, so `WHEELS`, the wheel passes, the cost-cut chunks and turners, the actor map and the director all regenerate. The director shrinks, because the village lanes' passes go.
+  - The mockup's checks 5, 6, 7 and 16, the props test and `test_settings_switch_whole_sites_and_nothing_moves` (it sets 500) are updated and re-run.
+  - Cast1 gets cheaper at the limit: 234 wheels against 500, which was the 21.9 ms case.
+  - Villagers walking the lanes no longer turn wheels; those on the kora still do.
 
 ## 7. Sweep: surfaces still flat or under-textured
 
