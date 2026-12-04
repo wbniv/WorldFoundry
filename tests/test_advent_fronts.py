@@ -156,3 +156,24 @@ def test_day_thirteen_is_fitted_to_the_art_and_its_skyline_follows_the_painted_o
     # the triangle budget: the old box and crenellations were about 60 triangles; the fitted front may spend a few hundred
     tris = sum(len(pts) - 2 for pts, *_ in fit.facade + fit.solid + fit.roof)
     assert tris <= 300, tris
+
+
+# Days revised with day 13's method (plan, "Day 13" and "The remaining fronts"): uniform scale, and the painted skyline traced
+# by trace_outline.py into outlines.json and followed by the modelled one.
+REVISED = (3, 13)
+
+
+@pytest.mark.parametrize('n', REVISED)
+def test_a_revised_front_is_uniform_and_its_skyline_follows_the_traced_art(n):
+    import json
+    fit, (w, d, h, _) = build(n)
+    for pts, uvs, normal in fit.facade:
+        if tuple(normal) != (0, -1, 0):
+            continue                                                       # a painted slope (7's slate) is not on the front plane
+        for (x, y, z), (u, v) in zip(pts, uvs):
+            assert x == pytest.approx((u - 0.5) * w, abs=0.02) and z == pytest.approx((1 - v) * w, abs=0.02), (n, x, z, u, v)
+    trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())[str(n)]
+    cols = trace['columns']
+    err = sorted(abs(fronts.painted_envelope(fit, (k + .5) / cols) - t) for k, t in enumerate(trace['top_v']))
+    mean, p90 = sum(err) / cols, err[int(0.9 * cols)]
+    assert mean <= 0.01 and p90 <= 0.025, (n, mean, p90)

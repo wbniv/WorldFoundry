@@ -17,7 +17,7 @@ TERRACE_DEPTH = 9.0
 # Grey-box building bodies (width, depth, height, plaque height above ground), one per door, after the mockup's
 # 24 kinds; Phase 1 replaces the boxes with the modelled buildings at the same footprints and plaque points.
 BODY = {
-    1: (6.5, 5.0, 4.4, 2.5), 2: (8.4, 5.0, 6.0, 3.48), 3: (7.0, 5.0, 4.9, 4.06), 4: (7.6, 5.0, 6.61, 4.33),
+    1: (6.5, 5.0, 4.4, 2.5), 2: (8.4, 5.0, 6.0, 3.48), 3: (7.0, 5.0, 4.87, 4.06), 4: (7.6, 5.0, 6.61, 4.33),
     5: (5.0, 5.0, 10.0, 5.4), 6: (7.6, 5.0, 6.08, 4.56), 7: (6.6, 5.0, 4.72, 3.89), 8: (8.0, 6.0, 5.4, 3.3),
     9: (7.5, 5.0, 6.75, 4.65), 10: (7.0, 5.0, 6.0, 4.38), 11: (7.0, 5.0, 6.4, 2.43), 12: (8.0, 6.0, 6.8, 4.64),
     13: (6.4, 6.0, 5.86, 3.55), 14: (6.4, 5.0, 5.44, 3.01), 15: (6.0, 6.0, 5.0, 3.35), 16: (6.6, 5.0, 5.0, 2.6),
@@ -26,7 +26,7 @@ BODY = {
 }
 # Fitted fronts (fronts.py, plan 2026-12-03-advent-building-detail.md): BODY's h is the eave line for these doors, ROOF_RISE
 # is how far the roof peaks above it, and ph puts the plaque on the painted medallion of the art.
-ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.1, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.0, 9: 1.1, 10: 0.7, 11: 0.7, 12: 0.88, 13: 2.3, 14: 1.86, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
+ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.14, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.0, 9: 1.1, 10: 0.7, 11: 0.7, 12: 0.88, 13: 2.3, 14: 1.86, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
 CHIMNEY_DZ = {7: 2.7}             # a chimney's top above the eave line; the default 2.0 suits the flat-topped boxes
 
 
