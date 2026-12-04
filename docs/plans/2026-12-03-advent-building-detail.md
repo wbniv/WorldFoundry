@@ -171,3 +171,7 @@ Captures come from the desktop engine on 13 December at 18:00 (`capture_day13.py
 ## Not in scope
 
 New textures, new surprises, the plaque swing or the camera rig (other than the plaque move in Q2), and the mapping of the three cylindrical towers (5, 20, 23).
+
+### Days 20 and 23: the windmill's cap and the lighthouse's top
+
+**2026‑12‑04.** Will: day 20 "comical", day 23's roof "non-sensical". **Day 20** was a flat-topped cylinder under the generic cottage gable (the gable rule only excluded the other cylinders), with the sails hovering 1.84 m above it. It now has a conical cap (radius `w/2 + 0.25`, 2.8 m high, starting 0.45 m below the tower top, 16 sides, no snow tint) and the sails hub stands on its front, 1.0 m above the tower top, on a short axle (`buildings.WINDMILL_HUB_DZ`; the director only turns the sails, so nothing else changed). **Day 23**'s dark box and brown cone gave way to a gallery ring, a glowing lantern room and a red cone with a gold ball. About 90 triangles in all (34 938 for the level). [before and after](../diagnostics/advent-building-detail-2026-12-03/roofs-20-23-before-after.png). Regression test: `tests/test_advent_roofs.py`. Day 3's roof was not changed: the geometry behind its stepped plate looks consistent in the engine views, and what Will sees is not clear; asked.

@@ -408,7 +408,7 @@ for n in range(1, 25):
             x0, x1, y0, y1 = x-w/2-.01, x+w/2+.01, y-d/2, y+d/2
             side_target.extend([rot([(x0, y1, z), (x0, y0, z), (x0, y0, z+h), (x0, y1, z+h)]),
                                 rot([(x1, y0, z), (x1, y1, z), (x1, y1, z+h), (x1, y0, z+h)])])
-    if fit is None and n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 21, 22, 23):
+    if fit is None and n not in (2, 3, 5, 6, 8, 9, 12, 13, 14, 15, 19, 20, 21, 22, 23):
         g.gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, omit_slopes=full_art)
         if full_art:
             plain['roofs'].gable(x, y, z + h, w, d, min(3.5, w * 0.45), ROOF, ends=False)
@@ -643,7 +643,7 @@ for n in range(1, 25):
         sails.box(0, 0, -1.35, .24, .12, 2.7, ROOF, snowy=False)
         sails.box(0, 0, -.12, 2.8, .12, .24, ROOF, snowy=False)
         sails.disc(0, -.08, 0, .23, hexrgb('#d5ab4a'), n=12)
-        platform('WindmillSails', sails, pos=(x, fy-.15, z+h+1.84),
+        platform('WindmillSails', sails, pos=(x, fy-.15, z+h+buildings.WINDMILL_HUB_DZ),
                  mat='thin', bounds=(-1.6, -.3, -1.6, 1.6, .3, 1.6))
     if n in L.SMOKE_DOORS:
         smoke = Geo()

@@ -5,6 +5,9 @@ footprint so the neighbouring houses and the plaque assemblies retain their spac
 """
 
 
+WINDMILL_HUB_DZ = 1.0     # the windmill's sails hub above the top of its tower (blender_create_advent_24_buildings.py puts the sails platform there)
+
+
 def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
     roof = colour('#4a3426')
     snow = colour('#e5e8ec')
@@ -79,5 +82,17 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
     elif n == 23:
         for fraction in (.28, .62):
             g.cylinder(x, y, z + h*fraction, w + .03, d + .03, .32, colour('#b33a37'))
-        g.box(x, y, top, w*.72, d*.72, 1.1, dark)
-        g.cone(x, y, top+1.1, w*.5, 1.2, roof, n=8, snowy=False)
+        # A lighthouse top: the gallery, a glowing lantern room and a red conical roof with a ball on it (Will, 2026-12-04: the old
+        # dark box and brown cone were "non-sensical"; the art shows only the white tower and its two red bands).
+        g.cylinder(x, y, top - .05, w + .75, d + .75, .28, stone, n=16)
+        g.cylinder(x, y, top + .23, w * .5, d * .5, 1.25, colour('#ffd98a'), emit=True, snowy=False, n=10)
+        g.cone(x, y, top + 1.48, w * .36, 1.35, colour('#b33a37'), n=10, snowy=False)
+        g.box(x, y, top + 2.8, .22, .22, .22, gold, snowy=False)
+    elif n == 20:
+        # The windmill's conical cap (the art: a shingled cone overhanging the tapered stone tower); the sails' hub stands on its front,
+        # on a short axle, at WINDMILL_HUB_DZ above the top of the tower (the generator places the sails there).
+        cap_r, cap_h, cap_dz = w / 2 + .25, 2.8, -.45
+        g.cone(x, y, top + cap_dz, cap_r, cap_h, colour('#6f6258'), n=16, snowy=False)
+        surface = cap_r * (1 - (WINDMILL_HUB_DZ - cap_dz) / cap_h)               # the cap's radius at the hub's height
+        back, ahead = y - surface + .15, front - .1
+        g.box(x, (back + ahead) / 2, top + WINDMILL_HUB_DZ - .11, .22, back - ahead, .22, roof, snowy=False)
