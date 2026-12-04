@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/6eb2255ca) | Check restored screensaver rotation order |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/30bbcd2be) | Fix TV screensaver interval navigation |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/729400770) | Record screensaver rotation device verification |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+6eb2255ca	author	Will Norris
+6eb2255ca	added	6
+6eb2255ca	deleted	5
+6eb2255ca	files	1
 30bbcd2be	author	Will Norris
 30bbcd2be	added	24
 30bbcd2be	deleted	2
