@@ -210,6 +210,9 @@ sampled tanks; render CPU time was the largest measured component. Separate
 cast1 one-level launcher profiles measured Clocks at 29.97–57.98 FPS across
 three sampled levels. Details,
 limitations and evidence are in the [sweep record](../../diagnostics/rotation-test/README.md).
+An instrumented Dream also produced ten bounded FPS-log collections alongside
+the scene captures. The samples ranged from 7.37 to 60.06 engine FPS; a
+20-minute capture gap means this evidence does not prove a continuous shuffle.
 On cast1, the original chooser could not reach the interval controls with a
 remote. The shared chooser focus fix passed increase, decrease and return to
 the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).
@@ -224,8 +227,8 @@ Saved values take precedence over the one-minute default.
 ### Pending verification
 
 - Verify a complete 18-clock shuffle and its boundary, and the exact persisted
-  queue position on interruption. Capture FPS during the Clocks Dream rotation;
-  the existing profiles are separate one-level measurements.
+  queue position on interruption. The Dream FPS samples are intermittent and
+  do not cover every scene.
 - Verify no same-level reload in either single-entry case. Check subsequent
   Aquarium queue order after its observed same-tank resume.
 - Complete the queued cast2 installs after recovery and verify the builds there.

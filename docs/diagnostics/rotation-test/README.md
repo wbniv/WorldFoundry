@@ -76,6 +76,41 @@ screensaver and idle timeout to their previous values.
   from a Dream rotation. J‑2ee0efb701af and J‑f41eadea759a restored the
   prior 11-minute change interval and 10-minute idle timeout. At collection,
   the selected clock was already Cloudgate Gompa.
+- A second instrumented Dream run collected frames in two-minute remote
+  sessions and the engine log between sessions. The temporary APK is the
+  corrected Clocks APK with `--frame-profile` added to `assets/wf_args.txt`;
+  it has SHA-256 `cdccffe7dcd3467668f4a72bd88584dbc1085b34c1871391417e2c8816198fc9`.
+  Its profiler reports a monotonic start and end for each roughly five-second
+  window and a frame count; dividing the count by the measured window length
+  gives engine frames per second, not a presented-frame measurement. The ten
+  collections are in `clocks-periodic-round-00/` through `-09/`, each
+  with six stills, an input timeline, and a `frame-profile.log` excerpt.
+  The first four excerpts contain five, eight, six and six complete windows,
+  with ranges 29.96–37.98, 49.71–52.88, 29.96–39.51 and 34.54–59.96 FPS.
+  Collection jobs are J‑e0a1c9c76af7, J‑0faaf8a0622c, J‑93748e28ca00 and
+  J‑800fb4d58b24. The sampled windows do not cover every moment of the run.
+  The fifth and sixth collections, J‑7ec23d520008 and J‑75740fbb6f86, have
+  eight and three windows spanning 39.84–42.75 and 29.57–59.92 FPS. The next
+  remote session initially encountered a competing coordinator probe; capture
+  then resumed. The last frame of round 5 and first frame of round 6 are
+  20 minutes 36 seconds apart, so transitions in that gap are unobserved and
+  the two portions do not establish a continuous shuffle or its boundary.
+  The last four collections, J‑2f1746d39eba, J‑5be63b244f95,
+  J‑2dbab2e29740 and J‑613380e4d3c1, have four, seven, eight and five
+  windows spanning 58.30–59.95, 30.42–53.10, 59.83–60.06 and 7.37–23.49
+  FPS. The 7.37 FPS window was followed by roughly 20–23 FPS; the excerpts
+  do not by themselves identify which level generated every window.
+  The first frame of each visibly different scene, by round and frame, is
+  00-00, 00-04, 01-00, 01-02, 01-05, 02-01, 02-04, 03-00, 03-03, 04-00,
+  04-02, 04-05, 05-01, 05-04, 06-01, 06-04, 07-00, 07-03, 08-00, 08-02,
+  08-05, 09-00 and 09-03. Paired stills show movement in multiple scenes,
+  but camera movement alone does not verify every animated mechanism.
+  J‑86dbcdc73b0b restored and launcher-verified the APK installed immediately
+  before this run (`e0fc8205dd63520f35e6b953b3e2069c88c23d9798c4e3950527cf437a5cda98`);
+  J‑46d342bbc256, J‑9e28672008d1 and J‑a691481c6a6d restored Cloudgate
+  Gompa, the 11-minute interval and the ten-minute idle timeout.
+  `python3 scripts/summarize-dream-fps.py <frame-profile.log> ...` reproduces
+  these window counts and ranges from the saved monotonic timestamps.
 - Clocks resume session J‑5386ff952d10 showed Tide Harbour before Home and
   after idle restart, with Home visible in between (`clocks-resume/`). There
   was a 23-second gap between the pre-dismissal frame and the Home input, so

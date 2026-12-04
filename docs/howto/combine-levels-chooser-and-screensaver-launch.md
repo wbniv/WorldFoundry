@@ -106,6 +106,16 @@ For a rotating pack, `scripts/rotation_timer.py` inserts the timer definition af
 
 On devices, run Random for at least the number of levels plus one transitions, record the sequence and FPS samples, and check the shuffle boundary and interruption/resume. Check movement in every level using captures separated in time and visual inspection of its actors; a changing image alone can reflect camera motion. Check pinned selection, dismissal and settings as well, and restore temporary device settings afterward.
 
+For Android Dream FPS samples, a test APK can add `--frame-profile` to its
+`assets/wf_args.txt`. Collect the engine log periodically through the device
+coordinator while recording the sequence: the screensaver-list workflow keeps
+only a bounded log tail, so a single collection at the end can miss earlier
+windows. Run `python3 scripts/summarize-dream-fps.py <engine-log> ...` to
+report the frame counts divided by their measured monotonic window durations.
+These are engine frame rates, not presented-FPS measurements. Keep the test
+APK's digest, sample windows and any gaps with the evidence, and restore the
+device's previous APK and settings after the test.
+
 ## 3. Start one specific level, for one run
 
 A launcher, `adb` or the coordinator can start a named level without changing what the Dream plays when idle. Pass the **`org.worldfoundry.screensaver.LEVEL`** string extra to the preview activity or the TV launcher activity:
