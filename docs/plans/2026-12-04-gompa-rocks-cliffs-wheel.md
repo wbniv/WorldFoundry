@@ -1,6 +1,6 @@
-# Cloudgate Gompa: a real water wheel, modelled rocks and shrubs, textured cliffs, clock face, houses and stairs
+# Cloudgate Gompa: a real water wheel, modelled rocks and shrubs, and painted textures for the whole level
 
-**Status: decided, 2026‑12‑04; nothing built yet.** Will chose the overshot wheel (D1 = A) and gave the level three extra texture pages (D3), spending some of them on more detailed textures for the clock face and the house walls and roofs ([section 4](#4-more-detailed-clock-face-house-walls-and-roofs)) and on the stairs ([section 5](#5-the-stairs)). Codex paints every texture.
+**Status: decided, 2026‑12‑04; nothing built yet.** Will chose the overshot wheel (D1 = A) and gave the level three extra texture pages (D3), spending some of them on more detailed textures for the clock face and the house walls and roofs ([section 4](#4-more-detailed-clock-face-house-walls-and-roofs)) and on the stairs ([section 5](#5-the-stairs)). Codex paints every texture. The chorten's ring of prayer wheels goes ([section 6](#6-no-ring-of-prayer-wheels-round-the-chorten)), and a sweep of the level found the other flat or under-textured surfaces ([section 7](#7-sweep-surfaces-still-flat-or-under-textured)).
 
 Will, 2026‑12‑04, looking at gompa16 on cast1:
 
@@ -124,15 +124,59 @@ Will: "see what you can do about the stairs, too. spend some texture space on th
 - **Unchanged.** Every tread keeps its height and position (`FLIGHTS`, `LANDINGS`, `STEP_RISE`), so the walkers' paths and the director are untouched. The cheek walls stand outside the 0.5 m half-width the walkers use. The no-face-in-a-terrace-top test (the stair flicker fix) keeps guarding the foot.
 - **Cost.** About +1 500 triangles (nosings, capstones, posts).
 
+## 6. No ring of prayer wheels round the chorten
+
+Will: "remove the prayer wheels in a circle".
+
+**Today:**
+
+- **The ring.** `WHEEL_RUNS` puts a ring of wheels round the chorten on the monastery top (`CHORTEN_RING`). After the slot filter, 35 of them are placed.
+- **Default 108.** The default is whole runs: 45 on the courtyard front's outer row, 28 up the stair and the 35 of the ring.
+- **Slots.** 528 slots exist in all, and the setting shows the first 500.
+
+**Change:**
+
+- **Ring.** Drop the ring from `WHEEL_RUNS`. The chorten stays, with its clear walk round it.
+- **Default.** 45 + 28 = 73 whole-run wheels remain. The next run is the kora's courtyard west edge, so the default becomes 73 plus the whole runs that bring it nearest 108; the mockup's check 5 (the default ends at a run boundary) keeps that rule. If no boundary lands near 108, the default ends partway along the kora's west edge and check 5 records that one exception.
+- **Max.** Without the ring there are 493 slots, 7 short of the setting's 500. I'd add a short gallery to make up at least 7: along the stable's south wall, or a second row on the kora's north wall, whichever the slot search fills cleanly. That keeps the Prayer wheels setting at 0–500. The alternative is to lower its maximum to 493, which changes the settings object and the phone's form.
+- **Consequences.** Every wheel index after the stair run shifts. `WHEELS`, the wheel passes, the static wheel chunks and turners from the cost cut, the actor map and the director are all regenerated. The props test, the sightline check (16) and the wheel checks (6 and 7) are re-run. The hour show's sightlines can only improve, since nothing is added near the dancers.
+
+## 7. Sweep: surfaces still flat or under-textured
+
+Every face of every static model, grouped by its atlas colour, with its drawn area (`town.build()`, 2026‑12‑04). Today each colour is one procedural 64 px tile, stretched per face.
+
+| Surface (colour key) | Area | Where | Plan |
+|---|---|---|---|
+| rock, rockdark | 21 000 m² | pillar, crags, far pinnacle, boulders | page 1 granite (section 3), boulders (section 2) |
+| stone | 9 200 m² | terrace walls, low drystone walls, stair, chimneys | page 1 drystone for terrace walls and low walls; page 3 stair stone (section 5) |
+| wallshade, earth | 7 300 m² | terrace sides and tops | sides: page 1 drystone, faceted with the cliffs; tops: page 1 earth-and-grass tile with tufts |
+| white | 3 700 m² | monastery hall, gatehouse, chorten, house walls | page 2 whitewashed hall and chorten render; page 3 house walls (section 4) |
+| darkred | 2 500 m² | hall band, house bands, gatehouse, bridge posts | page 2 painted frieze for the hall band (the concept's red band with gold motifs); page 3 house band |
+| roofred | 2 100 m² | house, gatehouse and stable roofs, wheel roofs | page 3 roof edge and top (section 4) |
+| gold | 1 100 m² | eaves, dome, horns, hub, trims | page 2 gold trim strip and gilded dome |
+| court | 260 m² | courtyard floor | page 2 flagstones |
+| wood, darkwood | 670 m² | bridge planks and rails, doors, stable, flag poles, wheel | page 3 timber, planks and door tiles |
+| snow | 390 m² | snowcaps | page 1 snow-with-rock tile |
+| cream, dark | 130 m² | dial, hands, windows | page 2 clock face (section 4); windows on page 3 |
+| cloud, water, foam, glow | — | sky, clouds, waterfall, lit windows | unchanged: translucent or prelit materials, not surfaces |
+| yak, cast colours | — | yaks (their own painted sheet), dancers, villagers | unchanged in this plan |
+
+The textured surfaces in sections 2–5 are not enough to cover the big flat areas: the terrace walls, earth tops, courtyard, hall walls and the hall's red band. They go on the same three pages:
+- **Page 1 (rock).** Adds drystone (512), earth and grass (512) and snow (256).
+- **Page 2 (monastery).** Adds hall whitewash (512), the frieze (1024 × 128), flagstones (512) and gilding (256).
+- **Page 3 (village).** Adds timber and planks (256).
+
+If the three pages overflow once packed, the order of sacrifice is: snow, then the frieze's resolution, then the gilding. Will's call before a fourth page.
+
 ## Texture pages
 
 Three extra 1024 × 1024 pages, one material each (the level's existing atlas, sky and yak pages stay):
 
 | Page | Holds |
 |---|---|
-| 1. Rock | granite cliff 1024 × 512, dark granite 512 × 512, boulder 256, rhododendron 256, juniper 256 |
-| 2. Monastery | clock face 1024 × 768, hands, gold trim strip, the chorten's whitewash and gold |
-| 3. Village and stairs | house wall 512, window and door strip 512, roof edge 512, roof top 256, byre timber 256, stair tread and riser 512, parapet stone 256, rubble step 256, wheel timber and trestle 256 |
+| 1. Rock | granite cliff 1024 × 512, dark granite 512, boulder 256, rhododendron 256, juniper 256, drystone 512, earth and grass 512, snow 256 |
+| 2. Monastery | clock face 768 × 768, hands, hall whitewash 512, red frieze 1024 × 128, courtyard flagstones 512, gilding 256, the chorten's render |
+| 3. Village and stairs | house wall 512, window and door strip 512, roof edge 512, roof top 256, stair tread and riser 512, parapet stone 256, rubble step 256, timber, planks and doors 256 |
 
 - **Cast1.** The cuckoo-village campaign hit a VRAM slot limit ("VRAM slot fix" in its handoff), so phase 2 first checks that the level's VRAM layout (`--vram-*` sizes in `capture.py` and the device host) has room for three more 1024 pages. If it doesn't, page 3 packs at 512 × 1024 and the clock face at 768 × 768.
 - **Memory.** Three 1024 × 1024 pages are 12 MB at 32 bits or 3 MB indexed (8-bit with palettes, as the yak sheet is). Indexed is the plan.
@@ -157,7 +201,7 @@ The cliff facets are the risk. If cast1 drops below its 30 fps floor, the facets
 flowchart LR
   P0["0. Review<br/>(decided)"] --> P1["1. Wheel + flume"]
   P0 --> P2["2. Codex textures<br/>(prompts, review)"]
-  P2 --> P3["3. Rocks, shrubs, faceted cliffs,<br/>clock face, houses, stairs"]
+  P2 --> P3["3. Rocks, shrubs, faceted cliffs,<br/>clock face, houses, stairs,<br/>the sweep's surfaces; no chorten ring"]
   P1 --> P4["4. Build, test,<br/>cast1 cost"]
   P3 --> P4
   P4 --> P5["5. Bundle, APK,<br/>install, Will on the TV"]
