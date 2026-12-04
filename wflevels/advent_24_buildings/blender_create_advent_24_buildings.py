@@ -29,6 +29,7 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import fronts  # noqa: E402
+import candles  # noqa: E402
 WINDOWS = json.loads((HERE / 'windows.json').read_text())   # trace_windows.py: every painted window, in art coordinates
 import layout as L  # noqa: E402
 import buildings  # noqa: E402
@@ -295,10 +296,10 @@ for py in (-13, -11, -9, -7, -5):
 # Small evergreens and lanterns stand at the ends of each terrace, outside
 # the plaque sightlines. Keep them in the static terrain mesh.
 for y_, z_ in L.ROWS:
-    for x_ in (-45.5, 45.5):
+    for x_ in candles.TERRACE_END_X:
         terrain.box(x_, y_ + 1.4, z_, .38, .38, .8, ROOF, snowy=False)
-        for dz_, r_ in ((.55, 1.5), (1.4, 1.15), (2.2, .8)):
-            terrain.cone(x_, y_ + 1.4, z_ + dz_, r_, 1.8, hexrgb('#315d45'), n=8, snowy=False)
+        for dz_, r_, h_ in candles.TERRACE_TIERS:
+            terrain.cone(x_, y_ + 1.4, z_ + dz_, r_, h_, hexrgb('#315d45'), n=8, snowy=False)
         terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_, .16, .16, 1.7, ROOF, snowy=False)
         terrain.box(x_ + (2 if x_ < 0 else -2), y_ - 3.7, z_ + 1.7, .5, .5, .6, LIT, emit=True, snowy=False)
 # The near bank, which fills the foot of the wide shot (the frame's lower edge reaches only about 10 m of it): a
@@ -310,10 +311,10 @@ for py_ in (-17.0, -23.0, -29.0):
         terrain.box(PATH_X + side_ * 3.4, py_, -2.0, .16, .16, 1.6, ROOF, snowy=False)
         terrain.box(PATH_X + side_ * 3.4, py_, -.4, .5, .5, .55, LIT, emit=True, snowy=False)
 frng = random.Random(23)
-for fx_, fy_ in ((-26, -19.0), (-22, -24.5), (-16.5, -18.5), (-10.5, -23.0), (-4.5, -18.0), (8.5, -20.5), (27.0, -19.0), (30.5, -24.0), (-32, -17.5), (35, -18.0)):
-    terrain.box(fx_, fy_, -2.0, .38, .38, .7, ROOF, snowy=False)
-    for dz_, r_ in ((.5, 1.6), (1.4, 1.25), (2.3, .9)):
-        terrain.cone(fx_, fy_, -2.0 + dz_, r_, 1.9, hexrgb('#315d45'), n=8, snowy=False)
+for fx_, fy_ in candles.BANK_XY:
+    terrain.box(fx_, fy_, candles.BANK_Z, .38, .38, .7, ROOF, snowy=False)
+    for dz_, r_, h_ in candles.BANK_TIERS:
+        terrain.cone(fx_, fy_, candles.BANK_Z + dz_, r_, h_, hexrgb('#315d45'), n=8, snowy=False)
 for _ in range(9):                                                                         # low drifts, wide and shallow
     dx_, dy_ = frng.uniform(-34, 36), frng.uniform(-30, -15.5)
     if abs(dx_ - PATH_X) < 6.5:
@@ -761,6 +762,30 @@ for j in range(10):
     star.append((radius * math.cos(a), -6.05, 9.1 + radius * math.sin(a)))
 tree.face(star, hexrgb('#ffe27a'), emit=True, snowy=False, outward=(0, -1, 0))
 platform('Tree', tree, vis=L.VIS_TREE)
+
+# The forest on the back shelf and the candles on the trees (plan 2026-12-04-advent-candles-and-time-of-day.md): one static mesh
+# for the forest behind the Forest checkbox, one for every candle stick behind Candles, the finale tree's sticks on their own
+# (they show with the tree), and the flames in FLAME_CLASSES + 1 classes of two poses, one visibility cell each (layout.FLAME0).
+forest_geo = Geo()
+for tree_ in candles.forest():
+    bx_, by_, bz_ = tree_['base']
+    green_ = hexrgb(('#2d5a42', '#356349', '#2a5240')[tree_['index'] % 3])
+    for dz_, r_, h_ in tree_['tiers']:
+        forest_geo.cone(bx_, by_, bz_ + dz_, r_, h_, green_, n=6, snowy=False)
+platform('Forest', forest_geo, vis=L.VIS_FOREST)
+STICK, FLAME = hexrgb('#efe6cf'), hexrgb('#ffd36b')
+sticks, fin_sticks = Geo(), Geo()
+flames = {(c_, p_): Geo() for c_ in range(L.FLAME_CLASSES + 1) for p_ in (1, 2)}
+for candle_ in candles.candles():
+    for pts_, out_ in candles.stick_faces(candle_['foot']):
+        (fin_sticks if candle_['tree'] == 'finale' else sticks).face(list(pts_), STICK, snowy=False, outward=out_)
+    for p_ in (1, 2):
+        for pts_, out_ in candles.flame_faces(candle_['foot'], p_):
+            flames[(candle_['cls'], p_)].face(list(pts_), FLAME, emit=True, snowy=False, outward=out_)
+platform('Candles', sticks, vis=L.VIS_CANDLES)
+platform('FinaleCandles', fin_sticks, vis=L.VIS_FIN_CANDLES)
+for (c_, p_), geo_ in flames.items():
+    platform(f'Flames{c_}_{p_}', geo_, vis=candles.flame_cell(c_, p_))
 
 # Cloudgate Gompa's snow effect: eight moving sheets of crossed, emissive
 # triangular flakes, distributed across this level's wider village.

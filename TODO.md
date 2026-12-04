@@ -666,6 +666,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-03-random-screensaver-rotation** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-03-random-screensaver-rotation.md](docs/plans/2026-12-03-random-screensaver-rotation.md)_  <!-- fp:8d39443c802abf65 -->
 - [verify] **2026-12-03-advent-camera** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-03-advent-camera.md](docs/plans/2026-12-03-advent-camera.md)_  <!-- fp:4ebc43bb55e511c9 -->
 - [verify] **2026-12-04-advent-candles-and-time-of-day** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-04-advent-candles-and-time-of-day.md](docs/plans/2026-12-04-advent-candles-and-time-of-day.md)_  <!-- fp:d346c571b0c55109 -->
+- [verify] **2026-12-04-advent-candles-and-time-of-day** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-04-advent-candles-and-time-of-day.md](docs/plans/2026-12-04-advent-candles-and-time-of-day.md)_  <!-- fp:d346c571b0c55109 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

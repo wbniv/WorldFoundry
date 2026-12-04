@@ -31,6 +31,9 @@
     int32 Buildingdetail;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Cameramotion;               /* Minumum: 0 Maximum: 3 Default: 3 */
     int32 Cameracontrol;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Forest;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Candles;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Flicker;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 };

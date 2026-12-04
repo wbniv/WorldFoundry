@@ -18,6 +18,9 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Building detail,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Relief around the windows and the other modelled extras (costs frames)")
     TYPEENTRYINT32(Camera motion,,0,3,3,"Still|Drift|Orbit|Orbit and tour",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How the wide camera moves (needs Camera drift on)")
     TYPEENTRYINT32(Camera control,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Hold the D-pad to turn and move the camera")
+    TYPEENTRYINT32(Forest,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Fir trees planted on the back shelf (costs frames)")
+    TYPEENTRYINT32(Candles,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Candles on the village trees and the nearest forest trees from dusk in December (costs frames)")
+    TYPEENTRYINT32(Flicker,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The candle flames flicker; off holds them still")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

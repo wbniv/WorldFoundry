@@ -311,6 +311,45 @@ class App:
         return _finish(f, n, december)
 
 
+# ---- the candles' flames (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): FLAME_CLASSES + 1 classes (the last is the finale tree's),
+# each flickering between two built poses by the cuckoo village's rule: pose 1 while sin(2 pi (2.3 t + p)) + sin(2 pi (3.7 t + 2 p)) > 0,
+# t the second of the minute and p = frac(class * 0.618034). The director's clock is float32, so the model leaves out a class's cells
+# in the few frames where its sum is within FLAME_MARGIN of zero (the sign there is a rounding question, not a behaviour).
+FLAME_MARGIN = 0.05
+
+
+def flame_x(sod: float, cls: int) -> float:
+    t = sod % 60.0
+    p = (cls * L.FLAME_PHASE) % 1.0
+    return (math.sin(math.tau * (L.FLAME_RATES[0] * t + p)) + math.sin(math.tau * (L.FLAME_RATES[1] * t + 2 * p)))
+
+
+def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int):
+    """cell -> 0/1 for the flame poses: lit and lit_finale are the Candles and Window lights settings with the season (and, for the
+    finale tree, its day); flicker holds pose 1 when off. Classes at a sign flip (|x| < FLAME_MARGIN) are left out."""
+    out = {}
+    for cls in range(L.FLAME_CLASSES + 1):
+        on = lit_finale if cls == L.FLAME_CLASSES else lit
+        x = flame_x(sod, cls)
+        if flicker and abs(x) < FLAME_MARGIN:
+            continue
+        one = 1 if (x > 0 or not flicker) else 0
+        out[L.FLAME0 + 2 * cls] = on * one
+        out[L.FLAME0 + 2 * cls + 1] = on * (1 - one) * (1 if flicker else 0)
+    return out
+
+
+def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1):
+    """The visibility cells of the forest and the candles for frame f: lit when Candles and Window lights are on and it is December
+    (some door is eligible); the finale tree's candles also need its day."""
+    december = 1 if f.card == 0 else 0
+    lit = candles * lights * december
+    lit_finale = lit * f.tree
+    out = {L.VIS_FOREST: forest, L.VIS_CANDLES: lit, L.VIS_FIN_CANDLES: lit_finale}
+    out.update(flame_cells(sod, lit, lit_finale, flicker))
+    return out
+
+
 def poses(f: Frame, sod: float):
     """The actor writes the director makes for frame f: name -> (x, y, z, heading_rev) or visibility cells."""
     out = {}
@@ -333,6 +372,7 @@ def poses(f: Frame, sod: float):
     cells[L.VIS_LOCK] = f.lock
     cells[L.VIS_CARD] = f.card
     cells[L.VIS_TREE] = f.tree
+    cells.update(candle_cells(f, sod))
     return out, cells
 
 

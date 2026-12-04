@@ -124,6 +124,15 @@ VIS_LOOK_PLAIN0 = 390          # 390..397: its plain twin is visible
 VIS_FACADE_LIT0 = 400          # 400..423: door n's painted lit facade (its window light, with the facades on)
 VIS_PLAIN_WIN0 = 430           # 430..453: door n's plain lit windows (its window light, with the facades off)
 VIS_DETAIL = 398               # the Building detail checkbox: the window relief and the other modelled extras are drawn
+# The forest and the candles (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): three visibility cells for the static meshes
+# and one cell for each pose of each flame class. The flames of every tree are split over FLAME_CLASSES classes, a candle k in
+# class k % FLAME_CLASSES, and each class flickers on its own phase; the finale tree's flames are one more class.
+VIS_CANDLES, VIS_FOREST, VIS_FIN_CANDLES = 455, 456, 457
+FLAME0 = 460                   # 460 + 2 c + (pose - 1) for class c in 0..FLAME_CLASSES - 1; class FLAME_CLASSES is the finale tree's
+FLAME_CLASSES = 8
+FLAME_RATES = (2.3, 3.7)       # revolutions a second: whole cycles in a minute (138 and 222), so the flicker is continuous at the wrap
+FLAME_PHASE = 0.618034         # class c has phase frac(c * FLAME_PHASE)
+C_CAND, C_FLK, C_FT, C_FX = 900, 901, 902, 903     # director scratch: candles lit, flicker on, second of the minute, a class's x
 C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 603, 604, 605, 606
 C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)

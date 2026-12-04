@@ -34,7 +34,7 @@ HOST = (mm.HOST
         .replace('eval("mm-tick")', 'eval("av-tick")')
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if (kv.first >= 300 && kv.first < 400) printf("V %d %.9g\\n", kv.first, kv.second);'))
+                 '      for (auto& kv : mbx) if (kv.first >= 300 && kv.first < 500) printf("V %d %.9g\\n", kv.first, kv.second);'))
 assert 'eval("av-tick")' in HOST and '"V %d' in HOST, 'the Minute Machine host changed: patch points not found'
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
              "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW"]
@@ -47,7 +47,8 @@ class Host:
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
     def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0, snow: int = 1,
-              ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1):
+              ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1,
+              candles: int = 1, flicker: int = 1):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
@@ -56,6 +57,7 @@ class Host:
         # the property@ stub answers field N from mailbox 1000 + N: every settings field has its default unless set here
         values = {"Snowfall": snow, "Ambient motion": ambient, "Camera drift": drift, "Window lights": lights, "Reveal pace": pace,
                   "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: 1,
+                  AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FLICKER_FIELD: flicker,
                   **dict(zip(AF.LOOK_FIELDS, AF.LOOK_DEFAULTS))}
         for name, index in AF.DEFAULT_FIELDS.items():
             self.proc.stdin.write(f"M {1000 + index} {values[name]}\n")
@@ -88,7 +90,7 @@ def build(tmp: Path, mode: str):
     return ids, ix
 
 
-def compare_frame(tag, got, frame, sod, ix, ids, bad, worst):
+def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1, 1)):
     r, dsp, rsp, writes, cells = got
     if r != 0 or dsp != 0 or rsp != 0:
         bad.append(f"{tag}: VM result {r}, data stack {dsp}, return stack {rsp}")
@@ -104,6 +106,7 @@ def compare_frame(tag, got, frame, sod, ix, ids, bad, worst):
         if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:
             bad.append(f"{tag} {name}: expected {expected}, got {got_angle}")
     poses, want_cells = tl.poses(frame, sod)
+    want_cells.update(tl.candle_cells(frame, sod, candles=candle_settings[0], flicker=candle_settings[1]))
     for name, pose in poses.items():
         actor = ix[name]
         checks = [("ROTATION_C", 3)] if name.startswith(("Plaque", "Surprise")) else [("X_POS", 0), ("Y_POS", 1), ("Z_POS", 2)]
@@ -227,6 +230,19 @@ def run_app(tmp: Path):
                 compare_frame(f"app mode {mode} control {control} frame {frames} raw {raw}", got, want, sod2, ix, ids, bad, worst)
                 frames += 1
         other.close()
+    # Candles off, and Flicker off, against the model: the sticks and flames hide, or pose 1 holds; and the same on a day before the finale
+    # (24 December has the tree, so its candles and flames show) and outside December (nothing is lit)
+    for candles, flicker in ((0, 1), (1, 0), (1, 1)):
+        for d2, label in ((day, "12 Dec"), (tl.day_number(2026, 12, 24), "24 Dec"), (tl.day_number(2026, 7, 1), "July")):
+            other, model, sod3 = Host(tmp, ids), tl.App(), 64800.0
+            for _ in range(180):
+                sod3 += dt
+                got = other.frame(d2, sod3, dt, 0, candles=candles, flicker=flicker)
+                want = model.step(d2, sod3, dt, 0)
+                compare_frame(f"app candles {candles} flicker {flicker} {label} frame {frames}", got, want, sod3, ix, ids, bad, worst,
+                              candle_settings=(candles, flicker))
+                frames += 1
+            other.close()
     still = Host(tmp, ids)
     a = still.frame(day, 300, drift=0)
     b = still.frame(day, 301, drift=0)
