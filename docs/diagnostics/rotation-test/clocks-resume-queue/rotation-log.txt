@@ -1,0 +1,2 @@
+12-04 19:13:30.145 12131 12165 I DreamRotation: loaded=cuckoo_village position=15 count=18 intervalSeconds=60
+12-04 19:14:51.447 12558 12579 I DreamRotation: loaded=cuckoo_village position=15 count=18 intervalSeconds=60

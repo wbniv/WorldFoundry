@@ -28,7 +28,11 @@ its planted-tank source and Seahorse bundle; Planted builds its own level and
 bundle; Clocks updates the clocks in `wflevels/clocks-menu.manifest`; Advent
 updates its interactive and Dream levels and the `advent-assets` bundles. Each APK
 task checks that its packaged bundle and applicable roster match the build
-outputs. The tasks unpack the bundled Jolt archive when necessary.
+outputs. For multi-level Aquarium and Clocks packs, it also checks that every
+packaged level contains the rotation timer. A missing-timer error means a
+non-Dream level output was packed; rerun the corresponding update and build
+after any concurrent level builds have finished. The tasks unpack the bundled
+Jolt archive when necessary.
 
 Gradle can download dependencies on its first run. When the Android SDK and
 Gradle dependencies are already installed, set `WF_GRADLE_OFFLINE=--offline` for

@@ -252,3 +252,14 @@ Gompa at 30.00 FPS / 33.37 ms p95 (J‑b9b4697463ed), Cuckoo Village at
 16.68 ms p95 (J‑06d71e4ce174). These are separate from the Dream rotation,
 using a test APK with only the existing frame-profile switch added. The
 corrected Clocks APK was restored and verified by J‑06fc50e488b6.
+
+J‑66125d8f514b exercised interruption on the newer Clocks APK already installed
+on cast1 (SHA-256 `013272602f9381578e9f39aa841d44e1eb44a3a2d61f32576c842da3ccad3d8c`).
+Its log records Cuckoo Village at queue position 15 of 18 both before and
+after Home and the idle restart. The third capture, approximately 83 seconds
+after the second load, still showed Cuckoo and no later load was logged; this
+session did not establish a subsequent transition. The installed APK's contents
+were not inspected, so the cause is unconfirmed. Captures, timeline and the
+extracted rotation log are in `clocks-resume-queue/`. The prior Gompa selection,
+11-minute interval and 10-minute idle setting were restored by J‑a89ded82e545,
+J‑bb2643380462 and J‑c2173ef33c0d.
