@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/9b6a07c4d) | Document cast1 build restoration |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f20cee771) | Record tablet Dream test retry |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/564f8ec11) | Record screensaver Dream frame rates |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/763545d3b) | Record interrupted clocks profile run |
@@ -9,6 +10,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+9b6a07c4d	author	Will Norris
+9b6a07c4d	added	4
+9b6a07c4d	deleted	0
+9b6a07c4d	files	1
 f20cee771	author	Will Norris
 f20cee771	added	10
 f20cee771	deleted	0

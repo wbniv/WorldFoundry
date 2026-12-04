@@ -151,6 +151,10 @@ screensaver and idle timeout to their previous values.
   restored queue retains its saved order and next unplayed level. This covers
   the policy in isolation; the device captures above establish same-level
   resume but do not independently inspect the saved queue on Android.
+  A deterministic 120,000-draw sample each for initial shuffles and cycle
+  rollovers checks that all allowed three-level orders occur within 3.34% of
+  equal counts, with the previous level excluded from the first position at
+  rollover. This is a regression check, not a mathematical proof of fairness.
 - Tablet retry J‑01dbbdd28101 restored wireless control. A pinned Clocks
   idle test required charging and temporarily disabled the tablet's powered
   stay-awake setting. J‑29fcf3c6d345 observed the Dream service running,
