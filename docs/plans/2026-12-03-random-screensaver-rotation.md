@@ -211,6 +211,10 @@ Cloudgate Gompa for over two minutes. A single-entry Aquarium test fixture
 also displayed moving Clownfish for over two minutes. A single-entry Clocks
 fixture displayed animated Minute Machine for over two minutes; stills alone
 do not exclude a same-level reload in either case.
+Follow-up cast1 checks held each single-entry Dream in the same activity over
+135 seconds, with no subsequent engine initialization markers in the captured
+log (J‑5e247801fcae and J‑ed579abcab2e). The Clocks display advanced and the
+Aquarium fish changed position. The log does not exclude a silent reload.
 Touch settings were exercised for both packs on Pixel and tablet. Four
 30-second cast1 Aquarium profiles confirmed 19.58–22.13 FPS for the lowest
 sampled tanks; render CPU time was the largest measured component. Separate

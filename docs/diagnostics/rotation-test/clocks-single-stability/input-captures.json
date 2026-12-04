@@ -1,0 +1,44 @@
+{
+  "score_sha256": "669a57aff3299ef337b277950d58da0372623b930123710a8c4623f892c8dd88",
+  "host_start_wall": 1796393453.1401987,
+  "host_start_monotonic": 609788.775831193,
+  "captures": [
+    {
+      "label": "first",
+      "planned_ms": 90000,
+      "started": 1796393544.4968772,
+      "ended": 1796393546.0531335,
+      "file": "input-frame-001.png",
+      "bytes": 42311,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{7baee92 u0 org.worldfoundry.game.clocks/android.service.dreams.DreamActivity t6612}",
+      "dream": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "later",
+      "planned_ms": 155000,
+      "started": 1796393609.4968753,
+      "ended": 1796393611.2666547,
+      "file": "input-frame-002.png",
+      "bytes": 42195,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{7baee92 u0 org.worldfoundry.game.clocks/android.service.dreams.DreamActivity t6612}",
+      "dream": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "final",
+      "planned_ms": 225000,
+      "started": 1796393679.4974146,
+      "ended": 1796393681.0639708,
+      "file": "input-frame-003.png",
+      "bytes": 41196,
+      "schedule_lateness_ms": 1,
+      "foreground": "topResumedActivity=ActivityRecord{7baee92 u0 org.worldfoundry.game.clocks/android.service.dreams.DreamActivity t6612}",
+      "dream": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "target_pid_alive": false
+    }
+  ],
+  "result": "completed"
+}

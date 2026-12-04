@@ -1,0 +1,44 @@
+{
+  "score_sha256": "669a57aff3299ef337b277950d58da0372623b930123710a8c4623f892c8dd88",
+  "host_start_wall": 1796393949.19394,
+  "host_start_monotonic": 610284.829572519,
+  "captures": [
+    {
+      "label": "first",
+      "planned_ms": 90000,
+      "started": 1796394040.398358,
+      "ended": 1796394041.8948731,
+      "file": "input-frame-001.png",
+      "bytes": 33572,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{d93a500 u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6620}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "later",
+      "planned_ms": 155000,
+      "started": 1796394105.3983324,
+      "ended": 1796394106.9404614,
+      "file": "input-frame-002.png",
+      "bytes": 32954,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{d93a500 u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6620}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "final",
+      "planned_ms": 225000,
+      "started": 1796394175.3983335,
+      "ended": 1796394176.7805214,
+      "file": "input-frame-003.png",
+      "bytes": 33821,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{d93a500 u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6620}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    }
+  ],
+  "result": "completed"
+}
