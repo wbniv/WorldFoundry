@@ -1,0 +1,8 @@
+{
+  "note": "cast1 (chromecast-test-01), job J-893f28c751a9, release APK f63771e193032b6bd7d49f469006bd9f818755b06448cb0e5f5d8692395970f5 (6e3dc6bba's level and engine): the forest, the candles and the flicker all on (their defaults), two 30 s runs after a 10 s warm-up. Against 31.3 fps for the committed day 13 build before them (J-c1d513961c7f).",
+  "runs": [
+    {"run": 1, "frames": 912, "fps": 30.08544908339958, "p50_ms": 33.366712, "worst_ms": 33.367214},
+    {"run": 2, "frames": 910, "fps": 30.23579875820216, "p50_ms": 33.366707, "worst_ms": 33.368706}
+  ],
+  "median": {"fps": 30.160623920800873}
+}
