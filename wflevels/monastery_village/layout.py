@@ -787,6 +787,8 @@ def chimney(k):
 FALL = {'x': 20.6, 'y': -2.45, 'z0': 12.5, 'z1': CLOUD_Z, 'w': 1.5}
 WATERWHEEL = (23.0, -3.4, 7.7, 1.6)           # x, y, z centre, radius; the axle runs along y
 FALL_GROUPS = 3
+FALL_OPACITY, FALL_SHEET_OPACITY = .85, .5       # the streaks' peak opacity, and the front sheet's (the static sheet behind is one material at .4)
+FALL_PERIOD, FALL_SHEET_PERIOD = .9, 1.1          # seconds a streak group, and the front sheet, takes to fall one spacing
 PLUME = (53.0, -1.0, 14.3)                    # the far pinnacle's snowy crest
 
 
