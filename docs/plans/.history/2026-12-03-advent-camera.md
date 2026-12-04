@@ -1,5 +1,9 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/7c40cd64d) | Advent camera: a touch steer is three times as fast as a held key |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/573a149b3) | Plan: the touch-camera build measured on cast1 at 31.3 fps |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/ef369d5aa) | Advent camera: touch drag turns, pinch dollies (phase C4) |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/d059dbaf6) | Plan: the combined build (arc, steering ease, wall fix, day 13) measured on cast1 at 31.8 fps |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/5ecc58d23) | Plan: the switchable yaw is dropped (the yaw stays baked in) |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8cbe3f21f) | Advent camera: the close-up swings round the plaque and pushes in over the open-door hold |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/917062131) | Plan: the camera build measured on cast1 at 32.5 fps (39.4 before) |
@@ -8,6 +12,26 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+7c40cd64d	author	Will Norris
+7c40cd64d	added	2
+7c40cd64d	deleted	2
+7c40cd64d	files	1
+7c40cd64d	body	Will on the tablet: touch works, but it requires too much motion for too little\nchange. TOUCH_GAIN = 3 multiplies the touch twins' steering rates in the reference\nmodel and the director (45 degrees and 27 m a second), and the gesture anchor\ncloses on a still finger in 0.08 s instead of 0.12 s so the camera stops sooner.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+573a149b3	author	Will Norris
+573a149b3	added	1
+573a149b3	deleted	1
+573a149b3	files	1
+573a149b3	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+ef369d5aa	author	Will Norris
+ef369d5aa	added	45
+ef369d5aa	deleted	2
+ef369d5aa	files	1
+ef369d5aa	body	A one-finger drag and a two-finger spread or pinch become four spare joystick\nbits (EJ_BUTTONB_E..H) that the Advent director reads as twins of the held D-pad\nkeys: same rates, limits and glide back, but they start at once and ease in over\n0.2 s, and never move the door focus. level_gestures.h is the pure recogniser\n(a floating stick whose anchor trails the finger), wired into the phone and\ntablet host for the Advent app only. The level outputs are not regenerated here:\nthe next Advent build carries the new director.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+d059dbaf6	author	Will Norris
+d059dbaf6	added	1
+d059dbaf6	deleted	1
+d059dbaf6	files	1
+d059dbaf6	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 5ecc58d23	author	Will Norris
 5ecc58d23	added	1
 5ecc58d23	deleted	1
