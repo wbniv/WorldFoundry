@@ -43,7 +43,8 @@ flowchart LR
 1. **Cook (textile-rs).** When the level has exactly one room, put that room's textures into the **perm page** with the shared ones, and write no room page. The perm page grows to fit, in power-of-two steps up to 2048 × 2048 (4096 × 4096 where the device allows it; see step 4). Multi-room levels cook exactly as today.
 2. **Load (engine).** Size the slots from the level, not from start-up:
    - The **perm slot** takes the size of the level's cooked perm page, read from its chunk header when the level loads.
-   - **Room slots** are created **lazily**, the first time a room with a non-empty texture page loads, at that page's size. A one-room level therefore allocates none.
+   - **Room slots are preallocated when the level loads, before its first frame**, never during play (Will: "is there a way to preallocate the room textures before level start? i'm worried about time to allocate the VRAM during the game already running (plus other reasons relating to fragmentation and tracking)"). The level already declares how many room slots it needs (the `SLOT` count in its RAM chunk, `AssetManager::_numActiveRoomSlots`). The cook adds the largest room page's size beside it. `VideoMemory` allocates exactly that many slots at that size, CPU buffers and GL textures both, at level load, and frees them only at level shutdown. A one-room level whose textures are in the perm page declares none and allocates none.
+   - **Changing room never allocates.** Leaving a room releases only its *contents*: today `FreeRoomSlot` frees the room's asset data and unbinds its objects, which stays as it is. The slot and its GL texture remain. The next room's page is uploaded into the existing texture (`glTexSubImage2D`), so play involves no texture creation, no fragmentation, and a fixed set of textures to track. Today `PixelMap::Load` destroys and recreates the slot's GL texture on every load (`DestroyLiveTexture` then `CreateTexture`). That is an allocation during play, and this change removes it.
    - `--vram-slot-*` and `--vram-perm-*` stay as **upper limits** and as the defaults for levels cooked before this change. A page larger than the limit, or than the GPU's `GL_MAX_TEXTURE_SIZE`, is still a loud `FatalError`, now naming the level and the page.
 3. **The UV box.** Today texture coordinates are normalised by the VRAM box (`Display::VRAMWidth/Height` in `material.cc`'s `CalcVRAMuv`). Each slot is its own GL texture in the GL build, so the coordinates must be normalised by the **slot's** size instead. I will confirm this, and fix it if needed, as the first step, before anything else changes: a perm page bigger than the box would otherwise sample the wrong pixels.
 4. **Device limits.** Measure the maximum texture size and the texture memory each device allows, record them in this plan, and cap the cooked page at the smallest ([Maximum VRAM per device](#maximum-vram-we-can-request-per-device)).
@@ -54,7 +55,8 @@ flowchart LR
     C["textile-rs<br/>1 room? → its textures go into Perm.tga"] --> LV["level .iff<br/>Perm 2048×2048, no room page"]
     LV --> LD["level load"]
     LD --> PS["perm slot created at 2048×2048<br/>(the page's own size)"]
-    LD -.->|"only if a room has a page"| RS["room slot created lazily<br/>at that page's size"]
+    LD --> RS["room slots: the level's declared count,<br/>at its largest room page's size,<br/>allocated now, kept until level shutdown"]
+    RS -.->|"each room change"| UP["upload into the existing texture<br/>(no allocation)"]
   end
 ```
 
@@ -67,8 +69,9 @@ sequenceDiagram
   E->>V: limits only (--vram-slot-*, --vram-perm-*)
   L->>V: perm page header 2048×2048
   V->>G: create the perm texture, 2048×2048
-  L->>V: room 0 page? none (one-room level)
+  L->>V: declared room slots: 0 (one-room level, textures in perm)
   Note over V,G: no room slot, no room texture
+  Note over L,G: a multi-room level: N slots at the largest room page's size,<br/>created here, before the first frame; room changes upload into them
 ```
 
 **What it buys Gompa.** All of its textures (the existing atlas, the yak sheet, the flags, the skies and the three new pages) fit one 2048 × 2048 perm page. The cost is one 2048² texture, 16 MiB on the GPU and the same in CPU buffer. Today Gompa holds a 2048 × 1024 room slot (8 MiB) plus a 1024² perm slot (4 MiB) plus the other eight unused room slots. Every other clock with one room gains the same way: no empty room slots, and a perm slot no bigger than its textures.
@@ -105,9 +108,9 @@ No numbers go in the table from memory. They are measured in phase 4:
 
 ## Compatibility and risk
 
-- **Multi-room levels** (the moon, SMB, the older games) keep their room pages and their slots, which are now created lazily at their pages' sizes. The moon's 3 × 3 streaming ring still creates its nine slots, once its rooms load.
+- **Multi-room levels** (the moon, SMB, the older games) keep their room pages. Their slots are now created at level load: the declared count, at the largest room page's size. The moon's 3 × 3 streaming ring declares nine and gets nine, all before its first frame.
 - **Old cooked levels** have room pages and a small perm page. They load as before. A level cooked before the change, with a perm page larger than the limit, cannot exist: today's cook would already have failed.
-- **Level switching** in one process (the Clocks chooser, the Aquarium menu): the perm slot and room slots are freed and created again at each level load, not reused at the first level's size. That is the case to test, Gompa ↔ a clock with a small page, both ways, several times.
+- **Level switching** in one process (the Clocks chooser, the Aquarium menu): slots are freed only at level shutdown and created again at the next level's load, at that level's sizes, not reused at the first level's size. That is the case to test, Gompa ↔ a clock with a small page, both ways, several times.
 - **Memory.** CPU buffers fall a lot on the TV (no unused room slots). GPU textures: one per loaded page, sized to the page.
 - **Asset IDs.** Textures in the perm page already use the perm slot's index (`VideoMemory::PERMANENT_SLOT`) in their packed IDs, so moving the room's textures there is the same path the skies take today.
 
@@ -116,14 +119,14 @@ No numbers go in the table from memory. They are measured in phase 4:
 ```mermaid
 flowchart LR
   P0["0. Review"] --> P1["1. UV normalisation<br/>by slot size (check, fix)"]
-  P1 --> P2["2. Lazy, level-sized slots<br/>(engine)"]
+  P1 --> P2["2. Level-sized slots, preallocated<br/>at level load (engine)"]
   P2 --> P3["3. textile-rs: one room →<br/>perm page"]
   P3 --> P4["4. Device limits;<br/>cast1, tablet, Pixel"]
   P4 --> P5["5. Gompa's texture pages go in<br/>(the other plan)"]
 ```
 
 1. **UV normalisation.** Read `CalcVRAMuv` and its callers. Write a desktop test: a level whose perm page is larger than the VRAM box samples named test colours correctly.
-2. **Engine.** `VideoMemory` keeps limits and creates slots on demand at a page's size, freeing them at level unload. `AssetSlot` passes the page size it read. Unit tests in the engine's test suite: one-room level, multi-room level, level switch.
+2. **Engine.** `VideoMemory` keeps limits. At level load it creates the perm slot and the declared room slots at the level's page sizes, and it frees them at level shutdown. Room changes upload into the existing textures (`glTexSubImage2D`) and never create one. The cook writes the largest room page's size beside the `SLOT` count. Unit tests in the engine's test suite: one-room level, multi-room level, level switch.
 3. **textile-rs.** Single-room levels pack everything into the perm page (`textile.flags` can force either way). `cargo test`, plus a cooked Gompa that shows no `Room0.tga` and a 2048 × 2048 `Perm.tga`.
 4. **Devices.** Log `GL_MAX_TEXTURE_SIZE` and Android's memory class at start-up; run the probe level on cast1, the tablet and the Pixel; fill in the table and the rule. Then the full Clocks pack on cast1: every clock loads, including from the chooser, switching back and forth. Record PSS and fps against today's (gompa17 record: 15.2 ms at the defaults).
 5. **Gompa.** Hand back to the texture plan: three extra pages, all in the perm page.
@@ -142,7 +145,7 @@ Will: "after implementation, include/attach/embed simulated PR on/in the plan, t
 
 **Size target.** The engine change is the core and is meant to be tens of lines, not hundreds:
 
-- `vmem.cc`: create a slot on first use at the page's size, instead of all slots at construction.
+- `vmem.cc`: create the level's slots at level load at its page sizes, instead of fixed-size slots at construction; `pixelmap.cc`: re-upload into the existing texture instead of recreating it.
 - `assslot.cc`: pass the page size.
 - `material.cc`: normalise UVs by the slot.
 - textile-rs: route a one-room level's textures to the perm page.
