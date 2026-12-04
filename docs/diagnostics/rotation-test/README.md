@@ -66,6 +66,16 @@ screensaver and idle timeout to their previous values.
   036, 038, 040, 042, 044, 045, 048, 050, 053, 056 and 058. Frame 001 shows
   Home before the Dream started. The capture records no FPS overlay; the
   separate tablet frame-rate measurements below do not supply cast1 FPS.
+- A follow-up with the existing `--frame-profile` switch enabled captured
+  38 stills at approximately 20-second intervals in J‑081fb4460c0d before a
+  transport failure. Coordinator readd J‑ca3a67fe7d0d recovered cast1; the
+  partial evidence is in `clocks-profile-partial/`. Later jobs had launched
+  Clocks before J‑f64ab87651a9 collected its log, so that log cannot provide
+  FPS for this run. The earlier 25-transition observation remains the longer
+  sequence evidence, and the separately measured FPS figures below are not
+  from a Dream rotation. J‑2ee0efb701af and J‑f41eadea759a restored the
+  prior 11-minute change interval and 10-minute idle timeout. At collection,
+  the selected clock was already Cloudgate Gompa.
 - Clocks resume session J‑5386ff952d10 showed Tide Harbour before Home and
   after idle restart, with Home visible in between (`clocks-resume/`). There
   was a 23-second gap between the pre-dismissal frame and the Home input, so
