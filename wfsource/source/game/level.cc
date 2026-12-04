@@ -661,6 +661,14 @@ Level::Level
 	                         ? (int)plmc->numActiveRoomSlots : DEFAULT_ACTIVE_ROOM_SLOTS;
 	if (numActiveRoomSlots < 1)                  numActiveRoomSlots = 1;
 	if (numActiveRoomSlots > MAX_ACTIVE_ROOMS)   numActiveRoomSlots = MAX_ACTIVE_ROOMS;
+	// The largest room page, beside SLOT: the cook appends 'VRPG' width height to
+	// RAM. 0x0 = the rooms are cooked into the perm page. Absent (older levels) =
+	// the --vram-slot size.
+	int roomPageWidth = VideoMemory::VRAMTransientWidth, roomPageHeight = VideoMemory::VRAMTransientHeight;
+	for (unsigned off = 44; off + 12 <= ramSize + 8 && off + 12 <= 2048; off += 4) {
+		uint32 field[3]; std::memcpy(field, memoryConfigurationBytes + off, 12);
+		if (field[0] == IFFTAG('V','R','P','G')) { roomPageWidth = int(field[1]); roomPageHeight = int(field[2]); break; }
+	}
 
 //	_memory = new (HALLmalloc) DMalloc(HALLmalloc,340000,MEMORY_NAMED("Level DMalloc"));
 	Memory* newMemory = new (HALLmalloc) DMalloc(HALLmalloc,plmc->cbObjectsDRam,MEMORY_NAMED("Level DMalloc"));
@@ -744,7 +752,7 @@ Level::Level
    _assetCallbackRoom = new AssetCallbackRoom(GetLevelRooms());
    assert(ValidPtr(_assetCallbackRoom));
 
-	_theAssetManager = new (HALLmalloc) AssetManager( plmc->cbPerm, plmc->cbRoom, numActiveRoomSlots, videoMemory, *_levelFile, *_memory, *_assetCallbackRoom );
+	_theAssetManager = new (HALLmalloc) AssetManager( plmc->cbPerm, plmc->cbRoom, numActiveRoomSlots, roomPageWidth, roomPageHeight, videoMemory, *_levelFile, *_memory, *_assetCallbackRoom );
 	ValidatePtr(_theAssetManager);
 	LoadLevelData( );
 	assert( ValidPtr( _levelData ) );

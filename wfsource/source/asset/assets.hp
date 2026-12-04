@@ -76,7 +76,7 @@ struct AssetStringMap
 class AssetManager
 {
 public:
-	AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback);
+	AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, int roomPageWidth, int roomPageHeight, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback);
 	~AssetManager();
 
    void Validate() const;

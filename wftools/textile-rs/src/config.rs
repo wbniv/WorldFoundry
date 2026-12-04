@@ -22,6 +22,7 @@ impl TargetSystem {
     }
 }
 
+#[derive(Clone)]
 pub struct Config {
     pub x_align:              i32,
     pub y_align:              i32,
@@ -56,6 +57,8 @@ pub struct Config {
     pub source_control:       bool,
     pub force_translucent:    bool,
     pub flip_y_out:           bool,
+    pub quiet_fit:            bool,    // trial packing: no "couldn't fit" messages
+    pub keep_room_page:       bool,    // a one-room level keeps its room page (no perm routing)
 }
 
 impl Default for Config {
@@ -94,6 +97,8 @@ impl Default for Config {
             source_control:       false,
             force_translucent:    false,
             flip_y_out:           false,
+            quiet_fit:            false,
+            keep_room_page:       false,
         }
     }
 }

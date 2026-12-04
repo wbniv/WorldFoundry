@@ -1,6 +1,6 @@
 # Engine: a level with one room keeps its textures in the permanent page
 
-**Status: design approved, 2026‑12‑04; nothing built yet.** Will, on the preallocation design (slots created at level load from the level's declared count and largest page, freed only at level shutdown, none for a one-room level whose textures are in the perm page): "sounds perfect!"
+**Status: phases 2–3 built and tested on branch `perm-vram` (not pushed), 2026‑12‑04; stopped at the size check.** The core engine + cook diff is about 275 changed code lines (engine +103/−40, textile-rs +74/−15, the `VRPG` writer +43), over the ~150 this plan set as the sign of drift, so it waits for review before anything is pushed (see [Size check](#size-check-2026-12-04)). Phase 6 is partly done on the same branch (default On, holders and capabilities regenerated, HOWTOs, `--no-fps` removed pending Will's call); phase 4 and the per-level inventory are not started. Will, on the preallocation design: "sounds perfect!"
 
 Will, 2026‑12‑04, on the Gompa texture plan's ask for a 2048 × 2048 room page: "so we need an engine change :-O. For levels with only 1 room, we can allocate only the PERM VRAM and none of the rooms' VRAM."
 
@@ -203,6 +203,19 @@ The device probe level and the start-up logging are separate, test-only addition
 - the tests run and their output, and the device measurements.
 
 If the core diff grows past about 150 lines, that is a sign the design has drifted. The plan then stops and says why before going further.
+
+## Size check, 2026‑12‑04
+
+Built and verified (Debug + ASan, Linux container): `level_texture_slots_test` 13/13 PASS (multi-room: 3 room + 1 perm slot created at load, five room changes create no texture; one-room: only the perm slot; level switch both ways; three over-limit FatalErrors); SMB four-world in-process transitions PASS; lava lamp (old cook) PASS; Gompa recooked: `Perm.tga` 2048 × 768, `Room0.tga` 0 × 0, `VRPG` 0 × 0, same frame as the legacy cook except the moving yaks, snow and the fps digits.
+
+Why it is bigger than planned:
+- **The room page size had to travel.** Nothing in a level said its largest room page before its rooms load, so the cook writes `'VRPG' w h` into RAM (`scripts/attach_room_page_size.py`, called by `build_level_binary.sh`) and `level.cc` reads it (+43 and +8).
+- **A room cooked into perm has to sample the perm slot.** `AssetSlot` now keeps its own `PixelMap*`: the perm slot is created at the perm page's TGA header size, and a room whose page is 0 × 0 binds to the perm slot (+21).
+- **`VideoMemory`** loses its construction-time texture slots and gains create-at-load / free-at-shutdown with the limit and `GL_MAX_TEXTURE_SIZE` checks (+67/−34, a third of it comments).
+- **`PixelMap::Upload`** re-uploads into the live texture (`UpdateTextureRGBA8`) instead of recreating it (+30/−22, mostly moved lines).
+- **textile-rs** needs a trial packer to grow the perm page by powers of two (+74/−15).
+
+Options for review: accept it as is; or drop `VRPG`, which removes about 50 lines but creates every declared room slot at the `--vram-slot-*` limit, so a one-room level would again hold one unused room slot (8 MiB on the TV at 2048 × 1024).
 
 ## Files
 

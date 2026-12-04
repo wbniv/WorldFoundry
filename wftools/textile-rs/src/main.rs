@@ -20,7 +20,7 @@ use std::process;
 use config::{Config, TargetSystem};
 use bitmap::br_colour_rgb_555;
 use profile::{get_int, get_string};
-use texture::process_room;
+use texture::{fits, process_objects, process_room, room_objects};
 
 const VERSION: &str = "1.0.0-rs";
 
@@ -56,6 +56,7 @@ fn usage() -> ! {
     eprintln!("  -flipyout            Flip output image vertically");
     eprintln!("  -translucent         Force all textures translucent");
     eprintln!("  -sourcecontrol       Verify input files are in source control");
+    eprintln!("  -keeproompage        A one-room level keeps its room page (default: perm page)");
     eprintln!("  -debug               Debug output");
     process::exit(-1);
 }
@@ -103,6 +104,8 @@ fn main() {
             cfg.mip_mapping = true;
         } else if arg == "-sourcecontrol" {
             cfg.source_control = true;
+        } else if arg == "-keeproompage" {
+            cfg.keep_room_page = true;
         } else if arg == "-aligntosizemultiple" {
             cfg.align_to_size_multiple = true;
         } else if let Some(v) = arg.strip_prefix("-pagex=") {
@@ -230,12 +233,42 @@ fn main() {
 
     let mut global_error = false;
 
-    for room in 0..n_rooms {
-        let room_name = format!("Room{}", room);
-        process_room(&room_name, cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
+    if n_rooms == 1 && !cfg.keep_room_page {
+        // One room is always resident with the perm page and nothing streams, so its
+        // textures join the perm page. Room0 keeps an empty (0x0) page, which makes the
+        // engine sample the perm slot for it and create no room slot, and a copy of
+        // the perm .ruv/.cyc for its lookups. The page doubles from -permpage*
+        // (width first) up to 2048x2048 until everything fits.
+        let mut objects = room_objects("Room0", &cfg);
+        objects.extend(room_objects("Perm", &cfg));
+        let (mut w, mut h) = (cfg.perm_x_page, cfg.perm_y_page);
+        while !fits(&objects, w, h, &cfg) && (w < 2048 || h < 2048) {
+            if w <= h && w < 2048 { w *= 2 } else { h *= 2 }
+        }
+        process_objects("Room0", &[], cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
+        process_objects("Perm", &objects, w, h, &cfg, &mut log, &mut global_error);
+        // An empty atlas still crops to one alignment cell, so mark Room0's page empty explicitly: 0x0.
+        let mut empty = [0u8; 18];
+        empty[2] = 2;   // uncompressed true-colour
+        empty[16] = 16; // bits per pixel
+        if let Err(e) = std::fs::write(format!("{}/Room0.tga", cfg.out_dir), empty) {
+            eprintln!("textile: writing an empty Room0.tga: {}", e);
+            global_error = true;
+        }
+        for ext in ["ruv", "cyc"] {
+            let (from, to) = (format!("{}/Perm.{}", cfg.out_dir, ext), format!("{}/Room0.{}", cfg.out_dir, ext));
+            if let Err(e) = std::fs::copy(&from, &to) {
+                eprintln!("textile: copying {} to {}: {}", from, to, e);
+                global_error = true;
+            }
+        }
+    } else {
+        for room in 0..n_rooms {
+            let room_name = format!("Room{}", room);
+            process_room(&room_name, cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
+        }
+        process_room("Perm", cfg.perm_x_page, cfg.perm_y_page, &cfg, &mut log, &mut global_error);
     }
-
-    process_room("Perm", cfg.perm_x_page, cfg.perm_y_page, &cfg, &mut log, &mut global_error);
 
     // ── Close HTML log ───────────────────────────────────────────────────────
     write_html_footer(&mut log);

@@ -30,7 +30,7 @@
 
 //=============================================================================
 
-AssetManager::AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback ) :
+AssetManager::AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, int roomPageWidth, int roomPageHeight, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback ) :
     _videoMemory(videoMemory),
    _diskFile(diskFile),
    _memory(memory),
@@ -53,6 +53,8 @@ AssetManager::AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numAct
 
 	_assetStringMapEntries = 0;
 
+	// The level's room texture slots, before its first frame; freed in ~AssetManager.
+	_videoMemory.AllocateRoomSlots(_numActiveRoomSlots, roomPageWidth, roomPageHeight);
 }
 
 //=============================================================================
@@ -65,6 +67,7 @@ AssetManager::~AssetManager()
 		if(_assets[index])
 			MEMORY_DELETE(_memory,_assets[index],AssetSlot);
 	}
+	_videoMemory.FreeLevelSlots();		// level shutdown: the only place texture slots go
 	// _levelTOC._toc (HAL) and _assetMemory (HAL) are both members of this
 	// class; LIFO requires the most-recent first. _levelTOC._toc is loaded
 	// during LoadLevelData (well after the ctor allocated _assetMemory), so

@@ -29,6 +29,7 @@
 
 #include <pigsys/pigsys.hp>
 #include <gfx/pixelmap.hp>
+#include <hal/hal.h>		// FatalError
 
 //=============================================================================
 
@@ -55,6 +56,16 @@ public:
 
 	PixelMap& GetSlotTexturePixelMap(int slot);
 	PixelMap& GetSlotPalettePixelMap(int slot);
+
+	// Texture slots live for one level: created at level load at the level's page
+	// sizes (the room slots before its first frame), freed at level shutdown, so a
+	// room change only uploads into an existing texture. A 0x0 room page means the
+	// level's rooms are cooked into the perm page: no room slot is created.
+	// See docs/plans/2026-12-04-single-room-levels-use-perm-vram.md.
+	void AllocateRoomSlots(int count, int width, int height);
+	PixelMap& AllocatePermSlot(int width, int height);
+	void FreeLevelSlots();
+	static int MaxTextureSize;	// GL_MAX_TEXTURE_SIZE, read at start-up; 0 = unknown
 
 #if defined(DESIGNER_CHEATS)
 	void ClearSlot(int slot) const;		// set slot back to background color, for debugging
@@ -94,7 +105,9 @@ public:
 	// docs/plans/2026-05-30-runtime-vram-cli-overrides.md.
 	//
 	// Public so main.cc's CLI parser can write them before VideoMemory is
-	// constructed.
+	// constructed. They are upper limits: slots take the level's page sizes
+	// (the transient size is also the room slot size of a level that declares
+	// none).
 	static int VRAMPaletteWidth;     // default 256
 	static int VRAMPaletteHeight;    // default 8
 	static int VRAMPermanentWidth;   // default 256

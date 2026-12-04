@@ -140,12 +140,21 @@ Blender and use entirely different atlas rows in the engine if this is reversed.
 Verify named test colors in an actual cooked engine capture before investing in
 more texture work; see the [texture FAQ](level-design-troubleshooting.md#textured-asset-looks-correct-in-blender-but-colors-change-in-world-foundry).
 
-Choose texture page dimensions and runtime VRAM slots together. The village
-prototype uses a 1024² source atlas and `textile.flags` for 1024² pages; its
-desktop runner supplies the corresponding `--vram-*` switches. A successful
-export and cook do not prove the runtime was configured with a large enough
-slot. Repeat the check in every target host and do not assume a desktop launch
-option is automatically present in an Android Dream.
+Texture pages come from the cook, and the engine sizes its VRAM slots from them
+([one-room levels use the perm page](plans/2026-12-04-single-room-levels-use-perm-vram.md)).
+A level with one room has all its textures in `Perm.tga`: textile-rs starts at
+`PERMPAGEX`×`PERMPAGEY` from `textile.flags` and doubles the page, width first,
+up to 2048 × 2048, until everything fits; `Room0.tga` is an empty 0×0 page
+(`KEEPROOMPAGE=1` in `textile.flags` keeps the old room page). A multi-room level
+keeps one page per room, and `build_level_binary.sh` writes the largest beside
+`SLOT` in the RAM chunk (`'VRPG' w h`). At level load the engine creates the perm
+slot at the perm page's size and the declared room slots at that size, frees them
+at level shutdown, and uploads into the existing textures on a room change. The
+`--vram-slot-*` and `--vram-perm-*` switches are upper limits (and the room slot
+size of a level cooked before this, which has no `VRPG`); a page over a limit or
+over the device's `GL_MAX_TEXTURE_SIZE` stops the engine with a FatalError naming
+the page. Check the limits in every target host: an Android Dream does not see a
+desktop launch option.
 
 ### Blender MCP Connector
 

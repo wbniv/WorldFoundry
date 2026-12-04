@@ -500,8 +500,10 @@ impl Bitmap {
                 let _ = write!(log,
                     "<p>TEXTILE error: couldn't fit {} &quot;{}&quot; in room &quot;{}&quot;</p>\n",
                     tex_type, bm.name, room_name);
-                eprintln!("TEXTILE error: couldn't fit {} \"{}\" in room \"{}\"",
-                    tex_type, bm.name, room_name);
+                if !cfg.quiet_fit {
+                    eprintln!("TEXTILE error: couldn't fit {} \"{}\" in room \"{}\"",
+                        tex_type, bm.name, room_name);
+                }
                 *global_error = true;
                 false
             }

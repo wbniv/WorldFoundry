@@ -57,6 +57,9 @@ public:
 
 	void Load(const void* memory, int xSize, int ySize);		
 	void Load(const void* memory, int xOffset, int yOffset, int xSize, int ySize);		
+	// Create the GPU texture from the CPU buffer, or re-upload into the live one
+	// (a VideoMemory slot keeps its texture for the whole level).
+	void Upload();
 	// Update RGBA8 pixels in-place. The GPU texture handle remains stable
 	// (until a context loss, when the texture is re-created from the buffer).
 	bool UpdateRGBA8(int x, int y, int width, int height, const unsigned char* pixels);

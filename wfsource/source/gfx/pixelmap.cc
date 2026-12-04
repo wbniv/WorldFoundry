@@ -28,6 +28,7 @@
 #include <pigsys/pigsys.hp>
 #include <gfx/pixelmap.hp>
 #include <gfx/renderer.hp>
+#include <hal/hal.h>		// FatalError
 #include <cstring>
 #include <cstddef>
 
@@ -266,28 +267,36 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
 	}
 
     if(_flags == MEMORY_VIDEO)
-    {
-        // D4/O3: the upload, the internal format and the sampler policy all
-        // moved behind the RendererBackend seam. This used to be ~40 lines of
-        // glBindTexture / glTexParameteri / glTexImage2D inline here, which is
-        // why a pixel container had a GFX_ZBUFFER #ifdef in it and why macOS
-        // uploaded into the no-op GL stubs.
-        //
-        // Recreate rather than re-upload: Load() can be called repeatedly, the
-        // size can change with it, and CreateTexture needs the pixels anyway.
-        // DestroyTexture(NULL) is a no-op, so the first call is fine.
-        RendererBackend& backend = RendererBackendGet();
-        DestroyLiveTexture();
-#ifdef WF_LIFETIME_DIAGNOSTICS
-        wflifetime::Scope textureOwner(_lifetimeOwner);
-#endif
-        _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), pPB);
-        _textureGeneration = backend.TextureGeneration();
-        // NULL is tolerated, not asserted: a backend with no GPU (the headless
-        // stub) legitimately returns it, and the draw path already handles an
-        // absent texture.
-    }
+        Upload();
+}
 
+//==============================================================================
+
+void
+PixelMap::Upload()
+{
+    // D4/O3: the upload, the internal format and the sampler policy live behind
+    // the RendererBackend seam. A slot's texture is created once, when
+    // VideoMemory makes the slot at level load; a later Load (a room change)
+    // re-uploads into it, so play never creates a texture. A context loss
+    // (generation changed) or no texture yet means create.
+    assert(_flags == MEMORY_VIDEO && !_parent);
+    RendererBackend& backend = RendererBackendGet();
+    if (_textureHandle && _textureGeneration == backend.TextureGeneration())
+    {
+        if (!backend.UpdateTextureRGBA8(_textureHandle, _ySize, 0, 0, _xSize, _ySize, _pixelBuffer))
+            FatalError("PixelMap::Upload: re-upload into the slot's texture failed\n");
+        return;
+    }
+    DestroyLiveTexture();
+#ifdef WF_LIFETIME_DIAGNOSTICS
+    wflifetime::Scope textureOwner(_lifetimeOwner);
+#endif
+    _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), _pixelBuffer);
+    _textureGeneration = backend.TextureGeneration();
+    // NULL is tolerated, not asserted: a backend with no GPU (the headless
+    // stub) legitimately returns it, and the draw path already handles an
+    // absent texture.
 }
 
 //==============================================================================

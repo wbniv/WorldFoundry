@@ -35,11 +35,12 @@
 #if !defined(VIDEO_MEMORY_IN_ONE_PIXELMAP)
 int VideoMemory::VRAMPaletteWidth    = 256;
 int VideoMemory::VRAMPaletteHeight   = 8;
-int VideoMemory::VRAMPermanentWidth  = 256;
-int VideoMemory::VRAMPermanentHeight = 256;
+int VideoMemory::VRAMPermanentWidth  = 2048;	// a limit: the perm slot takes its page's size
+int VideoMemory::VRAMPermanentHeight = 2048;
 int VideoMemory::VRAMTransientWidth  = 256;
 int VideoMemory::VRAMTransientHeight = 256;
 #endif
+int VideoMemory::MaxTextureSize = 0;
 
 //=============================================================================
 
@@ -51,6 +52,14 @@ VideoMemory::VideoMemory(Display& display)
 		_palettes[index] = NULL;
 	}
 	AllocateTextureSlots(display);
+#if !defined(WF_TARGET_IOS) && !defined(WF_TARGET_MACOS)
+	// The device's page-edge limit, checked when a level's slots are created.
+	GLint maxTexture = 0, maxRenderbuffer = 0;
+	glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTexture);
+	glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &maxRenderbuffer);
+	MaxTextureSize = maxTexture;
+	std::printf("VideoMemory: GL_MAX_TEXTURE_SIZE %d GL_MAX_RENDERBUFFER_SIZE %d\n", int(maxTexture), int(maxRenderbuffer));
+#endif
 	Validate();
 }
 
@@ -59,13 +68,62 @@ VideoMemory::VideoMemory(Display& display)
 VideoMemory::~VideoMemory()
 {
 	Validate();
+	FreeLevelSlots();
 	for(int index=MAX_TRANSIENT_SLOTS-1;index >= 0;--index)
-	{
-		MEMORY_DELETE(HALLmalloc,_textures[index],PixelMap);
 		MEMORY_DELETE(HALLmalloc,_palettes[index],PixelMap);
-	}
-	MEMORY_DELETE(HALLmalloc,_textures[PERMANENT_SLOT],PixelMap);
 	MEMORY_DELETE(HALLmalloc,_palettes[PERMANENT_SLOT],PixelMap);
+}
+
+
+static PixelMap*
+LevelSlot(const char* page, int width, int height, int limitWidth, int limitHeight)
+{
+	const int deviceLimit = VideoMemory::MaxTextureSize;
+	if(width > limitWidth || height > limitHeight || (deviceLimit && (width > deviceLimit || height > deviceLimit)))
+	{
+		char error[256];
+		snprintf(error, sizeof(error), "VideoMemory: the level's %s page is %dx%d, over its %dx%d limit "
+			"(--vram-%s-width/height) or GL_MAX_TEXTURE_SIZE %d\n", page, width, height,
+			limitWidth, limitHeight, page[0] == 'p' ? "perm" : "slot", deviceLimit);
+		FatalError(error);
+	}
+	// Heap, not HALLmalloc: the slot outlives the LIFO allocations made while
+	// the level loads. Its texture is created now, never during play.
+	PixelMap* slot = new PixelMap(PixelMap::MEMORY_VIDEO, width > 0 ? width : 1, height > 0 ? height : 1);
+	slot->Upload();
+	return slot;
+}
+
+
+void
+VideoMemory::AllocateRoomSlots(int count, int width, int height)
+{
+	assert(count >= 0 && count <= MAX_TRANSIENT_SLOTS);
+	for(int index=0;index < count && width > 0 && height > 0;++index)
+	{
+		assert(_textures[index] == NULL);
+		_textures[index] = LevelSlot("room", width, height, VRAMTransientWidth, VRAMTransientHeight);
+	}
+}
+
+
+PixelMap&
+VideoMemory::AllocatePermSlot(int width, int height)
+{
+	assert(_textures[PERMANENT_SLOT] == NULL);
+	_textures[PERMANENT_SLOT] = LevelSlot("perm", width, height, VRAMPermanentWidth, VRAMPermanentHeight);
+	return *_textures[PERMANENT_SLOT];
+}
+
+
+void
+VideoMemory::FreeLevelSlots()
+{
+	for(int index=0;index < MAX_SLOTS;++index)
+	{
+		delete _textures[index];
+		_textures[index] = NULL;
+	}
 }
 
 //=============================================================================
@@ -114,8 +172,8 @@ VideoMemory::ClearSlot(int slotIndex) const		// set slot back to background colo
 {
 	assert(slotIndex >= 0);
 	assert(slotIndex < MAX_SLOTS);
-	assert(ValidPtr(_textures[slotIndex]));
-	_textures[slotIndex]->Clear(slotColors[slotIndex]);
+	if(_textures[slotIndex])	// texture slots exist only while a level is loaded
+		_textures[slotIndex]->Clear(slotColors[slotIndex]);
 	AssertMsg(ValidPtr(_palettes[slotIndex]),"slotIndex = " << slotIndex);
 	_palettes[slotIndex]->Clear(slotColors[slotIndex]);
 }
@@ -136,17 +194,7 @@ VideoMemory::AllocateTextureSlots(Display& display)
 		VRAMPaletteHeight
 	 );
 	assert( ValidPtr( _palettes[PERMANENT_SLOT] ) );
-
-	// allocate the permanent texture slot
-	_textures[PERMANENT_SLOT] = AllocateTextureSlot
-	(
-		display,
-		VRAMPermanentBaseX,
-		VRAMPermanentBaseY,
-		VRAMPermanentWidth,
-		VRAMPermanentHeight
-	 );
-	assert( ValidPtr( _textures[PERMANENT_SLOT] ) );
+	// The texture slots are the level's (AllocateRoomSlots, AllocatePermSlot).
 
 	// Legacy VIDEO_MEMORY_IN_ONE_PIXELMAP packs all slots into one VRAM rect, so
 	// it assumed exactly 3 transient slots. The modern GL path gives each slot its
@@ -157,7 +205,7 @@ VideoMemory::AllocateTextureSlots(Display& display)
 	assert( MAX_TRANSIENT_SLOTS == 3 );
 #endif
 
-	// allocate the transient texture slots
+	// allocate the transient palette slots
 	for( int transientIndex = 0; transientIndex < MAX_TRANSIENT_SLOTS; ++transientIndex)
 	{
 		_palettes[transientIndex] = AllocateTextureSlot
@@ -173,20 +221,6 @@ VideoMemory::AllocateTextureSlots(Display& display)
 			VRAMPaletteHeight
 		 );
 		assert( ValidPtr( _palettes[transientIndex] ) );
-
-		_textures[transientIndex] = AllocateTextureSlot
-		(
-		    display,
-#if defined(VIDEO_MEMORY_IN_ONE_PIXELMAP)
-			uint16( VRAMTransientBaseX + ( (int16)transientIndex * VRAMTransientWidth ) ),
-			VRAMTransientBaseY,
-#else
-            0,0,
-#endif
-			VRAMTransientWidth,
-			VRAMTransientHeight
-		 );
-		assert( ValidPtr( _textures[transientIndex] ) );
 	}
 
 #if defined(DESIGNER_CHEATS)
