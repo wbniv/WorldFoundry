@@ -316,3 +316,12 @@ positions 5 and 6, approximately 60 seconds apart. The extracted log and
 captures are in `clocks-current-rotation/`. The pinned Gompa selection,
 11-minute interval and ten-minute idle timeout were restored by J‑8724c33bb308,
 J‑503000966841 and J‑2e008fe76e4f.
+
+A further current-build profiling attempt, J‑ef6b8fd7ef98, captured the
+launcher in all 20 frames and no running Dream. The Clocks Dream was selected
+and enabled, with activation on sleep and a one-minute idle timeout before the
+run (J‑c7a2f65ccf25). The cause of the missing idle start is unknown; this run
+does not add rotation or Dream FPS evidence. The two following capture jobs
+were cancelled, and J‑27e6c9684ce2 restored the current release APK. Original
+timing and pinned settings were queued for restoration by J‑6d8db6976b34,
+J‑e81c7ce50af2 and J‑281e8af4dfed.
