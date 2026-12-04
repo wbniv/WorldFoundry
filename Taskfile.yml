@@ -1729,6 +1729,12 @@ tasks:
       - |
         docker run --rm --ulimit core=0 -v "$PWD":/src:ro wf-linux-test:local bash -c 'set -euo pipefail; g++ -std=c++17 -O1 -Wall -Wextra -Werror -pthread -I/src/android/screensaver/src/main/cpp -I/src/wfsource/source /src/tests/touch_bridge_test.cpp -o /tmp/touch_bridge && /tmp/touch_bridge'
 
+  test-level-gestures:
+    desc: "The level camera gestures (android/screensaver/src/main/cpp/level_gestures.h, docs/plans/2026-12-03-advent-camera.md phase C4): a drag turns, a spread or pinch dollies, rest and tap steer nothing, the coast after the finger stops, reversing at once, two fingers and re-anchoring, pointers by id, cancel. Runs in wf-linux-test:local, repo mounted read-only."
+    cmds:
+      - |
+        docker run --rm --ulimit core=0 -v "$PWD":/src:ro wf-linux-test:local bash -c 'set -euo pipefail; g++ -std=c++17 -O1 -Wall -Wextra -Werror -I/src/android/screensaver/src/main/cpp -I/src/wfsource/source /src/tests/level_gestures_test.cpp -o /tmp/level_gestures && /tmp/level_gestures'
+
   test-forth-math:
     desc: "The Forth math words' maths (engine/stubs/forth_math.hpp): every shared vector (36 words; the exact ones bit for bit), identities, domain errors and 100000 random arguments, built five ways (double Real; -DWF_FORTH_MATH_FLOAT for single-FPU chips; -mfma for the hardware fma path; -DWF_FORTH_MATH_SOFT_FMA forcing the exact software fma, ExactFmaf, which is also checked against glibc fmaf bit for bit); plans docs/plans/2026-11-21-forth-trig-words.md and 2026-11-26-forth-math-words.md"
     cmds:

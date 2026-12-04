@@ -135,6 +135,13 @@ PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE = 0, 1, 2, 3, 4
 
 # Joystick bits (wfsource/source/hal/sjoystic.h): EJ_BUTTONB_A 0, UP 11, DOWN 12, RIGHT 13, LEFT 14
 BTN_A, BTN_UP, BTN_DOWN, BTN_RIGHT, BTN_LEFT = 1, 0x0800, 0x1000, 0x2000, 0x4000
+# Touch gestures (the phone and tablet host, android/screensaver/src/main/cpp/level_gestures.h) arrive as four spare joystick bits,
+# EJ_BUTTONB_E..H: a one-finger drag turns the camera (the scene follows the finger), a two-finger spread or pinch dollies in or out.
+# They steer like the held D-pad keys but start at once and ease in over TOUCH_EASE; they never move the door focus.
+BTN_TURN_L, BTN_TURN_R, BTN_IN, BTN_OUT = 0x10, 0x20, 0x40, 0x80
+TOUCH_EASE = 0.2                                      # seconds a touch steer eases in over (a held D-pad key waits HOLD_START, then HOLD_RAMP)
+TOUCH_START = HOLD_START + HOLD_RAMP - TOUCH_EASE     # a touch hold timer starts here: the ramp has TOUCH_EASE left
+TOUCH_STEER = ((BTN_LEFT, BTN_TURN_L), (BTN_RIGHT, BTN_TURN_R), (BTN_UP, BTN_IN), (BTN_DOWN, BTN_OUT))   # (D-pad key, its touch twin)
 
 
 def smooth(u: float) -> float:

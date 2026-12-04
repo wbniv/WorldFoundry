@@ -54,6 +54,47 @@ def test_a_tap_does_not_steer_but_a_hold_does_and_clamps():
     assert a.dist == pytest.approx(L.STEER_D_MAX, abs=1e-4)
 
 
+def test_a_touch_drag_steers_at_once_and_a_spread_dollies():
+    a = tl.App()
+    run(a, 0.1)
+    run(a, 0.1, raw=L.BTN_TURN_R)                     # a tenth of a second: a D-pad key would still be waiting out HOLD_START
+    assert a.az > 0, 'touch skips the wait'
+    b = tl.App()
+    run(b, 0.1)
+    run(b, 0.1, raw=L.BTN_RIGHT)
+    assert b.az == 0.0
+    run(a, 5.0, raw=L.BTN_IN)
+    assert a.dist < 0, 'a spread dollies in, like Up'
+    run(a, 20.0, raw=L.BTN_OUT)
+    assert a.dist == pytest.approx(L.STEER_D_MAX, abs=1e-4)
+
+
+def test_a_touch_steer_never_moves_the_door_focus_or_opens_a_door():
+    a = tl.App()
+    run(a, 0.1)
+    focus = a.focus
+    for raw in (L.BTN_TURN_L, 0, L.BTN_TURN_R, 0, L.BTN_IN, 0, L.BTN_OUT, 0):
+        run(a, 0.05, raw=raw)
+    assert a.focus == focus and a.phase == L.PH_WIDE
+
+
+def test_a_touch_drag_to_the_right_moves_the_eye_left_so_the_scene_follows_the_finger():
+    # BTN_TURN_L is what the host sends for a finger dragged to the right (level_gestures.h)
+    a = tl.App(mode=L.CAM_STILL)
+    run(a, 0.1)
+    f = run(a, 2.0, raw=L.BTN_TURN_L, sod=SOD + 0.1)
+    assert f.eye[0] < -1.0, 'the camera moved left, so the scene moved right on screen'
+    f = run(tl.App(mode=L.CAM_STILL), 0.1)
+    g = run(a, 8.0, raw=L.BTN_TURN_R, sod=SOD + 2.1)
+    assert g.eye[0] > 1.0
+
+
+def test_touch_steering_is_off_when_the_control_setting_is_off():
+    a = tl.App(control=0)
+    run(a, 3.0, raw=L.BTN_TURN_L | L.BTN_IN)
+    assert a.az == 0.0 and a.dist == 0.0
+
+
 def test_the_camera_glides_back_four_seconds_after_release():
     a = tl.App(mode=L.CAM_ORBIT)
     run(a, 0.1)

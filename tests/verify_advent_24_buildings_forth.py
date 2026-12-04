@@ -198,6 +198,9 @@ def run_app(tmp: Path):
               (1, L.BTN_UP), (2, 0), (70, L.BTN_A), (30, 0),                               # a long OK: the form's, no door
               (20, L.BTN_A), (60 * 6, 0),                                                  # a 1/3 s press: opens
               (120, L.BTN_RIGHT), (60 * 6, 0), (90, L.BTN_UP), (60 * 2, 0), (70, L.BTN_DOWN), (60 * 8, 0),   # steer, release, glide back
+              (90, L.BTN_TURN_L), (30, 0), (45, L.BTN_TURN_R | L.BTN_IN), (60 * 6, 0),     # touch drag and spread: no wait, ease in; glide back
+              (40, L.BTN_OUT), (1, L.BTN_TURN_L | L.BTN_LEFT), (20, L.BTN_TURN_L | L.BTN_LEFT), (60 * 8, 0),   # pinch in; a key with its twin
+              (1, L.BTN_TURN_R), (2, 0), (1, L.BTN_A), (60, 0),                           # a one-frame touch bit never moves the door focus or presses OK
               (60 * 130, 0)]                                                               # idle: the tour passes blend in
     frames = 0
     for count, raw in script:

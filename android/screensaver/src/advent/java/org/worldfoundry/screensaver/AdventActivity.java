@@ -47,6 +47,7 @@ public final class AdventActivity extends Activity {
     private void startPlayer() {
         player = new TankPlayer(this);
         AdventPreferences.apply(this, player);
+        player.levelGestures(true);
         player.onEngineExit(this::finish);
         setContentView(player.view());
         player.startMenu();
