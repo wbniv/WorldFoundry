@@ -787,8 +787,14 @@ def chimney(k):
 FALL = {'x': 20.6, 'y': -2.45, 'z0': 12.5, 'z1': CLOUD_Z, 'w': 1.5}
 WATERWHEEL = (23.0, -3.4, 7.7, 1.6)           # x, y, z centre, radius; the axle runs along y
 FALL_GROUPS = 3
-FALL_OPACITY, FALL_SHEET_OPACITY = .85, .5       # the streaks' peak opacity, and the front sheet's (the static sheet behind is one material at .4)
-FALL_PERIOD, FALL_SHEET_PERIOD = .9, 1.1          # seconds a streak group, and the front sheet, takes to fall one spacing
+# The streaks flow at a steady opacity (Will, 2026-12-04: the fade-in/fade-out per group "looks more like pulsating rather
+# than flowing"). Each moving layer repeats every FALL_SPACING (the front sheet every FALL_SHEET_SPACING) and falls one
+# spacing per period, so its wrap is no jump anywhere except at the top, where an opaque glassy brink FALL_BRINK tall
+# hides it ("the waterfall has a gap at the top"), and at the bottom, inside the spray and the mist.
+FALL_OPACITY = .55                                 # the streaks' material opacity (three layers overlap)
+FALL_SPACING, FALL_SHEET_SPACING = 2.4, 2.0
+FALL_PERIODS, FALL_SHEET_PERIOD = (.9, 1.05, 1.2), 1.1   # seconds each streak layer, and the front sheet, takes to fall one spacing
+FALL_BRINK = 2.5                                   # the brink covers the top this far down: more than either spacing
 PLUME = (53.0, -1.0, 14.3)                    # the far pinnacle's snowy crest
 
 

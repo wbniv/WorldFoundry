@@ -76,6 +76,32 @@ def test_waterfall_has_a_stable_lip_and_separate_depth_layers():
     assert 'FallSheet0' in scene.models and 'FallSheet1' in scene.models
 
 
+def test_no_stair_face_lies_in_a_terrace_top():
+    """Will, 2026-12-04: "flickering at base of stairs". The stair's foot landing was a stone top flush with terrace C's
+    earth top (both z 8), so the two z-fought on the device. No upward face of the stair may lie within 5 cm of the top
+    of a terrace piece or rock block it overlaps."""
+    layout, town = level_modules.load("monastery_village", "layout", "town")
+    scene = town.Town()
+    town.stair(scene)
+    stair = scene.models["Stair"][0]
+    flush = []
+    for face in stair.faces:
+        pts = [stair.vertices[i] for i in face]
+        zs = {round(p[2], 6) for p in pts}
+        area = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+        if len(zs) != 1 or area <= 0:
+            continue                                                     # only flat faces looking up
+        z = zs.pop()
+        for k in range(9):                                               # sample the face, not just its centre
+            u, v = (k % 3 + .5) / 3, (k // 3 + .5) / 3
+            x = pts[0][0] + (pts[1][0] - pts[0][0]) * u + (pts[-1][0] - pts[0][0]) * v
+            y = pts[0][1] + (pts[1][1] - pts[0][1]) * u + (pts[-1][1] - pts[0][1]) * v
+            ground = layout.top_z(x, y)
+            if ground is not None and abs(ground - z) < .05:
+                flush.append((round(x, 2), round(y, 2), z, ground))
+    assert not flush, flush[:5]
+
+
 def test_the_director_matches_the_reference_model_in_the_real_vm():
     import verify_monastery_village_forth as v
     with tempfile.TemporaryDirectory() as tmp:
@@ -343,17 +369,28 @@ def test_the_cooked_atlas_keeps_every_flag_index_in_place():
         assert [index(p) for p in rows[r0 + r][c0:c0 + flagtex.W]] == [int(v) for v in want[r]], r
 
 
-def test_the_waterfall_streaks_are_invisible_where_they_wrap():
-    """A streak group falls one spacing and wraps back to the top; at the wrap its opacity is zero, so the new segment
-    fades in under the foam lip and never pops (Will, 2026-12-04: "waterfall jumpy at the top")."""
-    L, tl = level_modules.load("monastery_village", "layout", "timeline")
-    for name, period, spacing, phase in ([(f"Fall{g}", L.FALL_PERIOD, 2.4, g / L.FALL_GROUPS) for g in range(L.FALL_GROUPS)]
-                                         + [("FallSheet1", L.FALL_SHEET_PERIOD, 2.0, .5)]):
-        t_wrap = (1 - phase) * period                  # when the group's fraction passes 1 and wraps to 0
-        for dt in (-.005, .005):
-            w = tl.frame(12, 0, 0 + t_wrap + dt)[0]
-            assert w[name, 3051] < .03, f"{name} is {w[name, 3051]:.2f} opaque {dt:+} s from its wrap"
-        mid = tl.frame(12, 0, 0 + t_wrap - period * .35)[0]
-        assert mid[name, 3051] > .3 * L.FALL_OPACITY, f"{name} should be plainly visible mid-fall"
-        assert -spacing <= mid[name, "z"] <= 0
-
+def test_the_waterfall_flows_and_its_wraps_hide_behind_the_brink():
+    """Will, 2026-12-04, after the first fix: "the waterfall has a gap at the top and the water animation looks more like
+    pulsating rather than flowing". Each moving layer falls one spacing per period at a steady speed and repeats every
+    spacing, so its wrap is no jump below the brink; nothing writes its opacity (no pulse); the opaque brink stands in
+    front of every moving layer and covers more than a spacing below the lip, so the top never shows a gap."""
+    L, tl, town = level_modules.load("monastery_village", "layout", "timeline", "town")
+    scene = town.Town()
+    town.waterfall(scene)
+    brink = scene.models["WaterfallBrink"][0]
+    by = max(v[1] for v in brink.vertices)
+    bz = min(v[2] for v in brink.vertices)
+    layers = [(f"Fall{g}", L.FALL_PERIODS[g], L.FALL_SPACING, g / L.FALL_GROUPS) for g in range(L.FALL_GROUPS)]
+    layers.append(("FallSheet1", L.FALL_SHEET_PERIOD, L.FALL_SHEET_SPACING, .5))
+    assert L.FALL["z0"] - bz >= max(sp for _, _, sp, _ in layers) + .05
+    for name, period, spacing, phase in layers:
+        mesh = scene.models[name][0]
+        assert by < min(v[1] for v in mesh.vertices), f"the brink must stand in front of {name}"
+        assert max(v[2] for v in mesh.vertices) <= L.FALL["z0"] + 1e-6
+        zs = []
+        for k in range(80):                                            # a steady fall, one spacing per period
+            w = tl.frame(12, 3, period * k / 40)[0]
+            assert (name, 3051) not in w, f"{name}'s opacity is written: it would pulse"
+            zs.append(w[name, "z"])
+        steps = [(b - a) % -spacing for a, b in zip(zs, zs[1:])]      # a wrap of one spacing counts as no jump
+        assert max(steps) - min(steps) < 1e-6 and abs(steps[0] + spacing / 40) < 1e-6, (name, steps[:3])

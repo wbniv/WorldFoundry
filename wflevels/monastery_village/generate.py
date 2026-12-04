@@ -79,7 +79,7 @@ material = textured('Gompa', double=False)        # solid models are wound outwa
 flat = textured('Gompa-flat')                      # models made of loose flat faces: wings
 
 glow = textured('Gompa-glow', prelit=True)
-fall = textured('Gompa-fall', prelit=True, opacity=L.FALL_OPACITY)          # the waterfall's streaks: translucent, faded by the director
+fall = textured('Gompa-fall', prelit=True, opacity=L.FALL_OPACITY)          # the waterfall's streaks: translucent at a steady opacity
 fallsheet = textured('Gompa-fallsheet', prelit=True, opacity=.4)             # the sheets of water over and under them
 cloud = textured('Gompa-cloud', opacity=.82)
 # the Cloud sea setting's mist layers (layout 2): translucent, so the cliff fades into them (Will: "clouds aren't
@@ -135,7 +135,7 @@ def build_mesh(name, m):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
-    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall'))
+    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall', 'WaterfallBrink'))
     explicit = hasattr(m, 'uvs')                       # the yaks carry their own UVs into the yak sheet
     plain = (flat if name.startswith(('Vulture', 'WaterWheel')) else fallsheet if name.startswith('FallSheet') else fall if name.startswith('Fall')
              else glow if lit else mist if name.startswith('CloudLayer')
