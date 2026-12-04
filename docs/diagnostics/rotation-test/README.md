@@ -293,6 +293,18 @@ previously installed was SHA-256
 its exact artifact was unavailable in coordinator staging and the workspace,
 so the instrumented APK initially remained installed.
 
+Using only windows wholly between the logged load times, the same run sampled
+Cuckoo Village at 29.78–30.05 FPS, Tide Harbour at 44.65–52.33 and 54.54–57.75
+on its two visits, Lantern Bridge at 42.57–54.53, Hour Tree at 39.48–41.24,
+Anamorphic Shards at 59.73–59.96, Mirror and Haze at 59.89–59.99, and
+Metronome Forest at 49.27–50.53. These are five-second engine windows, not
+presented FPS. The following command reproduces the ranges, aligning logcat
+wall times with the device uptime anchor in the input timeline:
+
+```sh
+TZ=Asia/Bangkok python3 docs/diagnostics/rotation-test/summarize-scene-fps.py docs/diagnostics/rotation-test/clocks-profile-long
+```
+
 The prior artifact had been superseded by ongoing level updates. The current
 sources were rebuilt with `task build-clocks-apk`; its packaged-roster and
 per-level rotation-timer checks passed. The frozen release APK SHA-256
