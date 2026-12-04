@@ -66,6 +66,11 @@ screensaver and idle timeout to their previous values.
   036, 038, 040, 042, 044, 045, 048, 050, 053, 056 and 058. Frame 001 shows
   Home before the Dream started. The capture records no FPS overlay; the
   separate tablet frame-rate measurements below do not supply cast1 FPS.
+  Paired stills also show changing scene content: the colored hands in frames
+  018/019, the displayed time and domino sequence in 013/015, digital time
+  in 025/026, and lava blobs in 045/047. These observations establish motion
+  in those scenes; they do not establish that every mechanism in every clock
+  is animated correctly.
 - A follow-up with the existing `--frame-profile` switch enabled captured
   38 stills at approximately 20-second intervals in J‑081fb4460c0d before a
   transport failure. Coordinator readd J‑ca3a67fe7d0d recovered cast1; the
