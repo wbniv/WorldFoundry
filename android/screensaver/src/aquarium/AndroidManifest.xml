@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
+        android:process=":dream"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:banner="@drawable/tv_banner">
         <activity android:name=".AquariumActivity"
+            android:process="${applicationId}"
             android:exported="true"
             android:configChanges="orientation|screenSize|smallestScreenSize">
             <intent-filter>
@@ -41,6 +43,7 @@
             android:excludeFromRecents="true"
             android:taskAffinity="" />
         <provider android:name=".TankSettingsProvider"
+            android:process=":settings"
             android:authorities="${applicationId}.settings"
             android:exported="true" />
     </application>

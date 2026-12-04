@@ -18,6 +18,8 @@ WALLS = KEYS[:6]
 ROOFS = KEYS[6:]
 GRID, TILE = 4, 256
 METRES = 2.0                 # the real size one tile covers on a wall or roof
+ROOF_REPEAT = 2              # each roof texture repeats this many times across its tile each way: smaller tiles and shingles
+                             # (Will, 2026-12-04: "adjust tiling on roof textures; shingles/tiles present too big")
 ATLAS = HERE / 'houses-atlas.png'
 
 
@@ -32,7 +34,16 @@ def build_atlas(source):
     from PIL import Image
     atlas = Image.new('RGB', (GRID * TILE, GRID * TILE), (128, 120, 110))
     for i, (_, name) in enumerate(TEXTURES):
-        tile = Image.open(Path(source) / (name + '.png')).convert('RGB').resize((TILE, TILE), Image.LANCZOS)
+        tile = Image.open(Path(source) / (name + '.png')).convert('RGB')
+        if name.startswith('roof-') and ROOF_REPEAT > 1:
+            cell = TILE // ROOF_REPEAT
+            small = tile.resize((cell, cell), Image.LANCZOS)
+            tile = Image.new('RGB', (TILE, TILE))
+            for a in range(ROOF_REPEAT):
+                for b in range(ROOF_REPEAT):
+                    tile.paste(small, (a * cell, b * cell))
+        else:
+            tile = tile.resize((TILE, TILE), Image.LANCZOS)
         atlas.paste(tile, ((i % GRID) * TILE, (i // GRID) * TILE))
     atlas.save(ATLAS, optimize=True)
     print(f'{ATLAS.name}: {len(TEXTURES)} textures')
