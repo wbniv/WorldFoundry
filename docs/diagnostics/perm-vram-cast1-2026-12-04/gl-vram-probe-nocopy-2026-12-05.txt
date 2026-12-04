@@ -1,0 +1,26 @@
+memory: getMemoryClass=128 MB getLargeMemoryClass=256 MB isLowRamDevice=0
+memory: dalvik.vm.heapgrowthlimit=128m dalvik.vm.heapsize=256m ro.config.low_ram= ro.product.model=Chromecast HD
+memory: MemTotal=1439364 kB MemAvailable=494536 kB
+[284923.189597] (Thread-3) Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+[284923.198312] (Thread-3) Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+gl: vendor=ARM renderer=Mali-G31 version=OpenGL ES 3.2 v1.r47p0-01eac0.d11afc3fbb435b14fc71a93974557794
+gl: GL_MAX_TEXTURE_SIZE=16383 GL_MAX_RENDERBUFFER_SIZE=16383
+nocopy: edge=2048 mib_each=16 (GPU only) strip_rows=32 baseline_pss_kb=19783 avail_kb=491528
+nocopy: n=1 error=GL_NO_ERROR pss_kb=28474 (+8691) avail_kb=471928 (-19600)
+nocopy: n=2 error=GL_NO_ERROR pss_kb=28499 (+8716) avail_kb=459352 (-32176)
+nocopy: n=3 error=GL_NO_ERROR pss_kb=28499 (+8716) avail_kb=446768 (-44760)
+nocopy: n=4 error=GL_NO_ERROR pss_kb=28503 (+8720) avail_kb=430144 (-61384)
+nocopy: pages=4 avail_kib_per_page=15346
+page: edge=2048 mib_each=16 (GPU) + 16 (CPU copy) baseline_pss_kb=28503 pss_cap_kb=78643 (60 % of the memory class)
+page: n=1 error=GL_NO_ERROR pss_kb=44931 (+16428) rss_kb=97312 avail_kb=401996
+page: n=2 error=GL_NO_ERROR pss_kb=61327 (+32824) rss_kb=113708 avail_kb=420488
+page: n=3 error=GL_NO_ERROR pss_kb=77715 (+49212) rss_kb=130096 avail_kb=387476
+page: n=4 error=GL_NO_ERROR pss_kb=94111 (+65608) rss_kb=146492 avail_kb=354464
+result: max_texture=16383 pages=4 stop=pss-cap ceiling_mib=128 memory_class=128 low_ram=0
+single: edge=1024 mib=4 error=GL_NO_ERROR pss_kb=94111->94111 avail_kb=350180
+single: edge=2048 mib=16 error=GL_NO_ERROR pss_kb=94111->94079 avail_kb=350180
+single: edge=4096 mib=64 error=GL_NO_ERROR pss_kb=94079->44911 avail_kb=393176
+single: edge=8192 mib=256 error=GL_NO_ERROR pss_kb=44911->25527 avail_kb=258504
+single: largest=8192
+timing: page=2048x2048 strip_rows=32 strips=64 error=GL_NO_ERROR load_strips_ms=35.38 load_whole_ms=16.30 restore_strips_ms=34.43 restore_whole_ms=16.74 (median of 5; a sampled draw and glFinish included)
+timing: samples load_strips=35.4,32.6,34.3,44.3,44.5 load_whole=14.8,14.8,22.5,17.4,16.3

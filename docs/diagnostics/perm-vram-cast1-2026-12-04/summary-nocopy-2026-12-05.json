@@ -1,0 +1,28 @@
+{
+  "device": "chromecast-test-01",
+  "version": 3,
+  "abi": "armeabi-v7a",
+  "source": "/home/will/WorldFoundry-wbniv/.worktrees/perm-vram/build/device-native-tests/chromecast-test-01/J-4b4f019c18e8/wf.log",
+  "tests": {
+    "cpuinfo": {
+      "rc": 0,
+      "ms": 1
+    },
+    "forth-math-dump": {
+      "rc": 0,
+      "ms": 325
+    },
+    "forth-math-vm-cost": {
+      "rc": 0,
+      "ms": 3743
+    },
+    "fmaf-probe": {
+      "rc": 0,
+      "ms": 0
+    },
+    "gl-vram-probe": {
+      "rc": 0,
+      "ms": 2878
+    }
+  }
+}

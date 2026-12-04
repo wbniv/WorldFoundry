@@ -12,6 +12,8 @@
 //           256 KiB strip; after each, glGetError, PSS and MemAvailable; then deleted again
 //   page:   2048 x 2048 RGBA8 pages kept one after another, each with a 16 MiB CPU copy as the engine's
 //           PixelMap keeps, filled from that copy, sampled, finished; after each, glGetError and PSS
+//   timing: (at the end) one 2048 x 2048 page uploaded through 256 KiB strips against one whole upload, into an
+//           existing texture (a room change) and into a new one (the restore after a context loss); median of 5
 //   single: (after the pages are freed) one square RGBA8 texture per edge, 1024 up to GL_MAX_TEXTURE_SIZE, each created, filled, sampled
 //           by a draw, finished, checked with glGetError and deleted again
 //
@@ -24,7 +26,9 @@
 #include <jni.h>
 #include <sys/system_properties.h>
 
+#include <algorithm>
 #include <cstdarg>
+#include <ctime>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -332,6 +336,62 @@ int wf_nt_gl_vram_probe()
         largest = edge;
     }
     line("single: largest=%d", largest);
+
+    // ---- upload timing: does the engine's 256 KiB strip upload (PixelMap::Load with no CPU copy) cost more than
+    // one whole-page upload? Each measurement ends with a sampled draw and glFinish, so the upload has landed.
+    if (max_texture >= kPageEdge) {
+        const int strip_rows = int((256 * 1024) / (kPageEdge * 4));
+        std::vector<uint8_t> page(kPageBytes, 0x5a), strip(size_t(strip_rows) * kPageEdge * 4, 0xa5);
+        auto now = [] { timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; };
+        auto median = [](std::vector<double> v) { std::sort(v.begin(), v.end()); return v[v.size() / 2]; };
+        auto strips = [&](GLuint t) {
+            glBindTexture(GL_TEXTURE_2D, t);
+            for (int y = 0; y < kPageEdge; y += strip_rows)
+                glTexSubImage2D(GL_TEXTURE_2D, 0, 0, y, kPageEdge, strip_rows, GL_RGBA, GL_UNSIGNED_BYTE, strip.data());
+        };
+        auto created = [&](const void* pixels) {   // what CreateTexture does: storage, with or without the pixels
+            GLuint t = 0;
+            glGenTextures(1, &t);
+            glBindTexture(GL_TEXTURE_2D, t);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kPageEdge, kPageEdge, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+            return t;
+        };
+        std::vector<double> load_strips, load_whole, restore_strips, restore_whole;
+        GLuint slot = created(page.data());
+        sample(program, slot);
+        for (int i = 0; i < 5; ++i) {
+            double t0 = now();
+            strips(slot);
+            sample(program, slot);
+            load_strips.push_back(now() - t0);
+            t0 = now();
+            glBindTexture(GL_TEXTURE_2D, slot);
+            glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kPageEdge, kPageEdge, GL_RGBA, GL_UNSIGNED_BYTE, page.data());
+            sample(program, slot);
+            load_whole.push_back(now() - t0);
+            t0 = now();
+            GLuint a = created(nullptr);
+            strips(a);
+            sample(program, a);
+            restore_strips.push_back(now() - t0);
+            glDeleteTextures(1, &a);
+            t0 = now();
+            GLuint b = created(page.data());
+            sample(program, b);
+            restore_whole.push_back(now() - t0);
+            glDeleteTextures(1, &b);
+        }
+        glDeleteTextures(1, &slot);
+        line("timing: page=%dx%d strip_rows=%d strips=%d error=%s load_strips_ms=%.2f load_whole_ms=%.2f "
+             "restore_strips_ms=%.2f restore_whole_ms=%.2f (median of 5; a sampled draw and glFinish included)",
+             kPageEdge, kPageEdge, strip_rows, kPageEdge / strip_rows, gl_error_name(gl_errors()), median(load_strips),
+             median(load_whole), median(restore_strips), median(restore_whole));
+        line("timing: samples load_strips=%.1f,%.1f,%.1f,%.1f,%.1f load_whole=%.1f,%.1f,%.1f,%.1f,%.1f", load_strips[0],
+             load_strips[1], load_strips[2], load_strips[3], load_strips[4], load_whole[0], load_whole[1], load_whole[2],
+             load_whole[3], load_whole[4]);
+    }
 
     eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
     eglDestroyContext(display, context);
