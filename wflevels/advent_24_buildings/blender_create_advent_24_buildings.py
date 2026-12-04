@@ -22,6 +22,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector  # noqa: E402
 
+STONE_TILE_M, SHINGLE_TILE_M = 2.5, 1.6    # metres one repeat covers: the stone crown of day 5, the shingled cap of day 20
 ROOF_TILE_M = 3.5     # Will, 2026-12-04: "roof textures are scaled too big on roofs": one repeat of the slate texture covers this many metres on every roof
 
 HERE = Path(__file__).resolve().parent
@@ -127,16 +128,23 @@ def rot_dir(v):
 class Geo:
     """Flat-shaded geometry: every face has its own vertices, so a per-vertex colour is a per-face colour."""
 
+    tex_enabled = True                # False in the texture-less probe builds: a face then takes its colour as usual
+    tex_quads = {}                    # tex name -> the faces routed to a textured actor (textured_quads at the end), in world coordinates
+
     def __init__(self):
         self.v, self.f, self.c = [], [], []
 
-    def face(self, pts, rgb, snowy=True, emit=False, outward=None):
+    def face(self, pts, rgb, snowy=True, emit=False, outward=None, tex=None):
+        """tex: the name of a texture ('stone', 'shingle'): the face then goes to that texture's actor instead of this mesh's vertex colours."""
         pts = rot(pts)
         outward = None if outward is None else rot_dir(outward)
         n = normal_of(pts)
         if outward is not None and sum(a * b for a, b in zip(n, outward)) < 0:
             pts = pts[::-1]
             n = tuple(-x for x in n)
+        if tex and Geo.tex_enabled:
+            Geo.tex_quads.setdefault(tex, []).append(list(pts))
+            return
         col = shade(rgb, n, snowy, emit)
         base = len(self.v)
         self.v += pts
@@ -268,6 +276,7 @@ FONT = {
 # terraces: stone walls with snowy tops, back to front
 terrain = Geo()
 full_art = not os.environ.get('ADVENT_PROBE_TEX') and os.environ.get('ADVENT_TEXTURE_PROBE') != '1'
+Geo.tex_enabled = full_art
 # Every textured surface has a plain twin: the textured actor and the plain actor are both in the level and the
 # director shows one of them from the matching Level Settings checkbox (layout.LOOKS, forth.look_words), so each
 # texture can be tried on the TV without a rebuild. The probe builds (full_art off) have no textures and draw the
@@ -711,12 +720,17 @@ if full_art:
                 tile = ((0, 1), (1, 1), (1, 0), (0, 0)) if len(face.loop_indices) == 4 else ((0, 1), (1, 1), (.5, 0))
             for li, coords in zip(face.loop_indices, tile):
                 uv.data[li].uv = coords
-        obj = actor(name, 'platform', data, fields={'Visibility Mailbox': L.VIS_LOOK0 + L.LOOKS.index(key)})
+        obj = actor(name, 'platform', data, fields={} if key is None else {'Visibility Mailbox': L.VIS_LOOK0 + L.LOOKS.index(key)})
         obj.pop('wf_baked_vertex_color', None)
 
     textured_quads('roofs', 'SnowyRoofs', 'roof-concept.png', roof_quads, world_tile=ROOF_TILE_M, size=128)
     textured_quads('wood_sides', 'WoodSides', 'wood-concept.png', wood_sides)
     textured_quads('plaster_sides', 'PlasterSides', 'plaster-concept.png', plaster_sides)
+    # Parts that always take a texture (no checkbox): the day 5 tower's stone crown, the day 20 windmill's shingled cap (Geo.face tex=)
+    if Geo.tex_quads.get('stone'):
+        textured_quads(None, 'TowerCrown', 'stone-concept.png', Geo.tex_quads['stone'], world_tile=STONE_TILE_M)
+    if Geo.tex_quads.get('shingle'):
+        textured_quads(None, 'MillCap', 'wood-concept.png', Geo.tex_quads['shingle'], world_tile=SHINGLE_TILE_M)
     snow_quads, stone_quads = [], []
     for r, (row_y, row_z) in enumerate(L.ROWS):
         y0 = row_y - 4.5

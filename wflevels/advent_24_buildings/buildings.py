@@ -51,9 +51,9 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
             g.box(x + dx, y, top + .8, .7, .7, .65, stone)
     elif n in (5, 9, 13):
         # Parapet blocks retain a recognizable castle/tower outline.
-        g.box(x, y, top, w*.86, d*.86, .65, stone)
+        g.box(x, y, top, w*.86, d*.86, .65, stone, tex='stone')          # textured: the art's grey stone (a plain colour looked flat beside the textured tower)
         for dx in (-.36, -.12, .12, .36):
-            g.box(x + dx*w, y - d*.39, top + .65, w*.14, .45, .7, stone)
+            g.box(x + dx*w, y - d*.39, top + .65, w*.14, .45, .7, stone, tex='stone')
     elif n in (6, 15, 22):
         # Low faceted dome, with a lantern at the peak.
         g.box(x, y, top, w*.57, d*.57, .55, stone)
@@ -88,7 +88,7 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
         # The windmill's conical cap (the art: a shingled cone overhanging the tapered stone tower); the sails' hub stands on its front,
         # on a short axle, at WINDMILL_HUB_DZ above the top of the tower (the generator places the sails there).
         cap_r, cap_h, cap_dz = w / 2 + .25, 2.8, -.45
-        g.cone(x, y, top + cap_dz, cap_r, cap_h, colour('#6f6258'), n=16, snowy=False)
+        g.cone(x, y, top + cap_dz, cap_r, cap_h, colour('#6f6258'), n=16, snowy=False, tex='shingle')    # textured: weathered shingles, as the art shows
         surface = cap_r * (1 - (WINDMILL_HUB_DZ - cap_dz) / cap_h)               # the cap's radius at the hub's height
         back, ahead = y - surface + .15, front - .1
         g.box(x, (back + ahead) / 2, top + WINDMILL_HUB_DZ - .11, .22, back - ahead, .22, roof, snowy=False)
