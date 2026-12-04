@@ -1,6 +1,6 @@
 # Engine: free each texture page's CPU copy after upload
 
-**Status: implemented on `perm-vram` (commit `e3ad88eb4`, local, not pushed), 2026‑12‑04; verification incomplete, and the diff is past the ~100-line stop (see [Simulated PR](#simulated-pr)).** It was reviewed as a plan first. It is a follow-up to [one-room levels use the perm page](2026-12-04-single-room-levels-use-perm-vram.md). That plan's work is on the local branch `perm-vram`, in the worktree `.worktrees/perm-vram`, not yet pushed, with its Simulated PR waiting for Will's review. This change is a separate commit on top, so that review stays as it is.
+**Status: implemented on `perm-vram` (commit `e3ad88eb4`, local, not pushed), 2026‑12‑04; verification steps 1 and 2 PASS 2026‑12‑05, step 3 not run; the diff is past the ~100-line stop and waits for Will (see [Simulated PR](#simulated-pr)).** It was reviewed as a plan first. It is a follow-up to [one-room levels use the perm page](2026-12-04-single-room-levels-use-perm-vram.md). That plan's work is on the local branch `perm-vram`, in the worktree `.worktrees/perm-vram`, not yet pushed, with its Simulated PR waiting for Will's review. This change is a separate commit on top, so that review stays as it is.
 
 Will, 2026‑12‑04: "any reason not to free after upload?" and "so you recommend we do?" Answer: yes, with the stricter cast1 budget.
 
@@ -98,21 +98,86 @@ flowchart LR
 
 1. The engine's tests in the Linux container: the context-loss restores pass in the one-room, multi-room and code-updated cases.
 
-    **Partial, 2026‑12‑04 (Debug + ASan build of the commit before the `Drain` fix):** `pixelmap_context_loss_gl` with the static-page case, `ASAN_OPTIONS=detect_leaks=0` (LeakSanitizer otherwise reports 640 bytes from `glXChooseVisual` in the test's own X11 setup):
+    **PASS, 2026‑12‑05** (Debug + ASan dev build of `b958fc121`, with the `Drain` fix, `-g1` to save disk; worktree container). `pixelmap_context_loss_gl` with `ASAN_OPTIONS=detect_leaks=0`:
 
     ```
-    rc=0
-    backend_factory.cc:272:55: runtime error: member access within null pointer of type 'struct LMalloc'
-    backend_factory.cc:272:55: runtime error: reference binding to null pointer of type 'struct Memory'
+    pixelmap_context_loss rc=0
+    backend_factory.cc:274:55: runtime error: member access within null pointer of type 'struct LMalloc'
+    backend_factory.cc:274:55: runtime error: reference binding to null pointer of type 'struct Memory'
     pixelmap_context_loss_gl: ok
+    level_texture_slots rc=0
+    13
+    level_texture_slots: PASS
+    pixelmap_context_loss with leak check rc=1
+    pixelmap_context_loss_gl: ok
+    Direct leak of 640 byte(s) in 1 object(s) allocated from:
     ```
 
-    (The UBSan lines are the test harness: it never starts the HAL, so `HALLmalloc` is null when `RendererBackendGet` builds its `CompositingBackend`; that line is not in this diff.) `level_texture_slots`: `level_texture_slots: PASS`.
+    The UBSan lines and the leak are the test harness, not this change: it never starts the HAL, so `HALLmalloc` is null when `RendererBackendGet` builds its `CompositingBackend`, and the 640 bytes are `XGetVisualInfo` from the test's own `glXChooseVisual`. With leak detection on, the test still prints `ok` and exits 1 only for that leak.
 
-    Desktop levels with `WF_STATIC_MESH_TEST=loss:20`, frame 50 captured: the lava lamp ran clean (rc 0, no sanitizer report) but drew no level texture after the loss, so it re-read nothing and proves nothing. Gompa (`monastery_village`, old cook) re-read its two pages after the loss (6 `PixelMap::Load` lines against 4 without a loss), then hit the `Drain` assertion above (rc 255). **The `Drain` fix is committed but not yet rebuilt or run:** the rebuild was killed from outside (exit 143) and its build tree deleted while the disk sat at about 4 GB free. The multi-room (moon) and code-updated cases are covered only by the unit test; no level in this tree calls `doom-fire-frame`. FAIL until rerun.
+    Desktop levels (old cooks), `build-docker/losstest/run.sh`: each level run twice with no loss and once with `WF_STATIC_MESH_TEST=loss:20`, frame 50 captured:
+
+    ```
+    monastery_village none: rc=0 PixelMap::Load=4 asan=0 fatal=0 png=yes
+    monastery_village none2: rc=0 PixelMap::Load=4 asan=0 fatal=0 png=yes
+    monastery_village loss:20: rc=0 PixelMap::Load=6 asan=0 fatal=0 png=yes
+    monastery_village: frame 50, none vs none2: 306676 differing pixels of 307200, bbox (0, 0, 640, 480)
+    monastery_village: frame 50, none vs loss20: 307072 differing pixels of 307200, bbox (0, 0, 640, 480)
+    monastery_village: near-black pixels none=0 loss20=0
+    moon_site01 none: rc=0 PixelMap::Load=4 asan=0 fatal=0 png=yes
+    moon_site01 none2: rc=0 PixelMap::Load=4 asan=0 fatal=0 png=yes
+    moon_site01 loss:20: rc=0 PixelMap::Load=6 asan=0 fatal=0 png=yes
+    moon_site01: frame 50, none vs none2: 0 differing pixels of 307200, bbox None
+    moon_site01: frame 50, none vs loss20: 0 differing pixels of 307200, bbox None
+    moon_site01: near-black pixels none=120915 loss20=120915
+    ```
+
+    - **Moon (multi-room):** deterministic, and the frame after the loss is pixel-identical to the frame with no loss, though both of its pages were read again from the file (6 loads against 4).
+    - **Gompa (one room):** re-read both pages, no `Drain` assertion, no sanitizer report. Its camera moves, so two runs with no loss already differ almost everywhere and a pixel comparison proves nothing; the frame after the loss shows the whole scene textured (sky, buildings, clock face, flags), checked by eye on a side-by-side of the three captures.
+    - **Lava lamp:** draws no level texture after the loss, so it re-reads nothing and is not evidence.
+    - **Code-updated page:** the unit test only; no level in this tree calls `doom-fire-frame`.
+    - Before the `Drain` fix the same Gompa run ended rc 255: `LMalloc::Free` asserted `mem < _endMemory` in `Drain` ← `FlushTranslucency` ← `RenderCamera::RenderEnd`.
+
+    **Correction to the 2026‑12‑04 entry:** it said the first rebuild was "killed from outside and its build tree deleted". Wrong. I had deleted my own tree, and that rebuild (and one more) ran in the main checkout, not the worktree: a `cd <worktree> && (watcher) &` put the `cd` in the background, so `scripts/in-linux-container.sh` ran from the main checkout. Those two runs refreshed `build-docker/wf-game-dev/src` there from the main checkout's own sources and set `CMAKE_C(XX)_FLAGS_DEBUG=-g1` in its `CMakeCache.txt`; both flags are put back to CMake's default `-g`, and that tree's `wf_game` (2026‑12‑04 21:04) was never relinked. Its next build recompiles the objects built with `-g1`.
+
+    **The re-read and the level file's position.** `ReloadPixelMap` seeks the level's `_DiskFile`. A restore reads only a page that has a source, and a page gets its source in `AssetSlot`'s constructor, inside `LoadPermanents` or `LoadRoomSlot`. Every sequential read of a level (`LoadLevelData`'s `SeekForward`s, `level.cc` lines 1954–1995) runs in the `Level` constructor before `LoadPermanents` (line 841, after `LoadLevelData` at 757), and nothing reads `_levelFile` after it in the constructor. `LoadRoomSlot` seeks at random and reads before it builds the `AssetSlot`, and it draws nothing in between. The next level starts with `SeekRandom` (`game.cc` 346) after the old level is gone (`assert(!_curLevel)` before `new Level`), and its slots have no source until its own `LoadPermanents`. So no restore can fall between a seek and its read, and the reload needs no save and restore of the position.
 2. `gl-vram-probe` on cast1: about 16 MiB of `MemAvailable` per 2048² page (was 32). Raw output is kept next to the first run's.
 
-    **Not run, 2026‑12‑04.** The probe gains a `nocopy:` pass that keeps pages exactly as `Load` now fills a slot (no copy, one reused 256{N}KiB strip), first in the process, before the existing copy pass; it is written but not built or run (stopped for disk and for the size review).
+    **PASS, 2026‑12‑05**, coordinator job `J‑4b4f019c18e8` on cast1 (WF Native Tests package, not the Clocks app). Raw output: [`gl-vram-probe-nocopy-2026-12-05.txt`](../diagnostics/perm-vram-cast1-2026-12-04/gl-vram-probe-nocopy-2026-12-05.txt).
+
+    ```
+    nocopy: edge=2048 mib_each=16 (GPU only) strip_rows=32 baseline_pss_kb=19783 avail_kb=491528
+    nocopy: n=1 error=GL_NO_ERROR pss_kb=28474 (+8691) avail_kb=471928 (-19600)
+    nocopy: n=2 error=GL_NO_ERROR pss_kb=28499 (+8716) avail_kb=459352 (-32176)
+    nocopy: n=3 error=GL_NO_ERROR pss_kb=28499 (+8716) avail_kb=446768 (-44760)
+    nocopy: n=4 error=GL_NO_ERROR pss_kb=28503 (+8720) avail_kb=430144 (-61384)
+    nocopy: pages=4 avail_kib_per_page=15346
+    page: n=1 error=GL_NO_ERROR pss_kb=44931 (+16428) rss_kb=97312 avail_kb=401996
+    page: n=2 error=GL_NO_ERROR pss_kb=61327 (+32824) rss_kb=113708 avail_kb=420488
+    page: n=3 error=GL_NO_ERROR pss_kb=77715 (+49212) rss_kb=130096 avail_kb=387476
+    page: n=4 error=GL_NO_ERROR pss_kb=94111 (+65608) rss_kb=146492 avail_kb=354464
+    ```
+
+    | Per 2048 × 2048 page | With the CPU copy (2026‑12‑04) | No copy (2026‑12‑05) |
+    |---|---|---|
+    | smaps PSS | +16.4 MiB | +8.5 MiB once at the first page, then +25 kB and +4 kB (flat) |
+    | MemAvailable | −32 MiB | −15.0 MiB (mean of four: 19.1, 12.3, 12.3, 16.2) |
+
+    The first page's 8.5 MiB of PSS is not per page: it does not repeat, and the probe's own strip is 256 KiB, so it is the driver's first-texture setup. This run's copy pass, after the no-copy pass, repeats the old +16.4 MiB PSS a page; its MemAvailable column is noisy (it rose at page 2), because the no-copy pages were just freed. After the job cast1 still had the Clocks Dream selected and running, with Clock = `monastery_village` (`task chromecast:screensaver-list`).
+
+    **Strip upload time** (Will: "how long does the 256 KiB strip upload take?"). Same run, a 2048 × 2048 page, each measurement ending with a sampled draw and `glFinish`, median of five:
+
+    ```
+    timing: page=2048x2048 strip_rows=32 strips=64 error=GL_NO_ERROR load_strips_ms=35.38 load_whole_ms=16.30 restore_strips_ms=34.43 restore_whole_ms=16.74 (median of 5; a sampled draw and glFinish included)
+    timing: samples load_strips=35.4,32.6,34.3,44.3,44.5 load_whole=14.8,14.8,22.5,17.4,16.3
+    ```
+
+    | Path | 64 strips of 256 KiB | One whole upload | Extra |
+    |---|---|---|---|
+    | Level load and room change (into the slot's existing texture) | 35.4 ms | 16.3 ms | +19 ms (2.2×) |
+    | Restore after a context loss (new texture, then the page) | 34.4 ms | 16.7 ms | +18 ms (2.1×) |
+
+    That is about 0.3 ms per `glTexSubImage2D` call on the Mali‑G31. It is GL time only: the 1555-to-RGBA8 decode is the same work either way, and the restore also reads the page from the file. **Proposal, not made:** a larger strip. At about 0.3 ms a call, 1 MiB (128 rows of a 2048-wide page, 16 calls) should cost about 16 + 5 ≈ 21 ms a page, and 2 MiB (8 calls) about 19 ms, for 1–2 MiB of static buffer instead of 256 KiB. It is a one-line change (`strip[256 * 1024]`); the estimate wants the probe rerun at that size first. A room change already uploading 16 MiB in one frame costs a frame either way; level load and a restore happen once per page.
 3. Gompa and every clock on cast1, after a forced level switch from the chooser 10 times: no `FatalError`, and PSS and fps recorded.
 
 ## Files
@@ -132,15 +197,15 @@ flowchart LR
 - **The page's source has to travel** from the room stream to the slot: `AssetSlot` gets the page source and the stream's file offset (+7/−3 across `assslot.{hp,cc}` and the two `AssetSlot` calls), and `AssetManager` re-reads a page from whole sectors (+17).
 - **The interface** (`PixelMapSource`, `SetSource`, the `keepPixels` flag, three members): +17 in `pixelmap.hp`.
 - **Strip decoding in `Load`**, restore from the source, and the copy made on a page's first `UpdateRGBA8`: about +30/−12 in `pixelmap.cc`.
-- **A fix the change exposed (+6/−4, `backend_factory.cc`).** `CompositingBackend::Drain` draws the queued translucent triangles; a draw can now restore a texture, the restore's upload goes through `UpdateTextureRGBA8`, which drains first, and that nested `Drain` freed the queue under the outer loop. Found by the Gompa run below: `LMalloc::Free` asserted `mem < _endMemory` from `Drain`, called from `FlushTranslucency` in `RenderCamera::RenderEnd`. `Drain` now takes the queue before it draws.
+- **A fix the change exposed (+6/−4, `backend_factory.cc`).** `CompositingBackend::Drain` draws the queued translucent triangles; a draw can now restore a texture, the restore's upload goes through `UpdateTextureRGBA8`, which drains first, and that nested `Drain` freed the queue under the outer loop. Found by the Gompa run below: `LMalloc::Free` asserted `mem < _endMemory` from `Drain`, called from `FlushTranslucency` in `RenderCamera::RenderEnd`. `Drain` now takes the queue before it draws. Verified 2026‑12‑05: the same Gompa run completes.
 - **Metal keeps its copy** (`vmem.cc`, +7/−2): its `CreateTexture` needs pixels and that path cannot be built here.
 
 **Effect per target.**
 
 | Target | Effect |
 |---|---|
-| Desktop (Linux GL) | Level pages keep no CPU copy. Unit test passes; level runs below. |
-| cast1 (Android GL ES) | Expected: a 2048 × 2048 page costs 16 MiB of `MemAvailable`, not 32. Not measured yet (see Verification). |
+| Desktop (Linux GL) | Level pages keep no CPU copy. Unit tests pass; the moon is pixel-identical after a forced loss, and Gompa shows its textures after one. |
+| cast1 (Android GL ES) | Measured with the probe: a 2048 × 2048 page costs 15.0 MiB of `MemAvailable` and no PSS, against 32 MiB and 16.4 MiB with its copy. A page upload takes 35 ms in strips against 16 ms whole. The engine itself on cast1 (verification step 3) is not run. |
 | Tablet, Pixel | Same code path as cast1. Offline and unmeasured. |
 | iOS, macOS (Metal) | None: slots keep their copy. |
 
