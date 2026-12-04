@@ -213,6 +213,8 @@ limitations and evidence are in the [sweep record](../../diagnostics/rotation-te
 An instrumented Dream also produced ten bounded FPS-log collections alongside
 the scene captures. The samples ranged from 7.37 to 60.06 engine FPS; a
 20-minute capture gap means this evidence does not prove a continuous shuffle.
+The slowest window straddled a transition; four windows after the load marker
+for Cuckoo Village measured 20.10–23.49 engine FPS on cast1.
 On cast1, the original chooser could not reach the interval controls with a
 remote. The shared chooser focus fix passed increase, decrease and return to
 the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).

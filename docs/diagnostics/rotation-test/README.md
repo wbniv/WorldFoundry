@@ -103,8 +103,13 @@ screensaver and idle timeout to their previous values.
   The last four collections, J‑2f1746d39eba, J‑5be63b244f95,
   J‑2dbab2e29740 and J‑613380e4d3c1, have four, seven, eight and five
   windows spanning 58.30–59.95, 30.42–53.10, 59.83–60.06 and 7.37–23.49
-  FPS. The 7.37 FPS window was followed by roughly 20–23 FPS; the excerpts
-  do not by themselves identify which level generated every window.
+  FPS. In the last collection, the 7.37 FPS window straddles a level load:
+  its `level-load: index=5` marker identifies Cuckoo Village in the frozen
+  catalog. The four subsequent windows, entirely after that load, measured
+  20.10, 23.49, 22.87 and 22.39 engine FPS. Their mean render CPU times were
+  37.42, 29.51, 30.56 and 30.83 ms respectively. The transition window also
+  includes the outgoing scene and cannot be attributed to Cuckoo alone; the
+  excerpts do not identify every other sampled level.
   The first frame of each visibly different scene, by round and frame, is
   00-00, 00-04, 01-00, 01-02, 01-05, 02-01, 02-04, 03-00, 03-03, 04-00,
   04-02, 04-05, 05-01, 05-04, 06-01, 06-04, 07-00, 07-03, 08-00, 08-02,
