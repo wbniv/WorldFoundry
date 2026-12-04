@@ -257,6 +257,708 @@ Why it is bigger than planned:
 
 Options for review: accept it as is; or drop `VRPG`, which removes about 50 lines but creates every declared room slot at the `--vram-slot-*` limit, so a one-room level would again hold one unused room slot (8 MiB on the TV at 2048 × 1024).
 
+## Simulated PR
+
+**Status:** the diff below is the real one, `82310ac89..b7ebf8f5d` on branch `perm-vram` (`.worktrees/perm-vram`), generated from git, restricted to the engine and cook files. It is **367 changed lines including comments, about 275 of them code**, which is past the plan's ~150-line stop. Will, 2026‑12‑04: "keep for now and i'll review". Nothing is pushed.
+
+**Title:** Level-lifetime VRAM slots; a one-room level cooks into the perm page.
+
+**What and why.** Texture slots were created once at engine start at one app-wide size, and `PixelMap::Load` destroyed and recreated a slot's GL texture on every room load. Now the level declares its room-slot count (`SLOT`) and the size of its largest room page (new `'VRPG' w h` in the RAM chunk, written by `scripts/attach_room_page_size.py`); `VideoMemory` allocates exactly that many slots at level load, before the first frame, plus the perm slot at the perm page's size, and frees them at level shutdown. A room change uploads into the existing texture with `glTexSubImage2D` and allocates nothing. textile-rs routes a one-room level's textures into `Perm.tga` (power-of-two growth up to 2048 × 2048) and writes `Room0.tga` as 0 × 0, so such a level creates no room slot. `--vram-*` become upper limits, and a page over a limit or over `GL_MAX_TEXTURE_SIZE` is a FatalError that names the page.
+
+**Effect per target.**
+
+| Target | Effect |
+|---|---|
+| Desktop (Linux, Debug + ASan) | Verified in containers: slot test 13/13, SMB level switches, lava lamp. |
+| cast1 (Mali-G31) | Not run. A one-room level holds no unused 8 MiB room slot; multi-room levels create exactly their declared slots. Device runs are phase 4. |
+| Tablet (Adreno), Pixel (Mali-G715) | Not run; both offline. Same engine path as cast1. |
+| Levels cooked before this change | No `VRPG`: fall back to the `--vram-slot` size, as today. |
+
+**Files touched** (`git diff --stat`):
+
+```
+ scripts/attach_room_page_size.py         |  50 +++++++++++++++
+ wfsource/source/asset/assets.cc          |   5 +-
+ wfsource/source/asset/assets.hp          |   2 +-
+ wfsource/source/asset/assslot.cc         |  21 ++++++-
+ wfsource/source/asset/assslot.hp         |   1 +
+ wfsource/source/asset/assslot.hpi        |   2 +-
+ wfsource/source/game/level.cc            |  10 ++-
+ wfsource/source/gfx/pixelmap.cc          |  47 ++++++++------
+ wfsource/source/gfx/pixelmap.hp          |   3 +
+ wfsource/source/gfx/vmem.cc              | 102 ++++++++++++++++++++-----------
+ wfsource/source/gfx/vmem.hp              |  15 ++++-
+ wfsource/source/gfx/vmem.hpi             |   3 +-
+ wftools/textile-rs/src/bitmap.rs         |   6 +-
+ wftools/textile-rs/src/config.rs         |   5 ++
+ wftools/textile-rs/src/main.rs           |  45 ++++++++++++--
+ wftools/textile-rs/src/texture.rs        |  46 +++++++++++---
+ wftools/wf_blender/build_level_binary.sh |   4 ++
+ 17 files changed, 289 insertions(+), 78 deletions(-)
+```
+
+The tests (`tests/level_texture_slots_test.cc`, `tests/test_attach_room_page_size.py`, and the settings tests) are listed, not inlined. The device probe and the Android memory-class logging are phase 4 and not written. The Show framerate default, the `--no-fps` removal, the regenerated holders and capabilities, and the HOWTOs are separate commits (`f7da54e7a`, `6bb915195`, `49748c2f0`), not part of this diff.
+
+**The complete engine and cook diff:**
+
+```diff
+diff --git a/scripts/attach_room_page_size.py b/scripts/attach_room_page_size.py
+new file mode 100644
+index 000000000..7a80c8e6a
+--- /dev/null
++++ b/scripts/attach_room_page_size.py
+@@ -0,0 +1,50 @@
++#!/usr/bin/env python3
++"""Write a standalone level's largest room page size beside SLOT in its RAM chunk.
++
++The engine creates the level's room texture slots at this size when the level
++loads ('VRPG' width height, appended to RAM like the IPLT/DLOG locators); 0x0
++means the rooms are cooked into the perm page, so it creates none. See
++docs/plans/2026-12-04-single-room-levels-use-perm-vram.md.
++
++  attach_room_page_size.py LEVEL-standalone.iff RoomN.tga...
++"""
++import argparse
++from pathlib import Path
++import struct
++
++SECTOR = 2048
++TAG = b'VRPG'
++
++
++def page_size(tga):
++    width, height = struct.unpack_from('<HH', tga, 12)
++    return width, height
++
++
++def attach(level, width, height):
++    data = bytearray(level)
++    if len(data) < 2 * SECTOR or data[SECTOR:SECTOR + 4] != b'RAM\0':
++        raise ValueError('expected a standalone level with RAM at sector one')
++    size = struct.unpack_from('<I', data, SECTOR + 4)[0]
++    end = SECTOR + 8 + size
++    if end + 8 > 2 * SECTOR or data[end:end + 4] != b'ALGN':
++        raise ValueError('RAM padding absent')
++    pad = struct.unpack_from('<I', data, end + 4)[0]
++    if end + 8 + pad != 2 * SECTOR or pad < 12:
++        raise ValueError('invalid or insufficient RAM padding')
++    if any(data[i:i + 4] == TAG for i in range(SECTOR + 44, end - 11, 4)):
++        raise ValueError('room page size already present; rebuild from the unmodified level')
++    struct.pack_into('<I', data, SECTOR + 4, size + 12)
++    data[end:end + 20] = TAG + struct.pack('<II', width, height) + b'ALGN' + struct.pack('<I', pad - 12)
++    return bytes(data)
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument('level', type=Path)
++    parser.add_argument('pages', type=Path, nargs='+')
++    args = parser.parse_args()
++    sizes = [page_size(p.read_bytes()) for p in args.pages]
++    width, height = max(w for w, _ in sizes), max(h for _, h in sizes)
++    args.level.write_bytes(attach(args.level.read_bytes(), width, height))
++    print(f'room page {width}x{height} -> {args.level}')
+diff --git a/wfsource/source/asset/assets.cc b/wfsource/source/asset/assets.cc
+index 73015b072..5827aafa6 100755
+--- a/wfsource/source/asset/assets.cc
++++ b/wfsource/source/asset/assets.cc
+@@ -31,5 +31,5 @@
+ //=============================================================================
+ 
+-AssetManager::AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback ) :
++AssetManager::AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, int roomPageWidth, int roomPageHeight, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback ) :
+     _videoMemory(videoMemory),
+    _diskFile(diskFile),
+@@ -54,4 +54,6 @@ AssetManager::AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numAct
+ 	_assetStringMapEntries = 0;
+ 
++	// The level's room texture slots, before its first frame; freed in ~AssetManager.
++	_videoMemory.AllocateRoomSlots(_numActiveRoomSlots, roomPageWidth, roomPageHeight);
+ }
+ 
+@@ -66,4 +68,5 @@ AssetManager::~AssetManager()
+ 			MEMORY_DELETE(_memory,_assets[index],AssetSlot);
+ 	}
++	_videoMemory.FreeLevelSlots();		// level shutdown: the only place texture slots go
+ 	// _levelTOC._toc (HAL) and _assetMemory (HAL) are both members of this
+ 	// class; LIFO requires the most-recent first. _levelTOC._toc is loaded
+diff --git a/wfsource/source/asset/assets.hp b/wfsource/source/asset/assets.hp
+index 1bdb34473..a2fff9906 100644
+--- a/wfsource/source/asset/assets.hp
++++ b/wfsource/source/asset/assets.hp
+@@ -77,5 +77,5 @@ class AssetManager
+ {
+ public:
+-	AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback);
++	AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, int roomPageWidth, int roomPageHeight, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback);
+ 	~AssetManager();
+ 
+diff --git a/wfsource/source/asset/assslot.cc b/wfsource/source/asset/assslot.cc
+index 33dd1e4d9..d7cf8b752 100644
+--- a/wfsource/source/asset/assslot.cc
++++ b/wfsource/source/asset/assslot.cc
+@@ -29,4 +29,5 @@
+ #include <iff/iffread.hp>
+ #include <gfx/texture.hp>
++#include <gfx/tga.hp>
+ 
+ //=============================================================================
+@@ -34,4 +35,5 @@
+ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory) :
+ 	_slotIndex(slotIndex),
++	_texturePixelMap(NULL),
+ 	_assetsMemory(memory, memorySize MEMORY_NAMED( COMMA "Assets Memory " ) ),
+     _videoMemory(videoMemory)
+@@ -87,5 +89,18 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
+ 				case 0xFFF:			// texture tga is always at index 0xfff
+ 				{
+-					LoadTexture(chunkIter,_videoMemory.GetSlotTexturePixelMap(slotIndex));
++					// The page's own size picks its slot: the perm slot is created at
++					// it, and a room's empty page means the cook put the room's
++					// textures in the perm page, so the room samples the perm slot.
++					const int size = chunkIter.BytesLeft();
++					const char* tga = chunkIter.GetMemoryPtr(size);
++					TGA_Header header;
++					memcpy(&header, tga, sizeof(header));
++					binistream textureStream((void*)tga, size);
++					if(slotIndex == VideoMemory::PERMANENT_SLOT)
++						LoadTexture(textureStream, *(_texturePixelMap = &_videoMemory.AllocatePermSlot(header.Width, header.Height)));
++					else if(header.Width == 0 || header.Height == 0)
++						_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(VideoMemory::PERMANENT_SLOT);
++					else
++						LoadTexture(textureStream, *(_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(slotIndex)));
+ 					break;
+ 				}
+@@ -113,5 +128,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
+ 	DBSTREAM1( casset << *_assetMap << std::endl; )
+ 
+-   PixelMap& pm = _videoMemory.GetSlotTexturePixelMap(_slotIndex);
++   if(!_texturePixelMap)	// a room with no texture page asset samples its own slot, as before
++      _texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(_slotIndex);
++   PixelMap& pm = *_texturePixelMap;
+ 
+ // room ruv is always at index 4095
+diff --git a/wfsource/source/asset/assslot.hp b/wfsource/source/asset/assslot.hp
+index 3c435c410..d95c4df28 100644
+--- a/wfsource/source/asset/assslot.hp
++++ b/wfsource/source/asset/assslot.hp
+@@ -92,4 +92,5 @@ private:
+ 
+ 	int			 _slotIndex;				    // slot index
++	PixelMap*    _texturePixelMap;			// its slot's, or the perm slot's when its room was cooked into perm
+ 	RMUV         _rmuv;					// stored seperately since it needs to get constructed
+ 	CCYC         _ccyc;
+diff --git a/wfsource/source/asset/assslot.hpi b/wfsource/source/asset/assslot.hpi
+index b888400dd..133deb629 100644
+--- a/wfsource/source/asset/assslot.hpi
++++ b/wfsource/source/asset/assslot.hpi
+@@ -216,5 +216,5 @@ inline const PixelMap&
+ AssetSlot::GetTexturePixelMap() const
+ {
+-    return _videoMemory.GetSlotTexturePixelMap(_slotIndex);
++    return *_texturePixelMap;
+ }
+ 
+diff --git a/wfsource/source/game/level.cc b/wfsource/source/game/level.cc
+index 8e8a12880..e3f57a98f 100755
+--- a/wfsource/source/game/level.cc
++++ b/wfsource/source/game/level.cc
+@@ -662,4 +662,12 @@ Level::Level
+ 	if (numActiveRoomSlots < 1)                  numActiveRoomSlots = 1;
+ 	if (numActiveRoomSlots > MAX_ACTIVE_ROOMS)   numActiveRoomSlots = MAX_ACTIVE_ROOMS;
++	// The largest room page, beside SLOT: the cook appends 'VRPG' width height to
++	// RAM. 0x0 = the rooms are cooked into the perm page. Absent (older levels) =
++	// the --vram-slot size.
++	int roomPageWidth = VideoMemory::VRAMTransientWidth, roomPageHeight = VideoMemory::VRAMTransientHeight;
++	for (unsigned off = 44; off + 12 <= ramSize + 8 && off + 12 <= 2048; off += 4) {
++		uint32 field[3]; std::memcpy(field, memoryConfigurationBytes + off, 12);
++		if (field[0] == IFFTAG('V','R','P','G')) { roomPageWidth = int(field[1]); roomPageHeight = int(field[2]); break; }
++	}
+ 
+ //	_memory = new (HALLmalloc) DMalloc(HALLmalloc,340000,MEMORY_NAMED("Level DMalloc"));
+@@ -745,5 +753,5 @@ Level::Level
+    assert(ValidPtr(_assetCallbackRoom));
+ 
+-	_theAssetManager = new (HALLmalloc) AssetManager( plmc->cbPerm, plmc->cbRoom, numActiveRoomSlots, videoMemory, *_levelFile, *_memory, *_assetCallbackRoom );
++	_theAssetManager = new (HALLmalloc) AssetManager( plmc->cbPerm, plmc->cbRoom, numActiveRoomSlots, roomPageWidth, roomPageHeight, videoMemory, *_levelFile, *_memory, *_assetCallbackRoom );
+ 	ValidatePtr(_theAssetManager);
+ 	LoadLevelData( );
+diff --git a/wfsource/source/gfx/pixelmap.cc b/wfsource/source/gfx/pixelmap.cc
+index 2fa42370b..16a98e681 100755
+--- a/wfsource/source/gfx/pixelmap.cc
++++ b/wfsource/source/gfx/pixelmap.cc
+@@ -29,4 +29,5 @@
+ #include <gfx/pixelmap.hp>
+ #include <gfx/renderer.hp>
++#include <hal/hal.h>		// FatalError
+ #include <cstring>
+ #include <cstddef>
+@@ -267,26 +268,34 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
+ 
+     if(_flags == MEMORY_VIDEO)
++        Upload();
++}
++
++//==============================================================================
++
++void
++PixelMap::Upload()
++{
++    // D4/O3: the upload, the internal format and the sampler policy live behind
++    // the RendererBackend seam. A slot's texture is created once, when
++    // VideoMemory makes the slot at level load; a later Load (a room change)
++    // re-uploads into it, so play never creates a texture. A context loss
++    // (generation changed) or no texture yet means create.
++    assert(_flags == MEMORY_VIDEO && !_parent);
++    RendererBackend& backend = RendererBackendGet();
++    if (_textureHandle && _textureGeneration == backend.TextureGeneration())
+     {
+-        // D4/O3: the upload, the internal format and the sampler policy all
+-        // moved behind the RendererBackend seam. This used to be ~40 lines of
+-        // glBindTexture / glTexParameteri / glTexImage2D inline here, which is
+-        // why a pixel container had a GFX_ZBUFFER #ifdef in it and why macOS
+-        // uploaded into the no-op GL stubs.
+-        //
+-        // Recreate rather than re-upload: Load() can be called repeatedly, the
+-        // size can change with it, and CreateTexture needs the pixels anyway.
+-        // DestroyTexture(NULL) is a no-op, so the first call is fine.
+-        RendererBackend& backend = RendererBackendGet();
+-        DestroyLiveTexture();
++        if (!backend.UpdateTextureRGBA8(_textureHandle, _ySize, 0, 0, _xSize, _ySize, _pixelBuffer))
++            FatalError("PixelMap::Upload: re-upload into the slot's texture failed\n");
++        return;
++    }
++    DestroyLiveTexture();
+ #ifdef WF_LIFETIME_DIAGNOSTICS
+-        wflifetime::Scope textureOwner(_lifetimeOwner);
++    wflifetime::Scope textureOwner(_lifetimeOwner);
+ #endif
+-        _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), pPB);
+-        _textureGeneration = backend.TextureGeneration();
+-        // NULL is tolerated, not asserted: a backend with no GPU (the headless
+-        // stub) legitimately returns it, and the draw path already handles an
+-        // absent texture.
+-    }
+-
++    _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), _pixelBuffer);
++    _textureGeneration = backend.TextureGeneration();
++    // NULL is tolerated, not asserted: a backend with no GPU (the headless
++    // stub) legitimately returns it, and the draw path already handles an
++    // absent texture.
+ }
+ 
+diff --git a/wfsource/source/gfx/pixelmap.hp b/wfsource/source/gfx/pixelmap.hp
+index acc8d4c9e..003320890 100755
+--- a/wfsource/source/gfx/pixelmap.hp
++++ b/wfsource/source/gfx/pixelmap.hp
+@@ -58,4 +58,7 @@ public:
+ 	void Load(const void* memory, int xSize, int ySize);		
+ 	void Load(const void* memory, int xOffset, int yOffset, int xSize, int ySize);		
++	// Create the GPU texture from the CPU buffer, or re-upload into the live one
++	// (a VideoMemory slot keeps its texture for the whole level).
++	void Upload();
+ 	// Update RGBA8 pixels in-place. The GPU texture handle remains stable
+ 	// (until a context loss, when the texture is re-created from the buffer).
+diff --git a/wfsource/source/gfx/vmem.cc b/wfsource/source/gfx/vmem.cc
+index 30ef8800d..cabb8b83b 100644
+--- a/wfsource/source/gfx/vmem.cc
++++ b/wfsource/source/gfx/vmem.cc
+@@ -36,9 +36,10 @@
+ int VideoMemory::VRAMPaletteWidth    = 256;
+ int VideoMemory::VRAMPaletteHeight   = 8;
+-int VideoMemory::VRAMPermanentWidth  = 256;
+-int VideoMemory::VRAMPermanentHeight = 256;
++int VideoMemory::VRAMPermanentWidth  = 2048;	// a limit: the perm slot takes its page's size
++int VideoMemory::VRAMPermanentHeight = 2048;
+ int VideoMemory::VRAMTransientWidth  = 256;
+ int VideoMemory::VRAMTransientHeight = 256;
+ #endif
++int VideoMemory::MaxTextureSize = 0;
+ 
+ //=============================================================================
+@@ -52,4 +53,12 @@ VideoMemory::VideoMemory(Display& display)
+ 	}
+ 	AllocateTextureSlots(display);
++#if !defined(WF_TARGET_IOS) && !defined(WF_TARGET_MACOS)
++	// The device's page-edge limit, checked when a level's slots are created.
++	GLint maxTexture = 0, maxRenderbuffer = 0;
++	glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTexture);
++	glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &maxRenderbuffer);
++	MaxTextureSize = maxTexture;
++	std::printf("VideoMemory: GL_MAX_TEXTURE_SIZE %d GL_MAX_RENDERBUFFER_SIZE %d\n", int(maxTexture), int(maxRenderbuffer));
++#endif
+ 	Validate();
+ }
+@@ -60,13 +69,62 @@ VideoMemory::~VideoMemory()
+ {
+ 	Validate();
++	FreeLevelSlots();
+ 	for(int index=MAX_TRANSIENT_SLOTS-1;index >= 0;--index)
+-	{
+-		MEMORY_DELETE(HALLmalloc,_textures[index],PixelMap);
+ 		MEMORY_DELETE(HALLmalloc,_palettes[index],PixelMap);
+-	}
+-	MEMORY_DELETE(HALLmalloc,_textures[PERMANENT_SLOT],PixelMap);
+ 	MEMORY_DELETE(HALLmalloc,_palettes[PERMANENT_SLOT],PixelMap);
+ }
+ 
++
++static PixelMap*
++LevelSlot(const char* page, int width, int height, int limitWidth, int limitHeight)
++{
++	const int deviceLimit = VideoMemory::MaxTextureSize;
++	if(width > limitWidth || height > limitHeight || (deviceLimit && (width > deviceLimit || height > deviceLimit)))
++	{
++		char error[256];
++		snprintf(error, sizeof(error), "VideoMemory: the level's %s page is %dx%d, over its %dx%d limit "
++			"(--vram-%s-width/height) or GL_MAX_TEXTURE_SIZE %d\n", page, width, height,
++			limitWidth, limitHeight, page[0] == 'p' ? "perm" : "slot", deviceLimit);
++		FatalError(error);
++	}
++	// Heap, not HALLmalloc: the slot outlives the LIFO allocations made while
++	// the level loads. Its texture is created now, never during play.
++	PixelMap* slot = new PixelMap(PixelMap::MEMORY_VIDEO, width > 0 ? width : 1, height > 0 ? height : 1);
++	slot->Upload();
++	return slot;
++}
++
++
++void
++VideoMemory::AllocateRoomSlots(int count, int width, int height)
++{
++	assert(count >= 0 && count <= MAX_TRANSIENT_SLOTS);
++	for(int index=0;index < count && width > 0 && height > 0;++index)
++	{
++		assert(_textures[index] == NULL);
++		_textures[index] = LevelSlot("room", width, height, VRAMTransientWidth, VRAMTransientHeight);
++	}
++}
++
++
++PixelMap&
++VideoMemory::AllocatePermSlot(int width, int height)
++{
++	assert(_textures[PERMANENT_SLOT] == NULL);
++	_textures[PERMANENT_SLOT] = LevelSlot("perm", width, height, VRAMPermanentWidth, VRAMPermanentHeight);
++	return *_textures[PERMANENT_SLOT];
++}
++
++
++void
++VideoMemory::FreeLevelSlots()
++{
++	for(int index=0;index < MAX_SLOTS;++index)
++	{
++		delete _textures[index];
++		_textures[index] = NULL;
++	}
++}
++
+ //=============================================================================
+ 
+@@ -115,6 +173,6 @@ VideoMemory::ClearSlot(int slotIndex) const		// set slot back to background colo
+ 	assert(slotIndex >= 0);
+ 	assert(slotIndex < MAX_SLOTS);
+-	assert(ValidPtr(_textures[slotIndex]));
+-	_textures[slotIndex]->Clear(slotColors[slotIndex]);
++	if(_textures[slotIndex])	// texture slots exist only while a level is loaded
++		_textures[slotIndex]->Clear(slotColors[slotIndex]);
+ 	AssertMsg(ValidPtr(_palettes[slotIndex]),"slotIndex = " << slotIndex);
+ 	_palettes[slotIndex]->Clear(slotColors[slotIndex]);
+@@ -137,15 +195,5 @@ VideoMemory::AllocateTextureSlots(Display& display)
+ 	 );
+ 	assert( ValidPtr( _palettes[PERMANENT_SLOT] ) );
+-
+-	// allocate the permanent texture slot
+-	_textures[PERMANENT_SLOT] = AllocateTextureSlot
+-	(
+-		display,
+-		VRAMPermanentBaseX,
+-		VRAMPermanentBaseY,
+-		VRAMPermanentWidth,
+-		VRAMPermanentHeight
+-	 );
+-	assert( ValidPtr( _textures[PERMANENT_SLOT] ) );
++	// The texture slots are the level's (AllocateRoomSlots, AllocatePermSlot).
+ 
+ 	// Legacy VIDEO_MEMORY_IN_ONE_PIXELMAP packs all slots into one VRAM rect, so
+@@ -158,5 +206,5 @@ VideoMemory::AllocateTextureSlots(Display& display)
+ #endif
+ 
+-	// allocate the transient texture slots
++	// allocate the transient palette slots
+ 	for( int transientIndex = 0; transientIndex < MAX_TRANSIENT_SLOTS; ++transientIndex)
+ 	{
+@@ -174,18 +222,4 @@ VideoMemory::AllocateTextureSlots(Display& display)
+ 		 );
+ 		assert( ValidPtr( _palettes[transientIndex] ) );
+-
+-		_textures[transientIndex] = AllocateTextureSlot
+-		(
+-		    display,
+-#if defined(VIDEO_MEMORY_IN_ONE_PIXELMAP)
+-			uint16( VRAMTransientBaseX + ( (int16)transientIndex * VRAMTransientWidth ) ),
+-			VRAMTransientBaseY,
+-#else
+-            0,0,
+-#endif
+-			VRAMTransientWidth,
+-			VRAMTransientHeight
+-		 );
+-		assert( ValidPtr( _textures[transientIndex] ) );
+ 	}
+ 
+diff --git a/wfsource/source/gfx/vmem.hp b/wfsource/source/gfx/vmem.hp
+index 72567636f..752bb3c02 100755
+--- a/wfsource/source/gfx/vmem.hp
++++ b/wfsource/source/gfx/vmem.hp
+@@ -30,4 +30,5 @@
+ #include <pigsys/pigsys.hp>
+ #include <gfx/pixelmap.hp>
++#include <hal/hal.h>		// FatalError
+ 
+ //=============================================================================
+@@ -57,4 +58,14 @@ public:
+ 	PixelMap& GetSlotPalettePixelMap(int slot);
+ 
++	// Texture slots live for one level: created at level load at the level's page
++	// sizes (the room slots before its first frame), freed at level shutdown, so a
++	// room change only uploads into an existing texture. A 0x0 room page means the
++	// level's rooms are cooked into the perm page: no room slot is created.
++	// See docs/plans/2026-12-04-single-room-levels-use-perm-vram.md.
++	void AllocateRoomSlots(int count, int width, int height);
++	PixelMap& AllocatePermSlot(int width, int height);
++	void FreeLevelSlots();
++	static int MaxTextureSize;	// GL_MAX_TEXTURE_SIZE, read at start-up; 0 = unknown
++
+ #if defined(DESIGNER_CHEATS)
+ 	void ClearSlot(int slot) const;		// set slot back to background color, for debugging
+@@ -95,5 +106,7 @@ public:
+ 	//
+ 	// Public so main.cc's CLI parser can write them before VideoMemory is
+-	// constructed.
++	// constructed. They are upper limits: slots take the level's page sizes
++	// (the transient size is also the room slot size of a level that declares
++	// none).
+ 	static int VRAMPaletteWidth;     // default 256
+ 	static int VRAMPaletteHeight;    // default 8
+diff --git a/wfsource/source/gfx/vmem.hpi b/wfsource/source/gfx/vmem.hpi
+index 885cf9474..3fc6f760b 100755
+--- a/wfsource/source/gfx/vmem.hpi
++++ b/wfsource/source/gfx/vmem.hpi
+@@ -53,5 +53,6 @@ VideoMemory::GetSlotTexturePixelMap(int slot)
+ 	assert(slot >= 0);
+ 	assert(slot < MAX_SLOTS);
+-	AssertMsg(ValidPtr(_textures[slot]),"slot = " << slot);
++	if(!_textures[slot])	// e.g. a room page in a level that declared none ('VRPG' 0x0)
++		FatalError("VideoMemory: no texture slot for this page; rebuild the level\n");
+ 	_textures[slot]->Validate();
+ 	return *_textures[slot];
+diff --git a/wftools/textile-rs/src/bitmap.rs b/wftools/textile-rs/src/bitmap.rs
+index f016d2ce6..468fbc6aa 100644
+--- a/wftools/textile-rs/src/bitmap.rs
++++ b/wftools/textile-rs/src/bitmap.rs
+@@ -501,6 +501,8 @@ impl Bitmap {
+                     "<p>TEXTILE error: couldn't fit {} &quot;{}&quot; in room &quot;{}&quot;</p>\n",
+                     tex_type, bm.name, room_name);
+-                eprintln!("TEXTILE error: couldn't fit {} \"{}\" in room \"{}\"",
+-                    tex_type, bm.name, room_name);
++                if !cfg.quiet_fit {
++                    eprintln!("TEXTILE error: couldn't fit {} \"{}\" in room \"{}\"",
++                        tex_type, bm.name, room_name);
++                }
+                 *global_error = true;
+                 false
+diff --git a/wftools/textile-rs/src/config.rs b/wftools/textile-rs/src/config.rs
+index 5a069e685..1a148515a 100644
+--- a/wftools/textile-rs/src/config.rs
++++ b/wftools/textile-rs/src/config.rs
+@@ -23,4 +23,5 @@ impl TargetSystem {
+ }
+ 
++#[derive(Clone)]
+ pub struct Config {
+     pub x_align:              i32,
+@@ -57,4 +58,6 @@ pub struct Config {
+     pub force_translucent:    bool,
+     pub flip_y_out:           bool,
++    pub quiet_fit:            bool,    // trial packing: no "couldn't fit" messages
++    pub keep_room_page:       bool,    // a one-room level keeps its room page (no perm routing)
+ }
+ 
+@@ -95,4 +98,6 @@ impl Default for Config {
+             force_translucent:    false,
+             flip_y_out:           false,
++            quiet_fit:            false,
++            keep_room_page:       false,
+         }
+     }
+diff --git a/wftools/textile-rs/src/main.rs b/wftools/textile-rs/src/main.rs
+index 37fad46d2..76f9f985e 100644
+--- a/wftools/textile-rs/src/main.rs
++++ b/wftools/textile-rs/src/main.rs
+@@ -21,5 +21,5 @@ use config::{Config, TargetSystem};
+ use bitmap::br_colour_rgb_555;
+ use profile::{get_int, get_string};
+-use texture::process_room;
++use texture::{fits, process_objects, process_room, room_objects};
+ 
+ const VERSION: &str = "1.0.0-rs";
+@@ -57,4 +57,5 @@ fn usage() -> ! {
+     eprintln!("  -translucent         Force all textures translucent");
+     eprintln!("  -sourcecontrol       Verify input files are in source control");
++    eprintln!("  -keeproompage        A one-room level keeps its room page (default: perm page)");
+     eprintln!("  -debug               Debug output");
+     process::exit(-1);
+@@ -104,4 +105,6 @@ fn main() {
+         } else if arg == "-sourcecontrol" {
+             cfg.source_control = true;
++        } else if arg == "-keeproompage" {
++            cfg.keep_room_page = true;
+         } else if arg == "-aligntosizemultiple" {
+             cfg.align_to_size_multiple = true;
+@@ -231,11 +234,41 @@ fn main() {
+     let mut global_error = false;
+ 
+-    for room in 0..n_rooms {
+-        let room_name = format!("Room{}", room);
+-        process_room(&room_name, cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
++    if n_rooms == 1 && !cfg.keep_room_page {
++        // One room is always resident with the perm page and nothing streams, so its
++        // textures join the perm page. Room0 keeps an empty (0x0) page, which makes the
++        // engine sample the perm slot for it and create no room slot, and a copy of
++        // the perm .ruv/.cyc for its lookups. The page doubles from -permpage*
++        // (width first) up to 2048x2048 until everything fits.
++        let mut objects = room_objects("Room0", &cfg);
++        objects.extend(room_objects("Perm", &cfg));
++        let (mut w, mut h) = (cfg.perm_x_page, cfg.perm_y_page);
++        while !fits(&objects, w, h, &cfg) && (w < 2048 || h < 2048) {
++            if w <= h && w < 2048 { w *= 2 } else { h *= 2 }
++        }
++        process_objects("Room0", &[], cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
++        process_objects("Perm", &objects, w, h, &cfg, &mut log, &mut global_error);
++        // An empty atlas still crops to one alignment cell, so mark Room0's page empty explicitly: 0x0.
++        let mut empty = [0u8; 18];
++        empty[2] = 2;   // uncompressed true-colour
++        empty[16] = 16; // bits per pixel
++        if let Err(e) = std::fs::write(format!("{}/Room0.tga", cfg.out_dir), empty) {
++            eprintln!("textile: writing an empty Room0.tga: {}", e);
++            global_error = true;
++        }
++        for ext in ["ruv", "cyc"] {
++            let (from, to) = (format!("{}/Perm.{}", cfg.out_dir, ext), format!("{}/Room0.{}", cfg.out_dir, ext));
++            if let Err(e) = std::fs::copy(&from, &to) {
++                eprintln!("textile: copying {} to {}: {}", from, to, e);
++                global_error = true;
++            }
++        }
++    } else {
++        for room in 0..n_rooms {
++            let room_name = format!("Room{}", room);
++            process_room(&room_name, cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
++        }
++        process_room("Perm", cfg.perm_x_page, cfg.perm_y_page, &cfg, &mut log, &mut global_error);
+     }
+ 
+-    process_room("Perm", cfg.perm_x_page, cfg.perm_y_page, &cfg, &mut log, &mut global_error);
+-
+     // ── Close HTML log ───────────────────────────────────────────────────────
+     write_html_footer(&mut log);
+diff --git a/wftools/textile-rs/src/texture.rs b/wftools/textile-rs/src/texture.rs
+index dbe85f42e..d27ece261 100644
+--- a/wftools/textile-rs/src/texture.rs
++++ b/wftools/textile-rs/src/texture.rs
+@@ -382,4 +382,28 @@ pub fn write_texture_log(textures: &[Bitmap], log: &mut dyn Write) {
+ /// Process one room: load textures, pack them, write output files.
+ /// Returns true if any error occurred.
++/// The room's comma-separated object list from the INI.
++pub fn room_objects(room_name: &str, cfg: &Config) -> Vec<String> {
++    profile::get_string("Rooms", room_name, "", &cfg.ini_file)
++        .split(',')
++        .map(|s| s.trim().to_string())
++        .filter(|s| !s.is_empty())
++        .collect()
++}
++
++/// Whether the objects' textures pack into an x_page × y_page page (no output, no log).
++pub fn fits(object_names: &[String], x_page: i32, y_page: i32, cfg: &Config) -> bool {
++    let trial = Config { quiet_fit: true, ..cfg.clone() };
++    let (mut names, mut dirs, mut error) = (Vec::new(), Vec::new(), false);
++    lookup_textures(object_names, &mut names, &mut dirs, &trial, &mut std::io::sink());
++    let mut textures = load_textures("trial", &names, &dirs, x_page, y_page, &trial, &mut error);
++    let ar = AllocationRestrictions {
++        width: x_page / trial.x_align * (16 / 4), height: y_page / trial.y_align,
++        x_align: trial.x_align, y_align: trial.y_align,
++        align_to_size_multiple: trial.align_to_size_multiple, k: 16 / 4,
++    };
++    texture_fit_all(&mut textures, x_page, y_page, &ar, "trial", &trial, &mut std::io::sink(), &mut error);
++    !error
++}
++
+ pub fn process_room(
+     room_name: &str,
+@@ -390,13 +414,17 @@ pub fn process_room(
+     global_error: &mut bool,
+ ) {
+-    let tga_file = format!("{}.tga", room_name);
++    process_objects(room_name, &room_objects(room_name, cfg), x_page, y_page, cfg, log, global_error);
++}
+ 
+-    // Read comma-separated object list from INI
+-    let objects_str = profile::get_string("Rooms", room_name, "", &cfg.ini_file);
+-    let object_names: Vec<String> = objects_str
+-        .split(',')
+-        .map(|s| s.trim().to_string())
+-        .filter(|s| !s.is_empty())
+-        .collect();
++pub fn process_objects(
++    room_name: &str,
++    object_names: &[String],
++    x_page: i32,
++    y_page: i32,
++    cfg: &Config,
++    log: &mut dyn Write,
++    global_error: &mut bool,
++) {
++    let tga_file = format!("{}.tga", room_name);
+ 
+     let _ = write!(log,
+@@ -411,5 +439,5 @@ pub fn process_room(
+     let mut texture_dirs:  Vec<String> = Vec::new();
+ 
+-    lookup_textures(&object_names, &mut texture_names, &mut texture_dirs, cfg, log);
++    lookup_textures(object_names, &mut texture_names, &mut texture_dirs, cfg, log);
+ 
+     let _ = writeln!(log, "]</p>");
+diff --git a/wftools/wf_blender/build_level_binary.sh b/wftools/wf_blender/build_level_binary.sh
+index 5abcfd298..4912c6280 100755
+--- a/wftools/wf_blender/build_level_binary.sh
++++ b/wftools/wf_blender/build_level_binary.sh
+@@ -102,4 +102,5 @@ PAGEY=256
+ PERMPAGEX=256
+ PERMPAGEY=256
++KEEPROOMPAGE=0   # 1: a one-room level keeps its room page instead of joining the perm page
+ if [[ -f "$LEVEL_DIR/textile.flags" ]]; then
+   # shellcheck disable=SC1091
+@@ -115,4 +116,5 @@ TEXTILE_OUT_DIR="${WF_TEXTILE_OUT_DIR:-.}"
+   -alignx=w -aligny=h \
+   -flipyout -powerof2size \
++  $([[ "$KEEPROOMPAGE" == 1 ]] && echo -keeproompage) \
+   >/dev/null 2>&1
+ 
+@@ -139,4 +141,6 @@ if [[ -f "$STANDALONE_TXT" ]]; then
+   echo "[5/5] iffcomp-rs  $STANDALONE_TXT  →  ../$LEVEL-standalone.iff"
+   "$IFFCOMP" -binary -o="$OUT_DIR/$LEVEL-standalone.iff" "$STANDALONE_TXT" >/dev/null
++  # The largest room page beside SLOT, so the engine creates the room slots at level load.
++  python3 "$REPO/scripts/attach_room_page_size.py" "$OUT_DIR/$LEVEL-standalone.iff" "$TEXTILE_OUT_DIR"/Room*.tga
+   SIZE_S=$(stat -c %s "$OUT_DIR/$LEVEL-standalone.iff")
+   echo "✓ built $OUT_DIR/$LEVEL-standalone.iff ($SIZE_S bytes)"
+```
+
+**Tests run** (containers; engine is the Debug + ASan dev build): `level_texture_slots_test` 13/13 PASS (on the old code its "five room changes create none" case fails); `texture_atlas_address_test` PASS (80 cases); `debug_listener_smb_transitions.py --laps 1` PASS (4 continuous transitions in one engine process); lava lamp (old cook) PASS and logs `GL_MAX_TEXTURE_SIZE 16384`; textile-rs `cargo test` 2 passed; `test_attach_room_page_size.py` 4 passed. Gompa recooked in a scratch copy: `Perm.tga` 2048 × 768, `Room0.tga` 0 × 0; against the legacy cook only the moving yaks, snow and fps digits differ. A Release build is not built or tested. **Device measurements: none yet** (phase 4).
+
+**Residual risks.** `UpdateTextureRGBA8` returns false on any pending GL error and that is now a FatalError, so a stray unrelated GL error during a room change on Mali would end the level; confirm on cast1. The `CreateTexture` side effect that enables depth and blend no longer runs on room changes. Page-sized non-power-of-two textures are untested on devices. `VRPG` reaches only levels built through `build_level_binary.sh` with a standalone wrapper.
+
 ## Files
 
 - `wfsource/source/gfx/vmem.{hp,cc}`, `pixelmap.cc`, `material.cc`, `texture.cc`, `wfsource/source/asset/assslot.cc`: the engine.
