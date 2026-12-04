@@ -240,7 +240,7 @@ def world_words(ix):
         a, b = ix[f'Lantern{i}'], ix[f'LanternLit{i}']
         out += [f'  {get("t")} 2.3 / {n(i * 0.37)} + sin-rev .02 * dup {a} lb-wa {b} lb-wa',
                 f'  {get("t")} 2.9 / {n(i * 0.21)} + cos-rev .015 * dup {a} lb-wb {b} lb-wb']
-    out += [f'  {get("t")} 12 / sin-rev .12 * {ix["WaterGlints"]} lb-wx',
+    out += [f'  {get("t")} 12 / sin-rev .13 * {ix["WaterGlints"]} lb-wx',
             f'  {get("t")} 5 / sin-rev .06 * {ix["LanternReflections"]} lb-wx ;']
     # day and night
     out += [
