@@ -789,7 +789,7 @@ def chimney(k):
 FALL = {'x': 20.6, 'y': -2.45, 'z0': 17.0, 'z1': CLOUD_Z, 'w': 1.5}   # z0 was 12.5: "not tall enough" (Will, 2026-12-04)
 WATERWHEEL = (23.3, -2.5, 7.9, 1.6)           # x, y, z centre, radius (paddle tips at +0.25); the axle runs along y. An
 # overshot wheel (Will, 2026-12-04: "1. A") on a trestle on the crag east of the fall, its paddles clear of the fall,
-# fed over its top by FLUME; it turns -b, which carries its east side (under the pour) down (Will saw +b go backwards). History: beside the fall at x 23 ("not lined up"), centred in it ("it can't be in the
+# fed over its top by FLUME; it turns +b, the direction Will confirmed on cast1 seeing the flume up close. History: beside the fall at x 23 ("not lined up"), centred in it ("it can't be in the
 # center of the waterflow"), west of it with the water through its paddles, then this.
 WHEEL_FOOT = 6.0                              # the crag top the trestle stands on
 FLUME = (20.9, 23.5, -2.72, 10.7, 9.95)       # x where it leaves the fall, x of its lip (past the wheel's top), y, z at each end
