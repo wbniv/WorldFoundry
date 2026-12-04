@@ -49,7 +49,7 @@ def test_day_three_is_a_stepped_gable_in_front_of_a_gable_end_roof():
     heights = sorted({round(z, 2) for pts, _, _ in fit.facade for _, _, z in pts})
     assert heights[-1] == pytest.approx(w, abs=0.01)                       # the finial reaches the top of the square art
     assert sum(1 for pts, _, _ in fit.facade if len(pts) == 4) >= 1 + len(fronts.STEPS_3)
-    assert len(fit.roof) == 2 and all(o[0] != 0 for _, o in fit.roof)
+    assert len(fit.roof) == 4 and sum(1 for _, o in fit.roof if o[0] != 0) == 2     # two slopes and two caps on the wall tops
 
 
 def test_day_twenty_four_keeps_its_box_and_gets_a_real_gable_roof():
@@ -212,3 +212,42 @@ def test_day_fourteen_keeps_its_curved_roofs_and_their_silhouette_follows_the_tr
     err = sorted(abs(fronts.silhouette_envelope(fit, (k + .5) / cols, w) - t) for k, t in enumerate(trace['top_v']))
     mean, p90 = sum(err) / cols, err[int(0.9 * cols)]
     assert mean <= 0.01 and p90 <= 0.025, (mean, p90)
+
+
+def test_day_threes_roof_is_steep_wholly_behind_the_stepped_front_and_capped():
+    """Will, 2026-12-04: the roof went to the ends of the building at too shallow a slope and showed above the lower steps; it must be
+    steeper, entirely behind the stepped front, and the wall tops it leaves open need caps."""
+    fit, (w, d, h, _) = build(3)
+    slopes = [(pts, normal) for pts, normal in fit.roof if len({round(z, 6) for _, _, z in pts}) > 1]
+    assert len(slopes) == 2
+    for pts, (nx, ny, nz) in slopes:
+        run = max(abs(px) for px, _, _ in pts)
+        rise = max(z for _, _, z in pts) - min(z for _, _, z in pts)
+        assert math.degrees(math.atan2(rise, run)) >= 40, 'steeper than the old 21 degrees'
+    # the roof's profile in front view stays inside the stepped silhouette (the plate pieces) with a margin
+    def silhouette(x):
+        best = h
+        for vt, vb, u0, u1 in fronts.STEPS_3:
+            if (u0 - .5) * w <= x <= (u1 - .5) * w:
+                best = max(best, (1 - vt) * w)
+        return best
+    ridge = max(z for pts, _ in slopes for _, _, z in pts)
+    for pts, _ in slopes:
+        for px, _, pz in pts:
+            assert pz <= silhouette(px) - 0.05 or abs(pz - h) < 1e-9, (px, pz)
+    for k in range(-34, 35):
+        x = k * w / 70
+        e = max(abs(px) for pts, _ in slopes for px, _, _ in pts)
+        if abs(x) <= e:
+            roof_z = h + (ridge - h) * (1 - abs(x) / e)
+            assert roof_z <= silhouette(x) - 0.05 + 1e-9, (x, roof_z, silhouette(x))
+    assert all(py >= -d / 2 + 0.3 - 1e-9 for pts, _ in fit.roof for _, py, _ in pts), 'nothing of the roof is in front of the plate'
+    assert max(abs(px) for pts, _ in fit.roof for px, _, _ in pts) <= w / 2 + 1e-9, 'no overhang past the walls'
+    # the wall tops outside the eaves are capped, flat at the eave height, out to both walls and over the full depth behind the plate
+    caps = [pts for pts, normal in fit.roof if normal == (0, 0, 1)]
+    assert len(caps) == 2
+    assert sorted(min(px for px, _, _ in pts) for pts in caps)[0] == -w / 2 and max(px for pts in caps for px, _, _ in pts) == w / 2
+    assert all(len({round(z, 6) for _, _, z in pts}) == 1 and abs(pts[0][2] - h) < 0.02 for pts in caps)
+    # and the back gable is closed
+    back = [pts for pts, key, normal in fit.solid if normal == (0, 1, 0) and len(pts) == 3]
+    assert len(back) == 1 and abs(max(z for _, _, z in back[0]) - ridge) < 1e-9

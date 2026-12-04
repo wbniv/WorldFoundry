@@ -2052,9 +2052,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000547078145187(1.15.16) } { 'STR' "-0.000055" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0483869814287309(1.15.16) } { 'STR' "-0.048387" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2494612828041478(1.15.16) } { 'STR' "0.249461" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000358419677627(1.15.16) } { 'STR' "-0.000036" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0317459286386096(1.15.16) } { 'STR' "-0.031746" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2455015900014769(1.15.16) } { 'STR' "0.245502" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -17830,9 +17830,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000160777417477(1.15.16) } { 'STR' "0.000016" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0136260361077103(1.15.16) } { 'STR' "0.013626" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.7977047860622406(1.15.16) } { 'STR' "0.797705" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000157743881298(1.15.16) } { 'STR' "0.000016" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0133689410851627(1.15.16) } { 'STR' "0.013369" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.7973132122237727(1.15.16) } { 'STR' "0.797313" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -18516,9 +18516,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000161055112795(1.15.16) } { 'STR' "0.000016" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0136260407466929(1.15.16) } { 'STR' "0.013626" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.7977046086811103(1.15.16) } { 'STR' "0.797705" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000158050075560(1.15.16) } { 'STR' "0.000016" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0133689453041199(1.15.16) } { 'STR' "0.013369" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.7973130398763800(1.15.16) } { 'STR' "0.797313" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 

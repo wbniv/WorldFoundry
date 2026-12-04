@@ -39,6 +39,7 @@ FINIAL_3 = ((0.482, 0.041), (0.518, 0.041), (0.512, 0.004), (0.5, 0.0), (0.488, 
 WINGS_3 = (((0.010, 0.305), (0.062, 0.305), (0.058, 0.280), (0.036, 0.272), (0.014, 0.280)),
            ((0.221, 0.305), (0.266, 0.305), (0.266, 0.268), (0.244, 0.267), (0.223, 0.280)))
 WALL_V_3 = 0.305
+STEPPED_PITCH, STEPPED_EAVE_INSET = 45.0, 0.14      # day 3's roof: its pitch in degrees, and how far inside the widest step its eaves stand (m)
 
 def _quad(pts, normal, uvs=None):
     return list(pts), uvs, normal
@@ -70,11 +71,19 @@ def stepped(W: float, d: float, wall_v: float = WALL_V_3) -> Fit:
     for wing in WINGS_3:
         pieces += [(list(wing), 0.2 / W), ([(1 - u, v) for u, v in wing][1::-1] + [(1 - u, v) for u, v in wing][:1:-1], 0.2 / W)]
     extrude_pieces(fit, pieces, W, fy)
-    # gable-end roof behind the plate: two slopes to a ridge along Y, eaves 0.3 m out
-    o, y0, y1 = 0.3, fy + t, fy + d + 0.3
-    eave = wall_h - 0.15
-    fit.roof += [([(-W / 2 - o, y0, eave), (0, y0, ridge), (0, y1, ridge), (-W / 2 - o, y1, eave)], (-0.6, 0, 0.8)),
-                 ([(W / 2 + o, y0, eave), (W / 2 + o, y1, eave), (0, y1, ridge), (0, y0, ridge)], (0.6, 0, 0.8))]
+    # The roof is a steep (STEPPED_PITCH degrees) gable-end roof wholly behind the plate: its eaves stand on the wall tops inside the
+    # widest step, so seen from the front its triangle is always inside the stepped silhouette (the old shallow roof ran out to the
+    # ends of the house, over the wings, and showed above the lower steps with the forest through the gap). The wall tops outside
+    # the eaves are capped with flat slabs and the back gable is closed, so nothing is open to the sky.
+    y0, y1 = fy + t, fy + d
+    e = (STEPS_3[0][3] - 0.5) * W - STEPPED_EAVE_INSET                  # half the roof's width at the eaves
+    ridge = wall_h + e * math.tan(math.radians(STEPPED_PITCH))
+    s_, c_ = math.sin(math.radians(STEPPED_PITCH)), math.cos(math.radians(STEPPED_PITCH))
+    fit.roof += [([(-e, y0, wall_h), (0, y0, ridge), (0, y1, ridge), (-e, y1, wall_h)], (-s_, 0, c_)),
+                 ([(e, y0, wall_h), (e, y1, wall_h), (0, y1, ridge), (0, y0, ridge)], (s_, 0, c_)),
+                 ([(-W / 2, y0, wall_h), (-e, y0, wall_h), (-e, y1, wall_h), (-W / 2, y1, wall_h)], (0, 0, 1)),
+                 ([(e, y0, wall_h), (W / 2, y0, wall_h), (W / 2, y1, wall_h), (e, y1, wall_h)], (0, 0, 1))]
+    fit.solid.append(([(-e, y1, wall_h), (e, y1, wall_h), (0, y1, ridge)], 'wall', (0, 1, 0)))
     return fit                                       # rise stays H - wall_h: the finial is the highest point
 
 
