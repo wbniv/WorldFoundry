@@ -396,23 +396,34 @@ def test_the_waterfall_flows_and_its_wraps_hide_behind_the_brink():
         assert max(steps) - min(steps) < 1e-6 and abs(steps[0] + spacing / 40) < 1e-6, (name, steps[:3])
 
 
-def test_the_water_wheel_sits_in_the_waterfall_and_the_fall_is_tall():
-    """Will, 2026-12-04, on cast1: "wheel is not lined up with waterfall" and "waterfall is not tall enough". The wheel is
-    centred on the fall, just in front of every water layer, its axle reaching back into the crag; the fall pours off the
-    crag's top from within 1.5 m of the courtyard, the rock under its lip reaching exactly the lip."""
-    layout, town = level_modules.load("monastery_village", "layout", "town")
+def test_the_water_wheel_is_driven_by_the_waterfall_and_the_fall_is_tall():
+    """Will, 2026-12-04, on cast1: "wheel is not lined up with waterfall", "waterfall is not tall enough", then, of the
+    wheel centred in the fall: "it can't be in the center of the waterflow". The wheel stands beside the fall with the
+    water pouring through the paddles on one side (its centre clear of the water, its paddle tips well inside it), its
+    rim and paddles spanning the water's depth, its axle reaching back into the crag; the director turns it so that the
+    side under the water moves down; the fall pours off the crag's top from within 1.5 m of the courtyard."""
+    layout, town, tl = level_modules.load("monastery_village", "layout", "town", "timeline")
     f = layout.FALL
     cx, cy, cz, r = layout.WATERWHEEL
-    assert abs(cx - f["x"]) < .05, (cx, f["x"])
+    x0, x1 = f["x"] - f["w"] / 2, f["x"] + f["w"] / 2
+    assert not x0 - .3 < cx < x1 + .3, "the hub must stand clear of the water"
+    side = 1 if f["x"] > cx else -1                                              # +1: the water is east of the hub
+    tip = cx + side * (r + .25)                                                  # the paddles reach r + 0.25
+    assert x0 + .3 < tip < x1 + .3 if side > 0 else x0 - .3 < tip < x1 - .3, (tip, x0, x1)
     assert f["z1"] + r < cz < f["z0"] - layout.FALL_BRINK - r                    # below the brink, above the mist
     assert f["z0"] >= layout.COURT_Z - 1.5, f["z0"]
     assert layout.top_z(f["x"], f["y"] + .1) == f["z0"]                         # the lip is the crag's top edge
     scene = town.Town()
     town.waterfall(scene)
-    front = min(v[1] for name in [*(f"Fall{g}" for g in range(layout.FALL_GROUPS)), "FallSheet0", "FallSheet1", "WaterfallBrink"]
-                for v in scene.models[name][0].vertices)
+    water = [v[1] for name in [*(f"Fall{g}" for g in range(layout.FALL_GROUPS)), "FallSheet0", "FallSheet1", "WaterfallBrink"]
+             for v in scene.models[name][0].vertices]
     wheel, origin, _ = scene.models["WaterWheel"]
     ys = [v[1] + origin[1] for v in wheel.vertices]
-    assert max(ys) >= f["y"] + .04, "the axle reaches the crag behind the fall"
+    assert max(ys) >= f["y"] + .3, "the axle reaches into the crag behind the fall"
     rim = [v[1] + origin[1] for v in wheel.vertices if math.hypot(v[0], v[2]) > r - .01]
-    assert max(rim) < front, (max(rim), front)                                   # the rim stands in front of the water
+    assert min(rim) < min(water) and max(rim) > max(water) - .1, (min(rim), max(rim), min(water), max(water))
+    # +b about y carries a point on the wheel's east side (+x) down: the side under the water must be the one going down
+    b0, b1 = (tl.frame(10, 4, s)[0]["WaterWheel", "b"] for s in (40.0, 41.0))
+    turn = (b1 - b0) * math.tau
+    z_after = -side * math.sin(turn)                                             # a rim point at (side, 0) after the turn
+    assert z_after < 0, "the water side of the wheel must move down"

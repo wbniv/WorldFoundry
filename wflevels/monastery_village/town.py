@@ -647,7 +647,7 @@ def waterfall(t):
         wh.face([(r * math.sin(a), -.2, r * math.cos(a)), (r * math.sin(a), -.45, r * math.cos(a)),
                  ((r + .25) * math.sin(a), -.45, (r + .25) * math.cos(a)), ((r + .25) * math.sin(a), -.2, (r + .25) * math.cos(a))], 'wood')
     box(wh, -.12, -.05, -.12, .12, -.5, .12, 'gold')
-    box(wh, -.08, 0, -.08, .08, f['y'] + .05 - cy, .08, 'darkwood')   # the axle runs back into the crag behind the fall
+    box(wh, -.08, 0, -.08, .08, f['y'] + .35 - cy, .08, 'darkwood')   # the axle runs back into the crag behind the fall
     for i in range(4):
         a = TAU * i / 4 + .4
         wh.face([(.1 * math.sin(a), -.1, .1 * math.cos(a)), (r * math.sin(a), -.1, r * math.cos(a)),

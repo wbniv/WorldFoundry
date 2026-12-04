@@ -785,8 +785,10 @@ def chimney(k):
 
 # The waterfall pours off the crag on the pillar's front into the mist; the water wheel turns beside it.
 FALL = {'x': 20.6, 'y': -2.45, 'z0': 17.0, 'z1': CLOUD_Z, 'w': 1.5}   # z0 was 12.5: "not tall enough" (Will, 2026-12-04)
-WATERWHEEL = (20.6, -2.7, 9.0, 1.6)           # x, y, z centre, radius; the axle runs along y. Centred on the fall, just in
-# front of its water, its axle in the crag (was at x 23, beside it: "wheel is not lined up with waterfall", 2026-12-04)
+WATERWHEEL = (19.0, -2.42, 9.0, 1.6)          # x, y, z centre, radius; the axle runs along y into the crag. Beside the fall,
+# west of it, so the water pours through the paddles on its east side and drives them down (the director turns it +b,
+# which carries the east side down); its rim and paddles straddle the water's depth. Will, 2026-12-04: "wheel is not
+# lined up with waterfall", then, of the wheel centred in the fall: "it can't be in the center of the waterflow"
 FALL_GROUPS = 3
 # The streaks flow at a steady opacity (Will, 2026-12-04: the fade-in/fade-out per group "looks more like pulsating rather
 # than flowing"). Each moving layer repeats every FALL_SPACING (the front sheet every FALL_SHEET_SPACING) and falls one
