@@ -233,27 +233,33 @@ def domes(W: float, d: float, wall_h: float, spec, top_v: float = 0.0) -> Fit:
     return fit
 
 
-def arched(W: float, d: float, wall_h: float, arc: float = 0.88, n: int = 10, edge_v: float = 0.15, top_v: float = 0.04) -> Fit:
-    """Day 12: the art's top is a shallow arch (a train shed): a front plate with an arched top, a barrel roof behind it."""
-    fy = -d / 2
-    fit = Fit(wall_h, arc)
+# Day 12's skyline, traced (trace_outline.py; the iron cresting is narrower than the 27 px opening and is left out): the
+# left half as (u, v) points, mirrored; the corner tower, the glazed arch of the shed with its two ribs, and the pediment
+ARCH_12 = ((0.0, 0.145), (0.03, 0.118), (0.058, 0.116), (0.064, 0.137), (0.075, 0.144), (0.10, 0.134), (0.13, 0.118),
+           (0.16, 0.107), (0.19, 0.100), (0.215, 0.093), (0.222, 0.077), (0.27, 0.080), (0.33, 0.073), (0.338, 0.058),
+           (0.40, 0.054), (0.41, 0.046), (0.44, 0.037), (0.46, 0.027), (0.48, 0.014), (0.494, 0.002), (0.5, 0.0))
+WALL_V_12 = 0.147
+
+
+def arched(W: float, d: float, profile=ARCH_12, wall_v: float = WALL_V_12) -> Fit:
+    """Day 12: uniform scale (W high). The art's top is the arched glass shed between two corner towers, with a pediment in
+    the middle: the skyline is cut from the art as strips standing 0.3 m deep on the wall top, and a barrel roof with the
+    same profile runs back behind them."""
+    fy, H = -d / 2, W
+    wall_h = (1 - wall_v) * H
+    pts = list(profile) + [(1 - u, v) for u, v in reversed(profile[:-1])]
+    fit = Fit(wall_h, H - wall_h)
     fit.solid += _wall_box(W, d, wall_h, fy)
     fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, edge_v), (0, edge_v)]))
-    xs = [-W / 2 + W * i / n for i in range(n + 1)]
-    zs = [wall_h + arc * (1 - (2 * x / W) ** 2) for x in xs]
-    for i in range(n):
-        x0, x1, z0, z1 = xs[i], xs[i + 1], zs[i], zs[i + 1]
-        u0, u1 = 0.5 + x0 / W, 0.5 + x1 / W
-        v0 = edge_v - (edge_v - top_v) * (1 - (2 * x0 / W) ** 2)
-        v1 = edge_v - (edge_v - top_v) * (1 - (2 * x1 / W) ** 2)
-        fit.facade.append(_quad([(x0, fy, wall_h), (x1, fy, wall_h), (x1, fy, z1), (x0, fy, z0)], (0, -1, 0), [(u0, edge_v), (u1, edge_v), (u1, v1), (u0, v0)]))
-        # the barrel roof behind the plate
-        mid = (x0 + x1) / 2
-        out = (-(mid / (W / 2)) * 0.6, 0, 0.8)
-        fit.roof.append(([(x0, fy + 0.3, z0), (x1, fy + 0.3, z1), (x1, fy + d, z1), (x0, fy + d, z0)], out))
+                            [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
+    t = 0.3
+    extrude_pieces(fit, [([(ua, wall_v), (ub, wall_v), (ub, vb), (ua, va)], t / W) for (ua, va), (ub, vb) in zip(pts, pts[1:])], W, fy)
+    for (ua, va), (ub, vb) in zip(pts, pts[1:]):      # the barrel roof behind the strips
+        x0, x1, z0, z1 = (ua - .5) * W, (ub - .5) * W, (1 - va) * H, (1 - vb) * H
+        slope = (z1 - z0) / (x1 - x0)
+        out = (-slope, 0, 1)
+        fit.roof.append(([(x0, fy + t, z0), (x1, fy + t, z1), (x1, fy + d, z1), (x0, fy + d, z0)], out))
     return fit
-
 
 def pagoda(W: float, d: float, top_v: float = 0.15) -> Fit:
     """Day 14: the art is a red four-storey front under one curved hip roof with upturned corners. Uniform scale (W high)."""
@@ -445,10 +451,8 @@ def z_of_v(n: int, W: float, wall_h: float, v: float) -> float:
     if kind == 'gable_end':
         eave = EAVE_V[n]
         return wall_h + (eave - v) * wall_h / (1 - eave)
-    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic_gable', 'pediment'):
+    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic_gable', 'pediment', 'arched'):
         return (1 - v) * W
-    if kind == 'arched':
-        return (1 - v) / (1 - 0.15) * wall_h
     if kind == 'domes' and n in TOP_V:
         return (1 - v) * W
     return (1 - v) * wall_h                                          # the art covers the whole wall
@@ -521,7 +525,7 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
     if kind == 'domes':
         return domes(W, d, wall_h, DOMES[n], TOP_V.get(n, 0.0))
     if kind == 'arched':
-        return arched(W, d, wall_h)
+        return arched(W, d)
     if kind == 'pagoda':
         return pagoda(W, d)
     if kind == 'gothic_gable':
