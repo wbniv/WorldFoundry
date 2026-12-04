@@ -34,9 +34,9 @@ HOST = (mm.HOST
         .replace('eval("mm-tick")', 'eval("av-tick")')
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if (kv.first >= 300 && kv.first < 600) printf("V %d %.9g\\n", kv.first, kv.second);'))
+                 '      for (auto& kv : mbx) if ((kv.first >= 300 && kv.first < 600) || kv.first == 1937 || kv.first == 1938) printf("V %d %.9g\\n", kv.first, kv.second);'))
 assert 'eval("av-tick")' in HOST and '"V %d' in HOST, 'the Minute Machine host changed: patch points not found'
-CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
+CONSTANTS = ["FOG_NEAR", "FOG_FAR", "X_POS", "Y_POS", "Z_POS", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
              "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW"]
 
 
@@ -48,7 +48,7 @@ class Host:
 
     def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0, snow: int = 1,
               ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1,
-              candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1, many_candles: int = 0):
+              candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1, many_candles: int = 0, haze: int = 1):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
@@ -57,7 +57,7 @@ class Host:
         # the property@ stub answers field N from mailbox 1000 + N: every settings field has its default unless set here
         values = {"Snowfall": snow, "Ambient motion": ambient, "Camera drift": drift, "Window lights": lights, "Reveal pace": pace,
                   "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: 1,
-                  AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FOREST_CANDLES_FIELD: forest_candles, AF.MANY_CANDLES_FIELD: many_candles, AF.FLICKER_FIELD: flicker, AF.TIME_FIELD: tod,
+                  AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FOREST_CANDLES_FIELD: forest_candles, AF.MANY_CANDLES_FIELD: many_candles, AF.FLICKER_FIELD: flicker, AF.TIME_FIELD: tod, AF.HAZE_FIELD: haze,
                   **dict(zip(AF.LOOK_FIELDS, AF.LOOK_DEFAULTS))}
         for name, index in AF.DEFAULT_FIELDS.items():
             self.proc.stdin.write(f"M {1000 + index} {values[name]}\n")
@@ -90,7 +90,7 @@ def build(tmp: Path, mode: str):
     return ids, ix
 
 
-def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1, 1, 1, 0), tod=0):
+def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1, 1, 1, 0), tod=0, haze=1):
     r, dsp, rsp, writes, cells = got
     if r != 0 or dsp != 0 or rsp != 0:
         bad.append(f"{tag}: VM result {r}, data stack {dsp}, return stack {rsp}")
@@ -108,6 +108,7 @@ def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1,
     poses, want_cells = tl.poses(frame, sod)
     want_cells.update(tl.candle_cells(frame, sod, candles=candle_settings[0], flicker=candle_settings[1], forest_candles=candle_settings[2], many_candles=candle_settings[3]))
     want_cells.update(tl.tod_cells(sod, tod))
+    want_cells.update(tl.haze_cells(haze))
     for name, want in tl.tod_opacity(sod, tod).items():          # the sky layers' and veils' opacity writes
         have = writes.get((ix[name], L.OPACITY_CELL))
         if have is None or abs(have - want) > 2e-3:
@@ -261,6 +262,16 @@ def run_app(tmp: Path):
                 compare_frame(f"app time of day {tod} at {hour} frame {frames}", got, want, sod4, ix, ids, bad, worst, tod=tod)
                 frames += 1
             other.close()
+    # Depth haze: the camera's fog distances follow the checkbox, ticked or not, in the app and with the other settings changed
+    for haze in (0, 1, 0):
+        other, model, sod5 = Host(tmp, ids), tl.App(), 64800.0
+        for _ in range(6):
+            sod5 += dt
+            got = other.frame(day, sod5, dt, 0, haze=haze)
+            want = model.step(day, sod5, dt, 0)
+            compare_frame(f"app depth haze {haze} frame {frames}", got, want, sod5, ix, ids, bad, worst, haze=haze)
+            frames += 1
+        other.close()
     still = Host(tmp, ids)
     a = still.frame(day, 300, drift=0)
     b = still.frame(day, 301, drift=0)

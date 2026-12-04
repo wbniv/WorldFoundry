@@ -24,6 +24,7 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Candles on every forest tree,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A small flickering flame, two on every forest tree (needs Forest and Candles; costs frames)")
     TYPEENTRYINT32(Flicker,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The candle flames flicker; off holds them still")
     TYPEENTRYINT32(Time of day,,0,3,0,"Dusk|Follow the clock|Day|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Dusk is the design; the clock follows 05:30 to 06:30 and 17:30 to 18:30")
+    TYPEENTRYINT32(Depth haze,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A faint haze that fades the back shelf and the forest into the distance")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

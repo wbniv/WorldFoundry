@@ -378,6 +378,12 @@ def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, fores
     return out
 
 
+def haze_cells(haze: int = 1):
+    """The camera's fog distances the director writes each frame (the Depth haze checkbox): the faint haze, or far out of sight."""
+    near, far = L.HAZE_ON if haze else L.HAZE_OFF
+    return {L.FOG_NEAR_MBX: near, L.FOG_FAR_MBX: far, L.C_FOGN: near, L.C_FOGF: far}      # the last two: read back from the engine
+
+
 def _smooth(x: float) -> float:
     x = min(max(x, 0.0), 1.0)
     return x * x * (3 - 2 * x)

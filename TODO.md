@@ -2,7 +2,6 @@
 
 ## Open
 
-- [T3] **Advent: Depth haze as a live Level Settings checkbox.** Will 2026‑12‑03: "should be small/easy to implement, if desired". The haze is fixed at build time today (`FOG_START`/`FOG_FULL` in the generator; `game/camera.cc` reads the camera's fog fields once). Add a settings hook in the engine like `global_settings.cc`'s Show framerate row that calls `GetRenderCamera().SetFog` when a `Depth haze` field changes, the field in `adventsettings.oas`, and a test; needs a native APK rebuild. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Advent: yaw switch for the buildings (camera plan Phase Y).** Will 2026‑12‑03: the buildings' tilt of up to 0.8° should be switchable ("why not?"). Needs per-building actor origins so a mesh actor turns about its own origin, plus the heading write; the all-off review level must be exactly square and a cast1 profile recorded. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Advent building detail: modelled geometry, fitted bodies.** Will 2026‑12‑03: "textures look really good, but models are too basic. increase the number of polygons"; real awning (day 10), Tudor house (7), windows and frames not perfectly square; day 14 pagoda flat, needs curves; day 24's painted snow corners look disconnected; day 3's roof is bizarre; \"do a sweep of all the buildings\" (done in the plan: 24 audited, day 9 is the wrong kind of building). Causes: modelled roofs disagree with the painted rooflines, and the square art sits on boxes of other shapes. Plan: fit rule plus outline extrusion, window relief from the lit/unlit mask, real landmarks, soft corners, each behind a Level Settings checkbox; Phase 0 measures triangle cost on cast1 first. Rank T4: design and implementation across the generator, and a wrong turn is expensive. See [plan](docs/plans/2026-12-03-advent-building-detail.md).
 - [T4] **Icelandic cuckoo village (Yule Lads' Cove).** Thirteen Yule Lads parade among turf houses while a puffin calls the hour. Plan awaiting review; concept art is included; layout and settings mockups remain. [Plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md)
@@ -281,6 +280,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑05 — [advent-depth-haze] Depth haze checkbox: FOG_NEAR and FOG_FAR system mailboxes move the camera fog live; the engine reports 110 and 250 m ticked, 900 and 1000 m unticked. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - ✅ 2026‑12‑04 — [advent-camera] Orbit, tour, D-pad and touch steering built; Will tried the 6× touch turn on the tablet: ok. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - ✅ 2026-12-04 — [advent-candles] Forest of 280 firs, 178 candles with flickering flames, Forest/Candles/Forest candles/Flicker/Time of day settings; cast1 30. See [plan](docs/plans/2026-12-04-advent-candles-and-time-of-day.md).
 - ✅ 2026-12-03 — [gompa-yak-head-fur] Yak head remodelled (alpha-cut fur, 10% bigger approved), hair texture; on cast1/tablet/Pixel. See [plan](docs/plans/2026-12-03-yak-head-and-fur.md).
@@ -667,6 +667,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-03-random-screensaver-rotation** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-03-random-screensaver-rotation.md](docs/plans/2026-12-03-random-screensaver-rotation.md)_  <!-- fp:8d39443c802abf65 -->
 - [verify] **2026-12-03-advent-camera** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-03-advent-camera.md](docs/plans/2026-12-03-advent-camera.md)_  <!-- fp:4ebc43bb55e511c9 -->
 - [verify] **2026-12-04-lantern-bridge-water-from-dutch-village** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-04-lantern-bridge-water-from-dutch-village.md](docs/plans/2026-12-04-lantern-bridge-water-from-dutch-village.md)_  <!-- fp:b59a9a79d97e2d77 -->
+- [verify] **2026-12-03-advent-camera** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-03-advent-camera.md](docs/plans/2026-12-03-advent-camera.md)_  <!-- fp:4ebc43bb55e511c9 -->
 - [verify] **2026-12-03-advent-camera** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-03-advent-camera.md](docs/plans/2026-12-03-advent-camera.md)_  <!-- fp:4ebc43bb55e511c9 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->

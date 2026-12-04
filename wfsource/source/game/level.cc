@@ -2033,6 +2033,20 @@ Level::WriteSystemMailbox( int boxnum, Scalar value )
             _camRollMailBox = value.WholePart();
             break;
 
+        case EMAILBOX_FOG_NEAR:
+        case EMAILBOX_FOG_FAR:
+        {
+            // A level moves the camera's fog distances (the colour stays the Camera object's); the Advent level's Depth haze checkbox.
+            ValidatePtr( _camera );
+            RenderCamera& render = _camera->GetRenderCamera();
+            const Scalar nearDistance = ( boxnum == EMAILBOX_FOG_NEAR ) ? value : render.FogNear();
+            const Scalar farDistance  = ( boxnum == EMAILBOX_FOG_FAR  ) ? value : render.FogFar();
+            // No near < far check here: a level writes the two in turn, so the first write can pass through an order the second corrects
+            // before anything is drawn.
+            render.SetFog( render.FogColor(), nearDistance, farDistance );
+            break;
+        }
+
         default:
             AssertMsg( 0, "Attempted to write to mailbox " << boxnum );			// invalid system mailbox
             break;
@@ -2072,6 +2086,14 @@ Level::ReadSystemMailbox( int boxnum ) const
 
         case EMAILBOX_CAMROLL:
             return Scalar( _camRollMailBox, 0 );
+
+        case EMAILBOX_FOG_NEAR:
+            ValidatePtr( _camera );
+            return _camera->GetRenderCamera().FogNear();
+
+        case EMAILBOX_FOG_FAR:
+            ValidatePtr( _camera );
+            return _camera->GetRenderCamera().FogFar();
 
         case EMAILBOX_TIME:
             return levelClock();

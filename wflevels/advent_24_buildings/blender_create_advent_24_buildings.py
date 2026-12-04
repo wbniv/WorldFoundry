@@ -48,6 +48,8 @@ NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensa
 import os  # noqa: E402
 if os.environ.get('ADVENT_SHOW_FPS') == '1':
     NAME += '_fps'  # isolated review build (its own name); the normal app now shows the framerate by default too (the Dream does not)
+if os.environ.get('ADVENT_NO_HAZE') == '1':
+    NAME += '_nohaze'  # isolated review build whose Depth haze checkbox starts unticked (the fog distances the director writes are then 900 and 1000 m)
 if os.environ.get('ADVENT_MANY_CANDLES') == '0':
     NAME += '_nomany'  # isolated review build whose Candles on every forest tree checkbox starts unticked (for a cast1 comparison)
 if os.environ.get('ADVENT_LOOKS'):
@@ -928,8 +930,8 @@ if TRI_PROBE:
 
 # ---------------------------------------------------------------- level, camera, director
 # A faint depth haze (plan 2026-12-03-advent-camera.md): the far shelf fades towards the horizon colour. Fixed at
-# build time: the engine has no runtime write for the camera's fog. ADVENT_NO_HAZE=1 builds without it (the old 900 to 1000 m).
-FOG_START, FOG_FULL = (900., 1000.) if os.environ.get('ADVENT_NO_HAZE') == '1' else (110., 250.)
+# start; the director moves it live through the FOG_NEAR and FOG_FAR system mailboxes (the Depth haze checkbox). ADVENT_NO_HAZE=1 builds with that box unticked.
+FOG_START, FOG_FULL = L.HAZE_ON    # the haze the Camera object starts with; the Depth haze checkbox (forth.HAZE_FIELD) moves it live
 actor('Level', 'levelobj')
 look_start = dict(zip(L.LOOKS, forth.LOOK_DEFAULTS))       # the texture checkboxes' own defaults; ADVENT_LOOKS overrides them
 look_start['detail'] = 1                                    # and Building detail, key 'detail'
@@ -939,6 +941,7 @@ for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
     look_start.update({k: int(value) for k in (look_start if key == 'all' else [key])})
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if MODE == 'app' else 0,   # Will, 2026-12-04: "default FPS on" in the app (the Level Settings checkbox unticks it); the Dream stays clean
                                                  forth.MANY_CANDLES_FIELD: 0 if os.environ.get('ADVENT_MANY_CANDLES') == '0' else 1,
+                                                 forth.HAZE_FIELD: 0 if os.environ.get('ADVENT_NO_HAZE') == '1' else 1,
                                                  'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
                                                  **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)},
                                                  forth.DETAIL_FIELD: look_start['detail'],

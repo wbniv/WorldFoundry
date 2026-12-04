@@ -76,6 +76,9 @@ def surprise_pos(n: int):
 WIDE_EYE = (0.0, -46.0, 30.0)
 WIDE_LOOK = (0.0, 12.0, 5.0)
 DRIFT_X, DRIFT_Z, DRIFT_LOOK_X = 4.0, 1.5, 3.0        # metres
+HAZE_ON, HAZE_OFF = (110.0, 250.0), (900.0, 1000.0)    # the camera's fog near and far (m): the faint depth haze, and none (Depth haze checkbox)
+FOG_NEAR_MBX, FOG_FAR_MBX = 1937, 1938
+C_FOGN, C_FOGF = 596, 597                             # director cells: the fog distances read back from the engine after they are written (the proof they took effect)                # the system mailboxes (mailbox.inc) the director writes them to
 WINDMILL_PERIOD = 10                                   # seconds a turn of the windmill's sails (it was 30: slow enough to look stuck; Will, 2026-12-04); divides 3600
 DRIFT_PX, DRIFT_PZ = 30.0, 36.0                       # periods, seconds: both divide 3600, so the director can use
                                                       # the second of the hour (exact in float32) instead of the second of the day

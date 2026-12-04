@@ -64,6 +64,9 @@ public:
 	void SetDirectionalLight(int lightIndex,const Vector3& direction, Color48 color);
 
 	void SetFog(const Color& color,Scalar near, Scalar far);
+	const Color& FogColor() const { return _fogColor; }
+	Scalar FogNear() const { return _fogNear; }
+	Scalar FogFar() const { return _fogFar; }
 	// Style shading (S1-S3) from the Camera object; all zero is off. The
 	// eye-to-world matrix is filled in by RenderBegin.
 	void SetStyleShading(const RBStyleShading& style);
