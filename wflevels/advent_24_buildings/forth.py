@@ -11,6 +11,7 @@ numbers written in. State lives in the level's user mailboxes (layout.py, "mailb
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Dict, List
@@ -35,10 +36,10 @@ LOOK_FIELDS = ('Terrace snow texture', 'Terrace stone texture', 'River ice textu
 LOOK_DEFAULTS = (1, 0, 1, 1, 1, 1, 1, 1)
 CAMERA_FIELDS = (('Camera motion', 3, C_MODE), ('Camera control', 1, C_CTRL))
 DETAIL_FIELD = 'Building detail'      # one checkbox for every modelled extra (window relief and, later, the awning and the pagoda skirts)
-FOREST_FIELD, CANDLES_FIELD, FLICKER_FIELD = 'Forest', 'Candles', 'Flicker'     # the forest and the candles (candle_words)
+FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = 'Forest', 'Candles', 'Forest candles', 'Flicker', 'Time of day'     # the forest and the candles (candle_words)
 DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133,
                   **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}, DETAIL_FIELD: 142, 'Camera motion': 143, 'Camera control': 144,
-                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FLICKER_FIELD: 147}
+                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, FLICKER_FIELD: 148, TIME_FIELD: 149}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed
@@ -251,6 +252,28 @@ def app_words() -> List[str]:
     ]
 
 
+def tod_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
+    """The Time of day setting. Light l is 0 at night and 1 by day: from the local clock (rising 05:30 to 06:30, falling 17:30 to 18:30) for
+    Follow the clock, fixed 1 for Day and 0 for Night, and 0.5, today's blue hour, for Dusk. The day amount d = max(0, 2 l - 1) and the night
+    amount n = max(0, 1 - 2 l) are the opacities of the day and night sky layers, and the day and night veils take VEIL_DAY_ALPHA d and
+    VEIL_NIGHT_ALPHA n. A layer is drawn only while its amount is above zero, so Dusk costs nothing."""
+    steps = [f"{ix['AdventSettings']} {fields[TIME_FIELD]} property@ if else drop 0 then {L.C_FT} av!",
+             f"{C_SOD} av@ {L.TOD_RISE} - {L.TOD_FADE} / av-sm {C_SOD} av@ {L.TOD_FALL} - {L.TOD_FADE} / av-sm 1 swap - * {L.C_FX} av!",
+             f"{L.C_FT} av@ {L.TOD_CLOCK} = if {L.C_FX} av@ else {L.C_FT} av@ {L.TOD_DAY} = if 1 else {L.C_FT} av@ {L.TOD_NIGHT} = if 0 else .5 then then then {L.C_FX} av!",
+             f"{L.C_FX} av@ 2 * 1 - 0 max {L.C_FT} av!",
+             f"1 {L.C_FX} av@ 2 * - 0 max {L.C_FLK} av!"]
+    for amount, alpha, sky_cell, veil_cell, sky, veil in (
+            (L.C_FT, L.VEIL_DAY_ALPHA, L.VIS_TOD_SKY_DAY, L.VIS_TOD_VEIL_DAY, 'TodSkyDay', 'TodVeilDay'),
+            (L.C_FLK, L.VEIL_NIGHT_ALPHA, L.VIS_TOD_SKY_NIGHT, L.VIS_TOD_VEIL_NIGHT, 'TodSkyNight', 'TodVeilNight')):
+        steps += [f"{amount} av@ {L.OPACITY_CELL} {ix[sky]} write-actor-mailbox",
+                  f"{amount} av@ {lit(alpha)} * {L.OPACITY_CELL} {ix[veil]} write-actor-mailbox",
+                  f"{amount} av@ 0 > if 1 else 0 then dup {sky_cell} av! {veil_cell} av!"]
+    for veil in ('TodVeilDay', 'TodVeilNight'):
+        for k, axis in enumerate(('X_POS', 'Y_POS', 'Z_POS')):
+            steps.append(f"{OUT_E + k} av@ INDEXOF_{axis} {ix[veil]} write-actor-mailbox")
+    return [": av-tod " + " ".join(steps) + " ;"]
+
+
 def candle_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     """The Forest, Candles and Flicker checkboxes (docs/plans/2026-12-04-advent-candles-and-time-of-day.md). The candles are lit when
     Candles and Window lights are on and a door is eligible (December); the finale tree's candles also need its day. Each flame class
@@ -263,15 +286,18 @@ def candle_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     steps = [f"{get(CANDLES_FIELD)} {C_LIGHTS} av@ * {C_N} av@ 0 > if 1 else 0 then * {L.C_CAND} av!",
              f"{get(FLICKER_FIELD)} {L.C_FLK} av!",
              f"{C_MS} av@ 60 av-mod {L.C_FT} av!"]
-    for cls in range(L.FLAME_CLASSES + 1):
+    steps.insert(2, f"{L.C_CAND} av@ {get(FOREST_FIELD)} * {get(FOREST_CANDLES_FIELD)} * {L.C_FOR} av!")
+    for cls in range(L.FLAME_CLASS_COUNT):
         phase = (cls * L.FLAME_PHASE) % 1.0
-        on = f"{L.C_CAND} av@" if cls < L.FLAME_CLASSES else f"{L.C_CAND} av@ {C_N} av@ 23 > if 1 else 0 then *"
+        on = (f"{L.C_CAND} av@" if cls < L.FLAME_CLASSES else f"{L.C_CAND} av@ {C_N} av@ 23 > if 1 else 0 then *" if cls == L.FLAME_CLASSES
+              else f"{L.C_FOR} av@")
         steps.append(f"{L.C_FT} av@ {lit(L.FLAME_RATES[0])} * {lit(phase)} + dup floor - sin-rev "
                      f"{L.C_FT} av@ {lit(L.FLAME_RATES[1])} * {lit((2 * phase) % 1.0)} + dup floor - sin-rev + 0 > if 1 else 0 then {L.C_FX} av!")
         steps.append(f"{on} {L.C_FLK} av@ {L.C_FX} av@ * 1 {L.C_FLK} av@ - + * {L.FLAME0 + 2 * cls} av!")
         steps.append(f"{on} {L.C_FLK} av@ * 1 {L.C_FX} av@ - * {L.FLAME0 + 2 * cls + 1} av!")
     steps.append(f"{L.C_CAND} av@ {L.VIS_CANDLES} av!")
     steps.append(f"{L.C_CAND} av@ {C_N} av@ 23 > if 1 else 0 then * {L.VIS_FIN_CANDLES} av!")
+    steps.append(f"{L.C_FOR} av@ {L.VIS_FOREST_CANDLES} av!")
     steps.append(f"{get(FOREST_FIELD)} {L.VIS_FOREST} av!")
     return [": av-candles " + " ".join(steps) + " ;"]
 
@@ -325,10 +351,10 @@ def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
 def definitions(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFAULT_FIELDS) -> str:
     assert mode in ('app', 'dream')
     lines = [f"\\ Advent 24 Buildings director ({mode}; generated by wflevels/advent_24_buildings/forth.py; do not edit)"]
-    lines += base_words() + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall']) + look_words(ix, fields) + candle_words(ix, fields)
+    lines += base_words() + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall']) + look_words(ix, fields) + candle_words(ix, fields) + tod_words(ix, fields)
     lines += dream_words() if mode == 'dream' else app_words()
     body = "av-dream" if mode == 'dream' else "av-app"
-    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks av-snow av-looks av-candles ;")
+    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks av-snow av-looks av-candles av-tod ;")
     return "\n".join(lines)
 
 
@@ -338,7 +364,7 @@ def director_script(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFA
 
 def default_indices() -> Dict[str, int]:
     """Actor indices for tests run without a generated level (the generator passes the real map)."""
-    names = ['cs_wide', 'LookAt', 'Focus', 'Lock'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)] + ['StationHour', 'StationMinute', 'WatermillWheel', 'WindmillSails', 'StationTrain', 'AdventSettings'] + [f'Smoke{d:02}' for d in L.SMOKE_DOORS] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
+    names = ['cs_wide', 'LookAt', 'Focus', 'Lock', 'TodSkyDay', 'TodSkyNight', 'TodVeilDay', 'TodVeilNight'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)] + ['StationHour', 'StationMinute', 'WatermillWheel', 'WindmillSails', 'StationTrain', 'AdventSettings'] + [f'Smoke{d:02}' for d in L.SMOKE_DOORS] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
     return {n: 10 + k for k, n in enumerate(names)}
 
 

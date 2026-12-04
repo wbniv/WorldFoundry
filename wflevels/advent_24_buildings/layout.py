@@ -127,12 +127,23 @@ VIS_DETAIL = 398               # the Building detail checkbox: the window relief
 # The forest and the candles (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): three visibility cells for the static meshes
 # and one cell for each pose of each flame class. The flames of every tree are split over FLAME_CLASSES classes, a candle k in
 # class k % FLAME_CLASSES, and each class flickers on its own phase; the finale tree's flames are one more class.
-VIS_CANDLES, VIS_FOREST, VIS_FIN_CANDLES = 455, 456, 457
-FLAME0 = 460                   # 460 + 2 c + (pose - 1) for class c in 0..FLAME_CLASSES - 1; class FLAME_CLASSES is the finale tree's
-FLAME_CLASSES = 8
+VIS_CANDLES, VIS_FOREST, VIS_FIN_CANDLES, VIS_FOREST_CANDLES = 455, 456, 457, 458
+FLAME0 = 460                   # 460 + 2 c + (pose - 1) for class c: 0..FLAME_CLASSES - 1 the hero trees', FLAME_CLASSES the finale tree's, and
+FLAME_CLASSES = 8              # FOREST_CLASS0 .. FLAME_CLASS_COUNT - 1 the forest trees' (their own Forest candles checkbox)
+FOREST_FLAME_CLASSES = 4
+FOREST_CLASS0 = FLAME_CLASSES + 1
+FLAME_CLASS_COUNT = FOREST_CLASS0 + FOREST_FLAME_CLASSES
 FLAME_RATES = (2.3, 3.7)       # revolutions a second: whole cycles in a minute (138 and 222), so the flicker is continuous at the wrap
 FLAME_PHASE = 0.618034         # class c has phase frac(c * FLAME_PHASE)
-C_CAND, C_FLK, C_FT, C_FX = 900, 901, 902, 903     # director scratch: candles lit, flicker on, second of the minute, a class's x
+# Time of day (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): a day and a night sky layer over the blue-hour sky, blended by the
+# engine's per-actor opacity (mailbox OPACITY_CELL, as the cuckoo village's sky), and a day and a night veil, small cubes that follow the
+# camera, which lighten or darken everything it sees. A layer is only drawn (its visibility cell) while its opacity is above zero.
+VIS_TOD_SKY_DAY, VIS_TOD_SKY_NIGHT, VIS_TOD_VEIL_DAY, VIS_TOD_VEIL_NIGHT = 490, 491, 492, 493
+OPACITY_CELL = 3051            # the engine's per-actor material opacity mailbox (actor.cc)
+TOD_DUSK, TOD_CLOCK, TOD_DAY, TOD_NIGHT = 0, 1, 2, 3
+TOD_RISE, TOD_FALL, TOD_FADE = 19800, 63000, 3600       # light rises 05:30 to 06:30 and falls 17:30 to 18:30 (seconds of the day)
+VEIL_DAY_ALPHA, VEIL_NIGHT_ALPHA = 0.25, 0.55
+C_CAND, C_FLK, C_FT, C_FX, C_FOR = 900, 901, 902, 903, 904     # director scratch: candles lit, flicker on, second of the minute, a class's x, forest candles lit
 C_STARTED, C_FOCUS, C_PREV, C_PHASE, C_TIMER, C_ACTIVE, C_DAY = 600, 601, 602, 603, 604, 605, 606
 C_AHOLD = 607                  # seconds Select (OK) has been held: it acts on release of a press under T_SETTINGS_HOLD
 C_OPEN0 = 640                  # 640..663: door n has been opened (app)

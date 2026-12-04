@@ -1,0 +1,8 @@
+{
+  "note": "cast1 (chromecast-test-01), job J-9a73da7712dd, release APK d3a8bea3ddd0c66d2bd1104c390086c008eb8db2c95f9eee240a778d7f698ebc: forest, candles, forest candles, flicker on and Time of day at its default Dusk (the day and night layers hidden), two 30 s runs after a 10 s warm-up. The earlier build with the forest and candles only, J-893f28c751a9, measured 30.16; the Time of day spike with both veils always drawn, J-daccaeb5da24, 29.97.",
+  "runs": [
+    {"run": 1, "frames": 903, "fps": 29.969989569862154, "p50_ms": 33.36671, "worst_ms": 33.367639},
+    {"run": 2, "frames": 909, "fps": 29.969989592464145, "p50_ms": 33.366714, "worst_ms": 33.367235}
+  ],
+  "median": {"fps": 29.969989581163148}
+}

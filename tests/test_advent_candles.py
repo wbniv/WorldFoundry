@@ -51,8 +51,9 @@ def test_candles_are_counted_classed_and_within_the_frame_budget():
     assert len(hero) == candles.HERO_CANDLES * (len(candles.HERO_FIRS) - 1)
     assert sum(1 for c in cs if c['tree'] == 'finale') == candles.FINALE_CANDLES
     assert sum(1 for c in cs if c['tree'] == 'forest') == candles.CANDLES_PER_FOREST_TREE * candles.FOREST_CANDLE_TREES
-    assert {c['cls'] for c in cs if c['tree'] != 'finale'} == set(range(L.FLAME_CLASSES))
+    assert {c['cls'] for c in cs if c['tree'] == 'hero'} == set(range(L.FLAME_CLASSES))
     assert {c['cls'] for c in cs if c['tree'] == 'finale'} == {L.FLAME_CLASSES}
+    assert {c['cls'] for c in cs if c['tree'] == 'forest'} == set(range(L.FOREST_CLASS0, L.FLAME_CLASS_COUNT)), 'the forest has its own classes'
     t = candles.triangle_count()
     assert t['forest'] + t['sticks'] + t['flames'] <= 6500, t     # the plan: about 5 500 on a level of 22 000 under a 38 000 cap
 
@@ -75,17 +76,19 @@ def test_sticks_and_flames_have_the_planned_triangle_counts_and_face_outward():
 
 
 def test_the_flame_cells_are_clear_of_every_other_cell():
-    used = set(range(L.FLAME0, L.FLAME0 + 2 * (L.FLAME_CLASSES + 1))) | {L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FIN_CANDLES}
+    used = (set(range(L.FLAME0, L.FLAME0 + 2 * L.FLAME_CLASS_COUNT)) | {L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FIN_CANDLES, L.VIS_FOREST_CANDLES}
+            | {L.VIS_TOD_SKY_DAY, L.VIS_TOD_SKY_NIGHT, L.VIS_TOD_VEIL_DAY, L.VIS_TOD_VEIL_NIGHT})
+    assert len(used) == 4 + 2 * L.FLAME_CLASS_COUNT + 4, 'no two of them share a cell'
     others = (set(range(300, 324)) | set(range(330, 354)) | set(range(360, 364)) | set(range(370, 398)) | set(range(400, 424))
               | set(range(430, 454)) | {L.VIS_DETAIL, L.VIS_TRAIN})
     assert not used & others
     assert max(used) < L.C_STARTED
-    assert not {L.C_CAND, L.C_FLK, L.C_FT, L.C_FX} & set(range(880, 891))
+    assert not {L.C_CAND, L.C_FLK, L.C_FT, L.C_FX, L.C_FOR} & set(range(880, 891))
 
 
 def test_the_flames_flicker_irregularly_and_each_class_on_its_own_phase():
     changes = []
-    for cls in range(L.FLAME_CLASSES + 1):
+    for cls in range(L.FLAME_CLASS_COUNT):
         last, n = None, 0
         for i in range(3600):
             on = tl.flame_x(i / 60, cls) > 0
@@ -102,7 +105,7 @@ def test_the_candle_cells_follow_the_settings_the_season_and_the_finale():
     dec12 = tl.dream(tl.day_number(2026, 12, 12), 64800.0)
     cells = tl.candle_cells(dec12, 64800.0)
     assert cells[L.VIS_CANDLES] == 1 and cells[L.VIS_FIN_CANDLES] == 0 and cells[L.VIS_FOREST] == 1
-    assert all(cells.get(L.FLAME0 + 2 * c, 0) + cells.get(L.FLAME0 + 2 * c + 1, 0) <= 1 for c in range(L.FLAME_CLASSES + 1))
+    assert all(cells.get(L.FLAME0 + 2 * c, 0) + cells.get(L.FLAME0 + 2 * c + 1, 0) <= 1 for c in range(L.FLAME_CLASS_COUNT))
     assert tl.candle_cells(dec12, 64800.0, candles=0)[L.VIS_CANDLES] == 0
     assert tl.candle_cells(dec12, 64800.0, forest=0)[L.VIS_FOREST] == 0
     assert tl.candle_cells(dec12, 64800.0, lights=0)[L.VIS_CANDLES] == 0
@@ -112,3 +115,30 @@ def test_the_candle_cells_follow_the_settings_the_season_and_the_finale():
     assert tl.candle_cells(dec24, 64800.0)[L.VIS_FIN_CANDLES] == 1
     july = tl.dream(tl.day_number(2026, 7, 1), 64800.0)
     assert tl.candle_cells(july, 64800.0)[L.VIS_CANDLES] == 0
+
+
+def test_the_forest_candles_have_their_own_checkbox_and_need_the_forest():
+    dec12 = tl.dream(tl.day_number(2026, 12, 12), 64800.0)
+    on = tl.candle_cells(dec12, 64800.0)
+    assert on[L.VIS_FOREST_CANDLES] == 1 and on[L.VIS_CANDLES] == 1
+    off = tl.candle_cells(dec12, 64800.0, forest_candles=0)
+    assert off[L.VIS_FOREST_CANDLES] == 0 and off[L.VIS_CANDLES] == 1, 'the hero trees keep theirs'
+    assert all(off.get(L.FLAME0 + 2 * c, 0) + off.get(L.FLAME0 + 2 * c + 1, 0) == 0 for c in range(L.FOREST_CLASS0, L.FLAME_CLASS_COUNT))
+    assert any(off.get(L.FLAME0 + 2 * c, 0) + off.get(L.FLAME0 + 2 * c + 1, 0) == 1 for c in range(L.FLAME_CLASSES))
+    nofor = tl.candle_cells(dec12, 64800.0, forest=0)
+    assert nofor[L.VIS_FOREST] == 0 and nofor[L.VIS_FOREST_CANDLES] == 0 and nofor[L.VIS_CANDLES] == 1, 'no candles float in a hidden forest'
+    assert tl.candle_cells(dec12, 64800.0, candles=0)[L.VIS_FOREST_CANDLES] == 0
+
+
+def test_time_of_day_is_dusk_clock_day_or_night():
+    assert tl.tod_amounts(43200.0, L.TOD_DUSK) == (0.0, 0.0) and tl.tod_cells(0.0) == {c: 0 for c in (490, 491, 492, 493)}
+    assert tl.tod_amounts(0.0, L.TOD_CLOCK) == (0.0, 1.0) and tl.tod_amounts(43200.0, L.TOD_CLOCK) == (1.0, 0.0)
+    assert tl.tod_amounts(43200.0, L.TOD_NIGHT) == (0.0, 1.0) and tl.tod_amounts(0.0, L.TOD_DAY) == (1.0, 0.0)
+    d, n = tl.tod_amounts(6 * 3600.0, L.TOD_CLOCK)                      # 06:00, the middle of the dawn fade: the blue hour again
+    assert d == 0.0 and n == 0.0
+    d, n = tl.tod_amounts(18 * 3600.0, L.TOD_CLOCK)
+    assert d == 0.0 and n == 0.0
+    assert tl.tod_amounts(5.75 * 3600, L.TOD_CLOCK)[1] > 0 and tl.tod_amounts(6.25 * 3600, L.TOD_CLOCK)[0] > 0
+    op = tl.tod_opacity(43200.0, L.TOD_DAY)
+    assert op['TodSkyDay'] == 1.0 and op['TodVeilDay'] == L.VEIL_DAY_ALPHA and op['TodSkyNight'] == 0.0 and op['TodVeilNight'] == 0.0
+    assert tl.tod_cells(43200.0, L.TOD_DAY)[L.VIS_TOD_VEIL_DAY] == 1 and tl.tod_cells(43200.0, L.TOD_DAY)[L.VIS_TOD_VEIL_NIGHT] == 0

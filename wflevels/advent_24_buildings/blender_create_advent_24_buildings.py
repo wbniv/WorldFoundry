@@ -765,7 +765,7 @@ platform('Tree', tree, vis=L.VIS_TREE)
 
 # The forest on the back shelf and the candles on the trees (plan 2026-12-04-advent-candles-and-time-of-day.md): one static mesh
 # for the forest behind the Forest checkbox, one for every candle stick behind Candles, the finale tree's sticks on their own
-# (they show with the tree), and the flames in FLAME_CLASSES + 1 classes of two poses, one visibility cell each (layout.FLAME0).
+# (they show with the tree), and the flames in FLAME_CLASS_COUNT classes of two poses, one visibility cell each (layout.FLAME0).
 forest_geo = Geo()
 for tree_ in candles.forest():
     bx_, by_, bz_ = tree_['base']
@@ -775,15 +775,17 @@ for tree_ in candles.forest():
 platform('Forest', forest_geo, vis=L.VIS_FOREST)
 STICK, FLAME = hexrgb('#efe6cf'), hexrgb('#ffd36b')
 sticks, fin_sticks = Geo(), Geo()
-flames = {(c_, p_): Geo() for c_ in range(L.FLAME_CLASSES + 1) for p_ in (1, 2)}
+flames = {(c_, p_): Geo() for c_ in range(L.FLAME_CLASS_COUNT) for p_ in (1, 2)}
+forest_sticks = Geo()
 for candle_ in candles.candles():
     for pts_, out_ in candles.stick_faces(candle_['foot']):
-        (fin_sticks if candle_['tree'] == 'finale' else sticks).face(list(pts_), STICK, snowy=False, outward=out_)
+        {'finale': fin_sticks, 'forest': forest_sticks}.get(candle_['tree'], sticks).face(list(pts_), STICK, snowy=False, outward=out_)
     for p_ in (1, 2):
         for pts_, out_ in candles.flame_faces(candle_['foot'], p_):
             flames[(candle_['cls'], p_)].face(list(pts_), FLAME, emit=True, snowy=False, outward=out_)
 platform('Candles', sticks, vis=L.VIS_CANDLES)
 platform('FinaleCandles', fin_sticks, vis=L.VIS_FIN_CANDLES)
+platform('ForestCandles', forest_sticks, vis=L.VIS_FOREST_CANDLES)
 for (c_, p_), geo_ in flames.items():
     platform(f'Flames{c_}_{p_}', geo_, vis=candles.flame_cell(c_, p_))
 
@@ -845,6 +847,45 @@ sky_mesh.materials.append(sky_mat)
 sky_actor = actor('WinterSky', 'platform', sky_mesh)
 sky_actor.pop('wf_baked_vertex_color', None)
 
+# Time of day (plan 2026-12-04-advent-candles-and-time-of-day.md; measured on cast1 as the Phase 0 spike): a day and a night sky layer over the
+# blue-hour sky, blended by the engine's per-actor opacity (the cuckoo village's technique), and two small shells round the camera that
+# darken or lighten everything the camera sees (the engine has no screen fade and the buildings' light is baked, so a veil is the only way).
+tint = {'Day': (np.array((.78, 1.0, 1.45), np.float32), np.array((.16, .26, .30), np.float32), .997),
+        'Night': (np.array((.14, .19, .36), np.float32), np.array((0, 0, 0), np.float32), .994)}
+for kind, (mul, add_, scale) in tint.items():
+    px = sky_pixels.copy()
+    px[..., :3] = np.clip(px[..., :3] * mul + add_, 0, 1)
+    image = sky_dome._save(OUT, f'tod_sky_{kind.lower()}', px, (512, 128))
+    mat = bpy.data.materials.new(f'tod_sky_{kind.lower()}')
+    mat.use_nodes = True
+    mat['wf_prelit'] = True
+    mat['wf_opacity'] = 0.999
+    tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = image
+    mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    layer = sky_mesh.copy()
+    layer.materials.clear()
+    layer.materials.append(mat)
+    layer_actor = actor(f'TodSky{kind}', 'platform', layer, fields={'Visibility Mailbox': {'Day': L.VIS_TOD_SKY_DAY, 'Night': L.VIS_TOD_SKY_NIGHT}[kind]})
+    layer_actor.pop('wf_baked_vertex_color', None)
+    layer_actor.scale = (scale, scale, scale)
+MATS['veil'] = material('veil', double=True)
+MATS['veil']['wf_opacity'] = 0.999
+for kind, colour in (('Day', '#dfeaff'), ('Night', '#05081f')):
+    veil = Geo()
+    r_ = 4.0                                              # a cube round the camera: six big faces, all facing in
+    for axis, sign in ((0, -1), (0, 1), (1, -1), (1, 1), (2, -1), (2, 1)):
+        u_, v_ = [i for i in range(3) if i != axis]
+        quad = []
+        for du, dv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            pt = [0.0, 0.0, 0.0]
+            pt[axis], pt[u_], pt[v_] = sign * r_, du * r_, dv * r_
+            quad.append(tuple(pt))
+        inward = [0.0, 0.0, 0.0]
+        inward[axis] = -sign
+        veil.face(quad, hexrgb(colour), snowy=False, emit=True, outward=tuple(inward))
+    platform(f'TodVeil{kind}', veil, pos=L.WIDE_EYE, mat='veil', vis={'Day': L.VIS_TOD_VEIL_DAY, 'Night': L.VIS_TOD_VEIL_NIGHT}[kind])
+
 # Triangle-cost probe (not part of a normal build): ADVENT_TRI_PROBE=N adds N small plain triangles on a panel behind the
 # set, in the wide shot's view, so a cast1 profile shows what triangles cost on their own (plan 2026-12-03-advent-building-detail.md,
 # Phase 0). The panel is split into actors of at most 4 000 triangles.
@@ -882,7 +923,8 @@ for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if os.environ.get('ADVENT_SHOW_FPS') == '1' else 0,
                                                  'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
                                                  **{name: look_start[key] for key, name in zip(L.LOOKS, forth.LOOK_FIELDS)},
-                                                 forth.DETAIL_FIELD: look_start['detail']})
+                                                 forth.DETAIL_FIELD: look_start['detail'],
+                                                 forth.TIME_FIELD: ('Dusk', 'Follow the clock', 'Day', 'Night')[int(os.environ.get('ADVENT_TIME_OF_DAY', '0'))]})   # review builds start the setting here
 actor('Room', 'room', bounds=(-155, -155, -105, 155, 155, 120))
 director = actor('Director', 'director')
 actor('Player', 'player', pos=(0, 40, 14))

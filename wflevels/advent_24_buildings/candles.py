@@ -108,8 +108,9 @@ def tier_point(tree: dict, tier: int, angle: float, frac: float = 0.3) -> Vec:
 
 
 def candles() -> List[dict]:
-    """Every candle: {'foot': (x, y, z), 'cls': 0..FLAME_CLASSES (the finale tree's are FLAME_CLASSES), 'tree': 'hero'|'forest'|'finale'}.
-    A candle's class is its index in the level's order modulo FLAME_CLASSES, so one tree's candles flicker on different phases."""
+    """Every candle: {'foot': (x, y, z), 'cls', 'tree': 'hero'|'forest'|'finale'}. The hero trees' candles are in classes 0..FLAME_CLASSES - 1
+    (a candle's index in the level's order modulo FLAME_CLASSES, so one tree's candles flicker on different phases), the finale tree's in
+    FLAME_CLASSES and the forest trees' in FOREST_CLASS0 and on (FOREST_FLAME_CLASSES of them), which have their own checkbox."""
     out: List[dict] = []
     k = 0
     for t, tree in enumerate(HERO_FIRS):
@@ -129,7 +130,7 @@ def candles() -> List[dict]:
         for j in range(CANDLES_PER_FOREST_TREE):
             tier = j % len(tree['tiers'])
             angle = (t + 7) * GOLDEN + j * GOLDEN * 1.7
-            out.append({'foot': tier_point(tree, tier, angle, 0.3), 'cls': k % L.FLAME_CLASSES, 'tree': 'forest'})
+            out.append({'foot': tier_point(tree, tier, angle, 0.3), 'cls': L.FOREST_CLASS0 + k % L.FOREST_FLAME_CLASSES, 'tree': 'forest'})
             k += 1
     return out
 

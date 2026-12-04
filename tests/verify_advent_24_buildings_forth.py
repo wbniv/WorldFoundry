@@ -48,7 +48,7 @@ class Host:
 
     def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0, snow: int = 1,
               ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1,
-              candles: int = 1, flicker: int = 1):
+              candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
@@ -57,7 +57,7 @@ class Host:
         # the property@ stub answers field N from mailbox 1000 + N: every settings field has its default unless set here
         values = {"Snowfall": snow, "Ambient motion": ambient, "Camera drift": drift, "Window lights": lights, "Reveal pace": pace,
                   "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: 1,
-                  AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FLICKER_FIELD: flicker,
+                  AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FOREST_CANDLES_FIELD: forest_candles, AF.FLICKER_FIELD: flicker, AF.TIME_FIELD: tod,
                   **dict(zip(AF.LOOK_FIELDS, AF.LOOK_DEFAULTS))}
         for name, index in AF.DEFAULT_FIELDS.items():
             self.proc.stdin.write(f"M {1000 + index} {values[name]}\n")
@@ -90,7 +90,7 @@ def build(tmp: Path, mode: str):
     return ids, ix
 
 
-def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1, 1)):
+def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1, 1, 1), tod=0):
     r, dsp, rsp, writes, cells = got
     if r != 0 or dsp != 0 or rsp != 0:
         bad.append(f"{tag}: VM result {r}, data stack {dsp}, return stack {rsp}")
@@ -106,7 +106,12 @@ def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1,
         if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:
             bad.append(f"{tag} {name}: expected {expected}, got {got_angle}")
     poses, want_cells = tl.poses(frame, sod)
-    want_cells.update(tl.candle_cells(frame, sod, candles=candle_settings[0], flicker=candle_settings[1]))
+    want_cells.update(tl.candle_cells(frame, sod, candles=candle_settings[0], flicker=candle_settings[1], forest_candles=candle_settings[2]))
+    want_cells.update(tl.tod_cells(sod, tod))
+    for name, want in tl.tod_opacity(sod, tod).items():          # the sky layers' and veils' opacity writes
+        have = writes.get((ix[name], L.OPACITY_CELL))
+        if have is None or abs(have - want) > 2e-3:
+            bad.append(f"{tag} {name} opacity: forth {have} reference {want:.4f}")
     for name, pose in poses.items():
         actor = ix[name]
         checks = [("ROTATION_C", 3)] if name.startswith(("Plaque", "Surprise")) else [("X_POS", 0), ("Y_POS", 1), ("Z_POS", 2)]
@@ -232,15 +237,27 @@ def run_app(tmp: Path):
         other.close()
     # Candles off, and Flicker off, against the model: the sticks and flames hide, or pose 1 holds; and the same on a day before the finale
     # (24 December has the tree, so its candles and flames show) and outside December (nothing is lit)
-    for candles, flicker in ((0, 1), (1, 0), (1, 1)):
+    for candles, flicker, forest_candles in ((0, 1, 1), (1, 0, 1), (1, 1, 1), (1, 1, 0)):
         for d2, label in ((day, "12 Dec"), (tl.day_number(2026, 12, 24), "24 Dec"), (tl.day_number(2026, 7, 1), "July")):
             other, model, sod3 = Host(tmp, ids), tl.App(), 64800.0
             for _ in range(180):
                 sod3 += dt
-                got = other.frame(d2, sod3, dt, 0, candles=candles, flicker=flicker)
+                got = other.frame(d2, sod3, dt, 0, candles=candles, flicker=flicker, forest_candles=forest_candles)
                 want = model.step(d2, sod3, dt, 0)
-                compare_frame(f"app candles {candles} flicker {flicker} {label} frame {frames}", got, want, sod3, ix, ids, bad, worst,
-                              candle_settings=(candles, flicker))
+                compare_frame(f"app candles {candles} flicker {flicker} forest candles {forest_candles} {label} frame {frames}", got, want, sod3, ix, ids, bad, worst,
+                              candle_settings=(candles, flicker, forest_candles))
+                frames += 1
+            other.close()
+    # Time of day: each mode at the edges and middles of both transitions, noon, evening and night (the opacities, the visibility
+    # cells and the veils following the camera)
+    for tod in (0, 1, 2, 3):
+        for hour in (0.0, 5.4, 5.75, 6.0, 6.25, 6.6, 12.0, 17.4, 17.75, 18.0, 18.25, 18.6, 23.0):
+            other, model, sod4 = Host(tmp, ids), tl.App(), hour * 3600.0
+            for _ in range(8):
+                sod4 += dt
+                got = other.frame(day, sod4, dt, 0, tod=tod)
+                want = model.step(day, sod4, dt, 0)
+                compare_frame(f"app time of day {tod} at {hour} frame {frames}", got, want, sod4, ix, ids, bad, worst, tod=tod)
                 frames += 1
             other.close()
     still = Host(tmp, ids)

@@ -20,7 +20,9 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Camera control,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Hold the D-pad to turn and move the camera")
     TYPEENTRYINT32(Forest,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Fir trees planted on the back shelf (costs frames)")
     TYPEENTRYINT32(Candles,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Candles on the village trees and the nearest forest trees from dusk in December (costs frames)")
+    TYPEENTRYINT32(Forest candles,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Candles on the nearest forest trees on the back shelf (needs Forest and Candles)")
     TYPEENTRYINT32(Flicker,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The candle flames flicker; off holds them still")
+    TYPEENTRYINT32(Time of day,,0,3,0,"Dusk|Follow the clock|Day|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Dusk is the design; the clock follows 05:30 to 06:30 and 17:30 to 18:30")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

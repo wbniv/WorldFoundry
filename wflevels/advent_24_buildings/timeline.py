@@ -324,12 +324,13 @@ def flame_x(sod: float, cls: int) -> float:
     return (math.sin(math.tau * (L.FLAME_RATES[0] * t + p)) + math.sin(math.tau * (L.FLAME_RATES[1] * t + 2 * p)))
 
 
-def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int):
-    """cell -> 0/1 for the flame poses: lit and lit_finale are the Candles and Window lights settings with the season (and, for the
-    finale tree, its day); flicker holds pose 1 when off. Classes at a sign flip (|x| < FLAME_MARGIN) are left out."""
+def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest: int = 0):
+    """cell -> 0/1 for the flame poses: lit, lit_finale and lit_forest are the Candles and Window lights settings with the season (the finale
+    tree's also with its day, the forest trees' also with Forest and Forest candles); flicker holds pose 1 when off. Classes at a sign flip
+    (|x| < FLAME_MARGIN) are left out."""
     out = {}
-    for cls in range(L.FLAME_CLASSES + 1):
-        on = lit_finale if cls == L.FLAME_CLASSES else lit
+    for cls in range(L.FLAME_CLASS_COUNT):
+        on = lit if cls < L.FLAME_CLASSES else lit_finale if cls == L.FLAME_CLASSES else lit_forest
         x = flame_x(sod, cls)
         if flicker and abs(x) < FLAME_MARGIN:
             continue
@@ -339,15 +340,40 @@ def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int):
     return out
 
 
-def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1):
+def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1, forest_candles: int = 1):
     """The visibility cells of the forest and the candles for frame f: lit when Candles and Window lights are on and it is December
-    (some door is eligible); the finale tree's candles also need its day."""
+    (some door is eligible); the finale tree's candles also need its day, and the forest trees' need Forest and Forest candles."""
     december = 1 if f.card == 0 else 0
     lit = candles * lights * december
     lit_finale = lit * f.tree
-    out = {L.VIS_FOREST: forest, L.VIS_CANDLES: lit, L.VIS_FIN_CANDLES: lit_finale}
-    out.update(flame_cells(sod, lit, lit_finale, flicker))
+    lit_forest = lit * forest * forest_candles
+    out = {L.VIS_FOREST: forest, L.VIS_CANDLES: lit, L.VIS_FIN_CANDLES: lit_finale, L.VIS_FOREST_CANDLES: lit_forest}
+    out.update(flame_cells(sod, lit, lit_finale, flicker, lit_forest))
     return out
+
+
+def _smooth(x: float) -> float:
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def tod_amounts(sod: float, mode: int = L.TOD_DUSK):
+    """(day, night) amounts of the Time of day setting: light l is 0 at night and 1 by day (from the clock for Follow the clock), 0.5, the
+    blue hour, for Dusk; day = max(0, 2 l - 1), night = max(0, 1 - 2 l)."""
+    clock = _smooth((sod - L.TOD_RISE) / L.TOD_FADE) * (1 - _smooth((sod - L.TOD_FALL) / L.TOD_FADE))
+    light = {L.TOD_CLOCK: clock, L.TOD_DAY: 1.0, L.TOD_NIGHT: 0.0}.get(mode, 0.5)
+    return max(0.0, 2 * light - 1), max(0.0, 1 - 2 * light)
+
+
+def tod_opacity(sod: float, mode: int = L.TOD_DUSK):
+    """actor name -> the opacity the director writes for it."""
+    d, n = tod_amounts(sod, mode)
+    return {'TodSkyDay': d, 'TodSkyNight': n, 'TodVeilDay': d * L.VEIL_DAY_ALPHA, 'TodVeilNight': n * L.VEIL_NIGHT_ALPHA}
+
+
+def tod_cells(sod: float, mode: int = L.TOD_DUSK):
+    d, n = tod_amounts(sod, mode)
+    return {L.VIS_TOD_SKY_DAY: int(d > 0), L.VIS_TOD_VEIL_DAY: int(d > 0), L.VIS_TOD_SKY_NIGHT: int(n > 0), L.VIS_TOD_VEIL_NIGHT: int(n > 0)}
 
 
 def poses(f: Frame, sod: float):
@@ -364,6 +390,8 @@ def poses(f: Frame, sod: float):
     out['Lock'] = (fc[0] + 0.8, fc[1] - 0.3, fc[2] + 0.8, 0.0)
     out['cs_wide'] = (*f.eye, 0.0)
     out['LookAt'] = (*f.look, 0.0)
+    out['TodVeilDay'] = (*f.eye, 0.0)         # the veils follow the camera
+    out['TodVeilNight'] = (*f.eye, 0.0)
     cells = {}
     for d in range(1, 25):
         cells[L.VIS_SURPRISE0 + d - 1] = f.surprise[d]
@@ -373,6 +401,7 @@ def poses(f: Frame, sod: float):
     cells[L.VIS_CARD] = f.card
     cells[L.VIS_TREE] = f.tree
     cells.update(candle_cells(f, sod))
+    cells.update(tod_cells(sod))
     return out, cells
 
 
