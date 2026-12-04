@@ -415,6 +415,128 @@ def stalls(t):
         m.column_z(x-2+k*.26,y-1,.56,.68,.15,'cheese',16)
 
 
+
+# The coffeeshop is front-row house 3 (the stepped gable beside the bridge landing) with its street dressing added
+# around it, so the house mesh and every actor index stay where they were. Plan: docs/plans/2026-12-04-dutch-village-coffeeshop.md
+COFFEE_X=-4.08
+COFFEE_FRONT=-.22-1.55/2
+COFFEE_W=1.38
+COFFEE_CUP=(-4.15,COFFEE_FRONT-.305,.36)       # the table cup the steam rises from
+STEAM_PUFFS=3
+STEAM_RISE=.24
+
+
+def bicycle(m,x,y,heading,frame='black',crate=False):
+    """A Dutch town bike (omafiets) standing on its kickstand at (x,y); its front points along `heading` degrees.
+    Upright handlebars, a step-through frame, mudguards, a rear rack, and optionally a front crate. 0.46 m wheelbase before the scale."""
+    c,s=math.cos(math.radians(heading)),math.sin(math.radians(heading))
+    def P(lx,ly,lz):
+        return (x+(lx*c-ly*s)*S,y+(lx*s+ly*c)*S,lz*S)
+    S=1.35                                                              # the village is toy scale: bikes are drawn large
+    R=.125
+    def sp(p,q,w,col):
+        spar(m,p,q,w*S,col)
+    for hub in (-.23,.23):                                              # wheels: a ring of 10 spars and a hub
+        for k in range(10):
+            a0,a1=k*math.tau/10,(k+1)*math.tau/10
+            sp(P(hub+R*math.cos(a0),0,.14+R*math.sin(a0)),P(hub+R*math.cos(a1),0,.14+R*math.sin(a1)),.022,'black')
+        sp(P(hub,-.012,.14),P(hub,.012,.14),.03,'brass')
+        board_pts=[P(hub-.075,0,.14+R+.012),P(hub+.075,0,.14+R+.012)]
+        sp(board_pts[0],board_pts[1],.03,frame)                      # the mudguard over the wheel
+    sp(P(.23,0,.14),P(.19,0,.32),.016,frame)                         # fork
+    sp(P(.19,0,.32),P(.0,0,.17),.020,frame)                          # the low, step-through down tube
+    sp(P(.0,0,.17),P(-.06,0,.34),.018,frame)                         # seat tube
+    sp(P(.0,0,.17),P(-.23,0,.14),.014,frame)                         # chain stay
+    sp(P(-.06,0,.34),P(-.23,0,.14),.012,frame)                       # seat stay
+    sp(P(.19,0,.32),P(.165,0,.40),.016,'dark')                       # stem
+    sp(P(.165,.085,.40),P(.165,-.085,.40),.014,'dark')               # upright handlebars
+    for side in (-1,1):
+        sp(P(.165,side*.085,.40),P(.15,side*.095,.375),.018,'dark')  # grips swept back
+    sp(P(-.095,0,.355),P(-.01,0,.355),.032,'wood')                   # saddle
+    sp(P(-.28,0,.215),P(-.16,0,.215),.05,'dark')                     # rear rack
+    sp(P(-.02,.03,.08),P(-.03,.03,.17),.01,'dark')                   # chain guard
+    sp(P(-.05,-.025,.0),P(-.04,-.06,.14),.01,'dark')                 # kickstand
+    if crate:
+        for sx in (-.07,.07):
+            for sy in (-.05,.05):
+                sp(P(.25+sx*.4,sy,.19),P(.25+sx*.4,sy,.27),.012,'oak')
+        sp(P(.19,0,.27),P(.31,0,.27),.1,'oak')                       # the front crate
+
+
+def coffeeshop(t):
+    m=t.mesh('Coffeeshop')
+    x0,fy,w=COFFEE_X,COFFEE_FRONT,COFFEE_W
+    # Striped awning over the door and the ground-floor windows: vertical red and cream slats, sloping down and out.
+    left,right=x0-w/2-.03,x0+w/2+.03
+    count=11
+    for i in range(count):
+        a=left+(right-left)*i/count
+        b=left+(right-left)*(i+1)/count
+        colour='red' if i%2==0 else 'cream'
+        top=[(a,fy-.01,1.10),(b,fy-.01,1.10),(b,fy-.55,.95),(a,fy-.55,.95)]
+        m.face(top,colour)
+        m.face(top[::-1],colour)
+    board(m,x0,fy-.55,.90,right-left,.025,.07,'cream')                       # the valance
+    # Fascia sign above the awning: a green board, a cream leaf emblem, and the word as a row of letter bars.
+    board(m,x0,fy-.045,1.15,w*.78,.05,.27,'green')
+    def leaf(lx,lz,R,y):
+        """A cream disc with a seven-finger leaf (each finger a thin triangle): a leaf, not a blob."""
+        m.disc_y(lx,lz,R*1.22,y+.023,'cream',24)
+        for ang,length in ((90,1.0),(62,.86),(118,.86),(36,.62),(144,.62),(14,.38),(166,.38)):
+            a=math.radians(ang)
+            ux,uz=math.cos(a),math.sin(a)
+            px,pz=-uz,ux
+            base=.10*R
+            m.prism_xz([(lx+ux*.12*R+px*base,lz+uz*.12*R+pz*base),(lx+ux*.12*R-px*base,lz+uz*.12*R-pz*base),
+                        (lx+ux*R*length,lz+uz*R*length)],y,y+.02,'leaf')
+    leaf(x0-w*.27,1.285,.115,fy-.098)
+    # A flag sign on an arm off the landing-side wall, facing the approach from the bridge and the canal.
+    ax=x0-w/2
+    spar(m,(ax,fy-.06,1.80),(ax-.34,fy-.06,1.80),.025,'dark')
+    for dx in (-.10,-.30):
+        spar(m,(ax+dx,fy-.06,1.80),(ax+dx,fy-.06,1.67),.008,'dark')
+    leaf(ax-.20,1.50,.13,fy-.075)
+    for k in range(10):
+        board(m,x0-w*.14+k*.062,fy-.085,1.24,.042,.014,.09 if k%3 else .075,'cream')
+    # Terrace: two round tables with a chair either side, and a cup on the first.
+    for tx in (-4.15,-3.65):
+        ty=fy-.305
+        m.column_z(tx,ty,.13,.26,.015,'dark',8)
+        m.column_z(tx,ty,.26,.285,.13,'brass',16)
+        for dx in (-.22,.22):
+            board(m,tx+dx,ty,.13,.09,.09,.03,'oak')
+            for lx,ly in ((-.035,-.035),(.035,-.035),(-.035,.035),(.035,.035)):
+                board(m,tx+dx+lx,ty+ly,.115,.012,.012,.12,'wood')
+            board(m,tx+dx+(.043 if dx<0 else -.043),ty,.16,.014,.09,.11,'oak')
+    cx,cy,cz=COFFEE_CUP
+    m.column_z(cx,cy,.285,.325,.028,'cream',10)
+    m.column_z(cx,cy,.325,.327,.022,'dark',10)
+    board(m,cx+.034,cy,.30,.014,.008,.02,'cream')                           # the handle
+    # Menu board: a dark A-frame with chalk lines, between the tables and the wall.
+    mx,my=x0+w*.40,fy-.13
+    board(m,mx,my,.14,.20,.025,.30,'dark')
+    for k in range(4):
+        board(m,mx,my-.014,.18+k*.065,.15-.03*(k%2),.006,.014,'cream')
+    for dx in (-.08,.08):
+        spar(m,(mx+dx,my+.01,.14),(mx+dx*1.4,my+.12,.14),.015,'wood')
+    # Tulips in planters either side of the door.
+    for side,colour in ((-1,'red'),(1,'yellow')):
+        px=x0+side*.33
+        board(m,px,fy-.10,.13,.20,.13,.12,'oak')
+        for k in range(3):
+            ellipsoid(m,(px+(k-1)*.05,fy-.10,.30+.02*(k%2)),(.027,.025,.045),colour,6,3)
+    # Parked bicycles: two on the landing side of the coffeeshop, one at the east quay lamp post, one by the courtyard pump,
+    # and a pair in front of the weigh house (Will, 2026-12-04: "there should be more bicycles, dutch style ofc").
+    bikes=t.mesh('Bicycles')
+    for bx,by,hd,col,cr in ((-4.90,-.62,90,'yellow',True),(-4.90,-.05,270,'cobalt',False),
+                            (1.55,-1.39,180,'red',True),(-8.25,2.10,0,'green',False),
+                            (-7.30,3.45,45,'cobalt',True),(-1.05,4.30,0,'yellow',False),(1.05,4.38,180,'red',True)):
+        bicycle(bikes,bx,by,hd,col,cr)
+    # Steam: puffs rise from the cup in a staggered loop (the director moves them).
+    for i in range(STEAM_PUFFS):
+        puff=t.mesh('CupSteam%d'%i,(cx,cy,cz+.04))
+        ellipsoid(puff,(0,0,0),(.026,.026,.034),'cream',8,4)
+
 # Each flight starts above the weathervane and ends inside the plinth.
 RAIN_GROUPS = 24
 RAIN_CELL = 230
@@ -447,8 +569,14 @@ def build():
     clock_tower(t)
     flower_beds(t)
     mill(t,'PostMill',-10.03,-6.03,False)
-    mill(t,'PolderMill',10.0,1.58,True)
+    # The polder mill's gallery (radius 1.12 m) reached y 2.70 and the back-row house at x 9.8 starts at y 2.525, so the
+    # mill ran 0.17 m into it (Will, 2026-12-04: "windmill directly in front of the house, perhaps even touching it"),
+    # and at y 1.13 it was still only 0.27 m clear ("still seems rather close ... when you have space in front of it").
+    # The free strip runs from the quay edge (y -1.70) to the house front (2.525): centred at y 0.45 the gallery is
+    # 0.96 m from the house and 1.03 m from the quay edge.
+    mill(t,'PolderMill',10.0,0.45,True)
     stalls(t)
+    coffeeshop(t)
     lights=[t.mesh('LitWindows'+str(i),visibility=200+i) for i in range(8)]
     rows=[(-.22,[-10.7,-8.85,-7.0,-4.08,-2.42,2.49,4.29]),
           (3.30,[-10.7,-8.92,-4.68,4.98,9.8]),(6.14,[-10.7,-8.92,-4.68,4.98,9.8]),

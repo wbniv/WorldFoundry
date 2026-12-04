@@ -1,11 +1,13 @@
 """Compile the local-time timetable and a periodic camera spline to level zForth."""
-from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES
+from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES, COFFEE_CUP, STEAM_PUFFS, STEAM_RISE
 import forth
 
-# Landing, over the west quay, courtyard lane, square, footbridge, boatyard,
+# Landing, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
 # mill panorama and growers' bank. Each knot pairs an eye with its point of interest.
 ROUTE = [
     (-2.3,-10.3,6.15,-2.15,-.80,2.25),
+    # Over the canal, low and close to the coffeeshop's awning, terrace and sign (plan 2026-12-04-dutch-village-coffeeshop).
+    (-3.30,-4.10,2.90,-4.05,-1.00,.95),
     (-5.95,-3.65,5.75,-6.55,.75,1.45),
     (-6.48,1.50,4.80,-6.80,4.65,.98),
     (-6.28,3.45,4.55,-3.52,4.65,1.15),
@@ -147,6 +149,7 @@ def script(ix,fields):
           *[f' cv-i cv@ {i} = cv-w cv@ 0 > & if 1 else 0 then {217+i} cv!' for i in range(RING_FRAMES)],
           f' cv-sc cv@ 2 * cv-frac -.16 * cv-s cv@ 90 - 30 / cv-sm 1.4 * - {ix["Runoff"]} cv-wz',
           f' cv-sc cv@ 12 / cv-sin .13 * {ix["WaterGlints"]} cv-wx',
+          *[f' cv-sc cv@ 3 / {i/STEAM_PUFFS:.4f} + cv-frac {STEAM_RISE} * {COFFEE_CUP[2]+.04:.3f} + {ix["CupSteam"+str(i)]} cv-wz' for i in range(STEAM_PUFFS)],
           ' cv-hr cv@ 60 * cv-mi cv@ + cv-s cv!']
     for i in range(8):
         out.append(f' cv-sc cv@ 6 / {i*.123} + cv-sin .075 * {ix["Lamplight"+str(i)]} cv-wx')
