@@ -82,12 +82,8 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
     elif n == 23:
         for fraction in (.28, .62):
             g.cylinder(x, y, z + h*fraction, w + .03, d + .03, .32, colour('#b33a37'))
-        # A lighthouse top: the gallery, a glowing lantern room and a red conical roof with a ball on it (Will, 2026-12-04: the old
-        # dark box and brown cone were "non-sensical"; the art shows only the white tower and its two red bands).
-        g.cylinder(x, y, top - .05, w + .75, d + .75, .28, stone, n=16)
-        g.cylinder(x, y, top + .23, w * .5, d * .5, 1.25, colour('#ffd98a'), emit=True, snowy=False, n=10)
-        g.cone(x, y, top + 1.48, w * .36, 1.35, colour('#b33a37'), n=10, snowy=False)
-        g.box(x, y, top + 2.8, .22, .22, .22, gold, snowy=False)
+        # No lantern, gallery or roof on top (Will, 2026-12-04: "you could just get rid of the new top, too -- it's already a very tall building"):
+        # the art shows only the white tower and its two red bands, and the tower ends flat.
     elif n == 20:
         # The windmill's conical cap (the art: a shingled cone overhanging the tapered stone tower); the sails' hub stands on its front,
         # on a short axle, at WINDMILL_HUB_DZ above the top of the tower (the generator places the sails there).

@@ -76,6 +76,7 @@ def surprise_pos(n: int):
 WIDE_EYE = (0.0, -46.0, 30.0)
 WIDE_LOOK = (0.0, 12.0, 5.0)
 DRIFT_X, DRIFT_Z, DRIFT_LOOK_X = 4.0, 1.5, 3.0        # metres
+WINDMILL_PERIOD = 10                                   # seconds a turn of the windmill's sails (it was 30: slow enough to look stuck; Will, 2026-12-04); divides 3600
 DRIFT_PX, DRIFT_PZ = 30.0, 36.0                       # periods, seconds: both divide 3600, so the director can use
                                                       # the second of the hour (exact in float32) instead of the second of the day
 CLOSE_OFFSET = (3.6, -8.2, 1.6)                       # three-quarter close-up eye, from the plaque centre (front right)

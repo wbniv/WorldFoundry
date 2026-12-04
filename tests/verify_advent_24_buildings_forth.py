@@ -100,7 +100,7 @@ def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1,
         expected = (sod % period) / period
         if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:
             bad.append(f"{tag} {name}: expected {expected}, got {got_angle}")
-    for name, period in (("WatermillWheel", 20), ("WindmillSails", 30)):
+    for name, period in (("WatermillWheel", 20), ("WindmillSails", L.WINDMILL_PERIOD)):
         got_angle = writes.get((ix[name], ids["ROTATION_B"]))
         expected = (sod % period) / period
         if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:

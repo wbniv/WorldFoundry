@@ -52,14 +52,11 @@ def test_the_windmill_gets_no_cottage_gable_and_the_sails_follow_the_hub():
     assert "pos=(x, fy-.15, z+h+buildings.WINDMILL_HUB_DZ)" in source
 
 
-def test_the_lighthouse_top_is_a_gallery_a_glowing_lantern_and_a_red_cone():
+def test_the_lighthouse_has_its_two_red_bands_and_no_new_top():
+    """Will, 2026-12-04: "you could just get rid of the new top, too -- it's already a very tall building". The art shows only the white tower and
+    its two red bands, and the tower ends flat: dress() adds the two bands and nothing above the tower."""
     calls, (x, y, z, w, d, h) = dressed(23)
     cylinders = [(a, kw) for name, a, kw in calls if name == 'cylinder']
-    assert len(cylinders) == 4                       # the two red bands, the gallery and the lantern room
-    gallery = max(cylinders[2:], key=lambda c: c[0][3])
-    lantern = min(cylinders[2:], key=lambda c: c[0][3])
-    assert gallery[0][3] > w, 'the gallery is wider than the tower'
-    assert lantern[0][3] < w and lantern[1].get('emit') is True, 'the lantern room is narrower and glows'
-    cone = [a for name, a, _ in calls if name == 'cone'][0]
-    assert cone[2] > lantern[0][2] + lantern[0][5] - 1e-9, 'the roof stands on the lantern room'
-    assert cone[3] < gallery[0][3] / 2
+    assert len(cylinders) == 2, 'the two red bands only'
+    assert all(a[2] < z + h for a, _ in cylinders), 'both bands are on the tower'
+    assert not [1 for name, _, _ in calls if name in ('cone', 'box')], 'no gallery roof, cone or ball above the tower'

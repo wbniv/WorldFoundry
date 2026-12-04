@@ -329,7 +329,7 @@ def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
     per_door.append(f"{C_SOD} av@ 43200 av-mod 43200 / INDEXOF_ROTATION_B {ix['StationHour']} write-actor-mailbox "
                     f"{C_MS} av@ 3600 av-mod 3600 / INDEXOF_ROTATION_B {ix['StationMinute']} write-actor-mailbox")
     per_door.append(f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 20 av-mod 20 / INDEXOF_ROTATION_B {ix['WatermillWheel']} write-actor-mailbox "
-                    f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then 30 av-mod 30 / INDEXOF_ROTATION_B {ix['WindmillSails']} write-actor-mailbox")
+                    f"{C_AMBIENT} av@ if {C_MS} av@ else 0 then {L.WINDMILL_PERIOD} av-mod {L.WINDMILL_PERIOD} / INDEXOF_ROTATION_B {ix['WindmillSails']} write-actor-mailbox")
     for door in L.SMOKE_DOORS:
         x, y, z = L.building_origin(door)
         w, d, h, _ = L.BODY[door]
