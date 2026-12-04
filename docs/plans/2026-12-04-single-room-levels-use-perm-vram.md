@@ -46,7 +46,7 @@ flowchart LR
    - **Room slots** are created **lazily**, the first time a room with a non-empty texture page loads, at that page's size. A one-room level therefore allocates none.
    - `--vram-slot-*` and `--vram-perm-*` stay as **upper limits** and as the defaults for levels cooked before this change. A page larger than the limit, or than the GPU's `GL_MAX_TEXTURE_SIZE`, is still a loud `FatalError`, now naming the level and the page.
 3. **The UV box.** Today texture coordinates are normalised by the VRAM box (`Display::VRAMWidth/Height` in `material.cc`'s `CalcVRAMuv`). Each slot is its own GL texture in the GL build, so the coordinates must be normalised by the **slot's** size instead. I will confirm this, and fix it if needed, as the first step, before anything else changes: a perm page bigger than the box would otherwise sample the wrong pixels.
-4. **Device limits.** Read `GL_MAX_TEXTURE_SIZE` on cast1 (Chromecast HD), the tablet and the Pixel, record it in this plan, and cap the cooked page at the smallest. 2048 is safe on all three; 4096 is to be checked.
+4. **Device limits.** Measure the maximum texture size and the texture memory each device allows, record them in this plan, and cap the cooked page at the smallest ([Maximum VRAM per device](#maximum-vram-we-can-request-per-device)).
 
 ```mermaid
 flowchart LR
@@ -73,6 +73,36 @@ sequenceDiagram
 
 **What it buys Gompa.** All of its textures (the existing atlas, the yak sheet, the flags, the skies and the three new pages) fit one 2048 × 2048 perm page. The cost is one 2048² texture, 16 MiB on the GPU and the same in CPU buffer. Today Gompa holds a 2048 × 1024 room slot (8 MiB) plus a 1024² perm slot (4 MiB) plus the other eight unused room slots. Every other clock with one room gains the same way: no empty room slots, and a perm slot no bigger than its textures.
 
+## Maximum VRAM we can request, per device
+
+Will: "also include in plan: maximum VRAM we can request per device".
+
+Two limits bound what a level can ask for, and the smaller one wins:
+
+1. **The largest single texture**, `GL_MAX_TEXTURE_SIZE`. Every slot is one GL texture, so this caps the edge of any one page (a 2048 × 2048 perm page needs 2048).
+2. **The memory the app may use for textures.** Each page costs `w × h × 4` bytes on the GPU (RGBA8) and the same again in the `PixelMap` CPU buffer, which is kept after upload. A TV with little RAM kills a Dream that grows too far.
+
+| Device | GPU (from our engine logs) | RAM (spec) | `GL_MAX_TEXTURE_SIZE` | Texture budget |
+|---|---|---|---|---|
+| cast1, Chromecast HD (Google TV) | Mali‑G31, OpenGL ES 3.2 | 1.5 GB | to measure | to measure |
+| Lenovo Tab P11 Pro (TB‑J706F) | Adreno (Snapdragon 730G) | 4–6 GB | to measure | to measure |
+| Pixel 8 Pro | Mali‑G715 | 12 GB | to measure | to measure |
+
+No numbers go in the table from memory. They are measured in phase 4:
+
+- **Texture size.** The engine logs `GL_MAX_TEXTURE_SIZE` (and `GL_MAX_RENDERBUFFER_SIZE`) once at start-up, beside the `GL_RENDERER` line it already prints. A coordinator `check` job on each device reads the log.
+- **Memory.** The Dream host logs Android's view of the app at start-up: `ActivityManager.getMemoryClass()`, `getLargeMemoryClass()`, `isLowRamDevice()`, and `MemTotal`/`MemAvailable` from `/proc/meminfo`.
+- **A probe level.** A test-only level allocates and uploads 2048 × 2048 pages one at a time, logging PSS and `glGetError` after each. It stops at the first `GL_OUT_OF_MEMORY`, at a PSS ceiling of 60 % of the memory class, or at 16 pages. It runs once per device on the coordinator, under `record` so the logcat survives an app death. The last good count × 32 MiB (GPU + CPU) is that device's measured texture ceiling.
+
+**The rule that comes out of it:**
+
+- **Per-page cap.** The page edge a cook may produce is the smallest `GL_MAX_TEXTURE_SIZE` among the devices a pack targets. The Clocks pack targets cast1, the tablet and the Pixel.
+- **Per-level budget.** A level's total texture memory (perm page plus any room pages, × 2 for the CPU copy) stays under **half** of the smallest measured ceiling, which leaves room for the rest of the app.
+- **Checks.** textile-rs warns when a cook breaks either limit. A test fails when a level in a pack's roster does.
+- **At run time.** The engine reads the device's own `GL_MAX_TEXTURE_SIZE` at start. A page larger than it is a `FatalError` that names the level, the page and the limit, never a silent downscale (house rule: fail loud).
+
+**What is expected for Gompa:** one 2048 × 2048 perm page, 32 MiB with its CPU copy. If cast1's ceiling turns out lower than about 64 MiB, the texture plan's fallback applies: the textures go in at half size.
+
 ## Compatibility and risk
 
 - **Multi-room levels** (the moon, SMB, the older games) keep their room pages and their slots, which are now created lazily at their pages' sizes. The moon's 3 × 3 streaming ring still creates its nine slots, once its rooms load.
@@ -95,7 +125,7 @@ flowchart LR
 1. **UV normalisation.** Read `CalcVRAMuv` and its callers. Write a desktop test: a level whose perm page is larger than the VRAM box samples named test colours correctly.
 2. **Engine.** `VideoMemory` keeps limits and creates slots on demand at a page's size, freeing them at level unload. `AssetSlot` passes the page size it read. Unit tests in the engine's test suite: one-room level, multi-room level, level switch.
 3. **textile-rs.** Single-room levels pack everything into the perm page (`textile.flags` can force either way). `cargo test`, plus a cooked Gompa that shows no `Room0.tga` and a 2048 × 2048 `Perm.tga`.
-4. **Devices.** `GL_MAX_TEXTURE_SIZE` from each device's engine log. Then the full Clocks pack on cast1: every clock loads, including from the chooser, switching back and forth. Record PSS and fps against today's (gompa17 record: 15.2 ms at the defaults).
+4. **Devices.** Log `GL_MAX_TEXTURE_SIZE` and Android's memory class at start-up; run the probe level on cast1, the tablet and the Pixel; fill in the table and the rule. Then the full Clocks pack on cast1: every clock loads, including from the chooser, switching back and forth. Record PSS and fps against today's (gompa17 record: 15.2 ms at the defaults).
 5. **Gompa.** Hand back to the texture plan: three extra pages, all in the perm page.
 
 ## Verification
@@ -104,6 +134,7 @@ flowchart LR
 2. `cargo test --manifest-path wftools/textile-rs/Cargo.toml`, and a one-room cook writes only `Perm.tga`.
 3. Desktop: the moon (multi-room, streaming) and every clock render as before (captures compared with today's). Gompa with its old textures in the perm page is identical to gompa17.
 4. cast1: the whole Clocks pack loads and switches clocks from the chooser 10 times without a `FatalError`. PSS and fps are recorded and are no worse than today.
+5. The per-device table is filled from measurements, the probe's logs are kept, and textile-rs warns on a page over the cap.
 
 ## Files
 
