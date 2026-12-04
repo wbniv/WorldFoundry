@@ -222,6 +222,11 @@ the scene captures. The samples ranged from 7.37 to 60.06 engine FPS; a
 20-minute capture gap means this evidence does not prove a continuous shuffle.
 The slowest window straddled a transition; four windows after the load marker
 for Cuckoo Village measured 20.10–23.49 engine FPS on cast1.
+A subsequent 580-second instrumented run recorded seven further transitions,
+including a non-repeating shuffle boundary, with 91 isolated five-second
+engine FPS windows (J‑88132683dd0a). Its previously installed APK still needs
+restoration; the exact artifact is unavailable. See the sweep record for the
+hash, timing method and limits.
 On cast1, the original chooser could not reach the interval controls with a
 remote. The shared chooser focus fix passed increase, decrease and return to
 the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).

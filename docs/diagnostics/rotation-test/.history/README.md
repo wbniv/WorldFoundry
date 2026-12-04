@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8f2f5c48f) | Record Aquarium queue resume and transitions |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e39ccd02b) | Check rotation timers in screensaver APKs |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/0c21197db) | Record clock capture gap |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/4ad2e5b72) | Attribute Dream FPS windows to clocks |
@@ -16,6 +17,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+8f2f5c48f	author	Will Norris
+8f2f5c48f	added	9
+8f2f5c48f	deleted	0
+8f2f5c48f	files	1
 e39ccd02b	author	Will Norris
 e39ccd02b	added	11
 e39ccd02b	deleted	0
