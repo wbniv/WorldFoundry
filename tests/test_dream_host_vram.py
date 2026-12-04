@@ -32,12 +32,9 @@ def host_argv():
     return argv, int(counts.group(1)), int(counts.group(2))
 
 
-# cast1's measured limits are every app's default (2026-12-04,
-# docs/plans/2026-12-04-single-room-levels-use-perm-vram.md "Measured on cast1"): pages up to 8192
-# (GL_MAX_TEXTURE_SIZE 16383) and a 2048 x 2048 perm page, 16 MiB, the per-level budget once the
-# CPU copy is freed. The room slot is not raised: a level cooked without 'VRPG' makes every declared
-# room slot at that size.
-CAST1_LIMITS = {'width': '8192', 'height': '8192', 'perm-width': '2048', 'perm-height': '2048'}
+# Page-size ceilings use cast1's largest tested power-of-two edge. Actual
+# allocation follows each level's page size; its art has a separate memory budget.
+CAST1_LIMITS = {'width': '8192', 'height': '8192', 'perm-width': '8192', 'perm-height': '8192'}
 ENGINE_DEFAULTS = {
     'width': (ROOT / 'wfsource/source/gfx/display.cc', r'int Display::VRAMWidth\s*=\s*(\d+);'),
     'height': (ROOT / 'wfsource/source/gfx/display.cc', r'int Display::VRAMHeight\s*=\s*(\d+);'),
@@ -63,8 +60,8 @@ def test_dream_host_argument_lists_for_a_level_and_for_the_menu():
     """docs/plans/2026-11-21-tide-harbour-clock.md: nativeRun(-1) leaves out the positional level so a
     shell-menu.fth bundle shows the chooser; any other index is the last argument, every flag kept."""
     argv, menu_argc, level_argc = host_argv()
-    flags = ['wf_dream', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=2048',
-             '--vram-perm-height=2048', '--vram-width=8192', '--vram-height=8192']
+    flags = ['wf_dream', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=8192',
+             '--vram-perm-height=8192', '--vram-width=8192', '--vram-height=8192']
     # No --no-fps: the counter follows each level's Show framerate (default On since 2026-12-04).
     assert '--no-fps' not in argv
     assert argv == flags + ['0'], argv              # '0' stands for the formatted level index

@@ -650,12 +650,11 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         std::snprintf(arg1, sizeof arg1, "%d", int(level));
         char slotWidth[] = "--vram-slot-width=1024";
         char slotHeight[] = "--vram-slot-height=1024";
-        // Limits measured on cast1 (docs/plans/2026-12-04-single-room-levels-use-perm-vram.md): a 2048 x 2048
-        // perm page (16 MiB, the per-level budget with no CPU copy) and pages up to 8192 (GL_MAX_TEXTURE_SIZE
-        // 16383). The room slot stays 1024 x 1024, the aquarium app's: a level cooked without 'VRPG' creates
-        // every declared room slot at that size. tests/test_dream_host_vram.py keeps them in step.
-        char permWidth[] = "--vram-perm-width=2048";
-        char permHeight[] = "--vram-perm-height=2048";
+        // Page-size ceilings, not allocations: each level uses its actual page size.
+        // 8192 is cast1's largest tested power-of-two edge; art sizes have their own
+        // memory budget. Room-slot defaults remain unchanged for levels without VRPG.
+        char permWidth[] = "--vram-perm-width=8192";
+        char permHeight[] = "--vram-perm-height=8192";
         char vramWidth[] = "--vram-width=8192";
         char vramHeight[] = "--vram-height=8192";
         // No --no-fps: Show framerate defaults to On (2026-12-04), so a level's own setting decides,

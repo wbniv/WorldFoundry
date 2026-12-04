@@ -1017,3 +1017,11 @@ index 5abcfd298..4912c6280 100755
 - `android/screensaver/src/clocks/assets/wf_args.txt` and `wflevels/aquarium-wf_args.txt`: no longer sizes forced on every level, but **per-device upper limits**, set from the measured maximums ([Maximum VRAM per device](#maximum-vram-we-can-request-per-device)).
 - `docs/howto/combine-levels-chooser-and-screensaver-launch.md`, `docs/howto/cuckoo-clock-village.md`, `docs/level-building.md`: the HOWTO updates listed under [HOWTO updates](#howto-updates).
 - The engine's tests, `tests/test_dream_host_vram.py`, and a new one-room cook test.
+
+## Review correction: permanent-page ceiling (2026-12-05)
+
+Will approved an 8192 × 8192 permanent-page default limit, matching the general
+page ceiling. Engine and Dream host now use that limit. Allocation still uses
+the actual cooked page dimensions and checks the device limit. The earlier
+2048 × 2048 value mixed Gompa's art memory budget with the engine's permitted
+page dimensions. This correction does not resize or recook Gompa's textures.

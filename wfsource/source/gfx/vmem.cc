@@ -35,11 +35,11 @@
 #if !defined(VIDEO_MEMORY_IN_ONE_PIXELMAP)
 int VideoMemory::VRAMPaletteWidth    = 256;
 int VideoMemory::VRAMPaletteHeight   = 8;
-// A limit: the perm slot takes its page's size. 2048² RGBA8 is 16 MiB, cast1's
-// per-level texture budget once the CPU copy is freed. The room-slot default
-// stays 256²: a level cooked without 'VRPG' creates its slots at that size.
-int VideoMemory::VRAMPermanentWidth  = 2048;
-int VideoMemory::VRAMPermanentHeight = 2048;
+// Page-size ceilings: allocate only the level's actual page dimensions.
+// 8192 is cast1's largest tested power-of-two edge; the device limit is
+// checked separately. The level's texture memory budget determines its art size.
+int VideoMemory::VRAMPermanentWidth  = 8192;
+int VideoMemory::VRAMPermanentHeight = 8192;
 int VideoMemory::VRAMTransientWidth  = 256;
 int VideoMemory::VRAMTransientHeight = 256;
 #endif
