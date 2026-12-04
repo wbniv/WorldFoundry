@@ -1,0 +1,18 @@
+memory: getMemoryClass=128 MB getLargeMemoryClass=256 MB isLowRamDevice=0
+memory: dalvik.vm.heapgrowthlimit=128m dalvik.vm.heapsize=256m ro.config.low_ram= ro.product.model=Chromecast HD
+memory: MemTotal=1439364 kB MemAvailable=518820 kB
+[276444.959098] (Thread-3) Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+[276444.970731] (Thread-3) Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+gl: vendor=ARM renderer=Mali-G31 version=OpenGL ES 3.2 v1.r47p0-01eac0.d11afc3fbb435b14fc71a93974557794
+gl: GL_MAX_TEXTURE_SIZE=16383 GL_MAX_RENDERBUFFER_SIZE=16383
+page: edge=2048 mib_each=16 (GPU) + 16 (CPU copy) baseline_pss_kb=27217 pss_cap_kb=78643 (60 % of the memory class)
+page: n=1 error=GL_NO_ERROR pss_kb=44269 (+17052) rss_kb=99852 avail_kb=465668
+page: n=2 error=GL_NO_ERROR pss_kb=60673 (+33456) rss_kb=116256 avail_kb=432404
+page: n=3 error=GL_NO_ERROR pss_kb=77073 (+49856) rss_kb=132656 avail_kb=399392
+page: n=4 error=GL_NO_ERROR pss_kb=93461 (+66244) rss_kb=149044 avail_kb=369888
+result: max_texture=16383 pages=4 stop=pss-cap ceiling_mib=128 memory_class=128 low_ram=0
+single: edge=1024 mib=4 error=GL_NO_ERROR pss_kb=93465->93483 avail_kb=367888
+single: edge=2048 mib=16 error=GL_NO_ERROR pss_kb=93483->93487 avail_kb=368896
+single: edge=4096 mib=64 error=GL_NO_ERROR pss_kb=93487->44323 avail_kb=415020
+single: edge=8192 mib=256 error=GL_NO_ERROR pss_kb=44323->29929 avail_kb=284560
+single: largest=8192

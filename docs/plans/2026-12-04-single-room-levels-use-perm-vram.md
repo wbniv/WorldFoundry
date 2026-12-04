@@ -1,6 +1,6 @@
 # Engine: a level with one room keeps its textures in the permanent page
 
-**Status: phases 2–3 built and tested on branch `perm-vram` (not pushed), 2026‑12‑04; stopped at the size check.** The core engine + cook diff is about 275 changed code lines (engine +103/−40, textile-rs +74/−15, the `VRPG` writer +43), over the ~150 this plan set as the sign of drift, so it waits for review before anything is pushed (see [Size check](#size-check-2026-12-04)). Phase 6 is partly done on the same branch (default On, holders and capabilities regenerated, HOWTOs, `--no-fps` removed pending Will's call); the per-level inventory is done (every level of both packs already carries the sheet; Minute Machine and Cuckoo Village gained capabilities files; see [Inventory](#inventory-2026-12-04)); phase 4 is not started. Will, on the preallocation design: "sounds perfect!"
+**Status: phases 2–3 built and tested on branch `perm-vram` (not pushed), 2026‑12‑04; stopped at the size check.** The core engine + cook diff is about 275 changed code lines (engine +103/−40, textile-rs +74/−15, the `VRPG` writer +43), over the ~150 this plan set as the sign of drift, so it waits for review before anything is pushed (see [Size check](#size-check-2026-12-04)). Phase 6 is partly done on the same branch (default On, holders and capabilities regenerated, HOWTOs, `--no-fps` removed pending Will's call); the per-level inventory is done (every level of both packs already carries the sheet; Minute Machine and Cuckoo Village gained capabilities files; see [Inventory](#inventory-2026-12-04)); phase 4 has cast1 measured (2026‑12‑04: `GL_MAX_TEXTURE_SIZE` 16383, four 2048 × 2048 pages with no GL error; the budget depends on a reading Will must choose, see [Measured on cast1](#measured-on-cast1-2026-12-04)); the tablet and the Pixel were offline. Will, on the preallocation design: "sounds perfect!"
 
 Will, 2026‑12‑04, on the Gompa texture plan's ask for a 2048 × 2048 room page: "so we need an engine change :-O. For levels with only 1 room, we can allocate only the PERM VRAM and none of the rooms' VRAM."
 
@@ -167,15 +167,43 @@ Two limits bound what a level can ask for, and the smaller one wins:
 
 | Device | GPU (from our engine logs) | RAM (spec) | `GL_MAX_TEXTURE_SIZE` | Texture budget |
 |---|---|---|---|---|
-| cast1, Chromecast HD (Google TV) | Mali‑G31, OpenGL ES 3.2 | 1.5 GB | to measure | to measure |
-| Lenovo Tab P11 Pro (TB‑J706F) | Adreno (Snapdragon 730G) | 4–6 GB | to measure | to measure |
-| Pixel 8 Pro | Mali‑G715 | 12 GB | to measure | to measure |
+| cast1, Chromecast HD (Google TV) | Mali‑G31, OpenGL ES 3.2 v1.r47p0 | 1.5 GB (MemTotal 1,439,364 kB) | **16383** measured; largest power-of-two texture that uploaded: 8192 × 8192 | 4 pages of 2048 × 2048 kept with no GL error, stopped by the PSS cap; ceiling **128 MiB** or **32 MiB** depending on what PSS counts (see [Measured on cast1](#measured-on-cast1-2026-12-04)); Will to choose |
+| Lenovo Tab P11 Pro (TB‑J706F) | Adreno (Snapdragon 730G) | 4–6 GB | not measured: offline 2026‑12‑04 | not measured: offline |
+| Pixel 8 Pro | Mali‑G715 | 12 GB | not measured: offline 2026‑12‑04 | not measured: offline |
 
 No numbers go in the table from memory. They are measured in phase 4:
 
 - **Texture size.** The engine logs `GL_MAX_TEXTURE_SIZE` (and `GL_MAX_RENDERBUFFER_SIZE`) once at start-up, beside the `GL_RENDERER` line it already prints. A coordinator `check` job on each device reads the log.
 - **Memory.** The Dream host logs Android's view of the app at start-up: `ActivityManager.getMemoryClass()`, `getLargeMemoryClass()`, `isLowRamDevice()`, and `MemTotal`/`MemAvailable` from `/proc/meminfo`.
 - **A probe level.** A test-only level allocates and uploads 2048 × 2048 pages one at a time, logging PSS and `glGetError` after each. It stops at the first `GL_OUT_OF_MEMORY`, at a PSS ceiling of 60 % of the memory class, or at 16 pages. It runs once per device on the coordinator, under `record` so the logcat survives an app death. The last good count × 32 MiB (GPU + CPU) is that device's measured texture ceiling.
+
+### Measured on cast1, 2026‑12‑04
+
+**How.** The probe became a test in the WF Native Tests app (`gl-vram-probe`, [`android/native-tests/gl_vram_probe.cc`](../../android/native-tests/gl_vram_probe.cc)), not a level. That app has its own package (`org.worldfoundry.nativetests`), so cast1's Clocks app and its Gompa setting were never touched. It runs as an ordinary coordinator `check`, whose evidence is the app's own `wf.log`, flushed line by line, so a death would still leave the last page that worked. Coordinator job `J‑5b7a652fb450`, APK sha256 `05c5d917…`, armeabi‑v7a (the ABI the engine runs on cast1). Raw output and summary: [`docs/diagnostics/perm-vram-cast1-2026-12-04/`](../diagnostics/perm-vram-cast1-2026-12-04/). The engine logs `GL_MAX_TEXTURE_SIZE` from `VideoMemory` (it prints no `GL_RENDERER` line on this branch, so the probe prints the renderer itself), and the Dream host now logs the memory class and `ro.config.low_ram` at each run.
+
+| Measure | cast1 |
+|---|---|
+| `GL_MAX_TEXTURE_SIZE` / `GL_MAX_RENDERBUFFER_SIZE` | 16383 / 16383 (not a power of two: the driver's own value) |
+| Largest single texture that uploaded, was sampled and finished | 8192 × 8192 (256 MiB), `GL_NO_ERROR`; 16384 is over the limit and was not tried |
+| `getMemoryClass` / `getLargeMemoryClass` | 128 MB / 256 MB (`dalvik.vm.heapgrowthlimit=128m`, `heapsize=256m`) |
+| `isLowRamDevice` | false (`ro.config.low_ram` unset) |
+| MemAvailable at the start | 518,820 kB |
+| 2048 × 2048 pages kept (each + 16 MiB CPU copy) | 4, every one `GL_NO_ERROR`; stopped by the PSS cap (78,643 kB = 60 % of 128 MB), never by `GL_OUT_OF_MEMORY` |
+| Cost per page | smaps PSS +16.4 MiB per page (the CPU copy only); MemAvailable −32 MiB per page (CPU copy + texture) |
+| Low-memory kills during the run | none in the job's logcat |
+
+Per page, from the log: PSS 44,269 / 60,673 / 77,073 / 93,461 kB (baseline 27,217); MemAvailable 465,668 / 432,404 / 399,392 / 369,888 kB.
+
+**The texture memory does not show in the PSS the probe read.** `/proc/self/smaps_rollup` grew 16.4 MiB a page, exactly the CPU copy, while MemAvailable fell 32 MiB a page. Mali's texture memory is reported to Android through memtrack (the `GL mtrack` row of `dumpsys meminfo`), which the app cannot read for itself. So the plan's rule gives two answers from the same run:
+
+| What "PSS" counts | Pages under the cap | Ceiling (× 32 MiB) | Per-level budget (half) |
+|---|---|---|---|
+| smaps PSS, as the probe measured (CPU copies only) | 4 (the 4th crossed it) | 128 MiB | 64 MiB |
+| smaps PSS + the texture memory, as `dumpsys meminfo` TOTAL counts it | 1 (the 2nd crosses it: 60,673 + 32,768 kB) | 32 MiB | 16 MiB |
+
+**And the cap is a policy, not a limit the device showed.** The memory class is the Java heap's limit; native and GL memory are not bound by it, and the probe saw no GL error, no kill, and 370 MB still available after four pages. The Clocks app itself already runs above 60 % of 128 MB on cast1: Gompa at 109–127 MB PSS ([gompa layout plan](2026-12-03-gompa-layout-and-paths.md)), the lava lamp at 73–75 MB. Applied to the real app rather than to the probe's 27 MB baseline, the rule would leave no budget at all.
+
+**Open for Will:** which ceiling defines the budget. Under the first reading Gompa's one 2048 × 2048 perm page (32 MiB with its copy) fits; under the second it does not, and the texture plan's half-size fallback applies. A ceiling based on what the device tolerates (MemAvailable, or a probe run past the cap until `GL_OUT_OF_MEMORY` or a kill) would be a new rule, not this plan's. Until it is chosen, the default VRAM limits stay as they are.
 
 **The rule that comes out of it:**
 
@@ -184,7 +212,7 @@ No numbers go in the table from memory. They are measured in phase 4:
 - **Checks.** textile-rs warns when a cook breaks either limit. A test fails when a level in a pack's roster does.
 - **At run time.** The engine reads the device's own `GL_MAX_TEXTURE_SIZE` at start. A page larger than it is a `FatalError` that names the level, the page and the limit, never a silent downscale (house rule: fail loud).
 
-**What is expected for Gompa:** one 2048 × 2048 perm page, 32 MiB with its CPU copy. If cast1's ceiling turns out lower than about 64 MiB, the texture plan's fallback applies: the textures go in at half size.
+**What is expected for Gompa:** one 2048 × 2048 perm page, 32 MiB with its CPU copy. If cast1's ceiling turns out lower than about 64 MiB, the texture plan's fallback applies: the textures go in at half size. Measured: 128 MiB or 32 MiB, by the reading above; the per-page cap from cast1 alone is 8192 (16383 is not a power of two), and the pack-wide cap waits for the tablet and the Pixel.
 
 ## Compatibility and risk
 
