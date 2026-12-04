@@ -110,6 +110,10 @@ screensaver and idle timeout to their previous values.
   37.42, 29.51, 30.56 and 30.83 ms respectively. The transition window also
   includes the outgoing scene and cannot be attributed to Cuckoo alone; the
   excerpts do not identify every other sampled level.
+  Other windows wholly after recorded loads identify Dutch Cuckoo Village
+  (29.96–37.98 FPS in round 0 and 30.42–33.85 in round 7), Train Loops
+  (59.73–59.96 in round 3), and one Lantern Bridge window (29.57 in round 5).
+  These indices were checked against the test APK's bundled manifest.
   The first frame of each visibly different scene, by round and frame, is
   00-00, 00-04, 01-00, 01-02, 01-05, 02-01, 02-04, 03-00, 03-03, 04-00,
   04-02, 04-05, 05-01, 05-04, 06-01, 06-04, 07-00, 07-03, 08-00, 08-02,
