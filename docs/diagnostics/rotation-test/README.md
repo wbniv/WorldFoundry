@@ -95,8 +95,23 @@ screensaver and idle timeout to their previous values.
   not prove that no reload occurred. J‑4f8d7465ead6 restored Random.
 - Pinned Clocks stayed on Cloudgate Gompa with moving camera and snow for
   171 seconds in J‑72e9a925151c (frames 004 and 011); frame 015 shows Home
-  after dismissal. Stills alone do not exclude a same-level reload. Cast1
-  Clocks FPS profiles and the one-entry fixture check remain in progress.
+  after dismissal. Stills alone do not exclude a same-level reload.
+- A one-entry Clocks fixture held Minute Machine for 136 seconds, with
+  animation visible in J‑6e96454f8a9e frames 005 and 011. J‑87c1f797f4f9
+  restored the corrected APK. Stills alone do not rule out a same-level
+  reload; the one-entry queue test also passes and the Dream only enables
+  timed rotation for catalogs with more than one entry.
+- The original TV chooser trapped directional focus in the level list, so the
+  interval buttons could not be reached. A shared Android chooser fix was
+  tested on cast1 using APKs that differ from the corrected test builds only
+  in `classes.dex` and signing metadata. In both Clocks J‑a8e2afbfcbc2 and
+  Aquarium J‑4ca813b3abe9, Up reached the plus button, Center changed the
+  interval from one to two minutes, Left and Center restored one minute, and
+  Down returned focus to the first row. Frames 002, 004 and 006 in the
+  respective `cast1-*-tv-settings/` directories document those steps.
+  The shared chooser's Java model checks passed (72 checks); the metadata
+  suite had 11 passes and one failure because the separately developed Advent
+  flavor declares `@xml/advent_dream` instead of the test's `@xml/dream`.
 
 The lowest Aquarium readings were 19.0 FPS (Planted Urchin), 19.8 (Thai Reef
 Anime), 21.2 (Sea Stars) and 22.0 (Thai Reef). These correspond to roughly
@@ -150,3 +165,10 @@ not measurements from the cast1 rotation.
 Cuckoo Village measured 60.10 FPS / 16.53 ms p95, with 1.16% missed refreshes
 in the same 30-second window (J‑1c2ad2d62fc7,
 `tablet-cuckoo-profile/`).
+
+The same 30-second one-level launcher profiles on cast1 measured Cloudgate
+Gompa at 30.00 FPS / 33.37 ms p95 (J‑b9b4697463ed), Cuckoo Village at
+29.97 FPS / 33.37 ms p95 (J‑d3f54d9997bf), and Lantern Bridge at 57.98 FPS /
+16.68 ms p95 (J‑06d71e4ce174). These are separate from the Dream rotation,
+using a test APK with only the existing frame-profile switch added. The
+corrected Clocks APK was restored and verified by J‑06fc50e488b6.

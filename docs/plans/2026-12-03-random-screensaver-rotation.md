@@ -201,26 +201,32 @@ exact saved queue position. Corrected Aquarium returned to Jellyfish after
 Home and a delayed idle restart (J‑f17473072f20 and J‑034993b63353).
 On cast1, pinned Aquarium stayed on Clownfish and pinned Clocks stayed on
 Cloudgate Gompa for over two minutes. A single-entry Aquarium test fixture
-also displayed moving Clownfish for over two minutes; stills alone do not
-exclude a same-level reload.
+also displayed moving Clownfish for over two minutes. A single-entry Clocks
+fixture displayed animated Minute Machine for over two minutes; stills alone
+do not exclude a same-level reload in either case.
 Touch settings were exercised for both packs on Pixel and tablet. Four
 30-second cast1 Aquarium profiles confirmed 19.58–22.13 FPS for the lowest
-sampled tanks; render CPU time was the largest measured component. Details,
+sampled tanks; render CPU time was the largest measured component. Separate
+cast1 one-level launcher profiles measured Clocks at 29.97–57.98 FPS across
+three sampled levels. Details,
 limitations and evidence are in the [sweep record](../../diagnostics/rotation-test/README.md).
+On cast1, the original chooser could not reach the interval controls with a
+remote. The shared chooser focus fix passed increase, decrease and return to
+the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).
 Cast1's earlier temporary Aquarium FPS,
 selected screensaver and idle timeout were restored by jobs
 J‑32e51501b2fe, J‑bfef08a2e157 and J‑d49e3d70bcf7, respectively. The
 subsequent tests temporarily set the Clocks interval and idle timeout to one
-minute; restore their prior values of 11 and 10 minutes when finished. Saved
-values take precedence over the one-minute default.
+minute; J‑17a8e395bbf8 and J‑f981399cd977 restored their prior values of 11
+and 10 minutes, and J‑62cf0257b273 restored the pinned Gompa choice.
+Saved values take precedence over the one-minute default.
 
 ### Pending verification
 
 - Verify a complete 18-clock shuffle and its boundary, and the exact persisted
-  queue position on interruption. Capture cast1 Clocks FPS; the tablet profiles
-  are separate one-level measurements.
-- Finish the Clocks single-entry check, check TV settings, and verify
-  no same-level reload in the Aquarium single-entry case. Check subsequent
+  queue position on interruption. Capture FPS during the Clocks Dream rotation;
+  the existing profiles are separate one-level measurements.
+- Verify no same-level reload in either single-entry case. Check subsequent
   Aquarium queue order after its observed same-tank resume.
 - Complete the queued cast2 installs after recovery and verify the builds there.
 - Investigate the confirmed low cast1 Aquarium frame rates if performance work
