@@ -422,6 +422,8 @@ def test_the_overshot_wheel_is_fed_by_its_flume_and_the_fall_is_tall():
     wheel = scene.models["WaterWheel"][0]
     rim = [math.hypot(v[0], v[2]) for v in wheel.vertices]
     assert max(rim) >= r + .2 and sum(1 for c in wheel.colors if c == "wood") >= 16 + 16
-    # +b about y carries the east side (+x) down: the side under the pour must go down
+    # In the engine a +b turn lifts the wheel's east side (+x): Will saw the +b wheel turn backwards under its pour on cast1
+    # (2026-12-04). So the side under the pour goes down when the turn is -b for an east pour, +b for a west one.
     b0, b1 = (tl.frame(10, 4, s_)[0]["WaterWheel", "b"] for s_ in (40.0, 41.0))
-    assert -side * math.sin((b1 - b0) * math.tau) < 0, "the side under the pour must move down"
+    assert side * (b1 - b0) < 0, "the side under the pour must move down"
+    assert tl.frame(10, 4, 40.0)[0]["MillWheel", "b"] == b0, "the prayer drum on the axle turns with the wheel"

@@ -639,7 +639,8 @@ def waterfall(t):
                     (cx + .02, yb - .005, f['z0'] - .3)], 'foam')
     # The overshot water wheel (Will, 2026-12-04: D1 = A): a timber flume takes water from the fall's east edge and
     # carries it over the wheel's top, pouring onto the buckets just past the top, on the far side, so that side
-    # descends: the director's +b turn carries the east side down. The wheel stands on its trestle on the crag below.
+    # descends: the director's -b turn carries the east side down (in the engine +b lifts it, as Will saw on cast1).
+    # The wheel stands on its trestle on the crag below.
     cx, cy, cz, r = L.WATERWHEEL
     wh = t.mesh('WaterWheel', (cx, cy, cz))
     seg, ri, depth = 16, r - .3, .45
