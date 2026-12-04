@@ -70,6 +70,10 @@ def test_waterfall_has_a_stable_lip_and_separate_depth_layers():
     depths = [scene.models[f'Fall{i}'][0].vertices[0][1] for i in range(layout.FALL_GROUPS)]
     assert len(set(depths)) == layout.FALL_GROUPS
     assert max(depths) < min(v[1] for v in lip.vertices)
+    ledge = scene.models['WaterfallLedge'][0]       # the foam lip over the ledge stands in front of the streaks and hides their top edge
+    assert min(v[1] for v in ledge.vertices) < min(depths)
+    assert max(v[2] for v in ledge.vertices) > layout.FALL['z0']
+    assert 'FallSheet0' in scene.models and 'FallSheet1' in scene.models
 
 
 def test_the_director_matches_the_reference_model_in_the_real_vm():
@@ -337,3 +341,19 @@ def test_the_cooked_atlas_keeps_every_flag_index_in_place():
     r0, c0 = hits[0]
     for r in range(flagtex.H):
         assert [index(p) for p in rows[r0 + r][c0:c0 + flagtex.W]] == [int(v) for v in want[r]], r
+
+
+def test_the_waterfall_streaks_are_invisible_where_they_wrap():
+    """A streak group falls one spacing and wraps back to the top; at the wrap its opacity is zero, so the new segment
+    fades in under the foam lip and never pops (Will, 2026-12-04: "waterfall jumpy at the top")."""
+    L, tl = level_modules.load("monastery_village", "layout", "timeline")
+    for name, period, spacing, phase in ([(f"Fall{g}", L.FALL_PERIOD, 2.4, g / L.FALL_GROUPS) for g in range(L.FALL_GROUPS)]
+                                         + [("FallSheet1", L.FALL_SHEET_PERIOD, 2.0, .5)]):
+        t_wrap = (1 - phase) * period                  # when the group's fraction passes 1 and wraps to 0
+        for dt in (-.005, .005):
+            w = tl.frame(12, 0, 0 + t_wrap + dt)[0]
+            assert w[name, 3051] < .03, f"{name} is {w[name, 3051]:.2f} opaque {dt:+} s from its wrap"
+        mid = tl.frame(12, 0, 0 + t_wrap - period * .35)[0]
+        assert mid[name, 3051] > .3 * L.FALL_OPACITY, f"{name} should be plainly visible mid-fall"
+        assert -spacing <= mid[name, "z"] <= 0
+

@@ -592,18 +592,35 @@ def waterfall(t):
               (f['x'] + f['w']/2, f['y'] + .04, f['z0']),
               (f['x'] + f['w']/2, f['y'] + .04, f['z0'] - 2.4),
               (f['x'] - f['w']/2, f['y'] + .04, f['z0'] - 2.4)], 'water')
+    x0, x1 = f['x'] - f['w'] / 2, f['x'] + f['w'] / 2
+    # The water spills over a rounded foam lip, so the top of the streaks and sheets is never a bare edge.
+    ledge = t.mesh('WaterfallLedge')
+    ledge.box((x0 - .12, f['y'] - .12, f['z0'] - .3), (x1 + .12, f['y'] + .04, f['z0'] + .06), 'foam')
+    # One continuous translucent sheet under the streaks: the water reads as a single curtain, not separate streams.
+    base = t.mesh('FallSheet0')
+    base.face([(x0 - .05, f['y'] - .005, f['z0'] - .3), (x1 + .05, f['y'] - .005, f['z0'] - .3),
+               (x1 + .05, f['y'] - .005, f['z1'] - .5), (x0 - .05, f['y'] - .005, f['z1'] - .5)], 'water')
+    ncol = 7
     for g in range(L.FALL_GROUPS):
         m = t.mesh(f'Fall{g}', visibility=1)
         spacing, height = 2.4, 1.5
-        layer_y = f['y'] - .01 * (g + 1)
-        for col in range(9):
-            x = f['x'] - f['w'] / 2 + f['w'] * (col + .5) / 9 + (.05 if col % 2 else -.05)
+        layer_y = f['y'] - .01 * (g + 1) - .02
+        for col in range(ncol):
+            # each group is shifted across the curtain, and the streaks are wide enough to overlap: no gaps between them
+            x = x0 + f['w'] * (col + .5) / ncol + (g - 1) * .09
             z = f['z0']
             k = col % 3
             while z - height > f['z1'] - 2.4:
-                m.face([(x - .08, layer_y, z), (x + .08, layer_y, z), (x + .08, layer_y, z - height + k * .2),
-                        (x - .08, layer_y, z - height + k * .2)], 'foam' if col % 2 else 'water')
+                m.face([(x - .14, layer_y, z), (x + .14, layer_y, z), (x + .14, layer_y, z - height + k * .2),
+                        (x - .14, layer_y, z - height + k * .2)], 'foam' if col % 2 else 'water')
                 z -= spacing
+    # A translucent sheet of foam bands falls in front of the streaks and softens them (Will: "add some alpha sheets on top").
+    front = t.mesh('FallSheet1')
+    z = f['z0']
+    while z - 1.0 > f['z1'] - 2.0:
+        front.face([(x0 - .03, f['y'] - .09, z), (x1 + .03, f['y'] - .09, z),
+                    (x1 + .03, f['y'] - .09, z - 1.0), (x0 - .03, f['y'] - .09, z - 1.0)], 'foam')
+        z -= 2.0
     cx, cy, cz, r = L.WATERWHEEL
     wh = t.mesh('WaterWheel', (cx, cy, cz))
     sides = 12

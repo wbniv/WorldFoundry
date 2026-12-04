@@ -129,8 +129,10 @@ def compare(tag, got, want, ids, ix, bad, worst):
         have = writes[key]
         if axis in ("a", "b", "c"):
             d, kind, lim = abs((have - value + .5) % 1.0 - .5), "rot", 2e-4
-        elif name.startswith("Fall"):                             # a sawtooth whose period is the streak pattern: a wrap is no jump
+        elif name.startswith("Fall") and axis != 3051:        # a sawtooth whose period is the streak pattern: a wrap is no jump
             d, kind, lim = abs((have - value + 1.2) % 2.4 - 1.2), "pos", 2e-3
+        elif name.startswith("Fall") and axis == 3051:             # an opacity: the steep fade-in turns the float32 clock's ulp into 3e-3 of alpha, under one 8-bit step (4e-3)
+            d, kind, lim = abs(have - value), "alpha", 5e-3
         else:
             # A float32 clock second (ulp 6e-5 s near 900) and float32 coefficients: 2 mm is the most a correct
             # director can differ from the float64 model here; the camera's fastest is 2.5 m/s.
@@ -146,7 +148,7 @@ def compare(tag, got, want, ids, ix, bad, worst):
 def run(tmp: Path):
     ids, ix = build(tmp)
     host = Host(tmp, ids, ix)
-    bad, worst, count = [], {"pos": 0.0, "rot": 0.0}, 0
+    bad, worst, count = [], {"pos": 0.0, "rot": 0.0, "alpha": 0.0}, 0
     try:
         modes = ((0, 1, 0, WINTER, 14, 108, 0), (1, 1, 0, WINTER, 14, 108, 0), (0, 0, 1, SUMMER, 14, 108, 0),
                  (0, 1, 2, WINTER, 14, 108, 0), (0, 1, 0, SUMMER, 14, 108, 0), (0, 1, 0, WINTER, 0, 0, 1),
