@@ -143,7 +143,9 @@ Will: "remove the prayer wheels in a circle".
 
 ## 7. Sweep: surfaces still flat or under-textured
 
-Every face of every static model, grouped by its atlas colour, with its drawn area (`town.build()`, 2026‑12‑04). Today each colour is one procedural 64 px tile, stretched per face.
+Will: "sweep level for all untextured surfaces; what are they?" Every face of every model, grouped by its atlas colour, with its drawn area (`town.build()`, 2026‑12‑04).
+
+Strictly, almost everything is untextured. Only three things carry painted textures today: the sky dome (a painted panorama), the prayer flags (`flags.tga`) and the yaks (their own painted sheet with five coats). Every other surface gets one procedural 64 px atlas tile per colour, stretched across each face.
 
 | Surface (colour key) | Area | Where | Plan |
 |---|---|---|---|
@@ -158,15 +160,18 @@ Every face of every static model, grouped by its atlas colour, with its drawn ar
 | wood, darkwood | 670 m² | bridge planks and rails, doors, stable, flag poles, wheel | page 3 timber, planks and door tiles |
 | snow | 390 m² | snowcaps | page 1 snow-with-rock tile |
 | cream, dark | 130 m² | dial, hands, windows | page 2 clock face (section 4); windows on page 3 |
-| cloud, water, foam, glow | — | sky, clouds, waterfall, lit windows | unchanged: translucent or prelit materials, not surfaces |
-| yak, cast colours | — | yaks (their own painted sheet), dancers, villagers | unchanged in this plan |
+| red, gold (drums) | small, × 500 | the prayer-wheel drums and their roofs (resting chunks and turners) | page 2: a 256 px drum wrap, red with gold bands and a painted mantra (*om mani padme hum*) |
+| robes, skin, cymbals, brass | small | dancers (masks, robes, hats), drummer, cymbalist, herder, villagers, vultures | page 3: a 512 px cast strip of brocade robe, felt, skin, mask and brass tiles. These figures are small on screen, so this is the first thing to drop if the pages overflow |
+| cloud, water, foam, glow | — | clouds and mist, the waterfall, lit windows and lamps | unchanged: translucent or prelit materials, not surfaces |
+| sky, flags, yaks | — | the sky dome, the prayer flags, the yaks | already painted textures; unchanged |
 
 The textured surfaces in sections 2–5 are not enough to cover the big flat areas: the terrace walls, earth tops, courtyard, hall walls and the hall's red band. They go on the same three pages:
 - **Page 1 (rock).** Adds drystone (512), earth and grass (512) and snow (256).
 - **Page 2 (monastery).** Adds hall whitewash (512), the frieze (1024 × 128), flagstones (512) and gilding (256).
-- **Page 3 (village).** Adds timber and planks (256).
+- **Page 3 (village).** Adds timber and planks (256) and the cast strip (512).
+- **Page 2** also takes the drum wrap (256).
 
-If the three pages overflow once packed, the order of sacrifice is: snow, then the frieze's resolution, then the gilding. Will's call before a fourth page.
+If the three pages overflow once packed, the order of sacrifice is: the cast strip, then snow, then the frieze's resolution, then the gilding. Will's call before a fourth page.
 
 ## Texture pages
 
@@ -175,8 +180,8 @@ Three extra 1024 × 1024 pages, one material each (the level's existing atlas, s
 | Page | Holds |
 |---|---|
 | 1. Rock | granite cliff 1024 × 512, dark granite 512, boulder 256, rhododendron 256, juniper 256, drystone 512, earth and grass 512, snow 256 |
-| 2. Monastery | clock face 768 × 768, hands, hall whitewash 512, red frieze 1024 × 128, courtyard flagstones 512, gilding 256, the chorten's render |
-| 3. Village and stairs | house wall 512, window and door strip 512, roof edge 512, roof top 256, stair tread and riser 512, parapet stone 256, rubble step 256, timber, planks and doors 256 |
+| 2. Monastery | clock face 768 × 768, hands, hall whitewash 512, red frieze 1024 × 128, courtyard flagstones 512, gilding 256, prayer-wheel drum wrap 256, the chorten's render |
+| 3. Village and stairs | house wall 512, window and door strip 512, roof edge 512, roof top 256, stair tread and riser 512, parapet stone 256, rubble step 256, timber, planks and doors 256, cast strip 512 |
 
 - **Cast1.** The cuckoo-village campaign hit a VRAM slot limit ("VRAM slot fix" in its handoff), so phase 2 first checks that the level's VRAM layout (`--vram-*` sizes in `capture.py` and the device host) has room for three more 1024 pages. If it doesn't, page 3 packs at 512 × 1024 and the clock face at 768 × 768.
 - **Memory.** Three 1024 × 1024 pages are 12 MB at 32 bits or 3 MB indexed (8-bit with palettes, as the yak sheet is). Indexed is the plan.
