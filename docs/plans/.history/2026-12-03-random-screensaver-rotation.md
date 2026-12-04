@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8f2f5c48f) | Record Aquarium queue resume and transitions |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e39ccd02b) | Check rotation timers in screensaver APKs |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e75edf2df) | Identify slow Dream frame samples |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f20cee771) | Record tablet Dream test retry |
@@ -12,6 +13,10 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf0e03f0d) | Plan persisted random screensaver rotation |
 
 <!--history-meta v1
+8f2f5c48f	author	Will Norris
+8f2f5c48f	added	3
+8f2f5c48f	deleted	2
+8f2f5c48f	files	1
 e39ccd02b	author	Will Norris
 e39ccd02b	added	8
 e39ccd02b	deleted	3

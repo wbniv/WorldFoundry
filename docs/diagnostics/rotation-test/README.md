@@ -272,3 +272,23 @@ were not inspected, so the cause is unconfirmed. Captures, timeline and the
 extracted rotation log are in `clocks-resume-queue/`. The prior Gompa selection,
 11-minute interval and 10-minute idle setting were restored by J‑a89ded82e545,
 J‑bb2643380462 and J‑c2173ef33c0d.
+
+J‑88132683dd0a ran the corrected Clocks APK with the existing frame-profile
+switch on cast1 for a further 580 seconds. Its rotation log records Cuckoo
+Village, Tide Harbour, Lantern Bridge, Hour Tree, Tide Harbour, Anamorphic
+Shards, Mirror and Haze, and Metronome Forest at queue positions 15, 16, 17,
+0, 1, 2, 3 and 4, respectively. The boundary moved from Lantern Bridge to
+Hour Tree, with no immediate repeat. Twenty timed frames and the extracted
+rotation log are in `clocks-profile-long/`.
+
+The engine log is append-only and contains earlier sessions. To isolate this
+run, `frame-profile.log` retains complete frame windows whose monotonic start
+and end fall between the input timeline's device-uptime anchor and 580 seconds
+after it. Its 91 windows range from 17.36 to 59.99 engine FPS; these are not
+presented FPS, and individual windows can straddle level loads. The TV's
+previous pinned Gompa, 11-minute rotation interval and 10-minute idle timeout
+were restored by J‑9c78d334882d, J‑caf0143eb740 and J‑47aba7f4e611. The APK
+previously installed was SHA-256
+`b7edca09348d8065c284aaec7c3d140d13d897007ebceaf013bf9bada9d50c66`;
+its exact artifact was unavailable in coordinator staging and the workspace,
+so the instrumented APK remains installed pending restoration.
