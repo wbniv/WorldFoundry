@@ -9,7 +9,10 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <fcntl.h>
+#include <sys/system_properties.h>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -558,6 +561,32 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeStop(JNIEnv*, jclass) {
     closing.store(true);
 }
 
+// Android's view of this app's memory, once per run, beside the engine's own GL_MAX_TEXTURE_SIZE line
+// (VideoMemory): what docs/plans/2026-12-04-single-room-levels-use-perm-vram.md budgets textures against.
+// ActivityManager derives getMemoryClass / getLargeMemoryClass / isLowRamDevice from these properties.
+static long meminfoKb(const char* key) {
+    FILE* f = std::fopen("/proc/meminfo", "r");
+    if (!f) return -1;
+    char line[128];
+    long kb = -1;
+    const size_t n = std::strlen(key);
+    while (std::fgets(line, sizeof line, f))
+        if (std::strncmp(line, key, n) == 0 && line[n] == ':') { kb = std::strtol(line + n + 1, nullptr, 10); break; }
+    std::fclose(f);
+    return kb;
+}
+
+static void logMemoryFacts() {
+    char growth[PROP_VALUE_MAX] = {}, heap[PROP_VALUE_MAX] = {}, lowRam[PROP_VALUE_MAX] = {};
+    __system_property_get("dalvik.vm.heapgrowthlimit", growth);
+    __system_property_get("dalvik.vm.heapsize", heap);
+    __system_property_get("ro.config.low_ram", lowRam);
+    __android_log_print(ANDROID_LOG_INFO, "wf_dream",
+                        "memory: memory class (dalvik.vm.heapgrowthlimit) %s, large %s, isLowRamDevice (ro.config.low_ram) %s, "
+                        "MemTotal %ld kB, MemAvailable %ld kB",
+                        growth, heap, *lowRam ? lowRam : "false", meminfoKb("MemTotal"), meminfoKb("MemAvailable"));
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation) {
@@ -590,6 +619,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         std::fprintf(stderr, "\n=== wf_dream start level %d of %d ===\n", int(level), levels);
         __android_log_print(ANDROID_LOG_INFO, "wf_dream", "start level %d", int(level));
     }
+    logMemoryFacts();
     ANativeWindow* window = ANativeWindow_fromSurface(env, surface);
     if (!window) return;
     assets = AAssetManager_fromJava(env, manager);
