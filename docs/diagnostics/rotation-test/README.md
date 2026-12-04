@@ -172,6 +172,16 @@ screensaver and idle timeout to their previous values.
   restored the corrected APK. Stills alone do not rule out a same-level
   reload; the one-entry queue test also passes and the Dream only enables
   timed rotation for catalogs with more than one entry.
+- Follow-up single-entry checks J‑5e247801fcae (Clocks) and J‑ed579abcab2e
+  (Aquarium) each captured the same Dream activity at 90, 155 and 225 seconds
+  after the input script began, with a one-minute change interval. The first
+  and last captures are 135 seconds apart. The Clocks display advanced from
+  21:12 to 21:14; the Aquarium fish changed position. In both logs, the Dream
+  process emitted its initialization markers once at startup and no further
+  initialization markers during the observation. This strengthens the
+  no-reload evidence; it does not independently rule out a reload that emits
+  no initialization markers. Captures, timeline and extracted markers are in
+  `clocks-single-stability/` and `aquarium-single-stability/`.
 - The local queue test now also checks, across 100 shuffled cycles, that a
   restored queue retains its saved order and next unplayed level. This covers
   the policy in isolation; the device captures above establish same-level

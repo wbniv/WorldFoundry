@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/9e165c270) | Record idle-start failure in Clocks capture |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/6b3315598) | Summarize Clocks FPS by scene |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/588362f72) | Record current Clocks build and rotation check |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/d094223ce) | Record profiled Clocks rotation and boundary |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8f2f5c48f) | Record Aquarium queue resume and transitions |
@@ -19,6 +21,14 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+9e165c270	author	Will Norris
+9e165c270	added	9
+9e165c270	deleted	0
+9e165c270	files	1
+6b3315598	author	Will Norris
+6b3315598	added	12
+6b3315598	deleted	0
+6b3315598	files	1
 588362f72	author	Will Norris
 588362f72	added	13
 588362f72	deleted	1
