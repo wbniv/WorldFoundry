@@ -1,0 +1,8 @@
+{
+  "note": "cast1 (chromecast-test-01), job J-c1d513961c7f, APK 1826831bfd4d06c9c6886c5b055d8d76d04416dfec163e7fa42494d912cec09b: the committed day 13 front (e1f05b7d2) and committed camera director, default settings, two 30 s runs after a 10 s warm-up. The APK is the 3d93d5b5 build with the two asset bundles replaced and re-signed with the debug key.",
+  "runs": [
+    {"run": 1, "frames": 945, "fps": 31.27734981038137, "p50_ms": 33.366696, "worst_ms": 33.367156},
+    {"run": 2, "frames": 946, "fps": 31.29316792449822, "p50_ms": 33.366701, "worst_ms": 33.368657}
+  ],
+  "median": {"fps": 31.285258867439794}
+}

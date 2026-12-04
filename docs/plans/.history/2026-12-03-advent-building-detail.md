@@ -1,5 +1,9 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e1f05b7d2) | Advent: level outputs with day 13's fitted gothic front, before/after captures and plan note |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/bb4c27d47) | Revert "Advent: day 13 gets a fitted gothic front" |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/a2db4a469) | Advent: day 13 gets a fitted gothic front |
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cd8397277) | Advent: remove the castle from the back shelf |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b2987391c) | Advent: each building turned a little, and a plinth under each (frames no longer perfectly square) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/8f20893b6) | Advent: the day 10 awning, the day 14 skirts and the day 7 hood, dormers and beams |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/9d6b86277) | Plan: window relief measured on cast1 at 39.7 fps (44.8 without) |
@@ -12,6 +16,26 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+e1f05b7d2	author	Will Norris
+e1f05b7d2	added	27
+e1f05b7d2	deleted	1
+e1f05b7d2	files	1
+e1f05b7d2	body	Regenerates both modes from 66f05b1cd's generator in the rebuilt wf-blender:local:\n21 642 -> 21 906 triangles (app and Dream). Day 13's crenellated blocks are gone; the\npinnacles, finials and gable finial are cut from the art and a hip roof stands where the\nart paints slate. The plaque moves to the medallion (3.55 m).\n\nThe before build, from the old fronts.py/layout.py at this tip, reproduces the committed\n.lev byte for byte. capture_day13.py captures both in the desktop engine (13 December at\n18:00: front, close-up, lit close-up, lit front) and build_day13_row.py renders the sweep\ncard. The plan gets a "Day 13" section with the trace, the error against it, the rejected\ndesign and the cost.\n\nChecks: 102 Advent tests, timeline --selftest, and check-advent-24-buildings.py\n--capture-set --app all PASS. Not yet profiled on cast1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
+bb4c27d47	author	Will Norris
+bb4c27d47	added	1
+bb4c27d47	deleted	1
+bb4c27d47	files	1
+bb4c27d47	body	This reverts commit a2db4a469f2c183affa5acde070a7f2d665da0ed.
+a2db4a469	author	Will Norris
+a2db4a469	added	1
+a2db4a469	deleted	1
+a2db4a469	files	1
+a2db4a469	body	The wall is the art below the wing tops (5.84 m), a small gable tip and twelve pinnacles stand on it as plates in the front\nplane, and a slate hip roof sits behind them, as the art paints it. The plaque hangs on the big circular medallion (0.5, 0.44),\nits height from the art. Measured on a 0.01 grid of the art by the day 13 agent, whose edit was lost to a full disk and redone.\nTests (65 fronts, 100 Advent), the framing self-test, the desktop capture set and key run, and the 31 000 frame VM comparison pass.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+cd8397277	author	Will Norris
+cd8397277	added	1
+cd8397277	deleted	1
+cd8397277	files	1
+cd8397277	body	Will, 2026-12-03: "get rid of the castle on the top shelf". The snowy ridge behind the village stays. The 21 600 triangle\nlevel passes the desktop capture set and key run. Everything together measured on cast1 (the build before this removal): 39.4 fps.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 b2987391c	author	Will Norris
 b2987391c	added	1
 b2987391c	deleted	1
