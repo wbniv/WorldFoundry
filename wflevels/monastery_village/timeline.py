@@ -847,8 +847,8 @@ def program():
     for gi in range(L.FALL_GROUPS):                   # steady opacity (the material's): they flow, never pulse; the
         w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)   # brink hides each wrap
     w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
-    w('WaterWheel', 'b', -.06 * t)     # -b carries the wheel's east side, under the flume's pour, down: Will saw +b turn it
-    w('MillWheel', 'b', -.06 * t)      # backwards on cast1 (2026-12-04), so a +b turn lifts the east side in the engine
+    w('WaterWheel', 'b', .06 * t)      # +b: the turn Will confirmed on cast1 for the overshot wheel fed by its flume (2026-12-04,
+    w('MillWheel', 'b', .06 * t)       # after a -b round he first asked for: "i was wrong before and now the wheel is turning the wrong way")
     for cell in (3040, 3041, 3042):
         w('Spray', cell, .85 + .25 * sinr(t / .72))
     w('Spray', 3051, .7)
