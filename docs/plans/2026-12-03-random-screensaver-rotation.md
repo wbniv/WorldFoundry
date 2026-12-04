@@ -1,6 +1,6 @@
 # Rotate random Aquarium and 3D Clocks screensavers
 
-Status: implementation in progress; full-cycle device verification is pending.
+Status: implemented; Aquarium rotation and movement swept on cast1. Further device verification and cast2 deployment are pending.
 Owner: World Foundry screensaver apps.
 
 ## Desired behavior
@@ -184,8 +184,10 @@ the first repeat; the session continued into the next shuffle.
 Both Android APKs build with the timer in their bundled levels, and their
 bundle asset checks pass. The rotation queue, interval handling, engine hook,
 and Forth timer have local tests. The corrected APKs installed and passed the
-launcher check on cast1 and the tablet. Pixel could not be reached for the
-corrected installs; cast2 installations await coordinator recovery.
+launcher check on cast1 and the tablet. Both corrected APKs installed on Pixel;
+the Aquarium launcher check passed, while the Clocks final check was interrupted
+by a foreground change. Cast2 install jobs J‑29c681966ab9 and J‑185a5b1f8657
+are queued while the device requires recovery.
 
 Before the animation fix, Random Clocks on cast1 advanced at one-minute intervals and resumed the same
 Cuckoo Village after dismissal. Sessions J‑e0584458170f and J‑3e5b9d61e4c3
@@ -198,6 +200,18 @@ selected screensaver and idle timeout were restored by jobs
 J‑32e51501b2fe, J‑bfef08a2e157 and J‑d49e3d70bcf7, respectively. Its saved
 Clocks interval is 11 minutes; saved values take precedence over the new
 one-minute default.
+
+### Pending verification
+
+- Run the corrected Clocks build for at least 19 transitions on a device,
+  recording the sequence, rollover, visible animation and FPS; interrupt and
+  resume it to check the persisted queue.
+- Check interruption and resume on the corrected Aquarium build. Check Dream
+  dismissal, pinned and single-entry behavior, and settings on TV and touch
+  devices. Complete the Pixel Clocks launcher check.
+- Complete the queued cast2 installs after recovery and verify the builds there.
+- Review the lower FPS samples in the Aquarium sweep; individual samples are
+  not a performance benchmark, and camera movement can affect image comparisons.
 
 ## Work
 
