@@ -25,6 +25,11 @@ public final class RotationQueueTest {
                 check(played.add(state.current()), "repeated within cycle");
                 RotationQueue restored = RotationQueue.restore(state.order(), state.position());
                 check(restored.current().equals(state.current()), "resume changed current");
+                check(restored.order().equals(state.order()), "resume changed the saved order");
+                if (i + 1 < roster.size()) {
+                    check(restored.next(rng).current().equals(state.next(rng).current()),
+                            "resume changed the next unplayed level");
+                }
                 if (i + 1 < roster.size()) state = state.next(rng);
             }
             String last = state.current();
