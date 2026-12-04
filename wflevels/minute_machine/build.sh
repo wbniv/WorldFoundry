@@ -15,3 +15,8 @@ source scripts/level-build.sh
 wf_level_build "$0" "$@"
 blender --background --python-exit-code 1 --python wflevels/minute_machine/blender_create_minute_machine.py
 bash wftools/wf_blender/build_level_binary.sh minute_machine
+# Phone capabilities: the holder is a minimal LevelSettings object, so this lists the global settings (Show framerate).
+python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/levelsettings.oad \
+    --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/minute_machine/actor-map.json \
+    --actor-name MinuteMachineSettings --type LevelSettings --title "Minute Machine" \
+    --out wflevels/minute_machine/settings-capabilities.json
