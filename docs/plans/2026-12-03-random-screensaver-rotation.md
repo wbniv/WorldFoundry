@@ -199,6 +199,8 @@ Because the longer capture began partway through a saved shuffle, it did not
 prove all 18 entries before rollover; the interruption frames do not prove the
 exact saved queue position. Corrected Aquarium returned to Jellyfish after
 Home and a delayed idle restart (J‑f17473072f20 and J‑034993b63353).
+A later run confirmed Aquarium restored Lionfish at the same saved position 7
+of 12 and then advanced through positions 8, 9 and 10 (J‑ac153644da31).
 A subsequent cast1 test of the newer installed Clocks APK restored Cuckoo
 Village at the same saved queue position, 15 of 18, after Home and idle restart
 (J‑66125d8f514b). That session did not advance during the next approximately
@@ -236,8 +238,7 @@ Saved values take precedence over the one-minute default.
 - Verify a complete 18-clock shuffle and its boundary, and investigate the
   newer installed build's failure to advance after the resumed scene. The Dream
   FPS samples are intermittent and do not cover every scene.
-- Verify no same-level reload in either single-entry case. Check subsequent
-  Aquarium queue order after its observed same-tank resume.
+- Verify no same-level reload in either single-entry case.
 - Complete pinned, single-entry and touch dismissal checks on a touch device.
   The tablet reconnected and reported the Dream service running while charging,
   but the trigger's screenshot showed the launcher and the connection dropped;

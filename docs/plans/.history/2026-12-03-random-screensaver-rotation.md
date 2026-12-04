@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e39ccd02b) | Check rotation timers in screensaver APKs |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e75edf2df) | Identify slow Dream frame samples |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f20cee771) | Record tablet Dream test retry |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/564f8ec11) | Record screensaver Dream frame rates |
@@ -11,6 +12,10 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf0e03f0d) | Plan persisted random screensaver rotation |
 
 <!--history-meta v1
+e39ccd02b	author	Will Norris
+e39ccd02b	added	8
+e39ccd02b	deleted	3
+e39ccd02b	files	1
 e75edf2df	author	Will Norris
 e75edf2df	added	2
 e75edf2df	deleted	0

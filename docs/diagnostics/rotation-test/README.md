@@ -143,6 +143,15 @@ screensaver and idle timeout to their previous values.
   (`aquarium-resume/restarted-jellyfish.png`). This
   confirms the same tank after restart; it does not prove later queue order.
   Restart took several minutes despite the one-minute idle setting.
+- A later six-minute cast1 run J‑ac153644da31 reused the installed corrected
+  Aquarium APK with the TV chooser fix (SHA-256
+  `37f0ad297a1f9e3372c76b6f742e6634cd2230d1d352f04f07d2ff16623d6f20`).
+  The rotation log records Lionfish at position 7 of 12 before Home and again
+  at position 7 after idle restart, followed by Planted Urchin, Blue Shrimp
+  and Clownfish at positions 8, 9 and 10, approximately 60 seconds apart.
+  The frames, foreground timeline and extracted log are in
+  `aquarium-resume-queue/`. J‑2ca239ce5f28 and J‑f3a031816f34 restored the
+  previous ten-minute idle timeout and Clocks screensaver selection.
 - Single-entry fixtures were prepared by retaining only the first catalogue
   entry in each corrected APK, which maps to bundle index zero. All other
   archive entries except signing metadata were byte-compared against the

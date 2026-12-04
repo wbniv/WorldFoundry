@@ -1,0 +1,56 @@
+{
+  "score_sha256": "7fcd2975764c20c5f4684223b3517c1a54eb403dd4fa2456341ee72da3693906",
+  "host_start_wall": 1796388470.6428003,
+  "host_start_monotonic": 604806.278433448,
+  "captures": [
+    {
+      "label": "before-dismiss",
+      "planned_ms": 90000,
+      "started": 1796388561.9407074,
+      "ended": 1796388563.6076233,
+      "file": "input-frame-001.png",
+      "bytes": 33227,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{21dd9d u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6574}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "after-resume",
+      "planned_ms": 180000,
+      "started": 1796388651.9407275,
+      "ended": 1796388653.6609032,
+      "file": "input-frame-002.png",
+      "bytes": 108564,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{34d3cac u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6576}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "after-next",
+      "planned_ms": 250000,
+      "started": 1796388721.9407127,
+      "ended": 1796388723.4877155,
+      "file": "input-frame-003.png",
+      "bytes": 188600,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{34d3cac u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6576}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    },
+    {
+      "label": "later",
+      "planned_ms": 320000,
+      "started": 1796388791.9407284,
+      "ended": 1796388793.4289172,
+      "file": "input-frame-004.png",
+      "bytes": 66738,
+      "schedule_lateness_ms": 0,
+      "foreground": "topResumedActivity=ActivityRecord{34d3cac u0 org.worldfoundry.game.aquarium/android.service.dreams.DreamActivity t6576}",
+      "dream": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService",
+      "target_pid_alive": false
+    }
+  ],
+  "result": "completed"
+}

@@ -1,0 +1,5 @@
+12-04 19:48:51.611 20135 20158 I DreamRotation: loaded=aquarium_lionfish position=7 count=12 intervalSeconds=60
+12-04 19:50:27.198 20619 20652 I DreamRotation: loaded=aquarium_lionfish position=7 count=12 intervalSeconds=60
+12-04 19:51:27.423 20619 20652 I DreamRotation: loaded=aquarium_plants position=8 count=12 intervalSeconds=60
+12-04 19:52:27.671 20619 20652 I DreamRotation: loaded=aquarium_blue_shrimp position=9 count=12 intervalSeconds=60
+12-04 19:53:27.780 20619 20652 I DreamRotation: loaded=aquarium position=10 count=12 intervalSeconds=60
