@@ -136,6 +136,29 @@ flowchart LR
 4. cast1: the whole Clocks pack loads and switches clocks from the chooser 10 times without a `FatalError`. PSS and fps are recorded and are no worse than today.
 5. The per-device table is filled from measurements, the probe's logs are kept, and textile-rs warns on a page over the cap.
 
+## The change must stay small, and its diff goes in this plan
+
+Will: "after implementation, include/attach/embed simulated PR on/in the plan, too; the implementation should be VERY SMALL and i want to confirm that's what you've implemented".
+
+**Size target.** The engine change is the core and is meant to be tens of lines, not hundreds:
+
+- `vmem.cc`: create a slot on first use at the page's size, instead of all slots at construction.
+- `assslot.cc`: pass the page size.
+- `material.cc`: normalise UVs by the slot.
+- textile-rs: route a one-room level's textures to the perm page.
+
+The device probe level and the start-up logging are separate, test-only additions, and they are kept out of the core diff.
+
+**After implementation**, this plan gets a section **"Simulated PR"**, written as the pull request would be:
+
+- a title and a summary of what changed and why;
+- the effect on each target (desktop, cast1, tablet, Pixel; "none" where none);
+- the files touched, with lines added and removed (`git diff --stat`);
+- **the complete diff of the engine and cook change, embedded inline** as a ```diff block, so it can be read and confirmed in the plan without opening the repository. The probe level and the tests are listed by name with their size and linked, not inlined, so the core change stays readable;
+- the tests run and their output, and the device measurements.
+
+If the core diff grows past about 150 lines, that is a sign the design has drifted. The plan then stops and says why before going further.
+
 ## Files
 
 - `wfsource/source/gfx/vmem.{hp,cc}`, `pixelmap.cc`, `material.cc`, `texture.cc`, `wfsource/source/asset/assslot.cc`: the engine.
