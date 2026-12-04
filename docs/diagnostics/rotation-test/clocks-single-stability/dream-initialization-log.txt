@@ -1,0 +1,5 @@
+12-04 21:11:54.505 10570 10606 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-04 21:11:54.506 10570 10606 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-04 21:11:54.602 10570 10606 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-04 21:11:54.603 10570 10606 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-04 21:11:54.633 10570 10606 I wf_dream: VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1920x1080 viewport=0,0,1920x1080 pillarbox=0 source=default

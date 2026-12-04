@@ -119,22 +119,15 @@ def ground(t):
         for i in range(5):
             box(g, x, -12.0 - 0.0, -0.25 * (i + 1), x + 2.0, -12.0 + 0.35 * (i + 1), -0.25 * i, 'stone')
     w = t.mesh('Water')
-    # The town stands in a lake that runs out to the skydome's own still water: 2 m cells outside the footprint, level
-    # with the canal and never under it (a lake 1 cm below the canal showed through it on the device).
-    fx0, fy0, fx1, fy1 = L.FOOTPRINT
-    for i in range(-16, 16):
-        for j in range(-16, 16):
-            cx, cy = 2 * i + 1, 2 * j + 1
-            if fx0 < cx < fx1 and fy0 < cy < fy1 or math.hypot(cx, cy) > 32.5:
-                continue
-            quad_up(w, 2 * i, 2 * j, 2 * i + 2, 2 * j + 2, L.WATER_Z, 'water')
-    quad_up(w, -24, -12, 24, -6, L.WATER_Z, 'water', 3.0)
-    quad_up(w, x0, -6, 24, y1, L.WATER_Z, 'water', 3.0)
+    # One convex face, as the Dutch village's single water board: ~1000 abutting 2 m / 3 m quads left hairline seams
+    # on the device. Land stands above it, so it shows only where the canal, basin and lake are open.
+    rim = [(33.0 * math.cos(2 * math.pi * k / 48), 33.0 * math.sin(2 * math.pi * k / 48), L.WATER_Z) for k in range(48)]
+    w.face(rim, 'water')
     g2 = t.mesh('WaterGlints')
     for i in range(46):
         x = -23 + (i * 7.31) % 46
         y = -11.6 + (i * 2.17) % 5.4
-        quad_up(g2, x, y, x + 1.2 + (i % 3) * .5, y + 0.05, L.WATER_Z + 0.04, 'ripple')
+        quad_up(g2, x, y, x + 1.2 + (i % 3) * .5, y + 0.05, L.WATER_Z + 0.03, 'ripple')
 
 
 def back_wall(t):
@@ -215,23 +208,28 @@ def house(m, lit, cx, cy, w, d, h, index):
     along_x = w >= d
     rise = 0.42 * (d if along_x else w)
     over = 0.45
+    # The tile slab's underside lies on the gable's own slope, carried out to the eave: it used to start 0.2 m under
+    # the wall top with a shallower pitch, so it floated above the wall (0.16 m at the eave) and the sky showed.
+    slope = rise / ((d if along_x else w) / 2)
+    drop = slope * over                       # how far the slope falls over the overhang
+    thick = 0.23
     if along_x:
         prism(m, [(x0, y0, h), (x0, y1, h), (x0, cy, h + rise)], (w, 0, 0), 'wallshade')
         for s in (-1, 1):
             edge = y0 - over if s < 0 else y1 + over
-            prism(m, [(x0 - over, edge, h - 0.2), (x0 - over, cy, h + rise + 0.05), (x0 - over, cy, h + rise + 0.28),
-                      (x0 - over, edge, h + 0.02)], (w + 2 * over, 0, 0), 'tile')
+            prism(m, [(x0 - over, edge, h - drop), (x0 - over, cy, h + rise), (x0 - over, cy, h + rise + thick),
+                      (x0 - over, edge, h - drop + thick)], (w + 2 * over, 0, 0), 'tile')
             for xe in (x0 - over, x1 + over):
-                bar(m, (xe, edge, h - 0.1), (xe + (-0.3 if xe < cx else 0.3), edge + s * 0.2, h + 0.22), 0.14, 'ridge')
+                bar(m, (xe, edge, h - drop + 0.1), (xe + (-0.3 if xe < cx else 0.3), edge + s * 0.2, h - drop + 0.42), 0.14, 'ridge')
         box(m, x0 - over, cy - 0.12, h + rise + 0.1, x1 + over, cy + 0.12, h + rise + 0.36, 'ridge')
     else:
         prism(m, [(x0, y0, h), (x1, y0, h), (cx, y0, h + rise)], (0, d, 0), 'wallshade')
         for s in (-1, 1):
             edge = x0 - over if s < 0 else x1 + over
-            prism(m, [(edge, y0 - over, h - 0.2), (cx, y0 - over, h + rise + 0.05), (cx, y0 - over, h + rise + 0.28),
-                      (edge, y0 - over, h + 0.02)], (0, d + 2 * over, 0), 'tile')
+            prism(m, [(edge, y0 - over, h - drop), (cx, y0 - over, h + rise), (cx, y0 - over, h + rise + thick),
+                      (edge, y0 - over, h - drop + thick)], (0, d + 2 * over, 0), 'tile')
             for ye in (y0 - over, y1 + over):
-                bar(m, (edge, ye, h - 0.1), (edge + s * 0.2, ye + (-0.3 if ye < cy else 0.3), h + 0.22), 0.14, 'ridge')
+                bar(m, (edge, ye, h - drop + 0.1), (edge + s * 0.2, ye + (-0.3 if ye < cy else 0.3), h - drop + 0.42), 0.14, 'ridge')
         box(m, cx - 0.12, y0 - over, h + rise + 0.1, cx + 0.12, y1 + over, h + rise + 0.36, 'ridge')
     # windows and a door on the faces the routes see: lattice panes, lit copies just outside them
     faces = [('y', y0, -1), ('y', y1, 1), ('x', x0, -1), ('x', x1, 1)]

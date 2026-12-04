@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "mode": "observe",
+  "package": "org.worldfoundry.game.clocks",
+  "uid": 10133,
+  "uid_source": "pm list packages -U",
+  "foreground_left": true,
+  "observations": 86,
+  "transitions": [
+    {
+      "host_monotonic": 609785.999,
+      "seconds_since_start": 0.387,
+      "host_wall": 1796393450.363389,
+      "device_uptime_ms": 274872610,
+      "foreground": "topResumedActivity=ActivityRecord{e74a542 u0 org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity t6610}",
+      "top_component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+      "target_in_front": true,
+      "dream": "none",
+      "display": "available",
+      "target_pid": "10147",
+      "source": "start",
+      "events": [
+        "initial"
+      ]
+    },
+    {
+      "host_monotonic": 609790.873,
+      "seconds_since_start": 5.261,
+      "host_wall": 1796393455.237037,
+      "device_uptime_ms": 274877150,
+      "foreground": "topResumedActivity=ActivityRecord{266dc02 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t6603}",
+      "top_component": "com.google.android.apps.tv.launcherx/.home.HomeActivity",
+      "target_in_front": false,
+      "dream": "none",
+      "display": "available",
+      "target_pid": null,
+      "source": "poll",
+      "events": [
+        "target-left",
+        "other-app-in-front",
+        "process-exited"
+      ]
+    },
+    {
+      "host_monotonic": 609849.879,
+      "seconds_since_start": 64.267,
+      "host_wall": 1796393514.2431219,
+      "device_uptime_ms": 274936500,
+      "foreground": "topResumedActivity=ActivityRecord{266dc02 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t6603}",
+      "top_component": "com.google.android.apps.tv.launcherx/.home.HomeActivity",
+      "target_in_front": false,
+      "dream": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "display": "available",
+      "target_pid": null,
+      "source": "poll",
+      "events": [
+        "dream-started"
+      ]
+    },
+    {
+      "host_monotonic": 609852.726,
+      "seconds_since_start": 67.114,
+      "host_wall": 1796393517.0904453,
+      "device_uptime_ms": 274939170,
+      "foreground": "topResumedActivity=ActivityRecord{7baee92 u0 org.worldfoundry.game.clocks/android.service.dreams.DreamActivity t6612}",
+      "top_component": "org.worldfoundry.game.clocks/android.service.dreams.DreamActivity",
+      "target_in_front": true,
+      "dream": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "display": "available",
+      "target_pid": null,
+      "source": "poll",
+      "events": [
+        "target-returned"
+      ]
+    },
+    {
+      "host_monotonic": 610020.843,
+      "seconds_since_start": 235.231,
+      "host_wall": 1796393685.2070138,
+      "device_uptime_ms": 275107660,
+      "foreground": "topResumedActivity=ActivityRecord{7baee92 u0 org.worldfoundry.game.clocks/android.service.dreams.DreamActivity t6612}",
+      "top_component": "org.worldfoundry.game.clocks/android.service.dreams.DreamActivity",
+      "target_in_front": true,
+      "dream": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+      "display": "available",
+      "target_pid": null,
+      "source": "end",
+      "events": []
+    }
+  ],
+  "logcat": {
+    "method": "uid",
+    "uid": 10133,
+    "file": "logcat.txt"
+  }
+}
