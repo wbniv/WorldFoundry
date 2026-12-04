@@ -2,7 +2,9 @@ package org.worldfoundry.screensaver;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public final class RotationQueueTest {
@@ -10,7 +12,29 @@ public final class RotationQueueTest {
         if (!condition) throw new AssertionError(message);
     }
 
+    private static void checkShuffleDistribution(boolean rollover) {
+        List<String> roster = Arrays.asList("a", "b", "c");
+        RotationQueue last = RotationQueue.restore(roster, 2);
+        Random rng = new Random(48321);
+        Map<List<String>, Integer> counts = new HashMap<>();
+        int trials = 120000;
+        for (int i = 0; i < trials; i++) {
+            RotationQueue result = rollover ? last.next(rng) : RotationQueue.start(roster, rng);
+            check(!rollover || !result.current().equals("c"), "rollover repeated current level");
+            counts.merge(result.order(), 1, Integer::sum);
+        }
+        int possibilities = rollover ? 4 : 6;
+        check(counts.size() == possibilities, "shuffle omitted an allowed order");
+        int expected = trials / possibilities;
+        for (int count : counts.values()) {
+            check(Math.abs(count - expected) < expected / 30,
+                    "shuffle distribution deviates from equal probability");
+        }
+    }
+
     public static void main(String[] args) {
+        checkShuffleDistribution(false);
+        checkShuffleDistribution(true);
         check(RotationInterval.parse("1") == 1, "test interval");
         check(RotationInterval.millis(RotationInterval.DEFAULT_MINUTES) == 60000, "default interval");
         check(RotationInterval.validOrDefault(0) == RotationInterval.DEFAULT_MINUTES, "invalid persisted interval");
