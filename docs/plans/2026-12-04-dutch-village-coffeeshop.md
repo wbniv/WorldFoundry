@@ -97,3 +97,35 @@ The same pass moved the polder mill south: its gallery ran 0.17 m into the back�
 ## Roof texture tiling (2026‑12‑05)
 
 Will: "adjust tiling on roof textures; shingles/tiles present too big". Each roof texture covers 2 m of roof from a 256 px atlas tile, so a pantile or slate course looked large against 0.64 m figures. `house_textures.build_atlas` now repeats each roof texture 2×2 inside its tile (`ROOF_REPEAT = 2`), so shingles and tiles are half the size at the same texel density per metre. Walls are unchanged. The textures are tileable, so the repeats show no seams. If 2 is still too coarse, 3 is possible at the cost of sharpness (85 px per repeat).
+
+## Wider, De Dampkring look, and a fry stall (2026‑12‑05)
+
+Will: "make the coffee shop a bit wider and look like de dampkring", "we also need a fry stall", and for the stall "model … should be [this map link]". The link resolves to [Vlaams Friteshuis Vleminckx](https://www.google.com/maps/place/Vlaams+Friteshuis+Vleminckx/@52.3684204,4.8746223,14.61z/data=!4m6!3m5!1s0x47c609c1c960c15b:0x7249bc1642186222!8m2!3d52.3678913!4d4.8909863!16s%2Fg%2F1tq4q8rd), the Amsterdam chip shop.
+
+**What I could and could not confirm.** I found no source that describes the exterior of De Dampkring or of Vleminckx in words, and I cannot see photographs. The one lead, [Lonely Planet's coffeeshop article](https://www.lonelyplanet.com/articles/amsterdam-best-coffeshops-first-timers), describes a *different* Handboogstraat shop (dark khaki paint, large windows with logos behind blinds). So this is an interpretation, not a copy: a dark‑painted, wider shopfront with big display windows, a black fascia with gold lettering bars, and a dark door; and a small, narrow chip hatch with a sauce menu board, paper‑cone sign and a queue. **Send a street photo of each and I will match them.** No logos or readable names are reproduced; lettering stays as abstract bars.
+
+| Change | Detail |
+|---|---|
+| Wider | house 3: width 1.38 → 1.95 m, centre x −4.08 → −4.30 (0.15 m clear of the next house, 1.0 m landing strip kept) |
+| Dampkring look | dark brick wall (`w_dark`), black pilasters, a black fascia with gold letter bars and the leaf, two framed display windows, a dark door with a brass handle, a dark green canopy with a gold edge in place of the red and cream stripes |
+| Fry stall | a footprint search (every mesh's vertices on a 0.2 m grid) found the square at (−2.3, 2.3) free by at least 0.3 m on every side; a cream stall 1.3 × 0.9 m, a serving hatch with an oak counter, a red fascia with yellow letter bars, a sauce menu board, a big paper cone of chips on the roof, a vendor and two customers queuing |
+
+```mermaid
+flowchart LR
+    R[request] --> W[house 3 wider + dark wall]
+    R --> D[Dampkring shopfront dressing]
+    R --> F[Frietkraam in the square]
+    W --> D
+    F --> C[camera clearance check]
+    D --> C
+```
+
+Verification: build and clearance check, the Dutch village tests, captures of the coffeeshop pass and of the square.
+
+**Built (2026‑12‑05, branch `coffeeshop-dampkring-frietkraam`).** Clearance check passes (1.22 m); the two Dutch village tests pass. The Journey passes the stall only briefly and from above, at about 10:01:38.
+
+| Coffeeshop, 10:00:46 | Fry stall in the square, 10:01:38 |
+|---|---|
+| <img src="2026-12-04-dutch-village-coffeeshop/dampkring-pass.png" width="460"> | <img src="2026-12-04-dutch-village-coffeeshop/frietkraam-pass.png" width="460"> |
+
+**Fry stall moved (2026‑12‑05).** Will: "can't see front of fry stall cuz of camera/angle". The Journey's cameras all pass north of the original spot (−2.3, 2.3) and see the stall's back; three new Journey knots failed the build's near‑plane check. An east‑side spot at (7.5, 2.5) turned out to stand in the side canal (my free‑space scan skipped water). With Will's choice (#1) the stall now stands at (−2.15, 4.20), where the weigh house's small cheese table stood (the table is removed), facing −y, so the camera at (−2.15, 2.74, 3.6) and the legs before it look at its hatch and queue. One bicycle moved 0.75 m east to clear it. Bicycles are now brown or black.

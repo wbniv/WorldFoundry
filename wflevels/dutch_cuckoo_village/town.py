@@ -408,30 +408,26 @@ def stalls(t):
             m.column_z(xx1,yy,.72,.94,.12,'glass')
             for k in range(4):
                 ellipsoid(m,(xx1+.10*math.cos(k*1.6),yy+.10*math.sin(k*1.6),1.04),(.065,.06,.11),c,6,3)
-    board(m,x-2,y-1,.47,.86,.45,.08,'oak')
-    for dx in (-.22,.22):
-        m.cylinder_y(x-2,.36,.19,y-1+dx-.024,y-1+dx+.024,'wood',14)
-    for k in range(2):
-        m.column_z(x-2+k*.26,y-1,.56,.68,.15,'cheese',16)
+    # (The small cheese table that stood at (-2.15, 4.2) was removed for the fry stall, Will 2026-12-05.)
 
 
 
 # The coffeeshop is front-row house 3 (the stepped gable beside the bridge landing) with its street dressing added
 # around it, so the house mesh and every actor index stay where they were. Plan: docs/plans/2026-12-04-dutch-village-coffeeshop.md
-COFFEE_X=-4.08
+COFFEE_X=-4.30
 COFFEE_FRONT=-.22-1.55/2
-COFFEE_W=1.38
-COFFEE_CUP=(-4.15,COFFEE_FRONT-.305,.36)       # the table cup the steam rises from
+COFFEE_W=1.95            # widened from 1.38 (Will, 2026-12-05: "a bit wider and look like de dampkring")
+COFFEE_CUP=(COFFEE_X-.40,COFFEE_FRONT-.305,.36)       # the table cup the steam rises from
 STEAM_PUFFS=3
 STEAM_RISE=.24
 
 
-def bicycle(m,x,y,heading,frame='black',crate=False):
+def bicycle(m,x,y,heading,frame='black',crate=False,ground=.13):
     """A Dutch town bike (omafiets) standing on its kickstand at (x,y); its front points along `heading` degrees.
     Upright handlebars, a step-through frame, mudguards, a rear rack, and optionally a front crate. 0.46 m wheelbase before the scale."""
     c,s=math.cos(math.radians(heading)),math.sin(math.radians(heading))
     def P(lx,ly,lz):
-        return (x+(lx*c-ly*s)*S,y+(lx*s+ly*c)*S,lz*S)
+        return (x+(lx*c-ly*s)*S,y+(lx*s+ly*c)*S,ground+lz*S)       # the paving top is z .13, the courtyard grass .175
     S=1.35                                                              # the village is toy scale: bikes are drawn large
     R=.125
     def sp(p,q,w,col):
@@ -466,19 +462,29 @@ def bicycle(m,x,y,heading,frame='black',crate=False):
 def coffeeshop(t):
     m=t.mesh('Coffeeshop')
     x0,fy,w=COFFEE_X,COFFEE_FRONT,COFFEE_W
-    # Striped awning over the door and the ground-floor windows: vertical red and cream slats, sloping down and out.
+    # A De Dampkring-style shopfront (an interpretation: no photograph was available): black pilasters, a deep black
+    # fascia with gold lettering bars, two framed display windows, a dark door with a brass handle, a dark green canopy.
+    for side in (-1,1):
+        board(m,x0+side*(w/2-.07),fy-.035,.13,.14,.07,1.0,'black')
+    board(m,x0,fy-.05,1.13,w*.94,.06,.34,'black')
+    for k in range(14):
+        board(m,x0-.38+k*.105,fy-.088,1.20 if k%3 else 1.19,.06,.014,.11 if k%3 else .13,'gold')
+    for side in (-1,1):
+        wx=x0+side*.62
+        board(m,wx,fy-.04,.34,.66,.05,.70,'black')                       # frame
+        board(m,wx,fy-.07,.38,.54,.02,.62,'glass')                       # pane
+        board(m,wx,fy-.085,.66,.54,.012,.025,'black')                    # a glazing bar
+    board(m,x0,fy-.045,.13,.48,.05,.97,'black')                          # the door
+    board(m,x0,fy-.07,.15,.38,.02,.80,'dark')
+    board(m,x0+.14,fy-.09,.58,.03,.03,.10,'gold')                        # handle
     left,right=x0-w/2-.03,x0+w/2+.03
-    count=11
-    for i in range(count):
-        a=left+(right-left)*i/count
-        b=left+(right-left)*(i+1)/count
-        colour='red' if i%2==0 else 'cream'
-        top=[(a,fy-.01,1.10),(b,fy-.01,1.10),(b,fy-.55,.95),(a,fy-.55,.95)]
-        m.face(top,colour)
-        m.face(top[::-1],colour)
-    board(m,x0,fy-.55,.90,right-left,.025,.07,'cream')                       # the valance
-    # Fascia sign above the awning: a green board, a cream leaf emblem, and the word as a row of letter bars.
-    board(m,x0,fy-.045,1.15,w*.78,.05,.27,'green')
+    for i in range(6):                                                   # the canopy: dark green, sloping out
+        a0=left+(right-left)*i/6
+        b0=left+(right-left)*(i+1)/6
+        top=[(a0,fy-.01,1.10),(b0,fy-.01,1.10),(b0,fy-.38,.99),(a0,fy-.38,.99)]
+        m.face(top,'green')
+        m.face(top[::-1],'green')
+    board(m,x0,fy-.38,.95,right-left,.025,.06,'gold')                    # gold edge
     def leaf(lx,lz,R,y):
         """A cream disc with a seven-finger leaf (each finger a thin triangle): a leaf, not a blob."""
         m.disc_y(lx,lz,R*1.22,y+.023,'cream',24)
@@ -489,17 +495,15 @@ def coffeeshop(t):
             base=.10*R
             m.prism_xz([(lx+ux*.12*R+px*base,lz+uz*.12*R+pz*base),(lx+ux*.12*R-px*base,lz+uz*.12*R-pz*base),
                         (lx+ux*R*length,lz+uz*R*length)],y,y+.02,'leaf')
-    leaf(x0-w*.27,1.285,.115,fy-.098)
+    leaf(x0-w*.40,1.30,.125,fy-.098)
     # A flag sign on an arm off the landing-side wall, facing the approach from the bridge and the canal.
     ax=x0-w/2
     spar(m,(ax,fy-.06,1.80),(ax-.34,fy-.06,1.80),.025,'dark')
     for dx in (-.10,-.30):
         spar(m,(ax+dx,fy-.06,1.80),(ax+dx,fy-.06,1.67),.008,'dark')
     leaf(ax-.20,1.50,.13,fy-.075)
-    for k in range(10):
-        board(m,x0-w*.14+k*.062,fy-.085,1.24,.042,.014,.09 if k%3 else .075,'cream')
     # Terrace: two round tables with a chair either side, and a cup on the first.
-    for tx in (-4.15,-3.65):
+    for tx in (x0-.40,x0+.40):
         ty=fy-.305
         m.column_z(tx,ty,.13,.26,.015,'dark',8)
         m.column_z(tx,ty,.26,.285,.13,'brass',16)
@@ -528,14 +532,51 @@ def coffeeshop(t):
     # Parked bicycles: two on the landing side of the coffeeshop, one at the east quay lamp post, one by the courtyard pump,
     # and a pair in front of the weigh house (Will, 2026-12-04: "there should be more bicycles, dutch style ofc").
     bikes=t.mesh('Bicycles')
-    for bx,by,hd,col,cr in ((-4.90,-.62,90,'yellow',True),(-4.90,-.05,270,'cobalt',False),
-                            (1.55,-1.39,180,'red',True),(-8.25,2.10,0,'green',False),
-                            (-7.30,3.45,45,'cobalt',True),(-1.05,4.30,0,'yellow',False),(1.05,4.38,180,'red',True)):
-        bicycle(bikes,bx,by,hd,col,cr)
+    # Dutch bikes are brown or black (Will, 2026-12-05: "generally, bikes are brown or black").
+    for bx,by,hd,col,cr in ((x0-w/2-.13,-.62,90,'black',True),(x0-w/2-.13,-.05,270,'wood',False),
+                            (1.55,-1.39,180,'oak',True),(-8.25,2.10,0,'black',False),
+                            (-7.30,3.45,45,'wood',True),(-0.30,4.30,0,'black',False),(1.05,4.38,180,'oak',True)):
+        bicycle(bikes,bx,by,hd,col,cr,.175 if (bx,by)==(-7.30,3.45) else .13)
     # Steam: puffs rise from the cup in a staggered loop (the director moves them).
     for i in range(STEAM_PUFFS):
         puff=t.mesh('CupSteam%d'%i,(cx,cy,cz+.04))
         ellipsoid(puff,(0,0,0),(.026,.026,.034),'cream',8,4)
+
+
+FRIET=(-2.15,4.20)       # the fry stall in the weigh house's square, where the cheese table stood; the front faces -y, towards the Journey
+
+
+def frietkraam(t):
+    """A small chip stall after Vlaams Friteshuis Vleminckx (interpreted, no photograph): a narrow cream hut with a
+    serving hatch and oak counter, a red fascia with yellow lettering bars, a sauce menu board, a paper cone of chips
+    on the roof, a vendor and two customers queuing. Plan: docs/plans/2026-12-04-dutch-village-coffeeshop.md"""
+    m=t.mesh('Frietkraam')
+    x,y=FRIET
+    fy=y-.45
+    board(m,x,y,.13,1.30,.90,1.15,'cream')
+    board(m,x,y,.13,1.34,.94,.10,'stone')                                 # plinth
+    board(m,x,fy-.01,.55,.84,.02,.47,'dark')                              # the hatch
+    board(m,x,fy-.10,.55,1.00,.22,.04,'oak')                              # counter
+    for side in (-1,1):
+        board(m,x+side*.50,fy-.02,.13,.10,.04,.95,'red')                  # red jambs
+    board(m,x,fy-.03,1.03,1.20,.05,.24,'red')                             # fascia
+    for k in range(9):
+        board(m,x-.42+k*.105,fy-.065,1.09,.06,.014,.12 if k%2 else .09,'yellow')
+    roof(m,x,y,1.28,1.46,1.06,.24,'slate')
+    for k in range(5):                                                    # a paper cone of chips: wide at the top
+        m.column_z(x,y,1.54+k*.075,1.54+(k+1)*.075,.045+.04*k,'cream' if k<4 else 'red',12)
+    for k,dx in enumerate((-.11,-.06,-.02,.03,.07,.11,0)):
+        spar(m,(x+dx*.6,y+(k%3-1)*.03,1.90),(x+dx*1.5,y+(k%3-1)*.05,2.10+.02*(k%2)),.034,'gold')
+    mx,my=x+1.0,fy-.45                                                    # the sauce menu board
+    board(m,mx,my,.13,.52,.04,.70,'dark')
+    for k,colour in enumerate(('red','yellow','cream','green','red','yellow')):
+        board(m,mx-.12+(k%2)*.24,my-.025,.24+.17*(k//2),.14,.01,.12,colour)
+    for dx in (-.20,.20):
+        spar(m,(mx+dx,my+.02,.13),(mx+dx*1.1,my+.22,.13),.02,'wood')
+    m.column_z(x-.95,fy-.15,.13,.45,.10,'dark',10)                        # a bin
+    person(m,x,y-.12,.14,'green',1.15)                                    # the vendor behind the hatch
+    person(m,x-.42,fy-.55,.14,'coat')                                     # the queue
+    person(m,x+.05,fy-.88,.14,'green')
 
 # Each flight starts above the weathervane and ends inside the plinth.
 RAIN_GROUPS = 24
@@ -577,8 +618,9 @@ def build():
     mill(t,'PolderMill',10.0,0.45,True)
     stalls(t)
     coffeeshop(t)
+    frietkraam(t)
     lights=[t.mesh('LitWindows'+str(i),visibility=200+i) for i in range(8)]
-    rows=[(-.22,[-10.7,-8.85,-7.0,-4.08,-2.42,2.49,4.29]),
+    rows=[(-.22,[-10.7,-8.85,-7.0,COFFEE_X,-2.42,2.49,4.29]),
           (3.30,[-10.7,-8.92,-4.68,4.98,9.8]),(6.14,[-10.7,-8.92,-4.68,4.98,9.8]),
           # The tenth back-row house sat at 5.9; at 1.64 m wide it stood 0.15 m in the side canal (Will, 2026-12-02:
           # "some objects extend into the water"). At 5.74 its wall stops at the canal edge; only its eave, 2 m up, overhangs.
@@ -590,7 +632,9 @@ def build():
             # Lit panes share a visibility actor per stagger; convert their local vertices to world space.
             lit=lights[count%len(lights)]
             offset=len(lit.vertices)
-            house(m,lit,0,0,1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,WALLS[(count*5)%len(WALLS)])
+            coffee=(row==-.22 and x==COFFEE_X)      # house 3 is the coffeeshop: wider, in dark brick
+            house(m,lit,0,0,COFFEE_W if coffee else 1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,
+                  'w_dark' if coffee else WALLS[(count*5)%len(WALLS)])
             for i in range(offset,len(lit.vertices)):
                 a,b,c=lit.vertices[i]
                 lit.vertices[i]=(a+x,b+row,c)
