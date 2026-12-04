@@ -109,6 +109,10 @@ screensaver and idle timeout to their previous values.
   before this run (`e0fc8205dd63520f35e6b953b3e2069c88c23d9798c4e3950527cf437a5cda98`);
   J‑46d342bbc256, J‑9e28672008d1 and J‑a691481c6a6d restored Cloudgate
   Gompa, the 11-minute interval and the ten-minute idle timeout.
+  A later attempt to collect older queue logs was cancelled when it was found
+  to target that older APK after another session had installed a newer build.
+  J‑e55aac4421c5 reinstalled and launcher-verified that newer APK
+  (`013272602f9381578e9f39aa841d44e1eb44a3a2d61f32576c842da3ccad3d8c`).
   `python3 scripts/summarize-dream-fps.py <frame-profile.log> ...` reproduces
   these window counts and ranges from the saved monotonic timestamps.
 - Clocks resume session J‑5386ff952d10 showed Tide Harbour before Home and
