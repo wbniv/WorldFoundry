@@ -100,7 +100,7 @@ Will, 2026‑12‑04: "while you're doing a pass on all the levels, also default
 So this pass also:
 1. **Inventory.** Writes a per-level table for both packs, kept in this plan: a settings holder with the global sheet (yes/no) and phone capabilities (yes/no).
 2. **Every level gets the sheet.** A level with its own holder adds `@include global_settings.inc`. A level with none places one minimal `LevelSettings` object, as the HOWTO already describes. Then it is rebuilt and its capabilities are regenerated.
-3. **`--no-fps` in the Dream host.** It goes, so On is the default on the TV and a level's saved "0" is the only way to turn the counter off. If Will wants it kept, a stored "1" still overrides it. A test asserts whichever is chosen.
+3. **`--no-fps` in the Dream host.** **Decided by Will, 2026‑12‑04:** "yes: confirming the frame-rate counter should be on by default on the TV (dropping --no-fps). yes, defaulted on in the level settings. all levels should have this setting". Done on branch `perm-vram` (`f7da54e7a`: `dream_host.cc` passes no `--no-fps`, `tests/test_dream_host_vram.py` asserts it). It goes, so On is the default on the TV and a level's saved "0" is the only way to turn the counter off. If Will wants it kept, a stored "1" still overrides it. A test asserts whichever is chosen.
 
 **HOWTO.** See [HOWTO updates](#howto-updates).
 
