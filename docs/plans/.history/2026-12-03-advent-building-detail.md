@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/d483e8c1f) | Advent: the back ridge's snow mounds are gone and the top shelf is shortened to 14.5 m behind its buildings |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e36c683f5) | Advent: day 14's curved roofs reshaped to the art's traced silhouette (option B) |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1d84efb67) | Advent: day 19's library at the art's own proportions |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f2a4313c2) | Advent: day 17's conservatory at the art's own proportions |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/2f8cd74f1) | Advent: day 12's station skyline revised from the traced art (towers, glazed arch, pediment) |
@@ -22,6 +24,16 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+d483e8c1f	author	Will Norris
+d483e8c1f	added	1
+d483e8c1f	deleted	1
+d483e8c1f	files	1
+d483e8c1f	body	Will, 2026-12-04: "the mounds of snow replacing the castle at top are weird. get rid of them and shorten the top shelf". Generator only; the\nlevel outputs need regenerating. Capture from the review level in the desktop engine.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+e36c683f5	author	Will Norris
+e36c683f5	added	1
+e36c683f5	deleted	0
+e36c683f5	files	1
+e36c683f5	body	Will chose option B (2026-12-04): keep day 14's 3D curved roof and give it the art's\nsilhouette. The art paints two roofs over the red front. pagoda() now builds both from\none curved-hip helper (_curved_hip):\n- low side roofs over the whole body, ridged at v 0.077 nearly to the ends, corners\n  turned up to v 0.065;\n- a raised central roof over u 0.275..0.725, ridged at v 0.029 with upturned tips, its\n  eave (v 0.12) standing on the low roof.\nOne gold finial at the middle reaches the top of the art. It replaces the two ridge posts,\nwhich stood 0.9 m above it.\n\nfronts.silhouette_envelope reads the top of everything modelled over a column, seen\nsquare-on. The new test holds day 14's silhouette to outlines.json: error 0.045 -> 0.005\n(90th percentile 0.019). ROOF_RISE 14 1.86 -> 0.96. The roof is lower and less dramatic\nthan before because that is what the art paints.\n\nMerged onto 7c40cd64d. These outputs are the first built with 1472e2539's lancet relief\nfor day 13 and with 7c40cd64d's director. Triangles 22 648 -> 23 190 in both modes.\nChecks: 115 Advent tests and timeline --selftest PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 1d84efb67	author	Will Norris
 1d84efb67	added	1
 1d84efb67	deleted	0
