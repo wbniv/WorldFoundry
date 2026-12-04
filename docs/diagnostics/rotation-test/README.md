@@ -61,6 +61,8 @@ screensaver and idle timeout to their previous values.
   review found at least 25 scene changes, exceeding 19 transitions. The
   observation started partway through an existing shuffle and does not
   establish that all 18 distinct entries occurred before a rollover.
+  The timeline also has a 112-second gap between frames 043 and 044, during
+  which one or more intermediate scenes could have been missed.
   The first captured frame of each distinct visible run, in order, is 002,
   005, 007, 009, 011, 013, 016, 018, 020, 023, 025, 027, 030, 031, 033,
   036, 038, 040, 042, 044, 045, 048, 050, 053, 056 and 058. Frame 001 shows
