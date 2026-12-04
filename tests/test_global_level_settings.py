@@ -167,3 +167,71 @@ def test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons()
     different from the rest of the form."""
     for oas in holders():
         assert '"Off|On"' not in oas.read_text(), f"{oas.name}: declare it as a checkbox (see global_settings.inc)"
+
+
+# Every level of both packs carries the global sheet and has a capabilities file
+# (docs/plans/2026-12-04-single-room-levels-use-perm-vram.md, "Inventory"; Will, 2026-12-04: "all levels should have
+# this setting"). Resolved from what the level places and from the built file, not from a grep of the .lev for the
+# field's name: a .lev stores a holder's fields by value only when they differ from the default.
+PACKS = {"clocks": ROOT / "wflevels/clocks-menu.manifest", "aquarium": ROOT / "wflevels/aquarium-menu.manifest"}
+# Tanks with no capabilities file yet. Only Sea Stars has one (the Aquarium Dream serves it through LevelSettings.java);
+# the other tanks wait on a decision about how the Aquarium's phone form reaches each tank's settings (plan, Inventory).
+# strict xfail: a tank that gains one must leave this list.
+TANKS_WITHOUT_CAPABILITIES = {"aquarium", "aquarium_blue_shrimp", "aquarium_betta", "aquarium_jellyfish",
+                              "aquarium_lionfish", "aquarium_plants", "aquarium_arowana", "aquarium_tiger_barbs",
+                              "aquarium_thai_reef", "aquarium_thai_reef_anime", "aquarium_discus"}
+
+
+def pack_levels():
+    return [(pack, level) for pack, manifest in PACKS.items()
+            for level in re.findall(r"^\s*level\s+(\S+?)-standalone\.iff", manifest.read_text(), re.M)]
+
+
+def level_holders(level):
+    """(object name, class name) of each settings holder the level places, from wflevels/<id>/<id>.lev."""
+    stems = {p.stem for p in holders()}
+    placed = []
+    for chunk in (ROOT / "wflevels" / level / f"{level}.lev").read_text(errors="replace").split("{ 'OBJ'")[1:]:
+        name = re.search(r"\{ 'NAME' \"([^\"]+)\" \}", chunk)
+        cls = re.search(r"\{ 'NAME' \"Class Name\" \} \{ 'DATA' \"(\w+)\" \}", chunk)
+        if name and cls and cls.group(1).lower() in stems:
+            placed.append((name.group(1), cls.group(1).lower()))
+    return placed
+
+
+def capability_files(level):
+    """The generator's --out in wflevels/<id>/build.sh, the conventional wflevels/<id>/settings-capabilities.json,
+    and the Android assets (Sea Stars' was patched in place: no generator command)."""
+    build = (ROOT / "wflevels" / level / "build.sh").read_text().replace("\\\n", " ")
+    outs = [ROOT / m for m in re.findall(r"gen-settings-capabilities\.py .*?--out\s+(\S+)", build)]
+    outs.append(ROOT / "wflevels" / level / "settings-capabilities.json")
+    outs.extend(sorted((ROOT / "android/screensaver/src").glob("*/assets/*-settings.json")))
+    return [p for p in dict.fromkeys(outs) if p.exists()]
+
+
+@pytest.mark.parametrize("pack,level", pack_levels())
+def test_every_pack_level_places_a_holder_with_the_global_sheet(pack, level):
+    placed = level_holders(level)
+    assert len(placed) == 1, f"{level}: expected one settings holder, found {placed}"
+    oas = (OAS / f"{placed[0][1]}.oas").read_text()
+    assert "@include global_settings.inc" in oas, f"{level}: {placed[0][1]}.oas lacks the global sheet"
+
+
+@pytest.mark.parametrize("pack,level", pack_levels())
+def test_every_pack_levels_built_file_lists_show_framerate(pack, level):
+    built = ROOT / "wflevels" / f"{level}-standalone.iff"
+    assert built.exists(), f"build {level}"
+    assert b"Show framerate" in built.read_bytes(), f"{level}: the built level does not list Show framerate; rebuild it"
+
+
+@pytest.mark.parametrize("pack,level", [pytest.param(p, l, marks=pytest.mark.xfail(
+    strict=True, reason="no capabilities yet: decision pending")) if l in TANKS_WITHOUT_CAPABILITIES else (p, l)
+    for p, l in pack_levels()])
+def test_every_pack_level_has_capabilities_with_show_framerate_on(pack, level):
+    (name, cls), = level_holders(level)
+    owner = json.loads((ROOT / "wflevels" / level / "actor-map.json").read_text())["indices"][name]
+    matches = [o for path in capability_files(level) for o in json.loads(path.read_text())["objects"]
+               if o["owner"] == owner and o["type"].lower() == cls]
+    assert matches, f"{level}: no capabilities file describes {name} ({cls}, actor {owner})"
+    setting, = [s for s in matches[0]["settings"] if s["key"] == "Show framerate"]
+    assert setting["type"] == "boolean" and setting["value"] == "true", f"{level}: Show framerate must default to on"
