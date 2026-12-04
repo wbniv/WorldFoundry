@@ -943,6 +943,18 @@ def program():
     # whose line to the dancers the courtyard's front wheel rows and edge cut (Will, 2026-12-03). The base the push
     # starts from and returns to switches from the front view to the raised one while the camera is on the yak (push 1).
     set_('rb', sm((th - 2) / 6.0))
+    # Feature the actual walkers, rather than hoping the free-running orbit meets them.
+    # Ease in before the lead yak reaches the bridge and out after it leaves.
+    bridge_shots = []
+    for i, start in enumerate(L.CROSSINGS):
+        inbound = fmod(P.var('q4') * 3 + i, 2) < .5
+        bridge_time = tq - start - ite(inbound, 0, 94)
+        bridge_shots.append(sm((bridge_time + 45) / 45) * (1 - sm((bridge_time - 35) / 45)))
+    set_('bridge_shot', mx(bridge_shots[0], mx(bridge_shots[1], bridge_shots[2])))
+    # The upward walk's stair-foot time is relative to the chosen house route.
+    sf = P.var('vl0sf')
+    set_('stair_shot', ite(P.var('vl0act') > .5,
+         sm((tq - L.VILLAGER_UP[0]) / 35) * sm((sf + 35) / 35) * (1 - sm((sf - 32) / 35)), 0))
     still = prop(None, 'Camera motion', 0)
     coefs = [coefficients(i) for i in range(legs)]
     names = ('x', 'y', 'z')
@@ -955,6 +967,12 @@ def program():
         base = L.FRONT[k] + (L.SHOW_RAISED[k] - L.FRONT[k]) * P.var('rb')
         shot = ite(qn < .5, base + (L.YAK_SHOT[k] + (L.YAK_CLOSE[k] - L.YAK_SHOT[k]) * P.var('close') - base) * P.var('push') + arch, ite(qn < 1.5, L.SHOTS[15][k], ite(qn < 2.5, L.SHOTS[30][k], L.SHOTS[45][k])))
         pose = journey + (shot - journey) * P.var('shotw')
+        bridge_view = (36.0, -15.0, 10.0, 36.0, .5, 5.0)[k]
+        stair_view = (-8.0, -12.0, 25.0, -8.0, -3.0, 13.0)[k]
+        feature = P.var('bridge_shot') * (1 - P.var('shotw'))
+        pose = pose + (bridge_view - pose) * feature
+        feature = P.var('stair_shot') * (1 - P.var('shotw')) * (1 - P.var('bridge_shot'))
+        pose = pose + (stair_view - pose) * feature
         if k == 2:
             pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
         if k == 5:
