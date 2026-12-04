@@ -31,11 +31,14 @@ class Fit:
     roof: List[Tuple[List[Pt], Pt]] = field(default_factory=list)
 
 
-# stepped gable of day 3: (v top, v bottom, u left, u right) of each crow step above the wing cornice, then the finial
-STEPS_3 = ((0.22, 0.30, 0.30, 0.70), (0.165, 0.22, 0.34, 0.66), (0.105, 0.165, 0.385, 0.615),
-           (0.055, 0.105, 0.43, 0.57), (0.03, 0.055, 0.455, 0.545))
-FINIAL_3 = ((0.46, 0.03), (0.5, 0.0), (0.54, 0.03))
-
+# stepped gable of day 3, traced (trace_outline.py, outlines.json): (v top, v bottom, u left, u right) of each crow step above the
+# wing cornice; the finial, and the wing ends (a ball at each corner, a scroll at the foot of the gable), as convex UV polygons
+STEPS_3 = ((0.222, 0.305, 0.266, 0.734), (0.165, 0.222, 0.312, 0.688), (0.105, 0.165, 0.371, 0.629),
+           (0.052, 0.105, 0.422, 0.578), (0.041, 0.052, 0.470, 0.530))
+FINIAL_3 = ((0.482, 0.041), (0.518, 0.041), (0.512, 0.004), (0.5, 0.0), (0.488, 0.004))
+WINGS_3 = (((0.010, 0.305), (0.062, 0.305), (0.058, 0.280), (0.036, 0.272), (0.014, 0.280)),
+           ((0.221, 0.305), (0.266, 0.305), (0.266, 0.268), (0.244, 0.267), (0.223, 0.280)))
+WALL_V_3 = 0.305
 
 def _quad(pts, normal, uvs=None):
     return list(pts), uvs, normal
@@ -50,8 +53,9 @@ def _wall_box(W, d, h, fy):
             ([(x1, fy, 0), (x1, y1, 0), (x1, y1, h), (x1, fy, h)], 'wall', (1, 0, 0))]
 
 
-def stepped(W: float, d: float, wall_v: float = 0.30) -> Fit:
-    """Day 3: the art is square, drawn uniformly (W high). The stepped gable stands as a 0.3 m plate in front of a gable-end roof."""
+def stepped(W: float, d: float, wall_v: float = WALL_V_3) -> Fit:
+    """Day 3: the art is square, drawn uniformly (W high). The stepped gable, its finial and the wing ends are cut from the art
+    and stand 0.3 m deep in front of a gable-end roof."""
     fy, H = -d / 2, W
     z = lambda v: (1 - v) * H
     wall_h = z(wall_v)
@@ -61,16 +65,11 @@ def stepped(W: float, d: float, wall_v: float = 0.30) -> Fit:
     fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
                             [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
     t = 0.3
-    for vt, vb, u0, u1 in STEPS_3:
-        x0, x1 = (u0 - .5) * W, (u1 - .5) * W
-        zt, zb = z(vt), z(vb)
-        fit.facade.append(_quad([(x0, fy, zb), (x1, fy, zb), (x1, fy, zt), (x0, fy, zt)], (0, -1, 0), [(u0, vb), (u1, vb), (u1, vt), (u0, vt)]))
-        fit.solid += [([(x0, fy + t, zb), (x1, fy + t, zb), (x1, fy + t, zt), (x0, fy + t, zt)], 'wall', (0, 1, 0)),
-                      ([(x0, fy, zt), (x1, fy, zt), (x1, fy + t, zt), (x0, fy + t, zt)], 'wall', (0, 0, 1)),
-                      ([(x0, fy, zb), (x0, fy + t, zb), (x0, fy + t, zt), (x0, fy, zt)], 'wall', (-1, 0, 0)),
-                      ([(x1, fy, zb), (x1, fy + t, zb), (x1, fy + t, zt), (x1, fy, zt)], 'wall', (1, 0, 0))]
-    pts = [((u - .5) * W, fy, z(v)) for u, v in FINIAL_3]
-    fit.facade.append(_quad(pts, (0, -1, 0), [(u, v) for u, v in FINIAL_3]))
+    pieces = [([(u0, vb), (u1, vb), (u1, vt), (u0, vt)], t / W) for vt, vb, u0, u1 in STEPS_3]
+    pieces.append((list(FINIAL_3), t / W))
+    for wing in WINGS_3:
+        pieces += [(list(wing), 0.2 / W), ([(1 - u, v) for u, v in wing][1::-1] + [(1 - u, v) for u, v in wing][:1:-1], 0.2 / W)]
+    extrude_pieces(fit, pieces, W, fy)
     # gable-end roof behind the plate: two slopes to a ridge along Y, eaves 0.3 m out
     o, y0, y1 = 0.3, fy + t, fy + d + 0.3
     eave = wall_h - 0.15
@@ -361,6 +360,33 @@ def gothic_envelope(u: float, g=GOTHIC_13) -> float:
     return best
 
 
+def extrude_pieces(fit, pieces, W, fy):
+    """Cut each convex UV polygon out of a uniformly scaled art (x = (u - 0.5) W, z = (1 - v) W) and extrude it back by its
+    depth (in units of W): the front takes the art, the back and the sides are the body colour. The first edge of each
+    polygon sits on what is below it, so it gets no side face."""
+    for poly, depth in pieces:
+        t = depth * W
+        front = [((u - .5) * W, fy, (1 - v) * W) for u, v in poly]
+        back = [(px, fy + t, pz) for px, _, pz in front]
+        fit.facade.append((front, list(poly), (0, -1, 0)))
+        fit.solid.append((back[::-1], 'wall', (0, 1, 0)))
+        for i in range(1, len(poly)):
+            a, b = front[i], front[(i + 1) % len(poly)]
+            ex, ez = b[0] - a[0], b[2] - a[2]
+            ln = math.hypot(ex, ez)
+            fit.solid.append(([a, (a[0], fy + t, a[2]), (b[0], fy + t, b[2]), b], 'wall', (ez / ln, 0, -ex / ln)))
+
+
+def painted_envelope(fit: Fit, u: float) -> float:
+    """The top (art v) of the painted front over column u: the highest edge of any facade face's UV polygon there, else 1."""
+    best = 1.0
+    for _, uvs, _ in fit.facade:
+        for (ua, va), (ub, vb) in zip(uvs, list(uvs[1:]) + [uvs[0]]):
+            if ua != ub and min(ua, ub) <= u <= max(ua, ub):
+                best = min(best, va + (vb - va) * (u - ua) / (ub - ua))
+    return best
+
+
 def gothic_gable(W: float, d: float, g=GOTHIC_13) -> Fit:
     """Day 13: uniform scale (W high, the art's own proportions). The wall is art v from the parapet down; the pinnacles,
     finials and gable finial are the art's own outline extruded back; a hip roof replaces the slate the art paints above."""
@@ -373,27 +399,34 @@ def gothic_gable(W: float, d: float, g=GOTHIC_13) -> Fit:
     fit.solid += _wall_box(W, d, wall_h, fy)
     fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
                             [(0, 1), (1, 1), (1, g['parapet_v']), (0, g['parapet_v'])]))
-    for poly, depth in gothic_pieces(g):
-        t = depth * W
-        front = [(x(u), fy, z(v)) for u, v in poly]
-        back = [(px, fy + t, pz) for px, _, pz in front]
-        fit.facade.append((front, list(poly), (0, -1, 0)))
-        fit.solid.append((back[::-1], 'wall', (0, 1, 0)))
-        for i in range(1, len(poly)):                 # every edge but the first, which sits on the wall top
-            a, b = front[i], front[(i + 1) % len(poly)]
-            ex, ez = b[0] - a[0], b[2] - a[2]
-            ln = math.hypot(ex, ez)
-            fit.solid.append(([a, (a[0], fy + t, a[2]), (b[0], fy + t, b[2]), b], 'wall', (ez / ln, 0, -ex / ln)))
+    extrude_pieces(fit, gothic_pieces(g), W, fy)
     _frustum(fit, W, d, fy, wall_h, rise, g['roof_inset'])
     return fit
 
 
-KINDS = {1: 'gable_end', 2: 'low_roof', 3: 'stepped', 4: 'mansard', 6: 'domes', 7: 'cross_gable', 8: 'gable_end', 9: 'gatehouse',
+def pediment(W: float, d: float, eave_v: float = 0.155) -> Fit:
+    """Day 8: uniform scale (W high). The wall is the art from the cornice (eave_v) down; the pediment is the art's triangle
+    cut out and standing 0.35 m deep, and a gable roof runs back from it with its ridge at the apex."""
+    fy, H = -d / 2, W
+    wall_h = (1 - eave_v) * H
+    fit = Fit(wall_h, rise=H - wall_h)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, eave_v), (0, eave_v)]))
+    t = 0.35
+    extrude_pieces(fit, [([(0.0, eave_v), (1.0, eave_v), (0.5, 0.0)], t / W)], W, fy)
+    o, y0, y1, eave = 0.3, fy + t, fy + d + 0.3, wall_h - 0.1
+    fit.roof += [([(-W / 2 - o, y0, eave), (0, y0, H), (0, y1, H), (-W / 2 - o, y1, eave)], (-0.6, 0, 0.8)),
+                 ([(W / 2 + o, y0, eave), (W / 2 + o, y1, eave), (0, y1, H), (0, y0, H)], (0.6, 0, 0.8))]
+    return fit
+
+
+KINDS = {1: 'gable_end', 2: 'low_roof', 3: 'stepped', 4: 'mansard', 6: 'domes', 7: 'cross_gable', 8: 'pediment', 9: 'gatehouse',
          10: 'low_roof', 11: 'low_roof', 12: 'arched', 13: 'gothic_gable', 14: 'pagoda', 15: 'domes', 17: 'low_roof',
          19: 'low_roof', 21: 'low_roof', 22: 'domes', 24: 'gable_end'}
 TOP_V = {6: 0.2}                                   # art rows above the wall that are painted roof (replaced by real domes)
-PEAK_U = {1: 0.5, 8: 0.5, 24: 0.37}
-EAVE_V = {1: 0.12, 8: 0.15, 24: 0.19}
+PEAK_U = {1: 0.5, 24: 0.37}
+EAVE_V = {1: 0.12, 24: 0.19}
 DOMES = {6: [(0.5, 0.12, 0.5, 1.0), (0.06, 0.04, 0.3, 0.45), (0.94, 0.04, 0.3, 0.45), (0.27, 0.05, 0.3, 0.55), (0.73, 0.05, 0.3, 0.55)],
          15: [(0.5, 0.17, 0.4, 1.4)], 22: [(0.5, 0.10, 0.3, 0.9)]}
 GLASS = (17,)
@@ -412,7 +445,7 @@ def z_of_v(n: int, W: float, wall_h: float, v: float) -> float:
     if kind == 'gable_end':
         eave = EAVE_V[n]
         return wall_h + (eave - v) * wall_h / (1 - eave)
-    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic_gable'):
+    if kind in ('stepped', 'cross_gable', 'mansard', 'pagoda', 'gatehouse', 'gothic_gable', 'pediment'):
         return (1 - v) * W
     if kind == 'arched':
         return (1 - v) / (1 - 0.15) * wall_h
@@ -493,6 +526,8 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
         return pagoda(W, d)
     if kind == 'gothic_gable':
         return gothic_gable(W, d)
+    if kind == 'pediment':
+        return pediment(W, d)
     return gatehouse(W, d)
 
 

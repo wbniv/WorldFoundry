@@ -139,6 +139,13 @@ flowchart LR
 
 Captures come from the desktop engine on 13 December at 18:00 (`capture_day13.py`, signals only), and `build_day13_row.py` renders the sweep card. The checks were the 102 Advent tests, the framing self-test, and the desktop capture set and key run (`check-advent-24-buildings.py --capture-set --app`), all passing. One flaw shows in the close-up and is older than this change: Phase 2's rectangular relief frame sits over the gable's pointed window.
 
+### The remaining fronts: days 3, 8, 12, 14, 17 and 19 revised the same way
+
+**Will, 2026‑12‑04: "they all need to be revised".** Each day gets the day 13 method: the art at uniform scale, its skyline traced by `trace_outline.py` into `outlines.json`, and the modelled skyline held to that trace by `test_a_revised_front_is_uniform_and_its_skyline_follows_the_traced_art` (mean error at most 0.01 of the face width, 90th percentile at most 0.025). The tracer has a second mode for these arts: the backdrop above the building (sky, or day 3's brick) is flood-filled from the top corners after a 9 px blur, so whatever it cannot reach is the building. `fronts.painted_envelope` reads the top of the painted front from any fit's facade UVs, so the one test serves every kind. Captures are `capture_day13.py --day N`, on December N at 18:00.
+
+- **Day 3 (stepped gable):** the steps, the finial ball and the wing ends (a ball at each corner, a scroll at each foot of the gable) are cut from the art and extruded (`STEPS_3`, `FINIAL_3`, `WINGS_3`, via `fronts.extrude_pieces`, which day 13 now uses too). The wall is to the cornice at v 0.305. The skyline error falls from 0.021 to **0.002** (90th percentile 0.005). 22 003 triangles. [Before and after](2026-12-03-advent-building-detail/day3-before-after.png).
+- **Day 8 (temple):** a new kind, `pediment`. The art is now at uniform scale: the body grows from 5.4 m to 6.76 m (the art was squashed to 0.79 before), which no plaque in the wide shots is hidden behind. The wall goes to the cornice at v 0.155, and the pediment triangle is cut from the art and stands 0.35 m deep, with a gable roof behind ridged at its apex. The plaque moves to its medallion at 4.16 m. Skyline error **0.002**. 22 012 triangles. [Before and after](2026-12-03-advent-building-detail/day8-before-after.png).
+
 ## Questions for Will
 
 | # | Question | Recommendation |

@@ -101,8 +101,9 @@ def camera_words() -> List[str]:
         f": av-tourw-app {C_DRIFT} av@ if {C_MODE} av@ else 0 then 3 = if {L.C_TOURW} av@ av-sm else 0 then {L.C_TWE} av! ;",
         # holding a direction in the wide shot turns and dollies the camera; letting go glides back; idle starts the tour
         f": av-steer {L.C_PHASE} av@ {L.PH_WIDE} = {L.C_PHASE} av@ {L.PH_SHAKE} = | if 1 else 0 then {T0} av! "
-        + " ".join(f"{RAW} av@ {bit} av-b {T0} av@ * {C_CTRL} av@ * if {cell} av@ {C_DT} av@ + else 0 then {cell} av!"
-                   for bit, cell in ((L.BTN_LEFT, L.C_HL), (L.BTN_RIGHT, L.C_HR), (L.BTN_UP, L.C_HU), (L.BTN_DOWN, L.C_HD))) + " "
+        + " ".join(f"{RAW} av@ {bit} av-b {RAW} av@ {touch} av-b | {T0} av@ * {C_CTRL} av@ * if {cell} av@ {C_DT} av@ + else 0 then {cell} av! "
+                   f"{RAW} av@ {touch} av-b {T0} av@ * {C_CTRL} av@ * if {cell} av@ {lit(L.TOUCH_START)} max {cell} av! then"
+                   for (bit, touch), cell in zip(L.TOUCH_STEER, (L.C_HL, L.C_HR, L.C_HU, L.C_HD))) + " "
         + " ".join(f"{cell} av@ {lit(L.HOLD_START)} - {lit(L.HOLD_RAMP)} / av-sm {t} av!"
                    for cell, t in ((L.C_HL, T1), (L.C_HR, T2), (L.C_HU, T3), (L.C_HD, T4))) + " "
         f"{L.C_AZU} av@ {T2} av@ {T1} av@ - {lit(L.STEER_AZ_RATE)} * {C_DT} av@ * + {lit(-L.STEER_AZ_MAX)} max {lit(L.STEER_AZ_MAX)} min {L.C_AZU} av! "

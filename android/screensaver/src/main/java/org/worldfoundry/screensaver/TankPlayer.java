@@ -51,6 +51,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private static native void nativeStop();
     private static native boolean nativeKey(int keyCode, boolean down);
     private static native void nativeTouchConfigure(boolean enabled, float density);
+    private static native void nativeLevelGestures(boolean on);
     private static native boolean nativeStick(float x, float y, float hatX, float hatY);
     private static native boolean nativeTouch(int action, int actionIndex, int viewWidth, int viewHeight,
                                               int[] ids, float[] xs, float[] ys);
@@ -160,6 +161,9 @@ final class TankPlayer implements SurfaceHolder.Callback {
 
     /** A remote key for the tank menu; true when the engine uses it. Inert outside the menu. */
     boolean key(int keyCode, boolean down) { return nativeKey(keyCode, down); }
+
+    /** Camera gestures on a touchscreen: a one-finger drag turns the level's camera, a two-finger pinch dollies it. Advent only. */
+    void levelGestures(boolean on) { nativeLevelGestures(on); }
 
     /** A hardware gamepad's left stick and hat; true when the host took them. */
     boolean stick(float x, float y, float hatX, float hatY) { return nativeStick(x, y, hatX, hatY); }

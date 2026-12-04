@@ -3,7 +3,9 @@
 #include <jni.h>
 #include <android/log.h>
 
+#include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
@@ -27,6 +29,7 @@
 #include <runtime_properties.hpp>
 #include <runtime_property_host.hpp>
 
+#include "level_gestures.h"
 #include "menu_key_latch.h"
 #include "clock_menu_touch.h"
 #include "touch_bridge.h"
@@ -137,6 +140,20 @@ TouchBridge touchBridge;   // the on-screen controller on a phone; its buttons g
 ClockMenuTouch clockMenuTouch;
 std::atomic<bool> phoneTouch{false};
 GamepadStick gamepadStick; // a hardware gamepad's analog stick and hat, through menuKeys
+// Camera gestures on a touchscreen (docs/plans/2026-12-03-advent-camera.md, C4): a drag or a pinch inside a level that asks for them
+// (the Advent app) becomes the spare joystick bits the level's director reads. Game thread only.
+LevelGestures levelGestures;
+std::atomic<bool> levelGesturesOn{false};
+uint32_t gestureHeld = 0;
+static void applyGestures(uint32_t mask) {
+    if (const uint32_t pressed = mask & ~gestureHeld) menuKeys.keyDown(pressed);
+    if (const uint32_t released = gestureHeld & ~mask) menuKeys.keyUp(released);
+    gestureHeld = mask;
+}
+static void releaseGestures() {
+    levelGestures.reset();
+    applyGestures(0);
+}
 
 // Touch events from the UI thread, handled on the game thread: the engine's settings form and the controller both
 // change game state, and the engine is single-threaded. One record is one MotionEvent.
@@ -322,15 +339,25 @@ static void pumpTouch(int surfaceW, int surfaceH) {
         }
         if (!settingsTouch && menuRowTouch(e, fx, fy)) {
             touchBridge.release(menuKeys);
+            releaseGestures();
             continue;
         }
         if (settingsTouch) {
             clockMenuTouch.cancel(menuKeys);
             touchBridge.release(menuKeys);
+            releaseGestures();
         } else if (!phoneTouch.load()) {
             touchBridge.event(e.action, e.actionIndex, e.points.data(), e.points.size(), e.viewWidth, e.viewHeight, menuKeys);
+        } else if (levelGesturesOn.load()) {
+            applyGestures(levelGestures.event(e.action, e.actionIndex, e.points.data(), e.points.size()));
         }
     }
+    // The gesture anchors close on the fingers once a frame, so the camera stops a moment after a finger does.
+    static auto last = std::chrono::steady_clock::now();
+    const auto now = std::chrono::steady_clock::now();
+    const float seconds = std::min(0.25f, std::chrono::duration<float>(now - last).count());
+    last = now;
+    if (levelGesturesOn.load() && phoneTouch.load()) applyGestures(levelGestures.tick(seconds));
 }
 
 extern "C" int WFMaximumSurfaceHeight();   // engine (game/global_settings.cc): the level's cap on rows, 0 for none
@@ -420,6 +447,8 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativePrepare(JNIEnv*, jclass) {
     menuKeys.clear();
     touchBridge.reset();
     clockMenuTouch.cancel(menuKeys);
+    levelGestures.reset();
+    gestureHeld = 0;
     gamepadStick.reset();
     plantedBridge.reset();
 }
@@ -447,7 +476,14 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeStick(JNIEnv*, jclass, jfloat
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeTouchConfigure(JNIEnv*, jclass, jboolean enabled, jfloat density) {
     touchBridge.configure(enabled == JNI_TRUE, density);
+    levelGestures.configure(density);
     phoneTouch.store(enabled == JNI_TRUE);
+}
+
+// The Advent app asks for the camera gestures (a drag turns, a pinch dollies); every other flavor leaves touch to the menu.
+extern "C" JNIEXPORT void JNICALL
+Java_org_worldfoundry_screensaver_TankPlayer_nativeLevelGestures(JNIEnv*, jclass, jboolean on) {
+    levelGesturesOn.store(on == JNI_TRUE);
 }
 
 // One touch event on the surface view (UI thread): queued for the game thread, which gives it to the settings form

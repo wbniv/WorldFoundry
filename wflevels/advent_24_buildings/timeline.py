@@ -217,8 +217,13 @@ class App:
         idle starts the tour pass. Float32 at every store, as the director's cells are."""
         dt = f32(dt)
         wide = self.phase in (L.PH_WIDE, L.PH_SHAKE)
-        for bit in self.hold:
-            self.hold[bit] = f32(self.hold[bit] + dt) if (raw & bit and wide and self.control) else 0.0
+        for bit, touch in L.TOUCH_STEER:             # a D-pad key or its touch twin (drag, pinch) holds the same timer; touch skips the wait
+            if (raw & (bit | touch)) and wide and self.control:
+                self.hold[bit] = f32(self.hold[bit] + dt)
+                if raw & touch:
+                    self.hold[bit] = max(self.hold[bit], f32(L.TOUCH_START))
+            else:
+                self.hold[bit] = 0.0
         on = {bit: L.smooth((h - L.HOLD_START) / L.HOLD_RAMP) for bit, h in self.hold.items()}     # eased in: no jerk when a hold starts
         self.az = f32(max(-L.STEER_AZ_MAX, min(L.STEER_AZ_MAX, self.az + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.STEER_AZ_RATE * dt)))
         self.dist = f32(max(L.STEER_D_MIN, min(L.STEER_D_MAX, self.dist + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.STEER_D_RATE * dt)))

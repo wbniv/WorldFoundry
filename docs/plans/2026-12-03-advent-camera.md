@@ -4,7 +4,7 @@
 
 **Will, 2026‑12‑03:** "now that we have true 3d buildings, we should do more camera motion/effects to actually show that off!!!" and "and/or a way for user to control the camera?" Also, about the yaw of the buildings (the building-detail plan asked whether it should be switchable): "why not?"
 
-**Status:** decisions made 2026‑12‑03 (Will: "sure, take all your recommendations"): Orbit is the default with the Tour on top of it, steering is by holding the D-pad, the Tour plays in the Dream and in the app when idle, the haze is faint and a setting, touch drag and pinch follow, and the yaw becomes switchable (Phase Y). **Built and committed (2026‑12‑03): C0 the reference model, C1 the director with the Camera motion setting (Still, Drift, Orbit, Orbit and tour; default Orbit and tour), the tour pass in the Dream and in the idle app, C2 Camera control (hold the D-pad to turn and dolly, glide back after 4 s), and a faint build-time depth haze (the engine has no runtime write for fog, so it is not a checkbox; `ADVENT_NO_HAZE=1` builds without it). The generated director matches the reference over 31 000 frames of the zForth VM (worst 0.6 mm); [orbit capture](../diagnostics/advent-building-detail-2026-12-03/orbit-wide.png). **cast1 with the camera (release APK `9296fac639…`, J‑ffa4eff9c920, two 30 s runs, default settings, no castle): 33.2 and 31.8 fps, median 32.5, against 39.4 before it ([summary](../diagnostics/advent-building-detail-2026-12-03/cast1-camera-summary.json)): about 7 fps, above the 30 fps floor but the biggest single cost of the day. The camera moves no geometry, so the cost is what the orbit shows: from ±30° the side walls and the roofs fill more of the screen than the straight-on view did, and those are the textured parts. Untried levers, cheapest first: Camera motion Drift on the TV (the old straight-on view, to confirm the cause), a smaller sweep (ORBIT_DEG 20), the Roof texture and Wood side texture and Plaster side texture checkboxes.** **The close-up now arcs (part of C3): over the open-door hold the eye swings ±12° round the plaque and pushes in 12 %, eased at both ends so it joins the fly-in and the fly-out without a jump, and rests at the end of the arc through the fly-out; it is off when Camera motion is Still. The holds now ease in too (a steer and the glide back start gently), and the missing left side walls of the fitted wood and plaster buildings are fixed. The build with those two fixes is on cast1: 32.0 fps ([screen](../diagnostics/advent-building-detail-2026-12-03/closeup-arc-door12.png)).** The switchable yaw (Phase Y) is **dropped** (Will, 2026‑12‑04: "i don't think it's needed"): it needed about 70 extra actors for a 0.8° effect; the yaw stays baked in. **Everything together on cast1 (release APK `3d93d5b567…`: close-up arc, eased steering, side-wall fix, day 13; J‑f5fe99e1b31b, two 30 s runs): 31.6 and 32.1 fps, median 31.8, the same as before the arc and day 13 ([summary](../diagnostics/advent-building-detail-2026-12-03/cast1-final2-summary.json)).** Still to do: touch drag and pinch (C4), a cast1 profile and the installs.** Rank T4 (a new input model across the reference model, the generated director and the settings, and a wrong turn is expensive); phases after the first are T3.
+**Status:** decisions made 2026‑12‑03 (Will: "sure, take all your recommendations"): Orbit is the default with the Tour on top of it, steering is by holding the D-pad, the Tour plays in the Dream and in the app when idle, the haze is faint and a setting, touch drag and pinch follow, and the yaw becomes switchable (Phase Y). **Built and committed (2026‑12‑03): C0 the reference model, C1 the director with the Camera motion setting (Still, Drift, Orbit, Orbit and tour; default Orbit and tour), the tour pass in the Dream and in the idle app, C2 Camera control (hold the D-pad to turn and dolly, glide back after 4 s), and a faint build-time depth haze (the engine has no runtime write for fog, so it is not a checkbox; `ADVENT_NO_HAZE=1` builds without it). The generated director matches the reference over 31 000 frames of the zForth VM (worst 0.6 mm); [orbit capture](../diagnostics/advent-building-detail-2026-12-03/orbit-wide.png). **cast1 with the camera (release APK `9296fac639…`, J‑ffa4eff9c920, two 30 s runs, default settings, no castle): 33.2 and 31.8 fps, median 32.5, against 39.4 before it ([summary](../diagnostics/advent-building-detail-2026-12-03/cast1-camera-summary.json)): about 7 fps, above the 30 fps floor but the biggest single cost of the day. The camera moves no geometry, so the cost is what the orbit shows: from ±30° the side walls and the roofs fill more of the screen than the straight-on view did, and those are the textured parts. Untried levers, cheapest first: Camera motion Drift on the TV (the old straight-on view, to confirm the cause), a smaller sweep (ORBIT_DEG 20), the Roof texture and Wood side texture and Plaster side texture checkboxes.** **The close-up now arcs (part of C3): over the open-door hold the eye swings ±12° round the plaque and pushes in 12 %, eased at both ends so it joins the fly-in and the fly-out without a jump, and rests at the end of the arc through the fly-out; it is off when Camera motion is Still. The holds now ease in too (a steer and the glide back start gently), and the missing left side walls of the fitted wood and plaster buildings are fixed. The build with those two fixes is on cast1: 32.0 fps ([screen](../diagnostics/advent-building-detail-2026-12-03/closeup-arc-door12.png)).** The switchable yaw (Phase Y) is **dropped** (Will, 2026‑12‑04: "i don't think it's needed"): it needed about 70 extra actors for a 0.8° effect; the yaw stays baked in. **Everything together on cast1 (release APK `3d93d5b567…`: close-up arc, eased steering, side-wall fix, day 13; J‑f5fe99e1b31b, two 30 s runs): 31.6 and 32.1 fps, median 31.8, the same as before the arc and day 13 ([summary](../diagnostics/advent-building-detail-2026-12-03/cast1-final2-summary.json)).** Touch drag and pinch (C4) was built 2026‑12‑04 (see "Touch: drag to turn, pinch to dolly"). Still to do: a new level build and APK, a cast1 profile, the installs and a touch run on a phone or tablet.** Rank T4 (a new input model across the reference model, the generated director and the settings, and a wrong turn is expensive); phases after the first are T3.
 
 ## What the camera does today
 
@@ -42,6 +42,49 @@ stateDiagram-v2
     Tour --> Auto: pass ends
 ```
 
+## Touch: drag to turn, pinch to dolly (phase C4, built 2026‑12‑04)
+
+**What was there.** On a touchscreen phone or tablet the combined app draws no controller inside a level (`WFAndroidTouchLayout` hides it) and `dream_host.cc` hands touches only to the settings form and the menu rows, so the Advent app had no way to steer by touch at all. A TV remote reaches the level as joystick bits through `menuKeys`; so does a gamepad.
+
+**What was added.** A small pure-C++ recogniser, [`level_gestures.h`](../../android/screensaver/src/main/cpp/level_gestures.h), turns touches into four spare joystick bits (`EJ_BUTTONB_E..H`, `0x10 0x20 0x40 0x80`). The Advent app switches it on (`TankPlayer.levelGestures(true)` from `AdventActivity`); no other flavor changes. The director reads the bits from the same raw-buttons mailbox as the D-pad and treats each as the **twin of a D-pad key**: the same hold timer and steering rates, the same limits, the same glide back four seconds after release, but the timer starts at once and eases in over 0.2 s instead of waiting 0.5 s then easing over 0.6 s. A touch bit is not a D-pad bit, so it never moves the door focus or opens a door.
+
+| Gesture | Bit | Same as | Effect |
+| --- | --- | --- | --- |
+| One finger dragged right | `BTN_TURN_L` | Left held | the camera turns left round the village, so the scene follows the finger |
+| One finger dragged left | `BTN_TURN_R` | Right held | the camera turns right |
+| Two fingers spread | `BTN_IN` | Up held | dolly in (to 22 m) |
+| Two fingers pinched | `BTN_OUT` | Down held | dolly out (to 70 m) |
+| Tap, a resting finger, a vertical drag | none | none | nothing, as before |
+
+The recogniser is a **floating stick, not a position**: each finger has an anchor that trails it (time constant 0.12 s, never more than 40 dp behind). A bit is set while the finger is more than 3 dp (drag) or 4 dp (pinch) from its anchor, so the camera keeps turning while the finger keeps moving, stops about a quarter of a second after the finger does, and answers a reversal within three frames. The steering speed is the D-pad's (15° a second, 9 m a second), not the finger's. A direct position mapping would need an analog channel into the director, which the engine does not have; that is the trade made here.
+
+```mermaid
+flowchart LR
+    F["fingers on the view<br/>(UI thread, MotionEvent)"] --> Q["touch queue<br/>(nativeTouch)"]
+    Q --> P["pumpTouch on the game thread"]
+    P -->|"settings form or menu row takes it"| R["release the gesture bits"]
+    P -->|"otherwise, Advent app on a phone or tablet"| G["LevelGestures.event + tick<br/>(anchors trail the fingers)"]
+    G -->|"bits E..H"| K["menuKeys<br/>(held mask and press latch)"]
+    K --> J["HALInjectJoystickButtons"]
+    J --> D["zForth director: av-steer<br/>raw bit = D-pad twin, no 0.5 s wait"]
+    D --> C["camera eye and look"]
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Drag: one finger down
+    Drag --> Drag: finger moves, bit set beyond 3 dp of its anchor
+    Drag --> Pinch: second finger down, anchors reset
+    Pinch --> Drag: a finger lifts, anchors reset
+    Pinch --> Pinch: distance changes, bit set beyond 4 dp
+    Drag --> Idle: last finger up or cancel, bits released
+    Pinch --> Idle: cancel, bits released
+    Idle --> [*]
+```
+
+**Tests.** `task test-level-gestures` (host, `tests/level_gestures_test.cpp`: dead zone, directions, the coast after the finger stops, reversing, two fingers, re-anchoring, pointers by id, cancel; a swapped direction was checked to fail it). `tests/test_advent_camera.py` gains the touch cases (a touch hold steers within 0.1 s where the key does not, a spread dollies, touch never moves the focus, the sign of the turn, the Camera control setting turns it off), and `tests/verify_advent_24_buildings_forth.py` adds touch segments to its frame-by-frame comparison against the zForth VM.
+
 ## The yaw switch (Will: "why not?")
 
 Every building is turned by up to 0.8°, baked into its vertices. The reason it was not switchable is mechanical, not a judgment: a mesh actor turns about its own origin, and today the buildings' meshes sit in world coordinates with the actor at the origin, so a rotation would swing a building about the middle of the set. The fix is to give each building's actors their own origin at the building's centre (the geometry made local to it) and let the director write each building's heading from the **Building detail** checkbox. The shared aggregates (the roof, wood, plaster and pane meshes of all buildings) become one actor per building, which adds about 70 actors; the director writes the 170 or so headings only when the checkbox changes. The cost is measured, not assumed: actors and draw calls rise by about a third, so the phase ends with a cast1 profile, and if the draw calls cost more than 1 fps the shared meshes stay shared and the yaw stays baked in.
@@ -55,7 +98,7 @@ Every building is turned by up to 0.8°, baked into its vertices. The reason it 
 | C2 | **Camera control**: hold-to-steer in the reference and the director, with the settings row and the release glide | T4 | the scripted remote steers and returns; the existing key run still passes |
 | C3 | The Tour pass, the moving close-up, the idle trigger | T3 | captures along the pass; the Dream cycle still ends on time |
 | Y | The yaw switch: per-building actor origins and the heading write | T4 | the all-off review level is exactly square; the cast1 profile is recorded |
-| C4 | Phone and tablet drag and pinch (if Q5 is yes), README, install | T3 | the touch layout works on the Pixel once lent |
+| C4 | Phone and tablet drag and pinch (Q5 = yes), README, install | T3 | **built 2026‑12‑04** (host test, model, VM match); the install and the touch run on the Pixel and tablet are pending |
 
 Each phase ends with its own commit, the desktop check, and a 30 s cast1 profile of the default settings.
 
