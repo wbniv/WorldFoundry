@@ -26,7 +26,7 @@ BODY = {
 }
 # Fitted fronts (fronts.py, plan 2026-12-03-advent-building-detail.md): BODY's h is the eave line for these doors, ROOF_RISE
 # is how far the roof peaks above it, and ph puts the plaque on the painted medallion of the art.
-ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.14, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.24, 9: 1.1, 10: 0.7, 11: 0.7, 12: 1.18, 13: 2.3, 14: 1.86, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
+ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.14, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.24, 9: 1.1, 10: 0.7, 11: 0.7, 12: 1.18, 13: 2.3, 14: 0.96, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
 CHIMNEY_DZ = {7: 2.7}             # a chimney's top above the eave line; the default 2.0 suits the flat-topped boxes
 
 
@@ -141,6 +141,7 @@ BTN_A, BTN_UP, BTN_DOWN, BTN_RIGHT, BTN_LEFT = 1, 0x0800, 0x1000, 0x2000, 0x4000
 BTN_TURN_L, BTN_TURN_R, BTN_IN, BTN_OUT = 0x10, 0x20, 0x40, 0x80
 TOUCH_EASE = 0.2                                      # seconds a touch steer eases in over (a held D-pad key waits HOLD_START, then HOLD_RAMP)
 TOUCH_START = HOLD_START + HOLD_RAMP - TOUCH_EASE     # a touch hold timer starts here: the ramp has TOUCH_EASE left
+TOUCH_GAIN = 3.0                                      # a touch steer turns and dollies this many times faster than a held key (Will: "too much motion for too little change")
 TOUCH_STEER = ((BTN_LEFT, BTN_TURN_L), (BTN_RIGHT, BTN_TURN_R), (BTN_UP, BTN_IN), (BTN_DOWN, BTN_OUT))   # (D-pad key, its touch twin)
 
 
