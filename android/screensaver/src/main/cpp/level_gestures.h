@@ -30,7 +30,7 @@ public:
                          kActionPointerUp = 6;
     static constexpr float kDeadDrag = 3.0f, kDeadPinch = 4.0f;   // dp from the anchor before a bit is set
     static constexpr float kMaxLag = 40.0f;                        // dp the anchor may trail by: reversing answers at once
-    static constexpr float kTau = 0.12f;                           // seconds for the anchor to close on a still finger
+    static constexpr float kTau = 0.08f;                           // seconds for the anchor to close on a still finger
 
     // Before a run: the display's density scale (pixels per dp).
     void configure(float density) { density_ = density > 0 ? density : 1.0f; }

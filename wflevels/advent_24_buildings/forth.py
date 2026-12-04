@@ -106,6 +106,8 @@ def camera_words() -> List[str]:
                    for (bit, touch), cell in zip(L.TOUCH_STEER, (L.C_HL, L.C_HR, L.C_HU, L.C_HD))) + " "
         + " ".join(f"{cell} av@ {lit(L.HOLD_START)} - {lit(L.HOLD_RAMP)} / av-sm {t} av!"
                    for cell, t in ((L.C_HL, T1), (L.C_HR, T2), (L.C_HU, T3), (L.C_HD, T4))) + " "
+        + " ".join(f"{RAW} av@ {touch} av-b if {t} av@ {lit(L.TOUCH_GAIN)} * {t} av! then"
+                   for (_, touch), t in zip(L.TOUCH_STEER, (T1, T2, T3, T4))) + " "
         f"{L.C_AZU} av@ {T2} av@ {T1} av@ - {lit(L.STEER_AZ_RATE)} * {C_DT} av@ * + {lit(-L.STEER_AZ_MAX)} max {lit(L.STEER_AZ_MAX)} min {L.C_AZU} av! "
         f"{L.C_DSU} av@ {T4} av@ {T3} av@ - {lit(L.STEER_D_RATE)} * {C_DT} av@ * + {lit(L.STEER_D_MIN)} max {lit(L.STEER_D_MAX)} min {L.C_DSU} av! "
         f"{T1} av@ {T2} av@ + {T3} av@ + {T4} av@ + 0 > if 0 else {T0} av@ 0 = if 0 else {L.C_RET} av@ {C_DT} av@ + then then {L.C_RET} av! "

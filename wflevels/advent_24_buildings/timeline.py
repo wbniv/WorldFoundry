@@ -225,6 +225,9 @@ class App:
             else:
                 self.hold[bit] = 0.0
         on = {bit: L.smooth((h - L.HOLD_START) / L.HOLD_RAMP) for bit, h in self.hold.items()}     # eased in: no jerk when a hold starts
+        for bit, touch in L.TOUCH_STEER:             # a touch steer is TOUCH_GAIN times as fast: a short drag or pinch must show
+            if raw & touch:
+                on[bit] = f32(on[bit] * f32(L.TOUCH_GAIN))
         self.az = f32(max(-L.STEER_AZ_MAX, min(L.STEER_AZ_MAX, self.az + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.STEER_AZ_RATE * dt)))
         self.dist = f32(max(L.STEER_D_MIN, min(L.STEER_D_MAX, self.dist + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.STEER_D_RATE * dt)))
         steering = any(v > 0 for v in on.values())
