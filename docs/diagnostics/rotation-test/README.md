@@ -54,9 +54,7 @@ screensaver and idle timeout to their previous values.
   were restored by J‑0d0ffaa6c469 and J‑b3bbe801c594.
 - Cast1 Clocks capture J‑375208b229a0 ended early after frames 00–26. These
   frames are a partial sequence, not the requested complete rotation test;
-  they do not display FPS. The device was then occupied by another job. Cast1
-  still needs its prior Clocks choice (Cloudgate Gompa), 11-minute rotation
-  interval and 10-minute idle timeout restored after testing.
+  they do not display FPS. The device was then occupied by another job.
 - Replacement captures J‑a14e43a311f5 and J‑9de7de31b9fe also ended early;
   the latter has 15 frames in `clocks-mcp-partial/`. J‑e63e960aefd1 captured
   59 frames over approximately 27 minutes in `clocks-full-cycle/`. Visual
@@ -86,8 +84,7 @@ screensaver and idle timeout to their previous values.
   corrected APKs. Aquarium fixture J‑cc7e037e9a1e ran on cast1 in Random;
   J‑bb9dd5a452cf frames 017 and 023 show Clownfish with movement over 135
   seconds. Stills establish the displayed tank, not absence of a same-tank
-  reload. The corrected Aquarium APK restoration is J‑061a26a28c37. The Clocks
-  fixture remains to be checked.
+  reload. The corrected Aquarium APK restoration is J‑061a26a28c37.
 - The corrected Aquarium Dream was pinned to Clownfish with a one-minute
   rotation setting. J‑68e0bafd7957 frames 005 and 011 show Clownfish more
   than two minutes apart, with fish movement; frame 015 shows Home after
@@ -101,6 +98,10 @@ screensaver and idle timeout to their previous values.
   restored the corrected APK. Stills alone do not rule out a same-level
   reload; the one-entry queue test also passes and the Dream only enables
   timed rotation for catalogs with more than one entry.
+- The local queue test now also checks, across 100 shuffled cycles, that a
+  restored queue retains its saved order and next unplayed level. This covers
+  the policy in isolation; the device captures above establish same-level
+  resume but do not independently inspect the saved queue on Android.
 - The original TV chooser trapped directional focus in the level list, so the
   interval buttons could not be reached. A shared Android chooser fix was
   tested on cast1 using APKs that differ from the corrected test builds only
