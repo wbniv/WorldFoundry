@@ -153,8 +153,11 @@ at level shutdown, and uploads into the existing textures on a room change. The
 `--vram-slot-*` and `--vram-perm-*` switches are upper limits (and the room slot
 size of a level cooked before this, which has no `VRPG`); a page over a limit or
 over the device's `GL_MAX_TEXTURE_SIZE` stops the engine with a FatalError naming
-the page. Check the limits in every target host: an Android Dream does not see a
-desktop launch option.
+the page. The defaults are cast1's measured limits: pages up to 8192 and a
+2048 × 2048 perm page (16 MiB, the per-level budget now that a page keeps no CPU
+copy); the room-slot default is not raised, so old cooks keep their size. Check
+the limits in every target host: an Android Dream does not see a desktop launch
+option.
 
 ### Blender MCP Connector
 

@@ -126,8 +126,9 @@ def test_reef_room_pages_fit_aquarium_texture_slots():
         width, height = struct.unpack_from('<HH', header, 12)
         assert width <= int(args['vram-slot-width'])
         assert height <= int(args['vram-slot-height'])
-        assert width < int(args['vram-width'])
-        assert height < int(args['vram-height'])
+        # The page-edge ceiling is the engine default (8192, cast1's) unless the app sets its own.
+        assert width < int(args.get('vram-width', 8192))
+        assert height < int(args.get('vram-height', 8192))
 
 
 def test_screensaver_native_host_accepts_both_reef_choices_and_texture_pages():

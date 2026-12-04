@@ -650,13 +650,14 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         std::snprintf(arg1, sizeof arg1, "%d", int(level));
         char slotWidth[] = "--vram-slot-width=1024";
         char slotHeight[] = "--vram-slot-height=1024";
-        char permWidth[] = "--vram-perm-width=1024";
-        char permHeight[] = "--vram-perm-height=1024";
-        // The same VRAM page as the aquarium app (wflevels/aquarium-wf_args.txt).
-        // The reef tanks carry 1024-wide textures, which the 1024 default width rejects
-        // (rmuv.hpi asserts w < VRAMWidth); tests/test_dream_host_vram.py keeps the two in step.
-        char vramWidth[] = "--vram-width=2048";
-        char vramHeight[] = "--vram-height=2048";
+        // Limits measured on cast1 (docs/plans/2026-12-04-single-room-levels-use-perm-vram.md): a 2048 x 2048
+        // perm page (16 MiB, the per-level budget with no CPU copy) and pages up to 8192 (GL_MAX_TEXTURE_SIZE
+        // 16383). The room slot stays 1024 x 1024, the aquarium app's: a level cooked without 'VRPG' creates
+        // every declared room slot at that size. tests/test_dream_host_vram.py keeps them in step.
+        char permWidth[] = "--vram-perm-width=2048";
+        char permHeight[] = "--vram-perm-height=2048";
+        char vramWidth[] = "--vram-width=8192";
+        char vramHeight[] = "--vram-height=8192";
         // No --no-fps: Show framerate defaults to On (2026-12-04), so a level's own setting decides,
         // and a saved "0" for a level is how it is turned off on the TV.
         char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr};
