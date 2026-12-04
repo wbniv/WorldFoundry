@@ -293,6 +293,18 @@ previously installed was SHA-256
 its exact artifact was unavailable in coordinator staging and the workspace,
 so the instrumented APK initially remained installed.
 
+Using only windows wholly between the logged load times, the same run sampled
+Cuckoo Village at 29.78–30.05 FPS, Tide Harbour at 44.65–52.33 and 54.54–57.75
+on its two visits, Lantern Bridge at 42.57–54.53, Hour Tree at 39.48–41.24,
+Anamorphic Shards at 59.73–59.96, Mirror and Haze at 59.89–59.99, and
+Metronome Forest at 49.27–50.53. These are five-second engine windows, not
+presented FPS. The following command reproduces the ranges, aligning logcat
+wall times with the device uptime anchor in the input timeline:
+
+```sh
+TZ=Asia/Bangkok python3 docs/diagnostics/rotation-test/summarize-scene-fps.py docs/diagnostics/rotation-test/clocks-profile-long
+```
+
 The prior artifact had been superseded by ongoing level updates. The current
 sources were rebuilt with `task build-clocks-apk`; its packaged-roster and
 per-level rotation-timer checks passed. The frozen release APK SHA-256
@@ -304,3 +316,12 @@ positions 5 and 6, approximately 60 seconds apart. The extracted log and
 captures are in `clocks-current-rotation/`. The pinned Gompa selection,
 11-minute interval and ten-minute idle timeout were restored by J‑8724c33bb308,
 J‑503000966841 and J‑2e008fe76e4f.
+
+A further current-build profiling attempt, J‑ef6b8fd7ef98, captured the
+launcher in all 20 frames and no running Dream. The Clocks Dream was selected
+and enabled, with activation on sleep and a one-minute idle timeout before the
+run (J‑c7a2f65ccf25). The cause of the missing idle start is unknown; this run
+does not add rotation or Dream FPS evidence. The two following capture jobs
+were cancelled, and J‑27e6c9684ce2 restored the current release APK. Original
+timing and pinned settings were queued for restoration by J‑6d8db6976b34,
+J‑e81c7ce50af2 and J‑281e8af4dfed.

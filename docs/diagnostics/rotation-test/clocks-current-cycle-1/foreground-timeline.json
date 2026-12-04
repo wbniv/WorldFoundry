@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "mode": "observe",
+  "package": "org.worldfoundry.game.clocks",
+  "uid": 10133,
+  "uid_source": "pm list packages -U",
+  "foreground_left": true,
+  "observations": 180,
+  "transitions": [
+    {
+      "host_monotonic": 608043.931,
+      "seconds_since_start": 0.397,
+      "host_wall": 1796391708.2957907,
+      "device_uptime_ms": 273130380,
+      "foreground": "topResumedActivity=ActivityRecord{f8ebd2 u0 org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity t6593}",
+      "top_component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+      "target_in_front": true,
+      "dream": "none",
+      "display": "available",
+      "target_pid": "32311",
+      "source": "start",
+      "events": [
+        "initial"
+      ]
+    },
+    {
+      "host_monotonic": 608048.637,
+      "seconds_since_start": 5.103,
+      "host_wall": 1796391713.0016274,
+      "device_uptime_ms": 273135120,
+      "foreground": "topResumedActivity=ActivityRecord{ed521fb u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t6592}",
+      "top_component": "com.google.android.apps.tv.launcherx/.home.HomeActivity",
+      "target_in_front": false,
+      "dream": "none",
+      "display": "available",
+      "target_pid": null,
+      "source": "poll",
+      "events": [
+        "target-left",
+        "other-app-in-front",
+        "process-exited"
+      ]
+    },
+    {
+      "host_monotonic": 608628.881,
+      "seconds_since_start": 585.347,
+      "host_wall": 1796392293.2455256,
+      "device_uptime_ms": 273715480,
+      "foreground": "topResumedActivity=ActivityRecord{ed521fb u0 com.google.android.apps.tv.launcherx/.home.HomeActivity t6592}",
+      "top_component": "com.google.android.apps.tv.launcherx/.home.HomeActivity",
+      "target_in_front": false,
+      "dream": "none",
+      "display": "available",
+      "target_pid": null,
+      "source": "end",
+      "events": []
+    }
+  ],
+  "logcat": {
+    "method": "uid",
+    "uid": 10133,
+    "file": "logcat.txt"
+  }
+}
