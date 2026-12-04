@@ -19,6 +19,7 @@
 #include <android/native_window.h>
 #include <android/window.h>
 #include <android_native_app_glue.h>
+#include <jni.h>
 
 #include <atomic>
 #include <chrono>
@@ -30,6 +31,9 @@
 
 int wf_nt_cpuinfo();                                  // cpuinfo.cc
 int wf_nt_fmaf_probe();                               // fmaf_probe.cc
+int wf_nt_gl_vram_probe();                            // gl_vram_probe.cc
+extern JavaVM* wf_nt_vm;                              // gl_vram_probe.cc: for ActivityManager through JNI
+extern jobject wf_nt_activity;
 int wf_nt_forth_math_dump_main();                     // tests/forth_math_dump.cpp
 int wf_nt_forth_math_vm_cost_main(int, char**);       // the HOST in tests/forth_math_vm_cost.py
 
@@ -37,7 +41,7 @@ int wf_nt_forth_math_vm_cost_main(int, char**);       // the HOST in tests/forth
 
 namespace {
 
-constexpr int kSuiteVersion = 2;
+constexpr int kSuiteVersion = 3;
 constexpr const char* kTag = "WFNativeTests";
 
 #if defined(__aarch64__)
@@ -61,6 +65,7 @@ bool write_file(const std::string& path, const unsigned char* data, size_t size)
 int run_cpuinfo() { return wf_nt_cpuinfo(); }
 int run_forth_math_dump() { return wf_nt_forth_math_dump_main(); }
 int run_fmaf_probe() { return wf_nt_fmaf_probe(); }
+int run_gl_vram_probe() { return wf_nt_gl_vram_probe(); }
 
 int run_forth_math_vm_cost()
 {
@@ -90,6 +95,8 @@ const Test kTests[] = {
     {"forth-math-dump", run_forth_math_dump},
     {"forth-math-vm-cost", run_forth_math_vm_cost},
     {"fmaf-probe", run_fmaf_probe},
+    // Last: it fills texture memory on purpose, so if the device kills the app the others have finished.
+    {"gl-vram-probe", run_gl_vram_probe},
 };
 constexpr int kCount = sizeof kTests / sizeof kTests[0];
 
@@ -168,6 +175,13 @@ void android_main(android_app* app)
     if (!g_started.exchange(true)) {
         const char* external = app->activity->externalDataPath;
         g_internal = app->activity->internalDataPath ? app->activity->internalDataPath : "";
+        wf_nt_vm = app->activity->vm;
+        JNIEnv* env = nullptr;
+        if (wf_nt_vm->AttachCurrentThread(&env, nullptr) == JNI_OK && env)
+        {
+            wf_nt_activity = env->NewGlobalRef(app->activity->clazz);
+            wf_nt_vm->DetachCurrentThread();
+        }
         if (!external || !*external || g_internal.empty()) {
             __android_log_print(ANDROID_LOG_ERROR, kTag, "no external or internal data path; nothing to write to");
             g_failed = kCount;

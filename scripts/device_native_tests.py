@@ -191,10 +191,11 @@ for abi in {abis}; do
     $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/main.cc -o "$obj/main.o"
     $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/cpuinfo.cc -o "$obj/cpuinfo.o"
     $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/fmaf_probe.cc -o "$obj/fmaf_probe.o"
+    $cxx -std=c++17 -Wall "${{flags[@]}}" "${{inc[@]}}" -c /src/android/native-tests/gl_vram_probe.cc -o "$obj/gl_vram_probe.o"
     $cxx -std=c++17 "${{flags[@]}}" "${{inc[@]}}" -Dmain=wf_nt_forth_math_dump_main -c /src/tests/forth_math_dump.cpp -o "$obj/dump.o"
     $cxx -std=c++17 "${{vm[@]}}" "${{inc[@]}}" -Dmain=wf_nt_forth_math_vm_cost_main -c "$work/gen/vm_cost_host.cc" -o "$obj/vmcost.o"
     $cxx --target=$triple -shared -static-libstdc++ -Wl,--gc-sections -Wl,-u,ANativeActivity_onCreate \
-        "$obj"/*.o -landroid -llog -lm -o "$work/apk/lib/$abi/libwfnativetests.so"
+        "$obj"/*.o -landroid -llog -lm -lEGL -lGLESv3 -o "$work/apk/lib/$abi/libwfnativetests.so"
     $bin/llvm-strip --strip-unneeded "$work/apk/lib/$abi/libwfnativetests.so"
 done
 "$tools/aapt" package -f -M /src/android/native-tests/AndroidManifest.xml -S "$work/res" -I "$jar" -F "$work/unsigned.apk"

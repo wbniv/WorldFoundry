@@ -7,7 +7,7 @@ A small Android app that runs native test programs from this repo on a device an
 - On launch it truncates `/sdcard/Android/data/org.worldfoundry.nativetests/files/wf.log`, runs every test on a worker thread, frames each one's output with `=== begin` and `=== end … rc=… ms=…`, and ends with `=== wf-native-tests done tests=… failed=…`. The screen is amber while it runs, then green (all passed) or red.
 - `check` saves the last 4 MB of that `wf.log` as evidence; nothing in the coordinator was changed for this.
 
-## Tests (suite version 2)
+## Tests (suite version 3)
 
 | Test | Source |
 |---|---|
@@ -15,6 +15,7 @@ A small Android app that runs native test programs from this repo on a device an
 | `forth-math-dump` | [`tests/forth_math_dump.cpp`](../../tests/forth_math_dump.cpp), unchanged, for `tests/forth_math_agreement.py` |
 | `forth-math-vm-cost` | the `HOST` program in [`tests/forth_math_vm_cost.py`](../../tests/forth_math_vm_cost.py) and the engine's zForth VM, fed the request script that file generates |
 | `fmaf-probe` | [`fmaf_probe.cc`](fmaf_probe.cc): bionic's `fmaf` on the halfway case it rounds wrongly, whether `fesetround` works, and the same algorithm written out (plan, Findings) |
+| `gl-vram-probe` | [`gl_vram_probe.cc`](gl_vram_probe.cc): `GL_MAX_TEXTURE_SIZE`, the memory class and `isLowRamDevice`, then 2048 × 2048 pages kept one by one (each with its CPU copy) until `GL_OUT_OF_MEMORY`, PSS at 60 % of the memory class, or 16 pages; then the largest single texture. Runs last, since it fills memory on purpose. [VRAM plan](../../docs/plans/2026-12-04-single-room-levels-use-perm-vram.md#maximum-vram-we-can-request-per-device) |
 
 Adding a test: compile its program into the library in `scripts/device_native_tests.py` (a `main()` is renamed with `-Dmain=…`), add a row to `kTests` in [`main.cc`](main.cc), and raise `kSuiteVersion`.
 
