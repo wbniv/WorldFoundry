@@ -369,10 +369,12 @@ public final class ScreensaverChooserActivity extends Activity {
         rotationLabel = text("", 15, TEXT);
         interval.addView(rotationLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         Button less = pill("−");
+        less.setId(View.generateViewId());
         less.setContentDescription("Decrease change interval");
         less.setOnClickListener(v -> changeRotation(-1));
         interval.addView(less);
         Button more = pill("+");
+        more.setId(View.generateViewId());
         more.setContentDescription("Increase change interval");
         more.setOnClickListener(v -> changeRotation(1));
         interval.addView(more);
@@ -388,7 +390,7 @@ public final class ScreensaverChooserActivity extends Activity {
         scroll.addView(list);
         right.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         for (int i = 0; i < n; i++) list.addView(row(i));
-        linkFocus();
+        linkFocus(less, more);
 
         statusView = text("", 15, 0xFFC4CFDC);
         statusView.setPadding(0, dp(8), 0, 0);
@@ -549,10 +551,15 @@ public final class ScreensaverChooserActivity extends Activity {
     }
 
     /** Up and Down go row to row from a row or its buttons; Right walks row, Preview, Undo; Left walks back. */
-    private void linkFocus() {
+    private void linkFocus(View less, View more) {
+        int firstRow = rows.get(0).view.getId();
+        less.setNextFocusDownId(firstRow);
+        less.setNextFocusRightId(more.getId());
+        more.setNextFocusDownId(firstRow);
+        more.setNextFocusLeftId(less.getId());
         for (int i = 0; i < rows.size(); i++) {
             Row r = rows.get(i);
-            int up = rows.get(Math.max(0, i - 1)).view.getId();
+            int up = i == 0 ? more.getId() : rows.get(i - 1).view.getId();
             int down = rows.get(Math.min(rows.size() - 1, i + 1)).view.getId();
             for (View v : new View[] {r.view, r.preview, r.undo}) {
                 v.setNextFocusUpId(up);

@@ -226,15 +226,21 @@ def rock(t):
 
 def stair(t):
     m = t.mesh('Stair')
+    # Every block starts 0.3 m inside the terrace, and the foot landing (level with terrace C) is the terrace itself: a
+    # face flush with the terrace top z-fights on the device's depth buffer (Will, 2026-12-04: "flickering at base of
+    # stairs"; tests/test_monastery_village.py checks that no stair face lies in the terrace's plane).
+    foot = L.STAIR_BASE - .3
     for x0, x1, y0, y1, zb in L.FLIGHTS:
         d = 1 if x1 > x0 else -1
         for i in range(L.STAIR_STEPS):
             xa, xb = x0 + d * L.STAIR_TREAD * i, x0 + d * L.STAIR_TREAD * (i + 1)
             top = zb + L.STAIR_RISE * (i + 1)
-            box(m, xa, y0, L.STAIR_BASE, xb, y1, top, 'stone')
+            box(m, xa, y0, foot, xb, y1, top, 'stone')
             box(m, xa, y0 - .14, top, xb, y0, top + .75, 'white')                     # the parapet on its open side
     for k, (x0, x1, y0, y1, z) in enumerate(L.LANDINGS):
-        box(m, x0, y0, L.STAIR_BASE, x1, y1, z, 'stone')
+        if z <= L.STAIR_BASE + 1e-6:
+            continue
+        box(m, x0, y0, foot, x1, y1, z, 'stone')
         if k:
             box(m, x0, y0 - .14, z, x1, y0, z + .75, 'white')
     # the village's own flights between terrace pieces
@@ -603,7 +609,7 @@ def waterfall(t):
     ncol = 7
     for g in range(L.FALL_GROUPS):
         m = t.mesh(f'Fall{g}', visibility=1)
-        spacing, height = 2.4, 1.5
+        spacing, height = L.FALL_SPACING, 1.5
         layer_y = f['y'] - .01 * (g + 1) - .02
         for col in range(ncol):
             # each group is shifted across the curtain, and the streaks are wide enough to overlap: no gaps between them
@@ -620,7 +626,17 @@ def waterfall(t):
     while z - 1.0 > f['z1'] - 2.0:
         front.face([(x0 - .03, f['y'] - .09, z), (x1 + .03, f['y'] - .09, z),
                     (x1 + .03, f['y'] - .09, z - 1.0), (x0 - .03, f['y'] - .09, z - 1.0)], 'foam')
-        z -= 2.0
+        z -= L.FALL_SHEET_SPACING
+    # The glassy brink: smooth water bending over the lip, opaque and unlit like the streaks, in front of every moving
+    # layer for the top FALL_BRINK, so no layer's wrap shows there (Will, 2026-12-04: "the waterfall has a gap at the
+    # top"). Its top hides inside the foam ledge; thin foam lines run down it and widen where it breaks into streaks.
+    brink = t.mesh('WaterfallBrink')
+    yb, zb = f['y'] - .11, f['z0'] - L.FALL_BRINK
+    brink.face([(x0 - .06, yb, f['z0'] - .1), (x0 - .06, yb, zb), (x1 + .06, yb, zb), (x1 + .06, yb, f['z0'] - .1)], 'water')
+    for k in range(6):
+        cx = x0 + f['w'] * (k + .5) / 6
+        brink.face([(cx - .02, yb - .005, f['z0'] - .3), (cx - .07, yb - .005, zb), (cx + .07, yb - .005, zb),
+                    (cx + .02, yb - .005, f['z0'] - .3)], 'foam')
     cx, cy, cz, r = L.WATERWHEEL
     wh = t.mesh('WaterWheel', (cx, cy, cz))
     sides = 12
@@ -631,6 +647,7 @@ def waterfall(t):
         wh.face([(r * math.sin(a), -.2, r * math.cos(a)), (r * math.sin(a), -.45, r * math.cos(a)),
                  ((r + .25) * math.sin(a), -.45, (r + .25) * math.cos(a)), ((r + .25) * math.sin(a), -.2, (r + .25) * math.cos(a))], 'wood')
     box(wh, -.12, -.05, -.12, .12, -.5, .12, 'gold')
+    box(wh, -.08, 0, -.08, .08, f['y'] + .35 - cy, .08, 'darkwood')   # the axle runs back into the crag behind the fall
     for i in range(4):
         a = TAU * i / 4 + .4
         wh.face([(.1 * math.sin(a), -.1, .1 * math.cos(a)), (r * math.sin(a), -.1, r * math.cos(a)),

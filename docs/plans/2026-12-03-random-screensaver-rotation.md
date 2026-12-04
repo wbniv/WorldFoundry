@@ -184,34 +184,53 @@ the first repeat; the session continued into the next shuffle.
 Both Android APKs build with the timer in their bundled levels, and their
 bundle asset checks pass. The rotation queue, interval handling, engine hook,
 and Forth timer have local tests. The corrected APKs installed and passed the
-launcher check on cast1 and the tablet. Both corrected APKs installed on Pixel;
-the Aquarium launcher check passed, while the Clocks final check was interrupted
-by a foreground change. Cast2 install jobs J‑29c681966ab9 and J‑185a5b1f8657
-are queued while the device requires recovery.
+launcher check on cast1 and the tablet. Both corrected APKs installed and
+passed launcher checks on Pixel; the Clocks recheck was J‑97ebb2e6aaed. Cast2
+installations await coordinator recovery.
 
 Before the animation fix, Random Clocks on cast1 advanced at one-minute intervals and resumed the same
 Cuckoo Village after dismissal. Sessions J‑e0584458170f and J‑3e5b9d61e4c3
 captured the run in `docs/diagnostics/rotation-test/`. There is a three-minute
 gap between sessions and the queue logs were not retained, so the screenshots
-do not establish every entry of a complete cycle. The corrected build still
-needs an on-device Clocks cycle and interruption check, and the corrected
-Aquarium build needs an interruption check. Cast1's temporary Aquarium FPS,
+do not establish every entry of a complete cycle. The corrected Clocks build
+subsequently showed at least 25 transitions on cast1 in J‑e63e960aefd1, and
+Tide Harbour appeared both before dismissal and after restart in J‑5386ff952d10.
+Because the longer capture began partway through a saved shuffle, it did not
+prove all 18 entries before rollover; the interruption frames do not prove the
+exact saved queue position. Corrected Aquarium returned to Jellyfish after
+Home and a delayed idle restart (J‑f17473072f20 and J‑034993b63353).
+On cast1, pinned Aquarium stayed on Clownfish and pinned Clocks stayed on
+Cloudgate Gompa for over two minutes. A single-entry Aquarium test fixture
+also displayed moving Clownfish for over two minutes. A single-entry Clocks
+fixture displayed animated Minute Machine for over two minutes; stills alone
+do not exclude a same-level reload in either case.
+Touch settings were exercised for both packs on Pixel and tablet. Four
+30-second cast1 Aquarium profiles confirmed 19.58–22.13 FPS for the lowest
+sampled tanks; render CPU time was the largest measured component. Separate
+cast1 one-level launcher profiles measured Clocks at 29.97–57.98 FPS across
+three sampled levels. Details,
+limitations and evidence are in the [sweep record](../../diagnostics/rotation-test/README.md).
+On cast1, the original chooser could not reach the interval controls with a
+remote. The shared chooser focus fix passed increase, decrease and return to
+the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).
+Cast1's earlier temporary Aquarium FPS,
 selected screensaver and idle timeout were restored by jobs
-J‑32e51501b2fe, J‑bfef08a2e157 and J‑d49e3d70bcf7, respectively. Its saved
-Clocks interval is 11 minutes; saved values take precedence over the new
-one-minute default.
+J‑32e51501b2fe, J‑bfef08a2e157 and J‑d49e3d70bcf7, respectively. The
+subsequent tests temporarily set the Clocks interval and idle timeout to one
+minute; J‑17a8e395bbf8 and J‑f981399cd977 restored their prior values of 11
+and 10 minutes, and J‑62cf0257b273 restored the pinned Gompa choice.
+Saved values take precedence over the one-minute default.
 
 ### Pending verification
 
-- Run the corrected Clocks build for at least 19 transitions on a device,
-  recording the sequence, rollover, visible animation and FPS; interrupt and
-  resume it to check the persisted queue.
-- Check interruption and resume on the corrected Aquarium build. Check Dream
-  dismissal, pinned and single-entry behavior, and settings on TV and touch
-  devices. Complete the Pixel Clocks launcher check.
+- Verify a complete 18-clock shuffle and its boundary, and the exact persisted
+  queue position on interruption. Capture FPS during the Clocks Dream rotation;
+  the existing profiles are separate one-level measurements.
+- Verify no same-level reload in either single-entry case. Check subsequent
+  Aquarium queue order after its observed same-tank resume.
 - Complete the queued cast2 installs after recovery and verify the builds there.
-- Review the lower FPS samples in the Aquarium sweep; individual samples are
-  not a performance benchmark, and camera movement can affect image comparisons.
+- Investigate the confirmed low cast1 Aquarium frame rates if performance work
+  is requested; the profiles do not isolate the underlying cause.
 
 ## Work
 

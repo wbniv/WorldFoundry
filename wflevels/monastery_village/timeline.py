@@ -844,13 +844,9 @@ def program():
         w(name, 3051, .8 * sm(u * 6) * (1 - sm((u - .5) / .5)))
         for cell in (3040, 3041, 3042):
             w(name, cell, .6 + 1.4 * u)
-    for gi in range(L.FALL_GROUPS):
-        u = frac(t / L.FALL_PERIOD + gi / L.FALL_GROUPS)
-        w(f'Fall{gi}', 'z', -u * 2.4)
-        w(f'Fall{gi}', 3051, L.FALL_OPACITY * sm(u * 7) * (1 - sm((u - .6) / .4)))     # faded in at the top and out at the wrap: it never pops
-    u = frac(t / L.FALL_SHEET_PERIOD + .5)
-    w('FallSheet1', 'z', -u * 2.0)
-    w('FallSheet1', 3051, L.FALL_SHEET_OPACITY * sm(u * 7) * (1 - sm((u - .6) / .4)))
+    for gi in range(L.FALL_GROUPS):                   # steady opacity (the material's): they flow, never pulse; the
+        w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)   # brink hides each wrap
+    w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
     w('WaterWheel', 'b', .06 * t)
     w('MillWheel', 'b', .06 * t)
     for cell in (3040, 3041, 3042):

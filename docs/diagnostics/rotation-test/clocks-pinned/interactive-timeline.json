@@ -1,0 +1,270 @@
+[
+  {
+    "seq": 1,
+    "kind": "tap",
+    "state": "applied",
+    "created": 1796368544.8281848,
+    "expires": 1796368574.8281848,
+    "result": {
+      "key": "HOME",
+      "action": "tap",
+      "latency": {
+        "queued_to_picked_up": 0.654,
+        "run_seconds": 0.92,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368570.1453102,
+    "expires": 1796368600.1453102,
+    "result": {
+      "file": "input-frame-002.png",
+      "captured": 1796368570.218898,
+      "bytes": 1319639,
+      "latency": {
+        "queued_to_picked_up": 0.074,
+        "run_seconds": 3.393,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368593.355707,
+    "expires": 1796368623.355707,
+    "result": {
+      "file": "input-frame-003.png",
+      "captured": 1796368593.443081,
+      "bytes": 2081041,
+      "latency": {
+        "queued_to_picked_up": 0.087,
+        "run_seconds": 4.308,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368616.1486592,
+    "expires": 1796368646.1486592,
+    "result": {
+      "file": "input-frame-004.png",
+      "captured": 1796368616.218536,
+      "bytes": 1840328,
+      "latency": {
+        "queued_to_picked_up": 0.07,
+        "run_seconds": 4.547,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368643.2605543,
+    "expires": 1796368673.2605543,
+    "result": {
+      "file": "input-frame-005.png",
+      "captured": 1796368643.3387263,
+      "bytes": 2050904,
+      "latency": {
+        "queued_to_picked_up": 0.078,
+        "run_seconds": 4.529,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 6,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368666.3539333,
+    "expires": 1796368696.3539333,
+    "result": {
+      "file": "input-frame-006.png",
+      "captured": 1796368666.4401274,
+      "bytes": 1801882,
+      "latency": {
+        "queued_to_picked_up": 0.086,
+        "run_seconds": 4.614,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 7,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368691.3519797,
+    "expires": 1796368721.3519797,
+    "result": {
+      "file": "input-frame-007.png",
+      "captured": 1796368691.4056342,
+      "bytes": 1564794,
+      "latency": {
+        "queued_to_picked_up": 0.054,
+        "run_seconds": 4.192,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 8,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368714.5311291,
+    "expires": 1796368744.5311291,
+    "result": {
+      "file": "input-frame-008.png",
+      "captured": 1796368714.6035538,
+      "bytes": 1221798,
+      "latency": {
+        "queued_to_picked_up": 0.072,
+        "run_seconds": 3.366,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 9,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368739.6555297,
+    "expires": 1796368769.6555297,
+    "result": {
+      "file": "input-frame-009.png",
+      "captured": 1796368739.7461367,
+      "bytes": 1948721,
+      "latency": {
+        "queued_to_picked_up": 0.091,
+        "run_seconds": 4.69,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 10,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368763.9823008,
+    "expires": 1796368793.9823008,
+    "result": {
+      "file": "input-frame-010.png",
+      "captured": 1796368764.09366,
+      "bytes": 1989006,
+      "latency": {
+        "queued_to_picked_up": 0.111,
+        "run_seconds": 4.535,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 11,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368787.4183547,
+    "expires": 1796368817.4183547,
+    "result": {
+      "file": "input-frame-011.png",
+      "captured": 1796368787.480034,
+      "bytes": 2176898,
+      "latency": {
+        "queued_to_picked_up": 0.062,
+        "run_seconds": 4.799,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 12,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368811.2545297,
+    "expires": 1796368841.2545297,
+    "result": {
+      "file": "input-frame-012.png",
+      "captured": 1796368811.3532486,
+      "bytes": 2243642,
+      "latency": {
+        "queued_to_picked_up": 0.099,
+        "run_seconds": 5.014,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 13,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368834.496924,
+    "expires": 1796368864.496924,
+    "result": {
+      "file": "input-frame-013.png",
+      "captured": 1796368834.6016328,
+      "bytes": 2229696,
+      "latency": {
+        "queued_to_picked_up": 0.105,
+        "run_seconds": 5.432,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 14,
+    "kind": "tap",
+    "state": "applied",
+    "created": 1796368844.167434,
+    "expires": 1796368874.167434,
+    "result": {
+      "key": "HOME",
+      "action": "tap",
+      "latency": {
+        "queued_to_picked_up": 0.18,
+        "run_seconds": 0.658,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 15,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1796368851.3953276,
+    "expires": 1796368881.3953276,
+    "result": {
+      "file": "input-frame-015.png",
+      "captured": 1796368851.5025089,
+      "bytes": 2081383,
+      "latency": {
+        "queued_to_picked_up": 0.107,
+        "run_seconds": 4.894,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  }
+]

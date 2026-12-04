@@ -34,3 +34,142 @@ roster and rollover were captured. It did not test interruption/resumption of
 the corrected build. Restore jobs J‑32e51501b2fe, J‑bfef08a2e157 and
 J‑d49e3d70bcf7 completed and returned the Sea Stars FPS setting, selected
 screensaver and idle timeout to their previous values.
+
+## Follow-up checks
+
+- Pixel Clocks launcher check J‑97ebb2e6aaed completed using the corrected APK;
+  its installed SHA‑256 matched `aa172af7505a4508a8feb91f243a3581fab013b73ae3916fe717cbd36ccedd0a`.
+  Evidence: `pixel-clocks-check/`.
+- On the tablet, Aquarium chooser job J‑abc83e86882e changed the interval from
+  1 to 2 minutes and back by touch. On Pixel, Clocks chooser job J‑f83341268d10
+  did the same. Frames and receipts are in `touch-settings/`; both coordinator
+  sessions restored their temporary screen settings. Clocks on the tablet
+  passed the same touch check in J‑bf576f56c65f. Aquarium on Pixel changed from
+  1 to 2 in J‑5f3e17b81798; the screen changed before the return tap, so
+  J‑38a2a80684c9 reopened the chooser and verified restoration to 1 minute.
+- `RotationQueueTest` passed in the Linux test container, including its
+  single-entry queue check. This is a policy test, not a device Dream run.
+- The tablet's Aquarium Dream trigger J‑11d3015be2e5 failed because dream on
+  sleep was disabled. Its 10-minute idle timeout and Clocks Dream selection
+  were restored by J‑0d0ffaa6c469 and J‑b3bbe801c594.
+- Cast1 Clocks capture J‑375208b229a0 ended early after frames 00–26. These
+  frames are a partial sequence, not the requested complete rotation test;
+  they do not display FPS. The device was then occupied by another job.
+- Replacement captures J‑a14e43a311f5 and J‑9de7de31b9fe also ended early;
+  the latter has 15 frames in `clocks-mcp-partial/`. J‑e63e960aefd1 captured
+  59 frames over approximately 27 minutes in `clocks-full-cycle/`. Visual
+  review found at least 25 scene changes, exceeding 19 transitions. The
+  observation started partway through an existing shuffle and does not
+  establish that all 18 distinct entries occurred before a rollover.
+  The first captured frame of each distinct visible run, in order, is 002,
+  005, 007, 009, 011, 013, 016, 018, 020, 023, 025, 027, 030, 031, 033,
+  036, 038, 040, 042, 044, 045, 048, 050, 053, 056 and 058. Frame 001 shows
+  Home before the Dream started. The capture records no FPS overlay; the
+  separate tablet frame-rate measurements below do not supply cast1 FPS.
+- Clocks resume session J‑5386ff952d10 showed Tide Harbour before Home and
+  after idle restart, with Home visible in between (`clocks-resume/`). There
+  was a 23-second gap between the pre-dismissal frame and the Home input, so
+  this does not independently establish the exact persisted queue position.
+- Aquarium session J‑f17473072f20 showed Jellyfish immediately before Home,
+  then Home for the next two minutes (`aquarium-resume/`). The engine log
+  collected by J‑eb12a88e7e13 ends with `HALStart returned`; its selected
+  Aquarium Dream was not running at collection time. The separate idle trigger
+  J‑034993b63353 eventually observed Aquarium and captured Jellyfish again
+  (`aquarium-resume/restarted-jellyfish.png`). This
+  confirms the same tank after restart; it does not prove later queue order.
+  Restart took several minutes despite the one-minute idle setting.
+- Single-entry fixtures were prepared by retaining only the first catalogue
+  entry in each corrected APK, which maps to bundle index zero. All other
+  archive entries except signing metadata were byte-compared against the
+  corrected APKs. Aquarium fixture J‑cc7e037e9a1e ran on cast1 in Random;
+  J‑bb9dd5a452cf frames 017 and 023 show Clownfish with movement over 135
+  seconds. Stills establish the displayed tank, not absence of a same-tank
+  reload. The corrected Aquarium APK restoration is J‑061a26a28c37.
+- The corrected Aquarium Dream was pinned to Clownfish with a one-minute
+  rotation setting. J‑68e0bafd7957 frames 005 and 011 show Clownfish more
+  than two minutes apart, with fish movement; frame 015 shows Home after
+  dismissal. This confirms the choice stayed pinned, while stills alone do
+  not prove that no reload occurred. J‑4f8d7465ead6 restored Random.
+- Pinned Clocks stayed on Cloudgate Gompa with moving camera and snow for
+  171 seconds in J‑72e9a925151c (frames 004 and 011); frame 015 shows Home
+  after dismissal. Stills alone do not exclude a same-level reload.
+- A one-entry Clocks fixture held Minute Machine for 136 seconds, with
+  animation visible in J‑6e96454f8a9e frames 005 and 011. J‑87c1f797f4f9
+  restored the corrected APK. Stills alone do not rule out a same-level
+  reload; the one-entry queue test also passes and the Dream only enables
+  timed rotation for catalogs with more than one entry.
+- The local queue test now also checks, across 100 shuffled cycles, that a
+  restored queue retains its saved order and next unplayed level. This covers
+  the policy in isolation; the device captures above establish same-level
+  resume but do not independently inspect the saved queue on Android.
+- The original TV chooser trapped directional focus in the level list, so the
+  interval buttons could not be reached. A shared Android chooser fix was
+  tested on cast1 using APKs that differ from the corrected test builds only
+  in `classes.dex` and signing metadata. In both Clocks J‑a8e2afbfcbc2 and
+  Aquarium J‑4ca813b3abe9, Up reached the plus button, Center changed the
+  interval from one to two minutes, Left and Center restored one minute, and
+  Down returned focus to the first row. Frames 002, 004 and 006 in the
+  respective `cast1-*-tv-settings/` directories document those steps.
+  The shared chooser's Java model checks passed (72 checks); the metadata
+  suite had 11 passes and one failure because the separately developed Advent
+  flavor declares `@xml/advent_dream` instead of the test's `@xml/dream`.
+
+The lowest Aquarium readings were 19.0 FPS (Planted Urchin), 19.8 (Thai Reef
+Anime), 21.2 (Sea Stars) and 22.0 (Thai Reef). These correspond to roughly
+45–53 ms per frame if sustained, but they are individual overlay samples;
+they do not establish the average, frame-time distribution or cause. A sustained
+same-device profile is needed before drawing a performance conclusion.
+
+Four 30-second cast1 profiles after a 10-second warmup corroborated the low
+readings. They use the corrected APK with only the existing frame-profile
+switch added and run each selected level through the launcher, not the Dream:
+
+| Tank | Presented FPS | p95 frame interval | Missed refreshes | Job |
+| --- | ---: | ---: | ---: | --- |
+| Planted Urchin | 19.58 | 66.73 ms | 100.00% | J‑8639600197a5 |
+| Thai Reef | 22.13 | 66.73 ms | 94.61% | J‑9158a566eb3f |
+| Thai Reef Anime | 20.36 | 66.73 ms | 93.10% | J‑c624e9dbf766 |
+| Sea Stars | 22.11 | 50.05 ms | 98.80% | J‑bfd897a54f4b |
+
+The last engine profiler window in each run reports mean render CPU time of
+39.8, 33.5, 36.2 and 36.5 ms respectively; Planted Urchin additionally has
+17.2 ms mean Director time in that window. Render is the largest measured
+component in these samples, though the result does not isolate the underlying
+cause or establish a regression. Coordinator summaries and extracted engine
+profiler lines are in the corresponding `cast1-*-profile/` directories;
+full raw logs remain in the coordinator evidence. The corrected APK
+restoration is J‑39b5033d7249.
+
+As a cross-device reference, J‑389ab30f7e43 ran Planted Urchin on the tablet
+for 30 seconds after a 10-second warmup: 60.82 presented FPS, 16.58 ms p95,
+and zero missed refreshes in the coordinator's sample. The temporary APK
+differs from the corrected APK only by `--frame-profile` in `assets/wf_args.txt`;
+the original APK was restored and launcher-verified by J‑32e6eaf18e53. This
+different device and test do not explain or validate the cast1 sample. The
+measurement and profiler excerpt are in `tablet-plants-main-profile/`.
+Sea Stars measured 60.78 FPS and 16.57 ms p95 over the same 30-second
+profile window on the tablet (J‑5e537cf68fac); evidence is in
+`tablet-seastars-main-profile/`. These use one-level launcher runs, not Dream
+rotation, and are not substitutes for a cast1 measurement.
+Thai Reef Anime measured 60.79 FPS and 16.48 ms p95 (J‑91b4efabe095), in
+`tablet-reef-anime-main-profile/`. The initial Thai Reef profile was blocked
+by disconnection; retry J‑c5200a2bbc50 measured 60.79 FPS and 16.53 ms p95
+(`tablet-reef-main-profile/`). J‑b53307eb59d8 restored and launcher-verified
+the original APK after the first profiles; J‑4b592f061bd6 restored and
+launcher-verified it again after the retry.
+
+For reference, 30-second tablet profiles of the Clocks test APK measured
+60.67 FPS / 16.52 ms p95 for Cloudgate Gompa (J‑69e24299519c) and 60.81 FPS /
+16.49 ms p95 for Lantern Bridge (J‑6c9680dbbbb6). The APK adds only the
+existing frame-profile switch; these are one-level launcher measurements,
+not measurements from the cast1 rotation.
+Cuckoo Village measured 60.10 FPS / 16.53 ms p95, with 1.16% missed refreshes
+in the same 30-second window (J‑1c2ad2d62fc7,
+`tablet-cuckoo-profile/`).
+
+The same 30-second one-level launcher profiles on cast1 measured Cloudgate
+Gompa at 30.00 FPS / 33.37 ms p95 (J‑b9b4697463ed), Cuckoo Village at
+29.97 FPS / 33.37 ms p95 (J‑d3f54d9997bf), and Lantern Bridge at 57.98 FPS /
+16.68 ms p95 (J‑06d71e4ce174). These are separate from the Dream rotation,
+using a test APK with only the existing frame-profile switch added. The
+corrected Clocks APK was restored and verified by J‑06fc50e488b6.

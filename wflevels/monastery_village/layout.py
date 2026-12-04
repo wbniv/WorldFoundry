@@ -53,7 +53,7 @@ PILLAR = [
     (0.5, -2.2, 5.0, -0.6, BASE, 10.5, 'rockdark'),           # buttresses and crags down the front face, so it reads as
     (6.5, -2.6, 11.5, -0.6, BASE, 14.8, 'rock'),              # fluted rock rather than one slab
     (13.0, -2.0, 17.0, -0.6, BASE, 7.5, 'rockdark'),
-    (18.5, -2.4, 22.8, -0.6, BASE, 12.5, 'rock'),
+    (18.5, -2.4, 22.8, -0.6, BASE, 17.0, 'rock'),             # the waterfall's crag: the fall pours off its top
     (-2.0, -1.5, 1.2, -0.6, BASE, 16.2, 'rock'),
     (3.0, -3.8, 7.6, -2.0, BASE, 3.5, 'rock'),
     (9.8, -3.6, 15.0, -2.4, BASE, 1.0, 'rockdark'),
@@ -784,11 +784,20 @@ def chimney(k):
 
 
 # The waterfall pours off the crag on the pillar's front into the mist; the water wheel turns beside it.
-FALL = {'x': 20.6, 'y': -2.45, 'z0': 12.5, 'z1': CLOUD_Z, 'w': 1.5}
-WATERWHEEL = (23.0, -3.4, 7.7, 1.6)           # x, y, z centre, radius; the axle runs along y
+FALL = {'x': 20.6, 'y': -2.45, 'z0': 17.0, 'z1': CLOUD_Z, 'w': 1.5}   # z0 was 12.5: "not tall enough" (Will, 2026-12-04)
+WATERWHEEL = (19.0, -2.42, 9.0, 1.6)          # x, y, z centre, radius; the axle runs along y into the crag. Beside the fall,
+# west of it, so the water pours through the paddles on its east side and drives them down (the director turns it +b,
+# which carries the east side down); its rim and paddles straddle the water's depth. Will, 2026-12-04: "wheel is not
+# lined up with waterfall", then, of the wheel centred in the fall: "it can't be in the center of the waterflow"
 FALL_GROUPS = 3
-FALL_OPACITY, FALL_SHEET_OPACITY = .85, .5       # the streaks' peak opacity, and the front sheet's (the static sheet behind is one material at .4)
-FALL_PERIOD, FALL_SHEET_PERIOD = .9, 1.1          # seconds a streak group, and the front sheet, takes to fall one spacing
+# The streaks flow at a steady opacity (Will, 2026-12-04: the fade-in/fade-out per group "looks more like pulsating rather
+# than flowing"). Each moving layer repeats every FALL_SPACING (the front sheet every FALL_SHEET_SPACING) and falls one
+# spacing per period, so its wrap is no jump anywhere except at the top, where an opaque glassy brink FALL_BRINK tall
+# hides it ("the waterfall has a gap at the top"), and at the bottom, inside the spray and the mist.
+FALL_OPACITY = .55                                 # the streaks' material opacity (three layers overlap)
+FALL_SPACING, FALL_SHEET_SPACING = 2.4, 2.0
+FALL_PERIODS, FALL_SHEET_PERIOD = (.9, 1.05, 1.2), 1.1   # seconds each streak layer, and the front sheet, takes to fall one spacing
+FALL_BRINK = 2.5                                   # the brink covers the top this far down: more than either spacing
 PLUME = (53.0, -1.0, 14.3)                    # the far pinnacle's snowy crest
 
 
