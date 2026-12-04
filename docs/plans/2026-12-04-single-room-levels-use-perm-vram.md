@@ -76,6 +76,24 @@ sequenceDiagram
 
 **What it buys Gompa.** All of its textures (the existing atlas, the yak sheet, the flags, the skies and the three new pages) fit one 2048 × 2048 perm page. The cost is one 2048² texture, 16 MiB on the GPU and the same in CPU buffer. Today Gompa holds a 2048 × 1024 room slot (8 MiB) plus a 1024² perm slot (4 MiB) plus the other eight unused room slots. Every other clock with one room gains the same way: no empty room slots, and a perm slot no bigger than its textures.
 
+## Also in this pass: Show framerate defaults to On
+
+Will, 2026‑12‑04: "while you're doing a pass on all the levels, also default 'Show FPS' to on (and update HOWTO)".
+
+**Today.** The global sheet (`wfsource/source/oas/global_settings.inc`) gives every settings holder `Show framerate`, a live checkbox with default **0**. At level load the engine applies a stored "1" and leaves a "0" alone (`global_settings.cc`, `showFramerate`). The Dream host starts the engine with `--no-fps`, so on the TV the counter is off unless a level stores "1".
+
+**Change.**
+
+- The default in `global_settings.inc` becomes **1**.
+- Every holder's `.oad` and `.ht` are regenerated: `oas2oad` for each holder that includes the sheet, plus `regen-headers.sh`.
+- Every level's phone capabilities are regenerated (`scripts/gen-settings-capabilities.py`).
+- Every level is rebuilt in the same pass as the VRAM recook, so its exported settings carry the new default.
+- On the TV, a level's stored "1" turns the counter on despite `--no-fps`. A device where someone saved "0" for a level keeps it off, since a saved choice wins.
+
+**HOWTO.** The text describing the global sheet and its default changes from off to on, in `docs/howto/combine-levels-chooser-and-screensaver-launch.md` ("The settings every level offers") and `docs/howto/cuckoo-clock-village.md` (the settings table).
+
+**Test.** `tests/test_global_level_settings.py` gains a check that the sheet's `Show framerate` default is 1 and that every compiled holder `.oad` carries it.
+
 ## Maximum VRAM we can request, per device
 
 Will: "also include in plan: maximum VRAM we can request per device".
@@ -122,7 +140,8 @@ flowchart LR
   P1 --> P2["2. Level-sized slots, preallocated<br/>at level load (engine)"]
   P2 --> P3["3. textile-rs: one room →<br/>perm page"]
   P3 --> P4["4. Device limits;<br/>cast1, tablet, Pixel"]
-  P4 --> P5["5. Gompa's texture pages go in<br/>(the other plan)"]
+  P4 --> P6["6. Show framerate on by default<br/>(every holder, every level, HOWTO)"]
+  P6 --> P5["5. Gompa's texture pages go in<br/>(the other plan)"]
 ```
 
 1. **UV normalisation.** Read `CalcVRAMuv` and its callers. Write a desktop test: a level whose perm page is larger than the VRAM box samples named test colours correctly.
@@ -130,6 +149,7 @@ flowchart LR
 3. **textile-rs.** Single-room levels pack everything into the perm page (`textile.flags` can force either way). `cargo test`, plus a cooked Gompa that shows no `Room0.tga` and a 2048 × 2048 `Perm.tga`.
 4. **Devices.** Log `GL_MAX_TEXTURE_SIZE` and Android's memory class at start-up; run the probe level on cast1, the tablet and the Pixel; fill in the table and the rule. Then the full Clocks pack on cast1: every clock loads, including from the chooser, switching back and forth. Record PSS and fps against today's (gompa17 record: 15.2 ms at the defaults).
 5. **Gompa.** Hand back to the texture plan: three extra pages, all in the perm page.
+6. **Show framerate On by default.** Change the sheet's default, regenerate every holder and every level's capabilities, rebuild every level in the same pass as the VRAM recook, and update the two HOWTOs ([section above](#also-in-this-pass-show-framerate-defaults-to-on)).
 
 ## Verification
 
