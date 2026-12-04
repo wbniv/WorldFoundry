@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -14,8 +15,38 @@ def test_inject_preserves_director_script_and_is_guarded():
     level = "\t{ 'OBJ' { 'NAME' \"Director\" } { 'STR' { 'NAME' \"Script\" } { 'STR' \"old-tick\" } } }"
     output = rotation_timer.inject(level)
     script = json.loads(rotation_timer.SCRIPT.search(output).group(2))
-    assert script.startswith("old-tick\n")
-    assert rotation_timer.TIMER in script
+    definition, call = rotation_timer.TIMER.rsplit("\n", 1)
+    assert script.startswith(definition + "\n")
+    assert script.endswith("old-tick\n" + call + "\n")
+    with pytest.raises(ValueError, match="already present"):
+        rotation_timer.inject(output)
+
+
+def test_engine_split_keeps_each_bundle_director_tick_in_frame_body(tmp_path):
+    # Use the engine's real splitter: definitions run once, but the body runs
+    # every frame. Moving the authored tick into definitions freezes animation.
+    source = tmp_path / "split.cpp"
+    source.write_text('''#include "engine/stubs/forth_source.hp"\n#include <iostream>\n#include <iterator>\n#include <string>\nint main() { std::string s((std::istreambuf_iterator<char>(std::cin)), {}); auto p = forth_source::Split(s.c_str()); std::cout << p.body; }\n''')
+    binary = tmp_path / "split"
+    subprocess.run(["c++", "-std=c++17", "-I", str(ROOT), str(source), "-o", str(binary)], check=True)
+    import re
+    levels = []
+    for bundle in ("aquarium", "clocks"):
+        manifest = (ROOT / "wflevels" / f"{bundle}-menu.manifest").read_text()
+        levels.extend(re.findall(r"(?m)^level\s+(\S+)-standalone\.iff\s*\|", manifest))
+    for tank in levels:
+        level = (ROOT / "wflevels" / tank / f"{tank}.lev").read_text()
+        def director(text):
+            block = next(b for b in text.split("\t{ 'OBJ'") if "{ 'NAME' \"Director\" }" in b)
+            return json.loads(rotation_timer.SCRIPT.search(block).group(2))
+        original = director(level)
+        modified = director(rotation_timer.inject(level))
+        assert modified.startswith("\\ wf\n") == original.startswith("\\ wf\n"), tank
+        def body(script):
+            return subprocess.run([str(binary)], input=script, text=True, capture_output=True, check=True).stdout.strip()
+        original_body = body(original)
+        assert original_body, tank
+        assert body(modified) == original_body + "\nwf-rotation-tick", tank
 
 
 def test_timer_in_real_forth_vm(tmp_path):

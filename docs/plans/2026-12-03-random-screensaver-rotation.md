@@ -166,19 +166,38 @@ Forth timer has a real-VM test; full device verification remains required.
 
 ### Verification so far
 
+On 2026‑12‑04, device observation exposed a rotation-injection regression:
+the Forth loader treated the original Director tick as one-time setup because
+the injected definition came after it. This froze fish and other Director-driven
+animation while the independent timer continued. The injector now places the
+timer definition before the authored script and appends only its call to the
+per-frame body. A regression check uses the engine's actual source splitter on
+all 12 Aquarium and 18 Clocks Directors. Corrected APKs have been built; the
+corrected Aquarium sweep on cast1 (J‑1ba21f8c06a3) showed all 12 tanks and
+changes between paired captures for each, including Discus, Clownfish and the
+reefs. Discus sampled 29.6 FPS, Sea Stars 21.2 FPS, Jellyfish 46.3 FPS and
+Arowana 60.9 FPS. These are individual on-screen samples, not averages. The
+[sweep record](../../diagnostics/rotation-test/README.md) lists all tanks,
+paired captures and available FPS samples. The full roster appeared before
+the first repeat; the session continued into the next shuffle.
+
 Both Android APKs build with the timer in their bundled levels, and their
 bundle asset checks pass. The rotation queue, interval handling, engine hook,
-and Forth timer have local tests. On cast1, a one-minute Random Clocks Dream
-rendered and advanced through several different clocks; coordinator remote
-session J‑941ab1ce2c64 captured stills in `docs/diagnostics/rotation-test/`.
-That observation ended before a complete cycle or interruption test, so it
-does not establish rollover, persistence on the device, or frame rate. The
-full-cycle tests for both packs, FPS measurements, and Pixel/tablet checks
-remain outstanding. The phones were unavailable to the coordinator, and
-cast2 was reserved for personal use. Cast1 entered shared transport recovery;
-restoration of its 11-minute interval and ten-minute idle timeout is queued as
-J‑5111d5405674 and J‑750846317165. Its original pinned clock choice has already
-been restored.
+and Forth timer have local tests. The corrected APKs installed and passed the
+launcher check on cast1 and the tablet. Pixel could not be reached for the
+corrected installs; cast2 installations await coordinator recovery.
+
+Before the animation fix, Random Clocks on cast1 advanced at one-minute intervals and resumed the same
+Cuckoo Village after dismissal. Sessions J‑e0584458170f and J‑3e5b9d61e4c3
+captured the run in `docs/diagnostics/rotation-test/`. There is a three-minute
+gap between sessions and the queue logs were not retained, so the screenshots
+do not establish every entry of a complete cycle. The corrected build still
+needs an on-device Clocks cycle and interruption check, and the corrected
+Aquarium build needs an interruption check. Cast1's temporary Aquarium FPS,
+selected screensaver and idle timeout were restored by jobs
+J‑32e51501b2fe, J‑bfef08a2e157 and J‑d49e3d70bcf7, respectively. Its saved
+Clocks interval is 11 minutes; saved values take precedence over the new
+one-minute default.
 
 ## Work
 
