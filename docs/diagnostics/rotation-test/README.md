@@ -147,6 +147,16 @@ screensaver and idle timeout to their previous values.
   restored queue retains its saved order and next unplayed level. This covers
   the policy in isolation; the device captures above establish same-level
   resume but do not independently inspect the saved queue on Android.
+- Tablet retry J‑01dbbdd28101 restored wireless control. A pinned Clocks
+  idle test required charging and temporarily disabled the tablet's powered
+  stay-awake setting. J‑29fcf3c6d345 observed the Dream service running,
+  but its screenshot showed the launcher; the coordinator restored the
+  launcher during job cleanup, and the later frame also showed the launcher.
+  This is not evidence of pinned behavior or touch dismissal. J‑3982918257a1,
+  J‑2e292e564e19 and J‑287fc2c18fe5 restored powered stay-awake value 3,
+  Random Clocks and the original sleep settings. A subsequent setup attempt
+  failed at transport connection, and its remaining queued changes were
+  cancelled. Touch Dream checks remain pending a stable wireless connection.
 - The original TV chooser trapped directional focus in the level list, so the
   interval buttons could not be reached. A shared Android chooser fix was
   tested on cast1 using APKs that differ from the corrected test builds only
