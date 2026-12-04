@@ -1,6 +1,6 @@
 # Engine: a level with one room keeps its textures in the permanent page
 
-**Status: for review, 2026‑12‑04.** Nothing is built.
+**Status: design approved, 2026‑12‑04; nothing built yet.** Will, on the preallocation design (slots created at level load from the level's declared count and largest page, freed only at level shutdown, none for a one-room level whose textures are in the perm page): "sounds perfect!"
 
 Will, 2026‑12‑04, on the Gompa texture plan's ask for a 2048 × 2048 room page: "so we need an engine change :-O. For levels with only 1 room, we can allocate only the PERM VRAM and none of the rooms' VRAM."
 
