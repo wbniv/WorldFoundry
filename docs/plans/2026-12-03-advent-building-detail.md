@@ -204,3 +204,7 @@ Desktop engine, December 13 and December 3 at 18:00, built from `37941ee04` (`ca
 ### Days 20 and 23, again (2026‑12‑04)
 
 **Will, 2026‑12‑04:** "day 23 addition is missing a texture", then "you could just get rid of the new top, too, it's already a very tall building", and "dome on 23 looks comically small": the lighthouse's added gallery, lantern, red cone and gold ball are **removed**; the tower ends flat after its two red bands, as the art shows (`test_the_lighthouse_has_its_two_red_bands_and_no_new_top`). And "why is windmill not spinning?": it did turn, once every 30 s, 12 degrees a second (two engine captures 5 s apart show the sails 60 degrees on), which reads as stuck; `layout.WINDMILL_PERIOD` is now 10 s. If the tablet's Ambient motion checkbox is off, the windmill, water wheel, smoke and train all stand still.
+
+### Roof texture scale (2026‑12‑04)
+
+**Will, 2026‑12‑04: "roof textures are scaled too big on roofs".** The slate texture was mapped 0 to 1 across each whole roof face, so a 9 m roof showed about six slates across (1.5 m each) and a small roof small ones. It is now mapped at a fixed physical scale, `ROOF_TILE_M` 3.5 m a repeat (the engine repeats UVs above 1), on every roof, so the slates are about 0.65 m wide and 0.4 m high everywhere. The tile image is 128 px, not 256: the engine has no mipmaps (a linear minification filter on level 0), so a finer pattern at 256 px would shimmer on the pans; 128 px keeps the far view calm and the close-ups softer than a stretched 256 px tile ever was. APK `d24b2798…`.

@@ -20,6 +20,9 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Vector  # noqa: E402
+
+ROOF_TILE_M = 3.5     # Will, 2026-12-04: "roof textures are scaled too big on roofs": one repeat of the slate texture covers this many metres on every roof
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -670,10 +673,11 @@ for n in range(1, 25):
 if full_art:
     shared_mats = {}                  # one material, and so one texture in the level, per source image
 
-    def textured_quads(key, name, filename, quads):
+    def textured_quads(key, name, filename, quads, world_tile=None, size=256):
+        """world_tile: the metres one repeat of the texture covers (the engine repeats UVs above 1), instead of stretching it over each face."""
         if filename not in shared_mats:
             image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
-            image.scale(256, 256)
+            image.scale(size, size)
             image.filepath_raw = str(OUT / f'{name.lower()}.tga')
             image.file_format = 'TARGA'
             image.save()
@@ -695,14 +699,20 @@ if full_art:
         data.materials.append(mat)
         data.update()
         uv = data.uv_layers.new(name='UVMap')
-        for face in data.polygons:
-            tile = ((0, 1), (1, 1), (1, 0), (0, 0)) if len(face.loop_indices) == 4 else ((0, 1), (1, 1), (.5, 0))
+        for face, quad in zip(data.polygons, quads):
+            if world_tile:      # u along the first edge, v along the last: the slates keep one size on every roof
+                p0, p1, plast = [Vector(v) for v in (quad[0], quad[1], quad[-1])]
+                lu = (p1 - p0).length / world_tile
+                lv = (plast - p0).length / world_tile if len(quad) == 4 else (p1 - p0).cross(Vector(quad[2]) - p0).length / (p1 - p0).length / world_tile
+                tile = ((0, lv), (lu, lv), (lu, 0), (0, 0)) if len(quad) == 4 else ((0, lv), (lu, lv), (lu / 2, 0))
+            else:
+                tile = ((0, 1), (1, 1), (1, 0), (0, 0)) if len(face.loop_indices) == 4 else ((0, 1), (1, 1), (.5, 0))
             for li, coords in zip(face.loop_indices, tile):
                 uv.data[li].uv = coords
         obj = actor(name, 'platform', data, fields={'Visibility Mailbox': L.VIS_LOOK0 + L.LOOKS.index(key)})
         obj.pop('wf_baked_vertex_color', None)
 
-    textured_quads('roofs', 'SnowyRoofs', 'roof-concept.png', roof_quads)
+    textured_quads('roofs', 'SnowyRoofs', 'roof-concept.png', roof_quads, world_tile=ROOF_TILE_M, size=128)
     textured_quads('wood_sides', 'WoodSides', 'wood-concept.png', wood_sides)
     textured_quads('plaster_sides', 'PlasterSides', 'plaster-concept.png', plaster_sides)
     snow_quads, stone_quads = [], []
