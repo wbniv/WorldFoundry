@@ -200,3 +200,15 @@ def test_a_revised_front_is_uniform_and_its_skyline_follows_the_traced_art(n):
     err = sorted(abs(fronts.painted_envelope(fit, (k + .5) / cols) - t) for k, t in enumerate(trace['top_v']))
     mean, p90 = sum(err) / cols, err[int(0.9 * cols)]
     assert mean <= 0.01 and p90 <= 0.025, (n, mean, p90)
+
+
+def test_day_fourteen_keeps_its_curved_roofs_and_their_silhouette_follows_the_traced_art():
+    """Day 14 (option B, Will 2026-12-04): the 3D curved roofs stay and take the art's two-level silhouette."""
+    import json
+    fit, (w, d, h, _) = build(14)
+    assert sum(1 for _, key, _ in fit.solid if key == 'slate') >= 2 * (20 * 10 + 16 * 6)          # two curved roofs, not plates
+    trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())['14']
+    cols = trace['columns']
+    err = sorted(abs(fronts.silhouette_envelope(fit, (k + .5) / cols, w) - t) for k, t in enumerate(trace['top_v']))
+    mean, p90 = sum(err) / cols, err[int(0.9 * cols)]
+    assert mean <= 0.01 and p90 <= 0.025, (mean, p90)

@@ -261,37 +261,69 @@ def arched(W: float, d: float, profile=ARCH_12, wall_v: float = WALL_V_12) -> Fi
         fit.roof.append(([(x0, fy + t, z0), (x1, fy + t, z1), (x1, fy + d, z1), (x0, fy + d, z0)], out))
     return fit
 
-def pagoda(W: float, d: float, top_v: float = 0.15) -> Fit:
-    """Day 14: the art is a red four-storey front under one curved hip roof with upturned corners. Uniform scale (W high)."""
-    fy = -d / 2
-    H = W
-    wall_h = (1 - top_v) * H
-    rise = top_v * H
-    fit = Fit(wall_h, rise + 0.2 + 0.7 + 0.5 * 0)    # the roof, then the finials
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, top_v), (0, top_v)]))
-    # curved hip roof: eaves overhang 0.55 m, the ridge a short line, the surface concave, the corners turned up
-    N = 10
-    a, b = W / 2 + 0.55, d / 2 + 0.55
-    ra = a * 0.35                                     # half the ridge length
-    top = wall_h + rise + 0.2
-    z_at = lambda x, y: wall_h - 0.05 + (top - wall_h) * (1 - min(1.0, max((abs(x) - ra) / (a - ra), abs(y) / b))) ** 1.7 \
-        + 1.1 * (abs(x) / a) ** 4 * (abs(y) / b) ** 2
-    grid = [[(-a + 2 * a * i / N, -b + 2 * b * j / N) for i in range(N + 1)] for j in range(N + 1)]
-    for j in range(N):
-        for i in range(N):
+# Day 14's roofline, traced (trace_outline.py, outlines.json; Will chose option B on 2026-12-04: keep the 3D curved roof, give it the
+# art's silhouette). The art paints two roofs over the red front: low side roofs whose ridge is at v 0.077 with upturned outer
+# tips (v 0.065), and a raised central roof over u 0.275..0.725, ridge v 0.029, tips v 0.021, eave v 0.12, finial to v 0.
+PAGODA_14 = dict(wall_v=0.15, low_ridge_v=0.077, low_tip_v=0.065, high_u=0.275, high_ridge_v=0.029, high_tip_v=0.021,
+                 high_eave_v=0.12, finial_v=0.0, overhang=0.55)
+
+
+def _curved_hip(fit, a, b, ra, z_eave, z_top, lift, n_x, n_y, y0=0.0):
+    """A concave hip roof over |x| <= a, |y - y0| <= b with its ridge along |x| <= ra, the corners turned up by lift."""
+    def z_at(x, y):
+        s_ = min(1.0, max((abs(x) - ra) / (a - ra), abs(y - y0) / b))
+        return z_eave + (z_top - z_eave) * (1 - s_) ** 1.7 + lift * (abs(x) / a) ** 4 * (abs(y - y0) / b) ** 2
+    grid = [[(-a + 2 * a * i / n_x, y0 - b + 2 * b * j / n_y) for i in range(n_x + 1)] for j in range(n_y + 1)]
+    for j in range(n_y):
+        for i in range(n_x):
             q = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
             p3 = [(x, y, z_at(x, y)) for x, y in q]
             cx, cy = sum(x for x, _ in q) / 4, sum(y for _, y in q) / 4
-            out = (cx / a * .5, cy / b * .5, 0.85)
+            out = (cx / a * .5, (cy - y0) / b * .5, 0.85)
             fit.solid.append(([p3[0], p3[1], p3[2]], 'slate', out))
             fit.solid.append(([p3[0], p3[2], p3[3]], 'slate', out))
-    # ridge finials: a gold post at each end of the ridge
-    for sx in (-1, 1):
-        fit.solid.append(([(sx * ra - .1, -.1, top - .1), (sx * ra + .1, -.1, top - .1), (sx * ra + .1, .1, top + .7), (sx * ra - .1, .1, top + .7)], 'gold', (0, -1, 0)))
+    return z_at
+
+
+def pagoda(W: float, d: float, g=PAGODA_14) -> Fit:
+    """Day 14: the art is a red four-storey front under curved roofs with upturned corners. Uniform scale (W high). The 3D roofs
+    take the art's two-level silhouette: low side roofs over the whole body and a raised central roof with a gold finial."""
+    fy, H = -d / 2, W
+    z = lambda v: (1 - v) * H
+    wall_h = z(g['wall_v'])
+    fit = Fit(wall_h, H - wall_h)
+    fit.solid += _wall_box(W, d, wall_h, fy)
+    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
+                            [(0, 1), (1, 1), (1, g['wall_v']), (0, g['wall_v'])]))
+    o = g['overhang']
+    a, b = W / 2 + o, d / 2 + o
+    # the low roof: its ridge at low_ridge_v runs almost to the ends (the art's side roofs are level from u 0.03 to 0.27), and
+    # the corners turn up to low_tip_v
+    lift_low = z(g['low_tip_v']) - (wall_h - 0.05)
+    _curved_hip(fit, a, b, 0.47 * W, wall_h - 0.05, z(g['low_ridge_v']), lift_low, 20, 10)
+    # the raised central roof, set back from the front so its eave stands on the low roof; its tips at u 0.275 reach high_tip_v
+    ha = (0.5 - g['high_u']) * W
+    hb = d / 2 * 0.6
+    lift_high = z(g['high_tip_v']) - z(g['high_ridge_v'])
+    ze, zt = z(g['high_eave_v']), z(g['high_ridge_v'])
+    _curved_hip(fit, ha, hb, ha * 0.92, ze, zt, lift_high + (zt - ze), 16, 6)
+    # the gold finial at the middle of the ridge, to the top of the art
+    zf = z(g['finial_v'])
+    fit.solid.append(([(-.1, -.1, zt - .1), (.1, -.1, zt - .1), (.06, .06, zf), (-.06, .06, zf)], 'gold', (0, -1, 0)))
+    fit.solid.append(([(.1, -.1, zt - .1), (.1, .1, zt - .1), (.06, .06, zf)], 'gold', (1, 0, 0)))
+    fit.solid.append(([(-.1, .1, zt - .1), (-.1, -.1, zt - .1), (-.06, .06, zf)], 'gold', (-1, 0, 0)))
     return fit
 
+
+def silhouette_envelope(fit: Fit, u: float, W: float) -> float:
+    """The top (art v, uniform scale) of everything the fit models over column u, seen square-on from the front."""
+    x0, best = (u - .5) * W, None
+    for pts, *_ in fit.facade + fit.solid + fit.roof:
+        for (xa, _, za), (xb, _, zb) in zip(pts, list(pts[1:]) + [pts[0]]):
+            if xa != xb and min(xa, xb) <= x0 <= max(xa, xb):
+                zz = za + (zb - za) * (x0 - xa) / (xb - xa)
+                best = zz if best is None or zz > best else best
+    return 1.0 if best is None else 1 - best / W
 
 def gatehouse(W: float, d: float, wall_v: float = 0.10, tower_u: float = 0.17) -> Fit:
     """Day 9: the art is a square gatehouse, a crenellated curtain between two taller square towers, with an arched door."""
