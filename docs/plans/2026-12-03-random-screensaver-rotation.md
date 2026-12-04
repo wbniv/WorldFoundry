@@ -224,9 +224,10 @@ The slowest window straddled a transition; four windows after the load marker
 for Cuckoo Village measured 20.10–23.49 engine FPS on cast1.
 A subsequent 580-second instrumented run recorded seven further transitions,
 including a non-repeating shuffle boundary, with 91 isolated five-second
-engine FPS windows (J‑88132683dd0a). Its previously installed APK still needs
-restoration; the exact artifact is unavailable. See the sweep record for the
-hash, timing method and limits.
+engine FPS windows (J‑88132683dd0a). A subsequent current-source release build
+passed packaged timer checks, was installed on cast1 and advanced through two
+Dream transitions (J‑f5566938d0dd). See the sweep record for hashes, timing
+method and limits.
 On cast1, the original chooser could not reach the interval controls with a
 remote. The shared chooser focus fix passed increase, decrease and return to
 the list in both packs (J‑a8e2afbfcbc2 and J‑4ca813b3abe9).
@@ -240,9 +241,8 @@ Saved values take precedence over the one-minute default.
 
 ### Pending verification
 
-- Verify a complete 18-clock shuffle and its boundary, and investigate the
-  newer installed build's failure to advance after the resumed scene. The Dream
-  FPS samples are intermittent and do not cover every scene.
+- Verify a complete 18-clock shuffle and its boundary on the current release
+  build. The Dream FPS samples are intermittent and do not cover every scene.
 - Verify no same-level reload in either single-entry case.
 - Complete pinned, single-entry and touch dismissal checks on a touch device.
   The tablet reconnected and reported the Dream service running while charging,

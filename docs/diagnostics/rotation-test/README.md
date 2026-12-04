@@ -291,4 +291,16 @@ were restored by J‑9c78d334882d, J‑caf0143eb740 and J‑47aba7f4e611. The AP
 previously installed was SHA-256
 `b7edca09348d8065c284aaec7c3d140d13d897007ebceaf013bf9bada9d50c66`;
 its exact artifact was unavailable in coordinator staging and the workspace,
-so the instrumented APK remains installed pending restoration.
+so the instrumented APK initially remained installed.
+
+The prior artifact had been superseded by ongoing level updates. The current
+sources were rebuilt with `task build-clocks-apk`; its packaged-roster and
+per-level rotation-timer checks passed. The frozen release APK SHA-256
+`8422f9be1fff91479c6d3b3c288d573349df5176867e0da3c7227039124cb7cf`
+was installed and launcher-checked on cast1 by J‑b5f6ff5499df, replacing the
+instrumented APK. In J‑f5566938d0dd, its Dream resumed Metronome Forest at
+position 4, then advanced to Triple-axis Tourbillon and Moon Lantern at
+positions 5 and 6, approximately 60 seconds apart. The extracted log and
+captures are in `clocks-current-rotation/`. The pinned Gompa selection,
+11-minute interval and ten-minute idle timeout were restored by J‑8724c33bb308,
+J‑503000966841 and J‑2e008fe76e4f.
