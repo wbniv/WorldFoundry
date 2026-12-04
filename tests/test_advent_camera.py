@@ -69,19 +69,31 @@ def test_a_touch_drag_steers_at_once_and_a_spread_dollies():
     assert a.dist == pytest.approx(L.STEER_D_MAX, abs=1e-4)
 
 
-def test_a_touch_steer_is_three_times_as_fast_as_a_held_key_once_eased_in():
+def test_a_touch_turn_is_six_times_as_fast_as_a_held_key_once_eased_in():
     key, touch = tl.App(), tl.App()
     run(key, 0.1)
     run(touch, 0.1)
     run(key, 1.3, raw=L.BTN_RIGHT)                    # past HOLD_START + HOLD_RAMP: fully eased in
-    run(touch, 0.5, raw=L.BTN_TURN_R)                 # past TOUCH_EASE, and well short of the +-40 degree stop
+    run(touch, 0.3, raw=L.BTN_TURN_R)                 # past TOUCH_EASE, and well short of the +-40 degree stop
     a0, b0 = key.az, touch.az
     run(key, 0.1, raw=L.BTN_RIGHT, sod=SOD + 1.5)
     run(touch, 0.1, raw=L.BTN_TURN_R, sod=SOD + 0.7)
-    assert (touch.az - b0) == pytest.approx((key.az - a0) * L.TOUCH_GAIN, rel=1e-3)
+    assert (touch.az - b0) == pytest.approx((key.az - a0) * L.TOUCH_AZ_GAIN, rel=1e-3)
     assert 0 < touch.az < L.STEER_AZ_MAX
-    # and a short drag already turns the camera a visible way: half a second of touch is over ten degrees
+    # and a short drag already turns the camera a visible way: 0.3 s of touch is over ten degrees
     assert touch.az * 360 > 10
+
+
+def test_a_touch_dolly_is_three_times_as_fast_as_a_held_key_once_eased_in():
+    key, touch = tl.App(), tl.App()
+    run(key, 0.1)
+    run(touch, 0.1)
+    run(key, 1.3, raw=L.BTN_DOWN)
+    run(touch, 0.25, raw=L.BTN_OUT)                   # short of the 12 m stop
+    a0, b0 = key.dist, touch.dist
+    run(key, 0.1, raw=L.BTN_DOWN, sod=SOD + 1.5)
+    run(touch, 0.1, raw=L.BTN_OUT, sod=SOD + 0.7)
+    assert (touch.dist - b0) == pytest.approx((key.dist - a0) * L.TOUCH_GAIN, rel=1e-3)
 
 
 def test_a_touch_steer_never_moves_the_door_focus_or_opens_a_door():

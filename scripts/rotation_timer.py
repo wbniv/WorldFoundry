@@ -18,9 +18,18 @@ def inject(level_text: str) -> str:
     if not match:
         raise ValueError("Director has no Script field")
     script = json.loads(match.group(2))
-    if TIMER in script:
+    definition, call = TIMER.rsplit("\n", 1)
+    if definition in script:
         raise ValueError("rotation timer already present")
-    replacement = json.dumps(script.rstrip() + "\n" + TIMER + "\n")
+    # The Forth loader executes everything through the last definition once;
+    # only the trailing body is run each frame. Define the timer before the
+    # authored script, then append its call to the existing per-frame body.
+    # Keep the language marker first so the engine still selects Forth.
+    if script.startswith("\\ wf\n"):
+        script = "\\ wf\n" + definition + "\n" + script[len("\\ wf\n"):]
+    else:
+        script = definition + "\n" + script
+    replacement = json.dumps(script.rstrip() + "\n" + call + "\n")
     blocks[index] = blocks[index][:match.start(2)] + replacement + blocks[index][match.end(2):]
     return "\t{ 'OBJ'".join(blocks)
 
