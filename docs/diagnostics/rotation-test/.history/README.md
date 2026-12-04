@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e75edf2df) | Identify slow Dream frame samples |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/44c8d0874) | Document clock animation observations |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/534919491) | Check screensaver shuffle distribution |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/9b6a07c4d) | Document cast1 build restoration |
@@ -12,6 +13,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1e502e8a6) | Preserve animation ticks in rotating screensavers |
 
 <!--history-meta v1
+e75edf2df	author	Will Norris
+e75edf2df	added	7
+e75edf2df	deleted	2
+e75edf2df	files	1
 44c8d0874	author	Will Norris
 44c8d0874	added	5
 44c8d0874	deleted	0
