@@ -69,7 +69,7 @@ class AssetSlot
 {
 public:
 public:
-	AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int assetCount, void* memory, int memorySize, VideoMemory& videoMemory);
+	AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int assetCount, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset);
 	~AssetSlot();
 
 	const RMUV& GetRMUV() const;

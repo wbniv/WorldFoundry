@@ -88,8 +88,14 @@ LevelSlot(const char* page, int width, int height, int limitWidth, int limitHeig
 		FatalError(error);
 	}
 	// Heap, not HALLmalloc: the slot outlives the LIFO allocations made while
-	// the level loads. Its texture is created now, never during play.
-	PixelMap* slot = new PixelMap(PixelMap::MEMORY_VIDEO, width > 0 ? width : 1, height > 0 ? height : 1);
+	// the level loads. Its texture is created now, never during play. No CPU
+	// copy (pages are re-read after a context loss), but Metal needs pixels.
+#if defined(WF_TARGET_IOS) || defined(WF_TARGET_MACOS)
+	const bool keepPixels = true;
+#else
+	const bool keepPixels = false;
+#endif
+	PixelMap* slot = new PixelMap(PixelMap::MEMORY_VIDEO, width > 0 ? width : 1, height > 0 ? height : 1, keepPixels);
 	slot->Upload();
 	return slot;
 }

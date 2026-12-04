@@ -43,6 +43,16 @@
             
 //============================================================================
 
+class PixelMap;
+// Re-reads a page that keeps no CPU copy (AssetManager: from the level file).
+class PixelMapSource
+{
+public:
+    virtual void ReloadPixelMap(PixelMap& map, int32 offset, int32 size) = 0;
+protected:
+    ~PixelMapSource() {}
+};
+
 class PixelMap
 {
     WF_LIFETIME_OBJECT("PixelMap")
@@ -51,7 +61,8 @@ class PixelMap
 #endif
 public:
 
-	PixelMap(int flags, int xSize, int ySize);
+	// keepPixels false: no CPU copy; Load decodes a strip at a time into the texture.
+	PixelMap(int flags, int xSize, int ySize, bool keepPixels = true);
 	PixelMap(PixelMap& parent,int xPos, int yPos, int xSize, int ySize);
     ~PixelMap();
 
@@ -63,6 +74,8 @@ public:
 	// Update RGBA8 pixels in-place. The GPU texture handle remains stable
 	// (until a context loss, when the texture is re-created from the buffer).
 	bool UpdateRGBA8(int x, int y, int width, int height, const unsigned char* pixels);
+	// Where a map with no CPU copy re-reads its page.
+	void SetSource(PixelMapSource* source, int32 offset, int32 size);
 
 	int GetFlags() const;
 	int GetXSize() const;
@@ -120,10 +133,12 @@ private:
     // names nothing (or, after a real loss, possibly another object), so it is
     // re-created from _pixelBuffer and never passed to DestroyTexture.
     mutable unsigned _textureGeneration;
-    // Re-creates a root map's texture from _pixelBuffer after a context loss.
+    // Re-creates a root map's texture after a context loss, from _pixelBuffer or its source.
     void RestoreTextureAfterContextLoss() const;
     // DestroyTexture(_textureHandle) only while it belongs to the live context.
     void DestroyLiveTexture();
+    PixelMapSource* _source;
+    int32 _sourceOffset, _sourceSize;
 
 #if SIXTEEN_BIT_VRAM
      uint16* _pixelBuffer;

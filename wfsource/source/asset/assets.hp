@@ -73,7 +73,7 @@ struct AssetStringMap
 //=============================================================================
 // only one per level
 
-class AssetManager
+class AssetManager : public PixelMapSource
 {
 public:
 	AssetManager( size_t cbPermMemory, size_t cbRoomMemory, int numActiveRoomSlots, int roomPageWidth, int roomPageHeight, VideoMemory& videoMemory, _DiskFile& diskFile, Memory& memory, AssetCallback& callback);
@@ -88,6 +88,7 @@ public:
 	void FreeRoomSlot(int slotNum);
 
 	AssetSlot& GetAssetSlot(int slotNum);
+	void ReloadPixelMap(PixelMap& map, int32 offset, int32 size) override;	// a page, after a context loss
 	binistream GetAssetStream(packedAssetID asset) const;  // return a binistream which will iterate the given asset
 
    void ReadAssetMap(binistream& in);

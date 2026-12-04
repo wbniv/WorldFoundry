@@ -26,6 +26,7 @@
 #include <cpplib/libstrm.hp>
 #include "assets.hp"
 #include "assslot.hp"
+#include <gfx/texture.hp>
 #include <gfx/static_mesh.hp>
 
 //=============================================================================
@@ -163,7 +164,8 @@ AssetManager::LoadPermanents()
 	binistream roomStream((void*)(((char*)streamBuffer)+sizeof(CHUNKHDR)),chdr.size);
 
 	// PERM memory is at offset 0 (constant, independent of the room-slot count).
-	_assets[PERM_SLOT_INDEX] = new (_memory) AssetSlot(PERM_SLOT_INDEX, AssetManager::ROOM_PERM_INDEX,roomStream, maxAsset, (void*)&_assetMemory[0],_cbPermMemory,_videoMemory);
+	_assets[PERM_SLOT_INDEX] = new (_memory) AssetSlot(PERM_SLOT_INDEX, AssetManager::ROOM_PERM_INDEX,roomStream, maxAsset, (void*)&_assetMemory[0],_cbPermMemory,_videoMemory,
+		*this, _levelTOC.GetTOCEntry(TOC_PERM_INDEX)._offsetInDiskFile + int32(sizeof(CHUNKHDR)));
 	assert(ValidPtr(_assets[PERM_SLOT_INDEX]));
 	HALLmalloc.Free(streamBuffer,_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size);
 }
@@ -220,10 +222,29 @@ AssetManager::LoadRoomSlot(int roomIndex, int slotNum)
 	binistream roomStream((void*)(((char*)streamBuffer)+sizeof(CHUNKHDR)),chdr.size);
 
 	// Room slots stream in AFTER the perm block: offset cbPerm + slotNum × cbRoom.
-	_assets[slotNum] = new (_memory) AssetSlot(slotNum, roomIndex,roomStream, maxAsset, (void*)&_assetMemory[_cbPermMemory + _cbRoomMemory*slotNum],_cbRoomMemory,_videoMemory);
+	_assets[slotNum] = new (_memory) AssetSlot(slotNum, roomIndex,roomStream, maxAsset, (void*)&_assetMemory[_cbPermMemory + _cbRoomMemory*slotNum],_cbRoomMemory,_videoMemory,
+		*this, entry._offsetInDiskFile + int32(sizeof(CHUNKHDR)));
 	assert(ValidPtr(_assets[slotNum]));
 	HALLmalloc.Free(streamBuffer);
 	StaticMeshAtlasChanged();	// this room's textures now occupy the slot's VRAM: baked UVs may be stale
+}
+
+//==============================================================================
+
+void
+AssetManager::ReloadPixelMap(PixelMap& map, int32 offset, int32 size)
+{
+	// Whole sectors, as LoadRoomSlot reads; heap, as it runs mid-frame. Starting
+	// 4 bytes early keeps LoadTexture's 2-byte alignment shift in the buffer.
+	const int32 sector = DiskFileCD::_SECTOR_SIZE;
+	const int32 start = (offset - 4) / sector * sector;
+	const int32 span = (offset + size - start + sector - 1) / sector * sector;
+	char* buffer = new char[span];
+	_diskFile.SeekRandom(start);
+	_diskFile.ReadBytes(buffer, span);
+	binistream page(buffer + (offset - start), size);
+	LoadTexture(page, map);
+	delete [] buffer;
 }
 
 //==============================================================================

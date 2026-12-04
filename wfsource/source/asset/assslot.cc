@@ -32,7 +32,7 @@
 
 //=============================================================================
 
-AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory) :
+AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset) :
 	_slotIndex(slotIndex),
 	_texturePixelMap(NULL),
 	_assetsMemory(memory, memorySize MEMORY_NAMED( COMMA "Assets Memory " ) ),
@@ -53,6 +53,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 	assert(ValidPtr(_assetMap));
 
 	assert(roomStream.good());
+	const char* streamBase = (const char*)roomStream.GetMemoryPtr(0);	// at streamFileOffset in the level file
 
 #if defined(DESIGNER_CHEATS)
 	_videoMemory.ClearSlot(slotIndex);
@@ -102,6 +103,8 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 						_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(VideoMemory::PERMANENT_SLOT);
 					else
 						LoadTexture(textureStream, *(_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(slotIndex)));
+					if(header.Width && header.Height)	// a page with no CPU copy is read again from here
+						_texturePixelMap->SetSource(&pageSource, streamFileOffset + int32(tga - streamBase), size);
 					break;
 				}
 				default:

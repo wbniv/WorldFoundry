@@ -104,11 +104,14 @@ class CompositingBackend : public RendererBackend
     void Drain()
     {
         if (!_triangles) return;
-        std::qsort(_triangles, _count, sizeof(Triangle), Compare);
+        // Taken first: a draw can restore a texture after a context loss, and its upload drains again.
+        Triangle* const triangles = _triangles; const int32 count = _count;
+        _triangles = NULL; _count = 0;
+        std::qsort(triangles, count, sizeof(Triangle), Compare);
         _backend.ResetModelView(); // flush opaque work before blending
         int32 state = -1;
-        for (int32 i = 0; i < _count; ++i) {
-            const Triangle& t = _triangles[i];
+        for (int32 i = 0; i < count; ++i) {
+            const Triangle& t = triangles[i];
             if (t.state != state) { ApplyState(_states[t.state], state >= 0 ? &_states[state] : NULL); state = t.state; }
             _backend.SetOpacity(t.opacity);
             _backend.DrawTriangle(t.vertices[0],t.vertices[1],t.vertices[2],
@@ -117,9 +120,8 @@ class CompositingBackend : public RendererBackend
         _backend.SetOpacity(1); // flush last blended batch
         ApplyState(_state, state >= 0 ? &_states[state] : NULL); // directions already in eye space
         if (!_identity) _backend.SetModelView(_modelView);
-        _memory.Free(_triangles);
-        _triangles = NULL;
-        _count = _stateCount = 0;
+        _memory.Free(triangles);
+        _stateCount = 0;
     }
 public:
     CompositingBackend(RendererBackend& backend, Memory& memory)
