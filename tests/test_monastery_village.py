@@ -394,3 +394,25 @@ def test_the_waterfall_flows_and_its_wraps_hide_behind_the_brink():
             zs.append(w[name, "z"])
         steps = [(b - a) % -spacing for a, b in zip(zs, zs[1:])]      # a wrap of one spacing counts as no jump
         assert max(steps) - min(steps) < 1e-6 and abs(steps[0] + spacing / 40) < 1e-6, (name, steps[:3])
+
+
+def test_the_water_wheel_sits_in_the_waterfall_and_the_fall_is_tall():
+    """Will, 2026-12-04, on cast1: "wheel is not lined up with waterfall" and "waterfall is not tall enough". The wheel is
+    centred on the fall, just in front of every water layer, its axle reaching back into the crag; the fall pours off the
+    crag's top from within 1.5 m of the courtyard, the rock under its lip reaching exactly the lip."""
+    layout, town = level_modules.load("monastery_village", "layout", "town")
+    f = layout.FALL
+    cx, cy, cz, r = layout.WATERWHEEL
+    assert abs(cx - f["x"]) < .05, (cx, f["x"])
+    assert f["z1"] + r < cz < f["z0"] - layout.FALL_BRINK - r                    # below the brink, above the mist
+    assert f["z0"] >= layout.COURT_Z - 1.5, f["z0"]
+    assert layout.top_z(f["x"], f["y"] + .1) == f["z0"]                         # the lip is the crag's top edge
+    scene = town.Town()
+    town.waterfall(scene)
+    front = min(v[1] for name in [*(f"Fall{g}" for g in range(layout.FALL_GROUPS)), "FallSheet0", "FallSheet1", "WaterfallBrink"]
+                for v in scene.models[name][0].vertices)
+    wheel, origin, _ = scene.models["WaterWheel"]
+    ys = [v[1] + origin[1] for v in wheel.vertices]
+    assert max(ys) >= f["y"] + .04, "the axle reaches the crag behind the fall"
+    rim = [v[1] + origin[1] for v in wheel.vertices if math.hypot(v[0], v[2]) > r - .01]
+    assert max(rim) < front, (max(rim), front)                                   # the rim stands in front of the water

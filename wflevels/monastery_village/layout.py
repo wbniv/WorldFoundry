@@ -53,7 +53,7 @@ PILLAR = [
     (0.5, -2.2, 5.0, -0.6, BASE, 10.5, 'rockdark'),           # buttresses and crags down the front face, so it reads as
     (6.5, -2.6, 11.5, -0.6, BASE, 14.8, 'rock'),              # fluted rock rather than one slab
     (13.0, -2.0, 17.0, -0.6, BASE, 7.5, 'rockdark'),
-    (18.5, -2.4, 22.8, -0.6, BASE, 12.5, 'rock'),
+    (18.5, -2.4, 22.8, -0.6, BASE, 17.0, 'rock'),             # the waterfall's crag: the fall pours off its top
     (-2.0, -1.5, 1.2, -0.6, BASE, 16.2, 'rock'),
     (3.0, -3.8, 7.6, -2.0, BASE, 3.5, 'rock'),
     (9.8, -3.6, 15.0, -2.4, BASE, 1.0, 'rockdark'),
@@ -784,8 +784,9 @@ def chimney(k):
 
 
 # The waterfall pours off the crag on the pillar's front into the mist; the water wheel turns beside it.
-FALL = {'x': 20.6, 'y': -2.45, 'z0': 12.5, 'z1': CLOUD_Z, 'w': 1.5}
-WATERWHEEL = (23.0, -3.4, 7.7, 1.6)           # x, y, z centre, radius; the axle runs along y
+FALL = {'x': 20.6, 'y': -2.45, 'z0': 17.0, 'z1': CLOUD_Z, 'w': 1.5}   # z0 was 12.5: "not tall enough" (Will, 2026-12-04)
+WATERWHEEL = (20.6, -2.7, 9.0, 1.6)           # x, y, z centre, radius; the axle runs along y. Centred on the fall, just in
+# front of its water, its axle in the crag (was at x 23, beside it: "wheel is not lined up with waterfall", 2026-12-04)
 FALL_GROUPS = 3
 # The streaks flow at a steady opacity (Will, 2026-12-04: the fade-in/fade-out per group "looks more like pulsating rather
 # than flowing"). Each moving layer repeats every FALL_SPACING (the front sheet every FALL_SHEET_SPACING) and falls one
