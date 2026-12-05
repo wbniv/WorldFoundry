@@ -212,13 +212,16 @@ def rock(t):
     for cx, cy, z, length, hd in L.WALLS:
         obox(walls, cx, cy, hd, -length / 2, -.12, length / 2, .12, z, z + .5, 'stone')
     decor = t.mesh('Boulders')
-    for kind, x, y, z, w_, d_, h_, hd in L.DECOR:
+    for decor_index, (kind, x, y, z, w_, d_, h_, hd) in enumerate(L.DECOR):
         if kind == 'boulder':
-            obox(decor, x, y, hd, -w_ / 2, -d_ / 2, w_ / 2, d_ / 2, z - .1, z + h_, 'rockdark')
+            # Irregular low-poly rock rather than a textured rectangular box.
+            ellipsoid(decor, (x, y, z + h_ * .38), (w_ * .55, d_ * .5, h_ * .62),
+                      'rockdark', 8, 4)
         else:
-            a0 = math.radians(hd)
-            prism(decor, [(x + w_ / 2 * math.cos(k * math.pi / 3 + a0), y + w_ / 2 * math.sin(k * math.pi / 3 + a0)) for k in range(6)],
-                  z, z + h_, 'green')
+            color = 'foliage-red' if decor_index % 2 else 'green'
+            for dx, dy, scale in ((-.22, .02, .72), (.2, -.08, .8), (0., .13, 1.0)):
+                ellipsoid(decor, (x + dx * w_, y + dy * d_, z + h_ * .42),
+                          (w_ * .3 * scale, d_ * .36 * scale, h_ * .58 * scale), color, 6, 4)
     poles = t.mesh('FlagPoles')
     for x, y, z, hgt in L.FLAG_POLES:
         box(poles, x - .07, y - .07, z, x + .07, y + .07, z + hgt, 'darkwood')
@@ -258,7 +261,7 @@ def stair(t):
             s0, s1 = tread * i, tread * (i + 1)
             poly = [(top[0] + ux * s0 + nx * hw, top[1] + uy * s0 + ny * hw), (top[0] + ux * s1 + nx * hw, top[1] + uy * s1 + ny * hw),
                     (top[0] + ux * s1 - nx * hw, top[1] + uy * s1 - ny * hw), (top[0] + ux * s0 - nx * hw, top[1] + uy * s0 - ny * hw)]
-            prism(m, poly, bot[2] - .02, top[2] - rise * (i + 1), 'stone')
+            prism(m, poly, bot[2] - .02, top[2] - rise * (i + 1), 'rubble-step')
 
 
 # ---- the village: 24 house sites on the terrace pieces --------------------------------------------------------------

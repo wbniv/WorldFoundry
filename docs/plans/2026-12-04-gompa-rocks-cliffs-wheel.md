@@ -29,7 +29,7 @@ Fog is a separate plan, still to write. Will asked to review a fog plan before a
 - **Wheel.** A solid wheel of radius 1.6 m: a 0.35 m rim with an inner ring, 16 buckets angled into the turn, 8 box spokes, a gold hub, and the prayer drum kept on the axle in front.
 - **Flume.** A timber flume leaves the fall about 2 m below the brink, carrying a strip of the water. It ends over the wheel's top on the side nearest the fall. A short pour from its lip lands on the buckets, a static translucent strip that uses the streaks' material.
 - **Trestle.** A trestle stands on the crag foot, with the bearing at the hub. The axle into the crag stays.
-- **Size.** About 300 triangles, against 78 today. Its timber is a Codex tile on page 3.
+- **Size.** About 300 triangles, against 78 today. Its timber is a Codex tile on the permanent page.
 - **Turn.** It stays at 0.06 rev/s, and an overshot wheel's falling side is the one under the flume. The director keeps writing `WaterWheel.b`, and the prayer drum turns with it.
 
 ```mermaid
@@ -52,7 +52,7 @@ flowchart LR
 - **Boulders.** Three shared boulder meshes, each 30 to 60 triangles. Each is an irregular rounded polyhedron, seeded, flattened at the base, with one or two crack chamfers. The existing `DECOR` entries keep their positions; their size and heading pick a mesh and its scale, and every boulder is placed as an actor.
 - **Shrubs.** Two shared shrub meshes of about 80 triangles each: four or five lumpy domes. One is rhododendron, red to orange; one is juniper, green. Each site picks one from its seed.
 - **Grass.** Tufts at the terrace edges, about 12 triangles each, by the low walls. Optional.
-- **Textures, from Codex (D2).** A 256 px tiling granite-boulder texture, warm grey with lichen, and 256 px rhododendron and juniper foliage tiles, on page 1 (see [Texture pages](#texture-pages)). The palettes come from the concept painting (swatches in the mockup).
+- **Textures, from Codex (D2).** A 256 px tiling granite-boulder texture, warm grey with lichen, and 256 px rhododendron and juniper foliage tiles, on the permanent page (see [Texture page](#texture-page)). The palettes come from the concept painting (swatches in the mockup).
 - **Mapping.** UVs in metres on each mesh, so the textures never stretch, and per-vertex shading for the round look.
 - **Cost.** 41 props at about 60 triangles is roughly 2 500 triangles, against about 500 for the boxes today. Draw calls stay flat because the meshes are shared, as the houses are.
 
@@ -79,7 +79,7 @@ flowchart LR
 
 **Texture: Codex paints, Claude maps.**
 
-- **Tiles.** On page 1 (see [Texture pages](#texture-pages)): a tiling 1024 × 512 granite texture with vertical fracture lines, from the concept's palette and a crop of the pillar as the reference image, and a darker 512 px variant for shadowed and lower faces.
+- **Tiles.** On (see [Texture pages](#texture-pages)): a tiling 1024 × 512 granite texture with vertical fracture lines, from the concept's palette and a crop of the pillar as the reference image, and a darker 512 px variant for shadowed and lower faces.
 - **UVs.** Planar mapping in metres: 1 texture repeat per 4 m, the vertical axis following the slab direction. Each block gets a random offset so the repeat doesn't line up from block to block.
 - **Lighting.** It stays prelit-free, as the rest of the level is, so the sun shading still reads on the facets.
 
@@ -88,7 +88,7 @@ flowchart TD
   C["concept crops<br/>(pillar, boulders, shrubs,<br/>clock face, houses, stairs)"] --> X["Codex image generation<br/>prompts in this folder"]
   X --> T["every texture: granite, boulders, foliage,<br/>clock face, house walls, roofs, stairs, wheel timber"]
   T --> K["tileability check<br/>(seams, scale, palette vs the concept)"]
-  K --> A["three 1024 px texture pages<br/>(D3), one material each"]
+  K --> A["one permanent texture page<br/>within the 64 MB arena"]
   G["town.py: faceted rock, boulder and shrub meshes,<br/>UVs in metres"] --> B["build.sh: level, director, .iff"]
   A --> B
   B --> E["engine frames on PC<br/>(Still, Journey, close)"]
@@ -97,7 +97,7 @@ flowchart TD
 
 ## 4. More detailed clock face, house walls and roofs
 
-Will spent part of the three extra pages on these (D3).
+These share the permanent texture page with the rest of the village.
 
 - **Clock face.** Today the dial is a cream disc with gold discs for numerals and plain hands (`town.py` `Dial`, `DialLit`). Codex paints a 1024 × 1024 dial: an ivory enamel face with painted Roman or Tibetan numerals, a gold chapter ring, a lotus or eight-auspicious-symbol centre and fine minute marks, from the concept's dial. It maps onto the dial disc as one textured face, replacing the numeral discs. The lit-at-night dial (`DialLit`) uses the same texture, brightened. Hour and minute hands become shaped gold hands painted on a small strip of the same page.
 - **House walls.** Today the walls are one flat whitewash tile. Codex paints a 512 px whitewashed stone wall (rough lime render over coursed stone, a soft dirt line at the foot) and a 512 px window-frame strip with dark red frames, the black trapezoid surround of Tibetan houses and wooden lintels. The four house meshes take UVs in metres, so the courses keep one scale on every shape.
@@ -118,7 +118,7 @@ Will: "see what you can do about the stairs, too. spend some texture space on th
 
 **Proposed:**
 
-- **Textures (page 3, Codex).** A 512 px tread-and-riser tile (worn dressed stone, a darker riser with a shadowed lip) and a 256 px parapet stone (coursed, with a capstone strip). The village flights get a rougher 256 px rubble-step tile.
+- **Textures (permanent page, Codex).** A 512 px tread-and-riser tile (worn dressed stone, a darker riser with a shadowed lip) and a 256 px parapet stone (coursed, with a capstone strip). The village flights get a rougher 256 px rubble-step tile.
 - **Shapes.** Each step gets a 3 cm overhanging nosing, which casts the riser shadow the painting shows. The white parapet becomes a stone parapet 0.75 m high with a 0.08 m capstone that overhangs both faces. Landings get a flagstone top. Small stone posts stand at the turns, where the 28 stair wheels already are.
 - **Village flights.** Rubble steps with low drystone cheek walls on the downhill side.
 - **Unchanged.** Every tread keeps its height and position (`FLIGHTS`, `LANDINGS`, `STEP_RISE`), so the walkers' paths and the director are untouched. The cheek walls stand outside the 0.5 m half-width the walkers use. The no-face-in-a-terrace-top test (the stair flicker fix) keeps guarding the foot.
@@ -170,42 +170,27 @@ Strictly, almost everything is untextured. Only three things carry painted textu
 
 | Surface (colour key) | Area | Where | Plan |
 |---|---|---|---|
-| rock, rockdark | 21 000 m² | pillar, crags, far pinnacle, boulders | page 1 granite (section 3), boulders (section 2) |
-| stone | 9 200 m² | terrace walls, low drystone walls, stair, chimneys | page 1 drystone for terrace walls and low walls; page 3 stair stone (section 5) |
-| wallshade, earth | 7 300 m² | terrace sides and tops | sides: page 1 drystone, faceted with the cliffs; tops: page 1 earth-and-grass tile with tufts |
-| white | 3 700 m² | monastery hall, gatehouse, chorten, house walls | page 2 whitewashed hall and chorten render; page 3 house walls (section 4) |
-| darkred | 2 500 m² | hall band, house bands, gatehouse, bridge posts | page 2 painted frieze for the hall band (the concept's red band with gold motifs); page 3 house band |
-| roofred | 2 100 m² | house, gatehouse and stable roofs, wheel roofs | page 3 roof edge and top (section 4) |
-| gold | 1 100 m² | eaves, dome, horns, hub, trims | page 2 gold trim strip and gilded dome |
-| court | 260 m² | courtyard floor | page 2 flagstones |
-| wood, darkwood | 670 m² | bridge planks and rails, doors, stable, flag poles, wheel | page 3 timber, planks and door tiles |
-| snow | 390 m² | snowcaps | page 1 snow-with-rock tile |
-| cream, dark | 130 m² | dial, hands, windows | page 2 clock face (section 4); windows on page 3 |
-| red, gold (drums) | small, × 500 | the prayer-wheel drums and their roofs (resting chunks and turners) | page 2: a 256 px drum wrap, red with gold bands and a painted mantra (*om mani padme hum*) |
-| robes, skin, cymbals, brass | small | dancers (masks, robes, hats), drummer, cymbalist, herder, villagers, vultures | page 3: a 512 px cast strip of brocade robe, felt, skin, mask and brass tiles. These figures are small on screen, so this is the first thing to drop if the pages overflow |
+| rock, rockdark | 21 000 m² | pillar, crags, far pinnacle, boulders | granite (section 3), boulders (section 2) |
+| stone | 9 200 m² | terrace walls, low drystone walls, stair, chimneys | drystone for terrace walls and low walls; stair stone (section 5) |
+| wallshade, earth | 7 300 m² | terrace sides and tops | sides: drystone, faceted with the cliffs; tops: earth-and-grass tile with tufts |
+| white | 3 700 m² | monastery hall, gatehouse, chorten, house walls | whitewashed hall and chorten render; house walls (section 4) |
+| darkred | 2 500 m² | hall band, house bands, gatehouse, bridge posts | painted frieze for the hall band (the concept's red band with gold motifs); house band |
+| roofred | 2 100 m² | house, gatehouse and stable roofs, wheel roofs | roof edge and top (section 4) |
+| gold | 1 100 m² | eaves, dome, horns, hub, trims | gold trim strip and gilded dome |
+| court | 260 m² | courtyard floor | flagstones |
+| wood, darkwood | 670 m² | bridge planks and rails, doors, stable, flag poles, wheel | timber, planks and door tiles |
+| snow | 390 m² | snowcaps | snow-with-rock tile |
+| cream, dark | 130 m² | dial, hands, windows | clock face (section 4); windows on |
+| red, gold (drums) | small, × 500 | the prayer-wheel drums and their roofs (resting chunks and turners) |  a 256 px drum wrap, red with gold bands and a painted mantra (*om mani padme hum*) |
+| robes, skin, cymbals, brass | small | dancers (masks, robes, hats), drummer, cymbalist, herder, villagers, vultures |  a 512 px cast strip of brocade robe, felt, skin, mask and brass tiles. These figures are small on screen, so this is the first thing to drop if the page overflows |
 | cloud, water, foam, glow | — | clouds and mist, the waterfall, lit windows and lamps | unchanged: translucent or prelit materials, not surfaces |
 | sky, flags, yaks | — | the sky dome, the prayer flags, the yaks | already painted textures; unchanged |
 
-The textured surfaces in sections 2–5 are not enough to cover the big flat areas: the terrace walls, earth tops, courtyard, hall walls and the hall's red band. They go on the same three pages:
-- **Page 1 (rock).** Adds drystone (512), earth and grass (512) and snow (256).
-- **Page 2 (monastery).** Adds hall whitewash (512), the frieze (1024 × 128), flagstones (512) and gilding (256).
-- **Page 3 (village).** Adds timber and planks (256) and the cast strip (512).
-- **Page 2** also takes the drum wrap (256).
+The larger surfaces also use drystone, earth, snow, hall whitewash, frieze, flagstones, gilding, timber and the prayer-wheel drum texture. All of these share one permanent page.
 
-If the three pages overflow once packed, the order of sacrifice is: the cast strip, then snow, then the frieze's resolution, then the gilding. Will's call before a fourth page.
+## Texture page
 
-## Texture pages
-
-Three extra 1024 × 1024 pages, one material each (the level's existing atlas, sky and yak pages stay):
-
-| Page | Holds |
-|---|---|
-| 1. Rock | granite cliff 1024 × 512, dark granite 512, boulder 256, rhododendron 256, juniper 256, drystone 512, earth and grass 512, snow 256 |
-| 2. Monastery | clock face 768 × 768, hands, hall whitewash 512, red frieze 1024 × 128, courtyard flagstones 512, gilding 256, prayer-wheel drum wrap 256, the chorten's render |
-| 3. Village and stairs | house wall 512, window and door strip 512, roof edge 512, roof top 256, stair tread and riser 512, parapet stone 256, rubble step 256, timber, planks and doors 256, cast strip 512 |
-
-- **Cast1.** The cuckoo-village campaign hit a VRAM slot limit ("VRAM slot fix" in its handoff), so phase 2 first checks that the level's VRAM layout (`--vram-*` sizes in `capture.py` and the device host) has room for three more 1024 pages. If it doesn't, page 3 packs at 512 × 1024 and the clock face at 768 × 768.
-- **Memory.** Three 1024 × 1024 pages are 12 MB at 32 bits or 3 MB indexed (8-bit with palettes, as the yak sheet is). Indexed is the plan.
+The current candidate packs the 24 Codex images and the existing level textures into a single 4096 × 4096 permanent page. Twelve prominent surface tiles are up to 1024 pixels; the other source tiles are up to 512 pixels. The 16-bit page is stored inside the level, and the engine arena remains fixed at 64 MB. Device testing determines whether this balance leaves enough room and performs adequately.
 
 ## Cost on cast1
 
@@ -213,11 +198,11 @@ Gompa runs at 15.2 ms p50 at the defaults and 21.9 ms at the limits on cast1 (go
 
 | Change | Triangles | Draws | Texture |
 |---|---|---|---|
-| Wheel, flume, trestle | +250 | +1 | page 3 (wheel timber) |
-| Boulders and shrubs | +2 000 | +2 to 5 (shared meshes) | page 1 (shared with the cliffs) |
-| Faceted rock | +10 000 to 13 000 | same blocks | granite on page 1 |
-| Clock face, house walls, roofs | +100 (dial disc, hands) | +2 to 3 (two new materials) | pages 2 and 3 |
-| Stairs (nosings, capstones, posts, cheek walls) | +1 500 | same | page 3 |
+| Wheel, flume, trestle | +250 | +1 | single permanent page (wheel timber) |
+| Boulders and shrubs | +2 000 | +2 to 5 (shared meshes) | single permanent page (shared with the cliffs) |
+| Faceted rock | +10 000 to 13 000 | same blocks | granite on the permanent page |
+| Clock face, house walls, roofs | +100 (dial disc, hands) | +2 to 3 (two new materials) | single permanent page |
+| Stairs (nosings, capstones, posts, cheek walls) | +1 500 | same | single permanent page |
 
 The cliff facets are the risk. If cast1 drops below its 30 fps floor, the facets go only on the faces the Still view and the Journey see closest: the pillar front and the terrace fronts. The far pinnacle and the back faces keep plain boxes.
 
@@ -234,10 +219,10 @@ flowchart LR
 ```
 
 1. **Wheel** (D1). `town.py` `waterfall()` builds the wheel, flume and trestle, and `layout.py` gains `FLUME`. Test: the flume's lip is over the wheel's falling side, and the wheel is solid (rim depth at least 0.3 m, 16 buckets).
-2. **Codex textures.** Check the VRAM layout has room for three 1024 pages. Write the prompts and the reference crops (pillar, boulders, shrubs, the concept's dial, houses and stairs), run Codex for every texture, and review the tiles side by side with the concept before mapping. Pack the three pages, indexed.
+2. **Codex textures.** Use the 24 Codex-generated source images and fit them together on one permanent texture page within cast1’s unchanged 64 MB engine arena. Review the tiles and the rendered level against the concept.
 3. **Rocks, shrubs and cliffs.**
    - `town.py`: boulder and shrub meshes from `DECOR`, the faceting of the rock blocks and terrace fronts, the textured dial and hands, the house walls, windows and roofs, the stairs' nosings, parapets and posts, and UVs in metres.
-   - `generate.py` and `materials.py`: the three new texture pages and their materials.
+   - `generate.py` and `materials.py`: the single permanent texture page and its materials.
    - Tests: no facet vertex is more than 0.35 m outside its block; no facet comes within 1 m of a path, house or wheel slot; every boulder and shrub stands on the ground (the existing props test).
 4. **Build and checks.**
    - `build.sh`, with clearance (head 1.52 m, Journey 1.34 m) as the gate.
@@ -246,6 +231,13 @@ flowchart LR
 5. **Ship.** Repack the bundle, build the APK, install on cast1, and show Will.
 
 ## Progress
+
+**2026-12-05 texture integration in progress.** The individual Codex images now cook together on the single-room permanent page, using the existing `perm-vram` branch. Cast1 must retain its 64 MB engine arena; Will declined increasing it. The first full-resolution cook was 98 MB and could not load within that arena. A budgeted cook uses a 2048 × 1920, 16-bit permanent image and a 36 MB room allocation; clock face, cliff, stair and house wall use 512-pixel source tiles, with the remaining tiles at 256 pixels. This retains the original PNGs for later rebalancing. Desktop rendering succeeded under the unchanged 64 MB limit. A 90-second cast1 single-level probe (J‑18201288f4da) rendered the textures, but measured five-second engine windows of 12.9–29.9 FPS including startup, and 23.2–29.9 FPS thereafter. The previous APK was restored by J‑bf63789f73ae. Larger repeat distances on broad surfaces are being tested to reduce subdivision; the textured level is not yet accepted or deployed.
+
+The subsequent larger-repeat probe (J‑995939142cd0) measured 15.8–30.1 FPS including startup and 26.0–30.1 FPS in later windows; the prior APK is restored by J‑a69c39b9002d. The two probes followed different portions of the clock's live camera path, so these ranges are not a controlled comparison. The 30 FPS floor remains unmet. The new engine branch has not been integrated into the main checkout; ordinary mainline builds are not yet a substitute for the branch-based probe.
+
+
+A later candidate used a 4096 × 2640 page and ran on cast1 in the same fixed arena (J‑5d576acf74e5): 9.3–30.0 FPS including startup, and 23.2–30.0 FPS in subsequent five-second windows. The prior APK was restored by J‑b7b8df617780. Will asked to use the full 4096 × 4096 page, so the current candidate expands twelve prominent texture tiles to 1024 pixels and uses the full page. It renders on desktop and on cast1 under the same arena (J‑5d3d5ec1be40). The cast1 five-second windows measured 3.8 FPS during loading and 23.6–29.7 FPS afterward; the rendering cost remains above the 30 FPS target. The regular APK was restored and its installed hash verified by J‑84c303fee52c. This candidate is a device probe, not a deployed bundle.
 
 | Step | State |
 |---|---|
@@ -259,7 +251,7 @@ flowchart LR
 **Findings while building:**
 
 - **No wrap inside an atlas.** The engine packs every texture of a room into one page (textile), so a texture cannot repeat by UVs past 0–1, and "UVs in metres" cannot wrap. The plan's world-scaled tiling therefore splits each large face into cells the size of one texture repeat (about 4 m), each cell mapped 0–1 onto its tile. This costs triangles in proportion to area: about 2 600 for the 21 000 m² of rock, and it merges with the faceting, whose facets are already 1–2 m. `generate.py` needs an explicit-UV path for these meshes (today only the yaks carry explicit UVs).
-- **Three extra pages need a bigger device page.** Today the room page is 1024 × 1024 (`textile.flags`). The Clocks APK gives every clock a 2048 × 1024 slot in a 2048 × 2048 VRAM (`android/screensaver/src/clocks/assets/wf_args.txt`, set for Cuckoo Village). The existing atlas, the yak sheet and the flags plus three 1024² pages need a 2048 × 2048 room page. That means a 2048 × 2048 slot and a 2048 × 4096 VRAM for the whole Clocks app (the perm page needs room too), which doubles its VRAM memory. That is a device-wide change, so it is checked on cast1 before the textures go in. The fallback is a 2048 × 1024 room page (one extra page's worth) with the textures at half the planned sizes.
+- **One permanent page, fixed arena.** The engine branch supports a larger permanent texture page. Pack the village textures together on that page, balance image resolution and room allocation within cast1’s existing 64 MB arena, and verify the result on the device. The texture-page dimensions are distinct from the engine arena limit.
 
 ## Verification
 
