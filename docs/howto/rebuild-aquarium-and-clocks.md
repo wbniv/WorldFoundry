@@ -149,10 +149,11 @@ descriptors; the trace records direct reads for future builds. If the trace
 cannot be trusted or the previous class list is unavailable, the task falls
 back to the complete view. That fallback can still regenerate an unused
 schema; bundles skip when their actual inputs are unchanged.
-The preparation step also checks each generated native `.ht` header and the
-object registry against their sources. If one is missing or stale, it stops
-before packaging; regenerate and review the affected native files through the
-project's schema workflow, then retry.
+The preparation step also regenerates a native `.ht` header or object registry
+when its recorded source dependencies change or its output is missing or stale.
+It leaves matching generated files untouched, so a repeat build remains idle.
+The generated native files in the checkout are build outputs; review and commit
+any tracked changes along with the source change that caused them.
 
 The dependency graph and its isolated build probes are recorded in the
 [incremental build plan](../plans/2026-12-03-screensaver-incremental-builds.md).
