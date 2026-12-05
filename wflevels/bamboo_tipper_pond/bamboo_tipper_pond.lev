@@ -1034,7 +1034,7 @@
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "bamboopondsettings" } }
 		{ 'STR' { 'NAME' "Editor Label" } { 'STR' "Bamboo Tipper and Pond" } }
-		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 44l } { 'STR' "44" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1120,7 +1120,7 @@
 		{ 'I32' { 'NAME' "Water motion" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Ripples" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Koi size" } { 'DATA' 1l } { 'STR' "Normal" } }  //Small|Normal|Large
-		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "GardenBackdrop" }

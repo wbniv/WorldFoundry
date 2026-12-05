@@ -935,7 +935,7 @@
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "lavalampsettings" } }
 		{ 'STR' { 'NAME' "Editor Label" } { 'STR' "Lava lamp" } }
-		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 47l } { 'STR' "47" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1021,7 +1021,7 @@
 		{ 'I32' { 'NAME' "Lava color" } { 'DATA' 1l } { 'STR' "Orange" } }  //Red|Orange|Yellow|Pink|Purple|Turquoise|Green|White
 		{ 'I32' { 'NAME' "Water color" } { 'DATA' 4l } { 'STR' "Violet" } }  //Clear|Yellow|Orange|Pink|Violet|Blue|Turquoise|Green
 		{ 'I32' { 'NAME' "Time display" } { 'DATA' 0l } { 'STR' "Base" } }  //Base|Off
-		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Maximum surface height" } { 'DATA' 1080l } { 'STR' "1080" } }
 	}
 	{ 'OBJ' 

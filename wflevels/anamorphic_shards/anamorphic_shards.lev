@@ -935,7 +935,7 @@
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "anamorphicshardssettings" } }
 		{ 'STR' { 'NAME' "Editor Label" } { 'STR' "Anamorphic Shards" } }
-		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 40l } { 'STR' "40" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1018,7 +1018,7 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Camera drift" } { 'DATA' 0l } { 'STR' "Slow" } }  //Slow|Off
-		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "shard_0_0" }

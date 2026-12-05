@@ -1034,7 +1034,7 @@
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "tideharboursettings" } }
 		{ 'STR' { 'NAME' "Editor Label" } { 'STR' "Tide Harbour" } }
-		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 36l } { 'STR' "36" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1124,7 +1124,7 @@
 		{ 'I32' { 'NAME' "About the map" } { 'DATA' 0l } { 'STR' "(c) OpenStreetMap contributors" } }  //(c) OpenStreetMap contributors|ODbL: openstreetmap.org/copyright
 		{ 'I32' { 'NAME' "River krathongs" } { 'DATA' 0l } { 'STR' "Festival nights" } }  //Festival nights|Every night
 		{ 'I32' { 'NAME' "Krathong count" } { 'DATA' 30l } { 'STR' "30" } }
-		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "sky_0" }

@@ -1118,7 +1118,7 @@
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Camera drift" } { 'DATA' 0l } { 'STR' "Slow" } }  //Slow|Off
 		{ 'I32' { 'NAME' "Water motion" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Sea" }

@@ -1034,7 +1034,7 @@
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "dutchcuckoovillagesettings" } }
 		{ 'STR' { 'NAME' "Editor Label" } { 'STR' "Dutch Cuckoo Village" } }
-		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 52l } { 'STR' "52" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
 		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
@@ -1118,7 +1118,7 @@
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Camera motion" } { 'DATA' 0l } { 'STR' "Journey" } }  //Journey|Still
 		{ 'I32' { 'NAME' "Window lights" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Banks" }
