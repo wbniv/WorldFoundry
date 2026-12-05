@@ -125,7 +125,7 @@ Never make one actor per flag: on cast1, 240 flag actors cost about 10 ms a fram
 | Sound | On / Off | On | Standard once a village has audio |
 | Window lights | On / Off | On | Standard |
 | Camera motion | Journey / Still | Journey | Standard |
-| Show framerate | On / Off | Off | Standard: the global sheet |
+| Show framerate | On / Off | On | Standard: the global sheet |
 
 Weather has a standard shape: **Winter months / On / Off** (or the village’s season), defaulting to the local date, so a snow village snows only in winter unless the setting forces it. Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**, for art-directed or true Sun and Earth positions). Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
 

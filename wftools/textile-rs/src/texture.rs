@@ -381,6 +381,30 @@ pub fn write_texture_log(textures: &[Bitmap], log: &mut dyn Write) {
 
 /// Process one room: load textures, pack them, write output files.
 /// Returns true if any error occurred.
+/// The room's comma-separated object list from the INI.
+pub fn room_objects(room_name: &str, cfg: &Config) -> Vec<String> {
+    profile::get_string("Rooms", room_name, "", &cfg.ini_file)
+        .split(',')
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+/// Whether the objects' textures pack into an x_page × y_page page (no output, no log).
+pub fn fits(object_names: &[String], x_page: i32, y_page: i32, cfg: &Config) -> bool {
+    let trial = Config { quiet_fit: true, ..cfg.clone() };
+    let (mut names, mut dirs, mut error) = (Vec::new(), Vec::new(), false);
+    lookup_textures(object_names, &mut names, &mut dirs, &trial, &mut std::io::sink());
+    let mut textures = load_textures("trial", &names, &dirs, x_page, y_page, &trial, &mut error);
+    let ar = AllocationRestrictions {
+        width: x_page / trial.x_align * (16 / 4), height: y_page / trial.y_align,
+        x_align: trial.x_align, y_align: trial.y_align,
+        align_to_size_multiple: trial.align_to_size_multiple, k: 16 / 4,
+    };
+    texture_fit_all(&mut textures, x_page, y_page, &ar, "trial", &trial, &mut std::io::sink(), &mut error);
+    !error
+}
+
 pub fn process_room(
     room_name: &str,
     x_page: i32,
@@ -389,15 +413,19 @@ pub fn process_room(
     log: &mut dyn Write,
     global_error: &mut bool,
 ) {
-    let tga_file = format!("{}.tga", room_name);
+    process_objects(room_name, &room_objects(room_name, cfg), x_page, y_page, cfg, log, global_error);
+}
 
-    // Read comma-separated object list from INI
-    let objects_str = profile::get_string("Rooms", room_name, "", &cfg.ini_file);
-    let object_names: Vec<String> = objects_str
-        .split(',')
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .collect();
+pub fn process_objects(
+    room_name: &str,
+    object_names: &[String],
+    x_page: i32,
+    y_page: i32,
+    cfg: &Config,
+    log: &mut dyn Write,
+    global_error: &mut bool,
+) {
+    let tga_file = format!("{}.tga", room_name);
 
     let _ = write!(log,
         "<p>Room &quot;{}&quot; [ <a href=\"{}\">{}</a> ] contains {} object{} [ ",
@@ -410,7 +438,7 @@ pub fn process_room(
     let mut texture_names: Vec<String> = Vec::new();
     let mut texture_dirs:  Vec<String> = Vec::new();
 
-    lookup_textures(&object_names, &mut texture_names, &mut texture_dirs, cfg, log);
+    lookup_textures(object_names, &mut texture_names, &mut texture_dirs, cfg, log);
 
     let _ = writeln!(log, "]</p>");
 

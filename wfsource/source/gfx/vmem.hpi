@@ -52,7 +52,8 @@ VideoMemory::GetSlotTexturePixelMap(int slot)
     Validate();
 	assert(slot >= 0);
 	assert(slot < MAX_SLOTS);
-	AssertMsg(ValidPtr(_textures[slot]),"slot = " << slot);
+	if(!_textures[slot])	// e.g. a room page in a level that declared none ('VRPG' 0x0)
+		FatalError("VideoMemory: no texture slot for this page; rebuild the level\n");
 	_textures[slot]->Validate();
 	return *_textures[slot];
 }

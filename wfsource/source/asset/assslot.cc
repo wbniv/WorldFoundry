@@ -28,11 +28,13 @@
 #include <cpplib/libstrm.hp>
 #include <iff/iffread.hp>
 #include <gfx/texture.hp>
+#include <gfx/tga.hp>
 
 //=============================================================================
 
-AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory) :
+AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset) :
 	_slotIndex(slotIndex),
+	_texturePixelMap(NULL),
 	_assetsMemory(memory, memorySize MEMORY_NAMED( COMMA "Assets Memory " ) ),
     _videoMemory(videoMemory)
 {
@@ -51,6 +53,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 	assert(ValidPtr(_assetMap));
 
 	assert(roomStream.good());
+	const char* streamBase = (const char*)roomStream.GetMemoryPtr(0);	// at streamFileOffset in the level file
 
 #if defined(DESIGNER_CHEATS)
 	_videoMemory.ClearSlot(slotIndex);
@@ -86,7 +89,22 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 				}
 				case 0xFFF:			// texture tga is always at index 0xfff
 				{
-					LoadTexture(chunkIter,_videoMemory.GetSlotTexturePixelMap(slotIndex));
+					// The page's own size picks its slot: the perm slot is created at
+					// it, and a room's empty page means the cook put the room's
+					// textures in the perm page, so the room samples the perm slot.
+					const int size = chunkIter.BytesLeft();
+					const char* tga = chunkIter.GetMemoryPtr(size);
+					TGA_Header header;
+					memcpy(&header, tga, sizeof(header));
+					binistream textureStream((void*)tga, size);
+					if(slotIndex == VideoMemory::PERMANENT_SLOT)
+						LoadTexture(textureStream, *(_texturePixelMap = &_videoMemory.AllocatePermSlot(header.Width, header.Height)));
+					else if(header.Width == 0 || header.Height == 0)
+						_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(VideoMemory::PERMANENT_SLOT);
+					else
+						LoadTexture(textureStream, *(_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(slotIndex)));
+					if(header.Width && header.Height)	// a page with no CPU copy is read again from here
+						_texturePixelMap->SetSource(&pageSource, streamFileOffset + int32(tga - streamBase), size);
 					break;
 				}
 				default:
@@ -112,7 +130,9 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 	_assetMap->Validate();
 	DBSTREAM1( casset << *_assetMap << std::endl; )
 
-   PixelMap& pm = _videoMemory.GetSlotTexturePixelMap(_slotIndex);
+   if(!_texturePixelMap)	// a room with no texture page asset samples its own slot, as before
+      _texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(_slotIndex);
+   PixelMap& pm = *_texturePixelMap;
 
 // room ruv is always at index 4095
 	packedAssetID rmuvID;

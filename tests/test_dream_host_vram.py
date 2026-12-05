@@ -32,19 +32,38 @@ def host_argv():
     return argv, int(counts.group(1)), int(counts.group(2))
 
 
+# Page-size ceilings use cast1's largest tested power-of-two edge. Actual
+# allocation follows each level's page size; its art has a separate memory budget.
+CAST1_LIMITS = {'width': '8192', 'height': '8192', 'perm-width': '8192', 'perm-height': '8192'}
+ENGINE_DEFAULTS = {
+    'width': (ROOT / 'wfsource/source/gfx/display.cc', r'int Display::VRAMWidth\s*=\s*(\d+);'),
+    'height': (ROOT / 'wfsource/source/gfx/display.cc', r'int Display::VRAMHeight\s*=\s*(\d+);'),
+    'perm-width': (ROOT / 'wfsource/source/gfx/vmem.cc', r'int VideoMemory::VRAMPermanentWidth\s*=\s*(\d+);'),
+    'perm-height': (ROOT / 'wfsource/source/gfx/vmem.cc', r'int VideoMemory::VRAMPermanentHeight\s*=\s*(\d+);'),
+}
+
+
 def test_dream_host_vram_matches_aquarium_app():
+    """The Dream host and the aquarium app run the same tanks: the same room slot, and for the rest
+    the cast1 limits, which the app now gets from the engine's defaults (its wf_args.txt sets only
+    the slot)."""
     argv, _, _ = host_argv()
     host = dict(VRAM.findall(' '.join(argv)))
     app = dict(VRAM.findall(APP_ARGS.read_text()))
-    assert host == app, f'Dream host VRAM {host} differs from the aquarium app {app}'
+    assert set(app) == {'slot-width', 'slot-height'}, f'the aquarium app overrides more than its slot: {app}'
+    engine = {k: re.search(rx, path.read_text()).group(1) for k, (path, rx) in ENGINE_DEFAULTS.items()}
+    assert engine == CAST1_LIMITS, f'engine defaults {engine} are not the cast1 limits'
+    assert host == {**CAST1_LIMITS, **app}, f'Dream host VRAM {host} differs from the aquarium app {app} + {engine}'
 
 
 def test_dream_host_argument_lists_for_a_level_and_for_the_menu():
     """docs/plans/2026-11-21-tide-harbour-clock.md: nativeRun(-1) leaves out the positional level so a
     shell-menu.fth bundle shows the chooser; any other index is the last argument, every flag kept."""
     argv, menu_argc, level_argc = host_argv()
-    flags = ['wf_dream', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=1024',
-             '--vram-perm-height=1024', '--vram-width=2048', '--vram-height=2048', '--no-fps']
+    flags = ['wf_dream', '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=8192',
+             '--vram-perm-height=8192', '--vram-width=8192', '--vram-height=8192']
+    # No --no-fps: the counter follows each level's Show framerate (default On since 2026-12-04).
+    assert '--no-fps' not in argv
     assert argv == flags + ['0'], argv              # '0' stands for the formatted level index
     assert level_argc == len(argv)
     assert menu_argc == len(argv) - 1 and argv[:menu_argc] == flags
@@ -136,6 +155,8 @@ def test_clocks_flavor_slot_fits_every_texture_page_in_its_bundle():
     page_width = int(flags['PAGEX'])
     args = dict(VRAM.findall(CLOCKS_ARGS.read_text()))
     assert int(args['slot-width']) >= page_width, f'clocks slot {args} narrower than the {page_width} page'
+    # The perm and page limits are the defaults now (cast1's); the file keeps only the slot.
+    assert set(args) == {'slot-width', 'slot-height'}, f'the clocks flavor overrides more than its slot: {args}'
     # The override must be wired: the host reads the file and replaces argv[1..6], and every other flavor
     # (no wf_args.txt) keeps the pinned defaults the tests above check.
     host = HOST.read_text()

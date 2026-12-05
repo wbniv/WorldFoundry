@@ -215,7 +215,7 @@ AssetSlot::GetSlotMemory() const
 inline const PixelMap& 
 AssetSlot::GetTexturePixelMap() const
 {
-    return _videoMemory.GetSlotTexturePixelMap(_slotIndex);
+    return *_texturePixelMap;
 }
 
 //============================================================================

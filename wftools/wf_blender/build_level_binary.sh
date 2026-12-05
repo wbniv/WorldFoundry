@@ -101,6 +101,7 @@ PAGEX=256
 PAGEY=256
 PERMPAGEX=256
 PERMPAGEY=256
+KEEPROOMPAGE=0   # 1: a one-room level keeps its room page instead of joining the perm page
 if [[ -f "$LEVEL_DIR/textile.flags" ]]; then
   # shellcheck disable=SC1091
   source "$LEVEL_DIR/textile.flags"
@@ -114,6 +115,7 @@ TEXTILE_OUT_DIR="${WF_TEXTILE_OUT_DIR:-.}"
   -palx=256 -paly=8 \
   -alignx=w -aligny=h \
   -flipyout -powerof2size \
+  $([[ "$KEEPROOMPAGE" == 1 ]] && echo -keeproompage) \
   >/dev/null 2>&1
 
 if [[ "$TEXTILE_OUT_DIR" != "." ]]; then
@@ -138,6 +140,8 @@ if [[ -f "$STANDALONE_TXT" ]]; then
   echo
   echo "[5/5] iffcomp-rs  $STANDALONE_TXT  →  ../$LEVEL-standalone.iff"
   "$IFFCOMP" -binary -o="$OUT_DIR/$LEVEL-standalone.iff" "$STANDALONE_TXT" >/dev/null
+  # The largest room page beside SLOT, so the engine creates the room slots at level load.
+  python3 "$REPO/scripts/attach_room_page_size.py" "$OUT_DIR/$LEVEL-standalone.iff" "$TEXTILE_OUT_DIR"/Room*.tga
   SIZE_S=$(stat -c %s "$OUT_DIR/$LEVEL-standalone.iff")
   echo "✓ built $OUT_DIR/$LEVEL-standalone.iff ($SIZE_S bytes)"
 fi

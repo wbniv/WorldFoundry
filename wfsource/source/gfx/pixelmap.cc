@@ -28,6 +28,7 @@
 #include <pigsys/pigsys.hp>
 #include <gfx/pixelmap.hp>
 #include <gfx/renderer.hp>
+#include <hal/hal.h>		// FatalError
 #include <cstring>
 #include <cstddef>
 
@@ -43,7 +44,7 @@ struct RGB_pixel
 
 #include <wf_lifetime_gl.hpp>
 
-PixelMap::PixelMap(int flags, int xSize, int ySize)
+PixelMap::PixelMap(int flags, int xSize, int ySize, bool keepPixels)
 {
 	assert(flags == MEMORY_VIDEO);
 
@@ -57,12 +58,13 @@ PixelMap::PixelMap(int flags, int xSize, int ySize)
 	_ySize = ySize;
 
     _parent = NULL;
+    _source = NULL;
+    _sourceOffset = _sourceSize = 0;
 #if SIXTEEN_BIT_VRAM
      _pixelBuffer = new uint16[xSize*ySize];
 #else
-    _pixelBuffer = new GLubyte[xSize*ySize*4];
+    _pixelBuffer = keepPixels ? new GLubyte[xSize*ySize*4] : NULL;
 #endif		                            // sixteen_bit
-    ValidatePtr(_pixelBuffer);
 
     // No GPU texture yet — it is created on the first Load(), which is the
     // only place the pixels exist. Before D4/O3 this ran glGenTextures here
@@ -101,6 +103,8 @@ PixelMap::PixelMap(PixelMap& parent,int xPos, int yPos, int xSize, int ySize)
 	_ySize = ySize;
     _parent = &parent;
     _pixelBuffer = NULL;
+    _source = NULL;
+    _sourceOffset = _sourceSize = 0;
     // A sub-pixelmap owns no texture; it samples the parent's. This member was
     // previously left UNINITIALISED here, and ~PixelMap then passed the garbage
     // to glDeleteTextures — which silently deletes an unrelated texture if the
@@ -152,15 +156,14 @@ PixelMap::RestoreTextureAfterContextLoss() const
     // Only a root video map that has been uploaded owns a texture. Generation 0
     // is a backend that never loses textures (Metal, the headless stub, and the
     // static-mesh recorder, which is the current backend only while baking).
-    if (_parent || !_textureHandle || !_pixelBuffer || _flags != MEMORY_VIDEO)
+    if (_parent || !_textureHandle || _flags != MEMORY_VIDEO)
         return;
     RendererBackend& backend = RendererBackendGet();
     const unsigned generation = backend.TextureGeneration();
     if (generation == 0 || generation == _textureGeneration)
         return;
-    // _pixelBuffer is the resident image this map has always kept (allocated
-    // in the constructor, freed only in the destructor, and kept in step by
-    // Load and UpdateRGBA8), so the restore costs no extra memory.
+    // From _pixelBuffer (kept in step by Load and UpdateRGBA8), or a level
+    // page with no copy is read again from its source.
 #if !defined(WF_TARGET_IOS) && !defined(WF_TARGET_MACOS)
     // The GL backend's CreateTexture enables GL_DEPTH_TEST and GL_BLEND and
     // leaves the new texture bound (harmless at level load, where it has always
@@ -175,6 +178,8 @@ PixelMap::RestoreTextureAfterContextLoss() const
 #endif
     _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), _pixelBuffer);
     _textureGeneration = generation;
+    if (!_pixelBuffer && _source)
+        _source->ReloadPixelMap(const_cast<PixelMap&>(*this), _sourceOffset, _sourceSize);
 #if !defined(WF_TARGET_IOS) && !defined(WF_TARGET_MACOS)
     if (depth) glEnable(GL_DEPTH_TEST); else glDisable(GL_DEPTH_TEST);
     if (blend) glEnable(GL_BLEND); else glDisable(GL_BLEND);
@@ -223,7 +228,6 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
     rect.h = ySize;
 
     uint32 * _p = (uint32 *)memory;
-    ValidatePtr(_pixelBuffer);
     GLubyte* pPB = _pixelBuffer;
 
 //	std::cout << "loading image into vram:" << rect.x << "," << rect.y << ";" << rect.w << "," << rect.h << std::endl;
@@ -239,12 +243,16 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
 	assert(rect.y >= 0);
 	assert(y2 <= GetYSize());
 
+	static GLubyte strip[256 * 1024];	// no CPU copy: decode here, upload a strip of rows at a time
+	const int stripRows = rect.w > 0 ? int(sizeof(strip)) / (rect.w * 4) : 1;
+	if(!pPB)
+		Upload();	// the slot's texture, made at level load (or again after a loss)
 	for ( int y=rect.y; y<y2; ++y )
 	{
 		for ( int x=rect.x; x<x2; ++x )
 		{
-            assert(pPB);
-            GLubyte* destPixel = pPB + ((y*_xSize) + x)*4;            // 4 bytes per pixel: R, G, B, A
+            GLubyte* destPixel = pPB ? pPB + ((y*_xSize) + x)*4            // 4 bytes per pixel: R, G, B, A
+                                     : strip + (((y - rect.y) % stripRows) * rect.w + (x - rect.x))*4;
 #if SIXTEEN_BIT_VRAM
 			*destPixel = *pixels;
 #else
@@ -263,31 +271,51 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
 #endif // SIXTEEN_BIT_VRAM
 			++pixels;
 		}
+		const int row = (y - rect.y) % stripRows;
+		if(!pPB && _textureHandle && (row == stripRows - 1 || y == y2 - 1) &&
+		   !RendererBackendGet().UpdateTextureRGBA8(_textureHandle, _ySize, rect.x, y - row, rect.w, row + 1, strip))
+			FatalError("PixelMap::Load: upload into the slot's texture failed\n");
 	}
 
-    if(_flags == MEMORY_VIDEO)
-    {
-        // D4/O3: the upload, the internal format and the sampler policy all
-        // moved behind the RendererBackend seam. This used to be ~40 lines of
-        // glBindTexture / glTexParameteri / glTexImage2D inline here, which is
-        // why a pixel container had a GFX_ZBUFFER #ifdef in it and why macOS
-        // uploaded into the no-op GL stubs.
-        //
-        // Recreate rather than re-upload: Load() can be called repeatedly, the
-        // size can change with it, and CreateTexture needs the pixels anyway.
-        // DestroyTexture(NULL) is a no-op, so the first call is fine.
-        RendererBackend& backend = RendererBackendGet();
-        DestroyLiveTexture();
-#ifdef WF_LIFETIME_DIAGNOSTICS
-        wflifetime::Scope textureOwner(_lifetimeOwner);
-#endif
-        _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), pPB);
-        _textureGeneration = backend.TextureGeneration();
-        // NULL is tolerated, not asserted: a backend with no GPU (the headless
-        // stub) legitimately returns it, and the draw path already handles an
-        // absent texture.
-    }
+    if(pPB && _flags == MEMORY_VIDEO)
+        Upload();
+}
 
+void
+PixelMap::SetSource(PixelMapSource* source, int32 offset, int32 size)
+{
+    _source = source;
+    _sourceOffset = offset;
+    _sourceSize = size;
+}
+
+//==============================================================================
+
+void
+PixelMap::Upload()
+{
+    // D4/O3: the upload, the internal format and the sampler policy live behind
+    // the RendererBackend seam. A slot's texture is created once, when
+    // VideoMemory makes the slot at level load; a later Load (a room change)
+    // re-uploads into it, so play never creates a texture. A context loss
+    // (generation changed) or no texture yet means create.
+    assert(_flags == MEMORY_VIDEO && !_parent);
+    RendererBackend& backend = RendererBackendGet();
+    if (_textureHandle && _textureGeneration == backend.TextureGeneration())
+    {
+        if (_pixelBuffer && !backend.UpdateTextureRGBA8(_textureHandle, _ySize, 0, 0, _xSize, _ySize, _pixelBuffer))
+            FatalError("PixelMap::Upload: re-upload into the slot's texture failed\n");
+        return;
+    }
+    DestroyLiveTexture();
+#ifdef WF_LIFETIME_DIAGNOSTICS
+    wflifetime::Scope textureOwner(_lifetimeOwner);
+#endif
+    _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), _pixelBuffer);
+    _textureGeneration = backend.TextureGeneration();
+    // NULL is tolerated, not asserted: a backend with no GPU (the headless
+    // stub) legitimately returns it, and the draw path already handles an
+    // absent texture.
 }
 
 //==============================================================================
@@ -301,8 +329,16 @@ PixelMap::UpdateRGBA8(int x, int y, int width, int height, const unsigned char* 
         return false;
     if (_parent)
         return _parent->UpdateRGBA8(_xPos + x, _yPos + y, width, height, pixels);
-    if (_flags != MEMORY_VIDEO || !_pixelBuffer)
+    if (_flags != MEMORY_VIDEO)
         return false;
+    if (!_pixelBuffer)
+    {
+        // A page updated by code keeps a copy from now on, so a restore keeps its newest frame.
+        if (!_source)
+            FatalError("PixelMap::UpdateRGBA8: a page with no CPU copy has no source\n");
+        _pixelBuffer = new GLubyte[_xSize*_ySize*4];
+        _source->ReloadPixelMap(*this, _sourceOffset, _sourceSize);
+    }
 
     // PixelMap's resident buffer is RGBA8 in this build. Keep the CPU image in
     // step with the GPU so a lost GL context can recreate the newest fire frame.

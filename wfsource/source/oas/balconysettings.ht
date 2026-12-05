@@ -24,7 +24,7 @@ int32 Labels;               /* Minumum: 0 Maximum: 1 Default: 1 */
 int32 Solarenabled;               /* Minumum: 0 Maximum: 1 Default: 0 */
 int32 Batteryloads;               /* Minumum: 0 Maximum: 1 Default: 1 */
 int32 Resetview;               /* Minumum: 0 Maximum: 1 Default: 0 */
-	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 };
 /*============================================================================*/

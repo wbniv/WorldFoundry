@@ -202,8 +202,11 @@ def test_one_256_atlas_for_both_colourways_in_a_1024_permanent_page():
     assert 'PERMPAGEX=1024' in flags and 'PERMPAGEY=1024' in flags
     perm = Image.open(HERE / 'Perm.tga')
     assert perm.size[0] <= 1024 and perm.size[1] <= 1024 and perm.size[0] > 512
+    # The app's perm limit is now the engine default, 8192 x 8192 (page-size ceiling), which the
+    # 1024 page fits; its wf_args.txt sets no perm size. The desktop entry points below keep 1024.
     args = (ROOT / 'wflevels/aquarium-wf_args.txt').read_text().split()
-    assert '--vram-perm-width=1024' in args and '--vram-perm-height=1024' in args
+    assert not any(a.startswith('--vram-perm-') for a in args), args
+    assert 'int VideoMemory::VRAMPermanentWidth  = 8192;' in (ROOT / 'wfsource/source/gfx/vmem.cc').read_text()
     for tank in ('aquarium_plants', 'aquarium_lionfish'):
         run = (ROOT / 'wflevels' / tank / 'run.sh').read_text()
         assert '--vram-perm-width=1024 --vram-perm-height=1024' in run, tank

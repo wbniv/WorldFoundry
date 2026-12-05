@@ -1332,6 +1332,11 @@ if(NOT ANDROID AND NOT IOS AND NOT APPLE AND NOT EMSCRIPTEN)
     target_link_libraries(texture_atlas_address_test PRIVATE wfengine)
     target_compile_options(texture_atlas_address_test PRIVATE -fno-rtti -fpermissive)
     add_test(NAME texture_atlas_address COMMAND texture_atlas_address_test)
+    # Level-lifetime VRAM slots (docs/plans/2026-12-04-single-room-levels-use-perm-vram.md).
+    add_executable(level_texture_slots_test tests/level_texture_slots_test.cc)
+    target_link_libraries(level_texture_slots_test PRIVATE wfengine)
+    target_compile_options(level_texture_slots_test PRIVATE -fno-rtti -fpermissive)
+    add_test(NAME level_texture_slots COMMAND level_texture_slots_test)
     # The five species deformers on the real aquarium meshes, compared bit for
     # bit with fixtures recorded before the E0 generic-slot move
     # (docs/plans/2026-10-16-saltwater-seahorses.md). Re-record only on purpose:

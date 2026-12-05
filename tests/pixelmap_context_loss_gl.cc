@@ -39,9 +39,9 @@ static GLuint Bound()
 }
 
 // The texture's level-0 RGBA bytes, read through a scratch binding.
-static std::vector<unsigned char> Read(GLuint name)
+static std::vector<unsigned char> Read(GLuint name, int w = W, int h = H)
 {
-    std::vector<unsigned char> out(W * H * 4, 0xEE);
+    std::vector<unsigned char> out(w * h * 4, 0xEE);
     const GLuint before = Bound();
     glBindTexture(GL_TEXTURE_2D, name);
     glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, out.data());
@@ -65,6 +65,63 @@ static void KillTexture(GLuint name)
     ModernBackendSimulateSurfaceLoss();
     glDeleteTextures(1, &name);
     Require(!glIsTexture(name), "test setup: the texture survived its deletion");
+}
+
+// A level page with no CPU copy (vmem.cc's slots): Load decodes a strip of rows
+// at a time straight into the texture, a loss re-reads the page from its
+// source, and the first UpdateRGBA8 gives the page a copy, so a later restore
+// keeps the newest frame without reading the source again.
+struct CountingSource : PixelMapSource
+{
+    const uint16_t* pixels = nullptr;
+    int w = 0, h = 0, reads = 0;
+    void ReloadPixelMap(PixelMap& map, int32 offset, int32 size) override
+    {
+        Require(offset == 4096 + 20 && size == 18 + w * h * 2, "the source was asked for another page");
+        ++reads;
+        map.Load(pixels, w, h);
+    }
+};
+
+static void StaticPage()
+{
+    const int SW = 1024, SH = 130;          // 256 KiB strips of 64 rows: 64 + 64 + 2
+    std::vector<uint16_t> source(SW * SH);
+    std::vector<unsigned char> expected(SW * SH * 4);
+    for (int i = 0; i < SW * SH; ++i)
+    {
+        source[i] = uint16_t((i * 0x2B47) ^ (i & 3 ? 0x8000 : 0));
+        Expect(expected, i, source[i]);
+    }
+    CountingSource page;
+    page.pixels = source.data(); page.w = SW; page.h = SH;
+    PixelMap* map = new PixelMap(PixelMap::MEMORY_VIDEO, SW, SH, false);
+    map->Upload();                          // as VideoMemory makes a slot at level load
+    const GLuint made = GLuint(uintptr_t(map->GetTextureHandle()));
+    map->SetSource(&page, 4096 + 20, 18 + SW * SH * 2);
+    map->Load(source.data(), SW, SH);
+    Require(GLuint(uintptr_t(map->GetTextureHandle())) == made, "static page: Load re-created the slot's texture");
+    Require(Read(made, SW, SH) == expected, "static page: wrong texels after Load");
+    Require(page.reads == 0, "static page: Load read the source");
+
+    KillTexture(made);
+    glDisable(GL_BLEND); glDisable(GL_DEPTH_TEST);
+    map->SetGLTexture();
+    const GLuint second = Bound();
+    Require(second && glIsTexture(second) && page.reads == 1, "static page: the loss did not re-read the source once");
+    Require(Read(second, SW, SH) == expected, "static page: wrong texels after the loss");
+    Require(!glIsEnabled(GL_BLEND) && !glIsEnabled(GL_DEPTH_TEST), "static page: the restore changed blend or depth state");
+
+    const unsigned char fire[2 * 4] = {250, 120, 10, 255, 240, 90, 0, 255};
+    Require(map->UpdateRGBA8(500, 129, 2, 1, fire), "static page: UpdateRGBA8 failed");
+    Require(page.reads == 2, "static page: the first update did not read the page into a copy");
+    for (int c = 0; c < 8; ++c) expected[(129 * SW + 500) * 4 + c] = fire[c];
+    Require(Read(second, SW, SH) == expected, "static page: wrong texels after the update");
+    KillTexture(second);
+    map->SetGLTexture();
+    Require(Read(Bound(), SW, SH) == expected && page.reads == 2,
+            "static page: the restore after an update lost the frame or re-read the source");
+    delete map;
 }
 
 int main()
@@ -155,6 +212,7 @@ int main()
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, marker);
     delete map;
     Require(glIsTexture(later), "~PixelMap deleted a texture it did not own");
+    StaticPage();
     Require(glGetError() == GL_NO_ERROR, "GL error");
     std::puts("pixelmap_context_loss_gl: ok");
     return 0;

@@ -9,7 +9,10 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <fcntl.h>
+#include <sys/system_properties.h>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -558,6 +561,32 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeStop(JNIEnv*, jclass) {
     closing.store(true);
 }
 
+// Android's view of this app's memory, once per run, beside the engine's own GL_MAX_TEXTURE_SIZE line
+// (VideoMemory): what docs/plans/2026-12-04-single-room-levels-use-perm-vram.md budgets textures against.
+// ActivityManager derives getMemoryClass / getLargeMemoryClass / isLowRamDevice from these properties.
+static long meminfoKb(const char* key) {
+    FILE* f = std::fopen("/proc/meminfo", "r");
+    if (!f) return -1;
+    char line[128];
+    long kb = -1;
+    const size_t n = std::strlen(key);
+    while (std::fgets(line, sizeof line, f))
+        if (std::strncmp(line, key, n) == 0 && line[n] == ':') { kb = std::strtol(line + n + 1, nullptr, 10); break; }
+    std::fclose(f);
+    return kb;
+}
+
+static void logMemoryFacts() {
+    char growth[PROP_VALUE_MAX] = {}, heap[PROP_VALUE_MAX] = {}, lowRam[PROP_VALUE_MAX] = {};
+    __system_property_get("dalvik.vm.heapgrowthlimit", growth);
+    __system_property_get("dalvik.vm.heapsize", heap);
+    __system_property_get("ro.config.low_ram", lowRam);
+    __android_log_print(ANDROID_LOG_INFO, "wf_dream",
+                        "memory: memory class (dalvik.vm.heapgrowthlimit) %s, large %s, isLowRamDevice (ro.config.low_ram) %s, "
+                        "MemTotal %ld kB, MemAvailable %ld kB",
+                        growth, heap, *lowRam ? lowRam : "false", meminfoKb("MemTotal"), meminfoKb("MemAvailable"));
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation) {
@@ -590,6 +619,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         std::fprintf(stderr, "\n=== wf_dream start level %d of %d ===\n", int(level), levels);
         __android_log_print(ANDROID_LOG_INFO, "wf_dream", "start level %d", int(level));
     }
+    logMemoryFacts();
     ANativeWindow* window = ANativeWindow_fromSurface(env, surface);
     if (!window) return;
     assets = AAssetManager_fromJava(env, manager);
@@ -620,16 +650,17 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         std::snprintf(arg1, sizeof arg1, "%d", int(level));
         char slotWidth[] = "--vram-slot-width=1024";
         char slotHeight[] = "--vram-slot-height=1024";
-        char permWidth[] = "--vram-perm-width=1024";
-        char permHeight[] = "--vram-perm-height=1024";
-        // The same VRAM page as the aquarium app (wflevels/aquarium-wf_args.txt).
-        // The reef tanks carry 1024-wide textures, which the 1024 default width rejects
-        // (rmuv.hpi asserts w < VRAMWidth); tests/test_dream_host_vram.py keeps the two in step.
-        char vramWidth[] = "--vram-width=2048";
-        char vramHeight[] = "--vram-height=2048";
-        char noFps[] = "--no-fps";
-        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, noFps, arg1, nullptr, nullptr};
-        int argc = menu ? 8 : 9;
+        // Page-size ceilings, not allocations: each level uses its actual page size.
+        // 8192 is cast1's largest tested power-of-two edge; art sizes have their own
+        // memory budget. Room-slot defaults remain unchanged for levels without VRPG.
+        char permWidth[] = "--vram-perm-width=8192";
+        char permHeight[] = "--vram-perm-height=8192";
+        char vramWidth[] = "--vram-width=8192";
+        char vramHeight[] = "--vram-height=8192";
+        // No --no-fps: Show framerate defaults to On (2026-12-04), so a level's own setting decides,
+        // and a saved "0" for a level is how it is turned off on the TV.
+        char* argv[] = {arg0, slotWidth, slotHeight, permWidth, permHeight, vramWidth, vramHeight, arg1, nullptr, nullptr};
+        int argc = menu ? 7 : 8;
         argv[argc] = nullptr;
         // The flavor's own VRAM sizes, if it ships a wf_args.txt (argv[1..6] are slot, perm and page width/height).
         char overrides[6][48];
