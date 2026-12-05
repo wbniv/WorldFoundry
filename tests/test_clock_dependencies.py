@@ -119,3 +119,13 @@ def test_dutch_shared_forth_change_invalidates_its_node(tmp_path):
     forth.write_text("VERSION = 2\n")
     assert build()
     assert count.read_text() == "xx"
+
+
+def test_corolla_tracks_artwork_not_its_generated_petal_images():
+    paths = deps.dependencies("corolla_gauge")
+    directory = ROOT / "wflevels/corolla_gauge"
+    assert directory / "petal-basal-v2-source.png" in paths
+    assert directory / "generated-assets.txt" in paths
+    for name in ("petal-rose-index.png", "petal-ivory-index.png",
+                 "petal-rose-fold-index.png", "petal-ivory-fold-index.png"):
+        assert directory / name not in paths
