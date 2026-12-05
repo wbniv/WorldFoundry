@@ -27,6 +27,8 @@ import flags  # noqa: E402
 import flagtex  # noqa: E402
 import yak_coats  # noqa: E402
 import palettes  # noqa: E402
+from texture_selection import texture_for  # noqa: E402
+from texture_geometry import fragments  # noqa: E402
 from clearance import check  # noqa: E402
 import sky_dome  # noqa: E402
 import wf_blender  # noqa: E402
@@ -78,8 +80,42 @@ yak_cut = yak_material('Yak-fur-cut', True, True)  # the close yaks' locks: tran
 material = textured('Gompa', double=False)        # solid models are wound outward: single-sided saves fill rate on the Chromecast
 flat = textured('Gompa-flat')                      # models made of loose flat faces: wings
 
+# Keep the reviewed textures separate.  The new single-room cook packs these
+# images and the existing skies/flags/yaks into the permanent page itself.
+source_materials = {}
+def source_material(key, prelit=False, double=False):
+    identity = (key, prelit, double)
+    if identity in source_materials:
+        return source_materials[identity]
+    source = HERE / 'textures' / 'src' / (key + '.png')
+    img = bpy.data.images.load(str(source), check_existing=True)
+    # Cast1 has a 64 MB arena. Give the highest-impact images more of that budget.
+    # Blender lazily loads PNG pixels; scale also materializes them for TGA.
+    width, height = img.size
+    edge = 1024 if key in (
+        'granite-cliff', 'granite-dark', 'clock-face', 'stair-tread',
+        'house-wall', 'drystone', 'hall-whitewash', 'roof-edge', 'window',
+        'earth-grass', 'flagstones', 'boulder',
+    ) else 512
+    scale = min(1.0, edge / max(width, height))
+    img.scale(max(1, round(width * scale)), max(1, round(height * scale)))
+    # Textile resolves the image basename beside the level's exported meshes.
+    img.filepath_raw = str(HERE / ('gompa-' + key + '.tga'))
+    img.file_format = 'TARGA_RAW'
+    img.save()
+    mat = bpy.data.materials.new('Gompa-texture-' + key + ('-lit' if prelit else '') + ('-double' if double else ''))
+    mat.use_nodes = True
+    node = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    node.image = img
+    mat.node_tree.links.new(node.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    mat['wf_double_sided'] = double
+    if prelit:
+        mat['wf_prelit'] = True
+    source_materials[identity] = mat
+    return mat
+
 glow = textured('Gompa-glow', prelit=True)
-fall = textured('Gompa-fall', prelit=True, opacity=L.FALL_OPACITY)          # the waterfall's streaks: translucent, faded by the director
+fall = textured('Gompa-fall', prelit=True, opacity=L.FALL_OPACITY)          # the waterfall's streaks: translucent at a steady opacity
 fallsheet = textured('Gompa-fallsheet', prelit=True, opacity=.4)             # the sheets of water over and under them
 cloud = textured('Gompa-cloud', opacity=.82)
 # the Cloud sea setting's mist layers (layout 2): translucent, so the cliff fades into them (Will: "clouds aren't
@@ -135,28 +171,65 @@ def build_mesh(name, m):
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
-    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall'))
+    lit = name.startswith(('LitWindows', 'SnowFlight', 'DialLit', 'Lamps', 'Fall', 'WaterfallBrink'))
     explicit = hasattr(m, 'uvs')                       # the yaks carry their own UVs into the yak sheet
-    plain = (flat if name.startswith(('Vulture', 'WaterWheel')) else fallsheet if name.startswith('FallSheet') else fall if name.startswith('Fall')
+    plain = (flat if name.startswith(('Vulture', 'WaterWheel', 'WaterFlume')) else fallsheet if name.startswith('FallSheet') else fall if name.startswith('Fall')
              else glow if lit else mist if name.startswith('CloudLayer')
              else material if name in ('CloudSea', 'CloudFloor') else cloud if name.startswith(('Cloud', 'Smoke', 'Plume', 'Spray'))
              else material)
+    cooked = []
+    if not explicit:
+        # Subdivide only faces using a source texture.  Each fragment fits in
+        # one atlas tile; textile cannot wrap an individual packed image.
+        vertices, faces = [], []
+        for poly, color in zip(mesh.polygons, m.colors):
+            key = texture_for(name, color, poly.normal.z)
+            points = [tuple(mesh.vertices[i].co) for i in poly.vertices]
+            # The ornamental strip belongs on bands, not the entire tower wall.
+            if name == 'Monastery' and key == 'red-frieze' and max(p[2] for p in points) - min(p[2] for p in points) > 2.1:
+                key = None
+            axes = sorted(sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2])
+            if key and name not in ('Dial', 'DialLit'):
+                # Larger repeats on extensive surfaces avoid thousands of
+                # extra triangles; keep stair and prop detail at four metres.
+                repeat = (16.0 if name in ('Rock', 'Terraces') else
+                          8.0 if name in ('Walls', 'Monastery') or name.startswith('HouseBlock') else 4.0)
+                pieces = fragments(points, axes, repeat=repeat)
+            else:
+                low = [min(p[a] for p in points) for a in axes]
+                high = [max(p[a] for p in points) for a in axes]
+                coords = [tuple((p[a] - low[j]) / max(.0001, high[j] - low[j])
+                                for j, a in enumerate(axes)) for p in points]
+                pieces = [(points, coords)]
+            for points, coords in pieces:
+                start = len(vertices)
+                vertices.extend(points)
+                faces.append(tuple(range(start, start + len(points))))
+                cooked.append((color, key, coords))
+        mesh.clear_geometry()
+        mesh.from_pydata(vertices, [], faces)
+        mesh.update()
     for mat in ((yak_solid, yak_fur, yak_cut) if explicit else (plain,)):
         mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name='UVMap')
-    for k, (poly, color) in enumerate(zip(mesh.polygons, m.colors)):
+    colors = m.colors if explicit else [entry[0] for entry in cooked]
+    slots = {}
+    for k, (poly, color) in enumerate(zip(mesh.polygons, colors)):
         if explicit:
             poly.material_index = m.slots[k]
             for i, (u, v) in zip(poly.loop_indices, m.uvs[k]):
                 uv.data[i].uv = (u, v)
             continue
-        axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
-        axes.sort()
-        coords = [tuple(m.vertices[mesh.loops[i].vertex_index][j] for j in axes) for i in poly.loop_indices]
-        low = tuple(map(min, zip(*coords)))
-        high = tuple(map(max, zip(*coords)))
-        for i, p in zip(poly.loop_indices, coords):
-            u, v = ((p[j] - low[j]) / max(.0001, high[j] - low[j]) for j in (0, 1))
+        _, key, coords = cooked[k]
+        if key:
+            if key not in slots:
+                slots[key] = len(mesh.materials)
+                mesh.materials.append(source_material(key, prelit=name == 'DialLit', double=plain is flat))
+            poly.material_index = slots[key]
+            for i, (u, v) in zip(poly.loop_indices, coords):
+                uv.data[i].uv = (u, 1 - v)
+            continue
+        for i, (u, v) in zip(poly.loop_indices, coords):
             atlas_u, atlas_v = uv_material(color, u, v)
             uv.data[i].uv = (atlas_u, 1 - atlas_v)
     return mesh

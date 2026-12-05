@@ -678,7 +678,7 @@ def program():
     set_('mday', hr * 60 + mi)
     t, sod, mday = tm, P.var('sod'), P.var('mday')
     set_('nh', prop(None, 'Houses', L.HOUSES_DEFAULT))          # the settings, read once a frame (each read is a call)
-    set_('nw', prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT))
+    set_('nw', mn(mx(prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT), 0), L.PRAYER_WHEELS_MAX))   # a value saved before the maximum fell to 234 is clamped
     set_('wl', prop(None, 'Window lights', 1))
     show = t < SHOW
     in15 = (mi > 14.5) & (mi < 15.5) & (sc < SOLO)
@@ -844,15 +844,11 @@ def program():
         w(name, 3051, .8 * sm(u * 6) * (1 - sm((u - .5) / .5)))
         for cell in (3040, 3041, 3042):
             w(name, cell, .6 + 1.4 * u)
-    for gi in range(L.FALL_GROUPS):
-        u = frac(t / L.FALL_PERIOD + gi / L.FALL_GROUPS)
-        w(f'Fall{gi}', 'z', -u * 2.4)
-        w(f'Fall{gi}', 3051, L.FALL_OPACITY * sm(u * 7) * (1 - sm((u - .6) / .4)))     # faded in at the top and out at the wrap: it never pops
-    u = frac(t / L.FALL_SHEET_PERIOD + .5)
-    w('FallSheet1', 'z', -u * 2.0)
-    w('FallSheet1', 3051, L.FALL_SHEET_OPACITY * sm(u * 7) * (1 - sm((u - .6) / .4)))
-    w('WaterWheel', 'b', .06 * t)
-    w('MillWheel', 'b', .06 * t)
+    for gi in range(L.FALL_GROUPS):                   # steady opacity (the material's): they flow, never pulse; the
+        w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)   # brink hides each wrap
+    w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
+    w('WaterWheel', 'b', .06 * t)      # +b: the turn Will confirmed on cast1 for the overshot wheel fed by its flume (2026-12-04,
+    w('MillWheel', 'b', .06 * t)       # after a -b round he first asked for: "i was wrong before and now the wheel is turning the wrong way")
     for cell in (3040, 3041, 3042):
         w('Spray', cell, .85 + .25 * sinr(t / .72))
     w('Spray', 3051, .7)

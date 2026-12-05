@@ -17,6 +17,8 @@ parser.add_argument('times',nargs='+',metavar='HH:MM:SS')
 parser.add_argument('--still',action='store_true')
 parser.add_argument('--engine',type=Path,default=ROOT/'engine/wf_game')
 parser.add_argument('--port',type=int,default=17981)
+parser.add_argument('--auto-vram', action='store_true', help='use the per-level VRAM engine defaults')
+parser.add_argument('--halmem', type=int, help='desktop engine arena size in bytes')
 parser.add_argument('--level',type=Path,default=ROOT/'wflevels/monastery_village-standalone.iff',
                     help='the standalone level to run (default: the built one)')
 parser.add_argument('--set',action='append',default=[],metavar='KEY=VALUE',help='another MonasterySettings property')
@@ -33,9 +35,13 @@ for i,(stamp,(coat,coat_name)) in enumerate((s,c) for s in args.times for c in c
     env=dict(os.environ,WF_WALL_CLOCK=stamp+'@0',WF_REST_PORT='0')
     cmd=[str(args.engine.resolve()),'-L'+str(args.level.resolve()),
          '-rate20','-width=1280','-height=720','--property=MonasterySettings.Show framerate=1',
-         '--vram-width=4096','--vram-height=2048',   # room for the skydome textures
-         '--vram-slot-width=1024','--vram-slot-height=1024','--vram-perm-width=1024','--vram-perm-height=1024',
          '--debug-bind','127.0.0.1','--debug-port',str(port)]
+    if not args.auto_vram:
+        cmd += ['--vram-width=4096','--vram-height=2048',
+                '--vram-slot-width=1024','--vram-slot-height=1024',
+                '--vram-perm-width=1024','--vram-perm-height=1024']
+    if args.halmem:
+        cmd.append('-halmem=' + str(args.halmem))
     if args.still:
         cmd.append('--property=MonasterySettings.Camera motion=1')
     cmd+=['--property=MonasterySettings.'+kv for kv in args.set]

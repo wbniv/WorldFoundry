@@ -11,3 +11,12 @@
 !settings-capabilities.json
 !gompa-panorama-source.png
 !yak_coats.json
+!textures/
+textures/*
+!textures/src/
+textures/src/*
+!textures/src/*.png
+!textures/PROVENANCE.md
+!textures/prompts.json
+!textures/run_codex.py
+!textures/concept-ref.png

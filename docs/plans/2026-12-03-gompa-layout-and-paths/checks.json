@@ -21,11 +21,11 @@
  },
  {
   "ok": true,
-  "text": "500 prayer-wheel slots for the setting's 0\u2013500, every one on the ground and clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default 108 is whole runs (the courtyard front row, the stair, the chorten ring)"
+  "text": "234 prayer-wheel slots for the setting's 0\u2013234, every one on the ground and clear of the steps, walls, boulders, poles, grazing yaks, the chorten and the other galleries; the default 108 is the courtyard front row, the stair and the kora as far as the kora: behind the hall"
  },
  {
   "ok": true,
-  "text": "No walker brushes a prayer wheel: the nearest drum is 0.15 m from a walker's side (Pack yak at (-15.9, -7.1, 8.0)), with all 500 wheels in place"
+  "text": "No walker brushes a prayer wheel: the nearest drum is 0.15 m from a walker's side (Villager going up at (0.1, 19.9, 18.0)), with all 234 wheels in place"
  },
  {
   "ok": true,
@@ -57,10 +57,10 @@
  },
  {
   "ok": true,
-  "text": "Fixed props stand on ground: all 5 grazing yaks (2.5 m x scale of ground all round), 3 flag poles (0.5 m) and 43 boulders and shrubs (their whole footprint)"
+  "text": "Fixed props stand on ground: all 5 grazing yaks (2.5 m x scale of ground all round), 3 flag poles (0.5 m) and 44 boulders and shrubs (their whole footprint)"
  },
  {
   "ok": true,
-  "text": "The dial and the performers are in clear sight of the show cameras and large enough (dial \u2265 20 %, each dancer \u2265 8 % of picture height, drummer and cymbalist \u2265 7.5 %, every 0.5 s, Prayer wheels 500, Houses 24): sizes dial 22.2\u201361.2 %, Dancer0 8.3\u201335.9 %, Drummer 8.0\u201342.3 %, Dancer3 10.4\u201350.3 %; in frame dial 45/123, Dancer0 37/95, Dancer3 50/62"
+  "text": "The dial and the performers are in clear sight of the show cameras and large enough (dial \u2265 20 %, each dancer \u2265 8 % of picture height, drummer and cymbalist \u2265 7.5 %, every 0.5 s, Prayer wheels 234, Houses 24): sizes dial 22.2\u201361.2 %, Dancer0 8.3\u201335.9 %, Drummer 8.0\u201342.3 %, Dancer3 10.4\u201350.3 %; in frame dial 45/123, Dancer0 37/95, Dancer3 50/62"
  }
 ]

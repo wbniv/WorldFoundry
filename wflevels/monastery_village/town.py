@@ -2,7 +2,7 @@
 its gate tower and dial, the cast, the yaks, the snow. Every model is (Mesh, origin, visibility cell); a moving actor is
 modelled about its pivot, facing -y (the camera) at heading 0, as the director poses it. Original procedural assets.
 Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): the houses are shared meshes placed as actors (Town.place,
-with a heading), one visibility cell per site, and also merged four at a time into block meshes; the 500 prayer wheels
+with a heading), one visibility cell per site, and also merged four at a time into block meshes; the 234 prayer wheels
 are merged into static chunk meshes, with a few movable wheels and turning drums the director places ("Cost cut").
 """
 import math
@@ -212,13 +212,16 @@ def rock(t):
     for cx, cy, z, length, hd in L.WALLS:
         obox(walls, cx, cy, hd, -length / 2, -.12, length / 2, .12, z, z + .5, 'stone')
     decor = t.mesh('Boulders')
-    for kind, x, y, z, w_, d_, h_, hd in L.DECOR:
+    for decor_index, (kind, x, y, z, w_, d_, h_, hd) in enumerate(L.DECOR):
         if kind == 'boulder':
-            obox(decor, x, y, hd, -w_ / 2, -d_ / 2, w_ / 2, d_ / 2, z - .1, z + h_, 'rockdark')
+            # Irregular low-poly rock rather than a textured rectangular box.
+            ellipsoid(decor, (x, y, z + h_ * .38), (w_ * .55, d_ * .5, h_ * .62),
+                      'rockdark', 8, 4)
         else:
-            a0 = math.radians(hd)
-            prism(decor, [(x + w_ / 2 * math.cos(k * math.pi / 3 + a0), y + w_ / 2 * math.sin(k * math.pi / 3 + a0)) for k in range(6)],
-                  z, z + h_, 'green')
+            color = 'foliage-red' if decor_index % 2 else 'green'
+            for dx, dy, scale in ((-.22, .02, .72), (.2, -.08, .8), (0., .13, 1.0)):
+                ellipsoid(decor, (x + dx * w_, y + dy * d_, z + h_ * .42),
+                          (w_ * .3 * scale, d_ * .36 * scale, h_ * .58 * scale), color, 6, 4)
     poles = t.mesh('FlagPoles')
     for x, y, z, hgt in L.FLAG_POLES:
         box(poles, x - .07, y - .07, z, x + .07, y + .07, z + hgt, 'darkwood')
@@ -226,15 +229,21 @@ def rock(t):
 
 def stair(t):
     m = t.mesh('Stair')
+    # Every block starts 0.3 m inside the terrace, and the foot landing (level with terrace C) is the terrace itself: a
+    # face flush with the terrace top z-fights on the device's depth buffer (Will, 2026-12-04: "flickering at base of
+    # stairs"; tests/test_monastery_village.py checks that no stair face lies in the terrace's plane).
+    foot = L.STAIR_BASE - .3
     for x0, x1, y0, y1, zb in L.FLIGHTS:
         d = 1 if x1 > x0 else -1
         for i in range(L.STAIR_STEPS):
             xa, xb = x0 + d * L.STAIR_TREAD * i, x0 + d * L.STAIR_TREAD * (i + 1)
             top = zb + L.STAIR_RISE * (i + 1)
-            box(m, xa, y0, L.STAIR_BASE, xb, y1, top, 'stone')
+            box(m, xa, y0, foot, xb, y1, top, 'stone')
             box(m, xa, y0 - .14, top, xb, y0, top + .75, 'white')                     # the parapet on its open side
     for k, (x0, x1, y0, y1, z) in enumerate(L.LANDINGS):
-        box(m, x0, y0, L.STAIR_BASE, x1, y1, z, 'stone')
+        if z <= L.STAIR_BASE + 1e-6:
+            continue
+        box(m, x0, y0, foot, x1, y1, z, 'stone')
         if k:
             box(m, x0, y0 - .14, z, x1, y0, z + .75, 'white')
     # the village's own flights between terrace pieces
@@ -252,7 +261,7 @@ def stair(t):
             s0, s1 = tread * i, tread * (i + 1)
             poly = [(top[0] + ux * s0 + nx * hw, top[1] + uy * s0 + ny * hw), (top[0] + ux * s1 + nx * hw, top[1] + uy * s1 + ny * hw),
                     (top[0] + ux * s1 - nx * hw, top[1] + uy * s1 - ny * hw), (top[0] + ux * s0 - nx * hw, top[1] + uy * s0 - ny * hw)]
-            prism(m, poly, bot[2] - .02, top[2] - rise * (i + 1), 'stone')
+            prism(m, poly, bot[2] - .02, top[2] - rise * (i + 1), 'rubble-step')
 
 
 # ---- the village: 24 house sites on the terrace pieces --------------------------------------------------------------
@@ -603,7 +612,7 @@ def waterfall(t):
     ncol = 7
     for g in range(L.FALL_GROUPS):
         m = t.mesh(f'Fall{g}', visibility=1)
-        spacing, height = 2.4, 1.5
+        spacing, height = L.FALL_SPACING, 1.5
         layer_y = f['y'] - .01 * (g + 1) - .02
         for col in range(ncol):
             # each group is shifted across the curtain, and the streaks are wide enough to overlap: no gaps between them
@@ -620,21 +629,78 @@ def waterfall(t):
     while z - 1.0 > f['z1'] - 2.0:
         front.face([(x0 - .03, f['y'] - .09, z), (x1 + .03, f['y'] - .09, z),
                     (x1 + .03, f['y'] - .09, z - 1.0), (x0 - .03, f['y'] - .09, z - 1.0)], 'foam')
-        z -= 2.0
+        z -= L.FALL_SHEET_SPACING
+    # The glassy brink: smooth water bending over the lip, opaque and unlit like the streaks, in front of every moving
+    # layer for the top FALL_BRINK, so no layer's wrap shows there (Will, 2026-12-04: "the waterfall has a gap at the
+    # top"). Its top hides inside the foam ledge; thin foam lines run down it and widen where it breaks into streaks.
+    brink = t.mesh('WaterfallBrink')
+    yb, zb = f['y'] - .11, f['z0'] - L.FALL_BRINK
+    brink.face([(x0 - .06, yb, f['z0'] - .1), (x0 - .06, yb, zb), (x1 + .06, yb, zb), (x1 + .06, yb, f['z0'] - .1)], 'water')
+    for k in range(6):
+        cx = x0 + f['w'] * (k + .5) / 6
+        brink.face([(cx - .02, yb - .005, f['z0'] - .3), (cx - .07, yb - .005, zb), (cx + .07, yb - .005, zb),
+                    (cx + .02, yb - .005, f['z0'] - .3)], 'foam')
+    # The overshot water wheel (Will, 2026-12-04: D1 = A): a timber flume takes water from the fall's east edge and
+    # carries it over the wheel's top, pouring onto the buckets just past the top, on the far side, so that side
+    # descends; the director turns it +b, the direction Will confirmed on cast1 with the flume in view.
+    # The wheel stands on its trestle on the crag below.
     cx, cy, cz, r = L.WATERWHEEL
     wh = t.mesh('WaterWheel', (cx, cy, cz))
-    sides = 12
-    for i in range(sides):
-        a, b = TAU * i / sides, TAU * (i + 1) / sides
-        wh.face([(r * math.sin(a), 0, r * math.cos(a)), (r * math.sin(b), 0, r * math.cos(b)),
-                 (r * math.sin(b), -.2, r * math.cos(b)), (r * math.sin(a), -.2, r * math.cos(a))], 'darkwood')
-        wh.face([(r * math.sin(a), -.2, r * math.cos(a)), (r * math.sin(a), -.45, r * math.cos(a)),
-                 ((r + .25) * math.sin(a), -.45, (r + .25) * math.cos(a)), ((r + .25) * math.sin(a), -.2, (r + .25) * math.cos(a))], 'wood')
-    box(wh, -.12, -.05, -.12, .12, -.5, .12, 'gold')
-    for i in range(4):
-        a = TAU * i / 4 + .4
-        wh.face([(.1 * math.sin(a), -.1, .1 * math.cos(a)), (r * math.sin(a), -.1, r * math.cos(a)),
-                 (r * math.sin(a + .16), -.1, r * math.cos(a + .16)), (.1 * math.sin(a + .16), -.1, .1 * math.cos(a + .16))], 'wood')
+    seg, ri, depth = 16, r - .3, .45
+    ring = lambda rr, k: (rr * math.sin(TAU * k / seg), rr * math.cos(TAU * k / seg))
+    for k in range(seg):                                                 # the rim: a solid annulus 0.3 m deep, 0.45 m wide
+        (ox0, oz0), (ox1, oz1) = ring(r, k), ring(r, k + 1)
+        (ix0, iz0), (ix1, iz1) = ring(ri, k), ring(ri, k + 1)
+        wh.face([(ox0, 0, oz0), (ox1, 0, oz1), (ox1, -depth, oz1), (ox0, -depth, oz0)], 'darkwood')      # outer face
+        wh.face([(ix1, 0, iz1), (ix0, 0, iz0), (ix0, -depth, iz0), (ix1, -depth, iz1)], 'darkwood')      # inner face
+        wh.face([(ox0, -depth, oz0), (ox1, -depth, oz1), (ix1, -depth, iz1), (ix0, -depth, iz0)], 'wood')  # front
+        wh.face([(ix0, 0, iz0), (ix1, 0, iz1), (ox1, 0, oz1), (ox0, 0, oz0)], 'wood')                  # back
+        a = TAU * (k + .5) / seg                                         # a bucket board, raked into the turn
+        b0 = (ri * math.sin(a), ri * math.cos(a))
+        b1 = ((r + .25) * math.sin(a + .22), (r + .25) * math.cos(a + .22))
+        wh.face([(b0[0], -.02, b0[1]), (b1[0], -.02, b1[1]), (b1[0], -depth + .02, b1[1]), (b0[0], -depth + .02, b0[1])], 'wood')
+    for k in range(8):                                                   # eight square spokes
+        a = TAU * k / 8 + .2
+        ux, uz, nx, nz = math.sin(a), math.cos(a), math.cos(a) * .06, -math.sin(a) * .06
+        p0, p1 = (.15 * ux, .15 * uz), (ri * ux, ri * uz)
+        y0, y1 = -.12, -.33
+        for (sx, sz), (ya, yb) in (((nx, nz), (y0, y1)), ((-nx, -nz), (y1, y0))):
+            wh.face([(p0[0] + sx, ya, p0[1] + sz), (p1[0] + sx, ya, p1[1] + sz), (p1[0] + sx, yb, p1[1] + sz), (p0[0] + sx, yb, p0[1] + sz)], 'darkwood')
+        for y in (y0, y1):
+            wh.face([(p0[0] + nx, y, p0[1] + nz), (p0[0] - nx, y, p0[1] - nz), (p1[0] - nx, y, p1[1] - nz), (p1[0] + nx, y, p1[1] + nz)], 'darkwood')
+    box(wh, -.16, .05, -.16, .16, -.5, .16, 'gold')                      # the hub
+    box(wh, -.07, .2, -.07, .07, -.62, .07, 'darkwood')                  # the axle through it
+    # the trestle on the crag: two posts and a sill each side, the axle in their bearings (static: not on the wheel)
+    tr = t.mesh('WheelTrestle', (cx, cy, cz))
+    foot = L.WHEEL_FOOT - cz
+    for y0 in (.25, -depth - .25):
+        box(tr, -.5, y0 - .07, foot, -.36, y0 + .07, .12, 'darkwood')
+        box(tr, .36, y0 - .07, foot, .5, y0 + .07, .12, 'darkwood')
+        box(tr, -.6, y0 - .09, .1, .6, y0 + .09, .24, 'darkwood')           # the bearing beam under the axle
+        box(tr, -.9, y0 - .1, foot, .9, y0 + .1, foot + .15, 'darkwood')     # the sill on the rock
+    # the flume: a timber trough from the fall's east edge over the wheel's top, its water, and the pour from its lip
+    fx0, fx1, fy, fz0, fz1 = L.FLUME
+    hw, wall = .22, .18
+    fl = t.mesh('WaterFlume')
+    def trough(x, z):
+        return [(x, fy - hw, z), (x, fy + hw, z), (x, fy + hw, z + wall), (x, fy - hw, z + wall)]
+    a0, a1 = trough(fx0, fz0), trough(fx1, fz1)
+    fl.face([a0[0], a1[0], a1[1], a0[1]][::-1], 'wood')                  # the floor (seen from below: faces down)
+    fl.face([a0[0], a1[0], a1[1], a0[1]], 'wood')                        # and its top
+    fl.face([a0[0], a0[3], a1[3], a1[0]], 'darkwood')                    # the front board
+    fl.face([a0[1], a1[1], a1[2], a0[2]], 'darkwood')                    # the back board
+    for k in range(4):                                                   # props under it down to the trestle and the crag
+        x = fx0 + (fx1 - fx0) * (k + .5) / 4
+        z = fz0 + (fz1 - fz0) * (k + .5) / 4
+        if x > cx - .6:
+            continue
+        box(fl, x - .05, fy - .05, L.WHEEL_FOOT, x + .05, fy + .05, z, 'darkwood')
+    fw = t.mesh('FallFlume')                                             # the water in it and its pour: the streaks' material
+    fw.face([(fx0, fy - hw + .03, fz0 + .1), (fx1, fy - hw + .03, fz1 + .1), (fx1, fy + hw - .03, fz1 + .1), (fx0, fy + hw - .03, fz0 + .1)], 'water')
+    fw.face([(fx0, fy + hw - .03, fz0 + .1), (fx1, fy + hw - .03, fz1 + .1), (fx1, fy - hw + .03, fz1 + .1), (fx0, fy - hw + .03, fz0 + .1)], 'water')
+    px = fx1 + .05
+    fw.face([(px, fy - hw + .03, fz1 + .12), (px + .18, fy - hw + .03, fz1 - .45), (px + .18, fy + hw - .03, fz1 - .45), (px, fy + hw - .03, fz1 + .12)], 'foam')
+    fw.face([(px, fy + hw - .03, fz1 + .12), (px + .18, fy + hw - .03, fz1 - .45), (px + .18, fy - hw + .03, fz1 - .45), (px, fy - hw + .03, fz1 + .12)], 'foam')
     spray = t.mesh('Spray', (f['x'], f['y'] - .2, f['z1'] + .3), 1)
     for j in range(4):
         ellipsoid(spray, (.35 * math.cos(TAU * j / 4), 0, .15 * j), (.7, .5, .45), 'cloud', 8, 5)

@@ -19,7 +19,7 @@ int32 Configuration;               /* Minumum: 0 Maximum: 2 Default: 0 */
 int32 Carrier;               /* Minumum: 0 Maximum: 6 Default: 0 */
 int32 View;               /* Minumum: 0 Maximum: 7 Default: 0 */
 int32 Presentation;               /* Minumum: 0 Maximum: 1 Default: 0 */
-int32 Handling;               /* Minumum: 0 Maximum: 2 Default: 0 */
+int32 Handling;               /* Minumum: 0 Maximum: 4 Default: 0 */
 int32 Labels;               /* Minumum: 0 Maximum: 1 Default: 1 */
 int32 Solarenabled;               /* Minumum: 0 Maximum: 1 Default: 0 */
 int32 Batteryloads;               /* Minumum: 0 Maximum: 1 Default: 1 */
