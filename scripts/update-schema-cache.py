@@ -87,16 +87,27 @@ def update(name: str) -> bool:
             subprocess.run([str(PREP), f"-dTYPEFILE_OAS={name}", "oadtypes.s", str(header_pp)],
                            cwd=stage, env=dict(os.environ, WF_PREP_DEPFILE=str(header_trace)), check=True)
             header = stage / f"{name}.ht"
-            if not header.is_file() or header.read_text() != canonical_header(header_pp.read_text()):
-                raise ValueError(f"{OAS / (name + '.ht')}: generated header is missing or stale; regenerate and review it before building")
+            generated_header = canonical_header(header_pp.read_text())
             parts = set(trace.read_text().splitlines()) | set(header_trace.read_text().splitlines()) | {"objects.lc", f"{name}.ht"}
             if (not {"types3ds.s", "oadtypes.s", "objects.lc", f"{name}.oas", f"{name}.ht"} <= parts
                     or any(Path(part).name != part for part in parts)):
                 raise ValueError(f"{name}: invalid prep dependency trace")
             dependencies = [OAS / part for part in sorted(parts)]
             for source in dependencies:
-                if not source.is_file() or source.read_bytes() != (stage / source.name).read_bytes():
+                staged_source = stage / source.name
+                if source.name == f"{name}.ht" and not source.exists() and not staged_source.exists():
+                    continue
+                if not source.is_file() or not staged_source.is_file() or source.read_bytes() != staged_source.read_bytes():
                     raise RuntimeError(f"{source} changed while compiling; retry")
+            # Headers are generated inputs to native builds. Refresh just this
+            # schema after checking the source snapshot; keep unchanged files
+            # untouched so incremental builds remain idle.
+            source_header = OAS / f"{name}.ht"
+            if not source_header.is_file() or source_header.read_text() != generated_header:
+                staged_header = stage / "generated.ht"
+                staged_header.write_text(generated_header)
+                os.replace(staged_header, source_header)
+                print(f"updated: {source_header}", flush=True)
             new_identity = identity(dependencies)
             if not output.is_file() or output.read_bytes() != generated.read_bytes():
                 os.replace(generated, output)

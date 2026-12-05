@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that generated native object registries match their source macros."""
+"""Incrementally generate native object registries from their source macros."""
 from __future__ import annotations
 
 import fcntl
@@ -48,15 +48,22 @@ def verify() -> bool:
             for template, output in REGISTRY.items():
                 generated = stage / ("generated-" + output)
                 subprocess.run([str(PREP), template, str(generated)], cwd=stage, env=env, check=True)
-                if not (stage / output).is_file() or generated.read_bytes() != (stage / output).read_bytes():
-                    raise ValueError(f"{OAS / output}: generated registry is missing or stale; regenerate and review it before building")
             parts = set(trace.read_text().splitlines()) | set(REGISTRY.values())
             if not set(REGISTRY) <= parts or any(Path(part).name != part for part in parts):
                 raise ValueError("invalid schema registry dependency trace")
             inputs = [OAS / part for part in sorted(parts)]
             for source in inputs:
-                if not source.is_file() or source.read_bytes() != (stage / source.name).read_bytes():
-                    raise RuntimeError(f"{source} changed while checking registry; retry")
+                staged_source = stage / source.name
+                if source.name in REGISTRY.values() and not source.exists() and not staged_source.exists():
+                    continue
+                if not source.is_file() or not staged_source.is_file() or source.read_bytes() != staged_source.read_bytes():
+                    raise RuntimeError(f"{source} changed while generating registry; retry")
+            for output in REGISTRY.values():
+                source = OAS / output
+                generated = stage / ("generated-" + output)
+                if not source.is_file() or source.read_bytes() != generated.read_bytes():
+                    os.replace(generated, source)
+                    print(f"updated: {source}", flush=True)
             data = {"version": 1, "dependencies": sorted(parts),
                     "fingerprint": build_node.fingerprint(inputs + [PREP])}
             temporary = stage / "registry-state.json"

@@ -175,3 +175,19 @@ def test_aquarium_selected_tank_does_not_require_other_tanks(tmp_path, monkeypat
     monkeypatch.setattr(schema_selection, "reusable_descriptors", reusable)
     assert view.required_for_profile("aquarium:aquarium_plants") == {"actor", "platform", "plants"}
     assert view.required_for_profile("aquarium:unknown") is None
+
+
+def test_view_accepts_its_generated_header_update(tmp_path, monkeypatch):
+    source = tmp_path / "oas"
+    source.mkdir()
+    (source / "actor.oas").write_text("source")
+    (source / "actor.ht").write_text("stale")
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    (cache / "actor.oad").write_text("generated")
+    monkeypatch.setattr(view, "OAS", source)
+    monkeypatch.setattr(view, "VIEWS", tmp_path / "views")
+    monkeypatch.setattr(view.schema_cache, "CACHE", cache)
+    monkeypatch.setattr(view.schema_cache, "update", lambda name: (source / "actor.ht").write_text("fresh"))
+    result = view.prepare()
+    assert (result / "actor.ht").read_text() == "fresh"

@@ -42,7 +42,6 @@ def prepare(required: set[str] | None = None) -> Path:
     VIEWS.mkdir(parents=True, exist_ok=True)
     with (VIEWS / ".prepare.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        original = build_node.fingerprint([OAS])
         sources = {p.stem for p in OAS.glob("*.oas")}
         available = {name for name in sources if (OAS / f"{name}.oad").is_file()}
         if not sources:
@@ -52,6 +51,8 @@ def prepare(required: set[str] | None = None) -> Path:
             if unknown:
                 raise ValueError(f"unknown generated schemas: {', '.join(sorted(unknown))}")
         schemas = sorted(sources if required is None else required)
+        generated_headers = [f"{name}.ht" for name in schemas]
+        original_inputs = build_node.fingerprint([OAS], excludes=generated_headers)
         unchanged = 0
         for name in schemas:
             status = io.StringIO()
@@ -63,8 +64,9 @@ def prepare(required: set[str] | None = None) -> Path:
                 unchanged += 1
         if unchanged:
             print(f"up to date: {unchanged} schemas", file=sys.stderr)
-        if build_node.fingerprint([OAS]) != original:
+        if build_node.fingerprint([OAS], excludes=generated_headers) != original_inputs:
             raise RuntimeError("schema sources changed while preparing view; retry")
+        original = build_node.fingerprint([OAS])
         cached = [schema_cache.CACHE / f"{name}.oad" for name in schemas]
         selection = None if required is None else sorted(required)
         key = hashlib.sha256((original + build_node.fingerprint(cached) + json.dumps(selection)).encode()).hexdigest()

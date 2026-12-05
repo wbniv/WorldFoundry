@@ -28,7 +28,8 @@ def test_schema_cache_tracks_expanded_includes_and_preserves_source(tmp_path, mo
     prep.write_text('''#!/usr/bin/env python3
 import os, pathlib, sys
 pathlib.Path(os.environ["WF_PREP_DEPFILE"]).write_text("oadtypes.s\\nsample.oas\\n")
-pathlib.Path(sys.argv[-1]).write_text("struct Sample { int field; };\\n")
+text = "struct Sample { int next; };\\n" if pathlib.Path("oadtypes.s").read_text() == "updated" else "struct Sample { int field; };\\n"
+pathlib.Path(sys.argv[-1]).write_text(text)
 ''')
     prep.chmod(0o755)
     compiler = tmp_path / "compiler"
@@ -64,6 +65,15 @@ pathlib.Path(sys.argv[sys.argv.index("-o")+1]).write_text((schema.parent / inclu
     (source / "sample.oas").write_text("second.inc")
     assert cache.update("sample") is False
     (source / "sample.ht").write_text("stale header")
-    with pytest.raises(ValueError, match="header is missing or stale"):
-        cache.update("sample")
+    assert cache.update("sample") is True
+    assert (source / "sample.ht").read_text() == "struct Sample { int field; };\n"
+    assert cache.update("sample") is False
+    (source / "sample.ht").unlink()
+    assert cache.update("sample") is True
+    assert (source / "sample.ht").read_text() == "struct Sample { int field; };\n"
+    assert cache.update("sample") is False
     assert (tmp_path / "cache/sample.oad").read_text() == "second"
+    (source / "oadtypes.s").write_text("updated")
+    assert cache.update("sample") is True
+    assert (source / "sample.ht").read_text() == "struct Sample { int next; };\n"
+    assert cache.update("sample") is False

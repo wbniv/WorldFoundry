@@ -12,7 +12,7 @@ registry = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(registry)
 
 
-def test_registry_check_is_incremental_and_rejects_stale_output(tmp_path, monkeypatch):
+def test_registry_build_is_incremental_and_repairs_stale_output(tmp_path, monkeypatch):
     source = tmp_path / "oas"
     source.mkdir()
     for template, output in registry.REGISTRY.items():
@@ -37,5 +37,10 @@ pathlib.Path(sys.argv[2]).write_bytes(pathlib.Path(sys.argv[1]).read_bytes())
     (source / "objects.mac").write_text("changed")
     assert registry.verify() is True
     (source / "objects.h").write_text("stale")
-    with pytest.raises(ValueError, match="missing or stale"):
-        registry.verify()
+    assert registry.verify() is True
+    assert (source / "objects.h").read_text() == "objects.h"
+    assert registry.verify() is False
+    (source / "objects.h").unlink()
+    assert registry.verify() is True
+    assert (source / "objects.h").read_text() == "objects.h"
+    assert registry.verify() is False
