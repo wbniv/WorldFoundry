@@ -699,26 +699,21 @@ def vleminckx_house(m,lit,w,d,wall):
         for side in (-1,1):
             board(m,side*.18,inner-.027,.92+k*.05,.28,.008,.012,'dark')
     person(m,-.08,front+.42,.14,'white',1.15)                             # the server
+    board(m,-.08,front+.42-.122,.27,.23,.015,.26,'black')                 # black apron
     board(m,0,front-.045,.48,FRY_OPENING+.06,.14,.03,'silver')            # the counter
-    # the cream sign over the window, lettered in dark red: HOMEMADE FRIES / ANNO 1887 / VLEMINCKX / SAUSMEESTERS /
-    # VEGETARIAN / PRICE NOT INCLUDES SAUS, as lettering bars
-    board(m,0,front-.01,1.03,FRY_OPENING+.04,.02,.27,'white')
-    for z,count,bw,bh in ((1.255,12,.022,.016),(1.232,7,.014,.010),(1.16,9,.05,.055),(1.118,11,.02,.016),
-                          (1.090,9,.02,.014),(1.062,16,.015,.010)):
-        pitch=bw*1.45
-        for k in range(count):
-            board(m,-(count-1)*pitch/2+k*pitch,front-.025,z,bw,.01,bh,'maroon')
-    # the burgundy awning above it, sloping out, with a scalloped edge and a white trim line
+    # Sign and hours are painted textures, using the spare cells of the house atlas.
+    m.quad_y(-FRY_OPENING/2,1.03,FRY_OPENING/2,1.30,front-.027,'fry_sign')
+    m.quad_y(w/2-.15,1.08,w/2-.035,1.27,front-.035,'fry_hours')
+    # Red awning with white front edge, as on the current shop.
     left,right=-w/2-.02,w/2+.02
-    for i in range(6):
-        a0=left+(right-left)*i/6
-        b0=left+(right-left)*(i+1)/6
-        top_=[(a0,front-.01,1.43),(b0,front-.01,1.43),(b0,front-.40,1.32),(a0,front-.40,1.32)]
-        m.face(top_,'maroon')
-        m.face(top_[::-1],'maroon')
-    board(m,0,front-.41,1.31,right-left,.012,.02,'white')
-    for k in range(9):
-        ellipse_y(m,left+(k+.5)*(right-left)/9,1.31,(right-left)/18,.05,front-.42,'maroon',16)
+    top_=[(left,front-.01,1.43),(right,front-.01,1.43),(right,front-.40,1.32),(left,front-.40,1.32)]
+    m.face(top_,'red'); m.face(top_[::-1],'red')
+    board(m,0,front-.41,1.30,right-left,.012,.035,'white')
+    # Projecting fries-cone sign, mounted left of the awning.
+    cx=left+.10
+    m.face([(cx-.065,front-.43,1.48),(cx+.065,front-.43,1.48),(cx,front-.43,1.30)],'white')
+    for dx in (-.035,0,.035):
+        spar(m,(cx+dx,front-.44,1.46),(cx+dx*.8,front-.44,1.54),.012,'yellow')
     # brick above: two white windows, lit at night, a stone sill, a flat cornice and roof
     board(m,0,front-.02,1.53,w*.96,.04,.035,'stone')
     for xx in (-w*.25,w*.25):
@@ -730,7 +725,7 @@ def vleminckx_house(m,lit,w,d,wall):
 
 
 def vleminckx(t):
-    """The fry shop's doors and queue, in world coordinates. The two black glazed doors are their own meshes, hinged
+    """The fry shop's doors and queue, in world coordinates. The two upper shutters are their own meshes, hinged
     at the serving window's edges and built shut across it; the director swings them open at 11:00 and shut at closing
     (fry-hours in director.py). The queue lines up along the quay beside the right-hand door, shown only while open."""
     x,fy=VLEMINCKX_X,-.22-1.55/2
@@ -738,17 +733,21 @@ def vleminckx(t):
     for name,side in (('FryDoorL',-1),('FryDoorR',1)):
         d=t.mesh(name,(x+side*half,fy,0))
         cx=-side*half/2                                                   # the leaf runs from the hinge to the middle
-        board(d,cx,-.02,.13,half,.03,.87,'black')
-        board(d,cx,-.02,.55,half*.72,.05,.36,'glass')
-        if side<0:                                                        # the upright sign, on the street face:
-            board(d,.27,-.045,.52,.15,.01,.44,'white')                    # VLAAMS / FRITES / HUIS / SINDS 1957
-            for row,(count,bh) in enumerate(((6,.03),(6,.03),(4,.03),(9,.016))):
-                for k in range(count):
-                    board(d,.27-(count-1)*.0105+k*.021,-.055,.88-row*.095,.013,.008,bh,'black')
+        # Only the upper half is a shutter; its outside is dark green, its inside white.
+        board(d,cx,-.02,.52,half,.03,.48,'green')
+        board(d,cx,.001,.53,half-.018,.012,.46,'white')
+        # The printed inner face rotates with the shutter and is hidden when closed.
+        x0,x1=cx-half*.46,cx+half*.46
+        d.face([(x0,.009,.55),(x0,.009,.97),(x1,.009,.97),(x1,.009,.55)],
+               'fry_sizes' if side<0 else 'fry_sauces')
     q=t.mesh('FryQueue',visibility=FRY_QUEUE_VIS)
     person(q,x+half+.20,fy-.46,.14,'coat')
     person(q,x+half+.55,fy-.47,.14,'green')
     person(q,x+half+.95,fy-.48,.14,'cobalt')
+    # Chrome posts and red queue rope along the front of the line.
+    for post_x in (x+half+.16,x+half+1.12):
+        q.column_z(post_x,fy-.60,.13,.48,.018,'silver',8)
+    spar(q,(x+half+.16,fy-.60,.44),(x+half+1.12,fy-.60,.44),.018,'red')
     cx,cy=x+half+1.05,fy-.58                                              # the paper cone, red and white, with chips
     for k in range(4):
         q.column_z(cx,cy,.36+k*.025,.36+(k+1)*.025,.012+.008*k,'white' if k%2 else 'red',8)

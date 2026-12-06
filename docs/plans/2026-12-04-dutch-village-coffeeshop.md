@@ -265,3 +265,47 @@ Items 2–4 wait on the `perm-vram` decision above.
 **The fry shop moves to the front row (2026‑12‑06).** Will: "we don't see into the fry stall in the camera flyby", then "move it to the front row! fries are soooo important!!!" and "maybe not exactly next to de dampkring, eh? or do you mean across the street?". In the square no low pass could see in: the town hall (7.6 m tall, back at y 1.81) stands 1.9 m in front of it with the queue between, and the clearance check (now naming what it hits) failed on the town hall, a house roof or the stall's own awning every time. Front‑row house 5 (x 2.49), across the town hall from De Dampkring, now *is* the shop: its ground floor is the open Vleminckx shopfront (as the real one is a ground‑floor shop), brick and two white windows above. The doors open onto the quay, the queue lines up along it beside the right‑hand door, the lamp post that stood in front of the left door moves beside the town hall, and the freestanding hut in the square is gone; the weigh house gets back its cheese table and its bicycle. A new Journey knot low over the open canal, (2.49, −3.40, 1.55) looking at (2.49, −0.60, 0.75), looks in under the awning; the check passes (1.22 m). At 12:00:43:
 
 <img src="2026-12-04-dutch-village-coffeeshop/fry-shop-front-row.png" width="700">
+
+## Vleminckx as it is today, and its menus (2026‑12‑06)
+
+Will: "the 'doors' are dutch doors, facepalm. (ish). there is no bottom of the doors! and they are white", "they could be dark green on the outside, shrug", "you haven't added texture maps for the actual contents inside (menus --- left is sizes and prices and right is sauces and prices)", "the menus are on the inside so shown when doors open, obvs ;-)", "find the images", "you have primary sources? use them ;-D".
+
+**Sources.** The Flickr photos used so far date from 2008–2013 and show the old shop (full‑height dark green doors, a burgundy awning). The shop's own site, [vleminckxdesausmeester.nl](https://vleminckxdesausmeester.nl/en/), is the primary source for today: its facade, queue and corner photos (2025–26), its [sauce guide](https://vleminckxdesausmeester.nl/en/sauce-guide/) and [how to order](https://vleminckxdesausmeester.nl/en/how-to-order/) pages, and the hours already used. Its photos are used as reference only and are not copied into this repository.
+
+**Today's front, from the site's photos.**
+- White‑painted shopfront; the cream sign with its dark red lettering (ANNO 1887 · VLEMINCKX · SAUSMEESTERS · VEGETARIAN · PRICE NOT INCLUDES SAUS) as before; a **7 DAY'S OPEN** hours card beside it; house number 33.
+- A **red** retractable awning with a white edge (no longer burgundy), and a neon **HOMEMADE FRIES** cone sign projecting at the top left.
+- The serving window has **Dutch doors: upper leaves only, no bottom**, swung open square to the front; **dark green outside, white inside**. Their inner faces carry the printed panels, so they show only while the doors are open: in the photos one reads FRITESHUIS VLEMINCKX SAUSMEESTERS with a **Drinks** list (Coca‑Cola Regular, Coca‑Cola Zero, Fanta Orange, Sprite, Minute Maid Apple Juice, Chaudfontaine Still, Chaudfontaine Sparkling), the other **HOMEMADE** with a cone of fries marked with the three Amsterdam crosses, **SINCE 1957** and stars. Per Will, the **menus** are on those inner faces: **left, the sizes and prices; right, the sauces and prices**.
+- Below the window a white wall with a tiled lower panel; inside, white tiles, a shelf of drinks, the fryers, servers in white shirts and black aprons.
+- The queue: chrome posts with a **red** rope.
+
+**The menus' contents, from the site.**
+- **Fries**, three sizes: small, medium, large, in the paper cone.
+- **Sauces**, the regular wall: 1 fries sauce · 2 mayonnaise · 3 tomato ketchup · 4 curry ketchup · 5 satay sauce · 6 sambal sauce · 7 joppie sauce · 8 piccalilly · 9 apple sauce · 10 special mix (curry ketchup, mayonnaise, onions) · 11 special mix (tomato ketchup, mayonnaise, onions) · 12 oorlog mix (mayonnaise, satay sauce, onions). The Belgian wall: 13 Belgian mayonnaise · 14 samurai · 15 American · 16 tartar · 17 andalouse · 18 hannibal · 19 cocktail · 20 garlic · 21 mustard · 22 spicy ketchup · 23 barbecue.
+- **Prices: not published.** The site lists sizes and sauces but no prices on any page, and none of the found photos shows a readable price. **Open question for Will:** give the prices (for example from a recent photo), or use clearly illustrative ones.
+
+**Changes to make.**
+1. The doors become upper‑half leaves over the serving window only (counter to the window head), dark green outside, white inside; they still swing on the hours (item 5 above, unchanged).
+2. Textures, in the one perm page once `perm-vram` is merged (it is being merged now): the left door's inner panel (sizes and prices), the right door's inner panel (sauces and prices), the cream sign (real lettering instead of bars), the hours card, and the neon cone sign. Drawn by a script from the text above, so they rebuild from the repository; the Drinks and HOMEMADE panels can follow if wanted.
+3. Today's front: white walls, the red awning with a white edge, the neon cone sign, a red rope on the queue posts, black aprons on the servers.
+
+```mermaid
+flowchart LR
+    S["vleminckxdesausmeester.nl<br/>photos + sauce list + sizes + hours"] --> T["menu text<br/>(prices: open question)"]
+    T --> G["texture script<br/>(rebuilds from the repo)"]
+    G --> P["perm page<br/>(after perm-vram)"]
+    P --> D["door inner panels:<br/>left sizes, right sauces"]
+    D --> O["shown while the doors are open<br/>11:00 to 19:00 (20:00 Thu)"]
+```
+
+
+**Menu photo research (2026-12-06).** A [recent customer photograph of the sauce menu](https://menu02.restaurantguru.com/m1/Vlaams-Friteshuis-Vleminckx-menu-ucz.jpg), listed as added one month ago on [Restaurant Guru](https://restaurantguru.com/Vlaams-Friteshuis-Vleminckx-Amsterdam/menu), shows a white multilingual board with black text, red accents, two sauce columns and prices: one sauce €1.10, two sauces or a double portion €1.60; starred items €2.00. This is a photographed menu, not confirmation of present prices. The shop’s [own site](https://vleminckxdesausmeester.nl/en/) gives the sauce names and hours. Find a legible fry-price board and inspect Google Maps menu photos before finalizing the art.
+
+
+**Implemented in the fry-stall checkout (2026-12-06).** The front-row shop has upper-only, dark-green shutters with white inside faces and a separately drawn menu texture on each inner face: fries and prices on the left, sauces and prices on the right. Their existing time-driven animation and queue visibility remain in use. The fascia and hours card are textured; the awning is red with a white edge, the server has a black apron, and the queue has a red rope. A projecting cone identifies the shop. `fry_signage.py` paints these assets into four unused 256-pixel cells of the house atlas and `house_textures.py` includes them whenever the atlas is rebuilt.
+
+The left board follows [this customer photo](https://menu02.restaurantguru.com/m1/Amsterdam-Vlaams-Friteshuis-Vleminckx-menu-zhb.jpg), listed as added three months ago on [Restaurant Guru](https://restaurantguru.com/Vlaams-Friteshuis-Vleminckx-Amsterdam/menu): small €3.90, medium €4.90, large €5.90 and tray €5.40. The sauce photograph above shows €1.10 for one sauce and €1.60 for two. These are dated photographic references, not verified current prices. The design simplifies the photograph to fit the miniature. The earlier open question about whether to invent prices is superseded by these photos. Google Maps menu-tab photos have not been verified here.
+
+The level builds and the existing director and canal-clearance tests pass. Desktop open/closed captures show the shutters and interior. The checkout still cooks separate Room0 and Perm pages: the requested perm-vram integration is not present on this branch and remains outstanding. No device test has been performed for this update.
+
+**Shutter opening update:** The upper shutters now swing 169.2° from closed, nearly flat against the facade, superseding the earlier quarter-turn description. The inner menu UVs were corrected for the outward-facing view. The level build, desktop capture, and both Dutch village tests pass.

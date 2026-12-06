@@ -133,14 +133,14 @@ def check_director(tmp_path, monkeypatch):
             host.proc.stdin.write(f'M {ids["WALL_DAY"]} {day}\n')
             w = host.frame(h*3600 + m*60 + s)[3]
             return w[ix['FryDoorL'], ids['ROTATION_C']], w[ix['FryDoorR'], ids['ROTATION_C']], cell(director.FRY_QUEUE_VIS)
-        shut, wide = (0, 0, 0), (-.25, .25, 1)
+        shut, wide = (0, 0, 0), (-.47, .47, 1)
         for day, h, m, s, want in ((0,10,59,58,shut),(0,11,0,10,wide),(0,15,0,0,wide),(0,18,59,58,wide),
                                    (0,19,0,10,shut),(5,19,0,10,wide),(5,19,30,0,wide),(5,20,0,10,shut),(1,23,0,0,shut)):
             assert fry(day, h, m, s) == pytest.approx(want), (day, h, m, s)
         left, right, queue = fry(0, 11, 0, 2)
-        assert -.25 < left < 0 < right < .25 and left == pytest.approx(-right) and queue == 0      # swinging open
+        assert -.47 < left < 0 < right < .47 and left == pytest.approx(-right) and queue == 0      # swinging open
         left, right, queue = fry(0, 19, 0, 4)
-        assert -.25 < left < 0 < right < .25 and queue == 0                                         # swinging shut
+        assert -.47 < left < 0 < right < .47 and queue == 0                                         # swinging shut
     finally:
         host.close()
 

@@ -133,6 +133,18 @@ for name,(m,at,cell) in town.models.items():
         mesh.materials.append(houses)
     uv=mesh.uv_layers.new(name='UVMap')
     for poly,color in zip(mesh.polygons,m.colors):
+        if color in house_textures.SIGN_KEYS:
+            poly.material_index=1
+            points=[mesh.vertices[mesh.loops[i].vertex_index].co for i in poly.loop_indices]
+            xs=[p.x for p in points]; zs=[p.z for p in points]
+            for i,p in zip(poly.loop_indices,points):
+                u=(p.x-min(xs))/max(.0001,max(xs)-min(xs))
+                v=(p.z-min(zs))/max(.0001,max(zs)-min(zs))
+                if color in ('fry_sizes','fry_sauces'):
+                    u=1-u  # these inner shutter faces look toward +Y before opening
+                a,b=house_textures.uv(color,u,v)
+                uv.data[i].uv=(a,1-b)
+            continue
         if color in HOUSE_KEYS:
             poly.material_index=1
             for i,(atlas_u,atlas_v) in house_uv(mesh,poly,color):

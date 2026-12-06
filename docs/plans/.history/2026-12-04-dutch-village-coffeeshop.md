@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/205ee2d2f) | Dutch village: the fry shop moves into front-row house 5; a low canal pass looks in |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/1b0b408f0) | Dutch village: no terrace at De Dampkring; the fry stall keeps Vleminckx's hours, doors animated |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/cad58185c) | Dutch village: De Dampkring's upper floors from photos; fry stall rebuilt after Vleminckx |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/edcf949be) | Dutch village coffeeshop: plinth a third as tall; the arched panels carry Dampkring's silver medallion, not a cross |
@@ -9,6 +10,11 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/48cfb18d2) | Plan: coffeeshop for the Dutch village |
 
 <!--history-meta v1
+205ee2d2f	author	Will Norris
+205ee2d2f	added	4
+205ee2d2f	deleted	0
+205ee2d2f	files	1
+205ee2d2f	body	Vleminckx becomes the ground floor of front-row house 5 (x 2.49), across the town hall from De Dampkring: open\nshopfront shell with server, fryers and menu, brick and white windows above. Doors open onto the quay; the queue\nlines up beside them. The square's hut is gone (cheese table and bike restored), the east lamp post moves beside the\ntown hall. New Journey knot over the canal looks in under the awning (clearance 1.22 m). Tests pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPTmDuCvsKt53Tizao
 1b0b408f0	author	Will Norris
 1b0b408f0	added	89
 1b0b408f0	deleted	0

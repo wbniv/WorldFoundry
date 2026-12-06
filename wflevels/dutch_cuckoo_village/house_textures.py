@@ -13,7 +13,8 @@ TEXTURES = [('w_red', 'wall-brick-red'), ('w_rose', 'wall-brick-rose'), ('w_umbe
             ('w_yellow', 'wall-brick-yellow'), ('w_dark', 'wall-brick-dark'), ('w_cream', 'wall-plaster-cream'),
             ('r_orange', 'roof-pantile-orange'), ('r_black', 'roof-pantile-black'), ('r_slate', 'roof-slate-blue'),
             ('r_grey', 'roof-slate-grey')]
-KEYS = [k for k, _ in TEXTURES]
+SIGN_KEYS = ['fry_sign', 'fry_sizes', 'fry_sauces', 'fry_hours']
+KEYS = [k for k, _ in TEXTURES] + SIGN_KEYS
 WALLS = KEYS[:6]
 ROOFS = KEYS[6:]
 GRID, TILE = 4, 256
@@ -45,6 +46,8 @@ def build_atlas(source):
         else:
             tile = tile.resize((TILE, TILE), Image.LANCZOS)
         atlas.paste(tile, ((i % GRID) * TILE, (i // GRID) * TILE))
+    from fry_signage import paint_signage
+    paint_signage(atlas)
     atlas.save(ATLAS, optimize=True)
     print(f'{ATLAS.name}: {len(TEXTURES)} textures')
 

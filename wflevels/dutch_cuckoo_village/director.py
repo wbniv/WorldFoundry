@@ -158,14 +158,14 @@ def script(ix,fields):
         stagger=(i*5%8)*7.5
         out.append(f' cv-s cv@ {1050+stagger} >= cv-s cv@ {330+stagger} < + quay-lights & if 1 else 0 then {200+i} cv!')
     # The fry stall keeps Vleminckx's hours: open 11:00, closed 19:00 (20:00 on Thursdays). WALL_DAY counts days from
-    # 2000-01-01, a Saturday, so (day + 5) mod 7 is the weekday with Monday 0 and Thursday 3. The doors swing a quarter
-    # turn about their hinges, eased over 6 s (0.1 minute), and the queue shows while they are more than half open.
+    # 2000-01-01, a Saturday, so (day + 5) mod 7 is the weekday with Monday 0 and Thursday 3. The doors swing almost half a
+    # turn (169.2 degrees) about their hinges, eased over 6 s (0.1 minute), and the queue shows while they are more than half open.
     out+=[' ;',': fry-hours',
           f' INDEXOF_WALL_DAY cv@ 5 + 7 cv-mod 3 = if {FRIET_CLOSE[1]} else {FRIET_CLOSE[0]} then cv-w cv!',
           ' cv-hr cv@ 60 * cv-mi cv@ + cv-sc cv@ 60 / + cv-s cv!',
           f' cv-s cv@ {FRIET_OPEN} - .1 / cv-sm 1 cv-s cv@ cv-w cv@ - .1 / cv-sm - * cv-f cv!',
-          f' cv-f cv@ -.25 * {ix["FryDoorL"]} cv-wc',
-          f' cv-f cv@ .25 * {ix["FryDoorR"]} cv-wc',
+          f' cv-f cv@ -.47 * {ix["FryDoorL"]} cv-wc',
+          f' cv-f cv@ .47 * {ix["FryDoorR"]} cv-wc',
           f' cv-f cv@ .5 > if 1 else 0 then {FRY_QUEUE_VIS} cv! ;',
           ': quay-tick',
           ' INDEXOF_WALL_SECOND cv@ cv-sc cv! INDEXOF_WALL_MINUTE cv@ cv-mi cv! INDEXOF_WALL_HOUR cv@ cv-hr cv!',
