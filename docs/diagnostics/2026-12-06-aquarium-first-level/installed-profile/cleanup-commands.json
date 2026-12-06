@@ -1,0 +1,29 @@
+[
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796572028.8023896,
+    "end": 1796572029.1252334,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n com.google.android.apps.tv.launcherx/.home.HomeActivity"
+    ],
+    "start": 1796572029.1277988,
+    "end": 1796572029.6188245,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796572029.621477,
+    "end": 1796572029.8672109,
+    "returncode": 0
+  }
+]

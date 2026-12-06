@@ -1,0 +1,43 @@
+[1/5] iffcomp-rs  aquarium.lev  →  aquarium.lev.bin
+[2/5] levcomp-rs  aquarium.lev.bin  →  aquarium.lvl + asset.inc + aquarium.iff.txt + aquarium.ini
+levcomp v0.1.0
+  input : aquarium.lev.bin
+  .lc   : /home/will/WorldFoundry-wbniv/wfsource/source/oas/objects.lc
+  output: aquarium.lvl
+  oad   : /home/will/WorldFoundry-wbniv/wfsource/source/oas
+  meshes: .
+  parsed 33 objects
+  loaded 57 classes
+  loaded OAD schemas
+  mesh bbox for clownfish_hull.iff: [-20841, -6531, -11841, 23683, 6531, 12789]
+  mesh bbox for clownfish_body.iff: [-20841, -6531, -11841, 23683, 6531, 12789]
+  mesh bbox for clownfish_tail.iff: [-13736, -360, -10894, 1657, 360, 10894]
+  mesh bbox for clownfish_dorsal.iff: [-12315, -360, 0, 8526, 360, 10420]
+  mesh bbox for clownfish_pec_near.iff: [-7578, -288, -4026, 2842, 288, 710]
+  mesh bbox for clownfish_pec_far.iff: [-7578, -288, -4026, 2842, 288, 710]
+  mesh bbox for tank_shell.iff: [-399507, -108199, 0, 399507, 108199, 349569]
+  mesh bbox for tank_front_collider.iff: [-391184, -108199, 8323, 391184, -99876, 349569]
+  mesh bbox for tank_rim.iff: [-403669, -112361, 341245, 403669, 112361, 353730]
+  mesh bbox for sand.iff: [-390851, -99543, 8655, 390851, 99543, 41615]
+  mesh bbox for rock.iff: [-50662, -38015, 0, 48551, 34842, 36044]
+  mesh bbox for anemone.iff: [-32768, -32768, 0, 32768, 32768, 49807]
+  mesh bbox for anemone_tent_back_l.iff: [-85781, -6474, -5982, 3639, 6474, 57523]
+  mesh bbox for anemone_tent_back_c.iff: [-44116, -6309, -1059, 46854, 6309, 77510]
+  mesh bbox for anemone_tent_back_r.iff: [-3213, -6513, -2302, 85440, 6513, 56045]
+  mesh bbox for anemone_tent_front_l.iff: [-71201, -6423, -2265, 5050, 6423, 60240]
+  mesh bbox for anemone_tent_front_c.iff: [-23175, -6511, -478, 22616, 6511, 78730]
+  mesh bbox for anemone_tent_front_r.iff: [-5065, -6343, -2266, 79621, 6343, 67829]
+  mesh bbox for stand.iff: [-412614, -121307, -589824, 412614, 121307, -655]
+  mesh bbox for room_backdrop.iff: [-1310720, 262144, -589824, 1310720, 262144, 1048576]
+  editable objects: 1 (Level Settings)
+  wrote 80504 bytes
+  wrote asset.inc
+  wrote aquarium.iff.txt
+  wrote aquarium.ini
+[3/5] textile-rs  -ini=aquarium.ini  →  palN.tga / RoomN.{tga,ruv,cyc} / Perm.{tga,ruv,cyc}
+[4/5] iffcomp-rs  aquarium.iff.txt  →  /tmp/aquarium-first-level/aquarium.iff
+
+✓ built /tmp/aquarium-first-level/aquarium.iff (186368 bytes)
+
+[5/5] iffcomp-rs  aquarium-standalone.iff.txt  →  ../aquarium-standalone.iff
+✓ built /tmp/aquarium-first-level/aquarium-standalone.iff (190464 bytes)

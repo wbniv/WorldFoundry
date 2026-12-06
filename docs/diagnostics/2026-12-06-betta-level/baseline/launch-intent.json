@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "intent": {
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "aquarium_betta"
+    }
+  },
+  "outcome": "resolved",
+  "resolve": {
+    "command": [
+      "cmd",
+      "package",
+      "resolve-activity",
+      "--brief",
+      "-n",
+      "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity"
+    ],
+    "output_tail": "priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false\norg.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity\n",
+    "component": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity"
+  },
+  "activity": "org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity",
+  "dispatch": "answered",
+  "output_tail": "Starting: Intent { cmp=org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity\nTotalTime: 843\nWaitTime: 858\nComplete\n",
+  "foreground_verified": true
+}

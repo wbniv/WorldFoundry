@@ -99,7 +99,7 @@ if SCHOOL_BENCH:
 SCHOOL_IDLE   = os.environ.get('AQUARIUM_SCHOOL_IDLE') in ('1', 'hide')     # a cost probe: the followers exist (82 actors) but nothing moves them
 LEVEL_NAME    = ('aquarium_bench' if SCHOOL_BENCH else 'aquarium_probe' if SCHOOL_IDLE else
                  SCHOOL_TANKS[TANK][1] if PLAYER_SCHOOL else 'aquarium' if PROFILE == 'keyboard' else 'aquarium_touch')
-OUT_DIR       = SCRIPT_DIR if LEVEL_NAME == 'aquarium' else os.path.join(REPO, 'wflevels', LEVEL_NAME)
+OUT_DIR       = os.environ.get('AQUARIUM_OUT_DIR') or (SCRIPT_DIR if LEVEL_NAME == 'aquarium' else os.path.join(REPO, 'wflevels', LEVEL_NAME))
 OUT_LEV       = os.path.join(OUT_DIR, LEVEL_NAME + '.lev')
 SWIM_FTH      = os.path.join(SCRIPT_DIR, 'aquarium_swim.fth')
 # Runtime actor index = position in the exporter's list + 1 (condo § 9c; measured by the idle
@@ -874,6 +874,8 @@ elif TANK in ('', 'clownfish', 'tiger_barbs'):
     settings['wf_Model Type'] = 'None'
     settings['wf_Mobility'] = 'Anchored'
     settings['wf_Mass'] = 0.0
+    if TANK in ('', 'clownfish'):
+        settings['wf_Show framerate'] = 1  # visible while comparing this tank's performance
     settings.location = director.location
 
 wf_objects = [o for o in scene.objects if o.get('wf_schema_path')]

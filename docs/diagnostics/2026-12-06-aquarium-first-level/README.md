@@ -1,0 +1,31 @@
+# Clownfish and Sea Anemone: first level audit
+
+2026-12-06. This is a partial investigation, not a completed device comparison.
+
+The active `aquarium/asset.inc` names 20 meshes; a byte scan of those files found no image filenames. The existing generated PERM and room atlases are both 4 × 16 pixels. This suggests a colour-only scene, but does not establish material eligibility or runtime allocations. The source `aquarium.lev` SHA-256 is `779b99f40e0568b7472e67b6729730bf064cd5e43c602e0375319d5382a641ed`; its source references `DELTA_TIME` and contains a `LevelSettings` object.
+
+A copy of the level was compiled under `/tmp/aquarium-first-level`, preserving the working checkout. The current main-checkout Textile built separate 4 × 16 PERM and room pages; the production worktree's existing Textile (`39cd69cbcc4889c7a1ebb1b8fd41b5d5b19800cd386b3110264fc8bd42b0a899`) recooked that copy to a 4 × 16 PERM page and an empty 0 × 0 room page. The resulting standalone IFF SHA-256 is `7f84a88078a1435c44128f30250fecb0759327070463c14823b0ab40a8f5deb3`. The production desktop engine loaded the candidate and ran for 20 seconds until the test timeout; [log](perm-desktop.log). This is a smoke test: it does not verify appearance, restoration after context loss, allocation on Chromecast, or settings pause.
+
+A locally built release Aquarium APK was repackaged with a one-level baseline bundle and manifest (SHA-256 `62c08be10747f24457760eb6a124c10b2a872aa2dce829f3d75386b11cb35d9a`; frozen at `build/coordinator-artifacts/aquarium-first-level-single.apk`). It uses the current main-checkout engine and the two-page scratch cook, not the one-page candidate. An earlier profile submission with `SCENE=clownfish` was rejected before job creation because the coordinator's current Aquarium application is a screensaver and has no registered named scenes. The single-level bundle avoids relying on that selector, but has not been run on a device. Before a benchmark, establish an exact restoration APK and use a coordinator-owned session. Build a comparable production-engine candidate with the same camera, normal defaults and assets; do not claim a live-switch comparison for permanent page allocation without a suitable control.
+
+## Installed-build baseline on cast1
+
+Coordinator job J‑7050d19f310f launched the installed app with the explicit `aquarium` level ID. After a 30-second warmup, the 30-second window presented **29.97 FPS**, with a weakest five-second window of **30.0 FPS** and no reported sampling gaps. The 59.94 Hz display showed 899 successive two-refresh intervals. The screenshot confirms the clownfish scene. The whole-app Android memory snapshot was **20,988 KiB GL mtrack**, **68,697 KiB PSS** and **119,396 KiB RSS**; these are snapshots, not peaks or physical VRAM capacity. Evidence: [receipt](clownfish-profile/receipt.json), [summary](clownfish-profile/run-1/summary.json), [screenshot](clownfish-profile/run-1/idle.png), [memory](clownfish-profile/run-1/meminfo.txt), [presentation timestamps](clownfish-profile/run-1/presents-ns.json).
+
+An earlier installed-app run J‑26e1af486d62 measured the chooser, not the tank; its 58.91 FPS is not a level result. The first rejected attempt J‑a1fe572a2ceb used a producer-default APK with a different package and caused coordinator recovery; automatic readd J‑3faa2381072c completed and restored device health. No app installation was performed in the successful installed-app baseline. The baseline is not a matched on/off test, and its APK version has not been identified with a local hash.
+
+## FPS setting
+
+The clownfish authoring source now explicitly enables `Show framerate`. A pinned Blender scratch export of the canonical keyboard level and the touch-profile level both include `Show framerate = 1`; the canonical `.lev` was updated with that export. The canonical level was compiled in scratch, without replacing the checkout's already-modified generated binaries. `tests/test_aquarium_level.py` and `tests/test_coordinator_consumer.py` passed (40 tests). The shipped screensaver bundle still needs a rebuild and a device check.
+
+To profile the currently installed app without a producer-supplied APK, the local task wrapper accepts `WF_CC_USE_INSTALLED=1`. A single-level intent (`org.worldfoundry.screensaver.LEVEL = aquarium`) selects the correct tank without modifying its saved selection.
+
+## One-page screensaver candidate
+
+A scratch screensaver export was built from the revised level and the normal screensaver driver. The existing production Textile packed its texture into a 4 × 16 PERM page with a 0 × 0 room page. The candidate standalone IFF SHA-256 is `1bf49c1aa10b5d9afd375a25c4ad7788251c6f921c29241a875f40454c54dafb`. The production desktop engine displayed the scene and its FPS overlay in [this capture](screenshot.png); [engine log](engine.log). This demonstrates a desktop render, not device acceptance, measured device allocation, a live allocation switch, context restoration or settings-pause verification. The candidate has not replaced an installed APK or any pre-existing modified level bundles.
+
+## Desktop settings pause and resume
+
+In the scratch one-page screensaver running on the production desktop engine, holding A opened [the settings form](pause1.png), which shows `Show framerate: On`. The debug bridge sampled the Player's level-time mailbox and XYZ position; the [recorded samples](pause-values.json) show level time and position unchanged throughout a five-second open-form window (5.973401 seconds throughout), then advancing to 7.836111 seconds after Backspace closed the form and approximately two seconds of resumed execution. The test script is [pause-values.py](pause-values.py). This is a desktop check with a short visit; Chromecast settings UI, long visits and lifecycle cases remain unverified.
+
+The canonical clownfish generator describes its normal appearance as flat colours and defaults to the untextured clownfish asset; the texture-loading branch is for optional follower assets and other tanks. The active mesh scan and 4 × 16 colour atlas support treating **mipmapping as not applicable to this default scene**, pending runtime/material verification. Do not invent an off/on speedup or a comparison setting for an absent feature.

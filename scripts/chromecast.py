@@ -10,7 +10,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def prepare_task_defaults(operation):
-    if operation not in {'submit','check','profile','record'} or os.environ.get('WF_CC_APK_ARGS'):
+    if (operation not in {'submit','check','profile','record'} or os.environ.get('WF_CC_APK_ARGS')
+            or os.environ.get('WF_CC_USE_INSTALLED') == '1'):
         return
     workflow=os.environ.get('WF_CC_WORKFLOW') or ('check' if operation=='submit' else operation)
     request={'workflow':workflow,'app':os.environ.get('WF_CC_APP') or 'aquarium',

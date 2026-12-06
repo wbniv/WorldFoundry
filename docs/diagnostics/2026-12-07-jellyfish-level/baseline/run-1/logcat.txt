@@ -1,0 +1,259 @@
+--------- beginning of main
+12-07 00:06:12.908 13983 13983 I y.game.aquarium: Using CollectorTypeCMC GC.
+12-07 00:06:12.958 13983 13983 E y.game.aquarium: Not starting debugger since process cannot load the jdwp agent.
+12-07 00:06:13.022 13983 13983 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10132; state: ENABLED
+12-07 00:06:13.023 13983 13983 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10132; state: ENABLED
+12-07 00:06:13.097 13983 13983 D nativeloader: Configuring clns-4 for other apk /data/app/~~XIdOcxd-YRSIoVmbRdS3eA==/org.worldfoundry.game.aquarium-_LS0_PYSCx84tpCDyJPAig==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~XIdOcxd-YRSIoVmbRdS3eA==/org.worldfoundry.game.aquarium-_LS0_PYSCx84tpCDyJPAig==/lib/arm:/data/app/~~XIdOcxd-YRSIoVmbRdS3eA==/org.worldfoundry.game.aquarium-_LS0_PYSCx84tpCDyJPAig==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/org.worldfoundry.game.aquarium
+12-07 00:06:13.143 13983 13983 V GraphicsEnvironment: Currently set values for:
+12-07 00:06:13.145 13983 13983 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 00:06:13.145 13983 13983 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 00:06:13.146 13983 13983 V GraphicsEnvironment: ANGLE GameManagerService for org.worldfoundry.game.aquarium: false
+12-07 00:06:13.146 13983 13983 V GraphicsEnvironment: org.worldfoundry.game.aquarium is not listed in per-application setting
+12-07 00:06:13.147 13983 13983 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 00:06:13.341 13983 13983 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10132; state: DISABLED
+12-07 00:06:13.359 13983 13983 W OpenGLRenderer: Unknown dataspace 0
+12-07 00:06:13.401 13983 14008 W libc    : Access denied finding property "vendor.mali.platform.config"
+12-07 00:06:13.408 13983 14008 I mali    : Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-07 00:06:13.408 13983 14008 W libc    : Access denied finding property "vendor.mali.debug.config"
+12-07 00:06:13.412 13983 14008 W libc    : Access denied finding property "vendor.mali.base_max_nr_instances"
+12-07 00:06:13.414 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_unnamed"
+12-07 00:06:13.415 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_default_heap"
+12-07 00:06:13.415 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_base_internal"
+12-07 00:06:13.415 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_framepool"
+12-07 00:06:13.415 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_tiler"
+12-07 00:06:13.416 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_program"
+12-07 00:06:13.416 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_egl_color_plane"
+12-07 00:06:13.416 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_egl_color_plane_imported"
+12-07 00:06:13.416 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vao"
+12-07 00:06:13.416 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_img"
+12-07 00:06:13.417 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_internal_surface"
+12-07 00:06:13.417 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_buf"
+12-07 00:06:13.417 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_crc"
+12-07 00:06:13.417 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_hmem"
+12-07 00:06:13.417 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_rsd"
+12-07 00:06:13.417 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_mbs2"
+12-07 00:06:13.418 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_static"
+12-07 00:06:13.418 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_hmem"
+12-07 00:06:13.418 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_sample_pos"
+12-07 00:06:13.418 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_discard"
+12-07 00:06:13.418 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_tess_geom"
+12-07 00:06:13.419 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cobj_hmem"
+12-07 00:06:13.419 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_hmem"
+12-07 00:06:13.419 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_prof_dump"
+12-07 00:06:13.419 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cblend_hmem"
+12-07 00:06:13.419 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_hmem"
+12-07 00:06:13.419 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_query"
+12-07 00:06:13.420 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_query_host"
+12-07 00:06:13.420 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_multiview"
+12-07 00:06:13.420 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cdeps_hmem"
+12-07 00:06:13.420 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_suballoc"
+12-07 00:06:13.420 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_hoard"
+12-07 00:06:13.420 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_registry"
+12-07 00:06:13.421 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_payload"
+12-07 00:06:13.421 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_wlm_tls"
+12-07 00:06:13.421 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_hmem"
+12-07 00:06:13.421 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_svm"
+12-07 00:06:13.421 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_protected"
+12-07 00:06:13.421 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cinstr"
+12-07 00:06:13.422 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_cpu_uncached"
+12-07 00:06:13.422 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_cpu_cached"
+12-07 00:06:13.422 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_transient"
+12-07 00:06:13.422 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_protected"
+12-07 00:06:13.422 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_external"
+12-07 00:06:13.422 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_external_swapchain"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_tls"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_host"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_protected"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_transient"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_descriptor_pool"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator_host"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator_protected"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_host"
+12-07 00:06:13.423 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_device"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_device_transient"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vk_bound_buffer"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vk_bound_image"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_signal"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_flush_chain"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_metadata_list"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_jit"
+12-07 00:06:13.424 13983 14008 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_mmu"
+12-07 00:06:13.425 13983 14008 W libc    : Access denied finding property "vendor.mali.osu_protected_memory_heap_name"
+12-07 00:06:13.425 13983 14008 W libc    : Access denied finding property "vendor.mali.osu_ion_protected_memory_heap_name"
+12-07 00:06:13.425 13983 14008 W libc    : Access denied finding property "vendor.mali.platform_agt_frequency_khz"
+12-07 00:06:13.425 13983 14008 W libc    : Access denied finding property "vendor.mali.hal_dump_dir"
+12-07 00:06:13.425 13983 14008 W libc    : Access denied finding property "vendor.mali.platform.config"
+12-07 00:06:13.426 13983 14008 I mali    : Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-07 00:06:13.426 13983 14008 W libc    : Access denied finding property "vendor.mali.debug.config"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.hal_format"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.recordable"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.dataspaces_to_exclude"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.hal_format"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.recordable"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.dataspaces_to_exclude"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.hal_format"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.recordable"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.dataspaces_to_exclude"
+12-07 00:06:13.437 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.hal_format"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.recordable"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.dataspaces_to_exclude"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.hal_format"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.recordable"
+12-07 00:06:13.438 13983 13983 I TankPlayer: surface actual=1920x1080
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.dataspaces_to_exclude"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.hal_format"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.recordable"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.dataspaces_to_exclude"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.hal_format"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.recordable"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.dataspaces_to_exclude"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.hal_format"
+12-07 00:06:13.438 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.recordable"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.dataspaces_to_exclude"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.hal_format"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.recordable"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.dataspaces_to_exclude"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.hal_format"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.recordable"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.dataspaces_to_exclude"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.hal_format"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.recordable"
+12-07 00:06:13.439 13983 14008 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.dataspaces_to_exclude"
+12-07 00:06:13.452 13983 14027 I wf_dream: start level 3
+12-07 00:06:13.455 13983 14029 I wf_dream: 
+12-07 00:06:13.455 13983 14029 I wf_dream: === wf_dream start level 3 of 12 ===
+12-07 00:06:13.476 13983 14027 I wf_game : EGL surface ready: 1920x1080 (context reused)
+12-07 00:06:13.495 13983 14027 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-07 00:06:13.497 13983 14027 I AudioStreamBuilder: rate   =      0, channels  = 0, channelMask = 0, format   = 5, sharing = SH, dir = OUTPUT
+12-07 00:06:13.497 13983 14027 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-07 00:06:13.497 13983 14027 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-07 00:06:13.497 13983 14027 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-07 00:06:13.510 13983 14027 D y.game.aquarium: PlayerBase::PlayerBase()
+12-07 00:06:13.527 13983 14008 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-07 00:06:13.584 13983 14027 D AudioStreamInternal_Client: configureDataInformation() original HW burst = 384, minMicros = 1000 => SW burst = 384
+12-07 00:06:13.584 13983 14027 D IsochronousClockModel: setFramesPerBurst() - mFramesPerBurst = 384 - mBurstPeriodNanos = 8000000
+12-07 00:06:13.584 13983 14027 D AAudioStream: setState(s#1) from 0 to 2
+12-07 00:06:13.584 13983 14027 I AAudioFlowGraph: configure() source format = 0x00000005, channels = 2, sink format = 0x00000005, channels = 2, useMonoBlend = 0, audioBalance = 0.000000, isExclusive 0
+12-07 00:06:13.590 13983 14027 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-07 00:06:13.591 13983 14027 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-07 00:06:13.591 13983 14027 D AAudioStream: setState(s#1) from 2 to 3
+12-07 00:06:13.629 13983 14027 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-07 00:06:13.636 13983 14039 D AudioStreamInternalPlay_Client: callbackLoop() entering >>>>>>>>>>>>>>>
+12-07 00:06:13.637 13983 14039 D AudioStreamInternal_Client: onEventFromServer - got AAUDIO_SERVICE_EVENT_STARTED
+12-07 00:06:13.637 13983 14039 D AAudioStream: setState(s#1) from 3 to 4
+12-07 00:06:13.638 13983 14029 I wf_dream: audio: miniaudio v0.11.25 ready
+12-07 00:06:14.114 13983 14029 I wf_dream: UI_FONT 1024x2048 atlas, 2770432 bytes
+12-07 00:06:14.114 13983 14029 I wf_dream: jolt: RegisterDefaultAllocator
+12-07 00:06:14.114 13983 14029 I wf_dream: jolt: Factory
+12-07 00:06:14.114 13983 14029 I wf_dream: jolt: RegisterTypes
+12-07 00:06:14.118 13983 14029 I wf_dream: jolt: RunSelftest
+12-07 00:06:14.126 13983 14029 I wf_dream: jolt: selftest ok (sphere fell to z=5.098)
+12-07 00:06:14.126 13983 14029 I wf_dream: jolt: backend init
+12-07 00:06:14.127 13983 14029 I wf_dream: jolt: init complete
+12-07 00:06:14.144 13983 14029 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:06:14.144 13983 14029 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:06:14.154 13983 14029 I wf_dream: Level::Level: leveldata= 0xe50e2a38, object count  = 82
+12-07 00:06:14.154 13983 14029 I wf_dream: PixelMap::Load: this = 0xe3dc3b90
+12-07 00:06:14.155 13983 14029 I wf_dream: PixelMap::Load: this = 0xe3dc3bb8
+12-07 00:06:14.356 13983 14029 I wf_dream: [Actor] idx=2 class=23 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=3 class=13 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: this = 0xe3dc7018,setting _memory to 0xe3dc6be8
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=4 class=20 commonOff=32036 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=6 class=11 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=7 class=16 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=8 class=3 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=9 class=22 commonOff=32776 NumberOfLocalMailboxes=6
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=10 class=7 commonOff=33084 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=11 class=7 commonOff=33284 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=12 class=7 commonOff=33328 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=13 class=7 commonOff=33528 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=14 class=7 commonOff=33572 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=15 class=7 commonOff=33772 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=16 class=7 commonOff=33816 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=17 class=7 commonOff=34016 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=18 class=7 commonOff=34060 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=19 class=7 commonOff=34260 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=20 class=7 commonOff=34304 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=21 class=7 commonOff=34504 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=22 class=7 commonOff=34548 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=23 class=7 commonOff=34748 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=24 class=7 commonOff=34948 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=25 class=7 commonOff=35148 NumberOfLocalMailboxes=0
+12-07 00:06:14.357 13983 14029 I wf_dream: [Actor] idx=26 class=7 commonOff=35348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=27 class=7 commonOff=35548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=28 class=7 commonOff=35748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=29 class=7 commonOff=35948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=30 class=7 commonOff=36148 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=31 class=7 commonOff=36348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=32 class=7 commonOff=36548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=33 class=7 commonOff=36748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=34 class=7 commonOff=36948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=35 class=7 commonOff=37148 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=36 class=7 commonOff=37348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=37 class=7 commonOff=37548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=38 class=7 commonOff=37748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=39 class=7 commonOff=37948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=40 class=7 commonOff=38148 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=41 class=7 commonOff=38348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=42 class=7 commonOff=38548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=43 class=7 commonOff=38748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=44 class=7 commonOff=38948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=45 class=7 commonOff=39148 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=46 class=7 commonOff=39348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=47 class=7 commonOff=39548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=48 class=7 commonOff=39748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=49 class=7 commonOff=39948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=50 class=7 commonOff=40148 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=51 class=7 commonOff=40348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=52 class=7 commonOff=40548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=53 class=7 commonOff=40748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=54 class=7 commonOff=40948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=55 class=7 commonOff=41148 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=56 class=7 commonOff=41348 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=57 class=7 commonOff=41548 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=58 class=7 commonOff=41748 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=59 class=7 commonOff=41948 NumberOfLocalMailboxes=0
+12-07 00:06:14.358 13983 14029 I wf_dream: [Actor] idx=60 class=7 commonOff=42148 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=61 class=7 commonOff=42348 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=62 class=7 commonOff=42548 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=63 class=7 commonOff=42748 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=64 class=7 commonOff=42948 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=65 class=7 commonOff=43148 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=66 class=7 commonOff=43348 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=67 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=68 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=69 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=70 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=71 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=72 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=73 class=7 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=74 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=75 class=7 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.359 13983 14029 I wf_dream: [Actor] idx=76 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.360 13983 14029 I wf_dream: [Actor] idx=77 class=5 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.360 13983 14029 I wf_dream: [Actor] idx=78 class=23 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.360 13983 14029 I wf_dream: [Actor] idx=79 class=3 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.360 13983 14029 I wf_dream: [Actor] idx=80 class=16 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.363 13983 14029 I wf_dream: [Actor] idx=81 class=30 commonOff=31324 NumberOfLocalMailboxes=0
+12-07 00:06:14.363 13983 14029 I wf_dream: ROOM-RENDER scope=all-active source=default
+12-07 00:06:14.364 13983 14029 I wf_dream: PixelMap::Load: this = 0xe3dc3be0
+12-07 00:06:14.364 13983 14029 I wf_dream: PixelMap::Load: this = 0xe3dc3c08
+12-07 00:06:14.411 13983 14027 I wf_dream: PERM_POOL used_bytes=58160 total_bytes=1000000 free_bytes=941840
+12-07 00:06:14.412 13983 14029 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:06:14.412 13983 14029 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: MusicPlayer — soundfont not found: florestan-subset.sf2
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+12-07 00:06:14.412 13983 14029 I wf_dream: audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+12-07 00:06:14.492 13983 14029 I wf_dream: delta too large: 0.3648376465
+12-07 00:06:14.492 13983 14029 I wf_dream: timeofday:1796576774:492348
+12-07 00:06:14.493 13983 14029 I wf_dream: lasttimeofday: 1796576774:127496
+12-07 00:06:14.493 13983 14029 I wf_dream: deltatime:0:364852
+12-07 00:06:14.493 13983 14029 I wf_dream: delta: 0.3648376465
+12-07 00:06:14.498 13983 14029 I wf_dream: VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1920x1080 viewport=0,0,1920x1080 pillarbox=0 source=default

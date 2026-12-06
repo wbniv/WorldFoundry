@@ -25,6 +25,8 @@ from temple import COLORS as TEMPLE_COLORS, pavilion
 LEVEL=sys.argv[sys.argv.index('--')+1]
 assert LEVEL in ('aquarium_betta','aquarium_jellyfish','aquarium_lionfish','aquarium_plants','aquarium_arowana','planted_tank_screensaver')
 HERE=REPO/'wflevels'/LEVEL
+OUT=Path(os.environ.get('TANK_OUT_DIR',str(HERE)))
+OUT.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('tank_config',HERE/'config.py')
 C=importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 # Plants-only variants (the Planted Tank screensaver) set ANIMALS=False: no urchin, goby,
@@ -90,7 +92,7 @@ def material(key):
             mt['wf_texture_palette']=True
             mt['wf_palette_texture']='lionfish_'+('body' if key=='body' else 'fins')+'.tga'
             tex=mt.node_tree.nodes.new('ShaderNodeTexImage')
-            tex.image=bpy.data.images.load(str(HERE/mt['wf_palette_texture']),check_existing=True)
+            tex.image=bpy.data.images.load(str(OUT/mt['wf_palette_texture']),check_existing=True)
             mt.node_tree.links.new(tex.outputs['Color'],mt.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
             if key=='fin':mt['wf_opacity']=.55;mt['wf_double_sided']=True
         if key.startswith(('betta_mem' ,'betta_ray','betta_margin')):mt['wf_prelit']=True
@@ -206,7 +208,7 @@ if FEEDING:
     meshes,offsets=feeding_models()
 if LION_RIG:
     import lionfish_model
-    lionfish_model.write_textures(HERE)
+    lionfish_model.write_textures(OUT)
     COLORS.update(body=(1,1,1),fin=(1,1,1),eye=(.009,.015,.017),mouth=(.009,.015,.017))
     meshes,offsets=[lionfish_model.geometry()],[(0,0,0)]
 data=[blender_mesh(m) for m in meshes]
@@ -305,7 +307,7 @@ if C.KIND=='plants' and ANIMALS:
 
 if FEEDING:
     import goldfish
-    prey_mesh=goldfish.blender_mesh(bpy,HERE)
+    prey_mesh=goldfish.blender_mesh(bpy,OUT)
     for k in range(3):
         prey=actor(f'goldfish-{k}',prey_mesh,(0,0,3.65),mesh_name='goldfish')
         prey['wf_Visibility Mailbox']=goldfish.BASE+goldfish.STRIDE*k
@@ -405,6 +407,8 @@ if C.KIND in ('plants','jellyfish'):
     settings['wf_Model Type']='None'
     settings['wf_Mobility']='Anchored'
     settings['wf_Mass']=0.0
+    if C.KIND=='jellyfish':
+        settings['wf_Show framerate']=1
     box_fields(settings,(-.1,-.1,-.1,.1,.1,.1))
     box_fields(settings,(-.1,-.1,-.1,.1,.1,.1))
     normalized=json.loads(subprocess.check_output([str(REPO/'wftools/wf_attr_edit/target/release/catalog'),settings['wf_schema_path']],text=True))
@@ -413,9 +417,10 @@ if C.KIND in ('plants','jellyfish'):
 if C.KIND in ('betta','lionfish'):
     settings=bpy.data.objects.new('LevelSettings',None)
     bpy.context.scene.collection.objects.link(settings)
-    settings['wf_schema_path']=str(OAD/'levelsettings.oad')
+    settings['wf_schema_path']=str(REPO/'wfsource/source/oas'/'levelsettings.oad')
     settings['wf_Model Type']='None'
     settings['wf_Mass']=0.0
+    settings['wf_Show framerate']=1
 
 objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices={o.name:i+1 for i,o in enumerate(objects)}
@@ -610,7 +615,7 @@ bpy.data.objects['Director']['wf_Script']=header+core+pose+setup+feeding+tick+'\
 if C.KIND=='arowana':
     player['wf_Script'],bpy.data.objects['Director']['wf_Script'],ar_values=arowana.scripts(indices,[m.name for m in meshes],offsets,PROFILE,C)
     mailboxes={n:v for n,v in ar_values.items() if 700<=v<800}
-(HERE/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,title=C.TITLE,kind=C.KIND,count=COUNT,
+(OUT/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,title=C.TITLE,kind=C.KIND,count=COUNT,
     profile=PROFILE,indices=indices,mailboxes=mailboxes,parts=[m.name for m in meshes],offsets=offsets,
     urchin_contacts=(dict(phase=3,scratch=[800,839],slots=[840,967],stride=16,distance_scale=1024,feet=[dict(actor=indices[obj.name],slot=k,offset=list(offset),support_limit=.017+.0014*k) for k,(obj,offset) in enumerate(urchin_feet)]) if C.KIND=='plants' and ANIMALS else None),
     urchin_spines=(dict(slots=[1000,1095],stride=12,scratch=[1100,1111],spines=[dict(actor=indices[obj.name],slot=k,source_index=index,root=list(offset),rest=[rest_b,rest_c],wait=4.1+k*.41,sign=1 if k%2==0 else -1,length=spine_specs()[index]['length']) for k,(obj,index,offset,rest_b,rest_c) in enumerate(urchin_spines)]) if C.KIND=='plants' and ANIMALS else None),
@@ -650,4 +655,4 @@ if C.KIND=='arowana':
               'auto_release':({'enabled':os.environ.get('LIONFISH_AUTO_GOLDFISH','1')!='0',
                                'mailboxes':goldfish.AUTO_MAILBOXES,'tuning':goldfish.AUTO_TUNING})} if FEEDING else None)),indent=2)+'\n')
 print(f'[{LEVEL}] {COUNT} animals; {len(objects)} actors; profile={PROFILE}')
-bpy.ops.wf.export_level(filepath=str(HERE/(LEVEL+'.lev')))
+bpy.ops.wf.export_level(filepath=str(OUT/(LEVEL+'.lev')))

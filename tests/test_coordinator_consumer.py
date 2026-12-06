@@ -13,7 +13,7 @@ def producer(tmp_path,monkeypatch):
     spec=importlib.util.spec_from_file_location('chromecast_producer',ROOT/'scripts/chromecast.py')
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     monkeypatch.setattr(module,'ROOT',tmp_path)
-    for key in ('WF_CC_WORKFLOW','WF_CC_APP','WF_CC_APK','WF_CC_RECIPE'):
+    for key in ('WF_CC_WORKFLOW','WF_CC_APP','WF_CC_APK','WF_CC_RECIPE','WF_CC_USE_INSTALLED'):
         monkeypatch.delenv(key,raising=False)
     return module
 
@@ -83,3 +83,9 @@ def test_installed_validation_dependencies_available_through_producer_namespace(
     code="from wf_device.plugins.android.applications import validate_request; validate_request({'workflow':'install','app':'aquarium','device':'test','apk':'a'*64+'.apk'})"
     subprocess.run([sys.executable,'-c',code],cwd=ROOT,check=True,
                    env=dict(os.environ,PYTHONPATH=str(ROOT/'scripts')))
+
+
+def test_installed_app_profile_skips_apk_default(producer, monkeypatch):
+    monkeypatch.setenv("WF_CC_USE_INSTALLED", "1")
+    producer.prepare_task_defaults("profile")
+    assert "WF_CC_APK" not in producer.os.environ

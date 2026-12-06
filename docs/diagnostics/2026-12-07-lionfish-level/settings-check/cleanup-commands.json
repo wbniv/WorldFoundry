@@ -1,0 +1,121 @@
+[
+  {
+    "args": [
+      "shell",
+      "ps -A -o PID,ARGS"
+    ],
+    "start": 1796577169.2075074,
+    "end": 1796577169.4781826,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/capture-helper.jar",
+      "/data/local/tmp/wf-J-912c26096fe9-keyscore.jar"
+    ],
+    "start": 1796577169.4819205,
+    "end": 1796577169.9785776,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-912c26096fe9-keyscore.jar timeout 10 app_process /system/bin WfKeyScore --release /data/local/tmp/wf-J-912c26096fe9-input-log.csv"
+    ],
+    "start": 1796577169.985153,
+    "end": 1796577171.4411485,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/local/tmp/wf-J-912c26096fe9-input-log.csv"
+    ],
+    "start": 1796577171.4441798,
+    "end": 1796577171.662018,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-912c26096fe9-keyscore.jar"
+    ],
+    "start": 1796577171.701397,
+    "end": 1796577172.1266124,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-912c26096fe9-keyscore.jar; echo wf-status=$?"
+    ],
+    "start": 1796577172.1300058,
+    "end": 1796577172.4680882,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-912c26096fe9-input.csv"
+    ],
+    "start": 1796577172.5122092,
+    "end": 1796577172.8830795,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-912c26096fe9-input.csv; echo wf-status=$?"
+    ],
+    "start": 1796577172.8867087,
+    "end": 1796577173.251351,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-912c26096fe9-input-log.csv"
+    ],
+    "start": 1796577173.2953553,
+    "end": 1796577173.4959602,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-912c26096fe9-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1796577173.498198,
+    "end": 1796577173.6203942,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796577173.6534355,
+    "end": 1796577173.9393497,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n com.google.android.apps.tv.launcherx/.home.HomeActivity"
+    ],
+    "start": 1796577173.941184,
+    "end": 1796577174.1766646,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796577174.1793568,
+    "end": 1796577174.6113508,
+    "returncode": 0
+  }
+]
