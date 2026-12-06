@@ -172,3 +172,92 @@ Coplanar layers are kept at least 1 cm apart, because layers closer than that fl
 **The fry stall after Vleminckx (2026‑12‑06).** Will gave the link again: "model the fry stall from [Vlaams Friteshuis Vleminckx]". Photos ([Salim Virji, CC BY‑SA 2.0](https://www.flickr.com/photo.gne?id=399203453), [the queue](https://www.flickr.com/photo.gne?id=402523412), [adactio, CC BY](https://www.flickr.com/photo.gne?id=8752220962)) show a ground‑floor shop, not a hut: a cream front under a burgundy awning with a scalloped edge, a cream sign lettered in dark red (HOMEMADE FRIES · ANNO 1887 · VLEMINCKX · SAUSMEESTERS · VEGETARIAN · PRICE NOT INCLUDES SAUS), a wide serving opening with a stainless counter onto a white‑tiled interior (fryers, a menu board, servers in white), two black glazed doors opened out, the white upright VLAAMS FRITES HUIS sign on one, and a rope queue line on chrome posts. The stall is rebuilt as an open shell so the interior shows, with all of that and brick above; the paper cone on the roof, red fascia, sauce A‑board and bin are gone (not in the photos), and one customer walks off with a red‑and‑white cone. New material `maroon` (118, 30, 40). From the Journey's height the awning hides most of the sign; the sides, doors, upright sign and queue show.
 
 <img src="2026-12-04-dutch-village-coffeeshop/dampkring-top-and-vleminckx.png" width="700">
+
+## Next round: no terrace, one perm page, decals, better fry‑stall signage, real opening hours (2026‑12‑06)
+
+Will, 2026‑12‑06:
+- "there are 0 tables outside in front of de dampkring (need to smoke inside ;-) )"
+- "combine to single PERM texture AND expand (and then add the decals like in the real de dampkring windows)", "window screen decals from de dampkring"
+- "with the increased texture space, make better signage for the fry stall, including the menu itself"
+- "the fry stall should open and close based on the same hours as the actual fry shop (closing the upper area window/doors). animate the opening and closing"
+
+[![Planned perm page, decals, signage and the fry stall open and closed](2026-12-04-dutch-village-coffeeshop/perm-page-and-fry-hours.png)](2026-12-04-dutch-village-coffeeshop/perm-page-and-fry-hours.html)
+
+### 1. ~~No terrace~~ (done, built and captured)
+
+The two tables, their chairs, the cup and its steam are removed (the `CupSteam` meshes and their director line go with them). The A‑board menu stays on the pavement; it is not a table. Say if it should go too.
+
+### 2. One perm page, expanded: needs your call on `perm-vram`
+
+Today the level cooks two 16‑bit pages: **Room0** 1280 × 1024 (the houses atlas and the colour atlas) and **Perm** 1024 × 768 (the three skies). The engine finds a mesh's texture only on its own room's page (`AssetManager::LookupTexture` asserts otherwise), and the Clocks app fixes the slot sizes at start‑up (perm 1024 × 1024), so this cannot be done by moving pictures alone.
+
+The design for exactly this is already approved and **built**, on the unmerged branch `perm-vram`: [Engine: a level with one room keeps its textures in the permanent page](2026-12-04-single-room-levels-use-perm-vram.md) (you, 2026‑12‑04: "For levels with only 1 room, we can allocate only the PERM VRAM and none of the rooms' VRAM"; on the preallocation: "sounds perfect!"). Its status line: phases 2–3 built and tested in the container (13/13 slot tests, the moon's room changes, Gompa recooked into one perm page), cast1's limits measured (`GL_MAX_TEXTURE_SIZE` 16383, four 2048² pages without error), **stopped at your size review**: the core diff is about 275 lines against the ~150 the plan set. Its last commit is 2026‑12‑05 02:37, it is 8 commits ahead of `2026-new-level` and 63 behind, and no session is working in it.
+
+With it, the Dutch village (one room) cooks into a single perm page with no room page, sized to its contents in powers of two. Adding the new textures takes it to **2048 × 2048** (16 MiB at 16 bits on the GPU), laid out as in the mockup: the houses atlas, the colour atlas and the skies as now, plus the new signage, menu and window‑screen decals, with a quarter free.
+
+```mermaid
+flowchart LR
+    A["today<br/>Room0 1280×1024<br/>+ Perm 1024×768"] --> B{"perm-vram<br/>merged?"}
+    B -- "yes" --> C["one-room cook:<br/>everything in Perm"]
+    C --> D["+ Vleminckx sign, menu, upright sign<br/>+ Dampkring window-screen decals"]
+    D --> E["Perm 2048×2048,<br/>no room page"]
+    B -- "not yet" --> F["fallback: the new art in the houses<br/>atlas's 6 free 256² cells, pages unchanged"]
+```
+
+**Options:**
+- **(a) Merge `perm-vram` first** (after your review of its diff), then cook the village into one perm page and add the art. This is what you asked for.
+- **(b) Do the art now without the engine change:** the houses atlas (1024 × 1024, a 4 × 4 grid of 256² cells) has six free cells, enough for the Vleminckx sign, the menu, the upright sign and the two decals at 256², with the pages unchanged; it moves to the perm page when `perm-vram` lands.
+
+### 3. Dampkring window‑screen decals
+
+From the 2007 photo ([flo21](https://www.flickr.com/photo.gne?id=1425326181)): each upper window's **lower sash** carries an Art Nouveau arch, a teal and red frame round an orange field with a pale blue flower; the **upper sash** a stained‑glass mosaic of green, red, purple and amber squares. They become two textures (lower 256 × 384, upper 256 × 192), drawn procedurally in a script so they rebuild from the repository, and replace the plain panes and the blinds of `dampkring_house()`. (Correction: the current photos show plain glass with reflections, not blinds.)
+
+### 4. Better signage for the fry stall, with the menu
+
+The lettering bars become real textures: the cream sign with its dark red serif lettering (HOMEMADE FRIES · ANNO 1887 · VLEMINCKX · SAUSMEESTERS · VEGETARIAN · PRICE NOT INCLUDES SAUS), the menu board inside on the back wall (Vlaams Friteshuis; small, medium, large; the sauces), and the upright VLAAMS FRITES HUIS SINDS 1957 on the door. Text from the photos; the menu's sizes and sauces follow the shop's photos, and any prices are illustrative.
+
+### 5. ~~Open and closed by Vleminckx's hours, animated~~ (done: built, director test passes)
+
+From the shop's own site, [vleminckxdesausmeester.nl](https://vleminckxdesausmeester.nl/en/): **Monday to Wednesday and Friday to Sunday 11:00–19:00, Thursday 11:00–20:00**, in the device's local time like the clock.
+
+- The two black doors become their own meshes, each pivoting on its hinge at the opening's edge. Open, they stand square to the front as now; closed, they meet across the opening and shut the serving window.
+- They swing a quarter turn over about 6 s at 11:00 and at closing (eased).
+- The queue (two people, the customer walking off with a cone) is a separate mesh, shown only while open.
+- The weekday comes from `WALL_DAY` (days since 2000‑01‑01, a Saturday): weekday = (`WALL_DAY` + 5) mod 7 with Monday 0, so Thursday is 3.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Closed
+    Closed --> Opening: 11:00
+    Opening --> Open: doors at 90° after ~6 s, queue shown
+    Open --> Closing: 19:00, or 20:00 on Thursday
+    Closing --> Closed: doors shut after ~6 s, queue hidden
+```
+
+```mermaid
+sequenceDiagram
+    participant C as clock (WALL_DAY, WALL_HOUR, WALL_MINUTE, WALL_SECOND)
+    participant D as director (fry-hours)
+    participant L as left door
+    participant R as right door
+    participant Q as queue
+    C->>D: minutes of the day, weekday
+    D->>D: f = ease((t − 11:00) / 6 s) × (1 − ease((t − close) / 6 s))
+    D->>L: heading −0.25·f turn
+    D->>R: heading +0.25·f turn
+    D->>Q: visible while f > 0.5
+```
+
+### Verification (this round)
+
+1. `build.sh` passes, including the Journey clearance check; `pytest -q tests/test_dutch_cuckoo_village.py` passes.
+2. Captures in front of De Dampkring show no tables, cup or steam.
+3. Captures of the fry stall at 10:59:58 (closed), 11:00:03 (half open), 11:00:10 (open), 18:59:58 (open), 19:00:10 (closed), and on a Thursday at 19:30 (open) and 20:00:10 (closed).
+4. After `perm-vram`: the cook writes only `Perm.tga`, 2048 × 2048, and no `Room0.tga`; the level renders as before at desktop and on cast1 within its frame budget.
+5. The window decals and the new signage show on the Journey passes.
+
+**Built (2026‑12‑06).** Items 1 and 5 are in: the build and the Journey clearance check pass, and `tests/test_dutch_cuckoo_village.py` now drives the director through the hours: shut at 10:59:58, swinging at 11:00:02, open at 11:00:10, 15:00 and 18:59:58, shut at 19:00:10, open on a Thursday at 19:00:10 and 19:30, shut at 20:00:10, half way at 19:00:04, and the queue's visibility with them. The Journey passes the stall at about 10:01:46 in each quarter hour, so before 11:00 it is shut and after it is open, with the queue:
+
+<img src="2026-12-04-dutch-village-coffeeshop/fry-closed-open.png" width="700">
+
+Items 2–4 wait on the `perm-vram` decision above.

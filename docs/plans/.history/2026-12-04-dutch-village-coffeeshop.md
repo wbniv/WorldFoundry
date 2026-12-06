@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/cad58185c) | Dutch village: De Dampkring's upper floors from photos; fry stall rebuilt after Vleminckx |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/edcf949be) | Dutch village coffeeshop: plinth a third as tall; the arched panels carry Dampkring's silver medallion, not a cross |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/53701bd62) | Dutch village: rebuild the coffeeshop front from a photograph of De Dampkring |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/7b6e18818) | Dutch village: wider Dampkring-style coffeeshop, fry stall, brown/black bikes grounded |
@@ -7,6 +8,11 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/48cfb18d2) | Plan: coffeeshop for the Dutch village |
 
 <!--history-meta v1
+cad58185c	author	Will Norris
+cad58185c	added	6
+cad58185c	deleted	0
+cad58185c	files	1
+cad58185c	body	Coffeeshop house: two floors of four white sash windows with pale blinds (lit at night), stone sills, flat cornice,\nno gable or hoist (second floor assumed: photos stop at the first). Fry stall: open shell after Vleminckx photos:\ncream front, burgundy scalloped awning, cream sign lettered in maroon bars, stainless counter, white interior with\nfryers, menu and server, black glazed doors opened out with the upright sign, rope queue on chrome posts. New\nmaterial maroon. Plan: docs/plans/2026-12-04-dutch-village-coffeeshop.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPTmDuCvsKt53Tizao
 edcf949be	author	Will Norris
 edcf949be	added	9
 edcf949be	deleted	0

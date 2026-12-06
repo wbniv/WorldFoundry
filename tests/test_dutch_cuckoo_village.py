@@ -125,6 +125,22 @@ def check_director(tmp_path, monkeypatch):
         host.proc.stdin.write(f'P {ix["DutchCuckooVillageSettings"]} 130 0\n')
         sample(2,2,5)
         assert cell(200)==0
+
+        # The fry stall keeps Vleminckx's hours (Will, 2026-12-06): shut before 11:00, the doors swing open over 6 s,
+        # open all afternoon, shut at 19:00, or at 20:00 on Thursdays; the queue shows only while it is open.
+        # WALL_DAY 0 is 2000-01-01, a Saturday; day 5 is a Thursday.
+        def fry(day, h, m, s):
+            host.proc.stdin.write(f'M {ids["WALL_DAY"]} {day}\n')
+            w = host.frame(h*3600 + m*60 + s)[3]
+            return w[ix['FryDoorL'], ids['ROTATION_C']], w[ix['FryDoorR'], ids['ROTATION_C']], cell(director.FRY_QUEUE_VIS)
+        shut, wide = (0, 0, 0), (-.25, .25, 1)
+        for day, h, m, s, want in ((0,10,59,58,shut),(0,11,0,10,wide),(0,15,0,0,wide),(0,18,59,58,wide),
+                                   (0,19,0,10,shut),(5,19,0,10,wide),(5,19,30,0,wide),(5,20,0,10,shut),(1,23,0,0,shut)):
+            assert fry(day, h, m, s) == pytest.approx(want), (day, h, m, s)
+        left, right, queue = fry(0, 11, 0, 2)
+        assert -.25 < left < 0 < right < .25 and left == pytest.approx(-right) and queue == 0      # swinging open
+        left, right, queue = fry(0, 19, 0, 4)
+        assert -.25 < left < 0 < right < .25 and queue == 0                                         # swinging shut
     finally:
         host.close()
 

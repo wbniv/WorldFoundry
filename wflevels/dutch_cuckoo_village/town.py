@@ -417,9 +417,6 @@ def stalls(t):
 COFFEE_X=-4.30
 COFFEE_FRONT=-.22-1.55/2
 COFFEE_W=1.95            # widened from 1.38 (Will, 2026-12-05: "a bit wider and look like de dampkring")
-COFFEE_CUP=(COFFEE_X-.40,COFFEE_FRONT-.40,.36)       # the table cup the steam rises from
-STEAM_PUFFS=3
-STEAM_RISE=.24
 
 
 def bicycle(m,x,y,heading,frame='black',crate=False,ground=.13):
@@ -607,21 +604,9 @@ def coffeeshop(t):
         board(m,bx,fy-.075,sgz-.10,.012,.01,.20,'yellow')
     ellipse_y(m,sgx,sgz,.10,.075,fy-.08,'yellow')
     leaf(sgx,sgz,.06,fy-.11,disc=None)
-    # Terrace: two round tables with a chair either side, and a cup on the first.
-    for tx in (x0-.40,x0+.40):                                          # 0.1 m further out: the columns clear them
-        ty=fy-.40
-        m.column_z(tx,ty,.13,.26,.015,'dark',8)
-        m.column_z(tx,ty,.26,.285,.13,'brass',16)
-        for dx in (-.22,.22):
-            board(m,tx+dx,ty,.13,.09,.09,.03,'oak')
-            for lx,ly in ((-.035,-.035),(.035,-.035),(-.035,.035),(.035,.035)):
-                board(m,tx+dx+lx,ty+ly,.115,.012,.012,.12,'wood')
-            board(m,tx+dx+(.043 if dx<0 else -.043),ty,.16,.014,.09,.11,'oak')
-    cx,cy,cz=COFFEE_CUP
-    m.column_z(cx,cy,.285,.325,.028,'cream',10)
-    m.column_z(cx,cy,.325,.327,.022,'dark',10)
-    board(m,cx+.034,cy,.30,.014,.008,.02,'cream')                           # the handle
-    # Menu board: a dark A-frame with chalk lines, out on the terrace clear of the shopfront.
+    # No terrace: De Dampkring has no tables outside (Will, 2026-12-06: "need to smoke inside"); the tables, the cup and
+    # its steam are gone.
+    # Menu board: a dark A-frame with chalk lines, on the pavement clear of the shopfront.
     mx,my=x0+w*.40,fy-.36
     board(m,mx,my,.14,.20,.025,.30,'dark')
     for k in range(4):
@@ -636,10 +621,6 @@ def coffeeshop(t):
                             (1.55,-1.39,180,'oak',True),(-8.25,2.10,0,'black',False),
                             (-7.30,3.45,45,'wood',True),(-0.30,4.30,0,'black',False),(1.05,4.38,180,'oak',True)):
         bicycle(bikes,bx,by,hd,col,cr,.175 if (bx,by)==(-7.30,3.45) else .13)
-    # Steam: puffs rise from the cup in a staggered loop (the director moves them).
-    for i in range(STEAM_PUFFS):
-        puff=t.mesh('CupSteam%d'%i,(cx,cy,cz+.04))
-        ellipsoid(puff,(0,0,0),(.026,.026,.034),'cream',8,4)
 
 
 def dampkring_house(m,lit,w,d,wall):
@@ -680,6 +661,9 @@ def coffeeshop_glow(lit):
 
 
 FRIET=(-2.15,4.20)       # the fry stall in the weigh house's square, where the cheese table stood; the front faces -y, towards the Journey
+FRIET_OPEN=660            # Vleminckx opens 11:00 every day (vleminckxdesausmeester.nl, 2026-12-06), in minutes of the day
+FRIET_CLOSE=(1140,1200)   # and closes 19:00, or 20:00 on Thursdays
+FRY_QUEUE_VIS=225         # the queue's visibility mailbox
 
 
 def frietkraam(t):
@@ -729,16 +713,18 @@ def frietkraam(t):
     board(m,x,fy-.41,1.31,right-left,.012,.02,'white')
     for k in range(9):
         ellipse_y(m,left+(k+.5)*(right-left)/9,1.31,(right-left)/18,.05,fy-.42,'maroon',16)
-    # the two black glazed doors, opened out square to the front either side of the opening
-    for side in (-1,1):
-        dx=x+side*.47
-        board(m,dx,fy-.225,.13,.03,.45,.87,'black')
-        board(m,dx,fy-.225,.55,.05,.33,.36,'glass')
-    # the upright white sign on the left door's outer face: VLAAMS / FRITES / HUIS / SINDS 1957
-    board(m,x-.47-.025,fy-.27,.52,.01,.15,.44,'white')
-    for row,(count,bh) in enumerate(((6,.03),(6,.03),(4,.03),(9,.016))):
-        for k in range(count):
-            board(m,x-.47-.035,fy-.27-(count-1)*.0105+k*.021,.88-row*.095,.008,.013,bh,'black')
+    # The two black glazed doors are their own meshes, hinged at the opening's edges and built shut across it; the
+    # director swings them open at 11:00 and shut at closing, Vleminckx's hours (see fry-hours in director.py).
+    for name,side in (('FryDoorL',-1),('FryDoorR',1)):
+        d=t.mesh(name,(x+side*.45,fy,0))
+        cx=-side*.225                                                     # the leaf runs from the hinge to the middle
+        board(d,cx,-.02,.13,.45,.03,.87,'black')
+        board(d,cx,-.02,.55,.33,.05,.36,'glass')
+        if side<0:                                                        # the upright sign, on the street face:
+            board(d,.27,-.045,.52,.15,.01,.44,'white')                    # VLAAMS / FRITES / HUIS / SINDS 1957
+            for row,(count,bh) in enumerate(((6,.03),(6,.03),(4,.03),(9,.016))):
+                for k in range(count):
+                    board(d,.27-(count-1)*.0105+k*.021,-.055,.88-row*.095,.013,.008,bh,'black')
     # the rope queue line on chrome posts along the left, two queuing, one walking off with a cone of chips
     posts=[(x-.80,fy-.12),(x-.80,fy-.55),(x-.80,fy-.98)]
     for px,py in posts:
@@ -747,14 +733,15 @@ def frietkraam(t):
         ellipsoid(m,(px,py,.46),(.02,.02,.02),'silver',6,3)
     for (ax,ay),(bx,by) in zip(posts,posts[1:]):
         spar(m,(ax,ay,.42),(bx,by,.42),.012,'white')
-    person(m,x-.40,fy-.50,.14,'coat')
-    person(m,x-.35,fy-.92,.14,'green')
-    person(m,x+.62,fy-.95,.14,'cobalt')
+    q=t.mesh('FryQueue',visibility=FRY_QUEUE_VIS)                       # shown only while the shop is open
+    person(q,x-.40,fy-.50,.14,'coat')
+    person(q,x-.35,fy-.92,.14,'green')
+    person(q,x+.62,fy-.95,.14,'cobalt')
     cx,cy=x+.72,fy-1.06                                                   # the paper cone, red and white, with chips
     for k in range(4):
-        m.column_z(cx,cy,.36+k*.025,.36+(k+1)*.025,.012+.008*k,'white' if k%2 else 'red',8)
+        q.column_z(cx,cy,.36+k*.025,.36+(k+1)*.025,.012+.008*k,'white' if k%2 else 'red',8)
     for dx in (-.012,0,.012):
-        spar(m,(cx+dx,cy,.44),(cx+dx*1.6,cy+.005,.49),.008,'cheese')
+        spar(q,(cx+dx,cy,.44),(cx+dx*1.6,cy+.005,.49),.008,'cheese')
 
 # Each flight starts above the weathervane and ends inside the plinth.
 RAIN_GROUPS = 24
