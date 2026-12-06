@@ -26,10 +26,12 @@
 #define _Texture_HP
 
 #include <pigsys/pigsys.hp>
+#include <cstddef>
 
 class binistream;
 class IFFChunkIter;
 class PixelMap;
+class _DiskFile;
 
 //=============================================================================
 
@@ -38,6 +40,13 @@ LoadTexture(binistream& texturestream, PixelMap& map);
 
 void
 LoadTexture(IFFChunkIter& textureIter, PixelMap& map);
+
+// Upload one uncompressed 16-bit TGA mip level. The image dimensions must
+// match the level of the target page and the input remains owned by the caller.
+bool LoadTextureMip(const void* data, size_t size, PixelMap& map, int level);
+// Read a mip payload at an arbitrary file offset using sector-aligned I/O.
+// The file position is restored before returning.
+bool RestoreTextureMip(_DiskFile& file, int32 offset, int32 size, PixelMap& map, int level, bool preservePosition = true);
 
 //=============================================================================
 #endif

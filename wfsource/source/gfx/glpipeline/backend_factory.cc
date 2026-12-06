@@ -36,7 +36,7 @@ class CompositingBackend : public RendererBackend
         float ambient[3];
         float light[RB_MAX_LIGHTS][6];
         float fog[5];
-        int32 lighting, fogEnabled, cutout, textureModulation, indexedPalette, paletteEnabled;
+        int32 lighting, fogEnabled, cutout, textureModulation, indexedPalette, mipmapped, paletteEnabled;
         unsigned paletteDark, paletteLight;
     };
     struct Triangle {
@@ -55,6 +55,7 @@ class CompositingBackend : public RendererBackend
     float _matrix[12] = {1,0,0,0,1,0,0,0,1,0,0,0};
     float _opacity = 1;
     bool _identity = true;
+    bool _mipmappingEnabled = true;
 
     void Transform(float x, float y, float z, float* out, bool position) const
     {
@@ -89,6 +90,7 @@ class CompositingBackend : public RendererBackend
         _backend.SetAlphaCutout(state.cutout != 0);
         _backend.SetTextureModulation(state.textureModulation != 0);
         _backend.SetIndexedPalette(state.indexedPalette != 0);
+        _backend.SetMipmapped(state.mipmapped != 0);
         _backend.SetTexturePalette(state.paletteEnabled!=0,state.paletteDark,state.paletteLight);
     }
     static int Compare(const void* a, const void* b)
@@ -168,6 +170,15 @@ public:
     { _state.paletteEnabled=e; _state.paletteDark=d; _state.paletteLight=l; _backend.SetTexturePalette(e,d,l); }
     void SetIndexedPalette(bool e) override
     { _state.indexedPalette=e; _backend.SetIndexedPalette(e); }
+    void SetMipmapped(bool e) override
+    { _state.mipmapped=e; _backend.SetMipmapped(e); }
+    void SetMipmappingEnabled(bool enabled) override
+    {
+        if (_mipmappingEnabled == enabled) return;
+        Drain();
+        _mipmappingEnabled = enabled;
+        _backend.SetMipmappingEnabled(enabled);
+    }
     void SetOpacity(float opacity) override
     { assert(opacity >= 0 && opacity <= 1); _opacity=opacity; }
     void DrawTriangle(const RBVertex& a,const RBVertex& b,const RBVertex& c,
@@ -211,6 +222,10 @@ public:
     { return _backend.CreateTexture(w,h,f,p); }
     bool UpdateTextureRGBA8(RBTextureHandle h,int th,int x,int y,int w,int he,const unsigned char* p) override
     { Drain(); return _backend.UpdateTextureRGBA8(h,th,x,y,w,he,p); }
+    bool UploadTextureMipRGBA8(RBTextureHandle h,int level,int w,int he,const unsigned char* p,RBTextureFormat format) override
+    { Drain(); return _backend.UploadTextureMipRGBA8(h,level,w,he,p,format); }
+    bool SetTextureMipFiltering(RBTextureHandle h,int maxLevel,bool enabled) override
+    { Drain(); return _backend.SetTextureMipFiltering(h,maxLevel,enabled); }
     void DestroyTexture(RBTextureHandle h) override { Drain(); _backend.DestroyTexture(h); }
     bool ReloadProgram(const char* v,const char* f,std::string& log) override
     { Drain(); return _backend.ReloadProgram(v,f,log); }

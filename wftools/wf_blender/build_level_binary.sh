@@ -102,12 +102,22 @@ PAGEY=256
 PERMPAGEX=256
 PERMPAGEY=256
 KEEPROOMPAGE=0   # 1: a one-room level keeps its room page instead of joining the perm page
+MIPMAP_TEXTURES=""
+SEPARATE_TEXTURES=""
+COMPACT_BINARY_ALPHA=0
 if [[ -f "$LEVEL_DIR/textile.flags" ]]; then
   # shellcheck disable=SC1091
   source "$LEVEL_DIR/textile.flags"
   echo "    textile.flags overrides: PAGEX=$PAGEX PAGEY=$PAGEY PERMPAGEX=$PERMPAGEX PERMPAGEY=$PERMPAGEY"
 fi
 TEXTILE_OUT_DIR="${WF_TEXTILE_OUT_DIR:-.}"
+TEXTILE_MIP_ARGS=()
+if [[ -n "$MIPMAP_TEXTURES" ]]; then
+  TEXTILE_MIP_ARGS+=("-mipmap=$MIPMAP_TEXTURES")
+fi
+if [[ -n "$SEPARATE_TEXTURES" ]]; then
+  TEXTILE_MIP_ARGS+=("-separate=$SEPARATE_TEXTURES")
+fi
 "$TEXTILE" -ini="$LEVEL.ini" -Tlinux -outdir="$TEXTILE_OUT_DIR" \
   -transparent=0,0,0 \
   -pagex=$PAGEX -pagey=$PAGEY \
@@ -116,7 +126,12 @@ TEXTILE_OUT_DIR="${WF_TEXTILE_OUT_DIR:-.}"
   -alignx=w -aligny=h \
   -flipyout -powerof2size \
   $([[ "$KEEPROOMPAGE" == 1 ]] && echo -keeproompage) \
+  "${TEXTILE_MIP_ARGS[@]}" \
   >/dev/null 2>&1
+
+if [[ -n "$MIPMAP_TEXTURES" ]]; then
+  python3 "$REPO/wftools/wf_blender/add-texture-mip-assets.py" "$LEVEL.iff.txt" "$TEXTILE_OUT_DIR" "$COMPACT_BINARY_ALPHA"
+fi
 
 if [[ "$TEXTILE_OUT_DIR" != "." ]]; then
   python3 - "$LEVEL.iff.txt" "$TEXTILE_OUT_DIR" <<'PY'

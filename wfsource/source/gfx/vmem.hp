@@ -63,7 +63,7 @@ public:
 	// level's rooms are cooked into the perm page: no room slot is created.
 	// See docs/plans/2026-12-04-single-room-levels-use-perm-vram.md.
 	void AllocateRoomSlots(int count, int width, int height);
-	PixelMap& AllocatePermSlot(int width, int height);
+	PixelMap& AllocatePermSlot(int width, int height, bool compactBinaryAlpha = false);
 	void FreeLevelSlots();
 	static int MaxTextureSize;	// GL_MAX_TEXTURE_SIZE, read at start-up; 0 = unknown
 

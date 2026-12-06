@@ -70,7 +70,7 @@ IFFChunkIter::GetSwappedChunkID() const
 INLINE void
 IFFChunkIter::Validate() const
 {
-	RangeCheck(0,_chunkSize,1024*5000);			// kts arbitrary
+	assert(_chunkSize >= 0); // Texture payloads can exceed the former arbitrary 5 MB cap.
 	RangeCheckInclusive(0,_bytesLeft,_chunkSize);
 }
 

@@ -79,7 +79,7 @@ VideoMemory::~VideoMemory()
 
 
 static PixelMap*
-LevelSlot(const char* page, int width, int height, int limitWidth, int limitHeight)
+LevelSlot(const char* page, int width, int height, int limitWidth, int limitHeight, bool compactBinaryAlpha = false)
 {
 	const int deviceLimit = VideoMemory::MaxTextureSize;
 	if(width > limitWidth || height > limitHeight || (deviceLimit && (width > deviceLimit || height > deviceLimit)))
@@ -98,7 +98,7 @@ LevelSlot(const char* page, int width, int height, int limitWidth, int limitHeig
 #else
 	const bool keepPixels = false;
 #endif
-	PixelMap* slot = new PixelMap(PixelMap::MEMORY_VIDEO, width > 0 ? width : 1, height > 0 ? height : 1, keepPixels);
+	PixelMap* slot = new PixelMap(PixelMap::MEMORY_VIDEO, width > 0 ? width : 1, height > 0 ? height : 1, keepPixels, compactBinaryAlpha);
 	slot->Upload();
 	return slot;
 }
@@ -117,10 +117,10 @@ VideoMemory::AllocateRoomSlots(int count, int width, int height)
 
 
 PixelMap&
-VideoMemory::AllocatePermSlot(int width, int height)
+VideoMemory::AllocatePermSlot(int width, int height, bool compactBinaryAlpha)
 {
 	assert(_textures[PERMANENT_SLOT] == NULL);
-	_textures[PERMANENT_SLOT] = LevelSlot("perm", width, height, VRAMPermanentWidth, VRAMPermanentHeight);
+	_textures[PERMANENT_SLOT] = LevelSlot("perm", width, height, VRAMPermanentWidth, VRAMPermanentHeight, compactBinaryAlpha);
 	return *_textures[PERMANENT_SLOT];
 }
 

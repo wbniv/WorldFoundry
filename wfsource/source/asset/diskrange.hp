@@ -1,0 +1,52 @@
+#ifndef WF_ASSET_DISKRANGE_HP
+#define WF_ASSET_DISKRANGE_HP
+
+#include <hal/diskfile.hp>
+#include <cstdint>
+#include <cstring>
+#include <climits>
+
+// Read an arbitrary file range using the sector-aligned disk interface, while
+// retaining at most one scratch sector. Preserve the caller's file position.
+inline bool ReadAlignedFileRange(_DiskFile& file, int32 offset, void* target, int32 size, bool preservePosition = true)
+{
+    constexpr int32 sector = DiskFileCD::_SECTOR_SIZE;
+    if (!target || offset < 0 || size < 0 || int64_t(offset) + size > INT32_MAX)
+        return false;
+    if (!size)
+        return true;
+    const int32 previous = file.FilePos();
+    if (previous < 0 || previous % sector)
+        return false;
+    unsigned char scratch[sector];
+    auto* output = static_cast<unsigned char*>(target);
+    int32 position = offset;
+    int32 remaining = size;
+    const int32 first = position % sector;
+    if (first) {
+        file.SeekRandom(position - first);
+        file.ReadBytes(scratch, sector);
+        const int32 count = remaining < sector - first ? remaining : sector - first;
+        std::memcpy(output, scratch + first, count);
+        output += count;
+        position += count;
+        remaining -= count;
+    }
+    const int32 whole = remaining / sector * sector;
+    if (whole) {
+        file.SeekRandom(position);
+        file.ReadBytes(output, whole);
+        output += whole;
+        position += whole;
+        remaining -= whole;
+    }
+    if (remaining) {
+        file.SeekRandom(position);
+        file.ReadBytes(scratch, sector);
+        std::memcpy(output, scratch, remaining);
+    }
+    if (preservePosition && file.FilePos() != previous) file.SeekRandom(previous);
+    return true;
+}
+
+#endif

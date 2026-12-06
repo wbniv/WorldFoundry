@@ -298,7 +298,8 @@ binistream::ConstructBinistreamFromMemory
 
 	assert(ValidPtr(memory));
 	assert(len > 0);
-	assert(len < 8000000);				// kts arbitrary large number; bumped to 8000000 on 2026-05-10 for qbert fan-out, reverted same day, re-bumped 2026-05-30 for moon Site 01 dense terrain mesh (~530 KB chunk)
+	// Permanent texture chunks can exceed 8 MB. The caller supplies the
+	// buffer and its length; a fixed upper limit is not a bounds check.
 
 	// set up end and current pointers
 	_buf = (const char*)memory;

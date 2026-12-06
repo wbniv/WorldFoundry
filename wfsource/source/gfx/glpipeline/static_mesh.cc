@@ -997,6 +997,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		backend.SetTextureModulation((mat.GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
 		backend.SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE) != 0, mat.PaletteDark(), mat.PaletteLight());
 		backend.SetIndexedPalette((mat.GetMaterialFlags() & Material::TEXTURE_INDEXED) != 0);
+		backend.SetMipmapped(mat.HasMipLevels());
 		// The renderers set this before every triangle; one call per run leaves
 		// the compositing layer in the same state.
 		backend.SetOpacity(g.opacity);
@@ -1052,6 +1053,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		backend.DrawStaticTriangles(bake.mesh, surviving, count, g.texture, g.prelit != 0);
 	}
 	backend.SetIndexedPalette(false);		// as StreamFaces leaves it: later draws that never set it stay direct
+	backend.SetMipmapped(false);
 	wf_profile::count(wf_profile::StaticObjects);
 	return true;
 }

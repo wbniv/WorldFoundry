@@ -10,6 +10,7 @@ use crate::config::Config;
 use crate::locfile::{locate_file, file_stem, file_ext};
 use crate::profile;
 use crate::rmuv::write_rmuv;
+use crate::mipmap;
 
 const MATERIAL_NAME_LEN: usize = 256;
 
@@ -298,11 +299,40 @@ pub fn texture_fit_all(
     let mut atlas = Bitmap::new_blank(x_page, y_page, bg, cfg.power_of2);
 
     // Sort by area descending
-    textures.sort_by(|a, b| b.area().cmp(&a.area()));
+    textures.sort_by(|a, b| b.area().cmp(&a.area()).then_with(|| {
+        // Place bordered tiles first among equally sized images so they share
+        // one widened row instead of stranding space in several rows.
+        mipmap::selected(b, cfg).cmp(&mipmap::selected(a, cfg))
+    }));
 
     let mut am = AllocationMap::new(ar);
 
     for (i, tex) in textures.iter_mut().enumerate() {
+        if let Some(page) = mipmap::page_index(tex, cfg) {
+            if !mipmap::selected(tex, cfg) {
+                if page > 31 || tex.bitdepth != 16 {
+                    eprintln!("textile: invalid separate texture {}", tex.name);
+                    *global_error = true;
+                }
+                tex.subx = 0;
+                tex.suby = 0;
+                continue;
+            }
+        }
+        if mipmap::selected(tex, cfg) {
+            if tex.bitdepth != 16 || tex.width < mipmap::PADDING || tex.height < mipmap::PADDING ||
+                !(tex.width as u32).is_power_of_two() || !(tex.height as u32).is_power_of_two() ||
+                !mipmap::opaque(tex) || mipmap::page_index(tex, cfg).unwrap() > 31 {
+                eprintln!("textile: mip texture {} must be opaque 16-bit, power-of-two, at least 8x8 and within the page limit", tex.name);
+                *global_error = true;
+                continue;
+            }
+            // The standalone image occupies its entire page and repeats using
+            // the hardware wrap mode. Other materials remain in this atlas.
+            tex.subx = 0;
+            tex.suby = 0;
+            continue;
+        }
         atlas.texture_fit(tex, &mut am, room_name, "texture", i as i32, cfg, log, global_error);
     }
 
@@ -396,10 +426,11 @@ pub fn fits(object_names: &[String], x_page: i32, y_page: i32, cfg: &Config) -> 
     let (mut names, mut dirs, mut error) = (Vec::new(), Vec::new(), false);
     lookup_textures(object_names, &mut names, &mut dirs, &trial, &mut std::io::sink());
     let mut textures = load_textures("trial", &names, &dirs, x_page, y_page, &trial, &mut error);
+    let mip_page = textures.iter().any(|texture| mipmap::selected(texture, &trial));
     let ar = AllocationRestrictions {
         width: x_page / trial.x_align * (16 / 4), height: y_page / trial.y_align,
         x_align: trial.x_align, y_align: trial.y_align,
-        align_to_size_multiple: trial.align_to_size_multiple, k: 16 / 4,
+        align_to_size_multiple: trial.align_to_size_multiple && !mip_page, k: 16 / 4,
     };
     texture_fit_all(&mut textures, x_page, y_page, &ar, "trial", &trial, &mut std::io::sink(), &mut error);
     !error
@@ -412,8 +443,9 @@ pub fn process_room(
     cfg: &Config,
     log: &mut dyn Write,
     global_error: &mut bool,
+    mip_found: &mut Vec<String>,
 ) {
-    process_objects(room_name, &room_objects(room_name, cfg), x_page, y_page, cfg, log, global_error);
+    process_objects(room_name, &room_objects(room_name, cfg), x_page, y_page, cfg, log, global_error, mip_found);
 }
 
 pub fn process_objects(
@@ -424,6 +456,7 @@ pub fn process_objects(
     cfg: &Config,
     log: &mut dyn Write,
     global_error: &mut bool,
+    mip_found: &mut Vec<String>,
 ) {
     let tga_file = format!("{}.tga", room_name);
 
@@ -445,21 +478,48 @@ pub fn process_objects(
     let mut textures = load_textures(
         room_name, &texture_names, &texture_dirs, x_page, y_page, cfg, global_error,
     );
+    for texture in &textures {
+        if mipmap::page_index(texture, cfg).is_some() {
+            if let Some(name) = Path::new(&texture.name).file_name().and_then(|name| name.to_str()) {
+                mip_found.push(name.to_ascii_lowercase());
+            }
+        }
+    }
 
     // Texture atlas allocation
     let x_align_slots = x_page / cfg.x_align * (16 / 4); // slots = page/align * bits_per_slot
+    let mip_page = textures.iter().any(|texture| mipmap::selected(texture, cfg));
     let ar_tex = AllocationRestrictions {
         width:                  x_align_slots,
         height:                 y_page / cfg.y_align,
         x_align:                cfg.x_align,
         y_align:                cfg.y_align,
-        align_to_size_multiple: cfg.align_to_size_multiple,
+        // Mip-safe allocations need border space and an origin aligned to
+        // their retained levels. Size-multiple placement for unrelated tiles
+        // leaves large holes in the page without affecting GL UVs.
+        align_to_size_multiple: cfg.align_to_size_multiple && !mip_page,
         k:                      16 / 4,
     };
 
     let mut atlas = texture_fit_all(
         &mut textures, x_page, y_page, &ar_tex, room_name, cfg, log, global_error,
     );
+
+    if cfg.mip_mapping && !*global_error {
+        if let Err(error) = mipmap::write_packed(&mut textures, room_name, cfg) {
+            eprintln!("textile: {}", error);
+            *global_error = true;
+        }
+    }
+    if !*global_error {
+        for texture in &textures {
+            if let Some(page) = mipmap::page_index(texture, cfg) {
+                if !mipmap::selected(texture, cfg) {
+                    texture.save_tga(&cfg.out_dir, &format!("{room_name}.miptex{page}.tga"), cfg.flip_y_out);
+                }
+            }
+        }
+    }
 
     // Palette atlas allocation
     let ar_pal = AllocationRestrictions {
@@ -493,7 +553,7 @@ pub fn process_objects(
 
     // Write RMUV .ruv
     let ruv_path = Path::new(&cfg.out_dir).join(format!("{}.ruv", room_name));
-    if let Err(e) = write_rmuv(&ruv_path, &textures, cfg.pal_x_align, cfg.pal_y_align) {
+    if let Err(e) = write_rmuv(&ruv_path, &textures, cfg.pal_x_align, cfg.pal_y_align, cfg) {
         eprintln!("textile: error writing \"{}\": {}", ruv_path.display(), e);
         *global_error = true;
     }

@@ -84,6 +84,7 @@ public:
 	inline void LoadTOC(_DiskFile& diskFile,int32 tocOffset);  			// offset = where in the diskfile the toc is
 	inline const DiskTOC::TOCEntry& GetTOCEntry(int index);
 	void LoadPermanents();
+    void RestoreMipLevels();
 	void LoadRoomSlot(int roomIndex,int activeRoomIndex);		// make roomIndex one of the active rooms
 	void FreeRoomSlot(int slotNum);
 

@@ -1,5 +1,6 @@
 #include <oas/monasterysettings.ht>
 #include "monasterysettings.hp"
+#include <gfx/renderer_backend.hp>
 #include "../../../engine/indexed_palette.h"
 #include <cstdio>
 
@@ -12,9 +13,11 @@
 static constexpr std::size_t kYakCoats = 5;     // monasterysettings.oas "Yak coat"
 
 MonasterySettings::MonasterySettings(const SObjectStartupData* data) : Actor(data) {}
+MonasterySettings::~MonasterySettings() { RendererBackendGet().SetMipmappingEnabled(true); }
 Actor::EActorKind MonasterySettings::kind() const { return Actor::MonasterySettings_KIND; }
 void MonasterySettings::update() {
     const auto* settings = static_cast<const _MonasterySettings*>(_oadData);
+    if (settings) RendererBackendGet().SetMipmappingEnabled(settings->Mipmapping != 0);
     auto& palette = wfpalette::active();
     // A level built before the coats has no table and no indexed material; the
     // renderer stops loudly if an indexed material ever draws without one.

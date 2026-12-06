@@ -2,3 +2,6 @@ PAGEX=1024
 PAGEY=1024
 PERMPAGEX=4096
 PERMPAGEY=4096
+MIPMAP_TEXTURES=gompa-drystone.tga,gompa-earth-grass.tga
+SEPARATE_TEXTURES=gompa-chimney-smoke.tga
+COMPACT_BINARY_ALPHA=1

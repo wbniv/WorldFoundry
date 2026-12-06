@@ -1605,6 +1605,8 @@ AdjustCameraParameters(Vector3& position,Euler& rotation)
 void
 Level::RenderScene()
 {
+    // Restore texture levels before any renderer batches can bind the page.
+    _theAssetManager->RestoreMipLevels();
     wf_profile::begin(wf_profile::Render);
     if(_bitmapPresenter)_bitmapPresenter->BeginLabels();
 	DBSTREAM1( cdebug << "Level::RenderScene" << std::endl; )

@@ -17,9 +17,15 @@
 #undef Display
 #include <gfx/renderer_backend.hp>
 #include <gfx/pixelmap.hp>
+#include <gfx/texture.hp>
+#include <gfx/rmuv.hp>
+#include <hal/diskfile.hp>
+#include <asset/diskrange.hp>
+#include <asset/mipstream.hp>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <vector>
 
 extern void ModernBackendSimulateSurfaceLoss();
@@ -67,6 +73,33 @@ static void KillTexture(GLuint name)
     Require(!glIsTexture(name), "test setup: the texture survived its deletion");
 }
 
+class MemoryDisk : public _DiskFile
+{
+public:
+    std::vector<unsigned char> bytes;
+    int reads = 0;
+    bool seeked = false;
+    MemoryDisk() : _DiskFile("mip-test"), bytes(6144, 0) {
+        _currentFilePosition = 2048;
+#if DO_ASSERTIONS
+        _fileSize = static_cast<int32>(bytes.size());
+#endif
+    }
+    void SeekRandom(int32 position) override {
+        Require(position >= 0 && position % 2048 == 0 && position <= int32(bytes.size()), "unaligned mip seek");
+        _currentFilePosition = position;
+        seeked = true;
+    }
+    void ReadBytes(void* output, int32 count) override {
+        Require(seeked && count > 0 && count % 2048 == 0 && _currentFilePosition + count <= int32(bytes.size()),
+                "unaligned or out-of-range mip read");
+        std::memcpy(output, bytes.data() + _currentFilePosition, static_cast<size_t>(count));
+        _currentFilePosition += count;
+        seeked = false;
+        ++reads;
+    }
+};
+
 // A level page with no CPU copy (vmem.cc's slots): Load decodes a strip of rows
 // at a time straight into the texture, a loss re-reads the page from its
 // source, and the first UpdateRGBA8 gives the page a copy, so a later restore
@@ -100,6 +133,7 @@ static void StaticPage()
     const GLuint made = GLuint(uintptr_t(map->GetTextureHandle()));
     map->SetSource(&page, 4096 + 20, 18 + SW * SH * 2);
     map->Load(source.data(), SW, SH);
+    const unsigned revision = map->TextureRevision();
     Require(GLuint(uintptr_t(map->GetTextureHandle())) == made, "static page: Load re-created the slot's texture");
     Require(Read(made, SW, SH) == expected, "static page: wrong texels after Load");
     Require(page.reads == 0, "static page: Load read the source");
@@ -109,11 +143,15 @@ static void StaticPage()
     map->SetGLTexture();
     const GLuint second = Bound();
     Require(second && glIsTexture(second) && page.reads == 1, "static page: the loss did not re-read the source once");
+    Require(map->TextureRevision() == revision && map->MipSourceValid(),
+            "restoring an unchanged page invalidated its mip source");
     Require(Read(second, SW, SH) == expected, "static page: wrong texels after the loss");
     Require(!glIsEnabled(GL_BLEND) && !glIsEnabled(GL_DEPTH_TEST), "static page: the restore changed blend or depth state");
 
     const unsigned char fire[2 * 4] = {250, 120, 10, 255, 240, 90, 0, 255};
     Require(map->UpdateRGBA8(500, 129, 2, 1, fire), "static page: UpdateRGBA8 failed");
+    Require(!map->MipSourceValid() && map->TextureRevision() != revision,
+            "updating a page did not invalidate its baked mip source");
     Require(page.reads == 2, "static page: the first update did not read the page into a copy");
     for (int c = 0; c < 8; ++c) expected[(129 * SW + 500) * 4 + c] = fire[c];
     Require(Read(second, SW, SH) == expected, "static page: wrong texels after the update");
@@ -126,6 +164,13 @@ static void StaticPage()
 
 int main()
 {
+    Require(sizeof(_RMUV) == 48, "unexpected RMUV size");
+    unsigned char encodedRMUV[48] = {};
+    encodedRMUV[46] = 5; // mip enabled, standalone page 2
+    _RMUV decodedRMUV = {};
+    std::memcpy(&decodedRMUV, encodedRMUV, sizeof decodedRMUV);
+    Require(decodedRMUV.bMipmapped == 1 && decodedRMUV.mipPage == 2 && decodedRMUV.bTranslucent == 0,
+            "incorrect RMUV mip flag layout");
     X11Display* dpy = XOpenDisplay(nullptr);
     Require(dpy, "XOpenDisplay failed");
     int attributes[] = {GLX_RGBA, GLX_RED_SIZE, 8, GLX_GREEN_SIZE, 8, GLX_BLUE_SIZE, 8, GLX_DOUBLEBUFFER, None};
@@ -153,6 +198,129 @@ int main()
     const GLuint first = GLuint(uintptr_t(map->GetTextureHandle()));
     Require(first && glIsTexture(first), "no texture after Load");
     Require(Read(first) == expected, "wrong texels after Load");
+    // Uploading a chain must preserve the caller's binding and unpack state.
+    // Check the level contents as well as the sampler so an allocated but
+    // uninitialized level cannot pass this test.
+    GLuint sentinel = 0;
+    glGenTextures(1, &sentinel);
+    glBindTexture(GL_TEXTURE_2D, sentinel);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    const unsigned char mip[] = {
+        255, 0, 0, 255,   0, 255, 0, 255,
+        0, 0, 255, 255,   255, 255, 0, 255
+    };
+    RBTextureHandle handle = map->GetTextureHandle();
+    Require(backend.UploadTextureMipRGBA8(handle, 1, 2, 2, mip), "mip upload failed");
+    Require(Bound() == sentinel, "mip upload changed binding");
+    GLint unpack = 0;
+    glGetIntegerv(GL_UNPACK_ALIGNMENT, &unpack);
+    Require(unpack == 1, "mip upload changed unpack alignment");
+    Require(backend.SetTextureMipFiltering(handle, 1, true), "mip filtering failed");
+    Require(Bound() == sentinel, "mip filtering changed binding");
+    glBindTexture(GL_TEXTURE_2D, first);
+    unsigned char mipRead[sizeof mip] = {};
+    glGetTexImage(GL_TEXTURE_2D, 1, GL_RGBA, GL_UNSIGNED_BYTE, mipRead);
+    for (size_t i = 0; i < sizeof mip; ++i)
+        Require(mipRead[i] == mip[i], "wrong mip texels");
+    GLint minFilter = 0, maxLevel = 0;
+    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, &minFilter);
+    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, &maxLevel);
+    Require(minFilter == GL_LINEAR_MIPMAP_LINEAR && maxLevel == 1, "wrong mip sampler");
+    glBindTexture(GL_TEXTURE_2D, sentinel);
+    Require(backend.SetTextureMipFiltering(handle, 1, false), "disabling mip filtering failed");
+    Require(Bound() == sentinel, "disabling mip filtering changed binding");
+    glDeleteTextures(1, &sentinel);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+
+    const uint16_t mip555[] = {0x7c00, 0x03e0, 0x001f, 0x8000};
+    unsigned char mipTga[18 + sizeof mip555] = {};
+    mipTga[2] = 2;
+    mipTga[12] = 2;
+    mipTga[14] = 2;
+    mipTga[16] = 16;
+    for (size_t i = 0; i < 4; ++i) {
+        mipTga[18 + i * 2] = mip555[i] & 0xff;
+        mipTga[19 + i * 2] = mip555[i] >> 8;
+    }
+    PixelMap restored(PixelMap::MEMORY_VIDEO, W, H);
+    restored.Load(source, W, H);
+    MemoryDisk disk;
+    {
+        MemoryDisk packed;
+        unsigned char* p = packed.bytes.data() + 2048;
+        std::memcpy(p, "PERM", 4);
+        MipWriteLE32(p + 4, 104);
+        std::memcpy(p + 8, "ASS\0", 4);
+        MipWriteLE32(p + 12, 8);
+        MipWriteLE32(p + 16, 0x1ffffff);
+        MipWriteLE32(p + 20, 0x12345678);
+        std::memcpy(p + 24, "ASS\0", 4);
+        MipWriteLE32(p + 28, 8);
+        MipWriteLE32(p + 32, 0x1fffd01);
+        MipWriteLE32(p + 36, 0xaabbccdd);
+        std::memcpy(p + 40, "ASS\0", 4);
+        MipWriteLE32(p + 44, 64);
+        MipWriteLE32(p + 48, 0x5ffffff);
+        std::memcpy(p + 52, "rmuv", 4);
+        MipWriteLE32(p + 56, 52);
+        MipWriteLE32(p + 60, 1);
+        p[110] = 3; // mipmapped standalone page 1
+        CompactMipAssets compact;
+        Require(ReadCompactMipAssets(packed, 2048, 2048, compact), "compact mip stream read failed");
+        Require(compact.hasMipLevels && compact.offsets.size() == 3 && compact.bytes.size() == 108,
+                "compact mip stream has incorrect entries");
+        Require(MipReadLE32(compact.bytes.data() + 12) == 0x12345678 &&
+                MipReadLE32(compact.bytes.data() + 28) == 2084 &&
+                MipReadLE32(compact.bytes.data() + 32) == 4,
+                "compact mip stream has incorrect payload or descriptor");
+        p[110] = 0;
+        Require(ReadCompactMipAssets(packed, 2048, 2048, compact) &&
+                !compact.hasMipLevels && compact.bytes.size() == 104,
+                "unmarked asset ID was mistaken for a mip level");
+        p[110] = 3;
+        MipWriteLE32(p + 28, 4096);
+        Require(!ReadCompactMipAssets(packed, 2048, 2048, compact), "accepted a truncated mip asset");
+    }
+    for (size_t i = 0; i < disk.bytes.size(); ++i)
+        disk.bytes[i] = static_cast<unsigned char>(i % 251);
+    std::vector<unsigned char> diskSlice(4100);
+    Require(ReadAlignedFileRange(disk, 9, diskSlice.data(), diskSlice.size()), "unaligned disk range failed");
+    Require(disk.FilePos() == 2048 &&
+            std::memcmp(diskSlice.data(), disk.bytes.data() + 9, diskSlice.size()) == 0,
+            "disk range returned incorrect bytes or changed file position");
+    Require(!ReadAlignedFileRange(disk, -1, diskSlice.data(), diskSlice.size()), "accepted negative disk range");
+    Require(ReadAlignedFileRange(disk, 2048, diskSlice.data(), 2048, false) && disk.FilePos() == 4096,
+            "sequential disk range needlessly restored the previous position");
+    disk.SeekRandom(2048);
+    disk.reads = 0;
+    const int mipOffset = 2030; // header and texels cross a sector boundary
+    std::memcpy(disk.bytes.data() + mipOffset, mipTga, sizeof mipTga);
+    Require(RestoreTextureMip(disk, mipOffset, sizeof mipTga, restored, 1), "disk mip restore failed");
+    Require(disk.FilePos() == 2048 && disk.reads == 2, "disk mip restore did not preserve position");
+    Require(restored.UploadedMipLevels() == 1, "disk mip restore omitted level");
+    Require(!RestoreTextureMip(disk, -1, sizeof mipTga, restored, 1), "accepted invalid disk offset");
+    Require(!map->SetMipFiltering(1, true), "enabled an incomplete chain");
+    Require(!map->UploadMipLevel(mip555, 2, 1, 1), "accepted an out-of-order mip");
+    Require(!map->UploadMipLevel(mip555, 1, 1, 1), "accepted wrong mip dimensions");
+    Require(!LoadTextureMip(mipTga, sizeof mipTga - 1, *map, 1), "accepted truncated mip TGA");
+    Require(LoadTextureMip(mipTga, sizeof mipTga, *map, 1), "TGA mip upload failed");
+    Require(map->SetMipFiltering(1, true), "PixelMap mip filtering failed");
+    glBindTexture(GL_TEXTURE_2D, first);
+    glGetTexImage(GL_TEXTURE_2D, 1, GL_RGBA, GL_UNSIGNED_BYTE, mipRead);
+    std::vector<unsigned char> expectedMip(sizeof mipRead);
+    for (int i = 0; i < 4; ++i) Expect(expectedMip, i, mip555[i]);
+    for (size_t i = 0; i < sizeof mipRead; ++i)
+        Require(mipRead[i] == expectedMip[i], "wrong converted mip texels");
+    glBindTexture(GL_TEXTURE_2D, GLuint(uintptr_t(restored.GetTextureHandle())));
+    glGetTexImage(GL_TEXTURE_2D, 1, GL_RGBA, GL_UNSIGNED_BYTE, mipRead);
+    for (size_t i = 0; i < sizeof mipRead; ++i)
+        Require(mipRead[i] == expectedMip[i], "wrong mip texels after disk restore");
+    Require(map->UpdateRGBA8(0, 0, 1, 1, expected.data()), "mip invalidating update failed");
+    Require(!map->MipSourceValid(), "update did not invalidate mip source");
+    glBindTexture(GL_TEXTURE_2D, first);
+    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, &maxLevel);
+    Require(maxLevel == 0, "update left stale mip filtering enabled");
+    Require(!map->SetMipFiltering(1, true), "update retained a stale mip chain");
     const unsigned generation = backend.TextureGeneration();
     Require(generation != 0, "the GL backend reports no texture generation");
 
@@ -162,6 +330,8 @@ int main()
             "the handle changed without a context loss");
 
     // 2. Loss, then an unrelated texture that may reuse the dead name.
+    Require(map->UploadMipLevel(mip555, 1, 2, 2), "mip upload before loss failed");
+    Require(map->SetMipFiltering(1, true), "mip enable before loss failed");
     KillTexture(first);
     Require(backend.TextureGeneration() != generation, "OnSurfaceLost did not bump the generation");
     GLuint unrelated = 0;
@@ -179,6 +349,8 @@ int main()
     Require(second && second != unrelated && glIsTexture(second), "no live texture bound after the loss");
     Require(GLuint(uintptr_t(map->GetTextureHandle())) == second, "the handle is not the bound texture");
     Require(Read(second) == expected, "wrong texels after the loss");
+    Require(!map->MipSourceValid(), "context loss forgot mip source invalidation");
+    Require(!map->SetMipFiltering(1, true), "context loss retained a stale mip chain");
     Require(!glIsEnabled(GL_BLEND) && !glIsEnabled(GL_DEPTH_TEST), "the restore changed blend or depth state");
     Require(glIsTexture(unrelated), "the restore deleted an unrelated texture");
 
@@ -201,6 +373,7 @@ int main()
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, marker);
     glBindTexture(GL_TEXTURE_2D, 0);
     map->Load(source, W, H);
+    Require(map->MipSourceValid(), "base reload did not reset mip source validity");
     Require(glIsTexture(reused), "Load deleted a texture it did not own");
 
     // 6. Destruction after a loss must not delete whatever reuses the name.

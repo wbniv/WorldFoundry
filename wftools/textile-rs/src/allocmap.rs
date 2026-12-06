@@ -123,6 +123,46 @@ impl AllocationMap {
         None
     }
 
+    // Reserve a 16-bit image and its border on an integer texel grid. The
+    // content origin must remain aligned at every generated mip level.
+    pub fn find_padded(&mut self, src: &Bitmap, id: i32, padding: i32) -> Option<(i32, i32)> {
+        if src.bitdepth != 16 || padding <= 0 || self.x_align % self.k != 0 {
+            return None;
+        }
+        let pixels_per_slot = self.x_align / self.k;
+        let src_w = (src.width + 2 * padding + pixels_per_slot - 1) / pixels_per_slot;
+        let src_h = (src.height + 2 * padding + self.y_align - 1) / self.y_align;
+        for y in 0..self.y_slots {
+            for x in 0..self.x_slots {
+                let content_x = x * pixels_per_slot + padding;
+                let content_y = y * self.y_align + padding;
+                if content_x % padding != 0 || content_y % padding != 0 {
+                    continue;
+                }
+                if x + src_w > self.x_slots || y + src_h > self.y_slots {
+                    continue;
+                }
+                // A padded texture only needs the content origin aligned to
+                // the deepest mip. Requiring alignment to its padded width
+                // wastes most of the page without improving UV correctness.
+                let mut free = true;
+                'cells: for yy in y..y + src_h {
+                    for xx in x..x + src_w {
+                        if self.table[(yy * self.x_slots + xx) as usize] != UNALLOCATED {
+                            free = false;
+                            break 'cells;
+                        }
+                    }
+                }
+                if free {
+                    self.mark(x, y, src_w, src_h, id);
+                    return Some((content_x, content_y));
+                }
+            }
+        }
+        None
+    }
+
     pub fn print_to(&self, out: &mut dyn Write) {
         let _ = writeln!(out, "<pre>");
         for y in 0..self.y_extent() {

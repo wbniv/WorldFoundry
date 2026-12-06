@@ -65,6 +65,85 @@ int main(int argc, char** argv)
     RendererBackend* backend = ModernBackendInstance();
     backend->SetLightingEnabled(false); backend->SetFogEnabled(false);
 
+    // Five-bit storage must preserve the channel values used to reconstruct
+    // indexed-palette entries, as well as binary cutout alpha.
+    PixelMap compact(PixelMap::MEMORY_VIDEO, 32, 2, true, true);
+    unsigned short compactSource[64];
+    for (int i = 0; i < 32; ++i) {
+        compactSource[i] = static_cast<unsigned short>((i << 10) | (i << 5) | i);
+        compactSource[32 + i] = 0;
+    }
+    compactSource[0] = 0x8000; // opaque black rather than a transparent hole
+    compact.Load(compactSource, 32, 2);
+    glBindTexture(GL_TEXTURE_2D, GLuint(uintptr_t(compact.GetTextureHandle())));
+    unsigned char compactRead[32 * 2 * 4] = {};
+    glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, compactRead);
+    for (int i = 0; i < 32; ++i) {
+        if (compactRead[4*i] / 8 != i || compactRead[4*i+1] / 8 != i)
+            std::cerr << "compact index " << i << " became " << int(compactRead[4*i]) << ", " << int(compactRead[4*i+1]) << std::endl;
+        Require(compactRead[4*i] / 8 == i && compactRead[4*i+1] / 8 == i,
+                "compact storage changed a palette index channel");
+        Require(compactRead[4*i+3] == 255 && compactRead[4*(32+i)+3] == 0,
+                "compact storage changed binary alpha");
+    }
+    const unsigned short compactMip[16] = {0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,
+                                           0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,0x7fff,0x7fff};
+    Require(compact.UploadMipLevel(compactMip, 1, 16, 1), "compact mip upload failed");
+    const unsigned char partial[] = {20, 40, 60, 128};
+    Require(compact.UpdateRGBA8(0, 0, 1, 1, partial), "compact texture promotion failed");
+    glBindTexture(GL_TEXTURE_2D, GLuint(uintptr_t(compact.GetTextureHandle())));
+    glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, compactRead);
+    Require(compactRead[3] == 128, "compact texture promotion lost partial alpha");
+
+    // Two materials can share an atlas while only one has mip-safe content.
+    // Exercise both streaming and static batches and inspect the actual GL
+    // sampler after each draw rather than only checking the requested state.
+    PixelMap mipAtlas(PixelMap::MEMORY_VIDEO, 4, 4);
+    const unsigned short mipBase[16] = {0x7c00,0x7c00,0x7c00,0x7c00,
+        0x7c00,0x7c00,0x7c00,0x7c00,0x7c00,0x7c00,0x7c00,0x7c00,
+        0x7c00,0x7c00,0x7c00,0x7c00};
+    const unsigned short mipLevel[4] = {0x03e0,0x03e0,0x03e0,0x03e0};
+    mipAtlas.Load(mipBase, 4, 4);
+    Require(mipAtlas.UploadMipLevel(mipLevel, 1, 2, 2), "mip level upload failed");
+    const RBStaticTriangle mipTriangle = Triangle(-.9f, 1, 1, 1);
+    auto mipFilter = [&]() {
+        glBindTexture(GL_TEXTURE_2D, GLuint(uintptr_t(mipAtlas.GetTextureHandle())));
+        GLint filter = 0;
+        glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, &filter);
+        return filter;
+    };
+    backend->SetTextureModulation(true);
+    backend->SetMipmapped(true);
+    backend->DrawTriangle(mipTriangle.v[0], mipTriangle.v[1], mipTriangle.v[2], 0, 0, 1, &mipAtlas, true, false);
+    backend->EndFrame();
+    Require(mipFilter() == GL_LINEAR_MIPMAP_LINEAR, "streaming draw did not enable mip filtering");
+    backend->SetMipmapped(false);
+    const RBStaticMeshHandle mipMesh = backend->CreateStaticMesh(&mipTriangle, 1);
+    Require(mipMesh, "mip static mesh allocation failed");
+    const unsigned mipIndex = 0;
+    backend->DrawStaticTriangles(mipMesh, &mipIndex, 1, &mipAtlas, false);
+    backend->EndFrame();
+    Require(mipFilter() != GL_LINEAR_MIPMAP_LINEAR, "base-only material retained mip filtering");
+    backend->SetMipmapped(true);
+    backend->DrawStaticTriangles(mipMesh, &mipIndex, 1, &mipAtlas, false);
+    backend->EndFrame();
+    Require(mipFilter() == GL_LINEAR_MIPMAP_LINEAR, "static draw did not enable mip filtering");
+    backend->SetMipmappingEnabled(false);
+    backend->DrawStaticTriangles(mipMesh, &mipIndex, 1, &mipAtlas, false);
+    backend->EndFrame();
+    Require(mipFilter() != GL_LINEAR_MIPMAP_LINEAR, "level setting did not disable mip filtering");
+    backend->SetMipmappingEnabled(true);
+    backend->DrawStaticTriangles(mipMesh, &mipIndex, 1, &mipAtlas, false);
+    backend->EndFrame();
+    Require(mipFilter() == GL_LINEAR_MIPMAP_LINEAR, "level setting did not restore mip filtering");
+    mipAtlas.DisableMipLevels();
+    backend->DrawStaticTriangles(mipMesh, &mipIndex, 1, &mipAtlas, false);
+    backend->EndFrame();
+    Require(mipFilter() != GL_LINEAR_MIPMAP_LINEAR, "failed mip chain remained enabled");
+    backend->DestroyStaticMesh(mipMesh);
+    backend->SetMipmapped(false);
+    backend->SetTextureModulation(false);
+
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
     PixelMap transparent(PixelMap::MEMORY_VIDEO, 1, 1);
@@ -92,7 +171,7 @@ int main(int argc, char** argv)
     Require(animated.UpdateRGBA8(0, 0, 1, 1, greenUpdate), "in-place texture update failed");
     Require(animated.GetTextureHandle() == stableHandle, "in-place update replaced the texture handle");
     Require(!animated.UpdateRGBA8(1, 0, 1, 1, greenUpdate), "out-of-range texture update accepted");
-    clear(); backend->SetOpacity(1); backend->SetAlphaCutout(false); backend->SetTextureModulation(false);
+    clear(); backend->SetOpacity(1); backend->SetAlphaCutout(false); backend->SetTextureModulation(true);
     const RBStaticTriangle animatedTriangle = Triangle(-.9f,1,1,1);
     backend->DrawTriangle(animatedTriangle.v[0],animatedTriangle.v[1],animatedTriangle.v[2],0,0,1,&animated,true,false);
     backend->EndFrame(); Pixel(16,24,0,255,0);

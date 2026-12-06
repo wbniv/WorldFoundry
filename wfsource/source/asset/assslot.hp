@@ -69,7 +69,7 @@ class AssetSlot
 {
 public:
 public:
-	AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int assetCount, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset);
+	AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int assetCount, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset, const int32* originalOffsets = NULL, class _DiskFile* mipDisk = NULL);
 	~AssetSlot();
 
 	const RMUV& GetRMUV() const;
@@ -77,6 +77,7 @@ public:
 	binistream LookupAsset(packedAssetID asset) const;
 	const void* LookupAssetMemory(packedAssetID id) const;
     const PixelMap& GetTexturePixelMap() const;
+    const PixelMap* GetMipPage(unsigned index) const;
     
 	Memory& GetSlotMemory();
 	const Memory& GetSlotMemory() const;
@@ -87,6 +88,7 @@ public:
 #endif
 
 	void Validate() const;
+    void RestoreMipLevels(class _DiskFile& file);
 private:
    void* LoadChunk( binistream& stream,  int32 tag);
 
@@ -97,6 +99,19 @@ private:
 	LMalloc      _assetsMemory;
 	AssetMap*    _assetMap;				// map of pointers into the lmalloc array of loaded assets
    VideoMemory& _videoMemory;
+    struct MipSource { int32 offset = 0, size = 0; };
+    struct StandaloneMipPage {
+        PixelMap* map = NULL;
+        MipSource levels[12];
+        int count = 0;
+        unsigned generation = 0;
+        unsigned revision = 0;
+    };
+    StandaloneMipPage _standalone[31];
+    MipSource _mipSources[12];
+    int _mipLevelCount = 0;
+    unsigned _mipGeneration = 0;
+    unsigned _mipTextureRevision = 0;
 };
 
 //=============================================================================

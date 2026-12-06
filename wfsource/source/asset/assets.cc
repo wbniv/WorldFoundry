@@ -26,6 +26,7 @@
 #include <cpplib/libstrm.hp>
 #include "assets.hp"
 #include "assslot.hp"
+#include <asset/mipstream.hp>
 #include <gfx/texture.hp>
 #include <gfx/static_mesh.hp>
 
@@ -142,32 +143,18 @@ AssetManager::LoadPermanents()
 //	AssertMsg(_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size <  STREAM_BUFFER_SIZE,"_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size = " << _levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size << ", STREAM_BUFFER_SIZE =" << STREAM_BUFFER_SIZE);  // otherwise it won't fit
 	assert(_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size % DiskFileCD::_SECTOR_SIZE == 0);
 
-//	char* streamBuffer = new (HALScratchLmalloc) char[_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size];
-	char* streamBuffer = new (HALLmalloc) char[_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size];
-	assert(ValidPtr(streamBuffer));
-	_diskFile.ReadBytes(streamBuffer,_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size);
- 	CHUNKHDR& chdr = *((CHUNKHDR*)streamBuffer);
-	assert(chdr.tag = IFFTAG('P','E','R','M'));
-
-	int maxAsset = 0;
-	{
-		binistream roomStream((void*)(((char*)streamBuffer)+sizeof(CHUNKHDR)),chdr.size);
-		roomStream.seekg(0);
-		while(roomStream.getFilelen() > roomStream.tellg())
-		{
-			assert(roomStream.good());
-			IFFChunkIter roomChunkIter(roomStream);
-			++maxAsset;
-			assert(maxAsset < 4000);	// arbitrary; bumped 1000→4000 for qbert 1344-actor pyramid (2026-05-09)
-		}
-	}
-	binistream roomStream((void*)(((char*)streamBuffer)+sizeof(CHUNKHDR)),chdr.size);
+	const DiskTOC::TOCEntry& entry = _levelTOC.GetTOCEntry(TOC_PERM_INDEX);
+    CompactMipAssets compact;
+    if (!ReadCompactMipAssets(_diskFile, entry._offsetInDiskFile, entry._size, compact) || compact.bytes.empty())
+        FatalError("invalid permanent asset chunk\n");
+    const int maxAsset = static_cast<int>(compact.offsets.size());
+    binistream roomStream(compact.bytes.data(), static_cast<int32>(compact.bytes.size()));
 
 	// PERM memory is at offset 0 (constant, independent of the room-slot count).
 	_assets[PERM_SLOT_INDEX] = new (_memory) AssetSlot(PERM_SLOT_INDEX, AssetManager::ROOM_PERM_INDEX,roomStream, maxAsset, (void*)&_assetMemory[0],_cbPermMemory,_videoMemory,
-		*this, _levelTOC.GetTOCEntry(TOC_PERM_INDEX)._offsetInDiskFile + int32(sizeof(CHUNKHDR)));
+		*this, entry._offsetInDiskFile + int32(sizeof(CHUNKHDR)), compact.offsets.data(), compact.hasMipLevels ? &_diskFile : NULL);
 	assert(ValidPtr(_assets[PERM_SLOT_INDEX]));
-	HALLmalloc.Free(streamBuffer,_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size);
+    _diskFile.SeekRandom(entry._offsetInDiskFile + entry._size);
 }
 
 //=============================================================================
@@ -245,6 +232,15 @@ AssetManager::ReloadPixelMap(PixelMap& map, int32 offset, int32 size)
 	binistream page(buffer + (offset - start), size);
 	LoadTexture(page, map);
 	delete [] buffer;
+}
+
+//==============================================================================
+
+void
+AssetManager::RestoreMipLevels()
+{
+    for (int slot = 0; slot < MAX_ACTIVE_SLOTS; ++slot)
+        if (_assets[slot]) _assets[slot]->RestoreMipLevels(_diskFile);
 }
 
 //==============================================================================
@@ -328,6 +324,14 @@ AssetManager::LookupTexture(const char* name, int32 userData)			// in streaming,
 
 	AssertMsg(ValidPtr(rmuv),"could not find texture <" << name <<"> in room " << assetID.Room());
 	DBSTREAM2( casset << "returning " << *rmuv << std::endl; )
+    if (rmuv->mipPage) {
+        const PixelMap* page = slot.GetMipPage(rmuv->mipPage);
+        if (!page && &slot.GetTexturePixelMap() == &GetAssetSlot(PERM_SLOT_INDEX).GetTexturePixelMap())
+            page = GetAssetSlot(PERM_SLOT_INDEX).GetMipPage(rmuv->mipPage);
+        if (!page)
+            FatalError("missing standalone mip texture page\n");
+        return LookupTextureStruct(*((Texture*)rmuv), *page);
+    }
     return LookupTextureStruct(*((Texture*)rmuv),slot.GetTexturePixelMap());
 }                 
 

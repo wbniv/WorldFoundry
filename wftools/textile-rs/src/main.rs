@@ -12,6 +12,7 @@ mod locfile;
 mod profile;
 mod rmuv;
 mod texture;
+mod mipmap;
 
 use std::fs::File;
 use std::io::{BufWriter, Write};
@@ -43,7 +44,7 @@ fn usage() -> ! {
     eprintln!("  -transparent=r,g,b   Transparent colour [0,0,0]");
     eprintln!("  -colourcycle=<file>  Colour cycle INI file");
     eprintln!("  -powerof2size        Require power-of-two texture dimensions");
-    eprintln!("  -mipmap              Generate mip-mapping bitmaps");
+    eprintln!("  -mipmap=<names>      Generate mip pages for comma-separated texture basenames");
     eprintln!("  -Tpsx                Target: PlayStation");
     eprintln!("  -Twin                Target: Windows");
     eprintln!("  -Tlinux              Target: Linux");
@@ -102,6 +103,13 @@ fn main() {
             cfg.power_of2 = true;
         } else if arg == "-mipmap" {
             cfg.mip_mapping = true;
+        } else if let Some(v) = arg.strip_prefix("-mipmap=") {
+            cfg.mip_mapping = true;
+            cfg.mip_textures = v.split(',').map(|s| s.trim().to_ascii_lowercase())
+                .filter(|s| !s.is_empty()).collect();
+        } else if let Some(v) = arg.strip_prefix("-separate=") {
+            cfg.separate_textures = v.split(',').map(|s| s.trim().to_ascii_lowercase())
+                .filter(|s| !s.is_empty()).collect();
         } else if arg == "-sourcecontrol" {
             cfg.source_control = true;
         } else if arg == "-keeproompage" {
@@ -204,6 +212,11 @@ fn main() {
         process::exit(1);
     }
 
+    if cfg.mip_mapping && cfg.mip_textures.is_empty() {
+        eprintln!("textile: -mipmap requires comma-separated texture basenames");
+        process::exit(1);
+    }
+
     assert!(cfg.x_page > 0, "x_page must be positive");
     assert!(cfg.y_page > 0, "y_page must be positive");
 
@@ -232,6 +245,7 @@ fn main() {
     let n_rooms = get_int("Rooms", "nRooms", 1, &cfg.ini_file);
 
     let mut global_error = false;
+    let mut mip_found = Vec::new();
 
     if n_rooms == 1 && !cfg.keep_room_page {
         // One room is always resident with the perm page and nothing streams, so its
@@ -245,8 +259,8 @@ fn main() {
         while !fits(&objects, w, h, &cfg) && (w < 2048 || h < 2048) {
             if w <= h && w < 2048 { w *= 2 } else { h *= 2 }
         }
-        process_objects("Room0", &[], cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
-        process_objects("Perm", &objects, w, h, &cfg, &mut log, &mut global_error);
+        process_objects("Room0", &[], cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error, &mut mip_found);
+        process_objects("Perm", &objects, w, h, &cfg, &mut log, &mut global_error, &mut mip_found);
         // An empty atlas still crops to one alignment cell, so mark Room0's page empty explicitly: 0x0.
         let mut empty = [0u8; 18];
         empty[2] = 2;   // uncompressed true-colour
@@ -265,11 +279,17 @@ fn main() {
     } else {
         for room in 0..n_rooms {
             let room_name = format!("Room{}", room);
-            process_room(&room_name, cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error);
+            process_room(&room_name, cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error, &mut mip_found);
         }
-        process_room("Perm", cfg.perm_x_page, cfg.perm_y_page, &cfg, &mut log, &mut global_error);
+        process_room("Perm", cfg.perm_x_page, cfg.perm_y_page, &cfg, &mut log, &mut global_error, &mut mip_found);
     }
 
+    for name in cfg.mip_textures.iter().chain(cfg.separate_textures.iter()) {
+        if !mip_found.contains(name) {
+            eprintln!("textile: requested mip texture not found: {}", name);
+            global_error = true;
+        }
+    }
     // ── Close HTML log ───────────────────────────────────────────────────────
     write_html_footer(&mut log);
     let _ = log.flush();   // must flush before process::exit() skips Drop

@@ -43,7 +43,9 @@ public:
 	int16 palx, paly;
 //	struct
 //	{
-		unsigned short : 10;
+		unsigned short bMipmapped : 1;
+		unsigned short mipPage : 5;
+		unsigned short : 4;
 		unsigned short bTranslucent : 1;
 		unsigned short bitdepth : 5;
 //	};

@@ -551,6 +551,18 @@ public:
         if (_indexedPaletteEnabled != enabled) Flush();
         _indexedPaletteEnabled = enabled;
     }
+    void SetMipmapped(bool enabled) override
+    {
+        if (_mipmapped == enabled) return;
+        Flush();
+        _mipmapped = enabled;
+    }
+    void SetMipmappingEnabled(bool enabled) override
+    {
+        if (_mipmappingEnabled == enabled) return;
+        Flush();
+        _mipmappingEnabled = enabled;
+    }
     void SetOpacity(float opacity) override
     {
         if (_opacity == opacity) return;
@@ -852,7 +864,8 @@ public:
         const GLint  rgb5Format = GL_RGB5;
 #endif
         const GLint  internalFormat =
-            (format == RB_TEX_RGB5) ? rgb5Format : GL_RGBA;
+            (format == RB_TEX_RGB5) ? rgb5Format :
+            (format == RB_TEX_RGBA5551) ? GL_RGB5_A1 : GL_RGBA;
         const GLenum externalFormat =
             (format == RB_TEX_RGB5) ? GL_RGB  : GL_RGBA;
         glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height,
@@ -867,6 +880,48 @@ public:
             return;
         GLuint name = (GLuint)(uintptr_t)handle;
         glDeleteTextures(1, &name);
+    }
+
+    bool UploadTextureMipRGBA8(RBTextureHandle handle, int level, int width, int height,
+                               const unsigned char* pixels, RBTextureFormat format) override
+    {
+        if (!handle || !pixels || level <= 0 || width <= 0 || height <= 0)
+            return false;
+
+        Flush();
+        GLint binding = 0, alignment = 4;
+        glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+        glGetIntegerv(GL_UNPACK_ALIGNMENT, &alignment);
+        glBindTexture(GL_TEXTURE_2D, (GLuint)(uintptr_t)handle);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+        glTexImage2D(GL_TEXTURE_2D, level, format == RB_TEX_RGBA5551 ? GL_RGB5_A1 : GL_RGBA, width, height, 0,
+                     GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+        const GLenum error = glGetError();
+        glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
+        glBindTexture(GL_TEXTURE_2D, (GLuint)binding);
+        return error == GL_NO_ERROR;
+    }
+
+    bool SetTextureMipFiltering(RBTextureHandle handle, int maxLevel, bool enabled) override
+    {
+        if (!handle || maxLevel < 0 || (enabled && maxLevel == 0))
+            return false;
+
+        Flush();
+        GLint binding = 0;
+        glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+        glBindTexture(GL_TEXTURE_2D, (GLuint)(uintptr_t)handle);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, enabled ? maxLevel : 0);
+#if defined(GFX_ZBUFFER)
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                        enabled ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
+#else
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                        enabled ? GL_LINEAR_MIPMAP_LINEAR : GL_NEAREST);
+#endif
+        const GLenum error = glGetError();
+        glBindTexture(GL_TEXTURE_2D, (GLuint)binding);
+        return error == GL_NO_ERROR;
     }
 
     bool UpdateTextureRGBA8(RBTextureHandle handle, int textureHeight, int x, int y, int width, int height,
@@ -1217,6 +1272,8 @@ private:
     unsigned char _batchPaletteKinds = 0;
     bool _customProgram = false;
     bool _indexedPaletteEnabled = false;
+    bool _mipmapped = false;
+    bool _mipmappingEnabled = true;
     GLuint _indexedPaletteTexture = 0;
     std::uint64_t _indexedPaletteRevision = 0;
     bool _paletteEnabled=false; unsigned _paletteDark=0,_paletteLight=0xffffff;
@@ -1525,6 +1582,19 @@ private:
             }
             glActiveTexture(GL_TEXTURE0);
             _curTexture->SetGLTexture();
+            const int mipLevel = _mipmappingEnabled && _mipmapped && !_indexedPaletteEnabled && !_alphaCutout
+                ? _curTexture->UploadedMipLevels() : 0;
+            if (_curTexture->MipFilterLevel() != mipLevel) {
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, mipLevel);
+#if defined(GFX_ZBUFFER)
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                                mipLevel ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
+#else
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+                                mipLevel ? GL_LINEAR_MIPMAP_LINEAR : GL_NEAREST);
+#endif
+                _curTexture->RecordMipFiltering(mipLevel);
+            }
             glUniform1i(uniforms.tex, 0);
             glUniform1i(uniforms.useTex, _modulateTexture ? 3 : 1);
             glUniform1i(uniforms.alphaCutout, _alphaCutout ? 1 : 0);

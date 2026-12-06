@@ -30,6 +30,7 @@
 #include <gfx/renderer.hp>
 #include <hal/hal.h>		// FatalError
 #include <cstring>
+#include <vector>
 #include <cstddef>
 
 
@@ -44,7 +45,7 @@ struct RGB_pixel
 
 #include <wf_lifetime_gl.hpp>
 
-PixelMap::PixelMap(int flags, int xSize, int ySize, bool keepPixels)
+PixelMap::PixelMap(int flags, int xSize, int ySize, bool keepPixels, bool compactBinaryAlpha)
 {
 	assert(flags == MEMORY_VIDEO);
 
@@ -72,6 +73,16 @@ PixelMap::PixelMap(int flags, int xSize, int ySize, bool keepPixels)
     // it ever became a texture.
     _textureHandle = NULL;
     _textureGeneration = 0;
+#if SIXTEEN_BIT_VRAM
+    _textureFormat = RB_TEX_RGB5;
+#else
+    _textureFormat = compactBinaryAlpha ? RB_TEX_RGBA5551 : RB_TEX_RGBA8;
+#endif
+    _mipFiltering = false;
+    _mipFilterLevel = 0;
+    _uploadedMipLevels = 0;
+    _mipSourceInvalidated = false;
+    _textureRevision = 0;
 
 
 
@@ -111,6 +122,12 @@ PixelMap::PixelMap(PixelMap& parent,int xPos, int yPos, int xSize, int ySize)
     // value happens to name a live one.
     _textureHandle = NULL;
     _textureGeneration = 0;
+    _textureFormat = parent._textureFormat;
+    _mipFiltering = false;
+    _mipFilterLevel = 0;
+    _uploadedMipLevels = 0;
+    _mipSourceInvalidated = false;
+    _textureRevision = 0;
 	Validate();
     std::cout << "PixelMap::PixelMap: subpixelmap = " << this << std::endl;
 }
@@ -127,16 +144,6 @@ PixelMap::~PixelMap()
 }
 
 //==============================================================================
-
-static RBTextureFormat
-PixelMapTextureFormat()
-{
-#if SIXTEEN_BIT_VRAM
-    return RB_TEX_RGB5;
-#else
-    return RB_TEX_RGBA8;
-#endif
-}
 
 void
 PixelMap::DestroyLiveTexture()
@@ -176,10 +183,16 @@ PixelMap::RestoreTextureAfterContextLoss() const
 #ifdef WF_LIFETIME_DIAGNOSTICS
     wflifetime::Scope textureOwner(_lifetimeOwner);
 #endif
-    _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), _pixelBuffer);
+    _textureHandle = backend.CreateTexture(_xSize, _ySize, _textureFormat, _pixelBuffer);
     _textureGeneration = generation;
-    if (!_pixelBuffer && _source)
+    _mipFiltering = false;
+    _mipFilterLevel = 0;
+    _uploadedMipLevels = 0;
+    if (!_pixelBuffer && _source) {
+        _restoring = true;
         _source->ReloadPixelMap(const_cast<PixelMap&>(*this), _sourceOffset, _sourceSize);
+        _restoring = false;
+    }
 #if !defined(WF_TARGET_IOS) && !defined(WF_TARGET_MACOS)
     if (depth) glEnable(GL_DEPTH_TEST); else glDisable(GL_DEPTH_TEST);
     if (blend) glEnable(GL_BLEND); else glDisable(GL_BLEND);
@@ -219,6 +232,13 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
          return;             // kts ugly
      }
 
+    if (!_restoring) {
+        ++_textureRevision;
+        _mipSourceInvalidated = false;
+        _uploadedMipLevels = 0;
+        if (_mipFiltering && !SetMipFiltering(0, false))
+            FatalError("PixelMap::Load: could not disable mip filtering\n");
+    }
 
 
     psxRECT rect;
@@ -260,6 +280,11 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
 			destPixel[0] = ((*pixels >> 10) & 0x1f) << 3;
 			destPixel[1] = ((*pixels >> 5) & 0x1f) << 3;
 			destPixel[2] = (*pixels & 0x1f) << 3;
+            if (_textureFormat == RB_TEX_RGBA5551) {
+                destPixel[0] |= destPixel[0] >> 5;
+                destPixel[1] |= destPixel[1] >> 5;
+                destPixel[2] |= destPixel[2] >> 5;
+            }
 			if(*pixels == 0x8000)
 				destPixel[3] = 255;	// be black
 			else if(*pixels == 0)
@@ -311,11 +336,95 @@ PixelMap::Upload()
 #ifdef WF_LIFETIME_DIAGNOSTICS
     wflifetime::Scope textureOwner(_lifetimeOwner);
 #endif
-    _textureHandle = backend.CreateTexture(_xSize, _ySize, PixelMapTextureFormat(), _pixelBuffer);
+    _textureHandle = backend.CreateTexture(_xSize, _ySize, _textureFormat, _pixelBuffer);
     _textureGeneration = backend.TextureGeneration();
     // NULL is tolerated, not asserted: a backend with no GPU (the headless
     // stub) legitimately returns it, and the draw path already handles an
     // absent texture.
+}
+
+//==============================================================================
+
+bool
+PixelMap::UploadMipLevel(const uint16* pixels, int level, int width, int height)
+{
+    return UploadMipLevelLE(reinterpret_cast<const unsigned char*>(pixels), level, width, height);
+}
+
+bool
+PixelMap::UploadMipLevelLE(const unsigned char* pixels, int level, int width, int height)
+{
+    if (_parent || _flags != MEMORY_VIDEO || !_textureHandle || !pixels || level <= 0)
+        return false;
+
+    int expectedWidth = _xSize;
+    int expectedHeight = _ySize;
+    for (int i = 0; i < level; ++i)
+    {
+        if (expectedWidth == 1 && expectedHeight == 1)
+            return false;
+        expectedWidth = expectedWidth > 1 ? expectedWidth / 2 : 1;
+        expectedHeight = expectedHeight > 1 ? expectedHeight / 2 : 1;
+    }
+    if (width != expectedWidth || height != expectedHeight)
+        return false;
+
+    RestoreTextureAfterContextLoss();
+    if (!_textureHandle)
+        return false;
+    if (level != _uploadedMipLevels + 1)
+        return false;
+    if (_mipFiltering && !SetMipFiltering(0, false))
+        return false;
+
+    const size_t count = static_cast<size_t>(width) * static_cast<size_t>(height);
+    std::vector<unsigned char> rgba(count * 4);
+    for (size_t i = 0; i < count; ++i)
+    {
+        const uint16 value = static_cast<uint16>(pixels[i * 2] | (pixels[i * 2 + 1] << 8));
+        rgba[i * 4] = ((value >> 10) & 0x1f) << 3;
+        rgba[i * 4 + 1] = ((value >> 5) & 0x1f) << 3;
+        rgba[i * 4 + 2] = (value & 0x1f) << 3;
+        if (_textureFormat == RB_TEX_RGBA5551) {
+            rgba[i * 4] |= rgba[i * 4] >> 5;
+            rgba[i * 4 + 1] |= rgba[i * 4 + 1] >> 5;
+            rgba[i * 4 + 2] |= rgba[i * 4 + 2] >> 5;
+        }
+        rgba[i * 4 + 3] = value == 0x8000 ? 255 : value == 0 ? 0 :
+                          (value & 0x8000) ? 128 : 255;
+    }
+    if (!RendererBackendGet().UploadTextureMipRGBA8(_textureHandle, level, width, height, rgba.data(), _textureFormat))
+        return false;
+    _uploadedMipLevels = level;
+    return true;
+}
+
+bool
+PixelMap::SetMipFiltering(int maxLevel, bool enabled)
+{
+    if (_parent || _flags != MEMORY_VIDEO || !_textureHandle || maxLevel < 0 ||
+        (enabled && maxLevel == 0))
+        return false;
+    RestoreTextureAfterContextLoss();
+    if (enabled && maxLevel > _uploadedMipLevels)
+        return false;
+    if (!RendererBackendGet().SetTextureMipFiltering(_textureHandle, maxLevel, enabled))
+        return false;
+    _mipFiltering = enabled;
+    _mipFilterLevel = enabled ? maxLevel : 0;
+    return true;
+}
+
+void
+PixelMap::DisableMipLevels()
+{
+    if (_parent) {
+        _parent->DisableMipLevels();
+        return;
+    }
+    if (_mipFiltering)
+        SetMipFiltering(0, false);
+    _uploadedMipLevels = 0;
 }
 
 //==============================================================================
@@ -337,7 +446,9 @@ PixelMap::UpdateRGBA8(int x, int y, int width, int height, const unsigned char* 
         if (!_source)
             FatalError("PixelMap::UpdateRGBA8: a page with no CPU copy has no source\n");
         _pixelBuffer = new GLubyte[_xSize*_ySize*4];
+        _restoring = true;
         _source->ReloadPixelMap(*this, _sourceOffset, _sourceSize);
+        _restoring = false;
     }
 
     // PixelMap's resident buffer is RGBA8 in this build. Keep the CPU image in
@@ -347,9 +458,28 @@ PixelMap::UpdateRGBA8(int x, int y, int width, int height, const unsigned char* 
                     pixels + row * width * 4, (size_t)width * 4);
     if (!_textureHandle)
         return false;
+    if (_textureFormat == RB_TEX_RGBA5551) {
+        bool partialAlpha = false;
+        for (int i = 0; i < width * height; ++i)
+            partialAlpha |= pixels[i * 4 + 3] != 0 && pixels[i * 4 + 3] != 255;
+        if (partialAlpha) {
+            RendererBackendGet().EndFrame();
+            _textureFormat = RB_TEX_RGBA8;
+            _mipSourceInvalidated = true;
+            ++_textureRevision;
+            DestroyLiveTexture();
+            Upload();
+            return _textureHandle != NULL;
+        }
+    }
     // After a context loss the old name is dead; re-creating from the buffer
     // (which already holds these rows) also uploads this update.
     RestoreTextureAfterContextLoss();
+    if (_mipFiltering && !SetMipFiltering(0, false))
+        return false;
+    _uploadedMipLevels = 0;
+    _mipSourceInvalidated = true;
+    ++_textureRevision;
     return RendererBackendGet().UpdateTextureRGBA8(_textureHandle, _ySize, x, y, width, height, pixels);
 }
 

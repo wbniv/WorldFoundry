@@ -50,8 +50,10 @@ RMUV::RMUV( void* ppRMUV, int xOffset, int yOffset )
 // loop through all entries, adding in base offset
 	for ( int ruvIndex=0; ruvIndex<_nEntries; ++ruvIndex )
 	{
-		_tblRMUV[ruvIndex].u += xOffset;
-		_tblRMUV[ruvIndex].v += yOffset;
+        if (!_tblRMUV[ruvIndex].mipPage) {
+		    _tblRMUV[ruvIndex].u += xOffset;
+		    _tblRMUV[ruvIndex].v += yOffset;
+        }
 	}
 }
 

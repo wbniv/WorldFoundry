@@ -657,7 +657,7 @@ public:
         // RB_TEX_RGB5 is the SIXTEEN_BIT_VRAM path, which feeds 3 bytes/texel.
         // Metal has no 24-bit format, and this build does not use it, so refuse
         // loudly rather than silently sample garbage if it is ever switched on.
-        if (format != RB_TEX_RGBA8 && format != RB_TEX_COVERAGE8) {
+        if (format != RB_TEX_RGBA8 && format != RB_TEX_COVERAGE8 && format != RB_TEX_RGBA5551) {
             NSLog(@"wf_game: MetalBackend: RB_TEX_RGB5 not implemented");
             return NULL;
         }

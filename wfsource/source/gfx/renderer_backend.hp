@@ -87,7 +87,8 @@ enum RBTextureFormat
 {
     RB_TEX_RGBA8,       // 4 bytes/texel, tightly packed
     RB_TEX_COVERAGE8,   // 1 byte/texel; native-pixel bitmap glyph coverage
-    RB_TEX_RGB5         // GL_RGB5 internal, RGB bytes in (SIXTEEN_BIT_VRAM builds)
+    RB_TEX_RGB5,        // GL_RGB5 internal, RGB bytes in (SIXTEEN_BIT_VRAM builds)
+    RB_TEX_RGBA5551     // 5-bit colour + binary alpha; RGBA8 input bytes
 };
 
 class RendererBackend
@@ -149,6 +150,10 @@ public:
     // A material's atlas image encodes immutable indices; the active level
     // supplies the 256-entry color table separately.
     virtual void SetIndexedPalette(bool /*enabled*/) {}
+    // Material requests mip sampling when its atlas region has a valid chain.
+    virtual void SetMipmapped(bool /*enabled*/) {}
+    // Level-wide control. Mip-capable materials use mipmaps by default.
+    virtual void SetMipmappingEnabled(bool /*enabled*/) {}
 
     // Explicit opt-in material opacity. Legacy materials remain opaque.
     virtual void SetOpacity(float /*opacity*/) {}
@@ -229,6 +234,20 @@ public:
                                     int /*x*/, int /*y*/,
                                     int /*width*/, int /*height*/,
                                     const unsigned char* /*pixels*/) { return false; }
+
+    // Upload one complete RGBA8 mip level to an RGBA8 texture. Level zero is
+    // created by CreateTexture; callers upload the remaining levels in order
+    // and keep base-level filtering until the complete chain is resident.
+    virtual bool UploadTextureMipRGBA8(RBTextureHandle /*handle*/, int /*level*/,
+                                       int /*width*/, int /*height*/,
+                                       const unsigned char* /*pixels*/,
+                                       RBTextureFormat /*format*/ = RB_TEX_RGBA8) { return false; }
+
+    // Select filtering only after all levels through maxLevel are present.
+    // Disabling mip filtering is also used when an atlas update invalidates
+    // its chain. Unsupported backends retain their existing sampling policy.
+    virtual bool SetTextureMipFiltering(RBTextureHandle /*handle*/,
+                                        int /*maxLevel*/, bool /*enabled*/) { return false; }
 
     // Releases a handle from CreateTexture. NULL is a no-op, so callers do not
     // need to guard — which is what makes the zero-initialised handle safe in

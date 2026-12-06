@@ -25,9 +25,13 @@
 #include <pigsys/pigsys.hp>
 #include <hal/hal.h>
 #include <gfx/texture.hp>
+#include <asset/diskrange.hp>
 #include <gfx/pixelmap.hp>
 #include <iff/iffread.hp>
 #include <streams/binstrm.hp>
+#include <hal/diskfile.hp>
+#include <cstdint>
+#include <vector>
 
 
 //=============================================================================
@@ -113,6 +117,49 @@ LoadTexture(IFFChunkIter& textureIter, PixelMap& map)
    const char* buffer = textureIter.GetMemoryPtr(size);
    binistream textureStream((void*)buffer,size);
    LoadTexture(textureStream,map);
+}
+
+bool
+LoadTextureMip(const void* data, size_t size, PixelMap& map, int level)
+{
+    if (!data || size < 18 || level <= 0)
+        return false;
+    const unsigned char* bytes = static_cast<const unsigned char*>(data);
+    // The level packer writes plain 16-bit true-colour TGAs, with no image ID
+    // or colour map, in the same row order as the page passed to LoadTexture.
+    if (bytes[0] != 0 || bytes[1] != 0 || bytes[2] != 2 || bytes[16] != 16 ||
+        bytes[17] != 0)
+        return false;
+    const int width = bytes[12] | (bytes[13] << 8);
+    const int height = bytes[14] | (bytes[15] << 8);
+    if (width <= 0 || height <= 0)
+        return false;
+    int expectedWidth = map.GetXSize(), expectedHeight = map.GetYSize();
+    for (int i = 0; i < level; ++i) {
+        if (expectedWidth == 1 && expectedHeight == 1)
+            return false;
+        expectedWidth = expectedWidth > 1 ? expectedWidth / 2 : 1;
+        expectedHeight = expectedHeight > 1 ? expectedHeight / 2 : 1;
+    }
+    if (width != expectedWidth || height != expectedHeight)
+        return false;
+    const size_t pixels = static_cast<size_t>(width) * static_cast<size_t>(height);
+    if (pixels > (size - 18) / 2)
+        return false;
+    // Read the 16-bit values as little-endian bytes. TGA's 18-byte header
+    // does not guarantee native alignment, and no second 16-bit copy is needed.
+    return map.UploadMipLevelLE(bytes + 18, level, width, height);
+}
+
+bool
+RestoreTextureMip(_DiskFile& file, int32 offset, int32 size, PixelMap& map, int level, bool preservePosition)
+{
+    if (offset < 0 || size <= 0 || static_cast<int64_t>(offset) + size > INT32_MAX)
+        return false;
+    std::vector<unsigned char> bytes(static_cast<size_t>(size));
+    if (!ReadAlignedFileRange(file, offset, bytes.data(), size, preservePosition))
+        return false;
+    return LoadTextureMip(bytes.data(), bytes.size(), map, level);
 }
 
 //=============================================================================

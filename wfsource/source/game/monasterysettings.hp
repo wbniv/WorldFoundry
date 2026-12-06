@@ -4,7 +4,7 @@
 class MonasterySettings : public Actor {
 public:
     MonasterySettings(const SObjectStartupData* startupData);
-    virtual ~MonasterySettings() {}
+    virtual ~MonasterySettings();
     virtual EActorKind kind() const;
     virtual void update();
     virtual bool CanRender() const;

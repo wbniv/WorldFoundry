@@ -96,6 +96,7 @@ RenderObject3D::StreamFaces(int firstFace, int endFace)
         const Material& mat=*globalRendererVariables.currentRenderMaterial;
         RendererBackendGet().SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE)!=0, mat.PaletteDark(),mat.PaletteLight());
         RendererBackendGet().SetIndexedPalette((mat.GetMaterialFlags() & Material::TEXTURE_INDEXED)!=0);
+        RendererBackendGet().SetMipmapped(mat.HasMipLevels());
 		renderer = globalRendererVariables.currentRenderMaterial->Get3DRenderer();
 		int currentMaterial = globalRendererVariables.currentRenderFace->materialIndex;
 
@@ -118,6 +119,7 @@ RenderObject3D::StreamFaces(int firstFace, int endFace)
 		}
 	}
 	RendererBackendGet().SetIndexedPalette(false);
+	RendererBackendGet().SetMipmapped(false);
 }
 
 //============================================================================
