@@ -222,7 +222,7 @@ OUT_ORDER = ('CaravanYak2', 'CaravanYak1', 'CaravanYak0', 'Herder')     # outbou
 V_YAK = L.SPEED['yak']
 GAP_T = L.CARAVAN_GAP / V_YAK
 DAY_GATE = .3                   # a villager or the pack yak sets out only while daylight is above this
-WHEEL_REACH = 1.0               # a person within this of a prayer wheel turns it ...
+WHEEL_REACH = 1.3               # distance from a person's centre to the wheel centre
 WHEEL_TURN = 3.5                # ... once round, clockwise, eased over this many seconds; each pass adds a turn
 SWITCH = .75                    # a villager changes from its house's table to the stair's this far past the stair foot
 
@@ -606,7 +606,8 @@ def walkers(P, tq, sod, t, mi):
                 w(f'WheelPart{j}', ax, trow(slots, P.var('wb') + j, col - 1))
             if j + 1 < L.WHEEL_PARTS:
                 parts(j + 1)
-    parts(0)
+    if L.WHEEL_PARTS:
+        parts(0)
     big = 1e5
     ptabs = {key: P.table([(-big, 0)] + rows + [(big, 0)]) for key, rows in WHEEL_SCHEDULE.items()}
     lone = P.table([(-big, 0), (big, 0)])                            # no pass
@@ -669,7 +670,7 @@ def solo(s):
 
 
 def program():
-    P = Program('mg', cells_max=320)
+    P = Program('mg', cells_max=320, extra_inputs=('fp', 'rh', 'rm', 'rs'))
     hr, mi, sc, day = (X('v', k) for k in ('hr', 'mi', 'sc', 'day'))
     set_, w = P.set, P.write
     tm = P.var('t')
@@ -677,9 +678,27 @@ def program():
     set_('sod', hr * 3600 + tm)
     set_('mday', hr * 60 + mi)
     t, sod, mday = tm, P.var('sod'), P.var('mday')
+    wind = X('v', 'fp')  # accumulated elapsed wind time; speed changes do not reset phase
     set_('nh', prop(None, 'Houses', L.HOUSES_DEFAULT))          # the settings, read once a frame (each read is a call)
-    set_('nw', mn(mx(prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT), 0), L.PRAYER_WHEELS_MAX))   # a value saved before the maximum fell to 234 is clamped
+    set_('nw', ite(prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT) > .5, L.PRAYER_WHEELS_MAX, 0))
     set_('wl', prop(None, 'Window lights', 1))
+    for setting, (cell, _) in L.PERFORMANCE_VISIBILITY.items():
+        if setting == 'Terraces':
+            enabled = prop(None, setting, 1) > .5
+            earth = prop(None, 'Smaller terrace earth', 0)
+            stone = prop(None, 'Smaller terrace stone', 0)
+            P.cell(cell, ite(enabled & (earth < .5), 1, 0))
+            P.cell(L.TERRACE_OPT_CELL, ite(enabled & (earth > .5), 1, 0))
+            P.cell(L.TERRACE_SIDE_CELL, ite(enabled & (stone < .5), 1, 0))
+            P.cell(L.TERRACE_SIDE_SMALL_CELL, ite(enabled & (stone > .5), 1, 0))
+        elif setting == 'Waterfall streaks':
+            enabled = (prop(None, 'Waterfall', 1) > .5) & (prop(None, setting, 1) > .5)
+            simplified = prop(None, 'Simplified waterfall', 1)
+            P.cell(cell, ite(enabled, 1, 0))
+            P.cell(L.FALL_ORIGINAL_CELL, ite(enabled & (simplified < .5), 1, 0))
+            P.cell(L.FALL_SIMPLIFIED_CELL, ite(enabled & (simplified > .5), 1, 0))
+        else:
+            P.cell(cell, ite(prop(None, setting, 1) > .5, 1, 0))
     show = t < SHOW
     in15 = (mi > 14.5) & (mi < 15.5) & (sc < SOLO)
     in30 = (mi > 29.5) & (mi < 30.5) & (sc < SOLO)
@@ -697,8 +716,9 @@ def program():
     dl = P.var('daylight')
 
     # the dial
-    w('minute_hand', 'b', (mi + sc / 60) / 60)
-    w('hour_hand', 'b', (fmod(hr, 12) + mi / 60 + sc / 3600) / 12)
+    real_hr, real_mi, real_sc = (X('v', k) for k in ('rh', 'rm', 'rs'))
+    w('minute_hand', 'b', (real_mi + real_sc / 60) / 60)
+    w('hour_hand', 'b', (fmod(real_hr, 12) + real_mi / 60 + real_sc / 3600) / 12)
 
     # the long horns slide out and lift on the hour and at a quarter past
     set_('hornf', ite(show, sm(t / 2) * (1 - sm((t - 20) / 2)), ite(in15, solo(sc), 0)))
@@ -802,8 +822,9 @@ def program():
         w(f'Cloud{i}', 'y', y + 2.0 * cosr(t / (190 + 15 * i)))
     # prayer flags ripple, harder on the hour
     gust = sm(t / 2) * (1 - sm((t - 20) / 3))
-    for i in range(len(L.STRINGS)):
-        P.fin(f'String{i}', t * 0.9 + 0.19 * i, 0.16 + 0.10 * gust)
+    with P.when(prop(None, 'Prayer flags', 1) > .5):
+        for i in range(len(L.STRINGS)):
+            P.fin(f'String{i}', wind * 0.9 + 0.19 * i, 0.16 + 0.10 * gust)
 
     walkers(P, tq, sod, t, mi)
 
@@ -821,7 +842,7 @@ def program():
     # chimney smoke in the mornings and evenings, the snow plume off the summit, the waterfall and its wheel
     smoky = ((sod > 18000) & (sod < 36000)) | ((sod > 57600) & (sod < 79200))
     houses = P.var('nh')
-    set_('smoky', ite(smoky, 1, 0))
+    set_('smoky', ite(smoky & (prop(None, 'Chimney smoke', 1) > .5), 1, 0))
     for i, k in enumerate(L.CHIMNEYS):
         P.cell(L.SMOKE_CELLS[i], ite((P.var('smoky') > .5) & (houses > k + .5), 1, 0))      # its house has to be there
         cx_, cy_, cz_ = L.chimney(k)
@@ -844,14 +865,20 @@ def program():
         w(name, 3051, .8 * sm(u * 6) * (1 - sm((u - .5) / .5)))
         for cell in (3040, 3041, 3042):
             w(name, cell, .6 + 1.4 * u)
-    for gi in range(L.FALL_GROUPS):                   # steady opacity (the material's): they flow, never pulse; the
-        w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)   # brink hides each wrap
-    w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
+    with P.when(prop(None, 'Waterfall', 1) > .5):
+        with P.when(prop(None, 'Waterfall streaks', 1) > .5):
+            with P.when(prop(None, 'Simplified waterfall', 1) < .5):
+                for gi in range(L.FALL_GROUPS):
+                    w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)
+            with P.when(prop(None, 'Simplified waterfall', 1) > .5):
+                for gi in range(L.FALL_GROUPS):
+                    w(f'FallFast{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)
+            w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
+        for cell in (3040, 3041, 3042):
+            w('Spray', cell, .85 + .25 * sinr(t / .72))
+        w('Spray', 3051, .7)
     w('WaterWheel', 'b', .06 * t)      # +b: the turn Will confirmed on cast1 for the overshot wheel fed by its flume (2026-12-04,
     w('MillWheel', 'b', .06 * t)       # after a -b round he first asked for: "i was wrong before and now the wheel is turning the wrong way")
-    for cell in (3040, 3041, 3042):
-        w('Spray', cell, .85 + .25 * sinr(t / .72))
-    w('Spray', 3051, .7)
 
     # butter lamps flicker and the dial glows from dusk; washing and bunting flap
     lights_on = P.var('wl') > .5
@@ -860,7 +887,7 @@ def program():
         P.cell(L.LAMP_CELL0 + i, ite(lights_on & night & (frac(t / LAMP_PERIODS[i] + .13 * i) < .88), 1, 0))
     P.cell(L.DIALLIT_CELL, ite(lights_on & ((mday >= 1050) | (mday < 330)), 1, 0))
     for i in range(len(L.LINES)):
-        P.fin(f'Line{i}', t * 1.1 + .3 * i, (.22 if L.LINES[i][7] == 'cloth' else .14) + .10 * gust)
+        P.fin(f'Line{i}', wind * 1.1 + .3 * i, (.22 if L.LINES[i][7] == 'cloth' else .14) + .10 * gust)
 
     # snow: the winter months (December to February) by default, always, or never
     doy = fmod(day, 365.25)
@@ -979,7 +1006,7 @@ def program():
             w(actor, names[k], P.var(f'cam{k}'))
         w('LookAt', names[k], P.var(f'cam{k + 3}'))
     # the at-rest poses of the caravan at its stalls and the stable yak in its stall, from the reference itself
-    P.finish([{'hr': h, 'mi': m, 'sc': s_, 'day': 8000} for h in (2, 10, 13, 21) for m in range(0, 60, 2) for s_ in (5.3, 34.9)])
+    P.finish([{'hr': h, 'mi': m, 'sc': s_, 'rh': h, 'rm': m, 'rs': s_, 'day': 8000, 'fp': 0} for h in (2, 10, 13, 21) for m in range(0, 60, 2) for s_ in (5.3, 34.9)])
     return P
 
 
@@ -987,10 +1014,12 @@ PROGRAM = program()
 
 
 def frame(hour, minute, second, day=8000, still=0, lights=1, snow=0, houses=L.HOUSES_DEFAULT,
-          wheels=L.PRAYER_WHEELS_DEFAULT, cloud=0):
+          wheels=L.PRAYER_WHEELS_DEFAULT, cloud=0, flag_speed=100, flag_phase=None, smoke=1, effects=None):
     settings = {'Camera motion': still, 'Window lights': lights, 'Snowfall': snow, 'Houses': houses, 'Prayer wheels': wheels,
-                'Cloud sea': cloud}
-    return PROGRAM.run({'hr': hour, 'mi': minute, 'sc': second, 'day': day}, settings)
+                'Cloud sea': cloud, 'Flag flapping speed': flag_speed, 'Chimney smoke': smoke}
+    settings.update(effects or {})
+    fp = (minute * 60 + second) * flag_speed / 100 if flag_phase is None else flag_phase
+    return PROGRAM.run({'hr': hour, 'mi': minute, 'sc': second, 'rh': hour, 'rm': minute, 'rs': second, 'day': day, 'fp': fp}, settings)
 
 
 def hour_frame(hour, sec, **k):

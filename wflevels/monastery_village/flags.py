@@ -160,7 +160,7 @@ def jitter_count(kind, length):
     return max(3, round(length / (WIDTH[kind] * (1 + (GAP_MIN + GAP_MAX) / 2))))
 
 
-def _jitter(count, kind, length, horiz, height, rng):
+def _jitter(count, kind, length, horiz, height, rng, gap_max=GAP_MAX):
     """Organic, not sloppy: each flag draws its width, height and lean; each gap is drawn between GAP_MIN and GAP_MAX
     of the narrower neighbour's width, at the cord and at the tip, and all the gaps are shifted together so the
     string fills its cord (the ends keep half a mean gap of bare cord). Neighbours' leans differ by at most
@@ -168,24 +168,23 @@ def _jitter(count, kind, length, horiz, height, rng):
     draws = [(WIDTH[kind] / length * (1 + rng.uniform(-SIZE, SIZE)), height * (1 + rng.uniform(-SIZE, SIZE)),
               rng.uniform(-LEAN, LEAN), rng.random()) for _ in range(count)]
     w = [d[0] for d in draws]
-    pointed = kind == 'pennant'                     # a pennant's tip is a point: only its cord edge has a gap
     sigma = []
     for f, (wf, h, lean, _) in enumerate(draws):
         s = h * math.tan(math.radians(lean)) / horiz
-        if sigma and not pointed:
-            step = LEAN_STEP * (GAP_MAX - GAP_MIN) * min(wf, w[f - 1])
+        if sigma:
+            step = LEAN_STEP * (gap_max - GAP_MIN) * min(wf, w[f - 1])
             s = max(sigma[-1] - step, min(sigma[-1] + step, s))
         sigma.append(s)
     lo, hi = [], []
     for f in range(count - 1):
         narrow = min(w[f], w[f + 1])
-        a, b = GAP_MIN * narrow, GAP_MAX * narrow
-        if not pointed:                             # the tip gap is the cord gap + (sigma[f+1] - sigma[f])
-            delta = sigma[f + 1] - sigma[f]
-            a, b = max(a, a - delta), min(b, b - delta)
+        a, b = GAP_MIN * narrow, gap_max * narrow
+        # Keep the whole envelope separated, including pennant tips.
+        delta = sigma[f + 1] - sigma[f]
+        a, b = max(a, a - delta), min(b, b - delta)
         lo.append(a)
         hi.append(b)
-    margin = (GAP_MIN + GAP_MAX) / 4 * WIDTH[kind] / length
+    margin = (GAP_MIN + gap_max) / 4 * WIDTH[kind] / length
     total = 1 - sum(w) - 2 * margin
     gaps = _between(lo, hi, [d[3] for d in draws[:-1]], max(sum(lo), min(sum(hi), total)))
     left = margin + (total - sum(gaps)) / 2          # a cord too long or short for the gaps keeps its flags centred
@@ -205,16 +204,16 @@ def printed_u(f, index):
     return (b, a) if (f + index) // DESIGNS % 2 else (a, b)
 
 
-def strand(name, spec, kind, index, variant):
+def strand(name, spec, kind, index, variant, spacing=None):
     x0, y0, z0, x1, y1, z1, sag, length, horiz = _cord(spec)
     pitch = L.FLAG_PITCH if kind == 'prayer' else (.85 if kind == 'cloth' else .55)
     count = max(3, int(length / pitch)) if variant == 'grid' else jitter_count(kind, length)
     height = {'prayer': L.FLAG_H, 'cloth': .9, 'pennant': .45}[kind]
     rng = random.Random(f'{SEED}:{kind}:{index}')
-    if variant == 'grid':
+    if variant == 'grid' or spacing == 0:
         places = [(a, b, 0.0, height) for a, b in _grid(count, kind)]
     else:
-        places = _jitter(count, kind, length, horiz, height, rng)
+        places = _jitter(count, kind, length, horiz, height, rng, GAP_MAX if spacing is None else spacing)
     pieces = []
     for f, (a, b, shift, h) in enumerate(places):
         if kind == 'prayer':
@@ -224,7 +223,7 @@ def strand(name, spec, kind, index, variant):
         else:
             colour = f % 5
         pieces.append(Piece(a, b, shift, h, colour))
-    printed = variant == 'printed' and kind == 'prayer'
+    printed = variant == 'printed' and kind in ('prayer', 'pennant')
     s = Strand(name, kind, pieces, printed=printed)
     dx, dy = (x1 - x0) / horiz, (y1 - y0) / horiz      # the cord's horizontal direction, for the lean
 
@@ -241,7 +240,7 @@ def strand(name, spec, kind, index, variant):
         if kind == 'pennant':
             um = (pc.left + pc.right) / 2
             s.vertices += [at(pc.left, 0, 0), at(pc.right, 0, 0), at(um, pc.height, pc.shift)]
-            s.uvs += [(pc.left, 0), (pc.right, 0), (um, 1)]
+            s.uvs += [(uvs[0], 0), (uvs[1], 0), ((uvs[0] + uvs[1]) / 2, 1)]
             s.faces.append((base, base + 1, base + 2))
             s.materials.append(pc.colour)
             continue
@@ -265,11 +264,11 @@ def strand(name, spec, kind, index, variant):
     return s
 
 
-def strands(variant='printed'):
+def strands(variant='printed', spacing=None):
     if variant not in VARIANTS:
         raise ValueError(f'flag variant {variant!r}: one of {VARIANTS}')
-    out = [strand(f'String{i}', spec, 'prayer', i, variant) for i, spec in enumerate(L.STRINGS)]
-    out += [strand(f'Line{i}', spec[:7], spec[7], i, variant) for i, spec in enumerate(L.LINES)]
+    out = [strand(f'String{i}', spec, 'prayer', i, variant, spacing) for i, spec in enumerate(L.STRINGS)]
+    out += [strand(f'Line{i}', spec[:7], spec[7], i, variant, spacing if spec[7] == 'pennant' else None) for i, spec in enumerate(L.LINES)]
     return out
 
 

@@ -809,6 +809,7 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
             if not (flags & 4): raise ValueError('Baked vertex colors require a prelit material')
             flags |= 1 | 32
         if mat.get('wf_alpha_cutout', False): flags |= 16
+        if mat.get('wf_atlas_repeat', False): flags |= 2048
         return flags, color, tex
 
     mats = blobj.data.materials if blobj.data and blobj.data.materials else []

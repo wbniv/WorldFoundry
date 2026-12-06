@@ -14,7 +14,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 cp build-docker/gompa-review/cd.iff "$WORK/cd.iff"
 printf '%s\n' '--property=MonasterySettings.Show framerate=1' '--vram-slot-width=1024' '--vram-slot-height=1024' \
-    '--vram-perm-width=1024' '--vram-perm-height=1024' '--vram-width=4096' '--vram-height=2048' > "$WORK/wf_args.txt"
+    '--vram-perm-width=4096' '--vram-perm-height=4096' '--vram-width=4096' '--vram-height=2048' > "$WORK/wf_args.txt"
 python3 -I - "$BASE" "$WORK" <<'PY'
 from pathlib import Path
 from zipfile import ZipFile

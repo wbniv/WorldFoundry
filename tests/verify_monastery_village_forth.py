@@ -38,12 +38,12 @@ HOST = (mm.HOST
     else if (line[0] == 'T') {''')
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if ((kv.first >= 200 && kv.first < 300) || (kv.first >= 1000 && kv.first < 1600)) printf("V %d %.9g\\n", kv.first, kv.second);')
+                 '      for (auto& kv : mbx) if ((kv.first >= 200 && kv.first < 300) || (kv.first >= 1000 && kv.first < 1600) || (kv.first >= 1810 && kv.first <= 1811)) printf("V %d %.9g\\n", kv.first, kv.second);')
         .replace('eval("mm-tick")', 'eval("mg-tick")'))
 assert HOST.count("mg-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 
-FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136}
+FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136, "Flag flapping speed": 137, "Chimney smoke": 138, "Cliffs and court": 139, "Terraces": 140, "Retaining walls": 141, "Waterfall": 142, "Prayer flags": 143, "Smaller terrace stone": 144, "Smaller terrace earth": 145, "Waterfall streaks": 146, "Simplified waterfall": 147}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -53,13 +53,21 @@ class Host:
         self.proc = subprocess.Popen([str(tmp / "host"), str(tmp / "bootstrap.fth"), str(tmp / "director.fth")],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
-    def settings(self, still: int, lights: int, snow: int, houses: int = 14, wheels: int = 108, cloud: int = 0):
+    def settings(self, still: int, lights: int, snow: int, houses: int = 14, wheels: int = 1, cloud: int = 0, flag_speed: int = 100, smoke: int = 1, effects=None):
         who = self.ix["MonasterySettings"]
         for label, value in (("Camera motion", still), ("Window lights", lights), ("Snowfall", snow), ("Houses", houses),
-                             ("Prayer wheels", wheels), ("Cloud sea", cloud)):
+                             ("Prayer wheels", wheels), ("Cloud sea", cloud), ("Flag flapping speed", flag_speed), ("Chimney smoke", smoke)):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
+        for label in L.PERFORMANCE_VISIBILITY:
+            self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 1)}\n")
+        for label in ('Smaller terrace stone', 'Smaller terrace earth'):
+            self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 0)}\n")
+        self.proc.stdin.write(f"P {who} {FIELDS['Simplified waterfall']} {(effects or {}).get('Simplified waterfall', 1)}\n")
 
-    def frame(self, hour: int, minute: int, second: float, day: int = WINTER):
+    def frame(self, hour: int, minute: int, second: float, day: int = WINTER, *, reset_scene=True, level_time=0):
+        if reset_scene:
+            self.proc.stdin.write('M 1812 0\n')
+        self.proc.stdin.write(f'M 1906 {level_time}\n')
         for name, v in (("WALL_HOUR", hour), ("WALL_MINUTE", minute), ("WALL_SECOND", second), ("WALL_DAY", day)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
         self.proc.stdin.write("T\n")
@@ -88,7 +96,7 @@ def build(tmp: Path):
     shim = types.SimpleNamespace(definitions=lambda ix: D.script(ix, FIELDS), default_indices=lambda: ix)
     ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
     with (tmp / "bootstrap.fth").open("a") as f:
-        f.write(": property@ 178 sys ; : fin-deform drop drop drop drop drop ;\n")                     # as scripting_zforth.cc registers it
+        f.write(": property@ 178 sys ; : fin-deform drop drop drop drop drop ; : deform-block drop drop drop drop 0 ; : lion-pose drop drop drop drop drop drop drop ;\n")                     # as scripting_zforth.cc registers it
     return ids, ix
 
 
@@ -150,6 +158,45 @@ def run(tmp: Path):
     host = Host(tmp, ids, ix)
     bad, worst, count = [], {"pos": 0.0, "rot": 0.0, "alpha": 0.0}, 0
     try:
+        host.settings(0, 1, 0)
+        before = host.frame(10, 8, 10, level_time=5)
+        after = host.frame(10, 8, 40, reset_scene=False, level_time=5)
+        for actor in ('Camera', 'LookAt'):
+            for axis in ('x', 'y', 'z'):
+                key = (ix[actor], ids[AXES[axis]])
+                assert abs(before[3][key] - after[3][key]) < 1e-5, (actor, axis)
+        hand = (ix['minute_hand'], ids['ROTATION_B'])
+        assert after[3][hand] > before[3][hand], 'clock hand must still show wall time'
+        resumed = host.frame(10, 8, 41, reset_scene=False, level_time=6)
+        assert resumed[3] != after[3], 'scene must resume when level time advances'
+        before_midnight = host.frame(23, 59, 50, day=WINTER, level_time=20)
+        paused_midnight = host.frame(0, 0, 20, day=WINTER + 1, reset_scene=False, level_time=20)
+        for actor in ('Camera', 'LookAt'):
+            for axis in ('x', 'y', 'z'):
+                key = (ix[actor], ids[AXES[axis]])
+                assert abs(before_midnight[3][key] - paused_midnight[3][key]) < 1e-5, (actor, axis)
+        host.proc.stdin.write("M 1907 0.1\n")
+        host.settings(0, 1, 0, flag_speed=100)
+        first = host.frame(10, 59, 59.95)[4][1810]
+        host.settings(0, 1, 0, flag_speed=0)
+        stopped = host.frame(11, 0, 0.05)[4][1810]
+        host.settings(0, 1, 0, flag_speed=200)
+        resumed = host.frame(11, 0, 0.15)[4][1810]
+        assert abs(first - .1) < 1e-4 and abs(stopped - first) < 1e-4 and abs(resumed - first - .2) < 1e-4
+        host.settings(0, 1, 0, smoke=0)
+        compare("smoke off at 18:05", host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, smoke=0), ids, ix, bad, worst)
+        count += 1
+        for setting in L.PERFORMANCE_VISIBILITY:
+            host.settings(0, 1, 0, effects={setting: 0})
+            compare(f"{setting} off", host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, effects={setting: 0}), ids, ix, bad, worst)
+            count += 1
+        host.settings(0, 1, 0, effects={'Smaller terrace earth': 1})
+        compare('smaller terrace earth', host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, effects={'Smaller terrace earth': 1}), ids, ix, bad, worst)
+        host.settings(0, 1, 0, effects={'Simplified waterfall': 1})
+        compare('simplified waterfall', host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, effects={'Simplified waterfall': 1}), ids, ix, bad, worst)
+        host.settings(0, 1, 0, effects={'Simplified waterfall': 0})
+        compare('original waterfall', host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, effects={'Simplified waterfall': 0}), ids, ix, bad, worst)
+        count += 1
         modes = ((0, 1, 0, WINTER, 14, 108, 0), (1, 1, 0, WINTER, 14, 108, 0), (0, 0, 1, SUMMER, 14, 108, 0),
                  (0, 1, 2, WINTER, 14, 108, 0), (0, 1, 0, SUMMER, 14, 108, 0), (0, 1, 0, WINTER, 0, 0, 1),
                  (0, 1, 0, WINTER, 24, 500, 0), (0, 1, 0, WINTER, 24, 234, 0), (0, 1, 0, WINTER, 1, 200, 1), (0, 1, 0, WINTER, 7, 37, 0))

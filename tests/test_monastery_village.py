@@ -26,7 +26,10 @@ OAS2OAD = ROOT / "wftools/oas2oad-rs/target/release/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "MonasterySettings"
 FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0, 2, 0), "Yak coat": (0, 4, 0),
-          "Flag colours": (0, 4, 0), "Houses": (0, 24, 14), "Prayer wheels": (0, 234, 108), "Cloud sea": (0, 1, 0)}
+          "Flag colours": (0, 4, 0), "Houses": (0, 24, 14), "Prayer wheels": (0, 1, 1), "Cloud sea": (0, 1, 0),
+          "Flag flapping speed": (0, 200, 100), "Chimney smoke": (0, 1, 1), "Cliffs and court": (0, 1, 1),
+          "Terraces": (0, 1, 1), "Retaining walls": (0, 1, 1), "Waterfall": (0, 1, 1), "Prayer flags": (0, 1, 1),
+          "Optimize terraces": (0, 1, 0), "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1)}
 
 
 def test_the_reference_model_checks_itself():
@@ -34,13 +37,80 @@ def test_the_reference_model_checks_itself():
     tl.selftest()
 
 
+def test_flags_clear_village_houses():
+    layout, flags = level_modules.load("monastery_village", "layout", "flags")
+    for strand in flags.strands():
+        for face in strand.faces:
+            for a, b in zip(face, face[1:] + face[:1]):
+                start, end = strand.vertices[a], strand.vertices[b]
+                for step in range(5):
+                    point = tuple(start[i] + (end[i] - start[i]) * step / 4 for i in range(3))
+                    for name, _, x, y, yaw, width, depth, height, floor in layout.HOUSES:
+                        if floor is None:
+                            continue
+                        roof = floor + height + .35
+                        assert not (floor < point[2] < roof and layout.pip(
+                            layout.rect_poly(x, y, width, depth, yaw, .1), *point[:2])), (strand.name, name, point)
+
+
+def test_chimney_smoke_setting_hides_and_stops_its_animation():
+    layout, timeline = level_modules.load("monastery_village", "layout", "timeline")
+    on_writes, on_cells = timeline.frame(18, 5, 0, smoke=1)
+    off_writes, off_cells = timeline.frame(18, 5, 0, smoke=0)
+    assert all(on_cells[cell] == 1 and off_cells[cell] == 0 for cell in layout.SMOKE_CELLS)
+    assert any(name.startswith("Smoke") for name, _ in on_writes)
+    assert not any(name.startswith("Smoke") for name, _ in off_writes)
+
+
+def test_performance_settings_isolate_scene_groups():
+    layout, timeline = level_modules.load("monastery_village", "layout", "timeline")
+    for setting, (cell, names) in layout.PERFORMANCE_VISIBILITY.items():
+        writes, cells = timeline.frame(18, 5, 0, effects={setting: 0})
+        assert cells[cell] == 0
+        assert all(cells[other_cell] == 1 for other, (other_cell, _) in layout.PERFORMANCE_VISIBILITY.items()
+                   if other != setting and not (setting == "Waterfall" and other == "Waterfall streaks"))
+        if setting == "Waterfall":
+            assert cells[layout.PERFORMANCE_VISIBILITY["Waterfall streaks"][0]] == 0
+        if setting == "Waterfall":
+            assert not any(name in names for name, _ in writes)
+        if setting == "Prayer flags":
+            assert not any(name in names for name, _ in writes)
+    _, cells = timeline.frame(18, 5, 0, effects={"Optimize terraces": 1})
+    assert cells[layout.PERFORMANCE_VISIBILITY["Terraces"][0]] == 0 and cells[layout.TERRACE_OPT_CELL] == 1
+    _, cells = timeline.frame(18, 5, 0, effects={"Optimize terraces": 1, "Terraces": 0})
+    assert cells[layout.PERFORMANCE_VISIBILITY["Terraces"][0]] == cells[layout.TERRACE_OPT_CELL] == 0
+    writes, cells = timeline.frame(18, 5, 0, effects={"Waterfall streaks": 0})
+    assert cells[layout.PERFORMANCE_VISIBILITY["Waterfall"][0]] == 1
+    assert not any(name in layout.PERFORMANCE_VISIBILITY["Waterfall streaks"][1] for name, _ in writes)
+    assert cells[layout.FALL_ORIGINAL_CELL] == cells[layout.FALL_SIMPLIFIED_CELL] == 0
+    writes, cells = timeline.frame(18, 5, 0, effects={"Simplified waterfall": 1})
+    assert cells[layout.FALL_ORIGINAL_CELL] == 0 and cells[layout.FALL_SIMPLIFIED_CELL] == 1
+    assert any(name == "FallFast0" for name, _ in writes)
+    assert not any(name == "Fall0" for name, _ in writes)
+
+
+def test_optimized_terraces_preserve_tops_and_visible_faces():
+    layout, town = level_modules.load("monastery_village", "layout", "town")
+    scene = town.Town()
+    town.rock(scene)
+    original = scene.models["Terraces"][0]
+    optimized = scene.models["TerracesOptimized"][0]
+    def faces(mesh):
+        return [(tuple(mesh.vertices[i] for i in face), color) for face, color in zip(mesh.faces, mesh.colors)]
+    old, new = faces(original), faces(optimized)
+    assert len(new) < len(old)
+    assert set(new) <= set(old)
+    assert {f for f in old if f[1] == "earth"} <= set(new)
+    assert all(any(town.buried_terrace_face(face, band[0]) for band in layout.BANDS) for face, _ in set(old) - set(new))
+
+
 def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
-    """Layout 2 (docs/plans/2026-12-03-gompa-layout-and-paths.md): 234 slots since 2026-12-04 (no chorten ring, the
-    village lanes have none), each on the ground it stands on."""
+    """Every wheel is supported by the stair, the ground, or a shared spindle."""
     layout = level_modules.load("monastery_village", "layout")
-    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 234
+    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 64
     for w in layout.WHEELS:
-        assert layout.wheel_ground(w) == w[2], w             # the stair's on their treads, the rest on the ground
+        offset = .75 if w[5].endswith(' upper') else 0
+        assert abs(layout.wheel_ground(w) - (w[2] - offset)) < 1e-6, w
 
 
 def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():
@@ -288,9 +358,9 @@ def test_printed_flags_show_their_own_colour_bank_of_the_one_index_texture():
     """Will, 2026-12-03: one texture with several palettes, as Discus: each flag's design is in its colour's bank."""
     layout, flags = level_modules.load("monastery_village", "layout", "flags")
     for s in flags.strands('printed'):
-        assert s.printed == (s.kind == 'prayer')
-        if not s.printed:
-            continue
+        assert s.printed == (s.kind in ('prayer', 'pennant'))
+        if s.kind != 'prayer':
+            continue  # the triangular pennants use their own UV topology
         for k, pc in enumerate(s.pieces):
             uvs = s.uvs[k * 6:(k + 1) * 6]
             left, right = sorted((uvs[0][0], uvs[1][0]))                    # every other round of designs is mirrored
@@ -348,26 +418,25 @@ def test_the_flag_texture_is_exact_encoded_indices_in_room0s_free_corner():
 
 
 def test_the_cooked_atlas_keeps_every_flag_index_in_place():
-    """As Discus's test: textile's RGB555 page holds flags.tga's exact indices, every row, in image order (cord row first,
-    the order the yak sheet's rows have too)."""
+    """The permanent RGB555 page preserves every encoded flag index."""
+    import numpy as np
     flags, flagtex = level_modules.load("monastery_village", "flags", "flagtex")
-    room = ROOT / "wflevels/monastery_village/Room0.tga"
-    if not room.exists() or "flags.tga" not in (room.parent / "textile.log.htm").read_text():
-        pytest.skip("build the printed level first: bash wflevels/monastery_village/build.sh")
-    tga = room.read_bytes()
+    page = ROOT / "wflevels/monastery_village/Perm.tga"
+    if not page.exists() or "flags.tga" not in (page.parent / "textile.log.htm").read_text():
+        pytest.skip("build the printed level first")
+    tga = page.read_bytes()
     width, height = struct.unpack_from('<HH', tga, 12)
     assert tga[16] == 16
-    pixels = struct.unpack_from('<' + str(width * height) + 'H', tga, 18 + tga[0])
-    rows = [pixels[r * width:(r + 1) * width] for r in range(height)]   # textile's stored order, as the engine loads it
+    pixels = np.frombuffer(tga, dtype='<u2', count=width * height, offset=18 + tga[0]).reshape(height, width)
+    decoded = ((((pixels >> 10) & 31) << 3) | ((pixels >> 5) & 31)).astype(np.int16)
+    decoded[(pixels & 31) != 1] = -2
+    decoded[pixels == 0] = -1
     want = flagtex.indices()
-    index = lambda p: ((((p >> 10) & 31) << 3) | ((p >> 5) & 31)) if (p & 31) == 1 else (-1 if p == 0 else -2)
-    first = [int(v) for v in want[0]]                                     # the cord row has no holes
-    hits = [(r, c) for r in range(height) for c in range(width - flagtex.W + 1)
-            if index(rows[r][c]) == first[0] and [index(p) for p in rows[r][c:c + flagtex.W]] == first]
-    assert len(hits) == 1, f'flags.tga first row found {len(hits)} times in Room0'
-    r0, c0 = hits[0]
-    for r in range(flagtex.H):
-        assert [index(p) for p in rows[r0 + r][c0:c0 + flagtex.W]] == [int(v) for v in want[r]], r
+    candidates = np.argwhere(decoded[:, :width - flagtex.W + 1] == want[0, 0])
+    hits = [(int(r), int(c)) for r, c in candidates if np.array_equal(decoded[r, c:c + flagtex.W], want[0])]
+    assert len(hits) == 1, f'flags.tga first row found {len(hits)} times in Perm'
+    r, c = hits[0]
+    np.testing.assert_array_equal(decoded[r:r + flagtex.H, c:c + flagtex.W], want)
 
 
 def test_the_waterfall_flows_and_its_wraps_hide_behind_the_brink():
