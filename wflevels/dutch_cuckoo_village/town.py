@@ -471,8 +471,24 @@ def arch_y(m,cx,z0,width,z1,y,color,n=10):
     m.face(pts,color)
 
 
-def diamond_y(m,cx,cz,r,y,color):
-    m.face([(cx,y,cz-r),(cx+r,y,cz),(cx,y,cz+r),(cx-r,y,cz)],color)
+def medallion(m,cx,cz,half,yb,reach=1.25):
+    """De Dampkring's panel ornament, from photographs (plan, 2026-12-06): on a niche face at depth yb, a gilt-framed
+    blue square with red and orange roses below it, and standing forward of it a silver frame round amber glass with a
+    green jewel, from which four sculpted silver arms reach out in 3D, each ending in a gilt boss. Layers step 1 cm."""
+    board(m,cx,yb-.01,cz-half*1.06,half*2.12,.01,half*2.12,'gold')
+    board(m,cx,yb-.02,cz-half*.94,half*1.88,.01,half*1.88,'stained')
+    for dx,r,col in ((-.75,.27,'red'),(.0,.22,'clay'),(.72,.25,'red')):
+        m.disc_y(cx+dx*half,cz-half*1.36,r*half,yb-.01,col,10)
+    board(m,cx,yb-.035,cz-half*.40,half*.80,.02,half*.80,'silver')
+    board(m,cx,yb-.05,cz-half*.29,half*.58,.01,half*.58,'cheese')
+    m.disc_y(cx,cz,half*.10,yb-.062,'teal',8)
+    for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+        a=(cx+dx*half*.40,yb-.04,cz+dz*half*.40)
+        b=(cx+dx*half*reach,yb-.04,cz+dz*half*reach)
+        spar(m,a,b,half*.24,'silver')
+        mid=(cx+dx*half*(.40+reach)/2,yb-.045,cz+dz*half*(.40+reach)/2)
+        ellipsoid(m,mid,(half*(.22 if dx else .15),.016,half*(.15 if dx else .22)),'silver',8,4)
+        ellipsoid(m,b,(half*.20,.01,half*.20),'gold',8,4)
 
 
 def coffeeshop(t):
@@ -491,24 +507,23 @@ def coffeeshop(t):
     board(m,x0,F0-.015,1.36,w,.03,.05,'varnish')                       # cornice ledge
     # three tall windows over a pale plinth carved with scrolls and an orange roundel
     wins=(X(.083),X(.183),X(.282))
-    board(m,X(.1775),F0-.005,.13,.60,.01,.31,'white')
+    board(m,X(.1775),F0-.005,.13,.60,.01,.105,'white')                # 0.1 m: a third of the first build's (Will, 2026-12-06)
     prev=None
     for k in range(25):
-        px,pz=X(.04)+k*(X(.315)-X(.04))/24,.285+.07*math.sin(k*.9)
+        px,pz=X(.04)+k*(X(.315)-X(.04))/24,.182+.026*math.sin(k*.9)
         if prev:
-            spar(m,(prev[0],F0-.016,prev[1]),(px,F0-.016,pz),.012,'slate')
+            spar(m,(prev[0],F0-.016,prev[1]),(px,F0-.016,pz),.009,'slate')
         prev=(px,pz)
-    m.disc_y(X(.1775),.285,.032,F0-.03,'clay',14)
+    m.disc_y(X(.1775),.182,.024,F0-.03,'clay',14)
     for wx in wins:
-        board(m,wx,F0-.005,.47,.17,.01,.50,'glass')
+        board(m,wx,F0-.005,.265,.17,.01,.705,'glass')
     for f in (.03,.133,.233,.325):                                       # sash stiles and mullions
-        board(m,X(f),F0-.01,.44,.028,.02,.56,'varnish')
-    for z in (.44,.97):                                                  # bottom and top rails
+        board(m,X(f),F0-.01,.235,.028,.02,.765,'varnish')
+    for z in (.235,.97):                                                 # bottom and top rails
         board(m,X(.1775),F0-.01,z,.60,.02,.03,'varnish')
-    for wx in wins:                                                      # the arched stained-glass transoms
-        arch_y(m,wx,1.06,.15,1.20,F0-.01,'stained')
-        diamond_y(m,wx,1.16,.035,F0-.02,'yellow')
-        m.disc_y(wx,1.16,.014,F0-.03,'clay',10)
+    for wx in wins:                                                      # the arched transoms: a cream niche
+        arch_y(m,wx,1.06,.15,1.20,F0-.01,'cream')                       # and the medallion
+        medallion(m,wx,1.165,.042,F0-.01,reach=1.3)
     # the glazed entrance door under the oval sign
     dx=X(.513)
     board(m,dx,F0-.005,.13,.33,.01,.84,'varnish')
@@ -533,11 +548,11 @@ def coffeeshop(t):
     board(m,rx,F0-.015,.36,.11,.01,.02,'dark')                          # letterbox
     board(m,rx,F0-.015,.16,.21,.01,.16,'oak')
     board(m,rx-.11,F0-.03,.52,.02,.02,.04,'gold')
-    board(m,rx,F0-.005,1.07,.24,.01,.24,'stained')
-    board(m,rx,F0-.015,1.07,.03,.01,.24,'yellow')
-    board(m,rx,F0-.015,1.175,.24,.01,.03,'yellow')
-    diamond_y(m,rx,1.19,.045,F0-.03,'clay')
-    diamond_y(m,rx,1.19,.022,F0-.04,'gold')
+    # over it, a moulded frame round a round-arched niche with the medallion (not a cross: Will, 2026-12-06, "looks
+    # like a swedish flag ... the things coming from the center are silver extensions in 3d")
+    board(m,rx,F0-.005,1.05,.27,.01,.29,'varnish')
+    arch_y(m,rx,1.07,.21,1.205,F0-.02,'cream')
+    medallion(m,rx,1.165,.062,F0-.02,reach=1.25)
     # four turned columns on carved brackets, each with a gilded ring, a green-glass bead and a capital, and a gilded
     # carved pilaster above it in the sign band
     for cx in (X(.34),X(.39),X(.70),X(.957)):
@@ -634,9 +649,12 @@ def coffeeshop_glow(lit):
     L=x0-w/2
     y=fy-.10-.03
     for f in (.083,.183,.282):
-        lit.quad_y(L+f*w-.071,.48,L+f*w+.071,.95,y,'glow')
+        lit.quad_y(L+f*w-.071,.28,L+f*w+.071,.95,y,'glow')
     d=L+.513*w
     lit.quad_y(d-.115,.46,d+.115,.90,y,'glow')
+    for f,half,yb in ((.083,.042,fy-.11),(.183,.042,fy-.11),(.282,.042,fy-.11),(.837,.062,fy-.12)):
+        cx=L+f*w                                                         # the medallions' amber glass
+        lit.quad_y(cx-half*.29,1.165-half*.29,cx+half*.29,1.165+half*.29,yb-.058,'glow')
 
 
 FRIET=(-2.15,4.20)       # the fry stall in the weigh house's square, where the cheese table stood; the front faces -y, towards the Journey

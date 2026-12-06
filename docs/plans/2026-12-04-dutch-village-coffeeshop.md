@@ -157,3 +157,12 @@ It is nothing like the guess. The shopfront is ornate carved Art Nouveau joinery
 Not in the photo but kept for the village: the terrace tables and the cup steam (moved 0.1 m further out so the columns clear them), the menu board (moved out to the terrace) and the bicycles. The tulip planters are removed: they stood where the shopfront now projects. At night the shop windows and door glass glow with the house's lit‑window stagger.
 
 Coplanar layers are kept at least 1 cm apart, because layers closer than that flickered on the device (Lantern Bridge).
+
+**Review changes (2026‑12‑06).** Will: "much better! 2 changes".
+
+1. ~~"white tile/art section at bottom is about 3 times taller than it should be"~~: the plinth is now 0.105 m (was 0.31), with the scroll line and roundel scaled to it; the three windows reach down to it (glass 0.265–0.97 m). The night glow follows.
+2. ~~"the decoration over the rightmost door looks like a swedish flag … the things coming from the center are silver extensions in 3d. look for some more pictures"~~: a full‑resolution crop of the first photo and a second photo, ["Dampkring Coffeeshop" by JustineTheQueen](https://www.flickr.com/photo.gne?id=3392581613) (CC BY 2.0, via [Openverse](https://openverse.org/)), show it is a **round‑arched niche** with a cream ground, a blue square in a gilt frame and red roses below, and in front of it a **silver frame round amber glass** with a green jewel, from which **four sculpted silver arms** reach out in 3D, each ending in a gilt boss. The three small arches over the windows carry the same ornament, so all four panels now use one `medallion()`: the arms stand 2 cm forward of the blue, and the amber glass glows at night. A new material `silver` (178, 182, 190).
+
+<img src="2026-12-04-dutch-village-coffeeshop/medallion-reference-and-model.jpg" width="700">
+
+*Top left: the panel over the right door, cropped from the first photograph. Top right: the window transoms, cropped from JustineTheQueen's photograph. Below: the model at 10:00:50.*

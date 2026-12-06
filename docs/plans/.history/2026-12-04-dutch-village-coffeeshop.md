@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/53701bd62) | Dutch village: rebuild the coffeeshop front from a photograph of De Dampkring |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/7b6e18818) | Dutch village: wider Dampkring-style coffeeshop, fry stall, brown/black bikes grounded |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/406cec490) | Dutch village: coffeeshop, closer Journey, bicycles, mill clearance, finer roof tiles |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/48cfb18d2) | Plan: coffeeshop for the Dutch village |
 
 <!--history-meta v1
+53701bd62	author	Will Norris
+53701bd62	added	28
+53701bd62	deleted	0
+53701bd62	files	1
+53701bd62	body	The 2026-12-05 version was a guess (black and gold). A Wikimedia Commons photo (CC BY 2.0, The Drug Users Bible)\nshows carved Art Nouveau joinery in honey varnish: three windows under arched stained glass over a scrolled\nplinth, a glazed door under a blue oval sign in an orange cartouche, a panelled side door under a square stained\npanel, four turned columns with green-glass beads, a shallow slate canopy with a garland, red-brown brick above.\nNew materials varnish, teal, stained (appended; existing atlas cells unchanged). The flag sign becomes the red and\nyellow projecting sign with the leaf on its oval. Shop windows glow at night. Planters removed; terrace 0.1 m out.\nPlan: docs/plans/2026-12-04-dutch-village-coffeeshop.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPTmDuCvsKt53Tizao
 7b6e18818	author	Will Norris
 7b6e18818	added	32
 7b6e18818	deleted	0
