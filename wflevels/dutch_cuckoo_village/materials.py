@@ -16,6 +16,7 @@ COLORS = {
     'rain': (145,166,170), 'brass': (172,127,61), 'black': (43,40,39),
     # De Dampkring's shopfront (2026-12-06): honey varnished joinery, green-glass beads, stained-glass blue.
     'varnish': (164,94,44), 'teal': (48,150,128), 'stained': (58,96,178), 'silver': (178,182,190),
+    'maroon': (118,30,40),           # Vleminckx's awning and lettering (2026-12-06)
 }
 TILE = 32
 SIZE = 256

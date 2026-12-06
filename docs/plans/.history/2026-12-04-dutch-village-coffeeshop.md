@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/edcf949be) | Dutch village coffeeshop: plinth a third as tall; the arched panels carry Dampkring's silver medallion, not a cross |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/53701bd62) | Dutch village: rebuild the coffeeshop front from a photograph of De Dampkring |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/7b6e18818) | Dutch village: wider Dampkring-style coffeeshop, fry stall, brown/black bikes grounded |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/406cec490) | Dutch village: coffeeshop, closer Journey, bicycles, mill clearance, finer roof tiles |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/48cfb18d2) | Plan: coffeeshop for the Dutch village |
 
 <!--history-meta v1
+edcf949be	author	Will Norris
+edcf949be	added	9
+edcf949be	deleted	0
+edcf949be	files	1
+edcf949be	body	Photos show a round-arched niche: cream ground, gilt-framed blue square, red roses, and a silver frame round amber\nglass with four sculpted silver arms standing out in 3D. All four arched panels share it (medallion()); the amber\nglows at night. New material silver. Plinth 0.105 m (was 0.31), windows down to it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPTmDuCvsKt53Tizao
 53701bd62	author	Will Norris
 53701bd62	added	28
 53701bd62	deleted	0

@@ -642,6 +642,28 @@ def coffeeshop(t):
         ellipsoid(puff,(0,0,0),(.026,.026,.034),'cream',8,4)
 
 
+def dampkring_house(m,lit,w,d,wall):
+    """The coffeeshop's house above the shopfront, after the photographs (plan 2026-12-06): plain brick, two upper
+    floors of four tall white sash windows in two pairs, pale blinds drawn most of the way down behind the glass, a
+    flat stone cornice, no gable and no hoist. Photos show only the first floor: the second is assumed to match it.
+    Local coordinates, centred on the house, front at -d/2, as house() writes them."""
+    front=-d/2
+    top=2.90
+    board(m,0,0,.12,w,d,top-.12,wall)
+    board(m,0,0,top-.01,w-.02,d-.02,.03,'slate')                         # the flat roof
+    board(m,0,front-.035,top-.10,w+.06,.10,.08,'stone')                 # cornice
+    board(m,0,front-.02,top-.13,w+.02,.06,.03,'stone')
+    board(m,-w*.49,front-.02,.15,.035,.036,top-.30,'slate')             # downpipe at the left, as in the photo
+    for z0,h in ((1.58,.50),(2.22,.46)):                                # two upper floors
+        board(m,0,front-.02,z0-.05,w*.98,.04,.035,'stone')              # a stone sill course
+        for f in (.14,.38,.62,.86):
+            x=(f-.5)*w
+            pane(m,x,front-.04,z0,.30,h,'glass')
+            m.quad_y(x-.30*.41,z0+h*.30,x+.30*.41,z0+h-.045,front-.06,'white')   # the pale blind, most of the way down
+            m.quad_y(x-.30*.41,z0+h*.26,x+.30*.41,z0+h*.30,front-.065,'stone')  # its bottom rail
+            for col in (-1,1):                                           # night: the blinds glow warm
+                lit.quad_y(x+col*.30*.205-.30*.17,z0+h*.30,x+col*.30*.205+.30*.17,z0+h-.06,front-.075,'glow')
+
 def coffeeshop_glow(lit):
     """Warm light in the shop windows and door glass at night, on the coffeeshop house's lit-window stagger; the
     shopfront covers the house's own ground-floor panes and their glow."""
@@ -661,36 +683,78 @@ FRIET=(-2.15,4.20)       # the fry stall in the weigh house's square, where the 
 
 
 def frietkraam(t):
-    """A small chip stall after Vlaams Friteshuis Vleminckx (interpreted, no photograph): a narrow cream hut with a
-    serving hatch and oak counter, a red fascia with yellow lettering bars, a sauce menu board, a paper cone of chips
-    on the roof, a vendor and two customers queuing. Plan: docs/plans/2026-12-04-dutch-village-coffeeshop.md"""
+    """The fry stall, after Vlaams Friteshuis Vleminckx in Amsterdam (photographs, plan 2026-12-06): a cream-painted
+    shopfront under a burgundy awning with a scalloped edge, a cream sign lettered in dark red, a wide serving opening
+    with a stainless counter onto a white-tiled interior (fryers, a menu board, a server in white), two black glazed
+    doors opened out either side, one carrying the white upright VLAAMS FRITES HUIS sign, a rope queue line on chrome
+    posts, brick above. Built as an open shell so the interior shows; lettering stays as bars, no logo."""
     m=t.mesh('Frietkraam')
     x,y=FRIET
-    fy=y-.45
-    board(m,x,y,.13,1.30,.90,1.15,'cream')
-    board(m,x,y,.13,1.34,.94,.10,'stone')                                 # plinth
-    board(m,x,fy-.01,.55,.84,.02,.47,'dark')                              # the hatch
-    board(m,x,fy-.10,.55,1.00,.22,.04,'oak')                              # counter
+    fy=y-.45                                                              # the front face
+    # the shell: back, sides, the front below the counter, beside and above the opening (z .13-1.45), brick above
+    board(m,x,y+.425,.13,1.30,.05,1.32,'white')
     for side in (-1,1):
-        board(m,x+side*.50,fy-.02,.13,.10,.04,.95,'red')                  # red jambs
-    board(m,x,fy-.03,1.03,1.20,.05,.24,'red')                             # fascia
+        board(m,x+side*.625,y,.13,.05,.90,1.32,'white')
+        board(m,x+side*.55,fy+.025,.48,.20,.05,.52,'white')
+    board(m,x,fy+.025,.13,1.30,.05,.35,'white')
+    board(m,x,fy+.025,1.0,1.30,.05,.45,'white')
+    board(m,x,y,.13,1.20,.80,.01,'stone')                                  # floor
+    board(m,x,y,1.45,1.34,.94,.17,'brick')                                 # the brick above the shop
+    roof(m,x,y,1.62,1.46,1.06,.26,'slate')
+    # inside: two fryers, a menu board on the back wall, a server in white behind the counter
+    for dx in (-.28,.28):
+        board(m,x+dx,y+.30,.13,.30,.18,.62,'silver')
+    board(m,x,y+.395,.84,.72,.01,.34,'cream')
+    for k in range(5):
+        for side in (-1,1):
+            board(m,x+side*.18,y+.385,.92+k*.05,.28,.008,.012,'dark')
+    person(m,x-.08,y+.08,.14,'white',1.15)
+    board(m,x,fy-.045,.48,.96,.14,.03,'silver')                            # the counter
+    # the cream sign over the opening, lettered in dark red: HOMEMADE FRIES / ANNO 1887 / VLEMINCKX / SAUSMEESTERS /
+    # VEGETARIAN / PRICE NOT INCLUDES SAUS, as lettering bars
+    board(m,x,fy-.01,1.03,.96,.02,.27,'white')
+    for z,count,bw,bh in ((1.255,12,.022,.016),(1.232,7,.014,.010),(1.16,9,.05,.055),(1.118,11,.02,.016),
+                          (1.090,9,.02,.014),(1.062,16,.015,.010)):
+        pitch=bw*1.45
+        for k in range(count):
+            board(m,x-(count-1)*pitch/2+k*pitch,fy-.025,z,bw,.01,bh,'maroon')
+    # the burgundy awning above it, sloping out, with a scalloped edge and a white trim line
+    left,right=x-.68,x+.68
+    for i in range(6):
+        a0=left+(right-left)*i/6
+        b0=left+(right-left)*(i+1)/6
+        top=[(a0,fy-.01,1.43),(b0,fy-.01,1.43),(b0,fy-.40,1.32),(a0,fy-.40,1.32)]
+        m.face(top,'maroon')
+        m.face(top[::-1],'maroon')
+    board(m,x,fy-.41,1.31,right-left,.012,.02,'white')
     for k in range(9):
-        board(m,x-.42+k*.105,fy-.065,1.09,.06,.014,.12 if k%2 else .09,'yellow')
-    roof(m,x,y,1.28,1.46,1.06,.24,'slate')
-    for k in range(5):                                                    # a paper cone of chips: wide at the top
-        m.column_z(x,y,1.54+k*.075,1.54+(k+1)*.075,.045+.04*k,'cream' if k<4 else 'red',12)
-    for k,dx in enumerate((-.11,-.06,-.02,.03,.07,.11,0)):
-        spar(m,(x+dx*.6,y+(k%3-1)*.03,1.90),(x+dx*1.5,y+(k%3-1)*.05,2.10+.02*(k%2)),.034,'gold')
-    mx,my=x+1.0,fy-.45                                                    # the sauce menu board
-    board(m,mx,my,.13,.52,.04,.70,'dark')
-    for k,colour in enumerate(('red','yellow','cream','green','red','yellow')):
-        board(m,mx-.12+(k%2)*.24,my-.025,.24+.17*(k//2),.14,.01,.12,colour)
-    for dx in (-.20,.20):
-        spar(m,(mx+dx,my+.02,.13),(mx+dx*1.1,my+.22,.13),.02,'wood')
-    m.column_z(x-.95,fy-.15,.13,.45,.10,'dark',10)                        # a bin
-    person(m,x,y-.12,.14,'green',1.15)                                    # the vendor behind the hatch
-    person(m,x-.42,fy-.55,.14,'coat')                                     # the queue
-    person(m,x+.05,fy-.88,.14,'green')
+        ellipse_y(m,left+(k+.5)*(right-left)/9,1.31,(right-left)/18,.05,fy-.42,'maroon',16)
+    # the two black glazed doors, opened out square to the front either side of the opening
+    for side in (-1,1):
+        dx=x+side*.47
+        board(m,dx,fy-.225,.13,.03,.45,.87,'black')
+        board(m,dx,fy-.225,.55,.05,.33,.36,'glass')
+    # the upright white sign on the left door's outer face: VLAAMS / FRITES / HUIS / SINDS 1957
+    board(m,x-.47-.025,fy-.27,.52,.01,.15,.44,'white')
+    for row,(count,bh) in enumerate(((6,.03),(6,.03),(4,.03),(9,.016))):
+        for k in range(count):
+            board(m,x-.47-.035,fy-.27-(count-1)*.0105+k*.021,.88-row*.095,.008,.013,bh,'black')
+    # the rope queue line on chrome posts along the left, two queuing, one walking off with a cone of chips
+    posts=[(x-.80,fy-.12),(x-.80,fy-.55),(x-.80,fy-.98)]
+    for px,py in posts:
+        m.column_z(px,py,.13,.15,.045,'silver',10)
+        m.column_z(px,py,.15,.45,.012,'silver',8)
+        ellipsoid(m,(px,py,.46),(.02,.02,.02),'silver',6,3)
+    for (ax,ay),(bx,by) in zip(posts,posts[1:]):
+        spar(m,(ax,ay,.42),(bx,by,.42),.012,'white')
+    person(m,x-.40,fy-.50,.14,'coat')
+    person(m,x-.35,fy-.92,.14,'green')
+    person(m,x+.62,fy-.95,.14,'cobalt')
+    cx,cy=x+.72,fy-1.06                                                   # the paper cone, red and white, with chips
+    for k in range(4):
+        m.column_z(cx,cy,.36+k*.025,.36+(k+1)*.025,.012+.008*k,'white' if k%2 else 'red',8)
+    for dx in (-.012,0,.012):
+        spar(m,(cx+dx,cy,.44),(cx+dx*1.6,cy+.005,.49),.008,'cheese')
 
 # Each flight starts above the weathervane and ends inside the plinth.
 RAIN_GROUPS = 24
@@ -747,8 +811,10 @@ def build():
             lit=lights[count%len(lights)]
             offset=len(lit.vertices)
             coffee=(row==-.22 and x==COFFEE_X)      # house 3 is the coffeeshop: wider, in red-brown brick like De Dampkring's
-            house(m,lit,0,0,COFFEE_W if coffee else 1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,
-                  'w_red' if coffee else WALLS[(count*5)%len(WALLS)])
+            if coffee:                              # De Dampkring's own house: two upper floors, flat cornice, no hoist
+                dampkring_house(m,lit,COFFEE_W,1.55,'w_red')
+            else:
+                house(m,lit,0,0,1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,WALLS[(count*5)%len(WALLS)])
             for i in range(offset,len(lit.vertices)):
                 a,b,c=lit.vertices[i]
                 lit.vertices[i]=(a+x,b+row,c)
