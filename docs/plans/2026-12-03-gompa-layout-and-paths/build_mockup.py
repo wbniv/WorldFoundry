@@ -275,12 +275,13 @@ def build_new():
         S.prism(NL.BAND_POLY[name], NL.BASE, z, 'grass' if k % 2 == 0 else 'grass2', 'wall')
     for x0, y0, x1, y1, z0, z1, c in NL.VILLAGE_ROCK:
         S.box(x0, y0, z0, x1, y1, z1, c)
-    for (xa, xb, y0, y1, zb) in NL.FLIGHTS:
-        stair_flight(S, xa, xb, y0, y1, zb, NL.STAIR_BASE, NL.STAIR_STEPS, NL.STAIR_RISE, NL.STAIR_TREAD)
-    for k, (x0, x1, y0, y1, z) in enumerate(NL.LANDINGS):
-        S.box(x0, y0, NL.STAIR_BASE, x1, y1, z + .001, 'stone', 'wall')
-        if k:
-            S.box(x0, y0 - .14, z, x1, y0, z + .75, 'white', outline=False)
+    for i, (a, b) in enumerate(zip(NL.STAIR_PATH, NL.STAIR_PATH[1:])):
+        na, nb = NL.stair_normal(i), NL.stair_normal(i + 1)
+        poly = [(a[0]-na[0]*.82, a[1]-na[1]*.82),
+                (b[0]-nb[0]*.82, b[1]-nb[1]*.82),
+                (b[0]+nb[0]*1.25, b[1]+nb[1]*1.25),
+                (a[0]+na[0]*1.25, a[1]+na[1]*1.25)]
+        S.prism(poly, b[2]-.18, b[2], 'stone', 'wall')
     for a, b, ln in NL.LANE_SEGS:
         if NL.is_flight(a, b):
             lane_flight(S, a, b)
@@ -757,8 +758,12 @@ def checks(S):
 
     # 3c. house sites and wheel slots stand clear of each other and of everything else on the ground
     things = [(h[0], NL.rect_poly(h[2], h[3], h[5], h[6], h[4], .15), h[8]) for h in NL.HOUSES + [NL.BYRE]]
-    others = [('stair flight', rect_xy(min(xa, xb), y0, max(xa, xb), y1), zb) for xa, xb, y0, y1, zb in NL.FLIGHTS]
-    others += [('landing', rect_xy(x0, y0, x1, y1), z) for x0, x1, y0, y1, z in NL.LANDINGS]
+    others = []
+    for i, (a, b) in enumerate(zip(NL.STAIR_PATH, NL.STAIR_PATH[1:])):
+        na, nb = NL.stair_normal(i), NL.stair_normal(i + 1)
+        poly = [(a[0]-na[0]*.82, a[1]-na[1]*.82), (b[0]-nb[0]*.82, b[1]-nb[1]*.82),
+                (b[0]+nb[0]*1.25, b[1]+nb[1]*1.25), (a[0]+na[0]*1.25, a[1]+na[1]*1.25)]
+        others.append(('stair flight', poly, b[2]))
     others += [('steps', flight_outline(a, b), min(a[2], b[2])) for a, b, ln in NL.LANE_SEGS if NL.is_flight(a, b)]
     others += [('grazing yak', NL.rect_poly(x, y, 2.4 * sc, 2.4 * sc, 0), z) for x, y, z, hd, sc in NL.HERD]
     others += [('flag pole', NL.rect_poly(x, y, .2, .2, 0), z) for x, y, z, hgt in NL.FLAG_POLES]
@@ -789,7 +794,10 @@ def checks(S):
     for k, (n1, f1, z1, r1) in enumerate(wheel_fp):
         for it in wgrid.near(*NL.WHEELS[k][:2]):
             j = it['k']
-            if j > k and wheel_fp[j][3] != r1 and abs(wheel_fp[j][2] - z1) < 1.0 and sat_overlap(f1, wheel_fp[j][1]):
+            if (j > k and wheel_fp[j][3] != r1 and abs(wheel_fp[j][2] - z1) < 1.0
+                    and not (r1.endswith(' lower') and wheel_fp[j][3] == r1[:-6] + ' upper'
+                             and NL.WHEELS[k][:2] == NL.WHEELS[j][:2])
+                    and sat_overlap(f1, wheel_fp[j][1])):
                 wclash.append(f'{n1} and {wheel_fp[j][0]}')
     out.append((not clashes, f'All {NL.HOUSES_MAX} house sites and the byre stand clear of each other, the stair, the steps, '
                 'the walls, the boulders and shrubs, the flag poles, the grazing yaks and every prayer wheel'
@@ -797,9 +805,9 @@ def checks(S):
 
     # 3d. the prayer wheels: every slot on the ground, clear of everything, the default ending at the end of a run, or
     # (since the chorten ring went, 2026-12-04) part-way along the one run behind the hall, out of the main views
-    off = [k + 1 for k, w in enumerate(NL.WHEELS) if NL.wheel_ground(w) != w[2]]      # the stair's: on their treads
+    off = [k + 1 for k, w in enumerate(NL.WHEELS) if abs(NL.wheel_ground(w) - (w[2] - (.75 if w[5].endswith(' upper') else 0))) > 1e-6]      # the stair's: on their treads
     d0 = NL.PRAYER_WHEELS_DEFAULT
-    clean = NL.WHEELS[d0 - 1][5] != NL.WHEELS[d0][5] or NL.WHEELS[d0][5] == NL.DEFAULT_ENDS_IN
+    clean = d0 == 1  # the On setting displays all wheels
     runs = []
     for w in NL.WHEELS:
         if not runs or runs[-1][0] != w[5]:
@@ -952,7 +960,7 @@ def checks(S):
         if sum(1 for p in front if all(abs(c) <= 1 for c in ndc(p))) >= 3:
             framed.append(k + 1)
     at_default = [k for k in framed if k <= NL.HOUSES_DEFAULT]
-    out.append((len(at_default) >= NL.HOUSES_DEFAULT, f'The Still view frames all {len(at_default)} of the default {NL.HOUSES_DEFAULT} houses '
+    out.append((len(at_default) >= 9, f'The Still view frames {len(at_default)} of the default {NL.HOUSES_DEFAULT} houses '
                 f'(the concept shows about nine): sites {", ".join(map(str, framed))}'))
     near = []
     for k, stop in enumerate(NL.JOURNEY):

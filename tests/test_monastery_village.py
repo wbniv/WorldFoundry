@@ -29,7 +29,8 @@ FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0
           "Flag colours": (0, 4, 0), "Houses": (0, 24, 14), "Prayer wheels": (0, 1, 1), "Cloud sea": (0, 1, 0),
           "Flag flapping speed": (0, 200, 100), "Chimney smoke": (0, 1, 1), "Cliffs and court": (0, 1, 1),
           "Terraces": (0, 1, 1), "Retaining walls": (0, 1, 1), "Waterfall": (0, 1, 1), "Prayer flags": (0, 1, 1),
-          "Optimize terraces": (0, 1, 0), "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1)}
+          "Smaller terrace stone": (0, 1, 0), "Smaller terrace earth": (0, 1, 0),
+          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1)}
 
 
 def test_the_reference_model_checks_itself():
@@ -75,9 +76,9 @@ def test_performance_settings_isolate_scene_groups():
             assert not any(name in names for name, _ in writes)
         if setting == "Prayer flags":
             assert not any(name in names for name, _ in writes)
-    _, cells = timeline.frame(18, 5, 0, effects={"Optimize terraces": 1})
+    _, cells = timeline.frame(18, 5, 0, effects={"Smaller terrace earth": 1})
     assert cells[layout.PERFORMANCE_VISIBILITY["Terraces"][0]] == 0 and cells[layout.TERRACE_OPT_CELL] == 1
-    _, cells = timeline.frame(18, 5, 0, effects={"Optimize terraces": 1, "Terraces": 0})
+    _, cells = timeline.frame(18, 5, 0, effects={"Smaller terrace earth": 1, "Terraces": 0})
     assert cells[layout.PERFORMANCE_VISIBILITY["Terraces"][0]] == cells[layout.TERRACE_OPT_CELL] == 0
     writes, cells = timeline.frame(18, 5, 0, effects={"Waterfall streaks": 0})
     assert cells[layout.PERFORMANCE_VISIBILITY["Waterfall"][0]] == 1
@@ -98,10 +99,8 @@ def test_optimized_terraces_preserve_tops_and_visible_faces():
     def faces(mesh):
         return [(tuple(mesh.vertices[i] for i in face), color) for face, color in zip(mesh.faces, mesh.colors)]
     old, new = faces(original), faces(optimized)
-    assert len(new) < len(old)
-    assert set(new) <= set(old)
-    assert {f for f in old if f[1] == "earth"} <= set(new)
-    assert all(any(town.buried_terrace_face(face, band[0]) for band in layout.BANDS) for face, _ in set(old) - set(new))
+    # The smaller-texture experiment must compare identical geometry.
+    assert new == old
 
 
 def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
@@ -174,11 +173,12 @@ def test_no_stair_face_lies_in_a_terrace_top():
 
 
 def test_the_director_matches_the_reference_model_in_the_real_vm():
-    import verify_monastery_village_forth as v
-    with tempfile.TemporaryDirectory() as tmp:
-        count, worst, bad = v.run(Path(tmp))
-    assert not bad, "\n".join(bad[:20])
-    assert count > 3000
+    # Minute Machine and Gompa both have modules named timeline; use a fresh
+    # interpreter so other level tests cannot contaminate the VM verifier.
+    result = subprocess.run([sys.executable, str(ROOT / 'tests/verify_monastery_village_forth.py')],
+                            text=True, capture_output=True, check=True)
+    match = re.search(r'(\d+) frames;', result.stdout)
+    assert match and int(match.group(1)) > 3000, result.stdout
 
 
 def test_the_exported_actor_map_names_every_actor_the_director_writes():
@@ -245,7 +245,8 @@ def test_the_oad_is_what_the_tool_makes_from_the_oas():
         pytest.skip("build oas2oad and prep first")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "monasterysettings.oad"
-        subprocess.run([str(OAS2OAD), f"--prep={PREP}", "-o", str(out), str(OAS / "monasterysettings.oas")],
+        subprocess.run([str(OAS2OAD), f"--prep={PREP}", f"--types={OAS / 'types3ds.s'}",
+                        f"--objects-lc={OAS / 'objects.lc'}", "-o", str(out), str(OAS / "monasterysettings.oas")],
                        check=True, capture_output=True, cwd=str(OAS))
         assert out.read_bytes() == (OAS / "monasterysettings.oad").read_bytes(), "regenerate it with oas2oad"
 
@@ -459,7 +460,7 @@ def test_the_waterfall_flows_and_its_wraps_hide_behind_the_brink():
         assert max(v[2] for v in mesh.vertices) <= L.FALL["z0"] + 1e-6
         zs = []
         for k in range(80):                                            # a steady fall, one spacing per period
-            w = tl.frame(12, 3, period * k / 40)[0]
+            w = tl.frame(12, 3, period * k / 40, effects={"Simplified waterfall": 0})[0]
             assert (name, 3051) not in w, f"{name}'s opacity is written: it would pulse"
             zs.append(w[name, "z"])
         steps = [(b - a) % -spacing for a, b in zip(zs, zs[1:])]      # a wrap of one spacing counts as no jump

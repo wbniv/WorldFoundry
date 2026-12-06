@@ -12,7 +12,43 @@ import layout as L
 import timeline as tl
 
 INPUTS = {'hr': 'INDEXOF_WALL_HOUR', 'mi': 'INDEXOF_WALL_MINUTE', 'sc': 'INDEXOF_WALL_SECOND', 'day': 'INDEXOF_WALL_DAY', 'fp': '1810',
-          'rh': 'INDEXOF_WALL_HOUR', 'rm': 'INDEXOF_WALL_MINUTE', 'rs': 'INDEXOF_WALL_SECOND'}
+          'rh': 'INDEXOF_WALL_HOUR', 'rm': 'INDEXOF_WALL_MINUTE', 'rs': 'INDEXOF_WALL_SECOND',
+          'eq': '1830', 'et': '1831', 'el': '1832', 'eh': '1830', 'em': '1830', 'es': '1831'}
+
+
+def show_scheduler_forth():
+    """Simulation-time equivalent of show_schedule.ShowSchedule; cells 1818–1832."""
+    return '''
+: mg-show-step
+  INDEXOF_WALL_DAY read-mailbox 96 * INDEXOF_WALL_HOUR read-mailbox 4 * +
+  INDEXOF_WALL_MINUTE read-mailbox 15 / floor + 1825 mg!
+  INDEXOF_WALL_MINUTE read-mailbox 15 mg-mod 60 * INDEXOF_WALL_SECOND read-mailbox + 1826 mg!
+  1818 mg@ 0 = if
+    1 1818 mg! -1 1822 mg! -1 1824 mg!
+    1825 mg@ 1819 mg! 1826 mg@ 1820 mg! 1906 read-mailbox 1821 mg!
+  then
+  1825 mg@ 1819 mg@ - 900 * 1826 mg@ + 1820 mg@ -
+  dup -2 < if 1825 mg@ 1 - 1824 mg! then
+  1906 read-mailbox 1821 mg@ - - 2 > 1827 mg!
+  1827 mg@ 1825 mg@ 1819 mg@ > & if
+    1822 mg@ 0 < if 1825 mg@ 1822 mg! 1906 read-mailbox 15 + 1823 mg! 15 1832 mg! then
+    1825 mg@ 1824 mg!
+  then
+  1822 mg@ 0 >= 1906 read-mailbox 1823 mg@ - 50 > & if
+    -1 1822 mg!
+  then
+  1822 mg@ 0 < if
+    1825 mg@ 1828 mg! 1826 mg@ 1829 mg!
+    1826 mg@ 855 >= if 1825 mg@ 1 + 1828 mg! 1826 mg@ 900 - 1829 mg! then
+    1829 mg@ -45 >= 1829 mg@ 50 <= & 1828 mg@ 1824 mg@ > & if
+      1828 mg@ 1822 mg! 1906 read-mailbox 1829 mg@ - 1823 mg! 1828 mg@ 1824 mg! 45 1832 mg!
+    then
+  then
+  1825 mg@ 1819 mg! 1826 mg@ 1820 mg! 1906 read-mailbox 1821 mg!
+  1822 mg@ 1830 mg!
+  1822 mg@ 0 >= if 1906 read-mailbox 1823 mg@ - else -1000 then 1831 mg!
+;
+'''
 
 # Every actor the programme writes (or deforms), in the order it first does, and the settings holder it reads: the
 # level must carry each of them (generate.py checks), and the VM verifier numbers them in this order.
@@ -39,6 +75,11 @@ def script(ix, fields):
              ': mg-in-day 1817 mg@ 1813 mg@ 1815 mg@ 3600 / floor + 24 / floor + ;\n')
     # Redefine scene inputs before any compiled timeline words refer to them.
     text = text.replace(': mg-wx ', scene + ': mg-wx ', 1)
+    show_inputs = (': mg-event-minute 1830 mg@ 4 mg-mod 15 * 1831 mg@ 0 < if 1 - then ;\n'
+                   ': mg-in-eh 1830 mg@ 96 mg-mod 4 / floor mg-event-minute 0 < if 1 - then 24 mg-mod ;\n'
+                   ': mg-in-em mg-event-minute 60 mg-mod ;\n'
+                   ': mg-in-es 1831 mg@ dup 0 < if 60 + then 0 max 59.999 min ;\n')
+    text = text.replace(': mg-wx ', show_scheduler_forth() + show_inputs + ': mg-wx ', 1)
     helpers = (f': mg-wind-step 1810 mg@ 1907 read-mailbox 0 max .2 min '
                f'mg-who {speed} property@ if else drop 100 then 0 max 200 min 100 / * + '
                '3600 mg-mod 1810 mg! ;\n')
@@ -51,5 +92,5 @@ def script(ix, fields):
     poses += f" 0 0 0 0 {0x102c68} {0x9bcdf3} {ix['Cymbalist']} lion-pose"
     helpers += ': mg-costume-palettes 1811 mg@ 0 = if ' + poses + ' 1 1811 mg! then ;\n'
     text = text.replace(': mg-s0', helpers + ': mg-s0', 1)
-    text = text.replace(': mg-tick ', ': mg-tick mg-scene-step mg-wind-step mg-costume-palettes ', 1)
+    text = text.replace(': mg-tick ', ': mg-tick mg-scene-step mg-show-step mg-wind-step mg-costume-palettes ', 1)
     return text

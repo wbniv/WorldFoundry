@@ -38,7 +38,7 @@ HOST = (mm.HOST
     else if (line[0] == 'T') {''')
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if ((kv.first >= 200 && kv.first < 300) || (kv.first >= 1000 && kv.first < 1600) || (kv.first >= 1810 && kv.first <= 1811)) printf("V %d %.9g\\n", kv.first, kv.second);')
+                 '      for (auto& kv : mbx) if ((kv.first >= 200 && kv.first < 300) || (kv.first >= 1000 && kv.first < 1600) || (kv.first >= 1810 && kv.first <= 1832)) printf("V %d %.9g\\n", kv.first, kv.second);')
         .replace('eval("mm-tick")', 'eval("mg-tick")'))
 assert HOST.count("mg-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
@@ -67,6 +67,7 @@ class Host:
     def frame(self, hour: int, minute: int, second: float, day: int = WINTER, *, reset_scene=True, level_time=0):
         if reset_scene:
             self.proc.stdin.write('M 1812 0\n')
+            self.proc.stdin.write('M 1818 0\n')
         self.proc.stdin.write(f'M 1906 {level_time}\n')
         for name, v in (("WALL_HOUR", hour), ("WALL_MINUTE", minute), ("WALL_SECOND", second), ("WALL_DAY", day)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
@@ -158,7 +159,50 @@ def run(tmp: Path):
     host = Host(tmp, ids, ix)
     bad, worst, count = [], {"pos": 0.0, "rot": 0.0, "alpha": 0.0}, 0
     try:
+        sys.path.insert(0, str(ROOT / 'wflevels/monastery_village'))
+        import show_schedule
+        for samples in (
+            [(3602, 10), (3722, 10), (3723, 11), (3771, 59), (4455, 743), (4500, 788)],
+            [(3500, 10), (3640, 10), (3655, 25), (3706, 76), (4455, 825)],
+            [(3500, 10), (7300, 10), (7366, 76)],
+            [(3580, 10), (3630, 10), (3650, 30), (3701, 81)],
+            [(4500, 0), (4551, 51), (3500, 52), (3555, 107)],
+        ):
+            reference = show_schedule.ShowSchedule()
+            for i, (wall, sim) in enumerate(samples):
+                expected = reference.step(WINTER * 86400 + wall, sim)
+                actual = host.frame(wall // 3600, wall % 3600 // 60, wall % 60,
+                                    reset_scene=(i == 0), level_time=sim)[4]
+                if expected is None:
+                    assert actual[1830] == -1 and actual[1831] == -1000, (wall, actual)
+                else:
+                    assert actual[1830] == expected[0] and abs(actual[1831] - expected[1]) < .001, (wall, actual, expected)
         host.settings(0, 1, 0)
+        host.frame(23, 58, 20, day=WINTER, level_time=0)
+        midnight_show = host.frame(0, 0, 20, day=WINTER + 1, reset_scene=False, level_time=0)
+        assert midnight_show[4][1830] == (WINTER + 1) * 96 and midnight_show[4][1831] == -15
+        before_missed = host.frame(10, 58, 20, level_time=10)
+        after_missed = host.frame(11, 0, 40, reset_scene=False, level_time=10)
+        assert after_missed[4][1831] == -15
+        for actor in ('Camera', 'LookAt'):
+            for axis in ('x', 'y', 'z'):
+                key = (ix[actor], ids[AXES[axis]])
+                assert abs(before_missed[3][key] - after_missed[3][key]) < 1e-5, (actor, axis)
+        delayed = host.frame(11, 0, 55, reset_scene=False, level_time=25)
+        assert delayed[4][1831] == 0 and delayed[4][L.DANCER_CELL] == 1
+        finished = host.frame(11, 1, 46, reset_scene=False, level_time=76)
+        assert finished[4][1830] == -1 and finished[4][L.DANCER_CELL] == 0
+        on_schedule = host.frame(11, 15, 0, reset_scene=False, level_time=910)
+        assert on_schedule[4][1830] % 4 == 1 and on_schedule[4][1831] == 0
+        interrupted = host.frame(11, 0, 5, level_time=5)
+        held_show = host.frame(11, 5, 5, reset_scene=False, level_time=5)
+        assert interrupted[4][1831] == held_show[4][1831] == 5
+        for actor in ('Camera', 'LookAt', 'Dancer0'):
+            for axis in ('x', 'y', 'z'):
+                key = (ix[actor], ids[AXES[axis]])
+                assert abs(interrupted[3][key] - held_show[3][key]) < 1e-5, (actor, axis)
+        continuing = host.frame(11, 5, 6, reset_scene=False, level_time=6)
+        assert continuing[4][1831] == 6 and continuing[4][L.DANCER_CELL] == 1
         before = host.frame(10, 8, 10, level_time=5)
         after = host.frame(10, 8, 40, reset_scene=False, level_time=5)
         for actor in ('Camera', 'LookAt'):

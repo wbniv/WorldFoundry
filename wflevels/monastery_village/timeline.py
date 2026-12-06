@@ -669,8 +669,24 @@ def solo(s):
     return sm(s / 1.5) * (1 - sm((s - 6) / 1.5))
 
 
+def show_inputs(hour, minute, second, day):
+    """Inputs for a freshly started show scheduler at the given wall time."""
+    q = day * 96 + hour * 4 + minute // 15
+    phase = (minute % 15) * 60 + second
+    if phase >= 855:
+        q, elapsed = q + 1, phase - 900
+    elif phase <= 50:
+        elapsed = phase
+    else:
+        q, elapsed = -1, -1000
+    em = (q % 4) * 15 - (elapsed < 0)
+    eh = (q % 96) // 4 - (em < 0)
+    return {'eq': q, 'et': elapsed, 'el': 45, 'eh': eh % 24, 'em': em % 60,
+            'es': max(0, min(59.999, elapsed + (60 if elapsed < 0 else 0)))}
+
+
 def program():
-    P = Program('mg', cells_max=320, extra_inputs=('fp', 'rh', 'rm', 'rs'))
+    P = Program('mg', cells_max=320, extra_inputs=('fp', 'rh', 'rm', 'rs', 'eq', 'et', 'el', 'eh', 'em', 'es'))
     hr, mi, sc, day = (X('v', k) for k in ('hr', 'mi', 'sc', 'day'))
     set_, w = P.set, P.write
     tm = P.var('t')
@@ -699,15 +715,22 @@ def program():
             P.cell(L.FALL_SIMPLIFIED_CELL, ite(enabled & (simplified > .5), 1, 0))
         else:
             P.cell(cell, ite(prop(None, setting, 1) > .5, 1, 0))
-    show = t < SHOW
-    in15 = (mi > 14.5) & (mi < 15.5) & (sc < SOLO)
-    in30 = (mi > 29.5) & (mi < 30.5) & (sc < SOLO)
-    in45 = (mi > 44.5) & (mi < 45.5) & (sc < SOLO)
+    # Village motion uses the paused scene clock; the performance clock is
+    # independently scheduled against real quarter hours by the director.
+    scene_t, scene_hr, scene_mi, scene_sc = t, hr, mi, sc
+    event_q, event_time = X('v', 'eq'), X('v', 'et')
+    hr, mi, sc = (X('v', k) for k in ('eh', 'em', 'es'))
+    t = mi * 60 + sc
+    event_active = event_q >= 0
+    show = event_active & (t < SHOW)
+    in15 = event_active & (mi > 14.5) & (mi < 15.5) & (sc < SOLO)
+    in30 = event_active & (mi > 29.5) & (mi < 30.5) & (sc < SOLO)
+    in45 = event_active & (mi > 44.5) & (mi < 45.5) & (sc < SOLO)
 
     # one clock for everything: the time within the quarter, the camera's lap, and daylight
-    set_('tq', fmod(mi, 15) * 60 + sc)
+    set_('tq', fmod(scene_mi, 15) * 60 + scene_sc)
     tq = P.var('tq')
-    set_('hold', ite(mi < 15, L.HOLD_HOUR, L.HOLD_QUARTER))
+    set_('hold', ite(scene_mi < 15, L.HOLD_HOUR, L.HOLD_QUARTER))
     H = P.var('hold')
     set_('cs', mx(tq - H, 0) / (900 - H) * L.LAPS_PER_QUARTER)
     set_('lapk', floor(P.var('cs')))
@@ -813,6 +836,7 @@ def program():
         w('Yak0Head', 'z', L.COURT_Z + L.YAK_HEAD_DZ + bob)
         yak_legs(P, 'Yak0', 1.3, yx, L.YAK_STABLE[1], L.COURT_Z, .75, math.sin(TAU * .75), math.cos(TAU * .75),
                  YAK_OUT * gy, 1.0, stable_stride)
+    t, hr, mi, sc = scene_t, scene_hr, scene_mi, scene_sc
     # the herd grazes: each head dips on its own phase
     for i in range(len(L.HERD)):
         w(f'HerdYak{i}Head', 'a', 0.10 * (0.5 - 0.5 * cosr(t / (32 + 5 * i) + 0.21 * i)))
@@ -821,7 +845,7 @@ def program():
         w(f'Cloud{i}', 'x', x + 4.0 * sinr(t / (150 + 20 * i) + .3 * i))
         w(f'Cloud{i}', 'y', y + 2.0 * cosr(t / (190 + 15 * i)))
     # prayer flags ripple, harder on the hour
-    gust = sm(t / 2) * (1 - sm((t - 20) / 3))
+    gust = ite(event_active, sm(event_time / 2) * (1 - sm((event_time - 20) / 3)), 0)
     with P.when(prop(None, 'Prayer flags', 1) > .5):
         for i in range(len(L.STRINGS)):
             P.fin(f'String{i}', wind * 0.9 + 0.19 * i, 0.16 + 0.10 * gust)
@@ -953,9 +977,10 @@ def program():
     set_('uu', (U - P.var('tau0')) / P.var('dtau'))
     uu = P.var('uu')
     set_('qi', floor(mi / 15))
-    set_('qn', ite(tq < 450, P.var('qi'), fmod(P.var('qi') + 1, 4)))
+    set_('qn', fmod(event_q, 4))
     qn = P.var('qn')
-    set_('shotw', ite(tq < 450, 1 - sm((tq - H) / L.SHOT_RELEASE), sm((tq - (900 - L.SHOT_LEAD)) / L.SHOT_LEAD)))
+    lead = mx(X('v', 'el'), 1)
+    set_('shotw', ite(event_active, sm((event_time + lead) / lead) * (1 - sm((event_time - 28) / 22)), 0))
     # the hour call: the camera eases in on the stable yak from the last seconds before the hour, to a raised shot over the
     # courtyard and then a close low three-quarter view of its head for the first calls, then eases back to the wide view
     set_('tout', ite(n * L.YAK_CALL_GAP < 8.5, 9.0, ite(n * L.YAK_CALL_GAP < 9.5, L.YAK_CALL_FIRST + n * L.YAK_CALL_GAP, 10.0)))
@@ -1006,7 +1031,8 @@ def program():
             w(actor, names[k], P.var(f'cam{k}'))
         w('LookAt', names[k], P.var(f'cam{k + 3}'))
     # the at-rest poses of the caravan at its stalls and the stable yak in its stall, from the reference itself
-    P.finish([{'hr': h, 'mi': m, 'sc': s_, 'rh': h, 'rm': m, 'rs': s_, 'day': 8000, 'fp': 0} for h in (2, 10, 13, 21) for m in range(0, 60, 2) for s_ in (5.3, 34.9)])
+    P.finish([{'hr': h, 'mi': m, 'sc': s_, 'rh': h, 'rm': m, 'rs': s_, 'day': 8000, 'fp': 0,
+               **show_inputs(h, m, s_, 8000)} for h in (2, 10, 13, 21) for m in range(0, 60, 2) for s_ in (5.3, 34.9)])
     return P
 
 
@@ -1019,7 +1045,8 @@ def frame(hour, minute, second, day=8000, still=0, lights=1, snow=0, houses=L.HO
                 'Cloud sea': cloud, 'Flag flapping speed': flag_speed, 'Chimney smoke': smoke}
     settings.update(effects or {})
     fp = (minute * 60 + second) * flag_speed / 100 if flag_phase is None else flag_phase
-    return PROGRAM.run({'hr': hour, 'mi': minute, 'sc': second, 'rh': hour, 'rm': minute, 'rs': second, 'day': day, 'fp': fp}, settings)
+    return PROGRAM.run({'hr': hour, 'mi': minute, 'sc': second, 'rh': hour, 'rm': minute, 'rs': second,
+                        'day': day, 'fp': fp, **show_inputs(hour, minute, second, day)}, settings)
 
 
 def hour_frame(hour, sec, **k):
