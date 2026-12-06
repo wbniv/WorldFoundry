@@ -1,6 +1,50 @@
 # Production mipmapping for World Foundry
 
-**Implementation in progress, 2026-12-06.** Start with the two opaque terrace materials in Cloudgate Gompa. Keep their full-resolution artwork for close views. Build smaller filtered copies of each image for distant views and select between them as the camera moves. Deliver this first on Android GLES, with a shared asset format and explicit support per renderer. Implementation of this mipmapping plan has been authorized; unrelated engine changes require separate permission.
+**Implementation in progress, 2026-12-06.** Extend the work from Cloudgate Gompa to every Aquarium and 3D Clocks level, and audit other levels with settings objects for paused simulation time. Keep full-resolution artwork for close views. Have Textile generate and pack filtered copies for eligible textures. Deliver on supported renderers with explicit tests and fallback behavior; measure each level rather than assume a benefit.
+
+## Aquarium, 3D Clocks and settings-object sweep
+
+Will's scope: sweep **every current roster entry** in `aquarium-menu.manifest` and `clocks-menu.manifest`, plus other levels that have settings objects. Make sure simulation time pauses throughout the settings session and resumes without charging the settings interval to gameplay or jumping the scene. Enable mipmapping for the Aquarium and 3D Clocks levels where their material and texture content can use it, and measure every roster entry whether it has eligible textures or not. Audit one-room allocation in the same pass.
+
+```text
+Aquarium + 3D Clocks manifests                Other levels with settings objects
+              │                                              │
+              ├── inventory settings, clocks and textures ◄──┘
+              ├── verify settings pause + resume; keep clock hands truthful
+              ├── inspect room count and PERM / room allocation
+              ├── classify each texture and let Textile pack safe mip chains
+              ├── freeze matched off / on / off release builds
+              └── coordinated device runs → raw evidence + one results JSON
+```
+
+### Time and settings audit
+
+- Inventory settings owners and time sources for each level, including scripts using `TIME` / `DELTA_TIME`, real `WALL_*` time, animation, cameras, particles, physics, and host rotation. Do not infer correct behavior solely from a settings object existing.
+- During an open settings picker, form and final input-release state, simulation time and gameplay must not advance; measure level time and representative object poses before, during and after a long visit. Check opening/closing and switching settings, touch and remote controls, debug pause, suspend/resume, and levels without a settings object. Do not count the settings-closing frame as gameplay time.
+- Separate real clock display from paused scene animation where necessary. Real clock hands remain accurate. For an interrupted clock show, specify and test the reconciliation of the paused animation with real hour/quarter events; avoid both a visible camera/actor jump and silently claiming an event occurs on time if its animation has been delayed. Include calendar rollover and clock adjustments.
+- Gompa had derived its camera and choreography from `WALL_*`: pausing the level update froze the picture but the next wall-time sample jumped the scene. A working change anchors animation to paused simulation time and leaves the hands on actual wall time; a 5,831-frame VM comparison and a pause across midnight pass, and the rebuilt level has loaded on desktop. The clock-event reconciliation and a real settings-UI/device check remain open. The engine's rotation timer is also being paused while settings are open. The sweep is not complete until every applicable level has been checked, not merely rebuilt.
+
+### Texture eligibility and one-room permanent VRAM
+
+Low source resolution can mean mipmapping offers little benefit, but resolution alone neither proves it unnecessary nor makes a texture ineligible. Minification and the screen footprint matter: even a small texture can cover many repeated distant surfaces. Conversely, a large texture seen close-up might show no FPS gain. Record source dimensions, sampled projected size/repetition where practical, and measured FPS and memory for each level.
+
+Classify every used material: opaque or transparent/cutout; indexed or palette-driven; static or dynamically updated; repeat or clamp; atlas neighbours and gutters; and backend support. Preserve alpha and indexed colours, filtering boundaries and runtime updates. Textile must pack any mip chains it generates and validate the deepest safe level; unsupported material types remain base-sampled until implemented correctly. A level with no eligible textures is still measured and recorded as such, not reported as a successful mipmapped comparison.
+
+For each level inspect the **cooked** room count, actual asset placement, page dimensions, declared slots and runtime allocations. A genuine one-room level should put its textures in permanent storage and avoid allocating a room VRAM texture; size its PERM page(s) from the actual assets and device limits. Check the redirected room's UV lookup, context restoration and room transitions. Do not force multi-room levels into this configuration or assume one 4096-square page is always the best size. Preserve full-resolution art and record texture format, page and mip dimensions, bytes, source/packing dependencies, load-time peak, engine arena and device memory. Check unchanged rebuilds perform no unnecessary work.
+
+**Initial inspection, not acceptance:** the current local manifests list 12 Aquarium and 18 Clocks levels, and each local `.iff.txt` inspected lists one room. A scan of locally referenced meshes found no image filenames in four Aquarium and six Clocks entries; this may indicate coloured or procedural materials, but requires runtime/material verification. Other entries have image references of varying sizes, recorded individually in the [source audit JSON](../diagnostics/2026-12-06-level-mip-audit/source-audit.json), along with the checkout revision, settings names, time-source words and existing page dimensions. Those files can be stale and do not prove what a newly cooked bundle allocates. Reproduce the inventory with `task mipmapping:compare -- --audit`. The Textile one-room growth limit has been raised from 2048 to 4096 in the working implementation; a Gompa cook starting from 512 × 512 grew to a 4096 × 3584 PERM page and emitted an empty 0 × 0 Room0 page. The complete roster still needs fresh builds and runtime allocation checks.
+
+### Repeatable per-level performance task
+
+Provide a documented **`task mipmapping:compare`** command that derives the full current rosters from the manifests, can select a device and a subset for debugging, and resumes an interrupted campaign. It must prepare/freeze matched release variants and use the shared Chromecast coordinator for complete owned sessions and restoration. The comparison must use a real per-level mipmapping setting or a verified test override; prove the off and on variants differ only as intended and that the selected level actually loaded. Keep a visible, live level setting for features being tested. For each level run **off → on → off**, with the same scene, camera path, resolution, settings, warmup and measurement duration; add repeats where drift or variance warrants them. Capture screenshots separately from FPS timing. Restore the original APK and device settings, and record failures or unavailable devices rather than silently omitting levels.
+
+**In progress:** `task mipmapping:compare -- --matrix FILE.json` now validates a matrix of prepared single-level off/on/restore APKs, freezes them by hash, submits coordinated off/on/off sessions, and writes results incrementally. `--level ID --preflight` checks a subset without using a device. Its fixtures and the existing Gompa APK pair have been checked locally. Automatic generation of the matrix and APK pairs, verified selection and mip residency, complete memory instrumentation and the full device campaign remain to be implemented; the command must not be represented as a completed full-roster run yet.
+
+The current matrix format is `{"clocks":{"monastery_village":{"off":"/absolute/off.apk","on":"/absolute/on.apk","restore":"/absolute/original.apk","eligible":true}}}`; the `aquarium` map has the same shape. An ineligible level needs `"eligible":false` and an `"eligibility_reason"`. Without `--level`, the preflight requires an entry for every current roster level. The resulting comparison is provisional until runtime mip residency and the identity of the changed setting byte have also been verified.
+
+Write a machine-readable JSON result containing roster and source/build hashes; device, renderer, refresh rate and APK hashes; level and camera; room count and PERM/room texture allocations; texture dimensions, formats and mip levels; actual mip eligibility/residency and setting; each run's presented FPS, weakest five-second FPS, refresh-interval distribution and sampling gaps; Android GL mtrack, total PSS/RSS, available system memory and engine-arena high-water mark when obtainable; warmup/load and context/rotation notes; and paths to receipts, screenshots and raw evidence. Use `null` plus a reason for unavailable metrics. Label calculated texture bytes, measured whole-app GL memory and system memory separately. Capture peak as well as steady state where the measurement mechanism permits it; never present a snapshot as a peak or as total physical VRAM.
+
+Test the task's manifest coverage, variant identity, result parsing and incomplete/error handling with fixture evidence before starting the device campaign. Validate representative low-resolution and heavily minified scenes, visual quality, alpha/palette handling and no regressions, then run the entire roster. Summarize per-level FPS and memory deltas, no-effect cases and regressions in the report and update the HOWTO, authoring templates and dependency guidance.
 
 ## Implementation status and next steps
 

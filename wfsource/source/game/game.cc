@@ -3,6 +3,7 @@
 #include "../../../engine/runtime_options.hpp"
 #include <game/plant_ui.h>
 #include <game/runtime_property_ui.h>
+#include <game/global_settings.hp>
 //==============================================================================
 // game.cc: 
 // Copyright ( c ) 1994,1995,1996,1997,1998,1999,2001,2002,2003 World Foundry Group  
@@ -641,7 +642,11 @@ WFGame::FrameResult
 WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 {
 	assert(_curLevel);
-	if (rotationHooks) rotationClock.tick(std::chrono::steady_clock::now(), !HALIsSuspended());
+	if (rotationHooks) {
+		const auto& settings = wfprops::host();
+		rotationClock.tick(std::chrono::steady_clock::now(),
+		                   !HALIsSuspended() && !settings.modal && !settings.waitingForRelease());
+	}
 
 	// v2 web (plan Phase 7): no per-frame yield here — the browser calls
 	// WebTick once per animation frame and the canvas presents when WebTick
@@ -705,17 +710,22 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
     wfoptions::surfaceSize(optionsWidth,optionsHeight);
     _curLevel->SetDisplaySize(optionsWidth,optionsHeight);   // the DISPLAY_* mailboxes: written at level start and when the size changes only
 	auto& settings=wfprops::host();
+    // The input below may close settings (or consume its final release).
+    // This frame's elapsed time was measured while the modal was still up;
+    // start simulation on the next frame instead of charging it to the level.
+    const bool settingsPausedAtFrameStart = settings.modal || settings.waitingForRelease();
     if(settings.modal||settings.waitingForRelease())_curLevel->RefreshHardwareInput();
     auto buttons=uint32_t(_curLevel->GetMailboxes().ReadMailbox(1909).AsFloat());
     if(settings.gesture(buttons,_deltaTime.AsFloat())&&planted::state().active){auto& mb=_curLevel->GetMailboxes();mb.WriteMailbox(625,Scalar::one-mb.ReadMailbox(625));}
     propertyui::inputHost(buttons);
 
-	if ( !DebugServer_IsPaused() && !settings.modal && !settings.waitingForRelease() ) {
+	if ( !DebugServer_IsPaused() && !settingsPausedAtFrameStart && !settings.modal && !settings.waitingForRelease() ) {
 #ifdef WF_RUNTIME_DIAGNOSTICS
 		DebugServer_DiagnosticSimulation();
 #endif
 		_curLevel->update(_deltaTime);
 	}
+	RendererBackendGet().SetMipmappingEnabled(wfglobals::mipmappingEnabled());
 	DBSTREAM2( cflow << "WFGame::update: render scene" << std::endl; )
 
 	if(_curLevel->camera() && _curLevel->camera()->ValidView())

@@ -31,7 +31,7 @@ def holders():
 def test_one_declaration_holds_exactly_show_framerate_today():
     # Show framerate, then the hidden Maximum surface height (the lava lamp asks a 4K TV for 1080 rows;
     # docs/plans/2026-11-26-lava-lamp.md): appended, so no field a level already uses moves.
-    assert declared_globals() == ["Show framerate", "Maximum surface height"]
+    assert declared_globals() == ["Show framerate", "Maximum surface height", "Mipmapping"]
     hidden = (OAS / "global_settings.inc").read_text().split("TYPEENTRYINT32(Maximum surface height", 1)[1].splitlines()[0]
     assert ',0,4320,0,"",SHOW_AS_HIDDEN,' in hidden, "hidden, not live, default 0 (the display's size)"
     text = (OAS / "global_settings.inc").read_text()
@@ -41,6 +41,8 @@ def test_one_declaration_holds_exactly_show_framerate_today():
     # form draw a drop-down (Will, 2026-11-22: "i wish they were all checkboxes and actually had a checkbox").
     # Default on (Will, 2026-12-04: "also default 'Show FPS' to on (and update HOWTO)").
     assert ',0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,' in line, "a live checkbox, default on"
+    mip = text.split("TYPEENTRYINT32(Mipmapping", 1)[1].splitlines()[0]
+    assert ',0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,' in mip, "mipmapping is a live checkbox, default on"
     assert "TYPEENTRYBOOLEAN(" not in text.replace("Do not use TYPEENTRYBOOLEAN", "")
 
 
@@ -117,7 +119,7 @@ def _audit():
 
 
 def test_the_audit_reads_its_keys_from_the_one_declaration():
-    assert _audit().global_keys() == ["Show framerate"]           # the player-facing ones: hidden globals are not audited
+    assert _audit().global_keys() == ["Show framerate", "Mipmapping"]  # hidden globals are not audited
     assert declared_globals()[0] == "Show framerate"
 
 

@@ -35,6 +35,28 @@ bool add(wfprops::Registry& registry, wfprops::Object object) {
 }  // namespace
 
 int main() {
+    // A new level defaults to filtered sampling; a saved off value and a live
+    // edit must take effect, and a subsequent level resets the policy.
+    {
+        wfprops::Registry registry;
+        wfglobals::applyAtLoad(registry);
+        CHECK(wfglobals::mipmappingEnabled());
+        CHECK(add(registry, holder(4, "Mipmapping", "0")));
+        wfglobals::applyAtLoad(registry);
+        CHECK(!wfglobals::mipmappingEnabled());
+        wfglobals::applyChanged(holder(4, "Mipmapping", "1"));
+        CHECK(wfglobals::mipmappingEnabled());
+        wfglobals::applyChanged(holder(4, "Mipmapping", "0"));
+        CHECK(!wfglobals::mipmappingEnabled());
+        wfprops::Registry multiple;
+        CHECK(add(multiple, holder(4, "Mipmapping", "0")));
+        CHECK(add(multiple, holder(5, "Mipmapping", "1")));
+        wfglobals::applyAtLoad(multiple);
+        CHECK(!wfglobals::mipmappingEnabled());
+        wfprops::Registry nextLevel;
+        wfglobals::applyAtLoad(nextLevel);
+        CHECK(wfglobals::mipmappingEnabled());
+    }
     // A level loads with the setting ticked: the overlay comes on.
     {
         fpscounter::enabled = false;

@@ -20,7 +20,6 @@ TYPEHEADER(Monastery Settings,MonasterySettings)
     TYPEENTRYINT32(Prayer flags,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show and animate the prayer flag strings")
     TYPEENTRYINT32(Smaller terrace stone,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use the 512-pixel stone image on terrace sides")
     TYPEENTRYINT32(Smaller terrace earth,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use the 512-pixel earth image on terrace tops")
-    TYPEENTRYINT32(Mipmapping,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use filtered textures at a distance")
     TYPEENTRYINT32(Waterfall streaks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the waterfall's moving streak and foam layers")
     TYPEENTRYINT32(Simplified waterfall,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use fewer and wider animated waterfall streaks")
     PROPERTY_SHEET_FOOTER

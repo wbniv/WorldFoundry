@@ -33,6 +33,13 @@ void showFramerate(const std::string& value, bool atLoad)
 // size and the compositor scales it up (android/screensaver/src/main/cpp/dream_host.cc). 0: the display's size.
 // The lava lamp asks for 1080 so a 4K TV holds its refresh (docs/plans/2026-11-26-lava-lamp.md, build record).
 int gMaximumSurfaceHeight = 0;
+bool gMipmappingEnabled = true;
+
+void mipmapping(const std::string& value, bool atLoad)
+{
+    if (value == "0") gMipmappingEnabled = false;
+    else if (value == "1" && !atLoad) gMipmappingEnabled = true;
+}
 
 void maximumSurfaceHeight(const std::string& value, bool)
 {
@@ -50,6 +57,7 @@ void maximumSurfaceHeight(const std::string& value, bool)
 const Row kRows[] = {
     {"Show framerate", showFramerate},
     {"Maximum surface height", maximumSurfaceHeight},
+    {"Mipmapping", mipmapping},
 };
 
 void apply(const wfprops::Object& holder, bool atLoad)
@@ -69,9 +77,11 @@ void applyChanged(const wfprops::Object& holder) { apply(holder, false); }
 void applyAtLoad(const wfprops::Registry& registry)
 {
     gMaximumSurfaceHeight = 0;                          // a level without the field draws at the display's size
+    gMipmappingEnabled = true;
     for (const uint32_t actor : registry.editableObjects())
         if (const wfprops::Object* holder = registry.object(actor)) apply(*holder, true);
 }
+bool mipmappingEnabled() { return gMipmappingEnabled; }
 }  // namespace wfglobals
 
 // The level's Maximum surface height, read by the Android TV host every frame.

@@ -1,0 +1,2041 @@
+{
+  "git_head": "cd23c6b879052d1c8aa1614b46fd54c746472fb5",
+  "levels": {
+    "aquarium": {
+      "aquarium": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/aquarium/aquarium.lev",
+        "mesh_count": 20,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LevelSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_arowana": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/aquarium_arowana/aquarium_arowana.lev",
+        "mesh_count": 21,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LevelSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_betta": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/aquarium_betta/aquarium_betta.lev",
+        "mesh_count": 21,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LevelSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_blue_shrimp": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            64,
+            32
+          ]
+        },
+        "level_source": "wflevels/aquarium_blue_shrimp/aquarium_blue_shrimp.lev",
+        "mesh_count": 38,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LevelSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              64,
+              32
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "blue_jelly.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_discus": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            512,
+            512
+          ],
+          "Room0": [
+            512,
+            512
+          ]
+        },
+        "level_source": "wflevels/aquarium_discus/aquarium_discus.lev",
+        "mesh_count": 8,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "DiscusSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "discus-index-rgb555.png"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_jellyfish": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/aquarium_jellyfish/aquarium_jellyfish.lev",
+        "mesh_count": 15,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "JellyfishSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_lionfish": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            512,
+            256
+          ],
+          "Room0": [
+            512,
+            272
+          ]
+        },
+        "level_source": "wflevels/aquarium_lionfish/aquarium_lionfish.lev",
+        "mesh_count": 17,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LevelSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              32,
+              8
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "goldfish_palette.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "lionfish_body.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "lionfish_fins.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_plants": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            512
+          ],
+          "Room0": [
+            256,
+            256
+          ]
+        },
+        "level_source": "wflevels/aquarium_plants/aquarium_plants.lev",
+        "mesh_count": 43,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "PlantedTankSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "goby_body.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "goby_fins.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "goby_rock.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "leaf_surfaces.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "seahorse_atlas.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "urchin_surfaces.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME",
+          "INDEXOF_TIME"
+        ]
+      },
+      "aquarium_sea_stars": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            512,
+            512
+          ],
+          "Room0": [
+            512,
+            512
+          ]
+        },
+        "level_source": "wflevels/aquarium_sea_stars/aquarium_sea_stars.lev",
+        "mesh_count": 14,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "SeaStarsSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "stars_atlas.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_thai_reef": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            1024
+          ],
+          "Room0": [
+            1024,
+            1024
+          ]
+        },
+        "level_source": "wflevels/aquarium_thai_reef/aquarium_thai_reef.lev",
+        "mesh_count": 38,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "ReefSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "reef_atlas.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_thai_reef_anime": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            1024
+          ],
+          "Room0": [
+            1024,
+            1024
+          ]
+        },
+        "level_source": "wflevels/aquarium_thai_reef_anime/aquarium_thai_reef_anime.lev",
+        "mesh_count": 38,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "ReefSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "reef_atlas.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      },
+      "aquarium_tiger_barbs": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            256,
+            128
+          ],
+          "Room0": [
+            256,
+            128
+          ]
+        },
+        "level_source": "wflevels/aquarium_tiger_barbs/aquarium_tiger_barbs.lev",
+        "mesh_count": 8,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LevelSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "tiger_barb.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME"
+        ]
+      }
+    },
+    "clocks": {
+      "anamorphic_shards": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/anamorphic_shards/anamorphic_shards.lev",
+        "mesh_count": 58,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "AnamorphicShardsSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "bamboo_tipper_pond": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            256,
+            256
+          ]
+        },
+        "level_source": "wflevels/bamboo_tipper_pond/bamboo_tipper_pond.lev",
+        "mesh_count": 13,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "BambooPondSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              64,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "bamboo-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              64,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "dialstone-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              64,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "koi_skin-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "moss-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "scene-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              64,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "stone-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "water-texture.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "corolla_gauge": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            2048,
+            1024
+          ]
+        },
+        "level_source": "wflevels/corolla_gauge/corolla_gauge.lev",
+        "mesh_count": 31,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "CorollaGaugeSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "anther-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "bench-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "brass-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "leaf-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "petal-ivory-fold-index.png"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "petal-ivory-index.png"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "petal-rose-fold-index.png"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "petal-rose-index.png"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "pistil-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "pot-texture.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME",
+          "INDEXOF_TIME",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "cuckoo_village": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            768
+          ],
+          "Room0": [
+            2048,
+            1024
+          ]
+        },
+        "level_source": "wflevels/cuckoo_village/cuckoo_village.lev",
+        "mesh_count": 218,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "CuckooVillageSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "alpineskyday.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "alpineskynight.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "alpineskywarm.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "tower-carved-wood.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "village_atlas.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_DAY",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "dutch_cuckoo_village": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            768
+          ],
+          "Room0": [
+            1280,
+            1024
+          ]
+        },
+        "level_source": "wflevels/dutch_cuckoo_village/dutch_cuckoo_village.lev",
+        "mesh_count": 121,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "DutchCuckooVillageSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "dutchskyday.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "dutchskynight.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "dutchskywarm.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "houses.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              256,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "quay.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "globe_sun_ring": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            1024,
+            512
+          ]
+        },
+        "level_source": "wflevels/globe_sun_ring/globe_sun_ring.lev",
+        "mesh_count": 61,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "GlobeSunRingSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "blue-marble.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "hour_tree": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            256,
+            128
+          ]
+        },
+        "level_source": "wflevels/hour_tree/hour_tree.lev",
+        "mesh_count": 45,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "HourTreeSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              64,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "bark-study.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "landscape-study.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "leaf-study.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "lantern_bridge": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            768
+          ],
+          "Room0": [
+            512,
+            512
+          ]
+        },
+        "level_source": "wflevels/lantern_bridge/lantern_bridge.lev",
+        "mesh_count": 67,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LanternBridgeSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "lantern.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "lanternskyday.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "lanternskynight.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "lanternskywarm.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "lava_lamp": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/lava_lamp/lava_lamp.lev",
+        "mesh_count": 53,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LavaLampSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME",
+          "INDEXOF_WALL_DAY",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "lighthouse": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            640,
+            512
+          ]
+        },
+        "level_source": "wflevels/lighthouse/lighthouse.lev",
+        "mesh_count": 50,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "LighthouseSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "rock-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "sea-texture.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "metronome_forest": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            128,
+            128
+          ]
+        },
+        "level_source": "wflevels/metronome_forest/metronome_forest.lev",
+        "mesh_count": 146,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "MetronomeForestSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "brass-texture.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "minute_machine": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/minute_machine/minute_machine.lev",
+        "mesh_count": 79,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "MinuteMachineSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "mirror_haze": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/mirror_haze/mirror_haze.lev",
+        "mesh_count": 12,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "MirrorHazeSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME",
+          "INDEXOF_TIME",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "monastery_village": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            1024,
+            768
+          ],
+          "Room0": [
+            1024,
+            1024
+          ]
+        },
+        "level_source": "wflevels/monastery_village/monastery_village.lev",
+        "mesh_count": 166,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "MonasterySettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "flags.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-boulder.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-brocade.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-chorten-render.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-clock-face.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              171
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-drum-wrap.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-drystone.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-earth-grass.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-flagstones.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-gold-leaf.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-granite-cliff.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-granite-dark.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-hall-whitewash.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-house-wall.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-juniper.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-parapet-stone.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              64
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-red-frieze.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-rhododendron.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-roof-edge.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-roof-top.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-rubble-step.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-snow-rock.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-stair-tread.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-timber.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa-window.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompa.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompaskyday.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompaskynight.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              512,
+              256
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gompaskywarm.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              1024,
+              512
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "yak-index.png"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_DAY",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "moon_lantern": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            256,
+            256
+          ]
+        },
+        "level_source": "wflevels/moon_lantern/moon_lantern.lev",
+        "mesh_count": 37,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "MoonLanternSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "gold-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "moonlit-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "moonshade-texture.tga"
+          },
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "stone-texture.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_TIME",
+          "INDEXOF_WALL_DAY",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "tide_harbour": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/tide_harbour/tide_harbour.lev",
+        "mesh_count": 192,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "TideHarbourSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_DELTA_TIME",
+          "INDEXOF_WALL_DAY",
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "train_loops": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            4,
+            16
+          ]
+        },
+        "level_source": "wflevels/train_loops/train_loops.lev",
+        "mesh_count": 14,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "TrainLoopsSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      },
+      "triple_axis_tourbillon": {
+        "declared_mipmap_textures": [],
+        "generated_atlas_dimensions": {
+          "Perm": [
+            4,
+            16
+          ],
+          "Room0": [
+            128,
+            128
+          ]
+        },
+        "level_source": "wflevels/triple_axis_tourbillon/triple_axis_tourbillon.lev",
+        "mesh_count": 10,
+        "missing_meshes": [],
+        "settings_names_in_source": [
+          "TourbillonSettings"
+        ],
+        "source_manifest_room_count": 1,
+        "status": "unverified: source artifacts may be stale; runtime allocation and material eligibility require checks",
+        "texture_inventory_note": "Names are scanned from local mesh files, not a complete material or runtime-residency analysis.",
+        "texture_references": [
+          {
+            "alpha": {
+              "reason": "source format requires decoded image inspection",
+              "status": "not_scanned"
+            },
+            "dimensions": [
+              128,
+              128
+            ],
+            "eligibility": "requires material and alpha review",
+            "exists_in_level_directory": true,
+            "name": "brass-texture.tga"
+          }
+        ],
+        "time_words_in_source": [
+          "INDEXOF_WALL_HOUR",
+          "INDEXOF_WALL_MINUTE",
+          "INDEXOF_WALL_SECOND"
+        ]
+      }
+    }
+  },
+  "rosters": {
+    "aquarium": [
+      "aquarium",
+      "aquarium_blue_shrimp",
+      "aquarium_betta",
+      "aquarium_jellyfish",
+      "aquarium_lionfish",
+      "aquarium_plants",
+      "aquarium_arowana",
+      "aquarium_tiger_barbs",
+      "aquarium_thai_reef",
+      "aquarium_thai_reef_anime",
+      "aquarium_sea_stars",
+      "aquarium_discus"
+    ],
+    "clocks": [
+      "minute_machine",
+      "tide_harbour",
+      "train_loops",
+      "bamboo_tipper_pond",
+      "triple_axis_tourbillon",
+      "cuckoo_village",
+      "moon_lantern",
+      "metronome_forest",
+      "lighthouse",
+      "anamorphic_shards",
+      "hour_tree",
+      "corolla_gauge",
+      "dutch_cuckoo_village",
+      "mirror_haze",
+      "globe_sun_ring",
+      "lava_lamp",
+      "monastery_village",
+      "lantern_bridge"
+    ]
+  },
+  "source_artifact_warning": "Local files may be stale or modified; this is not a cooked runtime verification.",
+  "version": 1
+}

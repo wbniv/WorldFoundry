@@ -11,5 +11,7 @@ void applyChanged(const wfprops::Object& holder);
 // A level has loaded: a global field a holder has switched on takes effect; a field left at its default does not
 // override what the command line or the runtime options chose.
 void applyAtLoad(const wfprops::Registry& registry);
+// Levels without this setting retain the default-on sampler policy.
+bool mipmappingEnabled();
 }
 #endif

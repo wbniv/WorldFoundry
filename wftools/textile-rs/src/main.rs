@@ -252,12 +252,13 @@ fn main() {
         // textures join the perm page. Room0 keeps an empty (0x0) page, which makes the
         // engine sample the perm slot for it and create no room slot, and a copy of
         // the perm .ruv/.cyc for its lookups. The page doubles from -permpage*
-        // (width first) up to 2048x2048 until everything fits.
+        // (width first) up to 4096x4096 until everything fits. A level may
+        // explicitly request larger dimensions subject to the device limit.
         let mut objects = room_objects("Room0", &cfg);
         objects.extend(room_objects("Perm", &cfg));
         let (mut w, mut h) = (cfg.perm_x_page, cfg.perm_y_page);
-        while !fits(&objects, w, h, &cfg) && (w < 2048 || h < 2048) {
-            if w <= h && w < 2048 { w *= 2 } else { h *= 2 }
+        while !fits(&objects, w, h, &cfg) && (w < 4096 || h < 4096) {
+            if w <= h && w < 4096 || h >= 4096 { w *= 2 } else { h *= 2 }
         }
         process_objects("Room0", &[], cfg.x_page, cfg.y_page, &cfg, &mut log, &mut global_error, &mut mip_found);
         process_objects("Perm", &objects, w, h, &cfg, &mut log, &mut global_error, &mut mip_found);

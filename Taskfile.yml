@@ -11,6 +11,11 @@ includes:
 
 tasks:
 
+  mipmapping:compare:
+    desc: "Run coordinated per-level mipmapping off/on/off comparisons from a prepared APK matrix; save FPS and memory to JSON"
+    cmds:
+      - python3 scripts/mipmapping_compare.py {{.CLI_ARGS}}
+
   patchwork:playthrough:
     desc: "Play a complete browser game with two phones and TV; manage a local server and save evidence (HEADED=1 to watch, OUT/ORIGIN optional)"
     silent: true
