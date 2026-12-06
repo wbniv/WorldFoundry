@@ -2,10 +2,13 @@
 from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES, FRIET_OPEN, FRIET_CLOSE, FRY_QUEUE_VIS
 import forth
 
-# Landing, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
+# Landing, the fry shop, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
 # mill panorama and growers' bank. Each knot pairs an eye with its point of interest.
 ROUTE = [
     (-2.3,-10.3,6.15,-2.15,-.80,2.25),
+    # Low over the canal in front of the fry shop, looking in under its awning through the serving window (Will,
+    # 2026-12-06: "we don't see into the fry stall"; open water in front of the front row leaves the camera a clear run).
+    (2.49,-3.40,1.55,2.49,-.60,.75),
     # Over the canal, low and close to the coffeeshop's awning, terrace and sign (plan 2026-12-04-dutch-village-coffeeshop).
     (-3.30,-4.10,2.90,-4.05,-1.00,.95),
     (-5.95,-3.65,5.75,-6.55,.75,1.45),

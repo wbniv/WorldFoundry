@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/1b0b408f0) | Dutch village: no terrace at De Dampkring; the fry stall keeps Vleminckx's hours, doors animated |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/cad58185c) | Dutch village: De Dampkring's upper floors from photos; fry stall rebuilt after Vleminckx |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/edcf949be) | Dutch village coffeeshop: plinth a third as tall; the arched panels carry Dampkring's silver medallion, not a cross |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/53701bd62) | Dutch village: rebuild the coffeeshop front from a photograph of De Dampkring |
@@ -8,6 +9,11 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/48cfb18d2) | Plan: coffeeshop for the Dutch village |
 
 <!--history-meta v1
+1b0b408f0	author	Will Norris
+1b0b408f0	added	89
+1b0b408f0	deleted	0
+1b0b408f0	files	1
+1b0b408f0	body	Tables, chairs, cup and steam removed (smoking is inside). The fry stall's black doors are their own meshes, hinged\nat the opening and swung by the director: open 11:00, shut 19:00, or 20:00 on Thursdays (vleminckxdesausmeester.nl),\neased over 6 s; the queue shows only while open. The weekday comes from WALL_DAY. The director test drives the\nhours, the swing and the queue. Plan updated: one perm page, decals and signage wait on the perm-vram decision.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPTmDuCvsKt53Tizao
 cad58185c	author	Will Norris
 cad58185c	added	6
 cad58185c	deleted	0

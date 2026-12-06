@@ -261,3 +261,7 @@ sequenceDiagram
 <img src="2026-12-04-dutch-village-coffeeshop/fry-closed-open.png" width="700">
 
 Items 2–4 wait on the `perm-vram` decision above.
+
+**The fry shop moves to the front row (2026‑12‑06).** Will: "we don't see into the fry stall in the camera flyby", then "move it to the front row! fries are soooo important!!!" and "maybe not exactly next to de dampkring, eh? or do you mean across the street?". In the square no low pass could see in: the town hall (7.6 m tall, back at y 1.81) stands 1.9 m in front of it with the queue between, and the clearance check (now naming what it hits) failed on the town hall, a house roof or the stall's own awning every time. Front‑row house 5 (x 2.49), across the town hall from De Dampkring, now *is* the shop: its ground floor is the open Vleminckx shopfront (as the real one is a ground‑floor shop), brick and two white windows above. The doors open onto the quay, the queue lines up along it beside the right‑hand door, the lamp post that stood in front of the left door moves beside the town hall, and the freestanding hut in the square is gone; the weigh house gets back its cheese table and its bicycle. A new Journey knot low over the open canal, (2.49, −3.40, 1.55) looking at (2.49, −0.60, 0.75), looks in under the awning; the check passes (1.22 m). At 12:00:43:
+
+<img src="2026-12-04-dutch-village-coffeeshop/fry-shop-front-row.png" width="700">
