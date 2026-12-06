@@ -16,24 +16,28 @@ SOURCE_FILES = (
     'textures/src/chorten-render.png', 'textures/src/brocade.png', 'textures/src/house-wall.png',
     'textures/src/window.png', 'textures/src/roof-edge.png', 'textures/src/roof-top.png',
     'textures/src/stair-tread.png', 'textures/src/parapet-stone.png',
-    'textures/src/rubble-step.png', 'textures/src/timber.png',
+    'textures/src/rubble-step.png', 'textures/src/timber.png', 'textures/src/chimney-smoke.png',
 )
 
 
 def texture_for(model: str, color: str, normal_z: float = 0.0) -> str | None:
+    if model.startswith('Smoke') and color == 'cloud':
+        return 'chimney-smoke'
     if model == 'Rock':
         return {'rock': 'granite-cliff', 'rockdark': 'granite-dark',
                 'court': 'flagstones', 'stone': 'drystone'}.get(color)
     if model == 'Snowcaps' and color == 'snow':
         return 'snow-rock'
-    if model == 'Terraces':
+    if model in ('Terraces', 'TerracesOptimized', 'TerraceSides', 'TerraceSidesSmall'):
         return {'earth': 'earth-grass', 'stone': 'drystone', 'wallshade': 'drystone'}.get(color)
     if model == 'Walls' and color == 'stone':
         return 'drystone'
     if model == 'Boulders':
         return {'rockdark': 'boulder', 'green': 'juniper', 'foliage-red': 'rhododendron'}.get(color)
+    if model == 'StairSlope':
+        return {'rock': 'granite-cliff', 'rockdark': 'granite-dark'}.get(color)
     if model == 'Stair':
-        return {'stone': 'stair-tread', 'white': 'parapet-stone', 'rubble-step': 'rubble-step'}.get(color)
+        return {'stone': 'stair-tread', 'wallshade': 'drystone', 'white': 'parapet-stone', 'rubble-step': 'rubble-step'}.get(color)
     if model.startswith(('house_', 'HouseBlock')):
         if color == 'roofred':
             return 'roof-top' if abs(normal_z) > .7 else 'roof-edge'
@@ -50,6 +54,6 @@ def texture_for(model: str, color: str, normal_z: float = 0.0) -> str | None:
         return {'wood': 'timber', 'darkwood': 'timber'}.get(color)
     if model.startswith(('PrayerWheel', 'WheelTurn', 'WheelPart')) and color in ('red', 'darkred'):
         return 'drum-wrap'
-    if model.startswith(('Dancer', 'Drummer')) and color in ('red', 'darkred'):
+    if model.startswith(('Dancer', 'Drummer', 'Cymbalist')) and color == 'robe':
         return 'brocade'
     return None

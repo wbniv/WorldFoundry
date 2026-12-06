@@ -15,7 +15,7 @@ COLORS = {
     'roofred': (130, 40, 34), 'vulture': (58, 46, 40), 'linen': (230, 224, 205), 'foam': (232, 242, 250),
     'flagblue': (46, 112, 210), 'flagwhite': (238, 238, 232), 'flagred': (196, 50, 44),
     'flaggreen': (64, 143, 80), 'flagyellow': (228, 181, 44),
-    'rubble-step': (170, 164, 150), 'foliage-red': (143, 77, 56),
+    'rubble-step': (170, 164, 150), 'foliage-red': (143, 77, 56), 'robe': (255, 255, 255),
 }
 TILE = 64
 SIZE = 512

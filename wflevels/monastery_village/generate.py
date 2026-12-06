@@ -83,8 +83,8 @@ flat = textured('Gompa-flat')                      # models made of loose flat f
 # Keep the reviewed textures separate.  The new single-room cook packs these
 # images and the existing skies/flags/yaks into the permanent page itself.
 source_materials = {}
-def source_material(key, prelit=False, double=False):
-    identity = (key, prelit, double)
+def source_material(key, prelit=False, double=False, repeat=False):
+    identity = (key, prelit, double, repeat)
     if identity in source_materials:
         return source_materials[identity]
     source = HERE / 'textures' / 'src' / (key + '.png')
@@ -92,23 +92,39 @@ def source_material(key, prelit=False, double=False):
     # Cast1 has a 64 MB arena. Give the highest-impact images more of that budget.
     # Blender lazily loads PNG pixels; scale also materializes them for TGA.
     width, height = img.size
-    edge = 1024 if key in (
+    edge = 128 if key == 'chimney-smoke' else 1024 if key.endswith('-tile2') or key in (
         'granite-cliff', 'granite-dark', 'clock-face', 'stair-tread',
         'house-wall', 'drystone', 'hall-whitewash', 'roof-edge', 'window',
         'earth-grass', 'flagstones', 'boulder',
     ) else 512
     scale = min(1.0, edge / max(width, height))
     img.scale(max(1, round(width * scale)), max(1, round(height * scale)))
+    if key == 'brocade':
+        # The reviewed Codex textile becomes one luminance map. Each dancer's
+        # material resolves it through its own dark/light costume palette.
+        pixels_ = list(img.pixels)
+        for j in range(0, len(pixels_), 4):
+            lum = .2126 * pixels_[j] + .7152 * pixels_[j + 1] + .0722 * pixels_[j + 2]
+            pixels_[j:j + 3] = (lum, lum, lum)
+        img.pixels.foreach_set(pixels_)
     # Textile resolves the image basename beside the level's exported meshes.
     img.filepath_raw = str(HERE / ('gompa-' + key + '.tga'))
     img.file_format = 'TARGA_RAW'
     img.save()
-    mat = bpy.data.materials.new('Gompa-texture-' + key + ('-lit' if prelit else '') + ('-double' if double else ''))
+    mat = bpy.data.materials.new('Gompa-texture-' + key + ('-repeat' if repeat else '') + ('-lit' if prelit else '') + ('-double' if double else ''))
     mat.use_nodes = True
     node = mat.node_tree.nodes.new('ShaderNodeTexImage')
     node.image = img
     mat.node_tree.links.new(node.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
     mat['wf_double_sided'] = double
+    mat['wf_atlas_repeat'] = repeat
+    if key == 'chimney-smoke':
+        mat['wf_alpha_cutout'] = True
+    if key == 'chimney-smoke':
+        mat['wf_opacity'] = .82
+    if key == 'brocade':
+        mat['wf_texture_palette'] = True
+        mat['wf_palette_texture'] = 'gompa-brocade.tga'
     if prelit:
         mat['wf_prelit'] = True
     source_materials[identity] = mat
@@ -184,16 +200,19 @@ def build_mesh(name, m):
         vertices, faces = [], []
         for poly, color in zip(mesh.polygons, m.colors):
             key = texture_for(name, color, poly.normal.z)
+            if name in ('TerracesOptimized', 'TerraceSidesSmall') and key in ('earth-grass', 'drystone'):
+                key += '-half'
             points = [tuple(mesh.vertices[i].co) for i in poly.vertices]
             # The ornamental strip belongs on bands, not the entire tower wall.
             if name == 'Monastery' and key == 'red-frieze' and max(p[2] for p in points) - min(p[2] for p in points) > 2.1:
                 key = None
             axes = sorted(sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2])
-            if key and name not in ('Dial', 'DialLit'):
+            if key and name not in ('Dial', 'DialLit') and not name.startswith('Smoke'):
                 # Larger repeats on extensive surfaces avoid thousands of
                 # extra triangles; keep stair and prop detail at four metres.
-                repeat = (16.0 if name in ('Rock', 'Terraces') else
-                          8.0 if name in ('Walls', 'Monastery') or name.startswith('HouseBlock') else 4.0)
+                repeat = (16.0 if name == 'Rock' else
+                          4.0 if name in ('Terraces', 'TerracesOptimized', 'TerraceSides', 'TerraceSidesSmall', 'Walls') else
+                          8.0 if name == 'Monastery' or name.startswith('HouseBlock') else 4.0)
                 pieces = fragments(points, axes, repeat=repeat)
             else:
                 low = [min(p[a] for p in points) for a in axes]
@@ -205,6 +224,7 @@ def build_mesh(name, m):
                 start = len(vertices)
                 vertices.extend(points)
                 faces.append(tuple(range(start, start + len(points))))
+                # Both terrace variants retain identical geometry and UV layout.
                 cooked.append((color, key, coords))
         mesh.clear_geometry()
         mesh.from_pydata(vertices, [], faces)
@@ -224,7 +244,9 @@ def build_mesh(name, m):
         if key:
             if key not in slots:
                 slots[key] = len(mesh.materials)
-                mesh.materials.append(source_material(key, prelit=name == 'DialLit', double=plain is flat))
+                mesh.materials.append(source_material(key, prelit=name == 'DialLit',
+                                                      double=plain is flat or name.startswith('Smoke'),
+                                                      repeat=False))
             poly.material_index = slots[key]
             for i, (u, v) in zip(poly.loop_indices, coords):
                 uv.data[i].uv = (u, 1 - v)
@@ -237,6 +259,12 @@ def build_mesh(name, m):
 
 shared = {}                 # one datablock (so one .iff) per shared mesh: the houses' shapes, the wheel and its turner
 for name, (m, at, cell) in town.models.items():
+    if name == 'TerracesOptimized':
+        cell = L.TERRACE_OPT_CELL
+    for visibility_cell, names in L.PERFORMANCE_VISIBILITY.values():
+        if name in names:
+            cell = visibility_cell
+            break
     if id(m) not in shared:
         shared[id(m)] = build_mesh(name, m)
     mesh = shared[id(m)]
@@ -259,6 +287,14 @@ for name, (m, at, cell) in town.models.items():
             pos = (x, y, z)
         rotc = c
     obj = actor(name, 'platform', pos, mesh, **{'Visibility Mailbox': cell})
+    if name.startswith(('Dancer', 'Drummer', 'Cymbalist')):
+        # A neutral existing palette rig changes only the robe material's
+        # instance palette; all position weights are zero.
+        obj['wf_lion_rig'] = True
+        for attribute, kind in (('wf_lion_region', 'INT'), ('wf_lion_weight', 'FLOAT'),
+                                ('wf_lion_pivot', 'FLOAT_VECTOR')):
+            if attribute not in mesh.attributes:
+                mesh.attributes.new(attribute, kind, 'POINT')
     obj.rotation_euler = (0, 0, rotc * math.tau)
     if name.startswith(('Dancer', 'Drummer')):
         obj.location = (L.DOOR[0], L.DOOR[1], L.COURT_Z + .04)
@@ -296,7 +332,8 @@ if FLAG_VARIANT == 'printed':
     printed['wf_double_sided'] = True
     printed['wf_indexed_palette'] = True       # the image stores exact RGB555-encoded indices
     printed['wf_alpha_cutout'] = True          # the torn bottom edges: black texels are holes (flagtex.tatters())
-for strand in flags.strands(FLAG_VARIANT):
+# The live spacing morph was costly on cast1; bake Will's 30% variation.
+for strand in flags.strands(FLAG_VARIANT, spacing=.3 if FLAG_VARIANT == 'printed' else None):
     mesh = bpy.data.meshes.new(strand.name)
     mesh.from_pydata(strand.vertices, [], strand.faces)
     for mat in ((printed,) if strand.printed else FLAG_MATS):
@@ -307,10 +344,10 @@ for strand in flags.strands(FLAG_VARIANT):
     layer = mesh.uv_layers.new(name='FinWeights')
     for loop in mesh.loops:
         layer.data[loop.index].uv = strand.uvs[loop.vertex_index]
-    cell = 1
+    cell = L.PERFORMANCE_VISIBILITY['Prayer flags'][0] if strand.name.startswith('String') else 1
     if strand.name.startswith('Line'):                 # a washing line or bunting shows with the later of its two houses
         cell = L.LINE_CELL0 + int(strand.name[4:])
-    actor(strand.name, 'platform', (0, 0, 0), mesh, **{'Visibility Mailbox': cell})
+    obj = actor(strand.name, 'platform', (0, 0, 0), mesh, **{'Visibility Mailbox': cell})
 
 sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS, radius=88, centre_z=10, height=60,
                horizon_v=.55, dusk_source=L.DUSK_SOURCE if (HERE / L.DUSK_SOURCE).exists() else None)

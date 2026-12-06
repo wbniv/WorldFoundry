@@ -672,6 +672,7 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-04-dutch-village-coffeeshop** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-04-dutch-village-coffeeshop.md](docs/plans/2026-12-04-dutch-village-coffeeshop.md)_  <!-- fp:d52d76edf589c83c -->
 - [verify] **2026-12-04-free-texture-cpu-copy** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-04-free-texture-cpu-copy.md](docs/plans/2026-12-04-free-texture-cpu-copy.md)_  <!-- fp:c191598a9369a737 -->
 - [verify] **2026-12-04-gompa-rocks-cliffs-wheel** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-04-gompa-rocks-cliffs-wheel.md](docs/plans/2026-12-04-gompa-rocks-cliffs-wheel.md)_  <!-- fp:45b3ce55e73c048a -->
+- [verify] **2026-12-05-gompa-texture-review-and-flags** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-05-gompa-texture-review-and-flags.md](docs/plans/2026-12-05-gompa-texture-review-and-flags.md)_  <!-- fp:aa8a263366e100ef -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->

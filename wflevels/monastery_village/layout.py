@@ -105,34 +105,67 @@ FAR = [
 ]
 SNOWCAPS = [(50.0, -7.5, 56.5, 6.0, 13.5, 14.1), (-8.0, 1.0, -2.0, 16.0, 16.5, 16.7)]
 
-# ---- the switchback stair: village terrace T4 (z 8) to the courtyard (z 18) -----------------------------------
+# ---- the winding mountainside stair -------------------------------------------------------------------------------
 STAIR_BASE = 8.0
-STAIR_STEPS, STAIR_RISE, STAIR_TREAD = 8, 0.3125, 0.45     # each flight climbs 2.5 m over 3.6 m
-FLIGHTS = [  # x from, x to, y0, y1, z at the bottom
-    (-11.0, -7.4, -5.4, -3.8, 8.0),
-    (-7.4, -11.0, -3.8, -2.0, 10.5),       # 1.8 m wide: its row of wheels stands along the third flight's flank
-    (-11.0, -7.4, -2.0, -0.4, 13.0),
-    (-5.6, -2.0, -0.85, 1.0, 15.5),        # 1.85 m wide: its walking line keeps the pack yak's head out of the shoulder
-]
-LANDINGS = [  # x0, x1, y0, y1, z
-    (-13.0, -11.0, -5.4, -3.8, 8.0),
-    (-7.4, -5.6, -5.4, -2.2, 10.5),
-    (-12.8, -11.0, -3.8, -0.4, 13.0),
-    (-7.4, -5.6, -2.2, 1.0, 15.5),
-]
-# Prayer wheels up the stair (the cost-cut plan): one on each tread but the lowest, on the right-hand side of a walker
-# going up, so each flight's walking line keeps 0.82 m from its row (the pack yak's side 0.17 m from a drum; a villager
-# passes within WHEEL_REACH and turns each one). (y of the wheels, y of the walking line, facing) a flight.
-STAIR_WHEEL_Y = [(-5.18, -4.36, (0.0, 1.0)), (-2.46, -3.28, (0.0, -1.0)), (-1.78, -0.96, (0.0, 1.0)), (-0.63, 0.19, (0.0, 1.0))]
+STAIR_STEPS, STAIR_RISE = 60, 1.0 / 6.0
+# The route winds up the shoulder in long and short arcs. Its endpoints meet
+# the existing village lane and the courtyard. These are centreline controls,
+# not rectangular flight footprints.
+STAIR_CONTROLS = [(-13.4, -8.4), (-8.8, -9.0), (-5.3, -7.4),
+                  (-7.7, -5.8), (-12.8, -5.2), (-12.4, -3.0),
+                  (-7.7, -2.4), (-4.1, -2.0), (-2.0, -.4)]
+
+
+def _stair_curve():
+    """Sample a Catmull-Rom path at nearly equal horizontal distances."""
+    controls = [STAIR_CONTROLS[0]] + STAIR_CONTROLS + [STAIR_CONTROLS[-1]]
+    dense = []
+    for i in range(1, len(controls) - 2):
+        p0, p1, p2, p3 = controls[i-1:i+3]
+        for j in range(40):
+            u = j / 40
+            dense.append(tuple(.5 * ((2*p1[k]) + (-p0[k]+p2[k])*u +
+                         (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u*u +
+                         (-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u*u*u) for k in (0, 1)))
+    dense.append(STAIR_CONTROLS[-1])
+    dist = [0.0]
+    for a, b in zip(dense, dense[1:]):
+        dist.append(dist[-1] + math.dist(a, b))
+    weights = [1 + .22 * math.sin(i * 1.71) + .10 * math.sin(i * .43)
+               for i in range(STAIR_STEPS)]
+    positions = [0.0]
+    for weight in weights:
+        positions.append(positions[-1] + weight)
+    result, j = [], 0
+    for i in range(STAIR_STEPS + 1):
+        target = dist[-1] * positions[i] / positions[-1]
+        while j + 1 < len(dist) - 1 and dist[j + 1] < target:
+            j += 1
+        u = (target - dist[j]) / (dist[j + 1] - dist[j])
+        result.append((dense[j][0] + u*(dense[j+1][0]-dense[j][0]),
+                       dense[j][1] + u*(dense[j+1][1]-dense[j][1]),
+                       STAIR_BASE + STAIR_RISE*i))
+    return result
+
+
+STAIR_PATH = _stair_curve()
+
+
+def stair_normal(i):
+    a, b = STAIR_PATH[max(0, i - 1)], STAIR_PATH[min(STAIR_STEPS, i + 1)]
+    dx, dy = b[0]-a[0], b[1]-a[1]
+    d = math.hypot(dx, dy)
+    return (dy/d, -dx/d)  # the wall and its wheels are to the walker's right
 
 
 def stair_wheel_slots():
-    """The stair run's wheels, going up: (x, y, tread top z, facing x, facing y), the drum centred on its tread."""
     out = []
-    for (x0, x1, y0, y1, zb), (wy, ly, face) in zip(FLIGHTS, STAIR_WHEEL_Y):
-        d = 1 if x1 > x0 else -1
-        for i in range(1, STAIR_STEPS):
-            out.append((round(x0 + d * STAIR_TREAD * (i + .5), 3), wy, zb + STAIR_RISE * (i + 1), face[0], face[1]))
+    for i in range(1, STAIR_STEPS, 2):
+        a, b = STAIR_PATH[i], STAIR_PATH[i+1]
+        nx, ny = stair_normal(i)
+        # The drum is in the retaining wall, just off the walking surface.
+        x, y = (a[0]+b[0])/2 + 1.15*nx, (a[1]+b[1])/2 + 1.15*ny
+        out.append((x, y, b[2], -nx, -ny))
     return out
 
 # ---- the village ----------------------------------------------------------------------------------------------------
@@ -141,8 +174,8 @@ def stair_wheel_slots():
 HOUSE_TYPES = {'cottage': (3.2, 2.8, 2.8), 'house': (3.8, 3.2, 3.2), 'tall': (3.6, 3.4, 4.4), 'long': (5.0, 3.0, 3.0),
                'byre': (3.6, 3.2, 2.6)}
 # The 24 house sites in their placement order: the Houses setting shows the first N, so changing it adds or removes the
-# next whole house and never moves the rest. Sites 1-14 are all in the Still view, spread over the village so that a
-# small count still reads as a scattered village; 15-24 fill the western pieces and the lowest ones, seen on the Journey.
+# next whole house and never moves the rest. Their reveal order is spread over the whole village, including sites seen
+# on the Journey, so even a small selection is distributed rather than concentrated in one end.
 # Each house faces the lane it is reached from, turned up to 30 degrees off it, at its own setback: positions found by
 # a nearest-valid-spot search from hand-picked targets (on one level, clear of the terrace above, of lanes, of other
 # houses and their paths), then frozen here. name, shape, centre x, y, heading (degrees; 0 = door facing south).
@@ -156,15 +189,21 @@ HOUSES_RAW = [
     ('H19', 'house', -25.62, -18.17, 16.4), ('H20', 'cottage', -41.36, -13.0, -19.1), ('H21', 'cottage', -8.49, -24.5, 26.7),
     ('H22', 'house', -40.96, 1.26, 11.6), ('H23', 'house', -35.27, -12.73, 12.7), ('H24', 'tall', -40.74, -20.2, 14.2),
 ]
+# Freeze a progressive, widely spaced reveal order; house names identify physical sites, not their reveal indices.
+_HOUSE_REVEAL_ORDER = ('H1', 'H18', 'H24', 'H13', 'H19', 'H16', 'H21', 'H6', 'H2', 'H23', 'H9', 'H4',
+                       'H10', 'H11', 'H12', 'H20', 'H15', 'H5', 'H3', 'H22', 'H14', 'H17', 'H8', 'H7')
+_HOUSE_SITES = {house[0]: house for house in HOUSES_RAW}
+HOUSES_RAW = [_HOUSE_SITES[name] for name in _HOUSE_REVEAL_ORDER]
+HOUSE_INDEX = {house[0]: i for i, house in enumerate(HOUSES_RAW)}
 HOUSES_MAX = len(HOUSES_RAW)        # 24: the Houses setting's range is 0-24
-HOUSES_DEFAULT = 14                 # every house the Still view sees
+HOUSES_DEFAULT = 14
 BYRE_RAW = ('Byre', 'byre', -22.8, -3.0, 4.0)     # on the stair terrace, wide door facing the lane; always there
 HERD = [(-6.0, -6.4, 8.0, .25, 1.0), (-2.4, -11.2, 5.5, .52, .75), (-43.2, 9.0, 11.0, .05, 1.0),
         (-32.5, -20.0, 1.5, .62, 1.0), (-44.0, -20.0, 1.5, .20, .7)]   # grazing in place: x, y, z, heading (rev), scale
 # Each grazing yak stands on its terrace with ground at least 2.5 m x scale all round (tests/test_monastery_layout.py):
 # HerdYak3 stood over the void in front of terrace H until 2026-12-03, and HerdYak2 2 m from the west end of terrace A; both
 # moved to spots that leave every prayer-wheel slot where it was.
-FLAG_POLES = [(-14.0, -8.4, 8.0, 4.2), (-44.0, 3.0, 9.5, 4.0), (1.4, -17.4, 3.0, 4.0)]   # x, y, foot z, height
+FLAG_POLES = [(-14.0, -8.4, 8.0, 4.2), (-44.0, 3.0, 9.5, 4.0), (1.4, -17.4, 3.0, 6.5)]   # x, y, foot z, height
 
 
 def pip(poly, x, y):
@@ -245,26 +284,17 @@ def edge(a, b, kind, where, pts=None):
     E.append((a, b, kind, where, pts))
 
 
-# the stair: foot, four flights and three landings, the top landing and the courtyard's west edge
+# The same winding centreline is used for geometry and walker movement.
 node('SF', -12.5, -4.6, 8.0)
-fl = FLIGHTS
-_ly = [ly for wy, ly, face in STAIR_WHEEL_Y]       # each flight's walking line, 0.82 m left of its wheels
-node('F1a', -11.0, _ly[0], 8.0); node('F1b', -7.4, _ly[0], 10.5)
-node('L1a', -6.5, _ly[0], 10.5); node('L1b', -6.5, _ly[1], 10.5)
-node('F2a', -7.4, _ly[1], 10.5); node('F2b', -11.0, _ly[1], 13.0)
-node('L2a', -11.9, _ly[1], 13.0); node('L2b', -11.9, _ly[2], 13.0)
-node('F3a', -11.0, _ly[2], 13.0); node('F3b', -7.4, _ly[2], 15.5)
-node('L3a', -6.5, _ly[2], 15.5); node('L3b', -6.5, _ly[3], 15.5)
-node('F4a', -5.6, _ly[3], 15.5); node('F4b', -2.0, _ly[3], 18.0)
+node('F1a', *STAIR_PATH[0])
+node('F5b', *STAIR_PATH[-1])
+edge('SF', 'F1a', 'landing', 'on the stair')
+edge('F1a', 'F5b', 'stair', 'on the stair', STAIR_PATH)
 node('TL', -1.2, 0.2, 18.0); node('TL2', -1.0, 1.6, 18.0)
 node('CW', 0.6, 2.2, 18.0); node('CN', 0.6, 10.4, 18.0)
 node('HDo', HALL_WEST_DOOR[0], HALL_WEST_DOOR[1], 18.0); node('HDi', HALL_WEST_DOOR[0], HALL_WEST_DOOR[1] + 1.4, 18.0)
-for a, b, kind in (('SF', 'F1a', 'landing'), ('F1a', 'F1b', 'stair'), ('F1b', 'L1a', 'landing'), ('L1a', 'L1b', 'landing'),
-                   ('L1b', 'F2a', 'landing'), ('F2a', 'F2b', 'stair'), ('F2b', 'L2a', 'landing'), ('L2a', 'L2b', 'landing'),
-                   ('L2b', 'F3a', 'landing'), ('F3a', 'F3b', 'stair'), ('F3b', 'L3a', 'landing'), ('L3a', 'L3b', 'landing'),
-                   ('L3b', 'F4a', 'landing'), ('F4a', 'F4b', 'stair'), ('F4b', 'TL', 'court'), ('TL', 'TL2', 'court'),
-                   ('TL2', 'CW', 'court'), ('CW', 'CN', 'court'), ('CN', 'HDo', 'court')):
-    edge(a, b, kind, 'on the stair' if kind in ('stair', 'landing') else 'on the courtyard')
+for a, b in (('F5b', 'TL'), ('TL', 'TL2'), ('TL2', 'CW'), ('CW', 'CN'), ('CN', 'HDo')):
+    edge(a, b, 'court', 'on the courtyard')
 edge('HDo', 'HDi', 'door', 'in the hall (hidden)')
 # The kora: the clockwise circuit round the hall and the chorten that the villager going up walks before going in,
 # keeping them (and the prayer wheels along them) on the right: north up the west side, east behind the hall and the
@@ -285,7 +315,7 @@ LANES = [
     ('C', [(-12.5, -4.6, 8), (-14.4, -6.4, 8), (-16.6, -7.2, 8), (-20.6, -7.9, 8), (-24.6, -6.4, 8), (-28.6, -7.6, 8), (-31.0, -5.6, 8), (-31.7, -5.2, 8)]),
     ('Ce', [(-12.5, -4.6, 8), (-11.6, -6.6, 8), (-8.6, -7.4, 8), (-5.2, -8.0, 8), (-3.2, -7.2, 8)]),
     ('Cb', [(-14.4, -6.4, 8), (-15.0, -2.6, 8), (-15.0, -0.4, 9.5)]),
-    ('B', [(-15.0, -0.4, 9.5), (-17.4, 0.4, 9.5), (-19.5, 0.7, 9.5), (-24.0, -0.7, 9.5), (-28.5, 0.1, 9.5), (-33.0, -1.5, 9.5),
+    ('B', [(-15.0, -0.4, 9.5), (-17.4, 0.4, 9.5), (-19.5, 0.7, 9.5), (-24.0, -0.7, 9.5), (-28.5, 0.1, 9.5), (-32.0, -1.15, 9.5), (-33.0, -1.5, 9.5),
            (-37.5, -0.3, 9.5), (-42.0, -1.9, 9.5), (-44.6, -0.9, 9.5)]),
     ('BA', [(-32.0, -1.15, 9.5), (-32.0, 1.9, 9.5), (-32.0, 4.3, 11)]),
     ('A', [(-21.4, 8.4, 11), (-24.0, 7.2, 11), (-27.4, 6.0, 11), (-32.0, 4.3, 11), (-36.0, 6.3, 11), (-40.6, 5.2, 11)]),
@@ -295,11 +325,11 @@ LANES = [
     ('E', [(-1.0, -12.6, 5.5), (-4.6, -14.0, 5.5), (-8.6, -14.6, 5.5), (-10.6, -14.6, 5.5), (-14.6, -15.8, 5.5), (-18.6, -14.4, 5.5),
            (-22.6, -15.6, 5.5), (-26.6, -14.0, 5.5), (-29.2, -15.0, 5.5)]),
     ('EG', [(-18.6, -14.4, 5.5), (-18.6, -14.9, 5.5), (-18.6, -18.26, 3.0), (-18.6, -21.6, 3.0)]),
-    ('G', [(1.0, -20.4, 3), (-1.5, -21.6, 3), (-5.5, -20.7, 3), (-10.0, -22.0, 3), (-14.5, -20.5, 3), (-18.6, -21.6, 3), (-23.5, -20.1, 3), (-27.0, -21.4, 3)]),
+    ('G', [(1.0, -20.4, 3), (-1.5, -21.6, 3), (-5.5, -20.7, 3), (-10.0, -22.0, 3), (-12.0, -21.85, 3), (-14.5, -20.5, 3), (-18.6, -21.6, 3), (-23.5, -20.1, 3), (-27.0, -21.4, 3)]),
     ('GI', [(-12.0, -21.85, 3), (-12.0, -22.0, 3), (-12.0, -25.36, 0.5), (-12.0, -26.7, 0.5)]),
     ('I', [(-5.0, -26.8, 0.5), (-8.0, -27.7, 0.5), (-12.0, -26.7, 0.5), (-14.0, -26.5, 0.5), (-20.0, -28.3, 0.5), (-24.5, -27.2, 0.5)]),
     ('DF', [(-38.6, -8.3, 7), (-38.6, -9.0, 7), (-38.6, -12.36, 4), (-38.6, -15.0, 4)]),
-    ('F', [(-44.6, -16.0, 4), (-42.0, -16.7, 4), (-38.6, -15.0, 4), (-34.5, -16.5, 4), (-31.4, -15.8, 4)]),
+    ('F', [(-44.6, -16.0, 4), (-42.0, -16.7, 4), (-38.6, -15.0, 4), (-36.0, -15.75, 4), (-34.5, -16.5, 4), (-31.4, -15.8, 4)]),
     ('FH', [(-36.0, -15.75, 4), (-36.0, -16.4, 4), (-36.0, -19.76, 1.5), (-36.0, -22.0, 1.5)]),
     ('H', [(-44.6, -22.2, 1.5), (-41.5, -23.6, 1.5), (-36.0, -22.0, 1.5), (-33.0, -23.3, 1.5), (-30.0, -22.6, 1.5)]),
 ]
@@ -478,9 +508,9 @@ STRINGS = [  # x0, y0, z0, x1, y1, z1, sag
     (2.6, 12.6, 35.2, -14.0, -8.4, 12.2, 2.0),            # tower to the pole at the stair foot
     (11.4, 12.6, 35.2, 53.0, -1.0, 14.0, 2.4),            # tower to the far pinnacle
     (-0.3, 11.0, 24.6, -44.0, 3.0, 13.5, 2.6),            # hall roof to the pole at the west end of terrace B
-    (-14.0, -8.4, 12.2, 1.4, -17.4, 7.0, 1.0),            # stair-foot pole down over the terraces to the pole on G
+    (-14.0, -8.4, 12.2, 1.4, -17.4, 9.5, .6),             # above H5's roof, to the taller pole on G
     (15.0, 11.0, 24.6, 23.5, 5.0, 21.6, .8),              # hall roof to the stable
-    (25.2, 0.5, 8.4, 46.6, 0.5, 8.6, 1.2),                # along the bridge, gatehouse to far gate
+    (27.2, -0.3, 8.4, 45.35, -0.3, 8.6, 1.2),             # bridge-edge poles, clear of both portal roofs
     (0.0, 10.7, 23.0, 19.5, 10.7, 23.0, .6),              # bunting across the courtyard
 ]
 
@@ -495,20 +525,13 @@ STRINGS = [  # x0, y0, z0, x1, y1, z1, sag
 # lanes have none (plan docs/plans/2026-12-04-gompa-rocks-cliffs-wheel.md, section 6).
 WHEEL_SPACING = 0.5
 WHEEL_R = 0.2                     # drum radius; the drum spans 0.55-1.25 m above the floor, its roof 1.6-1.72 m
-PRAYER_WHEELS_MAX, PRAYER_WHEELS_DEFAULT = 234, 108
-DEFAULT_ENDS_IN = 'the kora: behind the hall'      # the one run the default 108 may stop part-way along
-WHEEL_RUNS = [  # name, z, slot line [(x, y)] (or a ring: centre, radius, count), facing (the side the turner stands on)
-    ('the courtyard front, outer row', COURT_Z, [(0.25, -0.25), (23.0, -0.25)], (0.0, -1.0)),
-    ('the stair, right-hand side going up', None, ('stair',), None),
-    #   the default, 108, ends 11 wheels into 'the kora: behind the hall': the front row (45), the stair (28), the kora's
-    #   courtyard west edge (15) and hall west wall (9), then 11 of the 30 behind the hall
-    ('the kora: courtyard west edge', COURT_Z, [(-0.55, 2.75), (-0.55, 10.35)], (-1.0, 0.0)),
-    ('the kora: hall west wall', COURT_Z, [(-0.55, 13.9), (-0.55, 18.9)], (-1.0, 0.0)),
-    ('the kora: behind the hall', COURT_Z, [(-0.2, 19.3), (14.9, 19.3)], (0.0, 1.0)),
-    ('the kora: hall front, east of the door', COURT_Z, [(13.25, 10.75), (DOOR[0] + DOOR_W + .35, 10.75)], (0.0, -1.0)),
-    ('the kora: hall front, west of the door', COURT_Z, [(DOOR[0] - DOOR_W - .35, 10.75), (1.95, 10.75)], (0.0, -1.0)),
-    ('the courtyard front, inner row', COURT_Z, [(0.25, 0.35), (23.0, 0.35)], (0.0, 1.0)),
-    ('the kora: its north wall, outer row', COURT_Z, [(-0.2, 20.55), (23.0, 20.55)], (0.0, -1.0)),
+# Complete arrangement: every wheel is shown or hidden together.
+PRAYER_WHEELS_DEFAULT = 1
+WHEEL_RUNS = [
+    ('the stair', None, ('stair',), None),
+    ('the courtyard west approach', COURT_Z, [(-.55, 2.75), (-.55, 10.35)], (-1.0, 0.0)),
+    ('the hall front west of the door', COURT_Z, [(1.4, 10.75), (5.4, 10.75)], (0.0, -1.0)),
+    ('the hall front stacked pairs', COURT_Z, [(8.1, 10.75), (13.25, 10.75)], (0.0, -1.0)),
 ]
 VILLAGE_WHEEL_LANES = ['C', 'Ce', 'Cb', 'E', 'CE', 'B', 'BA', 'G', 'EG', 'A', 'D', 'CD', 'F', 'DF', 'H', 'FH', 'I', 'GI']   # nearest the stair first
 GATEHOUSE_RUN = ('the gatehouse ledge', 4.0, [(24.5, 3.3), (27.6, 3.3)], (0.0, -1.0))
@@ -584,44 +607,29 @@ _JUNCTIONS = _junctions()
 
 
 def _make_wheels():
-    out = []      # (x, y, z, facing x, facing y, run)
+    out = []  # (x, y, base z, facing x, facing y, run)
     for name, z, pts, face in WHEEL_RUNS:
         if pts[0] == 'stair':
             out += [(x, y, z_, fx, fy, name) for x, y, z_, fx, fy in stair_wheel_slots()]
             continue
-        if pts[0] == 'ring':
-            _, (cx, cy), r, n = pts
-            for k in range(n):
-                a = 2 * math.pi * k / n
-                out.append((round(cx + r * math.cos(a), 3), round(cy + r * math.sin(a), 3), z, round(math.cos(a), 4), round(math.sin(a), 4), name))
-            continue
-        for x, y, ux, uy in _slots_along(pts, WHEEL_SPACING):
-            out.append((round(x, 3), round(y, 3), z, face[0], face[1], name))
-    for ln in VILLAGE_WHEEL_LANES:
-        if ln == 'Ce':                                   # after the stair terrace's lane, the traders' wheels by the gatehouse
-            name, z, gpts, face = GATEHOUSE_RUN
-            for x, y, ux, uy in _slots_along(gpts, WHEEL_SPACING):
-                out.append((round(x, 3), round(y, 3), z, face[0], face[1], name))
-        pts = dict(LANES)[ln]
-        for side in (1, -1):
-            for p, q in zip(pts, pts[1:]):
-                if is_flight(p, q):
-                    continue
-                for x, y, ux, uy in _slots_along([p[:2], q[:2]], WHEEL_SPACING, .45):
-                    nx, ny = -uy * side, ux * side           # the side's normal; the wheel faces back toward the lane
-                    sx, sy = x + nx * WHEEL_LANE_OFFSET, y + ny * WHEEL_LANE_OFFSET
-                    if _wheel_clear(sx, sy, p[2], out, (-nx, -ny)):
-                        out.append((round(sx, 3), round(sy, 3), p[2], -nx, -ny, f'lane {ln}'))
-    return out[:PRAYER_WHEELS_MAX]
+        stacked = name.endswith('stacked pairs')
+        for x, y, ux, uy in _slots_along(pts, .8 if stacked else WHEEL_SPACING):
+            out.append((round(x, 3), round(y, 3), z, face[0], face[1], name + (' lower' if stacked else '')))
+            if stacked:
+                out.append((round(x, 3), round(y, 3), z + .75, face[0], face[1], name + ' upper'))
+    return out
 
 
-WHEELS = _make_wheels()            # every slot, in placement order (the setting shows the first N)
-STAIR_RUN = WHEEL_RUNS[1][0]
+WHEELS = _make_wheels()
+PRAYER_WHEELS_MAX = len(WHEELS)
+STAIR_RUN = WHEEL_RUNS[0][0]
 
 
 def wheel_ground(w):
-    """The floor a wheel slot stands on: its tread for the stair run, else the terrain (top_z)."""
-    return w[2] if w[5] == STAIR_RUN else top_z(w[0], w[1])
+    """Physical supporting level; upper drums share a spindle with the lower drum."""
+    if w[5] == STAIR_RUN:
+        return w[2]
+    return top_z(w[0], w[1])
 
 # ---- low walls along the terrace edges, boulders and shrubs (for the look; all solid for the checks) ------------------
 def _make_walls():
@@ -645,8 +653,11 @@ def _make_walls():
                     continue
                 if any(min(a[2], b[2]) - .01 <= z <= max(a[2], b[2]) + .01 and seg_dist((cx, cy), a, b) < .9 for a, b, ln in LANE_SEGS):
                     continue
+                if any(min(a[2], b[2]) - 1.0 <= z <= max(a[2], b[2]) + 1.0 and
+                       seg_dist((cx, cy), a, b) < 1.5 for a, b in zip(STAIR_PATH, STAIR_PATH[1:])):
+                    continue
                 ends = [(cx + ux * L / n / 2 * k, cy + uy * L / n / 2 * k) for k in (-1, 0, 1)]
-                if any(abs(w[2] - z) < .01 and math.hypot(ex - w[0], ey - w[1]) < .6 for w in WHEELS for ex, ey in ends):
+                if any(abs(w[2] - z) < 1.0 and math.hypot(ex - w[0], ey - w[1]) < .6 for w in WHEELS for ex, ey in ends):
                     continue
                 if any(abs(h[8] - z) < 3 and pip(rect_poly(h[2], h[3], h[5], h[6], h[4], .3), ex, ey) for h in HOUSES + [BYRE] for ex, ey in ends):
                     continue
@@ -737,13 +748,24 @@ SKY_CELLS = (284, 285, 286)
 CARAVAN_CELLS = (204, 217, 218, 219)          # caravan yaks 1 to 3, the herder
 PACK_CELL, VILLAGER_CELL0, VULTURE_CELL, DIALLIT_CELL, LAMP_CELL0 = 205, 206, 208, 210, 211
 SMOKE_CELLS = (209, 221, 222)
+PERFORMANCE_VISIBILITY = {
+    'Cliffs and court': (223, ('Rock',)),
+    'Terraces': (224, ('Terraces',)),
+    'Retaining walls': (225, ('Walls',)),
+    'Waterfall': (226, ('WaterfallLip', 'WaterfallLedge', 'WaterfallBrink', 'FallSheet0', 'FallFlume', 'Spray')),
+    'Waterfall streaks': (229, ('FallSheet1',)),
+    'Prayer flags': (227, tuple(f'String{i}' for i in range(len(STRINGS)))),
+}
+TERRACE_OPT_CELL = 228
+TERRACE_SIDE_CELL, TERRACE_SIDE_SMALL_CELL = 233, 234
+FALL_ORIGINAL_CELL, FALL_SIMPLIFIED_CELL = 202, 203
 CLOUD_TRANSLUCENT_CELL, CLOUD_OPAQUE_CELL = 215, 216      # the Cloud sea setting: mist layers and floor, or one opaque sea
 # The cost cut (docs/plans/2026-12-03-gompa-layout-and-paths.md, "Cost cut"): the wheel slots are drawn as static
 # meshes, one per chunk of consecutive slots (WHEEL_CHUNKS; the default 108 is a chunk boundary), each shown while the
 # whole chunk is below the setting; the slots of the one part-filled chunk are shown by WHEEL_PARTS movable wheels; and
 # a wheel being turned is covered by one of WHEEL_TURNERS drums (a little wider than the drum), placed on it for its turn.
-WHEEL_CHUNKS = [0, 18, 36, 54, 72, 90, 108] + list(range(128, PRAYER_WHEELS_MAX, 20)) + [PRAYER_WHEELS_MAX]
-WHEEL_PARTS = max(b - a for a, b in zip(WHEEL_CHUNKS, WHEEL_CHUNKS[1:])) - 1     # 19
+WHEEL_CHUNKS = [0, PRAYER_WHEELS_MAX]
+WHEEL_PARTS = 0  # the On/Off setting never needs a partially populated chunk
 WHEEL_TURNERS = (14, 10)                                  # drums for the passes every trip makes, and for a house's own
 WHEEL_CHUNK_CELL0 = 1000                                  # 26 cells: chunk c shows while its last slot is below the setting
 WHEEL_PART_CELL0 = 1030                                   # 19 cells: movable wheel j stands on slot (chunk start + j)
@@ -811,14 +833,17 @@ def _line(i, j, sag, kind):
     ends = []
     for p, q in ((a, b), (b, a)):
         ang = math.atan2(q[3] - p[3], q[2] - p[2])
-        r = min(p[5], p[6]) / 2 + .1
+        local_angle = ang - math.radians(p[4])
+        dx, dy = abs(math.cos(local_angle)), abs(math.sin(local_angle))
+        r = min(p[5] / (2 * dx) if dx > 1e-9 else float('inf'),
+                p[6] / (2 * dy) if dy > 1e-9 else float('inf')) + .35
         ends.append((p[2] + r * math.cos(ang), p[3] + r * math.sin(ang), p[8] + p[7] - .15))
     return ends[0] + ends[1] + (sag, kind)
 
 
 # Washing and bunting: strings with the fin deformer, like the prayer flags, between houses that are near each other.
-LINE_HOUSES = [(5, 9), (1, 9), (10, 11)]      # each line shows with the later of its two houses (3.7 to 4.4 m long, all on one level)
-LINES = [_line(5, 9, .5, 'cloth'), _line(1, 9, .5, 'pennant'), _line(10, 11, .5, 'pennant')]
+LINE_HOUSES = [(HOUSE_INDEX[a], HOUSE_INDEX[b]) for a, b in (('H6', 'H10'), ('H2', 'H10'), ('H11', 'H12'))]
+LINES = [_line(i, j, .5, kind) for (i, j), kind in zip(LINE_HOUSES, ('cloth', 'pennant', 'pennant'))]
 PENNANT_COLOURS = ('flagred', 'flagyellow', 'flagblue', 'flagwhite', 'flaggreen')
 FLAG_PITCH, FLAG_W, FLAG_H = .60, .52, .56
 FLAG_COLOURS = ('flagblue', 'flagwhite', 'flagred', 'flaggreen', 'flagyellow')

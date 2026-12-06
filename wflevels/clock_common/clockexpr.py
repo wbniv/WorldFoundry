@@ -103,8 +103,9 @@ def n(v):
 
 
 class Program:
-    def __init__(self, prefix, cell0=600, cells_max=99, table_cell=599):
+    def __init__(self, prefix, cell0=600, cells_max=99, table_cell=599, extra_inputs=()):
         self.prefix, self.cell0, self.cells_max, self.table_cell = prefix, cell0, cells_max, table_cell
+        self.extra_inputs = tuple(extra_inputs)
         self.stmts = []                       # ('set', name, expr) | ('write', actor, axis, expr) | ('cell', id, expr)
         self.names = []                       #   | ('cells_below', first, count, expr) | ('when', cond, body, rest)
         self.tables = []                      # rows [key, v0, slope0, v1, slope1, ...], float32-rounded
@@ -248,7 +249,7 @@ class Program:
         the function also returns each block's condition and rest_at."""
         assert force or not self._rest, 'finish() the rest=True blocks first'
         lines = ['def run(I, S):', '    W = {}', '    C = {}', '    CND = {}', '    RAT = {}']
-        lines += [f'    v_{k} = I[{k!r}]' for k in ('hr', 'mi', 'sc', 'day')]
+        lines += [f'    v_{k} = I[{k!r}]' for k in ('hr', 'mi', 'sc', 'day') + self.extra_inputs]
 
         def emit(stmts, ind):
             for st in stmts:

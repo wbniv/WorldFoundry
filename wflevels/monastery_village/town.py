@@ -188,19 +188,131 @@ def obox(m, cx, cy, yaw, u0, v0, u1, v1, z0, z1, color, side=None):
     prism(m, poly, z0, z1, color, side, bottom=True)
 
 
+def faceted_rock_box(m, x0, y0, z0, x1, y1, z1, color, seed):
+    """A closed crag with shared angular front vertices and an uneven outline."""
+    width, height = x1 - x0, z1 - z0
+    if width < 2 or height < 4:
+        box(m, x0, y0, z0, x1, y1, z1, color)
+        return
+    nx, nz = max(1, min(12, math.ceil(width / 4))), max(2, min(8, math.ceil(height / 5)))
+    rng = random.Random(seed)
+    front = []
+    for j in range(nz + 1):
+        row = []
+        for i in range(nx + 1):
+            x = x0 + width * i / nx
+            z = z0 + height * j / nz
+            if 0 < j < nz:
+                x += rng.uniform(-.16, .16)
+                z += rng.uniform(-.20, .20)
+                y = y0 - rng.uniform(.04, .27)
+            else:
+                y = y0
+            row.append((x, y, z))
+        front.append(row)
+    for j in range(nz):
+        for i in range(nx):
+            a, b = front[j][i], front[j][i + 1]
+            c, d = front[j + 1][i + 1], front[j + 1][i]
+            m.face([a, b, c], color)
+            m.face([a, c, d], color)
+        zl, zh = z0 + height * j / nz, z0 + height * (j + 1) / nz
+        l0, l1, r0, r1 = (x0, y1, zl), (x0, y1, zh), (x1, y1, zl), (x1, y1, zh)
+        m.face([l0, front[j][0], front[j + 1][0], l1], color)
+        m.face([front[j][-1], r0, r1, front[j + 1][-1]], color)
+        m.face([r0, l0, l1, r1], color)
+    m.face([(x0, y0, z0), (x0, y1, z0), (x1, y1, z0), (x1, y0, z0)], color)
+    m.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], color)
+
+
+def faceted_terrace(m, poly, z0, z1, top, side, seed):
+    """Keep the terrace top fixed while breaking its exposed sides into planes."""
+    for a, b, c in ear_clip(poly):
+        m.face([(*poly[a], z1), (*poly[b], z1), (*poly[c], z1)], top)
+    rng = random.Random(seed)
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        length = math.hypot(x1 - x0, y1 - y0)
+        nx, nz = max(1, min(8, math.ceil(length / 4))), max(2, min(6, math.ceil((z1 - z0) / 6)))
+        if length < 1e-8:
+            continue
+        ox, oy = (y1 - y0) / length, -(x1 - x0) / length
+        rows = []
+        for j in range(nz + 1):
+            row = []
+            z = z0 + (z1 - z0) * j / nz
+            for i in range(nx + 1):
+                u = i / nx
+                displacement = rng.uniform(.02, .16) if 0 < i < nx and 0 < j < nz else 0
+                row.append((x0 + u * (x1 - x0) + ox * displacement,
+                            y0 + u * (y1 - y0) + oy * displacement, z))
+            rows.append(row)
+        for j in range(nz):
+            for i in range(nx):
+                a, b = rows[j][i:i+2]
+                d, c = rows[j+1][i:i+2]
+                m.face([a, b, c], side)
+                m.face([a, c, d], side)
+
+
+def _segment_gap(a, b, c, d):
+    """Minimum distance between two 2-D segments, including crossings."""
+    def cross(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    if (max(min(a[0], b[0]), min(c[0], d[0])) <= min(max(a[0], b[0]), max(c[0], d[0])) and
+        max(min(a[1], b[1]), min(c[1], d[1])) <= min(max(a[1], b[1]), max(c[1], d[1])) and
+        cross(a, b, c) * cross(a, b, d) <= 0 and cross(c, d, a) * cross(c, d, b) <= 0):
+        return 0.0
+    return min(L.seg_dist(a, c, d), L.seg_dist(b, c, d), L.seg_dist(c, a, b), L.seg_dist(d, a, b))
+
+
+def buried_terrace_face(points, band, margin=.25):
+    """True only when another complete terrace covers this side face with a margin."""
+    if max(p[2] for p in points) - min(p[2] for p in points) < 1e-7:
+        return False  # preserve every top face
+    xy = [p[:2] for p in points]
+    for name, top, _, _ in L.BANDS:
+        if name == band or top < max(p[2] for p in points) + margin:
+            continue
+        poly = L.BAND_POLY[name]
+        if not all(L.pip(poly, *p) for p in xy):
+            continue
+        def cross(a, b, p):
+            return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+        # A simple polygon boundary entirely enclosed by the projected triangle
+        # would not cross its edges; reject that rare case as well.
+        def strictly_inside_triangle(p):
+            sides = [cross(a, b, p) for a, b in zip(xy, xy[1:] + xy[:1])]
+            return all(v > 1e-9 for v in sides) or all(v < -1e-9 for v in sides)
+        if any(strictly_inside_triangle(p) for p in poly):
+            continue
+        if all(_segment_gap(a, b, c, d) > margin
+               for a, b in zip(xy, xy[1:] + xy[:1])
+               for c, d in zip(poly, poly[1:] + poly[:1])):
+            return True
+    return False
+
+
 # ---- the mountain (layout 2) ----------------------------------------------------------------------------------------
 def rock(t):
     r = t.mesh('Rock')
-    for x0, y0, x1, y1, z0, z1, color in L.PILLAR + L.VILLAGE_ROCK + L.FAR:
-        box(r, x0, y0, z0, x1, y1, z1, color)
+    for k, (x0, y0, x1, y1, z0, z1, color) in enumerate(L.PILLAR + L.VILLAGE_ROCK + L.FAR):
+        faceted_rock_box(r, x0, y0, z0, x1, y1, z1, color, 4200 + k)
         if z1 - z0 > 14:                                    # a ledge low on the tall faces, out of every walker's way
             box(r, x0 + 2.0, y0 - .8, z0 + (z1 - z0) * .3, x0 + 5.5, y0 + .2, z0 + (z1 - z0) * .42, 'rockdark')
     s = t.mesh('Snowcaps')
     for x0, y0, x1, y1, z0, z1 in L.SNOWCAPS:
         box(s, x0, y0, z0, x1, y1, z1, 'snow')
     terr = t.mesh('Terraces')
+    opt = t.mesh('TerracesOptimized', visibility=L.TERRACE_OPT_CELL)
+    side = t.mesh('TerraceSides', visibility=L.TERRACE_SIDE_CELL)
+    small_side = t.mesh('TerraceSidesSmall', visibility=L.TERRACE_SIDE_SMALL_CELL)
     for k, (name, z, front, back) in enumerate(L.BANDS):
-        prism(terr, L.BAND_POLY[name], L.BASE, z, 'earth', 'stone' if k % 2 == 0 else 'wallshade')
+        piece = Mesh('terrace-piece')
+        faceted_terrace(piece, L.BAND_POLY[name], L.BASE, z, 'earth', 'stone' if k % 2 == 0 else 'wallshade', 4300 + k)
+        for face, color in zip(piece.faces, piece.colors):
+            points = [piece.vertices[i] for i in face]
+            (terr if color == 'earth' else side).face(points, color)
+            (opt if color == 'earth' else small_side).face(points, color)
     quad_up(r, *L.COURT[:2], *L.COURT[2:], L.COURT_Z + .01, 'court')
     c = L.DANCE_C
     ring = [(c[0] + 3.9 * math.cos(TAU * i / 24), c[1] + 3.9 * math.sin(TAU * i / 24), L.COURT_Z + .02) for i in range(24)]
@@ -218,10 +330,17 @@ def rock(t):
             ellipsoid(decor, (x, y, z + h_ * .38), (w_ * .55, d_ * .5, h_ * .62),
                       'rockdark', 8, 4)
         else:
-            color = 'foliage-red' if decor_index % 2 else 'green'
-            for dx, dy, scale in ((-.22, .02, .72), (.2, -.08, .8), (0., .13, 1.0)):
-                ellipsoid(decor, (x + dx * w_, y + dy * d_, z + h_ * .42),
-                          (w_ * .3 * scale, d_ * .36 * scale, h_ * .58 * scale), color, 6, 4)
+            # A low woody shrub with several distinct upright leafy sprays,
+            # instead of three large, flower-textured balls.
+            cone(decor, x, y, z - .02, z + h_ * .62, .045, .025, 'darkwood', 5)
+            for dx, dy, scale in ((-.25, -.08, .70), (.22, -.12, .78),
+                                  (-.12, .20, .85), (.18, .18, .67), (0., 0., 1.0)):
+                ellipsoid(decor, (x + dx * w_, y + dy * d_, z + h_ * .52),
+                          (w_ * .16 * scale, d_ * .18 * scale, h_ * .42 * scale), 'green', 6, 3)
+            if decor_index % 3 == 0:
+                for dx, dy in ((-.12, .2), (.18, .18), (0., 0.)):
+                    ellipsoid(decor, (x + dx * w_, y + dy * d_, z + h_ * .86),
+                              (.045, .045, .035), 'red', 5, 3)
     poles = t.mesh('FlagPoles')
     for x, y, z, hgt in L.FLAG_POLES:
         box(poles, x - .07, y - .07, z, x + .07, y + .07, z + hgt, 'darkwood')
@@ -229,23 +348,74 @@ def rock(t):
 
 def stair(t):
     m = t.mesh('Stair')
-    # Every block starts 0.3 m inside the terrace, and the foot landing (level with terrace C) is the terrace itself: a
-    # face flush with the terrace top z-fights on the device's depth buffer (Will, 2026-12-04: "flickering at base of
-    # stairs"; tests/test_monastery_village.py checks that no stair face lies in the terrace's plane).
-    foot = L.STAIR_BASE - .3
-    for x0, x1, y0, y1, zb in L.FLIGHTS:
-        d = 1 if x1 > x0 else -1
-        for i in range(L.STAIR_STEPS):
-            xa, xb = x0 + d * L.STAIR_TREAD * i, x0 + d * L.STAIR_TREAD * (i + 1)
-            top = zb + L.STAIR_RISE * (i + 1)
-            box(m, xa, y0, foot, xb, y1, top, 'stone')
-            box(m, xa, y0 - .14, top, xb, y0, top + .75, 'white')                     # the parapet on its open side
-    for k, (x0, x1, y0, y1, z) in enumerate(L.LANDINGS):
-        if z <= L.STAIR_BASE + 1e-6:
-            continue
-        box(m, x0, y0, foot, x1, y1, z, 'stone')
-        if k:
-            box(m, x0, y0 - .14, z, x1, y0, z + .75, 'white')
+    # A winding line of individual, slightly uneven stone slabs follows the
+    # terrain. The route and wheel positions use the very same centreline.
+    path = L.STAIR_PATH
+    slope = t.mesh('StairSlope')
+    # Broken rock descends away from the exposed edge. Shared vertices keep
+    # the facets connected; uneven offsets and heights break up the outline.
+    for side in (-1, 1):
+        bands = []
+        for i, p in enumerate(path):
+            nx, ny = L.stair_normal(i)
+            row = []
+            for k, offset in enumerate((.78, 1.12, 1.48, 1.85)):
+                off = offset + (.0 if not k else .12 * math.sin(i*.71+k*2.3))
+                x, y = p[0]+side*nx*off, p[1]+side*ny*off
+                ground = L.top_z(x, y)
+                bottom = min(p[2]-.12, ground if ground is not None else L.STAIR_BASE-.3)
+                h = (1.0, .68, .31, 0.0)[k]
+                z = bottom + (p[2]-.18-bottom)*h
+                if 0 < k < 3:
+                    z += .13 * math.sin(i*1.37+k*1.9)
+                row.append((x, y, z))
+            bands.append(row)
+        for i in range(len(path)-1):
+            for k in range(3):
+                a, b, c, d = bands[i][k], bands[i+1][k], bands[i+1][k+1], bands[i][k+1]
+                # Rock is visible from the mountainside as well as from the
+                # valley, including beneath the overhanging stair treads.
+                tris = ([a,b,c], [a,c,d]) if side < 0 else ([c,b,a], [d,c,a])
+                for tri in tris:
+                    slope.face(tri, 'rock')
+                    slope.face(list(reversed(tri)), 'rock')
+    for i, (a, b) in enumerate(zip(path, path[1:])):
+        na, nb = L.stair_normal(i), L.stair_normal(i + 1)
+        left_a = .82 + .16 * math.sin(i * 1.73)
+        left_b = .82 + .16 * math.sin((i + 1) * 1.73)
+        right_a = 1.25 + .05 * math.sin(i * 1.21)
+        right_b = 1.25 + .05 * math.sin((i + 1) * 1.21)
+        poly = [(a[0] - na[0]*left_a, a[1] - na[1]*left_a),
+                (b[0] - nb[0]*left_b, b[1] - nb[1]*left_b),
+                (b[0] + nb[0]*right_b, b[1] + nb[1]*right_b),
+                (a[0] + na[0]*right_a, a[1] + na[1]*right_a)]
+        top = b[2]
+        # Two irregular stones per tread give the exposed edge and joints
+        # some hand-laid variation while preserving a level walking surface.
+        f0 = .48 + .16 * math.sin(i * 2.07)
+        f1 = .48 + .16 * math.sin((i + 1) * 2.07)
+        joint_a = tuple(poly[0][k]*(1-f0) + poly[3][k]*f0 for k in (0, 1))
+        joint_b = tuple(poly[1][k]*(1-f1) + poly[2][k]*f1 for k in (0, 1))
+        prism(m, [poly[0], poly[1], joint_b, joint_a], top - .18, top, 'rubble-step', 'wallshade')
+        prism(m, [joint_a, joint_b, poly[2], poly[3]], top - .18, top, 'rubble-step', 'wallshade')
+        # A low continuous retaining wall sits behind the recessed drums.
+        # Its top rises with the slope, rather than stair-stepping into towers.
+        pa = (a[0]+na[0]*1.40, a[1]+na[1]*1.40)
+        pb = (b[0]+nb[0]*1.40, b[1]+nb[1]*1.40)
+        qa = (a[0]+na[0]*1.60, a[1]+na[1]*1.60)
+        qb = (b[0]+nb[0]*1.60, b[1]+nb[1]*1.60)
+        m.face([(*pa, a[2]-.12), (*pb, b[2]-.12), (*pb, b[2]+1.57), (*pa, a[2]+1.57)], 'wallshade')
+        m.face([(*qa, a[2]-.12), (*qa, a[2]+1.57), (*qb, b[2]+1.57), (*qb, b[2]-.12)], 'wallshade')
+        m.face([(*pa, a[2]+1.57), (*pb, b[2]+1.57), (*qb, b[2]+1.57), (*qa, a[2]+1.57)], 'wallshade')
+    # Small caps shelter the recessed drums; the downhill edge remains open.
+    for x, y, z, fx, fy in L.stair_wheel_slots():
+        tangent = (-fy, fx)
+        for side in (-1, 1):
+            cx, cy = x + tangent[0]*side*.29, y + tangent[1]*side*.29
+            obox(m, cx, cy, math.degrees(math.atan2(tangent[1], tangent[0])),
+                 -.035, -.22, .035, .22, z, z+1.6, 'stone')
+        obox(m, x, y, math.degrees(math.atan2(tangent[1], tangent[0])),
+             -.34, -.24, .34, .24, z+1.57, z+1.68, 'stone')
     # the village's own flights between terrace pieces
     for a, b, ln in L.LANE_SEGS:
         if not L.is_flight(a, b):
@@ -402,10 +572,10 @@ def turner_mesh(t):
     return m
 
 
-def wheel_mesh(t):
+def wheel_mesh(t, roof=True):
     """One hand prayer wheel at rest: a red drum banded in gold with a gold stripe on a spindle under a little round
     roof, about 86 triangles. Every slot is merged into its chunk's static mesh; the movable wheels share this mesh."""
-    m = t.shared('prayer_wheel')
+    m = t.shared('prayer_wheel' if roof else 'prayer_wheel_lower')
     sides, r = 8, L.WHEEL_R
     ring = lambda rad, z: [(rad * math.cos(TAU * (i + .5) / sides), rad * math.sin(TAU * (i + .5) / sides), z) for i in range(sides)]
     drum(m, r, .55, 1.25)
@@ -414,19 +584,21 @@ def wheel_mesh(t):
         for z0, z1 in ((0, .55), (1.25, 1.6)):
             m.face([(.035 * math.cos(a0), .035 * math.sin(a0), z0), (.035 * math.cos(a1), .035 * math.sin(a1), z0),
                     (.035 * math.cos(a1), .035 * math.sin(a1), z1), (.035 * math.cos(a0), .035 * math.sin(a0), z1)], 'darkwood')
-    rim, apex = ring(.3, 1.6), (0, 0, 1.74)                    # the roof: a low cone
-    for i in range(sides):
-        m.face([rim[i], rim[(i + 1) % sides], apex], 'roofred')
-    m.face(list(reversed(rim)), 'darkwood')                    # its underside, seen from the courtyard
+    if roof:
+        rim, apex = ring(.3, 1.6), (0, 0, 1.74)                # only the top drum carries a roof
+        for i in range(sides):
+            m.face([rim[i], rim[(i + 1) % sides], apex], 'roofred')
+        m.face(list(reversed(rim)), 'darkwood')
     return m
 
 
 def wheels(t):
     m = wheel_mesh(t)
+    lower = wheel_mesh(t, roof=False)
     for c, (a, b) in enumerate(zip(L.WHEEL_CHUNKS, L.WHEEL_CHUNKS[1:])):
         g = t.mesh(f'PrayerWheels{c}', visibility=L.WHEEL_CHUNK_CELL0 + c)
         for x, y, z, fx, fy, run in L.WHEELS[a:b]:
-            merged(g, m, (x, y, z))
+            merged(g, lower if run.endswith(' lower') or run == L.STAIR_RUN else m, (x, y, z))
     for j in range(L.WHEEL_PARTS):
         t.place(f'WheelPart{j}', m, L.WHEELS[j][:3], L.WHEEL_PART_CELL0 + j, 0.0)
     tm = turner_mesh(t)
@@ -499,9 +671,13 @@ def bridge(t):
         box(m, a, -hw, sag, e - .04, hw, sag + .1, 'wood')
         for side in (-1, 1):
             box(m, a, side * hw - .03, sag + 1.0, e, side * hw + .03, sag + 1.06, 'darkwood')
+    # End posts are anchored to the ledges.  Only the deck and ropes sway.
+    posts = t.mesh('BridgePosts', (cx, y, z))
     for px in (x0, x1):
         for side in (-1, 1):
-            box(m, px - .14, side * hw - .14, 0, px + .14, side * hw + .14, 1.7, 'darkred')
+            box(posts, px - .14, side * hw - .14, 0, px + .14, side * hw + .14, 1.7, 'darkred')
+    for px in (x0 + .20, x1 + .35):
+        box(posts, px - .045, -hw - .045, 0, px + .045, -hw + .045, 4.65, 'darkwood')
 
 
 def clouds(t):
@@ -524,7 +700,7 @@ def clouds(t):
 
 # ---- the cast ---------------------------------------------------------------------------------------------------
 def dancer(t, k):
-    robes = ('red', 'yellow', 'blue', 'green', 'plum', 'orange')
+    robes = ('robe',) * 6
     m = t.mesh(f'Dancer{k}', visibility=L.SOLO_CELL if k == 0 else L.DANCER_CELL)
     cone(m, 0, 0, 0, 1.1, .6, .2, robes[k % 6])
     cone(m, 0, 0, 0, .2, .62, .6, 'gold')
@@ -534,12 +710,12 @@ def dancer(t, k):
     box(m, .7, -.05, 1.28, .95, .05, 1.34, 'gold')
     ellipsoid(m, (0, 0, 1.62), (.2, .2, .22), 'skin', 8, 5)
     ellipsoid(m, (0, -.14, 1.62), (.17, .08, .2), ('orange', 'yakpale', 'horn', 'green', 'yellow', 'blue')[k % 6], 8, 5)   # a calm carved mask
-    cone(m, 0, 0, 1.78, 2.05, .2, .06, 'gold', 8)
+    cone(m, 0, 0, 1.78, 2.05, .2, .06, 'robe', 8)
 
 
 def drummer(t):
     m = t.mesh('Drummer', visibility=L.DRUM_CELL)
-    cone(m, 0, 0, 0, 1.0, .5, .24, 'darkred')
+    cone(m, 0, 0, 0, 1.0, .5, .24, 'robe')
     ellipsoid(m, (0, 0, 1.3), (.2, .2, .22), 'skin', 8, 5)
     box(m, -.14, -.16, 1.5, .14, .16, 1.7, 'gold')
     m.cylinder_y(0, .9, .42, -.75, -.5, 'brass', 14)         # a big drum on a frame, in front
@@ -581,8 +757,10 @@ def snow(t):
 def smoke(t):
     for i, k in enumerate(L.CHIMNEYS):
         m = t.mesh(f'Smoke{i}', L.chimney(k), L.SMOKE_CELLS[i])
-        for j in range(L.SMOKE_PUFFS):
-            ellipsoid(m, (.12 * j, 0, .55 * j), (.3 + .1 * j, .3 + .1 * j, .26 + .08 * j), 'cloud', 8, 5)
+        # Two crossing cards retain a soft plume from different viewpoints,
+        # without hundreds of individually sorted translucent triangles.
+        m.face([(-.8, 0, 0), (.8, 0, 0), (.8, 0, 2.2), (-.8, 0, 2.2)], 'cloud')
+        m.face([(0, -.8, 0), (0, .8, 0), (0, .8, 2.2), (0, -.8, 2.2)], 'cloud')
 
 
 def lamps(t):
@@ -609,20 +787,22 @@ def waterfall(t):
     base = t.mesh('FallSheet0')
     base.face([(x0 - .05, f['y'] - .005, f['z0'] - .3), (x1 + .05, f['y'] - .005, f['z0'] - .3),
                (x1 + .05, f['y'] - .005, f['z1'] - .5), (x0 - .05, f['y'] - .005, f['z1'] - .5)], 'water')
-    ncol = 7
-    for g in range(L.FALL_GROUPS):
-        m = t.mesh(f'Fall{g}', visibility=1)
-        spacing, height = L.FALL_SPACING, 1.5
-        layer_y = f['y'] - .01 * (g + 1) - .02
-        for col in range(ncol):
-            # each group is shifted across the curtain, and the streaks are wide enough to overlap: no gaps between them
-            x = x0 + f['w'] * (col + .5) / ncol + (g - 1) * .09
-            z = f['z0']
-            k = col % 3
-            while z - height > f['z1'] - 2.4:
-                m.face([(x - .14, layer_y, z), (x + .14, layer_y, z), (x + .14, layer_y, z - height + k * .2),
-                        (x - .14, layer_y, z - height + k * .2)], 'foam' if col % 2 else 'water')
-                z -= spacing
+    for optimized, ncol, half_width, cell in ((False, 7, .14, L.FALL_ORIGINAL_CELL),
+                                               (True, 3, .31, L.FALL_SIMPLIFIED_CELL)):
+        for g in range(L.FALL_GROUPS):
+            m = t.mesh(f'FallFast{g}' if optimized else f'Fall{g}', visibility=cell)
+            spacing, height = L.FALL_SPACING, 1.5
+            layer_y = f['y'] - .01 * (g + 1) - .02
+            for col in range(ncol):
+                # Wider overlapping strips preserve the curtain across its width.
+                x = x0 + f['w'] * (col + .5) / ncol + (g - 1) * .09
+                z = f['z0']
+                k = col % 3
+                while z - height > f['z1'] - 2.4:
+                    m.face([(x - half_width, layer_y, z), (x + half_width, layer_y, z),
+                            (x + half_width, layer_y, z - height + k * .2),
+                            (x - half_width, layer_y, z - height + k * .2)], 'foam' if col % 2 else 'water')
+                    z -= spacing
     # A translucent sheet of foam bands falls in front of the streaks and softens them (Will: "add some alpha sheets on top").
     front = t.mesh('FallSheet1')
     z = f['z0']
@@ -764,7 +944,7 @@ def person_legs(t, name, visibility):
 
 def cymbalist(t):
     m = t.mesh('Cymbalist', visibility=L.DRUM_CELL)
-    cone(m, 0, 0, 0, 1.0, .5, .24, 'blue')
+    cone(m, 0, 0, 0, 1.0, .5, .24, 'robe')
     ellipsoid(m, (0, 0, 1.3), (.2, .2, .22), 'skin', 8, 5)
     box(m, -.14, -.16, 1.5, .14, .16, 1.7, 'gold')
     for tag in 'LR':
