@@ -1,0 +1,44 @@
+[1/5] iffcomp-rs  aquarium_betta.lev  →  aquarium_betta.lev.bin
+[2/5] levcomp-rs  aquarium_betta.lev.bin  →  aquarium_betta.lvl + asset.inc + aquarium_betta.iff.txt + aquarium_betta.ini
+levcomp v0.1.0
+  input : aquarium_betta.lev.bin
+  .lc   : /home/will/WorldFoundry-wbniv/wfsource/source/oas/objects.lc
+  output: aquarium_betta.lvl
+  oad   : /home/will/WorldFoundry-wbniv/wfsource/source/oas
+  meshes: .
+  parsed 33 objects
+  loaded 57 classes
+  loaded OAD schemas
+  mesh bbox for player_hull.iff: [-31457, -13526, -34257, 31457, 13526, 15073]
+  mesh bbox for body.iff: [-38010, -10653, -15073, 34078, 10653, 15073]
+  mesh bbox for tail.iff: [-70582, -4892, -40337, -29689, 4783, 40785]
+  mesh bbox for dorsal.iff: [-36044, -4653, 7208, 7208, 4455, 36372]
+  mesh bbox for anal.iff: [-38010, -4976, -36955, 17694, 4772, -7208]
+  mesh bbox for near_pectoral.iff: [4915, -14483, -13445, 15542, -8323, 8858]
+  mesh bbox for far_pectoral.iff: [4915, 8323, -13445, 15542, 14483, 8858]
+  mesh bbox for near_pelvic.iff: [10485, -9828, -41287, 21135, -4063, -9175]
+  mesh bbox for far_pelvic.iff: [10485, 4063, -41287, 21135, 7297, -9175]
+  mesh bbox for tank_base.iff: [-399507, -108199, 0, 399507, 108199, 8323]
+  mesh bbox for water_back.iff: [-391184, 99876, 41615, 391184, 108199, 316276]
+  mesh bbox for back_air.iff: [-399507, 99876, 316276, 399507, 108199, 349569]
+  mesh bbox for tank_end__1.iff: [-399507, -108199, 0, -391184, 108199, 349569]
+  mesh bbox for tank_end_1.iff: [391184, -108199, 0, 399507, 108199, 349569]
+  mesh bbox for front_collider.iff: [-399507, -116523, 0, 399507, -108199, 349569]
+  mesh bbox for rim.iff: [-399507, -108199, 349569, 399507, 108199, 356122]
+  mesh bbox for floor.iff: [-391184, -99876, 8323, 391184, 99876, 41615]
+  mesh bbox for broad_leaf_plants.iff: [-405700, 28180, 41505, 389316, 80609, 232203]
+  mesh bbox for siam_pavilion.iff: [-75855, -24772, 0, 75855, 24772, 146079]
+  mesh bbox for stand.iff: [-409337, -118030, -163840, 409337, 118030, -1638]
+  mesh bbox for room_backdrop.iff: [-1966080, 196608, -327680, 1966080, 203161, 1310720]
+  editable objects: 1 (Level Settings)
+  wrote 30760 bytes
+  wrote asset.inc
+  wrote aquarium_betta.iff.txt
+  wrote aquarium_betta.ini
+[3/5] textile-rs  -ini=aquarium_betta.ini  →  palN.tga / RoomN.{tga,ruv,cyc} / Perm.{tga,ruv,cyc}
+[4/5] iffcomp-rs  aquarium_betta.iff.txt  →  /tmp/betta-level-audit/aquarium_betta.iff
+
+✓ built /tmp/betta-level-audit/aquarium_betta.iff (223232 bytes)
+
+[5/5] iffcomp-rs  aquarium_betta-standalone.iff.txt  →  ../aquarium_betta-standalone.iff
+✓ built /tmp/betta-level-audit/aquarium_betta-standalone.iff (227328 bytes)

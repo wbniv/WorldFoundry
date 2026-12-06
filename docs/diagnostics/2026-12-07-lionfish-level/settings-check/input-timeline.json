@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "score_sha256": "cc89ccc6e3c88d1fab627b2579199b8e1ace2789c07fd722201e79a6636a6725",
+  "clock_calibration": {
+    "offset_seconds": 0.27564048767089844,
+    "uncertainty_seconds": 0.17509658432006836
+  },
+  "device_anchor": {
+    "device_uptime_ms": 458563012,
+    "device_wall_ms": 1796577142090
+  },
+  "host_start_wall": 1796577140.1037657,
+  "events": [
+    {
+      "seq": 1,
+      "t": 7000,
+      "key": "DPAD_CENTER",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 458570044,
+        "code": 23,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 7032,
+      "lateness_ms": 32
+    },
+    {
+      "seq": 2,
+      "t": 8600,
+      "key": "DPAD_CENTER",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 458571631,
+        "code": 23,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 8619,
+      "lateness_ms": 19
+    },
+    {
+      "seq": 3,
+      "t": 18000,
+      "key": "BACK",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 458581028,
+        "code": 4,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 18016,
+      "lateness_ms": 16
+    },
+    {
+      "seq": 4,
+      "t": 18100,
+      "key": "BACK",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 458581777,
+        "code": 4,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 18765,
+      "lateness_ms": 665
+    }
+  ],
+  "emergency_releases": [],
+  "foreground_aborts": [],
+  "captures": [
+    {
+      "label": "before_settings",
+      "planned_ms": 5000,
+      "started": 1796577147.3708806,
+      "ended": 1796577148.916234,
+      "file": "input-frame-001.png",
+      "bytes": 38734,
+      "schedule_lateness_ms": 5
+    },
+    {
+      "label": "settings_open",
+      "planned_ms": 10000,
+      "started": 1796577152.3657377,
+      "ended": 1796577153.8626611,
+      "file": "input-frame-002.png",
+      "bytes": 55632,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "settings_still_open",
+      "planned_ms": 16000,
+      "started": 1796577158.365736,
+      "ended": 1796577159.934166,
+      "file": "input-frame-003.png",
+      "bytes": 33272,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "after_settings",
+      "planned_ms": 21000,
+      "started": 1796577163.3657477,
+      "ended": 1796577167.766248,
+      "file": "input-frame-004.png",
+      "bytes": 2600447,
+      "schedule_lateness_ms": 0
+    }
+  ],
+  "result": "completed",
+  "key_log": {
+    "tolerance_ms": 100,
+    "log_interval_complete": false,
+    "matching_edges": [],
+    "ambiguous": [],
+    "foreign_keys": [],
+    "unmatched_observed_if_incomplete": [],
+    "dropped_sensitive_lines": 0,
+    "truncated": false
+  }
+}

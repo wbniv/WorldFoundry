@@ -1,0 +1,13 @@
+up to date: prep
+up to date: schema registry
+up to date: 70 schemas
+/src/wflevels/aquarium_tanks/generate.py:76: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt.use_nodes = True
+[wf_export] WARNING: Room.Adjacent Room 1 names 'room_16', which is not an exported object; levcomp will write no object
+[wf_export] WARNING: Player.Tool A names 'tool_34', which is not an exported object; levcomp will write no object
+Info: Imported 38 objects (0 skipped)
+[aquarium_betta] 1 animals; 33 actors; profile=remote
+Info: Exported 33 objects to /build/betta-first-export/aquarium_betta.lev
+Blender 5.0.1
+
+Blender quit

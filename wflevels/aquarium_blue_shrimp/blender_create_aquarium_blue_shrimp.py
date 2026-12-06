@@ -15,6 +15,8 @@ import addon_utils
 import bpy
 
 HERE = Path(__file__).resolve().parent
+OUT = Path(os.environ.get('SHRIMP_OUT_DIR', str(HERE)))
+OUT.mkdir(parents=True, exist_ok=True)
 REPO = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import constants as C
@@ -118,8 +120,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 # Same model, a second palette atlas. Alpha is material metadata because the
 # legacy texture packer quantizes alpha; do not claim arbitrary RGBA fidelity.
 from texture import write_jelly_texture
-write_jelly_texture(HERE / 'blue_jelly.tga')
-JELLY_IMAGE = bpy.data.images.load(str(HERE / 'blue_jelly.tga'), check_existing=True)
+write_jelly_texture(OUT / 'blue_jelly.tga')
+JELLY_IMAGE = bpy.data.images.load(str(OUT / 'blue_jelly.tga'), check_existing=True)
 assert addon_utils.enable('wf_blender', default_set=False, persistent=False), 'wf_blender unavailable'
 bpy.ops.wf.import_level(filepath=str(REPO/'wflevels/snowgoons-blender/snowgoons-blender.lev'))
 classes = {'director':'Director','camera':'Camera','levelobj':'LevelObj','matte':'Matte',
@@ -293,10 +295,11 @@ box_fields(room, (-25,-30,-6,25,10,18))
 
 settings = bpy.data.objects.new('LevelSettings', None)
 bpy.context.scene.collection.objects.link(settings)
-settings['wf_schema_path'] = str(OAD / 'levelsettings.oad')
+settings['wf_schema_path'] = str(REPO / 'wfsource/source/oas/levelsettings.oad')
 settings['wf_Model Type'] = 'None'
 settings['wf_Mobility'] = 'Anchored'
 settings['wf_Mass'] = 0.0
+settings['wf_Show framerate'] = 1
 box_fields(settings, (-.1, -.1, -.1, .1, .1, .1))
 
 objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
@@ -366,10 +369,10 @@ script = header+prefix+pose_helpers+': sh-pose\n'+suffix.replace(': sh-director-
 player['wf_Script'] = header+prefix[:prefix.index(': sh-place')]+ '\nsh-player-tick\n'
 bpy.data.objects['Director']['wf_Script'] = script+'\nsh-director-tick\n'
 
-(HERE/'actor-map.json').write_text(json.dumps(dict(indices=indices,count=COUNT,profile=PROFILE,
+(OUT/'actor-map.json').write_text(json.dumps(dict(indices=indices,count=COUNT,profile=PROFILE,
                                                    rows=ROWS,mailboxes=C.MAILBOX,
                                                    morphs=['blue-jelly' if k%2==0 else 'blue-dream' for k in range(COUNT)]),indent=2)+'\n')
 print(f'{TAG} {COUNT} shrimp, {len(objects)} actors; profile={PROFILE}')
-print(f'{TAG} independent outputs: {HERE/C.LEVEL}.lev')
-bpy.ops.wf.export_level(filepath=str(HERE/(C.LEVEL+'.lev')))
+print(f'{TAG} independent outputs: {OUT/C.LEVEL}.lev')
+bpy.ops.wf.export_level(filepath=str(OUT/(C.LEVEL+'.lev')))
 print(f'{TAG} done')

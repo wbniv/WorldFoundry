@@ -1,0 +1,92 @@
+[1/5] iffcomp-rs  aquarium_jellyfish.lev  →  aquarium_jellyfish.lev.bin
+[2/5] levcomp-rs  aquarium_jellyfish.lev.bin  →  aquarium_jellyfish.lvl + asset.inc + aquarium_jellyfish.iff.txt + aquarium_jellyfish.ini
+levcomp v0.1.0
+  input : aquarium_jellyfish.lev.bin
+  .lc   : /home/will/WorldFoundry-wbniv/wfsource/source/oas/objects.lc
+  output: aquarium_jellyfish.lvl
+  oad   : /home/will/WorldFoundry-wbniv/wfsource/source/oas
+  meshes: .
+  parsed 81 objects
+  loaded 57 classes
+  loaded OAD schemas
+  mesh bbox for player_hull.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for bell.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for arms.iff: [-15921, -13665, -69386, 16367, 13570, -1555]
+  mesh bbox for bell.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for arms.iff: [-15921, -13665, -69386, 16367, 13570, -1555]
+  mesh bbox for bell.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for arms.iff: [-15921, -13665, -69386, 16367, 13570, -1555]
+  mesh bbox for bell.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for arms.iff: [-15921, -13665, -69386, 16367, 13570, -1555]
+  mesh bbox for bell.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for arms.iff: [-15921, -13665, -69386, 16367, 13570, -1555]
+  mesh bbox for bell.iff: [-31457, -31457, -18654, 31457, 31457, 19660]
+  mesh bbox for arms.iff: [-15921, -13665, -69386, 16367, 13570, -1555]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for jelly_full.iff: [-31457, -31457, -69386, 31457, 31457, 19660]
+  mesh bbox for tank_base.iff: [-399507, -108199, 0, 399507, 108199, 8323]
+  mesh bbox for water_back.iff: [-391184, 99876, 41615, 391184, 108199, 316276]
+  mesh bbox for back_air.iff: [-399507, 99876, 316276, 399507, 108199, 349569]
+  mesh bbox for tank_end__1.iff: [-399507, -108199, 0, -391184, 108199, 349569]
+  mesh bbox for tank_end_1.iff: [391184, -108199, 0, 399507, 108199, 349569]
+  mesh bbox for front_collider.iff: [-399507, -116523, 0, 399507, -108199, 349569]
+  mesh bbox for rim.iff: [-399507, -108199, 349569, 399507, 108199, 356122]
+  mesh bbox for floor.iff: [-391184, -99876, 8323, 391184, 99876, 41615]
+  mesh bbox for rounded_display.iff: [-351805, 76021, 39133, 351805, 87818, 318758]
+  mesh bbox for stand.iff: [-409337, -118030, -163840, 409337, 118030, -1638]
+  mesh bbox for room_backdrop.iff: [-1966080, 196608, -327680, 1966080, 203161, 1310720]
+  editable objects: 1 (Jellyfish Settings)
+  wrote 64124 bytes
+  wrote asset.inc
+  wrote aquarium_jellyfish.iff.txt
+  wrote aquarium_jellyfish.ini
+[3/5] textile-rs  -ini=aquarium_jellyfish.ini  →  palN.tga / RoomN.{tga,ruv,cyc} / Perm.{tga,ruv,cyc}
+[4/5] iffcomp-rs  aquarium_jellyfish.iff.txt  →  /tmp/jellyfish-level-audit/aquarium_jellyfish.iff
+
+✓ built /tmp/jellyfish-level-audit/aquarium_jellyfish.iff (139264 bytes)
+
+[5/5] iffcomp-rs  aquarium_jellyfish-standalone.iff.txt  →  ../aquarium_jellyfish-standalone.iff
+✓ built /tmp/jellyfish-level-audit/aquarium_jellyfish-standalone.iff (143360 bytes)
