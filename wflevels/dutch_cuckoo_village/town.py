@@ -417,7 +417,7 @@ def stalls(t):
 COFFEE_X=-4.30
 COFFEE_FRONT=-.22-1.55/2
 COFFEE_W=1.95            # widened from 1.38 (Will, 2026-12-05: "a bit wider and look like de dampkring")
-COFFEE_CUP=(COFFEE_X-.40,COFFEE_FRONT-.305,.36)       # the table cup the steam rises from
+COFFEE_CUP=(COFFEE_X-.40,COFFEE_FRONT-.40,.36)       # the table cup the steam rises from
 STEAM_PUFFS=3
 STEAM_RISE=.24
 
@@ -459,35 +459,117 @@ def bicycle(m,x,y,heading,frame='black',crate=False,ground=.13):
         sp(P(.19,0,.27),P(.31,0,.27),.1,'oak')                       # the front crate
 
 
+def ellipse_y(m,cx,cz,rx,rz,y,color,n=28):
+    """A flat ellipse in the x-z plane at depth y, facing the street (-y)."""
+    m.face([(cx+rx*math.cos(k*math.tau/n),y,cz+rz*math.sin(k*math.tau/n)) for k in range(n)],color)
+
+
+def arch_y(m,cx,z0,width,z1,y,color,n=10):
+    """A round-arched panel facing -y: square-cornered from z0 up to z1, then a half circle on top."""
+    r=width/2
+    pts=[(cx-r,y,z0),(cx+r,y,z0)]+[(cx+r*math.cos(math.pi*k/n),y,z1+r*math.sin(math.pi*k/n)) for k in range(n+1)]
+    m.face(pts,color)
+
+
+def diamond_y(m,cx,cz,r,y,color):
+    m.face([(cx,y,cz-r),(cx+r,y,cz),(cx,y,cz+r),(cx-r,y,cz)],color)
+
+
 def coffeeshop(t):
     m=t.mesh('Coffeeshop')
     x0,fy,w=COFFEE_X,COFFEE_FRONT,COFFEE_W
-    # A De Dampkring-style shopfront (an interpretation: no photograph was available): black pilasters, a deep black
-    # fascia with gold lettering bars, two framed display windows, a dark door with a brass handle, a dark green canopy.
-    for side in (-1,1):
-        board(m,x0+side*(w/2-.07),fy-.035,.13,.14,.07,1.0,'black')
-    board(m,x0,fy-.05,1.13,w*.94,.06,.34,'black')
-    for k in range(14):
-        board(m,x0-.38+k*.105,fy-.088,1.20 if k%3 else 1.19,.06,.014,.11 if k%3 else .13,'gold')
-    for side in (-1,1):
-        wx=x0+side*.62
-        board(m,wx,fy-.04,.34,.66,.05,.70,'black')                       # frame
-        board(m,wx,fy-.07,.38,.54,.02,.62,'glass')                       # pane
-        board(m,wx,fy-.085,.66,.54,.012,.025,'black')                    # a glazing bar
-    board(m,x0,fy-.045,.13,.48,.05,.97,'black')                          # the door
-    board(m,x0,fy-.07,.15,.38,.02,.80,'dark')
-    board(m,x0+.14,fy-.09,.58,.03,.03,.10,'gold')                        # handle
-    left,right=x0-w/2-.03,x0+w/2+.03
-    for i in range(6):                                                   # the canopy: dark green, sloping out
+    L=x0-w/2
+    def X(f):
+        """A position across the shopfront, as a fraction of its width measured on the photograph."""
+        return L+f*w
+    # De Dampkring's shopfront, after a photograph (plan, section 2026-12-06): carved Art Nouveau joinery in honey
+    # varnish, three tall windows under arched stained glass, a glazed door under an oval sign, a panelled side door,
+    # four turned columns with green-glass beads, a slate canopy with a garland. Coplanar layers step forward at least
+    # 1 cm: closer layers flickered on the device. The earlier black-and-gold guess was made without a photograph.
+    F0=fy-.10                                                            # the shopfront's face
+    board(m,x0,fy-.085,.13,w-.02,.03,1.30,'varnish')                   # the joinery's backing, z .13-1.43
+    board(m,x0,F0-.015,1.36,w,.03,.05,'varnish')                       # cornice ledge
+    # three tall windows over a pale plinth carved with scrolls and an orange roundel
+    wins=(X(.083),X(.183),X(.282))
+    board(m,X(.1775),F0-.005,.13,.60,.01,.31,'white')
+    prev=None
+    for k in range(25):
+        px,pz=X(.04)+k*(X(.315)-X(.04))/24,.285+.07*math.sin(k*.9)
+        if prev:
+            spar(m,(prev[0],F0-.016,prev[1]),(px,F0-.016,pz),.012,'slate')
+        prev=(px,pz)
+    m.disc_y(X(.1775),.285,.032,F0-.03,'clay',14)
+    for wx in wins:
+        board(m,wx,F0-.005,.47,.17,.01,.50,'glass')
+    for f in (.03,.133,.233,.325):                                       # sash stiles and mullions
+        board(m,X(f),F0-.01,.44,.028,.02,.56,'varnish')
+    for z in (.44,.97):                                                  # bottom and top rails
+        board(m,X(.1775),F0-.01,z,.60,.02,.03,'varnish')
+    for wx in wins:                                                      # the arched stained-glass transoms
+        arch_y(m,wx,1.06,.15,1.20,F0-.01,'stained')
+        diamond_y(m,wx,1.16,.035,F0-.02,'yellow')
+        m.disc_y(wx,1.16,.014,F0-.03,'clay',10)
+    # the glazed entrance door under the oval sign
+    dx=X(.513)
+    board(m,dx,F0-.005,.13,.33,.01,.84,'varnish')
+    board(m,dx,F0-.015,.45,.25,.01,.46,'glass')
+    board(m,dx,F0-.015,.17,.25,.01,.23,'oak')
+    board(m,dx+.13,F0-.03,.56,.02,.02,.09,'gold')                       # handle
+    ellipse_y(m,dx,1.20,.21,.135,F0-.01,'clay')                         # the orange cartouche
+    ellipse_y(m,dx,1.215,.165,.095,F0-.02,'cobalt')                     # the dark-blue oval
+    for k in range(9):                                                   # its gold script, as lettering bars
+        board(m,dx-.12+k*.03,F0-.03,1.19 if k%2 else 1.20,.018,.008,.055 if k%3 else .07,'gold')
+    for k in range(9):                                                   # and the small line under it
+        board(m,dx-.06+k*.015,F0-.02,1.085,.009,.008,.022,'gold')
+    sx=X(.637)                                                           # the narrow side panel with notices
+    board(m,sx,F0-.005,.13,.09,.01,.84,'varnish')
+    board(m,sx,F0-.015,.48,.065,.01,.38,'glass')
+    for zz,col in ((.74,'cream'),(.62,'cream'),(.52,'green')):
+        board(m,sx,F0-.025,zz,.045,.01,.07,col)
+    # the panelled side door under a square stained panel
+    rx=X(.837)
+    board(m,rx,F0-.005,.13,.29,.01,.86,'varnish')
+    board(m,rx,F0-.015,.62,.09,.01,.17,'glass')
+    board(m,rx,F0-.015,.36,.11,.01,.02,'dark')                          # letterbox
+    board(m,rx,F0-.015,.16,.21,.01,.16,'oak')
+    board(m,rx-.11,F0-.03,.52,.02,.02,.04,'gold')
+    board(m,rx,F0-.005,1.07,.24,.01,.24,'stained')
+    board(m,rx,F0-.015,1.07,.03,.01,.24,'yellow')
+    board(m,rx,F0-.015,1.175,.24,.01,.03,'yellow')
+    diamond_y(m,rx,1.19,.045,F0-.03,'clay')
+    diamond_y(m,rx,1.19,.022,F0-.04,'gold')
+    # four turned columns on carved brackets, each with a gilded ring, a green-glass bead and a capital, and a gilded
+    # carved pilaster above it in the sign band
+    for cx in (X(.34),X(.39),X(.70),X(.957)):
+        cy=F0-.045
+        board(m,cx,F0-.03,.26,.07,.06,.22,'varnish')
+        ellipsoid(m,(cx,F0-.065,.32),(.03,.02,.05),'varnish',8,4)
+        m.column_z(cx,cy,.48,.51,.04,'gold',10)
+        m.column_z(cx,cy,.51,.97,.022,'varnish',10)
+        ellipsoid(m,(cx,cy,.66),(.04,.04,.11),'varnish',10,5)
+        ellipsoid(m,(cx,cy,.90),(.034,.034,.032),'teal',10,5)
+        m.column_z(cx,cy,.935,.955,.032,'gold',10)
+        board(m,cx,F0-.03,.96,.08,.06,.07,'varnish')
+        board(m,cx,F0-.015,1.04,.04,.01,.30,'varnish')
+        board(m,cx,F0-.025,1.07,.012,.01,.24,'gold')
+        for zz in (1.09,1.19,1.29):
+            m.disc_y(cx,zz,.018,F0-.04,'gold',10)
+    # the slate canopy, its garland and small lights
+    left,right=L-.02,x0+w/2+.02
+    for i in range(6):
         a0=left+(right-left)*i/6
         b0=left+(right-left)*(i+1)/6
-        top=[(a0,fy-.01,1.10),(b0,fy-.01,1.10),(b0,fy-.38,.99),(a0,fy-.38,.99)]
-        m.face(top,'green')
-        m.face(top[::-1],'green')
-    board(m,x0,fy-.38,.95,right-left,.025,.06,'gold')                    # gold edge
-    def leaf(lx,lz,R,y):
-        """A cream disc with a seven-finger leaf (each finger a thin triangle): a leaf, not a blob."""
-        m.disc_y(lx,lz,R*1.22,y+.023,'cream',24)
+        top=[(a0,F0,1.46),(b0,F0,1.46),(b0,F0-.10,1.42),(a0,F0-.10,1.42)]     # shallow, as in the photo: a
+        m.face(top,'slate')                                                    # deeper one hid the transoms
+        m.face(top[::-1],'slate')                                              # from the Journey's height
+    board(m,x0,F0-.10,1.39,right-left,.02,.035,'slate')
+    board(m,x0,F0-.03,1.455,w-.06,.05,.05,'leaf')
+    for k in range(13):
+        ellipsoid(m,(L+.08+k*(w-.16)/12,F0-.06,1.475),(.014,.014,.014),'yellow',6,3)
+    def leaf(lx,lz,R,y,disc='cream'):
+        """A seven-finger leaf (each finger a thin triangle), optionally on a disc: a leaf, not a blob."""
+        if disc:
+            m.disc_y(lx,lz,R*1.22,y+.023,disc,24)
         for ang,length in ((90,1.0),(62,.86),(118,.86),(36,.62),(144,.62),(14,.38),(166,.38)):
             a=math.radians(ang)
             ux,uz=math.cos(a),math.sin(a)
@@ -495,16 +577,24 @@ def coffeeshop(t):
             base=.10*R
             m.prism_xz([(lx+ux*.12*R+px*base,lz+uz*.12*R+pz*base),(lx+ux*.12*R-px*base,lz+uz*.12*R-pz*base),
                         (lx+ux*R*length,lz+uz*R*length)],y,y+.02,'leaf')
-    leaf(x0-w*.40,1.30,.125,fy-.098)
-    # A flag sign on an arm off the landing-side wall, facing the approach from the bridge and the canal.
-    ax=x0-w/2
+    # The projecting sign, like the real one: red, a yellow border and a yellow oval; the leaf sits on the oval where the
+    # real sign has its name (Will asked for a leaf sign, 2026-12-04). It hangs from an arm off the landing-side wall,
+    # facing the approach from the bridge and the canal.
+    ax=L
     spar(m,(ax,fy-.06,1.80),(ax-.34,fy-.06,1.80),.025,'dark')
-    for dx in (-.10,-.30):
-        spar(m,(ax+dx,fy-.06,1.80),(ax+dx,fy-.06,1.67),.008,'dark')
-    leaf(ax-.20,1.50,.13,fy-.075)
+    for ddx in (-.10,-.30):
+        spar(m,(ax+ddx,fy-.06,1.80),(ax+ddx,fy-.06,1.68),.008,'dark')
+    sgx,sgz=ax-.19,1.57
+    board(m,sgx,fy-.06,sgz-.11,.32,.02,.22,'red')
+    for bz in (sgz-.10,sgz+.088):
+        board(m,sgx,fy-.075,bz,.30,.01,.012,'yellow')
+    for bx in (sgx-.145,sgx+.145):
+        board(m,bx,fy-.075,sgz-.10,.012,.01,.20,'yellow')
+    ellipse_y(m,sgx,sgz,.10,.075,fy-.08,'yellow')
+    leaf(sgx,sgz,.06,fy-.11,disc=None)
     # Terrace: two round tables with a chair either side, and a cup on the first.
-    for tx in (x0-.40,x0+.40):
-        ty=fy-.305
+    for tx in (x0-.40,x0+.40):                                          # 0.1 m further out: the columns clear them
+        ty=fy-.40
         m.column_z(tx,ty,.13,.26,.015,'dark',8)
         m.column_z(tx,ty,.26,.285,.13,'brass',16)
         for dx in (-.22,.22):
@@ -516,19 +606,13 @@ def coffeeshop(t):
     m.column_z(cx,cy,.285,.325,.028,'cream',10)
     m.column_z(cx,cy,.325,.327,.022,'dark',10)
     board(m,cx+.034,cy,.30,.014,.008,.02,'cream')                           # the handle
-    # Menu board: a dark A-frame with chalk lines, between the tables and the wall.
-    mx,my=x0+w*.40,fy-.13
+    # Menu board: a dark A-frame with chalk lines, out on the terrace clear of the shopfront.
+    mx,my=x0+w*.40,fy-.36
     board(m,mx,my,.14,.20,.025,.30,'dark')
     for k in range(4):
         board(m,mx,my-.014,.18+k*.065,.15-.03*(k%2),.006,.014,'cream')
     for dx in (-.08,.08):
         spar(m,(mx+dx,my+.01,.14),(mx+dx*1.4,my+.12,.14),.015,'wood')
-    # Tulips in planters either side of the door.
-    for side,colour in ((-1,'red'),(1,'yellow')):
-        px=x0+side*.33
-        board(m,px,fy-.10,.13,.20,.13,.12,'oak')
-        for k in range(3):
-            ellipsoid(m,(px+(k-1)*.05,fy-.10,.30+.02*(k%2)),(.027,.025,.045),colour,6,3)
     # Parked bicycles: two on the landing side of the coffeeshop, one at the east quay lamp post, one by the courtyard pump,
     # and a pair in front of the weigh house (Will, 2026-12-04: "there should be more bicycles, dutch style ofc").
     bikes=t.mesh('Bicycles')
@@ -541,6 +625,18 @@ def coffeeshop(t):
     for i in range(STEAM_PUFFS):
         puff=t.mesh('CupSteam%d'%i,(cx,cy,cz+.04))
         ellipsoid(puff,(0,0,0),(.026,.026,.034),'cream',8,4)
+
+
+def coffeeshop_glow(lit):
+    """Warm light in the shop windows and door glass at night, on the coffeeshop house's lit-window stagger; the
+    shopfront covers the house's own ground-floor panes and their glow."""
+    x0,fy,w=COFFEE_X,COFFEE_FRONT,COFFEE_W
+    L=x0-w/2
+    y=fy-.10-.03
+    for f in (.083,.183,.282):
+        lit.quad_y(L+f*w-.071,.48,L+f*w+.071,.95,y,'glow')
+    d=L+.513*w
+    lit.quad_y(d-.115,.46,d+.115,.90,y,'glow')
 
 
 FRIET=(-2.15,4.20)       # the fry stall in the weigh house's square, where the cheese table stood; the front faces -y, towards the Journey
@@ -632,13 +728,16 @@ def build():
             # Lit panes share a visibility actor per stagger; convert their local vertices to world space.
             lit=lights[count%len(lights)]
             offset=len(lit.vertices)
-            coffee=(row==-.22 and x==COFFEE_X)      # house 3 is the coffeeshop: wider, in dark brick
+            coffee=(row==-.22 and x==COFFEE_X)      # house 3 is the coffeeshop: wider, in red-brown brick like De Dampkring's
             house(m,lit,0,0,COFFEE_W if coffee else 1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,
-                  'w_dark' if coffee else WALLS[(count*5)%len(WALLS)])
+                  'w_red' if coffee else WALLS[(count*5)%len(WALLS)])
             for i in range(offset,len(lit.vertices)):
                 a,b,c=lit.vertices[i]
                 lit.vertices[i]=(a+x,b+row,c)
+            if coffee:
+                coffee_lit=lit
             count+=1
+    coffeeshop_glow(coffee_lit)
     m=t.mesh('Courtyard')
     board(m,-6.85,4.7,.135,2.35,2.9,.04,'grass')
     for x,y in ((-7.64,5.5),(-5.98,5.45),(-8.3,2),(-10.9,7.5),(3.28,7.5),(9.9,8.01)):

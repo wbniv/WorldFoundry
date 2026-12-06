@@ -129,3 +129,31 @@ Verification: build and clearance check, the Dutch village tests, captures of th
 | <img src="2026-12-04-dutch-village-coffeeshop/dampkring-pass.png" width="460"> | <img src="2026-12-04-dutch-village-coffeeshop/frietkraam-pass.png" width="460"> |
 
 **Fry stall moved (2026‑12‑05).** Will: "can't see front of fry stall cuz of camera/angle". The Journey's cameras all pass north of the original spot (−2.3, 2.3) and see the stall's back; three new Journey knots failed the build's near‑plane check. An east‑side spot at (7.5, 2.5) turned out to stand in the side canal (my free‑space scan skipped water). With Will's choice (#1) the stall now stands at (−2.15, 4.20), where the weigh house's small cheese table stood (the table is removed), facing −y, so the camera at (−2.15, 2.74, 3.6) and the legs before it look at its hatch and queue. One bicycle moved 0.75 m east to clear it. Bicycles are now brown or black.
+
+## De Dampkring from a real photograph (2026‑12‑06)
+
+Will: "it doesn't look much like de dampkring". He was right: the 2026‑12‑05 version was a guess (black pilasters, black fascia, green canopy) made without a photo. Wikimedia Commons has one:
+
+<img src="2026-12-04-dutch-village-coffeeshop/reference-dampkring.jpg" width="700">
+
+*"Original Dampkring Coffeeshop, Amsterdam", The Drug Users Bible, 2018, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Original_Dampkring_Coffeeshop,_Amsterdam.jpg). Downscaled to 960 px.*
+
+It is nothing like the guess. The shopfront is ornate carved Art Nouveau joinery in warm, varnished honey‑coloured wood, set into a red‑brown brick house with white sash windows. The model follows the photo's proportions, measured across the 985 px shopfront and scaled to the 1.95 m house:
+
+| In the photo | In the model |
+|---|---|
+| red‑brown brick, white sash windows above | wall `w_red`; the house's own cream‑framed windows |
+| honey varnished wood everywhere | a new material `varnish` (164, 94, 44), with the wood grain |
+| three tall windows on the left over a pale plinth with carved scrolls and an orange roundel | three 0.17 m panes in varnished sashes over a pale plinth, with a scroll line in slate and an orange disc |
+| arched stained‑glass transoms over them, blue with an orange‑and‑gold centre | three round‑arched panels in a new `stained` blue (58, 96, 178), each with a yellow diamond |
+| centre: glazed entrance door; narrow side panel with notices | glazed door with a darker lower panel and brass handle; a side panel with two notices and a green sticker |
+| above it, a dark‑blue oval sign with gold script and **COFFEESHOP** under it, in an orange cartouche | an orange ellipse, a cobalt ellipse inside, gold lettering bars and a small line of bars below (no real lettering, no logo) |
+| right: a panelled wooden door with a small window and letterbox, under a square stained panel | the same |
+| four turned columns on carved brackets, each with a green‑glass bead and gilded rings | four balusters: bracket, gold ring, swelling shaft, a new `teal` bead (48, 150, 128), gold ring, capital |
+| gilded carved scrolls on the pilasters in the sign band | gold strips with scroll knobs over each column and between the transoms |
+| grey sloping canopy with a garland and small lights | a slate canopy, a green garland with small yellow lights |
+| a red projecting sign with a yellow oval | the flag sign becomes red with a yellow border and a yellow oval, and **the leaf moves onto the oval** (Will asked for a leaf sign; the real sign has text there) |
+
+Not in the photo but kept for the village: the terrace tables and the cup steam (moved 0.1 m further out so the columns clear them), the menu board (moved out to the terrace) and the bicycles. The tulip planters are removed: they stood where the shopfront now projects. At night the shop windows and door glass glow with the house's lit‑window stagger.
+
+Coplanar layers are kept at least 1 cm apart, because layers closer than that flickered on the device (Lantern Bridge).
