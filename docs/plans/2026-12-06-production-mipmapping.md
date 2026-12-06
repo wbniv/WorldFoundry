@@ -1,0 +1,245 @@
+# Production mipmapping for World Foundry
+
+**Implementation in progress, 2026-12-06.** Extend the work from Cloudgate Gompa to every Aquarium and 3D Clocks level, and audit other levels with settings objects for paused simulation time. Keep full-resolution artwork for close views. Have Textile generate and pack filtered copies for eligible textures. Deliver on supported renderers with explicit tests and fallback behavior; measure each level rather than assume a benefit.
+
+## Aquarium, 3D Clocks and settings-object sweep
+
+Will's scope: sweep **every current roster entry** in `aquarium-menu.manifest` and `clocks-menu.manifest`, plus other levels that have settings objects. Make sure simulation time pauses throughout the settings session and resumes without charging the settings interval to gameplay or jumping the scene. Enable mipmapping for the Aquarium and 3D Clocks levels where their material and texture content can use it, and measure every roster entry whether it has eligible textures or not. Audit one-room allocation in the same pass.
+
+```text
+Aquarium + 3D Clocks manifests                Other levels with settings objects
+              │                                              │
+              ├── inventory settings, clocks and textures ◄──┘
+              ├── verify settings pause + resume; keep clock hands truthful
+              ├── inspect room count and PERM / room allocation
+              ├── classify each texture and let Textile pack safe mip chains
+              ├── freeze matched off / on / off release builds
+              └── coordinated device runs → raw evidence + one results JSON
+```
+
+### Time and settings audit
+
+- Inventory settings owners and time sources for each level, including scripts using `TIME` / `DELTA_TIME`, real `WALL_*` time, animation, cameras, particles, physics, and host rotation. Do not infer correct behavior solely from a settings object existing.
+- During an open settings picker, form and final input-release state, simulation time and gameplay must not advance; measure level time and representative object poses before, during and after a long visit. Check opening/closing and switching settings, touch and remote controls, debug pause, suspend/resume, and levels without a settings object. Do not count the settings-closing frame as gameplay time.
+- Separate real clock display from paused scene animation where necessary. Real clock hands remain accurate. For an interrupted clock show, specify and test the reconciliation of the paused animation with real hour/quarter events; avoid both a visible camera/actor jump and silently claiming an event occurs on time if its animation has been delayed. Include calendar rollover and clock adjustments.
+- Gompa currently derives its camera and choreography from `WALL_*`: pausing the level update freezes the picture but the next wall-time sample jumps the scene. Its paused-animation change and a VM test are in progress. The sweep is not complete until every applicable level has been checked, not merely rebuilt.
+
+### Texture eligibility and one-room permanent VRAM
+
+Low source resolution can mean mipmapping offers little benefit, but resolution alone neither proves it unnecessary nor makes a texture ineligible. Minification and the screen footprint matter: even a small texture can cover many repeated distant surfaces. Conversely, a large texture seen close-up might show no FPS gain. Record source dimensions, sampled projected size/repetition where practical, and measured FPS and memory for each level.
+
+Classify every used material: opaque or transparent/cutout; indexed or palette-driven; static or dynamically updated; repeat or clamp; atlas neighbours and gutters; and backend support. Preserve alpha and indexed colours, filtering boundaries and runtime updates. Textile must pack any mip chains it generates and validate the deepest safe level; unsupported material types remain base-sampled until implemented correctly. A level with no eligible textures is still measured and recorded as such, not reported as a successful mipmapped comparison.
+
+For each level inspect the **cooked** room count, actual asset placement, page dimensions, declared slots and runtime allocations. A genuine one-room level should put its textures in permanent storage and avoid allocating a room VRAM texture; size its PERM page(s) from the actual assets and device limits. Check the redirected room's UV lookup, context restoration and room transitions. Do not force multi-room levels into this configuration or assume one 4096-square page is always the best size. Preserve full-resolution art and record texture format, page and mip dimensions, bytes, source/packing dependencies, load-time peak, engine arena and device memory. Check unchanged rebuilds perform no unnecessary work.
+
+### Repeatable per-level performance task
+
+Provide a documented **`task mipmapping:compare`** command that derives the full current rosters from the manifests, can select a device and a subset for debugging, and resumes an interrupted campaign. It must prepare/freeze matched release variants and use the shared Chromecast coordinator for complete owned sessions and restoration. The comparison must use a real per-level mipmapping setting or a verified test override; prove the off and on variants differ only as intended and that the selected level actually loaded. Keep a visible, live level setting for features being tested. For each level run **off → on → off**, with the same scene, camera path, resolution, settings, warmup and measurement duration; add repeats where drift or variance warrants them. Capture screenshots separately from FPS timing. Restore the original APK and device settings, and record failures or unavailable devices rather than silently omitting levels.
+
+Write a machine-readable JSON result containing roster and source/build hashes; device, renderer, refresh rate and APK hashes; level and camera; room count and PERM/room texture allocations; texture dimensions, formats and mip levels; actual mip eligibility/residency and setting; each run's presented FPS, weakest five-second FPS, refresh-interval distribution and sampling gaps; Android GL mtrack, total PSS/RSS, available system memory and engine-arena high-water mark when obtainable; warmup/load and context/rotation notes; and paths to receipts, screenshots and raw evidence. Use `null` plus a reason for unavailable metrics. Label calculated texture bytes, measured whole-app GL memory and system memory separately. Capture peak as well as steady state where the measurement mechanism permits it; never present a snapshot as a peak or as total physical VRAM.
+
+Test the task's manifest coverage, variant identity, result parsing and incomplete/error handling with fixture evidence before starting the device campaign. Validate representative low-resolution and heavily minified scenes, visual quality, alpha/palette handling and no regressions, then run the entire roster. Summarize per-level FPS and memory deltas, no-effect cases and regressions in the report and update the HOWTO, authoring templates and dependency guidance.
+
+## Implementation status and next steps
+
+The production work is being integrated in the sparse worktree `/tmp/wf-gompa-mipmap-production`, branch `gompa-mipmap-production`, based on the newer Gompa branch. Its intended integration branch is `2026-new-level`. The earlier spike and the main checkout contain separate, uncommitted work and must be preserved. The worktree is not yet a finished or deployable implementation.
+
+1. **Fit the real assets.** The newer one-room build puts Gompa's textures in one 4096 × 4096 permanent page. Padded atlas attempts did not fit. Textile now packs full-resolution stone and earth together on a separate mipmapped page; the fixed-view cast1 results and memory accounting appear below. Keep the full-resolution source images and verify the moving Journey.
+2. **Finish integration with permanent pages.** Resolve the partially applied changes for asset loading, context restoration, PixelMap revisions and tests against the newer permanent-page implementation. A redirected room must restore the actual permanent texture; dynamic updates must disable stale mip sampling. Complete the build-script integration and handle the empty room page whose material metadata refers to the permanent page.
+3. **Wire the setting and build dependencies.** Add the Gompa **Mipmapping** setting, default on, to the current settings schema without losing newer fields. Declare the selected sources, packer rules and mip assets as dependencies; check that a repeat build does no unnecessary work and that source or placement changes rebuild the affected outputs.
+4. **Validate before rollout.** Run packer and renderer tests, inspect the packed levels and seams, and build a release APK. Use the coordinator for the cast1 off/on/off comparison, memory and lifecycle checks below; then verify the other supported devices and desktop. Record APK hashes, raw evidence and results in the investigation. The previous whole-atlas spike is evidence for pursuing the change, not proof that the two-material production version meets its targets.
+5. **Document and expand.** Update the level HOWTO with authoring and dependency requirements. Evaluate Advent separately and implement Metal support before enabling the feature there. Keep unsupported backends on base-level sampling.
+
+The initial packer and renderer/context-loss tests passed in the production worktree, and the default-on Gompa setting is wired into its current schema. The padded-atlas cook failed: the source images occupy 16,056,448 of the page's 16,777,216 pixels, and both first-fit and a shelf experiment left three 512 × 512 textures without a usable rectangle. A separate randomized maximal-rectangles search of 20,000 orders also found no fit; this does not prove a fit impossible. The standalone-page cook succeeds, and a desktop test bundle with its indexed palette loaded the stone and earth materials and rendered for 20 seconds without a reported mip upload error. This is an initial smoke test, not a visual or performance acceptance test.
+
+**Cast1 texture budget and packing direction:** the trial's main page is actually **4096 × 3584**, or **56 MiB** at RGBA8. The two 1024-square pages and their complete chains add nominally **10.67 MiB**, for **66.67 MiB of texture texels** before driver overhead. It exceeds the 64 MiB working texture budget. **That budget is a project constraint, not cast1's measured hardware maximum:** a prior probe uploaded and sampled a single **256 MiB** texture successfully. Cast1's Mali GPU uses shared system memory, and an exact sustainable maximum under real workloads has not been established. The separately configured **64,000,000-byte engine arena** and Android GL mtrack are different quantities. See [the investigation of cast1 graphics memory and the origin of the budget](../investigations/2026-12-06-cast1-graphics-memory.md). Textile must perform the final packing of mipmapped textures and their levels. The packed candidate and its cast1 measurements are below. The lower mip payloads are read one at a time during initial permanent-asset loading; the base atlas and other permanent assets still use a temporary buffer. Peak system-memory and moving-camera checks remain outstanding.
+
+For a common RGBA8 budget, the arithmetic is tight even before gutters: the source rectangles contain **16,056,448 texels**, and both complete 1024-square mip chains add **699,050** lower-level texels. That leaves **21,718 texels** in a 16,777,216-texel (64 MiB) budget, roughly **0.13%**, for packing waste and any gutters. This is a lower bound, not a proof that a layout is impossible. Check whether packing, a different allocation or a suitable supported texture format meets the budget while preserving the necessary colour and transparency; measure rather than assume driver allocation.
+
+**16-bit GPU-format lead:** the cooked permanent atlas is RGB555-based, but the current renderer expands it to RGBA8 on upload. In the trial atlas, a pixel scan found **333 half-opacity texels**, located in the chimney-smoke region; zero-valued transparent texels also occur. An RGB5_A1-style GPU page could halve the nominal page storage while retaining five-bit colour and binary transparency, but cannot represent those half-opacity texels. Investigate separating or otherwise preserving that content, and verify indexed yak/flag palette reconstruction and colour differences from normalized five-bit sampling. This is an option to test, not an established equivalent or a decision to drop transparency.
+
+The first desktop capture used an old generated settings schema and rejected the mipmapping override. A second test bundle was rebuilt with the current schema; captures with overrides set to zero and one both completed without that rejection. These still images are preliminary: animated content differs between captures, and neither proves the on/off FPS benefit or absence of seams in motion.
+
+**Cast1 preliminary results, 2026-12-06:** in the fixed view, one original-atlas run measured **19.98 FPS** for 15 seconds and reported **113,304 KiB GL mtrack**. A separate mipmapped run measured **29.03 FPS** for 15 seconds and reported **116,616 KiB GL mtrack**, an increase of **3,312 KiB (3.23 MiB; 2.9%)**. These are separate snapshots and layouts, not a matched off/on/off comparison or a measurement of peak allocation. The mipmapped build took about 46 seconds from level construction to its first view; the initial 20-second warmup was insufficient. A follow-up tests reduced IFF seeking. Evidence and restoration receipts are in [the diagnostic capture](../diagnostics/2026-12-06-gompa-production-mip/). The coordinator verified restoration of the exact original APK after each job.
+
+**Matched cast1 follow-up:** with the same engine and bundles differing by one setting byte, the fixed-view 30-second **off → on → off** runs measured **19.98 → 26.78 → 19.97 FPS**; the weakest sliding five-second windows were **19.8 → 25.6 → 19.6 FPS**. No presentation-sampling holes were recorded. These are single runs in one fixed view, not a Journey acceptance result. The corrected reader reached the first logged view about **20 seconds** after level construction in each run, compared with roughly **45 seconds** for the earlier mip candidate. The three GL mtrack snapshots were **116,624 → 121,076 → 123,416 KiB**; both off and on retain the allocated mip chains, and the increasing snapshots make them unsuitable for attributing a memory delta to the sampler. Compare cold starts and repeat allocations separately. Evidence and the verified original-APK restoration are in [matched-evidence](../diagnostics/2026-12-06-gompa-production-mip/matched-evidence/).
+
+## What the cast1 result justifies
+
+| Observation | Consequence for production |
+|---|---|
+| In the same fixed view, presented FPS went **19.98 off → 29.74 on → 19.97 off**. The spike enabled filtering across the 4096 × 4096 atlas. | Repeat this comparison with **only stone and earth** enabled. How much of the gain these two materials deliver is still open. |
+| Selected five-second windows during the moving Journey measured roughly **22.8–30.0 FPS**. Screenshot capture interrupted the run and only the enabled case was measured. | Run matched uninterrupted camera loops and collect visual evidence in a separate pass. |
+| GPU-accounted memory rose from **116,632 KiB to 134,996 KiB** in separate snapshots, an increase of **17.9 MiB (15.7%)** relative to the off snapshot. | Measure cold-start peak, steady state and repeated level changes. Track the **64 MB engine arena** separately from GPU and system memory. The snapshots include the app’s GL memory and do not isolate the mip allocation. |
+
+The original captures, APK identities, cadence counts and memory snapshots are in the [Gompa FPS investigation](../investigations/2026-12-05-gompa-path-to-30-fps.md). The terrace UV layout and repeat experiment are documented in the [atlas investigation](../investigations/2026-12-06-atlas-texture-repeat.md).
+
+## Build the mip chain at asset build time
+
+### Textile-packed candidate, under validation
+
+Textile now places the full-resolution stone and earth images together on one
+2048 × 4096 page, with wrapped gutters and three precomputed lower levels. The
+main 4096 × 3584 atlas and that packed page use 16-bit RGB with binary alpha;
+the 85 × 128 smoke image occupies its own full-alpha page. Textile's cook
+rejects partial alpha in either compact page. A graphics test checks all 32
+five-bit palette index values, binary transparency, promotion to full alpha
+when an updated texture needs it, and context restoration.
+
+```iff
+L4
+└── PERM
+    ├── ASS  palette
+    ├── ASS  compact-format marker
+    ├── ASS  main atlas                    4096 × 3584
+    ├── ASS  Textile-packed stone + earth  2048 × 4096
+    ├── ASS  packed mip 1                  1024 × 2048
+    ├── ASS  packed mip 2                   512 × 1024
+    ├── ASS  packed mip 3                   256 × 512
+    ├── ASS  smoke, full alpha                85 × 128
+    └── ASS  RMUV and remaining assets
+```
+
+The calculated allocation for those texture pages is approximately **49.3
+MiB**, excluding palette, other textures and driver overhead. This is not a
+measurement of actual device allocation or a claim about cast1's total GPU
+budget. The fixed-view cast1 measurements below validate this candidate; a
+moving-camera visual and performance check remains outstanding.
+
+#### Texture-page allocation and measured GPU memory
+
+These are **different quantities**. The first diagram counts the intended
+uncompressed texel storage from the cooked dimensions and requested formats;
+the second shows Android's measured GL mtrack for the whole app. Neither is a
+measurement of total physical VRAM capacity. MiB means 1,048,576 bytes.
+
+```text
+Texture pages, calculated
+  64 MiB budget                  ████████████████████████████████
+
+Standalone-page trial
+  main atlas          56.00 MiB  ████████████████████████████
+  two complete chains 10.67 MiB  █████▎
+  total               66.67 MiB  █████████████████████████████████▎
+
+Textile-packed candidate
+  main atlas          28.00 MiB  ██████████████
+  packed page         16.00 MiB  ████████
+  packed mip levels    5.25 MiB  ██▋
+  smoke                0.04 MiB  ▏
+  total               49.29 MiB  ████████████████████████▋
+
+  Each full █ represents approximately 2 MiB; total bars are not stacked.
+```
+
+The candidate total comes from `4096 × 3584 × 2` bytes for the main
+page, `2048 × 4096 × 2` for the packed base, and `1024 × 2048`,
+`512 × 1024`, and `256 × 512`, each at two bytes per pixel, for its
+three mip levels. The smoke page is `85 × 128 × 4` bytes. Palette and
+other textures are additional; actual driver allocation may differ.
+
+```text
+Cast1 Android GL mtrack snapshots, whole app        MiB
+  Standalone-page trial, matched off → on → off
+  off 1   ████████████████████████████▍             113.89
+  on      █████████████████████████████▌             118.24
+  off 2   ██████████████████████████████▏            120.52
+
+  Original atlas, separate earlier run
+  baseline ███████████████████████████▋             110.65
+
+  Each full █ represents approximately 4 MiB. These snapshots are not
+  interchangeable with the texture-page budget above.
+```
+
+Both settings in the matched standalone-page test allocated the mip chain,
+and the snapshots increased throughout the run. They therefore do **not**
+measure the mip chain's incremental cost. The original-atlas baseline was a
+separate run and is not a controlled comparison with those snapshots.
+
+The following **same-engine** cast1 run uses a fixed camera, 70 seconds of
+warmup and 30 seconds of presented-frame measurements for each variant. Its
+packed-off and packed-on bundles differ by one setting byte. Every variant
+allocated the textures it would use; switching mipmapping off changes the
+sampler, not the allocated chain. Screenshots show the expected scene in both
+the original and packed views. The original Clocks APK was restored and
+verified. [Raw evidence and restoration receipt](../diagnostics/2026-12-06-gompa-production-mip/packed-evidence/).
+
+```text
+Cast1 whole-app GL mtrack, matched run                  MiB
+  original 1   ████████████████████████████▊            115.35
+  packed off 1 █████████████████████████▌               102.14
+  packed on    █████████████████████████▏               100.75
+  packed off 2 █████████████████████████▎               101.15
+  original 2   █████████████████████████████▍           117.70
+
+  Each full █ represents approximately 4 MiB.
+```
+
+| Variant, in run order | Mean FPS | Weakest 5 seconds, FPS | GL mtrack, KiB | Total PSS, KiB |
+|---|---:|---:|---:|---:|
+| Original atlas 1 | 20.01 | 20.0 | 118,120 | 209,050 |
+| Packed, mipmapping off 1 | 25.20 | 24.0 | 104,596 | 195,300 |
+| Packed, mipmapping on | 29.62 | 29.4 | 103,164 | 188,527 |
+| Packed, mipmapping off 2 | 25.59 | 24.6 | 103,580 | 190,946 |
+| Original atlas 2 | 19.98 | 20.0 | 120,520 | 214,301 |
+
+The average of the two original GL snapshots was **116.52 MiB**; the average
+of the three packed snapshots was **101.35 MiB**, about **15.18 MiB (13.0%)**
+lower. These are whole-app snapshots, not a direct measurement of texture
+allocation, peak use or the hardware's VRAM limit. The fixed-view result does
+not establish 30 FPS throughout the moving Journey. No presentation sampling
+holes were reported in this run.
+
+### Historical standalone-page trial IFF layout
+
+**Textile builds all of these texture assets.** It packs the other materials into the main atlas and, for each selected mipmapped material, writes a separate base page and its precomputed mip levels. Stone and earth are not also packed into the main atlas. Each standalone page lets opposite edges repeat without sampling an unrelated atlas tile. The pages and their levels are separate assets in the existing permanent section:
+
+```iff
+L4  standalone level
+└── LVAS  level assets
+    ├── TOC  offsets and sizes of level sections
+    ├── LVL  level data and objects
+    ├── PERM  permanent assets
+    │   ├── ASS  palette
+    │   ├── ASS  main texture atlas
+    │   ├── ASS  stone page, level 0       1024 × 1024
+    │   ├── ASS  stone page, level 1        512 × 512
+    │   ├── ...
+    │   ├── ASS  stone page, level 10         1 × 1
+    │   ├── ASS  earth page, level 0       1024 × 1024
+    │   ├── ASS  earth page, level 1        512 × 512
+    │   ├── ...
+    │   ├── ASS  earth page, level 10         1 × 1
+    │   ├── ASS  RMUV  texture-to-page and UV mappings
+    │   └── ASS  other permanent assets
+    └── RM0  room assets and room RMUV mappings
+```
+
+In the trial, each image is a precomputed 16-bit TGA payload. The RMUV entry marks a mipmapped material and identifies its page. Reserved TGA asset IDs encode the page and level; the manifest builder checks for collisions, and the permanent-asset reader checks RMUV metadata before interpreting an ID as a mip level. A merged one-room level's room RMUV can refer to a page in `PERM`. The engine reads the lower levels individually and uploads them to the GPU; it does not generate mipmaps on the device. The main atlas and other permanent assets are still staged together in a temporary buffer during initial loading.
+
+**Format review remains open:** assess whether the reserved-ID convention is sufficiently clear and maintainable, or whether a dedicated mip-chain descriptor should explicitly record each page, level, dimensions and payload. Validate whichever format is chosen across supported backends, context restoration and build dependencies before calling it production-ready.
+
+1. Mark stone and earth as static opaque textures and declare how their edges sample (repeat or clamp). Keep the existing stone scale, triangle positions and UV repeat count fixed for the comparison. Inventory every draw using those materials, including draws that batch several atlas regions.
+2. Have the packer filter each source image independently in linear light. At each retained level, fill a gutter with pixels from the opposite edge for repeat, or the nearest edge for clamp. Place each reduced tile at the scaled coordinates of its level-zero rectangle so the same UV addresses the same image at every level.
+3. Pick the deepest level the page can safely sample. Require aligned tile origins and extents, room for the filter footprint at **both** levels used by trilinear filtering, and no overlaps with other eligible tiles. Have the packer emit that validated maximum level and reject unsafe layouts. Measure the safe depth and packing slack on the existing page before choosing a deeper chain. If the useful depth cannot fit, compare dedicated stone and earth textures with native repeat against the capped page, measuring extra bindings, memory and FPS before choosing.
+4. Pack the lower levels as independently readable payloads alongside the base page. Record dimensions, format, level offsets and byte lengths, plus which materials can sample them. Report package size, upload bytes and peak staging memory. Stream one level at a time. Keep the source artwork at its existing resolution and precision.
+5. Declare source images, packing rules, tool version and material metadata as build inputs. A stone edit must rebuild its chain and affected page and bundle. A changed placement must also invalidate dependent UV mappings. A second identical build should do no work.
+
+## Engine implementation
+
+| Area | Proposed change |
+|---|---|
+| Asset reader and texture owner | Validate level bounds, sizes and page layout before upload. Extend the texture interface to upload a specified mip level and expose the resident maximum. Allocate lower levels only for eligible pages on supported backends. On partial upload or allocation failure, release incomplete resources and use the base page. Start in the [renderer interface](../../wfsource/source/gfx/renderer_backend.hp) and [PixelMap](../../wfsource/source/gfx/pixelmap.cc). |
+| Material and batching | Select a base-only or mip sampler from the material policy and resident levels. Include sampling policy in the batch key so mixed indexed, opaque and UI draws receive the right sampler. Cache sampler state and keep the existing magnification filter. Inspect the [material path](../../wfsource/source/gfx/material.cc). |
+| Live level setting | Expose **Mipmapping** in Gompa Level Settings. Off selects the base sampler. On requests the validated chain for eligible materials. Apply changes at a frame boundary and reset the request on level exit. Replace the spike’s global mailbox 235 and texture-size heuristic with this explicit contract. Compare cold starts separately because a live toggle may retain allocated levels. |
+| Updates and restoration | Track which region each dynamic upload touches. Dynamic materials, fonts, UI, alpha cutouts and per-actor palette lookups use their existing base sampling. An update overlapping a mip-enabled region must switch that material to base sampling before its next draw. Restore eligible static levels from the bundle after context loss, replay dynamic updates through their existing path and discard texture state on unload. |
+| Backend rollout | Implement uploads, a maximum mip level and trilinear minification in [modern GL](../../wfsource/source/gfx/glpipeline/backend_modern.cc). Verify Android GLES on cast1, cast2, Pixel and tablet, then desktop GL. Implement the same contract with Metal texture levels and sampler LOD limits and verify on Apple hardware before enabling it there. Backends without verified support load level zero. Inspect the [Metal backend](../../wfsource/source/gfx/metal/backend_metal.mm). |
+
+## Verification and release decision
+
+1. **Check the packed data.** Use contrasting neighbouring tiles and a repeating asymmetric edge pattern. Inspect every retained level and film a slow oblique camera sweep through the transitions. Look for foreign colours, seams, shimmer and loss of close-up detail. Include flags, dancer palettes, clock text and a dynamic upload in the same scene to catch sampling state leaking across draws.
+2. **Measure on cast1.** Freeze a release APK and run it through the coordinator. Use the same settings, resolution and camera start for off/on/off. Warm up for 20 seconds and measure the Still view for 30 seconds, then replay at least one complete Journey loop per condition. Repeat the sequence to establish run-to-run variation. Collect presentation timestamps without screenshots during timing. Report mean presented FPS, worst five-second window, refresh-interval histogram and capture gaps. Identify the view for each repeatable dip. Report stage timings in scanlines where available.
+3. **Exercise the lifetime of the resources.** Record engine-arena high-water mark, GPU-accounted memory and system headroom at load, after warmup and across screensaver rotation, suspend/resume and context recreation. Require successful restoration of textures and palettes, stable memory across rotations and successful loading within cast1’s 64 MB arena. Save raw captures and APK hashes beside the investigation.
+4. **Use mipmapping by default.** Default the Gompa setting to on for eligible textures on supported backends, with an off option for comparisons. Verify visual quality, memory and the FPS benefit in a release build. Judge the **30 FPS Journey** separately. On cast1’s 59.94 Hz display the target is one presented frame every two refreshes (29.97 FPS). Publish the weakest five-second window and missed refreshes alongside the mean. If sections still fall short, keep their camera locations in the FPS investigation for the next profiling pass.
+5. **Expand by evidence.** Use Advent’s existing stone-front setting for the second scene. Compare textured walls with mipmaps off/on and the existing untextured baseline. Decide Advent’s default from its own results. Document the authoring fields, build dependencies and platform results in the level HOWTO. If a rollout regresses, select base sampling for that level or backend and omit its optional mip payload on the next build.
