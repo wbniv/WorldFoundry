@@ -5,6 +5,7 @@
 #include <game/plant_ui.h>
 #include <game/runtime_property_ui.h>
 #include <game/level_menu.h>
+#include <game/loading_events.h>
 //=============================================================================
 // gfx/gl/display.cc: display hardware abstraction class, windows openGL specific code
 // Copyright ( c ) 1997,1998,1999,2000,2001,2002 World Foundry Group  
@@ -1342,6 +1343,8 @@ Display::PageFlip()
     // the v2 main-loop callback return). glFlush() above is sufficient.
 #elif defined(__LINUX__)
     {wflifetime::Scope driver(0);glXSwapBuffers(halDisplay.mainDisplay, halDisplay.win);}
+    // GLX exposes swap submission, not a scanout-completion signal.
+    wfloading::swapped(true);
     AssertGLOK();
          // glFinish();
 #else

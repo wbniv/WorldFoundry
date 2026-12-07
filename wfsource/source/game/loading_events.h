@@ -1,5 +1,7 @@
 #pragma once
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 
 // Callbacks run on the engine/render thread. Hosts must marshal UI work.
 struct WFLoadingHooks {
@@ -14,9 +16,9 @@ struct State { WFLoadingHooks hooks{}; std::uint64_t generation=0; bool active=f
 inline State& state() { static State s; return s; }
 inline void cancel() { auto& s=state(); if (s.active && s.hooks.cancelled) s.hooks.cancelled(s.hooks.context,s.generation); s.active=s.ready=s.rendered=false; }
 inline void setHooks(const WFLoadingHooks* hooks) { cancel(); state().hooks=hooks ? *hooks : WFLoadingHooks{}; }
-inline void begin(int level) { cancel(); auto& s=state(); ++s.generation; s.active=true; if(s.hooks.started) s.hooks.started(s.hooks.context,level,s.generation); }
+inline void begin(int level) { cancel(); auto& s=state(); ++s.generation; s.active=true; if(std::getenv("WF_LOADING_TRACE")) std::fprintf(stderr,"loading-trace: start level=%d generation=%llu\n",level,(unsigned long long)s.generation); if(s.hooks.started) s.hooks.started(s.hooks.context,level,s.generation); }
 inline void progress(std::uint64_t done,std::uint64_t total) { auto& s=state(); if(s.active && s.hooks.progress) s.hooks.progress(s.hooks.context,s.generation,done,total); }
 inline void ready() { if(state().active) state().ready=true; }
 inline void rendered() { auto& s=state(); if(s.active && s.ready) s.rendered=true; }
-inline void swapped(bool success) { auto& s=state(); if(!s.active || !s.rendered) return; s.rendered=false; if(success) { s.active=false; if(s.hooks.presented) s.hooks.presented(s.hooks.context,s.generation); } }
+inline void swapped(bool success) { auto& s=state(); if(!s.active || !s.rendered) return; s.rendered=false; if(success) { s.active=false; if(std::getenv("WF_LOADING_TRACE")) std::fprintf(stderr,"loading-trace: presented generation=%llu\n",(unsigned long long)s.generation); if(s.hooks.presented) s.hooks.presented(s.hooks.context,s.generation); } }
 }

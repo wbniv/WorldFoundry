@@ -44,6 +44,7 @@
 #include <gfx/renderer_backend.hp>
 #include <gfx/authored_view.hp>
 #include <game/bitmap_text.hp>
+#include <game/loading_events.h>
 #include <hal/phonepad/phonepad_overlay.h>
 #include <gfx/pixelmap.hp>
 #include <gfx/metal/metal_offscreen.h>
@@ -1387,7 +1388,7 @@ bool BeginFrameToLayer(void* caMetalLayer, int width, int height)
 
 void EndFrameToLayer()
 {
-    if (!sOffscreen.enc) return;
+    if (!sOffscreen.enc) { wfloading::swapped(false); return; }
 
     [sOffscreen.enc endEncoding];
     sMetalBackend.ClearCurrentEncoder();
@@ -1416,6 +1417,8 @@ void EndFrameToLayer()
     [sOffscreen.cmd presentDrawable:sDrawable];
     [sOffscreen.cmd commit];
     [sOffscreen.cmd waitUntilCompleted];
+    // GPU command completion is not physical display scanout confirmation.
+    wfloading::swapped(sOffscreen.cmd.status == MTLCommandBufferStatusCompleted);
     ++sPresentedCount;
 
 #if !__has_feature(objc_arc)
@@ -1546,7 +1549,7 @@ bool BeginFrameToLayer(void* caMetalLayer, int /*width*/, int /*height*/)
 
 void EndFrameToLayer()
 {
-    if (!sIosEnc) return;
+    if (!sIosEnc) { wfloading::swapped(false); return; }
     [sIosEnc endEncoding];
     sMetalBackend.ClearCurrentEncoder();
     [sIosCmd presentDrawable:sIosDrawable];
@@ -1554,6 +1557,7 @@ void EndFrameToLayer()
     // The backend reuses one vertex buffer per frame (see Flush), so the GPU
     // must finish before the next frame's batch overwrites it — same as macOS.
     [sIosCmd waitUntilCompleted];
+    wfloading::swapped(sIosCmd.status == MTLCommandBufferStatusCompleted);
     if (++sIosPresented == 1 || sIosPresented % 600 == 0)
         NSLog(@"wf_game: presented=%lu rendered=%lu triangles_last=%lu",
               sIosPresented, sMetalBackend.RenderedFrames(),

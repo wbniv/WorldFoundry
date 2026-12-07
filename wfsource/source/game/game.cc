@@ -747,8 +747,9 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 			RendererBackendGet().DrawOverlay(_fpsOverlay.Rects(), count, w, h);
 			wfui::Draw(_fpsOverlay.Glyphs(), w, h);
 		}
+		// Metal presents in RenderEnd; GL presents later at PageFlip.
+		wfloading::rendered();
 		_display->RenderEnd();
-		if (do_swap) wfloading::rendered();
 	}
 #if DO_ASSERTIONS
 	else if(_curLevel->camera())
