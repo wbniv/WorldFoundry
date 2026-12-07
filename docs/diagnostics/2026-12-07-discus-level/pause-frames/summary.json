@@ -1,0 +1,23 @@
+{
+  "snapshots": {
+    "palette-restored": {
+      "parts": 16,
+      "expected": 16,
+      "missing": [],
+      "bytes": 21437
+    },
+    "restored-scene": {
+      "parts": 16,
+      "expected": 16,
+      "missing": [],
+      "bytes": 20988
+    },
+    "settings-open": {
+      "parts": 20,
+      "expected": 20,
+      "missing": [],
+      "bytes": 25672
+    }
+  },
+  "errors": []
+}

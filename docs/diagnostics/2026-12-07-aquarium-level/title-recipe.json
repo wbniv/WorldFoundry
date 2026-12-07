@@ -1,0 +1,17 @@
+{
+  "workflow": "variant-benchmark",
+  "app": "aquarium",
+  "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-row-title-only.apk",
+  "restore_apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-first-level-baseline.apk",
+  "duration": 15,
+  "warmup": 1,
+  "runs": 1,
+  "trace": "idle",
+  "panel": "require-hidden",
+  "variants": [
+    {
+      "label": "title-check",
+      "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-row-title-only.apk"
+    }
+  ]
+}

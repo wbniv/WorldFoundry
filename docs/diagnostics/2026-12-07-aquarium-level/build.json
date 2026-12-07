@@ -1,0 +1,32 @@
+{
+  "screensaver_sha256": "fd5962b97fd122c7c0ab1063fabbceb4c53ac980be15a96be45b70ed701579f4",
+  "mesh_count": 20,
+  "mesh_image_refs": {},
+  "room_asset_slots": 1,
+  "room_asset_bytes_per_slot": 3000000,
+  "permanent_page": [
+    4,
+    16
+  ],
+  "permanent_page_bpp": 16,
+  "room_page": [
+    0,
+    0
+  ],
+  "apk_sha256": "a43b21373ab7a65ff63d385b342a47c0921b55915bb7c23906069788d166f65b",
+  "title_manifest_entries": 12,
+  "title_first_label": "Clownfish & Sea Anemone",
+  "presented_bundle_assets": [
+    "cd.iff",
+    "menu-cd.iff"
+  ],
+  "native_from": "sea-stars-mip-nav-fixed.apk",
+  "launcher_candidate_embedded_sha256": "fd5962b97fd122c7c0ab1063fabbceb4c53ac980be15a96be45b70ed701579f4",
+  "mesh_scan_source": "asset.inc entries from fresh screensaver cook",
+  "title_manifest_sha256": "bf52f983ee03b816c02e3c1e6b3378b14f35b95321f6e52f0ef82cee2854e613",
+  "title_apk_sha256": "bdbe309fbd9582f12a67a867a7c610073a9caa5108c902558a7ffce65008de3a",
+  "title_menu_uses_shell_menu": true,
+  "title_first_level_matches_candidate": true,
+  "title_loading_artwork": null,
+  "title_loading_artwork_reason": "no loading/aquarium.png in diagnostic APK; generic text and progress fallback"
+}

@@ -1,0 +1,382 @@
+{
+  "before": {
+    "frame": 490,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "none",
+      "mode": "game",
+      "paused": false,
+      "session": 0,
+      "simulation_delta": 0.0165252685546875,
+      "simulation_time": 10.11035442352295,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "hardware-sampled-at-level-update",
+      "received": 0,
+      "route": "game",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 531716958975,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        -3.277362823486328,
+        0.6583747267723083,
+        1.9707748889923096
+      ],
+      "velocity": [
+        2.537052869796753,
+        0.023477649316191673,
+        -1.2274290323257446
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 33,
+      "fields": [
+        {
+          "committed": "1",
+          "field": 129,
+          "id": "LevelSettings:129",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 130,
+          "id": "LevelSettings:130",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "LevelSettings:131",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "LevelSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "5846-531705916050",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        -3.277362823486328,
+        0.6583747267723083,
+        1.9707748889923096
+      ],
+      "velocity": [
+        2.537052869796753,
+        0.023477649316191673,
+        -1.2274290323257446
+      ],
+      "visible": false
+    },
+    "simulation_step": 489,
+    "v": 1
+  },
+  "paused-early": {
+    "frame": 908,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "form",
+      "mode": "game",
+      "paused": true,
+      "session": 1,
+      "simulation_delta": 0.0134735107421875,
+      "simulation_time": 14.112383842468262,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "modal-capture",
+      "received": 0,
+      "route": "form",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 531723951428,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        5.28830099105835,
+        0.6029590964317322,
+        1.6816306114196777
+      ],
+      "velocity": [
+        0.9055557250976562,
+        -1.2063770294189453,
+        0.16775639355182648
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 33,
+      "fields": [
+        {
+          "committed": "1",
+          "field": 129,
+          "id": "LevelSettings:129",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 130,
+          "id": "LevelSettings:130",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "LevelSettings:131",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "LevelSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "5846-531705916050",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        5.28830099105835,
+        0.6029590964317322,
+        1.6816306114196777
+      ],
+      "velocity": [
+        0.9055557250976562,
+        -1.2063770294189453,
+        0.16775639355182648
+      ],
+      "visible": false
+    },
+    "simulation_step": 729,
+    "v": 1
+  },
+  "paused-late": {
+    "frame": 1266,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "form",
+      "mode": "game",
+      "paused": true,
+      "session": 1,
+      "simulation_delta": 0.0134735107421875,
+      "simulation_time": 14.112383842468262,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "modal-capture",
+      "received": 0,
+      "route": "form",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 531729955448,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        5.28830099105835,
+        0.6029590964317322,
+        1.6816306114196777
+      ],
+      "velocity": [
+        0.9055557250976562,
+        -1.2063770294189453,
+        0.16775639355182648
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 33,
+      "fields": [
+        {
+          "committed": "1",
+          "field": 129,
+          "id": "LevelSettings:129",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 130,
+          "id": "LevelSettings:130",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "LevelSettings:131",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "LevelSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "5846-531705916050",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        5.28830099105835,
+        0.6029590964317322,
+        1.6816306114196777
+      ],
+      "velocity": [
+        0.9055557250976562,
+        -1.2063770294189453,
+        0.16775639355182648
+      ],
+      "visible": false
+    },
+    "simulation_step": 729,
+    "v": 1
+  },
+  "resumed": {
+    "frame": 1710,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "none",
+      "mode": "game",
+      "paused": false,
+      "session": 0,
+      "simulation_delta": 0.01800537109375,
+      "simulation_time": 16.493976593017578,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "hardware-sampled-at-level-update",
+      "received": 0,
+      "route": "game",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 531737463674,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        0.0016097277402877808,
+        -0.6675629019737244,
+        3.3238749504089355
+      ],
+      "velocity": [
+        -2.6495144367218018,
+        2.0214190499245888e-06,
+        -0.00861357431858778
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 33,
+      "fields": [
+        {
+          "committed": "0",
+          "field": 129,
+          "id": "LevelSettings:129",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 130,
+          "id": "LevelSettings:130",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "LevelSettings:131",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 1,
+      "schema": "LevelSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "5846-531705916050",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        0.0016097277402877808,
+        -0.6675629019737244,
+        3.3238749504089355
+      ],
+      "velocity": [
+        -2.6495144367218018,
+        2.0214190499245888e-06,
+        -0.00861357431858778
+      ],
+      "visible": false
+    },
+    "simulation_step": 871,
+    "v": 1
+  }
+}

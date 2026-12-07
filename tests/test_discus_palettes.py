@@ -113,7 +113,7 @@ def test_discus_standalone_contains_palette_and_settings():
 
 def test_cooked_atlas_preserves_every_index():
     master = Image.open(palettes.ASSET / 'wild-brown.png').resize((512, 512), Image.Resampling.NEAREST)
-    tga = (ROOT / 'wflevels/aquarium_discus/Room0.tga').read_bytes()
+    tga = (ROOT / 'wflevels/aquarium_discus/Perm.tga').read_bytes()
     width, height = struct.unpack_from('<HH', tga, 12)
     assert (width, height, tga[16]) == (512, 512, 16)
     pixels = struct.unpack_from('<' + str(width * height) + 'H', tga, 18)

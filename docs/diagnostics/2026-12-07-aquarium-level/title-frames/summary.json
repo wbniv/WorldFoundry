@@ -1,0 +1,23 @@
+{
+  "snapshots": {
+    "selected-scene": {
+      "parts": 16,
+      "expected": 16,
+      "missing": [],
+      "bytes": 21292
+    },
+    "title-menu-surface": {
+      "parts": 13,
+      "expected": 13,
+      "missing": [],
+      "bytes": 17277
+    },
+    "title-transition-window": {
+      "parts": 5,
+      "expected": 5,
+      "missing": [],
+      "bytes": 6228
+    }
+  },
+  "errors": []
+}

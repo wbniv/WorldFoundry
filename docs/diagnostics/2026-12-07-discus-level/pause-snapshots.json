@@ -1,0 +1,406 @@
+{
+  "before": {
+    "frame": 122,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "none",
+      "mode": "game",
+      "paused": false,
+      "session": 0,
+      "simulation_delta": 0.0349578857421875,
+      "simulation_time": 4.293795585632324,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "hardware-sampled-at-level-update",
+      "received": 0,
+      "route": "game",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 529628542815,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        3.1827921867370605,
+        0.0,
+        3.5
+      ],
+      "velocity": [
+        1.1799596548080444,
+        0.0,
+        0.0
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 50,
+      "fields": [
+        {
+          "committed": "0",
+          "field": 129,
+          "id": "DiscusSettings:129",
+          "key": "Palette"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "DiscusSettings:131",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 132,
+          "id": "DiscusSettings:132",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 133,
+          "id": "DiscusSettings:133",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "DiscusSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "627-529623468178",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        3.1827921867370605,
+        0.0,
+        3.5
+      ],
+      "velocity": [
+        1.1799596548080444,
+        0.0,
+        0.0
+      ],
+      "visible": false
+    },
+    "simulation_step": 121,
+    "v": 1
+  },
+  "paused-early": {
+    "frame": 359,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "form",
+      "mode": "game",
+      "paused": true,
+      "session": 1,
+      "simulation_delta": 0.033782958984375,
+      "simulation_time": 8.277728080749512,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "modal-capture",
+      "received": 0,
+      "route": "form",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 529635554807,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        3.7295846939086914,
+        0.0,
+        3.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 50,
+      "fields": [
+        {
+          "committed": "0",
+          "field": 129,
+          "id": "DiscusSettings:129",
+          "key": "Palette"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "DiscusSettings:131",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 132,
+          "id": "DiscusSettings:132",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 133,
+          "id": "DiscusSettings:133",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "DiscusSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "627-529623468178",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        3.7295846939086914,
+        0.0,
+        3.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": false
+    },
+    "simulation_step": 238,
+    "v": 1
+  },
+  "paused-late": {
+    "frame": 597,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "form",
+      "mode": "game",
+      "paused": true,
+      "session": 1,
+      "simulation_delta": 0.033782958984375,
+      "simulation_time": 8.277728080749512,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "modal-capture",
+      "received": 0,
+      "route": "form",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 529641510794,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        3.7295846939086914,
+        0.0,
+        3.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 50,
+      "fields": [
+        {
+          "committed": "0",
+          "field": 129,
+          "id": "DiscusSettings:129",
+          "key": "Palette"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "DiscusSettings:131",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 132,
+          "id": "DiscusSettings:132",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 133,
+          "id": "DiscusSettings:133",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "DiscusSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "627-529623468178",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        3.7295846939086914,
+        0.0,
+        3.5
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visible": false
+    },
+    "simulation_step": 238,
+    "v": 1
+  },
+  "resumed": {
+    "frame": 897,
+    "game": {
+      "cursor": -1,
+      "focus": true,
+      "level": 0,
+      "modal": "none",
+      "mode": "game",
+      "paused": false,
+      "session": 0,
+      "simulation_delta": 0.0346527099609375,
+      "simulation_time": 11.644885063171387,
+      "suspended": false
+    },
+    "input": {
+      "consumed": 0,
+      "gap": false,
+      "held": 0,
+      "history": [],
+      "last_press": 0,
+      "last_release": 0,
+      "oldest_receipt": 1,
+      "reason": "hardware-sampled-at-level-update",
+      "received": 0,
+      "route": "game",
+      "routed": 0,
+      "sources": {}
+    },
+    "level_generation": 1,
+    "monotonic_us": 529650039301,
+    "op": "snapshot",
+    "player": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        0.9051335453987122,
+        0.2990351617336273,
+        3.5
+      ],
+      "velocity": [
+        -1.3087245225906372,
+        4.992387516722374e-07,
+        0.0
+      ],
+      "visible": false
+    },
+    "properties": {
+      "actor": 50,
+      "fields": [
+        {
+          "committed": "0",
+          "field": 129,
+          "id": "DiscusSettings:129",
+          "key": "Palette"
+        },
+        {
+          "committed": "1",
+          "field": 131,
+          "id": "DiscusSettings:131",
+          "key": "Show framerate"
+        },
+        {
+          "committed": "0",
+          "field": 132,
+          "id": "DiscusSettings:132",
+          "key": "Maximum surface height"
+        },
+        {
+          "committed": "1",
+          "field": 133,
+          "id": "DiscusSettings:133",
+          "key": "Mipmapping"
+        }
+      ],
+      "generation": 1,
+      "revision": 0,
+      "schema": "DiscusSettings",
+      "truncated": false
+    },
+    "request": 1,
+    "run": "627-529623468178",
+    "selected": {
+      "active": true,
+      "actor": 8,
+      "generation": 6,
+      "position": [
+        0.9051335453987122,
+        0.2990351617336273,
+        3.5
+      ],
+      "velocity": [
+        -1.3087245225906372,
+        4.992387516722374e-07,
+        0.0
+      ],
+      "visible": false
+    },
+    "simulation_step": 334,
+    "v": 1
+  }
+}

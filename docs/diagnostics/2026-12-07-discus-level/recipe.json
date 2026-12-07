@@ -1,0 +1,17 @@
+{
+  "workflow": "variant-benchmark",
+  "app": "aquarium",
+  "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/discus-row-diag.apk",
+  "restore_apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-first-level-baseline.apk",
+  "duration": 30,
+  "warmup": 65,
+  "runs": 1,
+  "trace": "idle",
+  "panel": "require-hidden",
+  "variants": [
+    {
+      "label": "discus",
+      "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/discus-row-diag.apk"
+    }
+  ]
+}

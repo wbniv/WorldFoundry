@@ -1,0 +1,36 @@
+{
+  "apk_sha256": "3b5b3b40d1d20cc10cb9e8adec2c66acc95183b7aecf78988047aa118560c681",
+  "native_sha256": "a8342b5e15e01a852b96844e29412faaf80db33e0832458cb78572ac60be9c3e",
+  "screensaver_level_sha256": "8329c97cea11fcff75733c5502b893f1cec781f3465aaedda64782ccf1f28b00",
+  "rooms": 1,
+  "room_asset_slots": 1,
+  "room_asset_bytes_per_slot": 20000000,
+  "permanent_tga_size": [
+    512,
+    512
+  ],
+  "permanent_tga_bit_depth": 16,
+  "room_page_size": [
+    0,
+    0
+  ],
+  "fish_texture_size": [
+    512,
+    512
+  ],
+  "fish_alpha_counts": {
+    "255": 262144
+  },
+  "fish_indexed_palette": true,
+  "fps_default_exported": true,
+  "pause_apk_sha256": "edc2bf964ef665db580c2965569153caaaf8398aabadb30810daa918fdf0ed4e",
+  "fish_atlas_indices_exact": true,
+  "indexed_palette_variant_count": 12,
+  "mip_eligible": false,
+  "mip_reason": "palette indices are not colours; the renderer disables mip sampling for indexed-palette materials",
+  "permanent_page_encoded_bytes": 524288,
+  "room_tga_dimensions": [
+    0,
+    0
+  ]
+}

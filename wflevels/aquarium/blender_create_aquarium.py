@@ -866,6 +866,7 @@ if TANK == 'discus':
     settings['wf_schema_path'] = os.path.join(REPO, 'wfsource/source/oas/discussettings.oad')
     settings['wf_Model Type'] = 'None'
     settings['wf_Mass'] = 0.0
+    settings['wf_Show framerate'] = 1
     settings.location = director.location
 elif TANK in ('', 'clownfish', 'tiger_barbs'):
     settings = bpy.data.objects.new('LevelSettings', None)
@@ -1078,9 +1079,7 @@ if LEVEL_NAME != 'aquarium':                     # its own wrapper; the whole di
         txt = src.read().replace('"../aquarium.iff"', f'"../{LEVEL_NAME}.iff"')
         if LEVEL_NAME == 'aquarium_discus':
             # Thirty deformed discus meshes need additional room asset memory.
-            # This tank has one room, so allocate one room slot rather than the default nine.
             txt = txt.replace("'ROOM' 3000000l", "'ROOM' 20000000l")
-            txt = txt.replace("'FLAG' 1l 1l", "'FLAG' 1l 1l\n        'SLOT' 1l")
         dst.write(txt)
     if not PLAYER_SCHOOL:
       with open(os.path.join(OUT_DIR, '.gitignore'), 'w') as f:

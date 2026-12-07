@@ -1,16 +1,41 @@
 | Date | Change |
 |------|--------|
+| [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/62ec9a29a) | Verify Aquarium levels and fix settings navigation |
+| [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/a0cb949dc) | Audit Aquarium levels and enable FPS settings |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/cefd4b323) | Audit Aquarium levels and enable FPS settings |
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/9a5cf10ef) | Resume Gompa shows after settings and restore clock schedule |
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/b7620040b) | Add settings pause and mipmapping sweep groundwork |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/cd23c6b87) | Production mipmapping plan: draw IFF layouts as nested-box diagrams |
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/5d2c651b9) | Add Textile-packed mipmaps and measure cast1 memory |
 
 <!--history-meta v1
+62ec9a29a	author	Will Norris
+62ec9a29a	added	38
+62ec9a29a	deleted	32
+62ec9a29a	files	1
+a0cb949dc	author	Will Norris
+a0cb949dc	added	43
+a0cb949dc	deleted	0
+a0cb949dc	files	1
 cefd4b323	author	Will Norris
 cefd4b323	added	50
 cefd4b323	deleted	1
 cefd4b323	files	1
+9a5cf10ef	author	Will Norris
+9a5cf10ef	added	1
+9a5cf10ef	deleted	1
+9a5cf10ef	files	1
+b7620040b	author	Will Norris
+b7620040b	added	45
+b7620040b	deleted	1
+b7620040b	files	1
 cd23c6b87	author	Will Norris
 cd23c6b87	added	245
 cd23c6b87	deleted	0
 cd23c6b87	files	1
 cd23c6b87	body	Commits the plan as written so far by the mipmapping session (untracked until\nnow) with its two IFF layout fences switched from text to ```iff, which\nmd-to-html.sh draws via python-tui-lib's iff_svg.py. The linked diagnostics\ndirectory stays with that session.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQZ8hs4vJzdJzDg5HE
+5d2c651b9	author	Will Norris
+5d2c651b9	added	207
+5d2c651b9	deleted	0
+5d2c651b9	files	1
 -->
