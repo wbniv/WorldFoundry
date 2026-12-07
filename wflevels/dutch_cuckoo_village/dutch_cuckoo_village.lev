@@ -293,7 +293,7 @@
 		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'STR' { 'NAME' "Script" } { 'STR' ": cv@ read-mailbox ; : cv! write-mailbox ;\n: cv-sod 600 ;\n: cv-hr 601 ;\n: cv-mi 602 ;\n: cv-sc 603 ;\n: cv-tm 604 ;\n: cv-i 605 ;\n: cv-hx 606 ;\n: cv-f 607 ;\n: cv-bow 608 ;\n: cv-s 609 ;\n: cv-w 610 ;\n: cv-ent 611 ;\n: cv-th 612 ;\n: cv-lx 613 ;\n: cv-ly 614 ;\n: cv-cl 615 ;\n: cv-hop 616 ;\n: cv-vx 617 ;\n: cv-vy 618 ;\n: cv-n 619 ;\n: cv-o 620 ;\n: cv-bob 621 ;\n: cv-k 622 ;\n: cv-on 623 ;\n: cv-lap 624 ;\n: cv-hold 625 ;\n: cv-u 626 ;\n: cv-bb 627 ;\n: cv-phi 628 ;\n: cv-r 629 ;\n: cv-h 630 ;\n: cv-day 631 ;\n: cv-doy 632 ;\n: cv-at 633 ;\n: cv-fp 634 ;\n: cv-fx 635 ;\n: cv-fl 636 ;\n: cv-light 637 ;\n: cv-warm 638 ;\n: cv-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;\n: cv-frac dup floor - ;\n: cv-mod ( a b -- r ) over over / floor * - ;\n: cv-sin sin-rev ; : cv-cos cos-rev ;\n: cv-wx ( v actor -- ) INDEXOF_X_POS swap write-actor-mailbox ;\n: cv-wy ( v actor -- ) INDEXOF_Y_POS swap write-actor-mailbox ;\n: cv-wz ( v actor -- ) INDEXOF_Z_POS swap write-actor-mailbox ;\n: cv-wa ( v actor -- ) INDEXOF_ROTATION_A swap write-actor-mailbox ;\n: cv-wb ( v actor -- ) INDEXOF_ROTATION_B swap write-actor-mailbox ;\n: cv-wc ( v actor -- ) INDEXOF_ROTATION_C swap write-actor-mailbox ;\n: cv-ai cv-at cv@ ;\n: cv-sgn 1 ;\n: quay-still 11 129 property@ if else drop 0 then ;\n: quay-lights 11 130 property@ if else drop 1 then ;\n: cv-hands\n  cv-mi cv@ cv-sc cv@ 60 / + 60 / cv-sgn * 22 cv-wb\n  cv-hr cv@ 12 cv-mod cv-mi cv@ 60 / + cv-sc cv@ 3600 / + 12 / cv-sgn * 21 cv-wb ;\n: cv-calc\n  cv-i cv@ 0.58 * 0.87 - cv-hx cv!\n  0 cv-f cv!  0 cv-bow cv!\n  cv-i cv@ 3 < if\n    cv-tm cv@ 900 cv-i cv@ 1 + * - cv-s cv!\n    cv-s cv@ 0 >= cv-s cv@ 8 < & if\n      cv-s cv@ 1.5 / cv-sm  1 cv-s cv@ 6 - 1.5 / cv-sm -  *  cv-f cv!\n      cv-s cv@ 2 - 3 / 0 max 1 min .5 * cv-sin 0.06944444 * cv-bow cv!\n    then\n  then\n  0 cv-w cv!  0 cv-lx cv!  0 cv-ly cv!  0 cv-cl cv!  0 cv-hop cv!\n  cv-tm cv@ 24 < if\n    cv-hx cv@ 1.15 / asin-rev .75 + cv-tm cv@ 3 - 0 max 18 min 0.11111111 * cv-sgn * + cv-th cv!\n    cv-i cv@ 3 = if 0 else cv-i cv@ 0.5 * 2 + then cv-ent cv!\n    cv-tm cv@ cv-ent cv@ - 2 / cv-sm  1 cv-tm cv@ 20 - 3.5 / cv-sm - * cv-w cv!\n    cv-th cv@ cv-cos 1.15 * 0 + cv-lx cv!\n    cv-th cv@ cv-sin 0.18 * 1.45 - cv-ly cv!\n    cv-th cv@ cv-sin 1.15 * negate cv-sgn * cv-vx cv!\n    cv-th cv@ cv-cos 0.18 * cv-sgn * cv-vy cv!\n    cv-vx cv@ cv-vy cv@ negate atan2-rev cv-cl cv!\n    cv-th cv@ 6 * cv-sin dup * .03 * cv-hop cv!\n  then ;\n: cv-put\n  cv-hx cv@ 1 cv-w cv@ - * cv-lx cv@ cv-w cv@ * + cv-ai cv-wx\n  1.61 negate 0.08 cv-f cv@ * - 1 cv-w cv@ - * cv-ly cv@ cv-w cv@ * + cv-ai cv-wy\n  2.6888 cv-f cv@ .5 * cv-sin .05 * + cv-w cv@ cv-hop cv@ * + cv-ai cv-wz\n  cv-bow cv@ 1 cv-w cv@ - * cv-ai cv-wa\n  cv-w cv@ cv-cl cv@ * cv-ai cv-wc ;\n: cv-figs  0 cv-i cv!  begin  cv-calc  23 cv-i cv@ + cv-at cv!  cv-put  cv-i cv@ 1 + dup cv-i cv! 4 =  until ;\n: cv-bird\n  cv-hr cv@ 12 cv-mod dup 0 = if drop 12 then cv-n cv!\n  0 cv-o cv!  0 cv-bob cv!\n  cv-tm cv@ 24 < if\n    cv-tm cv@ 0.2 - 0.6 / cv-sm  1 cv-tm cv@ cv-n cv@ 1 - 1.4 * 2 + - 0.6 / cv-sm - * cv-o cv!\n    cv-tm cv@ 1 - cv-k cv!\n    cv-k cv@ 0 >= cv-k cv@ cv-n cv@ 1.4 * < & if\n      cv-k cv@ 1.4 cv-mod 1.4 / .45 / 0 max 1 min .5 * cv-sin cv-bob cv!\n    then\n  then\n  0 cv-on cv!  cv-o cv@ .02 > if 1 cv-on cv! then  cv-on cv@ 213 cv!\n  1.27 negate 0.05 cv-bob cv@ * - 28 cv-wy\n  4.7888 .04 cv-bob cv@ * + 28 cv-wz\n  cv-bob cv@ .06 * 28 cv-wa ;\n: quay-leg-0\n -4.625 cv-u cv@ * 8.425 + cv-u cv@ * -4.8 + cv-u cv@ * -2.3 + dup 5 cv-wx 7 cv-wx\n -5.125 cv-u cv@ * 7.375 + cv-u cv@ * 3.95 + cv-u cv@ * -10.3 + dup 5 cv-wy 7 cv-wy\n 3.6 cv-u cv@ * -4.15 + cv-u cv@ * -2.7 + cv-u cv@ * 6.15 + dup 5 cv-wz 7 cv-wz\n -0.1 cv-u cv@ * -0.1 + cv-u cv@ * -1.7 + cv-u cv@ * -2.15 + 6 cv-wx\n 0.55 cv-u cv@ * -0.125 + cv-u cv@ * -0.625 + cv-u cv@ * -0.8 + 6 cv-wy\n 1.675 cv-u cv@ * -2.45 + cv-u cv@ * -0.525 + cv-u cv@ * 2.25 + 6 cv-wz\n;\n: quay-leg-1\n 1.885 cv-u cv@ * -2.71 + cv-u cv@ * -1.825 + cv-u cv@ * -3.3 + dup 5 cv-wx 7 cv-wx\n 5.225 cv-u cv@ * -8.1 + cv-u cv@ * 3.325 + cv-u cv@ * -4.1 + dup 5 cv-wy 7 cv-wy\n -4.95 cv-u cv@ * 8 + cv-u cv@ * -0.2 + cv-u cv@ * 2.9 + dup 5 cv-wz 7 cv-wz\n 1.425 cv-u cv@ * -1.725 + cv-u cv@ * -2.2 + cv-u cv@ * -4.05 + 6 cv-wx\n 0.1 cv-u cv@ * 0.875 + cv-u cv@ * 0.775 + cv-u cv@ * -1 + 6 cv-wy\n -1.385 cv-u cv@ * 2.285 + cv-u cv@ * -0.4 + cv-u cv@ * 0.95 + 6 cv-wz\n;\n: quay-leg-2\n -0.695 cv-u cv@ * 1.755 + cv-u cv@ * -1.59 + cv-u cv@ * -5.95 + dup 5 cv-wx 7 cv-wx\n -3.95 cv-u cv@ * 6.3 + cv-u cv@ * 2.8 + cv-u cv@ * -3.65 + dup 5 cv-wy 7 cv-wy\n 2.25 cv-u cv@ * -4.15 + cv-u cv@ * 0.95 + cv-u cv@ * 5.75 + dup 5 cv-wz 7 cv-wz\n 0.64 cv-u cv@ * 0.485 + cv-u cv@ * -1.375 + cv-u cv@ * -6.55 + 6 cv-wx\n -3.025 cv-u cv@ * 4.1 + cv-u cv@ * 2.825 + cv-u cv@ * 0.75 + 6 cv-wy\n 0.805 cv-u cv@ * -1.29 + cv-u cv@ * 0.015 + cv-u cv@ * 1.45 + 6 cv-wz\n;\n: quay-leg-3\n 1.6 cv-u cv@ * -1.235 + cv-u cv@ * -0.165 + cv-u cv@ * -6.48 + dup 5 cv-wx 7 cv-wx\n 0.27 cv-u cv@ * -1.87 + cv-u cv@ * 3.55 + cv-u cv@ * 1.5 + dup 5 cv-wy 7 cv-wy\n -0.7 cv-u cv@ * 1.05 + cv-u cv@ * -0.6 + cv-u cv@ * 4.8 + dup 5 cv-wz 7 cv-wz\n -1.705 cv-u cv@ * 3.47 + cv-u cv@ * 1.515 + cv-u cv@ * -6.8 + 6 cv-wx\n 2.395 cv-u cv@ * -4.345 + cv-u cv@ * 1.95 + cv-u cv@ * 4.65 + 6 cv-wy\n -0.505 cv-u cv@ * 0.825 + cv-u cv@ * -0.15 + cv-u cv@ * 0.98 + 6 cv-wz\n;\n: quay-leg-4\n -2.355 cv-u cv@ * 4.32 + cv-u cv@ * 2.165 + cv-u cv@ * -6.28 + dup 5 cv-wx 7 cv-wx\n 1.685 cv-u cv@ * -3.015 + cv-u cv@ * 0.62 + cv-u cv@ * 3.45 + dup 5 cv-wy 7 cv-wy\n 1.125 cv-u cv@ * -1.475 + cv-u cv@ * -0.6 + cv-u cv@ * 4.55 + dup 5 cv-wz 7 cv-wz\n 0.27 cv-u cv@ * -0.21 + cv-u cv@ * 3.34 + cv-u cv@ * -3.52 + 6 cv-wx\n -1.52 cv-u cv@ * 1.965 + cv-u cv@ * 0.445 + cv-u cv@ * 4.65 + 6 cv-wy\n 0.37 cv-u cv@ * -0.555 + cv-u cv@ * -0.015 + cv-u cv@ * 1.15 + 6 cv-wz\n;\n: quay-leg-5\n 1.74 cv-u cv@ * -2.13 + cv-u cv@ * 3.74 + cv-u cv@ * -2.15 + dup 5 cv-wx 7 cv-wx\n 0.405 cv-u cv@ * -0.05 + cv-u cv@ * -0.355 + cv-u cv@ * 2.74 + dup 5 cv-wy 7 cv-wy\n -0.55 cv-u cv@ * 1.325 + cv-u cv@ * -0.175 + cv-u cv@ * 3.6 + dup 5 cv-wz 7 cv-wz\n -0.48 cv-u cv@ * 0.81 + cv-u cv@ * 3.73 + cv-u cv@ * -0.12 + 6 cv-wx\n -0.135 cv-u cv@ * -0.94 + cv-u cv@ * -0.185 + cv-u cv@ * 5.54 + 6 cv-wy\n -0.255 cv-u cv@ * 0.44 + cv-u cv@ * -0.015 + cv-u cv@ * 0.95 + 6 cv-wz\n;\n: quay-leg-6\n -4.265 cv-u cv@ * 5.615 + cv-u cv@ * 4.7 + cv-u cv@ * 1.2 + dup 5 cv-wx 7 cv-wx\n -4.31 cv-u cv@ * 5.07 + cv-u cv@ * 0.76 + cv-u cv@ * 2.74 + dup 5 cv-wy 7 cv-wy\n -0.725 cv-u cv@ * 0.95 + cv-u cv@ * 0.825 + cv-u cv@ * 4.2 + dup 5 cv-wz 7 cv-wz\n -0.93 cv-u cv@ * 0.78 + cv-u cv@ * 3.91 + cv-u cv@ * 3.94 + 6 cv-wx\n 3.4 cv-u cv@ * -4.61 + cv-u cv@ * -2.47 + cv-u cv@ * 4.28 + 6 cv-wy\n 0.295 cv-u cv@ * -0.365 + cv-u cv@ * 0.1 + cv-u cv@ * 1.12 + 6 cv-wz\n;\n: quay-leg-7\n 5.32 cv-u cv@ * -8.235 + cv-u cv@ * 3.135 + cv-u cv@ * 7.25 + dup 5 cv-wx 7 cv-wx\n 4.34 cv-u cv@ * -7.89 + cv-u cv@ * -2.03 + cv-u cv@ * 4.26 + dup 5 cv-wy 7 cv-wy\n 1.835 cv-u cv@ * -2.335 + cv-u cv@ * 0.55 + cv-u cv@ * 5.25 + dup 5 cv-wz 7 cv-wz\n -2.545 cv-u cv@ * 1.465 + cv-u cv@ * 2.68 + cv-u cv@ * 7.7 + 6 cv-wx\n -2.48 cv-u cv@ * 4.67 + cv-u cv@ * -1.49 + cv-u cv@ * 0.6 + 6 cv-wy\n -0.555 cv-u cv@ * 0.78 + cv-u cv@ * 0.255 + cv-u cv@ * 1.15 + 6 cv-wz\n;\n: quay-leg-8\n -8.02 cv-u cv@ * 10.425 + cv-u cv@ * 2.625 + cv-u cv@ * 7.47 + dup 5 cv-wx 7 cv-wx\n -2.13 cv-u cv@ * 2.92 + cv-u cv@ * -4.79 + cv-u cv@ * -1.32 + dup 5 cv-wy 7 cv-wy\n -2.555 cv-u cv@ * 3.89 + cv-u cv@ * 1.385 + cv-u cv@ * 5.3 + dup 5 cv-wz 7 cv-wz\n 4.3 cv-u cv@ * -7.925 + cv-u cv@ * -2.025 + cv-u cv@ * 9.3 + 6 cv-wx\n -0.355 cv-u cv@ * 0.065 + cv-u cv@ * 0.41 + cv-u cv@ * 1.3 + 6 cv-wy\n 0.695 cv-u cv@ * -1.025 + cv-u cv@ * 0.15 + cv-u cv@ * 1.63 + 6 cv-wz\n;\n: quay-leg-9\n 4.415 cv-u cv@ * -10.03 + cv-u cv@ * -0.585 + cv-u cv@ * 12.5 + dup 5 cv-wx 7 cv-wx\n 5.53 cv-u cv@ * -6.87 + cv-u cv@ * -5.34 + cv-u cv@ * -5.32 + dup 5 cv-wy 7 cv-wy\n 0.005 cv-u cv@ * -1.225 + cv-u cv@ * 1.5 + cv-u cv@ * 8.02 + dup 5 cv-wz 7 cv-wz\n 0.725 cv-u cv@ * -0.05 + cv-u cv@ * -4.975 + cv-u cv@ * 3.65 + 6 cv-wx\n 0.705 cv-u cv@ * -1.35 + cv-u cv@ * -0.525 + cv-u cv@ * 1.42 + 6 cv-wy\n -0.515 cv-u cv@ * 0.88 + cv-u cv@ * 0.185 + cv-u cv@ * 1.45 + 6 cv-wz\n;\n: quay-leg-10\n 5 cv-u cv@ * -6.2 + cv-u cv@ * -7.4 + cv-u cv@ * 6.3 + dup 5 cv-wx 7 cv-wx\n -1.94 cv-u cv@ * 6.13 + cv-u cv@ * -2.49 + cv-u cv@ * -12 + dup 5 cv-wy 7 cv-wy\n 0.665 cv-u cv@ * -1.88 + cv-u cv@ * -0.935 + cv-u cv@ * 8.3 + dup 5 cv-wz 7 cv-wz\n -1.6 cv-u cv@ * 3 + cv-u cv@ * -2.9 + cv-u cv@ * -0.65 + 6 cv-wx\n 0.365 cv-u cv@ * -0.305 + cv-u cv@ * -1.11 + cv-u cv@ * 0.25 + 6 cv-wy\n -0.625 cv-u cv@ * 0.475 + cv-u cv@ * 0.4 + cv-u cv@ * 2 + 6 cv-wz\n;\n: quay-camera quay-still if\n -1.6 dup 5 cv-wx 7 cv-wx\n -17.6 dup 5 cv-wy 7 cv-wy\n 14.6 dup 5 cv-wz 7 cv-wz\n -0.5 6 cv-wx\n -1.65 6 cv-wy\n 0.85 6 cv-wz\n else\n cv-mi cv@ 15 cv-mod 60 * cv-sc cv@ + cv-lap cv!\n cv-mi cv@ 15 < if 24 else 8 then cv-hold cv!\n cv-lap cv@ cv-hold cv@ - 0 max 900 cv-hold cv@ - / 4 * cv-frac\n dup .08 < if dup .08 / dup 2 swap - * * else\n dup .92 > if 1 swap - dup .08 / dup 2 swap - * * 1 swap - then then\n 11 * dup floor cv-k cv! cv-frac cv-u cv!\n cv-k cv@ 0 = if quay-leg-0 then\n cv-k cv@ 1 = if quay-leg-1 then\n cv-k cv@ 2 = if quay-leg-2 then\n cv-k cv@ 3 = if quay-leg-3 then\n cv-k cv@ 4 = if quay-leg-4 then\n cv-k cv@ 5 = if quay-leg-5 then\n cv-k cv@ 6 = if quay-leg-6 then\n cv-k cv@ 7 = if quay-leg-7 then\n cv-k cv@ 8 = if quay-leg-8 then\n cv-k cv@ 9 = if quay-leg-9 then\n cv-k cv@ 10 = if quay-leg-10 then\n then ;\n: quay-sky\n cv-hr cv@ 3600 * cv-tm cv@ + cv-s cv!\n cv-s cv@ 19800 - 3600 / cv-sm 1 cv-s cv@ 63000 - 3600 / cv-sm - * cv-f cv!\n cv-f cv@ 1 cv-f cv@ - * 4 * cv-w cv!\n cv-f cv@ 3051 131 write-actor-mailbox\n cv-w cv@ .45 * 3051 132 write-actor-mailbox\n 0.2 cv-f cv@ 0.5800 * + cv-w cv@ 0.14 * + 3048 9 write-actor-mailbox\n 0.24 cv-f cv@ 0.5200 * + cv-w cv@ 0.04 * + 3049 9 write-actor-mailbox\n 0.36 cv-f cv@ 0.3300 * + cv-w cv@ 0 * + 3050 9 write-actor-mailbox\n 0.28 cv-f cv@ 0.3600 * + cv-w cv@ 0.04 * + 3048 8 write-actor-mailbox\n 0.31 cv-f cv@ 0.3200 * + cv-w cv@ 0.01 * + 3049 8 write-actor-mailbox\n 0.42 cv-f cv@ 0.2000 * + cv-w cv@ 0 * + 3050 8 write-actor-mailbox\n cv-f cv@ .999 < if 1 else 0 then 284 cv!\n cv-f cv@ .001 > if 1 else 0 then 285 cv!\n cv-w cv@ .005 > if 1 else 0 then 286 cv! ;\n: quay-rain\n cv-sc cv@ 2 / cv-frac cv-f cv!\n cv-f cv@ 0.020833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 0.00000 >= swap 88.00000 < &\n if 1 else 0 then 230 cv!\n cv-u cv@ 9.6 * dup 0.115 * 106 cv-wx\n 9.0 swap - 106 cv-wz\n cv-f cv@ 0.104167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 4.56522 >= swap 83.43478 < &\n if 1 else 0 then 232 cv!\n cv-u cv@ 9.6 * dup 0.115 * 108 cv-wx\n 9.0 swap - 108 cv-wz\n cv-f cv@ 0.187500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 1.30435 >= swap 86.69565 < &\n if 1 else 0 then 234 cv!\n cv-u cv@ 9.6 * dup 0.115 * 110 cv-wx\n 9.0 swap - 110 cv-wz\n cv-f cv@ 0.270833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 5.86957 >= swap 82.13043 < &\n if 1 else 0 then 236 cv!\n cv-u cv@ 9.6 * dup 0.115 * 112 cv-wx\n 9.0 swap - 112 cv-wz\n cv-f cv@ 0.354167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 2.60870 >= swap 85.39130 < &\n if 1 else 0 then 238 cv!\n cv-u cv@ 9.6 * dup 0.115 * 114 cv-wx\n 9.0 swap - 114 cv-wz\n cv-f cv@ 0.437500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 7.17391 >= swap 80.82609 < &\n if 1 else 0 then 240 cv!\n cv-u cv@ 9.6 * dup 0.115 * 116 cv-wx\n 9.0 swap - 116 cv-wz\n cv-f cv@ 0.520833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 3.91304 >= swap 84.08696 < &\n if 1 else 0 then 242 cv!\n cv-u cv@ 9.6 * dup 0.115 * 118 cv-wx\n 9.0 swap - 118 cv-wz\n cv-f cv@ 0.604167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 0.65217 >= swap 87.34783 < &\n if 1 else 0 then 244 cv!\n cv-u cv@ 9.6 * dup 0.115 * 120 cv-wx\n 9.0 swap - 120 cv-wz\n cv-f cv@ 0.687500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 5.21739 >= swap 82.78261 < &\n if 1 else 0 then 246 cv!\n cv-u cv@ 9.6 * dup 0.115 * 122 cv-wx\n 9.0 swap - 122 cv-wz\n cv-f cv@ 0.770833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 1.95652 >= swap 86.04348 < &\n if 1 else 0 then 248 cv!\n cv-u cv@ 9.6 * dup 0.115 * 124 cv-wx\n 9.0 swap - 124 cv-wz\n cv-f cv@ 0.854167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 6.52174 >= swap 81.47826 < &\n if 1 else 0 then 250 cv!\n cv-u cv@ 9.6 * dup 0.115 * 126 cv-wx\n 9.0 swap - 126 cv-wz\n cv-f cv@ 0.937500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 3.26087 >= swap 84.73913 < &\n if 1 else 0 then 252 cv!\n cv-u cv@ 9.6 * dup 0.115 * 128 cv-wx\n 9.0 swap - 128 cv-wz\n cv-sc cv@ 2.5 / cv-frac cv-f cv!\n cv-f cv@ 0.062500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 2.28261 >= swap 85.21739 < &\n if 1 else 0 then 231 cv!\n cv-u cv@ 9.6 * dup 0.115 * 107 cv-wx\n 9.0 swap - 107 cv-wz\n cv-f cv@ 0.145833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 6.84783 >= swap 80.65217 < &\n if 1 else 0 then 233 cv!\n cv-u cv@ 9.6 * dup 0.115 * 109 cv-wx\n 9.0 swap - 109 cv-wz\n cv-f cv@ 0.229167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 3.58696 >= swap 83.91304 < &\n if 1 else 0 then 235 cv!\n cv-u cv@ 9.6 * dup 0.115 * 111 cv-wx\n 9.0 swap - 111 cv-wz\n cv-f cv@ 0.312500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 0.32609 >= swap 87.17391 < &\n if 1 else 0 then 237 cv!\n cv-u cv@ 9.6 * dup 0.115 * 113 cv-wx\n 9.0 swap - 113 cv-wz\n cv-f cv@ 0.395833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 4.89130 >= swap 82.60870 < &\n if 1 else 0 then 239 cv!\n cv-u cv@ 9.6 * dup 0.115 * 115 cv-wx\n 9.0 swap - 115 cv-wz\n cv-f cv@ 0.479167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 1.63043 >= swap 85.86957 < &\n if 1 else 0 then 241 cv!\n cv-u cv@ 9.6 * dup 0.115 * 117 cv-wx\n 9.0 swap - 117 cv-wz\n cv-f cv@ 0.562500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 6.19565 >= swap 81.30435 < &\n if 1 else 0 then 243 cv!\n cv-u cv@ 9.6 * dup 0.115 * 119 cv-wx\n 9.0 swap - 119 cv-wz\n cv-f cv@ 0.645833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 2.93478 >= swap 84.56522 < &\n if 1 else 0 then 245 cv!\n cv-u cv@ 9.6 * dup 0.115 * 121 cv-wx\n 9.0 swap - 121 cv-wz\n cv-f cv@ 0.729167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 7.50000 >= swap 80.00000 < &\n if 1 else 0 then 247 cv!\n cv-u cv@ 9.6 * dup 0.115 * 123 cv-wx\n 9.0 swap - 123 cv-wz\n cv-f cv@ 0.812500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 4.23913 >= swap 83.26087 < &\n if 1 else 0 then 249 cv!\n cv-u cv@ 9.6 * dup 0.115 * 125 cv-wx\n 9.0 swap - 125 cv-wz\n cv-f cv@ 0.895833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 0.97826 >= swap 86.52174 < &\n if 1 else 0 then 251 cv!\n cv-u cv@ 9.6 * dup 0.115 * 127 cv-wx\n 9.0 swap - 127 cv-wz\n cv-f cv@ 0.979167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 5.54348 >= swap 81.95652 < &\n if 1 else 0 then 253 cv!\n cv-u cv@ 9.6 * dup 0.115 * 129 cv-wx\n 9.0 swap - 129 cv-wz\n ;\n: quay-crossing\n cv-tm cv@ 4 / cv-sm 1 cv-tm cv@ 16 - 5 / cv-sm - * .216 * cv-th cv!\n cv-th cv@ dup 13 cv-wa 14 cv-wa\n cv-th cv@ cv-cos 2.65 * -4.35 + 15 cv-wy\n cv-th cv@ cv-sin 2.65 * 0.22 + 15 cv-wz\n cv-tm cv@ 4 - 12 / cv-sm .92 * cv-tm cv@ 16 - 8 / cv-sm .08 * +\n cv-hr cv@ 2 cv-mod if 1 swap - then\n 13.2 * -9.45 + dup 16 cv-wx 17 cv-wx\n cv-tm cv@ 4 > cv-tm cv@ 24 < & if 1 else 0 then 215 cv!\n cv-o cv@ -.23 * 27 cv-wc ;\n: quay-market\n cv-sc cv@ 20 - 3 / cv-sm 1 cv-sc cv@ 27 - 5 / cv-sm - * cv-f cv!\n cv-sc cv@ 22 - 2 / cv-sm 1 cv-sc cv@ 27 - 4 / cv-sm - *\n cv-sc cv@ 23 - 4 / cv-sm .5 * 1 swap - * -.035 * cv-th cv!\n cv-th cv@ 38 cv-wb\n cv-th cv@ cv-sin .45 * cv-bow cv!\n .67 cv-bow cv@ + 39 cv-wz .67 cv-bow cv@ - 40 cv-wz\n cv-f cv@ .30 * -0.54 + dup 41 cv-wx 42 cv-wx\n .66 cv-f cv@ .053 cv-bow cv@ + * + dup 41 cv-wz .07 + 42 cv-wz ;\n: quay-weather\n cv-mi cv@ 10 cv-mod 60 * cv-sc cv@ + cv-s cv!\n cv-s cv@ 10 / cv-sm 1 cv-s cv@ 80 - 10 / cv-sm - * cv-w cv!\n cv-s cv@ 120 < if 1 else 0 then 216 cv!\n quay-rain\n cv-sc cv@ cv-frac 8 * floor cv-i cv!\n cv-i cv@ 0 = cv-w cv@ 0 > & if 1 else 0 then 217 cv!\n cv-i cv@ 1 = cv-w cv@ 0 > & if 1 else 0 then 218 cv!\n cv-i cv@ 2 = cv-w cv@ 0 > & if 1 else 0 then 219 cv!\n cv-i cv@ 3 = cv-w cv@ 0 > & if 1 else 0 then 220 cv!\n cv-i cv@ 4 = cv-w cv@ 0 > & if 1 else 0 then 221 cv!\n cv-i cv@ 5 = cv-w cv@ 0 > & if 1 else 0 then 222 cv!\n cv-i cv@ 6 = cv-w cv@ 0 > & if 1 else 0 then 223 cv!\n cv-i cv@ 7 = cv-w cv@ 0 > & if 1 else 0 then 224 cv!\n cv-sc cv@ 2 * cv-frac -.16 * cv-s cv@ 90 - 30 / cv-sm 1.4 * - 105 cv-wz\n cv-sc cv@ 12 / cv-sin .13 * 88 cv-wx\n cv-sc cv@ 3 / 0.0000 + cv-frac 0.24 * 0.400 + 45 cv-wz\n cv-sc cv@ 3 / 0.3333 + cv-frac 0.24 * 0.400 + 46 cv-wz\n cv-sc cv@ 3 / 0.6667 + cv-frac 0.24 * 0.400 + 47 cv-wz\n cv-hr cv@ 60 * cv-mi cv@ + cv-s cv!\n cv-sc cv@ 6 / 0.0 + cv-sin .075 * 97 cv-wx\n cv-s cv@ 1050.0 >= cv-s cv@ 330.0 < + quay-lights & if 1 else 0 then 200 cv!\n cv-sc cv@ 6 / 0.123 + cv-sin .075 * 98 cv-wx\n cv-s cv@ 1087.5 >= cv-s cv@ 367.5 < + quay-lights & if 1 else 0 then 201 cv!\n cv-sc cv@ 6 / 0.246 + cv-sin .075 * 99 cv-wx\n cv-s cv@ 1065.0 >= cv-s cv@ 345.0 < + quay-lights & if 1 else 0 then 202 cv!\n cv-sc cv@ 6 / 0.369 + cv-sin .075 * 100 cv-wx\n cv-s cv@ 1102.5 >= cv-s cv@ 382.5 < + quay-lights & if 1 else 0 then 203 cv!\n cv-sc cv@ 6 / 0.492 + cv-sin .075 * 101 cv-wx\n cv-s cv@ 1080.0 >= cv-s cv@ 360.0 < + quay-lights & if 1 else 0 then 204 cv!\n cv-sc cv@ 6 / 0.615 + cv-sin .075 * 102 cv-wx\n cv-s cv@ 1057.5 >= cv-s cv@ 337.5 < + quay-lights & if 1 else 0 then 205 cv!\n cv-sc cv@ 6 / 0.738 + cv-sin .075 * 103 cv-wx\n cv-s cv@ 1095.0 >= cv-s cv@ 375.0 < + quay-lights & if 1 else 0 then 206 cv!\n cv-sc cv@ 6 / 0.861 + cv-sin .075 * 104 cv-wx\n cv-s cv@ 1072.5 >= cv-s cv@ 352.5 < + quay-lights & if 1 else 0 then 207 cv!\n ;\n: quay-tick\n INDEXOF_WALL_SECOND cv@ cv-sc cv! INDEXOF_WALL_MINUTE cv@ cv-mi cv! INDEXOF_WALL_HOUR cv@ cv-hr cv!\n cv-mi cv@ 60 * cv-sc cv@ + cv-tm cv!\n cv-tm cv@ 48 / cv-frac 34 cv-wb\n cv-tm cv@ 72 / .087 + cv-frac 36 cv-wb\n cv-hands cv-figs cv-bird quay-crossing quay-market quay-weather quay-sky quay-camera ;\nquay-tick\n" } }
+		{ 'STR' { 'NAME' "Script" } { 'STR' ": cv@ read-mailbox ; : cv! write-mailbox ;\n: cv-sod 600 ;\n: cv-hr 601 ;\n: cv-mi 602 ;\n: cv-sc 603 ;\n: cv-tm 604 ;\n: cv-i 605 ;\n: cv-hx 606 ;\n: cv-f 607 ;\n: cv-bow 608 ;\n: cv-s 609 ;\n: cv-w 610 ;\n: cv-ent 611 ;\n: cv-th 612 ;\n: cv-lx 613 ;\n: cv-ly 614 ;\n: cv-cl 615 ;\n: cv-hop 616 ;\n: cv-vx 617 ;\n: cv-vy 618 ;\n: cv-n 619 ;\n: cv-o 620 ;\n: cv-bob 621 ;\n: cv-k 622 ;\n: cv-on 623 ;\n: cv-lap 624 ;\n: cv-hold 625 ;\n: cv-u 626 ;\n: cv-bb 627 ;\n: cv-phi 628 ;\n: cv-r 629 ;\n: cv-h 630 ;\n: cv-day 631 ;\n: cv-doy 632 ;\n: cv-at 633 ;\n: cv-fp 634 ;\n: cv-fx 635 ;\n: cv-fl 636 ;\n: cv-light 637 ;\n: cv-warm 638 ;\n: cv-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;\n: cv-frac dup floor - ;\n: cv-mod ( a b -- r ) over over / floor * - ;\n: cv-sin sin-rev ; : cv-cos cos-rev ;\n: cv-wx ( v actor -- ) INDEXOF_X_POS swap write-actor-mailbox ;\n: cv-wy ( v actor -- ) INDEXOF_Y_POS swap write-actor-mailbox ;\n: cv-wz ( v actor -- ) INDEXOF_Z_POS swap write-actor-mailbox ;\n: cv-wa ( v actor -- ) INDEXOF_ROTATION_A swap write-actor-mailbox ;\n: cv-wb ( v actor -- ) INDEXOF_ROTATION_B swap write-actor-mailbox ;\n: cv-wc ( v actor -- ) INDEXOF_ROTATION_C swap write-actor-mailbox ;\n: cv-ai cv-at cv@ ;\n: cv-sgn 1 ;\n: quay-still 11 129 property@ if else drop 0 then ;\n: quay-lights 11 130 property@ if else drop 1 then ;\n: cv-hands\n  cv-mi cv@ cv-sc cv@ 60 / + 60 / cv-sgn * 22 cv-wb\n  cv-hr cv@ 12 cv-mod cv-mi cv@ 60 / + cv-sc cv@ 3600 / + 12 / cv-sgn * 21 cv-wb ;\n: cv-calc\n  cv-i cv@ 0.58 * 0.87 - cv-hx cv!\n  0 cv-f cv!  0 cv-bow cv!\n  cv-i cv@ 3 < if\n    cv-tm cv@ 900 cv-i cv@ 1 + * - cv-s cv!\n    cv-s cv@ 0 >= cv-s cv@ 8 < & if\n      cv-s cv@ 1.5 / cv-sm  1 cv-s cv@ 6 - 1.5 / cv-sm -  *  cv-f cv!\n      cv-s cv@ 2 - 3 / 0 max 1 min .5 * cv-sin 0.06944444 * cv-bow cv!\n    then\n  then\n  0 cv-w cv!  0 cv-lx cv!  0 cv-ly cv!  0 cv-cl cv!  0 cv-hop cv!\n  cv-tm cv@ 24 < if\n    cv-hx cv@ 1.15 / asin-rev .75 + cv-tm cv@ 3 - 0 max 18 min 0.11111111 * cv-sgn * + cv-th cv!\n    cv-i cv@ 3 = if 0 else cv-i cv@ 0.5 * 2 + then cv-ent cv!\n    cv-tm cv@ cv-ent cv@ - 2 / cv-sm  1 cv-tm cv@ 20 - 3.5 / cv-sm - * cv-w cv!\n    cv-th cv@ cv-cos 1.15 * 0 + cv-lx cv!\n    cv-th cv@ cv-sin 0.18 * 1.45 - cv-ly cv!\n    cv-th cv@ cv-sin 1.15 * negate cv-sgn * cv-vx cv!\n    cv-th cv@ cv-cos 0.18 * cv-sgn * cv-vy cv!\n    cv-vx cv@ cv-vy cv@ negate atan2-rev cv-cl cv!\n    cv-th cv@ 6 * cv-sin dup * .03 * cv-hop cv!\n  then ;\n: cv-put\n  cv-hx cv@ 1 cv-w cv@ - * cv-lx cv@ cv-w cv@ * + cv-ai cv-wx\n  1.61 negate 0.08 cv-f cv@ * - 1 cv-w cv@ - * cv-ly cv@ cv-w cv@ * + cv-ai cv-wy\n  2.6888 cv-f cv@ .5 * cv-sin .05 * + cv-w cv@ cv-hop cv@ * + cv-ai cv-wz\n  cv-bow cv@ 1 cv-w cv@ - * cv-ai cv-wa\n  cv-w cv@ cv-cl cv@ * cv-ai cv-wc ;\n: cv-figs  0 cv-i cv!  begin  cv-calc  23 cv-i cv@ + cv-at cv!  cv-put  cv-i cv@ 1 + dup cv-i cv! 4 =  until ;\n: cv-bird\n  cv-hr cv@ 12 cv-mod dup 0 = if drop 12 then cv-n cv!\n  0 cv-o cv!  0 cv-bob cv!\n  cv-tm cv@ 24 < if\n    cv-tm cv@ 0.2 - 0.6 / cv-sm  1 cv-tm cv@ cv-n cv@ 1 - 1.4 * 2 + - 0.6 / cv-sm - * cv-o cv!\n    cv-tm cv@ 1 - cv-k cv!\n    cv-k cv@ 0 >= cv-k cv@ cv-n cv@ 1.4 * < & if\n      cv-k cv@ 1.4 cv-mod 1.4 / .45 / 0 max 1 min .5 * cv-sin cv-bob cv!\n    then\n  then\n  0 cv-on cv!  cv-o cv@ .02 > if 1 cv-on cv! then  cv-on cv@ 213 cv!\n  1.27 negate 0.05 cv-bob cv@ * - 28 cv-wy\n  4.7888 .04 cv-bob cv@ * + 28 cv-wz\n  cv-bob cv@ .06 * 28 cv-wa ;\n: quay-leg-0\n -11.985 cv-u cv@ * 18.68 + cv-u cv@ * -1.905 + cv-u cv@ * -2.3 + dup 5 cv-wx 7 cv-wx\n -6.4 cv-u cv@ * 9 + cv-u cv@ * 4.3 + cv-u cv@ * -10.3 + dup 5 cv-wy 7 cv-wy\n 4.2 cv-u cv@ * -5.425 + cv-u cv@ * -3.375 + cv-u cv@ * 6.15 + dup 5 cv-wz 7 cv-wz\n -8.66 cv-u cv@ * 11.73 + cv-u cv@ * 1.57 + cv-u cv@ * -2.15 + 6 cv-wx\n -0.925 cv-u cv@ * 1.55 + cv-u cv@ * -0.425 + cv-u cv@ * -0.8 + 6 cv-wy\n 1.725 cv-u cv@ * -2.6 + cv-u cv@ * -0.625 + cv-u cv@ * 2.25 + 6 cv-wz\n;\n: quay-leg-1\n 6.86 cv-u cv@ * -12.15 + cv-u cv@ * -0.5 + cv-u cv@ * 2.49 + dup 5 cv-wx 7 cv-wx\n 4.375 cv-u cv@ * -8.175 + cv-u cv@ * 3.1 + cv-u cv@ * -3.4 + dup 5 cv-wy 7 cv-wy\n -2.225 cv-u cv@ * 5.2 + cv-u cv@ * -1.625 + cv-u cv@ * 1.55 + dup 5 cv-wz 7 cv-wz\n 7.61 cv-u cv@ * -13.2 + cv-u cv@ * -0.95 + cv-u cv@ * 2.49 + 6 cv-wx\n 1.375 cv-u cv@ * -1.675 + cv-u cv@ * -0.1 + cv-u cv@ * -0.6 + 6 cv-wy\n -0.7 cv-u cv@ * 1.55 + cv-u cv@ * -0.65 + cv-u cv@ * 0.75 + 6 cv-wz\n;\n: quay-leg-2\n -0.51 cv-u cv@ * 2.08 + cv-u cv@ * -4.22 + cv-u cv@ * -3.3 + dup 5 cv-wx 7 cv-wx\n 1.775 cv-u cv@ * -1.2 + cv-u cv@ * -0.125 + cv-u cv@ * -4.1 + dup 5 cv-wy 7 cv-wy\n -2.65 cv-u cv@ * 3.4 + cv-u cv@ * 2.1 + cv-u cv@ * 2.9 + dup 5 cv-wz 7 cv-wz\n -0.895 cv-u cv@ * 2.915 + cv-u cv@ * -4.52 + cv-u cv@ * -4.05 + 6 cv-wx\n 0 cv-u cv@ * 1.075 + cv-u cv@ * 0.675 + cv-u cv@ * -1 + 6 cv-wy\n -0.635 cv-u cv@ * 0.785 + cv-u cv@ * 0.35 + cv-u cv@ * 0.95 + 6 cv-wz\n;\n: quay-leg-3\n -0.695 cv-u cv@ * 1.755 + cv-u cv@ * -1.59 + cv-u cv@ * -5.95 + dup 5 cv-wx 7 cv-wx\n -3.95 cv-u cv@ * 6.3 + cv-u cv@ * 2.8 + cv-u cv@ * -3.65 + dup 5 cv-wy 7 cv-wy\n 2.25 cv-u cv@ * -4.15 + cv-u cv@ * 0.95 + cv-u cv@ * 5.75 + dup 5 cv-wz 7 cv-wz\n 0.64 cv-u cv@ * 0.485 + cv-u cv@ * -1.375 + cv-u cv@ * -6.55 + 6 cv-wx\n -3.025 cv-u cv@ * 4.1 + cv-u cv@ * 2.825 + cv-u cv@ * 0.75 + 6 cv-wy\n 0.805 cv-u cv@ * -1.29 + cv-u cv@ * 0.015 + cv-u cv@ * 1.45 + 6 cv-wz\n;\n: quay-leg-4\n 1.6 cv-u cv@ * -1.235 + cv-u cv@ * -0.165 + cv-u cv@ * -6.48 + dup 5 cv-wx 7 cv-wx\n 0.27 cv-u cv@ * -1.87 + cv-u cv@ * 3.55 + cv-u cv@ * 1.5 + dup 5 cv-wy 7 cv-wy\n -0.7 cv-u cv@ * 1.05 + cv-u cv@ * -0.6 + cv-u cv@ * 4.8 + dup 5 cv-wz 7 cv-wz\n -1.705 cv-u cv@ * 3.47 + cv-u cv@ * 1.515 + cv-u cv@ * -6.8 + 6 cv-wx\n 2.395 cv-u cv@ * -4.345 + cv-u cv@ * 1.95 + cv-u cv@ * 4.65 + 6 cv-wy\n -0.505 cv-u cv@ * 0.825 + cv-u cv@ * -0.15 + cv-u cv@ * 0.98 + 6 cv-wz\n;\n: quay-leg-5\n -2.355 cv-u cv@ * 4.32 + cv-u cv@ * 2.165 + cv-u cv@ * -6.28 + dup 5 cv-wx 7 cv-wx\n 1.685 cv-u cv@ * -3.015 + cv-u cv@ * 0.62 + cv-u cv@ * 3.45 + dup 5 cv-wy 7 cv-wy\n 1.125 cv-u cv@ * -1.475 + cv-u cv@ * -0.6 + cv-u cv@ * 4.55 + dup 5 cv-wz 7 cv-wz\n 0.27 cv-u cv@ * -0.21 + cv-u cv@ * 3.34 + cv-u cv@ * -3.52 + 6 cv-wx\n -1.52 cv-u cv@ * 1.965 + cv-u cv@ * 0.445 + cv-u cv@ * 4.65 + 6 cv-wy\n 0.37 cv-u cv@ * -0.555 + cv-u cv@ * -0.015 + cv-u cv@ * 1.15 + 6 cv-wz\n;\n: quay-leg-6\n 1.74 cv-u cv@ * -2.13 + cv-u cv@ * 3.74 + cv-u cv@ * -2.15 + dup 5 cv-wx 7 cv-wx\n 0.405 cv-u cv@ * -0.05 + cv-u cv@ * -0.355 + cv-u cv@ * 2.74 + dup 5 cv-wy 7 cv-wy\n -0.55 cv-u cv@ * 1.325 + cv-u cv@ * -0.175 + cv-u cv@ * 3.6 + dup 5 cv-wz 7 cv-wz\n -0.48 cv-u cv@ * 0.81 + cv-u cv@ * 3.73 + cv-u cv@ * -0.12 + 6 cv-wx\n -0.135 cv-u cv@ * -0.94 + cv-u cv@ * -0.185 + cv-u cv@ * 5.54 + 6 cv-wy\n -0.255 cv-u cv@ * 0.44 + cv-u cv@ * -0.015 + cv-u cv@ * 0.95 + 6 cv-wz\n;\n: quay-leg-7\n -4.265 cv-u cv@ * 5.615 + cv-u cv@ * 4.7 + cv-u cv@ * 1.2 + dup 5 cv-wx 7 cv-wx\n -4.31 cv-u cv@ * 5.07 + cv-u cv@ * 0.76 + cv-u cv@ * 2.74 + dup 5 cv-wy 7 cv-wy\n -0.725 cv-u cv@ * 0.95 + cv-u cv@ * 0.825 + cv-u cv@ * 4.2 + dup 5 cv-wz 7 cv-wz\n -0.93 cv-u cv@ * 0.78 + cv-u cv@ * 3.91 + cv-u cv@ * 3.94 + 6 cv-wx\n 3.4 cv-u cv@ * -4.61 + cv-u cv@ * -2.47 + cv-u cv@ * 4.28 + 6 cv-wy\n 0.295 cv-u cv@ * -0.365 + cv-u cv@ * 0.1 + cv-u cv@ * 1.12 + 6 cv-wz\n;\n: quay-leg-8\n 5.32 cv-u cv@ * -8.235 + cv-u cv@ * 3.135 + cv-u cv@ * 7.25 + dup 5 cv-wx 7 cv-wx\n 4.34 cv-u cv@ * -7.89 + cv-u cv@ * -2.03 + cv-u cv@ * 4.26 + dup 5 cv-wy 7 cv-wy\n 1.835 cv-u cv@ * -2.335 + cv-u cv@ * 0.55 + cv-u cv@ * 5.25 + dup 5 cv-wz 7 cv-wz\n -2.545 cv-u cv@ * 1.465 + cv-u cv@ * 2.68 + cv-u cv@ * 7.7 + 6 cv-wx\n -2.48 cv-u cv@ * 4.67 + cv-u cv@ * -1.49 + cv-u cv@ * 0.6 + 6 cv-wy\n -0.555 cv-u cv@ * 0.78 + cv-u cv@ * 0.255 + cv-u cv@ * 1.15 + 6 cv-wz\n;\n: quay-leg-9\n -8.02 cv-u cv@ * 10.425 + cv-u cv@ * 2.625 + cv-u cv@ * 7.47 + dup 5 cv-wx 7 cv-wx\n -2.13 cv-u cv@ * 2.92 + cv-u cv@ * -4.79 + cv-u cv@ * -1.32 + dup 5 cv-wy 7 cv-wy\n -2.555 cv-u cv@ * 3.89 + cv-u cv@ * 1.385 + cv-u cv@ * 5.3 + dup 5 cv-wz 7 cv-wz\n 4.3 cv-u cv@ * -7.925 + cv-u cv@ * -2.025 + cv-u cv@ * 9.3 + 6 cv-wx\n -0.355 cv-u cv@ * 0.065 + cv-u cv@ * 0.41 + cv-u cv@ * 1.3 + 6 cv-wy\n 0.695 cv-u cv@ * -1.025 + cv-u cv@ * 0.15 + cv-u cv@ * 1.63 + 6 cv-wz\n;\n: quay-leg-10\n 4.415 cv-u cv@ * -10.03 + cv-u cv@ * -0.585 + cv-u cv@ * 12.5 + dup 5 cv-wx 7 cv-wx\n 5.53 cv-u cv@ * -6.87 + cv-u cv@ * -5.34 + cv-u cv@ * -5.32 + dup 5 cv-wy 7 cv-wy\n 0.005 cv-u cv@ * -1.225 + cv-u cv@ * 1.5 + cv-u cv@ * 8.02 + dup 5 cv-wz 7 cv-wz\n 0.725 cv-u cv@ * -0.05 + cv-u cv@ * -4.975 + cv-u cv@ * 3.65 + 6 cv-wx\n 0.705 cv-u cv@ * -1.35 + cv-u cv@ * -0.525 + cv-u cv@ * 1.42 + 6 cv-wy\n -0.515 cv-u cv@ * 0.88 + cv-u cv@ * 0.185 + cv-u cv@ * 1.45 + 6 cv-wz\n;\n: quay-leg-11\n 7.895 cv-u cv@ * -9.095 + cv-u cv@ * -7.4 + cv-u cv@ * 6.3 + dup 5 cv-wx 7 cv-wx\n -1.59 cv-u cv@ * 5.78 + cv-u cv@ * -2.49 + cv-u cv@ * -12 + dup 5 cv-wy 7 cv-wy\n -0.01 cv-u cv@ * -1.205 + cv-u cv@ * -0.935 + cv-u cv@ * 8.3 + dup 5 cv-wz 7 cv-wz\n 1.67 cv-u cv@ * -0.27 + cv-u cv@ * -2.9 + cv-u cv@ * -0.65 + 6 cv-wx\n 0.565 cv-u cv@ * -0.505 + cv-u cv@ * -1.11 + cv-u cv@ * 0.25 + 6 cv-wy\n -0.725 cv-u cv@ * 0.575 + cv-u cv@ * 0.4 + cv-u cv@ * 2 + 6 cv-wz\n;\n: quay-camera quay-still if\n -1.6 dup 5 cv-wx 7 cv-wx\n -17.6 dup 5 cv-wy 7 cv-wy\n 14.6 dup 5 cv-wz 7 cv-wz\n -0.5 6 cv-wx\n -1.65 6 cv-wy\n 0.85 6 cv-wz\n else\n cv-mi cv@ 15 cv-mod 60 * cv-sc cv@ + cv-lap cv!\n cv-mi cv@ 15 < if 24 else 8 then cv-hold cv!\n cv-lap cv@ cv-hold cv@ - 0 max 900 cv-hold cv@ - / 4 * cv-frac\n dup .08 < if dup .08 / dup 2 swap - * * else\n dup .92 > if 1 swap - dup .08 / dup 2 swap - * * 1 swap - then then\n 12 * dup floor cv-k cv! cv-frac cv-u cv!\n cv-k cv@ 0 = if quay-leg-0 then\n cv-k cv@ 1 = if quay-leg-1 then\n cv-k cv@ 2 = if quay-leg-2 then\n cv-k cv@ 3 = if quay-leg-3 then\n cv-k cv@ 4 = if quay-leg-4 then\n cv-k cv@ 5 = if quay-leg-5 then\n cv-k cv@ 6 = if quay-leg-6 then\n cv-k cv@ 7 = if quay-leg-7 then\n cv-k cv@ 8 = if quay-leg-8 then\n cv-k cv@ 9 = if quay-leg-9 then\n cv-k cv@ 10 = if quay-leg-10 then\n cv-k cv@ 11 = if quay-leg-11 then\n then ;\n: quay-sky\n cv-hr cv@ 3600 * cv-tm cv@ + cv-s cv!\n cv-s cv@ 19800 - 3600 / cv-sm 1 cv-s cv@ 63000 - 3600 / cv-sm - * cv-f cv!\n cv-f cv@ 1 cv-f cv@ - * 4 * cv-w cv!\n cv-f cv@ 3051 130 write-actor-mailbox\n cv-w cv@ .45 * 3051 131 write-actor-mailbox\n 0.2 cv-f cv@ 0.5800 * + cv-w cv@ 0.14 * + 3048 9 write-actor-mailbox\n 0.24 cv-f cv@ 0.5200 * + cv-w cv@ 0.04 * + 3049 9 write-actor-mailbox\n 0.36 cv-f cv@ 0.3300 * + cv-w cv@ 0 * + 3050 9 write-actor-mailbox\n 0.28 cv-f cv@ 0.3600 * + cv-w cv@ 0.04 * + 3048 8 write-actor-mailbox\n 0.31 cv-f cv@ 0.3200 * + cv-w cv@ 0.01 * + 3049 8 write-actor-mailbox\n 0.42 cv-f cv@ 0.2000 * + cv-w cv@ 0 * + 3050 8 write-actor-mailbox\n cv-f cv@ .999 < if 1 else 0 then 284 cv!\n cv-f cv@ .001 > if 1 else 0 then 285 cv!\n cv-w cv@ .005 > if 1 else 0 then 286 cv! ;\n: quay-rain\n cv-sc cv@ 2 / cv-frac cv-f cv!\n cv-f cv@ 0.020833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 0.00000 >= swap 88.00000 < &\n if 1 else 0 then 230 cv!\n cv-u cv@ 9.6 * dup 0.115 * 105 cv-wx\n 9.0 swap - 105 cv-wz\n cv-f cv@ 0.104167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 4.56522 >= swap 83.43478 < &\n if 1 else 0 then 232 cv!\n cv-u cv@ 9.6 * dup 0.115 * 107 cv-wx\n 9.0 swap - 107 cv-wz\n cv-f cv@ 0.187500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 1.30435 >= swap 86.69565 < &\n if 1 else 0 then 234 cv!\n cv-u cv@ 9.6 * dup 0.115 * 109 cv-wx\n 9.0 swap - 109 cv-wz\n cv-f cv@ 0.270833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 5.86957 >= swap 82.13043 < &\n if 1 else 0 then 236 cv!\n cv-u cv@ 9.6 * dup 0.115 * 111 cv-wx\n 9.0 swap - 111 cv-wz\n cv-f cv@ 0.354167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 2.60870 >= swap 85.39130 < &\n if 1 else 0 then 238 cv!\n cv-u cv@ 9.6 * dup 0.115 * 113 cv-wx\n 9.0 swap - 113 cv-wz\n cv-f cv@ 0.437500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 7.17391 >= swap 80.82609 < &\n if 1 else 0 then 240 cv!\n cv-u cv@ 9.6 * dup 0.115 * 115 cv-wx\n 9.0 swap - 115 cv-wz\n cv-f cv@ 0.520833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 3.91304 >= swap 84.08696 < &\n if 1 else 0 then 242 cv!\n cv-u cv@ 9.6 * dup 0.115 * 117 cv-wx\n 9.0 swap - 117 cv-wz\n cv-f cv@ 0.604167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 0.65217 >= swap 87.34783 < &\n if 1 else 0 then 244 cv!\n cv-u cv@ 9.6 * dup 0.115 * 119 cv-wx\n 9.0 swap - 119 cv-wz\n cv-f cv@ 0.687500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 5.21739 >= swap 82.78261 < &\n if 1 else 0 then 246 cv!\n cv-u cv@ 9.6 * dup 0.115 * 121 cv-wx\n 9.0 swap - 121 cv-wz\n cv-f cv@ 0.770833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 1.95652 >= swap 86.04348 < &\n if 1 else 0 then 248 cv!\n cv-u cv@ 9.6 * dup 0.115 * 123 cv-wx\n 9.0 swap - 123 cv-wz\n cv-f cv@ 0.854167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 6.52174 >= swap 81.47826 < &\n if 1 else 0 then 250 cv!\n cv-u cv@ 9.6 * dup 0.115 * 125 cv-wx\n 9.0 swap - 125 cv-wz\n cv-f cv@ 0.937500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2 * - dup 3.26087 >= swap 84.73913 < &\n if 1 else 0 then 252 cv!\n cv-u cv@ 9.6 * dup 0.115 * 127 cv-wx\n 9.0 swap - 127 cv-wz\n cv-sc cv@ 2.5 / cv-frac cv-f cv!\n cv-f cv@ 0.062500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 2.28261 >= swap 85.21739 < &\n if 1 else 0 then 231 cv!\n cv-u cv@ 9.6 * dup 0.115 * 106 cv-wx\n 9.0 swap - 106 cv-wz\n cv-f cv@ 0.145833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 6.84783 >= swap 80.65217 < &\n if 1 else 0 then 233 cv!\n cv-u cv@ 9.6 * dup 0.115 * 108 cv-wx\n 9.0 swap - 108 cv-wz\n cv-f cv@ 0.229167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 3.58696 >= swap 83.91304 < &\n if 1 else 0 then 235 cv!\n cv-u cv@ 9.6 * dup 0.115 * 110 cv-wx\n 9.0 swap - 110 cv-wz\n cv-f cv@ 0.312500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 0.32609 >= swap 87.17391 < &\n if 1 else 0 then 237 cv!\n cv-u cv@ 9.6 * dup 0.115 * 112 cv-wx\n 9.0 swap - 112 cv-wz\n cv-f cv@ 0.395833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 4.89130 >= swap 82.60870 < &\n if 1 else 0 then 239 cv!\n cv-u cv@ 9.6 * dup 0.115 * 114 cv-wx\n 9.0 swap - 114 cv-wz\n cv-f cv@ 0.479167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 1.63043 >= swap 85.86957 < &\n if 1 else 0 then 241 cv!\n cv-u cv@ 9.6 * dup 0.115 * 116 cv-wx\n 9.0 swap - 116 cv-wz\n cv-f cv@ 0.562500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 6.19565 >= swap 81.30435 < &\n if 1 else 0 then 243 cv!\n cv-u cv@ 9.6 * dup 0.115 * 118 cv-wx\n 9.0 swap - 118 cv-wz\n cv-f cv@ 0.645833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 2.93478 >= swap 84.56522 < &\n if 1 else 0 then 245 cv!\n cv-u cv@ 9.6 * dup 0.115 * 120 cv-wx\n 9.0 swap - 120 cv-wz\n cv-f cv@ 0.729167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 7.50000 >= swap 80.00000 < &\n if 1 else 0 then 247 cv!\n cv-u cv@ 9.6 * dup 0.115 * 122 cv-wx\n 9.0 swap - 122 cv-wz\n cv-f cv@ 0.812500 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 4.23913 >= swap 83.26087 < &\n if 1 else 0 then 249 cv!\n cv-u cv@ 9.6 * dup 0.115 * 124 cv-wx\n 9.0 swap - 124 cv-wz\n cv-f cv@ 0.895833 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 0.97826 >= swap 86.52174 < &\n if 1 else 0 then 251 cv!\n cv-u cv@ 9.6 * dup 0.115 * 126 cv-wx\n 9.0 swap - 126 cv-wz\n cv-f cv@ 0.979167 + cv-frac cv-u cv!\n cv-s cv@ cv-u cv@ 2.5 * - dup 5.54348 >= swap 81.95652 < &\n if 1 else 0 then 253 cv!\n cv-u cv@ 9.6 * dup 0.115 * 128 cv-wx\n 9.0 swap - 128 cv-wz\n ;\n: quay-crossing\n cv-tm cv@ 4 / cv-sm 1 cv-tm cv@ 16 - 5 / cv-sm - * .216 * cv-th cv!\n cv-th cv@ dup 13 cv-wa 14 cv-wa\n cv-th cv@ cv-cos 2.65 * -4.35 + 15 cv-wy\n cv-th cv@ cv-sin 2.65 * 0.22 + 15 cv-wz\n cv-tm cv@ 4 - 12 / cv-sm .92 * cv-tm cv@ 16 - 8 / cv-sm .08 * +\n cv-hr cv@ 2 cv-mod if 1 swap - then\n 13.2 * -9.45 + dup 16 cv-wx 17 cv-wx\n cv-tm cv@ 4 > cv-tm cv@ 24 < & if 1 else 0 then 215 cv!\n cv-o cv@ -.23 * 27 cv-wc ;\n: quay-market\n cv-sc cv@ 20 - 3 / cv-sm 1 cv-sc cv@ 27 - 5 / cv-sm - * cv-f cv!\n cv-sc cv@ 22 - 2 / cv-sm 1 cv-sc cv@ 27 - 4 / cv-sm - *\n cv-sc cv@ 23 - 4 / cv-sm .5 * 1 swap - * -.035 * cv-th cv!\n cv-th cv@ 38 cv-wb\n cv-th cv@ cv-sin .45 * cv-bow cv!\n .67 cv-bow cv@ + 39 cv-wz .67 cv-bow cv@ - 40 cv-wz\n cv-f cv@ .30 * -0.54 + dup 41 cv-wx 42 cv-wx\n .66 cv-f cv@ .053 cv-bow cv@ + * + dup 41 cv-wz .07 + 42 cv-wz ;\n: quay-weather\n cv-mi cv@ 10 cv-mod 60 * cv-sc cv@ + cv-s cv!\n cv-s cv@ 10 / cv-sm 1 cv-s cv@ 80 - 10 / cv-sm - * cv-w cv!\n cv-s cv@ 120 < if 1 else 0 then 216 cv!\n quay-rain\n cv-sc cv@ cv-frac 8 * floor cv-i cv!\n cv-i cv@ 0 = cv-w cv@ 0 > & if 1 else 0 then 217 cv!\n cv-i cv@ 1 = cv-w cv@ 0 > & if 1 else 0 then 218 cv!\n cv-i cv@ 2 = cv-w cv@ 0 > & if 1 else 0 then 219 cv!\n cv-i cv@ 3 = cv-w cv@ 0 > & if 1 else 0 then 220 cv!\n cv-i cv@ 4 = cv-w cv@ 0 > & if 1 else 0 then 221 cv!\n cv-i cv@ 5 = cv-w cv@ 0 > & if 1 else 0 then 222 cv!\n cv-i cv@ 6 = cv-w cv@ 0 > & if 1 else 0 then 223 cv!\n cv-i cv@ 7 = cv-w cv@ 0 > & if 1 else 0 then 224 cv!\n cv-sc cv@ 2 * cv-frac -.16 * cv-s cv@ 90 - 30 / cv-sm 1.4 * - 104 cv-wz\n cv-sc cv@ 12 / cv-sin .13 * 87 cv-wx\n cv-hr cv@ 60 * cv-mi cv@ + cv-s cv!\n cv-sc cv@ 6 / 0.0 + cv-sin .075 * 96 cv-wx\n cv-s cv@ 1050.0 >= cv-s cv@ 330.0 < + quay-lights & if 1 else 0 then 200 cv!\n cv-sc cv@ 6 / 0.123 + cv-sin .075 * 97 cv-wx\n cv-s cv@ 1087.5 >= cv-s cv@ 367.5 < + quay-lights & if 1 else 0 then 201 cv!\n cv-sc cv@ 6 / 0.246 + cv-sin .075 * 98 cv-wx\n cv-s cv@ 1065.0 >= cv-s cv@ 345.0 < + quay-lights & if 1 else 0 then 202 cv!\n cv-sc cv@ 6 / 0.369 + cv-sin .075 * 99 cv-wx\n cv-s cv@ 1102.5 >= cv-s cv@ 382.5 < + quay-lights & if 1 else 0 then 203 cv!\n cv-sc cv@ 6 / 0.492 + cv-sin .075 * 100 cv-wx\n cv-s cv@ 1080.0 >= cv-s cv@ 360.0 < + quay-lights & if 1 else 0 then 204 cv!\n cv-sc cv@ 6 / 0.615 + cv-sin .075 * 101 cv-wx\n cv-s cv@ 1057.5 >= cv-s cv@ 337.5 < + quay-lights & if 1 else 0 then 205 cv!\n cv-sc cv@ 6 / 0.738 + cv-sin .075 * 102 cv-wx\n cv-s cv@ 1095.0 >= cv-s cv@ 375.0 < + quay-lights & if 1 else 0 then 206 cv!\n cv-sc cv@ 6 / 0.861 + cv-sin .075 * 103 cv-wx\n cv-s cv@ 1072.5 >= cv-s cv@ 352.5 < + quay-lights & if 1 else 0 then 207 cv!\n ;\n: fry-hours\n INDEXOF_WALL_DAY cv@ 5 + 7 cv-mod 3 = if 1200 else 1140 then cv-w cv!\n cv-hr cv@ 60 * cv-mi cv@ + cv-sc cv@ 60 / + cv-s cv!\n cv-s cv@ 660 - .1 / cv-sm 1 cv-s cv@ cv-w cv@ - .1 / cv-sm - * cv-f cv!\n cv-f cv@ -.47 * 45 cv-wc\n cv-f cv@ .47 * 46 cv-wc\n cv-f cv@ .5 > if 1 else 0 then 225 cv! ;\n: quay-tick\n INDEXOF_WALL_SECOND cv@ cv-sc cv! INDEXOF_WALL_MINUTE cv@ cv-mi cv! INDEXOF_WALL_HOUR cv@ cv-hr cv!\n cv-mi cv@ 60 * cv-sc cv@ + cv-tm cv!\n cv-tm cv@ 48 / cv-frac 34 cv-wb\n cv-tm cv@ 72 / .087 + cv-frac 36 cv-wb\n cv-hands cv-figs cv-bird quay-crossing quay-market quay-weather quay-sky quay-camera fry-hours ;\nquay-tick\n" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
@@ -3576,7 +3576,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -3.5350000858306885(1.15.16) 4.3400001525878906(1.15.16) 0.1299999952316284(1.15.16) 3.3849999904632568(1.15.16) 7.4299998283386230(1.15.16) 3.1800000667572021(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -3.5350000858306885(1.15.16) 3.9560000896453857(1.15.16) 0.1299999952316284(1.15.16) 3.3849999904632568(1.15.16) 7.4299998283386230(1.15.16) 3.1800000667572021(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "weighhouse.iff" } }
@@ -3663,9 +3663,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000146638671(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0008863577328569(1.15.16) } { 'STR' "-0.000886" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0005822606675380(1.15.16) } { 'STR' "0.000582" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000150476089(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0008317950598511(1.15.16) } { 'STR' "-0.000832" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0005464144673122(1.15.16) } { 'STR' "0.000546" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -4164,7 +4164,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -5.6336002349853516(1.15.16) -1.4299999475479126(1.15.16) 0.1150000020861626(1.15.16) -3.2850000858306885(1.15.16) -0.9950000047683716(1.15.16) 1.8125000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -5.6250000000000000(1.15.16) -1.3719999790191650(1.15.16) 0.1299999952316284(1.15.16) -3.3050000667572021(1.15.16) -1.0425000190734863(1.15.16) 1.8125000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "coffeeshop.iff" } }
@@ -4251,9 +4251,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000623115688(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0030489013780181(1.15.16) } { 'STR' "-0.003049" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0088964942954415(1.15.16) } { 'STR' "-0.008896" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000941214441(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0127791767747511(1.15.16) } { 'STR' "-0.012779" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0010361069235258(1.15.16) } { 'STR' "-0.001036" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0000000000000000(1.15.16) } { 'STR' "-0.000000" } }
 	}
 	{ 'OBJ' 
@@ -4262,7 +4262,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -8.7433729171752930(1.15.16) -1.5338259935379028(1.15.16) 0.1283014416694641(1.15.16) 2.0433731079101562(1.15.16) 4.5238261222839355(1.15.16) 0.7244499921798706(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -8.7433729171752930(1.15.16) -1.5338259935379028(1.15.16) 0.1283014416694641(1.15.16) 4.9933733940124512(1.15.16) 4.5238261222839355(1.15.16) 0.7244499921798706(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "bicycles.iff" } }
@@ -4349,21 +4349,21 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000260859336(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000242744723(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000143890609(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000174291957(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000244346998(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000033651952(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
-		{ 'NAME' "CupSteam0" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -4.6999998092651367(1.15.16) -1.2999999523162842(1.15.16) 0.4000000059604645(1.15.16)  //x,y,z
+		{ 'NAME' "FryDoorL" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 2.0150001049041748(1.15.16) -0.9950000047683716(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0260000005364418(1.15.16) -0.0260000005364418(1.15.16) -0.0340000018477440(1.15.16) 0.0260000005364418(1.15.16) 0.0260000005364418(1.15.16) 0.0340000018477440(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 0.0000000000000000(1.15.16) -0.0350000001490116(1.15.16) 0.5199999809265137(1.15.16) 0.4749999940395355(1.15.16) 0.0089999996125698(1.15.16) 1.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "cupsteam0.iff" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "frydoorl.iff" } }
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
@@ -4404,7 +4404,7 @@
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "CupSteam0.iff" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "FryDoorL.iff" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
@@ -4448,20 +4448,20 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0769230769230769(1.15.16) } { 'STR' "0.076923" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0765384619052594(1.15.16) } { 'STR' "-0.076538" } }
 	}
 	{ 'OBJ' 
-		{ 'NAME' "CupSteam1" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -4.6999998092651367(1.15.16) -1.2999999523162842(1.15.16) 0.4000000059604645(1.15.16)  //x,y,z
+		{ 'NAME' "FryDoorR" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 2.9649999141693115(1.15.16) -0.9950000047683716(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0260000005364418(1.15.16) -0.0260000005364418(1.15.16) -0.0340000018477440(1.15.16) 0.0260000005364418(1.15.16) 0.0260000005364418(1.15.16) 0.0340000018477440(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.4749999940395355(1.15.16) -0.0350000001490116(1.15.16) 0.5199999809265137(1.15.16) 0.0000000000000000(1.15.16) 0.0089999996125698(1.15.16) 1.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "cupsteam1.iff" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "frydoorr.iff" } }
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
@@ -4502,7 +4502,7 @@
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "CupSteam1.iff" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "FryDoorR.iff" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
@@ -4546,118 +4546,20 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0769230769230769(1.15.16) } { 'STR' "0.076923" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0765384619052594(1.15.16) } { 'STR' "-0.076538" } }
 	}
 	{ 'OBJ' 
-		{ 'NAME' "CupSteam2" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -4.6999998092651367(1.15.16) -1.2999999523162842(1.15.16) 0.4000000059604645(1.15.16)  //x,y,z
-		} }
-		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
-		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0260000005364418(1.15.16) -0.0260000005364418(1.15.16) -0.0340000018477440(1.15.16) 0.0260000005364418(1.15.16) 0.0260000005364418(1.15.16) 0.0340000018477440(1.15.16)  //min(x,y,z)-max(x,y,z)
-		} }
-		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "cupsteam2.iff" } }
-		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
-		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
-		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
-		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
-		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
-		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
-		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
-		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
-		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
-		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
-		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
-		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
-		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
-		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
-		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
-		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
-		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
-		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
-		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
-		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
-		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
-		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
-		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
-		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
-		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
-		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
-		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
-		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
-		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
-		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
-		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "CupSteam2.iff" } }
-		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
-		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
-		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
-		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
-		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
-		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
-		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
-		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
-		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
-		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
-		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
-		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
-		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
-		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
-		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
-		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
-		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
-		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
-		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
-		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
-		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
-		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-	}
-	{ 'OBJ' 
-		{ 'NAME' "Frietkraam" }
+		{ 'NAME' "FryQueue" }
 		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -3.2000000476837158(1.15.16) 2.7190001010894775(1.15.16) 0.1199999973177910(1.15.16) -0.8899999856948853(1.15.16) 4.7300000190734863(1.15.16) 2.1270928382873535(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 2.9679999351501465(1.15.16) -1.6260000467300415(1.15.16) 0.1299999952316284(1.15.16) 4.1119999885559082(1.15.16) -1.3400000333786011(1.15.16) 0.7879999876022339(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "frietkraam.iff" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "fryqueue.iff" } }
 		{ 'I32'  { 'NAME' "Model Type" } { 'DATA' 1l } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 7l } { 'STR' "7" } }
 		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
@@ -4698,10 +4600,10 @@
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "Frietkraam.iff" } }
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "FryQueue.iff" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "Mesh" } }
 		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
-		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 225l } { 'STR' "225" } }
 		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
 		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
@@ -4741,9 +4643,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000263073697(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000154943395(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0007873674003458(1.15.16) } { 'STR' "0.000787" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000557507621(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000454894098(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000245530595(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -5046,7 +4948,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -7.5473899841308594(1.15.16) -1.0629999637603760(1.15.16) 0.5500000119209290(1.15.16) 10.4379596710205078(1.15.16) 8.4370002746582031(1.15.16) 1.9445999860763550(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -7.5473899841308594(1.15.16) -1.1729999780654907(1.15.16) 0.2800000011920929(1.15.16) 10.4379596710205078(1.15.16) 8.4370002746582031(1.15.16) 2.6199998855590820(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "litwindows3.iff" } }
@@ -5134,7 +5036,7 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9999999739229679(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9999999751647314(1.15.16) } { 'STR' "-1.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
@@ -5242,7 +5144,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -9.5073900222778320(1.15.16) -1.0629999637603760(1.15.16) 0.5500000119209290(1.15.16) 3.1279599666595459(1.15.16) 8.4370002746582031(1.15.16) 1.5881999731063843(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -9.5073900222778320(1.15.16) -1.0650000572204590(1.15.16) 0.5500000119209290(1.15.16) 3.0274999141693115(1.15.16) 8.4370002746582031(1.15.16) 2.0699999332427979(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "litwindows5.iff" } }
@@ -5330,7 +5232,7 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9999999801317850(1.15.16) } { 'STR' "-1.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.9999999735090468(1.15.16) } { 'STR' "-1.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
@@ -5830,7 +5732,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -1.0432499647140503(1.15.16) -1.3250000476837158(1.15.16) 0.1199999973177910(1.15.16) 1.0432499647140503(1.15.16) 0.8199999928474426(1.15.16) 3.3269999027252197(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -1.0049999952316284(1.15.16) -0.8600000143051147(1.15.16) 0.1199999973177910(1.15.16) 1.0049999952316284(1.15.16) 0.7749999761581421(1.15.16) 2.9200000762939453(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "gable03.iff" } }
@@ -5918,9 +5820,9 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0331950200049214(1.15.16) } { 'STR' "-0.033195" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0021431683504730(1.15.16) } { 'STR' "0.002143" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0073029043615112(1.15.16) } { 'STR' "0.007303" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1882352941176471(1.15.16) } { 'STR' "-0.188235" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0414117644814884(1.15.16) } { 'STR' "0.041412" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Gable04" }
@@ -6026,7 +5928,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.8773999810218811(1.15.16) -1.3250000476837158(1.15.16) 0.1199999973177910(1.15.16) 0.8773999810218811(1.15.16) 0.8199999928474426(1.15.16) 2.7149999141693115(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.8399999737739563(1.15.16) -1.2209999561309814(1.15.16) 0.1199999973177910(1.15.16) 0.8399999737739563(1.15.16) 0.7749999761581421(1.15.16) 2.4200000762939453(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "gable05.iff" } }
@@ -6113,10 +6015,10 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0390243710541144(1.15.16) } { 'STR' "-0.039024" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0025195813760525(1.15.16) } { 'STR' "0.002520" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0085853615853845(1.15.16) } { 'STR' "0.008585" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000001016648(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0097465884906274(1.15.16) } { 'STR' "-0.009747" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0000000079879519(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0021442492031737(1.15.16) } { 'STR' "0.002144" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Gable06" }
@@ -8465,9 +8367,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000962222701(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000267206686(1.15.16) } { 'STR' "-0.000000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0004845164164555(1.15.16) } { 'STR' "0.000485" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000826139546(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000265869260(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0004845161043893(1.15.16) } { 'STR' "0.000485" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 

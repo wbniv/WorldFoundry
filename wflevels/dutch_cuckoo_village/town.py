@@ -408,7 +408,11 @@ def stalls(t):
             m.column_z(xx1,yy,.72,.94,.12,'glass')
             for k in range(4):
                 ellipsoid(m,(xx1+.10*math.cos(k*1.6),yy+.10*math.sin(k*1.6),1.04),(.065,.06,.11),c,6,3)
-    # (The small cheese table that stood at (-2.15, 4.2) was removed for the fry stall, Will 2026-12-05.)
+    board(m,x-2,y-1,.47,.86,.45,.08,'oak')
+    for dx in (-.22,.22):
+        m.cylinder_y(x-2,.36,.19,y-1+dx-.024,y-1+dx+.024,'wood',14)
+    for k in range(2):
+        m.column_z(x-2+k*.26,y-1,.56,.68,.15,'cheese',16)
 
 
 
@@ -417,9 +421,6 @@ def stalls(t):
 COFFEE_X=-4.30
 COFFEE_FRONT=-.22-1.55/2
 COFFEE_W=1.95            # widened from 1.38 (Will, 2026-12-05: "a bit wider and look like de dampkring")
-COFFEE_CUP=(COFFEE_X-.40,COFFEE_FRONT-.305,.36)       # the table cup the steam rises from
-STEAM_PUFFS=3
-STEAM_RISE=.24
 
 
 def bicycle(m,x,y,heading,frame='black',crate=False,ground=.13):
@@ -459,35 +460,132 @@ def bicycle(m,x,y,heading,frame='black',crate=False,ground=.13):
         sp(P(.19,0,.27),P(.31,0,.27),.1,'oak')                       # the front crate
 
 
+def ellipse_y(m,cx,cz,rx,rz,y,color,n=28):
+    """A flat ellipse in the x-z plane at depth y, facing the street (-y)."""
+    m.face([(cx+rx*math.cos(k*math.tau/n),y,cz+rz*math.sin(k*math.tau/n)) for k in range(n)],color)
+
+
+def arch_y(m,cx,z0,width,z1,y,color,n=10):
+    """A round-arched panel facing -y: square-cornered from z0 up to z1, then a half circle on top."""
+    r=width/2
+    pts=[(cx-r,y,z0),(cx+r,y,z0)]+[(cx+r*math.cos(math.pi*k/n),y,z1+r*math.sin(math.pi*k/n)) for k in range(n+1)]
+    m.face(pts,color)
+
+
+def medallion(m,cx,cz,half,yb,reach=1.25):
+    """De Dampkring's panel ornament, from photographs (plan, 2026-12-06): on a niche face at depth yb, a gilt-framed
+    blue square with red and orange roses below it, and standing forward of it a silver frame round amber glass with a
+    green jewel, from which four sculpted silver arms reach out in 3D, each ending in a gilt boss. Layers step 1 cm."""
+    board(m,cx,yb-.01,cz-half*1.06,half*2.12,.01,half*2.12,'gold')
+    board(m,cx,yb-.02,cz-half*.94,half*1.88,.01,half*1.88,'stained')
+    for dx,r,col in ((-.75,.27,'red'),(.0,.22,'clay'),(.72,.25,'red')):
+        m.disc_y(cx+dx*half,cz-half*1.36,r*half,yb-.01,col,10)
+    board(m,cx,yb-.035,cz-half*.40,half*.80,.02,half*.80,'silver')
+    board(m,cx,yb-.05,cz-half*.29,half*.58,.01,half*.58,'cheese')
+    m.disc_y(cx,cz,half*.10,yb-.062,'teal',8)
+    for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+        a=(cx+dx*half*.40,yb-.04,cz+dz*half*.40)
+        b=(cx+dx*half*reach,yb-.04,cz+dz*half*reach)
+        spar(m,a,b,half*.24,'silver')
+        mid=(cx+dx*half*(.40+reach)/2,yb-.045,cz+dz*half*(.40+reach)/2)
+        ellipsoid(m,mid,(half*(.22 if dx else .15),.016,half*(.15 if dx else .22)),'silver',8,4)
+        ellipsoid(m,b,(half*.20,.01,half*.20),'gold',8,4)
+
+
 def coffeeshop(t):
     m=t.mesh('Coffeeshop')
     x0,fy,w=COFFEE_X,COFFEE_FRONT,COFFEE_W
-    # A De Dampkring-style shopfront (an interpretation: no photograph was available): black pilasters, a deep black
-    # fascia with gold lettering bars, two framed display windows, a dark door with a brass handle, a dark green canopy.
-    for side in (-1,1):
-        board(m,x0+side*(w/2-.07),fy-.035,.13,.14,.07,1.0,'black')
-    board(m,x0,fy-.05,1.13,w*.94,.06,.34,'black')
-    for k in range(14):
-        board(m,x0-.38+k*.105,fy-.088,1.20 if k%3 else 1.19,.06,.014,.11 if k%3 else .13,'gold')
-    for side in (-1,1):
-        wx=x0+side*.62
-        board(m,wx,fy-.04,.34,.66,.05,.70,'black')                       # frame
-        board(m,wx,fy-.07,.38,.54,.02,.62,'glass')                       # pane
-        board(m,wx,fy-.085,.66,.54,.012,.025,'black')                    # a glazing bar
-    board(m,x0,fy-.045,.13,.48,.05,.97,'black')                          # the door
-    board(m,x0,fy-.07,.15,.38,.02,.80,'dark')
-    board(m,x0+.14,fy-.09,.58,.03,.03,.10,'gold')                        # handle
-    left,right=x0-w/2-.03,x0+w/2+.03
-    for i in range(6):                                                   # the canopy: dark green, sloping out
+    L=x0-w/2
+    def X(f):
+        """A position across the shopfront, as a fraction of its width measured on the photograph."""
+        return L+f*w
+    # De Dampkring's shopfront, after a photograph (plan, section 2026-12-06): carved Art Nouveau joinery in honey
+    # varnish, three tall windows under arched stained glass, a glazed door under an oval sign, a panelled side door,
+    # four turned columns with green-glass beads, a slate canopy with a garland. Coplanar layers step forward at least
+    # 1 cm: closer layers flickered on the device. The earlier black-and-gold guess was made without a photograph.
+    F0=fy-.10                                                            # the shopfront's face
+    board(m,x0,fy-.085,.13,w-.02,.03,1.30,'varnish')                   # the joinery's backing, z .13-1.43
+    board(m,x0,F0-.015,1.36,w,.03,.05,'varnish')                       # cornice ledge
+    # three tall windows over a pale plinth carved with scrolls and an orange roundel
+    wins=(X(.083),X(.183),X(.282))
+    board(m,X(.1775),F0-.005,.13,.60,.01,.105,'white')                # 0.1 m: a third of the first build's (Will, 2026-12-06)
+    prev=None
+    for k in range(25):
+        px,pz=X(.04)+k*(X(.315)-X(.04))/24,.182+.026*math.sin(k*.9)
+        if prev:
+            spar(m,(prev[0],F0-.016,prev[1]),(px,F0-.016,pz),.009,'slate')
+        prev=(px,pz)
+    m.disc_y(X(.1775),.182,.024,F0-.03,'clay',14)
+    for wx in wins:
+        board(m,wx,F0-.005,.265,.17,.01,.705,'glass')
+    for f in (.03,.133,.233,.325):                                       # sash stiles and mullions
+        board(m,X(f),F0-.01,.235,.028,.02,.765,'varnish')
+    for z in (.235,.97):                                                 # bottom and top rails
+        board(m,X(.1775),F0-.01,z,.60,.02,.03,'varnish')
+    for wx in wins:                                                      # the arched transoms: a cream niche
+        arch_y(m,wx,1.06,.15,1.20,F0-.01,'cream')                       # and the medallion
+        medallion(m,wx,1.165,.042,F0-.01,reach=1.3)
+    # the glazed entrance door under the oval sign
+    dx=X(.513)
+    board(m,dx,F0-.005,.13,.33,.01,.84,'varnish')
+    board(m,dx,F0-.015,.45,.25,.01,.46,'glass')
+    board(m,dx,F0-.015,.17,.25,.01,.23,'oak')
+    board(m,dx+.13,F0-.03,.56,.02,.02,.09,'gold')                       # handle
+    ellipse_y(m,dx,1.20,.21,.135,F0-.01,'clay')                         # the orange cartouche
+    ellipse_y(m,dx,1.215,.165,.095,F0-.02,'cobalt')                     # the dark-blue oval
+    for k in range(9):                                                   # its gold script, as lettering bars
+        board(m,dx-.12+k*.03,F0-.03,1.19 if k%2 else 1.20,.018,.008,.055 if k%3 else .07,'gold')
+    for k in range(9):                                                   # and the small line under it
+        board(m,dx-.06+k*.015,F0-.02,1.085,.009,.008,.022,'gold')
+    sx=X(.637)                                                           # the narrow side panel with notices
+    board(m,sx,F0-.005,.13,.09,.01,.84,'varnish')
+    board(m,sx,F0-.015,.48,.065,.01,.38,'glass')
+    for zz,col in ((.74,'cream'),(.62,'cream'),(.52,'green')):
+        board(m,sx,F0-.025,zz,.045,.01,.07,col)
+    # the panelled side door under a square stained panel
+    rx=X(.837)
+    board(m,rx,F0-.005,.13,.29,.01,.86,'varnish')
+    board(m,rx,F0-.015,.62,.09,.01,.17,'glass')
+    board(m,rx,F0-.015,.36,.11,.01,.02,'dark')                          # letterbox
+    board(m,rx,F0-.015,.16,.21,.01,.16,'oak')
+    board(m,rx-.11,F0-.03,.52,.02,.02,.04,'gold')
+    # over it, a moulded frame round a round-arched niche with the medallion (not a cross: Will, 2026-12-06, "looks
+    # like a swedish flag ... the things coming from the center are silver extensions in 3d")
+    board(m,rx,F0-.005,1.05,.27,.01,.29,'varnish')
+    arch_y(m,rx,1.07,.21,1.205,F0-.02,'cream')
+    medallion(m,rx,1.165,.062,F0-.02,reach=1.25)
+    # four turned columns on carved brackets, each with a gilded ring, a green-glass bead and a capital, and a gilded
+    # carved pilaster above it in the sign band
+    for cx in (X(.34),X(.39),X(.70),X(.957)):
+        cy=F0-.045
+        board(m,cx,F0-.03,.26,.07,.06,.22,'varnish')
+        ellipsoid(m,(cx,F0-.065,.32),(.03,.02,.05),'varnish',8,4)
+        m.column_z(cx,cy,.48,.51,.04,'gold',10)
+        m.column_z(cx,cy,.51,.97,.022,'varnish',10)
+        ellipsoid(m,(cx,cy,.66),(.04,.04,.11),'varnish',10,5)
+        ellipsoid(m,(cx,cy,.90),(.034,.034,.032),'teal',10,5)
+        m.column_z(cx,cy,.935,.955,.032,'gold',10)
+        board(m,cx,F0-.03,.96,.08,.06,.07,'varnish')
+        board(m,cx,F0-.015,1.04,.04,.01,.30,'varnish')
+        board(m,cx,F0-.025,1.07,.012,.01,.24,'gold')
+        for zz in (1.09,1.19,1.29):
+            m.disc_y(cx,zz,.018,F0-.04,'gold',10)
+    # the slate canopy, its garland and small lights
+    left,right=L-.02,x0+w/2+.02
+    for i in range(6):
         a0=left+(right-left)*i/6
         b0=left+(right-left)*(i+1)/6
-        top=[(a0,fy-.01,1.10),(b0,fy-.01,1.10),(b0,fy-.38,.99),(a0,fy-.38,.99)]
-        m.face(top,'green')
-        m.face(top[::-1],'green')
-    board(m,x0,fy-.38,.95,right-left,.025,.06,'gold')                    # gold edge
-    def leaf(lx,lz,R,y):
-        """A cream disc with a seven-finger leaf (each finger a thin triangle): a leaf, not a blob."""
-        m.disc_y(lx,lz,R*1.22,y+.023,'cream',24)
+        top=[(a0,F0,1.46),(b0,F0,1.46),(b0,F0-.10,1.42),(a0,F0-.10,1.42)]     # shallow, as in the photo: a
+        m.face(top,'slate')                                                    # deeper one hid the transoms
+        m.face(top[::-1],'slate')                                              # from the Journey's height
+    board(m,x0,F0-.10,1.39,right-left,.02,.035,'slate')
+    board(m,x0,F0-.03,1.455,w-.06,.05,.05,'leaf')
+    for k in range(13):
+        ellipsoid(m,(L+.08+k*(w-.16)/12,F0-.06,1.475),(.014,.014,.014),'yellow',6,3)
+    def leaf(lx,lz,R,y,disc='cream'):
+        """A seven-finger leaf (each finger a thin triangle), optionally on a disc: a leaf, not a blob."""
+        if disc:
+            m.disc_y(lx,lz,R*1.22,y+.023,disc,24)
         for ang,length in ((90,1.0),(62,.86),(118,.86),(36,.62),(144,.62),(14,.38),(166,.38)):
             a=math.radians(ang)
             ux,uz=math.cos(a),math.sin(a)
@@ -495,88 +593,167 @@ def coffeeshop(t):
             base=.10*R
             m.prism_xz([(lx+ux*.12*R+px*base,lz+uz*.12*R+pz*base),(lx+ux*.12*R-px*base,lz+uz*.12*R-pz*base),
                         (lx+ux*R*length,lz+uz*R*length)],y,y+.02,'leaf')
-    leaf(x0-w*.40,1.30,.125,fy-.098)
-    # A flag sign on an arm off the landing-side wall, facing the approach from the bridge and the canal.
-    ax=x0-w/2
+    # The projecting sign, like the real one: red, a yellow border and a yellow oval; the leaf sits on the oval where the
+    # real sign has its name (Will asked for a leaf sign, 2026-12-04). It hangs from an arm off the landing-side wall,
+    # facing the approach from the bridge and the canal.
+    ax=L
     spar(m,(ax,fy-.06,1.80),(ax-.34,fy-.06,1.80),.025,'dark')
-    for dx in (-.10,-.30):
-        spar(m,(ax+dx,fy-.06,1.80),(ax+dx,fy-.06,1.67),.008,'dark')
-    leaf(ax-.20,1.50,.13,fy-.075)
-    # Terrace: two round tables with a chair either side, and a cup on the first.
-    for tx in (x0-.40,x0+.40):
-        ty=fy-.305
-        m.column_z(tx,ty,.13,.26,.015,'dark',8)
-        m.column_z(tx,ty,.26,.285,.13,'brass',16)
-        for dx in (-.22,.22):
-            board(m,tx+dx,ty,.13,.09,.09,.03,'oak')
-            for lx,ly in ((-.035,-.035),(.035,-.035),(-.035,.035),(.035,.035)):
-                board(m,tx+dx+lx,ty+ly,.115,.012,.012,.12,'wood')
-            board(m,tx+dx+(.043 if dx<0 else -.043),ty,.16,.014,.09,.11,'oak')
-    cx,cy,cz=COFFEE_CUP
-    m.column_z(cx,cy,.285,.325,.028,'cream',10)
-    m.column_z(cx,cy,.325,.327,.022,'dark',10)
-    board(m,cx+.034,cy,.30,.014,.008,.02,'cream')                           # the handle
-    # Menu board: a dark A-frame with chalk lines, between the tables and the wall.
-    mx,my=x0+w*.40,fy-.13
+    for ddx in (-.10,-.30):
+        spar(m,(ax+ddx,fy-.06,1.80),(ax+ddx,fy-.06,1.68),.008,'dark')
+    sgx,sgz=ax-.19,1.57
+    board(m,sgx,fy-.06,sgz-.11,.32,.02,.22,'red')
+    for bz in (sgz-.10,sgz+.088):
+        board(m,sgx,fy-.075,bz,.30,.01,.012,'yellow')
+    for bx in (sgx-.145,sgx+.145):
+        board(m,bx,fy-.075,sgz-.10,.012,.01,.20,'yellow')
+    ellipse_y(m,sgx,sgz,.10,.075,fy-.08,'yellow')
+    leaf(sgx,sgz,.06,fy-.11,disc=None)
+    # No terrace: De Dampkring has no tables outside (Will, 2026-12-06: "need to smoke inside"); the tables, the cup and
+    # its steam are gone.
+    # Menu board: a dark A-frame with chalk lines, on the pavement clear of the shopfront.
+    mx,my=x0+w*.40,fy-.36
     board(m,mx,my,.14,.20,.025,.30,'dark')
     for k in range(4):
         board(m,mx,my-.014,.18+k*.065,.15-.03*(k%2),.006,.014,'cream')
     for dx in (-.08,.08):
         spar(m,(mx+dx,my+.01,.14),(mx+dx*1.4,my+.12,.14),.015,'wood')
-    # Tulips in planters either side of the door.
-    for side,colour in ((-1,'red'),(1,'yellow')):
-        px=x0+side*.33
-        board(m,px,fy-.10,.13,.20,.13,.12,'oak')
-        for k in range(3):
-            ellipsoid(m,(px+(k-1)*.05,fy-.10,.30+.02*(k%2)),(.027,.025,.045),colour,6,3)
-    # Parked bicycles: two on the landing side of the coffeeshop, one at the east quay lamp post, one by the courtyard pump,
+    # Parked bicycles: two on the landing side of the coffeeshop, one on the quay past the fry shop's queue, one by the courtyard pump,
     # and a pair in front of the weigh house (Will, 2026-12-04: "there should be more bicycles, dutch style ofc").
     bikes=t.mesh('Bicycles')
     # Dutch bikes are brown or black (Will, 2026-12-05: "generally, bikes are brown or black").
     for bx,by,hd,col,cr in ((x0-w/2-.13,-.62,90,'black',True),(x0-w/2-.13,-.05,270,'wood',False),
-                            (1.55,-1.39,180,'oak',True),(-8.25,2.10,0,'black',False),
-                            (-7.30,3.45,45,'wood',True),(-0.30,4.30,0,'black',False),(1.05,4.38,180,'oak',True)):
+                            (4.50,-1.39,180,'oak',True),(-8.25,2.10,0,'black',False),
+                            (-7.30,3.45,45,'wood',True),(-1.05,4.30,0,'black',False),(1.05,4.38,180,'oak',True)):
         bicycle(bikes,bx,by,hd,col,cr,.175 if (bx,by)==(-7.30,3.45) else .13)
-    # Steam: puffs rise from the cup in a staggered loop (the director moves them).
-    for i in range(STEAM_PUFFS):
-        puff=t.mesh('CupSteam%d'%i,(cx,cy,cz+.04))
-        ellipsoid(puff,(0,0,0),(.026,.026,.034),'cream',8,4)
 
 
-FRIET=(-2.15,4.20)       # the fry stall in the weigh house's square, where the cheese table stood; the front faces -y, towards the Journey
+def dampkring_house(m,lit,w,d,wall):
+    """The coffeeshop's house above the shopfront, after the photographs (plan 2026-12-06): plain brick, two upper
+    floors of four tall white sash windows in two pairs, pale blinds drawn most of the way down behind the glass, a
+    flat stone cornice, no gable and no hoist. Photos show only the first floor: the second is assumed to match it.
+    Local coordinates, centred on the house, front at -d/2, as house() writes them."""
+    front=-d/2
+    top=2.90
+    board(m,0,0,.12,w,d,top-.12,wall)
+    board(m,0,0,top-.01,w-.02,d-.02,.03,'slate')                         # the flat roof
+    board(m,0,front-.035,top-.10,w+.06,.10,.08,'stone')                 # cornice
+    board(m,0,front-.02,top-.13,w+.02,.06,.03,'stone')
+    board(m,-w*.49,front-.02,.15,.035,.036,top-.30,'slate')             # downpipe at the left, as in the photo
+    for z0,h in ((1.58,.50),(2.22,.46)):                                # two upper floors
+        board(m,0,front-.02,z0-.05,w*.98,.04,.035,'stone')              # a stone sill course
+        for f in (.14,.38,.62,.86):
+            x=(f-.5)*w
+            pane(m,x,front-.04,z0,.30,h,'glass')
+            m.quad_y(x-.30*.41,z0+h*.30,x+.30*.41,z0+h-.045,front-.06,'white')   # the pale blind, most of the way down
+            m.quad_y(x-.30*.41,z0+h*.26,x+.30*.41,z0+h*.30,front-.065,'stone')  # its bottom rail
+            for col in (-1,1):                                           # night: the blinds glow warm
+                lit.quad_y(x+col*.30*.205-.30*.17,z0+h*.30,x+col*.30*.205+.30*.17,z0+h-.06,front-.075,'glow')
+
+def coffeeshop_glow(lit):
+    """Warm light in the shop windows and door glass at night, on the coffeeshop house's lit-window stagger; the
+    shopfront covers the house's own ground-floor panes and their glow."""
+    x0,fy,w=COFFEE_X,COFFEE_FRONT,COFFEE_W
+    L=x0-w/2
+    y=fy-.10-.03
+    for f in (.083,.183,.282):
+        lit.quad_y(L+f*w-.071,.28,L+f*w+.071,.95,y,'glow')
+    d=L+.513*w
+    lit.quad_y(d-.115,.46,d+.115,.90,y,'glow')
+    for f,half,yb in ((.083,.042,fy-.11),(.183,.042,fy-.11),(.282,.042,fy-.11),(.837,.062,fy-.12)):
+        cx=L+f*w                                                         # the medallions' amber glass
+        lit.quad_y(cx-half*.29,1.165-half*.29,cx+half*.29,1.165+half*.29,yb-.058,'glow')
 
 
-def frietkraam(t):
-    """A small chip stall after Vlaams Friteshuis Vleminckx (interpreted, no photograph): a narrow cream hut with a
-    serving hatch and oak counter, a red fascia with yellow lettering bars, a sauce menu board, a paper cone of chips
-    on the roof, a vendor and two customers queuing. Plan: docs/plans/2026-12-04-dutch-village-coffeeshop.md"""
-    m=t.mesh('Frietkraam')
-    x,y=FRIET
-    fy=y-.45
-    board(m,x,y,.13,1.30,.90,1.15,'cream')
-    board(m,x,y,.13,1.34,.94,.10,'stone')                                 # plinth
-    board(m,x,fy-.01,.55,.84,.02,.47,'dark')                              # the hatch
-    board(m,x,fy-.10,.55,1.00,.22,.04,'oak')                              # counter
+VLEMINCKX_X=2.49         # the fry shop is front-row house 5, across the town hall from De Dampkring (Will, 2026-12-06: "move it
+                         # to the front row! fries are soooo important!!!"); the canal in front leaves the camera a clear run
+FRIET_OPEN=660            # Vleminckx opens 11:00 every day (vleminckxdesausmeester.nl, 2026-12-06), in minutes of the day
+FRIET_CLOSE=(1140,1200)   # and closes 19:00, or 20:00 on Thursdays
+FRY_QUEUE_VIS=225         # the queue's visibility mailbox
+FRY_OPENING=.95           # the serving window's width; each door leaf is half of it
+
+
+def vleminckx_house(m,lit,w,d,wall):
+    """The fry shop, after Vlaams Friteshuis Vleminckx in Amsterdam (photographs, plan 2026-12-06): a ground-floor shop
+    in a narrow brick house. Cream front under a burgundy awning with a scalloped edge, a cream sign lettered in dark
+    red, a wide serving window with a stainless counter onto a white-tiled interior (fryers, a menu board, a server in
+    white); the ground floor is an open shell so the interior shows. Brick above with two white windows and a flat
+    cornice. Local coordinates, centred on the house, front at -d/2, as house() writes them; the doors and the queue
+    are their own meshes (vleminckx())."""
+    front=-d/2
+    inner=front+.90                                                       # the shop's back wall
+    top=2.40
+    board(m,0,(inner+d/2)/2,.12,w,d/2-inner,top-.12,wall)                 # the house behind the shop, full height
+    board(m,0,(front+inner)/2,1.45,w,inner-front,top-1.45,wall)           # and over it
+    jw=(w-FRY_OPENING)/2
     for side in (-1,1):
-        board(m,x+side*.50,fy-.02,.13,.10,.04,.95,'red')                  # red jambs
-    board(m,x,fy-.03,1.03,1.20,.05,.24,'red')                             # fascia
-    for k in range(9):
-        board(m,x-.42+k*.105,fy-.065,1.09,.06,.014,.12 if k%2 else .09,'yellow')
-    roof(m,x,y,1.28,1.46,1.06,.24,'slate')
-    for k in range(5):                                                    # a paper cone of chips: wide at the top
-        m.column_z(x,y,1.54+k*.075,1.54+(k+1)*.075,.045+.04*k,'cream' if k<4 else 'red',12)
-    for k,dx in enumerate((-.11,-.06,-.02,.03,.07,.11,0)):
-        spar(m,(x+dx*.6,y+(k%3-1)*.03,1.90),(x+dx*1.5,y+(k%3-1)*.05,2.10+.02*(k%2)),.034,'gold')
-    mx,my=x+1.0,fy-.45                                                    # the sauce menu board
-    board(m,mx,my,.13,.52,.04,.70,'dark')
-    for k,colour in enumerate(('red','yellow','cream','green','red','yellow')):
-        board(m,mx-.12+(k%2)*.24,my-.025,.24+.17*(k//2),.14,.01,.12,colour)
-    for dx in (-.20,.20):
-        spar(m,(mx+dx,my+.02,.13),(mx+dx*1.1,my+.22,.13),.02,'wood')
-    m.column_z(x-.95,fy-.15,.13,.45,.10,'dark',10)                        # a bin
-    person(m,x,y-.12,.14,'green',1.15)                                    # the vendor behind the hatch
-    person(m,x-.42,fy-.55,.14,'coat')                                     # the queue
-    person(m,x+.05,fy-.88,.14,'green')
+        board(m,side*(w/2-.03),(front+inner)/2,.12,.06,inner-front,1.33,'white')
+        board(m,side*(w/2-jw/2),front+.025,.48,jw,.05,.52,'white')
+    board(m,0,front+.025,.12,w,.05,.36,'white')                           # below the counter
+    board(m,0,front+.025,1.0,w,.05,.45,'white')                           # over the window
+    board(m,0,inner-.006,.12,w-.12,.012,1.33,'white')                     # the tiled back wall
+    board(m,0,(front+inner)/2,.12,w-.12,inner-front-.05,.01,'stone')      # floor
+    for dx in (-.30,.30):                                                 # fryers
+        board(m,dx,inner-.12,.13,.30,.18,.62,'silver')
+    board(m,0,inner-.017,.84,.72,.01,.34,'cream')                         # the menu board
+    for k in range(5):
+        for side in (-1,1):
+            board(m,side*.18,inner-.027,.92+k*.05,.28,.008,.012,'dark')
+    person(m,-.08,front+.42,.14,'white',1.15)                             # the server
+    board(m,-.08,front+.42-.122,.27,.23,.015,.26,'black')                 # black apron
+    board(m,0,front-.045,.48,FRY_OPENING+.06,.14,.03,'silver')            # the counter
+    # Sign and hours are painted textures, using the spare cells of the house atlas.
+    m.quad_y(-FRY_OPENING/2,1.03,FRY_OPENING/2,1.30,front-.027,'fry_sign')
+    m.quad_y(w/2-.15,1.08,w/2-.035,1.27,front-.035,'fry_hours')
+    # Red awning with white front edge, as on the current shop.
+    left,right=-w/2-.02,w/2+.02
+    top_=[(left,front-.01,1.43),(right,front-.01,1.43),(right,front-.40,1.32),(left,front-.40,1.32)]
+    m.face(top_,'red'); m.face(top_[::-1],'red')
+    board(m,0,front-.41,1.30,right-left,.012,.035,'white')
+    # Projecting fries-cone sign, mounted left of the awning.
+    cx=left+.10
+    m.face([(cx-.065,front-.43,1.48),(cx+.065,front-.43,1.48),(cx,front-.43,1.30)],'white')
+    for dx in (-.035,0,.035):
+        spar(m,(cx+dx,front-.44,1.46),(cx+dx*.8,front-.44,1.54),.012,'yellow')
+    # brick above: two white windows, lit at night, a stone sill, a flat cornice and roof
+    board(m,0,front-.02,1.53,w*.96,.04,.035,'stone')
+    for xx in (-w*.25,w*.25):
+        pane(m,xx,front-.04,1.62,.34,.50,'glass')
+        for col in (-1,1):
+            lit.quad_y(xx+col*.34*.205-.34*.17,1.67,xx+col*.34*.205+.34*.17,2.07,front-.07,'glow')
+    board(m,0,front-.035,top-.10,w+.04,.10,.08,'stone')
+    board(m,0,0,top-.01,w-.02,d-.02,.03,'slate')
+
+
+def vleminckx(t):
+    """The fry shop's doors and queue, in world coordinates. The two upper shutters are their own meshes, hinged
+    at the serving window's edges and built shut across it; the director swings them open at 11:00 and shut at closing
+    (fry-hours in director.py). The queue lines up along the quay beside the right-hand door, shown only while open."""
+    x,fy=VLEMINCKX_X,-.22-1.55/2
+    half=FRY_OPENING/2
+    for name,side in (('FryDoorL',-1),('FryDoorR',1)):
+        d=t.mesh(name,(x+side*half,fy,0))
+        cx=-side*half/2                                                   # the leaf runs from the hinge to the middle
+        # Only the upper half is a shutter; its outside is dark green, its inside white.
+        board(d,cx,-.02,.52,half,.03,.48,'green')
+        board(d,cx,.001,.53,half-.018,.012,.46,'white')
+        # The printed inner face rotates with the shutter and is hidden when closed.
+        x0,x1=cx-half*.46,cx+half*.46
+        d.face([(x0,.009,.55),(x0,.009,.97),(x1,.009,.97),(x1,.009,.55)],
+               'fry_sizes' if side<0 else 'fry_sauces')
+    q=t.mesh('FryQueue',visibility=FRY_QUEUE_VIS)
+    person(q,x+half+.20,fy-.46,.14,'coat')
+    person(q,x+half+.55,fy-.47,.14,'green')
+    person(q,x+half+.95,fy-.48,.14,'cobalt')
+    # Chrome posts and red queue rope along the front of the line.
+    for post_x in (x+half+.16,x+half+1.12):
+        q.column_z(post_x,fy-.60,.13,.48,.018,'silver',8)
+    spar(q,(x+half+.16,fy-.60,.44),(x+half+1.12,fy-.60,.44),.018,'red')
+    cx,cy=x+half+1.05,fy-.58                                              # the paper cone, red and white, with chips
+    for k in range(4):
+        q.column_z(cx,cy,.36+k*.025,.36+(k+1)*.025,.012+.008*k,'white' if k%2 else 'red',8)
+    for dx in (-.012,0,.012):
+        spar(q,(cx+dx,cy,.44),(cx+dx*1.6,cy+.005,.49),.008,'cheese')
+
 
 # Each flight starts above the weathervane and ends inside the plinth.
 RAIN_GROUPS = 24
@@ -618,9 +795,9 @@ def build():
     mill(t,'PolderMill',10.0,0.45,True)
     stalls(t)
     coffeeshop(t)
-    frietkraam(t)
+    vleminckx(t)
     lights=[t.mesh('LitWindows'+str(i),visibility=200+i) for i in range(8)]
-    rows=[(-.22,[-10.7,-8.85,-7.0,COFFEE_X,-2.42,2.49,4.29]),
+    rows=[(-.22,[-10.7,-8.85,-7.0,COFFEE_X,-2.42,VLEMINCKX_X,4.29]),
           (3.30,[-10.7,-8.92,-4.68,4.98,9.8]),(6.14,[-10.7,-8.92,-4.68,4.98,9.8]),
           # The tenth back-row house sat at 5.9; at 1.64 m wide it stood 0.15 m in the side canal (Will, 2026-12-02:
           # "some objects extend into the water"). At 5.74 its wall stops at the canal edge; only its eave, 2 m up, overhangs.
@@ -632,13 +809,20 @@ def build():
             # Lit panes share a visibility actor per stagger; convert their local vertices to world space.
             lit=lights[count%len(lights)]
             offset=len(lit.vertices)
-            coffee=(row==-.22 and x==COFFEE_X)      # house 3 is the coffeeshop: wider, in dark brick
-            house(m,lit,0,0,COFFEE_W if coffee else 1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,
-                  'w_dark' if coffee else WALLS[(count*5)%len(WALLS)])
+            coffee=(row==-.22 and x==COFFEE_X)      # house 3 is the coffeeshop: wider, in red-brown brick like De Dampkring's
+            if coffee:                              # De Dampkring's own house: two upper floors, flat cornice, no hoist
+                dampkring_house(m,lit,COFFEE_W,1.55,'w_red')
+            elif row==-.22 and x==VLEMINCKX_X:      # the fry shop's house
+                vleminckx_house(m,lit,1.38+.13*(count%3),1.55,WALLS[(count*5)%len(WALLS)])
+            else:
+                house(m,lit,0,0,1.38+.13*(count%3),1.55,1.50+.27*(count%4),count,WALLS[(count*5)%len(WALLS)])
             for i in range(offset,len(lit.vertices)):
                 a,b,c=lit.vertices[i]
                 lit.vertices[i]=(a+x,b+row,c)
+            if coffee:
+                coffee_lit=lit
             count+=1
+    coffeeshop_glow(coffee_lit)
     m=t.mesh('Courtyard')
     board(m,-6.85,4.7,.135,2.35,2.9,.04,'grass')
     for x,y in ((-7.64,5.5),(-5.98,5.45),(-8.3,2),(-10.9,7.5),(3.28,7.5),(9.9,8.01)):
@@ -662,7 +846,8 @@ def build():
         spar(yard,(xx,yy,2.21),(xx-.52,yy,2.21),.075,'wood')
         spar(yard,(xx-.49,yy,2.20),(xx-.49,yy,1.74),.017,'dark')
         board(yard,xx-.3,yy-.25,.14,.34,.39,.32,'oak')
-    for xx,yy in ((-2.9,-1.38),(2.15,-1.37),(-7.58,2.25),(2.85,3.7)):
+    # The east quay lamp post stood at x 2.15, where the fry shop's left door now swings out; it moves beside the town hall.
+    for xx,yy in ((-2.9,-1.38),(1.32,-1.37),(-7.58,2.25),(2.85,3.7)):
         yard.column_z(xx,yy,.14,1.1,.041,'dark')
         board(yard,xx,yy,1.10,.14,.14,.18,'cream')
         person(yard,xx+.24,yy,.14,'coat')

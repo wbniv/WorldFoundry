@@ -1,11 +1,14 @@
 """Compile the local-time timetable and a periodic camera spline to level zForth."""
-from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES, COFFEE_CUP, STEAM_PUFFS, STEAM_RISE
+from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES, FRIET_OPEN, FRIET_CLOSE, FRY_QUEUE_VIS
 import forth
 
-# Landing, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
+# Landing, the fry shop, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
 # mill panorama and growers' bank. Each knot pairs an eye with its point of interest.
 ROUTE = [
     (-2.3,-10.3,6.15,-2.15,-.80,2.25),
+    # Low over the canal in front of the fry shop, looking in under its awning through the serving window (Will,
+    # 2026-12-06: "we don't see into the fry stall"; open water in front of the front row leaves the camera a clear run).
+    (2.49,-3.40,1.55,2.49,-.60,.75),
     # Over the canal, low and close to the coffeeshop's awning, terrace and sign (plan 2026-12-04-dutch-village-coffeeshop).
     (-3.30,-4.10,2.90,-4.05,-1.00,.95),
     (-5.95,-3.65,5.75,-6.55,.75,1.45),
@@ -149,16 +152,25 @@ def script(ix,fields):
           *[f' cv-i cv@ {i} = cv-w cv@ 0 > & if 1 else 0 then {217+i} cv!' for i in range(RING_FRAMES)],
           f' cv-sc cv@ 2 * cv-frac -.16 * cv-s cv@ 90 - 30 / cv-sm 1.4 * - {ix["Runoff"]} cv-wz',
           f' cv-sc cv@ 12 / cv-sin .13 * {ix["WaterGlints"]} cv-wx',
-          *[f' cv-sc cv@ 3 / {i/STEAM_PUFFS:.4f} + cv-frac {STEAM_RISE} * {COFFEE_CUP[2]+.04:.3f} + {ix["CupSteam"+str(i)]} cv-wz' for i in range(STEAM_PUFFS)],
           ' cv-hr cv@ 60 * cv-mi cv@ + cv-s cv!']
     for i in range(8):
         out.append(f' cv-sc cv@ 6 / {i*.123} + cv-sin .075 * {ix["Lamplight"+str(i)]} cv-wx')
         stagger=(i*5%8)*7.5
         out.append(f' cv-s cv@ {1050+stagger} >= cv-s cv@ {330+stagger} < + quay-lights & if 1 else 0 then {200+i} cv!')
-    out+=[' ;',': quay-tick',
+    # The fry stall keeps Vleminckx's hours: open 11:00, closed 19:00 (20:00 on Thursdays). WALL_DAY counts days from
+    # 2000-01-01, a Saturday, so (day + 5) mod 7 is the weekday with Monday 0 and Thursday 3. The doors swing almost half a
+    # turn (169.2 degrees) about their hinges, eased over 6 s (0.1 minute), and the queue shows while they are more than half open.
+    out+=[' ;',': fry-hours',
+          f' INDEXOF_WALL_DAY cv@ 5 + 7 cv-mod 3 = if {FRIET_CLOSE[1]} else {FRIET_CLOSE[0]} then cv-w cv!',
+          ' cv-hr cv@ 60 * cv-mi cv@ + cv-sc cv@ 60 / + cv-s cv!',
+          f' cv-s cv@ {FRIET_OPEN} - .1 / cv-sm 1 cv-s cv@ cv-w cv@ - .1 / cv-sm - * cv-f cv!',
+          f' cv-f cv@ -.47 * {ix["FryDoorL"]} cv-wc',
+          f' cv-f cv@ .47 * {ix["FryDoorR"]} cv-wc',
+          f' cv-f cv@ .5 > if 1 else 0 then {FRY_QUEUE_VIS} cv! ;',
+          ': quay-tick',
           ' INDEXOF_WALL_SECOND cv@ cv-sc cv! INDEXOF_WALL_MINUTE cv@ cv-mi cv! INDEXOF_WALL_HOUR cv@ cv-hr cv!',
           ' cv-mi cv@ 60 * cv-sc cv@ + cv-tm cv!',
           f' cv-tm cv@ 48 / cv-frac {ix["PostMillSails"]} cv-wb',
           f' cv-tm cv@ 72 / .087 + cv-frac {ix["PolderMillSails"]} cv-wb',
-          ' cv-hands cv-figs cv-bird quay-crossing quay-market quay-weather quay-sky quay-camera ;','quay-tick']
+          ' cv-hands cv-figs cv-bird quay-crossing quay-market quay-weather quay-sky quay-camera fry-hours ;','quay-tick']
     return '\n'.join(out)+'\n'

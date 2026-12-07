@@ -14,6 +14,9 @@ COLORS = {
     'mud': (104,85,58), 'pave': (148,123,104), 'gold': (210,161,67),
     'skin': (209,161,121), 'coat': (61,90,112), 'cheese': (228,167,58),
     'rain': (145,166,170), 'brass': (172,127,61), 'black': (43,40,39),
+    # De Dampkring's shopfront (2026-12-06): honey varnished joinery, green-glass beads, stained-glass blue.
+    'varnish': (164,94,44), 'teal': (48,150,128), 'stained': (58,96,178), 'silver': (178,182,190),
+    'maroon': (118,30,40),           # Vleminckx's awning and lettering (2026-12-06)
 }
 TILE = 32
 SIZE = 256
@@ -36,7 +39,7 @@ def pixels():
                         shade *= .78
                 elif key in ('tile', 'slate'):
                     shade *= .56 if y%8 == 0 else .9 + .14*math.cos((x + y//8*3)*.65)
-                elif key in ('wood', 'oak', 'dark'):
+                elif key in ('wood', 'oak', 'dark', 'varnish'):
                     shade *= .91 + .09*math.sin(y*.72 + .5*math.sin(x*.2))
                     if y%12 == 0:
                         shade *= .73
