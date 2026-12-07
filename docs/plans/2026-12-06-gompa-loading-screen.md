@@ -39,6 +39,8 @@ The notification does not itself create a loading screen on those platforms. Wil
 
 The first iOS CodeMagic build failed at CMake configuration because the runner's current Xcode supports Simulator deployment targets starting at iOS 15 while the workflow selected 13. The Simulator workflow now selects 15 and the target honors the configured deployment target; the default device target remains 13. Re-run CodeMagic and report its result rather than treating the earlier accepted job as a pass.
 
+The host overlays and the Simulator target correction are committed and pushed as `c9c786c59`. Updated CodeMagic jobs are Mac `6b16c987b75ad411c31fabfa` and iOS `6b16c988cb1ed71b99d68375`; both were still waiting or queued before provisioning at the last check. CI packages a per-level Gompa artwork fixture and enables a bounded capture-only loading hold; normal launches do not incur that hold. The CI screenshots, overlay logs and first-frame traces must be inspected before claiming either platform passes.
+
 The previous `task build-clocks-apk` font failure came from `scripts/clock_dependencies.py` making an external font path relative to the repository root. Absolute external dependency paths are now retained, the dependency tests pass, and the bundle progressed past the prior failure. A separate missing Gradle lint dependency on the artwork-copy task was corrected; release packaging succeeded.
 
 **Implementation in progress · 2026-12-06**

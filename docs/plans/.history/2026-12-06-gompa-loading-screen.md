@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/c9c786c59) | Add Apple per-level loading overlays |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/1ef6d7434) | Document Apple loading screen follow-up |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/781a2eba8) | Record loading screen device checks |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/1e08e3ec8) | Restore Android per-level loading screens |
 
 <!--history-meta v1
+c9c786c59	author	Will Norris
+c9c786c59	added	3
+c9c786c59	deleted	1
+c9c786c59	files	1
 1ef6d7434	author	Will Norris
 1ef6d7434	added	6
 1ef6d7434	deleted	0
