@@ -26,6 +26,9 @@
 namespace wf_macos_window
 {
 
+void InstallLoadingHooks();
+void RemoveLoadingHooks();
+
 // Create the window and attach a CAMetalLayer to its content view. Returns
 // false — without aborting — if GLFW cannot initialise or the window cannot be
 // created, which is the expected result on a headless build machine.

@@ -25,6 +25,8 @@
 
 #import <Cocoa/Cocoa.h>
 #import <QuartzCore/CAMetalLayer.h>
+#include <game/loading_events.h>
+#include <game/loading_catalog.h>
 #import <Metal/Metal.h>
 
 #define GLFW_INCLUDE_NONE
@@ -40,9 +42,11 @@
 #include <game/level_menu.h>
 
 #include <atomic>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <unistd.h>
 
 // The joystick-button seam the engine reads. Linux feeds it from
 // ProcessXEvents (gfx/gl/mesa.cc:263), Android from native_app_entry.cc:134.
@@ -66,6 +70,86 @@ namespace {
 
 GLFWwindow*    g_window     = nullptr;
 CAMetalLayer*  g_layer      = nil;
+CALayer* g_loadingOverlay = nil;
+CALayer* g_loadingProgress = nil;
+CALayer* g_loadingFlags[20] = {};
+CATextLayer* g_loadingLabel = nil;
+std::uint64_t g_loadingGeneration = 0;
+
+NSString* LoadingLevelId(int index)
+{
+    NSString* path = [[NSBundle mainBundle] pathForResource:@"levels" ofType:@"manifest"];
+    NSData* data = path ? [NSData dataWithContentsOfFile:path] : nil;
+    if (!data || !data.length) return nil;
+    std::string id = wfloading::levelId(std::string((const char*)data.bytes, data.length), index);
+    return id.empty() ? nil : [NSString stringWithUTF8String:id.c_str()];
+}
+void LoadingStart(void*, int index, std::uint64_t generation)
+{
+    if (!g_layer || generation <= g_loadingGeneration) return;
+    [g_loadingOverlay removeFromSuperlayer]; g_loadingGeneration = generation;
+    [CATransaction begin]; [CATransaction setDisableActions:YES];
+    CALayer* overlay = [CALayer layer]; overlay.frame = g_layer.bounds;
+    overlay.autoresizingMask = kCALayerWidthSizable | kCALayerHeightSizable;
+    overlay.backgroundColor = [[NSColor colorWithRed:0.055 green:0.09 blue:0.12 alpha:1] CGColor];
+    NSString* levelId = LoadingLevelId(index);
+    NSString* path = levelId ? [[NSBundle mainBundle] pathForResource:levelId ofType:@"png" inDirectory:@"loading"] : nil;
+    NSImage* image = path ? [[NSImage alloc] initWithContentsOfFile:path] : nil;
+    if (image) {
+        overlay.contents = (__bridge id)[image CGImageForProposedRect:nullptr context:nil hints:nil];
+        overlay.contentsGravity = kCAGravityResizeAspect;
+#if !__has_feature(objc_arc)
+        [image release];
+#endif
+    }
+    CATextLayer* label = [CATextLayer layer];
+    label.frame = CGRectMake(24, 48, MAX(1, overlay.bounds.size.width - 48), 28);
+    label.autoresizingMask = kCALayerWidthSizable | kCALayerMaxYMargin;
+    label.string = [levelId isEqualToString:@"monastery_village"] ? @"CLOUDGATE GOMPA · Loading…" : @"Loading…"; label.fontSize = 18;
+    label.foregroundColor = [[NSColor whiteColor] CGColor];
+    label.contentsScale = [NSScreen mainScreen].backingScaleFactor;
+    [overlay addSublayer:label];
+    CALayer* progress = [CALayer layer]; progress.frame = CGRectMake(24, 30, 0, 4);
+    progress.backgroundColor = [[NSColor whiteColor] CGColor]; [overlay addSublayer:progress];
+    for (auto& flag : g_loadingFlags) flag = nil;
+    if ([levelId isEqualToString:@"monastery_village"]) {
+        NSArray<NSColor*>* colors = @[[NSColor colorWithRed:.21 green:.44 blue:.65 alpha:1], [NSColor colorWithWhite:.9 alpha:1], [NSColor colorWithRed:.7 green:.22 blue:.17 alpha:1], [NSColor colorWithRed:.24 green:.52 blue:.37 alpha:1], [NSColor colorWithRed:.88 green:.70 blue:.29 alpha:1]];
+        CGFloat spacing = MAX(1, overlay.bounds.size.width - 48) / 20;
+        for (int i = 0; i < 20; ++i) {
+            CALayer* flag = [CALayer layer]; flag.anchorPoint = CGPointMake(.5, 1);
+            flag.bounds = CGRectMake(0, 0, MAX(1, spacing - 2), 22);
+            flag.position = CGPointMake(24 + spacing * (i + .5), 42);
+            flag.backgroundColor = [colors[i % 5] CGColor]; flag.opacity = .3;
+            CABasicAnimation* wave = [CABasicAnimation animationWithKeyPath:@"transform.rotation.z"];
+            wave.fromValue = @(-.09); wave.toValue = @(.09); wave.duration = 1.2; wave.autoreverses = YES; wave.repeatCount = HUGE_VALF; wave.beginTime = CACurrentMediaTime() + i * .04;
+            [flag addAnimation:wave forKey:@"wave"]; [overlay addSublayer:flag]; g_loadingFlags[i] = flag;
+        }
+    }
+    g_loadingOverlay = overlay; g_loadingLabel = label; g_loadingProgress = progress;
+    [g_layer addSublayer:overlay]; [CATransaction commit]; [CATransaction flush];
+    std::printf("loading-ui: shown generation=%llu art=%s\n", (unsigned long long)generation, image ? "yes" : "no"); std::fflush(stdout);
+    // Opt-in CI capture only. Core Animation can composite while this thread waits.
+    const char* hold = std::getenv("WF_LOADING_TEST_HOLD_MS");
+    long holdMs = hold ? std::strtol(hold, nullptr, 10) : 0;
+    if (holdMs > 0 && holdMs <= 5000) usleep((useconds_t)holdMs * 1000);
+}
+void LoadingProgress(void*, std::uint64_t generation, std::uint64_t done, std::uint64_t total)
+{
+    if (!g_loadingOverlay || generation != g_loadingGeneration) return;
+    [CATransaction begin]; [CATransaction setDisableActions:YES];
+    g_loadingLabel.string = total ? [NSString stringWithFormat:g_loadingFlags[0] ? @"CLOUDGATE GOMPA · Loading assets %llu%%" : @"Loading assets %llu%%", (unsigned long long)(100 * done / total)] : (g_loadingFlags[0] ? @"CLOUDGATE GOMPA · Loading…" : @"Loading…");
+    if (total && g_loadingFlags[0]) {
+        for (int i = 0; i < 20; ++i) g_loadingFlags[i].opacity = i < int(20 * done / total) ? 1 : .3;
+    } else if (total) g_loadingProgress.frame = CGRectMake(24, 30, MAX(0, g_loadingOverlay.bounds.size.width - 48) * (double)done / total, 4);
+    [CATransaction commit]; [CATransaction flush];
+}
+void LoadingEnd(void*, std::uint64_t generation)
+{
+    if (!g_loadingOverlay || generation != g_loadingGeneration) return;
+    [g_loadingOverlay removeFromSuperlayer]; g_loadingOverlay = nil; g_loadingProgress = nil; g_loadingLabel = nil;
+    for (auto& flag : g_loadingFlags) flag = nil;
+    [CATransaction flush]; std::printf("loading-ui: removed generation=%llu\n", (unsigned long long)generation); std::fflush(stdout);
+}
 bool           g_inited     = false;
 joystickButtonsF g_buttons  = 0;
 std::atomic<int> g_closeRequested{0};
@@ -192,6 +276,11 @@ void ErrorCallback(int code, const char* desc)
 }  // namespace
 
 namespace wf_macos_window {
+void InstallLoadingHooks() {
+    WFLoadingHooks hooks{nullptr, LoadingStart, LoadingProgress, LoadingEnd, LoadingEnd};
+    wfloading::setHooks(&hooks);
+}
+void RemoveLoadingHooks() { wfloading::setHooks(nullptr); }
 
 bool Create(int width, int height, bool fullscreen, const char* title)
 {
@@ -343,6 +432,8 @@ void SetFullscreen(bool fullscreen)
 
 void Destroy()
 {
+    g_loadingOverlay = nil; g_loadingProgress = nil; g_loadingLabel = nil;
+    for (auto& flag : g_loadingFlags) flag = nil;
     if (g_window) { glfwDestroyWindow(g_window); g_window = nullptr; }
     g_layer = nil;
     if (g_inited) { glfwTerminate(); g_inited = false; }

@@ -20,6 +20,7 @@
 
 #include <hal/hal.h>
 #include <hal/_platfor.h>
+#include <hal/macos/window_macos.h>
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -64,6 +65,8 @@ main(int argc, char* argv[])
 
 	ParseWindowSwitches(argc, argv);
 
+	wf_macos_window::InstallLoadingHooks();
 	HALStart(argc, argv, HAL_MAX_TASKS, HAL_MAX_MESSAGES, HAL_MAX_PORTS);
+	wf_macos_window::RemoveLoadingHooks();
 	return 0;
 }

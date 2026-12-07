@@ -20,15 +20,22 @@
 //=============================================================================
 
 #import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
 #import "metal_view.h"
 #import "touch_hud.h"
 #include <hal/args_file.hp>
 #include <hal/asset_accessor.hp>
 #include <hal/hal.h>
 #include <hal/ios/launch_args.hp>
+#include <game/loading_events.h>
+#include <game/loading_catalog.h>
 #include <pigsys/pigsys.hp>
 
 #include <pthread.h>
+#include <cmath>
+#include <cstdlib>
+#include <cstdio>
+#include <unistd.h>
 #include <string>
 #include <vector>
 
@@ -53,6 +60,118 @@ extern "C" void HALNotifyResume(void);
 
 static pthread_t sEngineThread;
 static bool      sEngineThreadStarted = false;
+
+// UIKit is owned by the main thread; engine callbacks only enqueue immutable
+// generation-tagged updates. The optional manifest is shared with other hosts.
+static UIView* sLoadingParent = nil;
+static UIView* sLoadingOverlay = nil;
+static UILabel* sLoadingLabel = nil;
+static UIProgressView* sLoadingProgress = nil;
+static UIStackView* sLoadingFlags = nil;
+static bool sLoadingIsGompa = false;
+static std::uint64_t sLoadingGeneration = 0;
+
+static NSString* WFLoadingLevelId(int index)
+{
+    NSString* path = [[NSBundle mainBundle] pathForResource:@"levels" ofType:@"manifest"];
+    NSData* data = path ? [NSData dataWithContentsOfFile:path] : nil;
+    if (!data || !data.length) return nil;
+    std::string id = wfloading::levelId(std::string((const char*)data.bytes, data.length), index);
+    return id.empty() ? nil : [NSString stringWithUTF8String:id.c_str()];
+}
+
+static void WFLoadingRemove()
+{
+    [sLoadingOverlay removeFromSuperview];
+#if !__has_feature(objc_arc)
+    [sLoadingOverlay release];
+#endif
+    sLoadingOverlay = nil; sLoadingLabel = nil; sLoadingProgress = nil; sLoadingFlags = nil; sLoadingIsGompa = false;
+}
+
+static void WFLoadingStart(void*, int index, std::uint64_t generation)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (generation <= sLoadingGeneration || !sLoadingParent) return;
+        WFLoadingRemove(); sLoadingGeneration = generation;
+        UIView* view = [[UIView alloc] initWithFrame:sLoadingParent.bounds];
+        view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        view.backgroundColor = [UIColor colorWithRed:0.055 green:0.09 blue:0.12 alpha:1];
+        view.userInteractionEnabled = NO;
+        NSString* levelId = WFLoadingLevelId(index);
+        sLoadingIsGompa = [levelId isEqualToString:@"monastery_village"];
+        NSString* path = levelId ? [[NSBundle mainBundle] pathForResource:levelId ofType:@"png" inDirectory:@"loading"] : nil;
+        UIImage* art = path ? [UIImage imageWithContentsOfFile:path] : nil;
+        if (art) {
+            UIImageView* image = [[UIImageView alloc] initWithFrame:view.bounds];
+            image.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+            image.contentMode = UIViewContentModeScaleAspectFit; image.image = art;
+            [view addSubview:image];
+#if !__has_feature(objc_arc)
+            [image release];
+#endif
+        }
+        UILabel* label = [[UILabel alloc] initWithFrame:CGRectMake(24, view.bounds.size.height - 76, view.bounds.size.width - 48, 28)];
+        label.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
+        label.textColor = [UIColor whiteColor]; label.text = sLoadingIsGompa ? @"CLOUDGATE GOMPA · Loading…" : @"Loading…";
+        [view addSubview:label]; sLoadingLabel = label;
+#if !__has_feature(objc_arc)
+        [label release];
+#endif
+        UIProgressView* progress = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+        progress.frame = CGRectMake(24, view.bounds.size.height - 38, view.bounds.size.width - 48, 4);
+        progress.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
+        progress.hidden = YES; [view addSubview:progress]; sLoadingProgress = progress;
+#if !__has_feature(objc_arc)
+        [progress release];
+#endif
+        if (sLoadingIsGompa) {
+            UIStackView* flags = [[UIStackView alloc] initWithFrame:CGRectMake(24, view.bounds.size.height - 38, view.bounds.size.width - 48, 22)];
+            flags.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin;
+            flags.axis = UILayoutConstraintAxisHorizontal; flags.distribution = UIStackViewDistributionFillEqually; flags.spacing = 2;
+            NSArray<UIColor*>* colors = @[[UIColor colorWithRed:.21 green:.44 blue:.65 alpha:1], [UIColor colorWithWhite:.9 alpha:1], [UIColor colorWithRed:.7 green:.22 blue:.17 alpha:1], [UIColor colorWithRed:.24 green:.52 blue:.37 alpha:1], [UIColor colorWithRed:.88 green:.70 blue:.29 alpha:1]];
+            for (int i = 0; i < 20; ++i) {
+                UIView* flag = [[UIView alloc] init]; flag.backgroundColor = colors[i % 5]; flag.alpha = .3; flag.layer.anchorPoint = CGPointMake(.5, 0);
+                CABasicAnimation* wave = [CABasicAnimation animationWithKeyPath:@"transform.rotation.z"];
+                wave.fromValue = @(-.09); wave.toValue = @(.09); wave.duration = 1.2; wave.autoreverses = YES; wave.repeatCount = HUGE_VALF; wave.beginTime = CACurrentMediaTime() + i * .04;
+                [flag.layer addAnimation:wave forKey:@"wave"]; [flags addArrangedSubview:flag];
+#if !__has_feature(objc_arc)
+                [flag release];
+#endif
+            }
+            [view addSubview:flags]; sLoadingFlags = flags;
+#if !__has_feature(objc_arc)
+            [flags release];
+#endif
+        }
+        sLoadingOverlay = view; [sLoadingParent addSubview:view];
+        std::fprintf(stderr, "loading-ui: shown generation=%llu art=%s\n", (unsigned long long)generation, art ? "yes" : "no"); std::fflush(stderr);
+    });
+    // Opt-in CI capture only. The normal loading path never waits here.
+    const char* hold = std::getenv("WF_LOADING_TEST_HOLD_MS");
+    long holdMs = hold ? std::strtol(hold, nullptr, 10) : 0;
+    if (holdMs > 0 && holdMs <= 5000) usleep((useconds_t)holdMs * 1000);
+}
+static void WFLoadingProgress(void*, std::uint64_t generation, std::uint64_t done, std::uint64_t total)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (generation != sLoadingGeneration || !sLoadingOverlay) return;
+        sLoadingProgress.hidden = total == 0 || sLoadingFlags != nil;
+        if (total && sLoadingFlags) {
+            NSUInteger filled = (NSUInteger)(20 * done / total);
+            NSUInteger i = 0; for (UIView* flag in sLoadingFlags.arrangedSubviews) flag.alpha = i++ < filled ? 1 : .3;
+        }
+        if (total) { sLoadingProgress.progress = (float)((double)done / total); sLoadingLabel.text = [NSString stringWithFormat:sLoadingIsGompa ? @"CLOUDGATE GOMPA · Loading assets %llu%%" : @"Loading assets %llu%%", (unsigned long long)(100 * done / total)]; }
+        else sLoadingLabel.text = sLoadingIsGompa ? @"CLOUDGATE GOMPA · Loading…" : @"Loading…";
+    });
+}
+static void WFLoadingEnd(void*, std::uint64_t generation)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (generation != sLoadingGeneration || !sLoadingOverlay) return;
+        WFLoadingRemove(); std::fprintf(stderr, "loading-ui: removed generation=%llu\n", (unsigned long long)generation); std::fflush(stderr);
+    });
+}
 
 // The engine's command line: argv[0], then the bundle's wf_args.txt (the
 // format Android reads from assets/, hal/args_file.hp), then any launch
@@ -108,7 +227,10 @@ static void* WFEngineThreadMain(void* /*arg*/)
     // hal/android/native_app_entry.cc); set them, or every argument is dropped.
     __argc = (int)sArgv.size() - 1;
     __argv = sArgv.data();
+    WFLoadingHooks loadingHooks{nullptr, WFLoadingStart, WFLoadingProgress, WFLoadingEnd, WFLoadingEnd};
+    wfloading::setHooks(&loadingHooks);
     HALStart(__argc, __argv, HAL_MAX_TASKS, HAL_MAX_MESSAGES, HAL_MAX_PORTS);
+    wfloading::setHooks(nullptr);
     NSLog(@"wf_game: engine thread exit (HALStart returned)");
     return nullptr;
 }
@@ -161,6 +283,7 @@ static void WFResume(UIView* root, const char* why)
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    sLoadingParent = self.view;
 
     // Phase 2C-A: spawn the engine thread. HALStart → _PlatformSpecificInit
     // → PIGSMain → WFGame → RunGameScript happen on this thread; the main

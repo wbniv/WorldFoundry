@@ -1771,16 +1771,37 @@ if(NOT ANDROID AND NOT IOS AND NOT APPLE AND NOT EMSCRIPTEN)
         PROPERTIES LABELS "gl" ENVIRONMENT "DISPLAY=:0")
 endif()
 
+# Optional per-level loading artwork: levels.manifest plus <level-id>.png files.
+# Kept outside cd.iff so it is available before the engine reads the level.
+if(APPLE)
+    set(WF_LOADING_ASSETS_DIR "" CACHE PATH "Directory containing levels.manifest and per-level loading PNGs")
+    if(WF_LOADING_ASSETS_DIR)
+        set(_wf_loading_manifest "${WF_LOADING_ASSETS_DIR}/levels.manifest")
+        if(NOT EXISTS "${_wf_loading_manifest}")
+            message(FATAL_ERROR "WF_LOADING_ASSETS_DIR needs levels.manifest")
+        endif()
+        file(GLOB _wf_loading_images CONFIGURE_DEPENDS "${WF_LOADING_ASSETS_DIR}/*.png")
+        target_sources(wf_game PRIVATE "${_wf_loading_manifest}" ${_wf_loading_images})
+        set_source_files_properties("${_wf_loading_manifest}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+        if(_wf_loading_images)
+            set_source_files_properties(${_wf_loading_images} PROPERTIES MACOSX_PACKAGE_LOCATION Resources/loading)
+        endif()
+    endif()
+endif()
+
 # ─── iOS .app bundle resources ────────────────────────────────────────────────
 if(IOS)
     set(IOS_DIR ${CMAKE_SOURCE_DIR}/ios)
+    if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0")
+    endif()
     set_target_properties(wf_game PROPERTIES
         BUNDLE                                         TRUE
         MACOSX_BUNDLE_INFO_PLIST                       ${IOS_DIR}/Info.plist
         MACOSX_BUNDLE_GUI_IDENTIFIER                   org.worldfoundry.wf-game
         MACOSX_BUNDLE_BUNDLE_NAME                      wf_game
         XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER      org.worldfoundry.wf-game
-        XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET     "13.0"
+        XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET     "${CMAKE_OSX_DEPLOYMENT_TARGET}"
         XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY         "1,2"
         # No signing in Phase 1 — Simulator only, no provisioning needed.
         XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY             ""

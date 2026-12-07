@@ -102,6 +102,8 @@ workflows:
 
     environment:
       xcode: latest
+      vars:
+        WF_LOADING_CI_FIXTURE: "1"
 
     # python-tui-lib submodule points at a local dev path; not needed for engine
     # build, so skip submodule init on CI.
@@ -132,6 +134,8 @@ workflows:
           set -euo pipefail
           clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_events_test.cpp" -o "$CM_BUILD_DIR/loading-events-test"
           "$CM_BUILD_DIR/loading-events-test"
+          clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_catalog_test.cpp" -o "$CM_BUILD_DIR/loading-catalog-test"
+          "$CM_BUILD_DIR/loading-catalog-test"
       - &ios_step_toolchain
         name: Toolchain versions
         script: |
@@ -199,12 +203,20 @@ workflows:
           # every configure clean (the Xcode build products stay cached).
           mkdir -p build-ios-sim
           rm -rf build-ios-sim/CMakeCache.txt build-ios-sim/CMakeFiles
+          loading_dir=""
+          if [ "${WF_LOADING_CI_FIXTURE:-0}" = 1 ]; then
+            loading_dir="$CM_BUILD_DIR/loading-fixture"
+            mkdir -p "$loading_dir"
+            printf '%s\n' 'level monastery_village-standalone.iff | Cloudgate Gompa' > "$loading_dir/levels.manifest"
+            cp "$CM_BUILD_DIR/docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" "$loading_dir/monastery_village.png"
+          fi
           cd build-ios-sim
           cmake -G Xcode \
             -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_SYSROOT=iphonesimulator \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
+            -DWF_LOADING_ASSETS_DIR="$loading_dir" \
             -DCMAKE_BUILD_TYPE="${WF_BUILD_TYPE:-Debug}" \
             -DCMAKE_XCODE_GENERATE_SCHEME=ON \
             .. 2>&1 | tee ../ios-configure.log
@@ -336,7 +348,7 @@ workflows:
             xcrun simctl install "$udid" "$APP" && install=yes
             if [ "$install" = yes ]; then
               echo "--- launch ---"
-              if launch_out=$(SIMCTL_CHILD_WF_FRAME_RATE_CHECKS=1 SIMCTL_CHILD_WF_LOADING_TRACE=1 xcrun simctl launch --terminate-running-process \
+              if launch_out=$(SIMCTL_CHILD_WF_FRAME_RATE_CHECKS=1 SIMCTL_CHILD_WF_LOADING_TRACE=1 SIMCTL_CHILD_WF_LOADING_TEST_HOLD_MS=4000 xcrun simctl launch --terminate-running-process \
                     --stdout="$out" --stderr="$err" "$udid" "$BUNDLE_ID"); then
                 launch=yes
                 pid=$(echo "$launch_out" | awk '{print $NF}')
@@ -346,7 +358,9 @@ workflows:
             if [ "$launch" = yes ]; then
               # 20 s: HALStart, cd.iff load, steady-state frames, and well past
               # the ~11 s at which the simulator CoreAudio RPC used to abort.
-              sleep 20
+              sleep 2
+              xcrun simctl io "$udid" screenshot "$CM_BUILD_DIR/ios-$label-loading.png" || true
+              sleep 18
               # Exercise real UIKit background/resume, retaining this process.
               xcrun simctl launch "$udid" com.apple.Preferences
               sleep 2
@@ -354,6 +368,11 @@ workflows:
               sleep 3
               if ! grep -q 'loading-trace: presented generation=' "$err" "$out"; then
                 echo "$label: loading first-frame notification missing"
+                tail -100 "$err" || true
+                return 1
+              fi
+              if ! grep -q 'loading-ui: shown .*art=yes' "$err" "$out" || ! grep -q 'loading-ui: removed' "$err" "$out"; then
+                echo "$label: loading artwork show/remove notification missing"
                 tail -100 "$err" || true
                 return 1
               fi
@@ -486,6 +505,8 @@ workflows:
       - xcodebuild.log
       - ios-iphone-screenshot.png
       - ios-ipad-screenshot.png
+      - ios-iphone-loading.png
+      - ios-ipad-loading.png
       - ios-aquarium-iphone.png
       - ios-aquarium-ipad.png
       - ios-aquarium-*-launch.log
@@ -523,6 +544,7 @@ workflows:
       xcode: latest
       vars:
         WF_BUILD_TYPE: Release
+        WF_LOADING_CI_FIXTURE: "1"
     triggering:
       events: []
       cancel_previous_builds: true
@@ -836,6 +858,8 @@ workflows:
           set -euo pipefail
           clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_events_test.cpp" -o "$CM_BUILD_DIR/loading-events-test"
           "$CM_BUILD_DIR/loading-events-test"
+          clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_catalog_test.cpp" -o "$CM_BUILD_DIR/loading-catalog-test"
+          "$CM_BUILD_DIR/loading-catalog-test"
       - name: Toolchain versions
         script: |
           set -euo pipefail
@@ -878,10 +902,14 @@ workflows:
           set -euo pipefail
           mkdir -p build-macos
           rm -rf build-macos/CMakeCache.txt build-macos/CMakeFiles
+          mkdir -p "$CM_BUILD_DIR/loading-fixture"
+          printf '%s\n' 'level monastery_village-standalone.iff | Cloudgate Gompa' > "$CM_BUILD_DIR/loading-fixture/levels.manifest"
+          cp "$CM_BUILD_DIR/docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" "$CM_BUILD_DIR/loading-fixture/monastery_village.png"
           cd build-macos
           cmake -G Ninja \
             -DCMAKE_BUILD_TYPE="${WF_BUILD_TYPE:-Debug}" \
             -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DWF_LOADING_ASSETS_DIR="$CM_BUILD_DIR/loading-fixture" \
             -DWF_ASAN=OFF \
             .. 2>&1 | tee ../macos-configure.log
 
@@ -1070,9 +1098,13 @@ workflows:
           WF_GAME="$CM_BUILD_DIR/engine/wf_game.app/Contents/MacOS/wf_game"
           LEVEL="$CM_BUILD_DIR/wflevels/snowgoons-blender/snowgoons-standalone.iff"
           cd wfsource/source/game
-          WF_LOADING_TRACE=1 "$WF_GAME" --windowed --frame-step-smoke=30 --cycles=1 -L"$LEVEL" -rate20 \
+          ( WF_LOADING_TRACE=1 WF_LOADING_TEST_HOLD_MS=4000 "$WF_GAME" --windowed --frame-step-smoke=30 --cycles=1 -L"$LEVEL" -rate20 \
             --no-fps --capture-frame=20="$CM_BUILD_DIR/macos-frame20-windowed.png" \
-            2>&1 | tee "$CM_BUILD_DIR/macos-windowed.log" || true
+            2>&1 | tee "$CM_BUILD_DIR/macos-windowed.log" ) &
+          load_pid=$!
+          sleep 2
+          screencapture -x "$CM_BUILD_DIR/macos-loading-screen.png" || true
+          wait "$load_pid" || true
           # TODO.md:7 — -width/-height must actually reach the window, not just
           # compile. Second short run at a non-default size; the window line
           # echoes the size it was created with, so a mismatch is visible.
@@ -1085,6 +1117,8 @@ workflows:
             echo "WINDOW: created"
             grep -o "presented=[0-9]*" "$CM_BUILD_DIR/macos-windowed.log" | tail -1
             grep -q 'loading-trace: presented generation=' "$CM_BUILD_DIR/macos-windowed.log" || { echo "loading first-frame notification missing"; exit 1; }
+            grep -q 'loading-ui: shown .*art=yes' "$CM_BUILD_DIR/macos-windowed.log" || { echo "loading artwork missing"; exit 1; }
+            grep -q 'loading-ui: removed' "$CM_BUILD_DIR/macos-windowed.log" || { echo "loading overlay removal missing"; exit 1; }
           else
             echo "WINDOW: NOT created (see macos-windowed.log for the reason)"
             grep -E "glfwInit failed|glfwCreateWindow.*failed|glfw error" \
@@ -1146,6 +1180,8 @@ workflows:
       - macos-aquarium-windowed.log
       - macos-frame20-windowed.png
       - macos-windowed.log
+      - macos-loading-ui.log
+      - macos-loading-screen.png
       - macos-windowsize.log
       # Close paths + -fullscreen (scripts/macos/close-paths-ci.sh): the
       # verdict log, one log per wf_game run, display/window probes, and a
