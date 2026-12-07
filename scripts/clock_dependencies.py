@@ -115,4 +115,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("usage: clock_dependencies.py CLOCK")
     for dependency in dependencies(sys.argv[1]):
-        print(dependency.relative_to(ROOT))
+        print(dependency.relative_to(ROOT) if dependency.is_relative_to(ROOT) else dependency)

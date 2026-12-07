@@ -309,6 +309,12 @@ The coordinator knows a screensaver package through one entry in `scripts/wf_dev
 
 The level list is not in the registry: the coordinator and the tray read it from the app's own settings provider (the `level_setting_id` setting's options), and refuse an id the app does not list before any launch. A package with no `level_launch_extra` gets no chooser and a `screensaver-level-unavailable` refusal.
 
+## Loading screens
+
+The Android player resolves loading artwork using the selected level ID from its own `levels.manifest`, not a bundle-wide image. To add art for a level, include `loading/<level-id>.png` in the appropriate flavor's Android assets and include its source and generated asset in the level's build dependency tree. The existing Gompa bridge concept currently uses `gompa-loading.png` and its prayer-flag treatment. A level without artwork uses a neutral loading screen. Build and inspect the packaged APK; an image must be available before the level's ordinary IFF assets load.
+
+The engine reports a generation for each load, measured permanent-asset counts when available and unknown phases otherwise. A percentage identifies the asset phase rather than total loading time. Android removes the overlay after a complete level frame is successfully swapped; cancelled or replaced generations must not dismiss a newer screen. Test pinned launches, chooser and rotation, missing artwork, failures, cancellation and surface recreation. Capture first-art and first-presented-frame evidence and animation FPS on the target device, and compare loading time with artwork disabled. Other platforms still require their own presentation integration and tests.
+
 ## 10. Check your work
 
 | What | Command |

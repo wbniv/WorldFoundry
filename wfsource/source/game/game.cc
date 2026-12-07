@@ -4,6 +4,7 @@
 #include <game/plant_ui.h>
 #include <game/runtime_property_ui.h>
 #include <game/global_settings.hp>
+#include <game/loading_events.h>
 //==============================================================================
 // game.cc: 
 // Copyright ( c ) 1994,1995,1996,1997,1998,1999,2001,2002,2003 World Foundry Group  
@@ -372,6 +373,7 @@ WFGame::RunGameScript()				// runs the whole game, returns when game (really) ov
 void
 WFGame::LoadLevel(_DiskFile* levelFile)
 {
+    wfloading::begin(_desiredLevelNum);
 #ifdef WF_LIFETIME_DIAGNOSTICS
     _lifetimeGeneration=wflifetime::beginLevel(_desiredLevelNum);
     _lifetimePreviousOwner=wflifetime::exchange(_lifetimeGeneration);
@@ -438,6 +440,7 @@ WFGame::LoadLevel(_DiskFile* levelFile)
 		extern int gDebugPort;
 		DebugServer_Start(gDebugPort);
 	}
+    wfloading::ready();
 }
 
 //-----------------------------------------------------------------------------
@@ -445,6 +448,7 @@ WFGame::LoadLevel(_DiskFile* levelFile)
 void
 WFGame::UnloadLevel()
 {
+	wfloading::cancel();
 	planted::leave();
 	_frameRate.Reset();
 	DBSTREAM3( cprogress << "WFGame::UnloadLevel" << std::endl; )
@@ -744,6 +748,7 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 			wfui::Draw(_fpsOverlay.Glyphs(), w, h);
 		}
 		_display->RenderEnd();
+		if (do_swap) wfloading::rendered();
 	}
 #if DO_ASSERTIONS
 	else if(_curLevel->camera())

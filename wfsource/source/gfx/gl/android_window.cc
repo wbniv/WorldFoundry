@@ -26,6 +26,7 @@
 #include <hal/phonepad/phonepad_overlay.h>
 #include <hal/android/touch_controls.h>
 #include <game/ui_font.hp>
+#include <game/loading_events.h>
 #include <game/runtime_property_touch.h>
 #include <algorithm>
 
@@ -693,8 +694,10 @@ Java_org_worldfoundry_wf_1game_DropGlContextReceiver_nativeDropGlContext(JNIEnv*
 // checked and rebuilt, so no frame ever draws half into a dead context.
 void AndroidSwapBuffers()
 {
-    if (gEglDisplay == EGL_NO_DISPLAY || gEglSurface == EGL_NO_SURFACE)
+    if (gEglDisplay == EGL_NO_DISPLAY || gEglSurface == EGL_NO_SURFACE) {
+        wfloading::swapped(false);
         return;
+    }
     WFAndroidEglRefreshSize();
     WFAndroidDrawHUD();
     WFAndroidDrawPhoneOverlay();
@@ -702,6 +705,7 @@ void AndroidSwapBuffers()
     DrawInputProbeFlash();
 #endif
     const bool swapped = eglSwapBuffers(gEglDisplay, gEglSurface) == EGL_TRUE;
+    wfloading::swapped(swapped);
 #if defined(WF_INPUT_PROBE)
     WFAndroidInputProbeSwapped();
 #endif

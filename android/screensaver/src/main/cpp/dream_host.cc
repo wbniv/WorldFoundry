@@ -25,6 +25,7 @@
 #include <hal/android/touch_controls.h>
 #include <game/level_menu.h>
 #include <game/level_rotation.h>
+#include <game/loading_events.h>
 #include <game/bitmap_presenter.hp>   // ReaderOpen: a story card narrows the controller
 #include <game/runtime_property_touch.h>
 #include <hal/phonepad/phonepad_overlay.h>
@@ -46,6 +47,43 @@ extern "C" void WFAndroidSetBundleAsset(const char* name);   // hal/android/asse
 
 namespace {
 std::atomic<bool> closing{false};
+struct LoadingBridge { JNIEnv* env; jobject player; jmethodID start, progress, finish, cancel, failed; std::uint64_t generation=0; bool presented=false; };
+void clearLoadingException(JNIEnv* env) {
+    if (env->ExceptionCheck()) { env->ExceptionDescribe(); env->ExceptionClear(); }
+}
+void loadingStarted(void* p, int level, std::uint64_t generation) {
+    auto* b = static_cast<LoadingBridge*>(p);
+    b->generation = generation;
+    b->presented = false;
+    __android_log_print(ANDROID_LOG_INFO, "wf_dream", "loading: start level=%d generation=%llu", level, static_cast<unsigned long long>(generation));
+    b->env->CallVoidMethod(b->player, b->start, jint(level), jlong(generation));
+    clearLoadingException(b->env);
+}
+void loadingProgress(void* p, std::uint64_t generation, std::uint64_t done, std::uint64_t total) {
+    auto* b = static_cast<LoadingBridge*>(p);
+    __android_log_print(ANDROID_LOG_INFO, "wf_dream", "loading: progress generation=%llu assets=%llu/%llu", static_cast<unsigned long long>(generation), static_cast<unsigned long long>(done), static_cast<unsigned long long>(total));
+    b->env->CallVoidMethod(b->player, b->progress, jlong(generation), jfloat(total ? double(done)/total : -1));
+    clearLoadingException(b->env);
+}
+void loadingPresented(void* p, std::uint64_t generation) {
+    auto* b = static_cast<LoadingBridge*>(p);
+    b->presented = true;
+    __android_log_print(ANDROID_LOG_INFO, "wf_dream", "loading: presented generation=%llu", static_cast<unsigned long long>(generation));
+    b->env->CallVoidMethod(b->player, b->finish, jlong(generation));
+    clearLoadingException(b->env);
+}
+void loadingCancelled(void* p, std::uint64_t generation) {
+    auto* b = static_cast<LoadingBridge*>(p);
+    b->env->CallVoidMethod(b->player, b->cancel, jlong(generation));
+    clearLoadingException(b->env);
+}
+void loadingStartupFailed(JNIEnv* env, jobject player) {
+    jclass type = env->GetObjectClass(player);
+    jmethodID failed = env->GetMethodID(type, "loadingFailed", "(J)V");
+    env->DeleteLocalRef(type);
+    if (failed && !env->ExceptionCheck()) env->CallVoidMethod(player, failed, jlong(-1));
+    if (env->ExceptionCheck()) env->ExceptionClear();
+}
 struct RotationBridge {
     JNIEnv* env;
     jobject controller;
@@ -589,7 +627,7 @@ static void logMemoryFacts() {
 
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
-        JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation) {
+        JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation, jobject player) {
     // The index bound is the bundle's own length (it was the Aquarium's hard-coded 10). An index
     // outside it is the caller's error: say so and start nothing, never another level.
     AAssetManager* bundleAssets = AAssetManager_fromJava(env, manager);
@@ -597,6 +635,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
     if (levels <= 0 || level < kMenuLevel || level >= levels) {
         __android_log_print(ANDROID_LOG_ERROR, "wf_dream",
                             "level %d rejected: cd.iff holds %d levels (-1 shows the menu)", int(level), levels);
+        loadingStartupFailed(env, player);
         return;
     }
     const bool menu = level == kMenuLevel;
@@ -621,7 +660,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
     }
     logMemoryFacts();
     ANativeWindow* window = ANativeWindow_fromSurface(env, surface);
-    if (!window) return;
+    if (!window) { loadingStartupFailed(env, player); return; }
     assets = AAssetManager_fromJava(env, manager);
     // The HUD here is only the on-screen controller: on for the menu and its tanks on a phone, off for the Dream and the TV.
     WFAndroidSetHudEnabled(menu && touchBridge.enabled() ? 1 : 0);
@@ -704,14 +743,32 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
             }
             if (env->ExceptionCheck()) env->ExceptionClear();
         }
-        if (rotationReady) HALStart(argc, argv, HAL_MAX_TASKS, HAL_MAX_MESSAGES, HAL_MAX_PORTS);
+        jclass playerClass = env->GetObjectClass(player);
+        LoadingBridge loading{env, player, env->GetMethodID(playerClass, "loadingStarted", "(IJ)V"),
+            env->GetMethodID(playerClass, "loadingProgress", "(JF)V"),
+            env->GetMethodID(playerClass, "loadingFinished", "(J)V"),
+            env->GetMethodID(playerClass, "loadingCancelled", "(J)V"),
+            env->GetMethodID(playerClass, "loadingFailed", "(J)V")};
+        env->DeleteLocalRef(playerClass);
+        bool loadingReady = loading.start && loading.progress && loading.finish && loading.cancel && loading.failed && !env->ExceptionCheck();
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        WFLoadingHooks loadHooks{&loading, loadingStarted, loadingProgress, loadingPresented, loadingCancelled};
+        if (loadingReady) wfloading::setHooks(&loadHooks);
+        if (rotationReady && loadingReady) HALStart(argc, argv, HAL_MAX_TASKS, HAL_MAX_MESSAGES, HAL_MAX_PORTS);
         else __android_log_print(ANDROID_LOG_ERROR, "wf_dream", "rotation initialization failed");
+        if (!closing.load() && !leaveRequested.load() &&
+                (!rotationReady || !loadingReady || (loading.generation && !loading.presented))) {
+            if (loadingReady) env->CallVoidMethod(player, loading.failed, jlong(loading.generation ? loading.generation : -1));
+            else loadingStartupFailed(env, player);
+            if (env->ExceptionCheck()) env->ExceptionClear();
+        }
+        if (loadingReady) wfloading::setHooks(nullptr);
         WFSetLevelRotationHooks(nullptr);
         std::fprintf(stderr, "wf_dream: HALStart returned%s\n", leaveRequested.load() ? " (Back on the menu)" : "");
         windowReady.store(false);
         activeWindow = nullptr;
         WFAndroidEglTerm();
-    }
+    } else if (!closing.load()) loadingStartupFailed(env, player);
     menuMode.store(false);
     menuKeys.clear();
     assets = nullptr;

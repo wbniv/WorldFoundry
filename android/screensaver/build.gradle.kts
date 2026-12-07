@@ -18,6 +18,12 @@ val clocksManifest = (findProperty("wfClocksManifest") as String?)?.let { file(i
 val clocksBundleAssets = (findProperty("wfClocksAssets") as String?)?.let { file(it) }
     ?: file("src/clocks/assets")
 val clocksCatalogAssets = layout.buildDirectory.dir("generated/levelCatalog/clocks/assets")
+val clocksLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/clocks/assets")
+val copyClocksLoadingArt by tasks.registering(Copy::class) {
+    from(rootProject.file("../docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png"))
+    rename { "gompa-loading.png" }
+    into(clocksLoadingAssets)
+}
 val adventAssets = (findProperty("wfAdventAssets") as String?)?.let { file(it) }
     ?: layout.buildDirectory.dir("advent-assets").get().asFile
 val copyClocksLevelCatalog by tasks.registering(Copy::class) {
@@ -126,7 +132,7 @@ android {
     // The aquarium flavor's level roster: wflevels/aquarium-menu.manifest, copied (never checked
     // in twice) into generated assets as levels.manifest, which LevelCatalog reads at runtime.
     sourceSets.getByName("aquarium").assets.srcDir(aquariumCatalogAssets)
-    sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets))
+    sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
     sourceSets.getByName("advent").assets.srcDir(adventAssets)
     // Lava lamp device runs (docs/plans/2026-11-26-lava-lamp.md, Phase 0 and 6): the tidespike activities (level 0 of
     // the bundle; N720 draws a fixed 1280 x 720 surface) on build/lavaspike-assets/cd.iff, packed by
@@ -140,3 +146,7 @@ android {
 }
 
 tasks.named("preBuild") { dependsOn(copyAquariumLevelCatalog, copyClocksLevelCatalog) }
+tasks.matching { it.name.startsWith("mergeClocks") && it.name.endsWith("Assets") }
+    .configureEach { dependsOn(copyClocksLoadingArt) }
+tasks.matching { it.name.contains("Clocks") && it.name.contains("lintVital", ignoreCase = true) }
+    .configureEach { dependsOn(copyClocksLoadingArt) }

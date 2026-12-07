@@ -17,6 +17,7 @@ import android.view.SurfaceView;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.io.File;
+import java.io.IOException;
 
 /** Surface and render thread shared by the Dream, the preview and the TV launcher's tank menu. */
 final class TankPlayer implements SurfaceHolder.Callback {
@@ -42,9 +43,13 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private final boolean tvDevice;
     private int requestedWidth;
     private int requestedHeight;
+    private GompaLoadingView gompaLoading;
+    private final LoadingGeneration loadingGeneration = new LoadingGeneration();
+    private volatile long loadingEpoch;
+    private volatile boolean loadingFailure;
 
     private static native void nativeRun(android.content.res.AssetManager assets, Surface surface,
-                                         int level, String logPath, RotationController rotation);
+                                         int level, String logPath, RotationController rotation, TankPlayer player);
     private static native void nativeConfigure(String line);
     static native void nativeLaunchOverride(String schema, String key, String value);
     private static native void nativePrepare();
@@ -146,6 +151,8 @@ final class TankPlayer implements SurfaceHolder.Callback {
 
     void start(int selectedLevel) {
         level = selectedLevel;
+        ++loadingEpoch;
+        loadingFailure = false;
         started = true;
         startIfReady();
     }
@@ -183,7 +190,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
     }
 
     /** Back released in the tank menu: closes a settings form, returns from a tank, or leaves. */
-    void back() { nativeBack(); }
+    void back() { if (loadingFailure) exitAfterLoadingFailure(); else nativeBack(); }
 
     /** Hands the engine a launch-parameter line on the next start; unset leaves other flavors untouched. */
     void configure(String line) { configureLine = line; }
@@ -202,9 +209,87 @@ final class TankPlayer implements SurfaceHolder.Callback {
 
     void stop() {
         started = false;
+        ++loadingEpoch;
+        loadingGeneration.cancel();
+        clearLoadingOverlay();
         nativeStop();
         // The engine already ended (Back on the menu): its process-lifetime globals end with the process.
         if (engineExited) Process.killProcess(Process.myPid());
+    }
+
+    // Called by the native loading bridge on the engine thread. A generation
+    // distinguishes queued UI callbacks from a later rotation or stopped run.
+    void loadingStarted(final int index, final long generation) {
+        final long epoch = loadingEpoch;
+        view.post(() -> {
+            if (!started || epoch != loadingEpoch || !loadingGeneration.start(generation)) return;
+            clearLoadingOverlay();
+            try {
+                LevelCatalog catalog = TankChoice.catalog(view.getContext());
+                if (index < 0 || index >= catalog.size()) return;
+                String id = catalog.ids().get(index);
+                gompaLoading = new GompaLoadingView(view.getContext(), id, catalog.label(id));
+                gompaLoading.setProgress(-1);
+                contentView.addView(gompaLoading, new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+            } catch (IOException | IllegalStateException error) {
+                Log.w("TankPlayer", "Could not show level loading screen", error);
+                gompaLoading = null;
+            }
+        });
+    }
+
+    void loadingProgress(final long generation, final float progress) {
+        final long epoch = loadingEpoch;
+        view.post(() -> {
+            if (started && epoch == loadingEpoch && loadingGeneration.accepts(generation) && gompaLoading != null)
+                gompaLoading.setProgress(progress);
+        });
+    }
+
+    void loadingFinished(final long generation) {
+        final long epoch = loadingEpoch;
+        view.post(() -> {
+            if (!started || epoch != loadingEpoch || !loadingGeneration.finish(generation)) return;
+            final GompaLoadingView finishing = gompaLoading;
+            if (finishing == null) return;
+            finishing.setProgress(1);
+            finishing.postOnAnimation(() -> finishing.post(() -> {
+                if (started && epoch == loadingEpoch && loadingGeneration.isLatest(generation)
+                        && gompaLoading == finishing) clearLoadingOverlay();
+            }));
+        });
+    }
+
+    void loadingCancelled(final long generation) {
+        final long epoch = loadingEpoch;
+        view.post(() -> {
+            if (epoch == loadingEpoch && loadingGeneration.finish(generation)) clearLoadingOverlay();
+        });
+    }
+
+    void loadingFailed(final long generation) {
+        final long epoch = loadingEpoch;
+        loadingFailure = true;
+        view.post(() -> {
+            if (!started || epoch != loadingEpoch) return;
+            if (generation >= 0 && !loadingGeneration.isLatest(generation)) { loadingFailure = false; return; }
+            if (generation >= 0) loadingGeneration.finish(generation);
+            if (gompaLoading == null) { exitAfterLoadingFailure(); return; }
+            gompaLoading.setFailure();
+            gompaLoading.setOnClickListener(v -> exitAfterLoadingFailure());
+        });
+    }
+
+    private void exitAfterLoadingFailure() {
+        if (onEngineExit != null) onEngineExit.run(); else stop();
+    }
+
+    private void clearLoadingOverlay() {
+        if (gompaLoading != null) {
+            contentView.removeView(gompaLoading);
+            gompaLoading = null;
+        }
     }
 
     private void startIfReady() {
@@ -222,7 +307,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
             for (int i = 0; started && i + 2 < overrides.length; i += 3) {
                 nativeLaunchOverride(overrides[i], overrides[i + 1], overrides[i + 2]);
             }
-            if (started) nativeRun(view.getContext().getAssets(), surface, selected, logPath, rotationController);
+            if (started) nativeRun(view.getContext().getAssets(), surface, selected, logPath, rotationController, this);
             // The renderer has process-lifetime globals. Both callers run in a
             // dedicated process, so ending a stopped player resets them safely.
             // engineExited is written before started is read, and stop() writes started before
@@ -232,7 +317,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
             // Still started: the engine ended by itself (Back on the tank menu). Let the activity
             // finish; its onPause calls stop(), which then ends the process.
             final Runnable exit = onEngineExit;
-            if (exit != null) view.post(exit);
+            if (exit != null && !loadingFailure) view.post(exit);
         }, "aquarium-player");
         thread.start();
     }
