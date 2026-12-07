@@ -26,6 +26,7 @@ p.add_argument('--style', choices=('realistic', 'anime'), default='realistic')
 p.add_argument('--preview', type=Path, help='also render a Blender composition preview to this PNG')
 p.add_argument('--remesh-rocks', action='store_true', help='voxel-union the blockout rock masses before export')
 p.add_argument('--bake-light', action='store_true', help='bake static reef lighting and ambient occlusion')
+p.add_argument('--mip-rocks', action='store_true', help='use a separate mip-safe full-resolution rock tile')
 p.add_argument('--verification-target', choices=('duster', 'clam', 'crab', 'shrimp', 'worms'),
                help='make a diagnostic view centered on one reaction')
 p.add_argument('--verification-far', action='store_true', help='place the fish away from the diagnostic target')
@@ -36,7 +37,7 @@ out.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(repo / 'wflevels/aquarium_tanks'))
 sys.path.insert(0, str(repo / 'wftools'))
 from mesh import Mesh
-from reef.atlas import write_atlas, FISH_DARK
+from reef.atlas import write_atlas, write_tile, FISH_DARK
 from reef import uvmap
 from reef.geometry import build_groups, triangles
 from reef.scene import anchor_map, worm_mouths, worm_origin
@@ -84,6 +85,17 @@ image = bpy.data.images.load(str(atlas_path), check_existing=True)
 node = mat.node_tree.nodes.new('ShaderNodeTexImage')
 node.image = image
 mat.node_tree.links.new(node.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+rock_mat = None
+if args.mip_rocks:
+    if not args.remesh_rocks:
+        raise ValueError('--mip-rocks requires --remesh-rocks so the rock UVs occupy one tile')
+    rock_path = out / 'reef_rock_mip.tga'
+    write_tile(atlas_path, rock_path, 4)
+    rock_mat = mat.copy()
+    rock_mat.name = 'reef-rock-mip'
+    for texture_node in rock_mat.node_tree.nodes:
+        if texture_node.type == 'TEX_IMAGE':
+            texture_node.image = bpy.data.images.load(str(rock_path), check_existing=True)
 # Atlas UVs come from reef/uvmap.py, the same pure-Python function the texel
 # audit and the review renders use (static tiles world-projected; creature
 # skins, worm crowns and zoanthid discs in their own cells).
@@ -103,10 +115,14 @@ def blender_mesh(mesh, smooth=False):
     return data
 
 
-def add_outline(data, width):
+def add_outline(data, width, outline_material=None):
     """Append a dark, reversed hull to an existing material/UV mesh."""
     data.calc_loop_triangles()
     before = len(data.loop_triangles)
+    outline_index = None
+    if outline_material:
+        outline_index = len(data.materials)
+        data.materials.append(outline_material)
     bm = bmesh.new()
     bm.from_mesh(data)
     bm.normal_update()
@@ -120,6 +136,8 @@ def add_outline(data, width):
     if uv_layer is None:
         raise ValueError('anime outline requires the mesh UV layer')
     for face in faces:
+        if outline_index is not None:
+            face.material_index = outline_index
         for loop in face.loops:
             loop[uv_layer].uv = (FISH_DARK[0] / 1024, FISH_DARK[1] / 1024)
     bm.to_mesh(data)
@@ -175,7 +193,10 @@ for name, piece in static.items():
             x, y, z = obj.data.vertices[loop.vertex_index].co
             u = (.04 + .92 * ((x * .37 + y * .11) % 1)) / 4
             v = (1 + .04 + .92 * ((z * .37 + y * .11) % 1)) / 4
-            uv.data[loop.index].uv = (u, v)
+            uv.data[loop.index].uv = (u * 4, v * 4 - 1) if rock_mat else (u, v)
+        if rock_mat:
+            obj.data.materials.clear()
+            obj.data.materials.append(rock_mat)
         for poly in obj.data.polygons:
             poly.use_smooth = True
         obj.data.update()
@@ -420,6 +441,7 @@ bpy.context.scene.collection.objects.link(settings)
 settings['wf_schema_path'] = str(repo / 'wfsource/source/oas/reefsettings.oad')
 settings['wf_Model Type'] = 'None'
 settings['wf_Mass'] = 0.0
+settings['wf_Show framerate'] = 1
 settings['wf_original_bbox'] = (-.1,-.1,-.1,.1,.1,.1)
 settings['wf_had_authored_bbox'] = True
 schema = json.loads(subprocess.check_output([str(repo/'wftools/wf_attr_edit/target/release/catalog'),settings['wf_schema_path']],text=True))
@@ -683,8 +705,16 @@ if args.bake_light:
         obj.location = location
 # Bake the visible surfaces before adding their reversed outline shells, so
 # the shells do not occlude the surfaces during Cycles' light and AO passes.
+outline_atlas = None
 for name, obj, width in outline_specs:
-    actual_hull_triangles[name] = add_outline(obj.data, width)
+    separated_rock = rock_mat and obj.data.materials and obj.data.materials[0].name.startswith('reef-rock-mip')
+    if separated_rock and outline_atlas is None:
+        outline_atlas = mat.copy()
+        outline_atlas.name = 'reef-outline-atlas'
+        if args.bake_light:
+            outline_atlas['wf_prelit'] = True
+            outline_atlas['wf_baked_vertex_color'] = True
+    actual_hull_triangles[name] = add_outline(obj.data, width, outline_atlas if separated_rock else None)
 # Static budgets (plan W5b) count what can be visible at once, not every loaded group:
 # the Fixed arrangement, and the worst Random set = the three heroes with their dressing,
 # the two largest fillers (D6: at most 5 rocks, heroes first) and every colony clump.

@@ -1,0 +1,365 @@
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+audio: miniaudio v0.11.25 ready
+DEBUG = 1,
+DO_ASSERTIONS = 1, NO_ASSERT_EXPR = 0, USE_INLINE_DEFS = 1, WF_BIG_ENDIAN = 0
+argc = 8, argv: /tmp/wf-gompa-mipmap-production/engine/wf_game -L/tmp/thai-reef-level/aquarium_thai_reef_screensaver-standalone.iff -width=960 -height=540 --debug-bind 127.0.0.1 --debug-port 17986 
+cbHalLmalloc = 64000000, cbHalScratchLmalloc = 180000
+wf_game v0.4.1, Built:Dec  6 2026,18:08:15 by kts
+-L/tmp/thai-reef-level/aquarium_thai_reef_screensaver-standalone.iff
+-width=960
+-height=540
+--debug-bind
+--debug-port
+argc = 8, commandIndex = 8
+Level=-1
+cerror:
+cwarn:
+cstats:
+wf_game Ver 0.4.1, Built:Dec  6 2026,18:08:15 by kts
+DBSTREAMS UI_FONT 1024x2048 atlas, 2770432 bytes
+jolt: RegisterDefaultAllocator
+jolt: Factory
+jolt: RegisterTypes
+jolt: RunSelftest
+jolt: selftest ok (sphere fell to z=5.098)
+jolt: backend init
+jolt: init complete
+VideoMemory: GL_MAX_TEXTURE_SIZE 16384 GL_MAX_RENDERBUFFER_SIZE 16384
+LMalloc of 412 not 8-byte aligned, rounding up
+LMalloc of 7620 not 8-byte aligned, rounding up
+LMalloc of 20 not 8-byte aligned, rounding up
+LMalloc of 20 not 8-byte aligned, rounding up
+Level::Level: leveldata= 0x7879ddfc3af8, object count  = 58
+PixelMap::Load: this = 0x7879dbc6e408
+PixelMap::Load: this = 0x64746d3ef090
+PixelMap::Load: this = 0x64746d13ff00
+LMalloc of 76 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 76 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 100 not 8-byte aligned, rounding up
+[Actor] idx=2 class=23 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=3 class=13 commonOff=49292 NumberOfLocalMailboxes=0
+this = 0x7879dbc72960,setting _memory to 0x7879dbc714f8
+DMalloc of 52 not 8-byte aligned, rounding up
+[Actor] idx=4 class=20 commonOff=50004 NumberOfLocalMailboxes=0
+[Actor] idx=6 class=11 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=7 class=16 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=3 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=9 class=22 commonOff=50744 NumberOfLocalMailboxes=6
+[Actor] idx=10 class=7 commonOff=51052 NumberOfLocalMailboxes=0
+[Actor] idx=11 class=7 commonOff=51252 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=51452 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=51652 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=51852 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=51896 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=51940 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=51984 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=52028 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=52072 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=7 commonOff=52116 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=7 commonOff=52160 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=7 commonOff=52360 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=7 commonOff=52560 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=5 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=25 class=5 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=26 class=5 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=27 class=5 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=28 class=5 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=29 class=5 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=30 class=7 commonOff=52868 NumberOfLocalMailboxes=0
+[Actor] idx=31 class=7 commonOff=52912 NumberOfLocalMailboxes=0
+[Actor] idx=32 class=7 commonOff=52956 NumberOfLocalMailboxes=0
+[Actor] idx=33 class=7 commonOff=53000 NumberOfLocalMailboxes=0
+[Actor] idx=34 class=7 commonOff=53044 NumberOfLocalMailboxes=0
+[Actor] idx=35 class=7 commonOff=53088 NumberOfLocalMailboxes=0
+[Actor] idx=36 class=7 commonOff=53132 NumberOfLocalMailboxes=0
+[Actor] idx=37 class=7 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=38 class=7 commonOff=53176 NumberOfLocalMailboxes=0
+[Actor] idx=39 class=7 commonOff=53220 NumberOfLocalMailboxes=0
+[Actor] idx=40 class=7 commonOff=53264 NumberOfLocalMailboxes=0
+[Actor] idx=41 class=7 commonOff=53308 NumberOfLocalMailboxes=0
+[Actor] idx=42 class=7 commonOff=53352 NumberOfLocalMailboxes=0
+[Actor] idx=43 class=7 commonOff=53396 NumberOfLocalMailboxes=0
+[Actor] idx=44 class=7 commonOff=53440 NumberOfLocalMailboxes=0
+[Actor] idx=45 class=7 commonOff=53484 NumberOfLocalMailboxes=0
+[Actor] idx=46 class=7 commonOff=53684 NumberOfLocalMailboxes=0
+[Actor] idx=47 class=7 commonOff=53884 NumberOfLocalMailboxes=0
+[Actor] idx=48 class=7 commonOff=54084 NumberOfLocalMailboxes=0
+[Actor] idx=49 class=7 commonOff=54084 NumberOfLocalMailboxes=0
+[Actor] idx=50 class=7 commonOff=54084 NumberOfLocalMailboxes=0
+[Actor] idx=51 class=7 commonOff=54596 NumberOfLocalMailboxes=0
+[Actor] idx=52 class=7 commonOff=54796 NumberOfLocalMailboxes=0
+[Actor] idx=53 class=7 commonOff=54996 NumberOfLocalMailboxes=0
+[Actor] idx=54 class=23 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=55 class=3 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=56 class=16 commonOff=49292 NumberOfLocalMailboxes=0
+[Actor] idx=57 class=31 commonOff=49292 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+LMalloc of 20 not 8-byte aligned, rounding up
+DMalloc of 114 not 8-byte aligned, rounding up
+DMalloc of 404 not 8-byte aligned, rounding up
+DMalloc of 494 not 8-byte aligned, rounding up
+DMalloc of 502 not 8-byte aligned, rounding up
+DMalloc of 404 not 8-byte aligned, rounding up
+Walking from 0
+0->0
+0->0
+LMalloc of 20 not 8-byte aligned, rounding up
+LMalloc of 20 not 8-byte aligned, rounding up
+ASS closed without all data read (bytesLeft = 4118)
+ASS closed without all data read (bytesLeft = 22)
+ASS closed without all data read (bytesLeft = 64)
+ASS closed without all data read (bytesLeft = 16)
+ASS closed without all data read (bytesLeft = 43396)
+ASS closed without all data read (bytesLeft = 198108)
+ASS closed without all data read (bytesLeft = 189196)
+ASS closed without all data read (bytesLeft = 208660)
+ASS closed without all data read (bytesLeft = 375388)
+ASS closed without all data read (bytesLeft = 399236)
+ASS closed without all data read (bytesLeft = 109060)
+ASS closed without all data read (bytesLeft = 333452)
+ASS closed without all data read (bytesLeft = 122436)
+ASS closed without all data read (bytesLeft = 399772)
+ASS closed without all data read (bytesLeft = 84772)
+ASS closed without all data read (bytesLeft = 49492)
+ASS closed without all data read (bytesLeft = 57004)
+ASS closed without all data read (bytesLeft = 54988)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 19896)
+ASS closed without all data read (bytesLeft = 9596)
+ASS closed without all data read (bytesLeft = 46852)
+ASS closed without all data read (bytesLeft = 330780)
+ASS closed without all data read (bytesLeft = 41428)
+ASS closed without all data read (bytesLeft = 170560)
+ASS closed without all data read (bytesLeft = 66468)
+ASS closed without all data read (bytesLeft = 248500)
+ASS closed without all data read (bytesLeft = 83652)
+ASS closed without all data read (bytesLeft = 41584)
+ASS closed without all data read (bytesLeft = 27004)
+ASS closed without all data read (bytesLeft = 23148)
+ASS closed without all data read (bytesLeft = 23148)
+ASS closed without all data read (bytesLeft = 16060)
+ASS closed without all data read (bytesLeft = 19532)
+ASS closed without all data read (bytesLeft = 12924)
+ASS closed without all data read (bytesLeft = 2004)
+PixelMap::Load: this = 0x7879dbc6e478
+LMalloc of 76 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 19908 not 8-byte aligned, rounding up
+LMalloc of 170572 not 8-byte aligned, rounding up
+LMalloc of 41596 not 8-byte aligned, rounding up
+LMalloc of 76 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 39316 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 145236 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 132196 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 151396 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 165676 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 177956 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 48316 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 150156 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 66516 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 177436 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 33956 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 29476 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 29956 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x27
+LMalloc of 31156 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 8276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 5876 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 5876 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 44356 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 202836 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 39076 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 98436 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 38116 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 136516 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 24596 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 21916 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 17396 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 14596 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 14596 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 10276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 17156 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 17156 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 17156 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 9996 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 9996 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 9996 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 1516 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 1516 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+material: texture="reef_atlas.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+LMalloc of 1516 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+audio: MusicPlayer — soundfont loaded (florestan-subset.sf2, 7842132 B)
+audio: MusicPlayer — playing level0.mid
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+[debug] listening on :17986
+rest_api: listening on http://127.0.0.1:0
+delta too large: 1.309448242
+timeofday:1796619676:883910
+lasttimeofday: 1796619675:574456
+deltatime:1:309454
+delta: 1.309448242
+VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=960x540 viewport=0,0,960x540 pillarbox=0 source=default
+[debug] client connected fd=20 from 127.0.0.1
+LMalloc of 210444 not 8-byte aligned, rounding up
+delta too large: 0.3212127686
+timeofday:1796619677:341690
+lasttimeofday: 1796619677:20469
+deltatime:0:321221
+delta: 0.3212127686
+delta too large: 0.2264404297
+timeofday:1796619677:568134
+lasttimeofday: 1796619677:341690
+deltatime:0:226444
+delta: 0.2264404297
+delta too large: 0.2220306396
+timeofday:1796619677:790171
+lasttimeofday: 1796619677:568134
+deltatime:0:222037
+delta: 0.2220306396
+delta too large: 0.2158966064
+timeofday:1796619678:6070
+lasttimeofday: 1796619677:790171
+deltatime:0:215899
+delta: 0.2158966064
+LMalloc of 9316 not 8-byte aligned, rounding up
+LMalloc of 9316 not 8-byte aligned, rounding up
+LMalloc of 930884 not 8-byte aligned, rounding up
+delta too large: 0.4905090332
+timeofday:1796619685:538610
+lasttimeofday: 1796619685:48087
+deltatime:0:490523
+delta: 0.4905090332
+delta too large: 0.4407653809
+timeofday:1796619686:756348
+lasttimeofday: 1796619686:315582
+deltatime:0:440766
+delta: 0.4407653809
+delta too large: 0.4387207031
+timeofday:1796619687:992975
+lasttimeofday: 1796619687:554247
+deltatime:0:438728
+delta: 0.4387207031
+delta too large: 0.4652709961
+timeofday:1796619698:39885
+lasttimeofday: 1796619697:574599
+deltatime:0:465286
+delta: 0.4652709961
+[debug] client disconnected fd=20

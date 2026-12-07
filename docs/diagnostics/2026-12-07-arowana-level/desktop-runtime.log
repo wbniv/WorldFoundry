@@ -1,0 +1,202 @@
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+audio: miniaudio v0.11.25 ready
+DEBUG = 1,
+DO_ASSERTIONS = 1, NO_ASSERT_EXPR = 0, USE_INLINE_DEFS = 1, WF_BIG_ENDIAN = 0
+argc = 8, argv: /tmp/wf-gompa-mipmap-production/engine/wf_game -L/tmp/arowana-level-audit/dream/aquarium_arowana_screensaver-standalone.iff -width=960 -height=540 --debug-bind 127.0.0.1 --debug-port 17996 
+cbHalLmalloc = 64000000, cbHalScratchLmalloc = 180000
+wf_game v0.4.1, Built:Dec  6 2026,18:08:15 by kts
+-L/tmp/arowana-level-audit/dream/aquarium_arowana_screensaver-standalone.iff
+-width=960
+-height=540
+--debug-bind
+--debug-port
+argc = 8, commandIndex = 8
+Level=-1
+cerror:
+cwarn:
+cstats:
+wf_game Ver 0.4.1, Built:Dec  6 2026,18:08:15 by kts
+DBSTREAMS UI_FONT 1024x2048 atlas, 2770432 bytes
+jolt: RegisterDefaultAllocator
+jolt: Factory
+jolt: RegisterTypes
+jolt: RunSelftest
+jolt: selftest ok (sphere fell to z=5.098)
+jolt: backend init
+jolt: init complete
+VideoMemory: GL_MAX_TEXTURE_SIZE 16384 GL_MAX_RENDERBUFFER_SIZE 16384
+LMalloc of 412 not 8-byte aligned, rounding up
+LMalloc of 7620 not 8-byte aligned, rounding up
+LMalloc of 20 not 8-byte aligned, rounding up
+LMalloc of 20 not 8-byte aligned, rounding up
+Level::Level: leveldata= 0x7e60f8a464b8, object count  = 34
+PixelMap::Load: this = 0x7e60f7727408
+PixelMap::Load: this = 0x5ad348fb67d0
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 100 not 8-byte aligned, rounding up
+[Actor] idx=2 class=23 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=3 class=13 commonOff=23340 NumberOfLocalMailboxes=0
+this = 0x7e60f772b960,setting _memory to 0x7e60f772a4f8
+DMalloc of 52 not 8-byte aligned, rounding up
+[Actor] idx=4 class=20 commonOff=24052 NumberOfLocalMailboxes=0
+[Actor] idx=6 class=11 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=7 class=16 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=3 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=9 class=22 commonOff=24792 NumberOfLocalMailboxes=6
+[Actor] idx=10 class=7 commonOff=25100 NumberOfLocalMailboxes=0
+[Actor] idx=11 class=7 commonOff=25300 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=25344 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=25388 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=25432 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=25476 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=5 commonOff=25628 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=25 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=26 class=7 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=27 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=28 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=29 class=5 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=30 class=23 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=31 class=3 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=32 class=16 commonOff=23340 NumberOfLocalMailboxes=0
+[Actor] idx=33 class=38 commonOff=23340 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+LMalloc of 20 not 8-byte aligned, rounding up
+DMalloc of 66 not 8-byte aligned, rounding up
+DMalloc of 404 not 8-byte aligned, rounding up
+DMalloc of 446 not 8-byte aligned, rounding up
+DMalloc of 454 not 8-byte aligned, rounding up
+DMalloc of 404 not 8-byte aligned, rounding up
+Walking from 0
+0->0
+0->0
+LMalloc of 20 not 8-byte aligned, rounding up
+LMalloc of 20 not 8-byte aligned, rounding up
+ASS closed without all data read (bytesLeft = 4118)
+ASS closed without all data read (bytesLeft = 22)
+ASS closed without all data read (bytesLeft = 16)
+ASS closed without all data read (bytesLeft = 16)
+ASS closed without all data read (bytesLeft = 126220)
+ASS closed without all data read (bytesLeft = 6420)
+ASS closed without all data read (bytesLeft = 5828)
+ASS closed without all data read (bytesLeft = 5828)
+ASS closed without all data read (bytesLeft = 2708)
+ASS closed without all data read (bytesLeft = 2708)
+ASS closed without all data read (bytesLeft = 2708)
+ASS closed without all data read (bytesLeft = 2708)
+ASS closed without all data read (bytesLeft = 1388)
+ASS closed without all data read (bytesLeft = 1388)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 4692)
+ASS closed without all data read (bytesLeft = 428)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 1260)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+ASS closed without all data read (bytesLeft = 588)
+PixelMap::Load: this = 0x7e60f7727478
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 28 not 8-byte aligned, rounding up
+LMalloc of 100036 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 100036 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 5796 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 4436 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 4436 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 1796 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 1796 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 1796 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 1796 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 1076 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 1076 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 2436 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 2640)
+LMalloc of 116 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 996 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+LMalloc of 276 not 8-byte aligned, rounding up
+RenderActor3DAnimates constructed with no animations!
+MATL closed without all data read (bytesLeft = 264)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+audio: MusicPlayer — soundfont loaded (florestan-subset.sf2, 7842132 B)
+audio: MusicPlayer — playing level0.mid
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+rest_api: listening on http://127.0.0.1:0
+[debug] listening on :17996
+VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=960x540 viewport=0,0,960x540 pillarbox=0 source=default
+[debug] client connected fd=20 from 127.0.0.1
+delta too large: 0.4168548584
+timeofday:1796584074:532116
+lasttimeofday: 1796584074:115250
+deltatime:0:416866
+delta: 0.4168548584
+delta too large: 0.4288482666
+timeofday:1796584075:795209
+lasttimeofday: 1796584075:366349
+deltatime:0:428860
+delta: 0.4288482666
+delta too large: 0.3915863037
+timeofday:1796584077:8938
+lasttimeofday: 1796584076:617338
+deltatime:0:391600
+delta: 0.3915863037
+unknown key ff08 released
+delta too large: 0.4048309326
+timeofday:1796584085:933859
+lasttimeofday: 1796584085:529025
+deltatime:0:404834
+delta: 0.4048309326
+[debug] client disconnected fd=20

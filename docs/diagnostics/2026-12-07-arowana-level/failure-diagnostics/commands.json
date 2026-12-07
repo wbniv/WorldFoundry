@@ -1,0 +1,138 @@
+[
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796587634.9464097,
+    "end": 1796587635.2115815,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/platform-helper.jar",
+      "/data/local/tmp/wf-J-553d209b5781-platform.jar"
+    ],
+    "start": 1796587635.2913675,
+    "end": 1796587635.5471473,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-553d209b5781-platform.jar timeout 25 app_process /system/bin WfPlatform app-exits org.worldfoundry.game.aquarium /data/local/tmp/wf-J-553d209b5781-platform.jar"
+    ],
+    "start": 1796587635.589136,
+    "end": 1796587637.5623646,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "ps -A -o PID,ARGS"
+    ],
+    "start": 1796587637.564138,
+    "end": 1796587637.8851824,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys gfxinfo org.worldfoundry.game.aquarium framestats"
+    ],
+    "start": 1796587637.9135768,
+    "end": 1796587638.2526171,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796587638.259284,
+    "end": 1796587638.4796696,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1796587638.4836628,
+    "end": 1796587638.6418116,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/stat"
+    ],
+    "start": 1796587638.645643,
+    "end": 1796587638.7929418,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796587641.26103,
+    "end": 1796587641.5574448,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1796587641.5618114,
+    "end": 1796587641.9339545,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/stat"
+    ],
+    "start": 1796587641.9401293,
+    "end": 1796587642.2655847,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys gfxinfo org.worldfoundry.game.aquarium framestats"
+    ],
+    "start": 1796587642.2741988,
+    "end": 1796587642.6516473,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-553d209b5781-platform.jar timeout 25 app_process /system/bin WfPlatform app-exits org.worldfoundry.game.aquarium /data/local/tmp/wf-J-553d209b5781-platform.jar"
+    ],
+    "start": 1796587642.6756697,
+    "end": 1796587644.456898,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "ps -A -o PID,ARGS"
+    ],
+    "start": 1796587644.4598086,
+    "end": 1796587644.775413,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796587644.8069503,
+    "end": 1796587645.1861937,
+    "returncode": 0
+  }
+]

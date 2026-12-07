@@ -1,0 +1,102 @@
+[
+  {
+    "label": "initial-0",
+    "path": "01-initial-0.png",
+    "pixel": [
+      10,
+      26,
+      40
+    ],
+    "modal": false
+  },
+  {
+    "label": "form-0",
+    "path": "02-form-0.png",
+    "pixel": [
+      20,
+      45,
+      37
+    ],
+    "modal": true
+  },
+  {
+    "label": "off-form",
+    "path": "03-off-form.png",
+    "pixel": [
+      20,
+      45,
+      37
+    ],
+    "modal": true
+  },
+  {
+    "label": "scene-0",
+    "path": "04-scene-0.png",
+    "pixel": [
+      10,
+      26,
+      40
+    ],
+    "modal": false
+  },
+  {
+    "label": "off-scene",
+    "path": "05-off-scene.png",
+    "pixel": [
+      10,
+      26,
+      40
+    ],
+    "modal": false
+  },
+  {
+    "label": "form-0",
+    "path": "06-form-0.png",
+    "pixel": [
+      20,
+      45,
+      37
+    ],
+    "modal": true
+  },
+  {
+    "label": "off-reopened",
+    "path": "07-off-reopened.png",
+    "pixel": [
+      20,
+      45,
+      37
+    ],
+    "modal": true
+  },
+  {
+    "label": "on-form",
+    "path": "08-on-form.png",
+    "pixel": [
+      20,
+      45,
+      37
+    ],
+    "modal": true
+  },
+  {
+    "label": "scene-0",
+    "path": "09-scene-0.png",
+    "pixel": [
+      10,
+      26,
+      40
+    ],
+    "modal": false
+  },
+  {
+    "label": "on-scene",
+    "path": "10-on-scene.png",
+    "pixel": [
+      20,
+      45,
+      37
+    ],
+    "modal": true
+  }
+]

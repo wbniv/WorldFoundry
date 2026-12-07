@@ -1,0 +1,96 @@
+[
+  {
+    "artifact": "frames-before.txt",
+    "command": [
+      "dumpsys",
+      "gfxinfo",
+      "org.worldfoundry.game.aquarium",
+      "framestats"
+    ],
+    "at": "2026-12-06T20:07:17.910769+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.342
+  },
+  {
+    "artifact": "memory-00.txt",
+    "command": [
+      "dumpsys",
+      "meminfo",
+      "org.worldfoundry.game.aquarium"
+    ],
+    "at": "2026-12-06T20:07:18.256146+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.224
+  },
+  {
+    "artifact": "thermal-00.txt",
+    "command": [
+      "dumpsys",
+      "thermalservice"
+    ],
+    "at": "2026-12-06T20:07:18.481919+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.16
+  },
+  {
+    "artifact": "cpu-00.txt",
+    "command": [
+      "cat",
+      "/proc/stat"
+    ],
+    "at": "2026-12-06T20:07:18.643914+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.149
+  },
+  {
+    "artifact": "memory-01.txt",
+    "command": [
+      "dumpsys",
+      "meminfo",
+      "org.worldfoundry.game.aquarium"
+    ],
+    "at": "2026-12-06T20:07:21.257115+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.301
+  },
+  {
+    "artifact": "thermal-01.txt",
+    "command": [
+      "dumpsys",
+      "thermalservice"
+    ],
+    "at": "2026-12-06T20:07:21.559918+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.374
+  },
+  {
+    "artifact": "cpu-01.txt",
+    "command": [
+      "cat",
+      "/proc/stat"
+    ],
+    "at": "2026-12-06T20:07:21.937354+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.328
+  },
+  {
+    "artifact": "frames-after.txt",
+    "command": [
+      "dumpsys",
+      "gfxinfo",
+      "org.worldfoundry.game.aquarium",
+      "framestats"
+    ],
+    "at": "2026-12-06T20:07:22.269459+00:00",
+    "truncated": false,
+    "state": "read",
+    "seconds": 0.382
+  }
+]

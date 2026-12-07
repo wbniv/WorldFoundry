@@ -1,0 +1,10 @@
+{
+  "standalone_sha256": "90b394dbfcbf34a857c8af619f1ff2b762cde2174842d2e305ea9506e5990dd8",
+  "ram_size": 48,
+  "room_vram_page": [
+    0,
+    0
+  ],
+  "explicit_asset_slot_count": null,
+  "asset_slot_note": "SLOT absent: engine uses its default active asset-slot count; VRPG 0x0 means no room VRAM texture page in the production engine. Runtime allocation instrumentation remains outstanding."
+}

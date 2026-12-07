@@ -1,0 +1,56 @@
+{
+  "reef_left": {
+    "triangles": 5112,
+    "geometry_preserved": true,
+    "faces_by_texture": {
+      "reef_atlas.tga": 2556,
+      "reef_rock_mip.tga": 2556
+    },
+    "sha256": "c73c75997a91203548447380a47ddb8115eb75dad691d15e31e1f3ad1bcade7f"
+  },
+  "reef_arch": {
+    "triangles": 4624,
+    "geometry_preserved": true,
+    "faces_by_texture": {
+      "reef_atlas.tga": 2312,
+      "reef_rock_mip.tga": 2312
+    },
+    "sha256": "6bbe246314f9a10177552a066e82d9cb7ce7862ba336ad97a26c5d234345905a"
+  },
+  "reef_right": {
+    "triangles": 5360,
+    "geometry_preserved": true,
+    "faces_by_texture": {
+      "reef_atlas.tga": 2680,
+      "reef_rock_mip.tga": 2680
+    },
+    "sha256": "8ca2faecb60d890335948ae386cb85dad036c136d856ce73f87c3f913024b4c8"
+  },
+  "reef_ledge": {
+    "triangles": 1104,
+    "geometry_preserved": true,
+    "faces_by_texture": {
+      "reef_atlas.tga": 552,
+      "reef_rock_mip.tga": 552
+    },
+    "sha256": "707169cabe57692464dc5035fe6f84fb035228bb26202ef4be87eb2fbc5e971b"
+  },
+  "reef_pillars": {
+    "triangles": 1040,
+    "geometry_preserved": true,
+    "faces_by_texture": {
+      "reef_atlas.tga": 520,
+      "reef_rock_mip.tga": 520
+    },
+    "sha256": "5b1033bbc51d9fad2b6112c706da019da93be5e89a2f7ca5995979556e2f2919"
+  },
+  "reef_tall": {
+    "triangles": 1136,
+    "geometry_preserved": true,
+    "faces_by_texture": {
+      "reef_atlas.tga": 568,
+      "reef_rock_mip.tga": 568
+    },
+    "sha256": "983b67a6520c3043aacfc2e1f85821832d50991f469ee9d38fa407f909c1aa9a"
+  }
+}

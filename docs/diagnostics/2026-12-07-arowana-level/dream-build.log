@@ -1,0 +1,45 @@
+[1/5] iffcomp-rs  aquarium_arowana_screensaver.lev  →  aquarium_arowana_screensaver.lev.bin
+[2/5] levcomp-rs  aquarium_arowana_screensaver.lev.bin  →  aquarium_arowana_screensaver.lvl + asset.inc + aquarium_arowana_screensaver.iff.txt + aquarium_arowana_screensaver.ini
+levcomp v0.1.0
+  input : aquarium_arowana_screensaver.lev.bin
+  .lc   : /tmp/wf-gompa-mipmap-production/wfsource/source/oas/objects.lc
+  output: aquarium_arowana_screensaver.lvl
+  oad   : /tmp/wf-gompa-mipmap-production/wfsource/source/oas
+  meshes: .
+  parsed 33 objects
+  loaded 57 classes
+  loaded OAD schemas
+  mesh bbox for player_hull.iff: [-174266, -30836, -43745, 192911, 30836, 43745]
+  mesh bbox for ar_body.iff: [-174266, -30836, -43745, 192911, 30836, 43745]
+  mesh bbox for ar_tail.iff: [-233072, -3012, -39442, -161508, 1434, 39442]
+  mesh bbox for ar_dorsal.iff: [-159206, -2722, 30668, -21514, 1255, 59523]
+  mesh bbox for ar_anal.iff: [-159206, -2722, -59523, -21514, 1255, -30668]
+  mesh bbox for ar_pec_near.iff: [52351, -67833, -27251, 104736, -20681, -12773]
+  mesh bbox for ar_pec_far.iff: [52351, 20681, -27251, 104736, 67833, -12773]
+  mesh bbox for ar_pelvic_near.iff: [-38725, -44950, -48048, -6462, -20672, -33589]
+  mesh bbox for ar_pelvic_far.iff: [-38725, 20672, -48048, -6462, 44950, -33589]
+  mesh bbox for ar_barbel_near.iff: [190308, -16556, 5360, 233782, -5883, 17466]
+  mesh bbox for ar_barbel_far.iff: [190284, 5721, 5360, 233724, 16402, 17466]
+  mesh bbox for tank_base.iff: [-1310720, -983040, 0, 1310720, 983040, 8323]
+  mesh bbox for water_back.iff: [-1302396, 974716, 13107, 1302396, 983040, 786432]
+  mesh bbox for back_air.iff: [-1310720, 974716, 786432, 1310720, 983040, 786432]
+  mesh bbox for tank_end__1.iff: [-1310720, -983040, 0, -1302396, 983040, 786432]
+  mesh bbox for tank_end_1.iff: [1302396, -983040, 0, 1310720, 983040, 786432]
+  mesh bbox for front_collider.iff: [-1310720, -991363, 0, 1310720, -983040, 786432]
+  mesh bbox for rim.iff: [-1310720, -983040, 786432, 1310720, 983040, 792985]
+  mesh bbox for floor.iff: [-1302396, -974716, 8323, 1302396, 974716, 13107]
+  mesh bbox for stand.iff: [-1320550, -992870, -163840, 1320550, 992870, -1638]
+  mesh bbox for room_backdrop.iff: [-1966080, 1048576, -327680, 1966080, 1055129, 1310720]
+  editable objects: 1 (Level Settings)
+  wrote 36180 bytes
+  wrote asset.inc
+  wrote aquarium_arowana_screensaver.iff.txt
+  wrote aquarium_arowana_screensaver.ini
+[3/5] textile-rs  -ini=aquarium_arowana_screensaver.ini  →  palN.tga / RoomN.{tga,ruv,cyc} / Perm.{tga,ruv,cyc}
+[4/5] iffcomp-rs  aquarium_arowana_screensaver.iff.txt  →  /tmp/arowana-level-audit/dream/aquarium_arowana_screensaver.iff
+
+✓ built /tmp/arowana-level-audit/dream/aquarium_arowana_screensaver.iff (346112 bytes)
+
+[5/5] iffcomp-rs  aquarium_arowana_screensaver-standalone.iff.txt  →  ../aquarium_arowana_screensaver-standalone.iff
+room page 0x0 -> /tmp/arowana-level-audit/dream/aquarium_arowana_screensaver-standalone.iff
+✓ built /tmp/arowana-level-audit/dream/aquarium_arowana_screensaver-standalone.iff (350208 bytes)

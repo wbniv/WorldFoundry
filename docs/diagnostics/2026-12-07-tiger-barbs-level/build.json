@@ -1,0 +1,11 @@
+{
+  "apk_sha256": "a8369e9ce785c63d787ea6a47bdd708c4deb7cb3db2037083dce7eac6101ae57",
+  "level_sha256": "abf9f23364469fc41f1b620b759ca0982d3c2caf687f6a8e22bbcc164a1809d9",
+  "rooms": 1,
+  "slots": 1,
+  "room_asset_bytes_per_slot": 3000000,
+  "room_vram_page": [
+    0,
+    0
+  ]
+}

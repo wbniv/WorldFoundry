@@ -1729,9 +1729,21 @@ bundles), indexed by a table of contents (`TOC`) and an asset map (`ASMP`).
 
 Layout (per [`levcomp-rs/decompile.rs`](../wftools/levcomp-rs/src/decompile.rs)):
 
-```
-L4   → [ ALGN, RAM, ALGN, LVAS ]
-LVAS → [ TOC, ALGN, ASMP, ALGN, LVL, PERM, RM0, RM1, … ]
+```iff
+L4  standalone level
+├── ALGN  sector alignment
+├── RAM  level memory configuration
+├── ALGN  sector alignment
+└── LVAS  level assets
+    ├── TOC  section offsets and sizes
+    ├── ALGN  sector alignment
+    ├── ASMP  asset map
+    ├── ALGN  sector alignment
+    ├── LVL  level data
+    ├── PERM  permanent assets
+    ├── RM0  room assets
+    ├── RM1  room assets
+    └── ...
 ```
 
 The authored `.lev` text source roots at **`LVL`** (the level data alone);

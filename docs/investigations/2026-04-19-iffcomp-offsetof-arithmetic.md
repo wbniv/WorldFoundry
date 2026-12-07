@@ -480,12 +480,12 @@ bug).
 The oracle we have in the repo today starts with `L4` at file offset 0,
 which shifts LVAS from 0x800 to 0x1000. Modernized structure:
 
-```
-0x0000  L4 header
-0x0008  ALGN pad → 0x0800
-0x0800  RAM
-0x082C  ALGN pad → 0x1000
-0x1000  LVAS ← was at 0x0800 pre-L4-wrap
+```iff
+L4  header at 0x0000
+├── ALGN  0x0008; pad to 0x0800
+├── RAM  at 0x0800
+├── ALGN  0x082C; pad to 0x1000
+└── LVAS  at 0x1000; formerly 0x0800 before L4 wrapping
 ```
 
 Under the L4-wrapped layout, the historical `.offsetof(X, -2048)` would

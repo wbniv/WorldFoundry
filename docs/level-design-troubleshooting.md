@@ -520,6 +520,16 @@ DISPLAY=:0 engine/wf_game -L/abs/path/to/level-standalone.iff
 
 The standalone wrapper format:
 
+```iff
+L4  standalone level
+├── ALGN  sector alignment
+├── RAM  object and asset memory configuration
+├── ALGN  sector alignment
+└── LVAS  included level.iff
+```
+
+The corresponding `iffcomp` source is:
+
 ```
 { 'L4'
     { 'ALGN' .align( 2048 ) }

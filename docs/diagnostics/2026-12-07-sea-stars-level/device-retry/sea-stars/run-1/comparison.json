@@ -1,0 +1,187 @@
+{
+  "off-first": {
+    "fps": 21.92211359559511,
+    "seconds": 15.007677,
+    "five_seconds": [
+      22.0,
+      21.8,
+      22.0
+    ],
+    "weakest": 21.8,
+    "settings": [
+      [
+        "Chocolate-chip stars",
+        "2"
+      ],
+      [
+        "Red Fromia",
+        "3"
+      ],
+      [
+        "Sand-sifting stars",
+        "2"
+      ],
+      [
+        "Brittle stars",
+        "1"
+      ],
+      [
+        "Cushion stars",
+        "1"
+      ],
+      [
+        "Speed",
+        "1"
+      ],
+      [
+        "Glass climbing",
+        "1"
+      ],
+      [
+        "Caustics",
+        "1"
+      ],
+      [
+        "Seed",
+        "0"
+      ],
+      [
+        "Show framerate",
+        "1"
+      ],
+      [
+        "Maximum surface height",
+        "0"
+      ],
+      [
+        "Mipmapping",
+        "0"
+      ]
+    ]
+  },
+  "on": {
+    "fps": 21.958505099679265,
+    "seconds": 14.982805,
+    "five_seconds": [
+      22.2,
+      21.6,
+      22.2
+    ],
+    "weakest": 21.6,
+    "settings": [
+      [
+        "Chocolate-chip stars",
+        "2"
+      ],
+      [
+        "Red Fromia",
+        "3"
+      ],
+      [
+        "Sand-sifting stars",
+        "2"
+      ],
+      [
+        "Brittle stars",
+        "1"
+      ],
+      [
+        "Cushion stars",
+        "1"
+      ],
+      [
+        "Speed",
+        "1"
+      ],
+      [
+        "Glass climbing",
+        "1"
+      ],
+      [
+        "Caustics",
+        "1"
+      ],
+      [
+        "Seed",
+        "0"
+      ],
+      [
+        "Show framerate",
+        "1"
+      ],
+      [
+        "Maximum surface height",
+        "0"
+      ],
+      [
+        "Mipmapping",
+        "1"
+      ]
+    ]
+  },
+  "off-last": {
+    "fps": 21.789404538886224,
+    "seconds": 15.007294,
+    "five_seconds": [
+      22.0,
+      21.6,
+      21.8
+    ],
+    "weakest": 21.6,
+    "settings": [
+      [
+        "Chocolate-chip stars",
+        "2"
+      ],
+      [
+        "Red Fromia",
+        "3"
+      ],
+      [
+        "Sand-sifting stars",
+        "2"
+      ],
+      [
+        "Brittle stars",
+        "1"
+      ],
+      [
+        "Cushion stars",
+        "1"
+      ],
+      [
+        "Speed",
+        "1"
+      ],
+      [
+        "Glass climbing",
+        "1"
+      ],
+      [
+        "Caustics",
+        "1"
+      ],
+      [
+        "Seed",
+        "0"
+      ],
+      [
+        "Show framerate",
+        "1"
+      ],
+      [
+        "Maximum surface height",
+        "0"
+      ],
+      [
+        "Mipmapping",
+        "0"
+      ]
+    ]
+  },
+  "change": {
+    "baseline_mean_fps": 21.85575906724067,
+    "delta_fps": 0.10274603243859559,
+    "percent": 0.4701096499210607
+  }
+}

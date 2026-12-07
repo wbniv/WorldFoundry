@@ -1,0 +1,111 @@
+{
+  "level": "aquarium_arowana_screensaver",
+  "note": "Binary filename scan; does not alone prove runtime materials.",
+  "meshes": [
+    {
+      "mesh": "ar_anal.iff",
+      "sha256": "b3247008e306c12c37e544ff5e4378b66c09cf42065844d78ca1439585907ba3",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_barbel_far.iff",
+      "sha256": "8a3137e7fdb3fa7ddebdb82be4e78715abd724dfe134823740e242bd0fe94dbe",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_barbel_near.iff",
+      "sha256": "ac9eb12269db7224c5361146de102059e98ee0b6d1454d1b7bfa38f1199c0c61",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_body.iff",
+      "sha256": "e601b8e5d82ef9c2363b70afe74adf770c4c9982ddcb57810e7fe432e501c9b5",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_dorsal.iff",
+      "sha256": "10d52e37cc50b95638bf56e6d19c5c830db5cc7eaa2a6619523948fbc5918237",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_pec_far.iff",
+      "sha256": "3dc321de07c847421c25ad95a36cb74a4ac0377a048a53d53f05f86bec4139ca",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_pec_near.iff",
+      "sha256": "07f389623d43699542ee1cb3fd45bf948c41a487edaf9d7122663c8dc17cfccc",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_pelvic_far.iff",
+      "sha256": "4791a7b7ded04f6295f5507773def3967ebe13c5da7f8b22548aa4308de11acf",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_pelvic_near.iff",
+      "sha256": "9bef4baed4e5a4e61a470c576a0afc2d30a341127956532ab555adb6bb037339",
+      "image_references": []
+    },
+    {
+      "mesh": "ar_tail.iff",
+      "sha256": "9e6cfe6ce0cc8ec575e2175f0ac2a4d6da5f53bdcb506beb3664126cd0818d68",
+      "image_references": []
+    },
+    {
+      "mesh": "back_air.iff",
+      "sha256": "2719b56e3b77fe4941d4341a949d8eb80ca3ebaf2f6094b44626673f3d34cfc2",
+      "image_references": []
+    },
+    {
+      "mesh": "floor.iff",
+      "sha256": "5721f072240510e55f8c0c353ae0c60786e9407d502712425d95876b3a36c838",
+      "image_references": []
+    },
+    {
+      "mesh": "front_collider.iff",
+      "sha256": "a744383fb3cc76370b35a79e9d31b29accc390f293c2d4bc721e6cc030698ea1",
+      "image_references": []
+    },
+    {
+      "mesh": "player_hull.iff",
+      "sha256": "e601b8e5d82ef9c2363b70afe74adf770c4c9982ddcb57810e7fe432e501c9b5",
+      "image_references": []
+    },
+    {
+      "mesh": "rim.iff",
+      "sha256": "e816d49f95a82dd3d602682daed655c060bb4320eda35e4e74e1046d6f465681",
+      "image_references": []
+    },
+    {
+      "mesh": "room_backdrop.iff",
+      "sha256": "5dacf5eb363511eb903011534f47ddaa139d095315d8c9ca41c151967ce232f2",
+      "image_references": []
+    },
+    {
+      "mesh": "stand.iff",
+      "sha256": "ad7b96bbf8228e91072b472376f70c2b3cc5eeac262f1b3f9128a402472ed0aa",
+      "image_references": []
+    },
+    {
+      "mesh": "tank_base.iff",
+      "sha256": "838ee2e5d9670633c5b883fa2446bd9e0cf168d9af9e8a221ab1f27e4a32e681",
+      "image_references": []
+    },
+    {
+      "mesh": "tank_end_1.iff",
+      "sha256": "f1c224efdf314966efb606eec0285f3fab6cd607d6d6d6207da548671db9cb7c",
+      "image_references": []
+    },
+    {
+      "mesh": "tank_end__1.iff",
+      "sha256": "629301875d2f1e346530d6c5e82654d8172aee261b2e58c54ef852c713e78960",
+      "image_references": []
+    },
+    {
+      "mesh": "water_back.iff",
+      "sha256": "afe8296e3272d40d5b10f06e5e54219acb67d8a74ea44593dbeb462995ec4462",
+      "image_references": []
+    }
+  ]
+}

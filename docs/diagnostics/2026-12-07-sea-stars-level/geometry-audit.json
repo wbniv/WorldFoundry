@@ -1,0 +1,36 @@
+{
+  "sea_rocks": {
+    "triangles": 2448,
+    "geometry_preserved": true,
+    "sha256": "4cea2ee477410a0ea0c9c1fd3f75c485f4520cc15d77abc7d28a73c887cac6d1"
+  },
+  "sea_ledge": {
+    "triangles": 36,
+    "geometry_preserved": true,
+    "sha256": "06243c76fb9790ee76f38d3c259f15e037a32d0c09504688fd662cd9f1626a33"
+  },
+  "star_linckia": {
+    "byte_identical": true,
+    "sha256": "f28fc2ce4e6b871cce5d6cc9ce84e8dc91da121edaa8f68200628c9c762711ae"
+  },
+  "star_chip": {
+    "byte_identical": true,
+    "sha256": "f6c3a2eb4acfe1376baa95ee3590fc0bfb7000ac92ba3529a120977f7b6665c7"
+  },
+  "star_fromia": {
+    "byte_identical": true,
+    "sha256": "40aa5c018ddf7fadb6426d96ce2e38aef768e67de6c4b6ab72933c4567f2b41d"
+  },
+  "star_sand": {
+    "byte_identical": true,
+    "sha256": "586d6ebed20a49f21b2f6a8b27e566cb7bc0dd85e692d2768f7e4572be510b65"
+  },
+  "star_brittle": {
+    "byte_identical": true,
+    "sha256": "f1043b8e702ccf40133882a9e043f8e343ce8c47900a52acef20a96edbaca0cd"
+  },
+  "star_cushion": {
+    "byte_identical": true,
+    "sha256": "4a19f8e135aee91b21b441b78f571eeeba25438ca1c30a4872e9c307a3738ea4"
+  }
+}

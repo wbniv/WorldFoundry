@@ -28,6 +28,21 @@ int main(int argc,char** argv){
     {const auto& pairs=a->fields[form.sections[1][0]];assert(pairs.key=="Seahorses"&&pairs.kind==2&&pairs.choices=="None|1 pair|2 pairs|3 pairs|4 pairs|5 pairs|6 pairs"&&pairs.minimum==0&&pairs.maximum==6);}
     {const auto& greeting=a->fields[form.sections[1][1]];assert(greeting.key=="Greeting"&&greeting.kind==2&&greeting.show==8&&greeting.choices=="False|True");}
     for(const auto& f:a->fields)if(f.kind==5||f.kind==6||f.kind==7)assert(f.id==0);
+    // A section containing only sliders must still allow access to other
+    // sections without changing the selected slider's value.
+    {
+        auto& first=a->fields[form.sections[0][0]];const auto saved=first;
+        first.kind=2;first.show=2;first.minimum=0;first.maximum=4;first.choices="0|1|2|3|4";
+        wfprops::Form sliders;assert(sliders.begin(r,1,0));assert(sliders.edit.set(first.id,"2"));
+        sliders.input(1u<<13);assert(sliders.value()=="3"&&!sliders.rail);
+        sliders.input(0);sliders.input(1u<<14);assert(sliders.value()=="2"&&!sliders.rail);
+        sliders.input(0);sliders.input(1u<<12);assert(sliders.row==1&&!sliders.rail);
+        sliders.input(0);sliders.input(1u<<11);assert(sliders.row==0&&!sliders.rail);
+        sliders.input(0);sliders.input(1u<<11);assert(sliders.rail&&sliders.value()=="2");
+        sliders.input(0);sliders.input(1u<<12);assert(sliders.section==1&&sliders.rail);
+        sliders.input(0);sliders.input(1u<<13);assert(!sliders.rail&&sliders.section==1);
+        sliders.edit.cancel();first=saved;
+    }
     form.input(1);form.input(1);assert(!form.drawer);assert(form.value()=="4294967295");
     form.input(0);assert(!form.drawer);
     form.input(1);assert(form.drawer);form.input(0);form.input(1);

@@ -1,0 +1,13 @@
+{
+  "level_sha256": "d80e0db104869b520a6d2cb19aa27f755e41a7c30a8c4d30c2a39ac1a7b5311b",
+  "apk_sha256": "b353585e65d6c2a9b422c73fef6aa2ff1421bf0c48c2bb0504156538e97b5d8c",
+  "active_room_asset_slots": 1,
+  "room_asset_bytes_per_slot": 6000000,
+  "previous_default_slots": 3,
+  "expected_asset_arena_reduction_bytes": 12000000,
+  "room_vram_page": [
+    0,
+    0
+  ],
+  "allocation_note": "Calculated from cooked values and engine source; not a measured process or GPU memory difference."
+}

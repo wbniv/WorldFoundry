@@ -1,0 +1,24 @@
+{
+  "meshes": {
+    "room_backdrop.iff": [],
+    "sand.iff": [],
+    "stand.iff": [],
+    "tank_front_collider.iff": [],
+    "tank_rim.iff": [],
+    "tank_shell.iff": [],
+    "tiger_barb_refined.iff": [
+      "tiger_barb.tga"
+    ]
+  },
+  "texture": "tiger_barb.tga",
+  "size": [
+    256,
+    128
+  ],
+  "alpha_counts": {
+    "0": 20061,
+    "255": 12707
+  },
+  "classification": "binary cutout; current mip generator requires opaque materials",
+  "mip_chain_generated": false
+}

@@ -1,0 +1,127 @@
+{
+  "off-first": {
+    "fps": 21.561672558299126,
+    "seconds": 14.980285,
+    "five_seconds": [
+      21.0,
+      21.8,
+      21.8
+    ],
+    "weakest": 21.0,
+    "settings": [
+      [
+        "Layout",
+        "1"
+      ],
+      [
+        "Rocks",
+        "3"
+      ],
+      [
+        "Colonies",
+        "1"
+      ],
+      [
+        "Seed",
+        "0"
+      ],
+      [
+        "Show framerate",
+        "1"
+      ],
+      [
+        "Maximum surface height",
+        "0"
+      ],
+      [
+        "Mipmapping",
+        "0"
+      ]
+    ]
+  },
+  "on": {
+    "fps": 21.721502355050617,
+    "seconds": 15.00817,
+    "five_seconds": [
+      21.8,
+      21.4,
+      21.8
+    ],
+    "weakest": 21.4,
+    "settings": [
+      [
+        "Layout",
+        "1"
+      ],
+      [
+        "Rocks",
+        "3"
+      ],
+      [
+        "Colonies",
+        "1"
+      ],
+      [
+        "Seed",
+        "0"
+      ],
+      [
+        "Show framerate",
+        "1"
+      ],
+      [
+        "Maximum surface height",
+        "0"
+      ],
+      [
+        "Mipmapping",
+        "1"
+      ]
+    ]
+  },
+  "off-last": {
+    "fps": 21.73186281061648,
+    "seconds": 15.001015,
+    "five_seconds": [
+      21.8,
+      22.0,
+      21.4
+    ],
+    "weakest": 21.4,
+    "settings": [
+      [
+        "Layout",
+        "1"
+      ],
+      [
+        "Rocks",
+        "3"
+      ],
+      [
+        "Colonies",
+        "1"
+      ],
+      [
+        "Seed",
+        "0"
+      ],
+      [
+        "Show framerate",
+        "1"
+      ],
+      [
+        "Maximum surface height",
+        "0"
+      ],
+      [
+        "Mipmapping",
+        "0"
+      ]
+    ]
+  },
+  "change": {
+    "baseline_mean_fps": 21.646767684457803,
+    "delta_fps": 0.07473467059281447,
+    "percent": 0.34524632814567197
+  }
+}

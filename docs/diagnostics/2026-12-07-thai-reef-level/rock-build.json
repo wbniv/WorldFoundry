@@ -1,0 +1,9 @@
+{
+  "apk_sha256": "7bfca2838944515b225ca591c934db0c6f46f09a95b0d37f5a5d26f62d3e6dfd",
+  "level_sha256": "c36b2112b8613544a3852782589c63c122006d18202c95b1caadd39310c9381d",
+  "mip_page": [
+    512,
+    512
+  ],
+  "mip_texture": "reef_rock_mip.tga"
+}

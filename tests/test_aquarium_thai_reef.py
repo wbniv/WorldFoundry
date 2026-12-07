@@ -18,6 +18,40 @@ from reef.geometry import build_groups, triangles
 from reef.scene import ANCHORS, TANK, anchor_map
 from config import ANIME_HULL_TRIANGLES_MAX, STATIC_GROUPS_MAX, STATIC_TRIANGLES_MAX
 import dfrm_chunk
+from reef.atlas import write_tile
+
+
+def test_rock_tile_preserves_original_atlas_pixels(tmp_path):
+    source = ROOT / 'wflevels/aquarium_thai_reef/reef_atlas.tga'
+    target = tmp_path / 'rock.tga'
+    write_tile(source, target, 4)
+    atlas, tile = source.read_bytes(), target.read_bytes()
+    assert struct.unpack_from('<HH', tile, 12) == (256, 256)
+    for y in range(256):
+        source_offset = 18 + ((y + 256) * 1024) * 3
+        target_offset = 18 + y * 256 * 3
+        assert tile[target_offset:target_offset + 256 * 3] == atlas[source_offset:source_offset + 256 * 3]
+
+
+@pytest.mark.parametrize('name', ['reef_left', 'reef_arch', 'reef_right', 'reef_ledge', 'reef_pillars', 'reef_tall'])
+def test_anime_rock_outlines_keep_atlas_material(name):
+    data = (ROOT / 'wflevels/aquarium_thai_reef_anime' / (name + '.iff')).read_bytes()
+    chunks = {}
+    offset = 8
+    while offset + 8 <= len(data):
+        tag, size = struct.unpack_from('<4sI', data, offset)
+        chunks[tag] = data[offset + 8:offset + 8 + size]
+        offset += 8 + ((size + 3) & ~3)
+    materials = chunks[b'MATL']
+    names = [materials[i + 8:i + 264].split(b'\0', 1)[0].decode('ascii')
+             for i in range(0, len(materials), 264)]
+    counts = {name: 0 for name in names}
+    faces = chunks[b'FACE']
+    for i in range(0, len(faces), 8):
+        material = struct.unpack_from('<h', faces, i + 6)[0]
+        counts[names[material]] += 1
+    assert set(counts) == {'reef_atlas.tga', 'reef_rock_mip.tga'}
+    assert counts['reef_atlas.tga'] == counts['reef_rock_mip.tga'] > 0
 
 
 @pytest.mark.parametrize('level', ['aquarium_thai_reef', 'aquarium_thai_reef_anime'])

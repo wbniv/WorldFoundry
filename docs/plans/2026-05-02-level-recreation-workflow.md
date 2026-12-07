@@ -85,6 +85,16 @@ wf_game -L/path/to/<level>-standalone.iff
 **Critical gotcha — standalone IFF format:** The engine does `diskFile->SeekRandom(2048)` then reads a `RAM\0 OBJD PERM ROOM FLAG` configuration block. The `LVAS` format that `levcomp-rs` emits places `ASMP` at sector 1 — the engine reads garbage. The fix: write a separate `<level>-standalone.iff.txt` using the `L4` wrapper:
 
 ```iff
+L4  standalone level
+├── ALGN  sector alignment
+├── RAM  object and asset memory configuration
+├── ALGN  sector alignment
+└── LVAS  included level.iff
+```
+
+The wrapper source is:
+
+```text
 { 'L4'
     { 'ALGN' .align( 2048 ) }
     { 'RAM'  'OBJD' 100000l  'PERM' 300000l  'ROOM' 300000l  'FLAG' 1l 1l }

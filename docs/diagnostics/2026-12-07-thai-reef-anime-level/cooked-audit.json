@@ -1,0 +1,22 @@
+{
+  "atlas_size": [
+    1024,
+    1024
+  ],
+  "alpha_counts": {
+    "255": 1048576
+  },
+  "source_rock_tile": [
+    256,
+    256
+  ],
+  "mip_page": [
+    512,
+    512
+  ],
+  "asset_slots": 1,
+  "room_page": [
+    0,
+    0
+  ]
+}

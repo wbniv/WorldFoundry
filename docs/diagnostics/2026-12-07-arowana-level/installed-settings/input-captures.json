@@ -1,0 +1,44 @@
+{
+  "score_sha256": "cc89ccc6e3c88d1fab627b2579199b8e1ace2789c07fd722201e79a6636a6725",
+  "host_start_wall": 1796584291.286832,
+  "host_start_monotonic": 800626.922465007,
+  "captures": [
+    {
+      "label": "before_settings",
+      "planned_ms": 5000,
+      "started": 1796584297.5077517,
+      "ended": 1796584299.1366258,
+      "file": "input-frame-001.png",
+      "bytes": 42302,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "settings_open",
+      "planned_ms": 10000,
+      "started": 1796584302.5077465,
+      "ended": 1796584303.927729,
+      "file": "input-frame-002.png",
+      "bytes": 42909,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "settings_still_open",
+      "planned_ms": 16000,
+      "started": 1796584308.507742,
+      "ended": 1796584310.0493486,
+      "file": "input-frame-003.png",
+      "bytes": 43190,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "after_settings",
+      "planned_ms": 21000,
+      "started": 1796584313.509001,
+      "ended": 1796584317.0425951,
+      "file": "input-frame-004.png",
+      "bytes": 1768545,
+      "schedule_lateness_ms": 1
+    }
+  ],
+  "result": "completed"
+}

@@ -1,0 +1,88 @@
+Display 0 name="Built-in Screen"#3
+WindowedMagnification:0:31#4
+HideDisplayCutout:0:14#5
+OneHanded:0:14#6
+FullscreenMagnification:0:12#7
+Leaf:0:1#8
+WallpaperWindowToken{6ebc988 token=android.os.Binder@cc6012b}#53
+b2fa67e com.android.systemui.wallpapers.ImageWallpaper#55
+com.android.systemui.wallpapers.ImageWallpaper#56
+Wallpaper BBQ wrapper#57
+DefaultTaskDisplayArea#9
+Task=6887#21850
+Task=6888#21852
+a0e961d ActivityRecordInputSink com.google.android.apps.tv.launcherx/.home.HomeActivity#21864
+ActivityRecord{160f092 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity#21853
+521d68 com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity#21858
+Task=6041#1900
+ef832c5 ActivityRecordInputSink org.worldfoundry.tvmediaphase0/.PlayerActivity#1909
+ActivityRecord{883d41a u0 org.worldfoundry.tvmediaphase0/.PlayerActivity#1901
+3db3dbe org.worldfoundry.tvmediaphase0/org.worldfoundry.tvmediaphase0.PlayerActivity#1902
+Task=6309#10097
+23e3cf4 ActivityRecordInputSink com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity#10102
+ActivityRecord{3ca7c1d u0 com.android.vending/com.google.android.finsky.activities.MainActivity#10098
+b6ff51e ActivityRecordInputSink com.android.vending/com.google.android.finsky.screenshotsactivity.ScreenshotsActivityV2#10918
+ActivityRecord{e8eb1ff u0 com.android.vending/com.google.android.finsky.screenshotsactivity.ScreenshotsActivityV2#10914
+Task=5968#151
+3f65b3a ActivityRecordInputSink com.android.tv.settings/.MainSettings#11210
+ActivityRecord{88cb3eb u0 com.android.tv.settings/.MainSettings#11205
+Task=6412#12211
+2c47400 ActivityRecordInputSink net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity#12215
+ActivityRecord{fd9439 u0 net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity#12212
+c10ac8d net.biohack.homeboard.debug/com.gathin.tvhome.MainActivity#12217
+Task=6186#7996
+Task=6747#16597
+Task=6865#21499
+78914b2 ActivityRecordInputSink com.google.android.apps.tv.launcherx/.home.HomeActivity#21504
+ActivityRecord{d583c03 u0 com.google.android.apps.tv.launcherx/.home.HomeActivity#21500
+60b564 com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity#21501
+Task=6949#23220
+4f714e6 ActivityRecordInputSink org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity#23229
+ActivityRecord{5762a27 u0 org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity#23221
+c27eb17 org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity#23222
+Background for SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity]#23227
+SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity]#23225
+SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23226
+org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity#23223
+Bounds for - org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity#23224
+Leaf:3:12#10
+WindowToken{1f13c59 type=2038 android.os.BinderProxy@ffcb322}#47
+e166a21 ShellDropTarget#48
+WindowToken{be83c93 type=2038 android.os.BinderProxy@3060ba8}#22218
+15280cd ipq#22219
+ImePlaceholder:13:14#11
+ImeContainer#12
+OneHanded:15:15#13
+FullscreenMagnification:15:15#14
+Leaf:15:15#15
+HideDisplayCutout:16:16#16
+OneHanded:16:16#17
+FullscreenMagnification:16:16#18
+Leaf:16:16#19
+OneHanded:17:17#20
+FullscreenMagnification:17:17#21
+Leaf:17:17#22
+HideDisplayCutout:18:23#23
+OneHanded:18:23#24
+FullscreenMagnification:18:23#25
+Leaf:18:23#26
+WindowToken{7c83921 type=2031 android.os.Binder@1c07b88}#22214
+Leaf:24:25#27
+HideDisplayCutout:26:31#28
+OneHanded:26:31#29
+FullscreenMagnification:26:27#30
+Leaf:26:27#31
+Leaf:28:28#32
+FullscreenMagnification:29:31#33
+Leaf:29:31#34
+HideDisplayCutout:32:35#35
+OneHanded:32:32#36
+Leaf:32:32#37
+FullscreenMagnification:33:33#38
+Leaf:33:33#39
+OneHanded:34:35#40
+FullscreenMagnification:34:35#41
+Leaf:34:35#42
+Leaf:36:36#43
+Accessibility Overlays#45
+Display Overlays#44

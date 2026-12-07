@@ -874,7 +874,7 @@ elif TANK in ('', 'clownfish', 'tiger_barbs'):
     settings['wf_Model Type'] = 'None'
     settings['wf_Mobility'] = 'Anchored'
     settings['wf_Mass'] = 0.0
-    if TANK in ('', 'clownfish'):
+    if TANK in ('', 'clownfish', 'tiger_barbs'):
         settings['wf_Show framerate'] = 1  # visible while comparing this tank's performance
     settings.location = director.location
 
