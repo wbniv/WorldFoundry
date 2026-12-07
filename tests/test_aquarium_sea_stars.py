@@ -5,6 +5,7 @@ import io
 import math
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import pytest
@@ -12,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'wflevels/aquarium_sea_stars'))
 from controller import player, director, CELLS, FIELD_LABELS
 from config import RESIDENTS
+from stars import write_tile
+
+
+def test_rock_tile_preserves_atlas_pixels(tmp_path):
+    atlas = (ROOT/'wflevels/aquarium_sea_stars/stars_atlas.tga').read_bytes()
+    target = tmp_path/'sea_rock_mip.tga'
+    write_tile(ROOT/'wflevels/aquarium_sea_stars/stars_atlas.tga', target, 11)
+    tile = target.read_bytes()
+    assert struct.unpack_from('<HH', tile, 12) == (128, 128)
+    for y in range(128):
+        source = 18 + ((y + 256) * 512 + 384) * 3
+        dest = 18 + y * 128 * 3
+        assert tile[dest:dest + 128 * 3] == atlas[source:source + 128 * 3]
 
 @pytest.fixture(scope='module')
 def crawl(tmp_path_factory):

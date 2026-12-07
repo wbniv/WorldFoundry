@@ -1,0 +1,1348 @@
+[
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796616134.5522122,
+    "end": 1796616134.7476676,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616135.272063,
+    "end": 1796616135.5985143,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~vl6Dnt1syK7RZfYaVPvZmw==/org.worldfoundry.game.aquarium-i78xNIU3mkxYCN-Wh54Ifw==/base.apk'"
+    ],
+    "start": 1796616135.6022377,
+    "end": 1796616136.0521219,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616135.2661972,
+    "end": 1796616136.0582128,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616136.0582404,
+    "end": 1796616136.4072084,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~vl6Dnt1syK7RZfYaVPvZmw==/org.worldfoundry.game.aquarium-i78xNIU3mkxYCN-Wh54Ifw==/base.apk'"
+    ],
+    "start": 1796616136.4111717,
+    "end": 1796616136.6376035,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/app/~~vl6Dnt1syK7RZfYaVPvZmw==/org.worldfoundry.game.aquarium-i78xNIU3mkxYCN-Wh54Ifw==/base.apk"
+    ],
+    "start": 1796616136.6408405,
+    "end": 1796616149.6529496,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/installer-helper.jar",
+      "/data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4-helper.jar"
+    ],
+    "start": 1796616149.8365457,
+    "end": 1796616149.9751866,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4-helper.jar"
+    ],
+    "start": 1796616149.9842901,
+    "end": 1796616150.152079,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616149.833566,
+    "end": 1796616150.1554048,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4-helper.jar timeout 15 app_process /system/bin WfInstallerProbe 79f3acdde8241e554084458ac641e8a4"
+    ],
+    "start": 1796616150.1554308,
+    "end": 1796616151.9732316,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616151.9796612,
+    "end": 1796616152.464364,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/inputs/a8369e9ce785c63d787ea6a47bdd708c4deb7cb3db2037083dce7eac6101ae57.apk",
+      "/data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4.apk"
+    ],
+    "start": 1796616152.4957516,
+    "end": 1796616159.5714285,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4.apk"
+    ],
+    "start": 1796616159.5752325,
+    "end": 1796616160.0657837,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-create -r --user all --pkg org.worldfoundry.game.aquarium --originating-uri wf-coordinator://install/79f3acdde8241e554084458ac641e8a4 -S 16546315"
+    ],
+    "start": 1796616160.1746526,
+    "end": 1796616160.4843252,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616160.1626341,
+    "end": 1796616160.5575128,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-write -S 16546315 1201267946 base /data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4.apk"
+    ],
+    "start": 1796616160.5575368,
+    "end": 1796616160.955929,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4-helper.jar"
+    ],
+    "start": 1796616160.9621277,
+    "end": 1796616161.2301345,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-edb75b882cf4-install-79f3acdde8241e554084458ac641e8a4-helper.jar timeout 15 app_process /system/bin WfInstallerCommit 1201267946 wf-coordinator://install/79f3acdde8241e554084458ac641e8a4 org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616161.308757,
+    "end": 1796616163.0372038,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616163.0426934,
+    "end": 1796616167.704782,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616168.2383864,
+    "end": 1796616168.8152628,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616169.346813,
+    "end": 1796616169.8990338,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616170.434333,
+    "end": 1796616171.6019962,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616170.2504933,
+    "end": 1796616171.633755,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616172.1345346,
+    "end": 1796616172.6816366,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796616173.218405,
+    "end": 1796616174.3913114,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796616174.4276128,
+    "end": 1796616174.5928311,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616174.596535,
+    "end": 1796616174.7684755,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~EWHrDs9NlKqPc3xnu9NavA==/org.worldfoundry.game.aquarium-J40-mNDS3noWTYUHO64ouQ==/base.apk'"
+    ],
+    "start": 1796616174.7723184,
+    "end": 1796616174.9769351,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796616174.9805737,
+    "end": 1796616175.180159,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616175.247256,
+    "end": 1796616175.637565,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616175.6417491,
+    "end": 1796616175.8043919,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796616175.958307,
+    "end": 1796616176.2689366,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity"
+    ],
+    "start": 1796616176.2735438,
+    "end": 1796616177.3718536,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616180.313862,
+    "end": 1796616180.6329656,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796616182.3844442,
+    "end": 1796616182.609353,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616182.6229877,
+    "end": 1796616183.0040543,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616190.3981113,
+    "end": 1796616190.8258436,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616200.4689002,
+    "end": 1796616200.9981222,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616210.5719821,
+    "end": 1796616210.8948948,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616220.5720537,
+    "end": 1796616220.994651,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616230.656915,
+    "end": 1796616230.971864,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796616233.0518937,
+    "end": 1796616233.2344618,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616233.2461512,
+    "end": 1796616233.4104567,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --list"
+    ],
+    "start": 1796616233.414087,
+    "end": 1796616233.5723832,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'Background for SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity]#23212'"
+    ],
+    "start": 1796616233.5771027,
+    "end": 1796616233.7378228,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616233.7415504,
+    "end": 1796616233.9156418,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency-clear 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616233.9222014,
+    "end": 1796616234.1851826,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616234.1886837,
+    "end": 1796616234.3561478,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616234.4629533,
+    "end": 1796616234.8065984,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616234.832487,
+    "end": 1796616235.004212,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616235.1086879,
+    "end": 1796616235.2586572,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616235.3629618,
+    "end": 1796616235.5198157,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616235.6245017,
+    "end": 1796616235.826599,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616235.9333668,
+    "end": 1796616236.2288065,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616236.3330083,
+    "end": 1796616236.6632082,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616236.7677834,
+    "end": 1796616237.050951,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616237.1555378,
+    "end": 1796616237.327277,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616237.432207,
+    "end": 1796616237.6653583,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616237.769989,
+    "end": 1796616238.0889251,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616238.1949382,
+    "end": 1796616238.509266,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616238.6151378,
+    "end": 1796616238.903109,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616239.010522,
+    "end": 1796616239.3116813,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616239.417261,
+    "end": 1796616239.7149642,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616239.8206675,
+    "end": 1796616240.1208668,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616240.2265851,
+    "end": 1796616240.5365674,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616240.644894,
+    "end": 1796616240.9467146,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616241.0548573,
+    "end": 1796616241.2255337,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616240.9533617,
+    "end": 1796616241.229793,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616241.3307908,
+    "end": 1796616241.5814738,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616241.6863558,
+    "end": 1796616241.9773908,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616242.0825913,
+    "end": 1796616242.401608,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616242.5073185,
+    "end": 1796616242.6968744,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616242.8044696,
+    "end": 1796616242.9976673,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616243.1063306,
+    "end": 1796616243.3002632,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616243.408553,
+    "end": 1796616243.603119,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616243.7085173,
+    "end": 1796616244.0365455,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616244.14424,
+    "end": 1796616244.4222605,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616244.5295246,
+    "end": 1796616244.841259,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616244.9476268,
+    "end": 1796616245.2446947,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616245.350866,
+    "end": 1796616245.667568,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616245.7737584,
+    "end": 1796616246.086235,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616246.193735,
+    "end": 1796616246.505006,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616246.6148534,
+    "end": 1796616246.9168713,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616247.024888,
+    "end": 1796616247.2895336,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616247.395517,
+    "end": 1796616247.567191,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616247.6759744,
+    "end": 1796616247.9074502,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616248.0148857,
+    "end": 1796616248.3267765,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616248.4365396,
+    "end": 1796616248.7257354,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616248.8350017,
+    "end": 1796616249.1376472,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616249.243923,
+    "end": 1796616249.5541162,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616249.6629803,
+    "end": 1796616249.9589791,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616250.0650754,
+    "end": 1796616250.3695116,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616250.4760008,
+    "end": 1796616250.7734668,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616250.8797328,
+    "end": 1796616251.2532437,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616251.3639529,
+    "end": 1796616251.6131394,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616251.2618551,
+    "end": 1796616251.624516,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616251.7226896,
+    "end": 1796616252.0117903,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616252.1200092,
+    "end": 1796616252.4142163,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616252.5205784,
+    "end": 1796616252.8315897,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616252.9379587,
+    "end": 1796616253.2332861,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616253.339464,
+    "end": 1796616253.6420078,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616253.7487473,
+    "end": 1796616254.0453243,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616254.1516707,
+    "end": 1796616254.4624493,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616254.5690978,
+    "end": 1796616254.8630302,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616254.9707968,
+    "end": 1796616255.2959578,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616255.4029112,
+    "end": 1796616255.6886978,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616255.795251,
+    "end": 1796616256.113134,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616256.220523,
+    "end": 1796616256.5101113,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616256.6173985,
+    "end": 1796616256.832089,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616256.938595,
+    "end": 1796616257.1207914,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616257.231161,
+    "end": 1796616257.5303168,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616257.6382077,
+    "end": 1796616257.7958758,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616257.9047353,
+    "end": 1796616258.1632576,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616258.2700756,
+    "end": 1796616258.569009,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616258.675797,
+    "end": 1796616258.8374968,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616258.9488487,
+    "end": 1796616259.1707456,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616259.277791,
+    "end": 1796616259.6074967,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616259.7186942,
+    "end": 1796616260.0006075,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616260.1075687,
+    "end": 1796616260.4112556,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616260.5204358,
+    "end": 1796616260.8153112,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616260.9225936,
+    "end": 1796616261.2152932,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616261.3279374,
+    "end": 1796616261.6427147,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616261.3247936,
+    "end": 1796616261.653551,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616261.7523575,
+    "end": 1796616262.036511,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616262.1462622,
+    "end": 1796616262.4552515,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616262.563133,
+    "end": 1796616262.858165,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616262.9659138,
+    "end": 1796616263.2922997,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616263.400819,
+    "end": 1796616263.67691,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616263.786866,
+    "end": 1796616264.122214,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616264.23297,
+    "end": 1796616264.5265749,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23211'"
+    ],
+    "start": 1796616264.6384087,
+    "end": 1796616264.9032207,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796616264.9166343,
+    "end": 1796616265.1427774,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616265.1554437,
+    "end": 1796616265.5273395,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796616265.5311358,
+    "end": 1796616267.2833033,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796616267.3792686,
+    "end": 1796616267.5989094,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616267.61075,
+    "end": 1796616267.9785619,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796616267.9839473,
+    "end": 1796616269.3731933,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616269.3770444,
+    "end": 1796616269.6404579,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "logcat",
+      "-d",
+      "-v",
+      "threadtime",
+      "--pid=20686"
+    ],
+    "start": 1796616269.6467626,
+    "end": 1796616270.1152766,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "tail -c 4000000 /sdcard/Android/data/org.worldfoundry.game.aquarium/files/wf.log"
+    ],
+    "start": 1796616270.1192946,
+    "end": 1796616272.7339017,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796616272.7486346,
+    "end": 1796616273.6754239,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796616272.74648,
+    "end": 1796616273.6812835,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1796616273.681313,
+    "end": 1796616273.9258528,
+    "returncode": 0
+  }
+]

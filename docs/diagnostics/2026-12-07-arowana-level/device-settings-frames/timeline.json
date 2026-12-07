@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "12-07 10:36:26.630",
+    "label": "initial",
+    "parts": 10,
+    "sha256": "60c7f4f8754570ef5a16bd7654522a65ce35151ae172166946603ab0345556ca"
+  },
+  {
+    "timestamp": "12-07 10:36:32.513",
+    "label": "settings-open",
+    "parts": 14,
+    "sha256": "51404cb3f79e7f80c203ef4d126f55520b4e51181b5bbe3cf3095a5eb5d13344"
+  },
+  {
+    "timestamp": "12-07 10:36:38.521",
+    "label": "settings-open-later",
+    "parts": 14,
+    "sha256": "51404cb3f79e7f80c203ef4d126f55520b4e51181b5bbe3cf3095a5eb5d13344"
+  },
+  {
+    "timestamp": "12-07 10:36:42.523",
+    "label": "fps-off-form",
+    "parts": 14,
+    "sha256": "9c72b8320a8874e3b1ec1e5793a3a7e43a5445e5f626d2dde56809981c100633"
+  },
+  {
+    "timestamp": "12-07 10:36:47.515",
+    "label": "fps-off-scene",
+    "parts": 10,
+    "sha256": "4d869717722cdec7c0fe81385bc8425d8dbe00999bab7b6b6083a4803f68f176"
+  },
+  {
+    "timestamp": "12-07 10:36:53.018",
+    "label": "reopened",
+    "parts": 14,
+    "sha256": "9c72b8320a8874e3b1ec1e5793a3a7e43a5445e5f626d2dde56809981c100633"
+  },
+  {
+    "timestamp": "12-07 10:36:56.520",
+    "label": "fps-on-form",
+    "parts": 14,
+    "sha256": "51404cb3f79e7f80c203ef4d126f55520b4e51181b5bbe3cf3095a5eb5d13344"
+  },
+  {
+    "timestamp": "12-07 10:37:01.522",
+    "label": "fps-on-scene",
+    "parts": 10,
+    "sha256": "83d96822f786889879ed8893d516cb3e2032d71651bafdd72eb398abdede813d"
+  }
+]

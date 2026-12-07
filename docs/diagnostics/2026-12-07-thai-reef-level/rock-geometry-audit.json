@@ -1,0 +1,32 @@
+{
+  "reef_left": {
+    "triangles": 7260,
+    "position_triangles_match_baseline": true,
+    "new_sha256": "5733cb651ef7107bbe290b90022a6d1e7c5a71f370e28992b73a70c84c4d900d"
+  },
+  "reef_arch": {
+    "triangles": 6608,
+    "position_triangles_match_baseline": true,
+    "new_sha256": "4ab31f005f0798d987532e5b6b446548e8bff23e4a0bdedafc7c41dd80b5e6fc"
+  },
+  "reef_right": {
+    "triangles": 7568,
+    "position_triangles_match_baseline": true,
+    "new_sha256": "ab94e15338ff7194a6cb7db043207bcd0e57f4ab86689b39e592cf69d57bec1c"
+  },
+  "reef_ledge": {
+    "triangles": 1472,
+    "position_triangles_match_baseline": true,
+    "new_sha256": "888baa36c19547bc4cfa5c9385588a3fabca1bced3451c3561c29a591d908208"
+  },
+  "reef_pillars": {
+    "triangles": 1496,
+    "position_triangles_match_baseline": true,
+    "new_sha256": "e6a4b95628af2e894b9b6630480b510686cc816d0ddcb7a8fac02cd358767d85"
+  },
+  "reef_tall": {
+    "triangles": 1556,
+    "position_triangles_match_baseline": true,
+    "new_sha256": "ba46abefffb181c688fd58c02b741ecda931aa50f78eb07d140a0a01975529ee"
+  }
+}

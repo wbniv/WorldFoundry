@@ -1,0 +1,136 @@
+{
+  "mesh_count": 38,
+  "textures": [
+    "reef_atlas.tga"
+  ],
+  "mesh_references": {
+    "reef_life_arch.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_hard_left.iff": [
+      "reef_atlas.tga"
+    ],
+    "hermitcrab.iff": [
+      "reef_atlas.tga"
+    ],
+    "player_hull.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_humbug.iff": [
+      "reef_atlas.tga"
+    ],
+    "seafan.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_hard_right.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_left.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_life_right_1.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_ledge.iff": [
+      "reef_atlas.tga"
+    ],
+    "flowerpotcoral.iff": [
+      "reef_atlas.tga"
+    ],
+    "nudibranch.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_life_right.iff": [
+      "reef_atlas.tga"
+    ],
+    "giantclam.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_life_left_1.iff": [
+      "reef_atlas.tga"
+    ],
+    "rockcolliderledge.iff": [
+      "reef_atlas.tga"
+    ],
+    "rockcollidertall.iff": [
+      "reef_atlas.tga"
+    ],
+    "wormcrowns.iff": [
+      "reef_atlas.tga"
+    ],
+    "kit_crust.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_right.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_pillars.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_life_left.iff": [
+      "reef_atlas.tga"
+    ],
+    "rockcolliderpillars.iff": [
+      "reef_atlas.tga"
+    ],
+    "featherdusters.iff": [
+      "reef_atlas.tga"
+    ],
+    "shrimptwo.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_shell.iff": [
+      "reef_atlas.tga"
+    ],
+    "leathercoral.iff": [
+      "reef_atlas.tga"
+    ],
+    "guardcrab.iff": [
+      "reef_atlas.tga"
+    ],
+    "kit_zoanthid.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_arch.iff": [
+      "reef_atlas.tga"
+    ],
+    "rockcolliderleft.iff": [
+      "reef_atlas.tga"
+    ],
+    "shrimpone.iff": [
+      "reef_atlas.tga"
+    ],
+    "featherstar.iff": [
+      "reef_atlas.tga"
+    ],
+    "kit_cups.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_boxfish.iff": [
+      "reef_atlas.tga"
+    ],
+    "rockcolliderright.iff": [
+      "reef_atlas.tga"
+    ],
+    "rockcolliderarch.iff": [
+      "reef_atlas.tga"
+    ],
+    "reef_tall.iff": [
+      "reef_atlas.tga"
+    ]
+  },
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "alpha_counts": {
+    "255": 1048576
+  },
+  "slot_tag": "SLOT",
+  "slot_count": 1,
+  "room_page": [
+    0,
+    0
+  ],
+  "texture_note": "Opaque atlas contains unrelated material tiles and thin swatches; lower mips require boundary and visual validation."
+}

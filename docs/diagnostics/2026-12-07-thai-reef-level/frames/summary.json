@@ -1,0 +1,60 @@
+{
+  "snapshots": {
+    "mip-off-again-form": {
+      "parts": 15,
+      "expected": 15,
+      "missing": [],
+      "bytes": 18919
+    },
+    "mip-on-form": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18874
+    },
+    "mip-restored-form": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18874
+    },
+    "off-first-scene": {
+      "parts": 22,
+      "expected": 41,
+      "missing": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "off-last-scene": {
+      "parts": 41,
+      "expected": 41,
+      "missing": [],
+      "bytes": 55273
+    },
+    "on-scene": {
+      "parts": 41,
+      "expected": 41,
+      "missing": [],
+      "bytes": 54237
+    }
+  },
+  "errors": []
+}

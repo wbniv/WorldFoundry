@@ -1,0 +1,20 @@
+[
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-553d209b5781-platform.jar"
+    ],
+    "start": 1796587645.3216002,
+    "end": 1796587645.4982195,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-553d209b5781-platform.jar; echo wf-status=$?"
+    ],
+    "start": 1796587645.5011468,
+    "end": 1796587645.6946845,
+    "returncode": 0
+  }
+]

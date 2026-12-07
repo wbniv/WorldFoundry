@@ -1,0 +1,268 @@
+[
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584281.3384182,
+    "end": 1796584281.5254028,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cmd package resolve-activity --brief -n org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity 2>&1"
+    ],
+    "start": 1796584281.548936,
+    "end": 1796584281.9504225,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796584281.9527657,
+    "end": 1796584282.3018353,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796584282.3043616,
+    "end": 1796584282.4812279,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584282.6338158,
+    "end": 1796584282.897405,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity --es org.worldfoundry.screensaver.LEVEL aquarium_arowana 2>&1"
+    ],
+    "start": 1796584282.9023483,
+    "end": 1796584283.8535037,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584288.8596082,
+    "end": 1796584289.0787551,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796584289.085001,
+    "end": 1796584289.2727976,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584289.303171,
+    "end": 1796584289.682536,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796584289.6877983,
+    "end": 1796584290.0510862,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584290.0571918,
+    "end": 1796584290.250064,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796584290.2564797,
+    "end": 1796584290.464951,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/capture-helper.jar",
+      "/data/local/tmp/wf-J-f7e20e37abaa-keyscore.jar"
+    ],
+    "start": 1796584290.5127902,
+    "end": 1796584291.0258934,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/evidence/J-f7e20e37abaa/input-score.csv",
+      "/data/local/tmp/wf-J-f7e20e37abaa-input.csv"
+    ],
+    "start": 1796584291.0275016,
+    "end": 1796584291.1283557,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "date",
+      "+%s%3N"
+    ],
+    "start": 1796584291.152226,
+    "end": 1796584291.286794,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test -s /data/local/tmp/wf-J-f7e20e37abaa-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1796584291.2982342,
+    "end": 1796584291.438399,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test -s /data/local/tmp/wf-J-f7e20e37abaa-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1796584291.542784,
+    "end": 1796584291.8490114,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test -s /data/local/tmp/wf-J-f7e20e37abaa-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1796584291.9526556,
+    "end": 1796584292.0962088,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test -s /data/local/tmp/wf-J-f7e20e37abaa-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1796584292.1990242,
+    "end": 1796584292.467913,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test -s /data/local/tmp/wf-J-f7e20e37abaa-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1796584292.5714366,
+    "end": 1796584292.9369447,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "head",
+      "-n",
+      "1",
+      "/data/local/tmp/wf-J-f7e20e37abaa-input-log.csv"
+    ],
+    "start": 1796584292.9389994,
+    "end": 1796584293.1065834,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796584297.5098681,
+    "end": 1796584299.1364872,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796584302.5101852,
+    "end": 1796584303.927558,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796584308.5126123,
+    "end": 1796584310.0492003,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796584313.5112543,
+    "end": 1796584317.0416617,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "pull",
+      "/data/local/tmp/wf-J-f7e20e37abaa-input-log.csv",
+      "/var/lib/wf-device-coordinator/evidence/J-f7e20e37abaa/input-timeline.csv"
+    ],
+    "start": 1796584317.0454042,
+    "end": 1796584317.1460454,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "logcat",
+      "-d",
+      "-v",
+      "epoch",
+      "--pid=5885"
+    ],
+    "start": 1796584317.1519961,
+    "end": 1796584317.3693287,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584317.3767936,
+    "end": 1796584317.5635688,
+    "returncode": 0
+  }
+]

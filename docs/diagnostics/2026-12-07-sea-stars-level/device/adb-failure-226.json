@@ -1,0 +1,9 @@
+{
+  "args": [
+    "shell",
+    "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23472'"
+  ],
+  "returncode": 255,
+  "stdout": "",
+  "stderr": ""
+}

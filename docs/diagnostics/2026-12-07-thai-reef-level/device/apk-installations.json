@@ -1,0 +1,15 @@
+[
+  {
+    "input": "2b2d07cb78dfbf63c9909afac689232bd0cc5e4feece0bc74e0dbd4e7be8b37b.apk",
+    "package": "org.worldfoundry.game.aquarium",
+    "before_sha256": "6470f9b71dc23b964843d341fa6f6404273a6ee9d07d3c2331b60527ef894022",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "thai-reef",
+    "status": "verified",
+    "start": 1796619268.5486,
+    "journal_key": "install:1",
+    "installed_sha256": "2b2d07cb78dfbf63c9909afac689232bd0cc5e4feece0bc74e0dbd4e7be8b37b",
+    "end": 1796619324.3256817
+  }
+]

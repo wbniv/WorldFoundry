@@ -1,0 +1,87 @@
+{
+  "workflow": "variant-benchmark",
+  "app": "aquarium",
+  "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/arowana-row-candidate.apk",
+  "restore_apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-first-level-baseline.apk",
+  "duration": 42,
+  "warmup": 8,
+  "runs": 1,
+  "trace": "idle",
+  "panel": "require-hidden",
+  "variants": [
+    {
+      "label": "settings",
+      "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/arowana-row-candidate.apk"
+    }
+  ],
+  "input_script": [
+    {
+      "at": 3,
+      "capture": "initial"
+    },
+    {
+      "at": 5,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1600
+    },
+    {
+      "at": 8,
+      "capture": "settings_open"
+    },
+    {
+      "at": 14,
+      "capture": "settings_still_open"
+    },
+    {
+      "at": 16,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 18,
+      "capture": "fps_off_form"
+    },
+    {
+      "at": 20,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 100
+    },
+    {
+      "at": 23,
+      "capture": "fps_off_scene"
+    },
+    {
+      "at": 25,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1600
+    },
+    {
+      "at": 28,
+      "capture": "reopened"
+    },
+    {
+      "at": 30,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 32,
+      "capture": "fps_on_form"
+    },
+    {
+      "at": 34,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 100
+    },
+    {
+      "at": 38,
+      "capture": "fps_on_scene"
+    }
+  ]
+}

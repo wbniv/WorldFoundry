@@ -21,6 +21,23 @@ import struct
 
 SIZE = 1024
 CELL = 256
+
+
+def write_tile(atlas_path, output_path, tile):
+    """Extract a full-resolution atlas cell into an independently filterable TGA."""
+    data = Path(atlas_path).read_bytes()
+    header = struct.unpack_from('<BBBHHBHHHHBB', data)
+    if header[2] != 2 or header[8:10] != (SIZE, SIZE) or header[10] != 24 or header[11] != 0x20:
+        raise ValueError('Expected an uncompressed top-origin 1024-square RGB atlas')
+    if not 0 <= tile < 16 or len(data) != 18 + SIZE * SIZE * 3:
+        raise ValueError('Invalid atlas tile or data length')
+    x0, y0 = (tile % 4) * CELL, (tile // 4) * CELL
+    out = bytearray(struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, CELL, CELL, 24, 0x20))
+    for y in range(y0, y0 + CELL):
+        offset = 18 + (y * SIZE + x0) * 3
+        out.extend(data[offset:offset + CELL * 3])
+    Path(output_path).write_bytes(out)
+
 WORM_CELL = 8
 UTILITY_CELL = 15
 TILES = ('coralline','polyp','sponge','sand','rock','zoanthid','clam','fish')

@@ -1,0 +1,17 @@
+{
+  "workflow": "variant-benchmark",
+  "app": "aquarium",
+  "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/arowana-one-slot-diag-fixed.apk",
+  "restore_apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-first-level-baseline.apk",
+  "duration": 30,
+  "warmup": 50,
+  "runs": 1,
+  "trace": "idle",
+  "panel": "require-hidden",
+  "variants": [
+    {
+      "label": "one-slot",
+      "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/arowana-one-slot-diag-fixed.apk"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "frames": 899,
+      "interval_count": 899,
+      "fps": 59.34586052956824,
+      "refresh_ms": 16.683333,
+      "p50_ms": 16.683357,
+      "p90_ms": 16.683488,
+      "p95_ms": 16.683566,
+      "p99_ms": 16.683917,
+      "worst_ms": 33.366724,
+      "missed_refresh_percent": 1.0011123470522802,
+      "duration_seconds": 15,
+      "layer": "SurfaceView[org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumActivity](BLAST)#23181",
+      "measurement_anchor_ns": 496528248318458,
+      "measurement_start_wall_time": 1796615108.0374186,
+      "settling_reads": 2,
+      "sampling_holes": [],
+      "empty_sample_indices": [],
+      "latency_statistics_may_include_unobserved_bridges": false,
+      "observed_span_seconds": 15.148487055
+    }
+  ],
+  "median": {
+    "fps": 59.34586052956824
+  }
+}

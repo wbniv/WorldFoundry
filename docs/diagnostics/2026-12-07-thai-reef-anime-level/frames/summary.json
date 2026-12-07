@@ -1,0 +1,59 @@
+{
+  "snapshots": {
+    "fps-off-form": {
+      "parts": 7,
+      "expected": 7,
+      "missing": [],
+      "bytes": 8695
+    },
+    "fps-off-reopened": {
+      "parts": 7,
+      "expected": 7,
+      "missing": [],
+      "bytes": 8695
+    },
+    "fps-off-scene": {
+      "parts": 18,
+      "expected": 18,
+      "missing": [],
+      "bytes": 23789
+    },
+    "mip-off-again-form": {
+      "parts": 7,
+      "expected": 7,
+      "missing": [],
+      "bytes": 8900
+    },
+    "mip-off-form": {
+      "parts": 7,
+      "expected": 7,
+      "missing": [],
+      "bytes": 8900
+    },
+    "mip-on-form": {
+      "parts": 7,
+      "expected": 7,
+      "missing": [],
+      "bytes": 8900
+    },
+    "off-first-scene": {
+      "parts": 20,
+      "expected": 20,
+      "missing": [],
+      "bytes": 26219
+    },
+    "off-last-scene": {
+      "parts": 17,
+      "expected": 17,
+      "missing": [],
+      "bytes": 22910
+    },
+    "on-scene": {
+      "parts": 20,
+      "expected": 20,
+      "missing": [],
+      "bytes": 25898
+    }
+  },
+  "errors": []
+}

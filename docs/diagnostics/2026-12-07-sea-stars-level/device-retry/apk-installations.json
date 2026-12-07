@@ -1,0 +1,15 @@
+[
+  {
+    "input": "1651447686ce166c440d37028fb0694a4abce32e04749de5d1badd841a35f5a6.apk",
+    "package": "org.worldfoundry.game.aquarium",
+    "before_sha256": "6470f9b71dc23b964843d341fa6f6404273a6ee9d07d3c2331b60527ef894022",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "sea-stars",
+    "status": "verified",
+    "start": 1796624767.9512026,
+    "journal_key": "install:1",
+    "installed_sha256": "1651447686ce166c440d37028fb0694a4abce32e04749de5d1badd841a35f5a6",
+    "end": 1796624811.0269477
+  }
+]

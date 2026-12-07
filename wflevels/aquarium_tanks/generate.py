@@ -34,9 +34,9 @@ C=importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 ANIMALS=getattr(C,'ANIMALS',True)
 assert ANIMALS or C.KIND=='plants'
 if C.KIND=='plants' and ANIMALS:
-    write_urchin_texture(HERE)
-    goby.write_textures(HERE)
-    seahorse.write_texture(HERE)
+    write_urchin_texture(OUT)
+    goby.write_textures(OUT)
+    seahorse.write_texture(OUT)
 PROFILE=os.environ.get('TANK_PROFILE','keyboard')
 assert PROFILE in ('keyboard','touch','remote')
 COUNT=int(os.environ.get('TANK_COUNT',str(C.COUNT)))
@@ -99,19 +99,19 @@ def material(key):
         if C.KIND=='plants' and key.startswith('urchin_'):
             mt['wf_prelit']=True
             tex=mt.node_tree.nodes.new('ShaderNodeTexImage')
-            tex.image=bpy.data.images.load(str(HERE/URCHIN_TEXTURE),check_existing=True)
+            tex.image=bpy.data.images.load(str(OUT/URCHIN_TEXTURE),check_existing=True)
             mt.node_tree.links.new(tex.outputs['Color'],mt.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
             if key=='urchin_foot':mt['wf_opacity']=.78
         if C.KIND=='plants' and key.startswith('goby_'):
             mt['wf_prelit']=True
             tex=mt.node_tree.nodes.new('ShaderNodeTexImage')
-            tex.image=bpy.data.images.load(str(HERE/({'goby_body':goby.BODY_TEXTURE,'goby_fin':goby.FIN_TEXTURE,'goby_rock':goby.ROCK_TEXTURE}[key])),check_existing=True)
+            tex.image=bpy.data.images.load(str(OUT/({'goby_body':goby.BODY_TEXTURE,'goby_fin':goby.FIN_TEXTURE,'goby_rock':goby.ROCK_TEXTURE}[key])),check_existing=True)
             mt.node_tree.links.new(tex.outputs['Color'],mt.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
             if key=='goby_fin':mt['wf_opacity']=goby.FIN_OPACITY;mt['wf_double_sided']=True
         if C.KIND=='plants' and key in ('seahorse_body','seahorse_fin'):
             # One atlas for both colourways, in PERM (the aquarium app's 1024-square page, D5).
             tex=mt.node_tree.nodes.new('ShaderNodeTexImage')
-            tex.image=bpy.data.images.load(str(HERE/seahorse.TEXTURE),check_existing=True)
+            tex.image=bpy.data.images.load(str(OUT/seahorse.TEXTURE),check_existing=True)
             mt.node_tree.links.new(tex.outputs['Color'],mt.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
             if key=='seahorse_fin':mt['wf_opacity']=seahorse.FIN_OPACITY;mt['wf_double_sided']=True
         MATERIALS[key] = mt
@@ -407,14 +407,14 @@ if C.KIND in ('plants','jellyfish'):
     settings['wf_Model Type']='None'
     settings['wf_Mobility']='Anchored'
     settings['wf_Mass']=0.0
-    if C.KIND=='jellyfish':
+    if C.KIND=='jellyfish' or LEVEL=='aquarium_plants':
         settings['wf_Show framerate']=1
     box_fields(settings,(-.1,-.1,-.1,.1,.1,.1))
     box_fields(settings,(-.1,-.1,-.1,.1,.1,.1))
     normalized=json.loads(subprocess.check_output([str(REPO/'wftools/wf_attr_edit/target/release/catalog'),settings['wf_schema_path']],text=True))
     settings_fields={field['key']:field['index'] for field in normalized['fields'] if field['width']}
 
-if C.KIND in ('betta','lionfish'):
+if C.KIND in ('betta','lionfish','arowana'):
     settings=bpy.data.objects.new('LevelSettings',None)
     bpy.context.scene.collection.objects.link(settings)
     settings['wf_schema_path']=str(REPO/'wfsource/source/oas'/'levelsettings.oad')
@@ -575,7 +575,7 @@ if C.KIND=='plants':
         core+=(COMMON/'urchin_motion.fth').read_text()
         core+=(COMMON/'urchin_spines.fth').read_text()
         posts_forth=seahorse.posts_forth()
-        (HERE/'seahorse_posts.fth').write_text(posts_forth)
+        (OUT/'seahorse_posts.fth').write_text(posts_forth)
         core+=posts_forth+seahorse.clips_forth()+seahorse.behaviour_source(indices['PlantedTankSettings'],COMMON,settings_fields['Seahorses'],settings_fields['Greeting'])
         for k,(obj,index,offset,rest_b,rest_c) in enumerate(urchin_spines):
             tick+=f' {num(offset[0])} {num(offset[1])} {num(offset[2])} {num(rest_b)} {num(rest_c)} {num(4.1+k*.41)} {1 if k%2==0 else -1} {k} {indices[obj.name]} us-spine\n'

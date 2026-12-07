@@ -105,6 +105,29 @@ Field-emission details (e.g. `I32` enum STR-lookup gated on `ShowAs == DROPMENU 
 
 ### `snowgoons.iff.txt` (the text template levcomp-rs emits)
 
+```iff
+LVAS  level assets
+├── TOC  offsets and sizes
+├── ALGN  sector alignment
+├── ASMP  asset names
+├── ALGN  sector alignment
+├── LVL  included level data
+├── ALGN  sector alignment
+├── PERM  permanent assets
+│   ├── ASS  palette
+│   ├── ASS  atlas
+│   ├── ASS  UV remaps
+│   ├── ASS  colour cycles
+│   └── ...
+├── ALGN  sector alignment
+├── RM0  room zero assets
+│   └── ...
+├── ALGN  sector alignment
+├── RM1  room one assets
+│   └── ...
+└── ALGN  sector alignment
+```
+
 The full template — short enough to quote. `.offsetof` / `.sizeof` are iffcomp's symbol-table operators that get resolved when stage 4 runs (see [2026-04-19-iffcomp-offsetof-arithmetic.md](2026-04-19-iffcomp-offsetof-arithmetic.md)); `[ "filename" ]` is iffcomp's include directive for raw bytes.
 
 ```

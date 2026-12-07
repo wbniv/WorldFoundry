@@ -1,3 +1,9 @@
+# IFF structure diagrams
+
+For IFF chunk layouts in documentation, use nested IFF boxes through the shared
+`../python-tui-lib/scripts/iff_svg.py` helper. In Markdown, use `iff` code fences
+with the shared `task md` renderer; keep executable IFF source examples as code.
+
 # Shared Chromecast testing
 
 In human-readable prose, tables and rendered job labels, write coordinator
@@ -22,6 +28,15 @@ work independently when possible. This applies to every platform/backend.
 Prior authorization for engine changes already made on a branch carries through
 when merging those same changes; do not request it again merely for the merge.
 New engine changes beyond the authorized branch work still require permission.
+
+## Performance comparisons
+
+Will's standing instruction (2026-12-05): put each independently tested level
+feature on a live level setting, so performance comparisons can switch it in the
+same running build while holding the camera and other settings constant. Show FPS
+and record the settings and measurement windows. Preserve normal scene defaults.
+If a particular comparison cannot be switched using the existing engine,
+document the limitation and seek permission before modifying engine code.
 
 ## Worktree lifecycle
 
@@ -91,3 +106,7 @@ Deployment/verification status and temporary development instructions:
 [coordinator documentation](docs/device-coordinator.md). The instructions here
 are guidance; protected service access and runtime policies enforce ownership.
 Do not call the deployment enforced until its bypass checks pass.
+
+## Game performance reporting
+
+For video-game performance, lead with frames per second over time. When timing is needed, express it in scanline equivalents, use the word “scanlines” (not “lines”), state the reference display refresh rate and scanline count, and distinguish normalized equivalents from measured physical scanout.

@@ -154,8 +154,7 @@ def test_choice_row_keys_by_option_count(tv, options):
 
 
 def test_no_choices_row_traps_focus(tv, probes):
-    """Every Choices row reaches the section rail: by Left from its first value, or, for the
-    rows that keep today's keys (stepped slider), by Up / Down to a row that does."""
+    """Choices retain their Left behavior; stepped sliders can reach the rail via Up at the first row."""
     rows, _ = tv
     choices = {k for k, r in rows.items() if r["section"] == rows["enum-default"]["section"]}
     escapes = {k for k in choices if probes[k][3][0] == 1}

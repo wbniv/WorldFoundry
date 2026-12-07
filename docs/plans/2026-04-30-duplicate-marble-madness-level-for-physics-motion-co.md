@@ -47,6 +47,16 @@ Optional but recommended for independence:
 
 Create this one new text file — it wraps the base `.iff` for `-L` standalone launch:
 
+```iff
+L4  standalone level
+├── ALGN  sector alignment
+├── RAM  object and asset memory configuration
+├── ALGN  sector alignment
+└── LVAS  included marble-madness-2.iff
+```
+
+The source remains:
+
 ```
 // marble-madness-2-standalone.iff.txt
 // Build: iffcomp -binary -o=../marble-madness-2-standalone.iff marble-madness-2-standalone.iff.txt

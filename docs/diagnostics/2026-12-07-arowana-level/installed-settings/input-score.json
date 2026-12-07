@@ -1,0 +1,57 @@
+{
+  "score": {
+    "version": 1,
+    "timebase": "milliseconds-from-run-start",
+    "events": [
+      {
+        "seq": 1,
+        "t": 7000,
+        "key": "DPAD_CENTER",
+        "edge": "down"
+      },
+      {
+        "seq": 2,
+        "t": 8600,
+        "key": "DPAD_CENTER",
+        "edge": "up"
+      },
+      {
+        "seq": 3,
+        "t": 18000,
+        "key": "BACK",
+        "edge": "down"
+      },
+      {
+        "seq": 4,
+        "t": 18100,
+        "key": "BACK",
+        "edge": "up"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "t": 5000,
+      "label": "before_settings",
+      "step": 0
+    },
+    {
+      "t": 10000,
+      "label": "settings_open",
+      "step": 2
+    },
+    {
+      "t": 16000,
+      "label": "settings_still_open",
+      "step": 3
+    },
+    {
+      "t": 21000,
+      "label": "after_settings",
+      "step": 5
+    }
+  ],
+  "texts": [],
+  "sha256": "cc89ccc6e3c88d1fab627b2579199b8e1ace2789c07fd722201e79a6636a6725",
+  "bytes": 261
+}

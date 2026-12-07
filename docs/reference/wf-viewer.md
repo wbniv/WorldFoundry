@@ -45,6 +45,17 @@ WF uses a simple chunk format (not standard EA IFF): 4-byte ASCII tag +
 
 The root chunk is `MODL`, containing:
 
+```iff
+MODL  mesh
+├── SRC  source tool
+├── TRGT  target platform
+├── NAME  mesh name
+├── ORGN  origin
+├── VRTX  vertices
+├── MATL  materials
+└── FACE  faces
+```
+
 | Sub-chunk | Layout | Description |
 |-----------|--------|-------------|
 | `SRC`  | string | Source tool name |

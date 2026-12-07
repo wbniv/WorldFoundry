@@ -6,6 +6,24 @@ import brittle
 KEYS = tuple(SPECIES)
 SIZE = 512
 
+
+def write_tile(atlas_path, output_path, tile):
+    """Extract one full-resolution atlas cell as an independently filtered TGA."""
+    from pathlib import Path
+    data = Path(atlas_path).read_bytes()
+    header = struct.unpack_from('<BBBHHBHHHHBB', data)
+    if header[2] != 2 or header[8:10] != (SIZE, SIZE) or header[10] != 24 or header[11] != 0x20:
+        raise ValueError('Expected an uncompressed top-origin 512-square RGB atlas')
+    if not 0 <= tile < 16 or len(data) != 18 + SIZE * SIZE * 3:
+        raise ValueError('Invalid atlas tile or data length')
+    cell = SIZE // 4
+    x0, y0 = (tile % 4) * cell, (tile // 4) * cell
+    out = bytearray(struct.pack('<BBBHHBHHHHBB', 0, 0, 2, 0, 0, 0, 0, 0, cell, cell, 24, 0x20))
+    for y in range(y0, y0 + cell):
+        offset = 18 + (y * SIZE + x0) * 3
+        out.extend(data[offset:offset + cell * 3])
+    Path(output_path).write_bytes(out)
+
 def mesh(Mesh, kind):
     if kind=='brittle':return brittle.mesh(Mesh)
     spec = SPECIES[kind]

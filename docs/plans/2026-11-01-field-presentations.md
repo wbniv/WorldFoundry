@@ -46,6 +46,7 @@ What each surface draws today, read from the code (2026‑11‑01):
    - The scrollable sheet (23) and the group label with help (25) are unchanged.
 5. **Path validation in the engine.** `wfprops::validate` refuses a FILENAME text value that is empty, absolute, uses `\`, contains `.` or `..` segments or empty segments, or contains control characters. New message: "Enter a relative path: names separated by /". The TV, touch, phone browser and launch overrides all go through it.
 6. **Controller navigation unchanged** for every control that is not one of the new ones: number, slider, colour, chips, stepped slider, checkbox, text, read-only and action rows keep today's Left / Right / A / Back.
+   On 2026-12-07, the shared form also gained **Up from the first row → section rail** when more than one section exists. This lets slider-only sections reach other sections without changing a slider value; Left and Right continue to adjust sliders. Open lists and editors keep their own Up behavior.
 7. **Ship.**
    - Rebuild the Field types catalog and level (`task baseline:build`), and `wfsource/source/game/cd.iff` (`task build-cd-iff`).
    - Rebuild the condo diagnostic runtime, which the frozen `runtime.apk` is byte-identical to, from a clean worktree at this commit, so no uncommitted work from other sessions is compiled in.

@@ -10,7 +10,7 @@ blender --background --python-exit-code 1 \
   --python wflevels/aquarium_thai_reef/generate.py -- \
   --repo "$REEF_ROOT" \
   --out "$REEF_ROOT/wflevels/aquarium_thai_reef_anime" \
-  --level-id aquarium_thai_reef_anime --style anime --remesh-rocks --bake-light
+  --level-id aquarium_thai_reef_anime --style anime --remesh-rocks --bake-light --mip-rocks
 bash wftools/wf_blender/build_level_binary.sh aquarium_thai_reef_anime
 # Static and Room #0 slot budgets for the kit (plan 2026-11-08 W5b); fails the build.
 python3 wflevels/aquarium_thai_reef/report_budget.py --cooked --level aquarium_thai_reef_anime

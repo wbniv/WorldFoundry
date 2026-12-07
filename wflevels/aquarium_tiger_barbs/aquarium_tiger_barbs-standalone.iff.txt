@@ -18,6 +18,7 @@
         'PERM' 1000000l
         'ROOM' 3000000l
         'FLAG' 1l 1l                    // doomstick, bungeecam (snowgoons defaults)
+        'SLOT' 1l                       // one resident room
     }
     { 'ALGN' .align( 2048 ) }
     [ "../aquarium_tiger_barbs.iff" ]

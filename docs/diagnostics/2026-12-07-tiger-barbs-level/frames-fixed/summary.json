@@ -1,0 +1,53 @@
+{
+  "snapshots": {
+    "fps-off-form": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18535
+    },
+    "fps-off-scene": {
+      "parts": 16,
+      "expected": 16,
+      "missing": [],
+      "bytes": 21460
+    },
+    "fps-on-form": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18469
+    },
+    "fps-on-scene": {
+      "parts": 40,
+      "expected": 40,
+      "missing": [],
+      "bytes": 53714
+    },
+    "initial": {
+      "parts": 38,
+      "expected": 38,
+      "missing": [],
+      "bytes": 51167
+    },
+    "reopened": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18535
+    },
+    "settings-open": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18469
+    },
+    "settings-open-later": {
+      "parts": 14,
+      "expected": 14,
+      "missing": [],
+      "bytes": 18469
+    }
+  },
+  "errors": []
+}

@@ -17,6 +17,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--repo',type=Path,required=True)
 p.add_argument('--out',type=Path,required=True)
 p.add_argument('--empty',action='store_true',help='early static performance gate')
+p.add_argument('--mip-rocks',action='store_true',help='use an independent mip-safe rock texture')
 p.add_argument('--preview',type=Path)
 p.add_argument('--art-mode',choices=('full','scene','revisions','poses','brittle'),default='full')
 p.add_argument('--art-dir',type=Path,help='save rigged Blender source and render the complete asset review')
@@ -48,12 +49,23 @@ image=bpy.data.images.load(str(out/'stars_atlas.tga'))
 tex=mat.node_tree.nodes.new('ShaderNodeTexImage');tex.image=image
 bsdf=mat.node_tree.nodes.get('Principled BSDF');bsdf.inputs['Roughness'].default_value=.8
 mat.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
+rock_mat=None
+if a.mip_rocks:
+    rock_path=out/'sea_rock_mip.tga'
+    stars.write_tile(out/'stars_atlas.tga',rock_path,11)
+    rock_mat=mat.copy();rock_mat.name='sea-rock-mip'
+    for node in rock_mat.node_tree.nodes:
+        if node.type=='TEX_IMAGE':node.image=bpy.data.images.load(str(rock_path),check_existing=True)
 def mesh_data(mesh,kind=None):
     data=bpy.data.meshes.new(mesh.name);data.from_pydata(mesh.vertices,[],mesh.faces)
-    data.materials.append(mat);data.update();uv=data.uv_layers.new(name='UVMap')
+    rock=bool(rock_mat and mesh.name in ('sea_rocks','sea_ledge'))
+    data.materials.append(rock_mat if rock else mat);data.update();uv=data.uv_layers.new(name='UVMap')
     for poly,face,color in zip(data.polygons,mesh.faces,mesh.colors):
         points=[mesh.vertices[i] for i in face]
         values=stars.uv_face(kind,color,points) if kind else scene.uv(color,points)
+        if rock:
+            if color not in ('rock','crust'):raise ValueError('Unexpected material on separated rock mesh: '+color)
+            values=[(u*4-3,v*4-2) for u,v in values]
         for li,value in zip(poly.loop_indices,values): uv.data[li].uv=value
         poly.use_smooth=bool(kind) or mesh.name=='sea_rocks'
     bm=bmesh.new();bm.from_mesh(data)
@@ -111,6 +123,7 @@ settings=bpy.data.objects.new('SeaStarsSettings',None)
 bpy.context.scene.collection.objects.link(settings)
 settings['wf_schema_path']=str(repo/'wfsource/source/oas/seastarssettings.oad')
 settings['wf_Model Type']='None';settings['wf_Mass']=0.0
+settings['wf_Show framerate']=1
 settings['wf_original_bbox']=(-.1,-.1,-.1,.1,.1,.1);settings['wf_had_authored_bbox']=True
 catalog=json.loads(subprocess.check_output([str(repo/'wftools/wf_attr_edit/target/release/catalog'),settings['wf_schema_path']],text=True))
 settings_fields={f['key']:f['index'] for f in catalog['fields'] if f['width']}

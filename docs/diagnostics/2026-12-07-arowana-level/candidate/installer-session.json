@@ -1,0 +1,10 @@
+{
+  "parser_limit_bytes": 16777216,
+  "read_complete": true,
+  "received_bytes": 536471,
+  "saved_bytes": 536471,
+  "artifact_truncated": false,
+  "sha256": "5b84db7e56a56bf3d6f2d4d3831a91fcf417b2915e2231497ccaf3063780615d",
+  "parsed": true,
+  "session_observed": true
+}

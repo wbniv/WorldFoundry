@@ -31,6 +31,7 @@ def bake_static(objects, material, style):
     baked_mat.name = 'reef-atlas-baked'
     baked_mat['wf_prelit'] = True
     baked_mat['wf_baked_vertex_color'] = True
+    baked_rock = None
     static_names = {obj.name for obj in objects} | {
         obj.name for obj in scene.objects if obj.name.startswith('reef_')
     }
@@ -60,8 +61,14 @@ def bake_static(objects, material, style):
                     value = .35 if value < .48 else .65 if value < .78 else 1.0
                 result.data[index].color = (value, value, value, 1.0)
             obj['wf_baked_vertex_color'] = 'ReefBake'
+            source = mesh.materials[0] if mesh.materials else material
+            if source.name.startswith('reef-rock-mip') and baked_rock is None:
+                baked_rock = source.copy()
+                baked_rock.name = 'reef-rock-mip-baked'
+                baked_rock['wf_prelit'] = True
+                baked_rock['wf_baked_vertex_color'] = True
             mesh.materials.clear()
-            mesh.materials.append(baked_mat)
+            mesh.materials.append(baked_rock if source.name.startswith('reef-rock-mip') else baked_mat)
             print(f'Reef bake: {obj.name}, {len(result.data)} corners; '
                   f'AO {min(ao):.3f}–{max(ao):.3f}, light {min(lighting):.3f}–{max(lighting):.3f}')
     finally:

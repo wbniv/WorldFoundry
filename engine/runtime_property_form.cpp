@@ -43,6 +43,10 @@ void Form::input(uint32_t buttons){uint32_t edge=buttons&~previous;previous=butt
         const bool first=std::strtol(value().c_str(),nullptr,10)<=focused->minimum;
         if(!adjust&&rule.leftOnFirstToRail&&(edge&left)&&first){rail=true;return;}
         change(edge&right?1:-1);return;}
+    // The first row may be a slider, where Left changes its value rather than
+    // focusing the section rail. Up at the top provides an escape without
+    // changing that value; open lists and editors have already handled Up.
+    if((edge&up)&&!rail&&row==0&&sections.size()>1){adjust=false;rail=true;return;}
     if(edge&(up|down)){adjust=false;int delta=edge&down?1:-1;if(rail){section=size_t(std::max(0,std::min(int(sections.size())-1,int(section)+delta)));row=0;}else if(section<sections.size()){int next=int(row)+delta;while(next>=0&&next<int(sections[section].size())){auto* o=edit.object();if(o&&o->fields[sections[section][next]].kind!=10)break;next+=delta;}row=size_t(std::max(0,std::min(int(sections[section].size())-1,next)));}}
     if(edge&left)rail=true;if(edge&right)rail=false;
     if(!(edge&1))return;if(rail){rail=false;return;}const auto* f=field();if(!f||f->readonly)return;

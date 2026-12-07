@@ -1,0 +1,15 @@
+[
+  {
+    "input": "f8b550c7d9ceafde153b0a71b4e78ee5cd61f169b31e240d7645359aa00f004f.apk",
+    "package": "org.worldfoundry.game.aquarium",
+    "before_sha256": "6470f9b71dc23b964843d341fa6f6404273a6ee9d07d3c2331b60527ef894022",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "one-slot",
+    "status": "verified",
+    "start": 1796617386.1806922,
+    "journal_key": "install:1",
+    "installed_sha256": "f8b550c7d9ceafde153b0a71b4e78ee5cd61f169b31e240d7645359aa00f004f",
+    "end": 1796617428.5044048
+  }
+]

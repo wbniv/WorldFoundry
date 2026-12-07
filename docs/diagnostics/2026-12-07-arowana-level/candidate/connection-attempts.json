@@ -1,0 +1,10 @@
+[
+  {
+    "attempt": 1,
+    "endpoint": "192.168.4.61:44355",
+    "connected": true,
+    "started_at": 1796584324.572,
+    "attempt_seconds": 0.273,
+    "advertised_at": 1796584324.655
+  }
+]

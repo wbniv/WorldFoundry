@@ -1,0 +1,320 @@
+[
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796619939.5519254,
+    "end": 1796619939.8152318,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~9tQrva7ferLDG7nrx5hJHQ==/org.worldfoundry.game.aquarium-osHJuPyzO6ZKG4vWFJEBhA==/base.apk'"
+    ],
+    "start": 1796619939.8226087,
+    "end": 1796619940.6073108,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796619940.6125124,
+    "end": 1796619941.014298,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~9tQrva7ferLDG7nrx5hJHQ==/org.worldfoundry.game.aquarium-osHJuPyzO6ZKG4vWFJEBhA==/base.apk'"
+    ],
+    "start": 1796619941.0177574,
+    "end": 1796619942.4396284,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/app/~~9tQrva7ferLDG7nrx5hJHQ==/org.worldfoundry.game.aquarium-osHJuPyzO6ZKG4vWFJEBhA==/base.apk"
+    ],
+    "start": 1796619942.4430864,
+    "end": 1796619959.1446629,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/installer-helper.jar",
+      "/data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar"
+    ],
+    "start": 1796619959.3459704,
+    "end": 1796619959.5783868,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar"
+    ],
+    "start": 1796619959.5804193,
+    "end": 1796619959.7404292,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar timeout 15 app_process /system/bin WfInstallerProbe 344fac280d5c732eb2a84cb2d59f6acf"
+    ],
+    "start": 1796619959.7432134,
+    "end": 1796619962.0244596,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796619962.0290747,
+    "end": 1796619962.7417872,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/inputs/6470f9b71dc23b964843d341fa6f6404273a6ee9d07d3c2331b60527ef894022.apk",
+      "/data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf.apk"
+    ],
+    "start": 1796619962.7801747,
+    "end": 1796619970.585015,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf.apk"
+    ],
+    "start": 1796619970.5875804,
+    "end": 1796619970.9655802,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-create -r --user all --pkg org.worldfoundry.game.aquarium --originating-uri wf-coordinator://install/344fac280d5c732eb2a84cb2d59f6acf -S 19310824"
+    ],
+    "start": 1796619971.031063,
+    "end": 1796619971.4037359,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-write -S 19310824 1787698068 base /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf.apk"
+    ],
+    "start": 1796619971.6110222,
+    "end": 1796619972.147063,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar"
+    ],
+    "start": 1796619972.1494799,
+    "end": 1796619973.3094556,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar timeout 15 app_process /system/bin WfInstallerCommit 1787698068 wf-coordinator://install/344fac280d5c732eb2a84cb2d59f6acf org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796619973.5138454,
+    "end": 1796619978.5778625,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796619978.5823388,
+    "end": 1796619980.168451,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796619980.738306,
+    "end": 1796619981.553706,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796619982.1121511,
+    "end": 1796619983.3048875,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796619983.3539658,
+    "end": 1796619983.5973008,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796619983.6004257,
+    "end": 1796619983.8083534,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~Lr8VtARcabX0j3MKEcZokg==/org.worldfoundry.game.aquarium-NTtYX_90798jxsQgV-FrRQ==/base.apk'"
+    ],
+    "start": 1796619983.8121486,
+    "end": 1796619984.2746975,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796619984.2788596,
+    "end": 1796619984.602975,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796619984.6398933,
+    "end": 1796619985.0502732,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~Lr8VtARcabX0j3MKEcZokg==/org.worldfoundry.game.aquarium-NTtYX_90798jxsQgV-FrRQ==/base.apk'"
+    ],
+    "start": 1796619985.0537543,
+    "end": 1796619985.4841285,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-453ed89d7d4f-install-eafb50c72d7adff2fcadf962266cb5d3.apk"
+    ],
+    "start": 1796619985.529854,
+    "end": 1796619986.8369842,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-453ed89d7d4f-install-eafb50c72d7adff2fcadf962266cb5d3.apk; echo wf-status=$?"
+    ],
+    "start": 1796619986.839689,
+    "end": 1796619986.9958029,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-453ed89d7d4f-install-eafb50c72d7adff2fcadf962266cb5d3-helper.jar"
+    ],
+    "start": 1796619987.029273,
+    "end": 1796619987.2602856,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-453ed89d7d4f-install-eafb50c72d7adff2fcadf962266cb5d3-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1796619987.2631783,
+    "end": 1796619987.3885322,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf.apk"
+    ],
+    "start": 1796619987.421401,
+    "end": 1796619987.6728945,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf.apk; echo wf-status=$?"
+    ],
+    "start": 1796619987.6758783,
+    "end": 1796619987.8121383,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar"
+    ],
+    "start": 1796619987.8565927,
+    "end": 1796619988.0777726,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-453ed89d7d4f-install-344fac280d5c732eb2a84cb2d59f6acf-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1796619988.080708,
+    "end": 1796619988.2818058,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.aquarium"
+    ],
+    "start": 1796619988.3843215,
+    "end": 1796619988.7371695,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n com.google.android.apps.tv.launcherx/.home.HomeActivity"
+    ],
+    "start": 1796619988.7393143,
+    "end": 1796619989.391037,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796619989.3940454,
+    "end": 1796619989.616729,
+    "returncode": 0
+  }
+]

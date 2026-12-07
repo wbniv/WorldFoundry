@@ -1,0 +1,35 @@
+{
+  "snapshots": {
+    "fps-off-form": {
+      "parts": 15,
+      "expected": 15,
+      "missing": [],
+      "bytes": 19021
+    },
+    "fps-off-reopened": {
+      "parts": 15,
+      "expected": 15,
+      "missing": [],
+      "bytes": 19021
+    },
+    "fps-off-scene": {
+      "parts": 40,
+      "expected": 40,
+      "missing": [],
+      "bytes": 53608
+    },
+    "fps-on-form": {
+      "parts": 15,
+      "expected": 15,
+      "missing": [],
+      "bytes": 18971
+    },
+    "fps-on-scene": {
+      "parts": 43,
+      "expected": 43,
+      "missing": [],
+      "bytes": 57670
+    }
+  },
+  "errors": []
+}

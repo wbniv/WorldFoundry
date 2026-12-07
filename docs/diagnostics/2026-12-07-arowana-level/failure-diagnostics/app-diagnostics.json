@@ -1,0 +1,242 @@
+{
+  "package": "org.worldfoundry.game.aquarium",
+  "requested_seconds": 3,
+  "wall_start_ms": 1796587637907,
+  "wall_end_ms": 1796587644803,
+  "actual_seconds": 6.935,
+  "samples": [
+    {
+      "at": "2026-12-06T20:07:18.253011+00:00",
+      "elapsed_seconds": 0.0,
+      "pss_kib": null,
+      "thermal_status": 0,
+      "device_cpu_total_ticks": 182380017,
+      "device_cpu_idle_ticks": 137473064,
+      "scope": "Package PSS and whole-device thermal/CPU counters; collector overhead is included.",
+      "collection_seconds": 0.541,
+      "device_cpu_busy_percent": null
+    },
+    {
+      "at": "2026-12-06T20:07:21.253114+00:00",
+      "elapsed_seconds": 3.0,
+      "pss_kib": null,
+      "thermal_status": 0,
+      "device_cpu_total_ticks": 182381353,
+      "device_cpu_idle_ticks": 137474071,
+      "scope": "Package PSS and whole-device thermal/CPU counters; collector overhead is included.",
+      "collection_seconds": 1.013,
+      "device_cpu_busy_percent": 24.63
+    }
+  ],
+  "exit_history": {
+    "state": "known",
+    "value": [
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 12428,
+        "timestamp_ms": 1796587479852,
+        "reason": 5,
+        "status": 6,
+        "importance": 100,
+        "pss_kib": 0,
+        "rss_kib": 0,
+        "description": "crash",
+        "reason_name": "native-crash"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 6373,
+        "timestamp_ms": 1796584469012,
+        "reason": 16,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 51462,
+        "rss_kib": 97988,
+        "description": "stop org.worldfoundry.game.aquarium due to installPackageLI",
+        "reason_name": "package-updated"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 5885,
+        "timestamp_ms": 1796584310541,
+        "reason": 2,
+        "status": 9,
+        "importance": 400,
+        "pss_kib": 64103,
+        "rss_kib": 117820,
+        "description": "",
+        "reason_name": "signaled"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 1697,
+        "timestamp_ms": 1796583396479,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 64396,
+        "rss_kib": 117184,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 2314",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 25585,
+        "timestamp_ms": 1796579484404,
+        "reason": 2,
+        "status": 9,
+        "importance": 400,
+        "pss_kib": 86391,
+        "rss_kib": 140124,
+        "description": "",
+        "reason_name": "signaled"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 22395,
+        "timestamp_ms": 1796578952578,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 114409,
+        "rss_kib": 162528,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 23004",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 17537,
+        "timestamp_ms": 1796578033109,
+        "reason": 16,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 87134,
+        "rss_kib": 130568,
+        "description": "stop org.worldfoundry.game.aquarium due to installPackageLI",
+        "reason_name": "package-updated"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 15547,
+        "timestamp_ms": 1796577160507,
+        "reason": 2,
+        "status": 9,
+        "importance": 400,
+        "pss_kib": 0,
+        "rss_kib": 0,
+        "description": "",
+        "reason_name": "signaled"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 14879,
+        "timestamp_ms": 1796577107444,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 80196,
+        "rss_kib": 123228,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 15428",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 13983,
+        "timestamp_ms": 1796576854193,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 71508,
+        "rss_kib": 113948,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 14574",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 12362,
+        "timestamp_ms": 1796576009908,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 67268,
+        "rss_kib": 114560,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 12932",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 10218,
+        "timestamp_ms": 1796574812673,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 95318,
+        "rss_kib": 139160,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 10771",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 3104,
+        "timestamp_ms": 1796572229905,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 67541,
+        "rss_kib": 119396,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 3691",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 2257,
+        "timestamp_ms": 1796572028593,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 58050,
+        "rss_kib": 108292,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 2844",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 10706,
+        "timestamp_ms": 1796406053534,
+        "reason": 10,
+        "status": 0,
+        "importance": 100,
+        "pss_kib": 0,
+        "rss_kib": 0,
+        "description": "[FORCE STOP] stop org.worldfoundry.game.aquarium due to from pid 10825",
+        "reason_name": "user-requested"
+      },
+      {
+        "process": "org.worldfoundry.game.aquarium",
+        "pid": 15512,
+        "timestamp_ms": 1796397487020,
+        "reason": 13,
+        "status": 0,
+        "importance": 400,
+        "pss_kib": 4423,
+        "rss_kib": 29196,
+        "description": "[TOO MANY EMPTY PROCS] too many empty",
+        "reason_name": "other"
+      }
+    ]
+  },
+  "new_exit_records": [],
+  "ui_frame_window": {
+    "state": "unavailable",
+    "frames": null,
+    "reason": "Recognized before/after UI framestats are required"
+  },
+  "system_trace": null,
+  "retained_anr_trace": null,
+  "launch_requested": false,
+  "passive_foreground_unchanged": true,
+  "fixture_receiver": null,
+  "applied_settings": [],
+  "settings_restoration": "not-needed",
+  "scope": "Package-scoped history, new HWUI ring rows, sampled device context; missing evidence is not a clean run. No diagnostic history was cleared. Full records and collection gaps are in job evidence."
+}

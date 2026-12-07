@@ -1,0 +1,73 @@
+package org.worldfoundry.screensaver;
+
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Base64;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.PixelCopy;
+import android.view.SurfaceView;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.ByteArrayOutputStream;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/** Test-only: exercise the app key handler and log captured surface images. */
+public final class AquariumActivity extends LauncherActivity {
+    private static final AtomicBoolean scheduled = new AtomicBoolean();
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private SurfaceView findSurface(View view) {
+        if (view instanceof SurfaceView) return (SurfaceView) view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                SurfaceView found = findSurface(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+    private void send(int key, boolean down) {
+        long t = SystemClock.uptimeMillis();
+        boolean handled = dispatchKeyEvent(new KeyEvent(t,t,down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP,key,0));
+        Log.i("ArowanaKeys", "synthetic key=" + key + " down=" + down + " handled=" + handled + " uptime=" + t);
+    }
+    private void hold(long at, int key, long duration) {
+        handler.postDelayed(() -> send(key,true),at);
+        handler.postDelayed(() -> send(key,false),at+duration);
+    }
+    private void capture(long at, String label) {
+        handler.postDelayed(() -> {
+            SurfaceView surface = findSurface(getWindow().getDecorView());
+            if (surface == null || surface.getWidth() < 1 || surface.getHeight() < 1) {
+                Log.e("ArowanaSnapshot", label + " surface unavailable"); return;
+            }
+            Bitmap frame = Bitmap.createBitmap(surface.getWidth(),surface.getHeight(),Bitmap.Config.ARGB_8888);
+            PixelCopy.request(surface,frame,result -> {
+                if (result != PixelCopy.SUCCESS) { Log.e("ArowanaSnapshot", label + " PixelCopy=" + result); frame.recycle(); return; }
+                Bitmap small = Bitmap.createScaledBitmap(frame,960,540,true);
+                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                small.compress(Bitmap.CompressFormat.JPEG,75,bytes);
+                String encoded = Base64.encodeToString(bytes.toByteArray(),Base64.NO_WRAP);
+                int count = (encoded.length()+1799)/1800;
+                for (int i=0;i<count;i++) Log.i("ArowanaSnapshot",label+" "+i+"/"+count+" "+encoded.substring(i*1800,Math.min((i+1)*1800,encoded.length())));
+                small.recycle();frame.recycle();
+            },handler);
+        },at);
+    }
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        if (!scheduled.compareAndSet(false,true)) return;
+        capture(8000,"initial");
+        hold(10000,KeyEvent.KEYCODE_DPAD_CENTER,1700);
+        capture(14000,"settings-open");capture(20000,"settings-open-later");
+        hold(22000,KeyEvent.KEYCODE_DPAD_LEFT,150);capture(24000,"fps-off-form");
+        hold(26000,KeyEvent.KEYCODE_BACK,100);capture(29000,"fps-off-scene");
+        hold(31000,KeyEvent.KEYCODE_DPAD_CENTER,1700);capture(34500,"reopened");
+        hold(36000,KeyEvent.KEYCODE_DPAD_RIGHT,150);capture(38000,"fps-on-form");
+        hold(40000,KeyEvent.KEYCODE_BACK,100);capture(43000,"fps-on-scene");
+    }
+}

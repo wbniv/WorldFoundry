@@ -1,0 +1,15 @@
+[
+  {
+    "input": "96ef29fb4e12e2ec7d44673a4536b1efed353dea68a8500d5353274fb376d06a.apk",
+    "package": "org.worldfoundry.game.aquarium",
+    "before_sha256": "6470f9b71dc23b964843d341fa6f6404273a6ee9d07d3c2331b60527ef894022",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "tiger-barbs",
+    "status": "verified",
+    "start": 1796616399.1726577,
+    "journal_key": "install:1",
+    "installed_sha256": "96ef29fb4e12e2ec7d44673a4536b1efed353dea68a8500d5353274fb376d06a",
+    "end": 1796616434.5891063
+  }
+]

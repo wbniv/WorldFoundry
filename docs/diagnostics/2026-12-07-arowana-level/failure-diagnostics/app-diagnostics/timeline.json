@@ -1,0 +1,24 @@
+[
+  {
+    "at": "2026-12-06T20:07:18.253011+00:00",
+    "elapsed_seconds": 0.0,
+    "pss_kib": null,
+    "thermal_status": 0,
+    "device_cpu_total_ticks": 182380017,
+    "device_cpu_idle_ticks": 137473064,
+    "scope": "Package PSS and whole-device thermal/CPU counters; collector overhead is included.",
+    "collection_seconds": 0.541,
+    "device_cpu_busy_percent": null
+  },
+  {
+    "at": "2026-12-06T20:07:21.253114+00:00",
+    "elapsed_seconds": 3.0,
+    "pss_kib": null,
+    "thermal_status": 0,
+    "device_cpu_total_ticks": 182381353,
+    "device_cpu_idle_ticks": 137474071,
+    "scope": "Package PSS and whole-device thermal/CPU counters; collector overhead is included.",
+    "collection_seconds": 1.013,
+    "device_cpu_busy_percent": 24.63
+  }
+]
