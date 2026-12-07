@@ -1,8 +1,13 @@
 | Date | Change |
 |------|--------|
+| [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/781a2eba8) | Record loading screen device checks |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/1e08e3ec8) | Restore Android per-level loading screens |
 
 <!--history-meta v1
+781a2eba8	author	Will Norris
+781a2eba8	added	4
+781a2eba8	deleted	0
+781a2eba8	files	1
 1e08e3ec8	author	Will Norris
 1e08e3ec8	added	240
 1e08e3ec8	deleted	0
