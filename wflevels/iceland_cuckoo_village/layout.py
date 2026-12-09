@@ -1,0 +1,221 @@
+"""Yule Lads' Cove: every number of the level, in one module (plan docs/plans/2026-12-02-icelandic-cuckoo-village.md).
+
+Metres, WF axes (X right, Y depth away from the front camera, Z up). The plan's numbers come from its bundle,
+docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py, imported here so the drawings and the level cannot
+drift; this file adds what the grey-box needed on top of them: the bays' frames, homes and doorsteps, the cast and
+their gestures, the hatch and puffin, the Journey's look points and the mailboxes. Grey-box changes to the plan's
+numbers are marked GREY-BOX below and listed in README.md.
+
+timeline.py (the reference model), director.py (the zForth director), scene.py (the geometry), clearance.py and
+generate.py (the Blender export) all read this file.
+"""
+import math
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village'))
+import layout_data as P  # noqa: E402  the plan's numbers and the HOWTO's layout checks
+
+FOOTPRINT = P.FOOTPRINT
+ROOM = (-30.0, -24.0, -4.0, 30.0, 28.0, 24.0)          # the room actor's bounds; every actor stays inside, even hidden
+
+# ---- the bank and its thirteen bays -------------------------------------------------------------------------------
+N = P.N_BAYS
+BAY_W, BAY_H = P.BAY_W, P.BAY_H
+NICHE_D = 1.3                  # how deep each bay is cut into the bank
+BANK_H = 3.2                   # turf bank top
+BANK_D = 2.5                   # bank depth behind the bay front line (the layout check keeps houses behind it)
+HOME_D = 0.65                  # a figure stands this deep in its bay between shows
+STEP_D = 0.7                   # the doorstep in front of the bay: figures leave along the bay's axis through it
+APPROACH_D = 1.8               # coming home they first reach this point on the axis, past the open gate leaves' tips
+SOLO_STEP = HOME_D + STEP_D + 0.6   # a solo walks this far out of its bay along the axis
+LANE_SETBACK = P.LANE_SETBACK
+ADVANCE = 1.6                  # the procession's shared advance along the lane, to the left (-x), half a bay pitch
+GATE_LEAF = BAY_W / 2          # two leaves per bay, hinged at the bay's sides
+
+
+def bay_slope(x):
+    e = 1e-4
+    return (P.bay_y(x + e) - P.bay_y(x - e)) / (2 * e)
+
+
+def lane_y(x):
+    """The procession lane: the bay arc pushed LANE_SETBACK toward the camera. The plan's marks lie on it."""
+    return P.bay_y(x) - LANE_SETBACK
+
+
+BAYS = []
+for b in P.BAYS:
+    s = bay_slope(b['x'])
+    root = math.sqrt(1 + s * s)
+    nx, ny = s / root, -1 / root                       # out of the bay, toward the lane (the bowl's inward normal)
+    assert abs(P.bay_y(b['x']) - b['y']) < 0.006            # the plan rounds to centimetres; the level uses the arc
+    BAYS.append({'n': b['n'], 'x': b['x'], 'y': P.bay_y(b['x']), 'c': math.atan(s) / math.tau,   # heading: the model's -y = (nx, ny)
+                 'nx': nx, 'ny': ny, 'tx': -ny, 'ty': nx})
+HOME = [(b['x'] - b['nx'] * HOME_D, b['y'] - b['ny'] * HOME_D) for b in BAYS]
+STEP = [(b['x'] + b['nx'] * STEP_D, b['y'] + b['ny'] * STEP_D) for b in BAYS]
+APPROACH = [(b['x'] + b['nx'] * APPROACH_D, b['y'] + b['ny'] * APPROACH_D) for b in BAYS]
+MARKS = [(x, lane_y(x)) for x, _ in P.MARKS]     # the plan's marks, unrounded onto the lane
+assert all(abs(a[1] - b[1]) < 0.006 for a, b in zip(MARKS, P.MARKS))
+HINGES = [((b['x'] - b['tx'] * GATE_LEAF + b['nx'] * 0.03, b['y'] - b['ty'] * GATE_LEAF + b['ny'] * 0.03),
+           (b['x'] + b['tx'] * GATE_LEAF + b['nx'] * 0.03, b['y'] + b['ty'] * GATE_LEAF + b['ny'] * 0.03)) for b in BAYS]
+
+# ---- the cast -------------------------------------------------------------------------------------------------------
+# Each lad is two actors: 'Lad<n>' (the body, origin at the feet, facing -y at heading 0) and 'Prop<n>' (the prop,
+# posed in the body's frame). A gesture is one wave w(p), p = (time - start - stagger) / period in revolutions, kinds:
+# sin, pos = max(0, sin), abs = |sin|, lift = (1 - cos) / 2. It moves the body by body_g = (dz, da, dc) * w and the
+# prop by prop_g = (dx, dy, dz, da, db, dc) * w about prop_base = (x, y, z) in the body's frame. Plan "Thirteen
+# performers"; grey-box shapes, not final art.
+CAST = [
+    dict(n=1, name='Stekkjastaur', english='Sheep-Cote Clod', height=1.55, girth=0.30, robe='slate', trim='wool',
+         hat='hood', prop='crook', period=1.0, wave='abs', body_g=(0.16, 0.0, 0.0),
+         prop_base=(0.40, -0.05, 0.0), prop_g=(0.0, 0.0, 0.0, 0.05, 0.0, 0.0)),
+    dict(n=2, name='Giljagaur', english='Gully Gawk', height=1.45, girth=0.32, robe='moss', trim='oat',
+         hat='cap', prop='pail', period=2.0, wave='pos', body_g=(0.0, 0.0, 0.06),
+         prop_base=(0.0, -0.42, 0.70), prop_g=(0.0, 0.0, 0.10, 0.0, 0.12, 0.0)),
+    dict(n=3, name='Stúfur', english='Stubby', height=0.95, girth=0.36, robe='rust', trim='oat',
+         hat='pom', prop='pan', period=2.4, wave='lift', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.0, -0.34, 0.55), prop_g=(0.0, 0.10, 0.70, -0.05, 0.0, 0.0)),
+    dict(n=4, name='Þvörusleikir', english='Spoon Licker', height=1.70, girth=0.22, robe='heather', trim='wool',
+         hat='cone', prop='spoon', period=1.6, wave='sin', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.32, -0.25, 0.80), prop_g=(0.0, 0.0, 0.15, 0.08, 0.0, 0.12)),
+    dict(n=5, name='Pottasleikir', english='Pot Licker', height=1.40, girth=0.40, robe='peat', trim='oat',
+         hat='flat', prop='pot', period=1.2, wave='sin', body_g=(0.0, 0.05, 0.0),
+         prop_base=(0.0, -0.50, 0.50), prop_g=(0.06, 0.0, 0.0, 0.0, 0.0, 0.05)),
+    dict(n=6, name='Askasleikir', english='Bowl Licker', height=1.50, girth=0.30, robe='indigo', trim='wool',
+         hat='hood', prop='bowl lid', period=2.0, wave='pos', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.0, -0.45, 0.92), prop_g=(0.0, 0.0, 0.30, 0.10, 0.0, 0.0)),
+    dict(n=7, name='Hurðaskellir', english='Door Slammer', height=1.60, girth=0.34, robe='oxblood', trim='oat',
+         hat='cap', prop='door', period=2.2, wave='pos', body_g=(0.0, 0.06, 0.0),
+         prop_base=(0.36, -0.30, 0.10), prop_g=(0.0, 0.0, 0.0, 0.0, 0.0, 0.22)),
+    dict(n=8, name='Skyrgámur', english='Skyr Gobbler', height=1.35, girth=0.42, robe='mustard', trim='wool',
+         hat='pom', prop='skyr spoon', period=0.9, wave='sin', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.30, -0.50, 0.85), prop_g=(0.0, 0.0, 0.20, 0.15, 0.0, 0.0)),
+    dict(n=9, name='Bjúgnakrækir', english='Sausage Swiper', height=1.50, girth=0.26, robe='teal', trim='oat',
+         hat='cone', prop='sausage pole', period=2.6, wave='lift', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.30, -0.20, 1.00), prop_g=(0.0, 0.40, 0.0, 0.06, 0.0, 0.0)),
+    dict(n=10, name='Gluggagægir', english='Window Peeper', height=1.50, girth=0.28, robe='sky', trim='wool',
+         hat='flat', prop='window', period=2.4, wave='sin', body_g=(0.0, 0.0, 0.04),
+         prop_base=(0.0, -0.45, 1.10), prop_g=(0.30, 0.0, 0.0, 0.0, 0.0, 0.0)),
+    dict(n=11, name='Gáttaþefur', english='Door Sniffer', height=1.75, girth=0.28, robe='plum', trim='oat',
+         hat='hood', prop='loaf', period=1.8, wave='sin', body_g=(0.04, 0.0, 0.08),
+         prop_base=(0.34, -0.30, 0.80), prop_g=(0.0, 0.0, 0.10, 0.0, 0.0, 0.0)),
+    dict(n=12, name='Ketrókur', english='Meat Hook', height=1.60, girth=0.32, robe='pine', trim='wool',
+         hat='cap', prop='hook', period=3.0, wave='lift', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.30, -0.20, 0.90), prop_g=(0.0, 0.0, 0.45, 0.0, 0.0, 0.0)),
+    dict(n=13, name='Kertasníkir', english='Candle Beggar', height=1.45, girth=0.30, robe='cream', trim='oxblood',
+         hat='pom', prop='candle lantern', period=2.6, wave='lift', body_g=(0.0, 0.0, 0.0),
+         prop_base=(0.30, -0.30, 0.90), prop_g=(0.0, 0.0, 0.40, 0.05, 0.0, 0.0)),
+]
+WAVES = ('sin', 'pos', 'abs', 'lift')
+SOLOS = {15: 0, 30: 6, 45: 12}                 # minute -> lad index: Sheep-Cote Clod, Door Slammer, Candle Beggar
+STAGGER = 0.23                                 # seconds between neighbouring lads' gesture phases
+
+# ---- the clock gable, the dial and the puffin's hatch ----------------------------------------------------------------
+CLOCK = P.CLOCK                                # x, y (centre), w, d, h (eave), face_y, dial_z, dial_r
+GABLE_APEX = 10.4
+DIAL = {'x': CLOCK['x'], 'y': CLOCK['face_y'] - 0.06, 'z': CLOCK['dial_z'], 'r': CLOCK['dial_r']}
+HATCH = {'x': P.BURROW['x'], 'y': CLOCK['face_y'] - 0.06, 'z': P.BURROW['z'], 'w': 0.9, 'h': 0.8}  # centre of the door
+HATCH_HINGE_Z = HATCH['z'] + HATCH['h'] / 2    # hinged along its top edge; it swings out and up
+SHELF_Z = HATCH['z'] - HATCH['h'] / 2 - 0.02   # the grassy shelf the puffin stands on
+PUFFIN_HIDDEN_Y = CLOCK['face_y'] + 0.45       # inside the burrow, behind the face
+PUFFIN_READY_Y = CLOCK['face_y'] - 0.32        # out on its shelf
+CALL_FIRST, CALL_GAP, BOB_LEN = 1.0, 1.4, 0.8  # plan "The show": first bob at :01, then every 1.4 s
+
+# ---- shore, stream, jetty, boat ---------------------------------------------------------------------------------------
+SEA_Z = -0.6
+BEACH = P.BEACH
+SEA = P.SEA
+JETTY = P.JETTY
+JETTY_Z = 0.35
+BOAT = P.BOAT
+RIDGE_Y, RIDGE_H = P.RIDGE_Y, P.RIDGE_H
+FALL = P.FALL
+# GREY-BOX: the plan's stream ran down x = 18.6 to 19.6 across bay 13's doorstep and mark (19.2, -4.07); it now runs
+# east of the bank's end, clear of bay 13 and its walk.
+STREAM = [(20.2, 16.8), (19.6, 9.0), (20.0, 5.5), (21.8, 2.0), (22.2, -2.0), (21.9, -6.0), (21.2, -9.0)]
+# GREY-BOX: the plan's puffin ledge (-19, -4) sat on mark 1; the mechanical puffins' rock now stands on the beach at
+# the headland's tip, out of every walk.
+LEDGE = (-21.0, -10.2)
+HEADLAND = P.HEADLAND
+
+# ---- houses: 24 sites in fixed placement order; the Houses setting shows the first n ----------------------------------
+# GREY-BOX: sites 19, 20 and 23 (fish sheds) stood on the front view's sightlines to marks 1, 2, 12 and 13 once
+# Houses passed 18 (clearance.py found it); they move seaward onto the beach, below those sightlines.
+HOUSES = list(P.HOUSES)
+HOUSES[18] = (-15.0, -9.2) + tuple(HOUSES[18][2:])
+HOUSES[19] = (16.0, -10.9) + tuple(HOUSES[19][2:])
+HOUSES[22] = (11.6, -10.3) + tuple(HOUSES[22][2:])
+DEFAULT_HOUSES = P.DEFAULT_HOUSES
+MAX_HOUSES = len(HOUSES)
+
+
+def ground_z(x, y):
+    """The terrain under the village: the lane and bank floor at 0, terraces rising behind toward the ridge, the beach
+    falling to the sea. (The bank and the cliff are solid models on top of this.)"""
+    if y < BEACH[1]:
+        return SEA_Z - 0.7
+    if y < BEACH[3]:
+        return SEA_Z * (BEACH[3] - y) / (BEACH[3] - BEACH[1])
+    if y < 6.0:
+        return 0.0
+    return min(1.0, (y - 6.0) / 10.0) * 2.0
+
+
+# ---- the camera -------------------------------------------------------------------------------------------------------
+FRONT = tuple(P.FRONT_EYE) + tuple(P.FRONT_LOOK)    # eye x, y, z, look x, y, z
+FOV_V = 60.0
+HITHER = 0.12
+# Journey: the plan's six stops (front and harbour, along the turf gables, behind the roofs toward the ridge, past
+# the waterfall, low along the cove and jetty, round the puffin headland), each paired with a point to look at, plus
+# the in-between points the clearance gate needed. Leg durations follow the eye's travel, so the speed is even.
+JOURNEY = [
+    FRONT,
+    (-9.0, -9.5, 4.4, -15.0, 3.0, 2.6),         # over the lane, toward the western gables and windows
+    (-19.0, -3.0, 5.2, -15.0, 8.0, 2.8),        # the gables (plan stop 2)
+    (-19.5, 7.6, 7.6, -6.0, 12.0, 3.0),         # up over the western terraces
+    (-4.0, 16.0, 12.5, 8.0, 21.0, 9.5),         # behind the grass roofs, toward the ridge (plan stop 3)
+    (11.0, 15.6, 10.8, 20.2, 15.0, 6.0),        # along the ridge's foot toward the falls
+    (18.6, 3.0, 5.6, 20.2, 16.0, 4.5),          # past the waterfall (plan stop 4)
+    (20.5, -9.0, 3.6, 10.0, -12.0, 0.8),        # down past the stream's mouth
+    (15.5, -16.0, 2.4, 6.0, -10.0, 0.8),        # out over the water, seaward of the sheds
+    (8.0, -15.2, 1.8, -2.0, -11.0, 1.2),        # low along the cove and jetty (plan stop 5)
+    (-17.5, -13.0, 3.6, -20.0, -4.0, 1.2),      # round the puffin headland (plan stop 6)
+]
+LAPS_PER_QUARTER = 4
+LAP_EASE = 0.08                # the first and last 8 % of each lap slow to a stop at the front view
+HOLD_HOUR, HOLD_QUARTER = 24.0, 8.0
+
+# ---- day and night (HOWTO "Day and night recipe"; the Dutch village's values) ------------------------------------------
+DAWN, DUSK = 19800.0, 63000.0  # 05:30 and 17:30, each fading over an hour
+LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0.)),
+          ('Ambient', (.28, .31, .42), (.64, .63, .62), (.04, .01, 0.)))
+
+# ---- life between shows (periods divide 3600 s; HOWTO pitfall "Repeating patterns") -------------------------------------
+BOAT_ROCK, SEA_SWELL = 4.0, 6.0
+PERIODS = (BOAT_ROCK, SEA_SWELL, 900.0, 3600.0)
+
+# ---- global user mailboxes ---------------------------------------------------------------------------------------------
+HOUSE_CELL0 = 200              # house i is drawn while cell 200 + i is 1 (i < Houses)
+LIT_CELL0 = 230                # its lit windows: shown, Window lights on, and after its dusk stagger
+# Until the phase-5 IcelandVillageSettings holder exists, the director reads its three settings from these cells,
+# which nothing else writes (0 = the plan's defaults); capture.py sets them through the debug bridge.
+OVERRIDE_STILL = 299           # non-zero: Still
+OVERRIDE_HOUSES = 298          # non-zero: Houses = value - 1
+OVERRIDE_LIGHTS_OFF = 297      # non-zero: Window lights off
+
+
+def dial_fraction():
+    return P.dial_fraction()
+
+
+def checks():
+    """The plan's layout checks (layout_data.checks, the HOWTO's village_layout_checks) run on the level's houses."""
+    saved = P.HOUSES
+    P.HOUSES = HOUSES
+    try:
+        return P.checks()
+    finally:
+        P.HOUSES = saved
