@@ -166,6 +166,8 @@ Engine code changes beyond the standing settings authorization require a concret
 2. ~~**Houses** default 13, range 0 to 24, bays independent~~ — accepted.
 3. ~~The thirteen-strong line procession~~ — accepted as drawn; the grey-box checks that it reads in the wide view, and smaller groups are the fallback.
 4. ~~Working name **Yule Lads' Cove**~~ — accepted. The level id is `iceland_cuckoo_village` and never changes once saved Dream choices use it.
+5. ~~Grey-box moved the front eye to (0, −26, 9) over the cove and grew the dial to r 1.95~~ — accepted (Will, 2026‑12‑09: "1. ok"); the 13-bay layout is untouched and shortening the arc stays the fallback.
+6. ~~Cast scale~~ — accepted at my recommendation (Will, 2026‑12‑09: "2. your recommendation"): the lads and the puffin are scaled up in the final art (about 1.5× in the wide view) so the thirteen silhouettes read at 720p; the grey-box's lad height of about 25 px is the failing baseline.
 
 ## Grey-box verification (2026‑12‑09)
 
