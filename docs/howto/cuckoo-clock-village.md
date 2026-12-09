@@ -126,6 +126,9 @@ Never make one actor per flag: on cast1, 240 flag actors cost about 10 ms a fram
 | Window lights | On / Off | On | Standard |
 | Camera motion | Journey / Still | Journey | Standard |
 | Show framerate | On / Off | On | Standard: the global sheet |
+| Houses | slider, 0 to about 24 | about half | Standard for every village (Will, 2026‑12‑03) |
+
+**Houses.** Design about 24 house sites from the start and expose the count as a live slider (`TYPEENTRYINT32(Houses,,0,24,13,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,…)`, as the German village does). Sites have a **fixed placement order**: a change adds or removes the next whole house and never reshuffles the rest; doors, lights and any villager homes follow the count. The first sites in the order are the ones the Still view sees. A handful of houses is not a village, and houses in straight rows on straight terraces do not read as one: scatter them organically, with terraces at many heights, bending lanes, several kinds of house each turned to its own lane, and varied set-backs. The troupe's bays are not houses and never depend on the count. Adding the field is a settings-holder change, which is pre-approved.
 
 Weather has a standard shape: **Winter months / On / Off** (or the village’s season), defaulting to the local date, so a snow village snows only in winter unless the setting forces it. Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**, for art-directed or true Sun and Earth positions). Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
 
@@ -148,13 +151,31 @@ Weather has a standard shape: **Winter months / On / Off** (or the village’s s
 
 ## Process
 
-1. **Plan** with mockups (day, night, performance, settings form) and diagrams.
+1. **Plan** with mockups (day, night, performance, settings form) and diagrams. Start from the [attached files](#starting-a-village-the-attached-files).
 2. **Spike what is risky first**, on a device (many animated cloths, translucent steam, a very tall layout), before committing the design to it. **Grey-box** the sightlines and camera route.
 3. **Clock first:** `timeline.py`, director and VM test.
 4. **Dress** the troupe and animal, then the village.
 5. **Verify on the PC**, then batch to devices and the pack.
 
 Each village lives in `wflevels/<name>/` with `build.sh`, `timeline.py`, `forth.py`, the Blender generator and a `README.md`.
+
+## Starting a village: the attached files
+
+A new village starts from this page and the files in [`cuckoo-clock-village/`](cuckoo-clock-village/), not from a copy of an older village's plan (Will, 2026‑12‑09). Copying a plan carries over its theme's numbers and its mistakes; the attached files carry only what every village needs.
+
+| File | What it gives a plan |
+|---|---|
+| [village_layout_checks.py](cuckoo-clock-village/village_layout_checks.py) | The layout checks: dial at least 10 % of picture height from the front eye (D1), about 24 house sites that do not overlap, keep out of the clock building, bank and lane, and do not sit in rows, nothing standing in front of the dial, procession marks spaced. |
+| [render_pngs.sh](cuckoo-clock-village/render_pngs.sh) | Renders every mockup `.html` in a plan's bundle directory to a same-basename 1440 × 900 PNG with headless Chrome. |
+
+**Plan mockups** live in the plan's co-named bundle directory, as self-contained 1440 × 900 pages:
+
+1. **Layout data first.** One `layout_data.py` holds the village's numbers (footprint, bays, marks, clock, 24 house sites in placement order, front eye, Journey keyframes) and calls the checks; it also writes `layout.json`. The drawings read it, so the plan and the numbers cannot drift.
+2. **Drawings:** an overhead plan, a front elevation, a Houses drawing (the same plan at three counts with the sites numbered, to show the order and that nothing reshuffles) and the concept art.
+3. **The settings form**, as a replica of the level's own Level Settings form (sheets rail, focused row, ◀ ▶), never page widgets, with the Houses slider and every other field from the table above.
+4. Run `python3 layout_data.py` (it must print “layout holds together”), build the pages, then `cuckoo-clock-village/render_pngs.sh <bundle dir>`, and look at each PNG.
+
+Worked example: [Yule Lads' Cove](../plans/2026-12-02-icelandic-cuckoo-village.md).
 
 ## Adding a village to the 3D Clocks package
 

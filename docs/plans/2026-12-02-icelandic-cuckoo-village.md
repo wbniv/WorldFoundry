@@ -1,0 +1,168 @@
+# Yule Lads' Cove: an Icelandic cuckoo clock village
+
+**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); awaiting review. Nothing is built.** Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
+
+## The idea
+
+A row of grass-roofed turf houses nestles into a black basalt headland above a sheltered Atlantic cove. A large clock sits in the timber gable of the central farmhouse. Thirteen little bays follow the curve of the hillside, each with a Yule Lad and his unmistakable prop. At the hour they emerge in a procession along the front of the houses, each acting out his own bit of mischief. A puffin pops from a grassy burrow beside the dial and bobs the hour. Warm windows, grass, sea and a distant volcanic ridge make the little stage inviting even at night.
+
+The Yule Lads traditionally arrive one at a time from 12 to 24 December and leave in turn through 6 January; their names and habits come from Icelandic folklore ([Visit Iceland](https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/)). Puffins normally nest ashore in summer and spend winter at sea ([Visit Iceland](https://www.visiticeland.com/article/meet-the-peculiar-puffins-in-iceland/)). Here **all thirteen and the clockwork puffin appear every day**, deliberately bringing the two seasons together. Do not present the scene as a natural winter colony. No date-dependent arrivals are required.
+
+## Visual target
+
+![Daytime concept: turf houses, clock, puffin and Yule Lads above the cove](2026-12-02-icelandic-cuckoo-village/village-day.png)
+
+![Night concept: glowing windows, turf roofs and the northern lights](2026-12-02-icelandic-cuckoo-village/village-night.png)
+
+![Hourly procession concept: the Yule Lads perform in front of the clock](2026-12-02-icelandic-cuckoo-village/hourly-parade.png)
+
+These are generated concept art, not engine captures or construction drawings. They explore the materials and atmosphere; the exact count, individual props, bay layout, puffin position and sightlines follow the design below. The night picture's stacked bays are an alternative composition, not the specified single curved row.
+
+## Shape and camera
+
+Proposed footprint **48 × 36 units**, larger than the German village's 38 × 24, with a ridge and cliff 9 units high from y = 17 at the back. Thirteen bays, cut into a turf bank, form a shallow arc (a bowl whose ends come toward the camera) behind a broad procession lane with thirteen fixed marks, one in front of each bay. The central gable rises over them; the puffin burrow sits just below and to the right of its dial. A black basalt beach, jetty and boat fill the foreground, with a stream and waterfall at the right end and the grassy puffin headland at the left.
+
+[![Overhead plan: 13 bays, clock gable, 24 house sites, route](2026-12-02-icelandic-cuckoo-village/layout.png)](2026-12-02-icelandic-cuckoo-village/layout.html)
+
+[![Front elevation: bays, gable, dial, burrow](2026-12-02-icelandic-cuckoo-village/elevation.png)](2026-12-02-icelandic-cuckoo-village/elevation.html)
+
+From the front eye the dial is 11.3 % of picture height (the check wants at least 10 %). These are plan drawings from the layout numbers, not engine captures; the grey-box tunes every figure.
+
+```mermaid
+flowchart TB
+    N[Volcanic ridge and open sky] --> B[13 visible bays along turf hillside]
+    B --> C[Clock gable and puffin burrow]
+    C --> P[Clear procession lane]
+    P --> H[Harbour and black beach]
+    H --> S[Sea and skydome]
+```
+
+The front performance view must show the full lane, all thirteen bays, puffin and unobstructed dial together; the dial occupies at least 10% of the 16:9 picture height. Enlarge the gable or shorten the arc if the grey-box fails. Figures need distinct silhouettes in the wide shot; close views on the tour reveal their faces and props. No figure crosses the dial or puffin hatch.
+
+**Journey**, default, makes a closed, approximately four-minute level-horizon lap: (1) front and harbour, (2) along turf gables and windows, (3) behind the grass roofs looking toward the ridge, (4) past the waterfall, (5) low along the cove and jetty, (6) around the puffin headland and back. It glides to the front before each quarter, holds for the action, then rejoins smoothly. **Still** holds that front view. Camera position and transitions derive from local wall time, including entry mid-event; the build samples near-plane clearance along the entire route and transitions. The rear view must not reveal missing roofs or a dome seam.
+
+## Thirteen performers
+
+Each has a visible numbered bay in the *design drawing*, not a numbered label in the finished scene. Their costumes are varied wool, patched cloth and natural colours; each has a distinct silhouette. Names and order follow the folklore source above; the actions below are small original clockwork interpretations, not claims that every detail is traditional.
+
+| # | Yule Lad | Readable prop and action |
+|--:|---|---|
+| 1 | Stekkjastaur — Sheep-Cote Clod | Crook and stiff legs; takes high, awkward steps. |
+| 2 | Giljagaur — Gully Gawk | Milk pail; peeks from behind it and tips it. |
+| 3 | Stúfur — Stubby | Short figure with a broad pan; lifts it overhead. |
+| 4 | Þvörusleikir — Spoon Licker | Oversized wooden spoon; turns it and licks it. |
+| 5 | Pottasleikir — Pot Licker | Pot as wide as his middle; peers in and scrapes. |
+| 6 | Askasleikir — Bowl Licker | Covered wooden bowl; raises its lid and looks inside. |
+| 7 | Hurðaskellir — Door Slammer | Portable little door; swings it shut and bows. |
+| 8 | Skyrgámur — Skyr Gobbler | Big skyr tub and spoon; scoops enthusiastically. |
+| 9 | Bjúgnakrækir — Sausage Swiper | Curved sausage on a pole; reels it in. |
+| 10 | Gluggagægir — Window Peeper | Small window frame; peeks through from side to side. |
+| 11 | Gáttaþefur — Door Sniffer | Long nose and loaf; sniffs and follows the scent. |
+| 12 | Ketrókur — Meat Hook | Long hook with a small parcel; raises it carefully. |
+| 13 | Kertasníkir — Candle Beggar | Tall candle lantern; shields and lifts its light. |
+
+Keep their faces friendly and mischievous, not identical Santa costumes. Use original designs, not copied illustrations. A shoe on a windowsill can nod to the present-day gift tradition; no threatening children, punishment scene, or character caricature.
+
+## The show
+
+| Local time | Action |
+|---|---|
+| `:15` | Sheep-Cote Clod steps forward with his crook, performs and returns in 8 s. |
+| `:30` | Door Slammer swings his little door, bows and returns in 8 s. |
+| `:45` | Candle Beggar lifts his lantern and returns in 8 s. |
+| `:00` | All thirteen perform the procession below; the puffin calls the hour. |
+
+At `:00` the bay gates open. By `:03` all thirteen step onto **thirteen fixed, non-overlapping marks** along the curved lane, keeping their order; the outside figures take shorter paths so all arrive together. From `:03` to `:16` the line advances a small shared distance while each repeats its own gesture on a stagger. At `:16` they turn, return to their own bays by `:22`, and gates settle by `:24`. This is a procession across the stage, not thirteen figures chasing one another around a loop; test that movement reads in the wide view. The puffin hatch opens at `:00`; the bird emerges and visibly bobs at `:01` and every 1.4 seconds thereafter, one to twelve times (12 at noon and midnight). It returns after the last call; its hatch closes by `:24`. Props and lanterns never cover the clock, hatch or each other in the held view.
+
+All poses, transitions, lights and camera are pure functions of local wall clock. Entry mid-show displays the correct pose immediately; a forward or backward correction never replays missed calls. Audio, if implemented, is a short original or licensed puffin-like clock cue, not a claim to imitate a real puffin call. Muting never suppresses the visible count; respect system volume and audio focus. No looped music or speech.
+
+## World and life
+
+A seamless open skydome shows sea, distant low volcanic slopes and clouds, with no extra buildings. Grass grows right to the dome boundary. Day, dusk, night and dawn use the HOWTO's local-time schedule (05:30–06:30 and 17:30–18:30 transitions), a deliberate art-directed clock rather than a simulation of Iceland's seasonal daylight. Warm windows come on in a fixed stagger; the dial, figures and puffin remain readable. No glass dome. Account for sky texture pages and memory.
+
+Between shows, deterministic clock-driven waves move against the shore, a waterfall falls into the cove, chimney smoke drifts, grass sways in groups and a small boat rocks at its mooring. A few mechanical puffins on a distant ledge may turn their heads; the hour puffin is always the clearly distinguished one. These are proposed effects, subject to the early device budget. Avoid snow by default so the turf and the puffin remain visually coherent with the year-round story.
+
+## Settings
+
+One `IcelandVillageSettings` holder using the established level-settings mechanism, opened by holding OK for one second:
+
+| Setting | Values | Default |
+|---|---|---|
+| Sound | On / Off | On, once audio exists |
+| Window lights | On / Off | On |
+| Camera motion | Journey / Still | Journey |
+| Houses | slider 0 to 24, live | 13 |
+| Show framerate | On / Off | Off, global sheet |
+
+[![Level Settings form replica with the Houses slider focused](2026-12-02-icelandic-cuckoo-village/settings.png)](2026-12-02-icelandic-cuckoo-village/settings.html)
+
+**Houses** follows the HOWTO standard: 24 sites in a fixed placement order, so a change adds or removes the next whole house and never moves the rest. The default 13 echoes the thirteen lads and is a proposal; the first sites are the ones the front view sees. Houses are turf farms, huts, fish-drying sheds and one timber church, scattered on terraces and turned to their own lanes, none in front of the dial. The thirteen bays, the clock gable and the puffin never depend on the count, and neither does the show. Window lights and chimney smoke follow the count.
+
+[![The Houses slider at 6, 13 and 24: same order, nothing reshuffles](2026-12-02-icelandic-cuckoo-village/houses.png)](2026-12-02-icelandic-cuckoo-village/houses.html)
+
+Every exposed setting must work. No seasonal toggle is assumed. The form is a replica of the level's own Level Settings form, so the TV and the phone open the same form. Adding the Houses field is a settings-holder change, which is pre-approved.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    L["layout_data.py<br/>numbers and checks"] --> D[Drawings and mockups]
+    L --> G[Grey-box level]
+    T["timeline.py<br/>pure function of the clock"] --> F["director in zForth"]
+    G --> F
+    F --> V[real VM test against timeline.py]
+    V --> B["build.sh<br/>iceland-standalone.iff"]
+    B --> M[clocks-menu.manifest]
+    M --> K["task clocks-bundle, APK, coordinator"]
+```
+
+```mermaid
+sequenceDiagram
+    participant C as Local wall clock
+    participant D as Director
+    participant L as Lads and puffin
+    participant Cam as Camera
+    C->>D: second of the hour
+    D->>Cam: glide to the front view before :00, :15, :30, :45
+    D->>L: gates open, 13 walk to their marks (:00 to :03)
+    D->>L: gestures on a stagger (:03 to :16), puffin bobs from :01
+    D->>L: turn and return (:16 to :22), gates settle (:24)
+    D->>Cam: rejoin the Journey
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> Between
+    Between --> Solo: :15 :30 :45
+    Solo --> Between: 8 s
+    Between --> Hour: :00
+    Hour --> Between: :24
+    Between --> Between: Journey or Still camera, any settings change
+```
+
+## Build and gates
+
+1. ~~**Visual review drawings:** front elevation, overhead plan with route, Houses drawing and settings form~~ (done 2026‑12‑09, above; `python3 layout_data.py` prints "layout holds together"). Still to review: the concept art, individual silhouettes and the artistic mixing of seasons.
+2. **Grey-box first:** block the gable, puffin hatch, 13 differently shaped figures, marks, lane and camera. Capture all three solos and the whole 24 s show. Gate on a readable dial, visible hatch, recognizable figures, unobstructed routes and camera clearance; revise before detailed art.
+3. **Clock first:** write `timeline.py`, then the director; compare them in the real zForth VM. Include all 13 paths, gestures, puffin and camera. Sample boundaries and jumps, including midnight and noon.
+4. **World and assets:** build original turf houses, headland, sea, sky and cast in `wflevels/iceland_cuckoo_village/`, with `build.sh`, director, generator and README. Share meshes and textures where sensible. Count actors, triangles, draw calls, texture pages and memory; measure an early grey-box on a Chromecast before committing to all effects. Reduce distant life and batch static scenery if the budget is poor, without removing any of the thirteen.
+5. **Settings and sound:** register the pre-approved settings holder and generated schema, implement each exposed control, and record sound provenance. If audio is not ready, omit the Sound control until it works.
+6. **Review and packaging:** verify on desktop and available Chromecasts; use the [3D Clocks packaging workflow](../howto/cuckoo-clock-village.md#adding-a-village-to-the-3d-clocks-package), including standalone rebuild, capabilities audit, bundle and byte checks. Batch/deploy when requested under that workflow. Coordinator owns complete Chromecast sessions.
+
+Engine code changes beyond the standing settings authorization require a concrete proposal and Will's explicit permission. If an effect cannot be built with existing level mechanisms, simplify it or document the blocker before editing engine code.
+
+## Acceptance
+
+- [ ] Day, dusk and night captures show 10:08 and an unobstructed dial at least 10% of screen height in the performance view; all thirteen and the puffin hatch are visible.
+- [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls.
+- [ ] Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.
+- [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry.
+- [ ] Every setting changes the running scene; verify mute and audio focus if sound ships.
+- [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass.
+
+## Questions for review
+
+1. Is the playful year-round meeting of Yule Lads and puffin right, or should a seasonal mode be designed separately?
+2. Is **Houses** right at a default of 13 (range 0 to 24), with the bays independent of it?
+3. Does the line procession give the thirteen enough personality, or should the show spend more time on smaller groups?
+4. Is **Yule Lads' Cove** a good working name?
