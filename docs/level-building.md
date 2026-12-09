@@ -15,6 +15,7 @@ internals at the bottom. For per-symptom debugging recipes, see
    - [Build & Run](#build--run)
 3. [Authoring conventions](#authoring-conventions)
    - [Materials and Cast1 performance](#materials-and-cast1-performance)
+   - [Keep every actor inside its room, even when hidden](#keep-every-actor-inside-its-room-even-when-hidden)
    - [Blender Viewport Display by Object Type](#blender-viewport-display-by-object-type)
 4. [Engine systems you wire from a level](#engine-systems-you-wire-from-a-level)
    - [Composing actors — sensors + visuals](#composing-actors--sensors--visuals-reach-for-this-before-a-new-class) — prefer composition over new classes; `ActBox` trigger volumes; catalog of live primitives
@@ -112,6 +113,8 @@ Three documents to keep open while building any level. They cover
   (mailbox-write, input-inject, shader hot-reload, script hot-swap,
   DAP breakpoints) are tracked in
   [docs/plans/2026-05-03-debug-bridge-gap-features.md](plans/2026-05-03-debug-bridge-gap-features.md).
+
+For a **cuckoo clock village** or other clock-driven model (a troupe that parades on the interval), start with the [village HOWTO](howto/cuckoo-clock-village.md); its "Read these first" list says which of these documents to read before which step.
 
 For gotchas hit during real level work — coordinate systems, BungeeCam
 target placement, Mesh face-normal rules, `Mobility`+`MovementClass`
@@ -672,6 +675,10 @@ on `Matte Type='Color'` + `Background Color` for the backdrop.
 Authoring scripts (`blender_create_*.py`) should apply the snippet above as a
 last step before saving the .blend, so the `wf_Model Type` settings stay in
 sync with viewport display.
+
+### Keep every actor inside its room, even when hidden
+
+The room's bounds contain **every** actor, including one a script parks out of sight. A director that hides an actor by sending it far away makes the engine abort with no message, and only at the clock times when it does so. Clamp parked positions inside the room and hide the actor another way (visibility mailbox, scale, a spot behind scenery). For any level whose actors a script moves, make the reference model's self-test sample random times across the whole cycle and assert every position, parked ones included, lies inside the room. Full entry, symptoms and fix: [the troubleshooting FAQ](level-design-troubleshooting.md#parked-actor-outside-room).
 
 ### Mesh origin — base (lowest vertex) at local z=0
 

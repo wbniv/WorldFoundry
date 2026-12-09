@@ -145,6 +145,8 @@ The room bbox must strictly contain:
 **Rule:** Set room bbox = bounding box of all scene objects + ~2-unit margin.
 A too-small room causes `fell out of room` crashes when actors drift near the edges.
 
+The rule covers **scripted positions too**: an actor a director parks "off stage" must still be inside the room, or the engine aborts silently at certain clock times. See [the parked-actor entry](#parked-actor-outside-room).
+
 ```python
 # Quick check: for each actor at world pos P,
 # all of these must be true:
@@ -1033,6 +1035,23 @@ if (dt > 0.0f)
 Vector3 pp = po->GetPhysicalAttributes().Position();
 cerror << "pos=(" << pp.X().AsFloat() << "," << pp.Y().AsFloat() << "," << pp.Z().AsFloat() << ") ";
 ```
+
+---
+
+## A scripted or hidden actor outside the room → silent abort, only at certain times {#parked-actor-outside-room}
+
+**Symptom:** The engine exits with no message, no `fell out of room` line and no assert, and only at particular clock times or script phases: a level that runs for minutes, then dies at 10:00:03 every time, or only when a particular figure is "off stage". Looks like a flaky crash; it is not.
+
+**Cause:** The room's containment test applies to **every actor, visible or not**, including one a script has parked out of sight. A director that hides an actor by moving it far away (a caravan whose progress runs far negative before its window opens, a figure sent "off stage", an animal sent below the floor) puts that actor outside the room bounds for exactly the part of the cycle when it is hidden. Nothing is wrong until the clock reaches that part of the cycle. This is the same room-bounds rule as [the room bbox section](#room-bbox--global-bounding-box-of-all-actors), applied to positions a script computes rather than positions the level file authors.
+
+**Fix:**
+1. **Clamp every parked position** inside the room, with the margin the bbox rule gives, and hide the actor another way (visibility mailbox, scale, or a spot behind scenery inside the room). Never use "far away" to mean "hidden".
+2. **Put the bounds in the reference model's self-test.** A level whose director is a pure function of the clock has a Python reference model (`timeline.py` in the clock villages). Its self-test should sample many random times across the whole cycle, including midnight, noon and the seconds around every event, and assert that **every** actor's position, parked ones included, lies strictly inside the room. [Cloudgate Gompa's](../wflevels/monastery_village/timeline.py) and [Yule Lads' Cove's](../wflevels/iceland_cuckoo_village/timeline.py) do; a new level copies the idea, not the numbers.
+3. **Check it against the real engine**, not only the model: the zForth director and the model must agree on every position (see the clock-village HOWTO's VM comparison), so a clamp that exists in one and not the other is caught.
+
+**How to recognise it:** the abort time repeats on every run at the same clock time or phase; moving the clock past it makes the crash go away; printing the actor positions around that time (debug bridge, or a model sample) shows one outside the room box.
+
+Related: the clock-village HOWTO's [pitfalls](howto/cuckoo-clock-village.md#pitfalls-the-engine-does-not-explain).
 
 ---
 

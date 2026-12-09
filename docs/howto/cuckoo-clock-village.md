@@ -4,6 +4,21 @@
 
 **Standards** are required; a plan that departs from one says so and why. **Guidelines** are defaults to change freely. Rows marked **new** are proposals that neither existing village established.
 
+## Read these first
+
+This page is the village-specific layer. It assumes the general level guides below, and a village plan that skips them repeats mistakes they already record (Will, 2026‑12‑09: the room-bounds pitfall "should be in the level guide / FAQ").
+
+| Read | Before | Why |
+|---|---|---|
+| [Level building and engine knowledge](../level-building.md) (start with its "Start here" and "Authoring conventions") | Planning | Actor types, materials and Cast1 performance, mesh origin and winding, lighting, the camera system, and the **room-bounds convention** |
+| [Level design troubleshooting (the FAQ)](../level-design-troubleshooting.md) | Writing the generator, and whenever the engine misbehaves with no message | Room bounds ([parked actors abort silently](../level-design-troubleshooting.md#parked-actor-outside-room)), triangles too small, mesh names over 31 bytes, zForth `and`/`or`, texture and palette traps |
+| [OAS actor types](../2026-05-03-oas-actor-types.md) | Planning the cast and effects | What the engine already has: `Generator`, `Meter`, activation boxes and the rest, so a plan does not invent what exists |
+| [Forth math words](../forth-math-words.md) and [Forth script loading](../forth-script-loading.md) | Writing `forth.py` and the director | The real libm words (`sin-rev`, `atan2-rev`), and how a level's scripts load |
+| [Pack and settings HOWTO](combine-levels-chooser-and-screensaver-launch.md) | Settings, the chooser and packaging | The settings holder, the capabilities asset, the 3D Clocks batch workflow, device testing |
+| [Build HOWTO](rebuild-aquarium-and-clocks.md) | Wiring `build.sh` | Incremental builds, container image and generated outputs |
+
+**Rule for the FAQ:** when a village build finds an engine pitfall that cost time, add it to the [troubleshooting FAQ](../level-design-troubleshooting.md) (and a one-line convention to [level-building.md](../level-building.md) if every level needs it) in the same commit, then link to it from here. This page keeps only a short pointer, so there is one place to fix.
+
 Packaging, settings plumbing and device testing are not repeated here: follow the [pack and settings HOWTO](combine-levels-chooser-and-screensaver-launch.md), including its 3D Clocks batch workflow.
 
 ## The cast
@@ -202,7 +217,7 @@ flowchart LR
 
 ### Pitfalls the engine does not explain
 
-- **Keep every actor inside its room, even when hidden.** An actor the director parks outside the room's bounds (for example a caravan whose "progress" runs far negative before its window) makes the engine abort with no message, and only at the clock times when the director does it. Clamp parked positions, and make the reference model's self-test sample random times and assert every position lies in the room ([Cloudgate Gompa's](../../wflevels/monastery_village/timeline.py) does).
+- **Keep every actor inside its room, even when hidden.** A director that parks an actor outside the room's bounds makes the engine abort with no message, only at the clock times when it does so. Clamp parked positions, and make the reference model's self-test assert every position lies in the room. Full entry in the [troubleshooting FAQ](../level-design-troubleshooting.md#parked-actor-outside-room); [Cloudgate Gompa's](../../wflevels/monastery_village/timeline.py) and [Yule Lads' Cove's](../../wflevels/iceland_cuckoo_village/timeline.py) self-tests do it.
 - **Repeating patterns, not unbounded counters.** Anything that cycles (vultures, smoke, a waterfall's streaks) should use a period that divides 3600 s and `t` (seconds since the hour), not seconds since midnight: a 32-bit float second of the day is only good to 8 ms, which is centimetres of a circling bird. A sawtooth that wraps by exactly one pattern period is not a jump; compare it modulo the period in the VM test.
 - **Frame budget on cast1 (Lantern Bridge's pass).** Draw only the sky layers each moment needs (night alone, day alone, all three only while crossfading), make solid models single-sided, and keep models built from loose flat faces (wings, wheels, leaves) on a double-sided material.
 - **Capture needs an engine that knows your settings type.** Rebuild it with `scripts/in-linux-container.sh scripts/build-wf-game-container.sh` after adding a `<Name>Settings` holder, or the engine stops at "Missing editable descriptors".
