@@ -143,8 +143,11 @@ Never make one actor per flag: on cast1, 240 flag actors cost about 10 ms a fram
 | Camera motion | Journey / Still | Journey | Standard |
 | Show framerate | On / Off | On | Standard: the global sheet |
 | Houses | slider, 0 to about 24 | about half | Standard for every village (Will, 2026‑12‑03) |
+| Seasonal events | On / Off | On | Standard for a village of a real place (Will, 2026‑12‑09) |
 
 **Houses.** Design about 24 house sites from the start and expose the count as a live slider (`TYPEENTRYINT32(Houses,,0,24,13,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,…)`, as the German village does). Sites have a **fixed placement order**: a change adds or removes the next whole house and never reshuffles the rest; doors, lights and any villager homes follow the count. The first sites in the order are the ones the Still view sees. A handful of houses is not a village, and houses in straight rows on straight terraces do not read as one: scatter them organically, with terraces at many heights, bending lanes, several kinds of house each turned to its own lane, and varied set-backs. The troupe's bays are not houses and never depend on the count. Adding the field is a settings-holder change, which is pre-approved.
+
+**Seasonal events.** Expected by default (Will, 2026‑12‑09), and not only December and Christmas: a village that represents an **actual physical place** carries the events that place is known for, drawn from its own calendar by the local date, including its big holidays and festivals (Tide Harbour's Loy Krathong, the German village's Nikolaus and Krampus, a Dutch King's Day, a Chinese water town's Lantern Festival). One **Seasonal events** On/Off setting, default On, lets the date decide; Off shows the plain village. A village of an invented or abstract place (the Moon colony) has no obligation, and says so. Each event is named in the plan with its date window and its source (research and cite the custom; no caricature, no sacred objects used as toys), is a pure function of the local date and clock, and fits the budget. Entry mid-event or a date jump shows the right scene at once.
 
 Weather has a standard shape: **Winter months / On / Off** (or the village’s season), defaulting to the local date, so a snow village snows only in winter unless the setting forces it. Village-specific settings are welcome (Moon Colony plans **Sky: Staged / Real**, for art-directed or true Sun and Earth positions). Counts use sliders. Cues are short, original or licensed; no looped music or speech; system volume and audio focus are respected.
 
@@ -243,4 +246,4 @@ flowchart LR
 
 1. ~~Should the troupe minimum stay at four?~~ Yes, unless a plan has an exceptionally clever or comical reason to depart from it (Will, 2026‑12‑09); see C1.
 2. ~~Should every village have the German dial’s 24-hour labels (`00`–`11` / `12`–`23`)?~~ If Arabic numerals, yes; if Roman (I–XII), keep them and add night-time visual cues (Will, 2026‑12‑09); see D6.
-3. Should seasonal events be expected of each village, or stay optional?
+3. ~~Should seasonal events be expected of each village, or stay optional?~~ Expected by default, and not only December: big holidays and festivals too, for a village of an actual physical place (Will, 2026‑12‑09); see "Seasonal events" under Settings.
