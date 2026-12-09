@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/b26b5e076) | Plan index: rows for the Lantern Bridge water and Dutch village coffeeshop plans |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8bd5d24ec) | Plan: Advent candles with flickering flames, and Candles, Flicker and Time of day settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f7afd1281) | Plan index: Advent camera commit link |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
@@ -112,6 +113,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+b26b5e076	author	Will Norris
+b26b5e076	added	2
+b26b5e076	deleted	0
+b26b5e076	files	1
+b26b5e076	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPTmDuCvsKt53Tizao
 8bd5d24ec	author	Will Norris
 8bd5d24ec	added	1
 8bd5d24ec	deleted	0
