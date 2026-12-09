@@ -68,3 +68,15 @@ def test_the_exported_actor_map_names_every_actor_the_director_writes():
     L = level_modules.load("iceland_cuckoo_village", "layout")
     for i in range(L.MAX_HOUSES):
         assert f"House{i + 1:02}" in data["indices"] and f"Lit{i + 1:02}" in data["indices"]
+
+
+def test_the_dial_says_which_half_of_the_day_it_is():
+    """HOWTO D6: the 00-11 ring before noon, the 12-23 ring after; the swap is a pure function of the hour."""
+    L, tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")
+    am, pm = L.DIAL_CELLS
+    for hour in range(24):
+        cells = tl.frame(hour, 30, 0.0)[1]
+        assert (cells[am], cells[pm]) == ((1, 0) if hour < 12 else (0, 1)), hour
+    assert tl.frame(11, 59, 59.99)[1][am] == 1 and tl.frame(12, 0, 0.0)[1][pm] == 1
+    data = json.loads((LEVEL / "actor-map.json").read_text())
+    assert {"DialAM", "DialPM", "IcelandSkyNight", "IcelandSkyDay", "IcelandSkyWarm"} <= set(data["indices"])

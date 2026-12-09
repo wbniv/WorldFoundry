@@ -115,11 +115,22 @@ def ground(s):
     for cx, w, h in ((-18.0, 14.0, 13.5), (-2.0, 18.0, 15.0), (16.0, 16.0, 13.0)):
         r.prism_xz([(cx - w / 2, L.RIDGE_H - 0.1), (cx + w / 2, L.RIDGE_H - 0.1), (cx + w * 0.1, h), (cx - w * 0.15, h)],
                    23.0, 26.5, 'ridge')
-    # the waterfall off the ridge and the stream to the cove
+    # basalt columns stand along the cliff's foot (hexagonal, of varied heights), leaving the waterfall clear
+    x = L.ROOM[0] + 1.5
+    k = 0
+    while x < L.ROOM[3] - 1.5:
+        if abs(x - L.FALL['x']) > L.FALL['w'] / 2 + 0.6:
+            h = L.RIDGE_H - 0.4 - 2.6 * ((k * 0.618) % 1.0) ** 2
+            column(r, x, L.RIDGE_Y - 0.35 - 0.12 * (k % 3), L.ground_z(x, L.RIDGE_Y - 0.4) - 0.3, h, 0.5, 'basalt', 6)
+        x += 0.95
+        k += 1
+    # the waterfall off the ridge, its plunge pool and the stream to the cove
     f = s.mesh('Water')
     fx, fy, fw = L.FALL['x'], L.RIDGE_Y - 0.04, L.FALL['w']
     f.face([(fx - fw / 2, fy, L.ground_z(fx, fy) + 0.02), (fx + fw / 2, fy, L.ground_z(fx, fy) + 0.02),
             (fx + fw / 2, fy, L.RIDGE_H + 0.02), (fx - fw / 2, fy, L.RIDGE_H + 0.02)], 'foam')
+    pz = L.ground_z(fx, fy - 1.0) + 0.05                       # the plunge pool's foam
+    f.face([(fx - 1.4, fy - 1.9, pz), (fx + 1.4, fy - 1.9, pz), (fx + 1.4, fy - 0.1, pz), (fx - 1.4, fy - 0.1, pz)], 'foam')
     for (ax, ay), (bx, by) in zip(L.STREAM, L.STREAM[1:]):
         d = math.hypot(bx - ax, by - ay)
         ox, oy = -(by - ay) / d * 0.45, (bx - ax) / d * 0.45
@@ -133,9 +144,9 @@ def ground(s):
     lx, ly = L.LEDGE
     for dx, dy, h in ((0, 0, 2.4), (0.9, 0.3, 1.8), (-0.8, 0.5, 1.5), (0.3, -0.8, 2.0)):
         column(rock, lx + dx, ly + dy, -1.0, h, 0.55, 'basalt', 6)
-    for k in range(5):                                       # the distant mechanical puffins (placeholders)
-        px, py = lx - 0.6 + 0.3 * k, ly - 0.2 + 0.1 * (k % 2)
-        box(rock, px - 0.07, py - 0.07, 2.4, px + 0.07, py + 0.07, 2.62, 'black')
+    for dx, dy, h in ((-1.6, -0.6, 1.1), (1.5, -0.9, 0.9), (-1.2, 1.2, 1.2), (1.6, 0.9, 0.7), (0.0, 1.5, 1.0)):
+        column(rock, lx + dx, ly + dy, -1.0, h, 0.45, 'basalt', 6)
+    box(rock, lx - 0.9, ly - 0.55, 2.38, lx + 0.9, ly + 0.55, 2.46, 'grass')        # the ledge the birds stand on
 
 
 def bank(s):
@@ -178,11 +189,17 @@ def gable(s):
     dial = s.mesh('Dial')
     dial.disc_y(d['x'], d['z'], d['r'] + 0.14, d['y'] + 0.02, 'gold', 32)
     dial.disc_y(d['x'], d['z'], d['r'], d['y'], 'dial', 32)
-    for i in range(12):
-        a = TAU * i / 12
-        r = d['r'] * 0.84
-        size = 0.13 if i % 3 == 0 else 0.08
-        dial.disc_y(d['x'] + r * math.sin(a), d['z'] + r * math.cos(a), size, d['y'] - 0.02, 'dark', 8)
+    for i in range(60):                                        # minute ticks round the rim
+        a = TAU * i / 60
+        r0, r1 = d['r'] * (0.90 if i % 5 else 0.86), d['r'] * 0.96
+        bar(dial, (d['x'] + r0 * math.sin(a), d['y'] - 0.02, d['z'] + r0 * math.cos(a)),
+            (d['x'] + r1 * math.sin(a), d['y'] - 0.02, d['z'] + r1 * math.cos(a)), 0.05 if i % 5 else 0.08, 'dark')
+    for ring, late in zip(('DialAM', 'DialPM'), (False, True)):  # 00-11 or 12-23: one ring shown at a time (D6)
+        labels = s.mesh(ring, (0.0, 0.0, 0.0), L.DIAL_CELLS[1 if late else 0])
+        for i in range(12):
+            a = TAU * i / 12
+            digits(labels, f'{i + (12 if late else 0):02d}', d['x'] + L.DIAL_LABEL_R * math.sin(a), d['y'] - 0.03,
+                   d['z'] + L.DIAL_LABEL_R * math.cos(a), L.DIAL_DIGIT_H)
     dial.disc_y(d['x'], d['z'], 0.1, d['y'] - 0.1, 'gold', 10)
     for name, length, width, dy in (('hour_hand', 0.57 * d['r'], 0.18, -0.04), ('minute_hand', 0.81 * d['r'], 0.11, -0.07)):
         m = s.mesh(name, (d['x'], d['y'], d['z']))
@@ -193,52 +210,117 @@ def gable(s):
     box(hatch, -h['w'] / 2, -0.06, -h['h'], h['w'] / 2, 0.0, 0.0, 'gate')
     box(hatch, -0.06, -0.1, -h['h'] * 0.6, 0.06, -0.06, -h['h'] * 0.45, 'gold')
     # the puffin: black back, white front, orange beak and feet; origin at its feet, facing the camera
-    p = s.mesh('Puffin', (h['x'], L.PUFFIN_HIDDEN_Y, L.SHELF_Z))
-    box(p, -0.08, -0.02, 0.0, -0.02, 0.06, 0.05, 'orange')
-    box(p, 0.02, -0.02, 0.0, 0.08, 0.06, 0.05, 'orange')
-    box(p, -0.15, -0.12, 0.05, 0.15, 0.16, 0.42, 'black')
-    box(p, -0.11, -0.15, 0.08, 0.11, -0.11, 0.36, 'white')
-    box(p, -0.12, -0.12, 0.42, 0.12, 0.12, 0.64, 'black')
-    box(p, -0.1, -0.135, 0.46, 0.1, -0.11, 0.6, 'white')
-    p.prism_xz([(-0.06, 0.47), (0.06, 0.47), (0.04, 0.6), (-0.04, 0.6)], -0.3, -0.12, 'orange')
+    puffin(s.mesh('Puffin', (h['x'], L.PUFFIN_HIDDEN_Y, L.SHELF_Z)), L.PUFFIN_SCALE)
+
+
+SEVEN = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgecd', '7': 'abc',
+         '8': 'abcdefg', '9': 'abfgcd'}
+
+
+def digits(m, text, cx, y, cz, h):
+    """Upright seven-segment digits facing -y, centred on (cx, cz), h tall (the German village's 24-hour labels)."""
+    w, t = h * 0.5, h * 0.14
+    strokes = {'a': ((-w / 2, h / 2), (w / 2, h / 2)), 'b': ((w / 2, h / 2), (w / 2, 0)), 'c': ((w / 2, 0), (w / 2, -h / 2)),
+               'd': ((-w / 2, -h / 2), (w / 2, -h / 2)), 'e': ((-w / 2, 0), (-w / 2, -h / 2)),
+               'f': ((-w / 2, h / 2), (-w / 2, 0)), 'g': ((-w / 2, 0), (w / 2, 0))}
+    gap = w + t * 1.8
+    for j, ch in enumerate(text):
+        x = cx + (j - (len(text) - 1) / 2) * gap
+        for seg in SEVEN[ch]:
+            (x1, z1), (x2, z2) = strokes[seg]
+            box(m, x + min(x1, x2) - t / 2, y - 0.01, cz + min(z1, z2) - t / 2, x + max(x1, x2) + t / 2, y, cz + max(z1, z2) + t / 2,
+                'dark')
+
+
+def puffin(p, scale):
+    """A puffin about its feet, facing -y: black back and crown, white face and front, a striped orange beak."""
+    box(p, -0.09, -0.04, 0.0, -0.02, 0.07, 0.05, 'orange')
+    box(p, 0.02, -0.04, 0.0, 0.09, 0.07, 0.05, 'orange')
+    box(p, -0.15, -0.12, 0.05, 0.15, 0.17, 0.42, 'black')
+    box(p, -0.12, -0.155, 0.07, 0.12, -0.11, 0.37, 'white')
+    for sx in (-1, 1):                                                     # folded wings
+        box(p, sx * 0.15, -0.06, 0.12, sx * 0.18, 0.15, 0.38, 'black')
+    box(p, -0.12, -0.12, 0.42, 0.12, 0.13, 0.64, 'black')
+    box(p, -0.11, -0.14, 0.45, 0.11, -0.11, 0.6, 'white')
+    for sx in (-1, 1):                                                     # eyes
+        box(p, sx * 0.07 - 0.02, -0.15, 0.55, sx * 0.07 + 0.02, -0.135, 0.58, 'black')
+    p.prism_xz([(-0.06, 0.46), (0.06, 0.46), (0.045, 0.62), (-0.045, 0.62)], -0.32, -0.12, 'orange')
+    p.prism_xz([(-0.062, 0.52), (0.062, 0.52), (0.058, 0.55), (-0.058, 0.55)], -0.24, -0.2, 'gold')
+    p.vertices[:] = [tuple(c * scale for c in v) for v in p.vertices]
 
 
 # ---- the lads ---------------------------------------------------------------------------------------------------------------
+# Each lad's own build, so the thirteen differ in silhouette as well as colour: leg length as a share of his height,
+# shoulder width against the girth, belly, beard, and a feature or two (plan "Thirteen performers").
+BUILD = {
+    1: dict(leg=0.44, shoulders=0.9, beard='long'),           # Sheep-Cote Clod: stiff long legs
+    2: dict(leg=0.34, shoulders=1.0, beard='short'),
+    3: dict(leg=0.22, shoulders=1.15, beard='long'),          # Stubby: short and broad
+    4: dict(leg=0.38, shoulders=0.85, beard='point'),         # Spoon Licker: thin and tall
+    5: dict(leg=0.30, shoulders=1.0, belly=0.26, beard='short'),   # Pot Licker: a belly like his pot
+    6: dict(leg=0.33, shoulders=1.0, beard='long'),
+    7: dict(leg=0.34, shoulders=1.25, beard='short'),         # Door Slammer: broad shoulders
+    8: dict(leg=0.28, shoulders=1.05, belly=0.3, beard='long'),    # Skyr Gobbler: round
+    9: dict(leg=0.36, shoulders=0.95, beard='point'),
+    10: dict(leg=0.35, shoulders=1.0, beard='short', eyes=True),   # Window Peeper: big round eyes
+    11: dict(leg=0.36, shoulders=0.95, beard='long', nose=True),   # Door Sniffer: long nose
+    12: dict(leg=0.33, shoulders=1.0, beard='point', hunch=True),  # Meat Hook: hunched
+    13: dict(leg=0.34, shoulders=1.0, beard='long'),
+}
+
+
 def lad_body(m, cast):
-    """A grey-box figure, facing -y with its feet at the origin: legs, robe, head and the lad's own hat."""
+    """A figure at unit size, facing -y with its feet at the origin: boots, legs, robe with hem and belt, shoulders and
+    arms, head with nose, eyes and beard, and the lad's own hat. lads() scales it to CAST_SCALE."""
     h, g = cast['height'], cast['girth']
-    leg = h * 0.32
+    build = BUILD[cast['n']]
+    leg = h * build['leg']
     robe, trim = cast['robe'], cast['trim']
     for sx in (-1, 1):
-        box(m, sx * g * 0.55 - 0.06, -0.07, 0.0, sx * g * 0.55 + 0.06, 0.07, leg, 'dark')
+        box(m, sx * g * 0.5 - 0.055, -0.06, 0.07, sx * g * 0.5 + 0.055, 0.06, leg, 'oat' if cast['n'] == 1 else 'dark')
+        box(m, sx * g * 0.5 - 0.075, -0.13, 0.0, sx * g * 0.5 + 0.075, 0.08, 0.08, 'black')          # boots
     top = h - 0.3
-    box(m, -g, -g * 0.7, leg, g, g * 0.7, top, robe)
-    box(m, -g - 0.02, -g * 0.7 - 0.02, leg, g + 0.02, g * 0.7 + 0.02, leg + 0.1, trim)   # the hem
-    box(m, -0.13, -0.13, top, 0.13, 0.13, top + 0.26, 'skin')
-    box(m, -0.11, -0.16, top - 0.1, 0.11, -0.12, top + 0.06, 'wool')                       # the beard
-    for sx in (-1, 1):                                                                     # the arms
-        box(m, sx * (g + 0.02), -0.08, top - 0.45, sx * (g + 0.12), 0.08, top - 0.02, robe)
+    sh = g * build['shoulders']
+    m.prism_xz([(-g * 1.08, leg), (g * 1.08, leg), (sh, top), (-sh, top)], -g * 0.7, g * 0.7, robe)   # the robe, flaring
+    box(m, -g * 1.1, -g * 0.74, leg, g * 1.1, g * 0.74, leg + 0.09, trim)                            # the hem
+    waist = leg + (top - leg) * 0.45
+    box(m, -g * 1.0, -g * 0.73, waist, g * 1.0, g * 0.73, waist + 0.06, 'dark')                       # the belt
+    if build.get('belly'):
+        m.sphere((0.0, -g * 0.55, waist + 0.02), build['belly'], robe, segments=8, rings=5)
+    hunch = 0.06 if build.get('hunch') else 0.0
+    for sx in (-1, 1):                                                                             # arms
+        box(m, sx * (sh + 0.01), -0.08 - hunch, top - 0.47, sx * (sh + 0.12), 0.08 - hunch, top - 0.02, robe)
+        box(m, sx * (sh + 0.01), -0.1 - hunch, top - 0.55, sx * (sh + 0.12), 0.06 - hunch, top - 0.46, 'skin')
+    hy = -hunch * 1.5
+    box(m, -0.14, hy - 0.13, top, 0.14, hy + 0.13, top + 0.27, 'skin')                              # head
+    box(m, -0.03, hy - 0.2 if not build.get('nose') else hy - 0.42, top + 0.11, 0.03, hy - 0.12, top + 0.17, 'skin')  # nose
+    for sx in (-1, 1):
+        big = 0.035 if build.get('eyes') else 0.02
+        box(m, sx * 0.065 - big, hy - 0.14, top + 0.17 - big / 2, sx * 0.065 + big, hy - 0.125, top + 0.17 + big, 'black')
+    beard = build['beard']
+    drop = {'long': 0.26, 'short': 0.1, 'point': 0.18}[beard]
+    box(m, -0.12, hy - 0.17, top - drop + 0.1, 0.12, hy - 0.11, top + 0.09, 'wool')
+    if beard == 'point':
+        m.prism_xz([(-0.06, top - drop + 0.1), (0.06, top - drop + 0.1), (0.0, top - drop - 0.05)], hy - 0.17, hy - 0.11, 'wool')
     hat = cast['hat']
-    z = top + 0.26
+    z = top + 0.27
     if hat == 'hood':
-        box(m, -0.16, -0.12, top + 0.1, 0.16, 0.17, z + 0.06, trim)
-        m.prism_xz([(-0.16, z + 0.06), (0.16, z + 0.06), (0.0, z + 0.3)], -0.05, 0.17, trim)
+        box(m, -0.17, hy - 0.12, top + 0.08, 0.17, hy + 0.18, z + 0.06, trim)
+        m.prism_xz([(-0.17, z + 0.06), (0.17, z + 0.06), (0.04, z + 0.34)], hy - 0.04, hy + 0.18, trim)
     elif hat == 'cone':
-        m.prism_xz([(-0.16, z), (0.16, z), (0.0, z + 0.42)], -0.14, 0.14, trim)
+        m.prism_xz([(-0.17, z), (0.17, z), (0.02, z + 0.48)], hy - 0.15, hy + 0.15, trim)
     elif hat == 'pom':
-        box(m, -0.15, -0.15, z, 0.15, 0.15, z + 0.12, trim)
-        box(m, -0.07, -0.07, z + 0.12, 0.07, 0.07, z + 0.24, 'wool')
+        box(m, -0.16, hy - 0.16, z, 0.16, hy + 0.16, z + 0.14, trim)
+        m.sphere((0.0, hy, z + 0.22), 0.09, 'wool', segments=6, rings=4)
     elif hat == 'cap':
-        box(m, -0.15, -0.15, z, 0.15, 0.15, z + 0.08, trim)
-        box(m, -0.12, -0.3, z, 0.12, -0.15, z + 0.03, trim)
-    else:                                                                                  # flat, broad-brimmed
-        box(m, -0.3, -0.3, z, 0.3, 0.3, z + 0.04, trim)
-        box(m, -0.14, -0.14, z + 0.04, 0.14, 0.14, z + 0.16, trim)
-    if cast['n'] == 11:                                                                    # Door Sniffer's long nose
-        box(m, -0.04, -0.42, top + 0.12, 0.04, -0.13, top + 0.18, 'skin')
-    if cast['n'] == 6:                                                                     # Bowl Licker's bowl
+        box(m, -0.16, hy - 0.16, z, 0.16, hy + 0.16, z + 0.09, trim)
+        box(m, -0.13, hy - 0.32, z, 0.13, hy - 0.16, z + 0.03, trim)
+    else:                                                                                          # flat, broad-brimmed
+        box(m, -0.32, hy - 0.32, z, 0.32, hy + 0.32, z + 0.04, trim)
+        box(m, -0.15, hy - 0.15, z + 0.04, 0.15, hy + 0.15, z + 0.18, trim)
+    if cast['n'] == 6:                                                                             # Bowl Licker's bowl
         m.column_z(0.0, -0.45, 0.72, 0.92, 0.2, 'wood', 10)
-    if cast['n'] == 8:                                                                     # Skyr Gobbler's tub
+    if cast['n'] == 8:                                                                             # Skyr Gobbler's tub
         m.column_z(0.0, -0.5, 0.45, 0.8, 0.28, 'wool', 10)
 
 
@@ -297,9 +379,11 @@ def lads(s, rest):
     for k, cast in enumerate(L.CAST):
         num = k + 1
         body = s.mesh(f'Lad{num}', tuple(rest[f'Lad{num}', a] for a in 'xyz'))
-        lad_body(body, cast)
+        lad_body(body, cast['unit'])
         prop = s.mesh(f'Prop{num}', tuple(rest[f'Prop{num}', a] for a in 'xyz'))
         lad_prop(prop, cast['prop'])
+        for m in (body, prop):                       # modelled at unit size, shown at CAST_SCALE (decision 6)
+            m.vertices[:] = [tuple(c * L.CAST_SCALE for c in v) for v in m.vertices]
         for side, (hx, hy), sgn in (('L', L.HINGES[k][0], 1), ('R', L.HINGES[k][1], -1)):
             gate = s.mesh(f'Gate{side}{num}', (hx, hy, 0.0))
             box(gate, 0.0, -0.05, 0.05, sgn * L.GATE_LEAF, 0.0, L.GATE_H, 'gate')
@@ -307,36 +391,72 @@ def lads(s, rest):
 
 
 # ---- houses: 24 sites, each its own actor so the Houses count can hide it -----------------------------------------------
-def house(m, lit, w, d, h, kind):
-    """One house about its centre, its front (the gables) toward -y in its own frame."""
+def window(m, lit, x, z, w, hgt, y, sill=False):
+    """A dark window pane in the house, its glow (shown after dusk) a hair in front, a white frame around it."""
+    box(m, x - w / 2, y - 0.03, z, x + w / 2, y + 0.01, z + hgt, 'window')
+    box(lit, x - w / 2 + 0.03, y - 0.05, z + 0.03, x + w / 2 - 0.03, y - 0.03, z + hgt - 0.03, 'glow')
+    box(m, x - w / 2 - 0.06, y - 0.05, z - 0.08, x + w / 2 + 0.06, y - 0.02, z, 'white')
+    if sill:                                                   # a shoe on the sill: the present-day gift custom
+        box(m, x - 0.12, y - 0.2, z - 0.05, x + 0.08, y - 0.05, z + 0.06, 'black')
+
+
+def chimney(m, x, y, z0, top):
+    box(m, x - 0.18, y - 0.18, z0, x + 0.18, y + 0.18, top, 'basalt')
+    box(m, x - 0.22, y - 0.22, top - 0.08, x + 0.22, y + 0.22, top, 'dark')
+
+
+def house(m, lit, w, d, h, kind, index):
+    """One house about its centre, its front (the gables) toward -y in its own frame. Farms are three gabled ranges
+    with timber fronts and turf walls and roofs; huts one gable; fish sheds open slatted racks with fish hanging; the
+    church tarred timber with a white-trimmed tower. layout.chimney gives the same chimney tops for the smoke."""
     hw, hd = w / 2, d / 2
-    if kind == 'farm':                                         # three gabled ranges side by side
+    if kind == 'farm':
         part = w / 3
         for i in range(3):
             xa = -hw + part * i
-            gable_prism(m, xa + 0.05, xa + part - 0.05, -hd, hd, h * 0.55, h, 'tar' if i != 1 else 'wall')
+            mid = xa + part / 2
+            gable_prism(m, xa + 0.05, xa + part - 0.05, -hd, hd, h * 0.55, h, 'tar' if i != 1 else 'gable')
             roof(m, xa + 0.05, xa + part - 0.05, -hd, hd, h * 0.55, h, 'turf', over=0.15, thick=0.25)
-            box(lit, xa + part / 2 - 0.25, -hd - 0.04, h * 0.35, xa + part / 2 + 0.25, -hd + 0.01, h * 0.5, 'glow')
+            for sx in (-1, 1):                                 # white bargeboards up the gable
+                bar(m, (mid + sx * (part / 2 - 0.05), -hd - 0.06, h * 0.55), (mid, -hd - 0.06, h + 0.05), 0.08, 'white')
+            if i == 1:
+                box(m, mid - 0.3, -hd - 0.04, 0.0, mid + 0.3, -hd + 0.01, h * 0.42, 'timber')   # the door
+            window(m, lit, mid, h * 0.58, 0.42, 0.36, -hd, sill=(i == 0 and index == 0))
         box(m, -hw - 0.3, -hd + 0.3, 0.0, hw + 0.3, hd + 0.3, h * 0.42, 'turf')   # the turf walls
+        chimney(m, 0.0, d * 0.2, h * 0.7, h + 0.55)
     elif kind == 'church':
-        gable_prism(m, -hw, hw, -hd, hd, h * 0.7, h * 1.05, 'church')
+        gable_prism(m, -hw, hw, -hd, hd, h * 0.7, h * 1.05, 'tar')
         roof(m, -hw, hw, -hd, hd, h * 0.7, h * 1.05, 'tar', over=0.12, thick=0.15)
-        box(m, -0.45, -hd - 0.9, 0.0, 0.45, -hd, h * 1.1, 'church')
-        m.prism_xz([(-0.5, h * 1.1), (0.5, h * 1.1), (0.0, h * 1.6)], -hd - 0.95, -hd + 0.05, 'tar')
-        box(lit, -0.3, -hd - 0.04, h * 0.3, 0.3, -hd + 0.01, h * 0.55, 'glow')
-    elif kind == 'shed':                                       # a fish-drying shed: open slats under a roof
+        box(m, -0.45, -hd - 0.9, 0.0, 0.45, -hd, h * 1.1, 'tar')
+        m.prism_xz([(-0.5, h * 1.1), (0.5, h * 1.1), (0.0, h * 1.65)], -hd - 0.95, -hd + 0.05, 'tar')
+        box(m, -0.3, -hd - 0.94, 0.0, 0.3, -hd - 0.9, h * 0.55, 'white')                  # the door
+        for x in (-hw, hw):                                    # white corner boards
+            box(m, x - 0.06, -hd - 0.06, 0.0, x + 0.06, -hd + 0.06, h * 0.7, 'white')
+        window(m, lit, 0.0, h * 0.75, 0.3, 0.4, -hd - 0.9)
+        for y in (-hd * 0.4, hd * 0.4):
+            for x in (-hw, hw):
+                box(lit, x - 0.04, y - 0.18, h * 0.35, x + 0.04, y + 0.18, h * 0.6, 'glow')
+    elif kind == 'shed':                                       # a fish-drying rack (hjallur): open slats under a roof
         for x in (-hw, hw - 0.15):
             for y in (-hd, hd - 0.15):
                 box(m, x, y, 0.0, x + 0.15, y + 0.15, h * 0.7, 'wood')
-        for i in range(5):
-            box(m, -hw, -hd + d * i / 5, h * 0.55, hw, -hd + d * i / 5 + 0.08, h * 0.6, 'wood')
+        for i in range(6):
+            box(m, -hw, -hd + d * i / 6, h * 0.45, hw, -hd + d * i / 6 + 0.07, h * 0.5, 'wood')
+        for i in range(5):                                     # the fish, hanging in rows
+            for j in range(3):
+                x, y = -hw + 0.4 + (w - 0.8) * i / 4, -hd + 0.4 + (d - 0.8) * j / 2
+                box(m, x - 0.05, y - 0.02, h * 0.18, x + 0.05, y + 0.02, h * 0.45, 'oat')
         m.prism_xz([(-hw - 0.1, h * 0.7), (hw + 0.1, h * 0.7), (0.0, h)], -hd - 0.1, hd + 0.1, 'tar')
-        box(lit, -0.2, -hd - 0.02, h * 0.3, 0.2, -hd + 0.02, h * 0.4, 'glow')
+        box(lit, -0.15, -hd - 0.02, h * 0.55, 0.15, -hd + 0.02, h * 0.65, 'glow')   # a lantern under the eave
     else:                                                      # hut
         gable_prism(m, -hw, hw, -hd, hd, h * 0.6, h, 'wall')
         roof(m, -hw, hw, -hd, hd, h * 0.6, h, 'turf', over=0.2, thick=0.28)
+        for sx in (-1, 1):
+            bar(m, (sx * hw, -hd - 0.06, h * 0.6), (0.0, -hd - 0.06, h + 0.05), 0.08, 'white')
         box(m, -0.3, -hd - 0.04, 0.0, 0.3, -hd + 0.01, h * 0.45, 'timber')                 # the door
-        box(lit, hw * 0.45 - 0.2, -hd - 0.04, h * 0.25, hw * 0.45 + 0.2, -hd + 0.01, h * 0.45, 'glow')
+        window(m, lit, hw * 0.5, h * 0.25, 0.36, 0.32, -hd)
+        window(m, lit, 0.0, h * 0.62, 0.3, 0.26, -hd)
+        chimney(m, 0.0, d * 0.25, h * 0.7, h + 0.45)
     box(m, -hw - 0.1, -hd - 0.1, -1.2, hw + 0.1, hd + 0.1, 0.02, 'basalt')               # the footing, into the slope
 
 
@@ -345,9 +465,14 @@ def houses(s):
         at = (cx, cy, L.ground_z(cx, cy))
         m = s.mesh(f'House{i + 1:02}', at, L.HOUSE_CELL0 + i)
         lit = s.mesh(f'Lit{i + 1:02}', at, L.LIT_CELL0 + i)
-        house(m, lit, w, d, h, kind)
+        house(m, lit, w, d, h, kind, i)
         for mesh in (m, lit):
             mesh.vertices[:] = [turn(v, deg / 360.0) for v in mesh.vertices]
+        top = L.chimney(i)
+        if top:                                                # its smoke, shown with the house
+            smoke = s.mesh(f'Smoke{i + 1:02}', top, L.HOUSE_CELL0 + i)
+            for z, r in ((0.35, 0.24), (0.95, 0.36), (1.7, 0.46)):
+                smoke.sphere((0.12 * z, 0.0, z), r, 'smoke', segments=7, rings=5)
 
 
 # ---- the shore ------------------------------------------------------------------------------------------------------------
@@ -359,35 +484,73 @@ def shore(s, rest):
     for y in range(int(jt['y0']), int(jt['y1']) + 1, 2):
         for x in (x0 + 0.1, x1 - 0.25):
             box(j, x, y, -1.6, x + 0.15, y + 0.15, L.JETTY_Z - 0.1, 'timber')
+    for x, y in LAMPS:                                         # lamp posts by the lane's ends and the jetty head
+        column(j, x, y, L.ground_z(x, y) - 0.2, L.ground_z(x, y) + 2.3, 0.06, 'dark', 6)
+        box(j, x - 0.2, y - 0.2, L.ground_z(x, y) + 2.3, x + 0.2, y + 0.2, L.ground_z(x, y) + 2.36, 'dark')
+    glow = s.mesh('LampGlow', (0.0, 0.0, 0.0), L.LAMP_CELL)
+    for x, y in LAMPS:
+        box(glow, x - 0.14, y - 0.14, L.ground_z(x, y) + 2.0, x + 0.14, y + 0.14, L.ground_z(x, y) + 2.3, 'glow')
     b = s.mesh('Boat', (L.BOAT[0], L.BOAT[1], rest['Boat', 'z']))
     box(b, -0.7, -1.6, -0.2, 0.7, 1.4, 0.35, 'boat')
-    b.prism_xz([(-0.7, -0.2), (0.7, -0.2), (0.7, 0.35), (-0.7, 0.35)], 1.4, 1.41, 'boat')
+    b.prism_xz([(-0.7, -0.2), (0.7, -0.2), (0.0, 0.35)], 1.4, 2.1, 'boat')               # the bow
+    box(b, -0.72, -1.62, 0.3, 0.72, 1.42, 0.38, 'white')                                 # the gunwale stripe
     box(b, -0.55, -1.45, 0.2, 0.55, 1.25, 0.36, 'wood')
-    column(b, 0, -0.3, 0.3, 2.8, 0.05, 'wood', 6)
+    box(b, -0.45, -1.2, 0.36, 0.45, -0.3, 1.05, 'white')                                 # the wheelhouse
+    box(b, -0.5, -1.25, 1.05, 0.5, -0.25, 1.12, 'boat')
+    column(b, 0, 0.4, 0.3, 2.8, 0.05, 'wood', 6)
 
 
-def sky(s):
-    """A plain sky box inside the room (the grey-box's stand-in for the skydome, plan build step 4), faces inward."""
-    m = s.mesh('SkyBox')
-    x0, y0, z0, x1, y1, z1 = (c + (0.6 if i < 3 else -0.6) for i, c in enumerate(L.ROOM))
-    m.box((x0, y0, z0), (x1, y1, z1), 'skyblue')
-    m.faces[:] = [tuple(reversed(f)) for f in m.faces]
+LAMPS = [(-22.6, -2.8), (21.0, -6.6), (6.6, -8.4), (8.4, -8.4)]
+
+
+def life(s, rest):
+    """The moving scenery between shows: foam lines, the waterfall's streaks, grass groups, the ledge's mechanical
+    puffins. (Smoke is with the houses, the boat with the shore.)"""
+    for i in range(L.WAVES_N):
+        wv = s.mesh(f'Wave{i}', (0.0, rest[f'Wave{i}', 'y'], rest[f'Wave{i}', 'z']))
+        x = L.ROOM[0] + 2.0 + i * 1.3
+        k = 0
+        while x < L.ROOM[3] - 2.0:
+            length = 1.0 + 2.4 * ((k * 0.618 + i * 0.3) % 1.0)
+            off = 0.25 * (((k * 0.37 + i * 0.5) % 1.0) - 0.5)
+            wv.face([(x, off - 0.05, 0.0), (x + length, off - 0.07, 0.0), (x + length, off + 0.05, 0.0),
+                     (x, off + 0.07, 0.0)], 'foam')
+            x += length + 0.6 + 1.6 * ((k * 0.414) % 1.0)
+            k += 1
+    fs = s.mesh('FallStreaks', (L.FALL['x'], L.RIDGE_Y - 0.12, rest['FallStreaks', 'z']))
+    for k in range(10):
+        z = -k * L.FALL_STEP
+        for x0 in (-0.85, -0.25, 0.35):
+            fs.face([(x0, 0.0, z - 0.3), (x0 + 0.45, 0.0, z - 0.3), (x0 + 0.45, 0.0, z), (x0, 0.0, z)], 'white')
+    for i, (gx, gy) in enumerate(L.GRASS):
+        g = s.mesh(f'Grass{i}', (gx, gy, L.ground_z(gx, gy)))
+        for j in range(7):
+            a = TAU * (j / 7 + 0.1 * i)
+            r, hgt = 0.35 + 0.1 * (j % 3), 0.55 + 0.18 * ((j * 3) % 4)
+            bx, by = r * math.cos(a) * 0.4, r * math.sin(a) * 0.4
+            g.face([(bx - 0.06 * math.sin(a), by + 0.06 * math.cos(a), 0.0),
+                    (bx + 0.06 * math.sin(a), by - 0.06 * math.cos(a), 0.0),
+                    (bx * 2.2, by * 2.2, hgt)], 'grass' if j % 2 else 'turf')
+    lx, ly = L.LEDGE
+    for i in range(L.LEDGE_BIRDS):
+        puffin(s.mesh(f'LedgePuffin{i}', (lx - 0.6 + 0.3 * i, ly - 0.15 + 0.12 * (i % 2), 2.46)), 0.75)
 
 
 def build():
     rest, _ = tl.frame(10, 8, 0)
     s = Scene()
-    sky(s)
     ground(s)
     bank(s)
     gable(s)
     lads(s, rest)
     houses(s)
     shore(s, rest)
+    life(s, rest)
     return s
 
 
-MOVERS = ('Lad', 'Prop', 'Gate', 'Hatch', 'Puffin', 'minute_hand', 'hour_hand', 'Lit')
+MOVERS = ('Lad', 'Prop', 'Gate', 'Hatch', 'Puffin', 'minute_hand', 'hour_hand', 'Lit', 'Wave', 'FallStreaks', 'Grass',
+          'LedgePuffin', 'Smoke', 'LampGlow')
 
 
 if __name__ == '__main__':

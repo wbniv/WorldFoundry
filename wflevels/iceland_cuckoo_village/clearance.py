@@ -22,7 +22,8 @@ STATIC_MOVERS = ('Boat', 'Sea')               # moving, but only by centimetres:
 def triangles(models):
     tris = []
     for name, (mesh, origin, _) in models.items():
-        if name.startswith(('Lad', 'Prop', 'Gate', 'Hatch', 'Puffin', 'minute_hand', 'hour_hand', 'Lit', 'Dial')):
+        if name.startswith(('Lad', 'Prop', 'Gate', 'Hatch', 'Puffin', 'minute_hand', 'hour_hand', 'Lit', 'Dial', 'Wave',
+                            'FallStreaks')):
             continue
         pts = [tuple(a + b for a, b in zip(p, origin)) for p in mesh.vertices]
         for face in mesh.faces:
@@ -85,7 +86,7 @@ def frame_axes(eye, look):
 
 def check(models, verbose=True):
     world = World(models)
-    nearest, samples, bad = float('inf'), 0, {}
+    nearest, samples, bad, dome = float('inf'), 0, {}, 0.0
     half = math.tan(math.radians(L.FOV_V / 2))
     for leg in range(len(L.JOURNEY)):
         co = tl.coefficients(leg)
@@ -96,6 +97,11 @@ def check(models, verbose=True):
             f, r, up = frame_axes(eye, pose[3:])
             distance = world.nearest(eye)
             nearest = min(nearest, distance)
+            sky = L.SKY
+            inside = (eye[0] ** 2 + eye[1] ** 2) / sky['radius'] ** 2 + ((eye[2] - sky['centre_z']) / sky['height']) ** 2
+            dome = max(dome, inside)
+            if inside > 0.8:                                  # well inside the dome, so its far side is never close
+                bad.setdefault(leg, []).append((round(u, 3), tuple(round(c, 2) for c in eye), f'dome {inside:.2f}'))
             if distance < EYE_CLEAR:
                 bad.setdefault(leg, []).append((round(u, 3), tuple(round(c, 2) for c in eye), f'eye {distance:.2f} m'))
                 continue
@@ -133,11 +139,11 @@ def check(models, verbose=True):
     if hidden:
         raise ValueError(f'the front view does not see: {hidden}')
     report = {'eye_min': nearest, 'near_plane_samples': samples, 'front_targets': len(targets),
-              'triangles': len(world.a)}
+              'triangles': len(world.a), 'dome': dome}
     if verbose:
         print(f'Journey clearance: {nearest:.2f} m minimum eye distance; {samples} near-plane samples clear; '
               f'the front view sees all {len(targets)} targets (dial, hatch, puffin, 13 lads, 13 marks); '
-              f'{len(world.a)} static triangles')
+              f'{len(world.a)} static triangles; the route stays within {math.sqrt(dome) * 100:.0f} % of the skydome\'s radius')
     return report
 
 

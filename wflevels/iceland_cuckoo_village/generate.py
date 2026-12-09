@@ -3,7 +3,7 @@
     blender --background --python-exit-code 1 --python wflevels/iceland_cuckoo_village/generate.py
 
 Run by build.sh in the Blender container. Plan: docs/plans/2026-12-02-icelandic-cuckoo-village.md (build gate 2).
-Modelled on Lantern Bridge's generate.py, without a settings holder (phase 5) or a skydome (phase 4).
+Modelled on Lantern Bridge's generate.py, without a settings holder (phase 5): the settings come from override cells.
 """
 import json
 import math
@@ -22,6 +22,7 @@ import director  # noqa: E402
 from scene import build  # noqa: E402
 from materials import SIZE, pixels, uv_material  # noqa: E402
 from clearance import check  # noqa: E402
+import sky_dome  # noqa: E402
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
@@ -42,7 +43,11 @@ material.node_tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
 material['wf_double_sided'] = False
 glow = material.copy()
 glow.name = 'IcelandCove-glow'
-glow['wf_prelit'] = True                       # lit windows keep their glow at night (HOWTO skydome step 6)
+glow['wf_prelit'] = True                       # lit windows, lamps and the dial keep their light at night (HOWTO skydome step 6)
+flat = material.copy()
+flat.name = 'IcelandCove-flat'
+flat['wf_double_sided'] = True                 # models built from loose flat faces (water, foam, grass) (HOWTO cast1 pitfall)
+FLAT = ('Water', 'Wave', 'FallStreaks', 'Grass')
 
 
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
@@ -78,8 +83,7 @@ actor('cs_wide', 'camshot', eye, **{'Follow': 'LookAt', 'Target': 'LookAt', 'Tra
 actor('Ambient', 'light', lightType='Ambient', lightRed=.64, lightGreen=.63, lightBlue=.62)
 sun = actor('Sun', 'light', lightType='Directional', lightRed=.78, lightGreen=.76, lightBlue=.69)
 sun.rotation_euler = (0, math.radians(40), math.radians(58))
-# No skydome in the grey-box (plan build step 4 paints the panorama): a plain sky colour behind everything.
-actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0x9fb8c8})
+actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0x9fb8c8})   # behind the dome; never seen
 
 scene = build()
 check(scene.models)
@@ -89,7 +93,8 @@ for name, (m, at, cell) in scene.models.items():
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     # lit windows and the dial keep their light at night (HOWTO: the dial stays readable at night)
-    mesh.materials.append(glow if name.startswith(('Lit', 'Dial')) else material)
+    mesh.materials.append(glow if name.startswith(('Lit', 'Dial', 'LampGlow')) else flat if name.startswith(FLAT)
+                          else material)
     uv = mesh.uv_layers.new(name='UVMap')
     for poly, color in zip(mesh.polygons, m.colors):
         # Project along the dominant normal so every face lands inside its colour's tile.
@@ -105,6 +110,9 @@ for name, (m, at, cell) in scene.models.items():
     obj = actor(name, 'platform', at, mesh, **{'Visibility Mailbox': cell})
     obj.rotation_euler = tuple(rest.get((name, k), 0.0) * math.tau for k in 'abc')
 
+# The skydome (HOWTO standard): open Atlantic, distant low volcanic slopes and cloud, painted by paint_sky.py.
+sky_dome.build(ROOT, HERE, 'iceland-panorama-source.png', 'IcelandSky', L.SKY_CELLS, radius=L.SKY['radius'],
+               centre_z=L.SKY['centre_z'], height=L.SKY['height'], horizon_v=L.SKY['horizon_v'])
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices]
 assert not missing, f'actors the director writes are missing: {missing}'
@@ -112,4 +120,4 @@ direct['wf_Script'] = director.script(indices)
 (HERE / 'actor-map.json').write_text(json.dumps({'indices': indices}, indent=2) + '\n')
 bpy.ops.wf.export_level(filepath=str(HERE / 'iceland_cuckoo_village.lev'))
 tris = sum(sum(len(f) - 2 for f in m.faces) for m, _, _ in scene.models.values())
-print(f"Yule Lads' Cove grey-box: {len(indices)} actors, {tris} triangles")
+print(f"Yule Lads' Cove: {len(indices)} actors, {tris} triangles (without the dome)")

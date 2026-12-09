@@ -53,7 +53,7 @@ def shared():
         f'  {bump(t, 0.6, 0.3, 2.8, 0.3)} {bump(t, 16.4, 0.3, 21.7, 0.3)} + {put("walk")}',
         f'  {bump(t, 0.0, 0.8, 22.0, 1.5)} {put("gate")}',
         f'  {window(t, 1.4, 1.2)} {put("ct1")} {window(t, 3.2, 0.6)} {put("ct2")}',
-        f'  {window(t, 16.0, 0.8)} {put("ct3")} {window(t, 19.2, 0.6)} {put("ct4")} ;',
+        f'  {window(t, 16.0, 1.0)} {put("ct3")} {window(t, 19.0, 1.0)} {put("ct4")} ;',
         ': ic-solo-words',
         f'  {bump(sc, 0.4, 1.5, 5.6, 1.5)} {put("sf")} {bump(sc, 1.6, 0.5, 5.4, 0.4)} {put("se")}',
         f'  {bump(sc, 0.4, 0.3, 1.9, 0.3)} {bump(sc, 5.6, 0.3, 7.1, 0.3)} + {put("sw")}',
@@ -110,7 +110,7 @@ def lad_word(k, ix):
     out += [
         f'  {get("e")} {wave(cast["wave"])} * {put("w")}',
         f'  {get("c")}{term(bdc, "w")} {put("cc")}',
-        f'  .05 {get("wk")} * {get("tb")} .4 / sin-rev abs *{term(bdz, "w")} {put("z")}',
+        f'  {n(0.05 * L.CAST_SCALE)} {get("wk")} * {get("tb")} .4 / sin-rev abs *{term(bdz, "w")} {put("z")}',
         f'  {get("x")} {body} ic-wx {get("y")} {body} ic-wy {get("z")} {body} ic-wz '
         f'{n(bda)} {w} * {body} ic-wa {get("cc")} {body} ic-wc',
         f'  {n(bx)}{term(gdx, "w")} {put("lx")} {n(by)}{term(gdy, "w")} {put("ly")}',
@@ -138,7 +138,7 @@ def puffin_word(ix):
         f'    {t} {n(L.CALL_FIRST)} - {get("k")} {n(L.CALL_GAP)} * - {n(L.BOB_LEN)} / {put("u")}',
         f'    {get("k")} 0 >= {get("k")} {get("nc")} < & {get("u")} 1 < & if',
         f'      4 {get("u")} * 1 {get("u")} - * {put("b")}',
-        f'      {get("py")} .12 {get("b")} * - {put("py")} {get("pz")} .08 {get("b")} * + {put("pz")} '
+        f'      {get("py")} {n(0.12 * L.PUFFIN_SCALE)} {get("b")} * - {put("py")} {get("pz")} {n(0.08 * L.PUFFIN_SCALE)} {get("b")} * + {put("pz")} '
         f'.1 {get("b")} * {put("pa")}',
         '    then',
         '  then',
@@ -156,11 +156,33 @@ def world_words(ix):
         ': ic-life',
         f'  {t} {n(L.BOAT_ROCK)} / sin-rev .04 * {n(L.SEA_Z)} + {ix["Boat"]} ic-wz',
         f'  {t} {n(L.BOAT_ROCK)} / .25 + sin-rev .012 * {ix["Boat"]} ic-wb',
-        f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {n(L.SEA_Z)} + {ix["Sea"]} ic-wz ;',
+        f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {n(L.SEA_Z)} + {ix["Sea"]} ic-wz',
+    ]
+    for i in range(L.WAVES_N):
+        out += [f'  {t} {n(L.SEA_SWELL)} / {n(i / 3)} + sin-rev .45 * {n(L.WAVE_Y)} + {ix[f"Wave{i}"]} ic-wy',
+                f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {n(L.SEA_Z + 0.06)} + {ix[f"Wave{i}"]} ic-wz']
+    out.append(f'  {n(L.FALL_TOP)} {t} {n(L.FALL_PERIOD)} / ic-frac {n(L.FALL_STEP)} * - {ix["FallStreaks"]} ic-wz')
+    for i in range(len(L.GRASS)):
+        out += [f'  {t} {n(L.GRASS_PERIODS[0])} / {n(i * 0.17)} + sin-rev .025 * {ix[f"Grass{i}"]} ic-wa',
+                f'  {t} {n(L.GRASS_PERIODS[1])} / {n(i * 0.29)} + cos-rev .02 * {ix[f"Grass{i}"]} ic-wb']
+    for i in range(L.LEDGE_BIRDS):
+        out.append(f'  {t} {n(L.LEDGE_PERIOD)} / {n(i * 0.37)} + sin-rev .12 * {ix[f"LedgePuffin{i}"]} ic-wc')
+    for i in L.SMOKES:
+        sm_ = ix[f'Smoke{i + 1:02}']
+        out += [f'  {t} {n(L.SMOKE_PERIODS[0])} / {n(i * 0.29)} + sin-rev .035 * {sm_} ic-wa',
+                f'  {t} {n(L.SMOKE_PERIODS[1])} / {n(i * 0.13)} + cos-rev .03 * {sm_} ic-wb']
+    out[-1] += ' ;'
+    out += [
         ': ic-sky',
         f'  {get("sod")} {n(L.DAWN)} - 3600 / ic-sm 1 {get("sod")} {n(L.DUSK)} - 3600 / ic-sm - * {put("day")}',
         f'  {get("day")} 1 {get("day")} - * 4 * {put("warm")}',
+        f'  {get("day")} 3051 {ix["IcelandSkyDay"]} write-actor-mailbox',
+        f'  {get("warm")} .45 * 3051 {ix["IcelandSkyWarm"]} write-actor-mailbox',
     ]
+    night_cell, day_cell, warm_cell = L.SKY_CELLS
+    out += [f'  {get("day")} .999 < if 1 else 0 then {night_cell} ic!',
+            f'  {get("day")} .001 > if 1 else 0 then {day_cell} ic!',
+            f'  {get("warm")} .005 > if 1 else 0 then {warm_cell} ic!']
     for actor, night, full, glow in L.LIGHTS:
         for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
             out.append(f'  {n(a)} {get("day")} {n(b - a)} * + {get("warm")} {n(g)} * + {cell} {ix[actor]} '
@@ -171,7 +193,8 @@ def world_words(ix):
         stagger = (i * 5 % 8) * 7.5
         out.append(f'  {i} {get("nh")} < if 1 else 0 then dup {L.HOUSE_CELL0 + i} ic! {get("li")} & {get("mday")} {n(1050 + stagger)} >= '
                    f'{get("mday")} {n(330 + stagger)} < | & if 1 else 0 then {L.LIT_CELL0 + i} ic!')
-    out[-1] += ' ;'
+    out.append(f'  {get("li")} {get("mday")} 1040 >= {get("mday")} 345 < | & if 1 else 0 then {L.LAMP_CELL} ic!')
+    out.append(f'  {get("hr")} 12 < if 1 0 else 0 1 then {L.DIAL_CELLS[1]} ic! {L.DIAL_CELLS[0]} ic! ;')
     return out
 
 
@@ -235,4 +258,7 @@ def script(ix):
 # The actors the director writes to, in the order generate.py creates them (the VM test fakes these indices).
 ACTORS = (['minute_hand', 'hour_hand']
           + [f'{kind}{k + 1}' for k in range(L.N) for kind in ('Lad', 'Prop', 'GateL', 'GateR')]
-          + ['Hatch', 'Puffin', 'Boat', 'Sea', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt'])
+          + ['Hatch', 'Puffin', 'Boat', 'Sea'] + [f'Wave{i}' for i in range(L.WAVES_N)] + ['FallStreaks']
+          + [f'Grass{i}' for i in range(len(L.GRASS))] + [f'LedgePuffin{i}' for i in range(L.LEDGE_BIRDS)]
+          + [f'Smoke{i + 1:02}' for i in L.SMOKES]
+          + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt'])

@@ -10,6 +10,7 @@ village.md, Acceptance 3 (HOWTO T4):
   - every action boundary of the show and the solos, just before, on and after it;
   - entry at 09:59:59, 10:00:10, 10:30:04, 23:59:59, noon and midnight, and clock jumps both ways (every frame is a
     jump: the director keeps no state, so a jump is just the next sample);
+  - the waterfall's sawtooth compared modulo its pattern step (HOWTO pitfall);
   - a whole Journey quarter, Still, dawn and dusk, Window lights off and Houses 0, 6 and 24 (the override cells
     that stand in for the phase-5 settings holder);
   - the stacks stay balanced every frame.
@@ -127,7 +128,10 @@ def compare(tag, got, want, ids, ix, bad, worst):
             bad.append(f"{tag} {name}.{axis}: not written")
             continue
         have = writes[key]
-        if axis in ("a", "b", "c"):
+        if (name, axis) in L.SAWTOOTH:                               # wraps by one pattern step: compare modulo it
+            step = L.SAWTOOTH[name, axis]
+            d, kind, lim = abs((have - value + step / 2) % step - step / 2), "pos", 2e-3
+        elif axis in ("a", "b", "c"):
             d, kind, lim = abs((have - value + .5) % 1.0 - .5), "rot", 2e-4
         else:
             # float32 clock second and coefficients: 2 mm is the most a correct director can differ from the model

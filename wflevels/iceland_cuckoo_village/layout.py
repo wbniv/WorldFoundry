@@ -19,17 +19,19 @@ sys.path.insert(0, str(ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village'))
 import layout_data as P  # noqa: E402  the plan's numbers and the HOWTO's layout checks
 
 FOOTPRINT = P.FOOTPRINT
-ROOM = (-30.0, -32.0, -4.0, 30.0, 28.0, 24.0)          # the room actor's bounds; every actor stays inside, even hidden
+ROOM = (-40.0, -40.0, -6.0, 40.0, 40.0, 32.0)          # the room actor's bounds (the skydome inside); every actor stays inside
 
 # ---- the bank and its thirteen bays -------------------------------------------------------------------------------
 N = P.N_BAYS
-BAY_W, BAY_H = P.BAY_W, P.BAY_H
-NICHE_D = 1.3                  # how deep each bay is cut into the bank
-BANK_H = 3.2                   # turf bank top
+# PHASE 4: the cast grew 1.5 times (Will, 2026-12-09, decision 6), so the openings rise from the plan's 2.6 m to 3.3 m
+# and the bank with them; the bays' arc, pitch, width and count are the plan's.
+BAY_W, BAY_H = P.BAY_W, 3.3
+NICHE_D = 1.8                  # how deep each bay is cut into the bank
+BANK_H = 3.9                   # turf bank top
 BANK_D = 2.5                   # bank depth behind the bay front line (the layout check keeps houses behind it)
-HOME_D = 0.65                  # a figure stands this deep in its bay between shows
+HOME_D = 1.0                   # a figure stands this deep in its bay between shows
 STEP_D = 0.7                   # the doorstep in front of the bay: figures leave along the bay's axis through it
-APPROACH_D = 1.8               # coming home they first reach this point on the axis, past the open gate leaves' tips
+APPROACH_D = 2.3               # coming home they first reach this point on the axis, past the open gate leaves' tips
 SOLO_STEP = HOME_D + STEP_D + 0.6   # a solo walks this far out of its bay along the axis
 LANE_SETBACK = P.LANE_SETBACK
 ADVANCE = 1.6                  # the procession's shared advance along the lane, to the left (-x), half a bay pitch
@@ -69,7 +71,8 @@ HINGES = [((b['x'] - b['tx'] * GATE_LEAF + b['nx'] * 0.03, b['y'] - b['ty'] * GA
 # sin, pos = max(0, sin), abs = |sin|, lift = (1 - cos) / 2. It moves the body by body_g = (dz, da, dc) * w and the
 # prop by prop_g = (dx, dy, dz, da, db, dc) * w about prop_base = (x, y, z) in the body's frame. Plan "Thirteen
 # performers"; grey-box shapes, not final art.
-CAST = [
+CAST_SCALE = 1.5               # Will, 2026-12-09 (decision 6): the lads and the puffin about 1.5 times, to read at 720p
+CAST_UNIT = [
     dict(n=1, name='Stekkjastaur', english='Sheep-Cote Clod', height=1.55, girth=0.30, robe='slate', trim='wool',
          hat='hood', prop='crook', period=1.0, wave='abs', body_g=(0.16, 0.0, 0.0),
          prop_base=(0.40, -0.05, 0.0), prop_g=(0.0, 0.0, 0.0, 0.05, 0.0, 0.0)),
@@ -110,6 +113,17 @@ CAST = [
          hat='pom', prop='candle lantern', period=2.6, wave='lift', body_g=(0.0, 0.0, 0.0),
          prop_base=(0.30, -0.30, 0.90), prop_g=(0.0, 0.0, 0.40, 0.05, 0.0, 0.0)),
 ]
+
+
+def _scaled(c, k=CAST_SCALE):
+    out = dict(c, unit=c, height=c['height'] * k, girth=c['girth'] * k,
+               prop_base=tuple(v * k for v in c['prop_base']),
+               prop_g=tuple(v * k for v in c['prop_g'][:3]) + tuple(c['prop_g'][3:]),
+               body_g=(c['body_g'][0] * k,) + tuple(c['body_g'][1:]))
+    return out
+
+
+CAST = [_scaled(c) for c in CAST_UNIT]       # what the clock moves; scene.py builds each mesh at unit size and scales it
 WAVES = ('sin', 'pos', 'abs', 'lift')
 SOLOS = {15: 0, 30: 6, 45: 12}                 # minute -> lad index: Sheep-Cote Clod, Door Slammer, Candle Beggar
 STAGGER = 0.23                                 # seconds between neighbouring lads' gesture phases
@@ -122,11 +136,14 @@ STAGGER = 0.23                                 # seconds between neighbouring la
 CLOCK = dict(P.CLOCK, dial_z=7.0, dial_r=1.95)    # x, y (centre), w, d, h (eave), face_y, dial_z, dial_r
 GABLE_APEX = 10.4
 DIAL = {'x': CLOCK['x'], 'y': CLOCK['face_y'] - 0.06, 'z': CLOCK['dial_z'], 'r': CLOCK['dial_r']}
-HATCH = {'x': P.BURROW['x'], 'y': CLOCK['face_y'] - 0.06, 'z': P.BURROW['z'], 'w': 0.9, 'h': 0.8}  # centre of the door
+# PHASE 4: the hatch grows with the puffin (0.9 x 0.8 -> 1.3 x 1.2) and its centre rises from the plan's z 4.7 to 4.9, above the
+# taller bank, so the front view still sees all of it.
+HATCH = {'x': P.BURROW['x'], 'y': CLOCK['face_y'] - 0.06, 'z': 4.9, 'w': 1.3, 'h': 1.2}  # centre of the door
 HATCH_HINGE_Z = HATCH['z'] + HATCH['h'] / 2    # hinged along its top edge; it swings out and up
 SHELF_Z = HATCH['z'] - HATCH['h'] / 2 - 0.02   # the grassy shelf the puffin stands on
-PUFFIN_HIDDEN_Y = CLOCK['face_y'] + 0.45       # inside the burrow, behind the face
-PUFFIN_READY_Y = CLOCK['face_y'] - 0.32        # out on its shelf
+PUFFIN_SCALE = CAST_SCALE
+PUFFIN_HIDDEN_Y = CLOCK['face_y'] + 0.65       # inside the burrow, behind the face
+PUFFIN_READY_Y = CLOCK['face_y'] - 0.45        # out on its shelf
 CALL_FIRST, CALL_GAP, BOB_LEN = 1.0, 1.4, 0.8  # plan "The show": first bob at :01, then every 1.4 s
 
 # ---- shore, stream, jetty, boat ---------------------------------------------------------------------------------------
@@ -164,9 +181,27 @@ def ground_z(x, y):
         return SEA_Z - 0.7
     if y < BEACH[3]:
         return SEA_Z * (BEACH[3] - y) / (BEACH[3] - BEACH[1])
-    if y < 6.0:
+    # PHASE 4: the bank rose to 3.9 m, so the terraces behind it rise too (to 1.8 m by y = 7.5, 4.2 m by the ridge's
+    # foot), or the bank hid every house from the front view
+    if y < 4.5:
         return 0.0
-    return min(1.0, (y - 6.0) / 10.0) * 2.0
+    if y < 7.5:
+        u = (y - 4.5) / 3.0
+        return 1.8 * u * u * (3 - 2 * u)
+    return 1.8 + min(1.0, (y - 7.5) / 9.0) * 2.4
+
+
+def chimney(i):
+    """World position of house site i's chimney top (its smoke actor's pivot), or None for sheds and the church."""
+    cx, cy, w, d, h, deg, kind = HOUSES[i]
+    if kind not in ('farm', 'hut'):
+        return None
+    lx, ly, top = (0.0, d * 0.2, h + 0.55) if kind == 'farm' else (0.0, d * 0.25, h + 0.45)
+    a = math.radians(deg)
+    return (cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a), ground_z(cx, cy) + top)
+
+
+SMOKES = [i for i in range(len(HOUSES)) if chimney(i) is not None]
 
 
 # ---- the camera -------------------------------------------------------------------------------------------------------
@@ -180,16 +215,18 @@ JOURNEY = [
     FRONT,
     (-9.0, -9.5, 4.4, -15.0, 3.0, 2.6),         # over the lane, toward the western gables and windows
     (-19.0, -3.0, 5.2, -15.0, 8.0, 2.8),        # the gables (plan stop 2)
-    (-19.5, 7.6, 7.6, -6.0, 12.0, 3.0),         # up over the western terraces
+    (-19.5, 7.6, 9.4, -6.0, 12.0, 4.0),         # up over the western terraces
     (-4.0, 16.0, 12.5, 8.0, 21.0, 9.5),         # behind the grass roofs, toward the ridge (plan stop 3)
     (11.0, 15.6, 10.8, 20.2, 15.0, 6.0),        # along the ridge's foot toward the falls
-    (18.6, 3.0, 5.6, 20.2, 16.0, 4.5),          # past the waterfall (plan stop 4)
-    (20.5, -9.0, 3.6, 10.0, -12.0, 0.8),        # down past the stream's mouth
+    (18.6, 3.0, 6.6, 20.2, 16.0, 4.5),          # past the waterfall (plan stop 4)
+    (20.5, -9.0, 4.4, 10.0, -12.0, 0.8),        # down past the stream's mouth
     (15.5, -16.0, 2.4, 6.0, -10.0, 0.8),        # out over the water, seaward of the sheds
     (8.0, -15.2, 1.8, -2.0, -11.0, 1.2),        # low along the cove and jetty (plan stop 5)
     (-17.5, -13.0, 3.6, -20.0, -4.0, 1.2),      # round the puffin headland (plan stop 6)
 ]
 LAPS_PER_QUARTER = 4
+# The skydome (clock_common/sky_dome.py): an ellipsoid round every camera position, inside the room and the far clip.
+SKY = {'radius': 37.0, 'centre_z': 3.5, 'height': 26.0, 'horizon_v': 0.62}
 LAP_EASE = 0.08                # the first and last 8 % of each lap slow to a stop at the front view
 HOLD_HOUR, HOLD_QUARTER = 24.0, 8.0
 
@@ -200,11 +237,25 @@ LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0.)),
 
 # ---- life between shows (periods divide 3600 s; HOWTO pitfall "Repeating patterns") -------------------------------------
 BOAT_ROCK, SEA_SWELL = 4.0, 6.0
-PERIODS = (BOAT_ROCK, SEA_SWELL, 900.0, 3600.0)
+WAVE_Y = BEACH[1] + 0.35       # the foam lines where the black beach meets the sea
+WAVES_N = 3
+FALL_PERIOD, FALL_STEP = 1.0, 0.75   # the waterfall's streaks fall one pattern step a second (a seamless sawtooth)
+FALL_TOP = RIDGE_H - 0.3
+GRASS = [(-12.0, -6.5), (-6.5, -7.2), (3.0, -6.8), (12.5, -6.2), (-21.5, -5.5), (19.0, -7.4), (-4.0, 9.2), (5.0, 10.5)]
+GRASS_PERIODS = (4.0, 5.0)
+LEDGE_BIRDS = 5
+LEDGE_PERIOD = 3.0
+SMOKE_PERIODS = (6.0, 4.0)
+SAWTOOTH = {('FallStreaks', 'z'): FALL_STEP}    # wraps by exactly one pattern step: not a jump (HOWTO pitfall)
+PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD) + GRASS_PERIODS + SMOKE_PERIODS + (900.0, 3600.0)
 
 # ---- global user mailboxes ---------------------------------------------------------------------------------------------
 HOUSE_CELL0 = 200              # house i is drawn while cell 200 + i is 1 (i < Houses)
 LIT_CELL0 = 230                # its lit windows: shown, Window lights on, and after its dusk stagger
+LAMP_CELL = 280                # the lane's lamps: Window lights on, from dusk to dawn
+DIAL_CELLS = (281, 282)       # the dial's 00-11 ring (before noon) and 12-23 ring (after): which half of the day (D6)
+DIAL_LABEL_R, DIAL_DIGIT_H = 1.42, 0.40   # PROPOSAL for Will: one upright 24-hour ring at a time, as the German village
+SKY_CELLS = (284, 285, 286)    # night, day and twilight domes: only the layers a moment needs are drawn
 # Until the phase-5 IcelandVillageSettings holder exists, the director reads its three settings from these cells,
 # which nothing else writes (0 = the plan's defaults); capture.py sets them through the debug bridge.
 OVERRIDE_STILL = 299           # non-zero: Still

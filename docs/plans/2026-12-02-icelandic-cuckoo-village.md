@@ -1,6 +1,6 @@
 # Yule Lads' Cove: an Icelandic cuckoo clock village
 
-**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** **Update 2026‑12‑09: build gates 2 and 3 are done** (grey-box level, `timeline.py`, zForth director and real-VM test, real-engine captures): [wflevels/iceland_cuckoo_village/](../../wflevels/iceland_cuckoo_village/README.md) and the Grey-box verification section at the end. Phases 4 to 6 (art, settings, sound, packaging, devices) are not started. Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
+**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** **Update 2026‑12‑09: build gates 2 and 3 are done** (grey-box level, `timeline.py`, zForth director and real-VM test, real-engine captures): [wflevels/iceland_cuckoo_village/](../../wflevels/iceland_cuckoo_village/README.md) and the Grey-box verification section at the end. **Phase 4 (dressing) done 2026‑12‑09** on the desktop: the cast at 1.5×, a procedural skydome, the dressed village, and the Dressing verification section at the end. Phases 5 and 6 (settings, sound, packaging, devices) are not started. Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
 
 ## The idea
 
@@ -145,7 +145,7 @@ stateDiagram-v2
 1. ~~**Visual review drawings:** front elevation, overhead plan with route, Houses drawing and settings form~~ (done 2026‑12‑09, above; `python3 layout_data.py` prints "layout holds together"). Still to review: the concept art, individual silhouettes and the artistic mixing of seasons.
 2. ~~**Grey-box first:** block the gable, puffin hatch, 13 differently shaped figures, marks, lane and camera. Capture all three solos and the whole 24 s show. Gate on a readable dial, visible hatch, recognizable figures, unobstructed routes and camera clearance; revise before detailed art.~~ (done 2026‑12‑09: `wflevels/iceland_cuckoo_village/build.sh`; 58 real-engine captures, each checked against `timeline.py` before it was taken; the build's clearance gate passes. The grey-box revised five layout numbers, listed in the [README](../../wflevels/iceland_cuckoo_village/README.md#grey-box-changes-to-the-plans-layout-numbers): the front eye moved back to (0, −26, 9) and the dial grew to r 1.95 because the plan's eye cut bays 1 and 13 off.)
 3. ~~**Clock first:** write `timeline.py`, then the director; compare them in the real zForth VM. Include all 13 paths, gestures, puffin and camera. Sample boundaries and jumps, including midnight and noon.~~ (done 2026‑12‑09: 4984 frames, 0 mismatches, worst 0.07 mm; commit 786ff12ec.)
-4. **World and assets:** build original turf houses, headland, sea, sky and cast in `wflevels/iceland_cuckoo_village/`, with `build.sh`, director, generator and README. Share meshes and textures where sensible. Count actors, triangles, draw calls, texture pages and memory; measure an early grey-box on a Chromecast before committing to all effects. Reduce distant life and batch static scenery if the budget is poor, without removing any of the thirteen.
+4. **World and assets:** build original turf houses, headland, sea, sky and cast in `wflevels/iceland_cuckoo_village/`, with `build.sh`, director, generator and README. Share meshes and textures where sensible. Count actors, triangles, draw calls, texture pages and memory; measure an early grey-box on a Chromecast before committing to all effects. Reduce distant life and batch static scenery if the budget is poor, without removing any of the thirteen. (Dressed 2026‑12‑09: original models, the skydome and every life effect are built, and the counts are in the [README](../../wflevels/iceland_cuckoo_village/README.md#budget-desktop-counts-not-measured-on-a-device). **Not done:** the Chromecast measurement, because device work is out of scope until phase 6.)
 5. **Settings and sound:** register the pre-approved settings holder and generated schema, implement each exposed control, and record sound provenance. If audio is not ready, omit the Sound control until it works.
 6. **Review and packaging:** verify on desktop and available Chromecasts; use the [3D Clocks packaging workflow](../howto/cuckoo-clock-village.md#adding-a-village-to-the-3d-clocks-package), including standalone rebuild, capabilities audit, bundle and byte checks. Batch/deploy when requested under that workflow. Coordinator owns complete Chromecast sessions.
 
@@ -153,12 +153,20 @@ Engine code changes beyond the standing settings authorization require a concret
 
 ## Acceptance
 
-- [ ] Day, dusk and night captures show 10:08 and an unobstructed dial at least 10% of screen height in the performance view; all thirteen and the puffin hatch are visible. — grey-box evidence 2026‑12‑09: 10:08, 18:00 and 21:40 Still captured, dial 10.7 %, all 13 and the hatch visible (verification step 1); open until the final art and skydome.
-- [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls. — grey-box evidence 2026‑12‑09: all three solos, the whole 12:00 show and 01:00's call captured (step 2); open until the final cast.
+- [ ] Day, dusk and night captures show 10:08 and an unobstructed dial at least 10% of screen height in the performance view; all thirteen and the puffin hatch are visible. — grey-box evidence 2026‑12‑09: 10:08, 18:00 and 21:40 Still captured, dial 10.7 %, all 13 and the hatch visible (verification step 1); open until the final art and skydome. **Dressed 2026‑12‑09:** 10:08, 06:00, 12:00, 18:00, 21:40 and 23:00 captured with the skydome, dial 10.7 %, all 13 and the hatch visible (Dressing step 1). It stays open for the dial-label proposal (D6) and the device.
+- [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls. — grey-box evidence 2026‑12‑09: all three solos, the whole 12:00 show and 01:00's call captured (step 2); open until the final cast. **Dressed 2026‑12‑09:** the same again with the 1.5× cast (Dressing step 2). It stays open until the device runs.
 - [x] ~~Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.~~ — 2026‑12‑09, step 3. No audio exists yet; the call schedule (`timeline.call_at`) is a pure function of the clock, so a jump cannot replay a call.
-- [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry. — grey-box evidence 2026‑12‑09: clearance gate over the whole route with all 24 houses, 8 engine frames across a lap (step 4); open until the skydome exists.
+- [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry. — grey-box evidence 2026‑12‑09: clearance gate over the whole route with all 24 houses, 8 engine frames across a lap (step 4); open until the skydome exists. **Dressed 2026‑12‑09:** the lap was captured at 12:00 (12 frames) and at 06:00, 18:00 and 23:00 (6 each). There is no seam or gap by day or night, but at dawn and dusk faint triangle-edge lines show through the translucent dome layers (Dressing step 3), so it stays open.
 - [ ] Every setting changes the running scene; verify mute and audio focus if sound ships.
 - [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass.
+
+## Dial: which half of the day (proposal for Will, HOWTO D6)
+
+**Proposal, not a decision.** Iceland keeps the 24-hour clock, so the dial uses Arabic 24-hour labels as the German village does: one upright seven-segment ring at a time, **00–11 before noon and 12–23 after**, switched by the director at 00:00 and 12:00. It is built and running: the rings are cells 281 and 282, a pure function of the hour, and the real-VM test covers them. Two rings at once would leave the inner digits at about 5 px.
+
+Legibility at 720p in the front view: the dial is about 80 px across and the digits 7 to 8 px tall. They read, but only just; at a glance 0 and 8, or 1 and 7, can be confused (Dressing step 1, the 1:1 crops). If that is not good enough, the fallback is **Roman I–XII with an AM/PM cue** that stays legible at this size: a sun or moon disc in the dial's centre, or the face lit by night and plain by day.
+
+[![Dial at 10:08 (00–11 ring) and 21:40 (12–23 ring), 1:1 and enlarged](2026-12-02-icelandic-cuckoo-village/dressed/zoom-procession-puffin-dial.png)](2026-12-02-icelandic-cuckoo-village/dressed/zoom-procession-puffin-dial.png)
 
 ## Decisions (Will, 2026‑12‑09: "taking your recommendations")
 
@@ -237,4 +245,93 @@ Run from the repository root in the project's containers (Blender export in `wf-
     <img src="2026-12-02-icelandic-cuckoo-village/greybox/sheet-light-houses.png" width="700">
 
     PASS (grey-box): Houses 0, 6 and 24 add whole houses in the fixed order, Window lights off darkens the windows at 21:40, and Still holds the front view. These run through override cells 297 to 299 (README), not the settings form, which is phase 5.
+
+## Dressing verification (2026‑12‑09)
+
+Phase 4 (plan build step 4), desktop only, in the project's containers. As before, `capture.py` refuses to take a frame until the camera, all 13 lads and props, the puffin and the 24 house cells match `timeline.py` within 20 mm; all 64 frames matched to under 0.1 mm.
+
+1. **Cast scale, dial and skydome in the front view (06:00, 10:08, 12:00, 18:00, 21:40, 23:00).**
+
+    ```
+    $ bash wflevels/iceland_cuckoo_village/build.sh
+    Journey clearance: 0.88 m minimum eye distance; 15939 near-plane samples clear; the front view sees all 37 targets (dial, hatch, puffin, 13 lads, 13 marks); 14472 static triangles; the route stays within 73 % of the skydome's radius
+    Yule Lads' Cove: 167 actors, 23122 triangles (without the dome)
+    ✓ built /src/wflevels/iceland_cuckoo_village.iff (3520512 bytes)
+    ✓ built /src/wflevels/iceland_cuckoo_village-standalone.iff (3524608 bytes)
+    $ scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" bash /build/iceland-caps/final.sh
+    $ grep -c "engine vs timeline.py: 0.0 mm" /tmp/claude-1000/s/516187819751/scratchpad/p4-caps.log
+    61
+    ```
+
+    On-screen heights in the 720p front view (projected from the meshes, at home and on the marks at :10):
+
+    ```
+    (1, 'Sheep-Cote Clod', 2.79, 63, 75)
+    (2, 'Gully Gawk', 2.27, 49, 57)
+    (3, 'Stubby', 1.84, 38, 45)
+    (4, 'Spoon Licker', 3.22, 66, 77)
+    (5, 'Pot Licker', 2.32, 46, 54)
+    (6, 'Bowl Licker', 2.71, 54, 62)
+    (7, 'Door Slammer', 2.49, 49, 57)
+    (8, 'Skyr Gobbler', 2.44, 48, 56)
+    (9, 'Sausage Swiper', 2.92, 59, 67)
+    (10, 'Window Peeper', 2.47, 50, 58)
+    (11, 'Door Sniffer', 3.09, 65, 74)
+    (12, 'Meat Hook', 2.49, 54, 62)
+    (13, 'Candle Beggar', 2.59, 58, 67)
+    puffin 0.96 m 19 px
+    ```
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/front-10-08-still.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-day.png" width="700">
+
+    PASS (desktop): every lad is now 38 to 77 px tall, against the grey-box's 25 px failing baseline, and the thirteen differ in build, hat, robe and prop. The dial reads at 10.7 %, and the hatch and puffin are visible. The day, twilight and night domes crossfade on the HOWTO schedule, the windows and lamps light after dusk, and the dial stays readable at night.
+
+2. **The whole 12:00 show, 01:00's single call and the three solos with the 1.5× cast.**
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-hour-12-00.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/hour-01-00-one-call.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-solos.png" width="700">
+
+    PASS (desktop): the line forms by :03, advances and is home by :21.9. Each soloist uses only his own gate. The puffin is out on the twelfth call at 12:00:16.8 and on the single call at 01:00:01.4.
+
+3. **The Journey at 12:00 (12 frames round a lap) and at 06:00, 18:00 and 23:00 (6 each).**
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-journey-noon.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-journey-twilight-night.png" width="700">
+
+    PASS by day and night, FAIL at twilight (minor). The route is clear, the grass runs to the dome, and there is no panorama seam or black gap. During the dawn and dusk crossfades, faint light lines trace the dome's triangle edges, with one darker arc, visible at 1:1. Lantern Bridge, which uses the same shared `clock_common/sky_dome.py`, shows the same artifact more faintly when captured at 18:00 and 06:02. It is not fixed here: the builder is shared and engine changes are out of scope. An earlier dome (r 34) also showed a missing-layer patch in the corner at 06:00; enlarging it to r 37 removed that.
+
+4. **Reference model, real VM and the gates after the scale and life changes.**
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd wflevels/iceland_cuckoo_village && python3 timeline.py'
+    timeline selftest: OK (closest neighbours 1.79 m apart, tightest gate 0.18 m, Journey up to 1.22 m/s, lap 223 s, widest u=0.97; figures top out at v=-0.10 below the dial 0.02 and hatch -0.02; dial 10.7 % of picture height)
+    plan layout_data: layout holds together
+    level houses: layout holds together
+    $ scripts/in-linux-container.sh python3 tests/verify_iceland_cuckoo_village_forth.py
+    4984 frames; worst position 0.099 mm, rotation 5.31e-05 rev; 0 mismatches; zForth dictionary 21404 bytes after loading the director
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village.py
+    ......                                                                   [100%]
+    6 passed in 110.45s (0:01:50)
+    ```
+
+    PASS. The waterfall's streaks are a seamless sawtooth (period 1 s, step 0.75 m), compared modulo the step in both the self-test and the VM test. Every new life period divides 3600 s.
+
+5. **Settings stand-ins and the budget.**
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-variants.png" width="700">
+
+    ```
+    day 10:08: 112 mesh actors drawn (1 dome layers), 20510 triangles
+    night 21:40: 126 mesh actors drawn (1 dome layers), 20630 triangles
+    dusk 18:00: 123 mesh actors drawn (3 dome layers), 26374 triangles
+    day, Houses 24: 129 mesh actors, 24218 triangles
+    ```
+
+    PASS (desktop): Houses 6 and 24 and Window lights off change the running scene; the smoke follows the Houses count. The budget is about 1.5× Lantern Bridge's draw calls and triangles; the README lists reductions that keep all thirteen. **Not measured on a device** (phase 6).
 

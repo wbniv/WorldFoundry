@@ -100,8 +100,8 @@ def lad(k, t, solo_s):
         dy = L.lane_y(mx - s) - my
         x = hx + (px - hx) * o1 + (mx - px) * o2 - s + (ax - ex) * r1 + (hx - ax) * r2
         y = hy + (py - hy) * o1 + (my - py) * o2 + dy + (ay - L.lane_y(ex)) * r1 + (hy - ay) * r2
-        c = (ch - ch * sm((t - 1.4) / 1.2) - 0.125 * sm((t - 3.2) / 0.6) - 0.375 * sm((t - 16.0) / 0.8)
-             + (0.5 + ch) * sm((t - 19.2) / 0.6))
+        c = (ch - ch * sm((t - 1.4) / 1.2) - 0.125 * sm((t - 3.2) / 0.6) - 0.375 * sm((t - 16.0) / 1.0)
+             + (0.5 + ch) * sm((t - 19.0) / 1.0))
         e = envelope_hour(t)
         ph = (t - 3.2 - L.STAGGER * k) / cast['period']
         walk = walking_hour(t)
@@ -118,7 +118,7 @@ def lad(k, t, solo_s):
         tb = s
     w = e * wave(cast['wave'], ph)
     bdz, bda, bdc = cast['body_g']
-    z = 0.05 * walk * abs(sinr(tb / 0.4)) + bdz * w
+    z = 0.05 * L.CAST_SCALE * walk * abs(sinr(tb / 0.4)) + bdz * w
     a = bda * w
     c = c + bdc * w
     bx, by, bz = cast['prop_base']
@@ -167,8 +167,8 @@ def puffin(hour, t):
         u = (t - L.CALL_FIRST - k * L.CALL_GAP) / L.BOB_LEN
         if 0 <= k < n and u < 1:
             b = 4 * u * (1 - u)
-            y -= 0.12 * b
-            z += 0.08 * b
+            y -= 0.12 * L.PUFFIN_SCALE * b
+            z += 0.08 * L.PUFFIN_SCALE * b
             a = 0.10 * b
     return -lid, y, z, a
 
@@ -274,13 +274,36 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES):
     w['Boat', 'z'] = L.SEA_Z + 0.04 * sinr(t / L.BOAT_ROCK)
     w['Boat', 'b'] = 0.012 * sinr(t / L.BOAT_ROCK + 0.25)
     w['Sea', 'z'] = L.SEA_Z + 0.05 * sinr(t / L.SEA_SWELL)
+    # foam lines run up the black beach and back, each a third of a swell behind the last
+    for i in range(L.WAVES_N):
+        w[f'Wave{i}', 'y'] = L.WAVE_Y + 0.45 * sinr(t / L.SEA_SWELL + i / 3)
+        w[f'Wave{i}', 'z'] = L.SEA_Z + 0.06 + 0.05 * sinr(t / L.SEA_SWELL)
+    # the waterfall's streaks fall one pattern step a second (wraps by exactly one step)
+    w['FallStreaks', 'z'] = L.FALL_TOP - L.FALL_STEP * frac(t / L.FALL_PERIOD)
+    # grass sways in groups; the mechanical puffins on the ledge turn their heads; chimney smoke drifts
+    for i in range(len(L.GRASS)):
+        w[f'Grass{i}', 'a'] = 0.025 * sinr(t / L.GRASS_PERIODS[0] + i * 0.17)
+        w[f'Grass{i}', 'b'] = 0.02 * cosr(t / L.GRASS_PERIODS[1] + i * 0.29)
+    for i in range(L.LEDGE_BIRDS):
+        w[f'LedgePuffin{i}', 'c'] = 0.12 * sinr(t / L.LEDGE_PERIOD + i * 0.37)
+    for i in L.SMOKES:
+        w[f'Smoke{i + 1:02}', 'a'] = 0.035 * sinr(t / L.SMOKE_PERIODS[0] + i * 0.29)
+        w[f'Smoke{i + 1:02}', 'b'] = 0.03 * cosr(t / L.SMOKE_PERIODS[1] + i * 0.13)
 
-    # day, dusk, night and dawn (HOWTO "Day and night recipe"); the grey-box has no skydome yet
+    # day, dusk, night and dawn: the sky domes and the two lights (HOWTO "Day and night recipe")
     day = sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600))
     warm = 4 * day * (1 - day)
+    w['IcelandSkyDay', 3051] = day
+    w['IcelandSkyWarm', 3051] = 0.45 * warm
     for actor, night, full, glow in L.LIGHTS:
         for cell, a, b, gl in zip((3048, 3049, 3050), night, full, glow):
             w[actor, cell] = a + day * (b - a) + warm * gl
+    # draw only the dome layers this moment needs (Lantern Bridge's cast1 lesson): night alone, day alone, all three
+    # only while dawn or dusk crossfades them
+    night_cell, day_cell, warm_cell = L.SKY_CELLS
+    cells[night_cell] = 1 if day < 0.999 else 0
+    cells[day_cell] = 1 if day > 0.001 else 0
+    cells[warm_cell] = 1 if warm > 0.005 else 0
 
     # houses: the first `houses` sites, and their windows after a fixed dusk stagger
     mod = hour * 60 + minute
@@ -289,6 +312,9 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES):
         stagger = (i * 5 % 8) * 7.5
         cells[L.HOUSE_CELL0 + i] = shown
         cells[L.LIT_CELL0 + i] = 1 if shown and lights and (mod >= 1050 + stagger or mod < 330 + stagger) else 0
+    cells[L.LAMP_CELL] = 1 if lights and (mod >= 1040 or mod < 345) else 0
+    # the dial says which half of the day it is (HOWTO D6): the 00-11 ring before noon, the 12-23 ring after
+    cells[L.DIAL_CELLS[0]], cells[L.DIAL_CELLS[1]] = (1, 0) if hour < 12 else (0, 1)
 
     # the camera
     pose = camera(minute, second, still)
@@ -299,7 +325,7 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES):
 
 
 # ---- the self-test -------------------------------------------------------------------------------------------------------
-BODY_R = 0.42                  # a lad's footprint radius, props included at hand height (the widest is 0.42)
+BODY_R = 0.42 * L.CAST_SCALE   # a lad's footprint radius, props included at hand height (the widest is 0.42 unscaled)
 
 
 def positions(w):
@@ -313,6 +339,10 @@ def positions(w):
 
 FIXED = {'Puffin': {'x': L.HATCH['x']}, 'Hatch': {'x': L.HATCH['x'], 'y': L.HATCH['y'], 'z': L.HATCH_HINGE_Z},
          'Boat': {'x': L.BOAT[0], 'y': L.BOAT[1]}, 'Sea': {'x': 0.0, 'y': 0.0}}
+FIXED.update({f'Wave{i}': {'x': 0.0} for i in range(L.WAVES_N)})
+FIXED.update({'FallStreaks': {'x': L.FALL['x'], 'y': L.RIDGE_Y - 0.12}})
+FIXED.update({f'Grass{i}': {'x': g[0], 'y': g[1], 'z': L.ground_z(*g)} for i, g in enumerate(L.GRASS)})
+FIXED.update({f'Smoke{i + 1:02}': dict(zip('xyz', L.chimney(i))) for i in L.SMOKES})
 FIXED.update({f'Gate{s}{k + 1}': {'x': L.HINGES[k][i][0], 'y': L.HINGES[k][i][1], 'z': 0.0}
               for k in range(L.N) for i, s in enumerate('LR')})
 
@@ -450,8 +480,8 @@ def selftest():
             p, _ = frame(10, minute, sec)
             for k, cast in enumerate(L.CAST):
                 n = k + 1
-                for pt in ((p[f'Lad{n}', 'x'], p[f'Lad{n}', 'y'], p[f'Lad{n}', 'z'] + cast['height'] + 0.25),
-                           (p[f'Prop{n}', 'x'], p[f'Prop{n}', 'y'], p[f'Prop{n}', 'z'] + 1.0)):
+                for pt in ((p[f'Lad{n}', 'x'], p[f'Lad{n}', 'y'], p[f'Lad{n}', 'z'] + cast['height'] + 0.4 * L.CAST_SCALE),
+                           (p[f'Prop{n}', 'x'], p[f'Prop{n}', 'y'], p[f'Prop{n}', 'z'] + 1.0 * L.CAST_SCALE)):
                     v = project(L.FRONT[:3], L.FRONT[3:], pt)[1]
                     top = max(top, v)
     assert top < min(dial_bottom, hatch_bottom) - 0.05, (top, dial_bottom, hatch_bottom)
@@ -482,7 +512,10 @@ def selftest():
     def jump(a, b):
         worst = 0.0
         for key, v in a.items():
-            if key[1] in ('x', 'y', 'z'):
+            if key in L.SAWTOOTH:
+                step = L.SAWTOOTH[key]
+                worst = max(worst, abs((b[key] - v + step / 2) % step - step / 2))
+            elif key[1] in ('x', 'y', 'z'):
                 worst = max(worst, abs(b[key] - v))
             elif key[1] in ('a', 'b', 'c'):
                 d = abs((b[key] - v + 0.5) % 1.0 - 0.5)        # a whole turn (the hands at the hour) is no jump

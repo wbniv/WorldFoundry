@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/312b523a1) | Icelandic village plan: record front-eye and cast-scale decisions |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/daad0092f) | Yule Lads' Cove: grey-box level, clearance gate and real-engine captures |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/6ea1907b2) | Icelandic village plan: record Will's decisions (2026-12-09) |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+312b523a1	author	Will Norris
+312b523a1	added	2
+312b523a1	deleted	0
+312b523a1	files	1
+312b523a1	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 daad0092f	author	Will Norris
 daad0092f	added	77
 daad0092f	deleted	7
