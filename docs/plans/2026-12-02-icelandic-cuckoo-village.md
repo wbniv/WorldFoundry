@@ -1,6 +1,6 @@
 # Yule Lads' Cove: an Icelandic cuckoo clock village
 
-**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); awaiting review. Nothing is built.** Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
+**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
 
 ## The idea
 
@@ -160,9 +160,9 @@ Engine code changes beyond the standing settings authorization require a concret
 - [ ] Every setting changes the running scene; verify mute and audio focus if sound ships.
 - [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass.
 
-## Questions for review
+## Decisions (Will, 2026‑12‑09: "taking your recommendations")
 
-1. Is the playful year-round meeting of Yule Lads and puffin right, or should a seasonal mode be designed separately?
-2. Is **Houses** right at a default of 13 (range 0 to 24), with the bays independent of it?
-3. Does the line procession give the thirteen enough personality, or should the show spend more time on smaller groups?
-4. Is **Yule Lads' Cove** a good working name?
+1. ~~Year-round Yule Lads and puffin together, no seasonal mode~~ — accepted; a seasonal mode would be a separate design.
+2. ~~**Houses** default 13, range 0 to 24, bays independent~~ — accepted.
+3. ~~The thirteen-strong line procession~~ — accepted as drawn; the grey-box checks that it reads in the wide view, and smaller groups are the fallback.
+4. ~~Working name **Yule Lads' Cove**~~ — accepted. The level id is `iceland_cuckoo_village` and never changes once saved Dream choices use it.
