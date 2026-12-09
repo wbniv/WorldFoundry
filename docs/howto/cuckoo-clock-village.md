@@ -10,7 +10,7 @@ This page is the village-specific layer. It assumes the general level guides bel
 
 | Read | Before | Why |
 |---|---|---|
-| [Level building and engine knowledge](../level-building.md) (start with its "Start here" and "Authoring conventions") | Planning | Actor types, materials and Cast1 performance, mesh origin and winding, lighting, the camera system, and the **room-bounds convention** |
+| [Level building and engine knowledge](../level-building.md) (start with its "Start here" and "Authoring conventions") | Planning, and again when you add the settings object | Actor types, materials and Cast1 performance, mesh origin and winding, lighting, the camera system, the **room-bounds convention** and the step-by-step recipe for [adding a settings object](../level-building.md#adding-a-settings-object-to-a-level) |
 | [Level design troubleshooting (the FAQ)](../level-design-troubleshooting.md) | Writing the generator, and whenever the engine misbehaves with no message | Room bounds ([parked actors abort silently](../level-design-troubleshooting.md#parked-actor-outside-room)), triangles too small, mesh names over 31 bytes, zForth `and`/`or`, texture and palette traps |
 | [OAS actor types](../2026-05-03-oas-actor-types.md) | Planning the cast and effects | What the engine already has: `Generator`, `Meter`, activation boxes and the rest, so a plan does not invent what exists |
 | [Forth math words](../forth-math-words.md) and [Forth script loading](../forth-script-loading.md) | Writing `forth.py` and the director | The real libm words (`sin-rev`, `atan2-rev`), and how a level's scripts load |
@@ -27,7 +27,7 @@ Will, 2026‑12‑01: one of the most important things is a collection of people
 
 | # | Standard |
 |--:|---|
-| C1 | A **troupe** of at least four performers that belong to the place, each with a prop or shape that reads in silhouette. |
+| C1 | A **troupe** of at least four performers that belong to the place, each with a prop or shape that reads in silhouette. Four stays the minimum (Will, 2026‑12‑09: "unless you have some exceptionally clever and/or comical reason otherwise"); a plan that departs from it states the reason. |
 | C2 | One **hour animal** with a door, hatch or hiding place it emerges from. |
 | C3 | The troupe stays visible between performances, each in its own bay. |
 | C5 | The hour animal is chosen per village. No real dogs on the Moon (Will, 2026‑12‑01); robot ones are allowed, not required. |
@@ -205,7 +205,7 @@ flowchart LR
 ```
 
 1. **Level.** `wflevels/<id>/build.sh` produces `wflevels/<id>-standalone.iff`. The id is the file name without `-standalone.iff`, and saved Dream choices use it, so never rename it.
-2. **Settings.** Add the `<Name>Settings` holder, ending in `@include global_settings.inc`, and its capabilities asset ([six pieces](combine-levels-chooser-and-screensaver-launch.md#5-give-every-level-settings-and-a-way-to-open-them)). Run `python3 scripts/audit-level-settings.py --roster clocks`.
+2. **Settings.** Add the `<Name>Settings` holder, ending in `@include global_settings.inc`, and its capabilities asset: follow the [recipe in the level guide](../level-building.md#adding-a-settings-object-to-a-level) (the [six pieces](combine-levels-chooser-and-screensaver-launch.md#5-give-every-level-settings-and-a-way-to-open-them) are its checklist), then run `python3 scripts/audit-level-settings.py --roster clocks`.
 3. **Roster.** Append one line to [clocks-menu.manifest](../../wflevels/clocks-menu.manifest): `level <id>-standalone.iff | <menu name> | <Dream label>`. Append at the **end**: the position is the level’s index.
 4. **Fit the video memory.** The package’s [wf_args.txt](../../android/screensaver/src/clocks/assets/wf_args.txt) gives 2048 × 1024 slots, with a 1024 × 1024 permanent slot by default. A village whose textures exceed that needs the file changed and every clock rechecked. Check the standalone’s `ROOM` allocation too.
 5. **Bundle.** `task clocks-bundle` packs the committed standalones into `wflevels/clocks-cd.iff`. After changing a level’s inputs, rebuild its standalone first (or `task clocks-regenerate` for all). Commit the standalone and the bundle together.
@@ -220,7 +220,7 @@ flowchart LR
 - **Keep every actor inside its room, even when hidden.** A director that parks an actor outside the room's bounds makes the engine abort with no message, only at the clock times when it does so. Clamp parked positions, and make the reference model's self-test assert every position lies in the room. Full entry in the [troubleshooting FAQ](../level-design-troubleshooting.md#parked-actor-outside-room); [Cloudgate Gompa's](../../wflevels/monastery_village/timeline.py) and [Yule Lads' Cove's](../../wflevels/iceland_cuckoo_village/timeline.py) self-tests do it.
 - **Repeating patterns, not unbounded counters.** Anything that cycles (vultures, smoke, a waterfall's streaks) should use a period that divides 3600 s and `t` (seconds since the hour), not seconds since midnight: a 32-bit float second of the day is only good to 8 ms, which is centimetres of a circling bird. A sawtooth that wraps by exactly one pattern period is not a jump; compare it modulo the period in the VM test.
 - **Frame budget on cast1 (Lantern Bridge's pass).** Draw only the sky layers each moment needs (night alone, day alone, all three only while crossfading), make solid models single-sided, and keep models built from loose flat faces (wings, wheels, leaves) on a double-sided material.
-- **Capture needs an engine that knows your settings type.** Rebuild it with `scripts/in-linux-container.sh scripts/build-wf-game-container.sh` after adding a `<Name>Settings` holder, or the engine stops at "Missing editable descriptors".
+- **Capture needs an engine that knows your settings type.** Rebuild it with `scripts/in-linux-container.sh scripts/build-wf-game-container.sh` after adding a `<Name>Settings` holder, or the engine stops at "Missing editable descriptors". Full entry in the [troubleshooting FAQ](../level-design-troubleshooting.md#missing-editable-descriptors); the steps are in the [level guide](../level-building.md#adding-a-settings-object-to-a-level).
 
 ## Acceptance checklist
 
@@ -240,6 +240,6 @@ flowchart LR
 
 ## To decide
 
-1. Should the troupe minimum stay at four?
+1. ~~Should the troupe minimum stay at four?~~ Yes, unless a plan has an exceptionally clever or comical reason to depart from it (Will, 2026‑12‑09); see C1.
 2. Should every village have the German dial’s 24-hour labels (`00`–`11` / `12`–`23`)?
 3. Should seasonal events be expected of each village, or stay optional?

@@ -1038,6 +1038,18 @@ cerror << "pos=(" << pp.X().AsFloat() << "," << pp.Y().AsFloat() << "," << pp.Z(
 
 ---
 
+## Added a `<Name>Settings` holder, level aborts with `Missing editable descriptors for actor N` {#missing-editable-descriptors}
+
+**Symptom:** The level stops at load with `Missing editable descriptors for actor 12` (the number is the settings object's actor index) and no other message. The same level built earlier ran.
+
+**Cause:** The engine you are running was compiled before the settings type was registered, so it has no descriptor for that object type (`Level::` in `wfsource/source/game/level.cc` looks the type up in the engine's table and aborts when it is missing). The container's `/build/wf-game` and a device APK's engine are separate builds, and neither updates when you edit the `.oas` or the registry.
+
+**Fix:** Rebuild the engine that runs the level: `scripts/in-linux-container.sh scripts/build-wf-game-container.sh` for desktop and capture runs, and a fresh APK build for a device (from a clean worktree of `HEAD` if other sessions have uncommitted engine edits). Check you added the `OBJECTENTRY` to `objects.mac`, ran `task gen-oas-headers`, added the one-line entries to `objects.col`, `objects.inc`, `objects.lc` and `objects.names`, and regenerated the `.oad`.
+
+**Related traps** (the whole recipe is in [the level guide](level-building.md#adding-a-settings-object-to-a-level)): a type inserted anywhere but the end of the registry makes already-built levels read another type's fields, so rebuild every level that carries a settings object after any registry change or merge; a comma in a help string breaks `prep`'s argument split; field indices come from the `catalog` tool, never by hand.
+
+---
+
 ## A scripted or hidden actor outside the room → silent abort, only at certain times {#parked-actor-outside-room}
 
 **Symptom:** The engine exits with no message, no `fell out of room` line and no assert, and only at particular clock times or script phases: a level that runs for minutes, then dies at 10:00:03 every time, or only when a particular figure is "off stage". Looks like a flaky crash; it is not.
