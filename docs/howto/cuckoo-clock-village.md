@@ -82,6 +82,7 @@ flowchart LR
 | D3 | Nothing covers the dial, the troupe or the animal’s door in that view, including moving scenery. |
 | D4 | **Journey** (a closed, level tour of about four minutes) and **Still** (one wide view) are both offered; Journey is the default. |
 | D5 | The camera and its near plane clear all geometry along the whole route, checked by the build. |
+| D6 | The dial says which half of the day it is. With **Arabic numerals**, use the German village's 24-hour labels (`00`–`11` on the outer ring, `12`–`23` inside, or the village's equivalent two-ring layout). With **Roman numerals** (I–XII), keep them and add one or more **night-time visual cues** that change between the AM and PM halves (a moon or sun disc, a dark or lit dial face, a star ring, a lamp that comes on); say in the plan which. (Will, 2026‑12‑09.) |
 
 Guideline: let the tour reveal several districts with something happening in each, and let the tower go out of sight once.
 
@@ -241,5 +242,5 @@ flowchart LR
 ## To decide
 
 1. ~~Should the troupe minimum stay at four?~~ Yes, unless a plan has an exceptionally clever or comical reason to depart from it (Will, 2026‑12‑09); see C1.
-2. Should every village have the German dial’s 24-hour labels (`00`–`11` / `12`–`23`)?
+2. ~~Should every village have the German dial’s 24-hour labels (`00`–`11` / `12`–`23`)?~~ If Arabic numerals, yes; if Roman (I–XII), keep them and add night-time visual cues (Will, 2026‑12‑09); see D6.
 3. Should seasonal events be expected of each village, or stay optional?
