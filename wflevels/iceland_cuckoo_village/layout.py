@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village'))
 import layout_data as P  # noqa: E402  the plan's numbers and the HOWTO's layout checks
 
 FOOTPRINT = P.FOOTPRINT
-ROOM = (-30.0, -24.0, -4.0, 30.0, 28.0, 24.0)          # the room actor's bounds; every actor stays inside, even hidden
+ROOM = (-30.0, -32.0, -4.0, 30.0, 28.0, 24.0)          # the room actor's bounds; every actor stays inside, even hidden
 
 # ---- the bank and its thirteen bays -------------------------------------------------------------------------------
 N = P.N_BAYS
@@ -34,6 +34,7 @@ SOLO_STEP = HOME_D + STEP_D + 0.6   # a solo walks this far out of its bay along
 LANE_SETBACK = P.LANE_SETBACK
 ADVANCE = 1.6                  # the procession's shared advance along the lane, to the left (-x), half a bay pitch
 GATE_LEAF = BAY_W / 2          # two leaves per bay, hinged at the bay's sides
+GATE_H = 0.75                  # low wicket gates: the lads stay visible in their bays between shows (HOWTO C3)
 
 
 def bay_slope(x):
@@ -114,7 +115,11 @@ SOLOS = {15: 0, 30: 6, 45: 12}                 # minute -> lad index: Sheep-Cote
 STAGGER = 0.23                                 # seconds between neighbouring lads' gesture phases
 
 # ---- the clock gable, the dial and the puffin's hatch ----------------------------------------------------------------
-CLOCK = P.CLOCK                                # x, y (centre), w, d, h (eave), face_y, dial_z, dial_r
+# GREY-BOX: the first engine capture showed the plan's front eye (0, -17.5, 8) cuts bays 1 and 13 off at the 91.5 degree
+# horizontal field: the bowl brings its ends toward the camera, and the procession's advance carries lad 1 further
+# out. The eye moves back over the cove to y = -26 (FRONT below; timeline's self-test now checks the width), and the
+# dial grows from r 1.5 to 1.95 and rises to z 7.0 (into the pediment) to keep more than 10 % of the picture height.
+CLOCK = dict(P.CLOCK, dial_z=7.0, dial_r=1.95)    # x, y (centre), w, d, h (eave), face_y, dial_z, dial_r
 GABLE_APEX = 10.4
 DIAL = {'x': CLOCK['x'], 'y': CLOCK['face_y'] - 0.06, 'z': CLOCK['dial_z'], 'r': CLOCK['dial_r']}
 HATCH = {'x': P.BURROW['x'], 'y': CLOCK['face_y'] - 0.06, 'z': P.BURROW['z'], 'w': 0.9, 'h': 0.8}  # centre of the door
@@ -145,7 +150,7 @@ HEADLAND = P.HEADLAND
 # GREY-BOX: sites 19, 20 and 23 (fish sheds) stood on the front view's sightlines to marks 1, 2, 12 and 13 once
 # Houses passed 18 (clearance.py found it); they move seaward onto the beach, below those sightlines.
 HOUSES = list(P.HOUSES)
-HOUSES[18] = (-15.0, -9.2) + tuple(HOUSES[18][2:])
+HOUSES[18] = (-17.5, -11.3) + tuple(HOUSES[18][2:])
 HOUSES[19] = (16.0, -10.9) + tuple(HOUSES[19][2:])
 HOUSES[22] = (11.6, -10.3) + tuple(HOUSES[22][2:])
 DEFAULT_HOUSES = P.DEFAULT_HOUSES
@@ -165,7 +170,7 @@ def ground_z(x, y):
 
 
 # ---- the camera -------------------------------------------------------------------------------------------------------
-FRONT = tuple(P.FRONT_EYE) + tuple(P.FRONT_LOOK)    # eye x, y, z, look x, y, z
+FRONT = (0.0, -26.0, 9.0, 0.0, 5.5, 4.6)         # eye x, y, z, look x, y, z (GREY-BOX: the plan's was (0, -17.5, 8) -> (0, 5.5, 5))
 FOV_V = 60.0
 HITHER = 0.12
 # Journey: the plan's six stops (front and harbour, along the turf gables, behind the roofs toward the ridge, past
@@ -208,7 +213,8 @@ OVERRIDE_LIGHTS_OFF = 297      # non-zero: Window lights off
 
 
 def dial_fraction():
-    return P.dial_fraction()
+    """The dial's share of the picture height from the level's front eye (HOWTO D1 wants at least 10 %)."""
+    return P.C.dial_fraction(FRONT[:3], (DIAL['x'], CLOCK['face_y'], DIAL['z']), DIAL['r'])
 
 
 def checks():

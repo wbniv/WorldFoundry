@@ -1,0 +1,115 @@
+"""Export Yule Lads' Cove's grey-box: the scene, the cast, the director and the actor map, in one Blender pass.
+
+    blender --background --python-exit-code 1 --python wflevels/iceland_cuckoo_village/generate.py
+
+Run by build.sh in the Blender container. Plan: docs/plans/2026-12-02-icelandic-cuckoo-village.md (build gate 2).
+Modelled on Lantern Bridge's generate.py, without a settings holder (phase 5) or a skydome (phase 4).
+"""
+import json
+import math
+from pathlib import Path
+import sys
+
+import bpy
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OAS = ROOT / 'wfsource/source/oas'
+sys.path[:0] = [str(ROOT / 'wftools'), str(HERE), str(HERE.parent / 'clock_common')]
+import layout as L  # noqa: E402
+import timeline as tl  # noqa: E402
+import director  # noqa: E402
+from scene import build  # noqa: E402
+from materials import SIZE, pixels, uv_material  # noqa: E402
+from clearance import check  # noqa: E402
+import wf_blender  # noqa: E402
+import wf_core  # noqa: E402
+from wf_blender.export_level import _seed_defaults  # noqa: E402
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+wf_blender.register()
+image = bpy.data.images.new('iceland.tga', width=SIZE, height=SIZE, alpha=False)
+image.pixels.foreach_set(pixels())
+image.filepath_raw = str(HERE / 'iceland.tga')
+image.file_format = 'TARGA_RAW'
+image.save()
+material = bpy.data.materials.new('IcelandCove')
+material.use_nodes = True
+tex = material.node_tree.nodes.new('ShaderNodeTexImage')
+tex.image = image
+bsdf = next(nd for nd in material.node_tree.nodes if nd.type == 'BSDF_PRINCIPLED')
+material.node_tree.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+material['wf_double_sided'] = False
+glow = material.copy()
+glow.name = 'IcelandCove-glow'
+glow['wf_prelit'] = True                       # lit windows keep their glow at night (HOWTO skydome step 6)
+
+
+def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = at
+    schema = OAS / (cls + '.oad')
+    obj['wf_schema_path'] = str(schema)
+    _seed_defaults(obj, wf_core.load_schema(str(schema)))
+    values = {'Mobility': 'Anchored', 'Model Type': 'Mesh' if data else 'None', 'Mass': 0., 'Visibility Mailbox': 1,
+              'Moves Between Rooms': 'False', 'Script': '', 'Number Of Local Mailboxes': 0, 'Script Controls Input': 'False'}
+    for k, v in {**values, **fields}.items():
+        obj['wf_' + k] = v
+    if data:
+        obj['wf_Mesh Name'] = obj['wf_original_mesh_name'] = name + '.iff'
+    else:
+        obj['wf_original_bbox'] = bounds or (-.05, -.05, -.05, .05, .05, .05)
+        obj['wf_had_authored_bbox'] = True
+    return obj
+
+
+actor('Level', 'levelobj')
+actor('Room', 'room', bounds=L.ROOM)
+direct = actor('Director', 'director')
+actor('Player', 'player', (0, -6, .7), **{'Visibility Mailbox': 0})
+eye, look = L.FRONT[:3], L.FRONT[3:]
+actor('Camera', 'camera', eye, **{'Mobility': 'Camera', 'Moves Between Rooms': 'True', 'FoggingStartDistance': 100.,
+                                  'FoggingCompleteDistance': 150.})
+actor('LookAt', 'target', look)
+actor('cs_wide', 'camshot', eye, **{'Follow': 'LookAt', 'Target': 'LookAt', 'Track Object': 'LookAt', 'Rotation': 'Fixed',
+      'Position X': 'Absolute', 'Position Y': 'Absolute', 'Position Z': 'Absolute', 'Hither': L.HITHER, 'Yon': 110.,
+      'FOV': L.FOV_V, 'Pan Time In Seconds': 0.})
+actor('Ambient', 'light', lightType='Ambient', lightRed=.64, lightGreen=.63, lightBlue=.62)
+sun = actor('Sun', 'light', lightType='Directional', lightRed=.78, lightGreen=.76, lightBlue=.69)
+sun.rotation_euler = (0, math.radians(40), math.radians(58))
+# No skydome in the grey-box (plan build step 4 paints the panorama): a plain sky colour behind everything.
+actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0x9fb8c8})
+
+scene = build()
+check(scene.models)
+rest, _ = tl.frame(10, 8, 0)
+for name, (m, at, cell) in scene.models.items():
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(m.vertices, [], m.faces)
+    mesh.update()
+    # lit windows and the dial keep their light at night (HOWTO: the dial stays readable at night)
+    mesh.materials.append(glow if name.startswith(('Lit', 'Dial')) else material)
+    uv = mesh.uv_layers.new(name='UVMap')
+    for poly, color in zip(mesh.polygons, m.colors):
+        # Project along the dominant normal so every face lands inside its colour's tile.
+        axes = sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2]
+        axes.sort()
+        coords = [tuple(m.vertices[mesh.loops[i].vertex_index][j] for j in axes) for i in poly.loop_indices]
+        low = tuple(map(min, zip(*coords)))
+        high = tuple(map(max, zip(*coords)))
+        for i, p in zip(poly.loop_indices, coords):
+            u, v = ((p[j] - low[j]) / max(.0001, high[j] - low[j]) for j in (0, 1))
+            atlas_u, atlas_v = uv_material(color, u, v)
+            uv.data[i].uv = (atlas_u, 1 - atlas_v)         # textile writes rows in image order (row 0 at the top)
+    obj = actor(name, 'platform', at, mesh, **{'Visibility Mailbox': cell})
+    obj.rotation_euler = tuple(rest.get((name, k), 0.0) * math.tau for k in 'abc')
+
+indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
+missing = [n for n in director.ACTORS if n not in indices]
+assert not missing, f'actors the director writes are missing: {missing}'
+direct['wf_Script'] = director.script(indices)
+(HERE / 'actor-map.json').write_text(json.dumps({'indices': indices}, indent=2) + '\n')
+bpy.ops.wf.export_level(filepath=str(HERE / 'iceland_cuckoo_village.lev'))
+tris = sum(sum(len(f) - 2 for f in m.faces) for m, _, _ in scene.models.values())
+print(f"Yule Lads' Cove grey-box: {len(indices)} actors, {tris} triangles")

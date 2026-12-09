@@ -1,0 +1,70 @@
+"""Yule Lads' Cove: the reference model's own checks, the director in the real zForth VM, the plan's layout checks
+and the exported level's actor map.
+
+Plan docs/plans/2026-12-02-icelandic-cuckoo-village.md (Build gates 2 and 3, Acceptance 3; HOWTO T1 to T4). The VM
+comparison is tests/verify_iceland_cuckoo_village_forth.py; the Journey clearance runs at build time
+(wflevels/iceland_cuckoo_village/clearance.py, inside the Blender export) and here against the pure-Python scene.
+
+    scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village.py
+"""
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+import level_modules  # noqa: E402
+
+LEVEL = ROOT / "wflevels/iceland_cuckoo_village"
+
+
+def test_the_plan_layout_still_holds_together():
+    L = level_modules.load("iceland_cuckoo_village", "layout")
+    assert L.P.checks() == [], "the plan's own numbers"
+    assert L.checks() == [], "the level's houses (three sheds moved seaward in the grey-box)"
+
+
+def test_the_reference_model_checks_itself():
+    tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")[1]
+    tl.selftest()
+
+
+def test_the_director_matches_the_reference_model_in_the_real_vm():
+    import verify_iceland_cuckoo_village_forth as v
+    with tempfile.TemporaryDirectory() as tmp:
+        count, worst, bad, here = v.run(Path(tmp))
+    assert not bad, "\n".join(bad[:20])
+    assert count > 4000
+    assert here < 64 * 1024, f"the director takes {here} bytes of the 128 KB zForth dictionary"
+
+
+def test_houses_show_the_first_n_sites_and_their_lights_follow():
+    L, tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")
+    for houses in range(L.MAX_HOUSES + 1):
+        _, cells = tl.frame(21, 0, 0.0, houses=houses)               # night: every shown house is lit
+        shown = [cells[L.HOUSE_CELL0 + i] for i in range(L.MAX_HOUSES)]
+        lit = [cells[L.LIT_CELL0 + i] for i in range(L.MAX_HOUSES)]
+        assert shown == [1] * houses + [0] * (L.MAX_HOUSES - houses)
+        assert lit == shown
+    _, cells = tl.frame(21, 0, 0.0, lights=0)
+    assert not any(cells[L.LIT_CELL0 + i] for i in range(L.MAX_HOUSES))
+    _, cells = tl.frame(12, 0, 30.0)
+    assert not any(cells[L.LIT_CELL0 + i] for i in range(L.MAX_HOUSES)), "no lit windows at noon"
+
+
+def test_the_journey_clears_the_scene_and_the_front_view_sees_the_show():
+    """The same gate generate.py runs inside Blender, here on the pure-Python scene (all 24 houses)."""
+    scene, clearance = level_modules.load("iceland_cuckoo_village", "scene", "clearance")
+    report = clearance.check(scene.build().models)
+    assert report["eye_min"] >= clearance.EYE_CLEAR
+
+
+def test_the_exported_actor_map_names_every_actor_the_director_writes():
+    D = level_modules.load("iceland_cuckoo_village", "layout", "timeline", "forth", "director")[3]
+    data = json.loads((LEVEL / "actor-map.json").read_text())
+    missing = [n for n in D.ACTORS if n not in data["indices"]]
+    assert not missing
+    L = level_modules.load("iceland_cuckoo_village", "layout")
+    for i in range(L.MAX_HOUSES):
+        assert f"House{i + 1:02}" in data["indices"] and f"Lit{i + 1:02}" in data["indices"]

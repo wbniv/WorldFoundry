@@ -455,6 +455,22 @@ def selftest():
                     v = project(L.FRONT[:3], L.FRONT[3:], pt)[1]
                     top = max(top, v)
     assert top < min(dial_bottom, hatch_bottom) - 0.05, (top, dial_bottom, hatch_bottom)
+    # and the held view frames the whole stage: every lad, his prop and his gate stay inside the picture's width
+    # (the plan's first front eye cut bays 1 and 13 off; found in the first engine capture, 2026-12-09)
+    widest = 0.0
+    for minute, secs in ((0, [i / 10 for i in range(241)]), (15, [i / 10 for i in range(81)]), (45, [i / 10 for i in range(81)])):
+        for sec in secs:
+            p, _ = frame(10, minute, sec)
+            for k in range(L.N):
+                n = k + 1
+                pts = [(p[f'Lad{n}', 'x'], p[f'Lad{n}', 'y'], 0.0), (p[f'Prop{n}', 'x'], p[f'Prop{n}', 'y'], 0.5)]
+                pts += [(hx + sg * L.GATE_LEAF * cosr(p[f'Gate{sd}{n}', 'c']), hy + sg * L.GATE_LEAF * sinr(p[f'Gate{sd}{n}', 'c']), 0.0)
+                        for (hx, hy), sd, sg in ((L.HINGES[k][0], 'L', 1), (L.HINGES[k][1], 'R', -1))]
+                for pt in pts:
+                    for dx in (-BODY_R, BODY_R):
+                        widest = max(widest, abs(project(L.FRONT[:3], L.FRONT[3:], (pt[0] + dx, pt[1], pt[2]))[0]))
+    assert widest < 0.98, ('a lad leaves the held view', widest)
+    assert L.dial_fraction() >= 0.10, L.dial_fraction()
     # every actor stays inside the room, parked or not, at random times and all through the shows (Cloudgate pitfall)
     rng = random.Random(1225)
     samples = [(rng.randrange(24), rng.randrange(60), rng.uniform(0, 60)) for _ in range(3000)]
@@ -491,7 +507,7 @@ def selftest():
         prev = cur
     print(f'timeline selftest: OK (closest neighbours {near:.2f} m apart, tightest gate {gate_room:.2f} m, '
           f'Journey up to {fastest:.2f} m/s, lap {(900 - L.HOLD_QUARTER) / L.LAPS_PER_QUARTER:.0f} s, '
-          f'figures top out at v={top:.2f} below the dial {dial_bottom:.2f} and hatch {hatch_bottom:.2f}; '
+          f'widest u={widest:.2f}; figures top out at v={top:.2f} below the dial {dial_bottom:.2f} and hatch {hatch_bottom:.2f}; '
           f'dial {L.dial_fraction() * 100:.1f} % of picture height)')
 
 

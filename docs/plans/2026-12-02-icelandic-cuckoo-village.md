@@ -1,6 +1,6 @@
 # Yule Lads' Cove: an Icelandic cuckoo clock village
 
-**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
+**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** **Update 2026‑12‑09: build gates 2 and 3 are done** (grey-box level, `timeline.py`, zForth director and real-VM test, real-engine captures): [wflevels/iceland_cuckoo_village/](../../wflevels/iceland_cuckoo_village/README.md) and the Grey-box verification section at the end. Phases 4 to 6 (art, settings, sound, packaging, devices) are not started. Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
 
 ## The idea
 
@@ -143,8 +143,8 @@ stateDiagram-v2
 ## Build and gates
 
 1. ~~**Visual review drawings:** front elevation, overhead plan with route, Houses drawing and settings form~~ (done 2026‑12‑09, above; `python3 layout_data.py` prints "layout holds together"). Still to review: the concept art, individual silhouettes and the artistic mixing of seasons.
-2. **Grey-box first:** block the gable, puffin hatch, 13 differently shaped figures, marks, lane and camera. Capture all three solos and the whole 24 s show. Gate on a readable dial, visible hatch, recognizable figures, unobstructed routes and camera clearance; revise before detailed art.
-3. **Clock first:** write `timeline.py`, then the director; compare them in the real zForth VM. Include all 13 paths, gestures, puffin and camera. Sample boundaries and jumps, including midnight and noon.
+2. ~~**Grey-box first:** block the gable, puffin hatch, 13 differently shaped figures, marks, lane and camera. Capture all three solos and the whole 24 s show. Gate on a readable dial, visible hatch, recognizable figures, unobstructed routes and camera clearance; revise before detailed art.~~ (done 2026‑12‑09: `wflevels/iceland_cuckoo_village/build.sh`; 58 real-engine captures, each checked against `timeline.py` before it was taken; the build's clearance gate passes. The grey-box revised five layout numbers, listed in the [README](../../wflevels/iceland_cuckoo_village/README.md#grey-box-changes-to-the-plans-layout-numbers): the front eye moved back to (0, −26, 9) and the dial grew to r 1.95 because the plan's eye cut bays 1 and 13 off.)
+3. ~~**Clock first:** write `timeline.py`, then the director; compare them in the real zForth VM. Include all 13 paths, gestures, puffin and camera. Sample boundaries and jumps, including midnight and noon.~~ (done 2026‑12‑09: 4984 frames, 0 mismatches, worst 0.07 mm; commit 786ff12ec.)
 4. **World and assets:** build original turf houses, headland, sea, sky and cast in `wflevels/iceland_cuckoo_village/`, with `build.sh`, director, generator and README. Share meshes and textures where sensible. Count actors, triangles, draw calls, texture pages and memory; measure an early grey-box on a Chromecast before committing to all effects. Reduce distant life and batch static scenery if the budget is poor, without removing any of the thirteen.
 5. **Settings and sound:** register the pre-approved settings holder and generated schema, implement each exposed control, and record sound provenance. If audio is not ready, omit the Sound control until it works.
 6. **Review and packaging:** verify on desktop and available Chromecasts; use the [3D Clocks packaging workflow](../howto/cuckoo-clock-village.md#adding-a-village-to-the-3d-clocks-package), including standalone rebuild, capabilities audit, bundle and byte checks. Batch/deploy when requested under that workflow. Coordinator owns complete Chromecast sessions.
@@ -153,10 +153,10 @@ Engine code changes beyond the standing settings authorization require a concret
 
 ## Acceptance
 
-- [ ] Day, dusk and night captures show 10:08 and an unobstructed dial at least 10% of screen height in the performance view; all thirteen and the puffin hatch are visible.
-- [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls.
-- [ ] Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.
-- [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry.
+- [ ] Day, dusk and night captures show 10:08 and an unobstructed dial at least 10% of screen height in the performance view; all thirteen and the puffin hatch are visible. — grey-box evidence 2026‑12‑09: 10:08, 18:00 and 21:40 Still captured, dial 10.7 %, all 13 and the hatch visible (verification step 1); open until the final art and skydome.
+- [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls. — grey-box evidence 2026‑12‑09: all three solos, the whole 12:00 show and 01:00's call captured (step 2); open until the final cast.
+- [x] ~~Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.~~ — 2026‑12‑09, step 3. No audio exists yet; the call schedule (`timeline.call_at`) is a pure function of the clock, so a jump cannot replay a call.
+- [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry. — grey-box evidence 2026‑12‑09: clearance gate over the whole route with all 24 houses, 8 engine frames across a lap (step 4); open until the skydome exists.
 - [ ] Every setting changes the running scene; verify mute and audio focus if sound ships.
 - [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass.
 
@@ -166,3 +166,73 @@ Engine code changes beyond the standing settings authorization require a concret
 2. ~~**Houses** default 13, range 0 to 24, bays independent~~ — accepted.
 3. ~~The thirteen-strong line procession~~ — accepted as drawn; the grey-box checks that it reads in the wide view, and smaller groups are the fallback.
 4. ~~Working name **Yule Lads' Cove**~~ — accepted. The level id is `iceland_cuckoo_village` and never changes once saved Dream choices use it.
+
+## Grey-box verification (2026‑12‑09)
+
+Run from the repository root in the project's containers (Blender export in `wf-blender`, everything else in `wf-linux-test`). The engine is the Release build from `scripts/build-wf-game-container.sh`. Every capture below comes from the real engine at a frozen wall clock, and `capture.py` refuses to take a frame until the camera, all 13 lads and props, the puffin and the 24 house cells match `timeline.py` within 20 mm. All 58 matched to under 0.1 mm.
+
+1. **Front view at 10:08, dusk and night; dial, hatch, all thirteen.**
+
+    ```
+    $ bash wflevels/iceland_cuckoo_village/build.sh
+    Journey clearance: 1.25 m minimum eye distance; 15939 near-plane samples clear; the front view sees all 37 targets (dial, hatch, puffin, 13 lads, 13 marks); 5338 static triangles
+    Yule Lads' Cove grey-box: 126 actors, 8858 triangles
+    ✓ built /src/wflevels/iceland_cuckoo_village.iff (1060864 bytes)
+    ✓ built /src/wflevels/iceland_cuckoo_village-standalone.iff (1064960 bytes)
+    $ scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 wflevels/iceland_cuckoo_village/capture.py --engine /build/wf-game/src/engine/wf_game /build/iceland-caps/final --still 10:08:00 18:00:00 21:40:00
+    /build/iceland-caps/final/10-08-00-still.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/final/18-00-00-still.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/final/21-40-00-still.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    ```
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/front-10-08-still.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/night-21-40-still.png" width="700">
+
+    PASS (grey-box): the dial reads 10:08 and 21:40 and fills 10.7 % of the picture height. The hatch is clear of everything, and all 13 lads stand visible in their bays behind low gates, distinct by colour, height, hat and prop. They are small in the wide view, about 25 px tall at 720p. The first capture **failed**: the plan's eye cut bays 1 and 13 off and the closed full-height gates hid every lad. The fixes are listed in the README.
+
+2. **The three solos and the whole show (12 calls at noon, 1 at 01:00).**
+
+    ```
+    $ scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" bash /build/iceland-caps/caps.sh
+    (58 frames: 12:00 at 19 moments from :00 to :23.6, 01:00 at :00.5 :01.4 :03, each solo at 7 moments, 8 Journey moments, 06:00/18:00/21:40 Still, lights off, Houses 0/6/24)
+    $ grep -c "engine vs timeline.py: 0.0 mm" /tmp/claude-1000/s/516187819751/scratchpad/caps-final.log
+    58
+    ```
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/sheet-hour-12-00.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/sheet-solos.png" width="700">
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/zoom-solos-procession-dial-puffin.png" width="700">
+
+    PASS (grey-box): gates open, and by :03 the thirteen stand on their marks as one line. The line advances 1.6 m to the left by :16 and is home by :21.5, with gates shut at :23.6. Each soloist leaves through his own gate while the rest stay home. The puffin is out and mid-bob at 12:00:16.8, the twelfth call. The advance reads in the wide view, but only just: it is half a bay pitch. The puffin is small (0.64 m) in the wide view.
+
+3. **Reference model and the real zForth VM.**
+
+    ```
+    $ scripts/in-linux-container.sh bash -c 'cd wflevels/iceland_cuckoo_village && python3 timeline.py'
+    timeline selftest: OK (closest neighbours 2.24 m apart, tightest gate 0.26 m, Journey up to 1.22 m/s, lap 223 s, widest u=0.95; figures top out at v=-0.17 below the dial 0.02 and hatch -0.02; dial 10.7 % of picture height)
+    $ scripts/in-linux-container.sh python3 tests/verify_iceland_cuckoo_village_forth.py
+    4984 frames; worst position 0.068 mm, rotation 2.28e-06 rev; 0 mismatches; zForth dictionary 19327 bytes after loading the director
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village.py
+    ......                                                                   [100%]
+    6 passed in 67.71s (0:01:07)
+    ```
+
+    PASS: the cases cover every action boundary at ±3 ms, every puffin call edge, the show frame by frame at 00, 01, 10 and 12, entry at 09:59:59, 10:00:10, 10:30:04, 23:59:59, noon and midnight, jumps both ways, a whole Journey quarter, dawn and dusk, Still, lights off and Houses 0, 6 and 24. As a mutation check, changing one constant in lad 1's turn gave 4746 mismatches.
+
+4. **Journey clearance and the held view.**
+
+    The clearance output is the build's line in step 1: 1.25 m minimum eye distance with all 24 houses standing, 15939 near-plane rays clear, and the front view sees all 37 targets.
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/sheet-journey.png" width="700">
+
+    PASS (grey-box): no clipping in the eight lap frames, and the camera is held at the front through each show. A plain sky box stands in for the skydome, and its edges show, so "no sky seam" waits for phase 4.
+
+5. **Settings stand-ins change the running scene.**
+
+    <img src="2026-12-02-icelandic-cuckoo-village/greybox/sheet-light-houses.png" width="700">
+
+    PASS (grey-box): Houses 0, 6 and 24 add whole houses in the fixed order, Window lights off darkens the windows at 21:40, and Still holds the front view. These run through override cells 297 to 299 (README), not the settings form, which is phase 5.
+
