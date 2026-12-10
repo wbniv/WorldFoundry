@@ -1,0 +1,15 @@
+#ifndef _IcelandVillageSettings_HP
+#define _IcelandVillageSettings_HP
+#include "actor.hp"
+class IcelandVillageSettings : public Actor {
+public:
+    IcelandVillageSettings(const SObjectStartupData* startupData);
+    virtual ~IcelandVillageSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadIcelandVillageSettings(const SObjectStartupData* startupData);
+#endif

@@ -16,3 +16,8 @@ source scripts/level-build.sh
 wf_level_build "$0" "$@"
 blender --background --python-exit-code 1 --python wflevels/iceland_cuckoo_village/generate.py
 bash wftools/wf_blender/build_level_binary.sh iceland_cuckoo_village
+# The phone form's capabilities asset (docs/level-building.md, settings recipe step 8).
+python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/icelandvillagesettings.oad \
+    --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/iceland_cuckoo_village/actor-map.json \
+    --actor-name IcelandVillageSettings --type IcelandVillageSettings --title "Yule Lads' Cove" \
+    --out android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json

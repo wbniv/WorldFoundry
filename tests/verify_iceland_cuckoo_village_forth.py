@@ -11,8 +11,8 @@ village.md, Acceptance 3 (HOWTO T4):
   - entry at 09:59:59, 10:00:10, 10:30:04, 23:59:59, noon and midnight, and clock jumps both ways (every frame is a
     jump: the director keeps no state, so a jump is just the next sample);
   - the waterfall's sawtooth compared modulo its pattern step (HOWTO pitfall);
-  - a whole Journey quarter, Still, dawn and dusk, Window lights off and Houses 0, 6 and 24 (the override cells
-    that stand in for the phase-5 settings holder);
+  - a whole Journey quarter, Still, dawn and dusk, Window lights off and Houses 0, 6 and 24, answered to property@
+    from a table as the IcelandVillageSettings holder would; and with no holder at all, the defaults;
   - the stacks stay balanced every frame.
 
     python3 tests/verify_iceland_cuckoo_village_forth.py
@@ -33,6 +33,14 @@ import verify_minute_machine_forth as mm  # noqa: E402
 L, tl, _F, D = level_modules.load("iceland_cuckoo_village", "layout", "timeline", "forth", "director")
 
 HOST = (mm.HOST
+        .replace('static std::vector<W> writes;', 'static std::vector<W> writes;\nstatic std::map<std::pair<int,int>, float> props;')
+        .replace('  else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}',
+                 '''  else if ((int)id == 178) { int f = (int)zf_pop(c); int a = (int)zf_pop(c); auto it = props.find({a, f});
+    zf_push(c, it == props.end() ? 0.0f : it->second); zf_push(c, it == props.end() ? 0.0f : 1.0f); }
+  else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}''')
+        .replace("else if (line[0] == 'T') {", '''else if (line[0] == 'P') { int a, f; float v; sscanf(line + 2, "%d %d %f", &a, &f, &v); props[{a, f}] = v; }
+    else if (line[0] == 'Q') { props.clear(); }
+    else if (line[0] == 'T') {''', 1)
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
                  '      for (auto& kv : mbx) if (kv.first >= 200 && kv.first < 297) printf("V %d %.9g\\n", kv.first, kv.second);')
@@ -40,9 +48,12 @@ HOST = (mm.HOST
                  '''else if (line[0] == 'H') { zf_cell h = 0; zf_uservar_get(&ctx, ZF_USERVAR_HERE, &h); printf("HERE %d\\n", (int)h); fflush(stdout); }
     else if (line[0] == 'T') {''')
         .replace('eval("mm-tick")', 'eval("ic-tick")'))
-assert HOST.count("ic-tick") == 1 and '"V %d' in HOST and "HERE %d" in HOST, \
+assert HOST.count("ic-tick") == 1 and '"V %d' in HOST and "HERE %d" in HOST and "(int)id == 178" in HOST, \
     "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND"]
+# the settings holder's field indices, as the catalog tool gives them for icelandvillagesettings.oad (checked against
+# the exported actor map by tests/test_iceland_cuckoo_village.py)
+FIELDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -53,10 +64,14 @@ class Host:
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
     def settings(self, still: int, lights: int, houses: int):
-        """The override cells (layout.py): 0 means the plan's default."""
-        self.proc.stdin.write(f"M {L.OVERRIDE_STILL} {still}\n")
-        self.proc.stdin.write(f"M {L.OVERRIDE_LIGHTS_OFF} {0 if lights else 1}\n")
-        self.proc.stdin.write(f"M {L.OVERRIDE_HOUSES} {0 if houses == L.DEFAULT_HOUSES else houses + 1}\n")
+        """The holder's fields, answered to property@ as the engine would."""
+        who = self.ix[L.SETTINGS_TYPE]
+        for label, value in (("Camera motion", still), ("Window lights", lights), ("Houses", houses)):
+            self.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
+
+    def no_holder(self):
+        """No settings object (an older engine or level): property@ answers \"not valid\" and the defaults apply."""
+        self.proc.stdin.write("Q\n")
 
     def here(self) -> int:
         self.proc.stdin.write("H\n")
@@ -89,8 +104,11 @@ class Host:
 
 def build(tmp: Path):
     ix = {name: 100 + i for i, name in enumerate(D.ACTORS)}
-    shim = types.SimpleNamespace(definitions=lambda ix: D.script(ix), default_indices=lambda: ix)
-    return mm.build_with(tmp, HOST, CONSTANTS, shim)
+    shim = types.SimpleNamespace(definitions=lambda ix: D.script(ix, FIELDS), default_indices=lambda: ix)
+    ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
+    with (tmp / "bootstrap.fth").open("a") as f:
+        f.write(": property@ 178 sys ;\n")                     # as scripting_zforth.cc registers it
+    return ids, ix
 
 
 # Every action boundary (seconds after the hour, or into a solo); each is sampled just before, on and just after.
@@ -157,6 +175,10 @@ def run(tmp: Path):
                 count += 1
                 compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights} houses={houses}", host.frame(h, m, s),
                         tl.frame(h, m, s, still=still, lights=lights, houses=houses), ids, ix, bad, worst)
+        host.no_holder()                                       # no settings object: the defaults apply
+        for h, m, s in ((21, 40, 0.0), (10, 0, 10.0), (14, 2, 30.0)):
+            count += 1
+            compare(f"no holder {h:02}:{m:02}:{s:06.3f}", host.frame(h, m, s), tl.frame(h, m, s), ids, ix, bad, worst)
     finally:
         host.close()
     return count, worst, bad, here

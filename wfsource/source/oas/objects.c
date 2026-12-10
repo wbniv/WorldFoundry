@@ -245,6 +245,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadAdventSettings(startData); 
 			break;
+        	case Actor::IcelandVillageSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadIcelandVillageSettings(startData); 
+			break;
 
 
 
@@ -485,6 +489,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::AdventSettings_KIND:
 			object = OadAdventSettings(startData); 
+			break;
+        	case Actor::IcelandVillageSettings_KIND:
+			object = OadIcelandVillageSettings(startData); 
 			break;
 
 

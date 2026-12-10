@@ -85,6 +85,7 @@ OBJECTSHEADER
         OBJECTENTRY(LanternBridgeSettings,0)
         OBJECTENTRY(MonasterySettings,0)
         OBJECTENTRY(AdventSettings,0)
+        OBJECTENTRY(IcelandVillageSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

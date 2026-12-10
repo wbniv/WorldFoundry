@@ -1,0 +1,11 @@
+@* Runtime controls for Yule Lads' Cove, the Icelandic cuckoo clock village (docs/plans/2026-12-02-icelandic-cuckoo-village.md, "Settings").
+TYPEHEADER(Iceland Village Settings,IcelandVillageSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Yule Lads Cove,1)
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Windows and lamps glow from dusk to dawn in a fixed stagger")
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Journey tours the cove and holds the front view for each show; Still stays on the front view")
+    TYPEENTRYINT32(Houses,,0,24,13,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of turf houses round the cove; the thirteen bays and the show never change")
+    TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Date-based events: none are built yet so this has no effect; the Yule Lads and the puffin appear all year")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER

@@ -256,11 +256,12 @@ LAMP_CELL = 280                # the lane's lamps: Window lights on, from dusk t
 DIAL_CELLS = (281, 282)       # the dial's 00-11 ring (before noon) and 12-23 ring (after): which half of the day (D6)
 DIAL_LABEL_R, DIAL_DIGIT_H = 1.42, 0.40   # PROPOSAL for Will: one upright 24-hour ring at a time, as the German village
 SKY_CELLS = (284, 285, 286)    # night, day and twilight domes: only the layers a moment needs are drawn
-# Until the phase-5 IcelandVillageSettings holder exists, the director reads its three settings from these cells,
-# which nothing else writes (0 = the plan's defaults); capture.py sets them through the debug bridge.
-OVERRIDE_STILL = 299           # non-zero: Still
-OVERRIDE_HOUSES = 298          # non-zero: Houses = value - 1
-OVERRIDE_LIGHTS_OFF = 297      # non-zero: Window lights off
+
+# ---- the settings holder (phase 5: wfsource/source/oas/icelandvillagesettings.oas) ------------------------------------
+SETTINGS_TYPE = 'IcelandVillageSettings'
+# director word, field label, default when the holder or its field is absent (the .oas defaults)
+SETTINGS = (('still', 'Camera motion', 0), ('houses', 'Houses', DEFAULT_HOUSES), ('lights', 'Window lights', 1))
+SEASONAL_FIELD = 'Seasonal events'   # in the form, read by nothing yet: no seasonal event is built (its help says so)
 
 
 def dial_fraction():

@@ -508,6 +508,10 @@ def selftest():
     for h, m, s in samples:
         for still in (0, 1):
             assert_in_room(frame(h, m, s, still=still, houses=rng.randrange(25))[0], (h, m, s, still))
+    for houses in (0, L.MAX_HOUSES):                       # both ends of the Houses slider, explicitly
+        for h, m, s in samples[::7]:
+            for still in (0, 1):
+                assert_in_room(frame(h, m, s, still=still, houses=houses)[0], (h, m, s, still, houses))
     # continuity: no pose jumps anywhere in the shows, across the hour and the quarters, or along the Journey
     def jump(a, b):
         worst = 0.0

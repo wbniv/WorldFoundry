@@ -1,7 +1,7 @@
 """Capture real desktop frames of Yule Lads' Cove at arbitrary device-local times, and check the engine's poses.
 
 Each stamp starts the engine with the wall clock frozen there (WF_WALL_CLOCK=HH:MM:SS[.mmm]@0), sets the settings
-through the override cells (layout.OVERRIDE_*, until the phase-5 settings holder exists), waits until the camera
+holder's fields with --property (IcelandVillageSettings.<field>=value), waits until the camera
 reaches the pose timeline.py gives for that clock, checks every lad, the puffin and the hatch against timeline.py,
 and only then takes the screenshot. Run it in the linux-test container under Xvfb (see README.md).
 
@@ -41,8 +41,9 @@ args = parser.parse_args()
 args.out = args.out.resolve()
 args.out.mkdir(parents=True, exist_ok=True)
 indices = json.loads((HERE / 'actor-map.json').read_text())['indices']
-overrides = {L.OVERRIDE_STILL: 1 if args.still else 0, L.OVERRIDE_LIGHTS_OFF: 1 if args.lights_off else 0,
-             L.OVERRIDE_HOUSES: 0 if args.houses == L.DEFAULT_HOUSES else args.houses + 1}
+properties = [f'--property={L.SETTINGS_TYPE}.Camera motion={1 if args.still else 0}',
+              f'--property={L.SETTINGS_TYPE}.Window lights={0 if args.lights_off else 1}',
+              f'--property={L.SETTINGS_TYPE}.Houses={args.houses}']
 # what the frame must show before it is taken: the camera, every lad and prop, the puffin and the hatch
 CHECKED = (['Camera'] + [f'Lad{k + 1}' for k in range(L.N)] + [f'Prop{k + 1}' for k in range(L.N)] + ['Puffin'])
 
@@ -58,14 +59,12 @@ for i, stamp in enumerate(args.times):
            '-rate20', '-width=1280', '-height=720', '--no-fps',
            '--vram-width=4096', '--vram-height=2048',
            '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=1024', '--vram-perm-height=1024',
-           '--debug-bind', '127.0.0.1', '--debug-port', str(port)]
+           '--debug-bind', '127.0.0.1', '--debug-port', str(port)] + properties
     with path.with_suffix('.log').open('w') as log:
         proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             client = BridgeClient(port=port, timeout=45)
             try:
-                for cell, value in overrides.items():
-                    client.set_mailbox(cell, value)
                 watches = [(indices[name], AXES[a]) for name in CHECKED for a in 'xyz']
                 watches += [(indices['Director'], L.HOUSE_CELL0 + j) for j in range(L.MAX_HOUSES)]
                 for idx, mbx in watches + [(indices['Player'], TIME)]:

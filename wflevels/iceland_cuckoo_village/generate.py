@@ -3,11 +3,12 @@
     blender --background --python-exit-code 1 --python wflevels/iceland_cuckoo_village/generate.py
 
 Run by build.sh in the Blender container. Plan: docs/plans/2026-12-02-icelandic-cuckoo-village.md (build gate 2).
-Modelled on Lantern Bridge's generate.py, without a settings holder (phase 5): the settings come from override cells.
+Modelled on Lantern Bridge's generate.py; the IcelandVillageSettings holder carries the level's settings (phase 5).
 """
 import json
 import math
 from pathlib import Path
+import subprocess
 import sys
 
 import bpy
@@ -83,6 +84,9 @@ actor('cs_wide', 'camshot', eye, **{'Follow': 'LookAt', 'Target': 'LookAt', 'Tra
 actor('Ambient', 'light', lightType='Ambient', lightRed=.64, lightGreen=.63, lightBlue=.62)
 sun = actor('Sun', 'light', lightType='Directional', lightRed=.78, lightGreen=.76, lightBlue=.69)
 sun.rotation_euler = (0, math.radians(40), math.radians(58))
+# The user-controlled settings object (docs/level-building.md, "Adding a settings object to a level", step 6): an empty
+# actor of the level's own settings type, inside the room. Its fields are read by the director (step 7).
+actor(L.SETTINGS_TYPE, L.SETTINGS_TYPE.lower(), (0, -6, 0.5), **{'Editor Label': "Yule Lads' Cove"})
 actor('Sky', 'matte', **{'Matte Type': 'Color', 'Background Color': 0x9fb8c8})   # behind the dome; never seen
 
 scene = build()
@@ -116,8 +120,11 @@ sky_dome.build(ROOT, HERE, 'iceland-panorama-source.png', 'IcelandSky', L.SKY_CE
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices]
 assert not missing, f'actors the director writes are missing: {missing}'
-direct['wf_Script'] = director.script(indices)
-(HERE / 'actor-map.json').write_text(json.dumps({'indices': indices}, indent=2) + '\n')
+catalog = json.loads(subprocess.check_output([ROOT / 'wftools/wf_attr_edit/target/release/catalog',
+                                              str(OAS / (L.SETTINGS_TYPE.lower() + '.oad'))], text=True))
+fields = {f['key']: f['index'] for f in catalog['fields'] if f['width']}
+direct['wf_Script'] = director.script(indices, fields)
+(HERE / 'actor-map.json').write_text(json.dumps({'indices': indices, 'fields': fields}, indent=2) + '\n')
 bpy.ops.wf.export_level(filepath=str(HERE / 'iceland_cuckoo_village.lev'))
 tris = sum(sum(len(f) - 2 for f in m.faces) for m, _, _ in scene.models.values())
 print(f"Yule Lads' Cove: {len(indices)} actors, {tris} triangles (without the dome)")

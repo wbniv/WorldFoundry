@@ -1,0 +1,118 @@
+"""IcelandVillageSettings: Yule Lads' Cove's settings type, its registration, the level's holder and the phone asset.
+
+Plan docs/plans/2026-12-02-icelandic-cuckoo-village.md, "Settings" and build step 5; recipe docs/level-building.md,
+"Adding a settings object to a level". That every field changes the running scene is tests/verify_iceland_cuckoo_
+village_forth.py (the director in the real VM, each setting and no holder at all) and the plan's captures.
+
+    scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village_settings.py
+"""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+import level_modules  # noqa: E402
+
+OAS = ROOT / "wfsource/source/oas"
+GAME = ROOT / "wfsource/source/game"
+LEVEL = ROOT / "wflevels/iceland_cuckoo_village"
+ASSET = ROOT / "android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json"
+CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
+OAS2OAD = ROOT / "wftools/oas2oad-rs/target/debug/oas2oad"
+PREP = ROOT / "wftools/prep/prep"
+TYPE = "IcelandVillageSettings"
+# label: (min, max, default). No Sound until the level has audio; no seasonal mode for the lads or the puffin.
+FIELDS = {"Window lights": (0, 1, 1), "Camera motion": (0, 1, 0), "Houses": (0, 24, 13), "Seasonal events": (0, 1, 1)}
+
+
+def catalog():
+    if not CATALOG.exists():
+        pytest.skip("build the catalog tool first: cargo build --release --manifest-path "
+                    "wftools/wf_attr_edit/Cargo.toml --bin catalog")
+    out = subprocess.run([str(CATALOG), str(OAS / "icelandvillagesettings.oad")], check=True, capture_output=True,
+                         text=True).stdout
+    return json.loads(out)
+
+
+def test_the_fields_have_the_plan_ranges_and_defaults_and_are_live():
+    fields = {f["key"]: f for f in catalog()["fields"]}
+    for label, (low, high, default) in FIELDS.items():
+        f = fields[label]
+        assert (f["min"], f["max"], f["default"]) == (low, high, default), label
+        assert f["live"], label
+    assert "Show framerate" in fields, "the holder ends with @include global_settings.inc"
+    assert "Sound" not in fields, "no Sound control until the level has audio (plan build step 5)"
+
+
+def test_seasonal_events_says_it_has_no_effect_yet():
+    line = next(l for l in (OAS / "icelandvillagesettings.oas").read_text().splitlines() if "Seasonal events" in l)
+    assert "no effect" in line and "all year" in line
+
+
+def test_help_and_names_have_no_commas_or_apostrophes_the_preprocessor_would_split_on():
+    """prep splits macro arguments on commas, and an apostrophe opens a character literal that swallows the next
+    comma (found 2026-12-10: "Yule Lads' Cove,1" came out as the sheet's whole name)."""
+    for line in (OAS / "icelandvillagesettings.oas").read_text().splitlines():
+        m = re.search(r',"([^"]*)"\)$', line)
+        if m:
+            assert "," not in m.group(1), m.group(1)
+        if line.strip().startswith(("TYPEENTRY", "PROPERTY_SHEET_HEADER", "TYPEHEADER")):
+            assert "'" not in line, line
+
+
+def test_the_type_is_registered_once_and_appended_after_advent_settings():
+    """objects.mac appends, never inserts: the position is the type id compiled into every level."""
+    mac = re.findall(r"^\s*OBJECTENTRY\((\w+),", (OAS / "objects.mac").read_text(), re.M)
+    assert mac.count(TYPE) == 1 and mac.index(TYPE) == mac.index("AdventSettings") + 1
+    for path, pattern in (("objects.h", r"^\s*(\w+)_KIND,"), ("objects.e", r"^\s*(\w+)_KIND,"),
+                          ("objects.names", r'^\s*"(\w+)",'), ("objects.col", r"//\s*(\w+)\s*$")):
+        found = re.findall(pattern, (OAS / path).read_text(), re.M)
+        assert found.index(TYPE) == found.index("AdventSettings") + 1, path
+    lc = (OAS / "objects.lc").read_text().split()
+    assert lc.index("icelandvillagesettings") == lc.index("adventsettings") + 1
+    assert '#include "icelandvillagesettings.hp"' in (OAS / "objects.inc").read_text()
+    objects_c = (OAS / "objects.c").read_text()
+    assert objects_c.count(f"case Actor::{TYPE}_KIND:") == 2
+    assert objects_c.count(f"Oad{TYPE}(startData)") == 2
+
+
+def test_the_actor_class_is_a_trivial_settings_holder():
+    source = (GAME / "icelandvillagesettings.cc").read_text()
+    assert f"Actor* Oad{TYPE}(const SObjectStartupData* startupData);" in (GAME / "icelandvillagesettings.hp").read_text()
+    assert f"bool {TYPE}::CanRender() const {{ return false; }}" in source
+    assert f"bool {TYPE}::CanUpdate() const {{ return false; }}" in source
+
+
+def test_the_oad_is_what_the_tool_makes_from_the_oas():
+    if not (OAS2OAD.exists() and PREP.exists()):
+        pytest.skip("build oas2oad (cargo build --manifest-path wftools/oas2oad-rs/Cargo.toml) and prep first")
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "icelandvillagesettings.oad"
+        subprocess.run([str(OAS2OAD), f"--prep={PREP}", f"--types={OAS / 'types3ds.s'}", f"--objects-lc={OAS / 'objects.lc'}",
+                        "-o", str(out), str(OAS / "icelandvillagesettings.oas")], check=True, capture_output=True, cwd=str(OAS))
+        assert out.read_bytes() == (OAS / "icelandvillagesettings.oad").read_bytes(), "regenerate it with oas2oad"
+
+
+def test_the_level_holds_one_and_the_director_reads_it_with_property_fetch():
+    data = json.loads((LEVEL / "actor-map.json").read_text())
+    assert data["indices"][TYPE] > 0
+    import verify_iceland_cuckoo_village_forth as v           # the VM test's field table matches the export
+    assert {k: data["fields"][k] for k in v.FIELDS} == v.FIELDS
+    lev = (LEVEL / "iceland_cuckoo_village.lev").read_text()
+    who = data["indices"][TYPE]
+    for word, label, default in level_modules.load("iceland_cuckoo_village", "layout").SETTINGS:
+        assert f": ic-{word} {who} {data['fields'][label]} property@ if else drop {default} then ;" in lev, word
+
+
+def test_the_phone_asset_describes_the_holder():
+    doc = json.loads(ASSET.read_text())
+    owner = doc["objects"][0]
+    assert doc["schema"] == 2 and owner["type"] == TYPE
+    assert owner["owner"] == json.loads((LEVEL / "actor-map.json").read_text())["indices"][TYPE]
+    assert set(FIELDS) <= {s["key"] for s in owner["settings"]}

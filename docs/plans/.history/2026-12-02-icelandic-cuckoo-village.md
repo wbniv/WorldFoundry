@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/a68c05bcc) | Yule Lads' Cove: phase 4 dressing (1.5x cast, skydome, village, D6 dial proposal) |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/312b523a1) | Icelandic village plan: record front-eye and cast-scale decisions |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/daad0092f) | Yule Lads' Cove: grey-box level, clearance gate and real-engine captures |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/6ea1907b2) | Icelandic village plan: record Will's decisions (2026-12-09) |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+a68c05bcc	author	Will Norris
+a68c05bcc	added	102
+a68c05bcc	deleted	5
+a68c05bcc	files	1
+a68c05bcc	body	Plan docs/plans/2026-12-02-icelandic-cuckoo-village.md, build step 4 (HOWTO process step 4):\n- cast 1.5x (decision 6): lads 38-77 px tall in the 720p front view (was ~25),\n  each with his own build; bay openings 3.3 m, bays 1.8 m deep, bank 3.9 m, hatch\n  1.3 x 1.2 m; terraces raised so houses show over the bank; turns slowed to 1 s\n- skydome: procedural panorama (paint_sky.py, fixed seed) through the shared\n  clock_common/sky_dome.py, r 37; only the needed layers drawn (cells 284-286)\n- village: three-gabled turf farms, huts, fish racks, timber church, chimneys and\n  smoke following the Houses count, basalt columns, foam lines, waterfall streaks\n  (seamless sawtooth), grass groups, ledge puffins, lamps, boat wheelhouse\n- dial (HOWTO D6, proposal for Will): one 24-hour ring at a time, 00-11 / 12-23\n- timeline, director and VM test cover every new motion and cell: 4984 frames,\n  0 mismatches; 64 real-engine captures match timeline.py; budget in README\n- known issue: faint triangle-edge lines in the dome during dawn/dusk crossfade,\n  also (fainter) in Lantern Bridge: shared builder, not fixed here\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 312b523a1	author	Will Norris
 312b523a1	added	2
 312b523a1	deleted	0

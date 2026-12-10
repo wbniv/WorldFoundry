@@ -4,11 +4,11 @@ The director poses every moving piece each frame from WALL_HOUR, WALL_MINUTE and
 tests/verify_iceland_cuckoo_village_forth.py runs this script in the engine's VM and compares it with
 timeline.frame. The solos take their time from the second of the minute, as Lantern Bridge's do.
 
-Settings: until the phase-5 IcelandVillageSettings holder exists, Camera motion, Houses and Window lights come from
-the override cells in layout.py (0 = the plan's defaults: Journey, 13 houses, lights on). Phase 5 replaces the three
-words ic-still, ic-houses and ic-lights with property@ reads of the holder and keeps the rest.
+Settings: the words ic-still, ic-houses and ic-lights read Camera motion, Houses and Window lights from the
+IcelandVillageSettings holder with property@ ( actor field -- value valid ), field indices from the catalog tool at
+export; an absent holder or field gives the .oas default (layout.SETTINGS). Seasonal events is not read yet.
 
-    script(ix) -> str     ix: actor name -> runtime index
+    script(ix, fields) -> str     ix: actor name -> runtime index; fields: field label -> catalog index
 """
 from __future__ import annotations
 
@@ -32,12 +32,11 @@ C = Cells(CELLS, WORDS)
 get, put = C.get, C.put
 
 
-def settings():
-    return [
-        f': ic-still {L.OVERRIDE_STILL} ic@ ;',
-        f': ic-houses {L.OVERRIDE_HOUSES} ic@ dup 0 = if drop {L.DEFAULT_HOUSES} else 1 - then ;',
-        f': ic-lights {L.OVERRIDE_LIGHTS_OFF} ic@ 0 = ;',            # zForth truth is -1: only ever used through & and if
-    ]
+def settings(ix, fields):
+    """The level-building recipe's pattern: OWNER FIELD property@ if else drop DEFAULT then. Window lights is 0 or 1
+    and only ever used through & and if."""
+    who = ix[L.SETTINGS_TYPE]
+    return [f': ic-{word} {who} {fields[label]} property@ if else drop {default} then ;' for word, label, default in L.SETTINGS]
 
 
 def shared():
@@ -235,9 +234,9 @@ def camera_words(ix):
     return out
 
 
-def script(ix):
+def script(ix, fields):
     out = common("Yule Lads' Cove director (wflevels/iceland_cuckoo_village/director.py)") + C.definitions()
-    out += settings() + shared()
+    out += settings(ix, fields) + shared()
     for k in range(L.N):
         out += lad_word(k, ix)
     out += puffin_word(ix) + world_words(ix) + camera_words(ix)
@@ -261,4 +260,5 @@ ACTORS = (['minute_hand', 'hour_hand']
           + ['Hatch', 'Puffin', 'Boat', 'Sea'] + [f'Wave{i}' for i in range(L.WAVES_N)] + ['FallStreaks']
           + [f'Grass{i}' for i in range(len(L.GRASS))] + [f'LedgePuffin{i}' for i in range(L.LEDGE_BIRDS)]
           + [f'Smoke{i + 1:02}' for i in L.SMOKES]
-          + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt'])
+          + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt',
+             L.SETTINGS_TYPE])

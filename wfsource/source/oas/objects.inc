@@ -126,6 +126,8 @@
 #include "monasterysettings.hp"
         	
 #include "adventsettings.hp"
+        	
+#include "icelandvillagesettings.hp"
 
 
 

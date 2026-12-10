@@ -1,6 +1,6 @@
 # Yule Lads' Cove: an Icelandic cuckoo clock village
 
-**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** **Update 2026‑12‑09: build gates 2 and 3 are done** (grey-box level, `timeline.py`, zForth director and real-VM test, real-engine captures): [wflevels/iceland_cuckoo_village/](../../wflevels/iceland_cuckoo_village/README.md) and the Grey-box verification section at the end. **Phase 4 (dressing) done 2026‑12‑09** on the desktop: the cast at 1.5×, a procedural skydome, the dressed village, and the Dressing verification section at the end. Phases 5 and 6 (settings, sound, packaging, devices) are not started. Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
+**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** **Update 2026‑12‑09: build gates 2 and 3 are done** (grey-box level, `timeline.py`, zForth director and real-VM test, real-engine captures): [wflevels/iceland_cuckoo_village/](../../wflevels/iceland_cuckoo_village/README.md) and the Grey-box verification section at the end. **Phase 4 (dressing) done 2026‑12‑09** on the desktop: the cast at 1.5×, a procedural skydome, the dressed village, and the Dressing verification section at the end. **Phase 5 (settings) done 2026‑12‑10**: the `IcelandVillageSettings` holder; see the Settings verification section at the end. No sound yet. Phase 6 (packaging, devices) is not started. Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
 
 ## The idea
 
@@ -88,11 +88,12 @@ One `IcelandVillageSettings` holder using the established level-settings mechani
 
 | Setting | Values | Default |
 |---|---|---|
-| Sound | On / Off | On, once audio exists |
+| Sound | On / Off | On, once audio exists (not in the holder until then) |
 | Window lights | On / Off | On |
 | Camera motion | Journey / Still | Journey |
 | Houses | slider 0 to 24, live | 13 |
-| Show framerate | On / Off | Off, global sheet |
+| Seasonal events | On / Off | On; no event is built yet, so it has no effect (its help text says so) |
+| Show framerate | On / Off | On, the global sheet's default (and Mipmapping, also global) |
 
 [![Level Settings form replica with the Houses slider focused](2026-12-02-icelandic-cuckoo-village/settings.png)](2026-12-02-icelandic-cuckoo-village/settings.html)
 
@@ -100,7 +101,7 @@ One `IcelandVillageSettings` holder using the established level-settings mechani
 
 [![The Houses slider at 6, 13 and 24: same order, nothing reshuffles](2026-12-02-icelandic-cuckoo-village/houses.png)](2026-12-02-icelandic-cuckoo-village/houses.html)
 
-Every exposed setting must work. No seasonal toggle is assumed. The form is a replica of the level's own Level Settings form, so the TV and the phone open the same form. Adding the Houses field is a settings-holder change, which is pre-approved.
+Every exposed setting must work. There is no seasonal mode for the Yule Lads or the puffin: they appear all year. The Seasonal events field was added 2026‑12‑10 for date-based events still to be designed; until one exists it has no effect. The form is a replica of the level's own Level Settings form, so the TV and the phone open the same form. Adding the Houses field is a settings-holder change, which is pre-approved.
 
 ## How it fits together
 
@@ -146,7 +147,7 @@ stateDiagram-v2
 2. ~~**Grey-box first:** block the gable, puffin hatch, 13 differently shaped figures, marks, lane and camera. Capture all three solos and the whole 24 s show. Gate on a readable dial, visible hatch, recognizable figures, unobstructed routes and camera clearance; revise before detailed art.~~ (done 2026‑12‑09: `wflevels/iceland_cuckoo_village/build.sh`; 58 real-engine captures, each checked against `timeline.py` before it was taken; the build's clearance gate passes. The grey-box revised five layout numbers, listed in the [README](../../wflevels/iceland_cuckoo_village/README.md#grey-box-changes-to-the-plans-layout-numbers): the front eye moved back to (0, −26, 9) and the dial grew to r 1.95 because the plan's eye cut bays 1 and 13 off.)
 3. ~~**Clock first:** write `timeline.py`, then the director; compare them in the real zForth VM. Include all 13 paths, gestures, puffin and camera. Sample boundaries and jumps, including midnight and noon.~~ (done 2026‑12‑09: 4984 frames, 0 mismatches, worst 0.07 mm; commit 786ff12ec.)
 4. **World and assets:** build original turf houses, headland, sea, sky and cast in `wflevels/iceland_cuckoo_village/`, with `build.sh`, director, generator and README. Share meshes and textures where sensible. Count actors, triangles, draw calls, texture pages and memory; measure an early grey-box on a Chromecast before committing to all effects. Reduce distant life and batch static scenery if the budget is poor, without removing any of the thirteen. (Dressed 2026‑12‑09: original models, the skydome and every life effect are built, and the counts are in the [README](../../wflevels/iceland_cuckoo_village/README.md#budget-desktop-counts-not-measured-on-a-device). **Not done:** the Chromecast measurement, because device work is out of scope until phase 6.)
-5. **Settings and sound:** register the pre-approved settings holder and generated schema, implement each exposed control, and record sound provenance. If audio is not ready, omit the Sound control until it works.
+5. ~~**Settings and sound:** register the pre-approved settings holder and generated schema, implement each exposed control, and record sound provenance. If audio is not ready, omit the Sound control until it works.~~ (Settings done 2026‑12‑10: `IcelandVillageSettings` with Window lights, Camera motion, Houses and Seasonal events, read by the director with `property@`, plus the phone asset and the audit. **Sound is not done**: there is no audio, so there is no Sound control and no provenance to record.)
 6. **Review and packaging:** verify on desktop and available Chromecasts; use the [3D Clocks packaging workflow](../howto/cuckoo-clock-village.md#adding-a-village-to-the-3d-clocks-package), including standalone rebuild, capabilities audit, bundle and byte checks. Batch/deploy when requested under that workflow. Coordinator owns complete Chromecast sessions.
 
 Engine code changes beyond the standing settings authorization require a concrete proposal and Will's explicit permission. If an effect cannot be built with existing level mechanisms, simplify it or document the blocker before editing engine code.
@@ -157,12 +158,12 @@ Engine code changes beyond the standing settings authorization require a concret
 - [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls. — grey-box evidence 2026‑12‑09: all three solos, the whole 12:00 show and 01:00's call captured (step 2); open until the final cast. **Dressed 2026‑12‑09:** the same again with the 1.5× cast (Dressing step 2). It stays open until the device runs.
 - [x] ~~Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.~~ — 2026‑12‑09, step 3. No audio exists yet; the call schedule (`timeline.call_at`) is a pure function of the clock, so a jump cannot replay a call.
 - [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry. — grey-box evidence 2026‑12‑09: clearance gate over the whole route with all 24 houses, 8 engine frames across a lap (step 4); open until the skydome exists. **Dressed 2026‑12‑09:** the lap was captured at 12:00 (12 frames) and at 06:00, 18:00 and 23:00 (6 each). There is no seam or gap by day or night, but at dawn and dusk faint triangle-edge lines show through the translucent dome layers (Dressing step 3), so it stays open.
-- [ ] Every setting changes the running scene; verify mute and audio focus if sound ships.
+- [ ] Every setting changes the running scene; verify mute and audio focus if sound ships. — 2026‑12‑10, Settings step 3: Window lights, Camera motion and Houses change the running scene through the real holder. Seasonal events deliberately has no effect until an event exists, so this item stays open. No sound has shipped.
 - [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass.
 
-## Dial: which half of the day (proposal for Will, HOWTO D6)
+## Dial: which half of the day (HOWTO D6, decided)
 
-**Proposal, not a decision.** Iceland keeps the 24-hour clock, so the dial uses Arabic 24-hour labels as the German village does: one upright seven-segment ring at a time, **00–11 before noon and 12–23 after**, switched by the director at 00:00 and 12:00. It is built and running: the rings are cells 281 and 282, a pure function of the hour, and the real-VM test covers them. Two rings at once would leave the inner digits at about 5 px.
+**Decided (2026‑12‑10, Will via the coordinator): keep the 24-hour Arabic labels as built**, with no Roman numerals and no change to the dial art (Decision 7). The proposal as written: Iceland keeps the 24-hour clock, so the dial uses Arabic 24-hour labels as the German village does: one upright seven-segment ring at a time, **00–11 before noon and 12–23 after**, switched by the director at 00:00 and 12:00. It is built and running: the rings are cells 281 and 282, a pure function of the hour, and the real-VM test covers them. Two rings at once would leave the inner digits at about 5 px.
 
 Legibility at 720p in the front view: the dial is about 80 px across and the digits 7 to 8 px tall. They read, but only just; at a glance 0 and 8, or 1 and 7, can be confused (Dressing step 1, the 1:1 crops). If that is not good enough, the fallback is **Roman I–XII with an AM/PM cue** that stays legible at this size: a sun or moon disc in the dial's centre, or the face lit by night and plain by day.
 
@@ -176,6 +177,8 @@ Legibility at 720p in the front view: the dial is about 80 px across and the di
 4. ~~Working name **Yule Lads' Cove**~~ — accepted. The level id is `iceland_cuckoo_village` and never changes once saved Dream choices use it.
 5. ~~Grey-box moved the front eye to (0, −26, 9) over the cove and grew the dial to r 1.95~~ — accepted (Will, 2026‑12‑09: "1. ok"); the 13-bay layout is untouched and shortening the arc stays the fallback.
 6. ~~Cast scale~~ — accepted at my recommendation (Will, 2026‑12‑09: "2. your recommendation"): the lads and the puffin are scaled up in the final art (about 1.5× in the wide view) so the thirteen silhouettes read at 720p; the grey-box's lad height of about 25 px is the failing baseline.
+
+7. ~~Dial labels (HOWTO D6)~~ — decided 2026‑12‑10: the proposed 24-hour Arabic labels stay, one ring at a time (00–11 before noon, 12–23 after); no Roman numerals, and the dial art is unchanged.
 
 ## Grey-box verification (2026‑12‑09)
 
@@ -334,4 +337,89 @@ Phase 4 (plan build step 4), desktop only, in the project's containers. As befor
     ```
 
     PASS (desktop): Houses 6 and 24 and Window lights off change the running scene; the smoke follows the Houses count. The budget is about 1.5× Lantern Bridge's draw calls and triangles; the README lists reductions that keep all thirteen. **Not measured on a device** (phase 6).
+
+## Settings verification (2026‑12‑10)
+
+Phase 5 (plan build step 5) followed the recipe [Adding a settings object to a level](../level-building.md#adding-a-settings-object-to-a-level), corrected in the same commit where it was wrong (the list is in the level README). Desktop only, in the project's containers.
+
+1. **The type: `.oas`, `.oad`, registration and the codegen oracle.**
+
+    ```
+    $ … catalog wfsource/source/oas/icelandvillagesettings.oad   (live fields)
+    Window lights 129 0 1 1 True
+    Camera motion 130 0 1 0 True
+    Houses 131 0 24 13 True
+    Seasonal events 132 0 1 1 True
+    Show framerate 134 0 1 1 True
+    $ git diff --stat wfsource/source/oas
+     wfsource/source/oas/objects.c     | 7 +++++++
+     wfsource/source/oas/objects.col   | 1 +
+     wfsource/source/oas/objects.e     | 1 +
+     wfsource/source/oas/objects.h     | 1 +
+     wfsource/source/oas/objects.inc   | 2 ++
+     wfsource/source/oas/objects.lc    | 1 +
+     wfsource/source/oas/objects.mac   | 1 +
+     wfsource/source/oas/objects.names | 1 +
+     8 files changed, 15 insertions(+)
+    $ WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh cargo test -q --manifest-path wftools/oas2oad-rs/Cargo.toml
+    1/71 .oas did not reproduce their golden .oad:
+      gold: produced 192419 bytes, golden is 192419 bytes
+    test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.44s
+    ```
+
+    PASS for this type: `icelandvillagesettings.oad` reproduces byte for byte, and the type is appended after `AdventSettings`. The one failure is `gold`, which is untouched here. It fails against `HEAD`'s own `objects.lc` too, so it predates this work.
+
+2. **The level holds it and the director reads it; the real VM agrees, with and without a holder.**
+
+    ```
+    $ bash wflevels/iceland_cuckoo_village/build.sh
+      editable objects: 1 (Yule Lads' Cove)
+    Yule Lads' Cove: 168 actors, 23122 triangles (without the dome)
+    ✓ built /src/wflevels/iceland_cuckoo_village-standalone.iff (3532800 bytes)
+    : ic-still 10 130 property@ if else drop 0 then ;
+    : ic-houses 10 131 property@ if else drop 13 then ;
+    : ic-lights 10 129 property@ if else drop 1 then ;
+    $ scripts/in-linux-container.sh python3 tests/verify_iceland_cuckoo_village_forth.py
+    4987 frames; worst position 0.099 mm, rotation 5.31e-05 rev; 0 mismatches; zForth dictionary 21450 bytes after loading the director
+    (mutation: Houses read from the wrong field: 9045 mismatches)
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village.py tests/test_iceland_cuckoo_village_settings.py
+    ...............                                                          [100%]
+    15 passed in 137.21s (0:02:17)
+    ```
+
+    PASS. The timeline self-test now also asserts every position at Houses 0 and 24.
+
+3. **The rebuilt engine runs each setting through the real holder.** Houses 0, 13 and 24; Window lights on and off; Journey and Still.
+
+    ```
+    $ scripts/in-linux-container.sh scripts/build-wf-game-container.sh
+    [89/89] Linking CXX executable /build/wf-game/src/engine/wf_game
+    $ scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" bash /build/iceland-caps/p5.sh
+    /build/iceland-caps/p5/10-08-00-still-houses0.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/10-08-00-still-houses13.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/10-08-00-still-houses24.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/21-40-00-still-lights-on.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/21-40-00-still-lights-off.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/10-02-00-journey.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/12-00-10.0-journey.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    /build/iceland-caps/p5/10-02-00-still-still.png  engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses
+    lights on vs off: pixels differing by >40: 930 bbox (44, 329, 1238, 696)
+    ```
+
+    <img src="2026-12-02-icelandic-cuckoo-village/dressed/sheet-settings-holder.png" width="700">
+
+    PASS (desktop). Each frame matched `timeline.py` under its own setting: the camera for Journey and Still, and all 24 house cells for Houses. Window lights off darkens the windows and lamps.
+
+4. **Phone asset and audit.**
+
+    ```
+    $ python3 scripts/gen-settings-capabilities.py … --out android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json
+    Settings capabilities: 1 owner(s) in android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json
+    $ python3 -c "… audit('iceland_cuckoo_village')"
+    iceland_cuckoo_village IcelandVillageSettings {'type': 'yes', 'fields': 'yes', 'level': 'yes', 'director': 'yes', 'phone': 'yes', 'test': 'yes'}
+    $ python3 scripts/audit-level-settings.py --roster clocks --strict
+    18 levels audited, 16 without a complete settings object
+    ```
+
+    PASS for this level: all six pieces are present. It is not on the Clocks roster until phase 6, so the roster audit does not list it. The roster's exit code 1 comes from 16 other levels, mostly missing their phone assets, which predates this work. **Not done:** the recipe's device check (hold OK and see the form), which is phase 6.
 

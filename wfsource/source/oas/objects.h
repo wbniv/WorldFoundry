@@ -77,6 +77,7 @@ enum EActorKind {
         LanternBridgeSettings_KIND,
         MonasterySettings_KIND,
         AdventSettings_KIND,
+        IcelandVillageSettings_KIND,
 	};
 
 

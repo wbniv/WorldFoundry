@@ -7,8 +7,8 @@ puffin bobs the hour. Sheep-Cote Clod, Door Slammer and Candle Beggar take the q
 [Plan](../../docs/plans/2026-12-02-icelandic-cuckoo-village.md) ·
 [village HOWTO](../../docs/howto/cuckoo-clock-village.md)
 
-**State: phases 2 to 4 (grey-box, clock first, dressing).** Original procedural models and a procedural skydome;
-no settings holder (override cells stand in), no sound, not in the 3D Clocks bundle, not measured on a Chromecast.
+**State: phases 2 to 5 (grey-box, clock first, dressing, settings).** Original procedural models, a procedural
+skydome and the `IcelandVillageSettings` holder; no sound, not in the 3D Clocks bundle, not measured on a Chromecast.
 The level id `iceland_cuckoo_village` never changes once saved Dream choices use it.
 
 | File | What it is |
@@ -20,7 +20,7 @@ The level id `iceland_cuckoo_village` never changes once saved Dream choices use
 | `paint_sky.py`, `iceland-panorama-source.png` | the skydome's daylight panorama, painted procedurally (fixed seed); `clock_common/sky_dome.py` tints it for dusk and night |
 | `clearance.py` | build gate: the Journey and its near plane clear the scene (all 24 houses); the front view sees the dial, hatch, puffin, 13 lads and 13 marks |
 | `generate.py`, `build.sh` | the Blender export and the build (Blender container, then levcomp and iffcomp) |
-| `capture.py`, `contact.py` | real-engine desktop captures at any local time, each checked against `timeline.py` before it is taken; contact sheets |
+| `capture.py`, `contact.py` | real-engine desktop captures at any local time and settings, each checked against `timeline.py` before it is taken; contact sheets |
 
 ## Build, test, capture
 
@@ -35,11 +35,35 @@ scripts/in-linux-container.sh bash -c 'xvfb-run -a -s "-screen 0 1280x720x24" py
     10:08:00 --still'
 ```
 
-`capture.py` takes `--still`, `--houses N` and `--lights-off`. They set the **override cells** that stand in for the
-plan's settings until the phase-5 `IcelandVillageSettings` holder exists: global user mailboxes 299 (non-zero:
-Still), 298 (non-zero: Houses = value − 1) and 297 (non-zero: Window lights off); 0 is the plan's default (Journey,
-13 houses, lights on). Phase 5 replaces the director's three words `ic-still`, `ic-houses` and `ic-lights` with
-`property@` reads of the holder.
+`capture.py` takes `--still`, `--houses N` and `--lights-off`, passed to the engine as
+`--property=IcelandVillageSettings.<field>=<value>`. Rebuild the container engine after any change to the type
+(`scripts/in-linux-container.sh scripts/build-wf-game-container.sh`), or it stops at "Missing editable descriptors".
+
+## Settings (hold OK for one second; the phone's Dream form)
+
+`IcelandVillageSettings` (`wfsource/source/oas/icelandvillagesettings.oas`, appended after `AdventSettings`):
+
+| Field | Values | Default | What it does |
+|---|---|---|---|
+| Window lights | On / Off | On | windows and lamps glow from dusk to dawn in a fixed stagger |
+| Camera motion | Journey / Still | Journey | the tour, or the front view held |
+| Houses | 0 to 24 | 13 | the first n house sites with their windows and smoke; the bays and the show never change |
+| Seasonal events | On / Off | On | **no effect yet**: no date-based event is built; the lads and the puffin appear all year |
+| Show framerate, Mipmapping | | | the global sheet |
+
+The director's words `ic-still`, `ic-houses` and `ic-lights` read them with `property@ ( actor field -- value valid )`,
+the field indices taken from the catalog tool at export (`actor-map.json` keeps them); an absent holder or field gives
+the default. No Sound until the level has audio. The phone asset is
+`android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json` (made by `build.sh`); the level reaches
+the Clocks roster in phase 6.
+
+**Recipe corrections** made while following docs/level-building.md's "Adding a settings object to a level" for the
+first time (2026‑12‑10, same commit): no apostrophes in names or strings, as well as no commas (`prep` swallowed
+`Yule Lads' Cove,1` into the sheet name); build `oas2oad` fresh and pass the oracle's `--types` and `--objects-lc`
+(the stale binary's `.oad` did not reproduce); `gen-oas-headers` regenerates all seven `objects.*` files, including
+the four the recipe said to edit by hand (and it had `objects.lc` and `objects.names` the wrong way round); new files
+under `wfsource/` can be hidden by a local `.git/info/exclude`; how to run the host tasks in a container; a VM test
+needs `: property@ 178 sys ;`; the roster audit does not list a level that is not yet in the pack.
 
 ## The show (local time)
 
@@ -127,5 +151,5 @@ layer) there are no lines, seams or gaps.
 
 ## Not yet (later phases)
 
-No sound and no settings holder (phase 5: the override cells become `IcelandVillageSettings` fields), not in the 3D
-Clocks bundle and not measured on a Chromecast (phase 6).
+No sound (and so no Sound control), no seasonal event behind Seasonal events, not in the 3D Clocks bundle and not
+measured on a Chromecast (phase 6).

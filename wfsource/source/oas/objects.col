@@ -79,6 +79,7 @@ int collisionTable[] =
         	0,	// LanternBridgeSettings
         	0,	// MonasterySettings
         	0,	// AdventSettings
+        	0,	// IcelandVillageSettings
 	
 };
 
