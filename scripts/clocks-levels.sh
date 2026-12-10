@@ -41,9 +41,9 @@ EOF
 INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wflevels/clocks-menu.manifest
         wflevels/clock_common wflevels/minute_machine wflevels/tide_harbour
         wflevels/cuckoo_village wflevels/cuckoo_village_layout wflevels/cuckoo_village_assets wflevels/monastery_village
-        wflevels/dutch_cuckoo_village wflevels/lantern_bridge
+        wflevels/dutch_cuckoo_village wflevels/lantern_bridge wflevels/iceland_cuckoo_village
         ':(glob)wflevels/minute_machine*.iff' ':(glob)wflevels/tide_harbour*.iff' ':(glob)wflevels/cuckoo_village*.iff' ':(glob)wflevels/monastery_village*.iff'
-        ':(glob)wflevels/dutch_cuckoo_village*.iff' ':(glob)wflevels/lantern_bridge*.iff'
+        ':(glob)wflevels/dutch_cuckoo_village*.iff' ':(glob)wflevels/lantern_bridge*.iff' ':(glob)wflevels/iceland_cuckoo_village*.iff'
         wflevels/clocks-cd.iff)
 REGENERATE_CMD="task clocks-regenerate"
 
@@ -103,7 +103,7 @@ regenerate_in_container() {
                 --input wftools/wf_oad/tests/fixtures
                 --input docker/Dockerfile.blender)
             case "$id" in
-                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge)
+                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village)
                     local discovered dependency
                     discovered="$(python3 scripts/clock_dependencies.py "$id")" || return
                     while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$discovered" ;;
@@ -132,7 +132,7 @@ regenerate_in_container() {
                     --input wflevels/cuckoo_village_assets/village_assets.blend --input wflevels/cuckoo_village_assets/village_atlas.tga) ;;
                 dutch_cuckoo_village) ;;
                 moon_lantern) inputs+=(--input wflevels/triple_axis_tourbillon/brass-source.png) ;;
-                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge) ;;
+                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village) ;;
                 *) log "no audited dependency mapping for clock: $id"; return 1 ;;
             esac
             local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
