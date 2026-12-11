@@ -61,7 +61,7 @@ OPTIONS = [
     (B, "Puffin in flight", "bar", "🐦", "sea", 0, "A puffin skims the bar, wing-beat bob, with a wake behind it.", "The puffin that calls the hour", "cheap"),
     (B, "Pufflings to the sea", "trail", "🐦", "sea", 0, "Footprints lead down the shore; the puffling waddles after them.", "Westman Islands puffling rescue", "cheap"),
     (B, "Fishing boat on the swell", "wave", "⛵", "sea", 0, "The boat rides the waterline as the swell fills the bar.", "The boat at the pier", "cheap"),
-    (B, "Pier planks", "seg", "🪵", "wood", 13, "Planks of the pier are laid one at a time toward the water.", "The wooden pier", "medium"),
+    (B, "Pier, laid continuously", "pier", "", "wood", 0, "One unbroken deck grows out over the water on pilings, with a rope rail and a lantern at the end.", "The wooden pier", "medium"),
     (B, "Waterfall", "wave", "💧", "milk", 0, "White water falls into the bar; a mist glyph hovers at the head.", "The waterfall behind the village", "cheap"),
     (B, "Basalt columns", "grow", "", "basalt", 24, "Columns of different heights rise left to right like the cliff behind the village.", "Dark basalt cliff", "medium"),
     (B, "Volcano glow", "fuse", "🌋", "lava", 0, "Lava creeps along a crack; embers drift up from the head.", "Volcano on the horizon", "medium"),
@@ -142,7 +142,26 @@ These come from the Gompa plan and from what the engine reports:
 |--:|---|---|---|---|
 {rows}
 
-*Style* is the drawing method in the gallery: `bar` (a fill with a rider), `seg` (segments lit in turn), `ring`, `steps`, `wave` (liquid edge), `trail` (dots with a walker), `stitch` (knitted rows), `grow` (columns), `fuse` (a burning line) and `dial` (ticks and a hand). Many options share a method and differ in art, so the real work in picking one is the art, not the code.
+*Style* is the drawing method in the gallery: `bar` (a fill with a rider), `seg` (segments lit in turn), `ring`, `steps`, `wave` (liquid edge), `trail` (dots with a walker), `stitch` (knitted rows), `grow` (columns), `fuse` (a burning line), `pier` (a continuous deck on pilings) and `dial` (ticks and a hand). Many options share a method and differ in art, so the real work in picking one is the art, not the code.
+
+## Twenty variations on eight of them
+
+Will asked on 2026‑12‑11 for twenty variations on each of: puffin in flight, pufflings to the sea, fishing boat, volcano glow (more colour cycling), aurora ribbon (more colour animation), lace, Grýla's cauldron and the rune inscription (showing the runes), and for a continuous pier. They are in a second gallery: [open the 160 variations](2026-12-11-yule-lads-cove-progress-bars/variations.html).
+
+| Idea | What varies across the twenty |
+|---|---|
+| Puffin in flight | A drawn puffin (wings beat) over day, dusk, night, aurora, fog, rain and snow skies; low skim, cruise, swoop, dive and loop paths; pairs, a V and a flock; wake, ribbon, feather, spray, bubble and glow trails; one with a fish |
+| Pufflings to the sea | One, two or five pufflings; sand, black sand, snow and rock; footprints, glowing prints, a box carry, a torch beam, streetlights, a moon, tide and wave effects, a parent overhead, a dawn that brightens with progress |
+| Fishing boat | Trawler, rowboat, longship, cutter and sailboat; day, dusk, night, storm, fog, aurora and ice; gull escort, nets, a fleet, whale spout, lighthouse beam, foghorn rings, harbour arrival, a boat towing the progress ribbon |
+| Volcano glow | Fixed, oscillating, pulsing, cooling, rainbow, two-tone and blue-edged colour cycles; embers, a fountain, lava-lamp blobs, ash, smoke, halo, heat haze, crater rings, a diagonal river, basalt columns and a cinder cone |
+| Aurora ribbon | Hue drift, full-spectrum cycling, curtains of rays, red and blue auroras, a wavy ribbon, layers, corona, spiral, reflection, sparkle, bands, veil, a split-colour head and neon |
+| Lace | Twenty cut patterns in a leaf-bread strip: diamonds, leaves, scallops, zigzag, snowflake, fishbone, waves, hearts, stars, runes, lattice, flowers, pine, spiral, triangles, fret, crescents, braid, holly and cross-hatch; a knife cuts at the head |
+| Grýla's cauldron | Stew, green and purple brews, golden broth, skyr, a stirring ladle, big bubbles, steam, roaring fire, a hanging pot, two pots, embers, overflow, sparkle, a progress ring, a fire bar, a night camp, a rune circle, the Yule Cat's eyes and thirteen bubbles |
+| Rune inscription | The 24 Elder Futhark characters lit in order with the current rune's name; carved stone, gold, ice, fire, moss, wood-burned, aurora-cycling, neon, chalk, copper, silver; a marquee, a ring, two rows, a large rune with its name, the 16 Younger Futhark runes, chisel sparks, pulsing, tiles and embossing |
+
+The runes shown are only illustrations of the shapes. Which runes the dial itself uses is a design choice being made in the Numerals setting task (candidates need cited sources), so this gallery does not decide it.
+
+**The pier** is redone in the main gallery as option 18: one unbroken deck that grows out over water on pilings, with a rope rail and a flickering lantern at the end, instead of separate planks.
 
 ## My view, for what it is worth
 
@@ -276,6 +295,24 @@ const M = {
       c.fillStyle = s.c[0]; c.fillRect(x, H - 8, cw, 3);
       if (g > 0) { c.fillStyle = s.c[1]; c.fillRect(x + sway, H - 8 - h, cw, h); c.fillStyle = s.c[2]; c.fillRect(x + sway, H - 8 - h, cw, 2.5); }
     }
+  },
+  pier(c, s, t, p) {
+    const dy = H / 2 - 4, xf = X0 + TW * p;
+    c.fillStyle = '#10293d'; c.fillRect(X0 - 4, dy + 12, TW + 8, 14);
+    c.strokeStyle = 'rgba(160,210,255,.35)'; c.lineWidth = 1;
+    for (let k = 0; k < 3; k++) { c.beginPath(); for (let x = X0; x <= X0 + TW; x += 4) { const y = dy + 16 + k * 4 + Math.sin(x * .09 + t * 2 + k) * 1.2; x === X0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+    if (p > 0) {
+      c.fillStyle = '#5a3d20'; for (let x = X0 + 10; x < xf - 4; x += 26) c.fillRect(x - 1.5, dy + 6, 3, 18);
+      c.fillStyle = s.c[1]; c.fillRect(X0, dy, xf - X0, 6);
+      c.fillStyle = 'rgba(0,0,0,.28)'; for (let x = X0 + 9; x < xf; x += 9) c.fillRect(x, dy, 1, 6);
+      c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(X0, dy, xf - X0, 1.4);
+      c.strokeStyle = '#d9c29a'; c.lineWidth = 1.2; c.beginPath();
+      for (let x = X0; x <= xf; x += 3) { const y = dy - 9 + Math.sin(x * .2 + t * 3) * .4 + (((x - X0) % 26) < 13 ? 2.5 : 0) * 0; x === X0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke();
+      c.strokeStyle = '#7a5a30'; c.lineWidth = 1.6; for (let x = X0 + 10; x < xf - 4; x += 26) { c.beginPath(); c.moveTo(x, dy); c.lineTo(x, dy - 9); c.stroke(); }
+    }
+    const fl = .75 + .25 * Math.sin(t * 13), g = c.createRadialGradient(xf, dy - 12, 1, xf, dy - 12, 22);
+    g.addColorStop(0, 'rgba(255,214,122,' + .8 * fl + ')'); g.addColorStop(1, 'rgba(255,214,122,0)'); c.fillStyle = g; c.fillRect(xf - 24, dy - 36, 48, 48);
+    c.fillStyle = '#ffe08a'; c.fillRect(xf - 2, dy - 16, 4, 6); c.fillStyle = '#3a2a18'; c.fillRect(xf - 3, dy - 17, 6, 2); c.fillRect(xf - 3, dy - 10, 6, 1.6);
   },
   fuse(c, s, t, p) {
     const y = H / 2 + 4, xf = X0 + TW * p;

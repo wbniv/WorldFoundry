@@ -45,7 +45,7 @@ These come from the Gompa plan and from what the engine reports:
 | 15 | Puffin in flight | bar | The puffin that calls the hour | cheap |
 | 16 | Pufflings to the sea | trail | Westman Islands puffling rescue | cheap |
 | 17 | Fishing boat on the swell | wave | The boat at the pier | cheap |
-| 18 | Pier planks | seg | The wooden pier | medium |
+| 18 | Pier, laid continuously | pier | The wooden pier | medium |
 | 19 | Waterfall | wave | The waterfall behind the village | cheap |
 | 20 | Basalt columns | grow | Dark basalt cliff | medium |
 | 21 | Volcano glow | fuse | Volcano on the horizon | medium |
@@ -79,7 +79,26 @@ These come from the Gompa plan and from what the engine reports:
 | 49 | Lantern dial | dial | Lit dial at night | medium |
 | 50 | Plain Nordic line | bar | Control | cheap |
 
-*Style* is the drawing method in the gallery: `bar` (a fill with a rider), `seg` (segments lit in turn), `ring`, `steps`, `wave` (liquid edge), `trail` (dots with a walker), `stitch` (knitted rows), `grow` (columns), `fuse` (a burning line) and `dial` (ticks and a hand). Many options share a method and differ in art, so the real work in picking one is the art, not the code.
+*Style* is the drawing method in the gallery: `bar` (a fill with a rider), `seg` (segments lit in turn), `ring`, `steps`, `wave` (liquid edge), `trail` (dots with a walker), `stitch` (knitted rows), `grow` (columns), `fuse` (a burning line), `pier` (a continuous deck on pilings) and `dial` (ticks and a hand). Many options share a method and differ in art, so the real work in picking one is the art, not the code.
+
+## Twenty variations on eight of them
+
+Will asked on 2026‑12‑11 for twenty variations on each of: puffin in flight, pufflings to the sea, fishing boat, volcano glow (more colour cycling), aurora ribbon (more colour animation), lace, Grýla's cauldron and the rune inscription (showing the runes), and for a continuous pier. They are in a second gallery: [open the 160 variations](2026-12-11-yule-lads-cove-progress-bars/variations.html).
+
+| Idea | What varies across the twenty |
+|---|---|
+| Puffin in flight | A drawn puffin (wings beat) over day, dusk, night, aurora, fog, rain and snow skies; low skim, cruise, swoop, dive and loop paths; pairs, a V and a flock; wake, ribbon, feather, spray, bubble and glow trails; one with a fish |
+| Pufflings to the sea | One, two or five pufflings; sand, black sand, snow and rock; footprints, glowing prints, a box carry, a torch beam, streetlights, a moon, tide and wave effects, a parent overhead, a dawn that brightens with progress |
+| Fishing boat | Trawler, rowboat, longship, cutter and sailboat; day, dusk, night, storm, fog, aurora and ice; gull escort, nets, a fleet, whale spout, lighthouse beam, foghorn rings, harbour arrival, a boat towing the progress ribbon |
+| Volcano glow | Fixed, oscillating, pulsing, cooling, rainbow, two-tone and blue-edged colour cycles; embers, a fountain, lava-lamp blobs, ash, smoke, halo, heat haze, crater rings, a diagonal river, basalt columns and a cinder cone |
+| Aurora ribbon | Hue drift, full-spectrum cycling, curtains of rays, red and blue auroras, a wavy ribbon, layers, corona, spiral, reflection, sparkle, bands, veil, a split-colour head and neon |
+| Lace | Twenty cut patterns in a leaf-bread strip: diamonds, leaves, scallops, zigzag, snowflake, fishbone, waves, hearts, stars, runes, lattice, flowers, pine, spiral, triangles, fret, crescents, braid, holly and cross-hatch; a knife cuts at the head |
+| Grýla's cauldron | Stew, green and purple brews, golden broth, skyr, a stirring ladle, big bubbles, steam, roaring fire, a hanging pot, two pots, embers, overflow, sparkle, a progress ring, a fire bar, a night camp, a rune circle, the Yule Cat's eyes and thirteen bubbles |
+| Rune inscription | The 24 Elder Futhark characters lit in order with the current rune's name; carved stone, gold, ice, fire, moss, wood-burned, aurora-cycling, neon, chalk, copper, silver; a marquee, a ring, two rows, a large rune with its name, the 16 Younger Futhark runes, chisel sparks, pulsing, tiles and embossing |
+
+The runes shown are only illustrations of the shapes. Which runes the dial itself uses is a design choice being made in the Numerals setting task (candidates need cited sources), so this gallery does not decide it.
+
+**The pier** is redone in the main gallery as option 18: one unbroken deck that grows out over water on pilings, with a rope rail and a flickering lantern at the end, instead of separate planks.
 
 ## My view, for what it is worth
 
