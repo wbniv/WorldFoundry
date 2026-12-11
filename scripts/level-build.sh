@@ -66,13 +66,15 @@ wf_level_build() {
         return 0
     fi
 
-    # Forward exported generator knobs by name (docker -e NAME takes the caller's value).
+    # Forward exported generator knobs by name (docker -e NAME takes the caller's value), and WF_ROTATION_TIMER:
+    # build_level_binary.sh reads it, and a host run used to drop it silently (2026-12-11: a Clocks pack level
+    # built from the host without its Dream rotation timer; check-screensaver-apk-assets.py caught it).
     # CARGO_HOME lives in build-docker/ so the crate cache survives between runs; host
     # networking lets cargo fetch a missing locked crate (the bridge may be firewalled).
     local env=(CARGO_HOME=/build/cargo-home) name
     while IFS= read -r name; do
         case "$name" in
-            TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*|ADVENT_*|LANTERN_*|DUTCH_*|GOMPA_*) env+=("$name") ;;
+            WF_ROTATION_TIMER|TANK_*|AQUARIUM_*|LIONFISH_*|BETTA_*|PLANTED_*|SHRIMP_*|ADVENT_*|LANTERN_*|DUTCH_*|GOMPA_*) env+=("$name") ;;
         esac
     done < <(compgen -e)
     WF_CONTAINER_IMAGE=blender WF_CONTAINER_NETWORK=host WF_CONTAINER_ENV="${env[*]}" \
