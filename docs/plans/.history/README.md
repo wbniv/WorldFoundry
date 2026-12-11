@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/47f88bc45) | Plan index: add the Yule Lads' Cove plan row |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/b26b5e076) | Plan index: rows for the Lantern Bridge water and Dutch village coffeeshop plans |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8bd5d24ec) | Plan: Advent candles with flickering flames, and Candles, Flicker and Time of day settings |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/f7afd1281) | Plan index: Advent camera commit link |
@@ -113,6 +114,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+47f88bc45	author	Will Norris
+47f88bc45	added	1
+47f88bc45	deleted	0
+47f88bc45	files	1
+47f88bc45	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 b26b5e076	author	Will Norris
 b26b5e076	added	2
 b26b5e076	deleted	0
