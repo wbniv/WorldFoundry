@@ -5,9 +5,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.DashPathEffect;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.SystemClock;
@@ -16,7 +18,11 @@ import android.view.View;
 import java.io.IOException;
 import java.io.InputStream;
 
-/** Cloudgate Gompa loading artwork with a continuously waving flag indicator. */
+/**
+ * A level's loading artwork, title and progress indicator. The indicator style comes from
+ * LoadingIndicator.forLevel: Cloudgate Gompa's waving flags, Yule Lads' Cove's lava crack with a
+ * halo at its head, or the plain bar for every other level.
+ */
 final class GompaLoadingView extends View {
     private static final int[] FLAG_COLORS = {
         Color.rgb(54, 111, 167), Color.rgb(237, 229, 209),
@@ -25,9 +31,11 @@ final class GompaLoadingView extends View {
     private static final int FLAG_COUNT = 20;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Path path = new Path();
+    private final Paint lavaPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Bitmap artwork;
     private final String title;
     private final boolean prayerFlags;
+    private final LoadingIndicator.Style indicator;
     private final long animationStart = SystemClock.uptimeMillis();
     private final LoadingProgress progressState = new LoadingProgress();
     private float progress = -1;
@@ -56,6 +64,7 @@ final class GompaLoadingView extends View {
     GompaLoadingView(Context context, String levelId, String levelTitle) throws IOException {
         super(context);
         prayerFlags = "monastery_village".equals(levelId);
+        indicator = LoadingIndicator.forLevel(levelId);
         title = prayerFlags ? "CLOUDGATE GOMPA" : levelTitle;
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inPreferredConfig = Bitmap.Config.RGB_565;
@@ -126,9 +135,13 @@ final class GompaLoadingView extends View {
                 progress < 0 ? "Loading…" : "Loading assets " + Math.round(progress * 100) + "%";
         canvas.drawText(label, startX, cordY - 13 * unit, paint);
 
-        if (!prayerFlags) {
+        if (indicator == LoadingIndicator.Style.BAR) {
             paint.setColor(Color.rgb(226, 205, 164));
             canvas.drawRect(startX, cordY, startX + (endX - startX) * progressState.filled(), cordY + 5 * unit, paint);
+            return;
+        }
+        if (indicator == LoadingIndicator.Style.LAVA_HALO) {
+            drawLavaHalo(canvas, startX, endX, cordY + 2.5f * unit, unit);
             return;
         }
 
@@ -176,5 +189,75 @@ final class GompaLoadingView extends View {
             }
         }
         paint.setAlpha(255);
+    }
+    /** Variation 4.13, "Night halo": the lit crack is the progress; no separate bar. */
+    private void drawLavaHalo(Canvas canvas, float startX, float endX, float y, float unit) {
+        float seconds = (SystemClock.uptimeMillis() - animationStart) / 1000f;
+        float filled = progressState.filled();
+        float headX = startX + (endX - startX) * filled;
+        int[] stops = LoadingIndicator.lavaStops(LoadingIndicator.phase(seconds));
+        int head = stops[2];
+        float width = LoadingIndicator.LAVA_WIDTH * unit;
+        lavaPaint.setStyle(Paint.Style.STROKE);
+        lavaPaint.setStrokeCap(Paint.Cap.ROUND);
+        lavaPaint.setStrokeJoin(Paint.Join.ROUND);
+
+        // Not yet reached: dark dotted cooled crust from the head to the right end.
+        if (endX - headX > width) {
+            crackPath(headX, endX, y, unit, seconds);
+            lavaPaint.setShader(null);
+            lavaPaint.setColor(LoadingIndicator.CRUST_COLOR);
+            lavaPaint.setStrokeWidth(width);
+            lavaPaint.setPathEffect(new DashPathEffect(new float[]{width * .9f, width * 5}, 0));
+            canvas.drawPath(path, lavaPaint);
+            lavaPaint.setPathEffect(null);
+        }
+        if (headX - startX > 1) {
+            crackPath(startX, headX, y, unit, seconds);
+            lavaPaint.setShader(null);
+            // Glow: a few translucent strokes, widest first (a paint shadow layer is unreliable on hardware canvases).
+            lavaPaint.setColor((LoadingIndicator.LAVA_GLOW_ALPHA << 24) | LoadingIndicator.GLOW_COLOR);
+            for (int k = LoadingIndicator.LAVA_GLOW_LAYERS; k > 0; --k) {
+                lavaPaint.setStrokeWidth(width * (1 + (LoadingIndicator.LAVA_GLOW_WIDTH - 1) * k / LoadingIndicator.LAVA_GLOW_LAYERS));
+                canvas.drawPath(path, lavaPaint);
+            }
+            lavaPaint.setColor(0x73000000);
+            lavaPaint.setStrokeWidth(width + LoadingIndicator.LAVA_UNDER * unit);
+            canvas.drawPath(path, lavaPaint);
+            lavaPaint.setColor(Color.WHITE);
+            lavaPaint.setShader(new LinearGradient(startX, 0, Math.max(headX, startX + 20 * unit), 0,
+                    stops, LoadingIndicator.LAVA_POSITIONS, Shader.TileMode.CLAMP));
+            lavaPaint.setStrokeWidth(width);
+            canvas.drawPath(path, lavaPaint);
+            lavaPaint.setShader(null);
+        }
+
+        // A soft halo around the head, larger and brighter as loading advances, breathing slowly.
+        float grow = LoadingIndicator.HALO_RADIUS_EMPTY + (1 - LoadingIndicator.HALO_RADIUS_EMPTY) * filled;
+        float radius = LoadingIndicator.HALO_RADIUS * unit * grow
+                * (1 + LoadingIndicator.HALO_BREATH * (float) Math.sin(seconds * 2));
+        float alpha = LoadingIndicator.HALO_ALPHA_EMPTY + (LoadingIndicator.HALO_ALPHA - LoadingIndicator.HALO_ALPHA_EMPTY) * filled;
+        float headY = wobble(headX, y, unit, seconds);
+        lavaPaint.setStyle(Paint.Style.FILL);
+        lavaPaint.setColor(Color.WHITE);
+        lavaPaint.setShader(new RadialGradient(headX, headY, radius,
+                new int[]{(Math.round(alpha * 255) << 24) | (head & 0xffffff),
+                        (Math.round(alpha * LoadingIndicator.HALO_TAIL * 255) << 24) | LoadingIndicator.GLOW_COLOR,
+                        LoadingIndicator.HALO_EDGE},
+                new float[]{0, LoadingIndicator.HALO_CORE, 1}, Shader.TileMode.CLAMP));
+        canvas.drawCircle(headX, headY, radius, lavaPaint);
+        lavaPaint.setShader(null);
+    }
+
+    private void crackPath(float fromX, float toX, float y, float unit, float seconds) {
+        path.reset();
+        float step = 4 * unit;
+        path.moveTo(fromX, wobble(fromX, y, unit, seconds));
+        for (float x = fromX + step; x < toX; x += step) path.lineTo(x, wobble(x, y, unit, seconds));
+        path.lineTo(toX, wobble(toX, y, unit, seconds));
+    }
+
+    private static float wobble(float x, float y, float unit, float seconds) {
+        return y + (float) Math.sin(x / unit * LoadingIndicator.LAVA_WAVE + seconds * 2) * LoadingIndicator.LAVA_WOBBLE * unit;
     }
 }

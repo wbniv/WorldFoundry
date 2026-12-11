@@ -506,12 +506,11 @@ Will asked on 2026‑12‑11 for title-screen or loading artwork for Yule Lads' 
 
 **The image.** It is the day concept art, [`village-day.png`](2026-12-02-icelandic-cuckoo-village/village-day.png). It shows the thirteen Lads in a row under turf roofs, the puffin above the clock, the waterfall, the volcano and the sea, which match the built scene. The night version has a different tiered layout and is not used. The source is 1672×941 and 3.72&nbsp;MB, so [`make_loading_screen.py`](2026-12-02-icelandic-cuckoo-village/make_loading_screen.py) resizes it with Lanczos to [`loading-1280x720.png`](2026-12-02-icelandic-cuckoo-village/loading-1280x720.png), 2&nbsp;042&nbsp;412 bytes (sha256 `94046969…6dd38`), and leaves the source unchanged. That is about the same size as Gompa's 1200×675, 1.66&nbsp;MB `bridge-view.png`. The view decodes it as RGB_565, which takes 1.8&nbsp;MB of memory instead of 3.1&nbsp;MB at the source size. It is fitted to 1920×1080 at a scale of 1.5.
 
-**Packaging.** `clocksLoadingArt` in `android/screensaver/build.gradle.kts` now lists one (source, asset) pair per level. Gompa's pair is unchanged, and `loading-1280x720.png` is copied to `loading/iceland_cuckoo_village.png`. `GompaLoadingView` opens that asset for this level, titles it "Yule Lads' Cove" from `levels.manifest` and draws the plain progress bar; the waving flags are only for Gompa. The APK grows by 2&nbsp;039&nbsp;707 bytes (from 31&nbsp;848&nbsp;830 to 33&nbsp;888&nbsp;537). No other level's art or bundle changes.
+**Packaging.** `clocksLoadingArt` in `android/screensaver/build.gradle.kts` now lists one (source, asset) pair per level. Gompa's pair is unchanged, and `loading-1280x720.png` is copied to `loading/iceland_cuckoo_village.png`. `GompaLoadingView` opens that asset for this level, titles it "Yule Lads' Cove" from `levels.manifest` and, since the change below, draws the lava crack instead of a bar; the waving flags are only for Gompa. The APK grows by 2&nbsp;039&nbsp;707 bytes (from 31&nbsp;848&nbsp;830 to 33&nbsp;888&nbsp;537). No other level's art or bundle changes.
 
 **Layout.** [`build_loading_mock.py`](2026-12-02-icelandic-cuckoo-village/build_loading_mock.py) replays the view's `onDraw` for a level that is not Gompa over the RGB_565 art. The image is fitted, unit = max(1, width/800), and a 150-unit gradient runs from transparent to `0xe6101719` along the lower edge, with the title at 21 units, the label at 15 units and a 5-unit bar. DejaVu Sans stands in for Roboto. The panel falls on the dark gravel path, the rocks and the jetty, below the row of Lads and their plinth. The title sits over the dark path, with the lupins at its left end. No Lad, the clock or the puffin is under the panel, so the art is not crowded.
 
-[![Loading panel at 1920×1080, 46%](2026-12-02-icelandic-cuckoo-village/loading-mock-1920x1080-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-mock-1920x1080-panel.png)
-[![Loading panel at 1280×720, 46%](2026-12-02-icelandic-cuckoo-village/loading-mock-1280x720-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-mock-1280x720-panel.png)
+The first mocks, with the plain bar, were in commit `75b43a8b3` (`loading-mock-*-panel.png`); the bar has since been replaced by the lava crack below, and the mock script now draws that.
 
 These are the lower-left crops at full resolution; `--full DIR` writes the whole frames, which are too big for the bundle at 3.2&nbsp;MB. At 1920×1080 the title is 50&nbsp;px bold, cream `#FAEFD8`. Over the panelled background inside its box, the contrast is 6.8:1 at the median pixel and 4.8:1 at the 95th percentile (4.5:1 at 1280×720). The only weaker pixels, about 2.5:1, are the bright lupin heads under the first letter. At 50&nbsp;px that is legible on cast1's 1080p output.
 
@@ -545,3 +544,52 @@ The read-back `screensaver-list` `J‑0de40d51e79f` (10:28) shows the following,
 - On cast1, almost all of the 11.7&nbsp;s falls in the phase with no known total. The seven permanent assets are counted within 50&nbsp;ms, so the bar barely shows. A more useful measure would need engine progress for that phase, which is out of scope here.
 - The Pixel and the tablet (touch, portrait) have not been checked.
 - The macOS and iOS hosts have no `WF_LOADING_ASSETS_DIR` entry for this level yet. `loading-1280x720.png` is the file to add there as `iceland_cuckoo_village.png`.
+
+## Loading indicator: Night halo (2026‑12‑11, awaiting Will's approval)
+
+Will chose variation 4.13, **Night halo**, from [the progress-bar investigation](../investigations/2026-12-11-yule-lads-cove-progress-bars/variations.html) (`build_variations.py`, family 4 `volcano`, `{pal: 'osc', ex: 'halo'}`). He asked for it without the separate bar: the crack is the progress. It is implemented and previewed. **It is not installed on any device and not pushed until Will approves.**
+
+**What it draws.** The crack sits where the bar was, from the left end to the right end of the panel, and is lit from the left end to the progress point. The rest is a dark, dotted, cooled crust. Under the lit part is a dark under-stroke, and around it is a glow made of three translucent strokes, because a paint shadow layer is unreliable on hardware canvases. The lit colour runs along the crack through the variation's three stops: `hsl(4+o·20, 90%, 28%)` at 0, `hsl(14+o·20, 100%, 50%)` at 0.6 and `hsl(40+o·18, 100%, 62%)` at 1, with `o = sin(t·0.8)·0.5+0.5`. A round halo is centred on the head. It fades from the head colour to an orange tail to clear, and it grows and brightens with progress, from 50&nbsp;% of its radius and 0.6 opacity when nothing is loaded to full size and 0.85 at 100&nbsp;%. It also breathes slowly (±8&nbsp;% radius). Everything is animated off the view's existing 67&nbsp;ms tick and sized in `unit`. The title and the "Loading…" or "Loading assets N%" text are unchanged. In the unknown phase (`progressState.filled()` = 0), only the crust and a small ember at the left end show.
+
+**Style table.** `LoadingIndicator.STYLES` maps a level id to a style: `iceland_cuckoo_village` → `LAVA_HALO` and `monastery_village` → `PRAYER_FLAGS`. Every other level gets `BAR`, which is unchanged. Giving another level a style is one line there.
+
+**Tuning constants** (`LoadingIndicator.java`, in `unit`, which is 2.4&nbsp;px on a 1080p screen):
+
+| Constant | Value | Controls |
+|---|---|---|
+| `HALO_RADIUS` | 60 | halo radius at 100&nbsp;% (144&nbsp;px on 1080p) |
+| `HALO_RADIUS_EMPTY` | 0.5 | fraction of that radius at 0&nbsp;% |
+| `HALO_ALPHA`, `HALO_ALPHA_EMPTY` | 0.85, 0.6 | centre opacity at 100&nbsp;% and at 0&nbsp;% |
+| `HALO_CORE`, `HALO_TAIL` | 0.3, 0.6 | where the head colour turns into the orange tail, and the tail's relative opacity |
+| `HALO_BREATH` | 0.08 | breathing, as a fraction of the radius |
+| `GLOW_COLOR`, `HALO_EDGE` | `0xff7a1e`, `0x00ff6414` | glow and tail colour, and the clear edge colour |
+| `LAVA_WIDTH`, `LAVA_UNDER` | 6.5, 3 | crack thickness and the dark under-stroke's extra width |
+| `LAVA_GLOW_WIDTH`, `LAVA_GLOW_LAYERS`, `LAVA_GLOW_ALPHA` | 3.4, 3, 34 | glow width (× crack), number of strokes and alpha of each |
+| `CYCLE_RATE` | 0.8 | colour oscillation, radians per second |
+| `CRUST_COLOR` | `0xcc1e0e08` | the unreached dotted crust |
+| `lavaStops()` | | the three hue, saturation and lightness stops |
+
+**Preview.** `build_loading_mock.py` replays the new drawing over the RGB_565 art at 1920×1080 and reads these constants from the Java file, so a change to a constant shows in the next preview. Below are the lower strips at 0.6 scale for 12&nbsp;%, 50&nbsp;% and 90&nbsp;%. The full frames (12, 50, 90 and 100&nbsp;%, indeterminate, and a colour-cycle pair at 50&nbsp;% for `t` = 0 and 4&nbsp;s) come from `--full DIR`.
+
+[![Night halo at 12%](2026-12-02-icelandic-cuckoo-village/loading-lava-p012-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-lava-p012-panel.png)
+[![Night halo at 50%](2026-12-02-icelandic-cuckoo-village/loading-lava-p050-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-lava-p050-panel.png)
+[![Night halo at 90%](2026-12-02-icelandic-cuckoo-village/loading-lava-p090-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-lava-p090-panel.png)
+
+**Tuning done on the preview.** The first pass followed the variation literally, with a halo radius scaled from the 360&nbsp;px mock (about 120 units), which would have covered the title. A head-coloured glow also looked olive over the teal panel. The glow is now orange, made of three soft strokes. The halo has a bright core and an orange tail, and it starts smaller and dimmer at low progress.
+
+**Legibility.** This is the cream title against the background with the halo drawn, inside the title's ink box, taking the worst of `t` = 0, 0.785, 1.96 and 4&nbsp;s:
+- At 12&nbsp;%: median 7.0:1, 5th percentile 4.8:1.
+- At 50&nbsp;%: median 7.0:1, 5th percentile 4.8:1.
+
+These are the same as without the halo, which stops below the title. The minimum of 2.5:1 is the lupin heads under the first letter, as before. The label "Loading…", which sits closer to the halo at the left end, measures a median of 10.5:1 and a 5th percentile of 7.3:1 in the unknown phase, and 10.8:1 and 7.4:1 at 12&nbsp;%.
+
+**APK (not installed).** `screensaver-clocks-release-lavahalo1-fb8ec85dc.apk` is 33&nbsp;892&nbsp;633 bytes, sha256 `4e8bc7f6…316d9a`. It is `loadingart1-fb8ec85dc` with only `classes.dex` replaced; there was no `numerals1` pack when it was built. The dex comes from Gradle `:screensaver:mergeDexClocksRelease` and differs from the pack's only by the `LoadingIndicator` and `LoadingIndicator$Style` classes and the changed view. The APK was aligned and signed with the same debug key. `check-screensaver-apk-assets.py clocks` passes for it from a clean sparse worktree.
+
+**Tests.**
+- `task test-screensaver-loading-state` now also runs `LoadingIndicatorTest`: the style of each level, and the colour maths.
+- `tests/test_loading_art.py` checks:
+  - the style table;
+  - that the generic bar is drawn only in the `BAR` branch;
+  - that the lava branch returns before Gompa's flags;
+  - that no paint shadow layer is used;
+  - that the mock renders a lava-coloured crack and no tan bar.

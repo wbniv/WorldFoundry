@@ -93,3 +93,49 @@ def test_decode_png_rejects_a_damaged_file():
     data[60] ^= 0xFF
     with pytest.raises(AssertionError):
         decode_png(bytes(data))
+
+
+INDICATOR = ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/LoadingIndicator.java"
+MOCK = ROOT / "docs/plans/2026-12-02-icelandic-cuckoo-village/build_loading_mock.py"
+
+
+def indicator_styles():
+    return dict(re.findall(r'styles\.put\("([^"]+)", Style\.(\w+)\);', INDICATOR.read_text()))
+
+
+def test_indicator_styles_are_keyed_by_level():
+    # Yule Lads' Cove draws the lava crack with a halo, Gompa keeps its flags, every other level the bar.
+    styles = indicator_styles()
+    assert styles == {"monastery_village": "PRAYER_FLAGS", "iceland_cuckoo_village": "LAVA_HALO"}
+    assert set(styles) <= set(roster_ids())
+    assert "return style == null ? Style.BAR : style;" in INDICATOR.read_text()
+
+
+def test_view_draws_each_style_and_no_bar_for_the_lava_level():
+    source = VIEW.read_text()
+    assert "indicator = LoadingIndicator.forLevel(levelId);" in source
+    bar = source.index("if (indicator == LoadingIndicator.Style.BAR) {")
+    lava = source.index("if (indicator == LoadingIndicator.Style.LAVA_HALO) {")
+    flags = source.index("path.quadTo((startX + endX) / 2, cordY + 17 * unit, endX, cordY);")
+    assert bar < lava < flags, "bar and lava return before Gompa's flags are drawn"
+    # The generic bar is unchanged and only drawn in the BAR branch; the lava branch returns at once.
+    assert source.count("canvas.drawRect(startX, cordY, startX + (endX - startX) * progressState.filled(), cordY + 5 * unit, paint);") == 1
+    assert source[lava:flags].count("drawLavaHalo(canvas, startX, endX, cordY + 2.5f * unit, unit);\n            return;") == 1
+    assert "setShadowLayer" not in source
+
+
+def test_mock_renders_the_lava_halo_without_a_bar():
+    pytest.importorskip("numpy")
+    spec = importlib.util.spec_from_file_location("lava_mock", MOCK)
+    mock = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mock)
+    frame = mock.render(progress=.5, t=1.2)
+    assert frame.size == (1920, 1080)
+    art = mock.Image.open(mock.ART)
+    _, _, _, _, unit, cord_y, start_x, end_x = mock.layout(1920, 1080, art)
+    y = round(cord_y + 2.5 * unit)
+    r, g, b = frame.getpixel((round(start_x + (end_x - start_x) * .25), y))
+    assert r > 180 and r > b + 100, "the lit crack is lava-coloured"
+    tan = (226, 205, 164)
+    row = [frame.getpixel((x, round(cord_y + 1))) for x in range(round(start_x), round(end_x), 8)]
+    assert tan not in row, "no generic bar"
