@@ -49,6 +49,15 @@ android {
     compileSdk = 34
     ndkVersion = "26.2.11394342"
 
+    // Every flavor's level bundles (cd.iff, menu-cd.iff) are stored, never deflated. The
+    // engine seeks around in them through AAsset, and Android serves a deflated asset with a
+    // streaming inflater that restarts from byte 0 on every backward seek: 11.5 s of a 14 s
+    // load for the last level of the Clocks pack on cast1. scripts/check-screensaver-apk-assets.py
+    // enforces it. docs/level-building.md "Load time on Android: bundle compression and level position".
+    androidResources {
+        noCompress += ".iff"
+    }
+
     defaultConfig {
         minSdk = 21
         targetSdk = 34

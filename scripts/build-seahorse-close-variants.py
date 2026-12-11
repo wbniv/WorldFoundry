@@ -123,7 +123,7 @@ def main():
                         if entry.filename.startswith('META-INF/') or entry.filename in ('assets/cd.iff', 'assets/wf_args.txt'):
                             continue
                         out.writestr(copy.copy(entry), base.read(entry.filename))
-                    out.writestr('assets/cd.iff', cd.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+                    out.writestr('assets/cd.iff', cd.read_bytes(), compress_type=zipfile.ZIP_STORED)
                     out.writestr('assets/wf_args.txt', original_args + (b'\n--frame-profile\n' if profiling else b''))
                 subprocess.run([str(tools / 'zipalign'), '-f', '-p', '4', str(unsigned), str(aligned)], check=True)
                 subprocess.run([str(tools / 'apksigner'), 'sign', '--ks', str(Path.home() / '.android/debug.keystore'),

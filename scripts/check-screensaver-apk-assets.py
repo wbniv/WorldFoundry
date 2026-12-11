@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
-"""Verify an APK packages the current bundle and roster bytes."""
+"""Verify an APK packages the current bundle and roster bytes, with its level bundles stored.
+
+    check-screensaver-apk-assets.py FLAVOR APK     # bytes, roster, loading art, stored bundles
+    check-screensaver-apk-assets.py --audit [APK|DIR ...]
+        # storage only, for every APK given or found (default: ~/tmp/wf-apk-frozen and the
+        # Gradle outputs under android/*/build/outputs/apk); exits 1 if any .iff is deflated
+
+Level bundles (`assets/*.iff`) must be STORED (uncompressed) and 4-byte aligned. The engine
+seeks around in them through AAsset, and Android serves a deflated asset with a streaming
+inflater that re-inflates from byte 0 on every backward seek (11.5 s of a 14 s load on cast1).
+See docs/level-building.md "Load time on Android: bundle compression and level position".
+"""
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 import re
 import struct
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,7 +69,73 @@ def verify_rotation(bundle: bytes, manifest: bytes) -> None:
             raise ValueError(f'rotation timer missing from {level}')
 
 
+LOAD_TIME_DOC = 'docs/level-building.md "Load time on Android: bundle compression and level position"'
+ALIGNMENT = 4
+
+
+def data_offset(apk: Path, info: zipfile.ZipInfo) -> int:
+    """Where an entry's bytes start in the APK (after its local header, whose extra field may differ from the central one)."""
+    with open(apk, 'rb') as f:
+        f.seek(info.header_offset)
+        header = f.read(30)
+    if header[:4] != b'PK\x03\x04':
+        raise ValueError(f"{apk}: bad local header for {info.filename}")
+    name_len, extra_len = struct.unpack_from('<HH', header, 26)
+    return info.header_offset + 30 + name_len + extra_len
+
+
+def bundle_storage_errors(apk: Path) -> list[str]:
+    """Every level bundle (assets/*.iff) that is deflated or misaligned, as messages."""
+    errors = []
+    with zipfile.ZipFile(apk) as archive:
+        for info in archive.infolist():
+            if not (info.filename.startswith('assets/') and info.filename.endswith('.iff')):
+                continue
+            if info.compress_type != zipfile.ZIP_STORED:
+                errors.append(f"{apk}: {info.filename} ({info.file_size} bytes) is compressed; level bundles must be "
+                              f"stored (androidResources.noCompress \".iff\"), or every backward seek re-inflates it from "
+                              f"byte 0; see {LOAD_TIME_DOC}")
+            elif data_offset(apk, info) % ALIGNMENT:
+                errors.append(f"{apk}: {info.filename} is stored but not {ALIGNMENT}-byte aligned; run zipalign -p 4")
+    return errors
+
+
+def verify_bundle_storage(apk: Path) -> None:
+    errors = bundle_storage_errors(apk)
+    if errors:
+        raise ValueError('\n'.join(errors))
+
+
+def audit(paths: list[Path]) -> int:
+    """Report the storage of every .iff in every APK found; 1 if any is deflated or misaligned."""
+    apks = []
+    for path in paths:
+        apks += sorted(path.rglob('*.apk')) if path.is_dir() else [path]
+    bad = 0
+    for apk in apks:
+        try:
+            with zipfile.ZipFile(apk) as archive:
+                bundles = [i for i in archive.infolist() if i.filename.startswith('assets/') and i.filename.endswith('.iff')]
+        except zipfile.BadZipFile:
+            print(f"SKIP  {apk}: not a zip")
+            continue
+        if not bundles:
+            continue
+        errors = bundle_storage_errors(apk)
+        bad += bool(errors)
+        sizes = ', '.join(f"{i.filename[7:]} {i.file_size / 1e6:.1f} MB "
+                          f"{'stored' if i.compress_type == zipfile.ZIP_STORED else 'DEFLATED'}" for i in bundles)
+        print(f"{'FAIL' if errors else 'ok  '}  {apk.name}: {sizes}")
+    print(f"{len(apks)} APKs scanned, {bad} with a compressed or misaligned level bundle")
+    return 1 if bad else 0
+
+
+def default_audit_paths() -> list[Path]:
+    return [p for p in [Path.home() / 'tmp/wf-apk-frozen', *ROOT.glob('android/*/build/outputs/apk')] if p.exists()]
+
+
 def verify(apk: Path, flavor: str, root: Path = ROOT) -> None:
+    verify_bundle_storage(apk)
     with zipfile.ZipFile(apk) as archive:
         packaged = {}
         for member, source in ASSETS[flavor].items():
@@ -73,12 +151,16 @@ def verify(apk: Path, flavor: str, root: Path = ROOT) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    if len(sys.argv) > 1 and sys.argv[1] == '--audit':
+        paths = [Path(p) for p in sys.argv[2:]] or default_audit_paths()
+        raise SystemExit(audit(paths))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("flavor", choices=ASSETS)
     parser.add_argument("apk", type=Path)
     args = parser.parse_args()
     verify(args.apk, args.flavor)
-    print(f"verified {args.flavor} APK bundle, roster and loading art ({len(ASSETS[args.flavor])} entries): {args.apk}")
+    print(f"verified {args.flavor} APK bundle, roster and loading art ({len(ASSETS[args.flavor])} entries), "
+          f"level bundles stored: {args.apk}")
 
 
 if __name__ == "__main__":

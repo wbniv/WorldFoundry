@@ -11,6 +11,13 @@ android {
     compileSdk = 34
     ndkVersion = "26.2.11394342"
 
+    // cd.iff is stored, never deflated: a backward AAsset seek in a deflated asset re-inflates
+    // it from byte 0. See android/screensaver/build.gradle.kts and docs/level-building.md
+    // "Load time on Android: bundle compression and level position".
+    androidResources {
+        noCompress += ".iff"
+    }
+
     defaultConfig {
         applicationId = "org.worldfoundry.wf_game"
         minSdk        = 21

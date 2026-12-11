@@ -97,7 +97,7 @@ with zipfile.ZipFile(normal) as base:
                     for item in base.infolist():
                         if item.filename.startswith('META-INF/') or item.filename in ('assets/cd.iff','assets/wf_args.txt'): continue
                         dst.writestr(copy(item), base.read(item.filename))
-                    dst.writestr('assets/cd.iff', fixture_cd, compress_type=zipfile.ZIP_DEFLATED)
+                    dst.writestr('assets/cd.iff', fixture_cd, compress_type=zipfile.ZIP_STORED)
                     dst.writestr('assets/wf_args.txt', args)
                 bt = Path('/home/will/android-sdk-local/build-tools/34.0.0')
                 subprocess.run([str(bt/'zipalign'), '-f', '-p', '4', str(unsigned), str(aligned)], check=True)

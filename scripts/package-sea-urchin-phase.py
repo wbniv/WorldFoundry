@@ -40,7 +40,7 @@ def main():
                     if item.filename.startswith('META-INF/') or item.filename in ('assets/cd.iff','assets/wf_args.txt'):
                         continue
                     dst.writestr(copy(item), source.read(item.filename))
-                dst.writestr('assets/cd.iff', cd, compress_type=zipfile.ZIP_DEFLATED)
+                dst.writestr('assets/cd.iff', cd, compress_type=zipfile.ZIP_STORED)
                 dst.writestr('assets/wf_args.txt', runtime_args)
             subprocess.run([str(tools/'zipalign'),'-f','-p','4',str(unsigned),str(aligned)],check=True)
             subprocess.run([str(tools/'apksigner'),'sign','--ks',str(Path.home()/'.android/debug.keystore'),'--ks-pass','pass:android','--key-pass','pass:android','--out',str(apk),str(aligned)],check=True)

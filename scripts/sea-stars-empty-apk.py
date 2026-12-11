@@ -61,7 +61,7 @@ def main() -> int:
                 if entry.filename.startswith("META-INF/") or entry.filename == "assets/cd.iff":
                     continue
                 dst.writestr(entry, src.read(entry.filename))
-            dst.write(cd, "assets/cd.iff", compress_type=zipfile.ZIP_DEFLATED)
+            dst.write(cd, "assets/cd.iff", compress_type=zipfile.ZIP_STORED)
         subprocess.run([str(tools / "zipalign"), "-f", "-p", "4", str(unsigned), str(aligned)], check=True)
         a.out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([str(tools / "apksigner"), "sign", "--ks", str(Path.home() / ".android/debug.keystore"),
