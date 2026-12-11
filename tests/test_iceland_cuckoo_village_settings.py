@@ -28,7 +28,10 @@ OAS2OAD = ROOT / "wftools/oas2oad-rs/target/debug/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "IcelandVillageSettings"
 # label: (min, max, default). No Sound until the level has audio; no seasonal mode for the lads or the puffin.
-FIELDS = {"Window lights": (0, 1, 1), "Camera motion": (0, 1, 0), "Houses": (0, 24, 13), "Seasonal events": (0, 1, 1)}
+FIELDS = {"Window lights": (0, 1, 1), "Camera motion": (0, 1, 0), "Houses": (0, 24, 13), "Seasonal events": (0, 1, 1),
+          "Numerals": (0, 2, 0)}
+# field ids are appended, never moved: saved values and the director read them by these numbers
+IDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132, "Numerals": 133}
 
 
 def catalog():
@@ -47,6 +50,7 @@ def test_the_fields_have_the_plan_ranges_and_defaults_and_are_live():
         assert (f["min"], f["max"], f["default"]) == (low, high, default), label
         assert f["live"], label
     assert "Show framerate" in fields, "the holder ends with @include global_settings.inc"
+    assert {label: fields[label]["index"] for label in IDS} == IDS, "a field moved: append new fields after the last"
     assert "Sound" not in fields, "no Sound control until the level has audio (plan build step 5)"
 
 
@@ -116,3 +120,58 @@ def test_the_phone_asset_describes_the_holder():
     assert doc["schema"] == 2 and owner["type"] == TYPE
     assert owner["owner"] == json.loads((LEVEL / "actor-map.json").read_text())["indices"][TYPE]
     assert set(FIELDS) <= {s["key"] for s in owner["settings"]}
+
+
+def test_numerals_offers_runes_roman_and_arabic_with_runes_first():
+    """Will, 2026-12-11: "icelandic runes vs. roman vs. arabic numbers (default runes)". The radio buttons' order is the
+    value the director reads (numerals.STYLES)."""
+    line = next(l for l in (OAS / "icelandvillagesettings.oas").read_text().splitlines() if "(Numerals," in l)
+    assert '"Runes|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE' in line
+    numerals = level_modules.load("iceland_cuckoo_village", "numerals")
+    assert numerals.STYLES == ("runes", "roman", "arabic") and numerals.DEFAULT == 0
+    owner = json.loads(ASSET.read_text())["objects"][0]
+    field = next(f for f in owner["settings"] if f["key"] == "Numerals")
+    assert field["type"] == "choice" and field["value"] == "0"
+    assert [o["label"] for o in field["options"]] == ["Runes", "Roman", "Arabic"]
+
+
+def test_each_numerals_style_labels_the_24_hours_in_the_same_places():
+    """Every style: two rings of twelve, position i is hour i before noon and i + 12 after; runes are the Kylver row
+    with hour n the n-th rune and 00 the 24th; Roman has XXIV for 00; nothing repeats within a style."""
+    N = level_modules.load("iceland_cuckoo_village", "numerals")
+    assert N.ring("arabic", False) == [f"{h:02d}" for h in range(12)]
+    assert N.ring("arabic", True) == [f"{h:02d}" for h in range(12, 24)]
+    assert N.ring("roman", False) == "XXIV I II III IV V VI VII VIII IX X XI".split()
+    assert N.ring("roman", True) == "XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII".split()
+    assert "".join(N.ring("runes", False) + N.ring("runes", True)) == "ᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞ"
+    for style in N.STYLES:
+        labels = N.ring(style, False) + N.ring(style, True)
+        assert len(labels) == 24 == len(set(labels)), style
+
+
+def test_the_rune_and_roman_rings_are_drawn_where_the_labels_belong():
+    """The scene's ring meshes: each label's strokes sit round its own dial position, inside its box, and the six
+    rings use six visibility cells."""
+    import math
+    L, N, S = level_modules.load("iceland_cuckoo_village", "layout", "numerals", "scene")
+    models = S.build().models
+    cells = {name: cell for name, (_, _, cell) in models.items() if name in ("DialAM", "DialPM", "RunesAM", "RunesPM", "RomanAM", "RomanPM")}
+    assert sorted(cells.values()) == sorted(c for style in N.STYLES for c in L.DIAL_CELLS[style])
+    d = L.DIAL
+    for style, stem in (("runes", "Runes"), ("roman", "Roman")):
+        size = N.SIZES[style]
+        for half, late in (("AM", False), ("PM", True)):
+            mesh = models[stem + half][0]
+            want = []                                  # label by label, stroke by stroke, round its own position
+            for i, text in enumerate(N.ring(style, late)):
+                a = math.tau * i / 12
+                cx, cz = d["x"] + size["r"] * math.sin(a), d["z"] + size["r"] * math.cos(a)
+                for (x0, z0), (x1, z1) in N.strokes(text, size["h"], size["t"], size["gap"]):
+                    assert abs(x0) <= N.width(text, size["t"], size["gap"]) * size["h"] / 2 + 1e-9
+                    assert abs(z0) <= size["h"] / 2 + 1e-9 and abs(z1) <= size["h"] / 2 + 1e-9
+                    want.append([(x, d["y"] - 0.03, z) for x, z in
+                                 N.quad((cx + x0, cz + z0), (cx + x1, cz + z1), size["t"] * size["h"])])
+            got = [[mesh.vertices[v] for v in face] for face in mesh.faces]
+            assert len(got) == len(want), (style, half)
+            for g, w in zip(got, want):
+                assert all(math.dist(a, b) < 1e-9 for a, b in zip(g, w)), (style, half)

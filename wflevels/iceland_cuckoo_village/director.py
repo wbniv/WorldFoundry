@@ -4,15 +4,17 @@ The director poses every moving piece each frame from WALL_HOUR, WALL_MINUTE and
 tests/verify_iceland_cuckoo_village_forth.py runs this script in the engine's VM and compares it with
 timeline.frame. The solos take their time from the second of the minute, as Lantern Bridge's do.
 
-Settings: the words ic-still, ic-houses and ic-lights read Camera motion, Houses and Window lights from the
-IcelandVillageSettings holder with property@ ( actor field -- value valid ), field indices from the catalog tool at
-export; an absent holder or field gives the .oas default (layout.SETTINGS). Seasonal events is not read yet.
+Settings: the words ic-still, ic-houses, ic-lights and ic-numerals read Camera motion, Houses, Window lights and
+Numerals from the IcelandVillageSettings holder with property@ ( actor field -- value valid ), field indices from the
+catalog tool at export; an absent holder or field gives the .oas default (layout.SETTINGS). Seasonal events is not
+read yet.
 
     script(ix, fields) -> str     ix: actor name -> runtime index; fields: field label -> catalog index
 """
 from __future__ import annotations
 
 import layout as L
+import numerals as N
 import timeline as tl
 from forth import Cells, bump, common, n, window
 
@@ -24,8 +26,8 @@ assert all(abs(L.lane_y(x) - (LANE_C0 - LANE_A * x * x)) < 1e-12 for x in (-20.0
 CELLS = ['t', 'sod', 'hr', 'mi', 'sc', 'mday', 'show', 'o1', 'o2', 'r1', 'r2', 'adv', 'env', 'walk', 'gate',
          'ct1', 'ct2', 'ct3', 'ct4', 'q', 'x', 'y', 'z', 'c', 'e', 'g', 'wk', 'ph', 'tb', 'w', 'cc', 'lx', 'ly',
          'sf', 'se', 'sw', 'sg', 'lid', 'py', 'pz', 'pa', 'nc', 'end', 'k', 'u', 'b', 'day', 'warm', 'tq', 'hold',
-         'uu', 'u2', 'gg', 'nh', 'li']
-WORDS = (['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'still', 'houses', 'lights', 'hands', 'show-words',
+         'uu', 'u2', 'gg', 'nh', 'li', 'nu']
+WORDS = (['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'still', 'houses', 'lights', 'numerals', 'hands', 'show-words',
           'solo-words', 'puffin', 'life', 'sky', 'homes', 'front', 'cam', 'tick']
          + [f'lad{k + 1}' for k in range(L.N)] + [f'leg{i}' for i in range(len(L.JOURNEY))])
 C = Cells(CELLS, WORDS)
@@ -193,7 +195,13 @@ def world_words(ix):
         out.append(f'  {i} {get("nh")} < if 1 else 0 then dup {L.HOUSE_CELL0 + i} ic! {get("li")} & {get("mday")} {n(1050 + stagger)} >= '
                    f'{get("mday")} {n(330 + stagger)} < | & if 1 else 0 then {L.LIT_CELL0 + i} ic!')
     out.append(f'  {get("li")} {get("mday")} 1040 >= {get("mday")} 345 < | & if 1 else 0 then {L.LAMP_CELL} ic!')
-    out.append(f'  {get("hr")} 12 < if 1 0 else 0 1 then {L.DIAL_CELLS[1]} ic! {L.DIAL_CELLS[0]} ic! ;')
+    # the dial's label rings: the Numerals style's own ring for this half of the day, the other five hidden
+    out.append(f'  ic-numerals {put("nu")}')
+    for k, style in enumerate(N.STYLES):
+        early, late = L.DIAL_CELLS[style]
+        out.append(f'  {get("nu")} {k} = {get("hr")} 12 < & if 1 else 0 then {early} ic! '
+                   f'{get("nu")} {k} = {get("hr")} 12 >= & if 1 else 0 then {late} ic!')
+    out[-1] += ' ;'
     return out
 
 

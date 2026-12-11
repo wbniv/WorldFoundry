@@ -6,6 +6,7 @@ TYPEHEADER(Iceland Village Settings,IcelandVillageSettings)
     TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Journey tours the cove and holds the front view for each show; Still stays on the front view")
     TYPEENTRYINT32(Houses,,0,24,13,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of turf houses round the cove; the thirteen bays and the show never change")
     TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Date-based events: none are built yet so this has no effect; the Yule Lads and the puffin appear all year")
+    TYPEENTRYINT32(Numerals,,0,2,0,"Runes|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hour labels on the dial: the 24 runes of the old futhark in order or Roman or Arabic 24-hour numerals")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

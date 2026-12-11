@@ -5,7 +5,8 @@ director.py compiles the same formulas to zForth, and tests/verify_iceland_cucko
 in the engine's VM and compares it with this file. Nothing here keeps state: a start mid-show, a resume or a clock
 correction gives the right pose at once, and a missed puffin call is never replayed.
 
-    frame(hour, minute, second, still=0, lights=1, houses=13) -> (writes, cells)
+    frame(hour, minute, second, still=0, lights=1, houses=13, numerals=0) -> (writes, cells)
+        numerals: the dial's labels, 0 Runes (default), 1 Roman, 2 Arabic (numerals.STYLES)
         writes: {(actor, axis): value}, axis one of x y z a b c (rotations in revolutions) or a mailbox number
         cells:  {global user mailbox: value} (visibility cells)
 
@@ -19,6 +20,7 @@ import math
 import random
 
 import layout as L
+import numerals as N
 
 TAU = math.tau
 SOLO_LEN = 8.0
@@ -243,7 +245,8 @@ def camera(minute, second, still):
 
 
 # ---- the frame -----------------------------------------------------------------------------------------------------------
-def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES):
+def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, numerals=N.DEFAULT):
+    assert numerals in range(len(N.STYLES)), numerals
     w, cells = {}, {}
     t = minute * 60 + second                   # seconds after the hour: the hour show runs while t < 24
     sod = hour * 3600 + t
@@ -313,8 +316,12 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES):
         cells[L.HOUSE_CELL0 + i] = shown
         cells[L.LIT_CELL0 + i] = 1 if shown and lights and (mod >= 1050 + stagger or mod < 330 + stagger) else 0
     cells[L.LAMP_CELL] = 1 if lights and (mod >= 1040 or mod < 345) else 0
-    # the dial says which half of the day it is (HOWTO D6): the 00-11 ring before noon, the 12-23 ring after
-    cells[L.DIAL_CELLS[0]], cells[L.DIAL_CELLS[1]] = (1, 0) if hour < 12 else (0, 1)
+    # the dial says which half of the day it is (HOWTO D6): the 00-11 ring before noon, the 12-23 ring after, in the
+    # Numerals style only; the other two styles' rings are hidden
+    for k, style in enumerate(N.STYLES):
+        early, late = L.DIAL_CELLS[style]
+        cells[early] = 1 if numerals == k and hour < 12 else 0
+        cells[late] = 1 if numerals == k and hour >= 12 else 0
 
     # the camera
     pose = camera(minute, second, still)
@@ -501,6 +508,18 @@ def selftest():
                         widest = max(widest, abs(project(L.FRONT[:3], L.FRONT[3:], (pt[0] + dx, pt[1], pt[2]))[0]))
     assert widest < 0.98, ('a lad leaves the held view', widest)
     assert L.dial_fraction() >= 0.10, L.dial_fraction()
+    # Numerals: in every style and hour exactly one label ring is drawn, the style's own ring for that half of the day,
+    # and the runes and Roman rings fit the dial clear of each other, the minute ticks and the boss
+    rings = [c for style in N.STYLES for c in L.DIAL_CELLS[style]]
+    assert len(set(rings)) == 6 and not set(rings) & ({L.LAMP_CELL, *L.SKY_CELLS} | set(range(L.HOUSE_CELL0, L.HOUSE_CELL0 + 24))
+                                                      | set(range(L.LIT_CELL0, L.LIT_CELL0 + 24))), rings
+    for numerals, style in enumerate(N.STYLES):
+        for hour in range(24):
+            cells = frame(hour, 7, 30.0, numerals=numerals)[1]
+            assert [c for c in rings if cells[c]] == [L.DIAL_CELLS[style][hour >= 12]], (style, hour)
+    assert frame(3, 0, 0.0)[1] == frame(3, 0, 0.0, numerals=0)[1], 'Runes is the default'
+    for style in ('runes', 'roman'):
+        assert N.fit(style, N.SIZES[style], 0.86 * L.DIAL['r'], 0.1, N.FIT_MARGIN) is None, N.fit(style, N.SIZES[style], 0.86 * L.DIAL['r'], 0.1, N.FIT_MARGIN)
     # every actor stays inside the room, parked or not, at random times and all through the shows (Cloudgate pitfall)
     rng = random.Random(1225)
     samples = [(rng.randrange(24), rng.randrange(60), rng.uniform(0, 60)) for _ in range(3000)]

@@ -93,6 +93,7 @@ One `IcelandVillageSettings` holder using the established level-settings mechani
 | Camera motion | Journey / Still | Journey |
 | Houses | slider 0 to 24, live | 13 |
 | Seasonal events | On / Off | On; no event is built yet, so it has no effect (its help text says so) |
+| Numerals | Runes / Roman / Arabic | Runes (added 2026‑12‑11; see [Numerals](#numerals)) |
 | Show framerate | On / Off | On, the global sheet's default (and Mipmapping, also global) |
 
 [![Level Settings form replica with the Houses slider focused](2026-12-02-icelandic-cuckoo-village/settings.png)](2026-12-02-icelandic-cuckoo-village/settings.html)
@@ -163,11 +164,116 @@ Engine code changes beyond the standing settings authorization require a concret
 
 ## Dial: which half of the day (HOWTO D6, decided)
 
+**Superseded 2026‑12‑11 by the [Numerals](#numerals) setting** (Will: "add level settings for icelandic runes vs. roman vs. arabic numbers (default runes)"): the one-ring-at-a-time structure below stays for all three styles, and the Arabic labels are one choice of three. The 2026‑12‑10 text follows as it was.
+
 **Decided (2026‑12‑10, Will via the coordinator): keep the 24-hour Arabic labels as built**, with no Roman numerals and no change to the dial art (Decision 7). The proposal as written: Iceland keeps the 24-hour clock, so the dial uses Arabic 24-hour labels as the German village does: one upright seven-segment ring at a time, **00–11 before noon and 12–23 after**, switched by the director at 00:00 and 12:00. It is built and running: the rings are cells 281 and 282, a pure function of the hour, and the real-VM test covers them. Two rings at once would leave the inner digits at about 5 px.
 
 Legibility at 720p in the front view: the dial is about 80 px across and the digits 7 to 8 px tall. They read, but only just; at a glance 0 and 8, or 1 and 7, can be confused (Dressing step 1, the 1:1 crops). If that is not good enough, the fallback is **Roman I–XII with an AM/PM cue** that stays legible at this size: a sun or moon disc in the dial's centre, or the face lit by night and plain by day.
 
 [![Dial at 10:08 (00–11 ring) and 21:40 (12–23 ring), 1:1 and enlarged](2026-12-02-icelandic-cuckoo-village/dressed/zoom-procession-puffin-dial.png)](2026-12-02-icelandic-cuckoo-village/dressed/zoom-procession-puffin-dial.png)
+
+## Numerals
+
+**Added 2026‑12‑11** (Will: "add level settings for icelandic runes vs. roman vs. arabic numbers (default runes)"). It supersedes Decision 7. **Numerals** is a live radio setting on `IcelandVillageSettings`, appended after Seasonal events as field 133, so fields 129–132 and their saved values stay where they were. Its values are **Runes** (0, the default), **Roman** (1) and **Arabic** (2). All three keep D6's structure: two rings of twelve labels, 00–11 before noon and 12–23 after, one ring of one style drawn at a time, switched by the director at 00:00 and 12:00. The word `ic-numerals` reads the field with `property@` and falls back to 0 (Runes) when the holder or the field is absent. Six visibility cells drive the rings: Runes 287 and 288, Roman 289 and 290, and Arabic 281 and 282 (its cells as shipped). The glyphs and the mapping are in [numerals.py](../../wflevels/iceland_cuckoo_village/numerals.py).
+
+### Which runes
+
+No historic rune system numbered the hours of a clock, so the dial's runes are a design choice. These were the candidates. Each claim cites its source; anything not checked against a source says so.
+
+| Candidate | What it is | 24 distinct glyphs, in an order? | Reads as Icelandic? | Source |
+|---|---|---|---|---|
+| (a) **Elder Futhark** | The 24-rune row, 2nd to 8th centuries; the Kylver stone (Gotland, c. 400) carries the whole row in order: ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ | **Yes**: exactly 24, in an attested order, all straight strokes and distinct in shape | Norse, though older than Iceland: the row predates the settlement (874) | [Elder Futhark](https://en.wikipedia.org/wiki/Elder_Futhark) (Kylver row as encoded in Unicode) |
+| (b) **Younger Futhark plus the medieval additions** | The 16 Viking-age runes, plus the medieval dotted runes (ᛂ, ᚵ, ᛑ, ᛔ …); Icelandic manuscripts of the 16th to 19th centuries used medieval runes | No: the additions have no fixed place in the row, and a dotted rune differs from its base rune only by a dot, which vanishes at 11 px | **Yes**: the runes of Viking-age and medieval Iceland | [Younger Futhark](https://en.wikipedia.org/wiki/Younger_Futhark), [Medieval runes](https://en.wikipedia.org/wiki/Medieval_runes) ("Many manuscripts written in Iceland through the 16th to 19th centuries featured medieval runes") |
+| (c) **Runic calendar numbers** | The only historic system that used runes as numbers: the 19 golden numbers on runic calendars were the 16 Younger Futhark runes in order for 1–16 plus ᛮ árlaug, ᛯ tvímaðr and ᛰ belgþórr for 17–19 (Ole Worm documented it in 1636). Later calendars used pentadic numerals: strokes and hooks on a stave, up to 19 or 20 | **No**: it stops at 19 (pentadic at 20), so 20–23 would have to be invented. Pentadic 1–4 are one to four bars on a stave, which cannot be told apart at the dial's size | Scandinavian (Ole Worm's book is Danish); the symbol names are Old Norse | [Runic calendar](https://en.wikipedia.org/wiki/Runic_calendar), [Pentadic numerals](https://en.wikipedia.org/wiki/Pentadic_numerals), [Runic (Unicode block)](https://en.wikipedia.org/wiki/Runic_(Unicode_block)) (U+16EE–16F0, "used exclusively for enumerating years in runic calendars") |
+| (d) **Anything specifically Icelandic** | Iceland's own reckoning was *fingrarím*, the finger calendar, for a long time "the Icelanders' only almanac"; Icelandic runic inscriptions use (b) | No 24-glyph set found. I found no source saying that fingrarím writes numbers or hours in runes; **not verified** (the University of Iceland almanac's fingrarím page did not load) | — | [Fingrarím](https://is.wikipedia.org/wiki/Fingrar%C3%ADm), [Vísindavefurinn: Hvað er vitað um fingrarím?](https://www.visindavefur.is/svar.php?id=84) |
+
+**Chosen: (a), counted the way (c) counts.** Rune *n* of the row is the number *n*, as on the runic calendars, so **hour *n* is the *n*-th rune for 01–23, and 00 is the 24th rune, ᛟ**, as Roman writes midnight XXIV. It is the only set with 24 distinct glyphs in an attested order, and its straight strokes stay legible at the dial's size. The honest caveat is that it is Norse but older than Iceland, and no Icelander told the hours this way. Its first three runes, ᚠ ᚢ ᚦ, also open the Younger Futhark, so hours 1–3 match the calendar's golden numbers 1–3. The progress-bar investigation (2026‑12‑11) uses the same 24-rune row. If Will prefers (b) or (c), only the glyph table in `numerals.py` changes, but either would need invented glyphs or positions for some hours.
+
+**No font is embedded.** The runes and Roman letters are drawn as flat strokes (two triangles each) in `numerals.py`, the way runes were carved: straight lines. Noto Sans Runic (SIL OFL) would permit embedding, but a font would mean a texture page and a text path the dial does not otherwise need.
+
+| Hour | Rune | Name | Roman | Hour | Rune | Name | Roman |
+|---|---|---|---|---|---|---|---|
+| 00 | ᛟ | othala | XXIV | 12 | ᛃ | jera | XII |
+| 01 | ᚠ | fehu | I | 13 | ᛇ | eihwaz | XIII |
+| 02 | ᚢ | uruz | II | 14 | ᛈ | perth | XIV |
+| 03 | ᚦ | thurisaz | III | 15 | ᛉ | algiz | XV |
+| 04 | ᚨ | ansuz | IV | 16 | ᛊ | sowilo | XVI |
+| 05 | ᚱ | raido | V | 17 | ᛏ | tiwaz | XVII |
+| 06 | ᚲ | kaunan | VI | 18 | ᛒ | berkanan | XVIII |
+| 07 | ᚷ | gebo | VII | 19 | ᛖ | ehwaz | XIX |
+| 08 | ᚹ | wunjo | VIII | 20 | ᛗ | mannaz | XX |
+| 09 | ᚺ | hagalaz | IX | 21 | ᛚ | laguz | XXI |
+| 10 | ᚾ | naudiz | X | 22 | ᛜ | ingwaz | XXII |
+| 11 | ᛁ | isaz | XI | 23 | ᛞ | dagaz | XXIII |
+
+### Roman
+
+The labels are 24-hour Roman numerals: **XXIV, I … XI before noon and XII … XXIII after**. XXIV stands for 00, as on Italian 24-hour dials, and IV, IX, XIV and XIX are subtractive. The labels change at noon like the Arabic ones, so the dial needs **no night cue**: D7's cue was only for a 12-hour I–XII dial, where 3 and 15 would look the same. V and X are a little condensed, as on clock faces, so that XVIII still fits beside XVII at the foot of the dial.
+
+### Size and legibility
+
+`numerals.fit` keeps every label 4 cm clear of its neighbours, the minute ticks and the boss. Inside that limit, the rune row could be 0.58 m tall and Roman 0.32 m (XVIII against XVII is the binding pair). The chosen sizes:
+
+| Style | Label height | Stroke | Radius | Height at 720p / 1080p, front view |
+|---|---|---|---|---|
+| Runes | 0.54 m | 7 cm | 1.25 m | about 11 / 16 px |
+| Roman | 0.31 m | 5 cm | 1.30 m | about 6 / 9 px |
+| Arabic (as shipped) | 0.40 m | 5.6 cm | 1.42 m | about 8 / 12 px |
+
+**Renders** (desktop engine, Still, each frame checked against `timeline.py` before it was taken, the dial rings included: 0.0 mm). The sheet shows, per style, 10:08 (the 00–11 ring) and 14:40 (12–23) at 1080p and 10:08 at 720p, enlarged with the 1:1 crop inset. Runes read cleanly at both sizes. Roman reads at 1080p, but at 720p its narrow labels close up (XXIV, IX and IV smudge), so Roman is a 1080p style; cast1 runs 1080p. Arabic is unchanged.
+
+[![Dial in the three Numerals styles, 1080p and 720p](2026-12-02-icelandic-cuckoo-village/numerals/dial-numerals.png)](2026-12-02-icelandic-cuckoo-village/numerals/dial-numerals.png)
+
+[![The front view at 10:08 with the default Runes, 1080p](2026-12-02-icelandic-cuckoo-village/numerals/front-10-08-runes-1080.png)](2026-12-02-icelandic-cuckoo-village/numerals/front-10-08-runes-1080.png)
+
+The settings form with Numerals focused (mockup, 1440 × 900):
+
+[![Level Settings form with the Numerals radio buttons](2026-12-02-icelandic-cuckoo-village/settings-numerals.png)](2026-12-02-icelandic-cuckoo-village/settings-numerals.html)
+
+### Cost
+
+Only one label ring is ever drawn, so the draw count is the same in every style; Runes and Roman draw fewer triangles than Arabic's seven-segment digits (per ring, from the meshes: Arabic 1 452 / 1 140, Runes 66 / 88, Roman 76 / 126). Engine counters (desktop `--frame-profile`, Still, the second 5 s window's mean), with the chimney and smoke changes of the next section included in "after":
+
+| Frame | Draws | Triangles | Render actors |
+|---|---|---|---|
+| Before (HEAD: Arabic, opaque smoke), 10:08 | 113 | 12 356 | 114 |
+| After, Runes (default), 10:08 | 101 | 11 696 | 114 |
+| After, Roman, 10:08 | 101 | 11 706 | 114 |
+| After, Arabic, 10:08 | 101 | 12 356 | 114 |
+| Before, 21:40 | 127 | 12 416 | 128 |
+| After, Runes, 21:40 | 115 | 11 934 | 128 |
+| After, Roman, 21:40 | 115 | 11 972 | 128 |
+| After, Arabic, 21:40 | 115 | 12 416 | 128 |
+
+The default draws 660 fewer triangles than before by day, and 482 fewer by night. The 12 fewer draws come from the smoke (next section). The level has 4 more actors (172), hidden ring actors that draw nothing. The cast1 profile's 113–130 draws are the reference, and nothing here rises above them, so no new cast1 profile was needed.
+
+## Chimneys and smoke (2026‑12‑11)
+
+Will, 2026‑12‑11: "Fix flicker on chimney tops" and, of the chimney smoke, "Are those supposed to be smoke from fireplaces? Make them translucent."
+
+**Flicker: the cause.** Each chimney was a basalt stack (0.36 m square) from the roof to `top`, under a wider dark cap (0.44 m) from `top − 0.08` to `top`. The stack's top face and the cap's top face lay in the same plane at `top`. They faced the same way and overlapped, so the depth test had no winner, and the pair flickered between basalt and dark as the camera moved; the TV's depth buffer makes it worse. All 19 chimneys (farms and huts) had it.
+
+**The fix.** The stack now ends half-way up the cap (`top − 0.04`, `scene.CHIMNEY_CAP`), so no two upward faces share a plane. [tests/test_iceland_cuckoo_village_faces.py](../../tests/test_iceland_cuckoo_village_faces.py) finds every pair of differently coloured faces of a model that share a plane, face the same way and overlap. It skips faces pointing straight down, because those are the bottoms of parts resting on the ground or on another part. Same-coloured pairs are allowed, because they sample the same atlas tile. Results of the check:
+- **Before the fix:** 19 overlaps, one per chimney.
+- **After the fix:** none in any house or smoke model. A mutation test rebuilds the old chimney and the check finds it.
+- **Found elsewhere and not fixed (not chimneys):**
+  - every lad has 4 small overlaps between the sides of his sleeves and his hands (31.5 cm² each);
+  - the jetty has 2 between its deck edge and two posts (30 cm² each).
+
+  Both are small; look at them only if they are seen to flicker.
+
+**Smoke.** The Smoke actors are three grey spheres over each smoking chimney, shown with their house. They now use their own material, `IcelandCove-smoke`, with `wf_opacity` `layout.SMOKE_OPACITY` = 0.45. It is not prelit, so the puffs take the day and night light. `materials.material_for` assigns it, and only to the Smoke models; the test checks that.
+
+Renders at 1080p, before (HEAD) and after, from the same frozen clocks. The close-ups are a Journey moment 6.3 m from house 3's chimney, minute 8 + 36.5 s of a quarter, at 14:08, 18:08 and 21:53. The front views are Still at 10:08, 18:00 and 21:40.
+- **Chimney:** before, the cap tops are torn between basalt and dark triangles; after, they are clean.
+- **Smoke:** the chimneys, roofs and sky now show through the puffs.
+- **Colour:** the first try kept the old smoke grey (176, 178, 180), and the puffs read green-grey over turf and almost vanished at night. The smoke tile is now lighter (226, 228, 230), at the same opacity.
+
+[![Chimney close-ups before and after, day, dusk and night](2026-12-02-icelandic-cuckoo-village/numerals/chimney-before-after.png)](2026-12-02-icelandic-cuckoo-village/numerals/chimney-before-after.png)
+
+[![Front-view smoke before and after, day, dusk and night](2026-12-02-icelandic-cuckoo-village/numerals/smoke-before-after.png)](2026-12-02-icelandic-cuckoo-village/numerals/smoke-before-after.png)
+
+**Cost.** The draw count falls, from 113 to 101 by day and from 127 to 115 by night (the counters are in the Numerals cost table above). Before, each of the 13 visible smoke actors was its own opaque draw. Now the engine's translucent pass draws them as one batch: no-palette draws go from 112 to 99, and other draws from 1 to 2. That pass uses the general program, which the frame already used for one draw, so no new shader enters the frame. Triangles and render actors are unchanged. Neither the draw count nor the program count rises, so no cast1 profile is needed. Blending is cheap here: 39 small spheres at a small share of the screen.
 
 ## Decisions (Will, 2026‑12‑09: "taking your recommendations")
 
@@ -178,7 +284,7 @@ Legibility at 720p in the front view: the dial is about 80 px across and the di
 5. ~~Grey-box moved the front eye to (0, −26, 9) over the cove and grew the dial to r 1.95~~ — accepted (Will, 2026‑12‑09: "1. ok"); the 13-bay layout is untouched and shortening the arc stays the fallback.
 6. ~~Cast scale~~ — accepted at my recommendation (Will, 2026‑12‑09: "2. your recommendation"): the lads and the puffin are scaled up in the final art (about 1.5× in the wide view) so the thirteen silhouettes read at 720p; the grey-box's lad height of about 25 px is the failing baseline.
 
-7. ~~Dial labels (HOWTO D6)~~ — decided 2026‑12‑10: the proposed 24-hour Arabic labels stay, one ring at a time (00–11 before noon, 12–23 after); no Roman numerals, and the dial art is unchanged.
+7. ~~Dial labels (HOWTO D6)~~ — decided 2026‑12‑10: the proposed 24-hour Arabic labels stay, one ring at a time (00–11 before noon, 12–23 after); no Roman numerals, and the dial art is unchanged. **Superseded 2026‑12‑11** (Will: "add level settings for icelandic runes vs. roman vs. arabic numbers (default runes)"): a live **Numerals** setting, Runes (default), Roman or Arabic, each with the same two rings of twelve; Roman needs no night cue, because its labels are 24-hour (XXIV, I … XXIII) and switch at noon like the Arabic ones. See [Numerals](#numerals).
 
 ## Grey-box verification (2026‑12‑09)
 

@@ -246,6 +246,7 @@ GRASS_PERIODS = (4.0, 5.0)
 LEDGE_BIRDS = 5
 LEDGE_PERIOD = 3.0
 SMOKE_PERIODS = (6.0, 4.0)
+SMOKE_OPACITY = 0.45          # the chimney smoke's material opacity (wf_opacity): sky and chimney show through
 SAWTOOTH = {('FallStreaks', 'z'): FALL_STEP}    # wraps by exactly one pattern step: not a jump (HOWTO pitfall)
 PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD) + GRASS_PERIODS + SMOKE_PERIODS + (900.0, 3600.0)
 
@@ -253,14 +254,17 @@ PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD) + GRASS_PERIODS + SM
 HOUSE_CELL0 = 200              # house i is drawn while cell 200 + i is 1 (i < Houses)
 LIT_CELL0 = 230                # its lit windows: shown, Window lights on, and after its dusk stagger
 LAMP_CELL = 280                # the lane's lamps: Window lights on, from dusk to dawn
-DIAL_CELLS = (281, 282)       # the dial's 00-11 ring (before noon) and 12-23 ring (after): which half of the day (D6)
-DIAL_LABEL_R, DIAL_DIGIT_H = 1.42, 0.40   # PROPOSAL for Will: one upright 24-hour ring at a time, as the German village
+# the dial's label rings, per Numerals style (numerals.STYLES): the 00-11 ring (before noon) and the 12-23 ring (after),
+# one ring of one style drawn at a time (D6, Numerals). Arabic keeps the cells it shipped with.
+DIAL_CELLS = {'runes': (287, 288), 'roman': (289, 290), 'arabic': (281, 282)}
+DIAL_LABEL_R, DIAL_DIGIT_H = 1.42, 0.40   # Arabic: one upright 24-hour ring at a time, as the German village
 SKY_CELLS = (284, 285, 286)    # night, day and twilight domes: only the layers a moment needs are drawn
 
 # ---- the settings holder (phase 5: wfsource/source/oas/icelandvillagesettings.oas) ------------------------------------
 SETTINGS_TYPE = 'IcelandVillageSettings'
 # director word, field label, default when the holder or its field is absent (the .oas defaults)
-SETTINGS = (('still', 'Camera motion', 0), ('houses', 'Houses', DEFAULT_HOUSES), ('lights', 'Window lights', 1))
+SETTINGS = (('still', 'Camera motion', 0), ('houses', 'Houses', DEFAULT_HOUSES), ('lights', 'Window lights', 1),
+            ('numerals', 'Numerals', 0))   # Numerals: 0 Runes, 1 Roman, 2 Arabic (numerals.STYLES)
 SEASONAL_FIELD = 'Seasonal events'   # in the form, read by nothing yet: no seasonal event is built (its help says so)
 
 

@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
 from clock_mesh import Mesh  # noqa: E402
 import layout as L  # noqa: E402
+import numerals as N  # noqa: E402
 import timeline as tl  # noqa: E402
 
 TAU = math.tau
@@ -194,12 +195,22 @@ def gable(s):
         r0, r1 = d['r'] * (0.90 if i % 5 else 0.86), d['r'] * 0.96
         bar(dial, (d['x'] + r0 * math.sin(a), d['y'] - 0.02, d['z'] + r0 * math.cos(a)),
             (d['x'] + r1 * math.sin(a), d['y'] - 0.02, d['z'] + r1 * math.cos(a)), 0.05 if i % 5 else 0.08, 'dark')
-    for ring, late in zip(('DialAM', 'DialPM'), (False, True)):  # 00-11 or 12-23: one ring shown at a time (D6)
-        labels = s.mesh(ring, (0.0, 0.0, 0.0), L.DIAL_CELLS[1 if late else 0])
+    # the hour labels: 00-11 or 12-23, one ring of one Numerals style shown at a time (D6, plan "Numerals")
+    for ring, late in zip(('DialAM', 'DialPM'), (False, True)):  # Arabic, as shipped
+        labels = s.mesh(ring, (0.0, 0.0, 0.0), L.DIAL_CELLS['arabic'][1 if late else 0])
         for i in range(12):
             a = TAU * i / 12
             digits(labels, f'{i + (12 if late else 0):02d}', d['x'] + L.DIAL_LABEL_R * math.sin(a), d['y'] - 0.03,
                    d['z'] + L.DIAL_LABEL_R * math.cos(a), L.DIAL_DIGIT_H)
+    for style, stem in (('runes', 'Runes'), ('roman', 'Roman')):
+        size = N.SIZES[style]
+        for half, late in (('AM', False), ('PM', True)):
+            labels = s.mesh(stem + half, (0.0, 0.0, 0.0), L.DIAL_CELLS[style][1 if late else 0])
+            for i, text in enumerate(N.ring(style, late)):
+                a = TAU * i / 12
+                cx, cz = d['x'] + size['r'] * math.sin(a), d['z'] + size['r'] * math.cos(a)
+                for p, q in N.strokes(text, size['h'], size['t'], size['gap']):
+                    stroke(labels, (cx + p[0], cz + p[1]), (cx + q[0], cz + q[1]), size['t'] * size['h'], d['y'] - 0.03)
     dial.disc_y(d['x'], d['z'], 0.1, d['y'] - 0.1, 'gold', 10)
     for name, length, width, dy in (('hour_hand', 0.57 * d['r'], 0.18, -0.04), ('minute_hand', 0.81 * d['r'], 0.11, -0.07)):
         m = s.mesh(name, (d['x'], d['y'], d['z']))
@@ -215,6 +226,12 @@ def gable(s):
 
 SEVEN = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgecd', '7': 'abc',
          '8': 'abcdefg', '9': 'abfgcd'}
+
+
+def stroke(m, p, q, w, y):
+    """One flat stroke of a rune or a Roman letter from p to q (x, z), w wide, in the plane y facing -y: a single
+    front face (two triangles), since the dial is only ever seen from the front."""
+    m.face([(x, y, z) for x, z in N.quad(p, q, w)], 'dark')
 
 
 def digits(m, text, cx, y, cz, h):
@@ -400,9 +417,15 @@ def window(m, lit, x, z, w, hgt, y, sill=False):
         box(m, x - 0.12, y - 0.2, z - 0.05, x + 0.08, y - 0.05, z + 0.06, 'black')
 
 
+CHIMNEY_CAP = 0.08         # the dark cap's depth; the basalt stack ends inside it
+
+
 def chimney(m, x, y, z0, top):
-    box(m, x - 0.18, y - 0.18, z0, x + 0.18, y + 0.18, top, 'basalt')
-    box(m, x - 0.22, y - 0.22, top - 0.08, x + 0.22, y + 0.22, top, 'dark')
+    """A basalt stack under a wider dark cap. The stack stops half-way up the cap: ending it at `top` put its top face
+    in the cap's top plane, and the two flickered in the depth buffer (Will, 2026-12-11: "fix flicker on chimney
+    tops"; tests/test_iceland_cuckoo_village_faces.py)."""
+    box(m, x - 0.18, y - 0.18, z0, x + 0.18, y + 0.18, top - CHIMNEY_CAP / 2, 'basalt')
+    box(m, x - 0.22, y - 0.22, top - CHIMNEY_CAP, x + 0.22, y + 0.22, top, 'dark')
 
 
 def house(m, lit, w, d, h, kind, index):

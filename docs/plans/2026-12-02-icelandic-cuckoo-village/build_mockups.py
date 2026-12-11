@@ -186,29 +186,42 @@ def elevation():
     return s
 
 
-def form():
-    rows = [('Sound', 'On', False), ('Window lights', 'On', False), ('Camera motion', 'Journey', False), ('Houses', '13', True)]
+def form(focus='Houses'):
+    rows = [(name, val, name == focus) for name, val in (('Window lights', 'On'), ('Camera motion', 'Journey'), ('Houses', '13'),
+                                                         ('Seasonal events', 'On'), ('Numerals', 'Runes'))]
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#202a31"/>'
     s += f'<rect x="120" y="60" width="1200" height="780" fill="#152d27"/><text x="160" y="120" font-size="34" font-weight="600" fill="#efeee4">Level Settings</text>'
     s += '<rect x="150" y="165" width="270" height="52" fill="#203b33"/><text x="170" y="200" font-size="24" fill="#efeee4">Yule Lads’ Cove</text><text x="170" y="265" font-size="24" fill="#efeee4">Display</text><text x="170" y="340" font-size="24" fill="#6f7d74">↺  Defaults</text>'
-    for i, (name, val, focus) in enumerate(rows):
+    for i, (name, val, focused) in enumerate(rows):
         y = 165 + i * 72
-        if focus:
+        if focused:
             s += f'<rect x="450" y="{y}" width="840" height="58" fill="#4a7f52"/>'
         if name == 'Houses':
             s += f'<text x="475" y="{y + 38}" font-size="26" fill="#efeee4">Houses: ◀ {val} ▶</text>'
             s += f'<rect x="900" y="{y + 20}" width="360" height="10" fill="#2b4a3f"/><rect x="900" y="{y + 20}" width="{360 * 13 / 24:.0f}" height="10" fill="#d9e9d0"/>'
+        elif name == 'Numerals':                         # radio buttons: Runes (default) | Roman | Arabic
+            s += f'<text x="475" y="{y + 38}" font-size="26" fill="#efeee4">Numerals:</text>'
+            for j, opt in enumerate(('Runes ᛟ ᚠ ᚢ', 'Roman XXIV I II', 'Arabic 00 01 02')):
+                x = 640 + j * 215
+                s += f'<circle cx="{x}" cy="{y + 29}" r="10" fill="none" stroke="#efeee4" stroke-width="2"/>'
+                if j == 0:
+                    s += f'<circle cx="{x}" cy="{y + 29}" r="5" fill="#efeee4"/>'
+                s += f'<text x="{x + 18}" y="{y + 38}" font-size="22" fill="#efeee4">{opt}</text>'
         else:
             s += f'<text x="475" y="{y + 38}" font-size="26" fill="#efeee4">{name}: {val}</text>'
-    for k, line in enumerate(['Houses (0 to 24): the turf houses on the hillside, shown live.', 'The thirteen Yule Lad bays, the clock and the puffin never change.',
-                              'Sound appears only once the level has sound.', 'Show framerate is on the global sheet.']):
-        s += f'<text x="475" y="{520 + k * 32}" font-size="20" fill="#a9b3aa">{line}</text>'
+    help_ = {'Houses': ['Houses (0 to 24): the turf houses on the hillside, shown live.',
+                        'The thirteen Yule Lad bays, the clock and the puffin never change.'],
+             'Numerals': ['Numerals: the hour labels on the dial, shown live.',
+                          'Runes: the 24 runes of the old futhark in order; Roman and Arabic: 24-hour numerals.']}[focus]
+    for k, line in enumerate(help_ + ['Sound appears only once the level has sound.', 'Show framerate is on the global sheet.']):
+        s += f'<text x="475" y="{560 + k * 32}" font-size="20" fill="#a9b3aa">{line}</text>'
     s += '<text x="160" y="800" font-size="16" fill="#8aa097">Replica of the level’s own Level Settings form; the TV (hold OK for one second) and the phone open the same form. Mockup, not an engine capture.</text></svg>'
     return s
 
 
 PAGES = [('layout', 'Yule Lads’ Cove: overhead plan', plan()), ('elevation', 'Yule Lads’ Cove: front elevation', elevation()),
-         ('houses', 'Yule Lads’ Cove: Houses slider', houses_panel()), ('settings', 'Yule Lads’ Cove: Level Settings', form())]
+         ('houses', 'Yule Lads’ Cove: Houses slider', houses_panel()), ('settings', 'Yule Lads’ Cove: Level Settings', form()),
+         ('settings-numerals', 'Yule Lads’ Cove: Level Settings, Numerals', form('Numerals'))]
 
 if __name__ == '__main__':
     for name, title, svg in PAGES:

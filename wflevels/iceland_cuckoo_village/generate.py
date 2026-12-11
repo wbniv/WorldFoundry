@@ -21,7 +21,7 @@ import layout as L  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
 from scene import build  # noqa: E402
-from materials import SIZE, pixels, uv_material  # noqa: E402
+from materials import SIZE, material_for, pixels, uv_material  # noqa: E402
 from clearance import check  # noqa: E402
 import sky_dome  # noqa: E402
 import wf_blender  # noqa: E402
@@ -48,7 +48,9 @@ glow['wf_prelit'] = True                       # lit windows, lamps and the dial
 flat = material.copy()
 flat.name = 'IcelandCove-flat'
 flat['wf_double_sided'] = True                 # models built from loose flat faces (water, foam, grass) (HOWTO cast1 pitfall)
-FLAT = ('Water', 'Wave', 'FallStreaks', 'Grass')
+smoke = material.copy()
+smoke.name = 'IcelandCove-smoke'
+smoke['wf_opacity'] = L.SMOKE_OPACITY          # chimney smoke: translucent puffs, lit by day and night (not prelit)
 
 
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
@@ -96,9 +98,9 @@ for name, (m, at, cell) in scene.models.items():
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
-    # lit windows and the dial keep their light at night (HOWTO: the dial stays readable at night)
-    mesh.materials.append(glow if name.startswith(('Lit', 'Dial', 'LampGlow')) else flat if name.startswith(FLAT)
-                          else material)
+    # lit windows and the dial keep their light at night (HOWTO: the dial stays readable at night); the chimney smoke
+    # is translucent (materials.material_for)
+    mesh.materials.append({'glow': glow, 'flat': flat, 'smoke': smoke, 'plain': material}[material_for(name)])
     uv = mesh.uv_layers.new(name='UVMap')
     for poly, color in zip(mesh.polygons, m.colors):
         # Project along the dominant normal so every face lands inside its colour's tile.

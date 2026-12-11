@@ -8,7 +8,7 @@ import random
 COLORS = {
     'grass': (104, 140, 72), 'turf': (86, 120, 60), 'basalt': (58, 58, 62), 'sand': (46, 44, 46),
     'lane': (150, 140, 120), 'sea': (52, 92, 110), 'stream': (90, 140, 160), 'foam': (206, 222, 228),
-    'cliff': (72, 70, 74), 'smoke': (176, 178, 180), 'ridge': (92, 96, 100), 'timber': (60, 46, 38), 'gable': (150, 52, 40),
+    'cliff': (72, 70, 74), 'smoke': (226, 228, 230), 'ridge': (92, 96, 100), 'timber': (60, 46, 38), 'gable': (150, 52, 40),
     'dial': (244, 236, 214), 'dark': (24, 22, 22), 'gold': (206, 164, 64), 'niche': (30, 26, 24),
     'gate': (168, 60, 44), 'window': (36, 40, 52), 'glow': (255, 204, 120), 'wall': (196, 186, 166),
     'tar': (44, 40, 40), 'church': (236, 236, 228), 'wood': (124, 92, 60), 'boat': (176, 56, 44),
@@ -43,3 +43,17 @@ def pixels():
 def uv_material(key, u, v):
     i = KEYS.index(key)
     return (i % 8 + .06 + .88 * u) / 8, (i // 8 + .06 + .88 * v) / 8
+
+
+# Which of generate.py's four materials a model gets, by its name: prelit for what keeps its light at night (lit
+# windows, lamps and the dial with every Numerals style of its labels), double-sided for loose flat faces, translucent
+# (layout.SMOKE_OPACITY) for the chimney smoke, the plain lit atlas for everything else.
+GLOW = ('Lit', 'Dial', 'Runes', 'Roman', 'LampGlow')
+FLAT = ('Water', 'Wave', 'FallStreaks', 'Grass')
+SMOKE = ('Smoke',)
+
+
+def material_for(name):
+    """'glow', 'flat', 'smoke' or 'plain' for the model called name."""
+    return 'glow' if name.startswith(GLOW) else 'flat' if name.startswith(FLAT) else 'smoke' if name.startswith(SMOKE) \
+        else 'plain'

@@ -11,8 +11,10 @@ village.md, Acceptance 3 (HOWTO T4):
   - entry at 09:59:59, 10:00:10, 10:30:04, 23:59:59, noon and midnight, and clock jumps both ways (every frame is a
     jump: the director keeps no state, so a jump is just the next sample);
   - the waterfall's sawtooth compared modulo its pattern step (HOWTO pitfall);
-  - a whole Journey quarter, Still, dawn and dusk, Window lights off and Houses 0, 6 and 24, answered to property@
-    from a table as the IcelandVillageSettings holder would; and with no holder at all, the defaults;
+  - a whole Journey quarter, Still, dawn and dusk, Window lights off, Houses 0, 6 and 24 and Numerals Roman and
+    Arabic, answered to property@ from a table as the IcelandVillageSettings holder would; and with no holder at
+    all, the defaults (Runes);
+  - every hour of the day in each Numerals style: the style's own ring for that half of the day and no other;
   - the stacks stay balanced every frame.
 
     python3 tests/verify_iceland_cuckoo_village_forth.py
@@ -53,7 +55,7 @@ assert HOST.count("ic-tick") == 1 and '"V %d' in HOST and "HERE %d" in HOST and 
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND"]
 # the settings holder's field indices, as the catalog tool gives them for icelandvillagesettings.oad (checked against
 # the exported actor map by tests/test_iceland_cuckoo_village.py)
-FIELDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132}
+FIELDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132, "Numerals": 133}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -63,10 +65,11 @@ class Host:
         self.proc = subprocess.Popen([str(tmp / "host"), str(tmp / "bootstrap.fth"), str(tmp / "director.fth")],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
-    def settings(self, still: int, lights: int, houses: int):
+    def settings(self, still: int, lights: int, houses: int, numerals: int):
         """The holder's fields, answered to property@ as the engine would."""
         who = self.ix[L.SETTINGS_TYPE]
-        for label, value in (("Camera motion", still), ("Window lights", lights), ("Houses", houses)):
+        for label, value in (("Camera motion", still), ("Window lights", lights), ("Houses", houses),
+                             ("Numerals", numerals)):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
 
     def no_holder(self):
@@ -168,15 +171,20 @@ def run(tmp: Path):
     bad, worst, count = [], {"pos": 0.0, "rot": 0.0}, 0
     try:
         here = host.here()
-        for still, lights, houses in ((0, 1, L.DEFAULT_HOUSES), (1, 1, L.DEFAULT_HOUSES), (0, 0, L.DEFAULT_HOUSES),
-                                      (0, 1, 0), (0, 1, 6), (1, 0, 24)):
-            host.settings(still, lights, houses)
-            for h, m, s in (cases() if (still, lights, houses) == (0, 1, L.DEFAULT_HOUSES) else cases()[::17]):
+        for still, lights, houses, numerals in ((0, 1, L.DEFAULT_HOUSES, 0), (1, 1, L.DEFAULT_HOUSES, 0),
+                                                (0, 0, L.DEFAULT_HOUSES, 0), (0, 1, 0, 0), (0, 1, 6, 0), (1, 0, 24, 0),
+                                                (0, 1, L.DEFAULT_HOUSES, 1), (1, 0, 24, 2)):
+            host.settings(still, lights, houses, numerals)
+            default = (still, lights, houses, numerals) == (0, 1, L.DEFAULT_HOUSES, 0)
+            hours = [(h, 7, 30.0) for h in range(24)] + [(11, 59, 59.999), (12, 0, 0.0), (23, 59, 59.999), (0, 0, 0.0)]
+            for h, m, s in (cases() if default else cases()[::17]) + hours:
                 count += 1
-                compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights} houses={houses}", host.frame(h, m, s),
-                        tl.frame(h, m, s, still=still, lights=lights, houses=houses), ids, ix, bad, worst)
+                compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights} houses={houses} numerals={numerals}",
+                        host.frame(h, m, s), tl.frame(h, m, s, still=still, lights=lights, houses=houses,
+                                                      numerals=numerals), ids, ix, bad, worst)
+        host.settings(0, 1, L.DEFAULT_HOUSES, 2)               # Arabic, then the holder goes: back to Runes
         host.no_holder()                                       # no settings object: the defaults apply
-        for h, m, s in ((21, 40, 0.0), (10, 0, 10.0), (14, 2, 30.0)):
+        for h, m, s in ((21, 40, 0.0), (10, 0, 10.0), (14, 2, 30.0), (3, 0, 0.0)):
             count += 1
             compare(f"no holder {h:02}:{m:02}:{s:06.3f}", host.frame(h, m, s), tl.frame(h, m, s), ids, ix, bad, worst)
     finally:

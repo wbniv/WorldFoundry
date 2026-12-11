@@ -14,6 +14,7 @@ The level id `iceland_cuckoo_village` never changes once saved Dream choices use
 | File | What it is |
 |---|---|
 | `layout.py` | every number: imports the plan's `layout_data.py` and adds the bays' frames, homes and doorsteps, the cast and their gestures, the hatch and puffin, the Journey's look points, the mailboxes |
+| `numerals.py` | the dial's three label styles (runes, Roman, Arabic): the rune row with its sources, the stroke glyphs and the fit check |
 | `timeline.py` | the reference model: every pose from the local clock; `python3 timeline.py` runs its self-test |
 | `forth.py`, `director.py` | compile the same formulas to the level's zForth director |
 | `scene.py`, `materials.py` | the geometry (pure Python): bank and bays, gable and dial, the 13 lads and their props, puffin, turf farms, huts, fish racks and church, basalt cliff and headland, beach, waves, waterfall, stream, smoke, grass, lamps; and its flat colour atlas |
@@ -49,9 +50,10 @@ scripts/in-linux-container.sh bash -c 'xvfb-run -a -s "-screen 0 1280x720x24" py
 | Camera motion | Journey / Still | Journey | the tour, or the front view held |
 | Houses | 0 to 24 | 13 | the first n house sites with their windows and smoke; the bays and the show never change |
 | Seasonal events | On / Off | On | **no effect yet**: no date-based event is built; the lads and the puffin appear all year |
+| Numerals | Runes / Roman / Arabic | Runes | the dial's 24-hour labels: the Elder Futhark row in order (hour n is the n-th rune, 00 the 24th), XXIV and I–XXIII, or 00–23 (added 2026‑12‑11) |
 | Show framerate, Mipmapping | | | the global sheet |
 
-The director's words `ic-still`, `ic-houses` and `ic-lights` read them with `property@ ( actor field -- value valid )`,
+The director's words `ic-still`, `ic-houses`, `ic-lights` and `ic-numerals` read them with `property@ ( actor field -- value valid )`,
 the field indices taken from the catalog tool at export (`actor-map.json` keeps them); an absent holder or field gives
 the default. No Sound until the level has audio. The phone asset is
 `android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json` (made by `build.sh`); the level reaches
@@ -107,17 +109,20 @@ material so they read at night; the puffin's burrow is light so the black bird r
   them the bay openings rose from 2.6 to 3.3 m, the bays deepened from 1.3 to 1.8 m, the bank to 3.9 m and the hatch to
   1.3 × 1.2 m (centre z 4.9); the bays' arc, pitch, width and count are the plan's. The terraces behind the bank rose
   (1.8 m by y = 7.5, 4.2 m at the ridge's foot) so the houses still show over it. The turns at :16 and :19 take 1 s.
-- **Dial (HOWTO D6, a proposal for Will):** one upright seven-segment ring of 24-hour labels at a time, 00–11 before
-  noon and 12–23 after (cells 281 and 282), as the German village. At 720p the dial is about 80 px across and the
-  digits 7 to 8 px tall: they read, but only just. The fallback is Roman I–XII with an AM/PM cue (a sun or moon disc,
-  or a lit face by night). Sixty minute ticks round the rim; the dial is prelit.
+- **Dial (HOWTO D6; Numerals, 2026‑12‑11):** one upright ring of 24-hour labels at a time, 00–11 before noon and
+  12–23 after, in the Numerals style: runes (default, cells 287 and 288), Roman (289, 290) or the seven-segment Arabic
+  digits it shipped with (281, 282), the German village's style. `numerals.py` holds the rune row, the Roman labels
+  and the stroke glyphs (flat faces, two triangles a stroke; no font), and `python3 numerals.py` prints the mapping.
+  At 720p the dial is about 80 px across: Arabic digits are 7 to 8 px tall, runes about 11 px, Roman about 6 px.
+  Sixty minute ticks round the rim; the dial is prelit.
 - **Skydome:** `paint_sky.py` paints open Atlantic across the front, distant low flat-topped volcanic slopes over moss
   behind, broken cloud; no buildings, people, animals or text. Radius 37, height 26, centre z 3.5, horizon 0.62; the
   Journey stays within 73 % of its radius (clearance.py checks). Only the layers a moment needs are drawn (cells 284 to
   286), as Lantern Bridge does.
 - **Village:** three-gabled turf farms with timber fronts, white bargeboards, doors and windows (a shoe on one sill),
   turf huts, open fish-drying racks with fish hanging, a tarred timber church with white trim; chimneys with drifting
-  smoke on every farm and hut (the smoke follows the Houses count); hexagonal basalt columns along the cliff and on the
+  translucent smoke (`IcelandCove-smoke`, `wf_opacity` 0.45) on every farm and hut (the smoke follows the Houses count;
+  each chimney's stack ends inside its cap, because a shared top plane flickered: tests/test_iceland_cuckoo_village_faces.py); hexagonal basalt columns along the cliff and on the
   headland rock; foam lines running up the black beach; the waterfall's streaks and plunge pool; grass groups; five
   mechanical puffins on the ledge turning their heads; four lamps (cell 280, Window lights and night); the boat with a
   wheelhouse. Solid models are single-sided; water, foam and grass use a double-sided material; windows, lamps and

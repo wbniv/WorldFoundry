@@ -1,7 +1,7 @@
 """Capture real desktop frames of Yule Lads' Cove at arbitrary device-local times, and check the engine's poses.
 
 Each stamp starts the engine with the wall clock frozen there (WF_WALL_CLOCK=HH:MM:SS[.mmm]@0), sets the settings
-holder's fields with --property (IcelandVillageSettings.<field>=value), waits until the camera
+holder's fields with --property (IcelandVillageSettings.<field>=value, Numerals included), waits until the camera
 reaches the pose timeline.py gives for that clock, checks every lad, the puffin and the hatch against timeline.py,
 and only then takes the screenshot. Run it in the linux-test container under Xvfb (see README.md).
 
@@ -22,6 +22,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / 'tests'), str(HERE)]
 from debug_bridge_client import BridgeClient  # noqa: E402
 import layout as L  # noqa: E402
+import numerals as N  # noqa: E402
 import timeline as tl  # noqa: E402
 
 AXES = {'x': 3009, 'y': 3010, 'z': 3011}
@@ -33,6 +34,8 @@ parser.add_argument('times', nargs='+', metavar='HH:MM:SS[.mmm]')
 parser.add_argument('--still', action='store_true', help='Camera motion: Still')
 parser.add_argument('--houses', type=int, default=L.DEFAULT_HOUSES, help='Houses, 0 to 24')
 parser.add_argument('--lights-off', action='store_true', help='Window lights: Off')
+parser.add_argument('--numerals', choices=N.STYLES, default=N.STYLES[N.DEFAULT], help='Numerals: the dial labels')
+parser.add_argument('--size', default='1280x720', help='window WIDTHxHEIGHT (cast1 runs 1920x1080)')
 parser.add_argument('--tag', default='', help='suffix for the file names')
 parser.add_argument('--engine', type=Path, default=ROOT / 'engine/wf_game')
 parser.add_argument('--port', type=int, default=17991)
@@ -43,7 +46,10 @@ args.out.mkdir(parents=True, exist_ok=True)
 indices = json.loads((HERE / 'actor-map.json').read_text())['indices']
 properties = [f'--property={L.SETTINGS_TYPE}.Camera motion={1 if args.still else 0}',
               f'--property={L.SETTINGS_TYPE}.Window lights={0 if args.lights_off else 1}',
-              f'--property={L.SETTINGS_TYPE}.Houses={args.houses}']
+              f'--property={L.SETTINGS_TYPE}.Houses={args.houses}',
+              f'--property={L.SETTINGS_TYPE}.Numerals={N.STYLES.index(args.numerals)}']
+width, height = (int(v) for v in args.size.split('x'))
+DIAL_RINGS = [c for style in N.STYLES for c in L.DIAL_CELLS[style]]
 # what the frame must show before it is taken: the camera, every lad and prop, the puffin and the hatch
 CHECKED = (['Camera'] + [f'Lad{k + 1}' for k in range(L.N)] + [f'Prop{k + 1}' for k in range(L.N)] + ['Puffin'])
 
@@ -51,12 +57,12 @@ for i, stamp in enumerate(args.times):
     hh, mm, ss = stamp.split(':')
     hour, minute, second = int(hh), int(mm), float(ss)
     want, cells = tl.frame(hour, minute, second, still=int(args.still), lights=0 if args.lights_off else 1,
-                           houses=args.houses)
+                           houses=args.houses, numerals=N.STYLES.index(args.numerals))
     path = args.out / (stamp.replace(':', '-') + ('-still' if args.still else '') + args.tag + '.png')
     port = args.port + i
     env = dict(os.environ, WF_WALL_CLOCK=stamp + '@0', WF_REST_PORT='0')
     cmd = [str(args.engine.resolve()), '-L' + str(ROOT / 'wflevels/iceland_cuckoo_village-standalone.iff'),
-           '-rate20', '-width=1280', '-height=720', '--no-fps',
+           '-rate20', f'-width={width}', f'-height={height}', '--no-fps',
            '--vram-width=4096', '--vram-height=2048',
            '--vram-slot-width=1024', '--vram-slot-height=1024', '--vram-perm-width=1024', '--vram-perm-height=1024',
            '--debug-bind', '127.0.0.1', '--debug-port', str(port)] + properties
@@ -67,6 +73,7 @@ for i, stamp in enumerate(args.times):
             try:
                 watches = [(indices[name], AXES[a]) for name in CHECKED for a in 'xyz']
                 watches += [(indices['Director'], L.HOUSE_CELL0 + j) for j in range(L.MAX_HOUSES)]
+                watches += [(indices['Director'], c) for c in DIAL_RINGS]
                 for idx, mbx in watches + [(indices['Player'], TIME)]:
                     client.watch(idx, mbx)
 
@@ -82,6 +89,8 @@ for i, stamp in enumerate(args.times):
                                 worst = max(worst, abs(values[indices[name], AXES[a]] - ref))
                     for j in range(L.MAX_HOUSES):
                         worst = max(worst, abs(values[indices['Director'], L.HOUSE_CELL0 + j] - cells[L.HOUSE_CELL0 + j]))
+                    for c in DIAL_RINGS:                    # the Numerals style's ring for this half of the day, alone
+                        worst = max(worst, abs(values[indices['Director'], c] - cells[c]))
                     return worst
 
                 def settled(_):
@@ -106,5 +115,6 @@ for i, stamp in enumerate(args.times):
     extrema = Image.open(path).convert('RGB').getextrema()
     if max(high - low for low, high in extrema) < 30:
         raise RuntimeError(f'Frame at {stamp} has no visible scene: {extrema}')
-    print(f'{path}  engine vs timeline.py: {worst * 1000:.1f} mm worst over camera, 13 lads, 13 props, puffin, houses',
+    print(f'{path}  engine vs timeline.py: {worst * 1000:.1f} mm worst over camera, 13 lads, 13 props, puffin, houses, '
+          f'dial rings ({args.numerals})',
           flush=True)

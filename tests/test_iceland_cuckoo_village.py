@@ -71,12 +71,19 @@ def test_the_exported_actor_map_names_every_actor_the_director_writes():
 
 
 def test_the_dial_says_which_half_of_the_day_it_is():
-    """HOWTO D6: the 00-11 ring before noon, the 12-23 ring after; the swap is a pure function of the hour."""
-    L, tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")
-    am, pm = L.DIAL_CELLS
-    for hour in range(24):
-        cells = tl.frame(hour, 30, 0.0)[1]
-        assert (cells[am], cells[pm]) == ((1, 0) if hour < 12 else (0, 1)), hour
-    assert tl.frame(11, 59, 59.99)[1][am] == 1 and tl.frame(12, 0, 0.0)[1][pm] == 1
+    """HOWTO D6: the 00-11 ring before noon, the 12-23 ring after, in every Numerals style (runes by default); the
+    swap is a pure function of the hour and the other styles' rings stay hidden."""
+    L, tl, N = level_modules.load("iceland_cuckoo_village", "layout", "timeline", "numerals")
+    rings = [c for style in N.STYLES for c in L.DIAL_CELLS[style]]
+    for numerals, style in enumerate(N.STYLES):
+        am, pm = L.DIAL_CELLS[style]
+        for hour in range(24):
+            cells = tl.frame(hour, 30, 0.0, numerals=numerals)[1]
+            assert (cells[am], cells[pm]) == ((1, 0) if hour < 12 else (0, 1)), (style, hour)
+            assert sum(cells[c] for c in rings) == 1, (style, hour)
+        assert tl.frame(11, 59, 59.99, numerals=numerals)[1][am] == 1 and tl.frame(12, 0, 0.0, numerals=numerals)[1][pm] == 1
+    am, pm = L.DIAL_CELLS["runes"]
+    assert tl.frame(9, 0, 0.0)[1][am] == 1 and tl.frame(21, 0, 0.0)[1][pm] == 1, "Runes is the default"
     data = json.loads((LEVEL / "actor-map.json").read_text())
-    assert {"DialAM", "DialPM", "IcelandSkyNight", "IcelandSkyDay", "IcelandSkyWarm"} <= set(data["indices"])
+    assert {"DialAM", "DialPM", "RunesAM", "RunesPM", "RomanAM", "RomanPM", "IcelandSkyNight", "IcelandSkyDay",
+            "IcelandSkyWarm"} <= set(data["indices"])
