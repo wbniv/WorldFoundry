@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Yule Lads' Cove: fifty progress-bar options</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#12151b;--panel:#1b2029;--ink:#e8ecf2;--mute:#9aa3b2;--line:#2b3340}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 24px 8px}
+h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.bar{position:sticky;top:0;z-index:5;background:#0e1116ee;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;backdrop-filter:blur(6px)}
+.bar label{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.bar input[type=range]{width:220px}
+button{background:#263041;color:var(--ink);border:1px solid #394559;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#3a5a8c;border-color:#5f86c0}
+.num{font-variant-numeric:tabular-nums;min-width:3.5ch;text-align:right;color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+main{padding:16px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.card h2{margin:0;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.card h2 .n{color:var(--mute);font-variant-numeric:tabular-nums;min-width:2ch}
+.stage{margin:8px 0 6px;border-radius:8px;background:linear-gradient(#1a1f27,#10131a);border:1px solid #232b37;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.card p{margin:0;color:var(--mute);font-size:13px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid #394559;color:var(--mute)}
+.hide{display:none}
+</style></head><body>
+<header><h1>Yule Lads' Cove: fifty progress-bar options</h1>
+<p>Each bar is shown in the dark lower panel of the loading screen. Drag the slider or play the simulated load; the load stalls twice on purpose. With <b>Hold progress</b> on, the value freezes but the ambient motion should keep going, which is the rule from the Gompa loading-screen plan. Emoji are stand-ins for sprites drawn in the level's own style.</p></header>
+<div class="bar">
+<button id="play" aria-pressed="true">Play simulated load</button>
+<label>Progress <input id="p" type="range" min="0" max="1000" value="0"><span id="pv" class="num">0%</span></label>
+<button id="hold" aria-pressed="false">Hold progress</button>
+<span class="filters" id="filters"></span>
+</div>
+<main id="grid"></main>
+<script>
+const OPTIONS = [{"i": 1, "g": "The thirteen Lads", "name": "Stekkjastaur: stiff-legged climb", "mech": "steps", "glyph": "🐑", "c": ["#2d2a26", "#efe6d2", "#c9a46a"], "n": 13, "note": "The sheep-cote Lad takes high, awkward steps up thirteen stairs.", "basis": "Crook and stiff legs", "cost": "cheap"}, {"i": 2, "g": "The thirteen Lads", "name": "Giljagaur: the milk pail fills", "mech": "wave", "glyph": "🥛", "c": ["#1b2630", "#f2f6fa", "#9fc2e8"], "n": 0, "note": "Milk rises along the pail with a rippling edge.", "basis": "Milk pail, peeks from behind it", "cost": "cheap"}, {"i": 3, "g": "The thirteen Lads", "name": "Stúfur: the broad pan", "mech": "bar", "glyph": "🍳", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 0, "note": "A short, thick bar; the pan rides the front and tips as it fills.", "basis": "Short figure with a broad pan", "cost": "cheap"}, {"i": 4, "g": "The thirteen Lads", "name": "Þvörusleikir: the long spoon", "mech": "bar", "glyph": "🥄", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 0, "note": "The spoon licks its way along the bar.", "basis": "Oversized wooden spoon", "cost": "cheap"}, {"i": 5, "g": "The thirteen Lads", "name": "Pottasleikir: the pot rim", "mech": "ring", "glyph": "🍲", "c": ["#2b1512", "#c4392c", "#ffd9a0"], "n": 0, "note": "A ring fills like scraping round a pot; the pot sits at the head.", "basis": "Pot as wide as his middle", "cost": "cheap"}, {"i": 6, "g": "The thirteen Lads", "name": "Askasleikir: the covered bowl", "mech": "seg", "glyph": "🥣", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 13, "note": "Thirteen bowls; each lid lifts and the bowl fills.", "basis": "Covered wooden bowl", "cost": "medium"}, {"i": 7, "g": "The thirteen Lads", "name": "Hurðaskellir: doors slam shut", "mech": "seg", "glyph": "🚪", "c": ["#2b1512", "#c4392c", "#ffd9a0"], "n": 13, "note": "Thirteen little doors swing shut one by one.", "basis": "Portable little door", "cost": "medium"}, {"i": 8, "g": "The thirteen Lads", "name": "Skyrgámur: the skyr tub", "mech": "wave", "glyph": "🍨", "c": ["#1b2630", "#f2f6fa", "#9fc2e8"], "n": 0, "note": "A skyr tub fills with a thick, slow surface.", "basis": "Big skyr tub and spoon", "cost": "cheap"}, {"i": 9, "g": "The thirteen Lads", "name": "Bjúgnakrækir: reeling in the sausage", "mech": "bar", "glyph": "🌭", "c": ["#2b1512", "#c4392c", "#ffd9a0"], "n": 0, "note": "The sausage is reeled in along a pole toward the end.", "basis": "Curved sausage on a pole", "cost": "cheap"}, {"i": 10, "g": "The thirteen Lads", "name": "Gluggagægir: windows light up", "mech": "seg", "glyph": "🪟", "c": ["#2a2012", "#ffcf5a", "#fff3c2"], "n": 13, "note": "Thirteen windows light as the Peeper looks through each in turn.", "basis": "Small window frame, peeks side to side", "cost": "medium"}, {"i": 11, "g": "The thirteen Lads", "name": "Gáttaþefur: following the scent", "mech": "trail", "glyph": "👃", "c": ["#2d2a26", "#efe6d2", "#c9a46a"], "n": 0, "note": "A scent trail of dots; the long nose follows it.", "basis": "Long nose and loaf", "cost": "cheap"}, {"i": 12, "g": "The thirteen Lads", "name": "Ketkrókur: the long hook", "mech": "bar", "glyph": "🪝", "c": ["#25272d", "#5b6070", "#c9cfdd"], "n": 0, "note": "The hook raises a parcel along the bar.", "basis": "Long hook with a small parcel", "cost": "cheap"}, {"i": 13, "g": "The thirteen Lads", "name": "Kertasníkir: thirteen candles", "mech": "seg", "glyph": "🕯️", "c": ["#2a2012", "#ffcf5a", "#fff3c2"], "n": 13, "note": "One candle per Lad lights in turn; the last is the Candle Beggar's.", "basis": "Tall candle lantern", "cost": "medium"}, {"i": 14, "g": "Village and place", "name": "Turf-house windows", "mech": "seg", "glyph": "🏡", "c": ["#2b1512", "#c4392c", "#ffd9a0"], "n": 13, "note": "The row of thirteen turf houses lights its windows one by one, as at night in the scene.", "basis": "The cuckoo-clock village row", "cost": "medium"}, {"i": 15, "g": "Village and place", "name": "Puffin in flight", "mech": "bar", "glyph": "🐦", "c": ["#10293d", "#2f8fc8", "#bfe6ff"], "n": 0, "note": "A puffin skims the bar, wing-beat bob, with a wake behind it.", "basis": "The puffin that calls the hour", "cost": "cheap"}, {"i": 16, "g": "Village and place", "name": "Pufflings to the sea", "mech": "trail", "glyph": "🐦", "c": ["#10293d", "#2f8fc8", "#bfe6ff"], "n": 0, "note": "Footprints lead down the shore; the puffling waddles after them.", "basis": "Westman Islands puffling rescue", "cost": "cheap"}, {"i": 17, "g": "Village and place", "name": "Fishing boat on the swell", "mech": "wave", "glyph": "⛵", "c": ["#10293d", "#2f8fc8", "#bfe6ff"], "n": 0, "note": "The boat rides the waterline as the swell fills the bar.", "basis": "The boat at the pier", "cost": "cheap"}, {"i": 18, "g": "Village and place", "name": "Pier planks", "mech": "seg", "glyph": "🪵", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 13, "note": "Planks of the pier are laid one at a time toward the water.", "basis": "The wooden pier", "cost": "medium"}, {"i": 19, "g": "Village and place", "name": "Waterfall", "mech": "wave", "glyph": "💧", "c": ["#1b2630", "#f2f6fa", "#9fc2e8"], "n": 0, "note": "White water falls into the bar; a mist glyph hovers at the head.", "basis": "The waterfall behind the village", "cost": "cheap"}, {"i": 20, "g": "Village and place", "name": "Basalt columns", "mech": "grow", "glyph": "", "c": ["#25272d", "#5b6070", "#c9cfdd"], "n": 24, "note": "Columns of different heights rise left to right like the cliff behind the village.", "basis": "Dark basalt cliff", "cost": "medium"}, {"i": 21, "g": "Village and place", "name": "Volcano glow", "mech": "fuse", "glyph": "🌋", "c": ["#2a1410", "#ff6a1a", "#ffd27a"], "n": 0, "note": "Lava creeps along a crack; embers drift up from the head.", "basis": "Volcano on the horizon", "cost": "medium"}, {"i": 22, "g": "Village and place", "name": "Aurora ribbon", "mech": "bar", "glyph": "✨", "c": ["#12202b", "#3ddc97", "#a78bfa"], "n": 0, "note": "A green-to-violet ribbon with a slow shimmer; good for unknown progress.", "basis": "Northern lights in the night version", "cost": "cheap"}, {"i": 23, "g": "Village and place", "name": "Lupine meadow", "mech": "grow", "glyph": "", "c": ["#241a33", "#8d5fe0", "#e2c8ff"], "n": 18, "note": "Lupine stems grow and bloom across the bar.", "basis": "Purple lupines in the foreground", "cost": "medium"}, {"i": 24, "g": "Village and place", "name": "Black-sand footprints", "mech": "trail", "glyph": "👣", "c": ["#25272d", "#5b6070", "#c9cfdd"], "n": 0, "note": "Footprints appear along a black beach.", "basis": "Black volcanic sand", "cost": "cheap"}, {"i": 25, "g": "Village and place", "name": "Sheep round-up", "mech": "trail", "glyph": "🐑", "c": ["#26341f", "#6fae45", "#d8f0a8"], "n": 0, "note": "A flock is gathered along the path toward the fold.", "basis": "Autumn sheep round-up (réttir)", "cost": "cheap"}, {"i": 26, "g": "Christmas craft and food", "name": "Laufabrauð lace", "mech": "stitch", "glyph": "🍃", "c": ["#2d2a26", "#efe6d2", "#c9a46a"], "n": 0, "note": "A leaf-bread pattern is cut across the bar in rows.", "basis": "Leaf bread, Icelandic Christmas", "cost": "medium"}, {"i": 27, "g": "Christmas craft and food", "name": "Lopapeysa yoke", "mech": "stitch", "glyph": "🧶", "c": ["#2d2a26", "#efe6d2", "#c9a46a"], "n": 0, "note": "Knitted yoke bands appear row by row.", "basis": "Icelandic wool sweater pattern", "cost": "medium"}, {"i": 28, "g": "Christmas craft and food", "name": "Advent wreath", "mech": "seg", "glyph": "🕯️", "c": ["#2a2012", "#ffcf5a", "#fff3c2"], "n": 4, "note": "Four candles, lit in turn.", "basis": "Advent wreath", "cost": "cheap"}, {"i": 29, "g": "Christmas craft and food", "name": "Smoked lamb", "mech": "fuse", "glyph": "🍖", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 0, "note": "A smoke line runs along the rafters toward the joint.", "basis": "Hangikjöt, Christmas dish", "cost": "cheap"}, {"i": 30, "g": "Christmas craft and food", "name": "Shoes on the sill", "mech": "seg", "glyph": "👟", "c": ["#1b2230", "#f4f8ff", "#9ec5ff"], "n": 13, "note": "Thirteen shoes on a sill; each gets its small gift.", "basis": "Children's shoes in the window", "cost": "medium"}, {"i": 31, "g": "Christmas craft and food", "name": "Book flood", "mech": "grow", "glyph": "", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 13, "note": "A shelf of book spines fills in different colours.", "basis": "Jólabókaflóð, the Christmas book flood", "cost": "medium"}, {"i": 32, "g": "Christmas craft and food", "name": "Lantern path", "mech": "trail", "glyph": "🏮", "c": ["#2a2012", "#ffcf5a", "#fff3c2"], "n": 0, "note": "Lanterns light along the cobbled path to the door.", "basis": "The lit cobbled path in the night art", "cost": "cheap"}, {"i": 33, "g": "Christmas craft and food", "name": "Star lamps", "mech": "seg", "glyph": "⭐", "c": ["#2a2012", "#ffcf5a", "#fff3c2"], "n": 24, "note": "Twenty-four window stars light, one per hour of the dial.", "basis": "Advent star lamps", "cost": "medium"}, {"i": 34, "g": "Folklore and weather", "name": "Grýla's cauldron", "mech": "ring", "glyph": "🍲", "c": ["#2b1512", "#c4392c", "#ffd9a0"], "n": 0, "note": "A bubbling cauldron ring; the bubbles never stop even when progress holds.", "basis": "Grýla, the Lads' mother", "cost": "cheap"}, {"i": 35, "g": "Folklore and weather", "name": "The Yule Cat", "mech": "trail", "glyph": "🐈‍⬛", "c": ["#25272d", "#5b6070", "#c9cfdd"], "n": 0, "note": "Paw prints cross the snow; the cat follows.", "basis": "Jólakötturinn", "cost": "cheap"}, {"i": 36, "g": "Folklore and weather", "name": "Hidden-folk stones", "mech": "seg", "glyph": "🪨", "c": ["#25272d", "#5b6070", "#c9cfdd"], "n": 13, "note": "Stones glow in turn, as the hidden folk's homes.", "basis": "Huldufólk lore", "cost": "medium"}, {"i": 37, "g": "Folklore and weather", "name": "Stars appear", "mech": "seg", "glyph": "✨", "c": ["#1b2230", "#f4f8ff", "#9ec5ff"], "n": 24, "note": "Twenty-four stars come out in the dark.", "basis": "Long winter nights", "cost": "medium"}, {"i": 38, "g": "Folklore and weather", "name": "Snow drifts", "mech": "grow", "glyph": "", "c": ["#1b2230", "#f4f8ff", "#9ec5ff"], "n": 30, "note": "Snow drifts build up along the ground.", "basis": "Winter at the cove", "cost": "medium"}, {"i": 39, "g": "Folklore and weather", "name": "Hot-spring steam", "mech": "wave", "glyph": "♨️", "c": ["#10293d", "#2f8fc8", "#bfe6ff"], "n": 0, "note": "Warm water fills the bar and steam rises from the head.", "basis": "Geothermal pools", "cost": "medium"}, {"i": 40, "g": "Folklore and weather", "name": "Low winter sun", "mech": "dial", "glyph": "☀️", "c": ["#2a1410", "#ff6a1a", "#ffd27a"], "n": 24, "note": "A short arc: the sun rises and sets over twenty-four ticks.", "basis": "Short December day", "cost": "cheap"}, {"i": 41, "g": "Clock and runes", "name": "Rune dial sweep", "mech": "dial", "glyph": "ᚠ", "c": ["#1e1b16", "#d9b45a", "#fff0b8"], "n": 24, "note": "A hand sweeps a twenty-four-tick dial with a rune at its centre; it matches the dial's default style.", "basis": "Runes as the default numerals", "cost": "cheap"}, {"i": 42, "g": "Clock and runes", "name": "Rune inscription", "mech": "seg", "glyph": "ᚱ", "c": ["#1e1b16", "#d9b45a", "#fff0b8"], "n": 24, "note": "Twenty-four runes light in order along a carved line.", "basis": "The 24-rune dial idea", "cost": "medium"}, {"i": 43, "g": "Clock and runes", "name": "Cuckoo hand", "mech": "dial", "glyph": "🕰️", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 12, "note": "A clock hand sweeps; the puffin pops out at the end.", "basis": "Cuckoo clock", "cost": "cheap"}, {"i": 44, "g": "Clock and runes", "name": "Pendulum count", "mech": "steps", "glyph": "⚖️", "c": ["#15161a", "#e0b84e", "#fff1b0"], "n": 13, "note": "A pendulum ticks as thirteen steps are climbed.", "basis": "Clock mechanism", "cost": "cheap"}, {"i": 45, "g": "Clock and runes", "name": "Thirteen chimes", "mech": "seg", "glyph": "🔔", "c": ["#15161a", "#e0b84e", "#fff1b0"], "n": 13, "note": "Thirteen bell strokes, one per Lad.", "basis": "The hourly procession", "cost": "medium"}, {"i": 46, "g": "Clock and runes", "name": "Puffin door", "mech": "bar", "glyph": "🐦", "c": ["#241a12", "#a8713a", "#f1d39a"], "n": 0, "note": "A plain bar; at the end the little door opens and the puffin pops out.", "basis": "The puffin's door above the clock", "cost": "cheap"}, {"i": 47, "g": "Clock and runes", "name": "Sundial shadow", "mech": "dial", "glyph": "🧭", "c": ["#15161a", "#e0b84e", "#fff1b0"], "n": 24, "note": "A shadow sweeps the dial; nothing else moves.", "basis": "Time without a clock", "cost": "cheap"}, {"i": 48, "g": "Clock and runes", "name": "Parade of Lads", "mech": "trail", "glyph": "🧙", "c": ["#2b1512", "#c4392c", "#ffd9a0"], "n": 0, "note": "Thirteen small figures march in a line; the leader is the progress.", "basis": "The hourly procession", "cost": "medium"}, {"i": 49, "g": "Clock and runes", "name": "Lantern dial", "mech": "dial", "glyph": "🏮", "c": ["#2a2012", "#ffcf5a", "#fff3c2"], "n": 24, "note": "Twenty-four lanterns around a dial light in turn.", "basis": "Lit dial at night", "cost": "medium"}, {"i": 50, "g": "Clock and runes", "name": "Plain Nordic line", "mech": "bar", "glyph": "", "c": ["#15161a", "#e0b84e", "#fff1b0"], "n": 0, "note": "A thin gold line on dark: the neutral control for comparison.", "basis": "Control", "cost": "cheap"}];
+const W = 360, H = 64, DPR = Math.min(2, window.devicePixelRatio || 1);
+const FONT = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans Runic",sans-serif';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const frac = x => x - Math.floor(x);
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+function glyph(c, g, x, y, size) { if (!g) return; c.font = size + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(g, x, y); }
+
+const X0 = 16, TW = W - 32;
+const M = {
+  bar(c, s, t, p) {
+    const [tr, fi, ac] = s.c, y = H / 2 - 7, h = 14, xf = X0 + TW * p;
+    c.fillStyle = tr; rr(c, X0, y, TW, h, 7); c.fill();
+    c.save(); rr(c, X0, y, TW, h, 7); c.clip();
+    let fill = fi;
+    if (s.name.startsWith('Aurora')) { const g = c.createLinearGradient(X0, 0, X0 + TW, 0); g.addColorStop(0, '#3ddc97'); g.addColorStop(.6, '#58b7ff'); g.addColorStop(1, '#a78bfa'); fill = g; }
+    c.fillStyle = fill; c.fillRect(X0, y, TW * p, h);
+    c.beginPath(); c.rect(X0, y, TW * p, h); c.clip(); c.fillStyle = 'rgba(255,255,255,.28)'; const sx = X0 + ((t * 90) % (TW * p + 60)) - 30; c.fillRect(sx, y, 22, h);
+    c.restore();
+    c.fillStyle = ac; glyph(c, s.glyph, xf, y + h / 2 - 3 + Math.sin(t * 5) * 3, 24);
+    if (s.name.startsWith('Puffin door')) { const o = clamp((p - .96) / .04); c.fillStyle = '#3a2a1a'; rr(c, X0 + TW - 14, y - 22, 22, 22, 3); c.fill(); if (o > 0) { c.fillStyle = ac; glyph(c, '🐦', X0 + TW - 3, y - 11 - o * 6, 16); } }
+  },
+  seg(c, s, t, p) {
+    const n = s.n, gap = n > 13 ? 2 : 4, y = H / 2 - 4, h = 16, sw = (TW - (n - 1) * gap) / n, cur = Math.floor(p * n);
+    for (let i = 0; i < n; i++) {
+      const x = X0 + i * (sw + gap), lit = i < cur || p >= 1;
+      c.fillStyle = lit ? s.c[1] : s.c[0]; rr(c, x, y, sw, h, Math.min(5, sw / 2)); c.fill();
+      if (lit && s.glyph && n <= 13) { c.fillStyle = s.c[2]; glyph(c, s.glyph, x + sw / 2, y + h / 2 + 1, Math.min(sw, 17)); }
+      if (i === cur && p < 1) { c.globalAlpha = .45 + .45 * Math.sin(t * 6); c.fillStyle = s.c[2]; rr(c, x, y, sw, h, Math.min(5, sw / 2)); c.fill(); c.globalAlpha = 1; }
+    }
+    if (cur < n && p < 1) { c.fillStyle = s.c[2]; glyph(c, s.glyph, X0 + cur * (sw + gap) + sw / 2, y - 12 + Math.sin(t * 4) * 2, n > 13 ? 14 : 18); }
+  },
+  ring(c, s, t, p) {
+    const cx = W / 2, cy = H / 2, r = 21, a0 = -Math.PI / 2;
+    c.lineWidth = 7; c.lineCap = 'round'; c.strokeStyle = s.c[0]; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.stroke();
+    c.strokeStyle = s.c[1]; c.beginPath(); c.arc(cx, cy, r, a0, a0 + Math.PI * 2 * Math.max(p, .001)); c.stroke();
+    const a = a0 + Math.PI * 2 * p; c.fillStyle = s.c[2]; glyph(c, s.glyph, cx + r * Math.cos(a), cy + r * Math.sin(a) + Math.sin(t * 6) * 1.5, 16);
+    for (let i = 0; i < 4; i++) { const k = frac(t * .7 + i * .25); c.globalAlpha = 1 - k; c.fillStyle = s.c[2]; c.beginPath(); c.arc(cx - 6 + i * 4, cy + 6 - k * 22, 2.2, 0, 7); c.fill(); c.globalAlpha = 1; }
+  },
+  steps(c, s, t, p) {
+    const n = s.n, sw = TW / n, cur = Math.floor(p * n);
+    for (let i = 0; i < n; i++) { const h = 8 + i * (H - 30) / n; c.fillStyle = i <= cur && p > 0 ? s.c[1] : s.c[0]; c.fillRect(X0 + i * sw + 1, H - 6 - h, sw - 2, h); }
+    c.fillStyle = s.c[2]; const i = Math.min(cur, n - 1), h = 8 + i * (H - 30) / n; glyph(c, s.glyph, X0 + i * sw + sw / 2, H - 6 - h - 10 + Math.abs(Math.sin(t * 5)) * -4, 18);
+  },
+  wave(c, s, t, p) {
+    const y = H / 2 - 9, h = 18, xf = X0 + TW * p;
+    c.fillStyle = s.c[0]; rr(c, X0, y, TW, h, 7); c.fill();
+    c.save(); rr(c, X0, y, TW, h, 7); c.clip();
+    c.fillStyle = s.c[1]; c.beginPath(); c.moveTo(X0, y);
+    for (let yy = 0; yy <= h; yy += 2) c.lineTo(xf + Math.sin(yy * .6 - t * 6) * 3, y + yy);
+    c.lineTo(X0, y + h); c.closePath(); c.fill(); c.restore();
+    c.fillStyle = s.c[2]; glyph(c, s.glyph, xf, y - 1 + Math.sin(t * 3 + p * 9) * 3, 22);
+  },
+  trail(c, s, t, p) {
+    const n = 20, sw = TW / n;
+    for (let i = 0; i < n; i++) { const x = X0 + i * sw + sw / 2, y = H / 2 + (i % 2 ? 5 : -5) + 6; c.fillStyle = x < X0 + TW * p ? s.c[1] : s.c[0]; c.beginPath(); c.ellipse(x, y, 3, 2, 0, 0, 7); c.fill(); }
+    c.fillStyle = s.c[2]; glyph(c, s.glyph, X0 + TW * p, H / 2 - 4 + Math.abs(Math.sin(t * 6)) * -4, 22);
+  },
+  stitch(c, s, t, p) {
+    const xf = X0 + TW * p;
+    for (let r = 0; r < 3; r++) for (let x = X0; x < X0 + TW; x += 8) {
+      const y = 16 + r * 14, on = x < xf; c.strokeStyle = on ? (r % 2 ? s.c[2] : s.c[1]) : s.c[0]; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(x, y + 6); c.lineTo(x + 4, y); c.lineTo(x + 8, y + 6); c.stroke();
+    }
+    c.fillStyle = s.c[2]; glyph(c, s.glyph, xf, H / 2 + Math.sin(t * 5) * 3, 20);
+  },
+  grow(c, s, t, p) {
+    const n = s.n, gap = 2, cw = (TW - (n - 1) * gap) / n;
+    for (let i = 0; i < n; i++) {
+      const th = .4 + .6 * frac(Math.sin((i + 1) * 12.9898) * 43758.5453), g = clamp(p * n - i), h = (H - 16) * th * g, x = X0 + i * (cw + gap), sway = Math.sin(t * 2 + i) * .8 * g;
+      c.fillStyle = s.c[0]; c.fillRect(x, H - 8, cw, 3);
+      if (g > 0) { c.fillStyle = s.c[1]; c.fillRect(x + sway, H - 8 - h, cw, h); c.fillStyle = s.c[2]; c.fillRect(x + sway, H - 8 - h, cw, 2.5); }
+    }
+  },
+  fuse(c, s, t, p) {
+    const y = H / 2 + 4, xf = X0 + TW * p;
+    c.lineCap = 'round'; c.lineWidth = 6; c.strokeStyle = s.c[0]; c.beginPath(); c.moveTo(X0, y); c.lineTo(X0 + TW, y); c.stroke();
+    c.strokeStyle = s.c[1]; c.beginPath(); c.moveTo(X0, y); c.lineTo(xf, y); c.stroke();
+    for (let i = 0; i < 6; i++) { const k = frac(t * 1.1 + i / 6); c.globalAlpha = 1 - k; c.fillStyle = s.c[2]; c.beginPath(); c.arc(xf + Math.sin(i * 5 + t * 2) * 6, y - 6 - k * 22, 2.4 * (1 - k) + .6, 0, 7); c.fill(); }
+    c.globalAlpha = 1; c.fillStyle = s.c[2]; glyph(c, s.glyph, xf, y - 10 + Math.sin(t * 7) * 1.5, 20);
+  },
+  dial(c, s, t, p) {
+    const n = s.n, cx = W / 2, cy = H / 2, r = 24;
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * Math.PI * 2, lit = i < p * n; c.strokeStyle = lit ? s.c[1] : s.c[0]; c.lineWidth = i % 6 === 0 ? 3.2 : 2; c.beginPath(); c.moveTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6)); c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); c.stroke(); }
+    const a = -Math.PI / 2 + p * Math.PI * 2; c.strokeStyle = s.c[2]; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * (r - 8), cy + Math.sin(a) * (r - 8)); c.stroke();
+    c.fillStyle = s.c[2]; glyph(c, s.glyph, cx, cy + 1 + Math.sin(t * 3) * 1.2, 14);
+    c.fillStyle = s.c[1]; c.beginPath(); c.arc(cx, cy, 2.5, 0, 7); c.fill();
+  },
+};
+
+const grid = document.getElementById('grid'), cards = [];
+for (const s of OPTIONS) {
+  const el = document.createElement('section'); el.className = 'card'; el.dataset.g = s.g;
+  el.innerHTML = '<h2><span class="n">' + s.i + '</span><span></span></h2><div class="stage"><canvas width="' + W * DPR + '" height="' + H * DPR + '"></canvas></div><p></p><div class="meta"></div>';
+  el.querySelector('h2 span:last-child').textContent = s.name;
+  el.querySelector('p').textContent = s.note;
+  const meta = el.querySelector('.meta');
+  for (const x of [s.g, s.mech, 'cost: ' + s.cost, 'basis: ' + s.basis]) { const ch = document.createElement('span'); ch.className = 'chip'; ch.textContent = x; meta.appendChild(ch); }
+  grid.appendChild(el);
+  const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'); ctx.scale(DPR, DPR);
+  cards.push({ s, el, ctx, visible: false });
+}
+
+// Filters
+const fl = document.getElementById('filters'), groups = [...new Set(OPTIONS.map(o => o.g))];
+['All', ...groups].forEach(g => { const b = document.createElement('button'); b.textContent = g; b.setAttribute('aria-pressed', g === 'All'); b.onclick = () => { fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cards.forEach(k => k.el.classList.toggle('hide', g !== 'All' && k.s.g !== g)); }; fl.appendChild(b); });
+
+// Simulated load: two stalls on purpose.
+const KEYS = [[0, 0], [2, .25], [3.5, .25], [5, .6], [7, .6], [9, 1], [11, 1], [12, 0]];
+function load(tt) { tt = tt % 12; for (let i = 1; i < KEYS.length; i++) if (tt <= KEYS[i][0]) { const [a, pa] = KEYS[i - 1], [b, pb] = KEYS[i], k = (tt - a) / (b - a); return pa + (pb - pa) * (k * k * (3 - 2 * k)); } return 0; }
+const play = document.getElementById('play'), hold = document.getElementById('hold'), ps = document.getElementById('p'), pv = document.getElementById('pv');
+let playing = true, holding = false, manual = 0, t0 = performance.now(), held = 0;
+play.onclick = () => { playing = !playing; play.setAttribute('aria-pressed', playing); if (playing) t0 = performance.now() - 1000 * 0; };
+hold.onclick = () => { holding = !holding; hold.setAttribute('aria-pressed', holding); held = parseFloat(ps.value) / 1000; };
+ps.oninput = () => { playing = false; play.setAttribute('aria-pressed', false); manual = ps.value / 1000; };
+function frame(now) {
+  const t = (now - t0) / 1000;
+  let p = playing ? load(t) : manual;
+  if (holding) p = held; else if (playing) held = p;
+  ps.value = Math.round(p * 1000); pv.textContent = Math.round(p * 100) + '%';
+  for (const k of cards) {
+    if (k.el.classList.contains('hide')) continue;
+    const rc = k.el.getBoundingClientRect(); if (rc.bottom < -80 || rc.top > innerHeight + 80) continue;
+    const c = k.ctx; c.clearRect(0, 0, W, H); c.save(); M[k.s.mech](c, k.s, now / 1000, p); c.restore();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
