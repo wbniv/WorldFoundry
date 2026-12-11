@@ -19,9 +19,21 @@ val clocksBundleAssets = (findProperty("wfClocksAssets") as String?)?.let { file
     ?: file("src/clocks/assets")
 val clocksCatalogAssets = layout.buildDirectory.dir("generated/levelCatalog/clocks/assets")
 val clocksLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/clocks/assets")
+// Loading artwork, one (source, packaged asset) pair per level (HOWTO "Loading screens"). GompaLoadingView
+// opens gompa-loading.png for monastery_village and loading/<level-id>.png for every other level; a level
+// with no pair gets the neutral screen. scripts/check-screensaver-apk-assets.py and
+// tests/test_loading_art.py read these pairs, so keep them one `"source" to "asset"` per line.
+val clocksLoadingArt = listOf(
+    "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" to "gompa-loading.png",
+    "docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png" to "loading/iceland_cuckoo_village.png",
+)
 val copyClocksLoadingArt by tasks.registering(Copy::class) {
-    from(rootProject.file("../docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png"))
-    rename { "gompa-loading.png" }
+    clocksLoadingArt.forEach { (source, asset) ->
+        from(rootProject.file("../$source")) {
+            rename { asset.substringAfterLast('/') }
+            into(asset.substringBeforeLast('/', ""))
+        }
+    }
     into(clocksLoadingAssets)
 }
 val adventAssets = (findProperty("wfAdventAssets") as String?)?.let { file(it) }

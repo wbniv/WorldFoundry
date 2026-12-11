@@ -54,8 +54,8 @@ def test_rotation_timer_is_required_in_each_packaged_level(tmp_path, flavor):
             for member, source in check.ASSETS[flavor].items():
                 path = tmp_path / source
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(values[member])
-                archive.writestr(member, values[member])
+                path.write_bytes(values.get(member, member.encode()))
+                archive.writestr(member, values.get(member, member.encode()))
 
     package(timer)
     check.verify(tmp_path / 'test.apk', flavor, tmp_path)

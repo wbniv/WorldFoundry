@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/fdbaa3ebd) | Yule Lads' Cove: cost on cast1 (phase 7) - 40.6-47.0 fps, CPU 9.9-11.6 ms |
 | [2026-12-10](https://github.com/wbniv/WorldFoundry/commit/e9f452103) | Yule Lads' Cove: phase 5 IcelandVillageSettings holder; fix the settings recipe |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/a68c05bcc) | Yule Lads' Cove: phase 4 dressing (1.5x cast, skydome, village, D6 dial proposal) |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/312b523a1) | Icelandic village plan: record front-eye and cast-scale decisions |
@@ -8,6 +9,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+fdbaa3ebd	author	Will Norris
+fdbaa3ebd	added	77
+fdbaa3ebd	deleted	1
+fdbaa3ebd	files	1
+fdbaa3ebd	body	Plan docs/plans/2026-12-02-icelandic-cuckoo-village.md, new section Cost on cast1:\none-level probe of the levelsettings1 pack (cd.iff + --frame-profile + one-level\nlevels.manifest), settings set through the coordinator, LEVEL-extra launches, 100 s\ncheck jobs on chromecast-test-01:\n- defaults night 00:41 (J-ed2a04dd6a69) 10.62 ms, 44.8 fps, 127 draws, 75.4 MB\n- defaults day 09:34 (J-f6acfc1da321) 9.90 ms, 47.0 fps, 113 draws\n- Still 09:48 (J-5bf0065cc998) 10.22 ms, 42.5 fps\n- Houses 24 09:51 (J-f23cda0f80f8) 11.57 ms, 40.6 fps, 130 draws, 82.9 MB\n- 10:00 procession (J-c0aad194eed8) 10.53 ms, 40.6 fps; director +0.2 ms in the show\nVerdict: above the 30 fps floor, under the 60 aim; CPU is not the limit (GPU or\npresentation; start-up windows lock at 30 fps). cast1 restored to levelsettings1,\nfields at defaults, read back by J-99dae8c2811c.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 e9f452103	author	Will Norris
 e9f452103	added	96
 e9f452103	deleted	8

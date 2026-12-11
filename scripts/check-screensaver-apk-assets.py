@@ -4,13 +4,26 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import re
 import struct
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
+GRADLE = ROOT / "android/screensaver/build.gradle.kts"
+
+
+def clocks_loading_art(gradle: Path = GRADLE) -> dict[str, str]:
+    """The packaged member and repository source of each `clocksLoadingArt` pair in the Gradle script."""
+    block = re.search(r"val clocksLoadingArt = listOf\((.*?)\n\)", gradle.read_text(), re.S)
+    if not block:
+        raise ValueError(f"{gradle}: no clocksLoadingArt list")
+    return {f"assets/{asset}": source for source, asset in re.findall(r'"([^"]+)" to "([^"]+)"', block.group(1))}
+
+
 ASSETS = {
     "clocks": {"assets/cd.iff": "wflevels/clocks-cd.iff",
-               "assets/levels.manifest": "wflevels/clocks-menu.manifest"},
+               "assets/levels.manifest": "wflevels/clocks-menu.manifest",
+               **clocks_loading_art()},
     "aquarium": {"assets/cd.iff": "wflevels/aquarium-screensaver-cd.iff",
                  "assets/menu-cd.iff": "wflevels/aquarium-menu-cd.iff",
                  "assets/levels.manifest": "wflevels/aquarium-menu.manifest"},
@@ -65,7 +78,7 @@ def main() -> None:
     parser.add_argument("apk", type=Path)
     args = parser.parse_args()
     verify(args.apk, args.flavor)
-    print(f"verified {args.flavor} APK bundle and roster: {args.apk}")
+    print(f"verified {args.flavor} APK bundle, roster and loading art ({len(ASSETS[args.flavor])} entries): {args.apk}")
 
 
 if __name__ == "__main__":

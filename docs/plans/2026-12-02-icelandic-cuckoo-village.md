@@ -499,3 +499,49 @@ not to the director or the scene's 12 000 to 14 000 triangles. A GPU-timed cap
 - `stay_on_while_plugged_in` 0 and `activate_on_sleep` 1;
 - `iceland-cuckoo-village.houses` listed and every level field at its default: window-lights true, camera-motion 0, houses 13, seasonal-events true, show-framerate true, mipmapping true.
 
+
+## Loading screen (2026‑12‑11)
+
+Will asked on 2026‑12‑11 for title-screen or loading artwork for Yule Lads' Cove. It is one image, shown by the Android player from the moment the level is selected until the first complete level frame is presented (HOWTO [Loading screens](../howto/combine-levels-chooser-and-screensaver-launch.md#loading-screens), plan [2026‑12‑06 Gompa loading screen](2026-12-06-gompa-loading-screen.md)).
+
+**The image.** It is the day concept art, [`village-day.png`](2026-12-02-icelandic-cuckoo-village/village-day.png). It shows the thirteen Lads in a row under turf roofs, the puffin above the clock, the waterfall, the volcano and the sea, which match the built scene. The night version has a different tiered layout and is not used. The source is 1672×941 and 3.72&nbsp;MB, so [`make_loading_screen.py`](2026-12-02-icelandic-cuckoo-village/make_loading_screen.py) resizes it with Lanczos to [`loading-1280x720.png`](2026-12-02-icelandic-cuckoo-village/loading-1280x720.png), 2&nbsp;042&nbsp;412 bytes (sha256 `94046969…6dd38`), and leaves the source unchanged. That is about the same size as Gompa's 1200×675, 1.66&nbsp;MB `bridge-view.png`. The view decodes it as RGB_565, which takes 1.8&nbsp;MB of memory instead of 3.1&nbsp;MB at the source size. It is fitted to 1920×1080 at a scale of 1.5.
+
+**Packaging.** `clocksLoadingArt` in `android/screensaver/build.gradle.kts` now lists one (source, asset) pair per level. Gompa's pair is unchanged, and `loading-1280x720.png` is copied to `loading/iceland_cuckoo_village.png`. `GompaLoadingView` opens that asset for this level, titles it "Yule Lads' Cove" from `levels.manifest` and draws the plain progress bar; the waving flags are only for Gompa. The APK grows by 2&nbsp;039&nbsp;707 bytes (from 31&nbsp;848&nbsp;830 to 33&nbsp;888&nbsp;537). No other level's art or bundle changes.
+
+**Layout.** [`build_loading_mock.py`](2026-12-02-icelandic-cuckoo-village/build_loading_mock.py) replays the view's `onDraw` for a level that is not Gompa over the RGB_565 art. The image is fitted, unit = max(1, width/800), and a 150-unit gradient runs from transparent to `0xe6101719` along the lower edge, with the title at 21 units, the label at 15 units and a 5-unit bar. DejaVu Sans stands in for Roboto. The panel falls on the dark gravel path, the rocks and the jetty, below the row of Lads and their plinth. The title sits over the dark path, with the lupins at its left end. No Lad, the clock or the puffin is under the panel, so the art is not crowded.
+
+[![Loading panel at 1920×1080, 46%](2026-12-02-icelandic-cuckoo-village/loading-mock-1920x1080-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-mock-1920x1080-panel.png)
+[![Loading panel at 1280×720, 46%](2026-12-02-icelandic-cuckoo-village/loading-mock-1280x720-panel.png)](2026-12-02-icelandic-cuckoo-village/loading-mock-1280x720-panel.png)
+
+These are the lower-left crops at full resolution; `--full DIR` writes the whole frames, which are too big for the bundle at 3.2&nbsp;MB. At 1920×1080 the title is 50&nbsp;px bold, cream `#FAEFD8`. Over the panelled background inside its box, the contrast is 6.8:1 at the median pixel and 4.8:1 at the 95th percentile (4.5:1 at 1280×720). The only weaker pixels, about 2.5:1, are the bright lupin heads under the first letter. At 50&nbsp;px that is legible on cast1's 1080p output.
+
+**Tests.** `tests/test_loading_art.py` requires every packaged `loading/<level-id>.png` to be listed in the APK check, to name a level in `wflevels/clocks-menu.manifest`, and to decode completely (chunk CRCs, inflate, scanline filters) at the size recorded in `EXPECTED_SIZE` (1280×720 here). It keeps Gompa's pair as it was, and it guards the view's missing-asset branch so that a level without art, such as `minute_machine`, still gets the neutral screen. `scripts/check-screensaver-apk-assets.py clocks` reads the same Gradle pairs and compares each packaged image byte for byte with its source.
+
+**On cast1.** `screensaver-clocks-release-loadingart1-fb8ec85dc.apk` (sha256 `4e6323b7…f333b9`, 33&nbsp;888&nbsp;537 bytes) is the newest pack, `levelsettings1-fb8ec85dc` plus this one asset added by `scripts/swap-apk-assets.py` and signed with the same debug key. Its engine is `fb8ec85dc`; its bundle, roster and the Java level-settings registry are unchanged. From a clean sparse worktree, the committed Gradle rule's `copyClocksLoadingArt` output matches the APK's asset (sha256 `94046969…6dd38`), and `check-screensaver-apk-assets.py clocks` passes for it (4 entries) and fails for `levelsettings1` (`missing assets/loading/iceland_cuckoo_village.png`). Install `J‑f162c5b35e61` was followed by check `J‑95888f8f6e8f`, which started the level with `org.worldfoundry.screensaver.LEVEL=iceland_cuckoo_village`. Its logcat:
+
+```text
+10:25:46.777 I TankPlayer: surface actual=1920x1080
+10:25:48.872 I wf_dream: loading: start level=18 generation=1
+10:25:48.966 I WFLoading: artwork drawn uptime-ms=286534809
+10:26:00.277 I wf_dream: loading: progress generation=1 assets=0/7
+10:26:00.328 I wf_dream: loading: progress generation=1 assets=7/7
+10:26:00.328 I wf_dream: loading: progress generation=1 assets=0/0
+10:26:00.640 I wf_dream: loading: presented generation=1
+10:26:00.644 I WFLoading: completed indicator drawn; draws=179 draw-fps=15.327967
+```
+
+Level 18 is `iceland_cuckoo_village`, the last of the 19 in `levels.manifest`. The overlay was up for 11.7&nbsp;s, from the artwork's first draw to the presented frame. The capture at 10:25:56 shows it on the TV, with the art, the title in Roboto and "Loading…". It was taken during the 11.3&nbsp;s before the first asset count, a phase with no known total, so no bar is drawn. The capture at 30&nbsp;s shows the loaded scene with no overlay.
+
+[![cast1 loading screen, 10:25:56](2026-12-02-icelandic-cuckoo-village/cast1/cast1-loading-1025.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-loading-1025.png)
+[![cast1 loading panel at full resolution](2026-12-02-icelandic-cuckoo-village/cast1/cast1-loading-1025-panel.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-loading-1025-panel.png)
+
+The read-back `screensaver-list` `J‑0de40d51e79f` (10:28) shows the following, the same as `J‑baa0830a3c8b` before the test (10:22). `loadingart1` stays on cast1 as the pack.
+- The Clocks Dream is selected and enabled.
+- `clock = iceland_cuckoo_village`, with 19 levels in the roster.
+- `stay_on_while_plugged_in` is 0 and `activate_on_sleep` is 1.
+- The level settings are window-lights true, camera-motion 0, houses 13, seasonal-events true, show-framerate true and mipmapping true.
+
+**Open.**
+- On cast1, almost all of the 11.7&nbsp;s falls in the phase with no known total. The seven permanent assets are counted within 50&nbsp;ms, so the bar barely shows. A more useful measure would need engine progress for that phase, which is out of scope here.
+- The Pixel and the tablet (touch, portrait) have not been checked.
+- The macOS and iOS hosts have no `WF_LOADING_ASSETS_DIR` entry for this level yet. `loading-1280x720.png` is the file to add there as `iceland_cuckoo_village.png`.
