@@ -86,6 +86,12 @@ OBJECTSHEADER
         OBJECTENTRY(MonasterySettings,0)
         OBJECTENTRY(AdventSettings,0)
         OBJECTENTRY(IcelandVillageSettings,0)
+        OBJECTENTRY(ClownfishSettings,0)
+        OBJECTENTRY(BlueShrimpSettings,0)
+        OBJECTENTRY(BettaSettings,0)
+        OBJECTENTRY(LionfishSettings,0)
+        OBJECTENTRY(ArowanaSettings,0)
+        OBJECTENTRY(TigerBarbsSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

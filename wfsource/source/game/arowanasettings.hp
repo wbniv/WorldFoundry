@@ -1,0 +1,17 @@
+#ifndef _ArowanaSettings_HP
+#define _ArowanaSettings_HP
+#include "actor.hp"
+// the Asian Arowana tank (aquarium_arowana): a settings holder that never renders or updates; the Director reads its fields with
+// property@. docs/plans/2026-12-11-aquarium-tank-settings.md.
+class ArowanaSettings : public Actor {
+public:
+    ArowanaSettings(const SObjectStartupData* startupData);
+    virtual ~ArowanaSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadArowanaSettings(const SObjectStartupData* startupData);
+#endif

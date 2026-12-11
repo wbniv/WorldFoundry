@@ -128,6 +128,18 @@
 #include "adventsettings.hp"
         	
 #include "icelandvillagesettings.hp"
+        	
+#include "clownfishsettings.hp"
+        	
+#include "blueshrimpsettings.hp"
+        	
+#include "bettasettings.hp"
+        	
+#include "lionfishsettings.hp"
+        	
+#include "arowanasettings.hp"
+        	
+#include "tigerbarbssettings.hp"
 
 
 

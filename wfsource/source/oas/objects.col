@@ -80,6 +80,12 @@ int collisionTable[] =
         	0,	// MonasterySettings
         	0,	// AdventSettings
         	0,	// IcelandVillageSettings
+        	0,	// ClownfishSettings
+        	0,	// BlueShrimpSettings
+        	0,	// BettaSettings
+        	0,	// LionfishSettings
+        	0,	// ArowanaSettings
+        	0,	// TigerBarbsSettings
 	
 };
 

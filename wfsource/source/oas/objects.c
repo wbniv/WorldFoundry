@@ -249,6 +249,30 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadIcelandVillageSettings(startData); 
 			break;
+        	case Actor::ClownfishSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadClownfishSettings(startData); 
+			break;
+        	case Actor::BlueShrimpSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadBlueShrimpSettings(startData); 
+			break;
+        	case Actor::BettaSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadBettaSettings(startData); 
+			break;
+        	case Actor::LionfishSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadLionfishSettings(startData); 
+			break;
+        	case Actor::ArowanaSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadArowanaSettings(startData); 
+			break;
+        	case Actor::TigerBarbsSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadTigerBarbsSettings(startData); 
+			break;
 
 
 
@@ -492,6 +516,24 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::IcelandVillageSettings_KIND:
 			object = OadIcelandVillageSettings(startData); 
+			break;
+        	case Actor::ClownfishSettings_KIND:
+			object = OadClownfishSettings(startData); 
+			break;
+        	case Actor::BlueShrimpSettings_KIND:
+			object = OadBlueShrimpSettings(startData); 
+			break;
+        	case Actor::BettaSettings_KIND:
+			object = OadBettaSettings(startData); 
+			break;
+        	case Actor::LionfishSettings_KIND:
+			object = OadLionfishSettings(startData); 
+			break;
+        	case Actor::ArowanaSettings_KIND:
+			object = OadArowanaSettings(startData); 
+			break;
+        	case Actor::TigerBarbsSettings_KIND:
+			object = OadTigerBarbsSettings(startData); 
 			break;
 
 

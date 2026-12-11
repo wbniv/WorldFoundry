@@ -78,6 +78,12 @@ enum EActorKind {
         MonasterySettings_KIND,
         AdventSettings_KIND,
         IcelandVillageSettings_KIND,
+        ClownfishSettings_KIND,
+        BlueShrimpSettings_KIND,
+        BettaSettings_KIND,
+        LionfishSettings_KIND,
+        ArowanaSettings_KIND,
+        TigerBarbsSettings_KIND,
 	};
 
 

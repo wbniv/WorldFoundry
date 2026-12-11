@@ -1,0 +1,19 @@
+@*============================================================================
+@* tigerbarbssettings.oas: the live settings of the Tiger Barbs tank (aquarium_tiger_barbs)
+@*============================================================================
+@*
+@* A settings holder (settings.inc): the level places one, the Director reads
+@* every field with property@ each frame. Speed scales the tank's script time
+@* and the player's velocity by 0.5 or 1 or 2. Fields chosen 2026-12-11:
+@* docs/plans/2026-12-11-aquarium-tank-settings.md (Step 0).
+@* No commas in help strings and no apostrophes anywhere: prep splits on them.
+@*============================================================================
+
+TYPEHEADER(Tiger Barbs Settings,TigerBarbsSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Tiger Barbs,1)
+    TYPEENTRYINT32(Speed,,0,2,1,"Slow|Normal|Fast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How fast the school swims: half or normal or double speed")
+    TYPEENTRYINT32(Population,,0,49,49,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How many tiger barbs swim with yours")
+    PROPERTY_SHEET_FOOTER
+    @include global_settings.inc
+TYPEFOOTER
