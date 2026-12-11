@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-10](https://github.com/wbniv/WorldFoundry/commit/e9f452103) | Yule Lads' Cove: phase 5 IcelandVillageSettings holder; fix the settings recipe |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/a68c05bcc) | Yule Lads' Cove: phase 4 dressing (1.5x cast, skydome, village, D6 dial proposal) |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/312b523a1) | Icelandic village plan: record front-eye and cast-scale decisions |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/daad0092f) | Yule Lads' Cove: grey-box level, clearance gate and real-engine captures |
@@ -7,6 +8,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+e9f452103	author	Will Norris
+e9f452103	added	96
+e9f452103	deleted	8
+e9f452103	files	1
+e9f452103	body	Plan docs/plans/2026-12-02-icelandic-cuckoo-village.md, build step 5; recipe\ndocs/level-building.md "Adding a settings object to a level", first real run:\n- IcelandVillageSettings (appended after AdventSettings): Window lights, Camera\n  motion (Journey|Still), Houses 0-24 default 13, Seasonal events (no effect yet,\n  help says so); no Sound until audio exists; trivial holder actor (pre-approved)\n- the level places the holder; ic-still/ic-houses/ic-lights read it with property@,\n  field indices from the catalog at export, .oas defaults when absent; the three\n  stand-in mailboxes 297-299 are gone; capture.py uses --property\n- VM test answers property@ from a table, plus a no-holder run: 4987 frames, 0\n  mismatches; timeline self-test asserts the room at Houses 0 and 24\n- rebuilt engine: Houses 0/13/24, lights on/off, Journey/Still captured, every\n  frame matches timeline.py; phone asset + tests/test_iceland_cuckoo_village_settings.py;\n  audit: all six pieces\n- recipe fixes: no apostrophes (prep), build oas2oad fresh with the oracle's args,\n  gen-oas-headers regenerates all seven objects.* (lc/names were swapped), local\n  exclude needs git add -f, container commands, property@ in VM tests, roster audit\n- plan: D6 decided (24-hour Arabic labels kept), Decision 7, Settings verification\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 a68c05bcc	author	Will Norris
 a68c05bcc	added	102
 a68c05bcc	deleted	5

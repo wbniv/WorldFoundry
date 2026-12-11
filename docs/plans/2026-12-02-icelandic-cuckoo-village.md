@@ -159,7 +159,7 @@ Engine code changes beyond the standing settings authorization require a concret
 - [x] ~~Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.~~ — 2026‑12‑09, step 3. No audio exists yet; the call schedule (`timeline.call_at`) is a pure function of the clock, so a jump cannot replay a call.
 - [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry. — grey-box evidence 2026‑12‑09: clearance gate over the whole route with all 24 houses, 8 engine frames across a lap (step 4); open until the skydome exists. **Dressed 2026‑12‑09:** the lap was captured at 12:00 (12 frames) and at 06:00, 18:00 and 23:00 (6 each). There is no seam or gap by day or night, but at dawn and dusk faint triangle-edge lines show through the translucent dome layers (Dressing step 3), so it stays open.
 - [ ] Every setting changes the running scene; verify mute and audio focus if sound ships. — 2026‑12‑10, Settings step 3: Window lights, Camera motion and Houses change the running scene through the real holder. Seasonal events deliberately has no effect until an event exists, so this item stays open. No sound has shipped.
-- [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass.
+- [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass. — cast1 measured 2026‑12‑11 (Cost on cast1 below): 40.6–47.0 fps median at every probe, CPU 9.9–11.6 ms a frame, memory 75–83 MB, the 10:00 procession included. It stays open: the launcher and Dream tests and the other devices were not part of this job.
 
 ## Dial: which half of the day (HOWTO D6, decided)
 
@@ -422,4 +422,80 @@ Phase 5 (plan build step 5) followed the recipe [Adding a settings object to a l
     ```
 
     PASS for this level: all six pieces are present. It is not on the Clocks roster until phase 6, so the roster audit does not list it. The roster's exit code 1 comes from 16 other levels, mostly missing their phone assets, which predates this work. **Not done:** the recipe's device check (hold OK and see the form), which is phase 6.
+
+## Cost on cast1 (2026‑12‑11)
+
+**Above the 30 fps floor at every probe, below the 60 fps aim.** On chromecast‑test‑01 (Chromecast HD, 1080p59.94 output) the level runs at a median of **40.6 to 47.0 fps** in steady 5 s windows, at **9.9 to 11.6 ms of CPU a frame**. That is a third of the 33 ms floor, and under 16.7 ms too, so **the CPU does not set the frame rate**. Three of the five runs open with three to six windows locked at exactly 150 frames (30 fps) in the 15 to 30 s after launch, then settle at 200 to 269 frames, at the same CPU cost. So the limit is on the GPU or presentation side. Memory is 75 to 83 MB, and no `wf.log` has a FatalError or assert. The 10:00 procession costs no more than the rest of the hour.
+
+**Method.** The round‑2 method of the Gompa plan (one-level probe). `screensaver-clocks-release-levelsettings1-fb8ec85dc.apk` (iceland1 plus the coordinator's level-settings Java) had three assets swapped by `scripts/swap-apk-assets.py`: `assets/cd.iff` (this level alone, cdpack with `shell.fth`), `assets/wf_args.txt` (`--frame-profile` added) and `assets/levels.manifest` (the one-level roster). The result is probe `probe-iceland-levelsettings1b.apk`, sha256 `e228a321…`.
+- **Settings:** each one was set through the coordinator (`screensaver-setting-set`, `iceland-cuckoo-village.houses` and `.camera-motion`), and each check started the level with the `org.worldfoundry.screensaver.LEVEL` extra, the launch path that applies saved settings. Every check was 100 s (`APP=clocks`).
+- **Night defaults:** the 00:41 run is from an earlier probe of the iceland1 APK, at its defaults with no setting involved.
+- **Times:** local Bangkok wall clock, which the director follows. The window times are the ends of the 5 s windows from the job's logcat.
+
+| Probe (job) | Local time | CPU ms a frame: median of the windows' p50 (p95) | worst window p95 | frames a 5 s window (median fps) | triangles | draws | app PSS |
+|---|---|---|---|---|---|---|---|
+| **Defaults, night**: Houses 13, lights on, Journey (`J‑ed2a04dd6a69`) | 00:41–00:43 | **10.62 (12.21)** | 13.04 | 188–237 (44.8) | 12 361 | 127 | 75.4 MB |
+| **Defaults, day** (`J‑f6acfc1da321`) | 09:34–09:36 | **9.90 (11.97)** | 16.86 | 131–269 (47.0) | 12 100 | 113 | 76.4 MB |
+| **Still** (`J‑5bf0065cc998`) | 09:48–09:50 | **10.22 (12.25)** | 12.93 | 178–220 (42.5) | 12 349 | 113 | 77.7 MB |
+| **Houses 24** (`J‑f23cda0f80f8`) | 09:51–09:53 | **11.57 (13.18)** | 15.91 | 130–229 (40.6) | 13 951 | 130 | 82.9 MB |
+| **Procession**, defaults over 10:00:00 (`J‑c0aad194eed8`) | 09:59–10:01 | **10.53 (12.50)** | 14.68 | 133–208 (40.6) | 12 278 | 113 | 82.8 MB |
+
+Where the time goes (median of the windows' p50, ms):
+
+| Probe | update | of which actors | of which director | render |
+|---|---|---|---|---|
+| Defaults, night | 1.94 | 0.82 | 1.01 | 8.63 |
+| Defaults, day | 1.93 | 0.82 | 1.00 | 7.84 |
+| Still | 1.99 | 0.86 | 1.02 | 8.16 |
+| Houses 24 | 2.02 | 0.87 | 1.03 | 9.52 |
+| Procession | 2.08 | 0.87 | 1.10 | 8.35 |
+
+**The procession**, 5 s windows ending at:
+
+| Window end | frames | CPU p50 (p95) | director p50 | render p50 | triangles |
+|---|---|---|---|---|---|
+| 09:59:54 | 204 | 10.53 (12.33) | 1.11 | 8.39 | 12 352 |
+| 09:59:59 | 203 | 10.33 (12.18) | 1.09 | 8.22 | 12 336 |
+| 10:00:04 | 205 | 10.43 (12.34) | 1.23 | 8.15 | 12 348 |
+| 10:00:09 | 206 | 10.54 (12.54) | 1.26 | 8.16 | 12 355 |
+| 10:00:14 | 203 | 10.62 (12.56) | 1.29 | 8.35 | 12 357 |
+| 10:00:19 | 205 | 10.50 (12.34) | 1.27 | 8.09 | 12 352 |
+| 10:00:24 | 204 | 10.76 (12.60) | 1.27 | 8.33 | 12 346 |
+| 10:00:29 | 204 | 10.45 (12.65) | 1.06 | 8.30 | 12 343 |
+
+The thirteen walking and the puffin's ten calls add about 0.2 ms to the director and nothing to the frame rate. The run's first six windows (09:59:04 to 09:59:34) held 133 to 160 frames, a steady 30 fps at about 11.5 ms of CPU, before the rate rose to about 41 fps. That is the same start-up phase as the other runs, before the show.
+
+**What the numbers say**
+- **The settings took.**
+  - Houses 24 adds 17 draws (130 against 113: 11 houses and their smoke) and about 1 850 triangles, and costs about 1.7 ms of CPU and 6 fps.
+  - Still holds the triangle count steady (12 346 to 12 376); on the Journey it varies with the view.
+  - At night the lit windows and lamps add 14 draws (127 against 113).
+- **The CPU is not the limit.** Even the worst 5 s window p95 (16.86 ms) is inside a 60 fps frame.
+- **The start-up phase:** in the defaults‑day, Houses 24 and procession runs, the first windows after launch sit at exactly 30 fps (150 frames) and the later ones at 40 to 54 fps (200 to 269 frames), with no change in CPU cost. That looks like presentation running at every second vblank until something (GPU clocks, the display's frame-rate policy) settles. The frame profile has no GPU timer, so this is an inference, not a measurement, and the medians above include those windows. The night defaults and Still runs never dropped to it.
+- **Memory** stays under the German village's 156 MB ceiling at every setting.
+- **Reference:** the Gompa layout‑2 defaults cost 30.4 ms of CPU (29.0 fps), and its round‑2 shipped layout 14.09 ms. Yule Lads' Cove is the cheapest of the three on the CPU.
+
+**Verdict:** PASS against the 30 fps floor (no steady window below 30), FAIL against the 60 fps aim. No reductions are proposed, since nothing fell under 30. If the aim matters, the evidence points to the GPU side:
+- full-screen fill at 1080p: the opaque dome layer, plus the sea and ground planes under it;
+- the 113 to 130 separate draws;
+
+not to the director or the scene's 12 000 to 14 000 triangles. A GPU-timed capture (`simpleperf` or a `profile` job with a GPU trace) would be needed to rank them.
+
+**Runs that did not count.**
+- `J‑2dd31cc7ff03` (09:39, meant as Houses 24) started the level from the engine's own menu, which does not apply saved settings. It ran at Houses 13: 113 draws, no beach sheds in its screenshot.
+- `J‑e1324af8db02` (09:44) failed with `target-left-foreground`. The first probe still carried the 19-entry `levels.manifest`, so the LEVEL extra asked a one-level bundle for TOC index 18 and the engine left; adding the one-level manifest to the probe fixed it.
+- `J‑1b8bc5eed357` was cancelled by me, before it ran, for the same reason.
+- The homeboard-tv deploy shared the device during the runs. Its app was stopped in the background, and every counted screenshot shows this level in front.
+
+[![cast1, defaults by day, Journey (09:36)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-defaults-0936-journey.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-defaults-0936-journey.png)
+[![cast1, Still (09:49)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-still-0949.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-still-0949.png)
+[![cast1, Houses 24 (09:53)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-houses24-0953.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-houses24-0953.png)
+[![cast1, just after the 10:00 show](2026-12-02-icelandic-cuckoo-village/cast1/cast1-after-show-1000.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-after-show-1000.png)
+[![cast1, defaults at night (00:43)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-defaults-0043-night.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-defaults-0043-night.png)
+
+**Restore record.** The full pack `screensaver-clocks-release-levelsettings1-fb8ec85dc.apk` (sha256 `2536fad5…`, 31 848 830 bytes; nothing newer in `~/tmp/wf-apk-frozen`) was reinstalled by `J‑f65a002588f5` (10:03:38–10:04:10). The read-back by `screensaver-list` `J‑99dae8c2811c` (10:04:31) shows:
+- the Clocks Dream `org.worldfoundry.game.clocks/…ClocksDreamService` selected and enabled;
+- `clock = iceland_cuckoo_village`, with a roster of 19 levels, the last "Yule Lads' Cove";
+- `stay_on_while_plugged_in` 0 and `activate_on_sleep` 1;
+- `iceland-cuckoo-village.houses` listed and every level field at its default: window-lights true, camera-motion 0, houses 13, seasonal-events true, show-framerate true, mipmapping true.
 
