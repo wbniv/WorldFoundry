@@ -28,11 +28,11 @@ final class RotationController {
         if (prepared == null) {
             prepared = current == null ? store.load(catalog.ids(), random) : current.next(random);
         }
-        if (LevelSettings.SEA_STARS_TANK.equals(prepared.current())) {
-            LevelSettings settings = LevelSettings.seaStars(context);
-            for (java.util.Map.Entry<String, String> entry : settings.overrides().entrySet()) {
-                TankPlayer.nativeLaunchOverride(settings.schema(), entry.getKey(), entry.getValue());
-            }
+        // The starting level's own saved settings only (LevelOverrides): each level's values are
+        // keyed by its own holder schema, so nothing set for one level reaches the next.
+        String[] overrides = LevelOverrides.triples(prepared.current(), level -> LevelSettings.overridesFor(context, level));
+        for (int i = 0; i + 2 < overrides.length; i += 3) {
+            TankPlayer.nativeLaunchOverride(overrides[i], overrides[i + 1], overrides[i + 2]);
         }
         return catalog.indexOf(prepared.current());
     }

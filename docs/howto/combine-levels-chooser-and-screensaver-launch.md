@@ -135,7 +135,7 @@ The short form `-n <applicationId>/.Class` resolves the leading dot against the 
 - It applies to that run only. It never writes the saved choice.
 - With no extra, the activity plays the saved choice, exactly as before.
 - **An id the catalogue does not hold is an error**: it is logged (`LevelLaunch`, "unknown level"), shown as a toast, and the activity finishes. There is no fallback to the saved level, so a typo in a caller never looks like it worked.
-- The decision is in one place, `LevelLaunch.startChosen(context, player, requested)`. It also hands a level its launch overrides first (Sea Stars' saved settings today). `AquariumDreamService` calls the same method with no request.
+- The decision is in one place, `LevelLaunch.startChosen(context, player, requested)`. It also hands the chosen level its own saved settings as launch overrides first (any level with a row in `LevelSettingsRegistry`, below). The Dreams call `LevelLaunch.startDream`, which ends in the same method or, in Random, in `RotationController`, which sends each starting level its own overrides the same way.
 
 ```mermaid
 stateDiagram-v2
@@ -194,7 +194,11 @@ Single-level apps (Seahorse Grid, the Planted Tank app) are not part of this mec
 | phone | `android/screensaver/src/<flavor>/assets/*.json`, made from the `.oad` by `scripts/gen-settings-capabilities.py`, so the phone and the coordinator can list the fields | the Sea Stars asset |
 | test | a `tests/test_<name>_settings.py` that checks the field ranges and defaults and the registry position | `tests/test_cuckoo_village_settings.py` |
 
-Two limits today: the phone form is served by `LevelSettings.java`, which knows only Sea Stars until the Tide Harbour plan's Phase 3 generalises it by clock id, so a phone asset for another level is not yet read; and Minute Machine's object is that plan's Phase 2b.
+**The phone asset reaches the Dream through one registry row.** `LevelSettingsRegistry.java` maps a level's catalogue id to a stem; the asset is `<stem>-settings.json`, the SharedPreferences file is `<stem>` and the coordinator id of each field is `<stem>.<slug of the OAD key>` (Yule Lads' Cove's Houses is `iceland-cuckoo-village.houses`). Rows today: `aquarium_sea_stars` → `sea-stars` (its names are unchanged since it was the only one), `tide_harbour` → `tide-harbour`, `anamorphic_shards` → `anamorphic-shards`, `iceland_cuckoo_village` → `iceland-cuckoo-village`. A new level with settings adds its asset and one row; `tests/test_level_settings_registry.py` fails if a shipped asset has no row, if two rows share a schema, or if a call site goes back to naming one level. Both providers (`TankSettingsProvider` in the Aquarium, `ClocksSettingsProvider` in WF Clocks) list the fields of every row whose asset the flavor ships and route `setSetting <stem>.<field>:<value>` to it; `LevelLaunch` and `RotationController` send only the starting level's values (`LevelOverrides`), and the engine keys them by the holder's schema, so a rotation never carries one level's values into the next.
+
+**Precedence:** only fields the user changed are saved and sent. A saved value wins over the level's OAD default, choosing the default again clears it, and every other field stays at the OAD default. Values are read when a level starts, so a value set while a Dream runs reaches the engine the next time a Dream process starts that level.
+
+Minute Machine's object is still the Tide Harbour plan's Phase 2b.
 
 Adding a type touches engine registration and its small settings-holder actor. Will pre-approved those routine changes for settings objects in new levels on 2026‑11‑23: add the level's OAS/OAD, holder class and object-registry entries needed to expose its settings. Other engine changes still require discussion and explicit permission under `AGENTS.md`.
 
@@ -207,8 +211,8 @@ To add a global setting: one line in `global_settings.inc`, one row in `global_s
 ### How a user opens the settings
 
 - **On the TV remote or a gamepad: hold A, the remote's centre (OK) button, alone for 1 second, in the level.** `Host::gesture` in `engine/runtime_property_host.cpp` counts the hold; a tap, or A with any direction held, is an ordinary level control and resets it. At 1 s the host opens the form of the one editable object, or a picker when several objects are editable. It works only when the level has at least one editable object: an object with a stored, non-read-only field. Without a settings object the gesture does nothing, which is exactly what a level with no settings looks like on a TV.
-- **On a phone: the Dream settings form**, through the `org.worldfoundry.game.aquarium.settings` provider, which needs the phone asset above.
-- **From the coordinator or Homeboard:** the same `getCapabilities`/`setSetting` calls, again from the phone asset.
+- **On a phone: the Dream settings form**, through the package's settings provider (`org.worldfoundry.game.aquarium.settings`, `org.worldfoundry.game.clocks.settings`), which needs the phone asset and registry row above.
+- **From the coordinator or Homeboard:** the same `getCapabilities`/`setSetting` calls, again from the phone asset; for example the coordinator's `screensaver-setting-set` with `setting_id` `iceland-cuckoo-village.houses` and value `24`.
 
 ### Check it
 

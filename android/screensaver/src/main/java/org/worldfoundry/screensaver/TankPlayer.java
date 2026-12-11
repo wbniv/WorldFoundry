@@ -196,6 +196,9 @@ final class TankPlayer implements SurfaceHolder.Callback {
     void configure(String line) { configureLine = line; }
 
     /** Engine launch overrides (schema, OAD field key, value) to set on the player thread before the level loads. */
+    void launchOverrides(String[] triples) { launchOverrideTriples = triples.clone(); }
+
+    /** As {@link #launchOverrides(String[])}, for one schema's values. */
     void launchOverrides(String schema, java.util.Map<String, String> values) {
         String[] triples = new String[values.size() * 3];
         int at = 0;

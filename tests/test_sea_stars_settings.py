@@ -407,9 +407,14 @@ def test_the_java_cpp_and_provider_agree_on_names_and_routes():
     # AquariumActivity is now LauncherActivity (ac98d049): one launcher shell for both packs.
     for name in ("AquariumDreamService", "LauncherActivity", "ScreensaverPreviewActivity"):
         text = (JAVA / f"{name}.java").read_text()
-        assert "LevelLaunch.startChosen(this, player, " in text, name
+        # The Dream starts through LevelLaunch.startDream (rotation), which ends in startChosen or the
+        # RotationController; both send the starting level's overrides.
+        assert "LevelLaunch.startChosen(this, player, " in text or "LevelLaunch.startDream(this, player)" in text, name
         assert "player.start(TankChoice" not in text, name
-    assert "LevelSettings.SEA_STARS_PREFIX" in (JAVA / "TankSettingsProvider.java").read_text()
+    # The provider routes setSetting through the per-level registry (sea-stars.* is Sea Stars' row);
+    # tests/test_level_settings_registry.py checks the other levels.
+    assert "LevelSettings.handleSet(" in (JAVA / "TankSettingsProvider.java").read_text()
+    assert 'new Entry("aquarium_sea_stars", "sea-stars", "Sea Stars")' in (JAVA / "LevelSettingsRegistry.java").read_text()
     # It is not the Planted bridge: nothing of the Sea Stars path touches it.
     for name in ("LevelSettings", "LevelSettingField", "LevelLaunch"):
         assert "Planted" not in (JAVA / f"{name}.java").read_text(), name

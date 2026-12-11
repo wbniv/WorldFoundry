@@ -2,6 +2,7 @@ package org.worldfoundry.screensaver;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -11,55 +12,109 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * The Dream's saved choices for one level's settings object, driven by the capabilities asset
  * that scripts/gen-settings-capabilities.py generates from the object's OAD. Not specific to any
- * level: Sea Stars is the first user. The phone and coordinator see the fields through
- * {@link TankSettingsProvider}; at launch {@link #overrides()} becomes the engine's launch
+ * level: {@link LevelSettingsRegistry} names, per catalogue id, the asset, the SharedPreferences
+ * file, the wire prefix and the title (Sea Stars, Tide Harbour, Anamorphic Shards, Yule Lads'
+ * Cove). The phone and coordinator list and set the fields of every level whose asset the flavor
+ * ships through {@link #appendCapabilities} and {@link #handleSet} (TankSettingsProvider in the
+ * Aquarium, ClocksSettingsProvider in WF Clocks); when a level starts, {@link LevelLaunch} or
+ * {@link RotationController} sends that level's {@link #overrides()} as the engine's launch
  * overrides (schema + OAD field key + value), which it applies when the level loads.
  *
- * <p>Only what the user changed is saved and sent, so every other value is the level's own
- * default from its OAD and cannot drift from it.
+ * <p>Precedence: only what the user changed is saved and sent. A saved value wins over the level's
+ * OAD default; choosing the default again clears the saved value; every field never changed stays
+ * at the level's own default and cannot drift from it. Values are read when a level starts: a value
+ * set while a Dream runs reaches the engine the next time that Dream process starts the level.
  */
 final class LevelSettings {
+    /** Sea Stars' names, unchanged since it was the only user (its row in {@link LevelSettingsRegistry}). */
+    static final String SEA_STARS_TANK = "aquarium_sea_stars";
     static final String SEA_STARS_ASSET = "sea-stars-settings.json";
     static final String SEA_STARS_PREFS = "sea-stars";
     static final String SEA_STARS_PREFIX = "sea-stars.";
-    /** The tank id in {@link TankChoice} whose level carries this settings object. */
-    static final String SEA_STARS_TANK = "aquarium_sea_stars";
-    private static final String SEA_STARS_TITLE = "Sea Stars";
 
     private final String schema;
     private final String prefix;
     private final String title;
     private final List<LevelSettingField> fields;
     private final SharedPreferences prefs;
+    private final boolean present;
 
     private LevelSettings(String schema, String prefix, String title, List<LevelSettingField> fields,
-                          SharedPreferences prefs) {
+                          SharedPreferences prefs, boolean present) {
         this.schema = schema;
         this.prefix = prefix;
         this.title = title;
         this.fields = Collections.unmodifiableList(fields);
         this.prefs = prefs;
+        this.present = present;
+    }
+
+    /**
+     * The settings of the level with this catalogue id, or null when it has no registry row. A row
+     * whose asset this flavor does not ship gives an object with no fields ({@link #present()} false).
+     * A shipped asset that does not parse is a build error and throws.
+     */
+    static LevelSettings forTank(Context context, String tank) {
+        LevelSettingsRegistry.Entry entry = LevelSettingsRegistry.forTank(tank);
+        return entry == null ? null : load(context, entry);
     }
 
     /** Sea Stars' settings; empty (no fields) in a flavor whose APK carries no asset. */
-    static LevelSettings seaStars(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(SEA_STARS_PREFS, Context.MODE_PRIVATE);
+    static LevelSettings seaStars(Context context) { return forTank(context, SEA_STARS_TANK); }
+
+    private static LevelSettings load(Context context, LevelSettingsRegistry.Entry entry) {
+        SharedPreferences prefs = context.getSharedPreferences(entry.prefs(), Context.MODE_PRIVATE);
+        String text;
         try {
-            JSONObject owner = new JSONObject(readAsset(context, SEA_STARS_ASSET))
-                    .getJSONArray("objects").getJSONObject(0);
-            return new LevelSettings(owner.getString("type"), SEA_STARS_PREFIX, SEA_STARS_TITLE,
-                    parse(owner.getJSONArray("settings")), prefs);
-        } catch (IOException | JSONException absent) {
-            return new LevelSettings("", SEA_STARS_PREFIX, SEA_STARS_TITLE,
-                    new ArrayList<LevelSettingField>(), prefs);
+            text = readAsset(context, entry.asset());
+        } catch (IOException absent) {
+            return new LevelSettings("", entry.prefix(), entry.title, new ArrayList<LevelSettingField>(), prefs, false);
         }
+        try {
+            JSONObject owner = new JSONObject(text).getJSONArray("objects").getJSONObject(0);
+            return new LevelSettings(owner.getString("type"), entry.prefix(), entry.title,
+                    parse(owner.getJSONArray("settings")), prefs, true);
+        } catch (JSONException malformed) {
+            throw new IllegalStateException(entry.asset() + ": " + malformed.getMessage(), malformed);
+        }
+    }
+
+    /** The launch overrides of the level with this catalogue id; null when it has no settings in this flavor. */
+    static LevelOverrides.Values overridesFor(Context context, String tank) {
+        LevelSettings settings = forTank(context, tank);
+        return settings == null || !settings.present ? null : new LevelOverrides.Values(settings.schema, settings.overrides());
+    }
+
+    /** Appends the fields of every level whose asset this flavor ships, in registry order. */
+    static void appendCapabilities(Context context, JSONArray settings) throws JSONException {
+        for (LevelSettingsRegistry.Entry entry : LevelSettingsRegistry.ENTRIES) {
+            JSONArray entries = load(context, entry).capabilityEntries();
+            for (int i = 0; i < entries.length(); i++) settings.put(entries.get(i));
+        }
+    }
+
+    /**
+     * Handles {@code setSetting <wire id>:<value>} for any registered level: false when the id has no
+     * registered prefix (the caller tries its other settings). An unknown field, a level whose asset
+     * this flavor does not ship, or an invalid value throws IllegalArgumentException and saves nothing.
+     */
+    static boolean handleSet(Context context, String arg, Bundle result) {
+        LevelSettingsRegistry.Entry entry = LevelSettingsRegistry.forWireId(arg);
+        if (entry == null) return false;
+        int colon = arg.indexOf(':');
+        if (colon < 0) throw new IllegalArgumentException("setSetting needs id:value");
+        String id = arg.substring(0, colon);
+        LevelSettings settings = load(context, entry);
+        result.putBoolean("saved", settings.set(id, arg.substring(colon + 1)));
+        result.putString("key", id);
+        result.putString("value", settings.currentValue(id));
+        return true;
     }
 
     private static List<LevelSettingField> parse(JSONArray settings) throws JSONException {
@@ -92,6 +147,8 @@ final class LevelSettings {
     }
 
     String schema() { return schema; }
+    /** False when the flavor does not ship this level's asset (no fields). */
+    boolean present() { return present; }
     List<LevelSettingField> fields() { return fields; }
 
     /** The saved choice, or the level's own default. */
@@ -126,19 +183,7 @@ final class LevelSettings {
     boolean reset() { return prefs.edit().clear().commit(); }
 
     /** The user's changed values by OAD field key: what the engine's launch overrides take. */
-    Map<String, String> overrides() {
-        Map<String, String> out = new LinkedHashMap<>();
-        for (LevelSettingField field : fields) {
-            String saved = prefs.getString(field.key, null);
-            if (saved == null) continue;
-            try {
-                out.put(field.key, field.engineValue(field.validate(saved)));   // a stale or hand-edited value is dropped
-            } catch (IllegalArgumentException stale) {
-                // Not an option or out of range any more: the level's default applies.
-            }
-        }
-        return out;
-    }
+    Map<String, String> overrides() { return LevelOverrides.changed(fields, prefs.getAll()); }
 
     /** The provider's entries (schema 1 shape: id, type, label, value, options or range). */
     JSONArray capabilityEntries() throws JSONException {

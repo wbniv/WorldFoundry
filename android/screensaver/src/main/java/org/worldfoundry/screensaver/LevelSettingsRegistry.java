@@ -1,0 +1,69 @@
+package org.worldfoundry.screensaver;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Which levels carry a settings object the Dream can drive, and under which names. Plain Java (no
+ * Android types) so the plain-Java test can check the lookups. One row per level, keyed by the
+ * level's catalogue id (the {@code levels.manifest} id, what {@link TankChoice} and the rotation
+ * use); every name follows from the row's stem:
+ *
+ * <ul>
+ *   <li>asset: {@code <stem>-settings.json} in the flavor's assets, made from the holder's OAD by
+ *       scripts/gen-settings-capabilities.py. A flavor that does not ship it simply has no fields
+ *       for that level ({@link LevelSettings#forTank}).</li>
+ *   <li>SharedPreferences file: {@code <stem>}.</li>
+ *   <li>wire prefix: {@code <stem>.}, so a field's coordinator id is {@code <stem>.<slug of key>}
+ *       ({@link LevelSettingField#wireId}).</li>
+ * </ul>
+ *
+ * Sea Stars was the first user, and its stem keeps the names it shipped with: prefs
+ * {@code sea-stars}, wire ids {@code sea-stars.*}. Adding a level is one row here plus its asset.
+ * No prefix may be a prefix of another (the provider routes {@code setSetting} on it).
+ */
+final class LevelSettingsRegistry {
+    static final class Entry {
+        /** The level's catalogue id. */
+        final String tank;
+        final String stem;
+        /** Shown before each field's label in the provider's list ("Yule Lads' Cove: Houses"). */
+        final String title;
+
+        Entry(String tank, String stem, String title) {
+            this.tank = tank;
+            this.stem = stem;
+            this.title = title;
+        }
+
+        String asset() { return stem + "-settings.json"; }
+        String prefs() { return stem; }
+        String prefix() { return stem + "."; }
+    }
+
+    static final List<Entry> ENTRIES = Collections.unmodifiableList(Arrays.asList(
+            new Entry("aquarium_sea_stars", "sea-stars", "Sea Stars"),                    // aquarium flavor
+            new Entry("tide_harbour", "tide-harbour", "Tide Harbour"),                     // clocks flavor
+            new Entry("anamorphic_shards", "anamorphic-shards", "Anamorphic Shards"),      // clocks flavor
+            new Entry("iceland_cuckoo_village", "iceland-cuckoo-village", "Yule Lads' Cove")));  // clocks flavor
+
+    private LevelSettingsRegistry() { }
+
+    /** The row for a catalogue id, or null: that level has no settings the Dream drives. */
+    static Entry forTank(String tank) {
+        for (Entry entry : ENTRIES) {
+            if (entry.tank.equals(tank)) return entry;
+        }
+        return null;
+    }
+
+    /** The row whose wire prefix starts this id (or {@code id:value} argument), or null. */
+    static Entry forWireId(String wireId) {
+        if (wireId == null) return null;
+        for (Entry entry : ENTRIES) {
+            if (wireId.startsWith(entry.prefix())) return entry;
+        }
+        return null;
+    }
+}

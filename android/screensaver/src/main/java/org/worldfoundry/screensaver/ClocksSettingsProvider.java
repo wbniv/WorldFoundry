@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Shell-only settings contract for WF Clocks, the shape of TankSettingsProvider: the saved Dream
  * clock ({@code clock:<id>} or {@code clock:random}, from the package's LevelCatalog) beside the
- * orientation. Declared only in the clocks flavor's manifest. An unknown id saves nothing.
+ * orientation, the rotation interval and each clock's level settings ({@link LevelSettings}). Declared only in the clocks flavor's manifest. An unknown id saves nothing.
  * docs/plans/2026-11-21-tide-harbour-clock.md, "The bundle and the chooser".
  */
 public final class ClocksSettingsProvider extends ContentProvider {
@@ -49,6 +49,8 @@ public final class ClocksSettingsProvider extends ContentProvider {
                 JSONArray settings = new JSONArray().put(clock)
                         .put(TankSettingsProvider.orientationSetting(OrientationSettings.load(getContext())))
                         .put(RotationSettings.capability(getContext()));
+                // The level settings of every clock whose OAD-generated asset this flavor ships.
+                LevelSettings.appendCapabilities(getContext(), settings);
                 JSONObject document = new JSONObject().put("schema", 1).put("settings", settings);
                 result.putString("settings_b64", Base64.encodeToString(
                         document.toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
@@ -61,6 +63,8 @@ public final class ClocksSettingsProvider extends ContentProvider {
             result.putInt(RotationSettings.KEY, RotationSettings.load(getContext()));
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(RotationSettings.KEY + ":")) {
             RotationSettings.set(getContext(), result, arg.substring(RotationSettings.KEY.length() + 1));
+        } else if ("setSetting".equals(method) && LevelSettings.handleSet(getContext(), arg, result)) {
+            // A clock's level setting (<stem>.<field>:<value>, LevelSettingsRegistry): saved above.
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(orientationPrefix)) {
             TankSettingsProvider.putOrientation(getContext(), result, arg.substring(orientationPrefix.length()));
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(clockPrefix)) {

@@ -45,9 +45,8 @@ public final class TankSettingsProvider extends ContentProvider {
                 JSONArray settings = new JSONArray().put(setting)
                         .put(orientationSetting(OrientationSettings.load(getContext())))
                         .put(RotationSettings.capability(getContext()));
-                // The level settings of the tanks that have them (Sea Stars), from their OAD-generated asset.
-                JSONArray levelSettings = LevelSettings.seaStars(getContext()).capabilityEntries();
-                for (int i = 0; i < levelSettings.length(); i++) settings.put(levelSettings.get(i));
+                // The level settings of every tank whose OAD-generated asset this flavor ships (Sea Stars).
+                LevelSettings.appendCapabilities(getContext(), settings);
                 JSONObject document = new JSONObject().put("schema", 1).put("settings", settings);
                 result.putString("settings_b64", Base64.encodeToString(
                         document.toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
@@ -60,14 +59,8 @@ public final class TankSettingsProvider extends ContentProvider {
             result.putInt(RotationSettings.KEY, RotationSettings.load(getContext()));
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(RotationSettings.KEY + ":")) {
             RotationSettings.set(getContext(), result, arg.substring(RotationSettings.KEY.length() + 1));
-        } else if ("setSetting".equals(method) && arg != null && arg.startsWith(LevelSettings.SEA_STARS_PREFIX)) {
-            int colon = arg.indexOf(':');
-            if (colon < 0) throw new IllegalArgumentException("setSetting needs id:value");
-            String id = arg.substring(0, colon);
-            LevelSettings seaStars = LevelSettings.seaStars(getContext());
-            result.putBoolean("saved", seaStars.set(id, arg.substring(colon + 1)));
-            result.putString("key", id);
-            result.putString("value", seaStars.currentValue(id));
+        } else if ("setSetting".equals(method) && LevelSettings.handleSet(getContext(), arg, result)) {
+            // A level setting (sea-stars.<field>:<value>, or any LevelSettingsRegistry prefix): saved above.
         } else if ("setSetting".equals(method) && arg != null && arg.startsWith(ORIENTATION + ":")) {
             putOrientation(getContext(), result, arg.substring(ORIENTATION.length() + 1));
         } else if ("setSetting".equals(method)) {

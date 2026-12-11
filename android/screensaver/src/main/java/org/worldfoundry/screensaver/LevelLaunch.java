@@ -5,7 +5,8 @@ import android.util.Log;
 import android.widget.Toast;
 
 /**
- * Starts one level of the package: the saved choice (what the Dream plays), or the one-run
+ * Starts one level of the package, with that level's saved settings as launch overrides
+ * ({@link LevelOverrides}): the saved choice (what the Dream plays), or the one-run
  * {@link #EXTRA_LEVEL} a launcher, adb or the coordinator passes. Generic: the decision is
  * {@link LevelCatalog#choose}, so any package with a LevelCatalog uses it unchanged.
  * docs/plans/2026-11-21-aquarium-menu-and-screensaver-launch.md, Phase 3.
@@ -44,10 +45,11 @@ final class LevelLaunch {
             Toast.makeText(context, error.getMessage(), Toast.LENGTH_LONG).show();
             return false;
         }
-        if (LevelSettings.SEA_STARS_TANK.equals(tank)) {
-            LevelSettings settings = LevelSettings.seaStars(context);
-            player.launchOverrides(settings.schema(), settings.overrides());
-        }
+        // The chosen level's own saved settings (LevelSettingsRegistry); a level without any leaves
+        // the player's overrides alone (the Advent flavor sets its own before this).
+        final Context app = context.getApplicationContext();
+        String[] overrides = LevelOverrides.triples(tank, level -> LevelSettings.overridesFor(app, level));
+        if (overrides.length > 0) player.launchOverrides(overrides);
         player.start(catalog.indexOf(tank));
         return true;
     }
