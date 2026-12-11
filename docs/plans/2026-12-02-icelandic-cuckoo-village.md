@@ -623,3 +623,153 @@ Every capture shows the unknown phase: the dotted crust with the small ember hal
 [![cast1 during load](2026-12-02-icelandic-cuckoo-village/cast1/cast1-lavahalo-loading.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-lavahalo-loading.png)
 [![tablet during load](2026-12-02-icelandic-cuckoo-village/cast1/tablet-lavahalo-loading.png)](2026-12-02-icelandic-cuckoo-village/cast1/tablet-lavahalo-loading.png)
 [![Pixel during load](2026-12-02-icelandic-cuckoo-village/cast1/pixel-lavahalo-loading.png)](2026-12-02-icelandic-cuckoo-village/cast1/pixel-lavahalo-loading.png)
+
+## Load time (2026‑12‑11)
+
+Will asked (TODO "where do the 11&nbsp;s of loading go"): the Night halo moves only in the last half second, and the level will keep gaining assets. This section is the investigation. No engine or level code changed. It has no visible surface of its own; the loading screen is unchanged.
+
+**Finding.** The 11.4&nbsp;s is not the level's content. It is Android re-decompressing the 79&nbsp;MB bundle from byte 0, twelve times. `cd.iff` is a *deflated* entry in the APK (79&nbsp;058&nbsp;944 bytes stored as 25&nbsp;872&nbsp;311). For a deflated asset larger than 64&nbsp;KB, `AAsset_seek64` goes to `StreamingZipInflater::seekAbsolute`. A forward seek inflates and discards the gap. A backward seek, even by one byte, restarts the inflater and inflates from the start of the file to the target ([`StreamingZipInflater.cpp`](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/androidfw/StreamingZipInflater.cpp), "rewind and reprocess the data from the beginning"; [`Asset.cpp`](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/androidfw/Asset.cpp) `_CompressedAsset::seek`). Yule Lads' Cove is the last of the 19 levels, so its PERM chunk starts at 72.85&nbsp;MB. Before the first asset count, `AssetManager::LoadPermanents` runs `ReadCompactMipAssets` (`asset/mipstream.hp`). That function reads each 12-byte asset header, then the RMUV, then each asset, through `ReadAlignedFileRange` (`asset/diskrange.hp`). Each read seeks back to the start of a 2&nbsp;KB sector the previous read has already passed. That is 12 backward seeks, each re-inflating about 73 to 75&nbsp;MB: 896&nbsp;MB of inflate at about 77.5&nbsp;MB/s on cast1, which is 11.6&nbsp;s. The same mechanism accounts for the 1.0&nbsp;s UI-font gap (`ui_font_engine.cc` opens a fresh handle and reads the UIFT chunk, the last TOC entry at 76.29&nbsp;MB) and the 0.9&nbsp;s before `loading: start` (`game.cc` seeks forward to the level at 72.75&nbsp;MB).
+
+```mermaid
+flowchart LR
+    A["host start"] -->|"0.1–0.2 s"| B["audio ready"]
+    B -->|"1.0 s: UI font,<br/>inflate 0 → 79 MB"| C["UI_FONT"]
+    C -->|"0.9 s: seek to level,<br/>inflate 0 → 72.8 MB"| D["loading: start"]
+    D -->|"0.002 s: RAM, TOC,<br/>ASMP, LVL (forward)"| E["Level::Level: leveldata"]
+    E -->|"11.4–11.6 s: ReadCompactMipAssets,<br/>12 rewinds × ~74 MB"| F["assets=0/7"]
+    F -->|"0.05 s"| G["assets=7/7"]
+    G -->|"0.3–0.4 s"| H["presented"]
+```
+
+```mermaid
+sequenceDiagram
+    participant L as LoadPermanents
+    participant R as ReadAlignedFileRange
+    participant A as AAsset (deflated cd.iff)
+    L->>R: header of asset k at offset o (unaligned)
+    R->>A: seek(sector start of o), behind the read position
+    A->>A: restart inflater, inflate 0 → 74.9 MB (about 1 s)
+    R->>A: read 2048
+    Note over L,A: pass 1: 6 headers, pass 2: RMUV, pass 3: 4 asset copies, then RestorePosition: 12 rewinds
+    L->>L: AssetSlot ctor: progress 0/7 … 7/7 from memory (0.05 s)
+```
+
+### Timeline on cast1
+
+Stage timestamps come from the coordinator logcat. `loading: start`, `progress` and `presented` are written by the engine thread through `__android_log_print`. The other lines are stdio, which the host's pump thread forwards; their timestamps are an upper bound on when they were written. Times are seconds after `loading: start`.
+
+| Stage (log line that ends it) | J‑95888f8f6e8f 10:25 | J‑1f98fbb52f1b 11:08 | J‑2e6d445b270c 11:34 | J‑37506cd8595d 11:35 | Replay prediction at 77.5&nbsp;MB/s | What runs |
+|---|---:|---:|---:|---:|---:|---|
+| audio ready → `UI_FONT` | 1.003 | 1.289 | 0.988 | 1.044 | 1.02 | UIFT read, inflate to the end of the bundle |
+| `UI_FONT` → `loading: start` | 0.890 | 0.929 | 0.937 | 0.956 | 0.94 | shell script, `SeekRandom` forward to level 18 |
+| → `Level::Level: leveldata` | 0.002 | 0.002 | 0.002 | 0.002 | 0.00 | RAM, level TOC, ASMP, LVL, all forward |
+| → `assets=0/7` | 11.403 | 11.572 | 11.417 | 11.493 | 11.56 | `ReadCompactMipAssets`, 12 backward seeks |
+| → `assets=7/7` | 0.051 | 0.052 | 0.052 | 0.051 | 0.03 | `AssetSlot` from the in-memory copy |
+| → `presented` | 0.312 | 0.385 | 0.305 | 0.341 | | actors, first frame, swap |
+| `loading: start` → `presented` | 11.768 | 12.011 | 11.776 | 11.887 | | |
+
+J‑2e6d445b270c is the first launch after `lavahalo1` was reinstalled (J‑6f151d821696), with another session's job (J‑666d1cf4fc41) between the install and it. J‑37506cd8595d ran straight after it, with the APK and its pages already read. Warm and cold page cache make no measurable difference, because the cost is CPU (inflate), not flash reads.
+
+### Bundle size versus level content
+
+The same level, the same engine and the same 7 PERM assets, from the one-level probe bundle (`probe-iceland-levelsettings1b.apk`, `cd.iff` 6.3&nbsp;MB, level at offset 0), installed with `screensaver-install` (J‑1f0349378702) and launched with the same check request (J‑48127a9549cf, 11:30):
+
+| Stage | 19-level pack (3 runs) | One-level probe | Replay prediction for the probe |
+|---|---:|---:|---:|
+| audio ready → `UI_FONT` | 0.99–1.29 | 0.068 | 0.08 |
+| `UI_FONT` → `loading: start` | 0.89–0.94 | 0.025 | 0.00 |
+| `loading: start` → `assets=0/7` | 11.40–11.57 | **0.165** | 0.29 |
+| `assets=0/7` → `assets=7/7` | 0.05 | 0.059 | 0.03 |
+| `loading: start` → `presented` | 11.77–12.01 | **0.585** | |
+| host start → `presented` | 13.8–14.4 | **0.865** | |
+
+Same content, 16 times faster. The time scales with where the level sits in the bundle, not with the level's 3.5&nbsp;MB or its 7 assets. The probe is also slightly faster than its own prediction (0.165 against 0.29&nbsp;s), which suggests that small inflates run faster than the 77.5&nbsp;MB/s fitted on the long ones.
+
+### A third point: Cloudgate Gompa
+
+To check that the replay predicts a level with a different layout, not only the one it was fitted on: Cloudgate Gompa (`monastery_village`, L16, offset 32.36&nbsp;MB, 33.75&nbsp;MB PERM, 7 assets, and an IPLT or DLOG locator whose resume seek rewinds once inside `Level::Level`), J‑80cb83f4a1ae 11:36, same pack:
+
+| Stage | Measured | Replay prediction |
+|---|---:|---:|
+| audio ready → `UI_FONT` | 1.036 | 1.02 |
+| `UI_FONT` → `loading: start` | 0.352 | 0.42 |
+| `loading: start` → `leveldata` | **0.960** | **0.90** (one rewind to the locator; Yule Lads' Cove has none and takes 0.002) |
+| → `assets=0/7` | 9.671 | 9.39 |
+| `assets=0/7` → `assets=7/7` | 0.611 | (the 33&nbsp;MB atlas upload, not modelled) |
+| → `presented` | 1.413 | 0.44 of it is the forward seek past PERM |
+
+The fit holds within about 0.3&nbsp;s on every modelled stage, including the 0.96&nbsp;s header rewind, which nothing but the seek model predicts.
+
+### What the evidence rules out
+
+| Candidate | Verdict | Evidence |
+|---|---|---|
+| Opening or paging the 79&nbsp;MB bundle from flash | Ruled out as flash I/O. The bundle matters only because it is deflated. | The same pre-count with a warm and a just-installed APK; the cost follows inflated bytes, not bytes read |
+| Level TOC, asset map, LVL parse | Ruled out | `leveldata` line 2&nbsp;ms after `loading: start` |
+| Registry, Forth/zForth, director compile | Ruled out in the gap | zForth lines come before `loading: start`; the actors follow `assets=0/0` |
+| Texture or mesh decode, GPU upload, 4-slot VRAM allocation | Ruled out in the gap | uploads run inside the counted loop (0.05&nbsp;s); `AllocateRoomSlots` runs before `leveldata` |
+| Shader compilation, audio, font | Not in the 11&nbsp;s. The font costs 1&nbsp;s *before* it, for the same inflate reason | timeline |
+| Java host, loading view, Surface | Ruled out | the gap is between two engine-thread log lines |
+| `DiskFileHD::ReadBytes` needing a seek before each read (the T3 TODO) | Not the cause | a seek to the current position is a no-op in `seekAbsolute`; the cost comes from seeks *backwards*, to re-read a sector |
+
+Not used: `simpleperf`, because every Clocks APK reports `profileable: false` (apk-stage metadata), so a profile needs a rebuilt APK; and a desktop `strace` run, because the desktop reads a plain file, where seeks are free, and the root disk was at 1.2 to 2.4&nbsp;GB free, below the build stop line. The replay script below reproduces the device's numbers without either.
+
+### Growth model
+
+With `cd.iff` deflated, a level's load before the first asset count is about
+
+`T ≈ (S + O + R·P) / r`
+
+where `S` is the bundle size (the UI font read, paid by every level), `O` is the level's offset in the bundle (the seek), `P` ≈ the PERM chunk's offset, `R` is the number of backward seeks in `ReadCompactMipAssets`, and `r` ≈ 77.5&nbsp;MB/s on cast1. `R` is 11 or 12 for 5 to 7 PERM assets, 8 or 9 for 4 assets and 14 for 8. Each extra asset that shares a sector with its neighbour adds about 2 (its header in pass 1, its copy in pass 3).
+
+| Change | Cost for Yule Lads' Cove (last level, `P` ≈ 73&nbsp;MB) | Fixed or growing |
+|---|---|---|
+| One more PERM asset | about +2 rewinds ≈ **+1.9&nbsp;s** | grows per asset, multiplied by the offset |
+| +1&nbsp;MB inside its own PERM | up to +12&nbsp;MB inflated ≈ +0.15&nbsp;s | grows per MB |
+| +1&nbsp;MB in any level ahead of it in the roster | +13&nbsp;MB inflated ≈ +0.17&nbsp;s | grows per MB |
+| +1&nbsp;MB anywhere in the bundle | +0.013&nbsp;s (UI font) for every level | grows per MB |
+| The level's own content, read once | 0.165&nbsp;s for all 3.5&nbsp;MB (probe) | fixed |
+
+Measured points: the pack's last level (offset 72.75&nbsp;MB, 7 assets) at 11.40–11.57&nbsp;s; the same level at offset 0 at 0.165&nbsp;s; Cloudgate Gompa (offset 32.36&nbsp;MB, 7 assets) at 9.67&nbsp;s against 9.39&nbsp;s predicted. Replay predictions for every level of `lavahalo1`: Minute Machine (L0, 5 assets) 0.01&nbsp;s, Tide Harbour (L1) 0.04&nbsp;s, Cuckoo Village (L5, 8 assets) 1.6&nbsp;s, Dutch Cuckoo Village (L12) 4.0&nbsp;s, Cloudgate Gompa (L16) 9.4&nbsp;s plus 0.9&nbsp;s in its header, Lantern Bridge (L17) 11.1&nbsp;s, Yule Lads' Cove (L18) 11.6&nbsp;s. With a stored (uncompressed) `cd.iff`, every term but the content read goes away, and the remainder grows with bytes read from flash and the GPU uploads, which already report progress.
+
+### Options
+
+**(a) Shorten it.**
+
+| Option | Effect (predicted) | Effort, risk | Files |
+|---|---|---|---|
+| **A1. Store `cd.iff` uncompressed in the APK** (`androidResources.noCompress += "iff"`). A stored asset is served from the mapped APK, so a seek costs nothing. | Yule Lads' Cove: start → `assets=0/7` from 11.5&nbsp;s to about 0.1&nbsp;s; UI font from 1.0 to about 0.05&nbsp;s; seek to the level from 0.9&nbsp;s to about 0. Launch → first frame from about 14 to about 1&nbsp;s, for every level and every future asset. | T2. Low risk. The APK file grows from 34 to about 87&nbsp;MB (installed size on the device grows by 53&nbsp;MB; cast1 has room). A 79&nbsp;MB mapping in a 32-bit process. | `android/screensaver/build.gradle.kts` (all flavours); `scripts/check-screensaver-apk-assets.py` (assert `cd.iff` is stored and 4-byte aligned); `scripts/swap-apk-assets.py` (keeps each entry's compression, so variants inherit it) |
+| **A2. Read the PERM chunk once, forward, and parse it in memory**; let `ReadAlignedFileRange` reuse the sector it has just read instead of seeking back. | With the APK still deflated: 12 rewinds → 0 or 1, so start → `assets=0/7` drops to about 1&nbsp;s. The font's 1.0&nbsp;s and the seek's 0.9&nbsp;s remain and grow with the bundle. Room loads and mip restores still rewind. | T3. Medium risk: the asset path on every platform; needs Debug-first tests and a device check. | `wfsource/source/asset/mipstream.hp`, `wfsource/source/asset/diskrange.hp`, `wfsource/source/asset/assets.cc`, a test beside the existing asset tests; relates to the `DiskFileHD::ReadBytes` T3 TODO (`wfsource/source/hal/dfhd.cc`) |
+| A3. Both | A1's result, and the engine stops depending on cheap seeks | A1 + A2 | as above |
+
+Rejected: reordering the roster so the pinned level comes first (it moves the cost to other levels and breaks the saved index order); `AASSET_MODE_BUFFER` (inflates the whole 79&nbsp;MB into the heap for each of the two handles on a 1.4&nbsp;GB device); one asset per level (a large packaging change that still rewinds inside each level).
+
+**(b) Report progress for the phase.**
+
+| Option | What it counts | Effort, risk | Files |
+|---|---|---|---|
+| B0. Nothing new after A1 | After A1 the uncounted phase is about 0.1&nbsp;s; the existing 0/N to N/N count and the first frame cover the rest | none | none |
+| B1. Count the reads in `ReadCompactMipAssets` | Known total once the headers are scanned: 2&nbsp;×&nbsp;assets + 2 range reads; each step is one rewind, about 1&nbsp;s, so the halo moves in 12 jumps. It counts the wrong thing: the cost is the hidden inflate, not the bytes. | T3, low to medium risk | `asset/mipstream.hp`, `asset/assets.cc`, `game/loading_events.h` (a stage field), `android/screensaver/src/main/cpp/dream_host.cc`, `LoadingProgress.java` |
+| B2. Host-side estimate | Remember each level's last load time (SharedPreferences) and advance the halo against it until the real count arrives | T2, low risk; honest only approximately | `LoadingProgress.java`, `LoadingGeneration.java`, `TankPlayer.java` |
+
+**Recommendation: A1, then measure.** It is a one-line build change that removes about 13 of the 14&nbsp;s on cast1 for every level, and it removes the term that would grow as Will adds assets. After it, the counted phase covers nearly all of what remains, so (b) is not needed. A2 is worth doing later as hygiene (T3), so the engine does not rely on cheap seeks, but it does not fix the font and seek costs on its own. Before landing A1, one cast1 check of the `lavahalo1` pack repacked with a stored `cd.iff` would confirm the prediction. It was not run here because the root disk was at 1.2&nbsp;GB free, below the 4&nbsp;GB stop line for building artefacts (the repack needs about 260&nbsp;MB).
+
+**Possibly related, not verified.** The 2026‑12‑07 Gompa one-level test spent 8.25&nbsp;s *inside* its 0/13 to 13/13 count ([investigation](../investigations/2026-12-07-gompa-startup-performance.md)). That build streamed standalone mip levels from disk (`mipDisk`, `RestoreTextureMip`), and every such read seeks back. On a deflated bundle that is the same rewind. It was an older build that is no longer at hand, so this is a hypothesis for whoever picks up A2.
+
+### Reproduce
+
+- Timeline from a coordinator logcat: the `wf_dream` lines above (`start level`, `audio: miniaudio`, `UI_FONT`, `loading: start`, `Level::Level: leveldata`, `progress … assets=`, `presented`).
+- Inflate cost per level and stage, and every backward seek: [`load_seek_replay.py`](2026-12-02-icelandic-cuckoo-village/load_seek_replay.py) `PACK.apk [LEVEL …] [--rewinds]`. It replays `game.cc`, `Level::Level`, `LoadLevelData`, `LoadPermanents`, `ReadCompactMipAssets` and `ReadAlignedFileRange` against the APK's own `cd.iff`.
+
+```text
+$ load_seek_replay.py screensaver-clocks-release-lavahalo1-fb8ec85dc.apk 0 16 17 18
+assets/cd.iff: 79058944 bytes, deflated (25872311 in the APK)
+UI font read (fresh handle, inflates to the end): 1.02 s; UIFT at 76.29 MB
+level  assets  offset MB  seek s  header s  pre-count s (rewinds)  loop s
+L0          5       0.00    0.00      0.00         0.01 (11)          0.00
+L16         7      32.36    0.42      0.90         9.39 (12)          0.44
+L17         7      69.68    0.90      0.00        11.08 (12)          0.03
+L18         7      72.75    0.94      0.00        11.56 (12)          0.03
+```
+
+**Device left as found.** The probe was installed with `screensaver-install` (J‑1f0349378702), and `lavahalo1` (sha256 `4e8bc7f6…316d9a`, the newest full pack) was put back the same way (J‑6f151d821696, whose verify-launch confirmed that digest). `screensaver-list` before (J‑2fccf2e86f9b) and after (J‑fd1186075c15) are identical: Clocks dream selected, `enabled` 1, `activate_on_sleep` 1, `stay_on_while_plugged_in` 0, `clock` = `iceland_cuckoo_village`, the same 19-level roster, `change_after_minutes` 11, and every per-level field unchanged (Tide Harbour 0/0/0/0/0/0, krathongs 30, framerate on; Anamorphic Shards 0, framerate on; Yule Lads' Cove window lights on, camera Journey, Houses 13, seasonal events on, framerate on, mipmapping on). Logcats are in `build/coordinator-artifacts/loadtime-2026-12-11/` (not tracked).

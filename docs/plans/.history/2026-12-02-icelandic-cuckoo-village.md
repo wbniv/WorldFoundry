@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/b88916dcb) | Yule Lads' Cove: Night halo deployed to cast1, tablet and Pixel |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/53803c92a) | Yule Lads' Cove: Night halo loading indicator (variation 4.13), no bar |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/75b43a8b3) | Yule Lads' Cove: loading screen art from the day concept |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/fdbaa3ebd) | Yule Lads' Cove: cost on cast1 (phase 7) - 40.6-47.0 fps, CPU 9.9-11.6 ms |
@@ -11,6 +12,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+b88916dcb	author	Will Norris
+b88916dcb	added	33
+b88916dcb	deleted	3
+b88916dcb	files	1
+b88916dcb	body	lavahalo1-fb8ec85dc (4e8bc7f6...) installed and checked on every device\nwith the Clocks app: loading overlay captured during load on all three,\ncast1 log shows start, 7/7 and the presented frame at 14.9 draws/s;\nsettings read back unchanged. TODO: Done line, and the open indicator\nitem now covers the other levels.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 53803c92a	author	Will Norris
 53803c92a	added	51
 53803c92a	deleted	3
