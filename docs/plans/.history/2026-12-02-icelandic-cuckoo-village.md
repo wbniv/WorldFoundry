@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/7c9ba1cc9) | Yule Lads' Cove: Numerals setting (runes default, Roman, Arabic); chimney-top flicker fix; translucent smoke |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/8f9b41f42) | Docs: load time on Android, stored bundles, and the sweep of every flavor |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/df515acd6) | Yule Lads' Cove load time: the 11 s is deflate rewinds of cd.iff |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/b88916dcb) | Yule Lads' Cove: Night halo deployed to cast1, tablet and Pixel |
@@ -14,6 +15,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+7c9ba1cc9	author	Will Norris
+7c9ba1cc9	added	107
+7c9ba1cc9	deleted	1
+7c9ba1cc9	files	1
+7c9ba1cc9	body	Will 2026-12-11: "add level settings for icelandic runes vs. roman vs. arabic numbers (default\nrunes)", "fix flicker on chimney tops", and of the smoke "make them translucent". Plan\ndocs/plans/2026-12-02-icelandic-cuckoo-village.md, sections Numerals and Chimneys and smoke;\nDecision 7 (Arabic only) superseded.\n\nNumerals\n- IcelandVillageSettings gains Numerals (133, radio Runes|Roman|Arabic, live, default Runes),\n  appended so fields 129-132 keep their ids; .oad/.ht regenerated (no objects.* change)\n- numerals.py: runes are the Elder Futhark row in the Kylver stone order, rune n = number n as\n  the runic calendars count (hour n = n-th rune, 00 = the 24th, as XXIV); Roman XXIV, I-XXIII;\n  both drawn as flat strokes (no font); fit() keeps every ring clear of ticks and boss.\n  Candidates and sources in the plan\n- six ring actors behind their own cells (runes 287/288, Roman 289/290, Arabic 281/282), one\n  drawn at a time; ic-numerals reads the field with property@ (default 0); rune and Roman rings\n  prelit like the Arabic ones; capture.py --numerals and --size\n- counters (desktop, Still 10:08): draws unchanged by style; Runes 660 fewer triangles than before\n\nChimneys and smoke\n- the basalt stack's top face lay in the cap's top plane (19 chimneys flickered); it now ends\n  inside the cap. tests/test_iceland_cuckoo_village_faces.py finds coplanar overlapping faces of\n  different colours (19 before, 0 after; also reports small lad sleeve/hand and jetty overlaps)\n- Smoke* use IcelandCove-smoke (wf_opacity 0.45, not prelit) via materials.material_for; the\n  smoke tile is lighter (226,228,230). Draws fall 113 -> 101 (the 13 puffs batch into one\n  translucent draw), triangles unchanged\n\nTests: timeline self-test OK; VM 5666 frames, 0 mismatches (wrong-field mutation: 1020);\n39 passed (level, settings, faces, level-settings registry, APK assets). Phone asset lists\nNumerals. Level built with WF_ROTATION_TIMER=1 (172 actors).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 8f9b41f42	author	Will Norris
 8f9b41f42	added	89
 8f9b41f42	deleted	0

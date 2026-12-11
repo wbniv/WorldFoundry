@@ -967,4 +967,56 @@ Flagged over 2&nbsp;s before A1: Clocks 11 to 18 (The Corolla Gauge 2.2&nbsp;s, 
 
 </details>
 
-**Device verification.** Pending: a stored Clocks pack on cast1 (Yule Lads' Cove, Cloudgate Gompa) and an end-of-bundle Aquarium tank, then the tablet and the Pixel.
+**Where the rewinds came from.** The 12 backward seeks are recent. Commit `5d2c651b9` ("Add Textile-packed mipmaps and measure cast1 memory", 2026‑12‑06 20:55) replaced `LoadPermanents`'s single forward `ReadBytes` of the PERM chunk with `ReadCompactMipAssets`, which reads each asset through `ReadAlignedFileRange`. Before it, a deflated bundle cost only the forward seek to the level and the UI font read. This fits Will's recollection, in the [2026‑12‑07 investigation](../investigations/2026-12-07-gompa-startup-performance.md), that Gompa used to load faster. The Aquarium APK of 2026‑12‑06 22:38 still carries the old engine (its `libwf_dream.so` has neither `invalid permanent asset chunk` nor `loading: start`), and it showed no pre-count gap even deflated (below). A2 would restore the single read (TODO).
+
+**Device verification (2026‑12‑11, 19:13 to 19:30).**
+
+`screensaver-clocks-release-stored1-fb8ec85dc.apk` is `lavahalo1` with only `assets/cd.iff` rewritten stored by `swap-apk-assets.py` (identical bytes; 87&nbsp;079&nbsp;193 bytes; sha256 `e07caf73…541919`). It passes `check-screensaver-apk-assets.py clocks` against HEAD's bundle, roster and art, where `lavahalo1` fails only on storage. Its 87&nbsp;MB is above the coordinator's 64&nbsp;MB default upload limit, so it was installed with `WF_CC_LARGE_APK=87079193 task chromecast:submit WORKFLOW=install APP=clocks` (cast1 J‑0f17e26d037b, tablet J‑f57a4025bdff, Pixel J‑0fec335063a9; each verify-launch passed).
+
+cast1, seconds after `loading: start`, against the deflated baselines above:
+
+| Stage | Yule Lads' Cove J‑efd900a04167 (first after install) | Yule Lads' Cove J‑fd941f3635d4 | Deflated baseline (J‑2e6d445b270c) | Cloudgate Gompa J‑6826abaaf39a | Deflated baseline (J‑80cb83f4a1ae) |
+|---|---:|---:|---:|---:|---:|
+| audio → `UI_FONT` | 0.075 | 0.020 | 0.988 | 0.023 | 1.036 |
+| `UI_FONT` → `loading: start` | 0.029 | 0.020 | 0.937 | 0.022 | 0.352 |
+| → `leveldata` | 0.008 | 0.009 | 0.002 | 0.016 | 0.960 |
+| → `assets=0/N` | **0.049** | **0.016** | 11.419 | **0.518** | 10.631 |
+| → `assets=N/N` | 0.124 | 0.090 | 11.471 | 1.208 | 11.242 |
+| → `presented` | 0.511 | 0.433 | 11.776 | 2.189 | 12.655 |
+| host start → `presented` | **0.78** | **0.54** | 13.82 | **2.28** | 14.12 |
+
+Gompa's remaining 0.5&nbsp;s before its count is reading its 33.75&nbsp;MB PERM chunk once (about 67&nbsp;MB/s), and its 0.69&nbsp;s count is the atlas upload. Both now grow with the bytes, not with the offset.
+
+**Aquarium, last tank (Discus, L11 of 12, offset 22.5&nbsp;MB).** Aquarium was not installed on cast1. Its newest build (Gradle output of 2026‑12‑06 22:38, `6470f9b7…`) was installed deflated (J‑536719f8cf27) and checked (J‑7a71318f8f5f), then installed stored (`d32d5bf3…`, J‑487860e8a168) and checked (J‑10570becc8b7), both with `LEVEL=aquarium_discus`. That build has no `loading:` lines, so the markers are stdio. Seconds after host start:
+
+| Stage | Deflated | Stored |
+|---|---:|---:|
+| audio → `UI_FONT` | 0.431 | 0.045 |
+| `UI_FONT` → `leveldata` (shell, seek to the level, header) | 0.542 | 0.032 |
+| `leveldata` → first asset `PixelMap::Load` | 0.011 | 0.012 |
+| host start → `ROOM-RENDER` | 1.180 | 0.306 |
+
+The fix is bundle-wide: the font and seek terms go in Aquarium as in Clocks. The pre-count term shows no change here only because this engine predates `5d2c651b9`. An Aquarium build with the current engine would have paid the predicted 3.0&nbsp;s for Discus.
+
+**cast1 afterwards** (J‑ef1031de0e22, compared field by field with J‑6040071bb84c from before): Clocks Dream selected, `enabled` 1, `activate_on_sleep` 1, `stay_on_while_plugged_in` 0, `clock` = `iceland_cuckoo_village`, the same 19-level roster, and every setting identical. Two things differ by design: cast1 now runs `stored1`, and the Aquarium app (stored, `d32d5bf3…`) is installed but not selected. The coordinator's `uninstall-package` is for an explicit user request only, so it was left for Will to decide.
+
+**Tablet and Pixel.** `stored1` is installed on both. Tablet (J‑d096abcfc1d6): Clocks Dream selected, `clock` = `monastery_village`, 19 levels, and `screensaver-show` displayed it (J‑323476a84ea4; that workflow keeps no logcat, so no timing). Pixel (J‑98e4bc2f1d91): Clocks Dream selected, `clock` = `random`, `change_after_minutes` 1, 19 levels, the same choices as before. Nothing recorded, no touch input.
+
+**Every flavor, converted and audited.** Each flavor's newest APK, rewritten with `swap-apk-assets.py` and checked with `check-screensaver-apk-assets.py`:
+
+| Flavor | Source APK | Bundles | Before: size, check | After (stored): size, check |
+|---|---|---|---|---|
+| clocks | `screensaver-clocks-release-lavahalo1-fb8ec85dc.apk` | cd.iff 79.1&nbsp;MB | 33.9&nbsp;MB, FAIL (deflated) | 87.1&nbsp;MB, pass (stored, 4-byte aligned) |
+| aquarium | `screensaver-aquarium-release.apk` | cd.iff 26.5&nbsp;MB, menu-cd.iff 26.5&nbsp;MB | 19.3&nbsp;MB, FAIL (deflated) | 58.1&nbsp;MB, pass (stored, 4-byte aligned) |
+| advent | `screensaver-advent-release.apk` | cd.iff 11.3&nbsp;MB, menu-cd.iff 11.3&nbsp;MB | 11.5&nbsp;MB, FAIL (deflated) | 27.9&nbsp;MB, pass (stored, 4-byte aligned) |
+| seahorse | `screensaver-seahorse-release.apk` | cd.iff 3.9&nbsp;MB | 4.6&nbsp;MB, FAIL (deflated) | 7.6&nbsp;MB, pass (stored, 4-byte aligned) |
+| planted | `screensaver-planted-release.apk` | cd.iff 3.0&nbsp;MB | 4.6&nbsp;MB, FAIL (deflated) | 7.1&nbsp;MB, pass (stored, 4-byte aligned) |
+| tidespike | `screensaver-tidespike-release.apk` | cd.iff 3.5&nbsp;MB | 4.4&nbsp;MB, FAIL (deflated) | 7.3&nbsp;MB, pass (stored, 4-byte aligned) |
+| lavaspike | `screensaver-lavaspike-release.apk` | cd.iff 3.4&nbsp;MB | 4.4&nbsp;MB, FAIL (deflated) | 7.2&nbsp;MB, pass (stored, 4-byte aligned) |
+| game aquarium | `worldfoundry-aquarium-release.apk` | cd.iff 25.2&nbsp;MB | 11.3&nbsp;MB, FAIL (deflated) | 29.7&nbsp;MB, pass (stored, 4-byte aligned) |
+| game condo | `worldfoundry-condo-release.apk` | cd.iff 5.2&nbsp;MB | 4.1&nbsp;MB, FAIL (deflated) | 8.8&nbsp;MB, pass (stored, 4-byte aligned) |
+| game qbert | `worldfoundry-qbert-release.apk` | cd.iff 3.1&nbsp;MB | 4.0&nbsp;MB, FAIL (deflated) | 6.7&nbsp;MB, pass (stored, 4-byte aligned) |
+| game smb | `worldfoundry-smb-release.apk` | cd.iff 3.4&nbsp;MB | 3.8&nbsp;MB, FAIL (deflated) | 6.7&nbsp;MB, pass (stored, 4-byte aligned) |
+| game snowgoons | `worldfoundry-snowgoons-release.apk` | cd.iff 3.0&nbsp;MB | 11.0&nbsp;MB, FAIL (deflated) | 13.5&nbsp;MB, pass (stored, 4-byte aligned) |
+
+AGP's own asset step confirms the Gradle setting: `gradlew :screensaver:compressSeahorseReleaseAssets` with `noCompress += ".iff"` writes `assets/cd.iff` stored (3&nbsp;868&nbsp;672 bytes), where every APK built before it has the bundle deflated. No full Gradle APK was built for this change; the next pack build of each flavor will carry it, and `check-screensaver-apk-assets.py` will fail if it does not. No `test` flavor exists; `testAdvent` is a unit-test source set with no APK.

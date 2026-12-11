@@ -382,8 +382,11 @@ full per-level table is in the plan section). Levels over 2&nbsp;s before the fi
 
 Every other level of every flavor (Advent, Seahorse, Planted, the spikes, the game apps, the first
 ten Aquarium tanks and the first eleven clocks) is under 2&nbsp;s already, because its bundle is small
-or the level sits near the front. The "after" column assumes PERM is read once at 100&nbsp;MB/s;
-only the device check measures it. The aquarium bundles were being rebuilt on 2026‑12‑11, so its rows are
+or the level sits near the front. The "after" column assumes PERM is read once at 100&nbsp;MB/s.
+Measured on cast1 with a stored Clocks pack: Yule Lads' Cove 0.016–0.049&nbsp;s and Cloudgate Gompa
+0.52&nbsp;s from `loading: start` to `assets=0/N`, and 0.5–0.8&nbsp;s and 2.3&nbsp;s from launch to first frame.
+The 12 backward seeks came in with 5d2c651b9 (Textile-packed mipmaps, 2026‑12‑06); before it,
+`LoadPermanents` read PERM in one forward read, so older APKs paid only the font and seek terms. The aquarium bundles were being rebuilt on 2026‑12‑11, so its rows are
 from the committed bundles.
 
 ### Committed baseline outputs stay fresh, and its tests declare what they need
