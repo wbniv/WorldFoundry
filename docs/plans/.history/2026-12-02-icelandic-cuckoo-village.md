@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/df515acd6) | Yule Lads' Cove load time: the 11 s is deflate rewinds of cd.iff |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/b88916dcb) | Yule Lads' Cove: Night halo deployed to cast1, tablet and Pixel |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/53803c92a) | Yule Lads' Cove: Night halo loading indicator (variation 4.13), no bar |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/75b43a8b3) | Yule Lads' Cove: loading screen art from the day concept |
@@ -12,6 +13,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+df515acd6	author	Will Norris
+df515acd6	added	150
+df515acd6	deleted	0
+df515acd6	files	1
+df515acd6	body	Investigation only, no engine or level change. cd.iff is a deflated APK\nentry; every backward AAsset_seek64 restarts Android's\nStreamingZipInflater from byte 0. ReadCompactMipAssets makes 12 such\nseeks to ~73 MB for the last level of the 19-level Clocks pack: 896 MB of\ninflate at ~77.5 MB/s on cast1 = 11.5 s before assets=0/7. The UI font\n(1.0 s) and the seek to the level (0.9 s) are the same mechanism.\n\nEvidence on cast1: three full-pack runs 11.40-11.57 s, the same level\nfrom a one-level bundle 0.165 s (J-48127a9549cf), and Cloudgate Gompa\nmatching the replay's prediction stage by stage (J-80cb83f4a1ae).\nAdds load_seek_replay.py, which replays the engine's reads against an\nAPK's cd.iff and prices them. Recommends storing cd.iff uncompressed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 b88916dcb	author	Will Norris
 b88916dcb	added	33
 b88916dcb	deleted	3

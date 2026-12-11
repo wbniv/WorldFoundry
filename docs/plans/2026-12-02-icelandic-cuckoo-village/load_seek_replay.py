@@ -19,6 +19,7 @@ Divide by the device's inflate rate (cast1: about 77.5 MB/s, fitted in the plan'
 makes every seek O(1), so these costs disappear.
 
     load_seek_replay.py PACK.apk|cd.iff [LEVEL ...] [--rate MBPS] [--rewinds]
+    load_seek_replay.py --sweep [LABEL=]PATH[,MANIFEST] ...   # markdown table, every level of every bundle
 """
 import argparse
 import struct
@@ -166,23 +167,94 @@ def replay(data, level):
                 assets=len(ents), stats=f.stats, rewinds=f.rewinds)
 
 
+def manifest_names(text):
+    """Level names from a levels.manifest / *-menu.manifest (`level <file> | <menu name> ...`)."""
+    names = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith('level '):
+            parts = [p.strip() for p in line[6:].split('|')]
+            names.append(parts[1] if len(parts) > 1 and parts[1] else parts[0])
+    return names
+
+
+def bundles_of(spec):
+    """(label, bundle bytes, stored?, level names) for SPEC = [LABEL=]PATH[,MANIFEST]: an .apk gives each assets/*.iff."""
+    label, _, rest = spec.rpartition('=') if '=' in spec else ('', '', spec)
+    path, _, manifest = rest.partition(',')
+    names = manifest_names(open(manifest, encoding='utf-8').read()) if manifest else []
+    if path.endswith('.apk'):
+        z = zipfile.ZipFile(path)
+        listed = names or (manifest_names(z.read('assets/levels.manifest').decode()) if 'assets/levels.manifest' in z.namelist() else [])
+        for info in z.infolist():
+            if info.filename.startswith('assets/') and info.filename.endswith('.iff'):
+                yield (f'{label or path.rsplit("/", 1)[-1]} {info.filename[7:]}', z.read(info.filename),
+                       info.compress_type == zipfile.ZIP_STORED, listed)
+    else:
+        yield label or path.rsplit('/', 1)[-1], open(path, 'rb').read(), None, names
+
+
+def level_count(data):
+    """Level entries of a GAME bundle: TOC entries tagged L4 (the shell script is first, UIFT last)."""
+    mem = data[:S]
+    return [i - 1 for i in range(le(mem, 12) // 12) if mem[16 + 12 * i:20 + 12 * i] == b'L4\0\0']
+
+
+def sweep(specs, rate, read_rate, flag):
+    """One markdown row per level of every bundle: before (deflated) and after A1 (stored)."""
+    print('| Bundle | # | Level | Bundle MB | Level offset MB | PERM MB | Assets | Backward seeks | '
+          'Before A1: font + seek + header s | Before A1: pre-count s | After A1: pre-count s |')
+    print('|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|')
+    flagged = []
+    for spec in specs:
+        for label, data, stored, names in bundles_of(spec):
+            levels = level_count(data)
+            for lv in levels:
+                name = names[lv] if len(names) == len(levels) else f'level {lv}'
+                try:
+                    r = replay(data, lv)
+                except (ValueError, struct.error, IndexError) as error:
+                    print(f'| {label} | {lv} | {name} | {len(data) / 1e6:.1f} | | | | | replay failed: {error} | | |')
+                    continue
+                st = r['stats']
+                g = lambda k: st.get(k, [0, 0])
+                fixed = (len(data) + g('seek-to-level')[0] + g('level header')[0]) / rate
+                pre = (g('pre-count')[0] + g('asset loop')[0]) / rate
+                after = r['perm_bytes'] / read_rate
+                rewinds = sum(g(k)[1] for k in ('level header', 'pre-count', 'asset loop'))
+                mark = ' **⚠**' if pre > flag else ''
+                if pre > flag:
+                    flagged.append(f'{label} #{lv} {name}: {pre:.1f} s')
+                print(f"| {label} | {lv} | {name} | {len(data) / 1e6:.1f} | {r['level_offset'] / 1e6:.2f} | "
+                      f"{r['perm_bytes'] / 1e6:.2f} | {r['assets']} | {rewinds} | {fixed:.2f} | {pre:.2f}{mark} | {after:.2f} |")
+    print(f'\nFlagged over {flag:g} s before A1: {len(flagged)}')
+    for line in flagged:
+        print(f'- {line}')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('bundle')
-    ap.add_argument('levels', nargs='*', type=int)
+    ap.add_argument('bundle', nargs='+', help='PACK.apk or cd.iff, then level numbers; with --sweep, [LABEL=]PATH[,MANIFEST] ...')
     ap.add_argument('--rate', type=float, default=77.5, help='inflate rate in MB/s (cast1: 77.5)')
+    ap.add_argument('--read-rate', type=float, default=100.0,
+                    help='with --sweep: MB/s for reading PERM once from a stored bundle (assumed, not measured)')
+    ap.add_argument('--sweep', action='store_true', help='a markdown table over every level of every bundle given')
+    ap.add_argument('--flag', type=float, default=2.0, help='with --sweep: flag levels whose pre-count exceeds this (s)')
     ap.add_argument('--rewinds', action='store_true', help='list every backward seek')
     a = ap.parse_args()
-    if a.bundle.endswith('.apk'):
-        z = zipfile.ZipFile(a.bundle)
+    if a.sweep:
+        return sweep(a.bundle, a.rate * 1e6, a.read_rate * 1e6, a.flag)
+    path, levels = a.bundle[0], [int(x) for x in a.bundle[1:]]
+    if path.endswith('.apk'):
+        z = zipfile.ZipFile(path)
         info = z.getinfo('assets/cd.iff')
         print(f'assets/cd.iff: {info.file_size} bytes, '
               f'{"deflated" if info.compress_type == zipfile.ZIP_DEFLATED else "stored"} ({info.compress_size} in the APK)')
         data = z.read('assets/cd.iff')
     else:
-        data = open(a.bundle, 'rb').read()
+        data = open(path, 'rb').read()
     gtoc = load_toc(Inflater(data), 0)
-    levels = a.levels or range(len(gtoc) - 2)   # last entry is the UIFT font chunk
+    levels = levels or level_count(data)
     rate = a.rate * 1e6
     font_off = gtoc[-1][0]
     print(f'UI font read (fresh handle, inflates to the end): {len(data) / rate:.2f} s; UIFT at {font_off / 1e6:.2f} MB')

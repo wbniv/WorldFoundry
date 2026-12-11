@@ -13,6 +13,7 @@ internals at the bottom. For per-symptom debugging recipes, see
    - [Blender MCP Connector](#blender-mcp-connector)
    - [Headless Blender export fallback](#headless-blender-export-fallback)
    - [Build & Run](#build--run)
+   - [Load time on Android: bundle compression and level position](#load-time-on-android-bundle-compression-and-level-position)
 3. [Authoring conventions](#authoring-conventions)
    - [Materials and Cast1 performance](#materials-and-cast1-performance)
    - [Keep every actor inside its room, even when hidden](#keep-every-actor-inside-its-room-even-when-hidden)
@@ -328,6 +329,62 @@ manifest (`<level> is stale ...: run task build-cd-iff`), if the build script no
 the committed bytes, or if a hand-written copy of the list reappears in the Taskfile or `verify.py`.
 The per-app bundles (`build-cd-iff-aquarium`, `-condo`, the menu bundles) are separate and keep
 their own recipes.
+
+### Load time on Android: bundle compression and level position
+
+**Rule: every `.iff` bundle in an APK is stored, never deflated.** Both Android projects set
+`androidResources { noCompress += ".iff" }` (android-level, so it covers every flavor: clocks,
+aquarium, advent, seahorse, planted, tidespike, lavaspike, and the game apps). Check an APK with
+`python3 scripts/check-screensaver-apk-assets.py FLAVOR APK`, which fails on a deflated or
+misaligned `assets/*.iff`. Audit every APK on the machine with
+`python3 scripts/check-screensaver-apk-assets.py --audit`. `scripts/swap-apk-assets.py` writes
+bundles stored whatever the base APK had. Will approved this on 2026‑12‑11. FAQ entry:
+[a level takes seconds to load on Android](level-design-troubleshooting.md#android-slow-load-deflated-bundle);
+the village-specific notes are in the [village HOWTO](howto/cuckoo-clock-village.md#load-time-and-the-pack).
+
+**Why.** The engine reads a bundle through `AAsset` and seeks around in it: to the level, to each
+chunk, and back to the start of a 2&nbsp;KB sector for each small read (`ReadAlignedFileRange`). For a
+deflated asset larger than 64&nbsp;KB, Android uses a streaming inflater. A forward seek inflates and
+discards the gap. A **backward seek restarts the inflater and inflates from byte 0**. So a
+deflated bundle makes each backward seek cost the level's *offset in the bundle*, not the bytes it
+reads. `AssetManager::LoadPermanents` → `ReadCompactMipAssets` makes about 12 backward seeks for a
+7-asset PERM chunk (about 2 per small asset, plus 2). On cast1, which inflates about 77.5&nbsp;MB/s,
+the last level of the 79&nbsp;MB Clocks pack spent 11.5&nbsp;s of a 14&nbsp;s launch there. The same level
+from a one-level bundle took 0.165&nbsp;s. The UI font read (a fresh handle that reads the last
+chunk) cost another 1.0&nbsp;s for every level. The full evidence is in the Yule Lads' Cove plan's
+[Load time (2026‑12‑11)](plans/2026-12-02-icelandic-cuckoo-village.md#load-time-20261211).
+
+**How to measure.**
+- **Device:** the coordinator's `check` logcat. `wf_dream: loading: start` → `loading: progress
+  assets=0/N` is the uncounted phase; `assets=N/N` → `loading: presented` is the tail. With stored
+  bundles, the first gap should be a fraction of a second.
+- **Offline:** [`load_seek_replay.py`](plans/2026-12-02-icelandic-cuckoo-village/load_seek_replay.py)
+  replays the engine's seeks against an APK's or bundle's bytes and prices them:
+  `load_seek_replay.py PACK.apk [LEVEL ...]` per stage, or `--sweep [LABEL=]PATH[,MANIFEST] ...` for
+  a table over every level. It matched cast1 within about 0.3&nbsp;s on two levels of different
+  layout.
+
+**If an APK must ship a compressed bundle** (some store or size limit): put heavy levels (many PERM
+assets, big PERM chunks) **early** in the roster, since the cost is offset × backward seeks; keep
+each level's PERM to few assets; and expect every MB in front of a level to cost about 13&nbsp;MB of
+inflate before its first frame.
+
+**Sweep, 2026‑12‑11** (replay of the shipped or committed bundles, deflated as they all were; the
+full per-level table is in the plan section). Levels over 2&nbsp;s before the fix:
+
+| Bundle | Level (index) | Offset in bundle | Before (deflated) | After (stored, estimate) |
+|---|---|---:|---:|---:|
+| Clocks `cd.iff` (79&nbsp;MB) | Yule Lads' Cove (18) | 72.8&nbsp;MB | 11.6&nbsp;s (measured 11.4–11.6) | under 0.1&nbsp;s |
+| | Lantern Bridge (17) | 69.7&nbsp;MB | 11.1&nbsp;s | under 0.1&nbsp;s |
+| | Cloudgate Gompa (16) | 32.4&nbsp;MB | 9.8&nbsp;s (measured 9.7 before its count) | 0.3&nbsp;s |
+| | Dutch Cuckoo Village (12), Lava lamp (15), Mirror and Haze (13), Globe (14), Corolla Gauge (11) | 17–32&nbsp;MB | 2.2–4.0&nbsp;s | under 0.1&nbsp;s |
+| Aquarium `cd.iff` and `menu-cd.iff` (26.5&nbsp;MB each) | Discus (11), Sea Stars (10) | 20–23&nbsp;MB | 3.0 and 2.7&nbsp;s | under 0.1&nbsp;s |
+
+Every other level of every flavor (Advent, Seahorse, Planted, the spikes, the game apps, the first
+ten Aquarium tanks and the first eleven clocks) is under 2&nbsp;s already, because its bundle is small
+or the level sits near the front. The "after" column assumes PERM is read once at 100&nbsp;MB/s;
+only the device check measures it. The aquarium bundles were being rebuilt on 2026‑12‑11, so its rows are
+from the committed bundles.
 
 ### Committed baseline outputs stay fresh, and its tests declare what they need
 

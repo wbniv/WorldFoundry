@@ -773,3 +773,92 @@ L18         7      72.75    0.94      0.00        11.56 (12)          0.03
 ```
 
 **Device left as found.** The probe was installed with `screensaver-install` (J‑1f0349378702), and `lavahalo1` (sha256 `4e8bc7f6…316d9a`, the newest full pack) was put back the same way (J‑6f151d821696, whose verify-launch confirmed that digest). `screensaver-list` before (J‑2fccf2e86f9b) and after (J‑fd1186075c15) are identical: Clocks dream selected, `enabled` 1, `activate_on_sleep` 1, `stay_on_while_plugged_in` 0, `clock` = `iceland_cuckoo_village`, the same 19-level roster, `change_after_minutes` 11, and every per-level field unchanged (Tide Harbour 0/0/0/0/0/0, krathongs 30, framerate on; Anamorphic Shards 0, framerate on; Yule Lads' Cove window lights on, camera Journey, Houses 13, seasonal events on, framerate on, mipmapping on). Logcats are in `build/coordinator-artifacts/loadtime-2026-12-11/` (not tracked).
+
+### A1: stored bundles in every flavor (approved 2026‑12‑11)
+
+Will approved A1 on 2026‑12‑11 ("A1 and update village HOWTO and level authoring docs"), then asked whether other levels have the same issue ("if so, we need to sweep and fix them, too"). They do: every flavor shipped deflated bundles, and the fix is the same build-wide setting.
+
+**What changed** (commit `34f5b8122`):
+- `androidResources { noCompress += ".iff" }` in `android/screensaver/build.gradle.kts`, set at the `android` level so it covers every flavor (clocks, aquarium, advent, seahorse, planted, tidespike, lavaspike), and in `android/app/build.gradle.kts` (the game apps).
+- `scripts/check-screensaver-apk-assets.py` fails on any `assets/*.iff` that is deflated or not 4-byte aligned, and `--audit [APK|DIR …]` checks every APK in `~/tmp/wf-apk-frozen` and the Gradle outputs.
+- `scripts/swap-apk-assets.py` always writes bundles stored. The six variant scripts that hard-coded a deflated `cd.iff` now store it.
+- Tests: `tests/test_screensaver_apk_assets.py`.
+- Docs: the level guide's [Load time on Android](../level-building.md#load-time-on-android-bundle-compression-and-level-position), the [FAQ entry](../level-design-troubleshooting.md#android-slow-load-deflated-bundle), the village HOWTO's [Load time and the pack](../howto/cuckoo-clock-village.md#load-time-and-the-pack), the pack HOWTO's [Loading screens](../howto/combine-levels-chooser-and-screensaver-launch.md#loading-screens), and notes in the [Gompa loading-screen plan](2026-12-06-gompa-loading-screen.md) and the [2026‑12‑07 investigation](../investigations/2026-12-07-gompa-startup-performance.md).
+
+`zipalign` stays at `-p 4`: stored assets go on 4-byte boundaries, `.so` files on pages. A stored asset is mapped through `FileMap`, which rounds the offset down to a page itself, so page-aligning assets is not needed.
+
+**Other assets read with seeks.** Nothing else in either Android project is both large and read with backward seeks. Every `cd.iff` and `menu-cd.iff` reader (`DiskFileHD`, the UI font, the level menu, room loads, `RestoreMipLevels`) uses the same bundle, so the setting covers them all. Sound effects and the MIDI soundfont (`audio/linux/sfx_library.cc`, `music.cc`) are read once, front to back. `wf_args.txt` is read with `AASSET_MODE_BUFFER`. `dream_host.cc`'s `bundleLevelCount` reads only the first sector. The Java side (loading PNGs, `levels.manifest`, settings JSON) reads each asset once.
+
+**Sweep, every level of every bundle.** Replay of the deflated bundles as shipped or committed (`load_seek_replay.py --sweep`; rate 77.5&nbsp;MB/s). "Before A1: font + seek + header" is the UI font read plus everything before `Level::Level: leveldata`, paid before the loading counter can start. "Before A1: pre-count" is `ReadCompactMipAssets` plus any rewinds in the counted loop. "After A1" assumes PERM is read once at 100&nbsp;MB/s; only the device check measures it. The Clocks rows are the `lavahalo1` pack. The Aquarium rows are the committed bundles, because agent `ad9dbea08713c90bf` was rebuilding them on 2026‑12‑11. Advent, Tidespike and Lavaspike come from the last Gradle outputs, and the game apps from the committed `wflevels/*-cd.iff`.
+
+Flagged over 2&nbsp;s before A1: Clocks 11 to 18 (The Corolla Gauge 2.2&nbsp;s, Dutch Cuckoo Village 4.0&nbsp;s, Mirror and Haze 3.5&nbsp;s, Globe 3.2&nbsp;s, Lava lamp 3.7&nbsp;s, Cloudgate Gompa 9.8&nbsp;s, Lantern Bridge 11.1&nbsp;s, Yule Lads' Cove 11.6&nbsp;s), and Aquarium Sea Stars (2.7&nbsp;s) and Discus (3.0&nbsp;s) in both of its bundles.
+
+<details><summary>Full table (62 levels)</summary>
+
+| Bundle | # | Level | Bundle MB | Level offset MB | PERM MB | Assets | Backward seeks | Before A1: font + seek + header s | Before A1: pre-count s | After A1: pre-count s |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clocks cd.iff | 0 | Minute Machine | 79.1 | 0.00 | 0.00 | 5 | 11 | 1.02 | 0.01 | 0.00 |
+| Clocks cd.iff | 1 | Tide Harbour | 79.1 | 0.21 | 0.00 | 4 | 9 | 1.02 | 0.04 | 0.00 |
+| Clocks cd.iff | 2 | Train Loops | 79.1 | 1.18 | 0.00 | 4 | 9 | 1.04 | 0.14 | 0.00 |
+| Clocks cd.iff | 3 | Bamboo Tipper and Pond | 79.1 | 1.48 | 0.14 | 4 | 8 | 1.04 | 0.17 | 0.00 |
+| Clocks cd.iff | 4 | Triple-axis Tourbillon | 79.1 | 2.03 | 0.04 | 4 | 8 | 1.05 | 0.22 | 0.00 |
+| Clocks cd.iff | 5 | Cuckoo Village | 79.1 | 3.24 | 6.48 | 8 | 14 | 1.06 | 1.67 | 0.06 |
+| Clocks cd.iff | 6 | Moon Lantern | 79.1 | 12.56 | 0.14 | 4 | 8 | 1.18 | 1.31 | 0.00 |
+| Clocks cd.iff | 7 | Metronome Forest | 79.1 | 13.59 | 0.04 | 4 | 8 | 1.20 | 1.42 | 0.00 |
+| Clocks cd.iff | 8 | Lighthouse | 79.1 | 14.32 | 0.66 | 4 | 8 | 1.21 | 1.54 | 0.01 |
+| Clocks cd.iff | 9 | Anamorphic Shards | 79.1 | 15.94 | 0.00 | 4 | 9 | 1.23 | 1.86 | 0.00 |
+| Clocks cd.iff | 10 | Hour Tree | 79.1 | 16.02 | 0.07 | 4 | 8 | 1.23 | 1.67 | 0.00 |
+| Clocks cd.iff | 11 | The Corolla Gauge | 79.1 | 17.20 | 4.20 | 4 | 9 | 1.53 | 2.16 **⚠** | 0.04 |
+| Clocks cd.iff | 12 | Dutch Cuckoo Village | 79.1 | 22.12 | 4.39 | 7 | 12 | 1.31 | 4.04 **⚠** | 0.04 |
+| Clocks cd.iff | 13 | Mirror and Haze | 79.1 | 30.20 | 0.00 | 4 | 9 | 1.41 | 3.51 **⚠** | 0.00 |
+| Clocks cd.iff | 14 | Globe in a 24-hour Sun Ring | 79.1 | 30.41 | 1.05 | 4 | 8 | 1.41 | 3.24 **⚠** | 0.01 |
+| Clocks cd.iff | 15 | Lava lamp | 79.1 | 31.75 | 0.00 | 4 | 9 | 1.43 | 3.70 **⚠** | 0.00 |
+| Clocks cd.iff | 16 | Cloudgate Gompa | 79.1 | 32.36 | 33.75 | 7 | 13 | 2.34 | 9.82 **⚠** | 0.34 |
+| Clocks cd.iff | 17 | Lantern Bridge | 79.1 | 69.68 | 2.29 | 7 | 12 | 1.92 | 11.11 **⚠** | 0.02 |
+| Clocks cd.iff | 18 | Yule Lads' Cove | 79.1 | 72.75 | 2.29 | 7 | 12 | 1.96 | 11.59 **⚠** | 0.02 |
+| Aquarium cd.iff | 0 | Clownfish & Sea Anemone | 26.5 | 0.00 | 0.01 | 5 | 11 | 0.34 | 0.01 | 0.00 |
+| Aquarium cd.iff | 1 | Blue Shrimp | 26.5 | 0.20 | 0.01 | 5 | 11 | 0.35 | 0.04 | 0.00 |
+| Aquarium cd.iff | 2 | Calm Betta | 26.5 | 0.52 | 0.01 | 5 | 11 | 0.35 | 0.08 | 0.00 |
+| Aquarium cd.iff | 3 | Jellyfish | 26.5 | 0.75 | 0.01 | 5 | 11 | 0.35 | 0.12 | 0.00 |
+| Aquarium cd.iff | 4 | Lionfish | 26.5 | 0.89 | 0.36 | 5 | 10 | 0.35 | 0.16 | 0.00 |
+| Aquarium cd.iff | 5 | Planted Tank | 26.5 | 1.76 | 1.59 | 29 | 36 | 0.37 | 1.45 | 0.02 |
+| Aquarium cd.iff | 6 | Asian Arowana | 26.5 | 3.59 | 0.13 | 5 | 11 | 0.39 | 0.52 | 0.00 |
+| Aquarium cd.iff | 7 | Tiger Barbs | 26.5 | 3.94 | 0.07 | 5 | 10 | 0.39 | 0.53 | 0.00 |
+| Aquarium cd.iff | 8 | Gulf of Thailand Reef | 26.5 | 4.24 | 2.10 | 5 | 10 | 0.40 | 0.80 | 0.02 |
+| Aquarium cd.iff | 9 | Gulf of Thailand Reef - Anime | 26.5 | 12.34 | 2.10 | 5 | 10 | 0.50 | 1.85 | 0.02 |
+| Aquarium cd.iff | 10 | Sea Stars | 26.5 | 20.19 | 0.53 | 5 | 10 | 0.60 | 2.68 **⚠** | 0.01 |
+| Aquarium cd.iff | 11 | Discus | 26.5 | 22.53 | 0.54 | 5 | 11 | 0.94 | 2.98 **⚠** | 0.01 |
+| Aquarium menu-cd.iff | 0 | Clownfish & Sea Anemone | 26.5 | 0.00 | 0.01 | 5 | 11 | 0.34 | 0.01 | 0.00 |
+| Aquarium menu-cd.iff | 1 | Blue Shrimp | 26.5 | 0.19 | 0.01 | 5 | 11 | 0.35 | 0.04 | 0.00 |
+| Aquarium menu-cd.iff | 2 | Calm Betta | 26.5 | 0.52 | 0.01 | 5 | 11 | 0.35 | 0.08 | 0.00 |
+| Aquarium menu-cd.iff | 3 | Jellyfish | 26.5 | 0.74 | 0.01 | 5 | 11 | 0.35 | 0.12 | 0.00 |
+| Aquarium menu-cd.iff | 4 | Lionfish | 26.5 | 0.89 | 0.36 | 5 | 10 | 0.35 | 0.16 | 0.00 |
+| Aquarium menu-cd.iff | 5 | Planted Tank | 26.5 | 1.76 | 1.59 | 29 | 36 | 0.37 | 1.44 | 0.02 |
+| Aquarium menu-cd.iff | 6 | Asian Arowana | 26.5 | 3.59 | 0.13 | 5 | 11 | 0.39 | 0.52 | 0.00 |
+| Aquarium menu-cd.iff | 7 | Tiger Barbs | 26.5 | 3.94 | 0.07 | 5 | 10 | 0.39 | 0.53 | 0.00 |
+| Aquarium menu-cd.iff | 8 | Gulf of Thailand Reef | 26.5 | 4.23 | 2.10 | 5 | 10 | 0.40 | 0.80 | 0.02 |
+| Aquarium menu-cd.iff | 9 | Gulf of Thailand Reef - Anime | 26.5 | 12.33 | 2.10 | 5 | 10 | 0.50 | 1.85 | 0.02 |
+| Aquarium menu-cd.iff | 10 | Sea Stars | 26.5 | 20.18 | 0.53 | 5 | 10 | 0.60 | 2.68 **⚠** | 0.01 |
+| Aquarium menu-cd.iff | 11 | Discus | 26.5 | 22.52 | 0.54 | 5 | 11 | 0.94 | 2.98 **⚠** | 0.01 |
+| Seahorse cd.iff | 0 | level 0 | 3.9 | 0.00 | 0.74 | 9 | 14 | 0.05 | 0.08 | 0.01 |
+| Planted cd.iff | 0 | level 0 | 3.0 | 0.00 | 0.00 | 5 | 11 | 0.04 | 0.00 | 0.00 |
+| Advent cd.iff | 0 | 24 Buildings | 11.3 | 0.00 | 0.00 | 4 | 9 | 0.15 | 0.01 | 0.00 |
+| Advent menu-cd.iff | 0 | 24 Buildings | 11.3 | 0.00 | 0.00 | 4 | 9 | 0.15 | 0.01 | 0.00 |
+| Tidespike cd.iff | 0 | level 0 | 3.5 | 0.00 | 0.00 | 4 | 9 | 0.05 | 0.01 | 0.00 |
+| Lavaspike cd.iff | 0 | level 0 | 3.4 | 0.00 | 0.00 | 4 | 9 | 0.04 | 0.01 | 0.00 |
+| Game condo | 0 | level 0 | 5.2 | 0.00 | 2.15 | 7 | 13 | 0.07 | 0.33 | 0.02 |
+| Game qbert | 0 | level 0 | 3.1 | 0.00 | 0.02 | 5 | 11 | 0.04 | 0.01 | 0.00 |
+| Game smb | 0 | level 0 | 3.4 | 0.00 | 0.01 | 12 | 23 | 0.04 | 0.02 | 0.00 |
+| Game smb | 1 | level 1 | 3.4 | 0.16 | 0.01 | 11 | 21 | 0.05 | 0.06 | 0.00 |
+| Game smb | 2 | level 2 | 3.4 | 0.32 | 0.01 | 8 | 16 | 0.05 | 0.08 | 0.00 |
+| Game smb | 3 | level 3 | 3.4 | 0.46 | 0.01 | 10 | 19 | 0.05 | 0.13 | 0.00 |
+| Game smb menu | 0 | World 1-1 | 3.4 | 0.00 | 0.01 | 12 | 23 | 0.04 | 0.02 | 0.00 |
+| Game smb menu | 1 | World 1-2 | 3.4 | 0.16 | 0.01 | 11 | 21 | 0.05 | 0.06 | 0.00 |
+| Game smb menu | 2 | World 1-3 | 3.4 | 0.32 | 0.01 | 8 | 16 | 0.05 | 0.08 | 0.00 |
+| Game smb menu | 3 | World 1-4 | 3.4 | 0.46 | 0.01 | 10 | 19 | 0.05 | 0.13 | 0.00 |
+| Game snowgoons | 0 | level 0 | 3.0 | 0.00 | 0.04 | 8 | 13 | 0.04 | 0.01 | 0.00 |
+| Game aquarium | 0 | level 0 | 3.0 | 0.00 | 0.01 | 5 | 11 | 0.04 | 0.01 | 0.00 |
+
+</details>
+
+**Device verification.** Pending: a stored Clocks pack on cast1 (Yule Lads' Cove, Cloudgate Gompa) and an end-of-bundle Aquarium tank, then the tablet and the Pixel.

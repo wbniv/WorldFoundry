@@ -790,6 +790,22 @@ for the modeler-facing tradeoff and current exporter controls.
 
 ---
 
+## On Android a level takes many seconds to load, and the loading bar sits in its unknown phase {#android-slow-load-deflated-bundle}
+
+**Symptom:** in the `check` logcat, `wf_dream: loading: start` → `loading: progress assets=0/N`
+takes seconds (11.5&nbsp;s for the last Clocks level on cast1). `assets=0/N` → `N/N` is fast, and
+the same level from a one-level bundle loads in a fraction of a second. Levels late in a big
+bundle are slow; levels near its front are fast.
+
+**Cause:** the APK holds the bundle (`assets/cd.iff` or `menu-cd.iff`) deflated. Every backward
+`AAsset` seek re-inflates it from byte 0, and loading the permanent assets makes about 12 of them.
+**Fix:** store `.iff` bundles uncompressed (`androidResources.noCompress += ".iff"`, already set
+for every flavor); check the APK with `python3 scripts/check-screensaver-apk-assets.py --audit
+APK`. Details, measurement and the sweep of every flavor are in the level guide's
+[Load time on Android](level-building.md#load-time-on-android-bundle-compression-and-level-position).
+
+---
+
 ## Level entry got longer, or play pauses when an ordinary surface first appears
 
 **Symptom A — a one-time pause during play** (Cast1 or another GLES device):
