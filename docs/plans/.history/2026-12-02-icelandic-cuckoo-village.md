@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/53803c92a) | Yule Lads' Cove: Night halo loading indicator (variation 4.13), no bar |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/75b43a8b3) | Yule Lads' Cove: loading screen art from the day concept |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/fdbaa3ebd) | Yule Lads' Cove: cost on cast1 (phase 7) - 40.6-47.0 fps, CPU 9.9-11.6 ms |
 | [2026-12-10](https://github.com/wbniv/WorldFoundry/commit/e9f452103) | Yule Lads' Cove: phase 5 IcelandVillageSettings holder; fix the settings recipe |
@@ -10,6 +11,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+53803c92a	author	Will Norris
+53803c92a	added	51
+53803c92a	deleted	3
+53803c92a	files	1
+53803c92a	body	The level's loading screen now draws a lava crack where the bar was:\nlit from the left end to the progress point with the variation's\ncycling hsl stops, a dark under-stroke and a three-stroke glow, the\nrest a dotted cooled crust, and a halo at the head that grows,\nbrightens and breathes. The generic bar is no longer drawn for it.\n\n- LoadingIndicator: per-level style table (iceland_cuckoo_village ->\n  LAVA_HALO, monastery_village -> PRAYER_FLAGS, others BAR), tuning\n  constants and the colour maths, plain Java with LoadingIndicatorTest\n  (task test-screensaver-loading-state).\n- GompaLoadingView dispatches on the style; Gompa's flags and the\n  generic bar are unchanged.\n- build_loading_mock.py replays the new drawing and reads the Java\n  constants; previews at 12/50/90 % in the plan; title contrast with the\n  halo is 7.0:1 median, 4.8:1 at the 5th percentile.\n- tests/test_loading_art.py checks the style table, the branches and\n  that the mock renders a crack and no bar.\n\nBuilt as screensaver-clocks-release-lavahalo1-fb8ec85dc.apk; not\ninstalled or pushed until Will approves.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 75b43a8b3	author	Will Norris
 75b43a8b3	added	46
 75b43a8b3	deleted	0

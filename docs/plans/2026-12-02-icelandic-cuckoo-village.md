@@ -545,9 +545,9 @@ The read-back `screensaver-list` `J‑0de40d51e79f` (10:28) shows the following,
 - The Pixel and the tablet (touch, portrait) have not been checked.
 - The macOS and iOS hosts have no `WF_LOADING_ASSETS_DIR` entry for this level yet. `loading-1280x720.png` is the file to add there as `iceland_cuckoo_village.png`.
 
-## Loading indicator: Night halo (2026‑12‑11, awaiting Will's approval)
+## Loading indicator: Night halo (2026‑12‑11, approved and deployed)
 
-Will chose variation 4.13, **Night halo**, from [the progress-bar investigation](../investigations/2026-12-11-yule-lads-cove-progress-bars/variations.html) (`build_variations.py`, family 4 `volcano`, `{pal: 'osc', ex: 'halo'}`). He asked for it without the separate bar: the crack is the progress. It is implemented and previewed. **It is not installed on any device and not pushed until Will approves.**
+Will chose variation 4.13, **Night halo**, from [the progress-bar investigation](../investigations/2026-12-11-yule-lads-cove-progress-bars/variations.html) (`build_variations.py`, family 4 `volcano`, `{pal: 'osc', ex: 'halo'}`). He asked for it without the separate bar: the crack is the progress. Will approved it as previewed on 2026‑12‑11 ("approved, deploy it everywhere"), and `lavahalo1` is now installed on every device that carries the Clocks app (below).
 
 **What it draws.** The crack sits where the bar was, from the left end to the right end of the panel, and is lit from the left end to the progress point. The rest is a dark, dotted, cooled crust. Under the lit part is a dark under-stroke, and around it is a glow made of three translucent strokes, because a paint shadow layer is unreliable on hardware canvases. The lit colour runs along the crack through the variation's three stops: `hsl(4+o·20, 90%, 28%)` at 0, `hsl(14+o·20, 100%, 50%)` at 0.6 and `hsl(40+o·18, 100%, 62%)` at 1, with `o = sin(t·0.8)·0.5+0.5`. A round halo is centred on the head. It fades from the head colour to an orange tail to clear, and it grows and brightens with progress, from 50&nbsp;% of its radius and 0.6 opacity when nothing is loaded to full size and 0.85 at 100&nbsp;%. It also breathes slowly (±8&nbsp;% radius). Everything is animated off the view's existing 67&nbsp;ms tick and sized in `unit`. The title and the "Loading…" or "Loading assets N%" text are unchanged. In the unknown phase (`progressState.filled()` = 0), only the crust and a small ember at the left end show.
 
@@ -583,7 +583,7 @@ Will chose variation 4.13, **Night halo**, from [the progress-bar investigation]
 
 These are the same as without the halo, which stops below the title. The minimum of 2.5:1 is the lupin heads under the first letter, as before. The label "Loading…", which sits closer to the halo at the left end, measures a median of 10.5:1 and a 5th percentile of 7.3:1 in the unknown phase, and 10.8:1 and 7.4:1 at 12&nbsp;%.
 
-**APK (not installed).** `screensaver-clocks-release-lavahalo1-fb8ec85dc.apk` is 33&nbsp;892&nbsp;633 bytes, sha256 `4e8bc7f6…316d9a`. It is `loadingart1-fb8ec85dc` with only `classes.dex` replaced; there was no `numerals1` pack when it was built. The dex comes from Gradle `:screensaver:mergeDexClocksRelease` and differs from the pack's only by the `LoadingIndicator` and `LoadingIndicator$Style` classes and the changed view. The APK was aligned and signed with the same debug key. `check-screensaver-apk-assets.py clocks` passes for it from a clean sparse worktree.
+**APK.** `screensaver-clocks-release-lavahalo1-fb8ec85dc.apk` is 33&nbsp;892&nbsp;633 bytes, sha256 `4e8bc7f6…316d9a`. It is `loadingart1-fb8ec85dc` with only `classes.dex` replaced; there was no `numerals1` pack when it was built. The dex comes from Gradle `:screensaver:mergeDexClocksRelease` and differs from the pack's only by the `LoadingIndicator` and `LoadingIndicator$Style` classes and the changed view. The APK was aligned and signed with the same debug key. `check-screensaver-apk-assets.py clocks` passes for it from a clean sparse worktree.
 
 **Tests.**
 - `task test-screensaver-loading-state` now also runs `LoadingIndicatorTest`: the style of each level, and the colour maths.
@@ -593,3 +593,33 @@ These are the same as without the halo, which stops below the title. The minimum
   - that the lava branch returns before Gompa's flags;
   - that no paint shadow layer is used;
   - that the mock renders a lava-coloured crack and no tan bar.
+
+**Deployed (2026‑12‑11).** `lavahalo1` (sha256 `4e8bc7f6…316d9a`) was staged once and installed with `screensaver-install`; each install job's verify-launch step confirmed that digest on the device. Commit `53803c92a` was already on origin (another agent pushed on top of it at 10:58).
+
+| Device | Install | Launch check | Loading overlay | Settings |
+|---|---|---|---|---|
+| cast1 `chromecast-test-01` | `J‑431cf125939f` | check `J‑1f98fbb52f1b` with `LEVEL=iceland_cuckoo_village` | captured during load (crust, ember halo, title) | same as before (`J‑75075d2b0aa8` / `J‑5cc014450cbc`) |
+| tablet `tablet-lenovo-tab-p11-pro-19a57145` | `J‑d59d44e31c2c` | `screensaver-show` `J‑7f1760b8a1c9` | captured during load | identical before and after (`J‑43c1b412e28b` / `J‑0f1501d62b7a`) |
+| Pixel `phone-pixel-8-pro` | `J‑265687bd7382` | `screensaver-show` `J‑559ab69c1bda` | captured during load; the scene loaded at 112&nbsp;fps (`J‑953e58d47531`) | same choices (`J‑f5c659226517` / `J‑b762bf5f6308`) |
+
+- **Pixel settings.** `clock = random` and `change_after_minutes = 1` are kept. Its roster grew from 18 to 19 levels because this APK is newer than the one it had. The new per-level fields are at their defaults.
+- **Not reached.** `chromecast-test-02` is in a personal pause and was left alone. The kitchen Nest Hub is cast-only.
+
+cast1 logcat (`J‑1f98fbb52f1b`):
+
+```text
+11:08:03.630 I wf_dream: loading: start level=18 generation=1
+11:08:03.735 I WFLoading: artwork drawn uptime-ms=289069578
+11:08:15.204 I wf_dream: loading: progress generation=1 assets=0/7
+11:08:15.256 I wf_dream: loading: progress generation=1 assets=7/7
+11:08:15.641 I wf_dream: loading: presented generation=1
+11:08:15.647 I WFLoading: completed indicator drawn; draws=177 draw-fps=14.858966
+```
+
+The overlay drew at 14.9 view draws per second, against 15.3 with the plain bar (`J‑95888f8f6e8f`), so the halo costs almost nothing.
+
+Every capture shows the unknown phase: the dotted crust with the small ember halo at the left end, as in the indeterminate mock. On cast1 the lit crack exists only for the 0.4&nbsp;s between the first asset count and the presented frame, too short for the capture tool, so the lit states are shown only by the mocks above.
+
+[![cast1 during load](2026-12-02-icelandic-cuckoo-village/cast1/cast1-lavahalo-loading.png)](2026-12-02-icelandic-cuckoo-village/cast1/cast1-lavahalo-loading.png)
+[![tablet during load](2026-12-02-icelandic-cuckoo-village/cast1/tablet-lavahalo-loading.png)](2026-12-02-icelandic-cuckoo-village/cast1/tablet-lavahalo-loading.png)
+[![Pixel during load](2026-12-02-icelandic-cuckoo-village/cast1/pixel-lavahalo-loading.png)](2026-12-02-icelandic-cuckoo-village/cast1/pixel-lavahalo-loading.png)
