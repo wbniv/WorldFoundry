@@ -26,7 +26,7 @@ Discus already had its type; the audit's `director MISSING` is fixed honestly by
 
 ### What Speed means
 
-Speed scales the tank's **script time**: Slow, Normal and Fast are 0.5, 1 and 2 times the authored speed, the ratios Sea Stars uses. Every one of these tanks keeps time through a single word (`fish-dt`, `sh-dt@`, `tk-dt@`) that reads `INDEXOF_DELTA_TIME`; its clamp stays as it is and the result is multiplied by the speed factor. Because the engine moves the Player from the velocity the script writes, the velocity is scaled at that one boundary too: multiplied on every write of `X/Y/ZSPEED`, divided on every read back. Together the two make an exact time warp of what the scripts drive (a body at speed *v* for script time *F·dt* covers what *F·v* covers in real time *dt*). Two kinds of `INDEXOF_DELTA_TIME` read are left on real time on purpose: the stall checks (`… .2 >`, a frame gap means the controller was paused), and the Dream drivers' rest pauses. At Normal the factor is exactly 1, so every value is bit-identical to today.
+Speed scales the tank's **script time**: Slow, Normal and Fast are 0.5, 1 and 2 times the authored speed, the ratios Sea Stars uses. Every one of these tanks keeps time through a single word (`fish-dt`, `sh-dt@`, `tk-dt@`) that reads `INDEXOF_DELTA_TIME`; its clamp stays as it is and the result is multiplied by the speed factor. Because the engine moves the Player from the velocity the script writes, the velocity is scaled at that one boundary too: multiplied on every write of `X/Y/ZSPEED`, divided on every read back. Together the two make an exact time warp of what the scripts drive (a body at speed *v* for script time *F·dt* covers what *F·v* covers in real time *dt*). Two kinds of `INDEXOF_DELTA_TIME` read are left on real time on purpose: the stall checks (`… .2 >`, a frame gap means the controller was paused), and the Dream drivers' rest pauses. At Normal the factor is exactly 1, so every value is bit-identical to today. The engine also clips a body's speed at its Max Air and Max Ground Speed, so those caps are doubled for Fast, except in Tiger Barbs: there the player's dart already touches the cap at Normal (the engine clips it), and doubling the cap moved the player 29 µm after the dart in the desktop check, while the old cap left the run identical to HEAD. Tiger Barbs keeps its cap, so at Fast its dart is clipped to it (`KEEP_CAPS` in `tank_settings.py`).
 
 The Director polls the holder every frame (`property@`, one syscall) and writes the factor to one level-global cell; the Player reads that cell, where 0 (before the first poll) means 1.
 
@@ -75,8 +75,75 @@ The visible surface is the engine's generic hold-A form, which lists a holder's 
 ## Verification
 
 1. `python3 scripts/audit-level-settings.py --roster aquarium`: the `type`, `fields`, `level`, `director` and `test` columns read `yes` for the seven tanks (`phone` is the separate phone-assets item).
+
+    ```
+    aquarium                   ClownfishSettings      yes      yes      yes      yes      MISSING  yes      hold A
+    aquarium_blue_shrimp       BlueShrimpSettings     yes      yes      yes      yes      MISSING  yes      hold A
+    aquarium_betta             BettaSettings          yes      yes      yes      yes      MISSING  yes      hold A
+    aquarium_lionfish          LionfishSettings       yes      yes      yes      yes      MISSING  yes      hold A
+    aquarium_arowana           ArowanaSettings        yes      yes      yes      yes      MISSING  yes      hold A
+    aquarium_tiger_barbs       TigerBarbsSettings     yes      yes      yes      yes      MISSING  yes      hold A
+    aquarium_discus            DiscusSettings         yes      yes      yes      yes      MISSING  yes      hold A
+    ```
+    Before this change the seven read `director MISSING` and six of them held `LevelSettings`. **PASS** (2026‑12‑11; `phone` is the separate item).
 2. `scripts/in-linux-container.sh python3 -m pytest -q tests/test_aquarium_tank_settings.py`: fields, ranges, defaults and live flags per type; registry append order; trivial holders; `.oad` equals a fresh `oas2oad`; each level holds one holder whose actor index and field indices match what its director reads.
+
+    ```
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_aquarium_tank_settings.py tests/test_aquarium_tank_settings_levels.py
+    50 passed in 6.82s
+    ```
+    The level checks are in `tests/test_aquarium_tank_settings_levels.py`. Related suites (`tests/test_aquarium_*.py`, global level settings, registry, tank dependencies, lionfish feeding): `6 failed, 428 passed, 10 skipped, 11 xfailed`; the six failures also fail at the base commit and are not this change (Balcony's "Off|On", the audit fixture's Mipmapping, four that need the generated screensaver levels). **PASS**
 3. `scripts/in-linux-container.sh python3 tests/verify_aquarium_tank_settings_forth.py`: each tank's exported Director and Player load in the real zForth VM with `: property@ 178 sys ;`; Speed absent, Slow, Normal and Fast give factors 1, 0.5, 1 and 2, the time words return `dt × factor`, a Player tick writes velocities in that ratio, and Population parks exactly the residents beyond the count.
+
+    ```
+    $ scripts/in-linux-container.sh python3 tests/verify_aquarium_tank_settings_forth.py --against-dir /build/before
+    aquarium: ok (holder ClownfishSettings actor 33; fields Speed 129)
+    aquarium_blue_shrimp: ok (holder BlueShrimpSettings actor 160; fields Speed 129, Population 130)
+    aquarium_betta: ok (holder BettaSettings actor 33; fields Speed 129)
+    aquarium_lionfish: ok (holder LionfishSettings actor 32; fields Speed 129)
+    aquarium_arowana: ok (holder ArowanaSettings actor 33; fields Speed 129)
+    aquarium_tiger_barbs: ok (holder TigerBarbsSettings actor 70; fields Speed 129, Population 130)
+    aquarium_discus: ok (holder DiscusSettings actor 50; fields Speed 130)
+      aquarium_tiger_barbs Director: 0 frames moving, 16227 actor and deform writes compared
+      ...
+    7 tanks; 0 failures
+    ```
+    `--against-dir` holds HEAD's seven `.lev` (the container has no `.git`): with no holder answering, every actor write and every mailbox of the new scripts equals HEAD's for 24 frames with input. **PASS**
 4. Desktop engine, linux-test container, Xvfb: each touched tank before (HEAD) and after, at defaults, the same frame: identical. Then Slow and Fast (and Population 0 and the maximum) visibly change the running tank.
+
+    Traces are keyed by the simulated frame; `scripts/aquarium-settings-capture.py` waits for the engine to take each input before stepping (two HEAD runs of Clownfish and Discus: identical traces and shots). Player position, HEAD level against this change's, defaults (frames compared, first, worst difference, first differing frame), then the shots with the framerate overlay masked (its number is real time):
+    ```
+    aquarium (158, 3, 0.0, None            aquarium_blue_shrimp (158, 3, 0.0, None
+    aquarium_betta (158, 3, 0.0, None      aquarium_lionfish (158, 3, 0.0, None
+    aquarium_arowana (155, 6, 0.0, None    aquarium_tiger_barbs (159, 2, 0.0, None
+    aquarium_discus (159, 2, 0.0, None
+    every tank, frames 60 and 160: 0.00% pixels differ, bbox None
+    except aquarium_lionfish: 12 and 4 pixels (max 21/255) inside the fish
+    ```
+    The Lionfish pixels come from the rebuild's re-cooked atlas, not from the settings: since `b7ebf8f5d` a one-room level cooks into the perm page, so its `Perm.tga` went from 512×256 to 512×272 and `Room0.tga` became an empty page. The first run doubled every player's speed cap; Tiger Barbs then drifted 29 µm after the dart, and a build with its old cap matched HEAD exactly, so Tiger Barbs keeps its cap (Design).
+
+    Speed, path of the player over frames 10–50 (held right), Slow, Normal, Fast:
+    ```
+    aquarium             2.66  5.83  7.10   (10-22, before the wall: 0.74 1.48 3.55)
+    aquarium_blue_shrimp 0.66  1.46  3.07
+    aquarium_betta       0.68  1.53  3.23
+    aquarium_lionfish    0.68  1.53  3.23
+    aquarium_arowana     2.19  4.98 10.58
+    aquarium_tiger_barbs 1.57  3.44  6.37   (10-22: 0.44 0.87 1.80)
+    aquarium_discus      1.01  2.21  4.71
+    speed cell at Slow / Fast: 0.5 / 2.0 in every tank
+    ```
+    Population (cell 10 and 0 for Tiger Barbs, 5 and 0 for Blue Shrimp) leaves that many residents: [![Tiger Barbs 49 and 10, Blue Shrimp 23 and 5](2026-12-11-aquarium-tank-settings/population-compare.png)](2026-12-11-aquarium-tank-settings/population-compare.png). **PASS**
 5. `bash scripts/aquarium-levels.sh regenerate` on HEAD first: record which tanks' committed outputs drift without any change of ours; commit rebuilt bytes only for the tanks this change touches.
+
+    Run once in the worktree with this change (2026‑12‑11, public Blender image). All five tanks this change does not touch came out different from their committed files, with no edit of ours in them:
+    ```
+    aquarium_jellyfish   .lvl 64124 -> 65620, Room0.tga 146 -> 18, both .iff
+    aquarium_plants      .lev gains "Show framerate 1" (its generator sets it; the committed .lev was stale), .lvl, Perm/Room0 .ruv/.tga, both .iff
+    aquarium_sea_stars   .lvl 68340 -> 69836, Room0.tga 524306 -> 18, Perm.ruv/Room0.ruv 60 -> 108, .iff.txt +4 lines, both .iff
+    aquarium_thai_reef   .lvl 73320 -> 74816, .ruv, Room0.tga, .iff.txt, seven reef_*.iff meshes (Anime the same)
+    ```
+    Every `.lvl` grew by 1496 bytes (probably the global settings added since, such as Mipmapping); the empty `Room0.tga` is `b7ebf8f5d` (a one-room level cooks into the perm page). Those five tanks keep their committed bytes: they were restored before both bundles were packed, and the menu bundle holds HEAD's bytes of each. The seven touched tanks are committed with the drift (decided 2026‑12‑11). Tracing it is the TODO item "The committed Clocks levels no longer match what their sources build". **PASS** (drift recorded, nothing committed for the untouched tanks)
 6. Device check (hold OK one second, expect the form): pending the phone-asset item; no device is used in this change.
+
+    Not run: pending the phone-asset item, as planned.

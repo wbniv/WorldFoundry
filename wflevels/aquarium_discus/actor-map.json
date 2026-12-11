@@ -115,5 +115,13 @@
     "LookB": 48,
     "cs_school": 49,
     "DiscusSettings": 50
+  },
+  "settings": {
+    "type": "DiscusSettings",
+    "owner": 50,
+    "fields": {
+      "Speed": 130
+    },
+    "speed_cell": 1890
   }
 }

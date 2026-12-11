@@ -200,6 +200,21 @@ Single-level apps (Seahorse Grid, the Planted Tank app) are not part of this mec
 
 Minute Machine's object is still the Tide Harbour plan's Phase 2b.
 
+**The Aquarium tanks' settings (2026‑12‑11).** Every tank now has its own holder. Fields were kept only where a running script changes something the player sees ([plan, Step 0](../plans/2026-12-11-aquarium-tank-settings.md#step-0-which-fields-can-really-be-wired)):
+
+| Tank | Holder | Fields (besides Show framerate) |
+|---|---|---|
+| Clownfish | `ClownfishSettings` | Speed |
+| Blue Shrimp | `BlueShrimpSettings` | Speed, Population 0–23 |
+| Betta | `BettaSettings` | Speed |
+| Lionfish | `LionfishSettings` | Speed |
+| Arowana | `ArowanaSettings` | Speed |
+| Tiger Barbs | `TigerBarbsSettings` | Speed, Population 0–49 |
+| Discus | `DiscusSettings` | Palette, Speed |
+| Sea Stars, Planted Tank, Jellyfish, Thai Reef (both) | their own, unchanged | |
+
+Speed (Slow, Normal, Fast) scales the tank's script time and the player's velocity by 0.5, 1 and 2 (the player's speed caps double too, except in Tiger Barbs, whose dart already touches its cap, so a Fast dart is clipped there); Population parks the residents beyond the count (hidden, skipped by every loop that moves them). No tank has a caustics layer, so none offers Caustics; Arowana, Betta and Lionfish have fixed layouts, so none offers Seed; no tank offers Seasonal events until one has a researched, cited event. The seven generators share `wflevels/aquarium_tanks/tank_settings.py`, which places the holder and rewrites the assembled scripts; `tests/verify_aquarium_tank_settings_forth.py` runs every tank's scripts in the real VM. The phone assets for these holders are the separate "Phone settings assets" item, so on a device the fields are reached by hold A until then.
+
 Adding a type touches engine registration and its small settings-holder actor. Will pre-approved those routine changes for settings objects in new levels on 2026‑11‑23: add the level's OAS/OAD, holder class and object-registry entries needed to expose its settings. Other engine changes still require discussion and explicit permission under `AGENTS.md`.
 
 ### The settings every level offers (Show framerate)

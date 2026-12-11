@@ -154,6 +154,17 @@
     "AmbientLight": 67,
     "LookB": 68,
     "cs_school": 69,
-    "LevelSettings": 70
+    "TigerBarbsSettings": 70
+  },
+  "settings": {
+    "type": "TigerBarbsSettings",
+    "owner": 70,
+    "fields": {
+      "Speed": 129,
+      "Population": 130
+    },
+    "speed_cell": 1890,
+    "population_cell": 1891,
+    "population_max": 49
   }
 }

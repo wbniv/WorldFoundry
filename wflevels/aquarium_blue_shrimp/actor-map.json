@@ -159,7 +159,18 @@
     "AmbientLight": 157,
     "LookClose": 158,
     "cs_grazing": 159,
-    "LevelSettings": 160
+    "BlueShrimpSettings": 160
+  },
+  "settings": {
+    "type": "BlueShrimpSettings",
+    "owner": 160,
+    "fields": {
+      "Speed": 129,
+      "Population": 130
+    },
+    "speed_cell": 1890,
+    "population_cell": 1891,
+    "population_max": 23
   },
   "count": 24,
   "profile": "keyboard",

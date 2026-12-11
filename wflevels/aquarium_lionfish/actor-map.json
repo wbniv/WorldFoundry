@@ -1,5 +1,13 @@
 {
   "level": "aquarium_lionfish",
+  "settings": {
+    "type": "LionfishSettings",
+    "owner": 32,
+    "fields": {
+      "Speed": 129
+    },
+    "speed_cell": 1890
+  },
   "title": "Lionfish",
   "kind": "lionfish",
   "count": 2,
@@ -36,7 +44,7 @@
     "AmbientLight": 29,
     "LookClose": 30,
     "cs_close": 31,
-    "LevelSettings": 32
+    "LionfishSettings": 32
   },
   "mailboxes": {
     "init": 600,

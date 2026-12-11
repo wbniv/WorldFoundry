@@ -19,6 +19,8 @@ OUT = Path(os.environ.get('SHRIMP_OUT_DIR', str(HERE)))
 OUT.mkdir(parents=True, exist_ok=True)
 REPO = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE.parent / 'aquarium_tanks'))
+import tank_settings
 import constants as C
 from geometry import Mesh, PALETTE, PARTS, OFFSETS, shrimp_meshes
 
@@ -293,14 +295,10 @@ room = bpy.data.objects['Room']
 room.location = (0,0,0)
 box_fields(room, (-25,-30,-6,25,10,18))
 
-settings = bpy.data.objects.new('LevelSettings', None)
-bpy.context.scene.collection.objects.link(settings)
-settings['wf_schema_path'] = str(REPO / 'wfsource/source/oas/levelsettings.oad')
-settings['wf_Model Type'] = 'None'
-settings['wf_Mobility'] = 'Anchored'
-settings['wf_Mass'] = 0.0
-settings['wf_Show framerate'] = 1
-box_fields(settings, (-.1, -.1, -.1, .1, .1, .1))
+# The tank's own holder: Speed and Population (docs/plans/2026-12-11-aquarium-tank-settings.md).
+assert len(ROWS) == tank_settings.TANKS[C.LEVEL][2], 'Population counts the residents the level places'
+settings = tank_settings.place(bpy, REPO, C.LEVEL)
+tank_settings.raise_speed_caps(player, C.LEVEL)
 
 objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices = {o.name:i+1 for i,o in enumerate(objects)}
@@ -368,8 +366,10 @@ suffix = suffix.replace(': sh-route\n', resident_helper+': sh-route\n')
 script = header+prefix+pose_helpers+': sh-pose\n'+suffix.replace(': sh-director-tick\n', setup+': sh-director-tick\n')
 player['wf_Script'] = header+prefix[:prefix.index(': sh-place')]+ '\nsh-player-tick\n'
 bpy.data.objects['Director']['wf_Script'] = script+'\nsh-director-tick\n'
+settings_read = tank_settings.apply(REPO, C.LEVEL, indices[tank_settings.type_name(C.LEVEL)], player,
+                                    bpy.data.objects['Director'])
 
-(OUT/'actor-map.json').write_text(json.dumps(dict(indices=indices,count=COUNT,profile=PROFILE,
+(OUT/'actor-map.json').write_text(json.dumps(dict(indices=indices,**tank_settings.actor_map(C.LEVEL,indices,settings_read),count=COUNT,profile=PROFILE,
                                                    rows=ROWS,mailboxes=C.MAILBOX,
                                                    morphs=['blue-jelly' if k%2==0 else 'blue-dream' for k in range(COUNT)]),indent=2)+'\n')
 print(f'{TAG} {COUNT} shrimp, {len(objects)} actors; profile={PROFILE}')

@@ -53,6 +53,8 @@ import bpy
 SCRIPT_DIR    = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 import aquarium_constants as C                                     # noqa: E402
+sys.path.insert(1, os.path.join(os.path.dirname(SCRIPT_DIR), 'aquarium_tanks'))
+import tank_settings                                               # noqa: E402
 import clownfish as CF                                             # noqa: E402  the canonical fish
 
 REPO          = os.path.normpath(os.path.join(SCRIPT_DIR, '..', '..'))
@@ -860,7 +862,12 @@ if PLAYER_SCHOOL:
     # Freshwater school: remove marine habitat before computing actor indices.
     for name in ['rock', 'anemone', *clump_objs]:
         bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
-if TANK == 'discus':
+if LEVEL_NAME in tank_settings.TANKS:
+    # The tank's own holder: Speed, plus Population (Tiger Barbs) or Palette (Discus)
+    # (docs/plans/2026-12-11-aquarium-tank-settings.md).
+    settings = tank_settings.place(bpy, REPO, LEVEL_NAME, director.location)
+    tank_settings.raise_speed_caps(player, LEVEL_NAME)
+elif TANK == 'discus':
     settings = bpy.data.objects.new('DiscusSettings', None)
     scene.collection.objects.link(settings)
     settings['wf_schema_path'] = os.path.join(REPO, 'wfsource/source/oas/discussettings.oad')
@@ -1051,6 +1058,8 @@ if BARBS or not SCHOOL_N:
         obj['wf_Script'] = obj['wf_Script'].replace(': fish-off 1016 read-mailbox ;', ': fish-off 0 ;').replace(
             ': fish-dt INDEXOF_DELTA_TIME read-mailbox 1037 read-mailbox 1 + * ;',
             ': fish-dt INDEXOF_DELTA_TIME read-mailbox ;')
+settings_read = (tank_settings.apply(REPO, LEVEL_NAME, idx[tank_settings.type_name(LEVEL_NAME)], player, director)
+                 if LEVEL_NAME in tank_settings.TANKS else None)
 
 print(f'{TAG} WORLD_SCALE={S} profile={PROFILE} fish {FISH.length_m:.3f} m spawn '
       f'{tuple(round(v, 3) for v in player.location)} V={V:.4f} dart {C.DART_SPEED:.3f} m/s × {C.DART_TIME:g} s '
@@ -1091,7 +1100,8 @@ if PLAYER_SCHOOL:
     mapping = {'title':getattr(SP, 'TITLE', 'Tiger Barbs'),'fish_count':SCHOOL_N+1,'resident_count':SCHOOL_N,
                'player_length_m':SP.LENGTH_M,'resident_lengths_m':[SP.school_length(k) for k in range(1,SCHOOL_N+1)],
                'mailboxes':SP.mailbox_ranges(SCHOOL_N),
-               'indices':{o.name:i+ACTOR_IDX_BIAS for i,o in enumerate(wf_objects)}}
+               'indices':{o.name:i+ACTOR_IDX_BIAS for i,o in enumerate(wf_objects)},
+               **tank_settings.actor_map(LEVEL_NAME, idx, settings_read)}
     with open(os.path.join(OUT_DIR,'actor-map.json'),'w') as f:
         json.dump(mapping,f,indent=2);f.write('\n')
 print(f'{TAG} exporting {os.path.relpath(OUT_LEV, REPO)}')

@@ -135,7 +135,10 @@ def test_texture_fits_the_page_and_the_app_slot():
     assert page(HERE, 'PAGEX') <= int(slot['slot-width']) and page(HERE, 'PAGEY') <= int(slot['slot-height'])
     assert Image.open(HERE / 'discus-index-rgb555.png').size == (DS.TEXTURE_SIZE, DS.TEXTURE_SIZE)
     for name, keys in (('Room0.tga', ('PAGEX', 'PAGEY')), ('Perm.tga', ('PERMPAGEX', 'PERMPAGEY'))):
-        w, h = Image.open(HERE / name).size
+        # Width and height from the TGA header: since b7ebf8f5d a one-room level cooks into the perm page and
+        # Room0.tga is an empty 0x0 page (18 bytes), which PIL cannot open but which fits any slot.
+        header = (HERE / name).read_bytes()[:18]
+        w, h = int.from_bytes(header[12:14], 'little'), int.from_bytes(header[14:16], 'little')
         assert w <= page(HERE, keys[0]) and h <= page(HERE, keys[1]), name
 
 

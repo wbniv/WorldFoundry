@@ -95,6 +95,8 @@ def local_python_dependencies(directory: Path, entrypoints: tuple[str, ...], gen
                     pass  # The shared tank scanner already tracks mesh.py.
                 elif module in {"mesh", "reef"} and directory.name == "aquarium_sea_stars":
                     pass  # Explicit shared source inputs in dependencies().
+                elif module == "tank_settings" and directory.name in {"aquarium_arowana", "aquarium_blue_shrimp"}:
+                    pass  # Listed for every SETTINGS_TANKS tank by dependencies().
                 elif module not in {"addon_utils", "bmesh", "bpy", "mathutils", "wf_blender"} and module not in sys.stdlib_module_names:
                     raise ValueError(f"{path}: import of {module!r} is not audited")
             if (isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute)
@@ -268,6 +270,8 @@ def aquarium_family_dependencies(tank: str, levels: Path) -> list[Path]:
                 if found is not None:
                     result.add(found)
                     pending.append(found)
+                elif module == "tank_settings":
+                    pass  # Listed for every SETTINGS_TANKS tank by dependencies().
                 elif module not in external and module not in sys.stdlib_module_names:
                     raise ValueError(f"{path}: import of {module!r} is not audited")
             if (isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute)
@@ -287,7 +291,20 @@ def aquarium_family_dependencies(tank: str, levels: Path) -> list[Path]:
     return sorted(result)
 
 
+# The seven tanks whose generators place their own settings holder through one shared helper
+# (docs/plans/2026-12-11-aquarium-tank-settings.md); the holder's .oad is traced by --trace-schemas.
+SETTINGS_TANKS = {"aquarium", "aquarium_blue_shrimp", "aquarium_betta", "aquarium_lionfish",
+                  "aquarium_arowana", "aquarium_tiger_barbs", "aquarium_discus"}
+
+
 def dependencies(tank: str, common: Path = COMMON) -> list[Path]:
+    found = _dependencies(tank, common)
+    if tank in SETTINGS_TANKS:
+        found = sorted(set(found) | {common / "tank_settings.py"})
+    return found
+
+
+def _dependencies(tank: str, common: Path = COMMON) -> list[Path]:
     if tank in {"aquarium", "aquarium_tiger_barbs", "aquarium_discus"}:
         return aquarium_family_dependencies(tank, common.parent)
     if tank == "aquarium_blue_shrimp":

@@ -16,6 +16,7 @@ REPO=HERE.parent.parent
 sys.path.insert(0,str(COMMON))
 from mesh import Mesh
 import arowana
+import tank_settings
 LEVEL='aquarium_arowana'
 spec=importlib.util.spec_from_file_location('tank_config',HERE/'config.py')
 C=importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
@@ -194,20 +195,17 @@ cam['wf_FoggingColor']=0x102b40;cam['wf_FoggingStartDistance']=9;cam['wf_Fogging
 bpy.data.objects['Matte']['wf_Matte Type']='Color';bpy.data.objects['Matte']['wf_Background Color']=0x09141e
 room=bpy.data.objects['Room'];room.location=(0,0,0);box_fields(room,(-60,-70,-6,60,30,40) if C.KIND=='arowana' else (-25,-30,-6,25,10,18))
 
-settings=bpy.data.objects.new('LevelSettings',None)
-bpy.context.scene.collection.objects.link(settings)
-settings['wf_schema_path']=str(OAD/'levelsettings.oad')
-settings['wf_Model Type']='None'
-settings['wf_Mobility']='Anchored'
-settings['wf_Mass']=0.0
-box_fields(settings,(-.1,-.1,-.1,.1,.1,.1))
+# The tank's own holder (Speed; docs/plans/2026-12-11-aquarium-tank-settings.md).
+settings=tank_settings.place(bpy,REPO,LEVEL)
+tank_settings.raise_speed_caps(player, LEVEL)
 
 objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices={o.name:i+1 for i,o in enumerate(objects)}
 player['wf_Script'],bpy.data.objects['Director']['wf_Script'],ar_values=arowana.scripts(
     indices,[m.name for m in meshes],offsets,PROFILE,C)
 mailboxes={n:v for n,v in ar_values.items() if 700<=v<800}
-(HERE/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,title=C.TITLE,kind=C.KIND,count=COUNT,
+settings_read=tank_settings.apply(REPO,LEVEL,indices[tank_settings.type_name(LEVEL)],player,bpy.data.objects['Director'])
+(HERE/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,**tank_settings.actor_map(LEVEL,indices,settings_read),title=C.TITLE,kind=C.KIND,count=COUNT,
     profile=PROFILE,indices=indices,mailboxes=mailboxes,parts=[m.name for m in meshes],offsets=offsets,
     animal=C.KIND,spawn=C.SPAWN,bottom=C.BOTTOM,top=C.TOP,limits=[LIMIT_X,LIMIT_Y],rows=ROWS,
     betta_fins=None,feeding=None),indent=2)+'\n')

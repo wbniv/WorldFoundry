@@ -207,7 +207,7 @@ def test_director_runs_the_rig_then_the_camera_with_the_right_indices(objs):
 
 
 def test_clownfish_tank_has_no_school_actors_or_mailbox_reads(objs):
-    assert len(objs)==33 and objs[-1]['name']=='LevelSettings'   # levcomp's default holder (561119f5b), appended last
+    assert len(objs)==33 and objs[-1]['name']=='ClownfishSettings'   # the tank's holder, appended last (docs/plans/2026-12-11-aquarium-tank-settings.md)
     assert not any(o['name'].startswith('tiger-barb') for o in objs)
     for name in ('Director','Player'):
         script=by_name(objs,name)['script']
@@ -282,10 +282,11 @@ def test_the_script_is_the_only_motor_and_writes_velocity_only_along_the_facing(
     assert writers == ['aq-swim-write'], writers
     # aq-no-kick writes the speed mailbox it is handed (from the stack) back to the script's own
     # value from the last tick (fish@), never a new speed
-    assert re.search(r'if fish@ swap write-mailbox else 2drop then', words['aq-no-kick'])
-    assert re.search(r'aq-fx@ \*\s+INDEXOF_XSPEED write-mailbox', words['aq-swim-write'])
-    assert re.search(r'aq-fy@ \*\s+INDEXOF_YSPEED write-mailbox', words['aq-swim-write'])
-    assert re.search(r'aq-fz@ \*\s+INDEXOF_ZSPEED write-mailbox', words['aq-swim-write'])
+    # (the Speed factor scales the engine side of every speed: docs/plans/2026-12-11-aquarium-tank-settings.md)
+    assert re.search(r'if fish@ (ts-speedf \* )?swap write-mailbox else 2drop then', words['aq-no-kick'])
+    assert re.search(r'aq-fx@ \*\s+(ts-speedf \*\s+)?INDEXOF_XSPEED write-mailbox', words['aq-swim-write'])
+    assert re.search(r'aq-fy@ \*\s+(ts-speedf \*\s+)?INDEXOF_YSPEED write-mailbox', words['aq-swim-write'])
+    assert re.search(r'aq-fz@ \*\s+(ts-speedf \*\s+)?INDEXOF_ZSPEED write-mailbox', words['aq-swim-write'])
     assert not re.search(r'INDEXOF_ROTATION_[ABC]\s+write-mailbox', script), 'nobody writes the Player\'s rotation'
 
 

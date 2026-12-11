@@ -1,5 +1,13 @@
 {
   "level": "aquarium_arowana",
+  "settings": {
+    "type": "ArowanaSettings",
+    "owner": 33,
+    "fields": {
+      "Speed": 129
+    },
+    "speed_cell": 1890
+  },
   "title": "Asian Arowana",
   "kind": "arowana",
   "count": 1,
@@ -37,7 +45,7 @@
     "AmbientLight": 30,
     "LookClose": 31,
     "cs_close": 32,
-    "LevelSettings": 33
+    "ArowanaSettings": 33
   },
   "mailboxes": {
     "aq-prev": 700,

@@ -19,6 +19,7 @@ import species
 from models import COLORS as ANIMAL_COLORS, JELLY_OPACITY, jelly, models
 from urchin import COLORS as URCHIN_COLORS, TEXTURE as URCHIN_TEXTURE, urchin, tube_foot, spine_specs, spine_mesh, PIVOT_SPINES, write_texture as write_urchin_texture
 import goby
+import tank_settings
 import seahorse
 from planting import COLORS as PLANT_COLORS, planting
 from temple import COLORS as TEMPLE_COLORS, pavilion
@@ -414,7 +415,12 @@ if C.KIND in ('plants','jellyfish'):
     normalized=json.loads(subprocess.check_output([str(REPO/'wftools/wf_attr_edit/target/release/catalog'),settings['wf_schema_path']],text=True))
     settings_fields={field['key']:field['index'] for field in normalized['fields'] if field['width']}
 
-if C.KIND in ('betta','lionfish','arowana'):
+# Betta and Lionfish carry their own holder (Speed; docs/plans/2026-12-11-aquarium-tank-settings.md).
+TANK_SETTINGS=LEVEL in tank_settings.TANKS
+if TANK_SETTINGS:
+    settings=tank_settings.place(bpy,REPO,LEVEL)
+    tank_settings.raise_speed_caps(player, LEVEL)
+elif C.KIND in ('betta','lionfish','arowana'):
     settings=bpy.data.objects.new('LevelSettings',None)
     bpy.context.scene.collection.objects.link(settings)
     settings['wf_schema_path']=str(REPO/'wfsource/source/oas'/'levelsettings.oad')
@@ -615,7 +621,9 @@ bpy.data.objects['Director']['wf_Script']=header+core+pose+setup+feeding+tick+'\
 if C.KIND=='arowana':
     player['wf_Script'],bpy.data.objects['Director']['wf_Script'],ar_values=arowana.scripts(indices,[m.name for m in meshes],offsets,PROFILE,C)
     mailboxes={n:v for n,v in ar_values.items() if 700<=v<800}
-(OUT/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,title=C.TITLE,kind=C.KIND,count=COUNT,
+settings_read=(tank_settings.apply(REPO,LEVEL,indices[tank_settings.type_name(LEVEL)],player,bpy.data.objects['Director'])
+               if TANK_SETTINGS else None)
+(OUT/'actor-map.json').write_text(json.dumps(dict(level=LEVEL,**tank_settings.actor_map(LEVEL,indices,settings_read),title=C.TITLE,kind=C.KIND,count=COUNT,
     profile=PROFILE,indices=indices,mailboxes=mailboxes,parts=[m.name for m in meshes],offsets=offsets,
     urchin_contacts=(dict(phase=3,scratch=[800,839],slots=[840,967],stride=16,distance_scale=1024,feet=[dict(actor=indices[obj.name],slot=k,offset=list(offset),support_limit=.017+.0014*k) for k,(obj,offset) in enumerate(urchin_feet)]) if C.KIND=='plants' and ANIMALS else None),
     urchin_spines=(dict(slots=[1000,1095],stride=12,scratch=[1100,1111],spines=[dict(actor=indices[obj.name],slot=k,source_index=index,root=list(offset),rest=[rest_b,rest_c],wait=4.1+k*.41,sign=1 if k%2==0 else -1,length=spine_specs()[index]['length']) for k,(obj,index,offset,rest_b,rest_c) in enumerate(urchin_spines)]) if C.KIND=='plants' and ANIMALS else None),
