@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Yule Lads' Cove: 160 progress-bar variations</title>
+<title>Yule Lads' Cove: 180 progress-bar variations</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#12151b;--panel:#1b2029;--ink:#e8ecf2;--mute:#9aa3b2;--line:#2b3340}
@@ -42,8 +42,8 @@ canvas{display:block;width:100%;height:auto}
 .card p{margin:0;color:var(--mute);font-size:12.5px}
 .err{color:#ff8a8a}
 </style></head><body>
-<header><h1>Yule Lads' Cove: 160 progress-bar variations</h1>
-<p>Twenty variations on each of eight ideas from the first gallery: puffin in flight, pufflings to the sea, fishing boat, volcano glow, aurora ribbon, laufabrauð lace, Grýla's cauldron and the rune inscription. The slider and simulated load work as before (it stalls twice; <b>Hold progress</b> freezes the value so you can check the ambient motion). The puffin, puffling, boat and cauldron are drawn as shapes, not emoji; the runes are real Elder Futhark characters.</p></header>
+<header><h1>Yule Lads' Cove: 180 progress-bar variations</h1>
+<p>Twenty variations on each of eight ideas from the first gallery: puffin in flight, pufflings to the sea, fishing boat, volcano glow, aurora ribbon, laufabrauð lace, Grýla's cauldron and the rune inscription, plus a ninth set of twenty fishing boats where the water itself is the progress (no bar). The slider and simulated load work as before (it stalls twice; <b>Hold progress</b> freezes the value so you can check the ambient motion). The puffin, puffling, boat and cauldron are drawn as shapes, not emoji; the runes are real Elder Futhark characters.</p></header>
 <div class="bar">
 <button id="play" aria-pressed="true">Play simulated load</button>
 <label>Progress <input id="p" type="range" min="0" max="1000" value="0"><span id="pv" class="num">0%</span></label>
@@ -481,49 +481,244 @@ function cauldron(c, v, t, p) {
   if (!v.ring && !v.thirteen && !v.firebar) pbar(c, p, '#ffb25a');
 }
 
-// ------------------------------------------------------------------ 8 rune inscription
+// ------------------------------------------------------------------ 8 rune inscription (the runes ARE the progress; most have no separate bar)
+const RST = {
+  gold: { bg: 'dark', lit: '#e8c35a', dim: '#2a2d33', hi: '#3d4149', glow: '#e8c35a' },
+  stone: { bg: 'slate', lit: '#f1d98a', dim: '#3a4048', hi: '#4d5560', glow: '#f1d98a' },
+  ice: { bg: 'dark', lit: '#8fd8ff', dim: '#1f2a36', hi: '#2c3a4a', glow: '#5ac8ff' },
+  fire: { bg: 'dark', lit: '#ffa23a', dim: '#2e1d12', hi: '#3e2a1a', glow: '#ff6a1a' },
+  wood: { bg: 'sand', lit: '#2a1408', dim: '#b8955a', hi: '#d1b078', glow: '#ff7a2a' },
+  aurora: { bg: 'aurora', cyc: 1, dim: '#1d2a38', hi: '#2b3c50' },
+  sand: { bg: 'sand', lit: '#241608', dim: '#6a5a38', hi: '#86743f', glow: '#241608' },
+  night: { bg: 'night', lit: '#dfe8ff', dim: '#1f2740', hi: '#2c3658', glow: '#a9c4ff' },
+};
 const RS = [
-  ['Carved stone', 'Grey stone, runes light up in pale gold.', { bgk: 'slate', lit: '#f1d98a', dim: '#3a4048', hi: '#4a525c', glow: '#f1d98a' }],
-  ['Gold inlay', 'Gold runes on dark stone.', { bgk: 'dark', lit: '#e0b84e', dim: '#2a2d33', hi: '#3a3e46', glow: '#e0b84e' }],
-  ['Ice blue', 'Cold blue light.', { bgk: 'dark', lit: '#8fd8ff', dim: '#1f2a36', hi: '#2c3a4a', glow: '#5ac8ff' }],
-  ['Firelit', 'Flickering orange.', { bgk: 'dark', lit: '#ffa23a', dim: '#2e1d12', hi: '#3e2a1a', glow: '#ff6a1a', flick: 1 }],
-  ['Moss', 'Green growth over the stone.', { bgk: 'slate', lit: '#8ad46a', dim: '#2f3a2c', hi: '#3a4a36', glow: '#6fae45' }],
-  ['Wood-burned', 'Scorched into a plank.', { bgk: 'sand', lit: '#2a1408', dim: '#8a6a40', hi: '#a58250', glow: '#ff7a2a', plank: 1 }],
-  ['Aurora cycle', 'Each rune takes the next colour.', { bgk: 'aurora', cyc: 1, dim: '#1d2a38', hi: '#2b3c50' }],
-  ['Neon', 'Bright and glowing.', { bgk: 'dark', lit: '#ff5ad8', dim: '#2a1830', hi: '#3a2444', glow: '#ff5ad8' }],
-  ['Chalk on slate', 'Chalk white, slightly rough.', { bgk: 'slate', lit: '#f4f4ee', dim: '#454c55', hi: '#555d68', glow: '#ffffff', chalk: 1 }],
-  ['Verdigris copper', 'Copper going green.', { bgk: 'dark', lit: '#5fd1b0', dim: '#3a2a20', hi: '#4a362a', glow: '#5fd1b0' }],
-  ['Silver moon', 'Silver under moonlight.', { bgk: 'night', lit: '#dfe8ff', dim: '#1f2740', hi: '#2c3658', glow: '#a9c4ff' }],
-  ['Marquee', 'The row slides left; lit runes pass the mark.', { bgk: 'dark', lit: '#e0b84e', dim: '#2a2d33', hi: '#3a3e46', glow: '#e0b84e', marq: 1 }],
-  ['Rune ring', 'Twenty-four runes round a ring.', { bgk: 'dark', lit: '#e0b84e', dim: '#2a2d33', hi: '#3a3e46', glow: '#e0b84e', ring: 1 }],
-  ['Two rows', 'Twelve above, twelve below.', { bgk: 'dark', lit: '#e0b84e', dim: '#2a2d33', hi: '#3a3e46', glow: '#e0b84e', rows: 2 }],
-  ['Big rune and name', 'The current rune is large, with its name.', { bgk: 'dark', lit: '#f1d98a', dim: '#2a2d33', hi: '#3a3e46', glow: '#f1d98a', big: 1 }],
-  ['Younger Futhark', 'The sixteen later Norse runes.', { bgk: 'dark', lit: '#e0b84e', dim: '#2a2d33', hi: '#3a3e46', glow: '#e0b84e', young: 1 }],
-  ['Chisel sparks', 'A chisel carves each rune; sparks fly.', { bgk: 'slate', lit: '#f1d98a', dim: '#3a4048', hi: '#4a525c', glow: '#ffd23a', chisel: 1 }],
-  ['Bindrune pulse', 'The lit runes pulse together.', { bgk: 'dark', lit: '#8fd8ff', dim: '#1f2a36', hi: '#2c3a4a', glow: '#5ac8ff', pulse: 1 }],
-  ['Rune tiles', 'Each rune on a square tile.', { bgk: 'dark', lit: '#1a1204', dim: '#4a4f58', hi: '#5a606a', glow: '#e0b84e', tile: 1 }],
-  ['Embossed', 'Raised letters with a highlight.', { bgk: 'slate', lit: '#e8dcc0', dim: '#4a525c', hi: '#6a7480', glow: '#fff1b0', emboss: 1 }],
+  ['Gold inlay', 'Two rows of gold runes light in order. The runes are the only progress.', { lay: 'rows2', st: 'gold', fx: 'plain' }],
+  ['Carved stroke by stroke', 'Each rune is cut from the bottom up; the one being cut is half-formed.', { lay: 'rows2', st: 'stone', fx: 'carve' }],
+  ['Frost creeps', 'Frost spreads across each rune before it glows ice-blue.', { lay: 'rows2', st: 'ice', fx: 'frost' }],
+  ['Runes ignite', 'The active rune burns; finished runes glow like embers.', { lay: 'rows2', st: 'fire', fx: 'fire' }],
+  ['Rune ring', 'Twenty-four runes round an ellipse light clockwise; the current rune is large in the middle.', { lay: 'ring', st: 'gold', fx: 'plain', centre: 1 }],
+  ['Marquee', 'The row of runes slides past a fixed pointer; the ones behind it are lit.', { lay: 'marq', st: 'gold', fx: 'plain' }],
+  ['Rune staff', 'Runes burned along a wooden staff, like a Norse calendar staff.', { lay: 'stave', st: 'wood', fx: 'brand' }],
+  ['Bindrune build-up', 'Every lit rune is laid over the last in the middle, building one dense bindrune.', { lay: 'bind', st: 'gold', fx: 'plain' }],
+  ['Runes as vessels', 'The whole row fills together from the bottom, like cups of water.', { lay: 'rows2', st: 'ice', fx: 'fill' }],
+  ['Tiles flip', 'Blank tiles flip over to show their runes, one after another.', { lay: 'rows2', st: 'gold', fx: 'flip' }],
+  ['Magnifier', 'A brass lens travels along the row and enlarges the active rune.', { lay: 'row1', st: 'gold', fx: 'lens' }],
+  ['Aurora colours', 'Each rune takes the next colour as it lights.', { lay: 'rows2', st: 'aurora', fx: 'plain' }],
+  ['Sunk into stone', 'Unlit runes are engraved dark; lit ones are raised and bright.', { lay: 'rows2', st: 'stone', fx: 'sink' }],
+  ['Drawn in sand', 'A stylus draws each rune; sand grains fly up.', { lay: 'rows2', st: 'sand', fx: 'dust' }],
+  ['Sparks gather', 'Sparks converge on the active rune and settle into it.', { lay: 'rows2', st: 'fire', fx: 'sparks' }],
+  ['Comet', 'A bright comet runs along the row; runes it has passed stay lit.', { lay: 'row1', st: 'night', fx: 'comet' }],
+  ['Younger Futhark', 'The sixteen later Norse runes, large, in two rows.', { lay: 'rows2', st: 'gold', fx: 'plain', young: 1 }],
+  ['Constellation', 'Runes are stars; a line joins each to the next as it lights.', { lay: 'sky', st: 'night', fx: 'plain' }],
+  ['Big rune and name', 'The current rune is large with its name; the row behind is small.', { lay: 'big', st: 'gold', fx: 'plain' }],
+  ['Single rune and a line', 'One large rune at a time with its name and a thin underline: the one set that keeps a bar.', { lay: 'one', st: 'stone', fx: 'plain', bar: 1 }],
 ];
 function runes(c, v, t, p) {
-  bg(c, v.bgk, t); const R = v.young ? 'ᚠᚢᚦᚬᚱᚴᚼᚾᛁᛅᛋᛏᛒᛘᛚᛦ' : RUNES, NM = v.young ? YNAMES : RNAMES, N = R.length, cur = Math.min(N - 1, Math.floor(p * N)), done = p >= 1;
-  const litCol = i => v.cyc ? hsl(120 + i * 15 + t * 40, 85, 62) : v.lit;
-  const drawRune = (ch, x, y, size, lit, i) => {
-    c.font = (v.emboss || v.big ? 'bold ' : '') + size + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
-    if (v.emboss) { c.fillStyle = 'rgba(0,0,0,.55)'; c.fillText(ch, x + 1, y + 1.5); c.fillStyle = lit ? v.lit : v.dim; c.fillText(ch, x, y); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillText(ch, x - .7, y - .8); return; }
-    if (!lit) { c.fillStyle = v.hi; c.fillText(ch, x + .8, y + 1); c.fillStyle = v.dim; c.fillText(ch, x, y); return; }
-    const fl = v.flick ? .75 + .25 * Math.sin(t * 17 + i * 3) : v.pulse ? .7 + .3 * Math.sin(t * 4) : 1;
-    c.save(); c.globalAlpha = fl; c.shadowColor = v.glow || litCol(i); c.shadowBlur = v.chalk ? 0 : 8; c.fillStyle = litCol(i); c.fillText(ch, x, y); c.restore();
+  const st = RST[v.st]; bg(c, st.bg, t);
+  const R = v.young ? 'ᚠᚢᚦᚬᚱᚴᚼᚾᛁᛅᛋᛏᛒᛘᛚᛦ' : RUNES, NM = v.young ? YNAMES : RNAMES, N = R.length;
+  const done = p >= 1, cur = Math.min(N - 1, Math.floor(p * N)), f = done ? 1 : frac(p * N);
+  const col = i => st.cyc ? hsl(120 + i * 15 + t * 40, 85, 62) : st.lit;
+  const FS = size => size + 'px ' + FONT;
+  const slot = i => {
+    const lay = v.lay;
+    if (lay === 'rows2') { const n1 = Math.ceil(N / 2), row = i < n1 ? 0 : 1, k = i - row * n1, pitch = TW / n1; return [X0 + k * pitch + pitch / 2, row ? 52 : 21, N > 16 ? 27 : 31]; }
+    if (lay === 'row1' || lay === 'stave') return [X0 + (i + .5) * TW / N, 34, 20];
+    if (lay === 'ring') { const a = -Math.PI / 2 + i / N * Math.PI * 2; return [W / 2 + Math.cos(a) * 112, H / 2 + Math.sin(a) * 26, 17]; }
+    if (lay === 'sky') return [X0 + 8 + i / (N - 1) * (TW - 16), 14 + rnd(i * 3 + 1) * (H - 30), 15];
+    if (lay === 'big') return [X0 + 130 + i * 8.5, 52, 13];
+    return [W / 2, H / 2, 30];
   };
-  const row = (n0, n1, y, size) => { const m = n1 - n0, sw = TW / m; for (let i = n0; i < n1; i++) { const x = X0 + (i - n0) * sw + sw / 2; if (v.tile) { c.fillStyle = i < p * N ? '#e0b84e' : '#2b2e35'; rr(c, x - sw / 2 + 1, y - sw / 2, sw - 2, sw, 3); c.fill(); } drawRune(R[i], x, y, size, i < p * N || done, i); } };
-  if (v.plank) { c.fillStyle = '#c9a56a'; rr(c, X0 - 6, 5, TW + 12, 40, 6); c.fill(); c.fillStyle = 'rgba(90,60,25,.25)'; for (let i = 0; i < 6; i++) c.fillRect(X0 - 4, 10 + i * 6, TW + 8, 1); }
-  if (v.ring) { const cx = W / 2, cy = H / 2 - 2; for (let i = 0; i < N; i++) { const a = -Math.PI / 2 + i / N * Math.PI * 2; drawRune(R[i], cx + Math.cos(a) * 96, cy + Math.sin(a) * 25, 15, i < p * N, i); } c.fillStyle = v.lit; c.font = '16px ' + FONT; c.textAlign = 'center'; c.fillText(R[cur], cx, cy); }
-  else if (v.rows) { row(0, 12, 20, 22); row(12, 24, 46, 22); }
-  else if (v.big) { c.save(); c.shadowColor = v.glow; c.shadowBlur = 14; c.fillStyle = v.lit; c.font = 'bold 40px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(R[cur], 58, 30); c.restore(); c.fillStyle = '#d9d2bd'; c.font = '14px system-ui,sans-serif'; c.textAlign = 'left'; c.fillText(NM[cur] || '', 92, 24); c.fillStyle = '#8c93a0'; c.font = '11px system-ui,sans-serif'; c.fillText((cur + 1) + ' of ' + N, 92, 40); for (let i = 0; i < N; i++) { c.fillStyle = i <= cur ? v.lit : '#2e3138'; c.fillRect(190 + i * 6, 26, 4, 8); } }
-  else if (v.marq) { const sw = 22, off = (t * 28) % sw; c.save(); c.beginPath(); c.rect(X0, 0, TW, H); c.clip(); for (let k = -1; k < 16; k++) { const i = (Math.floor(p * N) + k + 24) % 24, x = X0 + k * sw + sw / 2 - off; drawRune(R[i], x, 30, 22, k < 4, i); } c.restore(); c.strokeStyle = v.lit; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X0 + 4 * sw, 10); c.lineTo(X0 + 4 * sw, 50); c.stroke(); }
-  else { row(0, N, 29, v.young ? 24 : 19); }
-  if (v.chisel && !done) { const sw = TW / N, x = X0 + cur * sw + sw / 2; c.fillStyle = '#cfd6df'; c.save(); c.translate(x + 6, 12 + Math.sin(t * 20) * 2); c.rotate(.7); c.fillRect(0, -1.4, 14, 2.8); c.restore(); for (let i = 0; i < 6; i++) { const a = frac(t * 3 + i / 6); c.globalAlpha = 1 - a; c.fillStyle = '#ffd23a'; c.fillRect(x + (rnd(i) - .5) * 14 * a, 28 + a * 16, 1.6, 1.6); } c.globalAlpha = 1; }
-  if (!v.big) { c.fillStyle = '#c9c2ac'; c.font = '11px system-ui,sans-serif'; c.textAlign = 'center'; if (!v.ring && !v.rows) { c.fillStyle = '#c9c2ac'; c.fillText((NM[cur] || '') + '   ' + (cur + 1) + '/' + N, W / 2, 55); } }
-  pbar(c, p, v.lit || '#8fd8ff');
+  const glyph = (ch, x, y, size, fill, blur) => { c.font = FS(size); c.textAlign = 'center'; c.textBaseline = 'middle'; if (blur) { c.shadowColor = st.glow || fill; c.shadowBlur = blur; } c.fillStyle = fill; c.fillText(ch, x, y); c.shadowBlur = 0; };
+  const dimRune = (ch, x, y, size) => { glyph(ch, x + .8, y + 1, size, st.hi, 0); glyph(ch, x, y, size, st.dim, 0); };
+  const litRune = (ch, x, y, size, i) => { const fl = v.fx === 'fire' ? .78 + .22 * Math.sin(t * 17 + i * 3) : 1; c.globalAlpha = fl; glyph(ch, x, y, size, col(i), v.fx === 'sink' ? 0 : 9); c.globalAlpha = 1; };
+  const partial = (ch, x, y, size, i, k) => { c.save(); c.beginPath(); c.rect(x - size, y + size / 2 - size * k, size * 2, size * k + 2); c.clip(); litRune(ch, x, y, size, i); c.restore(); };
+  if (v.lay === 'stave') { c.fillStyle = '#c9a56a'; rr(c, X0 - 8, 12, TW + 16, 44, 9); c.fill(); c.fillStyle = 'rgba(90,60,25,.25)'; for (let i = 0; i < 6; i++) c.fillRect(X0 - 6, 18 + i * 7, TW + 12, 1); }
+  if (v.lay === 'sky') { c.strokeStyle = 'rgba(190,210,255,.5)'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i <= Math.min(cur, N - 1); i++) { const [x, y] = slot(i); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+  if (v.lay === 'bind') {
+    for (let i = 0; i <= (done ? N - 1 : cur); i++) { c.globalAlpha = done || i < cur ? .22 : f * .5; glyph(R[i], W / 2, 28, 46, col(i), 6); } c.globalAlpha = 1;
+    const sw = TW / N; for (let i = 0; i < N; i++) { const x = X0 + (i + .5) * sw; (i < cur || done) ? litRune(R[i], x, 60, 11, i) : dimRune(R[i], x, 60, 11); }
+    glyph('', 0, 0, 1, '#000', 0); c.fillStyle = '#c9c2ac'; c.font = '11px system-ui,sans-serif'; c.textAlign = 'left'; c.fillText(NM[cur], 12, 14); return;
+  }
+  if (v.lay === 'marq') {
+    const sw = 25, off = f * sw; c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
+    for (let k = -3; k < 14; k++) { const i = cur + k, x = 120 + k * sw - off, ch = R[((i % N) + N) % N]; if (i < 0 || i >= N + 14) continue; (k < 0 || (done && k <= 0)) ? litRune(ch, x, 34, 30, i) : dimRune(ch, x, 34, 30); }
+    c.restore(); c.strokeStyle = st.lit; c.lineWidth = 2; c.beginPath(); c.moveTo(120 - sw / 2, 8); c.lineTo(120 - sw / 2, 60); c.stroke(); c.fillStyle = st.lit; c.beginPath(); c.moveTo(120 - sw / 2 - 5, 6); c.lineTo(120 - sw / 2 + 5, 6); c.lineTo(120 - sw / 2, 13); c.fill(); return;
+  }
+  if (v.lay === 'one') { glyph(R[cur], 52, 30, 46, st.lit, 14); c.fillStyle = '#d9d2bd'; c.font = '17px system-ui,sans-serif'; c.textAlign = 'left'; c.fillText(NM[cur], 96, 24); c.fillStyle = '#8c93a0'; c.font = '12px system-ui,sans-serif'; c.fillText((cur + 1) + ' of ' + N, 96, 42); if (v.bar) pbar(c, p, st.lit); return; }
+  if (v.lay === 'big') { glyph(R[cur], 56, 26, 44, st.lit, 14); c.fillStyle = '#d9d2bd'; c.font = '16px system-ui,sans-serif'; c.textAlign = 'left'; c.fillText(NM[cur], 96, 20); c.fillStyle = '#8c93a0'; c.font = '11px system-ui,sans-serif'; c.fillText((cur + 1) + ' of ' + N, 96, 36); }
+  for (let i = 0; i < N; i++) {
+    const [x, y, size] = slot(i), isDone = done || i < cur, act = !done && i === cur;
+    if (v.fx === 'fill') { dimRune(R[i], x, y, size); c.save(); c.beginPath(); c.rect(x - size, y + size / 2 + 2 - (size + 4) * p, size * 2, (size + 4) * p); c.clip(); litRune(R[i], x, y, size, i); c.restore(); continue; }
+    if (v.fx === 'flip') {
+      const tw = size * .95, k = isDone ? 1 : act ? f : 0, sx = Math.abs(Math.cos(k * Math.PI)); c.save(); c.translate(x, y); c.scale(k > .5 || isDone ? Math.max(.08, sx) : Math.max(.08, sx), 1);
+      c.fillStyle = k > .5 || isDone ? '#e8c35a' : '#2e3239'; rr(c, -tw / 2, -tw / 2, tw, tw, 4); c.fill(); if (k > .5 || isDone) { glyph(R[i], 0, 1, size * .8, '#1a1204', 0); } c.restore(); continue;
+    }
+    if (v.lay === 'stave') { if (isDone) { glyph(R[i], x, y, size, st.lit, 0); c.globalAlpha = .5; c.shadowColor = '#ff7a2a'; c.shadowBlur = 6; glyph(R[i], x, y, size, st.lit, 6); c.globalAlpha = 1; } else glyph(R[i], x, y, size, st.hi, 0); if (act) { c.fillStyle = '#9aa3ad'; c.fillRect(x - 1.5, 6 + Math.sin(t * 6) * 1.5, 3, 12); c.fillStyle = '#ff7a2a'; c.fillRect(x - 3, 16 + Math.sin(t * 6) * 1.5, 6, 3); } continue; }
+    if (isDone) { litRune(R[i], x, y, size, i); if (v.fx === 'sink') { glyph(R[i], x - .8, y - .9, size, 'rgba(255,255,255,.35)', 0); } continue; }
+    dimRune(R[i], x, y, size);
+    if (!act) continue;
+    switch (v.fx) {
+      case 'carve': partial(R[i], x, y, size, i, f); c.strokeStyle = '#cfd6df'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 4, y + size / 2 - size * f + 6); c.lineTo(x + 2, y + size / 2 - size * f); c.stroke(); for (let k = 0; k < 4; k++) { const a = frac(t * 3 + k / 4); c.globalAlpha = 1 - a; c.fillStyle = '#ffd23a'; c.fillRect(x + (rnd(k) - .5) * 14 * a, y + size / 2 - size * f + a * 10, 1.6, 1.6); } c.globalAlpha = 1; break;
+      case 'frost': c.globalAlpha = f; litRune(R[i], x, y, size, i); c.globalAlpha = 1; for (let k = 0; k < 8; k++) { c.fillStyle = 'rgba(235,248,255,' + (.4 + .5 * Math.sin(t * 6 + k)) + ')'; c.fillRect(x + (rnd(k + i) - .5) * size * 1.4, y + (rnd(k + 9) - .5) * size, 1.8, 1.8); } break;
+      case 'fire': litRune(R[i], x, y, size, i); for (let k = 0; k < 5; k++) { const a = frac(t * 2.2 + k / 5); c.globalAlpha = 1 - a; c.fillStyle = a < .4 ? '#ffd23a' : '#ff6a1a'; c.beginPath(); c.moveTo(x - 4 + k * 2, y - 2); c.quadraticCurveTo(x - 2 + k * 2, y - 8 - a * 18, x + k * 2, y - 2); c.fill(); } c.globalAlpha = 1; break;
+      case 'lens': break;
+      case 'comet': { c.globalAlpha = .5 + .5 * Math.sin(t * 8); glyph(R[i], x, y, size, '#fff', 12); c.globalAlpha = 1; for (let k = 0; k < 10; k++) { c.globalAlpha = (1 - k / 10) * .6; c.fillStyle = '#a9c4ff'; c.beginPath(); c.arc(x - k * 4, y + 12 + Math.sin(t * 5 + k) * 1.5, 3 - k * .25, 0, 7); c.fill(); } c.globalAlpha = 1; break; }
+      case 'dust': partial(R[i], x, y, size, i, f); for (let k = 0; k < 6; k++) { const a = frac(t * 2.5 + k / 6); c.globalAlpha = 1 - a; c.fillStyle = '#c9a56a'; c.fillRect(x + (rnd(k + i) - .5) * 18, y + size / 2 - a * 14, 2, 2); } c.globalAlpha = 1; c.fillStyle = '#5a3a1a'; c.fillRect(x + 6, y - 2 - f * 10, 2, 14); break;
+      case 'sparks': c.globalAlpha = f; litRune(R[i], x, y, size, i); c.globalAlpha = 1; for (let k = 0; k < 10; k++) { const a = frac(t * 1.6 + k / 10), ang = rnd(k + i) * 6.28, r = (1 - a) * 28; c.globalAlpha = a; c.fillStyle = '#ffb25a'; c.fillRect(x + Math.cos(ang) * r, y + Math.sin(ang) * r * .7, 2, 2); } c.globalAlpha = 1; break;
+      default: c.globalAlpha = .4 + .5 * Math.sin(t * 6); litRune(R[i], x, y, size, i); c.globalAlpha = 1;
+    }
+  }
+  if (v.lay === 'sky') { for (let i = 0; i < N; i++) { const [x, y] = slot(i); if (done || i <= cur) { const g = c.createRadialGradient(x, y, 1, x, y, 11); g.addColorStop(0, 'rgba(223,232,255,.5)'); g.addColorStop(1, 'rgba(223,232,255,0)'); c.fillStyle = g; c.fillRect(x - 12, y - 12, 24, 24); } } }
+  if (v.fx === 'lens' && !done) { const [x, y] = slot(cur); c.strokeStyle = '#c99a3a'; c.lineWidth = 3.5; c.fillStyle = 'rgba(8,10,14,.92)'; c.beginPath(); c.arc(x, y - 1, 19, 0, 7); c.fill(); c.stroke(); glyph(R[cur], x, y, 36, st.lit, 10); c.strokeStyle = '#7a5a1a'; c.lineWidth = 4; c.beginPath(); c.moveTo(x + 14, y + 12); c.lineTo(x + 24, y + 22); c.stroke(); }
+  if (v.lay === 'ring') { c.save(); c.shadowColor = st.glow; c.shadowBlur = 12; glyph(R[cur], W / 2, H / 2 - 4, 40, st.lit, 12); c.restore(); c.fillStyle = '#c9c2ac'; c.font = '11px system-ui,sans-serif'; c.textAlign = 'left'; c.fillText(NM[cur] + '  ' + (cur + 1) + '/' + N, 10, 12); }
+}
+
+// ------------------------------------------------------------------ 9 fishing boat: the water itself is the progress
+const WB = [
+  ['Rising sea', 'The sea level climbs the strip; the boat rides the surface.', { m: 'rise', bg: 'day', col: '#1b6b96' }],
+  ['Tide comes in', 'Water floods in from the left over a dry harbour bed; the boat rides the front.', { m: 'front', bg: 'day', col: '#1b6b96' }],
+  ['Rock pool', 'A rock basin fills; the boat floats up inside it.', { m: 'basin', bg: 'sunrise', col: '#2a85b6' }],
+  ['Harbour lock', 'A lock chamber fills and lifts the boat between concrete walls.', { m: 'lock', bg: 'day', col: '#1b6b96' }],
+  ['Porthole', 'Water rises inside a brass porthole.', { m: 'porthole', bg: 'day', col: '#1b6b96' }],
+  ['Boat in a bottle', 'A bottle on its side fills with sea.', { m: 'bottle', bg: 'day', col: '#1b6b96' }],
+  ['Glacier lagoon', 'Icebergs float up as the lagoon fills under a glacier wall.', { m: 'lagoon', bg: 'snow', col: '#2f6f9a' }],
+  ['Fjord', 'Dark cliffs; the fjord water rises between them.', { m: 'fjord', bg: 'dusk', col: '#1a4a6a' }],
+  ['Dawn sweep', 'Light and colour sweep across the water from the left; the boat rides the edge of day.', { m: 'dawn', bg: 'night', col: '#1b6b96' }],
+  ['Whitecaps spread', 'Calm dark water turns to lively whitecaps as it loads.', { m: 'caps', bg: 'day', col: '#1b6b96' }],
+  ['Ripple rings', 'The boat is still; the lit, rippling water grows outward in rings.', { m: 'rings', bg: 'dusk', col: '#1c1740' }],
+  ['Waterfall pour', 'A waterfall pours into a pool; the level and the boat rise.', { m: 'pour', bg: 'day', col: '#2a85b6' }],
+  ['River to the sea', 'The river course fills from the source; the boat is at the head.', { m: 'river', bg: 'day', col: '#2a85b6' }],
+  ['Canal staircase', 'Three locks fill in turn; the boat moves up the steps.', { m: 'canal', bg: 'day', col: '#2a85b6' }],
+  ['Tidal flats flood', 'Water covers the sand; a stranded boat floats free.', { m: 'flats', bg: 'sunrise', col: '#2a85b6' }],
+  ['Moon tide', 'A night sea rising under the moon, glitter on the water.', { m: 'rise', bg: 'night', col: '#0e2d4a', moon: 1 }],
+  ['Fish tank', 'A glass tank fills; the boat floats on top, fish below.', { m: 'tank', bg: 'dark', col: '#2a85b6' }],
+  ['Fog lifts', 'Fog clears from the water left to right; the boat sails out of it.', { m: 'fog', bg: 'fog', col: '#4b7a96' }],
+  ['Ice melts', 'An ice sheet melts back to open water; the boat breaks the edge.', { m: 'ice', bg: 'snow', col: '#1f4f78' }],
+  ['Sea cave', 'Water rises inside an arch in the cliff.', { m: 'cave', bg: 'day', col: '#1b6b96' }],
+];
+function waterBoat(c, v, t, p) {
+  const m = v.m, amp = 2.2, cx = W / 2, rock = (x, sy, a = amp) => Math.atan2(waveY(x + 3, t, sy, a) - waveY(x - 3, t, sy, a), 6) * 1.1;
+  const putBoat = (x, sy, s = 1, a = amp, type = 'trawler', yoff = 5) => boat(c, x, waveY(x, t, sy, a) - yoff * s, s, rock(x, sy, a), type, t);
+  const dither = (x0, x1, y0, y1, col, n) => { c.fillStyle = col; for (let i = 0; i < n; i++) c.fillRect(x0 + rnd(i) * (x1 - x0), y0 + rnd(i + 70) * (y1 - y0), 2.6, 1.2); };
+  if (m !== 'dawn') bg(c, v.bg, t);
+  if (v.moon) { c.fillStyle = '#f4f1de'; c.beginPath(); c.arc(W * .72, 16, 7, 0, 7); c.fill(); }
+  if (m === 'rise') {
+    const sy = H - 6 - p * (H - 30); sea(c, t, sy, v.col, amp, 'rgba(255,255,255,.35)'); putBoat(cx, sy, 1.1);
+    if (v.moon) { for (let i = 0; i < 9; i++) { c.fillStyle = 'rgba(244,241,222,' + (.25 + .25 * Math.sin(t * 3 + i)) + ')'; c.fillRect(W * .72 - 10 + rnd(i) * 20, sy + 3 + i * 3, 3 + rnd(i) * 7, 1.3); } }
+    c.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 5; i++) c.fillRect(((i * 70 + t * 10) % W), sy + 8 + (i % 3) * 5, 14, 1.2);
+  } else if (m === 'front') {
+    const xf = X0 + TW * p, sy = H * .55;
+    const g = c.createLinearGradient(0, sy, 0, H); g.addColorStop(0, '#9c8452'); g.addColorStop(1, '#4b3d24'); c.fillStyle = g; c.fillRect(0, sy, W, H - sy);
+    c.fillStyle = '#5a4a2a'; for (let i = 0; i < 9; i++) { c.beginPath(); c.ellipse(xf + 20 + rnd(i) * (W - xf), sy + 8 + rnd(i + 9) * 24, 3 + rnd(i) * 3, 2, 0, 0, 7); c.fill(); }
+    c.save(); c.beginPath(); c.rect(0, 0, xf, H); c.clip(); sea(c, t, sy, v.col, amp, 'rgba(255,255,255,.4)'); c.restore();
+    for (let i = 0; i < 8; i++) { const a = frac(t * 1.2 + i / 8); c.globalAlpha = 1 - a; c.fillStyle = '#fff'; c.beginPath(); c.arc(xf - a * 10 + Math.sin(i) * 3, sy + 1 + (i % 4) * 4, 2.4 - a, 0, 7); c.fill(); } c.globalAlpha = 1;
+    putBoat(Math.max(X0 + 14, xf - 22), sy, 1.1);
+  } else if (m === 'basin') {
+    const bx = cx - 78, bw = 156, top = 14, bot = H - 6, sy = bot - 4 - p * (bot - top - 12);
+    c.save(); c.beginPath(); c.moveTo(bx + 14, top); c.lineTo(bx + 4, bot); c.lineTo(bx + bw - 4, bot); c.lineTo(bx + bw - 14, top); c.closePath(); c.clip();
+    c.fillStyle = '#0c1a26'; c.fillRect(bx, top, bw, bot - top); sea(c, t, sy, v.col, 1.6, 'rgba(255,255,255,.4)'); putBoat(cx, sy, .9, 1.6); c.restore();
+    c.strokeStyle = '#4b4f58'; c.lineWidth = 8; c.lineJoin = 'round'; c.beginPath(); c.moveTo(bx + 14, top); c.lineTo(bx + 4, bot); c.lineTo(bx + bw - 4, bot); c.lineTo(bx + bw - 14, top); c.stroke();
+    c.strokeStyle = '#6b707a'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx + 16, top - 2); c.lineTo(bx + 8, bot - 4); c.stroke();
+  } else if (m === 'lock') {
+    const lx = cx - 56, lw = 112, sy0 = H - 20, sy = sy0 - p * (sy0 - 22);
+    sea(c, t, sy0, v.col, 1.4, 'rgba(255,255,255,.3)');
+    c.fillStyle = '#0e1d2b'; c.fillRect(lx, 8, lw, H - 8); c.save(); c.beginPath(); c.rect(lx, 8, lw, H - 8); c.clip(); sea(c, t, sy, v.col, 1.6, 'rgba(255,255,255,.4)'); putBoat(cx, sy, .95, 1.6); c.restore();
+    c.fillStyle = '#868c94'; c.fillRect(lx - 14, 8, 14, H - 8); c.fillRect(lx + lw, 8, 14, H - 8); c.fillStyle = '#a5abb3'; c.fillRect(lx - 14, 8, 14, 3); c.fillRect(lx + lw, 8, 14, 3);
+    c.fillStyle = '#3a3f46'; for (let i = 0; i < 4; i++) { c.fillRect(lx - 10, 18 + i * 12, 6, 2); c.fillRect(lx + lw + 4, 18 + i * 12, 6, 2); }
+  } else if (m === 'porthole') {
+    const r = 30, cy = H / 2, sy = cy + r - 4 - p * (2 * r - 12);
+    c.fillStyle = '#27323c'; c.fillRect(0, 0, W, H); c.fillStyle = '#3a4752'; for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(30 + i * 42, 8, 2, 0, 7); c.arc(30 + i * 42, H - 8, 2, 0, 7); c.fill(); }
+    c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.clip(); bg(c, 'day', t); sea(c, t, sy, v.col, 2, 'rgba(255,255,255,.35)'); putBoat(cx, sy, .85); c.restore();
+    c.strokeStyle = '#c99a3a'; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, r + 3, 0, 7); c.stroke(); c.strokeStyle = '#7a5a1a'; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, r + 6, 0, 7); c.stroke();
+    c.fillStyle = '#e6c06a'; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; c.beginPath(); c.arc(cx + Math.cos(a) * (r + 3), cy + Math.sin(a) * (r + 3), 1.8, 0, 7); c.fill(); }
+    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, r - 4, 3.6, 4.6); c.stroke();
+  } else if (m === 'bottle') {
+    const bx = cx - 74, by = 14, bw = 120, bh = 44, sy = by + bh - 4 - p * (bh - 12);
+    const shape = () => { c.beginPath(); c.roundRect(bx, by, bw, bh, 18); c.moveTo(bx + bw - 6, by + 12); c.roundRect(bx + bw - 6, by + 12, 40, 20, 6); };
+    c.save(); shape(); c.clip(); c.fillStyle = 'rgba(14,40,60,.6)'; c.fillRect(0, 0, W, H); sea(c, t, sy, v.col, 1.6, 'rgba(255,255,255,.4)'); putBoat(bx + 50, sy, .8, 1.6); c.restore();
+    c.strokeStyle = 'rgba(190,230,240,.8)'; c.lineWidth = 2; shape(); c.stroke(); c.fillStyle = '#b8864a'; c.fillRect(bx + bw + 32, by + 13, 10, 18);
+    c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx + 14, by + 8); c.lineTo(bx + 60, by + 8); c.stroke();
+  } else if (m === 'lagoon') {
+    c.fillStyle = '#cfe6f2'; c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 18); for (let x = W; x >= 0; x -= 12) c.lineTo(x, 22 + rnd(x | 0) * 12); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(100,150,190,.5)'; for (let x = 6; x < W; x += 24) c.fillRect(x, 4, 2, 20);
+    const sy = H - 6 - p * (H - 34); sea(c, t, sy, v.col, 1.6, 'rgba(255,255,255,.4)');
+    for (let i = 0; i < 4; i++) { const ix = 50 + i * 80 + Math.sin(t * .4 + i) * 4, iy = waveY(ix, t, sy, 1.6); c.fillStyle = i % 2 ? '#e6f2fa' : '#bfe0f2'; c.beginPath(); c.moveTo(ix - 12, iy + 3); c.lineTo(ix - 6, iy - 9 - i % 2 * 3); c.lineTo(ix, iy - 4); c.lineTo(ix + 7, iy - 11); c.lineTo(ix + 13, iy + 3); c.closePath(); c.fill(); c.fillStyle = 'rgba(90,150,200,.6)'; c.fillRect(ix - 11, iy + 3, 22, 4); }
+    putBoat(cx + 10, sy, .9, 1.6);
+  } else if (m === 'fjord') {
+    const sy = H - 6 - p * (H - 30); sea(c, t, sy, v.col, 1.6, 'rgba(255,255,255,.3)');
+    c.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 6; i++) c.fillRect(cx - 20 + i * 4, sy + 6 + i * 3, 16 - i * 2, 1.4);
+    putBoat(cx, sy, 1, 1.6);
+    c.fillStyle = '#12161b'; c.beginPath(); c.moveTo(0, 0); c.lineTo(112, 0); c.lineTo(80, 34); c.lineTo(62, H); c.lineTo(0, H); c.closePath(); c.fill(); c.beginPath(); c.moveTo(W, 0); c.lineTo(250, 0); c.lineTo(284, 32); c.lineTo(300, H); c.lineTo(W, H); c.closePath(); c.fill();
+    c.strokeStyle = '#2a313a'; c.lineWidth = 2; c.beginPath(); c.moveTo(112, 0); c.lineTo(80, 34); c.lineTo(62, H); c.moveTo(250, 0); c.lineTo(284, 32); c.lineTo(300, H); c.stroke();
+    c.fillStyle = '#e8eef6'; c.fillRect(0, 0, 80, 3); c.fillRect(W - 80, 0, 80, 3);
+  } else if (m === 'dawn') {
+    const xf = X0 + TW * p, sy = H * .6; bg(c, 'night', t); c.save(); c.beginPath(); c.rect(0, 0, xf, H); c.clip(); bg(c, 'sunrise', t); c.fillStyle = 'rgba(255,230,160,.95)'; c.beginPath(); c.arc(xf - 30, sy - 4, 9, 0, 7); c.fill(); c.restore();
+    c.fillStyle = '#08121f'; c.fillRect(0, sy, W, H - sy); sea(c, t, sy, '#0a1c2c', amp, 'rgba(255,255,255,.12)');
+    c.save(); c.beginPath(); c.rect(0, 0, xf, H); c.clip(); sea(c, t, sy, v.col, amp, 'rgba(255,255,255,.5)'); for (let i = 0; i < 16; i++) { c.fillStyle = 'rgba(255,240,190,' + (.4 + .5 * Math.sin(t * 4 + i * 2)) + ')'; c.fillRect(rnd(i) * xf, sy + 4 + rnd(i + 8) * 24, 2.5, 1.4); } c.restore();
+    putBoat(Math.max(X0 + 12, xf - 12), sy, 1.05);
+  } else if (m === 'caps') {
+    const xf = X0 + TW * p, sy = H * .55; sea(c, t, sy, '#12384f', 1, null);
+    c.save(); c.beginPath(); c.rect(0, 0, xf, H); c.clip(); sea(c, t, sy, v.col, 3.2, 'rgba(255,255,255,.5)'); c.restore();
+    for (let i = 0; i < 46; i++) { const x = rnd(i) * W; if (x > xf) continue; const y = waveY(x, t, sy, 3.2) + 3 + rnd(i + 30) * 28, a = frac(t * .6 + rnd(i)); c.globalAlpha = Math.sin(a * Math.PI) * .9; c.strokeStyle = '#fff'; c.lineWidth = 1.4; c.beginPath(); c.arc(x, y, 3 + rnd(i + 5) * 2, 3.4, 5.9); c.stroke(); } c.globalAlpha = 1;
+    putBoat(Math.max(X0 + 12, xf - 14), sy, 1.05, 3.2);
+  } else if (m === 'rings') {
+    const sy = H * .62, rmax = Math.max(6, p * (W / 2 - X0));
+    c.fillStyle = '#0a1426'; c.fillRect(0, sy, W, H - sy);
+    const g = c.createRadialGradient(cx, sy + 8, 2, cx, sy + 8, rmax); g.addColorStop(0, 'rgba(60,130,190,.9)'); g.addColorStop(1, 'rgba(60,130,190,.2)'); c.save(); c.fillStyle = g; c.beginPath(); c.ellipse(cx, sy + 8, rmax, Math.max(3, rmax * .2), 0, 0, 7); c.fill(); c.restore();
+    for (let i = 0; i < 6; i++) { const a = frac(t * .5 + i / 6), r = a * rmax; c.strokeStyle = 'rgba(190,230,255,' + (1 - a) * .8 + ')'; c.lineWidth = 1.4; c.beginPath(); c.ellipse(cx, sy + 8, r, r * .2 + .5, 0, 0, 7); c.stroke(); }
+    boat(c, cx, sy + 3 - 5 + Math.sin(t * 2) * 1, 1.1, Math.sin(t * 1.5) * .05, 'cutter', t);
+  } else if (m === 'pour') {
+    const bx = 96, top = 22, bot = H - 6, sy = bot - 2 - p * (bot - top - 8);
+    c.fillStyle = '#2b2e36'; c.fillRect(0, 0, 70, H); c.fillStyle = '#3a3f49'; c.fillRect(66, 0, 10, H);
+    c.fillStyle = 'rgba(235,245,255,.9)'; for (let i = 0; i < 4; i++) { const wx = 70 + i * 3; c.fillRect(wx - 6 + Math.sin(t * 6 + i) * .8, 0, 2.4, Math.max(0, sy)); } for (let i = 0; i < 8; i++) { const a = frac(t * 2 + i / 8); c.fillStyle = 'rgba(235,245,255,' + (1 - a) + ')'; c.beginPath(); c.arc(78 + (rnd(i) - .2) * 14, sy - a * 8, 2 + a * 2, 0, 7); c.fill(); }
+    c.fillStyle = '#0c1a26'; c.fillRect(bx, top, W - bx - 14, bot - top); c.save(); c.beginPath(); c.rect(bx, top, W - bx - 14, bot - top); c.clip(); sea(c, t, sy, v.col, 1.8, 'rgba(255,255,255,.45)'); putBoat((bx + W - 14) / 2 + 6, sy, 1, 1.8); c.restore();
+    c.fillStyle = '#4b4f58'; c.fillRect(bx - 6, top - 2, 6, bot - top + 8); c.fillRect(W - 14, top - 2, 8, bot - top + 8);
+  } else if (m === 'river') {
+    c.fillStyle = '#26402a'; c.fillRect(0, 0, W, H); const ry = x => H / 2 + Math.sin(x * .04) * 15 + Math.sin(x * .013) * 4, xf = X0 + TW * p;
+    c.lineCap = 'round'; c.lineWidth = 12; c.strokeStyle = '#4a3a22'; c.beginPath(); for (let x = X0; x <= X0 + TW; x += 3) x === X0 ? c.moveTo(x, ry(x)) : c.lineTo(x, ry(x)); c.stroke();
+    c.lineWidth = 10; c.strokeStyle = v.col; c.beginPath(); for (let x = X0; x <= xf; x += 3) x === X0 ? c.moveTo(x, ry(x)) : c.lineTo(x, ry(x)); c.stroke();
+    c.lineWidth = 1.6; c.strokeStyle = 'rgba(255,255,255,.6)'; c.setLineDash([5, 9]); c.lineDashOffset = -t * 20; c.beginPath(); for (let x = X0; x <= xf; x += 3) x === X0 ? c.moveTo(x, ry(x) - 2) : c.lineTo(x, ry(x) - 2); c.stroke(); c.setLineDash([]);
+    const sl = Math.atan2(ry(xf + 4) - ry(xf - 4), 8); boat(c, xf, ry(xf) - 3, .7, sl * .8, 'row', t);
+    c.fillStyle = '#7fd0ff'; c.fillRect(X0 + TW + 4, H / 2 - 9, 4, 18);
+  } else if (m === 'canal') {
+    const cw = (TW - 12) / 3; c.fillStyle = '#2a2e36'; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 3; i++) {
+      const x = X0 + i * (cw + 6), ytop = 14 + i * 12, ybot = H - 8, q = clamp(p * 3 - i), sy = ybot - 2 - q * (ybot - ytop - 6);
+      c.fillStyle = '#0c1a26'; c.fillRect(x, ytop, cw, ybot - ytop); c.save(); c.beginPath(); c.rect(x, ytop, cw, ybot - ytop); c.clip(); sea(c, t, sy, v.col, 1.2, 'rgba(255,255,255,.4)');
+      if (Math.floor(Math.min(p * 3, 2.999)) === i) putBoat(x + cw / 2, sy, .75, 1.2); c.restore();
+      c.fillStyle = '#868c94'; c.fillRect(x - 3, ytop - 2, 3, ybot - ytop + 8); c.fillRect(x + cw, ytop - 2, 3, ybot - ytop + 8);
+    }
+  } else if (m === 'flats') {
+    const sy = H - 8 - p * (H - 34), prof = x => H * .6 + Math.sin(x * .05) * 5 + Math.sin(x * .13) * 3 + (x / W) * 4;
+    c.fillStyle = '#b79f6c'; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 4) c.lineTo(x, prof(x)); c.lineTo(W, H); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(90,70,40,.35)'; for (let i = 0; i < 20; i++) c.fillRect(rnd(i) * W, prof(rnd(i) * W) + 4 + rnd(i + 3) * 10, 8, 1.2);
+    c.save(); c.globalAlpha = .82; sea(c, t, sy, v.col, 1.8, 'rgba(255,255,255,.5)'); c.restore();
+    const bx = W * .72, ground = prof(bx) - 5, surf = waveY(bx, t, sy, 1.8) - 5; boat(c, bx, Math.min(ground, surf), 1, sy < prof(bx) ? rock(bx, sy, 1.8) : -.12, 'trawler', t);
+  } else if (m === 'tank') {
+    const tx = 64, tw = W - 128, ty = 6, th = H - 12, sy = ty + th - 6 - p * (th - 22);
+    c.save(); c.beginPath(); c.rect(tx, ty, tw, th); c.clip(); c.fillStyle = '#0b1117'; c.fillRect(tx, ty, tw, th); sea(c, t, sy, v.col, 1.2, 'rgba(255,255,255,.5)');
+    c.fillStyle = '#8a7448'; c.fillRect(tx, ty + th - 6, tw, 6); c.strokeStyle = '#3a9a4a'; c.lineWidth = 2; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(tx + 20 + i * 38, ty + th - 6); c.quadraticCurveTo(tx + 24 + i * 38 + Math.sin(t + i) * 3, ty + th - 18, tx + 20 + i * 38 + Math.sin(t * 1.3 + i) * 4, ty + th - 28); c.stroke(); }
+    for (let i = 0; i < 3; i++) { const fx = tx + ((t * (12 + i * 5) + i * 60) % (tw + 20)) - 10, fy = ty + th - 18 - i * 8; if (fy > sy + 4) { c.fillStyle = ['#ff7a1a', '#ffd23a', '#e05a5a'][i]; c.beginPath(); c.ellipse(fx, fy, 5, 2.6, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(fx - 5, fy); c.lineTo(fx - 9, fy - 3); c.lineTo(fx - 9, fy + 3); c.fill(); } }
+    for (let i = 0; i < 6; i++) { const a = frac(t * .6 + i / 6); if (ty + th - a * (th - 8) > sy + 2) { c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.arc(tx + 30 + i * 28, ty + th - 8 - a * (th - 12), 1.6, 0, 7); c.fill(); } }
+    putBoat(tx + tw / 2, sy, .8, 1.2); c.restore(); c.strokeStyle = 'rgba(190,230,240,.7)'; c.lineWidth = 2; c.strokeRect(tx, ty, tw, th);
+  } else if (m === 'fog') {
+    const xf = X0 + TW * p, sy = H * .62; sea(c, t, sy, v.col, amp, 'rgba(255,255,255,.4)'); putBoat(Math.max(X0 + 16, xf - 18), sy, 1.1);
+    const g = c.createLinearGradient(xf - 14, 0, xf + 24, 0); g.addColorStop(0, 'rgba(206,214,220,0)'); g.addColorStop(1, 'rgba(206,214,220,.97)'); c.fillStyle = g; c.fillRect(xf - 14, 0, W - xf + 14, H);
+    for (let i = 0; i < 6; i++) cloud(c, xf + 16 + ((i * 50 + t * 12) % 120), 12 + (i % 3) * 18, 10, .5);
+  } else if (m === 'ice') {
+    const xf = X0 + TW * p, sy = H * .62; sea(c, t, sy, v.col, 1.4, 'rgba(255,255,255,.3)');
+    c.fillStyle = '#e6f1fa'; c.beginPath(); c.moveTo(xf, sy - 2); for (let x = xf; x <= W; x += 7) c.lineTo(x, sy - 2 - rnd(x | 0) * 3); c.lineTo(W, H); c.lineTo(xf + 10, H); c.closePath(); c.fill();
+    c.strokeStyle = '#9ec5e0'; c.lineWidth = 1; for (let i = 0; i < 9; i++) { const x = xf + 10 + rnd(i) * (W - xf); c.beginPath(); c.moveTo(x, sy); c.lineTo(x + rnd(i + 3) * 10 - 5, H - 4); c.stroke(); }
+    for (let i = 0; i < 4; i++) { const fx = xf - 8 - i * 14 + Math.sin(t + i) * 2; c.fillStyle = '#e6f1fa'; c.beginPath(); c.ellipse(fx, waveY(fx, t, sy, 1.4) + 1, 5, 2, 0, 0, 7); c.fill(); }
+    putBoat(Math.max(X0 + 14, xf - 26), sy, 1.05, 1.4);
+  } else if (m === 'cave') {
+    c.fillStyle = '#14171c'; c.fillRect(0, 0, W, H); c.strokeStyle = '#2a2f37'; c.lineWidth = 3; for (let x = 6; x < W; x += 14) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    const ax = cx - 64, aw = 128, ay = 6, ah = H - 10, sy = ay + ah - 4 - p * (ah - 22);
+    c.save(); c.beginPath(); c.moveTo(ax, ay + ah); c.lineTo(ax, ay + 30); c.quadraticCurveTo(ax, ay, cx, ay); c.quadraticCurveTo(ax + aw, ay, ax + aw, ay + 30); c.lineTo(ax + aw, ay + ah); c.closePath(); c.clip();
+    bg(c, 'day', t); sea(c, t, sy, v.col, 1.8, 'rgba(255,255,255,.4)'); putBoat(cx, sy, .85, 1.8); c.restore();
+    c.strokeStyle = '#0a0c10'; c.lineWidth = 4; c.beginPath(); c.moveTo(ax, ay + ah); c.lineTo(ax, ay + 30); c.quadraticCurveTo(ax, ay, cx, ay); c.quadraticCurveTo(ax + aw, ay, ax + aw, ay + 30); c.lineTo(ax + aw, ay + ah); c.stroke();
+  }
 }
 
 // ------------------------------------------------------------------ page
@@ -535,7 +730,8 @@ const FAMILIES = [
   ['Aurora ribbon', 'Colour animation: drifting hues, full spectrum, rays, layers, spirals and reflections.', AU, aurora],
   ['Laufabrauð lace', 'A leaf-bread dough strip is cut with a knife, a different pattern each time.', LC.map(([n, d, k]) => [n, d, k]), lace],
   ["Grýla's cauldron", 'The pot fills as it loads. Contents, fire, steam, ladle, ring and company vary.', GC, cauldron],
-  ['Rune inscription', 'Real Elder Futhark characters (Younger Futhark in one) light in order, with the rune name below. Stone, metal, fire, ice and layout vary.', RS, runes],
+  ['Rune inscription', 'Redone: the runes themselves are the progress, so almost none has a separate bar. Real Elder Futhark characters (Younger Futhark in one) light, are carved, burn, freeze, flip, fill or are drawn in order.', RS, runes],
+  ['Fishing boat: the water is the progress', 'No bar at all: the water itself rises, floods, brightens, melts or fills a vessel, and the boat rides it. Twenty ways to make the sea the indicator.', WB, waterBoat],
 ];
 const root = document.getElementById('root'), nav = document.getElementById('nav'), cards = [];
 const QS = new URLSearchParams(location.search), QF = QS.get('f'), QP = QS.get('p');

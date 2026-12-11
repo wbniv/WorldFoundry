@@ -81,9 +81,9 @@ These come from the Gompa plan and from what the engine reports:
 
 *Style* is the drawing method in the gallery: `bar` (a fill with a rider), `seg` (segments lit in turn), `ring`, `steps`, `wave` (liquid edge), `trail` (dots with a walker), `stitch` (knitted rows), `grow` (columns), `fuse` (a burning line), `pier` (a continuous deck on pilings) and `dial` (ticks and a hand). Many options share a method and differ in art, so the real work in picking one is the art, not the code.
 
-## Twenty variations on eight of them
+## Twenty variations on each of nine of them
 
-Will asked on 2026‑12‑11 for twenty variations on each of: puffin in flight, pufflings to the sea, fishing boat, volcano glow (more colour cycling), aurora ribbon (more colour animation), lace, Grýla's cauldron and the rune inscription (showing the runes), and for a continuous pier. They are in a second gallery: [open the 160 variations](2026-12-11-yule-lads-cove-progress-bars/variations.html).
+Will asked on 2026‑12‑11 for twenty variations on each of: puffin in flight, pufflings to the sea, fishing boat, volcano glow (more colour cycling), aurora ribbon (more colour animation), lace, Grýla's cauldron and the rune inscription (showing the runes), and for a continuous pier. Later the same day Will asked for a ninth set, fishing boats where the water itself is the progress (no bar), and for the rune set to be redone so the runes carry the progress. They are in a second gallery: [open the 180 variations](2026-12-11-yule-lads-cove-progress-bars/variations.html).
 
 | Idea | What varies across the twenty |
 |---|---|
@@ -94,7 +94,8 @@ Will asked on 2026‑12‑11 for twenty variations on each of: puffin in flight,
 | Aurora ribbon | Hue drift, full-spectrum cycling, curtains of rays, red and blue auroras, a wavy ribbon, layers, corona, spiral, reflection, sparkle, bands, veil, a split-colour head and neon |
 | Lace | Twenty cut patterns in a leaf-bread strip: diamonds, leaves, scallops, zigzag, snowflake, fishbone, waves, hearts, stars, runes, lattice, flowers, pine, spiral, triangles, fret, crescents, braid, holly and cross-hatch; a knife cuts at the head |
 | Grýla's cauldron | Stew, green and purple brews, golden broth, skyr, a stirring ladle, big bubbles, steam, roaring fire, a hanging pot, two pots, embers, overflow, sparkle, a progress ring, a fire bar, a night camp, a rune circle, the Yule Cat's eyes and thirteen bubbles |
-| Rune inscription | The 24 Elder Futhark characters lit in order with the current rune's name; carved stone, gold, ice, fire, moss, wood-burned, aurora-cycling, neon, chalk, copper, silver; a marquee, a ring, two rows, a large rune with its name, the 16 Younger Futhark runes, chisel sparks, pulsing, tiles and embossing |
+| Rune inscription (redone) | The runes themselves are the progress, so almost none has a separate bar: gold inlay, strokes carved bottom-up, frost, ignition, a ring, a marquee past a pointer, a burned wooden staff, a growing bindrune, runes as vessels, flipping tiles, a magnifier, aurora colours, sunk stone, sand drawing, converging sparks, a comet, the 16 Younger Futhark, a constellation, a big rune with its name, and one single rune with a thin line (the only one that keeps a bar) |
+| Fishing boat: the water is the progress | No bar: the sea rises, a tide floods a harbour bed, a rock pool, a lock, a porthole, a bottle, a glacier lagoon, a fjord, a dawn sweeping across the water, whitecaps spreading, ripple rings, a waterfall pour, a river, a canal staircase, tidal flats, a moon tide, a fish tank, lifting fog, melting ice and a sea cave |
 
 The runes shown are only illustrations of the shapes. Which runes the dial itself uses is a design choice being made in the Numerals setting task (candidates need cited sources), so this gallery does not decide it.
 
