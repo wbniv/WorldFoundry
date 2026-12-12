@@ -2,7 +2,10 @@
 
 **Status:** plan awaiting review · **Decisions so far:** Will (2026‑12‑12): add an About page to the mountain village's settings with its name, its version number and a small version of some concept artwork; the TV form gets an image row (an engine change, approved), and the artwork is **not an independent file**: it lives in the level's own chunks · **Level:** `monastery_village` (Cloudgate Gompa; "the mountain village" in Will's words, the prayer-flag village) · **Mockups:** [TV](2026-12-12-gompa-about-sheet/about-tv.html) · [phone](2026-12-12-gompa-about-sheet/about-phone.html)
 
-[![About sheet on the TV](2026-12-12-gompa-about-sheet/about-tv.png)](2026-12-12-gompa-about-sheet/about-tv.html)
+[![The real About sheet, captured from the engine](2026-12-12-gompa-about-sheet/about-real.png)](2026-12-12-gompa-about-sheet/about-real.png)
+The capture above is the real engine on the built Gompa (`tests/capture_gompa_about_sheet.py`, 1920 × 1080, Xvfb in the container); the mockups below were the target.
+
+[![About sheet on the TV, mockup](2026-12-12-gompa-about-sheet/about-tv.png)](2026-12-12-gompa-about-sheet/about-tv.html)
 [![About sheet on the phone](2026-12-12-gompa-about-sheet/about-phone.png)](2026-12-12-gompa-about-sheet/about-phone.html)
 
 ## What the sheet shows
@@ -31,7 +34,7 @@ Payload (little endian): `u16` version 1, `u16` format 1 (RGB, 3 bytes a pixel),
 
 1. ~~**Chunk and field:**~~ done 2026‑12‑12: the chunk and `scripts/about_art.py`, `SHOW_AS_ABOUT` in `oad.h`, `iff.s` and `oas2oad`, the phone asset's `about` entry, and `tests/test_about_art.py` (9 tests). No engine drawing code touched.
 2. ~~**Forms:**~~ engine side done 2026‑12‑12: `engine/about_card.h` (parse, the active card, the picture as runs of one colour); `level.cc` reads the `ABUT` locator beside `IPLT`; a new `Control::About` in `runtime_property_presentation.hpp`; the TV form draws Name, Version and a 384 × 216 picture (128 × 72 cells, one rectangle a run); the touch form draws name, version and a 96 × 54 picture in its one row. A damaged card logs `ABOUT_CARD invalid …` and the sheet shows without it. Tests: `tests/test_about_card_cpp.py` (C++ reads what `about_art.py` writes) and the About case in `tests/test_runtime_property_presentation.py`; the engine builds in the container. **Still to do:** a desktop capture of the real sheet, once phase 3 gives the Gompa its field, replaces the mockup here.
-3. **Gompa:** `AboutSettings` fields in `monasterysettings.oas`'s sheet list, `VERSION`, the exporter's thumbnail; rebuild in the containers, regenerate the phone asset, run `audit-level-settings.py --roster clocks --strict`.
+3. ~~**Gompa:**~~ done 2026‑12‑12: `wfsource/source/oas/about_settings.inc` (the About sheet, last, `SHOW_AS_ABOUT`, never live) included by `monasterysettings.oas`; `monasterysettings.oad` and `.ht` regenerated; `wflevels/monastery_village/about.py` holds `NAME`, `VERSION = '1.0.0'` and the art and attaches the card; `build.sh` runs it after the palette table; the level was rebuilt in the Blender container and carries one `IPLT` and one `ABUT`; the phone asset lists `About` (id 153) as a read-only `about` entry; `tests/test_gompa_about.py`. The capture shows Name, Version and the thumbnail on the real sheet, with the padlock and the form paused. **Found, not mine:** the rebuild shifted three existing phone-asset ids (`Waterfall streaks` 147 to 146, `Show framerate` 150 to 149, `Mipmapping` now 151) because the committed `.oas` already lacked the old *Mipmapping test* field while the committed `actor-map.json` and asset were stale; and the Gompa has no phone asset in the clocks APK assets yet (`audit-level-settings.py` lists it as MISSING).
 4. **Pack and device:** build the clocks pack, cast1 check that the form opens and the About sheet shows (a look, not a measurement), and that load time and level size are unchanged within noise.
 
 ## Tests

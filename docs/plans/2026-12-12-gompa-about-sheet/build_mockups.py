@@ -46,13 +46,13 @@ def tv(art):
     s += '<rect x="150" y="303" width="270" height="52" fill="#4a7f52"/>' + T(170, 340, 'About', 24)
     s = s.replace('<rect x="150" y="175" width="270" height="52" fill="#4a7f52"/>', '')
     s += T(170, 410, '↺  Defaults', 24, '#6f7d74')
-    # read-only rows: dimmed ground, padlock, value in the row
+    # The About card is information, not a locked setting: plain rows, no padlock (Will, 2026-12-12)
     for i, (k, v) in enumerate((('Name', NAME), ('Version', VERSION))):
         y = 175 + i * 72
-        s += f'<rect x="450" y="{y}" width="840" height="58" fill="#1c302a"/>' + lock(468, y + 15)
-        s += T(506, y + 38, f'{k}: {v}', 26, '#9eb1a7')
-    s += '<rect x="450" y="319" width="840" height="230" fill="#1c302a"/>' + lock(468, 334)
-    s += T(506, 353, 'Artwork', 26, '#9eb1a7')
+        s += f'<rect x="450" y="{y}" width="840" height="58" fill="#233e31"/>'
+        s += T(475, y + 38, f'{k}: {v}', 26)
+    s += '<rect x="450" y="319" width="840" height="230" fill="#233e31"/>'
+    s += T(475, 353, 'Artwork', 26)
     s += f'<image x="860" y="329" width="320" height="180" href="{art}"/><rect x="860" y="329" width="320" height="180" fill="none" stroke="#5d7d66" stroke-width="2"/>'
     s += T(475, 540, 'The bridge, concept art', 20, '#a9b3aa')
     s += T(450, 600, 'Cloudgate Gompa, a World Foundry 3D clock.', 20, '#a9b3aa')
@@ -69,11 +69,11 @@ def phone(art):
         s += f'<rect x="{x - 8}" y="124" width="{92 if i else 98}" height="38" fill="{"#4a7f52" if on else "#203b33"}"/>' + T(x, 150, n if i else 'Gompa', 17)
     for i, (k, v) in enumerate((('Name', NAME), ('Version', VERSION))):
         y = 190 + i * 64
-        s += f'<rect x="572" y="{y}" width="296" height="52" fill="#1c302a"/>' + lock(582, y + 13)
-        s += T(614, y + 33, f'{k}: {v}', 19, '#9eb1a7')
-    s += '<rect x="572" y="318" width="296" height="222" fill="#1c302a"/>' + lock(582, 330) + T(614, 349, 'Artwork', 19, '#9eb1a7')
+        s += f'<rect x="572" y="{y}" width="296" height="52" fill="#233e31"/>'
+        s += T(584, y + 33, f'{k}: {v}', 19)
+    s += '<rect x="572" y="318" width="296" height="222" fill="#233e31"/>' + T(584, 349, 'Artwork', 19)
     s += f'<image x="588" y="366" width="264" height="148" href="{art}"/><rect x="588" y="366" width="264" height="148" fill="none" stroke="#5d7d66" stroke-width="2"/>'
-    s += T(572, 570, 'Read-only: stored in the level.', 16, '#a9b3aa')
+    s += T(572, 570, 'Stored in the level.', 16, '#a9b3aa')
     return s
 
 

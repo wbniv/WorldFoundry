@@ -159,7 +159,8 @@ void renderForm(Canvas& c,wfprops::Form& form){
  for(int i=state.firstRow;i<int(rows.size())&&i<state.firstRow+shown;++i){
   const auto& field=object->fields[rows[size_t(i)]];float y=top+(i-state.firstRow)*82;
   if(field.kind==10){c.box(listX,y+32,listW,2,muted);drawnRows().push_back({field.id,"spacer",listX,y,listX+listW,y+74,0});continue;}
-  c.box(listX,y,listW,74,field.readonly?0x1c302affu:field.kind==9?selected:card);
+  const bool aboutRow=wfprops::presentation(field)==wfprops::Control::About;   // information, not a locked setting: no padlock
+  c.box(listX,y,listW,74,field.readonly&&!aboutRow?0x1c302affu:field.kind==9?selected:card);
   // The row's own target goes first: targets are matched newest first, so segment taps
   // (added below) win over the row and choose that option instead of opening the sheet.
   c.hit(listX,y,listW,74,Kind::Row,i);
@@ -167,8 +168,8 @@ void renderForm(Canvas& c,wfprops::Form& form){
   for(size_t j=0;j<rows[size_t(i)];++j){const auto& marker=object->fields[j];if(marker.kind==6)group=marker.label;else if(marker.kind==5||marker.kind==7)group.clear();}
   if(!group.empty())c.label(listX+13,y+12,12,group,accent,false,listW-28);
   float labelY=y+(group.empty()?24:32),valueY=y+(group.empty()?52:59);
-  if(field.readonly){c.box(listX+13,labelY-3,13,10,muted);c.box(listX+15,labelY-9,2,7,muted);c.box(listX+22,labelY-9,2,7,muted);c.box(listX+17,labelY-11,5,2,muted);}
-  c.label(listX+(field.readonly?33:13),labelY,17,field.label,field.readonly?muted:ink,true,listW-(field.readonly?48:28));
+  if(field.readonly&&!aboutRow){c.box(listX+13,labelY-3,13,10,muted);c.box(listX+15,labelY-9,2,7,muted);c.box(listX+22,labelY-9,2,7,muted);c.box(listX+17,labelY-11,5,2,muted);}
+  c.label(listX+(field.readonly&&!aboutRow?33:13),labelY,17,field.label,field.readonly&&!aboutRow?muted:ink,true,listW-(field.readonly&&!aboutRow?48:28));
   const auto control=wfprops::presentation(field);
   // Segments: a TOGGLE enum with up to four options, and a two-option radio (unchanged).
   const int optionCount=choices(field);

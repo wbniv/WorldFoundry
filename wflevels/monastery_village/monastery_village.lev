@@ -1133,10 +1133,11 @@
 		{ 'I32' { 'NAME' "Prayer flags" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Smaller terrace stone" } { 'DATA' 0l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Smaller terrace earth" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'I32' { 'NAME' "Mipmapping test" } { 'DATA' 1l } { 'STR' "0" } }
 		{ 'I32' { 'NAME' "Waterfall streaks" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Simplified waterfall" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Rock" }
@@ -22116,7 +22117,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -13.9633636474609375(1.15.16) -17.3849945068359375(1.15.16) 6.4302124977111816(1.15.16) 1.3743237257003784(1.15.16) -8.4214105606079102(1.15.16) 12.1781358718872070(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -13.9622688293457031(1.15.16) -17.3779487609863281(1.15.16) 8.9354400634765625(1.15.16) 1.3622688055038452(1.15.16) -8.4220504760742188(1.15.16) 12.1875190734863281(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "string3.iff" } }
@@ -22203,9 +22204,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.5045680208131671(1.15.16) } { 'STR' "0.504568" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.8633719393983483(1.15.16) } { 'STR' "0.863372" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000001230013813(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.5045679288525735(1.15.16) } { 'STR' "0.504568" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.8633719990330357(1.15.16) } { 'STR' "0.863372" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000113598023(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -22508,7 +22509,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -26.7076263427734375(1.15.16) -8.3453798294067383(1.15.16) 9.6171340942382812(1.15.16) -24.4889831542968750(1.15.16) -5.2433428764343262(1.15.16) 10.9749479293823242(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -26.3793029785156250(1.15.16) -7.5224003791809082(1.15.16) 9.6609535217285156(1.15.16) -25.0775947570800781(1.15.16) -5.7023944854736328(1.15.16) 10.9029035568237305(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "line0.iff" } }
@@ -22595,9 +22596,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.8133736312389374(1.15.16) } { 'STR' "0.813374" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.5817415952682495(1.15.16) } { 'STR' "0.581742" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000004738076115(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.8133735656738281(1.15.16) } { 'STR' "0.813374" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.5817417403062185(1.15.16) } { 'STR' "0.581742" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000002155731783(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -22606,7 +22607,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -22.2768363952636719(1.15.16) -8.5335273742675781(1.15.16) 10.5221738815307617(1.15.16) -19.5190143585205078(1.15.16) -5.3817300796508789(1.15.16) 12.2231016159057617(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -21.9428195953369141(1.15.16) -8.1517934799194336(1.15.16) 10.5472040176391602(1.15.16) -20.0457820892333984(1.15.16) -5.9837517738342285(1.15.16) 12.2126979827880859(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "line1.iff" } }
@@ -22693,9 +22694,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.7525766094525655(1.15.16) } { 'STR' "0.752577" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.6585047245025635(1.15.16) } { 'STR' "-0.658505" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000004083720546(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.7525763213634491(1.15.16) } { 'STR' "0.752576" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.6585050324598948(1.15.16) } { 'STR' "-0.658505" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000002730607775(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -22704,7 +22705,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -29.2071247100830078(1.15.16) 8.9995489120483398(1.15.16) 12.8620777130126953(1.15.16) -25.6172409057617188(1.15.16) 9.7620019912719727(1.15.16) 14.0304279327392578(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -28.5638198852539062(1.15.16) 9.1361799240112305(1.15.16) 12.9063463211059570(1.15.16) -26.0639591217041016(1.15.16) 9.6671237945556641(1.15.16) 14.0166492462158203(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "line2.iff" } }
@@ -22791,9 +22792,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.2077552843838930(1.15.16) } { 'STR' "-0.207755" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.9781808331608772(1.15.16) } { 'STR' "0.978181" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000001685124369(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.2077551335096359(1.15.16) } { 'STR' "-0.207755" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.9781808495521546(1.15.16) } { 'STR' "0.978181" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0000002825338914(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 

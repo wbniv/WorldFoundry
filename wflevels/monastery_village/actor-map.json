@@ -337,10 +337,11 @@
     "Prayer flags": 143,
     "Smaller terrace stone": 144,
     "Smaller terrace earth": 145,
-    "Mipmapping test": 146,
-    "Waterfall streaks": 147,
-    "Simplified waterfall": 148,
-    "Show framerate": 150,
-    "Maximum surface height": 151
+    "Waterfall streaks": 146,
+    "Simplified waterfall": 147,
+    "Show framerate": 149,
+    "Maximum surface height": 150,
+    "Mipmapping": 151,
+    "About": 153
   }
 }

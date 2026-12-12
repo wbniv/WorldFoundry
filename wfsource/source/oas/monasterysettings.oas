@@ -24,4 +24,5 @@ TYPEHEADER(Monastery Settings,MonasterySettings)
     TYPEENTRYINT32(Simplified waterfall,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Use fewer and wider animated waterfall streaks")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+    @include about_settings.inc
 TYPEFOOTER

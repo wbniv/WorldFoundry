@@ -37,6 +37,7 @@
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
+	int32 About;               /* Minumum: 0 Maximum: 0 Default: 0 */
 };
 /*============================================================================*/
 #endif         /* monasterysettings_HT */

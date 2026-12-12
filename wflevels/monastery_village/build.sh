@@ -21,6 +21,8 @@ bash wftools/wf_blender/build_level_binary.sh monastery_village
 # The level's palette table (generate.py wrote it with palettes.py: yak coats x prayer-flag colour sets), after the ordinary assets, as the Discus tank does
 python3 scripts/attach_indexed_palette.py wflevels/monastery_village-standalone.iff \
     wflevels/monastery_village/monastery-palettes.bin wflevels/monastery_village-standalone.iff
+# The About card (name, version, concept-art thumbnail) in the level's own chunks, after the palette table
+python3 wflevels/monastery_village/about.py wflevels/monastery_village-standalone.iff wflevels/monastery_village-standalone.iff
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/monasterysettings.oad \
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/monastery_village/actor-map.json \
     --actor-name MonasterySettings --type MonasterySettings --title "Cloudgate Gompa" \
