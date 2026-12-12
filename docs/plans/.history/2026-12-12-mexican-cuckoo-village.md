@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ad503dca7) | Marigold Plaza: question 15 (flutter speed): as recommended |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/65798a633) | Marigold Plaza: question 4 (cultural review): Will lived in Mexico for many years |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/a9f968269) | Marigold Plaza: question 9 (seasonal events): all three that fit the region |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/048e03a66) | Marigold Plaza: question 16 (shared string code) decided |
@@ -16,6 +17,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+ad503dca7	author	Will Norris
+ad503dca7	added	2
+ad503dca7	deleted	2
+ad503dca7	files	1
+ad503dca7	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 65798a633	author	Will Norris
 65798a633	added	2
 65798a633	deleted	2
