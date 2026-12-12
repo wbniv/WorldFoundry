@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/36ff7ad68) | Docs: consecutive disk reads (in progress, cast1 timing A/B pending) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/016fc7e9c) | A2 verified on cast1; the 2026-12-07 Gompa 8.25 s hypothesis settled |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/1b6217202) | Stored bundles verified on cast1, tablet and Pixel; load-time item done |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/7c9ba1cc9) | Yule Lads' Cove: Numerals setting (runes default, Roman, Arabic); chimney-top flicker fix; translucent smoke |
@@ -17,6 +18,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+36ff7ad68	author	Will Norris
+36ff7ad68	added	50
+36ff7ad68	deleted	0
+36ff7ad68	files	1
+36ff7ad68	body	- Plan (Yule Lads' Cove, "Consecutive disk reads without a seek"): what\n  changed, why nothing relied on the rule (the PlayStation CD path it kept\n  callers portable to is gone), the disk_file / perm_read /\n  pixelmap_context_loss tests (Debug and Release), the desktop lseek/read\n  count (14 -> 4, 16 -> 6; reads and bytes identical), why Level::Level's\n  IPLT/DLOG seek back stays, and the cast1 runs so far: no fatal error,\n  the disk phase unchanged; a counted-phase difference is being\n  attributed with a pack of 4ba55744e without this change.\n- Level guide: the DiskFileHD contract in the load-time section.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 016fc7e9c	author	Will Norris
 016fc7e9c	added	51
 016fc7e9c	deleted	0
