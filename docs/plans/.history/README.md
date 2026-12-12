@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/f352e8ef5) | TODO: aquarium tank settings done; the Aquarium's rebuild drift recorded |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/47f88bc45) | Plan index: add the Yule Lads' Cove plan row |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/b26b5e076) | Plan index: rows for the Lantern Bridge water and Dutch village coffeeshop plans |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8bd5d24ec) | Plan: Advent candles with flickering flames, and Candles, Flicker and Time of day settings |
@@ -114,6 +115,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+f352e8ef5	author	Will Norris
+f352e8ef5	added	1
+f352e8ef5	deleted	0
+f352e8ef5	files	1
+f352e8ef5	body	- Done: the seven tanks have their own settings holder (Speed everywhere,\n  Population for Tiger Barbs and Blue Shrimp); verification recorded in\n  docs/plans/2026-12-11-aquarium-tank-settings.md, so its Inbox line goes.\n- The "committed levels no longer match what their sources build" item gains the\n  Aquarium: every untouched tank changed on rebuild (.lvl +1496 bytes, Room0.tga\n  an empty page since b7ebf8f5d, .ruv, the reef meshes, Planted Tank's stale .lev).\n- docs/plans/README.md: the plan's row.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 47f88bc45	author	Will Norris
 47f88bc45	added	1
 47f88bc45	deleted	0
