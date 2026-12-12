@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/eed92974f) | Marigold Plaza Phase 1: gate evidence in the plan; cast1 probe packer (baseline pending) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4bf947f23) | Marigold Plaza plan: About sheet, live comparison switches and the Verification checklist |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/82639bb2b) | Marigold Plaza Phase 0: perm page against the landed cast1 measurement (4096 x 4096 plan, RGB5_A1, about 47 MB of 64 MiB); cast1 phase reader |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/a94dee162) | Marigold Plaza Phase 0: perm-page re-cook of the 26 maps at the three page plans |
@@ -22,6 +23,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+eed92974f	author	Will Norris
+eed92974f	added	28
+eed92974f	deleted	0
+eed92974f	files	1
+eed92974f	body	Phase 1 results: layout holds together; Journey clearance passes (19 legs, eye >= 0.61 m); dial 12.9 %\nof frame height in the engine's held view; the four grey-box views as engine captures. The cast1\nbaseline is pending: the probe replaces cast1's selected Clocks Dream and the installed build could\nnot be identified to restore it. probe.sh builds the one-level probe APK.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 4bf947f23	author	Will Norris
 4bf947f23	added	15
 4bf947f23	deleted	1
