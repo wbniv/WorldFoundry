@@ -843,8 +843,7 @@ now. Recalc **per
 closed shell before merging** shells that share vertices, or the recalc flips faces at random.
 A lone open quad has no "outside" for the recalc to find: wind it counter-clockwise as seen from
 its visible side. Verify by A/B-ing `WF_CULL=0` against the default, not by whether a box survives
-(a box keeps its inner faces either way). Genuinely two-sided surfaces (matte, billboards) set the
-material `DOUBLE_SIDED` flag. Current checked-in models were individually
+(a box keeps its inner faces either way). **Double-sided is the exception, not the default.** A solid model is single-sided with correct winding, which is what the culling expects and the cheapest way to draw it. Only a genuinely two-sided, thin, one-layer sheet seen from both sides (cloth and flags, crossed smoke cards, leaves, a matte or billboard) sets the material `DOUBLE_SIDED` flag, which exempts that material's faces from the backface cull. Author it in Blender as the material custom property `wf_double_sided` (the exporter, `wftools/wf_blender/export_level.py`, turns it into flag 8). If you reach for it on a solid, wind the model correctly instead. Current checked-in models were individually
 reviewed and migrated for this convention; an external `.iff` created for the
 old reversed engine hand needs offline conversion before use. Full rules and
 the `WF_CULL` toggle: [level-design-troubleshooting.md → Mesh face normals & backface culling](level-design-troubleshooting.md#mesh-face-normals--backface-culling).
