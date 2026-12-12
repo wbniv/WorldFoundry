@@ -347,8 +347,12 @@ chunk, and back to the start of a 2&nbsp;KB sector for each small read (`ReadAli
 deflated asset larger than 64&nbsp;KB, Android uses a streaming inflater. A forward seek inflates and
 discards the gap. A **backward seek restarts the inflater and inflates from byte 0**. So a
 deflated bundle makes each backward seek cost the level's *offset in the bundle*, not the bytes it
-reads. `AssetManager::LoadPermanents` → `ReadCompactMipAssets` makes about 12 backward seeks for a
-7-asset PERM chunk (about 2 per small asset, plus 2). On cast1, which inflates about 77.5&nbsp;MB/s,
+reads. From 5d2c651b9 to A2 (2026‑12‑12), `AssetManager::LoadPermanents` → `ReadCompactMipAssets` made
+about 12 backward seeks for a 7-asset PERM chunk (about 2 per small asset, plus 2). Since A2,
+`ReadPermanentAssets` (`asset/permread.hp`) reads the chunk with one forward read and uploads
+everything from memory, standalone mip levels included; `tests/perm_read_test.cc` fails if it ever seeks
+back. **Engine rule:** read a chunk whole and parse it in memory; never read a bundle piecewise
+through `ReadAlignedFileRange` in a loop. On cast1, which inflates about 77.5&nbsp;MB/s,
 the last level of the 79&nbsp;MB Clocks pack spent 11.5&nbsp;s of a 14&nbsp;s launch there. The same level
 from a one-level bundle took 0.165&nbsp;s. The UI font read (a fresh handle that reads the last
 chunk) cost another 1.0&nbsp;s for every level. The full evidence is in the Yule Lads' Cove plan's

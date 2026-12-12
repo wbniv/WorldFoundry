@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/1b6217202) | Stored bundles verified on cast1, tablet and Pixel; load-time item done |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/7c9ba1cc9) | Yule Lads' Cove: Numerals setting (runes default, Roman, Arabic); chimney-top flicker fix; translucent smoke |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/8f9b41f42) | Docs: load time on Android, stored bundles, and the sweep of every flavor |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/df515acd6) | Yule Lads' Cove load time: the 11 s is deflate rewinds of cd.iff |
@@ -15,6 +16,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+1b6217202	author	Will Norris
+1b6217202	added	53
+1b6217202	deleted	1
+1b6217202	files	1
+1b6217202	body	- cast1 with screensaver-clocks-release-stored1 (lavahalo1, cd.iff\n  stored, same bytes): loading:start -> assets=0/7 for Yule Lads' Cove\n  0.049 / 0.016 s (was 11.4-11.6 s), launch to first frame 0.78 / 0.54 s\n  (was 13.8 s); Cloudgate Gompa 0.52 s (was 10.6 s), 2.28 s to first\n  frame (was 14.1 s). Aquarium Discus (end of bundle) deflated vs stored:\n  font 0.43 -> 0.05 s, seek+header 0.54 -> 0.03 s.\n- The 12 rewinds date from 5d2c651b9 (ReadCompactMipAssets replaced one\n  forward ReadBytes of PERM); the A2 TODO restores a single read.\n- Per-flavor table: every flavor's newest APK converted by\n  swap-apk-assets.py and audited; AGP's compressSeahorseReleaseAssets\n  writes cd.iff stored with the new Gradle setting.\n- TODO: load-time item to Done; A2 added (T3).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 7c9ba1cc9	author	Will Norris
 7c9ba1cc9	added	107
 7c9ba1cc9	deleted	1

@@ -1020,3 +1020,54 @@ The fix is bundle-wide: the font and seek terms go in Aquarium as in Clocks. The
 | game snowgoons | `worldfoundry-snowgoons-release.apk` | cd.iff 3.0&nbsp;MB | 11.0&nbsp;MB, FAIL (deflated) | 13.5&nbsp;MB, pass (stored, 4-byte aligned) |
 
 AGP's own asset step confirms the Gradle setting: `gradlew :screensaver:compressSeahorseReleaseAssets` with `noCompress += ".iff"` writes `assets/cd.iff` stored (3&nbsp;868&nbsp;672 bytes), where every APK built before it has the bundle deflated. No full Gradle APK was built for this change; the next pack build of each flavor will carry it, and `check-screensaver-apk-assets.py` will fail if it does not. No `test` flavor exists; `testAdvent` is a unit-test source set with no APK.
+
+### A2: one forward read of the PERM chunk (2026‑12‑12)
+
+Will said go on 2026‑12‑12. This is the TODO item "Read PERM once, forward, and reuse the sector in `ReadAlignedFileRange` (A2)".
+
+**Cause.** Commit `5d2c651b9` replaced `LoadPermanents`'s single forward `ReadBytes` with `ReadCompactMipAssets`. That function read every asset header, then the RMUV, then every asset, each through `ReadAlignedFileRange`, which seeks back to the start of a sector it has already passed: 12 backward seeks for 7 assets. It also streamed each standalone mip level back from disk while the slot was built (`RestoreTextureMip(*mipDisk, …, false)`), and those reads seek back as well. With stored bundles (A1) each backward seek costs one sector re-read. With a deflated bundle it re-inflates from byte 0.
+
+**Design.** `asset/permread.hp`'s `ReadPermanentAssets` reads the sector-aligned chunk named by the level's TOC with one `SeekRandom` and one `ReadBytes`, then validates every asset extent in memory. A malformed chunk returns false, and `LoadPermanents` stops with `FatalError("invalid permanent asset chunk")`. `AssetSlot` then reads every asset from that buffer, standalone mip levels included, and keeps each level's file offset and size, which a GL context loss needs to read the level back. `AssetSlot::RestoreMipLevels` restores a page's levels with one aligned read of the span they cover (`RestoreTextureMips`), not one read per level. A failed restore is now a `FatalError`, where it used to log and switch the mips off. The compaction step (`CompactMipAssets`, the 20-byte in-memory descriptors, the `mipDisk` path) is gone.
+
+**Rejected: keep the in-memory compaction and stream the mip levels.** The descriptors existed only to keep standalone mip payloads out of RAM while the slot is built. That saving is the payload size: 5.5&nbsp;MB of a 51.9&nbsp;MB chunk for the 2026‑12‑07 Gompa, and nothing for any level in the current packs, none of which has a standalone mip page. Its price was reading those payloads back from disk, which seeks back. A single streaming pass cannot tell the mip levels apart before it reaches them either, because the RMUV that marks them comes after the first mip level (entry 8 of 13, after entry 4). So peak memory is now the whole chunk, as it was before `5d2c651b9`.
+
+**Room loads and the other reads.** `LoadRoomSlot` and `ReloadPixelMap` already make one seek and one forward read per room or page, so they are unchanged. One backward seek remains in `Level::Level`: after reading an IPLT or DLOG locator's payload, it seeks back to resume (Cloudgate Gompa's 0.96&nbsp;s header while deflated). It costs one sector re-read with stored bundles, and it is left as a finding in the `DiskFileHD::ReadBytes` TODO.
+
+**Seek counts, real code on real bundles** (a scratch harness linked against the Debug engine, with a disk that counts every call):
+
+| PERM chunk | Old `ReadCompactMipAssets` | `ReadPermanentAssets` |
+|---|---|---|
+| Clocks L18, Yule Lads' Cove (2.3&nbsp;MB) | 27 seeks, **12 backward**, 26 reads | 1 seek, **0 backward**, 1 read |
+| Clocks L16, Cloudgate Gompa (33.7&nbsp;MB) | 27 seeks, **12 backward**, 26 reads | 1 seek, **0 backward**, 1 read |
+| 2026‑12‑07 Gompa, one-level bundle (51.9&nbsp;MB, 3 standalone mip levels) | 42 seeks, **14 backward**, 41 reads | 1 seek, **0 backward**, 1 read |
+
+`load_seek_replay.py --engine a2` gives the same counts.
+
+**Tests (Debug container build, asserts on).** `ctest -R perm_read` (new) and `pixelmap_context_loss` (span restore, under Xvfb) pass. The Debug desktop engine loads and presents Clocks L16, Clocks L18 and the 2026‑12‑07 Gompa with its standalone mip levels, with no error. The Android build of the change is `screensaver-clocks-release-a2perm1-a37d7d453.apk` (Gradle `assembleClocksRelease` from a clean worktree at `a37d7d453` plus A2; sha256 `422876f4…ce31d9377`). Its `cd.iff` is stored by the Gradle setting, which also proves A1 end to end, and it passes `check-screensaver-apk-assets.py clocks`.
+
+**The 2026‑12‑07 Gompa hypothesis, settled on cast1.** A one-level bundle of the 2026‑12‑07 Gompa (13 assets, standalone mip levels as entries 4 to 6, from the bundle of that day), run with `LEVEL=monastery_village`:
+
+| Probe | Engine | `cd.iff` | Pre-count | Count 0/13 → 13/13 | Three mip-level steps | Host → presented |
+|---|---|---|---:|---:|---:|---:|
+| P1 J‑fc26c1793db5 | old (`numerals1`) | deflated | 5.98 | 7.90 | 1.06 + 0.72 + 0.62 = 2.40 | 16.72 |
+| P1 J‑f7c831d3a2d6 | old | deflated | 5.94 | 7.72 | | 16.19 |
+| P2 J‑0608769d8c41 | old | stored | 0.77 | 6.25 | 0.55 + 0.13 + 0.04 = 0.72 | 8.35 |
+| P3 J‑6783bbef58b4 | A2 | deflated | 0.69 | 6.14 | 0.49 + 0.11 + 0.04 = 0.64 | 9.67 |
+| P4 J‑2489a1f65fa8 | A2 | stored | 1.01 | 6.12 | 0.47 + 0.11 + 0.03 = 0.61 | 8.43 |
+
+P1 reproduces the 2026‑12‑07 trace: 5.89&nbsp;s before the count and 8.25&nbsp;s in it then, 5.98&nbsp;s and 7.90&nbsp;s now. **Answer: the hypothesis was partly right.** The mip-restore rewinds were about **1.8&nbsp;s** of the 8.25&nbsp;s in the count. Steps 2→3 and 3→4, about 3.5 and 2.0&nbsp;s in every probe whatever the engine and the storage, are the two large texture pages being converted and uploaded; that is the remaining 5.5&nbsp;s, and A1 and A2 do not touch it. A2 removes the rewinds even from a deflated bundle: P3's pre-count is 0.69&nbsp;s against P1's 5.98&nbsp;s. With stored bundles, P4's pre-count was 0.24&nbsp;s slower than P2's on this 51.9&nbsp;MB chunk. A2 now reads the 5.5&nbsp;MB of mip payloads in that one read, where the old code skipped them and read them in the count; the count is 0.13&nbsp;s shorter. Each is a single first-launch-after-install sample.
+
+**The A2 pack on cast1** (`a2perm1`, installed with `WF_CC_LARGE_APK=87097833 task chromecast:submit WORKFLOW=install APP=clocks`, J‑f386a9348370; seconds after `loading: start`):
+
+| Level | Run | → `assets=0/N` | Host → presented | stored1 baseline (2026‑12‑11) |
+|---|---|---:|---:|---|
+| Yule Lads' Cove | J‑1ce09106e4e3, first after install | **0.044** | 0.59 | 0.049, 0.78 |
+| Yule Lads' Cove | J‑e3f598810848 | **0.013** | 0.49 | 0.016, 0.54 |
+| Cloudgate Gompa | J‑5714958b56a3, first Gompa launch | **0.566** | 2.21 | 0.518, 2.28 |
+| Cloudgate Gompa | J‑b3f5490bfee9 | **0.092** | 1.77 | — |
+
+Yule Lads' Cove is as fast as stored1 or faster. Gompa's first launch is 48&nbsp;ms slower than stored1's single sample, inside what a cold 33.7&nbsp;MB flash read varies by, and its second launch is 0.092&nbsp;s. No regression found.
+
+**cast1 afterwards** (J‑4b5c2691ebd6 against J‑fd1ec61c5242 from before): Clocks Dream selected, `enabled` 1, `activate_on_sleep` 1, `stay_on_while_plugged_in` 0, the same 19-level roster, and every setting identical, `clock` = `iceland_cuckoo_village` and the Numerals field included. cast1 now runs `a2perm1`. It was not installed on the tablet or the Pixel; that waits for Will.
+
+**Every flavor needs a rebuild to get A2.** The change is in the shared engine, so it reaches each app only with a rebuilt native library: the screensaver flavors clocks, aquarium, advent, seahorse, planted, tidespike and lavaspike; the game apps (`android/app`: aquarium, condo, qbert, smb, snowgoons and the rest); and the desktop, macOS and iOS engines. Only Clocks was rebuilt. For the current content the difference is load speed only: no level in the current packs has a standalone mip page, so no level takes the changed upload path.

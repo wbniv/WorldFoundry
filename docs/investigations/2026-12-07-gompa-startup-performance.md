@@ -2,7 +2,7 @@
 
 2026-12-07 · Investigation in progress
 
-> **Update 2026‑12‑11.** The "level construction to permanent phase" interval below is now explained: the APK held `cd.iff` deflated, and every backward `AAsset` seek re-inflates it from byte 0 ([Yule Lads' Cove plan, "Load time (2026‑12‑11)"](../plans/2026-12-02-icelandic-cuckoo-village.md#load-time-20261211)). Bundles are now stored in every flavor. **Hypothesis, not verified:** this build's 8.25&nbsp;s *inside* the 0/13 to 13/13 count may be the same cause, because it streamed standalone mip levels through `RestoreTextureMip`, whose reads seek back. The build is gone; a TODO tracks the check.
+> **Update 2026‑12‑11.** The "level construction to permanent phase" interval below is now explained: the APK held `cd.iff` deflated, and every backward `AAsset` seek re-inflates it from byte 0 ([Yule Lads' Cove plan, "Load time (2026‑12‑11)"](../plans/2026-12-02-icelandic-cuckoo-village.md#load-time-20261211)). Bundles are now stored in every flavor. **Settled 2026‑12‑12** by re-running this level on cast1: about 1.8&nbsp;s of the 8.25&nbsp;s inside the count was mip-restore rewinds (`RestoreTextureMip` seeking back in the deflated bundle). About 5.5&nbsp;s is converting and uploading the two large texture pages (the steps 2→3 and 3→4), whatever the storage. See the plan's A2 section.
 
 The largest observed opportunity is in level and permanent-asset loading, not the final frame. The progress-screen animation also adds measurable startup cost: approximately 1.3 seconds in two single off/on/off comparisons. These measurements identify where to investigate; they do not yet identify which operations within those phases are responsible.
 
