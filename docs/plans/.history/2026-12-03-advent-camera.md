@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/9b74d54bc) | Advent: wf_args.txt keeps only the room slot, so the 2048x1920 perm page loads (the app aborted at launch on cast1) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3fdc4113e) | Advent camera plan: no-break spaces in the device check note |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4dec043ca) | Advent Depth haze: cast1 device check recorded (FAIL: the eed92974f build leaves the screen at launch; cast1 restored) |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/2de07dbd0) | Advent: Depth haze checkbox, the camera's fog moved live through FOG_NEAR and FOG_FAR system mailboxes |
@@ -18,6 +19,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+9b74d54bc	author	Will Norris
+9b74d54bc	added	10
+9b74d54bc	deleted	0
+9b74d54bc	files	1
+9b74d54bc	body	Since b7ebf8f5d a one-room level cooks into the perm page; Advent's is 2048x1920 and its wf_args.txt\nstill capped perm at 1024x1024, so every launch hit VideoMemory's FatalError (SIGABRT on cast1, exit\nhistory J-12b06d53ac70; message reproduced on the desktop engine). Per the perm-VRAM plan an app keeps\nonly its slot. Regression test tests/test_advent_vram_args.py.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 3fdc4113e	author	Will Norris
 3fdc4113e	added	1
 3fdc4113e	deleted	1
