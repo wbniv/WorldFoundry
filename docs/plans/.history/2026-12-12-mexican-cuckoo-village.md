@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/8a66a1e3d) | Marigold Plaza: question 12 (settings) takes the recommendation |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ad84723c6) | Marigold Plaza: question 11 (concept art) takes the recommendation |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/826365cc3) | Marigold Plaza: decisions on questions 1-3 and 5-8; sound moves to a TODO for every screensaver level |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/180a74064) | Marigold Plaza: Will chose Lake Patzcuaro (question 5) |
@@ -9,6 +10,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+8a66a1e3d	author	Will Norris
+8a66a1e3d	added	2
+8a66a1e3d	deleted	2
+8a66a1e3d	files	1
+8a66a1e3d	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 ad84723c6	author	Will Norris
 ad84723c6	added	2
 ad84723c6	deleted	2
