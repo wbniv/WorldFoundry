@@ -170,7 +170,7 @@ Weather has a standard shape: **Winter months / On / Off** (or the village’s s
 
 ## Process
 
-1. **Plan** with mockups (day, night, performance, settings form) and diagrams. Start from the [attached files](#starting-a-village-the-attached-files).
+1. **Plan** with mockups (day, night, performance, settings form), grey-box and wireframe views, the generated and catalogued texture maps, and diagrams. Start from the [attached files](#starting-a-village-the-attached-files), including the [plan template](cuckoo-clock-village/plan-template.md). The plan stops at "awaiting review"; the level is built after approval.
 2. **Spike what is risky first**, on a device (many animated cloths, translucent steam, a very tall layout), before committing the design to it. **Grey-box** the sightlines and camera route.
 3. **Clock first:** `timeline.py`, director and VM test.
 4. **Dress** the troupe and animal, then the village.
@@ -186,13 +186,17 @@ A new village starts from this page and the files in [`cuckoo-clock-village/`](c
 |---|---|
 | [village_layout_checks.py](cuckoo-clock-village/village_layout_checks.py) | The layout checks: dial at least 10 % of picture height from the front eye (D1), about 24 house sites that do not overlap, keep out of the clock building, bank and lane, and do not sit in rows, nothing standing in front of the dial, procession marks spaced. |
 | [render_pngs.sh](cuckoo-clock-village/render_pngs.sh) | Renders every mockup `.html` in a plan's bundle directory to a same-basename 1440 × 900 PNG with headless Chrome. |
+| [plan-template.md](cuckoo-clock-village/plan-template.md) | The plan's outline: every section a village plan must have, in order, with what each must say. Copy it to `docs/plans/`, fill it in, and keep every heading (Will, 2026‑12‑12). |
 
 **Plan mockups** live in the plan's co-named bundle directory, as self-contained 1440 × 900 pages:
 
 1. **Layout data first.** One `layout_data.py` holds the village's numbers (footprint, bays, marks, clock, 24 house sites in placement order, front eye, Journey keyframes) and calls the checks; it also writes `layout.json`. The drawings read it, so the plan and the numbers cannot drift.
 2. **Drawings:** an overhead plan, a front elevation, a Houses drawing (the same plan at three counts with the sites numbered, to show the order and that nothing reshuffles) and the concept art.
-3. **The settings form**, as a replica of the level's own Level Settings form (sheets rail, focused row, ◀ ▶), never page widgets, with the Houses slider and every other field from the table above.
-4. Run `python3 layout_data.py` (it must print “layout holds together”), build the pages, then `cuckoo-clock-village/render_pngs.sh <bundle dir>`, and look at each PNG.
+3. **Grey-box and wireframe views** (Will, 2026‑12‑12): live 3D pages of flat-shaded blocks and of wireframe, seen through the level's own cameras (the held performance view and the Journey keyframes). They read `layout.json`, so they show the same numbers as the drawings. Building the level is still a later step. The Advent plan's `scene3d.js` mockups are the worked example of the technique.
+4. **The settings form**, as a replica of the level's own Level Settings form (sheets rail, focused row, ◀ ▶), never page widgets, with the Houses slider and every other field from the table above.
+5. Run `python3 layout_data.py` (it must print “layout holds together”), build the pages, then `cuckoo-clock-village/render_pngs.sh <bundle dir>`, and look at each PNG.
+
+**Texture maps are part of the plan** (Will, 2026‑12‑12): the plan lists every model and kit piece, assigns each to a texture page (size, tiling, UV layout, palette from the concept art), generates every page, and catalogues them with thumbnails, prompts and provenance. Claude writes the prompts and Codex's image generator renders the maps (never painted by hand or procedurally); check each result by eye and redo failures; composite any text or numerals by script, because image generators misdraw them. Prompts and full-resolution PNGs live in `wflevels/<id>/textures/` so the level can use them later; the plan bundle holds only small thumbnails. The worked example is the [Advent plan's "Textures (by Codex)"](../plans/2026-12-01-advent-24-buildings.md) section.
 
 Worked example: [Yule Lads' Cove](../plans/2026-12-02-icelandic-cuckoo-village.md).
 

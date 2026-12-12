@@ -1,0 +1,132 @@
+# <Village name>: a <place> cuckoo clock village
+
+> **How to use this template.** Copy it to `docs/plans/YYYY-MM-DD-<place>-cuckoo-village.md`, make the co-named bundle
+> directory `docs/plans/YYYY-MM-DD-<place>-cuckoo-village/`, and replace every `<...>`. Delete this box. Keep every
+> heading, so plans stay comparable; write "not applicable: <reason>" instead of removing one. Read the
+> [village HOWTO](../cuckoo-clock-village.md) first: this template says what a plan must contain, the HOWTO says how
+> each part is decided. Do not copy an older village's plan: its numbers and its mistakes come with it.
+> A plan stops at **awaiting review**. The level is built only after Will approves it.
+
+**Status:** plan awaiting review · **Proposed level id:** `<place>_cuckoo_village` (a proposal: ids are permanent, so
+Will decides) · **Display name:** <name> · **Concept art:** [link](<bundle>/concept.html)
+
+## The idea
+
+Two or three sentences: the place, the occasion, the mood, what calls the hour. Quote the brief in Will's words and
+link the concept art. Say what is invented and what is real.
+
+## Region and cultural care
+
+- **Inspiration:** one or two real places, each with cited public sources. Candidates only, none verified until a
+  source is read.
+- **Customs and events:** what is researched, with citations; what is not certain (say so).
+- **Avoid:** caricature, sacred objects used as toys, real family portraits, religious artwork, brands and logos.
+- **Review:** who will give an informed cultural review before release, what it checks, and when. Put it in
+  "Risks and open questions" if it is not arranged.
+
+## Visual target
+
+The concept art, labelled as a visual target and not a capture. The painting's day, dusk and night looks, and what
+must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the prompts in the bundle.
+
+## Shape and camera
+
+- Footprint (at least as large as the German village, 38 × 24 units), the clock building, the plaza, bays and routes.
+- **Dial at least 10 % of picture height** from the held performance view, nothing standing in front of dial, hatch or
+  parade.
+- Held performance view, Journey keyframes, and a separate path for the touring camera.
+- About 24 house sites in placement order (the Houses setting), organically scattered, never in rows.
+
+The numbers live in `layout_data.py` in the bundle, which runs the layout checks and writes `layout.json`. Every
+drawing and 3D mockup reads it.
+
+## The cast
+
+A table: each performer, its role, its resting bay, its pivots (arms, head, instrument), its return route. At least
+four distinct performers unless the plan has an exceptionally clever or comical reason (HOWTO C1). Plus the animal or
+bird that calls the hour, its hatch and its doors.
+
+## The show
+
+The hourly show as a sequence (Mermaid `sequenceDiagram`): who appears when, how many calls, the quarter-hour solos,
+the exit and return. A state diagram (`stateDiagram-v2`) for any actor with modes. What happens at entry mid-show
+and when the clock jumps.
+
+## Time, dial and numerals
+
+Which half of the day the dial shows (HOWTO D6), the numerals, how night reads, and the timeline's source of truth
+(`timeline.py`).
+
+## World and life
+
+The ground, hillside, sky (shared skydome builder), day and night recipe, lights, water, effects, the small ambient
+life. Which effects are optional settings and why.
+
+## Settings
+
+A table of every Level Settings field: name, default, range, purpose. Include **Houses** (0–24), Camera, Time of
+day, Parade, any density or effect switches, and **Seasonal events** (On by default), with the candidate events for
+this place: date window, source, and "candidate, unverified" until checked. Sound stays off until original or
+licensed audio exists. A mockup replica of the real Level Settings form shows them (never page widgets).
+
+## Models and texture maps
+
+**Every model and kit piece, listed, with its texture map generated and catalogued here.** A plan is not ready
+without this section.
+
+1. **Model catalogue.** A table: each model or kit piece (façade variants, roofs, arches, steps, doors and windows,
+   props, effects, the dial and hands, hatch, the animal, each performer, ground, hillside, skydome), its triangle
+   estimate, and the texture page it uses.
+2. **Texture pages.** A table: page name, size, tiles or not, UV layout grid, palette, which models use it.
+   Palette comes from the concept art.
+3. **Generated.** Codex's image generator renders every page from prompts that Claude writes (never painted by hand
+   or procedurally). Prompts live in `wflevels/<id>/textures/prompts/`, the full-resolution PNGs in
+   `wflevels/<id>/textures/src/`, and `PROVENANCE.md` records tool, date and prompt. Each result is checked by eye;
+   failures are redone and noted. Text and numerals are composited by script, because image generators misdraw them.
+4. **Catalogue in the plan.** Small quantized thumbnails inline, a link to each prompt and source image, and the total
+   size committed.
+5. **Respect.** No real portraits or religious artwork, and no literal copy of the concept's figures.
+
+## Mockups
+
+All are self-contained 1440 × 900 pages with a same-basename PNG, under 512 KB each and 8 MB per bundle, rendered with
+`render_pngs.sh` and looked at:
+
+- Overhead plan, front elevation, and the Houses drawing at three counts with sites numbered.
+- **Grey-box** view: a live 3D page of flat-shaded blocks for façades, roofs, the clock building, the plaza, the
+  hillside, the bays, and stand-ins for the dial, hatch and animal, seen through the level's own cameras (the held
+  performance view and the Journey keyframes).
+- **Wireframe** view of the same scene and cameras.
+- Day, dusk, night and performance looks (art, labelled as targets).
+- The settings form replica.
+
+## How it fits together
+
+Mermaid diagrams of the mechanism: a flow from clock time to the show, the settings path, the build pipeline. Render
+the page and confirm each one drew (quote labels that contain `@`; use `<br/>` for line breaks).
+
+## Cost and budget
+
+How triangles, draws and overdraw will be measured on cast1, and the budget they are measured against. Do not state
+a measured number the plan has not measured. Candle glow, marigolds, water and other independently benchmarkable
+features each get their own live switch.
+
+## Build and gates
+
+The directory (`wflevels/<id>/` with `build.sh`, `timeline.py`, `forth.py`, the Blender generator, `README.md`), the
+order of work (the HOWTO's Process), and the gates: the layout checks print "layout holds together", the timeline
+self-test, the VM test, the PC run, then device checks in the HOWTO's batch order.
+
+## Acceptance
+
+The HOWTO's acceptance checklist, copied here with this village's specifics, plus anything particular to this
+place.
+
+## Risks and open questions
+
+The questions for Will, the cultural review, anything the plan could not decide, and what would change the design.
+Mark decisions as they are made: `Decisions (Will, YYYY‑MM‑DD: "...")`.
+
+## Next step
+
+What happens after approval: the grey-box level build, then the HOWTO's order.
