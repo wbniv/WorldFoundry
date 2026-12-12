@@ -7,3 +7,6 @@
 !*-standalone.iff.txt
 !actor-map.json
 !README.md
+# Codex source images and their prompts are inputs, not build output: a clean checkout must be able to build the level
+!textures/
+!textures/**
