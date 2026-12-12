@@ -2,7 +2,6 @@
 
 ## Open
 
-- [verify T4] Gompa About sheet: read-only Name, Version and small concept-art rows in the level settings (engine image row; art stored in the level's chunks, not a file). Phases 1 to 4 landed 2026‑12‑12: desktop TV and touch captures, rotation timer restored (`22ffaab59`), APK `848e7480…` on cast1 and the Pixel, cast1 shows the sheet. **Missing:** the phone touch form on the Pixel (needs injected touches, so a heads-up to Will first). Load time on cast1 is 7.4 to 7.9&nbsp;s against 2.19&nbsp;s before, from the 2026‑12‑06 mip pages, not the card: Will to decide whether that Gompa stays in the pack. See [plan](docs/plans/2026-12-12-gompa-about-sheet.md#results).
 
 - [T4] **Advent: yaw switch for the buildings (camera plan Phase Y).** Will 2026‑12‑03: the buildings' tilt of up to 0.8° should be switchable ("why not?"). Needs per-building actor origins so a mesh actor turns about its own origin, plus the heading write; the all-off review level must be exactly square and a cast1 profile recorded. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Advent building detail: modelled geometry, fitted bodies.** Will 2026‑12‑03: "textures look really good, but models are too basic. increase the number of polygons"; real awning (day 10), Tudor house (7), windows and frames not perfectly square; day 14 pagoda flat, needs curves; day 24's painted snow corners look disconnected; day 3's roof is bizarre; \"do a sweep of all the buildings\" (done in the plan: 24 audited, day 9 is the wrong kind of building). Causes: modelled roofs disagree with the painted rooflines, and the square art sits on boxes of other shapes. Plan: fit rule plus outline extrusion, window relief from the lit/unlit mask, real landmarks, soft corners, each behind a Level Settings checkbox; Phase 0 measures triangle cost on cast1 first. Rank T4: design and implementation across the generator, and a wrong turn is expensive. See [plan](docs/plans/2026-12-03-advent-building-detail.md).
@@ -298,6 +297,7 @@
 
 ## Done
 
+- ✅ 2026‑12‑12 — [gompa-about-sheet] Read-only About sheet (name, version, concept art in the level's chunks), on cast1 and the Pixel. See [plan](docs/plans/2026-12-12-gompa-about-sheet.md).
 - ✅ 2026-12-12 — [cast1-perm-page] Gompa held an 8192×8192 RGB5_A1 page (128 MiB) 600 s on cast1; art budget now 64 MiB. See [plan](docs/plans/2026-12-12-cast1-largest-perm-page.md).
 - ✅ 2026-12-12 — [dfhd-consecutive-reads] DiskFileHD reads continue without a seek; misuse and short reads fail loud; cast1 OK. See [plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md).
 - ✅ 2026‑12‑12 — [gompa-30fps-summary] 135 MB of Gompa FPS, snow and atlas evidence condensed to one report, 9 cropped images. See [report](docs/investigations/2026-12-12-gompa-30-fps-and-snow-summary.md).

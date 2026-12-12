@@ -29,7 +29,18 @@ The standalone grew from 37 324 800 to 55 906 304 bytes. The About card is 113 9
 
 Memory snapshot after the About sheet ([`meminfo.txt`](meminfo.txt)): TOTAL PSS 235 312 KiB, GL mtrack 105 776 KiB, close to the 235 551 and 104 820 KiB another session recorded on the same Gompa earlier the same day (J‑6e86e82668cc). On-screen FPS 26 to 30 at night in the scene (pinned run captures).
 
+## The phone's touch form on the Pixel (J‑3674c173c0d9, PASS)
+
+A coordinator touch session (`record`, `INTERACTIVE=true`, `TOUCH=true`, `RECORD=false`) on `phone-pixel-8-pro`, after Will's heads-up. The installed Clocks APK already was `848e7480…` (`apk-installations.json`: `reuse`, `exact-match`), so nothing was installed. Injected touches: a drag up on the menu, a tap on Cloudgate Gompa, a tap on Settings, a tap on About, then Cancel. The frame is 2244 × 1008, rotation 1, app content x 113 to 2244.
+
+| Form open | About tab |
+|---|---|
+| [![](pixel-form.png)](pixel-form.png) | [![](pixel-about.png)](pixel-about.png) |
+
+The About tab shows one row, **Cloudgate Gompa  1.0.0** with the picture at its right end, no padlock, and the help line "The name and version of this level and a small picture of its concept art". This is the same layout the desktop draw list gives (`about-touch-real.png` in the plan): section rail on the left, the one About row, Cancel and Apply; only the 113 px inset on the left differs.
+
+Restored and read back with `screensaver-list` before and after: selected Dream `org.worldfoundry.game.clocks/…ClocksDreamService`, enabled 1, activate on sleep 1, idle timeout 1 800 000 ms, sleep timeout −1, stay on while plugged in 0, the Clocks `clock` setting `random`: all unchanged. The session's own settings (stay on 7, screen-off timeout 997 s) were restored by the coordinator (`job-test-session.json`). The form was left with Cancel, so no level setting changed.
+
 ## Not checked here
 
-- The phone's touch form on the Pixel: opening it needs injected touches. The touch layout is checked on the desktop instead (`tests/capture_gompa_about_touch.py`, `tests/test_gompa_about.py`).
 - A second, cached launch. Both launches above were the first after an install.
