@@ -29,7 +29,9 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 ORDER = ('mcvs_mip0', 'mcvs_mip1', 'mcvs_mip0b', 'mcvs_fx')     # the device bundle, in TOC order
 NAME = 'mcvs_' + os.environ.get('MCV_SPIKE', 'fx')
-assert NAME in ORDER + ('mcvs_alt',), NAME                       # mcvs_alt: desktop only, the question-13 alternative
+assert NAME in ORDER + ('mcvs_alt', 'mcvs_page'), NAME          # mcvs_alt: desktop only, the question-13 alternative
+# mcvs_page: no level to run, only the cook: every map of the plan's catalogue at the cells of one perm-page plan
+# (MCV_PAGE=2048x2048, 2048x4096 or 4096x4096, the plan's table), to see what textile builds from them (spike 3)
 if NAME == 'mcvs_alt':
     os.environ['MCV_LAYOUT'] = 'alt'
 import scene as S  # noqa: E402
@@ -55,7 +57,7 @@ wf_blender.register()
 
 # ---- images and materials -------------------------------------------------------------------------------------------
 IMAGES = {}
-CUTOUT = ('papel-picado-strip', 'candles')        # maps with black-key holes
+CUTOUT = ('papel-picado-strip', 'candles', 'flowers', 'clock-parts', 'xolo')   # maps with black-key holes
 
 
 def image(key):
@@ -160,7 +162,43 @@ actor('Sun', 'light', pos=(0, -10, 20), fields={'lightType': 'Directional', 'lig
 actor('Background', 'matte', fields={'Matte Type': 'Color', 'Background Color': 0x8fb4d8})
 actor('Settings', 'levelsettings', fields={'Show framerate': 1, 'Mipmapping': MIPMAPPING})
 
-parts = S.parts()
+if NAME == 'mcvs_page':
+    PAGE = os.environ.get('MCV_PAGE', '2048x2048')
+    big, huge = PAGE != '2048x2048', PAGE == '4096x4096'
+    sys.path.insert(0, str(HERE.parent / 'textures'))
+    import catalogue
+    files = {'dial-face': 'dial-face-numerals'}             # the dial ships with its numerals composited
+    for key, (cw, ch, tiles, *_r) in catalogue.PAGES.items():
+        if cw == 0 or key in catalogue.ALTERNATIVES:
+            continue
+        cell = (512, 512) if tiles and big else (cw, ch)
+        if key == 'dial-face' and big:
+            cell = (1024, 1024)
+        elif key == 'sky-panorama' and big:
+            cell = (1536, 512)
+        elif key == 'papel-picado-strip' and big:
+            cell = (2048, 256)
+        elif huge and not tiles and cw == ch == 512:
+            cell = (1024, 1024)
+        elif key == 'pennants-tricolour' and huge:
+            cell = (1024, 256)
+        S.CELL[key] = cell
+        if key in files:                                        # load the composited file under the map's name
+            img = bpy.data.images.load(str(S.SRC / (files[key] + '.png')))
+            img.scale(*cell)
+            img.filepath_raw = str(OUT / ('mcv-' + key + '.tga'))
+            img.file_format = 'TARGA_RAW'
+            img.save()
+            IMAGES[key] = img
+    tiling = [k for k, v in catalogue.PAGES.items() if v[2]]
+    parts = []
+    for n, key in enumerate(k for k in S.CELL if k in catalogue.PAGES):
+        q = S.Part('Map' + key.replace('-', '')[:10], key, 'world')
+        q.add([(n, 0, 0), (n + .9, 0, 0), (n + .9, 0, .9), (n, 0, .9)], [(0, 1), (1, 1), (1, 0), (0, 0)])
+        parts.append(q)
+    S.TILING = tuple(tiling)
+else:
+    parts = S.parts()
 for part in parts:
     actor(part.name, 'platform', mesh_of(part), pos=part.location, yaw=part.yaw,
           fields={'Visibility Mailbox': S.GROUPS[part.group]})
