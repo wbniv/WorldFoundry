@@ -50,8 +50,8 @@ class Run:
         self.log = (out / f'{name}.log').open('w')
         env = dict(os.environ, WF_REST_PORT='0', WF_WALL_CLOCK=clock)
         w, h = size.split('x')
-        slot = ['--vram-slot-width=2048', '--vram-slot-height=2048', '--vram-perm-width=1024',
-                '--vram-perm-height=1024', '--vram-width=4096', '--vram-height=2048'] if mode in LEVELS else []
+        # The app's wf_args.txt (scripts/advent-levels.sh): only the room slot; perm and ceiling are engine defaults.
+        slot = ['--vram-slot-width=2048', '--vram-slot-height=2048'] if mode in LEVELS else []
         cmd = [ENGINE, '-L' + str(ROOT / f'wflevels/{level}-standalone.iff'), '--debug-port', str(PORT),
                '--debug-bind', '127.0.0.1', f'-width={w}', f'-height={h}', '--no-fps', *slot, *extra]
         self.proc = subprocess.Popen(cmd, env=env, stdout=self.log, stderr=subprocess.STDOUT, cwd=str(ROOT / 'wfsource/source/game'))

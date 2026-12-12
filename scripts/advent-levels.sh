@@ -69,8 +69,10 @@ pack_release() {
     local cdpack=wftools/cdpack-rs/target/release/cdpack
     [ -x "$cdpack" ] || { log "missing $cdpack; run cargo build --release in wftools/cdpack-rs"; return 1; }
     mkdir -p "$out"
-    printf '%s\n' '--vram-slot-width=2048' '--vram-slot-height=2048' '--vram-perm-width=1024' \
-        '--vram-perm-height=1024' '--vram-width=4096' '--vram-height=2048' > "$out/wf_args.txt"
+    # Only the room slot: the perm page and the page-edge ceiling take the engine defaults (8192), which the
+    # one-room level's cooked perm page (2048 x 1920 since b7ebf8f5d) needs; a 1024 x 1024 perm limit aborts
+    # the app at load (docs/plans/2026-12-04-single-room-levels-use-perm-vram.md, "Defaults change").
+    printf '%s\n' '--vram-slot-width=2048' '--vram-slot-height=2048' > "$out/wf_args.txt"
     "$cdpack" wfsource/source/game/shell.fth wflevels/advent_24_buildings_screensaver-standalone.iff -o "$out/cd.iff"
     "$cdpack" wfsource/source/game/shell-menu.fth --manifest wflevels/advent-menu.manifest -o "$out/menu-cd.iff"
 }
@@ -130,7 +132,7 @@ update_in_container() {
         "$cdpack" wfsource/source/game/shell-menu.fth --manifest wflevels/advent-menu.manifest -o "$out/menu-cd.iff"
     step python3 scripts/build_node.py --state build-docker/build-nodes/advent-args.json \
         --output "$out/wf_args.txt" -- python3 -c \
-        'from pathlib import Path; Path("android/screensaver/build/advent-assets/wf_args.txt").write_text("--vram-slot-width=2048\n--vram-slot-height=2048\n--vram-perm-width=1024\n--vram-perm-height=1024\n--vram-width=4096\n--vram-height=2048\n")'
+        'from pathlib import Path; Path("android/screensaver/build/advent-assets/wf_args.txt").write_text("--vram-slot-width=2048\n--vram-slot-height=2048\n")'
     log "done"
 }
 
