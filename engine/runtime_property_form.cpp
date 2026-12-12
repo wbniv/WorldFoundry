@@ -1,10 +1,12 @@
 #include "runtime_property_form.hpp"
 #include <algorithm>
+#include <cassert>
+#include <cmath>
 #include <cstdlib>
 namespace wfprops {
 bool Form::begin(Registry& registry,uint32_t actor,uint32_t openingButtons){
     if(!edit.begin(registry,actor))return false;
-    sections.clear();titles.clear();section=row=0;rail=adjust=drawer=list=false;listIndex=0;previous=openingButtons;key=0;
+    sections.clear();titles.clear();section=row=0;rail=adjust=drawer=list=false;listIndex=0;previous=openingButtons;repeatDirection=0;key=0;
     auto* object=edit.object();
     for(size_t i=0;i<object->fields.size();++i){const auto& f=object->fields[i];
         if(f.kind==5){sections.emplace_back();titles.push_back(f.label);}
@@ -16,13 +18,41 @@ bool Form::begin(Registry& registry,uint32_t actor,uint32_t openingButtons){
 }
 const Field* Form::field() const {auto* o=edit.object();if(!o||section>=sections.size()||row>=sections[section].size())return nullptr;return &o->fields[sections[section][row]];}
 std::string Form::value() const {const auto* f=field();if(!f)return {};auto i=edit.draft.find(f->id);return i==edit.draft.end()?"":i->second;}
+long long floorDiv(long long a,long long b){long long q=a/b;if(a%b!=0&&((a<0)!=(b<0)))--q;return q;}
+long long ceilDiv(long long a,long long b){long long q=a/b;if(a%b!=0&&((a<0)==(b<0)))++q;return q;}
+long long stepRaw(long long v,long long def,long long minimum,long long maximum,
+                  long long stepUp,long long stepDown,int direction){
+    const long long up=stepUp?stepUp:1,down=stepDown?stepDown:up;
+    assert(up>0&&down>0);   // oas2oad refuses a negative step
+    const long long n=direction>0?def+(floorDiv(v-def,up)+1)*up:def+(ceilDiv(v-def,down)-1)*down;
+    return std::max(minimum,std::min(maximum,n));
+}
 void Form::change(int direction){const auto* f=field();if(!f||f->readonly)return;
     if(f->kind==4){edit.set(f->id,direction>0?"1":"0");return;}
-    if(f->kind==2||f->kind==0){long long n=std::strtoll(value().c_str(),nullptr,10);n=std::max<long long>(f->minimum,std::min<long long>(f->maximum,n+direction));edit.set(f->id,std::to_string(n));}
-    else if(f->kind==1){double scale=f->scale?f->scale:1;double n=std::strtod(value().c_str(),nullptr)+direction/scale;n=std::max(f->minimum/scale,std::min(f->maximum/scale,n));edit.set(f->id,std::to_string(n));}
+    if(f->kind==2||f->kind==0){long long n=std::strtoll(value().c_str(),nullptr,10);edit.set(f->id,std::to_string(stepRaw(n,f->defaultValue,f->minimum,f->maximum,f->stepUp,f->stepDown,direction)));}
+    else if(f->kind==1){
+        // FIXED32 steps are raw 16.16 units, like the field's min, max and default: step the raw value.
+        const double scale=f->scale?f->scale:1;const long long raw=std::llround(std::strtod(value().c_str(),nullptr)*scale);
+        edit.set(f->id,std::to_string(stepRaw(raw,f->defaultValue,f->minimum,f->maximum,f->stepUp,f->stepDown,direction)/scale));}
 }
 bool Form::back(){if(list){list=false;return false;}if(drawer){drawer=false;adjust=false;return false;}return true;}
-void Form::input(uint32_t buttons){uint32_t edge=buttons&~previous;previous=buttons;if(!edit.open||sections.empty())return;
+void Form::input(uint32_t buttons){uint32_t edge=buttons&~previous;previous=buttons;repeatDirection=0;act(edge,false);}
+void Form::input(uint32_t buttons,uint64_t nowMs){
+    const uint32_t directions=(1u<<11)|(1u<<12)|(1u<<13)|(1u<<14);
+    const uint32_t edge=buttons&~previous;previous=buttons;
+    if(const uint32_t pressed=edge&directions){   // a press acts at once and restarts the timing
+        repeatDirection=pressed&(~pressed+1);repeatSince=nowMs;repeatDue=nowMs+kRepeatDelayMs;act(edge,false);return;}
+    if(!(buttons&repeatDirection))repeatDirection=0;   // released (or never pressed while the form saw it)
+    // A real press (A, Back's bit, anything) wins the frame; the due repeat waits for the next one.
+    // Acting on both would let the Left/Right value path return before A is seen.
+    if(!repeatDirection||nowMs<repeatDue||edge){act(edge,false);return;}
+    const uint64_t interval=nowMs-repeatSince>=kRepeatFastAfterMs?kRepeatFastMs:kRepeatSlowMs;
+    // The next repeat is one interval after this one was due; after a slow frame, one interval
+    // from now, so a late frame never queues a burst.
+    repeatDue=repeatDue+interval>nowMs?repeatDue+interval:nowMs+interval;
+    act(edge|repeatDirection,true);
+}
+void Form::act(uint32_t edge,bool repeat){if(!edit.open||sections.empty())return;
     const uint32_t up=1u<<11,down=1u<<12,right=1u<<13,left=1u<<14;
     if(drawer){int x=key%3,y=key/3;if(edge&left)x=std::max(0,x-1);if(edge&right)x=std::min(2,x+1);if(edge&up)y=std::max(0,y-1);if(edge&down)y=std::min(4,y+1);key=y*3+x;
         if(edge&1){const auto* f=field();if(!f)return;std::string text=value();if(key<9||key==10||key==12||key==13){if(replaceText){text.clear();replaceText=false;}char c=key<9?'1'+key:key==10?'0':key==12?'-':'.';if(text.size()<f->maxLength)text+=c;edit.set(f->id,text);}else if(key==9){if(!text.empty())text.pop_back();replaceText=false;edit.set(f->id,text);}else if(key==11){replaceText=false;edit.set(f->id,"");}else drawer=false;}
@@ -34,21 +64,21 @@ void Form::input(uint32_t buttons){uint32_t edge=buttons&~previous;previous=butt
         if(edge&up)listIndex=listIndex?listIndex-1:0;
         if(edge&down)listIndex=std::min(count-1,listIndex+1);
         if(edge&1){edit.set(f->id,std::to_string(f->minimum+int(listIndex)));list=false;}
-        else if(edge&left)list=false;
+        else if((edge&left)&&!repeat)list=false;
         return;
     }
     const auto* focused=field();
     const Keys rule=focused?keys(*focused):Keys{};
     if(!rail&&focused&&!focused->readonly&&(adjust||rule.leftRightChange)&&(edge&(left|right))){
         const bool first=std::strtol(value().c_str(),nullptr,10)<=focused->minimum;
-        if(!adjust&&rule.leftOnFirstToRail&&(edge&left)&&first){rail=true;return;}
+        if(!adjust&&rule.leftOnFirstToRail&&(edge&left)&&first){if(!repeat)rail=true;return;}
         change(edge&right?1:-1);return;}
     // The first row may be a slider, where Left changes its value rather than
     // focusing the section rail. Up at the top provides an escape without
     // changing that value; open lists and editors have already handled Up.
-    if((edge&up)&&!rail&&row==0&&sections.size()>1){adjust=false;rail=true;return;}
+    if((edge&up)&&!rail&&row==0&&sections.size()>1){if(!repeat){adjust=false;rail=true;}return;}
     if(edge&(up|down)){adjust=false;int delta=edge&down?1:-1;if(rail){section=size_t(std::max(0,std::min(int(sections.size())-1,int(section)+delta)));row=0;}else if(section<sections.size()){int next=int(row)+delta;while(next>=0&&next<int(sections[section].size())){auto* o=edit.object();if(o&&o->fields[sections[section][next]].kind!=10)break;next+=delta;}row=size_t(std::max(0,std::min(int(sections[section].size())-1,next)));}}
-    if(edge&left)rail=true;if(edge&right)rail=false;
+    if(!repeat){if(edge&left)rail=true;if(edge&right)rail=false;}
     if(!(edge&1))return;if(rail){rail=false;return;}const auto* f=field();if(!f||f->readonly)return;
     if(f->kind==9){if(action)action(f->key);return;}
     if(f->kind==10)return;

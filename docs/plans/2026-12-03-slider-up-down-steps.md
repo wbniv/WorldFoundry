@@ -229,11 +229,21 @@ The Gompa's own mockup form ([`layout-3d.html`](2026-12-03-gompa-layout-and-path
 
 ## Verification
 
+Run 2026‑12‑03 on branch `slider-steps`. The `exit N` line closing each output is the command's exit status, appended by the runner.
+
 1. prep expands a named argument with and without spaces around `=>`, under a 10&nbsp;s timeout.
 
     ```
     scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q tests/test_prep_named_args.py'
     ```
+
+    ```
+    ...                                                                      [100%]
+    3 passed in 1.64s
+    exit 0
+    ```
+
+    **PASS** (2026‑12‑03, worktree `slider-steps`).
 
 2. `oas2oad-rs` writes the steps into union bytes 201–208 and refuses bad ones (negative, larger than the range, on a radio-button field).
 
@@ -241,17 +251,84 @@ The Gompa's own mockup form ([`layout-3d.html`](2026-12-03-gompa-layout-and-path
     scripts/in-linux-container.sh bash -c 'cd /src && cargo test --manifest-path wftools/oas2oad-rs/Cargo.toml steps'
     ```
 
+    ```
+        Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+         Running unittests src/main.rs (wftools/oas2oad-rs/target/debug/deps/oas2oad-7c47c61386bfc434)
+
+    running 0 tests
+
+    test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+         Running tests/ht_codegen.rs (wftools/oas2oad-rs/target/debug/deps/ht_codegen-0c3652799b6f34bd)
+
+    running 0 tests
+
+    test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+         Running tests/oas_to_oad.rs (wftools/oas2oad-rs/target/debug/deps/oas_to_oad-47c7dd06a3eadfc9)
+         Running tests/steps.rs (wftools/oas2oad-rs/target/debug/deps/steps-b6d225fd01a2d3f3)
+
+    running 0 tests
+
+    test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+    running 5 tests
+    test steps_refuse_a_radio_button_field ... ok
+    test steps_written_into_union_bytes_201_to_208 ... ok
+    test steps_refuse_a_number_field ... ok
+    test steps_refuse_a_step_larger_than_the_range ... ok
+    test steps_refuse_a_negative_step ... ok
+
+    test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+    exit 0
+    ```
+
+    **PASS**.
+
 3. Every existing OAD rebuilds byte-identical; only files that declare steps differ.
 
     ```
     scripts/in-linux-container.sh bash -c 'cd /src && python3 scripts/oad-rebuild-compare.py --expect-changed fieldtypes'
     ```
 
+    Note: as written, the comparison is with the committed `.oad` files. They are already stale at the base commit `d0069369b`: `gold.oad` predates prep's quoted-argument fix (its help text was split at a comma). The same `gold` difference is there with the pre-change toolchain, as the oas2oad oracle test shows (27/70 fail there before this plan). So the byte-identity evidence is the second run, against OADs built by the base commit's own prep, `types3ds.s` and oas2oad (`git archive d0069369b` into `build-docker/oad-base`).
+
+    ```
+    changed   wfsource/source/oas/gold.oas: 53 bytes differ, first in entry 2 ('MovementClass') at byte 73
+    skipped   wflevels/aquarium/anemone_settings.oas: no reference (no committed .oad beside it)
+    note      --expect-changed fieldtypes: it did not change
+    74 .oas compared with the committed .oad files: 1 changed, 72 same, 1 skipped
+    FAIL: 1 unexpected difference(s) or build error(s)
+    exit 1
+    ```
+
+    Corrected command: `scripts/in-linux-container.sh bash -c 'cd /src && python3 scripts/oad-rebuild-compare.py --expect-changed fieldtypes --reference-tree /build/oad-base'`
+
+    ```
+    expected  wflevels/baseline/field-types.oas: 50774 bytes, reference 49283 bytes
+    expected  wfsource/source/oas/fieldtypes.oas: 234167 bytes, reference 232676 bytes
+    74 .oas compared with OADs built from /build/oad-base: 2 expected, 72 same
+    PASS: every difference is expected
+    exit 0
+    ```
+
+    **PASS** (against the base build: every OAD byte-identical except the two Field types fixtures, which declare steps). The run as written is **FAIL** on `gold.oad` only, a staleness that predates this plan.
+
 4. The rule's properties 1 to 7, plus `floorDiv`/`ceilDiv` at −1, −5 and −6, hold in the form's C++ test. A field without steps still moves by exactly 1.
 
     ```
     scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q tests/test_object_properties.py tests/test_runtime_property_presentation.py'
     ```
+
+    ```
+    ....................                                                     [100%]
+    20 passed in 97.80s (0:01:37)
+    exit 0
+    ```
+
+    **PASS**. The rule's properties, `floorDiv`/`ceilDiv` and the FFI read are in `tests/object_property_core_test.cpp` (`steps::run`).
 
 5. The baseline field-types level shows `int-slider-stepped` stepping 7 → 12 → 17 on Right and 17 → 15 on Left, with the hint `Left: −2   Right: +5`. This runs headless on the desktop with injected key presses.
 
@@ -264,5 +341,15 @@ The Gompa's own mockup form ([`layout-3d.html`](2026-12-03-gompa-layout-and-path
     ```
     scripts/in-linux-container.sh bash -c 'cd /src && python3 -m pytest -q tests/test_clocks_screensaver_catalog.py tests/test_baseline_field_types.py -k capabilities'
     ```
+
+    Note: `tests/test_clocks_screensaver_catalog.py` has no capabilities test, so `-k capabilities` selects the two new ones in `tests/test_baseline_field_types.py`: every committed `settings-capabilities.json` rebuilds byte for byte with no step keys, and the Field types asset carries `"stepUp":"5","stepDown":"2"` on `int-slider-stepped` only.
+
+    ```
+    ..                                                                       [100%]
+    2 passed, 22 deselected in 4.53s
+    exit 0
+    ```
+
+    **PASS**.
 
 7. On cast1, the field-types level's stepped slider moves 7 → 12 → 17 with two Right presses through the coordinator's remote input, and a screenshot shows the hint line.

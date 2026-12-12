@@ -14,6 +14,9 @@ struct Field {
     uint32_t id=0; uint8_t kind=0,show=0,readonly=0,rule=0;
     int32_t minimum=0,maximum=0;uint32_t scale=0,width=0,maxLength=0;
     int32_t oadCommonPointer=-1;uint32_t oadOffset=0;
+    // TV form slider steps, raw units (16.16 for FIXED32), anchored at defaultValue
+    // (docs/plans/2026-12-03-slider-up-down-steps.md). Fields built in code keep 1.
+    int32_t defaultValue=0,stepUp=1,stepDown=1;
     std::string key,label,help,group,choices,initial;
     bool stored() const {return kind<5 || kind==8;}
 };

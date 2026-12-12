@@ -29,8 +29,9 @@ def test_real_core_edit_isolation_and_readback(catalog,tmp_path):
     second=M.catalog(ROOT/'tests/fixtures/plant-settings.oad',json.loads((ROOT/'tests/fixtures/plant-settings-bindings.json').read_text()),2)
     payload=catalog[:4]+struct.pack('<I',2)+catalog[8:]+second[8:]
     file=tmp_path/'properties';file.write_bytes(payload);binary=tmp_path/'check'
-    subprocess.run(['c++','-std=c++17','-I'+str(ROOT/'engine'),str(ROOT/'tests/object_property_core_test.cpp'),str(ROOT/'engine/runtime_properties.cpp'),str(ROOT/'engine/runtime_property_form.cpp'),str(ROOT/'engine/runtime_property_host.cpp'),str(ROOT/'wftools/wf_attr_edit/target/release/libwf_attr_edit.a'),'-ldl','-lpthread','-lm','-o',str(binary)],check=True)
-    subprocess.run([binary,file],check=True)
+    subprocess.run(['c++','-std=c++17','-I'+str(ROOT/'engine'),str(ROOT/'tests/object_property_core_test.cpp'),str(ROOT/'engine/runtime_properties.cpp'),str(ROOT/'engine/runtime_property_form.cpp'),str(ROOT/'engine/runtime_property_host.cpp'),str(ROOT/'engine/runtime_oad_adapter.cpp'),str(ROOT/'wftools/wf_attr_edit/target/release/libwf_attr_edit.a'),'-ldl','-lpthread','-lm','-o',str(binary)],check=True)
+    # The second argument feeds the slider-steps cases (docs/plans/2026-12-03-slider-up-down-steps.md).
+    subprocess.run([binary,file,ROOT/'wfsource/source/oas/fieldtypes.oad'],check=True)
 
 def test_catalog_attachment_preserves_asset_bytes_and_is_idempotent(catalog):
     original=(ROOT/'wflevels/aquarium_plants-standalone.iff').read_bytes()

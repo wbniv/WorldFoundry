@@ -25,7 +25,8 @@
 //! [2]   x  (i16)
 //! [2]   y  (i16)
 //! [128] helpMessage
-//! [255] union (xdata / pad)
+//! [255] union (xdata / pad): conversionAction 1, bRequired 4, displayName 64,
+//!       szEnableExpression 128, rollUpLength 4, stepUp 4, stepDown 4 (bytes 201..208)
 //! [512] lpstrFilter
 //! ```
 
@@ -335,6 +336,27 @@ impl OadEntry {
     pub fn xdata_required(&self) -> i32 {
         i32::from_le_bytes(self.union_bytes[1..5].try_into().unwrap())
     }
+
+    /// Raw `stepUp` (union bytes 201–204, LE i32): how far Right moves a
+    /// `SHOW_AS_SLIDER` field on the TV form. 0 means not given; see
+    /// [`resolved_steps`](Self::resolved_steps) for the effective value.
+    pub fn step_up(&self) -> i32 {
+        i32::from_le_bytes(self.union_bytes[201..205].try_into().unwrap())
+    }
+
+    /// Raw `stepDown` (union bytes 205–208, LE i32): how far Left moves the
+    /// field. 0 means not given (then it follows `stepUp`).
+    pub fn step_down(&self) -> i32 {
+        i32::from_le_bytes(self.union_bytes[205..209].try_into().unwrap())
+    }
+
+    /// `(up, down)` with the defaults applied: `stepUp` 0 is 1, `stepDown` 0 is `up`
+    /// (docs/plans/2026-12-03-slider-up-down-steps.md, D2).
+    pub fn resolved_steps(&self) -> (i32, i32) {
+        let up = if self.step_up() != 0 { self.step_up() } else { 1 };
+        let down = if self.step_down() != 0 { self.step_down() } else { up };
+        (up, down)
+    }
 }
 
 impl fmt::Display for OadEntry {
@@ -358,6 +380,9 @@ impl fmt::Display for OadEntry {
         }
         if !self.help_str().is_empty() {
             writeln!(f, "   Help: {}", self.help_str())?;
+        }
+        if self.step_up() != 0 || self.step_down() != 0 {
+            writeln!(f, "Step up: {}  Step down: {}", self.step_up(), self.step_down())?;
         }
         if self.x != -1 { writeln!(f, "      X: {}", self.x)?; }
         if self.y != -1 { writeln!(f, "      Y: {}", self.y)?; }
@@ -580,6 +605,26 @@ mod tests {
         assert_eq!(oad.entries[0].button_type, ButtonType::Int32);
         assert_eq!(oad.entries[0].min, 0);
         assert_eq!(oad.entries[0].max, 65536);
+    }
+
+    #[test]
+    fn steps_read_from_union_bytes_201_to_208() {
+        let mut bytes = make_oad_bytes("Stepped", &[("wheels", 4, 0, 500, 108), ("plain", 4, 0, 9, 1)]);
+        // entry 0 starts at 80; union at entry byte 724; steps at union 201 and 205
+        bytes[80 + 925..80 + 929].copy_from_slice(&5i32.to_le_bytes());
+        bytes[80 + 929..80 + 933].copy_from_slice(&2i32.to_le_bytes());
+        let oad = OadFile::read(&mut Cursor::new(&bytes)).unwrap();
+        let (wheels, plain) = (&oad.entries[0], &oad.entries[1]);
+        assert_eq!((wheels.step_up(), wheels.step_down()), (5, 2));
+        assert_eq!(wheels.resolved_steps(), (5, 2));
+        assert_eq!((plain.step_up(), plain.step_down()), (0, 0));
+        assert_eq!(plain.resolved_steps(), (1, 1));
+        assert!(wheels.to_string().contains("Step up: 5  Step down: 2"));
+        assert!(!plain.to_string().contains("Step up"));
+        // stepDown 0 follows stepUp
+        bytes[80 + 929..80 + 933].copy_from_slice(&0i32.to_le_bytes());
+        let oad = OadFile::read(&mut Cursor::new(&bytes)).unwrap();
+        assert_eq!(oad.entries[0].resolved_steps(), (5, 5));
     }
 
     #[test]

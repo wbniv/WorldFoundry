@@ -30,7 +30,8 @@ SECTIONS = ['Numbers', 'Choices', 'Switches', 'Text', 'References', 'Actions']
 
 # One row per example id, in form order: (field id, example id, section, descriptor).
 # Descriptor keys: t (OAS type), show (SHOW_AS name), lo/hi (range), choices, pick
-# (which choice the sample shows), group, help, readonly, rule, filter, length.
+# (which choice the sample shows), group, help, readonly, rule, filter, length,
+# steps ((stepUp, stepDown) for a SLIDER).
 ROWS = [
     (1, 'int-number', 'Numbers', dict(t='INT32', show='NUMBER', lo=0, hi=86400)),
     (2, 'int-slider', 'Numbers', dict(t='INT32', show='SLIDER', lo=0)),
@@ -42,6 +43,8 @@ ROWS = [
     (22, 'int-readonly', 'Numbers', dict(t='INT32', show='NUMBER', lo=0, hi=99, readonly=True)),
     (25, 'int-help', 'Numbers', dict(t='INT32', show='NUMBER', lo=0, hi=100,
                                      help='How bright the lights are; 0 is off.')),
+    # Slider steps (docs/plans/2026-12-03-slider-up-down-steps.md): Right +5, Left -2 on the TV.
+    (28, 'int-slider-stepped', 'Numbers', dict(t='INT32', show='SLIDER', lo=0, hi=100, steps=(5, 2))),
     (8, 'enum-default', 'Choices', dict(t='INT32', show='N_A', choices=['Calm', 'Lively', 'Stormy'])),
     (9, 'enum-number', 'Choices', dict(t='INT32', show='NUMBER', choices=['None', 'Speed', 'Flying', 'Shield'])),
     (10, 'enum-dropdown', 'Choices', dict(t='INT32', show='DROPMENU', choices=['Freshwater', 'Saltwater'])),
@@ -92,7 +95,8 @@ def rows():
         case = EXAMPLES[example]
         label, sample = split_sample(case)
         row = dict(id=field_id, key=example, section=section, case=case, group=None, help=d.get('help', ''),
-                   readonly=d.get('readonly', False), rule=d.get('rule'), multiline=d.get('multiline', False))
+                   readonly=d.get('readonly', False), rule=d.get('rule'), multiline=d.get('multiline', False),
+                   steps=d.get('steps'))
         if 'action' in d:
             row.update(kind='action', action=d['action'], label='' if d['action'] == 'spacer' else case['sample'])
             out.append(row)
@@ -156,8 +160,10 @@ def descriptor(row, types, shows):
         lo, hi, default, length = row['lo'], row['hi'], row['default'], 0
     choices = '|'.join(row.get('choices') or [])
     filt = '"Assets\\0' + row['filter'] + '\\0\\0"' if row.get('filter') else '""'
+    # The xdata union; steps follow rollUpLength (0), as types3ds.s writes them.
+    union = '{0,0,' + q(row['label']) + ',"1"' + (',0,%d,%d' % row['steps'] if row.get('steps') else '') + '}'
     return ('{' + ','.join([str(code), q(row['key']), str(lo), str(hi), str(default), str(length), q(choices),
-                            str(show), '-1', '-1', q(row['help']), '{0,0,' + q(row['label']) + ',"1"}', filt]) + '},')
+                            str(show), '-1', '-1', q(row['help']), union, filt]) + '},')
 
 
 def oas(types, shows):
@@ -210,11 +216,13 @@ def actor_oas(types, shows):
                 choices = '|'.join(row.get('choices') or []).replace(',', ';')
                 entry = 'TYPEENTRYINT32(%s,%s,%s,%s,%s,"%s",%s,"%s")' % (
                     row['key'], label, row['lo'], row['hi'], row['default'], choices, show, help_text)
+            if row.get('steps'):
+                entry = entry[:-1] + ',stepUp=>%d,stepDown=>%d)' % row['steps']
             lines.append(entry)
         if group is not None: lines.append('GROUP_STOP()')
         lines.append('PROPERTY_SHEET_FOOTER')
     # The settings every level offers (oas/global_settings.inc), last so no field id above moves.
-    lines.append('    @include global_settings.inc')
+    lines.append('\t@include global_settings.inc')
     lines.append('TYPEFOOTER')
     return '\n'.join(lines) + '\n'
 

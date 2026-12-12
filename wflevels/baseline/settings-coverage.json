@@ -2220,6 +2220,14 @@
         "expected": "verify actual TV/phone presentation and typed readback; not yet accepted"
       },
       {
+        "id": 28,
+        "key": "int-slider-stepped",
+        "section": "Numbers",
+        "kind": "Int",
+        "status": "existing",
+        "expected": "verify actual TV/phone presentation and typed readback; not yet accepted"
+      },
+      {
         "id": 8,
         "key": "enum-default",
         "section": "Choices",

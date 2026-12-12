@@ -1,21 +1,24 @@
 #include "runtime_property_ui.h"
 #include "runtime_property_touch.h"
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #ifdef WF_RUNTIME_DIAGNOSTICS
 #include "../../../engine/runtime_diagnostics.hpp"
 #endif
 namespace propertyui {
-FormInput& inputHandler(){static FormInput handler=[](wfprops::Form& form,uint32_t buttons){form.input(buttons);};return handler;}
+FormInput& inputHandler(){static FormInput handler=[](wfprops::Form& form,uint32_t buttons,uint64_t nowMs){form.input(buttons,nowMs);};return handler;}
 void inputHost(uint32_t buttons){
+ // Real time, read once per frame, so hold to repeat runs at the same speed whatever the level's clock does.
+ const uint64_t nowMs=uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
  auto& host=wfprops::host();host.checkOwner();
- if(!host.modal||host.picker)inputHandler()(host.form,buttons);
+ if(!host.modal||host.picker)inputHandler()(host.form,buttons,nowMs);
  if(!host.modal)return;
  const char* route=host.picker?"object-picker":host.phone?"phone-form":host.form.drawer?(host.form.field()&&host.form.field()->kind==0&&host.form.field()->show==7?"colour-picker":host.form.field()&&host.form.field()->kind==3&&host.form.field()->rule!=1?"text-keyboard":"keypad"):"form";
  #ifdef WF_RUNTIME_DIAGNOSTICS
  wfdiag::Route(route,"modal-capture");
 #endif
- if(!host.phone){if(host.picker)host.inputPicker(buttons);else inputHandler()(host.form,buttons);}
+ if(!host.phone){if(host.picker)host.inputPicker(buttons);else inputHandler()(host.form,buttons,nowMs);}
  #ifdef WF_RUNTIME_DIAGNOSTICS
  wfdiag::Consume(route,"modal-capture",buttons);
 #endif

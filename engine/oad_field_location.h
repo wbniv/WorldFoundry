@@ -30,6 +30,10 @@ typedef struct WfOadField {
     uint32_t kind, show, live, width, scale, storage_width;
     int32_t minimum, maximum, default_value;
     WfOadString key, label, help, group, choices;
+    /* Resolved slider steps for the TV form, in raw units (16.16 for FIXED32):
+     * stepUp 0 in the OAD reads as 1, stepDown 0 as step_up. Mirrors the Rust
+     * OadField in wftools/wf_attr_edit/src/lib.rs; change both together. */
+    int32_t step_up, step_down;
 } WfOadField;
 typedef int (*WfOadFieldVisitor)(void *context, const WfOadField *field);
 

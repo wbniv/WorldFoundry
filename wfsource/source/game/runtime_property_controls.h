@@ -88,11 +88,12 @@ inline void syncText(wfprops::Form& form,bool phone=false){auto& ui=controls(for
  ui.nativeOpen=true;
  if(!textHost().show||!textHost().show(request)){ui.nativeOpen=false;form.drawer=false;form.edit.error="Enter text using a connected browser";}
 }
-inline void input(wfprops::Form& form,uint32_t buttons){auto& ui=controls(form);const auto* field=form.field();syncText(form);
- if(ui.nativeOpen){form.previous=buttons;return;}
- if(!form.edit.open||!form.drawer||!colour(field)){bool before=form.drawer;form.input(buttons);if(!before&&form.drawer){ui.channel=0;if(colour(form.field()))openColour(form,ui);}syncText(form);return;}
+// nowMs (a steady clock) drives the form's hold to repeat; without it a held button acts once.
+inline void inputAt(wfprops::Form& form,uint32_t buttons,const uint64_t* nowMs){auto& ui=controls(form);const auto* field=form.field();syncText(form);
+ if(ui.nativeOpen){form.previous=buttons;form.repeatDirection=0;return;}
+ if(!form.edit.open||!form.drawer||!colour(field)){bool before=form.drawer;if(nowMs)form.input(buttons,*nowMs);else form.input(buttons);if(!before&&form.drawer){ui.channel=0;if(colour(form.field()))openColour(form,ui);}syncText(form);return;}
  if(!ui.colourOpen)openColour(form,ui);
- uint32_t edge=buttons&~form.previous;form.previous=buttons;
+ uint32_t edge=buttons&~form.previous;form.previous=buttons;form.repeatDirection=0;   // the colour picker repeats on its own
  if(field->readonly){finishColour(form,ui,false);return;}
  const uint32_t up=1u<<11,down=1u<<12,right=1u<<13,left=1u<<14;
  bool adjusting=ui.page==1&&(ui.planeAdjust||ui.focus==1);
@@ -114,4 +115,6 @@ inline void input(wfprops::Form& form,uint32_t buttons){auto& ui=controls(form);
   }
  }else {if(edge&up)ui.focus=std::max(0,ui.focus-1);if(edge&down)ui.focus=std::min(4,ui.focus+1);if(edge&1){if(ui.focus<4)colourText(form,ui,ui.focus);else{ui.page=1;ui.focus=2;}}}
 }
+inline void input(wfprops::Form& form,uint32_t buttons){inputAt(form,buttons,nullptr);}
+inline void input(wfprops::Form& form,uint32_t buttons,uint64_t nowMs){inputAt(form,buttons,&nowMs);}
 }

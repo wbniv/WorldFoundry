@@ -166,6 +166,10 @@ typedef struct _typeDescriptor
 			char displayName[ 64 ];
 			char szEnableExpression[ 128 ];
 			int32 rollUpLength;
+			// SHOW_AS_SLIDER only: Right/Left step on the TV form (0 = not given:
+			// stepUp 0 means 1, stepDown 0 means stepUp). Union bytes 201..208.
+			int32 stepUp;
+			int32 stepDown;
 		} xdata;
 		struct
 		{

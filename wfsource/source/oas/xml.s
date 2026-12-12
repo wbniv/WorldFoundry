@@ -67,7 +67,7 @@
 @define PROPERTY_SHEET_FOOTER()	</xs:complexType>	<!-- PROPERTY SHEET END -->
 
 @* only int32's are allowed until we get better structure alignment
-@define TYPEENTRYINT32(elementname, displayName=elementname, min, max, def=min, buttons="", showas=SHOW_AS_NUMBER,helpstring="",szEnableExpression="1",y=-1,x=-1)@\
+@define TYPEENTRYINT32(elementname, displayName=elementname, min, max, def=min, buttons="", showas=SHOW_AS_NUMBER,helpstring="",szEnableExpression="1",y=-1,x=-1,stepUp=0,stepDown=0)@\
 @-TAB		<xs:element name="@+elementname@+" type="cs:integer" default="@+def@+" >@n@\
 TAB                     <xs:simpleType>@n@\
 TAB                       <xs:restriction base="xs:integer">@n@\
@@ -83,7 +83,7 @@ TAB                     <displayas>@+showas@+</displayas>@n@\
 TAB		</xs:element>
 
 @* only fixed32's are allowed until we get better structure alignment
-@define TYPEENTRYFIXED32(elementname, displayName=elementname, min, max, def=min,showas=SHOW_AS_NUMBER,helpstring="",szEnableExpression="1",y=-1,x=-1)@\
+@define TYPEENTRYFIXED32(elementname, displayName=elementname, min, max, def=min,showas=SHOW_AS_NUMBER,helpstring="",szEnableExpression="1",y=-1,x=-1,stepUp=0,stepDown=0)@\
 @-TAB		<xs:element name="@+elementname@+" type="cs:decimal" default="@+def@+" >@n@\
 TAB                     <xs:simpleType>@n@\
 TAB                       <xs:restriction base="xs:integer">@n@\

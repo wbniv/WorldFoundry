@@ -88,6 +88,11 @@ All macros expand to a `typeDescriptor` struct literal (with a trailing comma).
 - `szEnableExpression="1"` — expression controlling when the field is editable,
   e.g. `"ModelType==1 || ModelType==2"`; `"1"` = always enabled
 - `x=-1, y=-1` — screen coordinates; `-1` = auto-place
+- `stepUp=0, stepDown=0` — `TYPEENTRYINT32`/`TYPEENTRYFIXED32` only, passed by name
+  (`stepUp=>5, stepDown=>2`): how far Right and Left move a `SHOW_AS_SLIDER` field on the
+  TV form. 0 = not given (`stepUp` 0 is 1, `stepDown` 0 follows `stepUp`); FIXED32 steps are
+  raw 16.16 units. oas2oad refuses a negative step, one larger than `max − min`, or one on
+  any other show type. See `docs/plans/2026-12-03-slider-up-down-steps.md`
 
 #### File specs (`lpstrFilter`)
 
@@ -201,7 +206,9 @@ typedef struct _typeDescriptor            // 1491 bytes total, #pragma pack(1)
             char    displayName[64];             //  64  user-visible label
             char    szEnableExpression[128];     // 128  enable condition ("1" = always)
             int32   rollUpLength;                //   4  property sheet height hint
-        } xdata;                                 // 201 bytes
+            int32   stepUp;                      //   4  slider Right step (0 = 1); union bytes 201..204
+            int32   stepDown;                    //   4  slider Left step (0 = stepUp); union bytes 205..208
+        } xdata;                                 // 209 bytes
         struct { char pad[255]; } pad;           // 255 bytes
     };                                           // 255 bytes (union is max of members)
     char            lpstrFilter[512];    // 512  Windows file-dialog filter (BUTTON_FILENAME)
@@ -235,6 +242,8 @@ typedef struct _typeDescriptor            // 1491 bytes total, #pragma pack(1)
 - **`xdata.conversionAction`** — `XDATA_IGNORE`(0) for most fields; non-zero for
   `BUTTON_XDATA` fields, directing levelcon how to emit the XData chunk
   (copy raw bytes, parse as object list, compile as AI script, etc.).
+- **`xdata.stepUp` / `xdata.stepDown`** — slider steps for the TV form (entry bytes 925..932).
+  0 in every OAD built before 2026‑12‑03, which reads as a step of 1.
 - **`lpstrFilter`** — for `BUTTON_FILENAME`: Windows file-dialog filter string
   (null-separated `Desc\0Pattern\0` pairs, double-null terminated).  Empty otherwise.
 

@@ -3,7 +3,8 @@
 #include <hal/phonepad/phonepad_overlay.h>
 #include "ui_font.hp"
 namespace propertyui {
-using FormInput=void(*)(wfprops::Form&,uint32_t);
+// nowMs: a steady clock in milliseconds, for hold to repeat (docs/plans/2026-12-03-form-hold-to-repeat.md).
+using FormInput=void(*)(wfprops::Form&,uint32_t,uint64_t);
 FormInput& inputHandler();
 void inputHost(uint32_t buttons);
 // Desktop pointer coordinates are in window pixels with the origin at top left.

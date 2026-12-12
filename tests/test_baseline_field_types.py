@@ -73,8 +73,8 @@ def check_catalog(owners):
     assert runtime['sheets'] == RUNTIME_SHEETS and len(runtime['rows']) == 85
 
 
-def test_field_ids_are_the_27_examples():
-    assert len(CASES) == 27
+def test_field_ids_are_the_28_examples():
+    assert len(CASES) == 28  # the 27 touch examples and int-slider-stepped (slider steps)
     check_source(field_types.rows())
     check_bindings(json.loads((BASE / 'field-types-bindings.json').read_text()))
     check_catalog(level_owners())
@@ -170,7 +170,7 @@ def test_engine_registry_loads_both_owners_syncs_runtime_and_ignores_the_action(
             key = re.search(r' key=(\S+) ', line).group(1)
             values[key] = json.loads(line.split(' value=', 1)[1])
             controls[key] = re.search(r' control=(\S+) ', line).group(1)
-    # Each of the 27 cases resolves, in the engine, to the control the examples JSON names.
+    # Each of the 28 cases resolves, in the engine, to the control the examples JSON names.
     assert {k: v for k, v in controls.items() if k in field_types.EXAMPLES} == {c['id']: c['control'] for c in CASES}
     for row in field_types.rows():
         if row['kind'] != 'action':
@@ -200,3 +200,55 @@ def test_catalog_check_fails_when_a_field_is_dropped():
                              json.loads((BASE / 'runtime-settings-bindings.json').read_text()), IDS['RuntimeSettings'])
     with pytest.raises(AssertionError):
         check_catalog(VERIFY.catalog_rows(b'RP01' + struct.pack('<I', 2) + cooked[8:] + runtime[8:]))
+
+
+# --- Slider steps in the capabilities asset (docs/plans/2026-12-03-slider-up-down-steps.md). ---
+
+def _capability_commands():
+    """Each level build's gen-settings-capabilities.py command, continuation lines joined."""
+    import shlex
+    for script in sorted(ROOT.glob('wflevels/*/build.sh')):
+        text = script.read_text().replace('\\\n', ' ')
+        for line in text.splitlines():
+            if 'scripts/gen-settings-capabilities.py' in line:
+                words = shlex.split(line.split('python3', 1)[1])
+                yield script.parent.name, words
+
+
+def test_capabilities_assets_without_steps_are_unchanged(tmp_path):
+    """Every committed level asset rebuilds byte for byte: keys appear only when a step is not 1."""
+    checked = 0
+    for level, words in _capability_commands():
+        out = words.index('--out')
+        committed = ROOT / words[out + 1]
+        if not committed.exists():
+            continue
+        words[out + 1] = str(tmp_path / (level + '.json'))
+        subprocess.run([sys.executable, *words], cwd=ROOT, check=True, capture_output=True)
+        rebuilt = (tmp_path / (level + '.json')).read_bytes()
+        assert rebuilt == committed.read_bytes(), level
+        assert b'"stepUp"' not in rebuilt and b'"stepDown"' not in rebuilt, level
+        checked += 1
+    assert checked >= 10
+
+
+def test_capabilities_carry_the_stepped_slider(tmp_path):
+    out = tmp_path / 'field-types-capabilities.json'
+    subprocess.run([sys.executable, 'scripts/gen-settings-capabilities.py', '--oad', 'wfsource/source/oas/fieldtypes.oad',
+                    '--inherited-oad', 'wfsource/source/oas/actor.oad', '--actor-map', 'wflevels/baseline/actor-map.json',
+                    '--actor-name', 'FieldTypes', '--type', 'FieldTypes', '--title', 'Field types', '--out', str(out)],
+                   cwd=ROOT, check=True, capture_output=True)
+    settings = {s['key']: s for s in json.loads(out.read_text())['objects'][0]['settings']}
+    stepped = settings['int-slider-stepped']
+    assert (stepped['stepUp'], stepped['stepDown']) == ('5', '2')
+    assert stepped['type'] == 'integer' and stepped['value'] == '7' and stepped['maximum'] == '100'
+    assert [k for k, s in settings.items() if 'stepUp' in s or 'stepDown' in s] == ['int-slider-stepped']
+    assert '"stepUp":"5","stepDown":"2"' in out.read_text()
+
+
+def test_catalog_reports_the_stepped_slider():
+    schema = json.loads(subprocess.check_output(
+        [ROOT / 'wftools/wf_attr_edit/target/release/catalog', BASE / 'field-types.oad'], text=True))
+    steps = {f['key']: (f['step_up'], f['step_down']) for f in schema['fields']}
+    assert steps['int-slider-stepped'] == (5, 2)
+    assert all(v == (1, 1) for k, v in steps.items() if k != 'int-slider-stepped')
