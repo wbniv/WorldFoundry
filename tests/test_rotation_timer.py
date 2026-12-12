@@ -65,3 +65,21 @@ def test_timer_in_real_forth_vm(tmp_path):
     assert [line for line in proc.stdout.splitlines() if line.startswith("VALUE ")] == [
         "VALUE 0", "VALUE 0", "VALUE 1"]
     assert all("RESULT 0 dsp 0 rsp 0" in line for line in proc.stdout.splitlines() if line.startswith("RESULT"))
+
+
+def test_committed_clocks_levels_and_bundle_carry_the_rotation_timer():
+    # The Clocks APK ships wflevels/clocks-cd.iff unchanged, so every committed clock and the bundle must carry
+    # the timer the rotating Dream needs; check-screensaver-apk-assets.py refuses the APK otherwise. Gompa lost it
+    # once, rebuilt with a plain build.sh instead of WF_ROTATION_TIMER=1 (About sheet, 52e3ee0b5), and the bundle
+    # was packed from it (fe02f19d5). Rebuild a clock with `scripts/clocks-levels.sh update <id>`.
+    import importlib.util
+    import re
+    spec = importlib.util.spec_from_file_location("apk_assets", ROOT / "scripts/check-screensaver-apk-assets.py")
+    apk_assets = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(apk_assets)
+    manifest = (ROOT / "wflevels/clocks-menu.manifest").read_bytes()
+    ids = re.findall(r"(?m)^level\s+(\S+)-standalone\.iff\s*\|", manifest.decode())
+    assert len(ids) > 1
+    missing = [i for i in ids if (ROOT / f"wflevels/{i}-standalone.iff").read_bytes().count(b"wf-rotation-tick") < 2]
+    assert not missing, f"rebuild with WF_ROTATION_TIMER=1: {missing}"
+    apk_assets.verify_rotation((ROOT / "wflevels/clocks-cd.iff").read_bytes(), manifest)
