@@ -7,7 +7,7 @@
 > each part is decided. Do not copy an older village's plan: its numbers and its mistakes come with it.
 > A plan stops at **awaiting review**. The level is built only after Will approves it.
 
-**Status:** plan awaiting review · **Proposed level id:** `<place>_cuckoo_village` (a proposal: ids are permanent, so
+**Status:** plan awaiting review (or: revision in progress) · **Decisions so far:** <list, or none> · **Proposed level id:** `<place>_cuckoo_village` (a proposal: ids are permanent, so
 Will decides) · **Display name:** <name> · **Concept art:** [link](<bundle>/concept.html)
 
 ## The idea
@@ -27,7 +27,8 @@ link the concept art. Say what is invented and what is real.
 ## Visual target
 
 The concept art, labelled as a visual target and not a capture. The painting's day, dusk and night looks, and what
-must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the prompts in the bundle.
+must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the prompts in the bundle. The day,
+dusk and night looks themselves are listed under Mockups, which says what stands in for them when there is no art.
 
 ## Shape and camera
 
@@ -60,6 +61,14 @@ and when the clock jumps.
 
 Which half of the day the dial shows (HOWTO D6), the numerals, how night reads, and the timeline's source of truth
 (`timeline.py`).
+
+## Lessons reused
+
+A table of every element an earlier village already solved (cloth on strings, water, smoke, loading, numerals,
+seasonal events, and so on): the element, the earlier village and its write-up, what was reused (mechanism, code,
+numbers), and what is assumed to carry over untested. Grep `docs/plans/` and `docs/investigations/` for each element
+first (HOWTO, "Assets and care"). Cloth on strings (prayer flags, papel picado, bunting) always cites the prayer-flag
+spike and the Gompa flag plans.
 
 ## World and life
 
@@ -112,18 +121,14 @@ All are self-contained 1440 × 900 pages with a same-basename PNG, under 512 KB
   drawings from the layout data, labelled as drawings (say which).
 - The settings form replica.
 
+**Defects the grey-box found:** a short list of what the grey-box and wireframe views showed that the drawings did
+not (a lookout that cannot see the square, strings that cover the arches, a route through a house): what, in which
+view, and the fix or the open question. A plan that finds none says so.
+
 ## How it fits together
 
 Mermaid diagrams of the mechanism: a flow from clock time to the show, the settings path, the build pipeline. Render
 the page and confirm each one drew (quote labels that contain `@`; use `<br/>` for line breaks).
-
-## Lessons reused
-
-A table of every element an earlier village already solved (cloth on strings, water, smoke, loading, numerals,
-seasonal events, and so on): the element, the earlier village and its write-up, what was reused (mechanism, code,
-numbers), and what is assumed to carry over untested. Grep `docs/plans/` and `docs/investigations/` for each element
-first (HOWTO, "Assets and care"). Cloth on strings (prayer flags, papel picado, bunting) always cites the prayer-flag
-spike and the Gompa flag plans.
 
 ## Cost and budget
 
@@ -159,13 +164,12 @@ The parent TODO entry carries the phases as an inline checklist, not as separate
 ## Acceptance
 
 The HOWTO's acceptance checklist, copied here with this village's specifics, plus anything particular to this
-place.
+place. Then the general verification checklist from the shared plan template
+([`~/python-tui-lib/templates/todo/plan.md`](../../../../python-tui-lib/templates/todo/plan.md), "Verification →
+Checklist"), ticked as the work lands.
 
 ## Risks and open questions
 
 The questions for Will, the cultural review, anything the plan could not decide, and what would change the design.
 Mark decisions as they are made: `Decisions (Will, YYYY‑MM‑DD: "...")`.
 
-## Next step
-
-What happens after approval: Phase 0 of the implementation phases.
