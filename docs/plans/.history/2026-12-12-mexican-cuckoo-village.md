@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3c07ed421) | Marigold Plaza plan: Numerals setting, Codex scope, screensaver checklists; TODO: park Advent yaw switch, texture sources Done |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3f813c3e0) | Cloth module: Gompa's flags.py and flagtex.py call it; the VM host records fin-deform |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/f645dd100) | Marigold Plaza Phase 1: cast1 baseline (59.2 fps presented, 3.2 ms CPU, 1 107 triangles, 50 draws, 46 MB PSS) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/eed92974f) | Marigold Plaza Phase 1: gate evidence in the plan; cast1 probe packer (baseline pending) |
@@ -25,6 +26,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+3c07ed421	author	Will Norris
+3c07ed421	added	20
+3c07ed421	deleted	6
+3c07ed421	files	1
+3c07ed421	body	Numerals becomes a live Roman or Arabic (24-hour) setting drawn as stroke geometry\nover a blank Codex dial (open question 18 decided); a Scope-of-Codex paragraph\n(every raster 2D image is Codex's, plan drawings are scripted); the three new\nscreensaver checklists in Acceptance; the extra mipmap checks. The settings form\nmockups gain the Numerals row. TODO: Advent yaw switch parked, texture sources Done.\n\nOnly these hunks: other sessions' hillside revision and TODO edits stay unstaged.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 3f813c3e0	author	Will Norris
 3f813c3e0	added	5
 3f813c3e0	deleted	5

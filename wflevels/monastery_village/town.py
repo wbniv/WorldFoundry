@@ -12,8 +12,12 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
+WATER_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/water'
+if str(WATER_MODULE) not in sys.path:
+    sys.path.insert(0, str(WATER_MODULE))
 from clock_mesh import Mesh  # noqa: E402
 import layout as L  # noqa: E402
+import water as W  # noqa: E402  the shared water module (docs/howto/cuckoo-clock-village/water.md)
 import yaks  # noqa: E402
 
 TAU = math.tau
@@ -790,19 +794,10 @@ def waterfall(t):
     for optimized, ncol, half_width, cell in ((False, 7, .14, L.FALL_ORIGINAL_CELL),
                                                (True, 3, .31, L.FALL_SIMPLIFIED_CELL)):
         for g in range(L.FALL_GROUPS):
-            m = t.mesh(f'FallFast{g}' if optimized else f'Fall{g}', visibility=cell)
-            spacing, height = L.FALL_SPACING, 1.5
-            layer_y = f['y'] - .01 * (g + 1) - .02
-            for col in range(ncol):
-                # Wider overlapping strips preserve the curtain across its width.
-                x = x0 + f['w'] * (col + .5) / ncol + (g - 1) * .09
-                z = f['z0']
-                k = col % 3
-                while z - height > f['z1'] - 2.4:
-                    m.face([(x - half_width, layer_y, z), (x + half_width, layer_y, z),
-                            (x + half_width, layer_y, z - height + k * .2),
-                            (x - half_width, layer_y, z - height + k * .2)], 'foam' if col % 2 else 'water')
-                    z -= spacing
+            # Wider overlapping strips preserve the curtain across its width.
+            W.streak_layer(t.mesh(f'FallFast{g}' if optimized else f'Fall{g}', visibility=cell),
+                           x0, x1, f['y'] - .01 * (g + 1) - .02, f['z0'], f['z1'] - 2.4, ncol, half_width,
+                           L.FALL_SPACING, shift=(g - 1) * .09)
     # A translucent sheet of foam bands falls in front of the streaks and softens them (Will: "add some alpha sheets on top").
     front = t.mesh('FallSheet1')
     z = f['z0']

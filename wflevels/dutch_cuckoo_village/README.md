@@ -34,7 +34,8 @@ and rays through the desktop near plane. The VM check exercises clock jumps, bot
 directions, the three solos, the cheese scale, rain, windows and the camera and Rain settings.
 
 The town geometry and painted material atlas are original procedural assets in `town.py`
-and `materials.py`. The hand, balcony and cuckoo movements share the original village's
+and `materials.py`; the canal's glints and rain-ring frames come from the shared
+[water module](../../docs/howto/cuckoo-clock-village/water/README.md). The hand, balcony and cuckoo movements share the original village's
 clock equations. The generator writes atlas UVs in cooked-image row order. To render the
 Blender reference on a configured host, set `TULPENKADE_REVIEW` to an absolute PNG path
 when running the build with `WF_LEVEL_BUILD_HOST=1`.

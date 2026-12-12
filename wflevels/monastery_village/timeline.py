@@ -18,6 +18,10 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
+WATER_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/water'
+if str(WATER_MODULE) not in sys.path:
+    sys.path.insert(0, str(WATER_MODULE))
+import water as W  # noqa: E402  the shared water module: scroll_offset, with clockexpr's frac
 from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx, trow, tseg, tval  # noqa: E402
 import layout as L  # noqa: E402
 import paths as PA  # noqa: E402
@@ -893,11 +897,11 @@ def program():
         with P.when(prop(None, 'Waterfall streaks', 1) > .5):
             with P.when(prop(None, 'Simplified waterfall', 1) < .5):
                 for gi in range(L.FALL_GROUPS):
-                    w(f'Fall{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)
+                    w(f'Fall{gi}', 'z', W.scroll_offset(t, L.FALL_PERIODS[gi], L.FALL_SPACING, gi / L.FALL_GROUPS, frac))
             with P.when(prop(None, 'Simplified waterfall', 1) > .5):
                 for gi in range(L.FALL_GROUPS):
-                    w(f'FallFast{gi}', 'z', -frac(t / L.FALL_PERIODS[gi] + gi / L.FALL_GROUPS) * L.FALL_SPACING)
-            w('FallSheet1', 'z', -frac(t / L.FALL_SHEET_PERIOD + .5) * L.FALL_SHEET_SPACING)
+                    w(f'FallFast{gi}', 'z', W.scroll_offset(t, L.FALL_PERIODS[gi], L.FALL_SPACING, gi / L.FALL_GROUPS, frac))
+            w('FallSheet1', 'z', W.scroll_offset(t, L.FALL_SHEET_PERIOD, L.FALL_SHEET_SPACING, .5, frac))
         for cell in (3040, 3041, 3042):
             w('Spray', cell, .85 + .25 * sinr(t / .72))
         w('Spray', 3051, .7)

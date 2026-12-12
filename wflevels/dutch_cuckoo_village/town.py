@@ -6,7 +6,11 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent/'clock_common'), str(HERE.parent/'cuckoo_village')]
+WATER_MODULE = HERE.parents[1]/'docs/howto/cuckoo-clock-village/water'
+if str(WATER_MODULE) not in sys.path:
+    sys.path.insert(0, str(WATER_MODULE))
 from clock_mesh import Mesh
+import water as W   # the shared water module (docs/howto/cuckoo-clock-village/water.md)
 from house_textures import WALLS, ROOFS
 import timeline as village
 
@@ -859,26 +863,10 @@ def build():
         x=-9.85+i*2.76
         for j in range(5):
             board(reflections[i],x+.11*math.sin(j*2.3),-1.92-j*.15,.045,.26-.024*j,.034,.002,'glow')
-    for i in range(64):
-        xx=rng.uniform(-11.45,11.45)
-        yy=rng.uniform(-4.19,-1.88)
-        board(water,xx,yy,.03,.20+rng.random()*.36,.028,.005,'ripple')   # 3 cm up: a centimetre over the water flickered on the device (Lantern Bridge)
-    # Each impact grows about a fixed point, then rests before the next drop.
-    for i in range(120):
-        if i < 88:
-            x,y = rng.uniform(-11.6,11.6), rng.uniform(-4.17,-1.89)
-        else:
-            x,y = rng.uniform(6.81,8.13), rng.uniform(-1.4,10.55)
-        phase = rng.randrange(RING_FRAMES)
-        extent = rng.uniform(.085,.16)
-        for age in range(5):
-            radius = extent*(age+1)/5
-            inner = radius - .012
-            mesh = rings[(phase+age)%RING_FRAMES]
-            for j in range(8):
-                a,b = j*math.tau/8, (j+1)*math.tau/8
-                mesh.face([(x+r*math.cos(angle),y+r*math.sin(angle),.04)
-                           for r,angle in ((inner,a),(radius,a),(radius,b),(inner,b))], 'ripple')
+    # 3 cm up: a centimetre over the water flickered on the device (Lantern Bridge)
+    W.scatter_glints(water, rng, 64, (-11.45,11.45), (-4.19,-1.88), W.GLINT_LIFT)
+    # Each impact grows about a fixed point, then rests before the next drop: 88 on the main canal, 32 on the side canal.
+    W.rain_rings(rings, rng, [((-11.6,11.6), (-4.17,-1.89), 88), ((6.81,8.13), (-1.4,10.55), 32)], .04)
     drip=t.mesh('Runoff',(-4.01,2.49,0),216)
     for i in range(6):
         ellipsoid(drip,(0,0,.26+i*.21),(.027,.028,.058),'rain',6,3)

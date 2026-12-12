@@ -10,8 +10,12 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
+WATER_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/water'
+if str(WATER_MODULE) not in sys.path:
+    sys.path.insert(0, str(WATER_MODULE))
 from clock_mesh import Mesh, face_normal  # noqa: E402
 import layout as L  # noqa: E402
+import water as W  # noqa: E402  the shared water module (docs/howto/cuckoo-clock-village/water.md)
 
 TAU = math.tau
 
@@ -118,11 +122,9 @@ def ground(t):
     for x in (-14.0, -3.0):
         for i in range(5):
             box(g, x, -12.0 - 0.0, -0.25 * (i + 1), x + 2.0, -12.0 + 0.35 * (i + 1), -0.25 * i, 'stone')
-    w = t.mesh('Water')
     # One convex face, as the Dutch village's single water board: ~1000 abutting 2 m / 3 m quads left hairline seams
     # on the device. Land stands above it, so it shows only where the canal, basin and lake are open.
-    rim = [(33.0 * math.cos(2 * math.pi * k / 48), 33.0 * math.sin(2 * math.pi * k / 48), L.WATER_Z) for k in range(48)]
-    w.face(rim, 'water')
+    W.water_disc(t.mesh('Water'), 33.0, L.WATER_Z)
     g2 = t.mesh('WaterGlints')
     for i in range(46):
         x = -23 + (i * 7.31) % 46

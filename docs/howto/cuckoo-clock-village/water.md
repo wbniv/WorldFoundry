@@ -108,7 +108,7 @@ Three ways have been tried:
 | Way | Where | Result |
 |---|---|---|
 | A flat surface; motion only in glints, decals and boats | Dutch village, Lantern Bridge | The standard. Cheap and seam-free. |
-| A flat surface with moving foam lines | Yule Lads' Cove: the sea is one quad; 3 foam-line actors (broken quads 1 to 3.4 m long) slide ±0.45 m across the beach on a 6 s swell, each a third of a swell behind the last, at 6 cm ± 5 cm over the sea | Cheap; reads as surf at the held view. At the bottom of each swell the lines are **1 cm** over the sea, inside the flicker gap; not checked on the device. |
+| A flat surface with moving foam lines | Yule Lads' Cove: the sea is one quad; 3 foam-line actors (broken quads 1 to 3.4 m long) slide ±0.45 m across the beach on a 6 s swell, each a third of a swell behind the last, at 6 cm ± 5 cm over the sea | Cheap; reads as surf at the held view. At the bottom of each swell the lines are **1 cm** over the sea's *rest* height, but the sea swells with them in the same phase (both 0.05 m × sin(t / 6 rev)), so they stay **6 cm** over the moving sea all the time (checked 2026‑12‑12). Where they run up the beach (sand rising 15 cm a metre) they sink as far as 12 cm into it; within 1 cm of the sand is a band about 7 cm wide where they cross it, the one place a flicker could show; not checked on the device. |
 | A tessellated disc posed by `fish-deform` | Lighthouse: 16 rings × 64 segments, radius 8.2 m; amplitude 0.008, phase accumulated from the frame time (12 s cycle, frame time clamped to 0 … 0.1 s) | A smooth directional swell on the desktop; no cast1 figure. Freezes when **Water motion** is Off. |
 | Rigid bars that heave | Tide Harbour: 36 bars, deeper with distance, overlapping 18 %, two opposite waves (0.11 and 0.07 Hz), amplitude 0.03 to 0.17 m, each nearer bar 1 cm higher so no two share a plane | The Lighthouse plan reports visible bands from rigid water bars; not a standard for a new village. |
 
@@ -156,7 +156,6 @@ Three ways have been tried:
 - A fountain built and measured (Marigold Plaza).
 - The cast1 A/B/A cost of the Dutch village's rain (its Rain setting exists since 2026‑12‑12).
 - The depth precision of cast1 at a given distance: the 1 cm and 3 cm figures are what failed and what worked, not a measured threshold.
-- The Dutch village, Lantern Bridge and Gompa do not yet call the shared module; the TODO tracks the move.
 
 ---
 

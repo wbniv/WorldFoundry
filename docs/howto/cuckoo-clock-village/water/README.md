@@ -18,7 +18,7 @@ import water as W
 W.water_disc(t.mesh('Water'), 33.0, WATER_Z)
 ```
 
-Copy the file into the level only if the level must build without this tree; otherwise import it, so a fix reaches every village.
+Copy the file into the level only if the level must build without this tree; otherwise import it, so a fix reaches every village. Lantern Bridge (`water_disc`), the Dutch village (`scatter_glints`, `rain_rings`) and Cloudgate Gompa (`streak_layer` in `town.py`, `scroll_offset` in `timeline.py`, which passes clockexpr's `frac` so the director it emits is unchanged) import it; each level's standalone rebuilt byte-identical after the move (2026‑12‑12).
 
 **Running the tests** (in the container, never on the host):
 

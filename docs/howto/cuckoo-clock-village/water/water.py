@@ -10,7 +10,8 @@ can check its water before a build.
     W.scatter_glints(t.mesh('WaterGlints'), random.Random(592), 64, (-11.45, 11.45), (-4.19, -1.88), WATER_Z + .03)
 
 Each builder reproduces a shipped village's output exactly (test_water.py proves it): the disc is Lantern Bridge's,
-the glints and rain rings the Dutch village's, the streak layers and their fall Cloudgate Gompa's waterfall.
+the glints and rain rings the Dutch village's, the streak layers and their fall Cloudgate Gompa's waterfall. Those three
+villages build their water by calling it (2026-12-12).
 """
 from __future__ import annotations
 
@@ -115,9 +116,11 @@ def streak_layer(mesh, x0: float, x1: float, y: float, z_top: float, z_bottom: f
             z -= spacing
 
 
-def scroll_offset(t: float, period: float, spacing: float, phase: float = 0.0) -> float:
+def scroll_offset(t: float, period: float, spacing: float, phase: float = 0.0, frac=frac) -> float:
     """The layer's z offset at time t: one spacing down per period, at a steady speed, wrapping every spacing. Its
-    opacity is never written: a fade per layer read as pulsing, not flowing (Gompa's review)."""
+    opacity is never written: a fade per layer read as pulsing, not flowing (Gompa's review).
+    A timeline that writes its director as expressions passes its own `frac` (clockexpr's, with t an expression):
+    Gompa's timeline.py does, so the director it emits is the one it emitted before it called this."""
     return -frac(t / period + phase) * spacing
 
 

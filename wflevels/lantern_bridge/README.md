@@ -11,7 +11,7 @@ the quarters. [Plan](../../docs/plans/2026-12-02-chinese-water-town-cuckoo-villa
 | `layout.py` | every number: the town, the bays, the dragon's loop, the marks, the Journey keyframes, the mailboxes |
 | `timeline.py` | the reference model: every pose from the local clock; `python3 timeline.py` runs its self-test |
 | `director.py` | compiles the same formulas to the level's zForth director |
-| `town.py`, `materials.py` | the original procedural geometry and its material atlas |
+| `town.py`, `materials.py` | the original procedural geometry and its material atlas; the water disc comes from the shared [water module](../../docs/howto/cuckoo-clock-village/water/README.md) |
 | `clearance.py` | build gate: the Journey and its near plane clear the town; the boat clears the arch |
 | `generate.py`, `build.sh` | the Blender export and the build (Blender container, then levcomp and iffcomp) |
 | `capture.py` | desktop captures at any local time |

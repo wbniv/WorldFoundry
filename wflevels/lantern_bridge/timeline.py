@@ -14,8 +14,15 @@ Plan: docs/plans/2026-12-02-chinese-water-town-cuckoo-village.md, "Cast and show
 from __future__ import annotations
 
 import math
+from pathlib import Path
+import sys
 
 import layout as L
+
+WATER_MODULE = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-village/water'
+if str(WATER_MODULE) not in sys.path:
+    sys.path.insert(0, str(WATER_MODULE))
+import water as W  # noqa: E402  the shared water module: the glints' sway
 
 TAU = math.tau
 LOOP = L.path_length()
@@ -293,7 +300,7 @@ def frame(hour, minute, second, still=0, lights=1):
         a, b = 0.02 * sinr(tm / 2.3 + i * 0.37), 0.015 * cosr(tm / 2.9 + i * 0.21)
         for name in (f'Lantern{i}', f'LanternLit{i}'):
             w[name, 'a'], w[name, 'b'] = a, b
-    w['WaterGlints', 'x'] = 0.12 * sinr(tm / 12)
+    w['WaterGlints', 'x'] = W.water_sway(tm)        # 0.13 m: the director's since cb6e40bef (this said 0.12)
     w['LanternReflections', 'x'] = 0.06 * sinr(tm / 5)
 
     # day, dusk, night and dawn: the sky domes and the two lights (HOWTO "Day and night recipe")
