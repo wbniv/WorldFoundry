@@ -1,0 +1,17 @@
+12-11 11:36:26.716  4923  4945 I wf_dream: start level 16
+12-11 11:36:26.780  4923  4947 I wf_dream: audio: miniaudio v0.11.25 ready
+12-11 11:36:27.816  4923  4947 I wf_dream: UI_FONT 1024x2048 atlas, 2770432 bytes
+12-11 11:36:28.184  4923  4945 I wf_dream: loading: start level=16 generation=1
+12-11 11:36:28.273  4923  4923 I WFLoading: artwork drawn uptime-ms=290774116
+12-11 11:36:29.144  4923  4947 I wf_dream: Level::Level: leveldata= 0xe2a0a080, object count  = 259
+12-11 11:36:38.815  4923  4945 I wf_dream: loading: progress generation=1 assets=0/7
+12-11 11:36:38.817  4923  4945 I wf_dream: loading: progress generation=1 assets=1/7
+12-11 11:36:39.423  4923  4945 I wf_dream: loading: progress generation=1 assets=2/7
+12-11 11:36:39.423  4923  4945 I wf_dream: loading: progress generation=1 assets=3/7
+12-11 11:36:39.423  4923  4945 I wf_dream: loading: progress generation=1 assets=4/7
+12-11 11:36:39.424  4923  4945 I wf_dream: loading: progress generation=1 assets=5/7
+12-11 11:36:39.425  4923  4945 I wf_dream: loading: progress generation=1 assets=6/7
+12-11 11:36:39.426  4923  4945 I wf_dream: loading: progress generation=1 assets=7/7
+12-11 11:36:39.426  4923  4945 I wf_dream: loading: progress generation=1 assets=0/0
+12-11 11:36:40.839  4923  4945 I wf_dream: loading: presented generation=1
+12-11 11:36:40.852  4923  4923 I WFLoading: completed indicator drawn; draws=191 draw-fps=15.184037
