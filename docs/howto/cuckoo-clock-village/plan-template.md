@@ -131,6 +131,10 @@ How triangles, draws and overdraw will be measured on cast1, and the budget they
 a measured number the plan has not measured. Candle glow, marigolds, water and other independently benchmarkable
 features each get their own live switch.
 
+### Minified surfaces
+
+A table of the village's big tiled surfaces (ground, terraces, hillside, roofs, long walls, water): the surface, the view it is seen from (the held view, which Journey keyframes), whether its texture is minified there (more texels than screen pixels), the mip and atlas risk (bleeding at lower mips, alpha cutouts, palettes), and the A/B/A measurement planned in Phase 0: the global Mipmapping setting off and on in the same build on cast1, presented FPS, frame pacing and GPU memory (HOWTO, "Minified surfaces"). If no surface is minified, say why.
+
 ## Build and gates
 
 The directory (`wflevels/<id>/` with `build.sh`, `timeline.py`, `forth.py`, the Blender generator, `README.md`), the

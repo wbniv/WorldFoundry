@@ -134,6 +134,10 @@ The German village still uses its own [alpine_sky.py](../../wflevels/cuckoo_vill
 
 Never make one actor per flag: on cast1, 240 flag actors cost about 10 ms a frame. Make **one coarse mesh per string** and move it with the engine’s fin deformer (about 0.3 ms for 240 flags). See the [prayer-flag spike](../investigations/2026-12-02-prayer-flag-spike.md) for the recipe and limits. Mix shapes: square cloths on strings, triangular pennants as bunting.
 
+### Minified surfaces: terraces, hillsides, ground
+
+**Standard:** a large tiled surface seen at a grazing angle (terraces, a hillside, the ground, roofs, long plaster walls, water) is drawn with **mip levels**, and the plan proves it on cast1. Sampling such a surface's full-size texture without mips capped Cloudgate Gompa's fixed view at three refreshes a frame: in A/B/A runs on cast1, mipmaps off, on, off gave 19.98, 29.74 and 19.97 fps. Geometry was not the cause: hiding faces, a pre-tiled atlas and repeat in the shader all stayed near 20 fps, so do not try to fix a slow terrace by cutting polygons first. The hardware mechanism (GPU execution, texture cache or scheduling) was not measured. The engine now has a global **Mipmapping** setting, on by default; a plan still checks that the backend it runs on actually samples mips, compares presented FPS and frame pacing rather than looks alone, checks a packed atlas for neighbouring images bleeding into each other at the lower mips (edges, alpha cutouts, indexed palettes, anything updated live), and reads GPU memory separately from the level's engine arena (Gompa's mipmapped atlas cost about 18 MiB of GPU memory). The plan lists its big tiled surfaces and measures Mipmapping off and on, A/B/A in the same build, before dressing them.
+
 ## Settings and sound
 
 | Setting | Values | Default | Status |
