@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4ba55744e) | Plan index: row for the .worktree-preservation review |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/f352e8ef5) | TODO: aquarium tank settings done; the Aquarium's rebuild drift recorded |
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/47f88bc45) | Plan index: add the Yule Lads' Cove plan row |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/b26b5e076) | Plan index: rows for the Lantern Bridge water and Dutch village coffeeshop plans |
@@ -115,6 +116,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+4ba55744e	author	Will Norris
+4ba55744e	added	1
+4ba55744e	deleted	0
+4ba55744e	files	1
+4ba55744e	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 f352e8ef5	author	Will Norris
 f352e8ef5	added	1
 f352e8ef5	deleted	0
