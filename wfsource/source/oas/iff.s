@@ -32,6 +32,7 @@
 @define			SHOW_AS_COMBOBOX		10@t
 @define			SHOW_AS_TEXTEDITOR	11@t
 @define			SHOW_AS_FILENAME  	12@t
+@define			SHOW_AS_ABOUT		14@t
 
 @* maximum value of a long int
 @define LONG_MAX    2147483647

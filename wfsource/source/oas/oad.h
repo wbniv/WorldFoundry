@@ -86,6 +86,7 @@ typedef char buttonType;
 #define			SHOW_AS_COMBOBOX		10
 #define			SHOW_AS_TEXTEDITOR		11
 #define			SHOW_AS_FILENAME		12
+#define			SHOW_AS_ABOUT			14	// read-only About card (name, version, picture) held in the level (ABUT chunk); an Int32 field that is never live
 
 
 /* Modifier bits, OR-ed onto one of the presentations above. */

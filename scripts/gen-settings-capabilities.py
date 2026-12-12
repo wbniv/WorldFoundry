@@ -28,6 +28,10 @@ def _field(record):
         raise CatalogError(f"hidden field {key} cannot be exposed")
     setting = {"id": str(fid), "key": key, "label": label or key,
                "show": show, "value": initial, "readonly": bool(readonly)}
+    if show == 14:  # SHOW_AS_ABOUT: name, version and picture come from the level's ABUT chunk; never editable
+        setting.update(type="about", readonly=True)
+        setting.pop("value")
+        return setting
     if group:
         setting["group"] = group
     if help_text:

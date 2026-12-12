@@ -1,0 +1,45 @@
+# Cloudgate Gompa: an About sheet in the level's settings
+
+**Status:** plan awaiting review · **Decisions so far:** Will (2026‑12‑12): add an About page to the mountain village's settings with its name, its version number and a small version of some concept artwork; the TV form gets an image row (an engine change, approved), and the artwork is **not an independent file**: it lives in the level's own chunks · **Level:** `monastery_village` (Cloudgate Gompa; "the mountain village" in Will's words, the prayer-flag village) · **Mockups:** [TV](2026-12-12-gompa-about-sheet/about-tv.html) · [phone](2026-12-12-gompa-about-sheet/about-phone.html)
+
+[![About sheet on the TV](2026-12-12-gompa-about-sheet/about-tv.png)](2026-12-12-gompa-about-sheet/about-tv.html)
+[![About sheet on the phone](2026-12-12-gompa-about-sheet/about-phone.png)](2026-12-12-gompa-about-sheet/about-phone.html)
+
+## What the sheet shows
+
+A last sheet, **About**, after Display, in the TV form's rail and the phone form's tabs. Three read-only rows, drawn dimmed with a padlock like every read-only row:
+
+| Row | Value | Source |
+|---|---|---|
+| Name | Cloudgate Gompa | the settings holder's `Editor Label`, already in the level |
+| Version | 1.0.0 | `VERSION` in `wflevels/monastery_village/generate.py` (Will chose a per-level version in the level's source; no level has one today). Bump it when the level changes |
+| Artwork | the bridge concept art, 256 × 144 | cut from [`bridge-view.png`](2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png) at export |
+
+The sheet is appended after `global_settings.inc`, so no existing field id moves and a level built earlier keeps working; it lacks the sheet until rebuilt.
+
+## Where the artwork lives (decided 2026‑12‑12, phase 1)
+
+**Inside the level, never a loose file** (Will, 2026‑12‑12). The card is one **`ABUT` chunk** appended to the standalone level after its other payloads, sector-aligned, and found through a 12-byte locator (`'ABUT'`, offset, length) in the RAM sector's padding. This is the mechanism the indexed palettes (`IPLT`, `scripts/attach_indexed_palette.py`) and the glyph catalog (`DLOG`) already use: every existing byte offset stays put, the level length grows by whole sectors, and an engine that does not know `ABUT` skips the locator. It travels in the standalone level and in `cd.iff` with the level's other chunks. It is read once at load, after the level's assets, so PERM's single forward read is untouched.
+
+Payload (little endian): `u16` version 1, `u16` format 1 (RGB, 3 bytes a pixel), `u16` width, `u16` height, `u8` name length, `u8` version length, the name and the version as UTF‑8, zero padding to a multiple of 4, then the pixels. 256 × 144 is 110 592 bytes, 54 sectors with the header.
+
+**One field, three rows.** The OAD catalog carries numbers, not string defaults, so the name and the version cannot be OAD fields. The sheet is one field, `About`, with the new show-as **`SHOW_AS_ABOUT` (14)**, an `Int32` that is never live and so always read-only. The engine draws its three rows (Name, Version, Artwork) from the chunk, and the phone asset lists it as one read-only entry of type `about`. (13 is taken: the legacy `xml.s` uses it for object references.)
+
+**One function, two users.** `scripts/about_art.py` cuts the thumbnail (centre crop to 16:9, then resize), packs and attaches the chunk, and reads it back; the mockup builder imports the same cut, so the mockup and the level show the same pixels. `python3 scripts/about_art.py LEVEL ART OUT --name … --version …` attaches a card to a built level.
+
+## Implementation phases
+
+1. ~~**Chunk and field:**~~ done 2026‑12‑12: the chunk and `scripts/about_art.py`, `SHOW_AS_ABOUT` in `oad.h`, `iff.s` and `oas2oad`, the phone asset's `about` entry, and `tests/test_about_art.py` (9 tests). No engine drawing code touched.
+2. **Forms:** TV and phone draw the row; a desktop capture of the About sheet replaces the mockup in this plan.
+3. **Gompa:** `AboutSettings` fields in `monasterysettings.oas`'s sheet list, `VERSION`, the exporter's thumbnail; rebuild in the containers, regenerate the phone asset, run `audit-level-settings.py --roster clocks --strict`.
+4. **Pack and device:** build the clocks pack, cast1 check that the form opens and the About sheet shows (a look, not a measurement), and that load time and level size are unchanged within noise.
+
+## Tests
+
+Field order unchanged for every existing id; the version string equals `VERSION`; the thumbnail chunk decodes to 256 × 144 and matches the source art; an unrelated level without the chunk opens its form with no About sheet; the sheet is read-only on both forms.
+
+## Risks and open questions
+
+- Which chunk, and whether it belongs in PERM or beside the settings object (phase 1).
+- 110 kB is small beside Gompa's permanent page; it is counted in the perm budget.
+- Whether other villages get an About sheet at once; the HOWTO now makes it standard for new villages, existing ones adopt it when next rebuilt.
