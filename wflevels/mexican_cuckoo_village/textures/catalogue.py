@@ -23,7 +23,7 @@ PAGES = {
     'hill-grass': (256, 256, True, '1 x 1', 'dry gold-green', 'the hillside'),
     'timber': (256, 256, True, '1 x 1', 'brown, faded turquoise', 'doors, hatch doors, dock, canoe, balconies'),
     'marigold-mass': (256, 256, True, '1 x 1', 'marigold #f29a1d', 'marigold mounds and planters, ofrenda arches, petal path'),
-    'water': (256, 256, True, '1 x 1', 'violet, teal', 'lake, fountain sheets (scrolled)'),
+    'water': (256, 256, True, '1 x 1', 'violet, teal', 'lake (one face), fountain sheets (moving layers, not scrolled UVs)'),
     'doors-windows': (512, 512, False, '2 x 2', 'timber, cream', 'every house: door, window unlit and lit (UV swap), shop window'),
     'flowers': (512, 512, False, '2 x 2, black key', 'magenta #c2337a, marigold', 'flower clusters on walls, balconies and pots (cutout cards)'),
     'papel-picado': (0, 0, False, '4 x 2 sheet, black key (source only)', 'all accents', 'source of papel-picado-strip; not packed itself'),

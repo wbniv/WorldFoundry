@@ -1,6 +1,6 @@
 # Marigold Plaza: a Mexican cuckoo clock village
 
-**Status:** plan awaiting review (2026‑12‑12; nothing is built) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
+**Status:** Phase 0 under way (2026‑12‑12): every open question decided, risk spikes on the desktop done, cast1 runs in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
 
 Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
 
@@ -166,7 +166,7 @@ stateDiagram-v2
 - **Candle glow** (a setting): candles on the stair, at the lookout, on sills and, in the Día de Muertos window, on the ofrendas. One mesh per cluster, prelit flames that flicker by the German village's [Option A](2026-11-22-cuckoo-village-candle-flicker.md) (two shapes swapped by visibility at 2.3 and 3.7 revolutions a second), so a pure function of the clock; a glow halo card goes with the flames in one setting.
 - **Marigolds** (a setting): opaque textured mounds on the fast opaque path, not alpha-cut cards; a few modelled heads in the foreground. Reduced keeps the foreground and planters; Off removes them.
 - **Papel picado** (a setting): cloth on strings, built with what Cloudgate Gompa learned from its prayer flags; see [Papel picado: cloth on strings](#papel-picado-cloth-on-strings) below.
-- **Fountain** (a setting): opaque stone basin, two or three water sheets scrolled as a function of the clock.
+- **Fountain** (a setting): opaque stone basin, two or three water sheets that **move as geometry**, not scrolled UVs: the engine has no UV-scroll mailbox (checked against the source by the [water sub-HOWTO](../howto/cuckoo-clock-village/water.md)'s tests), so each sheet is a set of layers that slide down one spacing per period as a function of the clock and wrap behind an opaque brink, at a fixed opacity ([`water/water.py`](../howto/cuckoo-clock-village/water/water.py)). The lake is one face under the land (water standard 1), its glints 3 to 4.5 cm above it.
 - **Life between shows:** the papel picado stirs, lake water glints, a canoe drifts at the dock, candles flicker; repeating patterns use periods that divide 3600 s and seconds since the hour.
 - **Kit:** plaster wall panels in five colours, tile roofs, cantera arches, piers and steps, doors and windows (lit and unlit by UV swap), balconies, lanterns, planters, flower cards. Bases at local z = 0, solid models single-sided, loose flat faces (petals, papel picado) double-sided.
 
@@ -178,7 +178,7 @@ Papel picado on a cord is the same problem as Cloudgate Gompa's prayer flags, so
 |---|---|
 | **One coarse mesh per string, moved by the engine's fin deformer; never one actor per flag.** On cast1, 240 flags as 240 actors cost about 10 ms a frame; as 12 deformed strings of 1 × 2 quads a flag, about 0.33 ms more than static (the spike). Pivoted segments cost as much and swing stiffly. | Five strings all year (two more swap in for the Independence set), each one actor, one mesh, one material and one `fin-deform` call a frame; each papel picado sheet is 1 × 2 quads, each pennant one triangle. 126 sheets at maximum, against the spike's 240 flags. |
 | **The deformer reads the mesh's one UV:** `v` is 0 on the cord and 1 at the tip (its weight), and `u` delays the wave: `delay = 2.4·v + 3π·u` ([fin_deform.h](../../wfsource/source/renderassets/fin_deform.h)). | Each sheet's `v` runs from 0 at the cord to 1 at its scalloped edge; `u` is the place along the string. |
-| **It bends in the mesh's own Y:** [mesh_deformer.cc](../../wfsource/source/renderassets/mesh_deformer.cc) poses the mesh-space vertices before the actor's transform. Gompa's strings are authored in world space with the actor at the origin, so their flutter is always along world Y, which suits strings across the view. | The square's strings run front to back, along world Y, so each is authored along its **local X** and its actor turned a quarter turn to the string's heading. Not done before in this project: the grey-box level checks that a turned string flutters across its cord. |
+| **It bends in the mesh's own Y:** [mesh_deformer.cc](../../wfsource/source/renderassets/mesh_deformer.cc) poses the mesh-space vertices before the actor's transform. Gompa's strings are authored in world space with the actor at the origin, so their flutter is always along world Y, which suits strings across the view. | The square's strings run front to back, along world Y, so each is authored along its **local X** and its actor turned a quarter turn to the string's heading. Not done before in this project; **checked in Phase 0**: a turned actor flutters across its cord, in Python and in an engine capture ([results](#phase-0-results-2026-12-12)). |
 | **Organic, not sloppy:** Gompa's first jitter let gaps open to 73 % of a flag width. The fix caps each gap, at the cord and at the tip, between 4 % and a maximum share of the narrower flag's width; sizes vary ±6 % and lean ±3°, neighbours' leans are kept close, and one shared shift found by bisection makes the gaps fill the cord exactly. All seeded, so every build gives the same strings. A live spacing morph was too costly on cast1, so Gompa bakes a fixed 30 % maximum (the review, item 2). | The same rules, baked at Will's 30 %, seed `20261212`. A string carries round(length / (width × 1.17)) sheets. No live spacing setting. |
 | **One texture, designs chosen by `u`:** `v` belongs to the deformer, so it cannot pick a row; the renderer drops each triangle's whole part of `u` (`Material::InitPrimitive`), so flag *f* shows design *f* mod *N* when its `u` runs (*f* + *t*) / *N* for *t* from 0.06 to 0.94; every other round is mirrored, so a design repeats only every 2*N* flags. | Codex's papel picado sheet came as a 4 × 2 grid, which that rule cannot use. [slice_papel_picado.py](../../wflevels/mexican_cuckoo_village/textures/slice_papel_picado.py) re-cuts it (no new image) into one row of **eight designs, each full height**, the folded band at the top (the cord) and the scalloped edge at the bottom (the tip): a design repeats every 16 sheets. |
 | **Holes through `wf_alpha_cutout`:** a black texel cooks to the zero texel and is discarded (the tatters), on a double-sided material. The cutout is a fragment `discard`, which on a tiled mobile GPU can cost early depth rejection; Gompa's tatters are at most 12 % of a flag. | The cut-outs are real holes, made the same way: black in the strip, `wf_alpha_cutout`, `wf_double_sided`, prelit. But **29 % of a papel picado sheet is hole** (measured on the strip), far more than a tatter, so Gompa's measurement does not cover its fragment cost (see [Cost and budget](#cost-and-budget)). |
@@ -288,7 +288,7 @@ The palette comes from the concept painting, measured from it: terracotta `#a448
 | ![hill-grass](2026-12-12-mexican-cuckoo-village/tex/hill-grass.png) | `hill-grass` | 1254 × 1254 | 256 × 256 | yes | 1 x 1 | dry gold-green | the hillside | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/hill-grass.txt) |
 | ![timber](2026-12-12-mexican-cuckoo-village/tex/timber.png) | `timber` | 1254 × 1254 | 256 × 256 | yes | 1 x 1 | brown, faded turquoise | doors, hatch doors, dock, canoe, balconies | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/timber.txt) |
 | ![marigold-mass](2026-12-12-mexican-cuckoo-village/tex/marigold-mass.png) | `marigold-mass` | 1254 × 1254 | 256 × 256 | yes | 1 x 1 | marigold #f29a1d | marigold mounds and planters, ofrenda arches, petal path | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/marigold-mass.txt) |
-| ![water](2026-12-12-mexican-cuckoo-village/tex/water.png) | `water` | 1254 × 1254 | 256 × 256 | yes | 1 x 1 | violet, teal | lake, fountain sheets (scrolled) | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/water.txt) |
+| ![water](2026-12-12-mexican-cuckoo-village/tex/water.png) | `water` | 1254 × 1254 | 256 × 256 | yes | 1 x 1 | violet, teal | lake (one face), fountain sheets (moving layers, not scrolled UVs) | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/water.txt) |
 | ![doors-windows](2026-12-12-mexican-cuckoo-village/tex/doors-windows.png) | `doors-windows` | 1254 × 1254 | 512 × 512 | no | 2 x 2 | timber, cream | every house: door, window unlit and lit (UV swap), shop window | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/doors-windows.txt) |
 | ![flowers](2026-12-12-mexican-cuckoo-village/tex/flowers.png) | `flowers` | 1024 × 1024 | 512 × 512 | no | 2 x 2, black key | magenta #c2337a, marigold | flower clusters on walls, balconies and pots (cutout cards) | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/flowers.txt) |
 | ![papel-picado](2026-12-12-mexican-cuckoo-village/tex/papel-picado.png) | `papel-picado` | 1254 × 1254 | source only | no | 4 x 2 sheet, black key (source only) | all accents | source of papel-picado-strip; not packed itself | [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/papel-picado.txt) |
@@ -394,7 +394,7 @@ flowchart LR
 
 | Element | Earlier village and write-up | What is reused | Assumed to carry over, untested here |
 |---|---|---|---|
-| Cloth on strings (papel picado, pennants) | Cloudgate Gompa: [prayer-flag spike](../investigations/2026-12-02-prayer-flag-spike.md), [jitter and texture](2026-12-03-prayer-flag-jitter-and-texture.md), [texture review](2026-12-05-gompa-texture-review-and-flags.md), [flags.py](../../wflevels/monastery_village/flags.py) | The mechanism (one coarse mesh a string on the fin deformer), the UV rule (`v` the tip weight, designs by `u`), the bounded jitter at 30 %, alpha-cutout holes, textured double-sided pennants, the clearance check, the amplitude-on-the-hour rule; the code, if lifted into `clock_common` | The CPU cost scaled by vertex count; that a turned actor flutters across its cord; the cut-outs' GPU cost at 29 % hole (see [Papel picado](#papel-picado-cloth-on-strings)) |
+| Cloth on strings (papel picado, pennants) | Cloudgate Gompa: [prayer-flag spike](../investigations/2026-12-02-prayer-flag-spike.md), [jitter and texture](2026-12-03-prayer-flag-jitter-and-texture.md), [texture review](2026-12-05-gompa-texture-review-and-flags.md), [flags.py](../../wflevels/monastery_village/flags.py) | The mechanism (one coarse mesh a string on the fin deformer), the UV rule (`v` the tip weight, designs by `u`), the bounded jitter at 30 %, alpha-cutout holes, textured double-sided pennants, the clearance check, the amplitude-on-the-hour rule; the code, if lifted into `clock_common` | The CPU cost scaled by vertex count; the cut-outs' GPU cost at 29 % hole (that a turned actor flutters across its cord was checked in Phase 0) (see [Papel picado](#papel-picado-cloth-on-strings)) |
 | Candle flicker | German village: [candle flicker, Option A](2026-11-22-cuckoo-village-candle-flicker.md) | Two flame shapes swapped by visibility at 2.3 and 3.7 revolutions a second, whole cycles in a minute | Its cost with about 60 candles and their glow halos |
 | An effect behind its own setting, measured A/B/A | German village: [window-box flowers](2026-11-22-cuckoo-village-flowers.md); Gompa's [texture review](2026-12-05-gompa-texture-review-and-flags.md) | The method, for Marigold density, Candle glow, Fountain, Papel picado and Parade | none (a method) |
 | Day and night, the skydome | Dutch village: `LIGHTS` in its [director.py](../../wflevels/dutch_cuckoo_village/director.py); the shared [sky_dome.py](../../wflevels/clock_common/sky_dome.py) | The recipe's numbers as a start, the builder as code; draw only the layers each moment needs (Lantern Bridge's lesson) | That a lake-basin panorama joins its seam as the polder did |
@@ -415,6 +415,7 @@ flowchart LR
 - **Reference:** Yule Lads' Cove on cast1 measured a median of 40.6 to 47.0 fps, 9.9 to 11.6 ms of CPU a frame, 12 100 to 13 951 triangles and 113 to 130 draws ([its cost section](2026-12-02-icelandic-cuckoo-village.md#cost-on-cast1-2026-12-11)); the limit was on the GPU or presentation side. This village's risks are on that side too: candle halos, marigold masses, fountain sheets and the sky; and the Advent village found its textured ground cost frames on cast1 ([its finding](2026-12-01-advent-24-buildings.md#what-costs-the-frames-the-textured-ground-2026-12-03)).
 - **Starting caps** (proposals, to be replaced by measurement): about 14 000 triangles and about 130 draws in any view at maximum settings; textures in a 2048 × 2048 perm page to start, then the largest page cast1 holds (see [Models and texture maps](#models-and-texture-maps); one step up, 2048 × 4096, is measured at grey-box time, and 4096 × 4096 is four times the starting 16 MiB).
 - **Papel picado, from Gompa's measurements.** Carried over as assumptions: the spike's CPU cost of deformed strings, about +0.33 ms a frame for 240 flags of 1 × 2 quads in 12 strings, scaling with vertex count (126 sheets in 5 strings, so about +0.2 ms, an estimate); one draw a string; and Gompa's printed, torn flags at +0.07 ms over plain ones (the jitter plan's round 2). **Not carried over:** GPU time (the spike measured CPU only); the fragment cost of the cut-outs, since a papel picado sheet is 29 % hole against a tatter's 12 % at most, and on a tiled GPU a `discard` can cost early depth rejection; and screen size, since the side strings pass close to the front view, where the spike's flags were small. So the Papel picado On/Off setting is measured A/B/A on cast1 like the other effects, and the mesh stays coarse (1 × 2 quads a sheet), because cost follows vertex count.
+- **Fountain and lake, revised (Phase 0, from the water and translucency sub-HOWTOs).** The engine has no UV-scroll mailbox, so nothing "scrolls": the fountain's sheets are layers of translucent geometry that slide down one spacing per period and wrap behind an opaque brink, and the lake is one opaque face under the land with glints 3 to 4.5 cm above it. Translucent triangles are sorted one by one by centroid depth, drawn without depth writes and never baked (the queue holds 8192 triangles and 64 states a frame), and interleaved layers break into many small batches: Gompa's waterfall cost about 170 draws more than without it, and its simplified 3 × 3 layout about 55 fewer than the original ([water.md, What it costs](../howto/cuckoo-clock-village/water.md#what-it-costs)). So the fountain's estimate changes from "about 200 triangles" to **the simplified layout's shape: 3 layers of 3 sheets over a basin, perhaps 100 to 200 triangles but tens of draws**, measured A/B/A on its own Fountain setting in Phase 5; the lake stays one face plus glints. The fountain is small on screen in the held view (right of the loop), so its fill is not the risk; its draws are. The Gompa smoke cards' fade pattern (mailbox 3051 fades material slot 0 only) is not copied.
 - **Gate:** no steady 5 s window below 30 fps at the defaults, **at maximum settings (Houses 35, every effect on)**, and through the hour's show; 60 fps is the aim.
 - **How it is measured, at grey-box time:** the one-level probe method of the Yule Lads' Cove and Gompa plans (`--frame-profile`, coordinator `check` jobs of 100 s), then A/B/A on each effect's own setting (Marigold density, Candle glow, Fountain, Papel picado, Parade) and on the perm page size (2048 × 2048 against one step up, with memory read from the device) and on Houses 18 against 35, with FPS visible and the camera and the other settings held. The frame profile has no GPU timer, so overdraw is inferred from the switches; a GPU-timed capture ranks causes if they do not explain a shortfall.
 
@@ -428,7 +429,7 @@ It applies here. Cloudgate Gompa's fixed view sat at 19.98 fps until its terrac
 | Hillside grass and the candle stair | Held view, 20 to 30 m away, grazing; the hillside keyframes close up | Yes, strongly in the held view (about 5 to 10); close up on the stair, about 1 | As above | The same runs, and one from the lookout keyframe |
 | Roofs (tile) and the portales' roofs | Held view and the oblique Journey views, at a slant | Yes, about 2 to 4 | Tile courses moiré without mips | Covered by the held-view runs |
 | Plaster walls | Held view, facing the camera 10 to 25 m away; the market street close | Yes, about 2 to 3 in the held view; not close up | Low: the plaster has little contrast | Covered by the held-view runs |
-| The lake | Held view at the left edge and the lakeshore keyframe, grazing | Yes, strongly (about 5 to 10) | Scrolled water samples different texels each frame | The lakeshore keyframe, off and on |
+| The lake | Held view at the left edge and the lakeshore keyframe, grazing | Yes, strongly (about 5 to 10) if tiled; but the water standard makes it **one face** under the land, so its map spans the lake once and is magnified, not minified (Phase 0 note) | The engine has no UV scroll; water moves as geometry (glints, sliding layers) | The lakeshore keyframe, off and on |
 | Papel picado (alpha cutout) | Held view, 9 to 20 m | Yes, about 2 to 3 | **Alpha cutout at lower mips:** the black holes blend with the cloth, so holes shrink or fringe grey; check edges with Mipmapping on | Close crops off and on, at the held view |
 
 The engine's global Mipmapping setting is on by default; Phase 0 first confirms the backend on cast1 actually samples mips for this level's page, then runs the A/B/A in one build, as Gompa did.
@@ -475,6 +476,114 @@ flowchart TD
 | **5. Life and effects** | Papel picado strings (and the Independence pennants), candles, marigolds, fountain, lake glints; the skydome and the day and night recipe; the seasonal sets by date | `string_problems()` in the engine scene; each effect behind its own live setting; each seasonal set shown from inside its window and after date jumps | Each effect A/B/A on its own setting: Papel picado, Candle glow, Marigold density, Fountain, Parade | **T3**: recipes exist (Gompa's flags, the German candles, the shared sky builder) | 2 | The effect costs, and whether any default changes | Phase 6 |
 | **6. Settings and phones** | `MexicanVillageSettings` on the settings recipe, the Level Settings form, the phone capabilities asset, the settings tests | `audit-level-settings.py`; every field changes the running scene; the real-VM test with the fields | The settings changing live | **T2**: a fixed recipe, pre-approved | 1 | The form on the TV and the phone | Phase 7's PC run |
 | **7. Verify, pack, devices** | The acceptance checklist on the PC; the level in the Clocks pack; installs through the coordinator | Every acceptance item; the load-time check; cultural review 2 signed off, **the release gate** | A sustained run at the defaults and at maximum; quarter and hour captured | **T3**: a known batch workflow | 1 to 2 | The release; deploy only when Will says so | none |
+
+### Phase 0 results (2026‑12‑12)
+
+Spike code: [`wflevels/mexican_cuckoo_village/spikes/`](../../wflevels/mexican_cuckoo_village/spikes/) ([scene.py](../../wflevels/mexican_cuckoo_village/spikes/scene.py) builds the grey-box from `layout_data.py` with the real Codex maps; [generate.py](../../wflevels/mexican_cuckoo_village/spikes/generate.py) makes four device levels and one desktop-only layout variant; [build.sh](../../wflevels/mexican_cuckoo_village/spikes/build.sh), [capture.py](../../wflevels/mexican_cuckoo_village/spikes/capture.py), [pack_probe.sh](../../wflevels/mexican_cuckoo_village/spikes/pack_probe.sh), [test_spikes.py](../../wflevels/mexican_cuckoo_village/spikes/test_spikes.py)). Everything builds into `build-docker/mcv-spike/`, never `wflevels/`. The scene at maximum: 35 houses, the clock house, both portales, the stair and lookout, the five all-year papel picado strings (126 sheets), 15 candle clusters (60 candles, two flame shapes, one halo card each), 12 marigold mounds; about 5 400 triangles before double-siding. It has no sky dome, dial, figures or fountain yet, so it is lighter than the level will be.
+
+```mermaid
+flowchart LR
+    L["layout_data.py<br/>the plan's numbers"] --> S["spikes/scene.py<br/>grey-box + real maps"]
+    S --> G["generate.py<br/>mcvs_mip0 · mip1 · mip0b · fx<br/>(+ mcvs_alt, desktop)"]
+    G --> B["build.sh<br/>Blender container"]
+    B --> C["capture.py<br/>desktop, Mesa, debug bridge"]
+    B --> P["pack_probe.sh<br/>newest Clocks pack + spike bundle"]
+    P --> J["cast1: coordinator check jobs<br/>LEVEL=mcvs_mip0, then mcvs_fx"]
+    S --> Q["string_check.py · lookout_compare.py<br/>zfight_check.py (plain Python)"]
+```
+
+The device levels switch each effect through its own visibility mailbox from the director (700 strings, 701 candle clusters, 702 halos, 703 marigolds; the B windows also stop the strings' `fin-deform` calls), on a fixed schedule of 25 s windows, and print `7700N` when window N starts. The three mip levels differ only in the `LevelSettings` holder's Mipmapping byte and chain into each other (front view 30 s, lakeshore 25 s, lookout 25 s each), so one install and one launch give the A/B/A.
+
+#### 1. Papel picado on a turned deforming actor
+
+**Result: it flutters across its cord, as intended.** Each front-to-back string is authored along its local +X from end *a*, and its actor turned to the cord's heading (WF Euler C = ±90°).
+
+- **The pose, in Python** ([string_check.py](../../wflevels/mexican_cuckoo_village/spikes/string_check.py), the engine's deformer as `cloth_strings.fin_pose` copies it, 16 phases): every tip moves **0.160 m across the cord** at the resting amplitude and **0.250 m** at the deformer's clamp; **0.030 m along it** (the fixed sweep) and 0.040 to 0.062 m up and down. Gompa's way (world-space vertices, actor unturned) would move the same tips 0.160 to 0.250 m **along** the cord and 0.030 m across it: the wrong flutter. The portal string runs along X and is the same either way.
+- **In the engine** (desktop build in the Linux test container, Mesa llvmpipe, debug-bridge screenshots): the turned string's sheets hang in the cord's own vertical plane along world Y, so the engine turns a deformed actor's mesh with the actor. Seen down the cord, the sheets fan out left and right and change between two frames 0.55 s apart (half a flutter cycle): across the cord. Seen from above its side, the holes see through to the cobbles.
+- **Twist:** with eight designs a sheet's two edges are 1.04 rad apart in the wave (Gompa's fifteen: 0.55, reviewed). It reads as a lively twist in the captures; it has not been reviewed by Will.
+- **Found: a filtered downscale eats the holes.** The strip has 29.0 % hole texels at 2400 × 330. Blender's (filtered) resize to the 1024 × 128 cell left **19.9 %** keyed and 9 % dark texels that draw as black fringes; a nearest-neighbour resize keeps **28.9 %**. The pack script must resize every black-keyed cutout map (strip, candles, flowers, clock parts, xolo) with nearest, never a filter; the spike's generator does.
+- **Cost on cast1:** see [the cast1 runs](#cast1-runs) below.
+
+[![The pose: tips of PapelW1 at four phases, turned actor against Gompa's way](2026-12-12-mexican-cuckoo-village/phase0/strings-pose.png)](2026-12-12-mexican-cuckoo-village/phase0/strings-pose.png)
+
+[![Engine capture: PapelW1 down its cord at two phases, and its sheets with see-through holes](2026-12-12-mexican-cuckoo-village/phase0/strings-engine.png)](2026-12-12-mexican-cuckoo-village/phase0/strings-engine.png)
+
+#### 2. Overdraw: candle clusters, glow halos, marigold mounds
+
+**Desktop counters** (`--frame-profile`, the held view, each phase forced for 11 s through the debug bridge; medians of the 5 s windows wholly inside a phase; frame times on llvmpipe say nothing about cast1 and are left out):
+
+| Window | Draws | Triangles | Render actors | Removed by the switch |
+|---|--:|--:|--:|---|
+| A: every effect on | 49 | 3 627 | 62 | |
+| B: papel picado off | 44 | 3 123 | 57 | 5 draws, 504 triangles (every sheet is in view) |
+| B: candle clusters off (bodies, flames, halos) | 18 | 3 237 | 17 | **31 draws**, 390 triangles |
+| B: halos off | 48 | 3 597 | 47 | 1 draw, 30 triangles: the 15 halo cards are one translucent batch |
+| B: marigolds off | 48 | 3 454 | 61 | 1 draw, 173 triangles |
+| B: all four off | 12 | 2 560 | 11 | 37 draws, 1 067 triangles |
+
+The A windows repeated exactly (49 draws, 3 627 triangles) between every B. **Reading:** the candles' cost on the CPU side is their draws, not their triangles: one mesh per cluster and role (15 × bodies, flame A, flame B, halo) puts 31 of the scene's 49 draws in the held view. The translucent queue holds the halos easily (30 triangles and one state a frame, against 8192 triangles and 64 states); the papel picado is alpha-cutout, drawn in the opaque pass with depth writes, so it never enters that queue. If cast1 shows the candle draws matter, merge the clusters (one mesh for all bodies, one per flame shape, one halo mesh), which keeps the flicker but makes every candle flicker together.
+
+[![The held view with each effect switched off in turn](2026-12-12-mexican-cuckoo-village/phase0/fx-switches.png)](2026-12-12-mexican-cuckoo-village/phase0/fx-switches.png)
+
+**Cost on cast1:** see [the cast1 runs](#cast1-runs).
+
+#### 3. The perm page
+
+**Waiting on the running measurement** ([cast1: the largest perm texture page](2026-12-12-cast1-largest-perm-page.md), the TODO "Re-measure how much VRAM cast1 can carry"). Its probe so far: the driver accepted and sampled every page tried up to 8192 × 8192 RGBA8 with no GL error; its sustained real-level runs had not landed when this was written, so no page size is chosen here and the 28 maps are not yet re-cooked. What this spike's own cook shows: 12 tiling maps at 512 × 512 (the 2048 × 4096 plan) on the mip-safe page need a **2048 × 4096** page with 8-texel wrapped gutters and three mip levels (1024 × 2048, 512 × 1024, 256 × 512); the strip and the candles sheet go to the ordinary perm page (1024 × 640). Nothing needed resizing to fit.
+
+#### 4. Mipmaps on the big tiled surfaces
+
+- **The setting takes:** on the desktop, Mipmapping 1 against 0 changes 17 % of the held view's pixels, 15 % of the lakeshore view's and 11 % of the lookout's, all on the tiled surfaces (the square, ground, roofs, walls).
+- **Cut-out holes and mips (verified in the source and in a scratch cook):** the renderer never samples mip levels for an alpha-cutout material (`backend_modern.cc`: the mip level is 0 when `_alphaCutout`), and textile's mip-safe page runs `make_black_opaque` on every map it takes: in a scratch cook with the papel picado strip added to `MIPMAP_TEXTURES`, **44 819 hole texels became opaque black** (0x8000; the strip's 38 207 holes plus its wrapped gutter), so **the holes do not survive a mip-safe page**. Rule: cutout maps stay off `MIPMAP_TEXTURES`, on the ordinary page, where they are sampled at full size; their edge fringe comes from the downscale (item 1), not from mips.
+- **The lake:** the water standard makes the lake one face under the land, so its map spans the lake once and is magnified at the lakeshore, not minified; the spike tiled it at 2 m (the plan's original assumption), so its lake measures the worse case.
+- **cast1 A/B/A:** see [the cast1 runs](#cast1-runs).
+
+[![The square and the lake without and with mip levels, desktop](2026-12-12-mexican-cuckoo-village/phase0/mip-desktop.png)](2026-12-12-mexican-cuckoo-village/phase0/mip-desktop.png)
+
+#### 5. The lookout (open question 13): proposed against the alternative
+
+The alternative moves the hillside to the **east side of the square** (rising from x = 18 at 1.2 m a metre), with the stair climbing from the fountain corner to a lookout above the east frontage at (23.2, −6.9); the north becomes flat. [lookout_compare.py](../../wflevels/mexican_cuckoo_village/spikes/lookout_compare.py) casts a line from each lookout eye (5 m over the ground in both) to a 0.5 m grid over the square at 1 m (a performer's torso) and to the dial:
+
+| | Proposed (hillside behind the clock house) | Alternative (hillside east of the square) |
+|---|---|---|
+| Lookout eye | (13.6, 19.2, 12.2), 27.6 m from the square's centre | (21.4, −8.6, 9.1), 23.8 m from it |
+| Square seen | **6 %** (blocked by the clock house and houses) | **81 %** (the rest behind the east portal roof and a house) |
+| Promenade loop seen | 1 of 16 points | 16 of 16 |
+| Dial | faces away | visible |
+| Held view | the hillside rises behind the clock house, as in the painting | no hillside behind the clock house: the north houses and the sky; the hill shows only at the right edge |
+
+[![Held view and lookout, proposed against alternative, desktop engine grey-box](2026-12-12-mexican-cuckoo-village/phase0/lookout-compare.png)](2026-12-12-mexican-cuckoo-village/phase0/lookout-compare.png)
+
+**Recommendation (Will decides):** the alternative, **if** the lookout is meant to watch the show: it is the only one of the two from which the camera sees the square, the whole promenade and the dial, which gives the Journey a second view of the performance. Keep the proposed layout if the painting's hillside behind the clock house matters more than a lookout over the square; the lookout then stays a roofscape view, and nothing else in the plan changes. A third shape, a hill wrapping the north-east corner (part of the backdrop kept, the lookout on the corner), was not built.
+
+#### Plan checks made in Phase 0
+
+- **Z-fighting** ([zfight_check.py](../../wflevels/mexican_cuckoo_village/spikes/zfight_check.py), the smoke-and-translucency sub-HOWTO's `coplanar_overlaps` and `stacked_problems` over the spike scene: 2 798 faces, 529 flat upward faces): **no** differently coloured faces in one plane and **no** flat layer within 3 cm of another. The square stands 2 cm over the ground only because the ground is cut out beneath it; Phase 1 keeps that cut, or raises the square to 3 cm. Decals the scene does not have yet (the petal path, ofrenda tables, glints) need the same check when they are built.
+- **Translucency:** the halos and the fountain are the level's translucent users (the papel picado is cutout); see the fountain and lake revision under [Cost and budget](#cost-and-budget).
+
+#### cast1 runs
+
+(Filled in as the runs land.)
+
+#### Not measured in Phase 0
+
+- GPU time of any effect: the frame profile has no GPU timer, so overdraw is inferred from the switches.
+- The papel picado's twist and look in review; the hour's gust and the wave following the catrina (Phase 5).
+- The perm page's size and the 28 maps' re-cook (waiting on the measurement above).
+- The sky dome, the dial, the figures and the fountain, none of which the spike scene has.
+
+#### Phase 0 gate
+
+- [x] Will's answers recorded under Decisions (all sixteen questions, 2026‑12‑12).
+- [x] Spike 1: the turned string flutters across its cord (Python pose and engine capture).
+- [ ] Spike 1: its cost on cast1, A/B/A.
+- [x] Spike 2: desktop counters for each switch.
+- [ ] Spike 2: candles, halos and marigolds A/B/A on cast1.
+- [ ] Spike 3: the perm page chosen from the cast1 measurement and the 28 maps re-cooked into it.
+- [x] Spike 4: cutout holes and the mip-safe page verified; mips switch on the desktop.
+- [ ] Spike 4: Mipmapping off, on, off on cast1 at the held view, lakeshore and lookout, with GPU memory.
+- [x] Spike 5: the alternative lookout rendered and compared, with a recommendation.
+- [ ] Will's call on the lookout (question 13) and the spike results.
 
 ## Acceptance
 
