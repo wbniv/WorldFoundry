@@ -159,9 +159,16 @@ at level shutdown, and uploads into the existing textures on a room change. The
 size of a level cooked before this, which has no `VRPG`); a page over a limit or
 over the device's `GL_MAX_TEXTURE_SIZE` stops the engine with a FatalError naming
 the page. The defaults are cast1's measured limits: pages up to 8192 and, since the
-2026-12-05 correction, a perm page up to 8192 × 8192. 2048 × 2048 (16 MiB, now that a
+2026‑12‑05 correction, a perm page up to 8192 × 8192. 2048 × 2048 (16 MiB, now that a
 page keeps no CPU copy) is the per-level art budget, a measured policy and not an engine
-limit; a bigger perm page needs its memory measured on the device; the room-slot default is not raised, so old cooks keep their size. Check
+limit; a bigger perm page needs its memory measured on the device. Measured on cast1
+2026‑12‑12 ([largest perm page](plans/2026-12-12-cast1-largest-perm-page.md)): Cloudgate
+Gompa held an 8192 × 8192 `GL_RGB5_A1` perm page (128 MiB, the engine's limit) for 600 s
+at its usual 29 fps with no kill, `GL mtrack` 215 MB against 100 MB for its committed
+4096 × 3584 page, but its load grew from 8.5 s to 23.5 s (12.1 s at 8192 × 4096, 64 MiB)
+and the page is stored raw in the APK. The proposed art budget is 64 MiB of perm page
+(8192 × 4096 with `COMPACT_BINARY_ALPHA=1`, or 4096 × 4096 RGBA8), half that ceiling;
+it awaits Will's approval. The room-slot default is not raised, so old cooks keep their size. Check
 the limits in every target host: an Android Dream does not see a desktop launch
 option.
 
