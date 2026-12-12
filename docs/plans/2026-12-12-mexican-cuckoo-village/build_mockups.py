@@ -451,8 +451,43 @@ HELP = {
 def form(focus='Houses'):
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#202a31"/>'
     s += f'<rect x="120" y="40" width="1200" height="820" fill="#152d27"/><text x="160" y="98" font-size="34" font-weight="600" fill="#efeee4">Level Settings</text>'
+VERSION = '1.0.0'   # the About sheet's Version row: the level generator's VERSION constant, 1.0.0 to start
+
+
+def about_thumb_uri():
+    """The About sheet's artwork: cut from the concept painting by scripts/about_art.py, the function the exporter uses."""
+    import base64, io, sys
+    sys.path.insert(0, str(OUT.parents[2] / 'scripts'))
+    import about_art
+    im = about_art.thumbnail_image(OUT / 'concept-painting.png')
+    buf = io.BytesIO(); im.save(buf, 'PNG')
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+def about_form():
+    """Level Settings with the About sheet focused on the rail: Name, Version, Artwork; plain read-only rows (the Gompa's card has no padlock)."""
+    s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#202a31"/>'
+    s += f'<rect x="120" y="40" width="1200" height="820" fill="#152d27"/><text x="160" y="98" font-size="34" font-weight="600" fill="#efeee4">Level Settings</text>'
+    s += ('<text x="170" y="165" font-size="24" fill="#9fb3a8">Marigold Plaza</text><text x="170" y="230" font-size="24" fill="#9fb3a8">Display</text>'
+          '<rect x="150" y="262" width="270" height="52" fill="#4a7f52"/><text x="170" y="297" font-size="24" fill="#efeee4">About</text>'
+          '<text x="170" y="370" font-size="24" fill="#6f7d74">↺  Defaults</text>')
+    for i, (k, v) in enumerate((('Name', 'Marigold Plaza'), ('Version', VERSION))):
+        y = 130 + i * 72
+        s += f'<rect x="450" y="{y}" width="840" height="58" fill="#233e31"/><text x="475" y="{y + 38}" font-size="26" fill="#efeee4">{k}: {v}</text>'
+    s += '<rect x="450" y="274" width="840" height="230" fill="#233e31"/><text x="475" y="308" font-size="26" fill="#efeee4">Artwork</text>'
+    s += (f'<image x="860" y="284" width="320" height="180" href="{about_thumb_uri()}"/>'
+          '<rect x="860" y="284" width="320" height="180" fill="none" stroke="#5d7d66" stroke-width="2"/>')
+    s += '<text x="475" y="495" font-size="20" fill="#a9b3aa">The plaza at dusk, concept art (256 × 144, stored in the level).</text>'
+    for k, line in enumerate(['Marigold Plaza, a World Foundry 3D clock.',
+                              'Name, version and artwork are stored in the level itself and cannot be changed here.']):
+        s += f'<text x="450" y="{560 + k * 32}" font-size="20" fill="#a9b3aa">{line}</text>'
+    s += '<text x="160" y="802" font-size="16" fill="#8aa097">Replica of the level’s own Level Settings form, About sheet last (after Display). Mockup, not an engine capture.</text>'
+    s += '<text x="160" y="824" font-size="16" fill="#8aa097">The thumbnail is cut from concept-painting.png by scripts/about_art.py, the exporter’s function.</text></svg>'
+    return s
+
+
     s += ('<rect x="150" y="130" width="270" height="52" fill="#203b33"/><text x="170" y="165" font-size="24" fill="#efeee4">Marigold Plaza</text>'
-          '<text x="170" y="230" font-size="24" fill="#efeee4">Display</text><text x="170" y="305" font-size="24" fill="#6f7d74">↺  Defaults</text>')
+          '<text x="170" y="230" font-size="24" fill="#efeee4">Display</text><text x="170" y="295" font-size="24" fill="#efeee4">About</text><text x="170" y="370" font-size="24" fill="#6f7d74">↺  Defaults</text>')
     pitch = 54
     for i, (name, val) in enumerate(FIELDS):
         y = 130 + i * pitch
@@ -477,7 +512,8 @@ PAGES = [('layout', 'Marigold Plaza: overhead plan', plan()),
          ('houses', 'Marigold Plaza: Houses slider', houses_panel()),
          ('elevation-hummingbird', 'Marigold Plaza: front elevation, bird alternative', elevation(animal='hummingbird')),
          ('settings', 'Marigold Plaza: Level Settings, Houses', form('Houses')),
-         ('settings-seasonal', 'Marigold Plaza: Level Settings, Seasonal events', form('Seasonal events'))]
+         ('settings-seasonal', 'Marigold Plaza: Level Settings, Seasonal events', form('Seasonal events')),
+         ('settings-about', 'Marigold Plaza: Level Settings, About sheet', about_form())]
 
 def shrink(limit=512 * 1024):
     from PIL import Image

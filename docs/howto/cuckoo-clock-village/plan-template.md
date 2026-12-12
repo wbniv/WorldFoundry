@@ -136,7 +136,7 @@ the page and confirm each one drew (quote labels that contain `@`; use `<br/>` f
 
 How triangles, draws and overdraw will be measured on cast1, and the budget they are measured against. Do not state
 a measured number the plan has not measured. Candle glow, marigolds, water and other independently benchmarkable
-features each get their own live switch.
+features each get their own live switch, compared by the [pack HOWTO's procedure](../combine-levels-chooser-and-screensaver-launch.md#2-use-the-same-list-in-a-screensaver) (one APK, repeatable view, FPS visible, several timed windows, transitions excluded).
 
 ### Minified surfaces
 
@@ -158,7 +158,7 @@ Divide the build into phases after the HOWTO's Process, each ending at a gate th
 3. **The troupe** and the hour animal: pivots, the show, the solos, the return routes.
 4. **The village:** the kit, the houses and their order, the texture maps cooked into the perm page.
 5. **Life and effects**, each behind its own live setting, and the seasonal sets.
-6. **Settings and phones:** the holder, the form, the phone asset, the tests.
+6. **Settings and phones:** the holder, the form, the phone asset, the tests, and the About sheet (version constant, thumbnail in the level's chunks).
 7. **Verify, pack and devices:** the acceptance checklist, a sustained cast1 run; the cultural review is the release gate.
 
 The parent TODO entry carries the phases as an inline checklist, not as separate items.

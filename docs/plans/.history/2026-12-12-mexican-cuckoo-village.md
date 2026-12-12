@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/82639bb2b) | Marigold Plaza Phase 0: perm page against the landed cast1 measurement (4096 x 4096 plan, RGB5_A1, about 47 MB of 64 MiB); cast1 phase reader |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/a94dee162) | Marigold Plaza Phase 0: perm-page re-cook of the 26 maps at the three page plans |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ef6f7e112) | Marigold Plaza Phase 0: desktop spike results in the plan; water moves as geometry |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/874c6d4c9) | Marigold Plaza: question 4 decided: Will is the cultural reviewer, no second reviewer |
@@ -20,6 +21,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+82639bb2b	author	Will Norris
+82639bb2b	added	3
+82639bb2b	deleted	3
+82639bb2b	files	1
+82639bb2b	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 a94dee162	author	Will Norris
 a94dee162	added	13
 a94dee162	deleted	2

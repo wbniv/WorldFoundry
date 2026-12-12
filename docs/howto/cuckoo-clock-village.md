@@ -273,6 +273,8 @@ A new village joins the end of the roster, so it sits at the end of the biggest 
 - The German village has not moved to the shared sky builder.
 - A village that goes up rather than out (Cloudgate Gompa) puts its cloud sea in the lower half of the dome; the shared builder has a separate `dusk_source` (Gompa uses it), but its nadir flattening is not yet optional.
 
+- [ ] The About sheet shows the name, the version (equal to `VERSION`) and the concept thumbnail, read-only, on the TV form and the phone.
+- [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure.
 ## To decide
 
 1. ~~Should the troupe minimum stay at four?~~ Yes, unless a plan has an exceptionally clever or comical reason to depart from it (Will, 2026‑12‑09); see C1.
