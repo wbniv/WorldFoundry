@@ -149,7 +149,7 @@ Texture pages come from the cook, and the engine sizes its VRAM slots from them
 ([one-room levels use the perm page](plans/2026-12-04-single-room-levels-use-perm-vram.md)).
 A level with one room has all its textures in `Perm.tga`: textile-rs starts at
 `PERMPAGEX`×`PERMPAGEY` from `textile.flags` and doubles the page, width first,
-up to 2048 × 2048, until everything fits; `Room0.tga` is an empty 0×0 page
+up to 4096 × 4096 (textile-rs's own growth limit, `wftools/textile-rs/src/main.rs`; a level may request larger dimensions, subject to the device limit), until everything fits; `Room0.tga` is an empty 0×0 page
 (`KEEPROOMPAGE=1` in `textile.flags` keeps the old room page). A multi-room level
 keeps one page per room, and `build_level_binary.sh` writes the largest beside
 `SLOT` in the RAM chunk (`'VRPG' w h`). At level load the engine creates the perm
@@ -160,7 +160,7 @@ size of a level cooked before this, which has no `VRPG`); a page over a limit or
 over the device's `GL_MAX_TEXTURE_SIZE` stops the engine with a FatalError naming
 the page. The defaults are cast1's measured limits: pages up to 8192 and a
 2048 × 2048 perm page (16 MiB, the per-level budget now that a page keeps no CPU
-copy); the room-slot default is not raised, so old cooks keep their size. Check
+copy; this 2048 × 2048 is a default limit and a measured budget, not a cap on what the cook can build: a bigger perm page needs the limit raised and its memory measured on the device); the room-slot default is not raised, so old cooks keep their size. Check
 the limits in every target host: an Android Dream does not see a desktop launch
 option.
 
