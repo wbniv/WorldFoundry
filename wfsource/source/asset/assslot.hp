@@ -31,6 +31,7 @@
 #include <gfx/rmuv.hp>
 #include <gfx/ccyc.hp>
 #include <gfx/vmem.hp>
+#include <gfx/texture.hp>
 #include <streams/asset.hp>
 #include <streams/binstrm.hp>
 
@@ -69,7 +70,7 @@ class AssetSlot
 {
 public:
 public:
-	AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int assetCount, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset, const int32* originalOffsets = NULL, class _DiskFile* mipDisk = NULL);
+	AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int assetCount, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset);
 	~AssetSlot();
 
 	const RMUV& GetRMUV() const;
@@ -99,7 +100,7 @@ private:
 	LMalloc      _assetsMemory;
 	AssetMap*    _assetMap;				// map of pointers into the lmalloc array of loaded assets
    VideoMemory& _videoMemory;
-    struct MipSource { int32 offset = 0, size = 0; };
+    using MipSource = TextureMipSource;
     struct StandaloneMipPage {
         PixelMap* map = NULL;
         MipSource levels[12];

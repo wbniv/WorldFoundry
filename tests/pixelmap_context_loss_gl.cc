@@ -21,7 +21,6 @@
 #include <gfx/rmuv.hp>
 #include <hal/diskfile.hp>
 #include <asset/diskrange.hp>
-#include <asset/mipstream.hp>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -77,7 +76,7 @@ class MemoryDisk : public _DiskFile
 {
 public:
     std::vector<unsigned char> bytes;
-    int reads = 0;
+    int reads = 0, backward = 0;
     bool seeked = false;
     MemoryDisk() : _DiskFile("mip-test"), bytes(6144, 0) {
         _currentFilePosition = 2048;
@@ -87,6 +86,7 @@ public:
     }
     void SeekRandom(int32 position) override {
         Require(position >= 0 && position % 2048 == 0 && position <= int32(bytes.size()), "unaligned mip seek");
+        if (position < _currentFilePosition) ++backward;
         _currentFilePosition = position;
         seeked = true;
     }
@@ -245,42 +245,6 @@ int main()
     PixelMap restored(PixelMap::MEMORY_VIDEO, W, H);
     restored.Load(source, W, H);
     MemoryDisk disk;
-    {
-        MemoryDisk packed;
-        unsigned char* p = packed.bytes.data() + 2048;
-        std::memcpy(p, "PERM", 4);
-        MipWriteLE32(p + 4, 104);
-        std::memcpy(p + 8, "ASS\0", 4);
-        MipWriteLE32(p + 12, 8);
-        MipWriteLE32(p + 16, 0x1ffffff);
-        MipWriteLE32(p + 20, 0x12345678);
-        std::memcpy(p + 24, "ASS\0", 4);
-        MipWriteLE32(p + 28, 8);
-        MipWriteLE32(p + 32, 0x1fffd01);
-        MipWriteLE32(p + 36, 0xaabbccdd);
-        std::memcpy(p + 40, "ASS\0", 4);
-        MipWriteLE32(p + 44, 64);
-        MipWriteLE32(p + 48, 0x5ffffff);
-        std::memcpy(p + 52, "rmuv", 4);
-        MipWriteLE32(p + 56, 52);
-        MipWriteLE32(p + 60, 1);
-        p[110] = 3; // mipmapped standalone page 1
-        CompactMipAssets compact;
-        Require(ReadCompactMipAssets(packed, 2048, 2048, compact), "compact mip stream read failed");
-        Require(compact.hasMipLevels && compact.offsets.size() == 3 && compact.bytes.size() == 108,
-                "compact mip stream has incorrect entries");
-        Require(MipReadLE32(compact.bytes.data() + 12) == 0x12345678 &&
-                MipReadLE32(compact.bytes.data() + 28) == 2084 &&
-                MipReadLE32(compact.bytes.data() + 32) == 4,
-                "compact mip stream has incorrect payload or descriptor");
-        p[110] = 0;
-        Require(ReadCompactMipAssets(packed, 2048, 2048, compact) &&
-                !compact.hasMipLevels && compact.bytes.size() == 104,
-                "unmarked asset ID was mistaken for a mip level");
-        p[110] = 3;
-        MipWriteLE32(p + 28, 4096);
-        Require(!ReadCompactMipAssets(packed, 2048, 2048, compact), "accepted a truncated mip asset");
-    }
     for (size_t i = 0; i < disk.bytes.size(); ++i)
         disk.bytes[i] = static_cast<unsigned char>(i % 251);
     std::vector<unsigned char> diskSlice(4100);
@@ -291,14 +255,26 @@ int main()
     Require(!ReadAlignedFileRange(disk, -1, diskSlice.data(), diskSlice.size()), "accepted negative disk range");
     Require(ReadAlignedFileRange(disk, 2048, diskSlice.data(), 2048, false) && disk.FilePos() == 4096,
             "sequential disk range needlessly restored the previous position");
-    disk.SeekRandom(2048);
-    disk.reads = 0;
-    const int mipOffset = 2030; // header and texels cross a sector boundary
+    // A context-loss restore reads a page's levels as one span: level 1 (2x2)
+    // crosses a sector boundary and level 2 (1x1) follows it, past an ASS header,
+    // as the cook writes them. Only the position restore may seek back.
+    unsigned char mip2Tga[18 + 2] = {};
+    mip2Tga[2] = 2; mip2Tga[12] = 1; mip2Tga[14] = 1; mip2Tga[16] = 16;
+    mip2Tga[18] = 0x1f;
+    const int mipOffset = 2030;
+    const int mip2Offset = mipOffset + int(sizeof mipTga) + 12;
     std::memcpy(disk.bytes.data() + mipOffset, mipTga, sizeof mipTga);
-    Require(RestoreTextureMip(disk, mipOffset, sizeof mipTga, restored, 1), "disk mip restore failed");
-    Require(disk.FilePos() == 2048 && disk.reads == 2, "disk mip restore did not preserve position");
-    Require(restored.UploadedMipLevels() == 1, "disk mip restore omitted level");
-    Require(!RestoreTextureMip(disk, -1, sizeof mipTga, restored, 1), "accepted invalid disk offset");
+    std::memcpy(disk.bytes.data() + mip2Offset, mip2Tga, sizeof mip2Tga);
+    const TextureMipSource levels[] = {{mipOffset, int32(sizeof mipTga)}, {mip2Offset, int32(sizeof mip2Tga)}};
+    disk.SeekRandom(0);
+    disk.reads = disk.backward = 0;
+    Require(RestoreTextureMips(disk, levels, 2, restored), "disk mip restore failed");
+    Require(disk.FilePos() == 0 && disk.reads == 2 && disk.backward == 1,
+            "disk mip restore did not read the span forward and preserve the position");
+    Require(restored.UploadedMipLevels() == 2, "disk mip restore omitted a level");
+    const TextureMipSource invalid[] = {{-1, int32(sizeof mipTga)}};
+    Require(!RestoreTextureMips(disk, invalid, 1, restored), "accepted invalid disk offset");
+    Require(!RestoreTextureMips(disk, levels, 0, restored), "accepted an empty level list");
     Require(!map->SetMipFiltering(1, true), "enabled an incomplete chain");
     Require(!map->UploadMipLevel(mip555, 2, 1, 1), "accepted an out-of-order mip");
     Require(!map->UploadMipLevel(mip555, 1, 1, 1), "accepted wrong mip dimensions");

@@ -44,9 +44,13 @@ LoadTexture(IFFChunkIter& textureIter, PixelMap& map);
 // Upload one uncompressed 16-bit TGA mip level. The image dimensions must
 // match the level of the target page and the input remains owned by the caller.
 bool LoadTextureMip(const void* data, size_t size, PixelMap& map, int level);
-// Read a mip payload at an arbitrary file offset using sector-aligned I/O.
-// The file position is restored before returning.
-bool RestoreTextureMip(_DiskFile& file, int32 offset, int32 size, PixelMap& map, int level, bool preservePosition = true);
+// Where a mip level's TGA payload lies in the level file.
+struct TextureMipSource { int32 offset = 0, size = 0; };
+// Re-upload levels 1..COUNT of MAP from their payloads in FILE: one
+// sector-aligned read of the span the levels cover, then each level from
+// memory, so the reads never seek back over a sector already read. The file
+// position is restored before returning. False if a range or a level is invalid.
+bool RestoreTextureMips(_DiskFile& file, const TextureMipSource* levels, int count, PixelMap& map);
 
 //=============================================================================
 #endif

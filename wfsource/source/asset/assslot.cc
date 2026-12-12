@@ -33,7 +33,7 @@
 
 //=============================================================================
 
-AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset, const int32* originalOffsets, _DiskFile* mipDisk) :
+AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int maxAsset, void* memory, int memorySize, VideoMemory& videoMemory, PixelMapSource& pageSource, int32 streamFileOffset) :
 	_slotIndex(slotIndex),
 	_texturePixelMap(NULL),
 	_assetsMemory(memory, memorySize MEMORY_NAMED( COMMA "Assets Memory " ) ),
@@ -114,7 +114,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 					else
 						LoadTexture(textureStream, *(_texturePixelMap = &_videoMemory.GetSlotTexturePixelMap(slotIndex)));
 					if(header.Width && header.Height)	// a page with no CPU copy is read again from here
-						_texturePixelMap->SetSource(&pageSource, originalOffsets ? originalOffsets[assetIndex] : streamFileOffset + int32(tga - streamBase), size);
+						_texturePixelMap->SetSource(&pageSource, streamFileOffset + int32(tga - streamBase), size);
 					break;
 				}
 				default:
@@ -125,19 +125,12 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
                         const int code = id.Index() - 0xd00;
                         StandaloneMipPage& standalone = _standalone[code / 16];
                         const int level = code % 16;
+                        // Every level is in the stream in memory (the PERM chunk is read
+                        // whole, asset/permread.hp); its file position is kept so a GL
+                        // context loss can read the level back (RestoreMipLevels).
                         const char* data = chunkIter.GetMemoryPtr(fileSize);
-                        int64_t offset = originalOffsets ? originalOffsets[assetIndex] : static_cast<int64_t>(streamFileOffset) + (data - streamBase);
-                        int payloadSize = fileSize;
-                        if (mipDisk && level > 0) {
-                            if (fileSize != 8)
-                                FatalError("invalid streamed mip descriptor\n");
-                            const unsigned char* descriptor = reinterpret_cast<const unsigned char*>(data);
-                            auto le32 = [](const unsigned char* p) -> uint32_t {
-                                return uint32_t(p[0]) | (uint32_t(p[1]) << 8) | (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
-                            };
-                            offset = le32(descriptor);
-                            payloadSize = int(le32(descriptor + 4));
-                        }
+                        const int64_t offset = static_cast<int64_t>(streamFileOffset) + (data - streamBase);
+                        const int payloadSize = fileSize;
                         if (offset < 0 || offset > INT32_MAX || payloadSize < 18)
                             FatalError("invalid standalone mip texture asset\n");
                         if (level == 0) {
@@ -162,8 +155,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
                             standalone.generation = RendererBackendGet().TextureGeneration();
                             standalone.revision = standalone.map->TextureRevision();
                         } else if (level <= 12 && standalone.map && level == standalone.count + 1 &&
-                                   (mipDisk ? RestoreTextureMip(*mipDisk, static_cast<int32>(offset), payloadSize, *standalone.map, level, false) :
-                                    LoadTextureMip(data, static_cast<size_t>(fileSize), *standalone.map, level))) {
+                                   LoadTextureMip(data, static_cast<size_t>(fileSize), *standalone.map, level)) {
                             standalone.levels[level - 1] = {static_cast<int32>(offset), payloadSize};
                             standalone.count = level;
                         } else {
@@ -178,8 +170,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
                     const int level = 0xFFE - id.Index();
                     if (level >= 1 && level <= 12) {
                         const void* data = chunkIter.GetMemoryPtr(fileSize);
-                        const int64_t offset = originalOffsets ? originalOffsets[assetIndex] :
-                            static_cast<int64_t>(streamFileOffset) + (static_cast<const char*>(data) - streamBase);
+                        const int64_t offset = static_cast<int64_t>(streamFileOffset) + (static_cast<const char*>(data) - streamBase);
                         if (offset >= 0 && offset <= INT32_MAX && fileSize > 0 &&
                             _texturePixelMap && level == _mipLevelCount + 1 &&
                             LoadTextureMip(data, static_cast<size_t>(fileSize),
@@ -255,14 +246,10 @@ AssetSlot::RestoreMipLevels(_DiskFile& file)
         standalone.generation = generation;
         if (!standalone.map->MipSourceValid() || standalone.map->TextureRevision() != standalone.revision)
             continue;
-        for (int i = 0; i < standalone.count; ++i) {
-            const MipSource& source = standalone.levels[i];
-            if (!RestoreTextureMip(file, source.offset, source.size, *standalone.map, i + 1)) {
-                std::cerr << "Could not restore standalone texture mip level " << i + 1 << std::endl;
-                standalone.map->DisableMipLevels();
-                break;
-            }
-        }
+        // The levels loaded from this file at level start; failing to read them
+        // back now is a fault, not a look to degrade to.
+        if (!RestoreTextureMips(file, standalone.levels, standalone.count, *standalone.map))
+            FatalError("could not restore standalone texture mip levels after a context loss\n");
     }
     if (!_mipLevelCount || !generation || generation == _mipGeneration)
         return;
@@ -273,14 +260,8 @@ AssetSlot::RestoreMipLevels(_DiskFile& file)
     _mipGeneration = generation;
     if (!page.MipSourceValid() || page.TextureRevision() != _mipTextureRevision)
         return;
-    for (int i = 0; i < _mipLevelCount; ++i) {
-        const MipSource& source = _mipSources[i];
-        if (!RestoreTextureMip(file, source.offset, source.size, page, i + 1)) {
-            std::cerr << "Could not restore texture mip level " << i + 1 << std::endl;
-            page.DisableMipLevels();
-            break;
-        }
-    }
+    if (!RestoreTextureMips(file, _mipSources, _mipLevelCount, page))
+        FatalError("could not restore texture mip levels after a context loss\n");
 }
 
 //=============================================================================

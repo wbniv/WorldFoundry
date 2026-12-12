@@ -1,0 +1,78 @@
+#ifndef WF_ASSET_PERMREAD_HP
+#define WF_ASSET_PERMREAD_HP
+
+#include <hal/diskfile.hp>
+#include <vector>
+#include <cstdint>
+#include <cstring>
+#include <climits>
+
+// A level's permanent (PERM) chunk, read with one forward read.
+//
+// The chunk is read whole, with one SeekRandom and one ReadBytes, and parsed in
+// memory. Its assets, standalone mip levels included, are uploaded from this
+// buffer, so loading never seeks back into the bundle. On Android a backward
+// AAsset seek in a deflated bundle re-inflates it from byte 0, and even a stored
+// bundle pays a sector re-read for each one: the per-asset reads that replaced
+// the single read in 5d2c651b9 made 12 backward seeks for 7 assets, 11.5 s of a
+// 14 s load on cast1 (docs/plans/2026-12-02-icelandic-cuckoo-village.md,
+// "Load time (2026-12-11)").
+struct PermanentAssets {
+    std::vector<unsigned char> chunk;   // the whole chunk as read: 8-byte PERM header, assets, sector padding
+    int32 assetCount = 0;
+    int32 assetBytes = 0;               // the assets, from chunk[8]; the PERM header's size field
+};
+
+inline uint32_t PermReadLE32(const unsigned char* p)
+{
+    return uint32_t(p[0]) | (uint32_t(p[1]) << 8) | (uint32_t(p[2]) << 16) | (uint32_t(p[3]) << 24);
+}
+
+// Check that BYTES[0, SIZE) is a PERM chunk of whole ASS assets and count them.
+// False for anything malformed; the caller must not use the chunk then.
+inline bool IndexPermanentAssets(const unsigned char* bytes, size_t size, int32& assetCount, int32& assetBytes)
+{
+    if (size < 8 || std::memcmp(bytes, "PERM", 4))
+        return false;
+    const uint32_t chunkSize = PermReadLE32(bytes + 4);
+    if (chunkSize > size - 8)
+        return false;
+    const size_t end = 8 + size_t(chunkSize);
+    size_t cursor = 8;
+    int32 count = 0;
+    while (cursor < end) {
+        if (end - cursor < 12 || std::memcmp(bytes + cursor, "ASS\0", 4))
+            return false;
+        const uint32_t assetSize = PermReadLE32(bytes + cursor + 4);   // the asset ID and its payload
+        if (assetSize < 4 || assetSize > uint32_t(INT32_MAX) - 11)
+            return false;
+        const size_t total = 8 + ((size_t(assetSize) + 3) & ~size_t(3));
+        if (total > end - cursor || count >= 4000)
+            return false;
+        cursor += total;
+        ++count;
+    }
+    assetCount = count;
+    assetBytes = int32(chunkSize);
+    return true;
+}
+
+// Read the sector-aligned PERM chunk at [OFFSET, OFFSET + LENGTH) of FILE, both
+// from the level's TOC, with one seek and one read, and index it. The file is
+// left at OFFSET + LENGTH, where the level's next chunk starts.
+inline bool ReadPermanentAssets(_DiskFile& file, int32 offset, int32 length, PermanentAssets& result)
+{
+    constexpr int32 sector = DiskFileCD::_SECTOR_SIZE;
+    if (offset < 0 || offset % sector || length < sector || length % sector || int64_t(offset) + length > INT32_MAX)
+        return false;
+    PermanentAssets perm;
+    perm.chunk.resize(size_t(length));
+    file.SeekRandom(offset);
+    file.ReadBytes(perm.chunk.data(), length);
+    if (!IndexPermanentAssets(perm.chunk.data(), perm.chunk.size(), perm.assetCount, perm.assetBytes))
+        return false;
+    result = std::move(perm);
+    return true;
+}
+
+#endif

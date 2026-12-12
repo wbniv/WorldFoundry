@@ -26,7 +26,7 @@
 #include <cpplib/libstrm.hp>
 #include "assets.hp"
 #include "assslot.hp"
-#include <asset/mipstream.hp>
+#include <asset/permread.hp>
 #include <gfx/texture.hp>
 #include <gfx/static_mesh.hp>
 
@@ -144,17 +144,18 @@ AssetManager::LoadPermanents()
 	assert(_levelTOC.GetTOCEntry(TOC_PERM_INDEX)._size % DiskFileCD::_SECTOR_SIZE == 0);
 
 	const DiskTOC::TOCEntry& entry = _levelTOC.GetTOCEntry(TOC_PERM_INDEX);
-    CompactMipAssets compact;
-    if (!ReadCompactMipAssets(_diskFile, entry._offsetInDiskFile, entry._size, compact) || compact.bytes.empty())
-        FatalError("invalid permanent asset chunk\n");
-    const int maxAsset = static_cast<int>(compact.offsets.size());
-    binistream roomStream(compact.bytes.data(), static_cast<int32>(compact.bytes.size()));
+	// One forward read of the whole chunk; every asset, standalone mip levels
+	// included, is then uploaded from memory (asset/permread.hp).
+	PermanentAssets perm;
+	if (!ReadPermanentAssets(_diskFile, entry._offsetInDiskFile, entry._size, perm))
+		FatalError("invalid permanent asset chunk\n");
+	binistream roomStream(perm.chunk.data() + sizeof(CHUNKHDR), perm.assetBytes);
 
 	// PERM memory is at offset 0 (constant, independent of the room-slot count).
-	_assets[PERM_SLOT_INDEX] = new (_memory) AssetSlot(PERM_SLOT_INDEX, AssetManager::ROOM_PERM_INDEX,roomStream, maxAsset, (void*)&_assetMemory[0],_cbPermMemory,_videoMemory,
-		*this, entry._offsetInDiskFile + int32(sizeof(CHUNKHDR)), compact.offsets.data(), compact.hasMipLevels ? &_diskFile : NULL);
+	_assets[PERM_SLOT_INDEX] = new (_memory) AssetSlot(PERM_SLOT_INDEX, AssetManager::ROOM_PERM_INDEX,roomStream, perm.assetCount, (void*)&_assetMemory[0],_cbPermMemory,_videoMemory,
+		*this, entry._offsetInDiskFile + int32(sizeof(CHUNKHDR)));
 	assert(ValidPtr(_assets[PERM_SLOT_INDEX]));
-    _diskFile.SeekRandom(entry._offsetInDiskFile + entry._size);
+	assert(_diskFile.FilePos() == entry._offsetInDiskFile + entry._size);
 }
 
 //=============================================================================

@@ -26,6 +26,8 @@
 #include <hal/hal.h>
 #include <gfx/texture.hp>
 #include <asset/diskrange.hp>
+#include <algorithm>
+#include <cstdint>
 #include <gfx/pixelmap.hp>
 #include <iff/iffread.hp>
 #include <streams/binstrm.hp>
@@ -152,14 +154,27 @@ LoadTextureMip(const void* data, size_t size, PixelMap& map, int level)
 }
 
 bool
-RestoreTextureMip(_DiskFile& file, int32 offset, int32 size, PixelMap& map, int level, bool preservePosition)
+RestoreTextureMips(_DiskFile& file, const TextureMipSource* levels, int count, PixelMap& map)
 {
-    if (offset < 0 || size <= 0 || static_cast<int64_t>(offset) + size > INT32_MAX)
+    if (!levels || count <= 0)
         return false;
-    std::vector<unsigned char> bytes(static_cast<size_t>(size));
-    if (!ReadAlignedFileRange(file, offset, bytes.data(), size, preservePosition))
+    int64_t first = INT64_MAX, last = 0;
+    for (int i = 0; i < count; ++i) {
+        const TextureMipSource& level = levels[i];
+        if (level.offset < 0 || level.size <= 0 || static_cast<int64_t>(level.offset) + level.size > INT32_MAX)
+            return false;
+        first = std::min<int64_t>(first, level.offset);
+        last = std::max<int64_t>(last, static_cast<int64_t>(level.offset) + level.size);
+    }
+    // The cook writes a page's levels one after another, so the span is the
+    // levels and their ASS headers.
+    std::vector<unsigned char> span(static_cast<size_t>(last - first));
+    if (!ReadAlignedFileRange(file, static_cast<int32>(first), span.data(), static_cast<int32>(span.size())))
         return false;
-    return LoadTextureMip(bytes.data(), bytes.size(), map, level);
+    for (int i = 0; i < count; ++i)
+        if (!LoadTextureMip(span.data() + (levels[i].offset - first), static_cast<size_t>(levels[i].size), map, i + 1))
+            return false;
+    return true;
 }
 
 //=============================================================================

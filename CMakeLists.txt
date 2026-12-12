@@ -1660,6 +1660,13 @@ if(NOT ANDROID AND NOT IOS AND NOT APPLE AND NOT EMSCRIPTEN)
     add_test(NAME pixelmap_context_loss COMMAND wf_pixelmap_context_loss_gl_test)
     set_tests_properties(pixelmap_context_loss PROPERTIES LABELS "gl")
 
+    # A level's PERM chunk is one forward read: no backward seek into the
+    # bundle (a deflated APK asset re-inflates from byte 0 on each one).
+    add_executable(wf_perm_read_test tests/perm_read_test.cc)
+    target_link_libraries(wf_perm_read_test PRIVATE wfengine)
+    target_compile_options(wf_perm_read_test PRIVATE -fpermissive -w -fno-rtti)
+    add_test(NAME perm_read COMMAND wf_perm_read_test)
+
     # Depth testing in a context created after a loss (Android's in-place EGL
     # rebuild): a new context starts with it off and the scene must not draw
     # in submission order.

@@ -98,7 +98,7 @@ def load_toc(f, toc_off):
     return entries
 
 
-def replay(data, level):
+def replay(data, level, engine='5d2c651b9'):
     f = Inflater(data)
     f.phase = 'game TOC + shell script'
     gtoc = load_toc(f, 0)
@@ -132,6 +132,17 @@ def replay(data, level):
     perm_off, perm_len = ltoc[2]
     f.seek(perm_off)
     prev = f.pos
+    if engine == 'a2':                        # asset/permread.hp: one forward read, parsed in memory
+        f.read(perm_len)
+        ents, cur = [], perm_off + 8
+        end = perm_off + 8 + le(data, perm_off + 4)
+        while cur < end:
+            sz = le(data, cur + 4)
+            ents.append(cur)
+            cur += 8 + ((sz + 3) & ~3)
+        f.phase = 'asset loop'                # every level uploads from memory: no reads
+        return dict(level_offset=level_off, perm_offset=perm_off, perm_bytes=end - perm_off - 8,
+                    assets=len(ents), stats=f.stats, rewinds=f.rewinds)
     hdr = aligned_range(f, perm_off, 8, False)
     if hdr[:4] != b'PERM':
         raise ValueError('no PERM chunk')
@@ -159,9 +170,9 @@ def replay(data, level):
     if f.pos != prev:                         # RestorePosition
         f.seek(prev)
     f.phase = 'asset loop'
-    for e in ents:
+    for e in ents:                            # AssetSlot: RestoreTextureMip(*mipDisk, ..., false) per streamed level
         if e['mip']:
-            aligned_range(f, e['poff'], e['psz'], True)
+            aligned_range(f, e['poff'], e['psz'], False)
     f.seek(perm_off + perm_len)
     return dict(level_offset=level_off, perm_offset=perm_off, perm_bytes=end - perm_off - 8,
                 assets=len(ents), stats=f.stats, rewinds=f.rewinds)
@@ -200,7 +211,7 @@ def level_count(data):
     return [i - 1 for i in range(le(mem, 12) // 12) if mem[16 + 12 * i:20 + 12 * i] == b'L4\0\0']
 
 
-def sweep(specs, rate, read_rate, flag):
+def sweep(specs, rate, read_rate, flag, engine='5d2c651b9'):
     """One markdown row per level of every bundle: before (deflated) and after A1 (stored)."""
     print('| Bundle | # | Level | Bundle MB | Level offset MB | PERM MB | Assets | Backward seeks | '
           'Before A1: font + seek + header s | Before A1: pre-count s | After A1: pre-count s |')
@@ -212,7 +223,7 @@ def sweep(specs, rate, read_rate, flag):
             for lv in levels:
                 name = names[lv] if len(names) == len(levels) else f'level {lv}'
                 try:
-                    r = replay(data, lv)
+                    r = replay(data, lv, engine)
                 except (ValueError, struct.error, IndexError) as error:
                     print(f'| {label} | {lv} | {name} | {len(data) / 1e6:.1f} | | | | | replay failed: {error} | | |')
                     continue
@@ -241,9 +252,11 @@ def main():
     ap.add_argument('--sweep', action='store_true', help='a markdown table over every level of every bundle given')
     ap.add_argument('--flag', type=float, default=2.0, help='with --sweep: flag levels whose pre-count exceeds this (s)')
     ap.add_argument('--rewinds', action='store_true', help='list every backward seek')
+    ap.add_argument('--engine', choices=['5d2c651b9', 'a2'], default='5d2c651b9',
+                    help='the PERM reader to replay: per-asset reads since 5d2c651b9, or the A2 single forward read')
     a = ap.parse_args()
     if a.sweep:
-        return sweep(a.bundle, a.rate * 1e6, a.read_rate * 1e6, a.flag)
+        return sweep(a.bundle, a.rate * 1e6, a.read_rate * 1e6, a.flag, a.engine)
     path, levels = a.bundle[0], [int(x) for x in a.bundle[1:]]
     if path.endswith('.apk'):
         z = zipfile.ZipFile(path)
@@ -260,7 +273,7 @@ def main():
     print(f'UI font read (fresh handle, inflates to the end): {len(data) / rate:.2f} s; UIFT at {font_off / 1e6:.2f} MB')
     print('level  assets  offset MB  seek s  header s  pre-count s (rewinds)  loop s')
     for lv in levels:
-        r = replay(data, lv)
+        r = replay(data, lv, a.engine)
         st = r['stats']
         g = lambda k: st.get(k, [0, 0])
         print(f"L{lv:<5d} {r['assets']:6d}  {r['level_offset'] / 1e6:9.2f}  {g('seek-to-level')[0] / rate:6.2f}  "
