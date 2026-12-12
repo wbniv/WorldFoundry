@@ -370,8 +370,14 @@ def elevation(night=False, animal='xolo'):
             s += f'<text x="{E(b["x"], 0)[0]:.1f}" y="{EOY + 22}" font-size="13" text-anchor="middle" fill="{tcol}" font-weight="700">{b["n"]} {b["who"]}</text>'
         else:
             s += f'<text x="{E(0, 0)[0]:.1f}" y="{EOY + 22}" font-size="13" text-anchor="middle" fill="{tcol}">door</text>'
-    # papel picado strings across the façade (texture on one coarse string mesh each)
-    for k, (x0s, x1s, zs) in enumerate([(-12.5, -6.4, 5.2), (6.4, 12.5, 5.2), (-6.3, 6.3, 4.9)]):
+    # papel picado: the strings along the square's sides run toward the viewer, so they show end-on as stacks of sheets;
+    # the portal string hangs across the façade under the dial (layout_data.PAPEL_PICADO)
+    for sx, zs in ((-8.0, 5.0), (8.0, 5.0), (-11.0, 5.4), (11.0, 5.4)):
+        x_, z_ = E(sx, zs)
+        for j in range(4):
+            col = [MAGENTA, MARIGOLD, '#3aa0c8', '#8a4fc8'][(j + int(sx)) % 4]
+            s += f'<rect x="{x_ - 6 + j * 1.5:.1f}" y="{z_ + 2 + j * 3:.1f}" width="12" height="{0.45 * ES:.1f}" fill="{col}" opacity="0.85"/>'
+    for k, (x0s, x1s, zs) in enumerate([(-6.3, 6.3, 4.9)]):
         a, b_ = E(x0s, zs)
         e, f = E(x1s, zs)
         s += f'<path d="M{a:.1f} {b_:.1f}Q{(a + e) / 2:.1f} {b_ + 16:.1f} {e:.1f} {f:.1f}" stroke="{INK}" stroke-width="1" fill="none"/>'

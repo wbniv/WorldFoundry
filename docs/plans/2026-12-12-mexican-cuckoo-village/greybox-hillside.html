@@ -226,6 +226,7 @@
  "promenade_y": -12.5,
  "papel_picado": [
   [
+   "PapelW1",
    [
     -8.0,
     -7.2,
@@ -235,21 +236,29 @@
     -8.0,
     3.0,
     5.0
-   ]
+   ],
+   0.5,
+   "cloth",
+   "all"
   ],
   [
+   "PapelE1",
+   [
+    8.0,
+    3.0,
+    5.0
+   ],
    [
     8.0,
     -7.2,
     5.0
    ],
-   [
-    8.0,
-    3.0,
-    5.0
-   ]
+   0.5,
+   "cloth",
+   "all"
   ],
   [
+   "PapelW2",
    [
     -11.0,
     -7.2,
@@ -259,21 +268,61 @@
     -11.0,
     3.0,
     5.4
-   ]
+   ],
+   0.5,
+   "cloth",
+   "fiesta"
   ],
   [
+   "PapelE2",
+   [
+    11.0,
+    3.0,
+    5.4
+   ],
    [
     11.0,
     -7.2,
     5.4
    ],
+   0.5,
+   "cloth",
+   "fiesta"
+  ],
+  [
+   "BuntingW",
+   [
+    -11.0,
+    -7.2,
+    5.4
+   ],
+   [
+    -11.0,
+    3.0,
+    5.4
+   ],
+   0.5,
+   "pennant",
+   "independence"
+  ],
+  [
+   "BuntingE",
    [
     11.0,
     3.0,
     5.4
-   ]
+   ],
+   [
+    11.0,
+    -7.2,
+    5.4
+   ],
+   0.5,
+   "pennant",
+   "independence"
   ],
   [
+   "PapelPortal",
    [
     -6.3,
     3.6,
@@ -283,45 +332,31 @@
     6.3,
     3.6,
     4.9
-   ]
-  ],
-  [
-   [
-    -17.0,
-    -0.9,
-    4.2
    ],
-   [
-    -12.6,
-    -0.9,
-    4.6
-   ]
-  ],
-  [
-   [
-    -17.0,
-    2.8,
-    4.2
-   ],
-   [
-    -12.6,
-    2.8,
-    4.6
-   ]
-  ],
-  [
-   [
-    -9.0,
-    10.0,
-    4.4
-   ],
-   [
-    -6.6,
-    10.0,
-    4.6
-   ]
+   0.3,
+   "cloth",
+   "all"
   ]
  ],
+ "flag_size": {
+  "cloth": [
+   0.36,
+   0.45
+  ],
+  "pennant": [
+   0.3,
+   0.36
+  ]
+ },
+ "flag_counts": {
+  "PapelW1": 24,
+  "PapelE1": 24,
+  "PapelW2": 24,
+  "PapelE2": 24,
+  "BuntingW": 29,
+  "BuntingE": 29,
+  "PapelPortal": 30
+ },
  "houses": [
   [
    -10.8,
@@ -952,14 +987,17 @@ if (CFG.effects !== false) {
   // papel picado: over the square the strings run front to back along its sides, so none crosses the strip between the
   // front camera and the dial, arches and loop (D3); one string hangs along the portal roof edge, under the dial; others
   // cross the market street and the back lane. The 2-D elevation shows the same portal-edge string.
-  const strings = L.papel_picado;
-  for (const [a, b] of strings) {
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(4, Math.round(len / 0.9));
+  // one string per actor; at maximum settings the all-year strings show (the Independence pennants replace the outer
+  // pair only in their date window). Flags hang from the sagging cord, a pennant as a triangle.
+  for (const [name, a, b, sag, kind, set] of L.papel_picado) {
+    if (set === 'independence') continue;
+    const n = L.flag_counts[name], [fw, fh] = L.flag_size[kind];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const P = (u, drop) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u - sag * 4 * u * (1 - u) - drop];
     for (let k = 0; k < n; k++) {
-      const u0 = k / n, u1 = (k + 0.7) / n, sag = u => 0.5 * 4 * u * (1 - u);
-      const P = u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u - sag(u)];
-      const p0 = P(u0), p1 = P(u1);
-      quad([p0, p1, [p1[0], p1[1], p1[2] - 0.45], [p0[0], p0[1], p0[2] - 0.45]], 'paper' + (k % 4), { both: 1 });
+      const um = (k + 0.5) / n, half = fw / 2 / len, u0 = um - half, u1 = um + half;
+      if (kind === 'pennant') quad([P(u0, 0), P(u1, 0), P(um, fh)], 'paper' + (k % 4), { both: 1 });
+      else quad([P(u0, 0), P(u1, 0), P(u1, fh), P(u0, fh)], 'paper' + (k % 4), { both: 1 });
     }
   }
 }

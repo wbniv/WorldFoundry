@@ -26,7 +26,7 @@ def thumb(name):
     if not src.exists():
         return None
     im = Image.open(src).convert('RGB')
-    im.thumbnail((THUMB * (3 if name == 'sky-panorama' else 1), THUMB))
+    im.thumbnail((THUMB * (3 if im.width > 1.5 * im.height else 1), THUMB))
     q = im.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     (OUT / 'tex').mkdir(exist_ok=True)
     q.save(OUT / 'tex' / f'{name}.png', optimize=True)
@@ -43,8 +43,10 @@ def main():
         total += src.stat().st_size if src.exists() else 0
         img = f'![{name}](2026-12-12-mexican-cuckoo-village/tex/{name}.png)' if t else 'pending'
         rows.append(f'| {img} | `{name}` | {size[0]} × {size[1]} |' if size else f'| {img} | `{name}` | not generated |')
-        rows[-1] += (f' {cw} × {ch} | {"yes" if tiles_ else "no"} | {grid} | {palette} | {models} |'
-                     f' [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/{name}.txt) |')
+        cell = f'{cw} × {ch}' if cw else 'source only'
+        rows[-1] += (f' {cell} | {"yes" if tiles_ else "no"} | {grid} | {palette} | {models} |' +
+                     (f' [prompt](../../wflevels/mexican_cuckoo_village/textures/prompts/{name}.txt) |' if (TEX / 'prompts' / f'{name}.txt').exists()
+                      else ' re-cut from `papel-picado` by [slice_papel_picado.py](../../wflevels/mexican_cuckoo_village/textures/slice_papel_picado.py) |'))
         if t:
             tiles.append((name, base64.b64encode(t.read_bytes()).decode()))
     head = ('| Map | Page | Source size (px) | Engine cell (px) | Tiles | UV grid | Palette | Used by | Prompt |\n'

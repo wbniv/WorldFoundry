@@ -55,13 +55,41 @@ FRONTAGE_W = [(-15.6, y) for y in (0.8, 4.7, -3.1)]     # placement order: middl
 FRONTAGE_E = [(15.8, y) for y in (-0.7, -4.6, 3.2)]
 STAIR = [(8.6, 11.6), (9.0, 14.0), (8.4, 16.4), (9.4, 18.6), (10.0, 20.2)]   # the candle-lined stair up the hillside
 MIRADOR = {'x': 11.2, 'y': 20.4, 'r': 1.7}       # a lookout and bandstand at the top of the stair
-# Papel picado strings (end points, metres): along the square's sides, never across the front view's central strip (D3);
-# one along the portal roof edge under the dial; two across the market street and one over the back lane.
-PAPEL_PICADO = [((-8.0, -7.2, 5.0), (-8.0, 3.0, 5.0)), ((8.0, -7.2, 5.0), (8.0, 3.0, 5.0)),
-                ((-11.0, -7.2, 5.4), (-11.0, 3.0, 5.4)), ((11.0, -7.2, 5.4), (11.0, 3.0, 5.4)),
-                ((-6.3, 3.6, 4.9), (6.3, 3.6, 4.9)),
-                ((-17.0, -0.9, 4.2), (-12.6, -0.9, 4.6)), ((-17.0, 2.8, 4.2), (-12.6, 2.8, 4.6)),
-                ((-9.0, 10.0, 4.4), (-6.6, 10.0, 4.6))]
+# Papel picado: cloth on strings, built the way Cloudgate Gompa builds its prayer flags (docs/investigations/
+# 2026-12-02-prayer-flag-spike.md; docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md): one coarse mesh per string
+# (each flag 1 x 2 quads, a pennant one triangle), one actor and one fin-deform call per string, never an actor per flag.
+# The deformer bends in the mesh's local Y, so each string is authored along its local X and the actor turned to the
+# string's heading. Over the square the strings run front to back along its sides, never across the strip between the
+# front eye and the dial (D3); one hangs along the portal roof edge, under the dial. Strings across the market street
+# and the back lane were tried and dropped: string_problems() found them running through the frontage tiendas, a patio
+# house and the Journey. (name, end a, end b, sag, kind, set)
+# set: 'all' all year; 'fiesta' all year except the Independence window, when 'independence' (pennants) replaces it.
+PAPEL_PICADO = [
+    ('PapelW1', (-8.0, -7.2, 5.0), (-8.0, 3.0, 5.0), .5, 'cloth', 'all'),
+    ('PapelE1', (8.0, 3.0, 5.0), (8.0, -7.2, 5.0), .5, 'cloth', 'all'),
+    ('PapelW2', (-11.0, -7.2, 5.4), (-11.0, 3.0, 5.4), .5, 'cloth', 'fiesta'),
+    ('PapelE2', (11.0, 3.0, 5.4), (11.0, -7.2, 5.4), .5, 'cloth', 'fiesta'),
+    ('BuntingW', (-11.0, -7.2, 5.4), (-11.0, 3.0, 5.4), .5, 'pennant', 'independence'),
+    ('BuntingE', (11.0, 3.0, 5.4), (11.0, -7.2, 5.4), .5, 'pennant', 'independence'),
+    ('PapelPortal', (-6.3, 3.6, 4.9), (6.3, 3.6, 4.9), .3, 'cloth', 'all'),
+]
+# Flags: papel picado 0.36 x 0.45 m, pennants 0.30 x 0.36 m; widths and heights +-6 %, lean +-3 deg, each gap 4 % to 30 %
+# of the narrower flag (Gompa's jitter, with the 30 % Will authorised for its baked spacing), all seeded. A string carries
+# round(length / (width x 1.17)) flags (1.17: the flag plus the mean gap). FLUTTER: how far a tip may swing (the
+# deformer's amplitude is clamped at 0.25).
+FLAG_SIZE = {'cloth': (.36, .45), 'pennant': (.30, .36)}
+FLUTTER = .25
+STRING_SEED = 20261212
+
+
+def string_length(a, b):
+    return math.dist(a, b)
+
+
+def flag_count(a, b, kind):
+    return max(3, round(string_length(a, b) / (FLAG_SIZE[kind][0] * 1.17)))
+
+
 PROMENADE_Y = -12.5                              # foreground route: no houses in front of this line between the lake and x = 25
 
 # 35 house sites in placement order (no fixed count: this is what the footprint holds with the square, lanes, stair
@@ -177,6 +205,40 @@ def route_problems(step=0.25):
     return bad
 
 
+def string_problems(step=0.2):
+    """Gompa's portal-clearance lesson (2026-12-05 review, item 4), as a check: each string's flags, hanging their height
+    plus FLUTTER below the cord, clear every house, the clock house and the lookout between the anchors; clear the
+    Journey camera's straight segments by CAM_PAD; and keep 0.3 m over the performers' heads (2.6 m) above the square."""
+    bad = []
+    route = JOURNEY + [JOURNEY[0]]
+    for name, a, b, sag, kind, _set in PAPEL_PICADO:
+        drop = FLAG_SIZE[kind][1] + FLUTTER
+        n = max(2, int(string_length(a, b) / step))
+        for k in range(n + 1):
+            u = k / n
+            p = [a[i] + (b[i] - a[i]) * u for i in range(3)]
+            p[2] -= sag * 4 * u * (1 - u)
+            low = (p[0], p[1], p[2] - drop)
+            if .04 < u < .96:
+                hit = solid_at(tuple(p), pad=0) or solid_at(low, pad=0)
+                if hit:
+                    bad.append(f'{name} runs through {hit} near ({p[0]:.1f}, {p[1]:.1f})')
+                    break
+            if PLAZA[0] < p[0] < PLAZA[2] and PLAZA[1] < p[1] < PLAZA[3] and low[2] < 2.6 + .3:
+                bad.append(f'{name} hangs to {low[2]:.1f} m over the square, into the performers')
+                break
+            for (na, ca), (nb, cb) in zip(route, route[1:]):
+                m = max(1, int(math.dist(ca, cb) / .25))
+                if any(math.dist((ca[0] + (cb[0] - ca[0]) * j / m, ca[1] + (cb[1] - ca[1]) * j / m), p[:2]) < CAM_PAD and
+                       low[2] - CAM_PAD < ca[2] + (cb[2] - ca[2]) * j / m < p[2] + CAM_PAD for j in range(m + 1)):
+                    bad.append(f'{name} is in the Journey from {na} to {nb}')
+                    break
+            else:
+                continue
+            break
+    return bad
+
+
 def checks():
     """Return a list of problems with the layout (empty when it holds together)."""
     bad = []
@@ -209,6 +271,7 @@ def checks():
         if p[2] - ground_z(p[0], p[1]) < 1.6:
             bad.append(f'Journey keyframe {name} only {p[2] - ground_z(p[0], p[1]):.1f} m above the ground')
     bad += route_problems()
+    bad += string_problems()
     return bad
 
 
@@ -217,7 +280,8 @@ def as_json():
         'footprint': FOOTPRINT, 'hill_y0': HILL_Y0, 'hill_slope': HILL_SLOPE, 'clock': CLOCK, 'hatch': HATCH,
         'daynight': DAYNIGHT, 'bays': BAYS, 'door_x': DOOR_X, 'marks': MARKS, 'loop': LOOP, 'plaza': PLAZA,
         'fountain': FOUNTAIN, 'ofrendas': OFRENDAS, 'lake': LAKE, 'dock': DOCK, 'portals': PORTALS, 'stair': STAIR,
-        'mirador': MIRADOR, 'promenade_y': PROMENADE_Y, 'papel_picado': PAPEL_PICADO, 'houses': HOUSES, 'default_houses': DEFAULT_HOUSES,
+        'mirador': MIRADOR, 'promenade_y': PROMENADE_Y, 'papel_picado': PAPEL_PICADO, 'flag_size': FLAG_SIZE,
+        'flag_counts': {s_[0]: flag_count(s_[1], s_[2], s_[4]) for s_ in PAPEL_PICADO}, 'houses': HOUSES, 'default_houses': DEFAULT_HOUSES,
         'front_eye': FRONT_EYE, 'front_look': FRONT_LOOK, 'journey': JOURNEY, 'cam_pad': CAM_PAD, 'review_views': REVIEW_VIEWS, 'dial_fraction': round(dial_fraction(), 4),
     }
 

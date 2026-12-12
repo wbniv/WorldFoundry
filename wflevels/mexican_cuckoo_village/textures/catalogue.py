@@ -2,8 +2,10 @@
 and the models that use it. One source of truth for the plan's catalogue table (docs/plans/2026-12-12-mexican-cuckoo-village/
 build_catalogue.py) and, later, the level's pack script.
 
-Budget: a one-room level keeps every texture in its perm page, which textile-rs grows up to 2048 x 2048 (16 MiB, the per-level
-budget on cast1; docs/level-building.md, "Textured Blender assets"). In 256 x 256 cells that is 64; this allocation uses 60.
+Budget: a one-room level keeps every texture in its perm page. textile-rs doubles it from -permpage* up to 4096 x 4096
+until everything fits (wftools/textile-rs/src/main.rs); the engine's default perm slot limit is 2048 x 2048, cast1's
+measured 16 MiB per-level budget (docs/level-building.md). This allocation starts inside 2048 x 2048: 64 cells of
+256 x 256, of which it uses the number cells() prints. A larger page is the plan's open question, to measure on cast1.
 The source maps are Codex's images (about 1024 to 1536 px); the pack script downsamples each into its cell.
 """
 
@@ -24,7 +26,11 @@ PAGES = {
     'water': (256, 256, True, '1 x 1', 'violet, teal', 'lake, fountain sheets (scrolled)'),
     'doors-windows': (512, 512, False, '2 x 2', 'timber, cream', 'every house: door, window unlit and lit (UV swap), shop window'),
     'flowers': (512, 512, False, '2 x 2, black key', 'magenta #c2337a, marigold', 'flower clusters on walls, balconies and pots (cutout cards)'),
-    'papel-picado': (512, 512, False, '4 x 2, black key', 'all accents', 'papel picado strings (one mesh per string, fin deformer)'),
+    'papel-picado': (0, 0, False, '4 x 2 sheet, black key (source only)', 'all accents', 'source of papel-picado-strip; not packed itself'),
+    'papel-picado-strip': (1024, 128, False, '1 x 8 strip: design by u, v = 0 cord to 1 tip; black = holes (alpha cutout)', 'all accents',
+                           'papel picado strings: 5 strings, one coarse mesh each on the fin deformer (re-cut by slice_papel_picado.py)'),
+    'pennants-tricolour': (512, 128, False, '1 x 3 strip: panel by u, v = 0 hem (cord) to 1 tip', 'green, white, red',
+                           'Independence bunting: 2 strings of triangular pennants (seasonal)'),
     'ofrenda': (512, 512, False, '2 x 2', 'cream, orange, purple', 'the seasonal ofrenda tables'),
     'candles': (512, 512, False, '2 x 2, black key', 'cream, gold', 'candles, the two flame shapes, glow halo'),
     'clock-parts': (512, 512, False, '2 x 2, black key', 'blue-black, gold', 'hour and minute hands, day-night aperture discs'),
@@ -40,9 +46,10 @@ ALTERNATIVES = {'hummingbird'}     # not counted in the budget: it replaces the 
 
 
 def cells(names=None):
-    return sum((w // 256) * (h // 256) for n, (w, h, *_rest) in PAGES.items()
+    """Area in 256 x 256 cells (a 1024 x 128 strip is two)."""
+    return sum(w * h / 65536 for n, (w, h, *_rest) in PAGES.items()
                if n not in ALTERNATIVES and (names is None or n in names))
 
 
 if __name__ == '__main__':
-    print(f'{len(PAGES)} source maps ({len(ALTERNATIVES)} alternative); {cells()} of 64 cells of 256 x 256 in a 2048 x 2048 perm page')
+    print(f'{len(PAGES)} maps ({len(ALTERNATIVES)} alternative); {cells():g} of 64 cells of 256 x 256 in a 2048 x 2048 perm page')
