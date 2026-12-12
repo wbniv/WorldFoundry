@@ -1,0 +1,151 @@
+{
+ "workflow": "check",
+ "app": "clocks",
+ "apk": "848e7480cd9bc04864150437c13c7579823570f1ffaebf4431f07c0dffa9b67f.apk",
+ "panel": "require-hidden",
+ "duration": 55,
+ "input_script": [
+  {
+   "at": 6,
+   "capture": "menu-first"
+  },
+  {
+   "at": 11.0,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 11.4,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 11.8,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 12.2,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 12.6,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 13.0,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 13.4,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 13.8,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 14.2,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 14.6,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 15.0,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 15.4,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 15.8,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 16.2,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 16.6,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 17.0,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 18,
+   "capture": "menu-gompa"
+  },
+  {
+   "at": 23.5,
+   "key": "DPAD_CENTER",
+   "action": "hold",
+   "ms": 150
+  },
+  {
+   "at": 34,
+   "key": "DPAD_CENTER",
+   "action": "hold",
+   "ms": 2000
+  },
+  {
+   "at": 37,
+   "capture": "form"
+  },
+  {
+   "at": 42.5,
+   "key": "DPAD_LEFT",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 44,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 45.5,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 46.5,
+   "capture": "about"
+  }
+ ]
+}

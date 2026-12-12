@@ -54,11 +54,18 @@ def test_build_script_attaches_the_card_after_the_palette():
     assert build.index('attach_indexed_palette.py') < build.index('monastery_village/about.py')
 
 
-def test_a_built_level_carries_the_card_when_present():
-    level = ROOT / 'wflevels/monastery_village-standalone.iff'
-    if not level.exists():
-        import pytest; pytest.skip('level not built')
-    card = about_art.extract(level.read_bytes())
-    if card is None:
-        import pytest; pytest.skip('built before the About card')
-    assert card[:2] == ('Cloudgate Gompa', gompa_about.VERSION)
+def test_the_committed_level_carries_the_card():
+    # The committed standalone is what the Clocks bundle packs: it must carry the card, not skip when it lacks one.
+    card = about_art.extract((ROOT / 'wflevels/monastery_village-standalone.iff').read_bytes())
+    assert card is not None and card[:2] == ('Cloudgate Gompa', gompa_about.VERSION)
+
+
+def test_the_touch_form_draws_the_about_row_from_the_real_catalog_and_card(tmp_path):
+    # The engine's touch layout over the Gompa's OAD catalog and the committed level's card (the desktop engine
+    # never enables the touch form; tests/capture_gompa_about_touch.py paints the same draw list into a PNG).
+    out = tmp_path / 'about-touch.png'
+    run = subprocess.run([sys.executable, str(ROOT / 'tests/capture_gompa_about_touch.py'),
+                          '--level', str(ROOT / 'wflevels/monastery_village-standalone.iff'), '--out', str(out)],
+                         check=True, capture_output=True, text=True)
+    assert 'sections: [Cloudgate Gompa] [Display] [About]' in run.stdout
+    assert f'card Cloudgate Gompa {gompa_about.VERSION}' in run.stdout and out.exists()

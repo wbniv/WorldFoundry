@@ -40,18 +40,6 @@ def main():
         try:
             bridge = BridgeClient('127.0.0.1', args.port, timeout=60)
 
-            def settle(seconds):
-                end = time.monotonic() + seconds
-                while time.monotonic() < end:
-                    if proc.poll() is not None:
-                        raise RuntimeError('wf_game exited; see ' + str(args.log))
-                    time.sleep(.05)
-
-            def press(bits, seconds=.25):
-                bridge.inject_input('joystick1_raw', bits, -1)   # a key held for a stated time is the input, not a wait
-                settle(seconds)
-                bridge.inject_input('joystick1_raw', 0, -1)
-
             bridge.watch(idx=3, mailbox=1906)        # the director's level time: the level is running once it reports
             deadline = time.monotonic() + 90
             while (3, 1906) not in bridge.mailbox_values:
@@ -66,19 +54,37 @@ def main():
                     raise RuntimeError('no screenshot')
                 return Image.open(args.out).convert('RGB')
 
-            def until(check, act, what, tries=40):
-                """Act, look, repeat until the screenshot shows `what`: the screen is the signal, not a delay."""
-                for _ in range(tries):
-                    act()
-                    if check(shot()):
-                        return
-                raise RuntimeError('never saw ' + what + '; see ' + str(args.out))
+            # Frames, not seconds: the bridge drains its queue at the start of a frame and a screenshot is taken at
+            # the end of one, so a key pressed and then photographed was down for at least one whole frame, and a
+            # release photographed was up for one. Wall-clock holds failed under load: at about 1.6 fps on a busy
+            # host a 1.2 s hold spans two frames, and the hold-A gesture adds at most 0.2 s a frame.
+            def press(bits):
+                bridge.inject_input('joystick1_raw', bits, -1)
+                shot()
+                bridge.inject_input('joystick1_raw', 0, -1)
+                return shot()
+
+            def hold_until(bits, check, what, frames=600):
+                """Hold the keys and photograph until the screen shows `what`, then let go."""
+                bridge.inject_input('joystick1_raw', bits, -1)
+                try:
+                    for _ in range(frames):
+                        if check(shot()):
+                            return
+                    raise RuntimeError('never saw ' + what + '; see ' + str(args.out))
+                finally:
+                    bridge.inject_input('joystick1_raw', 0, -1)
+                    shot()
 
             form_open = lambda im: im.getpixel((200, 500)) == PANEL
             has_card = lambda im: len({im.getpixel((x, y)) for x in range(1280, 1600, 40) for y in range(300, 440, 20)}) > 8
-            until(form_open, lambda: press(OK, 1.2), 'the settings form')
+            hold_until(OK, form_open, 'the settings form (hold OK)')
             press(LEFT)                     # first row, first option: Left goes to the section rail
-            until(has_card, lambda: press(DOWN), 'the About card (Down in the rail until its picture shows)', tries=3)
+            for _ in range(3):              # Down in the rail until the About card's picture shows
+                if has_card(press(DOWN)):
+                    break
+            else:
+                raise RuntimeError('never saw the About card; see ' + str(args.out))
             shot()
             print('captured', args.out)
         finally:

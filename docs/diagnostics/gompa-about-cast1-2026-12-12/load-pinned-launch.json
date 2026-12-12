@@ -1,0 +1,17 @@
+{
+ "J-50ae2cc999e6 logcat (pinned LEVEL launch)": {
+  "level": 16,
+  "host start": 29972094.003,
+  "audio ready": 29972094.091,
+  "UI_FONT": 29972094.108,
+  "generation": "1",
+  "loading: start": 29972094.128,
+  "leveldata": 29972094.131,
+  "artwork drawn": 29972094.225,
+  "assets": 13,
+  "assets=0/N": 29972094.302,
+  "assets=N/N": 29972100.481,
+  "presented": 29972101.554,
+  "draw-fps": 15.805968
+ }
+}

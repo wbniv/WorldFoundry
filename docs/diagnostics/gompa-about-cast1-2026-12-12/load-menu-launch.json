@@ -1,0 +1,16 @@
+{
+ "J-2a89e06e5809 logcat (menu launch)": {
+  "audio ready": 29972785.502,
+  "UI_FONT": 29972785.519,
+  "level": 16,
+  "generation": "1",
+  "loading: start": 29972819.676,
+  "leveldata": 29972819.698,
+  "artwork drawn": 29972819.802,
+  "assets": 13,
+  "assets=0/N": 29972820.409,
+  "assets=N/N": 29972826.58,
+  "presented": 29972827.6,
+  "draw-fps": 15.887252
+ }
+}
