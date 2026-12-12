@@ -19,8 +19,10 @@ def dial_fraction(eye, dial_xyz, dial_r):
 
 def house_problems(houses, footprint, keep_out, rows_max=2, band=0.6, overlap_k=0.82, want=24):
     """Problems with a list of house sites. `keep_out` is a list of (x0, y0, x1, y1) rectangles no house may touch (the
-    clock building, the bank, the procession lane, the water). Standard: about 24 sites, scattered organically, never in
-    rows, none overlapping or inside a keep-out."""
+    clock building, the bank, the procession lane, the water). Standard: about 24 sites, none overlapping or inside a
+    keep-out, and by default scattered organically (no more than `rows_max` sites in one row). Some places are properly
+    laid out in rows (an arcaded street, terraced houses along a canal): such a plan passes `rows_max=None` to switch
+    the row check off, and says in the plan why the place calls for rows (Will, 2026-12-12)."""
     bad = []
     fx0, fy0, fx1, fy1 = footprint
     if len(houses) != want:
@@ -37,6 +39,8 @@ def house_problems(houses, footprint, keep_out, rows_max=2, band=0.6, overlap_k=
         if math.dist(a[:2], b[:2]) < (ra + rb) * overlap_k:
             bad.append(f'houses {i} and {j} overlap')
     for k, h in enumerate(houses, 1):          # "in rows": more than rows_max sites within a narrow band of one y
+        if rows_max is None:                   # rows allowed for this village (the plan says why)
+            break
         near = [j for j, o in enumerate(houses, 1) if abs(o[1] - h[1]) < band / 2]
         if len(near) > rows_max:
             bad.append(f'houses {near} sit in one row (y = {h[1]})')

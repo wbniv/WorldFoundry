@@ -35,7 +35,9 @@ must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the p
 - **Dial at least 10 % of picture height** from the held performance view, nothing standing in front of dial, hatch or
   parade.
 - Held performance view, Journey keyframes, and a separate path for the touring camera.
-- About 24 house sites in placement order (the Houses setting), organically scattered, never in rows.
+- About 24 house sites in placement order (the Houses setting). Organically scattered by default; some places are
+  properly laid out in rows (an arcaded street, a canal frontage), and then the plan says why and passes
+  `rows_max=None` to the layout checks.
 
 The numbers live in `layout_data.py` in the bundle, which runs the layout checks and writes `layout.json`. Every
 drawing and 3D mockup reads it.
