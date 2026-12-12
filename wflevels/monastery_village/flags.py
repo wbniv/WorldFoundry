@@ -9,6 +9,11 @@ the strands into meshes, tests/test_monastery_village.py checks them.
 
 Plan: docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md.
 
+The string builder and the palette helpers are the shared cloth module's (docs/howto/cuckoo-clock-village/cloth/:
+cloth_strings.build_string, cloth_texture.ramp_bank, table, dplt); this file keeps the level's numbers, its colour
+choices and the 'grid' variant's old layout. Its rebuild of monastery_village-standalone.iff is byte-identical to the
+one from the level's own copy of that code (2026-12-12).
+
 Jitter (Will: "organic, but not sloppy"): each flag draws its width (±SIZE), height and lean; each gap between
 neighbours is drawn between GAP_MIN and GAP_MAX of the narrower flag's width, at the cord and at the tip, and the gaps
 are shifted together so the string fills its cord. Neighbours' leans are kept close (LEAN_STEP), so tips keep inside
@@ -30,10 +35,16 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 import os
-import random
+from pathlib import Path
+import sys
 
 import layout as L
 from materials import COLORS
+
+CLOTH_MODULE = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-village/cloth'
+if str(CLOTH_MODULE) not in sys.path:
+    sys.path.insert(0, str(CLOTH_MODULE))
+import cloth_strings as S  # noqa: E402  the shared string builder (cloth_texture needs numpy: imported where used)
 
 VARIANTS = ('grid', 'jitter', 'printed')
 SEED = 20261203
@@ -82,14 +93,10 @@ def level_grey(level):
 def flag_bank(set_index):
     """The flags' 128 entries (indices 128..255) for colour set `set_index`, as 384 bytes: bank b level k = the family's
     dye x (grey / CLOTH), so ink prints dark in the dye's own hue and cloth shows the dye. Unused entries are black."""
+    import cloth_texture as T
     _, dye = SETS[set_index]
-    bank = bytearray(384)
-    for b, key in enumerate(FAMILIES):
-        rgb = dye(COLORS[key])
-        for k in range(LEVELS):
-            g = level_grey(k) / CLOTH
-            bank[(b * LEVELS + k) * 3:(b * LEVELS + k) * 3 + 3] = bytes(max(0, min(255, round(c * g))) for c in rgb)
-    return bytes(bank)
+    banks = [T.ramp_bank(dye(COLORS[key]), LEVELS, FLOOR, CLOTH) for key in FAMILIES]
+    return T.table(banks, base=BASE)[BASE * 3:]
 
 
 def palette_tables():
@@ -100,9 +107,8 @@ def palette_tables():
 
 def write_palettes(path):
     """The DPLT v1 payload scripts/attach_indexed_palette.py attaches to the standalone level."""
-    import struct
-    tables = palette_tables()
-    data = b'DPLT' + struct.pack('<HH', 1, len(tables)) + b''.join(t for _, t in tables)
+    import cloth_texture as T
+    data = T.dplt([t for _, t in palette_tables()])
     with open(path, 'wb') as f:
         f.write(data)
     return data
@@ -131,9 +137,7 @@ class Strand:
 
 def _cord(spec):
     x0, y0, z0, x1, y1, z1, sag = spec[:7]
-    length = math.dist((x0, y0, z0), (x1, y1, z1))
-    horiz = math.hypot(x1 - x0, y1 - y0)
-    return x0, y0, z0, x1, y1, z1, sag, length, horiz
+    return (x0, y0, z0), (x1, y1, z1), sag, math.dist((x0, y0, z0), (x1, y1, z1))
 
 
 def _grid(count, kind):
@@ -143,124 +147,63 @@ def _grid(count, kind):
     return [((f + .1) / count, (f + .9) / count) for f in range(count)]
 
 
-def _between(lo, hi, raw, total):
-    """Gaps g_i = lo_i + t_i (hi_i - lo_i), t_i = clamp(raw_i + d), with the one shift d that makes them sum to total."""
-    def summed(d):
-        return sum(l + min(1, max(0, r + d)) * (h - l) for l, h, r in zip(lo, hi, raw))
-    a, b = -1.0, 1.0
-    for _ in range(60):
-        m = (a + b) / 2
-        a, b = (m, b) if summed(m) < total else (a, m)
-    d = (a + b) / 2
-    return [l + min(1, max(0, r + d)) * (h - l) for l, h, r in zip(lo, hi, raw)]
-
-
 def jitter_count(kind, length):
-    """How many flags a jittered cord carries: the flag width plus the mean gap, (GAP_MIN + GAP_MAX) / 2."""
-    return max(3, round(length / (WIDTH[kind] * (1 + (GAP_MIN + GAP_MAX) / 2))))
+    """How many flags a jittered cord carries: the flag width plus the mean gap, (GAP_MIN + GAP_MAX) / 2. It counts with
+    GAP_MAX (.20) even where generate.py bakes a .30 spacing, so the shipped strings keep their flag counts."""
+    return S.piece_count(length, WIDTH[kind], GAP_MIN, GAP_MAX)
 
 
-def _jitter(count, kind, length, horiz, height, rng, gap_max=GAP_MAX):
-    """Organic, not sloppy: each flag draws its width, height and lean; each gap is drawn between GAP_MIN and GAP_MAX
-    of the narrower neighbour's width, at the cord and at the tip, and all the gaps are shifted together so the
-    string fills its cord (the ends keep half a mean gap of bare cord). Neighbours' leans differ by at most
-    LEAN_STEP of the gap range, so a pair never leans together into a gap or apart out of the cap."""
-    draws = [(WIDTH[kind] / length * (1 + rng.uniform(-SIZE, SIZE)), height * (1 + rng.uniform(-SIZE, SIZE)),
-              rng.uniform(-LEAN, LEAN), rng.random()) for _ in range(count)]
-    w = [d[0] for d in draws]
-    sigma = []
-    for f, (wf, h, lean, _) in enumerate(draws):
-        s = h * math.tan(math.radians(lean)) / horiz
-        if sigma:
-            step = LEAN_STEP * (gap_max - GAP_MIN) * min(wf, w[f - 1])
-            s = max(sigma[-1] - step, min(sigma[-1] + step, s))
-        sigma.append(s)
-    lo, hi = [], []
-    for f in range(count - 1):
-        narrow = min(w[f], w[f + 1])
-        a, b = GAP_MIN * narrow, gap_max * narrow
-        # Keep the whole envelope separated, including pennant tips.
-        delta = sigma[f + 1] - sigma[f]
-        a, b = max(a, a - delta), min(b, b - delta)
-        lo.append(a)
-        hi.append(b)
-    margin = (GAP_MIN + gap_max) / 4 * WIDTH[kind] / length
-    total = 1 - sum(w) - 2 * margin
-    gaps = _between(lo, hi, [d[3] for d in draws[:-1]], max(sum(lo), min(sum(hi), total)))
-    left = margin + (total - sum(gaps)) / 2          # a cord too long or short for the gaps keeps its flags centred
-    out = []
-    for f in range(count):
-        out.append((left, left + w[f], sigma[f] * horiz, draws[f][1]))
-        if f < count - 1:
-            left += w[f] + gaps[f]
-    return out
-
-
-def printed_u(f, index):
-    """A printed flag's left and right u: design (f + index) % DESIGNS, whose bank (f + index) % 5 is its colour.
-    Every other round of the fifteen designs is mirrored (left and right swapped), so a flag's print and torn edge
-    repeat only every 30 flags along a string."""
-    a, b = (f + index + T0) / DESIGNS, (f + index + T1) / DESIGNS
-    return (b, a) if (f + index) // DESIGNS % 2 else (a, b)
-
-
-def strand(name, spec, kind, index, variant, spacing=None):
-    x0, y0, z0, x1, y1, z1, sag, length, horiz = _cord(spec)
-    pitch = L.FLAG_PITCH if kind == 'prayer' else (.85 if kind == 'cloth' else .55)
-    count = max(3, int(length / pitch)) if variant == 'grid' else jitter_count(kind, length)
-    height = {'prayer': L.FLAG_H, 'cloth': .9, 'pennant': .45}[kind]
-    rng = random.Random(f'{SEED}:{kind}:{index}')
-    if variant == 'grid' or spacing == 0:
-        places = [(a, b, 0.0, height) for a, b in _grid(count, kind)]
-    else:
-        places = _jitter(count, kind, length, horiz, height, rng, GAP_MAX if spacing is None else spacing)
-    pieces = []
-    for f, (a, b, shift, h) in enumerate(places):
-        if kind == 'prayer':
-            colour = (f + index) % 5
-        elif kind == 'cloth':
-            colour = 0 if (f + index) % 3 else 2
-        else:
-            colour = f % 5
-        pieces.append(Piece(a, b, shift, h, colour))
-    printed = variant == 'printed' and kind in ('prayer', 'pennant')
-    s = Strand(name, kind, pieces, printed=printed)
-    dx, dy = (x1 - x0) / horiz, (y1 - y0) / horiz      # the cord's horizontal direction, for the lean
-
-    def at(u, drop, lean):
-        p = [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z0 + (z1 - z0) * u - sag * 4 * u * (1 - u) - drop]
-        if lean:
-            p[0] += dx * lean
-            p[1] += dy * lean
-        return tuple(p)
-
-    for f, pc in enumerate(pieces):
+def _grid_mesh(s, a, b, sag, printed, index):
+    """The 'grid' variant's mesh: every flag straight below its cord points, no lean (the old generate.py)."""
+    for f, pc in enumerate(s.pieces):
         base = len(s.vertices)
-        uvs = printed_u(f, index) if printed else (pc.left, pc.right)
-        if kind == 'pennant':
-            um = (pc.left + pc.right) / 2
-            s.vertices += [at(pc.left, 0, 0), at(pc.right, 0, 0), at(um, pc.height, pc.shift)]
+        uvs = S.printed_u(f, index, DESIGNS, T0, T1) if printed else (pc.left, pc.right)
+        if s.kind == 'pennant':
+            tip = S.cord_point(a, b, sag, (pc.left + pc.right) / 2)
+            s.vertices += [S.cord_point(a, b, sag, pc.left), S.cord_point(a, b, sag, pc.right),
+                           (tip[0], tip[1], tip[2] - pc.height)]
             s.uvs += [(uvs[0], 0), (uvs[1], 0), ((uvs[0] + uvs[1]) / 2, 1)]
             s.faces.append((base, base + 1, base + 2))
-            s.materials.append(pc.colour)
             continue
         for r in range(3):
             v = r / 2
             for ci, u in enumerate((pc.left, pc.right)):
-                if kind == 'prayer':
-                    # the old generate.py: the cord point, then pz - FLAG_H * v
-                    px, py, pz = at(u, 0, 0)
-                    p = (px, py, pz - pc.height * v)
-                    if pc.shift:
-                        p = (p[0] + dx * pc.shift * v, p[1] + dy * pc.shift * v, p[2])
-                else:
-                    p = at(u, pc.height * r / 2, pc.shift * v if pc.shift else 0)
-                s.vertices.append(p)
+                x, y, z = S.cord_point(a, b, sag, u)
+                s.vertices.append((x, y, z - pc.height * v))
                 s.uvs.append((uvs[ci], v))
         for r in range(2):
-            a = base + r * 2
-            s.faces.append((a, a + 1, a + 3, a + 2))
-            s.materials.append(pc.colour)
+            q = base + r * 2
+            s.faces.append((q, q + 1, q + 3, q + 2))
+
+
+def _colour(kind, f, index):
+    if kind == 'prayer':
+        return (f + index) % 5
+    if kind == 'cloth':
+        return 0 if (f + index) % 3 else 2
+    return f % 5
+
+
+def strand(name, spec, kind, index, variant, spacing=None):
+    """One string. 'jitter' and 'printed' are the shared builder (cloth_strings.build_string) with this level's numbers;
+    'grid' (and spacing 0) keeps the old fixed-pitch layout."""
+    a, b, sag, length = _cord(spec)
+    height = {'prayer': L.FLAG_H, 'cloth': .9, 'pennant': .45}[kind]
+    printed = variant == 'printed' and kind in ('prayer', 'pennant')
+    if variant == 'grid' or spacing == 0:
+        pitch = L.FLAG_PITCH if kind == 'prayer' else (.85 if kind == 'cloth' else .55)
+        count = max(3, int(length / pitch)) if variant == 'grid' else jitter_count(kind, length)
+        pieces = [Piece(l, r, 0.0, height, _colour(kind, f, index)) for f, (l, r) in enumerate(_grid(count, kind))]
+        s = Strand(name, kind, pieces, printed=printed)
+        _grid_mesh(s, a, b, sag, printed, index)
+    else:
+        built = S.build_string(name, a, b, sag, shape='pennant' if kind == 'pennant' else 'cloth', width=WIDTH[kind],
+                               height=height, seed=f'{SEED}:{kind}:{index}', designs=DESIGNS if printed else None,
+                               design_offset=index, gap_min=GAP_MIN, gap_max=GAP_MAX if spacing is None else spacing,
+                               count=jitter_count(kind, length), size=SIZE, lean=LEAN, lean_step=LEAN_STEP, t0=T0, t1=T1)
+        pieces = [Piece(p.left, p.right, p.shift, p.height, _colour(kind, f, index)) for f, p in enumerate(built.pieces)]
+        s = Strand(name, kind, pieces, built.vertices, built.faces, built.uvs, printed=printed)
+    s.materials = [s.pieces[f].colour for f in range(len(s.pieces)) for _ in range(1 if kind == 'pennant' else 2)]
     return s
 
 

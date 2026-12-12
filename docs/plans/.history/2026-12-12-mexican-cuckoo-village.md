@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/f645dd100) | Marigold Plaza Phase 1: cast1 baseline (59.2 fps presented, 3.2 ms CPU, 1 107 triangles, 50 draws, 46 MB PSS) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/eed92974f) | Marigold Plaza Phase 1: gate evidence in the plan; cast1 probe packer (baseline pending) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4bf947f23) | Marigold Plaza plan: About sheet, live comparison switches and the Verification checklist |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/82639bb2b) | Marigold Plaza Phase 0: perm page against the landed cast1 measurement (4096 x 4096 plan, RGB5_A1, about 47 MB of 64 MiB); cast1 phase reader |
@@ -23,6 +24,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+f645dd100	author	Will Norris
+f645dd100	added	3
+f645dd100	deleted	3
+f645dd100	files	1
+f645dd100	body	Coordinator profile job J-2f491bf6964a on the one-level probe; the device's own Clocks build\n646b94f5 reinstalled from the coordinator's staged copy (J-528f0fd8bd0a, hash verified). Evidence\nin the plan bundle's phase1/; the back lane's closeness to the clock house flagged for Will.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 eed92974f	author	Will Norris
 eed92974f	added	28
 eed92974f	deleted	0

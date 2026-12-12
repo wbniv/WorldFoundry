@@ -21,6 +21,7 @@ Plan: docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md.
 import numpy as np
 
 from flags import BANKS, BASE, CLOTH, DESIGNS, FLOOR, LEVELS, level_grey  # noqa: F401  (the layout is shared with flags.py)
+import cloth_texture as T  # noqa: E402  the shared strip helpers (flags.py put docs/howto/cuckoo-clock-village/cloth on the path)
 
 W, H = 512, 128
 SS = 4                             # supersampling for the shapes
@@ -159,28 +160,12 @@ TATTER_MIN, TATTER_MAX = .02, .12      # of the height: how deep the torn bottom
 def tatters():
     """(H, W) bool: the holes torn out of each design's bottom edge (encoded black, so ALPHA_CUTOUT cuts them).
     A ragged base line, a few V tears and the odd surviving thread; every design its own; the top and the sides of
-    every flag stay whole."""
-    holes = np.zeros((H, W), bool)
-    rows = np.arange(H)[:, None]
-    for j in range(DESIGNS):
-        rng = np.random.RandomState(20261203 + 977 * (j + 1))
-        x0, x1 = int(round(j * W / DESIGNS)), int(round((j + 1) * W / DESIGNS))
-        n = x1 - x0
-        lo, hi = TATTER_MIN * H, TATTER_MAX * H
-        base = rng.uniform(lo + 1, lo + .45 * (hi - lo))
-        depth = base + np.convolve(rng.normal(0, 1.3, n + 4), np.ones(3) / 3, 'same')[2:-2]
-        for _ in range(rng.randint(2, 5)):                      # V tears
-            at, half, deep = rng.uniform(3, n - 3), rng.uniform(1.5, 3.5), rng.uniform(.6, 1) * hi
-            depth = np.maximum(depth, deep * np.clip(1 - np.abs(np.arange(n) - at) / half, 0, 1))
-        for c in rng.choice(n, size=rng.randint(1, 4), replace=False):   # threads hanging into a tear
-            depth[c] = min(depth[c], lo)
-        depth = np.clip(np.round(depth), round(lo), round(hi)).astype(int)
-        holes[:, x0:x1] = rows >= H - depth[None, :]
-    return holes
+    every flag stay whole. The shared cloth_texture.tatters with this level's size and seed."""
+    return T.tatters(W, H, DESIGNS, seed=20261203, lo=TATTER_MIN, hi=TATTER_MAX)
 
 
 def bank_of_column(c):
-    return min(DESIGNS - 1, int((c + .5) // (W / DESIGNS))) % BANKS
+    return T.design_of_column(c, W, DESIGNS) % BANKS
 
 
 def indices():
@@ -192,13 +177,9 @@ def indices():
 
 
 def encoded():
-    """Discus's RGB555 index encoding: five high bits in red, three low in green, blue kept nonzero; a hole is black,
-    the zero texel textile gives alpha 0."""
-    idx = indices()
-    rgb = np.zeros((H, W, 3), np.uint8)
-    real = idx >= 0
-    rgb[..., 0], rgb[..., 1], rgb[..., 2] = np.where(real, (idx >> 3) << 3, 0), np.where(real, (idx & 7) << 3, 0), np.where(real, 8, 0)
-    return rgb
+    """Discus's RGB555 index encoding (cloth_texture.encode): five high bits in red, three low in green, blue kept
+    nonzero; a hole is black, the zero texel textile gives alpha 0."""
+    return T.encode(indices())
 
 
 def pixels():

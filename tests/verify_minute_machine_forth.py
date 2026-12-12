@@ -2,7 +2,8 @@
 """Run the generated Minute Machine director in the real zForth VM and compare it with timeline.py.
 
 No engine, no display: the VM from engine/vendor is compiled with a host that provides the three
-mailbox words. Each case sets WALL_HOUR, WALL_MINUTE and WALL_SECOND, runs one frame (mm-tick) and
+mailbox words (and fin-deform, whose arguments it records as `F actor phase amplitude sweep spread` lines, keyed
+(actor, "fin") by Host.frame). Each case sets WALL_HOUR, WALL_MINUTE and WALL_SECOND, runs one frame (mm-tick) and
 checks every actor write against timeline.all_poses. Plan: docs/plans/2026-11-21-sixty-second-chain-reaction.md.
 
     python3 tests/verify_minute_machine_forth.py            # also run by tests/test_minute_machine_forth.py
@@ -37,12 +38,16 @@ static std::map<int, float> mbx;
 static std::map<std::pair<int, int>, float> amb;            // an actor's mailboxes, set by the test with A (read-actor-mailbox, custom 24)
 struct W { int actor, idx; float val; };
 static std::vector<W> writes;
+struct Fin { int actor; float phase, amplitude, sweep, spread; };
+static std::vector<Fin> fins;                               // fin-deform calls (custom 44), recorded, not dropped
 extern "C" zf_input_state zf_host_sys(zf_ctx*c, zf_syscall_id id, const char*) {
   if (id == ZF_SYSCALL_EMIT) zf_pop(c);
   else if (id == ZF_SYSCALL_TELL) { zf_pop(c); zf_pop(c); }
   else if ((int)id == 152) { int a = (int)zf_pop(c); int i = (int)zf_pop(c); zf_push(c, amb.count({a, i}) ? amb[{a, i}] : 0.0f); }
   else if ((int)id == 128) { int i = (int)zf_pop(c); zf_push(c, mbx.count(i) ? mbx[i] : 0.0f); }
   else if ((int)id == 129) { int i = (int)zf_pop(c); float v = zf_pop(c); mbx[i] = v; }
+  else if ((int)id == 172) { int a = (int)zf_pop(c); float sp = zf_pop(c); float sw = zf_pop(c); float am = zf_pop(c);
+    float ph = zf_pop(c); fins.push_back({a, ph, am, sw, sp}); }
   else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}
   else if ((int)id == 130) { int a = (int)zf_pop(c); int i = (int)zf_pop(c); float v = zf_pop(c); writes.push_back({a, i, v}); }
   else { fprintf(stderr, "unexpected syscall %d\n", (int)id); std::abort(); }
@@ -76,11 +81,12 @@ int main(int argc, char** argv) {
     if (line[0] == 'M') { int i; float v; sscanf(line + 2, "%d %f", &i, &v); mbx[i] = v; }
     else if (line[0] == 'A') { int a, i; float v; sscanf(line + 2, "%d %d %f", &a, &i, &v); amb[{a, i}] = v; }
     else if (line[0] == 'T') {
-      writes.clear();
+      writes.clear(); fins.clear();
       int r = eval("mm-tick");
       zf_cell d = 0, rs = 0; zf_uservar_get(&ctx, ZF_USERVAR_DSP, &d); zf_uservar_get(&ctx, ZF_USERVAR_RSP, &rs);
       printf("RESULT %d dsp %d rsp %d\n", r, (int)d, (int)rs);
       for (auto& w : writes) printf("W %d %d %.9g\n", w.actor, w.idx, w.val);
+      for (auto& f : fins) printf("F %d %.9g %.9g %.9g %.9g\n", f.actor, f.phase, f.amplitude, f.sweep, f.spread);
       printf("END\n"); fflush(stdout);
       if (r) { zf_abort(&ctx, ZF_OK); }
     }
@@ -110,7 +116,8 @@ def build(tmp: Path):
     ids = mailbox_ids()
     consts = "\n".join(f"{ids[n]} constant INDEXOF_{n}" for n in CONSTANTS)
     (tmp / "bootstrap.fth").write_text(bootstrap + "\n: emit 0 sys ; : tell 2 sys ;\n" + strings +
-                                       "\n: read-mailbox 128 sys ; : write-mailbox 129 sys ; : write-actor-mailbox 130 sys ; : read-actor-mailbox 152 sys ;\n" + consts + "\n")
+                                       "\n: read-mailbox 128 sys ; : write-mailbox 129 sys ; : write-actor-mailbox 130 sys ; : read-actor-mailbox 152 sys ;\n"
+                                       ": fin-deform 172 sys ;\n" + consts + "\n")
     ix = forth.default_indices()
     (tmp / "director.fth").write_text(forth.definitions(ix))
     (tmp / "host.cc").write_text(HOST)
@@ -159,7 +166,10 @@ class Host:
             line = self.proc.stdout.readline().split()
             if line[0] == "END":
                 break
-            writes[(int(line[1]), int(line[2]))] = float(line[3])
+            if line[0] == "F":                   # fin-deform: (phase, amplitude, sweep, spread) by actor
+                writes[(int(line[1]), "fin")] = tuple(float(v) for v in line[2:6])
+            else:
+                writes[(int(line[1]), int(line[2]))] = float(line[3])
         return int(head[1]), int(head[3]), int(head[5]), writes
 
     def close(self):

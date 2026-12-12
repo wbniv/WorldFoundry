@@ -149,7 +149,9 @@ def _gompa():
 
 def test_the_shared_builder_rebuilds_cloudgate_gompas_shipped_strings():
     """generate.py builds flags.strands('printed', spacing=.3): prayer strings and pennants at a .30 cap, the washing at
-    .20, the flag count from the .20 mean gap, prayer and pennants printed on 15 designs with offset = string index."""
+    .20, the flag count from the .20 mean gap, prayer and pennants printed on 15 designs with offset = string index.
+    Since 2026-12-12 flags.py calls this builder (its standalone level rebuilt byte-identical), so this now guards
+    the arguments Gompa's wrapper passes."""
     L, flags, _ = _gompa()
     gompa = flags.strands('printed', spacing=.3)
     specs = [(spec, 'prayer', i) for i, spec in enumerate(L.STRINGS)] + [(spec[:7], spec[7], i) for i, spec in enumerate(L.LINES)]

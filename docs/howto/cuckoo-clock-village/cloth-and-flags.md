@@ -149,7 +149,7 @@ Mix them, as real places do: square or oblong cloths on strings (prayer flags, p
 ## Verification
 
 1. **Geometry tests** (plain Python, the Linux container): every gap within bounds at the cord and the tip, reproducible strings, cloth 1 × 2 quads and pennants one triangle, each printed piece on its own design, every string clear of solids with flutter. [`test_cloth.py`](cloth/test_cloth.py) is the pattern; it also checks that the engine source still says what this page says.
-2. **The VM test.** Run the director in the real zForth VM against `timeline.py`, as Gompa's [verify_monastery_village_forth.py](../../../tests/verify_monastery_village_forth.py) does. That harness stubs `fin-deform` to drop its arguments, so it proves the stack stays balanced but **not** the phases and amplitudes; a new village should record the four arguments in its VM host and compare them too.
+2. **The VM test.** Run the director in the real zForth VM against `timeline.py`, as Gompa's [verify_monastery_village_forth.py](../../../tests/verify_monastery_village_forth.py) does. The shared VM host ([verify_minute_machine_forth.py](../../../tests/verify_minute_machine_forth.py), which every clock's verifier extends) binds `fin-deform` to the engine's syscall and records its four arguments as `F actor phase amplitude sweep spread` lines, which `Host.frame` keys `(actor, "fin")` (since 2026‑12‑12; before that Gompa's harness dropped them). Compare them with the reference's `fin_phase` and `fin_amp`, as Gompa's verifier does: the amplitude directly, the phase mod 1, and on an accumulated wind time against the director's own accumulator cell, not the clock seconds. [test_clockexpr_tables.py](../../../tests/test_clockexpr_tables.py) checks a `P.fin` statement the same way.
 3. **The cost, A/B/A on cast1:** On, Off, On with the same camera and other settings, frame time, triangles and draws, a sustained run. Report the windows, not one number.
 4. **Capture checklist** (desktop engine under Xvfb, then cast1): the Still view and a Journey keyframe at a frozen clock; a close shot of each kind of strand; the hour gust; each Colours set; the setting Off; one string from both sides; dusk.
 
@@ -168,11 +168,9 @@ Mix them, as real places do: square or oblong cloths on strings (prayer flags, p
 - GPU cost of deformed strings, and the fragment cost of large holes (papel picado at about 29 %).
 - A turned actor on cast1: the cost of a string authored along local X and rotated (the desktop result is above).
 - The twist of a printed piece with fewer designs (8 or fewer).
-- The VM harness: record the `fin-deform` arguments instead of dropping them.
 - Gompa's washing still uses flat colours; the review asked for a cloth look of its own.
-- Gompa and Marigold Plaza do not yet call the shared module; the TODO tracks the move.
 - A section on the fin deformer in [level-building.md](../../level-building.md).
 
 ---
 
-Provenance: the prayer-flag spike (`docs/investigations/2026-12-02-prayer-flag-spike.md`), the flag jitter and texture plan (`docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md`), the Gompa texture review (`docs/plans/2026-12-05-gompa-texture-review-and-flags.md`), the Cloudgate Gompa plan, and the papel picado section of the Marigold Plaza plan; the code is Cloudgate Gompa's `flags.py`, `flagtex.py`, `timeline.py` and `director.py`.
+Provenance: the prayer-flag spike (`docs/investigations/2026-12-02-prayer-flag-spike.md`), the flag jitter and texture plan (`docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md`), the Gompa texture review (`docs/plans/2026-12-05-gompa-texture-review-and-flags.md`), the Cloudgate Gompa plan, and the papel picado section of the Marigold Plaza plan; the code is Cloudgate Gompa's `flags.py`, `flagtex.py`, `timeline.py` and `director.py`. Since 2026‑12‑12 Gompa's `flags.py` and `flagtex.py` call the module (its standalone level rebuilt byte-identical), and Marigold Plaza's spikes import it.

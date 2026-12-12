@@ -7,7 +7,8 @@ table and printing the visibility cells after each frame. Plan docs/plans/2026-1
 walk-out in the 9 s before noon and midnight), the three solos, entry
 at 09:59:59, 10:00:10, 10:30:04 and 23:59:59, clock jumps both ways, a whole Journey quarter, dawn and dusk, the settings
 (Still, lights off, snow always and never, Houses 0/1/7/14/24, Prayer wheels 0/37/108/200/234 and an out-of-range 500 (clamped to 234), both Cloud seas) and
-winter against summer; layout 2's walkers along their tables; the stacks stay balanced every frame.
+winter against summer; layout 2's walkers along their tables; every string's fin-deform call (phase on the director's
+wind time, amplitude, sweep and spread), which the host records; the stacks stay balanced every frame.
 
     python3 tests/verify_monastery_village_forth.py
 """
@@ -83,6 +84,8 @@ class Host:
                 break
             if line[0] == "W":
                 writes[(int(line[1]), int(line[2]))] = float(line[3])
+            elif line[0] == "F":                                   # fin-deform: (phase, amplitude, sweep, spread)
+                writes[(int(line[1]), "fin")] = tuple(float(v) for v in line[2:6])
             else:
                 cells[int(line[1])] = float(line[2])
         return int(head[1]), int(head[3]), int(head[5]), writes, cells
@@ -92,12 +95,24 @@ class Host:
         self.proc.wait(timeout=10)
 
 
+def _fin_rates():
+    """{actor: (rate, offset)}: each string's reference phase is rate x wind time + offset (timeline.py); read from
+    the reference at wind times 0 and 1."""
+    at0, at1 = tl.frame(10, 5, 0.0, flag_phase=0)[0], tl.frame(10, 5, 0.0, flag_phase=1)[0]
+    rates = {name: (at1[(name, axis)] - at0[(name, axis)], at0[(name, axis)]) for name, axis in at0 if axis == "fin_phase"}
+    assert len(rates) == len(L.STRINGS) + len(L.LINES), sorted(rates)
+    return rates
+
+
+FIN_RATE = _fin_rates()
+
+
 def build(tmp: Path):
     ix = {name: 100 + i for i, name in enumerate(D.ACTORS)}
     shim = types.SimpleNamespace(definitions=lambda ix: D.script(ix, FIELDS), default_indices=lambda: ix)
     ids, ix = mm.build_with(tmp, HOST, CONSTANTS, shim)
     with (tmp / "bootstrap.fth").open("a") as f:
-        f.write(": property@ 178 sys ; : fin-deform drop drop drop drop drop ; : deform-block drop drop drop drop 0 ; : lion-pose drop drop drop drop drop drop drop ;\n")                     # as scripting_zforth.cc registers it
+        f.write(": property@ 178 sys ; : deform-block drop drop drop drop 0 ; : lion-pose drop drop drop drop drop drop drop ;\n")                     # as scripting_zforth.cc registers it
     return ids, ix
 
 
@@ -129,7 +144,23 @@ def compare(tag, got, want, ids, ix, bad, worst):
         return
     poses, want_cells = want
     for (name, axis), value in poses.items():
-        if axis in ("fin_phase", "fin_amp"):                    # the deformer call has no mailbox to compare
+        if axis in ("fin_phase", "fin_amp"):                    # the deformer call, recorded by the host
+            if (ix[name], "fin") not in writes:
+                bad.append(f"{tag} {name}: no fin-deform call")
+                continue
+            phase, amplitude, sweep, spread = writes[(ix[name], "fin")]
+            if abs(sweep - .03) > 1e-6 or spread != 1:
+                bad.append(f"{tag} {name}: fin-deform sweep {sweep} spread {spread}, want .03 and 1")
+            if axis == "fin_amp":
+                d, have = abs(amplitude - value), amplitude
+            else:
+                # the phase runs on the director's accumulated wind time (cell 1810), not the reference's clock
+                # seconds: the reference's phase is linear in that time (FIN_RATE), and the deformer takes it mod 1
+                value = FIN_RATE[name][0] * cells[1810] + FIN_RATE[name][1]
+                d, have = abs((phase - value + .5) % 1.0 - .5), phase
+            worst["fin"] = max(worst["fin"], d)
+            if d > 2e-3:
+                bad.append(f"{tag} {name}.{axis}: forth {have:.6f} reference {value:.6f}")
             continue
         key = (ix[name], ids[AXES[axis]] if isinstance(axis, str) else axis)
         if key not in writes:
@@ -157,7 +188,7 @@ def compare(tag, got, want, ids, ix, bad, worst):
 def run(tmp: Path):
     ids, ix = build(tmp)
     host = Host(tmp, ids, ix)
-    bad, worst, count = [], {"pos": 0.0, "rot": 0.0, "alpha": 0.0}, 0
+    bad, worst, count = [], {"pos": 0.0, "rot": 0.0, "alpha": 0.0, "fin": 0.0}, 0
     try:
         sys.path.insert(0, str(ROOT / 'wflevels/monastery_village'))
         import show_schedule
@@ -266,7 +297,8 @@ def main() -> int:
         count, worst, bad = run(Path(tmp))
     for line in bad[:40]:
         print("FAIL", line)
-    print(f"{count} frames; worst position {worst['pos'] * 1000:.3f} mm, rotation {worst['rot']:.2e} rev; "
+    print(f"{count} frames; worst position {worst['pos'] * 1000:.3f} mm, rotation {worst['rot']:.2e} rev, "
+          f"fin-deform {worst['fin']:.2e}; "
           f"{len(bad)} mismatches")
     return 1 if bad else 0
 

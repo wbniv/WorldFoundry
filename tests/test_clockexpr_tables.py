@@ -4,7 +4,8 @@ The Cloudgate Gompa director (layout 2, docs/plans/2026-12-03-gompa-layout-and-p
 polylines kept as tables in the dictionary, and switches its prayer-wheel and house cells with one loop each. The cost
 cut (same plan, "Cost cut") added exact row reads (trow, also on a keyless array), a bisecting tseg (checked here on a
 70-row table), cells_range, and `when` blocks: skipped statements (no writes), and rest=True blocks whose writes hold
-the at-rest values Program.finish() takes from the reference.
+the at-rest values Program.finish() takes from the reference. A `fin` statement's fin-deform arguments, which the VM
+host records, match the reference too.
 """
 import sys
 import tempfile
@@ -45,6 +46,8 @@ def program():
     with P.when((s > 2) & (s < 6), rest=True, rest_at=s < 1.9):   # at rest: the value at s <= 2, as a constant
         P.write('W3', 'y', mx(s - 2, 0) * 1.5)
     P.cells_range(1520, 10, floor(s), floor(s) + 3)
+    with P.when(s > 1.05):                                       # fin-deform, recorded by the host: none below s 1.05
+        P.fin('W0', s * .9 + .19, .16 + .1 * mn(mx(s - 3, 0), 1))
     P.finish([{'hr': 0, 'mi': 0, 'sc': v, 'day': 0} for v in (0, 1, 2, 3, 4, 8, 9, 12)])
     return P
 
@@ -60,7 +63,7 @@ def test_tables_and_cell_ranges_match_the_reference_in_the_vm():
         tmp = Path(tmp)
         ids, ix = mm.build_with(tmp, V.HOST, V.CONSTANTS, shim)
         with (tmp / "bootstrap.fth").open("a") as f:
-            f.write(": property@ 178 sys ; : fin-deform drop drop drop drop drop ;\n")
+            f.write(": property@ 178 sys ;\n")
         host = V.Host(tmp, ids, ix)
         checked = 0
         try:
@@ -69,7 +72,15 @@ def test_tables_and_cell_ranges_match_the_reference_in_the_vm():
                 r, dsp, rsp, writes, cells = host.frame(0, 0, sc)
                 assert (r, dsp, rsp) == (0, 0, 0), (sc, r, dsp, rsp)
                 want, wcells = P.run({'hr': 0, 'mi': 0, 'sc': sc, 'day': 0}, {})
+                assert ((ix["W0"], "fin") in writes) == (sc - 3 > 1.05), sc
                 for (name, axis), v in want.items():
+                    if axis in ('fin_phase', 'fin_amp'):
+                        phase, amplitude, sweep, spread = writes[(ix[name], 'fin')]
+                        assert abs(sweep - .03) < 1e-6 and spread == 1, (sc, sweep, spread)
+                        got = phase if axis == 'fin_phase' else amplitude
+                        assert abs(got - v) < 1e-4, (sc, name, axis, got, v)
+                        checked += 1
+                        continue
                     got = writes[(ix[name], ids[V.AXES[axis]])]
                     assert abs(got - v) < 1e-4, (sc, name, axis, got, v)
                     checked += 1
