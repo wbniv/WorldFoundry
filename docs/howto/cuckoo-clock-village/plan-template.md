@@ -137,6 +137,21 @@ The directory (`wflevels/<id>/` with `build.sh`, `timeline.py`, `forth.py`, the 
 order of work (the HOWTO's Process), and the gates: the layout checks print "layout holds together", the timeline
 self-test, the VM test, the PC run, then device checks in the HOWTO's batch order.
 
+## Implementation phases
+
+Divide the build into phases after the HOWTO's Process, each ending at a gate that Will reviews before the next starts. Give a Mermaid flowchart of the phases and their gates, and a table with, for each phase: the deliverable; the gate (the checks that must pass); what is measured on cast1; the tier of agent that builds it (T0 to T4, with a one-line reason); the estimated agent runs; what Will reviews before the next phase; and what can run in parallel. The usual split, to adjust to what the plan found:
+
+0. **Approval and risk spikes:** the open questions answered, the cultural review arranged, and on cast1 whatever could change the design (cloth, overdraw, the perm page, a doubtful sightline).
+1. **Grey-box level:** layout, cameras, clock building, bays as boxes, every house site; the layout checks in the engine; a cast1 baseline at maximum settings.
+2. **The clock first:** `timeline.py`, the director, the VM test, hands, hatch and calls; entry-time and clock-jump tests.
+3. **The troupe** and the hour animal: pivots, the show, the solos, the return routes.
+4. **The village:** the kit, the houses and their order, the texture maps cooked into the perm page.
+5. **Life and effects**, each behind its own live setting, and the seasonal sets.
+6. **Settings and phones:** the holder, the form, the phone asset, the tests.
+7. **Verify, pack and devices:** the acceptance checklist, a sustained cast1 run; the cultural review is the release gate.
+
+The parent TODO entry carries the phases as an inline checklist, not as separate items.
+
 ## Acceptance
 
 The HOWTO's acceptance checklist, copied here with this village's specifics, plus anything particular to this
@@ -149,4 +164,4 @@ Mark decisions as they are made: `Decisions (Will, YYYY‑MM‑DD: "...")`.
 
 ## Next step
 
-What happens after approval: the grey-box level build, then the HOWTO's order.
+What happens after approval: Phase 0 of the implementation phases.

@@ -179,6 +179,8 @@ Weather has a standard shape: **Winter months / On / Off** (or the village’s s
 4. **Dress** the troupe and animal, then the village.
 5. **Verify on the PC**, then batch to devices and the pack.
 
+The plan divides the build into **implementation phases**, each ending at a gate that Will reviews before the next starts ([plan template](cuckoo-clock-village/plan-template.md), "Implementation phases"): approval and risk spikes, grey-box, the clock, the troupe, the village, life and effects, settings, then verification, the pack and devices, with the cultural review as the release gate.
+
 Each village lives in `wflevels/<name>/` with `build.sh`, `timeline.py`, `forth.py`, the Blender generator and a `README.md`.
 
 ## Starting a village: the attached files
