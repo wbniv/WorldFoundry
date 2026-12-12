@@ -10,6 +10,13 @@
 //   nocopy: 2048 x 2048 RGBA8 pages kept as the engine keeps them since the CPU copy was freed
 //           (docs/plans/2026-12-04-free-texture-cpu-copy.md): no copy, each filled through one reused
 //           256 KiB strip; after each, glGetError, PSS and MemAvailable; then deleted again
+//   keep:   (2026-12-12, docs/plans/2026-12-12-cast1-largest-perm-page.md) one perm page at a time, each size
+//           of the plan (2048 x 4096 up to 8192 x 8192, then 16383 x 8192 within GL_MAX_TEXTURE_SIZE) in the
+//           engine's two page formats (GL_RGBA8, and GL_RGB5_A1 for COMPACT_BINARY_ALPHA), filled through a
+//           reused strip as PixelMap::Load does, sampled, then held for kHoldSeconds with MemAvailable read each
+//           second; skipped once a page would leave MemAvailable under kFloorKb, stopped at the first GL error
+//   stack:  32 MiB pages (4096 x 4096 GL_RGB5_A1) kept one after another until a GL error, MemAvailable
+//           under kFloorKb, or 16 pages: how much texture memory one process can hold at once
 //   page:   2048 x 2048 RGBA8 pages kept one after another, each with a 16 MiB CPU copy as the engine's
 //           PixelMap keeps, filled from that copy, sampled, finished; after each, glGetError and PSS
 //   timing: (at the end) one 2048 x 2048 page uploaded through 256 KiB strips against one whole upload, into an
@@ -46,6 +53,9 @@ constexpr int kMaxPages = 16;
 constexpr int kNoCopyPages = 4;   // as many as the copy pass kept on cast1 (2026-12-04): enough for the slope
 constexpr double kPssShare = 0.60;
 constexpr size_t kPageBytes = size_t(kPageEdge) * kPageEdge * 4;
+constexpr long kFloorKb = 256 * 1024;   // keep/stack never take MemAvailable below this: the rest of the TV lives there
+constexpr int kHoldSeconds = 5;
+constexpr int kStackPages = 16;
 
 void line(const char* format, ...) __attribute__((format(printf, 1, 2)));
 void line(const char* format, ...)
@@ -193,6 +203,32 @@ GLuint texture(int edge, const uint8_t* rows, int strip_rows, GLenum& allocation
     return t;
 }
 
+// One w x h page in `internal` (GL_RGBA8 or GL_RGB5_A1), filled as the engine fills a slot: RGBA8 bytes
+// through a reused strip of about 256 KiB, the driver converting to the internal format.
+GLuint page_texture(int w, int h, GLenum internal, const uint8_t* strip, int strip_rows, GLenum& allocation)
+{
+    GLuint t = 0;
+    glGenTextures(1, &t);
+    glBindTexture(GL_TEXTURE_2D, t);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GLint(internal), w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+    allocation = gl_errors();
+    if (allocation != GL_NO_ERROR) return t;
+    for (int y = 0; y < h; y += strip_rows)
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, y, w, std::min(strip_rows, h - y), GL_RGBA, GL_UNSIGNED_BYTE, strip);
+    return t;
+}
+
+const char* format_name(GLenum internal) { return internal == GL_RGB5_A1 ? "RGB5_A1" : "RGBA8"; }
+size_t bytes_per_texel(GLenum internal) { return internal == GL_RGB5_A1 ? 2 : 4; }
+
+void sleep_ms(long ms)
+{
+    timespec t{ms / 1000, (ms % 1000) * 1000000L};
+    nanosleep(&t, nullptr);
+}
+
 }  // namespace
 
 int wf_nt_gl_vram_probe()
@@ -265,6 +301,97 @@ int wf_nt_gl_vram_probe()
             if (e != GL_NO_ERROR) break;
         }
         line("nocopy: pages=%zu avail_kib_per_page=%ld", kept.size(), kept.empty() ? 0 : (avail0 - avail) / long(kept.size()));
+        glDeleteTextures(GLsizei(kept.size()), kept.data());
+        glFinish();
+    }
+
+    // ---- keep: one perm page per size and format, held; the sizes a one-room level's cook can ask for
+    {
+        struct Size { int w, h; };
+        const Size sizes[] = {{2048, 4096}, {3072, 3072}, {4096, 2048}, {4096, 4096}, {8192, 4096}, {8192, 8192},
+                              {16383, 8192}};
+        const GLenum formats[] = {GL_RGB5_A1, GL_RGBA8};
+        const int strip_w = max_texture > 0 ? max_texture : 1;
+        const int strip_rows = std::max(1, int((256 * 1024) / (size_t(strip_w) * 4)));
+        std::vector<uint8_t> strip(size_t(strip_rows) * strip_w * 4, 0x6c);
+        int largest_w = 0, largest_h = 0;
+        bool stopped = false;
+        for (const Size& s : sizes) {
+            if (stopped) break;
+            if (s.w > max_texture || s.h > max_texture) {
+                line("keep: %dx%d skipped: over GL_MAX_TEXTURE_SIZE=%d", s.w, s.h, int(max_texture));
+                continue;
+            }
+            for (GLenum f : formats) {
+                const size_t bytes = size_t(s.w) * s.h * bytes_per_texel(f);
+                const long pss0 = pss_kb(), avail0 = avail_kb();
+                if (avail0 - long(bytes >> 10) < kFloorKb) {
+                    line("keep: %dx%d %s mib=%zu skipped: avail_kb=%ld would fall under the floor %ld", s.w, s.h,
+                         format_name(f), bytes >> 20, avail0, kFloorKb);
+                    continue;
+                }
+                GLenum e = GL_NO_ERROR;
+                GLuint t = page_texture(s.w, s.h, f, strip.data(), strip_rows, e);
+                if (e == GL_NO_ERROR) {
+                    sample(program, t);
+                    e = gl_errors();
+                }
+                const long avail1 = avail_kb();
+                long avail_min = avail1;
+                for (int i = 0; i < kHoldSeconds && e == GL_NO_ERROR; ++i) {
+                    sleep_ms(1000);
+                    sample(program, t);   // still resident and sampled, as a running level keeps it
+                    e = gl_errors();
+                    avail_min = std::min(avail_min, avail_kb());
+                }
+                line("keep: %dx%d %s mib=%zu error=%s pss_kb=%ld (+%ld) avail_kb=%ld->%ld (-%ld) held_s=%d avail_min_kb=%ld",
+                     s.w, s.h, format_name(f), bytes >> 20, gl_error_name(e), pss_kb(), pss_kb() - pss0, avail0, avail1,
+                     avail0 - avail1, kHoldSeconds, avail_min);
+                glDeleteTextures(1, &t);
+                glFinish();
+                if (e != GL_NO_ERROR) {
+                    stopped = true;
+                    break;
+                }
+                if (f == GL_RGBA8) { largest_w = s.w; largest_h = s.h; }
+            }
+        }
+        line("keep: largest_rgba8=%dx%d stop=%s avail_kb=%ld", largest_w, largest_h, stopped ? "gl-error" : "sizes-done",
+             avail_kb());
+    }
+
+    // ---- stack: 32 MiB pages kept one after another, to the floor: what one process can hold at once
+    {
+        const int edge = 4096;
+        const int strip_rows = int((256 * 1024) / (size_t(edge) * 4));
+        std::vector<uint8_t> strip(size_t(strip_rows) * edge * 4, 0x33);
+        const size_t bytes = size_t(edge) * edge * 2;
+        const long avail0 = avail_kb();
+        std::vector<GLuint> kept;
+        const char* stop = "16-pages";
+        if (max_texture < edge) stop = "over-GL_MAX_TEXTURE_SIZE";
+        while (max_texture >= edge && int(kept.size()) < kStackPages) {
+            if (avail_kb() - long(bytes >> 10) < kFloorKb) {
+                stop = "floor";
+                break;
+            }
+            GLenum e = GL_NO_ERROR;
+            GLuint t = page_texture(edge, edge, GL_RGB5_A1, strip.data(), strip_rows, e);
+            if (e == GL_NO_ERROR) {
+                sample(program, t);
+                e = gl_errors();
+            }
+            kept.push_back(t);
+            line("stack: n=%zu %dx%d RGB5_A1 error=%s avail_kb=%ld (-%ld)", kept.size(), edge, edge, gl_error_name(e),
+                 avail_kb(), avail0 - avail_kb());
+            if (e != GL_NO_ERROR) {
+                stop = gl_error_name(e);
+                break;
+            }
+        }
+        const size_t good = std::strncmp(stop, "GL_", 3) == 0 ? kept.size() - 1 : kept.size();
+        line("stack: pages=%zu held_mib=%zu stop=%s avail_start_kb=%ld floor_kb=%ld", good, good * (bytes >> 20), stop,
+             avail0, kFloorKb);
         glDeleteTextures(GLsizei(kept.size()), kept.data());
         glFinish();
     }

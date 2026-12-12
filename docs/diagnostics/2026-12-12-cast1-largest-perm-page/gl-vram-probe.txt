@@ -1,0 +1,51 @@
+memory: getMemoryClass=128 MB getLargeMemoryClass=256 MB isLowRamDevice=0
+memory: dalvik.vm.heapgrowthlimit=128m dalvik.vm.heapsize=256m ro.config.low_ram= ro.product.model=Chromecast HD
+memory: MemTotal=1431172 kB MemAvailable=447408 kB
+[385152.996173] (Thread-3) Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+[385153.004277] (Thread-3) Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+gl: vendor=ARM renderer=Mali-G31 version=OpenGL ES 3.2 v1.r47p0-01eac0.d11afc3fbb435b14fc71a93974557794
+gl: GL_MAX_TEXTURE_SIZE=16383 GL_MAX_RENDERBUFFER_SIZE=16383
+nocopy: edge=2048 mib_each=16 (GPU only) strip_rows=32 baseline_pss_kb=22895 avail_kb=443196
+nocopy: n=1 error=GL_NO_ERROR pss_kb=23767 (+872) avail_kb=423580 (-19616)
+nocopy: n=2 error=GL_NO_ERROR pss_kb=23767 (+872) avail_kb=413356 (-29840)
+nocopy: n=3 error=GL_NO_ERROR pss_kb=23771 (+876) avail_kb=399496 (-43700)
+nocopy: n=4 error=GL_NO_ERROR pss_kb=23771 (+876) avail_kb=390536 (-52660)
+nocopy: pages=4 avail_kib_per_page=13165
+keep: 2048x4096 RGB5_A1 mib=16 error=GL_NO_ERROR pss_kb=23626 (+-149) avail_kb=390536->427396 (--36860) held_s=5 avail_min_kb=426840
+keep: 2048x4096 RGBA8 mib=32 error=GL_NO_ERROR pss_kb=23636 (+10) avail_kb=426844->412984 (-13860) held_s=5 avail_min_kb=409976
+keep: 3072x3072 RGB5_A1 mib=18 error=GL_NO_ERROR pss_kb=23651 (+15) avail_kb=413512->413884 (--372) held_s=5 avail_min_kb=413344
+keep: 3072x3072 RGBA8 mib=36 error=GL_NO_ERROR pss_kb=23691 (+40) avail_kb=437264->401172 (-36092) held_s=5 avail_min_kb=400748
+keep: 4096x2048 RGB5_A1 mib=16 error=GL_NO_ERROR pss_kb=23652 (+-39) avail_kb=410120->409872 (-248) held_s=5 avail_min_kb=409512
+keep: 4096x2048 RGBA8 mib=32 error=GL_NO_ERROR pss_kb=23684 (+32) avail_kb=409632->409632 (-0) held_s=5 avail_min_kb=409424
+keep: 4096x4096 RGB5_A1 mib=32 error=GL_NO_ERROR pss_kb=23624 (+-60) avail_kb=409448->407552 (-1896) held_s=5 avail_min_kb=407328
+keep: 4096x4096 RGBA8 mib=64 error=GL_NO_ERROR pss_kb=23846 (+222) avail_kb=407384->424056 (--16672) held_s=5 avail_min_kb=417472
+keep: 8192x4096 RGB5_A1 mib=64 error=GL_NO_ERROR pss_kb=23674 (+-172) avail_kb=417472->424656 (--7184) held_s=5 avail_min_kb=424212
+keep: 8192x4096 RGBA8 mib=128 error=GL_NO_ERROR pss_kb=22920 (+-754) avail_kb=424228->366852 (-57376) held_s=5 avail_min_kb=365736
+keep: 8192x8192 RGB5_A1 mib=128 skipped: avail_kb=365736 would fall under the floor 262144
+keep: 8192x8192 RGBA8 mib=256 skipped: avail_kb=365736 would fall under the floor 262144
+keep: 16383x8192 RGB5_A1 mib=255 skipped: avail_kb=365736 would fall under the floor 262144
+keep: 16383x8192 RGBA8 mib=511 skipped: avail_kb=365736 would fall under the floor 262144
+keep: largest_rgba8=8192x4096 stop=sizes-done avail_kb=365736
+stack: n=1 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=335824 (-29912)
+stack: n=2 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=354324 (-11412)
+stack: n=3 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=348616 (-17120)
+stack: n=4 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=348168 (-17568)
+stack: n=5 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=344644 (-21092)
+stack: n=6 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=310244 (-55492)
+stack: n=7 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=316244 (-49492)
+stack: n=8 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=302880 (-62856)
+stack: n=9 4096x4096 RGB5_A1 error=GL_NO_ERROR avail_kb=280320 (-85416)
+stack: pages=9 held_mib=288 stop=floor avail_start_kb=365736 floor_kb=262144
+page: edge=2048 mib_each=16 (GPU) + 16 (CPU copy) baseline_pss_kb=19830 pss_cap_kb=78643 (60 % of the memory class)
+page: n=1 error=GL_NO_ERROR pss_kb=36230 (+16400) rss_kb=88044 avail_kb=403436
+page: n=2 error=GL_NO_ERROR pss_kb=52626 (+32796) rss_kb=104440 avail_kb=386884
+page: n=3 error=GL_NO_ERROR pss_kb=69018 (+49188) rss_kb=120832 avail_kb=370504
+page: n=4 error=GL_NO_ERROR pss_kb=85410 (+65580) rss_kb=137224 avail_kb=354124
+result: max_texture=16383 pages=4 stop=pss-cap ceiling_mib=128 memory_class=128 low_ram=0
+single: edge=1024 mib=4 error=GL_NO_ERROR pss_kb=85414->85394 avail_kb=367516
+single: edge=2048 mib=16 error=GL_NO_ERROR pss_kb=85394->85394 avail_kb=367516
+single: edge=4096 mib=64 error=GL_NO_ERROR pss_kb=85394->36198 avail_kb=416224
+single: edge=8192 mib=256 error=GL_NO_ERROR pss_kb=36198->32158 avail_kb=309876
+single: largest=8192
+timing: page=2048x2048 strip_rows=32 strips=64 error=GL_NO_ERROR load_strips_ms=28.13 load_whole_ms=15.78 restore_strips_ms=27.63 restore_whole_ms=13.87 (median of 5; a sampled draw and glFinish included)
+timing: samples load_strips=38.7,28.1,27.4,29.0,28.0 load_whole=15.8,13.8,13.8,19.7,19.4
