@@ -1,0 +1,39 @@
+{
+ "seed": 20261212,
+ "surface_faces": 1,
+ "glints": {
+  "boards": 24,
+  "faces": 144,
+  "lift_m": 0.03
+ },
+ "rain_rings": {
+  "impacts": 30,
+  "frames": 8,
+  "faces_per_frame": [
+   136,
+   88,
+   104,
+   144,
+   152,
+   160,
+   200,
+   216
+  ]
+ },
+ "waterfall": {
+  "layers": 3,
+  "quads_per_layer": [
+   9,
+   9,
+   9
+  ],
+  "spacing_m": 2.4,
+  "periods_s": [
+   0.9,
+   1.05,
+   1.2
+  ],
+  "brink_m": 2.5,
+  "wrap_hidden": true
+ }
+}
