@@ -1,0 +1,174 @@
+# Smoke, steam, cloud and translucency
+
+A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md). It is the standard for everything see-through or soft in a village: chimney smoke and steam, cloud seas and drifting clouds, snow, translucent sheets (glass, shades, falling water), and the depth rules that stop faces from flickering. Its attached resources are in [`smoke-and-translucency/`](smoke-and-translucency/) ([README](smoke-and-translucency/README.md)); a plan copies or imports them rather than linking to older plans. Water itself is in [Water](water.md); cloth with holes is in [Cloth on strings](cloth-and-flags.md).
+
+**Use it when** a village has smoke, steam, cloud, snow, glass or any material with `wf_opacity` below 1, and always for the depth checks.
+
+## The standard
+
+1. **Smoke and steam are translucent and light.** A puff is a few spheres or two crossed cards on a material with `wf_opacity` below 1 (0.45 to 0.82 shipped), lighter than the sky behind it at night; it is lit (not prelit) unless it must glow.
+2. **Smoke moves as a function of the clock**, a whole actor at a time: it sways, or it rises, drifts, grows and fades over a period that divides the hour. It shows only with its house (the Houses count) and only at the hours a fire burns, and has a live On/Off setting.
+3. **A cloud sea is translucent layers over a deeper floor, never an opaque disc.** Two or more mist discs below 1 opacity, through which the cliff fades, over an opaque floor that ends the view. An opaque sea may remain as a setting's option, not as the default.
+4. **One translucent face where the thing has one.** A pane of glass, a shade or a sheet is one double-sided face, not two faces or a thin box; layers add up (two at 0.32 read as 0.54).
+5. **No two differently coloured faces share a plane where they overlap**, in any opaque model; **no flat layer lies less than 3 cm over another** it overlaps, across models. Both are checked by test, not by eye.
+6. **Solid models are single-sided**; loose flat faces seen from both sides (cards, flakes, sheets, wings) take `wf_double_sided`.
+7. **Lights and the dial stay lit at night** with `wf_prelit`; smoke and cloud take the light unless the plan says why not.
+
+### What it costs
+
+| What was measured | How | Result |
+|---|---|---|
+| Yule Lads' Cove: 13 smoke actors (39 small spheres) opaque, then at `wf_opacity` 0.45 | Frame counters from the level's cost runs, day and night | Draws **fell** from 113 to 101 by day and 127 to 115 by night: the translucent pass drew the puffs as one batch instead of 13 opaque draws. No new shader program (the general program was already in the frame); triangles unchanged. No cast1 profile was needed. |
+| Gompa: chimney smoke off, then snow off too | cast1, fixed view, live settings, five-second windows | 18.5 to 19.8 FPS, then 19.3 to 19.9, then 18.7 to 20.0: **neither is the limit** (the level was capped by its terraces). |
+| Gompa: original snow (560 flakes, 1 120 triangles, prelit, untextured) against textured cards (160 cards, 320 triangles, 128-pixel image, alpha cutout, double-sided) | cast1, Journey, five-second windows, separate runs | 17.9 to 22.5 FPS against 18.5 to 23.9; the camera positions differed, so **no speed difference is established**. The original was kept for its look. |
+| Gompa: textured snow cards and textured smoke wisps both visible | cast1, post-startup windows | 19.1 to 29.9 FPS; no matched run without them. |
+| Lantern Bridge: double-sided material (14 000 triangles, no back-face culling) against single-sided | cast1, front view held, two runs each | 47.2 against **52.8** FPS (with all three sky layers). With only the needed dome layers too: 56.6 FPS held, 57.1 on the Journey, up from 43.7. |
+| Dutch village: single-sided and only the needed dome layers | cast1, front view held, 45 s runs | 32.6 FPS before, **43.8** after; 44.0 on the Journey. |
+| Condo: glass and shade made translucent (0.12 and 0.32) | cast1, same engine, one 12 s run each after 10 s warm-up | 29.97 FPS both, median 33.37 ms: no change measured at the opening pose. |
+| Shrimp colony, translucent shells | cast1, 126 intervals | Median 83.42 ms (about 12 FPS) with opacity as a uniform, which split batches; **33.37 ms (about 30 FPS)** once opacity travelled in the vertex data. Samples, not a controlled baseline. |
+
+**Not measured, so assumed or open:** the GPU cost of large or overlapping translucent sheets on cast1 (level-building.md warns they add pixel work; a full-screen veil was never profiled); the cost of animating opacity every frame (each change re-bakes the actor's primitives, below); steam, which no village has built (the HOWTO lists it among the effects to spike first); a matched snow comparison.
+
+## How the engine draws it
+
+```mermaid
+flowchart LR
+    A["Blender material<br/>wf_opacity, wf_prelit,<br/>wf_double_sided, wf_alpha_cutout"] --> X["exporter<br/>MATL flags 8 / 4 / 16,<br/>OPAC 16.16 per slot"]
+    X --> L["RenderObject3D<br/>material opacity"]
+    M["director: mailbox 3051<br/>(slot 0 only)"] --> L
+    L --> O{"opacity"}
+    O -->|"1"| P["opaque: drawn at once,<br/>depth written, may be baked"]
+    O -->|"0"| N["skipped"]
+    O -->|"0 to 1"| Q["queued in eye space<br/>(at most 8192 a frame)"]
+    Q --> S["sorted far to near by<br/>triangle centroid, then drawn:<br/>blend on, depth test on,<br/>depth write off"]
+```
+
+From the source (the tests read each of these, so a change fails there first):
+
+- **Opacity is per material slot.** The exporter writes `wf_opacity` as an `OPAC` chunk, one 16.16 value a slot, only when some slot is below 1 ([export_level.py](../../../wftools/wf_blender/export_level.py)). `wf_double_sided` sets material flag 8 (no back-face culling), `wf_prelit` flag 4 (unlit: vertex colours final), `wf_alpha_cutout` flag 16 (zero texels discarded).
+- **Opacity 1 is opaque** and drawn at once with depth writes; static meshes bake only such runs ("translucent runs are never baked", [static_mesh.cc](../../../wfsource/source/gfx/glpipeline/static_mesh.cc)), so translucent triangles are streamed every frame.
+- **Opacity 0 is not drawn at all** (the triangle is dropped before the queue): a zero-opacity material hides faces that must stay for collision, as the condo's door boxes do.
+- **Opacity between** queues the triangle in eye space with its lighting, fog and cutout state; at the end of the camera's pass the queue is **sorted by the triangle's centroid depth**, farthest first, submission order breaking ties, and drawn with source-over blending, the depth test on and **depth writes off** ([backend_factory.cc](../../../wfsource/source/gfx/glpipeline/backend_factory.cc), [backend_modern.cc](../../../wfsource/source/gfx/glpipeline/backend_modern.cc)). The queue holds **8192 triangles and 64 state snapshots**; more is an assertion.
+- **Consequences.** Intersecting or cyclically overlapping translucent triangles can sort wrongly; it is not order-independent transparency. Adjacent compatible triangles batch after sorting, so interleaved materials split batches (the waterfall's draw count, [Water](water.md#what-it-costs)). Coplanar translucent faces do not z-fight (no depth writes) but their order can swap as the camera moves.
+- **Mailbox 3051 (`MATERIAL_OPACITY`) sets the opacity of material slot 0 only** ([actor.cc](../../../wfsource/source/game/actor.cc)). The value is clamped to 0 … 1 and rounded to 1/255; when it changes, the actor's primitive list is re-baked (`ApplyMaterials`, [rendobj3.cc](../../../wfsource/source/gfx/rendobj3.cc)). Reading 3051 returns 0. The sky domes fade with it (HOWTO, "Day and night recipe").
+- **Metal** has the matching blend pipeline but no texture-alpha cutout; the condo plan records no Apple compile or device check of this path.
+
+![The worked example: a chimney whose stack top shares the cap's plane (found by the check) beside the fix; one smoke puff's opacity and rise over its 9 s cycle; stacked opacity for one to four layers; a cloud sea in section](smoke-and-translucency/example-translucency.png)
+
+The [worked example](smoke-and-translucency/example_translucency.py), drawn from the module's own numbers ([example-translucency.json](smoke-and-translucency/example-translucency.json)).
+
+## The recipe
+
+### 1. Chimney smoke
+
+Two shipped forms; pick by the camera's distance and the look:
+
+| | Yule Lads' Cove: puff column | Cloudgate Gompa: crossed cards |
+|---|---|---|
+| Mesh | 3 spheres (7 segments × 5 rings) at heights 0.35, 0.95, 1.7 m, radii 0.24, 0.36, 0.46 m, leaning 0.12 m a metre downwind ([`puff_column`](smoke-and-translucency/translucency.py)) | 2 crossed vertical cards 1.6 × 2.2 m ([`crossed_cards`](smoke-and-translucency/translucency.py)) |
+| Material | Own material `wf_opacity` **0.45**, lit, colour (226, 228, 230) | 128-pixel smoke texture, `wf_alpha_cutout`, `wf_opacity` **0.82**, double-sided |
+| Motion | Tilts about the chimney: a = 0.035 rev × sin(t / 6 + 0.29 i), b = 0.03 rev × cos(t / 4 + 0.13 i) ([`smoke_sway`](smoke-and-translucency/translucency.py)) | Every 9 s (phase 0.31 i): drifts 1.6 m, rises 2.4 m, scales 0.5 to 1.7, opacity 0.75 × ease-in over the first fifth × ease-out over the last 45 % by mailbox 3051 ([`smoke_pose`](smoke-and-translucency/translucency.py)) |
+| Shown | With its house (the house's cell) | Mornings 05:00 to 10:00 and evenings 16:00 to 22:00, when its house is present and **Chimney smoke** is On ([`smoky`](smoke-and-translucency/translucency.py)) |
+
+**Colour.** A mid grey (176, 178, 180) at 0.45 read green-grey over turf and nearly vanished at night; (226, 228, 230) at the same opacity reads as smoke day and night.
+
+**Check the slot.** Gompa's director fades the cards with mailbox 3051, which reaches slot 0 only. Its generator appends the plain `Gompa-cloud` material first and the textured smoke material second, and every card face takes the textured one (`texture_selection.texture_for` maps the smoke's `cloud` faces to `chimney-smoke`), so by the source the fade lands on a slot the cards do not use and they show at a constant 0.82. **This has not been checked in a capture.** A village that fades smoke by mailbox puts the faded material in slot 0 and checks the fade in an engine capture.
+
+### 2. Steam
+
+No village has built steam. Build it as smoke: the same forms, whiter, faster and shorter-lived, translucent and lit; spike its cost on cast1 first (HOWTO, "Spike what is risky first").
+
+### 3. Cloud seas and drifting clouds
+
+[`cloud_sea`](smoke-and-translucency/translucency.py) builds the standard: mist discs (20 sides, 75 m) at the cloud top and 2.5 m below, each **0.42** opacity (together about 0.66), over an opaque floor 6 m under the top. The rock runs down through the layers to below the floor, so it fades into the cloud rather than standing on a plate. Gompa keeps the first release's single opaque disc as the **Cloud sea** setting's second choice (Translucent, the default; Opaque).
+
+Drifting puffs over the sea (Gompa: 3 actors of 7 flat 12-sided puffs each on the `wf_opacity` 0.82 cloud material) sway 4 m along x and 2 m along y on periods of 150 to 220 s. A summit plume (Gompa: 2 actors of 2 ellipsoids) drifts 7 m and rises 1.2 m over 10 s, opacity 0.8 eased in and out by mailbox 3051, scale 0.6 to 2.0.
+
+### 4. Snow
+
+[`snow_group`](smoke-and-translucency/translucency.py) builds a group of flakes, each two crossed upright triangles 0.07 to 0.12 m half-wide and 1.6 times as tall, on a prelit white double-sided material. Gompa: 8 groups × 70 flakes over the whole village, one generator seeded 41. The director moves each **group**, never a flake ([`snow_drop`](smoke-and-translucency/translucency.py)): it falls 40 m from 36 m over 13, 15.5 or 18 s (by group), swaying 3 m on a 17 s period and drifting 8 m downwind each fall. **Snowfall** is the standard weather setting: Winter months (December to February by the local date, the default), On, Off.
+
+Larger textured cards with three soft flecks were tried and rejected on look; the small triangles stay.
+
+### 5. Translucent sheets: glass, shades, falling water
+
+- **One sheet, two-sided**, where the real thing has one surface; keep collision faces in the same actor on a zero-opacity material so actor indices do not move (the condo).
+- **Overlaps add** ([`effective_opacity`](smoke-and-translucency/translucency.py)): stacked real panes may tint more, but a doubled surface or overlapping strips on one pane must not. Shipped values: condo glass 0.12, shade 0.32; Gompa waterfall streaks 0.55, water sheets 0.4.
+- **Texture alpha does not blend.** `wf_opacity` is one value for the whole material; texture alpha only cuts holes, and only with `wf_alpha_cutout` (pure black texels; level-building.md, "Materials and Cast1 performance").
+- **Dimming the whole view** at dusk with translucent veils is in [level-building.md](../../level-building.md#changing-the-look-at-run-time-without-light-control-translucent-veils).
+
+### 6. Coplanar faces and stacked layers
+
+Two failures look alike on the TV:
+
+| Failure | Cause | Fix | Check |
+|---|---|---|---|
+| **Coplanar faces** flicker between their colours as the camera moves | Two faces of different colours in one plane, facing the same way and overlapping (a chimney stack's top in the plane of its cap's top) | End one inside the other (the stack stops half-way up the cap), or omit a face no camera sees | [`zfight.coplanar_overlaps`](smoke-and-translucency/zfight.py) on every opaque model (Yule Lads' Cove's check, unchanged) |
+| **Stacked layers** flicker or show gaps | Two flat layers a centimetre apart, closer than the device separates at 25 m (glints 1 cm over water, a lake 1 cm under a canal, paving 1 cm over its block, a stair landing flush with a terrace) | Lift the upper layer **3 cm or more** (water decals 3 to 4.5 cm, paving 5 cm, doors 5 cm proud of their plinth) | [`zfight.stacked_problems`](smoke-and-translucency/zfight.py) across models, from `upward_faces` |
+
+The coplanar check skips faces pointing straight down (bottoms resting on something) and allows same-coloured pairs (they sample the same atlas tile). The stacked check's 3 cm is **what worked, not a measured threshold**: layers 1 to 2 cm apart flickered on cast1, and every fixed layer stands 3 cm or more apart.
+
+**Run on the shipped villages** (opaque and translucent models alike; translucent layers do not depth-fight, so their pairs are harmless):
+
+| Village | Overlapping coplanar pairs | Largest |
+|---|---|---|
+| Yule Lads' Cove | 54 | each lad's sleeves against his hands, 4 × 31.5 cm²; the jetty, 2 × 30 cm² (known, left as small) |
+| Dutch village | 37 | `Bicycles` (18 pairs, 207 cm² in all), `Coffeeshop` glass against varnish (7 pairs, 179 cm²), one window against its green frame on each of several gables (72 cm²) |
+| Lantern Bridge | 96 | `BackWall` (28 pairs, about 7.9 m²: tile against ridge, white against red and stone), the house rows' tile against ridge (0.11 to 0.23 m² a row), dragon segments, the lions' heads |
+| Cloudgate Gompa | 277 | `Rock`: rock against dark rock, 13 pairs, about 27 m²; the waterfall's streak columns overlap by design (translucent, harmless) |
+
+Whether the opaque pairs flicker on the device **has not been checked**; they are candidates to look at, not confirmed faults.
+
+### 7. The settings
+
+| Setting | Type | What it does | Status |
+|---|---|---|---|
+| **Chimney smoke** | live checkbox, default On | Hides the smoke and stops posing it | Standard for a village with smoke (Gompa) |
+| **Snowfall** | live radio: Winter months / On / Off | Snow by the local date, always, or never | Standard weather shape (HOWTO) |
+| **Cloud sea** | live radio: Translucent / Opaque | Mist layers over a floor, or the old single disc | Gompa; the default must be Translucent |
+
+A device-dependent default (smoke off on cast1 only) is not possible today: the level-settings interface gives the director no device tier, and adding one is an engine change.
+
+## Materials: the four properties
+
+| Property | Exported as | Use it for | Do not |
+|---|---|---|---|
+| `wf_opacity` (0 to 1) | `OPAC` chunk, per slot | smoke, steam, mist, glass, shades, falling water; 0 to hide collision faces | expect texture alpha to blend; put two of them where the thing has one surface |
+| `wf_prelit` | flag 4 | lit windows, lamps, the dial at night, snow, falling water | use it on smoke that must darken at night |
+| `wf_double_sided` | flag 8 | cards, flakes, sheets, wings, cloth: loose flat faces seen from both sides | use it on solid models (single-sided gained 5.6 FPS at Lantern Bridge) |
+| `wf_alpha_cutout` | flag 16 | holes from pure black texels (cloth, smoke wisps) | expect it on Metal; expect soft edges |
+
+The documented export list in level-building.md names `wf_texture_palette`, `wf_prelit`, `wf_alpha_cutout` and `wf_opacity` but not `wf_double_sided`; it describes the `DOUBLE_SIDED` flag only under winding. This table is the reference until that guide says so.
+
+## Verification
+
+1. **Geometry tests** (plain Python, the Linux container): `coplanar_overlaps` returns nothing for every opaque model that matters (houses, chimneys, the dial); `stacked_problems` returns nothing for decals, paving and sills; only the intended models take a translucent material (Yule Lads' Cove's `test_the_smoke_alone_is_translucent` is the pattern); the faded material is slot 0. [`test_translucency.py`](smoke-and-translucency/test_translucency.py) shows each.
+2. **The VM test.** Compare the smoke, snow and cloud poses modulo their periods with `timeline.py` in the real zForth VM.
+3. **The cost, A/B/A on cast1** for each setting (smoke, snow, cloud sea): frame time, draws, triangles, five-second windows; read the draw counters before and after making something translucent.
+4. **Capture checklist** (desktop engine under Xvfb, then cast1): smoke by day, dusk and night against sky and roof; a smoke fade over a whole period; the cloud sea from the held view and the lowest Journey point (the rock fades into it); snow in front of a dark wall and the sky; every chimney top and plinth from a grazing view (no flicker); glass from both sides.
+
+## Pitfalls
+
+- **A stack flush with its cap** (or any part flush with the part on it) flickers; end it inside.
+- **Decals and paving a centimetre up** flicker on the TV at 25 m even when a desktop render looks clean.
+- **The opacity mailbox fades slot 0 only**; a second material is untouched.
+- **Grey smoke at night** reads green over turf and disappears; use a light grey.
+- **An opaque cloud sea** looks like a plate; the standard is translucent layers over a floor.
+- **Two faces for one pane** double its tint: 0.32 becomes 0.54.
+- **More than 8192 translucent triangles a frame** stops the engine at an assertion; count them (a sphere puff of 7 × 5 is about 60 triangles).
+- **Double-sided solid models** cost frame rate for nothing; wind faces outward and keep them single-sided.
+- **Opacity as a per-actor fade every frame** re-bakes that actor's primitives each frame the value changes; its cost is unmeasured.
+
+## Open items
+
+- Whether Gompa's smoke fade reaches its textured cards (by the source it does not).
+- Whether the opaque coplanar pairs listed above flicker on cast1 (Gompa's `Rock`, Lantern Bridge's `BackWall` first).
+- The GPU cost of large translucent sheets and veils on cast1; the cost of a per-frame opacity fade.
+- Steam: no village yet; spike it.
+- A matched snow comparison (original, cards, off) in one build and one camera.
+- `wf_double_sided` and mailbox 3051 in [level-building.md](../../level-building.md).
+- Yule Lads' Cove, Cloudgate Gompa, the Dutch village and Lantern Bridge do not yet call the shared module; the TODO tracks the move.
+
+---
+
+Provenance: the "Chimneys and smoke" and cost sections of the Yule Lads' Cove plan (`docs/plans/2026-12-02-icelandic-cuckoo-village.md`) and `tests/test_iceland_cuckoo_village_faces.py`; the Gompa texture review and 30 fps summary (`docs/plans/2026-12-05-gompa-texture-review-and-flags.md`, `docs/investigations/2026-12-12-gompa-30-fps-and-snow-summary.md`) and the renderer spikes (`docs/investigations/2026-12-06-gompa-renderer-spikes/`); the condo translucency plan (`docs/plans/2026-10-02-condo-translucency.md`); the Lantern Bridge and Dutch village plans' device fixes; level-building.md's material and veil sections; the code is `wflevels/iceland_cuckoo_village` (`scene.py`, `layout.py`, `generate.py`, `materials.py`, `timeline.py`), `wflevels/monastery_village` (`town.py`, `layout.py`, `timeline.py`, `generate.py`, `texture_selection.py`) and the engine files linked above.

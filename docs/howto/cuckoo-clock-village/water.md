@@ -97,6 +97,8 @@ Gompa's waterfall is the pattern, with the numbers it ships ([`streak_layer`](wa
 
 The director moves each layer: `z = −frac(t / period + g / 3) × spacing`, periods **0.9, 1.05 and 1.2 s** for the three streak layers and 1.1 s for the front sheet (phase 0.5). One spacing per period, steady, wrapping behind the brink at the top and inside the spray at the foot. A fade-in and fade-out per layer was tried and read as pulsing; the test asserts no opacity is written.
 
+A smaller, opaque variant: Yule Lads' Cove's waterfall is one actor of 10 rows × 3 white streak quads (0.45 × 0.3 m, a row every 0.75 m) that slides one row a second and wraps by exactly one row, with no translucency at all.
+
 A **fountain** has not been built. Marigold Plaza proposes an opaque stone basin and two or three water sheets "scrolled as a function of the clock"; since the engine cannot scroll UVs, build them as streak layers (a short, curved version of the above), with an opaque lip or bowl edge hiding the wrap, behind a **Fountain** On/Off setting.
 
 ### 5. A surface that moves
@@ -106,6 +108,7 @@ Three ways have been tried:
 | Way | Where | Result |
 |---|---|---|
 | A flat surface; motion only in glints, decals and boats | Dutch village, Lantern Bridge | The standard. Cheap and seam-free. |
+| A flat surface with moving foam lines | Yule Lads' Cove: the sea is one quad; 3 foam-line actors (broken quads 1 to 3.4 m long) slide ±0.45 m across the beach on a 6 s swell, each a third of a swell behind the last, at 6 cm ± 5 cm over the sea | Cheap; reads as surf at the held view. At the bottom of each swell the lines are **1 cm** over the sea, inside the flicker gap; not checked on the device. |
 | A tessellated disc posed by `fish-deform` | Lighthouse: 16 rings × 64 segments, radius 8.2 m; amplitude 0.008, phase accumulated from the frame time (12 s cycle, frame time clamped to 0 … 0.1 s) | A smooth directional swell on the desktop; no cast1 figure. Freezes when **Water motion** is Off. |
 | Rigid bars that heave | Tide Harbour: 36 bars, deeper with distance, overlapping 18 %, two opposite waves (0.11 and 0.07 Hz), amplitude 0.03 to 0.17 m, each nearer bar 1 cm higher so no two share a plane | The Lighthouse plan reports visible bands from rigid water bars; not a standard for a new village. |
 
