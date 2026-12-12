@@ -1,5 +1,8 @@
 | Date | Change |
 |------|--------|
+| [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/2de07dbd0) | Advent: Depth haze checkbox, the camera's fog moved live through FOG_NEAR and FOG_FAR system mailboxes |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/0ed01d30c) | Advent: the camera runs on its own clock so the tour pass pans evenly; More forest candles setting; framerate on by default |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/571b5e34d) | Advent camera: a touch turn is 6 times a key (90 degrees a second), the dolly stays at 3 |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/7d84b379a) | Plan: the faster touch is in the candles APK, installed on cast1 |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/7c40cd64d) | Advent camera: a touch steer is three times as fast as a held key |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/573a149b3) | Plan: the touch-camera build measured on cast1 at 31.3 fps |
@@ -13,6 +16,21 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+2de07dbd0	author	Will Norris
+2de07dbd0	added	6
+2de07dbd0	deleted	0
+2de07dbd0	files	1
+2de07dbd0	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+0ed01d30c	author	Will Norris
+0ed01d30c	added	4
+0ed01d30c	deleted	0
+0ed01d30c	files	1
+0ed01d30c	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+571b5e34d	author	Will Norris
+571b5e34d	added	2
+571b5e34d	deleted	2
+571b5e34d	files	1
+571b5e34d	body	Will, on the Pixel and the tablet: zoom is ok, rotate is too slow with touch.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 7d84b379a	author	Will Norris
 7d84b379a	added	1
 7d84b379a	deleted	1
