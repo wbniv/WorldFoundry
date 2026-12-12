@@ -70,6 +70,7 @@ numbers), and what is assumed to carry over untested. Grep `docs/plans/` and `do
 first (HOWTO, "Assets and care"). Cloth on strings (prayer flags, papel picado, bunting) follows the cloth sub-HOWTO
 (`cuckoo-clock-village/cloth-and-flags.md`) and uses its `cloth/` module; the row says which numbers are assumed
 (its cost table separates measured from assumed).
+Water follows the water sub-HOWTO (`cuckoo-clock-village/water.md`) and its `water/` module; smoke, steam, cloud seas, snow, translucent materials and the coplanar and stacked-face checks follow `cuckoo-clock-village/smoke-and-translucency.md` and its module. The dial (half-of-day cue, label styles, legibility, numerals composited by script) follows `numerals-and-dial.md`; seasonal events (table, windows, statuses, swaps) follow `seasonal-events.md`; day, night and the skydome follow `day-night-and-sky.md` and `wflevels/clock_common/sky_dome.py`. Loading art and load time follow `loading-and-load-time.md` (`loading_art.py`, `load_timeline.py`); cost on cast1 follows `measuring-on-cast1.md` (every effect's live setting is measured A/B/A, each in a filled-in `measurement-log.md`). Each row says which numbers are measured for this village and which are estimates carried over from the sub-HOWTO.
 
 ## World and life
 
@@ -92,7 +93,7 @@ without this section.
    props, effects, the dial and hands, hatch, the animal, each performer, ground, hillside, skydome), its triangle
    estimate, and the texture page it uses.
 2. **Texture pages.** A table: page name, size, tiles or not, UV layout grid, palette, which models use it.
-   Palette comes from the concept art. State the perm page size chosen: 2048 × 2048 (16 MiB) is a default policy, not a cap, and textile-rs can grow it to
+   Palette comes from the concept art. State the perm page size chosen: 2048 × 2048 (16 MiB) is the art budget, not an engine limit (the engine's perm limit is 8192 × 8192), and textile-rs can grow it to
    4096 × 4096. The level is the only thing running, so use all the VRAM that still fits on cast1: say what a bigger
    page would buy and cost, and how the largest page that fits will be found by measurement (HOWTO, "Assets and
    care").
