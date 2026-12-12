@@ -1071,3 +1071,53 @@ Yule Lads' Cove is as fast as stored1 or faster. Gompa's first launch is 48&nbsp
 **cast1 afterwards** (J‑4b5c2691ebd6 against J‑fd1ec61c5242 from before): Clocks Dream selected, `enabled` 1, `activate_on_sleep` 1, `stay_on_while_plugged_in` 0, the same 19-level roster, and every setting identical, `clock` = `iceland_cuckoo_village` and the Numerals field included. cast1 now runs `a2perm1`. It was not installed on the tablet or the Pixel; that waits for Will.
 
 **Every flavor needs a rebuild to get A2.** The change is in the shared engine, so it reaches each app only with a rebuilt native library: the screensaver flavors clocks, aquarium, advent, seahorse, planted, tidespike and lavaspike; the game apps (`android/app`: aquarium, condo, qbert, smb, snowgoons and the rest); and the desktop, macOS and iOS engines. Only Clocks was rebuilt. For the current content the difference is load speed only: no level in the current packs has a standalone mip page, so no level takes the changed upload path.
+
+### Consecutive disk reads without a seek (2026‑12‑12)
+
+Will said go on 2026‑12‑12. This is the TODO item "Allow consecutive disk reads without a redundant seek".
+
+**What changed** (`hal/dfhd.cc`, `hal/diskfile.hp`):
+- `DiskFileHD::ReadBytes` reads whole sectors from the current position. It no longer needs a `SeekRandom` first, and `_hasSeeked` is gone.
+- `SeekRandom` to the current position makes no accessor call, because the handle already stands there after every seek and every whole read.
+- A seek or read that is not whole sectors, a seek the backend refuses, and a read the backend cuts short are all `FatalError`s now, in every build. Before, they were asserts that Release compiles out: a short read near the end of a bundle went on with a half-filled buffer.
+
+**Did anything rely on the rule? No.**
+- **Callers:** every engine caller already seeks before it reads. Nothing reads expecting the old `FatalError("ReadBytes called without a seek")`.
+- **The CD path:** `DiskFileCD` is declared in `diskfile.hp`, but there is no implementation in the tree. `DO_CD_STREAMING` is never defined, and the PlayStation and Windows `dfcd.cc` were deleted in `89446db5f`. That code also shows where the rule came from. The PlayStation `ReadBytes` read with `CdRead` from the last `CdlSetloc`, with a commented `//?Seek( _currentFilePosition ); // TEMP -- check hardware/software`. The Windows one re-seeked to its own position before every read, with the same note. The authors were unsure whether a CD read continues where the last one stopped, and the hard-disk rule kept callers portable to that path.
+- **Backends:** the Android AAsset, POSIX, iOS and macOS accessors all keep one handle position that a read advances, and all return the new position from `SeekAbsolute`, which the new check relies on.
+- **The two test mocks** in `perm_read_test.cc` and `pixelmap_context_loss_gl.cc` modelled the rule; they now model the new contract.
+
+**Tests** (Debug container build, asserts on): `disk_file` (new, `tests/disk_file_test.cc`), `perm_read` and `pixelmap_context_loss` pass. `disk_file` drives the real `DiskFileHD` over an accessor that behaves like the AAsset handle, one position that a read advances, and counts what reaches it:
+- a read after a read, and a read straight after opening, make no seek;
+- a seek to the current position, including `SeekForward`, makes no accessor call;
+- a seek forward and a seek back each make one, and the reads after them return the right bytes;
+- the last sector reads exactly to the end.
+
+In forked children, a seek inside a sector, a negative seek, a partial-sector read, an empty read, a read past the end, and a short read from the backend each stop with `FatalError` (exit 1), or the Debug assertion (exit 255) where one fires first. The real AAsset accessor needs the NDK and a device, so it is covered by the cast1 run below.
+
+**No behaviour change on the desktop.** The Debug desktop engine, run with an `LD_PRELOAD` shim that counts `lseek` and `read` on `cd.iff`, before (A2, `4ba55744e`) and after:
+
+| Level | `lseek` | of which to the current position | backward | `read` | bytes read |
+|---|---:|---:|---:|---:|---:|
+| Clocks L18, Yule Lads' Cove | 14 → **4** | 11 → 1 | 1 → 1 | 12 → 12 | 6&nbsp;329&nbsp;868 → 6&nbsp;329&nbsp;868 |
+| Clocks L16, Cloudgate Gompa | 16 → **6** | 11 → 1 | 2 → 2 | 13 → 13 | 40&nbsp;099&nbsp;340 → 40&nbsp;099&nbsp;340 |
+| 2026‑12‑07 Gompa, one-level | 16 → **6** | 11 → 1 | 2 → 2 | 13 → 13 | 58&nbsp;566&nbsp;156 → 58&nbsp;566&nbsp;156 |
+
+All three load and present a frame before and after. The reads and bytes are identical; only the seeks that moved nothing are gone.
+
+**`Level::Level`'s seek back after an IPLT or DLOG locator stays.** Removing it means reading those payloads after `LoadPermanents`. That reorders the indexed-palette and glyph-catalog setup ahead of the texture uploads, which may depend on the active palette. It costs one 2&nbsp;KB sector re-read with stored bundles, and that is not worth the reordering risk.
+
+**On cast1 (in progress: timing A/B pending).** `screensaver-clocks-release-dfhd1-4ba55744e.apk` (Gradle from a clean worktree at `4ba55744e` plus this change; sha256 `2fe345c9…`) passes `check-screensaver-apk-assets.py clocks`, and the change is in both ABIs. It was installed with `WF_CC_LARGE_APK=87099145 task chromecast:submit WORKFLOW=install` (J‑d440fc1e0c80, then J‑c88cf8b47d2f for the interleaved set). A later check that reused the installed APK by digest (J‑f95352db0997) confirms the build. In eight checks of Yule Lads' Cove and Cloudgate Gompa there was no `Fatal Error` and no `DiskFileHD:` message, and every load presented. Seconds after `loading: start`, against `a2perm1` on the same afternoon:
+
+| Level | Measure | `dfhd1` (11:50, 12:30) | `a2perm1` (08:38, 12:10) |
+|---|---|---|---|
+| Yule Lads' Cove | → `assets=0/7`, first / second launch | 0.050, 0.064 / 0.009, 0.012 | 0.044, 0.063 / 0.013, 0.008 |
+| Yule Lads' Cove | host → presented, second launch | 0.66, 0.49 | 0.49, 0.48 |
+| Cloudgate Gompa | → `assets=0/7`, first / second launch | 0.586, 0.574 / 0.132, 0.224 | 0.566, 0.493 / 0.092, 0.258 |
+| Cloudgate Gompa | counted phase `0/7` → `7/7` | 0.715, 0.725 / 0.813, 0.675 | 0.588, 0.623 / 0.639, 0.621 |
+
+The disk phase (to `assets=0/N`) is the same. Two differences are still open:
+- **The counted phase:** about 0.1&nbsp;s longer on `dfhd1` for Gompa. That phase uploads from memory and makes no disk reads.
+- **The first launch after switching APKs:** longer between the `VIEW` line and the presented frame (0.26 and 0.21&nbsp;s against 0.07–0.09&nbsp;s). That window draws the first frame and makes no disk reads either.
+
+`dfhd1` also carries `be3749333` (Aquarium phone settings, shared Java), which `a2perm1` predates. A pack of `4ba55744e` without this change is being measured on cast1 to attribute the counted-phase difference. cast1's settings are identical before and after (J‑84319c9e7e09, J‑0885ac4b58f7): Clocks Dream selected, `enabled` 1, `activate_on_sleep` 1, `stay_on_while_plugged_in` 0, the 19-level roster, and `clock` = `iceland_cuckoo_village`. Not installed on the tablet or the Pixel.
