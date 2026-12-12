@@ -11,6 +11,25 @@ includes:
 
 tasks:
 
+  village:mockups:
+    desc: "Rebuild a village plan's mockups: task village:mockups -- docs/plans/YYYY-MM-DD-<place>-cuckoo-village (layout check, build_mockups.py, render_pngs.sh)"
+    preconditions:
+      - sh: test -n "{{.CLI_ARGS}}" && test -f "{{.CLI_ARGS}}/build_mockups.py"
+        msg: "usage: task village:mockups -- <plan bundle dir containing layout_data.py and build_mockups.py>"
+    cmds:
+      - python3 {{.CLI_ARGS}}/layout_data.py
+      - python3 {{.CLI_ARGS}}/build_mockups.py
+      - bash docs/howto/cuckoo-clock-village/render_pngs.sh {{.CLI_ARGS}}
+
+  docker:prune:
+    desc: "Free disk safely: show free space, prune unused Docker build cache, show what else Docker holds (images and volumes are listed only; remove those by name after approval)"
+    cmds:
+      - df -h /
+      - docker builder prune -f
+      - docker system df
+      - 'docker volume ls -f dangling=true --format "{{"{{"}}.Name{{"}}"}}"'
+      - df -h /
+
   mipmapping:compare:
     desc: "Run coordinated per-level mipmapping off/on/off comparisons from a prepared APK matrix; save FPS and memory to JSON"
     cmds:
