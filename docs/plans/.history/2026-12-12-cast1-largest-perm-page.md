@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/1b9219330) | cast1 perm page: probe results in the plan; Gompa 4096x3584, 4096x4096, 8192x4096 sustained runs |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/442ef21c1) | cast1 perm page: measurement plan, gl-vram-probe keep/stack passes, first probe run |
 
 <!--history-meta v1
+1b9219330	author	Will Norris
+1b9219330	added	19
+1b9219330	deleted	1
+1b9219330	files	1
+1b9219330	body	600 s coordinator profiles of Cloudgate Gompa cooked in a scratch copy at three perm\npages (J-1e16627ed675, J-836d57ed94fe, J-e911e081dc9c): 29.0 / 29.3 / 28.9 fps,\nGL mtrack 99.6 / 103.6 / 139.7 MB, no kill or fatal in logcat.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 442ef21c1	author	Will Norris
 442ef21c1	added	54
 442ef21c1	deleted	0
