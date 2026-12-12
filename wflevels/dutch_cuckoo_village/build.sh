@@ -21,4 +21,4 @@ bash wftools/wf_blender/build_level_binary.sh dutch_cuckoo_village
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/dutchcuckoovillagesettings.oad \
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/dutch_cuckoo_village/actor-map.json \
     --actor-name DutchCuckooVillageSettings --type DutchCuckooVillageSettings --title "Dutch Cuckoo Village" \
-    --out wflevels/dutch_cuckoo_village/settings-capabilities.json
+    --out android/screensaver/src/clocks/assets/dutch-cuckoo-village-settings.json

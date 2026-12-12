@@ -60,6 +60,9 @@ public final class LevelOverridesTest {
         check(tide != null && "tide-harbour-settings.json".equals(tide.asset()), "tide harbour asset");
         LevelSettingsRegistry.Entry shards = LevelSettingsRegistry.forTank("anamorphic_shards");
         check(shards != null && "anamorphic-shards-settings.json".equals(shards.asset()), "anamorphic shards asset");
+        LevelSettingsRegistry.Entry dutch = LevelSettingsRegistry.forTank("dutch_cuckoo_village");
+        check(dutch != null && "dutch-cuckoo-village-settings.json".equals(dutch.asset()), "dutch asset");
+        check(dutch != null && "dutch-cuckoo-village.".equals(dutch.prefix()), "dutch prefix");
         check(LevelSettingsRegistry.forTank("minute_machine") == null, "a level without settings has no row");
         check(LevelSettingsRegistry.forTank(null) == null, "a null id has no row");
 
@@ -77,6 +80,7 @@ public final class LevelOverridesTest {
         check(LevelSettingsRegistry.forWireId("iceland-cuckoo-village.houses:24") == iceland, "houses routes to iceland");
         check(LevelSettingsRegistry.forWireId("sea-stars.speed:3") == sea, "sea stars routes to sea stars");
         check(LevelSettingsRegistry.forWireId("tide-harbour.krathong-count:5") == tide, "krathong routes to tide");
+        check(LevelSettingsRegistry.forWireId("dutch-cuckoo-village.rain:false") == dutch, "rain routes to dutch");
         for (String other : new String[]{"clock:random", "tank:aquarium", "orientation:landscape",
                 "change_after_minutes:5", "level:tide_harbour", "iceland_cuckoo_village.houses:1", ""}) {
             check(LevelSettingsRegistry.forWireId(other) == null, other + " is not a level setting");

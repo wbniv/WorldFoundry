@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/51e87602b) | Dutch Cuckoo Village: cast1 frame rate with the house textures |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/4aca75613) | Dutch Cuckoo Village: Codex-painted brick, plaster and roof textures on every house |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/b562df337) | Dutch Cuckoo Village: cast1 budget, nothing in the canals, hoists on every tall house |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/d4ff5fe3d) | Dutch deploy note: punctuation |
@@ -11,6 +12,11 @@
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/bb5afed8d) | Plan Dutch Cuckoo Village and its animated canal town |
 
 <!--history-meta v1
+51e87602b	author	Will Norris
+51e87602b	added	1
+51e87602b	deleted	0
+51e87602b	files	1
+51e87602b	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 4aca75613	author	Will Norris
 4aca75613	added	7
 4aca75613	deleted	0

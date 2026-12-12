@@ -13,7 +13,8 @@ engine/wf_game -Lwflevels/dutch_cuckoo_village-standalone.iff -width=1280 -heigh
 
 Journey follows a closed spline above the quay and inland streets. Still holds an elevated
 view across the tulip beds. Hold OK for one second to choose the camera or toggle window
-lights. Both modes use local time. On even hours the loaded barge travels east, and on odd
+lights or rain (Rain Off hides the 90-second shower every ten minutes: the falling rain, the rings on
+the canal and the gutter runoff). Both modes use local time. On even hours the loaded barge travels east, and on odd
 hours it returns west. Sound and general camera collision detection are tracked in [TODO](../../TODO.md).
 
 A polder skydome (`clock_common/sky_dome.py`, from `dutch-panorama-source.png`) crossfades through
@@ -30,7 +31,7 @@ pytest -q tests/test_dutch_cuckoo_village.py
 
 The build samples every camera leg against the Blender town mesh. It checks eye clearance
 and rays through the desktop near plane. The VM check exercises clock jumps, both crossing
-directions, the three solos, the cheese scale, rain, windows and camera settings.
+directions, the three solos, the cheese scale, rain, windows and the camera and Rain settings.
 
 The town geometry and painted material atlas are original procedural assets in `town.py`
 and `materials.py`. The hand, balcony and cuckoo movements share the original village's

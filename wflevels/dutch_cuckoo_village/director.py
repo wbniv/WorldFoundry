@@ -82,6 +82,8 @@ def rainfall_words(ix):
     return out+[' ;']
 
 
+# Every visibility mailbox of the rain: the gutter runoff, the eight ring frames on the canal and the falling flights.
+RAIN_CELLS = (216, *range(217, 217+RING_FRAMES), *range(RAIN_CELL, RAIN_CELL+RAIN_GROUPS))
 SKY_CELLS = (284, 285, 286)     # visibility mailboxes of the night, day and twilight domes
 # Budget probes (generate.py sets them from DUTCH_SKY_ALL and DUTCH_STILL): draw all three domes all the time, as
 # the level first did, and make Still the default camera so runs compare one fixed view.
@@ -116,7 +118,8 @@ def sky_words(ix):
 def script(ix,fields):
     who=ix['DutchCuckooVillageSettings']
     out=forth.common_words()+[': cv-sgn 1 ;']
-    for word,label,default in [('quay-still','Camera motion',STILL_DEFAULT),('quay-lights','Window lights',1)]:
+    for word,label,default in [('quay-still','Camera motion',STILL_DEFAULT),('quay-lights','Window lights',1),
+                               ('quay-wet','Rain',1)]:
         out.append(f': {word} {who} {fields[label]} property@ if else drop {default} then ;')
     out+=forth.hand_words(ix)+forth.clockwork_words(ix)
     out+=camera_words(ix)
@@ -146,10 +149,16 @@ def script(ix,fields):
           ': quay-weather',
           ' cv-mi cv@ 10 cv-mod 60 * cv-sc cv@ + cv-s cv!',
           ' cv-s cv@ 10 / cv-sm 1 cv-s cv@ 80 - 10 / cv-sm - * cv-w cv!',
+          # Rain Off (a live setting, read each tick): no falling rain, no rings on the canal and no runoff. With Rain
+          # On the words run exactly as they did before the setting existed.
+          ' quay-wet if',
           ' cv-s cv@ 120 < if 1 else 0 then 216 cv!',
           ' quay-rain',
           f' cv-sc cv@ cv-frac {RING_FRAMES} * floor cv-i cv!',
           *[f' cv-i cv@ {i} = cv-w cv@ 0 > & if 1 else 0 then {217+i} cv!' for i in range(RING_FRAMES)],
+          ' else',
+          ' ' + ' '.join(f'0 {c} cv!' for c in RAIN_CELLS),
+          ' then',
           f' cv-sc cv@ 2 * cv-frac -.16 * cv-s cv@ 90 - 30 / cv-sm 1.4 * - {ix["Runoff"]} cv-wz',
           f' cv-sc cv@ 12 / cv-sin .13 * {ix["WaterGlints"]} cv-wx',
           ' cv-hr cv@ 60 * cv-mi cv@ + cv-s cv!']

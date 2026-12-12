@@ -251,8 +251,9 @@ hands in both views. At 10:08:00 the minute hand is 48° clockwise from twelve a
 hour hand is 304°. Use device local time even when the viewer lives outside the Netherlands.
 
 Use one level settings object with the standard one-second hold on remote OK. Give it
-**Camera motion** (Journey or Still, default Journey), **Window lights** (default On)
-and the shared global settings. Add **Sound** with the working call path and verify mute,
+**Camera motion** (Journey or Still, default Journey), **Window lights** (default On),
+**Rain** (default On; Off hides the falling rain, the rings on the canal and the runoff, live; added
+2026‑12‑12 so the shower can be measured A/B/A on cast1) and the shared global settings. Add **Sound** with the working call path and verify mute,
 volume and audio focus in the Dream. Retain the existing village lighting schedule for
 the windows. Store choices under the Dutch level ID so choosing a camera here preserves
 the viewer’s preference for the other village.

@@ -23,7 +23,7 @@ def check_director(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, 'timeline', village_vm.tl)
     director = level_modules.load('dutch_cuckoo_village', 'director')
     ix = json.loads((HERE / 'actor-map.json').read_text())['indices']
-    fields = {'Camera motion': 129, 'Window lights': 130}
+    fields = {'Camera motion': 129, 'Window lights': 130, 'Rain': 131}
     vm = village_vm.mm
 
     class Dutch:
@@ -125,6 +125,21 @@ def check_director(tmp_path, monkeypatch):
         host.proc.stdin.write(f'P {ix["DutchCuckooVillageSettings"]} 130 0\n')
         sample(2,2,5)
         assert cell(200)==0
+
+        # Rain (Will, 2026-12-12: an On/Off setting like the other costly effects). Off hides every rain mailbox in the
+        # middle of a shower, live; back On, the shower is exactly where it would have been.
+        def rain_cells():
+            return [cell(c) for c in director.RAIN_CELLS]
+        sample(23,0,10)
+        wet = rain_cells()
+        assert wet[0] == 1 and sum(wet[1:1+director.RING_FRAMES]) == 1 and sum(wet) == 2+len(flights)
+        host.proc.stdin.write(f'P {ix["DutchCuckooVillageSettings"]} 131 0\n')
+        for sec in (10, 10.04, 45, 100):
+            sample(23,0,sec)
+            assert rain_cells() == [0]*len(director.RAIN_CELLS), sec
+        host.proc.stdin.write(f'P {ix["DutchCuckooVillageSettings"]} 131 1\n')
+        sample(23,0,10)
+        assert rain_cells() == wet
 
         # The fry stall keeps Vleminckx's hours (Will, 2026-12-06): shut before 11:00, the doors swing open over 6 s,
         # open all afternoon, shut at 19:00, or at 20:00 on Thursdays; the queue shows only while it is open.

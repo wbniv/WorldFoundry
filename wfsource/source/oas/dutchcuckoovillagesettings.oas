@@ -4,6 +4,7 @@ TYPEHEADER(Dutch Cuckoo Village Settings,DutchCuckooVillageSettings)
     PROPERTY_SHEET_HEADER(Tulpenkade,1)
     TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Tour the town or hold the wide village view")
     TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the windows at dusk")
+    TYPEENTRYINT32(Rain,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A 90-second shower every ten minutes: falling rain, rings on the canal and the gutter runoff")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

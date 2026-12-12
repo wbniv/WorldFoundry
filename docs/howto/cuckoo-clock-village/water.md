@@ -122,7 +122,7 @@ Three ways have been tried:
 | **Water motion** | live checkbox, default On | Freezes the sea; stops glints, wake and boat bob | Lighthouse; standard for a moving sea |
 | **Fountain** | live checkbox, default On | Hides the fountain's water | Proposed (Marigold Plaza) |
 
-The Dutch village's rain (and its rings) has no On/Off setting; a new village with rain gives it one.
+**Rain** (live checkbox, default On) hides the Dutch village's falling rain, rain rings and runoff (added 2026‑12‑12); a new village with rain gives it one.
 
 ## Materials
 
@@ -154,7 +154,7 @@ The Dutch village's rain (and its rings) has no On/Off setting; a new village wi
 - The cast1 cost of glints, reflections, rain rings and boats; of a translucent fountain; of a deformed sea.
 - Whether the waterfall's draw count comes from sorted translucent layers breaking batches (the inference above).
 - A fountain built and measured (Marigold Plaza).
-- Rain On/Off in the Dutch village.
+- The cast1 A/B/A cost of the Dutch village's rain (its Rain setting exists since 2026‑12‑12).
 - The depth precision of cast1 at a given distance: the 1 cm and 3 cm figures are what failed and what worked, not a measured threshold.
 - The Dutch village, Lantern Bridge and Gompa do not yet call the shared module; the TODO tracks the move.
 
