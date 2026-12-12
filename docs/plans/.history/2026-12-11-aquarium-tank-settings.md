@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/c5661e1bd) | Aquarium tank settings plan: filled verification checklist |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7c3d9141c) | TODO: Aquarium phone settings done; cast1 shows saved Population taking effect |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/4e94caa7a) | Aquarium tank settings: seven tanks place their holder; Speed and Population run |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/77dd7e3ae) | Aquarium tank settings: plan and Step 0 (which fields can be wired) |
 
 <!--history-meta v1
+c5661e1bd	author	Will Norris
+c5661e1bd	added	24
+c5661e1bd	deleted	0
+c5661e1bd	files	1
+c5661e1bd	body	Restore jobs marked completed; checklist from the shared plan template\nwith tests rerun, baseline failures named, and what was not verified.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 7c3d9141c	author	Will Norris
 7c3d9141c	added	16
 7c3d9141c	deleted	1

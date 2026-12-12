@@ -179,7 +179,7 @@ Filled in 2026‑12‑12, from the shared plan template's checklist.
 - [x] ~~**Docs.**~~ The HOWTO's settings table ([combine levels, chooser and screensaver launch](../howto/combine-levels-chooser-and-screensaver-launch.md)) lists each tank's holder and fields (`be3749333`).
 - [x] ~~**TODO.**~~ "Phone settings assets for the levels that have a type" is in Done with this plan's link, and the launcher-shell item's Aquarium `LEVEL` extra is struck through (`7c3d9141c`). The coordinator item "`screensaver-setting-set` can write only the selected Dream's settings" is in `~/chromecast-coordinator/TODO.md`.
 - [x] ~~**Commits.**~~ `4e94caa7a`, `629791fbe`, `be3749333` and `7c3d9141c` are pushed to `2026-new-level`. Files with other people's changes were committed with the blob method, after checking `git diff --cached`.
-- [ ] **Cleanup.** The agent worktree and its local branch are removed. `origin/aquarium-tank-settings` (`42f43e40c`, superseded WIP) is still there, waiting for Will's approval to delete it.
+- [x] ~~**Cleanup.**~~ The agent worktree and its local branch are removed. `origin/aquarium-tank-settings` (`42f43e40c`, superseded WIP) was deleted 2026‑12‑12 by the coordinating session with `git push origin --delete aquarium-tank-settings`. Will had said "delete if not needed", and every file the branch added is on `2026-new-level` in a later form. `git ls-remote --heads origin aquarium-tank-settings` prints nothing.
 
 **Not verified:**
 
