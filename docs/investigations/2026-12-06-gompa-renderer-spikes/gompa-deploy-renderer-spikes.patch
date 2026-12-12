@@ -1,0 +1,478 @@
+diff --git a/wfsource/source/game/game.cc b/wfsource/source/game/game.cc
+index e252a88e9..9a7e9ca15 100644
+--- a/wfsource/source/game/game.cc
++++ b/wfsource/source/game/game.cc
+@@ -74,6 +74,10 @@ const WFLevelRotationHooks* rotationHooks = nullptr;
+ WFLevelRotationClock rotationClock;
+ }
+ 
++#if defined(__ANDROID__)
++extern bool wf_gompa_mipmap_spike;
++#endif
++
+ void WFSetLevelRotationHooks(const WFLevelRotationHooks* hooks) { rotationHooks = hooks; }
+ int WFLevelRotationSeconds() { return rotationHooks ? rotationHooks->intervalSeconds : 0; }
+ double WFLevelRotationElapsed() { return rotationHooks ? rotationClock.elapsed() : 0; }
+@@ -716,6 +720,12 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
+ #endif
+ 		_curLevel->update(_deltaTime);
+ 	}
++#if defined(__ANDROID__)
++    const bool mipmapTest = _curLevel->GetMailboxes().ReadMailbox(235).WholePart() != 0;
++    if (mipmapTest != wf_gompa_mipmap_spike)
++        std::fprintf(stderr, "GOMPA_MIPMAP_TEST %s\n", mipmapTest ? "on" : "off");
++    wf_gompa_mipmap_spike = mipmapTest;
++#endif
+ 	DBSTREAM2( cflow << "WFGame::update: render scene" << std::endl; )
+ 
+ 	if(_curLevel->camera() && _curLevel->camera()->ValidView())
+diff --git a/wfsource/source/game/runtime_profile.hp b/wfsource/source/game/runtime_profile.hp
+index 5005c925c..04d6a677f 100644
+--- a/wfsource/source/game/runtime_profile.hp
++++ b/wfsource/source/game/runtime_profile.hp
+@@ -9,7 +9,10 @@
+ #include <ctime>
+ #include <vector>
+ namespace wf_profile {
+-enum Section { Update, Actors, Director, Render, School, Pose, Animation, Total, Count };
++// Keep the existing section indices and total unchanged. The additional scopes
++// are inclusive and run after level.cc closes the update/render scopes.
++enum Section { Update, Actors, Director, Render, School, Pose, Animation, Total,
++    PageFlipCPU, PageFlipWall, FinalFlushCPU, FinalFlushWall, SwapCPU, SwapWall, Count };
+ // Per-frame counters, indexed by wf_profile::count(k,n). The first six keep
+ // their numeric values (existing callers pass literals; existing log parsers
+ // read the names in this order), so new counters are only ever appended.
+@@ -80,6 +83,30 @@ inline void count(int k,unsigned long n=1) { if(state().enabled && k>=0 && k<Cou
+ inline void begin(int k) { if(state().enabled && k>=0 && k<Count) state().started[k]=cpu_ms(); }
+ inline void end(int k) { if(state().enabled && k>=0 && k<Count) state().frame[k]+=cpu_ms()-state().started[k]; }
+ struct Scope { int k; explicit Scope(int section):k(section){begin(k);} ~Scope(){end(k);} };
++// PageFlip runs after end_frame. Attach these measurements to that already
++// closed frame before the next begin_frame folds it into the five-second
++// window. PageFlip is also used when no level frame is pending (e.g. startup),
++// in which case it must not manufacture a sample. The wall and CPU scopes are
++// inclusive: PageFlip includes the final flush and swap; do not add them.
++struct PostFrameScope {
++    int cpu, wall;
++    bool active;
++    double cpu_start;
++    std::chrono::steady_clock::time_point wall_start;
++    PostFrameScope(int cpu_section, int wall_section)
++        : cpu(cpu_section), wall(wall_section), active(enabled() && state().pending), cpu_start(0) {
++        if (active) { wall_start = std::chrono::steady_clock::now(); cpu_start = cpu_ms(); }
++    }
++    ~PostFrameScope() {
++        if (active && state().enabled && state().pending) {
++            const double cpu_elapsed = cpu_ms() - cpu_start;
++            const double wall_elapsed = std::chrono::duration<double, std::milli>(
++                std::chrono::steady_clock::now() - wall_start).count();
++            state().closed[cpu] += cpu_elapsed;
++            state().closed[wall] += wall_elapsed;
++        }
++    }
++};
+ // Closes the frame's sections. Its counters are folded later, by fold_frame,
+ // so a count that arrives before the next frame begins (the backend's final
+ // flush) belongs to this frame. When no begin_frame came between (the level is
+@@ -89,6 +116,9 @@ inline void end_frame() {
+     fold_frame();
+     s.frame[Total]=s.frame[Update]+s.frame[Render];
+     s.closed=s.frame; s.pending=true;
++    // A modal settings screen can render repeatedly without update() calling
++    // begin_frame(). Each closed sample must start the next render at zero.
++    s.frame.fill(0);
+ }
+ // Adds the closed frame to the window and prints the window every 5 s.
+ inline void fold_frame() {
+@@ -101,12 +131,14 @@ inline void fold_frame() {
+     fprintf(stderr,"frame-window: start-ns=%lld end-ns=%lld\n",
+         (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(s.last.time_since_epoch()).count(),
+         (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count());
+-    const char* names[]={"update","actors","director","render","school","pose","animation","total"};
++    const char* names[]={"update","actors","director","render","school","pose","animation","total",
++        "pageflip-cpu","pageflip-wall","final-flush-cpu","final-flush-wall","swap-cpu","swap-wall"};
+     for(int k=0;k<Count;k++) {
+         std::vector<double> values; double sum=0;
+         for(const auto& f:s.frames){ values.push_back(f[k]); sum+=f[k]; }
+         std::sort(values.begin(),values.end());
+-        fprintf(stderr,"frame-profile: %s frames=%zu mean=%.4f p50=%.4f p95=%.4f max=%.4f cpu-ms\n",names[k],values.size(),sum/values.size(),values[values.size()/2],values[(values.size()-1)*95/100],values.back());
++        const bool wall = k == PageFlipWall || k == FinalFlushWall || k == SwapWall;
++        fprintf(stderr,"frame-profile: %s frames=%zu mean=%.4f p50=%.4f p95=%.4f max=%.4f %s\n",names[k],values.size(),sum/values.size(),values[values.size()/2],values[(values.size()-1)*95/100],values.back(),wall ? "wall-ms" : "cpu-ms");
+     }
+     const char* counterNames[CounterCount]={"level-objects","render-actors","draws","triangles","actor-mailbox-writes","fish-deformations",
+         "uploads","upload-bytes","faces-submitted","faces-culled",
+diff --git a/wfsource/source/gfx/gl/display.cc b/wfsource/source/gfx/gl/display.cc
+old mode 100755
+new mode 100644
+index 14c498431..17fdaaf2e
+--- a/wfsource/source/gfx/gl/display.cc
++++ b/wfsource/source/gfx/gl/display.cc
+@@ -5,6 +5,7 @@
+ #include <game/plant_ui.h>
+ #include <game/runtime_property_ui.h>
+ #include <game/level_menu.h>
++#include <game/runtime_profile.hp>
+ //=============================================================================
+ // gfx/gl/display.cc: display hardware abstraction class, windows openGL specific code
+ // Copyright ( c ) 1997,1998,1999,2000,2001,2002 World Foundry Group  
+@@ -1201,6 +1202,7 @@ CaptureFrame(int xSize, int ySize, int liveW, int liveH)
+ Scalar
+ Display::PageFlip()
+ {
++    wf_profile::PostFrameScope pageProfile(wf_profile::PageFlipCPU, wf_profile::PageFlipWall);
+ #if 0
+ 
+     // event_loop( dpy );
+@@ -1303,7 +1305,8 @@ Display::PageFlip()
+ #endif // 0
+ 
+ 
+-    RendererBackendGet().EndFrame();
++    { wf_profile::PostFrameScope flushProfile(wf_profile::FinalFlushCPU, wf_profile::FinalFlushWall);
++      RendererBackendGet().EndFrame(); }
+     if((planted::state().active||wfprops::host().modal) && levelmenu::Drawer()){int w=0,h=0;GetSurfaceSize(w,h);std::vector<PhonepadRect> rects;std::vector<bitmaptext::Quad> glyphs;planted::buildUI(w,h,rects,&glyphs);levelmenu::Drawer()(rects.data(),int(rects.size()),w,h);wfui::Draw(glyphs,w,h);}
+ 
+ 
+@@ -1334,14 +1337,16 @@ Display::PageFlip()
+ #endif
+ 
+ #if defined(__ANDROID__)
+-    {wflifetime::Scope driver(0);AndroidSwapBuffers();}
++    {wf_profile::PostFrameScope swapProfile(wf_profile::SwapCPU, wf_profile::SwapWall);
++     wflifetime::Scope driver(0);AndroidSwapBuffers();}
+     AssertGLOK();
+ #elif defined(__EMSCRIPTEN__)
+     // No explicit swap on WebGL: the browser composites the canvas when the
+     // frame yields to the event loop (ASYNCIFY emscripten_sleep in StepFrame /
+     // the v2 main-loop callback return). glFlush() above is sufficient.
+ #elif defined(__LINUX__)
+-    {wflifetime::Scope driver(0);glXSwapBuffers(halDisplay.mainDisplay, halDisplay.win);}
++    {wf_profile::PostFrameScope swapProfile(wf_profile::SwapCPU, wf_profile::SwapWall);
++     wflifetime::Scope driver(0);glXSwapBuffers(halDisplay.mainDisplay, halDisplay.win);}
+     AssertGLOK();
+          // glFinish();
+ #else
+diff --git a/wfsource/source/gfx/glpipeline/backend_factory.cc b/wfsource/source/gfx/glpipeline/backend_factory.cc
+index 02393a6cb..36cb515e1 100644
+--- a/wfsource/source/gfx/glpipeline/backend_factory.cc
++++ b/wfsource/source/gfx/glpipeline/backend_factory.cc
+@@ -36,7 +36,9 @@ class CompositingBackend : public RendererBackend
+         float ambient[3];
+         float light[RB_MAX_LIGHTS][6];
+         float fog[5];
+-        int32 lighting, fogEnabled, cutout, textureModulation, indexedPalette, paletteEnabled;
++        int32 lighting, fogEnabled, cutout, textureModulation, indexedPalette, atlasRepeat;
++        float repeatRect[4];
++        int32 paletteEnabled;
+         unsigned paletteDark, paletteLight;
+     };
+     struct Triangle {
+@@ -89,6 +91,7 @@ class CompositingBackend : public RendererBackend
+         _backend.SetAlphaCutout(state.cutout != 0);
+         _backend.SetTextureModulation(state.textureModulation != 0);
+         _backend.SetIndexedPalette(state.indexedPalette != 0);
++        _backend.SetAtlasRepeat(state.atlasRepeat != 0, state.repeatRect);
+         _backend.SetTexturePalette(state.paletteEnabled!=0,state.paletteDark,state.paletteLight);
+     }
+     static int Compare(const void* a, const void* b)
+@@ -168,6 +171,8 @@ public:
+     { _state.paletteEnabled=e; _state.paletteDark=d; _state.paletteLight=l; _backend.SetTexturePalette(e,d,l); }
+     void SetIndexedPalette(bool e) override
+     { _state.indexedPalette=e; _backend.SetIndexedPalette(e); }
++    void SetAtlasRepeat(bool e, const float* rect) override
++    { _state.atlasRepeat=e; for(int i=0;i<4;++i) _state.repeatRect[i]=e ? rect[i] : 0; _backend.SetAtlasRepeat(e,rect); }
+     void SetOpacity(float opacity) override
+     { assert(opacity >= 0 && opacity <= 1); _opacity=opacity; }
+     void DrawTriangle(const RBVertex& a,const RBVertex& b,const RBVertex& c,
+diff --git a/wfsource/source/gfx/glpipeline/backend_modern.cc b/wfsource/source/gfx/glpipeline/backend_modern.cc
+index ce38f7f4a..4fa959c88 100644
+--- a/wfsource/source/gfx/glpipeline/backend_modern.cc
++++ b/wfsource/source/gfx/glpipeline/backend_modern.cc
+@@ -48,6 +48,12 @@
+ #include <cstring>
+ #include <string>
+ #include <vector>
++#include <unordered_map>
++
++#if defined(__ANDROID__)
++// Temporary Cloudgate diagnostic: driven by its live level setting.
++bool wf_gompa_mipmap_spike = false;
++#endif
+ 
+ #include <wf_lifetime_gl.hpp>
+ 
+@@ -79,6 +85,7 @@ static const char* kVS =
+     "layout(location=6) in vec3 a_palette_light;\n"
+     "out vec3  v_color;\n"
+     "out vec2  v_uv;\n"
++    "out vec2  v_repeat_uv;\n"
+     "out vec3  v_lit;\n"
+     "out float v_fog_factor;\n"
+     "out float v_opacity;\n"
+@@ -88,6 +95,7 @@ static const char* kVS =
+     "uniform mat4 u_mv;\n"
+     "uniform int  u_lighting;\n"
+     "uniform int  u_static_compact;\n"
++    "uniform int  u_atlas_repeat;\n"
+     "uniform vec3 u_ambient;\n"
+     "uniform vec3 u_light_dir[3];\n"
+     "uniform vec3 u_light_color[3];\n"
+@@ -109,6 +117,20 @@ static const char* kVS =
+     "    gl_Position = u_mvp * vec4(a_pos, 1.0);\n"
+     "    v_color = u_static_compact != 0 ? a_color.rgb * (a_color.a < 0.5 ? (255.0 / 256.0) : 1.0) : a_color.rgb;\n"
+     "    v_uv = a_uv;\n"
++    // The experiment uses object-space metres, as the level's original UV
++    // generator does. Compact static normals must be decoded first.
++    "    v_repeat_uv = vec2(0.0);\n"
++    "    if (u_atlas_repeat != 0) {\n"
++    "    vec3 repeatNormal = a_normal;\n"
++    "    if (u_static_compact != 0) {\n"
++    "        vec2 e = a_normal.xy; vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));\n"
++    "        if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * sign(n.xy); repeatNormal = n;\n"
++    "    }\n"
++    "    vec3 an = abs(repeatNormal);\n"
++    // Match the exporter's stable sort: project onto the two axes with the
++    // smallest absolute normal components; later axes lose ties.
++    "    v_repeat_uv = (an.z >= an.x && an.z >= an.y ? a_pos.xy : (an.y >= an.x ? a_pos.xz : a_pos.yz)) * 0.25;\n"
++    "    }\n"
+     "    v_opacity = a_opacity;\n"
+     "    v_palette_dark = a_palette_dark;\n"
+     "    v_palette_light = a_palette_light;\n"
+@@ -160,6 +182,9 @@ static const char* kVS =
+ static const char* kFS =
+     "in vec3  v_color;\n"
+     "in vec2  v_uv;\n"
++    "in vec2  v_repeat_uv;\n"
++    "uniform int u_atlas_repeat;\n"
++    "uniform vec4 u_repeat_rect;\n"
+     "in vec3  v_lit;\n"
+     "in float v_fog_factor;\n"
+     "in float v_opacity;\n"
+@@ -212,7 +237,10 @@ static const char* kFS =
+     "    vec4 c = vec4(v_color * WF_LIT, 1.0);\n"
+     "    if (WF_TEX_MODE != 0) {\n"
+     "        float is_white = step(0.99, min(v_color.r, min(v_color.g, v_color.b)));\n"
+-    "        vec4 texel = texture(u_tex, v_uv);\n"
++    "        vec2 repeat_uv = fract(v_repeat_uv);\n"
++    "        repeat_uv.y = 1.0 - repeat_uv.y;\n"
++    "        vec2 sample_uv = u_atlas_repeat != 0 ? u_repeat_rect.xy + repeat_uv * u_repeat_rect.zw : v_uv;\n"
++    "        vec4 texel = texture(u_tex, sample_uv);\n"
+     "        if (u_indexed != 0) {\n"
+     "            ivec2 dims = textureSize(u_tex, 0);\n"
+     "            ivec2 p = clamp(ivec2(floor(v_uv * vec2(dims))), ivec2(0), dims - 1);\n"
+@@ -551,6 +579,12 @@ public:
+         if (_indexedPaletteEnabled != enabled) Flush();
+         _indexedPaletteEnabled = enabled;
+     }
++    void SetAtlasRepeat(bool enabled, const float* rect) override
++    {
++        if (_atlasRepeat == enabled && (!enabled || std::memcmp(_repeatRect, rect, sizeof(_repeatRect)) == 0)) return;
++        Flush(); _atlasRepeat = enabled;
++        if (enabled) std::memcpy(_repeatRect, rect, sizeof(_repeatRect));
++    }
+     void SetOpacity(float opacity) override
+     {
+         if (_opacity == opacity) return;
+@@ -858,6 +892,10 @@ public:
+         glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height,
+                      0, externalFormat, GL_UNSIGNED_BYTE, pixels);
+ 
++#if defined(__ANDROID__)
++        if (width == 4096 && height == 4096) _mipAtlasDirty[name] = true;
++#endif
++
+         return (RBTextureHandle)(uintptr_t)name;
+     }
+ 
+@@ -866,6 +904,9 @@ public:
+         if (!handle)
+             return;
+         GLuint name = (GLuint)(uintptr_t)handle;
++#if defined(__ANDROID__)
++        _mipAtlasDirty.erase(name);
++#endif
+         glDeleteTextures(1, &name);
+     }
+ 
+@@ -884,6 +925,10 @@ public:
+         // resolved before upload; flipping only updates moves the fire field.
+         glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, width, height,
+                         GL_RGBA, GL_UNSIGNED_BYTE, pixels);
++#if defined(__ANDROID__)
++        auto dirty = _mipAtlasDirty.find((GLuint)(uintptr_t)handle);
++        if (dirty != _mipAtlasDirty.end()) dirty->second = true;
++#endif
+         const GLenum error = glGetError();
+         glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
+         glBindTexture(GL_TEXTURE_2D, (GLuint)binding);
+@@ -1188,6 +1233,9 @@ public:
+     }
+ 
+ private:
++#if defined(__ANDROID__)
++    std::unordered_map<GLuint, bool> _mipAtlasDirty;
++#endif
+     bool   _inited   = false;
+     GLuint _vao      = 0;
+     GLuint _vbo      = 0;
+@@ -1196,6 +1244,7 @@ private:
+     {
+         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
+         GLint indexed=-1, indexPalette=-1;
++        GLint atlasRepeat=-1, repeatRect=-1;
+         GLint lighting=-1, compact=-1, ambient=-1, lightDir=-1, lightColor=-1;
+         GLint fog=-1, fogColor=-1, fogStart=-1, fogEnd=-1;
+         GLint eyeToWorld=-1, absorb=-1, toonBands=-1, caustic=-1;   // WF_STYLE only
+@@ -1217,6 +1266,8 @@ private:
+     unsigned char _batchPaletteKinds = 0;
+     bool _customProgram = false;
+     bool _indexedPaletteEnabled = false;
++    bool _atlasRepeat = false;
++    float _repeatRect[4] = {};
+     GLuint _indexedPaletteTexture = 0;
+     std::uint64_t _indexedPaletteRevision = 0;
+     bool _paletteEnabled=false; unsigned _paletteDark=0,_paletteLight=0xffffff;
+@@ -1287,6 +1338,8 @@ private:
+         uniforms.tex        = glGetUniformLocation(program, "u_tex");
+         uniforms.indexed    = glGetUniformLocation(program, "u_indexed");
+         uniforms.indexPalette = glGetUniformLocation(program, "u_index_palette");
++        uniforms.atlasRepeat = glGetUniformLocation(program, "u_atlas_repeat");
++        uniforms.repeatRect = glGetUniformLocation(program, "u_repeat_rect");
+         uniforms.useTex     = glGetUniformLocation(program, "u_use_tex");
+         uniforms.alphaCutout = glGetUniformLocation(program, "u_alpha_cutout");
+         uniforms.lighting   = glGetUniformLocation(program, "u_lighting");
+@@ -1477,6 +1530,8 @@ private:
+         }
+         glUniformMatrix4fv(uniforms.mvp, 1, GL_FALSE, _mvp);
+         glUniformMatrix4fv(uniforms.mv,  1, GL_FALSE, _mv);
++        glUniform1i(uniforms.atlasRepeat, _atlasRepeat ? 1 : 0);
++        glUniform4fv(uniforms.repeatRect, 1, _repeatRect);
+         // A prelit batch is unlit by definition: its vertex colors are final.
+         glUniform1i(uniforms.lighting, (_lightingEnabled && !_curPrelit) ? 1 : 0);
+         glUniform1i(uniforms.compact, compactDraw ? 1 : 0);
+@@ -1525,6 +1580,21 @@ private:
+             }
+             glActiveTexture(GL_TEXTURE0);
+             _curTexture->SetGLTexture();
++#if defined(__ANDROID__)
++            GLint boundAtlas = 0;
++            glGetIntegerv(GL_TEXTURE_BINDING_2D, &boundAtlas);
++            auto atlas = _mipAtlasDirty.find((GLuint)boundAtlas);
++            if (atlas != _mipAtlasDirty.end()) {
++                const bool mip = wf_gompa_mipmap_spike && !_indexedPaletteEnabled;
++                if (mip && atlas->second) {
++                    glGenerateMipmap(GL_TEXTURE_2D);
++                    std::fprintf(stderr, "GOMPA_MIPMAP_GENERATED gl-error=%u\n", (unsigned)glGetError());
++                    atlas->second = false;
++                }
++                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
++                                mip ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR);
++            }
++#endif
+             glUniform1i(uniforms.tex, 0);
+             glUniform1i(uniforms.useTex, _modulateTexture ? 3 : 1);
+             glUniform1i(uniforms.alphaCutout, _alphaCutout ? 1 : 0);
+diff --git a/wfsource/source/gfx/glpipeline/rendobj3.cc b/wfsource/source/gfx/glpipeline/rendobj3.cc
+index 0c12fedad..c905671a2 100644
+--- a/wfsource/source/gfx/glpipeline/rendobj3.cc
++++ b/wfsource/source/gfx/glpipeline/rendobj3.cc
+@@ -94,6 +94,8 @@ RenderObject3D::StreamFaces(int firstFace, int endFace)
+ 		RendererBackendGet().SetAlphaCutout(globalRendererVariables.currentRenderMaterial->IsAlphaCutout());
+         RendererBackendGet().SetTextureModulation((globalRendererVariables.currentRenderMaterial->GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
+         const Material& mat=*globalRendererVariables.currentRenderMaterial;
++        float repeatRect[4] = {}; const bool repeat = mat.AtlasRepeatRect(repeatRect);
++        RendererBackendGet().SetAtlasRepeat(repeat, repeatRect);
+         RendererBackendGet().SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE)!=0, mat.PaletteDark(),mat.PaletteLight());
+         RendererBackendGet().SetIndexedPalette((mat.GetMaterialFlags() & Material::TEXTURE_INDEXED)!=0);
+ 		renderer = globalRendererVariables.currentRenderMaterial->Get3DRenderer();
+@@ -118,6 +120,7 @@ RenderObject3D::StreamFaces(int firstFace, int endFace)
+ 		}
+ 	}
+ 	RendererBackendGet().SetIndexedPalette(false);
++    RendererBackendGet().SetAtlasRepeat(false, nullptr);
+ }
+ 
+ //============================================================================
+diff --git a/wfsource/source/gfx/glpipeline/static_mesh.cc b/wfsource/source/gfx/glpipeline/static_mesh.cc
+index a6eefd4a5..3cde9fd32 100644
+--- a/wfsource/source/gfx/glpipeline/static_mesh.cc
++++ b/wfsource/source/gfx/glpipeline/static_mesh.cc
+@@ -993,6 +993,8 @@ RenderObject3D::RenderStatic(const Matrix34& position)
+ 		// The state calls StreamFaces makes at the start of a material run.
+ 		const Material& mat = _materialList[g.materialIndex];
+ 		mat.Validate();
++        float repeatRect[4] = {}; const bool repeat = mat.AtlasRepeatRect(repeatRect);
++        backend.SetAtlasRepeat(repeat, repeatRect);
+ 		backend.SetAlphaCutout(mat.IsAlphaCutout());
+ 		backend.SetTextureModulation((mat.GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
+ 		backend.SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE) != 0, mat.PaletteDark(), mat.PaletteLight());
+diff --git a/wfsource/source/gfx/material.cc b/wfsource/source/gfx/material.cc
+old mode 100755
+new mode 100644
+index 44e164efd..2c9f80c4e
+--- a/wfsource/source/gfx/material.cc
++++ b/wfsource/source/gfx/material.cc
+@@ -30,6 +30,21 @@
+ #include <gfx/rendobj3.hp>
+ #include <gfx/vmem.hp>      // VideoMemory::VRAMTransient{Width,Height} for the UV page bound
+ 
++bool Material::AtlasRepeatRect(float rect[4]) const
++{
++    if (!(_materialFlags & TEXTURE_ATLAS_REPEAT) || !_texturePixelMap) return false;
++    const float w = float(_texturePixelMap->GetBaseXSize());
++    const float h = float(_texturePixelMap->GetBaseYSize());
++    rect[0] = float(_texture.u) / w; rect[1] = float(_texture.v) / h;
++    rect[2] = float(_texture.w - 1) / w; rect[3] = float(_texture.h - 1) / h;
++    static int repeatDiagnostics = 0;
++    if (repeatDiagnostics++ < 8)
++        fprintf(stderr, "atlas-repeat-spike: %s atlas=%dx%d tile=%d,%d,%d,%d rect=%.5f,%.5f,%.5f,%.5f\n",
++            _texture.szTextureName, int(w), int(h), int(_texture.u), int(_texture.v),
++            int(_texture.w), int(_texture.h), rect[0], rect[1], rect[2], rect[3]);
++    return true;
++}
++
+ bool Material::UpdateTextureRGBA8(int x, int y, int width, int height,
+                                   const unsigned char* pixels) const
+ {
+diff --git a/wfsource/source/gfx/material.hp b/wfsource/source/gfx/material.hp
+old mode 100755
+new mode 100644
+index 16567a8eb..34face820
+--- a/wfsource/source/gfx/material.hp
++++ b/wfsource/source/gfx/material.hp
+@@ -100,6 +100,7 @@ public:
+     unsigned PaletteDark() const { return _paletteDark; }
+     unsigned PaletteLight() const { return _paletteLight; }
+     bool UpdateTextureRGBA8(int x, int y, int width, int height, const unsigned char* pixels) const;
++    bool AtlasRepeatRect(float rect[4]) const;
+ 
+ 	inline int32 GetMaterialFlags() const;
+ 	int32 SetMaterialFlags(int32 materialType);
+@@ -131,6 +132,7 @@ public:
+         TEXTURE_PALETTE = 64, // Shared grayscale sample maps between two per-instance colors.
+         TEXTURE_MODULATE = 32, // Explicit albedo × vertex shading; legacy replacement remains default.
+         TEXTURE_INDEXED = 128, // Immutable encoded indices resolved through the level's palette table.
++        TEXTURE_ATLAS_REPEAT = 2048, // Experimental object-space repeat within a packed tile.
+ 
+ 		POLYGON_TYPE_FLAGS	= GOURAUD_SHADED | TEXTURE_MAPPED,
+ 
+@@ -148,7 +150,7 @@ public:
+ 		TEXTURE_TRANSLUCENCY_ONE_BACK_QUARTER_PRIMITIVE = 4<< 8|TEXTURE_TRANSLUCENCY_ON,
+ 		// bit 10 indicates on/off, bits 8-9 indicate rate
+ 
+-		MATERIAL_FLAGS_MASK=TEXTURE_INDEXED|TEXTURE_PALETTE|TEXTURE_MODULATE|DOUBLE_SIDED|ALPHA_CUTOUT|RENDERER_SELECTION_MASK|TEXTURE_TRANSLUCENCY_HALF_BACK_HALF_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_NEGATIVE_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_QUARTER_PRIMITIVE
++		MATERIAL_FLAGS_MASK=TEXTURE_ATLAS_REPEAT|TEXTURE_INDEXED|TEXTURE_PALETTE|TEXTURE_MODULATE|DOUBLE_SIDED|ALPHA_CUTOUT|RENDERER_SELECTION_MASK|TEXTURE_TRANSLUCENCY_HALF_BACK_HALF_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_NEGATIVE_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_QUARTER_PRIMITIVE
+ 	};
+ 
+ #if DO_IOSTREAMS
+diff --git a/wfsource/source/gfx/renderer_backend.hp b/wfsource/source/gfx/renderer_backend.hp
+index 565115184..7e701f996 100644
+--- a/wfsource/source/gfx/renderer_backend.hp
++++ b/wfsource/source/gfx/renderer_backend.hp
+@@ -149,6 +149,7 @@ public:
+     // A material's atlas image encodes immutable indices; the active level
+     // supplies the 256-entry color table separately.
+     virtual void SetIndexedPalette(bool /*enabled*/) {}
++    virtual void SetAtlasRepeat(bool /*enabled*/, const float* /*rect*/) {}
+ 
+     // Explicit opt-in material opacity. Legacy materials remain opaque.
+     virtual void SetOpacity(float /*opacity*/) {}
