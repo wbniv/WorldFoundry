@@ -508,7 +508,7 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 8. ~~**No cemetery** in the village (proposed)?~~ **Decided: no cemetery.**
 9. **Which seasonal events** to build, from the candidate table?
 10. ~~**Sound:** commission original audio, or leave it Off?~~ **Moved to TODO** (Will, 2026‑12‑12): sound is one decision for all screensaver levels, tracked as its own item; the village's Sound setting stays Off until it lands.
-11. **Concept art:** should Codex paint the expanded village by day, dusk and night from this layout before the grey-box level?
+11. ~~**Concept art:** should Codex paint the expanded village by day, dusk and night from this layout before the grey-box level?~~ **Decided: yes, three images (day, dusk, night) from the held performance view, painted after the layout is settled** (Will, 2026‑12‑12: "don't know. what makes the most sense?", so the recommendation). Reasons: the layout can still change (question 13, the lookout), so paintings made now could be thrown away; the Codex allowance is nearly used up until it resets (2026‑12‑13 21:49 Bangkok time); and the existing painting plus the grey-box and wireframe views already cover the look. It runs in Phase 0 beside the other work, from a layout drawing, with the prompts kept in the bundle (HOWTO, "Concept art").
 12. **Settings:** keep the proposed Papel picado switch and the Time of day preview override? Houses default 18 of 35?
 13. **The lookout:** the grey-box shows the clock house hides the square from the whole hillside. Accept the lookout as a roofscape view (proposed; the square is seen from the front and the side keyframes), or move the hillside to one side of the square in a revised layout?
 14. **Perm page size:** start at 2048 × 2048 (proposed), plan the maps to re-cook into a larger page without changing UVs or names, and decide the page when cast1's ceiling is measured (a TODO item now re-measures it). Measure 2048 × 4096 for this village at grey-box time?
@@ -517,7 +517,7 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 
 Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...")`.
 
-- **Decisions (Will, 2026‑12‑12: "1-3, 5-8: take your recommendations"):** questions 1, 2, 3, 6, 7 and 8 take the plan's recommendations as marked above (question 5, Lake Pátzcuaro, was decided separately). Still open: 4 (the cultural review: who and how), 9 (which seasonal events), and 11 to 16.
+- **Decisions (Will, 2026‑12‑12: "1-3, 5-8: take your recommendations"):** questions 1, 2, 3, 6, 7 and 8 take the plan's recommendations as marked above (question 5, Lake Pátzcuaro, was decided separately). Question 11 follows the recommendation (Will, 2026‑12‑12). Still open: 4 (the cultural review: who and how), 9 (which seasonal events), and 12 to 16.
 
 - **Decisions (Will, 2026‑12‑12: "Lake Pátzcuaro, for sure!"):** the region is A, Lake Pátzcuaro. Region B (the Oaxaca valleys) is set aside, so the events the seasonal table lists for B only (Noche de Rábanos, the Guelaguetza) leave the build candidates, which narrows question 9. The layout, the lake and the lookout stay as drawn for A.
 

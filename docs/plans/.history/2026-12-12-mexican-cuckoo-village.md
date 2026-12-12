@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/826365cc3) | Marigold Plaza: decisions on questions 1-3 and 5-8; sound moves to a TODO for every screensaver level |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/180a74064) | Marigold Plaza: Will chose Lake Patzcuaro (question 5) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/41d3aaff9) | Marigold Plaza plan: minified surfaces and the Phase 0 mipmap spike |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3d4521c95) | Marigold Plaza plan: flag lessons, VRAM budget wording, lessons reused, implementation phases |
@@ -7,6 +8,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+826365cc3	author	Will Norris
+826365cc3	added	9
+826365cc3	deleted	7
+826365cc3	files	1
+826365cc3	body	Will, 2026-12-12.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 180a74064	author	Will Norris
 180a74064	added	3
 180a74064	deleted	1
