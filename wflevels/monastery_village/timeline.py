@@ -19,8 +19,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
 WATER_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/water'
-if str(WATER_MODULE) not in sys.path:
-    sys.path.insert(0, str(WATER_MODULE))
+SMOKE_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/smoke-and-translucency'
+for _module in (WATER_MODULE, SMOKE_MODULE):
+    if str(_module) not in sys.path:
+        sys.path.insert(0, str(_module))
+import translucency as TR  # noqa: E402  the shared smoke module: smoke_pose and snow_drop, with clockexpr's frac, sm, sinr
 import water as W  # noqa: E402  the shared water module: scroll_offset, with clockexpr's frac
 from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx, trow, tseg, tval  # noqa: E402
 import layout as L  # noqa: E402
@@ -873,16 +876,15 @@ def program():
     set_('smoky', ite(smoky & (prop(None, 'Chimney smoke', 1) > .5), 1, 0))
     for i, k in enumerate(L.CHIMNEYS):
         P.cell(L.SMOKE_CELLS[i], ite((P.var('smoky') > .5) & (houses > k + .5), 1, 0))      # its house has to be there
-        cx_, cy_, cz_ = L.chimney(k)
         with P.when(P.var('smoky') > .5):                        # out of sight otherwise: not posed
-            u = frac(t / 9 + i * .31)
+            pose = TR.smoke_pose(t, i, L.chimney(k), frac=frac, sm=sm)
             name = f'Smoke{i}'
-            w(name, 'x', cx_ + 1.6 * u)
-            w(name, 'y', cy_)
-            w(name, 'z', cz_ + 2.4 * u)
-            w(name, 3051, .75 * sm(u * 5) * (1 - sm((u - .55) / .45)))
+            w(name, 'x', pose['x'])
+            w(name, 'y', pose['y'])
+            w(name, 'z', pose['z'])
+            w(name, 3051, pose['opacity'])
             for cell in (3040, 3041, 3042):
-                w(name, cell, .5 + 1.2 * u)
+                w(name, cell, pose['scale'])
     px, py, pz = L.PLUME
     for i in range(2):
         u = frac(t / 10 + i * .5)
@@ -922,11 +924,10 @@ def program():
     mode = prop(None, 'Snowfall', 0)
     set_('snow', ite(mode < 0.5, ite((doy < 59.5) | (doy > 334.5), 1, 0), ite(mode < 1.5, 1, 0)))
     for g in range(L.SNOW_GROUPS):
-        period = 13 + (g % 3) * 2.5
         with P.when(P.var('snow') > .5):                        # hidden when it is not snowing: not posed
-            u = frac(t / period + g / L.SNOW_GROUPS)
-            w(f'SnowFlight{g:02}', 'z', L.SNOW_TOP - u * L.SNOW_FALL)
-            w(f'SnowFlight{g:02}', 'x', 3.0 * sinr(t / 17 + g * .13) - 8.0 * u)
+            x, z = TR.snow_drop(t, g, L.SNOW_GROUPS, L.SNOW_TOP, L.SNOW_FALL, frac=frac, sin_rev=sinr)
+            w(f'SnowFlight{g:02}', 'z', z)
+            w(f'SnowFlight{g:02}', 'x', x)
         P.cell(L.SNOW_CELL0 + g, ite(P.var('snow') > .5, 1, 0))
 
     # day, dusk, night and dawn

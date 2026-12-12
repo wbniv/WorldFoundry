@@ -72,7 +72,7 @@ Two shipped forms; pick by the camera's distance and the look:
 
 **Colour.** A mid grey (176, 178, 180) at 0.45 read green-grey over turf and nearly vanished at night; (226, 228, 230) at the same opacity reads as smoke day and night.
 
-**Check the slot.** Gompa's director fades the cards with mailbox 3051, which reaches slot 0 only. Its generator appends the plain `Gompa-cloud` material first and the textured smoke material second, and every card face takes the textured one (`texture_selection.texture_for` maps the smoke's `cloud` faces to `chimney-smoke`), so by the source the fade lands on a slot the cards do not use and they show at a constant 0.82. **This has not been checked in a capture.** A village that fades smoke by mailbox puts the faded material in slot 0 and checks the fade in an engine capture.
+**Check the slot.** Gompa's director fades the cards with mailbox 3051, which reaches slot 0 only. Its generator appends the plain `Gompa-cloud` material first and the textured smoke material second, and every card face takes the textured one (`texture_selection.texture_for` maps the smoke's `cloud` faces to `chimney-smoke`), so by the source the fade lands on a slot the cards do not use and they show at a constant 0.82. **A desktop capture confirms it** (2026‑12‑12, HEAD's level, frozen clock, Houses 1 so only chimney 0 smokes, each frame against the same frame with Chimney smoke Off): with the director's 3051 at 0.005 and 0.0 the card still changed 74 and 68 pixels by a median 165 and 168 (RGB sum), against 300 pixels and 181 at 0.75; it does not fade, and it pops in and out at the wrap ([frames](../../diagnostics/smoke-module-2026-12-12/gompa-smoke-fade-houses1-houses2.png): rows Houses 1 on/off, Houses 2 on/off; columns 07:00:00.090, 04.500, 08.955). A village that fades smoke by mailbox puts the faded material in slot 0 and checks the fade in an engine capture.
 
 ### 2. Steam
 
@@ -117,7 +117,7 @@ The coplanar check skips faces pointing straight down (bottoms resting on someth
 | Lantern Bridge | 96 | `BackWall` (28 pairs, about 7.9 m²: tile against ridge, white against red and stone), the house rows' tile against ridge (0.11 to 0.23 m² a row), dragon segments, the lions' heads |
 | Cloudgate Gompa | 277 | `Rock`: rock against dark rock, 13 pairs, about 27 m²; the waterfall's streak columns overlap by design (translucent, harmless) |
 
-Whether the opaque pairs flicker on the device **has not been checked**; they are candidates to look at, not confirmed faults.
+**On cast1 neither listed first flickered** (2026‑12‑12, the installed Clocks pack, a 90 s Journey record of each at night, jobs `J‑8b302c10ab6c` and `J‑cd1938c4559c`): consecutive frames of Gompa's dark rock pillars against the pale rock ([frames](../../diagnostics/smoke-module-2026-12-12/cast1-gompa-rock-consecutive-23s.png)) and of Lantern Bridge's back roofs ([frames](../../diagnostics/smoke-module-2026-12-12/cast1-lantern-backwall-consecutive-36s.png)) hold their colours, and desktop frames of both show no interleaving. The pairs were not located face by face on screen and no daylight run was made, so they stay candidates, not cleared faults.
 
 ### 7. The settings
 
@@ -161,13 +161,13 @@ The documented export list in level-building.md names `wf_texture_palette`, `wf_
 
 ## Open items
 
-- Whether Gompa's smoke fade reaches its textured cards (by the source it does not).
-- Whether the opaque coplanar pairs listed above flicker on cast1 (Gompa's `Rock`, Lantern Bridge's `BackWall` first).
+- Gompa's smoke fade does not reach its textured cards (desktop capture, 2026‑12‑12); the TODO tracks the fix.
+- The opaque coplanar pairs listed above: none seen flickering on cast1 at night (Gompa's `Rock`, Lantern Bridge's `BackWall`); a daylight look at each pair located on screen would settle them.
 - The GPU cost of large translucent sheets and veils on cast1; the cost of a per-frame opacity fade.
 - Steam: no village yet; spike it.
 - A matched snow comparison (original, cards, off) in one build and one camera.
 - `wf_double_sided` and mailbox 3051 in [level-building.md](../../level-building.md).
-- Yule Lads' Cove, Cloudgate Gompa, the Dutch village and Lantern Bridge do not yet call the shared module; the TODO tracks the move.
+- Cloudgate Gompa builds and poses its smoke cards, cloud sea and snow with the module, and Yule Lads' Cove's face test imports `zfight` (2026‑12‑12, Gompa's standalone rebuilt byte-identical). Yule Lads' Cove's generator and timeline still build their own puff column and sway; the Dutch village and Lantern Bridge use the module only in its tests.
 
 ---
 

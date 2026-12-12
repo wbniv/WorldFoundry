@@ -27,6 +27,7 @@ CROSS_LEVEL = {"cuckoo_village": {"flowers": "wflevels/cuckoo_village_assets/flo
                "monastery_village": {
                    "cloth_strings": "docs/howto/cuckoo-clock-village/cloth/cloth_strings.py",
                    "cloth_texture": "docs/howto/cuckoo-clock-village/cloth/cloth_texture.py",
+                   "translucency": "docs/howto/cuckoo-clock-village/smoke-and-translucency/translucency.py",
                    "water": "docs/howto/cuckoo-clock-village/water/water.py"},
                "lantern_bridge": {"water": "docs/howto/cuckoo-clock-village/water/water.py"},
                "dutch_cuckoo_village": {"forth": "wflevels/cuckoo_village/forth.py",

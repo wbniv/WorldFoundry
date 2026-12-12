@@ -10,6 +10,7 @@ builder (wflevels/clock_common/clock_mesh.py): no Blender.
 
 Each builder reproduces a shipped village's output exactly (test_translucency.py proves it): the puff column is Yule
 Lads' Cove's chimney smoke, the crossed cards, the smoke pose, the cloud discs and the snow are Cloudgate Gompa's.
+Cloudgate Gompa builds and moves its smoke, cloud sea and snow by calling it (2026-12-12).
 """
 from __future__ import annotations
 
@@ -67,10 +68,12 @@ def crossed_cards(mesh, half_width: float = .8, height: float = 2.2, color: str 
 
 def smoke_pose(t: float, i: int, base: Tuple[float, float, float], period: float = 9.0, phase_step: float = .31,
                drift: float = 1.6, rise: float = 2.4, peak: float = .75, scale0: float = .5,
-               grow: float = 1.2) -> Dict[str, float]:
+               grow: float = 1.2, frac=frac, sm=sm) -> Dict[str, float]:
     """Cloudgate Gompa's rising puff: over each `period` seconds it drifts `drift` m along x, rises `rise` m and grows
     from `scale0` to `scale0 + grow`, while its opacity (mailbox 3051) eases in over the first fifth and out over the
-    last 45 %. Returns x, y, z, opacity and scale (mailboxes 3040 to 3042)."""
+    last 45 %. Returns x, y, z, opacity and scale (mailboxes 3040 to 3042).
+    A timeline that writes its director as expressions passes its own `frac` and `sm` (clockexpr's, with t an
+    expression): Gompa's timeline.py does, so the director it emits is the one it emitted before it called this."""
     u = frac(t / period + i * phase_step)
     x, y, z = base
     return {'x': x + drift * u, 'y': y, 'z': z + rise * u,
@@ -124,9 +127,11 @@ def snow_group(mesh, rng: random.Random, n: int = 70, x_range=(-47, 58), y_range
         mesh.face([(x, y - w, z), (x, y + w, z), (x, y, z + w * 1.6)], color)
 
 
-def snow_drop(t: float, g: int, groups: int = 8, top: float = 36.0, fall: float = 40.0) -> Tuple[float, float]:
+def snow_drop(t: float, g: int, groups: int = 8, top: float = 36.0, fall: float = 40.0, frac=frac,
+              sin_rev=sin_rev) -> Tuple[float, float]:
     """Group g's (x offset, z) at time t: it falls `fall` m from `top` over 13, 15.5 or 18 s (by g mod 3), swaying
-    3 m on a 17 s period and drifting 8 m downwind per fall. Gompa's numbers."""
+    3 m on a 17 s period and drifting 8 m downwind per fall. Gompa's numbers. A timeline writing expressions passes
+    clockexpr's `frac` and `sinr` (as smoke_pose)."""
     period = 13 + (g % 3) * 2.5
     u = frac(t / period + g / groups)
     return 3.0 * sin_rev(t / 17 + g * .13) - 8.0 * u, top - u * fall

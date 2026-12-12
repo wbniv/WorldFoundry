@@ -136,3 +136,10 @@ def test_water_module_is_tracked_by_every_level_that_imports_it():
     # must rebuild them, and an unaudited import makes `task clocks-update` fail for every clock after it.
     for clock in ("lantern_bridge", "dutch_cuckoo_village", "monastery_village"):
         assert ROOT / "docs/howto/cuckoo-clock-village/water/water.py" in deps.dependencies(clock), clock
+
+
+def test_smoke_module_is_tracked_by_gompa():
+    # Cloudgate Gompa builds its smoke cards, cloud sea and snow and poses its smoke and snow with the shared smoke
+    # module (docs/howto/cuckoo-clock-village/smoke-and-translucency/translucency.py); a change to it rebuilds Gompa.
+    assert (ROOT / "docs/howto/cuckoo-clock-village/smoke-and-translucency/translucency.py"
+            in deps.dependencies("monastery_village"))

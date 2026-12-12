@@ -20,6 +20,8 @@ import zfight as Z, translucency as TR
 
 Copy a file into the level only if the level must build without this tree; otherwise import it, so a fix reaches every village.
 
+**Who imports them** (2026‑12‑12): Cloudgate Gompa's `town.py` builds its smoke cards, cloud sea and snow with `crossed_cards`, `cloud_sea`, `cloud_disc` and `snow_group`, and its `timeline.py` poses them with `smoke_pose` and `snow_drop`, passing clockexpr's `frac`, `sm` and `sinr` so the director it emits is unchanged (rebuild byte-identical); `scripts/clock_dependencies.py` tracks `translucency.py` for it. Yule Lads' Cove's `tests/test_iceland_cuckoo_village_faces.py` imports `zfight.coplanar_overlaps`; its generator still builds its own puff column and sway.
+
 **Running the tests** (in the container, never on the host):
 
 ```

@@ -13,10 +13,13 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
 WATER_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/water'
-if str(WATER_MODULE) not in sys.path:
-    sys.path.insert(0, str(WATER_MODULE))
+SMOKE_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/smoke-and-translucency'
+for _module in (WATER_MODULE, SMOKE_MODULE):
+    if str(_module) not in sys.path:
+        sys.path.insert(0, str(_module))
 from clock_mesh import Mesh  # noqa: E402
 import layout as L  # noqa: E402
+import translucency as TR  # noqa: E402  the shared smoke and cloud module (docs/howto/cuckoo-clock-village/smoke-and-translucency.md)
 import water as W  # noqa: E402  the shared water module (docs/howto/cuckoo-clock-village/water.md)
 import yaks  # noqa: E402
 
@@ -687,12 +690,8 @@ def bridge(t):
 def clouds(t):
     """The Cloud sea setting's two looks: translucent mist layers over an opaque floor (the rock runs down through them),
     or one opaque sea at the cloud top; and the drifting puffs."""
-    def disc(m, z, r=75):
-        m.face([(r * math.cos(TAU * (k + .5) / 20), r * math.sin(TAU * (k + .5) / 20), z) for k in range(20)], 'cloud')
-    for i, (z, opacity) in enumerate(L.CLOUD_LAYERS):
-        disc(t.mesh(f'CloudLayer{i}', visibility=L.CLOUD_TRANSLUCENT_CELL), z)
-    disc(t.mesh('CloudFloor', visibility=L.CLOUD_TRANSLUCENT_CELL), L.CLOUD_FLOOR)
-    disc(t.mesh('CloudSea', visibility=L.CLOUD_OPAQUE_CELL), L.CLOUD_Z)
+    TR.cloud_sea(L.CLOUD_LAYERS, L.CLOUD_FLOOR, lambda name: t.mesh(name, visibility=L.CLOUD_TRANSLUCENT_CELL))
+    TR.cloud_disc(t.mesh('CloudSea', visibility=L.CLOUD_OPAQUE_CELL), L.CLOUD_Z)
     rng = random.Random(7)
     for i, (cx, cy, z, r) in enumerate(L.CLOUDS):
         m = t.mesh(f'Cloud{i}', (cx, cy, z))
@@ -748,23 +747,16 @@ def yak(t, name, scale=1.0, visibility=1, legs=True, detail=2, head_detail=None)
 def snow(t):
     rng = random.Random(41)
     for g in range(L.SNOW_GROUPS):
-        m = t.mesh(f'SnowFlight{g:02}', visibility=L.SNOW_CELL0 + g)
-        for _ in range(70):
-            x, y, z = rng.uniform(-47, 58), rng.uniform(-30, 24), rng.uniform(0, 4.5)
-            w = rng.uniform(.07, .12)
-            m.face([(x - w, y, z), (x + w, y, z), (x, y, z + w * 1.6)], 'snowflake')
-            m.face([(x, y - w, z), (x, y + w, z), (x, y, z + w * 1.6)], 'snowflake')
+        TR.snow_group(t.mesh(f'SnowFlight{g:02}', visibility=L.SNOW_CELL0 + g), rng)
 
 
 
 # ---- the second pass --------------------------------------------------------------------------------------------
 def smoke(t):
     for i, k in enumerate(L.CHIMNEYS):
-        m = t.mesh(f'Smoke{i}', L.chimney(k), L.SMOKE_CELLS[i])
         # Two crossing cards retain a soft plume from different viewpoints,
         # without hundreds of individually sorted translucent triangles.
-        m.face([(-.8, 0, 0), (.8, 0, 0), (.8, 0, 2.2), (-.8, 0, 2.2)], 'cloud')
-        m.face([(0, -.8, 0), (0, .8, 0), (0, .8, 2.2), (0, -.8, 2.2)], 'cloud')
+        TR.crossed_cards(t.mesh(f'Smoke{i}', L.chimney(k), L.SMOKE_CELLS[i]))
 
 
 def lamps(t):
