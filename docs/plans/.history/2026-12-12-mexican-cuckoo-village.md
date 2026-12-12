@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3af8befe9) | Marigold Plaza: question 13 (the lookout): try the proposed one first, compare with the alternative |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/caaec8de1) | Marigold Plaza: fix the strikethrough on question 12 |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/8a66a1e3d) | Marigold Plaza: question 12 (settings) takes the recommendation |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ad84723c6) | Marigold Plaza: question 11 (concept art) takes the recommendation |
@@ -11,6 +12,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+3af8befe9	author	Will Norris
+3af8befe9	added	3
+3af8befe9	deleted	3
+3af8befe9	files	1
+3af8befe9	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 caaec8de1	author	Will Norris
 caaec8de1	added	1
 caaec8de1	deleted	1
