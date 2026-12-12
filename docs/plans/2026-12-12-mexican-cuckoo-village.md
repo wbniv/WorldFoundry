@@ -529,7 +529,7 @@ The A windows repeated exactly (49 draws, 3 627 triangles) between every B. **Re
 
 #### 3. The perm page
 
-**The page size waits on the running measurement** ([cast1: the largest perm texture page](2026-12-12-cast1-largest-perm-page.md), the TODO "Re-measure how much VRAM cast1 can carry"). Its probe so far: the driver accepted and sampled every page tried, up to 8192 × 8192 RGBA8, with no GL error; its sustained real-level runs had not landed when this was written, so no page is chosen here.
+**The measurement landed** ([cast1: the largest perm texture page](2026-12-12-cast1-largest-perm-page.md), commits `1c80961d9` and `c58896943`): an 8192 × 8192 `GL_RGB5_A1` perm page (128 MiB) held 600 s in Cloudgate Gompa with no error, kill or frame-rate change, and the proposed per-level art budget is **64 MiB of perm page** (8192 × 4096 `GL_RGB5_A1` with `COMPACT_BINARY_ALPHA=1`, or 4096 × 4096 `GL_RGBA8`), a proposal for Will.
 
 **The scratch re-cook** (`MCV_PAGE=<plan> build.sh page`: every packed map of [catalogue.py](../../wflevels/mexican_cuckoo_village/textures/catalogue.py), 26 of its 28 entries, the papel picado source and the hummingbird alternative left out, at the cells of each of the plan's three page plans, names and UVs unchanged, the 13 tiling maps on the mip-safe page as production mipmapping puts them):
 
@@ -539,7 +539,7 @@ The A windows repeated exactly (49 draws, 3 627 triangles) between every B. **Re
 | 2048 × 4096: tiling 512², dial 1024², sky 1536 × 512, strip 2048 × 256 | 4096 × 1280 | 2048 × 4096; 1024 × 2048, 512 × 1024, 256 × 512 | 16.4 M | 33 to 66 MB |
 | 4096 × 4096: as above, sheets 1024², pennants 1024 × 256 | 4096 × 3072 | 2048 × 4096 and its levels, as above | 23.7 M | 47 to 95 MB |
 
-Every map fitted at every plan, so **nothing needs resizing**. Two things the plan's table did not count: **the tiling maps leave the perm page** for a page of their own whenever they are mipmapped, and that page roughly doubles their footprint, because textile packs it into a power-of-two page with 8-texel wrapped gutters (13 maps of 528² fill 43 % of a 2048 × 4096 page) and adds a third more for the mip chain. So the "perm page" budget is two pages, and the larger plans cost more than the table's 32 and 64 MiB at four bytes a texel. The engine uploads 16-bit pages as `GL_RGB5_A1` or (on Android) `GL_RGB8`, so the device's `GL mtrack` decides between the two ends of the memory column. When the measurement lands, the plan whose total fits its budget is the one the level gets.
+Every map fitted at every plan, so **nothing needs resizing**. Two things the plan's table did not count: **the tiling maps leave the perm page** for a page of their own whenever they are mipmapped, and that page roughly doubles their footprint, because textile packs it into a power-of-two page with 8-texel wrapped gutters (13 maps of 528² fill 43 % of a 2048 × 4096 page) and adds a third more for the mip chain. So the "perm page" budget is two pages, and the larger plans cost more than the table's 32 and 64 MiB at four bytes a texel. The engine uploads 16-bit pages as `GL_RGB5_A1` or (on Android) `GL_RGB8`, so the device's `GL mtrack` decides between the two ends of the memory column. **Against the 64 MiB budget:** all three plans fit at two bytes a texel (`GL_RGB5_A1`, `COMPACT_BINARY_ALPHA=1`); at four bytes only the first two do. **Recommendation: the 4096 × 4096 plan, cooked `GL_RGB5_A1`**: about 47 MB with the mip-safe page and its chain, about 17 MB inside the budget, the sheets at 1024² (each part 512², near the generated 627 px) and the tiling maps at 512². The headroom could carry the extra plaster and tile variants the table mentions (new Codex maps). Its `GL mtrack` on cast1 is measured in Phase 1's baseline, since this spike's own probe carries only part of the maps.
 
 #### 4. Mipmaps on the big tiled surfaces
 
@@ -590,7 +590,7 @@ The alternative moves the hillside to the **east side of the square** (rising fr
 - [x] Spike 2: desktop counters for each switch.
 - [ ] Spike 2: candles, halos and marigolds A/B/A on cast1.
 - [x] Spike 3: the 26 packed maps re-cooked at all three page plans, names and UVs unchanged; nothing to resize.
-- [ ] Spike 3: the page chosen from the cast1 measurement (waiting on it).
+- [x] Spike 3: the page plan recommended against the landed measurement (4096 × 4096, `GL_RGB5_A1`, about 47 MB of 64 MiB); Will accepts the budget.
 - [x] Spike 4: cutout holes and the mip-safe page verified; mips switch on the desktop.
 - [ ] Spike 4: Mipmapping off, on, off on cast1 at the held view, lakeshore and lookout, with GPU memory.
 - [x] Spike 5: the alternative lookout rendered and compared, with a recommendation.
