@@ -438,10 +438,11 @@ for key, v in D.REVIEW_VIEWS.items():
 # ---------------------------------------------------------------- the Level Settings form replica
 FIELDS = [('Camera motion', 'Journey'), ('Time of day', 'Local clock'), ('Parade', 'On'), ('Marigold density', 'Full'),
           ('Candle glow', 'On'), ('Window lights', 'On'), ('Fountain', 'On'), ('Papel picado', 'On'),
-          ('Houses', str(D.DEFAULT_HOUSES)), ('Seasonal events', 'On')]
+          ('Houses', str(D.DEFAULT_HOUSES)), ('Seasonal events', 'On'), ('Numerals', 'Roman')]
 HELP = {
     'Houses': [f'Houses (0 to {len(D.HOUSES)}): the plaster houses round the square and up the hill; shown live.',
                'The clock house, the four bays, the fountain and the show never change.'],
+    'Numerals': ['Numerals: Roman (default) or Arabic, the 24-hour rings 00 to 23; shown live.'],
     'Seasonal events': ['Seasonal events: On lets the local date decide; Off shows the plain village.',
                         'Candidates (unverified): Día de Muertos 31 Oct to 2 Nov; Independence 15 and 16 Sep;',
                         'December lanterns and piñatas 16 to 24 Dec. See the plan for sources.'],
@@ -488,7 +489,7 @@ def about_form():
 
     s += ('<rect x="150" y="130" width="270" height="52" fill="#203b33"/><text x="170" y="165" font-size="24" fill="#efeee4">Marigold Plaza</text>'
           '<text x="170" y="230" font-size="24" fill="#efeee4">Display</text><text x="170" y="295" font-size="24" fill="#efeee4">About</text><text x="170" y="370" font-size="24" fill="#6f7d74">↺  Defaults</text>')
-    pitch = 54
+    pitch = 50
     for i, (name, val) in enumerate(FIELDS):
         y = 130 + i * pitch
         focused = name == focus

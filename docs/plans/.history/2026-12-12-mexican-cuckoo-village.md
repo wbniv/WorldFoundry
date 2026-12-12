@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3f813c3e0) | Cloth module: Gompa's flags.py and flagtex.py call it; the VM host records fin-deform |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/f645dd100) | Marigold Plaza Phase 1: cast1 baseline (59.2 fps presented, 3.2 ms CPU, 1 107 triangles, 50 draws, 46 MB PSS) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/eed92974f) | Marigold Plaza Phase 1: gate evidence in the plan; cast1 probe packer (baseline pending) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4bf947f23) | Marigold Plaza plan: About sheet, live comparison switches and the Verification checklist |
@@ -24,6 +25,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+3f813c3e0	author	Will Norris
+3f813c3e0	added	5
+3f813c3e0	deleted	5
+3f813c3e0	files	1
+3f813c3e0	body	Gompa's strings (jitter and printed variants), tatters, index encoding, colour banks and DPLT payload now come from\ndocs/howto/cuckoo-clock-village/cloth/ (cloth_strings.build_string, cloth_texture); flags.py keeps the level's\nnumbers, colours and the 'grid' variant's old layout (built with cloth_strings.cord_point and printed_u).\nProof: WF_ROTATION_TIMER=1 build.sh in the Blender container before and after gives the same\nmonastery_village-standalone.iff, sha256 e84f34472920178eeaf2b020b2a00269c9ed9b0b1e06f8240594bbbe0313f71b (also\nHEAD's committed file), and the same flags.tga and monastery-palettes.bin.\n\nThe Minute Machine VM host, which every clock verifier extends, binds fin-deform to syscall 172 as\nscripting_zforth.cc does and prints its four arguments as F lines, keyed (actor, "fin") by Host.frame. Gompa's\nverifier drops its stub and compares every string's phase (mod 1, on the director's wind cell 1810) and amplitude\nwith timeline.py: 5831 frames, worst 4.8e-5. test_clockexpr_tables checks a P.fin statement the same way.\n\nMarigold Plaza's plan (papel picado, Lessons reused, Phase 1, question 16) points at the shared module, which\nsupersedes the clock_common/flag_strings.py lift; its spikes already import it. Sub-HOWTO, cloth README, Gompa\nREADME and TODO updated.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 f645dd100	author	Will Norris
 f645dd100	added	3
 f645dd100	deleted	3

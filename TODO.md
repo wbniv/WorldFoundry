@@ -3,7 +3,6 @@
 ## Open
 
 
-- [T4] **Advent: yaw switch for the buildings (camera plan Phase Y).** Will 2026‑12‑03: the buildings' tilt of up to 0.8° should be switchable ("why not?"). Needs per-building actor origins so a mesh actor turns about its own origin, plus the heading write; the all-off review level must be exactly square and a cast1 profile recorded. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Advent building detail: modelled geometry, fitted bodies.** Will 2026‑12‑03: "textures look really good, but models are too basic. increase the number of polygons"; real awning (day 10), Tudor house (7), windows and frames not perfectly square; day 14 pagoda flat, needs curves; day 24's painted snow corners look disconnected; day 3's roof is bizarre; \"do a sweep of all the buildings\" (done in the plan: 24 audited, day 9 is the wrong kind of building). Causes: modelled roofs disagree with the painted rooflines, and the square art sits on boxes of other shapes. Plan: fit rule plus outline extrusion, window relief from the lit/unlit mask, real landmarks, soft corners, each behind a Level Settings checkbox; Phase 0 measures triangle cost on cast1 first. Rank T4: design and implementation across the generator, and a wrong turn is expensive. See [plan](docs/plans/2026-12-03-advent-building-detail.md).
 - [T4] **Icelandic cuckoo village (Yule Lads' Cove).** Thirteen Yule Lads parade among turf houses while a puffin calls the hour. Plan awaiting review (revised 2026‑12‑09); concept art, layout, elevation, Houses slider (0–24, default 13) and settings-form mockups are done and the layout checks pass; next is Will's review, then the grey-box. Started from the HOWTO and its attached files. [Plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md)
 - [T4] **Mexican cuckoo village (Marigold Plaza).** Four skeleton performers parade from a civic clock house round a candlelit square framed by portales; the hour animal is the concept’s Xoloitzcuintli or a hummingbird (Will’s call). Plan awaiting Will’s review (2026‑12‑12): layout and checks, grey-box and wireframe views, 28 texture maps catalogued, papel picado on Gompa’s flag mechanism, open questions. Phases: ☐ 0 approval and risk spikes on cast1 (strings, overdraw, perm page, lookout) · ☐ 1 grey-box level and cast1 baseline · ☐ 2 clock first · ☐ 3 troupe and hour animal · ☐ 4 village and texture pack · ☐ 5 life and effects · ☐ 6 settings and phones · ☐ 7 verify, pack, devices (cultural review gates release). [Plan](docs/plans/2026-12-12-mexican-cuckoo-village.md#implementation-phases)
@@ -225,6 +224,7 @@
 
 ## Parked
 
+- [T4] **Advent: yaw switch for the buildings (camera plan Phase Y).** Parked 2026‑12‑12 (Will). Will 2026‑12‑03: the buildings' tilt of up to 0.8° should be switchable ("why not?"). Needs per-building actor origins so a mesh actor turns about its own origin, plus the heading write; the all-off review level must be exactly square and a cast1 profile recorded. See [plan](docs/plans/2026-12-03-advent-camera.md).
 - [T4] **Cloudgate Gompa, realistic version.** Added 2026‑12‑02 (Will): after the handcrafted level ships, a realistic-materials variant of the same village. Decisions in the [plan](docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md).
 
 - [T4] **Onsen cuckoo village (Yukemuri Onsen).** Parked 2026‑12‑02 (Will: “meh”). Plan, layout and concept art are in the [plan](docs/plans/2026-12-02-japanese-onsen-cuckoo-village.md); nothing is built.
@@ -298,6 +298,7 @@
 
 - ✅ 2026‑12‑12 — [cloth-module-move] Gompa's `flags.py`/`flagtex.py` call the shared cloth module (standalone rebuilt byte-identical); the VM host records `fin-deform`; Marigold's plan points at the module. See [sub-HOWTO](docs/howto/cuckoo-clock-village/cloth-and-flags.md).
 - ✅ 2026‑12‑12 — [gompa-about-sheet] Read-only About sheet (name, version, concept art in the level's chunks), on cast1 and the Pixel. See [plan](docs/plans/2026-12-12-gompa-about-sheet.md).
+- ✅ 2026‑12‑12 — [advent-texture-sources] The 52 ignored Codex source PNGs (164 MB) are tracked; a clean checkout builds the level. See [plan](docs/plans/2026-12-01-advent-24-buildings.md).
 - ✅ 2026-12-12 — [cast1-perm-page] Gompa held an 8192×8192 RGB5_A1 page (128 MiB) 600 s on cast1; art budget now 64 MiB. See [plan](docs/plans/2026-12-12-cast1-largest-perm-page.md).
 - ✅ 2026-12-12 — [dfhd-consecutive-reads] DiskFileHD reads continue without a seek; misuse and short reads fail loud; cast1 OK. See [plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md).
 - ✅ 2026‑12‑12 — [gompa-30fps-summary] 135 MB of Gompa FPS, snow and atlas evidence condensed to one report, 9 cropped images. See [report](docs/investigations/2026-12-12-gompa-30-fps-and-snow-summary.md).
