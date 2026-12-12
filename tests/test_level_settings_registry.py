@@ -7,8 +7,10 @@ send the starting level's own values. TODO "Android screensaver: level settings 
 import json
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
+import sys
 import tempfile
 
 import pytest
@@ -20,10 +22,16 @@ JAVA = SRC / "main/java/org/worldfoundry/screensaver"
 FLAVORS = {"aquarium": ROOT / "wflevels/aquarium-menu.manifest", "clocks": ROOT / "wflevels/clocks-menu.manifest"}
 
 
+def entries():
+    """(tank, stem, title, [other tanks]) rows of LevelSettingsRegistry.ENTRIES."""
+    text = (JAVA / "LevelSettingsRegistry.java").read_text()
+    rows = re.findall(r'new Entry\("([^"]+)", "([^"]+)", "([^"]+)"((?:,\s*"[^"]+")*)\)', text)
+    return [(t, s, title, re.findall(r'"([^"]+)"', more)) for t, s, title, more in rows]
+
+
 def registry():
     """(tank, stem, title) rows of LevelSettingsRegistry.ENTRIES."""
-    text = (JAVA / "LevelSettingsRegistry.java").read_text()
-    return re.findall(r'new Entry\("([^"]+)", "([^"]+)", "([^"]+)"\)', text)
+    return [(t, s, title) for t, s, title, _ in entries()]
 
 
 def test_every_shipped_settings_asset_has_a_registry_row_in_its_flavors_manifest():
@@ -91,3 +99,62 @@ def test_the_plain_java_registry_and_overrides_test_passes():
         run = subprocess.run([java, "-cp", tmp, "org.worldfoundry.screensaver.LevelOverridesTest"],
                              capture_output=True, text=True)
         assert run.returncode == 0 and " 0 failures" in run.stdout, run.stdout
+
+
+# ---- every row has an asset that matches its holder (TODO "Phone settings assets for the levels that have a type")
+OAS = ROOT / "wfsource/source/oas"
+CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
+
+
+def catalog(oad):
+    if not CATALOG.exists():
+        pytest.skip("build the catalog tool first: cargo build --release --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog")
+    return {f["key"]: f for f in json.loads(subprocess.run([str(CATALOG), str(oad)], check=True, capture_output=True,
+                                                             text=True).stdout)["fields"]}
+
+
+def test_every_row_ships_an_asset_in_the_flavor_whose_manifest_lists_its_levels():
+    for tank, stem, _, also in entries():
+        flavors = [f for f, manifest in FLAVORS.items()
+                   if (SRC / f / "assets" / f"{stem}-settings.json").exists()]
+        assert len(flavors) == 1, (stem, flavors)
+        levels = re.findall(r"(?m)^level\s+(\S+)-standalone\.iff\s*\|", FLAVORS[flavors[0]].read_text())
+        for level in [tank, *also]:
+            assert level in levels, f"{level} reads {stem}-settings.json but is not a {flavors[0]} level"
+
+
+def test_every_asset_offers_its_holders_fields_with_the_oad_ranges_and_defaults():
+    """Each asset field is a field of the holder's OAD with the same kind, range and default, so a phone value
+    reaches the field the level reads. (A Clocks asset may lack a global field added after it was made.)"""
+    for _, stem, _, _ in entries():
+        asset = next(SRC.glob(f"*/assets/{stem}-settings.json"))
+        owner = json.loads(asset.read_text())["objects"][0]
+        oad = OAS / f"{owner['type'].lower()}.oad"
+        assert oad.exists(), (stem, owner["type"])
+        fields = catalog(oad)
+        for setting in owner["settings"]:
+            f = fields.get(setting["key"])
+            assert f is not None, f"{stem}: {setting['key']} is not a field of {owner['type']}"
+            assert setting["id"] == str(f["index"]), (stem, setting["key"])
+            if setting["type"] in ("integer", "choice"):
+                low, high = (int(setting["minimum"]), int(setting["maximum"])) if setting["type"] == "integer" else \
+                    (int(setting["options"][0]["id"]), int(setting["options"][-1]["id"]))
+                assert (low, high) == (f["min"], f["max"]), (stem, setting["key"])
+                assert setting["value"] == str(f["default"]), (stem, setting["key"])
+            elif setting["type"] == "boolean":
+                assert setting["value"] == ("true" if f["default"] else "false"), (stem, setting["key"])
+            assert setting["readonly"] == (not f["live"]), (stem, setting["key"])
+
+
+def test_the_aquarium_assets_are_what_the_generator_makes_from_the_levels():
+    if not CATALOG.exists():
+        pytest.skip("build the catalog tool first")
+    run = subprocess.run([sys.executable, str(ROOT / "scripts/gen-aquarium-settings-assets.py"), "--check"],
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    generator = runpy.run_path(str(ROOT / "scripts/gen-aquarium-settings-assets.py"), run_name="rows")
+    stems = {stem for stem, *_ in generator["ROWS"]}
+    assert stems == {stem for _, stem, _, _ in entries() if (SRC / "aquarium/assets" / f"{stem}-settings.json").exists()}
+    assert {title for _, _, title, _ in generator["ROWS"]} == \
+        {title for _, stem, title, _ in entries() if stem in stems}, "the asset titles are the registry titles"
+

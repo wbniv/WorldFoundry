@@ -82,6 +82,22 @@ public final class LevelOverridesTest {
             check(LevelSettingsRegistry.forWireId(other) == null, other + " is not a level setting");
         }
         check(LevelSettingsRegistry.forWireId(null) == null, "null arg is not a level setting");
+        // The Aquarium tanks (docs/plans/2026-12-11-aquarium-tank-settings.md): one row each, both Thai Reefs one row.
+        LevelSettingsRegistry.Entry reef = LevelSettingsRegistry.forTank("aquarium_thai_reef");
+        check(reef != null && reef == LevelSettingsRegistry.forTank("aquarium_thai_reef_anime"), "both reefs read one row");
+        check(reef != null && "thai-reef-settings.json".equals(reef.asset()) && "thai-reef".equals(reef.prefs()), "reef names");
+        LevelSettingsRegistry.Entry barbs = LevelSettingsRegistry.forTank("aquarium_tiger_barbs");
+        check(barbs != null && LevelSettingsRegistry.forWireId("tiger-barbs.population:10") == barbs, "population routes to the barbs");
+        check(LevelSettingsRegistry.forTank("aquarium") == LevelSettingsRegistry.forWireId("clownfish.speed:0"), "clownfish routes");
+        check(LevelSettingsRegistry.forWireId("thai-reef-anime.layout:0") == null, "the anime reef has no prefix of its own");
+        for (LevelSettingsRegistry.Entry a : LevelSettingsRegistry.ENTRIES) {
+            for (String id : a.also) {
+                check(LevelSettingsRegistry.forTank(id) == a, id + " reads exactly the row that names it");
+                for (LevelSettingsRegistry.Entry b : LevelSettingsRegistry.ENTRIES) {
+                    check(b == a || !b.reads(id), id + " is named by one row only");
+                }
+            }
+        }
         for (LevelSettingsRegistry.Entry a : LevelSettingsRegistry.ENTRIES) {
             for (LevelSettingsRegistry.Entry b : LevelSettingsRegistry.ENTRIES) {
                 if (a == b) continue;

@@ -1,0 +1,70 @@
+"""JellyfishSettings: the Jellyfish tank's settings type, the level's holder, the director's reads and the phone asset.
+
+The settings test the Jellyfish tank lacked (TODO "Phone settings assets for the levels that have a type"); the model is
+tests/test_aquarium_tank_settings.py. That the fields change the running tank is the jellyfish plan's own evidence.
+
+    scripts/in-linux-container.sh python3 -m pytest -q tests/test_jellyfish_settings.py
+"""
+import json
+from pathlib import Path
+import re
+import subprocess
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+OAS = ROOT / "wfsource/source/oas"
+LEVEL = ROOT / "wflevels/aquarium_jellyfish"
+ASSET = ROOT / "android/screensaver/src/aquarium/assets/jellyfish-settings.json"
+CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
+TYPE = "JellyfishSettings"
+# label: (min, max, default, the director's field word)
+FIELDS = {"Pulse tempo": (0, 4, 2, "j-tempo-field"), "Stroke strength": (0, 2, 1, "j-strength-field"),
+          "Companions": (0, 50, 5, "j-companions-field"), "Jellyfish size": (0, 2, 1, "j-size-field")}
+
+
+def catalog():
+    if not CATALOG.exists():
+        pytest.skip("build the catalog tool first: cargo build --release --manifest-path "
+                    "wftools/wf_attr_edit/Cargo.toml --bin catalog")
+    out = subprocess.run([str(CATALOG), str(OAS / "jellyfishsettings.oad")], check=True, capture_output=True,
+                         text=True).stdout
+    return {f["key"]: f for f in json.loads(out)["fields"]}
+
+
+def test_the_fields_have_their_ranges_and_defaults_and_are_live():
+    fields = catalog()
+    for label, (low, high, default, _) in FIELDS.items():
+        f = fields[label]
+        assert (f["min"], f["max"], f["default"]) == (low, high, default), label
+        assert f["live"], label
+    assert "Show framerate" in fields, "the holder ends with @include global_settings.inc"
+
+
+def test_the_level_holds_one_holder_and_the_director_reads_every_field():
+    text = (LEVEL / "aquarium_jellyfish.lev").read_text()
+    classes = re.findall(r"""\{ 'NAME' "Class Name" \} \{ 'DATA' "(\w+)" \}""", text)
+    assert classes.count(TYPE.lower()) == 1
+    owner = json.loads((LEVEL / "actor-map.json").read_text())["indices"][TYPE]
+    assert f": j-settings-owner {owner} ;" in text
+    assert ": j-setting ( field fallback -- value ) swap j-settings-owner swap property@ if nip else drop then ;" in text
+    fields = catalog()
+    for label, (_, _, _, word) in FIELDS.items():
+        assert f": {word} {fields[label]['index']} ;" in text, label
+        assert re.search(rf"{word} \S+ j-setting", text), f"the director never reads {label}"
+
+
+def test_the_phone_asset_describes_the_holder():
+    doc = json.loads(ASSET.read_text())
+    owner = doc["objects"][0]
+    assert doc["schema"] == 2 and owner["type"] == TYPE
+    assert owner["owner"] == json.loads((LEVEL / "actor-map.json").read_text())["indices"][TYPE]
+    settings = {s["key"]: s for s in owner["settings"]}
+    assert set(FIELDS) <= set(settings)
+    for label, (low, high, default, _) in FIELDS.items():
+        s = settings[label]
+        span = (int(s["options"][0]["id"]), int(s["options"][-1]["id"])) if s["type"] == "choice" else \
+            (int(s["minimum"]), int(s["maximum"]))
+        assert span == (low, high) and s["value"] == str(default), label
+    assert ('new Entry("aquarium_jellyfish", "jellyfish", "Jellyfish")' in
+            (ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/LevelSettingsRegistry.java").read_text())

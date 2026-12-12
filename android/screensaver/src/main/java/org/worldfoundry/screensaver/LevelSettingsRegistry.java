@@ -22,6 +22,11 @@ import java.util.List;
  * Sea Stars was the first user, and its stem keeps the names it shipped with: prefs
  * {@code sea-stars}, wire ids {@code sea-stars.*}. Adding a level is one row here plus its asset.
  * No prefix may be a prefix of another (the provider routes {@code setSetting} on it).
+ *
+ * <p>A row may name more levels after its title: they are the same scene in another look and share
+ * the row's asset, values and wire ids (both Thai Reefs, one {@code ReefSettings}). Sharing is what
+ * keeps a rotation from carrying one level's values into the other, since the engine keys launch
+ * overrides by the holder's schema. The Aquarium assets come from scripts/gen-aquarium-settings-assets.py.
  */
 final class LevelSettingsRegistry {
     static final class Entry {
@@ -30,12 +35,17 @@ final class LevelSettingsRegistry {
         final String stem;
         /** Shown before each field's label in the provider's list ("Yule Lads' Cove: Houses"). */
         final String title;
+        /** Other catalogue ids that read this row: the same scene in another look. Usually empty. */
+        final List<String> also;
 
-        Entry(String tank, String stem, String title) {
+        Entry(String tank, String stem, String title, String... also) {
             this.tank = tank;
             this.stem = stem;
             this.title = title;
+            this.also = Collections.unmodifiableList(Arrays.asList(also));
         }
+
+        boolean reads(String id) { return tank.equals(id) || also.contains(id); }
 
         String asset() { return stem + "-settings.json"; }
         String prefs() { return stem; }
@@ -44,6 +54,17 @@ final class LevelSettingsRegistry {
 
     static final List<Entry> ENTRIES = Collections.unmodifiableList(Arrays.asList(
             new Entry("aquarium_sea_stars", "sea-stars", "Sea Stars"),                    // aquarium flavor
+            new Entry("aquarium", "clownfish", "Clownfish"),                               // aquarium flavor
+            new Entry("aquarium_blue_shrimp", "blue-shrimp", "Blue Shrimp"),               // aquarium flavor
+            new Entry("aquarium_betta", "betta", "Betta"),                                 // aquarium flavor
+            new Entry("aquarium_jellyfish", "jellyfish", "Jellyfish"),                     // aquarium flavor
+            new Entry("aquarium_lionfish", "lionfish", "Lionfish"),                        // aquarium flavor
+            new Entry("aquarium_plants", "planted-tank", "Planted Tank"),                  // aquarium flavor
+            new Entry("aquarium_arowana", "arowana", "Arowana"),                           // aquarium flavor
+            new Entry("aquarium_tiger_barbs", "tiger-barbs", "Tiger Barbs"),               // aquarium flavor
+            new Entry("aquarium_thai_reef", "thai-reef", "Gulf of Thailand Reef",
+                      "aquarium_thai_reef_anime"),                                         // aquarium flavor
+            new Entry("aquarium_discus", "discus", "Discus"),                              // aquarium flavor
             new Entry("tide_harbour", "tide-harbour", "Tide Harbour"),                     // clocks flavor
             new Entry("anamorphic_shards", "anamorphic-shards", "Anamorphic Shards"),      // clocks flavor
             new Entry("iceland_cuckoo_village", "iceland-cuckoo-village", "Yule Lads' Cove")));  // clocks flavor
@@ -53,7 +74,7 @@ final class LevelSettingsRegistry {
     /** The row for a catalogue id, or null: that level has no settings the Dream drives. */
     static Entry forTank(String tank) {
         for (Entry entry : ENTRIES) {
-            if (entry.tank.equals(tank)) return entry;
+            if (entry.reads(tank)) return entry;
         }
         return null;
     }

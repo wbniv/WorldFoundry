@@ -14,7 +14,8 @@ import java.util.Map;
  * user never changed (or set back to its default, which clears the saved value) is not sent at all,
  * so it stays at the OAD default and cannot drift from it. A level only ever gets its own values:
  * the overrides sent when a level starts are built from that level's settings alone, and the engine
- * keys them by the holder's schema, which is unique to one level.
+ * keys them by the holder's schema, which is unique to one registry row (two levels that share a
+ * row, like the two Thai Reefs, share its values on purpose).
  */
 final class LevelOverrides {
     /** One level's changed values by OAD field key, for its holder's schema. */

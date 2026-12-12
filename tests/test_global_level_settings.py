@@ -176,12 +176,9 @@ def test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons()
 # this setting"). Resolved from what the level places and from the built file, not from a grep of the .lev for the
 # field's name: a .lev stores a holder's fields by value only when they differ from the default.
 PACKS = {"clocks": ROOT / "wflevels/clocks-menu.manifest", "aquarium": ROOT / "wflevels/aquarium-menu.manifest"}
-# Tanks with no capabilities file yet. Only Sea Stars has one (the Aquarium Dream serves it through LevelSettings.java);
-# the other tanks wait on a decision about how the Aquarium's phone form reaches each tank's settings (plan, Inventory).
-# strict xfail: a tank that gains one must leave this list.
-TANKS_WITHOUT_CAPABILITIES = {"aquarium", "aquarium_blue_shrimp", "aquarium_betta", "aquarium_jellyfish",
-                              "aquarium_lionfish", "aquarium_plants", "aquarium_arowana", "aquarium_tiger_barbs",
-                              "aquarium_thai_reef", "aquarium_thai_reef_anime", "aquarium_discus"}
+# Every tank now has one (2026-12-12, scripts/gen-aquarium-settings-assets.py; TODO "Phone settings assets for the
+# levels that have a type"). strict xfail: a level listed here must gain one and leave the list.
+TANKS_WITHOUT_CAPABILITIES = set()
 
 
 def pack_levels():
@@ -204,7 +201,8 @@ def level_holders(level):
 def capability_files(level):
     """The generator's --out in wflevels/<id>/build.sh, the conventional wflevels/<id>/settings-capabilities.json,
     and the Android assets (Sea Stars' was patched in place: no generator command)."""
-    build = (ROOT / "wflevels" / level / "build.sh").read_text().replace("\\\n", " ")
+    build_sh = ROOT / "wflevels" / level / "build.sh"   # the clownfish tank is built by scripts/aquarium-levels.sh
+    build = build_sh.read_text().replace("\\\n", " ") if build_sh.exists() else ""
     outs = [ROOT / m for m in re.findall(r"gen-settings-capabilities\.py .*?--out\s+(\S+)", build)]
     outs.append(ROOT / "wflevels" / level / "settings-capabilities.json")
     outs.extend(sorted((ROOT / "android/screensaver/src").glob("*/assets/*-settings.json")))
@@ -231,7 +229,13 @@ def test_every_pack_levels_built_file_lists_show_framerate(pack, level):
     for p, l in pack_levels()])
 def test_every_pack_level_has_capabilities_with_show_framerate_on(pack, level):
     (name, cls), = level_holders(level)
-    owner = json.loads((ROOT / "wflevels" / level / "actor-map.json").read_text())["indices"][name]
+    actor_map = ROOT / "wflevels" / level / "actor-map.json"
+    if actor_map.exists():
+        owner = json.loads(actor_map.read_text())["indices"][name]
+    else:   # the clownfish tank writes no actor map: the holder's place among the level's objects
+        names = [re.search(r"\{ 'NAME' \"([^\"]+)\" \}", c).group(1)
+                 for c in (ROOT / "wflevels" / level / f"{level}.lev").read_text().split("{ 'OBJ'")[1:]]
+        owner = names.index(name) + 1
     matches = [o for path in capability_files(level) for o in json.loads(path.read_text())["objects"]
                if o["owner"] == owner and o["type"].lower() == cls]
     assert matches, f"{level}: no capabilities file describes {name} ({cls}, actor {owner})"

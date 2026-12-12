@@ -49,12 +49,13 @@ def test_the_nine_fields_have_the_d9_ranges_and_defaults_and_are_live():
         assert f["live"], f"{label} must be SHOW_AS_LIVE or a runtime edit has no effect"
 
 
-GLOBAL_FIELDS = {"Show framerate"}   # oas/global_settings.inc: every settings type carries these
+# oas/global_settings.inc: every settings type carries these, in this order (Mipmapping joined 2026-12-06)
+GLOBAL_FIELDS = ["Show framerate", "Mipmapping"]
 
 
 def test_only_the_nine_settings_fields_and_the_global_ones_are_live():
     live = {f["key"] for f in catalog()["fields"] if f["live"]}
-    assert live == set(FIELDS) | GLOBAL_FIELDS
+    assert live == set(FIELDS) | set(GLOBAL_FIELDS)
 
 
 def test_default_and_maximum_population_match_the_plan():
@@ -363,7 +364,7 @@ def test_the_asset_offers_exactly_the_nine_fields_with_the_d9_ranges():
     owner = doc["objects"][0]
     assert owner["type"] == "SeaStarsSettings"
     settings = {s["key"]: s for s in owner["settings"]}
-    assert list(settings) == list(FIELDS) + sorted(GLOBAL_FIELDS)   # the nine, then the global sheet
+    assert list(settings) == list(FIELDS) + GLOBAL_FIELDS   # the nine, then the global sheet
     for label, (low, high, default) in FIELDS.items():
         s = settings[label]
         assert not s["readonly"], label
