@@ -1,0 +1,105 @@
+{
+ "shots": {
+  "performance": {
+   "png": "performance.png",
+   "clock": "10:05:00.000",
+   "view": 2,
+   "backdrop": "none",
+   "camera_error_mm": 0.0
+  },
+  "market-street": {
+   "png": "market-street.png",
+   "clock": "10:05:00.000",
+   "view": 3,
+   "backdrop": "none",
+   "camera_error_mm": 0.0
+  },
+  "oblique": {
+   "png": "oblique.png",
+   "clock": "10:05:00.000",
+   "view": 4,
+   "backdrop": "none",
+   "camera_error_mm": 0.0
+  },
+  "hillside": {
+   "png": "hillside.png",
+   "clock": "10:05:00.000",
+   "view": 5,
+   "backdrop": "none",
+   "camera_error_mm": 0.0
+  },
+  "still": {
+   "png": "still.png",
+   "clock": "10:05:00.000",
+   "view": 1,
+   "backdrop": "none",
+   "camera_error_mm": 0.0
+  },
+  "journey-market-street": {
+   "png": "journey-market-street.png",
+   "clock": "10:01:14.142",
+   "view": 0,
+   "backdrop": "none",
+   "camera_error_mm": 0.25
+  },
+  "journey-lookout": {
+   "png": "journey-lookout.png",
+   "clock": "10:03:13.154",
+   "view": 0,
+   "backdrop": "none",
+   "camera_error_mm": 0.06
+  },
+  "backdrop-ridge-performance": {
+   "png": "backdrop-ridge-performance.png",
+   "clock": "10:05:00.000",
+   "view": 2,
+   "backdrop": "ridge",
+   "camera_error_mm": 0.0
+  },
+  "backdrop-ridge-oblique": {
+   "png": "backdrop-ridge-oblique.png",
+   "clock": "10:05:00.000",
+   "view": 4,
+   "backdrop": "ridge",
+   "camera_error_mm": 0.0
+  },
+  "backdrop-slope-performance": {
+   "png": "backdrop-slope-performance.png",
+   "clock": "10:05:00.000",
+   "view": 2,
+   "backdrop": "slope",
+   "camera_error_mm": 0.0
+  },
+  "backdrop-slope-oblique": {
+   "png": "backdrop-slope-oblique.png",
+   "clock": "10:05:00.000",
+   "view": 4,
+   "backdrop": "slope",
+   "camera_error_mm": 0.0
+  }
+ },
+ "dial": {
+  "pixels": 6552,
+  "height_px": 93,
+  "width_px": 94,
+  "frame_px": 720,
+  "fraction": 0.1292,
+  "expected_fraction": 0.1285,
+  "projected_centre": [
+   640,
+   325
+  ]
+ },
+ "dial_still": {
+  "pixels": 6552,
+  "height_px": 93,
+  "width_px": 94,
+  "frame_px": 720,
+  "fraction": 0.1292,
+  "expected_fraction": 0.1285,
+  "projected_centre": [
+   640,
+   325
+  ]
+ }
+}
