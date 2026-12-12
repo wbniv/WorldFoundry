@@ -1,0 +1,167 @@
+# Loading screen and load time
+
+A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md). It is the standard for what a village shows while it loads (the art, the title and the progress indicator) and for how long that takes: why bundles are stored, how the engine reads a level, what a new asset costs, and how to measure a launch on cast1. Its attached resources are in [`loading-and-load-time/`](loading-and-load-time/) ([README](loading-and-load-time/README.md)); a plan copies or runs them rather than linking to older plans. The general mechanism is in the level guide's [Load time on Android](../../level-building.md#load-time-on-android-bundle-compression-and-level-position) and the pack HOWTO's [Loading screens](../combine-levels-chooser-and-screensaver-launch.md#loading-screens).
+
+**Use it when** a village gets loading art, joins a pack, or adds permanent assets, and before every deploy of a pack.
+
+## The standard
+
+1. **Every `.iff` bundle in an APK is stored, never deflated.** `androidResources { noCompress += ".iff" }` in both Android projects covers every flavor; `python3 scripts/check-screensaver-apk-assets.py FLAVOR APK` fails on a deflated or misaligned bundle, and `--audit` checks every APK on the machine. Check it on every pack before it is installed.
+2. **The engine reads a level forward.** The permanent chunk (PERM) is one seek and one read, parsed in memory; disk reads continue from the current position without a seek; nothing reads a bundle piecewise in a loop. A new engine reader keeps to this.
+3. **A village's load cost is its own bytes**, not its place in the roster: about the PERM chunk read once, plus converting and uploading its texture pages, plus its first frame. Measure it on cast1 ([below](#measuring-load-phases-on-cast1)).
+4. **One loading image per village**: 1280 × 720 PNG, about 2&nbsp;MB, made from concept art that matches the built scene, with the title panel over a calm part of the picture. Plain bar unless the plan asks for a styled indicator.
+5. **The indicator is honest**: it counts only the permanent assets, shows "Loading…" without a bar while the total is unknown, never moves backwards, and the overlay stays until the first complete frame is swapped.
+6. **No timing hold in normal builds.** The capture-only hold exists on macOS and iOS for CI captures, off by default; Android has none.
+
+## How a launch is spent
+
+```mermaid
+flowchart LR
+    A["host start<br/>wf_dream: start level N"] --> B["audio ready"]
+    B -->|"UI font: reads the<br/>last chunk of the bundle"| C["UI_FONT"]
+    C -->|"shell script,<br/>seek forward to the level"| D["loading: start<br/>(overlay already drawn)"]
+    D -->|"RAM, TOC, ASMP, LVL;<br/>IPLT/DLOG locator"| E["leveldata"]
+    E -->|"PERM chunk:<br/>one forward read"| F["assets=0/N<br/>(bar can start)"]
+    F -->|"AssetSlot: convert<br/>and upload from memory"| G["assets=N/N"]
+    G -->|"actors, first frame, swap"| H["presented<br/>(overlay removed)"]
+```
+
+Each label is a logcat line from the engine thread (`wf_dream`, `__android_log_print`) or stdio forwarded by the host's pump thread (`audio`, `UI_FONT`, `leveldata`), whose timestamps are an upper bound on when the line was written. `loading: start`, `progress … assets=` and `presented` are written by [dream_host.cc](../../../android/screensaver/src/main/cpp/dream_host.cc); `WFLoading: artwork drawn` and `completed indicator drawn; draws=D draw-fps=F` by the loading view.
+
+### Measured on cast1
+
+Seconds between markers, read from `check` job logcats with [`load_timeline.py`](loading-and-load-time/load_timeline.py) (the five launches are its [fixtures](loading-and-load-time/fixtures/)). The pack is the 19-level, 79&nbsp;MB Clocks `cd.iff`; the probe is the same last level alone in a 6.3&nbsp;MB bundle.
+
+| Stage | Last level, pack deflated, old reader | Same level, one-level probe, deflated | Last level, pack stored | Cloudgate Gompa, pack deflated | Cloudgate Gompa, pack stored |
+|---|---:|---:|---:|---:|---:|
+| audio ready → `UI_FONT` | 0.988 | 0.068 | 0.020 | 1.036 | 0.023 |
+| `UI_FONT` → `loading: start` | 0.959 | 0.026 | 0.020 | 0.368 | 0.022 |
+| `loading: start` → `leveldata` | 0.002 | 0.004 | 0.009 | 0.960 | 0.016 |
+| `leveldata` → `assets=0/7` | 11.417 | 0.161 | 0.007 | 9.671 | 0.502 |
+| `assets=0/7` → `assets=7/7` | 0.052 | 0.059 | 0.074 | 0.611 | 0.690 |
+| `assets=7/7` → `presented` | 0.305 | 0.361 | 0.343 | 1.413 | 0.981 |
+| **host start → `presented`** | **13.815** | **0.865** | **0.544** | **14.123** | **2.284** |
+
+What the columns show:
+
+- **A deflated bundle priced a level by its position, not its content.** Android serves a deflated asset over 64&nbsp;KB through a streaming inflater: a forward seek inflates and discards the gap, and a backward seek, even by one byte, restarts from byte 0 (`StreamingZipInflater::seekAbsolute` in the Android framework). The old PERM reader made 12 backward seeks for 7 assets, each re-inflating about 73&nbsp;MB at about 77.5&nbsp;MB/s: 11.4&nbsp;s. The same level from the front of a small bundle took 0.165&nbsp;s. The UI font (a fresh handle reading the last chunk) cost 1.0&nbsp;s for every level, and the forward seek to a late level 0.9&nbsp;s.
+- **Stored, the whole launch of a small village is about half a second.** The terms that grew with the bundle are gone. Gompa's remaining 0.5&nbsp;s before its count is its 33.75&nbsp;MB PERM read once (about 67&nbsp;MB/s on a first launch), and its 0.6 to 0.7&nbsp;s count is its atlas upload.
+- **Gompa's 0.96&nbsp;s header while deflated** is the one backward seek left in `Level::Level`: after reading an IPLT or DLOG locator's payload it seeks back to resume. With stored bundles it costs one 2&nbsp;KB sector re-read (0.016&nbsp;s above) and stays, because removing it would reorder palette setup ahead of the texture uploads.
+
+The current reader (A2, [permread.hp](../../../wfsource/source/asset/permread.hp) `ReadPermanentAssets`) was measured on cast1 too: last level 0.044 and 0.013&nbsp;s to `assets=0/7` (first and second launch after install), host to presented 0.59 and 0.49&nbsp;s; Gompa 0.566 and 0.092&nbsp;s, 2.21 and 1.77&nbsp;s. The second launch is faster because the APK's pages are cached; report both.
+
+## What a new asset costs
+
+With stored bundles and the current reader, measured unless marked:
+
+| Cost | How big | Evidence |
+|---|---|---|
+| Reading PERM before the count | the chunk's bytes at about 60 to 70&nbsp;MB/s on a first launch; much less when cached | Gompa 33.75&nbsp;MB: 0.50 to 0.59&nbsp;s first launch, 0.09 to 0.26&nbsp;s second; Yule Lads' Cove 2.3&nbsp;MB: 0.01 to 0.06&nbsp;s |
+| Converting and uploading textures in the count | grows with page size; a large page takes seconds | Gompa's 33.7&nbsp;MB atlas: 0.59 to 0.81&nbsp;s. An older Gompa with two large pages: about 3.5 and 2.0&nbsp;s for those two steps, whatever the storage or reader |
+| First frame after the count | 0.3&nbsp;s for a small scene, about 1&nbsp;s for Gompa | table above |
+| Its place in the roster | nothing while the bundle is stored | the stored columns; the replay's stored estimate |
+| Peak memory | the whole PERM chunk is held while the slots are built | `ReadPermanentAssets` reads it whole (source) |
+
+**Rule of thumb (estimate):** a village's launch is about 0.5&nbsp;s plus its PERM megabytes over 65&nbsp;MB/s plus its texture conversion, which is where a big village should look first. The stored read rate is an estimate from Gompa's one chunk, not a measured device rate.
+
+**If a bundle were ever deflated again** (a store or size limit), the replay prices it: [`load_seek_replay.py`](loading-and-load-time/load_seek_replay.py) walks the engine's seeks against an APK's own bytes. With the current reader there are no rewinds in PERM, so a deflated bundle costs the UI font read (`bundle size / rate`, every level), the seek to the level (`offset / rate`) and, for a level with an IPLT or DLOG locator, one more `offset / rate` in the header. With the old reader each extra asset added about two rewinds, about 1.9&nbsp;s each for the last level. Put heavy levels early in such a roster.
+
+```text
+$ load_seek_replay.py --engine 5d2c651b9 screensaver-clocks-release-dfhd1-4ba55744e.apk 0 16 17 18
+assets/cd.iff: 79081472 bytes, stored (79081472 in the APK)
+UI font read (fresh handle, inflates to the end): 1.02 s; UIFT at 76.31 MB
+level  assets  offset MB  seek s  header s  pre-count s (rewinds)  loop s
+L0          5       0.00    0.00      0.00         0.01 (11)          0.00
+L16         7      32.36    0.42      0.90         9.39 (12)          0.44
+L17         7      69.68    0.90      0.00        11.08 (12)          0.03
+L18         7      72.75    0.94      0.00        11.56 (12)          0.03
+```
+
+The default `--engine a2` on the same APK gives 0 rewinds and pre-counts of 0.00, 0.44, 0.03 and 0.03&nbsp;s. The replay matched cast1 within about 0.3&nbsp;s on every modelled stage for two levels of different layout (the 11.56 against 11.40 to 11.57&nbsp;s measured, Gompa's 9.39 against 9.67&nbsp;s and its 0.90&nbsp;s header against 0.96&nbsp;s). It does not model GPU uploads.
+
+### The sweep across flavors
+
+`load_seek_replay.py --sweep [LABEL=]PATH[,MANIFEST] ...` prints one row per level of every bundle given. Run over every shipped flavor with the old reader, deflated, it flagged ten levels over 2&nbsp;s, all late in a big bundle: Clocks 11 to 18 (2.2 to 11.6&nbsp;s) and the Aquarium's last two tanks (2.7 and 3.0&nbsp;s). Every other level of Advent, Seahorse, Planted, the spikes and the game apps was under 2&nbsp;s because its bundle is small or the level sits near the front. Every flavor's newest APK, rewritten stored with `swap-apk-assets.py`, passes `check-screensaver-apk-assets.py`. Run the sweep on a new pack with the default reader: every pre-count should be the PERM read and nothing else.
+
+## Measuring load phases on cast1
+
+```mermaid
+sequenceDiagram
+    participant P as Plan
+    participant C as Coordinator
+    participant D as cast1
+    P->>C: install the pack (WF_CC_LARGE_APK=bytes over 64 MB)
+    P->>C: check, APP=clocks, LEVEL=village id
+    C->>D: am start with org.worldfoundry.screensaver.LEVEL
+    D-->>C: logcat, wf.log, screenshot
+    P->>C: check again (second launch, cached)
+    P->>P: load_timeline.py on both logcats
+```
+
+1. **Check the APK first:** `python3 scripts/check-screensaver-apk-assets.py clocks <apk>` passes (stored, aligned, the current bundle, roster and art).
+2. **Launch the level by id** with a `check` job that carries the `org.worldfoundry.screensaver.LEVEL` extra; the engine's own menu does not apply saved settings, and a `task` line drops `LEVEL` unless it is in the environment ([pack HOWTO, section 6](../combine-levels-chooser-and-screensaver-launch.md#6-test-it-on-a-real-chromecast-through-the-coordinator)). An APK over the coordinator's 64&nbsp;MB upload limit needs `WF_CC_LARGE_APK=<bytes>` on the install.
+3. **Run two launches:** the first after install and a second straight after it. Read both logcats with `load_timeline.py`; report both columns.
+4. **To separate content from packaging,** compare with a one-level probe: `scripts/swap-apk-assets.py --apk <pack> --file assets/cd.iff=<one-level bundle> --file assets/levels.manifest=<one-line roster> --out <probe>`. The one-line roster matters: with the pack's roster the LEVEL extra asks the one-level bundle for the pack's index and the app leaves (`target-left-foreground`). With stored bundles, `loading: start` → `assets=0/N` should be about the same in both; a large gap means the bundle is deflated again.
+5. **Restore the device** (APK and settings, read back with `screensaver-list`) and record it.
+
+`load_timeline.py` prints `—` for a marker an older build does not write; builds before the loading events (the Aquarium's of early December) need their stdio markers read by hand.
+
+## The loading screen
+
+[![The plain-bar panel over Yule Lads' Cove's art at 1920 × 1080: unknown phase, then 50 %](loading-and-load-time/example-panel.png)](loading-and-load-time/example-panel.png)
+
+The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Cove's art (that level ships the Night halo instead; this is what a level without a style gets).
+
+**What the Android view draws** ([GompaLoadingView.java](../../../android/screensaver/src/main/java/org/worldfoundry/screensaver/GompaLoadingView.java), read from the source):
+
+- the art from `loading/<level-id>.png` (Gompa: `gompa-loading.png`), decoded as RGB_565 and fitted to the screen on a dark backdrop; a level without art gets the same panel on the backdrop;
+- `unit` = max(1, fitted width / 800): 2.4&nbsp;px when 16:9 art fills a 1080p screen;
+- a 150-unit gradient panel along the bottom, from clear to `0xe6101719`;
+- the title from `levels.manifest`, cream, 21 units, bold; the label "Loading…" or "Loading assets N%", 15 units;
+- the indicator chosen by `LoadingIndicator.STYLES`: `BAR` (5 units, tan) for every level not listed, `PRAYER_FLAGS` for Cloudgate Gompa, `LAVA_HALO` (the Night halo) for Yule Lads' Cove;
+- animation on one 67&nbsp;ms tick, about 15 draws a second (measured 14.9 to 15.3 on cast1; the Night halo costs no more than the bar).
+
+**The art.**
+
+| Check | Standard | How |
+|---|---|---|
+| Source | concept art that matches the built scene; the version whose layout the level does not follow is not used | plan review |
+| Size | 1280 × 720 PNG, 16:9, about 2&nbsp;MB (1.84&nbsp;MB as RGB_565 in memory) | `loading_art.py make`, then `check` |
+| Panel | the lowest 150 units (a third of the height) falls on calm ground; no performer, the dial or the mascot under it | `loading_art.py mock` at 1920 × 1080 and 1280 × 720 |
+| Title | contrast against what lies under the title: Yule Lads' Cove's accepted art measures a median 7.0:1 and a 5th percentile 4.8:1 at 1920 × 1080 (6.9 and 4.5 at 1280 × 720), minimum 2.5:1 on a few bright flowers | `loading_art.py check --title` |
+| Packaging | one `"<source>" to "<asset>"` pair in `clocksLoadingArt` ([build.gradle.kts](../../../android/screensaver/build.gradle.kts)); the level and size in `EXPECTED_SIZE` in [tests/test_loading_art.py](../../../tests/test_loading_art.py) | `check-screensaver-apk-assets.py clocks` compares each pair byte for byte |
+| Other hosts | macOS and iOS take `<level-id>.png` from `WF_LOADING_ASSETS_DIR` | add the file there |
+
+**A styled indicator** is optional. It is one line in `LoadingIndicator.STYLES` and a drawing branch in the view, and it must keep the honesty rules: an unknown-phase form, ambient motion independent of progress, cheap 2D drawing, legible on the TV. With stored bundles the counted phase lasts 0.05 to 0.7&nbsp;s, so a styled indicator is seen almost only in its unknown-phase form; design that form first.
+
+**The capture-only hold.** `WF_LOADING_TEST_HOLD_MS` (1 to 5000&nbsp;ms) keeps the loading overlay up after it is shown, for a CI screenshot; it exists only in the macOS and iOS hosts ([window_macos.mm](../../../wfsource/source/hal/macos/window_macos.mm), [native_app_entry.mm](../../../wfsource/source/hal/ios/native_app_entry.mm)) and in [codemagic.yaml](../../../codemagic.yaml)'s capture steps. Android has none, so on cast1 a lit indicator lasts too short for the capture tool and only mocks show it. A TODO keeps the Android hold parked until a load is long enough to need it.
+
+## Verification
+
+1. **APK:** `check-screensaver-apk-assets.py <flavor> <apk>` passes.
+2. **Replay:** `load_seek_replay.py --sweep <apk>` shows each pre-count as the PERM read alone; the only backward seek is one in the header of a level with an IPLT or DLOG locator.
+3. **cast1:** two `check` launches by id, `load_timeline.py` on both; host start → presented within about a second of the rule of thumb above, and the overlay's `draw-fps` near 15.
+4. **Art:** `loading_art.py check` prints no problem; the mock frames are in the plan; `tests/test_loading_art.py` passes in the container.
+5. **Capture:** a screenshot during the load shows the art, the title and "Loading…" on cast1, and the scene with no overlay after it.
+
+## Pitfalls
+
+- **A successful build can carry an old bundle or a deflated one.** Check the bytes, not the build log.
+- **A probe with the pack's roster** leaves the app at launch (`target-left-foreground`); give it a one-line `levels.manifest`.
+- **Launching from the engine's menu** does not apply saved settings; use the LEVEL extra.
+- **The first launch after install is slower** (cold pages); a single sample cannot tell 50&nbsp;ms apart.
+- **A short loading phase is not a broken indicator.** With stored bundles the bar barely moves before the first frame.
+- **`assets=0/0` lines** come after the counted phase (room and other loads); they are not progress.
+
+## Open items
+
+- The stored read rate: one chunk's measurement, not a device figure.
+- Texture conversion and upload of large pages: seconds for a big page; not yet broken down per page or format.
+- No Android capture-only hold (parked until a load is long enough to need it).
+- The Pixel and the tablet: launches not timed (the tablet's `screensaver-show` keeps no logcat).
+- The macOS and iOS hosts have no `WF_LOADING_ASSETS_DIR` entry for Yule Lads' Cove yet.
+- Every flavor other than Clocks needs a rebuilt native library to get the current reader; until it is rebuilt, its old reader's rewinds cost one sector each on a stored APK, and the next Gradle build of each flavor stores its bundles by the build setting.
+
+---
+
+Provenance: the "Load time on Android" section of `docs/level-building.md`; the "Loading screen", "Loading indicator: Night halo" and "Load time" sections (A1, A2, consecutive disk reads) of `docs/plans/2026-12-02-icelandic-cuckoo-village.md` and its `load_seek_replay.py`, `make_loading_screen.py` and `build_loading_mock.py`; `docs/investigations/2026-12-11-yule-lads-cove-progress-bars.md`; `docs/investigations/2026-12-07-gompa-startup-performance.md`; the cast1 logcats in `build/coordinator-artifacts/loadtime-2026-12-11/`; the code in `android/screensaver` and `scripts/check-screensaver-apk-assets.py`, `scripts/swap-apk-assets.py`.
