@@ -146,4 +146,19 @@ The visible surface is the engine's generic hold-A form, which lists a holder's 
     Every `.lvl` grew by 1496 bytes (probably the global settings added since, such as Mipmapping); the empty `Room0.tga` is `b7ebf8f5d` (a one-room level cooks into the perm page). Those five tanks keep their committed bytes: they were restored before both bundles were packed, and the menu bundle holds HEAD's bytes of each. The seven touched tanks are committed with the drift (decided 2026‑12‑11). Tracing it is the TODO item "The committed Clocks levels no longer match what their sources build". **PASS** (drift recorded, nothing committed for the untouched tanks)
 6. Device check (hold OK one second, expect the form): pending the phone-asset item; no device is used in this change.
 
-    Not run: pending the phone-asset item, as planned.
+    Run 2026‑12‑12 with the phone-asset item (`be3749333`), on cast1 with APK `bf9f64e8…` (installed by J‑d14c8d4278ef). The form itself was not opened; the check writes a saved value the way the phone does, through the coordinator's `screensaver-setting-set`, then starts the tank with `org.worldfoundry.screensaver.LEVEL`:
+
+    ```
+    J-35690068725a  setting-set tiger-barbs.population=10   failed: "setting is not offered by the installed app"
+                    (the job asks the selected Dream's provider; Clocks was selected)
+    J-b65daeddccf7  select AquariumDreamService             completed
+    J-baff54bb567b  setting-set tiger-barbs.population=10   completed; provider readback 49 -> 10, 60 settings advertised
+    J-bd081c1467f5  setting-set blue-shrimp.population=5    completed
+    J-3fc81deee541  select ClocksDreamService               completed (Aquarium selected for 56 s)
+    J-ae3cf517323b  check aquarium_tiger_barbs, 45 s        about 10 barbs at 38 s, 63.0 fps (default: about 49, 29.8 fps)
+    J-b9b709593f75  check aquarium_blue_shrimp, 45 s        about 5 shrimp at 38 s (default: about 23)
+    logcat: no FATAL, SIGSEGV or SIGABRT in either check
+    restore: J-0ebccd96a1bb select Aquarium, J-eac5e902060e barbs 49, J-2d44a31bb9b9 shrimp 23, J-572e8def342f select Clocks
+    ```
+
+    Evidence in `build/coordinator-artifacts/`: `cast1-phonesettings-tigerbarbs-pop10-38s.png`, `cast1-phonesettings-blueshrimp-pop5-38s.png` (against `cast1-tanksettings-tigerbarbs-38s.png` and `cast1-tanksettings-blueshrimp-38s.png` at the defaults), both logcats, the Tiger Barbs `wf.log`, and `cast1-phonesettings-barbs-pop10-setting.json` (the provider's readback). **PASS** for the saved-setting path; the hold-OK form was not opened on the device.
