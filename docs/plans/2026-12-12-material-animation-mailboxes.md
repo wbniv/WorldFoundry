@@ -33,7 +33,7 @@ Add `MATERIAL_UV_U` and `MATERIAL_UV_V` (slot 0, with slot-addressed variants as
 - **Do it in the shader, not the bake.** Re-baking every primitive every frame (what `SetMaterialOpacity` does on change) is too expensive for a value that changes each frame. Pass the offset as a uniform per material draw (the modern backend, `gfx/glpipeline/backend_modern.cc`, already has per-draw uniforms such as `u_alpha_cutout`).
 - **Wrap inside the atlas cell.** Levels pack many images into one perm page, so a plain `fract(uv + offset)` would wrap across the page. The shader needs the cell's origin and size (from the material's texture rectangle) and wraps inside it. The Gompa "shader repeat inside a packed tile" spike ([renderer spikes](../investigations/2026-12-06-gompa-renderer-spikes/README.md)) is the starting point; it is the same wrap. Mip levels at the cell edge need care (the packed-atlas bleed noted in the minified-surfaces standard).
 - **Fixed-point precision:** keep the offset in a float uniform and bound it per period so it stays precise over hours (a pure function of the clock, like every other motion, HOWTO T2).
-- **Backends:** the modern GL backend (Linux, Android) first. The Metal backend (iOS, macOS) and any fixed-function path need parity or an explicit "ignored" rule; this request does not check which backends carry the other mailboxes, which is the first question for the implementer.
+- **Backends:** the modern GL backend (Linux, Android) first. **Metal (iOS, macOS) should strive for parity, but parity is not strictly required** (Will, 2026‑12‑12): where Metal is behind, the new mailboxes are documented as ignored there, not blocking. Any fixed-function path needs the same explicit rule. This request does not check which backends carry the other mailboxes, which is the first question for the implementer.
 
 ### C. Exporter and docs
 
@@ -64,7 +64,7 @@ Measure on cast1 before and after for the Gompa waterfall (draws, triangles, fra
 1. **Spike (desktop engine, container):** add A and B behind a build flag in a branch; draw a textured quad scrolling inside an atlas cell; check the cell-edge wrap and a mip level.
 2. **Tests:** a unit test that each new mailbox reaches the right material slot (mock render object); a render comparison that an unused build is byte-identical to today's frames (every existing level, no change); the zForth VM host recording the new writes (the existing hosts stub them).
 3. **Port Gompa's smoke** to A and check that the smoke fades (it should, once its slot is addressed), with a before and after capture. Port the Gompa waterfall to B as the cost test, and take the cast1 A/B/A.
-4. **Backends and docs:** parity or a documented "ignored" rule on Metal and the fixed-function path; update `level-building.md`, the sub-HOWTOs and the Marigold Plaza plan.
+4. **Backends and docs:** Metal strives for parity, with a documented "ignored" rule if it is not ready (not a blocker), and the same rule for any fixed-function path; update `level-building.md`, the sub-HOWTOs and the Marigold Plaza plan.
 5. **Approval gate:** Will approves before step 1, because it changes the engine.
 
 **Verification:** the existing engine test suites pass unchanged; the unused-build frame comparison is identical; Gompa's smoke fades on the desktop engine and on cast1; the waterfall's draw and triangle counts and frame time are recorded A/B/A.
