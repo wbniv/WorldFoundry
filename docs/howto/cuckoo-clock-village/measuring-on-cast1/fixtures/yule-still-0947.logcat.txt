@@ -1,0 +1,42 @@
+12-11 09:48:04.186 16636 16668 I wf_dream: frame-window: start-ns=284265016056587 end-ns=284270029519048
+12-11 09:48:04.187 16636 16668 I wf_dream: frame-profile: total frames=178 mean=11.3279 p50=10.6087 p95=12.9259 max=50.5924 cpu-ms
+12-11 09:48:09.214 16636 16668 I wf_dream: frame-window: start-ns=284270029519048 end-ns=284275056376717
+12-11 09:48:09.215 16636 16668 I wf_dream: frame-profile: total frames=209 mean=10.6523 p50=10.4293 p95=12.7282 max=14.2650 cpu-ms
+12-11 09:48:14.246 16636 16668 I wf_dream: frame-window: start-ns=284275056376717 end-ns=284280088851011
+12-11 09:48:14.246 16636 16668 I wf_dream: frame-profile: total frames=212 mean=10.4286 p50=10.3359 p95=12.1621 max=13.7060 cpu-ms
+12-11 09:48:19.251 16636 16668 I wf_dream: frame-window: start-ns=284280088851011 end-ns=284285094506014
+12-11 09:48:19.252 16636 16668 I wf_dream: frame-profile: total frames=213 mean=10.4902 p50=10.2911 p95=12.2648 max=14.0904 cpu-ms
+12-11 09:48:24.261 16636 16668 I wf_dream: frame-window: start-ns=284285094506014 end-ns=284290104499099
+12-11 09:48:24.262 16636 16668 I wf_dream: frame-profile: total frames=211 mean=10.4056 p50=10.2810 p95=11.9523 max=13.7302 cpu-ms
+12-11 09:48:29.277 16636 16668 I wf_dream: frame-window: start-ns=284290104499099 end-ns=284295120499810
+12-11 09:48:29.277 16636 16668 I wf_dream: frame-profile: total frames=216 mean=10.3899 p50=10.2140 p95=12.4646 max=14.5879 cpu-ms
+12-11 09:48:34.281 16636 16668 I wf_dream: frame-window: start-ns=284295120499810 end-ns=284300124190021
+12-11 09:48:34.281 16636 16668 I wf_dream: frame-profile: total frames=210 mean=10.4346 p50=10.2277 p95=12.3274 max=13.3426 cpu-ms
+12-11 09:48:39.289 16636 16668 I wf_dream: frame-window: start-ns=284300124190021 end-ns=284305132077815
+12-11 09:48:39.289 16636 16668 I wf_dream: frame-profile: total frames=211 mean=10.4101 p50=10.1820 p95=12.2692 max=13.8464 cpu-ms
+12-11 09:48:44.309 16636 16668 I wf_dream: frame-window: start-ns=284305132077815 end-ns=284310151765192
+12-11 09:48:44.309 16636 16668 I wf_dream: frame-profile: total frames=215 mean=10.3812 p50=10.1375 p95=12.2606 max=14.1003 cpu-ms
+12-11 09:48:49.320 16636 16668 I wf_dream: frame-window: start-ns=284310151765192 end-ns=284315163025861
+12-11 09:48:49.320 16636 16668 I wf_dream: frame-profile: total frames=217 mean=10.3050 p50=10.1814 p95=11.9291 max=14.4611 cpu-ms
+12-11 09:48:54.336 16636 16668 I wf_dream: frame-window: start-ns=284315163025861 end-ns=284320179085530
+12-11 09:48:54.336 16636 16668 I wf_dream: frame-profile: total frames=210 mean=10.4374 p50=10.1550 p95=12.4956 max=14.4044 cpu-ms
+12-11 09:48:59.341 16636 16668 I wf_dream: frame-window: start-ns=284320179085530 end-ns=284325183672824
+12-11 09:48:59.341 16636 16668 I wf_dream: frame-profile: total frames=210 mean=10.4959 p50=10.3445 p95=12.1246 max=14.9568 cpu-ms
+12-11 09:49:04.345 16636 16668 I wf_dream: frame-window: start-ns=284325183672824 end-ns=284330188283368
+12-11 09:49:04.345 16636 16668 I wf_dream: frame-profile: total frames=213 mean=10.2999 p50=10.1218 p95=12.1013 max=12.9506 cpu-ms
+12-11 09:49:09.352 16636 16668 I wf_dream: frame-window: start-ns=284330188283368 end-ns=284335194862704
+12-11 09:49:09.352 16636 16668 I wf_dream: frame-profile: total frames=211 mean=10.5286 p50=10.3461 p95=12.2425 max=13.7047 cpu-ms
+12-11 09:49:14.356 16636 16668 I wf_dream: frame-window: start-ns=284335194862704 end-ns=284340198980957
+12-11 09:49:14.356 16636 16668 I wf_dream: frame-profile: total frames=217 mean=10.2044 p50=10.0201 p95=11.4319 max=16.2146 cpu-ms
+12-11 09:49:19.361 16636 16668 I wf_dream: frame-window: start-ns=284340198980957 end-ns=284345204695542
+12-11 09:49:19.362 16636 16668 I wf_dream: frame-profile: total frames=213 mean=10.4515 p50=10.2971 p95=12.3432 max=14.1072 cpu-ms
+12-11 09:49:24.365 16636 16668 I wf_dream: frame-window: start-ns=284345204695542 end-ns=284350208305920
+12-11 09:49:24.367 16636 16668 I wf_dream: frame-profile: total frames=214 mean=10.5180 p50=10.2898 p95=12.6383 max=13.8576 cpu-ms
+12-11 09:49:29.369 16636 16668 I wf_dream: frame-window: start-ns=284350208305920 end-ns=284355212629714
+12-11 09:49:29.370 16636 16668 I wf_dream: frame-profile: total frames=212 mean=10.4830 p50=10.3800 p95=12.2670 max=13.8295 cpu-ms
+12-11 09:49:34.376 16636 16668 I wf_dream: frame-window: start-ns=284355212629714 end-ns=284360219099299
+12-11 09:49:34.376 16636 16668 I wf_dream: frame-profile: total frames=220 mean=10.3660 p50=10.1270 p95=12.1880 max=14.0387 cpu-ms
+12-11 09:49:39.380 16636 16668 I wf_dream: frame-window: start-ns=284360219099299 end-ns=284365223154760
+12-11 09:49:39.381 16636 16668 I wf_dream: frame-profile: total frames=215 mean=10.3855 p50=10.1615 p95=12.2282 max=15.2006 cpu-ms
+12-11 09:49:44.401 16636 16668 I wf_dream: frame-window: start-ns=284365223154760 end-ns=284370243804054
+12-11 09:49:44.401 16636 16668 I wf_dream: frame-profile: total frames=215 mean=10.2831 p50=10.0487 p95=11.7641 max=14.0855 cpu-ms
