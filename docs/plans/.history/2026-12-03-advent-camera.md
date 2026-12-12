@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4dec043ca) | Advent Depth haze: cast1 device check recorded (FAIL: the eed92974f build leaves the screen at launch; cast1 restored) |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/2de07dbd0) | Advent: Depth haze checkbox, the camera's fog moved live through FOG_NEAR and FOG_FAR system mailboxes |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/0ed01d30c) | Advent: the camera runs on its own clock so the tour pass pans evenly; More forest candles setting; framerate on by default |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/571b5e34d) | Advent camera: a touch turn is 6 times a key (90 degrees a second), the dolly stays at 3 |
@@ -16,6 +17,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+4dec043ca	author	Will Norris
+4dec043ca	added	2
+4dec043ca	deleted	0
+4dec043ca	files	1
+4dec043ca	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 2de07dbd0	author	Will Norris
 2de07dbd0	added	6
 2de07dbd0	deleted	0
