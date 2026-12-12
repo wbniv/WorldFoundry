@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ef6f7e112) | Marigold Plaza Phase 0: desktop spike results in the plan; water moves as geometry |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/874c6d4c9) | Marigold Plaza: question 4 decided: Will is the cultural reviewer, no second reviewer |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ad503dca7) | Marigold Plaza: question 15 (flutter speed): as recommended |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/65798a633) | Marigold Plaza: question 4 (cultural review): Will lived in Mexico for many years |
@@ -18,6 +19,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+ef6f7e112	author	Will Norris
+ef6f7e112	added	115
+ef6f7e112	deleted	6
+ef6f7e112	files	1
+ef6f7e112	body	The turned papel picado string flutters across its cord (Python pose and an engine capture); a filtered\ndownscale eats the strip's holes (29 % -> 20 % keyed), so cutout maps resize with nearest; desktop\ncounters for each effect switch; cutout holes do not survive textile's mip-safe page (verified in a\nscratch cook) and the renderer never mips a cutout material; the lookout alternative (hillside east)\nsees 81 % of the square and the dial against 6 % and none. The fountain and lake wording and cost\nfollow the water and translucency sub-HOWTOs (no UV scroll; moving layers; the translucent queue).\nz-fight checks pass over the spike scene. cast1 runs and the perm page are still to come.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 874c6d4c9	author	Will Norris
 874c6d4c9	added	4
 874c6d4c9	deleted	4
