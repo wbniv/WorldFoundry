@@ -158,17 +158,16 @@ Mix them, as real places do: square or oblong cloths on strings (prayer flags, p
 - **One actor per piece** costs about 10 ms a frame for 240 pieces on cast1. Pivoted segments cost as much as a fine deformed mesh and swing stiffly.
 - **A finer mesh** (3 × 2 quads) cost about five times the coarse one's motion.
 - **`v` is not free:** using it to choose a texture row breaks the deformer's weight.
-- **A string running front to back** flutters along its own length unless it is authored along local X and turned (untested).
+- **A string running front to back** flutters along its own length unless it is authored along local X and turned. Measured on the desktop engine (Marigold Plaza's Phase 0 spike): authored along local X and turned a quarter turn, the sheets flutter across the cord (tips move 0.160 m across at amplitude 0.16, 0.030 m along it); the engine does apply the actor's yaw to a deformed mesh. The cast1 cost of a turned string is not yet measured.
 - **Pure black in the art** becomes a hole on a cutout material; keep the art off (0, 0, 0).
-- **The mip-safe page path** in textile (`make_black_opaque` in [mipmap.rs](../../../wftools/textile-rs/src/mipmap.rs)) turns zero texels into opaque black. Whether a cutout strip keeps its holes on a mip-safe page has not been checked; check the cooked page and a capture.
+- **The mip-safe page path** in textile (`make_black_opaque` in [mipmap.rs](../../../wftools/textile-rs/src/mipmap.rs)) turns zero texels into opaque black. **A cutout strip does not keep its holes on a mip-safe page** (measured in a scratch cook: 44,819 zero texels became opaque black, the strip's holes and its gutter), and the modern backend never samples mips for alpha-cutout materials, so keep cutout maps off `MIPMAP_TEXTURES`. Resize every black-keyed cutout map with **nearest** sampling, not a filtered resize: a filtered resize to 1024 × 128 kept only 19.9 % of the 29 % hole texels keyed and left about 9 % dark texels that draw as black fringes.
 - **Phase from seconds since midnight** loses precision in a 32-bit float; use seconds since the hour (or wrap an accumulator at 3600, as Gompa does).
 
 ## Open items
 
 - GPU cost of deformed strings, and the fragment cost of large holes (papel picado at about 29 %).
-- A turned actor: does a string authored along local X and rotated flutter across its cord?
+- A turned actor on cast1: the cost of a string authored along local X and rotated (the desktop result is above).
 - The twist of a printed piece with fewer designs (8 or fewer).
-- Cutout holes on a mip-safe texture page.
 - The VM harness: record the `fin-deform` arguments instead of dropping them.
 - Gompa's washing still uses flat colours; the review asked for a cloth look of its own.
 - Gompa and Marigold Plaza do not yet call the shared module; the TODO tracks the move.
