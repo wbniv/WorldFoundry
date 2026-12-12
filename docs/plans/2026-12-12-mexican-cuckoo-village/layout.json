@@ -182,11 +182,20 @@
   "y1": -9.0,
   "w": 1.4
  },
- "arcade": {
-  "x": 18.0,
-  "y0": -9.0,
-  "y1": 7.0
- },
+ "portals": [
+  {
+   "side": "west",
+   "x": -13.4,
+   "y0": -5.0,
+   "y1": 6.6
+  },
+  {
+   "side": "east",
+   "x": 13.4,
+   "y0": -6.4,
+   "y1": 5.0
+  }
+ ],
  "stair": [
   [
    8.6,
@@ -215,6 +224,104 @@
   "r": 1.7
  },
  "promenade_y": -12.5,
+ "papel_picado": [
+  [
+   [
+    -8.0,
+    -7.2,
+    5.0
+   ],
+   [
+    -8.0,
+    3.0,
+    5.0
+   ]
+  ],
+  [
+   [
+    8.0,
+    -7.2,
+    5.0
+   ],
+   [
+    8.0,
+    3.0,
+    5.0
+   ]
+  ],
+  [
+   [
+    -11.0,
+    -7.2,
+    5.4
+   ],
+   [
+    -11.0,
+    3.0,
+    5.4
+   ]
+  ],
+  [
+   [
+    11.0,
+    -7.2,
+    5.4
+   ],
+   [
+    11.0,
+    3.0,
+    5.4
+   ]
+  ],
+  [
+   [
+    -6.3,
+    3.6,
+    4.9
+   ],
+   [
+    6.3,
+    3.6,
+    4.9
+   ]
+  ],
+  [
+   [
+    -17.0,
+    -0.9,
+    4.2
+   ],
+   [
+    -12.6,
+    -0.9,
+    4.6
+   ]
+  ],
+  [
+   [
+    -17.0,
+    2.8,
+    4.2
+   ],
+   [
+    -12.6,
+    2.8,
+    4.6
+   ]
+  ],
+  [
+   [
+    -9.0,
+    10.0,
+    4.4
+   ],
+   [
+    -6.6,
+    10.0,
+    4.6
+   ]
+  ]
+ ],
  "houses": [
   [
    -10.8,
@@ -235,40 +342,58 @@
    "casona"
   ],
   [
-   -16.0,
-   -1.6,
-   4.0,
+   -15.6,
+   0.8,
+   3.6,
    3.0,
-   3.4,
-   78,
+   3.6,
+   90,
    "tienda"
   ],
   [
-   15.2,
-   -0.8,
-   4.0,
+   15.8,
+   -0.7,
+   3.6,
    3.0,
-   3.4,
-   -84,
+   3.6,
+   -90,
    "tienda"
   ],
   [
    -15.6,
-   4.2,
+   4.7,
    3.6,
    3.0,
-   3.2,
-   70,
-   "casa"
+   3.8,
+   90,
+   "tienda"
   ],
   [
-   14.4,
-   -5.6,
+   15.8,
+   -4.6,
    3.6,
    3.0,
+   3.4,
+   -90,
+   "tienda"
+  ],
+  [
+   -15.6,
+   -3.1,
+   3.6,
+   3.0,
+   3.4,
+   90,
+   "tienda"
+  ],
+  [
+   15.8,
    3.2,
-   -98,
-   "casa"
+   3.6,
+   3.0,
+   3.8,
+   -90,
+   "tienda"
   ],
   [
    -4.6,
@@ -376,7 +501,7 @@
    3.0,
    3.4,
    -80,
-   "tienda"
+   "casa"
   ],
   [
    -14.8,
@@ -406,15 +531,6 @@
    "casa"
   ],
   [
-   -20.4,
-   14.6,
-   3.6,
-   3.0,
-   3.4,
-   30,
-   "casa"
-  ],
-  [
    18.4,
    -15.0,
    4.8,
@@ -424,16 +540,106 @@
    "patio"
   ],
   [
-   -10.2,
-   -15.6,
+   -22.1,
+   13.0,
+   4.8,
+   4.0,
+   3.4,
+   61,
+   "patio"
+  ],
+  [
+   -19.9,
+   19.9,
+   4.4,
+   3.4,
+   4.2,
+   -63,
+   "casona"
+  ],
+  [
+   18.5,
+   7.9,
    3.6,
    3.0,
    3.2,
-   8,
+   -82,
+   "casa"
+  ],
+  [
+   23.5,
+   -10.2,
+   3.2,
+   2.8,
+   3.0,
+   66,
+   "casa"
+  ],
+  [
+   4.8,
+   21.4,
+   3.6,
+   3.0,
+   3.2,
+   16,
+   "casa"
+  ],
+  [
+   23.2,
+   19.1,
+   3.6,
+   3.0,
+   3.2,
+   -103,
+   "casa"
+  ],
+  [
+   22.8,
+   15.2,
+   3.2,
+   2.8,
+   3.0,
+   35,
+   "casa"
+  ],
+  [
+   -9.9,
+   21.5,
+   3.2,
+   2.8,
+   3.0,
+   34,
+   "casa"
+  ],
+  [
+   -23.5,
+   -3.5,
+   3.2,
+   2.8,
+   3.0,
+   97,
+   "casa"
+  ],
+  [
+   22.8,
+   -16.4,
+   3.6,
+   3.0,
+   3.2,
+   -35,
+   "casa"
+  ],
+  [
+   12.8,
+   14.5,
+   3.2,
+   2.8,
+   3.0,
+   78,
    "casa"
   ]
  ],
- "default_houses": 12,
+ "default_houses": 18,
  "front_eye": [
   0.0,
   -15.5,
@@ -526,7 +732,7 @@
    ]
   ],
   [
-   "arcade walk",
+   "east back street",
    [
     19.8,
     0.0,
@@ -534,7 +740,7 @@
    ]
   ],
   [
-   "arcade end",
+   "street end",
    [
     19.8,
     -9.6,
@@ -551,5 +757,67 @@
   ]
  ],
  "cam_pad": 0.6,
+ "review_views": {
+  "performance": {
+   "title": "the held performance view (Still)",
+   "eye": [
+    0.0,
+    -15.5,
+    6.0
+   ],
+   "look": [
+    0.0,
+    6.0,
+    6.4
+   ],
+   "wire": true,
+   "check": "Check: the dial at least 10 % of frame height, the hatch, the four arches and the promenade loop all clear."
+  },
+  "market-street": {
+   "title": "Journey keyframe: market street",
+   "eye": [
+    -11.0,
+    0.5,
+    3.0
+   ],
+   "look": [
+    10.0,
+    -2.5,
+    2.4
+   ],
+   "wire": false,
+   "check": "Check: the west portal frontage reads as a continuous arcade, the square and fountain beyond, nothing at the near plane."
+  },
+  "oblique": {
+   "title": "high oblique of the whole footprint",
+   "eye": [
+    -31.0,
+    -36.0,
+    30.0
+   ],
+   "look": [
+    0.0,
+    3.0,
+    1.0
+   ],
+   "wire": true,
+   "check": "Check: every house at the maximum count, scattered, the frontages, stair and lookout, no gaps at the footprint edge."
+  },
+  "hillside": {
+   "title": "Journey keyframe: the lookout, looking back down",
+   "eye": [
+    13.6,
+    19.2,
+    12.2
+   ],
+   "look": [
+    -1.0,
+    -2.0,
+    2.0
+   ],
+   "wire": false,
+   "check": "Check: the hillside path view over the roofs. Found: the clock house hides the square from the whole hillside (open question 13)."
+  }
+ },
  "dial_fraction": 0.1285
 }

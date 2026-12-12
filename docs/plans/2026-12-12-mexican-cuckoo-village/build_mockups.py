@@ -76,9 +76,13 @@ def terrain(ox=OX, oy=OY, s=S, detail=True):
     a, b = P(D.DOCK['x'] - D.DOCK['w'] / 2, D.DOCK['y1'], ox, oy, s)
     t += f'<rect x="{a:.1f}" y="{b:.1f}" width="{D.DOCK["w"] * s:.1f}" height="{(D.DOCK["y1"] - D.DOCK["y0"]) * s:.1f}" fill="#8b6a48" stroke="{INK}" stroke-width="0.8"/>'
     t += rect(*D.PLAZA, PAVE, ox, oy, s, stroke='#9d8b72', sw=1.0)
-    for k in range(int(D.ARCADE['y0']), int(D.ARCADE['y1']), 2):        # the arcade walk: piers every 2 m
-        t += rect(D.ARCADE['x'] - 0.9, k, D.ARCADE['x'] - 0.4, k + 0.5, '#a08f78', ox, oy, s)
-        t += rect(D.ARCADE['x'] + 0.4, k, D.ARCADE['x'] + 0.9, k + 0.5, '#a08f78', ox, oy, s)
+    for q in D.PORTALS:                                                # the square's portales: a roof strip and piers every 2 m
+        back = -2.2 if q['side'] == 'west' else 2.2
+        t += rect(min(q['x'], q['x'] + back), q['y0'], max(q['x'], q['x'] + back), q['y1'], '#c9b8a0', ox, oy, s, extra='opacity="0.75"')
+        y = q['y0'] + 0.4
+        while y < q['y1']:
+            t += rect(q['x'] - 0.25, y - 0.25, q['x'] + 0.25, y + 0.25, '#7d6a55', ox, oy, s)
+            y += 2.0
     pts = ' '.join('%.1f,%.1f' % P(x, y, ox, oy, s) for x, y in D.STAIR)
     t += f'<polyline points="{pts}" fill="none" stroke="#a08f78" stroke-width="{1.6 * s:.1f}" stroke-linejoin="round" stroke-linecap="round"/>'
     if detail:
@@ -118,7 +122,7 @@ def plan():
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>'
     s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">Marigold Plaza: overhead plan (50 × 40 m), default {D.DEFAULT_HOUSES} houses</text>'
     s += (f'<text x="36" y="70" font-size="15" fill="{MUTED}">Front camera at the bottom. Four numbered bays in the clock house’s portal; '
-          f'the promenade loop; 24 house sites, the first {D.DEFAULT_HOUSES} solid. From layout_data.py, not an engine capture.</text>')
+          f'the promenade loop; {len(D.HOUSES)} house sites, the first {D.DEFAULT_HOUSES} solid. From layout_data.py, not an engine capture.</text>')
     s += terrain()
     for k, hs in enumerate(D.HOUSES, 1):
         s += house_svg(k, hs, dim=k > D.DEFAULT_HOUSES)
@@ -133,7 +137,7 @@ def plan():
     s += f'<text x="{a + 10:.1f}" y="{b + 4:.1f}" font-size="12" text-anchor="start" fill="{RED}" font-weight="600">4 marks</text>'
     labels = [((-19.3, -12.0), 'lake (region option A)', '#22566e', 'middle'), ((-15.6, -15.6), 'dock', INK, 'middle'),
               ((10.4, -5.6), 'fountain', '#22566e', 'middle'), ((-10.7, -6.6), 'ofrendas (seasonal)', '#9a5a00', 'middle'),
-              ((18.0, 7.6), 'arcade walk', INK, 'middle'), ((11.2, 21.0), 'lookout', INK, 'middle'),
+              ((-13.4, 7.3), 'west portal', INK, 'middle'), ((13.4, 5.7), 'east portal', INK, 'middle'), ((11.2, 21.0), 'lookout', INK, 'middle'),
               ((7.6, 18.4), 'candle stair', '#8a5a00', 'end'), ((0.0, 9.0), 'clock house', '#fff', 'middle'),
               ((-21.0, 20.6), 'hillside: 1 m rise per m from y = 12', '#5a4a22', 'start')]
     for (x, y), txt, col, anchor in labels:
@@ -174,11 +178,11 @@ def plan():
 
 def houses_panel():
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>'
-    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">The Houses slider: 6, {D.DEFAULT_HOUSES} and 24, same fixed order</text>'
+    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">The Houses slider: 12, {D.DEFAULT_HOUSES} and {len(D.HOUSES)} (the maximum), same fixed order</text>'
     s += (f'<text x="36" y="70" font-size="15" fill="{MUTED}">Raising the count adds the next numbered site and never moves a house already there. '
           f'The clock house, the four bays, the fountain and the show do not depend on it.</text>')
     sc = 8.6
-    for k, n in enumerate((6, D.DEFAULT_HOUSES, 24)):
+    for k, n in enumerate((12, D.DEFAULT_HOUSES, len(D.HOUSES))):
         ox, oy = 250 + k * 470, 470
         vx, vy = ox - 25 * sc - 4, oy - 22 * sc - 4
         s += f'<svg x="{vx:.0f}" y="{vy:.0f}" width="{50 * sc + 8:.0f}" height="{40 * sc + 8:.0f}" viewBox="{vx:.0f} {vy:.0f} {50 * sc + 8:.0f} {40 * sc + 8:.0f}">'
@@ -186,9 +190,9 @@ def houses_panel():
         for i, hs in enumerate(D.HOUSES[:n], 1):
             s += house_svg(i, hs, ox, oy, sc)
         s += '</svg>'
-        s += f'<text x="{ox:.0f}" y="{oy + 18 * sc + 54:.0f}" font-size="24" text-anchor="middle" fill="{INK}" font-weight="600">Houses: {n}{" (default)" if n == D.DEFAULT_HOUSES else ""}</text>'
-    s += (f'<text x="36" y="842" font-size="14" fill="{MUTED}">The first twelve frame the square in the front view; later sites climb the hillside, line the market street and reach the lake and the corners.</text>'
-          f'<text x="36" y="864" font-size="14" fill="{MUTED}">Scattered on terraces, each turned to its own lane; no row of houses, none in front of the dial. Drawings from layout_data.py (checked: layout holds together).</text></svg>')
+        s += f'<text x="{ox:.0f}" y="{oy + 18 * sc + 54:.0f}" font-size="24" text-anchor="middle" fill="{INK}" font-weight="600">Houses: {n}{" (default)" if n == D.DEFAULT_HOUSES else " (maximum)" if n == len(D.HOUSES) else ""}</text>'
+    s += (f'<text x="36" y="842" font-size="14" fill="{MUTED}">The first twelve frame the square in the front view (the two portal frontages are rows by design); later sites climb the hillside, fill the back streets and reach the corners.</text>'
+          f'<text x="36" y="864" font-size="14" fill="{MUTED}">Everything but the frontages is scattered on terraces, each house turned to its own lane; none in front of the dial. Drawings from layout_data.py (checked: layout holds together).</text></svg>')
     return s
 
 
@@ -265,16 +269,16 @@ def dial(night, hh=10, mm=8):
     return s
 
 
-def elevation(night=False):
+def elevation(night=False, animal='xolo'):
     c = D.CLOCK
     sky0, sky1 = ('#141a3c', '#3b2d63') if night else ('#8ec5e6', '#f3d9b0')
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky0}"/><stop offset="1" stop-color="{sky1}"/></linearGradient></defs>'
     s += f'<rect width="{W}" height="{H}" fill="url(#sky)"/>'
     tcol = '#f2ead8' if night else INK
-    when = 'at night (21:40)' if night else 'by day, at the hour (10:00:05)'
+    when = 'at night (21:40)' if night else 'by day, at the hour (10:00:05)' + (', bird alternative' if animal == 'hummingbird' else '')
     s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{tcol}">Marigold Plaza: front elevation {when}, looking north</text>'
     sub = ('Candle glow and window lights on; the dial face lit; the moon in the day-night aperture. Hatch closed between shows.' if night else
-           'The Xoloitzcuintli out of its hatch calling the hour; the four performers in their bays; Roman numerals with a sun in the day-night aperture.')
+           ('The alternative hour bird: a hummingbird out of the same hatch' if animal == 'hummingbird' else 'The Xoloitzcuintli out of its hatch calling the hour') + '; the four performers in their bays; Roman numerals, sun in the aperture.')
     s += f'<text x="36" y="70" font-size="15" fill="{"#c9c1d8" if night else "#3f4a53"}">{sub} 1 m = {ES:g} px. Plan drawing, not an engine capture.</text>'
     if night:
         for k in range(40):
@@ -337,11 +341,18 @@ def elevation(night=False):
     else:
         s += f'<rect x="{hx - hw / 2 + 2:.1f}" y="{hz:.1f}" width="{hw / 2 - 2:.1f}" height="{hh:.1f}" fill="#d9a35a" stroke="{INK}"/><rect x="{hx + hw:.1f}" y="{hz:.1f}" width="{hw / 2 - 2:.1f}" height="{hh:.1f}" fill="#d9a35a" stroke="{INK}"/>'
         cx_, cz_ = E(0, D.HATCH['z'] - 0.1)
-        s += (f'<g fill="#5e5868" stroke="{INK}" stroke-width="1.2"><ellipse cx="{cx_:.1f}" cy="{cz_:.1f}" rx="16" ry="11"/>'
+        if animal == 'hummingbird':
+            s += (f'<g stroke="{INK}" stroke-width="1.2"><ellipse cx="{cx_ - 2:.1f}" cy="{cz_:.1f}" rx="13" ry="8" fill="#2f8a5a"/>'
+                  f'<circle cx="{cx_ + 10:.1f}" cy="{cz_ - 5:.1f}" r="7" fill="#2f8a5a"/><path d="M{cx_ + 16:.1f} {cz_ - 6:.1f}l26 -3" stroke-width="2.5"/>'
+                  f'<path d="M{cx_ + 6:.1f} {cz_ - 1:.1f}q4 6 9 2" fill="{MAGENTA}" stroke="none"/>'
+                  f'<path d="M{cx_ - 6:.1f} {cz_ - 6:.1f}l-14 -26l20 18z" fill="#9fc7b0"/><path d="M{cx_ + 2:.1f} {cz_ - 6:.1f}l6 -28l4 24z" fill="#9fc7b0"/>'
+                  f'<path d="M{cx_ - 14:.1f} {cz_ + 2:.1f}l-12 8l14 -2z" fill="#2f8a5a"/></g><circle cx="{cx_ + 12:.1f}" cy="{cz_ - 7:.1f}" r="1.6" fill="#fff"/>')
+        else:
+            s += (f'<g fill="#5e5868" stroke="{INK}" stroke-width="1.2"><ellipse cx="{cx_:.1f}" cy="{cz_:.1f}" rx="16" ry="11"/>'
               f'<path d="M{cx_ - 9:.1f} {cz_ - 6:.1f}l-6 -20l12 12z"/><path d="M{cx_ + 9:.1f} {cz_ - 6:.1f}l6 -20l-12 12z"/>'
               f'<path d="M{cx_ + 10:.1f} {cz_:.1f}l18 4l-16 6z"/></g><circle cx="{cx_ + 4:.1f}" cy="{cz_ - 3:.1f}" r="2" fill="#fff"/>'
-              f'<path d="M{cx_ - 14:.1f} {cz_ + 8:.1f}q14 10 28 0" stroke="{MARIGOLD}" stroke-width="5" fill="none"/>')
-        s += f'<text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 8:.1f}" font-size="14" text-anchor="end" fill="{INK}" font-weight="600">Xolo calls 10 times, bobbing on each</text><text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 26:.1f}" font-size="14" text-anchor="end" fill="{INK}">(first at :01, then every 1.4 s)</text>'
+                  f'<path d="M{cx_ - 14:.1f} {cz_ + 8:.1f}q14 10 28 0" stroke="{MARIGOLD}" stroke-width="5" fill="none"/>')
+        s += f'<text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 8:.1f}" font-size="14" text-anchor="end" fill="{INK}" font-weight="600">{"Hummingbird darts out and hovers" if animal == "hummingbird" else "Xolo calls"} 10 times, bobbing on each</text><text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 26:.1f}" font-size="14" text-anchor="end" fill="{INK}">(first at :01, then every 1.4 s)</text>'
     s += dial(night, *((21, 40) if night else (10, 0)))
     # the portal: five arches, four bays and the door
     pz = c['portal_h']
@@ -394,12 +405,36 @@ def elevation(night=False):
     return s
 
 
+# ---------------------------------------------------------------- live 3D grey-box and wireframe (scene3d.js)
+import json
+JS = (OUT / 'scene3d.js').read_text()
+LAYOUT = (OUT / 'layout.json').read_text()
+
+
+def page3d(title, cfg):
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title><style>body{{margin:0;width:{W}px;height:{H}px;'
+            f'overflow:hidden;background:#dfe4ea}}canvas{{display:block}}</style></head><body><canvas id="c" width="{W}" height="{H}"></canvas>'
+            f'<script>const LAYOUT = {LAYOUT};</script><script>{JS}</script>'
+            f'<script>mxRender(document.getElementById("c"), LAYOUT, {json.dumps(cfg, ensure_ascii=False)});</script></body></html>')
+
+
+MAXED = f'maximum settings: Houses {len(D.HOUSES)}, marigolds full, candles, papel picado, fountain, the Día de Muertos ofrendas'
+VIEWS3D = []
+for key, v in D.REVIEW_VIEWS.items():
+    for mode in (('grey', 'wire') if v['wire'] else ('grey',)):
+        name = f'{"greybox" if mode == "grey" else "wireframe"}-{key}'
+        cfg = {'eye': v['eye'], 'look': v['look'], 'mode': mode, 'dialCheck': key == 'performance', 'time': [10, 8],
+               'title': f'Marigold Plaza {"grey-box" if mode == "grey" else "wireframe"}: {v["title"]}',
+               'notes': [v['check'], MAXED + '. Flat blocks from layout.json, not an engine capture.']}
+        VIEWS3D.append((name, f'Marigold Plaza: {mode} {key}', page3d(f'Marigold Plaza: {v["title"]}', cfg)))
+
+
 # ---------------------------------------------------------------- the Level Settings form replica
 FIELDS = [('Camera motion', 'Journey'), ('Time of day', 'Local clock'), ('Parade', 'On'), ('Marigold density', 'Full'),
           ('Candle glow', 'On'), ('Window lights', 'On'), ('Fountain', 'On'), ('Papel picado', 'On'),
           ('Houses', str(D.DEFAULT_HOUSES)), ('Seasonal events', 'On')]
 HELP = {
-    'Houses': ['Houses (0 to 24): the plaster houses round the square and up the hill; shown live.',
+    'Houses': [f'Houses (0 to {len(D.HOUSES)}): the plaster houses round the square and up the hill; shown live.',
                'The clock house, the four bays, the fountain and the show never change.'],
     'Seasonal events': ['Seasonal events: On lets the local date decide; Off shows the plain village.',
                         'Candidates (unverified): Día de Muertos 31 Oct to 2 Nov; Independence 15 and 16 Sep;',
@@ -421,7 +456,7 @@ def form(focus='Houses'):
         txt = f'{name}: ◀ {val} ▶' if focused else f'{name}: {val}'
         s += f'<text x="475" y="{y + 33}" font-size="24" fill="#efeee4">{txt}</text>'
         if name == 'Houses':
-            s += f'<rect x="900" y="{y + 20}" width="360" height="10" fill="#2b4a3f"/><rect x="900" y="{y + 20}" width="{360 * D.DEFAULT_HOUSES / 24:.0f}" height="10" fill="#d9e9d0"/>'
+            s += f'<rect x="900" y="{y + 20}" width="360" height="10" fill="#2b4a3f"/><rect x="900" y="{y + 20}" width="{360 * D.DEFAULT_HOUSES / len(D.HOUSES):.0f}" height="10" fill="#d9e9d0"/>'
     hy = 130 + len(FIELDS) * pitch + 22
     for k, line in enumerate(HELP[focus] + ['Sound appears only once the level has original or licensed sound.', 'Show framerate is on the global Display sheet.']):
         s += f'<text x="475" y="{hy + k * 28}" font-size="19" fill="#a9b3aa">{line}</text>'
@@ -434,6 +469,7 @@ PAGES = [('layout', 'Marigold Plaza: overhead plan', plan()),
          ('elevation', 'Marigold Plaza: front elevation by day', elevation()),
          ('elevation-night', 'Marigold Plaza: front elevation at night', elevation(night=True)),
          ('houses', 'Marigold Plaza: Houses slider', houses_panel()),
+         ('elevation-hummingbird', 'Marigold Plaza: front elevation, bird alternative', elevation(animal='hummingbird')),
          ('settings', 'Marigold Plaza: Level Settings, Houses', form('Houses')),
          ('settings-seasonal', 'Marigold Plaza: Level Settings, Seasonal events', form('Seasonal events'))]
 
@@ -451,4 +487,7 @@ if __name__ == '__main__' and '--shrink' in sys.argv:
 elif __name__ == '__main__':
     for name, title, svg in PAGES:
         (OUT / f'{name}.html').write_text(page(title, svg))
+        print(name)
+    for name, title, html in VIEWS3D:
+        (OUT / f'{name}.html').write_text(html)
         print(name)

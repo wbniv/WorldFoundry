@@ -46,37 +46,58 @@ FOUNTAIN = {'x': 10.4, 'y': -3.4, 'r': 1.5}      # right of the loop, never betw
 OFRENDAS = [(-10.6, -1.0), (-10.9, -4.6)]        # seasonal: ofrenda tables beside the square (Seasonal events)
 LAKE = (-25.0, -18.0, -13.5, -5.0)               # region option A (Lake Pátzcuaro); option B swaps it for fields
 DOCK = {'x': -15.6, 'y0': -14.5, 'y1': -9.0, 'w': 1.4}
-ARCADE = {'x': 18.0, 'y0': -9.0, 'y1': 7.0}      # a stone arcade walk on the right (the kit's arches)
+# The square's side frontages are deliberate rows (Will, 2026-12-12: "some places rows are appropriate"): a Mexican plaza
+# is framed by portales, a continuous arcade in front of a row of shops, as round Plaza Vasco de Quiroga in Pátzcuaro.
+# Each frontage is three tiendas sharing one portal of stone piers. Everything else stays scattered. The checks' row
+# test measures rows across the view (one y), so these rows along y pass it unchanged and rows_max keeps its default.
+PORTALS = [{'side': 'west', 'x': -13.4, 'y0': -5.0, 'y1': 6.6}, {'side': 'east', 'x': 13.4, 'y0': -6.4, 'y1': 5.0}]
+FRONTAGE_W = [(-15.6, y) for y in (0.8, 4.7, -3.1)]     # placement order: middle, north, south
+FRONTAGE_E = [(15.8, y) for y in (-0.7, -4.6, 3.2)]
 STAIR = [(8.6, 11.6), (9.0, 14.0), (8.4, 16.4), (9.4, 18.6), (10.0, 20.2)]   # the candle-lined stair up the hillside
 MIRADOR = {'x': 11.2, 'y': 20.4, 'r': 1.7}       # a lookout and bandstand at the top of the stair
+# Papel picado strings (end points, metres): along the square's sides, never across the front view's central strip (D3);
+# one along the portal roof edge under the dial; two across the market street and one over the back lane.
+PAPEL_PICADO = [((-8.0, -7.2, 5.0), (-8.0, 3.0, 5.0)), ((8.0, -7.2, 5.0), (8.0, 3.0, 5.0)),
+                ((-11.0, -7.2, 5.4), (-11.0, 3.0, 5.4)), ((11.0, -7.2, 5.4), (11.0, 3.0, 5.4)),
+                ((-6.3, 3.6, 4.9), (6.3, 3.6, 4.9)),
+                ((-17.0, -0.9, 4.2), (-12.6, -0.9, 4.6)), ((-17.0, 2.8, 4.2), (-12.6, 2.8, 4.6)),
+                ((-9.0, 10.0, 4.4), (-6.6, 10.0, 4.6))]
 PROMENADE_Y = -12.5                              # foreground route: no houses in front of this line between the lake and x = 25
 
-# 24 house sites in placement order: (cx, cy, w, d, h, rotation deg, kind). The first twelve are the ones the front view
-# sees round the square; later sites climb the hillside, line the market street and reach the lake and the corners.
+# 35 house sites in placement order (no fixed count: this is what the footprint holds with the square, lanes, stair
+# and Journey clear and the foreground under the front view empty; judged by the grey-box at maximum settings): (cx, cy, w, d, h, rotation deg, kind). The first twelve are the ones the front view
+# sees round the square (the two clock-side casonas and the six frontage tiendas first; the first 12 frame the front view); later sites climb the hillside,
+# fill the back streets and reach the corners.
 # Whole houses are added or removed in this order, so a change of count never reshuffles the rest.
 # Kinds: casa (one-storey plaster house), casona (two storeys, balcony), tienda (shop with its own portal), patio (courtyard house).
 HOUSES = [
     (-10.8, 6.6, 4.4, 3.4, 4.6, 4, 'casona'), (10.6, 6.9, 4.4, 3.4, 4.8, -6, 'casona'),
-    (-16.0, -1.6, 4.0, 3.0, 3.4, 78, 'tienda'), (15.2, -0.8, 4.0, 3.0, 3.4, -84, 'tienda'),
-    (-15.6, 4.2, 3.6, 3.0, 3.2, 70, 'casa'), (14.4, -5.6, 3.6, 3.0, 3.2, -98, 'casa'),
+    (*FRONTAGE_W[0], 3.6, 3.0, 3.6, 90, 'tienda'), (*FRONTAGE_E[0], 3.6, 3.0, 3.6, -90, 'tienda'),
+    (*FRONTAGE_W[1], 3.6, 3.0, 3.8, 90, 'tienda'), (*FRONTAGE_E[1], 3.6, 3.0, 3.4, -90, 'tienda'),
+    (*FRONTAGE_W[2], 3.6, 3.0, 3.4, 90, 'tienda'), (*FRONTAGE_E[2], 3.6, 3.0, 3.8, -90, 'tienda'),
     (-4.6, 14.8, 4.4, 3.4, 4.4, 3, 'casona'), (4.2, 14.2, 3.6, 3.0, 3.4, -5, 'casa'),
     (-11.2, 11.7, 4.8, 4.0, 3.6, 9, 'patio'), (14.8, 10.4, 3.6, 3.0, 3.2, -14, 'casa'),
     (-20.8, 1.0, 4.8, 4.0, 3.4, 84, 'patio'), (22.4, -3.6, 3.6, 3.0, 3.2, -90, 'casa'),
     (-17.4, 9.2, 3.6, 3.0, 3.4, 22, 'casa'), (1.2, 17.6, 3.6, 3.0, 3.4, 2, 'casa'),
     (-8.2, 17.4, 3.6, 3.0, 3.6, -7, 'casa'), (16.6, 16.0, 4.4, 3.4, 4.0, -18, 'casona'),
-    (-22.0, 7.4, 3.6, 3.0, 3.2, 63, 'casa'), (22.6, 3.8, 4.0, 3.0, 3.4, -80, 'tienda'),
+    (-22.0, 7.4, 3.6, 3.0, 3.2, 63, 'casa'), (22.6, 3.8, 4.0, 3.0, 3.4, -80, 'casa'),
     (-14.8, 16.0, 4.8, 4.0, 3.4, 15, 'patio'), (21.6, 11.4, 3.6, 3.0, 3.2, -35, 'casa'),
-    (-3.6, 20.4, 3.6, 3.0, 3.2, 5, 'casa'), (-20.4, 14.6, 3.6, 3.0, 3.4, 30, 'casa'),
-    (18.4, -15.0, 4.8, 4.0, 3.4, -12, 'patio'), (-10.2, -15.6, 3.6, 3.0, 3.2, 8, 'casa'),
+    (-3.6, 20.4, 3.6, 3.0, 3.2, 5, 'casa'), (18.4, -15.0, 4.8, 4.0, 3.4, -12, 'patio'),
+    (-22.1, 13.0, 4.8, 4.0, 3.4, 61, 'patio'), (-19.9, 19.9, 4.4, 3.4, 4.2, -63, 'casona'),
+    (18.5, 7.9, 3.6, 3.0, 3.2, -82, 'casa'), (23.5, -10.2, 3.2, 2.8, 3.0, 66, 'casa'),
+    (4.8, 21.4, 3.6, 3.0, 3.2, 16, 'casa'), (23.2, 19.1, 3.6, 3.0, 3.2, -103, 'casa'),
+    (22.8, 15.2, 3.2, 2.8, 3.0, 35, 'casa'), (-9.9, 21.5, 3.2, 2.8, 3.0, 34, 'casa'),
+    (-23.5, -3.5, 3.2, 2.8, 3.0, 97, 'casa'), (22.8, -16.4, 3.6, 3.0, 3.2, -35, 'casa'),
+    (12.8, 14.5, 3.2, 2.8, 3.0, 78, 'casa'),
 ]
-DEFAULT_HOUSES = 12
+DEFAULT_HOUSES = 18                               # about half; the maximum is every site, len(HOUSES)
 
 # Front view (Still, and the hold before every show). The engine draws every view at 60 degrees vertical (91.5 across at 16:9).
 FRONT_EYE = (0.0, -15.5, 6.0)
 FRONT_LOOK = (0.0, 6.0, 6.4)
 
 # Journey: a closed route of about four minutes: a foreground route through the districts, then a separate path up the
-# hillside stair to the lookout and down the right-hand arcade. Keyframes the director interpolates; the grey-box tunes them.
+# hillside stair to the lookout and down the east back street. Keyframes the director interpolates; the grey-box tunes them.
 JOURNEY = [
     ('front', FRONT_EYE),
     ('lakeshore', (-11.5, -11.0, 2.4)),
@@ -88,10 +109,23 @@ JOURNEY = [
     ('hillside stair', (8.6, 15.0, 6.8)),
     ('lookout', (13.6, 19.2, 12.2)),
     ('upper lane', (19.8, 19.2, 12.6)),
-    ('arcade walk', (19.8, 0.0, 3.0)),
-    ('arcade end', (19.8, -9.6, 3.2)),
+    ('east back street', (19.8, 0.0, 3.0)),
+    ('street end', (19.8, -9.6, 3.2)),
     ('fountain corner', (12.5, -11.2, 3.6)),
 ]
+# Review cameras for the plan's 3D grey-box and wireframe pages (Will, 2026-12-12: 2 to 4 angles at maximum settings, each
+# answering a different question). The performance view and the two keyframes are the level's own cameras; the oblique is
+# a review camera outside the footprint, never used by the level.
+REVIEW_VIEWS = {
+    'performance': {'title': 'the held performance view (Still)', 'eye': FRONT_EYE, 'look': FRONT_LOOK, 'wire': True,
+                    'check': 'Check: the dial at least 10 % of frame height, the hatch, the four arches and the promenade loop all clear.'},
+    'market-street': {'title': 'Journey keyframe: market street', 'eye': (-11.0, 0.5, 3.0), 'look': (10.0, -2.5, 2.4), 'wire': False,
+                      'check': 'Check: the west portal frontage reads as a continuous arcade, the square and fountain beyond, nothing at the near plane.'},
+    'oblique': {'title': 'high oblique of the whole footprint', 'eye': (-31.0, -36.0, 30.0), 'look': (0.0, 3.0, 1.0), 'wire': True,
+                'check': 'Check: every house at the maximum count, scattered, the frontages, stair and lookout, no gaps at the footprint edge.'},
+    'hillside': {'title': 'Journey keyframe: the lookout, looking back down', 'eye': (13.6, 19.2, 12.2), 'look': (-1.0, -2.0, 2.0), 'wire': False,
+                 'check': 'Check: the hillside path view over the roofs. Found: the clock house hides the square from the whole hillside (open question 13).'},
+}
 CAM_PAD = 0.6                                    # clearance the straight segments keep from every house, the clock house and the lookout
 
 def dial_fraction():
@@ -153,7 +187,7 @@ def checks():
             bad.append(f"bays {a['n']} and {b['n']} overlap")
     if any(abs(b['x'] - DOOR_X) < BAY_W for b in BAYS):
         bad.append('a bay sits in the central door')
-    keep_out = [clock_rect(), PLAZA, LAKE, stair_rect(), (ARCADE['x'] - 1.0, ARCADE['y0'], ARCADE['x'] + 1.0, ARCADE['y1'])]
+    keep_out = [clock_rect(), PLAZA, LAKE, stair_rect()] + [(q['x'] - 0.4, q['y0'], q['x'] + 0.4, q['y1']) for q in PORTALS]
     bad += C.house_problems(HOUSES, FOOTPRINT, keep_out)
     bad += [f'house {i} on the foreground route' for i, h in enumerate(HOUSES, 1)
             if PROMENADE_Y - 1.5 < h[1] < PROMENADE_Y + 1.5 and h[0] > LAKE[2]]
@@ -182,9 +216,9 @@ def as_json():
     return {
         'footprint': FOOTPRINT, 'hill_y0': HILL_Y0, 'hill_slope': HILL_SLOPE, 'clock': CLOCK, 'hatch': HATCH,
         'daynight': DAYNIGHT, 'bays': BAYS, 'door_x': DOOR_X, 'marks': MARKS, 'loop': LOOP, 'plaza': PLAZA,
-        'fountain': FOUNTAIN, 'ofrendas': OFRENDAS, 'lake': LAKE, 'dock': DOCK, 'arcade': ARCADE, 'stair': STAIR,
-        'mirador': MIRADOR, 'promenade_y': PROMENADE_Y, 'houses': HOUSES, 'default_houses': DEFAULT_HOUSES,
-        'front_eye': FRONT_EYE, 'front_look': FRONT_LOOK, 'journey': JOURNEY, 'cam_pad': CAM_PAD, 'dial_fraction': round(dial_fraction(), 4),
+        'fountain': FOUNTAIN, 'ofrendas': OFRENDAS, 'lake': LAKE, 'dock': DOCK, 'portals': PORTALS, 'stair': STAIR,
+        'mirador': MIRADOR, 'promenade_y': PROMENADE_Y, 'papel_picado': PAPEL_PICADO, 'houses': HOUSES, 'default_houses': DEFAULT_HOUSES,
+        'front_eye': FRONT_EYE, 'front_look': FRONT_LOOK, 'journey': JOURNEY, 'cam_pad': CAM_PAD, 'review_views': REVIEW_VIEWS, 'dial_fraction': round(dial_fraction(), 4),
     }
 
 
