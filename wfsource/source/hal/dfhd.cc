@@ -28,13 +28,7 @@
 #include <pigsys/pigsys.hp>
 #include <hal/diskfile.hp>
 #include <hal/asset_accessor.hp>
-
-extern void InitSimpleDisplay();
-extern void UpdateSimpleDisplay();
-
-//=============================================================================
-
-#define DO_HDUMP 0
+#include <cstdio>
 
 //=============================================================================
 
@@ -58,7 +52,6 @@ DiskFileHD::Validate() const
 DiskFileHD::DiskFileHD( const char* fileName ) : _DiskFile( fileName )
 {
 	_currentFilePosition = 0;
-	_hasSeeked = false;
 
 	AssetAccessor& fs = HALGetAssetAccessor();
 	_fileHandle = fs.OpenForRead(fileName);
@@ -89,62 +82,59 @@ DiskFileHD::~DiskFileHD()
 void
 DiskFileHD::SeekRandom( int32 position )
 {
-#if DO_HDUMP
-#pragma message( "remove" )
-	InitSimpleDisplay();
-	char szMsg[ 80 ];
-	sprintf( szMsg, "SeekRandom: pos=%ld sector=%d\n", position, position / DiskFileCD::_SECTOR_SIZE );
-	FntPrint( szMsg );
-	UpdateSimpleDisplay();
-#endif
 	Validate();
-	AssertMsg(position >= 0,"position requested = " << position);
-	assert(position <= _fileSize);
-	AssertMsg( position % DiskFileCD::_SECTOR_SIZE == 0, "position = " << position );
+	if ( position < 0 || position % DiskFileCD::_SECTOR_SIZE )
+	{
+		char message[ 96 ];
+		snprintf( message, sizeof message, "DiskFileHD: seek to %ld, not a sector boundary\n", long( position ) );
+		FatalError( message );
+	}
+	AssertMsg( position <= _fileSize, "position = " << position << ", _fileSize = " << _fileSize );
 
-	int64_t seekok = HALGetAssetAccessor().SeekAbsolute(
-		_fileHandle, static_cast<int64_t>(_cbFileOffset + position) );
-	AssertMsg( seekok != -1, "Error during seek" );
-
+	// The accessor's handle stands at _currentFilePosition after every seek and
+	// every whole read, so a seek to it moves nothing: make no accessor call.
+	if ( position == _currentFilePosition )
+		return;
+	const int64_t target = static_cast<int64_t>( _cbFileOffset ) + position;
+	if ( HALGetAssetAccessor().SeekAbsolute( _fileHandle, target ) != target )
+	{
+		char message[ 96 ];
+		snprintf( message, sizeof message, "DiskFileHD: seek to %ld failed\n", long( position ) );
+		FatalError( message );
+	}
 	_currentFilePosition = position;
-	_hasSeeked = true;
 }
 
 //=============================================================================
 
-void
-HDump(char* title, void* buffer, ulong bufferSize);
-
+// Reads continue from the current position. Before 2026-12-12 every read needed
+// a SeekRandom first, even to the position the last read ended at: the rule came
+// with the PlayStation CD file (DiskFileCD, removed in 89446db5f), whose authors
+// were unsure whether a CD read continues where the last one stopped. A seek is
+// now needed only to move, sizes and positions stay whole sectors, and a short
+// read stops the game in every build.
 void
 DiskFileHD::ReadBytes( void* buffer, int32 size )
 {
-	assert(_hasSeeked == true);
-	if(!_hasSeeked)
-		FatalError(__FILE__ ": ReadBytes called without a seek");
-
-#if DO_HDUMP
-#pragma message( "remove" )
-	InitSimpleDisplay();
-	char szMsg[ 80 ];
-	sprintf( szMsg, "ReadBytes: size=%ld, buffer = %p\n", size, buffer );
-	FntPrint( szMsg );
-	UpdateSimpleDisplay();
-#endif
 	Validate();
-	assert(size > 0);
-	assert(ValidPtr(buffer));
+	if ( !buffer || size <= 0 || size % DiskFileCD::_SECTOR_SIZE || _currentFilePosition % DiskFileCD::_SECTOR_SIZE )
+	{
+		char message[ 128 ];
+		snprintf( message, sizeof message, "DiskFileHD: read of %ld bytes at %ld, not whole sectors\n",
+		          long( size ), long( _currentFilePosition ) );
+		FatalError( message );
+	}
 	AssertMsg( (_fileSize - _currentFilePosition) >= size, "_fileSize=" << _fileSize << ", _currentFilePosition=" << _currentFilePosition << ", size=" << size );
-	assert(_currentFilePosition % DiskFileCD::_SECTOR_SIZE == 0);
-	AssertMsg(size % DiskFileCD::_SECTOR_SIZE == 0, "size = " << size);
 
-	int64_t cbRead = HALGetAssetAccessor().Read(_fileHandle, buffer, size);
-	assert( cbRead == size );
+	const int64_t cbRead = HALGetAssetAccessor().Read( _fileHandle, buffer, size );
+	if ( cbRead != size )
+	{
+		char message[ 128 ];
+		snprintf( message, sizeof message, "DiskFileHD: read of %ld bytes at %ld returned %lld (past the end, or an I/O error)\n",
+		          long( size ), long( _currentFilePosition ), static_cast<long long>( cbRead ) );
+		FatalError( message );
+	}
 	_currentFilePosition += size;
-	_hasSeeked = false;
-
-#if DO_HDUMP
-	HDump("Sector Dump:",((char*)buffer)-36, size);
-#endif
 }
 
 //=============================================================================

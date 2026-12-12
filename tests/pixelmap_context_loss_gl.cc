@@ -77,7 +77,6 @@ class MemoryDisk : public _DiskFile
 public:
     std::vector<unsigned char> bytes;
     int reads = 0, backward = 0;
-    bool seeked = false;
     MemoryDisk() : _DiskFile("mip-test"), bytes(6144, 0) {
         _currentFilePosition = 2048;
 #if DO_ASSERTIONS
@@ -88,14 +87,12 @@ public:
         Require(position >= 0 && position % 2048 == 0 && position <= int32(bytes.size()), "unaligned mip seek");
         if (position < _currentFilePosition) ++backward;
         _currentFilePosition = position;
-        seeked = true;
     }
     void ReadBytes(void* output, int32 count) override {
-        Require(seeked && count > 0 && count % 2048 == 0 && _currentFilePosition + count <= int32(bytes.size()),
+        Require(count > 0 && count % 2048 == 0 && _currentFilePosition + count <= int32(bytes.size()),
                 "unaligned or out-of-range mip read");
         std::memcpy(output, bytes.data() + _currentFilePosition, static_cast<size_t>(count));
         _currentFilePosition += count;
-        seeked = false;
         ++reads;
     }
 };

@@ -21,13 +21,12 @@ static void Require(bool ok, const char* what)
 }
 
 // A bundle in memory that counts what the engine asks of it. DiskFileHD's rules
-// hold: sector-aligned seeks and reads, and a seek before every read.
+// hold: sector-aligned seeks and reads; a read continues from the position.
 class CountingDisk : public _DiskFile
 {
 public:
     std::vector<unsigned char> bytes;
     int seeks = 0, backward = 0, reads = 0;
-    bool seeked = false;
     explicit CountingDisk(size_t size) : _DiskFile("perm-read-test"), bytes(size, 0) {
 #if DO_ASSERTIONS
         _fileSize = static_cast<int32>(bytes.size());
@@ -38,17 +37,15 @@ public:
         ++seeks;
         if (position < _currentFilePosition) ++backward;
         _currentFilePosition = position;
-        seeked = true;
     }
     void ReadBytes(void* output, int32 count) override {
-        Require(seeked && count > 0 && count % 2048 == 0 && _currentFilePosition + count <= int32(bytes.size()),
-                "unaligned, unseeked or out-of-range read");
+        Require(count > 0 && count % 2048 == 0 && _currentFilePosition + count <= int32(bytes.size()),
+                "unaligned or out-of-range read");
         std::memcpy(output, bytes.data() + _currentFilePosition, size_t(count));
         _currentFilePosition += count;
-        seeked = false;
         ++reads;
     }
-    void Reset(int32 position) { _currentFilePosition = position; seeks = backward = reads = 0; seeked = false; }
+    void Reset(int32 position) { _currentFilePosition = position; seeks = backward = reads = 0; }
 };
 
 static void Put32(unsigned char* p, uint32_t n) { p[0] = n; p[1] = n >> 8; p[2] = n >> 16; p[3] = n >> 24; }

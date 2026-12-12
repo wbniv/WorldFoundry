@@ -45,9 +45,9 @@ public:
 	explicit _DiskFile(const char* filename);
 	virtual ~_DiskFile();
 	virtual void Validate() const;
-	virtual void SeekRandom( int32 position ) = 0;  // seek to anywhere in the file
+	virtual void SeekRandom( int32 position ) = 0;  // seek to anywhere in the file (whole sectors)
 	inline void SeekForward( int32 position );		  // only allows forward seeks
-	virtual void ReadBytes( void* buffer, int32 size ) = 0;
+	virtual void ReadBytes( void* buffer, int32 size ) = 0;  // whole sectors from the current position; no seek needed between reads
 	inline int32 FilePos() const;
 #if DO_ASSERTIONS
 	inline int32 FileLen() const;
@@ -77,7 +77,6 @@ public:
 protected:
 	AssetHandle* _fileHandle;
 	int _cbFileOffset;
-	bool _hasSeeked;
 private:
 	DiskFileHD();
 };
