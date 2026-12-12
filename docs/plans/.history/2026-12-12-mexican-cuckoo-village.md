@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/41d3aaff9) | Marigold Plaza plan: minified surfaces and the Phase 0 mipmap spike |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3d4521c95) | Marigold Plaza plan: flag lessons, VRAM budget wording, lessons reused, implementation phases |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/1aebd2c9f) | Marigold Plaza plan: HOWTO template, grey-box views, Codex texture maps |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+41d3aaff9	author	Will Norris
+41d3aaff9	added	46
+41d3aaff9	deleted	30
+41d3aaff9	files	1
+41d3aaff9	body	Each big tiled surface (cobbles, hillside and stair, roofs, plaster, lake, papel picado) estimated for minification at the held and Journey views; all are minified, as Gompa's terraces were. Phase 0 adds Mipmapping off/on/off A/B/A on cast1 with the papel picado's cut-out edges checked; a Lessons reused row cites the Gompa 30 fps investigation.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 3d4521c95	author	Will Norris
 3d4521c95	added	100
 3d4521c95	deleted	11

@@ -502,7 +502,7 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 2. **Hour animal:** the Xoloitzcuintli (recommended, for its iconic link to Día de Muertos) or the hummingbird (the rule's bird)?
 3. **Ofrendas all year, or only in the Día de Muertos window** (proposed)?
 4. **The cultural review:** who, how it is paid for if it is, and two reviews (proposed) or one.
-5. **Region:** A, Lake Pátzcuaro (recommended for the look), or B, the Oaxaca valleys?
+5. ~~**Region:** A, Lake Pátzcuaro (recommended for the look), or B, the Oaxaca valleys?~~ **Decided: A, Lake Pátzcuaro** (Will, 2026‑12‑12).
 6. **Dial:** Roman numerals with the day-night aperture and lit face (proposed), or 24-hour Arabic rings?
 7. **The clock house as a civic building**, with lantern cupolas and no crosses (proposed)?
 8. **No cemetery** in the village (proposed)?
@@ -516,6 +516,8 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 16. **Shared string code:** lift Gompa's string builder into `clock_common/flag_strings.py` for both levels, proved by Gompa's byte-identical rebuild (proposed), or import it from Gompa's directory?
 
 Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...")`.
+
+- **Decisions (Will, 2026‑12‑12: "Lake Pátzcuaro, for sure!"):** the region is A, Lake Pátzcuaro. Region B (the Oaxaca valleys) is set aside, so the events the seasonal table lists for B only (Noche de Rábanos, the Guelaguetza) leave the build candidates, which narrows question 9. The layout, the lake and the lookout stay as drawn for A.
 
 ## Next step
 
