@@ -35,8 +35,8 @@ must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the p
 - **Dial at least 10 % of picture height** from the held performance view, nothing standing in front of dial, hatch or
   parade.
 - Held performance view, Journey keyframes, and a separate path for the touring camera.
-- At least about 24 house sites in placement order, and as many more as the place calls for; there is no cap of
-  24 (the Houses setting). Organically scattered by default; some places are
+- House sites in placement order, as many as the place calls for: no cap and no minimum count (the Houses
+  setting). Judge "enough" by the grey-box rendering at maximum settings. Organically scattered by default; some places are
   properly laid out in rows (an arcaded street, a canal frontage), and then the plan says why and passes
   `rows_max=None` to the layout checks.
 
