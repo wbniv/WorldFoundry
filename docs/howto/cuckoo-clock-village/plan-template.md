@@ -45,8 +45,9 @@ drawing and 3D mockup reads it.
 ## The cast
 
 A table: each performer, its role, its resting bay, its pivots (arms, head, instrument), its return route. At least
-four distinct performers unless the plan has an exceptionally clever or comical reason (HOWTO C1). Plus the animal or
-bird that calls the hour, its hatch and its doors.
+four distinct performers unless the plan has an exceptionally clever or comical reason (HOWTO C1). Plus the hour
+animal, its hatch and its doors. **Prefer a bird** (it is a cuckoo clock); any other animal needs a very clever or
+iconic reason, stated here (HOWTO C2).
 
 ## The show
 

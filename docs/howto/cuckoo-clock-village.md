@@ -28,9 +28,9 @@ Will, 2026‑12‑01: one of the most important things is a collection of people
 | # | Standard |
 |--:|---|
 | C1 | A **troupe** of at least four performers that belong to the place, each with a prop or shape that reads in silhouette. Four stays the minimum (Will, 2026‑12‑09: "unless you have some exceptionally clever and/or comical reason otherwise"); a plan that departs from it states the reason. |
-| C2 | One **hour animal** with a door, hatch or hiding place it emerges from. |
+| C2 | One **hour animal** with a door, hatch or hiding place it emerges from. **Prefer a bird**: this is a cuckoo clock (Will, 2026‑12‑12). Another animal needs a very clever or iconic reason, which the plan states (the Moon's robot dog, a place's emblematic creature). |
 | C3 | The troupe stays visible between performances, each in its own bay. |
-| C5 | The hour animal is chosen per village. No real dogs on the Moon (Will, 2026‑12‑01); robot ones are allowed, not required. |
+| C5 | The hour animal (a bird unless C2's reason is given) is chosen per village. No real dogs on the Moon (Will, 2026‑12‑01); robot ones are allowed, not required. |
 | C4 (new) | The troupe and animal are chosen and mocked up before the scenery. A village idea without a good parade is dropped. |
 
 Guidelines: give the performers different kinds of movement, not four copies of one walk; give the parade one thing only this place could do (low-gravity bounds on the Moon, a lifting bridge on the Dutch canal).
