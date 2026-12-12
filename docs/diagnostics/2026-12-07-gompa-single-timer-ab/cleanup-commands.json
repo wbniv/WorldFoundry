@@ -1,0 +1,419 @@
+[
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796584219.7015,
+    "end": 1796584220.0454001,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~n0sttYh64It4gY3zAll5Fg==/org.worldfoundry.game.clocks-AwpMM79gMKGotCTkUqxpZw==/base.apk'"
+    ],
+    "start": 1796584220.0472033,
+    "end": 1796584220.370855,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796584220.3748095,
+    "end": 1796584220.5664227,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~n0sttYh64It4gY3zAll5Fg==/org.worldfoundry.game.clocks-AwpMM79gMKGotCTkUqxpZw==/base.apk'"
+    ],
+    "start": 1796584220.568325,
+    "end": 1796584220.892878,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/app/~~n0sttYh64It4gY3zAll5Fg==/org.worldfoundry.game.clocks-AwpMM79gMKGotCTkUqxpZw==/base.apk"
+    ],
+    "start": 1796584220.895848,
+    "end": 1796584235.1462326,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/installer-helper.jar",
+      "/data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar"
+    ],
+    "start": 1796584235.3320093,
+    "end": 1796584235.534927,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar"
+    ],
+    "start": 1796584235.5369654,
+    "end": 1796584235.6999986,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar timeout 15 app_process /system/bin WfInstallerProbe 6dbe48a0c64a99b6031b419d1efea07f"
+    ],
+    "start": 1796584235.7028418,
+    "end": 1796584238.0456712,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584238.048706,
+    "end": 1796584238.51482,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/inputs/c936f73770371c150199a47d71d5cefe618138e4c32d2470f1115a734644bcc7.apk",
+      "/data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f.apk"
+    ],
+    "start": 1796584238.5431144,
+    "end": 1796584254.8685381,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f.apk"
+    ],
+    "start": 1796584254.8706167,
+    "end": 1796584255.9305727,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-create -r --user all --pkg org.worldfoundry.game.clocks --originating-uri wf-coordinator://install/6dbe48a0c64a99b6031b419d1efea07f -S 28928298"
+    ],
+    "start": 1796584256.054819,
+    "end": 1796584256.586042,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-write -S 28928298 885224027 base /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f.apk"
+    ],
+    "start": 1796584256.7211084,
+    "end": 1796584257.2100105,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar"
+    ],
+    "start": 1796584257.2129104,
+    "end": 1796584257.5778642,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar timeout 15 app_process /system/bin WfInstallerCommit 885224027 wf-coordinator://install/6dbe48a0c64a99b6031b419d1efea07f org.worldfoundry.game.clocks"
+    ],
+    "start": 1796584257.6260169,
+    "end": 1796584263.1062427,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584263.10934,
+    "end": 1796584263.9431107,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584264.4744282,
+    "end": 1796584265.1972072,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584265.7418559,
+    "end": 1796584266.2875674,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584266.828275,
+    "end": 1796584267.4900525,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584268.0208573,
+    "end": 1796584268.7115378,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796584269.2510803,
+    "end": 1796584269.8140175,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796584269.8483768,
+    "end": 1796584270.173703,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796584270.1764612,
+    "end": 1796584270.4427218,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~dy_A3e77GywE7tsh1JHDxA==/org.worldfoundry.game.clocks-hHVSRrW3cI1grZXT91BHnA==/base.apk'"
+    ],
+    "start": 1796584270.444895,
+    "end": 1796584271.0369573,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796584271.0389154,
+    "end": 1796584271.829839,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796584271.8622806,
+    "end": 1796584272.1296666,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~dy_A3e77GywE7tsh1JHDxA==/org.worldfoundry.game.clocks-hHVSRrW3cI1grZXT91BHnA==/base.apk'"
+    ],
+    "start": 1796584272.1324623,
+    "end": 1796584272.4320645,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-a76e0e202f33ede2a21afa429b7d83ba.apk"
+    ],
+    "start": 1796584272.4735441,
+    "end": 1796584272.844423,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-a76e0e202f33ede2a21afa429b7d83ba.apk; echo wf-status=$?"
+    ],
+    "start": 1796584272.8472273,
+    "end": 1796584272.973876,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-a76e0e202f33ede2a21afa429b7d83ba-helper.jar"
+    ],
+    "start": 1796584273.0363166,
+    "end": 1796584273.1689618,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-a76e0e202f33ede2a21afa429b7d83ba-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1796584273.1706743,
+    "end": 1796584273.2872586,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-952db76ee233fd489dbdfbf351b7c24d.apk"
+    ],
+    "start": 1796584273.3208587,
+    "end": 1796584273.5656157,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-952db76ee233fd489dbdfbf351b7c24d.apk; echo wf-status=$?"
+    ],
+    "start": 1796584273.5674496,
+    "end": 1796584273.7068837,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-952db76ee233fd489dbdfbf351b7c24d-helper.jar"
+    ],
+    "start": 1796584273.7996976,
+    "end": 1796584273.9461186,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-952db76ee233fd489dbdfbf351b7c24d-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1796584273.9488907,
+    "end": 1796584274.0780196,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-d47ded1f79659da9c430981e46cfde25.apk"
+    ],
+    "start": 1796584274.1361856,
+    "end": 1796584274.3704958,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-d47ded1f79659da9c430981e46cfde25.apk; echo wf-status=$?"
+    ],
+    "start": 1796584274.372453,
+    "end": 1796584274.4808967,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-d47ded1f79659da9c430981e46cfde25-helper.jar"
+    ],
+    "start": 1796584274.5046697,
+    "end": 1796584274.644229,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-d47ded1f79659da9c430981e46cfde25-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1796584274.6468925,
+    "end": 1796584274.8176932,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f.apk"
+    ],
+    "start": 1796584274.8390439,
+    "end": 1796584274.9852865,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f.apk; echo wf-status=$?"
+    ],
+    "start": 1796584274.9879706,
+    "end": 1796584275.0999305,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar"
+    ],
+    "start": 1796584275.129915,
+    "end": 1796584275.2698333,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-d6015b3edca8-install-6dbe48a0c64a99b6031b419d1efea07f-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1796584275.2721584,
+    "end": 1796584275.4152431,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1796584275.4371097,
+    "end": 1796584275.6360915,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n com.google.android.apps.tv.launcherx/.home.HomeActivity"
+    ],
+    "start": 1796584275.639223,
+    "end": 1796584276.079529,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796584276.0815578,
+    "end": 1796584276.3059287,
+    "returncode": 0
+  }
+]

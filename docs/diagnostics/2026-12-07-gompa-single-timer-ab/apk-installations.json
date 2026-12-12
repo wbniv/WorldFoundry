@@ -1,0 +1,41 @@
+[
+  {
+    "input": "56dcc03de1ce2bf7ac3fcf84f58144c390902cbe69897cb1d8e3d5a4c7740aab.apk",
+    "package": "org.worldfoundry.game.clocks",
+    "before_sha256": "c936f73770371c150199a47d71d5cefe618138e4c32d2470f1115a734644bcc7",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "no-art-1",
+    "status": "verified",
+    "start": 1796583773.8844562,
+    "journal_key": "install:1",
+    "installed_sha256": "56dcc03de1ce2bf7ac3fcf84f58144c390902cbe69897cb1d8e3d5a4c7740aab",
+    "end": 1796583825.8166122
+  },
+  {
+    "input": "ed0b62ff3ab19344515ed43d5d9de25a67ff0592e8bf6f961f345513d1a32ba7.apk",
+    "package": "org.worldfoundry.game.clocks",
+    "before_sha256": "56dcc03de1ce2bf7ac3fcf84f58144c390902cbe69897cb1d8e3d5a4c7740aab",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "single-timer",
+    "status": "verified",
+    "start": 1796583928.96402,
+    "journal_key": "install:2",
+    "installed_sha256": "ed0b62ff3ab19344515ed43d5d9de25a67ff0592e8bf6f961f345513d1a32ba7",
+    "end": 1796583969.5117216
+  },
+  {
+    "input": "56dcc03de1ce2bf7ac3fcf84f58144c390902cbe69897cb1d8e3d5a4c7740aab.apk",
+    "package": "org.worldfoundry.game.clocks",
+    "before_sha256": "ed0b62ff3ab19344515ed43d5d9de25a67ff0592e8bf6f961f345513d1a32ba7",
+    "action": "install",
+    "reason": "different-hash",
+    "variant": "no-art-2",
+    "status": "verified",
+    "start": 1796584072.4756963,
+    "journal_key": "install:3",
+    "installed_sha256": "56dcc03de1ce2bf7ac3fcf84f58144c390902cbe69897cb1d8e3d5a4c7740aab",
+    "end": 1796584117.1065938
+  }
+]

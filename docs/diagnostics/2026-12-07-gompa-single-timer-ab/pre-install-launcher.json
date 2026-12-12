@@ -1,0 +1,8 @@
+{
+  "status": "captured",
+  "package": "org.worldfoundry.game.clocks",
+  "installed_sha256": "56dcc03de1ce2bf7ac3fcf84f58144c390902cbe69897cb1d8e3d5a4c7740aab",
+  "labels": [
+    "WF Clocks"
+  ]
+}

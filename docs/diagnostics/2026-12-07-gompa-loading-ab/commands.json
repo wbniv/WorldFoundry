@@ -1,0 +1,2819 @@
+[
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578334.8343053,
+    "end": 1796578335.037874,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578335.74678,
+    "end": 1796578336.3782198,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~Y3njvuhXOQhe80FkhfiINg==/org.worldfoundry.game.clocks-3MEK5G1UAufrv1QTEtIkZw==/base.apk'"
+    ],
+    "start": 1796578336.3819923,
+    "end": 1796578336.88359,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578335.7416027,
+    "end": 1796578336.8924508,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578336.8924959,
+    "end": 1796578337.0671391,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~Y3njvuhXOQhe80FkhfiINg==/org.worldfoundry.game.clocks-3MEK5G1UAufrv1QTEtIkZw==/base.apk'"
+    ],
+    "start": 1796578337.0750964,
+    "end": 1796578337.327959,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/app/~~Y3njvuhXOQhe80FkhfiINg==/org.worldfoundry.game.clocks-3MEK5G1UAufrv1QTEtIkZw==/base.apk"
+    ],
+    "start": 1796578337.3336368,
+    "end": 1796578355.4235668,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/installer-helper.jar",
+      "/data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953-helper.jar"
+    ],
+    "start": 1796578355.7372928,
+    "end": 1796578355.9019244,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953-helper.jar"
+    ],
+    "start": 1796578355.9119182,
+    "end": 1796578356.0625527,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578355.7343388,
+    "end": 1796578356.0660272,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953-helper.jar timeout 15 app_process /system/bin WfInstallerProbe 2a6e815d03151a96e86bd10ead761953"
+    ],
+    "start": 1796578356.066056,
+    "end": 1796578358.4074528,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578358.414517,
+    "end": 1796578358.9703586,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/inputs/f807217f093bb96cb457a6d21c6acc23f3528e1c231043e8d91278bccdea5fd9.apk",
+      "/data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953.apk"
+    ],
+    "start": 1796578359.000602,
+    "end": 1796578369.0022094,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953.apk"
+    ],
+    "start": 1796578369.010473,
+    "end": 1796578369.3686635,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578369.007493,
+    "end": 1796578369.4988968,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-create -r --user all --pkg org.worldfoundry.game.clocks --originating-uri wf-coordinator://install/2a6e815d03151a96e86bd10ead761953 -S 20990012"
+    ],
+    "start": 1796578369.4989243,
+    "end": 1796578369.9698358,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-write -S 20990012 1327280391 base /data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953.apk"
+    ],
+    "start": 1796578370.0490074,
+    "end": 1796578370.5815787,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953-helper.jar"
+    ],
+    "start": 1796578370.5853286,
+    "end": 1796578370.9218175,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-24eb30b687e1-install-2a6e815d03151a96e86bd10ead761953-helper.jar timeout 15 app_process /system/bin WfInstallerCommit 1327280391 wf-coordinator://install/2a6e815d03151a96e86bd10ead761953 org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578370.9867551,
+    "end": 1796578373.2879367,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578373.2917645,
+    "end": 1796578373.9852314,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578374.5241525,
+    "end": 1796578375.1775267,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578375.7378979,
+    "end": 1796578376.396226,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578376.9499147,
+    "end": 1796578377.5816483,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796578377.6119318,
+    "end": 1796578377.815074,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578377.8209977,
+    "end": 1796578379.1539419,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~UcPAmUwUZDmK8xMtt9M98w==/org.worldfoundry.game.clocks-CoZw8WKDL_Jn2ZgFZ86l2A==/base.apk'"
+    ],
+    "start": 1796578379.164981,
+    "end": 1796578379.805969,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578379.1612442,
+    "end": 1796578379.8150349,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796578379.8150675,
+    "end": 1796578380.0776951,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578380.1375737,
+    "end": 1796578380.5272598,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578380.531042,
+    "end": 1796578380.731426,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578380.8870258,
+    "end": 1796578381.1625106,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+    ],
+    "start": 1796578381.1698313,
+    "end": 1796578382.1252117,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578387.1321595,
+    "end": 1796578387.3466592,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578387.3545148,
+    "end": 1796578387.6741865,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578389.1902325,
+    "end": 1796578389.6216388,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578399.2777014,
+    "end": 1796578399.8027768,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578409.3,
+    "end": 1796578409.6189058,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578419.3091025,
+    "end": 1796578419.6278923,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578429.4128242,
+    "end": 1796578429.835357,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578439.5039313,
+    "end": 1796578439.9456718,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578447.7212205,
+    "end": 1796578447.9918058,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578448.0032897,
+    "end": 1796578448.3249185,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --list"
+    ],
+    "start": 1796578448.3285105,
+    "end": 1796578448.7137303,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'Background for SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity]#22619'"
+    ],
+    "start": 1796578448.720594,
+    "end": 1796578448.904604,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578448.9112012,
+    "end": 1796578449.1140223,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency-clear 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578449.1180696,
+    "end": 1796578449.275761,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578449.2810895,
+    "end": 1796578449.4433982,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578449.5540626,
+    "end": 1796578449.9286919,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578449.5510035,
+    "end": 1796578449.9659863,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578449.9660084,
+    "end": 1796578450.1486814,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578450.2550642,
+    "end": 1796578450.5396562,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578450.6438649,
+    "end": 1796578450.9658017,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578451.0699477,
+    "end": 1796578451.2728133,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578451.377589,
+    "end": 1796578451.6651103,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578451.7707796,
+    "end": 1796578452.0957162,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578452.2026107,
+    "end": 1796578452.5143802,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578452.6215074,
+    "end": 1796578452.8948138,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578452.9999833,
+    "end": 1796578453.308884,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578453.4159381,
+    "end": 1796578453.721623,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578453.8282745,
+    "end": 1796578454.1298819,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578454.23512,
+    "end": 1796578454.5425277,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578454.6502922,
+    "end": 1796578454.946836,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578455.0520992,
+    "end": 1796578455.3617547,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578455.4681191,
+    "end": 1796578455.7720652,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578455.8841612,
+    "end": 1796578456.1749568,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578456.2809825,
+    "end": 1796578456.6129386,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578456.7188413,
+    "end": 1796578456.9575124,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578457.0646067,
+    "end": 1796578457.4327283,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578457.5399683,
+    "end": 1796578457.8287952,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578457.934072,
+    "end": 1796578458.2533355,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578458.359064,
+    "end": 1796578458.6475868,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578458.7527614,
+    "end": 1796578459.040713,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578459.14607,
+    "end": 1796578459.4510572,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578459.5587556,
+    "end": 1796578459.813132,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578459.5567431,
+    "end": 1796578459.9201813,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578459.9202108,
+    "end": 1796578460.2869298,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578460.3940296,
+    "end": 1796578460.6855752,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578460.794224,
+    "end": 1796578461.0980804,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578461.206944,
+    "end": 1796578461.5173962,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578461.6267233,
+    "end": 1796578462.623471,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578462.732096,
+    "end": 1796578462.9320307,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578463.0393066,
+    "end": 1796578463.3407547,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578463.4489179,
+    "end": 1796578463.7571464,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578463.8648098,
+    "end": 1796578464.1680384,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578464.276592,
+    "end": 1796578464.5793288,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22618'"
+    ],
+    "start": 1796578464.6848702,
+    "end": 1796578465.0118613,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578465.0228937,
+    "end": 1796578465.2712853,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578465.2779138,
+    "end": 1796578465.5901663,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796578465.5935454,
+    "end": 1796578471.0934591,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578471.1227608,
+    "end": 1796578471.3837829,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578471.1208136,
+    "end": 1796578471.3922033,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578471.3922255,
+    "end": 1796578471.5525312,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796578471.5577574,
+    "end": 1796578477.36782,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578477.3745706,
+    "end": 1796578477.646469,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "logcat",
+      "-d",
+      "-v",
+      "threadtime",
+      "--pid=20064"
+    ],
+    "start": 1796578477.6500323,
+    "end": 1796578477.9849262,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "tail -c 4000000 /sdcard/Android/data/org.worldfoundry.game.clocks/files/wf.log"
+    ],
+    "start": 1796578477.9885519,
+    "end": 1796578481.1673214,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578481.186986,
+    "end": 1796578482.029389,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578481.1836216,
+    "end": 1796578482.0350018,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1796578482.0350337,
+    "end": 1796578482.2294216,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578482.4250324,
+    "end": 1796578482.8292336,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~UcPAmUwUZDmK8xMtt9M98w==/org.worldfoundry.game.clocks-CoZw8WKDL_Jn2ZgFZ86l2A==/base.apk'"
+    ],
+    "start": 1796578482.8352985,
+    "end": 1796578483.3691332,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578483.3771188,
+    "end": 1796578483.6464114,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~UcPAmUwUZDmK8xMtt9M98w==/org.worldfoundry.game.clocks-CoZw8WKDL_Jn2ZgFZ86l2A==/base.apk'"
+    ],
+    "start": 1796578483.6517322,
+    "end": 1796578483.9510808,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/app/~~UcPAmUwUZDmK8xMtt9M98w==/org.worldfoundry.game.clocks-CoZw8WKDL_Jn2ZgFZ86l2A==/base.apk"
+    ],
+    "start": 1796578483.9575727,
+    "end": 1796578499.1551468,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/installer-helper.jar",
+      "/data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6-helper.jar"
+    ],
+    "start": 1796578499.465736,
+    "end": 1796578499.8434498,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578499.4632077,
+    "end": 1796578499.8490384,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6-helper.jar"
+    ],
+    "start": 1796578499.849068,
+    "end": 1796578500.0518293,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6-helper.jar timeout 15 app_process /system/bin WfInstallerProbe 26fb762d30f9e55fd640cd08ef5f97a6"
+    ],
+    "start": 1796578500.0575993,
+    "end": 1796578502.5848653,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578502.5905483,
+    "end": 1796578503.1274357,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/inputs/0d7ee992815b39d202bafb14235b331d207a57ec1efae179b3b41eb088a93345.apk",
+      "/data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6.apk"
+    ],
+    "start": 1796578503.1635907,
+    "end": 1796578512.382632,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6.apk"
+    ],
+    "start": 1796578512.3888402,
+    "end": 1796578513.4723597,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578512.3865752,
+    "end": 1796578513.5749786,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-create -r --user all --pkg org.worldfoundry.game.clocks --originating-uri wf-coordinator://install/26fb762d30f9e55fd640cd08ef5f97a6 -S 22646062"
+    ],
+    "start": 1796578513.575014,
+    "end": 1796578513.9947126,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-write -S 22646062 959990567 base /data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6.apk"
+    ],
+    "start": 1796578514.158856,
+    "end": 1796578514.7216115,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6-helper.jar"
+    ],
+    "start": 1796578514.7260244,
+    "end": 1796578515.0177386,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-24eb30b687e1-install-26fb762d30f9e55fd640cd08ef5f97a6-helper.jar timeout 15 app_process /system/bin WfInstallerCommit 959990567 wf-coordinator://install/26fb762d30f9e55fd640cd08ef5f97a6 org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578515.150815,
+    "end": 1796578517.3123245,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578517.3186913,
+    "end": 1796578518.1207237,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578518.669662,
+    "end": 1796578519.2390628,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578519.7771227,
+    "end": 1796578521.6515095,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578522.2253675,
+    "end": 1796578523.2381787,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796578523.3168092,
+    "end": 1796578523.796815,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578523.309377,
+    "end": 1796578523.8033884,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578523.8034265,
+    "end": 1796578524.306235,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~aKDSSv5m9-i5uc1fa7iAtg==/org.worldfoundry.game.clocks-dxrz7PYWVUxHgSihQt0_nQ==/base.apk'"
+    ],
+    "start": 1796578524.3164897,
+    "end": 1796578524.660596,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796578524.667307,
+    "end": 1796578525.027596,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578525.111752,
+    "end": 1796578525.4237406,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578525.4305289,
+    "end": 1796578525.823509,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578525.9807,
+    "end": 1796578526.2565768,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+    ],
+    "start": 1796578526.265823,
+    "end": 1796578527.45253,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578532.4647946,
+    "end": 1796578532.8447604,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578532.866217,
+    "end": 1796578533.194671,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578533.3410199,
+    "end": 1796578533.685582,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578543.3457587,
+    "end": 1796578543.7763395,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578553.3985481,
+    "end": 1796578553.8278406,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578563.4269137,
+    "end": 1796578563.7664425,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578573.518911,
+    "end": 1796578573.843234,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578583.5881162,
+    "end": 1796578583.927074,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578593.2305076,
+    "end": 1796578593.570255,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578593.581406,
+    "end": 1796578593.9448695,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --list"
+    ],
+    "start": 1796578593.9624124,
+    "end": 1796578594.3477619,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578593.9545426,
+    "end": 1796578594.3607507,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'Background for SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity]#22634'"
+    ],
+    "start": 1796578594.3607857,
+    "end": 1796578594.7250695,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578594.735296,
+    "end": 1796578595.1584823,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency-clear 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578595.1672869,
+    "end": 1796578595.4047737,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578595.4109921,
+    "end": 1796578595.7414927,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578595.8482409,
+    "end": 1796578596.1529193,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578596.1774666,
+    "end": 1796578596.3489404,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578596.4547482,
+    "end": 1796578596.7797892,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578596.8866417,
+    "end": 1796578597.1994216,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578597.306154,
+    "end": 1796578597.598002,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578597.7048178,
+    "end": 1796578598.0012555,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578598.1071289,
+    "end": 1796578598.4110088,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578598.5179105,
+    "end": 1796578598.8108604,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578598.9171965,
+    "end": 1796578599.264343,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578599.372097,
+    "end": 1796578599.633253,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578599.7429876,
+    "end": 1796578600.0634475,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578600.1690588,
+    "end": 1796578600.4574907,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578600.5635436,
+    "end": 1796578600.881969,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578600.9873338,
+    "end": 1796578601.2829518,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578601.390101,
+    "end": 1796578601.6917586,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578601.799207,
+    "end": 1796578602.1076071,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578602.2136424,
+    "end": 1796578602.4992719,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578602.6072397,
+    "end": 1796578602.9135165,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578603.0193205,
+    "end": 1796578603.3296335,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578603.4350812,
+    "end": 1796578603.7492702,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578603.8574576,
+    "end": 1796578604.143939,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578604.2501872,
+    "end": 1796578604.4174418,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578604.1486897,
+    "end": 1796578604.423367,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578604.522763,
+    "end": 1796578604.755831,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578604.8634791,
+    "end": 1796578605.1650066,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578605.2705364,
+    "end": 1796578605.5901883,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578605.6974823,
+    "end": 1796578605.9898293,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578606.098304,
+    "end": 1796578606.3944874,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578606.5006533,
+    "end": 1796578606.833827,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578606.94135,
+    "end": 1796578607.2680616,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578607.373571,
+    "end": 1796578607.66492,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578607.7720988,
+    "end": 1796578608.2763028,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578608.3829455,
+    "end": 1796578608.652666,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578608.7622163,
+    "end": 1796578609.0740097,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578609.1829665,
+    "end": 1796578609.469213,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578609.5764518,
+    "end": 1796578609.9151227,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578610.0232596,
+    "end": 1796578610.3162467,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578610.4246023,
+    "end": 1796578610.6979883,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22633'"
+    ],
+    "start": 1796578610.8069305,
+    "end": 1796578611.1094925,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578611.1829193,
+    "end": 1796578611.5575635,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578611.565332,
+    "end": 1796578611.965315,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796578611.9708688,
+    "end": 1796578618.9620602,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578619.006829,
+    "end": 1796578619.4420953,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578619.4502766,
+    "end": 1796578619.7064373,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578619.0043442,
+    "end": 1796578619.7099962,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796578619.710019,
+    "end": 1796578624.1607955,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578624.1670074,
+    "end": 1796578624.3370821,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "logcat",
+      "-d",
+      "-v",
+      "threadtime",
+      "--pid=20781"
+    ],
+    "start": 1796578624.3425262,
+    "end": 1796578624.684541,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "tail -c 4000000 /sdcard/Android/data/org.worldfoundry.game.clocks/files/wf.log"
+    ],
+    "start": 1796578624.6904535,
+    "end": 1796578627.5145981,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578627.5426471,
+    "end": 1796578628.5318258,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1796578628.5356045,
+    "end": 1796578628.7342923,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578628.9072201,
+    "end": 1796578629.1756394,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~aKDSSv5m9-i5uc1fa7iAtg==/org.worldfoundry.game.clocks-dxrz7PYWVUxHgSihQt0_nQ==/base.apk'"
+    ],
+    "start": 1796578629.1809113,
+    "end": 1796578629.750115,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578629.1789906,
+    "end": 1796578629.7558477,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578629.755873,
+    "end": 1796578629.9702446,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~aKDSSv5m9-i5uc1fa7iAtg==/org.worldfoundry.game.clocks-dxrz7PYWVUxHgSihQt0_nQ==/base.apk'"
+    ],
+    "start": 1796578629.9738843,
+    "end": 1796578630.2269373,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/app/~~aKDSSv5m9-i5uc1fa7iAtg==/org.worldfoundry.game.clocks-dxrz7PYWVUxHgSihQt0_nQ==/base.apk"
+    ],
+    "start": 1796578630.232338,
+    "end": 1796578647.9840615,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/installer-helper.jar",
+      "/data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a-helper.jar"
+    ],
+    "start": 1796578648.2412958,
+    "end": 1796578648.5555909,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a-helper.jar"
+    ],
+    "start": 1796578648.565519,
+    "end": 1796578648.7755058,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578648.2382333,
+    "end": 1796578648.7815583,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a-helper.jar timeout 15 app_process /system/bin WfInstallerProbe cf0b60609b9f25ff969e64a8fcce301a"
+    ],
+    "start": 1796578648.7815864,
+    "end": 1796578651.7405818,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578651.7459617,
+    "end": 1796578652.5811923,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/var/lib/wf-device-coordinator/inputs/f807217f093bb96cb457a6d21c6acc23f3528e1c231043e8d91278bccdea5fd9.apk",
+      "/data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a.apk"
+    ],
+    "start": 1796578652.6411064,
+    "end": 1796578661.90914,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a.apk"
+    ],
+    "start": 1796578661.9248393,
+    "end": 1796578662.6860378,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578661.921117,
+    "end": 1796578662.9834857,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-create -r --user all --pkg org.worldfoundry.game.clocks --originating-uri wf-coordinator://install/cf0b60609b9f25ff969e64a8fcce301a -S 20990012"
+    ],
+    "start": 1796578662.983517,
+    "end": 1796578664.9872613,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm install-write -S 20990012 391723110 base /data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a.apk"
+    ],
+    "start": 1796578665.1735673,
+    "end": 1796578665.6288857,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum /data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a-helper.jar"
+    ],
+    "start": 1796578665.634394,
+    "end": 1796578666.0708973,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-24eb30b687e1-install-cf0b60609b9f25ff969e64a8fcce301a-helper.jar timeout 15 app_process /system/bin WfInstallerCommit 391723110 wf-coordinator://install/cf0b60609b9f25ff969e64a8fcce301a org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578666.1492722,
+    "end": 1796578669.8324447,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578669.83627,
+    "end": 1796578670.6803575,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578671.217073,
+    "end": 1796578671.879239,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578672.0271962,
+    "end": 1796578672.4220872,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578672.4221227,
+    "end": 1796578673.0282779,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578673.5619595,
+    "end": 1796578674.2201765,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578674.7617052,
+    "end": 1796578675.3241308,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578675.857406,
+    "end": 1796578676.6509817,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys package installs"
+    ],
+    "start": 1796578677.2062275,
+    "end": 1796578677.950558,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796578677.997259,
+    "end": 1796578678.2670312,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578678.2733078,
+    "end": 1796578678.705327,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~07VMUxfQCGlgif3WjJqovA==/org.worldfoundry.game.clocks-MZ7STCJ1BSaLId5UypqX5A==/base.apk'"
+    ],
+    "start": 1796578678.7105818,
+    "end": 1796578678.949158,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cat /proc/sys/kernel/random/boot_id"
+    ],
+    "start": 1796578678.9549737,
+    "end": 1796578679.2858312,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578679.3213935,
+    "end": 1796578679.5589576,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578679.5649636,
+    "end": 1796578679.9660642,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578680.1237454,
+    "end": 1796578680.3730834,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+    ],
+    "start": 1796578680.3817766,
+    "end": 1796578681.4997609,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578682.0523164,
+    "end": 1796578682.482664,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578686.5087514,
+    "end": 1796578686.9381566,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578686.9501069,
+    "end": 1796578687.302232,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578692.1254945,
+    "end": 1796578692.550679,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578702.2031136,
+    "end": 1796578702.5220752,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578712.2971358,
+    "end": 1796578712.8279238,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578722.3344,
+    "end": 1796578722.65071,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578732.3808868,
+    "end": 1796578732.5976193,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578742.4140377,
+    "end": 1796578742.6275399,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578747.3436475,
+    "end": 1796578747.8121197,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578747.8231304,
+    "end": 1796578748.0421894,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --list"
+    ],
+    "start": 1796578748.046589,
+    "end": 1796578748.2765787,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'Background for SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity]#22649'"
+    ],
+    "start": 1796578748.2815206,
+    "end": 1796578748.4410646,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578748.4461706,
+    "end": 1796578748.6258006,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency-clear 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578748.6321907,
+    "end": 1796578748.9318862,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578748.935492,
+    "end": 1796578749.113256,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578749.2183216,
+    "end": 1796578749.5444088,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578749.5801795,
+    "end": 1796578749.7475438,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578749.8536074,
+    "end": 1796578750.164068,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578750.2716808,
+    "end": 1796578750.5807452,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578750.6878164,
+    "end": 1796578750.9827669,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578751.0894837,
+    "end": 1796578751.4207153,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578751.5274944,
+    "end": 1796578751.803241,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578751.9106493,
+    "end": 1796578752.2179868,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578752.3254495,
+    "end": 1796578752.6367252,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578752.7419055,
+    "end": 1796578752.9686522,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578752.6414049,
+    "end": 1796578752.973476,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578753.0736015,
+    "end": 1796578753.4411693,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578753.5471745,
+    "end": 1796578754.0547214,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578754.1609895,
+    "end": 1796578754.502935,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578754.609723,
+    "end": 1796578754.8813062,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578754.988759,
+    "end": 1796578755.310839,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578755.4161277,
+    "end": 1796578755.711135,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578755.817246,
+    "end": 1796578756.105045,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578756.2106016,
+    "end": 1796578756.520244,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578756.6280458,
+    "end": 1796578756.9195652,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578757.0248795,
+    "end": 1796578757.3483903,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578757.4563904,
+    "end": 1796578757.7410026,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578757.848889,
+    "end": 1796578758.1534102,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578758.2598114,
+    "end": 1796578758.5675228,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578758.6748273,
+    "end": 1796578758.9816105,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578759.0897548,
+    "end": 1796578759.3965685,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578759.5027785,
+    "end": 1796578759.799549,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578759.9115973,
+    "end": 1796578760.915003,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578761.0217423,
+    "end": 1796578761.2392714,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578761.3472068,
+    "end": 1796578761.640062,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578761.751683,
+    "end": 1796578762.0457706,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578762.157088,
+    "end": 1796578762.4508657,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578762.5585816,
+    "end": 1796578762.8653643,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578762.9709003,
+    "end": 1796578763.1905706,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578762.87202,
+    "end": 1796578763.1958847,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578763.298362,
+    "end": 1796578763.4924436,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578763.6001225,
+    "end": 1796578763.8837209,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578763.9895353,
+    "end": 1796578764.300734,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys SurfaceFlinger --latency 'SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#22648'"
+    ],
+    "start": 1796578764.4077315,
+    "end": 1796578764.7356205,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578764.747292,
+    "end": 1796578765.1449986,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578765.1539512,
+    "end": 1796578765.5512009,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796578765.556922,
+    "end": 1796578771.1821735,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1796578771.212453,
+    "end": 1796578771.502788,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578771.513726,
+    "end": 1796578771.8758488,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1796578771.8812819,
+    "end": 1796578776.9965832,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578777.005863,
+    "end": 1796578777.2084534,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "logcat",
+      "-d",
+      "-v",
+      "threadtime",
+      "--pid=21548"
+    ],
+    "start": 1796578777.2127726,
+    "end": 1796578777.5512269,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1796578777.003798,
+    "end": 1796578777.5560036,
+    "returncode": 0,
+    "session_wake": true,
+    "error": null,
+    "interrupted": false
+  },
+  {
+    "args": [
+      "shell",
+      "tail -c 4000000 /sdcard/Android/data/org.worldfoundry.game.clocks/files/wf.log"
+    ],
+    "start": 1796578777.5560346,
+    "end": 1796578780.2375517,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.clocks"
+    ],
+    "start": 1796578780.251881,
+    "end": 1796578781.405379,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1796578781.41158,
+    "end": 1796578781.7816732,
+    "returncode": 0
+  }
+]

@@ -1,0 +1,845 @@
+--------- beginning of main
+12-07 00:43:27.691 23333 23333 I dry.game.clocks: Using CollectorTypeCMC GC.
+12-07 00:43:27.704 23333 23333 E dry.game.clocks: Not starting debugger since process cannot load the jdwp agent.
+12-07 00:43:27.759 23333 23333 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10133; state: ENABLED
+12-07 00:43:27.760 23333 23333 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10133; state: ENABLED
+12-07 00:43:27.783 23333 23333 I dry.game.clocks: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~07VMUxfQCGlgif3WjJqovA==/org.worldfoundry.game.clocks-MZ7STCJ1BSaLId5UypqX5A==/base.apk (canonical path /data/app/~~07VMUxfQCGlgif3WjJqovA==/org.worldfoundry.game.clocks-MZ7STCJ1BSaLId5UypqX5A==/base.apk) in OatFile /data/app/~~ILwlSe-m1tuJ9Djmh2beZQ==/org.worldfoundry.game.clocks-idsIPHzDxyKxzLNAF8NaNw==/oat/arm/base.odex
+12-07 00:43:27.787 23333 23333 D nativeloader: Configuring clns-4 for other apk /data/app/~~ILwlSe-m1tuJ9Djmh2beZQ==/org.worldfoundry.game.clocks-idsIPHzDxyKxzLNAF8NaNw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~ILwlSe-m1tuJ9Djmh2beZQ==/org.worldfoundry.game.clocks-idsIPHzDxyKxzLNAF8NaNw==/lib/arm:/data/app/~~ILwlSe-m1tuJ9Djmh2beZQ==/org.worldfoundry.game.clocks-idsIPHzDxyKxzLNAF8NaNw==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/org.worldfoundry.game.clocks
+12-07 00:43:27.807 23333 23333 V GraphicsEnvironment: Currently set values for:
+12-07 00:43:27.807 23333 23333 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-07 00:43:27.807 23333 23333 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-07 00:43:27.808 23333 23333 V GraphicsEnvironment: ANGLE GameManagerService for org.worldfoundry.game.clocks: false
+12-07 00:43:27.808 23333 23333 V GraphicsEnvironment: org.worldfoundry.game.clocks is not listed in per-application setting
+12-07 00:43:27.808 23333 23333 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-07 00:43:27.899 23333 23333 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10133; state: DISABLED
+12-07 00:43:27.902 23333 23333 W OpenGLRenderer: Unknown dataspace 0
+12-07 00:43:27.932 23333 23351 W libc    : Access denied finding property "vendor.mali.platform.config"
+12-07 00:43:27.938 23333 23351 I mali    : Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-07 00:43:27.941 23333 23351 W libc    : Access denied finding property "vendor.mali.debug.config"
+12-07 00:43:27.946 23333 23351 W libc    : Access denied finding property "vendor.mali.base_max_nr_instances"
+12-07 00:43:27.946 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_unnamed"
+12-07 00:43:27.946 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_default_heap"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_base_internal"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_framepool"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_tiler"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_program"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_egl_color_plane"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_egl_color_plane_imported"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vao"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_img"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_internal_surface"
+12-07 00:43:27.947 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_buf"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_crc"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_hmem"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_rsd"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_mbs2"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_static"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_hmem"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_sample_pos"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_discard"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_tess_geom"
+12-07 00:43:27.948 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cobj_hmem"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_hmem"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_prof_dump"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cblend_hmem"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_hmem"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_query"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_query_host"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_multiview"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cdeps_hmem"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_suballoc"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_hoard"
+12-07 00:43:27.949 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_registry"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_payload"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_wlm_tls"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_hmem"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_svm"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_protected"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cinstr"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_cpu_uncached"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_cpu_cached"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_transient"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_protected"
+12-07 00:43:27.950 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_external"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_external_swapchain"
+12-07 00:43:27.951 23333 23333 I TankPlayer: surface actual=1920x1080
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_tls"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_host"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_protected"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_transient"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_descriptor_pool"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator_host"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator_protected"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_host"
+12-07 00:43:27.951 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_device"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_device_transient"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vk_bound_buffer"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vk_bound_image"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_signal"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_flush_chain"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_metadata_list"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_jit"
+12-07 00:43:27.952 23333 23351 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_mmu"
+12-07 00:43:27.953 23333 23351 W libc    : Access denied finding property "vendor.mali.osu_protected_memory_heap_name"
+12-07 00:43:27.953 23333 23351 W libc    : Access denied finding property "vendor.mali.osu_ion_protected_memory_heap_name"
+12-07 00:43:27.953 23333 23351 W libc    : Access denied finding property "vendor.mali.platform_agt_frequency_khz"
+12-07 00:43:27.953 23333 23351 W libc    : Access denied finding property "vendor.mali.hal_dump_dir"
+12-07 00:43:27.954 23333 23351 W libc    : Access denied finding property "vendor.mali.platform.config"
+12-07 00:43:27.954 23333 23351 I mali    : Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-07 00:43:27.954 23333 23351 W libc    : Access denied finding property "vendor.mali.debug.config"
+12-07 00:43:27.956 23333 23356 I wf_dream: start the menu (cd.iff)
+12-07 00:43:27.958 23333 23357 I wf_dream: 
+12-07 00:43:27.958 23333 23357 I wf_dream: === wf_dream start the menu (cd.iff) of 1 ===
+12-07 00:43:27.958 23333 23356 I wf_dream: memory: memory class (dalvik.vm.heapgrowthlimit) 128m, large 256m, isLowRamDevice (ro.config.low_ram) false, MemTotal 1439364 kB, MemAvailable 450824 kB
+12-07 00:43:27.968 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.hal_format"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.recordable"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.dataspaces_to_exclude"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.hal_format"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.recordable"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.dataspaces_to_exclude"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.hal_format"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.recordable"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.dataspaces_to_exclude"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.hal_format"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.recordable"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.dataspaces_to_exclude"
+12-07 00:43:27.969 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.hal_format"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.recordable"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.dataspaces_to_exclude"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.hal_format"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.recordable"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.dataspaces_to_exclude"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.hal_format"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.recordable"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.dataspaces_to_exclude"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.hal_format"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.recordable"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.dataspaces_to_exclude"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.hal_format"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.recordable"
+12-07 00:43:27.970 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.dataspaces_to_exclude"
+12-07 00:43:27.971 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.hal_format"
+12-07 00:43:27.971 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.recordable"
+12-07 00:43:27.971 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.dataspaces_to_exclude"
+12-07 00:43:27.971 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.hal_format"
+12-07 00:43:27.971 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.recordable"
+12-07 00:43:27.971 23333 23351 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.dataspaces_to_exclude"
+12-07 00:43:28.353 23333 23356 I wf_game : EGL surface ready: 1920x1080 (context reused)
+12-07 00:43:28.354 23333 23356 I wf_dream: vram override: --vram-slot-width=2048
+12-07 00:43:28.355 23333 23356 I wf_dream: vram override: --vram-slot-height=1024
+12-07 00:43:28.361 23333 23356 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-07 00:43:28.362 23333 23356 I AudioStreamBuilder: rate   =      0, channels  = 0, channelMask = 0, format   = 5, sharing = SH, dir = OUTPUT
+12-07 00:43:28.362 23333 23356 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-07 00:43:28.362 23333 23356 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-07 00:43:28.362 23333 23356 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-07 00:43:28.381 23333 23356 D dry.game.clocks: PlayerBase::PlayerBase()
+12-07 00:43:28.397 23333 23351 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-07 00:43:28.481 23333 23356 D AudioStreamInternal_Client: configureDataInformation() original HW burst = 384, minMicros = 1000 => SW burst = 384
+12-07 00:43:28.481 23333 23356 D IsochronousClockModel: setFramesPerBurst() - mFramesPerBurst = 384 - mBurstPeriodNanos = 8000000
+12-07 00:43:28.482 23333 23356 D AAudioStream: setState(s#1) from 0 to 2
+12-07 00:43:28.482 23333 23356 I AAudioFlowGraph: configure() source format = 0x00000005, channels = 2, sink format = 0x00000005, channels = 2, useMonoBlend = 0, audioBalance = 0.000000, isExclusive 0
+12-07 00:43:28.486 23333 23356 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-07 00:43:28.487 23333 23356 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-07 00:43:28.487 23333 23356 D AAudioStream: setState(s#1) from 2 to 3
+12-07 00:43:28.493 23333 23333 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-07 00:43:28.540 23333 23356 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-07 00:43:28.543 23333 23374 D AudioStreamInternalPlay_Client: callbackLoop() entering >>>>>>>>>>>>>>>
+12-07 00:43:28.543 23333 23374 D AudioStreamInternal_Client: onEventFromServer - got AAUDIO_SERVICE_EVENT_STARTED
+12-07 00:43:28.543 23333 23374 D AAudioStream: setState(s#1) from 3 to 4
+12-07 00:43:28.544 23333 23357 I wf_dream: audio: miniaudio v0.11.25 ready
+12-07 00:43:29.234 23333 23357 I wf_dream: UI_FONT 1024x2048 atlas, 2770432 bytes
+12-07 00:43:29.234 23333 23357 I wf_dream: jolt: RegisterDefaultAllocator
+12-07 00:43:29.234 23333 23357 I wf_dream: jolt: Factory
+12-07 00:43:29.234 23333 23357 I wf_dream: jolt: RegisterTypes
+12-07 00:43:29.234 23333 23357 I wf_dream: jolt: RunSelftest
+12-07 00:43:29.236 23333 23357 I wf_dream: jolt: selftest ok (sphere fell to z=5.098)
+12-07 00:43:29.236 23333 23357 I wf_dream: jolt: backend init
+12-07 00:43:29.237 23333 23357 I wf_dream: jolt: init complete
+12-07 00:43:29.237 23333 23357 I wf_dream: VideoMemory: GL_MAX_TEXTURE_SIZE 16383 GL_MAX_RENDERBUFFER_SIZE 16383
+12-07 00:43:29.249 23333 23357 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:43:29.250 23333 23357 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:43:29.250 23333 23356 I wf_dream: loading: start level=0 generation=1
+12-07 00:43:29.251 23333 23333 I WFLoading: start generation=1 level=0
+12-07 00:43:29.325 23333 23333 W TankPlayer: Could not open Gompa loading artwork
+12-07 00:43:29.325 23333 23333 W TankPlayer: java.io.FileNotFoundException: gompa-loading.png
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.content.res.AssetManager.nativeOpenAsset(Native Method)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.content.res.AssetManager.open(AssetManager.java:908)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.content.res.AssetManager.open(AssetManager.java:885)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at org.worldfoundry.screensaver.GompaLoadingView.<init>(GompaLoadingView.java:42)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at org.worldfoundry.screensaver.TankPlayer.showLoadingArtwork(TankPlayer.java:244)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at org.worldfoundry.screensaver.TankPlayer.lambda$loadingStarted$1$org-worldfoundry-screensaver-TankPlayer(TankPlayer.java:233)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at org.worldfoundry.screensaver.TankPlayer$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.os.Looper.loop(Looper.java:294)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-07 00:43:29.325 23333 23333 W TankPlayer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-07 00:43:29.915 23333 23357 I wf_dream: Level::Level: leveldata= 0xe5e16e60, object count  = 236
+12-07 00:43:35.618 23333 23356 I wf_dream: loading: progress generation=1 assets=0/13
+12-07 00:43:35.619 23333 23357 I wf_dream: PixelMap::Load: this = 0xe4262bd0
+12-07 00:43:35.688 23333 23357 I wf_dream: PixelMap::Load: this = 0xf4a25c70
+12-07 00:43:38.992 23333 23356 I wf_dream: loading: progress generation=1 assets=3/13
+12-07 00:43:39.031 23333 23357 I wf_dream: PixelMap::Load: this = 0xf4a26120
+12-07 00:43:40.825 23333 23356 I wf_dream: loading: progress generation=1 assets=4/13
+12-07 00:43:41.825 23333 23356 I wf_dream: loading: progress generation=1 assets=5/13
+12-07 00:43:42.483 23333 23356 I wf_dream: loading: progress generation=1 assets=6/13
+12-07 00:43:43.065 23333 23356 I wf_dream: loading: progress generation=1 assets=7/13
+12-07 00:43:43.066 23333 23357 I wf_dream: PixelMap::Load: this = 0xf4a28e70
+12-07 00:43:43.070 23333 23356 I wf_dream: loading: progress generation=1 assets=13/13
+12-07 00:43:43.070 23333 23356 I wf_dream: loading: progress generation=1 assets=0/0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=3 class=20 commonOff=219188 NumberOfLocalMailboxes=0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=4 class=22 commonOff=219340 NumberOfLocalMailboxes=0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=5 class=13 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.073 23333 23357 I wf_dream: this = 0xe4266f68,setting _memory to 0xe4265bd0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=6 class=3 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=7 class=16 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=8 class=23 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.073 23333 23357 I wf_dream: [Actor] idx=9 class=23 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.074 23333 23357 I wf_dream: [Actor] idx=10 class=11 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.086 23333 23357 I wf_dream: [Actor] idx=11 class=55 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.086 23333 23357 I wf_dream: [Actor] idx=12 class=7 commonOff=220452 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=13 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=14 class=7 commonOff=220808 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=15 class=7 commonOff=220808 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=16 class=7 commonOff=221164 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=17 class=7 commonOff=221164 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=18 class=7 commonOff=221520 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=19 class=7 commonOff=221720 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=20 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=21 class=7 commonOff=221764 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=22 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=23 class=7 commonOff=221808 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=24 class=7 commonOff=222008 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=25 class=7 commonOff=222208 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=26 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=27 class=7 commonOff=222564 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=28 class=7 commonOff=222764 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=29 class=7 commonOff=222964 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=30 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=31 class=7 commonOff=223320 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=32 class=7 commonOff=223520 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=33 class=7 commonOff=223720 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=34 class=7 commonOff=223920 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=35 class=7 commonOff=224120 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=36 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=37 class=7 commonOff=224476 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=38 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=39 class=7 commonOff=224832 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=40 class=7 commonOff=225032 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=41 class=7 commonOff=225232 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=42 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=43 class=7 commonOff=225588 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=44 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=45 class=7 commonOff=225944 NumberOfLocalMailboxes=0
+12-07 00:43:43.087 23333 23357 I wf_dream: [Actor] idx=46 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=47 class=7 commonOff=226300 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=48 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=49 class=7 commonOff=226656 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=50 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=51 class=7 commonOff=227012 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=52 class=7 commonOff=227212 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=53 class=7 commonOff=227412 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=54 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=55 class=7 commonOff=227768 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=56 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=57 class=7 commonOff=228124 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=58 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=59 class=7 commonOff=228480 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=60 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=61 class=7 commonOff=228836 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=62 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=63 class=7 commonOff=229192 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=64 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=65 class=7 commonOff=229548 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=66 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=67 class=7 commonOff=229904 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=68 class=7 commonOff=230104 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=69 class=7 commonOff=230304 NumberOfLocalMailboxes=0
+12-07 00:43:43.088 23333 23357 I wf_dream: [Actor] idx=70 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=71 class=7 commonOff=230660 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=72 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=73 class=7 commonOff=231016 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=74 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=75 class=7 commonOff=231372 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=76 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=77 class=7 commonOff=231728 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=78 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=79 class=7 commonOff=232084 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=80 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=81 class=7 commonOff=232440 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=82 class=7 commonOff=232640 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=83 class=7 commonOff=232840 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=84 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=85 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=86 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=87 class=7 commonOff=232884 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=88 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=89 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=90 class=7 commonOff=232928 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=91 class=7 commonOff=232972 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=92 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=93 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=94 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=95 class=7 commonOff=233172 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=96 class=7 commonOff=233216 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=97 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=98 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=99 class=7 commonOff=233260 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=100 class=7 commonOff=233260 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=101 class=7 commonOff=233260 NumberOfLocalMailboxes=0
+12-07 00:43:43.089 23333 23357 I wf_dream: [Actor] idx=102 class=7 commonOff=233260 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=103 class=7 commonOff=233616 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=104 class=7 commonOff=233660 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=105 class=7 commonOff=233704 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=106 class=7 commonOff=233748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=107 class=7 commonOff=233948 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=108 class=7 commonOff=234148 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=109 class=7 commonOff=234348 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=110 class=7 commonOff=234548 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=111 class=7 commonOff=234748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=112 class=7 commonOff=234948 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=113 class=7 commonOff=235148 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=114 class=7 commonOff=235348 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=115 class=7 commonOff=235548 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=116 class=7 commonOff=235748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=117 class=7 commonOff=235948 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=118 class=7 commonOff=236148 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=119 class=7 commonOff=236348 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=120 class=7 commonOff=236548 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=121 class=7 commonOff=236748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=122 class=7 commonOff=236948 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=123 class=7 commonOff=237148 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=124 class=7 commonOff=237348 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=125 class=7 commonOff=237548 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=126 class=7 commonOff=237748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=127 class=7 commonOff=237948 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=128 class=7 commonOff=238148 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=129 class=7 commonOff=238348 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=130 class=7 commonOff=238548 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=131 class=7 commonOff=238748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=132 class=7 commonOff=238748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=133 class=7 commonOff=238748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=134 class=7 commonOff=238748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=135 class=7 commonOff=238748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=136 class=7 commonOff=238748 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=137 class=7 commonOff=239104 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=138 class=7 commonOff=239304 NumberOfLocalMailboxes=0
+12-07 00:43:43.090 23333 23357 I wf_dream: [Actor] idx=139 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=140 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=141 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=142 class=7 commonOff=239348 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=143 class=7 commonOff=239392 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=144 class=7 commonOff=239436 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=145 class=7 commonOff=239480 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=146 class=7 commonOff=239524 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=147 class=7 commonOff=239568 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=148 class=7 commonOff=239612 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=149 class=7 commonOff=239656 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=150 class=7 commonOff=239700 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=151 class=7 commonOff=239744 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=152 class=7 commonOff=239788 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=153 class=7 commonOff=239832 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=154 class=7 commonOff=239876 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=155 class=7 commonOff=239920 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=156 class=7 commonOff=239964 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=157 class=7 commonOff=240008 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=158 class=7 commonOff=240052 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=159 class=7 commonOff=240096 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=160 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=161 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=162 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=163 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=164 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=165 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=166 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=167 class=7 commonOff=240140 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=168 class=7 commonOff=241432 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=169 class=7 commonOff=241632 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=170 class=7 commonOff=241832 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=171 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=172 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=173 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=174 class=7 commonOff=242500 NumberOfLocalMailboxes=0
+12-07 00:43:43.091 23333 23357 I wf_dream: [Actor] idx=175 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=176 class=7 commonOff=242500 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=177 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=178 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=179 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=180 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=181 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=182 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=183 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=184 class=7 commonOff=232972 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=185 class=7 commonOff=243212 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=186 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=187 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=188 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=189 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=190 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=191 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=192 class=7 commonOff=243256 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=193 class=7 commonOff=243456 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=194 class=7 commonOff=243500 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=195 class=7 commonOff=243544 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=196 class=7 commonOff=243588 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=197 class=7 commonOff=243632 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=198 class=7 commonOff=243832 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=199 class=7 commonOff=243876 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=200 class=7 commonOff=243920 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=201 class=7 commonOff=243964 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=202 class=7 commonOff=244008 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=203 class=7 commonOff=244208 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=204 class=7 commonOff=244252 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=205 class=7 commonOff=244296 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=206 class=7 commonOff=244340 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=207 class=7 commonOff=244384 NumberOfLocalMailboxes=0
+12-07 00:43:43.092 23333 23357 I wf_dream: [Actor] idx=208 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=209 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=210 class=7 commonOff=244584 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=211 class=7 commonOff=244784 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=212 class=7 commonOff=244828 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=213 class=7 commonOff=244872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=214 class=7 commonOff=244916 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=215 class=7 commonOff=244960 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=216 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=217 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=218 class=7 commonOff=244960 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=219 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=220 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=221 class=7 commonOff=245316 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=222 class=7 commonOff=245316 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=223 class=7 commonOff=245516 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=224 class=7 commonOff=245716 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=225 class=7 commonOff=245760 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=226 class=7 commonOff=245804 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=227 class=7 commonOff=245848 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=228 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=229 class=7 commonOff=242700 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=230 class=7 commonOff=245892 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=231 class=7 commonOff=246092 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=232 class=7 commonOff=246292 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=233 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=234 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: [Actor] idx=235 class=7 commonOff=218872 NumberOfLocalMailboxes=0
+12-07 00:43:43.093 23333 23357 I wf_dream: ROOM-RENDER scope=all-active source=default
+12-07 00:43:43.160 23333 23357 I wf_dream: PixelMap::Load: this = 0xe4262c20
+12-07 00:43:43.223 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.223 23333 23357 I wf_dream: material: texture="gompa-granite-cliff.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.223 23333 23357 I wf_dream: material: texture="gompa-granite-dark.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.223 23333 23357 I wf_dream: material: texture="gompa-flagstones.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.223 23333 23357 I wf_dream: material: texture="gompa-drystone.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.225 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.226 23333 23357 I wf_dream: material: texture="gompa-snow-rock.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.226 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.226 23333 23357 I wf_dream: material: texture="gompa-earth-grass.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.228 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.228 23333 23357 I wf_dream: material: texture="gompa-earth-grass-half.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.232 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.232 23333 23357 I wf_dream: material: texture="gompa-drystone.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.242 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.242 23333 23357 I wf_dream: material: texture="gompa-drystone-half.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.249 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.250 23333 23357 I wf_dream: material: texture="gompa-drystone.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.253 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.253 23333 23357 I wf_dream: material: texture="gompa-boulder.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.253 23333 23357 I wf_dream: material: texture="gompa-juniper.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.256 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.259 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.259 23333 23357 I wf_dream: material: texture="gompa-rubble-step.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.259 23333 23357 I wf_dream: material: texture="gompa-drystone.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.259 23333 23357 I wf_dream: material: texture="gompa-stair-tread.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.262 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.263 23333 23357 I wf_dream: material: texture="gompa-granite-cliff.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.264 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-house-wall.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-roof-top.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-roof-edge.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-window.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-house-wall.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.265 23333 23357 I wf_dream: material: texture="gompa-roof-top.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-roof-edge.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-window.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-house-wall.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-roof-top.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-roof-edge.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.266 23333 23357 I wf_dream: material: texture="gompa-window.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa-house-wall.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa-roof-top.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa-roof-edge.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.267 23333 23357 I wf_dream: material: texture="gompa-window.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa-house-wall.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa-roof-top.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa-roof-edge.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa-window.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.268 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa-house-wall.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa-roof-top.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa-roof-edge.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa-window.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.269 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.270 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.271 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.272 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.273 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.274 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.275 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.275 23333 23357 I wf_dream: material: texture="gompa-hall-whitewash.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.275 23333 23357 I wf_dream: material: texture="gompa-red-frieze.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.275 23333 23357 I wf_dream: material: texture="gompa-gold-leaf.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.275 23333 23357 I wf_dream: material: texture="gompa-timber.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.276 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.276 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.276 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.276 23333 23357 I wf_dream: material: texture="gompa-clock-face.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.276 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa-clock-face.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa-timber.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa-chorten-render.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.277 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.278 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.278 23333 23357 I wf_dream: material: texture="gompa-timber.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.279 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.279 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.280 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.280 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.280 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.280 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.280 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.280 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.283 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.283 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.287 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.288 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.289 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.290 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.291 23333 23357 I wf_dream: material: texture="gompa-drum-wrap.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.292 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.292 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.292 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.292 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.293 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.293 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.294 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.294 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.294 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.295 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.295 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.295 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.296 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.296 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.296 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.296 23333 23357 I wf_dream: material: texture="gompa-brocade.tga"  bTranslucent=0  bitdepth=15  flags_in=0x42
+12-07 00:43:43.296 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.297 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.297 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.297 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.297 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.298 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.298 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.298 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.301 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.301 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.301 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.304 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.305 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.305 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.305 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.305 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.305 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.305 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.306 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.306 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.306 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.307 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.307 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.307 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.307 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.308 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.308 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.308 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.308 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.308 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.309 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.309 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.309 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.310 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.310 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.310 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.310 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.310 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.310 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.311 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.311 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.311 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.312 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.312 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.312 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.312 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.313 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.313 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.313 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.313 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.314 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.314 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.314 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.314 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.314 23333 23357 I wf_dream: material: texture="gompa-chimney-smoke.tga"  bTranslucent=0  bitdepth=15  flags_in=0x1a
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa-chimney-smoke.tga"  bTranslucent=0  bitdepth=15  flags_in=0x1a
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa-chimney-smoke.tga"  bTranslucent=0  bitdepth=15  flags_in=0x1a
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.315 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.316 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.316 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.316 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.316 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.316 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.317 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.317 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.317 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.317 23333 23357 I wf_dream: material: texture="gompa-timber.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.317 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.317 23333 23357 I wf_dream: material: texture="gompa-timber.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.318 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.318 23333 23357 I wf_dream: material: texture="gompa-timber.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.318 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+12-07 00:43:43.318 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.318 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.319 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.320 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.320 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.320 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.323 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.323 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.323 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.323 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.323 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.323 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.324 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.324 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.324 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.324 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.324 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.324 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.326 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.326 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.326 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.329 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.330 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.330 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.330 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.331 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.331 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.331 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.334 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.334 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.334 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.334 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.334 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.334 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.335 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.336 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.336 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.337 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.337 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.337 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.340 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.340 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.340 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.340 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.340 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.340 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x82
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x8a
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="yak-index.png"  bTranslucent=0  bitdepth=15  flags_in=0x9a
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.341 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.342 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.342 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.342 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.342 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-07 00:43:43.342 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.342 23333 23357 I wf_dream: material: texture="gompa.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-07 00:43:43.343 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.343 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.343 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.344 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.344 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.344 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.344 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.345 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.345 23333 23357 I wf_dream: material: texture="flags.tga"  bTranslucent=0  bitdepth=15  flags_in=0x9e
+12-07 00:43:43.345 23333 23357 I wf_dream: material: texture="gompaskynight.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-07 00:43:43.348 23333 23357 I wf_dream: material: texture="gompaskyday.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-07 00:43:43.350 23333 23357 I wf_dream: material: texture="gompaskywarm.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-07 00:43:43.363 23333 23357 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:43:43.363 23333 23356 I wf_dream: PERM_POOL used_bytes=1263568 total_bytes=4000000 free_bytes=2736432
+12-07 00:43:43.363 23333 23357 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-07 00:43:43.363 23333 23356 I wf_dream: loading: progress generation=1 assets=0/0
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: MusicPlayer — soundfont not found: florestan-subset.sf2
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+12-07 00:43:43.364 23333 23357 I wf_dream: audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+12-07 00:43:43.384 23333 23357 I wf_dream: large frame stall (14 s), clamping
+12-07 00:43:43.384 23333 23357 I wf_dream: delta too large: 4.999984741
+12-07 00:43:43.384 23333 23357 I wf_dream: timeofday:1796579023:384015
+12-07 00:43:43.384 23333 23357 I wf_dream: lasttimeofday: 1796579009:237068
+12-07 00:43:43.384 23333 23357 I wf_dream: deltatime:4:999999
+12-07 00:43:43.384 23333 23357 I wf_dream: delta: 4.999984741
+12-07 00:43:43.947 23333 23357 I wf_dream: delta too large: 0.5629425049
+12-07 00:43:43.947 23333 23357 I wf_dream: timeofday:1796579023:946963
+12-07 00:43:43.947 23333 23357 I wf_dream: lasttimeofday: 1796579023:384015
+12-07 00:43:43.947 23333 23357 I wf_dream: deltatime:0:562948
+12-07 00:43:43.947 23333 23357 I wf_dream: delta: 0.5629425049
+12-07 00:43:43.951 23333 23357 I wf_dream: VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1920x1080 viewport=0,0,1920x1080 pillarbox=0 source=default
+12-07 00:43:44.113 23333 23356 I wf_dream: loading: presented generation=1
+12-07 00:43:44.114 23333 23333 I WFLoading: presented generation=1
