@@ -24,8 +24,14 @@ SHARED = {"clock_mesh": "wflevels/clock_common/clock_mesh.py",
           "clockexpr": "wflevels/clock_common/clockexpr.py",
           "sky_dome": "wflevels/clock_common/sky_dome.py"}
 CROSS_LEVEL = {"cuckoo_village": {"flowers": "wflevels/cuckoo_village_assets/flowers.py"},
+               "monastery_village": {
+                   "cloth_strings": "docs/howto/cuckoo-clock-village/cloth/cloth_strings.py",
+                   "cloth_texture": "docs/howto/cuckoo-clock-village/cloth/cloth_texture.py",
+                   "water": "docs/howto/cuckoo-clock-village/water/water.py"},
+               "lantern_bridge": {"water": "docs/howto/cuckoo-clock-village/water/water.py"},
                "dutch_cuckoo_village": {"forth": "wflevels/cuckoo_village/forth.py",
-                                         "timeline": "wflevels/cuckoo_village/timeline.py"},
+                                         "timeline": "wflevels/cuckoo_village/timeline.py",
+                                         "water": "docs/howto/cuckoo-clock-village/water/water.py"},
                # Yule Lads' Cove reads the plan's layout numbers and the village HOWTO's layout checks
                "iceland_cuckoo_village": {
                    "layout_data": "docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py",
@@ -105,7 +111,7 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
                 value = item.value
                 if Path(value).suffix.lower() not in ASSET_EXTENSIONS or "\n" in value:
                     continue
-                candidate = root / value if value.startswith("wflevels/") else directory / value
+                candidate = root / value if value.startswith(("wflevels/", "docs/")) else directory / value
                 # Generator output metadata is written, not read, during the build.
                 if candidate.name in {"actor-map.json", clock + ".blend"} or candidate in generated:
                     continue

@@ -129,3 +129,10 @@ def test_corolla_tracks_artwork_not_its_generated_petal_images():
     for name in ("petal-rose-index.png", "petal-ivory-index.png",
                  "petal-rose-fold-index.png", "petal-ivory-fold-index.png"):
         assert directory / name not in paths
+
+
+def test_water_module_is_tracked_by_every_level_that_imports_it():
+    # The shared water module (docs/howto/cuckoo-clock-village/water/water.py) feeds three clocks; a change to it
+    # must rebuild them, and an unaudited import makes `task clocks-update` fail for every clock after it.
+    for clock in ("lantern_bridge", "dutch_cuckoo_village", "monastery_village"):
+        assert ROOT / "docs/howto/cuckoo-clock-village/water/water.py" in deps.dependencies(clock), clock
