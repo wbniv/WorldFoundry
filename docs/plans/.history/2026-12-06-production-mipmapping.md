@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/0442a9b5d) | Verify Aquarium and Discus levels and title screens |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/62ec9a29a) | Verify Aquarium levels and fix settings navigation |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/a0cb949dc) | Audit Aquarium levels and enable FPS settings |
 | [2026-12-07](https://github.com/wbniv/WorldFoundry/commit/cefd4b323) | Audit Aquarium levels and enable FPS settings |
@@ -9,6 +10,10 @@
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/5d2c651b9) | Add Textile-packed mipmaps and measure cast1 memory |
 
 <!--history-meta v1
+0442a9b5d	author	Will Norris
+0442a9b5d	added	37
+0442a9b5d	deleted	37
+0442a9b5d	files	1
 62ec9a29a	author	Will Norris
 62ec9a29a	added	38
 62ec9a29a	deleted	32

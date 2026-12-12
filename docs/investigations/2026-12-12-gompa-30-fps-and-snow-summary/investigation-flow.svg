@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="350" viewBox="0 0 1100 350" role="img" aria-labelledby="title desc">
+  <title id="title">Controlled path to a faster Cloudgate Gompa</title>
+  <desc id="desc">Measure a baseline, isolate one feature with a live setting, profile the likely cost, compare a visual candidate, and verify the complete camera route with normal settings.</desc>
+  <rect width="1100" height="350" rx="18" fill="#101e2b"/>
+  <g font-family="sans-serif" fill="#eef5f6">
+    <text x="40" y="48" font-size="25" font-weight="bold">Controlled comparisons on the same APK</text>
+    <g fill="#244354" stroke="#6cb5bf" stroke-width="2">
+      <rect x="35" y="85" width="190" height="120" rx="12"/><rect x="245" y="85" width="190" height="120" rx="12"/>
+      <rect x="455" y="85" width="190" height="120" rx="12"/><rect x="665" y="85" width="190" height="120" rx="12"/>
+      <rect x="875" y="85" width="190" height="120" rx="12"/>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <text x="130" y="119" font-weight="bold">1. Baseline</text><text x="130" y="149" font-size="15">Fixed view, defaults</text><text x="130" y="171" font-size="15">and visible FPS</text>
+      <text x="340" y="119" font-weight="bold">2. Isolate</text><text x="340" y="149" font-size="15">One live setting</text><text x="340" y="171" font-size="15">per comparison</text>
+      <text x="550" y="119" font-weight="bold">3. Diagnose</text><text x="550" y="149" font-size="15">CPU, GPU, pacing,</text><text x="550" y="171" font-size="15">draws and uploads</text>
+      <text x="760" y="119" font-weight="bold">4. Improve</text><text x="760" y="149" font-size="15">Switch original and</text><text x="760" y="171" font-size="15">candidate live</text>
+      <text x="970" y="119" font-weight="bold">5. Verify</text><text x="970" y="149" font-size="15">Full Journey, normal</text><text x="970" y="171" font-size="15">settings, 30 FPS</text>
+    </g>
+    <g stroke="#d4e7e9" stroke-width="2" fill="#d4e7e9"><path d="M225 145h17m-6 -5 6 5-6 5"/><path d="M435 145h17m-6 -5 6 5-6 5"/><path d="M645 145h17m-6 -5 6 5-6 5"/><path d="M855 145h17m-6 -5 6 5-6 5"/></g>
+    <text x="40" y="260" font-size="17" fill="#bbd0d3">Record device, APK digest, view, settings and clean time windows. Exclude menus and transitions.</text>
+    <text x="40" y="292" font-size="17" fill="#bbd0d3">If the next measurement needs an engine change, propose it and obtain permission first.</text>
+  </g>
+</svg>

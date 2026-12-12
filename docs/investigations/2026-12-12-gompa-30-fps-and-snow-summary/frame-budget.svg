@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390" role="img" aria-labelledby="title desc">
+  <title id="title">Cast1 frame rate and the 30 FPS target</title>
+  <desc id="desc">The 30 FPS target compares with approximately 20 FPS in the fixed view. These correspond to about 2,158 and 3,237 normalized scanline equivalents per frame respectively, using 1,080 scanlines per 59.94 Hz refresh.</desc>
+  <rect width="1100" height="390" rx="18" fill="#101e2b"/>
+  <g font-family="sans-serif" fill="#eef5f6">
+    <text x="42" y="52" font-size="26" font-weight="bold">Frame rate: where we are and where we need to be</text>
+    <text x="42" y="89" font-size="17" fill="#bbd0d3">Frames per second · higher is better</text>
+    <line x1="300" y1="120" x2="300" y2="270" stroke="#829ba0"/>
+    <line x1="300" y1="270" x2="1000" y2="270" stroke="#829ba0"/>
+    <g fill="#bbd0d3" font-size="15"><text x="296" y="294">0</text><text x="489" y="294">10</text><text x="689" y="294">20</text><text x="889" y="294">30 FPS</text></g>
+    <text x="42" y="161" font-size="20">30 FPS target</text>
+    <rect x="300" y="133" width="600" height="39" rx="6" fill="#65d7a5"/><text x="914" y="160" font-size="20">30 FPS</text>
+    <text x="42" y="229" font-size="20">Observed ≈20 FPS</text>
+    <rect x="300" y="201" width="400" height="39" rx="6" fill="#f4b962"/><text x="714" y="228" font-size="20">≈20 FPS</text>
+    <text x="42" y="337" font-size="16" fill="#bbd0d3">At 59.94 Hz, these correspond to ≈2,158 and ≈3,237 normalized scanline equivalents per frame.</text>
+  </g>
+</svg>

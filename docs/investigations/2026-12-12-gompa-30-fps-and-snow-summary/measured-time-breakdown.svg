@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+  <title id="title">Measured frame time breakdown from two cast1 sample windows</title>
+  <desc id="desc">Original waterfall: 18.87 FPS, with 216 scanline equivalents of update CPU and 1,849 of render CPU per frame. Simplified: 19.97 FPS, with 173 of update CPU and 1,442 of render CPU. The remaining interval is unidentified, not a GPU measurement. Equivalents use 1,080 scanlines per 59.94 Hz refresh.</desc>
+  <rect width="1100" height="520" rx="18" fill="#101e2b"/>
+  <g font-family="sans-serif" fill="#eef5f6">
+    <text x="40" y="47" font-size="25" font-weight="bold">What the profiler measured per engine frame</text>
+    <text x="40" y="78" font-size="16" fill="#bbd0d3">Five-second windows, same build and Still view · 1,080 equivalents per 59.94 Hz refresh</text>
+    <g font-size="18"><text x="40" y="142">Original · 18.87 FPS</text><text x="40" y="230">Simplified · 19.97 FPS</text></g>
+    <g><rect x="270" y="110" width="44" height="46" fill="#67cfc0"/><rect x="314" y="110" width="381" height="46" fill="#80a9ed"/><rect x="695" y="110" width="281" height="46" fill="#6d7b89"/>
+      <rect x="270" y="198" width="36" height="46" fill="#67cfc0"/><rect x="306" y="198" width="297" height="46" fill="#80a9ed"/><rect x="603" y="198" width="334" height="46" fill="#6d7b89"/></g>
+    <g font-size="17" fill="#101e2b" font-weight="bold"><text x="280" y="140">216</text><text x="465" y="140">1,849</text><text x="816" y="140" fill="#fff">1,366</text><text x="275" y="228">173</text><text x="425" y="228">1,442</text><text x="750" y="228" fill="#fff">1,628</text></g>
+    <g font-size="18"><text x="985" y="140">3,430</text><text x="945" y="228">3,243</text></g>
+    <g font-size="15" fill="#bbd0d3"><text x="266" y="275">0</text><text x="532" y="275">1,295</text><text x="798" y="275">2,589</text><text x="1035" y="275">3,884</text></g>
+    <g font-size="16"><rect x="40" y="309" width="18" height="18" fill="#67cfc0"/><text x="68" y="324">Update CPU</text><rect x="235" y="309" width="18" height="18" fill="#80a9ed"/><text x="263" y="324">Render CPU</text><rect x="430" y="309" width="18" height="18" fill="#6d7b89"/><text x="458" y="324">Difference from wall-clock frame interval</text></g>
+    <text x="40" y="377" font-size="16" fill="#bbd0d3">CPU sections use thread CPU time; the interval uses elapsed time. The gray portion is unidentified.</text>
+    <text x="40" y="405" font-size="16" fill="#bbd0d3">It is not a GPU measurement: it can include other work, final flush, scheduling and waiting.</text>
+    <text x="40" y="450" font-size="16" fill="#bbd0d3">Samples: J‑f08c346b31d5, 1796488013.375 and 1796488108.799. Values rounded.</text>
+  </g>
+</svg>

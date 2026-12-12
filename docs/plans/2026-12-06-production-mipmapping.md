@@ -127,7 +127,7 @@ The first desktop capture used an old generated settings schema and rejected the
 | Selected five-second windows during the moving Journey measured roughly **22.8–30.0 FPS**. Screenshot capture interrupted the run and only the enabled case was measured. | Run matched uninterrupted camera loops and collect visual evidence in a separate pass. |
 | GPU-accounted memory rose from **116,632 KiB to 134,996 KiB** in separate snapshots, an increase of **17.9 MiB (15.7%)** relative to the off snapshot. | Measure cold-start peak, steady state and repeated level changes. Track the **64 MB engine arena** separately from GPU and system memory. The snapshots include the app’s GL memory and do not isolate the mip allocation. |
 
-The original captures, APK identities, cadence counts and memory snapshots are in the [Gompa FPS investigation](../investigations/2026-12-05-gompa-path-to-30-fps.md). The terrace UV layout and repeat experiment are documented in the [atlas investigation](../investigations/2026-12-06-atlas-texture-repeat.md).
+The original captures, APK identities, cadence counts and memory snapshots are in the [Gompa FPS investigation](../investigations/2026-12-05-gompa-path-to-30-fps.md). The terrace UV layout and repeat experiments are summarized in the [Gompa 30 FPS summary](../investigations/2026-12-12-gompa-30-fps-and-snow-summary.md#atlas-texture-repeat).
 
 ## Build the mip chain at asset build time
 
