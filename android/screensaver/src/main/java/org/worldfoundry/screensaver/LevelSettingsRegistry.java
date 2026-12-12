@@ -68,7 +68,8 @@ final class LevelSettingsRegistry {
             new Entry("tide_harbour", "tide-harbour", "Tide Harbour"),                     // clocks flavor
             new Entry("anamorphic_shards", "anamorphic-shards", "Anamorphic Shards"),      // clocks flavor
             new Entry("iceland_cuckoo_village", "iceland-cuckoo-village", "Yule Lads' Cove"),    // clocks flavor
-            new Entry("dutch_cuckoo_village", "dutch-cuckoo-village", "Dutch Cuckoo Village")));  // clocks flavor
+            new Entry("dutch_cuckoo_village", "dutch-cuckoo-village", "Dutch Cuckoo Village"),  // clocks flavor
+            new Entry("monastery_village", "monastery-village", "Cloudgate Gompa")));          // clocks flavor
 
     private LevelSettingsRegistry() { }
 
