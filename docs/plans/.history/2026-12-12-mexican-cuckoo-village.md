@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4bf947f23) | Marigold Plaza plan: About sheet, live comparison switches and the Verification checklist |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/82639bb2b) | Marigold Plaza Phase 0: perm page against the landed cast1 measurement (4096 x 4096 plan, RGB5_A1, about 47 MB of 64 MiB); cast1 phase reader |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/a94dee162) | Marigold Plaza Phase 0: perm-page re-cook of the 26 maps at the three page plans |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ef6f7e112) | Marigold Plaza Phase 0: desktop spike results in the plan; water moves as geometry |
@@ -21,6 +22,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+4bf947f23	author	Will Norris
+4bf947f23	added	15
+4bf947f23	deleted	1
+4bf947f23	files	1
+4bf947f23	body	Revise the plan against the updated village HOWTO: an About sheet row, form\nmockup (settings-about) and Phase 6 gate; the pack HOWTO's live-comparison\nprocedure and extra mipmap checks in Cost and budget; Acceptance items and the\nshared Verification checklist; open question 17 decided (dusk image Codex\npaints, no padlock). Template: Phase 6 names the About sheet, cost line links\nthe comparison procedure. HOWTO: two acceptance items.\n\nOnly these hunks are staged; other sessions' hillside and About-standard edits\nin the same files are left in the working tree.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 82639bb2b	author	Will Norris
 82639bb2b	added	3
 82639bb2b	deleted	3

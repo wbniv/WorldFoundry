@@ -604,6 +604,34 @@ The alternative moves the hillside to the **east side of the square** (rising fr
 - [x] Spike 5: the alternative lookout rendered and compared, with a recommendation.
 - [ ] Will's call on the lookout (question 13) and the spike results.
 
+### Phase 1 results (2026‑12‑12)
+
+The grey-box level: [`wflevels/mexican_cuckoo_village/`](../../wflevels/mexican_cuckoo_village/) ([README](../../wflevels/mexican_cuckoo_village/README.md)), built by `build.sh` in the Blender container, commit `6c3c31df1`. Flat-coloured blocks on the layout of record (imported from `layout_data.py`, not copied): ground, square, lake and east hillside; the clock house with portal, cupolas, dial, aperture and hatch; four bays with stand-in figures; all 35 house sites; both portal frontages; fountain, stair (as steps), lookout and dock. 1 808 triangles in 51 models. Journey and Still run from the zForth director (`director.py`, compiled from `timeline.py`); Still and the review views are reached through a desktop override mailbox until the settings arrive in Phase 6.
+
+**One deviation:** the Journey keeps the plan's 14 stops and adds **5 in-between points** (`layout.VIA`, Yule Lads' Cove's precedent). With the stops alone the director's spline rounded its corners to 0.25 m from the clock house's west wall, 0.40 m from house 9, 0.51 m from house 10 and 0.54 m from the east portal's south pier; the plan's straight-segment check cannot see that. The grey-box also chose each stop's look point (the market street and lookout use the review views' looks). A lap is 219 to 223 s, up to 0.83 m/s and 34° a second of turn.
+
+| Gate | Result |
+|---|---|
+| `python3 layout_data.py` | **PASS**: "layout holds together" (dial 12.9 %) |
+| Near-plane clearance along the whole Journey (`clearance.py`, run by the build) | **PASS**: 19 legs × 161 spline samples; eye at least 0.61 m from every surface (pad 0.6); 27 531 view-pyramid rays clear within 0.6 m; the front view sees the dial, aperture, hatch, 4 bays, 4 marks and 16 loop points. Yule Lads' Cove clears the pyramid's first metre; here that cannot pass in the west alley and back lane (about 2 m wide beside 11 m walls), so the gate uses the plan's 0.6 m pad (five times the 0.12 m hither) and reports 2 739 rays that meet a wall between 0.6 and 1 m |
+| Dial in an engine capture of the held view | **PASS**: 93 px of 720 = **12.9 %** (plan 12.85 %), in both the performance view and Still |
+| The four grey-box views as engine captures | **PASS**: engine camera equal to `timeline.py` (0.0 to 0.3 mm), sheets below; the Journey frozen at the market street and the lookout matches the review views |
+| cast1 baseline at maximum settings | **Pending**: cast1 was free, but the probe replaces `org.worldfoundry.game.clocks`, cast1's selected Dream, and the build installed there could not be identified to restore it (the last traceable install, 15:24, was `f02c1520…`; the newest pack on disk is `742468ea…`). The probe is built: `build-docker/mcv-p1/probe/mcv-probe.apk` (`73e1d8d3…`, by [probe.sh](../../wflevels/mexican_cuckoo_village/probe.sh), base `742468ea…`) |
+
+[![Held performance view: the plan's grey-box beside the engine capture](2026-12-12-mexican-cuckoo-village/phase1/compare-performance.png)](2026-12-12-mexican-cuckoo-village/phase1/compare-performance.png)
+
+[![Market street keyframe: plan beside engine](2026-12-12-mexican-cuckoo-village/phase1/compare-market-street.png)](2026-12-12-mexican-cuckoo-village/phase1/compare-market-street.png)
+
+[![High oblique: plan beside engine](2026-12-12-mexican-cuckoo-village/phase1/compare-oblique.png)](2026-12-12-mexican-cuckoo-village/phase1/compare-oblique.png)
+
+[![The lookout keyframe: plan beside engine](2026-12-12-mexican-cuckoo-village/phase1/compare-hillside.png)](2026-12-12-mexican-cuckoo-village/phase1/compare-hillside.png)
+
+**The Phase 1 note (for Will, not decided):** two stand-ins for the painting's lost hillside, both behind the north edge so no house moves, hidden by default: a low far **ridge** (crest 9.5 to 14.5 m at y = 40) and a gentle **slope** (0.3 m a metre from the north edge, meeting the east hillside). The ridge reads above the north roofs either side of the clock house; the slope shows only as a sliver. The sky panorama's pine hills and cones wait for the sky dome (Phase 5). Numbers: [engine-captures.json](2026-12-12-mexican-cuckoo-village/phase1/engine-captures.json).
+
+[![Backdrop trial: none, ridge, slope, in the held and oblique views](2026-12-12-mexican-cuckoo-village/phase1/backdrop-trial.png)](2026-12-12-mexican-cuckoo-village/phase1/backdrop-trial.png)
+
+**Not verified:** cast1 (frame time, triangles, draws, memory); the sky is black on the desktop because the grey-box has no dome and the matte colour does not reach the clear colour (as in Phase 0's captures); the Journey has not been watched in motion; no real-VM test of the director yet (Phase 2), only the camera's pose read back from the engine at each capture.
+
 ## Acceptance
 
 From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with this village's specifics:

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Pack Marigold Plaza's built level into a one-level cast1 probe APK: BASE (a Clocks pack) with its cd.iff,
+# levels.manifest and wf_args.txt (+ --frame-profile) swapped (the one-level probe method of the measuring HOWTO).
+#   bash wflevels/mexican_cuckoo_village/probe.sh BASE.apk OUT.apk
+# Build the level first (build.sh). The bundle and roster land in build-docker/mcv-p1/probe/. Launch the probe with
+# the intent extra org.worldfoundry.screensaver.LEVEL=mexican_cuckoo_village. The APK replaces the Clocks app
+# (same package): restore the device's own Clocks build afterwards. Plan: docs/plans/2026-12-12-mexican-cuckoo-village.md.
+set -euo pipefail
+case "${1:-}" in
+    -h|--help|"") sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+BASE="$(realpath "$1")"; OUTAPK="$(realpath -m "$2")"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+P="$ROOT/build-docker/mcv-p1/probe"
+mkdir -p "$P"
+cp "$ROOT/wflevels/mexican_cuckoo_village-standalone.iff" "$P/"
+cat > "$P/mcv.manifest" <<'EOF'
+# Marigold Plaza Phase 1 cast1 probe (wflevels/mexican_cuckoo_village/probe.sh); never shipped.
+title Marigold Plaza probe
+prompt Choose a level
+level mexican_cuckoo_village-standalone.iff | Marigold Plaza | Marigold Plaza
+EOF
+"$ROOT/scripts/in-linux-container.sh" bash -c 'set -euo pipefail; cd /src
+    cargo build -q --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml --target-dir /build/cdpack-target
+    WF_CDPACK=/build/cdpack-target/release/cdpack python3 scripts/pack-clocks-bundle.py \
+        --manifest /build/mcv-p1/probe/mcv.manifest --output /build/mcv-p1/probe/mcv-cd.iff --no-link'
+# the base pack may carry its own VRAM lines (optional; dream_host.cc reads them); keep them, add the profile
+if unzip -l "$BASE" assets/wf_args.txt >/dev/null 2>&1; then unzip -p "$BASE" assets/wf_args.txt > "$P/wf_args.txt"; else : > "$P/wf_args.txt"; fi
+grep -qx -- '--frame-profile' "$P/wf_args.txt" || printf -- '--frame-profile\n' >> "$P/wf_args.txt"
+python3 "$ROOT/scripts/swap-apk-assets.py" --apk "$BASE" --out "$OUTAPK" \
+    --file "assets/cd.iff=$P/mcv-cd.iff" --file "assets/levels.manifest=$P/mcv.manifest" \
+    --file "assets/wf_args.txt=$P/wf_args.txt"
+sha256sum "$OUTAPK"
