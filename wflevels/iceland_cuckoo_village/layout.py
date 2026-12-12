@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village'))
 import layout_data as P  # noqa: E402  the plan's numbers and the HOWTO's layout checks
+import numerals as dial_numerals  # noqa: E402
 
 FOOTPRINT = P.FOOTPRINT
 ROOM = (-40.0, -40.0, -6.0, 40.0, 40.0, 32.0)          # the room actor's bounds (the skydome inside); every actor stays inside
@@ -133,7 +134,8 @@ STAGGER = 0.23                                 # seconds between neighbouring la
 # horizontal field: the bowl brings its ends toward the camera, and the procession's advance carries lad 1 further
 # out. The eye moves back over the cove to y = -26 (FRONT below; timeline's self-test now checks the width), and the
 # dial grows from r 1.5 to 1.95 and rises to z 7.0 (into the pediment) to keep more than 10 % of the picture height.
-CLOCK = dict(P.CLOCK, dial_z=7.0, dial_r=1.95)    # x, y (centre), w, d, h (eave), face_y, dial_z, dial_r
+DIAL_SCALE = dial_numerals.SCALE  # enlarge the dial and labels together for 720p viewing
+CLOCK = dict(P.CLOCK, dial_z=7.0, dial_r=1.95 * DIAL_SCALE)    # x, y (centre), w, d, h (eave), face_y, dial_z, dial_r
 GABLE_APEX = 10.4
 DIAL = {'x': CLOCK['x'], 'y': CLOCK['face_y'] - 0.06, 'z': CLOCK['dial_z'], 'r': CLOCK['dial_r']}
 # PHASE 4: the hatch grows with the puffin (0.9 x 0.8 -> 1.3 x 1.2) and its centre rises from the plan's z 4.7 to 4.9, above the
@@ -215,9 +217,9 @@ JOURNEY = [
     FRONT,
     (-9.0, -9.5, 4.4, -15.0, 3.0, 2.6),         # over the lane, toward the western gables and windows
     (-19.0, -3.0, 5.2, -15.0, 8.0, 2.8),        # the gables (plan stop 2)
-    (-19.5, 7.6, 9.4, -6.0, 12.0, 4.0),         # up over the western terraces
-    (-4.0, 16.0, 12.5, 8.0, 21.0, 9.5),         # behind the grass roofs, toward the ridge (plan stop 3)
-    (11.0, 15.6, 10.8, 20.2, 15.0, 6.0),        # along the ridge's foot toward the falls
+    (-19.5, 7.6, 16.0, -6.0, 5.0, 4.0),         # rise above the western terraces
+    (-4.0, 16.0, 20.0, 0.0, 0.0, 4.0),           # look over the farmhouse and roofs toward the cove
+    (11.0, 15.6, 19.0, 16.0, 4.0, 5.0),          # descend toward the waterfall
     (18.6, 3.0, 6.6, 20.2, 16.0, 4.5),          # past the waterfall (plan stop 4)
     (20.5, -9.0, 4.4, 10.0, -12.0, 0.8),        # down past the stream's mouth
     (15.5, -16.0, 2.4, 6.0, -10.0, 0.8),        # out over the water, seaward of the sheds
@@ -257,15 +259,23 @@ LAMP_CELL = 280                # the lane's lamps: Window lights on, from dusk t
 # the dial's label rings, per Numerals style (numerals.STYLES): the 00-11 ring (before noon) and the 12-23 ring (after),
 # one ring of one style drawn at a time (D6, Numerals). Arabic keeps the cells it shipped with.
 DIAL_CELLS = {'runes': (287, 288), 'roman': (289, 290), 'arabic': (281, 282)}
-DIAL_LABEL_R, DIAL_DIGIT_H = 1.42, 0.40   # Arabic: one upright 24-hour ring at a time, as the German village
+DIAL_LABEL_R, DIAL_DIGIT_H = 1.42 * DIAL_SCALE, 0.40 * DIAL_SCALE
 SKY_CELLS = (284, 285, 286)    # night, day and twilight domes: only the layers a moment needs are drawn
+LOW_SKY_CELLS = (329, 330, 331)
+LOW_SKY_SEGMENTS, LOW_SKY_RINGS = 16, 8
+SMOKE_CELL0 = 300              # one per house: smoke toggle AND corresponding house visibility
+SURF_CELL, FALL_CELL, GRASS_CELL, BIRDS_CELL = 324, 325, 326, 327
+YULE_SHOE_CELL = 328           # the seasonal shoe in the farmhouse window
 
 # ---- the settings holder (phase 5: wfsource/source/oas/icelandvillagesettings.oas) ------------------------------------
 SETTINGS_TYPE = 'IcelandVillageSettings'
 # director word, field label, default when the holder or its field is absent (the .oas defaults)
 SETTINGS = (('still', 'Camera motion', 0), ('houses', 'Houses', DEFAULT_HOUSES), ('lights', 'Window lights', 1),
-            ('numerals', 'Numerals', 0))   # Numerals: 0 Runes, 1 Roman, 2 Arabic (numerals.STYLES)
-SEASONAL_FIELD = 'Seasonal events'   # in the form, read by nothing yet: no seasonal event is built (its help says so)
+            ('numerals', 'Numerals', 0), ('seasonal', 'Seasonal events', 1), ('smoke', 'Chimney smoke', 1), ('surf', 'Surf foam', 1),
+            ('fall', 'Waterfall streaks', 1), ('grass', 'Grass', 1), ('birds', 'Shore puffins', 1),
+            ('sky-visible', 'Sky', 1), ('clockwork', 'Clockwork show', 1),
+            ('sea-motion', 'Sea motion', 1), ('boat-motion', 'Boat motion', 1), ('sky-detail', 'Sky detail', 1),
+            ('time-preview', 'Time of day', 0))
 
 
 def dial_fraction():

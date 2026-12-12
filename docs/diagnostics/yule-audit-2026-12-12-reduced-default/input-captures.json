@@ -1,0 +1,35 @@
+{
+  "score_sha256": "3d7dd8a25db8db29e3c514f039630e0966ed5ffaf4ab242dfdde82769d9b3029",
+  "host_start_wall": 1797080084.699526,
+  "host_start_monotonic": 1279558.654282832,
+  "captures": [
+    {
+      "label": "dusk-selected",
+      "planned_ms": 54000,
+      "started": 1797080139.8044505,
+      "ended": 1797080141.4984007,
+      "file": "input-frame-001.png",
+      "bytes": 86813,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "default-sky-detail",
+      "planned_ms": 58000,
+      "started": 1797080143.8043797,
+      "ended": 1797080145.2722306,
+      "file": "input-frame-002.png",
+      "bytes": 78111,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "default-dusk",
+      "planned_ms": 70000,
+      "started": 1797080155.80439,
+      "ended": 1797080159.1272063,
+      "file": "input-frame-003.png",
+      "bytes": 1199456,
+      "schedule_lateness_ms": 0
+    }
+  ],
+  "result": "completed"
+}

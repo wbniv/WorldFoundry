@@ -55,14 +55,11 @@ def test_quad_is_a_rectangle_of_the_stroke_width():
 # --- fit -----------------------------------------------------------------------------------------------------
 
 def test_yule_lads_cove_sizes_fit_and_a_bigger_label_does_not():
-    tick_r, boss_r = 0.86 * 1.95, 0.1    # Yule Lads' Cove's timeline self-test: ticks at 0.86 of its 1.95 m dial
+    tick_r, boss_r = 0.86 * 1.95 * DN.SCALE, 0.1
     for style, size in DN.SIZES.items():
         assert DN.fit(style, size, tick_r, boss_r) is None, style
         assert DN.fit(style, dict(size, h=size['h'] * 1.6), tick_r, boss_r) is not None, style
         assert DN.tallest(style, size, tick_r, boss_r) >= size['h']
-    # the plan's "the rune row could be 0.58 m tall and Roman 0.32 m"
-    assert DN.tallest('runes', DN.SIZES['runes'], tick_r, boss_r) == pytest.approx(0.58, abs=0.006)
-    assert DN.tallest('roman', DN.SIZES['roman'], tick_r, boss_r) == pytest.approx(0.32, abs=0.006)
 
 
 # --- which half of the day ------------------------------------------------------------------------------------

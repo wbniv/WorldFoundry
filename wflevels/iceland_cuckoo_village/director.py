@@ -1,13 +1,12 @@
 """Compile timeline.py's formulas to Yule Lads' Cove's zForth director, one for one.
 
-The director poses every moving piece each frame from WALL_HOUR, WALL_MINUTE and WALL_SECOND and nothing else.
+The director poses moving pieces from local time and shows the Yule shoe from local WALL_DAY.
 tests/verify_iceland_cuckoo_village_forth.py runs this script in the engine's VM and compares it with
 timeline.frame. The solos take their time from the second of the minute, as Lantern Bridge's do.
 
 Settings: the words ic-still, ic-houses, ic-lights and ic-numerals read Camera motion, Houses, Window lights and
 Numerals from the IcelandVillageSettings holder with property@ ( actor field -- value valid ), field indices from the
-catalog tool at export; an absent holder or field gives the .oas default (layout.SETTINGS). Seasonal events is not
-read yet.
+catalog tool at export; an absent holder or field gives the .oas default (layout.SETTINGS).
 
     script(ix, fields) -> str     ix: actor name -> runtime index; fields: field label -> catalog index
 """
@@ -26,8 +25,8 @@ assert all(abs(L.lane_y(x) - (LANE_C0 - LANE_A * x * x)) < 1e-12 for x in (-20.0
 CELLS = ['t', 'sod', 'hr', 'mi', 'sc', 'mday', 'show', 'o1', 'o2', 'r1', 'r2', 'adv', 'env', 'walk', 'gate',
          'ct1', 'ct2', 'ct3', 'ct4', 'q', 'x', 'y', 'z', 'c', 'e', 'g', 'wk', 'ph', 'tb', 'w', 'cc', 'lx', 'ly',
          'sf', 'se', 'sw', 'sg', 'lid', 'py', 'pz', 'pa', 'nc', 'end', 'k', 'u', 'b', 'day', 'warm', 'tq', 'hold',
-         'uu', 'u2', 'gg', 'nh', 'li', 'nu']
-WORDS = (['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'still', 'houses', 'lights', 'numerals', 'hands', 'show-words',
+         'uu', 'u2', 'gg', 'nh', 'li', 'nu', 'civil', 'month', 'dom', 'smk', 'sea-on', 'boat-on', 'sky-low', 'tod']
+WORDS = (['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'still', 'houses', 'lights', 'numerals', 'seasonal', 'smoke', 'surf', 'fall', 'grass', 'birds', 'sky-visible', 'clockwork', 'sea-motion', 'boat-motion', 'sky-detail', 'time-preview', 'civil-date', 'hands', 'show-words',
           'solo-words', 'puffin', 'life', 'sky', 'homes', 'front', 'cam', 'tick']
          + [f'lad{k + 1}' for k in range(L.N)] + [f'leg{i}' for i in range(len(L.JOURNEY))])
 C = Cells(CELLS, WORDS)
@@ -150,18 +149,25 @@ def puffin_word(ix):
 
 def world_words(ix):
     t = get('t')
+    # Gregorian conversion shared with Advent's civil_from_days: (WALL_DAY -- month day).
     out = [
+        f': ic-civil-date 730425 + dup 146097 / floor 146097 * - dup {put("civil")} '
+        f'dup 1460 / floor - {get("civil")} 36524 / floor + {get("civil")} 146096 / floor - 365 / floor '
+        f'dup 365 * over 4 / floor + swap 100 / floor - {get("civil")} swap - '
+        'dup 5 * 2 + 153 / floor dup 153 * 2 + 5 / floor rot swap - 1 + '
+        'swap dup 10 < if 3 + else 9 - then swap ;',
         ': ic-hands',
         f'  {get("mi")} {get("sc")} 60 / + 60 / {ix["minute_hand"]} ic-wb',
         f'  {get("hr")} 12 ic-mod {get("mi")} 60 / + {get("sc")} 3600 / + 12 / {ix["hour_hand"]} ic-wb ;',
         ': ic-life',
-        f'  {t} {n(L.BOAT_ROCK)} / sin-rev .04 * {n(L.SEA_Z)} + {ix["Boat"]} ic-wz',
-        f'  {t} {n(L.BOAT_ROCK)} / .25 + sin-rev .012 * {ix["Boat"]} ic-wb',
-        f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {n(L.SEA_Z)} + {ix["Sea"]} ic-wz',
+        f'  ic-sea-motion {put("sea-on")} ic-boat-motion {put("boat-on")}',
+        f'  {t} {n(L.BOAT_ROCK)} / sin-rev .04 * {get("boat-on")} * {n(L.SEA_Z)} + {ix["Boat"]} ic-wz',
+        f'  {t} {n(L.BOAT_ROCK)} / .25 + sin-rev .012 * {get("boat-on")} * {ix["Boat"]} ic-wb',
+        f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {get("sea-on")} * {n(L.SEA_Z)} + {ix["Sea"]} ic-wz',
     ]
     for i in range(L.WAVES_N):
-        out += [f'  {t} {n(L.SEA_SWELL)} / {n(i / 3)} + sin-rev .45 * {n(L.WAVE_Y)} + {ix[f"Wave{i}"]} ic-wy',
-                f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {n(L.SEA_Z + 0.06)} + {ix[f"Wave{i}"]} ic-wz']
+        out += [f'  {t} {n(L.SEA_SWELL)} / {n(i / 3)} + sin-rev .45 * {get("sea-on")} * {n(L.WAVE_Y)} + {ix[f"Wave{i}"]} ic-wy',
+                f'  {t} {n(L.SEA_SWELL)} / sin-rev .05 * {get("sea-on")} * {n(L.SEA_Z + 0.06)} + {ix[f"Wave{i}"]} ic-wz']
     out.append(f'  {n(L.FALL_TOP)} {t} {n(L.FALL_PERIOD)} / ic-frac {n(L.FALL_STEP)} * - {ix["FallStreaks"]} ic-wz')
     for i in range(len(L.GRASS)):
         out += [f'  {t} {n(L.GRASS_PERIODS[0])} / {n(i * 0.17)} + sin-rev .025 * {ix[f"Grass{i}"]} ic-wa',
@@ -179,21 +185,32 @@ def world_words(ix):
         f'  {get("day")} 1 {get("day")} - * 4 * {put("warm")}',
         f'  {get("day")} 3051 {ix["IcelandSkyDay"]} write-actor-mailbox',
         f'  {get("warm")} .45 * 3051 {ix["IcelandSkyWarm"]} write-actor-mailbox',
+        f'  {get("day")} 3051 {ix["IcelandSkyLowDay"]} write-actor-mailbox',
+        f'  {get("warm")} .45 * 3051 {ix["IcelandSkyLowWarm"]} write-actor-mailbox',
+        f'  ic-sky-detail {put("sky-low")}',
     ]
-    night_cell, day_cell, warm_cell = L.SKY_CELLS
-    out += [f'  {get("day")} .999 < if 1 else 0 then {night_cell} ic!',
-            f'  {get("day")} .001 > if 1 else 0 then {day_cell} ic!',
-            f'  {get("warm")} .005 > if 1 else 0 then {warm_cell} ic!']
+    for detail, cells in enumerate((L.SKY_CELLS, L.LOW_SKY_CELLS)):
+        night_cell, day_cell, warm_cell = cells
+        enabled = f'ic-sky-visible {get("sky-low")} {detail} = &'
+        out += [f'  {get("day")} .999 < {enabled} & if 1 else 0 then {night_cell} ic!',
+                f'  {get("day")} .001 > {enabled} & if 1 else 0 then {day_cell} ic!',
+                f'  {get("warm")} .005 > {enabled} & if 1 else 0 then {warm_cell} ic!']
     for actor, night, full, glow in L.LIGHTS:
         for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
             out.append(f'  {n(a)} {get("day")} {n(b - a)} * + {get("warm")} {n(g)} * + {cell} {ix[actor]} '
                        'write-actor-mailbox')
     out[-1] += ' ;'
-    out += [': ic-homes', f'  ic-houses {put("nh")} ic-lights {put("li")}']
+    out += [': ic-homes', f'  ic-houses {put("nh")} ic-lights {put("li")} ic-smoke {put("smk")}']
     for i in range(L.MAX_HOUSES):
         stagger = (i * 5 % 8) * 7.5
         out.append(f'  {i} {get("nh")} < if 1 else 0 then dup {L.HOUSE_CELL0 + i} ic! {get("li")} & {get("mday")} {n(1050 + stagger)} >= '
                    f'{get("mday")} {n(330 + stagger)} < | & if 1 else 0 then {L.LIT_CELL0 + i} ic!')
+        out.append(f'  {i} {get("nh")} < {get("smk")} & if 1 else 0 then {L.SMOKE_CELL0 + i} ic!')
+    for word, cell in (('surf', L.SURF_CELL), ('fall', L.FALL_CELL), ('grass', L.GRASS_CELL), ('birds', L.BIRDS_CELL)):
+        out.append(f'  ic-{word} if 1 else 0 then {cell} ic!')
+    out.append(f'  INDEXOF_WALL_DAY ic@ ic-civil-date {put("dom")} {put("month")} '
+               f'{get("month")} 12 = {get("dom")} 11 >= & {get("dom")} 24 <= & ic-seasonal & '
+               f'if 1 else 0 then {L.YULE_SHOE_CELL} ic!')
     out.append(f'  {get("li")} {get("mday")} 1040 >= {get("mday")} 345 < | & if 1 else 0 then {L.LAMP_CELL} ic!')
     # the dial's label rings: the Numerals style's own ring for this half of the day, the other five hidden
     out.append(f'  ic-numerals {put("nu")}')
@@ -253,10 +270,13 @@ def script(ix, fields):
         f'  INDEXOF_WALL_SECOND ic@ {put("sc")} INDEXOF_WALL_MINUTE ic@ {put("mi")} INDEXOF_WALL_HOUR ic@ {put("hr")}',
         f'  {get("mi")} 60 * {get("sc")} + {put("t")}',
         f'  {get("hr")} 3600 * {get("t")} + {put("sod")}',
-        f'  {get("hr")} 60 * {get("mi")} + {put("mday")}',
+        f'  ic-time-preview {put("tod")}',
+        *[f'  {get("tod")} {mode} = if {seconds} {put("sod")} then'
+          for mode, seconds in ((1, 21600), (2, 43200), (3, 64800), (4, 82800))],
+        f'  {get("sod")} 60 / floor {put("mday")}',
         f'  {get("t")} 24 < {put("show")}',
-        '  ic-show-words ic-solo-words ic-hands '
-        + ' '.join(f'ic-lad{k + 1}' for k in range(L.N)) + ' ic-puffin ic-life ic-sky ic-homes ic-cam ;',
+        '  ic-show-words ic-solo-words ic-hands ic-clockwork if '
+        + ' '.join(f'ic-lad{k + 1}' for k in range(L.N)) + ' ic-puffin then ic-life ic-sky ic-homes ic-cam ;',
         'ic-tick',
     ]
     return '\n'.join(out) + '\n'
@@ -268,5 +288,6 @@ ACTORS = (['minute_hand', 'hour_hand']
           + ['Hatch', 'Puffin', 'Boat', 'Sea'] + [f'Wave{i}' for i in range(L.WAVES_N)] + ['FallStreaks']
           + [f'Grass{i}' for i in range(len(L.GRASS))] + [f'LedgePuffin{i}' for i in range(L.LEDGE_BIRDS)]
           + [f'Smoke{i + 1:02}' for i in L.SMOKES]
-          + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt',
+          + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'IcelandSkyLowNight', 'IcelandSkyLowDay',
+             'IcelandSkyLowWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt',
              L.SETTINGS_TYPE])

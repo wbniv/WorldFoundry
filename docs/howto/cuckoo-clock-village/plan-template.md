@@ -82,12 +82,12 @@ life. Which effects are optional settings and why.
 A table of every Level Settings field: name, default, range, purpose. Include **Houses** (0 to the number of sites designed; no fixed cap), Camera, Time of
 day, Parade, any density or effect switches, and **Seasonal events** (On by default), with the candidate events for
 this place: date window, source, and "candidate, unverified" until checked. Sound stays off until original or
-licensed audio exists. A mockup replica of the real Level Settings form shows them (never page widgets).
+licensed audio exists. Add the **About** sheet: Name, Version (`1.0.0` to start) and the concept thumbnail chosen for it (see the HOWTO's "About sheet"). Plain read-only rows, no padlock. If the concept art that will supply the thumbnail is not painted yet, name the stand-in, say what it shows that the village must not, and record when it is replaced (Marigold Plaza's open question 17). A mockup replica of the real Level Settings form shows them, About sheet included (never page widgets).
 
 ## Models and texture maps
 
 **Every model and kit piece, listed, with its texture map generated and catalogued here.** A plan is not ready
-without this section.
+without this section. Codex renders every raster 2D image (texture maps above all, then concept art, sky panorama, loading art, dial blank); plan drawings and mockups are drawn by script from `layout.json` (HOWTO, "Codex renders every raster 2D image").
 
 1. **Model catalogue.** A table: each model or kit piece (façade variants, roofs, arches, steps, doors and windows,
    props, effects, the dial and hands, hatch, the animal, each performer, ground, hillside, skydome), its triangle
@@ -121,7 +121,7 @@ All are self-contained 1440 × 900 pages with a same-basename PNG, under 512 KB
 - **Wireframe** view of the same scene, at least from the performance view and the oblique view.
 - Day, dusk, night and performance looks: the concept art where it exists, labelled as a target; where it does not,
   drawings from the layout data, labelled as drawings (say which).
-- The settings form replica.
+- The settings form replica, with its About sheet (name, version, concept thumbnail).
 
 **Defects the grey-box found:** a short list of what the grey-box and wireframe views showed that the drawings did
 not (a lookout that cannot see the square, strings that cover the arches, a route through a house): what, in which

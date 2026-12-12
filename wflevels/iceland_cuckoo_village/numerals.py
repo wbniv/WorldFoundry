@@ -78,9 +78,10 @@ assert set(RUNES) <= set(GLYPHS)
 # Size on the dial, metres: label height, stroke width as a fraction of it, letter gap (Roman), label centre radius.
 # Chosen with fit() below, which keeps every ring 4 cm clear of its neighbours, of the minute ticks and of the hands'
 # boss: near the tallest that fit (runes 0.58 m, Roman 0.32 m with these strokes), at a radius in the middle of the
-# range that fits. Arabic's digits are 0.40 m.
-SIZES = {'runes': dict(h=0.54, t=0.13, gap=0.0, r=1.25),
-         'roman': dict(h=0.31, t=0.16, gap=0.10, r=1.30)}
+# range that fits. Scale the reviewed layout with the larger dial for 720p viewing.
+SCALE = 1.45
+SIZES = {'runes': dict(h=0.54 * SCALE, t=0.13, gap=0.0, r=1.25 * SCALE),
+         'roman': dict(h=0.31 * SCALE, t=0.16, gap=0.10, r=1.30 * SCALE)}
 FIT_MARGIN = 0.04
 
 

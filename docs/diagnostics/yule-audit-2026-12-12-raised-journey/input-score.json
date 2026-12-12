@@ -1,0 +1,52 @@
+{
+  "score": {
+    "version": 1,
+    "timebase": "milliseconds-from-run-start",
+    "events": []
+  },
+  "captures": [
+    {
+      "t": 15000,
+      "label": "journey-15",
+      "step": 0
+    },
+    {
+      "t": 45000,
+      "label": "journey-45",
+      "step": 1
+    },
+    {
+      "t": 75000,
+      "label": "journey-75",
+      "step": 2
+    },
+    {
+      "t": 105000,
+      "label": "journey-105",
+      "step": 3
+    },
+    {
+      "t": 135000,
+      "label": "journey-135",
+      "step": 4
+    },
+    {
+      "t": 165000,
+      "label": "journey-165",
+      "step": 5
+    },
+    {
+      "t": 195000,
+      "label": "journey-195",
+      "step": 6
+    },
+    {
+      "t": 225000,
+      "label": "journey-225",
+      "step": 7
+    }
+  ],
+  "texts": [],
+  "sha256": "8d14e52fef337a8eff0c3be36923a79a7c9cf46557c6908ec370801d13a727a2",
+  "bytes": 66
+}

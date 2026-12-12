@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ec5291938) | Consecutive disk reads verified on cast1; the 0.1 s Gompa difference not pursued |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/36ff7ad68) | Docs: consecutive disk reads (in progress, cast1 timing A/B pending) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/016fc7e9c) | A2 verified on cast1; the 2026-12-07 Gompa 8.25 s hypothesis settled |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/1b6217202) | Stored bundles verified on cast1, tablet and Pixel; load-time item done |
@@ -18,6 +19,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+ec5291938	author	Will Norris
+ec5291938	added	2
+ec5291938	deleted	2
+ec5291938	files	1
+ec5291938	body	cast1 runs dfhd1 with no fatal error in eight checks and its disk phase\nunchanged; the 0.1 s longer Gompa counted phase (memory uploads, no disk\nreads) is within noise or from be3749333, not investigated (Will: "don't\nthink i care, shrug"). The attribution pack was built but not installed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 36ff7ad68	author	Will Norris
 36ff7ad68	added	50
 36ff7ad68	deleted	0

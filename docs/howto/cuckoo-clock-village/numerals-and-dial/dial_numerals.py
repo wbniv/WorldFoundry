@@ -112,10 +112,11 @@ GLYPHS = {
 }
 assert set(RUNES) <= set(GLYPHS)
 
-# Yule Lads' Cove's sizes on a 1.95 m dial, metres: label height h, stroke width t and letter gap as fractions of h,
-# label centre radius r. A new dial re-derives them with fit().
-SIZES = {'runes': dict(h=0.54, t=0.13, gap=0.0, r=1.25),
-         'roman': dict(h=0.31, t=0.16, gap=0.10, r=1.30)}
+# Yule Lads' Cove's original 1.95 m dial sizes, enlarged together for its current dial. Label height h and radius r
+# are metres; stroke width t and letter gap are fractions of h. A new dial re-derives them with fit().
+SCALE = 1.45
+SIZES = {'runes': dict(h=0.54 * SCALE, t=0.13, gap=0.0, r=1.25 * SCALE),
+         'roman': dict(h=0.31 * SCALE, t=0.16, gap=0.10, r=1.30 * SCALE)}
 FIT_MARGIN = 0.04
 
 

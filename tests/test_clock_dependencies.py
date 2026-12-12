@@ -71,6 +71,55 @@ def test_dutch_director_tracks_shared_cuckoo_forth():
     assert ROOT / "wflevels/cuckoo_village/timeline.py" in paths
 
 
+def test_iceland_tracks_season_sky_and_about_art():
+    paths = deps.dependencies("iceland_cuckoo_village")
+    for relative in (
+        "wflevels/iceland_cuckoo_village/seasonal.py",
+        "wflevels/clock_common/sky_dome.py",
+        "wflevels/iceland_cuckoo_village/iceland-panorama-source.png",
+        "wflevels/iceland_cuckoo_village/about.py",
+        "scripts/about_art.py",
+        "docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png",
+    ):
+        assert ROOT / relative in paths
+
+
+def test_monastery_tracks_shared_cloth_modules():
+    paths = deps.dependencies("monastery_village")
+    for name in ("cloth_strings.py", "cloth_texture.py"):
+        assert ROOT / "docs/howto/cuckoo-clock-village/cloth" / name in paths
+
+
+def test_iceland_asset_changes_invalidate_build_node(tmp_path):
+    import shutil
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_node
+
+    for source in deps.dependencies("iceland_cuckoo_village"):
+        if not source.exists():
+            continue  # Optional flag files are tracked even when absent.
+        destination = tmp_path / source.relative_to(ROOT)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+    output = tmp_path / "out"
+    command = [sys.executable, "-c", "from pathlib import Path; import sys; Path(sys.argv[1]).write_text('built')", str(output)]
+
+    def build():
+        return build_node.run(tmp_path / "state.json", deps.dependencies("iceland_cuckoo_village", tmp_path),
+                              [output], command, [])
+
+    assert build()
+    assert not build()
+    for relative in ("wflevels/iceland_cuckoo_village/seasonal.py",
+                     "wflevels/clock_common/sky_dome.py",
+                     "docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png"):
+        path = tmp_path / relative
+        path.write_bytes(path.read_bytes() + b"\n")
+        assert build(), relative
+        assert not build(), relative
+
+
 def test_unknown_import_fails_closed(tmp_path):
     directory = tmp_path / "wflevels/bamboo_tipper_pond"
     directory.mkdir(parents=True)

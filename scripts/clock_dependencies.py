@@ -17,6 +17,7 @@ ENTRYPOINTS = {
         "metronome_forest", "lighthouse", "anamorphic_shards", "hour_tree", "mirror_haze",
         "globe_sun_ring", "lava_lamp", "monastery_village", "lantern_bridge", "dutch_cuckoo_village",
         "iceland_cuckoo_village")},
+    "iceland_cuckoo_village": ("generate.py", "about.py"),
 }
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
 EXTERNAL = {"PIL", "addon_utils", "bmesh", "bpy", "bpy_extras", "mathutils", "numpy", "wf_blender", "wf_core"}
@@ -35,6 +36,7 @@ CROSS_LEVEL = {"cuckoo_village": {"flowers": "wflevels/cuckoo_village_assets/flo
                                          "water": "docs/howto/cuckoo-clock-village/water/water.py"},
                # Yule Lads' Cove reads the plan's layout numbers and the village HOWTO's layout checks
                "iceland_cuckoo_village": {
+                   "about_art": "scripts/about_art.py",
                    "layout_data": "docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py",
                    "village_layout_checks": "docs/howto/cuckoo-clock-village/village_layout_checks.py"}}
 

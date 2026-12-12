@@ -1,0 +1,304 @@
+{
+  "score": {
+    "version": 1,
+    "timebase": "milliseconds-from-run-start",
+    "events": [
+      {
+        "seq": 1,
+        "t": 10000,
+        "key": "DPAD_CENTER",
+        "edge": "down"
+      },
+      {
+        "seq": 2,
+        "t": 11500,
+        "key": "DPAD_CENTER",
+        "edge": "up"
+      },
+      {
+        "seq": 3,
+        "t": 14000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 4,
+        "t": 14100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 5,
+        "t": 16000,
+        "key": "DPAD_RIGHT",
+        "edge": "down"
+      },
+      {
+        "seq": 6,
+        "t": 16100,
+        "key": "DPAD_RIGHT",
+        "edge": "up"
+      },
+      {
+        "seq": 7,
+        "t": 18000,
+        "key": "DPAD_UP",
+        "edge": "down"
+      },
+      {
+        "seq": 8,
+        "t": 18100,
+        "key": "DPAD_UP",
+        "edge": "up"
+      },
+      {
+        "seq": 9,
+        "t": 20000,
+        "key": "DPAD_UP",
+        "edge": "down"
+      },
+      {
+        "seq": 10,
+        "t": 20100,
+        "key": "DPAD_UP",
+        "edge": "up"
+      },
+      {
+        "seq": 11,
+        "t": 22000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 12,
+        "t": 22100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 13,
+        "t": 24000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 14,
+        "t": 24100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 15,
+        "t": 26000,
+        "key": "DPAD_RIGHT",
+        "edge": "down"
+      },
+      {
+        "seq": 16,
+        "t": 26100,
+        "key": "DPAD_RIGHT",
+        "edge": "up"
+      },
+      {
+        "seq": 17,
+        "t": 28000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 18,
+        "t": 28100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 19,
+        "t": 30000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 20,
+        "t": 30100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 21,
+        "t": 32000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 22,
+        "t": 32100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 23,
+        "t": 34000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 24,
+        "t": 34100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 25,
+        "t": 36000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 26,
+        "t": 36100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 27,
+        "t": 38000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 28,
+        "t": 38100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 29,
+        "t": 40000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 30,
+        "t": 40100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 31,
+        "t": 42000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 32,
+        "t": 42100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 33,
+        "t": 44000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 34,
+        "t": 44100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 35,
+        "t": 46000,
+        "key": "DPAD_DOWN",
+        "edge": "down"
+      },
+      {
+        "seq": 36,
+        "t": 46100,
+        "key": "DPAD_DOWN",
+        "edge": "up"
+      },
+      {
+        "seq": 37,
+        "t": 48000,
+        "key": "DPAD_RIGHT",
+        "edge": "down"
+      },
+      {
+        "seq": 38,
+        "t": 48100,
+        "key": "DPAD_RIGHT",
+        "edge": "up"
+      },
+      {
+        "seq": 39,
+        "t": 50000,
+        "key": "DPAD_RIGHT",
+        "edge": "down"
+      },
+      {
+        "seq": 40,
+        "t": 50100,
+        "key": "DPAD_RIGHT",
+        "edge": "up"
+      },
+      {
+        "seq": 41,
+        "t": 52000,
+        "key": "DPAD_RIGHT",
+        "edge": "down"
+      },
+      {
+        "seq": 42,
+        "t": 52100,
+        "key": "DPAD_RIGHT",
+        "edge": "up"
+      },
+      {
+        "seq": 43,
+        "t": 56000,
+        "key": "DPAD_UP",
+        "edge": "down"
+      },
+      {
+        "seq": 44,
+        "t": 56100,
+        "key": "DPAD_UP",
+        "edge": "up"
+      },
+      {
+        "seq": 45,
+        "t": 60000,
+        "key": "BACK",
+        "edge": "down"
+      },
+      {
+        "seq": 46,
+        "t": 60100,
+        "key": "BACK",
+        "edge": "up"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "t": 54000,
+      "label": "dusk-selected",
+      "step": 21
+    },
+    {
+      "t": 58000,
+      "label": "default-sky-detail",
+      "step": 23
+    },
+    {
+      "t": 70000,
+      "label": "default-dusk",
+      "step": 25
+    }
+  ],
+  "texts": [],
+  "sha256": "3d7dd8a25db8db29e3c514f039630e0966ed5ffaf4ab242dfdde82769d9b3029",
+  "bytes": 2440
+}

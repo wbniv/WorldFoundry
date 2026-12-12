@@ -29,7 +29,11 @@ PREP = ROOT / "wftools/prep/prep"
 TYPE = "IcelandVillageSettings"
 # label: (min, max, default). No Sound until the level has audio; no seasonal mode for the lads or the puffin.
 FIELDS = {"Window lights": (0, 1, 1), "Camera motion": (0, 1, 0), "Houses": (0, 24, 13), "Seasonal events": (0, 1, 1),
-          "Numerals": (0, 2, 0)}
+          "Numerals": (0, 2, 0), **{key: (0, 1, 1) for key in (
+              "Chimney smoke", "Surf foam", "Waterfall streaks", "Grass", "Shore puffins", "Sky",
+              "Clockwork show", "Sea motion", "Boat motion")}}
+FIELDS["Sky detail"] = (0, 1, 1)
+FIELDS["Time of day"] = (0, 4, 0)
 # field ids are appended, never moved: saved values and the director read them by these numbers
 IDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132, "Numerals": 133}
 
@@ -54,9 +58,9 @@ def test_the_fields_have_the_plan_ranges_and_defaults_and_are_live():
     assert "Sound" not in fields, "no Sound control until the level has audio (plan build step 5)"
 
 
-def test_seasonal_events_says_it_has_no_effect_yet():
+def test_seasonal_events_describes_the_window_shoe():
     line = next(l for l in (OAS / "icelandvillagesettings.oas").read_text().splitlines() if "Seasonal events" in l)
-    assert "no effect" in line and "all year" in line
+    assert "window shoe" in line and "December 11" in line and "December 24" in line
 
 
 def test_help_and_names_have_no_commas_or_apostrophes_the_preprocessor_would_split_on():

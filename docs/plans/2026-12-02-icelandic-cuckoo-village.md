@@ -92,7 +92,7 @@ One `IcelandVillageSettings` holder using the established level-settings mechani
 | Window lights | On / Off | On |
 | Camera motion | Journey / Still | Journey |
 | Houses | slider 0 to 24, live | 13 |
-| Seasonal events | On / Off | On; no event is built yet, so it has no effect (its help text says so) |
+| Seasonal events | On / Off | On; shows a shoe on the farmhouse windowsill from 11–24 December, local date |
 | Numerals | Runes / Roman / Arabic | Runes (added 2026‑12‑11; see [Numerals](#numerals)) |
 | Show framerate | On / Off | On, the global sheet's default (and Mipmapping, also global) |
 
@@ -102,7 +102,7 @@ One `IcelandVillageSettings` holder using the established level-settings mechani
 
 [![The Houses slider at 6, 13 and 24: same order, nothing reshuffles](2026-12-02-icelandic-cuckoo-village/houses.png)](2026-12-02-icelandic-cuckoo-village/houses.html)
 
-Every exposed setting must work. There is no seasonal mode for the Yule Lads or the puffin: they appear all year. The Seasonal events field was added 2026‑12‑10 for date-based events still to be designed; until one exists it has no effect. The form is a replica of the level's own Level Settings form, so the TV and the phone open the same form. Adding the Houses field is a settings-holder change, which is pre-approved.
+Every exposed setting must work. The Yule Lads and puffin perform all year; the separate window shoe appears from 11 through 24 December when Seasonal events is on. This is the Icelandic children's practice of leaving a shoe in a window for the Yule Lads, described by [Visit Iceland](https://www.visiticeland.com/article/christmas-in-iceland/). The director computes the date from local `WALL_DAY` on every frame, including after a date jump; Off hides it. The real-script VM checked both values at the boundaries in 2000, 2026, 2099, 2100 and 2400. The level still needs device visual and performance acceptance for the new decoration. The form is a replica of the level's own Level Settings form, so the TV and the phone open the same form. Adding the Houses field is a settings-holder change, which is pre-approved.
 
 ## How it fits together
 
@@ -159,7 +159,7 @@ Engine code changes beyond the standing settings authorization require a concret
 - [ ] Capture each 8 s solo and complete one-call and twelve-call hours; verify all thirteen gestures, paths and bay returns, including the last puffin bob at `:16.4` for twelve calls. — grey-box evidence 2026‑12‑09: all three solos, the whole 12:00 show and 01:00's call captured (step 2); open until the final cast. **Dressed 2026‑12‑09:** the same again with the 1.5× cast (Dressing step 2). It stays open until the device runs.
 - [x] ~~Reference model and real VM agree at every action boundary and representative in-between samples, including entry at `09:59:59`, `10:00:10`, `10:30:04`, `23:59:59`, noon, midnight and clock jumps in both directions; no missed audio calls replay.~~ — 2026‑12‑09, step 3. No audio exists yet; the call schedule (`timeline.call_at`) is a pure function of the clock, so a jump cannot replay a call.
 - [ ] Record a full Journey and transitions, and check near-plane clearance and unobstructed show; Still holds the same front view. No sky seam or uncovered geometry. — grey-box evidence 2026‑12‑09: clearance gate over the whole route with all 24 houses, 8 engine frames across a lap (step 4); open until the skydome exists. **Dressed 2026‑12‑09:** the lap was captured at 12:00 (12 frames) and at 06:00, 18:00 and 23:00 (6 each). There is no seam or gap by day or night, but at dawn and dusk faint triangle-edge lines show through the translucent dome layers (Dressing step 3), so it stays open.
-- [ ] Every setting changes the running scene; verify mute and audio focus if sound ships. — 2026‑12‑10, Settings step 3: Window lights, Camera motion and Houses change the running scene through the real holder. Seasonal events deliberately has no effect until an event exists, so this item stays open. No sound has shipped.
+- [ ] Every setting changes the running scene; verify mute and audio focus if sound ships. — 2026‑12‑10, Settings step 3: Window lights, Camera motion and Houses change the running scene through the real holder. The Yule window shoe now responds to Seasonal events in the real-script VM; device verification remains open. No sound has shipped.
 - [ ] On available Chromecasts, capture quarter and hour, test launcher and Dream, and record sustained frame time, memory, device, build and scene counts. Compare against a measured baseline and simplify if necessary; report unavailable devices rather than claiming a pass. — cast1 measured 2026‑12‑11 (Cost on cast1 below): 40.6–47.0 fps median at every probe, CPU 9.9–11.6 ms a frame, memory 75–83 MB, the 10:00 procession included. It stays open: the launcher and Dream tests and the other devices were not part of this job.
 
 ## Dial: which half of the day (HOWTO D6, decided)

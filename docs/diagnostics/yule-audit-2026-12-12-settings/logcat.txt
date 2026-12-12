@@ -1,0 +1,880 @@
+--------- beginning of main
+12-12 17:47:10.558 18487 18487 I dry.game.clocks: Using CollectorTypeCMC GC.
+12-12 17:47:10.580 18487 18487 E dry.game.clocks: Not starting debugger since process cannot load the jdwp agent.
+12-12 17:47:10.640 18487 18487 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10133; state: ENABLED
+12-12 17:47:10.640 18487 18487 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10133; state: ENABLED
+12-12 17:47:10.674 18487 18487 I dry.game.clocks: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~LRtU6MvjNLba8mU6eBDr1g==/org.worldfoundry.game.clocks-uxN7AwN3M3q-1OUdiBtCng==/base.apk (canonical path /data/app/~~LRtU6MvjNLba8mU6eBDr1g==/org.worldfoundry.game.clocks-uxN7AwN3M3q-1OUdiBtCng==/base.apk) in OatFile /data/app/~~bsWRiwhWjlYBOG1Xln_vVQ==/org.worldfoundry.game.clocks-XIIb2IYoPGT5qeMHfWDEzQ==/oat/arm/base.odex
+12-12 17:47:10.679 18487 18487 D nativeloader: Configuring clns-4 for other apk /data/app/~~bsWRiwhWjlYBOG1Xln_vVQ==/org.worldfoundry.game.clocks-XIIb2IYoPGT5qeMHfWDEzQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~bsWRiwhWjlYBOG1Xln_vVQ==/org.worldfoundry.game.clocks-XIIb2IYoPGT5qeMHfWDEzQ==/lib/arm:/data/app/~~bsWRiwhWjlYBOG1Xln_vVQ==/org.worldfoundry.game.clocks-XIIb2IYoPGT5qeMHfWDEzQ==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/org.worldfoundry.game.clocks
+12-12 17:47:10.711 18487 18487 V GraphicsEnvironment: Currently set values for:
+12-12 17:47:10.711 18487 18487 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 17:47:10.712 18487 18487 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 17:47:10.712 18487 18487 V GraphicsEnvironment: ANGLE GameManagerService for org.worldfoundry.game.clocks: false
+12-12 17:47:10.712 18487 18487 V GraphicsEnvironment: org.worldfoundry.game.clocks is not listed in per-application setting
+12-12 17:47:10.713 18487 18487 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 17:47:10.844 18487 18487 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10133; state: DISABLED
+12-12 17:47:10.848 18487 18487 W OpenGLRenderer: Unknown dataspace 0
+12-12 17:47:10.882 18487 18505 W libc    : Access denied finding property "vendor.mali.platform.config"
+12-12 17:47:10.884 18487 18505 I mali    : Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-12 17:47:10.884 18487 18505 W libc    : Access denied finding property "vendor.mali.debug.config"
+12-12 17:47:10.885 18487 18505 W libc    : Access denied finding property "vendor.mali.base_max_nr_instances"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_unnamed"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_default_heap"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_base_internal"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_framepool"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_tiler"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_program"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_egl_color_plane"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_egl_color_plane_imported"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vao"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_img"
+12-12 17:47:10.886 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_internal_surface"
+12-12 17:47:10.887 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_buf"
+12-12 17:47:10.887 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_crc"
+12-12 17:47:10.887 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_hmem"
+12-12 17:47:10.887 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_rsd"
+12-12 17:47:10.887 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_mbs2"
+12-12 17:47:10.887 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cpom_static"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_hmem"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_sample_pos"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_discard"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cframe_tess_geom"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cobj_hmem"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_hmem"
+12-12 17:47:10.888 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_prof_dump"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cblend_hmem"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_hmem"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_query"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_query_host"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gles_multiview"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cdeps_hmem"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_suballoc"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_hoard"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmem_registry"
+12-12 17:47:10.889 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_payload"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_wlm_tls"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_hmem"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_svm"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cl_protected"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cinstr"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_cpu_uncached"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_cpu_cached"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_transient"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_memory_protected"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_external"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_external_swapchain"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal"
+12-12 17:47:10.890 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_tls"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_host"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_protected"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_device_internal_transient"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_descriptor_pool"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator_host"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_command_allocator_protected"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_host"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_device"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_gfx_graph_internal_device_transient"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vk_bound_buffer"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_vk_bound_image"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_signal"
+12-12 17:47:10.891 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_flush_chain"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_cmar_metadata_list"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_jit"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.cctx_memory_class_mmu"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.osu_protected_memory_heap_name"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.osu_ion_protected_memory_heap_name"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.platform_agt_frequency_khz"
+12-12 17:47:10.892 18487 18505 W libc    : Access denied finding property "vendor.mali.hal_dump_dir"
+12-12 17:47:10.893 18487 18505 W libc    : Access denied finding property "vendor.mali.platform.config"
+12-12 17:47:10.893 18487 18505 I mali    : Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-12 17:47:10.893 18487 18505 W libc    : Access denied finding property "vendor.mali.debug.config"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.hal_format"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.recordable"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuyv.dataspaces_to_exclude"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.hal_format"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.recordable"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv12.dataspaces_to_exclude"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.hal_format"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.recordable"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv21.dataspaces_to_exclude"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.hal_format"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.recordable"
+12-12 17:47:10.902 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.nv16.dataspaces_to_exclude"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.hal_format"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.recordable"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yuv420.dataspaces_to_exclude"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.hal_format"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.recordable"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.yvu420.dataspaces_to_exclude"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.hal_format"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.recordable"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y410.dataspaces_to_exclude"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.hal_format"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.recordable"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y210.dataspaces_to_exclude"
+12-12 17:47:10.903 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.hal_format"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.recordable"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.y0l2.dataspaces_to_exclude"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.hal_format"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.recordable"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p210.dataspaces_to_exclude"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.hal_format"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.recordable"
+12-12 17:47:10.904 18487 18505 W libc    : Access denied finding property "ro.vendor.arm.egl.configs.p010.dataspaces_to_exclude"
+12-12 17:47:10.906 18487 18487 I TankPlayer: surface actual=1920x1080
+12-12 17:47:10.910 18487 18518 I wf_dream: start the menu (cd.iff)
+12-12 17:47:10.911 18487 18518 I wf_dream: memory: memory class (dalvik.vm.heapgrowthlimit) 128m, large 256m, isLowRamDevice (ro.config.low_ram) false, MemTotal 1431172 kB, MemAvailable 494816 kB
+12-12 17:47:10.914 18487 18520 I wf_dream: 
+12-12 17:47:10.914 18487 18520 I wf_dream: === wf_dream start the menu (cd.iff) of 1 ===
+12-12 17:47:10.941 18487 18518 I wf_game : EGL surface ready: 1920x1080 (context reused)
+12-12 17:47:10.941 18487 18518 I wf_dream: vram override: --vram-slot-width=2048
+12-12 17:47:10.941 18487 18518 I wf_dream: vram override: --vram-slot-height=1024
+12-12 17:47:10.942 18487 18518 I wf_dream: wf_args.txt: --frame-profile
+12-12 17:47:10.947 18487 18518 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-12 17:47:10.948 18487 18518 I AudioStreamBuilder: rate   =      0, channels  = 0, channelMask = 0, format   = 5, sharing = SH, dir = OUTPUT
+12-12 17:47:10.948 18487 18518 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-12 17:47:10.948 18487 18518 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-12 17:47:10.948 18487 18518 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-12 17:47:10.980 18487 18518 D dry.game.clocks: PlayerBase::PlayerBase()
+12-12 17:47:10.981 18487 18505 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-12 17:47:11.009 18487 18518 D AudioStreamInternal_Client: configureDataInformation() original HW burst = 384, minMicros = 1000 => SW burst = 384
+12-12 17:47:11.009 18487 18518 D IsochronousClockModel: setFramesPerBurst() - mFramesPerBurst = 384 - mBurstPeriodNanos = 8000000
+12-12 17:47:11.009 18487 18518 D AAudioStream: setState(s#1) from 0 to 2
+12-12 17:47:11.009 18487 18518 I AAudioFlowGraph: configure() source format = 0x00000005, channels = 2, sink format = 0x00000005, channels = 2, useMonoBlend = 0, audioBalance = 0.000000, isExclusive 0
+12-12 17:47:11.015 18487 18518 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-12 17:47:11.017 18487 18518 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-12 17:47:11.017 18487 18518 D AAudioStream: setState(s#1) from 2 to 3
+12-12 17:47:11.102 18487 18518 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-12 17:47:11.106 18487 18527 D AudioStreamInternalPlay_Client: callbackLoop() entering >>>>>>>>>>>>>>>
+12-12 17:47:11.106 18487 18527 D AudioStreamInternal_Client: onEventFromServer - got AAUDIO_SERVICE_EVENT_STARTED
+12-12 17:47:11.106 18487 18527 D AAudioStream: setState(s#1) from 3 to 4
+12-12 17:47:11.107 18487 18520 I wf_dream: audio: miniaudio v0.11.25 ready
+12-12 17:47:11.122 18487 18520 I wf_dream: UI_FONT 1024x2048 atlas, 2770432 bytes
+12-12 17:47:11.122 18487 18520 I wf_dream: jolt: RegisterDefaultAllocator
+12-12 17:47:11.122 18487 18520 I wf_dream: jolt: Factory
+12-12 17:47:11.122 18487 18520 I wf_dream: jolt: RegisterTypes
+12-12 17:47:11.126 18487 18520 I wf_dream: jolt: RunSelftest
+12-12 17:47:11.131 18487 18520 I wf_dream: jolt: selftest ok (sphere fell to z=5.098)
+12-12 17:47:11.131 18487 18520 I wf_dream: jolt: backend init
+12-12 17:47:11.132 18487 18520 I wf_dream: jolt: init complete
+12-12 17:47:11.134 18487 18520 I wf_dream: VideoMemory: GL_MAX_TEXTURE_SIZE 16383 GL_MAX_RENDERBUFFER_SIZE 16383
+12-12 17:47:11.148 18487 18520 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-12 17:47:11.149 18487 18520 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-12 17:47:11.149 18487 18518 I wf_dream: loading: start level=0 generation=1
+12-12 17:47:11.151 18487 18520 I wf_dream: Level::Level: leveldata= 0xe41f2818, object count  = 174
+12-12 17:47:11.151 18487 18520 I wf_dream: level-object: payload-bytes=584 prewarm-no-palette-program=0
+12-12 17:47:11.157 18487 18518 I wf_dream: loading: progress generation=1 assets=0/7
+12-12 17:47:11.158 18487 18520 I wf_dream: PixelMap::Load: this = 0xe0f5af90
+12-12 17:47:11.159 18487 18518 I wf_dream: loading: progress generation=1 assets=1/7
+12-12 17:47:11.176 18487 18520 I wf_dream: PixelMap::Load: this = 0xf00a7de0
+12-12 17:47:11.248 18487 18487 I WFLoading: artwork drawn uptime-ms=399414962
+12-12 17:47:11.259 18487 18518 I wf_dream: loading: progress generation=1 assets=2/7
+12-12 17:47:11.259 18487 18518 I wf_dream: loading: progress generation=1 assets=3/7
+12-12 17:47:11.259 18487 18518 I wf_dream: loading: progress generation=1 assets=4/7
+12-12 17:47:11.261 18487 18518 I wf_dream: loading: progress generation=1 assets=5/7
+12-12 17:47:11.262 18487 18518 I wf_dream: loading: progress generation=1 assets=6/7
+12-12 17:47:11.265 18487 18518 I wf_dream: loading: progress generation=1 assets=7/7
+12-12 17:47:11.265 18487 18518 I wf_dream: loading: progress generation=1 assets=0/0
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=3 class=20 commonOff=41212 NumberOfLocalMailboxes=0
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=4 class=22 commonOff=41364 NumberOfLocalMailboxes=0
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=5 class=13 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.268 18487 18520 I wf_dream: this = 0xe0f5f320,setting _memory to 0xe0f5df88
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=6 class=3 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=7 class=16 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=8 class=23 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.268 18487 18520 I wf_dream: [Actor] idx=9 class=23 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: editable-object: actor=10 type=IcelandVillageSettings label=Yule Lads' Cove
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=10 class=57 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=11 class=11 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=12 class=7 commonOff=42476 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=13 class=7 commonOff=42676 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=14 class=7 commonOff=42720 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=15 class=7 commonOff=42764 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=16 class=7 commonOff=42808 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=17 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=18 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=19 class=7 commonOff=42852 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=20 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.280 18487 18520 I wf_dream: [Actor] idx=21 class=7 commonOff=43052 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=22 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=23 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=24 class=7 commonOff=43408 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=25 class=7 commonOff=43408 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=26 class=7 commonOff=43408 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=27 class=7 commonOff=43408 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=28 class=7 commonOff=44076 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=29 class=7 commonOff=44120 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=30 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=31 class=7 commonOff=44164 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=32 class=7 commonOff=44208 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=33 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=34 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=35 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=36 class=7 commonOff=44252 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=37 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=38 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=39 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=40 class=7 commonOff=44296 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=41 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=42 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=43 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=44 class=7 commonOff=44340 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=45 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=46 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=47 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=48 class=7 commonOff=44384 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=49 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=50 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=51 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=52 class=7 commonOff=44428 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=53 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=54 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.281 18487 18520 I wf_dream: [Actor] idx=55 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=56 class=7 commonOff=44472 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=57 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=58 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=59 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=60 class=7 commonOff=44516 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=61 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=62 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=63 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=64 class=7 commonOff=44560 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=65 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=66 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=67 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=68 class=7 commonOff=44604 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=69 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=70 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=71 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=72 class=7 commonOff=44648 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=73 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=74 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=75 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=76 class=7 commonOff=44692 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=77 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=78 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=79 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=80 class=7 commonOff=44736 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=81 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=82 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=83 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=84 class=7 commonOff=44780 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=85 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=86 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=87 class=7 commonOff=45292 NumberOfLocalMailboxes=0
+12-12 17:47:11.282 18487 18520 I wf_dream: [Actor] idx=88 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=89 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=90 class=7 commonOff=45804 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=91 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=92 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=93 class=7 commonOff=46316 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=94 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=95 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=96 class=7 commonOff=46828 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=97 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=98 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=99 class=7 commonOff=47340 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=100 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=101 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=102 class=7 commonOff=47852 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=103 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=104 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=105 class=7 commonOff=48364 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=106 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=107 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=108 class=7 commonOff=48876 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=109 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=110 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=111 class=7 commonOff=49388 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=112 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=113 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=114 class=7 commonOff=49900 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=115 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=116 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=117 class=7 commonOff=50412 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=118 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=119 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=120 class=7 commonOff=50924 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=121 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.283 18487 18520 I wf_dream: [Actor] idx=122 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=123 class=7 commonOff=51436 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=124 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=125 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=126 class=7 commonOff=51948 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=127 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=128 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=129 class=7 commonOff=52460 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=130 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=131 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=132 class=7 commonOff=52972 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=133 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=134 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=135 class=7 commonOff=53484 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=136 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=137 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=138 class=7 commonOff=53996 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=139 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=140 class=7 commonOff=54352 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=141 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=142 class=7 commonOff=54708 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=143 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=144 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=145 class=7 commonOff=55220 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=146 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=147 class=7 commonOff=55576 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=148 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=149 class=7 commonOff=55932 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=150 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=151 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=152 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=153 class=7 commonOff=56444 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=154 class=7 commonOff=56488 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=155 class=7 commonOff=56488 NumberOfLocalMailboxes=0
+12-12 17:47:11.284 18487 18520 I wf_dream: [Actor] idx=156 class=7 commonOff=56488 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=157 class=7 commonOff=56688 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=158 class=7 commonOff=56888 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=159 class=7 commonOff=57088 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=160 class=7 commonOff=57132 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=161 class=7 commonOff=57176 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=162 class=7 commonOff=57220 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=163 class=7 commonOff=57264 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=164 class=7 commonOff=57308 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=165 class=7 commonOff=57352 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=166 class=7 commonOff=57396 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=167 class=7 commonOff=57396 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=168 class=7 commonOff=57396 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=169 class=7 commonOff=57396 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=170 class=7 commonOff=57396 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=171 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=172 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: [Actor] idx=173 class=7 commonOff=40896 NumberOfLocalMailboxes=0
+12-12 17:47:11.285 18487 18520 I wf_dream: ROOM-RENDER scope=all-active source=default
+12-12 17:47:11.306 18487 18520 I wf_dream: PixelMap::Load: this = 0xe0f5afe0
+12-12 17:47:11.339 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.342 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.343 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.344 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.344 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.344 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.345 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.347 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.348 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.348 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.350 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.353 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.354 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.354 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.354 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.354 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.354 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.354 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.355 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.355 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.355 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.355 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.355 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.355 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.356 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.356 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.356 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.356 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.356 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.358 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.358 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.358 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.358 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.360 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.360 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.360 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.360 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.363 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.364 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.364 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.364 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.364 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.365 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.365 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.365 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.365 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.366 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.366 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.366 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.366 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.366 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.366 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.368 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.369 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.369 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.369 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.369 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.369 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.370 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.370 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.370 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.371 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.371 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.372 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.372 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.372 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.372 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.374 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.374 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.374 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.375 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.375 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.382 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.383 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.383 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.384 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.384 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.385 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.385 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.385 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.386 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.386 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.386 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.387 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.388 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.388 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.388 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.389 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.392 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.392 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.395 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.395 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.396 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.396 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.396 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.396 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.397 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.397 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.399 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.401 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.401 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.401 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.401 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.401 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.402 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.403 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.404 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0xa
+12-12 17:47:11.404 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.404 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.404 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.404 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.405 18487 18520 I wf_dream: material: texture="iceland.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+12-12 17:47:11.405 18487 18520 I wf_dream: material: texture="icelandskynight.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.408 18487 18520 I wf_dream: material: texture="icelandskyday.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.410 18487 18520 I wf_dream: material: texture="icelandskywarm.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+12-12 17:47:11.425 18487 18520 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-12 17:47:11.425 18487 18518 I wf_dream: PERM_POOL used_bytes=1260904 total_bytes=4000000 free_bytes=2739096
+12-12 17:47:11.425 18487 18520 I wf_dream: zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: render-objects=162 asset-mesh-objects=162 procedural-objects=0 unbound-render-actors=0 rooms=1
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: unique-meshes=162 (by mesh asset id; every object loads its own copy of the data)
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: total-faces=32382 total-vertices=43538 (all render objects, procedural included: 0 faces)
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: unique-faces=32382 unique-vertices=43538 (asset meshes counted once)
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: baked-bytes-all-objects=7383096 baked-bytes-unique-meshes=7383096 (faces x 3 unshared vertices x 76 B)
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top1 mesh-id=0x03fff001 faces=2944 vertices=1623 instances=1 first-object=171
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top2 mesh-id=0x03fff002 faces=2944 vertices=1623 instances=1 first-object=172
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top3 mesh-id=0x03fff003 faces=2944 vertices=1623 instances=1 first-object=173
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top4 mesh-id=0x03000003 faces=1628 vertices=2598 instances=1 first-object=14
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top5 mesh-id=0x0300000b faces=1452 vertices=1600 instances=1 first-object=22
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top6 mesh-id=0x03000007 faces=1248 vertices=2048 instances=1 first-object=18
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top7 mesh-id=0x0300000c faces=1140 vertices=1264 instances=1 first-object=23
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top8 mesh-id=0x03000001 faces=1044 vertices=2088 instances=1 first-object=12
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top9 mesh-id=0x0300000a faces=788 vertices=1370 instances=1 first-object=21
+12-12 17:47:11.426 18487 18520 I wf_dream: mesh-stats: top10 mesh-id=0x03000031 faces=340 vertices=523 instances=1 first-object=60
+12-12 17:47:11.426 18487 18520 I wf_dream: room-stats: room=0 total=168 collide=0 render=164 update=168 light=2 activation=0 bound-meshes=162 bound-faces=32382 adjacent=-
+12-12 17:47:11.426 18487 18520 I wf_dream: level-load: index=0 start-ns=399414864607453 end-ns=399415141612411 prewarm-no-palette-program=0
+12-12 17:47:11.426 18487 18520 I wf_dream: audio: MusicPlayer — soundfont not found: florestan-subset.sf2
+12-12 17:47:11.426 18487 18520 I wf_dream: audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+12-12 17:47:11.426 18487 18520 I wf_dream: audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+12-12 17:47:11.426 18487 18520 I wf_dream: audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+12-12 17:47:11.426 18487 18520 I wf_dream: audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+12-12 17:47:11.426 18487 18520 I wf_dream: audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+12-12 17:47:11.427 18487 18520 I wf_dream: audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+12-12 17:47:11.427 18487 18520 I wf_dream: audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+12-12 17:47:11.434 18487 18520 I wf_dream: delta too large: 0.3018341064
+12-12 17:47:11.434 18487 18520 I wf_dream: timeofday:1797072431:434128
+12-12 17:47:11.434 18487 18520 I wf_dream: lasttimeofday: 1797072431:132285
+12-12 17:47:11.434 18487 18520 I wf_dream: deltatime:0:301843
+12-12 17:47:11.434 18487 18520 I wf_dream: delta: 0.3018341064
+12-12 17:47:11.578 18487 18520 I wf_dream: VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1920x1080 viewport=0,0,1920x1080 pillarbox=0 source=default
+12-12 17:47:11.602 18487 18520 I wf_dream: no-palette-program: created reason=lazy context=1 wall-ms=1.465 start-ns=399415315806369 end-ns=399415317271619
+12-12 17:47:11.911 18487 18518 I wf_dream: loading: presented generation=1
+12-12 17:47:11.916 18487 18520 I wf_dream: delta too large: 0.3364868164
+12-12 17:47:11.916 18487 18520 I wf_dream: timeofday:1797072431:912026
+12-12 17:47:11.916 18487 18520 I wf_dream: lasttimeofday: 1797072431:575531
+12-12 17:47:11.916 18487 18520 I wf_dream: deltatime:0:336495
+12-12 17:47:11.916 18487 18520 I wf_dream: delta: 0.3364868164
+12-12 17:47:11.931 18487 18487 I WFLoading: completed indicator drawn; draws=12 draw-fps=17.54386
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-window: start-ns=399414822652703 end-ns=399419879198330
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: update frames=38 mean=1.9589 p50=1.9264 p95=2.0398 max=2.6659 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: actors frames=38 mean=0.8109 p50=0.8002 p95=0.8763 max=0.9318 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: director frames=38 mean=1.0540 p50=1.0294 p95=1.1050 max=1.7488 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: render frames=38 mean=109.6950 p50=99.7575 p95=136.7535 max=283.9839 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: school frames=38 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: pose frames=38 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: animation frames=38 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-profile: total frames=38 mean=111.6539 p50=101.6651 p95=139.4194 max=286.0144 cpu-ms
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: level-objects frames=38 mean=173.000 max=173
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: render-actors frames=38 mean=123.000 max=123
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: draws frames=38 mean=1028.632 max=1230
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: triangles frames=38 mean=17412.500 max=17448
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=38 mean=261.000 max=261
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: fish-deformations frames=38 mean=0.000 max=0
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: uploads frames=38 mean=927.395 max=1124
+12-12 17:47:16.164 18487 18520 I wf_dream: frame-count: upload-bytes frames=38 mean=1716390.000 max=3435732
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: faces-submitted frames=38 mean=25324.000 max=25324
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: faces-culled frames=38 mean=7911.500 max=7965
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-objects frames=38 mean=101.237 max=106
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-draws frames=38 mean=101.237 max=106
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-faces-culled frames=38 mean=6524.711 max=6830
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-index-bytes frames=38 mean=59306.842 max=62958
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-bakes frames=38 mean=2.789 max=40
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-bake-us frames=38 mean=1481.789 max=15137
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=38 mean=1394835.474 max=1466664
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=38 mean=445752.000 max=469568
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=38 mean=13.789 max=15
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=38 mean=5.974 max=109
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: no-palette-programs frames=38 mean=0.026 max=1
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: no-palette-draws frames=38 mean=106.000 max=106
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=38 mean=0.000 max=0
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=38 mean=16165.684 max=16988
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=38 mean=0.000 max=0
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=38 mean=243.500 max=262
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=38 mean=1378371.474 max=1449000
+12-12 17:47:16.165 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=38 mean=16464.000 max=17664
+12-12 17:47:19.850 18487 18520 I wf_dream: delta too large: 0.2291564941
+12-12 17:47:19.850 18487 18520 I wf_dream: timeofday:1797072439:849812
+12-12 17:47:19.850 18487 18520 I wf_dream: lasttimeofday: 1797072439:620643
+12-12 17:47:19.850 18487 18520 I wf_dream: deltatime:0:229169
+12-12 17:47:19.850 18487 18520 I wf_dream: delta: 0.2291564941
+12-12 17:47:20.084 18487 18520 I wf_dream: delta too large: 0.2340087891
+12-12 17:47:20.084 18487 18520 I wf_dream: timeofday:1797072440:83834
+12-12 17:47:20.084 18487 18520 I wf_dream: lasttimeofday: 1797072439:849812
+12-12 17:47:20.084 18487 18520 I wf_dream: deltatime:0:234022
+12-12 17:47:20.084 18487 18520 I wf_dream: delta: 0.2340087891
+12-12 17:47:20.357 18487 18520 I wf_dream: delta too large: 0.2734222412
+12-12 17:47:20.357 18487 18520 I wf_dream: timeofday:1797072440:357259
+12-12 17:47:20.357 18487 18520 I wf_dream: lasttimeofday: 1797072440:83834
+12-12 17:47:20.357 18487 18520 I wf_dream: deltatime:0:273425
+12-12 17:47:20.357 18487 18520 I wf_dream: delta: 0.2734222412
+12-12 17:47:20.630 18487 18520 I wf_dream: delta too large: 0.2733917236
+12-12 17:47:20.631 18487 18520 I wf_dream: timeofday:1797072440:630657
+12-12 17:47:20.631 18487 18520 I wf_dream: lasttimeofday: 1797072440:357259
+12-12 17:47:20.631 18487 18520 I wf_dream: deltatime:0:273398
+12-12 17:47:20.631 18487 18520 I wf_dream: delta: 0.2733917236
+12-12 17:47:20.831 18487 18520 I wf_dream: delta too large: 0.200668335
+12-12 17:47:20.831 18487 18520 I wf_dream: timeofday:1797072440:831331
+12-12 17:47:20.831 18487 18520 I wf_dream: lasttimeofday: 1797072440:630657
+12-12 17:47:20.831 18487 18520 I wf_dream: deltatime:0:200674
+12-12 17:47:20.831 18487 18520 I wf_dream: delta: 0.200668335
+12-12 17:47:21.036 18487 18520 I wf_dream: delta too large: 0.2052459717
+12-12 17:47:21.036 18487 18520 I wf_dream: timeofday:1797072441:36579
+12-12 17:47:21.037 18487 18520 I wf_dream: lasttimeofday: 1797072440:831331
+12-12 17:47:21.037 18487 18520 I wf_dream: deltatime:0:205248
+12-12 17:47:21.037 18487 18520 I wf_dream: delta: 0.2052459717
+12-12 17:47:21.217 18487 18520 I wf_dream: frame-window: start-ns=399419879198330 end-ns=399424932752332
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: update frames=28 mean=2.0257 p50=1.9935 p95=2.1002 max=2.7115 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: actors frames=28 mean=0.8604 p50=0.8506 p95=0.9399 max=0.9614 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: director frames=28 mean=1.0701 p50=1.0401 p95=1.0955 max=1.7484 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: render frames=28 mean=166.9268 p50=163.9570 p95=219.8459 max=252.2297 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: school frames=28 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: pose frames=28 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: animation frames=28 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-profile: total frames=28 mean=168.9525 p50=165.8868 p95=221.9133 max=254.3231 cpu-ms
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: level-objects frames=28 mean=173.000 max=173
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: render-actors frames=28 mean=123.000 max=123
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: draws frames=28 mean=1260.214 max=1366
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: triangles frames=28 mean=17423.000 max=17445
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=28 mean=261.000 max=261
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: fish-deformations frames=28 mean=0.000 max=0
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: uploads frames=28 mean=1154.214 max=1260
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: upload-bytes frames=28 mean=1582645.714 max=1586880
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: faces-submitted frames=28 mean=25324.000 max=25324
+12-12 17:47:21.218 18487 18520 I wf_dream: frame-count: faces-culled frames=28 mean=7901.000 max=7916
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-objects frames=28 mean=106.000 max=106
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-draws frames=28 mean=106.000 max=106
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-faces-culled frames=28 mean=6768.429 max=6779
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-index-bytes frames=28 mean=62889.429 max=62952
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-bakes frames=28 mean=0.000 max=0
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-bake-us frames=28 mean=0.000 max=0
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=28 mean=1466664.000 max=1466664
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=28 mean=469568.000 max=469568
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=28 mean=15.000 max=15
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=28 mean=0.000 max=0
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: no-palette-programs frames=28 mean=0.000 max=0
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: no-palette-draws frames=28 mean=106.000 max=106
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=28 mean=0.000 max=0
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=28 mean=16988.000 max=16988
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=28 mean=0.000 max=0
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=28 mean=262.000 max=262
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=28 mean=1449000.000 max=1449000
+12-12 17:47:21.219 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=28 mean=17664.000 max=17664
+12-12 17:47:26.253 18487 18520 I wf_dream: frame-window: start-ns=399424932752332 end-ns=399429968494668
+12-12 17:47:26.253 18487 18520 I wf_dream: frame-profile: update frames=40 mean=2.0115 p50=1.9896 p95=2.0551 max=2.7605 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: actors frames=40 mean=0.8596 p50=0.8453 p95=0.9384 max=0.9924 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: director frames=40 mean=1.0556 p50=1.0325 p95=1.0867 max=1.7195 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: render frames=40 mean=114.6992 p50=113.3668 p95=131.1269 max=149.1791 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: school frames=40 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: pose frames=40 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: animation frames=40 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-profile: total frames=40 mean=116.7107 p50=115.3104 p95=133.0610 max=151.2342 cpu-ms
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: level-objects frames=40 mean=173.000 max=173
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: render-actors frames=40 mean=123.000 max=123
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: draws frames=40 mean=1118.500 max=1212
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: triangles frames=40 mean=17426.100 max=17638
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=40 mean=261.000 max=261
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: fish-deformations frames=40 mean=0.000 max=0
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: uploads frames=40 mean=1012.500 max=1106
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: upload-bytes frames=40 mean=1581316.800 max=1586652
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: faces-submitted frames=40 mean=25324.000 max=25324
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: faces-culled frames=40 mean=7897.900 max=7931
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-objects frames=40 mean=106.000 max=106
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-draws frames=40 mean=106.000 max=106
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-faces-culled frames=40 mean=6759.500 max=6805
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-index-bytes frames=40 mean=62943.000 max=64164
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-bakes frames=40 mean=0.000 max=0
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-bake-us frames=40 mean=0.000 max=0
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=40 mean=1466664.000 max=1466664
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=40 mean=469568.000 max=469568
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=40 mean=15.000 max=15
+12-12 17:47:26.254 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=40 mean=0.000 max=0
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: no-palette-programs frames=40 mean=0.000 max=0
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: no-palette-draws frames=40 mean=106.000 max=106
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=40 mean=0.000 max=0
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=40 mean=16988.000 max=16988
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=40 mean=0.000 max=0
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=40 mean=262.000 max=262
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=40 mean=1449000.000 max=1449000
+12-12 17:47:26.255 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=40 mean=17664.000 max=17664
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-window: start-ns=399429968494668 end-ns=399435001199046
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: update frames=38 mean=2.0140 p50=1.9758 p95=2.1131 max=2.7410 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: actors frames=38 mean=0.8546 p50=0.8401 p95=0.9574 max=0.9712 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: director frames=38 mean=1.0615 p50=1.0365 p95=1.1130 max=1.7800 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: render frames=38 mean=120.4869 p50=120.1218 p95=131.2502 max=132.8397 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: school frames=38 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: pose frames=38 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: animation frames=38 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-profile: total frames=38 mean=122.5009 p50=122.0487 p95=133.2150 max=134.7921 cpu-ms
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: level-objects frames=38 mean=173.000 max=173
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: render-actors frames=38 mean=123.000 max=123
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: draws frames=38 mean=1158.211 max=1214
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: triangles frames=38 mean=17612.474 max=17643
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=38 mean=261.000 max=261
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: fish-deformations frames=38 mean=0.000 max=0
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: uploads frames=38 mean=1052.211 max=1108
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: upload-bytes frames=38 mean=1579992.000 max=1586880
+12-12 17:47:31.286 18487 18520 I wf_dream: frame-count: faces-submitted frames=38 mean=25324.000 max=25324
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: faces-culled frames=38 mean=7711.526 max=7746
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-objects frames=38 mean=106.000 max=106
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-draws frames=38 mean=106.000 max=106
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-faces-culled frames=38 mean=6567.316 max=6619
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-index-bytes frames=38 mean=64096.105 max=64176
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-bakes frames=38 mean=0.000 max=0
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-bake-us frames=38 mean=0.000 max=0
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=38 mean=1466664.000 max=1466664
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=38 mean=469568.000 max=469568
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=38 mean=15.000 max=15
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=38 mean=0.000 max=0
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: no-palette-programs frames=38 mean=0.000 max=0
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: no-palette-draws frames=38 mean=106.000 max=106
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=38 mean=0.000 max=0
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=38 mean=16988.000 max=16988
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=38 mean=0.000 max=0
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=38 mean=262.000 max=262
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=38 mean=1449000.000 max=1449000
+12-12 17:47:31.287 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=38 mean=17664.000 max=17664
+12-12 17:47:32.102 18487 18520 I wf_dream: delta too large: 0.2546234131
+12-12 17:47:32.102 18487 18520 I wf_dream: timeofday:1797072452:102396
+12-12 17:47:32.102 18487 18520 I wf_dream: lasttimeofday: 1797072451:847769
+12-12 17:47:32.102 18487 18520 I wf_dream: deltatime:0:254627
+12-12 17:47:32.102 18487 18520 I wf_dream: delta: 0.2546234131
+12-12 17:47:32.383 18487 18520 I wf_dream: delta too large: 0.2812652588
+12-12 17:47:32.384 18487 18520 I wf_dream: timeofday:1797072452:383669
+12-12 17:47:32.384 18487 18520 I wf_dream: lasttimeofday: 1797072452:102396
+12-12 17:47:32.384 18487 18520 I wf_dream: deltatime:0:281273
+12-12 17:47:32.384 18487 18520 I wf_dream: delta: 0.2812652588
+12-12 17:47:32.642 18487 18520 I wf_dream: delta too large: 0.2561187744
+12-12 17:47:32.642 18487 18520 I wf_dream: timeofday:1797072452:639797
+12-12 17:47:32.642 18487 18520 I wf_dream: lasttimeofday: 1797072452:383669
+12-12 17:47:32.642 18487 18520 I wf_dream: deltatime:0:256128
+12-12 17:47:32.642 18487 18520 I wf_dream: delta: 0.2561187744
+12-12 17:47:32.911 18487 18520 I wf_dream: delta too large: 0.2713165283
+12-12 17:47:32.911 18487 18520 I wf_dream: timeofday:1797072452:911121
+12-12 17:47:32.911 18487 18520 I wf_dream: lasttimeofday: 1797072452:639797
+12-12 17:47:32.911 18487 18520 I wf_dream: deltatime:0:271324
+12-12 17:47:32.911 18487 18520 I wf_dream: delta: 0.2713165283
+12-12 17:47:33.548 18487 18520 I wf_dream: delta too large: 0.2875976562
+12-12 17:47:33.549 18487 18520 I wf_dream: timeofday:1797072453:548397
+12-12 17:47:33.549 18487 18520 I wf_dream: lasttimeofday: 1797072453:260791
+12-12 17:47:33.549 18487 18520 I wf_dream: deltatime:0:287606
+12-12 17:47:33.549 18487 18520 I wf_dream: delta: 0.2875976562
+12-12 17:47:33.799 18487 18520 I wf_dream: delta too large: 0.2509765625
+12-12 17:47:33.799 18487 18520 I wf_dream: timeofday:1797072453:799380
+12-12 17:47:33.799 18487 18520 I wf_dream: lasttimeofday: 1797072453:548397
+12-12 17:47:33.799 18487 18520 I wf_dream: deltatime:0:250983
+12-12 17:47:33.799 18487 18520 I wf_dream: delta: 0.2509765625
+12-12 17:47:34.001 18487 18520 I wf_dream: delta too large: 0.2015686035
+12-12 17:47:34.001 18487 18520 I wf_dream: timeofday:1797072454:949
+12-12 17:47:34.001 18487 18520 I wf_dream: lasttimeofday: 1797072453:799380
+12-12 17:47:34.001 18487 18520 I wf_dream: deltatime:0:201569
+12-12 17:47:34.001 18487 18520 I wf_dream: delta: 0.2015686035
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-window: start-ns=399435001199046 end-ns=399440065927881
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: update frames=32 mean=2.0367 p50=2.0161 p95=2.1463 max=2.6658 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: actors frames=32 mean=0.8524 p50=0.8338 p95=0.9360 max=1.0517 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: director frames=32 mean=1.0810 p50=1.0498 p95=1.1497 max=1.7244 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: render frames=32 mean=144.2008 p50=126.5558 p95=248.5611 max=266.2765 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: school frames=32 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: pose frames=32 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: animation frames=32 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-profile: total frames=32 mean=146.2375 p50=128.4773 p95=250.6334 max=268.4195 cpu-ms
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: level-objects frames=32 mean=173.000 max=173
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: render-actors frames=32 mean=123.000 max=123
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: draws frames=32 mean=1062.125 max=1222
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: triangles frames=32 mean=17596.094 max=17640
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=32 mean=261.000 max=261
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: fish-deformations frames=32 mean=0.000 max=0
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: uploads frames=32 mean=956.125 max=1116
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: upload-bytes frames=32 mean=1589380.875 max=1594632
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: faces-submitted frames=32 mean=25324.000 max=25324
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: faces-culled frames=32 mean=7727.906 max=7773
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-objects frames=32 mean=106.000 max=106
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-draws frames=32 mean=106.000 max=106
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-faces-culled frames=32 mean=6624.875 max=6690
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-index-bytes frames=32 mean=63750.750 max=64050
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-bakes frames=32 mean=0.000 max=0
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-bake-us frames=32 mean=0.000 max=0
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=32 mean=1466664.000 max=1466664
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=32 mean=469568.000 max=469568
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=32 mean=15.000 max=15
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=32 mean=0.000 max=0
+12-12 17:47:36.351 18487 18520 I wf_dream: frame-count: no-palette-programs frames=32 mean=0.000 max=0
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: no-palette-draws frames=32 mean=106.000 max=106
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=32 mean=0.000 max=0
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=32 mean=16988.000 max=16988
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=32 mean=0.000 max=0
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=32 mean=262.000 max=262
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=32 mean=1449000.000 max=1449000
+12-12 17:47:36.352 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=32 mean=17664.000 max=17664
+12-12 17:47:41.389 18487 18520 I wf_dream: frame-window: start-ns=399440065927881 end-ns=399445104559759
+12-12 17:47:41.389 18487 18520 I wf_dream: frame-profile: update frames=49 mean=1.9680 p50=1.9665 p95=1.9665 max=2.0402 cpu-ms
+12-12 17:47:41.389 18487 18520 I wf_dream: frame-profile: actors frames=49 mean=0.8397 p50=0.8383 p95=0.8383 max=0.9077 cpu-ms
+12-12 17:47:41.389 18487 18520 I wf_dream: frame-profile: director frames=49 mean=1.0370 p50=1.0370 p95=1.0370 max=1.0370 cpu-ms
+12-12 17:47:41.389 18487 18520 I wf_dream: frame-profile: render frames=49 mean=2204.9953 p50=2177.4905 p95=4164.4994 max=4432.9504 cpu-ms
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-profile: school frames=49 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-profile: pose frames=49 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-profile: animation frames=49 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-profile: total frames=49 mean=2206.9633 p50=2179.4570 p95=4166.4659 max=4434.9169 cpu-ms
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: level-objects frames=49 mean=173.000 max=173
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: render-actors frames=49 mean=3075.000 max=6027
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: draws frames=49 mean=23898.857 max=46843
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: triangles frames=49 mean=438647.898 max=859752
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=49 mean=261.000 max=261
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: fish-deformations frames=49 mean=0.000 max=0
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: uploads frames=49 mean=21248.857 max=41649
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: upload-bytes frames=49 mean=39848225.388 max=78102996
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: faces-submitted frames=49 mean=633098.041 max=1240874
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: faces-culled frames=49 mean=194450.143 max=381122
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-objects frames=49 mean=2650.000 max=5194
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-draws frames=49 mean=2650.000 max=5194
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-faces-culled frames=49 mean=167375.020 max=328055
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-index-bytes frames=49 mean=1583249.878 max=3103170
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-bakes frames=49 mean=0.000 max=0
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-bake-us frames=49 mean=0.000 max=0
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=49 mean=36666600.000 max=71866536
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=49 mean=11739200.000 max=23008832
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=49 mean=375.000 max=735
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=49 mean=0.000 max=0
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: no-palette-programs frames=49 mean=0.000 max=0
+12-12 17:47:41.390 18487 18520 I wf_dream: frame-count: no-palette-draws frames=49 mean=2650.000 max=5194
+12-12 17:47:41.391 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=49 mean=0.000 max=0
+12-12 17:47:41.391 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=49 mean=424700.000 max=832412
+12-12 17:47:41.391 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=49 mean=0.000 max=0
+12-12 17:47:41.391 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=49 mean=6550.000 max=12838
+12-12 17:47:41.391 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=49 mean=36225000.000 max=71001000
+12-12 17:47:41.391 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=49 mean=441600.000 max=865536
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-window: start-ns=399445104559759 end-ns=399450184199969
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: update frames=49 mean=1.9665 p50=1.9665 p95=1.9665 max=1.9665 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: actors frames=49 mean=0.8383 p50=0.8383 p95=0.8383 max=0.8383 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: director frames=49 mean=1.0370 p50=1.0370 p95=1.0370 max=1.0370 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: render frames=49 mean=6769.0929 p50=6775.8270 p95=8772.1092 max=9098.1313 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: school frames=49 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: pose frames=49 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: animation frames=49 mean=0.0000 p50=0.0000 p95=0.0000 max=0.0000 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-profile: total frames=49 mean=6771.0594 p50=6777.7935 p95=8774.0757 max=9100.0978 cpu-ms
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: level-objects frames=49 mean=173.000 max=173
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: render-actors frames=49 mean=9102.000 max=12054
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: draws frames=49 mean=70743.000 max=93687
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: triangles frames=49 mean=1298402.000 max=1719506
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: actor-mailbox-writes frames=49 mean=261.000 max=261
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: fish-deformations frames=49 mean=0.000 max=0
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: uploads frames=49 mean=62899.000 max=83299
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: upload-bytes frames=49 mean=30299302.204 max=156206448
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: faces-submitted frames=49 mean=1873974.000 max=2481750
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: faces-culled frames=49 mean=575572.000 max=762244
+12-12 17:47:46.469 18487 18520 I wf_dream: frame-count: static-objects frames=49 mean=7844.000 max=10388
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-draws frames=49 mean=7844.000 max=10388
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-faces-culled frames=49 mean=495430.000 max=656110
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-index-bytes frames=49 mean=4686420.000 max=6206340
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-bakes frames=49 mean=0.000 max=0
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-bake-us frames=49 mean=0.000 max=0
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-gpu-bytes frames=49 mean=20880742.204 max=143733072
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-cpu-bytes frames=49 mean=34748032.000 max=46017664
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-excluded-objects frames=49 mean=1110.000 max=1470
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-deferred-objects frames=49 mean=0.000 max=0
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: no-palette-programs frames=49 mean=0.000 max=0
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: no-palette-draws frames=49 mean=7844.000 max=10388
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: mixed-palette-draws frames=49 mean=0.000 max=0
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-cull-exact-faces frames=49 mean=1257112.000 max=1664824
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-cull-fast-faces frames=49 mean=0.000 max=0
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-cull-off-faces frames=49 mean=19388.000 max=25676
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-gpu-vertex-bytes frames=49 mean=19573606.204 max=142002000
+12-12 17:47:46.470 18487 18520 I wf_dream: frame-count: static-gpu-index-bytes frames=49 mean=1307136.000 max=1731072

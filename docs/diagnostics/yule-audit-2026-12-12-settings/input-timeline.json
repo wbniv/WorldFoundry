@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "score_sha256": "af8035935baeedd0b06fe0fd50305bd16ed44776b404a3b41da4b81886d22c04",
+  "clock_calibration": {
+    "offset_seconds": -0.12187337875366211,
+    "uncertainty_seconds": 0.22634263134002686
+  },
+  "device_anchor": {
+    "device_uptime_ms": 399424995,
+    "device_wall_ms": 1797072441280
+  },
+  "host_start_wall": 1797072439.473503,
+  "events": [
+    {
+      "seq": 1,
+      "t": 14000,
+      "key": "DPAD_CENTER",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 399439030,
+        "code": 23,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 14035,
+      "lateness_ms": 35
+    },
+    {
+      "seq": 2,
+      "t": 15500,
+      "key": "DPAD_CENTER",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 399440505,
+        "code": 23,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 15510,
+      "lateness_ms": 10
+    },
+    {
+      "seq": 3,
+      "t": 20000,
+      "key": "DPAD_LEFT",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 399445013,
+        "code": 21,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 20018,
+      "lateness_ms": 18
+    },
+    {
+      "seq": 4,
+      "t": 20100,
+      "key": "DPAD_LEFT",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 399445109,
+        "code": 21,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 20114,
+      "lateness_ms": 14
+    }
+  ],
+  "emergency_releases": [],
+  "foreground_aborts": [],
+  "captures": [
+    {
+      "label": "scene",
+      "planned_ms": 12000,
+      "started": 1797072453.1582434,
+      "ended": 1797072455.772599,
+      "file": "input-frame-001.png",
+      "bytes": 884363,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "settings",
+      "planned_ms": 18000,
+      "started": 1797072459.15829,
+      "ended": 1797072460.8064349,
+      "file": "input-frame-002.png",
+      "bytes": 91416,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "settings-navigation",
+      "planned_ms": 22000,
+      "started": 1797072463.1582744,
+      "ended": 1797072464.6168735,
+      "file": "input-frame-003.png",
+      "bytes": 91555,
+      "schedule_lateness_ms": 0
+    }
+  ],
+  "result": "completed",
+  "key_log": {
+    "tolerance_ms": 100,
+    "log_interval_complete": false,
+    "matching_edges": [],
+    "ambiguous": [],
+    "foreign_keys": [],
+    "unmatched_observed_if_incomplete": [],
+    "dropped_sensitive_lines": 0,
+    "truncated": false
+  }
+}

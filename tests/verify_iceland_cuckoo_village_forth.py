@@ -45,17 +45,19 @@ HOST = (mm.HOST
     else if (line[0] == 'T') {''', 1)
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if (kv.first >= 200 && kv.first < 297) printf("V %d %.9g\\n", kv.first, kv.second);')
+                 '      for (auto& kv : mbx) if (kv.first >= 200 && kv.first < 332) printf("V %d %.9g\\n", kv.first, kv.second);')
         .replace("else if (line[0] == 'T') {",
                  '''else if (line[0] == 'H') { zf_cell h = 0; zf_uservar_get(&ctx, ZF_USERVAR_HERE, &h); printf("HERE %d\\n", (int)h); fflush(stdout); }
     else if (line[0] == 'T') {''')
         .replace('eval("mm-tick")', 'eval("ic-tick")'))
 assert HOST.count("ic-tick") == 1 and '"V %d' in HOST and "HERE %d" in HOST and "(int)id == 178" in HOST, \
     "the Minute Machine host changed: patch points not found"
-CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND"]
+CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 # the settings holder's field indices, as the catalog tool gives them for icelandvillagesettings.oad (checked against
 # the exported actor map by tests/test_iceland_cuckoo_village.py)
-FIELDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132, "Numerals": 133}
+FIELDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132, "Numerals": 133,
+          "Chimney smoke": 139, "Surf foam": 140, "Waterfall streaks": 141, "Grass": 142, "Shore puffins": 143,
+          "Sky": 144, "Clockwork show": 145, "Sea motion": 146, "Boat motion": 147, "Sky detail": 148, "Time of day": 149}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -81,8 +83,8 @@ class Host:
         self.proc.stdin.flush()
         return int(self.proc.stdout.readline().split()[1])
 
-    def frame(self, hour: int, minute: int, second: float):
-        for name, v in (("WALL_HOUR", hour), ("WALL_MINUTE", minute), ("WALL_SECOND", second)):
+    def frame(self, hour: int, minute: int, second: float, day=0):
+        for name, v in (("WALL_HOUR", hour), ("WALL_MINUTE", minute), ("WALL_SECOND", second), ("WALL_DAY", day)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
         self.proc.stdin.write("T\n")
         self.proc.stdin.flush()
@@ -182,6 +184,57 @@ def run(tmp: Path):
                 compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights} houses={houses} numerals={numerals}",
                         host.frame(h, m, s), tl.frame(h, m, s, still=still, lights=lights, houses=houses,
                                                       numerals=numerals), ids, ix, bad, worst)
+        host.settings(1, 1, 6, 0)
+        for label, argument in (("Chimney smoke", "smoke"), ("Surf foam", "surf"),
+                                ("Waterfall streaks", "fall"), ("Grass", "grass"), ("Shore puffins", "birds"), ("Sky", "sky"),
+                                ("Sea motion", "sea_motion"), ("Boat motion", "boat_motion"), ("Sky detail", "sky_detail")):
+            who = ix[L.SETTINGS_TYPE]
+            for value in (0, 1):
+                host.proc.stdin.write(f"P {who} {FIELDS[label]} {value}\n")
+                count += 1
+                compare(f"{label}={value}", host.frame(21, 3, 5),
+                        tl.frame(21, 3, 5, still=1, houses=6, **{argument: value}), ids, ix, bad, worst)
+            if label == "Sky detail":
+                for detail in (0, 1):
+                    host.proc.stdin.write(f"P {who} {FIELDS[label]} {detail}\n")
+                    for sky in (0, 1):
+                        host.proc.stdin.write(f"P {who} {FIELDS['Sky']} {sky}\n")
+                        for hour in (6, 12, 18, 23):
+                            count += 1
+                            compare(f"sky detail={detail} sky={sky} hour={hour}", host.frame(hour, 0, 0),
+                                    tl.frame(hour, 0, 0, still=1, houses=6, sky=sky, sky_detail=detail),
+                                    ids, ix, bad, worst)
+                host.proc.stdin.write(f"P {who} {FIELDS['Sky']} 1\n")
+                host.proc.stdin.write(f"P {who} {FIELDS[label]} 1\n")
+        for mode in range(5):
+            who = ix[L.SETTINGS_TYPE]
+            host.proc.stdin.write(f"P {who} {FIELDS['Time of day']} {mode}\n")
+            count += 1
+            compare(f"time preview={mode}", host.frame(14, 30, 5),
+                    tl.frame(14, 30, 5, still=1, houses=6, time_of_day=mode), ids, ix, bad, worst)
+        host.proc.stdin.write(f"P {who} {FIELDS['Time of day']} 0\n")
+        who = ix[L.SETTINGS_TYPE]
+        host.proc.stdin.write(f"P {who} {FIELDS['Clockwork show']} 0\n")
+        _, _, _, writes, _ = host.frame(21, 0, 5)
+        moving = [ix[f'{stem}{i}'] for stem in ('Lad', 'Prop', 'GateL', 'GateR') for i in range(1, L.N + 1)]
+        moving += [ix['Puffin'], ix['Hatch']]
+        if any(actor in moving for actor, _ in writes):
+            bad.append('Clockwork show off: clockwork actors were still moved')
+        host.proc.stdin.write(f"P {who} {FIELDS['Clockwork show']} 1\n")
+        _, _, _, writes, _ = host.frame(21, 0, 5)
+        if not all(any(actor == a for actor, _ in writes) for a in moving):
+            bad.append('Clockwork show on: some clockwork actors did not resume')
+        import datetime
+        host.settings(1, 1, 6, 0)
+        for year in (2000, 2026, 2099, 2100, 2400):
+            for month, day in ((1, 1), (12, 10), (12, 11), (12, 24), (12, 25)):
+                wall_day = (datetime.date(year, month, day) - datetime.date(2000, 1, 1)).days
+                for enabled in (0, 1):
+                    host.proc.stdin.write(f"P {ix[L.SETTINGS_TYPE]} {FIELDS['Seasonal events']} {enabled}\n")
+                    count += 1
+                    compare(f"season {year}-{month}-{day} enabled={enabled}", host.frame(21, 3, 5, wall_day),
+                            tl.frame(21, 3, 5, still=1, houses=6, wall_day=wall_day, seasonal_events=enabled), ids, ix, bad, worst)
+        host.proc.stdin.write(f"P {ix[L.SETTINGS_TYPE]} {FIELDS['Seasonal events']} 1\n")
         host.settings(0, 1, L.DEFAULT_HOUSES, 2)               # Arabic, then the holder goes: back to Runes
         host.no_holder()                                       # no settings object: the defaults apply
         for h, m, s in ((21, 40, 0.0), (10, 0, 10.0), (14, 2, 30.0), (3, 0, 0.0)):

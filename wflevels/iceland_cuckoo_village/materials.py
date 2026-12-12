@@ -45,10 +45,10 @@ def uv_material(key, u, v):
     return (i % 8 + .06 + .88 * u) / 8, (i // 8 + .06 + .88 * v) / 8
 
 
-# Which of generate.py's four materials a model gets, by its name: prelit for what keeps its light at night (lit
-# windows, lamps and the dial with every Numerals style of its labels), double-sided for loose flat faces, translucent
+# Which of generate.py's four materials a model gets, by its name: prelit for what stays readable at night (lit
+# windows, lamps, the seasonal shoe and the dial with every Numerals style of its labels), double-sided for loose flat faces, translucent
 # (layout.SMOKE_OPACITY) for the chimney smoke, the plain lit atlas for everything else.
-GLOW = ('Lit', 'Dial', 'Runes', 'Roman', 'LampGlow')
+GLOW = ('Lit', 'Dial', 'Runes', 'Roman', 'LampGlow', 'YuleShoe')
 FLAT = ('Water', 'Wave', 'FallStreaks', 'Grass')
 SMOKE = ('Smoke',)
 

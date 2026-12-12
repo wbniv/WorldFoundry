@@ -21,6 +21,7 @@ import random
 
 import layout as L
 import numerals as N
+import seasonal
 
 TAU = math.tau
 SOLO_LEN = 8.0
@@ -245,11 +246,14 @@ def camera(minute, second, still):
 
 
 # ---- the frame -----------------------------------------------------------------------------------------------------------
-def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, numerals=N.DEFAULT):
+def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, numerals=N.DEFAULT,
+          smoke=1, surf=1, fall=1, grass=1, birds=1, sky=1, sea_motion=1, boat_motion=1, sky_detail=1, time_of_day=0,
+          wall_day=0, seasonal_events=1):
     assert numerals in range(len(N.STYLES)), numerals
     w, cells = {}, {}
     t = minute * 60 + second                   # seconds after the hour: the hour show runs while t < 24
     sod = hour * 3600 + t
+    sod = {1: 21600, 2: 43200, 3: 64800, 4: 82800}.get(time_of_day, sod)
 
     # the dial
     w['minute_hand', 'b'] = (minute + second / 60) / 60
@@ -274,13 +278,13 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
     w['Puffin', 'y'], w['Puffin', 'z'], w['Puffin', 'a'] = py, pz, pa
 
     # life: the boat rocks at its mooring, the sea swells
-    w['Boat', 'z'] = L.SEA_Z + 0.04 * sinr(t / L.BOAT_ROCK)
-    w['Boat', 'b'] = 0.012 * sinr(t / L.BOAT_ROCK + 0.25)
-    w['Sea', 'z'] = L.SEA_Z + 0.05 * sinr(t / L.SEA_SWELL)
+    w['Boat', 'z'] = L.SEA_Z + boat_motion * 0.04 * sinr(t / L.BOAT_ROCK)
+    w['Boat', 'b'] = boat_motion * 0.012 * sinr(t / L.BOAT_ROCK + 0.25)
+    w['Sea', 'z'] = L.SEA_Z + sea_motion * 0.05 * sinr(t / L.SEA_SWELL)
     # foam lines run up the black beach and back, each a third of a swell behind the last
     for i in range(L.WAVES_N):
-        w[f'Wave{i}', 'y'] = L.WAVE_Y + 0.45 * sinr(t / L.SEA_SWELL + i / 3)
-        w[f'Wave{i}', 'z'] = L.SEA_Z + 0.06 + 0.05 * sinr(t / L.SEA_SWELL)
+        w[f'Wave{i}', 'y'] = L.WAVE_Y + sea_motion * 0.45 * sinr(t / L.SEA_SWELL + i / 3)
+        w[f'Wave{i}', 'z'] = L.SEA_Z + 0.06 + sea_motion * 0.05 * sinr(t / L.SEA_SWELL)
     # the waterfall's streaks fall one pattern step a second (wraps by exactly one step)
     w['FallStreaks', 'z'] = L.FALL_TOP - L.FALL_STEP * frac(t / L.FALL_PERIOD)
     # grass sways in groups; the mechanical puffins on the ledge turn their heads; chimney smoke drifts
@@ -298,24 +302,31 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
     warm = 4 * day * (1 - day)
     w['IcelandSkyDay', 3051] = day
     w['IcelandSkyWarm', 3051] = 0.45 * warm
+    w['IcelandSkyLowDay', 3051] = day
+    w['IcelandSkyLowWarm', 3051] = 0.45 * warm
     for actor, night, full, glow in L.LIGHTS:
         for cell, a, b, gl in zip((3048, 3049, 3050), night, full, glow):
             w[actor, cell] = a + day * (b - a) + warm * gl
     # draw only the dome layers this moment needs (Lantern Bridge's cast1 lesson): night alone, day alone, all three
     # only while dawn or dusk crossfades them
-    night_cell, day_cell, warm_cell = L.SKY_CELLS
-    cells[night_cell] = 1 if day < 0.999 else 0
-    cells[day_cell] = 1 if day > 0.001 else 0
-    cells[warm_cell] = 1 if warm > 0.005 else 0
+    for detail, (night_cell, day_cell, warm_cell) in enumerate((L.SKY_CELLS, L.LOW_SKY_CELLS)):
+        enabled = sky and sky_detail == detail
+        cells[night_cell] = 1 if enabled and day < 0.999 else 0
+        cells[day_cell] = 1 if enabled and day > 0.001 else 0
+        cells[warm_cell] = 1 if enabled and warm > 0.005 else 0
 
     # houses: the first `houses` sites, and their windows after a fixed dusk stagger
-    mod = hour * 60 + minute
+    mod = int(sod // 60)
     for i in range(L.MAX_HOUSES):
         shown = 1 if i < houses else 0
         stagger = (i * 5 % 8) * 7.5
         cells[L.HOUSE_CELL0 + i] = shown
+        cells[L.SMOKE_CELL0 + i] = int(bool(shown and smoke))
         cells[L.LIT_CELL0 + i] = 1 if shown and lights and (mod >= 1050 + stagger or mod < 330 + stagger) else 0
     cells[L.LAMP_CELL] = 1 if lights and (mod >= 1040 or mod < 345) else 0
+    cells.update({L.SURF_CELL: int(bool(surf)), L.FALL_CELL: int(bool(fall)),
+                  L.GRASS_CELL: int(bool(grass)), L.BIRDS_CELL: int(bool(birds))})
+    cells[L.YULE_SHOE_CELL] = int(seasonal.shoes_visible(wall_day, seasonal_events))
     # the dial says which half of the day it is (HOWTO D6): the 00-11 ring before noon, the 12-23 ring after, in the
     # Numerals style only; the other two styles' rings are hidden
     for k, style in enumerate(N.STYLES):

@@ -69,8 +69,9 @@ None of these is verified here. They show the form and the kind of care each nee
 | Marigold Plaza | Independence (the Grito) | 15 Sep 18:00 to 16 Sep 23:59 | candidate, unverified (Expansión) | no |
 | Marigold Plaza | The posadas season | 16 to 24 Dec | candidate, unverified (Mexico News Daily; Expansión) | no |
 | Tide Harbour | Loy Krathong | listed nights: 24 Nov 2026 (government), 2027 to 2029 (forecasts) | source read / forecast | **yes** |
+| Yule Lads' Cove | Window shoe | 11–24 Dec, local date | [Visit Iceland](https://www.visiticeland.com/article/christmas-in-iceland/) | built; device visual acceptance pending |
 
-**The Seasonal events field exists but drives nothing yet** in the German village (its catalogue says so) and in Yule Lads' Cove (whose help text says no event is built; it is a year-round story by design, with the Yule Lads and the puffin every day).
+**The Seasonal events field exists but drives nothing yet** in the German village (its catalogue says so). In Yule Lads' Cove it controls the seasonal window shoe; the Yule Lads and puffin continue their year-round story.
 
 ## Year-round or windowed
 
@@ -125,11 +126,11 @@ A window with a time of day, or a movable window, needs the same care: generate 
 
 ## Open items
 
-- No Bavarian event and no Marigold Plaza event is built yet; only the German candles and Tide Harbour's krathongs run.
+- No Bavarian event and no Marigold Plaza event is built yet; the German candles, Tide Harbour's krathongs and the Yule Lads' Cove window shoe are built.
 - Every candidate in the plans still needs its source read and the status updated.
 - Tide Harbour's krathong dates after 2026 are forecasts; the list ends in 2029.
 - Forth generators for timed, movable and table windows are not shared (each level writes its own).
-- Yule Lads' Cove and the German village expose a Seasonal events field that does nothing yet.
+- The German village exposes a Seasonal events field that does nothing yet.
 
 ---
 

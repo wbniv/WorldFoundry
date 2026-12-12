@@ -1,0 +1,90 @@
+{
+  "score_sha256": "8d14e52fef337a8eff0c3be36923a79a7c9cf46557c6908ec370801d13a727a2",
+  "host_start_wall": 1797085055.493082,
+  "host_start_monotonic": 1284529.447837609,
+  "captures": [
+    {
+      "label": "journey-15",
+      "planned_ms": 15000,
+      "started": 1797085071.1302595,
+      "ended": 1797085073.8287911,
+      "file": "input-frame-001.png",
+      "bytes": 446931,
+      "schedule_lateness_ms": 637
+    },
+    {
+      "label": "journey-45",
+      "planned_ms": 45000,
+      "started": 1797085101.2418072,
+      "ended": 1797085104.5431056,
+      "file": "input-frame-002.png",
+      "bytes": 1040024,
+      "schedule_lateness_ms": 749
+    },
+    {
+      "label": "journey-75",
+      "planned_ms": 75000,
+      "started": 1797085131.248342,
+      "ended": 1797085135.6868858,
+      "file": "input-frame-003.png",
+      "bytes": 878976,
+      "schedule_lateness_ms": 755
+    },
+    {
+      "label": "journey-105",
+      "planned_ms": 105000,
+      "started": 1797085161.3379211,
+      "ended": 1797085164.6136987,
+      "file": "input-frame-004.png",
+      "bytes": 1043252,
+      "schedule_lateness_ms": 845
+    },
+    {
+      "label": "journey-135",
+      "planned_ms": 135000,
+      "started": 1797085191.3888047,
+      "ended": 1797085195.286647,
+      "file": "input-frame-005.png",
+      "bytes": 1281391,
+      "schedule_lateness_ms": 896
+    },
+    {
+      "label": "journey-165",
+      "planned_ms": 165000,
+      "started": 1797085221.1374013,
+      "ended": 1797085224.8762233,
+      "file": "input-frame-006.png",
+      "bytes": 1076809,
+      "schedule_lateness_ms": 644
+    },
+    {
+      "label": "journey-195",
+      "planned_ms": 195000,
+      "started": 1797085251.3617854,
+      "ended": 1797085254.579139,
+      "file": "input-frame-007.png",
+      "bytes": 885385,
+      "schedule_lateness_ms": 869
+    },
+    {
+      "label": "journey-225",
+      "planned_ms": 225000,
+      "started": 1797085281.2448668,
+      "ended": 1797085283.7761927,
+      "file": "input-frame-008.png",
+      "bytes": 633426,
+      "schedule_lateness_ms": 752
+    }
+  ],
+  "result": "completed",
+  "helper": {
+    "mode": "host-cues",
+    "clock": "host-monotonic",
+    "device_key_score": false
+  },
+  "schema": 1,
+  "events": [],
+  "device_anchor": null,
+  "emergency_releases": [],
+  "foreground_aborts": []
+}

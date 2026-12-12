@@ -1,0 +1,157 @@
+[
+  {
+    "args": [
+      "shell",
+      "ps -A -o PID,ARGS"
+    ],
+    "start": 1797080171.898272,
+    "end": 1797080172.3643923,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "push",
+      "/opt/wf-device-coordinator/scripts/wf_device/plugins/android/resources/capture-helper.jar",
+      "/data/local/tmp/wf-J-3ef301cf20c9-keyscore.jar"
+    ],
+    "start": 1797080172.36704,
+    "end": 1797080172.635169,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "CLASSPATH=/data/local/tmp/wf-J-3ef301cf20c9-keyscore.jar timeout 10 app_process /system/bin WfKeyScore --release /data/local/tmp/wf-J-3ef301cf20c9-input-log.csv"
+    ],
+    "start": 1797080172.6378696,
+    "end": 1797080174.7273126,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "cat",
+      "/data/local/tmp/wf-J-3ef301cf20c9-input-log.csv"
+    ],
+    "start": 1797080174.7304084,
+    "end": 1797080174.916976,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-3ef301cf20c9-install-c6724603cc8c554261cfec6a2f543988.apk"
+    ],
+    "start": 1797080174.950374,
+    "end": 1797080175.328375,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-3ef301cf20c9-install-c6724603cc8c554261cfec6a2f543988.apk; echo wf-status=$?"
+    ],
+    "start": 1797080175.3333256,
+    "end": 1797080175.4871864,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-3ef301cf20c9-install-c6724603cc8c554261cfec6a2f543988-helper.jar"
+    ],
+    "start": 1797080175.5177965,
+    "end": 1797080175.726302,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-3ef301cf20c9-install-c6724603cc8c554261cfec6a2f543988-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1797080175.7316172,
+    "end": 1797080175.9139647,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-3ef301cf20c9-keyscore.jar"
+    ],
+    "start": 1797080175.9516852,
+    "end": 1797080176.3720548,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-3ef301cf20c9-keyscore.jar; echo wf-status=$?"
+    ],
+    "start": 1797080176.3792782,
+    "end": 1797080176.543664,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-3ef301cf20c9-input.csv"
+    ],
+    "start": 1797080176.5801425,
+    "end": 1797080176.996733,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-3ef301cf20c9-input.csv; echo wf-status=$?"
+    ],
+    "start": 1797080177.0011463,
+    "end": 1797080177.152118,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-3ef301cf20c9-input-log.csv"
+    ],
+    "start": 1797080177.1858292,
+    "end": 1797080177.6000507,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-3ef301cf20c9-input-log.csv; echo wf-status=$?"
+    ],
+    "start": 1797080177.603693,
+    "end": 1797080177.9796612,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1797080178.0427384,
+    "end": 1797080178.4688983,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n com.google.android.apps.tv.launcherx/.home.HomeActivity"
+    ],
+    "start": 1797080178.472024,
+    "end": 1797080179.0356102,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797080179.0402868,
+    "end": 1797080179.3181107,
+    "returncode": 0
+  }
+]

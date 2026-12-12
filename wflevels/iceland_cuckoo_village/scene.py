@@ -180,6 +180,16 @@ def gable(s):
     box(g, -0.2, y0 - 0.3, L.GABLE_APEX + 0.1, 0.2, y1 + 0.3, L.GABLE_APEX + 0.45, 'turf')
     for x in (x0 + 0.15, x1 - 0.45):                         # corner boards
         box(g, x, y0 - 0.06, 0.0, x + 0.3, y0 + 0.02, cl['h'], 'timber')
+    # A small window and sill remain year-round; the shoe is added only during Yule.
+    box(g, -3.8, y0 - 0.10, 4.4, -2.6, y0 - 0.02, 5.4, 'timber')
+    box(g, -3.7, y0 - 0.13, 4.5, -2.7, y0 - 0.11, 5.3, 'window')
+    box(g, -3.9, y0 - 0.32, 4.32, -2.5, y0 - 0.04, 4.42, 'wood')
+    shoe = s.mesh('YuleShoe', visibility=L.YULE_SHOE_CELL)
+    # Exaggerated to read from the normal TV view, while staying inside the window frame.
+    box(shoe, -3.65, y0 - 0.30, 4.42, -2.75, y0 - 0.12, 4.70, 'rust')
+    box(shoe, -3.65, y0 - 0.30, 4.70, -3.16, y0 - 0.12, 5.05, 'rust')
+    box(shoe, -3.65, y0 - 0.31, 4.40, -2.75, y0 - 0.11, 4.44, 'dark')
+    box(shoe, -3.62, y0 - 0.32, 4.93, -3.19, y0 - 0.31, 5.01, 'white')
     # the puffin's burrow: a dark recess behind the hatch, and the grassy shelf it stands on
     h = L.HATCH
     g.quad_y(h['x'] - h['w'] / 2 - 0.05, h['z'] - h['h'] / 2 - 0.02, h['x'] + h['w'] / 2 + 0.05, h['z'] + h['h'] / 2 + 0.05,
@@ -408,13 +418,11 @@ def lads(s, rest):
 
 
 # ---- houses: 24 sites, each its own actor so the Houses count can hide it -----------------------------------------------
-def window(m, lit, x, z, w, hgt, y, sill=False):
+def window(m, lit, x, z, w, hgt, y):
     """A dark window pane in the house, its glow (shown after dusk) a hair in front, a white frame around it."""
     box(m, x - w / 2, y - 0.03, z, x + w / 2, y + 0.01, z + hgt, 'window')
     box(lit, x - w / 2 + 0.03, y - 0.05, z + 0.03, x + w / 2 - 0.03, y - 0.03, z + hgt - 0.03, 'glow')
     box(m, x - w / 2 - 0.06, y - 0.05, z - 0.08, x + w / 2 + 0.06, y - 0.02, z, 'white')
-    if sill:                                                   # a shoe on the sill: the present-day gift custom
-        box(m, x - 0.12, y - 0.2, z - 0.05, x + 0.08, y - 0.05, z + 0.06, 'black')
 
 
 CHIMNEY_CAP = 0.08         # the dark cap's depth; the basalt stack ends inside it
@@ -444,7 +452,7 @@ def house(m, lit, w, d, h, kind, index):
                 bar(m, (mid + sx * (part / 2 - 0.05), -hd - 0.06, h * 0.55), (mid, -hd - 0.06, h + 0.05), 0.08, 'white')
             if i == 1:
                 box(m, mid - 0.3, -hd - 0.04, 0.0, mid + 0.3, -hd + 0.01, h * 0.42, 'timber')   # the door
-            window(m, lit, mid, h * 0.58, 0.42, 0.36, -hd, sill=(i == 0 and index == 0))
+            window(m, lit, mid, h * 0.58, 0.42, 0.36, -hd)
         box(m, -hw - 0.3, -hd + 0.3, 0.0, hw + 0.3, hd + 0.3, h * 0.42, 'turf')   # the turf walls
         chimney(m, 0.0, d * 0.2, h * 0.7, h + 0.55)
     elif kind == 'church':
@@ -493,7 +501,7 @@ def houses(s):
             mesh.vertices[:] = [turn(v, deg / 360.0) for v in mesh.vertices]
         top = L.chimney(i)
         if top:                                                # its smoke, shown with the house
-            smoke = s.mesh(f'Smoke{i + 1:02}', top, L.HOUSE_CELL0 + i)
+            smoke = s.mesh(f'Smoke{i + 1:02}', top, L.SMOKE_CELL0 + i)
             for z, r in ((0.35, 0.24), (0.95, 0.36), (1.7, 0.46)):
                 smoke.sphere((0.12 * z, 0.0, z), r, 'smoke', segments=7, rings=5)
 
@@ -530,7 +538,7 @@ def life(s, rest):
     """The moving scenery between shows: foam lines, the waterfall's streaks, grass groups, the ledge's mechanical
     puffins. (Smoke is with the houses, the boat with the shore.)"""
     for i in range(L.WAVES_N):
-        wv = s.mesh(f'Wave{i}', (0.0, rest[f'Wave{i}', 'y'], rest[f'Wave{i}', 'z']))
+        wv = s.mesh(f'Wave{i}', (0.0, rest[f'Wave{i}', 'y'], rest[f'Wave{i}', 'z']), L.SURF_CELL)
         x = L.ROOM[0] + 2.0 + i * 1.3
         k = 0
         while x < L.ROOM[3] - 2.0:
@@ -540,13 +548,13 @@ def life(s, rest):
                      (x, off + 0.07, 0.0)], 'foam')
             x += length + 0.6 + 1.6 * ((k * 0.414) % 1.0)
             k += 1
-    fs = s.mesh('FallStreaks', (L.FALL['x'], L.RIDGE_Y - 0.12, rest['FallStreaks', 'z']))
+    fs = s.mesh('FallStreaks', (L.FALL['x'], L.RIDGE_Y - 0.12, rest['FallStreaks', 'z']), L.FALL_CELL)
     for k in range(10):
         z = -k * L.FALL_STEP
         for x0 in (-0.85, -0.25, 0.35):
             fs.face([(x0, 0.0, z - 0.3), (x0 + 0.45, 0.0, z - 0.3), (x0 + 0.45, 0.0, z), (x0, 0.0, z)], 'white')
     for i, (gx, gy) in enumerate(L.GRASS):
-        g = s.mesh(f'Grass{i}', (gx, gy, L.ground_z(gx, gy)))
+        g = s.mesh(f'Grass{i}', (gx, gy, L.ground_z(gx, gy)), L.GRASS_CELL)
         for j in range(7):
             a = TAU * (j / 7 + 0.1 * i)
             r, hgt = 0.35 + 0.1 * (j % 3), 0.55 + 0.18 * ((j * 3) % 4)
@@ -556,7 +564,7 @@ def life(s, rest):
                     (bx * 2.2, by * 2.2, hgt)], 'grass' if j % 2 else 'turf')
     lx, ly = L.LEDGE
     for i in range(L.LEDGE_BIRDS):
-        puffin(s.mesh(f'LedgePuffin{i}', (lx - 0.6 + 0.3 * i, ly - 0.15 + 0.12 * (i % 2), 2.46)), 0.75)
+        puffin(s.mesh(f'LedgePuffin{i}', (lx - 0.6 + 0.3 * i, ly - 0.15 + 0.12 * (i % 2), 2.46), L.BIRDS_CELL), 0.75)
 
 
 def build():

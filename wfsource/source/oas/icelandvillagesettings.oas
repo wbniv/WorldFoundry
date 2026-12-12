@@ -5,8 +5,22 @@ TYPEHEADER(Iceland Village Settings,IcelandVillageSettings)
     TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Windows and lamps glow from dusk to dawn in a fixed stagger")
     TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Journey tours the cove and holds the front view for each show; Still stays on the front view")
     TYPEENTRYINT32(Houses,,0,24,13,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of turf houses round the cove; the thirteen bays and the show never change")
-    TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Date-based events: none are built yet so this has no effect; the Yule Lads and the puffin appear all year")
+    TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the Icelandic Yule window shoe from December 11 to December 24")
     TYPEENTRYINT32(Numerals,,0,2,0,"Runes|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Hour labels on the dial: the 24 runes of the old futhark in order or Roman or Arabic 24-hour numerals")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+    PROPERTY_SHEET_HEADER(Scene effects,0)
+    TYPEENTRYINT32(Chimney smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show smoke above visible houses")
+    TYPEENTRYINT32(Surf foam,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the moving foam lines on the shore")
+    TYPEENTRYINT32(Waterfall streaks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the moving waterfall streaks")
+    TYPEENTRYINT32(Grass,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the swaying grass")
+    TYPEENTRYINT32(Shore puffins,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the mechanical puffins by the shore")
+    TYPEENTRYINT32(Sky,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the sky domes")
+    TYPEENTRYINT32(Clockwork show,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the Yule Lads and the clockwork puffin")
+    TYPEENTRYINT32(Sea motion,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the sea and surf")
+    TYPEENTRYINT32(Boat motion,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Rock the moored boat")
+    TYPEENTRYINT32(Sky detail,,0,1,1,"Full|Reduced",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose full or reduced sky mesh detail")
+    TYPEENTRYINT32(Time of day,,0,4,0,"Local|Dawn|Day|Dusk|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview sky and lighting; the clock continues to show local time")
+    PROPERTY_SHEET_FOOTER
+    @include about_settings.inc
 TYPEFOOTER

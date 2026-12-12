@@ -81,7 +81,7 @@ Heights on screen in the held front view, Yule Lads' Cove (eye at 31.6 m from th
 
 **How these were found.** The pixel heights are `label_pixels` (a pinhole estimate from the front eye and the dial, 60° vertical), which agrees with the plan's figures to within a pixel (a test checks it). The verdicts are **from desktop-engine renders** at 720p and 1080p, enlarged with 1:1 crops, in one level; they are not a measured threshold. **Assumed guideline:** aim for at least 10 px of label height at the target resolution (cast1 runs 1080p), more for narrow multi-letter labels such as XXIV. Check in a capture; never claim TV readability from a desktop image alone.
 
-**Sizes.** `fit` finds what fits: on Yule Lads' Cove's 1.95 m dial with ticks at 0.86 of the radius and a 0.1 m boss, the tallest runes are 0.58 m and the tallest Roman labels 0.32 m (XVIII against XVII binds). Choose near the tallest that fits, at a radius in the middle of the range that fits.
+**Sizes.** `fit` finds what fits: on Yule Lads' Cove's original 1.95 m dial with ticks at 0.86 of the radius and a 0.1 m boss, the tallest runes were 0.58 m and the tallest Roman labels 0.32 m (XVIII against XVII binds). The dial and its labels were subsequently enlarged together for 720p legibility. Choose near the tallest that fits, at a radius in the middle of the range that fits.
 
 **Two rings at once** would leave the inner ring at about 5 px in Yule Lads' Cove's view: one reason the standard draws one ring at a time.
 

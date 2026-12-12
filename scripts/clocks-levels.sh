@@ -39,6 +39,11 @@ EOF
 # The committed inputs a rebuild reads (git pathspecs); check archives exactly these. Minute Machine still
 # imports the Snowgoons scaffold (its baseline retrofit is a TODO item), so that level is an input too.
 INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wflevels/clocks-menu.manifest
+        docs/howto/cuckoo-clock-village/village_layout_checks.py
+        docs/howto/cuckoo-clock-village/cloth/cloth_strings.py
+        docs/howto/cuckoo-clock-village/cloth/cloth_texture.py
+        docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py
+        docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png
         wflevels/clock_common wflevels/minute_machine wflevels/tide_harbour
         wflevels/cuckoo_village wflevels/cuckoo_village_layout wflevels/cuckoo_village_assets wflevels/monastery_village
         wflevels/dutch_cuckoo_village wflevels/lantern_bridge wflevels/iceland_cuckoo_village
@@ -149,7 +154,7 @@ regenerate_in_container() {
                 generated_outputs+=(--output "$actor_map")
                 has_capabilities=1
             fi
-            if [[ "$id" == corolla_gauge || "$id" == monastery_village ]]; then
+            if [[ "$id" == corolla_gauge || "$id" == monastery_village || "$id" == iceland_cuckoo_village ]]; then
                 export WF_BUILD_PILLOW_VERSION
                 WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
                 tool_environment+=(--env WF_BUILD_PILLOW_VERSION)

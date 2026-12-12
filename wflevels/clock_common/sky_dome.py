@@ -15,23 +15,23 @@ SEGMENTS, RINGS = 64, 24
 SEAM = 48                       # columns cross-faded so the panorama's two edges meet
 
 
-def _dome(name, radius, centre_z, height, horizon_v):
+def _dome(name, radius, centre_z, height, horizon_v, segments=SEGMENTS, rings=RINGS):
     """horizon_v: how far down the panorama (0 top, 1 bottom) its horizon is painted."""
     verts, uvs, faces = [], [], []
-    for i in range(RINGS + 1):
-        phi = -math.pi/2 + math.pi*i/RINGS
-        for j in range(SEGMENTS + 1):
-            theta = math.tau*j/SEGMENTS
+    for i in range(rings + 1):
+        phi = -math.pi/2 + math.pi*i/rings
+        for j in range(segments + 1):
+            theta = math.tau*j/segments
             verts.append((radius*math.cos(theta)*math.cos(phi), -radius*math.sin(theta)*math.cos(phi),
                           centre_z + height*math.sin(phi)))
-            uvs.append((j/SEGMENTS, max(.02, min(.95, horizon_v - (horizon_v - .02)*phi/(math.pi/2)))))
-    cols = SEGMENTS + 1
-    for i in range(RINGS):
-        for j in range(SEGMENTS):
+            uvs.append((j/segments, max(.02, min(.95, horizon_v - (horizon_v - .02)*phi/(math.pi/2)))))
+    cols = segments + 1
+    for i in range(rings):
+        for j in range(segments):
             a = i*cols + j
             b, d = a + 1, (i + 1)*cols + j
             c = d + 1
-            faces.append((a, d, c) if i == 0 else (a, d, b) if i == RINGS - 1 else (a, d, c, b))
+            faces.append((a, d, c) if i == 0 else (a, d, b) if i == rings - 1 else (a, d, c, b))
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
     mesh.update()
@@ -77,9 +77,10 @@ def _save(here, name, pixels, size):
     return image
 
 
-def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None):
+def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None):
     """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes.
-    dusk_source: an optional separately painted dusk panorama of the same composition for the Warm layer (otherwise a tint of the day)."""
+    dusk_source: an optional separately painted dusk panorama of the same composition for the Warm layer (otherwise a tint of the day).
+    alternate: optional (prefix, cells, segments, rings) for a second mesh resolution sharing the same images and materials."""
     day = bpy.data.images.load(str(here/source), check_existing=True)
     day.scale(1024, 256)
     pixels = np.empty(1024*256*4, dtype=np.float32)
@@ -97,6 +98,8 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
         dusk.pixels.foreach_get(dpix)
         warm_pixels = _flat_nadir(_seamless(dpix.reshape((256, 1024, 4))))
     mesh = _dome(prefix.lower(), radius, centre_z, height, horizon_v)
+    alternate_mesh = (_dome(alternate[0].lower(), radius, centre_z, height, horizon_v, alternate[2], alternate[3])
+                      if alternate else None)
     layers = (('Night', night_pixels, (1024, 256), 1.0, None),
               ('Day', day_pixels, (1024, 256), .997, .999),
               ('Warm', warm_pixels, (512, 256), .994, .999))
@@ -112,16 +115,20 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
         tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
         tex.image = image
         mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-        part = mesh.copy()
-        part.materials.append(mat)
-        obj = bpy.data.objects.new(name, part)
-        bpy.context.scene.collection.objects.link(obj)
-        obj.scale = (scale, scale, scale)
-        obj['wf_schema_path'] = str(root/'wfsource/source/oas/platform.oad')
-        obj['wf_Mobility'] = 'Anchored'
-        obj['wf_Model Type'] = 'Mesh'
-        obj['wf_Mass'] = 0.0
-        obj['wf_Moves Between Rooms'] = 'True'
-        obj['wf_Visibility Mailbox'] = cell
-        obj['wf_Mesh Name'] = name + '.iff'
-        obj['wf_original_mesh_name'] = name + '.iff'
+        variants = [(name, mesh, cell)]
+        if alternate:
+            variants.append((alternate[0] + kind, alternate_mesh, alternate[1][('Night', 'Day', 'Warm').index(kind)]))
+        for variant_name, variant_mesh, variant_cell in variants:
+            part = variant_mesh.copy()
+            part.materials.append(mat)
+            obj = bpy.data.objects.new(variant_name, part)
+            bpy.context.scene.collection.objects.link(obj)
+            obj.scale = (scale, scale, scale)
+            obj['wf_schema_path'] = str(root/'wfsource/source/oas/platform.oad')
+            obj['wf_Mobility'] = 'Anchored'
+            obj['wf_Model Type'] = 'Mesh'
+            obj['wf_Mass'] = 0.0
+            obj['wf_Moves Between Rooms'] = 'True'
+            obj['wf_Visibility Mailbox'] = variant_cell
+            obj['wf_Mesh Name'] = variant_name + '.iff'
+            obj['wf_original_mesh_name'] = variant_name + '.iff'

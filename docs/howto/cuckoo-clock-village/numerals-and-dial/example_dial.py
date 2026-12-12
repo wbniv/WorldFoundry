@@ -14,8 +14,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import dial_numerals as DN  # noqa: E402
 
-PX = 120            # pixels a metre on the drawing
-DIAL_R = 1.95       # Yule Lads' Cove's dial radius, metres
+PX = 120 / DN.SCALE  # keep the enlarged dial inside the same drawing cell
+DIAL_R = 1.95 * DN.SCALE
 CELL = 520
 
 
@@ -31,7 +31,7 @@ def face(d, cx, cy, lit):
 
 def hands(d, cx, cy, hour, minute):
     hr, mn = DN.hand_revs(hour, minute, 0)
-    for rev, length, w in ((hr, 1.0, 9), (mn, 1.55, 5)):
+    for rev, length, w in ((hr, 1.0 * DN.SCALE, 9), (mn, 1.55 * DN.SCALE, 5)):
         a = math.tau * rev
         d.line((cx, cy, cx + length * PX * math.sin(a), cy - length * PX * math.cos(a)), fill=(20, 30, 60), width=w)
     d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=(20, 30, 60))
@@ -47,7 +47,7 @@ def stroked_ring(d, cx, cy, style, late):
             d.polygon([(cx + x * PX, cy - z * PX) for x, z in quad], fill=DN.INK)
 
 
-def segment_ring(d, cx, cy, late, h=0.40, r=1.42):
+def segment_ring(d, cx, cy, late, h=0.40 * DN.SCALE, r=1.42 * DN.SCALE):
     for i, text in enumerate(DN.ring('arabic', late)):
         a = math.tau * i / 12
         lx, lz = r * math.sin(a), r * math.cos(a)

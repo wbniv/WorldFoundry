@@ -53,6 +53,21 @@ def test_houses_show_the_first_n_sites_and_their_lights_follow():
     assert not any(cells[L.LIT_CELL0 + i] for i in range(L.MAX_HOUSES)), "no lit windows at noon"
 
 
+def test_effect_controls_are_bound_to_the_correct_models():
+    L, scene = level_modules.load("iceland_cuckoo_village", "layout", "scene")
+    models = scene.build().models
+    for i in L.SMOKES:
+        assert models[f"Smoke{i + 1:02}"][2] == L.SMOKE_CELL0 + i
+    for i in range(L.WAVES_N):
+        assert models[f"Wave{i}"][2] == L.SURF_CELL
+    assert models["FallStreaks"][2] == L.FALL_CELL
+    for i in range(len(L.GRASS)):
+        assert models[f"Grass{i}"][2] == L.GRASS_CELL
+    for i in range(L.LEDGE_BIRDS):
+        assert models[f"LedgePuffin{i}"][2] == L.BIRDS_CELL
+    assert models["YuleShoe"][2] == L.YULE_SHOE_CELL
+
+
 def test_the_journey_clears_the_scene_and_the_front_view_sees_the_show():
     """The same gate generate.py runs inside Blender, here on the pure-Python scene (all 24 houses)."""
     scene, clearance = level_modules.load("iceland_cuckoo_village", "scene", "clearance")

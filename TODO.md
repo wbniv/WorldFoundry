@@ -44,7 +44,7 @@
 
 
 
-- [T4] **Persist level settings across launches.** Plan written, **awaiting Will's review** (D1–D12, Q1–Q7): one engine-owned per-package store, keyed by level id + schema + field key, saved on Apply and applied at level load for the app and the Dream; Reset to defaults in the form. [Plan](docs/plans/2026-11-27-persist-level-settings.md). T4: crosses engine, every host and the level format. Background: [Discus palette plan](docs/plans/2026-11-23-discus-palette-selector.md)
+- [T4] **Persist level settings across launches.** In-level form edits do not currently persist; this is shared future work, not a defect unique to Yule Lads' Cove. Plan written, **awaiting Will's review** (D1–D12, Q1–Q7): one engine-owned per-package store, keyed by level id + schema + field key, saved on Apply and applied at level load for the app and the Dream; Reset to defaults in the form. [Plan](docs/plans/2026-11-27-persist-level-settings.md). T4: crosses engine, every host and the level format. Background: [Discus palette plan](docs/plans/2026-11-23-discus-palette-selector.md)
 
 
 

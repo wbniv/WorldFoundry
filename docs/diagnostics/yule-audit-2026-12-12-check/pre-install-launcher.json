@@ -1,0 +1,5 @@
+{
+  "status": "unavailable",
+  "error": "Private ADB command exceeded its deadline; the device answers",
+  "installed_sha256": "76f2000176ab1c4b07e1511c669c41b6aacc1feba56d938ebda4e0e9b020d07b"
+}

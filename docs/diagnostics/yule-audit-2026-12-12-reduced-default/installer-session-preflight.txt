@@ -1,0 +1,1716 @@
+Active install sessions:
+  
+Finalized install sessions:
+  
+Historical install sessions:
+  Session 1774851136:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1796673723972 updatedMillis=1796673775706 committedMillis=1796673753633 stageDir=/data/app/vmdl177485113
+  6.tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.play.games appIcon=false appLabel=Google Play Games originatingUri=null originatingUid=-1 referrerUri=n
+  ull abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null autoRe
+  vokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction
+  =UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSettingPersi
+  stent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=5 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1364955965:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796728681715 update
+  dMillis=1796728688393 committedMillis=1796728683851 stageDir=/data/app/vmdl1364955965.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9334060 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/c7fc673ad541dbe0b46f45
+  6444d40082 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 996465884:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796729933709 update
+  dMillis=1796729940686 committedMillis=1796729936059 stageDir=/data/app/vmdl996465884.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9334032 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/e53168e8c222e60719a365
+  bee4a9526f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 196772837:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796734571590 update
+  dMillis=1796734577846 committedMillis=1796734573721 stageDir=/data/app/vmdl196772837.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9359184 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/40c5bdee724c4fc7679c60
+  1009001c12 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1903405677:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796736101128 update
+  dMillis=1796736106342 committedMillis=1796736103408 stageDir=/data/app/vmdl1903405677.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9360092 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/8592314191af1c4a162e67
+  fe2cb80e33 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1657771634:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796737127622 update
+  dMillis=1796737134120 committedMillis=1796737131007 stageDir=/data/app/vmdl1657771634.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9361564 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/75a9ac62cf805d6bad6a9d
+  d83f65471a originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1880126916:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796738678182 update
+  dMillis=1796738683903 committedMillis=1796738680670 stageDir=/data/app/vmdl1880126916.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9362220 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/904b6f0ec64478c7d06839
+  1ac6fb75e6 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 633224528:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796740034080 update
+  dMillis=1796740041901 committedMillis=1796740038522 stageDir=/data/app/vmdl633224528.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9378092 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/0abfbb11a20e55ccda5fdf
+  48df180f8b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 680155102:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796743369313 update
+  dMillis=1796743376738 committedMillis=1796743373279 stageDir=/data/app/vmdl680155102.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9389512 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/4be70b52e5575dc4f02d50
+  f5779f5f82 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1242541549:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796770864095 update
+  dMillis=1796770870297 committedMillis=1796770866229 stageDir=/data/app/vmdl1242541549.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9393508 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/a2db79e3057f2fc5a1ef30
+  8d9c905a02 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1417037722:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796774095853 update
+  dMillis=1796774102902 committedMillis=1796774099762 stageDir=/data/app/vmdl1417037722.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9395212 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/a5c1a352fc1aa20687a10f
+  448c8e2b7c originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1405532528:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796775500757 update
+  dMillis=1796775506636 committedMillis=1796775503709 stageDir=/data/app/vmdl1405532528.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9397016 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/07f1124a7e52e87d39ed7d
+  e57f45c682 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1906510812:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796776444588 update
+  dMillis=1796776451654 committedMillis=1796776447910 stageDir=/data/app/vmdl1906510812.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9397152 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/048ed4ffda2e8a26bde57b
+  1d044774c1 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1583075516:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796777043242 update
+  dMillis=1796777047737 committedMillis=1796777045625 stageDir=/data/app/vmdl1583075516.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9396904 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/651d288c9b66bf818fd07b
+  480bde2cbd originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1366354626:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796777798492 update
+  dMillis=1796777804339 committedMillis=1796777801249 stageDir=/data/app/vmdl1366354626.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9397144 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/98af212086c16d53d8bf9e
+  c0356f719a originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 565339191:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796783102622 update
+  dMillis=1796783113150 committedMillis=1796783107080 stageDir=/data/app/vmdl565339191.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9401848 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/488397176969775a1c56af
+  23e12a0e25 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 714913267:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796787618657 update
+  dMillis=1796787626494 committedMillis=1796787623262 stageDir=/data/app/vmdl714913267.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9401912 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/1d231e51171438b99d44d3
+  2c9fe73e2f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 589912654:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1796792242695 updatedMillis=1796792299222 committedMillis=1796792277362 stageDir=/data/app/vmdl589912654
+  .tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.tts appIcon=false appLabel=Speech Recognition & Synthesis originatingUri=null originatingUid=-1 referre
+  rUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null 
+  autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUser
+  Action=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSettin
+  gPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=6 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 865762604:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796821074702 update
+  dMillis=1796821083699 committedMillis=1796821078060 stageDir=/data/app/vmdl865762604.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9401880 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/204dedd41660eee76242d0
+  47ac998d68 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 43829771:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796825535626 update
+  dMillis=1796825542052 committedMillis=1796825538943 stageDir=/data/app/vmdl43829771.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9402424 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/2602da24be28b271e2395b
+  245fc18cfb originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1453246275:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796834862653 update
+  dMillis=1796834869569 committedMillis=1796834866196 stageDir=/data/app/vmdl1453246275.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9402540 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/20f049f7a605834f8ffc14
+  20811b94fe originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 223758472:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796835372670 update
+  dMillis=1796835377264 committedMillis=1796835375298 stageDir=/data/app/vmdl223758472.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=9402524 appPackageName=
+  net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/2dbbf61b37a5411a35aa0e
+  f16140919d originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1782227694:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1796878688839 updatedMillis=1796878727634 committedMillis=1796878710657 stageDir=/data/app/vmdl178222769
+  4.tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.katniss appIcon=false appLabel=Google app for Android TV originatingUri=null originatingUid=-1 referrer
+  Uri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null a
+  utoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserA
+  ction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSetting
+  Persistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=5 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1788809074:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1796878710664 updatedMillis=1796878751322 committedMillis=1796878740362 stageDir=/data/app/vmdl178880907
+  4.tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.apps.tv.dreamx appIcon=false appLabel=Google TV Ambient Mode originatingUri=null originatingUid=-1 refe
+  rrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=nu
+  ll autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireU
+  serAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSet
+  tingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=6 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 732765423:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796912743219 update
+  dMillis=1796912758028 committedMillis=1796912749644 stageDir=/data/app/vmdl732765423.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=42038969 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/55e69515deaeb37a4d753
+  65dbfa36547 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 178490016:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796913677008 update
+  dMillis=1796913690460 committedMillis=1796913681609 stageDir=/data/app/vmdl178490016.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=42039153 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/22ac169ccb421e8aee8a0
+  6d278042552 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1440489657:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796914996315 update
+  dMillis=1796915009740 committedMillis=1796915000504 stageDir=/data/app/vmdl1440489657.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=47544550 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/3260ac0601518fea39d3c
+  e39da9c8a21 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 339511322:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796917371301 update
+  dMillis=1796917389503 committedMillis=1796917378733 stageDir=/data/app/vmdl339511322.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=72734731 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/fe6161077216520e6e377
+  dcafcf4dd4f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 293223502:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796919028232 update
+  dMillis=1796919045759 committedMillis=1796919036294 stageDir=/data/app/vmdl293223502.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=88833357 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/771d1c44c0ed928bd80ac
+  0853a88bb96 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1918662545:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796920074995 update
+  dMillis=1796920094464 committedMillis=1796920085165 stageDir=/data/app/vmdl1918662545.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=88834045 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/66bfd16bf9ad018eb08fb
+  5a75a49e105 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1751759102:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796921441503 update
+  dMillis=1796921464029 committedMillis=1796921451157 stageDir=/data/app/vmdl1751759102.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=125135032 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/028fc62ca36776931029
+  552ac0e8886b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 82833321:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796921990283 update
+  dMillis=1796921997382 committedMillis=1796921994170 stageDir=/data/app/vmdl82833321.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=31844428 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/3c503c8e97ba73f3f7ec
+  77c64649663b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 856772366:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796922913316 update
+  dMillis=1796922938313 committedMillis=1796922927796 stageDir=/data/app/vmdl856772366.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=125136840 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/ae45aae723ab60432792
+  98ea56046bbe originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1429065961:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796924263091 update
+  dMillis=1796924283440 committedMillis=1796924271543 stageDir=/data/app/vmdl1429065961.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126994727 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/1197cd345085b8fb1bd0
+  6fd40d94ff53 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1892976548:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796924335942 update
+  dMillis=1796924340195 committedMillis=1796924338111 stageDir=/data/app/vmdl1892976548.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=6830274 appPackageName=
+  org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/853e117679a308df798ae
+  333045f8378 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 793844124:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796925143111 update
+  dMillis=1796925160547 committedMillis=1796925153018 stageDir=/data/app/vmdl793844124.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126991067 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/310e6d0f30b013b06b6e
+  80ab0863ff31 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 10284957:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796926329380 update
+  dMillis=1796926353793 committedMillis=1796926344905 stageDir=/data/app/vmdl10284957.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126992507 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/6bc3b8b3d51b6c87872c
+  087f88bfbaa5 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 332072443:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796952103757 update
+  dMillis=1796952110874 committedMillis=1796952106244 stageDir=/data/app/vmdl332072443.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=6830274 appPackageName=
+  org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/419d7884bff8a0b86c3db
+  458c5285368 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 528173489:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796953225547 update
+  dMillis=1796953232364 committedMillis=1796953228595 stageDir=/data/app/vmdl528173489.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=31844428 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/b06d755840f4d8d0e10e
+  8ce8967f514a originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1824087314:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796953403500 update
+  dMillis=1796953421979 committedMillis=1796953415045 stageDir=/data/app/vmdl1824087314.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126992679 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/af2032a6a33e7c10dc3d
+  7075daefdc34 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1622227305:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796953912656 update
+  dMillis=1796953929412 committedMillis=1796953920868 stageDir=/data/app/vmdl1622227305.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126992727 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/05ff1170fe2b073e0992
+  204a36fb5fd0 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 998275900:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796954584706 update
+  dMillis=1796954600642 committedMillis=1796954593190 stageDir=/data/app/vmdl998275900.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126992835 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/675e8f612ff9c7d0a9a1
+  2eae4f524255 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1633603366:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796955299590 update
+  dMillis=1796955319536 committedMillis=1796955310295 stageDir=/data/app/vmdl1633603366.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126992935 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/3b17c008adde37995899
+  169b05d856ec originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 929639391:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796956228748 update
+  dMillis=1796956233773 committedMillis=1796956231081 stageDir=/data/app/vmdl929639391.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=6834370 appPackageName=
+  org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/bb180c24dcccbdd35b260
+  ab7f310a7e6 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 801458672:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796956393330 update
+  dMillis=1796956408468 committedMillis=1796956401417 stageDir=/data/app/vmdl801458672.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126993427 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/caac3be85b31eb7afbea
+  66304ef4face originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1159512057:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796957238204 update
+  dMillis=1796957243438 committedMillis=1796957240623 stageDir=/data/app/vmdl1159512057.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=6830274 appPackageName=
+  org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/f044fcf8715085b33d1f3
+  2830a24d695 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1436425409:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796958202242 update
+  dMillis=1796958210915 committedMillis=1796958207804 stageDir=/data/app/vmdl1436425409.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=31848830 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/471f28e988690fd22be4
+  b3f09931ee53 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1799951288:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796958968199 update
+  dMillis=1796958986628 committedMillis=1796958978234 stageDir=/data/app/vmdl1799951288.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126993451 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/cc254e2c1f91fd80a8d3
+  204957334561 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 626487425:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796959473665 update
+  dMillis=1796959487136 committedMillis=1796959478436 stageDir=/data/app/vmdl626487425.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=33888537 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/474c87121a926f5f29a2
+  957b819caece originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 838085428:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796961838059 update
+  dMillis=1796961846668 committedMillis=1796961843145 stageDir=/data/app/vmdl838085428.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=33892633 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/6a9cb26d2bf291abb581
+  36a0e3fc036b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 448252399:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796961996746 update
+  dMillis=1796962014243 committedMillis=1796962005755 stageDir=/data/app/vmdl448252399.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=126993775 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/0bdc1568bafee6caff56
+  7ab0d16f579b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1857157599:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796963384078 update
+  dMillis=1796963389647 committedMillis=1796963386185 stageDir=/data/app/vmdl1857157599.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=6830274 appPackageName=
+  org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/7db63a0e3adcb2b5b4d06
+  c4b4fcab687 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1227789114:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796963526418 update
+  dMillis=1796963532320 committedMillis=1796963529237 stageDir=/data/app/vmdl1227789114.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=33892633 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/c0c9625660132c2695b5
+  3ed2d203d88e originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 25313176:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1796966572996 updatedMillis=1796966585900 committedMillis=1796966581567 stageDir=/data/app/vmdl25313176.
+  tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.tv.dfuservice appIcon=false appLabel=DfuService originatingUri=null originatingUid=-1 referrerUri=null 
+  abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null autoRevoke
+  Permissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNS
+  PECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSettingPersisten
+  t=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=6 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1280034203:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796982790272 update
+  dMillis=1796982808084 committedMillis=1796982798599 stageDir=/data/app/vmdl1280034203.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101823410 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/b82dbdd0a32153cb8d2a
+  208343464164 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 971118558:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796984247085 update
+  dMillis=1796984264000 committedMillis=1796984255946 stageDir=/data/app/vmdl971118558.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101823602 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/f6f3d9bca4c1bb533ed4
+  d45576d6d099 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1725241790:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796985371556 update
+  dMillis=1796985387960 committedMillis=1796985379888 stageDir=/data/app/vmdl1725241790.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101829006 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/9226e31dcdef512cff92
+  58039fd068fd originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 480126088:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796986248547 update
+  dMillis=1796986261753 committedMillis=1796986254396 stageDir=/data/app/vmdl480126088.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101829626 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/dc18cb49e47b571446b0
+  6dae080be147 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1057469951:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796986988715 update
+  dMillis=1796987004172 committedMillis=1796986996457 stageDir=/data/app/vmdl1057469951.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101829598 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/af5fd6dceeb9d07bd73d
+  dad9c8d2c5a2 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1940339903:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796987605250 update
+  dMillis=1796987620252 committedMillis=1796987613243 stageDir=/data/app/vmdl1940339903.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101829706 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/3947c07a64f88fc23658
+  50641ad5a641 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1443576234:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796988277059 update
+  dMillis=1796988291743 committedMillis=1796988284601 stageDir=/data/app/vmdl1443576234.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101829722 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/77e0d7c6f6941dbae049
+  665d496cd145 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1107637949:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796989934801 update
+  dMillis=1796989951004 committedMillis=1796989942720 stageDir=/data/app/vmdl1107637949.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101833546 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/e001e0d9b7e7b2ed770f
+  bbe8f9dcb696 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1265804133:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796991133928 update
+  dMillis=1796991145245 committedMillis=1796991141080 stageDir=/data/app/vmdl1265804133.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87079193 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/35b7426b091a32b0e858
+  904e3517239f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1421982529:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796991427794 update
+  dMillis=1796991435262 committedMillis=1796991432233 stageDir=/data/app/vmdl1421982529.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=19310824 appPackageName
+  =org.worldfoundry.game.aquarium appIcon=false appLabel=null originatingUri=wf-coordinator://install/fd4482dd4a226a4709
+  452a6a86f29f01 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=
+  1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStage
+  d=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollb
+  ackDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1576212103:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796991583242 update
+  dMillis=1796991592321 committedMillis=1796991589202 stageDir=/data/app/vmdl1576212103.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=58050508 appPackageName
+  =org.worldfoundry.game.aquarium appIcon=false appLabel=null originatingUri=wf-coordinator://install/3cf5dd3548a5645334
+  0bd4fcdc2d8449 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=
+  1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStage
+  d=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollb
+  ackDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 131343765:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796995437604 update
+  dMillis=1796995450876 committedMillis=1796995444028 stageDir=/data/app/vmdl131343765.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=31342760 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/ff69fea55096e3e0ef970
+  9367e1c2bf0 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 981962809:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796995581779 update
+  dMillis=1796995591624 committedMillis=1796995587758 stageDir=/data/app/vmdl981962809.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87099673 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/22abd8505cd6031c98b6
+  b6c30e31171c originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1759515395:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796996492262 update
+  dMillis=1796996502523 committedMillis=1796996498619 stageDir=/data/app/vmdl1759515395.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=57231308 appPackageName
+  =org.worldfoundry.game.aquarium appIcon=false appLabel=null originatingUri=wf-coordinator://install/a767f01e96b2cef06e
+  7f82d0c4499432 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=
+  1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStage
+  d=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollb
+  ackDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 601362674:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796996930869 update
+  dMillis=1796996938716 committedMillis=1796996935116 stageDir=/data/app/vmdl601362674.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=58050508 appPackageName
+  =org.worldfoundry.game.aquarium appIcon=false appLabel=null originatingUri=wf-coordinator://install/0ffb9ec78e19f79289
+  6924277b6fbfec originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=
+  1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStage
+  d=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollb
+  ackDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 626941381:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796997011676 update
+  dMillis=1796997021121 committedMillis=1796997016310 stageDir=/data/app/vmdl626941381.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=31346080 appPackageName
+  =net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/8e8fec4c4efcd5fd45aad
+  aa9fe04c4ba originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 w
+  hitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=f
+  alse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollback
+  DataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1441736748:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796997981556 update
+  dMillis=1796997992390 committedMillis=1796997988823 stageDir=/data/app/vmdl1441736748.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=53144954 appPackageName
+  =org.worldfoundry.game.aquarium appIcon=false appLabel=null originatingUri=wf-coordinator://install/442ff2bb4552ee5abb
+  4e690cf878da93 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=
+  1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStage
+  d=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollb
+  ackDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 641387608:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1796998546353 update
+  dMillis=1796998570898 committedMillis=1796998556078 stageDir=/data/app/vmdl641387608.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101855250 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/bd84d6c56d5bc8cf36e1
+  ffb0e5c72d76 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 586346836:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797037789164 update
+  dMillis=1797037800805 committedMillis=1797037795634 stageDir=/data/app/vmdl586346836.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=24697113 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/0624decea9d956d29c06
+  51b1074bccfb originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 864646143:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797038053538 update
+  dMillis=1797038066161 committedMillis=1797038061606 stageDir=/data/app/vmdl864646143.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=53152718 appPackageName
+  =org.worldfoundry.game.aquarium appIcon=false appLabel=null originatingUri=wf-coordinator://install/843fe8224561623ce1
+  d8906f669a3bf9 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=
+  1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStage
+  d=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollb
+  ackDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1730987947:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797038131819 update
+  dMillis=1797038145897 committedMillis=1797038141852 stageDir=/data/app/vmdl1730987947.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=66586905 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/c525d2d2274aad7412ef
+  71614a302827 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1108583881:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797038763275 update
+  dMillis=1797038772736 committedMillis=1797038769854 stageDir=/data/app/vmdl1108583881.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=24697113 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/d5e370d6ff5bc5ad5197
+  ef608855312b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1359260538:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797038945964 update
+  dMillis=1797038956837 committedMillis=1797038953711 stageDir=/data/app/vmdl1359260538.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=66586905 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/468e5746caf64f6a2763
+  2888727b058e originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 534576627:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797039133053 update
+  dMillis=1797039155796 committedMillis=1797039145231 stageDir=/data/app/vmdl534576627.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101855858 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/7b1fbde174cf010e648f
+  9daf5c954755 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 209848457:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797039362664 update
+  dMillis=1797039374337 committedMillis=1797039370588 stageDir=/data/app/vmdl209848457.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87097833 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/fbd91bf0714ee04255f8
+  87bf4da463c3 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 332486707:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797050929204 update
+  dMillis=1797050945798 committedMillis=1797050936546 stageDir=/data/app/vmdl332486707.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87099145 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/0c547d74d6558b7a903d
+  0cd4de587e0c originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 764440271:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797051337450 update
+  dMillis=1797051358463 committedMillis=1797051351156 stageDir=/data/app/vmdl764440271.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101868794 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/191823b9f9b15c347dfc
+  3cbaa1a01ade originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 351377226:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797051474323 update
+  dMillis=1797051486468 committedMillis=1797051480924 stageDir=/data/app/vmdl351377226.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87097833 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/c0814cd98bc48347602b
+  0ecbffa775b7 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 811233723:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797052529410 update
+  dMillis=1797052547234 committedMillis=1797052543535 stageDir=/data/app/vmdl811233723.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87099145 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/7b784039dcdcbaf32277
+  d870d7d4757b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 918350389:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797052893507 update
+  dMillis=1797052913183 committedMillis=1797052904509 stageDir=/data/app/vmdl918350389.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101868990 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/3ff0c4d424cfd77a9082
+  dc552e2aeaf8 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1863740784:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797057035978 update
+  dMillis=1797057055793 committedMillis=1797057047592 stageDir=/data/app/vmdl1863740784.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101870362 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/48833d19b69f9a88098b
+  49e6ade3db98 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 160607733:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797058077589 update
+  dMillis=1797058096679 committedMillis=1797058088551 stageDir=/data/app/vmdl160607733.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101870322 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/de22c692a0fa5df25942
+  40e88e219fd3 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 550037590:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797058154653 update
+  dMillis=1797058158102 committedMillis=1797058156597 stageDir=/data/app/vmdl550037590.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=684607 appPackageName=o
+  rg.worldfoundry.nativetests appIcon=false appLabel=null originatingUri=wf-coordinator://install/96518f47a6eecd8da05cd6
+  fb965cd25e originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 wh
+  itelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=fa
+  lse forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackD
+  ataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1003954480:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797058729816 update
+  dMillis=1797058764002 committedMillis=1797058757701 stageDir=/data/app/vmdl1003954480.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=220113177 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/5709dee60ddd131a041
+  bcb64e863f7ed originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 331717021:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797060978399 update
+  dMillis=1797060996748 committedMillis=1797060992382 stageDir=/data/app/vmdl331717021.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87296368 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/1b591f6745cc15faa9b7
+  7b2730b2a15d originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1794280332:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797061108385 update
+  dMillis=1797061139543 committedMillis=1797061132847 stageDir=/data/app/vmdl1794280332.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=227236121 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/2dd40eb95d66636ea78
+  fa8e939b6e7ce originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 11848261:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797063796198 update
+  dMillis=1797063808945 committedMillis=1797063804960 stageDir=/data/app/vmdl11848261.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87296368 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/5ac9d8b468c453a98c3e
+  5cb69a37ddab originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 63905454:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1797065727658 updatedMillis=1797065762193 committedMillis=1797065749926 stageDir=/data/app/vmdl63905454.
+  tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.katniss appIcon=false appLabel=Google app for Android TV originatingUri=null originatingUid=-1 referrer
+  Uri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null a
+  utoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserA
+  ction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSetting
+  Persistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=5 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 317666304:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797066630389 update
+  dMillis=1797066647797 committedMillis=1797066641516 stageDir=/data/app/vmdl317666304.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=66705373 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/70f1ef90c4eef9e271a4
+  ab507c769e0b originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 924679387:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797066946844 update
+  dMillis=1797066959961 committedMillis=1797066956099 stageDir=/data/app/vmdl924679387.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=87296368 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/f4caea66a9071032abbf
+  627d90c82026 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 437374145:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797067148434 update
+  dMillis=1797067158904 committedMillis=1797067155777 stageDir=/data/app/vmdl437374145.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=66705373 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/33c06cc7c589ac56c9c7
+  44cc48634e07 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1340884863:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797067579080 update
+  dMillis=1797067597229 committedMillis=1797067593142 stageDir=/data/app/vmdl1340884863.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/66f819fd979ca2116e4
+  7942d5c376fe4 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 564844831:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1797069336324 updatedMillis=1797069395330 committedMillis=1797069371411 stageDir=/data/app/vmdl564844831
+  .tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.apps.tv.launcherx appIcon=false appLabel=Google TV Home originatingUri=null originatingUid=-1 referrerU
+  ri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null au
+  toRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAc
+  tion=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSettingP
+  ersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=6 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 2031774346:
+      userId=0 mOriginalInstallerUid=10056 mOriginalInstallerPackageName=com.android.vending installerPackageName=com.an
+  droid.vending installInitiatingPackageName=com.android.vending installOriginatingPackageName=null mInstallerUid=10056 
+  createdMillis=1797069371425 updatedMillis=1797069425121 committedMillis=1797069415515 stageDir=/data/app/vmdl203177434
+  6.tmp stageCid=null 
+      mode=1 installFlags=0x2404012 installLocation=1 installReason=4 installScenario=0 sizeBytes=-1 appPackageName=com.
+  google.android.tungsten.setupwraith appIcon=false appLabel=TV Setup originatingUri=null originatingUid=-1 referrerUri=
+  null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=0 whitelistedRestrictedPermissions=null autoR
+  evokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserActio
+  n=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 applicationEnabledSettingPers
+  istent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=3 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 728517336:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797070491519 update
+  dMillis=1797070506597 committedMillis=1797070501099 stageDir=/data/app/vmdl728517336.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=66709469 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/3f33fe3929430beab134
+  2d84b4e5cded originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 963198722:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797070780843 update
+  dMillis=1797070795687 committedMillis=1797070791982 stageDir=/data/app/vmdl963198722.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=66709469 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/22fa032d8336b3839dde
+  85b3a52abe7f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1704016334:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797071060396 update
+  dMillis=1797071077404 committedMillis=1797071073860 stageDir=/data/app/vmdl1704016334.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/5aae573090ae185ef3f
+  c66740162431f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 691269339:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797071620118 update
+  dMillis=1797071627609 committedMillis=1797071622267 stageDir=/data/app/vmdl691269339.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=14497910 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/d8a1b5cc8d2efa34a012
+  e2fc8ff4da95 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1728898074:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797071806697 update
+  dMillis=1797071824289 committedMillis=1797071820515 stageDir=/data/app/vmdl1728898074.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=106056132 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/b333d3964d281bed43d
+  35f7015d7fe5f originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1745949404:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797071946446 update
+  dMillis=1797071963702 committedMillis=1797071959582 stageDir=/data/app/vmdl1745949404.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/ad0713f3b070e377ca3
+  821b48c2adb42 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 570295215:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797072420363 update
+  dMillis=1797072425587 committedMillis=1797072422998 stageDir=/data/app/vmdl570295215.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=14502006 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/d66dfd01db2d5017cd6c
+  559eaadaa138 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 930818068:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797072541367 update
+  dMillis=1797072555472 committedMillis=1797072551726 stageDir=/data/app/vmdl930818068.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/09b5834bd8f2842bbc0
+  1bd97409c3886 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 165242731:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797072675027 update
+  dMillis=1797072696569 committedMillis=1797072688400 stageDir=/data/app/vmdl165242731.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=101871502 appPackageNam
+  e=net.biohack.homeboard.debug appIcon=false appLabel=null originatingUri=wf-coordinator://install/d618dd3cf1386975adf8
+  59fd5b721403 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1408270475:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797072802120 update
+  dMillis=1797072808567 committedMillis=1797072804834 stageDir=/data/app/vmdl1408270475.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=14502006 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/a8dab27d12e26e7e1e73
+  4394774dd862 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 775381428:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797075149307 update
+  dMillis=1797075168231 committedMillis=1797075163747 stageDir=/data/app/vmdl775381428.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/cff32ff441c64898dff
+  8b4d208322cfe originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 37325088:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797077328421 update
+  dMillis=1797077336320 committedMillis=1797077330628 stageDir=/data/app/vmdl37325088.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=14522486 appPackageName
+  =org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/f557a5f9dbedabde3b8e
+  1ba95c87b464 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 
+  whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=
+  false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbac
+  kDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1374549066:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797077627683 update
+  dMillis=1797077642931 committedMillis=1797077637477 stageDir=/data/app/vmdl1374549066.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/d10d37fba16cf4ecc81
+  7ef2474f5b077 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 419607907:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797078642642 update
+  dMillis=1797078665228 committedMillis=1797078658003 stageDir=/data/app/vmdl419607907.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=106084804 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/29602b4f309af585969
+  9bf458cd48c25 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  Session 1234857967:
+      userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null installInitiating
+  PackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1797078888712 update
+  dMillis=1797078904567 committedMillis=1797078900834 stageDir=/data/app/vmdl1234857967.tmp stageCid=null 
+      mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=105884016 appPackageNam
+  e=org.worldfoundry.game.clocks appIcon=false appLabel=null originatingUri=wf-coordinator://install/37a55b57b41562d2933
+  4415b2b47e254 originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1
+   whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged
+  =false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollba
+  ckDataPolicy=0 applicationEnabledSettingPersistent=false 
+      mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true mPermissionsManu
+  allyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 mFinalMessage=Session installe
+  d params.isMultiPackage=false params.isStaged=false mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSess
+  ionFailed=false mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null 
+  
+  
+Legacy install sessions:
+  {}
+  
+Gentle update with constraints info:
+  hasPendingIdleJob=false 
+  Num of PendingIdleFutures=0 
+  Num of PendingChecks=0 

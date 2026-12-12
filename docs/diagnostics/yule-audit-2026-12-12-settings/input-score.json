@@ -1,0 +1,52 @@
+{
+  "score": {
+    "version": 1,
+    "timebase": "milliseconds-from-run-start",
+    "events": [
+      {
+        "seq": 1,
+        "t": 14000,
+        "key": "DPAD_CENTER",
+        "edge": "down"
+      },
+      {
+        "seq": 2,
+        "t": 15500,
+        "key": "DPAD_CENTER",
+        "edge": "up"
+      },
+      {
+        "seq": 3,
+        "t": 20000,
+        "key": "DPAD_LEFT",
+        "edge": "down"
+      },
+      {
+        "seq": 4,
+        "t": 20100,
+        "key": "DPAD_LEFT",
+        "edge": "up"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "t": 12000,
+      "label": "scene",
+      "step": 0
+    },
+    {
+      "t": 18000,
+      "label": "settings",
+      "step": 2
+    },
+    {
+      "t": 22000,
+      "label": "settings-navigation",
+      "step": 4
+    }
+  ],
+  "texts": [],
+  "sha256": "af8035935baeedd0b06fe0fd50305bd16ed44776b404a3b41da4b81886d22c04",
+  "bytes": 273
+}

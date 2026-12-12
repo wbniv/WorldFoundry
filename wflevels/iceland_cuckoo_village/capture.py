@@ -8,6 +8,7 @@ and only then takes the screenshot. Run it in the linux-test container under Xvf
     python3 wflevels/iceland_cuckoo_village/capture.py --engine /build/wf-game/src/engine/wf_game OUT 10:08:00 ...
 """
 import argparse
+import datetime
 import json
 import math
 import os
@@ -34,6 +35,13 @@ parser.add_argument('times', nargs='+', metavar='HH:MM:SS[.mmm]')
 parser.add_argument('--still', action='store_true', help='Camera motion: Still')
 parser.add_argument('--houses', type=int, default=L.DEFAULT_HOUSES, help='Houses, 0 to 24')
 parser.add_argument('--lights-off', action='store_true', help='Window lights: Off')
+parser.add_argument('--seasonal-off', action='store_true', help='Seasonal events: Off')
+parser.add_argument('--sky-detail', choices=('full', 'reduced'), default=None,
+                    help='Override sky mesh detail (default: authored setting)')
+parser.add_argument('--time-of-day', choices=('local', 'dawn', 'day', 'dusk', 'night'), default='local',
+                    help='preview sky and lighting; the clock stays at the supplied time')
+parser.add_argument('--date', type=datetime.date.fromisoformat, default=datetime.date.today(),
+                    help='device-local calendar date YYYY-MM-DD (default: today)')
 parser.add_argument('--numerals', choices=N.STYLES, default=N.STYLES[N.DEFAULT], help='Numerals: the dial labels')
 parser.add_argument('--size', default='1280x720', help='window WIDTHxHEIGHT (cast1 runs 1920x1080)')
 parser.add_argument('--tag', default='', help='suffix for the file names')
@@ -47,7 +55,11 @@ indices = json.loads((HERE / 'actor-map.json').read_text())['indices']
 properties = [f'--property={L.SETTINGS_TYPE}.Camera motion={1 if args.still else 0}',
               f'--property={L.SETTINGS_TYPE}.Window lights={0 if args.lights_off else 1}',
               f'--property={L.SETTINGS_TYPE}.Houses={args.houses}',
+              f'--property={L.SETTINGS_TYPE}.Seasonal events={0 if args.seasonal_off else 1}',
+              f'--property={L.SETTINGS_TYPE}.Time of day={("local", "dawn", "day", "dusk", "night").index(args.time_of_day)}',
               f'--property={L.SETTINGS_TYPE}.Numerals={N.STYLES.index(args.numerals)}']
+if args.sky_detail is not None:
+    properties.append(f'--property={L.SETTINGS_TYPE}.Sky detail={int(args.sky_detail == "reduced")}')
 width, height = (int(v) for v in args.size.split('x'))
 DIAL_RINGS = [c for style in N.STYLES for c in L.DIAL_CELLS[style]]
 # what the frame must show before it is taken: the camera, every lad and prop, the puffin and the hatch
@@ -57,10 +69,14 @@ for i, stamp in enumerate(args.times):
     hh, mm, ss = stamp.split(':')
     hour, minute, second = int(hh), int(mm), float(ss)
     want, cells = tl.frame(hour, minute, second, still=int(args.still), lights=0 if args.lights_off else 1,
-                           houses=args.houses, numerals=N.STYLES.index(args.numerals))
+                           houses=args.houses, numerals=N.STYLES.index(args.numerals),
+                           wall_day=(args.date - datetime.date(2000, 1, 1)).days,
+                           sky_detail=1 if args.sky_detail is None else int(args.sky_detail == 'reduced'),
+                           time_of_day=('local', 'dawn', 'day', 'dusk', 'night').index(args.time_of_day),
+                           seasonal_events=0 if args.seasonal_off else 1)
     path = args.out / (stamp.replace(':', '-') + ('-still' if args.still else '') + args.tag + '.png')
     port = args.port + i
-    env = dict(os.environ, WF_WALL_CLOCK=stamp + '@0', WF_REST_PORT='0')
+    env = dict(os.environ, WF_WALL_CLOCK=f'{args.date.isoformat()}T{stamp}@0', WF_REST_PORT='0')
     cmd = [str(args.engine.resolve()), '-L' + str(ROOT / 'wflevels/iceland_cuckoo_village-standalone.iff'),
            '-rate20', f'-width={width}', f'-height={height}', '--no-fps',
            '--vram-width=4096', '--vram-height=2048',
@@ -73,7 +89,10 @@ for i, stamp in enumerate(args.times):
             try:
                 watches = [(indices[name], AXES[a]) for name in CHECKED for a in 'xyz']
                 watches += [(indices['Director'], L.HOUSE_CELL0 + j) for j in range(L.MAX_HOUSES)]
+                watches += [(indices['Director'], L.LIT_CELL0 + j) for j in range(L.MAX_HOUSES)]
                 watches += [(indices['Director'], c) for c in DIAL_RINGS]
+                watches += [(indices['Director'], c) for c in L.SKY_CELLS + L.LOW_SKY_CELLS]
+                watches.append((indices['Director'], L.YULE_SHOE_CELL))
                 for idx, mbx in watches + [(indices['Player'], TIME)]:
                     client.watch(idx, mbx)
 
@@ -89,8 +108,12 @@ for i, stamp in enumerate(args.times):
                                 worst = max(worst, abs(values[indices[name], AXES[a]] - ref))
                     for j in range(L.MAX_HOUSES):
                         worst = max(worst, abs(values[indices['Director'], L.HOUSE_CELL0 + j] - cells[L.HOUSE_CELL0 + j]))
+                        worst = max(worst, abs(values[indices['Director'], L.LIT_CELL0 + j] - cells[L.LIT_CELL0 + j]))
                     for c in DIAL_RINGS:                    # the Numerals style's ring for this half of the day, alone
                         worst = max(worst, abs(values[indices['Director'], c] - cells[c]))
+                    for c in L.SKY_CELLS + L.LOW_SKY_CELLS:
+                        worst = max(worst, abs(values[indices['Director'], c] - cells[c]))
+                    worst = max(worst, abs(values[indices['Director'], L.YULE_SHOE_CELL] - cells[L.YULE_SHOE_CELL]))
                     return worst
 
                 def settled(_):
@@ -116,5 +139,5 @@ for i, stamp in enumerate(args.times):
     if max(high - low for low, high in extrema) < 30:
         raise RuntimeError(f'Frame at {stamp} has no visible scene: {extrema}')
     print(f'{path}  engine vs timeline.py: {worst * 1000:.1f} mm worst over camera, 13 lads, 13 props, puffin, houses, '
-          f'dial rings ({args.numerals})',
+          f'dial rings ({args.numerals}), seasonal shoe',
           flush=True)
