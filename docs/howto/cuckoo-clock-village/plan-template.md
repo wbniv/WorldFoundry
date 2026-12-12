@@ -35,7 +35,8 @@ must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the p
 - **Dial at least 10 % of picture height** from the held performance view, nothing standing in front of dial, hatch or
   parade.
 - Held performance view, Journey keyframes, and a separate path for the touring camera.
-- About 24 house sites in placement order (the Houses setting). Organically scattered by default; some places are
+- At least about 24 house sites in placement order, and as many more as the place calls for; there is no cap of
+  24 (the Houses setting). Organically scattered by default; some places are
   properly laid out in rows (an arcaded street, a canal frontage), and then the plan says why and passes
   `rows_max=None` to the layout checks.
 
@@ -67,7 +68,7 @@ life. Which effects are optional settings and why.
 
 ## Settings
 
-A table of every Level Settings field: name, default, range, purpose. Include **Houses** (0–24), Camera, Time of
+A table of every Level Settings field: name, default, range, purpose. Include **Houses** (0 to the number of sites designed; no fixed cap), Camera, Time of
 day, Parade, any density or effect switches, and **Seasonal events** (On by default), with the candidate events for
 this place: date window, source, and "candidate, unverified" until checked. Sound stays off until original or
 licensed audio exists. A mockup replica of the real Level Settings form shows them (never page widgets).

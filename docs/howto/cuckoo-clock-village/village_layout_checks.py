@@ -17,16 +17,16 @@ def dial_fraction(eye, dial_xyz, dial_r):
     return 2 * dial_r / (2 * d * math.tan(math.radians(VERT_FOV_DEG / 2)))
 
 
-def house_problems(houses, footprint, keep_out, rows_max=2, band=0.6, overlap_k=0.82, want=24):
+def house_problems(houses, footprint, keep_out, rows_max=2, band=0.6, overlap_k=0.82, min_sites=24):
     """Problems with a list of house sites. `keep_out` is a list of (x0, y0, x1, y1) rectangles no house may touch (the
-    clock building, the bank, the procession lane, the water). Standard: about 24 sites, none overlapping or inside a
+    clock building, the bank, the procession lane, the water). Standard: at least about 24 sites and no upper limit (Will, 2026-12-12), none overlapping or inside a
     keep-out, and by default scattered organically (no more than `rows_max` sites in one row). Some places are properly
     laid out in rows (an arcaded street, terraced houses along a canal): such a plan passes `rows_max=None` to switch
     the row check off, and says in the plan why the place calls for rows (Will, 2026-12-12)."""
     bad = []
     fx0, fy0, fx1, fy1 = footprint
-    if len(houses) != want:
-        bad.append(f'{len(houses)} house sites, want {want}')
+    if len(houses) < min_sites:
+        bad.append(f'{len(houses)} house sites, want at least {min_sites}')
     for i, (cx, cy, w, d, h, rot, kind) in enumerate(houses, 1):
         r = math.hypot(w, d) / 2
         if not (fx0 + r * 0.6 < cx < fx1 - r * 0.6 and fy0 < cy < fy1):
