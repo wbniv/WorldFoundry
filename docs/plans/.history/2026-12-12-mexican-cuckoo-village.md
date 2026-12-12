@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3d4521c95) | Marigold Plaza plan: flag lessons, VRAM budget wording, lessons reused, implementation phases |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/1aebd2c9f) | Marigold Plaza plan: HOWTO template, grey-box views, Codex texture maps |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+3d4521c95	author	Will Norris
+3d4521c95	added	100
+3d4521c95	deleted	11
+3d4521c95	files	1
+3d4521c95	body	Papel picado section built on the prayer-flag spike, the jitter and texture plan and the Gompa texture review; the perm page is the largest that fits on cast1, 2048 x 2048 only the start, with a page-size table and an open question; a Lessons reused table per the template; eight implementation phases with gates, tiers, cast1 measurements and a flowchart.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 1aebd2c9f	author	Will Norris
 1aebd2c9f	added	275
 1aebd2c9f	deleted	191
