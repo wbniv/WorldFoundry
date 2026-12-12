@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7c3d9141c) | TODO: Aquarium phone settings done; cast1 shows saved Population taking effect |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/4e94caa7a) | Aquarium tank settings: seven tanks place their holder; Speed and Population run |
 | [2026-12-11](https://github.com/wbniv/WorldFoundry/commit/77dd7e3ae) | Aquarium tank settings: plan and Step 0 (which fields can be wired) |
 
 <!--history-meta v1
+7c3d9141c	author	Will Norris
+7c3d9141c	added	16
+7c3d9141c	deleted	1
+7c3d9141c	files	1
+7c3d9141c	body	Tiger Barbs Population 10 and Blue Shrimp Population 5, written through\nscreensaver-setting-set (Aquarium Dream selected for 56 s, then Clocks\nagain), each started by the LEVEL extra: about 10 barbs (default 49) and\nabout 5 shrimp (default 23) at 38 s, no crash. Plan step 6 records the\njobs; the launcher item's Aquarium LEVEL-start gap is closed too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 4e94caa7a	author	Will Norris
 4e94caa7a	added	68
 4e94caa7a	deleted	1

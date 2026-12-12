@@ -159,6 +159,30 @@ The visible surface is the engine's generic hold-A form, which lists a holder's 
     J-b9b709593f75  check aquarium_blue_shrimp, 45 s        about 5 shrimp at 38 s (default: about 23)
     logcat: no FATAL, SIGSEGV or SIGABRT in either check
     restore: J-0ebccd96a1bb select Aquarium, J-eac5e902060e barbs 49, J-2d44a31bb9b9 shrimp 23, J-572e8def342f select Clocks
+             (all four completed; readback barbs 49, shrimp 23)
     ```
 
     Evidence in `build/coordinator-artifacts/`: `cast1-phonesettings-tigerbarbs-pop10-38s.png`, `cast1-phonesettings-blueshrimp-pop5-38s.png` (against `cast1-tanksettings-tigerbarbs-38s.png` and `cast1-tanksettings-blueshrimp-38s.png` at the defaults), both logcats, the Tiger Barbs `wf.log`, and `cast1-phonesettings-barbs-pop10-setting.json` (the provider's readback). **PASS** for the saved-setting path; the hold-OK form was not opened on the device.
+
+### Checklist
+
+Filled in 2026‑12‑12, from the shared plan template's checklist.
+
+- [x] ~~**Steps recorded.**~~ Steps 1 to 5 have raw output and PASS. Step 6 is PASS for the saved-setting path, but the hold-OK form was not opened (see **Not verified**).
+- [x] ~~**Tests.**~~ Step 2 in the linux-test container: 50 passed. The phone-asset tests were rerun 2026‑12‑12 in the container (`test_level_settings_registry.py`, `test_jellyfish_settings.py`, `test_global_level_settings.py`, `test_sea_stars_settings.py`): `2 failed, 179 passed in 77.42s`. Both failures are baseline failures (next line). `LevelOverridesTest.java` ran in the APK build.
+- [x] ~~**Regression guard.**~~ n/a: this adds a feature and fixes no reported bug. The coordinator limit found on the way has a TODO item with its own regression test (next to last line).
+- [x] ~~**Baseline failures.**~~ Six failures in the related suites also fail at the base commit (step 2): Balcony's "Off|On", the audit fixture's Mipmapping, and four that need the generated screensaver levels. Today's two (`test_the_audit_finds_the_field_in_a_built_level_and_reports_its_absence` and `test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons`) are among them.
+- [x] ~~**Generated files fresh.**~~ `python3 scripts/gen-aquarium-settings-assets.py --check` exits 0 (2026‑12‑12). The level drift without our change is recorded in step 5 and filed as "The committed Clocks levels no longer match what their sources build".
+- [x] ~~**Real target.**~~ cast1 ran APK `bf9f64e8…`, installed by J‑d14c8d4278ef without selecting its Dream. The saved settings were written through the coordinator, and both tanks were started with the `LEVEL` extra (J‑ae3cf517323b and J‑b9b709593f75).
+- [x] ~~**Before and after evidence.**~~ The screenshots are in `build/coordinator-artifacts/`, taken at 38&nbsp;s with defaults (`cast1-tanksettings-*-38s.png`) and with the saved values (`cast1-phonesettings-*-38s.png`). The desktop comparison is in step 4 (`population-compare.png`).
+- [x] ~~**Shared state restored.**~~ Readback shows Tiger Barbs 49 and Blue Shrimp 23 (`cast1-phonesettings-restore-setting.json`). `cast1-phonesettings-screensaver-after.json` shows the Clocks Dream selected, `activate_on_sleep` 1 and `stay_on_while_plugged_in` 0, never 3. Aquarium was the selected Dream for 56&nbsp;s while the values were written, and again while they were restored.
+- [x] ~~**Docs.**~~ The HOWTO's settings table ([combine levels, chooser and screensaver launch](../howto/combine-levels-chooser-and-screensaver-launch.md)) lists each tank's holder and fields (`be3749333`).
+- [x] ~~**TODO.**~~ "Phone settings assets for the levels that have a type" is in Done with this plan's link, and the launcher-shell item's Aquarium `LEVEL` extra is struck through (`7c3d9141c`). The coordinator item "`screensaver-setting-set` can write only the selected Dream's settings" is in `~/chromecast-coordinator/TODO.md`.
+- [x] ~~**Commits.**~~ `4e94caa7a`, `629791fbe`, `be3749333` and `7c3d9141c` are pushed to `2026-new-level`. Files with other people's changes were committed with the blob method, after checking `git diff --cached`.
+- [ ] **Cleanup.** The agent worktree and its local branch are removed. `origin/aquarium-tank-settings` (`42f43e40c`, superseded WIP) is still there, waiting for Will's approval to delete it.
+
+**Not verified:**
+
+- **The hold-OK form on the device.** Holding OK for a second has not been checked to open the form, and no value has been entered through the form; a check on cast1 with remote input would cover both.
+- **An override line in `wf.log`.** None appears for Population. The values were judged by counting fish against the default screenshots. A log line written when an override is read would make that check mechanical.
+- **Population at its maximum on the device.** This was checked only on the desktop (step 4).
