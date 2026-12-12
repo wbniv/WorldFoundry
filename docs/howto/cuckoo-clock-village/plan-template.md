@@ -82,9 +82,10 @@ without this section.
    props, effects, the dial and hands, hatch, the animal, each performer, ground, hillside, skydome), its triangle
    estimate, and the texture page it uses.
 2. **Texture pages.** A table: page name, size, tiles or not, UV layout grid, palette, which models use it.
-   Palette comes from the concept art. State the perm page size chosen: 2048 × 2048 (16 MiB, cast1's measured
-   budget) is a default, not a cap, and textile-rs can grow it to 4096 × 4096. Say what a bigger page would buy and
-   cost, and that it needs measuring on cast1 (HOWTO, "Assets and care").
+   Palette comes from the concept art. State the perm page size chosen: 2048 × 2048 (16 MiB) is a default policy, not a cap, and textile-rs can grow it to
+   4096 × 4096. The level is the only thing running, so use all the VRAM that still fits on cast1: say what a bigger
+   page would buy and cost, and how the largest page that fits will be found by measurement (HOWTO, "Assets and
+   care").
 3. **Generated.** Codex's image generator renders every page from prompts that Claude writes (never painted by hand
    or procedurally). Prompts live in `wflevels/<id>/textures/prompts/`, the full-resolution PNGs in
    `wflevels/<id>/textures/src/`, and `PROVENANCE.md` records tool, date and prompt. Each result is checked by eye;
