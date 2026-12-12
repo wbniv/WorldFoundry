@@ -1,5 +1,7 @@
 # cast1: the largest perm page, 2026‑12‑12
 
+**Result:** every perm page up to the engine's 8192 × 8192 limit held in Cloudgate Gompa for 600 s on cast1 (128 MiB in `GL_RGB5_A1`, 29 fps, no kill). Will accepted a per-level art budget of 64 MiB of perm page, half that ceiling, on 2026‑12‑12; the engine defaults are unchanged.
+
 Evidence for [cast1: the largest perm texture page a Clocks level can hold](../../plans/2026-12-12-cast1-largest-perm-page.md). Device: cast1 (chromecast-test-01, Chromecast HD, Android 14, Mali‑G31, MemTotal 1,431,172 kB).
 
 ## Probe (WF Native Tests app)

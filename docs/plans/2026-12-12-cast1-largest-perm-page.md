@@ -87,7 +87,11 @@ Profile jobs on the test packs (APKs and how they were made: [diagnostics README
 - **The cost is elsewhere.** Load time goes from 8.5 s to 12.1 s at 64 MiB and to 23.5 s at 128 MiB (the page is read from the stored `cd.iff` and uploaded in strips). From 64 MiB up, about 30 MB of the app's native heap sat in zram swap at the end of the run (SWAP PSS), the kernel making room. And the page is stored raw in the pack: 8192 × 8192 at 16 bits is 128 MiB of APK per level, on a TV that had 929 MB of free storage at the start.
 - **The largest that holds is 8192 × 8192**, which is also the engine's own perm-page limit (`--vram-perm-*` 8192). Nothing larger can be tried without an engine change: 16383 × 8192 is over that limit (the probe skipped it at its memory floor as well). An 8192 × 8192 page in `GL_RGBA8` (256 MiB, a level without `COMPACT_BINARY_ALPHA`) was uploaded by the probe for a moment but not held in a level; it is not proven.
 
-## Proposed policy (for Will)
+## Policy
+
+**Decided, 2026‑12‑12:** Will accepted the 64 MiB per-level art budget ("accept the 64 MiB budget"). The engine's defaults and the Dream host's arguments are not changed.
+
+### As proposed
 
 What changes is the **per-level art budget and the docs' wording**. The engine's defaults stay as they are: `--vram-perm-width/height` 8192 × 8192 held on cast1 for 10 minutes in a real level, so the measurements do not show that limit to be unsafe.
 
