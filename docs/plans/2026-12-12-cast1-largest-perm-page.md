@@ -51,4 +51,22 @@ A size that holds in isolation is not the policy. The margin is set from the rea
 
 ## Results
 
-(Filled in from the runs; numbers in [`docs/diagnostics/2026-12-12-cast1-largest-perm-page/`](../diagnostics/2026-12-12-cast1-largest-perm-page/).)
+Numbers and evidence: [`docs/diagnostics/2026-12-12-cast1-largest-perm-page/`](../diagnostics/2026-12-12-cast1-largest-perm-page/).
+
+### The probe, 2026‑12‑12 (job J‑774b780340eb)
+
+APK `wf-native-tests-481faa02addf6ac3.apk` (sha256 `481faa02…`), built in the linux-test container at the probe commit, armeabi‑v7a on cast1. `MemAvailable` at the start was 447,408 kB (MemTotal 1,431,172 kB); `GL_MAX_TEXTURE_SIZE` 16383 again.
+
+| Page | `GL_RGB5_A1` | `GL_RGBA8` |
+|---|---|---|
+| 2048 × 4096 | 16 MiB, `GL_NO_ERROR`, held 5 s | 32 MiB, `GL_NO_ERROR`, held 5 s |
+| 3072 × 3072 | 18 MiB, `GL_NO_ERROR`, held | 36 MiB, `GL_NO_ERROR`, held |
+| 4096 × 2048 | 16 MiB, `GL_NO_ERROR`, held | 32 MiB, `GL_NO_ERROR`, held |
+| 4096 × 4096 | 32 MiB, `GL_NO_ERROR`, held | 64 MiB, `GL_NO_ERROR`, held |
+| 8192 × 4096 | 64 MiB, `GL_NO_ERROR`, held | 128 MiB, `GL_NO_ERROR`, held; `MemAvailable` 424,228 → 366,852 kB |
+| 8192 × 8192 | 128 MiB: skipped by the floor rule (366 MB available) | 256 MiB: skipped; the `single:` pass at the end uploaded, sampled and freed it with `GL_NO_ERROR` |
+| 16383 × 8192 | skipped by the floor rule | skipped by the floor rule |
+
+- **The driver never refused a page.** No GL error at any size tried, in either format; the largest page uploaded and sampled is 8192 × 8192 RGBA8 (256 MiB), the same as on 2026‑12‑04.
+- **`MemAvailable` is not a texture meter.** It moved by less than the page in most rows, and in some it rose, because the kernel reclaims page cache and lmkd trims cached apps as the process grows. Nine 32 MiB pages held at once (`stack:`, 288 MiB) lowered it only from 365,736 to 280,320 kB before the floor rule stopped the pass. A single-page reading from inside the process therefore cannot set the budget; the real level's `GL mtrack` and the sustained runs do.
+- **smaps PSS does not see texture memory** (it stayed at about 23.6 MB throughout), as on 2026‑12‑04.

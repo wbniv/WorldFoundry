@@ -1,0 +1,51 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 387865066 Realtime: 387865066
+
+** MEMINFO in pid 9329 [org.worldfoundry.game.clocks] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap     5961     5944        0    30410     6240    97128    96372      755
+  Dalvik Heap       11        0        0      528      136     4296     2148     2148
+ Dalvik Other       19        0        0      405      368                           
+        Stack      116      116        0      412      120                           
+       Ashmem       28        0        0        0       56                           
+    Other dev        8        0        8        0      196                           
+     .so mmap     1796       92      648      202    12452                           
+    .jar mmap      539        0        0        0     5864                           
+    .apk mmap     3111        0     3100        0     3172                           
+    .ttf mmap       32        0       32        0       32                           
+    .dex mmap       91        0       84        4      212                           
+    .oat mmap      184        0        0        0     3224                           
+    .art mmap      386        0        0      825     5684                           
+   Other mmap       23        4        0        4      668                           
+    GL mtrack   139704   139704        0        0   139704                           
+      Unknown      214      212        0      618      244                           
+        TOTAL   185631   146072     3872    33408   178372   101424    98520     2903
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:        0                           5820
+         Native Heap:     5944                           6240
+                Code:     3956                          24964
+               Stack:      116                            120
+            Graphics:   139704                         139704
+       Private Other:      224
+              System:    35687
+             Unknown:                                    1524
+ 
+           TOTAL PSS:   185631            TOTAL RSS:   178372       TOTAL SWAP PSS:    33408
+ 
+ Objects
+               Views:        6         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       20        AssetManagers:        0
+       Local Binders:       10        Proxy Binders:       33
+       Parcel memory:        5         Parcel count:       21
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
