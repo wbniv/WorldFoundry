@@ -1,0 +1,137 @@
+# Day, night and the sky
+
+A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md). It is the standard for the day-night cycle and the skydome: the daylight and warmth recipe, the shared sky builder, lights and window lights that follow the clock, prelit materials at night, a painted dusk, and a preview override. Its attached resources are in [`day-night-and-sky/`](day-night-and-sky/) ([README](day-night-and-sky/README.md)); a plan copies or imports them rather than linking to older plans.
+
+**Use it when** building any village: day, dusk, night and dawn and a skydome are HOWTO standards.
+
+## The standard
+
+1. **Day, dusk, night and dawn on local time:** daylight rises over 05:30 to 06:30 and falls over 17:30 to 18:30. These are authored clock times, not the place's real sunrise and sunset; a plan says so.
+2. **One envelope drives everything:** sky, lights, windows, lamps, any daylight-gated life. It is a pure function of the local second of the day ([`daylight`](day-night-and-sky/day_night.py)), so a start mid-dusk, a jump either way, midnight and a resume are right at once.
+3. **A skydome that says where the village is,** built by the shared sky builder from one daylight panorama: no other buildings or villages, no mirroring or seams, no black gaps, never competing with the dial, surrounding every camera position inside the far clip without touching the village.
+4. **Draw only the domes a moment needs:** the night dome alone at night, the day dome alone by day, all three only while dawn or dusk crossfades them ([`sky`](day-night-and-sky/day_night.py)).
+5. **Lights follow the clock** through the light actors' colour mailboxes; **windows, lamps, flames and the dial face are prelit** so they keep their colour at night.
+6. **Windows come on with a fixed stagger,** never random and never per frame, and follow the Houses count and the Window lights setting.
+7. **The dial and the performers stay readable at night.**
+8. **The sky's texture pages and memory are counted** in the village's budget.
+
+## The recipe
+
+```mermaid
+flowchart LR
+    W["local clock:<br/>sod = hour×3600 + minute×60 + second"] --> D["daylight d =<br/>sm((sod−05:30)/1 h) × (1 − sm((sod−17:30)/1 h))"]
+    D --> K["warmth w = 4 d (1 − d)"]
+    D --> L["Sun, Ambient RGB<br/>mailboxes 3048-3050:<br/>night + d × (day − night) + w × glow"]
+    K --> L
+    D --> S["day dome opacity 3051 = d<br/>twilight dome 3051 = 0.45 w"]
+    K --> S
+    D --> V["dome cells: night if d < .999,<br/>day if d > .001, twilight if w > .005"]
+    K --> V
+    W --> Win["windows: fixed stagger after 17:30,<br/>off after 05:30"]
+```
+
+| Written every frame | Night | Full day | Warmth adds |
+|---|---|---|---|
+| Day dome opacity (mailbox 3051) | 0 | 1 | none |
+| Twilight dome opacity (3051) | 0 | none | 0.45 (Gompa 0.85, with its painted dusk) |
+| Sun colour (3048 to 3050) | 0.20, 0.24, 0.36 | 0.78, 0.76, 0.69 | 0.14, 0.04, 0 (Gompa, Lantern Bridge: 0.14, 0.05, 0) |
+| Ambient colour (3048 to 3050) | 0.28, 0.31, 0.42 (Gompa, Lantern Bridge: 0.30, 0.32, 0.42) | 0.64, 0.63, 0.62 (0.62, 0.62, 0.60) | 0.04, 0.01, 0 (0.05, 0.02, 0) |
+
+Two tables are in use, the Dutch village's (also Yule Lads' Cove) and Cloudgate Gompa's (also Lantern Bridge); a test pins each to its levels. Tune per village by eye in the engine, in motion, not in stills.
+
+![The worked example: daylight, warmth, the Sun's colour and the domes drawn over 24 hours, then the Dutch panorama's day, twilight and night layers](day-night-and-sky/example-day-night.png)
+
+The [worked example](day-night-and-sky/example_day_night.py), from the module and the Dutch village's panorama (resized with Pillow, so the strips illustrate the tints rather than reproduce the cooked pages).
+
+**Dawn and dusk look the same.** Daylight and warmth are symmetrical, so 06:10 and 17:50 give the same light and the same sky. A village that wants a different dawn needs something more (a separate dawn painting, a direction-dependent cue); none has built one.
+
+**The engine side, from the source.** `LIGHT_RED`, `LIGHT_GREEN`, `LIGHT_BLUE` (3048 to 3050) and `MATERIAL_OPACITY` (3051) are per-actor mailboxes ([mailbox.inc](../../../wfsource/source/mailbox/mailbox.inc)); the director writes them with `write-actor-mailbox`. `MATERIAL_OPACITY` sets the actor's first material's opacity, clamped to 0 … 1 and rounded to 1/255, and re-bakes the primitive list only when the rounded value changes ([actor.cc](../../../wfsource/source/game/actor.cc), [rendobj3.cc](../../../wfsource/source/gfx/rendobj3.cc) `SetMaterialOpacity`). The builder authors the day and twilight layers at `wf_opacity` 0.999 so they start translucent; whether a material authored opaque can be faded this way has **not been checked**. [level-building.md](../../level-building.md) does not yet describe these four mailboxes; this page and the source are the reference. Every level still needs both a Directional and an Ambient light ([level-building.md, "Lighting"](../../level-building.md#lighting--every-level-needs-directional-and-ambient)): with no Ambient light, faces that do not face a directional light render black.
+
+## The skydome
+
+```mermaid
+flowchart LR
+    P["daylight panorama<br/>about 3:1, horizon at horizon_v"] --> R["resize 1024 × 256,<br/>seamless (48 columns),<br/>flat nadir"]
+    Dk["optional painted dusk<br/>(same composition)"] --> R2["same steps"]
+    R --> Day["Day layer<br/>1024 × 256, scale .997,<br/>wf_opacity .999"]
+    R --> Ni["Night layer: × 0.14, 0.20, 0.36<br/>1024 × 256, scale 1, opaque"]
+    R --> Wa["Twilight: × .95, .60, .38 + .06, .015, 0<br/>512 × 256, scale .994, wf_opacity .999"]
+    R2 -.->|"replaces the tint"| Wa
+    Day --> M["one dome mesh, 64 × 24,<br/>faces turned inwards, wf_prelit,<br/>Moves Between Rooms"]
+    Ni --> M
+    Wa --> M
+```
+
+**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
+
+| Village | radius | centre_z | height | horizon_v | Panorama |
+|---|---|---|---|---|---|
+| Dutch | 30 | 4 | 20 | 0.83 | painted (Codex) |
+| Yule Lads' Cove | 37 | 3.5 | 26 | 0.62 | procedural, NumPy with a fixed seed (`paint_sky.py`) |
+| Lantern Bridge | 34 | 3.5 | 24 | 0.80 | painted |
+| Cloudgate Gompa | 88 | 10 | 60 | 0.55 (a cloud sea in the lower half) | painted day and a separately painted dusk |
+
+### Recipe
+
+1. **Paint one daylight panorama**, about 3:1 (the HOWTO's 2172 × 724), with no buildings, people, animals, vehicles or text, and plain ground along the bottom (or a deliberate lower half, such as Gompa's cloud sea). Save it as `<name>-panorama-source.png` in the level directory. Codex paints it; a procedural painter is fine if it is seeded and in the repository.
+2. **Note its horizon** as a fraction from the top (`horizon_v`). The dome maps the horizon ring to that row and clamps v to 0.02 … 0.95, so the zenith and nadir take the panorama's top and bottom rows ([`dome`](day-night-and-sky/day_night.py)).
+3. **Size the dome** so every camera point stays inside the innermost (twilight, scale 0.994) layer with margin ([`encloses`](day-night-and-sky/day_night.py)), and the dome stays inside the far clip and the room.
+4. **Call the builder** with three free visibility cells.
+5. **Make room for the textures:** the three layers are 1024 × 256, 1024 × 256 and 512 × 256. The Dutch village's `textile.flags` gives a 2048 × 1024 page and a 1024 × 1024 permanent page, and its desktop capture passes `--vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 --vram-perm-width=1024 --vram-perm-height=1024`; the HOWTO asks for a 48 MB `ROOM` in the standalone wrapper. Count the pages in the budget.
+6. **Drive it from the director** ([the recipe](#the-recipe)); [`sky_forth`](day-night-and-sky/day_night.py) generates the Dutch village's Forth, which a test pins to that level's output.
+7. **Check the real engine** at 06:00, 12:00, 18:00 and 23:00, and along the whole camera route at each.
+
+### A painted dusk
+
+Tinting cannot make alpenglow (pink peaks under a darkening sky), so Cloudgate Gompa passes `dusk_source`, a second painting of the same composition, for the twilight layer, at twilight opacity 0.85. Its plan records that the painted dusk has the same horizon and scale but **different peaks**, so the crossfade reads as a dissolve between two skies, not a relight: ask Codex to repaint the day panorama itself, given as the reference, and name exactly what to keep. The dusk painting is used at both dawn and dusk.
+
+### Nadir flattening
+
+The builder always fades the bottom 40 rows of each layer (in Blender's bottom-up order) to the mean of the lowest 20, so the dome's nadir shows one ground colour instead of radial streaks. A village whose lower half is scenery (Gompa's cloud sea) loses the texture there; making the flattening optional was planned for Gompa but **not built**: a gap.
+
+## Lights, windows and night materials
+
+- **Prelit** (`wf_prelit`): the sky layers, windows, lamps, candle flames, a dial face that glows at night. Prelit materials ignore the scene's lights, so they keep their colour when the Sun and Ambient dim. Everything else is lit and follows the light table.
+- **Lit windows** are separate actors on their own cells (or a UV swap on one mesh, as Marigold Plaza plans), shown when the house is shown, Window lights is on, and the clock is past the window's stagger. Yule Lads' Cove: window *i* comes on at 17:30 + (5*i* mod 8) × 7.5 min and goes off at 05:30 plus the same ([`window_lit`](day-night-and-sky/day_night.py)); the lane's lamps come on at 17:20 and go off at 05:45.
+- **Flames** flicker as a pure function of the clock (the German village's Option A: two shapes swapped by visibility at 2.3 and 3.7 revolutions a second), and follow the dusk blend and Window lights.
+- **Daylight-gated life** (Gompa's villagers set out only while daylight is above 0.3) reads the same envelope.
+- **Never a veil over lit details:** a large translucent box darkens what is behind it, including windows; use the light mailboxes instead.
+
+## Settings
+
+| Setting | Type | Default | What it does | Status |
+|---|---|---|---|---|
+| **Window lights** | live checkbox | On | Hides lit windows, lamps and flame glow; the sky and lights still change | Standard |
+| **Time of day** | live radio | follow the clock | A preview override of the light only, never the hands or the show: Marigold Plaza plans Local clock / Dawn / Day / Dusk / Night; the Advent level ships Dusk / Follow the clock / Day / Night, with Dusk at daylight 0.5 ([`override_daylight`](day-night-and-sky/day_night.py)) | Optional; the one departure from T1, said in the plan |
+
+With the shared recipe, a Dawn and a Dusk option give the same picture ([above](#the-recipe)).
+
+## Verification
+
+1. **Plain-Python tests** (the Linux container): the envelope at 05:29, 05:30, 06:00, 06:30, 17:29, 17:30, 18:00, 18:30 and midnight; the light table's ends; the dome cells by day, at dusk and at night; each window's stagger; enclosure of the camera route. [`test_day_night.py`](day-night-and-sky/test_day_night.py) is the pattern.
+2. **The VM test:** the director against `timeline.py` at those times and after jumps both ways.
+3. **Captures** (desktop engine under Xvfb, `WF_WALL_CLOCK`): 06:00, 12:00, 18:00, 23:00 in the front view and along the whole route; a start inside each crossfade; jumps forward and back; Window lights off; the dial at night.
+4. **Cost on cast1:** the crossfade (three domes) against day (one), A/B/A, sustained.
+
+## Pitfalls
+
+- **Three stacked full-screen domes drawn all the time** cost Lantern Bridge 6 to 7 fps on cast1 (the Dutch director's comment); draw only the layers a moment needs.
+- **Faint triangle-edge lines** show through the translucent dome layers during the crossfades, visible at 1:1, more with high-contrast clouds (Yule Lads' Cove; fainter in Lantern Bridge). By day and by night (one layer) there are none. Not fixed; it comes from the shared builder's translucent layers.
+- **A dome too small** for the Journey: a camera outside the twilight layer sees through it. Check every route point.
+- **Unlit windows that darken at night**: give them a prelit material.
+- **A separately painted dusk that does not match** the day panorama's skyline dissolves rather than relights.
+- **A lazy Blender image saves nothing**: the builder calls `image.scale` to load the pixels before saving (the Dutch generator notes the same for its atlas).
+- **Phase from seconds since midnight** loses float precision for anything that cycles; the envelope itself is fine at second resolution.
+
+## Open items
+
+- Make nadir flattening optional in the builder (Gompa's cloud sea).
+- Move the German village to the shared builder.
+- The triangle-edge lines during crossfades.
+- A distinct dawn, if a village wants one.
+- Describe mailboxes 3048 to 3051 in [level-building.md](../../level-building.md).
+- The Advent level depends on the builder's private helpers; a public API for a single-layer sky would remove that.
+
+---
+
+Provenance: the HOWTO's "World and light", "Day and night recipe" and "Building a skydome"; the German day-night plan (`docs/plans/2026-11-24-german-cuckoo-village-day-night.md`) and the German village's `daynight.py`; the shared builder `wflevels/clock_common/sky_dome.py` and its users (the Dutch village's `generate.py`, `director.py` and `capture.py`, Yule Lads' Cove's `generate.py`, `paint_sky.py`, `layout.py`, `timeline.py` and README, Lantern Bridge's and Cloudgate Gompa's `generate.py`, `layout.py` and `timeline.py`, the Advent level's generator and `forth.py`); the sky sections of the Cloudgate Gompa plan (`docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md`) and the Yule Lads' Cove plan (`docs/plans/2026-12-02-icelandic-cuckoo-village.md`); the engine's `mailbox.inc`.

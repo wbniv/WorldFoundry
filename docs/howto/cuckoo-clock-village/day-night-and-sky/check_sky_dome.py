@@ -1,0 +1,49 @@
+"""Check that day_night.py's copies of the sky builder's steps equal wflevels/clock_common/sky_dome.py's own.
+
+Runs inside Blender (sky_dome imports bpy), in the Blender container:
+
+    WF_CONTAINER_IMAGE=blender scripts/in-linux-container.sh \
+        blender --background --factory-startup --python docs/howto/cuckoo-clock-village/day-night-and-sky/check_sky_dome.py
+
+Prints "sky_dome copies agree" and exits 0, or raises.
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / 'wflevels/clock_common'))
+
+import numpy as np  # noqa: E402
+
+import day_night as DNS  # noqa: E402
+import sky_dome  # noqa: E402
+
+assert (sky_dome.SEGMENTS, sky_dome.RINGS, sky_dome.SEAM) == (DNS.SEGMENTS, DNS.RINGS, DNS.SEAM)
+px = np.random.default_rng(7).random((256, 1024, 4)).astype(np.float32)
+assert np.array_equal(sky_dome._seamless(px), DNS.seamless(px))
+assert np.array_equal(sky_dome._flat_nadir(px), DNS.flat_nadir(px))
+
+src = (ROOT / 'wflevels/clock_common/sky_dome.py').read_text()
+assert 'np.array((.14, .20, .36)' in src and DNS.NIGHT_TINT == (.14, .20, .36)
+assert 'np.array((.95, .60, .38)' in src and 'np.array((.06, .015, 0)' in src
+assert "('Night', night_pixels, (1024, 256), 1.0, None)" in src and "('Day', day_pixels, (1024, 256), .997, .999)" in src
+assert "('Warm', warm_pixels, (512, 256), .994, .999)" in src
+
+for args in ((30, 4, 20, .83), (88, 10, 60, .55), (37.0, 3.5, 26.0, .62), (34, 3.5, 24, .80)):   # Dutch, Gompa, Yule, Lantern
+    mesh = sky_dome._dome('check', *args)
+    verts, uvs, _ = DNS.dome(*args)
+    assert len(mesh.vertices) == len(verts), args
+    for v, w in zip(mesh.vertices, verts):
+        assert max(abs(a - b) for a, b in zip(v.co, w)) < 1e-4, (args, tuple(v.co), w)
+    uv = mesh.uv_layers['UVMap']
+    for loop in mesh.loops:
+        got, want = uv.data[loop.index].uv, uvs[loop.vertex_index]
+        assert abs(got[0] - want[0]) < 1e-6 and abs(got[1] - want[1]) < 1e-6, args
+    # the builder turns every face inwards: each face normal points towards the dome's centre axis
+    centre_z = args[1]
+    inward = sum(1 for p in mesh.polygons if (p.center.x * p.normal.x + p.center.y * p.normal.y
+                                               + (p.center.z - centre_z) * p.normal.z) < 0)
+    assert inward == len(mesh.polygons), (args, inward, len(mesh.polygons))
+print('sky_dome copies agree')
