@@ -1,0 +1,714 @@
+From 45c7232e5f71e54e2b534e3128329aa258002cf6 Mon Sep 17 00:00:00 2001
+From: Will Norris <will@biohack.net>
+Date: Thu, 8 Oct 2026 22:06:21 +0700
+Subject: [PATCH 1/4] profile: attribute room-loading stalls with buffered
+ phase timings
+
+Add opt-in per-frame wall/CPU phase records for room transitions, data
+reads, texture conversion/upload and asset binding. Buffer fixed-size
+records until measured update/render scopes finish. Validate disabled
+profiling, nested timestamps, frame reset and buffer overflow.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XDmCHfzKc8goiXTTW97SsS
+Co-Authored-By: Codex (gpt-6.1-sol, effort high) <noreply@openai.com>
+Codex-Version: 0.160.1
+Codex-Model: gpt-6.1-sol
+Codex-Effort: high
+Codex-Session: 01a11bee-c0e7-70a3-b8ab-64e0c4737fae
+---
+ tests/test_runtime_profile_phases.cc          | 26 ++++++++
+ wfsource/source/asset/assets.cc               | 11 +++-
+ wfsource/source/asset/assslot.cc              |  3 +
+ wfsource/source/game/level.cc                 | 18 +++---
+ wfsource/source/game/runtime_profile.hp       | 63 ++++++++++++++++++-
+ .../source/gfx/glpipeline/backend_modern.cc   |  9 ++-
+ wfsource/source/gfx/pixelmap.cc               |  6 ++
+ wfsource/source/gfx/texture.cc                |  6 ++
+ wfsource/source/room/actrooms.cc              | 13 +++-
+ 9 files changed, 141 insertions(+), 14 deletions(-)
+ create mode 100644 tests/test_runtime_profile_phases.cc
+
+diff --git a/tests/test_runtime_profile_phases.cc b/tests/test_runtime_profile_phases.cc
+new file mode 100644
+index 000000000..3462203cb
+--- /dev/null
++++ b/tests/test_runtime_profile_phases.cc
+@@ -0,0 +1,26 @@
++#include "wfsource/source/game/runtime_profile.hp"
++#include <cassert>
++int main() {
++    auto& s=wf_profile::state();
++    { wf_profile::PhaseScope disabled("disabled",true); }
++    assert(s.phase_count==0 && !s.emit_phases && s.frame_id==0);
++    wf_profile::enable(); wf_profile::begin_frame();
++    {
++        wf_profile::PhaseScope outer("outer",true); outer.room(1,2,2,0);
++        { wf_profile::PhaseScope inner("inner"); inner.size(32,16,1024); }
++    }
++    assert(s.phase_count==2 && s.phase_parent==0 && s.emit_phases);
++    auto inner=s.phases[0],outer=s.phases[1];
++    assert(inner.parent==outer.id && outer.parent==0);
++    assert(inner.start_ns>=outer.start_ns && inner.end_ns<=outer.end_ns);
++    assert(inner.cpu>=0 && outer.cpu>=inner.cpu);
++    assert(inner.bytes==1024 && outer.from==1 && outer.to==2);
++    wf_profile::end_frame(); wf_profile::begin_frame();
++    assert(s.phase_count==0 && !s.emit_phases && s.frame_id==2);
++    for(unsigned i=0;i<260;++i) { wf_profile::PhaseScope scope("overflow"); }
++    assert(s.phase_count==256 && s.phase_dropped==4 && s.emit_phases && s.phase_parent==0);
++    s.enabled=false;
++    auto count=s.phase_count; { wf_profile::PhaseScope scope("disabled"); }
++    assert(s.phase_count==count);
++    puts("PASS: disabled profiling, parent/timestamp metadata, frame reset, bounded overflow");
++}
+diff --git a/wfsource/source/asset/assets.cc b/wfsource/source/asset/assets.cc
+index 06995304c..4819544f7 100755
+--- a/wfsource/source/asset/assets.cc
++++ b/wfsource/source/asset/assets.cc
+@@ -23,6 +23,7 @@
+ // Original Author: Kevin T. Seghetti
+ //=============================================================================
+ 
++#include <game/runtime_profile.hp>
+ #include <cpplib/libstrm.hp>
+ #include "assets.hp"
+ #include "assslot.hp"
+@@ -169,6 +170,8 @@ AssetManager::LoadPermanents()
+ void
+ AssetManager::LoadRoomSlot(int roomIndex, int slotNum)
+ {
++    wf_profile::PhaseScope load("room-load");
++    load.room(-1,-1,roomIndex,slotNum);
+ 	DBSTREAM2( casset << "AssetManager::LoadRoom: loading room #" << roomIndex << " into slot #" << slotNum << std::endl; )
+ 	assert(roomIndex >= 0);
+ 
+@@ -189,12 +192,16 @@ AssetManager::LoadRoomSlot(int roomIndex, int slotNum)
+ //	std::cout << "Toc = " << _levelTOC << std::endl;
+ //	std::cout << "roomIndex = " << roomIndex << std::endl;
+ //	std::cout << "loadRoomSlot seeking to : " << entry._offsetInDiskFile << std::endl;  // permanent offset index = 0
+-	_diskFile.SeekRandom(entry._offsetInDiskFile);  // permanent offset index = 0
++    load.size(0,0,entry._size);
++    { wf_profile::PhaseScope seek("room-seek");
++      _diskFile.SeekRandom(entry._offsetInDiskFile); }  // permanent offset index = 0
+ 	DBSTREAM3( casset << "roomoffset = " << entry._offsetInDiskFile << std::endl; )
+ 	assert(entry._size % DiskFileCD::_SECTOR_SIZE == 0	);
+ 	//char* streamBuffer = new (HALScratchLmalloc) char[entry._size];
+ 	char* streamBuffer = new (HALLmalloc) char[entry._size];
+-	_diskFile.ReadBytes(streamBuffer,entry._size);
++    { wf_profile::PhaseScope read("room-read");
++      read.size(0,0,entry._size);
++      _diskFile.ReadBytes(streamBuffer,entry._size); }
+  	CHUNKHDR& chdr = *((CHUNKHDR*)streamBuffer);
+ #if DO_ASSERTIONS
+ 	int roundedSize = chdr.size + (DiskFileCD::_SECTOR_SIZE-(chdr.size%DiskFileCD::_SECTOR_SIZE));  // round up to next sector size
+diff --git a/wfsource/source/asset/assslot.cc b/wfsource/source/asset/assslot.cc
+index 33dd1e4d9..4e2637735 100644
+--- a/wfsource/source/asset/assslot.cc
++++ b/wfsource/source/asset/assslot.cc
+@@ -23,6 +23,7 @@
+ // Original Author: Kevin T. Seghetti
+ //=============================================================================
+ 
++#include <game/runtime_profile.hp>
+ #include "assslot.hp"
+ #include "assets.hp"
+ #include <cpplib/libstrm.hp>
+@@ -58,6 +59,8 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
+ 
+ 	// loop through all strings, loading each asset into memory, and add it to the asset map
+ 	DBSTREAM3( casset << "maxAsset = " << maxAsset << std::endl; )
++    wf_profile::PhaseScope construction("room-assets");
++    construction.room(-1,-1,roomIndex,slotIndex);
+ 	for(int assetIndex=0;assetIndex < maxAsset;++assetIndex)
+ 	{
+ 		DBSTREAM3 (casset << "assetIndex = " << assetIndex << std::endl; )
+diff --git a/wfsource/source/game/level.cc b/wfsource/source/game/level.cc
+index 800ee2826..3dfd43399 100755
+--- a/wfsource/source/game/level.cc
++++ b/wfsource/source/game/level.cc
+@@ -837,6 +837,7 @@ Level::update(Scalar deltaTime)
+ {
+     wf_profile::begin_frame();
+     wf_profile::count(0,_levelData->objectCount-1);
++    wf_profile::PhaseScope updatePhase("update");
+     wf_profile::Scope updateProfile(wf_profile::Update);
+ 	Validate();
+ 	DBSTREAM2( cflow <<"Level::update:" << std::endl; )
+@@ -971,21 +972,23 @@ Level::update(Scalar deltaTime)
+ 		WALL_CLOCK_BREAKPOINT_VALUE = Scalar::zero;	// don't trigger again next frame
+ 	}
+ #endif
+-	updateMainCharacter();
++	{ wf_profile::PhaseScope phase("main-character"); updateMainCharacter(); }
+ 
+ 	// make sure any pending room request gets fulfilled
+ 	assert( ValidPtr( _theActiveRooms ) );
+-	_theActiveRooms->WaitRoomLoad( false );
++	{ wf_profile::PhaseScope phase("room-wait"); _theActiveRooms->WaitRoomLoad( false ); }
+ 
+ 	DBSTREAM2( cflow << "Level::update: updating current room selection" << std::endl; )
+ 	if ( _camera && _camera->GetWatchObject() )
+-		_theActiveRooms->UpdateRoom(_camera->GetWatchObject());
++	{ wf_profile::PhaseScope phase("room-selection");
++		_theActiveRooms->UpdateRoom(_camera->GetWatchObject()); }
+ 
+ 	DBSTREAM1( ccollision << std::endl << "*** FRAME BOUNDARY ***	Wall clock = " << levelClock() << std::dec << std::endl << std::endl; )
+ 
+ 	DBSTREAM2( cflow << "Level::StartFrame:" << std::endl; )
+ 	Validate();
+-	{ wf_profile::Scope actorsProfile(wf_profile::Actors);
++	{ wf_profile::PhaseScope actorsPhase("actors");
++	wf_profile::Scope actorsProfile(wf_profile::Actors);
+ 	for_each(GetActiveRooms().GetObjectIter(ROOM_OBJECT_LIST_UPDATE),ActorStartFrame());
+ 	DBSTREAM2( cflow << "Level::StartFrame: done" << std::endl; )
+ 
+@@ -1007,12 +1010,13 @@ Level::update(Scalar deltaTime)
+ 
+ 	DBSTREAM2( cflow << "Level::update: room contents" << std::endl; )
+ 	Validate();
+-	updateRoomContents();
++	{ wf_profile::PhaseScope phase("room-membership"); updateRoomContents(); }
+ 	// FIX - manually update director until we get priorities working in updates
+ 	// right now it is not a renderAndUpdate object
+ 	if ( _director )
+ 	{
+ 		DBSTREAM2( cflow << "Level::update: update director" << std::endl; )
++		wf_profile::PhaseScope directorPhase("director");
+ 		wf_profile::Scope directorProfile(wf_profile::Director);
+ 		_director->predictPosition(LevelClock());
+ 		_director->update();
+@@ -1020,10 +1024,10 @@ Level::update(Scalar deltaTime)
+ 
+ 	DBSTREAM2( cflow << "Level::update: remove pending objects" << std::endl; )
+ 	// execute pending deletetions
+-	removePendingObjects();
++	{ wf_profile::PhaseScope phase("pending-deletions"); removePendingObjects(); }
+ 
+ 	DBSTREAM2( cflow << "Level::update: update sound" << std::endl; )
+-	updateSound();
++	{ wf_profile::PhaseScope phase("sound"); updateSound(); }
+ 
+ 	DBSTREAM2( cflow << "Level::update: done" << std::endl; )
+ 	Validate();
+diff --git a/wfsource/source/game/runtime_profile.hp b/wfsource/source/game/runtime_profile.hp
+index 15283b954..80c9ca5f2 100644
+--- a/wfsource/source/game/runtime_profile.hp
++++ b/wfsource/source/game/runtime_profile.hp
+@@ -6,10 +6,19 @@
+ #include <algorithm>
+ #include <chrono>
+ #include <cstdio>
++#include <cstdint>
+ #include <ctime>
+ #include <vector>
+ namespace wf_profile {
+ enum Section { Update, Actors, Director, Render, School, Pose, Animation, Total, Count };
++struct PhaseRecord {
++    const char* name = nullptr;
++    unsigned id = 0, parent = 0;
++    int from = -1, to = -1, room = -1, slot = -1, width = 0, height = 0;
++    std::uint64_t bytes = 0;
++    long long start_ns = 0, end_ns = 0;
++    double cpu = 0;
++};
+ struct State {
+     bool enabled = false;
+     std::array<double,Count> frame{};
+@@ -18,6 +27,10 @@ struct State {
+     std::array<unsigned long,6> counters{};
+     std::array<unsigned long,6> totals{};
+     std::chrono::steady_clock::time_point last;
++    std::uint64_t frame_id = 0;
++    std::array<PhaseRecord,256> phases{};
++    unsigned phase_count = 0, phase_next = 0, phase_parent = 0, phase_dropped = 0;
++    bool emit_phases = false;
+ };
+ inline State& state() { static State s; return s; }
+ inline double cpu_ms() {
+@@ -29,13 +42,61 @@ inline double cpu_ms() {
+ #endif
+ }
+ inline void enable() { state().enabled=true; state().last=std::chrono::steady_clock::now(); }
+-inline void begin_frame() { if(state().enabled) { state().frame.fill(0); state().counters.fill(0); } }
++inline long long wall_ns() {
++    return std::chrono::duration_cast<std::chrono::nanoseconds>(
++        std::chrono::steady_clock::now().time_since_epoch()).count();
++}
++// Fixed storage avoids heap activity in timed scopes. Records are printed only
++// after update/render timing ends, for transitions or phases taking >=20 ms.
++struct PhaseScope {
++    bool active;
++    PhaseRecord record;
++    double started_cpu = 0;
++    explicit PhaseScope(const char* name, bool transition = false):active(state().enabled) {
++        if(!active) return;
++        State& s=state(); record.name=name; record.id=++s.phase_next;
++        record.parent=s.phase_parent; s.phase_parent=record.id;
++        s.emit_phases=s.emit_phases || transition;
++        record.start_ns=wall_ns(); started_cpu=cpu_ms();
++    }
++    PhaseScope(const PhaseScope&)=delete;
++    PhaseScope& operator=(const PhaseScope&)=delete;
++    void room(int from, int to, int room, int slot) {
++        record.from=from; record.to=to; record.room=room; record.slot=slot;
++    }
++    void size(int width, int height, std::uint64_t bytes) {
++        record.width=width; record.height=height; record.bytes=bytes;
++    }
++    ~PhaseScope() {
++        if(!active) return;
++        record.cpu=cpu_ms()-started_cpu; record.end_ns=wall_ns();
++        State& s=state(); s.phase_parent=record.parent;
++        if(record.end_ns-record.start_ns >= 20000000) s.emit_phases=true;
++        if(s.phase_count<s.phases.size()) s.phases[s.phase_count++]=record;
++        else { ++s.phase_dropped; s.emit_phases=true; }
++    }
++};
++inline void begin_frame() { if(state().enabled) {
++    State& s=state(); s.frame.fill(0); s.counters.fill(0); ++s.frame_id;
++    s.phase_count=s.phase_next=s.phase_parent=s.phase_dropped=0; s.emit_phases=false;
++} }
+ inline void count(int k,unsigned long n=1) { if(state().enabled && k>=0 && k<6) state().counters[k]+=n; }
+ inline void begin(int k) { if(state().enabled && k>=0 && k<Count) state().started[k]=cpu_ms(); }
+ inline void end(int k) { if(state().enabled && k>=0 && k<Count) state().frame[k]+=cpu_ms()-state().started[k]; }
+ struct Scope { int k; explicit Scope(int section):k(section){begin(k);} ~Scope(){end(k);} };
+ inline void end_frame() {
+     State& s=state(); if(!s.enabled) return;
++    if(s.emit_phases) {
++        for(unsigned i=0;i<s.phase_count;++i) {
++            const PhaseRecord& r=s.phases[i];
++            fprintf(stderr,"frame-phase: frame=%llu id=%u parent=%u phase=%s start-ns=%lld end-ns=%lld wall-ms=%.4f cpu-ms=%.4f from=%d to=%d room=%d slot=%d width=%d height=%d bytes=%llu\n",
++                (unsigned long long)s.frame_id,r.id,r.parent,r.name,r.start_ns,r.end_ns,
++                (r.end_ns-r.start_ns)/1000000.0,r.cpu,r.from,r.to,r.room,r.slot,
++                r.width,r.height,(unsigned long long)r.bytes);
++        }
++        if(s.phase_dropped) fprintf(stderr,"frame-phase-dropped: frame=%llu count=%u\n",
++            (unsigned long long)s.frame_id,s.phase_dropped);
++    }
+     s.frame[Total]=s.frame[Update]+s.frame[Render];
+     s.frames.push_back(s.frame);
+     for(int k=0;k<6;k++) s.totals[k]+=s.counters[k];
+diff --git a/wfsource/source/gfx/glpipeline/backend_modern.cc b/wfsource/source/gfx/glpipeline/backend_modern.cc
+index 47e7aa239..727d36cd2 100644
+--- a/wfsource/source/gfx/glpipeline/backend_modern.cc
++++ b/wfsource/source/gfx/glpipeline/backend_modern.cc
+@@ -553,6 +553,8 @@ public:
+                                   RBTextureFormat format,
+                                   const void* pixels) override
+     {
++        wf_profile::PhaseScope create("texture-create");
++        create.size(width,height,(std::uint64_t)width*height*((format==RB_TEX_RGB5)?3:4));
+         GLuint name = 0;
+         glGenTextures(1, &name);
+         if (!name)
+@@ -586,14 +588,17 @@ public:
+             (format == RB_TEX_RGB5) ? rgb5Format : GL_RGBA;
+         const GLenum externalFormat =
+             (format == RB_TEX_RGB5) ? GL_RGB  : GL_RGBA;
+-        glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height,
+-                     0, externalFormat, GL_UNSIGNED_BYTE, pixels);
++        { wf_profile::PhaseScope upload("texture-upload");
++          upload.size(width,height,(std::uint64_t)width*height*((format==RB_TEX_RGB5)?3:4));
++          glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, width, height,
++                     0, externalFormat, GL_UNSIGNED_BYTE, pixels); }
+ 
+         return (RBTextureHandle)(uintptr_t)name;
+     }
+ 
+     void DestroyTexture(RBTextureHandle handle) override
+     {
++        wf_profile::PhaseScope destroy("texture-destroy");
+         if (!handle)
+             return;
+         GLuint name = (GLuint)(uintptr_t)handle;
+diff --git a/wfsource/source/gfx/pixelmap.cc b/wfsource/source/gfx/pixelmap.cc
+index aab95c954..2fd38d4a6 100755
+--- a/wfsource/source/gfx/pixelmap.cc
++++ b/wfsource/source/gfx/pixelmap.cc
+@@ -22,6 +22,7 @@
+ // Original Author: Kevin T. Seghetti
+ //==============================================================================
+ 
++#include <game/runtime_profile.hp>
+ #include <pigsys/pigsys.hp>
+ #include <gfx/pixelmap.hp>
+ #include <gfx/renderer.hp>
+@@ -127,6 +128,8 @@ PixelMap::Load(const void* memory, int xSize, int ySize)
+ void
+ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySize) 
+ {
++    wf_profile::PhaseScope load("pixelmap-load");
++    load.size(xSize,ySize,(std::uint64_t)xSize*ySize*2);
+     std::cout << "PixelMap::Load: this = " << (void*)this << std::endl;
+ //    std::cout << "PixelMap::load: " << xOffset << "," << yOffset << "," << xSize << "," << ySize << std::endl;
+ //    std::cout << "PixelMap::Load: xSize = " << xSize << ", ySize = " << ySize << std::endl;
+@@ -171,6 +174,8 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
+ 	assert(rect.y >= 0);
+ 	assert(y2 <= GetYSize());
+ 
++    { wf_profile::PhaseScope convert("texture-convert");
++      convert.size(xSize,ySize,(std::uint64_t)xSize*ySize*2);
+ 	for ( int y=rect.y; y<y2; ++y )
+ 	{
+ 		for ( int x=rect.x; x<x2; ++x )
+@@ -197,6 +202,7 @@ PixelMap::Load(const void* memory, int xOffset, int yOffset, int xSize, int ySiz
+ 		}
+ 	}
+ 
++    }
+     if(_flags == MEMORY_VIDEO)
+     {
+         // D4/O3: the upload, the internal format and the sampler policy all
+diff --git a/wfsource/source/gfx/texture.cc b/wfsource/source/gfx/texture.cc
+index 89ee111cf..e4474e152 100644
+--- a/wfsource/source/gfx/texture.cc
++++ b/wfsource/source/gfx/texture.cc
+@@ -22,6 +22,7 @@
+ // Original Author: Kevin T. Seghetti
+ //=============================================================================
+ 
++#include <game/runtime_profile.hp>
+ #include <pigsys/pigsys.hp>
+ #include <hal/hal.h>
+ #include <gfx/texture.hp>
+@@ -60,6 +61,7 @@ typedef struct
+ void
+ LoadTexture(binistream& texturestream, PixelMap& map)
+ {
++    wf_profile::PhaseScope texture("texture-load");
+ //	cout << "reading " << sizeof(TGA_HEADER) << " bytes " << endl;
+ 
+ 	TGA_HEADER header;
+@@ -69,6 +71,7 @@ LoadTexture(binistream& texturestream, PixelMap& map)
+ //	cout << "reading " << header.Width*header.Height*2 << " bytes " << endl;
+ 	int width = header.Width;
+ 	int height = header.Height;
++    texture.size(width,height,(std::uint64_t)width*height*2);
+ 
+ 	const void* buffer = texturestream.GetMemoryPtr(width * height * 2);
+ 	RangeCheckExclusive(0,width,map.GetXSize()+1);
+@@ -76,6 +79,8 @@ LoadTexture(binistream& texturestream, PixelMap& map)
+    assert(buffer);
+ 
+ 		// kts hack, image needs to be long word aligned on disk
++    { wf_profile::PhaseScope shift("texture-align");
++      shift.size(width,height,(std::uint64_t)width*height*2);
+ 	int16* from = (int16*)buffer;
+ 	int16* to = (int16*)((char*)buffer-2);
+ 	for(int index=0;index < (width*height);++index)
+@@ -83,6 +88,7 @@ LoadTexture(binistream& texturestream, PixelMap& map)
+ 		*to++ = *from++;
+ 	}
+ 
++    }
+ 	buffer = (char*)buffer-2;
+ 	assert(ValidPtr(buffer));
+ 	map.Load(buffer,width, height);
+diff --git a/wfsource/source/room/actrooms.cc b/wfsource/source/room/actrooms.cc
+index 08a892a43..455c90261 100644
+--- a/wfsource/source/room/actrooms.cc
++++ b/wfsource/source/room/actrooms.cc
+@@ -23,6 +23,7 @@
+ // Original Author: Kevin T. Seghetti
+ //==============================================================================
+ 
++#include <game/runtime_profile.hp>
+ #include <memory/memory.hp>
+ #include <gfx/vmem.hp>
+ #include <cpplib/libstrm.hp>
+@@ -106,6 +107,8 @@ ActiveRooms::InitActiveRoom( int roomIndex, const LevelRooms& lRooms)
+ void
+ ActiveRooms::ChangeActiveRoom( int toRoom )
+ {
++    wf_profile::PhaseScope transition("room-change",true);
++    transition.room(_activeRooms[0]->GetRoomIndex(),toRoom,-1,-1);
+ 	Validate();
+ 	DBSTREAM2 (croomslots << "ActiveRooms::ChangeActiveRoom:" << std::endl; )
+ #if SW_DBSTREAM
+@@ -165,6 +168,8 @@ ActiveRooms::ChangeActiveRoom( int toRoom )
+ 	{
+ 		if( _tblFromRooms[oldRoomIndex] && _tblToRooms[oldRoomIndex] == 0 )
+ 		{
++            wf_profile::PhaseScope unload("room-unload");
++            unload.room(-1,toRoom,oldRoomIndex,_levelRooms.GetSlotIndex(oldRoomIndex));
+ 			// Indicate that room is not loaded
+ 			// update the from and to room arrays
+ 			for( int idxActiveRoom = 0; idxActiveRoom < MAX_ACTIVE_ROOMS; ++idxActiveRoom )
+@@ -193,7 +198,9 @@ ActiveRooms::ChangeActiveRoom( int toRoom )
+ 					}
+ 				}
+ 			}
+-			_assetManager.FreeRoomSlot(_levelRooms.GetSlotIndex(oldRoomIndex));
++			{ wf_profile::PhaseScope free("room-free");
++            free.room(-1,toRoom,oldRoomIndex,_levelRooms.GetSlotIndex(oldRoomIndex));
++            _assetManager.FreeRoomSlot(_levelRooms.GetSlotIndex(oldRoomIndex)); }
+ 		}
+ 	}
+ 
+@@ -217,6 +224,8 @@ ActiveRooms::ChangeActiveRoom( int toRoom )
+ 						AssertMsg(newRoomIndex < _levelRooms.NumberOfRooms(),"roomIndex = " << newRoomIndex << ", number of rooms = " << _levelRooms.NumberOfRooms());
+ 						DBSTREAM2( croomslots << "calling loadRoomSlot:" << newRoomIndex << "," << _levelRooms.GetSlotIndex(newRoomIndex) << std::endl; )
+ 						_assetManager.LoadRoomSlot(newRoomIndex,_levelRooms.GetSlotIndex(newRoomIndex));
++                        { wf_profile::PhaseScope bind("room-bind");
++                        bind.room(-1,toRoom,newRoomIndex,_levelRooms.GetSlotIndex(newRoomIndex));
+ 						BaseObjectIteratorWrapper rendIter = _activeRooms[idxActiveRoom]->ListIter(ROOM_OBJECT_LIST_RENDER);
+ 						while(!rendIter.Empty())
+ 						{
+@@ -236,7 +245,7 @@ ActiveRooms::ChangeActiveRoom( int toRoom )
+ 								po.BindAssets(_assetManager.GetAssetSlot(_levelRooms.GetSlotIndex(newRoomIndex)).GetSlotMemory());
+ 							++rendIter;
+ 						}
+-						_activeRooms[ idxActiveRoom ]->BindAssets();
++						_activeRooms[ idxActiveRoom ]->BindAssets(); }
+ 						break;
+ 					}
+ 				}
+-- 
+2.53.0
+
+
+From 89891d33282f15cc62ffa7b65cbe0fee666a3da1 Mon Sep 17 00:00:00 2001
+From: Will Norris <will@biohack.net>
+Date: Thu, 8 Oct 2026 22:14:27 +0700
+Subject: [PATCH 2/4] profile: distinguish collision vertex logging from mesh
+ construction
+
+Time the Jolt static-mesh vertex log loop, triangle construction, shape
+build and body registration. Expand the bounded buffer to retain these
+nested records on large room transitions; update the overflow check.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XDmCHfzKc8goiXTTW97SsS
+Co-Authored-By: Codex (gpt-6.1-sol, effort high) <noreply@openai.com>
+Codex-Version: 0.160.1
+Codex-Model: gpt-6.1-sol
+Codex-Effort: high
+Codex-Session: 01a11bee-c0e7-70a3-b8ab-64e0c4737fae
+---
+ tests/test_runtime_profile_phases.cc         |  4 ++--
+ wfsource/source/game/runtime_profile.hp      |  2 +-
+ wfsource/source/physics/jolt/jolt_backend.cc | 16 ++++++++++++++--
+ 3 files changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/tests/test_runtime_profile_phases.cc b/tests/test_runtime_profile_phases.cc
+index 3462203cb..8a067abb5 100644
+--- a/tests/test_runtime_profile_phases.cc
++++ b/tests/test_runtime_profile_phases.cc
+@@ -17,8 +17,8 @@ int main() {
+     assert(inner.bytes==1024 && outer.from==1 && outer.to==2);
+     wf_profile::end_frame(); wf_profile::begin_frame();
+     assert(s.phase_count==0 && !s.emit_phases && s.frame_id==2);
+-    for(unsigned i=0;i<260;++i) { wf_profile::PhaseScope scope("overflow"); }
+-    assert(s.phase_count==256 && s.phase_dropped==4 && s.emit_phases && s.phase_parent==0);
++    for(unsigned i=0;i<s.phases.size()+4;++i) { wf_profile::PhaseScope scope("overflow"); }
++    assert(s.phase_count==s.phases.size() && s.phase_dropped==4 && s.emit_phases && s.phase_parent==0);
+     s.enabled=false;
+     auto count=s.phase_count; { wf_profile::PhaseScope scope("disabled"); }
+     assert(s.phase_count==count);
+diff --git a/wfsource/source/game/runtime_profile.hp b/wfsource/source/game/runtime_profile.hp
+index 80c9ca5f2..48c4172d6 100644
+--- a/wfsource/source/game/runtime_profile.hp
++++ b/wfsource/source/game/runtime_profile.hp
+@@ -28,7 +28,7 @@ struct State {
+     std::array<unsigned long,6> totals{};
+     std::chrono::steady_clock::time_point last;
+     std::uint64_t frame_id = 0;
+-    std::array<PhaseRecord,256> phases{};
++    std::array<PhaseRecord,2048> phases{};
+     unsigned phase_count = 0, phase_next = 0, phase_parent = 0, phase_dropped = 0;
+     bool emit_phases = false;
+ };
+diff --git a/wfsource/source/physics/jolt/jolt_backend.cc b/wfsource/source/physics/jolt/jolt_backend.cc
+index 4d90c8021..42d32f3c0 100644
+--- a/wfsource/source/physics/jolt/jolt_backend.cc
++++ b/wfsource/source/physics/jolt/jolt_backend.cc
+@@ -5,6 +5,7 @@
+ 
+ #ifdef PHYSICS_ENGINE_JOLT
+ 
++#include <game/runtime_profile.hp>
+ #include <physics/jolt/jolt_backend.hp>
+ #include <physics/jolt/jolt_math.hp>
+ 
+@@ -283,6 +284,8 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+                                    const JoltMeshVertex* verts, int vertCount,
+                                    const JoltMeshFace*   faces, int faceCount)
+ {
++    wf_profile::PhaseScope mesh("collision-mesh");
++    mesh.size(vertCount,faceCount,(std::uint64_t)vertCount*sizeof(JoltMeshVertex)+(std::uint64_t)faceCount*sizeof(JoltMeshFace));
+     if (!gPhysicsSystem) return kJoltInvalidBodyID;
+ 
+     JPH::Vec3 worldOffset = ToJph(pos);
+@@ -292,6 +295,8 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+     // Use MeshShape — correctly handles flat and sloped surfaces.
+     // Vertices are in actor-local space; body is placed at actor world position.
+     // Add both windings so the surface is two-sided (ball can approach from either side).
++    { wf_profile::PhaseScope log("collision-vertex-log");
++      log.size(vertCount,faceCount,0);
+     for (int i = 0; i < vertCount; ++i) {
+         std::fprintf(stderr, "jolt: mesh v%d local=(%.3f,%.3f,%.3f) world=(%.3f,%.3f,%.3f)\n",
+                      i, verts[i].x, verts[i].y, verts[i].z,
+@@ -300,7 +305,9 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+                      verts[i].z + worldOffset.GetZ());
+     }
+ 
++    }
+     JPH::TriangleList triangles;
++    { wf_profile::PhaseScope build("collision-triangles");
+     triangles.reserve((size_t)(faceCount * 2));
+     for (int i = 0; i < faceCount; ++i) {
+         const JoltMeshVertex& a = verts[faces[i].v0];
+@@ -317,8 +324,11 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+             JPH::Float3(b.x, b.y, b.z)));
+     }
+ 
++    }
+     JPH::MeshShapeSettings meshSettings(triangles);
+-    JPH::Shape::ShapeResult result = meshSettings.Create();
++    JPH::Shape::ShapeResult result;
++    { wf_profile::PhaseScope cook("collision-shape-create");
++      result = meshSettings.Create(); }
+     if (result.HasError()) {
+         std::fprintf(stderr, "jolt: MeshShape error: %s — falling back to bbox\n",
+                      result.GetError().c_str());
+@@ -331,7 +341,9 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+         JPH::RVec3(worldOffset), JPH::Quat::sIdentity(),
+         JPH::EMotionType::Static, WFPhysLayers::STATIC);
+ 
+-    JPH::BodyID id = gBodyInterface->CreateAndAddBody(cfg, JPH::EActivation::DontActivate);
++    JPH::BodyID id;
++    { wf_profile::PhaseScope body("collision-body-add");
++      id = gBodyInterface->CreateAndAddBody(cfg, JPH::EActivation::DontActivate); }
+     if (id.IsInvalid()) {
+         std::fprintf(stderr,
+             "jolt: body pool exhausted (max=%u); returning kJoltInvalidBodyID for JoltBodyCreateStaticMesh\n",
+-- 
+2.53.0
+
+
+From 14f3bd24dc1ade6bc52d228dc9391013dfaf4ad3 Mon Sep 17 00:00:00 2001
+From: Will Norris <will@biohack.net>
+Date: Thu, 8 Oct 2026 22:40:37 +0700
+Subject: [PATCH 3/4] perf: gate verbose Jolt mesh logs with engine debug
+ setting
+
+Guard the static-mesh position, per-vertex dump and mesh-summary messages
+with DO_DEBUGGING_INFO. Preserve shape and body-allocation error reporting.
+Record Will's follow-up to replace these temporary guards with the upstream
+project's diagnostic conventions.
+
+Approved by Will on 2026-10-08. Android armeabi-v7a Release builds;
+preprocessing with debug info disabled/enabled removes/retains verbose
+messages and retains error reporting in both configurations.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XDmCHfzKc8goiXTTW97SsS
+Co-Authored-By: Codex (gpt-6.1-sol, effort high) <noreply@openai.com>
+Codex-Version: 0.160.1
+Codex-Model: gpt-6.1-sol
+Codex-Effort: high
+Codex-Session: 01a11bee-c0e7-70a3-b8ab-64e0c4737fae
+---
+ TODO.md                                      | 2 ++
+ wfsource/source/physics/jolt/jolt_backend.cc | 6 ++++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/TODO.md b/TODO.md
+index 3bb922029..ba071a0e4 100644
+--- a/TODO.md
++++ b/TODO.md
+@@ -2,6 +2,8 @@
+ 
+ ## Open
+ 
++- [ ] **Reimplement temporary Jolt mesh-log guards using upstream project standards.** Will approved `DO_DEBUGGING_INFO` guards for now (2026‑10‑08). Review World Foundry's `DBSTREAM1/2/3`, `SW_DBSTREAM` and collision-channel conventions and Jolt's trace conventions at the integration boundary; replace guarded raw `fprintf` with the appropriate mechanism. Make per-vertex diagnostics explicitly verbose, retain actionable errors in Release, and check disabled diagnostics eliminate formatting and vertex-loop work. Preserve debug output and the measured g4/loop performance improvement. See the chapter's `docs/plans/2026-10-08-rooms-split-eval.md` and stall-attribution evidence.
++
+ ### Platform / Display
+ 
+ - [T5] **macOS: `-fullscreen` window flag.** **`-width=N`/`-height=N` are DONE and verified on a Mac (2026‑09‑21):** the GLFW window from Phase 4 is created at the requested size — `-width=800 -height=600` logs `macos: window 800x600 points` against the 640×480 default (build `6ab056a80032a8f1e6ff325e`). `-fullscreen` **now covers the display in CI** (builds `6abd322f`, `6abd3554`: the window frame equals the main display, real System Events input) but it **switched the display mode** (1024×768 → 800×600 and back on exit) because `Create()` requested 640×480 together with the monitor. Fixed 2026‑09‑30 in `hal/macos/window_macos.mm` (asks for the monitor's current mode, GLFW's windowed-full-screen recipe); **confirmed in CI (build `6abd3923`): the display stayed at 1024×768 and the window frame equals the display.** Real-display behaviour and Retina still need a human on a Mac (the runner's `backingScaleFactor` is 1.0). Tablets (Android/iOS) are always fullscreen by OS design. [plan](docs/plans/2026-06-04-window-size-parity-fullscreen-flag.md)
+diff --git a/wfsource/source/physics/jolt/jolt_backend.cc b/wfsource/source/physics/jolt/jolt_backend.cc
+index 42d32f3c0..0ad089b1d 100644
+--- a/wfsource/source/physics/jolt/jolt_backend.cc
++++ b/wfsource/source/physics/jolt/jolt_backend.cc
+@@ -289,14 +289,17 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+     if (!gPhysicsSystem) return kJoltInvalidBodyID;
+ 
+     JPH::Vec3 worldOffset = ToJph(pos);
++#if DO_DEBUGGING_INFO
+     std::fprintf(stderr, "jolt: mesh actor_pos=(%.3f,%.3f,%.3f)\n",
+                  pos.X().AsFloat(), pos.Y().AsFloat(), pos.Z().AsFloat());
++#endif
+ 
+     // Use MeshShape — correctly handles flat and sloped surfaces.
+     // Vertices are in actor-local space; body is placed at actor world position.
+     // Add both windings so the surface is two-sided (ball can approach from either side).
+     { wf_profile::PhaseScope log("collision-vertex-log");
+       log.size(vertCount,faceCount,0);
++#if DO_DEBUGGING_INFO
+     for (int i = 0; i < vertCount; ++i) {
+         std::fprintf(stderr, "jolt: mesh v%d local=(%.3f,%.3f,%.3f) world=(%.3f,%.3f,%.3f)\n",
+                      i, verts[i].x, verts[i].y, verts[i].z,
+@@ -304,6 +307,7 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+                      verts[i].y + worldOffset.GetY(),
+                      verts[i].z + worldOffset.GetZ());
+     }
++#endif
+ 
+     }
+     JPH::TriangleList triangles;
+@@ -350,8 +354,10 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+             kJoltBodyPoolMax);
+         return kJoltInvalidBodyID;
+     }
++#if DO_DEBUGGING_INFO
+     std::fprintf(stderr, "jolt: body MESH_STATIC verts=%d faces=%d id=%u\n",
+                  vertCount, faceCount, id.GetIndexAndSequenceNumber());
++#endif
+ 
+     uint32_t handle = AllocEntry();
+     BodyEntry& e = gBodies[handle];
+-- 
+2.53.0
+
+
+From c82bb081383ca284b0a54b3937c538c96e6a6658 Mon Sep 17 00:00:00 2001
+From: Will Norris <will@biohack.net>
+Date: Thu, 8 Oct 2026 23:15:28 +0700
+Subject: [PATCH 4/4] profile: time Jolt mesh-settings preparation separately
+
+Add an opt-in buffered phase around the existing TriangleList constructor
+of MeshShapeSettings, which runs Indexify and Sanitize before Create.
+C++17 guaranteed copy elision keeps construction and ownership unchanged.
+This diagnostic isolates the remaining gap in the collision-mesh timing;
+it stays on rooms-stall-profile and is not a production change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XDmCHfzKc8goiXTTW97SsS
+Co-Authored-By: Codex (gpt-6.1-sol, effort high) <noreply@openai.com>
+Codex-Version: 0.160.1
+Codex-Model: gpt-6.1-sol
+Codex-Effort: high
+Codex-Session: 01a11bee-c0e7-70a3-b8ab-64e0c4737fae
+---
+ wfsource/source/physics/jolt/jolt_backend.cc | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/wfsource/source/physics/jolt/jolt_backend.cc b/wfsource/source/physics/jolt/jolt_backend.cc
+index 0ad089b1d..74d26974c 100644
+--- a/wfsource/source/physics/jolt/jolt_backend.cc
++++ b/wfsource/source/physics/jolt/jolt_backend.cc
+@@ -329,7 +329,10 @@ uint32_t JoltBodyCreateStaticMesh(const Vector3& pos,
+     }
+ 
+     }
+-    JPH::MeshShapeSettings meshSettings(triangles);
++    JPH::MeshShapeSettings meshSettings = [&] {
++        wf_profile::PhaseScope prepare("collision-shape-settings");
++        return JPH::MeshShapeSettings(triangles);
++    }();
+     JPH::Shape::ShapeResult result;
+     { wf_profile::PhaseScope cook("collision-shape-create");
+       result = meshSettings.Create(); }
+-- 
+2.53.0
+
