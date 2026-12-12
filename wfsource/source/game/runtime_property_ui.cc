@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <cmath>
 #include <hal/remote_back_arrow.h>
+#include "../../../engine/about_card.h"
 namespace propertyui {
 namespace { const bool registeredInput=[](){inputHandler()=&input;return true;}(); }
 namespace { bool desktopDragging=false; }
@@ -92,7 +93,8 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
    const float boxX=1100,boxW=560;
    auto boxLines=[&](const wfprops::Field& field){auto v=f.edit.draft.find(field.id);return wrapTwo(choiceText(field,v==f.edit.draft.end()?"":v->second),boxW-90,[&](const std::string& t){return textWidth(3,t);});};
    auto height=[&](size_t i){const auto& field=object->fields[rows[i]];const auto control=wfprops::presentation(field);float base=85.f;
-    if(control==wfprops::Control::Slider||control==wfprops::Control::SteppedSlider)base=128.f;
+    if(control==wfprops::Control::About)base=300.f;
+    else if(control==wfprops::Control::Slider||control==wfprops::Control::SteppedSlider)base=128.f;
     else if(control==wfprops::Control::Chips)base=62.f+48.f*std::min(3,int((options(field).size()+columns(field)-1)/columns(field)));
     else if(wfprops::choiceList(control)&&boxLines(field).size()>1)base=118.f;
     return base+groupHeight(i);};
@@ -108,7 +110,7 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     if(colour(&field))value=hex(rgb(value));
     bool radio=control==wfprops::Control::Chips;
     // New controls draw their value themselves; the row carries the label only.
-    const bool own=wfprops::choiceList(control)||control==wfprops::Control::Segments||control==wfprops::Control::Switch||control==wfprops::Control::Path;
+    const bool own=wfprops::choiceList(control)||control==wfprops::Control::Segments||control==wfprops::Control::Switch||control==wfprops::Control::Path||control==wfprops::Control::About;
     // Glyphs draw after every rectangle, so the open list cannot cover row text: while it is
     // open, rows show only their label, short enough to end left of the list.
     const bool underList=f.list;
@@ -119,6 +121,18 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
     const uint32_t ink=field.readonly?0x9eb1a7ffu:0xf1f2e4ffu,boxFill=0x102621ffu,edge=0x5d7d66ffu;
     auto frame=[&](float x,float yy,float width,float h){rect(x,yy,width,h,edge);rect(x+2,yy+2,width-4,h-4,boxFill);};
     if(underList){}
+    else if(control==wfprops::Control::About){
+     // The level's own card (its ABUT chunk): name, version and the concept thumbnail, drawn as runs of
+     // one colour (one rectangle each). A level without a card shows just its sheet name.
+     const auto& card=wfabout::active();const float top=y+66;
+     if(card.present()){
+      text(640,top+8,3,"Name: "+card.name,ink);text(640,top+68,3,"Version: "+card.version,ink);
+      text(640,top+128,3,"Artwork",ink);
+      const int cols=128,rowsN=72;const float cell=3.f,ox=1260,oy=y+22;
+      rect(ox-3,oy-3,cols*cell+6,rowsN*cell+6,edge);
+      for(const auto& run:wfabout::runs(card,cols,rowsN))rect(ox+run.col*cell,oy+run.row*cell,run.length*cell,cell,(run.rgb<<8)|255u);
+     }else text(640,top+8,3,"This level carries no About card",ink);
+    }
     else if(wfprops::choiceList(control)){
      auto lines=boxLines(field);const float top=y+10,h=rowHeight-32;frame(boxX,top,boxW,h);float tx=boxX+16;
      if(control==wfprops::Control::NumberedChoiceList){const std::string id=std::to_string(std::atoi(raw.c_str()));const float iw=textWidth(2.5f,id)+18;

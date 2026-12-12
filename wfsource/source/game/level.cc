@@ -1,5 +1,6 @@
 #include "../../../engine/runtime_options.hpp"
 #include "../../../engine/indexed_palette.h"
+#include "../../../engine/about_card.h"
 #include "../../../engine/runtime_property_host.hpp"
 #include "../../../engine/room_render_settings.hpp"
 #include "../../../engine/runtime_diagnostics.hpp"
@@ -698,6 +699,29 @@ Level::Level
             std::fprintf(stderr, "INDEXED_PALETTE invalid payload\n"); std::abort();
         }
         indexedPaletteLoaded = true;
+    }
+    // The About card of the level's settings (name, version, picture): an 'ABUT' chunk beside the
+    // palettes, found the same way (scripts/about_art.py; plan 2026-12-12-gompa-about-sheet).
+    // A damaged card is not worth stopping a level for: the About sheet shows without it.
+    wfabout::reset();
+    for (unsigned off = 44; off + 12 <= ramSize + 8 && off + 12 <= 2048; off += 4) {
+        uint32 locator[3]; std::memcpy(locator, memoryConfigurationBytes + off, 12);
+        if (locator[0] != IFFTAG('A','B','U','T')) continue;
+        if (locator[1] < 2048 || locator[1] % 2048 || locator[2] < 2048 || locator[2] > 1024 * 1024 ||
+            locator[2] % 2048 || locator[1] > uint32(INT32_MAX - propertyRamStart) - locator[2]) {
+            std::fprintf(stderr, "ABOUT_CARD invalid locator\n"); break;
+        }
+        std::vector<std::uint8_t> bundle(locator[2]);
+        const int32 resume = _levelFile->FilePos();
+        _levelFile->SeekRandom(propertyRamStart + locator[1]);
+        _levelFile->ReadBytes(bundle.data(), locator[2]);
+        _levelFile->SeekRandom(resume);
+        uint32 payload = 0; std::memcpy(&payload, bundle.data() + 4, 4);
+        if (std::memcmp(bundle.data(), "ABUT", 4) || payload > locator[2] - 8 ||
+            !wfabout::load(bundle.data() + 8, payload)) {
+            std::fprintf(stderr, "ABOUT_CARD invalid payload\n");
+        }
+        break;
     }
     // Optional pre-rendered glyph catalog in RAM padding. The locator is not
     // part of actor/LVL structures.

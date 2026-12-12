@@ -12,15 +12,16 @@ enum class Control {
     ChoiceList,NumberedChoiceList,Segments,Chips,SteppedSlider, // kind 2
     Checkbox,Switch,                                // kind 4
     Text,Digits,Multiline,Path,                     // kind 3
-    Reference,Action,Spacer,Structure               // 8, 9, 10; 5 to 7
+    Reference,Action,Spacer,Structure,              // 8, 9, 10; 5 to 7
+    About                                           // kind 0 shown as SHOW_AS_ABOUT: the level's ABUT card
 };
 // showAs codes from wfsource/source/oas/oad.h.
 enum : uint8_t {ShowNA=0,ShowNumber=1,ShowSlider=2,ShowToggle=3,ShowDropMenu=4,ShowRadio=5,ShowHidden=6,
-                ShowColor=7,ShowCheckbox=8,ShowMailbox=9,ShowComboBox=10,ShowTextEditor=11,ShowFilename=12};
+                ShowColor=7,ShowCheckbox=8,ShowMailbox=9,ShowComboBox=10,ShowTextEditor=11,ShowFilename=12,ShowAbout=14};
 inline Control presentation(const Field& f){
     const uint8_t show=f.show&0x7f;  // 128 is the VECTOR modifier
     switch(f.kind){
-    case 0:return show==ShowSlider?Control::Slider:show==ShowColor?Control::Colour:show==ShowMailbox?Control::NumberWithBounds:Control::Number;
+    case 0:return show==ShowSlider?Control::Slider:show==ShowColor?Control::Colour:show==ShowMailbox?Control::NumberWithBounds:show==ShowAbout?Control::About:Control::Number;
     case 1:return show==ShowSlider?Control::Slider:Control::Number;
     case 2:return show==ShowSlider?Control::SteppedSlider:show==ShowRadio?Control::Chips:show==ShowToggle?Control::Segments:
                   show==ShowNumber?Control::NumberedChoiceList:Control::ChoiceList;
@@ -34,7 +35,7 @@ inline Control presentation(const Field& f){
 }
 inline const char* controlName(Control c){
     static const char* names[]={"number","number-with-bounds","slider","colour","choice-list","numbered-choice-list","segments",
-        "chips","stepped-slider","checkbox","switch","text","digits","multiline","path","reference","action","spacer","structure"};
+        "chips","stepped-slider","checkbox","switch","text","digits","multiline","path","reference","action","spacer","structure","about"};
     return names[int(c)];
 }
 // Drawn as a value box that opens a list of its options.

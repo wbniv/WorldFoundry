@@ -30,7 +30,7 @@ Payload (little endian): `u16` version 1, `u16` format 1 (RGB, 3 bytes a pixel),
 ## Implementation phases
 
 1. ~~**Chunk and field:**~~ done 2026‑12‑12: the chunk and `scripts/about_art.py`, `SHOW_AS_ABOUT` in `oad.h`, `iff.s` and `oas2oad`, the phone asset's `about` entry, and `tests/test_about_art.py` (9 tests). No engine drawing code touched.
-2. **Forms:** TV and phone draw the row; a desktop capture of the About sheet replaces the mockup in this plan.
+2. ~~**Forms:**~~ engine side done 2026‑12‑12: `engine/about_card.h` (parse, the active card, the picture as runs of one colour); `level.cc` reads the `ABUT` locator beside `IPLT`; a new `Control::About` in `runtime_property_presentation.hpp`; the TV form draws Name, Version and a 384 × 216 picture (128 × 72 cells, one rectangle a run); the touch form draws name, version and a 96 × 54 picture in its one row. A damaged card logs `ABOUT_CARD invalid …` and the sheet shows without it. Tests: `tests/test_about_card_cpp.py` (C++ reads what `about_art.py` writes) and the About case in `tests/test_runtime_property_presentation.py`; the engine builds in the container. **Still to do:** a desktop capture of the real sheet, once phase 3 gives the Gompa its field, replaces the mockup here.
 3. **Gompa:** `AboutSettings` fields in `monasterysettings.oas`'s sheet list, `VERSION`, the exporter's thumbnail; rebuild in the containers, regenerate the phone asset, run `audit-level-settings.py --roster clocks --strict`.
 4. **Pack and device:** build the clocks pack, cast1 check that the form opens and the About sheet shows (a look, not a measurement), and that load time and level size are unchanged within noise.
 

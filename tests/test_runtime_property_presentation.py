@@ -185,3 +185,13 @@ def test_path_validation_accepts_fixture(harness, tmp_path):
     path.write_bytes(fixture_payload())
     result = subprocess.run([str(harness), "load", str(path)], capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_the_about_row_draws_the_levels_card(tv):
+    """SHOW_AS_ABOUT: a read-only row whose picture comes from the level's ABUT chunk (engine/about_card.h)."""
+    _, facts = tv
+    words = facts["about"].split()
+    assert words[0] == "about" and words[1] == "about"            # the control is "about" with and without a card
+    bare, card, thumb, bare_thumb = int(words[3]), int(words[5]), int(words[7]), int(words[9])
+    assert bare_thumb == 0                                          # no card: no picture
+    assert thumb >= 1 and card > bare                               # the card's colour is drawn as rectangles

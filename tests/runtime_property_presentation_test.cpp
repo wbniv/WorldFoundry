@@ -5,6 +5,7 @@
 //        presentation load <payload>      (exit 0 when the registry accepts the catalog)
 #include <game/runtime_property_ui.h>
 #include <game/runtime_property_controls.h>
+#include "../engine/about_card.h"
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
@@ -84,5 +85,21 @@ int main(int argc,char** argv){
   const auto* path=focus("str-filename");f.edit.set(path->id,"../outside.png");const bool refused=!f.edit.validate();std::printf("path-refused %d %s\n",int(refused),f.edit.error.c_str());
   f.edit.set(path->id,"plants/leaf.png");std::printf("path-accepted %d\n",int(f.edit.validate()));
   propertyui::textHost()=propertyui::TextHost{};}
+ // 7. The About card (SHOW_AS_ABOUT): a read-only row that draws the level's ABUT card. Re-author a plain
+ //    number as the About field, draw with no card, then with a card of one known colour.
+ {auto* object=f.edit.object();wfprops::Field* about=nullptr;for(auto& x:object->fields)if(x.key=="int-number")about=&x;assert(about);
+  const auto saved=*about;about->show=14;about->readonly=true;about->label="About";
+  focus("int-number");propertyui::syncText(f);
+  auto rowsOf=[&](size_t& count,uint32_t colour,int& matching){auto rects=draw();count=rects.size();matching=0;
+   for(const auto& r:rects)if(r.rgba==((colour<<8)|255u))++matching;
+   std::string control="none";for(const auto& r:propertyui::drawnRows())if(r.field==about->id)control=r.control;return control;};
+  size_t bare=0,withCard=0;int none=0,thumb=0;wfabout::reset();
+  const std::string c0=rowsOf(bare,0x1188ee,none);
+  std::vector<uint8_t> payload={1,0,1,0,16,0,9,0,5,3,'G','o','m','p','a','1','.','0',0,0};
+  for(int i=0;i<16*9;++i){payload.push_back(0x11);payload.push_back(0x88);payload.push_back(0xee);}
+  assert(wfabout::load(payload.data(),payload.size()));
+  const std::string c1=rowsOf(withCard,0x1188ee,thumb);
+  std::printf("about %s %s bare %zu card %zu thumbnail-rects %d bare-thumbnail-rects %d\n",c0.c_str(),c1.c_str(),bare,withCard,thumb,none);
+  wfabout::reset();*about=saved;f.edit.set(about->id,"0");propertyui::syncText(f);}
  host.close();host.bind(nullptr);std::printf("done\n");
 }

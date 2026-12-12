@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include "../../../engine/about_card.h"
 
 namespace propertyui {
 namespace {
@@ -180,6 +181,13 @@ void renderForm(Canvas& c,wfprops::Form& form){
   if(control==wfprops::Control::Path){c.box(valueX,valueY-12,14,22,muted);c.box(valueX+9,valueY-12,5,6,field.readonly?0x1c302affu:card);valueX+=24;
    const std::string value=valueLabel(form,field);const auto slash=value.rfind('/');const std::string folder=slash==std::string::npos?"":value.substr(0,slash+1);
    c.label(valueX,valueY,17,folder,muted,false,listW-70);c.label(valueX+measure(17,folder),valueY,17,value.substr(folder.size()),ink,false,listW-70-measure(17,folder));}
+  else if(control==wfprops::Control::About){
+   // Name and version, and the thumbnail at the row's right end as runs of one colour.
+   const auto& card=wfabout::active();
+   c.label(valueX,valueY,17,card.present()?card.name+"  "+card.version:"No About card",muted,false,listW-150);
+   if(card.present()){const int cols=48,rowsN=27;const float cell=2.f,ox=listX+listW-12-cols*cell,oy=y+10;
+    for(const auto& run:wfabout::runs(card,cols,rowsN))c.box(ox+run.col*cell,oy+run.row*cell,run.length*cell,cell,(run.rgb<<8)|255u);}
+  }
   else if(field.kind!=9&&!segments)c.label(valueX,valueY,17,valueLabel(form,field)+(field.kind==2&&field.show!=2?"  v":""),muted,false,listX+listW-70-valueX);
   if(control==wfprops::Control::NumberWithBounds){const std::string bounds=std::to_string(field.minimum)+" \xe2\x80\x93 "+std::to_string(field.maximum);c.label(listX+listW-16-measure(15,bounds),valueY,15,bounds,muted);}
   if(segments){
