@@ -501,7 +501,7 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 1. ~~**Level id:** `mexican_cuckoo_village` (proposed), `marigold_plaza`, or a region id? Permanent once shipped.~~ **Decided: `mexican_cuckoo_village`** (Will, 2026‑12‑12: "take your recommendations").
 2. ~~**Hour animal:** the Xoloitzcuintli (recommended, for its iconic link to Día de Muertos) or the hummingbird (the rule's bird)?~~ **Decided: the Xoloitzcuintli**, for its iconic link to Día de Muertos (the HOWTO's bird rule allows an iconic reason); the hummingbird stays as a drawn alternative only.
 3. ~~**Ofrendas all year, or only in the Día de Muertos window** (proposed)?~~ **Decided: only in the Día de Muertos window.**
-4. **The cultural review:** who, how it is paid for if it is, and two reviews (proposed) or one.
+4. **The cultural review:** who, how it is paid for if it is, and two reviews (proposed) or one. **Partly answered** (Will, 2026‑12‑12: "i lived in mexico for many years"): the search for a reviewer starts with Will's own knowledge and contacts, not an outside agency. Still to confirm: whether Will gives the first (layout and cast) review himself, and who is asked for the independent second review before release.
 5. ~~**Region:** A, Lake Pátzcuaro (recommended for the look), or B, the Oaxaca valleys?~~ **Decided: A, Lake Pátzcuaro** (Will, 2026‑12‑12).
 6. ~~**Dial:** Roman numerals with the day-night aperture and lit face (proposed), or 24-hour Arabic rings?~~ **Decided: Roman numerals with the day-night aperture and lit face.**
 7. ~~**The clock house as a civic building**, with lantern cupolas and no crosses (proposed)?~~ **Decided: a civic building with lantern cupolas and no crosses.**
@@ -517,7 +517,7 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 
 Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...")`.
 
-- **Decisions (Will, 2026‑12‑12: "1-3, 5-8: take your recommendations"):** questions 1, 2, 3, 6, 7 and 8 take the plan's recommendations as marked above (question 5, Lake Pátzcuaro, was decided separately). Question 11 follows the recommendation (Will, 2026‑12‑12). Question 12 follows the recommendation as well, and 13, 14 and 16 are decided as above (Will, 2026‑12‑12). Question 9 is decided above. Still open: 4 (the cultural review: who and how) and 15 (the flutter's speed).
+- **Decisions (Will, 2026‑12‑12: "1-3, 5-8: take your recommendations"):** questions 1, 2, 3, 6, 7 and 8 take the plan's recommendations as marked above (question 5, Lake Pátzcuaro, was decided separately). Question 11 follows the recommendation (Will, 2026‑12‑12). Question 12 follows the recommendation as well, and 13, 14 and 16 are decided as above (Will, 2026‑12‑12). Question 9 is decided above. Still open: 4 (partly answered: Will's own experience is the starting point; who reviews is to be confirmed) and 15 (the flutter's speed).
 
 - **Decisions (Will, 2026‑12‑12: "Lake Pátzcuaro, for sure!"):** the region is A, Lake Pátzcuaro. Region B (the Oaxaca valleys) is set aside, so the events the seasonal table lists for B only (Noche de Rábanos, the Guelaguetza) leave the build candidates, which narrows question 9. The layout, the lake and the lookout stay as drawn for A.
 

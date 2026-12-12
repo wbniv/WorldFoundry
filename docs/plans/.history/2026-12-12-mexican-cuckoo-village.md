@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/a9f968269) | Marigold Plaza: question 9 (seasonal events): all three that fit the region |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/048e03a66) | Marigold Plaza: question 16 (shared string code) decided |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/eff14ac45) | Marigold Plaza: question 14 is Will's directive: find the largest perm page cast1 can hold |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3af8befe9) | Marigold Plaza: question 13 (the lookout): try the proposed one first, compare with the alternative |
@@ -14,6 +15,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+a9f968269	author	Will Norris
+a9f968269	added	2
+a9f968269	deleted	2
+a9f968269	files	1
+a9f968269	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 048e03a66	author	Will Norris
 048e03a66	added	2
 048e03a66	deleted	2
