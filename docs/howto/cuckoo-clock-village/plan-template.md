@@ -97,10 +97,14 @@ All are self-contained 1440 × 900 pages with a same-basename PNG, under 512 KB
 `render_pngs.sh` and looked at:
 
 - Overhead plan, front elevation, and the Houses drawing at three counts with sites numbered.
-- **Grey-box** view: a live 3D page of flat-shaded blocks for façades, roofs, the clock building, the plaza, the
-  hillside, the bays, and stand-ins for the dial, hatch and animal, seen through the level's own cameras (the held
-  performance view and the Journey keyframes).
-- **Wireframe** view of the same scene and cameras.
+- **Grey-box renderings of the layout at maximum settings**, from **2 to 4 camera angles**: a live 3D page of
+  flat-shaded blocks for façades, roofs, the clock building, the plaza, the hillside, the bays, and stand-ins for the
+  dial, hatch and animal. Maximum settings means Houses at its maximum and every density and effect switch at its
+  fullest, so the page shows the busiest the village gets. Choose the angles to answer different questions: the held
+  performance view (dial, hatch and parade unobstructed), a Journey keyframe, a high oblique view of the whole
+  footprint, and the touring camera's hillside path or a street level view. Each angle is its own page with a
+  same-basename PNG, and the plan names the angle and what to check in it.
+- **Wireframe** view of the same scene, at least from the performance view and the oblique view.
 - Day, dusk, night and performance looks (art, labelled as targets).
 - The settings form replica.
 
