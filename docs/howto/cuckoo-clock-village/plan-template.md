@@ -67,8 +67,9 @@ Which half of the day the dial shows (HOWTO D6), the numerals, how night reads, 
 A table of every element an earlier village already solved (cloth on strings, water, smoke, loading, numerals,
 seasonal events, and so on): the element, the earlier village and its write-up, what was reused (mechanism, code,
 numbers), and what is assumed to carry over untested. Grep `docs/plans/` and `docs/investigations/` for each element
-first (HOWTO, "Assets and care"). Cloth on strings (prayer flags, papel picado, bunting) always cites the prayer-flag
-spike and the Gompa flag plans.
+first (HOWTO, "Assets and care"). Cloth on strings (prayer flags, papel picado, bunting) follows the cloth sub-HOWTO
+(`cuckoo-clock-village/cloth-and-flags.md`) and uses its `cloth/` module; the row says which numbers are assumed
+(its cost table separates measured from assumed).
 
 ## World and life
 
