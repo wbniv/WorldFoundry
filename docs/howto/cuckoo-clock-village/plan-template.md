@@ -82,7 +82,9 @@ without this section.
    props, effects, the dial and hands, hatch, the animal, each performer, ground, hillside, skydome), its triangle
    estimate, and the texture page it uses.
 2. **Texture pages.** A table: page name, size, tiles or not, UV layout grid, palette, which models use it.
-   Palette comes from the concept art.
+   Palette comes from the concept art. State the perm page size chosen: 2048 × 2048 (16 MiB, cast1's measured
+   budget) is a default, not a cap, and textile-rs can grow it to 4096 × 4096. Say what a bigger page would buy and
+   cost, and that it needs measuring on cast1 (HOWTO, "Assets and care").
 3. **Generated.** Codex's image generator renders every page from prompts that Claude writes (never painted by hand
    or procedurally). Prompts live in `wflevels/<id>/textures/prompts/`, the full-resolution PNGs in
    `wflevels/<id>/textures/src/`, and `PROVENANCE.md` records tool, date and prompt. Each result is checked by eye;
@@ -105,13 +107,22 @@ All are self-contained 1440 × 900 pages with a same-basename PNG, under 512 KB
   footprint, and the touring camera's hillside path or a street level view. Each angle is its own page with a
   same-basename PNG, and the plan names the angle and what to check in it.
 - **Wireframe** view of the same scene, at least from the performance view and the oblique view.
-- Day, dusk, night and performance looks (art, labelled as targets).
+- Day, dusk, night and performance looks: the concept art where it exists, labelled as a target; where it does not,
+  drawings from the layout data, labelled as drawings (say which).
 - The settings form replica.
 
 ## How it fits together
 
 Mermaid diagrams of the mechanism: a flow from clock time to the show, the settings path, the build pipeline. Render
 the page and confirm each one drew (quote labels that contain `@`; use `<br/>` for line breaks).
+
+## Lessons reused
+
+A table of every element an earlier village already solved (cloth on strings, water, smoke, loading, numerals,
+seasonal events, and so on): the element, the earlier village and its write-up, what was reused (mechanism, code,
+numbers), and what is assumed to carry over untested. Grep `docs/plans/` and `docs/investigations/` for each element
+first (HOWTO, "Assets and care"). Cloth on strings (prayer flags, papel picado, bunting) always cites the prayer-flag
+spike and the Gompa flag plans.
 
 ## Cost and budget
 
