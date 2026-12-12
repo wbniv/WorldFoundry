@@ -160,7 +160,7 @@ Weather has a standard shape: **Winter months / On / Off** (or the village’s s
 - A remark such as “robot dogs are fine” permits something; it does not require it everywhere.
 - Say what must **not** appear. A “skydome” in a prompt can come back as a glass bell jar: ask for an open sky.
 - Ask for the look explicitly (handcrafted, or realistic materials), and label results as visual targets, not captures.
-- **Running `codex exec` from a script (seen 2026‑12‑12, Marigold Plaza):** pass `stdin=subprocess.DEVNULL`. Inside the tool shell its stdin is an inherited socket that never closes, and `codex exec` waits on it (a test hung for 10 minutes; with it closed the same job took 63 seconds). Run one job at a time, or compare hashes afterwards: with four parallel jobs one result was a copy of another job's image. [`run_codex.py`](../../wflevels/mexican_cuckoo_village/textures/run_codex.py) does both and skips a prompt whose image already exists.
+- **Running `codex exec` from a script (seen 2026‑12‑12, Marigold Plaza):** pass `stdin=subprocess.DEVNULL`. Inside the tool shell its stdin is an inherited socket that never closes, and `codex exec` waits on it (a test hung for 10 minutes; with it closed the same job took 63 seconds). Run one job at a time, or compare hashes afterwards: with four parallel jobs one result was a copy of another job's image. [`run_codex.py`](../../wflevels/mexican_cuckoo_village/textures/run_codex.py) does both and skips a prompt whose image already exists.
 
 ## Assets and care
 
