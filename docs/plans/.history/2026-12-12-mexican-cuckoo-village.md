@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/eff14ac45) | Marigold Plaza: question 14 is Will's directive: find the largest perm page cast1 can hold |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3af8befe9) | Marigold Plaza: question 13 (the lookout): try the proposed one first, compare with the alternative |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/caaec8de1) | Marigold Plaza: fix the strikethrough on question 12 |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/8a66a1e3d) | Marigold Plaza: question 12 (settings) takes the recommendation |
@@ -12,6 +13,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+eff14ac45	author	Will Norris
+eff14ac45	added	2
+eff14ac45	deleted	2
+eff14ac45	files	1
+eff14ac45	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 3af8befe9	author	Will Norris
 3af8befe9	added	3
 3af8befe9	deleted	3
