@@ -147,6 +147,8 @@ features each get their own live switch, compared by the [pack HOWTO's procedure
 
 A table of the village's big tiled surfaces (ground, terraces, hillside, roofs, long walls, water): the surface, the view it is seen from (the held view, which Journey keyframes), whether its texture is minified there (more texels than screen pixels), the mip and atlas risk (bleeding at lower mips, alpha cutouts, palettes), and the A/B/A measurement planned in Phase 0: the global Mipmapping setting off and on in the same build on cast1, presented FPS, frame pacing and GPU memory (HOWTO, "Minified surfaces"). If no surface is minified, say why.
 
+Record the actual `MIPMAP_TEXTURES` build inputs and verify the built assets and target backend; a default-on global switch alone does not add mip levels. Separately state whether the level has distance-based geometry LOD, how its variants switch, and how close and distant views, popping and performance will be checked. Mipmaps are texture filtering, not mesh LOD. Keep independently tested features live-switchable in the same build and seek permission for any needed engine change.
+
 ## Build and gates
 
 The directory (`wflevels/<id>/` with `build.sh`, `timeline.py`, `forth.py`, the Blender generator, `README.md`), the

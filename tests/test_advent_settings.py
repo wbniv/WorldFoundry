@@ -6,6 +6,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_sky_and_lod_are_live_default_on_checkboxes():
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    oad = ROOT / 'wfsource/source/oas/adventsettings.oad'
+    fields = {f['key']: f for f in json.loads(subprocess.check_output([catalog, oad], text=True))['fields']}
+    for name in ('Stars', 'Stars twinkle', 'Moon', 'Moon glow', 'Detail LOD'):
+        setting = fields[name]
+        assert (setting['kind'], setting['min'], setting['max'], setting['default'], setting['live']) == ('Bool', 0, 1, 1, True)
+
+
+def test_candle_modes_are_live_and_default_on():
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    oad = ROOT / 'wfsource/source/oas/adventsettings.oad'
+    fields = {f['key']: f for f in json.loads(subprocess.check_output([catalog, oad], text=True))['fields']}
+    field = fields['Candles']
+    assert (field['kind'], field['choices'], field['min'], field['max'], field['default'], field['live']) == (
+        'Enum', 'Off|On|Night', 0, 2, 1, True)
+
+
 def test_snowfall_schema_and_registry():
     oas = ROOT / 'wfsource/source/oas'
     catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'

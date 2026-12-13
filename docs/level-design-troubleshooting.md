@@ -688,6 +688,12 @@ iffcomp-rs -binary -o=../<name>-standalone.iff <name>-standalone.iff.txt
 
 ---
 
+## Distant textures shimmer or the frame rate drops
+
+Check both the build and the runtime: the global Mipmapping checkbox cannot enable mip levels the level did not build. Inspect `textile.flags` for `MIPMAP_TEXTURES`, confirm the built IFF contains its mip assets, and verify the target backend actually samples them. Compare the live switch off/on/off at a fixed camera, reporting presented FPS over recorded windows and checking close and far atlas edges. Do not put black-key alpha-cutout textures on the mip-safe page; its key and sampling limitations are documented in [cloth and flags](howto/cuckoo-clock-village/cloth-and-flags.md). See [level building](level-building.md#materials-and-cast1-performance) for the full authoring procedure.
+
+Mipmapping does not create geometry LOD. Verify that a level explicitly authors and switches its mesh variants before assuming distance-based detail reduction is active; check transitions and measure the feature with a live setting. Discuss engine changes separately.
+
 ## Texture atlas empty / Room0.tga is 146 bytes
 
 **Symptom:** After `textile-rs` runs, `Room0.tga` is only 146 bytes (4×16 pixels). The mesh

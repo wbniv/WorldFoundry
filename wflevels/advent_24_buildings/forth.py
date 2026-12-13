@@ -18,6 +18,7 @@ from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout as L  # noqa: E402
+import moon_forth  # noqa: E402
 
 # scratch cells
 T0, T1, T2, T3, T4, T5, T6, T7, T8, T9 = range(L.C_TMP0, L.C_TMP0 + 10)
@@ -38,10 +39,13 @@ CAMERA_FIELDS = (('Camera motion', 3, C_MODE), ('Camera control', 1, C_CTRL))
 DETAIL_FIELD = 'Building detail'      # one checkbox for every modelled extra (window relief and, later, the awning and the pagoda skirts)
 FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = 'Forest', 'Candles', 'Forest candles', 'Flicker', 'Time of day'
 HAZE_FIELD = 'Depth haze'
+STARS_FIELD, TWINKLE_FIELD, MOON_FIELD, GLOW_FIELD = 'Stars', 'Stars twinkle', 'Moon', 'Moon glow'
+DETAIL_LOD_FIELD = 'Detail LOD'
 MANY_CANDLES_FIELD = 'Candles on every forest tree'     # the forest and the candles (candle_words)
 DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133,
                   **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}, DETAIL_FIELD: 142, 'Camera motion': 143, 'Camera control': 144,
-                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, MANY_CANDLES_FIELD: 148, FLICKER_FIELD: 149, TIME_FIELD: 150, HAZE_FIELD: 151}
+                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, MANY_CANDLES_FIELD: 148, FLICKER_FIELD: 149, TIME_FIELD: 150, HAZE_FIELD: 151,
+                  STARS_FIELD: 152, TWINKLE_FIELD: 153, MOON_FIELD: 154, GLOW_FIELD: 155, DETAIL_LOD_FIELD: 156}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed
@@ -280,9 +284,11 @@ def tod_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
         steps += [f"{amount} av@ {L.OPACITY_CELL} {ix[sky]} write-actor-mailbox",
                   f"{amount} av@ {lit(alpha)} * {L.OPACITY_CELL} {ix[veil]} write-actor-mailbox",
                   f"{amount} av@ 0 > if 1 else 0 then dup {sky_cell} av! {veil_cell} av!"]
+    # The camera eases towards the requested shot, so OUT_E is not necessarily
+    # where it is being rendered. Follow the camera actor itself during fly-ins.
     for veil in ('TodVeilDay', 'TodVeilNight'):
-        for k, axis in enumerate(('X_POS', 'Y_POS', 'Z_POS')):
-            steps.append(f"{OUT_E + k} av@ INDEXOF_{axis} {ix[veil]} write-actor-mailbox")
+        for axis in ('X_POS', 'Y_POS', 'Z_POS'):
+            steps.append(f"INDEXOF_{axis} {ix['Camera']} read-actor-mailbox INDEXOF_{axis} {ix[veil]} write-actor-mailbox")
     return [": av-tod " + " ".join(steps) + " ;"]
 
 
@@ -296,16 +302,92 @@ def haze_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
             f"{L.FOG_NEAR_MBX} av@ {L.C_FOGN} av! {L.FOG_FAR_MBX} av@ {L.C_FOGF} av! ;"]
 
 
+def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
+    """Night sky gates and opacity; the lunar calculation runs on clock changes."""
+    for i in range(moon_forth.MOON_PHASE_COUNT):
+        if ix[f'NightMoon{i:02}'] != ix['NightMoon00'] + i:
+            raise ValueError('moon actors must have consecutive indices')
+
+    def get(name, default=1):
+        return f"{ix['AdventSettings']} {fields[name]} property@ if else drop {default} then"
+
+    bindings = {'SKY_LAST_GATE': 972, 'SKY_LAST_INDEX': 973, 'SKY_INITIALIZED': 974,
+                'SKY_AMOUNT': 975, 'SKY_GATE': 976, 'SKY_NIGHT_AMOUNT': L.C_FLK,
+                'SKY_CLOCK_SECONDS': C_SOD, 'SKY_STARS_VISIBLE': L.VIS_SKY_STARS,
+                'SKY_GLOW_VISIBLE': L.VIS_SKY_MOON_GLOW,
+                'SKY_NIGHT_END': 6 * 3600, 'SKY_NIGHT_START': 18 * 3600}
+    names = [f': {name} {number} ;' for name, number in bindings.items()]
+    steps = ['moon-tick',
+             # At the blue-hour midpoint the sky's night opacity is zero.
+             # Keep a visible night cue until 06:00 and from 18:00.
+             f"SKY_NIGHT_AMOUNT av@ SKY_AMOUNT av! "
+             f"{get(TIME_FIELD, L.TOD_DUSK)} {L.TOD_CLOCK} = if "
+             f"SKY_CLOCK_SECONDS av@ SKY_NIGHT_END < SKY_CLOCK_SECONDS av@ SKY_NIGHT_START >= | if "
+             f"SKY_AMOUNT av@ .35 max SKY_AMOUNT av! else 0 SKY_AMOUNT av! then then",
+             f"{get(STARS_FIELD)} SKY_AMOUNT av@ 0 > * if 1 else 0 then SKY_STARS_VISIBLE av!"]
+    steps.append('SKY_STARS_VISIBLE av@ if')
+    for group in range(L.SKY_STAR_GROUPS):
+        steps.append(f"{get(TWINKLE_FIELD)} if SKY_CLOCK_SECONDS av@ 5 / {lit(group * .23)} + sin-rev .16 * .84 + "
+                     f"else 1 then SKY_AMOUNT av@ * INDEXOF_MATERIAL_OPACITY {ix[f'NightStars{group}']} write-actor-mailbox")
+    steps.append('then')
+    steps += [
+        f"{get(MOON_FIELD)} SKY_AMOUNT av@ 0 > * if 1 else 0 then SKY_GATE av!",
+        f"SKY_INITIALIZED av@ 0 = SKY_GATE av@ SKY_LAST_GATE av@ = not | MOON_INDEX moon@ SKY_LAST_INDEX av@ = not | if "
+        f"SKY_GATE av@ MOON_VISIBILITY_BASE MOON_INDEX moon@ + av! "
+        f"SKY_GATE av@ SKY_LAST_GATE av! MOON_INDEX moon@ SKY_LAST_INDEX av! 1 SKY_INITIALIZED av! then",
+        f"SKY_GATE av@ if SKY_AMOUNT av@ INDEXOF_MATERIAL_OPACITY {ix['NightMoon00']} MOON_INDEX moon@ + write-actor-mailbox then",
+        f"{get(GLOW_FIELD)} SKY_GATE av@ * if 1 else 0 then SKY_GLOW_VISIBLE av!",
+    ]
+    steps.append('SKY_GLOW_VISIBLE av@ if')
+    for ring in range(L.SKY_GLOW_RINGS):
+        alpha = .32 * (1 - ring / L.SKY_GLOW_RINGS) ** 2
+        steps.append(f"MOON_ILLUMINATION moon@ SKY_AMOUNT av@ * {lit(alpha)} * "
+                     f"INDEXOF_MATERIAL_OPACITY {ix[f'NightMoonGlow{ring}']} write-actor-mailbox")
+    steps.append('then')
+    return names + [': av-sky ' + ' '.join(steps) + ' ;']
+
+
+def detail_lod_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
+    """Hide distant relief; recompute only after a setting or camera change."""
+    bindings = {'LOD_VIS_BASE': L.VIS_DETAIL0, 'LOD_CENTRES': CENTRE0,
+                'LOD_EYE': OUT_E, 'LOD_MASTER': L.VIS_DETAIL,
+                'LOD_LAST_X': 1004, 'LOD_LAST_Y': 1005, 'LOD_LAST_Z': 1006,
+                'LOD_LAST_MASTER': 1007, 'LOD_LAST_SETTING': 1008, 'LOD_STARTED': 1009,
+                'LOD_POINT': 1010, 'LOD_CELL': 1011, 'LOD_SETTING': 1012}
+    words = [f': {name} {number} ;' for name, number in bindings.items()]
+    near = lit(L.DETAIL_LOD_DISTANCE - L.DETAIL_LOD_HYSTERESIS)
+    far = lit(L.DETAIL_LOD_DISTANCE + L.DETAIL_LOD_HYSTERESIS)
+    words += [
+        ': lod-square dup * ;',
+        ': lod-camera-moved LOD_EYE av@ LOD_LAST_X av@ - lod-square '
+        'LOD_EYE 1 + av@ LOD_LAST_Y av@ - lod-square + '
+        'LOD_EYE 2 + av@ LOD_LAST_Z av@ - lod-square + 1 > ;',
+        ': lod-distance LOD_EYE av@ LOD_POINT av@ av@ - lod-square '
+        'LOD_EYE 1 + av@ LOD_POINT av@ 1 + av@ - lod-square + '
+        'LOD_EYE 2 + av@ LOD_POINT av@ 2 + av@ - lod-square + ;',
+        ': lod-one dup 3 * LOD_CENTRES + LOD_POINT av! LOD_VIS_BASE + LOD_CELL av! '
+        'LOD_MASTER av@ if LOD_SETTING av@ if lod-distance '
+        f'LOD_CELL av@ av@ if {far} else {near} then dup * < if 1 else 0 then '
+        'else 1 then else 0 then LOD_CELL av@ av! ;',
+        f": av-detail-lod {ix['AdventSettings']} {fields[DETAIL_LOD_FIELD]} property@ if else drop 1 then LOD_SETTING av! "
+        'LOD_STARTED av@ 0 = LOD_SETTING av@ LOD_LAST_SETTING av@ = not | '
+        'LOD_MASTER av@ LOD_LAST_MASTER av@ = not | lod-camera-moved | if '
+        '24 0 do i lod-one loop '
+        'LOD_EYE av@ LOD_LAST_X av! LOD_EYE 1 + av@ LOD_LAST_Y av! LOD_EYE 2 + av@ LOD_LAST_Z av! '
+        'LOD_SETTING av@ LOD_LAST_SETTING av! LOD_MASTER av@ LOD_LAST_MASTER av! 1 LOD_STARTED av! then ;',
+    ]
+    return words
+
+
 def candle_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
-    """The Forest, Candles and Flicker checkboxes (docs/plans/2026-12-04-advent-candles-and-time-of-day.md). The candles are lit when
-    Candles and Window lights are on and a door is eligible (December); the finale tree's candles also need its day. Each flame class
+    """Candles are off, on in December, or on during December nights; the finale tree's candles also need its day. Each flame class
     shows pose 1 while sin(2 pi (2.3 t + p)) + sin(2 pi (3.7 t + 2 p)) > 0 and pose 2 otherwise (Flicker off holds pose 1)."""
     settings = ix['AdventSettings']
 
     def get(name: str) -> str:
         return f"{settings} {fields[name]} property@ if else drop 1 then"
 
-    steps = [f"{get(CANDLES_FIELD)} {C_LIGHTS} av@ * {C_N} av@ 0 > if 1 else 0 then * {L.C_CAND} av!",
+    steps = [f"{get(CANDLES_FIELD)} dup 1 = swap 2 = {C_SOD} av@ 21600 < {C_SOD} av@ 64800 >= | & | {C_N} av@ 0 > & if 1 else 0 then {L.C_CAND} av!",
              f"{get(FLICKER_FIELD)} {L.C_FLK} av!",
              f"{C_MS} av@ 60 av-mod {L.C_FT} av!"]
     steps.insert(2, f"{L.C_CAND} av@ {get(FOREST_FIELD)} * {get(FOREST_CANDLES_FIELD)} * {L.C_FOR} av!")
@@ -375,10 +457,10 @@ def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
 def definitions(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFAULT_FIELDS) -> str:
     assert mode in ('app', 'dream')
     lines = [f"\\ Advent 24 Buildings director ({mode}; generated by wflevels/advent_24_buildings/forth.py; do not edit)"]
-    lines += base_words() + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall']) + look_words(ix, fields) + candle_words(ix, fields) + haze_words(ix, fields) + tod_words(ix, fields)
+    lines += base_words() + [moon_forth.definitions()] + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall']) + look_words(ix, fields) + detail_lod_words(ix, fields) + candle_words(ix, fields) + haze_words(ix, fields) + tod_words(ix, fields) + sky_words(ix, fields)
     lines += dream_words() if mode == 'dream' else app_words()
     body = "av-dream" if mode == 'dream' else "av-app"
-    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks av-snow av-looks av-candles av-tod av-haze ;")
+    lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks av-snow av-looks av-detail-lod av-candles av-tod av-sky av-haze ;")
     return "\n".join(lines)
 
 
@@ -388,7 +470,8 @@ def director_script(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFA
 
 def default_indices() -> Dict[str, int]:
     """Actor indices for tests run without a generated level (the generator passes the real map)."""
-    names = ['cs_wide', 'LookAt', 'Focus', 'Lock', 'TodSkyDay', 'TodSkyNight', 'TodVeilDay', 'TodVeilNight'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)] + ['StationHour', 'StationMinute', 'WatermillWheel', 'WindmillSails', 'StationTrain', 'AdventSettings'] + [f'Smoke{d:02}' for d in L.SMOKE_DOORS] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
+    names = ['cs_wide', 'Camera', 'LookAt', 'Focus', 'Lock', 'TodSkyDay', 'TodSkyNight', 'TodVeilDay', 'TodVeilNight'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)] + ['StationHour', 'StationMinute', 'WatermillWheel', 'WindmillSails', 'StationTrain', 'AdventSettings'] + [f'Smoke{d:02}' for d in L.SMOKE_DOORS] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
+    names += [f'NightMoon{i:02}' for i in range(moon_forth.MOON_PHASE_COUNT)] + [f'NightStars{i}' for i in range(L.SKY_STAR_GROUPS)] + [f'NightMoonGlow{i}' for i in range(L.SKY_GLOW_RINGS)]
     return {n: 10 + k for k, n in enumerate(names)}
 
 

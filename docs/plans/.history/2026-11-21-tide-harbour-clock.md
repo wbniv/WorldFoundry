@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-26](https://github.com/wbniv/WorldFoundry/commit/24cd353e3) | Tide Harbour: cap the krathongs at 70 (Will); cast1 night 31.07 FPS steady; math step 6 PASS |
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/7ed6d60c5) | Check in Aquarium and Clocks development build inputs |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/ba9dae81f) | Tide plan: Tide ships in the Clocks APK; the About row needs a Clocks build from the current branch |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/2c3aea8e2) | Tide Harbour: the OpenStreetMap credit moves from the panel to a read-only About row in the settings form |
@@ -30,6 +31,11 @@
 | [2026-11-21](https://github.com/wbniv/WorldFoundry/commit/77614a8ce) | Tide Harbour plan: the second 3D clock, and the clocks bundle that holds it |
 
 <!--history-meta v1
+24cd353e3	author	Will Norris
+24cd353e3	added	1
+24cd353e3	deleted	1
+24cd353e3	files	1
+24cd353e3	body	Will, 2026-11-26: "cap the count at about 70", after the nighttime cast1\nprofile at 100 floats held 24.58 FPS (J-f98fe5c023f4; 30 FPS broke near\n75-80). KRATHONG_MAX 100 -> 70: the float pool and the Krathong count range\n(.oas/.ht/.oad 0..70, default 30), 176 posed actors. Level rebuilt in the\nBlender container, phone asset regenerated, Clocks bundle repacked (with\n02377b71e's Lighthouse and Mirror and Haze). Budget tests at 176, citing\nthe decision and the evidence; settings and settings-type tests follow\nKRATHONG_MAX. D7 records the change.\n\ncast1 at night, Every night + 70, normal 1.2 s spacing (J-dc1b9469126b,\nAPK 052292fc...): steady 140-270 s 31.07 FPS, p50 33.37 ms, p95 50.05 ms;\nthe 30 FPS gate holds. Festival nights / 30 restored in the run.\n\nForth math words plan, verification 6 re-run in the container: PASS\n(194 passed, 15 skipped). Math item and the Tide budget item move to Done.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPBXQwjNMi8EXwe2or
 7ed6d60c5	author	Will Norris
 7ed6d60c5	added	12
 7ed6d60c5	deleted	0

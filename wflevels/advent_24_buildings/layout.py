@@ -128,6 +128,9 @@ VIS_LOOK_PLAIN0 = 390          # 390..397: its plain twin is visible
 VIS_FACADE_LIT0 = 400          # 400..423: door n's painted lit facade (its window light, with the facades on)
 VIS_PLAIN_WIN0 = 430           # 430..453: door n's plain lit windows (its window light, with the facades off)
 VIS_DETAIL = 398               # the Building detail checkbox: the window relief and the other modelled extras are drawn
+VIS_DETAIL0 = 980              # 980..1003: per-building detail, controlled by distance LOD
+DETAIL_LOD_DISTANCE = 90.0     # keep full detail in the normal fixed wide view
+DETAIL_LOD_HYSTERESIS = 2.0    # metres either side of the cutoff
 # The forest and the candles (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): three visibility cells for the static meshes
 # and one cell for each pose of each flame class. The flames of every tree are split over FLAME_CLASSES classes, a candle k in
 # class k % FLAME_CLASSES, and each class flickers on its own phase; the finale tree's flames are one more class.
@@ -145,6 +148,9 @@ FLAME_PHASE = 0.618034         # class c has phase frac(c * FLAME_PHASE)
 # engine's per-actor opacity (mailbox OPACITY_CELL, as the cuckoo village's sky), and a day and a night veil, small cubes that follow the
 # camera, which lighten or darken everything it sees. A layer is only drawn (its visibility cell) while its opacity is above zero.
 VIS_TOD_SKY_DAY, VIS_TOD_SKY_NIGHT, VIS_TOD_VEIL_DAY, VIS_TOD_VEIL_NIGHT = 490, 491, 492, 493
+VIS_SKY_STARS, VIS_SKY_MOON_GLOW = 928, 929
+SKY_STAR_GROUPS, SKY_STARS_PER_GROUP = 4, 24
+SKY_GLOW_RINGS, SKY_GLOW_SEGMENTS = 8, 24
 OPACITY_CELL = 3051            # the engine's per-actor material opacity mailbox (actor.cc)
 TOD_DUSK, TOD_CLOCK, TOD_DAY, TOD_NIGHT = 0, 1, 2, 3
 TOD_RISE, TOD_FALL, TOD_FADE = 19800, 63000, 3600       # light rises 05:30 to 06:30 and falls 17:30 to 18:30 (seconds of the day)

@@ -37,7 +37,7 @@ HOST = (mm.HOST
                  '      for (auto& kv : mbx) if ((kv.first >= 300 && kv.first < 600) || kv.first == 1937 || kv.first == 1938) printf("V %d %.9g\\n", kv.first, kv.second);'))
 assert 'eval("av-tick")' in HOST and '"V %d' in HOST, 'the Minute Machine host changed: patch points not found'
 CONSTANTS = ["FOG_NEAR", "FOG_FAR", "X_POS", "Y_POS", "Z_POS", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
-             "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW"]
+             "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW", "WALL_UTC_OFFSET", "MATERIAL_OPACITY"]
 
 
 class Host:
@@ -48,16 +48,18 @@ class Host:
 
     def frame(self, day: int, sod: float, dt: float = 1 / 60, raw: int = 0, snow: int = 1,
               ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1,
-              candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1, many_candles: int = 0, haze: int = 1):
+              candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1, many_candles: int = 0, haze: int = 1,
+              stars: int = 1, twinkle: int = 1, moon: int = 1, glow: int = 1, utc_offset: int = 0, detail: int = 1, detail_lod: int = 1):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
-                        ("DELTA_TIME", dt), ("HARDWARE_JOYSTICK1_RAW", raw)):
+                        ("DELTA_TIME", dt), ("HARDWARE_JOYSTICK1_RAW", raw), ("WALL_UTC_OFFSET", utc_offset)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
         # the property@ stub answers field N from mailbox 1000 + N: every settings field has its default unless set here
         values = {"Snowfall": snow, "Ambient motion": ambient, "Camera drift": drift, "Window lights": lights, "Reveal pace": pace,
-                  "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: 1,
+                  "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: detail,
                   AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FOREST_CANDLES_FIELD: forest_candles, AF.MANY_CANDLES_FIELD: many_candles, AF.FLICKER_FIELD: flicker, AF.TIME_FIELD: tod, AF.HAZE_FIELD: haze,
+                  AF.STARS_FIELD: stars, AF.TWINKLE_FIELD: twinkle, AF.MOON_FIELD: moon, AF.GLOW_FIELD: glow, AF.DETAIL_LOD_FIELD: detail_lod,
                   **dict(zip(AF.LOOK_FIELDS, AF.LOOK_DEFAULTS))}
         for name, index in AF.DEFAULT_FIELDS.items():
             self.proc.stdin.write(f"M {1000 + index} {values[name]}\n")

@@ -109,7 +109,7 @@ def test_the_candle_cells_follow_the_settings_the_season_and_the_finale():
     assert all(cells.get(L.FLAME0 + 2 * c, 0) + cells.get(L.FLAME0 + 2 * c + 1, 0) <= 1 for c in range(L.FLAME_CLASS_COUNT))
     assert tl.candle_cells(dec12, 64800.0, candles=0)[L.VIS_CANDLES] == 0
     assert tl.candle_cells(dec12, 64800.0, forest=0)[L.VIS_FOREST] == 0
-    assert tl.candle_cells(dec12, 64800.0, lights=0)[L.VIS_CANDLES] == 0
+    assert tl.candle_cells(dec12, 64800.0, lights=0)[L.VIS_CANDLES] == 1
     still = tl.candle_cells(dec12, 64800.0, flicker=0)
     assert all(still[L.FLAME0 + 2 * c] == 1 and still[L.FLAME0 + 2 * c + 1] == 0 for c in range(L.FLAME_CLASSES))
     dec24 = tl.dream(tl.day_number(2026, 12, 24), 64800.0)

@@ -528,6 +528,15 @@ Plan: [global level settings](plans/2026-11-22-global-level-settings.md).
 
 ### Materials and Cast1 performance
 
+#### Mipmaps and geometry LOD are separate
+
+The global **Mipmapping** setting is on by default, but it can only use mip levels that the level's assets and backend provide. A new level does not automatically acquire mipmapped textures. List suitable minified textures in its `textile.flags` as `MIPMAP_TEXTURES=texture-a.tga,texture-b.tga`; the level build passes that list to Textile and attaches the generated mip assets. For a working example see [Gompa's flags](../wflevels/monastery_village/textile.flags). Verify the built output and the actual target backend, then compare the live setting off/on/off in one running build with the camera and other settings fixed. Show presented FPS over recorded windows, inspect near and far views and measure GPU memory separately from the level's arena.
+
+Packed atlas edges, palette changes and alpha-cutout materials need special checks. In particular, the mip-safe page path turns black key texels opaque and the modern renderer does not sample mips for alpha-cutout materials; do not put those cutouts on a mip-safe page. See [cloth and flags](howto/cuckoo-clock-village/cloth-and-flags.md) and [production mipmapping](plans/2026-12-06-production-mipmapping.md).
+
+Mipmaps reduce texture sampling cost and aliasing; they do not simplify geometry. Do not assume a level automatically has distance-based mesh LOD. Identify whether a level actually authors and switches variants, and measure its cost and visible transitions from both close and distant views before introducing them. Keep each independently tested feature on a live level setting, preserve scene defaults, and use the same camera and measurement windows for comparisons. Runtime engine changes need separate permission.
+
+
 The modern renderer supports painted textures, palette recoloring, lighting,
 fog, prelit materials, texture × vertex-color modulation, alpha cutouts and
 translucency. The opaque-texture shader specialization was measured on

@@ -2,7 +2,7 @@
 # Throwaway Phase 0 device APK: the lava lamp spike APK (the tidespike activities: level 0) with assets/cd.iff replaced
 # by one Advent level and its package renamed org.worldfoundry.lavaspike -> org.worldfoundry.adventspk (the same length,
 # swapped in the binary manifest and resource table), re-aligned and signed with the debug key. Not the Advent package.
-#   bash wflevels/advent_24_buildings/device_test_apk.sh [dream|app|fps|texture|atlas|probeN]   (probeN: the texture probe, with N-sized
+#   bash wflevels/advent_24_buildings/device_test_apk.sh [dream|app|sky|sky-app|sky-low|fps|texture|atlas|probeN]   (probeN: the texture probe, with N-sized
 #   room slots in assets/wf_args.txt; build it first with probe_build.sh N)
 # docs/plans/2026-12-01-advent-24-buildings.md, Phase 0.
 set -euo pipefail
@@ -12,10 +12,13 @@ esac
 MODE="${1:-dream}"
 ADVENT_PACKAGE_ID="${ADVENT_PACKAGE_ID:-org.worldfoundry.adventspk}"
 case "$MODE" in dream) LEVEL=advent_24_buildings_screensaver ;; app) LEVEL=advent_24_buildings ;;
+    sky) LEVEL=advent_24_buildings_screensaver_night_sky_review ;;
+    sky-app) LEVEL=advent_24_buildings_night_sky_review ;;
+    sky-low) LEVEL=advent_24_buildings_screensaver_night_sky_diagnostic ;;
     fps) LEVEL=advent_24_buildings_screensaver_fps ;;
     texture) LEVEL=advent_24_buildings_screensaver_fps_texture_probe ;;
     atlas) LEVEL=advent_24_buildings_screensaver_fps_atlas_probe ;;
-    probe[0-9]*) LEVEL=advent_24_buildings_$MODE ;; *) echo "mode: dream|app|fps|texture|atlas|probeN" >&2; exit 2 ;; esac
+    probe[0-9]*) LEVEL=advent_24_buildings_$MODE ;; *) echo "mode: dream|app|sky|sky-app|sky-low|fps|texture|atlas|probeN" >&2; exit 2 ;; esac
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 TOOLS="${ANDROID_BUILD_TOOLS:-/home/will/android-sdk-local/build-tools/34.0.0}"
@@ -28,7 +31,11 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 cp "build-docker/advent-24/$LEVEL-cd.iff" "$WORK/cd.iff"
 : > "$WORK/wf_args.txt"
-if [[ "$MODE" != texture ]]; then
+if [[ "$MODE" == sky || "$MODE" == sky-app || "$MODE" == sky-low ]]; then
+    # Match the release bundle: the one-room atlas is on the permanent page,
+    # whose engine default accommodates it. Do not impose the old 1024 limit.
+    printf '%s\n' '--vram-slot-width=2048' '--vram-slot-height=2048' > "$WORK/wf_args.txt"
+elif [[ "$MODE" != texture ]]; then
     if [[ "$MODE" == probe* ]]; then N="${MODE#probe}"; else N=2048; fi
     printf -- '--vram-slot-width=%s\n--vram-slot-height=%s\n--vram-perm-width=1024\n--vram-perm-height=1024\n--vram-width=%s\n--vram-height=%s\n' \
         "$N" "$N" "$((2 * N))" "$N" > "$WORK/wf_args.txt"

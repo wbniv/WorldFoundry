@@ -19,12 +19,17 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Camera motion,,0,3,3,"Still|Drift|Orbit|Orbit and tour",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How the wide camera moves (needs Camera drift on)")
     TYPEENTRYINT32(Camera control,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Hold the D-pad to turn and move the camera")
     TYPEENTRYINT32(Forest,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Fir trees planted on the back shelf (costs frames)")
-    TYPEENTRYINT32(Candles,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Candles on the village trees from dusk in December (costs frames)")
+    TYPEENTRYINT32(Candles,,0,2,1,"Off|On|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Candles in December: always on, off, or on from 18:00 to 06:00")
     TYPEENTRYINT32(Forest candles,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A few candles on the forest trees on the back shelf: 3 each on 24 trees (needs Forest and Candles)")
     TYPEENTRYINT32(Candles on every forest tree,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A small flickering flame, two on every forest tree (needs Forest and Candles; costs frames)")
     TYPEENTRYINT32(Flicker,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The candle flames flicker; off holds them still")
     TYPEENTRYINT32(Time of day,,0,3,0,"Dusk|Follow the clock|Day|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Dusk is the design; the clock follows 05:30 to 06:30 and 17:30 to 18:30")
     TYPEENTRYINT32(Depth haze,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A faint haze that fades the back shelf and the forest into the distance")
+    TYPEENTRYINT32(Stars,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show stars at night")
+    TYPEENTRYINT32(Stars twinkle,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the stars (needs Stars)")
+    TYPEENTRYINT32(Moon,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the current phase of the moon at night")
+    TYPEENTRYINT32(Moon glow,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A soft glow around the moon (needs Moon)")
+    TYPEENTRYINT32(Detail LOD,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Hide distant building relief while retaining nearby detail (needs Building detail)")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
 TYPEFOOTER

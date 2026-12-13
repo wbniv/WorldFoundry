@@ -349,7 +349,7 @@ def flame_x(sod: float, cls: int) -> float:
 
 
 def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest: int = 0, lit_many: int = 0):
-    """cell -> 0/1 for the flame poses: lit, lit_finale and lit_forest are the Candles and Window lights settings with the season (the finale
+    """cell -> 0/1 for the flame poses: lit, lit_finale and lit_forest reflect candle mode and season (the finale
     tree's also with its day, the forest trees' also with Forest and Forest candles); flicker holds pose 1 when off. Classes at a sign flip
     (|x| < FLAME_MARGIN) are left out."""
     out = {}
@@ -365,11 +365,11 @@ def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest:
 
 
 def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1, forest_candles: int = 1, many_candles: int = 1):
-    """The visibility cells of the forest and the candles for frame f: lit when Candles and Window lights are on and it is December
-    (some door is eligible); the finale tree's candles also need its day, the forest trees' need Forest and Forest candles, and the
+    """The visibility cells of the forest and the candles for frame f: on in December, off, or on only at night according to Candles;
+    the finale tree's candles also need its day, the forest trees' need Forest and Forest candles, and the
     many-candles trees' need Forest and More forest candles."""
     december = 1 if f.card == 0 else 0
-    lit = candles * lights * december
+    lit = int(candles == 1 or (candles == 2 and (sod < 21600 or sod >= 64800))) * december
     lit_finale = lit * f.tree
     lit_forest = lit * forest * forest_candles
     lit_many = lit * forest * many_candles
@@ -422,8 +422,8 @@ def poses(f: Frame, sod: float):
     out['Lock'] = (fc[0] + 0.8, fc[1] - 0.3, fc[2] + 0.8, 0.0)
     out['cs_wide'] = (*f.eye, 0.0)
     out['LookAt'] = (*f.look, 0.0)
-    out['TodVeilDay'] = (*f.eye, 0.0)         # the veils follow the camera
-    out['TodVeilNight'] = (*f.eye, 0.0)
+    # The veils follow the engine's actual Camera actor, which can lag behind
+    # f.eye (the requested shot); its position is not part of this model.
     cells = {}
     for d in range(1, 25):
         cells[L.VIS_SURPRISE0 + d - 1] = f.surprise[d]

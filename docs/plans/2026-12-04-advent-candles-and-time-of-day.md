@@ -68,6 +68,12 @@ Not taken from the village: **Houses** and **Trees** (Advent has 24 doors and a 
 
 ## Time of day
 
+### Planned candle choices (Will, 2026‑12‑13)
+
+Change **Candles** from a checkbox to **Off / On / Night**, with **On** as the default to preserve the existing default. Candles remain December-only in all modes: Off never lights them; On lights them throughout the day in December; Night lights them in December from 18:00 inclusive to 06:00 exclusive, using the local wall clock. They no longer depend on **Window lights**. Forest candles, Candles on every forest tree and Flicker retain their separate controls and dependencies on Candles and Forest; the finale tree still depends on its calendar day. The Night choice follows the real clock independently of the visual Time of day setting.
+
+Implemented in the level setting and generated schema, director and reference model, and rebuilt in the normal level assets. Real-VM tests exercise all three modes, December boundaries, 05:59/06:00 and 17:59/18:00, Window lights on and off, forest controls and flicker, and clock jumps in one running director. Device verification remains; compare performance with live settings at a fixed camera and recorded FPS windows.
+
 **What the village did.** A day, a warm and a night sky layer blended by the engine's per-material opacity, and scripted light colour from the local clock, both merged on this branch; windows and flames are self-lit, so they stay readable. The transitions are 05:30 to 06:30 and 17:30 to 18:30.
 
 **Why Advent is harder.** Advent's buildings are **prelit**: the key light and the cool fill are baked into the vertex colours and the painted fronts, and the engine only Gouraud-shades prelit materials. A light-colour mailbox therefore changes nothing on them. The fog colour (the haze) is fixed at build time (`FoggingColor 0x8e88bc`, read once in `camera.cc`), so a day sky would meet a dusk-coloured haze. What can change at runtime, without engine code, is **which sky is visible, how bright and opaque a veil or a layer is, and which actors are shown**.
