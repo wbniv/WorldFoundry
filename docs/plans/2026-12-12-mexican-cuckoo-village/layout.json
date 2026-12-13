@@ -5,8 +5,8 @@
   25.0,
   22.0
  ],
- "hill_y0": 12.0,
- "hill_slope": 1.0,
+ "hill_x0": 18.0,
+ "hill_slope": 1.2,
  "clock": {
   "x": 0.0,
   "y": 8.5,
@@ -198,30 +198,26 @@
  ],
  "stair": [
   [
-   8.6,
-   11.6
+   16.6,
+   -11.4
   ],
   [
-   9.0,
-   14.0
+   18.6,
+   -10.6
   ],
   [
-   8.4,
-   16.4
+   20.4,
+   -9.8
   ],
   [
-   9.4,
-   18.6
-  ],
-  [
-   10.0,
-   20.2
+   21.9,
+   -9.0
   ]
  ],
  "mirador": {
-  "x": 11.2,
-  "y": 20.4,
-  "r": 1.7
+  "x": 23.2,
+  "y": -6.9,
+  "r": 1.4
  },
  "promenade_y": -12.5,
  "papel_picado": [
@@ -603,7 +599,7 @@
   ],
   [
    23.5,
-   -10.2,
+   0.0,
    3.2,
    2.8,
    3.0,
@@ -735,51 +731,59 @@
    ]
   ],
   [
-   "stair foot",
+   "clock house east",
    [
     7.6,
     11.8,
-    3.6
+    4.0
    ]
   ],
   [
-   "hillside stair",
+   "east lane",
    [
-    8.6,
-    15.0,
-    6.8
+    7.3,
+    3.4,
+    3.4
+   ]
+  ],
+  [
+   "square east",
+   [
+    13.4,
+    -7.4,
+    3.0
+   ]
+  ],
+  [
+   "portal end",
+   [
+    18.3,
+    -7.6,
+    3.4
+   ]
+  ],
+  [
+   "hill lane",
+   [
+    20.0,
+    -1.5,
+    5.8
+   ]
+  ],
+  [
+   "hill turn",
+   [
+    20.0,
+    -5.5,
+    5.8
    ]
   ],
   [
    "lookout",
    [
-    13.6,
-    19.2,
-    12.2
-   ]
-  ],
-  [
-   "upper lane",
-   [
-    19.8,
-    19.2,
-    12.6
-   ]
-  ],
-  [
-   "east back street",
-   [
-    19.8,
-    0.0,
-    3.0
-   ]
-  ],
-  [
-   "street end",
-   [
-    19.8,
-    -9.6,
-    3.2
+    21.4,
+    -8.6,
+    9.1
    ]
   ],
   [
@@ -839,11 +843,11 @@
    "check": "Check: every house at the maximum count, scattered, the frontages, stair and lookout, no gaps at the footprint edge."
   },
   "hillside": {
-   "title": "Journey keyframe: the lookout, looking back down",
+   "title": "Journey keyframe: the lookout on the east hillside",
    "eye": [
-    13.6,
-    19.2,
-    12.2
+    21.4,
+    -8.6,
+    9.1
    ],
    "look": [
     -1.0,
@@ -851,7 +855,7 @@
     2.0
    ],
    "wire": false,
-   "check": "Check: the hillside path view over the roofs. Found: the clock house hides the square from the whole hillside (open question 13)."
+   "check": "Check: the square, the promenade loop and the dial from the lookout above the east frontage (question 13, decided: the hillside east of the square)."
   }
  },
  "dial_fraction": 0.1285

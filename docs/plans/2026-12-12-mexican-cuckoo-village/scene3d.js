@@ -11,7 +11,7 @@ const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-const groundZ = (x, y) => Math.max(0, (y - L.hill_y0) * L.hill_slope);
+const groundZ = (x, y) => Math.max(0, (x - L.hill_x0) * L.hill_slope);
 
 // ---- scene ----
 const faces = [];
@@ -54,7 +54,7 @@ const [fx0, fy0, fx1, fy1] = L.footprint, T = 2;
 const inRect = (x, y, r) => x > r[0] && x < r[2] && y > r[1] && y < r[3];
 for (let x = fx0; x < fx1; x += T) for (let y = fy0; y < fy1; y += T) {
   const cx = x + T / 2, cy = y + T / 2;
-  const tone = inRect(cx, cy, L.lake) ? 'water' : inRect(cx, cy, L.plaza) ? 'pave' : cy > L.hill_y0 ? 'hill' : 'ground';
+  const tone = inRect(cx, cy, L.lake) ? 'water' : inRect(cx, cy, L.plaza) ? 'pave' : cx > L.hill_x0 ? 'hill' : 'ground';
   quad([[x, y, groundZ(x, y)], [x + T, y, groundZ(x + T, y)], [x + T, y + T, groundZ(x + T, y + T)], [x, y + T, groundZ(x, y + T)]], tone, { ground: 1 });
 }
 // clock house, portal, cupolas, dial, day-night aperture, hatch, the hour animal stand-in

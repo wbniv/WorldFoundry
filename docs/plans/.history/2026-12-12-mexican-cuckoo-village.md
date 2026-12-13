@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/6483a354f) | Water module: Lantern Bridge, the Dutch village and Gompa build their water with it |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3c07ed421) | Marigold Plaza plan: Numerals setting, Codex scope, screensaver checklists; TODO: park Advent yaw switch, texture sources Done |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3f813c3e0) | Cloth module: Gompa's flags.py and flagtex.py call it; the VM host records fin-deform |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/f645dd100) | Marigold Plaza Phase 1: cast1 baseline (59.2 fps presented, 3.2 ms CPU, 1 107 triangles, 50 draws, 46 MB PSS) |
@@ -26,6 +27,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+6483a354f	author	Will Norris
+6483a354f	added	1
+6483a354f	deleted	1
+6483a354f	files	1
+6483a354f	body	Lantern Bridge's town.py calls water_disc; the Dutch town.py calls scatter_glints and rain_rings (same rng\norder, so the Rain setting's quay-wet words are untouched); Gompa's town.py builds both layouts' streak layers with\nstreak_layer and its timeline.py moves them with scroll_offset. scroll_offset takes an optional frac, so a timeline\nthat emits its director as clockexpr expressions passes clockexpr's frac and emits the same Forth.\nProof: WF_ROTATION_TIMER=1 build.sh in the Blender container, in a sparse worktree of HEAD, before and after:\n  lantern_bridge-standalone.iff        4b757ac03c1e6f1cbc5da477ea7408b9fae3bba87f319cb1b37a924a94c83520 both\n  dutch_cuckoo_village-standalone.iff  ef5001150a0cd20f8e6cfa5f7b493a109e1cf6cddbac9d5869bf92965c2c57a6 both (= committed)\n  monastery_village-standalone.iff     e84f34472920178eeaf2b020b2a00269c9ed9b0b1e06f8240594bbbe0313f71b both (= committed)\nLantern Bridge's committed standalone (c5849a94...) predates HEAD's Mipmapping holder field; HEAD's own rebuild is\n4b757ac0 before and after.\n\nLantern Bridge's timeline.py takes the glints' sway from water_sway: it said 0.12 m while the director has said\n0.13 since cb6e40bef, so verify_lantern_bridge_forth (and test_lantern_bridge's VM test) failed on HEAD with 2812\nWaterGlints.x mismatches; now 3283 frames, 0 mismatches. The level's build does not read it (rebuild identical).\n\nDocs: the water sub-HOWTO drops the pending move and corrects the Yule Lads' Cove foam row (the sea swells in phase\nwith the lines, so they stay 6 cm over it; on the beach they cross the sand); water README and the three level\nREADMEs name the module; Marigold Plaza's plan points its fountain at streak_layer/scroll_offset/wrap_is_hidden and\nits lake at water_disc/scatter_glints. TODO done.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 3c07ed421	author	Will Norris
 3c07ed421	added	20
 3c07ed421	deleted	6

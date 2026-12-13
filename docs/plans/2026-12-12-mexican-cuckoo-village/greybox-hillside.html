@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Marigold Plaza: Journey keyframe: the lookout, looking back down</title><style>body{margin:0;width:1440px;height:900px;overflow:hidden;background:#dfe4ea}canvas{display:block}</style></head><body><canvas id="c" width="1440" height="900"></canvas><script>const LAYOUT = {
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Marigold Plaza: Journey keyframe: the lookout on the east hillside</title><style>body{margin:0;width:1440px;height:900px;overflow:hidden;background:#dfe4ea}canvas{display:block}</style></head><body><canvas id="c" width="1440" height="900"></canvas><script>const LAYOUT = {
  "footprint": [
   -25.0,
   -18.0,
   25.0,
   22.0
  ],
- "hill_y0": 12.0,
- "hill_slope": 1.0,
+ "hill_x0": 18.0,
+ "hill_slope": 1.2,
  "clock": {
   "x": 0.0,
   "y": 8.5,
@@ -198,30 +198,26 @@
  ],
  "stair": [
   [
-   8.6,
-   11.6
+   16.6,
+   -11.4
   ],
   [
-   9.0,
-   14.0
+   18.6,
+   -10.6
   ],
   [
-   8.4,
-   16.4
+   20.4,
+   -9.8
   ],
   [
-   9.4,
-   18.6
-  ],
-  [
-   10.0,
-   20.2
+   21.9,
+   -9.0
   ]
  ],
  "mirador": {
-  "x": 11.2,
-  "y": 20.4,
-  "r": 1.7
+  "x": 23.2,
+  "y": -6.9,
+  "r": 1.4
  },
  "promenade_y": -12.5,
  "papel_picado": [
@@ -603,7 +599,7 @@
   ],
   [
    23.5,
-   -10.2,
+   0.0,
    3.2,
    2.8,
    3.0,
@@ -735,51 +731,59 @@
    ]
   ],
   [
-   "stair foot",
+   "clock house east",
    [
     7.6,
     11.8,
-    3.6
+    4.0
    ]
   ],
   [
-   "hillside stair",
+   "east lane",
    [
-    8.6,
-    15.0,
-    6.8
+    7.3,
+    3.4,
+    3.4
+   ]
+  ],
+  [
+   "square east",
+   [
+    13.4,
+    -7.4,
+    3.0
+   ]
+  ],
+  [
+   "portal end",
+   [
+    18.3,
+    -7.6,
+    3.4
+   ]
+  ],
+  [
+   "hill lane",
+   [
+    20.0,
+    -1.5,
+    5.8
+   ]
+  ],
+  [
+   "hill turn",
+   [
+    20.0,
+    -5.5,
+    5.8
    ]
   ],
   [
    "lookout",
    [
-    13.6,
-    19.2,
-    12.2
-   ]
-  ],
-  [
-   "upper lane",
-   [
-    19.8,
-    19.2,
-    12.6
-   ]
-  ],
-  [
-   "east back street",
-   [
-    19.8,
-    0.0,
-    3.0
-   ]
-  ],
-  [
-   "street end",
-   [
-    19.8,
-    -9.6,
-    3.2
+    21.4,
+    -8.6,
+    9.1
    ]
   ],
   [
@@ -839,11 +843,11 @@
    "check": "Check: every house at the maximum count, scattered, the frontages, stair and lookout, no gaps at the footprint edge."
   },
   "hillside": {
-   "title": "Journey keyframe: the lookout, looking back down",
+   "title": "Journey keyframe: the lookout on the east hillside",
    "eye": [
-    13.6,
-    19.2,
-    12.2
+    21.4,
+    -8.6,
+    9.1
    ],
    "look": [
     -1.0,
@@ -851,7 +855,7 @@
     2.0
    ],
    "wire": false,
-   "check": "Check: the hillside path view over the roofs. Found: the clock house hides the square from the whole hillside (open question 13)."
+   "check": "Check: the square, the promenade loop and the dial from the lookout above the east frontage (question 13, decided: the hillside east of the square)."
   }
  },
  "dial_fraction": 0.1285
@@ -869,7 +873,7 @@ const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-const groundZ = (x, y) => Math.max(0, (y - L.hill_y0) * L.hill_slope);
+const groundZ = (x, y) => Math.max(0, (x - L.hill_x0) * L.hill_slope);
 
 // ---- scene ----
 const faces = [];
@@ -912,7 +916,7 @@ const [fx0, fy0, fx1, fy1] = L.footprint, T = 2;
 const inRect = (x, y, r) => x > r[0] && x < r[2] && y > r[1] && y < r[3];
 for (let x = fx0; x < fx1; x += T) for (let y = fy0; y < fy1; y += T) {
   const cx = x + T / 2, cy = y + T / 2;
-  const tone = inRect(cx, cy, L.lake) ? 'water' : inRect(cx, cy, L.plaza) ? 'pave' : cy > L.hill_y0 ? 'hill' : 'ground';
+  const tone = inRect(cx, cy, L.lake) ? 'water' : inRect(cx, cy, L.plaza) ? 'pave' : cx > L.hill_x0 ? 'hill' : 'ground';
   quad([[x, y, groundZ(x, y)], [x + T, y, groundZ(x + T, y)], [x + T, y + T, groundZ(x + T, y + T)], [x, y + T, groundZ(x, y + T)]], tone, { ground: 1 });
 }
 // clock house, portal, cupolas, dial, day-night aperture, hatch, the hour animal stand-in
@@ -1069,4 +1073,4 @@ g.font = '15px system-ui,sans-serif';
 g.fillText(`eye (${eye.map(v => v.toFixed(1)).join(', ')})  look (${look.map(v => v.toFixed(1)).join(', ')})  60° vertical field of view  ·  ${drawn.length} faces drawn  ·  ${nHouses} houses`, 28, H - 18);
 document.body.dataset.ready = '1';
 };
-</script><script>mxRender(document.getElementById("c"), LAYOUT, {"eye": [13.6, 19.2, 12.2], "look": [-1.0, -2.0, 2.0], "mode": "grey", "dialCheck": false, "time": [10, 8], "title": "Marigold Plaza grey-box: Journey keyframe: the lookout, looking back down", "notes": ["Check: the hillside path view over the roofs. Found: the clock house hides the square from the whole hillside (open question 13).", "maximum settings: Houses 35, marigolds full, candles, papel picado, fountain, the Día de Muertos ofrendas. Flat blocks from layout.json, not an engine capture."]});</script></body></html>
+</script><script>mxRender(document.getElementById("c"), LAYOUT, {"eye": [21.4, -8.6, 9.1], "look": [-1.0, -2.0, 2.0], "mode": "grey", "dialCheck": false, "time": [10, 8], "title": "Marigold Plaza grey-box: Journey keyframe: the lookout on the east hillside", "notes": ["Check: the square, the promenade loop and the dial from the lookout above the east frontage (question 13, decided: the hillside east of the square).", "maximum settings: Houses 35, marigolds full, candles, papel picado, fountain, the Día de Muertos ofrendas. Flat blocks from layout.json, not an engine capture."]});</script></body></html>

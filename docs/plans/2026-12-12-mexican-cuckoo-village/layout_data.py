@@ -14,11 +14,15 @@ sys.path.insert(0, str(HERE.parents[1] / 'howto' / 'cuckoo-clock-village'))
 import village_layout_checks as C   # the HOWTO's shared checks
 
 FOOTPRINT = (-25.0, -18.0, 25.0, 22.0)          # 50 x 40, larger than the German village's 38 x 24
-HILL_Y0, HILL_SLOPE = 12.0, 1.0                  # the hillside rises from y = 12 at 1 m per m, to 10 m at the back edge
+# The hillside is east of the square (Will, 2026-12-12, open question 13: the alternative): it rises from x = 18 at
+# 1.2 m a metre, to 8.4 m at the east edge, with the candle stair climbing from the fountain corner to a lookout above
+# the east frontage, which sees the square, the promenade and the dial. The first proposal (the hillside behind the
+# clock house, from y = 12) is kept only as the Phase 0 comparison variant, BEHIND below.
+HILL_X0, HILL_SLOPE = 18.0, 1.2
 
 
 def ground_z(x, y):
-    return max(0.0, (y - HILL_Y0) * HILL_SLOPE)
+    return max(0.0, (x - HILL_X0) * HILL_SLOPE)
 
 
 # The clock house: a civic building (no crosses, no church), its portal (arcade) across the front. The dial sits on the
@@ -53,8 +57,17 @@ DOCK = {'x': -15.6, 'y0': -14.5, 'y1': -9.0, 'w': 1.4}
 PORTALS = [{'side': 'west', 'x': -13.4, 'y0': -5.0, 'y1': 6.6}, {'side': 'east', 'x': 13.4, 'y0': -6.4, 'y1': 5.0}]
 FRONTAGE_W = [(-15.6, y) for y in (0.8, 4.7, -3.1)]     # placement order: middle, north, south
 FRONTAGE_E = [(15.8, y) for y in (-0.7, -4.6, 3.2)]
-STAIR = [(8.6, 11.6), (9.0, 14.0), (8.4, 16.4), (9.4, 18.6), (10.0, 20.2)]   # the candle-lined stair up the hillside
-MIRADOR = {'x': 11.2, 'y': 20.4, 'r': 1.7}       # a lookout and bandstand at the top of the stair
+STAIR = [(16.6, -11.4), (18.6, -10.6), (20.4, -9.8), (21.9, -9.0)]   # the candle-lined stair up the east hillside
+MIRADOR = {'x': 23.2, 'y': -6.9, 'r': 1.4}       # a lookout and bandstand at the top of the stair, above the east frontage
+# The comparison variant (Phase 0, question 13): the first proposal's hillside behind the clock house. The Phase 0
+# spike levels and their cast1 probe were built from it (wflevels/mexican_cuckoo_village/spikes/scene.py, MCV_LAYOUT).
+BEHIND = {'hill_y0': 12.0, 'hill_slope': 1.0,
+          'stair': [(8.6, 11.6), (9.0, 14.0), (8.4, 16.4), (9.4, 18.6), (10.0, 20.2)],
+          'mirador': {'x': 11.2, 'y': 20.4, 'r': 1.7}, 'lookout_eye': (13.6, 19.2, 12.2)}
+
+
+def ground_z_behind(x, y):
+    return max(0.0, (y - BEHIND['hill_y0']) * BEHIND['hill_slope'])
 # Papel picado: cloth on strings, built the way Cloudgate Gompa builds its prayer flags (docs/investigations/
 # 2026-12-02-prayer-flag-spike.md; docs/plans/2026-12-03-prayer-flag-jitter-and-texture.md): one coarse mesh per string
 # (each flag 1 x 2 quads, a pennant one triangle), one actor and one fin-deform call per string, never an actor per flag.
@@ -112,7 +125,7 @@ HOUSES = [
     (-14.8, 16.0, 4.8, 4.0, 3.4, 15, 'patio'), (21.6, 11.4, 3.6, 3.0, 3.2, -35, 'casa'),
     (-3.6, 20.4, 3.6, 3.0, 3.2, 5, 'casa'), (18.4, -15.0, 4.8, 4.0, 3.4, -12, 'patio'),
     (-22.1, 13.0, 4.8, 4.0, 3.4, 61, 'patio'), (-19.9, 19.9, 4.4, 3.4, 4.2, -63, 'casona'),
-    (18.5, 7.9, 3.6, 3.0, 3.2, -82, 'casa'), (23.5, -10.2, 3.2, 2.8, 3.0, 66, 'casa'),
+    (18.5, 7.9, 3.6, 3.0, 3.2, -82, 'casa'), (23.5, 0.0, 3.2, 2.8, 3.0, 66, 'casa'),
     (4.8, 21.4, 3.6, 3.0, 3.2, 16, 'casa'), (23.2, 19.1, 3.6, 3.0, 3.2, -103, 'casa'),
     (22.8, 15.2, 3.2, 2.8, 3.0, 35, 'casa'), (-9.9, 21.5, 3.2, 2.8, 3.0, 34, 'casa'),
     (-23.5, -3.5, 3.2, 2.8, 3.0, 97, 'casa'), (22.8, -16.4, 3.6, 3.0, 3.2, -35, 'casa'),
@@ -124,8 +137,10 @@ DEFAULT_HOUSES = 18                               # about half; the maximum is e
 FRONT_EYE = (0.0, -15.5, 6.0)
 FRONT_LOOK = (0.0, 6.0, 6.4)
 
-# Journey: a closed route of about four minutes: a foreground route through the districts, then a separate path up the
-# hillside stair to the lookout and down the east back street. Keyframes the director interpolates; the grey-box tunes them.
+# Journey: a closed route of about four minutes: a foreground route through the districts and round the back of the clock
+# house, down its east side and across the east of the square, then the separate hillside path: up the east hill lane to
+# the lookout over the square and down past the candle stair to the fountain corner. Keyframes the director
+# interpolates; the grey-box tunes them (Phase 1).
 JOURNEY = [
     ('front', FRONT_EYE),
     ('lakeshore', (-11.5, -11.0, 2.4)),
@@ -133,12 +148,13 @@ JOURNEY = [
     ('portal corner', (-7.5, 3.3, 3.2)),
     ('back lane', (-7.5, 11.8, 4.0)),
     ('behind the clock', (0.4, 11.8, 4.4)),
-    ('stair foot', (7.6, 11.8, 3.6)),
-    ('hillside stair', (8.6, 15.0, 6.8)),
-    ('lookout', (13.6, 19.2, 12.2)),
-    ('upper lane', (19.8, 19.2, 12.6)),
-    ('east back street', (19.8, 0.0, 3.0)),
-    ('street end', (19.8, -9.6, 3.2)),
+    ('clock house east', (7.6, 11.8, 4.0)),
+    ('east lane', (7.3, 3.4, 3.4)),
+    ('square east', (13.4, -7.4, 3.0)),
+    ('portal end', (18.3, -7.6, 3.4)),
+    ('hill lane', (20.0, -1.5, 5.8)),
+    ('hill turn', (20.0, -5.5, 5.8)),
+    ('lookout', (21.4, -8.6, 9.1)),
     ('fountain corner', (12.5, -11.2, 3.6)),
 ]
 # Review cameras for the plan's 3D grey-box and wireframe pages (Will, 2026-12-12: 2 to 4 angles at maximum settings, each
@@ -151,8 +167,8 @@ REVIEW_VIEWS = {
                       'check': 'Check: the west portal frontage reads as a continuous arcade, the square and fountain beyond, nothing at the near plane.'},
     'oblique': {'title': 'high oblique of the whole footprint', 'eye': (-31.0, -36.0, 30.0), 'look': (0.0, 3.0, 1.0), 'wire': True,
                 'check': 'Check: every house at the maximum count, scattered, the frontages, stair and lookout, no gaps at the footprint edge.'},
-    'hillside': {'title': 'Journey keyframe: the lookout, looking back down', 'eye': (13.6, 19.2, 12.2), 'look': (-1.0, -2.0, 2.0), 'wire': False,
-                 'check': 'Check: the hillside path view over the roofs. Found: the clock house hides the square from the whole hillside (open question 13).'},
+    'hillside': {'title': 'Journey keyframe: the lookout on the east hillside', 'eye': (21.4, -8.6, 9.1), 'look': (-1.0, -2.0, 2.0), 'wire': False,
+                 'check': 'Check: the square, the promenade loop and the dial from the lookout above the east frontage (question 13, decided: the hillside east of the square).'},
 }
 CAM_PAD = 0.6                                    # clearance the straight segments keep from every house, the clock house and the lookout
 
@@ -164,9 +180,19 @@ def clock_rect():
     return (CLOCK['x'] - CLOCK['w'] / 2, CLOCK['portal_y0'], CLOCK['x'] + CLOCK['w'] / 2, CLOCK['y'] + CLOCK['d'] / 2)
 
 
+def stair_rects():
+    """Keep-out rectangles for the stair (2 m wide, one a flight) and the lookout's circle."""
+    out = [(min(a[0], b[0]) - 1.2, min(a[1], b[1]) - 1.2, max(a[0], b[0]) + 1.2, max(a[1], b[1]) + 1.2)
+           for a, b in zip(STAIR, STAIR[1:])]
+    M = MIRADOR
+    return out + [(M['x'] - M['r'], M['y'] - M['r'], M['x'] + M['r'], M['y'] + M['r'])]
+
+
 def stair_rect():
-    xs, ys = [p[0] for p in STAIR], [p[1] for p in STAIR]
-    return (min(xs) - 1.2, min(ys), max(xs) + 1.2, MIRADOR['y'] + MIRADOR['r'])
+    """The stair (2 m wide) and the lookout's circle, as one bounding rectangle."""
+    xs, ys, M = [p[0] for p in STAIR], [p[1] for p in STAIR], MIRADOR
+    return (min(min(xs) - 1.2, M['x'] - M['r']), min(min(ys) - 1.2, M['y'] - M['r']),
+            max(max(xs) + 1.2, M['x'] + M['r']), max(max(ys) + 1.2, M['y'] + M['r']))
 
 
 def solid_at(p, pad=CAM_PAD):
@@ -249,7 +275,7 @@ def checks():
             bad.append(f"bays {a['n']} and {b['n']} overlap")
     if any(abs(b['x'] - DOOR_X) < BAY_W for b in BAYS):
         bad.append('a bay sits in the central door')
-    keep_out = [clock_rect(), PLAZA, LAKE, stair_rect()] + [(q['x'] - 0.4, q['y0'], q['x'] + 0.4, q['y1']) for q in PORTALS]
+    keep_out = [clock_rect(), PLAZA, LAKE] + stair_rects() + [(q['x'] - 0.4, q['y0'], q['x'] + 0.4, q['y1']) for q in PORTALS]
     bad += C.house_problems(HOUSES, FOOTPRINT, keep_out)
     bad += [f'house {i} on the foreground route' for i, h in enumerate(HOUSES, 1)
             if PROMENADE_Y - 1.5 < h[1] < PROMENADE_Y + 1.5 and h[0] > LAKE[2]]
@@ -277,7 +303,7 @@ def checks():
 
 def as_json():
     return {
-        'footprint': FOOTPRINT, 'hill_y0': HILL_Y0, 'hill_slope': HILL_SLOPE, 'clock': CLOCK, 'hatch': HATCH,
+        'footprint': FOOTPRINT, 'hill_x0': HILL_X0, 'hill_slope': HILL_SLOPE, 'clock': CLOCK, 'hatch': HATCH,
         'daynight': DAYNIGHT, 'bays': BAYS, 'door_x': DOOR_X, 'marks': MARKS, 'loop': LOOP, 'plaza': PLAZA,
         'fountain': FOUNTAIN, 'ofrendas': OFRENDAS, 'lake': LAKE, 'dock': DOCK, 'portals': PORTALS, 'stair': STAIR,
         'mirador': MIRADOR, 'promenade_y': PROMENADE_Y, 'papel_picado': PAPEL_PICADO, 'flag_size': FLAG_SIZE,

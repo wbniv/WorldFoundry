@@ -66,12 +66,12 @@ def house_svg(i, hs, ox=OX, oy=OY, s=S, numbers=True, dim=False):
 def terrain(ox=OX, oy=OY, s=S, detail=True):
     fx0, fy0, fx1, fy1 = D.FOOTPRINT
     t = rect(fx0, fy0, fx1, fy1, EARTH, ox, oy, s, stroke=INK, sw=1.2)
-    for k in range(10):                                                # hillside, darker as it climbs
-        y0 = D.HILL_Y0 + k
-        t += rect(fx0, y0, fx1, min(y0 + 1, fy1), HILL, ox, oy, s, extra=f'opacity="{0.15 + 0.07 * k:.2f}"')
+    for k in range(int(fx1 - D.HILL_X0)):                              # the east hillside, darker as it climbs
+        x0 = D.HILL_X0 + k
+        t += rect(x0, fy0, min(x0 + 1, fx1), fy1, HILL, ox, oy, s, extra=f'opacity="{0.15 + 0.09 * k:.2f}"')
         if detail and k % 2 == 1:
-            a, b = P(fx0, y0, ox, oy, s)
-            t += f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{P(fx1, 0, ox, oy, s)[0]:.1f}" y2="{b:.1f}" stroke="#8a7a52" stroke-width="0.6" stroke-dasharray="3 3"/>'
+            a, b = P(x0, fy0, ox, oy, s)
+            t += f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{a:.1f}" y2="{P(0, fy1, ox, oy, s)[1]:.1f}" stroke="#8a7a52" stroke-width="0.6" stroke-dasharray="3 3"/>'
     t += rect(*D.LAKE, LAKE, ox, oy, s)
     a, b = P(D.DOCK['x'] - D.DOCK['w'] / 2, D.DOCK['y1'], ox, oy, s)
     t += f'<rect x="{a:.1f}" y="{b:.1f}" width="{D.DOCK["w"] * s:.1f}" height="{(D.DOCK["y1"] - D.DOCK["y0"]) * s:.1f}" fill="#8b6a48" stroke="{INK}" stroke-width="0.8"/>'
@@ -113,9 +113,10 @@ def terrain(ox=OX, oy=OY, s=S, detail=True):
     return t
 
 
-KF_LABEL = {'back lane': (-6, 40, 'end'), 'behind the clock': (0, -10, 'middle'), 'stair foot': (8, 16, 'start'),
-            'portal corner': (-8, 16, 'end'), 'market street': (-8, -8, 'end'), 'upper lane': (-8, -9, 'end'),
-            'lookout': (-36, 4, 'end'), 'hillside stair': (12, 4, 'start')}
+KF_LABEL = {'back lane': (-6, 40, 'end'), 'behind the clock': (0, -10, 'middle'), 'clock house east': (8, -8, 'start'),
+            'portal corner': (-8, 16, 'end'), 'market street': (-8, -8, 'end'), 'east lane': (8, 4, 'start'),
+            'square east': (-8, -8, 'end'), 'portal end': (-6, 18, 'end'), 'hill lane': (-8, -8, 'end'),
+            'hill turn': (-8, 4, 'end'), 'lookout': (10, 4, 'start'), 'fountain corner': (8, 16, 'start')}
 
 
 def plan():
@@ -137,9 +138,9 @@ def plan():
     s += f'<text x="{a + 10:.1f}" y="{b + 4:.1f}" font-size="12" text-anchor="start" fill="{RED}" font-weight="600">4 marks</text>'
     labels = [((-19.3, -12.0), 'lake (region option A)', '#22566e', 'middle'), ((-15.6, -15.6), 'dock', INK, 'middle'),
               ((10.4, -5.6), 'fountain', '#22566e', 'middle'), ((-10.7, -6.6), 'ofrendas (seasonal)', '#9a5a00', 'middle'),
-              ((-13.4, 7.3), 'west portal', INK, 'middle'), ((13.4, 5.7), 'east portal', INK, 'middle'), ((11.2, 21.0), 'lookout', INK, 'middle'),
-              ((7.6, 18.4), 'candle stair', '#8a5a00', 'end'), ((0.0, 9.0), 'clock house', '#fff', 'middle'),
-              ((-21.0, 20.6), 'hillside: 1 m rise per m from y = 12', '#5a4a22', 'start')]
+              ((-13.4, 7.3), 'west portal', INK, 'middle'), ((13.4, 5.7), 'east portal', INK, 'middle'), ((23.2, -9.5), 'lookout', INK, 'middle'),
+              ((19.2, -13.0), 'candle stair', '#8a5a00', 'middle'), ((0.0, 9.0), 'clock house', '#fff', 'middle'),
+              ((24.6, 20.6), 'east hillside: 1.2 m rise per m from x = 18', '#5a4a22', 'end')]
     for (x, y), txt, col, anchor in labels:
         a, b = P(x, y)
         halo = HALO if col != '#fff' else ''
@@ -284,9 +285,11 @@ def elevation(night=False, animal='xolo'):
         for k in range(40):
             sx, sy = (k * 263) % W, 90 + (k * 97) % 260
             s += f'<circle cx="{sx}" cy="{sy}" r="1.2" fill="#fff" opacity="0.7"/>'
-    # distant mountains and the hillside behind the village
+    # distant mountains, a low far ridge behind the village (the backdrop the hillside gave; Phase 1 tunes it) and the
+    # east hillside rising at the right
     s += f'<path d="M0 {E(0, 9)[1]}L{E(-22, 12)[0]} {E(0, 13.5)[1]}L{E(-12, 11)[0]} {E(0, 11)[1]}L{E(-2, 14.5)[0]} {E(0, 14.5)[1]}L{E(10, 12)[0]} {E(0, 12)[1]}L{E(20, 15)[0]} {E(0, 15)[1]}L{W} {E(0, 11)[1]}V{EOY}H0z" fill="{"#2b2c52" if night else "#8b93b0"}"/>'
-    s += f'<path d="M0 {E(0, 6)[1]}C{E(-14, 10.5)[0]} {E(0, 10.5)[1]} {E(4, 9.5)[0]} {E(0, 9.5)[1]} {E(25, 10.2)[0]} {E(0, 10.2)[1]}L{W} {E(0, 10.2)[1]}V{EOY}H0z" fill="{"#3d4a3a" if night else "#9fae74"}"/>'
+    s += f'<path d="M0 {E(0, 4.2)[1]}C{E(-14, 5.2)[0]} {E(0, 5.2)[1]} {E(4, 3.8)[0]} {E(0, 3.8)[1]} {E(25, 4.6)[0]} {E(0, 4.6)[1]}L{W} {E(0, 4.6)[1]}V{EOY}H0z" fill="{"#323d33" if night else "#b3bd8e"}" opacity="0.9"/>'
+    s += f'<path d="M{E(D.HILL_X0, 0)[0]:.1f} {E(0, 0)[1]:.1f}L{E(25, 0)[0]:.1f} {E(0, (25 - D.HILL_X0) * D.HILL_SLOPE)[1]:.1f}L{W} {E(0, (25 - D.HILL_X0) * D.HILL_SLOPE)[1]:.1f}V{EOY}H{E(D.HILL_X0, 0)[0]:.1f}z" fill="{"#3d4a3a" if night else "#9fae74"}"/>'
     # the candle stair and the lookout on the hillside
     stair = [(x, D.ground_z(x, y)) for x, y in D.STAIR]
     s += '<polyline points="' + ' '.join('%.1f,%.1f' % E(x, z) for x, z in stair) + f'" fill="none" stroke="#c9b48e" stroke-width="7"/>'
@@ -449,9 +452,6 @@ HELP = {
 }
 
 
-def form(focus='Houses'):
-    s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#202a31"/>'
-    s += f'<rect x="120" y="40" width="1200" height="820" fill="#152d27"/><text x="160" y="98" font-size="34" font-weight="600" fill="#efeee4">Level Settings</text>'
 VERSION = '1.0.0'   # the About sheet's Version row: the level generator's VERSION constant, 1.0.0 to start
 
 
@@ -487,6 +487,9 @@ def about_form():
     return s
 
 
+def form(focus='Houses'):
+    s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#202a31"/>'
+    s += f'<rect x="120" y="40" width="1200" height="820" fill="#152d27"/><text x="160" y="98" font-size="34" font-weight="600" fill="#efeee4">Level Settings</text>'
     s += ('<rect x="150" y="130" width="270" height="52" fill="#203b33"/><text x="170" y="165" font-size="24" fill="#efeee4">Marigold Plaza</text>'
           '<text x="170" y="230" font-size="24" fill="#efeee4">Display</text><text x="170" y="295" font-size="24" fill="#efeee4">About</text><text x="170" y="370" font-size="24" fill="#6f7d74">↺  Defaults</text>')
     pitch = 50
