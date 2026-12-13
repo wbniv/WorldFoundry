@@ -151,6 +151,13 @@ def compare(tag, got, want, ids, ix, bad, worst):
             bad.append(f"{tag} {name}.{axis}: not written")
             continue
         have = writes[key]
+        # A rising puff wraps from its end pose to its start pose while fully
+        # transparent. Float32 rounding can put the two clocks on opposite
+        # sides of that invisible wrap; still compare the opacity itself.
+        if (name.startswith('Smoke') and axis in ('x', 'z', 3040, 3041, 3042)
+                and poses.get((name, 3051), 1) < 1 / 255
+                and writes.get((ix[name], 3051), 1) < 1 / 255):
+            continue
         if (name, axis) in L.SAWTOOTH:                               # wraps by one pattern step: compare modulo it
             step = L.SAWTOOTH[name, axis]
             d, kind, lim = abs((have - value + step / 2) % step - step / 2), "pos", 2e-3

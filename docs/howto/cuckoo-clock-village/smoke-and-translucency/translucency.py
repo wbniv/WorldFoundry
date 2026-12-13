@@ -48,19 +48,19 @@ def effective_opacity(alpha: float, layers: int = 2) -> float:
 
 
 # ---- chimney smoke --------------------------------------------------------------------------------------------------
-PUFFS = ((0.24, 0.24), (0.95, 0.36), (1.7, 0.46))     # (height, radius); the first puff meets the chimney top
+PUFFS = ((0.24, 0.24), (0.95, 0.36), (1.7, 0.46))     # example (height, radius); the first meets the chimney top
 
 
 def puff_column(mesh, puffs=PUFFS, lean: float = 0.12, color: str = 'smoke', segments: int = 7, rings: int = 5):
     """Smoke as a few spheres rising from the chimney top (the actor's origin), leaning downwind by `lean` × height.
-    Yule Lads' Cove: three spheres, material opacity 0.45, lit (not prelit), colour (226, 228, 230)."""
+    Three spheres on a lit translucent material are one option for a simple smoke column."""
     for z, r in puffs:
         mesh.sphere((lean * z, 0.0, z), r, color, segments=segments, rings=rings)
 
 
 def crossed_cards(mesh, half_width: float = .8, height: float = 2.2, color: str = 'cloud'):
     """Smoke as two crossed vertical cards from the chimney top (the actor's origin), for a textured wisp that reads
-    from any side: 4 triangles instead of a sphere's dozens. Cloudgate Gompa: 1.6 × 2.2 m, double-sided, a 128-pixel
+    from any side: 4 triangles instead of a sphere's dozens. Gompa and Yule Lads' Cove: 1.6 × 2.2 m, double-sided, a 128-pixel
     smoke texture with alpha cutout, material opacity 0.82."""
     mesh.face([(-half_width, 0, 0), (half_width, 0, 0), (half_width, 0, height), (-half_width, 0, height)], color)
     mesh.face([(0, -half_width, 0), (0, half_width, 0), (0, half_width, height), (0, -half_width, height)], color)

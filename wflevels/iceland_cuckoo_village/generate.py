@@ -48,9 +48,19 @@ glow['wf_prelit'] = True                       # lit windows, lamps and the dial
 flat = material.copy()
 flat.name = 'IcelandCove-flat'
 flat['wf_double_sided'] = True                 # models built from loose flat faces (water, foam, grass) (HOWTO cast1 pitfall)
-smoke = material.copy()
-smoke.name = 'IcelandCove-smoke'
-smoke['wf_opacity'] = L.SMOKE_OPACITY          # chimney smoke: translucent puffs, lit by day and night (not prelit)
+smoke_image = bpy.data.images.load(str(ROOT / 'wflevels/monastery_village/textures/src/chimney-smoke.png'), check_existing=True)
+smoke_image.scale(128, 128)
+smoke_image.filepath_raw = str(HERE / 'iceland-smoke.tga')
+smoke_image.file_format = 'TARGA_RAW'
+smoke_image.save()
+smoke = bpy.data.materials.new('IcelandCove-smoke')
+smoke.use_nodes = True
+smoke_tex = smoke.node_tree.nodes.new('ShaderNodeTexImage')
+smoke_tex.image = smoke_image
+smoke.node_tree.links.new(smoke_tex.outputs['Color'], smoke.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+smoke['wf_double_sided'] = True
+smoke['wf_alpha_cutout'] = True
+smoke['wf_opacity'] = L.SMOKE_OPACITY
 
 
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
@@ -111,7 +121,7 @@ for name, (m, at, cell) in scene.models.items():
         high = tuple(map(max, zip(*coords)))
         for i, p in zip(poly.loop_indices, coords):
             u, v = ((p[j] - low[j]) / max(.0001, high[j] - low[j]) for j in (0, 1))
-            atlas_u, atlas_v = uv_material(color, u, v)
+            atlas_u, atlas_v = (u, v) if name.startswith('Smoke') else uv_material(color, u, v)
             uv.data[i].uv = (atlas_u, 1 - atlas_v)         # textile writes rows in image order (row 0 at the top)
     obj = actor(name, 'platform', at, mesh, **{'Visibility Mailbox': cell})
     obj.rotation_euler = tuple(rest.get((name, k), 0.0) * math.tau for k in 'abc')

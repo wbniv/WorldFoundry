@@ -176,8 +176,13 @@ def world_words(ix):
         out.append(f'  {t} {n(L.LEDGE_PERIOD)} / {n(i * 0.37)} + sin-rev .12 * {ix[f"LedgePuffin{i}"]} ic-wc')
     for i in L.SMOKES:
         sm_ = ix[f'Smoke{i + 1:02}']
-        out += [f'  {t} {n(L.SMOKE_PERIODS[0])} / {n(i * 0.29)} + sin-rev .035 * {sm_} ic-wa',
-                f'  {t} {n(L.SMOKE_PERIODS[1])} / {n(i * 0.13)} + cos-rev .03 * {sm_} ic-wb']
+        x, y, z = L.chimney(i)
+        out += [f'  {t} {n(L.SMOKE_PERIODS[0])} / {n(i * .31)} + ic-frac {put("u")}',
+                f'  {n(x)} {get("u")} 1.6 * + {sm_} ic-wx',
+                f'  {n(y)} {sm_} ic-wy',
+                f'  {n(z)} {get("u")} 2.4 * + {sm_} ic-wz',
+                f'  {get("u")} 5 * ic-sm 1 {get("u")} .55 - .45 / ic-sm - * {n(L.SMOKE_OPACITY)} * 3051 {sm_} write-actor-mailbox']
+        out += [f'  .5 {get("u")} 1.2 * + {axis} {sm_} write-actor-mailbox' for axis in (3040, 3041, 3042)]
     out[-1] += ' ;'
     out += [
         ': ic-sky',

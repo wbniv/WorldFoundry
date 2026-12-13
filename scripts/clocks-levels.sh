@@ -137,7 +137,8 @@ regenerate_in_container() {
                     --input wflevels/cuckoo_village_assets/village_assets.blend --input wflevels/cuckoo_village_assets/village_atlas.tga) ;;
                 dutch_cuckoo_village) ;;
                 moon_lantern) inputs+=(--input wflevels/triple_axis_tourbillon/brass-source.png) ;;
-                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village) ;;
+                iceland_cuckoo_village) inputs+=(--input wflevels/monastery_village/textures/src/chimney-smoke.png) ;;
+                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge) ;;
                 *) log "no audited dependency mapping for clock: $id"; return 1 ;;
             esac
             local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')

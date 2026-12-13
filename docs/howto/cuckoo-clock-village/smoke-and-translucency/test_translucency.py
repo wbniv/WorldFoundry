@@ -84,7 +84,7 @@ def test_smoke_and_snow_motion_wrap_cleanly():
 
 
 # ---- the shipped villages, reproduced exactly ----------------------------------------------------------------------
-def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_is_the_puff_column():
+def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_uses_crossed_cards():
     L, S, M = level_modules.load('iceland_cuckoo_village', 'layout', 'scene', 'materials')
     models = S.build().models
     for name, (mesh, _, _) in models.items():
@@ -92,7 +92,7 @@ def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_is_the_puff_column()
             assert Z.coplanar_overlaps(mesh) == [], name
     for i in L.SMOKES:
         mine = Mesh('s')
-        TR.puff_column(mine)
+        TR.crossed_cards(mine, color='smoke')
         _same(models[f'Smoke{i + 1:02}'][0], mine)
     m = S.Mesh('chimney')
     S.chimney(m, 0.0, 0.0, 2.0, 3.0)
@@ -100,14 +100,17 @@ def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_is_the_puff_column()
     assert L.SMOKE_OPACITY == .45 and M.COLORS['smoke'] == (226, 228, 230)
 
 
-def test_yule_lads_cove_smoke_sway_is_smoke_sway():
+def test_yule_lads_cove_smoke_rises_and_fades_from_the_chimney():
     L, tl = level_modules.load('iceland_cuckoo_village', 'layout', 'timeline')
     w = tl.frame(10, 8, 21.5)[0]
     t = 8 * 60 + 21.5
     for i in L.SMOKES:
-        a, b = TR.smoke_sway(t, i)
-        assert w[f'Smoke{i + 1:02}', 'a'] == pytest.approx(a, abs=1e-9)
-        assert w[f'Smoke{i + 1:02}', 'b'] == pytest.approx(b, abs=1e-9)
+        pose = TR.smoke_pose(t, i, L.chimney(i), peak=L.SMOKE_OPACITY)
+        for axis in ('x', 'y', 'z'):
+            assert w[f'Smoke{i + 1:02}', axis] == pytest.approx(pose[axis], abs=1e-9)
+        assert w[f'Smoke{i + 1:02}', 3051] == pytest.approx(pose['opacity'], abs=1e-9)
+        for axis in (3040, 3041, 3042):
+            assert w[f'Smoke{i + 1:02}', axis] == pytest.approx(pose['scale'], abs=1e-9)
 
 
 def test_gompa_smoke_cards_cloud_sea_and_snow():

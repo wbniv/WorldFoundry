@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import about_art  # noqa: E402
 
 NAME = "Yule Lads' Cove"
-VERSION = '1.5.4'
+VERSION = '1.5.5'
 ART = ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png'
 
 

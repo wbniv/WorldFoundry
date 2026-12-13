@@ -294,8 +294,13 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
     for i in range(L.LEDGE_BIRDS):
         w[f'LedgePuffin{i}', 'c'] = 0.12 * sinr(t / L.LEDGE_PERIOD + i * 0.37)
     for i in L.SMOKES:
-        w[f'Smoke{i + 1:02}', 'a'] = 0.035 * sinr(t / L.SMOKE_PERIODS[0] + i * 0.29)
-        w[f'Smoke{i + 1:02}', 'b'] = 0.03 * cosr(t / L.SMOKE_PERIODS[1] + i * 0.13)
+        name = f'Smoke{i + 1:02}'
+        x, y, z = L.chimney(i)
+        u = frac(t / L.SMOKE_PERIODS[0] + i * .31)
+        w[name, 'x'], w[name, 'y'], w[name, 'z'] = x + 1.6 * u, y, z + 2.4 * u
+        w[name, 3051] = L.SMOKE_OPACITY * sm(u * 5) * (1 - sm((u - .55) / .45))
+        for axis in (3040, 3041, 3042):
+            w[name, axis] = .5 + 1.2 * u
 
     # day, dusk, night and dawn: the sky domes and the two lights (HOWTO "Day and night recipe")
     day = sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600))

@@ -490,8 +490,9 @@ def houses(s):
         top = L.chimney(i)
         if top:                                                # its smoke, shown with the house
             smoke = s.mesh(f'Smoke{i + 1:02}', top, L.SMOKE_CELL0 + i)
-            for z, r in ((0.24, 0.24), (0.95, 0.36), (1.7, 0.46)):
-                smoke.sphere((0.12 * z, 0.0, z), r, 'smoke', segments=7, rings=5)
+            # Crossed cards start at the cap; the director lifts, drifts and fades them.
+            smoke.face([(-.8, 0, 0), (.8, 0, 0), (.8, 0, 2.2), (-.8, 0, 2.2)], 'smoke')
+            smoke.face([(0, -.8, 0), (0, .8, 0), (0, .8, 2.2), (0, -.8, 2.2)], 'smoke')
 
 
 # ---- the shore ------------------------------------------------------------------------------------------------------------
