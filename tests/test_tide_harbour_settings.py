@@ -30,14 +30,16 @@ tl, _parts, forth = level_modules.load("tide_harbour", "timeline", "parts", "for
 
 Q9 = {"drift": ("Slow", "Off"), "numerals": ("Roman", "Thai", "None"), "gauge": ("On", "Off"), "life": ("On", "Off"),
       "panel": ("On", "Off"), "krathong_mode": ("Festival nights", "Every night"), "krathong_count": tuple(str(i) for i in range(tl.KRATHONG_MAX + 1)),
-      "day_night": ("On", "Off")}
+      "day_night": ("On", "Off"), "paper_lanterns": ("On", "Off"),
+      "paper_count": tuple(str(i) for i in range(tl.PAPER_LANTERN_MAX + 1)),
+      "paper_rate": ("Slow", "Normal", "Frequent")}
 MAP = json.loads((ROOT / "wflevels/tide_harbour/actor-map.json").read_text())
 TODAY = tl.wall_day(dt.date(2026, 11, 21))
 
 
 def test_the_fields_are_q9s_with_the_default_first():
     assert tl.OPTIONS == Q9
-    assert tl.DEFAULT_OPTIONS == {**{k: 0 for k in Q9}, "krathong_count": 30}
+    assert tl.DEFAULT_OPTIONS == {**{k: 0 for k in Q9}, "krathong_count": 30, "paper_count": 4, "paper_rate": 1}
     assert list(tl.FIELD_LABELS) == list(Q9)
 
 
@@ -63,8 +65,10 @@ def test_the_phone_asset_lists_the_fields_of_the_placed_object():
     assert about["type"] == "about" and about["readonly"] is True
     count = next(s for s in owner['settings'] if s['key'] == 'Krathong count')
     assert (count['type'], count['minimum'], count['maximum'], count['value']) == ('integer', '0', str(tl.KRATHONG_MAX), '30')
-    got = {s["key"]: ([o["label"] for o in s["options"]], s["value"], s["readonly"]) for s in owner["settings"] if s["key"] not in NON_OPTION_FIELDS | {'Krathong count'}}
-    want = {label: (list(Q9[k]), str(tl.DEFAULT_OPTIONS[k]), False) for k, label in tl.FIELD_LABELS.items() if k != 'krathong_count'}
+    paper_count = next(s for s in owner['settings'] if s['key'] == 'Paper lantern count')
+    assert (paper_count['type'], paper_count['minimum'], paper_count['maximum'], paper_count['value']) == ('integer', '0', str(tl.PAPER_LANTERN_MAX), '4')
+    got = {s["key"]: ([o["label"] for o in s["options"]], s["value"], s["readonly"]) for s in owner["settings"] if s["key"] not in NON_OPTION_FIELDS | {'Krathong count', 'Paper lantern count'}}
+    want = {label: (list(Q9[k]), str(tl.DEFAULT_OPTIONS[k]), False) for k, label in tl.FIELD_LABELS.items() if k not in {'krathong_count', 'paper_count'}}
     # the read-only About row: the river map's OpenStreetMap attribution (it left the panel in the same change)
     want["About the map"] = (["(c) OpenStreetMap contributors", "ODbL: openstreetmap.org/copyright"], "0", True)
     assert got == want
@@ -98,13 +102,15 @@ def vm():
 @pytest.mark.parametrize("field", list(Q9))
 def test_every_value_of_every_field_poses_the_scene_as_the_model_says(vm, field):
     v, host, ix, ids = vm
-    values = (0, 30, tl.KRATHONG_MAX) if field == 'krathong_count' else range(len(Q9[field]))
+    values = ((0, 30, tl.KRATHONG_MAX) if field == 'krathong_count' else
+              (0, 4, tl.PAPER_LANTERN_MAX) if field == 'paper_count' else range(len(Q9[field])))
     cases = [(TODAY, sod, {field: value}) for value in values for sod in (15 * 3600 + 150.0, 21 * 3600 + 10.0)]
     worst, bad = v.compare(host, ix, ids, cases)
     assert not bad, bad[:10]
     # and the field does something: its last value differs from the default somewhere in the scene
     if not field.startswith('krathong_'):  # launches depend on elapsed frames, not a static clock pose
-        a, b = tl.scene(TODAY, cases[0][1]), tl.scene(TODAY, cases[0][1], {field: len(Q9[field]) - 1})
+        compare_time = cases[1][1] if field.startswith('paper_') else cases[0][1]
+        a, b = tl.scene(TODAY, compare_time), tl.scene(TODAY, compare_time, {field: len(Q9[field]) - 1})
         assert (a.poses, a.visible) != (b.poses, b.visible)
 
 

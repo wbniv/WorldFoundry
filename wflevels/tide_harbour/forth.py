@@ -50,7 +50,7 @@ PANEL_CELLS = ["pl", "pv", "ps", "pd", "pe", "pw", "px", "pk", "ph", "pcu", "lx"
 assert len(PANEL_CELLS) <= 50 and not set(PANEL_CELLS) & set(CELLS)
 WORDS = {"floor", "frac", "trunc", "mod", "c01", "x", "y", "z", "a", "b", "c", "sx", "sy", "sz", "col", "byte", "pack",
          "ramp", "tide-sum", "sun", "slow", "palette", "bar-rgb", "recolour", "bars", "boats", "sky", "lights", "clock",
-         "show", "tick", "prevq", "poll", "settings", "scan", "slide", "pframe", "pplace", "pdrum", "pdrums", "panel", "cam@"} | {"opt-" + k for k in tl.OPTION_CELLS} | {"f-" + k for k in tl.OPTION_CELLS}
+         "show", "tick", "prevq", "poll", "settings", "scan", "slide", "pframe", "pplace", "pdrum", "pdrums", "panel", "cam@", "paper"} | {"opt-" + k for k in tl.OPTION_CELLS} | {"f-" + k for k in tl.OPTION_CELLS}
 WORDS |= {"sc-" + c for c in SCAN_CELLS} | {"sc-y", "sc-add", "sc-turn", "sc-step", "sc-start", "sc-finish", "sc-kept", "sc-res", "sc-append", "sc-replace", "sc-pick"}
 
 
@@ -557,7 +557,7 @@ def tick() -> List[str]:
             f"  {get('hr')} 3600 * {get('mi')} 60 * + {get('sec')} th-floor + {cell('key')} th!",
             f"  {get('key')} {get('ckey')} <> {get('day')} 1 + {get('cday')} <> | if th-slow then",
             "  th-poll th-scan",
-            "  th-bars th-boats th-sky th-lights th-clock th-panel th-show th-krathongs",
+            "  th-bars th-boats th-sky th-lights th-clock th-panel th-show th-krathongs th-paper",
             f"  {get('q')} 100 + th-prevq th@ <> if th-recolour {get('q')} 100 + th-prevq th! then ;"]
 
 
@@ -595,6 +595,22 @@ def krathong_words(ix: Dict[str, int]) -> List[str]:
     return out
 
 
+def paper_words(ix: Dict[str, int]) -> List[str]:
+    """Deterministic rising paper lanterns; cells 862 and 863 hold the period and phase."""
+    out = [": th-paper",
+           "  th-opt-paper_rate th@ 0 = if 240 else th-opt-paper_rate th@ 1 = if 150 else 100 then then 862 th!"]
+    for i in range(tl.PAPER_LANTERN_MAX):
+        actor = ix[f"paper_lantern_{i}"]
+        vis = tl.VIS[f"paper_lantern_{i}"]
+        out += [f"  {get('t')} 862 th@ / {n(i / tl.PAPER_LANTERN_MAX)} + th-frac 863 th!",
+                f"  {n(tl.PAPER_LANTERN_X[i])} 863 th@ 9 * + {actor} th-x",
+                f"  {n(80.0 - 2.0 * (i % 3))} {actor} th-y",
+                f"  863 th@ 55 * 15 + {actor} th-z",
+                f"  {get('t')} 18 / {n(i / tl.PAPER_LANTERN_MAX)} + sin-rev .012 * {actor} th-b",
+                f"  {get('alt')} 0 < th-opt-paper_lanterns th@ 0 = & {i} th-opt-paper_count th@ < & 863 th@ .06 > & 863 th@ .94 < & if 1 else 0 then {vis} th!"]
+    return out + [" ;"]
+
+
 def default_indices() -> Dict[str, int]:
     """Made-up actor indices for tests: each group contiguous, as the level builder guarantees."""
     names = (list(parts.all_meshes()) + [m.name for m in parts.static_meshes() + parts.toggled_static_meshes()]
@@ -606,7 +622,7 @@ def definitions(ix: Dict[str, int], fields: Dict[str, int] | None = None) -> str
     """The script without its per-frame call (the last line, th-tick)."""
     fields = fields or settings_fields()
     lines = (library() + tide_sum() + sun_words() + slow_words() + palette_words() + recolour_words(ix)
-             + panel_words(ix) + frame_words(ix) + poll_words(ix, fields) + scan_words() + krathong_words(ix) + tick())
+             + panel_words(ix) + frame_words(ix) + poll_words(ix, fields) + scan_words() + krathong_words(ix) + paper_words(ix) + tick())
     return "\n".join(lines) + "\n"
 
 

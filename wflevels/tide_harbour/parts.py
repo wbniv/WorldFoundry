@@ -68,6 +68,9 @@ MATERIALS: Dict[str, Tuple[str, RGB, RGB, float]] = {
     "krathong_leaf": ("fixed", (0.18, 0.40, 0.08), NONE, 0.0),
     "krathong_flower": ("fixed", (0.95, 0.47, 0.12), NONE, 0.0),
     "krathong_flame": ("fixed", (1.0, 0.85, 0.35), NONE, 0.0),
+    "paper_lantern": ("fixed", (1.0, 0.58, 0.27), NONE, 0.0),
+    "paper_lantern_edge": ("fixed", (0.58, 0.15, 0.09), NONE, 0.0),
+    "paper_lantern_flame": ("fixed", (1.0, 0.88, 0.43), NONE, 0.0),
 }
 SKY_EDGES = (-20.0, 4.0, 8.0, 13.0, 19.0, 26.0, 34.0, 44.0, 58.0, 80.0, 220.0)   # narrow near the horizon, where the colour changes fastest
 for _i in range(len(SKY_EDGES) - 1):
@@ -355,6 +358,18 @@ def krathong_mesh(i: int) -> Mesh:
     return m
 
 
+def paper_lantern_mesh(i: int) -> Mesh:
+    """A warm paper sky lantern, large enough to read against the dark harbour sky."""
+    m = Mesh(f"paper_lantern_{i}")
+    m.box((-0.65, -0.34, 0.25), (0.65, 0.34, 1.95), "paper_lantern")
+    m.box((-0.72, -0.40, 0.20), (0.72, 0.40, 0.30), "paper_lantern_edge")
+    m.box((-0.72, -0.40, 1.90), (0.72, 0.40, 2.00), "paper_lantern_edge")
+    m.sphere((0, -0.42, 0.42), 0.17, "paper_lantern_flame", segments=6, rings=3)
+    # The sky is far behind the tower; enlarge the silhouette for television viewing distance.
+    m.vertices = [(x * 2.5, y * 2.5, z * 2.5) for x, y, z in m.vertices]
+    return m
+
+
 def all_meshes() -> Dict[str, Mesh]:
     """Every moving actor, in the order the level places them (each group contiguous for the director's loops)."""
     out: Dict[str, Mesh] = {}
@@ -382,6 +397,8 @@ def all_meshes() -> Dict[str, Mesh]:
         out[f"glint_{i}"] = glint_mesh(i)
     for i in range(tl.KRATHONG_MAX):
         out[f"krathong_{i}"] = krathong_mesh(i)
+    for i in range(tl.PAPER_LANTERN_MAX):
+        out[f"paper_lantern_{i}"] = paper_lantern_mesh(i)
     out.update(panel_parts.panel_meshes())
     return out
 
@@ -393,6 +410,8 @@ def visibility_group(name: str) -> str | None:
     if name.startswith("bird_"):
         return "birds"
     if name.startswith("krathong_"):
+        return name
+    if name.startswith("paper_lantern_"):
         return name
     if name.startswith("boat_") or name.startswith("rope_"):
         return "boats"

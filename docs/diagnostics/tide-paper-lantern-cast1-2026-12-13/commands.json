@@ -1,0 +1,168 @@
+[
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797180058.4941597,
+    "end": 1797180058.9493773,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pm path org.worldfoundry.game.clocks"
+    ],
+    "start": 1797180059.6715937,
+    "end": 1797180060.1746743,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "sha256sum '/data/app/~~C-43h-DIzaGmSORAqQjuqQ==/org.worldfoundry.game.clocks-gJQspImWB_3FBk3TBtPwCQ==/base.apk'"
+    ],
+    "start": 1797180060.187648,
+    "end": 1797180062.6128874,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "cmd package resolve-activity --brief -n org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity 2>&1"
+    ],
+    "start": 1797180062.659918,
+    "end": 1797180063.0284104,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1797180063.033195,
+    "end": 1797180063.4220781,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "input keyevent KEYCODE_WAKEUP"
+    ],
+    "start": 1797180063.429341,
+    "end": 1797180063.7473576,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797180063.9038177,
+    "end": 1797180064.2487276,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity --es org.worldfoundry.screensaver.LEVEL tide_harbour 2>&1"
+    ],
+    "start": 1797180064.257208,
+    "end": 1797180065.0590277,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797180070.0808852,
+    "end": 1797180070.4148085,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1797180070.4260874,
+    "end": 1797180070.8044271,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797180170.8355134,
+    "end": 1797180171.2985735,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1797180171.307156,
+    "end": 1797180171.6477551,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "exec-out",
+      "screencap",
+      "-p"
+    ],
+    "start": 1797180171.652275,
+    "end": 1797180173.758795,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "pidof org.worldfoundry.game.clocks"
+    ],
+    "start": 1797180173.7682438,
+    "end": 1797180174.1003737,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "logcat",
+      "-d",
+      "-v",
+      "threadtime",
+      "--pid=17678"
+    ],
+    "start": 1797180174.1037502,
+    "end": 1797180174.6321266,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "tail -c 4000000 /sdcard/Android/data/org.worldfoundry.game.clocks/files/wf.log"
+    ],
+    "start": 1797180174.6366959,
+    "end": 1797180179.4377959,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys meminfo org.worldfoundry.game.clocks"
+    ],
+    "start": 1797180179.457856,
+    "end": 1797180181.2576532,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys thermalservice"
+    ],
+    "start": 1797180181.2634277,
+    "end": 1797180181.7244287,
+    "returncode": 0
+  }
+]

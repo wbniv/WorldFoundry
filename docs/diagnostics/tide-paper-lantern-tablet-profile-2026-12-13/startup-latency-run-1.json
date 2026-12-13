@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "launch_wall_start": 1797181135.931228,
+  "launch_wall_end": 1797181136.5956397,
+  "am_start_output": "Starting: Intent { cmp=org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity\nTotalTime: 300\nWaitTime: 303\nComplete\n",
+  "samples": [
+    {
+      "layer": "Background for -SurfaceView - org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0",
+      "raw": "16666666\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n\n",
+      "host_wall_time": 1797181137.0047953,
+      "valid_presents": 0
+    },
+    {
+      "layer": "SurfaceView - org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0",
+      "raw": "16666666\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n0\t0\t0\n381436853590480\t381436871859491\t381436853582460\n381436900165949\t381436921163605\t381436853582460\n381436986714751\t381437003330793\t381437000219178\n381437000222720\t381437019837355\t381437011148449\n381437015236314\t381437036251730\t381437023101314\n381437023198657\t381437052660793\t381437030211262\n381437029943657\t381437069058709\t381437041288918\n381437043026939\t381437085497147\t381437057602459\n381437058445584\t381437101938970\t381437073921314\n381437073744751\t381437118372980\t381437090423657\n381437090406730\t381437134797824\t381437106969178\n381437123412251\t381437151231782\t381437123397199\n381437127081887\t381437167675949\t381437139675428\n381437140503137\t381437184107772\t381437156031782\n381437156571834\t381437200568293\t381437172483189\n381437173088970\t381437216978189\t381437189014647\n381437194135011\t381437233426209\t381437205402824\n381437209921939\t381437249868501\t381437221830532\n381437226341314\t381437266309699\t381437240395532\n\n",
+      "host_wall_time": 1797181137.232513,
+      "valid_presents": 19
+    }
+  ],
+  "selected_layer": "SurfaceView - org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0",
+  "first_present_ns": 381436871859491,
+  "ring_full": false
+}

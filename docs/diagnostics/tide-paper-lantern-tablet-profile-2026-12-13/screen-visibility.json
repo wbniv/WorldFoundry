@@ -1,0 +1,33 @@
+[
+  {
+    "display_before": {
+      "wakefulness": "Awake",
+      "summary": "0x1",
+      "dim": false,
+      "policy": "BRIGHT",
+      "policy_source": "display"
+    },
+    "display_steps": [],
+    "persistent_change": false,
+    "display_action": "none",
+    "display_ready": {
+      "wakefulness": "Awake",
+      "summary": "0x1",
+      "dim": false,
+      "policy": "BRIGHT",
+      "policy_source": "display"
+    },
+    "evidence": {
+      "before": "  mWakefulness=Awake\n  mStayOn=true\n  mBootCompleted=true\n  mWakeLockSummary=0x0\n  mUserActivitySummary=0x1\n  mScreenBrightnessBoostInProgress=false\n  mBootCompleted=true\n  mPowerRequest=policy=BRIGHT, useProximitySensor=false, screenBrightnessOverride=NaN, useAutoBrightness=false, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=NaN, dozeScreenState=UNKNOWN\n",
+      "after": "  mWakefulness=Awake\n  mStayOn=true\n  mBootCompleted=true\n  mWakeLockSummary=0x1\n  mUserActivitySummary=0x1\n  mScreenBrightnessBoostInProgress=false\n  mBootCompleted=true\n  mPowerRequest=policy=BRIGHT, useProximitySensor=false, screenBrightnessOverride=NaN, useAutoBrightness=false, screenAutoBrightnessAdjustmentOverride=NaN, screenLowPowerBrightnessFactor=1.0, blockScreenOn=false, lowPowerMode=false, boostScreenBrightness=false, dozeScreenBrightness=NaN, dozeScreenState=UNKNOWN\n"
+    },
+    "display_after": {
+      "wakefulness": "Awake",
+      "summary": "0x1",
+      "dim": false,
+      "policy": "BRIGHT",
+      "policy_source": "display"
+    },
+    "visible": true
+  }
+]

@@ -1,0 +1,86 @@
+Root#0
+mWindowContainers#0
+DisplayArea.Root#0
+Leaf:0:1#0
+WallpaperWindowToken{b81af11 token=android.os.Binder@39f5338}#0
+3e975b1 com.android.systemui.ImageWallpaper#0
+com.android.systemui.ImageWallpaper#0
+Leaf:2:2#0
+DefaultTaskDisplayArea#0
+Surface(name=Task=1)/@0x395928b - animation-leash#0
+Task=449#0
+Task=451#0
+8e56cc4 ActivityRecordInputSink com.tblenovo.launcher/com.android.searchlauncher.SearchLauncher#0
+ActivityRecord{8cdfe73 u0 com.tblenovo.launcher/com.android.searchlauncher.SearchLauncher#0
+27d41b7 com.tblenovo.launcher/com.android.searchlauncher.SearchLauncher#0
+4a48ce8 com.tblenovo.launcher/com.android.searchlauncher.SearchLauncher#0
+homeAnimationLayer#0
+animationLayer#0
+Task=4#0
+Secondary Divider Dim#0
+Task=3#0
+Primary Divider Dim#0
+splitScreenDividerAnchor#0
+Surface(name=Task=448)/@0x2857e6f - animation-leash#0
+Task=539#0
+1d23dcd ActivityRecordInputSink com.android.settings/.homepage.SettingsHomepageActivity#0
+ActivityRecord{1fec193 u0 com.android.settings/.homepage.SettingsHomepageActivity#0
+ed01825 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity#0
+327637e ActivityRecordInputSink com.android.settings.intelligence/.search.SearchActivity#0
+ActivityRecord{989f0df u0 com.android.settings.intelligence/.search.SearchActivity#0
+f5d358c com.android.settings.intelligence/com.android.settings.intelligence.search.SearchActivity#0
+Surface(name=Task=522)/@0x15a6002 - animation-leash#0
+Surface(name=Task=526)/@0xf0d43ec - animation-leash#0
+Surface(name=Task=533)/@0xb7b2b2d - animation-leash#0
+Surface(name=Task=535)/@0x8f66554 - animation-leash#0
+Surface(name=Task=545)/@0x6916af - animation-leash#0
+Surface(name=Task=549)/@0x5e234ae - animation-leash#0
+Surface(name=Task=562)/@0xa452ccc - animation-leash#0
+Task=617#0
+1b25432 ActivityRecordInputSink org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+ActivityRecord{84ab300 u0 org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+90bb824 org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+Background for -SurfaceView - org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+SurfaceView - org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+Bounds for - org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity#0
+ImeContainer#0
+WindowToken{6c074ba android.os.Binder@7f671e5}#0
+Surface(name=666c6c5 InputMethod)/@0xa401f4b - animation-leash#0
+666c6c5 InputMethod#0
+boostedAnimationLayer#0
+Surface(name=Task=479)/@0xd3b0c6 - animation-leash#0
+Leaf:3:14#0
+WindowToken{a5248ab android.os.BinderProxy@c60b925}#0
+66f3b08 AssistPreviewPanel#0
+WindowToken{f9007ff android.os.BinderProxy@e8e31e}#0
+fd49cc EdgeGestureHandler0#0
+WindowToken{34f3587 android.os.BinderProxy@d718ba1}#0
+d594e4c com.lenovo.smartnavigation#0
+WindowToken{40f9b13 android.os.BinderProxy@2b21b4d}#0
+f970150 com.lenovo.smartnavigation#0
+#0
+WindowToken{8c30514 android.os.BinderProxy@fe58b26}#0
+80d71bd com.lenovo.smartnavigation#0
+#1
+Leaf:17:34#0
+WindowToken{ef3fc77 android.os.BinderProxy@127dd11}#0
+Surface(name=fd8f0e4 StatusBar)/@0xc6794da - animation-leash#1
+fd8f0e4 StatusBar#0
+StatusBar#0
+WindowToken{c2a49a1 android.os.BinderProxy@4d0b7ab}#0
+ab50620 NotificationShade#0
+WindowToken{d36bd16 android.os.BinderProxy@b897231}#0
+2ef6697 com.android.systemui#0
+WindowToken{ec32ba6 android.os.BinderProxy@a1136e8}#0
+Surface(name=de65c32 NavigationBar0)/@0x210fd0b - animation-leash#0
+de65c32 NavigationBar0#0
+NavigationBar0#0
+WindowToken{f8e6bb7 android.os.BinderProxy@5c822b6}#0
+affcf24 pip-dismiss-overlay#0
+WindowToken{f37fb1 android.os.BinderProxy@7a98258}#0
+c7b7c96 EdgeBackGestureHandler0#0
+WindowToken{7a4470 android.os.BinderProxy@e7776b3}#0
+38973e9 SecondaryHomeHandle0#0
+mOverlayContainers#0
+Sprite#0

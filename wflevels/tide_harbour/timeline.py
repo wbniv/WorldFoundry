@@ -281,6 +281,9 @@ BIRDS = [(120.0, 0.0, 11.0, 24.0), (150.0, 0.31, 12.5, 18.0), (180.0, 0.55, 10.0
          (200.0, 0.12, 13.5, 12.0), (240.0, 0.83, 11.8, 36.0), (300.0, 0.44, 12.8, 22.0)]   # (period s, phase, z, y)
 BIRD_SPAN = 140.0
 LANTERNS = [(-27.0 + 3.0 * i, PIER_FRONT_Y - 0.35, DECK_Z + 2.55) for i in range(8)]
+PAPER_LANTERN_MAX = 8
+PAPER_LANTERN_PERIODS = (240.0, 150.0, 100.0)  # slow, normal, frequent; each divides the hour
+PAPER_LANTERN_X = (-55.0, -25.0, 5.0, 35.0, -40.0, -10.0, 20.0, 50.0)
 GLINTS = [(-30.0 + 13.0 * i, 26.0 + (i * 17) % 50, 0.29 * i, 0.4 + 0.1 * (i % 4)) for i in range(10)]   # (x, y, phase, Hz)
 PARK = (0.0, SUN_Y, -40.0)                          # a hidden disc waits here, inside the room
 ROOM = (-360.0, -80.0, -60.0, 360.0, 140.0, 240.0)    # one room holds everything, the sky included
@@ -290,13 +293,16 @@ VIS = {"sun": 700, "moon": 701, "birds": 702, "boats": 703, "gauge": 704, "numer
        "arrow_up": 707, "arrow_dn": 708, "panel": 709, "dial_day": 710, "dial_night": 711}
 KRATHONG_MAX = 70     # Will 2026-11-26: "cap the count at about 70" (cast1 at night: 24.58 FPS at 100, 30 FPS breaks near 75-80)
 VIS.update({f"krathong_{i}": 1100 + i for i in range(KRATHONG_MAX)})
+VIS.update({f"paper_lantern_{i}": 1200 + i for i in range(PAPER_LANTERN_MAX)})
 # Settings (plan D13, Q9): the TideHarbourSettings object's fields (wfsource/source/oas/tideharboursettings.oas,
 # with the clocks' shared clocksettings.inc). The director copies each field into its cell every frame with
 # property@; 0, a field's first choice, is the default.
 SETTINGS_ACTOR = "TideHarbourSettings"
 FIELD_LABELS = {"drift": "Camera drift", "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
-                "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count", "day_night": "Day night indicator"}
-OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696, "day_night": 697}
+                "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count", "day_night": "Day night indicator",
+                "paper_lanterns": "Paper lanterns", "paper_count": "Paper lantern count", "paper_rate": "Paper lantern rate"}
+OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696, "day_night": 697,
+                "paper_lanterns": 698, "paper_count": 699, "paper_rate": 712}
 OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "drift": ("Slow", "Off"),
     "numerals": ("Roman", "Thai", "None"),     # Roman is the default (Will, 2026-11-21, reversing Q2)
@@ -306,9 +312,14 @@ OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "krathong_mode": ("Festival nights", "Every night"),
     "krathong_count": tuple(str(i) for i in range(KRATHONG_MAX + 1)),
     "day_night": ("On", "Off"),
+    "paper_lanterns": ("On", "Off"),
+    "paper_count": tuple(str(i) for i in range(PAPER_LANTERN_MAX + 1)),
+    "paper_rate": ("Slow", "Normal", "Frequent"),
 }
 DEFAULT_OPTIONS = {k: 0 for k in OPTIONS}
 DEFAULT_OPTIONS["krathong_count"] = 30
+DEFAULT_OPTIONS["paper_count"] = 4
+DEFAULT_OPTIONS["paper_rate"] = 1
 
 
 def bar_y(k: int) -> float:
@@ -464,6 +475,11 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
                               sz=0.3 + 0.7 * abs(sin_rev(2.5 * t + ph)))
     for i, (x, y, z) in enumerate(LANTERNS):
         P[f"lantern_{i}"] = Pose(x, y, z, b=0.012 * sin_rev(0.3 * t + i / 8.0))
+    paper_period = PAPER_LANTERN_PERIODS[opt["paper_rate"]]
+    for i in range(PAPER_LANTERN_MAX):
+        phase = frac(t / paper_period + i / PAPER_LANTERN_MAX)
+        P[f"paper_lantern_{i}"] = Pose(PAPER_LANTERN_X[i] + 9.0 * phase, 80.0 - 2.0 * (i % 3),
+                                        15.0 + 55.0 * phase, b=0.012 * sin_rev(t / 18.0 + i / PAPER_LANTERN_MAX))
     for i, (x, y, ph, hz) in enumerate(GLINTS):
         P[f"glint_{i}"] = Pose(x, y, h + 0.14, sx=max(0.05, sin_rev(hz * t + ph)))
     for i in range(KRATHONG_MAX):
@@ -504,6 +520,9 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
                VIS["dial_day"]: int(opt["day_night"] == 0 and 6 * 3600 <= sod < 18 * 3600),
                VIS["dial_night"]: int(opt["day_night"] == 0 and (sod < 6 * 3600 or sod >= 18 * 3600))}
     visible.update({VIS[f"krathong_{i}"]: 0 for i in range(KRATHONG_MAX)})
+    visible.update({VIS[f"paper_lantern_{i}"]: int(s.alt_deg < 0.0 and opt["paper_lanterns"] == 0
+                                                   and i < opt["paper_count"] and 0.06 < frac(t / paper_period + i / PAPER_LANTERN_MAX) < 0.94)
+                    for i in range(PAPER_LANTERN_MAX)})
     return Scene(P, colours, visible, h, q, s)
 
 

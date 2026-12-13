@@ -121,11 +121,17 @@ def test_nothing_jumps_between_frames_except_off_screen_wraps():
     """Every fast motion's period divides the hour, and every slow one the day, so the scene runs on across
     the hour and midnight. Clouds, birds and the long-tail wrap round, but only far off the screen's edge."""
     for day, sod in ((TODAY, 3599.99), (TODAY, 86399.99), (TODAY, 45000.0)):
-        a = tl.scene(day, sod).poses
+        scene_a = tl.scene(day, sod)
+        a = scene_a.poses
         nxt = (day + 1, 0.0) if sod >= 86399 else (day, sod + 1 / 60)
-        b = tl.scene(*nxt).poses
+        scene_b = tl.scene(*nxt)
+        b = scene_b.poses
         for name in a:
             dx = max(abs(u - v) for u, v in zip(a[name][:3], b[name][:3]))
+            if name.startswith("paper_lantern_") and dx > 1.0:
+                cell = tl.VIS[name]
+                assert scene_a.visible[cell] == 0 and scene_b.visible[cell] == 0
+                continue
             if name.startswith(WRAPPING) and dx > 1.0:
                 assert min(abs(a[name].x), abs(b[name].x)) > 60.0, (name, a[name], b[name])
                 continue

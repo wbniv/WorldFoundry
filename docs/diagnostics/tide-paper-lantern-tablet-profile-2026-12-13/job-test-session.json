@@ -1,0 +1,23 @@
+{
+  "mode": "opened",
+  "duration": 887,
+  "settings": [
+    {
+      "namespace": "global",
+      "key": "stay_on_while_plugged_in",
+      "original": "3",
+      "original_state": "set",
+      "applied": "7"
+    },
+    {
+      "namespace": "system",
+      "key": "screen_off_timeout",
+      "original": "600000",
+      "original_state": "set",
+      "applied": "887000"
+    }
+  ],
+  "restore": "cleanup",
+  "keyguard_touched": false,
+  "at": 1797181109.0246518
+}

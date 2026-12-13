@@ -303,7 +303,7 @@ for name, mesh in moving.items():
 bpy.context.view_layer.update()
 objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices = {o.name: i + 1 for i, o in enumerate(objects)}
-for prefix, count in (('bar_', tl.N_BARS), ('lantern_', len(tl.LANTERNS)), ('glint_', len(tl.GLINTS)), ('krathong_', tl.KRATHONG_MAX)):
+for prefix, count in (('bar_', tl.N_BARS), ('lantern_', len(tl.LANTERNS)), ('glint_', len(tl.GLINTS)), ('krathong_', tl.KRATHONG_MAX), ('paper_lantern_', tl.PAPER_LANTERN_MAX)):
     names = [f'{prefix}{k:02d}' if prefix == 'bar_' else f'{prefix}{k}' for k in range(count)]
     for a, b in zip(names, names[1:]):
         assert indices[b] - indices[a] == 1, f'{a} and {b} must be contiguous: the director loops over them'

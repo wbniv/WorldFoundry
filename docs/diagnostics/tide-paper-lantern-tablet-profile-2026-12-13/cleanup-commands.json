@@ -1,0 +1,101 @@
+[
+  {
+    "args": [
+      "shell",
+      "settings put global stay_on_while_plugged_in 3"
+    ],
+    "start": 1797181222.6944313,
+    "end": 1797181222.9503312,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get global stay_on_while_plugged_in"
+    ],
+    "start": 1797181222.9538486,
+    "end": 1797181223.1980608,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings put system screen_off_timeout 600000"
+    ],
+    "start": 1797181223.2529702,
+    "end": 1797181223.5472271,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get system screen_off_timeout"
+    ],
+    "start": 1797181223.573873,
+    "end": 1797181223.799542,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-92fe9c3a8b53-install-752f60d5eed667fa4b432e629440e312.apk"
+    ],
+    "start": 1797181223.8517578,
+    "end": 1797181224.0402334,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-92fe9c3a8b53-install-752f60d5eed667fa4b432e629440e312.apk; echo wf-status=$?"
+    ],
+    "start": 1797181224.044039,
+    "end": 1797181224.208175,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "rm -f /data/local/tmp/wf-J-92fe9c3a8b53-install-752f60d5eed667fa4b432e629440e312-helper.jar"
+    ],
+    "start": 1797181224.2493625,
+    "end": 1797181224.402622,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "test ! -e /data/local/tmp/wf-J-92fe9c3a8b53-install-752f60d5eed667fa4b432e629440e312-helper.jar; echo wf-status=$?"
+    ],
+    "start": 1797181224.4127085,
+    "end": 1797181224.59119,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am force-stop org.worldfoundry.game.clocks"
+    ],
+    "start": 1797181224.6507232,
+    "end": 1797181225.0475044,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am start -W -n com.tblenovo.launcher/com.android.searchlauncher.SearchLauncher"
+    ],
+    "start": 1797181225.0540602,
+    "end": 1797181225.2770317,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797181225.2816067,
+    "end": 1797181225.5513577,
+    "returncode": 0
+  }
+]

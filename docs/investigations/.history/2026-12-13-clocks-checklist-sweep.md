@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a46b15c01) | Compare Tourbillon live settings at fixed camera |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/3159dd73c) | Record Clocks roster FPS and saved Dream choice checks |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8fb5a4087) | Sweep Clocks checklist and fix saved FPS setting |
 
 <!--history-meta v1
+a46b15c01	author	Will Norris
+a46b15c01	added	3
+a46b15c01	deleted	1
+a46b15c01	files	1
 3159dd73c	author	Will Norris
 3159dd73c	added	42
 3159dd73c	deleted	8

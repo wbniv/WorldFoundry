@@ -1,0 +1,12 @@
+[
+  {
+    "attempt": 1,
+    "endpoint": "192.168.4.56:42991",
+    "connected": true,
+    "started_at": 1797181100.03,
+    "attempt_seconds": 1.188,
+    "advertised_at": 1797181100.23,
+    "adb_connect_seconds": 0.309,
+    "adb_response": "connected to <endpoint>"
+  }
+]

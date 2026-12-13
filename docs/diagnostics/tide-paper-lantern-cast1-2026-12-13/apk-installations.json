@@ -1,0 +1,14 @@
+[
+  {
+    "input": "68ede3d2dfc8f20c05cfd11f943171da565878251d6f28fbebf0d2f1686ecb43.apk",
+    "package": "org.worldfoundry.game.clocks",
+    "before_sha256": "68ede3d2dfc8f20c05cfd11f943171da565878251d6f28fbebf0d2f1686ecb43",
+    "action": "reuse",
+    "reason": "exact-match",
+    "variant": null,
+    "status": "verified",
+    "start": 1797180062.6131353,
+    "installed_sha256": "68ede3d2dfc8f20c05cfd11f943171da565878251d6f28fbebf0d2f1686ecb43",
+    "end": 1797180062.6554182
+  }
+]
