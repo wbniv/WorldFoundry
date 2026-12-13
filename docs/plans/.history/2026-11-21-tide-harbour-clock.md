@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/053f88e7f) | Fix Tide Harbour night scene and Clocks loading presentation |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/ca8010f74) | Add nighttime paper lanterns to Tide Harbour |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 | [2026-11-26](https://github.com/wbniv/WorldFoundry/commit/24cd353e3) | Tide Harbour: cap the krathongs at 70 (Will); cast1 night 31.07 FPS steady; math step 6 PASS |
@@ -33,6 +34,10 @@
 | [2026-11-21](https://github.com/wbniv/WorldFoundry/commit/77614a8ce) | Tide Harbour plan: the second 3D clock, and the clocks bundle that holds it |
 
 <!--history-meta v1
+053f88e7f	author	Will Norris
+053f88e7f	added	2
+053f88e7f	deleted	0
+053f88e7f	files	1
 ca8010f74	author	Will Norris
 ca8010f74	added	2
 ca8010f74	deleted	0

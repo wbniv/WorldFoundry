@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/053f88e7f) | Fix Tide Harbour night scene and Clocks loading presentation |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/775ca65e7) | Clarify remaining Clocks transition review |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/ca8010f74) | Add nighttime paper lanterns to Tide Harbour |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a46b15c01) | Compare Tourbillon live settings at fixed camera |
@@ -7,6 +8,10 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8fb5a4087) | Sweep Clocks checklist and fix saved FPS setting |
 
 <!--history-meta v1
+053f88e7f	author	Will Norris
+053f88e7f	added	21
+053f88e7f	deleted	5
+053f88e7f	files	1
 775ca65e7	author	Will Norris
 775ca65e7	added	2
 775ca65e7	deleted	2

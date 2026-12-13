@@ -204,7 +204,7 @@ def dim(lit: float) -> float:
 
 # the readings band: widths along a row, left to right (metres), and the drum each digit belongs to
 ROW = (("margin", 0.04), ("icon", 0.10), ("gap", 0.02), ("h10", WIN_W), ("h1", WIN_W), ("colon", 0.04), ("m10", WIN_W),
-       ("m1", WIN_W), ("gap", 0.03), ("t1", WIN_W), ("dot", 0.035), ("t01", WIN_W), ("gap", 0.02), ("unit", 0.10),
+       ("m1", WIN_W), ("gap", 0.06), ("t1", WIN_W), ("dot", 0.035), ("t01", WIN_W), ("gap", 0.02), ("unit", 0.10),
        ("arrow", 0.09))
 assert sum(w for _n, w in ROW) < W, "the readings row must fit the panel"
 DRUMS = ("h10", "h1", "m10", "t1", "t01")          # the minute units digit is always 0 (times are shown to ten minutes)

@@ -30,7 +30,7 @@ OUTLINE = HERE / "chao_phraya_outline.json"     # the banks as water polygons (f
 RIVER_WIDTH = 0.018            # metres on the panel: only the station markers' offset now (the river is drawn at its true width)
 COAST_WIDTH = 0.006            # the coast's stroke, metres on the panel
 STATION_DX = RIVER_WIDTH / 2 + 0.035      # a station marker stands this far east of the river's centreline, on the bank
-WIN_BASE = pn.WIN_H / 2 - 0.02     # the decimal point sits at a digit's foot
+DECIMAL_SIZE = 0.016              # match the full stop after the metre unit
 LAT_M = 111.2                  # kilometres per degree of latitude
 
 # The panel's material keys: (kind, day colour). "panel" dims at night with the panel; "ptext" dims less, so the readings stay legible.
@@ -95,7 +95,8 @@ def band_mask_mesh() -> Mesh:
         for dv in (-0.045, 0.045):
             _quad(m, cu - 0.012, v + dv - 0.012, cu + 0.012, v + dv + 0.012, "p_text")
         du = pn.row_u("dot")
-        _quad(m, du - 0.013, v - WIN_BASE - 0.013, du + 0.013, v - WIN_BASE + 0.013, "p_text")
+        foot = v - pn.GLYPH_H / 2
+        _quad(m, du - DECIMAL_SIZE / 2, foot, du + DECIMAL_SIZE / 2, foot + DECIMAL_SIZE, "p_text")
     _quad(m, -pn.W / 2, pn.H / 2 - pn.BAND_H - 0.012, pn.W / 2, pn.H / 2 - pn.BAND_H, "p_ink")        # a rule under the band
     return m
 
