@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/mirrorhaz
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/mirror_haze/actor-map.json \
     --actor-name MirrorHazeSettings --type MirrorHazeSettings --title "Mirror and Haze" \
     --out wflevels/mirror_haze/settings-capabilities.json
+python3 scripts/clock_about.py mirror_haze wflevels/mirror_haze-standalone.iff wflevels/mirror_haze-standalone.iff

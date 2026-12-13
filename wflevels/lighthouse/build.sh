@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/lighthous
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/lighthouse/actor-map.json \
     --actor-name LighthouseSettings --type LighthouseSettings --title "Lighthouse" \
     --out wflevels/lighthouse/settings-capabilities.json
+python3 scripts/clock_about.py lighthouse wflevels/lighthouse-standalone.iff wflevels/lighthouse-standalone.iff

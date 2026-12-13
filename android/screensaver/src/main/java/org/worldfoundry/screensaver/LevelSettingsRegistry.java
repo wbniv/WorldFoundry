@@ -65,11 +65,25 @@ final class LevelSettingsRegistry {
             new Entry("aquarium_thai_reef", "thai-reef", "Gulf of Thailand Reef",
                       "aquarium_thai_reef_anime"),                                         // aquarium flavor
             new Entry("aquarium_discus", "discus", "Discus"),                              // aquarium flavor
-            new Entry("tide_harbour", "tide-harbour", "Tide Harbour"),                     // clocks flavor
-            new Entry("anamorphic_shards", "anamorphic-shards", "Anamorphic Shards"),      // clocks flavor
-            new Entry("iceland_cuckoo_village", "iceland-cuckoo-village", "Yule Lads' Cove"),    // clocks flavor
-            new Entry("dutch_cuckoo_village", "dutch-cuckoo-village", "Dutch Cuckoo Village"),  // clocks flavor
-            new Entry("monastery_village", "monastery-village", "Cloudgate Gompa")));          // clocks flavor
+            new Entry("minute_machine", "minute-machine", "Minute Machine"),             // clocks flavor
+            new Entry("tide_harbour", "tide-harbour", "Tide Harbour"),
+            new Entry("train_loops", "train-loops", "Train Loops"),
+            new Entry("bamboo_tipper_pond", "bamboo-tipper-pond", "Bamboo Tipper and Pond"),
+            new Entry("triple_axis_tourbillon", "triple-axis-tourbillon", "Triple-axis Tourbillon"),
+            new Entry("cuckoo_village", "cuckoo-village", "Cuckoo Village"),
+            new Entry("moon_lantern", "moon-lantern", "Moon Lantern"),
+            new Entry("metronome_forest", "metronome-forest", "Metronome Forest"),
+            new Entry("lighthouse", "lighthouse", "Lighthouse"),
+            new Entry("anamorphic_shards", "anamorphic-shards", "Anamorphic Shards"),
+            new Entry("hour_tree", "hour-tree", "Hour Tree"),
+            new Entry("corolla_gauge", "corolla-gauge", "The Corolla Gauge"),
+            new Entry("dutch_cuckoo_village", "dutch-cuckoo-village", "Dutch Cuckoo Village"),
+            new Entry("mirror_haze", "mirror-haze", "Mirror and Haze"),
+            new Entry("globe_sun_ring", "globe-sun-ring", "Globe in a 24-hour Sun Ring"),
+            new Entry("lava_lamp", "lava-lamp", "Lava lamp"),
+            new Entry("monastery_village", "monastery-village", "Cloudgate Gompa"),
+            new Entry("lantern_bridge", "lantern-bridge", "Lantern Bridge"),
+            new Entry("iceland_cuckoo_village", "iceland-cuckoo-village", "Yule Lads' Cove"))); // clocks flavor
 
     private LevelSettingsRegistry() { }
 

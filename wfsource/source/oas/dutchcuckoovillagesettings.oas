@@ -7,4 +7,5 @@ TYPEHEADER(Dutch Cuckoo Village Settings,DutchCuckooVillageSettings)
     TYPEENTRYINT32(Rain,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A 90-second shower every ten minutes: falling rain, rings on the canal and the gutter runoff")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

@@ -22,10 +22,10 @@ struct Row
     void (*apply)(const std::string& value, bool atLoad);
 };
 
-void showFramerate(const std::string& value, bool atLoad)
+void showFramerate(const std::string& value, bool)
 {
     if (value == "1") fpscounter::enabled = true;
-    else if (!atLoad) fpscounter::enabled = false;      // unticked on purpose; at load "off" is only the default
+    else if (value == "0") fpscounter::enabled = false;
 }
 
 // Add a global here and in global_settings.inc, nowhere else.

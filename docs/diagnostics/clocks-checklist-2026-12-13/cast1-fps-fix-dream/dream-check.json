@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "device": "chromecast-test-01",
+  "collected_at": "2026-12-13T13:47:15.295136+00:00",
+  "selected": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService",
+  "observed": "DreamRecord{token=android.os.Binder@2eadfb0, name=ComponentInfo{org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService}, userId=0, isPreview=false, canDoze=false, isDozing=false, isWaking=false, dozeScreenState=0, dozeScreenBrightness=-1}",
+  "screenshot": "dream.png",
+  "condition": "clocks-dream",
+  "restoration": "journaled settings and foreground"
+}

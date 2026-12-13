@@ -1118,7 +1118,10 @@
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Camera drift" } { 'DATA' 0l } { 'STR' "Slow" } }  //Slow|Off
 		{ 'I32' { 'NAME' "City lights" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Earth image" } { 'DATA' 0l } { 'STR' "NASA/GSFC Blue Marble" } }  //NASA/GSFC Blue Marble|Courtesy Reto Stockli
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Earth" }

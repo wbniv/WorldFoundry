@@ -166,6 +166,8 @@
     "Camera motion": 129,
     "Window and lantern lights": 130,
     "Show framerate": 132,
-    "Maximum surface height": 133
+    "Maximum surface height": 133,
+    "Mipmapping": 134,
+    "About": 136
   }
 }

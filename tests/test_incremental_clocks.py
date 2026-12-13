@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_clock_update_skips_unchanged_and_rebuilds_only_changed_level(tmp_path):
-    for name in ("clocks-levels.sh", "build_node.py", "schema_access.py", "clock_dependencies.py", "clock_capabilities.py", "level_schema_inputs.py", "level_artifacts.py"):
+    for name in ("clocks-levels.sh", "build_node.py", "schema_access.py", "clock_dependencies.py", "clock_capabilities.py", "clock_about.py", "about_art.py", "level_schema_inputs.py", "level_artifacts.py"):
         dest = tmp_path / "scripts" / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "scripts" / name, dest)
@@ -49,6 +49,8 @@ python3 scripts/gen-settings-capabilities.py --actor-map wflevels/{name}/actor-m
  --oad wfsource/source/oas/{name}.oad --inherited-oad wfsource/source/oas/actor.oad \\
  --out wflevels/{name}/settings-capabilities.json
 """)
+    write("docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png", "concept")
+    write("wflevels/train_loops/about.py", "# Fake About art generator\n")
     for tool in ("cargo", "blender"):
         path = write(f"bin/{tool}", "#!/bin/sh\n[ \"$1\" = --version ] && echo 'fake 1'\nexit 0\n")
         path.chmod(0o755)

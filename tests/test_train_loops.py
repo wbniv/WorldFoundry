@@ -46,7 +46,7 @@ def test_settings_and_train_roster_are_exported():
     assert owner['type']=='TrainLoopsSettings'
     fields={entry['key']:entry for entry in owner['settings']}
     assert fields['Camera drift']['value']=='0'
-    assert fields['Show framerate']['value']=='false'
+    assert fields['Show framerate']['value']=='true'
     registry=json.loads((root/'wflevels/train_loops/actor-map.json').read_text())
     loops=[v['loop'] for v in registry['vehicles']]
     assert loops.count('hour')==2

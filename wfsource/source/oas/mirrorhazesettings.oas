@@ -6,4 +6,5 @@ TYPEHEADER(Mirror Haze Settings,MirrorHazeSettings)
 	TYPEENTRYINT32(Haze,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the softly colored haze around each beam")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

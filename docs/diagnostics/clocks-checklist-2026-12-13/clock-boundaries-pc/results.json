@@ -1,0 +1,534 @@
+[
+  {
+    "level": "minute_machine",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-115959.png",
+    "bytes": 56075,
+    "result": "captured"
+  },
+  {
+    "level": "minute_machine",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-120000.png",
+    "bytes": 56053,
+    "result": "captured"
+  },
+  {
+    "level": "minute_machine",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-235959.png",
+    "bytes": 56248,
+    "result": "captured"
+  },
+  {
+    "level": "minute_machine",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-000000.png",
+    "bytes": 56076,
+    "result": "captured"
+  },
+  {
+    "level": "tide_harbour",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/tide_harbour-115959.png",
+    "bytes": 52767,
+    "result": "captured"
+  },
+  {
+    "level": "tide_harbour",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/tide_harbour-120000.png",
+    "bytes": 52704,
+    "result": "captured"
+  },
+  {
+    "level": "tide_harbour",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/tide_harbour-235959.png",
+    "bytes": 52515,
+    "result": "captured"
+  },
+  {
+    "level": "tide_harbour",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/tide_harbour-000000.png",
+    "bytes": 52291,
+    "result": "captured"
+  },
+  {
+    "level": "train_loops",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-115959.png",
+    "bytes": 66022,
+    "result": "captured"
+  },
+  {
+    "level": "train_loops",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-120000.png",
+    "bytes": 66017,
+    "result": "captured"
+  },
+  {
+    "level": "train_loops",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-235959.png",
+    "bytes": 66516,
+    "result": "captured"
+  },
+  {
+    "level": "train_loops",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-000000.png",
+    "bytes": 65990,
+    "result": "captured"
+  },
+  {
+    "level": "bamboo_tipper_pond",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-115959.png",
+    "bytes": 2365232,
+    "result": "captured"
+  },
+  {
+    "level": "bamboo_tipper_pond",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png",
+    "bytes": 2374156,
+    "result": "captured"
+  },
+  {
+    "level": "bamboo_tipper_pond",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-235959.png",
+    "bytes": 2366378,
+    "result": "captured"
+  },
+  {
+    "level": "bamboo_tipper_pond",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-000000.png",
+    "bytes": 2374512,
+    "result": "captured"
+  },
+  {
+    "level": "triple_axis_tourbillon",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-115959.png",
+    "bytes": 109936,
+    "result": "captured"
+  },
+  {
+    "level": "triple_axis_tourbillon",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-120000.png",
+    "bytes": 108861,
+    "result": "captured"
+  },
+  {
+    "level": "triple_axis_tourbillon",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-235959.png",
+    "bytes": 110357,
+    "result": "captured"
+  },
+  {
+    "level": "triple_axis_tourbillon",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-000000.png",
+    "bytes": 108672,
+    "result": "captured"
+  },
+  {
+    "level": "cuckoo_village",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-115959.png",
+    "bytes": 903391,
+    "result": "captured"
+  },
+  {
+    "level": "cuckoo_village",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-120000.png",
+    "bytes": 879355,
+    "result": "captured"
+  },
+  {
+    "level": "cuckoo_village",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-235959.png",
+    "bytes": 667979,
+    "result": "captured"
+  },
+  {
+    "level": "cuckoo_village",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-000000.png",
+    "bytes": 657356,
+    "result": "captured"
+  },
+  {
+    "level": "moon_lantern",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-115959.png",
+    "bytes": 170558,
+    "result": "captured"
+  },
+  {
+    "level": "moon_lantern",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-120000.png",
+    "bytes": 170154,
+    "result": "captured"
+  },
+  {
+    "level": "moon_lantern",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-235959.png",
+    "bytes": 170667,
+    "result": "captured"
+  },
+  {
+    "level": "moon_lantern",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-000000.png",
+    "bytes": 169785,
+    "result": "captured"
+  },
+  {
+    "level": "metronome_forest",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-115959.png",
+    "bytes": 340451,
+    "result": "captured"
+  },
+  {
+    "level": "metronome_forest",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-120000.png",
+    "bytes": 374783,
+    "result": "captured"
+  },
+  {
+    "level": "metronome_forest",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-235959.png",
+    "bytes": 340400,
+    "result": "captured"
+  },
+  {
+    "level": "metronome_forest",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-000000.png",
+    "bytes": 373949,
+    "result": "captured"
+  },
+  {
+    "level": "lighthouse",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-115959.png",
+    "bytes": 232671,
+    "result": "captured"
+  },
+  {
+    "level": "lighthouse",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-120000.png",
+    "bytes": 232600,
+    "result": "captured"
+  },
+  {
+    "level": "lighthouse",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-235959.png",
+    "bytes": 232332,
+    "result": "captured"
+  },
+  {
+    "level": "lighthouse",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-000000.png",
+    "bytes": 231337,
+    "result": "captured"
+  },
+  {
+    "level": "anamorphic_shards",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-115959.png",
+    "bytes": 38042,
+    "result": "captured"
+  },
+  {
+    "level": "anamorphic_shards",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-120000.png",
+    "bytes": 38126,
+    "result": "captured"
+  },
+  {
+    "level": "anamorphic_shards",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-235959.png",
+    "bytes": 37874,
+    "result": "captured"
+  },
+  {
+    "level": "anamorphic_shards",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-000000.png",
+    "bytes": 37731,
+    "result": "captured"
+  },
+  {
+    "level": "hour_tree",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-115959.png",
+    "bytes": 363054,
+    "result": "captured"
+  },
+  {
+    "level": "hour_tree",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-120000.png",
+    "bytes": 331473,
+    "result": "captured"
+  },
+  {
+    "level": "hour_tree",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-235959.png",
+    "bytes": 184524,
+    "result": "captured"
+  },
+  {
+    "level": "hour_tree",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-000000.png",
+    "bytes": 180787,
+    "result": "captured"
+  },
+  {
+    "level": "corolla_gauge",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-115959.png",
+    "bytes": 613022,
+    "result": "captured"
+  },
+  {
+    "level": "corolla_gauge",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-120000.png",
+    "bytes": 589836,
+    "result": "captured"
+  },
+  {
+    "level": "corolla_gauge",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-235959.png",
+    "bytes": 612352,
+    "result": "captured"
+  },
+  {
+    "level": "corolla_gauge",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-000000.png",
+    "bytes": 585496,
+    "result": "captured"
+  },
+  {
+    "level": "dutch_cuckoo_village",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-115959.png",
+    "bytes": 1505962,
+    "result": "captured"
+  },
+  {
+    "level": "dutch_cuckoo_village",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-120000.png",
+    "bytes": 1509536,
+    "result": "captured"
+  },
+  {
+    "level": "dutch_cuckoo_village",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-235959.png",
+    "bytes": 1148482,
+    "result": "captured"
+  },
+  {
+    "level": "dutch_cuckoo_village",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-000000.png",
+    "bytes": 1152557,
+    "result": "captured"
+  },
+  {
+    "level": "mirror_haze",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-115959.png",
+    "bytes": 62666,
+    "result": "captured"
+  },
+  {
+    "level": "mirror_haze",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-120000.png",
+    "bytes": 63426,
+    "result": "captured"
+  },
+  {
+    "level": "mirror_haze",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-235959.png",
+    "bytes": 62408,
+    "result": "captured"
+  },
+  {
+    "level": "mirror_haze",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-000000.png",
+    "bytes": 64023,
+    "result": "captured"
+  },
+  {
+    "level": "globe_sun_ring",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-115959.png",
+    "bytes": 218007,
+    "result": "captured"
+  },
+  {
+    "level": "globe_sun_ring",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-120000.png",
+    "bytes": 217809,
+    "result": "captured"
+  },
+  {
+    "level": "globe_sun_ring",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-235959.png",
+    "bytes": 106074,
+    "result": "captured"
+  },
+  {
+    "level": "globe_sun_ring",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-000000.png",
+    "bytes": 106047,
+    "result": "captured"
+  },
+  {
+    "level": "lava_lamp",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-115959.png",
+    "bytes": 345401,
+    "result": "captured"
+  },
+  {
+    "level": "lava_lamp",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-120000.png",
+    "bytes": 342606,
+    "result": "captured"
+  },
+  {
+    "level": "lava_lamp",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-235959.png",
+    "bytes": 340085,
+    "result": "captured"
+  },
+  {
+    "level": "lava_lamp",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-000000.png",
+    "bytes": 342990,
+    "result": "captured"
+  },
+  {
+    "level": "monastery_village",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/monastery_village-115959.png",
+    "bytes": 2303459,
+    "result": "captured"
+  },
+  {
+    "level": "monastery_village",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/monastery_village-120000.png",
+    "bytes": 2177615,
+    "result": "captured"
+  },
+  {
+    "level": "monastery_village",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/monastery_village-235959.png",
+    "bytes": 1684951,
+    "result": "captured"
+  },
+  {
+    "level": "monastery_village",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/monastery_village-000000.png",
+    "bytes": 1681315,
+    "result": "captured"
+  },
+  {
+    "level": "lantern_bridge",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-115959.png",
+    "bytes": 1526847,
+    "result": "captured"
+  },
+  {
+    "level": "lantern_bridge",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-120000.png",
+    "bytes": 1506910,
+    "result": "captured"
+  },
+  {
+    "level": "lantern_bridge",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-235959.png",
+    "bytes": 1219358,
+    "result": "captured"
+  },
+  {
+    "level": "lantern_bridge",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-000000.png",
+    "bytes": 1198985,
+    "result": "captured"
+  },
+  {
+    "level": "iceland_cuckoo_village",
+    "time": "11:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/iceland_cuckoo_village-115959.png",
+    "bytes": 982901,
+    "result": "captured"
+  },
+  {
+    "level": "iceland_cuckoo_village",
+    "time": "12:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/iceland_cuckoo_village-120000.png",
+    "bytes": 981726,
+    "result": "captured"
+  },
+  {
+    "level": "iceland_cuckoo_village",
+    "time": "23:59:59",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/iceland_cuckoo_village-235959.png",
+    "bytes": 692689,
+    "result": "captured"
+  },
+  {
+    "level": "iceland_cuckoo_village",
+    "time": "00:00:00",
+    "frame": "docs/diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/iceland_cuckoo_village-000000.png",
+    "bytes": 691876,
+    "result": "captured"
+  }
+]

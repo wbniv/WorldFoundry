@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/metronome
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/metronome_forest/actor-map.json \
     --actor-name MetronomeForestSettings --type MetronomeForestSettings --title "Metronome Forest" \
     --out wflevels/metronome_forest/settings-capabilities.json
+python3 scripts/clock_about.py metronome_forest wflevels/metronome_forest-standalone.iff wflevels/metronome_forest-standalone.iff

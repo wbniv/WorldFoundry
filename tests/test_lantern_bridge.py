@@ -101,6 +101,8 @@ def test_the_oad_is_what_the_tool_makes_from_the_oas():
         pytest.skip("build oas2oad and prep first")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "lanternbridgesettings.oad"
-        subprocess.run([str(OAS2OAD), f"--prep={PREP}", "-o", str(out), str(OAS / "lanternbridgesettings.oas")],
+        subprocess.run([str(OAS2OAD), f"--prep={PREP}", f"--types={OAS / 'types3ds.s'}",
+                        f"--objects-lc={OAS / 'objects.lc'}", "-o", str(out),
+                        str(OAS / "lanternbridgesettings.oas")],
                        check=True, capture_output=True, cwd=str(OAS))
         assert out.read_bytes() == (OAS / "lanternbridgesettings.oad").read_bytes(), "regenerate it with oas2oad"

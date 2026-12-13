@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/tourbillo
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/triple_axis_tourbillon/actor-map.json \
     --actor-name TourbillonSettings --type TourbillonSettings --title "Triple-axis Tourbillon" \
     --out wflevels/triple_axis_tourbillon/settings-capabilities.json
+python3 scripts/clock_about.py triple_axis_tourbillon wflevels/triple_axis_tourbillon-standalone.iff wflevels/triple_axis_tourbillon-standalone.iff

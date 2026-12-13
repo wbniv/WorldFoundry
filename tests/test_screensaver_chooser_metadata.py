@@ -113,7 +113,10 @@ def test_a_pack_declares_the_chooser_exactly_when_its_roster_has_more_than_one_l
         assert a.get(ANDROID + "taskAffinity") == ""
         assert a.findall("intent-filter") == [], "started by component only"
     else:
-        assert dream_resource(tree) == "@xml/dream", f"{flavor}: no chooser, so the plain Dream XML"
+        # Advent has its own settings activity; it does not use the shared
+        # multi-level chooser or the empty Dream XML.
+        expected = "@xml/advent_dream" if flavor == "advent" else "@xml/dream"
+        assert dream_resource(tree) == expected, f"{flavor}: Dream XML without the shared chooser"
         assert not activities, f"{flavor}: offers no chooser, so declares none"
 
 

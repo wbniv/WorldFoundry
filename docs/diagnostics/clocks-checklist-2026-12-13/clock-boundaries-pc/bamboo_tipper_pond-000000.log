@@ -1,0 +1,85 @@
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+audio: miniaudio v0.11.25 ready
+UI_FONT 1024x2048 atlas, 2770432 bytes
+jolt: RegisterDefaultAllocator
+jolt: Factory
+jolt: RegisterTypes
+jolt: RunSelftest
+jolt: selftest ok (sphere fell to z=5.098)
+jolt: backend init
+jolt: init complete
+VideoMemory: GL_MAX_TEXTURE_SIZE 16384 GL_MAX_RENDERBUFFER_SIZE 16384
+Level::Level: leveldata= 0x7a92b4d71ce8, object count  = 25
+PixelMap::Load: this = 0x7a92b2834368
+PixelMap::Load: this = 0x622390a2fc30
+[Actor] idx=3 class=20 commonOff=6688 NumberOfLocalMailboxes=0
+[Actor] idx=4 class=22 commonOff=6840 NumberOfLocalMailboxes=0
+[Actor] idx=5 class=13 commonOff=6372 NumberOfLocalMailboxes=0
+this = 0x7a92b2838970,setting _memory to 0x7a92b2837330
+[Actor] idx=6 class=3 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=7 class=16 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=23 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=9 class=23 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=10 class=11 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=11 class=44 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=7796 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=7996 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=8040 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=8240 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=8284 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=7 commonOff=8284 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=7 commonOff=8484 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=7 commonOff=8528 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=7 commonOff=6372 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=7 commonOff=6372 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+PixelMap::Load: this = 0x7a92b28343c8
+material: texture="scene-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="moss-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="dialstone-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="stone-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="bamboo-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="water-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="koi_skin-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="bamboo-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="stone-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="bamboo-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+material: texture="water-texture.tga"  bTranslucent=0  bitdepth=15  flags_in=0xe
+fennel: loaded (143294 bytes embedded)
+quickjs: runtime initialised
+quickjs smoke: 1+2 -> 3 (expect 3)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+audio: MusicPlayer — soundfont loaded (florestan-subset.sf2, 7842132 B)
+audio: MusicPlayer — playing level0.mid
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+[debug] listening on :17777
+rest_api: listening on http://127.0.0.1:0
+delta too large: 0.4792022705
+timeofday:1797170879:221083
+lasttimeofday: 1797170878:741870
+deltatime:0:479213
+delta: 0.4792022705
+VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1280x720 viewport=0,0,1280x720 pillarbox=0 source=default
+[debug] client connected fd=9 from 127.0.0.1
+delta too large: 0.5960388184
+timeofday:1797170879:851595
+lasttimeofday: 1797170879:255545
+deltatime:0:596050
+delta: 0.5960388184
+delta too large: 0.8537597656
+timeofday:1797170884:316507
+lasttimeofday: 1797170883:462742
+deltatime:0:853765
+delta: 0.8537597656
+[debug] client disconnected fd=9

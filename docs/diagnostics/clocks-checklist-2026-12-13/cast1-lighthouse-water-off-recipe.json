@@ -1,0 +1,31 @@
+{
+  "workflow": "check",
+  "app": "clocks",
+  "apk": "/home/will/WorldFoundry-wbniv/docs/diagnostics/clocks-checklist-2026-12-13/clocks-24h-fix.apk",
+  "panel": "require-hidden",
+  "duration": 75,
+  "input_script": [
+    {"at": 6, "capture": "menu-first"},
+    {"at": 11.0, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 11.4, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 11.8, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 12.2, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 12.6, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 13.0, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 13.4, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 13.8, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 18, "capture": "menu-lighthouse"},
+    {"at": 23, "key": "DPAD_CENTER", "action": "hold", "ms": 150},
+    {"at": 34, "key": "DPAD_CENTER", "action": "hold", "ms": 2000},
+    {"at": 37, "capture": "form"},
+    {"at": 42, "key": "DPAD_LEFT", "action": "hold", "ms": 120},
+    {"at": 44, "key": "DPAD_DOWN", "action": "hold", "ms": 120},
+    {"at": 47, "capture": "sea"},
+    {"at": 52, "key": "DPAD_CENTER", "action": "hold", "ms": 120},
+    {"at": 54, "capture": "sea-field"},
+    {"at": 59, "key": "DPAD_RIGHT", "action": "hold", "ms": 120},
+    {"at": 61, "capture": "sea-off"},
+    {"at": 67, "key": "BACK", "action": "hold", "ms": 120},
+    {"at": 70, "capture": "after-apply"}
+  ]
+}

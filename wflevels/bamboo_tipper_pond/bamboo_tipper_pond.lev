@@ -1121,6 +1121,8 @@
 		{ 'I32' { 'NAME' "Ripples" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Koi size" } { 'DATA' 1l } { 'STR' "Normal" } }  //Small|Normal|Large
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "GardenBackdrop" }

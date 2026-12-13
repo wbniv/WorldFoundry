@@ -183,7 +183,7 @@ number_strips = []
 for hour in range(24):
     theta = math.tau*(hour-12)/24
     c, s = math.cos(theta), math.sin(theta)
-    digits = str(hour)
+    digits = model.hour_label(hour)
     for digit_index, digit in enumerate(digits):
         for segment, (x0,y0,x1,y1) in enumerate(digit_segments):
             if not (digit_masks[int(digit)] & (1 << segment)):

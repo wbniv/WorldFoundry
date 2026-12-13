@@ -1119,6 +1119,8 @@
 		{ 'I32' { 'NAME' "Camera motion" } { 'DATA' 0l } { 'STR' "Journey" } }  //Journey|Still
 		{ 'I32' { 'NAME' "Window and lantern lights" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Ground" }

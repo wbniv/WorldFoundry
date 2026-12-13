@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/anamorphi
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/anamorphic_shards/actor-map.json \
     --actor-name AnamorphicShardsSettings --type AnamorphicShardsSettings --title "Anamorphic Shards" \
     --out android/screensaver/src/clocks/assets/anamorphic-shards-settings.json
+python3 scripts/clock_about.py anamorphic_shards wflevels/anamorphic_shards-standalone.iff wflevels/anamorphic_shards-standalone.iff

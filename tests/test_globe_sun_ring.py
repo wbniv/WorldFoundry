@@ -17,6 +17,10 @@ def test_home_meridian_reads_civil_time_across_midnight():
         assert abs(model.ring_hour(model.HOME_LONGITUDE, turn) - model.civil_hours(hour, minute, second)) < 1e-9
 
 
+def test_ring_labels_cover_all_24_hours_with_two_digits():
+    assert [model.hour_label(hour) for hour in range(24)] == [f'{hour:02d}' for hour in range(24)]
+
+
 def test_globe_rotates_continuously_once_per_day():
     a = model.globe_turn(10, 8, 0)
     b = model.globe_turn(10, 8, 1)
@@ -61,4 +65,4 @@ def test_globe_settings_are_registered_and_expose_live_controls():
     fields = {field['key']: field for field in owner['settings']}
     assert fields['City lights']['value'] == 'true'
     assert fields['Camera drift']['value'] == '0'
-    assert fields['Show framerate']['value'] == 'false'
+    assert fields['Show framerate']['value'] == 'true'

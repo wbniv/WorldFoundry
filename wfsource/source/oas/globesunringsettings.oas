@@ -4,6 +4,9 @@ TYPEHEADER(Globe Sun Ring Settings,GlobeSunRingSettings)
 	@include clocksettings.inc
 	PROPERTY_SHEET_HEADER(Globe,1)
 	TYPEENTRYINT32(City lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show city lights on the night side")
+@*	Blue Marble source credit. Read-only in the TV form; the image is also identified in the level plan.
+	TYPEENTRYINT32(Earth image,,0,1,0,"NASA/GSFC Blue Marble|Courtesy Reto Stockli",SHOW_AS_RADIOBUTTONS,"Earth image source: NASA/GSFC Blue Marble by Reto Stockli")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

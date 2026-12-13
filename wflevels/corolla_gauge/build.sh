@@ -13,3 +13,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/corollaga
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/corolla_gauge/actor-map.json \
     --actor-name CorollaGaugeSettings --type CorollaGaugeSettings --title "Corolla Gauge" \
     --out wflevels/corolla_gauge/settings-capabilities.json
+python3 scripts/clock_about.py corolla_gauge wflevels/corolla_gauge-standalone.iff wflevels/corolla_gauge-standalone.iff

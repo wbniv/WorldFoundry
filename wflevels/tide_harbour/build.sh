@@ -22,3 +22,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/tideharbo
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/tide_harbour/actor-map.json \
     --actor-name TideHarbourSettings --type TideHarbourSettings --title "Tide Harbour" \
     --out android/screensaver/src/clocks/assets/tide-harbour-settings.json
+python3 scripts/clock_about.py tide_harbour wflevels/tide_harbour-standalone.iff wflevels/tide_harbour-standalone.iff

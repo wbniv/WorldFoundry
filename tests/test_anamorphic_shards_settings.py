@@ -49,4 +49,4 @@ def test_exported_settings_offer_drift_and_global_framerate():
     fields = {field['key']: field for field in owner['settings']}
     assert fields['Camera drift']['value'] == '0'
     assert [(o['id'], o['label']) for o in fields['Camera drift']['options']] == [('0', 'Slow'), ('1', 'Off')]
-    assert fields['Show framerate']['value'] == 'false'
+    assert fields['Show framerate']['value'] == 'true'

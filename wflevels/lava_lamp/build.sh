@@ -15,3 +15,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/lavalamps
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/lava_lamp/actor-map.json \
     --actor-name LavaLampSettings --type LavaLampSettings --title "Lava lamp" \
     --out wflevels/lava_lamp/settings-capabilities.json
+python3 scripts/clock_about.py lava_lamp wflevels/lava_lamp-standalone.iff wflevels/lava_lamp-standalone.iff

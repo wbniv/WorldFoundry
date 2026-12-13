@@ -46,16 +46,16 @@ def test_one_declaration_holds_exactly_show_framerate_today():
     assert "TYPEENTRYBOOLEAN(" not in text.replace("Do not use TYPEENTRYBOOLEAN", "")
 
 
-def test_every_holder_ends_with_the_global_sheet_so_no_field_id_moves():
+def test_every_holder_includes_the_global_sheet_once_after_base_settings():
     assert len(holders()) >= 10
     for oas in holders():
         lines = [l.strip() for l in oas.read_text().splitlines() if l.strip() and not l.lstrip().startswith("@*")]
         assert lines[-1] == "TYPEFOOTER", oas.name
-        if lines[-2] == "@include about_settings.inc":   # the read-only About sheet may follow it: no global id moves
-            lines.pop(-2)
-        assert lines[-2] == "@include global_settings.inc", f"{oas.name} must end with @include global_settings.inc"
+        assert lines.count("@include global_settings.inc") == 1, oas.name
+        # New scene-specific sheets may follow the globals without moving existing field IDs.
+        assert lines.index("@include global_settings.inc") > lines.index("@include settings.inc"), oas.name
     assert "@include global_settings.inc" not in (OAS / "settings.inc").read_text().replace("@*", "#"), \
-        "settings.inc must not include it: the sheet goes last in each holder, never first"
+        "settings.inc must not include it: each holder includes the global sheet explicitly"
 
 
 def test_the_engine_table_has_one_row_for_each_declared_global():
@@ -98,15 +98,17 @@ def test_the_minimal_holder_has_no_sheet_of_its_own():
 
 
 @pytest.mark.parametrize("name", [p.stem for p in holders()])
-def test_each_compiled_holder_lists_the_global_field_last(name):
+def test_each_compiled_holder_lists_the_global_fields_together(name):
     if not CATALOG.exists():
         pytest.skip("build the catalog tool first: task build-test-tools")
     oad = OAS / f"{name}.oad"
     fields = json.loads(subprocess.check_output([str(CATALOG), str(oad)], text=True))["fields"]
     stored = [f for f in fields if f["width"] and f["show"] != 14]   # SHOW_AS_ABOUT: the About sheet after the globals
     globals_ = declared_globals()
-    assert [f["key"] for f in stored[-len(globals_):]] == globals_, f"{name}.oad: regenerate it with oas2oad"
-    framerate = stored[-len(globals_)]
+    keys = [f["key"] for f in stored]
+    start = keys.index(globals_[0])
+    assert keys[start:start + len(globals_)] == globals_, f"{name}.oad: regenerate it with oas2oad"
+    framerate = stored[start]
     assert framerate["kind"] == "Bool", f"{name}.oad: Show framerate must be a real checkbox (Bool), not an Enum"
     assert framerate["live"] and framerate["default"] in (1, "1"), f"{name}.oad: Show framerate defaults to on; regenerate it with oas2oad"
     assert [f["key"] for f in stored].count("Show framerate") == 1
@@ -129,12 +131,12 @@ def test_the_audit_finds_the_field_in_a_built_level_and_reports_its_absence(tmp_
     audit = _audit()
     levels = tmp_path / "wflevels"
     levels.mkdir()
-    (levels / "has-standalone.iff").write_bytes(b"\x00junk\x00Show framerate\x00more")
+    (levels / "has-standalone.iff").write_bytes(b"\x00junk\x00Show framerate\x00Mipmapping\x00more")
     (levels / "lacks-standalone.iff").write_bytes(b"\x00junk\x00Seed\x00")
     monkeypatch.setattr(audit, "ROOT", tmp_path)
     assert audit.built_levels() == ["has", "lacks"]
     assert audit.missing_globals("has") == []
-    assert audit.missing_globals("lacks") == ["Show framerate"]
+    assert audit.missing_globals("lacks") == ["Show framerate", "Mipmapping"]
 
 
 def test_the_levels_roster_is_what_a_player_can_reach():

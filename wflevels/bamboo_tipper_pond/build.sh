@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/bamboopon
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/bamboo_tipper_pond/actor-map.json \
     --actor-name BambooPondSettings --type BambooPondSettings --title "Bamboo Tipper and Pond" \
     --out wflevels/bamboo_tipper_pond/settings-capabilities.json
+python3 scripts/clock_about.py bamboo_tipper_pond wflevels/bamboo_tipper_pond-standalone.iff wflevels/bamboo_tipper_pond-standalone.iff

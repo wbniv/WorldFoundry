@@ -13,4 +13,5 @@ TYPEHEADER(Cuckoo Village Settings,CuckooVillageSettings)
     TYPEENTRYINT32(Trees,,0,24,12,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of village trees")
     PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

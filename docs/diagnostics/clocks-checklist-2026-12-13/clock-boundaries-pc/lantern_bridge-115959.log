@@ -1,0 +1,190 @@
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+material: texture=""  bTranslucent=0  bitdepth=0  flags_in=0x2
+audio: miniaudio v0.11.25 ready
+UI_FONT 1024x2048 atlas, 2770432 bytes
+jolt: RegisterDefaultAllocator
+jolt: Factory
+jolt: RegisterTypes
+jolt: RunSelftest
+jolt: selftest ok (sphere fell to z=5.098)
+jolt: backend init
+jolt: init complete
+VideoMemory: GL_MAX_TEXTURE_SIZE 16384 GL_MAX_RENDERBUFFER_SIZE 16384
+Level::Level: leveldata= 0x7e894a9dfc68, object count  = 79
+PixelMap::Load: this = 0x7e8947748368
+PixelMap::Load: this = 0x5e011adcbc60
+[Actor] idx=3 class=20 commonOff=24732 NumberOfLocalMailboxes=0
+[Actor] idx=4 class=22 commonOff=24884 NumberOfLocalMailboxes=0
+[Actor] idx=5 class=13 commonOff=24416 NumberOfLocalMailboxes=0
+this = 0x7e894774c970,setting _memory to 0x7e894774b330
+[Actor] idx=6 class=3 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=7 class=16 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=8 class=23 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=9 class=23 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=10 class=11 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=11 class=54 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=12 class=7 commonOff=25996 NumberOfLocalMailboxes=0
+[Actor] idx=13 class=7 commonOff=26196 NumberOfLocalMailboxes=0
+[Actor] idx=14 class=7 commonOff=26240 NumberOfLocalMailboxes=0
+[Actor] idx=15 class=7 commonOff=26284 NumberOfLocalMailboxes=0
+[Actor] idx=16 class=7 commonOff=26328 NumberOfLocalMailboxes=0
+[Actor] idx=17 class=7 commonOff=26372 NumberOfLocalMailboxes=0
+[Actor] idx=18 class=7 commonOff=26416 NumberOfLocalMailboxes=0
+[Actor] idx=19 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=20 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=21 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=22 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=23 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=24 class=7 commonOff=26816 NumberOfLocalMailboxes=0
+[Actor] idx=25 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=26 class=7 commonOff=26460 NumberOfLocalMailboxes=0
+[Actor] idx=27 class=7 commonOff=27796 NumberOfLocalMailboxes=0
+[Actor] idx=28 class=7 commonOff=27840 NumberOfLocalMailboxes=0
+[Actor] idx=29 class=7 commonOff=27884 NumberOfLocalMailboxes=0
+[Actor] idx=30 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=31 class=7 commonOff=27928 NumberOfLocalMailboxes=0
+[Actor] idx=32 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=33 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=34 class=7 commonOff=27972 NumberOfLocalMailboxes=0
+[Actor] idx=35 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=36 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=37 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=38 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=39 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=40 class=7 commonOff=28016 NumberOfLocalMailboxes=0
+[Actor] idx=41 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=42 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=43 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=44 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=45 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=46 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=47 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=48 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=49 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=50 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=51 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=52 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=53 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=54 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=55 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=56 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=57 class=7 commonOff=26240 NumberOfLocalMailboxes=0
+[Actor] idx=58 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=59 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=60 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=61 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=62 class=7 commonOff=28216 NumberOfLocalMailboxes=0
+[Actor] idx=63 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=64 class=7 commonOff=28216 NumberOfLocalMailboxes=0
+[Actor] idx=65 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=66 class=7 commonOff=28260 NumberOfLocalMailboxes=0
+[Actor] idx=67 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=68 class=7 commonOff=28304 NumberOfLocalMailboxes=0
+[Actor] idx=69 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=70 class=7 commonOff=28348 NumberOfLocalMailboxes=0
+[Actor] idx=71 class=7 commonOff=28392 NumberOfLocalMailboxes=0
+[Actor] idx=72 class=7 commonOff=28348 NumberOfLocalMailboxes=0
+[Actor] idx=73 class=7 commonOff=28392 NumberOfLocalMailboxes=0
+[Actor] idx=74 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=75 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=76 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=77 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+[Actor] idx=78 class=7 commonOff=24416 NumberOfLocalMailboxes=0
+ROOM-RENDER scope=all-active source=default
+PixelMap::Load: this = 0x7e89477483c8
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lantern.tga"  bTranslucent=0  bitdepth=15  flags_in=0x2
+material: texture="lanternskynight.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lanternskyday.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+material: texture="lanternskywarm.tga"  bTranslucent=0  bitdepth=15  flags_in=0x6
+fennel: loaded (143294 bytes embedded)
+quickjs: runtime initialised
+quickjs smoke: 1+2 -> 3 (expect 3)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+zforth: INDEXOF_CAMSHOT = 1921 (expect 1921)
+audio: MusicPlayer — soundfont loaded (florestan-subset.sf2, 7842132 B)
+audio: MusicPlayer — playing level0.mid
+audio: sfx[0] not found: wflevels/qbert_practice/sfx/qbert_hop.wav
+audio: sfx[1] not found: wflevels/qbert_practice/sfx/qbert_land.wav
+audio: sfx[2] not found: wflevels/qbert_practice/sfx/qbert_fall.wav
+audio: sfx[3] not found: wflevels/qbert_practice/sfx/qbert_swear.wav
+audio: sfx[4] not found: wflevels/qbert_practice/sfx/qbert_round_clear.wav
+audio: sfx[5] not found: wflevels/qbert_practice/sfx/qbert_kill.wav
+audio: sfx[6] not found: wflevels/qbert_practice/sfx/qbert_disc.wav
+rest_api: listening on http://127.0.0.1:0
+[debug] listening on :17777
+delta too large: 0.2544403076
+timeofday:1797171152:202710
+lasttimeofday: 1797171151:948265
+deltatime:0:254445
+delta: 0.2544403076
+[debug] client connected fd=9 from 127.0.0.1
+VIEW authored=0.000 screen=1.778 hfov=91.5 vfov=60.0 maximum=0.000 surface=1280x720 viewport=0,0,1280x720 pillarbox=0 source=default
+delta too large: 0.5792236328
+timeofday:1797171156:850924
+lasttimeofday: 1797171156:271690
+deltatime:0:579234
+delta: 0.5792236328
+[debug] client disconnected fd=9

@@ -65,14 +65,13 @@ int main() {
         wfglobals::applyAtLoad(registry);
         CHECK(fpscounter::enabled);
     }
-    // A level loads with it at its default (off): that is no opinion, so what the command line or the runtime options
-    // chose stays.
+    // A saved off value must also take effect at load, including in a Dream started without the in-level form.
     {
         fpscounter::enabled = true;
         wfprops::Registry registry;
         CHECK(add(registry, holder(5, "Show framerate", "0")));
         wfglobals::applyAtLoad(registry);
-        CHECK(fpscounter::enabled);
+        CHECK(!fpscounter::enabled);
     }
     // A level with no holder changes nothing.
     {
@@ -90,6 +89,18 @@ int main() {
         wfglobals::applyChanged(holder(5, "Show framerate", "1"));
         CHECK(fpscounter::enabled);
         wfglobals::applyChanged(holder(5, "Show framerate", "0"));
+        CHECK(!fpscounter::enabled);
+    }
+    // Starting another level applies that level's saved value rather than retaining the previous overlay state.
+    {
+        fpscounter::enabled = false;
+        wfprops::Registry registry;
+        CHECK(add(registry, holder(5, "Show framerate", "1")));
+        wfglobals::applyAtLoad(registry);
+        CHECK(fpscounter::enabled);
+        wfprops::Registry next;
+        CHECK(add(next, holder(5, "Show framerate", "0")));
+        wfglobals::applyAtLoad(next);
         CHECK(!fpscounter::enabled);
     }
     // Two holders that disagree at load: any ticked one turns it on.

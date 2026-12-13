@@ -327,6 +327,8 @@ def frame_words(ix: Dict[str, int]) -> List[str]:
           f"  th-opt-gauge th@ 0 = if 1 else 0 then {V['gauge']} th!",
           f"  th-opt-numerals th@ 1 = if 1 else 0 then {V['numerals_thai']} th!",
           f"  th-opt-numerals th@ 0 = if 1 else 0 then {V['numerals_roman']} th!",
+          f"  {get('hr')} 6 >= {get('hr')} 18 < & th-opt-day_night th@ 0 = & if 1 else 0 then {V['dial_day']} th!",
+          f"  {get('hr')} 6 < {get('hr')} 18 >= | th-opt-day_night th@ 0 = & if 1 else 0 then {V['dial_night']} th!",
           f"  {sc('rise')} 1 = th-opt-panel th@ 0 = & if 1 else 0 then {V['arrow_up']} th!",
           f"  {sc('rise')} 1 = 0 = th-opt-panel th@ 0 = & if 1 else 0 then {V['arrow_dn']} th!",
           f"  th-opt-panel th@ 0 = if 1 else 0 then {V['panel']} th! ;"]

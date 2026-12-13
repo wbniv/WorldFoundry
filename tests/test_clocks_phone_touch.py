@@ -30,10 +30,10 @@ def test_settings_overlay_stays_enabled_for_clocks():
     assert 'propertyui::touchConfigure(menu && touchBridge.enabled(), touchBridge.density());' in host
 
 
-def test_minute_machine_uses_existing_global_settings_holder():
+def test_minute_machine_uses_its_live_settings_holder():
     level = (ROOT / 'wflevels/minute_machine/minute_machine.lev').read_text()
     assert '"MinuteMachineSettings"' in level
-    assert '"levelsettings"' in level.lower()
+    assert '"minutemachinesettings"' in level.lower()
 
 
 def test_every_clock_has_a_settings_holder():

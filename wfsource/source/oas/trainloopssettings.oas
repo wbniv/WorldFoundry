@@ -3,4 +3,5 @@ TYPEHEADER(Train Loops Settings,TrainLoopsSettings)
 	@include settings.inc
 	@include clocksettings.inc
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

@@ -137,11 +137,9 @@ bpy.data.objects['Player']['wf_Mass'] = 0.0
 box_fields(bpy.data.objects['Room'], (-40, -45, -8, 50, 12, 24))
 bpy.data.objects['Room'].location = (0, 0, 0)
 
-# This clock has no level-specific settings yet. The existing generic holder supplies
-# the global settings sheet, so the phone's settings button remains available.
 settings = bpy.data.objects.new('MinuteMachineSettings', None)
 bpy.context.scene.collection.objects.link(settings)
-settings['wf_schema_path'] = str(REPO / 'wfsource/source/oas/levelsettings.oad')
+settings['wf_schema_path'] = str(REPO / 'wfsource/source/oas/minutemachinesettings.oad')
 settings['wf_Editor Label'] = 'Minute Machine'
 settings['wf_Mobility'] = 'Anchored'
 settings['wf_Model Type'] = 'None'

@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/globesunr
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/globe_sun_ring/actor-map.json \
     --actor-name GlobeSunRingSettings --type GlobeSunRingSettings --title "Globe Sun Ring" \
     --out wflevels/globe_sun_ring/settings-capabilities.json
+python3 scripts/clock_about.py globe_sun_ring wflevels/globe_sun_ring-standalone.iff wflevels/globe_sun_ring-standalone.iff

@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
+import subprocess
 import sys
 from typing import Dict, List
 
@@ -22,6 +24,14 @@ import channels as ch
 import timeline as tl
 
 PX = tl.PX
+
+
+def drift_field_index() -> int:
+    root = Path(__file__).resolve().parents[2]
+    catalog = json.loads(subprocess.check_output([
+        str(root / 'wftools/wf_attr_edit/target/release/catalog'),
+        str(root / 'wfsource/source/oas/minutemachinesettings.oad')], text=True))
+    return next(field['index'] for field in catalog['fields'] if field['key'] == 'Camera drift')
 
 
 def n(x: float) -> str:
@@ -134,7 +144,8 @@ def pieces(ix: Dict[str, int]) -> str:
     body.append("  mm-cards")
     # camera: drift from the minute of the ten-minute period, push-in from the channel
     body.append("  mm-mi mm@ 10 mm-mod 60 * mm-t mm@ + 600 / mm-sin "
-                f"{n(tl.DRIFT_DEG / 360)} * mm-az mm!")
+                f"{n(tl.DRIFT_DEG / 360)} * {ix['MinuteMachineSettings']} {drift_field_index()} property@ "
+                "if 0 = else drop 1 then * mm-az mm!")
     body.append("  mm-az mm@ sincos-rev mm-cs mm! mm-sn mm!")        # one call for both: the camera's sine and cosine
     body.append("  mm-c-push mm-p mm!")
     body.append(f"  {n(tl.CAMERA_R_PX)} 1 {n(tl.PUSH_IN)} mm-p mm@ * + / mm-dist mm!")
@@ -210,7 +221,7 @@ def default_indices() -> Dict[str, int]:
     """Made-up actor indices for tests: dominoes and each drum's cards contiguous, as the level builder guarantees."""
     names = (["marble", "seesaw", "rod", "hopper_gate", "rail_gate", "hopper_sand", "bucket", "bucket_sand", "trough_sand",
               "stream", "pour", "string_l", "string_r", "spring", "pin", "pawl", "marble_lift_screw", "sand_lift_screw",
-              "bell", "hammer", "cs_wide", "LookAt"]
+              "bell", "hammer", "cs_wide", "LookAt", "MinuteMachineSettings"]
              + [f"domino_{i:02d}" for i in range(tl.DOMINO_COUNT)]
              + [f"card_{k}_{c}" for k in range(4) for c in range(tl.DRUM_SIZES[k])])
     return {name: 100 + i for i, name in enumerate(names)}

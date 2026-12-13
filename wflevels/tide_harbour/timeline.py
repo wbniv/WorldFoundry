@@ -287,7 +287,7 @@ ROOM = (-360.0, -80.0, -60.0, 360.0, 140.0, 240.0)    # one room holds everythin
 
 # Visibility mailboxes (global cells the director writes; 1 shows the actor)
 VIS = {"sun": 700, "moon": 701, "birds": 702, "boats": 703, "gauge": 704, "numerals_thai": 705, "numerals_roman": 706,
-       "arrow_up": 707, "arrow_dn": 708, "panel": 709}
+       "arrow_up": 707, "arrow_dn": 708, "panel": 709, "dial_day": 710, "dial_night": 711}
 KRATHONG_MAX = 70     # Will 2026-11-26: "cap the count at about 70" (cast1 at night: 24.58 FPS at 100, 30 FPS breaks near 75-80)
 VIS.update({f"krathong_{i}": 1100 + i for i in range(KRATHONG_MAX)})
 # Settings (plan D13, Q9): the TideHarbourSettings object's fields (wfsource/source/oas/tideharboursettings.oas,
@@ -295,8 +295,8 @@ VIS.update({f"krathong_{i}": 1100 + i for i in range(KRATHONG_MAX)})
 # property@; 0, a field's first choice, is the default.
 SETTINGS_ACTOR = "TideHarbourSettings"
 FIELD_LABELS = {"drift": "Camera drift", "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
-                "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count"}
-OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696}
+                "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count", "day_night": "Day night indicator"}
+OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696, "day_night": 697}
 OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "drift": ("Slow", "Off"),
     "numerals": ("Roman", "Thai", "None"),     # Roman is the default (Will, 2026-11-21, reversing Q2)
@@ -305,6 +305,7 @@ OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "panel": ("On", "Off"),         # the river panel: Off hides it and gives the harbour the whole screen
     "krathong_mode": ("Festival nights", "Every night"),
     "krathong_count": tuple(str(i) for i in range(KRATHONG_MAX + 1)),
+    "day_night": ("On", "Off"),
 }
 DEFAULT_OPTIONS = {k: 0 for k in OPTIONS}
 DEFAULT_OPTIONS["krathong_count"] = 30
@@ -499,7 +500,9 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
                VIS["boats"]: int(life), VIS["gauge"]: int(opt["gauge"] == 0),
                VIS["numerals_thai"]: int(opt["numerals"] == 1), VIS["numerals_roman"]: int(opt["numerals"] == 0),
                VIS["arrow_up"]: int(reading.rise and opt["panel"] == 0), VIS["arrow_dn"]: int(not reading.rise and opt["panel"] == 0),
-               VIS["panel"]: int(opt["panel"] == 0)}
+               VIS["panel"]: int(opt["panel"] == 0),
+               VIS["dial_day"]: int(opt["day_night"] == 0 and 6 * 3600 <= sod < 18 * 3600),
+               VIS["dial_night"]: int(opt["day_night"] == 0 and (sod < 6 * 3600 or sod >= 18 * 3600))}
     visible.update({VIS[f"krathong_{i}"]: 0 for i in range(KRATHONG_MAX)})
     return Scene(P, colours, visible, h, q, s)
 

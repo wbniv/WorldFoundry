@@ -42,7 +42,7 @@ def test_gradle_copies_the_clocks_manifest_into_the_flavor_assets_as_levels_mani
                      r'\?: file\("src/clocks/assets"\)', GRADLE)
     assert 'rename { "levels.manifest" }' in copy.group(1)
     assert 'into(clocksCatalogAssets)' in copy.group(1)
-    assert 'sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets))' in GRADLE
+    assert 'sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))' in GRADLE
     assert re.search(r'tasks\.named\("preBuild"\) \{ dependsOn\([^)]*copyClocksLevelCatalog', GRADLE)
     assert 'LevelCatalog.ASSET' in (JAVA / 'TankChoice.java').read_text()
     assert re.search(r'ASSET = "levels\.manifest"', (JAVA / 'LevelCatalog.java').read_text())

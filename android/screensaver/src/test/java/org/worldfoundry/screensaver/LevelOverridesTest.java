@@ -63,7 +63,11 @@ public final class LevelOverridesTest {
         LevelSettingsRegistry.Entry dutch = LevelSettingsRegistry.forTank("dutch_cuckoo_village");
         check(dutch != null && "dutch-cuckoo-village-settings.json".equals(dutch.asset()), "dutch asset");
         check(dutch != null && "dutch-cuckoo-village.".equals(dutch.prefix()), "dutch prefix");
-        check(LevelSettingsRegistry.forTank("minute_machine") == null, "a level without settings has no row");
+        LevelSettingsRegistry.Entry minute = LevelSettingsRegistry.forTank("minute_machine");
+        check(minute != null && "minute-machine-settings.json".equals(minute.asset()), "minute machine asset");
+        check(minute != null && LevelSettingsRegistry.forWireId("minute-machine.camera-drift:1") == minute,
+                "minute machine setting routes to its own row");
+        check(LevelSettingsRegistry.forTank("not_a_level") == null, "an unknown level has no row");
         check(LevelSettingsRegistry.forTank(null) == null, "a null id has no row");
 
         // 2. Sea Stars keeps the names it shipped with (saved prefs and coordinator ids must not move).

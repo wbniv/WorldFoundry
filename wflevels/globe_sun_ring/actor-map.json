@@ -191,8 +191,11 @@
     "Camera drift": 129,
     "Globe": 130,
     "City lights": 131,
-    "Display": 132,
-    "Show framerate": 133,
-    "Maximum surface height": 134
+    "Earth image": 132,
+    "Display": 133,
+    "Show framerate": 134,
+    "Maximum surface height": 135,
+    "Mipmapping": 136,
+    "About": 138
   }
 }

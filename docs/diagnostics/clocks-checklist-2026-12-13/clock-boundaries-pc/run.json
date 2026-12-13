@@ -1,0 +1,11 @@
+{
+  "engine": "build-docker/wf-game/src/engine/wf_game",
+  "engine_sha256": "685ec1e83950ebd5bc425921bd67d25a7aca6396f6c7dd8a5608ef62397694b6",
+  "wall_clock_date": "2026-12-13",
+  "wall_clock_utc_offset": "+07:00",
+  "capture_seconds_after_launch": 4,
+  "viewport": [
+    1280,
+    720
+  ]
+}

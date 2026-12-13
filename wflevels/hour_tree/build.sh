@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/hourtrees
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/hour_tree/actor-map.json \
     --actor-name HourTreeSettings --type HourTreeSettings --title "Hour Tree" \
     --out wflevels/hour_tree/settings-capabilities.json
+python3 scripts/clock_about.py hour_tree wflevels/hour_tree-standalone.iff wflevels/hour_tree-standalone.iff

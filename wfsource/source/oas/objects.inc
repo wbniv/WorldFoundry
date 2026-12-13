@@ -140,6 +140,8 @@
 #include "arowanasettings.hp"
         	
 #include "tigerbarbssettings.hp"
+        	
+#include "minutemachinesettings.hp"
 
 
 

@@ -1,0 +1,401 @@
+[
+  {
+    "level": "minute_machine",
+    "mean_brightness": [
+      29.96,
+      29.93,
+      30.01,
+      29.99
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 0.28,
+      "fraction_delta_over_8": 0.004983
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 0.276,
+      "fraction_delta_over_8": 0.004965
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 0.172,
+      "fraction_delta_over_8": 0.001016
+    }
+  },
+  {
+    "level": "tide_harbour",
+    "mean_brightness": [
+      150.2,
+      150.24,
+      22.04,
+      21.95
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 0.771,
+      "fraction_delta_over_8": 0.005727
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 0.526,
+      "fraction_delta_over_8": 0.006916
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 129.629,
+      "fraction_delta_over_8": 0.982401
+    }
+  },
+  {
+    "level": "train_loops",
+    "mean_brightness": [
+      10.41,
+      10.52,
+      10.49,
+      10.45
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 3.893,
+      "fraction_delta_over_8": 0.071985
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 3.888,
+      "fraction_delta_over_8": 0.07198
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 0.156,
+      "fraction_delta_over_8": 0.000974
+    }
+  },
+  {
+    "level": "bamboo_tipper_pond",
+    "mean_brightness": [
+      100.94,
+      100.73,
+      100.94,
+      100.72
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 15.046,
+      "fraction_delta_over_8": 0.589851
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 15.071,
+      "fraction_delta_over_8": 0.59099
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 0.316,
+      "fraction_delta_over_8": 0.000786
+    }
+  },
+  {
+    "level": "triple_axis_tourbillon",
+    "mean_brightness": [
+      10.67,
+      10.79,
+      10.67,
+      10.78
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 4.356,
+      "fraction_delta_over_8": 0.040648
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 4.337,
+      "fraction_delta_over_8": 0.040523
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 0.03,
+      "fraction_delta_over_8": 0.00023
+    }
+  },
+  {
+    "level": "cuckoo_village",
+    "mean_brightness": [
+      113.65,
+      115.05,
+      41.12,
+      41.35
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 27.873,
+      "fraction_delta_over_8": 0.582427
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 9.957,
+      "fraction_delta_over_8": 0.235673
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 78.209,
+      "fraction_delta_over_8": 0.993676
+    }
+  },
+  {
+    "level": "moon_lantern",
+    "mean_brightness": [
+      7.9,
+      7.9,
+      7.9,
+      7.81
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 0.761,
+      "fraction_delta_over_8": 0.008353
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 0.945,
+      "fraction_delta_over_8": 0.009768
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 1.877,
+      "fraction_delta_over_8": 0.025023
+    }
+  },
+  {
+    "level": "metronome_forest",
+    "mean_brightness": [
+      20.08,
+      19.87,
+      20.23,
+      20.02
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 4.419,
+      "fraction_delta_over_8": 0.058571
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 4.429,
+      "fraction_delta_over_8": 0.05834
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 0.184,
+      "fraction_delta_over_8": 0.001592
+    }
+  },
+  {
+    "level": "lighthouse",
+    "mean_brightness": [
+      6.88,
+      6.84,
+      7.78,
+      7.71
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 1.375,
+      "fraction_delta_over_8": 0.022475
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 1.446,
+      "fraction_delta_over_8": 0.022933
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 1.177,
+      "fraction_delta_over_8": 0.008102
+    }
+  },
+  {
+    "level": "anamorphic_shards",
+    "mean_brightness": [
+      4.44,
+      5.6,
+      6.12,
+      6.94
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 2.911,
+      "fraction_delta_over_8": 0.014444
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 3.156,
+      "fraction_delta_over_8": 0.015846
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 1.943,
+      "fraction_delta_over_8": 0.009674
+    }
+  },
+  {
+    "level": "hour_tree",
+    "mean_brightness": [
+      78.31,
+      77.48,
+      41.2,
+      40.11
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 3.965,
+      "fraction_delta_over_8": 0.035021
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 2.849,
+      "fraction_delta_over_8": 0.032955
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 37.569,
+      "fraction_delta_over_8": 0.616746
+    }
+  },
+  {
+    "level": "corolla_gauge",
+    "mean_brightness": [
+      27.11,
+      26.25,
+      27.07,
+      26.19
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 14.077,
+      "fraction_delta_over_8": 0.156994
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 13.868,
+      "fraction_delta_over_8": 0.153586
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 1.675,
+      "fraction_delta_over_8": 0.027786
+    }
+  },
+  {
+    "level": "dutch_cuckoo_village",
+    "mean_brightness": [
+      137.29,
+      137.3,
+      45.53,
+      45.61
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 9.313,
+      "fraction_delta_over_8": 0.173752
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 4.308,
+      "fraction_delta_over_8": 0.112712
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 93.044,
+      "fraction_delta_over_8": 0.999201
+    }
+  },
+  {
+    "level": "mirror_haze",
+    "mean_brightness": [
+      4.45,
+      4.5,
+      7.14,
+      7.1
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 2.017,
+      "fraction_delta_over_8": 0.035787
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 2.841,
+      "fraction_delta_over_8": 0.040294
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 3.817,
+      "fraction_delta_over_8": 0.03779
+    }
+  },
+  {
+    "level": "globe_sun_ring",
+    "mean_brightness": [
+      7.08,
+      7.07,
+      4.32,
+      4.32
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 0.047,
+      "fraction_delta_over_8": 0.000271
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 0.049,
+      "fraction_delta_over_8": 0.000286
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 3.109,
+      "fraction_delta_over_8": 0.06236
+    }
+  },
+  {
+    "level": "lava_lamp",
+    "mean_brightness": [
+      26.98,
+      26.91,
+      26.86,
+      26.97
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 0.818,
+      "fraction_delta_over_8": 0.012131
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 0.42,
+      "fraction_delta_over_8": 0.005322
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 0.29,
+      "fraction_delta_over_8": 0.003747
+    }
+  },
+  {
+    "level": "monastery_village",
+    "mean_brightness": [
+      149.53,
+      131.91,
+      54.36,
+      52.86
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 61.555,
+      "fraction_delta_over_8": 0.879104
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 10.862,
+      "fraction_delta_over_8": 0.318815
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 82.295,
+      "fraction_delta_over_8": 0.960734
+    }
+  },
+  {
+    "level": "lantern_bridge",
+    "mean_brightness": [
+      160.44,
+      160.6,
+      60.06,
+      60.14
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 2.402,
+      "fraction_delta_over_8": 0.058893
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 1.116,
+      "fraction_delta_over_8": 0.02478
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 103.019,
+      "fraction_delta_over_8": 0.99917
+    }
+  },
+  {
+    "level": "iceland_cuckoo_village",
+    "mean_brightness": [
+      130.76,
+      130.81,
+      39.49,
+      39.52
+    ],
+    "noon_boundary": {
+      "mean_pixel_delta": 2.361,
+      "fraction_delta_over_8": 0.019971
+    },
+    "midnight_boundary": {
+      "mean_pixel_delta": 1.128,
+      "fraction_delta_over_8": 0.018582
+    },
+    "noon_vs_midnight": {
+      "mean_pixel_delta": 91.777,
+      "fraction_delta_over_8": 0.988706
+    }
+  }
+]

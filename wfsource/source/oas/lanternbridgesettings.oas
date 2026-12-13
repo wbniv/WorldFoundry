@@ -6,4 +6,5 @@ TYPEHEADER(Lantern Bridge Settings,LanternBridgeSettings)
     TYPEENTRYINT32(Window and lantern lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light the windows and lanterns at dusk")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

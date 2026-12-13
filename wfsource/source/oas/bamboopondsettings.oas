@@ -8,4 +8,5 @@ TYPEHEADER(Bamboo Tipper and Pond Settings,BambooPondSettings)
 	TYPEENTRYINT32(Koi size,,0,2,1,"Small|Normal|Large",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose the size of the koi")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

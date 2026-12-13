@@ -11,3 +11,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/moonlante
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/moon_lantern/actor-map.json \
     --actor-name MoonLanternSettings --type MoonLanternSettings --title "Moon Lantern" \
     --out wflevels/moon_lantern/settings-capabilities.json
+python3 scripts/clock_about.py moon_lantern wflevels/moon_lantern-standalone.iff wflevels/moon_lantern-standalone.iff

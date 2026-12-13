@@ -22,3 +22,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/dutchcuck
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/dutch_cuckoo_village/actor-map.json \
     --actor-name DutchCuckooVillageSettings --type DutchCuckooVillageSettings --title "Dutch Cuckoo Village" \
     --out android/screensaver/src/clocks/assets/dutch-cuckoo-village-settings.json
+python3 scripts/clock_about.py dutch_cuckoo_village wflevels/dutch_cuckoo_village-standalone.iff wflevels/dutch_cuckoo_village-standalone.iff

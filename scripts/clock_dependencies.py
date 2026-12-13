@@ -6,6 +6,9 @@ import ast
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clock_about import CARDS
+
 ROOT = Path(__file__).resolve().parent.parent
 ENTRYPOINTS = {
     "minute_machine": ("blender_create_minute_machine.py",),
@@ -18,6 +21,7 @@ ENTRYPOINTS = {
         "globe_sun_ring", "lava_lamp", "monastery_village", "lantern_bridge", "dutch_cuckoo_village",
         "iceland_cuckoo_village")},
     "iceland_cuckoo_village": ("generate.py", "about.py"),
+    "train_loops": ("generate.py", "about.py"),
 }
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
 EXTERNAL = {"PIL", "addon_utils", "bmesh", "bpy", "bpy_extras", "mathutils", "numpy", "wf_blender", "wf_core"}
@@ -42,6 +46,7 @@ CROSS_LEVEL = {"cuckoo_village": {
                    "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py",
                    "layout_data": "docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py",
                    "village_layout_checks": "docs/howto/cuckoo-clock-village/village_layout_checks.py"}}
+CROSS_LEVEL["train_loops"] = {"about_art": "scripts/about_art.py"}
 
 
 def executed_nodes(tree: ast.AST, is_entrypoint: bool):
@@ -67,6 +72,9 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
         raise ValueError(f"clock source discovery has not been audited: {clock}")
     directory = root / "wflevels" / clock
     result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags"}
+    if clock in CARDS:
+        result.update((root / "scripts/clock_about.py", root / "scripts/about_art.py",
+                       root / CARDS[clock][2]))
     generated_manifest = directory / "generated-assets.txt"
     generated = set()
     if generated_manifest.exists():

@@ -22,3 +22,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/lanternbr
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/lantern_bridge/actor-map.json \
     --actor-name LanternBridgeSettings --type LanternBridgeSettings --title "Lantern Bridge" \
     --out wflevels/lantern_bridge/settings-capabilities.json
+python3 scripts/clock_about.py lantern_bridge wflevels/lantern_bridge-standalone.iff wflevels/lantern_bridge-standalone.iff

@@ -92,6 +92,7 @@ OBJECTSHEADER
         OBJECTENTRY(LionfishSettings,0)
         OBJECTENTRY(ArowanaSettings,0)
         OBJECTENTRY(TigerBarbsSettings,0)
+        OBJECTENTRY(MinuteMachineSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

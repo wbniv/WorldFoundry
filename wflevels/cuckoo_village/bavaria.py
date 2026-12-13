@@ -265,7 +265,7 @@ def dial_numerals(tower_z: float, reverse: bool = True) -> Part:
 
 
 def dial_24h_labels(late: bool) -> Tuple[str, ...]:
-    return tuple(DN.ring('arabic', late))
+    return tuple(DN.labels('arabic', late))
 
 
 def dial_24h_numerals(tower_z: float, reverse: bool, late: bool) -> Part:

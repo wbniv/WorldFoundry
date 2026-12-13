@@ -19,3 +19,4 @@ python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/cuckoovil
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/cuckoo_village/actor-map.json \
     --actor-name CuckooVillageSettings --type CuckooVillageSettings --title "Cuckoo Village" \
     --out wflevels/cuckoo_village/settings-capabilities.json
+python3 scripts/clock_about.py cuckoo_village wflevels/cuckoo_village-standalone.iff wflevels/cuckoo_village-standalone.iff

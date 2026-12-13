@@ -44,6 +44,13 @@ def civil_hours(hour, minute, second=0.0):
     return (hour + minute / 60.0 + second / 3600.0) % 24.0
 
 
+def hour_label(hour):
+    """Number a 24-hour dial with two digits, including 00 through 09."""
+    if not 0 <= hour < 24:
+        raise ValueError(f'hour outside 24-hour dial: {hour}')
+    return f'{hour:02d}'
+
+
 def globe_turn(hour, minute, second=0.0, longitude=HOME_LONGITUDE):
     """World rotation in turns: home meridian meets the device civil-time tick."""
     return ((civil_hours(hour, minute, second) - 12.0) / 24.0 - longitude / 360.0) % 1.0

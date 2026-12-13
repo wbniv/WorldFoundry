@@ -23,4 +23,5 @@ TYPEHEADER(Lava Lamp Settings,LavaLampSettings)
 	TYPEENTRYINT32(Time display,,0,1,0,"Base|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the time in the base of the lamp; Off leaves just the lava lamp")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

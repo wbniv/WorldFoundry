@@ -29,7 +29,8 @@ import level_modules  # noqa: E402
 tl, _parts, forth = level_modules.load("tide_harbour", "timeline", "parts", "forth")
 
 Q9 = {"drift": ("Slow", "Off"), "numerals": ("Roman", "Thai", "None"), "gauge": ("On", "Off"), "life": ("On", "Off"),
-      "panel": ("On", "Off"), "krathong_mode": ("Festival nights", "Every night"), "krathong_count": tuple(str(i) for i in range(tl.KRATHONG_MAX + 1))}
+      "panel": ("On", "Off"), "krathong_mode": ("Festival nights", "Every night"), "krathong_count": tuple(str(i) for i in range(tl.KRATHONG_MAX + 1)),
+      "day_night": ("On", "Off")}
 MAP = json.loads((ROOT / "wflevels/tide_harbour/actor-map.json").read_text())
 TODAY = tl.wall_day(dt.date(2026, 11, 21))
 
@@ -56,11 +57,13 @@ def test_the_phone_asset_lists_the_fields_of_the_placed_object():
     asset = json.loads((ROOT / "android/screensaver/src/clocks/assets/tide-harbour-settings.json").read_text())
     (owner,) = asset["objects"]
     assert owner["owner"] == MAP["indices"][tl.SETTINGS_ACTOR] and owner["type"] == "TideHarbourSettings"
-    GLOBAL_FIELDS = {"Show framerate"}      # oas/global_settings.inc: every settings type ends with these, a checkbox with no options
-    assert GLOBAL_FIELDS <= {s["key"] for s in owner["settings"]}
+    NON_OPTION_FIELDS = {"Show framerate", "Mipmapping", "About"}
+    assert NON_OPTION_FIELDS <= {s["key"] for s in owner["settings"]}
+    about = next(s for s in owner["settings"] if s["key"] == "About")
+    assert about["type"] == "about" and about["readonly"] is True
     count = next(s for s in owner['settings'] if s['key'] == 'Krathong count')
     assert (count['type'], count['minimum'], count['maximum'], count['value']) == ('integer', '0', str(tl.KRATHONG_MAX), '30')
-    got = {s["key"]: ([o["label"] for o in s["options"]], s["value"], s["readonly"]) for s in owner["settings"] if s["key"] not in GLOBAL_FIELDS | {'Krathong count'}}
+    got = {s["key"]: ([o["label"] for o in s["options"]], s["value"], s["readonly"]) for s in owner["settings"] if s["key"] not in NON_OPTION_FIELDS | {'Krathong count'}}
     want = {label: (list(Q9[k]), str(tl.DEFAULT_OPTIONS[k]), False) for k, label in tl.FIELD_LABELS.items() if k != 'krathong_count'}
     # the read-only About row: the river map's OpenStreetMap attribution (it left the panel in the same change)
     want["About the map"] = (["(c) OpenStreetMap contributors", "ODbL: openstreetmap.org/copyright"], "0", True)
@@ -103,6 +106,15 @@ def test_every_value_of_every_field_poses_the_scene_as_the_model_says(vm, field)
     if not field.startswith('krathong_'):  # launches depend on elapsed frames, not a static clock pose
         a, b = tl.scene(TODAY, cases[0][1]), tl.scene(TODAY, cases[0][1], {field: len(Q9[field]) - 1})
         assert (a.poses, a.visible) != (b.poses, b.visible)
+
+
+def test_day_night_aperture_clock_boundaries(vm):
+    v, host, ix, ids = vm
+    cases = [(TODAY, seconds, {"day_night": mode})
+             for seconds in (5 * 3600 + 59 * 60, 6 * 3600, 17 * 3600 + 59 * 60, 18 * 3600)
+             for mode in (0, 1)]
+    _, bad = v.compare(host, ix, ids, cases)
+    assert not bad, bad[:10]
 
 
 def test_festival_launches_gradually_in_the_real_vm(vm):
@@ -165,6 +177,6 @@ def test_a_settings_object_that_does_not_answer_leaves_the_last_values(vm):
     _r, dsp, rsp, writes = host.frame_at(TODAY, 54150.5, answer=False)
     assert (dsp, rsp) == (0, 0)
     assert host.read(v.ANSWERED_CELL) == 0
-    assert [host.read(c) for c in tl.OPTION_CELLS.values()] == [1, 2, 1, 1, 1, 0, 30]
+    assert [host.read(c) for c in tl.OPTION_CELLS.values()] == [1, 2, 1, 1, 1, 0, 30, 0]
     want = tl.scene(TODAY, 54150.5, last).poses["cs_wide"]
     assert abs(writes[(ix["cs_wide"], ids["X_POS"])] - want.x) < 1e-3

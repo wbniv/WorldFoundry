@@ -2,6 +2,7 @@
 """Update a clock's generated settings independently of its Blender scene."""
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
 
@@ -26,6 +27,12 @@ def main(clock: str) -> None:
         node.extend(("--input", str(path)))
     node.extend(("--output", option("--out"), "--", *command))
     subprocess.run(node, check=True)
+    # The phone provider reads assets from the Android flavor, not the level
+    # directory. Keep that copy in step with the generated level description.
+    asset = Path("android/screensaver/src/clocks/assets") / f"{clock.replace('_', '-')}-settings.json"
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    if not asset.exists() or asset.read_bytes() != Path(option("--out")).read_bytes():
+        shutil.copyfile(option("--out"), asset)
 
 
 if __name__ == "__main__":

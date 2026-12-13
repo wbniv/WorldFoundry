@@ -62,6 +62,8 @@ MATERIALS: Dict[str, Tuple[str, RGB, RGB, float]] = {
     "hand": ("fixed", (0.08, 0.07, 0.06), NONE, 0.0),
     "second": ("fixed", (0.75, 0.10, 0.08), NONE, 0.0),
     "moon": ("fixed", (0.93, 0.95, 1.00), NONE, 0.0),
+    "aperture_dark": ("fixed", (0.06, 0.09, 0.18), NONE, 0.0),
+    "aperture_sun": ("fixed", (1.00, 0.72, 0.18), NONE, 0.0),
     "bird": ("fixed", (0.10, 0.10, 0.12), NONE, 0.0),
     "krathong_leaf": ("fixed", (0.18, 0.40, 0.08), NONE, 0.0),
     "krathong_flower": ("fixed", (0.95, 0.47, 0.12), NONE, 0.0),
@@ -209,11 +211,27 @@ def static_meshes() -> List[Mesh]:
 
 
 # Static actors the director shows or hides: built as platforms with a visibility mailbox
-VISIBLE_STATICS = {"gauge_board": "gauge"}
+VISIBLE_STATICS = {"gauge_board": "gauge", "dial_day": "dial_day", "dial_night": "dial_night"}
+
+
+def dial_aperture(night: bool) -> Mesh:
+    """Small fixed-hour sun or crescent in the upper half of the clock face."""
+    m = Mesh("dial_night" if night else "dial_day")
+    cx, y, cz = tl.DIAL
+    # Offset from the vertical axis so the hands do not cover it at 06:00
+    # and 18:00, when the cue changes and must be readable.
+    cx += 1.25
+    cz += 0.95
+    m.disc_y(cx, cz, 0.50, y - 0.035, "rim", sides=24)
+    m.disc_y(cx, cz, 0.43, y - 0.045, "aperture_dark", sides=24)
+    m.disc_y(cx, cz, 0.29, y - 0.055, "moon" if night else "aperture_sun", sides=20)
+    if night:
+        m.disc_y(cx + 0.13, cz + 0.08, 0.26, y - 0.065, "aperture_dark", sides=20)
+    return m
 
 
 def toggled_static_meshes() -> List[Mesh]:
-    return [gauge_board_mesh()]
+    return [gauge_board_mesh(), dial_aperture(False), dial_aperture(True)]
 
 
 # ---------------------------------------------------------------------------------------------

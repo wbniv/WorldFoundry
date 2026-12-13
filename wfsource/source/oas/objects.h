@@ -84,6 +84,7 @@ enum EActorKind {
         LionfishSettings_KIND,
         ArowanaSettings_KIND,
         TigerBarbsSettings_KIND,
+        MinuteMachineSettings_KIND,
 	};
 
 
