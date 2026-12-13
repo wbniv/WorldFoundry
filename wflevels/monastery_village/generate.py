@@ -229,11 +229,15 @@ def build_mesh(name, m):
         mesh.clear_geometry()
         mesh.from_pydata(vertices, [], faces)
         mesh.update()
-    for mat in ((yak_solid, yak_fur, yak_cut) if explicit else (plain,)):
+    # Mailbox 3051 controls material slot 0. Smoke cards use the textured
+    # material, so it must be first for the director's fade to reach them.
+    smoke = name.startswith('Smoke') and not explicit
+    smoke_material = source_material('chimney-smoke', double=True, repeat=False) if smoke else None
+    for mat in ((yak_solid, yak_fur, yak_cut) if explicit else (smoke_material, plain) if smoke else (plain,)):
         mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name='UVMap')
     colors = m.colors if explicit else [entry[0] for entry in cooked]
-    slots = {}
+    slots = {'chimney-smoke': 0} if smoke else {}
     for k, (poly, color) in enumerate(zip(mesh.polygons, colors)):
         if explicit:
             poly.material_index = m.slots[k]
@@ -251,6 +255,8 @@ def build_mesh(name, m):
             for i, (u, v) in zip(poly.loop_indices, coords):
                 uv.data[i].uv = (u, 1 - v)
             continue
+        if smoke:
+            poly.material_index = 1  # untextured faces retain the plain cloud material
         for i, (u, v) in zip(poly.loop_indices, coords):
             atlas_u, atlas_v = uv_material(color, u, v)
             uv.data[i].uv = (atlas_u, 1 - atlas_v)
