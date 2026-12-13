@@ -1,0 +1,140 @@
+{
+ "strip": "wflevels/mexican_cuckoo_village/textures/src/papel-picado-strip.png",
+ "banners": [
+  {
+   "design": 1,
+   "present": "#d8337e",
+   "proposed": "#eb8739",
+   "from": "marigold",
+   "present_vs_sky_walls": [
+    1.04,
+    2.12
+   ],
+   "proposed_vs_sky_walls": [
+    1.06,
+    2.79
+   ]
+  },
+  {
+   "design": 2,
+   "present": "#f58f0f",
+   "proposed": "#b96eba",
+   "from": "magenta",
+   "present_vs_sky_walls": [
+    1.16,
+    3.01
+   ],
+   "proposed_vs_sky_walls": [
+    1.03,
+    2.31
+   ]
+  },
+  {
+   "design": 3,
+   "present": "#23bfcb",
+   "proposed": "#facaa1",
+   "from": "cream",
+   "present_vs_sky_walls": [
+    1.23,
+    3.17
+   ],
+   "proposed_vs_sky_walls": [
+    1.05,
+    4.58
+   ]
+  },
+  {
+   "design": 4,
+   "present": "#9759b4",
+   "proposed": "#82a0a4",
+   "from": "dusk blue",
+   "present_vs_sky_walls": [
+    1.02,
+    2.1
+   ],
+   "proposed_vs_sky_walls": [
+    1.02,
+    2.64
+   ]
+  },
+  {
+   "design": 5,
+   "present": "#b8d52c",
+   "proposed": "#ab96ff",
+   "from": "violet at L 0.74",
+   "present_vs_sky_walls": [
+    1.03,
+    4.12
+   ],
+   "proposed_vs_sky_walls": [
+    1.12,
+    2.93
+   ]
+  },
+  {
+   "design": 6,
+   "present": "#f9ca1f",
+   "proposed": "#df9d8d",
+   "from": "sand",
+   "present_vs_sky_walls": [
+    1.01,
+    4.41
+   ],
+   "proposed_vs_sky_walls": [
+    1.23,
+    3.16
+   ]
+  },
+  {
+   "design": 7,
+   "present": "#f23f3a",
+   "proposed": "#f79c89",
+   "from": "coral at L 0.78",
+   "present_vs_sky_walls": [
+    1.05,
+    2.23
+   ],
+   "proposed_vs_sky_walls": [
+    1.21,
+    3.36
+   ]
+  },
+  {
+   "design": 8,
+   "present": "#f16592",
+   "proposed": "#ffae63",
+   "from": "marigold at L 0.84",
+   "present_vs_sky_walls": [
+    1.02,
+    2.52
+   ],
+   "proposed_vs_sky_walls": [
+    1.06,
+    3.78
+   ]
+  }
+ ],
+ "backdrops": {
+  "sky": [
+   "#d68067",
+   "#9c4835",
+   "#63332d",
+   "#35140c",
+   "#8f6b70",
+   "#f4b991"
+  ],
+  "walls": [
+   "#a74f40",
+   "#67372d",
+   "#e38350",
+   "#f7c59a",
+   "#a17d8d",
+   "#311712"
+  ]
+ },
+ "mean_contrast": {
+  "present": 2.96,
+  "proposed": 3.19
+ },
+ "note": "preview only; the strip in the level is unchanged until the recolour is applied and cooked"
+}

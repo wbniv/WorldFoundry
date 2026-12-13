@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/9f4068b35) | Marigold Plaza: use the measured colours; palette study added to the plan |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/de36c1e4f) | Marigold Plaza: the hillside east of the square is the layout of record (leftover from an earlier session) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/6483a354f) | Water module: Lantern Bridge, the Dutch village and Gompa build their water with it |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3c07ed421) | Marigold Plaza plan: Numerals setting, Codex scope, screensaver checklists; TODO: park Advent yaw switch, texture sources Done |
@@ -28,6 +29,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+9f4068b35	author	Will Norris
+9f4068b35	added	7
+9f4068b35	deleted	1
+9f4068b35	files	1
+9f4068b35	body	Will, 2026-12-13: "use measured colors". The plan's palette is now the study's 12 measured\ncolours (marigold #eb8739, magenta #b96eba, no turquoise, deep browns instead of plum), with\nthe weak contrast pairs and the off-palette texture pages (plaster-cobalt first) named; a\nPalette study subsection under Visual target links the page. Flags and colour banks are the\nnext decision against this palette.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 de36c1e4f	author	Will Norris
 de36c1e4f	added	12
 de36c1e4f	deleted	12
