@@ -1,0 +1,128 @@
+[
+  {
+    "args": [
+      "shell",
+      "cmd package query-services --brief --components -a android.service.dreams.DreamService"
+    ],
+    "start": 1797185355.3987696,
+    "end": 1797185355.73858,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "am get-current-user"
+    ],
+    "start": 1797185355.8158789,
+    "end": 1797185356.2811239,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings --user 0 get secure screensaver_components"
+    ],
+    "start": 1797185356.3002703,
+    "end": 1797185356.7008824,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "content query --user 0 --uri content://settings/secure --projection name:value --where 'name='\"'\"'screensaver_components'\"'\"''"
+    ],
+    "start": 1797185356.728231,
+    "end": 1797185358.9832935,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_components"
+    ],
+    "start": 1797185358.9907787,
+    "end": 1797185359.3158166,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_enabled"
+    ],
+    "start": 1797185359.323879,
+    "end": 1797185359.7129352,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure screensaver_activate_on_sleep"
+    ],
+    "start": 1797185359.7190533,
+    "end": 1797185360.228728,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get system screen_off_timeout"
+    ],
+    "start": 1797185360.244535,
+    "end": 1797185360.799865,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get secure sleep_timeout"
+    ],
+    "start": 1797185360.8076682,
+    "end": 1797185361.125203,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "settings get global stay_on_while_plugged_in"
+    ],
+    "start": 1797185361.1306496,
+    "end": 1797185361.4619172,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys dreams"
+    ],
+    "start": 1797185361.4734416,
+    "end": 1797185362.0198534,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "dumpsys activity activities"
+    ],
+    "start": 1797185362.038033,
+    "end": 1797185362.4261014,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "content call --uri content://org.worldfoundry.seahorsegrid.settings --method getCapabilities"
+    ],
+    "start": 1797185362.43655,
+    "end": 1797185364.3482606,
+    "returncode": 0
+  },
+  {
+    "args": [
+      "shell",
+      "tail -n 300 /sdcard/Android/data/org.worldfoundry.seahorsegrid/files/wf.log"
+    ],
+    "start": 1797185364.3680422,
+    "end": 1797185364.6808197,
+    "returncode": 0
+  }
+]

@@ -256,7 +256,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
             if (!started || epoch != loadingEpoch || !loadingGeneration.finish(generation)) return;
             final GompaLoadingView finishing = gompaLoading;
             if (finishing == null) return;
-            finishing.setProgress(1);
+            finishing.setComplete();
             finishing.postOnAnimation(() -> finishing.post(() -> {
                 if (started && epoch == loadingEpoch && loadingGeneration.isLatest(generation)
                         && gompaLoading == finishing) clearLoadingOverlay();

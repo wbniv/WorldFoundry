@@ -4,6 +4,11 @@ For IFF chunk layouts in documentation, use nested IFF boxes through the shared
 `../python-tui-lib/scripts/iff_svg.py` helper. In Markdown, use `iff` code fences
 with the shared `task md` renderer; keep executable IFF source examples as code.
 
+# Mathematical notation
+
+In plain-text mathematical notation, use `_` for subscripts and `^` for
+superscripts, as in TeX: `T_half` and `x^2`.
+
 # Shared Chromecast testing
 
 In human-readable prose, tables and rendered job labels, write coordinator

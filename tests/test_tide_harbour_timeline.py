@@ -129,8 +129,10 @@ def test_nothing_jumps_between_frames_except_off_screen_wraps():
         for name in a:
             dx = max(abs(u - v) for u, v in zip(a[name][:3], b[name][:3]))
             if name.startswith("paper_lantern_") and dx > 1.0:
-                cell = tl.VIS[name]
-                assert scene_a.visible[cell] == 0 and scene_b.visible[cell] == 0
+                # The actor recycles only from far above the sky to below the
+                # near foreground. Both ends of the jump are offscreen.
+                assert max(a[name].z, b[name].z) >= 99.0
+                assert min(a[name].z, b[name].z) <= -54.0
                 continue
             if name.startswith(WRAPPING) and dx > 1.0:
                 assert min(abs(a[name].x), abs(b[name].x)) > 60.0, (name, a[name], b[name])
@@ -138,6 +140,29 @@ def test_nothing_jumps_between_frames_except_off_screen_wraps():
             if name in ("sun", "moon"):
                 continue
             assert dx < 0.6, (name, sod, a[name], b[name])
+
+
+def test_paper_lanterns_stay_enabled_until_they_float_out_of_view():
+    period = tl.PAPER_LANTERN_PERIODS[1]
+    base = 21 * 3600
+    vis = tl.VIS["paper_lantern_0"]
+    for phase in (0.0, 0.03, 0.5, 0.95, 0.999):
+        frame = tl.scene(TODAY, base + phase * period)
+        assert frame.visible[vis] == 1, phase
+    first = tl.scene(TODAY, base).poses["paper_lantern_0"]
+    last = tl.scene(TODAY, base + 0.999 * period).poses["paper_lantern_0"]
+    assert first.y == -10.0 and first.z == -55.0
+    assert last.y == 80.0 and last.z == 100.0
+    for drift in (0, 1):
+        for panel in (0, 1):
+            options = {"drift": drift, "panel": panel}
+            frames = [tl.scene(TODAY, base + phase * period, options) for phase in (0.0, 0.999)]
+            screen_y = []
+            for frame in frames:
+                poses = frame.poses
+                camera = tl.pn.frame_from(poses["cs_wide"], poses["LookAt"])
+                screen_y.append(tl.pn.project(camera, tuple(poses["paper_lantern_0"][:3]))[1])
+            assert screen_y[0] > 740 and screen_y[1] < -20, (options, screen_y)
 
 
 def test_every_actor_stays_inside_the_room():

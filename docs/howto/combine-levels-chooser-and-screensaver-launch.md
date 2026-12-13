@@ -120,6 +120,44 @@ These are engine frame rates, not presented-FPS measurements. Keep the test
 APK's digest, sample windows and any gaps with the evidence, and restore the
 device's previous APK and settings after the test.
 
+**Make performance comparisons controllable in the level.** For each feature
+being investigated, provide a live level setting that isolates it (for example,
+snow, smoke, water or a geometry group), so the same running build can compare
+on and off at the same camera position and settings. Show FPS during these tests
+and record the selected values and frame windows. Preserve normal defaults and
+the user's settings; diagnostic controls must not unexpectedly change the scene.
+If the existing engine cannot switch the particular behavior live, document the
+limitation and propose the smallest needed change; engine changes require Will's
+explicit permission. Avoid making a separate baked APK for each feature when a
+live setting can provide the comparison. This is Will's standing instruction,
+2026-12-05.
+
+For each comparison:
+
+1. Freeze the same APK, use the same device and resolution, hold the camera at
+   a repeatable view, and record the date/time, weather, lighting, other level
+   settings and warm-up. Keep the FPS overlay visible.
+2. Capture several timed baseline windows. Change one setting live, verify its
+   displayed value and visible effect, allow the scene to settle, then capture
+   several windows again. Record the setting-transition times; exclude windows
+   in which a settings form is open or a transition is in progress. Switch back
+   and repeat when time permits. Record frame counts and window durations as well
+   as frame times, draw counts and uploads when profiling is available.
+3. Compare like-for-like views and report the ranges and any uncertainty; an
+   instantaneous counter, a moving-camera comparison or CPU render time alone
+   cannot establish GPU cost or a sustained frame rate. Keep the device evidence
+   and identify any interrupted or failed run.
+
+For a geometry optimization, a level setting can select original and candidate
+meshes in the same APK, with only one version visible at a time. Check that both
+retain the intended silhouette, texture scale, ground and path clearances; prove
+removed faces are hidden, and compare real device views across the camera route.
+Check memory as well as FPS: retaining both variants for comparison has a cost,
+and texture-page and device-arena limits still apply. Test the setting's default,
+live switching and the Forth/reference behavior, and track both versions and
+their assets in the build dependency graph. Once a candidate is accepted, retain
+or remove the comparison variant deliberately and update its dependencies.
+
 ## 3. Start one specific level, for one run
 
 A launcher, `adb` or the coordinator can start a named level without changing what the Dream plays when idle. Pass the **`org.worldfoundry.screensaver.LEVEL`** string extra to the preview activity or the TV launcher activity:
@@ -197,6 +235,8 @@ Single-level apps (Seahorse Grid, the Planted Tank app) are not part of this mec
 **The phone asset reaches the Dream through one registry row.** `LevelSettingsRegistry.java` maps a level's catalogue id to a stem; the asset is `<stem>-settings.json`, the SharedPreferences file is `<stem>` and the coordinator id of each field is `<stem>.<slug of the OAD key>` (Yule Lads' Cove's Houses is `iceland-cuckoo-village.houses`). Rows today: `aquarium_sea_stars` → `sea-stars` (its names are unchanged since it was the only one), `tide_harbour` → `tide-harbour`, `anamorphic_shards` → `anamorphic-shards`, `iceland_cuckoo_village` → `iceland-cuckoo-village`, and since 2026‑12‑12 every other Aquarium tank: `aquarium` → `clownfish`, `blue-shrimp`, `betta`, `jellyfish`, `lionfish`, `aquarium_plants` → `planted-tank`, `arowana`, `tiger-barbs`, `discus`, and one row `thai-reef` that both Thai Reefs read (a row may name more levels after its title; the same scene in another look shares the asset, the saved values and the wire ids, which also keeps one reef's values out of the other in a rotation, since the engine keys overrides by schema). The Aquarium assets are made, and checked, by `scripts/gen-aquarium-settings-assets.py`; `tests/test_level_settings_registry.py` checks that every row ships its asset in the flavor whose manifest lists its levels and that every asset field matches its holder's OAD. A new level with settings adds its asset and one row; `tests/test_level_settings_registry.py` fails if a shipped asset has no row, if two rows share a schema, or if a call site goes back to naming one level. Both providers (`TankSettingsProvider` in the Aquarium, `ClocksSettingsProvider` in WF Clocks) list the fields of every row whose asset the flavor ships and route `setSetting <stem>.<field>:<value>` to it; `LevelLaunch` and `RotationController` send only the starting level's values (`LevelOverrides`), and the engine keys them by the holder's schema, so a rotation never carries one level's values into the next.
 
 **Precedence:** only fields the user changed are saved and sent. A saved value wins over the level's OAD default, choosing the default again clears it, and every other field stays at the OAD default. Values are read when a level starts, so a value set while a Dream runs reaches the engine the next time a Dream process starts that level.
+
+**The About sheet** (Will, 2026‑12‑12): a village's settings end with a read-only sheet of its Name, Version and a small concept-art thumbnail, the thumbnail stored in the level's own chunks and never as a separate file. Its rows are read-only, so the phone asset lists them with `readonly: true` and the Dream never offers them for editing. Plan, mockups and status: [Cloudgate Gompa's About sheet](../plans/2026-12-12-gompa-about-sheet.md); the standard is in the [village HOWTO](cuckoo-clock-village.md#settings-and-sound).
 
 Minute Machine's object is still the Tide Harbour plan's Phase 2b.
 
@@ -332,18 +372,18 @@ The level list is not in the registry: the coordinator and the tray read it from
 
 The Android player resolves loading artwork using the selected level ID from its own `levels.manifest`, not a bundle-wide image. To add art for a level, include `loading/<level-id>.png` in the appropriate flavor's Android assets and include its source and generated asset in the level's build dependency tree. The existing Gompa bridge concept currently uses `gompa-loading.png` and its prayer-flag treatment. A level without artwork uses a neutral loading screen. Build and inspect the packaged APK; an image must be available before the level's ordinary IFF assets load.
 
-For the Clocks package the mapping is the `clocksLoadingArt` list in `android/screensaver/build.gradle.kts`: one `"<source>" to "<packaged asset>"` pair per level, which `copyClocksLoadingArt` copies into the merged assets (a Gradle input, so a changed source re-copies). Levels with art:
+For the Clocks package the mapping is the `clocksLoadingArt` list in `android/screensaver/build.gradle.kts`: one `"<source>" to "<packaged asset>"` pair per level, which `copyClocksLoadingArt` copies into the merged assets (a Gradle input, so a changed source re-copies). All 19 roster levels have art. The two specialized screens are:
 
 | Level id | Packaged asset | Source | Size |
 |---|---|---|---|
 | `monastery_village` (Cloudgate Gompa) | `gompa-loading.png` | `docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png` | 1200×675, 1.66&nbsp;MB |
 | `iceland_cuckoo_village` (Yule Lads' Cove) | `loading/iceland_cuckoo_village.png` | `docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png`, made from `village-day.png` by `make_loading_screen.py` | 1280×720, 2.04&nbsp;MB |
 
-Every other Clocks level has no pair and shows the neutral screen. To add a level: keep a PNG of about 1280×720 (under about 2&nbsp;MB; it decodes to RGB_565, so 1280×720 costs 1.8&nbsp;MB of memory) in the level's plan folder, add its pair, mock the title and progress panel over it at 1920×1080 and 1280×720 (`docs/plans/2026-12-02-icelandic-cuckoo-village/build_loading_mock.py` is a template), then add the level and size to `EXPECTED_SIZE` in `tests/test_loading_art.py`. That test requires each packaged image to decode at its recorded size and name a level in the roster, and `scripts/check-screensaver-apk-assets.py clocks <apk>` compares every pair byte for byte with the APK.
+The other 17 entries use existing concept art or representative scene captures; their exact sources and dimensions are in the mapping and `EXPECTED_SIZE` in `tests/test_loading_art.py`. To add a level: prefer a landscape PNG near 16:9 and about 1280×720 (that size decodes to about 1.8&nbsp;MB in RGB_565), add its pair, inspect the title and progress panel over it at 1920×1080 and 1280×720 (`docs/plans/2026-12-02-icelandic-cuckoo-village/build_loading_mock.py` is a template), then record the checked size in `EXPECTED_SIZE`. That test requires every roster level to have decodable art, and `scripts/check-screensaver-apk-assets.py clocks <apk>` compares every pair byte for byte with the APK.
 
 The progress indicator is chosen separately, per level, in `LoadingIndicator.STYLES` (`android/screensaver/src/main/java/org/worldfoundry/screensaver/LoadingIndicator.java`). Cloudgate Gompa has `PRAYER_FLAGS` and Yule Lads' Cove has `LAVA_HALO`, a lava crack with a halo at its head and no bar (variation 4.13). Every other level has the plain `BAR`. `task test-screensaver-loading-state` and `tests/test_loading_art.py` check the table.
 
-The engine reports a generation for each load, measured permanent-asset counts when available and unknown phases otherwise. A percentage identifies the asset phase rather than total loading time. Android removes the overlay after a complete level frame is successfully swapped; cancelled or replaced generations must not dismiss a newer screen. Test pinned launches, chooser and rotation, missing artwork, failures, cancellation and surface recreation. Capture first-art and first-presented-frame evidence and animation FPS on the target device, and compare loading time with artwork disabled. Check each platform's presentation guarantee and device tests separately.
+The engine reports a generation for each load, measured permanent-asset counts when available and unknown phases otherwise. Android shows a percentage only during that measured asset phase. Before it, the label is “Loading level…”; after it, “Preparing scene…” replaces the percentage and the generic bar becomes an animated short segment. Gompa's flags and Yule Lads' Cove's lava halo return to their unfilled animation. These unknown phases do not imply a fraction of total loading time. Once a complete level frame has been swapped, the overlay briefly says “Ready” before removal; cancelled or replaced generations must not dismiss a newer screen. Test pinned launches, chooser and rotation, missing artwork, failures, cancellation and surface recreation. Capture first-art and first-presented-frame evidence and animation FPS on the target device, and compare loading time with artwork disabled. Check each platform's presentation guarantee and device tests separately.
 
 **How long the screen shows depends on how the bundle is stored.** With `cd.iff` deflated in the APK, a level late in a big bundle spent most of its load before the first asset count (11.5&nbsp;s of 14&nbsp;s for the last Clocks level on cast1), because every backward `AAsset` seek re-inflates the bundle from byte 0. Every flavor now stores `.iff` bundles (`androidResources.noCompress += ".iff"`), and `scripts/check-screensaver-apk-assets.py` rejects a deflated one. With stored bundles a load takes about a second, and the progress indicator moves only briefly. See the level guide's [Load time on Android](../level-building.md#load-time-on-android-bundle-compression-and-level-position).
 

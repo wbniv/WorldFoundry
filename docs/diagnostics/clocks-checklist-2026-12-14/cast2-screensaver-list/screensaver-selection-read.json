@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "scope": "read-only",
+  "user": 0,
+  "device_metadata": {
+    "profile": "tv",
+    "android": "14",
+    "sdk": "34"
+  },
+  "user_query": {
+    "status": "ok",
+    "exit_status": 0,
+    "bytes": 2,
+    "truncated": false,
+    "raw": "0\n",
+    "redacted": false
+  },
+  "setting_query": {
+    "status": "ok",
+    "exit_status": 0,
+    "bytes": 84,
+    "truncated": false,
+    "raw": "org.worldfoundry.seahorsegrid/org.worldfoundry.screensaver.SeahorseGridDreamService\n",
+    "redacted": false
+  },
+  "provider_query": {
+    "status": "ok",
+    "exit_status": 0,
+    "bytes": 126,
+    "truncated": false,
+    "raw": "Row: 0 name=screensaver_components, value=org.worldfoundry.seahorsegrid/org.worldfoundry.screensaver.SeahorseGridDreamService\n",
+    "redacted": false
+  },
+  "note": "A provider no-result response does not distinguish an empty cursor from an unavailable cursor."
+}

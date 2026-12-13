@@ -24,7 +24,24 @@ val clocksLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/clocks
 // with no pair gets the neutral screen. scripts/check-screensaver-apk-assets.py and
 // tests/test_loading_art.py read these pairs, so keep them one `"source" to "asset"` per line.
 val clocksLoadingArt = listOf(
+    "docs/diagnostics/clocks-checklist-2026-12-13/cast1-roster-profiles/minute_machine/screenshot.png" to "loading/minute_machine.png",
+    "docs/diagnostics/tide-harbour-panel-after-2026-12-14/20261121T213000.png" to "loading/tide_harbour.png",
+    "docs/plans/2026-11-23-train-loops/concept-mockup.png" to "loading/train_loops.png",
+    "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" to "loading/bamboo_tipper_pond.png",
+    "docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" to "loading/triple_axis_tourbillon.png",
+    "docs/plans/2026-11-21-cuckoo-village/whole-village.png" to "loading/cuckoo_village.png",
+    "docs/plans/2026-11-24-moon-lantern/concept-mockup.png" to "loading/moon_lantern.png",
+    "docs/plans/2026-11-24-metronome-forest/concept-mockup.png" to "loading/metronome_forest.png",
+    "docs/plans/2026-11-24-lighthouse/concept-mockup.png" to "loading/lighthouse.png",
+    "docs/plans/2026-11-23-anamorphic-shards-clock/pc-bars-aligned.png" to "loading/anamorphic_shards.png",
+    "docs/plans/2026-11-23-hour-tree/concept-mockup.png" to "loading/hour_tree.png",
+    "docs/plans/2026-11-24-corolla-gauge/pc-refined-textures.png" to "loading/corolla_gauge.png",
+    "docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png" to "loading/dutch_cuckoo_village.png",
+    "docs/plans/2026-11-24-mirror-haze/concept-mockup.png" to "loading/mirror_haze.png",
+    "docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png" to "loading/globe_sun_ring.png",
+    "docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png" to "loading/lava_lamp.png",
     "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" to "gompa-loading.png",
+    "docs/plans/2026-12-04-lantern-bridge-water-from-dutch-village/after.png" to "loading/lantern_bridge.png",
     "docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png" to "loading/iceland_cuckoo_village.png",
 )
 val copyClocksLoadingArt by tasks.registering(Copy::class) {

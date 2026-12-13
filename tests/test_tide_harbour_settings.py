@@ -30,7 +30,7 @@ tl, _parts, forth = level_modules.load("tide_harbour", "timeline", "parts", "for
 
 Q9 = {"drift": ("Slow", "Off"), "numerals": ("Roman", "Thai", "None"), "gauge": ("On", "Off"), "life": ("On", "Off"),
       "panel": ("On", "Off"), "krathong_mode": ("Festival nights", "Every night"), "krathong_count": tuple(str(i) for i in range(tl.KRATHONG_MAX + 1)),
-      "day_night": ("On", "Off"), "paper_lanterns": ("On", "Off"),
+      "paper_lanterns": ("On", "Off"),
       "paper_count": tuple(str(i) for i in range(tl.PAPER_LANTERN_MAX + 1)),
       "paper_rate": ("Slow", "Normal", "Frequent")}
 MAP = json.loads((ROOT / "wflevels/tide_harbour/actor-map.json").read_text())
@@ -114,15 +114,6 @@ def test_every_value_of_every_field_poses_the_scene_as_the_model_says(vm, field)
         assert (a.poses, a.visible) != (b.poses, b.visible)
 
 
-def test_day_night_aperture_clock_boundaries(vm):
-    v, host, ix, ids = vm
-    cases = [(TODAY, seconds, {"day_night": mode})
-             for seconds in (5 * 3600 + 59 * 60, 6 * 3600, 17 * 3600 + 59 * 60, 18 * 3600)
-             for mode in (0, 1)]
-    _, bad = v.compare(host, ix, ids, cases)
-    assert not bad, bad[:10]
-
-
 def test_festival_launches_gradually_in_the_real_vm(vm):
     v, host, ix, ids = vm
     day = tl.wall_day(dt.date(2026, 11, 24))
@@ -183,6 +174,6 @@ def test_a_settings_object_that_does_not_answer_leaves_the_last_values(vm):
     _r, dsp, rsp, writes = host.frame_at(TODAY, 54150.5, answer=False)
     assert (dsp, rsp) == (0, 0)
     assert host.read(v.ANSWERED_CELL) == 0
-    assert [host.read(c) for c in tl.OPTION_CELLS.values()] == [1, 2, 1, 1, 1, 0, 30, 0]
+    assert [host.read(c) for c in tl.OPTION_CELLS.values()] == [1, 2, 1, 1, 1, 0, 30, 0, 4, 1]
     want = tl.scene(TODAY, 54150.5, last).poses["cs_wide"]
     assert abs(writes[(ix["cs_wide"], ids["X_POS"])] - want.x) < 1e-3

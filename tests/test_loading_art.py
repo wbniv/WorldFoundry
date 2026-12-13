@@ -20,9 +20,19 @@ spec.loader.exec_module(check)
 
 VIEW = ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/GompaLoadingView.java"
 ROSTER = ROOT / "wflevels/clocks-menu.manifest"
-# The size each level's art was checked at under the title and progress panel (its plan's
-# "Loading screen" section). Adding a level's art means adding it here after that check.
-EXPECTED_SIZE = {"iceland_cuckoo_village": (1280, 720)}
+# Checked source sizes for every roster title screen. The view fits each full
+# image under its title and progress panel without cropping it.
+EXPECTED_SIZE = {
+    "minute_machine": (1920, 1080), "tide_harbour": (1280, 720),
+    "train_loops": (1672, 941), "bamboo_tipper_pond": (1672, 941),
+    "triple_axis_tourbillon": (1672, 941), "cuckoo_village": (1672, 941),
+    "moon_lantern": (1672, 941), "metronome_forest": (1752, 897),
+    "lighthouse": (1536, 1024), "anamorphic_shards": (1280, 720),
+    "hour_tree": (1672, 941), "corolla_gauge": (1280, 720),
+    "dutch_cuckoo_village": (1672, 941), "mirror_haze": (1536, 1024),
+    "globe_sun_ring": (1672, 941), "lava_lamp": (1672, 941),
+    "lantern_bridge": (1280, 720), "iceland_cuckoo_village": (1280, 720),
+}
 GOMPA = ("assets/gompa-loading.png", "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png")
 
 
@@ -75,13 +85,10 @@ def test_loading_art_decodes_at_its_size_and_belongs_to_the_roster(level):
     assert decode_png(source.read_bytes()) == EXPECTED_SIZE[level]
 
 
-def test_yule_lads_cove_has_art_and_other_levels_keep_the_neutral_screen():
+def test_every_clock_level_has_its_own_loading_art():
     art = per_level_art()
-    assert "iceland_cuckoo_village" in art
-    without = [level for level in roster_ids() if level not in art and level != "monastery_village"]
-    assert "minute_machine" in without
-    # A level without its asset reaches the FileNotFoundException branch, leaving artwork null:
-    # the view then draws the plain background, panel and bar, not another level's picture.
+    assert set(art) == set(roster_ids()) - {"monastery_village"}
+    assert set(art) == set(EXPECTED_SIZE)
     source = VIEW.read_text()
     assert 'context.getAssets().open(prayerFlags ? "gompa-loading.png" : "loading/" + levelId + ".png")' in source
     assert re.search(r"catch \(java\.io\.FileNotFoundException missing\) \{[^}]*\}\s*artwork = image;", source)

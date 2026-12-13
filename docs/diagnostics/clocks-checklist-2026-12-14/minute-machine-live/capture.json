@@ -1,0 +1,36 @@
+{
+  "engine": "/build/wf-game-dev/src/engine/wf_game",
+  "wall_clock": "2026-12-14T23:59:50+07:00@1",
+  "frames": [
+    {
+      "target_second_after_midnight": 0.1,
+      "before_second": 0.118944,
+      "after_second": 2.518467,
+      "frame": "0.1.png"
+    },
+    {
+      "target_second_after_midnight": 0.4,
+      "before_second": 2.518467,
+      "after_second": 4.799301,
+      "frame": "0.4.png"
+    },
+    {
+      "target_second_after_midnight": 0.9,
+      "before_second": 4.799301,
+      "after_second": 7.511158,
+      "frame": "0.9.png"
+    },
+    {
+      "target_second_after_midnight": 1.6,
+      "before_second": 7.511158,
+      "after_second": 9.813491,
+      "frame": "1.6.png"
+    },
+    {
+      "target_second_after_midnight": 2.0,
+      "before_second": 9.813491,
+      "after_second": 9.813491,
+      "frame": "2.0.png"
+    }
+  ]
+}

@@ -327,8 +327,6 @@ def frame_words(ix: Dict[str, int]) -> List[str]:
           f"  th-opt-gauge th@ 0 = if 1 else 0 then {V['gauge']} th!",
           f"  th-opt-numerals th@ 1 = if 1 else 0 then {V['numerals_thai']} th!",
           f"  th-opt-numerals th@ 0 = if 1 else 0 then {V['numerals_roman']} th!",
-          f"  {get('hr')} 6 >= {get('hr')} 18 < & th-opt-day_night th@ 0 = & if 1 else 0 then {V['dial_day']} th!",
-          f"  {get('hr')} 6 < {get('hr')} 18 >= | th-opt-day_night th@ 0 = & if 1 else 0 then {V['dial_night']} th!",
           f"  {sc('rise')} 1 = th-opt-panel th@ 0 = & if 1 else 0 then {V['arrow_up']} th!",
           f"  {sc('rise')} 1 = 0 = th-opt-panel th@ 0 = & if 1 else 0 then {V['arrow_dn']} th!",
           f"  th-opt-panel th@ 0 = if 1 else 0 then {V['panel']} th! ;"]
@@ -604,10 +602,10 @@ def paper_words(ix: Dict[str, int]) -> List[str]:
         vis = tl.VIS[f"paper_lantern_{i}"]
         out += [f"  {get('t')} 862 th@ / {n(i / tl.PAPER_LANTERN_MAX)} + th-frac 863 th!",
                 f"  {n(tl.PAPER_LANTERN_X[i])} 863 th@ 9 * + {actor} th-x",
-                f"  {n(80.0 - 2.0 * (i % 3))} {actor} th-y",
-                f"  863 th@ 55 * 15 + {actor} th-z",
+                f"  863 th@ .06 / th-c01 90 * {n(-10.0 - 2.0 * (i % 3))} + {actor} th-y",
+                f"  863 th@ .06 / th-c01 70 * 863 th@ .06 - .88 / th-c01 85 * + 55 - {actor} th-z",
                 f"  {get('t')} 18 / {n(i / tl.PAPER_LANTERN_MAX)} + sin-rev .012 * {actor} th-b",
-                f"  {get('alt')} 0 < th-opt-paper_lanterns th@ 0 = & {i} th-opt-paper_count th@ < & 863 th@ .06 > & 863 th@ .94 < & if 1 else 0 then {vis} th!"]
+                f"  {get('alt')} 0 < th-opt-paper_lanterns th@ 0 = & {i} th-opt-paper_count th@ < & if 1 else 0 then {vis} th!"]
     return out + [" ;"]
 
 

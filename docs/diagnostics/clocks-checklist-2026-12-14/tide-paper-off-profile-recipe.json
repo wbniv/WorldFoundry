@@ -1,0 +1,13 @@
+{
+  "app": "clocks",
+  "workflow": "profile",
+  "apk": "/tmp/tide-paper-9e701d.apk",
+  "duration": 60,
+  "warmup": 10,
+  "runs": 1,
+  "intent": {
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "tide_harbour"
+    }
+  }
+}

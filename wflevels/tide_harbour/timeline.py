@@ -290,7 +290,7 @@ ROOM = (-360.0, -80.0, -60.0, 360.0, 140.0, 240.0)    # one room holds everythin
 
 # Visibility mailboxes (global cells the director writes; 1 shows the actor)
 VIS = {"sun": 700, "moon": 701, "birds": 702, "boats": 703, "gauge": 704, "numerals_thai": 705, "numerals_roman": 706,
-       "arrow_up": 707, "arrow_dn": 708, "panel": 709, "dial_day": 710, "dial_night": 711}
+       "arrow_up": 707, "arrow_dn": 708, "panel": 709}
 KRATHONG_MAX = 70     # Will 2026-11-26: "cap the count at about 70" (cast1 at night: 24.58 FPS at 100, 30 FPS breaks near 75-80)
 VIS.update({f"krathong_{i}": 1100 + i for i in range(KRATHONG_MAX)})
 VIS.update({f"paper_lantern_{i}": 1200 + i for i in range(PAPER_LANTERN_MAX)})
@@ -299,10 +299,10 @@ VIS.update({f"paper_lantern_{i}": 1200 + i for i in range(PAPER_LANTERN_MAX)})
 # property@; 0, a field's first choice, is the default.
 SETTINGS_ACTOR = "TideHarbourSettings"
 FIELD_LABELS = {"drift": "Camera drift", "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
-                "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count", "day_night": "Day night indicator",
+                "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count",
                 "paper_lanterns": "Paper lanterns", "paper_count": "Paper lantern count", "paper_rate": "Paper lantern rate"}
-OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696, "day_night": 697,
-                "paper_lanterns": 698, "paper_count": 699, "paper_rate": 712}
+OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696,
+                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699}
 OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "drift": ("Slow", "Off"),
     "numerals": ("Roman", "Thai", "None"),     # Roman is the default (Will, 2026-11-21, reversing Q2)
@@ -311,7 +311,6 @@ OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "panel": ("On", "Off"),         # the river panel: Off hides it and gives the harbour the whole screen
     "krathong_mode": ("Festival nights", "Every night"),
     "krathong_count": tuple(str(i) for i in range(KRATHONG_MAX + 1)),
-    "day_night": ("On", "Off"),
     "paper_lanterns": ("On", "Off"),
     "paper_count": tuple(str(i) for i in range(PAPER_LANTERN_MAX + 1)),
     "paper_rate": ("Slow", "Normal", "Frequent"),
@@ -478,8 +477,14 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
     paper_period = PAPER_LANTERN_PERIODS[opt["paper_rate"]]
     for i in range(PAPER_LANTERN_MAX):
         phase = frac(t / paper_period + i / PAPER_LANTERN_MAX)
-        P[f"paper_lantern_{i}"] = Pose(PAPER_LANTERN_X[i] + 9.0 * phase, 80.0 - 2.0 * (i % 3),
-                                        15.0 + 55.0 * phase, b=0.012 * sin_rev(t / 18.0 + i / PAPER_LANTERN_MAX))
+        launch = c01(phase / 0.06)
+        rise = c01((phase - 0.06) / 0.88)
+        # Recycle only while offscreen: below the near foreground at phase 0,
+        # above the far sky by phase .94. Never hide an actor mid-flight.
+        P[f"paper_lantern_{i}"] = Pose(PAPER_LANTERN_X[i] + 9.0 * phase,
+                                        -10.0 + 90.0 * launch - 2.0 * (i % 3),
+                                        -55.0 + 70.0 * launch + 85.0 * rise,
+                                        b=0.012 * sin_rev(t / 18.0 + i / PAPER_LANTERN_MAX))
     for i, (x, y, ph, hz) in enumerate(GLINTS):
         P[f"glint_{i}"] = Pose(x, y, h + 0.14, sx=max(0.05, sin_rev(hz * t + ph)))
     for i in range(KRATHONG_MAX):
@@ -516,12 +521,10 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
                VIS["boats"]: int(life), VIS["gauge"]: int(opt["gauge"] == 0),
                VIS["numerals_thai"]: int(opt["numerals"] == 1), VIS["numerals_roman"]: int(opt["numerals"] == 0),
                VIS["arrow_up"]: int(reading.rise and opt["panel"] == 0), VIS["arrow_dn"]: int(not reading.rise and opt["panel"] == 0),
-               VIS["panel"]: int(opt["panel"] == 0),
-               VIS["dial_day"]: int(opt["day_night"] == 0 and 6 * 3600 <= sod < 18 * 3600),
-               VIS["dial_night"]: int(opt["day_night"] == 0 and (sod < 6 * 3600 or sod >= 18 * 3600))}
+               VIS["panel"]: int(opt["panel"] == 0)}
     visible.update({VIS[f"krathong_{i}"]: 0 for i in range(KRATHONG_MAX)})
     visible.update({VIS[f"paper_lantern_{i}"]: int(s.alt_deg < 0.0 and opt["paper_lanterns"] == 0
-                                                   and i < opt["paper_count"] and 0.06 < frac(t / paper_period + i / PAPER_LANTERN_MAX) < 0.94)
+                                                   and i < opt["paper_count"])
                     for i in range(PAPER_LANTERN_MAX)})
     return Scene(P, colours, visible, h, q, s)
 

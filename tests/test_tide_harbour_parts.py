@@ -68,6 +68,14 @@ def test_re_coloured_materials_sit_in_the_three_colour_slots():
     assert len(slots) >= 80
 
 
+def test_panel_drum_digits_dim_with_the_fixed_reading_marks():
+    slots = parts.recolour_slots()
+    mask_text = next(entry for entry in slots["panel_band_mask"] if entry[1] == "ptext")
+    for row in (0, 1):
+        for digit in ("h10", "h1", "m10", "t1", "t01"):
+            assert slots[f"panel_drum_{row}_{digit}"] == [mask_text]
+
+
 def test_the_water_bars_overlap_and_never_share_a_plane():
     for k in range(tl.N_BARS - 1):
         lo, hi = parts.bar_mesh(k).bounds()

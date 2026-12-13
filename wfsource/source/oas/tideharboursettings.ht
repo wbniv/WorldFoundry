@@ -23,7 +23,6 @@
 	int32 Aboutthemap;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Riverkrathongs;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Krathongcount;               /* Minumum: 0 Maximum: 70 Default: 30 */
-	int32 Daynightindicator;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Paperlanterns;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Paperlanterncount;               /* Minumum: 0 Maximum: 8 Default: 4 */
 	int32 Paperlanternrate;               /* Minumum: 0 Maximum: 2 Default: 1 */
