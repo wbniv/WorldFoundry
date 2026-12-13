@@ -7,8 +7,8 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 ## The standard
 
 1. **D1: the dial is at least 10 % of picture height** in the held performance view, with high contrast and both hands moving continuously. Measure it with `dial_fraction` in [village_layout_checks.py](village_layout_checks.py) from the plan's front eye; the engine draws every view at 60° vertical.
-2. **D6: the dial says which half of the day it is**, for every reading: 10:08 and 22:08 must look different. Use one of the three layouts in [the table below](#which-half-of-the-day) and prove it with `unambiguous` ([dial_numerals.py](numerals-and-dial/dial_numerals.py)).
-3. **One ring of labels at a time.** A 24-hour dial draws the 00-11 ring before noon and the 12-23 ring after, each in the same twelve places; it never draws both at once.
+2. **D6: every dial carries a day/night (AM/PM) cue, whatever its labels** (Will, 2026‑12‑13: "no one can read runes, so it does need day/night indicator (ALL levels should have am/pm clues)"): 10:08 and 22:08 must look different at a glance. The cue is a sun and moon aperture, a lamp or a star ring that switches at a fixed hour twelve hours apart (06:00 and 18:00), plus a lit face after dusk. Labels never replace it: a 24-hour ring (Arabic `00`–`23` or runes) is an extra clue, not the clue. Prove it with `unambiguous` ([dial_numerals.py](numerals-and-dial/dial_numerals.py)); layouts are in [the table below](#which-half-of-the-day).
+3. **One ring of labels at a time.** A 24-hour dial (Arabic or runes; there is no 24-hour Roman) draws the 00-11 ring before noon and the 12-23 ring after, each in the same twelve places; it never draws both at once.
 4. **Numerals are drawn by script, never by an image generator.** Either as geometry (strokes or segments) or composited onto a generated blank dial ([`compose_numerals`](numerals-and-dial/dial_numerals.py)). Image generators misdraw numerals and lettering.
 5. **Labels fit:** every label stays 4 cm clear of its neighbours, the minute ticks and the hands' boss (`fit`), and reads at the target resolution ([Legibility](#legibility)).
 6. **Hands are a pure function of the clock** (HOWTO T2): minute `(minute + second/60)/60` and hour `((hour mod 12) + minute/60 + second/3600)/12` revolutions from twelve (`hand_revs`). The minute hand is longer and sits in front of the hour hand, so they do not z-fight at 12:00.
@@ -18,24 +18,26 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 
 | Layout | Labels | Cue | Switches at | Used by |
 |---|---|---|---|---|
-| **24-hour Arabic** | `00`-`11` before noon, `12`-`23` after, seven-segment digits | which ring is showing | 00:00 and 12:00 | German village (Classic and Bavaria), Yule Lads' Cove (one of three styles) |
-| **24-hour runes or Roman** | Runes: hour *n* is rune *n* of the Kylver row, 00 the 24th. Roman: XXIV, I ... XI, then XII ... XXIII | which ring is showing | 00:00 and 12:00 | Yule Lads' Cove (Runes the default) |
-| **12-hour Roman plus a night cue** | I-XII, the same all day | a cue that switches at a fixed hour (Marigold Plaza: a **day-night aperture** above VI, sun 06:00 to 18:00, moon 18:00 to 06:00), plus a lit face after dusk | 06:00 and 18:00 | Marigold Plaza (decided, not yet built) |
+| **12-hour Roman I–XII plus the cue** | I-XII, the same all day (the only Roman style: **no 24-hour Roman**, Will 2026‑12‑13) | the **day-night aperture** (Marigold Plaza: above VI, sun 06:00 to 18:00, moon 18:00 to 06:00) plus a lit face after dusk | 06:00 and 18:00 | Marigold Plaza; Yule Lads' Cove's Roman style (to change from XXIV…XXIII) |
+| **24-hour Arabic plus the cue** | `00`-`11` before noon, `12`-`23` after, seven-segment digits | the same aperture cue, plus the ring that is showing as an extra clue | 06:00 and 18:00 (cue); 00:00 and 12:00 (ring) | German village (Classic and Bavaria), Yule Lads' Cove (one of three styles); the aperture cue is **to add** where a level lacks it |
+| **24-hour runes plus the cue** | Runes: hour *n* is rune *n* of the Kylver row, 00 the 24th; **no one can read them**, so the ring tells a reader nothing | the same aperture cue (required, not optional) | 06:00 and 18:00 (cue); 00:00 and 12:00 (ring) | Yule Lads' Cove (Runes the default); the cue is **to add** |
 
 ```mermaid
 flowchart LR
     C["local clock<br/>hour"] --> Q{"24-hour dial?"}
-    Q -->|yes| R["ring_cells:<br/>hour < 12 shows the early ring,<br/>else the late ring,<br/>in the Numerals style only"]
-    Q -->|"no: Roman I-XII"| A["aperture: sun 06:00-17:59,<br/>moon 18:00-05:59"]
+    Q -->|"yes: Arabic or runes"| R["ring_cells:<br/>hour < 12 shows the early ring,<br/>else the late ring,<br/>in the Numerals style only"]
+    Q -->|"no: Roman I-XII"| L["the one ring I-XII"]
+    C --> A["aperture (every dial): sun 06:00-17:59,<br/>moon 18:00-05:59"]
     A --> F["face_lit: 17:30-06:30<br/>(readability, not the cue)"]
     R --> V["visibility cells"]
+    L --> V
     A --> V
     F --> V
 ```
 
 **A lit face alone is not a cue.** A face lit from dusk to dawn (17:30 to 06:30) is lit at both 06:00 and 18:00, so readings between 05:30 and 06:30 and between 17:30 and 18:30 look the same; `unambiguous` fails for it. The cue must switch at a fixed hour twelve hours apart (06:00 and 18:00 for an aperture, 00:00 and 12:00 for a ring). A sun and moon disc, a star ring or a lamp all qualify if they switch that way; the plan says which.
 
-**A 24-hour Roman dial needs no night cue**, because its late ring differs from its early one; the cue is only for a 12-hour I-XII dial. [The HOWTO's D6](../cuckoo-clock-village.md#dial-and-camera) does not yet list this third option.
+**Every dial needs the cue.** A 24-hour ring tells a reader nothing unless the reader can read its labels (runes cannot be read; a Roman XXIV is read by few), so the 24-hour styles carry the same aperture cue as the 12-hour Roman dial. There is no 24-hour Roman style any more: Roman is I–XII only (Will, 2026‑12‑13). [The HOWTO's D6](../cuckoo-clock-village.md#dial-and-camera) says the same.
 
 ## Labels and styles
 
@@ -45,7 +47,7 @@ The [worked example](numerals-and-dial/example_dial.py), drawn from the module's
 
 - **Arabic, seven-segment.** Each digit is half its height wide, segments 0.14 of the height thick, upright and unmirrored even on a reversed dial (`seven_segment_boxes`). Seven-segment `0` and `8`, and `1` and `7`, are the pairs most easily confused at small sizes.
 - **Runes.** No historic system numbered clock hours in runes, so this is a **design choice**, not a custom: the Elder Futhark's 24 runes in the Kylver stone's order, counted as runic calendars count (rune *n* is the number *n*), hour *n* the *n*-th rune for 01 to 23 and 00 the 24th (ᛟ), as Roman writes midnight XXIV. It is the only candidate found with 24 distinct glyphs in an attested order; it predates Iceland's settlement, which a plan must say. Its sources (Wikipedia's Elder Futhark, Runic calendar and Pentadic numerals articles) were read for the Yule Lads' Cove plan; a source on Icelandic *fingrarím* could not be loaded, so whether it wrote numbers in runes is **unverified**.
-- **Roman.** Subtractive (IV, IX, XIV, XIX); no serifs (a serif closes the gap between neighbouring I's at dial size); V and X a little condensed, so XVIII fits beside XVII at the foot of the dial. Clock faces often write IIII; the villages so far use IV.
+- **Roman: I–XII only,** with the cue (no XXIV, no XIII…XXIII). Subtractive (IV, IX); no serifs (a serif closes the gap between neighbouring I's at dial size); V and X a little condensed, so XVIII fits beside XVII at the foot of the dial. Clock faces often write IIII; the villages so far use IV.
 - **Strokes, no font.** Runes and Roman letters are flat straight strokes, two triangles each (`strokes`, `quad`); no font or text texture is embedded. A front-only dial needs only a front face per stroke.
 - **Reversed dials** (the German village's Bavaria mode): labels run anti-clockwise with 12 still at the top, the digits upright, and both hands turn anti-clockwise (`position_angle(i, reverse=True)`, `hand_revs(..., sign=-1)`).
 
