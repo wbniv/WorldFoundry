@@ -261,52 +261,52 @@
  },
  "contrast": [
   {
-   "bg": "#f1c397",
-   "fg": "#453943",
-   "pair": "dial ink (plum) on dial cream",
-   "ratio": 6.77,
+   "bg": "#facaa1",
+   "fg": "#411f16",
+   "pair": "dial ink (deep brown) on dial cream",
+   "ratio": 9.79,
    "use": "the Roman and Arabic numerals"
   },
   {
-   "bg": "#f1c397",
-   "fg": "#6f3228",
+   "bg": "#facaa1",
+   "fg": "#643633",
    "pair": "hands (oxblood) on dial cream",
-   "ratio": 6.01,
+   "ratio": 6.63,
    "use": "the hour and minute hands"
   },
   {
    "bg": "#1a0805",
-   "fg": "#f29a1d",
-   "pair": "candle gold on the deepest dusk tone",
-   "ratio": 8.71,
+   "fg": "#eb8739",
+   "pair": "candle gold (marigold) on ink brown",
+   "ratio": 7.45,
    "use": "lit windows and candles at night"
   },
   {
    "bg": "#1a0805",
-   "fg": "#f1c397",
-   "pair": "cream on the deepest dusk tone",
-   "ratio": 12.02,
+   "fg": "#facaa1",
+   "pair": "cream on ink brown",
+   "ratio": 12.98,
    "use": "the lit dial face at night"
   },
   {
-   "bg": "#f1c397",
-   "fg": "#635a94",
+   "bg": "#facaa1",
+   "fg": "#7058c4",
    "pair": "violet on cream",
-   "ratio": 3.8,
+   "ratio": 3.61,
    "use": "papel picado cut-outs on cream plaster"
   },
   {
-   "bg": "#635a94",
-   "fg": "#f29a1d",
+   "bg": "#7058c4",
+   "fg": "#eb8739",
    "pair": "marigold on violet",
-   "ratio": 2.75,
+   "ratio": 2.08,
    "use": "marigold mounds against the dusk sky"
   },
   {
-   "bg": "#a44834",
-   "fg": "#3aa0c8",
-   "pair": "turquoise on terracotta",
-   "ratio": 1.98,
+   "bg": "#9a4532",
+   "fg": "#82a0a4",
+   "pair": "dusk blue on terracotta",
+   "ratio": 2.3,
    "use": "door and shutter accents on plaster"
   }
  ],
@@ -394,7 +394,7 @@
     34.00978562362257
    ],
    "name": "terracotta",
-   "plan_distance": 0.0219,
+   "plan_distance": 0.0,
    "rgb": [
     154,
     69,
@@ -409,8 +409,8 @@
     0.11348797587819207,
     32.52835459414186
    ],
-   "name": "mid coral",
-   "plan_distance": 0.0877,
+   "name": "coral",
+   "plan_distance": 0.0,
    "rgb": [
     191,
     105,
@@ -426,7 +426,7 @@
     24.815631530536017
    ],
    "name": "oxblood",
-   "plan_distance": 0.0253,
+   "plan_distance": 0.0,
    "rgb": [
     100,
     54,
@@ -442,7 +442,7 @@
     34.457012189018506
    ],
    "name": "deep brown",
-   "plan_distance": 0.0914,
+   "plan_distance": 0.0,
    "rgb": [
     65,
     31,
@@ -457,8 +457,8 @@
     0.1514103510831312,
     54.722315442061735
    ],
-   "name": "coral",
-   "plan_distance": 0.0414,
+   "name": "marigold",
+   "plan_distance": 0.0,
    "rgb": [
     235,
     135,
@@ -474,7 +474,7 @@
     62.03831606613701
    ],
    "name": "cream",
-   "plan_distance": 0.0244,
+   "plan_distance": 0.0,
    "rgb": [
     250,
     202,
@@ -490,7 +490,7 @@
     34.114645132035555
    ],
    "name": "sand",
-   "plan_distance": 0.0312,
+   "plan_distance": 0.0,
    "rgb": [
     223,
     157,
@@ -506,7 +506,7 @@
     349.1990661616082
    ],
    "name": "mauve",
-   "plan_distance": 0.0523,
+   "plan_distance": 0.0,
    "rgb": [
     118,
     101,
@@ -521,8 +521,8 @@
     0.13819376362028707,
     326.26283314349496
    ],
-   "name": "mid magenta",
-   "plan_distance": 0.1285,
+   "name": "magenta",
+   "plan_distance": 0.0,
    "rgb": [
     185,
     110,
@@ -537,8 +537,8 @@
     0.16107471287757602,
     290.1516938247776
    ],
-   "name": "mid violet",
-   "plan_distance": 0.0801,
+   "name": "violet",
+   "plan_distance": 0.0,
    "rgb": [
     112,
     88,
@@ -553,8 +553,8 @@
     0.035026288207819306,
     33.91064968489561
    ],
-   "name": "deep brown",
-   "plan_distance": 0.1986,
+   "name": "ink brown",
+   "plan_distance": 0.0071,
    "rgb": [
     26,
     8,
@@ -569,8 +569,8 @@
     0.03359857876822264,
     205.81253798620176
    ],
-   "name": "light blue",
-   "plan_distance": 0.0814,
+   "name": "dusk blue",
+   "plan_distance": 0.0,
    "rgb": [
     130,
     160,

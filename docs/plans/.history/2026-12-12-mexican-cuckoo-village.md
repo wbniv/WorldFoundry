@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/de36c1e4f) | Marigold Plaza: the hillside east of the square is the layout of record (leftover from an earlier session) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/6483a354f) | Water module: Lantern Bridge, the Dutch village and Gompa build their water with it |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3c07ed421) | Marigold Plaza plan: Numerals setting, Codex scope, screensaver checklists; TODO: park Advent yaw switch, texture sources Done |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3f813c3e0) | Cloth module: Gompa's flags.py and flagtex.py call it; the VM host records fin-deform |
@@ -27,6 +28,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+de36c1e4f	author	Will Norris
+de36c1e4f	added	12
+de36c1e4f	deleted	12
+de36c1e4f	files	1
+de36c1e4f	body	Left behind uncommitted on 2026-12-12 (about 15:37, layout_data.py) by an earlier session\nand found with no live session in the repo. It is the decided layout (open question 13: the\nhillside east of the square, lookout over the square) that the Phase 1 grey-box (6c3c31df1)\nimports, but layout_data.py, layout.json, scene3d.js and the bundle's drawings and 3D pages\nwere never committed. `layout_data.py` prints "layout holds together"; the pages were\nre-rendered with task village:mockups.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 6483a354f	author	Will Norris
 6483a354f	added	1
 6483a354f	deleted	1

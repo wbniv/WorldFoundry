@@ -12,16 +12,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3] / 'docs/howto/cuckoo-clock-village/palette-study'))
 import palette_study  # noqa: E402
 
-NAMED = {'terracotta': '#a44834', 'oxblood': '#6f3228', 'cream': '#f1c397', 'coral': '#e18058', 'sand': '#d99b76',
-         'violet': '#635a94', 'mauve': '#895d7e', 'plum': '#453943', 'marigold': '#f29a1d', 'magenta': '#c2337a',
-         'turquoise': '#3aa0c8'}
-PAIRS = [('dial ink (plum) on dial cream', '#453943', '#f1c397', 'the Roman and Arabic numerals'),
-         ('hands (oxblood) on dial cream', '#6f3228', '#f1c397', 'the hour and minute hands'),
-         ('candle gold on the deepest dusk tone', '#f29a1d', '#1a0805', 'lit windows and candles at night'),
-         ('cream on the deepest dusk tone', '#f1c397', '#1a0805', 'the lit dial face at night'),
-         ('violet on cream', '#635a94', '#f1c397', 'papel picado cut-outs on cream plaster'),
-         ('marigold on violet', '#f29a1d', '#635a94', 'marigold mounds against the dusk sky'),
-         ('turquoise on terracotta', '#3aa0c8', '#a44834', 'door and shutter accents on plaster')]
+# The painting's own colours, measured by the study (palette.json); the plan's earlier guesses (marigold #f29a1d,
+# magenta #c2337a, turquoise #3aa0c8, plum #453943) were replaced by these on 2026-12-13 (Will: "use measured colors").
+NAMED = {'terracotta': '#9a4532', 'coral': '#bf6958', 'oxblood': '#643633', 'deep brown': '#411f16',
+         'marigold': '#eb8739', 'cream': '#facaa1', 'sand': '#df9d8d', 'mauve': '#76656c', 'magenta': '#b96eba',
+         'violet': '#7058c4', 'ink brown': '#1a0805', 'dusk blue': '#82a0a4'}
+PAIRS = [('dial ink (deep brown) on dial cream', '#411f16', '#facaa1', 'the Roman and Arabic numerals'),
+         ('hands (oxblood) on dial cream', '#643633', '#facaa1', 'the hour and minute hands'),
+         ('candle gold (marigold) on ink brown', '#eb8739', '#1a0805', 'lit windows and candles at night'),
+         ('cream on ink brown', '#facaa1', '#1a0805', 'the lit dial face at night'),
+         ('violet on cream', '#7058c4', '#facaa1', 'papel picado cut-outs on cream plaster'),
+         ('marigold on violet', '#eb8739', '#7058c4', 'marigold mounds against the dusk sky'),
+         ('dusk blue on terracotta', '#82a0a4', '#9a4532', 'door and shutter accents on plaster')]
 
 if __name__ == '__main__':
     args = ['--art', str(HERE.parent / 'concept-painting.png'), '--out', str(HERE),
