@@ -1,12 +1,13 @@
 # Yule Lads' Cove: an Icelandic cuckoo clock village
 
-**Status: design plan, 2026‑12‑02, revised 2026‑12‑09 (layout, Houses setting and mockups added); **design approved by Will 2026‑12‑09 ("taking your recommendations"); the grey-box and clock-first work is next. Nothing is built.** **Update 2026‑12‑09: build gates 2 and 3 are done** (grey-box level, `timeline.py`, zForth director and real-VM test, real-engine captures): [wflevels/iceland_cuckoo_village/](../../wflevels/iceland_cuckoo_village/README.md) and the Grey-box verification section at the end. **Phase 4 (dressing) done 2026‑12‑09** on the desktop: the cast at 1.5×, a procedural skydome, the dressed village, and the Dressing verification section at the end. **Phase 5 (settings) done 2026‑12‑10**: the `IcelandVillageSettings` holder; see the Settings verification section at the end. No sound yet. Phase 6 (packaging, devices) is not started. Working name. Idea 13 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), following the [village HOWTO](../howto/cuckoo-clock-village.md). This is a year-round clockwork story, not a reconstruction of a particular place or season. Concept art and the layout drawings, Houses drawing and settings form are below; the layout numbers are in [layout_data.py](2026-12-02-icelandic-cuckoo-village/layout_data.py) and pass the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py).
+**Status: built and packaged; farmstead revision in progress (2026‑12‑13).** The current level, settings and existing Cast1 evidence are documented in the [level README](../../wflevels/iceland_cuckoo_village/README.md) and [checklist audit](../investigations/2026-12-12-yule-lads-cove-checklist-audit.md). The new farmstead layout and camera checks are below; the earlier drawings and dated verification sections are historical. The scene is a whimsical Icelandic setting, not a reconstruction of one specific farm. No sound is implemented.
+
 
 ## The idea
 
-A row of grass-roofed turf houses nestles into a black basalt headland above a sheltered Atlantic cove. A large clock sits in the timber gable of the central farmhouse. Thirteen little bays follow the curve of the hillside, each with a Yule Lad and his unmistakable prop. At the hour they emerge in a procession along the front of the houses, each acting out his own bit of mischief. A puffin pops from a grassy burrow beside the dial and bobs the hour. Warm windows, grass, sea and a distant volcanic ridge make the little stage inviting even at night.
+Small clusters of grass-roofed turf farm buildings nestle into a black basalt headland above a sheltered Atlantic cove. A large clock sits in the timber gable of the central farmhouse. Thirteen little bays follow the curve of the hillside, each with a Yule Lad and his unmistakable prop. At the hour they emerge in a procession along the front of the houses, each acting out his own bit of mischief. A puffin pops from a grassy burrow beside the dial and bobs the hour. Warm windows, grass, sea and a distant volcanic ridge make the little stage inviting even at night.
 
-The Yule Lads traditionally arrive one at a time from 12 to 24 December and leave in turn through 6 January; their names and habits come from Icelandic folklore ([Visit Iceland](https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/)). Puffins normally nest ashore in summer and spend winter at sea ([Visit Iceland](https://www.visiticeland.com/article/meet-the-peculiar-puffins-in-iceland/)). Here **all thirteen and the clockwork puffin appear every day**, deliberately bringing the two seasons together. Do not present the scene as a natural winter colony. No date-dependent arrivals are required.
+The Yule Lads traditionally arrive one at a time from 12 to 24 December and leave in turn through 6 January; their names and habits come from Icelandic folklore ([Visit Iceland](https://www.visiticeland.com/article/meet-the-icelandic-yule-troll-family/)). Puffins normally nest ashore in summer and spend winter at sea ([Visit Iceland](https://www.visiticeland.com/article/meet-the-peculiar-puffins-in-iceland/)). Here **all thirteen and the clockwork puffin appear every day**, deliberately bringing the two seasons together. Do not present the scene as a natural winter colony. The lads appear year-round; the separate seasonal shoe appears on 11–24 December when Seasonal events is enabled.
 
 ## Visual target
 
@@ -19,6 +20,26 @@ The Yule Lads traditionally arrive one at a time from 12 to 24 December and leav
 These are generated concept art, not engine captures or construction drawings. They explore the materials and atmosphere; the exact count, individual props, bay layout, puffin position and sightlines follow the design below. The night picture's stacked bays are an alternative composition, not the specified single curved row.
 
 ## Shape and camera
+
+### Current farmsteads and camera checks — 2026‑12‑13
+
+Each three-gabled farm now reads as a connected group of rooms, with unequal roof heights and staggered fronts; interiors and connecting passages are not modeled. A few nearby huts are offset and turned to break up the continuous row. This follows the idea of Icelandic turf farm complexes such as [Glaumbær](https://traveliceland.is/places/glaumbaer), where connected rooms form a farmstead, and clusters of outbuildings such as [Hjarðarhagi](https://visitegilsstadir.is/en/things-to-see/turf-house-in-hjardarhagi/). The scene remains a stylized village, not a surveyed reconstruction. The Houses slider still adds or removes the 24 sites in a stable order; the default is 13.
+
+The houses and rear cliff are set back 2 m; the shoreline fish racks keep their previous sightlines. The relocated eleventh hut is in front of the cliff, and the waterfall and upper stream follow the cliff. The eastern camera stop was raised to clear the changed houses.
+
+![Current overhead and front-camera wireframes, including farm sites, chimneys and camera route](2026-12-02-icelandic-cuckoo-village/current-farmsteads-wireframe.png)
+
+The [wireframe generator](2026-12-02-icelandic-cuckoo-village/build_current_wireframes.py) reads the current level geometry and camera path. The overhead outlines are site footprints; solid outlines are the first 13 sites, dashed outlines are the additional sites. The front wireframe shows hidden edges, so it does not prove visual visibility. The earlier overhead and elevation drawings below retain the original plan numbers and are historical.
+
+![Six desktop camera views around one journey](2026-12-02-icelandic-cuckoo-village/current-camera-contact.png)
+
+| Check | Current result | Limit |
+|---|---|---|
+| Journey clearance | **Pass:** 1.25 m minimum eye clearance and 15,939 near-plane samples clear, with all 24 house sites included. | This checks collision and clipping, not visual composition or animation smoothness. |
+| Front sightlines | **Pass:** the dial, hatch, puffin, 13 lads and 13 procession marks are visible at the tested front position. | Individual smoke sources and all other decorative details are not covered by this gate. |
+| Real-engine camera views | Six frozen-time desktop captures around the Journey matched the reference camera and checked actor positions; the [individual frames](2026-12-02-icelandic-cuckoo-village/farmstead-camera-checks/) are available. | Stills do not verify movement in time or viewing on Cast1. Review the over-roof and waterfall views in motion. |
+
+These results are for the revised desktop build, not a claim that this version has been deployed or reviewed on a TV. The following drawings describe the earlier proposal.
 
 Proposed footprint **48 × 36 units**, larger than the German village's 38 × 24, with a ridge and cliff 9 units high from y = 17 at the back. Thirteen bays, cut into a turf bank, form a shallow arc (a bowl whose ends come toward the camera) behind a broad procession lane with thirteen fixed marks, one in front of each bay. The central gable rises over them; the puffin burrow sits just below and to the right of its dial. A black basalt beach, jetty and boat fill the foreground, with a stream and waterfall at the right end and the grassy puffin headland at the left.
 

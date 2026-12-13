@@ -172,10 +172,15 @@ HEADLAND = P.HEADLAND
 HOUSES = list(P.HOUSES)
 # Move the eleventh hut clear of the clock's front-view silhouette so its
 # chimney and drifting smoke have a visible source.
-HOUSES[10] = (8.0, 17.0) + tuple(HOUSES[10][2:])
+HOUSES[10] = (16.0, 15.0) + tuple(HOUSES[10][2:])
 HOUSES[18] = (-17.5, -11.3) + tuple(HOUSES[18][2:])
 HOUSES[19] = (16.0, -10.9) + tuple(HOUSES[19][2:])
 HOUSES[22] = (11.6, -10.3) + tuple(HOUSES[22][2:])
+# Stagger and turn a few outbuildings around the farmsteads rather than
+# presenting every gable on one regular frontage.
+for _i, (_dx, _dy, _da) in {4: (1.0, -.7, 16), 6: (.5, 1.0, -16), 7: (-.8, .5, 14)}.items():
+    _x, _y, _w, _d, _h, _a, _kind = HOUSES[_i]
+    HOUSES[_i] = (_x + _dx, _y + _dy, _w, _d, _h, _a + _da, _kind)
 # Shoreline fish racks are not houses; keep their verified sightlines across the procession.
 HOUSES = [(x, y + (0.0 if kind == 'shed' else VILLAGE_SETBACK), w, d, h, yaw, kind)
           for x, y, w, d, h, yaw, kind in HOUSES]

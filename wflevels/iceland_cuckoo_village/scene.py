@@ -431,16 +431,21 @@ def house(m, lit, w, d, h, kind, index):
     hw, hd = w / 2, d / 2
     if kind == 'farm':
         part = w / 3
+        # A turf farm is a group of connected rooms, not three copies of the
+        # same house: stagger their entrances and vary the roof heights.
+        fronts = ((.48, 0.0, .24), (.24, 0.0, .48))[index % 2]
+        heights = ((.82, 1.0, .91), (.91, 1.0, .82))[index % 2]
         for i in range(3):
             xa = -hw + part * i
             mid = xa + part / 2
-            gable_prism(m, xa + 0.05, xa + part - 0.05, -hd, hd, h * 0.55, h, 'tar' if i != 1 else 'gable')
-            roof(m, xa + 0.05, xa + part - 0.05, -hd, hd, h * 0.55, h, 'turf', over=0.15, thick=0.25)
+            front, room_h = -hd + fronts[i], h * heights[i]
+            gable_prism(m, xa + 0.05, xa + part - 0.05, front, hd, room_h * 0.55, room_h, 'tar' if i != 1 else 'gable')
+            roof(m, xa + 0.05, xa + part - 0.05, front, hd, room_h * 0.55, room_h, 'turf', over=0.15, thick=0.25)
             for sx in (-1, 1):                                 # white bargeboards up the gable
-                bar(m, (mid + sx * (part / 2 - 0.05), -hd - 0.06, h * 0.55), (mid, -hd - 0.06, h + 0.05), 0.08, 'white')
+                bar(m, (mid + sx * (part / 2 - 0.05), front - 0.06, room_h * 0.55), (mid, front - 0.06, room_h + 0.05), 0.08, 'white')
             if i == 1:
-                box(m, mid - 0.3, -hd - 0.04, 0.0, mid + 0.3, -hd + 0.01, h * 0.42, 'timber')   # the door
-            window(m, lit, mid, h * 0.58, 0.42, 0.36, -hd)
+                box(m, mid - 0.3, front - 0.04, 0.0, mid + 0.3, front + 0.01, h * 0.42, 'timber')   # the door
+            window(m, lit, mid, room_h * 0.58, 0.42, 0.36, front)
         box(m, -hw - 0.3, -hd + 0.3, 0.0, hw + 0.3, hd + 0.3, h * 0.42, 'turf')   # the turf walls
         chimney(m, 0.0, d * 0.2, h * 0.7, h + 0.55)
     elif kind == 'church':

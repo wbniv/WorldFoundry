@@ -135,11 +135,14 @@ first engine capture, and the HOWTO's layout checks still pass on the level's ho
 5. **House sites 19, 20 and 23** (fish sheds): on the front view's sightlines to marks 1, 2, 12 and 13 once Houses
    passed 18; moved seaward onto the beach, below those sightlines.
 6. **Smoke sources in the front view:** four houses obscured by the bay bank are raised 2 m with foundations extending
-   into the ground. The eleventh hut moves to (8, 17) and is raised 0.5 m so the clock does not hide its smoke source.
+   into the ground. The eleventh hut moves to (16, 15) before the setback and is raised 0.5 m so the clock does not hide its smoke source.
    [Before and after captures](../../docs/diagnostics/yule-smoke-house-count-2026-12-13/).
 7. **Setback:** the houses, church, cliff and peaks move 2 m back from the procession. Shoreline fish racks retain
    their locations to keep the performers' marks visible. The waterfall and upper stream follow the cliff; the Journey
    rises above the eastern houses. [Front view](../../docs/diagnostics/yule-village-setback-2026-12-13/10-08-04-still.png).
+8. **Farmsteads:** each farm's three connected gables now have staggered fronts and different roof heights, and three
+   outbuildings are offset and turned for a less uniform arrangement. The relocated eleventh hut is at (16, 17) after
+   the setback, clear of the cliff. [Current wireframes and camera checks](../../docs/plans/2026-12-02-icelandic-cuckoo-village.md).
 
 The Journey's keyframes gained look points and in-between stops (over the western terraces, along the ridge's foot,
 past the stream's mouth, seaward of the sheds) for the clearance gate. The dial and lit windows use the prelit
