@@ -115,7 +115,7 @@ def ground(s):
     box(r, L.ROOM[0] + 1, L.RIDGE_Y, -0.5, L.ROOM[3] - 1, L.ROOM[4] - 1, L.RIDGE_H, 'cliff')
     for cx, w, h in ((-18.0, 14.0, 13.5), (-2.0, 18.0, 15.0), (16.0, 16.0, 13.0)):
         r.prism_xz([(cx - w / 2, L.RIDGE_H - 0.1), (cx + w / 2, L.RIDGE_H - 0.1), (cx + w * 0.1, h), (cx - w * 0.15, h)],
-                   23.0, 26.5, 'ridge')
+                   23.0 + L.VILLAGE_SETBACK, 26.5 + L.VILLAGE_SETBACK, 'ridge')
     # basalt columns stand along the cliff's foot (hexagonal, of varied heights), leaving the waterfall clear
     x = L.ROOM[0] + 1.5
     k = 0

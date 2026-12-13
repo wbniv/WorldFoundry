@@ -155,11 +155,12 @@ SEA = P.SEA
 JETTY = P.JETTY
 JETTY_Z = 0.35
 BOAT = P.BOAT
-RIDGE_Y, RIDGE_H = P.RIDGE_Y, P.RIDGE_H
-FALL = P.FALL
+VILLAGE_SETBACK = 2.0  # move the houses and back cliff away from the clock and procession
+RIDGE_Y, RIDGE_H = P.RIDGE_Y + VILLAGE_SETBACK, P.RIDGE_H
+FALL = {**P.FALL, 'y': P.FALL['y'] + VILLAGE_SETBACK}
 # GREY-BOX: the plan's stream ran down x = 18.6 to 19.6 across bay 13's doorstep and mark (19.2, -4.07); it now runs
 # east of the bank's end, clear of bay 13 and its walk.
-STREAM = [(20.2, 16.8), (19.6, 9.0), (20.0, 5.5), (21.8, 2.0), (22.2, -2.0), (21.9, -6.0), (21.2, -9.0)]
+STREAM = [(20.2, 16.8 + VILLAGE_SETBACK), (19.6, 9.0), (20.0, 5.5), (21.8, 2.0), (22.2, -2.0), (21.9, -6.0), (21.2, -9.0)]
 # GREY-BOX: the plan's puffin ledge (-19, -4) sat on mark 1; the mechanical puffins' rock now stands on the beach at
 # the headland's tip, out of every walk.
 LEDGE = (-21.0, -10.2)
@@ -175,6 +176,9 @@ HOUSES[10] = (8.0, 17.0) + tuple(HOUSES[10][2:])
 HOUSES[18] = (-17.5, -11.3) + tuple(HOUSES[18][2:])
 HOUSES[19] = (16.0, -10.9) + tuple(HOUSES[19][2:])
 HOUSES[22] = (11.6, -10.3) + tuple(HOUSES[22][2:])
+# Shoreline fish racks are not houses; keep their verified sightlines across the procession.
+HOUSES = [(x, y + (0.0 if kind == 'shed' else VILLAGE_SETBACK), w, d, h, yaw, kind)
+          for x, y, w, d, h, yaw, kind in HOUSES]
 DEFAULT_HOUSES = P.DEFAULT_HOUSES
 MAX_HOUSES = len(HOUSES)
 
@@ -228,7 +232,7 @@ JOURNEY = [
     (-19.5, 7.6, 16.0, -6.0, 5.0, 4.0),         # rise above the western terraces
     (-4.0, 16.0, 20.0, 0.0, 0.0, 4.0),           # look over the farmhouse and roofs toward the cove
     (11.0, 15.6, 19.0, 16.0, 4.0, 5.0),          # descend toward the waterfall
-    (18.6, 3.0, 6.6, 20.2, 16.0, 4.5),          # past the waterfall (plan stop 4)
+    (18.6, 3.0, 10.0, 20.2, 18.0, 4.5),         # past the waterfall, above the set-back houses
     (20.5, -9.0, 4.4, 10.0, -12.0, 0.8),        # down past the stream's mouth
     (15.5, -16.0, 2.4, 6.0, -10.0, 0.8),        # out over the water, seaward of the sheds
     (8.0, -15.2, 1.8, -2.0, -11.0, 1.2),        # low along the cove and jetty (plan stop 5)

@@ -137,6 +137,9 @@ first engine capture, and the HOWTO's layout checks still pass on the level's ho
 6. **Smoke sources in the front view:** four houses obscured by the bay bank are raised 2 m with foundations extending
    into the ground. The eleventh hut moves to (8, 17) and is raised 0.5 m so the clock does not hide its smoke source.
    [Before and after captures](../../docs/diagnostics/yule-smoke-house-count-2026-12-13/).
+7. **Setback:** the houses, church, cliff and peaks move 2 m back from the procession. Shoreline fish racks retain
+   their locations to keep the performers' marks visible. The waterfall and upper stream follow the cliff; the Journey
+   rises above the eastern houses. [Front view](../../docs/diagnostics/yule-village-setback-2026-12-13/10-08-04-still.png).
 
 The Journey's keyframes gained look points and in-between stops (over the western terraces, along the ridge's foot,
 past the stream's mouth, seaward of the sheds) for the clearance gate. The dial and lit windows use the prelit
