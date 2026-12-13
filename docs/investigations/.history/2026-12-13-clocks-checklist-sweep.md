@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/ca8010f74) | Add nighttime paper lanterns to Tide Harbour |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a46b15c01) | Compare Tourbillon live settings at fixed camera |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/3159dd73c) | Record Clocks roster FPS and saved Dream choice checks |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8fb5a4087) | Sweep Clocks checklist and fix saved FPS setting |
 
 <!--history-meta v1
+ca8010f74	author	Will Norris
+ca8010f74	added	10
+ca8010f74	deleted	6
+ca8010f74	files	1
 a46b15c01	author	Will Norris
 a46b15c01	added	3
 a46b15c01	deleted	1
