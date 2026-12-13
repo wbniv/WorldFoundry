@@ -8,6 +8,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 
 1. **Smoke and steam are translucent and light.** A puff is a few spheres or two crossed cards on a material with `wf_opacity` below 1 (0.45 to 0.82 shipped), lighter than the sky behind it at night; it is lit (not prelit) unless it must glow.
 2. **Smoke moves as a function of the clock**, a whole actor at a time: it sways, or it rises, drifts, grows and fades over a period that divides the hour. It shows only with its house (the Houses count) and only at the hours a fire burns, and has a live On/Off setting.
+   Align the smoke's starting point with the actual chimney opening in world space, including house rotation and roof height. Check the lowest visible geometry as well as the actor pivot, and review a close-up over a complete animation cycle. A rising puff may drift away after emission; that is a visual choice, not an alignment error.
 3. **A cloud sea is translucent layers over a deeper floor, never an opaque disc.** Two or more mist discs below 1 opacity, through which the cliff fades, over an opaque floor that ends the view. An opaque sea may remain as a setting's option, not as the default.
 4. **One translucent face where the thing has one.** A pane of glass, a shade or a sheet is one double-sided face, not two faces or a thin box; layers add up (two at 0.32 read as 0.54).
 5. **No two differently coloured faces share a plane where they overlap**, in any opaque model; **no flat layer lies less than 3 cm over another** it overlaps, across models. Both are checked by test, not by eye.
@@ -65,7 +66,7 @@ Two shipped forms; pick by the camera's distance and the look:
 
 | | Yule Lads' Cove: puff column | Cloudgate Gompa: crossed cards |
 |---|---|---|
-| Mesh | 3 spheres (7 segments × 5 rings) at heights 0.35, 0.95, 1.7 m, radii 0.24, 0.36, 0.46 m, leaning 0.12 m a metre downwind ([`puff_column`](smoke-and-translucency/translucency.py)) | 2 crossed vertical cards 1.6 × 2.2 m ([`crossed_cards`](smoke-and-translucency/translucency.py)) |
+| Mesh | 3 spheres (7 segments × 5 rings) at heights 0.24, 0.95, 1.7 m, radii 0.24, 0.36, 0.46 m, leaning 0.12 m a metre downwind; the first meets the chimney top ([`puff_column`](smoke-and-translucency/translucency.py)) | 2 crossed vertical cards 1.6 × 2.2 m ([`crossed_cards`](smoke-and-translucency/translucency.py)) |
 | Material | Own material `wf_opacity` **0.45**, lit, colour (226, 228, 230) | 128-pixel smoke texture, `wf_alpha_cutout`, `wf_opacity` **0.82**, double-sided |
 | Motion | Tilts about the chimney: a = 0.035 rev × sin(t / 6 + 0.29 i), b = 0.03 rev × cos(t / 4 + 0.13 i) ([`smoke_sway`](smoke-and-translucency/translucency.py)) | Every 9 s (phase 0.31 i): drifts 1.6 m, rises 2.4 m, scales 0.5 to 1.7, opacity 0.75 × ease-in over the first fifth × ease-out over the last 45 % by mailbox 3051 ([`smoke_pose`](smoke-and-translucency/translucency.py)) |
 | Shown | With its house (the house's cell) | Mornings 05:00 to 10:00 and evenings 16:00 to 22:00, when its house is present and **Chimney smoke** is On ([`smoky`](smoke-and-translucency/translucency.py)) |

@@ -48,7 +48,7 @@ def effective_opacity(alpha: float, layers: int = 2) -> float:
 
 
 # ---- chimney smoke --------------------------------------------------------------------------------------------------
-PUFFS = ((0.35, 0.24), (0.95, 0.36), (1.7, 0.46))     # (height, radius) of Yule Lads' Cove's three puffs
+PUFFS = ((0.24, 0.24), (0.95, 0.36), (1.7, 0.46))     # (height, radius); the first puff meets the chimney top
 
 
 def puff_column(mesh, puffs=PUFFS, lean: float = 0.12, color: str = 'smoke', segments: int = 7, rings: int = 5):
