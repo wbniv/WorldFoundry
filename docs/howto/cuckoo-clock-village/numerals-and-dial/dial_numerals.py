@@ -12,7 +12,7 @@ Labels (`labels`, `hour_label`, `label_boxes`, `label_fit`, `tallest`, `LABEL_SI
 
 Which half of the day (D6). Every dial, whatever its labels, carries a day/night cue that switches at 06:00 and
 18:00 (`aperture`), plus a lit face after dusk (`face_lit`, readability only). A 24-hour ring is not the cue (whether
-a readable Arabic one is, is open with Will: `ARABIC_24H_IS_A_CUE`) and a lit face alone is not one:
+a readable Arabic one is, decided by Will 2026-12-13: `ARABIC_24H_IS_A_CUE`) and a lit face alone is not one:
 `require_cue(style, cue)` fails loud for both, so a plan cannot forget the cue.
 
     import sys; sys.path.insert(0, '<repo>/docs/howto/cuckoo-clock-village/numerals-and-dial')
@@ -301,10 +301,10 @@ def unambiguous(cue):
 
 CUE_SWITCH = (6, 18)    # the hours the day/night cue switches at (D6)
 
-# Whether a readable 24-hour Arabic ring (00-23) counts as the day/night cue on its own. D6 (2026-12-13) says no: a
-# 24-hour ring is never the cue. Will's words ("no one can read runes, so it does need day/night indicator") may allow
-# readable digits; the question is open with him. Flipping this is the whole change (its test covers both values).
-ARABIC_24H_IS_A_CUE = False
+# Whether a readable 24-hour Arabic ring (00-23) counts as the day/night cue on its own. Will, 2026-12-13: "readable
+# 24-hour Arabic digits count as the AM/PM cue" (runes and Roman do not: no one can read them). Flipping this is the
+# whole change (its test covers both values).
+ARABIC_24H_IS_A_CUE = True
 
 
 def require_cue(style, cue):

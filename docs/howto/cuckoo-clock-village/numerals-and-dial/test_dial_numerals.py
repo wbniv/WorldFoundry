@@ -130,8 +130,9 @@ def test_the_aperture_is_unambiguous_and_a_lit_face_alone_is_not():
 
 def test_require_cue_fails_for_labels_or_a_lit_face_alone_and_passes_with_the_aperture():
     for style in DN.STYLES:                              # runes, Roman I-XII and Arabic, each alone
-        with pytest.raises(ValueError, match='not the day/night cue'):
-            DN.require_cue(style, None)
+        if style != 'arabic':                            # readable 24-hour Arabic counts as the cue (Will, 2026-12-13)
+            with pytest.raises(ValueError, match='not the day/night cue'):
+                DN.require_cue(style, None)
         with pytest.raises(ValueError, match='twelve hours later'):
             DN.require_cue(style, DN.face_lit)            # a lit face alone
         with pytest.raises(ValueError, match='does not switch at 06:00'):
@@ -144,7 +145,7 @@ def test_require_cue_fails_for_labels_or_a_lit_face_alone_and_passes_with_the_ap
 
 @pytest.mark.parametrize('arabic_is_a_cue', [False, True])
 def test_arabic_24_hour_ring_as_a_cue_is_one_switch(monkeypatch, arabic_is_a_cue):
-    """Open with Will: whether a readable 00-23 ring is the cue on its own. Only Arabic changes with the switch."""
+    """Will, 2026-12-13: a readable 00-23 ring is the cue on its own. Only Arabic changes with the switch."""
     monkeypatch.setattr(DN, 'ARABIC_24H_IS_A_CUE', arabic_is_a_cue)
     if arabic_is_a_cue:
         DN.require_cue('arabic', None)
@@ -158,8 +159,8 @@ def test_arabic_24_hour_ring_as_a_cue_is_one_switch(monkeypatch, arabic_is_a_cue
     DN.require_cue('arabic', DN.aperture)
 
 
-def test_the_cue_default_is_d6s_reading():
-    assert DN.ARABIC_24H_IS_A_CUE is False
+def test_the_cue_default_is_wills_decision():
+    assert DN.ARABIC_24H_IS_A_CUE is True
 
 
 def test_hands_move_continuously():

@@ -19,7 +19,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 | Layout | Labels | Cue | Switches at | Used by |
 |---|---|---|---|---|
 | **12-hour Roman I–XII plus the cue** | I-XII, the same all day (the only Roman style: **no 24-hour Roman**, Will 2026‑12‑13) | the **day-night aperture** (Marigold Plaza: above VI, sun 06:00 to 18:00, moon 18:00 to 06:00) plus a lit face after dusk | 06:00 and 18:00 | Marigold Plaza; Yule Lads' Cove's Roman style (to change from XXIV…XXIII) |
-| **24-hour Arabic plus the cue** | `00`-`11` before noon, `12`-`23` after, seven-segment digits | the same aperture cue, plus the ring that is showing as an extra clue | 06:00 and 18:00 (cue); 00:00 and 12:00 (ring) | German village (Classic and Bavaria), Yule Lads' Cove (one of three styles); the aperture cue is **to add** where a level lacks it |
+| **24-hour Arabic** | `00`-`11` before noon, `12`-`23` after, seven-segment digits | **the ring itself**: readable digits count as the cue (Will, 2026‑12‑13), so the German village needs no aperture; an aperture is still welcome | 00:00 and 12:00 | German village (Classic and Bavaria), Yule Lads' Cove (one of three styles) |
 | **24-hour runes plus the cue** | Runes: hour *n* is rune *n* of the Kylver row, 00 the 24th; **no one can read them**, so the ring tells a reader nothing | the same aperture cue (required, not optional) | 06:00 and 18:00 (cue); 00:00 and 12:00 (ring) | Yule Lads' Cove (Runes the default); the cue is **to add** |
 
 ```mermaid
@@ -37,7 +37,7 @@ flowchart LR
 
 **A lit face alone is not a cue.** A face lit from dusk to dawn (17:30 to 06:30) is lit at both 06:00 and 18:00, so readings between 05:30 and 06:30 and between 17:30 and 18:30 look the same; `unambiguous` fails for it. **`require_cue(style, cue)`** ([dial_numerals.py](numerals-and-dial/dial_numerals.py)) makes the rule a check a plan runs: it fails loud for labels alone (`cue=None`, whatever the style), for a lit face alone and for the 24-hour ring's own 00:00 and 12:00 switch, and passes any style with the aperture. Whether a readable Arabic `00`–`23` ring counts as the cue on its own is open with Will; the module keeps the answer in one constant, `ARABIC_24H_IS_A_CUE` (no, for now). The cue must switch at a fixed hour twelve hours apart (06:00 and 18:00 for an aperture, 00:00 and 12:00 for a ring). A sun and moon disc, a star ring or a lamp all qualify if they switch that way; the plan says which.
 
-**Every dial needs the cue.** A 24-hour ring tells a reader nothing unless the reader can read its labels (runes cannot be read; a Roman XXIV is read by few), so the 24-hour styles carry the same aperture cue as the 12-hour Roman dial. There is no 24-hour Roman style any more: Roman is I–XII only (Will, 2026‑12‑13). [The HOWTO's D6](../cuckoo-clock-village.md#dial-and-camera) says the same.
+**Every dial needs the cue, and readable digits are one.** A 24-hour Arabic ring `00`–`23` can be read by anyone, so it **counts as the cue** (Will, 2026‑12‑13: "readable 24-hour Arabic digits count as the AM/PM cue"; `ARABIC_24H_IS_A_CUE` in the module). Runes cannot be read and a Roman XXIV is read by few, so they carry the aperture cue like the 12-hour Roman dial. There is no 24-hour Roman style any more: Roman is I–XII only (Will, 2026‑12‑13). [The HOWTO's D6](../cuckoo-clock-village.md#dial-and-camera) says the same.
 
 ## Labels and styles
 
