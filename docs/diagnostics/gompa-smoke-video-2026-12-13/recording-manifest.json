@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "preset": "native-12mbps",
+  "segments": [
+    {
+      "index": 1,
+      "file": "capture-001.mp4",
+      "remote": "/data/local/tmp/wf-J-bfcf0af88a42-segment-001.mp4",
+      "duration_limit_seconds": 105,
+      "host_start": 1797123977.435068,
+      "host_end": 1797124084.3398051,
+      "transfer_start": 1797124085.1348777,
+      "transfer_end": 1797124087.3095634,
+      "bytes": 11383535,
+      "sha256": "0368020fb3474fd30962f408ede080c3a53de29abba035d3d119e10ba2de221a",
+      "video": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 565,
+        "first_pts_seconds": 0,
+        "last_pts_seconds": 101.717589,
+        "duration_seconds": 102.051444,
+        "observed_fps": 5.536,
+        "frame_interval_ms": {
+          "min": 15.1,
+          "median": 167.433,
+          "max": 451.5
+        }
+      }
+    }
+  ],
+  "requested_seconds": 105.0,
+  "bit_rate": 12000000,
+  "segment_cap_bytes": 402653184,
+  "job_cap_bytes": 1073741824,
+  "overlap": "not attempted",
+  "clock": "host wall clock; no frame-level synchronization claim",
+  "ended": "duration",
+  "recorded_seconds": 106.9,
+  "total_bytes": 11383535,
+  "result": "completed"
+}
