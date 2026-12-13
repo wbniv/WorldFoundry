@@ -1,0 +1,9 @@
+[
+  {
+    "level": "minute_machine",
+    "duration": 30,
+    "warmup": 10,
+    "status": "error",
+    "error": "chromecast:profile DEVICE=chromecast-test-01 RECIPE=docs/diagnostics/clocks-checklist-2026-12-13/cast1-roster-profiles/minute_machine-recipe.json ASYNC=true failed (201): chromecast: Coordinator socket access denied at /run/wf-device-coordinator/coordinator.sock; this may be a sandbox restriction, not a service outage. Retry the same Task command with escalation; no direct ADB fallback\ntask: Failed to run task \"chromecast:profile\": exit status 1\n"
+  }
+]

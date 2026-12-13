@@ -1,0 +1,333 @@
+{
+  "apk_sha256": "9771efa09d373292ed4a945800eed6a9a9265d95f261cb17370688143f53eee5",
+  "device": "chromecast-test-01",
+  "refresh_hz": 59.94,
+  "warmup_seconds": 10,
+  "measurement_seconds": 30,
+  "fps_window_seconds": 5,
+  "levels": [
+    {
+      "level": "triple_axis_tourbillon",
+      "job": "J-7ddc2ea1bb76",
+      "fps": 20.76,
+      "missed_refresh_percent": 100.0,
+      "fps_5s": [
+        20.8,
+        21.2,
+        21.0,
+        20.6,
+        20.2,
+        20.8
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "corolla_gauge",
+      "job": "J-2c3da625d4bf",
+      "fps": 29.55,
+      "missed_refresh_percent": 97.53,
+      "fps_5s": [
+        29.6,
+        29.0,
+        29.4,
+        29.4,
+        30.0,
+        29.8
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "monastery_village",
+      "job": "J-de7e368d5cab",
+      "fps": 29.72,
+      "missed_refresh_percent": 89.0,
+      "fps_5s": [
+        29.8,
+        30.0,
+        29.4,
+        29.0,
+        30.0,
+        30.0
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "cuckoo_village",
+      "job": "J-4ea1d8d60099",
+      "fps": 29.87,
+      "missed_refresh_percent": 91.28,
+      "fps_5s": [
+        29.8,
+        30.0,
+        29.8,
+        29.8,
+        29.8,
+        30.0
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "hour_tree",
+      "job": "J-8c179c6ca323",
+      "fps": 37.92,
+      "missed_refresh_percent": 47.43,
+      "fps_5s": [
+        37.8,
+        38.2,
+        37.4,
+        37.8,
+        38.0,
+        38.2
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "lighthouse",
+      "job": "J-5cf58897ebc5",
+      "fps": 42.87,
+      "missed_refresh_percent": 39.74,
+      "fps_5s": [
+        44.0,
+        43.0,
+        43.2,
+        42.2,
+        43.2,
+        41.6
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "dutch_cuckoo_village",
+      "job": "J-95ac983434b5",
+      "fps": 47.62,
+      "missed_refresh_percent": 25.59,
+      "fps_5s": [
+        43.8,
+        48.2,
+        49.2,
+        47.6,
+        48.4,
+        48.4
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "iceland_cuckoo_village",
+      "job": "J-8a1c7bb21a41",
+      "fps": 48.08,
+      "missed_refresh_percent": 24.66,
+      "fps_5s": [
+        45.4,
+        47.8,
+        48.2,
+        47.4,
+        48.8,
+        50.4
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "metronome_forest",
+      "job": "J-c3400667df93",
+      "fps": 50.31,
+      "missed_refresh_percent": 18.75,
+      "fps_5s": [
+        50.6,
+        50.6,
+        50.4,
+        50.8,
+        49.8,
+        49.6
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "lantern_bridge",
+      "job": "J-8e6fdb5412bf",
+      "fps": 51.14,
+      "missed_refresh_percent": 17.21,
+      "fps_5s": [
+        48.2,
+        46.8,
+        51.6,
+        50.0,
+        54.0,
+        56.2
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "bamboo_tipper_pond",
+      "job": "J-eebb7136b5e5",
+      "fps": 57.11,
+      "missed_refresh_percent": 4.41,
+      "fps_5s": [
+        55.2,
+        57.4,
+        58.2,
+        57.6,
+        56.0,
+        51.0
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "tide_harbour",
+      "job": "J-51f422465c57",
+      "fps": 57.47,
+      "missed_refresh_percent": 4.29,
+      "fps_5s": [
+        57.8,
+        58.0,
+        58.4,
+        57.4,
+        57.0,
+        56.6
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "lava_lamp",
+      "job": "J-b0465c66ab41",
+      "fps": 58.94,
+      "missed_refresh_percent": 1.69,
+      "fps_5s": [
+        58.8,
+        59.6,
+        59.2,
+        58.4,
+        58.8,
+        58.8
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "train_loops",
+      "job": "J-2e9baae82cb5",
+      "fps": 59.41,
+      "missed_refresh_percent": 0.89,
+      "fps_5s": [
+        59.6,
+        59.6,
+        59.4,
+        58.6,
+        59.4,
+        59.8
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "moon_lantern",
+      "job": "J-a3b5bb3b87d3",
+      "fps": 59.47,
+      "missed_refresh_percent": 0.78,
+      "fps_5s": [
+        59.4,
+        59.6,
+        59.8,
+        59.4,
+        59.8,
+        58.8
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "minute_machine",
+      "job": "J-f04690d9a281",
+      "fps": 59.51,
+      "missed_refresh_percent": 0.72,
+      "fps_5s": [
+        59.0,
+        59.8,
+        59.6,
+        59.6,
+        59.6,
+        59.4
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "globe_sun_ring",
+      "job": "J-dcba0c79e16a",
+      "fps": 59.51,
+      "missed_refresh_percent": 0.72,
+      "fps_5s": [
+        59.4,
+        59.8,
+        59.8,
+        59.4,
+        59.2,
+        59.4
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "anamorphic_shards",
+      "job": "J-704853a37c7a",
+      "fps": 59.58,
+      "missed_refresh_percent": 0.61,
+      "fps_5s": [
+        59.6,
+        59.6,
+        59.6,
+        59.2,
+        59.6,
+        59.8
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    },
+    {
+      "level": "mirror_haze",
+      "job": "J-949e80c8a07b",
+      "fps": 59.64,
+      "missed_refresh_percent": 0.5,
+      "fps_5s": [
+        59.6,
+        59.8,
+        59.8,
+        59.2,
+        59.4,
+        60.0
+      ],
+      "status": "succeeded",
+      "health": "ready",
+      "unrestored": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "app": "clocks",
+  "workflow": "profile",
+  "apk": "/home/will/WorldFoundry-wbniv/docs/diagnostics/clocks-checklist-2026-12-13/clocks-fps-load-fix.apk",
+  "duration": 30,
+  "warmup": 10,
+  "runs": 1,
+  "intent": {
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "corolla_gauge"
+    }
+  }
+}
