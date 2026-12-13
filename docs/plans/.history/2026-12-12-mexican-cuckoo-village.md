@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8eb1bdc06) | Marigold Plaza: keep the original papel picado colours (Will's decision) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a1abee9ba) | Marigold Plaza: papel picado colours reconsidered against the measured palette (preview) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/9f4068b35) | Marigold Plaza: use the measured colours; palette study added to the plan |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/de36c1e4f) | Marigold Plaza: the hillside east of the square is the layout of record (leftover from an earlier session) |
@@ -30,6 +31,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+8eb1bdc06	author	Will Norris
+8eb1bdc06	added	1
+8eb1bdc06	deleted	1
+8eb1bdc06	files	1
+8eb1bdc06	body	Will, 2026-12-13: "go with the original flag colors you chose". The shipped strip stays; the\nmeasured flag bank remains on file as an unapplied preview. A deliberate exception to the\nmeasured palette, limited to the papel picado and its Independence pennants.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 a1abee9ba	author	Will Norris
 a1abee9ba	added	1
 a1abee9ba	deleted	1
