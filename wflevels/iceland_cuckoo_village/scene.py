@@ -181,15 +181,15 @@ def gable(s):
     for x in (x0 + 0.15, x1 - 0.45):                         # corner boards
         box(g, x, y0 - 0.06, 0.0, x + 0.3, y0 + 0.02, cl['h'], 'timber')
     # A small window and sill remain year-round; the shoe is added only during Yule.
-    box(g, -3.8, y0 - 0.10, 4.4, -2.6, y0 - 0.02, 5.4, 'timber')
-    box(g, -3.7, y0 - 0.13, 4.5, -2.7, y0 - 0.11, 5.3, 'window')
-    box(g, -3.9, y0 - 0.32, 4.32, -2.5, y0 - 0.04, 4.42, 'wood')
+    box(g, -4.5, y0 - 0.10, 4.4, -2.6, y0 - 0.02, 5.8, 'timber')
+    box(g, -4.4, y0 - 0.13, 4.5, -2.7, y0 - 0.11, 5.7, 'window')
+    box(g, -4.6, y0 - 0.32, 4.32, -2.5, y0 - 0.04, 4.42, 'wood')
     shoe = s.mesh('YuleShoe', visibility=L.YULE_SHOE_CELL)
     # Exaggerated to read from the normal TV view, while staying inside the window frame.
-    box(shoe, -3.65, y0 - 0.30, 4.42, -2.75, y0 - 0.12, 4.70, 'rust')
-    box(shoe, -3.65, y0 - 0.30, 4.70, -3.16, y0 - 0.12, 5.05, 'rust')
-    box(shoe, -3.65, y0 - 0.31, 4.40, -2.75, y0 - 0.11, 4.44, 'dark')
-    box(shoe, -3.62, y0 - 0.32, 4.93, -3.19, y0 - 0.31, 5.01, 'white')
+    box(shoe, -4.32, y0 - 0.30, 4.42, -2.83, y0 - 0.12, 4.83, 'white')
+    box(shoe, -4.32, y0 - 0.30, 4.83, -3.48, y0 - 0.12, 5.45, 'white')
+    box(shoe, -4.32, y0 - 0.31, 4.40, -2.83, y0 - 0.11, 4.47, 'dark')
+    box(shoe, -4.27, y0 - 0.32, 5.25, -3.53, y0 - 0.31, 5.36, 'rust')
     # the puffin's burrow: a dark recess behind the hatch, and the grassy shelf it stands on
     h = L.HATCH
     g.quad_y(h['x'] - h['w'] / 2 - 0.05, h['z'] - h['h'] / 2 - 0.02, h['x'] + h['w'] / 2 + 0.05, h['z'] + h['h'] / 2 + 0.05,

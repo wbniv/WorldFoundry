@@ -2,6 +2,19 @@
 
 **Audit date:** 2026-12-12. **Result: not yet a complete pass.** This report tracks fixes and subsequent desktop and Cast1 verification as well as the original audit. Reapply the [level checklist](../howto/screensaver-level-checklist.md) and [Homeboard checklist](../howto/homeboard-screensaver-integration-checklist.md) to the final build.
 
+## PC review, 2026-12-14
+
+Will accepted the revised house placement and camera journey. The following checks use the current standalone level and the desktop engine at 1280 × 720, with the camera held still and the date set to 14 December; they do not establish physical-TV viewing-distance legibility or interactive settings UI behavior.
+
+**Follow-up:** Version 1.5.9 enlarges and brightens the seasonal shoe and increases Roman label height with tighter spacing. Compare the [earlier midnight view](../diagnostics/yule-pc-review-2026-12-14/00-00-00-stillroman.png) with the [revised shoe and Roman face](../diagnostics/yule-pc-review-2026-12-14/00-00-00-stillrevised.png), and the [shoe switched off](../diagnostics/yule-pc-review-2026-12-14/00-00-00-stillrevised-off.png). The revised level passed its dial-fit and camera-clearance checks; physical-TV viewing-distance acceptance remains open.
+
+| Check | PC result |
+|---|---|
+| Clock and lighting | Real-engine captures at [midnight](../diagnostics/yule-pc-review-2026-12-14/00-00-00-still.png), [dawn](../diagnostics/yule-pc-review-2026-12-14/06-00-00-still.png), [noon](../diagnostics/yule-pc-review-2026-12-14/12-00-00-still.png), [dusk](../diagnostics/yule-pc-review-2026-12-14/18-00-00-still.png), and [23:00](../diagnostics/yule-pc-review-2026-12-14/23-00-00-still.png) matched the reference poses to 0.0 mm at the capture precision. The zForth/reference comparison passed 5,766 frames with no mismatches, including time boundaries and setting changes. These are still frames, not a visual review of the transition in motion. |
+| Numerals | The Arabic face is readable on the PC in the held 720p view. The [Roman midnight face](../diagnostics/yule-pc-review-2026-12-14/00-00-00-stillroman.png) is noticeably smaller; [runes at midnight](../diagnostics/yule-pc-review-2026-12-14/00-00-00-stillrunes.png) were also captured. The reference checks confirmed the selected dial ring at midnight and noon for all three styles. Viewing-distance legibility remains a judgment for a physical display. |
+| Seasonal shoe | The reference pose and visibility matched with the setting [on](../diagnostics/yule-pc-review-2026-12-14/18-00-00-still.png) and [off](../diagnostics/yule-pc-review-2026-12-14/18-00-00-stillarabic-shoe-off.png). In the full 720p scene it is too small to identify confidently; these are separate animated captures, not a controlled pixel-difference measurement. |
+| Settings | The desktop engine accepted the house-count override, produced 13 default houses and six with the override, and rejected 999. The script VM tested feature and smoke parameters against the reference; the focused settings suite passed 12 tests. In the live PC form, Still, 10 houses and Arabic were [selected](../diagnostics/yule-pc-review-2026-12-14/yule-changed-settings.png) and appeared in the [scene](../diagnostics/yule-pc-review-2026-12-14/yule-changed-scene.png). Window lights and Seasonal events switched [off](../diagnostics/yule-pc-review-2026-12-14/yule-lights-season-off.png); all eight Scene effects switches showed [off](../diagnostics/yule-pc-review-2026-12-14/yule-effects-off-1.png) in the form, including [sea and boat motion](../diagnostics/yule-pc-review-2026-12-14/yule-effects-off-2.png), and were restored. The checks do not establish each switch's individual visual effect, or exercise every Smoke parameter through the form. |
+
 ## Confirmed gaps
 
 | Check | Finding and evidence | Next step |

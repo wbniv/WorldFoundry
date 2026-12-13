@@ -35,9 +35,12 @@ RUNES, RUNE_NAMES, GLYPHS = DN.RUNES, DN.RUNE_NAMES, DN.GLYPHS
 
 # Size on the dial, metres: label height, stroke width as a fraction of it, letter gap (Roman), label centre radius.
 # Chosen with fit(), which keeps every ring 4 cm clear of its neighbours, of the minute ticks and of the hands'
-# boss: near the tallest that fit (runes 0.58 m, Roman 0.32 m with these strokes), at a radius in the middle of the
-# range that fits. Scaled from the reviewed layout with the larger dial for 720p viewing.
-SCALE, SIZES, FIT_MARGIN = DN.SCALE, DN.SIZES, DN.FIT_MARGIN
+# boss. The Roman ring uses tighter spacing and 0.34 m height before scaling;
+# the shared fit check verifies both 24-hour rings against the dial.
+SCALE, FIT_MARGIN = DN.SCALE, DN.FIT_MARGIN
+# Keep this level's 24-hour Roman ring distinct from the shared 12-hour dial.
+# Tighter letter spacing makes a taller label fit without overlapping neighbours.
+SIZES = {**DN.SIZES, 'roman': dict(DN.SIZES['roman'], h=0.34 * SCALE, gap=0.05)}
 
 roman, label, ring = DN.roman, DN.label, DN.ring
 strokes, width, quad = DN.strokes, DN.width, DN.quad
