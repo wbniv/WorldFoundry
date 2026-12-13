@@ -1,0 +1,134 @@
+{
+  "score_sha256": "ef53937b54e8e1ba5f05fc543f50c7e710abab0ca44fa0df20a0fc3b31493565",
+  "host_start_wall": 1797122185.2850232,
+  "host_start_monotonic": 1321659.239780012,
+  "captures": [
+    {
+      "label": "snow-off",
+      "planned_ms": 70000,
+      "started": 1797122256.7656102,
+      "ended": 1797122258.6922407,
+      "file": "input-frame-001.png",
+      "bytes": 88940,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "on-82",
+      "planned_ms": 82000,
+      "started": 1797122268.765619,
+      "ended": 1797122273.8004353,
+      "file": "input-frame-002.png",
+      "bytes": 3740718,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "on-84",
+      "planned_ms": 84000,
+      "started": 1797122273.8004608,
+      "ended": 1797122278.9667752,
+      "file": "input-frame-003.png",
+      "bytes": 3744572,
+      "schedule_lateness_ms": 3035
+    },
+    {
+      "label": "on-86",
+      "planned_ms": 86000,
+      "started": 1797122278.9667935,
+      "ended": 1797122283.9310741,
+      "file": "input-frame-004.png",
+      "bytes": 3748637,
+      "schedule_lateness_ms": 6201
+    },
+    {
+      "label": "on-88",
+      "planned_ms": 88000,
+      "started": 1797122283.9310992,
+      "ended": 1797122289.0274484,
+      "file": "input-frame-005.png",
+      "bytes": 3741865,
+      "schedule_lateness_ms": 9166
+    },
+    {
+      "label": "on-90",
+      "planned_ms": 90000,
+      "started": 1797122289.027462,
+      "ended": 1797122294.1709118,
+      "file": "input-frame-006.png",
+      "bytes": 3737393,
+      "schedule_lateness_ms": 12262
+    },
+    {
+      "label": "on-92",
+      "planned_ms": 92000,
+      "started": 1797122294.1709337,
+      "ended": 1797122295.8184102,
+      "file": "input-frame-007.png",
+      "bytes": 85977,
+      "schedule_lateness_ms": 15405
+    },
+    {
+      "label": "on-94",
+      "planned_ms": 94000,
+      "started": 1797122295.818422,
+      "ended": 1797122297.4296963,
+      "file": "input-frame-008.png",
+      "bytes": 88940,
+      "schedule_lateness_ms": 15053
+    },
+    {
+      "label": "on-96",
+      "planned_ms": 96000,
+      "started": 1797122297.4297113,
+      "ended": 1797122299.0084772,
+      "file": "input-frame-009.png",
+      "bytes": 86568,
+      "schedule_lateness_ms": 14664
+    },
+    {
+      "label": "smoke-on",
+      "planned_ms": 125000,
+      "started": 1797122311.7656057,
+      "ended": 1797122313.335326,
+      "file": "input-frame-010.png",
+      "bytes": 91384,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "smoke-off",
+      "planned_ms": 129000,
+      "started": 1797122315.7656693,
+      "ended": 1797122317.3868253,
+      "file": "input-frame-011.png",
+      "bytes": 91506,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "off-scene",
+      "planned_ms": 140000,
+      "started": 1797122326.7656772,
+      "ended": 1797122333.1723127,
+      "file": "input-frame-012.png",
+      "bytes": 3733988,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "smoke-restored",
+      "planned_ms": 177000,
+      "started": 1797122363.7670457,
+      "ended": 1797122365.244175,
+      "file": "input-frame-013.png",
+      "bytes": 91384,
+      "schedule_lateness_ms": 2
+    },
+    {
+      "label": "on-restored",
+      "planned_ms": 190000,
+      "started": 1797122376.7664876,
+      "ended": 1797122382.5561094,
+      "file": "input-frame-014.png",
+      "bytes": 3736769,
+      "schedule_lateness_ms": 1
+    }
+  ],
+  "result": "completed"
+}
