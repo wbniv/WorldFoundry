@@ -1,0 +1,15 @@
+#ifndef _MinuteMachineSettings_HP
+#define _MinuteMachineSettings_HP
+#include "actor.hp"
+class MinuteMachineSettings : public Actor {
+public:
+    MinuteMachineSettings(const SObjectStartupData* startupData);
+    virtual ~MinuteMachineSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadMinuteMachineSettings(const SObjectStartupData* startupData);
+#endif

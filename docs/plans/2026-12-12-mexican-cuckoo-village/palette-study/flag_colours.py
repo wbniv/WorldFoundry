@@ -70,7 +70,7 @@ def uri(im, w=None):
     if w:
         im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(buf, 'PNG', optimize=True)
+    im.quantize(colors=32, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(buf, 'PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 

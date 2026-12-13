@@ -1,0 +1,7 @@
+@* Minute Machine live settings.
+TYPEHEADER(Minute Machine Settings,MinuteMachineSettings)
+	@include settings.inc
+	@include clocksettings.inc
+	@include global_settings.inc
+	@include about_settings.inc
+TYPEFOOTER
