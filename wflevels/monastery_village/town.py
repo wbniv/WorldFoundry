@@ -509,9 +509,11 @@ def village(t):
     t.place('Byre', house_mesh(t, 'byre'), (cx, cy, z), 1, yaw / 360)
     for i, k in enumerate(L.CHIMNEYS):
         x, y, top = L.chimney(k)
-        m = t.mesh(f'Chimney{i}', (x, y, top - 1.15), L.HOUSE_CELL0 + k)       # with its house, on its own or in its block
+        # Align the stack's upper face with the smoke origin; its lower end
+        # remains embedded in the roof.
+        m = t.mesh(f'Chimney{i}', (x, y, top - .7), L.HOUSE_CELL0 + k)        # with its house, on its own or in its block
         box(m, -.18, -.18, -.4, .18, .18, .7, 'stone')
-        merged(blocks[k // L.HOUSE_BLOCK][0], m, (x, y, top - 1.15))
+        merged(blocks[k // L.HOUSE_BLOCK][0], m, (x, y, top - .7))
 
 
 def chorten(t):
