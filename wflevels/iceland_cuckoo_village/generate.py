@@ -28,6 +28,10 @@ import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 
+problems = L.site_obstructions()
+if problems:
+    raise ValueError('House placement: ' + '; '.join(problems))
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 wf_blender.register()
 image = bpy.data.images.new('iceland.tga', width=SIZE, height=SIZE, alpha=False)

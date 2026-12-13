@@ -156,7 +156,7 @@ JETTY = P.JETTY
 JETTY_Z = 0.35
 BOAT = P.BOAT
 VILLAGE_SETBACK = 2.0  # move the houses and back cliff away from the clock and procession
-RIDGE_Y, RIDGE_H = P.RIDGE_Y + VILLAGE_SETBACK, P.RIDGE_H
+RIDGE_Y, RIDGE_H = P.RIDGE_Y + VILLAGE_SETBACK + 1.5, P.RIDGE_H
 FALL = {**P.FALL, 'y': P.FALL['y'] + VILLAGE_SETBACK}
 # GREY-BOX: the plan's stream ran down x = 18.6 to 19.6 across bay 13's doorstep and mark (19.2, -4.07); it now runs
 # east of the bank's end, clear of bay 13 and its walk.
@@ -184,6 +184,14 @@ for _i, (_dx, _dy, _da) in {4: (1.0, -.7, 16), 6: (.5, 1.0, -16), 7: (-.8, .5, 1
 # Shoreline fish racks are not houses; keep their verified sightlines across the procession.
 HOUSES = [(x, y + (0.0 if kind == 'shed' else VILLAGE_SETBACK), w, d, h, yaw, kind)
           for x, y, w, d, h, yaw, kind in HOUSES]
+# Clear every modeled front door and separate intersecting buildings, including
+# optional sites. Positions are world coordinates after the village setback.
+for _i, (_x, _y) in {0: (-10.0402, 8.5025), 2: (-15.8054, 7.2935), 6: (-22.4042, 5.818),
+                       8: (-13.673, 12.016), 9: (14.9764, 12.3564), 10: (16.845, 16.22),
+                       11: (-19.9142, 10.3414), 12: (19.227, 12.3874), 13: (-22.3157, 14.3275),
+                       14: (1.0555, 15.2024), 15: (11.899, 15.652), 16: (-10.1738, 16.5015),
+                       17: (-22.5, -3.5), 20: (-17.3492, 15.3292), 21: (22.8768, 14.0891)}.items():
+    HOUSES[_i] = (_x, _y, *HOUSES[_i][2:])
 DEFAULT_HOUSES = P.DEFAULT_HOUSES
 MAX_HOUSES = len(HOUSES)
 
@@ -215,6 +223,69 @@ def chimney(i):
 
 
 SMOKES = [i for i in range(len(HOUSES)) if chimney(i) is not None]
+
+
+def site_obstructions():
+    """Report overlapping sites and objects within 1.3 m of a front door.
+
+    Test all sites together: every lower Houses setting is a prefix of this set.
+    Rectangles are rotated in the same local frame as the generated houses.
+    """
+    def rectangle(h, x0, y0, x1, y1):
+        x, y, _, _, _, angle, _ = h
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        return [(x + px*c - py*s, y + px*s + py*c)
+                for px, py in ((x0,y0), (x1,y0), (x1,y1), (x0,y1))]
+
+    def intersects(a, b):
+        for p in (a, b):
+            for i in range(2):
+                dx = p[i+1][0] - p[i][0]
+                dy = p[i+1][1] - p[i][1]
+                aa = [v[0]*-dy + v[1]*dx for v in a]
+                bb = [v[0]*-dy + v[1]*dx for v in b]
+                if max(aa) <= min(bb) + 1e-6 or max(bb) <= min(aa) + 1e-6:
+                    return False
+        return True
+
+    # The gabled roofs extend past the walls; include that overhang. Fish
+    # racks have no front door but still occupy a roof footprint.
+    footprints = [rectangle(h, -h[2]/2-(.3 if h[6] == 'farm' else .2),
+                            -h[3]/2-(.9 if h[6] == 'church' else .2),
+                            h[2]/2+(.3 if h[6] == 'farm' else .2), h[3]/2+.3)
+                  for h in HOUSES]
+    clock = rectangle((CLOCK['x'], CLOCK['y'], 0, 0, 0, 0, 'clock'),
+                      -CLOCK['w']/2, -CLOCK['d']/2, CLOCK['w']/2, CLOCK['d']/2)
+    bank = [rectangle((b['x'], b['y'], 0, 0, 0, b['c']*360, 'bank'),
+                      -(2.4 if i == 0 else 1.75), 0,
+                      2.4 if i == N-1 else 1.75, BANK_D)
+            for i, b in enumerate(BAYS)]
+    problems = []
+    for i, h in enumerate(HOUSES):
+        if h[6] in ('farm', 'hut', 'church') and h[1] > 4:
+            # Leave room for the basalt columns and roof overhang in front of
+            # the solid cliff, not just the wall at RIDGE_Y.
+            if max(v[1] for v in footprints[i]) > RIDGE_Y - 1.2:
+                problems.append(f'house {i+1} reaches the cliff columns')
+        if intersects(footprints[i], clock):
+            problems.append(f'house {i+1} overlaps the clock')
+        if h[6] != 'shed' and any(intersects(footprints[i], bay) for bay in bank):
+            problems.append(f'house {i+1} overlaps the bay bank')
+        for j in range(i):
+            if intersects(footprints[i], footprints[j]):
+                problems.append(f'houses {j+1} and {i+1} overlap')
+        if h[6] not in ('farm', 'hut', 'church'):
+            continue
+        front = -h[3]/2 - (.9 if h[6] == 'church' else 0)
+        door = rectangle(h, -.4, front-1.3, .4, front-.04)
+        if intersects(door, clock):
+            problems.append(f'house {i+1} door blocked by the clock')
+        if any(intersects(door, bay) for bay in bank):
+            problems.append(f'house {i+1} door blocked by the bay bank')
+        for j, footprint in enumerate(footprints):
+            if i != j and intersects(door, footprint):
+                problems.append(f'house {i+1} door blocked by house {j+1}')
+    return problems
 
 
 # ---- the camera -------------------------------------------------------------------------------------------------------

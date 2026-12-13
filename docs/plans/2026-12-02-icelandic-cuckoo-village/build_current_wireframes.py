@@ -35,6 +35,12 @@ for i, (x, y, w, d, h, angle, kind) in enumerate(L.HOUSES):
     plan.fill(xy[:, 0], xy[:, 1], color=color, alpha=.30 if i < L.DEFAULT_HOUSES else .10)
     plan.plot(xy[:, 0], xy[:, 1], color=color, lw=1.4, ls='-' if i < L.DEFAULT_HOUSES else '--')
     plan.text(x, y, str(i + 1), ha='center', va='center', fontsize=7)
+    if kind in ('farm', 'hut', 'church'):
+        front = -d / 2 - (.9 if kind == 'church' else 0)
+        door = [(x + lx * math.cos(a) - ly * math.sin(a), y + lx * math.sin(a) + ly * math.cos(a))
+                for lx, ly in ((-.4, front-.04), (.4, front-.04), (.4, front-1.3), (-.4, front-1.3), (-.4, front-.04))]
+        dd = np.asarray(door)
+        plan.plot(dd[:, 0], dd[:, 1], color='#ad42b5', lw=1.0, ls='-' if i < L.DEFAULT_HOUSES else '--')
     if L.chimney(i):
         chimney = L.chimney(i)
         plan.plot(chimney[0], chimney[1], '.', color='#7c335b', markersize=4)
@@ -51,6 +57,7 @@ plan.legend(handles=[Line2D([0], [0], color='#20765b', label='Turf farm (connect
                      Line2D([0], [0], color='#b16b2c', label='Hut / outbuilding'),
                      Line2D([0], [0], color='#66758b', label='Fish rack / church'),
                      Line2D([0], [0], color='#c43139', marker='o', label='Camera stops and path'),
+                     Line2D([0], [0], color='#ad42b5', label='1.3 m door approach'),
                      Line2D([0], [0], color='#7c335b', marker='.', ls='', label='Chimney')], loc='lower left', fontsize=8)
 
 view.set_title('Front camera: actual mesh wireframe (hidden edges shown)')

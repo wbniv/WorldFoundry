@@ -25,6 +25,11 @@ def test_the_plan_layout_still_holds_together():
     assert L.checks() == [], "the level's houses (three sheds moved seaward in the grey-box)"
 
 
+def test_house_sites_and_front_doors_are_clear():
+    L = level_modules.load("iceland_cuckoo_village", "layout")
+    assert L.site_obstructions() == []
+
+
 def test_the_reference_model_checks_itself():
     tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")[1]
     tl.selftest()
