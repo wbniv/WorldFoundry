@@ -23,7 +23,6 @@
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */
 	int32 Maximumsurfaceheight;               /* Minumum: 0 Maximum: 4320 Default: 0 */
 	int32 Mipmapping;               /* Minumum: 0 Maximum: 1 Default: 1 */
-    int32 Chimneysmoke;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Surffoam;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Waterfallstreaks;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Grass;               /* Minumum: 0 Maximum: 1 Default: 1 */
@@ -34,6 +33,18 @@
     int32 Boatmotion;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Skydetail;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
+    int32 Chimneysmoke;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Changingwind;               /* Minumum: 0 Maximum: 1 Default: 1 */
+    int32 Windcycle;               /* Minumum: 0 Maximum: 3 Default: 2 */
+    int32 Smokecycle;               /* Minumum: 0 Maximum: 3 Default: 1 */
+    int32 Smokephasespacingpercent;               /* Minumum: 0 Maximum: 100 Default: 31 */
+    int32 Smokedriftcm;               /* Minumum: 0 Maximum: 400 Default: 160 */
+    int32 Smokerisecm;               /* Minumum: 0 Maximum: 600 Default: 240 */
+    int32 Smokeopacitypercent;               /* Minumum: 0 Maximum: 100 Default: 45 */
+    int32 Smokestartingsizepercent;               /* Minumum: 10 Maximum: 200 Default: 50 */
+    int32 Smokegrowthpercent;               /* Minumum: 0 Maximum: 300 Default: 120 */
+    int32 Smokefadeinpercent;               /* Minumum: 1 Maximum: 99 Default: 20 */
+    int32 Smokefadeoutstartpercent;               /* Minumum: 1 Maximum: 99 Default: 55 */
 	int32 About;               /* Minumum: 0 Maximum: 0 Default: 0 */
 };
 /*============================================================================*/

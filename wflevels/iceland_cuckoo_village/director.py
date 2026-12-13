@@ -177,12 +177,17 @@ def world_words(ix):
     for i in L.SMOKES:
         sm_ = ix[f'Smoke{i + 1:02}']
         x, y, z = L.chimney(i)
-        out += [f'  {t} {n(L.SMOKE_PERIODS[0])} / {n(i * .31)} + ic-frac {put("u")}',
-                f'  {n(x)} {get("u")} 1.6 * + {sm_} ic-wx',
-                f'  {n(y)} {sm_} ic-wy',
-                f'  {n(z)} {get("u")} 2.4 * + {sm_} ic-wz',
-                f'  {get("u")} 5 * ic-sm 1 {get("u")} .55 - .45 / ic-sm - * {n(L.SMOKE_OPACITY)} * 3051 {sm_} write-actor-mailbox']
-        out += [f'  .5 {get("u")} 1.2 * + {axis} {sm_} write-actor-mailbox' for axis in (3040, 3041, 3042)]
+        smoke_period = 'ic-smoke-cycle 0 = if 6 else ic-smoke-cycle 1 = if 9 else ic-smoke-cycle 2 = if 12 else 18 then then then'
+        wind_period = 'ic-wind-cycle 0 = if 60 else ic-wind-cycle 1 = if 120 else ic-wind-cycle 2 = if 300 else 600 then then then'
+        out += [f'  {t} {smoke_period} / {i} ic-smoke-spacing * 100 / + ic-frac {put("u")}',
+                f'  {n(x)} {get("u")} ic-smoke-drift * 100 / {t} ic-wind * {wind_period} / cos-rev * + {sm_} ic-wx',
+                f'  {n(y)} {get("u")} ic-smoke-drift * 100 / {t} ic-wind * {wind_period} / sin-rev * + {sm_} ic-wy',
+                f'  {n(z)} {get("u")} ic-smoke-rise * 100 / + {sm_} ic-wz',
+                f'  0 ic-smoke-drift 4000 / {t} ic-wind * {wind_period} / sin-rev * - {sm_} ic-wa',
+                f'  ic-smoke-drift 4000 / {t} ic-wind * {wind_period} / cos-rev * {sm_} ic-wb',
+                f'  {get("u")} 100 * ic-smoke-fade-in / ic-sm 1 {get("u")} 100 * ic-smoke-fade-out - 100 ic-smoke-fade-out - / ic-sm - * ic-smoke-opacity * 100 / 3051 {sm_} write-actor-mailbox']
+        out += [f'  ic-smoke-size {get("u")} ic-smoke-growth * + 100 / {axis} {sm_} write-actor-mailbox' for axis in (3040, 3041, 3042)]
+        out.append(f'  ic-smoke-opacity 100 / 3051 {ix[f"SmokeBase{i + 1:02}"]} write-actor-mailbox')
     out[-1] += ' ;'
     out += [
         ': ic-sky',
@@ -293,6 +298,7 @@ ACTORS = (['minute_hand', 'hour_hand']
           + ['Hatch', 'Puffin', 'Boat', 'Sea'] + [f'Wave{i}' for i in range(L.WAVES_N)] + ['FallStreaks']
           + [f'Grass{i}' for i in range(len(L.GRASS))] + [f'LedgePuffin{i}' for i in range(L.LEDGE_BIRDS)]
           + [f'Smoke{i + 1:02}' for i in L.SMOKES]
+          + [f'SmokeBase{i + 1:02}' for i in L.SMOKES]
           + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'IcelandSkyLowNight', 'IcelandSkyLowDay',
              'IcelandSkyLowWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt',
              L.SETTINGS_TYPE])

@@ -447,7 +447,7 @@ def house(m, lit, w, d, h, kind, index):
                 box(m, mid - 0.3, front - 0.04, 0.0, mid + 0.3, front + 0.01, h * 0.42, 'timber')   # the door
             window(m, lit, mid, room_h * 0.58, 0.42, 0.36, front)
         box(m, -hw - 0.3, -hd + 0.3, 0.0, hw + 0.3, hd + 0.3, h * 0.42, 'turf')   # the turf walls
-        chimney(m, 0.0, d * 0.2, h * 0.7, h + 0.55)
+        chimney(m, 0.0, -d * 0.25, h * 0.7, h + 0.55)
     elif kind == 'church':
         gable_prism(m, -hw, hw, -hd, hd, h * 0.7, h * 1.05, 'tar')
         roof(m, -hw, hw, -hd, hd, h * 0.7, h * 1.05, 'tar', over=0.12, thick=0.15)
@@ -480,13 +480,13 @@ def house(m, lit, w, d, h, kind, index):
         box(m, -0.3, -hd - 0.04, 0.0, 0.3, -hd + 0.01, h * 0.45, 'timber')                 # the door
         window(m, lit, hw * 0.5, h * 0.25, 0.36, 0.32, -hd)
         window(m, lit, 0.0, h * 0.62, 0.3, 0.26, -hd)
-        chimney(m, 0.0, d * 0.25, h * 0.7, h + 0.45)
-    box(m, -hw - 0.1, -hd - 0.1, -1.2 - L.house_lift(index), hw + 0.1, hd + 0.1, 0.02, 'basalt')  # footing into the slope
+        chimney(m, 0.0, -d * 0.25, h * 0.7, h + 0.45)
+    box(m, -hw - 0.1, -hd - 0.1, -1.2, hw + 0.1, hd + 0.1, 0.02, 'turf')  # earth into the slope
 
 
 def houses(s):
     for i, (cx, cy, w, d, h, deg, kind) in enumerate(L.HOUSES):
-        at = (cx, cy, L.ground_z(cx, cy) + L.house_lift(i))
+        at = (cx, cy, L.ground_z(cx, cy))
         m = s.mesh(f'House{i + 1:02}', at, L.HOUSE_CELL0 + i)
         lit = s.mesh(f'Lit{i + 1:02}', at, L.LIT_CELL0 + i)
         house(m, lit, w, d, h, kind, i)
@@ -494,6 +494,11 @@ def houses(s):
             mesh.vertices[:] = [turn(v, deg / 360.0) for v in mesh.vertices]
         top = L.chimney(i)
         if top:                                                # its smoke, shown with the house
+            # Keep a short trace at the cap while the main wisp drifts away.
+            # It uses the same visibility cell as the house's smoke.
+            base = s.mesh(f'SmokeBase{i + 1:02}', top, L.SMOKE_CELL0 + i)
+            base.face([(-.24, 0, 0), (.24, 0, 0), (.34, 0, .8), (-.34, 0, .8)], 'smoke')
+            base.face([(0, -.24, 0), (0, .24, 0), (0, .34, .8), (0, -.34, .8)], 'smoke')
             smoke = s.mesh(f'Smoke{i + 1:02}', top, L.SMOKE_CELL0 + i)
             # Crossed cards start at the cap; the director lifts, drifts and fades them.
             smoke.face([(-.8, 0, 0), (.8, 0, 0), (.8, 0, 2.2), (-.8, 0, 2.2)], 'smoke')

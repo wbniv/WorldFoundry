@@ -247,7 +247,9 @@ def camera(minute, second, still):
 
 # ---- the frame -----------------------------------------------------------------------------------------------------------
 def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, numerals=N.DEFAULT,
-          smoke=1, surf=1, fall=1, grass=1, birds=1, sky=1, sea_motion=1, boat_motion=1, sky_detail=1, time_of_day=0,
+          smoke=1, surf=1, fall=1, grass=1, birds=1, sky=1, sea_motion=1, boat_motion=1, sky_detail=1, time_of_day=0, wind=1,
+          wind_cycle=2, smoke_cycle=1, smoke_spacing=31, smoke_drift=160, smoke_rise=240, smoke_opacity=45,
+          smoke_size=50, smoke_growth=120, smoke_fade_in=20, smoke_fade_out=55,
           wall_day=0, seasonal_events=1):
     assert numerals in range(len(N.STYLES)), numerals
     w, cells = {}, {}
@@ -296,11 +298,17 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
     for i in L.SMOKES:
         name = f'Smoke{i + 1:02}'
         x, y, z = L.chimney(i)
-        u = frac(t / L.SMOKE_PERIODS[0] + i * .31)
-        w[name, 'x'], w[name, 'y'], w[name, 'z'] = x + 1.6 * u, y, z + 2.4 * u
-        w[name, 3051] = L.SMOKE_OPACITY * sm(u * 5) * (1 - sm((u - .55) / .45))
+        u = frac(t / (6, 9, 12, 18)[smoke_cycle] + i * smoke_spacing / 100)
+        direction = t * wind / (60, 120, 300, 600)[wind_cycle]
+        w[name, 'x'] = x + smoke_drift / 100 * u * cosr(direction)
+        w[name, 'y'] = y + smoke_drift / 100 * u * sinr(direction)
+        w[name, 'z'] = z + smoke_rise / 100 * u
+        w[name, 'a'] = -smoke_drift / 4000 * sinr(direction)
+        w[name, 'b'] = smoke_drift / 4000 * cosr(direction)
+        w[name, 3051] = smoke_opacity / 100 * sm(u * 100 / smoke_fade_in) * (1 - sm((u * 100 - smoke_fade_out) / (100 - smoke_fade_out)))
+        w[f'SmokeBase{i + 1:02}', 3051] = smoke_opacity / 100
         for axis in (3040, 3041, 3042):
-            w[name, axis] = .5 + 1.2 * u
+            w[name, axis] = (smoke_size + smoke_growth * u) / 100
 
     # day, dusk, night and dawn: the sky domes and the two lights (HOWTO "Day and night recipe")
     day = sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600))
@@ -551,6 +559,12 @@ def selftest():
     def jump(a, b):
         worst = 0.0
         for key, v in a.items():
+            # A wisp resets to its chimney only after fading away. Its
+            # position is not visible across that reset; opacity is.
+            if key[0].startswith('Smoke') and key[1] in ('x', 'y', 'z'):
+                opacity = (key[0], 3051)
+                if max(a[opacity], b[opacity]) < 0.001:
+                    continue
             if key in L.SAWTOOTH:
                 step = L.SAWTOOTH[key]
                 worst = max(worst, abs((b[key] - v + step / 2) % step - step / 2))

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/7d5e562c4) | Shape Yule village into varied turf farmsteads |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/c43158b97) | Improve Yule Lads Cove settings and audit |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ec5291938) | Consecutive disk reads verified on cast1; the 0.1 s Gompa difference not pursued |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/36ff7ad68) | Docs: consecutive disk reads (in progress, cast1 timing A/B pending) |
@@ -20,6 +21,10 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+7d5e562c4	author	Will Norris
+7d5e562c4	added	24
+7d5e562c4	deleted	3
+7d5e562c4	files	1
 c43158b97	author	Will Norris
 c43158b97	added	3
 c43158b97	deleted	3

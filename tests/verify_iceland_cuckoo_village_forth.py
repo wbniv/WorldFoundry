@@ -36,6 +36,7 @@ L, tl, _F, D = level_modules.load("iceland_cuckoo_village", "layout", "timeline"
 
 HOST = (mm.HOST
         .replace('static std::vector<W> writes;', 'static std::vector<W> writes;\nstatic std::map<std::pair<int,int>, float> props;')
+        .replace('  else if ((int)id == 178) { zf_pop(c); zf_pop(c); zf_push(c, 0.0f); zf_push(c, 0.0f); }\n', '')
         .replace('  else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}',
                  '''  else if ((int)id == 178) { int f = (int)zf_pop(c); int a = (int)zf_pop(c); auto it = props.find({a, f});
     zf_push(c, it == props.end() ? 0.0f : it->second); zf_push(c, it == props.end() ? 0.0f : 1.0f); }
@@ -56,8 +57,12 @@ CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C"
 # the settings holder's field indices, as the catalog tool gives them for icelandvillagesettings.oad (checked against
 # the exported actor map by tests/test_iceland_cuckoo_village.py)
 FIELDS = {"Window lights": 129, "Camera motion": 130, "Houses": 131, "Seasonal events": 132, "Numerals": 133,
-          "Chimney smoke": 139, "Surf foam": 140, "Waterfall streaks": 141, "Grass": 142, "Shore puffins": 143,
-          "Sky": 144, "Clockwork show": 145, "Sea motion": 146, "Boat motion": 147, "Sky detail": 148, "Time of day": 149}
+          "Surf foam": 139, "Waterfall streaks": 140, "Grass": 141, "Shore puffins": 142,
+          "Sky": 143, "Clockwork show": 144, "Sea motion": 145, "Boat motion": 146, "Sky detail": 147, "Time of day": 148,
+          "Chimney smoke": 150, "Changing wind": 151, "Wind cycle": 152, "Smoke cycle": 153,
+          "Smoke phase spacing percent": 154, "Smoke drift cm": 155, "Smoke rise cm": 156,
+          "Smoke opacity percent": 157, "Smoke starting size percent": 158, "Smoke growth percent": 159,
+          "Smoke fade in percent": 160, "Smoke fade out start percent": 161}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -154,7 +159,7 @@ def compare(tag, got, want, ids, ix, bad, worst):
         # A rising puff wraps from its end pose to its start pose while fully
         # transparent. Float32 rounding can put the two clocks on opposite
         # sides of that invisible wrap; still compare the opacity itself.
-        if (name.startswith('Smoke') and axis in ('x', 'z', 3040, 3041, 3042)
+        if (name.startswith('Smoke') and axis in ('x', 'y', 'z', 3040, 3041, 3042)
                 and poses.get((name, 3051), 1) < 1 / 255
                 and writes.get((ix[name], 3051), 1) < 1 / 255):
             continue
@@ -180,6 +185,20 @@ def run(tmp: Path):
     bad, worst, count = [], {"pos": 0.0, "rot": 0.0}, 0
     try:
         here = host.here()
+        for label, argument, value, default in (
+            ("Changing wind", "wind", 0, 1), ("Wind cycle", "wind_cycle", 0, 2),
+            ("Smoke cycle", "smoke_cycle", 2, 1), ("Smoke phase spacing percent", "smoke_spacing", 50, 31),
+            ("Smoke drift cm", "smoke_drift", 50, 160), ("Smoke rise cm", "smoke_rise", 100, 240),
+            ("Smoke opacity percent", "smoke_opacity", 20, 45),
+            ("Smoke starting size percent", "smoke_size", 80, 50), ("Smoke growth percent", "smoke_growth", 30, 120),
+            ("Smoke fade in percent", "smoke_fade_in", 40, 20),
+            ("Smoke fade out start percent", "smoke_fade_out", 75, 55),
+        ):
+            host.proc.stdin.write(f"P {ix[L.SETTINGS_TYPE]} {FIELDS[label]} {value}\n")
+            compare(f"{label}={value}", host.frame(10, 1, 15), tl.frame(10, 1, 15, **{argument: value}),
+                    ids, ix, bad, worst)
+            host.proc.stdin.write(f"P {ix[L.SETTINGS_TYPE]} {FIELDS[label]} {default}\n")
+            count += 1
         for still, lights, houses, numerals in ((0, 1, L.DEFAULT_HOUSES, 0), (1, 1, L.DEFAULT_HOUSES, 0),
                                                 (0, 0, L.DEFAULT_HOUSES, 0), (0, 1, 0, 0), (0, 1, 6, 0), (1, 0, 24, 0),
                                                 (0, 1, L.DEFAULT_HOUSES, 1), (1, 0, 24, 2)):

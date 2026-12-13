@@ -53,6 +53,20 @@ def test_houses_show_the_first_n_sites_and_their_lights_follow():
     assert not any(cells[L.LIT_CELL0 + i] for i in range(L.MAX_HOUSES)), "no lit windows at noon"
 
 
+def test_smoke_settings_change_wind_and_wisp():
+    L, tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")
+    i = L.SMOKES[0]
+    name = f"Smoke{i + 1:02}"
+    x, y, z = L.chimney(i)
+    steady = tl.frame(10, 1, 15, wind=0, smoke_drift=0, smoke_rise=0, smoke_opacity=0)[0]
+    assert (steady[name, 'x'], steady[name, 'y'], steady[name, 'z']) == (x, y, z)
+    assert steady[name, 3051] == 0
+    turning = tl.frame(10, 1, 15, wind=1)[0]
+    fixed = tl.frame(10, 1, 15, wind=0)[0]
+    assert abs(turning[name, 'y'] - y) > .1
+    assert abs(fixed[name, 'y'] - y) < 1e-9
+
+
 def test_effect_controls_are_bound_to_the_correct_models():
     L, scene = level_modules.load("iceland_cuckoo_village", "layout", "scene")
     models = scene.build().models

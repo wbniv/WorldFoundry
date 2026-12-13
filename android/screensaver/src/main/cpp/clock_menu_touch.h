@@ -8,25 +8,27 @@
 
 class ClockMenuTouch {
 public:
-    void down(int pointer, float x, float y, int row) {
+    void down(int pointer, float x, float y, int row, float rowHeight = 100.f) {
         if (pointer_ >= 0) return;
         pointer_ = pointer;
         x_ = x;
         y_ = y;
+        lastY_ = y;
+        rowHeight_ = rowHeight > 0 ? rowHeight : 100.f;
         row_ = row;
         dragged_ = false;
     }
 
     void move(int pointer, float y, MenuKeyLatch& keys) {
         if (pointer != pointer_) return;
-        const float dy = y - y_;
-        if (!dragged_ && std::fabs(dy) < 32.f) return;
+        (void)keys;
+        if (!dragged_ && std::fabs(y - y_) < rowHeight_ * .32f) return;
         dragged_ = true;
-        const uint32_t next = dy < 0 ? wftouch::Down : wftouch::Up;
-        if (next != held_) {
-            if (held_) keys.keyUp(held_);
-            keys.keyDown(next);
-            held_ = next;
+        const float dy = y - lastY_;
+        const int steps = int(dy / rowHeight_);
+        if (steps) {
+            pending_ -= steps;
+            lastY_ += steps * rowHeight_;
         }
     }
 
@@ -34,13 +36,27 @@ public:
         if (pointer != pointer_) return -1;
         const int chosen = !dragged_ && row_ >= 0 && row == row_ &&
                            std::fabs(x - x_) < 24.f && std::fabs(y - y_) < 24.f ? row : -1;
-        cancel(keys);
+        pointer_ = -1;
+        row_ = -1;
+        dragged_ = false;
         return chosen;
     }
 
+    // A press and a release frame per row: the menu responds to edges, not
+    // repeated held frames. Pending steps survive the end of a quick swipe.
+    uint32_t tick() {
+        if (release_) { release_ = false; return 0; }
+        if (!pending_) return 0;
+        const bool down = pending_ > 0;
+        pending_ += down ? -1 : 1;
+        release_ = true;
+        return down ? wftouch::Down : wftouch::Up;
+    }
+
     void cancel(MenuKeyLatch& keys) {
-        if (held_) keys.keyUp(held_);
-        held_ = 0;
+        (void)keys;
+        pending_ = 0;
+        release_ = false;
         pointer_ = -1;
         row_ = -1;
         dragged_ = false;
@@ -52,5 +68,7 @@ private:
     float x_ = 0;
     float y_ = 0;
     bool dragged_ = false;
-    uint32_t held_ = 0;
+    float lastY_ = 0, rowHeight_ = 100.f;
+    int pending_ = 0;
+    bool release_ = false;
 };

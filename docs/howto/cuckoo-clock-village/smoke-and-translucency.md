@@ -124,11 +124,48 @@ The coplanar check skips faces pointing straight down (bottoms resting on someth
 
 | Setting | Type | What it does | Status |
 |---|---|---|---|
-| **Chimney smoke** | live checkbox, default On | Hides the smoke and stops posing it | Standard for a village with smoke (Gompa) |
+| **Chimney smoke** | live checkbox, default On | Shows or hides chimney smoke | Standard for a village with smoke (Gompa) |
 | **Snowfall** | live radio: Winter months / On / Off | Snow by the local date, always, or never | Standard weather shape (HOWTO) |
 | **Cloud sea** | live radio: Translucent / Opaque | Mist layers over a floor, or the old single disc | Gompa; the default must be Translucent |
 
 A device-dependent default (smoke off on cast1 only) is not possible today: the level-settings interface gives the director no device tier, and adding one is an engine change.
+
+#### Smoke controls and wind
+
+Put smoke controls on a **Smoke** page of the level's settings object and connect them to the live director and its reference model. Yule Lads' Cove exposes the smoke toggle, changing wind and its cycle, wisp cycle and chimney staggering, sideways drift and rise, opacity, starting size, growth, and fade-in and fade-out timing. Defaults should reproduce the reviewed appearance. Cycle choices should divide the hour when the animation is driven by time within the hour, so the hour boundary does not produce a direction or phase jump.
+
+The cove's shared wind turns slowly; all chimneys use the same direction while their wisps keep independent phases. Each wisp also leans in that direction; the lean follows the drift control and becomes upright at zero drift. Turning changing wind off holds a steady direction; it does not stop wisps rising, drifting away and fading. Keep the smoke pivot at the chimney cap and use the house's rotation and position when calculating that pivot. A detached-looking plume can also come from a real chimney hidden by a nearer roof, a cliff or the camera angle. Check the source in the main view and along the Journey, at different house counts; prefer adjusting chimney placement or the layout to lifting houses on visible plinths. Check the motion at several wind directions, not only one still.
+
+The smoke controls feed the same animation in the level director and the reference model:
+
+```mermaid
+flowchart LR
+    S[Smoke settings] --> W[Shared wind direction]
+    S --> P[Per-chimney phase]
+    W --> D[Sideways drift and lean]
+    P --> D
+    P --> R[Rise, growth and fade]
+    C[Chimney cap in world space] --> O[Wisp pose]
+    D --> O
+    R --> O
+```
+
+Viewed from the side, each wisp begins at the cap, then rises, leans and drifts with the wind while fading. This is a sequence of positions for one wisp, not a rigid pipe:
+
+```text
+                         .  faded wisp
+                    .  /     wind →
+                .  /
+             .  /
+          .  /
+       [chimney cap]
+       /\  turf roof
+      /  \__________
+```
+
+Yule Lads' Cove also uses a short smoke trace anchored at each cap, so a drifting wisp does not leave the chimney completely bare. The trace shares the house's smoke visibility cell and follows the opacity setting. Check it in motion: an anchored trace cannot make a chimney visible when another object blocks it.
+
+Test each live control against the actual director as well as the reference model. A fully transparent wisp may reset to its chimney between frames; compare its opacity at that boundary and do not treat its invisible positional reset as a visible jump. Do not relax continuity checks while the wisp is visible.
 
 ## Materials: the four properties
 
@@ -162,13 +199,12 @@ The documented export list in level-building.md names `wf_texture_palette`, `wf_
 
 ## Open items
 
-- Gompa's smoke fade does not reach its textured cards (desktop capture, 2026‑12‑12); the TODO tracks the fix.
 - The opaque coplanar pairs listed above: none seen flickering on cast1 at night (Gompa's `Rock`, Lantern Bridge's `BackWall`); a daylight look at each pair located on screen would settle them.
 - The GPU cost of large translucent sheets and veils on cast1; the cost of a per-frame opacity fade.
 - Steam: no village yet; spike it.
 - A matched snow comparison (original, cards, off) in one build and one camera.
 - `wf_double_sided` and mailbox 3051 in [level-building.md](../../level-building.md).
-- Cloudgate Gompa builds and poses its smoke cards, cloud sea and snow with the module, and Yule Lads' Cove's face test imports `zfight` (2026‑12‑12, Gompa's standalone rebuilt byte-identical). Yule Lads' Cove's generator and timeline still build their own puff column and sway; the Dutch village and Lantern Bridge use the module only in its tests.
+- Cloudgate Gompa builds and poses its smoke cards, cloud sea and snow with the module. Yule Lads' Cove builds textured smoke cards with its own director and wind controls; the Dutch village and Lantern Bridge use the module only in its tests.
 
 ---
 

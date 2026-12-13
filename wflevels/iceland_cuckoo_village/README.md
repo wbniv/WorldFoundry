@@ -38,6 +38,8 @@ license review of every shared build tool or the generated concept image.
 
 ## Build, test, capture
 
+The **Smoke** settings page controls visibility, changing wind, wind and wisp cycles, phase spacing, drift, rise, opacity, starting size, growth, and fade timing. The shared wind turns over five minutes by default; switching it off keeps a steady direction. Smoke continues to rise and drift away. Chimneys sit toward the front of their roofs, but some can still be obscured from the front by intervening roofs or the bank; review those views before accepting the composition.
+
 From the repository root:
 
 ```sh
@@ -134,8 +136,9 @@ first engine capture, and the HOWTO's layout checks still pass on the level's ho
 4. **Puffin ledge**: (−19, −4) sat on mark 1; the mechanical puffins' rock now stands on the beach at (−21, −10.2).
 5. **House sites 19, 20 and 23** (fish sheds): on the front view's sightlines to marks 1, 2, 12 and 13 once Houses
    passed 18; moved seaward onto the beach, below those sightlines.
-6. **Smoke sources in the front view:** four houses obscured by the bay bank are raised 2 m with foundations extending
-   into the ground. The eleventh hut moves to (16, 15) before the setback and is raised 0.5 m so the clock does not hide its smoke source.
+6. **Smoke sources and terrain:** houses sit at the local ground height, with turf-coloured earth extending into the slope.
+   The eleventh hut moves to (16, 15) before the setback to clear the cliff. Some chimneys may be hidden behind the bank
+   from the front camera; do not raise houses on exposed plinths to reveal them.
    [Before and after captures](../../docs/diagnostics/yule-smoke-house-count-2026-12-13/).
 7. **Setback:** the houses, church, cliff and peaks move 2 m back from the procession. Shoreline fish racks retain
    their locations to keep the performers' marks visible. The waterfall and upper stream follow the cliff; the Journey

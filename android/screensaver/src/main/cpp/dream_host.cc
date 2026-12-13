@@ -312,7 +312,7 @@ static bool menuRowTouch(const TouchRecord& e, float fx, float fy) {
             const float x = p.x * fx, y = p.y * fy;
             const int row = levelmenu::TouchRowAt(x, y, w, h);
             if (e.action == TouchBridge::kActionDown || e.action == TouchBridge::kActionPointerDown)
-                clockMenuTouch.down(p.id, x, y, row);
+                clockMenuTouch.down(p.id, x, y, row, 100.f * std::min(float(w) / 1920.f, float(h) / 1080.f));
             else {
                 const int chosen = clockMenuTouch.up(p.id, x, y, row, menuKeys);
                 if (chosen >= 0) {
@@ -445,7 +445,7 @@ extern "C" void WFAndroidPumpEvents() {
             menuKeys.clearLatch();
         }
         pumpTouch(surfaceWidth, surfaceHeight);
-        HALInjectJoystickButtons(menuKeys.takeFrame());
+        HALInjectJoystickButtons(menuKeys.takeFrame() | clockMenuTouch.tick());
         if (backPending.exchange(false)) applyMenuBack();
     } else if (levelmenu::Drawer()) {
         levelmenu::SetDrawer(nullptr);

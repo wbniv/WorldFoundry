@@ -10,16 +10,26 @@ int main() {
 
     touch.down(1, 100, 300, 3);
     touch.move(1, 200, keys);
-    assert(keys.takeFrame() == wftouch::Down);
-    assert(keys.takeFrame() == wftouch::Down); // Hold supports menu repeat.
+    assert(touch.tick() == wftouch::Down);
+    assert(touch.tick() == 0);
+    assert(touch.tick() == 0); // A stationary finger does not keep scrolling.
     assert(touch.up(1, 100, 200, 1, keys) == -1);
     assert(keys.takeFrame() == 0);
 
     touch.down(2, 100, 200, 1);
     touch.move(2, 300, keys);
     touch.up(2, 100, 300, 3, keys);
-    assert(keys.takeFrame() == wftouch::Up); // A quick swipe survives one frame.
-    assert(keys.takeFrame() == 0);
+    assert(touch.tick() == wftouch::Up); // A quick swipe survives release.
+    assert(touch.tick() == 0);
+
+    touch.down(4, 100, 500, 1);
+    touch.move(4, 200, keys);
+    touch.up(4, 100, 200, 1, keys);
+    for (int i = 0; i < 3; ++i) {
+        assert(touch.tick() == wftouch::Down);
+        assert(touch.tick() == 0);
+    }
+    assert(touch.tick() == 0);
 
     touch.down(3, 100, 200, 1);
     touch.move(3, 150, keys);

@@ -195,19 +195,13 @@ def ground_z(x, y):
         return SEA_Z - 0.7
     if y < BEACH[3]:
         return SEA_Z * (BEACH[3] - y) / (BEACH[3] - BEACH[1])
-    # PHASE 4: the bank rose to 3.9 m, so the terraces behind it rise too (to 1.8 m by y = 7.5, 4.2 m by the ridge's
-    # foot), or the bank hid every house from the front view
+    # The hillside rises behind the bank, carrying the houses with it.
     if y < 4.5:
         return 0.0
     if y < 7.5:
         u = (y - 4.5) / 3.0
-        return 1.8 * u * u * (3 - 2 * u)
-    return 1.8 + min(1.0, (y - 7.5) / 9.0) * 2.4
-
-
-def house_lift(i):
-    """Lift bank-hidden sites and the relocated hut, retaining buried foundations."""
-    return 2.0 if i in (2, 3, 6, 7) else .5 if i == 10 else 0.0
+        return 3.0 * u * u * (3 - 2 * u)
+    return 3.0 + min(1.0, (y - 7.5) / 9.0) * 1.2
 
 
 def chimney(i):
@@ -215,9 +209,9 @@ def chimney(i):
     cx, cy, w, d, h, deg, kind = HOUSES[i]
     if kind not in ('farm', 'hut'):
         return None
-    lx, ly, top = (0.0, d * 0.2, h + 0.55) if kind == 'farm' else (0.0, d * 0.25, h + 0.45)
+    lx, ly, top = (0.0, -d * 0.25, h + 0.55) if kind == 'farm' else (0.0, -d * 0.25, h + 0.45)
     a = math.radians(deg)
-    return (cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a), ground_z(cx, cy) + house_lift(i) + top)
+    return (cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a), ground_z(cx, cy) + top)
 
 
 SMOKES = [i for i in range(len(HOUSES)) if chimney(i) is not None]
@@ -265,9 +259,10 @@ GRASS_PERIODS = (4.0, 5.0)
 LEDGE_BIRDS = 5
 LEDGE_PERIOD = 3.0
 SMOKE_PERIODS = (9.0,)
+WIND_PERIOD = 300.0          # a shared, slowly turning wind; divides the hour for a seamless loop
 SMOKE_OPACITY = 0.45          # the chimney smoke's material opacity (wf_opacity): sky and chimney show through
 SAWTOOTH = {('FallStreaks', 'z'): FALL_STEP}    # wraps by exactly one pattern step: not a jump (HOWTO pitfall)
-PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD) + GRASS_PERIODS + SMOKE_PERIODS + (900.0, 3600.0)
+PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD, WIND_PERIOD) + GRASS_PERIODS + SMOKE_PERIODS + (900.0, 3600.0)
 
 # ---- global user mailboxes ---------------------------------------------------------------------------------------------
 HOUSE_CELL0 = 200              # house i is drawn while cell 200 + i is 1 (i < Houses)
@@ -292,6 +287,13 @@ SETTINGS = (('still', 'Camera motion', 0), ('houses', 'Houses', DEFAULT_HOUSES),
             ('fall', 'Waterfall streaks', 1), ('grass', 'Grass', 1), ('birds', 'Shore puffins', 1),
             ('sky-visible', 'Sky', 1), ('clockwork', 'Clockwork show', 1),
             ('sea-motion', 'Sea motion', 1), ('boat-motion', 'Boat motion', 1), ('sky-detail', 'Sky detail', 1),
+            ('wind', 'Changing wind', 1),
+            ('wind-cycle', 'Wind cycle', 2), ('smoke-cycle', 'Smoke cycle', 1),
+            ('smoke-spacing', 'Smoke phase spacing percent', 31),
+            ('smoke-drift', 'Smoke drift cm', 160), ('smoke-rise', 'Smoke rise cm', 240),
+            ('smoke-opacity', 'Smoke opacity percent', 45), ('smoke-size', 'Smoke starting size percent', 50),
+            ('smoke-growth', 'Smoke growth percent', 120), ('smoke-fade-in', 'Smoke fade in percent', 20),
+            ('smoke-fade-out', 'Smoke fade out start percent', 55),
             ('time-preview', 'Time of day', 0))
 
 

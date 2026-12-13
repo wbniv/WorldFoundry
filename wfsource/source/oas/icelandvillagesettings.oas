@@ -10,7 +10,6 @@ TYPEHEADER(Iceland Village Settings,IcelandVillageSettings)
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
     PROPERTY_SHEET_HEADER(Scene effects,0)
-    TYPEENTRYINT32(Chimney smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show smoke above visible houses")
     TYPEENTRYINT32(Surf foam,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the moving foam lines on the shore")
     TYPEENTRYINT32(Waterfall streaks,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the moving waterfall streaks")
     TYPEENTRYINT32(Grass,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show the swaying grass")
@@ -21,6 +20,20 @@ TYPEHEADER(Iceland Village Settings,IcelandVillageSettings)
     TYPEENTRYINT32(Boat motion,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Rock the moored boat")
     TYPEENTRYINT32(Sky detail,,0,1,1,"Full|Reduced",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose full or reduced sky mesh detail")
     TYPEENTRYINT32(Time of day,,0,4,0,"Local|Dawn|Day|Dusk|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview sky and lighting; the clock continues to show local time")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Smoke,0)
+    TYPEENTRYINT32(Chimney smoke,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show smoke above visible houses")
+    TYPEENTRYINT32(Changing wind,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Turn the shared wind; off keeps a steady direction")
+    TYPEENTRYINT32(Wind cycle,,0,3,2,"1 minute|2 minutes|5 minutes|10 minutes",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Time for the wind to turn once")
+    TYPEENTRYINT32(Smoke cycle,,0,3,1,"6 seconds|9 seconds|12 seconds|18 seconds",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Time for each wisp to rise and fade")
+    TYPEENTRYINT32(Smoke phase spacing percent,,0,100,31,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Stagger between neighbouring chimneys")
+    TYPEENTRYINT32(Smoke drift cm,,0,400,160,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Maximum sideways drift in centimetres")
+    TYPEENTRYINT32(Smoke rise cm,,0,600,240,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Maximum rise in centimetres")
+    TYPEENTRYINT32(Smoke opacity percent,,0,100,45,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Maximum wisp opacity")
+    TYPEENTRYINT32(Smoke starting size percent,,10,200,50,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Wisp size when emitted")
+    TYPEENTRYINT32(Smoke growth percent,,0,300,120,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How much each wisp grows")
+    TYPEENTRYINT32(Smoke fade in percent,,1,99,20,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Part of its cycle spent fading in")
+    TYPEENTRYINT32(Smoke fade out start percent,,1,99,55,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Point in its cycle where fading out starts")
     PROPERTY_SHEET_FOOTER
     @include about_settings.inc
 TYPEFOOTER
