@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/05f409146) | Improve touch menus and Yule Cove smoke |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/7d5e562c4) | Shape Yule village into varied turf farmsteads |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/c43158b97) | Improve Yule Lads Cove settings and audit |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/ec5291938) | Consecutive disk reads verified on cast1; the 0.1 s Gompa difference not pursued |
@@ -21,6 +22,10 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+05f409146	author	Will Norris
+05f409146	added	2
+05f409146	deleted	0
+05f409146	files	1
 7d5e562c4	author	Will Norris
 7d5e562c4	added	24
 7d5e562c4	deleted	3
