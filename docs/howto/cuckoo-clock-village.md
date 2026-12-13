@@ -164,6 +164,17 @@ For scenery changes, compare original and optimized geometry from both the Still
 - Ask for the look explicitly (handcrafted, or realistic materials), and label results as visual targets, not captures.
 - **Running `codex exec` from a script (seen 2026‑12‑12, Marigold Plaza):** pass `stdin=subprocess.DEVNULL`. Inside the tool shell its stdin is an inherited socket that never closes, and `codex exec` waits on it (a test hung for 10 minutes; with it closed the same job took 63 seconds). Run one job at a time, or compare hashes afterwards: with four parallel jobs one result was a copy of another job's image. [`run_codex.py`](../../wflevels/mexican_cuckoo_village/textures/run_codex.py) does both and skips a prompt whose image already exists.
 
+## Palette study
+
+**Do it right after the concept art and before any texture map, flag or mockup** (Will, 2026‑12‑13: "update process and template so that the palette study is done as part of the initial planning"; the first one, [Marigold Plaza's](../plans/2026-12-12-mexican-cuckoo-village/palette-study/palette-study.html), came from "i super like its colors"). The concept painting is the village's visual target, so its colours are measured, not eyeballed:
+
+1. Run [`palette_study.py`](cuckoo-clock-village/palette-study/palette_study.py) on the painting (see its [README](cuckoo-clock-village/palette-study/README.md)). It writes a one-page study (12 colours by coverage, three bands, hue and value histograms, WCAG contrast for the pairs a clock has to read, ramps for the hero hues, illustrative day and night grades), `palette.json` and a GIMP/Blender `palette.gpl`.
+2. **The plan states the palette** from `palette.json`, with names, and says where an earlier guess differs from the measurement and which wins (Marigold Plaza had guessed marigold, magenta and turquoise more saturated than the painting holds; the painting has almost no turquoise at all).
+3. **Everything coloured reads that one palette:** the Codex texture prompts (name the measured hex colours), the flag, pennant and string colour banks (choose them against the sky and wall tones they hang in front of, using the study's contrast numbers), the mockups' stand-in colours, and the day and night grades. Check a finished texture page with `palette_study.py --check page.png palette.json`.
+4. **Fix weak pairs on paper**, not after the build: a pair under 3:1 (an accent on its wall, flags on the sky) gets a darker value, an outline or a different colour. The dial's numerals and hands need 4.5:1 or better.
+5. Pure black is the engine's transparent key, so no palette colour is black; the study lifts any to near-black.
+6. The day and night grades on the page are proposals computed from the dusk colours, not art; the plan labels them so.
+
 ## Assets and care
 
 - **Standard:** original or licensed assets with the licence recorded; no brands, logos or protected designs.
@@ -175,7 +186,7 @@ For scenery changes, compare original and optimized geometry from both the Still
 
 ## Process
 
-1. **Plan** with mockups (day, night, performance, settings form), grey-box and wireframe views, the generated and catalogued texture maps, and diagrams. Start from the [attached files](#starting-a-village-the-attached-files), including the [plan template](cuckoo-clock-village/plan-template.md). The plan stops at "awaiting review"; the level is built after approval.
+1. **Plan**, starting with the concept art and its **[palette study](#palette-study)**, with mockups (day, night, performance, settings form), grey-box and wireframe views, the generated and catalogued texture maps, and diagrams. Start from the [attached files](#starting-a-village-the-attached-files), including the [plan template](cuckoo-clock-village/plan-template.md). The plan stops at "awaiting review"; the level is built after approval.
 2. **Spike what is risky first**, on a device (many animated cloths, translucent steam, a very tall layout), before committing the design to it. **Grey-box** the sightlines and camera route.
 3. **Clock first:** `timeline.py`, director and VM test.
 4. **Dress** the troupe and animal, then the village.
@@ -192,6 +203,7 @@ A new village starts from this page and the files in [`cuckoo-clock-village/`](c
 | File | What it gives a plan |
 |---|---|
 | [village_layout_checks.py](cuckoo-clock-village/village_layout_checks.py) | The layout checks: dial at least 10 % of picture height from the front eye (D1), house sites (any number) that do not overlap, keep out of the clock building, bank and lane, and by default do not sit in rows (a village that is properly laid out in rows passes `rows_max=None` and says why), nothing standing in front of the dial, procession marks spaced. |
+| [palette-study/palette_study.py](cuckoo-clock-village/palette-study/palette_study.py) | The palette study: measures the concept painting into one palette (`palette.json`, `palette.gpl`) and a one-page study with contrast numbers; `--check` rates a texture page against it. [README](cuckoo-clock-village/palette-study/README.md) and [tests](cuckoo-clock-village/palette-study/test_palette_study.py). |
 | [render_pngs.sh](cuckoo-clock-village/render_pngs.sh) | Renders every mockup `.html` in a plan's bundle directory to a same-basename 1440 × 900 PNG with headless Chrome. |
 | [plan-template.md](cuckoo-clock-village/plan-template.md) | The plan's outline: every section a village plan must have, in order, with what each must say. Copy it to `docs/plans/`, fill it in, and keep every heading (Will, 2026‑12‑12). |
 | [cloth-and-flags.md](cuckoo-clock-village/cloth-and-flags.md) | The sub-HOWTO for cloth on strings: the standard, measured cast1 costs, the recipe, texture and UV rules, placement, verification and pitfalls. |
@@ -275,6 +287,7 @@ A new village joins the end of the roster, so it sits at the end of the biggest 
 - [ ] Entry at `09:59:59`, `10:00:10`, `10:30:04` and `23:59:59`, and clock jumps both ways, give correct poses and no call burst.
 - [ ] A full camera loop shows no clipping or blocked performance.
 - [ ] Every setting visibly changes the running level.
+- [ ] Every texture page, flag bank and effect colour keeps to the measured palette (`palette_study.py --check`), and no pair the level has to read is under its contrast target.
 - [ ] The About sheet shows the name, the version (equal to `VERSION`) and the concept thumbnail, read-only, on the TV form and the phone.
 - [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure.
 - [ ] Chromecast: readability, frame rate and a sustained run are recorded.

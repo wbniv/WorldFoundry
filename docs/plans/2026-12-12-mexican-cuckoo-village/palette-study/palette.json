@@ -322,7 +322,7 @@
    "#8e7b7a",
    "#c983c0",
    "#8673cd",
-   "#3f291d",
+   "#3e2921",
    "#96aeaa"
   ],
   "dusk (the painting, as measured)": [
@@ -336,7 +336,7 @@
    "#76656c",
    "#b96eba",
    "#7058c4",
-   "#1a0805",
+   "#1a0808",
    "#82a0a4"
   ],
   "night (illustrative grade)": [
@@ -350,7 +350,7 @@
    "#393043",
    "#652977",
    "#381785",
-   "#080105",
+   "#080107",
    "#345364"
   ]
  },
@@ -547,18 +547,18 @@
   },
   {
    "cover": 0.03555184876285794,
-   "hex": "#1a0805",
+   "hex": "#1a0808",
    "lch": [
     0.16271981609778163,
     0.035026288207819306,
     33.91064968489561
    ],
    "name": "deep brown",
-   "plan_distance": 0.2004,
+   "plan_distance": 0.1986,
    "rgb": [
     26,
     8,
-    5
+    8
    ]
   },
   {
@@ -617,6 +617,7 @@
   675
  ],
  "source": "concept-painting.png",
+ "title": "Marigold Plaza: colour and palette study",
  "value_bins": [
   0.01,
   0.0484,

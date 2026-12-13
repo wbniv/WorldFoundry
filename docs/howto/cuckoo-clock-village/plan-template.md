@@ -30,6 +30,10 @@ The concept art, labelled as a visual target and not a capture. The painting's d
 must not appear (see the HOWTO's "Concept art" for the Codex recipe). Keep the prompts in the bundle. The day,
 dusk and night looks themselves are listed under Mockups, which says what stands in for them when there is no art.
 
+### Palette study
+
+Run the [palette study](palette-study/README.md) on the concept art (HOWTO, "Palette study"), commit its page, `palette.json` and `palette.gpl` in `<bundle>/palette-study/`, and link the page here. State the measured palette (12 colours with coverage and names), the contrast results for the pairs the level must read (numerals, hands, lit windows, flags against sky and walls, accents against walls) and which pairs are weak with the fix chosen for each, and where an earlier colour guess differs from the measurement and which wins. Every later colour decision (texture prompts, flag and string banks, mockup colours, day and night grades) cites this palette.
+
 ## Shape and camera
 
 - Footprint (at least as large as the German village, 38 × 24 units), the clock building, the plaza, bays and routes.
@@ -93,7 +97,7 @@ without this section. Codex renders every raster 2D image (texture maps above al
    props, effects, the dial and hands, hatch, the animal, each performer, ground, hillside, skydome), its triangle
    estimate, and the texture page it uses.
 2. **Texture pages.** A table: page name, size, tiles or not, UV layout grid, palette, which models use it.
-   Palette comes from the concept art. State the perm page size chosen: 2048 × 2048 (16 MiB) is the art budget, not an engine limit (the engine's perm limit is 8192 × 8192), and textile-rs can grow it to
+   Palette comes from the concept art's measured palette (the palette study above). State the perm page size chosen: 2048 × 2048 (16 MiB) is the art budget, not an engine limit (the engine's perm limit is 8192 × 8192), and textile-rs can grow it to
    4096 × 4096. The level is the only thing running, so use all the VRAM that still fits on cast1: say what a bigger
    page would buy and cost, and how the largest page that fits will be found by measurement (HOWTO, "Assets and
    care").
@@ -119,6 +123,7 @@ All are self-contained 1440 × 900 pages with a same-basename PNG, under 512 KB
   footprint, and the touring camera's hillside path or a street level view. Each angle is its own page with a
   same-basename PNG, and the plan names the angle and what to check in it.
 - **Wireframe** view of the same scene, at least from the performance view and the oblique view.
+- The palette study page (`palette-study/palette-study.html`, from the concept art).
 - Day, dusk, night and performance looks: the concept art where it exists, labelled as a target; where it does not,
   drawings from the layout data, labelled as drawings (say which).
 - The settings form replica, with its About sheet (name, version, concept thumbnail).
