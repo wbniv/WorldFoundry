@@ -5,27 +5,23 @@
 
 The numerals I to XII sit upright on a ring at 0.58 of the dial radius, inside the painted border, in Liberation Serif Bold, deep blue-black
 (#1d1a22, not pure black: pure black is the engine's transparent key). The dial circle is found from the image (the
-corners are black), so the ring follows Codex's dial wherever it drew it.
+corners are black), so the ring follows Codex's dial wherever it drew it. The drawing is the shared dial module's
+compose_numerals (docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py).
 """
 import datetime
 import hashlib
-import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'
-ROMAN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
-INK = (29, 26, 34)
+DIAL_MODULE = HERE.parents[2] / 'docs/howto/cuckoo-clock-village/numerals-and-dial'
+if str(DIAL_MODULE) not in sys.path:
+    sys.path.insert(0, str(DIAL_MODULE))
+import dial_numerals as DN  # noqa: E402  the shared dial module: dial_circle and compose_numerals
 
-
-def dial_circle(im):
-    """Centre and radius of the dial: the bounding box of pixels that are not near-black."""
-    g = im.convert('L').point(lambda v: 255 if v > 24 else 0)
-    x0, y0, x1, y1 = g.getbbox()
-    return (x0 + x1) / 2, (y0 + y1) / 2, min(x1 - x0, y1 - y0) / 2
+FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'   # fonts-liberation
 
 
 def main():
@@ -34,14 +30,7 @@ def main():
         return 0
     src = HERE / 'src' / 'dial-face.png'
     out = HERE / 'src' / 'dial-face-numerals.png'
-    im = Image.open(src).convert('RGB')
-    cx, cy, r = dial_circle(im)
-    d = ImageDraw.Draw(im)
-    font = ImageFont.truetype(FONT, int(r * 0.15))
-    for k, n in enumerate(ROMAN):
-        a = math.radians(k * 30)
-        x, y = cx + math.sin(a) * r * 0.58, cy - math.cos(a) * r * 0.58
-        d.text((x, y), n, font=font, fill=INK, anchor='mm')
+    im, (cx, cy, r) = DN.compose_numerals(Image.open(src), DN.ROMAN_12, FONT, radius=0.58, size=0.15, ink=DN.INK)
     im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out, optimize=True)
     sha = hashlib.sha256(out.read_bytes()).hexdigest()
     with open(HERE / 'PROVENANCE.md', 'a') as f:

@@ -119,7 +119,7 @@ When the dial face is a painted texture (Marigold Plaza's Codex dial), the image
 ## Open items
 
 - Marigold Plaza's aperture and lit face are decided but not built or captured.
-- The Liberation Serif reproduction test does not run in the container images (no `fonts-liberation`).
+- The Liberation Serif reproduction test skips in `wf-linux-test:local` until the image is rebuilt with `task linux-test-image` (the Dockerfile has had `fonts-liberation` since 2026‑12‑13; the test passed that day in a one-off container with the package).
 - TV readability of each style has not been checked on a real television at viewing distance.
 - The 10 px guideline comes from one level's renders; no village has measured a threshold.
 - The HOWTO's D6 should list the 24-hour Roman and runes option and require the cue to switch at a fixed hour.

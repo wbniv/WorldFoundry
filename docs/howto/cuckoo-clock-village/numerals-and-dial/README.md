@@ -27,7 +27,7 @@ scripts/in-linux-container.sh bash -c 'cd /src/docs/howto/cuckoo-clock-village/n
 
 **Not extracted** (gaps):
 
-- **Marigold Plaza's composite is not proved in the container.** `compose_numerals` copies `compose_dial.py`'s arithmetic, and its reproduction test compares with the shipped `dial-face-numerals.png` byte for byte, but neither container image has Liberation Serif (`fonts-liberation`), so the test skips there. It has not been run anywhere else either.
+- **The Liberation Serif test skips in the built linux-test image until it is rebuilt.** [`Dockerfile.linux-test`](../../../../docker/Dockerfile.linux-test) installs `fonts-liberation` since 2026‑12‑13, but the local `wf-linux-test:local` tag was not rebuilt then (under 8 GB free). The composite was proved that day in a one-off copy of the image with the package installed: `compose_dial.py`, now calling `compose_numerals`, wrote a `dial-face-numerals.png` byte-identical to the shipped one (SHA-256 `98efaf92…f848c3`), and the reproduction test passed.
 - **The meshes.** Turning strokes and boxes into faces needs each level's mesh helper (Yule Lads' Cove's `scene.stroke` and `scene.box`, the German village's `Part.beam`); that stays in each generator.
 - **The director's Forth.** The ring switch is three lines a style in each level's director, with that level's cell numbers and word names; the sub-HOWTO shows the pattern.
 - **The fit's tick and boss radii** are not constants of Yule Lads' Cove's `numerals.py`: its timeline self-test passes 0.86 of the dial radius and 0.1 m, and the test here does the same with the original 1.95 m radius multiplied by the current scale, rather than reading it from the level.

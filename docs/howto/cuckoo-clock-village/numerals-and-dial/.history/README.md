@@ -1,8 +1,13 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/c43158b97) | Improve Yule Lads Cove settings and audit |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7d7c89b24) | Village HOWTO: numerals and the dial sub-HOWTO with a shared dial module |
 
 <!--history-meta v1
+c43158b97	author	Will Norris
+c43158b97	added	1
+c43158b97	deleted	1
+c43158b97	files	1
 7d7c89b24	author	Will Norris
 7d7c89b24	added	34
 7d7c89b24	deleted	0

@@ -88,6 +88,14 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends fonts-noto-core \
  && rm -rf /var/lib/apt/lists/*
 
+# Liberation Serif: Marigold Plaza's compose_dial.py draws its dial's Roman numerals in LiberationSerif-Bold.ttf, and
+# the shared dial module's reproduction test (docs/howto/cuckoo-clock-village/numerals-and-dial/test_dial_numerals.py)
+# rebuilds the shipped dial-face-numerals.png byte for byte with it; it skipped here without it. Its own layer.
+# Added 2026-12-13.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends fonts-liberation \
+ && rm -rf /var/lib/apt/lists/*
+
 # Software GL, so every run renders with the same rasteriser whatever the host GPU is.
 ENV LIBGL_ALWAYS_SOFTWARE=1 \
     HOME=/tmp

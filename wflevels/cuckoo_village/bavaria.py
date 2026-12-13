@@ -12,7 +12,14 @@ lederhosen figure with an Alpine hat, and a brewer with a stein.
 from __future__ import annotations
 
 import math
+from pathlib import Path
+import sys
 from typing import Dict, List, Tuple
+
+DIAL_MODULE = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-village/numerals-and-dial'
+if str(DIAL_MODULE) not in sys.path:
+    sys.path.insert(0, str(DIAL_MODULE))
+import dial_numerals as DN  # noqa: E402  the shared dial module (docs/howto/cuckoo-clock-village/numerals-and-dial.md)
 
 Vec = Tuple[float, float, float]
 
@@ -226,13 +233,13 @@ def figures() -> List[Part]:
 
 # --- the reversed dial: Roman numerals that run anti-clockwise, 12 still at the top, the digits upright and unmirrored --------
 
-NUMERALS = ('XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI')
+NUMERALS = DN.ROMAN_12                                    # the labels and angles are the shared dial module's
 DIAL_Z, NUMERAL_Y, NUMERAL_R = 4.08, -1.088, 0.35        # the dial's centre height above the tower foot, the plane of the marks, their radius
 
 
 def numeral_angle(i: int, reverse: bool) -> float:
     """The angle of mark i from twelve, clockwise in revolutions (anti-clockwise, so negative, on the reversed dial)."""
-    return (-1.0 if reverse else 1.0) * i / 12.0
+    return DN.position_angle(i, reverse)
 
 
 def dial_numerals(tower_z: float, reverse: bool = True) -> Part:
@@ -258,16 +265,13 @@ def dial_numerals(tower_z: float, reverse: bool = True) -> Part:
 
 
 def dial_24h_labels(late: bool) -> Tuple[str, ...]:
-    return tuple(f'{i + (12 if late else 0):02d}' for i in range(12))
+    return tuple(DN.ring('arabic', late))
 
 
 def dial_24h_numerals(tower_z: float, reverse: bool, late: bool) -> Part:
     """Twelve upright two-digit labels, 00–11 or 12–23, in the selected direction."""
     p = Part('dial_24h_%s_%s' % ('bavaria' if reverse else 'classic', 'late' if late else 'early'))
-    segments = {
-        '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
-        '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abfgcd',
-    }
+    segments = DN.SEVEN                                   # the lit segments of each digit; the sizes below are this dial's
     strokes = {'a': ((-.010,.026),(.010,.026)), 'b': ((.010,.026),(.010,0)),
                'c': ((.010,0),(.010,-.026)), 'd': ((-.010,-.026),(.010,-.026)),
                'e': ((-.010,0),(-.010,-.026)), 'f': ((-.010,.026),(-.010,0)),

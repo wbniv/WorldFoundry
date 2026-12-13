@@ -234,10 +234,6 @@ def gable(s):
     puffin(s.mesh('Puffin', (h['x'], L.PUFFIN_HIDDEN_Y, L.SHELF_Z)), L.PUFFIN_SCALE)
 
 
-SEVEN = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgecd', '7': 'abc',
-         '8': 'abcdefg', '9': 'abfgcd'}
-
-
 def stroke(m, p, q, w, y):
     """One flat stroke of a rune or a Roman letter from p to q (x, z), w wide, in the plane y facing -y: a single
     front face (two triangles), since the dial is only ever seen from the front."""
@@ -245,18 +241,10 @@ def stroke(m, p, q, w, y):
 
 
 def digits(m, text, cx, y, cz, h):
-    """Upright seven-segment digits facing -y, centred on (cx, cz), h tall (the German village's 24-hour labels)."""
-    w, t = h * 0.5, h * 0.14
-    strokes = {'a': ((-w / 2, h / 2), (w / 2, h / 2)), 'b': ((w / 2, h / 2), (w / 2, 0)), 'c': ((w / 2, 0), (w / 2, -h / 2)),
-               'd': ((-w / 2, -h / 2), (w / 2, -h / 2)), 'e': ((-w / 2, 0), (-w / 2, -h / 2)),
-               'f': ((-w / 2, h / 2), (-w / 2, 0)), 'g': ((-w / 2, 0), (w / 2, 0))}
-    gap = w + t * 1.8
-    for j, ch in enumerate(text):
-        x = cx + (j - (len(text) - 1) / 2) * gap
-        for seg in SEVEN[ch]:
-            (x1, z1), (x2, z2) = strokes[seg]
-            box(m, x + min(x1, x2) - t / 2, y - 0.01, cz + min(z1, z2) - t / 2, x + max(x1, x2) + t / 2, y, cz + max(z1, z2) + t / 2,
-                'dark')
+    """Upright seven-segment digits facing -y, centred on (cx, cz), h tall (the German village's 24-hour labels): the
+    shared dial module's boxes, 1 cm deep."""
+    for x0, z0, x1, z1 in N.DN.seven_segment_boxes(text, h):
+        box(m, cx + x0, y - 0.01, cz + z0, cx + x1, y, cz + z1, 'dark')
 
 
 def puffin(p, scale):

@@ -192,3 +192,12 @@ def test_smoke_module_is_tracked_by_gompa():
     # module (docs/howto/cuckoo-clock-village/smoke-and-translucency/translucency.py); a change to it rebuilds Gompa.
     assert (ROOT / "docs/howto/cuckoo-clock-village/smoke-and-translucency/translucency.py"
             in deps.dependencies("monastery_village"))
+
+
+def test_dial_module_is_tracked_by_every_level_that_imports_it():
+    # The German village (bavaria.py) and Yule Lads' Cove (numerals.py, scene.digits) build their dial labels with the
+    # shared dial module (docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py); a change to it must
+    # rebuild both, and an unaudited import makes `task clocks-update` fail.
+    for clock in ("cuckoo_village", "iceland_cuckoo_village"):
+        assert (ROOT / "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"
+                in deps.dependencies(clock)), clock
