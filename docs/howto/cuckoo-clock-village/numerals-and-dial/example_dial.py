@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The worked example: the three 24-hour styles' early and late rings, and a 12-hour Roman dial with its day-night
-aperture by day and at night, drawn from dial_numerals.py's strokes (stand-in colours, not art).
+"""The worked example: every style with the day/night cue (D6), by day at 10:08 and at night at 22:08: Roman I-XII,
+and the runes and Arabic 24-hour rings (the early ring by day, the late ring at night). Each dial carries the sun and
+moon aperture above VI and a lit face after dusk. Drawn from dial_numerals.py's strokes (stand-in colours, not art).
 
     python3 example_dial.py [-h]      writes example-dial.png beside this file
 """
@@ -38,8 +39,8 @@ def hands(d, cx, cy, hour, minute):
 
 
 def stroked_ring(d, cx, cy, style, late):
-    s = DN.SIZES[style]
-    for i, text in enumerate(DN.ring(style, late)):
+    s = DN.LABEL_SIZES[style]
+    for i, text in enumerate(DN.labels(style, late)):
         a = math.tau * i / 12
         lx, lz = s['r'] * math.sin(a), s['r'] * math.cos(a)
         for p, q in DN.strokes(text, s['h'], s['t'], s['gap']):
@@ -48,26 +49,20 @@ def stroked_ring(d, cx, cy, style, late):
 
 
 def segment_ring(d, cx, cy, late, h=0.40 * DN.SCALE, r=1.42 * DN.SCALE):
-    for i, text in enumerate(DN.ring('arabic', late)):
+    for i, text in enumerate(DN.labels('arabic', late)):
         a = math.tau * i / 12
         lx, lz = r * math.sin(a), r * math.cos(a)
         for x0, z0, x1, z1 in DN.seven_segment_boxes(text, h):
             d.rectangle((cx + (lx + x0) * PX, cy - (lz + z1) * PX, cx + (lx + x1) * PX, cy - (lz + z0) * PX), fill=DN.INK)
 
 
-def roman12(d, cx, cy, hour):
-    s = dict(DN.SIZES['roman'], h=0.36)
-    for i, text in enumerate(DN.ROMAN_12):
-        a = math.tau * i / 12
-        lx, lz = s['r'] * math.sin(a), s['r'] * math.cos(a)
-        for p, q in DN.strokes(text, s['h'], s['t'], s['gap']):
-            quad = DN.quad((lx + p[0], lz + p[1]), (lx + q[0], lz + q[1]), s['t'] * s['h'])
-            d.polygon([(cx + x * PX, cy - z * PX) for x, z in quad], fill=DN.INK)
-    # the aperture above VI: a window showing the sun or the moon
-    ax, ay, ar = cx, cy + 0.62 * PX, 0.30 * PX
-    d.ellipse((ax - ar, ay - ar, ax + ar, ay + ar), fill=(30, 40, 90) if DN.aperture(hour) == 'moon' else (130, 190, 240),
+def aperture(d, cx, cy, hour):
+    """The day/night cue every dial carries: a window above VI showing the sun or the moon."""
+    ax, ay, ar = cx, cy + 0.62 * DN.SCALE * PX, 0.30 * DN.SCALE * PX
+    sun = DN.aperture(hour) == 'sun'
+    d.ellipse((ax - ar, ay - ar, ax + ar, ay + ar), fill=(130, 190, 240) if sun else (30, 40, 90),
               outline=(60, 50, 40), width=3)
-    if DN.aperture(hour) == 'sun':
+    if sun:
         d.ellipse((ax - ar * 0.55, ay - ar * 0.55, ax + ar * 0.55, ay + ar * 0.55), fill=(250, 200, 40))
     else:
         d.ellipse((ax - ar * 0.5, ay - ar * 0.5, ax + ar * 0.5, ay + ar * 0.5), fill=(235, 235, 220))
@@ -78,23 +73,25 @@ def main():
     if '-h' in sys.argv or '--help' in sys.argv:
         print(__doc__)
         return 0
-    panels = [('runes', False, 10, 8), ('runes', True, 14, 40), ('roman', False, 10, 8), ('roman', True, 14, 40),
-              ('arabic', False, 10, 8), ('arabic', True, 14, 40), ('roman12', False, 10, 8), ('roman12', True, 22, 8)]
-    im = Image.new('RGB', (CELL * 4, CELL * 2 + 40), (255, 255, 255))
+    styles = ('roman', 'runes', 'arabic')
+    for style in styles:
+        DN.require_cue(style, DN.aperture)               # the example draws what D6 requires
+    times = ((10, 8), (22, 8))                           # 10:08 and 22:08 must look different at a glance
+    im = Image.new('RGB', (CELL * len(styles), CELL * len(times) + 40), (255, 255, 255))
     d = ImageDraw.Draw(im)
-    for k, (style, late, hour, minute) in enumerate(panels):
-        cx, cy = CELL * (k % 4) + CELL // 2, CELL * (k // 4) + CELL // 2 + 20
-        lit = style == 'roman12' and DN.face_lit(hour, minute)
-        face(d, cx, cy, lit)
-        if style == 'arabic':
-            segment_ring(d, cx, cy, late)
-        elif style == 'roman12':
-            roman12(d, cx, cy, hour)
-        else:
-            stroked_ring(d, cx, cy, style, late)
-        hands(d, cx, cy, hour, minute)
-        name = ('Roman I-XII + aperture' if style == 'roman12' else f'{style} {"12-23" if late else "00-11"}')
-        d.text((cx - 100, cy - CELL // 2 + 2), f'{name}, {hour:02d}:{minute:02d}', fill=(0, 0, 0))
+    for row, (hour, minute) in enumerate(times):
+        for col, style in enumerate(styles):
+            cx, cy = CELL * col + CELL // 2, CELL * row + CELL // 2 + 20
+            late = hour >= 12
+            face(d, cx, cy, DN.face_lit(hour, minute))
+            if style == 'arabic':
+                segment_ring(d, cx, cy, late)
+            else:
+                stroked_ring(d, cx, cy, style, late)
+            aperture(d, cx, cy, hour)
+            hands(d, cx, cy, hour, minute)
+            name = 'Roman I-XII' if style == 'roman' else f'{style} {"12-23" if late else "00-11"}'
+            d.text((cx - 100, cy - CELL // 2 + 2), f'{name} + aperture, {hour:02d}:{minute:02d}', fill=(0, 0, 0))
     out = HERE / 'example-dial.png'
     im.quantize(colors=64).save(out, optimize=True)
     print(out)

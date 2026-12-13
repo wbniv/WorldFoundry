@@ -1,5 +1,6 @@
-"""Tests for dial_numerals.py: the labels, strokes, fit, half-of-day cues, hands and legibility estimate, and that the
-shared module rebuilds what Yule Lads' Cove, the German village and Marigold Plaza ship.
+"""Tests for dial_numerals.py: the labels (Roman I-XII, runes and Arabic), strokes, fit, the day/night cue
+(`require_cue`), hands and legibility estimate; the legacy 24-hour Roman shim, as legacy; and that the shared module
+rebuilds what Yule Lads' Cove, the German village and Marigold Plaza ship.
 
     scripts/in-linux-container.sh python3 -m pytest -q docs/howto/cuckoo-clock-village/numerals-and-dial/test_dial_numerals.py
 """
@@ -22,25 +23,30 @@ import level_modules  # noqa: E402
 
 # --- the labels -----------------------------------------------------------------------------------------------
 
-def test_every_style_labels_24_hours_once_in_two_rings():
-    for style in DN.STYLES:
-        labels = DN.ring(style, False) + DN.ring(style, True)
-        assert len(labels) == 24 == len(set(labels)), style
-    assert DN.ring('arabic', False) == [f'{h:02d}' for h in range(12)]
-    assert DN.ring('roman', False)[0] == 'XXIV' and DN.ring('roman', True)[0] == 'XII'
-    assert DN.label('runes', 0) == 'ᛟ' and DN.label('runes', 1) == 'ᚠ' and DN.label('runes', 23) == 'ᛞ'
-
-
-def test_roman_is_subtractive():
-    assert [DN.roman(n) for n in (4, 9, 14, 18, 19, 24)] == ['IV', 'IX', 'XIV', 'XVIII', 'XIX', 'XXIV']
+def test_roman_is_i_to_xii_one_ring_all_day():
+    assert DN.labels('roman') == list(DN.ROMAN_12) == DN.labels('roman', late=True)
+    assert DN.rings('roman') == [list(DN.ROMAN_12)]
+    assert [DN.hour_label('roman', h) for h in (0, 4, 12, 16, 23)] == ['XII', 'IV', 'XII', 'IV', 'XI']
     assert DN.ROMAN_12[0] == 'XII' and DN.ROMAN_12[4] == 'IV' and len(set(DN.ROMAN_12)) == 12
+    every = {t for r in DN.rings('roman') for t in r}
+    assert not every & {'XIII', 'XVIII', 'XXIII', 'XXIV'}                  # no 24-hour Roman
+    with pytest.raises(ValueError):
+        DN.hour_label(DN.LEGACY_ROMAN_24, 0)
+
+
+def test_every_24_hour_style_labels_24_hours_once_in_two_rings():
+    for style in ('runes', 'arabic'):
+        labels = DN.labels(style, False) + DN.labels(style, True)
+        assert len(labels) == 24 == len(set(labels)), style
+        assert DN.rings(style) == [DN.labels(style, False), DN.labels(style, True)]
+    assert DN.labels('arabic', False) == [f'{h:02d}' for h in range(12)]
+    assert DN.hour_label('runes', 0) == 'ᛟ' and DN.hour_label('runes', 1) == 'ᚠ' and DN.hour_label('runes', 23) == 'ᛞ'
 
 
 def test_every_label_has_strokes_inside_its_box():
-    for style in ('runes', 'roman'):
-        s = DN.SIZES[style]
-        for late in (False, True):
-            for text in DN.ring(style, late):
+    for style, s in DN.LABEL_SIZES.items():
+        for texts in DN.rings(style):
+            for text in texts:
                 half_w = DN.width(text, s['t'], s['gap']) * s['h'] / 2
                 for (x0, z0), (x1, z1) in DN.strokes(text, s['h'], s['t'], s['gap']):
                     assert max(abs(x0), abs(x1)) <= half_w + 1e-9
@@ -54,12 +60,55 @@ def test_quad_is_a_rectangle_of_the_stroke_width():
 
 # --- fit -----------------------------------------------------------------------------------------------------
 
-def test_yule_lads_cove_sizes_fit_and_a_bigger_label_does_not():
-    tick_r, boss_r = 0.86 * 1.95 * DN.SCALE, 0.1
+TICK_R, BOSS_R = 0.86 * 1.95 * DN.SCALE, 0.1      # Yule Lads' Cove's enlarged dial
+
+
+def test_label_sizes_fit_and_a_bigger_label_does_not():
+    for style, size in DN.LABEL_SIZES.items():
+        assert DN.label_fit(style, size, TICK_R, BOSS_R) is None, style
+        assert DN.label_fit(style, dict(size, h=size['h'] * 1.6), TICK_R, BOSS_R) is not None, style
+        assert DN.tallest(style, size, TICK_R, BOSS_R) >= size['h']
+
+
+def test_roman_12_size_is_near_the_tallest_in_the_middle_of_its_radius_range():
+    s = DN.ROMAN_12_SIZE
+    assert DN.tallest('roman', s, TICK_R, BOSS_R) == pytest.approx(0.615)
+    assert DN.label_fit('roman', dict(s, h=0.66), TICK_R, BOSS_R) == 'roman VII touches VIII'
+    for r in (1.70, 1.90):
+        assert DN.label_fit('roman', dict(s, r=r), TICK_R, BOSS_R) is None, r
+    assert DN.label_fit('roman', dict(s, r=1.40), TICK_R, BOSS_R) is not None
+
+
+def test_roman_12_ring_cells_show_one_ring_all_day():
+    cells = {'runes': (287, 288), 'roman': 289, 'arabic': (281, 282)}
+    for hour in (0, 6, 11, 12, 18, 23):
+        assert DN.ring_cells(hour, 1, cells) == {287: 0, 288: 0, 289: 1, 281: 0, 282: 0}
+    assert DN.ring_cells(13, 0, cells) == {287: 0, 288: 1, 289: 0, 281: 0, 282: 0}
+
+
+# --- the legacy shim: Yule Lads' Cove's 24-hour Roman, removed when it migrates -----------------------------------
+
+def test_legacy_roman_24_is_yule_lads_coves_ring():
+    assert DN.ring('roman', False) == 'XXIV I II III IV V VI VII VIII IX X XI'.split()
+    assert DN.ring('roman', True) == 'XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII'.split()
+    assert [DN.roman(n) for n in (4, 9, 14, 18, 19, 24)] == ['IV', 'IX', 'XIV', 'XVIII', 'XIX', 'XXIV']
+    assert DN.STYLES == ('runes', 'roman', 'arabic') and DN.LEGACY_ROMAN_24 not in DN.STYLES
+    for style in ('runes', 'arabic'):                    # the legacy names agree with the public ones elsewhere
+        for late in (False, True):
+            assert DN.ring(style, late) == DN.labels(style, late)
+    for late in (False, True):
+        assert DN.boxes('runes', late, DN.SIZES['runes']) == DN.label_boxes('runes', late, DN.SIZES['runes'])
+    assert DN.SIZES['runes'] == DN.LABEL_SIZES['runes'] and DN.SIZES['roman'] != DN.LABEL_SIZES['roman']
     for style, size in DN.SIZES.items():
-        assert DN.fit(style, size, tick_r, boss_r) is None, style
-        assert DN.fit(style, dict(size, h=size['h'] * 1.6), tick_r, boss_r) is not None, style
-        assert DN.tallest(style, size, tick_r, boss_r) >= size['h']
+        assert DN.fit(style, size, TICK_R, BOSS_R) is None, style
+        assert DN.fit(style, dict(size, h=size['h'] * 1.6), TICK_R, BOSS_R) is not None, style
+
+
+def test_legacy_roman_24_fit_matches_the_head_shim_on_the_original_dial():
+    """On the original 1.95 m dial the tallest 24-hour Roman was 0.32 m (XVII against XVIII), as the plan says."""
+    size = dict(DN.SIZES['roman'], h=0.31, r=1.30)
+    assert DN.fit('roman', size, 0.86 * 1.95, 0.1) is None
+    assert DN.fit('roman', dict(size, h=0.33), 0.86 * 1.95, 0.1) == 'roman XVII touches XVIII'
 
 
 # --- which half of the day ------------------------------------------------------------------------------------
@@ -72,11 +121,45 @@ def test_the_24_hour_rings_switch_at_noon_and_midnight():
 
 def test_the_aperture_is_unambiguous_and_a_lit_face_alone_is_not():
     assert DN.unambiguous(lambda h, m: DN.aperture(h % 24))
-    assert DN.unambiguous(lambda h, m: h % 24 >= 12)                       # the 24-hour rings
+    assert DN.unambiguous(lambda h, m: h % 24 >= 12)    # the 24-hour rings tell the halves apart, yet are not the cue
     # a face lit 17:30-06:30 reads the same at 06:00 and 18:00 (both lit): it needs the aperture or another cue
     assert not DN.unambiguous(lambda h, m: DN.face_lit(h % 24, m))
     assert DN.face_lit(6, 0) and DN.face_lit(18, 0)
     assert DN.aperture(5) == 'moon' and DN.aperture(6) == 'sun' and DN.aperture(17) == 'sun' and DN.aperture(18) == 'moon'
+
+
+def test_require_cue_fails_for_labels_or_a_lit_face_alone_and_passes_with_the_aperture():
+    for style in DN.STYLES:                              # runes, Roman I-XII and Arabic, each alone
+        with pytest.raises(ValueError, match='not the day/night cue'):
+            DN.require_cue(style, None)
+        with pytest.raises(ValueError, match='twelve hours later'):
+            DN.require_cue(style, DN.face_lit)            # a lit face alone
+        with pytest.raises(ValueError, match='does not switch at 06:00'):
+            DN.require_cue(style, lambda h, m: h >= 12)   # the 24-hour ring's own switch is not the cue
+        DN.require_cue(style, DN.aperture)                # any of them plus the aperture passes
+        DN.require_cue(style, lambda h, m: (DN.aperture(h), DN.face_lit(h, m)))   # aperture plus lit face
+    with pytest.raises(ValueError, match='no 24-hour Roman'):
+        DN.require_cue(DN.LEGACY_ROMAN_24, DN.aperture)
+
+
+@pytest.mark.parametrize('arabic_is_a_cue', [False, True])
+def test_arabic_24_hour_ring_as_a_cue_is_one_switch(monkeypatch, arabic_is_a_cue):
+    """Open with Will: whether a readable 00-23 ring is the cue on its own. Only Arabic changes with the switch."""
+    monkeypatch.setattr(DN, 'ARABIC_24H_IS_A_CUE', arabic_is_a_cue)
+    if arabic_is_a_cue:
+        DN.require_cue('arabic', None)
+    else:
+        with pytest.raises(ValueError):
+            DN.require_cue('arabic', None)
+    for style in ('runes', 'roman'):
+        with pytest.raises(ValueError):
+            DN.require_cue(style, None)
+        DN.require_cue(style, DN.aperture)
+    DN.require_cue('arabic', DN.aperture)
+
+
+def test_the_cue_default_is_d6s_reading():
+    assert DN.ARABIC_24H_IS_A_CUE is False
 
 
 def test_hands_move_continuously():
@@ -137,7 +220,7 @@ def test_matches_the_german_villages_24_hour_labels_and_reversed_dial():
     B = level_modules.load('cuckoo_village', 'bavaria')
     T = level_modules.load('cuckoo_village', 'timeline')
     for late in (False, True):
-        assert list(B.dial_24h_labels(late)) == DN.ring('arabic', late)
+        assert list(B.dial_24h_labels(late)) == DN.labels('arabic', late)
     assert list(B.NUMERALS) == list(DN.ROMAN_12)
     for i in range(12):
         for rev in (False, True):

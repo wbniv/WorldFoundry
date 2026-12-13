@@ -35,19 +35,19 @@ flowchart LR
     F --> V
 ```
 
-**A lit face alone is not a cue.** A face lit from dusk to dawn (17:30 to 06:30) is lit at both 06:00 and 18:00, so readings between 05:30 and 06:30 and between 17:30 and 18:30 look the same; `unambiguous` fails for it. The cue must switch at a fixed hour twelve hours apart (06:00 and 18:00 for an aperture, 00:00 and 12:00 for a ring). A sun and moon disc, a star ring or a lamp all qualify if they switch that way; the plan says which.
+**A lit face alone is not a cue.** A face lit from dusk to dawn (17:30 to 06:30) is lit at both 06:00 and 18:00, so readings between 05:30 and 06:30 and between 17:30 and 18:30 look the same; `unambiguous` fails for it. **`require_cue(style, cue)`** ([dial_numerals.py](numerals-and-dial/dial_numerals.py)) makes the rule a check a plan runs: it fails loud for labels alone (`cue=None`, whatever the style), for a lit face alone and for the 24-hour ring's own 00:00 and 12:00 switch, and passes any style with the aperture. Whether a readable Arabic `00`–`23` ring counts as the cue on its own is open with Will; the module keeps the answer in one constant, `ARABIC_24H_IS_A_CUE` (no, for now). The cue must switch at a fixed hour twelve hours apart (06:00 and 18:00 for an aperture, 00:00 and 12:00 for a ring). A sun and moon disc, a star ring or a lamp all qualify if they switch that way; the plan says which.
 
 **Every dial needs the cue.** A 24-hour ring tells a reader nothing unless the reader can read its labels (runes cannot be read; a Roman XXIV is read by few), so the 24-hour styles carry the same aperture cue as the 12-hour Roman dial. There is no 24-hour Roman style any more: Roman is I–XII only (Will, 2026‑12‑13). [The HOWTO's D6](../cuckoo-clock-village.md#dial-and-camera) says the same.
 
 ## Labels and styles
 
-![The worked example: the three 24-hour styles' early and late rings, and a 12-hour Roman dial with its aperture by day and with the moon and lit face at night](numerals-and-dial/example-dial.png)
+![The worked example: Roman I–XII, runes and Arabic, each with the sun and moon aperture above VI, by day at 10:08 and at night at 22:08 with the moon and the lit face; the runes and Arabic dials show their 00–11 ring by day and their 12–23 ring at night](numerals-and-dial/example-dial.png)
 
-The [worked example](numerals-and-dial/example_dial.py), drawn from the module's own strokes on Yule Lads' Cove's dial size (stand-in colours, not art).
+The [worked example](numerals-and-dial/example_dial.py), drawn from the module's own strokes on Yule Lads' Cove's enlarged dial (stand-in colours, not art). Every dial carries the cue; it calls `require_cue` for each style before drawing.
 
 - **Arabic, seven-segment.** Each digit is half its height wide, segments 0.14 of the height thick, upright and unmirrored even on a reversed dial (`seven_segment_boxes`). Seven-segment `0` and `8`, and `1` and `7`, are the pairs most easily confused at small sizes.
 - **Runes.** No historic system numbered clock hours in runes, so this is a **design choice**, not a custom: the Elder Futhark's 24 runes in the Kylver stone's order, counted as runic calendars count (rune *n* is the number *n*), hour *n* the *n*-th rune for 01 to 23 and 00 the 24th (ᛟ), as Roman writes midnight XXIV. It is the only candidate found with 24 distinct glyphs in an attested order; it predates Iceland's settlement, which a plan must say. Its sources (Wikipedia's Elder Futhark, Runic calendar and Pentadic numerals articles) were read for the Yule Lads' Cove plan; a source on Icelandic *fingrarím* could not be loaded, so whether it wrote numbers in runes is **unverified**.
-- **Roman: I–XII only,** with the cue (no XXIV, no XIII…XXIII). Subtractive (IV, IX); no serifs (a serif closes the gap between neighbouring I's at dial size); V and X a little condensed, so XVIII fits beside XVII at the foot of the dial. Clock faces often write IIII; the villages so far use IV.
+- **Roman: I–XII only,** with the cue (no XXIV, no XIII…XXIII): `labels('roman')`, one ring, the same all day, one visibility cell (`ring_cells` takes a single cell for it). Subtractive (IV, IX); no serifs (a serif closes the gap between neighbouring I's at dial size); V and X a little condensed, so VIII fits beside VII at the foot of the dial. Clock faces often write IIII; the villages so far use IV. Yule Lads' Cove still ships a 24-hour Roman ring; the module keeps it only behind a legacy shim (`ring('roman', late)`, `LEGACY_ROMAN_24`) until that level moves to I–XII.
 - **Strokes, no font.** Runes and Roman letters are flat straight strokes, two triangles each (`strokes`, `quad`); no font or text texture is embedded. A front-only dial needs only a front face per stroke.
 - **Reversed dials** (the German village's Bavaria mode): labels run anti-clockwise with 12 still at the top, the digits upright, and both hands turn anti-clockwise (`position_angle(i, reverse=True)`, `hand_revs(..., sign=-1)`).
 
@@ -62,8 +62,8 @@ TYPEENTRYINT32(Numerals,,0,2,0,"Runes|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS
 - **Append the field after the existing ones**, so earlier fields' saved values stay where they were.
 - The radio order is the value the director reads, and it equals the module's `STYLES` order (a test pins both).
 - The director reads it with `property@` and falls back to the `.oas` default when the holder or the field is absent.
-- Each style has its own two ring actors and visibility cells (Yule Lads' Cove: Runes 287 and 288, Roman 289 and 290, Arabic 281 and 282); only one ring of one style shows.
-- **Cost:** only one ring is drawn in every style, so draws do not change; triangles per ring (from Yule Lads' Cove's meshes) are Arabic 1 452 / 1 140, Runes 66 / 88, Roman 76 / 126 (early / late). Hidden ring actors draw nothing but do count as actors.
+- Each 24-hour style has its own two ring actors and visibility cells, Roman I–XII one (Yule Lads' Cove: Runes 287 and 288, Arabic 281 and 282, and its legacy 24-hour Roman 289 and 290, which become one I–XII ring when it migrates); only one ring of one style shows.
+- **Cost:** only one ring is drawn in every style, so draws do not change; triangles per ring (from Yule Lads' Cove's meshes) are Arabic 1 452 / 1 140, Runes 66 / 88 (early / late), and the legacy 24-hour Roman 76 / 126. Hidden ring actors draw nothing but do count as actors.
 
 The ring switch in the director, three lines a style (Yule Lads' Cove's pattern; zForth `&` is a bitwise and of the two flags, which is why each comparison yields a flag first):
 
@@ -73,17 +73,18 @@ nu 0 = hr 12 <  & if 1 else 0 then 287 ic!   nu 0 = hr 12 >= & if 1 else 0 then 
 
 ## Legibility
 
-Heights on screen in the held front view, Yule Lads' Cove (eye at 31.6 m from the dial):
+Heights on screen in the held front view, Yule Lads' Cove (eye at 31.6 m from the dial). The Runes and Arabic rows are its original 1.95 m dial; Roman I–XII is sized for the enlarged 2.83 m dial (`LABEL_SIZES`):
 
 | Style | Label height | Stroke | Radius | Pixels at 720p / 1080p | Verdict in renders |
 |---|---|---|---|---|---|
 | Runes | 0.54 m | 7 cm | 1.25 m | 11 / 16 | read cleanly at both |
-| Roman (24-hour) | 0.31 m | 5 cm | 1.30 m | 6 / 9 | reads at 1080p; at 720p XXIV, IX and IV smudge |
 | Arabic, seven-segment | 0.40 m | 5.6 cm | 1.42 m | 8 / 12 | reads, only just, at 720p; 0/8 and 1/7 confusable |
+| Roman I–XII (enlarged dial) | 0.58 m | 9.3 cm | 1.80 m | 11 / 17 (estimate) | **not rendered yet** |
+| *Legacy:* Roman 24-hour | 0.31 m | 5 cm | 1.30 m | 6 / 9 | reads at 1080p; at 720p XXIV, IX and IV smudge (no longer a style) |
 
 **How these were found.** The pixel heights are `label_pixels` (a pinhole estimate from the front eye and the dial, 60° vertical), which agrees with the plan's figures to within a pixel (a test checks it). The verdicts are **from desktop-engine renders** at 720p and 1080p, enlarged with 1:1 crops, in one level; they are not a measured threshold. **Assumed guideline:** aim for at least 10 px of label height at the target resolution (cast1 runs 1080p), more for narrow multi-letter labels such as XXIV. Check in a capture; never claim TV readability from a desktop image alone.
 
-**Sizes.** `fit` finds what fits: on Yule Lads' Cove's original 1.95 m dial with ticks at 0.86 of the radius and a 0.1 m boss, the tallest runes were 0.58 m and the tallest Roman labels 0.32 m (XVIII against XVII binds). The dial and its labels were subsequently enlarged together for 720p legibility. Choose near the tallest that fits, at a radius in the middle of the range that fits.
+**Sizes.** `label_fit` and `tallest` find what fits: on Yule Lads' Cove's original 1.95 m dial with ticks at 0.86 of the radius and a 0.1 m boss, the tallest runes were 0.58 m (and the tallest legacy 24-hour Roman 0.32 m, XVII against XVIII). The dial and its labels were subsequently enlarged together (× 1.45) for 720p legibility. On the enlarged dial Roman I–XII fits up to 0.635 m tall (at radius 1.85 m; VII against VIII binds), and 0.58 m fits from radius 1.70 to 1.90 m, so `ROMAN_12_SIZE` is 0.58 m at 1.80 m. Choose near the tallest that fits, at a radius in the middle of the range that fits.
 
 **Two rings at once** would leave the inner ring at about 5 px in Yule Lads' Cove's view: one reason the standard draws one ring at a time.
 
@@ -104,7 +105,7 @@ When the dial face is a painted texture (Marigold Plaza's Codex dial), the image
 
 ## Verification
 
-1. **Plain-Python tests** (the Linux container): labels unique per style, every label inside its box, `fit` passes, the cue is `unambiguous`, hands continuous across the hour. [`test_dial_numerals.py`](numerals-and-dial/test_dial_numerals.py) is the pattern.
+1. **Plain-Python tests** (the Linux container): labels unique per style, every label inside its box, `label_fit` passes, `require_cue(style, cue)` passes for every style the level offers, hands continuous across the hour. [`test_dial_numerals.py`](numerals-and-dial/test_dial_numerals.py) is the pattern.
 2. **The reference model** (`timeline.py`) asserts the ring cells for both halves and every Numerals value, and the hands at 10:08 (minute 48°, hour 304°); the real-VM test compares the director with it (HOWTO T4).
 3. **D1** from the layout data (`dial_fraction`), and again on the grey-box render.
 4. **Captures** (desktop engine, then cast1 at 1080p): 10:08 and 22:08 (or 14:40) for each style, at 720p and 1080p with a 1:1 crop; 05:59, 06:00, 17:59, 18:00 for an aperture dial; 11:59:59 and 12:00:00 for a ring dial; dusk and 23:00 for night readability; a reversed dial if the village has one.
@@ -114,7 +115,7 @@ When the dial face is a painted texture (Marigold Plaza's Codex dial), the image
 - **D6's old wording** ("00-11 on the outer ring, 12-23 inside") is not what either village ships: both draw one ring at a time in the same places (the German village's cells 280 to 283, Yule Lads' Cove's 281 and 282).
 - **A lit face switching at dusk and dawn** leaves an hour each side ambiguous; switch the cue at a fixed hour.
 - **Pure black ink** on a composited or painted dial becomes a hole.
-- **Roman at 720p** smudges at Yule Lads' Cove's size; size Roman labels for the resolution, or prefer a stroked style with fewer letters.
+- **Roman at 720p** smudged at Yule Lads' Cove's legacy 24-hour size (0.31 m, XXIV); size Roman I–XII labels for the resolution with `tallest`.
 - **Serifs** close the gap between neighbouring I's at dial size.
 - **The minute and hour hands at the same depth** z-fight at 12:00; offset them (the German village puts the minute hand 2.5 cm in front).
 
@@ -124,7 +125,8 @@ When the dial face is a painted texture (Marigold Plaza's Codex dial), the image
 - The Liberation Serif reproduction test skips in `wf-linux-test:local` until the image is rebuilt with `task linux-test-image` (the Dockerfile has had `fonts-liberation` since 2026‑12‑13; the test passed that day in a one-off container with the package).
 - TV readability of each style has not been checked on a real television at viewing distance.
 - The 10 px guideline comes from one level's renders; no village has measured a threshold.
-- The HOWTO's D6 should list the 24-hour Roman and runes option and require the cue to switch at a fixed hour.
+- Whether a readable 24-hour Arabic ring is the cue on its own is open with Will (`ARABIC_24H_IS_A_CUE`, no for now).
+- Yule Lads' Cove still ships the 24-hour Roman ring and no cue; the module's legacy shim goes when it migrates (TODO.md, "Dial standard"). Roman I–XII at `ROMAN_12_SIZE` has not been rendered.
 
 ---
 
