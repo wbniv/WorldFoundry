@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a1abee9ba) | Marigold Plaza: papel picado colours reconsidered against the measured palette (preview) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/9f4068b35) | Marigold Plaza: use the measured colours; palette study added to the plan |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/de36c1e4f) | Marigold Plaza: the hillside east of the square is the layout of record (leftover from an earlier session) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/6483a354f) | Water module: Lantern Bridge, the Dutch village and Gompa build their water with it |
@@ -29,6 +30,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+a1abee9ba	author	Will Norris
+a1abee9ba	added	1
+a1abee9ba	deleted	1
+a1abee9ba	files	1
+a1abee9ba	body	The shipped strip is magenta, orange, turquoise, violet, lime, yellow, red and pink; lime,\nyellow, red and turquoise are not in the painting. flag_colours.py recolours the same\ncut-outs with a bank of measured swatches (violet, coral and one marigold lifted in value\nto read on the sky and walls) and shows both on the painting's own sky and wall tones. A\npreview: the level's strip is unchanged until the bank is approved.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 9f4068b35	author	Will Norris
 9f4068b35	added	7
 9f4068b35	deleted	1
