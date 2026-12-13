@@ -476,12 +476,12 @@ def house(m, lit, w, d, h, kind, index):
         window(m, lit, hw * 0.5, h * 0.25, 0.36, 0.32, -hd)
         window(m, lit, 0.0, h * 0.62, 0.3, 0.26, -hd)
         chimney(m, 0.0, d * 0.25, h * 0.7, h + 0.45)
-    box(m, -hw - 0.1, -hd - 0.1, -1.2, hw + 0.1, hd + 0.1, 0.02, 'basalt')               # the footing, into the slope
+    box(m, -hw - 0.1, -hd - 0.1, -1.2 - L.house_lift(index), hw + 0.1, hd + 0.1, 0.02, 'basalt')  # footing into the slope
 
 
 def houses(s):
     for i, (cx, cy, w, d, h, deg, kind) in enumerate(L.HOUSES):
-        at = (cx, cy, L.ground_z(cx, cy))
+        at = (cx, cy, L.ground_z(cx, cy) + L.house_lift(i))
         m = s.mesh(f'House{i + 1:02}', at, L.HOUSE_CELL0 + i)
         lit = s.mesh(f'Lit{i + 1:02}', at, L.LIT_CELL0 + i)
         house(m, lit, w, d, h, kind, i)

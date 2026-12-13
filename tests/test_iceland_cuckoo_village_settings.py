@@ -27,6 +27,17 @@ CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
 OAS2OAD = ROOT / "wftools/oas2oad-rs/target/debug/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "IcelandVillageSettings"
+
+
+def test_smoke_visibility_tracks_each_house_count_and_toggle():
+    layout, timeline = level_modules.load('iceland_cuckoo_village', 'layout', 'timeline')
+    for count in range(layout.MAX_HOUSES + 1):
+        for smoke in (0, 1):
+            _, cells = timeline.frame(10, 8, 4, houses=count, smoke=smoke)
+            for i in layout.SMOKES:
+                assert cells[layout.HOUSE_CELL0 + i] == (i < count)
+                assert cells[layout.SMOKE_CELL0 + i] == (i < count and bool(smoke))
+
 # label: (min, max, default). No Sound until the level has audio; no seasonal mode for the lads or the puffin.
 FIELDS = {"Window lights": (0, 1, 1), "Camera motion": (0, 1, 0), "Houses": (0, 24, 13), "Seasonal events": (0, 1, 1),
           "Numerals": (0, 2, 0), **{key: (0, 1, 1) for key in (

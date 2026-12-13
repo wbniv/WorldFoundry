@@ -134,6 +134,9 @@ first engine capture, and the HOWTO's layout checks still pass on the level's ho
 4. **Puffin ledge**: (−19, −4) sat on mark 1; the mechanical puffins' rock now stands on the beach at (−21, −10.2).
 5. **House sites 19, 20 and 23** (fish sheds): on the front view's sightlines to marks 1, 2, 12 and 13 once Houses
    passed 18; moved seaward onto the beach, below those sightlines.
+6. **Smoke sources in the front view:** four houses obscured by the bay bank are raised 2 m with foundations extending
+   into the ground. The eleventh hut moves to (8, 17) and is raised 0.5 m so the clock does not hide its smoke source.
+   [Before and after captures](../../docs/diagnostics/yule-smoke-house-count-2026-12-13/).
 
 The Journey's keyframes gained look points and in-between stops (over the western terraces, along the ridge's foot,
 past the stream's mouth, seaward of the sheds) for the clearance gate. The dial and lit windows use the prelit

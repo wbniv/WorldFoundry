@@ -169,6 +169,9 @@ HEADLAND = P.HEADLAND
 # GREY-BOX: sites 19, 20 and 23 (fish sheds) stood on the front view's sightlines to marks 1, 2, 12 and 13 once
 # Houses passed 18 (clearance.py found it); they move seaward onto the beach, below those sightlines.
 HOUSES = list(P.HOUSES)
+# Move the eleventh hut clear of the clock's front-view silhouette so its
+# chimney and drifting smoke have a visible source.
+HOUSES[10] = (8.0, 17.0) + tuple(HOUSES[10][2:])
 HOUSES[18] = (-17.5, -11.3) + tuple(HOUSES[18][2:])
 HOUSES[19] = (16.0, -10.9) + tuple(HOUSES[19][2:])
 HOUSES[22] = (11.6, -10.3) + tuple(HOUSES[22][2:])
@@ -193,6 +196,11 @@ def ground_z(x, y):
     return 1.8 + min(1.0, (y - 7.5) / 9.0) * 2.4
 
 
+def house_lift(i):
+    """Lift bank-hidden sites and the relocated hut, retaining buried foundations."""
+    return 2.0 if i in (2, 3, 6, 7) else .5 if i == 10 else 0.0
+
+
 def chimney(i):
     """World position of house site i's chimney top (its smoke actor's pivot), or None for sheds and the church."""
     cx, cy, w, d, h, deg, kind = HOUSES[i]
@@ -200,7 +208,7 @@ def chimney(i):
         return None
     lx, ly, top = (0.0, d * 0.2, h + 0.55) if kind == 'farm' else (0.0, d * 0.25, h + 0.45)
     a = math.radians(deg)
-    return (cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a), ground_z(cx, cy) + top)
+    return (cx + lx * math.cos(a) - ly * math.sin(a), cy + lx * math.sin(a) + ly * math.cos(a), ground_z(cx, cy) + house_lift(i) + top)
 
 
 SMOKES = [i for i in range(len(HOUSES)) if chimney(i) is not None]
