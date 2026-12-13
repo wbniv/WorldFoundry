@@ -110,6 +110,36 @@ def terrain(ox=OX, oy=OY, s=S, detail=True):
     t += f'<circle cx="{fx:.1f}" cy="{fy:.1f}" r="{0.45 * s:.1f}" fill="#d8e9f0" stroke="{INK}" stroke-width="0.8"/>'
     for (x, y) in D.OFRENDAS:
         t += rect(x - 1.1, y - 0.6, x + 1.1, y + 0.6, MARIGOLD, ox, oy, s, stroke=INK, sw=0.8, extra='stroke-dasharray="3 2" opacity="0.85"')
+    t += island_svg(ox, oy, s, detail)
+    return t
+
+
+def canoe_svg(bx, by, hd, ox=OX, oy=OY, s=S):
+    x, y = P(bx, by, ox, oy, s)
+    L_, W_ = D.CANOE['l'] * s, D.CANOE['w'] * s
+    return (f'<g transform="translate({x:.1f} {y:.1f}) rotate({-hd})"><path d="M{-L_ / 2:.1f} 0Q{-L_ / 4:.1f} {-W_ / 2:.1f} 0 {-W_ / 2:.1f}'
+            f'Q{L_ / 4:.1f} {-W_ / 2:.1f} {L_ / 2:.1f} 0Q{L_ / 4:.1f} {W_ / 2:.1f} 0 {W_ / 2:.1f}Q{-L_ / 4:.1f} {W_ / 2:.1f} {-L_ / 2:.1f} 0z" '
+            f'fill="#8b6a48" stroke="{INK}" stroke-width="0.7"/></g>')
+
+
+def island_svg(ox=OX, oy=OY, s=S, detail=True):
+    """Version A's island landmark in the lake (layout_data.ISLAND): the mound, its three houses, its landing, candles, canoes."""
+    I = D.ISLAND
+    x, y = P(I['x'], I['y'], ox, oy, s)
+    t = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{I["r"] * s:.1f}" fill="{EARTH}" stroke="#22566e" stroke-width="1.2"/>'
+    t += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{I["r"] * 0.72 * s:.1f}" fill="#d6c08c" stroke="#9d8b72" stroke-width="0.6" stroke-dasharray="2 2"/>'
+    ja = math.radians(I['jetty']['angle'])
+    a_, b_ = P(I['x'] + I['r'] * 0.9 * math.cos(ja), I['y'] + I['r'] * 0.9 * math.sin(ja), ox, oy, s)
+    c_, d_ = P(I['x'] + (I['r'] + I['jetty']['len']) * math.cos(ja), I['y'] + (I['r'] + I['jetty']['len']) * math.sin(ja), ox, oy, s)
+    t += f'<path d="M{a_:.1f} {b_:.1f}L{c_:.1f} {d_:.1f}" stroke="#8b6a48" stroke-width="{I["jetty"]["w"] * s:.1f}"/>'
+    for k, hs in enumerate(D.ISLAND_HOUSES, 1):
+        t += house_svg(f'I{k}' if detail else '', hs, ox, oy, s, numbers=detail)
+    for bx, by, hd in D.BOATS:
+        t += canoe_svg(bx, by, hd, ox, oy, s)
+    if detail:
+        for cx, cy in D.ISLAND_CANDLES:
+            a_, b_ = P(cx, cy, ox, oy, s)
+            t += f'<circle cx="{a_:.1f}" cy="{b_:.1f}" r="1.8" fill="{GOLD}"/>'
     return t
 
 
@@ -121,9 +151,9 @@ KF_LABEL = {'back lane': (-6, 40, 'end'), 'behind the clock': (0, -10, 'middle')
 
 def plan():
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>'
-    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">Marigold Plaza: overhead plan (50 × 40 m), default {D.DEFAULT_HOUSES} houses</text>'
+    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">Marigold Plaza (version A): overhead plan (50 × 40 m), default {D.DEFAULT_HOUSES} houses</text>'
     s += (f'<text x="36" y="70" font-size="15" fill="{MUTED}">Front camera at the bottom. Four numbered bays in the clock house’s portal; '
-          f'the promenade loop; {len(D.HOUSES)} house sites, the first {D.DEFAULT_HOUSES} solid. From layout_data.py, not an engine capture.</text>')
+          f'the promenade loop; {len(D.HOUSES)} house sites, the first {D.DEFAULT_HOUSES} solid; the island landmark (I1 to I3) in the lake. From layout_data.py, not an engine capture.</text>')
     s += terrain()
     for k, hs in enumerate(D.HOUSES, 1):
         s += house_svg(k, hs, dim=k > D.DEFAULT_HOUSES)
@@ -136,7 +166,8 @@ def plan():
     s += f'<text x="{a:.1f}" y="{b + 6:.1f}" font-size="13" text-anchor="middle" fill="{MAGENTA}" font-weight="600">promenade loop: one lap on the hour</text>'
     a, b = P(*D.MARKS[-1])
     s += f'<text x="{a + 10:.1f}" y="{b + 4:.1f}" font-size="12" text-anchor="start" fill="{RED}" font-weight="600">4 marks</text>'
-    labels = [((-19.3, -12.0), 'lake (region option A)', '#22566e', 'middle'), ((-15.6, -15.6), 'dock', INK, 'middle'),
+    labels = [((-19.3, -6.6), 'lake', '#22566e', 'middle'), ((-15.6, -15.6), 'dock', INK, 'middle'),
+              ((-20.7, -16.6), 'island landmark: 3 houses, 20 candles', '#22566e', 'middle'),
               ((10.4, -5.6), 'fountain', '#22566e', 'middle'), ((-10.7, -6.6), 'ofrendas (seasonal)', '#9a5a00', 'middle'),
               ((-13.4, 7.3), 'west portal', INK, 'middle'), ((13.4, 5.7), 'east portal', INK, 'middle'), ((23.2, -9.5), 'lookout', INK, 'middle'),
               ((19.2, -13.0), 'candle stair', '#8a5a00', 'middle'), ((0.0, 9.0), 'clock house', '#fff', 'middle'),
@@ -144,7 +175,7 @@ def plan():
     for (x, y), txt, col, anchor in labels:
         a, b = P(x, y)
         halo = HALO if col != '#fff' else ''
-        s += f'<text x="{a:.1f}" y="{b:.1f}" font-size="12.5" text-anchor="{anchor}" fill="{col}" font-weight="600" {halo}>{txt}</text>'
+        s += f'<text x="{a:.1f}" y="{b:.1f}" font-size="12.5" text-anchor="{anchor}" fill="{col}" font-weight="600"{halo}>{txt}</text>'
     route = [p for _, p in D.JOURNEY] + [D.JOURNEY[0][1]]
     pts = ' '.join('%.1f,%.1f' % P(x, y) for x, y, _ in route)
     s += f'<polyline points="{pts}" fill="none" stroke="#1f6f8b" stroke-width="2.2" opacity="0.7"/>'
@@ -253,7 +284,7 @@ def dial(night, hh=10, mm=8):
     s += f'<circle cx="{dx}" cy="{dz}" r="{r:.1f}" fill="{face}" stroke="{INK}" stroke-width="1.5"/>'
     for k, n in enumerate(ROMAN):
         a = math.radians(k * 30)
-        s += (f'<text x="{dx + math.sin(a) * r * 0.79:.1f}" y="{dz - math.cos(a) * r * 0.79 + 5:.1f}" font-size="14" font-family="Georgia,serif" '
+        s += (f'<text x="{dx + math.sin(a) * r * 0.79:.1f}" y="{dz - math.cos(a) * r * 0.79 + 5 * ES / 33:.1f}" font-size="{14 * ES / 33:.3g}" font-family="Georgia,serif" '
               f'font-weight="700" text-anchor="middle" letter-spacing="-1" fill="{INK}">{n}</text>')
     ax, az = E(D.DAYNIGHT['x'], D.DAYNIGHT['z'])
     ar = D.DAYNIGHT['r'] * ES
@@ -270,14 +301,29 @@ def dial(night, hh=10, mm=8):
     return s
 
 
-def elevation(night=False, animal='xolo'):
+def elevation(night=False, animal='xolo', V=None):
+    """The front elevation. V: None for version A, or version B's module (layout_data_island), which draws the island,
+    the lake and the quay behind and below the same clock house, portal, performers, strings and fountain, at a smaller
+    scale so the island's summit fits."""
+    global ES, EOY
+    keep = ES, EOY
+    if V is not None:
+        ES, EOY = 23.0, 796
+    try:
+        return _elevation(night, animal, V)
+    finally:
+        ES, EOY = keep
+
+
+def _elevation(night, animal, V):
     c = D.CLOCK
+    name = 'Marigold Plaza' if V is None else f'{B_NAME} (version B)'
     sky0, sky1 = ('#141a3c', '#3b2d63') if night else ('#8ec5e6', '#f3d9b0')
     s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky0}"/><stop offset="1" stop-color="{sky1}"/></linearGradient></defs>'
     s += f'<rect width="{W}" height="{H}" fill="url(#sky)"/>'
     tcol = '#f2ead8' if night else INK
     when = 'at night (21:40)' if night else 'by day, at the hour (10:00:05)' + (', bird alternative' if animal == 'hummingbird' else '')
-    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{tcol}">Marigold Plaza: front elevation {when}, looking north</text>'
+    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{tcol}">{name}: front elevation {when}, looking north</text>'
     sub = ('Candle glow and window lights on; the dial face lit; the moon in the day-night aperture. Hatch closed between shows.' if night else
            ('The alternative hour bird: a hummingbird out of the same hatch' if animal == 'hummingbird' else 'The Xoloitzcuintli out of its hatch calling the hour') + '; the four performers in their bays; Roman numerals, sun in the aperture.')
     s += f'<text x="36" y="70" font-size="15" fill="{"#c9c1d8" if night else "#3f4a53"}">{sub} 1 m = {ES:g} px. Plan drawing, not an engine capture.</text>'
@@ -285,27 +331,36 @@ def elevation(night=False, animal='xolo'):
         for k in range(40):
             sx, sy = (k * 263) % W, 90 + (k * 97) % 260
             s += f'<circle cx="{sx}" cy="{sy}" r="1.2" fill="#fff" opacity="0.7"/>'
+    if V is not None:
+        s += island_backdrop(V, night, tcol)
     # distant mountains, a low far ridge behind the village (the backdrop the hillside gave; Phase 1 tunes it) and the
     # east hillside rising at the right
-    s += f'<path d="M0 {E(0, 9)[1]}L{E(-22, 12)[0]} {E(0, 13.5)[1]}L{E(-12, 11)[0]} {E(0, 11)[1]}L{E(-2, 14.5)[0]} {E(0, 14.5)[1]}L{E(10, 12)[0]} {E(0, 12)[1]}L{E(20, 15)[0]} {E(0, 15)[1]}L{W} {E(0, 11)[1]}V{EOY}H0z" fill="{"#2b2c52" if night else "#8b93b0"}"/>'
-    s += f'<path d="M0 {E(0, 4.2)[1]}C{E(-14, 5.2)[0]} {E(0, 5.2)[1]} {E(4, 3.8)[0]} {E(0, 3.8)[1]} {E(25, 4.6)[0]} {E(0, 4.6)[1]}L{W} {E(0, 4.6)[1]}V{EOY}H0z" fill="{"#323d33" if night else "#b3bd8e"}" opacity="0.9"/>'
-    s += f'<path d="M{E(D.HILL_X0, 0)[0]:.1f} {E(0, 0)[1]:.1f}L{E(25, 0)[0]:.1f} {E(0, (25 - D.HILL_X0) * D.HILL_SLOPE)[1]:.1f}L{W} {E(0, (25 - D.HILL_X0) * D.HILL_SLOPE)[1]:.1f}V{EOY}H{E(D.HILL_X0, 0)[0]:.1f}z" fill="{"#3d4a3a" if night else "#9fae74"}"/>'
-    # the candle stair and the lookout on the hillside
-    stair = [(x, D.ground_z(x, y)) for x, y in D.STAIR]
+    if V is None:
+        s += f'<path d="M0 {E(0, 9)[1]}L{E(-22, 12)[0]} {E(0, 13.5)[1]}L{E(-12, 11)[0]} {E(0, 11)[1]}L{E(-2, 14.5)[0]} {E(0, 14.5)[1]}L{E(10, 12)[0]} {E(0, 12)[1]}L{E(20, 15)[0]} {E(0, 15)[1]}L{W} {E(0, 11)[1]}V{EOY}H0z" fill="{"#2b2c52" if night else "#8b93b0"}"/>'
+    if V is None:
+        s += f'<path d="M0 {E(0, 4.2)[1]}C{E(-14, 5.2)[0]} {E(0, 5.2)[1]} {E(4, 3.8)[0]} {E(0, 3.8)[1]} {E(25, 4.6)[0]} {E(0, 4.6)[1]}L{W} {E(0, 4.6)[1]}V{EOY}H0z" fill="{"#323d33" if night else "#b3bd8e"}" opacity="0.9"/>'
+    if V is None:
+        s += f'<path d="M{E(D.HILL_X0, 0)[0]:.1f} {E(0, 0)[1]:.1f}L{E(25, 0)[0]:.1f} {E(0, (25 - D.HILL_X0) * D.HILL_SLOPE)[1]:.1f}L{W} {E(0, (25 - D.HILL_X0) * D.HILL_SLOPE)[1]:.1f}V{EOY}H{E(D.HILL_X0, 0)[0]:.1f}z" fill="{"#3d4a3a" if night else "#9fae74"}"/>'
+    # the candle stair and the lookout on the hillside (version B draws its own in island_backdrop)
+    stair = [(x, D.ground_z(x, y)) for x, y in D.STAIR] if V is None else []
     s += '<polyline points="' + ' '.join('%.1f,%.1f' % E(x, z) for x, z in stair) + f'" fill="none" stroke="#c9b48e" stroke-width="7"/>'
     for x, z in stair:
         for dxs in (-0.9, 0.9):
             cx, cz = E(x + dxs, z + 0.4)
             s += f'<circle cx="{cx:.1f}" cy="{cz:.1f}" r="{3.4 if night else 2.2}" fill="{GOLD}" opacity="{1 if night else 0.8}"/>'
-    mx, mz = E(D.MIRADOR['x'], D.ground_z(D.MIRADOR['x'], D.MIRADOR['y']))
-    s += f'<path d="M{mx - 30} {mz}h60v-22h-60z" fill="#efe2c8" stroke="{INK}"/><path d="M{mx - 36} {mz - 22}L{mx} {mz - 44}L{mx + 36} {mz - 22}z" fill="{TERRA}" stroke="{INK}"/>'
-    s += f'<text x="{mx + 44}" y="{mz - 20}" font-size="13" fill="{tcol}" font-weight="600">lookout</text>'
+    if V is None:
+        s += lookout_elev(D.MIRADOR['x'], D.ground_z(D.MIRADOR['x'], D.MIRADOR['y']), 'lookout', tcol)
     # houses of the default count, far ones first
-    for hs in sorted(D.HOUSES[:D.DEFAULT_HOUSES], key=lambda h: -h[1]):
+    G = D if V is None else V
+    for hs in sorted(G.HOUSES[:D.DEFAULT_HOUSES], key=lambda h: -h[1]):
         cx, cy, w, d_, h, rot, kind = hs
         if cy < D.CLOCK['portal_y0'] and abs(cx) < 14:
             continue
-        zb = D.ground_z(cx, cy) - (0.6 if cy < 4 else 0)
+        zb = G.ground_z(cx, cy) - (0.6 if cy < 4 else 0)
+        if V is not None:
+            low = min(V.ground_z(x, y) for x, y in V.corners(hs))
+            px0, pz0 = E(cx - w / 2, zb)
+            s += f'<rect x="{px0:.1f}" y="{pz0:.1f}" width="{w * ES:.1f}" height="{(zb - low) * ES:.1f}" fill="#bfae94" stroke="{INK}" opacity="0.9"/>'
         x0, z0 = E(cx - w / 2, zb + h)
         fill = KIND_FILL[kind]
         s += f'<rect x="{x0:.1f}" y="{z0:.1f}" width="{w * ES:.1f}" height="{h * ES:.1f}" fill="{fill}" stroke="{INK}" opacity="{0.8 if night else 0.95}"/>'
@@ -355,7 +410,8 @@ def elevation(night=False, animal='xolo'):
               f'<path d="M{cx_ - 9:.1f} {cz_ - 6:.1f}l-6 -20l12 12z"/><path d="M{cx_ + 9:.1f} {cz_ - 6:.1f}l6 -20l-12 12z"/>'
               f'<path d="M{cx_ + 10:.1f} {cz_:.1f}l18 4l-16 6z"/></g><circle cx="{cx_ + 4:.1f}" cy="{cz_ - 3:.1f}" r="2" fill="#fff"/>'
                   f'<path d="M{cx_ - 14:.1f} {cz_ + 8:.1f}q14 10 28 0" stroke="{MARIGOLD}" stroke-width="5" fill="none"/>')
-        s += f'<text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 8:.1f}" font-size="14" text-anchor="end" fill="{INK}" font-weight="600">{"Hummingbird darts out and hovers" if animal == "hummingbird" else "Xolo calls"} 10 times, bobbing on each</text><text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 26:.1f}" font-size="14" text-anchor="end" fill="{INK}">(first at :01, then every 1.4 s)</text>'
+        halo = ' ' + HALO if V is not None else ''
+        s += f'<text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 8:.1f}" font-size="14" text-anchor="end" fill="{INK}" font-weight="600"{halo}>{"Hummingbird darts out and hovers" if animal == "hummingbird" else "Xolo calls"} 10 times, bobbing on each</text><text x="{E(-6.9, 0)[0]:.1f}" y="{hz + 26:.1f}" font-size="14" text-anchor="end" fill="{INK}"{halo}>(first at :01, then every 1.4 s)</text>'
     s += dial(night, *((21, 40) if night else (10, 0)))
     # the portal: five arches, four bays and the door
     pz = c['portal_h']
@@ -391,8 +447,18 @@ def elevation(night=False, animal='xolo'):
             qy = (1 - t) ** 2 * b_ + 2 * (1 - t) * t * (b_ + 16) + t * t * f
             col = [MAGENTA, MARIGOLD, '#3aa0c8', '#8a4fc8', '#4fb36a'][(j + k) % 5]
             s += f'<path d="M{qx - 8:.1f} {qy:.1f}h16v14l-4 -3l-4 3l-4 -3l-4 3z" fill="{col}"/>'
-    # ground, the square, the fountain, marigold planters
-    s += f'<rect x="0" y="{EOY}" width="{W}" height="{H - EOY}" fill="{"#4a4038" if night else "#cdb994"}"/>'
+    # ground, the square, the fountain, marigold planters (version B: the quay's wall and the lake below the square)
+    if V is None:
+        s += f'<rect x="0" y="{EOY}" width="{W}" height="{H - EOY}" fill="{"#4a4038" if night else "#cdb994"}"/>'
+    else:
+        q0, _ = E(V.QUAY[0], 0)
+        q1, _ = E(V.QUAY[2], 0)
+        _, wz = E(0, V.WATER_Z)
+        s += f'<rect x="0" y="{wz:.1f}" width="{W}" height="{H - wz:.1f}" fill="{"#1d2a4a" if night else LAKE}"/>'
+        s += f'<rect x="{q0:.1f}" y="{EOY}" width="{q1 - q0:.1f}" height="{wz - EOY:.1f}" fill="{"#4a4038" if night else "#cdb994"}" stroke="{INK}"/>'
+        for k in range(1, int((q1 - q0) / 26)):
+            s += f'<path d="M{q0 + k * 26:.1f} {EOY}v{wz - EOY:.1f}" stroke="{INK}" stroke-width="0.4" opacity="0.5"/>'
+        s += f'<text x="{q1 + 8:.1f}" y="{wz - 4:.1f}" font-size="12" fill="{tcol}">quay, 1.2 m over the lake</text>'
     fx_, _ = E(D.FOUNTAIN['x'], 0)
     s += f'<path d="M{fx_ - 34} {EOY}v-18h68v18z" fill="#bfae94" stroke="{INK}"/><rect x="{fx_ - 5}" y="{EOY - 46}" width="10" height="28" fill="#bfae94" stroke="{INK}"/><path d="M{fx_ - 22} {EOY - 46}h44l-6 -8h-32z" fill="#bfae94" stroke="{INK}"/>'
     s += f'<path d="M{fx_} {EOY - 54}q-18 -16 -30 10M{fx_} {EOY - 54}q18 -16 30 10" stroke="#8fd0ea" stroke-width="3" fill="none"/>'
@@ -406,7 +472,7 @@ def elevation(night=False, animal='xolo'):
     # dial size marker
     ax, az = E(-7.2, c['dial_z'] + c['dial_r'])
     _, az2 = E(0, c['dial_z'] - c['dial_r'])
-    s += f'<path d="M{ax} {az}V{az2}" stroke="{RED}" stroke-width="2"/><text x="{ax - 8}" y="{(az + az2) / 2 + 5}" font-size="14" text-anchor="end" fill="{"#ffb4a8" if night else RED}" font-weight="600">dial {2 * c["dial_r"]:.1f} m = {D.dial_fraction() * 100:.1f} % of frame height</text>'
+    s += f'<path d="M{ax} {az}V{az2}" stroke="{RED}" stroke-width="2"/><text x="{ax - 8}" y="{(az + az2) / 2 + 5}" font-size="14" text-anchor="end" fill="{"#ffb4a8" if night else RED}" font-weight="600"{" " + HALO if V is not None else ""}>dial {2 * c["dial_r"]:.1f} m = {D.dial_fraction() * 100:.1f} % of frame height</text>'
     lab = 'day-night aperture: moon (18:00 to 06:00)' if night else 'day-night aperture: sun (06:00 to 18:00)'
     dx_, dz_ = E(D.DAYNIGHT['x'] + D.DAYNIGHT['r'], D.DAYNIGHT['z'])
     s += f'<path d="M{dx_ + 2:.1f} {dz_:.1f}L{E(7.4, 0)[0]:.1f} {E(0, 6.6)[1]:.1f}" stroke="{tcol}" stroke-width="1"/><text x="{E(7.5, 0)[0]:.1f}" y="{E(0, 6.6)[1] + 5:.1f}" font-size="14" fill="{tcol}" font-weight="600">{lab}</text>'
@@ -414,16 +480,218 @@ def elevation(night=False, animal='xolo'):
     return s
 
 
+def lookout_elev(x, z, label, tcol):
+    mx, mz = E(x, z)
+    return (f'<path d="M{mx - 30} {mz}h60v-22h-60z" fill="#efe2c8" stroke="{INK}"/><path d="M{mx - 36} {mz - 22}L{mx} {mz - 44}L{mx + 36} {mz - 22}z" fill="{TERRA}" stroke="{INK}"/>'
+            f'<text x="{mx + 44}" y="{mz - 20}" font-size="13" fill="{tcol}" font-weight="600">{label}</text>')
+
+
+def island_backdrop(V, night, tcol):
+    """Version B behind the clock house: the far shore of the lake (the same distant hills as A's sky panorama), the
+    island's silhouette (the highest ground at each x), its two stairs with their candles and its two lookouts."""
+    s = f'<path d="M0 {E(0, 5)[1]}L{E(-26, 8)[0]} {E(0, 8.5)[1]}L{E(-14, 6.5)[0]} {E(0, 6.5)[1]}L{E(-3, 9.5)[0]} {E(0, 9.5)[1]}L{E(12, 7)[0]} {E(0, 7)[1]}L{E(24, 10)[0]} {E(0, 10)[1]}L{W} {E(0, 6)[1]}V{E(0, V.WATER_Z)[1]}H0z" fill="{"#2b2c52" if night else "#8b93b0"}" opacity="0.8"/>'
+    s += f'<rect x="0" y="{E(0, 1.0)[1]:.1f}" width="{W}" height="{(2.2) * ES:.1f}" fill="{"#1d2a4a" if night else "#9cc3d6"}"/>'   # the far lake, seen to its far shore
+    xs = [k * 0.25 for k in range(-160, 161)]
+    prof = []
+    for x in xs:
+        zs = [V.ground_z(x, y * 0.5) for y in range(-24, 84)]
+        prof.append(max(zs))
+    pts = ' '.join('%.1f,%.1f' % E(x, max(z, V.WATER_Z)) for x, z in zip(xs, prof))
+    s += f'<polyline points="{E(xs[0], V.WATER_Z)[0]:.1f},{E(0, V.WATER_Z)[1]:.1f} {pts} {E(xs[-1], V.WATER_Z)[0]:.1f},{E(0, V.WATER_Z)[1]:.1f}" fill="{"#3d4a3a" if night else "#9fae74"}" stroke="{INK}" stroke-width="1"/>'
+    for name, pts_ in V.STAIRS:
+        st = [(x, V.ground_z(x, y)) for x, y in pts_]
+        s += '<polyline points="' + ' '.join('%.1f,%.1f' % E(x, z) for x, z in st) + f'" fill="none" stroke="#c9b48e" stroke-width="6"/>'
+        for x, z in st:
+            for dxs in (-0.9, 0.9):
+                cx, cz = E(x + dxs, z + 0.4)
+                s += f'<circle cx="{cx:.1f}" cy="{cz:.1f}" r="{3.0 if night else 2.0}" fill="{GOLD}" opacity="{1 if night else 0.8}"/>'
+    for m in V.MIRADORS:
+        s += lookout_elev(m['x'], V.ground_z(m['x'], m['y']), m['name'].replace('the ', ''), tcol)
+    return s
+
+
+# ---------------------------------------------------------------- version B: overhead plan and Houses drawing
+import base64
+import io
+import layout_data_island as B
+
+B_NAME = 'Marigold Island'     # a working name for version B: a proposal, Will decides (plan, open question 19)
+B_ID = 'mexican_island_cuckoo_village'
+
+
+def terrain_uri(x0, y0, x1, y1, ppm, numbers=True):
+    """Version B's ground as a picture: the lake, the quay and square, earth, the hill shaded from the north-west with a
+    contour every 2 m. Drawn from layout_data_island.ground_z, embedded in the page (no loose file)."""
+    import numpy as np
+    from PIL import Image
+    nx, ny = int((x1 - x0) * ppm), int((y1 - y0) * ppm)
+    xs = x0 + (np.arange(nx) + 0.5) / ppm
+    ys = y1 - (np.arange(ny) + 0.5) / ppm
+    z = np.array([[B.ground_z(x, y) for x in xs] for y in ys])
+    gy, gx = np.gradient(z, 1 / ppm)
+    shade = np.clip(0.82 + 0.22 * (-gx * 0.6 + gy * 0.6) / np.sqrt(1 + gx ** 2 + gy ** 2), 0.55, 1.1)
+    earth, hill, water = np.array([227, 207, 159]), np.array([168, 150, 104]), np.array([127, 178, 200])
+    t = np.clip(z / 22.0, 0, 1)[..., None]
+    rgb = (earth * (1 - t) + hill * t) * shade[..., None]
+    band = (np.floor(np.maximum(z, 0) / 2.0) % 2 == 1)[..., None]
+    rgb = np.where(band, rgb * 0.95, rgb)
+    edge = np.zeros_like(z, dtype=bool)
+    k = np.floor(np.maximum(z, 0) / 2.0)
+    edge[:-1, :] |= k[:-1, :] != k[1:, :]
+    edge[:, :-1] |= k[:, :-1] != k[:, 1:]
+    rgb = np.where(edge[..., None] & (z > 0.3)[..., None], rgb * 0.8, rgb)
+    shore = (z < 0) & (z > B.WATER_Z)
+    rgb = np.where(shore[..., None], np.array([206, 194, 160]), rgb)
+    rgb = np.where((z <= B.WATER_Z)[..., None], water, rgb)
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype('uint8')).quantize(colors=96)
+    buf = io.BytesIO()
+    im.save(buf, 'PNG', optimize=True)
+    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+BX0, BY0, BX1, BY1 = -36.0, -19.0, 36.0, 42.0      # the region version B's plans draw
+
+
+def island_terrain(ox, oy, s, detail=True):
+    """Version B's plan underlay: ground picture, quay, square, portales, clock house, bays, fountain, ofrendas, lanes,
+    stairs, lookouts, docks and canoes."""
+    a, b = P(BX0, BY1, ox, oy, s)
+    t = f'<image x="{a:.1f}" y="{b:.1f}" width="{(BX1 - BX0) * s:.1f}" height="{(BY1 - BY0) * s:.1f}" href="{terrain_uri(BX0, BY0, BX1, BY1, max(2, s / 4))}" preserveAspectRatio="none"/>'
+    t += rect(*B.QUAY, '#cbbfae', ox, oy, s, stroke='#7d6a55', sw=1.0)
+    for name, pts in B.LANES:
+        t += '<polyline points="' + ' '.join('%.1f,%.1f' % P(x, y, ox, oy, s) for x, y in pts) + f'" fill="none" stroke="#a7835c" stroke-width="{1.6 * s:.1f}" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>'
+    for name, pts in B.STAIRS:
+        t += '<polyline points="' + ' '.join('%.1f,%.1f' % P(x, y, ox, oy, s) for x, y in pts) + f'" fill="none" stroke="#a08f78" stroke-width="{2.0 * s:.1f}" stroke-linejoin="round" stroke-linecap="round"/>'
+        if detail:
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                L_ = math.hypot(x1 - x0, y1 - y0)
+                for f in (0.25, 0.75):
+                    for side in (-1, 1):
+                        cx, cy = P(x0 + (x1 - x0) * f - side * 0.95 * (y1 - y0) / L_, y0 + (y1 - y0) * f + side * 0.95 * (x1 - x0) / L_, ox, oy, s)
+                        t += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{max(1.2, s / 8):.1f}" fill="{GOLD}"/>'
+    for name, x0, y0, x1, y1 in B.DOCKS:
+        t += rect(x0, y0, x1, y1, '#8b6a48', ox, oy, s, stroke=INK, sw=0.8)
+    for bx, by, hd in B.BOATS:
+        t += canoe_svg(bx, by, hd, ox, oy, s)
+    t += rect(*D.PLAZA, PAVE, ox, oy, s, stroke='#9d8b72', sw=1.0)
+    for q in D.PORTALS:
+        back = -2.2 if q['side'] == 'west' else 2.2
+        t += rect(min(q['x'], q['x'] + back), q['y0'], max(q['x'], q['x'] + back), q['y1'], '#c9b8a0', ox, oy, s, extra='opacity="0.75"')
+    for m in B.MIRADORS:
+        mx, my = P(m['x'], m['y'], ox, oy, s)
+        t += f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{m["r"] * s:.1f}" fill="#efe2c8" stroke="{INK}" stroke-width="1.2"/>'
+    c = D.CLOCK
+    x0, y0, x1, y1 = D.clock_rect()
+    t += rect(x0, c['face_y'], x1, y1, TERRA, ox, oy, s, stroke=INK, sw=2.0)
+    t += rect(x0 + 0.3, c['portal_y0'], x1 - 0.3, c['face_y'], PLASTER, ox, oy, s, stroke=INK, sw=1.2)
+    for b_ in D.BAYS:
+        t += rect(b_['x'] - b_['w'] / 2, b_['y'] - 0.5, b_['x'] + b_['w'] / 2, b_['y'] + 0.7, '#5a3b2e', ox, oy, s, stroke=INK, sw=0.8)
+    fx, fy = P(D.FOUNTAIN['x'], D.FOUNTAIN['y'], ox, oy, s)
+    t += f'<circle cx="{fx:.1f}" cy="{fy:.1f}" r="{D.FOUNTAIN["r"] * s:.1f}" fill="{LAKE}" stroke="{INK}" stroke-width="1.4"/>'
+    if detail:
+        dx, dy = P(0, c['face_y'], ox, oy, s)
+        t += f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{max(4, c["dial_r"] * s * 0.55):.1f}" fill="#fffaf0" stroke="{GOLD}" stroke-width="2.5"/>'
+        for (x, y) in D.OFRENDAS:
+            t += rect(x - 1.1, y - 0.6, x + 1.1, y + 0.6, MARIGOLD, ox, oy, s, stroke=INK, sw=0.8, extra='stroke-dasharray="3 2" opacity="0.85"')
+    return t
+
+
+BKF_LABEL = {'landing': (-8, 18, 'end'), 'harbour': (-8, 16, 'end'), 'west lane': (-8, -6, 'end'), 'west corner': (-8, -8, 'end'),
+             'back lane': (0, -9, 'middle'), 'summit stair': (8, 4, 'start'), 'summit': (-8, -8, 'end'),
+             'upper terrace east': (8, -6, 'start'), 'east lane': (8, -6, 'start'), 'east lookout': (10, 4, 'start'),
+             'east stair': (10, 10, 'start'), 'quay east': (8, 18, 'start')}
+
+
+def plan_island():
+    sc = 12.4
+    ox, oy = 36 - BX0 * sc, 94 + BY1 * sc
+    s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>'
+    fx0, fy0, fx1, fy1 = B.FOOTPRINT
+    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">{B_NAME} (version B): overhead plan, island {fx1 - fx0:.0f} × {fy1 - fy0:.0f} m, default {D.DEFAULT_HOUSES} houses</text>'
+    s += (f'<text x="36" y="70" font-size="15" fill="{MUTED}">The village on an island in the lake: version A’s clock house, square, portales and sites 1 to 8 unchanged; '
+          f'the hill behind, {len(B.HOUSES)} sites, two lookouts, two stairs, docks. From layout_data_island.py, not an engine capture.</text>')
+    vx, vy = P(BX0, BY1, ox, oy, sc)
+    s += f'<svg x="{vx:.0f}" y="{vy:.0f}" width="{(BX1 - BX0) * sc:.0f}" height="{(BY1 - BY0) * sc:.0f}" viewBox="{vx:.0f} {vy:.0f} {(BX1 - BX0) * sc:.0f} {(BY1 - BY0) * sc:.0f}">'
+    s += island_terrain(ox, oy, sc)
+    for k, hs in enumerate(B.HOUSES, 1):
+        s += house_svg(k, hs, ox, oy, sc, dim=k > D.DEFAULT_HOUSES)
+    pts = ' '.join('%.1f,%.1f' % P(x, y, ox, oy, sc) for x, y in D.LOOP + [D.LOOP[0]])
+    s += f'<polyline points="{pts}" fill="none" stroke="{MAGENTA}" stroke-width="2" stroke-dasharray="6 4"/>'
+    for (x, y) in D.MARKS:
+        a, b = P(x, y, ox, oy, sc)
+        s += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="4.5" fill="#fff" stroke="{RED}" stroke-width="2"/>'
+    route = [p for _, p in B.JOURNEY] + [B.JOURNEY[0][1]]
+    s += '<polyline points="' + ' '.join('%.1f,%.1f' % P(x, y, ox, oy, sc) for x, y, _ in route) + '" fill="none" stroke="#1f6f8b" stroke-width="2.2" opacity="0.75"/>'
+    for name, (x, y, z) in B.JOURNEY:
+        a, b = P(x, y, ox, oy, sc)
+        s += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="4.5" fill="#1f6f8b"/>'
+        dx, dy, anc = BKF_LABEL.get(name, (8, -7, 'start'))
+        if name != 'front':
+            s += f'<text x="{a + dx:.1f}" y="{b + dy:.1f}" font-size="11.5" text-anchor="{anc}" fill="#1f6f8b" font-weight="600" {HALO}>{name} · z {z:g}</text>'
+    ex, ey, _ = D.FRONT_EYE
+    a, b = P(ex, ey, ox, oy, sc)
+    for sg in (-1, 1):
+        c_, d_ = P(sg * 2.8, D.CLOCK['face_y'], ox, oy, sc)
+        s += f'<path d="M{a:.1f} {b:.1f}L{c_:.1f} {d_:.1f}" stroke="{RED}" stroke-width="1" stroke-dasharray="3 3"/>'
+    s += f'<text x="{a + 10:.1f}" y="{b + 16:.1f}" font-size="12" fill="{RED}" font-weight="600" {HALO}>front camera over the water (dial {D.dial_fraction() * 100:.1f} %)</text>'
+    labels = [((0.0, 9.0), 'clock house', '#fff'), ((-8.0, -18.2), 'landing', INK), ((-24.0, -10.6), 'harbour dock', INK),
+              ((0.0, -9.6), 'quay (malecón), 1.2 m over the lake', INK), ((B.SUMMIT['x'], B.SUMMIT['y'] + 2.6), f'summit lookout · ground {B.ground_z(B.SUMMIT["x"], B.SUMMIT["y"]):.0f} m', INK),
+              ((B.MIRADOR_E['x'] + 3.6, B.MIRADOR_E['y'] + 1.8), f'east lookout · ground {B.ground_z(B.MIRADOR_E["x"], B.MIRADOR_E["y"]):.1f} m', INK), ((-13.0, 23.4), 'summit stair', '#5a4a22'),
+              ((25.4, -7.6), 'east stair', '#5a4a22'), ((-32.0, 30.0), 'lake', '#22566e'), ((-1.0, 31.4), 'north lane', '#6a4a2a'),
+              ((-24.0, -1.4), 'west lane', '#6a4a2a')]
+    for (x, y), txt, col in labels:
+        a, b = P(x, y, ox, oy, sc)
+        s += f'<text x="{a:.1f}" y="{b:.1f}" font-size="12" text-anchor="middle" fill="{col}" font-weight="600" {HALO if col != "#fff" else ""}>{txt}</text>'
+    s += '</svg>'
+    lx, ly = 1010, 104
+    items = [(KIND_FILL[k], KIND_NAME[k]) for k in ('casa', 'casona', 'tienda', 'patio')] + [
+        ('#5a3b2e', 'resting bay 1–4 (as version A)'), (MAGENTA, 'promenade loop (as version A)'), ('#a7835c', 'lane'),
+        ('#a08f78', 'stair, candle-lined'), ('#8b6a48', 'dock, canoe'), ('#1f6f8b', 'Journey keyframe and route')]
+    s += f'<g font-size="13" fill="{INK}"><rect x="{lx}" y="{ly}" width="404" height="{len(items) * 25 + 156}" fill="#fffdf7" stroke="{INK}"/>'
+    for k, (col, txt) in enumerate(items):
+        s += f'<rect x="{lx + 14}" y="{ly + 14 + k * 25}" width="16" height="14" fill="{col}" stroke="{INK}" stroke-width="0.6"/><text x="{lx + 40}" y="{ly + 26 + k * 25}">{txt}</text>'
+    yy = ly + len(items) * 25 + 30
+    for k, line in enumerate([f'Ground shaded by height; a contour every 2 m; summit {B.SUMMIT["h"]:.0f} m.',
+                              'Sites 1 to 8 are version A’s (casonas and tiendas);',
+                              f'9 to {len(B.HOUSES)} step up the hill, along the harbour and the east',
+                              'hillside. Faded sites appear as the Houses slider rises.',
+                              f'Journey {B.length():.0f} m (version A: 118 m). Footprint {fx1 - fx0:.0f} × {fy1 - fy0:.0f} m (A: 50 × 40).']):
+        s += f'<text x="{lx + 14}" y="{yy + k * 20}" font-size="12" fill="{MUTED}">{line}</text>'
+    s += '</g></svg>'
+    return s
+
+
+def houses_island():
+    s = f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>'
+    s += f'<text x="36" y="44" font-size="26" font-weight="600" fill="{INK}">{B_NAME}: the Houses slider at 12, {D.DEFAULT_HOUSES} and {len(B.HOUSES)} (the maximum), same fixed order</text>'
+    s += (f'<text x="36" y="70" font-size="15" fill="{MUTED}">The same setting and range as version A (0 to 35, default 18). Raising the count adds the next numbered site '
+          f'and never moves a house already there; sites 1 to 8 are version A’s.</text>')
+    sc = 6.2
+    for k, n in enumerate((12, D.DEFAULT_HOUSES, len(B.HOUSES))):
+        ox, oy = 250 + k * 470, 560
+        vx, vy = P(BX0, BY1, ox, oy, sc)
+        s += f'<svg x="{vx:.0f}" y="{vy:.0f}" width="{(BX1 - BX0) * sc:.0f}" height="{(BY1 - BY0) * sc:.0f}" viewBox="{vx:.0f} {vy:.0f} {(BX1 - BX0) * sc:.0f} {(BY1 - BY0) * sc:.0f}">'
+        s += island_terrain(ox, oy, sc, detail=False)
+        for i, hs in enumerate(B.HOUSES[:n], 1):
+            s += house_svg(i, hs, ox, oy, sc)
+        s += '</svg>'
+        s += f'<text x="{ox:.0f}" y="{oy - BY0 * sc + 40:.0f}" font-size="24" text-anchor="middle" fill="{INK}" font-weight="600">Houses: {n}{" (default)" if n == D.DEFAULT_HOUSES else " (maximum)" if n == len(B.HOUSES) else ""}</text>'
+    s += (f'<text x="36" y="852" font-size="14" fill="{MUTED}">The first twelve frame the square and climb either side of the clock house, the hill the held view sees behind it; then the harbour, the east hillside, the upper terraces and the north slope.</text>'
+          f'<text x="36" y="874" font-size="14" fill="{MUTED}">Houses turned along the hill’s contours; none in front of the dial. Drawings from layout_data_island.py (checked: layout holds together).</text></svg>')
+    return s
+
+
 # ---------------------------------------------------------------- live 3D grey-box and wireframe (scene3d.js)
 import json
 JS = (OUT / 'scene3d.js').read_text()
 LAYOUT = (OUT / 'layout.json').read_text()
+LAYOUT_B = (OUT / 'layout_island.json').read_text()
 
 
-def page3d(title, cfg):
+def page3d(title, cfg, layout=LAYOUT):
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title><style>body{{margin:0;width:{W}px;height:{H}px;'
             f'overflow:hidden;background:#dfe4ea}}canvas{{display:block}}</style></head><body><canvas id="c" width="{W}" height="{H}"></canvas>'
-            f'<script>const LAYOUT = {LAYOUT};</script><script>{JS}</script>'
+            f'<script>const LAYOUT = {layout};</script><script>{JS}</script>'
             f'<script>mxRender(document.getElementById("c"), LAYOUT, {json.dumps(cfg, ensure_ascii=False)});</script></body></html>')
 
 
@@ -436,6 +704,19 @@ for key, v in D.REVIEW_VIEWS.items():
                'title': f'Marigold Plaza {"grey-box" if mode == "grey" else "wireframe"}: {v["title"]}',
                'notes': [v['check'], MAXED + '. Flat blocks from layout.json, not an engine capture.']}
         VIEWS3D.append((name, f'Marigold Plaza: {mode} {key}', page3d(f'Marigold Plaza: {v["title"]}', cfg)))
+_v = D.ISLAND_VIEWS['lakeshore']                     # version A's island landmark, from the lakeshore stop
+VIEWS3D.append(('greybox-island', 'Marigold Plaza: grey-box island', page3d('Marigold Plaza: the island landmark', {
+    'eye': _v['eye'], 'look': _v['look'], 'mode': 'grey', 'dialCheck': False, 'time': [10, 8],
+    'title': f'Marigold Plaza grey-box (version A): {_v["title"]}',
+    'notes': [_v['check'], MAXED + ', the island’s 20 candles. Flat blocks from layout.json, not an engine capture.']})))
+MAXED_B = f'maximum settings: Houses {len(B.HOUSES)}, marigolds full, candles, papel picado, fountain, the Día de Muertos ofrendas'
+for key, v in B.REVIEW_VIEWS.items():
+    for mode in (('grey', 'wire') if v['wire'] else ('grey',)):
+        name = f'island-{"greybox" if mode == "grey" else "wireframe"}-{key}'
+        cfg = {'eye': v['eye'], 'look': v['look'], 'mode': mode, 'dialCheck': key == 'performance', 'time': [10, 8],
+               'title': f'{B_NAME} {"grey-box" if mode == "grey" else "wireframe"} (version B): {v["title"]}',
+               'notes': [v['check'], MAXED_B + '. Flat blocks from layout_island.json, not an engine capture.']}
+        VIEWS3D.append((name, f'{B_NAME}: {mode} {key}', page3d(f'{B_NAME}: {v["title"]}', cfg, LAYOUT_B)))
 
 
 # ---------------------------------------------------------------- the Level Settings form replica
@@ -517,12 +798,23 @@ PAGES = [('layout', 'Marigold Plaza: overhead plan', plan()),
          ('elevation-hummingbird', 'Marigold Plaza: front elevation, bird alternative', elevation(animal='hummingbird')),
          ('settings', 'Marigold Plaza: Level Settings, Houses', form('Houses')),
          ('settings-seasonal', 'Marigold Plaza: Level Settings, Seasonal events', form('Seasonal events')),
-         ('settings-about', 'Marigold Plaza: Level Settings, About sheet', about_form())]
+         ('settings-about', 'Marigold Plaza: Level Settings, About sheet', about_form()),
+         ('island-layout', f'{B_NAME}: overhead plan', plan_island()),
+         ('island-elevation', f'{B_NAME}: front elevation by day', elevation(V=B)),
+         ('island-houses', f'{B_NAME}: Houses slider', houses_island())]
 
-def shrink(limit=512 * 1024):
+def shrink(limit=512 * 1024, mockup_limit=120 * 1024):
+    """Keep the bundle under its limits (512 KB a file, 8 MB in all): a mockup's screenshot (a PNG beside its .html)
+    over `mockup_limit` becomes a 256-colour PNG without dithering, which flat-shaded drawings and grey-box views lose
+    nothing visible to and which cuts them to about a third; any other PNG over `limit` (the concept page) a 224-colour
+    dithered PNG, as before."""
     from PIL import Image
     for f in sorted(OUT.glob('*.png')):
-        if f.stat().st_size > limit:
+        if f.with_suffix('.html').exists() and f.stat().st_size > mockup_limit and Image.open(f).mode != 'P':
+            Image.open(f).convert('RGB').quantize(colors=256, method=Image.Quantize.MEDIANCUT,
+                                                  dither=Image.Dither.NONE).save(f, optimize=True)
+            print(f'{f.name}: {f.stat().st_size} bytes')
+        elif f.stat().st_size > limit:
             Image.open(f).convert('RGB').quantize(colors=224, method=Image.Quantize.MEDIANCUT,
                                                   dither=Image.Dither.FLOYDSTEINBERG).save(f, optimize=True)
             print(f'{f.name}: {f.stat().st_size} bytes')

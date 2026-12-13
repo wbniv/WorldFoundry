@@ -12,14 +12,17 @@ includes:
 tasks:
 
   village:mockups:
-    desc: "Rebuild a village plan's mockups: task village:mockups -- docs/plans/YYYY-MM-DD-<place>-cuckoo-village (layout check, build_mockups.py, render_pngs.sh)"
+    desc: "Rebuild a village plan's mockups: task village:mockups -- docs/plans/YYYY-MM-DD-<place>-cuckoo-village (every layout_data*.py, build_mockups.py, render_pngs.sh, then the bundle's --shrink if it has one)"
     preconditions:
       - sh: test -n "{{.CLI_ARGS}}" && test -f "{{.CLI_ARGS}}/build_mockups.py"
         msg: "usage: task village:mockups -- <plan bundle dir containing layout_data.py and build_mockups.py>"
     cmds:
-      - python3 {{.CLI_ARGS}}/layout_data.py
+      # every layout in the bundle (a village with two versions has layout_data.py and layout_data_<version>.py)
+      - for f in {{.CLI_ARGS}}/layout_data*.py; do python3 "$f"; done
       - python3 {{.CLI_ARGS}}/build_mockups.py
       - bash docs/howto/cuckoo-clock-village/render_pngs.sh {{.CLI_ARGS}}
+      # keep each PNG under the mockup limit where the bundle's builder offers it (Marigold Plaza's does)
+      - if grep -q -- '--shrink' {{.CLI_ARGS}}/build_mockups.py; then python3 {{.CLI_ARGS}}/build_mockups.py --shrink; fi
 
   docker:prune:
     desc: "Free disk safely: show free space, prune unused Docker build cache, show what else Docker holds (images and volumes are listed only; remove those by name after approval)"
