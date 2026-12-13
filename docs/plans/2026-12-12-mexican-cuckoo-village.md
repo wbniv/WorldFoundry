@@ -1,8 +1,8 @@
 # Marigold Plaza: a Mexican cuckoo clock village
 
-**Status:** Phase 0 under way (2026‑12‑12): every open question decided, risk spikes on the desktop done, cast1 runs in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
+**Status:** Phase 0 under way (2026‑12‑12): every open question decided, risk spikes on the desktop done, cast1 runs in [Phase 0 results](#phase-0-results-2026-12-12) · **Proposed level id:** `mexican_cuckoo_village` (a proposal: ids are permanent, so Will decides) · **Display name:** Marigold Plaza · **Two versions** (Will, 2026‑12‑13): A, this shore plaza with an island landmark in its lake, and B, the whole village on an island (proposed `mexican_island_cuckoo_village`, Marigold Island), one kit for both, B awaiting Will's answers to questions 19 to 28 ([Two versions, one kit](#two-versions-one-kit)) · **Concept art:** [concept page](2026-12-12-mexican-cuckoo-village/concept.html)
 
-Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
+Idea 35 in the [village ideas](../investigations/2026-12-01-cuckoo-village-ideas.md), started from the [village HOWTO](../howto/cuckoo-clock-village.md), its [attached files](../howto/cuckoo-clock-village/) and its [plan template](../howto/cuckoo-clock-village/plan-template.md), not from an older village's plan. The numbers are in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (version B's in [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py), which imports them), which runs the HOWTO's [layout checks](../howto/cuckoo-clock-village/village_layout_checks.py) and prints "layout holds together"; every drawing and 3D view reads its `layout.json`. TODO entry: "Mexican cuckoo village (Marigold Plaza)" in [TODO.md](../../TODO.md).
 
 **Revised 2026‑12‑12 against the updated HOWTO and its checklists.** What changed: the **About sheet** is now a standard for every new village (Settings, the form mockup, Phase 6, Acceptance); the performance work follows the pack HOWTO's rules for live comparison settings (Cost and budget); the mipmap check adds frame pacing and memory measured apart from the engine arena (Minified surfaces); the Acceptance section adds the shared plan template's Verification checklist. Seasonal events already meet the widened rule (a village set in a real region: Lake Pátzcuaro). Nothing else in the plan moved.
 
@@ -27,6 +27,52 @@ Will's brief is the concept page [Marigold Plaza: a Día de Muertos cuckoo villa
 
 The id is permanent once it ships: saved Dream choices and the phone settings keys use it ([HOWTO, step 1](../howto/cuckoo-clock-village.md#adding-a-village-to-the-3d-clocks-package)). Alternatives: `marigold_plaza`, or a region id such as `patzcuaro_cuckoo_village`.
 
+## Two versions, one kit
+
+**Will, 2026‑12‑13:** asked why the village is not on the island in the lake, he chose option 1 "for now" (he "may choose #2 later"), then: "actually, i want you to do 2 versions using the same resources", "sharing the same models and textures, that is". So the plan now describes two villages built from one kit. **Version A** is Marigold Plaza as it stands (the shore plaza, the portales, the hillside east of the square, the lake in the front-left corner), plus a small candlelit **island landmark** in its lake. **Version B** puts the **whole village on an island in the lake**: an invented pueblo on an island in a lake in Michoacán. Janitzio is the real island in Lake Pátzcuaro that Día de Muertos is known for; B is not Janitzio and copies nothing from it (see [Region and cultural care](#region-and-cultural-care)).
+
+| | Version A | Version B |
+|---|---|---|
+| **Level id** | `mexican_cuckoo_village` (decided 2026‑12‑12; the Phase 1 grey-box uses it) | **proposed** `mexican_island_cuckoo_village` (Will decides, question 19; alternatives `marigold_island`, `mexican_cuckoo_village_island`) |
+| **Display name** | Marigold Plaza | **proposed** Marigold Island, a working name (alternatives: Isla Cempasúchil, Marigold Plaza on the Lake; not "Janitzio", which is a real community's name) |
+| **Layout** | The shore plaza, 50 × 40 m: the square, the portales, the east hillside with the lookout, the lake in the front-left corner with the island landmark ([layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py)) | An island, 64 × 49 m (about 2 700 m² of land) in open water: the same square on a quay 1.2 m over the lake, a hill rising to 20 m behind and west of the clock house, A's east hillside, two stairs, four lanes, two lookouts, two docks ([layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py)) |
+| **House sites** | 35, default 18 | 35, default 18; sites 1 to 8 are A's (the casonas by the clock house and the six tiendas), 9 to 35 step up the hill, along the harbour and the east hillside |
+| **Held view** | Dial 12.9 %; sees no water (the lake is outside the frame) | The same eye and look, so the same 12.9 % and the same show; the hill and its houses rise left of the clock house, the lake shows at both edges |
+| **Journey** | 14 stops, 118 m of keyframes | 14 stops, 175 m: needs 3 laps a quarter at A's pace, or 4 laps faster (question 24) |
+| **Shared, unchanged** | Both versions: every kit piece and texture page; the cast (four skeleton performers, the Xoloitzcuintli); the clock house, dial, hatch, day-night aperture and bays; the square, its marks, loop, fountain, ofrendas, portales and strings; the show and its timing; the effects; the settings | The same, imported from A's numbers and modules |
+| **Differs** | Only the layout and cameras: the ground and water, house sites 9 to 35, stairs, lanes, lookouts, docks and canoes, the Journey and the laps per quarter, the level id and name, the About sheet's name, version and artwork | See [Version B: the village on an island](#version-b-the-village-on-an-island) |
+
+**One catalogue.** [Models and texture maps](#models-and-texture-maps) stays one catalogue for both versions: B needs no texture page A does not have, and no kit piece of a new kind. What B adds is geometry: its island ground (the `earth` and `hill-grass` pages), the quay wall and terrace walls (`stone-cantera`), the lake (`water`), its docks (`timber`). A's island landmark uses the same casa, candles, canoe and `timber` landing.
+
+**What the split means for the build.** The kit becomes a shared module, so the second level adds a layout, not a second pipeline:
+
+```mermaid
+flowchart LR
+    K["wflevels/marigold_common/ (proposed)<br/>kit meshes, materials, texture pack,<br/>cast, clock house and dial,<br/>show timeline and director words"] --> A["wflevels/mexican_cuckoo_village/<br/>layout A, Journey A, build.sh"]
+    K --> B["wflevels/(B's id)/<br/>layout B, Journey B, build.sh"]
+    PA["layout_data.py"] --> A
+    PB["layout_data_island.py<br/>imports layout_data.py"] --> B
+    A --> SA["A-standalone.iff"]
+    B --> SB["B-standalone.iff"]
+    SA --> M["clocks-menu.manifest:<br/>two lines, appended"]
+    SB --> M
+```
+
+- **Shared module** (proposed `wflevels/marigold_common/`, beside the existing [`clock_common/`](../../wflevels/clock_common/)): the kit's mesh builders and materials, `textures/` (a `git mv` from A's directory, with its prompts, maps, provenance and catalogue) and the pack script, the cast, the clock house with its dial, hatch and aperture, and the show half of the timeline and director (the hour, the solos, the promenade, the animal's calls). Each level keeps only its layout, its camera route and its `build.sh`. It is proved the way the cloth module was: A's grey-box rebuilt byte-identical after the split.
+- **Two standalone levels**, two roster lines in the Clocks pack, two settings-holder instances of one type (see [Settings](#settings)).
+
+**One level with a layout setting, against two levels.** The numbers known now (2026‑12‑13): A's Phase 1 grey-box standalone is 638 KB (1 808 triangles in 51 models; cast1 59.24 fps presented, 1 107 triangles and 50 draws in view, PSS 46.2 MB, GL mtrack 14.0 MB). The recommended texture page (4096 × 4096 plan, `GL_RGB5_A1`) is about 47 MB of GPU memory by the Phase 0 re-cook (23.7 M texels); a cooked page's bytes in a standalone should be of that order (an estimate: Cloudgate Gompa's standalone, with its large page, is 54.6 MB). The Clocks bundle is 95.6 MB today and is stored, not compressed, in the APK.
+
+| | Two levels (recommended) | One level with a Layout setting |
+|---|---|---|
+| Pack size | Each standalone carries its own page: about 47 MB more for B (estimate; measured when B's page is cooked) | The page once: B adds only its geometry |
+| GPU memory and frame cost | Unchanged: only one level runs, each within its own 64 MiB budget | Unchanged: the hidden layout costs no draws; its meshes cost arena memory and load time (not measured) |
+| Release | A ships through its own gates; B follows when Will chooses ("for now") | A waits for B's gates, or ships with B hidden |
+| Roster and Dream | Two clocks; a saved Dream choice can be either | One clock; the version is a setting, not a Dream choice |
+| Build and test | One kit module, two thin levels; each level's clearance, VM test and captures stay as they are | One level with two Journeys, two rooms' worth of scenery and a live switch of camera route and scenery to test both ways |
+
+**Recommendation: two levels.** B is Will's "maybe later", so A must not wait for it; A already exists as a standalone level; and a per-level runtime cost is unchanged. The price is pack bytes, about 47 MB (an estimate). Whether the bundle could store one page for two levels was not checked; I know of no mechanism for it. If pack size matters more than two roster entries, one level with a Layout setting is the alternative (question 21).
+
 ## Region and cultural care
 
 - **Inspiration, two candidates** (not verified):
@@ -41,6 +87,12 @@ The id is permanent once it ships: saved Dream choices and the phone settings ke
 
 - **Customs, researched:** Día de Muertos is on UNESCO's list (inscribed 2008), observed "at the end of October to the beginning of November", with petals, candles and offerings laid from the cemetery to the home and an altar of favourite foods and paper cut-outs ([UNESCO](https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054)). Mariachi is on the same list (2011), the ensemble it describes playing trumpets, violins, the vihuela and the guitarrón ([UNESCO](https://ich.unesco.org/en/RL/mariachi-string-music-song-and-trumpet-00575)). La Catrina began as José Guadalupe Posada's *Calavera Garbancera* (about 1910 to 1913) and was given a body and her name in Diego Rivera's 1946–47 mural ([Gobierno de México](https://www.gob.mx/epn/en/articulos/la-catrina-a-living-feature-of-mexico), [Wikipedia](https://en.wikipedia.org/wiki/La_Calavera_Catrina)). **Not certain:** whether the troupe's guitarist should be a vihuela or guitarrón player; the region's palette; whether sugar skulls and a piñata belong in the village (see the review).
 - **Avoid:** caricature; skeletons played as horror; sacred objects used as toys or props; real family portraits; religious artwork (no crosses, saints or images of the Virgin; the painting's bell-tower crosses and hillside chapel are dropped, the clock house is civic); brands and logos; the national flag or coat of arms as decoration. The ofrendas commemorate and are never part of a gag. No cemetery in the village (open question).
+- **The island versions and Janitzio** (researched 2026‑12‑13; every fact a candidate, unverified, until Will's review). "Version B" means the island village, not the Oaxaca region option above, which was set aside. Janitzio (Purépecha *Janitsïo*, which [Spanish Wikipedia](https://es.wikipedia.org/wiki/Janitzio) glosses as "lugar de unos cuantos", a place of a few) is an island in Lake Pátzcuaro with 2 352 people at the 2020 census ([Spanish Wikipedia](https://es.wikipedia.org/wiki/Janitzio), from INEGI), some of them Purépecha, where regional handicrafts and textiles are sold ([English Wikipedia](https://en.wikipedia.org/wiki/Janitzio)). A statue of José María Morelos stands on its highest point, visible from the boats as they arrive, with murals inside by Ramón Alva de la Canal; [English Wikipedia](https://en.wikipedia.org/wiki/Janitzio) gives it 40 m and says it was started in 1933, [Spanish Wikipedia](https://es.wikipedia.org/wiki/Janitzio) 47.6 m (the sources disagree; not settled). Its fishermen lower butterfly-shaped nets for *pescado blanco* ([English Wikipedia](https://en.wikipedia.org/wiki/Janitzio); [México Desconocido](https://www.mexicodesconocido.com.mx/dia-de-muertos-en-janitzio-michoacan.html) calls them "redes de mariposa"). Visitors cross from Pátzcuaro's main dock in shared launches; the island is steep and its streets cobbled; on the night of 1 November families walk in silence to the cemetery at the island's edge and keep vigil there till dawn, the graves dressed with cempasúchil arches and embroidered cloths, and a Purépecha belief tells of souls returning as monarch butterflies ([México Desconocido](https://www.mexicodesconocido.com.mx/dia-de-muertos-en-janitzio-michoacan.html)); [English Wikipedia](https://en.wikipedia.org/wiki/Janitzio) adds candle-lit boat processions to the island, its church and graveyard. **Not known, not looked for further:** the island's size and height, the real layout of its lanes and landings, its house colours. B invents its own island, shaped by the show's needs (the square, the held view, the Journey), not by Janitzio's map.
+- **What the island versions keep out, and the new risks for Will's review.** Every Avoid rule above holds for both versions: no cemetery or vigil, no real portraits, no religious artwork (no church on B's island either), no caricature. The island brings four risks of its own:
+    1. **A monument on the summit would read as Janitzio's statue.** B's summit carries only A's open lookout pavilion (the kit piece, 4 m high), no statue, figure or tower; the summit was moved west of the clock house partly so that nothing stands centred above the dial (question 25).
+    2. **Candles on an island, or candlelit boats crossing to it, are the image of Janitzio's vigil.** A's island landmark has candles at its doors and landing all year (Candle glow); in the Día de Muertos window A's set adds lake candles. Proposed: no lake candles and no candlelit boats in B, and B's canoes stay moored; Will decides whether A's island candles and the lake candles read as the vigil (question 26).
+    3. **The butterfly nets** are a real, living practice and an icon of the place; static nets on B's canoes would be an honest regional detail or a tourist cliché (question 27). Not modelled until Will says.
+    4. **The name.** Neither version is named after Janitzio or Pátzcuaro; whether the About sheet should name the lake as the inspiration is question 28.
 - **Review:** Will is the reviewer (2026‑12‑12: he lived in Mexico for many years, and there will be no second, independent reviewer). He reviews at the two checkpoints below: review 1 when the layout and cast are drawn (before the troupe is built) and review 2 as the release gate. What he checks: the rules in this section (no caricature, no sacred objects used as props, no real portraits or religious artwork, ofrendas shown only in their window, the candidate events' accuracy) and that nothing reads as a mockery of the place. The plan's earlier proposal of outside reviewers of Mexican heritage is dropped by his decision.
 
 ```mermaid
@@ -88,6 +140,63 @@ flowchart LR
     H --> K[Lookout<br/>over the square]
     K --> C[Fountain corner<br/>past the candle stair]
     C --> F
+```
+
+### Version A: the island landmark
+
+A small island in A's lake (`ISLAND` in [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py)): centre (−20.7, −12.4), radius 3.3 m, a mound 0.9 m high, **three casas** from the kit at its smallest size (2.4 × 2.0 m, 2.4 to 3.0 m to the eaves, each turned to face outward), **20 candles** (four at each house door, four pairs along its landing), a 1.6 m landing toward the north-east, and **three canoes** (one at the landing, one by the dock, one drifting south of the island). It is a landmark, not a Houses site: it shows at every count, and its candles follow Candle glow. No cemetery, no vigil, no portraits.
+
+- **Checks** (`island_problems()`, run by `checks()`, so the Phase 1 build runs them too): the island inside the lake with at least 1 m of water on every side and a 1 m channel to the dock; each house on the island and none over the water or overlapping; every canoe on open water, off the island and the dock; nothing of it in the strip between the front eye and the dial; and each house seen, by a sight line to its roof clear of every solid, from at least one Journey stop in `ISLAND_VIEWS`. All pass.
+- **What the cameras see.** **The held view cannot see the island, or any of the lake:** the lake's nearest corner is 52.1° off the view's axis, outside the frame's 45.75° half-width, and the frame's lower edge meets the ground at y = −4.65, north of the whole lake. So the island is a Journey landmark, not the held view's. The **lookout** sees all three houses across the square, 42 m away, at the left of its frame (its existing look); the **lakeshore** stop sees two of the three at 9 m once its look turns west to the island (the grey-box's lakeshore look runs north along the shore, so the island phase changes that look; the western house hides behind the other two from there). Making it a held-view landmark would mean moving or growing the lake into the view, which changes A's layout of record (question 20).
+
+[![Version A grey-box: the lakeshore stop looking west to the island landmark](2026-12-12-mexican-cuckoo-village/greybox-island.png)](2026-12-12-mexican-cuckoo-village/greybox-island.html)
+
+### Version B: the village on an island
+
+The numbers are in [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py), which imports every shared number from `layout_data.py` (never copies it), runs the same HOWTO checks and A's camera, string and sight checks on B's world, and prints "layout holds together"; it writes `layout_island.json`, which B's drawings and 3D pages read.
+
+- **The island:** a superellipse of land round (0, 11), 64 m across and 49 m deep, about 2 700 m² (A's footprint is 2 000 m²), in open water. The square, the clock house, the portales and their six tiendas stand exactly where they stand in A, on the flat at z = 0; a stone **quay** (malecón) 3.5 m deep runs along the front of the square, 1.2 m over the lake. Behind and west of the clock house a **hill** rises to a 20 m summit at (−18, 27), about 1.3 m a metre on its steep side; east of the square **A's east hillside** rises at A's 1.2 m a metre (`A.HILL_X0`, `A.HILL_SLOPE`) and is capped at 10.5 m where it meets the east shore; the north side drops to the water as a bank.
+- **Why the summit is west of the clock house** (a defect the grey-box found): centred behind the clock house, its lookout stood directly above the clock house's roof in the held view and read as a lantern on it, and the summit's tip poked over the ridge. Moved to x = −18, it stands left of the clock house in the held view (about 23° off the axis; the clock house's roof ends at about 17°), with the hill and its houses climbing to it.
+- **Stairs and lanes:** the **east stair** climbs from the quay's east end to the **east lookout** (23.4, −0.4) on the hillside, as A's stair climbs to its lookout; the **summit stair** zigzags from the back lane up to the **summit lookout**; the **west lane** runs from the quay's west end past the harbour to the back lane, the **back lane** behind the clock house, the **east lane** down the hillside to the east lookout, and the **north lane** up the hill's east flank. Houses keep off every lane and stair (the check cuts each segment into 1.5 m pieces so a diagonal lane keeps out only its own strip). Both stairs are candle-lined, as A's is.
+- **Water, docks and boats:** the **landing** (embarcadero) runs 6 m out from the quay west of the front eye's line, the **harbour dock** from the west shore; six canoes of A's kit, two at the landing, two at the harbour dock, one off the east cliff and one under the north shore.
+- **Houses:** 35 sites, default 18, the same setting and range as A. Sites 1 to 8 are A's sites 1 to 8 unchanged (the check asserts it), so both versions frame the square the same way; 9 to 16 climb either side of the clock house, the hill the held view adds over A; then the west harbour, the east hillside, the upper terraces and the north slope. Each house is turned along the hill's contour, so its long side follows the slope. On the hill a house stands on a plinth down to its lowest corner: the check caps that at 4.5 m (the most is 4.0 m, house 9; eleven houses have more than 3 m), so the Phase B4 terraces need retaining walls under them.
+- **The held view:** the same eye (0, −15.5, 6.0) and look as A, so the dial is the same **12.9 %** of the picture, the hatch, bays, marks and loop are the same, and nothing stands in the strip in front of the dial (the eye is over the water, 7.2 m above it). What it adds: the hill rising left of the clock house with the summit lookout on it, houses stepping up both flanks (a sight line reaches the roofs of 12 houses, against 7 in A's held view), and the lake at both edges of the frame. It sees no water in front: as in A, the frame's lower edge meets the square.
+- **The east lookout sees the show:** 86 % of the square at a performer's torso, all 16 points of the loop, and the dial's face (`square_seen`), against A's lookout's 81 % in Phase 0.
+
+**Where B must differ from A, and where it need not.** The bays, the hatch, the marks, the promenade loop, the show's timing and the strings are A's, unchanged: the square and the clock house did not move. B differs in: the ground and water (a heightfield and a lake face instead of A's tiles and lake rectangle); the room (larger, to hold the island and its lake out to the horizon); the Journey (14 stops, 175 m against A's 118 m: at A's four laps a quarter its camera would average about 0.8 m/s against A's 0.54 m/s, so B takes three laps a quarter at A's pace, or four faster, question 24); and, if Will agrees, no lake candles in the Día de Muertos set (question 26).
+
+**Journey (B),** a closed tour; it glides to the front view before each quarter and holds, as A does. Still holds the front view.
+
+| Stop | Eye (x, y, z) | What it shows |
+|---|---|---|
+| front | (0.0, −15.5, 6.0) | The held view, over the water |
+| landing | (−13.0, −17.6, 2.6) | From the water: the landing, the quay wall, the square and the clock house |
+| harbour | (−20.2, −10.4, 2.2) | Over the water by the harbour dock, along the west shore |
+| west lane | (−20.2, 4.0, 3.2) | Behind the west portal frontage |
+| west corner | (−17.6, 11.2, 3.6) | Where the west lane meets the back lane, the hill rising ahead |
+| back lane | (−4.0, 12.3, 4.2) | Behind the clock house, up the summit stair |
+| summit stair | (−10.6, 18.8, 10.2) | On the stair, houses stepping up either side |
+| summit | (−15.2, 24.4, 18.8) | The roofs, the square past the clock house, and the lake all round |
+| north lane | (1.6, 25.4, 7.6) | Down the hill's east flank |
+| north-east | (16.6, 25.0, 3.4) | The flat north-east and the east hillside |
+| east lane | (19.8, 8.0, 5.0) | Down the east hillside |
+| east lookout | (21.2, −2.6, 9.6) | The square, the loop and the dial (the show's second view) |
+| east stair | (20.0, −7.0, 5.0) | Down the stair toward the quay |
+| quay east | (14.0, −9.6, 3.0) | Along the quay, before the glide to the front |
+
+[![Version B overhead plan: the island, the square and clock house as in A, the hill, stairs, lanes, lookouts, docks, 35 sites and the Journey](2026-12-12-mexican-cuckoo-village/island-layout.png)](2026-12-12-mexican-cuckoo-village/island-layout.html)
+
+[![Version B Houses slider at 12, 18 and 35](2026-12-12-mexican-cuckoo-village/island-houses.png)](2026-12-12-mexican-cuckoo-village/island-houses.html)
+
+[![Version B front elevation by day: the island's hill and lookouts behind the same clock house and troupe, the quay over the lake](2026-12-12-mexican-cuckoo-village/island-elevation.png)](2026-12-12-mexican-cuckoo-village/island-elevation.html)
+
+```mermaid
+flowchart LR
+    F[Front view over the water<br/>Still and every hold] --> L[Landing<br/>from the water]
+    L --> H[Harbour dock] --> W[West lane] --> C[West corner]
+    C --> B[Back lane] --> S[Summit stair] --> T[Summit lookout<br/>the lake all round]
+    T --> N[North lane] --> NE[North-east] --> E[East lane]
+    E --> K[East lookout<br/>over the square] --> ES[East stair] --> Q[Quay east] --> F
 ```
 
 ## The cast
@@ -202,6 +311,8 @@ Papel picado on a cord is the same problem as Cloudgate Gompa's prayer flags, so
 
 One `MexicanVillageSettings` holder on the [settings recipe](../level-building.md#adding-a-settings-object-to-a-level) (pre-approved), ending with `@include global_settings.inc`, opened by holding OK for one second.
 
+**Both versions share it (2026‑12‑13).** One holder type, one field list, one set of defaults: each level places its own instance, and the instance's `Editor Label` (an object property, not part of the type, per the [level guide](../level-building.md#labels-for-runtime-editable-objects)) names the version, so the About sheet's **Name** reads Marigold Plaza in A and B's display name in B. Each level keeps its own `VERSION` constant and its own About artwork (each version's own dusk image when Codex paints them), and its own phone capabilities asset, which the recipe keys by level id. **No field differs:** B was designed to 35 sites so the Houses slider's range (0 to 35, default 18, part of the type) serves both; Fountain, Papel picado and the rest act on the shared square. Two things differ in what a field does, not in the field: Seasonal events in B leaves out the lake candles if Will agrees (question 26), and A's island candles follow Candle glow. The laps per quarter (B's longer Journey, question 24) is a level constant, not a setting. The form replicas below hold for both versions.
+
 | Setting | Values | Default | Purpose |
 |---|---|---|---|
 | Camera motion | Journey / Still | Journey | HOWTO standard |
@@ -277,8 +388,13 @@ flowchart TD
 | Ofrendas (seasonal) | 2 | about 150 | `ofrenda`, `candles`, `marigold-mass` |
 | Skydome (day, twilight, night) | 3 | about 256 | `sky-panorama` |
 | Lanterns and balconies (flat colour) | about 30 | about 20 | none |
+| *A only:* island landmark: mound, landing, 3 casas (the house kit), 2 more canoes | 1 | about 460 | `earth`, `hill-grass`, `timber`, the house pages |
+| *A only:* island candles, one cluster (one mesh per role, so 4 draws) | 20 | 18 | `candles` |
+| *B only:* island ground on a 2 m grid, the quay wall and the terrace walls under the hill houses | 1 | about 1 800 (replaces A's ground, about 800) | `earth`, `hill-grass`, `cobbles`, `stone-cantera` |
+| *B only:* the lake (one face, water standard 1), two docks, six canoes | 1 | about 120 | `water`, `timber` |
+| *B only:* a second candle stair and a second lookout (the same kit pieces) | 1 each | about 240 and 200 | `stone-cantera`, `roof-tiles` |
 
-The estimates add to about 14 100 triangles at maximum (the strings now count their 126 sheets), inside the starting cap under [Cost and budget](#cost-and-budget).
+The estimates add to about 14 100 triangles at maximum (the strings now count their 126 sheets), inside the starting cap under [Cost and budget](#cost-and-budget). **With the two versions (estimates, 2026‑12‑13):** A with its island about 14 900; B about 15 600 (its ground and second stair and lookout, without A's lake corner and island). Both are just over the starting cap of about 14 000, which Phase 1's baseline (1 107 triangles in view at 59.24 fps) suggests is not the limit; each version's grey-box measures its own.
 
 **2. Texture pages.** A one-room level keeps every texture in its perm page. textile-rs doubles that page from its starting size up to 4096 × 4096 until everything fits, and a level may ask for more within the device's limit ([textile-rs](../../wftools/textile-rs/src/main.rs)); the engine's default perm slot is 2048 × 2048, the 16 MiB per-level budget chosen on 2026‑12‑04 ([level guide](../level-building.md#textured-blender-assets-atlas-and-runtime-checks)). Will, 2026‑12‑12: "this would be the only thing running. we should use all vram we can but still fit on cast1". So **the budget is the largest page that still fits on cast1, found by measurement**, and 2048 × 2048 is the starting point, not a limit. Measured so far: cast1 reports `GL_MAX_TEXTURE_SIZE` 16383 and kept four 2048 × 2048 pages with no GL error, stopped by the probe's own memory cap rather than the GPU ([perm-vram plan](2026-12-04-single-room-levels-use-perm-vram.md#measured-on-cast1-2026-12-04)). Nothing here claims more than that. The allocation below starts inside 2048 × 2048 (59 of 64 cells of 256 × 256; the hummingbird takes the xolo's cell if chosen), and is planned so that the same maps re-cook into a larger page without any change of UVs or names: materials name their source maps, and only the pack script's cell sizes change.
 
@@ -367,9 +483,34 @@ All are self-contained 1440 × 900 pages with a same-basename PNG, rendered by `
 
 [![Wireframe, high oblique](2026-12-12-mexican-cuckoo-village/wireframe-oblique.png)](2026-12-12-mexican-cuckoo-village/wireframe-oblique.html)
 
+**Version A's island landmark** (2026‑12‑13) shows in the overhead plan, the Houses drawing, the high oblique and the lookout (at the left, 42 m away), and in one more grey-box page, [the lakeshore looking west](2026-12-12-mexican-cuckoo-village/greybox-island.html) (under [Version A: the island landmark](#version-a-the-island-landmark)). The front elevations are unchanged: the island is outside the held view.
+
+**Version B** (2026‑12‑13), the same renderer reading `layout_island.json` (the island's ground as a 2 m heightfield, the lake out to the horizon, the quay as a wall):
+
+| Angle | Camera | What to check | Found |
+|---|---|---|---|
+| [Held performance view](2026-12-12-mexican-cuckoo-village/island-greybox-performance.html) ([wireframe](2026-12-12-mexican-cuckoo-village/island-wireframe-performance.html)) | the level's front eye, the same as A's | the dial 12.9 %, the hatch, arches and loop as in A; the hill behind; the lake | **Defect, fixed:** with the summit centred behind the clock house, its lookout stood on the clock house's roofline and read as a lantern on the clock house, and the summit's tip poked over the ridge; the summit moved west (x = −18). The lake shows only at the frame's two edges |
+| [Landing](2026-12-12-mexican-cuckoo-village/island-greybox-landing.html) | Journey stop over the water south-west of the quay | the landing, the quay wall, the square and clock house from the water; nothing at the near plane | **Defect, fixed:** the first stop (2 m over the quay's edge) looked past the landing and showed no water; moved 4 m further out and turned |
+| [High oblique](2026-12-12-mexican-cuckoo-village/island-greybox-oblique.html) ([wireframe](2026-12-12-mexican-cuckoo-village/island-wireframe-oblique.html)) | a review camera, never used by the level | all 35 houses, the hill, both stairs and lookouts, docks and boats, water all round | reads as a hill town on an island; the north-east is flat ground, the hill west and the hillside east, so the island reads as two rises with a saddle, not one cone (a choice for Will to see; a single cone would put the summit back behind the clock house) |
+| [Back lane, up the summit stair](2026-12-12-mexican-cuckoo-village/island-greybox-stair.html) | Journey stop behind the clock house | the stair between the houses up to the summit lookout | the steps on the steep hill float as separate slabs in the mockup (a drawing limit; the level builds flights and landings); the two nearest houses fill both edges of the frame |
+
+[![Version B grey-box, held performance view](2026-12-12-mexican-cuckoo-village/island-greybox-performance.png)](2026-12-12-mexican-cuckoo-village/island-greybox-performance.html)
+
+[![Version B grey-box, the landing from the water](2026-12-12-mexican-cuckoo-village/island-greybox-landing.png)](2026-12-12-mexican-cuckoo-village/island-greybox-landing.html)
+
+[![Version B grey-box, high oblique of the whole island](2026-12-12-mexican-cuckoo-village/island-greybox-oblique.png)](2026-12-12-mexican-cuckoo-village/island-greybox-oblique.html)
+
+[![Version B grey-box, the back lane looking up the summit stair](2026-12-12-mexican-cuckoo-village/island-greybox-stair.png)](2026-12-12-mexican-cuckoo-village/island-greybox-stair.html)
+
+[![Version B wireframe, held performance view](2026-12-12-mexican-cuckoo-village/island-wireframe-performance.png)](2026-12-12-mexican-cuckoo-village/island-wireframe-performance.html)
+
+[![Version B wireframe, high oblique](2026-12-12-mexican-cuckoo-village/island-wireframe-oblique.png)](2026-12-12-mexican-cuckoo-village/island-wireframe-oblique.html)
+
+**Mockup renderer, found while drawing B:** the painter's sort hid the dial behind its own wall in oblique views (the wall's face is larger, so its centroid can sort nearer); the dial's parts now sort 0.8 m ahead. A's held view renders the same as before.
+
 **Flat drawings** are under [Shape and camera](#shape-and-camera) (overhead plan, Houses at 12, 18 and 35) and [Time, dial and numerals](#time-dial-and-numerals) (day and night elevations); the bird alternative under [The cast](#the-cast); the settings form replicas under [Settings](#settings). **Day, dusk, night and performance art:** only the concept painting (dusk, performance) exists; day and night are the elevations, which are drawings, not art (open question 11).
 
-**The bundle:** [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (numbers and checks, writes [layout.json](2026-12-12-mexican-cuckoo-village/layout.json)); [build_mockups.py](2026-12-12-mexican-cuckoo-village/build_mockups.py) (drawings, forms, 3D pages); [build_catalogue.py](2026-12-12-mexican-cuckoo-village/build_catalogue.py) (thumbnails, contact sheet, the texture table); [concept.html](2026-12-12-mexican-cuckoo-village/concept.html). Rebuild in the bundle: `python3 layout_data.py && python3 build_mockups.py && python3 build_catalogue.py && ../../howto/cuckoo-clock-village/render_pngs.sh . && python3 build_mockups.py --shrink`.
+**The bundle:** [layout_data.py](2026-12-12-mexican-cuckoo-village/layout_data.py) (numbers and checks, writes [layout.json](2026-12-12-mexican-cuckoo-village/layout.json)); [layout_data_island.py](2026-12-12-mexican-cuckoo-village/layout_data_island.py) (version B, writes [layout_island.json](2026-12-12-mexican-cuckoo-village/layout_island.json)); [build_mockups.py](2026-12-12-mexican-cuckoo-village/build_mockups.py) (drawings, forms, 3D pages); [build_catalogue.py](2026-12-12-mexican-cuckoo-village/build_catalogue.py) (thumbnails, contact sheet, the texture table); [concept.html](2026-12-12-mexican-cuckoo-village/concept.html). Rebuild: `task village:mockups -- docs/plans/2026-12-12-mexican-cuckoo-village` (both layout files, the pages, the PNGs, then `--shrink`, which since 2026‑12‑13 makes each mockup PNG over 120 KB a 256-colour PNG so none is over 512 KB); `python3 build_catalogue.py` in the bundle rebuilds the texture catalogue. **Bundle size:** 8.7 MB with the two versions, down from 9.6 MB at the start of the day, but still over the 8 MB limit; the palette study (1.4 MB) and the Phase 1 evidence (1.2 MB) are most of the rest.
 
 ## How it fits together
 
@@ -433,6 +574,7 @@ flowchart LR
 - **Papel picado, from Gompa's measurements.** Carried over as assumptions: the spike's CPU cost of deformed strings, about +0.33 ms a frame for 240 flags of 1 × 2 quads in 12 strings, scaling with vertex count (126 sheets in 5 strings, so about +0.2 ms, an estimate); one draw a string; and Gompa's printed, torn flags at +0.07 ms over plain ones (the jitter plan's round 2). **Not carried over:** GPU time (the spike measured CPU only); the fragment cost of the cut-outs, since a papel picado sheet is 29 % hole against a tatter's 12 % at most, and on a tiled GPU a `discard` can cost early depth rejection; and screen size, since the side strings pass close to the front view, where the spike's flags were small. So the Papel picado On/Off setting is measured A/B/A on cast1 like the other effects, and the mesh stays coarse (1 × 2 quads a sheet), because cost follows vertex count.
 - **Fountain and lake, revised (Phase 0, from the water and translucency sub-HOWTOs).** The engine has no UV-scroll mailbox, so nothing "scrolls": the fountain's sheets are layers of translucent geometry that slide down one spacing per period and wrap behind an opaque brink, and the lake is one opaque face under the land with glints 3 to 4.5 cm above it. Translucent triangles are sorted one by one by centroid depth, drawn without depth writes and never baked (the queue holds 8192 triangles and 64 states a frame), and interleaved layers break into many small batches: Gompa's waterfall cost about 170 draws more than without it, and its simplified 3 × 3 layout about 55 fewer than the original ([water.md, What it costs](../howto/cuckoo-clock-village/water.md#what-it-costs)). So the fountain's estimate changes from "about 200 triangles" to **the simplified layout's shape: 3 layers of 3 sheets over a basin, perhaps 100 to 200 triangles but tens of draws**, measured A/B/A on its own Fountain setting in Phase 5; the lake stays one face plus glints. The fountain is small on screen in the held view (right of the loop), so its fill is not the risk; its draws are. The Gompa smoke cards' fade pattern (mailbox 3051 fades material slot 0 only) is not copied.
 - **Gate:** no steady 5 s window below 30 fps at the defaults, **at maximum settings (Houses 35, every effect on)**, and through the hour's show; 60 fps is the aim.
+- **Two versions, each measured on its own (2026‑12‑13).** The gate, the starting caps and every A/B/A comparison apply to each level separately, at its own grey-box (B's Phase B1) and again dressed. **Measured so far, A only:** the Phase 1 baseline on cast1 (59.24 fps presented, CPU p50 3.22 ms, 1 107 triangles and 50 draws in view, PSS 46.2 MB, GL mtrack 14.0 MB), before the island landmark. **Not measured:** A with its island (an estimated 460 triangles more and, as one candle cluster, about 4 draws, seen only from the lookout and the lakeshore); and anything of B. What B is expected to cost more (estimates): its held view sees more houses (a sight line reaches 12 roofs against A's 7), so more draws at the hold; its ground is larger and sloped (about 1 800 triangles against A's 800) and its lake runs to the horizon, which makes the [Minified surfaces](#minified-surfaces) check matter more (the lake is one face, so magnified, but the hill's `hill-grass` and `earth` fill much of the held view beside the clock house); and a second lookout and stair. Its texture page is A's, so its texture memory is the same (about 47 MB, the Phase 0 re-cook).
 - **Live comparison switches, per the pack HOWTO** ([Make performance comparisons controllable in the level](../howto/combine-levels-chooser-and-screensaver-launch.md#2-use-the-same-list-in-a-screensaver)): each independently investigated effect has its own live setting (Marigold density, Candle glow, Fountain, Papel picado, Parade, Houses), so one running APK compares on and off at a repeatable camera with the FPS overlay visible. Each comparison freezes the APK, device and resolution; records the date, lighting, other settings and warm-up; takes several timed windows before and after, excluding windows with the settings form open or a transition in progress; and records frame counts, window durations, draw counts and uploads, with ranges and any uncertainty. A moving-camera comparison or CPU time alone does not establish GPU cost. No baked APK per feature, and defaults unchanged. If a switch cannot act live, the limit is written down and the smallest engine change proposed for Will's permission.
 - **How it is measured, at grey-box time:** the one-level probe method of the Yule Lads' Cove and Gompa plans (`--frame-profile`, coordinator `check` jobs of 100 s), then A/B/A on each effect's own setting (Marigold density, Candle glow, Fountain, Papel picado, Parade) and on the perm page size (2048 × 2048 against one step up, with memory read from the device) and on Houses 18 against 35, with FPS visible and the camera and the other settings held. The frame profile has no GPU timer, so overdraw is inferred from the switches; a GPU-timed capture ranks causes if they do not explain a shortfall.
 
@@ -493,6 +635,36 @@ flowchart TD
 | **5. Life and effects** | Papel picado strings (and the Independence pennants), candles, marigolds, fountain, lake glints; the skydome and the day and night recipe; the seasonal sets by date | `string_problems()` in the engine scene; each effect behind its own live setting; each seasonal set shown from inside its window and after date jumps | Each effect A/B/A on its own setting: Papel picado, Candle glow, Marigold density, Fountain, Parade | **T3**: recipes exist (Gompa's flags, the German candles, the shared sky builder) | 2 | The effect costs, and whether any default changes | Phase 6 |
 | **6. Settings and phones** | `MexicanVillageSettings` on the settings recipe, the Level Settings form, the phone capabilities asset, the settings tests; the **About sheet** (`about_settings.inc` included after `global_settings.inc`, a `VERSION` constant and the cut thumbnail attached to the level's chunks) | `audit-level-settings.py`; every field changes the running scene; the About sheet's version equals `VERSION`, its thumbnail chunk decodes to 256 × 144, and no existing field id moved; the real-VM test with the fields | The settings changing live | **T2**: a fixed recipe, pre-approved | 1 | The form on the TV and the phone | Phase 7's PC run |
 | **7. Verify, pack, devices** | The acceptance checklist on the PC; the level in the Clocks pack; installs through the coordinator | Every acceptance item; the load-time check; cultural review 2 signed off, **the release gate** | A sustained run at the defaults and at maximum; quarter and hour captured | **T3**: a known batch workflow | 1 to 2 | The release; deploy only when Will says so | none |
+
+### Phases for the two versions (2026‑12‑13)
+
+Phases 0 and 1 above are done for version A and are not rewritten. The two versions add three strands: the **shared kit first** (so B adds a layout, not a pipeline), then **A's island**, then **B's own phases**. A's Phases 2 to 7 go on as planned; each builds its work into the shared module, so B's matching phase is the layout-specific remainder. Each phase ends at a gate Will reviews, as above.
+
+```mermaid
+flowchart TD
+    P1["A: Phase 1 done"] --> S["S: shared kit module<br/>A rebuilt byte-identical"]
+    S --> AI["A-I: A's island landmark"]
+    S --> P2["A: Phases 2 to 7<br/>(work lands in the shared module)"]
+    AI --> P2
+    S --> B0["B0: Will's answers<br/>(id, name, questions 19 to 28)"]
+    B0 --> B1["B1: B grey-box level<br/>and cast1 baseline"]
+    B1 --> B4["B4: island ground, quay,<br/>terraces, docks"]
+    P2 -.->|"clock, troupe, kit, effects<br/>already shared"| B4
+    B4 --> B6["B6: settings instance,<br/>capabilities asset, About"]
+    B6 --> B7["B7: verify, pack, devices;<br/>cultural review of B"]
+```
+
+| Phase | Deliverable | Gate (must pass) | Measured on cast1 | Tier and why | Agent runs | Will reviews |
+|---|---|---|---|---|---|---|
+| **S. Shared kit** | `wflevels/marigold_common/` (proposed name): the kit's mesh builders and materials, `textures/` moved with `git mv`, the cast, the clock house with dial, hatch and aperture, the show half of `timeline.py` and the director; A's level keeps its layout, camera route and `build.sh` | A's grey-box standalone and `.lvl` rebuilt **byte-identical**; `timeline.py` self-test and clearance gate pass; nothing under `wflevels/` imports from A's directory except A | none (no level changes) | **T3**: the design is settled here; a careful multi-file move with a byte-identical proof (the cloth module's precedent) | 1 | The module's file list |
+| **A-I. A's island** | The island landmark in A's grey-box (mound, three casas, landing, canoes, one candle cluster), the lakeshore stop's look turned west to it (`ISLAND_VIEWS`) | `layout_data.py` "layout holds together" (the island checks); the clearance gate with the new look; an engine capture from the lakeshore and the lookout beside this plan's views | The island's triangles and draws against the Phase 1 baseline, at the lookout | **T2**: one level, a settled design | 1 | The captures; question 20 (the held view) |
+| **B0. B's approval** | Will's answers to questions 19 to 28 (id and name, one level or two, the pack, the island's cultural details) | Answers recorded under Decisions | none | **T5**: Will's decisions | 0 | Everything in [Two versions, one kit](#two-versions-one-kit) |
+| **B1. B grey-box** | `wflevels/<B's id>/`: layout from `layout_data_island.py` (imported), the island ground, quay and lake, Journey and Still, every site at the maximum, on the shared module | `layout_data_island.py` "layout holds together"; the clearance gate along B's Journey (its spline, with in-between points as A needed); dial at least 10 % in an engine capture; the four B views reproduced as engine captures; the laps per quarter set (question 24) | A baseline at maximum settings, as A's Phase 1 (frame time, triangles, draws, memory), at the hold and on the Journey | **T3**: A's Phase 1 pattern on a new layout | 1 to 2 | Engine captures beside this plan's B views |
+| **B4. B's village** | Terraces and retaining walls under the hill houses, the quay wall, the stairs and lanes, the docks and canoes, the lake face and glints, from the shared kit and pages | Houses 0, 18 and 35 in order; every map right way up in a cooked capture (B's surfaces: hill, quay, terraces); the [Minified surfaces](#minified-surfaces) A/B/A at B's held view and summit | Houses 18 against 35 at B's hold; mips off, on, off at the hold and the summit | **T3**: modelling to a settled kit | 1 to 2 | Day and night captures of B |
+| **B6. B's settings** | The holder instance with B's `Editor Label`, B's capabilities asset, B's `VERSION` and About artwork | `audit-level-settings.py`; every field changes B's running scene; the About sheet names B | The settings changing live | **T2**: the recipe, once more | 1 | B's form on the TV and phone |
+| **B7. B: verify, pack, devices** | B's acceptance list; B in the Clocks pack (if Will wants it there, question 22); installs | Every item of [B's acceptance](#version-b); the load-time check with both versions in the bundle; cultural review of B signed off | A sustained run at defaults and maximum | **T3**: A's Phase 7 workflow | 1 | B's release |
+
+B's Phases 2, 3 and 5 (the clock, the troupe, life and effects) have no B-only work beyond what B1 and B4 list: the clock, the performers, the hour animal and the effects are the shared module's, verified in A's phases, and B's gates re-run their checks in B's level (VM test, show captures, each effect's A/B/A).
 
 ### Phase 0 results (2026‑12‑12)
 
@@ -643,7 +815,9 @@ The grey-box level: [`wflevels/mexican_cuckoo_village/`](../../wflevels/mexican_
 
 ## Acceptance
 
-From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with this village's specifics:
+From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with this village's specifics. Each version is accepted on its own (2026‑12‑13): A's list below, then B's.
+
+### Version A
 
 - [ ] 10:08 reads correctly by day and at dusk; the dial is at least 10 % of frame height in the performance view.
 - [ ] Each quarter solo, a one-call hour and a twelve-call hour are captured.
@@ -660,8 +834,23 @@ From the [HOWTO](../howto/cuckoo-clock-village.md#acceptance-checklist), with th
 - [ ] The About sheet shows Name `Marigold Plaza`, Version equal to `VERSION`, and the 256 × 144 artwork, on the TV form and the phone, all read-only; the artwork is the approved dusk image, not the stand-in painting; load time and level size are unchanged within noise.
 - [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure (same APK and view, FPS visible, several windows, transitions excluded).
 - [ ] The perm page's memory and the mipmap A/B/A are recorded as presented FPS, frame pacing and GPU memory apart from the arena.
+- [ ] **The island landmark:** the island, its three houses, landing, candles and canoes are in the level; the lakeshore and lookout stops show it as this plan's views do; it does not move with the Houses slider; its candles follow Candle glow; the island checks pass in the build.
+- [ ] Cultural review 1 has looked at the island landmark's candles against the vigil (question 26), with any change made.
 
-Then the general **Verification checklist** from the shared [plan template](../../../python-tui-lib/templates/todo/plan.md) (steps recorded; tests; regression guard; baseline failures; generated files fresh; real target; before and after evidence; shared state restored; docs; TODO; commits; cleanup), ticked as each phase lands, with **Not verified** listing what was skipped (Will, 2026‑12‑12: "fill out a checklist of verifications and add to plan template"). It is empty until Phase 7.
+### Version B
+
+- [ ] Everything in A's list above that concerns the shared parts, checked again in B's level: 10:08 by day and dusk with the dial at least 10 % (12.9 % by the numbers), each solo and a one-call and a twelve-call hour, entry and clock jumps, both numeral styles, the sun and moon, every setting changing the scene, the seasonal events, every texture map the right way up on B's own surfaces (hill, quay, terraces).
+- [ ] `layout_data_island.py` prints "layout holds together", and sites 1 to 8 are still A's.
+- [ ] A full Journey loop on B's island shows no clipping or blocked performance, at the laps per quarter chosen (question 24); Still holds the same front view as A.
+- [ ] The held view shows the hill and summit lookout left of the clock house and nothing over the clock house's roofline; the lake shows at the edges.
+- [ ] The east lookout stop sees the square, the loop and the dial (by the numbers: 86 %, 16 of 16, dial seen).
+- [ ] Houses 0, 18 and 35 add and remove whole houses in order on B's island; no house floats or sinks on the slope (each on its terrace).
+- [ ] Chromecast: B's readability, frame rate and a sustained run, at the defaults and at maximum settings, measured on B's own level.
+- [ ] The About sheet names B's display name, with B's own `VERSION` and artwork.
+- [ ] The cultural review of B is recorded: no monument, cemetery, vigil, church or portrait; questions 25 to 28 resolved.
+- [ ] If B ships in the Clocks pack: the load-time check and the bundle checklist with both versions in the bundle, and the pack size recorded.
+
+Then the general **Verification checklist** from the shared [plan template](../../../python-tui-lib/templates/todo/plan.md) (steps recorded; tests; regression guard; baseline failures; generated files fresh; real target; before and after evidence; shared state restored; docs; TODO; commits; cleanup), ticked as each phase lands, with **Not verified** listing what was skipped (Will, 2026‑12‑12: "fill out a checklist of verifications and add to plan template"). It is empty until Phase 7. Each version fills its own.
 
 **The screensaver checklists** (new 2026‑12‑12) apply as well: the [level checklist](../howto/screensaver-level-checklist.md) to this level, then the [bundle checklist](../howto/screensaver-bundle-checklist.md) and the [Homeboard integration checklist](../howto/homeboard-screensaver-integration-checklist.md) to the Clocks pack when it ships. Beyond what this plan already covers (settings, Display and About sheets, Houses, Seasonal events, live comparison switches, cast1 acceptance), they add items that become Phase 6 and 7 gates:
 
@@ -674,6 +863,8 @@ Then the general **Verification checklist** from the shared [plan template](../.
 ## Risks and open questions
 
 **Risks.** A cultural misstep is the biggest and the most expensive to undo after release (mitigation: the rules above, Will's two review checkpoints, seasonal ofrendas; with one reviewer and no independent check, the risk is carried by his knowledge of the place). Overdraw on cast1 (a live switch for each effect, the spike first). Thin skeleton limbs below the small-triangle threshold (1.5× scale, an exported-area check). The dial's 12.9 % margin, if the grey-box eye must move back (the dial can grow to 1.8 m). The Journey spline cutting corners (the build's clearance gate). Load time at the end of the Clocks bundle (the bundle is stored; check before deploying). Codex's weekly allowance was at 98 % when the maps were made (resets 2026‑12‑13 21:49, Bangkok time), which limits redos until then.
+
+**Risks the two versions add (2026‑12‑13).** The pack: two standalones carry the texture page twice, about 47 MB more (an estimate) in a bundle that is stored, not compressed. The shared module: a change for one version can break the other, so every shared change rebuilds both and A's byte-identical proof is the first gate. B's camera: a 175 m Journey and a steep hill give the director's spline more corners to cut (B1's clearance gate, with in-between points as A needed). B's hill: the plinths under the hill houses (up to 4.0 m) need terrace walls that read as built, not as stilts. B's island and Janitzio: the cultural risks listed under [Region and cultural care](#region-and-cultural-care), carried by Will's review as for A.
 
 **Open questions for Will:**
 
@@ -697,12 +888,27 @@ Then the general **Verification checklist** from the shared [plan template](../.
 
 18. ~~**Numerals against the level checklist.** The level checklist says a clock that shows hour numbers uses 24-hour numbering, `00` to `23`; question 6 decided Roman.~~ **Decided: a live Numerals setting, Roman (default) or Arabic 24-hour** (Will, 2026‑12‑12: "dunno, make it a level setting"). Roman keeps the day-night aperture and lit face, which the HOWTO's D6 allows and which meets the AM and PM rule; Arabic meets the checklist's 24-hour rule.
 
+19. **Version B's id and display name.** Proposed: id `mexican_island_cuckoo_village` (beside `mexican_cuckoo_village`, naming the kind of village), display name **Marigold Island** (a sibling of Marigold Plaza; no apostrophe). Alternatives: `marigold_island`, `mexican_cuckoo_village_island`; Isla Cempasúchil, Marigold Plaza on the Lake. Not Janitzio's name. Ids are permanent once shipped.
+20. **A's island in the held view.** The held view cannot see A's lake (52.1° off the axis against a 45.75° half-width, and below the frame), so the island is a Journey landmark (lookout and lakeshore). Accept that (proposed), or move or grow the lake into the view, which changes A's layout of record and its west houses?
+21. **One level with a Layout setting, or two levels?** Recommended: two levels (A ships without waiting for B; each is its own Dream clock; runtime cost per level unchanged), at about 47 MB more in the pack (an estimate). One level stores the page once but couples A's release to B and makes the version a setting rather than a Dream choice. See [Two versions, one kit](#two-versions-one-kit).
+22. **Does B ship in the Clocks pack with A,** later in the same pack, or in a pack of its own? (With A "for now", proposed: A first; B joins the Clocks pack when its own gates pass.)
+23. **The island landmark's houses in A:** the same house kit at its smallest size (proposed: three casas of 2.4 × 2.0 m, the kit's materials and maps), or a smaller kit piece of their own (another model, the same pages)?
+24. **B's Journey pace:** its route is 175 m against A's 118 m. Three laps a quarter at A's pace (about 290 s a lap, proposed), or four laps at about 0.8 m/s (A's mean is 0.54 m/s)?
+25. **B's summit:** A's open lookout pavilion (proposed), nothing at all, or something else? No statue, figure or monument in any case (Janitzio's summit statue is not copied).
+26. **Candles and the vigil:** do A's island candles (all year, Candle glow) read as Janitzio's vigil? Proposed: keep them at the houses' doors and the landing, never in a ring, and leave the Día de Muertos lake candles out of B (no candlelit boats crossing to an island).
+27. **Butterfly nets** on B's moored canoes: an honest regional detail (the fishermen of Janitzio are known for them, per [English Wikipedia](https://en.wikipedia.org/wiki/Janitzio)) or a cliché to leave out? Not modelled until Will says.
+28. **Naming the inspiration:** should either version's About sheet (or the plan's public text) name Lake Pátzcuaro as the inspiration, or stay with "a pueblo by a lake in Michoacán"?
+
 Decisions are recorded here as they are made: `Decisions (Will, YYYY-MM-DD: "...")`.
 
 - **Decisions (Will, 2026‑12‑12: "1-3, 5-8: take your recommendations"):** questions 1, 2, 3, 6, 7 and 8 take the plan's recommendations as marked above (question 5, Lake Pátzcuaro, was decided separately). Question 11 follows the recommendation (Will, 2026‑12‑12). Question 12 follows the recommendation as well, and 13, 14 and 16 are decided as above (Will, 2026‑12‑12). Question 9 is decided above. Questions 4, 9 and 15 are decided above. No open questions remain.
 
 - **Decisions (Will, 2026‑12‑12: "Lake Pátzcuaro, for sure!"):** the region is A, Lake Pátzcuaro. Region B (the Oaxaca valleys) is set aside, so the events the seasonal table lists for B only (Noche de Rábanos, the Guelaguetza) leave the build candidates, which narrows question 9. The layout, the lake and the lookout stay as drawn for A.
 
+- **Decisions (Will, 2026‑12‑13: why not the island in the lake? option 1 "for now", "may choose #2 later"; then "actually, i want you to do 2 versions using the same resources", "sharing the same models and textures, that is"):** two versions from one kit. Version A keeps every earlier decision (the id `mexican_cuckoo_village`, the hillside east of the square, the Numerals setting, the Xoloitzcuintli, no cemetery, the seasonal events) and gains an island landmark in its lake; version B is the whole village on an island, with the same cast, clock house, dial, effects and settings. Nothing decided earlier changes; the island adds questions 19 to 28.
+
 ## Next step
 
 Phase 0: Will's answers to the open questions, the cultural review arranged, and the risk spikes on cast1.
+
+**Two versions (2026‑12‑13):** Will's answers to questions 19 to 28 (B's id and name first, and one level or two), then Phase S, the shared kit module with A's byte-identical rebuild, then A-I, A's island landmark; B's phases start after B0.

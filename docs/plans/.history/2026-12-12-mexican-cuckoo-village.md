@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/3dda6f3fb) | Marigold Plaza: record why the original papel picado colours stay (truer to reality) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8eb1bdc06) | Marigold Plaza: keep the original papel picado colours (Will's decision) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a1abee9ba) | Marigold Plaza: papel picado colours reconsidered against the measured palette (preview) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/9f4068b35) | Marigold Plaza: use the measured colours; palette study added to the plan |
@@ -31,6 +32,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+3dda6f3fb	author	Will Norris
+3dda6f3fb	added	1
+3dda6f3fb	deleted	1
+3dda6f3fb	files	1
+3dda6f3fb	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 8eb1bdc06	author	Will Norris
 8eb1bdc06	added	1
 8eb1bdc06	deleted	1
