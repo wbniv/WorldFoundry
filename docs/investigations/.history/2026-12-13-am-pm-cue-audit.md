@@ -1,10 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/282e6d62d) | Refresh Clocks release sweep and related evidence docs |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/ca8010f74) | Add nighttime paper lanterns to Tide Harbour |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a733ac187) | Dial standard: readable 24-hour Arabic digits count as the AM/PM cue (Will's decision) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/1fd3a3f28) | Audit every level for an AM/PM cue: investigation and five TODO items |
 
 <!--history-meta v1
+282e6d62d	author	Will Norris
+282e6d62d	added	1
+282e6d62d	deleted	1
+282e6d62d	files	1
 ca8010f74	author	Will Norris
 ca8010f74	added	2
 ca8010f74	deleted	0

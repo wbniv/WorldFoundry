@@ -10,10 +10,10 @@ Labels (`labels`, `hour_label`, `label_boxes`, `label_fit`, `tallest`, `LABEL_SI
   on the early ring (00-11) and hour i + 12 on the late ring (12-23); one ring is drawn at a time, switched at 00:00
   and 12:00 (`ring_cells`).
 
-Which half of the day (D6). Every dial, whatever its labels, carries a day/night cue that switches at 06:00 and
-18:00 (`aperture`), plus a lit face after dusk (`face_lit`, readability only). A 24-hour ring is not the cue (whether
-a readable Arabic one is, decided by Will 2026-12-13: `ARABIC_24H_IS_A_CUE`) and a lit face alone is not one:
-`require_cue(style, cue)` fails loud for both, so a plan cannot forget the cue.
+Which half of the day (D6). The scene's sky can supply the day/night cue, with window lights and other details as
+complementary cues. `aperture` provides an optional fixed-hour dial cue. `require_cue` checks that narrower kind of
+dial cue (or accepts readable Arabic digits); it does not assess a sky-led scene and is not a general D6 validator.
+`face_lit` can help readability and complement the scene's other cues.
 
     import sys; sys.path.insert(0, '<repo>/docs/howto/cuckoo-clock-village/numerals-and-dial')
     import dial_numerals as DN
@@ -28,8 +28,7 @@ Legacy (the block at the end of this file). Yule Lads' Cove's current level ship
 the 24-hour Roman ring on the string 'roman' (actor names, cells 289 and 290, the radio text "Runes|Roman|Arabic").
 Renaming that style would change the level, which another session is revising, so the shim is the old functions
 under their old names, keeping 'roman' as `LEGACY_ROMAN_24` there and only there; the public functions above use
-new names. The shim is removed when Yule Lads' Cove moves to I-XII with the cue (TODO.md, "Dial standard: Roman is
-I-XII only, and every dial carries an AM/PM cue").
+new names. The shim is removed when Yule Lads' Cove moves to I-XII (TODO.md, "Dial standard"). Its sky is an accepted cue.
 
     python3 dial_numerals.py              prints every style's rings and the rune table
 """
@@ -294,8 +293,8 @@ def face_lit(hour, minute=0, dusk=(17, 30), dawn=(6, 30)):
 
 
 def unambiguous(cue):
-    """True when cue(hour, minute) differs between every reading and the same reading twelve hours later, so the
-    dial says which half of the day it is (HOWTO D6)."""
+    """True when cue(hour, minute) differs for every reading and the same reading twelve hours later.
+    This does not assess scene-level sky cues."""
     return all(cue(h, m) != cue(h + 12, m) for h in range(12) for m in range(60))
 
 
@@ -308,7 +307,7 @@ ARABIC_24H_IS_A_CUE = True
 
 
 def require_cue(style, cue):
-    """Fail loud (ValueError) unless a dial in `style` carries a day/night cue (HOWTO D6): a function cue(hour,
+    """Fail loud (ValueError) unless a dial in `style` carries this helper's fixed-hour cue: a function cue(hour,
     minute), hour 0-23, that is `unambiguous` and switches at 06:00 and 18:00, such as `aperture`. The labels are
     not the cue: `cue=None` fails for runes and Roman I-XII, and for Arabic unless ARABIC_24H_IS_A_CUE; passing the
     24-hour ring's own switch (00:00 and 12:00) as the cue fails too. A lit face alone fails `unambiguous`."""
