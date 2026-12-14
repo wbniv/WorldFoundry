@@ -60,7 +60,10 @@ interference. The recording and receipts are in
 verified cleanup.
 
 Cast1 J‑a42ca4e9a969 showed a clean Reduced/Dawn still but lost connectivity
-during cleanup; automatic recovery initially failed. Full/Dusk was selected
+during cleanup. Automatic and subsequent coordinator reconnect attempts failed;
+the coordinator still reports recovery required and cleanup unverified. The
+network changed during this work, so the saved endpoint may no longer apply;
+that does not establish the state of wireless debugging. Full/Dusk was selected
 in the form but could not be applied before session expiry, so it is not a
 successful Cast1 Full/Dusk check. Further target-GPU and flicker verification
 remains open.

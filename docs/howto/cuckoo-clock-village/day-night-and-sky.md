@@ -127,7 +127,9 @@ With the shared recipe, a Dawn and a Dusk option give the same picture ([above](
 
 - Make nadir flattening optional in the builder (Gompa's cloud sea).
 - Move the German village to the shared builder.
-- Verify the closer layer spacing on Chromecast GPUs and the other villages before changing their defaults.
+- Verify Yule's transparent-base approach across the remaining target GPUs and
+  camera views before adopting it in other villages. The close-spacing
+  alternatives failed on the tablet.
 - A distinct dawn, if a village wants one.
 - Describe mailboxes 3048 to 3051 in [level-building.md](../../level-building.md).
 - The Advent level depends on the builder's private helpers; a public API for a single-layer sky would remove that.

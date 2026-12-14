@@ -202,9 +202,10 @@ static meshes, and simplify the basalt columns (about 1 100 triangles).
 During the dawn and dusk crossfades (05:30–06:30, 17:30–18:30), faint lines followed the translucent dome's triangle
 edges. Version 1.5.10 placed Yule's day and warm layers at scales 0.9999 and 0.9998. This removed the visible line in
 sampled PC and Cast1 views but produced severe interference on a Lenovo tablet. A 0.999/0.998 candidate also failed
-on the tablet. A new 1.5.11 candidate makes the night base translucent and places all three layers at the same scale,
-so the existing renderer does not write their depths. The original spacing remains the deployed fallback while this
-candidate is verified. [Comparison and device evidence](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md).
+on the tablet. A new 1.5.11 candidate makes the night base translucent and places all three layers at the same scale.
+The GL renderer disables depth writes for translucent draws. Tablet and PC samples look clean; Cast1 showed a clean
+Dawn still but disconnected during cleanup, and more device checks remain. The original spacing remains the deployed
+fallback while this candidate is verified. [Comparison and device evidence](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md).
 
 ## Remaining work
 
