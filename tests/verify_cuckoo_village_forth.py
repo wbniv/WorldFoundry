@@ -29,6 +29,7 @@ import verify_minute_machine_forth as mm  # noqa: E402  (its VM host and bootstr
 # table the test fills with 'P actor field value' ('Q' empties it: every read is then invalid and the default applies).
 HOST = (mm.HOST
         .replace('static std::vector<W> writes;', 'static std::vector<W> writes;\nstatic std::map<std::pair<int,int>, float> props;')
+        .replace('  else if ((int)id == 178) { zf_pop(c); zf_pop(c); zf_push(c, 0.0f); zf_push(c, 0.0f); }\n', '')
         .replace('  else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}',
                  '''  else if ((int)id == 178) { int f = (int)zf_pop(c); int a = (int)zf_pop(c); auto it = props.find({a, f});
     zf_push(c, it == props.end() ? 0.0f : it->second); zf_push(c, it == props.end() ? 0.0f : 1.0f); }

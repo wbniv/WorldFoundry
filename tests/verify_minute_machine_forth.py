@@ -46,6 +46,7 @@ extern "C" zf_input_state zf_host_sys(zf_ctx*c, zf_syscall_id id, const char*) {
   else if ((int)id == 152) { int a = (int)zf_pop(c); int i = (int)zf_pop(c); zf_push(c, amb.count({a, i}) ? amb[{a, i}] : 0.0f); }
   else if ((int)id == 128) { int i = (int)zf_pop(c); zf_push(c, mbx.count(i) ? mbx[i] : 0.0f); }
   else if ((int)id == 129) { int i = (int)zf_pop(c); float v = zf_pop(c); mbx[i] = v; }
+  else if ((int)id == 178) { zf_pop(c); zf_pop(c); zf_push(c, 0.0f); zf_push(c, 0.0f); }
   else if ((int)id == 172) { int a = (int)zf_pop(c); float sp = zf_pop(c); float sw = zf_pop(c); float am = zf_pop(c);
     float ph = zf_pop(c); fins.push_back({a, ph, am, sw, sp}); }
   else if ((int)id >= 128 && wf::forthmath::HandleSyscall(c, (int)id - 128)) {}
@@ -117,7 +118,7 @@ def build(tmp: Path):
     consts = "\n".join(f"{ids[n]} constant INDEXOF_{n}" for n in CONSTANTS)
     (tmp / "bootstrap.fth").write_text(bootstrap + "\n: emit 0 sys ; : tell 2 sys ;\n" + strings +
                                        "\n: read-mailbox 128 sys ; : write-mailbox 129 sys ; : write-actor-mailbox 130 sys ; : read-actor-mailbox 152 sys ;\n"
-                                       ": fin-deform 172 sys ;\n" + consts + "\n")
+                                       ": fin-deform 172 sys ; : property@ 178 sys ;\n" + consts + "\n")
     ix = forth.default_indices()
     (tmp / "director.fth").write_text(forth.definitions(ix))
     (tmp / "host.cc").write_text(HOST)

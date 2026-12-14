@@ -108,7 +108,7 @@ sequenceDiagram
 
 ## The loading screen
 
-[![The plain-bar panel over Yule Lads' Cove's art at 1920 × 1080: unknown phase, then 50 %](loading-and-load-time/example-panel.png)](loading-and-load-time/example-panel.png)
+[![An earlier plain-bar mock over Yule Lads' Cove's art at 1920 × 1080](loading-and-load-time/example-panel.png)](loading-and-load-time/example-panel.png)
 
 The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Cove's art (that level ships the Night halo instead; this is what a level without a style gets).
 
@@ -117,7 +117,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 - the art from `loading/<level-id>.png` (Gompa: `gompa-loading.png`), decoded as RGB_565 and fitted to the screen on a dark backdrop; a level without art gets the same panel on the backdrop;
 - `unit` = max(1, fitted width / 800): 2.4&nbsp;px when 16:9 art fills a 1080p screen;
 - a 150-unit gradient panel along the bottom, from clear to `0xe6101719`;
-- the title from `levels.manifest`, cream, 21 units, bold; the label "Loading…" or "Loading assets N%", 15 units;
+- the title from `levels.manifest`, cream, 21 units, bold; the 15-unit label names the current engine stage, such as “Loading assets…” or “Drawing first frame…”;
 - the indicator chosen by `LoadingIndicator.STYLES`: `BAR` (5 units, tan) for every level not listed, `PRAYER_FLAGS` for Cloudgate Gompa, `LAVA_HALO` (the Night halo) for Yule Lads' Cove;
 - animation on one 67&nbsp;ms tick, about 15 draws a second (measured 14.9 to 15.3 on cast1; the Night halo costs no more than the bar).
 
@@ -132,7 +132,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 | Packaging | one `"<source>" to "<asset>"` pair in `clocksLoadingArt` ([build.gradle.kts](../../../android/screensaver/build.gradle.kts)); the level and size in `EXPECTED_SIZE` in [tests/test_loading_art.py](../../../tests/test_loading_art.py) | `check-screensaver-apk-assets.py clocks` compares each pair byte for byte |
 | Other hosts | macOS and iOS take `<level-id>.png` from `WF_LOADING_ASSETS_DIR` | add the file there |
 
-**A styled indicator** is optional. It is one line in `LoadingIndicator.STYLES` and a drawing branch in the view, and it must keep the honesty rules: an unknown-phase form, ambient motion independent of progress, cheap 2D drawing, legible on the TV. With stored bundles the counted phase lasts 0.05 to 0.7&nbsp;s, so a styled indicator is seen almost only in its unknown-phase form; design that form first.
+**Measured progress, updated 2026-12-14.** The engine now emits ordered, generation-scoped stages for level data, permanent assets, actor construction, finalization, prewarm and first-frame work. The Android view keeps one monotonic fill across those stages, with 100% reserved for the first successful swap. Stage weights are initial work-proportion estimates from the [Yule Lads’ Cove traces](../../diagnostics/clocks-loading-progress-2026-12-14/README.md); the label identifies the actual stage, and the view does not print a whole-level percentage. The previous `assets=0/0` reset and unfilled “Preparing scene…” state are gone. A styled indicator is optional: choose it in `LoadingIndicator.STYLES`, keep ambient motion independent of fill, and check legibility on a TV.
 
 **The capture-only hold.** `WF_LOADING_TEST_HOLD_MS` (1 to 5000&nbsp;ms) keeps the loading overlay up after it is shown, for a CI screenshot; it exists only in the macOS and iOS hosts ([window_macos.mm](../../../wfsource/source/hal/macos/window_macos.mm), [native_app_entry.mm](../../../wfsource/source/hal/ios/native_app_entry.mm)) and in [codemagic.yaml](../../../codemagic.yaml)'s capture steps. Android has none, so on cast1 a lit indicator lasts too short for the capture tool and only mocks show it. A TODO keeps the Android hold parked until a load is long enough to need it.
 
@@ -150,8 +150,8 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 - **A probe with the pack's roster** leaves the app at launch (`target-left-foreground`); give it a one-line `levels.manifest`.
 - **Launching from the engine's menu** does not apply saved settings; use the LEVEL extra.
 - **The first launch after install is slower** (cold pages); a single sample cannot tell 50&nbsp;ms apart.
-- **A short loading phase is not a broken indicator.** With stored bundles the bar barely moves before the first frame.
-- **`assets=0/0` lines** come after the counted phase (room and other loads); they are not progress.
+- **A short loading phase is not a broken indicator.** With stored bundles, several stages may finish between display refreshes; inspect event logs as well as a recorded launch.
+- **A full asset count is not full-level completion.** The bar continues through scene construction and first-frame work, and reaches 100% only after presentation.
 
 ## Open items
 
