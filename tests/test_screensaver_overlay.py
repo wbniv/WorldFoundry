@@ -24,16 +24,16 @@ def test_host_clears_the_drawer_every_frame():
     assert "#include <game/level_menu.h>" in HOST
 
 
-def test_only_the_launcher_menu_keeps_the_drawer():
-    """docs/plans/2026-11-21-one-aquarium-app.md: the launcher's tank menu (TankPlayer.MENU) keeps the
-    drawer; every Dream, preview and LEVEL run still clears it, as above."""
+def test_interactive_launcher_keeps_the_drawer_but_dreams_clear_it():
+    """Chooser and direct-level launcher settings need the drawer; Dreams and previews remain hidden."""
     body = re.search(r'WFAndroidPumpEvents\(\)\s*\{(.*?)\n\}', HOST, re.S).group(1)
-    assert re.search(r'if \(menuMode\.load\(\)\) \{.*?\} else if \(levelmenu::Drawer\(\)\) \{\s*levelmenu::SetDrawer\(nullptr\);',
+    assert re.search(r'if \(menuMode\.load\(\)\) \{.*?\} else if \(remoteInputMode\.load\(\)\) \{.*?\} else if \(levelmenu::Drawer\(\)\) \{\s*levelmenu::SetDrawer\(nullptr\);',
                      body, re.S), body
     # Menu mode is only the menu sentinel, set per run, and switched off when the run ends.
     # One request, "show the engine's menu", for both packs, whichever bundle holds it.
     assert "const bool menu = level == kMenuLevel;" in HOST and "constexpr int kMenuLevel = -1;" in HOST
     assert "menuMode.store(menu);" in HOST and "menuMode.store(false);" in HOST
+    assert "remoteInputMode.store(menu || remoteInput == JNI_TRUE);" in HOST
     player = (ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/TankPlayer.java").read_text()
     assert "static final int MENU = -1;" in player
 

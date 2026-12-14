@@ -34,6 +34,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private final FrameLayout contentView;
     private Thread thread;
     private volatile boolean started;
+    private boolean remoteInput;
     private int level;
     private String configureLine;
     private String[] launchOverrideTriples = new String[0];
@@ -49,7 +50,8 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private volatile boolean loadingFailure;
 
     private static native void nativeRun(android.content.res.AssetManager assets, Surface surface,
-                                         int level, String logPath, RotationController rotation, TankPlayer player);
+                                         int level, String logPath, RotationController rotation, TankPlayer player,
+                                         boolean remoteInput);
     private static native void nativeConfigure(String line);
     static native void nativeLaunchOverride(String schema, String key, String value);
     private static native void nativePrepare();
@@ -149,6 +151,9 @@ final class TankPlayer implements SurfaceHolder.Callback {
 
     void rotate(RotationController controller) { rotation = controller; }
 
+    /** Enable launcher remote input before the player starts; Dreams and previews leave it disabled. */
+    void remoteInput(boolean enabled) { remoteInput = enabled; }
+
     void start(int selectedLevel) {
         level = selectedLevel;
         ++loadingEpoch;
@@ -161,12 +166,12 @@ final class TankPlayer implements SurfaceHolder.Callback {
     void startMenu() { start(MENU); }
 
     /**
-     * Run on the main thread when the engine ends by itself while started: Back on the tank menu.
+     * Run on the main thread when the engine ends by itself while started, including launcher Back.
      * The caller finishes its activity; {@link #stop} then ends the process, as after any run.
      */
     void onEngineExit(Runnable action) { onEngineExit = action; }
 
-    /** A remote key for the tank menu; true when the engine uses it. Inert outside the menu. */
+    /** A launcher remote key; true when the engine uses it. */
     boolean key(int keyCode, boolean down) { return nativeKey(keyCode, down); }
 
     /** Camera gestures on a touchscreen: a one-finger drag turns the level's camera, a two-finger pinch dollies it. Advent only. */
@@ -302,6 +307,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
         final String configure = configureLine;
         final String[] overrides = launchOverrideTriples;
         final RotationController rotationController = rotation;
+        final boolean interactive = remoteInput;
         File logDirectory = view.getContext().getExternalFilesDir(null);
         final String logPath = logDirectory == null ? null : new File(logDirectory, "wf.log").getAbsolutePath();
         nativePrepare();
@@ -310,7 +316,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
             for (int i = 0; started && i + 2 < overrides.length; i += 3) {
                 nativeLaunchOverride(overrides[i], overrides[i + 1], overrides[i + 2]);
             }
-            if (started) nativeRun(view.getContext().getAssets(), surface, selected, logPath, rotationController, this);
+            if (started) nativeRun(view.getContext().getAssets(), surface, selected, logPath, rotationController, this, interactive);
             // The renderer has process-lifetime globals. Both callers run in a
             // dedicated process, so ending a stopped player resets them safely.
             // engineExited is written before started is read, and stop() writes started before

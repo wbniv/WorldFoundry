@@ -1,10 +1,10 @@
-"""WF Clocks' chooser takes the TV remote; nothing else does.
+"""WF Clocks' launcher and direct level take the TV remote; Dreams and previews do not.
 
-The Clocks launcher's chooser uses the launcher menu mode it shares with the Aquarium
+The Clocks launcher uses the input path it shares with the Aquarium
 (docs/plans/2026-11-21-one-aquarium-app.md, docs/plans/2026-11-21-menu-key-latch.md): each remote key
 goes through TankPlayer.key to dream_host.cc's MenuKeyLatch, so a tap shorter than one frame still
-reaches the chooser, and Back goes through TankPlayer.back to applyMenuBack (a settings form closes
-first, Back in a clock returns to the chooser, Back on the chooser leaves the app). The earlier
+reaches the running level. Back closes a settings form first, returns a chooser-launched clock to the chooser,
+or leaves a direct launch. The earlier
 Clocks-only held-mask path (nativeButtons, nativeBackToMenu) is gone: a held mask read once a frame
 loses a tap between two frames. Dreams and the preview never forward keys.
 Ported 2026-11-28 from the parked `clocks-one-app` branch; the shared LauncherActivity landed in ac98d049.
@@ -34,8 +34,22 @@ def test_the_shared_latch_carries_the_chooser_keys():
     assert 'private static native boolean nativeKey(int keyCode, boolean down);' in PLAYER
     assert 'private static native void nativeBack();' in PLAYER
     key = re.search(r'TankPlayer_nativeKey\(.*?\n\}', HOST, re.S).group(0)
-    assert 'if (!mask || !menuMode.load()) return JNI_FALSE;' in key
+    assert 'if (!mask || !remoteInputMode.load()) return JNI_FALSE;' in key
     assert 'menuKeys.keyDown(mask)' in key and 'menuKeys.keyUp(mask)' in key
+
+
+def test_direct_launcher_input_does_not_enable_dream_input():
+    activity = (JAVA / 'LauncherActivity.java').read_text()
+    mode = (JAVA / 'LaunchMode.java').read_text()
+    assert 'player.remoteInput(mode.usesRemote())' in activity
+    assert 'return kind == Kind.MENU || kind == Kind.PLAY_LEVEL' in mode
+    assert 'remoteInputMode.store(menu || remoteInput == JNI_TRUE)' in HOST
+    assert 'remoteInputMode.store(false)' in HOST
+    pump = re.search(r'WFAndroidPumpEvents\(\)\s*\{(.*?)\n\}', HOST, re.S).group(1)
+    assert 'else if (remoteInputMode.load())' in pump
+    assert 'HALInjectJoystickButtons(menuKeys.takeFrame())' in pump
+    back = re.search(r'void applyMenuBack\(\)\s*\{(.*?)\n\}', HOST, re.S).group(1)
+    assert back.index('wfprops::host().modal') < back.index('!menuMode.load()') < back.index('levelmenu::SelectorVisible()')
 
 
 def test_only_the_launcher_activities_forward_keys():

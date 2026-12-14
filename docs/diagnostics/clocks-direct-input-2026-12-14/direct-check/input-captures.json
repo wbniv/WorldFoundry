@@ -1,0 +1,35 @@
+{
+  "score_sha256": "f4581c5e29d7a3105481c7b78800cb2be1d80f4d5d478d954f53d08eaae9e1f2",
+  "host_start_wall": 1797257012.5111952,
+  "host_start_monotonic": 17318.884815611,
+  "captures": [
+    {
+      "label": "direct-settings",
+      "planned_ms": 20000,
+      "started": 1797257033.9644275,
+      "ended": 1797257035.31179,
+      "file": "input-frame-001.png",
+      "bytes": 94483,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "roman-setting",
+      "planned_ms": 38000,
+      "started": 1797257051.9644153,
+      "ended": 1797257053.3347955,
+      "file": "input-frame-002.png",
+      "bytes": 88934,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "roman-scene",
+      "planned_ms": 48000,
+      "started": 1797257061.9644377,
+      "ended": 1797257065.0307527,
+      "file": "input-frame-003.png",
+      "bytes": 894846,
+      "schedule_lateness_ms": 0
+    }
+  ],
+  "result": "completed"
+}

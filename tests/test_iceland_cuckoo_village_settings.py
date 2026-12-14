@@ -148,6 +148,7 @@ def test_numerals_offers_runes_roman_and_arabic_with_runes_first():
     field = next(f for f in owner["settings"] if f["key"] == "Numerals")
     assert field["type"] == "choice" and field["value"] == "0"
     assert [o["label"] for o in field["options"]] == ["Runes", "Roman", "Arabic"]
+    assert "Roman I to XII" in field["help"]
 
 
 def test_numerals_styles_use_24_hour_rings_or_one_roman_ring():

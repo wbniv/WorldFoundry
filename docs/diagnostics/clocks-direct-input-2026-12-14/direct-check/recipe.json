@@ -1,0 +1,69 @@
+{
+  "intent": {
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "iceland_cuckoo_village"
+    }
+  },
+  "input_script": [
+    {
+      "at": 12,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 20,
+      "capture": "direct-settings"
+    },
+    {
+      "at": 24,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 26,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 28,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 30,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 32,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 34,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 38,
+      "capture": "roman-setting"
+    },
+    {
+      "at": 42,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 48,
+      "capture": "roman-scene"
+    }
+  ]
+}

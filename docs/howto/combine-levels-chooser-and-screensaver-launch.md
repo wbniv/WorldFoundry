@@ -215,6 +215,8 @@ Two packs exist today, built the same way: **WF Aquarium** (flavor `aquarium`, `
 | Any start with the `LEVEL` extra (a catalogue id or `random`) | **That level**, no menu; an unknown id starts nothing |
 | Any start with the `DREAM` extra (the preview activity, `screensaver-show`) | The saved choice, `random` by default, no menu |
 
+For a direct `LEVEL` launch through the launcher activity, the remote also reaches the running level: held OK opens its settings, Back closes settings first, and Back from the level leaves the activity. Dream and preview paths remain non-interactive. [Cast1 verification](../diagnostics/clocks-direct-input-2026-12-14/README.md) covers both direct and chooser launches.
+
 `LaunchMode` has a unit-test row for every start (`task test-aquarium-launch-mode`), and `tests/test_launcher_parity.py` checks that each pack's activity is empty, extends `LauncherActivity`, and that one menu path in the host (`dream_host.cc`) serves both. **Where the menu comes from** is the one thing a pack chooses: the engine's menu is a MENU chunk in the pack's bundle. WF Clocks keeps it inside its `cd.iff` (one set of levels serves the app and the screensaver). WF Aquarium plays playable tanks from the menu and autopilot tanks as the screensaver, so it ships the playable menu bundle as a second asset, `menu-cd.iff`, beside the autopilot `cd.iff`; the host takes the second bundle only when the APK carries it. The decision and its reasons are in [`plans/2026-11-21-one-aquarium-app.md`](../plans/2026-11-21-one-aquarium-app.md).
 
 Single-level apps (Seahorse Grid, the Planted Tank app) are not part of this mechanism.

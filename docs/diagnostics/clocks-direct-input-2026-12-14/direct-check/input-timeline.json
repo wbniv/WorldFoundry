@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "score_sha256": "f4581c5e29d7a3105481c7b78800cb2be1d80f4d5d478d954f53d08eaae9e1f2",
+  "clock_calibration": {
+    "offset_seconds": 1.0523641109466553,
+    "uncertainty_seconds": 0.08016855812072754
+  },
+  "device_anchor": {
+    "device_uptime_ms": 583996627,
+    "device_wall_ms": 1797257012912
+  },
+  "host_start_wall": 1797257012.5111952,
+  "events": [
+    {
+      "seq": 1,
+      "t": 12000,
+      "key": "DPAD_CENTER",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584008667,
+        "code": 23,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 12040,
+      "lateness_ms": 40
+    },
+    {
+      "seq": 2,
+      "t": 13500,
+      "key": "DPAD_CENTER",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584010162,
+        "code": 23,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 13535,
+      "lateness_ms": 35
+    },
+    {
+      "seq": 3,
+      "t": 24000,
+      "key": "DPAD_DOWN",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584020642,
+        "code": 20,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 24015,
+      "lateness_ms": 15
+    },
+    {
+      "seq": 4,
+      "t": 24150,
+      "key": "DPAD_DOWN",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584020806,
+        "code": 20,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 24179,
+      "lateness_ms": 29
+    },
+    {
+      "seq": 5,
+      "t": 26000,
+      "key": "DPAD_RIGHT",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584022644,
+        "code": 22,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 26017,
+      "lateness_ms": 17
+    },
+    {
+      "seq": 6,
+      "t": 26150,
+      "key": "DPAD_RIGHT",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584022809,
+        "code": 22,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 26182,
+      "lateness_ms": 32
+    },
+    {
+      "seq": 7,
+      "t": 28000,
+      "key": "DPAD_DOWN",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584024646,
+        "code": 20,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 28019,
+      "lateness_ms": 19
+    },
+    {
+      "seq": 8,
+      "t": 28150,
+      "key": "DPAD_DOWN",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584024810,
+        "code": 20,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 28183,
+      "lateness_ms": 33
+    },
+    {
+      "seq": 9,
+      "t": 30000,
+      "key": "DPAD_DOWN",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584026652,
+        "code": 20,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 30025,
+      "lateness_ms": 25
+    },
+    {
+      "seq": 10,
+      "t": 30150,
+      "key": "DPAD_DOWN",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584026813,
+        "code": 20,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 30186,
+      "lateness_ms": 36
+    },
+    {
+      "seq": 11,
+      "t": 32000,
+      "key": "DPAD_DOWN",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584028651,
+        "code": 20,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 32024,
+      "lateness_ms": 24
+    },
+    {
+      "seq": 12,
+      "t": 32150,
+      "key": "DPAD_DOWN",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584028814,
+        "code": 20,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 32187,
+      "lateness_ms": 37
+    },
+    {
+      "seq": 13,
+      "t": 34000,
+      "key": "DPAD_RIGHT",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584030652,
+        "code": 22,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 34025,
+      "lateness_ms": 25
+    },
+    {
+      "seq": 14,
+      "t": 34150,
+      "key": "DPAD_RIGHT",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584030816,
+        "code": 22,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 34189,
+      "lateness_ms": 39
+    },
+    {
+      "seq": 15,
+      "t": 42000,
+      "key": "BACK",
+      "edge": "down",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584038660,
+        "code": 4,
+        "edge": "down",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 42033,
+      "lateness_ms": 33
+    },
+    {
+      "seq": 16,
+      "t": 42150,
+      "key": "BACK",
+      "edge": "up",
+      "source": "script",
+      "actual": {
+        "device_uptime_ms": 584038791,
+        "code": 4,
+        "edge": "up",
+        "accepted": true
+      },
+      "outcome": "applied",
+      "score_relative_ms": 42164,
+      "lateness_ms": 14
+    }
+  ],
+  "emergency_releases": [],
+  "foreground_aborts": [],
+  "captures": [
+    {
+      "label": "direct-settings",
+      "planned_ms": 20000,
+      "started": 1797257033.9644275,
+      "ended": 1797257035.31179,
+      "file": "input-frame-001.png",
+      "bytes": 94483,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "roman-setting",
+      "planned_ms": 38000,
+      "started": 1797257051.9644153,
+      "ended": 1797257053.3347955,
+      "file": "input-frame-002.png",
+      "bytes": 88934,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "roman-scene",
+      "planned_ms": 48000,
+      "started": 1797257061.9644377,
+      "ended": 1797257065.0307527,
+      "file": "input-frame-003.png",
+      "bytes": 894846,
+      "schedule_lateness_ms": 0
+    }
+  ],
+  "result": "completed",
+  "key_log": {
+    "tolerance_ms": 100,
+    "log_interval_complete": false,
+    "matching_edges": [],
+    "ambiguous": [],
+    "foreign_keys": [],
+    "unmatched_observed_if_incomplete": [],
+    "dropped_sensitive_lines": 0,
+    "truncated": false
+  }
+}

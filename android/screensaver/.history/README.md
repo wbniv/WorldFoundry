@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a915ca9c6) | Rotate random screensaver levels through saved shuffle |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/d0069369b) | Track incremental level and bundle dependencies |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/1323b23a4) | Screensaver chooser: one "use for screensaver" list for every pack |
 | [2026-11-26](https://github.com/wbniv/WorldFoundry/commit/5a117e85d) | Screensaver Dreams declare their preview activity for Homeboard |
@@ -31,6 +32,10 @@
 | [2026-10-18](https://github.com/wbniv/WorldFoundry/commit/54f44b515) | Add live aquarium screensaver with per-tank players |
 
 <!--history-meta v1
+a915ca9c6	author	Will Norris
+a915ca9c6	added	1
+a915ca9c6	deleted	1
+a915ca9c6	files	1
 d0069369b	author	Will Norris
 d0069369b	added	1
 d0069369b	deleted	1

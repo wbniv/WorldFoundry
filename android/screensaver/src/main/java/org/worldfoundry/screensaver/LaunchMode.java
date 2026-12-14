@@ -31,6 +31,9 @@ final class LaunchMode {
         this.level = level;
     }
 
+    /** Direct launcher levels and the chooser accept remote input; a Dream-style start does not. */
+    boolean usesRemote() { return kind == Kind.MENU || kind == Kind.PLAY_LEVEL; }
+
     /**
      * @param level the {@code LEVEL} extra as text, or null when the intent has none. A value of
      *              another type arrives as its text, so it is refused as an unknown id rather than

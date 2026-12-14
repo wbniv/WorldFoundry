@@ -61,6 +61,9 @@ public final class LaunchModeTest {
         check(LaunchMode.forLauncherActivity(null, false) == LaunchMode.MENU, "MENU is the shared value");
         check(LaunchMode.forLauncherActivity("random", false).level.equals("random"), "level carried");
         check(LaunchMode.forLauncherActivity(null, true).level == null, "PLAY_SAVED carries no level");
+        check(LaunchMode.forLauncherActivity(null, false).usesRemote(), "chooser accepts remote");
+        check(LaunchMode.forLauncherActivity("iceland_cuckoo_village", false).usesRemote(), "direct level accepts remote");
+        check(!LaunchMode.forLauncherActivity(null, true).usesRemote(), "Dream-style launch leaves keys to system");
 
         if (args.length >= 1) {
             // What LevelLaunch.startChosen does with each PLAY_LEVEL: catalog.choose(requested, saved, rng).
@@ -92,7 +95,8 @@ public final class LaunchModeTest {
                 String text = read(java.resolve(name + ".java"));
                 check(!text.contains("LaunchMode") && !text.contains("startMenu") && !text.contains("TankPlayer.MENU"),
                         name + " must not reach the menu");
-                check(text.contains("LevelLaunch.startChosen(this, player, "), name + " still starts through LevelLaunch");
+                check(text.contains("LevelLaunch.startChosen(this, player, ") || text.contains("LevelLaunch.startDream(this, player)"),
+                        name + " still starts through LevelLaunch");
             }
             // Every pack behaves the same: one LauncherActivity decides, and each pack's activity only extends it.
             String activity = read(java.resolve("LauncherActivity.java"));

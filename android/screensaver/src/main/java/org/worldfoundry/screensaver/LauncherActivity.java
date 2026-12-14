@@ -37,6 +37,7 @@ public abstract class LauncherActivity extends Activity {
         DreamOrientation.apply(this, OrientationSettings.load(this));
         mode = modeOf(getIntent());
         player = new TankPlayer(this);
+        player.remoteInput(mode.usesRemote());
         // Back on the menu ends the engine; the activity follows it out.
         player.onEngineExit(this::finish);
         setContentView(player.view());
@@ -67,10 +68,10 @@ public abstract class LauncherActivity extends Activity {
         }
     }
 
-    /** The menu takes the remote's keys; Back navigates it. Elsewhere every key keeps its meaning. */
+    /** Interactive launcher runs take remote keys; Dream-style starts retain system handling. */
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (mode.kind == LaunchMode.Kind.MENU) {
+        if (mode.usesRemote()) {
             int action = event.getAction();
             if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
                 if (action == KeyEvent.ACTION_UP && !event.isCanceled()) player.back();
@@ -84,10 +85,10 @@ public abstract class LauncherActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
 
-    /** A gamepad's analog stick and hat press the four directions in the menu, as the standalone app's host did. */
+    /** A gamepad's analog stick and hat press the four directions in interactive launcher runs. */
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent event) {
-        if (mode.kind == LaunchMode.Kind.MENU
+        if (mode.usesRemote()
                 && (event.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
                 && event.getAction() == MotionEvent.ACTION_MOVE
                 && player.stick(event.getAxisValue(MotionEvent.AXIS_X), event.getAxisValue(MotionEvent.AXIS_Y),

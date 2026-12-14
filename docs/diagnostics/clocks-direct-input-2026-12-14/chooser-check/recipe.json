@@ -1,0 +1,46 @@
+{
+  "input_script": [
+    {
+      "at": 8,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 12,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 24,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 32,
+      "capture": "chooser-level-settings"
+    },
+    {
+      "at": 36,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 42,
+      "capture": "chooser-level"
+    },
+    {
+      "at": 46,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 52,
+      "capture": "returned-chooser"
+    }
+  ]
+}

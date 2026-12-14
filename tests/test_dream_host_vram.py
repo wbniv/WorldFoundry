@@ -87,10 +87,10 @@ def test_dream_host_level_index_is_decimal_and_bounded_by_the_bundle():
         assert f'levelmenu::Tag({tag})' in host, tag
 
 
-def test_menu_keeps_the_drawer_and_a_level_clears_it():
+def test_menu_keeps_the_drawer_and_noninteractive_level_clears_it():
     host = HOST.read_text()
     assert 'menuMode.store(menu);' in host
-    # The menu, in either pack, keeps the drawer; every level clears it.
+    # Non-interactive Dream and preview levels clear the drawer; direct launcher levels retain it.
     assert re.search(r'else if \(levelmenu::Drawer\(\)\) \{\s*levelmenu::SetDrawer\(nullptr\);', host)
 
 

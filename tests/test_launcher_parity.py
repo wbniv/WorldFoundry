@@ -36,7 +36,7 @@ def test_the_shared_launcher_follows_launch_mode_for_every_kind_of_start():
 def test_the_dreams_never_show_the_menu_and_play_the_saved_choice():
     for flavor, name in DREAMS.items():
         src = (JAVA / f"{name}.java").read_text()
-        assert "LevelLaunch.startChosen(this, player, null);" in src, name
+        assert "LevelLaunch.startDream(this, player);" in src, name
         assert "startMenu" not in src and "start(-1)" not in src and "MENU" not in src, name
 
 
@@ -48,7 +48,7 @@ def test_both_manifests_declare_their_launcher_activity_as_a_leanback_launcher()
 
 def test_one_menu_path_in_the_host_for_both_packs():
     assert "nativeButtons" not in HOST and "nativeBackToMenu" not in HOST
-    assert "showMenu" not in HOST and "remoteInput" not in HOST and "kShowMenu" not in HOST
+    assert "showMenu" not in HOST and "std::atomic<bool> remoteInput{" not in HOST and "kShowMenu" not in HOST
     assert "constexpr int kMenuLevel = -1;" in HOST
     assert "menuMode.store(menu);" in HOST                              # either pack's menu takes the remote
     # Only an APK that carries menu-cd.iff (the Aquarium) runs the menu from that second bundle.

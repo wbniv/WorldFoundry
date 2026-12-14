@@ -173,10 +173,12 @@ int bundleLevelCount(AAssetManager* manager) {
 // The launcher menu (docs/plans/2026-11-21-one-aquarium-app.md). TankPlayer.MENU as the level runs
 // the playable menu bundle (assets/menu-cd.iff, the Aquarium app's aquarium-menu-cd.iff) with no
 // positional level, so its shell asks the player, and keeps the engine's menu drawer. Every other
-// level index is the Dream path, exactly as before: cd.iff, a positional level, no overlay.
+// level index uses cd.iff and a positional level; only an interactive launcher retains the settings overlay.
 constexpr int kMenuLevel = -1;      // TankPlayer.MENU: "show the engine's menu", from either app
 constexpr const char* kMenuBundleAsset = "menu-cd.iff";
 std::atomic<bool> menuMode{false};
+// A direct launcher level can take input without becoming the chooser or a Dream.
+std::atomic<bool> remoteInputMode{false};
 // Remote keys from AquariumActivity (UI thread), applied on the game thread in WFAndroidPumpEvents.
 // Held keys plus a latch of presses not yet read, so a tap shorter than one frame (a Chromecast HD
 // frame can be 200 ms) still reaches the menu (docs/plans/2026-11-21-menu-key-latch.md).
@@ -214,12 +216,15 @@ bool menuSelectorWasVisible = false;   // game thread only
 std::atomic<bool> backPending{false};
 std::atomic<bool> leaveRequested{false};
 
-// Back, on the game thread, as the game app's NativeActivity host does it
-// (hal/android/native_app_entry.cc): an open settings form closes first; Back in a tank returns
-// to the menu; Back on the menu leaves (the engine exits, and TankPlayer finishes the activity).
+// Back on the game thread: close an open form first, return from a chooser level to the menu,
+// or leave when a direct level or the chooser itself is showing.
 void applyMenuBack() {
     if (wfprops::host().modal) {
         wfprops::host().back();
+    } else if (!menuMode.load()) {
+        // A direct launcher level has no chooser to return to.
+        leaveRequested.store(true);
+        closing.store(true);
     } else if (levelmenu::SelectorVisible()) {
         __android_log_write(ANDROID_LOG_INFO, "wf_dream", "Back on the menu: leaving the app");
         leaveRequested.store(true);
@@ -451,6 +456,9 @@ extern "C" void WFAndroidPumpEvents() {
         pumpTouch(surfaceWidth, surfaceHeight);
         HALInjectJoystickButtons(menuKeys.takeFrame() | clockMenuTouch.tick());
         if (backPending.exchange(false)) applyMenuBack();
+    } else if (remoteInputMode.load()) {
+        HALInjectJoystickButtons(menuKeys.takeFrame());
+        if (backPending.exchange(false)) applyMenuBack();
     } else if (levelmenu::Drawer()) {
         levelmenu::SetDrawer(nullptr);
     }
@@ -498,12 +506,12 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativePrepare(JNIEnv*, jclass) {
     plantedBridge.reset();
 }
 
-// A remote key while the launcher menu runs (UI thread). Returns true when the engine uses the key,
+// A remote key while an interactive launcher runs (UI thread). Returns true when the engine uses the key,
 // so the activity consumes it; any other key keeps its system meaning.
 extern "C" JNIEXPORT jboolean JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeKey(JNIEnv*, jclass, jint keyCode, jboolean down) {
     const uint32_t mask = WFAndroidMapKeyCode(keyCode);
-    if (!mask || !menuMode.load()) return JNI_FALSE;
+    if (!mask || !remoteInputMode.load()) return JNI_FALSE;
     if (down) menuKeys.keyDown(mask);
     else menuKeys.keyUp(mask);
     return JNI_TRUE;
@@ -512,7 +520,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeKey(JNIEnv*, jclass, jint key
 // A hardware gamepad's stick and hat (UI thread): past half deflection a direction, through the key latch.
 extern "C" JNIEXPORT jboolean JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeStick(JNIEnv*, jclass, jfloat x, jfloat y, jfloat hatX, jfloat hatY) {
-    if (!menuMode.load()) return JNI_FALSE;
+    if (!remoteInputMode.load()) return JNI_FALSE;
     gamepadStick.update(x, y, hatX, hatY, menuKeys);
     return JNI_TRUE;
 }
@@ -561,7 +569,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeTouch(JNIEnv* env, jclass, ji
 // Back released while the launcher menu runs (UI thread); applied on the game thread.
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeBack(JNIEnv*, jclass) {
-    if (menuMode.load()) backPending.store(true);
+    if (remoteInputMode.load()) backPending.store(true);
 }
 
 // Called on the player thread before nativeRun, Planted flavor only, with PlantedConfig.toLine().
@@ -631,7 +639,8 @@ static void logMemoryFacts() {
 
 extern "C" JNIEXPORT void JNICALL
 Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
-        JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation, jobject player) {
+        JNIEnv* env, jclass, jobject manager, jobject surface, jint level, jstring logPath, jobject rotation, jobject player,
+        jboolean remoteInput) {
     // The index bound is the bundle's own length (it was the Aquarium's hard-coded 10). An index
     // outside it is the caller's error: say so and start nothing, never another level.
     AAssetManager* bundleAssets = AAssetManager_fromJava(env, manager);
@@ -678,6 +687,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
     menuKeys.clear();
     menuSelectorWasVisible = false;
     menuMode.store(menu);
+    remoteInputMode.store(menu || remoteInput == JNI_TRUE);
     if (WFAndroidEglInit(window)) {
         activeWindow = window;
         appliedCap = 0;                // a new window starts at its own size: apply the level's cap again
@@ -774,6 +784,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         WFAndroidEglTerm();
     } else if (!closing.load()) loadingStartupFailed(env, player);
     menuMode.store(false);
+    remoteInputMode.store(false);
     menuKeys.clear();
     assets = nullptr;
     ANativeWindow_release(window);
