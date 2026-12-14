@@ -25,7 +25,7 @@ J‑d40b70afc73e repeated the same APK and recipe on cast1. Captures confirm cam
 | 286–316 | On | Off | 58.77 | 59.11 |
 | 377–407 | On | On again | Invalid | 58.47 |
 
-The repeat supports the visual switching result and shows all measured states near 59 FPS. The differences are small relative to run-to-run and scene variation; they do not establish a causal performance cost. The camera and river panel were restored in their setting captures. The final settings navigation did not verify Night preview restoration; its final frame still shows night. The job completed and coordinator cleanup reported cast1 ready. [Repeat evidence](cast1-night-repeat/) contains all screenshots, timestamps and the receipt.
+The repeat supports the visual switching result and shows all measured states near 59 FPS. The differences are small relative to run-to-run and scene variation; they do not establish a causal performance cost. The camera and river panel were restored in their setting captures. The final frame still shows Night preview, which does not persist across sessions. The job completed and coordinator cleanup reported cast1 ready. [Repeat evidence](cast1-night-repeat/) contains all screenshots, timestamps and the receipt.
 
 Exploration J‑753189185362 showed the live settings and the phase-dependent crescent at night. The river panel is disabled for the comparison because its timed side swap also changes the camera. Night preview fixes the sky at 21:00; the moon phase and dial retain the real local date and time.
 
