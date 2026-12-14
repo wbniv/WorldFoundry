@@ -2,7 +2,7 @@ import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'wflevels/advent_24_buildings'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'wflevels/clock_common'))
 import moon_geometry as geom
 import moon_phase as moon
 

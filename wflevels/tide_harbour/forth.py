@@ -29,6 +29,8 @@ import parts
 import timeline as tl
 import turns
 import krathong_calendar
+import moon_forth
+import moon_geometry
 
 CELLS = ["t", "sod", "hr", "mi", "sec", "day", "key", "ckey", "cday", "tide", "q", "w1", "w2", "w3", "w4", "w5",
          "kr", "kg", "kb", "hor-r", "hor-g", "hor-b", "zen-r", "zen-g", "zen-b", "sun-r", "sun-g", "sun-b", "lit",
@@ -155,7 +157,9 @@ def slow_words() -> List[str]:
     return [": th-slow",
             f"  {get('day')} {tl.EPOCH_DAY} - {cell('dd')} th!",
             f"  {get('key')} 3600 / {cell('hh')} th!",
-            "  th-tide-sum th-sun",
+            "  th-tide-sum",
+            "  th-opt-night_preview th@ if th-key th@ >r 75600 th-key th! 21 th-hh th! th-sun r> th-key th! else th-sun then",
+            "  th-opt-night_preview th@ 873 th!",
             f"  {get('key')} {cell('ckey')} th! {get('day')} 1 + {cell('cday')} th! ;"]
 
 
@@ -278,8 +282,7 @@ def frame_words(ix: Dict[str, int]) -> List[str]:
     # the sky: sun, moon, clouds, birds
     L += [": th-sky",
           f"  {get('son')} 0 = if {n(tl.PARK[0])} {A('sun')} th-x {n(tl.PARK[2])} {A('sun')} th-z then",       # on, th-sun places it
-          f"  {get('mon')} if 60 120 {get('mf')} * - {A('moon')} th-x {get('mf')} .5 * sin-rev 30 * 4 + {A('moon')} th-z",
-          f"  else {n(tl.PARK[0])} {A('moon')} th-x {n(tl.PARK[2])} {A('moon')} th-z then"]
+          ]
     for i, (z, period, ph, _half) in enumerate(tl.CLOUDS):
         per_day = 86400.0 / period                      # a whole number: the day wraps cleanly
         # the hour's share first, reduced to a fraction (exact: per_day / 24 is a whole or half number), then the second's
@@ -547,14 +550,42 @@ def scan_words() -> List[str]:
     return out
 
 
+def moon_words(ix: Dict[str, int]) -> List[str]:
+    """Phase is recalculated once a minute; visibility updates only on a change."""
+    start = ix['moon_00']
+    assert all(ix[f'moon_{i:02}'] == start + i for i in range(tl.lunar.MOON_PHASE_COUNT))
+    out = [': th-moon',
+           '  MOON_STARTED moon@ 0 = moon-clock-changed | if',
+           '    moon-remember-clock moon-calculate 1 MOON_STARTED moon!',
+           '  then',
+           # index 0 is a geometry placeholder: the new moon must be invisible
+           f"  {get('mon')} th-opt-moon th@ 0 = & MOON_NEXT moon@ 0 > & if 1 else 0 then 866 th!",
+           '  868 th@ 0 = 866 th@ 869 th@ = not | MOON_NEXT moon@ 867 th@ = not | if',
+           '    MOON_PHASE_COUNT 0 do 0 MOON_VISIBILITY_BASE i + moon! loop',
+           '    866 th@ if 1 MOON_VISIBILITY_BASE MOON_NEXT moon@ + moon! then',
+           '    866 th@ 869 th! MOON_NEXT moon@ 867 th! 1 868 th!',
+           '  then',
+           f"  {get('mon')} if 60 120 {get('mf')} * - else {n(tl.PARK[0])} then 870 th!",
+           f"  {get('mon')} if {get('mf')} .5 * sin-rev 30 * 4 + else {n(tl.PARK[2])} then 871 th!",
+           f'  870 th@ {start} MOON_NEXT moon@ + th-x 871 th@ {start} MOON_NEXT moon@ + th-z',
+           f'  866 th@ th-opt-moon_glow th@ 0 = & if 1 else 0 then {tl.VIS["moon_glow"]} th!']
+    for ring in range(8):
+        alpha = moon_geometry.glow_alpha(ring)
+        actor = ix[f'moon_glow_{ring}']
+        out += [f'  870 th@ {actor} th-x 871 th@ {actor} th-z',
+                f'  MOON_ILLUMINATION moon@ {n(alpha)} * INDEXOF_MATERIAL_OPACITY {actor} write-actor-mailbox']
+    return out + [' ;']
+
+
 def tick() -> List[str]:
     return [": th-tick",
             f"  INDEXOF_WALL_HOUR th@ {cell('hr')} th!  INDEXOF_WALL_MINUTE th@ {cell('mi')} th!",
             f"  INDEXOF_WALL_SECOND th@ {cell('sec')} th!  INDEXOF_WALL_DAY th@ {cell('day')} th!",
             f"  {get('mi')} 60 * {get('sec')} + {cell('t')} th!",
             f"  {get('hr')} 3600 * {get('mi')} 60 * + {get('sec')} th-floor + {cell('key')} th!",
-            f"  {get('key')} {get('ckey')} <> {get('day')} 1 + {get('cday')} <> | if th-slow then",
-            "  th-poll th-scan",
+            "  th-poll",
+            f"  {get('key')} {get('ckey')} <> {get('day')} 1 + {get('cday')} <> | th-opt-night_preview th@ 873 th@ <> | if th-slow then",
+            "  th-moon th-scan",
             "  th-bars th-boats th-sky th-lights th-clock th-panel th-show th-krathongs th-paper",
             f"  {get('q')} 100 + th-prevq th@ <> if th-recolour {get('q')} 100 + th-prevq th! then ;"]
 
@@ -620,7 +651,7 @@ def definitions(ix: Dict[str, int], fields: Dict[str, int] | None = None) -> str
     """The script without its per-frame call (the last line, th-tick)."""
     fields = fields or settings_fields()
     lines = (library() + tide_sum() + sun_words() + slow_words() + palette_words() + recolour_words(ix)
-             + panel_words(ix) + frame_words(ix) + poll_words(ix, fields) + scan_words() + krathong_words(ix) + paper_words(ix) + tick())
+             + [moon_forth.definitions()] + panel_words(ix) + frame_words(ix) + poll_words(ix, fields) + moon_words(ix) + scan_words() + krathong_words(ix) + paper_words(ix) + tick())
     return "\n".join(lines) + "\n"
 
 

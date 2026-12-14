@@ -58,6 +58,9 @@ def material(key):
         bsdf = next(n for n in mt.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
         bsdf.inputs['Base Color'].default_value = rgb
         mt.diffuse_color = rgb
+        if key == 'moon_glow':
+            mt['wf_opacity'] = 0.999
+            mt['wf_prelit'] = True
         MATERIALS[key] = mt
     return MATERIALS[key]
 

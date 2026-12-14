@@ -137,7 +137,7 @@ def test_nothing_jumps_between_frames_except_off_screen_wraps():
             if name.startswith(WRAPPING) and dx > 1.0:
                 assert min(abs(a[name].x), abs(b[name].x)) > 60.0, (name, a[name], b[name])
                 continue
-            if name in ("sun", "moon"):
+            if name == "sun" or name.startswith("moon_"):
                 continue
             assert dx < 0.6, (name, sod, a[name], b[name])
 
@@ -178,7 +178,8 @@ def test_by_day_the_look_is_the_authored_colours_so_nothing_is_re_coloured():
     sc = tl.scene(TODAY, 11 * 3600.0)
     assert sc.q == tl.LOOK_TOP
     for (name, slot), rgb in sc.colours.items():
-        key = next(k for s, k in enumerate(parts.recolour_keys(name)) if s == slot)
+        # Blender adds the panel drum glyphs after pure-Python mesh creation.
+        key = "p_text" if name.startswith("panel_drum_") else parts.recolour_keys(name)[slot]
         assert rgb == tuple(tl.byte(v) for v in parts.day_colour(key)), (name, slot)
 
 

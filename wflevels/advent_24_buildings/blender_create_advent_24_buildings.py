@@ -27,7 +27,7 @@ ROOF_TILE_M = 3.5     # Will, 2026-12-04: "roof textures are scaled too big on r
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(ROOT / 'wftools'), str(HERE)]
+sys.path[:0] = [str(ROOT / 'wftools'), str(HERE), str(ROOT / 'wflevels/clock_common')]
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
@@ -941,13 +941,8 @@ for group in range(L.SKY_STAR_GROUPS):
 
 for ring in range(L.SKY_GLOW_RINGS):
     glow = Geo()
-    r0, r1 = moon_r * (1 + ring * .20), moon_r * (1 + (ring + 1) * .20)
-    for j in range(L.SKY_GLOW_SEGMENTS):
-        a0, a1 = math.tau * j / L.SKY_GLOW_SEGMENTS, math.tau * (j + 1) / L.SKY_GLOW_SEGMENTS
-        glow.face([(moon_x + r0 * math.cos(a0), moon_y + 1, moon_z + r0 * math.sin(a0)),
-                   (moon_x + r1 * math.cos(a0), moon_y + 1, moon_z + r1 * math.sin(a0)),
-                   (moon_x + r1 * math.cos(a1), moon_y + 1, moon_z + r1 * math.sin(a1)),
-                   (moon_x + r0 * math.cos(a1), moon_y + 1, moon_z + r0 * math.sin(a1))],
+    for polygon in moon_geometry.glow_ring(ring, L.SKY_GLOW_RINGS, L.SKY_GLOW_SEGMENTS):
+        glow.face([(moon_x + moon_r*x, moon_y + 1, moon_z + moon_r*z) for x, z in polygon],
                   hexrgb('#ffe7b0'), snowy=False, emit=True, outward=(0, -1, 0))
     platform(f'NightMoonGlow{ring}', glow, mat='moon_glow', vis=L.VIS_SKY_MOON_GLOW)
 

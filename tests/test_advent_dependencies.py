@@ -117,3 +117,8 @@ def test_update_refuses_probe_knobs():
     result = subprocess.run(["bash", str(script), "update"], capture_output=True, text=True,
                             env={"PATH": "/usr/bin:/bin", "ADVENT_SHOW_FPS": "1"})
     assert result.returncode != 0 and "ADVENT_SHOW_FPS" in result.stderr
+
+
+def test_the_traced_window_table_is_an_input():
+    names = {path.name for path in deps.dependencies("app")} | {path.name for path in deps.dependencies("dream")}
+    assert "windows.json" in names

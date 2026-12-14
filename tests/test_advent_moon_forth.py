@@ -8,12 +8,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
-sys.path.insert(0, str(ROOT / 'wflevels/advent_24_buildings'))
+sys.path.insert(0, str(ROOT / 'wflevels/clock_common'))
 import verify_minute_machine_forth as mm
 
 
 def load(name, file):
-    spec = importlib.util.spec_from_file_location(name, ROOT / 'wflevels/advent_24_buildings' / file)
+    spec = importlib.util.spec_from_file_location(name, ROOT / 'wflevels/clock_common' / file)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

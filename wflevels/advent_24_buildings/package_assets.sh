@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 case "${1:-release}" in
-  release) OUT=advent-assets; DREAM=advent_24_buildings_screensaver; MENU=advent-menu ;;
+  # The release bundles come from content-based build nodes: scripts/advent-levels.sh.
+  release) exec bash scripts/advent-levels.sh update ;;
   fps) OUT=advent-fps-assets; DREAM=advent_24_buildings_screensaver_fps; MENU=advent-fps-menu ;;
   *) echo 'usage: package_assets.sh [release|fps]' >&2; exit 2 ;;
 esac

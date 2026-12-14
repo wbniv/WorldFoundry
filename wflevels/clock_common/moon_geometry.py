@@ -42,3 +42,28 @@ def moon_strips(index, rows=MOON_STRIP_ROWS):
         if len(pts) >= 3:
             polygons.append(pts)
     return polygons
+
+MOON_GLOW_RINGS = 8
+MOON_GLOW_SEGMENTS = 24
+
+
+def glow_ring(index, rings=MOON_GLOW_RINGS, segments=MOON_GLOW_SEGMENTS):
+    """Ring polygons in moon radii, ordered to face a camera on the -y side."""
+    if not 0 <= index < rings or segments < 3:
+        raise ValueError('invalid glow ring or segment count')
+    r0, r1 = 1 + index * .2, 1 + (index + 1) * .2
+    result = []
+    for j in range(segments):
+        a, b = math.tau * j / segments, math.tau * (j + 1) / segments
+        result.append([(r0 * math.cos(a), r0 * math.sin(a)),
+                       (r1 * math.cos(a), r1 * math.sin(a)),
+                       (r1 * math.cos(b), r1 * math.sin(b)),
+                       (r0 * math.cos(b), r0 * math.sin(b))])
+    return result
+
+
+def glow_alpha(index, rings=MOON_GLOW_RINGS):
+    """Maximum opacity before multiplication by lunar illumination and sky fade."""
+    if not 0 <= index < rings:
+        raise ValueError('invalid glow ring')
+    return .32 * (1 - index / rings) ** 2

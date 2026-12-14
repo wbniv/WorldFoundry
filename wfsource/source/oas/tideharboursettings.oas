@@ -34,6 +34,9 @@ TYPEHEADER(Tide Harbour Settings,TideHarbourSettings)
 	TYPEENTRYINT32(Paper lanterns,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show rising paper lanterns after sunset")
 	TYPEENTRYINT32(Paper lantern count,,0,8,4,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Maximum paper lanterns in the sky")
 	TYPEENTRYINT32(Paper lantern rate,,0,2,1,"Slow|Normal|Frequent",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How often paper lanterns rise")
+	TYPEENTRYINT32(Moon,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the current lunar phase at night")
+	TYPEENTRYINT32(Moon glow,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the moon halo at night")
+	TYPEENTRYINT32(Night preview,,0,1,0,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview the night sky while the clock and moon keep local time")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
 	@include about_settings.inc

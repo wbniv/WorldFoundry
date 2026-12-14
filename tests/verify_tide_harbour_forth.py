@@ -49,7 +49,7 @@ HOST = (mm.HOST
 assert HOST.count("th-tick") == 1 and "line[0] == 'R'" in HOST and "(int)id == 178" in HOST and "line[0] == 'P'" in HOST
 
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "X_SCALE", "Y_SCALE", "Z_SCALE",
-             "FACE_COLOR_TOP", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY", "DISPLAY_ASPECT", "DISPLAY_VFOV", "DELTA_TIME"]
+             "FACE_COLOR_TOP", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY", "WALL_UTC_OFFSET", "MATERIAL_OPACITY", "DISPLAY_ASPECT", "DISPLAY_VFOV", "DELTA_TIME"]
 FIELDS = [("X_POS", 0), ("Y_POS", 1), ("Z_POS", 2), ("ROTATION_A", 3), ("ROTATION_B", 4), ("ROTATION_C", 5),
           ("X_SCALE", 6), ("Y_SCALE", 7), ("Z_SCALE", 8)]
 TIDE_CELL = 600 + forth.CELLS.index("tide")
@@ -89,7 +89,7 @@ class Host(mm.Host):
     def frame_at(self, day: int, sod: float, options=None, reset_look=True, answer=True, display=tl.DISPLAY_16_9):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
-        lines = [("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
+        lines = [("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec), ("WALL_UTC_OFFSET", 420),
                  ("DISPLAY_ASPECT", display[0]), ("DISPLAY_VFOV", display[1])]       # the engine's display mailboxes
         for name, v in lines:
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
@@ -167,7 +167,7 @@ def compare(host: Host, ix, ids, cases):
                 worst[kind] = max(worst[kind], d)
                 if d > lim:
                     bad.append(f"{label} {name}.{fname}: forth {got:.6f} reference {want:.6f}")
-        missing = [n for n in sc.poses if not n.startswith('krathong_') and not any((ix[n], ids[f]) in writes for f, _ in FIELDS)]
+        missing = [n for n in sc.poses if not n.startswith(('krathong_', 'moon_')) and not any((ix[n], ids[f]) in writes for f, _ in FIELDS)]
         if missing:
             bad.append(f"{label}: never posed: {missing}")
         near_step = abs(sc.sun.alt_deg - round(sc.sun.alt_deg)) < 1e-3       # float and double may floor apart here

@@ -39,6 +39,8 @@ LEVELS = {"app": "advent_24_buildings", "dream": "advent_24_buildings_screensave
 # under wftools/wf_blender (wf_core.so is built from wftools/wf_py), which the build node
 # hashes as a directory; bpy, bmesh, mathutils and numpy come from the Blender container image.
 EXTERNAL = {"bpy", "bmesh", "mathutils", "numpy", "wf_blender", "wf_core"}
+# Data files the generator reads that are committed inputs, not outputs (.json is otherwise treated as generated).
+DATA_FILES = ("wflevels/advent_24_buildings/windows.json",)
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".csv"}
 # The generator writes these; they are outputs, never inputs.
 GENERATED_EXTENSIONS = {".tga", ".iff", ".blend", ".json", ".txt", ".flags", ".inc", ".lev"}
@@ -138,6 +140,10 @@ def source_dependencies(root: Path = ROOT) -> list[Path]:
                 raise FileNotFoundError(f"{path.relative_to(root)} names {value!r}, which is not under "
                                         f"{TEXTURES} or beside the module")
             result.add(found)
+    for name in DATA_FILES:
+        data = root / name
+        if (root / GENERATOR).is_file() and data.is_file():
+            result.add(data)
     return sorted(result)
 
 

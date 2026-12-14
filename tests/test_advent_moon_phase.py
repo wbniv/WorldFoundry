@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 
-path = Path(__file__).resolve().parents[1] / 'wflevels/advent_24_buildings/moon_phase.py'
+path = Path(__file__).resolve().parents[1] / 'wflevels/clock_common/moon_phase.py'
 spec = importlib.util.spec_from_file_location('advent_moon_phase', path)
 moon = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(moon)

@@ -13,7 +13,7 @@ Everything is a pure function of three inputs, no state:
     options  the clock's settings (OPTIONS below; all-zero is the default)
 
 The device's clock is read as Thai time (plan Q7: "device time everywhere, as if Thai"), so the
-UTC offset (WALL_UTC_OFFSET) is not used.
+UTC offset (WALL_UTC_OFFSET) is used for the lunar phase; the sun and tide retain their Bangkok clock convention.
 
 Slow things (the tide, the sun, the moon and the look of the light) are evaluated once per whole
 second, from floor(sod); fast things (waves, bobbing, birds, hands, camera) every frame.
@@ -288,21 +288,28 @@ GLINTS = [(-30.0 + 13.0 * i, 26.0 + (i * 17) % 50, 0.29 * i, 0.4 + 0.1 * (i % 4)
 PARK = (0.0, SUN_Y, -40.0)                          # a hidden disc waits here, inside the room
 ROOM = (-360.0, -80.0, -60.0, 360.0, 140.0, 240.0)    # one room holds everything, the sky included
 
+# Shared lunar model, in clock_common.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'clock_common'))
+import moon_phase as lunar
+
 # Visibility mailboxes (global cells the director writes; 1 shows the actor)
 VIS = {"sun": 700, "moon": 701, "birds": 702, "boats": 703, "gauge": 704, "numerals_thai": 705, "numerals_roman": 706,
        "arrow_up": 707, "arrow_dn": 708, "panel": 709}
 KRATHONG_MAX = 70     # Will 2026-11-26: "cap the count at about 70" (cast1 at night: 24.58 FPS at 100, 30 FPS breaks near 75-80)
 VIS.update({f"krathong_{i}": 1100 + i for i in range(KRATHONG_MAX)})
 VIS.update({f"paper_lantern_{i}": 1200 + i for i in range(PAPER_LANTERN_MAX)})
+VIS.update({f'moon_{i:02}': 940 + i for i in range(lunar.MOON_PHASE_COUNT)})
+VIS['moon_glow'] = 978
 # Settings (plan D13, Q9): the TideHarbourSettings object's fields (wfsource/source/oas/tideharboursettings.oas,
 # with the clocks' shared clocksettings.inc). The director copies each field into its cell every frame with
 # property@; 0, a field's first choice, is the default.
 SETTINGS_ACTOR = "TideHarbourSettings"
 FIELD_LABELS = {"drift": "Camera drift", "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
                 "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count",
-                "paper_lanterns": "Paper lanterns", "paper_count": "Paper lantern count", "paper_rate": "Paper lantern rate"}
+                "paper_lanterns": "Paper lanterns", "paper_count": "Paper lantern count", "paper_rate": "Paper lantern rate",
+                "moon": "Moon", "moon_glow": "Moon glow", "night_preview": "Night preview"}
 OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696,
-                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699}
+                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699, "moon": 864, "moon_glow": 865, "night_preview": 872}
 OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "drift": ("Slow", "Off"),
     "numerals": ("Roman", "Thai", "None"),     # Roman is the default (Will, 2026-11-21, reversing Q2)
@@ -314,6 +321,9 @@ OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "paper_lanterns": ("On", "Off"),
     "paper_count": tuple(str(i) for i in range(PAPER_LANTERN_MAX + 1)),
     "paper_rate": ("Slow", "Normal", "Frequent"),
+    "moon": ("On", "Off"),
+    "moon_glow": ("On", "Off"),
+    "night_preview": ("Off", "On"),
 }
 DEFAULT_OPTIONS = {k: 0 for k in OPTIONS}
 DEFAULT_OPTIONS["krathong_count"] = 30
@@ -417,11 +427,13 @@ def camera_poses(sod: float, opt: Dict[str, int]):
 DISPLAY_16_9 = (16.0 / 9.0, 60.0)                  # (DISPLAY_ASPECT, DISPLAY_VFOV) the panel was drawn for: a 16:9 television
 
 
-def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: Tuple[float, float] = DISPLAY_16_9) -> Scene:
+def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: Tuple[float, float] = DISPLAY_16_9, utc_offset: int = 420) -> Scene:
     opt = dict(DEFAULT_OPTIONS, **(options or {}))
     sod = sod % 86400.0
     t = sod % 3600.0                                  # second of the hour: every fast motion's period divides it
     h, s = slow(day, sod)
+    if opt["night_preview"]:
+        s = sun(day, 21 * 3600.0)
     q = look_q(s.alt_deg)
     P: Dict[str, Pose] = {}
 
@@ -465,7 +477,11 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
     # the moon: a disc on an arc across the night, right to left; no claim about its phase or place
     f = moon_phase(s.ha)
     moon_on = 0.0 < f < 1.0 and s.alt_deg < -4.0
-    P["moon"] = Pose(60.0 - 120.0 * f, SUN_Y, 4.0 + 30.0 * sin_rev(0.5 * f)) if moon_on else Pose(*PARK)
+    moon_pose = Pose(60.0 - 120.0 * f, SUN_Y, 4.0 + 30.0 * sin_rev(0.5 * f)) if moon_on else Pose(*PARK)
+    for i in range(lunar.MOON_PHASE_COUNT):
+        P[f"moon_{i:02}"] = moon_pose
+    for i in range(8):
+        P[f"moon_glow_{i}"] = Pose(moon_pose.x, moon_pose.y + 1, moon_pose.z)
 
     for i, (z, period, ph, _half) in enumerate(CLOUDS):
         P[f"cloud_{i}"] = Pose(-CLOUD_SPAN / 2 + CLOUD_SPAN * frac(sod / period + ph), CLOUD_Y - 2 * i, z)
@@ -522,6 +538,11 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
                VIS["numerals_thai"]: int(opt["numerals"] == 1), VIS["numerals_roman"]: int(opt["numerals"] == 0),
                VIS["arrow_up"]: int(reading.rise and opt["panel"] == 0), VIS["arrow_dn"]: int(not reading.rise and opt["panel"] == 0),
                VIS["panel"]: int(opt["panel"] == 0)}
+    phase = lunar.phase(day, int(sod // 3600), int(sod // 60) % 60, 0, utc_offset)
+    index = lunar.phase_index(phase)
+    visible.update({VIS[f"moon_{i:02}"]: int(moon_on and opt["moon"] == 0 and i == index and i != 0)
+                    for i in range(lunar.MOON_PHASE_COUNT)})
+    visible[VIS["moon_glow"]] = int(moon_on and opt["moon"] == 0 and opt["moon_glow"] == 0 and index != 0)
     visible.update({VIS[f"krathong_{i}"]: 0 for i in range(KRATHONG_MAX)})
     visible.update({VIS[f"paper_lantern_{i}"]: int(s.alt_deg < 0.0 and opt["paper_lanterns"] == 0
                                                    and i < opt["paper_count"])

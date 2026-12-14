@@ -17,8 +17,10 @@ from pathlib import Path
 from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'clock_common'))
 import layout as L  # noqa: E402
 import moon_forth  # noqa: E402
+import moon_geometry  # noqa: E402
 
 # scratch cells
 T0, T1, T2, T3, T4, T5, T6, T7, T8, T9 = range(L.C_TMP0, L.C_TMP0 + 10)
@@ -344,7 +346,7 @@ def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     ]
     steps.append('SKY_GLOW_VISIBLE av@ if')
     for ring in range(L.SKY_GLOW_RINGS):
-        alpha = .32 * (1 - ring / L.SKY_GLOW_RINGS) ** 2
+        alpha = moon_geometry.glow_alpha(ring, L.SKY_GLOW_RINGS)
         steps.append(f"MOON_ILLUMINATION moon@ SKY_AMOUNT av@ * {lit(alpha)} * "
                      f"INDEXOF_MATERIAL_OPACITY {ix[f'NightMoonGlow{ring}']} write-actor-mailbox")
     steps.append('then')

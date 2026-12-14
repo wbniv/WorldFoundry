@@ -159,6 +159,10 @@ def check_scene(e: Engine, spec: str, options: dict | None, names: list[str] | N
     sc = tl.scene(day, sod, options)
     worst = {"pos": (0.0, ""), "rot": (0.0, ""), "scale": (0.0, "")}
     names = names or list(sc.poses)
+    # Only the selected lunar phase actor is posed; the other 31 stay hidden.
+    phase = tl.lunar.phase(day, int(sod // 3600), int(sod // 60) % 60, 0, 420)
+    selected_moon = f"moon_{tl.lunar.phase_index(phase):02}"
+    names = [name for name in names if not (name.startswith('moon_') and name[5:].isdigit()) or name == selected_moon]
     # The bridge broadcasts a watch's first value in one write; a batch of hundreds of mailboxes loses its tail.
     for g in range(0, len(names), 10):
         group = names[g:g + 10]
@@ -189,7 +193,7 @@ def check_scene(e: Engine, spec: str, options: dict | None, names: list[str] | N
     if answered != len(tl.FIELD_LABELS):
         failures.append(f"{spec} {options or ''}: property@ answered {answered} of {len(tl.FIELD_LABELS)} TideHarbourSettings fields")
     for name, cell in tl.OPTION_CELLS.items():
-        want = (options or {}).get(name, 0)
+        want = (options or {}).get(name, tl.DEFAULT_OPTIONS[name])
         if got[(ix["Player"], cell)] != want:
             failures.append(f"{spec} {options or ''} setting {name} (cell {cell}): engine {got[(ix['Player'], cell)]} wanted {want}")
     tide = got[(ix["Player"], TIDE_CELL)]

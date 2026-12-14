@@ -21,6 +21,7 @@ import timeline as tl
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "clock_common"))
 from clock_mesh import Mesh, face_normal  # noqa: E402
 import panel_parts  # noqa: E402
+import moon_geometry  # noqa: E402
 
 RGB = Tuple[float, float, float]
 NONE: RGB = (0.0, 0.0, 0.0)
@@ -62,6 +63,7 @@ MATERIALS: Dict[str, Tuple[str, RGB, RGB, float]] = {
     "hand": ("fixed", (0.08, 0.07, 0.06), NONE, 0.0),
     "second": ("fixed", (0.75, 0.10, 0.08), NONE, 0.0),
     "moon": ("fixed", (0.93, 0.95, 1.00), NONE, 0.0),
+    "moon_glow": ("fixed", (1.00, 0.91, 0.69), NONE, 0.0),
     "bird": ("fixed", (0.10, 0.10, 0.12), NONE, 0.0),
     "krathong_leaf": ("fixed", (0.18, 0.40, 0.08), NONE, 0.0),
     "krathong_flower": ("fixed", (0.95, 0.47, 0.12), NONE, 0.0),
@@ -368,7 +370,19 @@ def all_meshes() -> Dict[str, Mesh]:
     for name in ("hand_h", "hand_m", "hand_s"):
         out[name] = hand_mesh(name)
     out["sun"] = disc_mesh("sun", 4.2, "sun")
-    out["moon"] = disc_mesh("moon", 2.8, "moon")
+    for i in range(tl.lunar.MOON_PHASE_COUNT):
+        name = f"moon_{i:02}"
+        mesh = Mesh(name)
+        for polygon in moon_geometry.moon_strips(i):
+            mesh.face([(2.8*x, 0.0, 2.8*z) for x, z in polygon], "moon")
+        if not mesh.faces:  # new moon: invisible, but the exporter needs a mesh
+            mesh.face([(0, 0, 0), (.001, 0, 0), (0, 0, .001)], "moon")
+        out[name] = mesh
+    for ring in range(moon_geometry.MOON_GLOW_RINGS):
+        mesh = Mesh(f"moon_glow_{ring}")
+        for polygon in moon_geometry.glow_ring(ring):
+            mesh.face([(2.8*x, 0, 2.8*z) for x, z in polygon], "moon_glow")
+        out[mesh.name] = mesh
     for i, (_z, _p, _ph, half) in enumerate(tl.CLOUDS):
         out[f"cloud_{i}"] = cloud_mesh(i, half)
     for i in range(len(tl.BIRDS)):
@@ -387,7 +401,11 @@ def all_meshes() -> Dict[str, Mesh]:
 
 # Which visibility group each moving actor belongs to (timeline.VIS); the rest are always shown
 def visibility_group(name: str) -> str | None:
-    if name in ("sun", "moon"):
+    if name == "sun":
+        return name
+    if name.startswith("moon_glow_"):
+        return "moon_glow"
+    if name.startswith("moon_"):
         return name
     if name.startswith("bird_"):
         return "birds"

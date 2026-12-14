@@ -25,7 +25,10 @@ ENTRYPOINTS = {
 }
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
 EXTERNAL = {"PIL", "addon_utils", "bmesh", "bpy", "bpy_extras", "mathutils", "numpy", "wf_blender", "wf_core"}
-SHARED = {"clock_mesh": "wflevels/clock_common/clock_mesh.py",
+SHARED = {"moon_phase": "wflevels/clock_common/moon_phase.py",
+          "moon_geometry": "wflevels/clock_common/moon_geometry.py",
+          "moon_forth": "wflevels/clock_common/moon_forth.py",
+          "clock_mesh": "wflevels/clock_common/clock_mesh.py",
           "clockexpr": "wflevels/clock_common/clockexpr.py",
           "sky_dome": "wflevels/clock_common/sky_dome.py"}
 CROSS_LEVEL = {"cuckoo_village": {
