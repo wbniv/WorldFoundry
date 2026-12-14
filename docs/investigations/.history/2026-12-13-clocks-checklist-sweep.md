@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/282e6d62d) | Refresh Clocks release sweep and related evidence docs |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/f322af967) | Verify Clocks loading transition and refresh title art |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/50e9a2e8f) | Fix Tide Harbour river panel number layout |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/053f88e7f) | Fix Tide Harbour night scene and Clocks loading presentation |
@@ -10,6 +11,10 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8fb5a4087) | Sweep Clocks checklist and fix saved FPS setting |
 
 <!--history-meta v1
+282e6d62d	author	Will Norris
+282e6d62d	added	32
+282e6d62d	deleted	19
+282e6d62d	files	1
 f322af967	author	Will Norris
 f322af967	added	2
 f322af967	deleted	2
