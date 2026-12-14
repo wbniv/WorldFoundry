@@ -115,3 +115,7 @@ Do not call the deployment enforced until its bypass checks pass.
 ## Game performance reporting
 
 For video-game performance, lead with frames per second over time. When timing is needed, express it in scanline equivalents, use the word “scanlines” (not “lines”), state the reference display refresh rate and scanline count, and distinguish normalized equivalents from measured physical scanout.
+
+Gameplay screenshots may show an FPS counter, including screenshots used for
+internal review or in-game title art. Will wants the counter removed when an image
+is intended for external publication, such as a magazine or website.

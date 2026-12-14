@@ -1,0 +1,42 @@
+[
+  {
+    "seq": 1,
+    "kind": "launch",
+    "state": "applied",
+    "created": 1797214400.332789,
+    "expires": 1797214430.332789,
+    "result": {
+      "app": "clocks",
+      "component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+      "activity": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+      "launch_state": "COLD",
+      "total_time_ms": 499,
+      "warning": null,
+      "in_front": true,
+      "outcome": "launched",
+      "evidence": "launch-0001.json",
+      "latency": {
+        "queued_to_picked_up": 0.03,
+        "run_seconds": 1.886,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "finish",
+    "state": "applied",
+    "created": 1797214412.1866748,
+    "expires": 1797214442.1866748,
+    "result": {
+      "finish": "requested",
+      "latency": {
+        "queued_to_picked_up": 0.024,
+        "run_seconds": 0.0,
+        "recording": true,
+        "phases": {}
+      }
+    }
+  }
+]

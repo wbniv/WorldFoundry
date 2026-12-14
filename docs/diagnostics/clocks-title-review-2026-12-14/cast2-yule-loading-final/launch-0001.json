@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "seq": 1,
+  "app": "clocks",
+  "package": "org.worldfoundry.game.clocks",
+  "request": {
+    "app": "clocks",
+    "activity": "org.worldfoundry.screensaver.ClocksActivity",
+    "extras": {
+      "org.worldfoundry.screensaver.LEVEL": "iceland_cuckoo_village"
+    }
+  },
+  "started_at": 1797214400.3631809,
+  "outcome": "launched",
+  "resolve": {
+    "command": [
+      "cmd",
+      "package",
+      "resolve-activity",
+      "--brief",
+      "-n",
+      "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+    ],
+    "output_tail": "priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false\norg.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity\n",
+    "component": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity"
+  },
+  "am_start": {
+    "status": "ok",
+    "launch_state": "COLD",
+    "activity": "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+    "total_time_ms": 499,
+    "wait_time_ms": 509,
+    "command": [
+      "am",
+      "start",
+      "-W",
+      "-n",
+      "org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity",
+      "--es",
+      "org.worldfoundry.screensaver.LEVEL",
+      "iceland_cuckoo_village"
+    ],
+    "output_tail": "Starting: Intent { cmp=org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity\nTotalTime: 499\nWaitTime: 509\nComplete\n"
+  },
+  "foreground_after": [
+    "    topResumedActivity=ActivityRecord{5a97546 u0 org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity t5889}",
+    "    Resumed: ActivityRecord{5a97546 u0 org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity t5889}"
+  ],
+  "in_front": true,
+  "finished_at": 1797214402.2487504
+}

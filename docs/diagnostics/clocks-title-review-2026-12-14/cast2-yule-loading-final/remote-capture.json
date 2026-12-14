@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "job": "J-a322ea3c27f7",
+  "capture": {
+    "scid": "45ae220c",
+    "server": "/data/local/tmp/wf-J-a322ea3c27f7-scrcpy-server.jar",
+    "log": "/data/local/tmp/wf-J-a322ea3c27f7-scrcpy.log",
+    "endpoint": "192.168.4.27:41033",
+    "device_boot_id": "74110826-1558-4ec0-a3cf-a2d1509b8771",
+    "duration": 45,
+    "max_size": 1920,
+    "max_fps": 30,
+    "bit_rate": 8000000,
+    "low_latency": false,
+    "video_codec_options": "i-frame-interval:int=2"
+  },
+  "stream": {
+    "segments": [
+      {
+        "file": "segment-001.mp4",
+        "width": 1920,
+        "height": 1072,
+        "frames": 282,
+        "keyframes": 3,
+        "first_pts_us": 847351952644,
+        "last_pts_us": 847366065795,
+        "duration_us": 14113378,
+        "bytes": 15148968,
+        "sha256": "c997812bcbb6296353a7ffffd224bc6bc6d2190652130f6d2002c6109bf77128",
+        "closed_by": "end",
+        "generation": 1
+      }
+    ],
+    "generations": 1,
+    "packets": 282,
+    "frames": 282,
+    "recorded_seconds": 14.113,
+    "dropped_before_keyframe": 0,
+    "gaps_over_250ms": [
+      {
+        "after_pts_us": 847353824448,
+        "gap_us": 984295
+      }
+    ],
+    "lost_tail_bytes": 0,
+    "rebuilt_from_spool": false,
+    "last_frame_hold_us": 227,
+    "last_frame_hold_basis": "host-elapsed-since-last-packet",
+    "host_arrivals": {
+      "file": "packet-arrivals.bin",
+      "records": 282,
+      "truncated": false,
+      "clock": "host-clock-monotonic-us",
+      "stopped_host_monotonic_us": 1407560652860
+    },
+    "stopped_reason": "finished",
+    "codec": "h264",
+    "spool_bytes": 15148548,
+    "sessions": [
+      {
+        "width": 1920,
+        "height": 1072,
+        "at_seconds": 0.263
+      }
+    ],
+    "wall_seconds": 14.613,
+    "packets_seconds": 14.035
+  },
+  "frames": {
+    "host_arrival_clock": "host-clock-monotonic-us",
+    "host_arrival_frames": 282,
+    "host_arrival_mismatches": 0,
+    "host_arrival_records": 282,
+    "frames": 282,
+    "sessions": 1,
+    "incomplete_tail_bytes": 0,
+    "frames_without_session": 0,
+    "nonmonotonic_frames": [],
+    "nonmonotonic_count": 0,
+    "mapped_segment_samples": 282,
+    "unmapped_frames": 0,
+    "invalid_segment_mappings": 0,
+    "clock_mapping": "unavailable",
+    "unobserved_frames": "unknown",
+    "physical_presentation": "unverified",
+    "framing_complete": true
+  },
+  "readiness": {
+    "basis": "decoded-startup-frame",
+    "observed": true,
+    "decoded": true
+  },
+  "input_timeline": "interactive-timeline.json",
+  "clocks": {
+    "video_pts": {
+      "domain": "device-clock-monotonic",
+      "units": "us",
+      "source": "scrcpy packet PTS (encoder presentationTimeUs, no origin removed); encoder repeats carry synthetic times"
+    },
+    "device_input": {
+      "domain": "device-clock-monotonic",
+      "units": "ms",
+      "source": "SystemClock.uptimeMillis() in the Home helper, truncated"
+    },
+    "device_anchor": {
+      "domain": "device-clock-monotonic and device-clock-boottime",
+      "units": "ns",
+      "source": "System.nanoTime() and elapsedRealtimeNanos() around each timed Home tap"
+    },
+    "host_arrival": {
+      "domain": "host-clock-monotonic-us",
+      "units": "us",
+      "source": "host time when the receive call that completed the packet began (frames.jsonl)"
+    },
+    "host_input": {
+      "domain": "host-clock-monotonic-us",
+      "units": "us",
+      "source": "host time around writing the Home request and when its ACCEPT was read"
+    },
+    "video_clock_mapping": "unavailable"
+  },
+  "coverage_end": {
+    "complete": true,
+    "estimated_frames_held": 0,
+    "held_estimate_basis": "packet arrival matched to the PTS of a later frame (p05-p95 spread)",
+    "fit_spread_us": 127581,
+    "last_emitted_pts_us": 847366065795,
+    "last_packet_to_stop_us": 393,
+    "last_frame_age_at_stop_us": {
+      "at_least": 19698,
+      "basis": "fitted-offset",
+      "note": "the fitted offset includes transit, so the true age is at least this"
+    }
+  },
+  "coverage_gaps": {
+    "rule": "Each emitted frame shows what the mirrored display held at its PTS. A screen shown for at least the gap between the two emitted frames around it is in the recording; a shorter one may be missing. Nothing after the last emitted frame is observed (see coverage_end).",
+    "emitted_frames": 282,
+    "first_emitted_pts_us": 847351952644,
+    "last_emitted_pts_us": 847366065795,
+    "repeat_interval_steps": 14,
+    "repeat_interval_us": 100000,
+    "max_gap_us": 984295,
+    "gaps_over_us": {
+      "100000": 2,
+      "250000": 1,
+      "500000": 1
+    },
+    "largest_gaps": [
+      {
+        "after_frame": 35,
+        "before_frame": 36,
+        "from_pts_us": 847353824448,
+        "to_pts_us": 847354808743,
+        "gap_us": 984295
+      },
+      {
+        "after_frame": 1,
+        "before_frame": 2,
+        "from_pts_us": 847351952644,
+        "to_pts_us": 847352055988,
+        "gap_us": 103344
+      },
+      {
+        "after_frame": 25,
+        "before_frame": 26,
+        "from_pts_us": 847352824448,
+        "to_pts_us": 847352924448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 26,
+        "before_frame": 27,
+        "from_pts_us": 847352924448,
+        "to_pts_us": 847353024448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 27,
+        "before_frame": 28,
+        "from_pts_us": 847353024448,
+        "to_pts_us": 847353124448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 28,
+        "before_frame": 29,
+        "from_pts_us": 847353124448,
+        "to_pts_us": 847353224448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 29,
+        "before_frame": 30,
+        "from_pts_us": 847353224448,
+        "to_pts_us": 847353324448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 30,
+        "before_frame": 31,
+        "from_pts_us": 847353324448,
+        "to_pts_us": 847353424448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 31,
+        "before_frame": 32,
+        "from_pts_us": 847353424448,
+        "to_pts_us": 847353524448,
+        "gap_us": 100000
+      },
+      {
+        "after_frame": 32,
+        "before_frame": 33,
+        "from_pts_us": 847353524448,
+        "to_pts_us": 847353624448,
+        "gap_us": 100000
+      }
+    ],
+    "session_breaks": 0,
+    "after_last_frame": "unobserved",
+    "unobserved_frames": "unknown",
+    "frame_dropper_interval_us": 33333,
+    "frame_dropper_note": "the encoder input keeps at most one composition per interval, so while the screen changes continuously no gap is shorter than about this"
+  },
+  "timing": {
+    "status": "unavailable",
+    "reason": "input/video clock mapping unvalidated"
+  },
+  "error": null,
+  "observer_cleanup_error": null,
+  "cleanup": {
+    "server": {
+      "server_exit": "own",
+      "server_exit_seconds": 1.78
+    },
+    "forward_removed": [
+      "tcp:36439"
+    ]
+  }
+}
