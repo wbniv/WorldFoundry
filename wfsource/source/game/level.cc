@@ -10,6 +10,7 @@
 #include "../../../engine/runtime_diagnostics_form.hpp"
 #include "runtime_profile.hp"
 #include "wallclock.hp"
+#include "loading_events.h"
 #include "bitmap_presenter.hp"
 #include <algorithm>
 #include <cstdio>
@@ -862,7 +863,10 @@ Level::Level
 	_editableCommonPages.resize(size_t(_levelData->objectCount));
 	_editableCommonBlocks = new CommonBlock*[size_t(_levelData->objectCount)]();
 	initModels();
+	wfloading::progress(WFLoadingStage::LevelData, 1, 1);
+	wfloading::progress(WFLoadingStage::PermanentAssets, 0, 1);
 	_theAssetManager->LoadPermanents();
+	wfloading::progress(WFLoadingStage::PermanentAssets, 1, 1);
 
 	DBSTREAM1( cflow << "Level::Level: read in objects" << std::endl; )
 	DBSTREAM1( cprogress << "Reading objects" << std::endl; )
@@ -884,6 +888,9 @@ Level::Level
 	_numTemplateObjects = _levelData->objectCount;
 
 	// Find and collect all template objects
+	const std::uint64_t actorTotal = _levelData->objectCount > 1
+		? std::uint64_t(_levelData->objectCount - 1) : 1;
+	wfloading::progress(WFLoadingStage::Actors, 0, actorTotal);
 	for ( index = 1; index < _levelData->objectCount; ++index )
 	{
 		DBSTREAM2( cdebug << "New Actor: index " << index << ", Level data = " << ( void * )_levelData << ", objArray[" << index << "] = " << objArray[index] << std::endl; )
@@ -1001,9 +1008,15 @@ Level::Level
 			startupData.commonBlock = _editableCommonBlocks[size_t(index)];
 
 		constructObject( startupData, index );
+		// Keep JNI/UI posts bounded even for levels with thousands of actors.
+		if (index == _levelData->objectCount - 1 ||
+		    std::uint64_t(index) % std::max<std::uint64_t>(1, actorTotal / 50) == 0)
+			wfloading::progress(WFLoadingStage::Actors, index, actorTotal);
 
 		DBSTREAM2( cdebug << "Level::Level: Done" << std::endl; )
 	}
+	if (_levelData->objectCount <= 1)
+		wfloading::progress(WFLoadingStage::Actors, 1, 1);
 	for(const std::string& rejected:wfprops::launchOverrides().apply(_runtimeProperties))
 		std::fprintf(stderr,"PROPERTIES launch-override rejected: %s\n",rejected.c_str());
 	std::string renderSettingError;
@@ -1024,10 +1037,12 @@ Level::Level
 	if ( !_camera )
 		DBSTREAM1( cwarn << "Warning: No camera in level" << std::endl; )
 
+	wfloading::progress(WFLoadingStage::Finalize, 0, 3);
 	_theLevelRooms->InitRooms(_levelData->roomCount,_levelData,checkList, _actors, _roomCallbacks,GetMemory(),GetLevelOAD());
 	_theActiveRooms = new (HALLmalloc) ActiveRooms(HALLmalloc,*_theAssetManager,*_theLevelRooms);
    assert(ValidPtr(_theActiveRooms));
 	_theActiveRooms->Construct(_levelData->roomCount);
+	wfloading::progress(WFLoadingStage::Finalize, 1, 3);
 //	DBSTREAM1( cstats << "midi header = " << _levelOad->MidiMusicVabHeader << std::endl; )
 
 	DBSTREAM1( cprogress << "Done loading level data" << std::endl; )
@@ -1052,6 +1067,7 @@ Level::Level
          ++iter;
       }
    }
+	wfloading::progress(WFLoadingStage::Finalize, 2, 3);
 
 	DBSTREAM1( cprogress << "common block stuff" << std::endl; )
 	DBSTREAM1( cflow << "Level::level: common block stuff" << std::endl; )
@@ -1095,6 +1111,7 @@ Level::Level
 	JoltOptimizeBroadPhase();
 #endif
 	ReportLevelLoadStats(*_theLevelRooms);
+	wfloading::progress(WFLoadingStage::Finalize, 3, 3);
 }
 
 //==============================================================================
@@ -1661,6 +1678,18 @@ Level::RenderScene()
 	_theActiveRooms->Validate();
 	ActiveRoomsIterConst roomIter(_theActiveRooms->GetIter());
 	const Room* currentRenderRoom = _theActiveRooms->GetActiveRoom(0);
+	const bool firstFrame = wfloading::state().active && wfloading::state().ready;
+	std::uint64_t renderTotal = 0, renderDone = 0;
+	if (firstFrame) {
+		ActiveRoomsIterConst countRooms(_theActiveRooms->GetIter());
+		while (!countRooms.Empty()) {
+			if (!_renderCurrentRoomOnly || &(*countRooms) == currentRenderRoom) {
+				BaseObjectIteratorWrapper actors = (*countRooms).ListIter(ROOM_OBJECT_LIST_RENDER);
+				while (!actors.Empty()) { ++renderTotal; ++actors; }
+			}
+			++countRooms;
+		}
+	}
 	while(!roomIter.Empty())
 	{
 		if (_renderCurrentRoomOnly && &(*roomIter) != currentRenderRoom) {
@@ -1743,6 +1772,13 @@ Level::RenderScene()
 #else
 				if(!bitmapLabel) _camera->Render(*actor,LevelClock());
 #endif
+			}
+			if (firstFrame && renderTotal) {
+				++renderDone;
+				if (renderDone == renderTotal ||
+				    renderDone % std::max<std::uint64_t>(1, renderTotal / 30) == 0)
+					wfloading::progress(WFLoadingStage::FirstFrame,
+					    250 + 650 * renderDone / renderTotal, 1000);
 			}
 			++poIter;
 	 	}

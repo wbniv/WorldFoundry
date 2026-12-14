@@ -59,10 +59,14 @@ void loadingStarted(void* p, int level, std::uint64_t generation) {
     b->env->CallVoidMethod(b->player, b->start, jint(level), jlong(generation));
     clearLoadingException(b->env);
 }
-void loadingProgress(void* p, std::uint64_t generation, std::uint64_t done, std::uint64_t total) {
+void loadingProgress(void* p, std::uint64_t generation, WFLoadingStage stage, std::uint64_t done, std::uint64_t total) {
     auto* b = static_cast<LoadingBridge*>(p);
-    __android_log_print(ANDROID_LOG_INFO, "wf_dream", "loading: progress generation=%llu assets=%llu/%llu", static_cast<unsigned long long>(generation), static_cast<unsigned long long>(done), static_cast<unsigned long long>(total));
-    b->env->CallVoidMethod(b->player, b->progress, jlong(generation), jfloat(total ? double(done)/total : -1));
+    if ((stage != WFLoadingStage::Actors && stage != WFLoadingStage::FirstFrame)
+            || done == 0 || done >= total
+            || (stage == WFLoadingStage::FirstFrame &&
+                (done == 200 || done == 250 || done == 900)))
+        __android_log_print(ANDROID_LOG_INFO, "wf_dream", "loading: progress generation=%llu stage=%d done=%llu total=%llu", static_cast<unsigned long long>(generation), int(stage), static_cast<unsigned long long>(done), static_cast<unsigned long long>(total));
+    b->env->CallVoidMethod(b->player, b->progress, jlong(generation), jint(stage), jlong(done), jlong(total));
     clearLoadingException(b->env);
 }
 void loadingPresented(void* p, std::uint64_t generation) {
@@ -745,7 +749,7 @@ Java_org_worldfoundry_screensaver_TankPlayer_nativeRun(
         }
         jclass playerClass = env->GetObjectClass(player);
         LoadingBridge loading{env, player, env->GetMethodID(playerClass, "loadingStarted", "(IJ)V"),
-            env->GetMethodID(playerClass, "loadingProgress", "(JF)V"),
+            env->GetMethodID(playerClass, "loadingProgress", "(JIJJ)V"),
             env->GetMethodID(playerClass, "loadingFinished", "(J)V"),
             env->GetMethodID(playerClass, "loadingCancelled", "(J)V"),
             env->GetMethodID(playerClass, "loadingFailed", "(J)V")};

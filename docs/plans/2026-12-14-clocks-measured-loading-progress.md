@@ -1,6 +1,6 @@
 # Measured loading progress for Clocks
 
-**Status:** proposed, 2026-12-14. This document requests engine changes; it authorizes none by itself.
+**Status:** implementation in progress, 2026-12-14. Will explicitly authorized the engine work after reviewing this plan. The staged engine/host path builds and has two coordinated cast1 Yule Lads’ Cove traces and one tablet trace; see the [implementation evidence](../diagnostics/clocks-loading-progress-2026-12-14/README.md). Visual recording and broader roster timing remain open.
 
 ## Problem and evidence
 
@@ -40,7 +40,7 @@ The indicator represents completed work, not a promise of seconds remaining. Sta
 | `wfsource/source/game/loading_events.h` | Replace the ambiguous asset-only progress callback with a stage identifier plus `done` and `total`, scoped to the existing generation. Define stages for level data, permanent assets, actor construction, room/reset startup, render prewarm, and first presentation. Preserve cancellation and successful-swap semantics. | The host can distinguish completed work from unknown work and discard events from a replaced level. This is an unreleased API; update callers cleanly rather than adding a legacy shim. |
 | `wfsource/source/game/level.cc` | Emit stage boundaries after level data is parsed and before/after permanent assets. Count the authored actor construction loop (including its total) and emit bounded updates as actors finish. Mark room initialization and reset completion separately; include the one-time startup script in the latter stage. | Most of Yule Lads’ Cove’s presently unreported interval occurs after permanent assets. Actor count supplies genuine intermediate progress; stage boundaries expose any long non-actor work. |
 | `wfsource/source/asset/assslot.cc` and `wfsource/source/asset/assets.cc` | Keep the existing completed/total asset count, tagged as permanent assets. Replace the final `0/0` event with an explicit stage completion. Instrument the whole-PERM read if profiling shows a material gap before the first asset event. | `0/0` currently erases the bar. A named completion can lead directly into actor construction. |
-| `wfsource/source/game/game.cc` and the render backends | Report scene-ready and any program prewarm boundary; complete only on the existing successful first-frame swap. A failed swap, cancellation, or next load must never complete the old generation. | The bar must agree with what the viewer can actually see. |
+| `wfsource/source/game/game.cc` and `level.cc` first-frame render path | Report prewarm and first-frame boundaries, and advance within the render actor pass. Complete only on the existing successful first-frame swap. A failed swap, cancellation, or next load must never complete the old generation. | The first cast1 trace found another 277 ms between scene-ready and presentation; that interval needs measured progress too. |
 | macOS and iOS host hook initializers | Adapt their current `WFLoadingHooks` users to the new event signature. | Keep the engine event contract buildable on every backend it already serves. |
 
 Emit events on the engine thread as today. Throttle actor updates by changed visible progress or about one display frame so a level with many actors does not flood JNI or slow loading. Keep stage IDs stable and small; no asset or actor names need to cross the bridge.
@@ -72,6 +72,17 @@ Choose stage weights from measured time shares across the roster, with per-level
 4. Record the loading overlays on a device. Confirm that Yule’s indicator advances after the asset stage, its stage label matches the engine event, it never shows 100% before the first frame, and it clears only after a successful presentation. Check a rotation or cancellation and at least one other styled indicator.
 5. Measure launch-to-first-frame time before and after. Instrumentation and UI posting must not materially lengthen loading; investigate any regression above ordinary run variation.
 
-## Decision needed before implementation
+### Implementation check, 2026-12-14
 
-This plan proposes changes to World Foundry engine code in `loading_events.h`, `level.cc`, `assslot.cc`, `assets.cc` if needed, `game.cc`, and the affected host backends. The repository's engine-change rule requires Will’s explicit permission before those edits. Android host changes can be implemented with the same work once that engine contract is approved.
+| Check | Result |
+|---|---|
+| Engine event and Android loading-state tests | **Pass:** `task test-loading-events` and `task test-screensaver-loading-state`. The cast1 log proves that the real Yule level-load path emits the ordered stages. Dedicated actor-count, zero-actor, and interrupted-load integration cases remain to be added. |
+| Android package | **Pass:** `assembleClocksRelease` built `arm64-v8a` and `armeabi-v7a`; the bundle, 19-level roster, and 21 artwork/catalog entries passed the APK verifier. The tested final APK is SHA-256 `4ecace37f18e16e70eee4d89b8e245d0254a7949c5766eaacb34d0d5a89730e4`. |
+| Yule Lads’ Cove on cast1 | **Pass for event delivery and presentation:** jobs J‑821eba32a808 and J‑e3d10ce6a590 completed, rendered the level, and restored device state. [Stage timing](../diagnostics/clocks-loading-progress-2026-12-14/README.md) shows that first-frame work is a major part of the wait, so the implementation added measured render-pass progress instead of stopping at scene-ready. |
+| Yule Lads’ Cove on tablet | **Pass for event delivery and presentation:** J‑c436ac1b12be completed with the final APK, rendered Yule, and restored tablet test settings. Its [273 ms load trace](../diagnostics/clocks-loading-progress-2026-12-14/README.md) shows the same ordered stages. |
+| Visual bar recording and roster timing | **Open:** all three `check` screenshots were taken after loading. Tablet J‑eb1cd1a74229 and phone J‑1bbf1abfeaa9 recordings began after Yule was visible; the phone relaunch was delivered to its running activity, so neither shows bar motion. A second phone recording, J‑4ccc44e585ea, launched with a `LEVEL` extra, which bypasses the chooser; it cannot trigger another level load by touching the scene. A normal chooser recording, J‑6eb9f92124bf, was cancelled before grant because coordinator maintenance paused grants. Record a level change through the normal chooser, then measure a light level and the rest of the roster to assess stage weights. Cast2 remains in personal use. |
+| Load-time regression and Apple hosts | **Open:** the two cast1 runs used different intermediate/final APKs and were not a controlled timing pair. The macOS and iOS hook callers were updated for the new stage signature, but their native builds have not run in this Linux workspace. |
+
+## Authorization
+
+Will replied “implement” after reviewing the plan on 2026-12-14, authorizing its engine and host changes. The implementation touches `loading_events.h`, `level.cc`, `assslot.cc`, `game.cc`, the Android bridge and view, and the affected Apple host hook users. The existing whole-PERM read in `assets.cc` did not need a code change.

@@ -133,14 +133,21 @@ void LoadingStart(void*, int index, std::uint64_t generation)
     long holdMs = hold ? std::strtol(hold, nullptr, 10) : 0;
     if (holdMs > 0 && holdMs <= 5000) usleep((useconds_t)holdMs * 1000);
 }
-void LoadingProgress(void*, std::uint64_t generation, std::uint64_t done, std::uint64_t total)
+void LoadingProgress(void*, std::uint64_t generation, WFLoadingStage stage, std::uint64_t done, std::uint64_t total)
 {
     if (!g_loadingOverlay || generation != g_loadingGeneration) return;
+    static const double base[] = {0, .01, .39, .44, .61, .62};
+    static const double weight[] = {.01, .38, .05, .17, .01, .37};
+    static const char* label[] = {"Reading level", "Loading assets", "Building scene", "Starting scene", "Preparing display", "Drawing first frame"};
+    const int index = int(stage);
+    if (index < 0 || index >= 6) return;
+    const double ratio = total ? double(done) / total : 0.;
+    const double fraction = base[index] + weight[index] * (ratio < 1. ? ratio : 1.);
     [CATransaction begin]; [CATransaction setDisableActions:YES];
-    g_loadingLabel.string = total ? [NSString stringWithFormat:g_loadingFlags[0] ? @"CLOUDGATE GOMPA · Loading assets %llu%%" : @"Loading assets %llu%%", (unsigned long long)(100 * done / total)] : (g_loadingFlags[0] ? @"CLOUDGATE GOMPA · Loading…" : @"Loading…");
-    if (total && g_loadingFlags[0]) {
-        for (int i = 0; i < 20; ++i) g_loadingFlags[i].opacity = i < int(20 * done / total) ? 1 : .3;
-    } else if (total) g_loadingProgress.frame = CGRectMake(24, 30, MAX(0, g_loadingOverlay.bounds.size.width - 48) * (double)done / total, 4);
+    g_loadingLabel.string = [NSString stringWithFormat:g_loadingFlags[0] ? @"CLOUDGATE GOMPA · %s…" : @"%s…", label[index]];
+    if (g_loadingFlags[0]) {
+        for (int i = 0; i < 20; ++i) g_loadingFlags[i].opacity = i < int(20 * fraction) ? 1 : .3;
+    } else g_loadingProgress.frame = CGRectMake(24, 30, MAX(0, g_loadingOverlay.bounds.size.width - 48) * fraction, 4);
     [CATransaction commit]; [CATransaction flush];
 }
 void LoadingEnd(void*, std::uint64_t generation)

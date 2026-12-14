@@ -232,7 +232,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
                 if (index < 0 || index >= catalog.size()) return;
                 String id = catalog.ids().get(index);
                 gompaLoading = new GompaLoadingView(view.getContext(), id, catalog.label(id));
-                gompaLoading.setProgress(-1);
+                gompaLoading.setStage(LoadingProgress.LEVEL_DATA, 0, 1);
                 contentView.addView(gompaLoading, new FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
             } catch (IOException | IllegalStateException error) {
@@ -242,11 +242,11 @@ final class TankPlayer implements SurfaceHolder.Callback {
         });
     }
 
-    void loadingProgress(final long generation, final float progress) {
+    void loadingProgress(final long generation, final int stage, final long done, final long total) {
         final long epoch = loadingEpoch;
         view.post(() -> {
             if (started && epoch == loadingEpoch && loadingGeneration.accepts(generation) && gompaLoading != null)
-                gompaLoading.setProgress(progress);
+                gompaLoading.setStage(stage, done, total);
         });
     }
 

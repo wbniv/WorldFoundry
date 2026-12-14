@@ -152,17 +152,24 @@ static void WFLoadingStart(void*, int index, std::uint64_t generation)
     long holdMs = hold ? std::strtol(hold, nullptr, 10) : 0;
     if (holdMs > 0 && holdMs <= 5000) usleep((useconds_t)holdMs * 1000);
 }
-static void WFLoadingProgress(void*, std::uint64_t generation, std::uint64_t done, std::uint64_t total)
+static void WFLoadingProgress(void*, std::uint64_t generation, WFLoadingStage stage, std::uint64_t done, std::uint64_t total)
 {
+    static const double base[] = {0, .01, .39, .44, .61, .62};
+    static const double weight[] = {.01, .38, .05, .17, .01, .37};
+    static const char* label[] = {"Reading level", "Loading assets", "Building scene", "Starting scene", "Preparing display", "Drawing first frame"};
+    const int index = int(stage);
+    if (index < 0 || index >= 6) return;
+    const double ratio = total ? double(done) / total : 0.;
+    const float fraction = float(base[index] + weight[index] * (ratio < 1. ? ratio : 1.));
     dispatch_async(dispatch_get_main_queue(), ^{
         if (generation != sLoadingGeneration || !sLoadingOverlay) return;
-        sLoadingProgress.hidden = total == 0 || sLoadingFlags != nil;
-        if (total && sLoadingFlags) {
-            NSUInteger filled = (NSUInteger)(20 * done / total);
+        sLoadingProgress.hidden = sLoadingFlags != nil;
+        if (sLoadingFlags) {
+            NSUInteger filled = (NSUInteger)(20 * fraction);
             NSUInteger i = 0; for (UIView* flag in sLoadingFlags.arrangedSubviews) flag.alpha = i++ < filled ? 1 : .3;
         }
-        if (total) { sLoadingProgress.progress = (float)((double)done / total); sLoadingLabel.text = [NSString stringWithFormat:sLoadingIsGompa ? @"CLOUDGATE GOMPA · Loading assets %llu%%" : @"Loading assets %llu%%", (unsigned long long)(100 * done / total)]; }
-        else sLoadingLabel.text = sLoadingIsGompa ? @"CLOUDGATE GOMPA · Loading…" : @"Loading…";
+        sLoadingProgress.progress = fraction;
+        sLoadingLabel.text = [NSString stringWithFormat:sLoadingIsGompa ? @"CLOUDGATE GOMPA · %s…" : @"%s…", label[index]];
     });
 }
 static void WFLoadingEnd(void*, std::uint64_t generation)

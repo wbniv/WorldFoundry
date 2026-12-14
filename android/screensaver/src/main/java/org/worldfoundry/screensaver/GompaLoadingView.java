@@ -38,7 +38,7 @@ final class GompaLoadingView extends View {
     private final LoadingIndicator.Style indicator;
     private final long animationStart = SystemClock.uptimeMillis();
     private final LoadingProgress progressState = new LoadingProgress();
-    private float progress = -1;
+    private float progress;
     private boolean complete;
     private boolean failed;
     private long firstDrawMillis;
@@ -81,18 +81,17 @@ final class GompaLoadingView extends View {
         setContentDescription(title + " loading");
     }
 
-    /** A negative value means the current phase has no measurable total. */
-    void setProgress(float value) {
+    void setStage(int stage, long done, long total) {
         complete = false;
-        progress = progressState.update(value);
-        setContentDescription(progress < 0 ? title + (progressState.preparingScene() ? " preparing scene" : " loading") :
-                title + " loading assets " + Math.round(progress * 100) + " percent");
+        progress = progressState.update(stage, done, total);
+        setContentDescription(title + " " + progressState.label());
         invalidate();
     }
 
     void setComplete() {
         complete = true;
-        progress = progressState.update(1);
+        progressState.complete();
+        progress = progressState.filled();
         setContentDescription(title + " ready");
         invalidate();
     }
@@ -141,20 +140,12 @@ final class GompaLoadingView extends View {
         paint.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
         paint.setTextSize(15 * unit);
         String label = failed ? "Could not load. Press Back or tap to exit." : complete ? "Ready" :
-                progress < 0 ? (progressState.preparingScene() ? "Preparing scene…" : "Loading level…") :
-                "Loading assets " + Math.round(progress * 100) + "%";
+                progressState.label();
         canvas.drawText(label, startX, cordY - 13 * unit, paint);
 
         if (indicator == LoadingIndicator.Style.BAR) {
             paint.setColor(Color.rgb(226, 205, 164));
-            if (progress < 0 && !failed) {
-                float travel = ((SystemClock.uptimeMillis() - animationStart) % 1800) / 1800f;
-                float span = endX - startX;
-                float movingX = startX + span * .8f * travel;
-                canvas.drawRect(movingX, cordY, movingX + span * .2f, cordY + 5 * unit, paint);
-            } else {
-                canvas.drawRect(startX, cordY, startX + (endX - startX) * progressState.filled(), cordY + 5 * unit, paint);
-            }
+            canvas.drawRect(startX, cordY, startX + (endX - startX) * progressState.filled(), cordY + 5 * unit, paint);
             return;
         }
         if (indicator == LoadingIndicator.Style.LAVA_HALO) {

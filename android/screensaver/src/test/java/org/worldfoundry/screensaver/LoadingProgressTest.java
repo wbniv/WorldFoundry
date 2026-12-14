@@ -3,23 +3,28 @@ package org.worldfoundry.screensaver;
 /** Run with javac/java; no Android or JUnit dependencies. */
 public final class LoadingProgressTest {
     private static void equal(float actual, float expected) {
-        if (actual != expected) throw new AssertionError(actual + " != " + expected);
+        if (Math.abs(actual - expected) > .00001f)
+            throw new AssertionError(actual + " != " + expected);
     }
 
     public static void main(String[] args) {
         LoadingProgress progress = new LoadingProgress();
-        equal(progress.update(-1), -1);
-        if (progress.preparingScene()) throw new AssertionError("scene preparation before assets");
-        equal(progress.update(.25f), .25f);
-        equal(progress.update(.1f), .25f);
-        equal(progress.update(Float.NaN), -1);
         equal(progress.filled(), 0);
-        if (!progress.preparingScene()) throw new AssertionError("missing scene preparation phase");
-        equal(progress.update(.2f), .2f);
-        equal(progress.update(.8f), .8f);
-        equal(progress.update(2), 1);
-        equal(progress.update(.9f), 1);
-        equal(new LoadingProgress().update(0), 0);
-        System.out.println("LoadingProgress: 12 checks passed");
+        equal(progress.update(LoadingProgress.LEVEL_DATA, 0, 1), 0);
+        equal(progress.update(LoadingProgress.LEVEL_DATA, 1, 1), .01f);
+        equal(progress.update(LoadingProgress.PERMANENT_ASSETS, 5, 10), .20f);
+        equal(progress.update(LoadingProgress.PERMANENT_ASSETS, 2, 10), .20f);
+        equal(progress.update(LoadingProgress.ACTORS, 50, 100), .415f);
+        if (!progress.label().equals("Building scene…")) throw new AssertionError(progress.label());
+        equal(progress.update(LoadingProgress.PERMANENT_ASSETS, 10, 10), .415f);
+        equal(progress.update(LoadingProgress.FINALIZE, 0, 0), .44f);
+        equal(progress.update(LoadingProgress.FINALIZE, 3, 3), .61f);
+        equal(progress.update(LoadingProgress.PREWARM, 1, 1), .62f);
+        equal(progress.update(LoadingProgress.FIRST_FRAME, 500, 1000), .805f);
+        equal(progress.update(LoadingProgress.FIRST_FRAME, 1000, 1000), .99f);
+        equal(progress.update(LoadingProgress.FIRST_FRAME, 2000, 1000), .99f);
+        progress.complete();
+        equal(progress.filled(), 1);
+        System.out.println("LoadingProgress: staged checks passed");
     }
 }

@@ -374,6 +374,7 @@ void
 WFGame::LoadLevel(_DiskFile* levelFile)
 {
     wfloading::begin(_desiredLevelNum);
+    wfloading::progress(WFLoadingStage::LevelData, 0, 1);
 #ifdef WF_LIFETIME_DIAGNOSTICS
     _lifetimeGeneration=wflifetime::beginLevel(_desiredLevelNum);
     _lifetimePreviousOwner=wflifetime::exchange(_lifetimeGeneration);
@@ -392,12 +393,14 @@ WFGame::LoadLevel(_DiskFile* levelFile)
     _curLevel = new (HALLmalloc) Level( *this, levelFile, *_viewPort, *_videoMemory, _gameMailboxes );
 	DBSTREAM3( cprogress << "new level at address " << _curLevel << ", sizeof " << sizeof(Level) << std::endl; )
 	assert( ValidPtr(_curLevel));
+	wfloading::progress(WFLoadingStage::Prewarm, 0, 1);
 	// Level-owned opt-in, read from this level's own Level Object: link the
 	// no-palette opaque program now, as part of the level transition, rather
 	// than on the level's first ordinary opaque batch during play. Without
 	// it the program is created only if such a batch is drawn.
 	if ( _curLevel->PrewarmNoPaletteProgram() )
 		RendererBackendGet().PrepareNoPaletteProgram();
+	wfloading::progress(WFLoadingStage::Prewarm, 1, 1);
 	// --frame-profile: the level construction (+ prewarm) span on the
 	// frame-window clock, for placing program creation in a device trace.
 	if ( wf_profile::enabled() )
@@ -708,6 +711,8 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 #endif
 
 	assert( ValidPtr(_curLevel ));
+	const bool firstFrame = wfloading::state().active && wfloading::state().ready;
+	if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 0, 1000);
 	_curLevel->Validate();
 	DBSTREAM2( cflow << "WFGame::update: curLevel->Update" << std::endl; )
     int optionsWidth=0,optionsHeight=0;_display->GetSurfaceSize(optionsWidth,optionsHeight);
@@ -729,13 +734,16 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 #endif
 		_curLevel->update(_deltaTime);
 	}
+	if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 200, 1000);
 	RendererBackendGet().SetMipmappingEnabled(wfglobals::mipmappingEnabled());
 	DBSTREAM2( cflow << "WFGame::update: render scene" << std::endl; )
 
 	if(_curLevel->camera() && _curLevel->camera()->ValidView())
 	{
 		_display->RenderBegin();
+		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 250, 1000);
 		_curLevel->RenderScene();
+		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 900, 1000);
 		RestApi_RenderBoxes();
         int textWidth=0,textHeight=0;_display->GetSurfaceSize(textWidth,textHeight);
         _curLevel->RenderBitmapText(textWidth,textHeight);
@@ -749,6 +757,7 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 		}
 		// Metal presents in RenderEnd; GL presents later at PageFlip.
 		wfloading::rendered();
+		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 1000, 1000);
 		_display->RenderEnd();
 	}
 #if DO_ASSERTIONS

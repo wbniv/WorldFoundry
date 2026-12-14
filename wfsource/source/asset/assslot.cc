@@ -62,7 +62,7 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 
 	// loop through all strings, loading each asset into memory, and add it to the asset map
 	DBSTREAM3( casset << "maxAsset = " << maxAsset << std::endl; )
-	if (roomIndex == AssetManager::ROOM_PERM_INDEX && maxAsset > 0) wfloading::progress(0, maxAsset);
+	if (roomIndex == AssetManager::ROOM_PERM_INDEX && maxAsset > 0) wfloading::progress(WFLoadingStage::PermanentAssets, 0, maxAsset);
 	bool compactBinaryAlpha = false;
 	for(int assetIndex=0;assetIndex < maxAsset;++assetIndex)
 	{
@@ -203,9 +203,8 @@ AssetSlot::AssetSlot(int slotIndex, int roomIndex, binistream& roomStream, int m
 			assert(ValidPtr(_assetMap));
 			_assetMap->SetAsset(assetIndex,id,memory,fileSize);
 		}
-		if (roomIndex == AssetManager::ROOM_PERM_INDEX) wfloading::progress(assetIndex + 1, maxAsset);
+		if (roomIndex == AssetManager::ROOM_PERM_INDEX) wfloading::progress(WFLoadingStage::PermanentAssets, assetIndex + 1, maxAsset);
 	}
-	if (roomIndex == AssetManager::ROOM_PERM_INDEX) wfloading::progress(0, 0);
 	DBSTREAM2( casset << "done reading assets" << std::endl; )
 	_assetMap->Validate();
 	DBSTREAM1( casset << *_assetMap << std::endl; )
