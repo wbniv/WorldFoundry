@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/7544a9e72) | Advent: VRAM-fixed build 0752d352 on the Pixel (launch verified) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/d6703efb7) | Advent: VRAM-fixed build 0752d352 deployed on cast1 (launch verified); tablet offline, Pixel left as is |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/e52060dd2) | Advent Depth haze: cast1 device check PASS with the VRAM-fixed APK (Off and On captures); devices restored |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7d652ec0b) | Advent camera plan: fixed APK build stopped at the 2 GB disk floor; devices restored; Condo is the only other app capping perm at 1024 |
@@ -22,6 +23,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/1cd93667f) | Plan: Advent camera motion, effects and user control; the switchable building yaw |
 
 <!--history-meta v1
+7544a9e72	author	Will Norris
+7544a9e72	added	2
+7544a9e72	deleted	0
+7544a9e72	files	1
+7544a9e72	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 d6703efb7	author	Will Norris
 d6703efb7	added	2
 d6703efb7	deleted	0

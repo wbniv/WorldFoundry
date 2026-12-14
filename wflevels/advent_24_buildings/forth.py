@@ -214,7 +214,9 @@ def dream_words() -> List[str]:
         f"{T6} av@ {C_PACE} av@ {lit(TF)} - - {lit(TF)} / av-fly-out 1 {T7} av@ 1 - {L.C_SWING0} + av! "
         f"then then then ;",
         f": av-dream av-tourw-dream av-wide av-cam-w av-zero {C_N} av@ 0 = if else "
-        f"{C_N} av@ {C_PACE} av@ * {lit(HE)} + {T3} av! {C_H} av@ {T3} av@ av-mod {C_MS} av@ + {T3} av@ av-mod {T4} av! {T4} av@ {C_PACE} av@ / floor {T5} av! "
+        f"{C_N} av@ {C_PACE} av@ * {lit(HE)} + {T3} av! {C_H} av@ {T3} av@ av-mod {C_MS} av@ + "
+        f"{L.C_CT} av@ {C_MS} av@ - 1800 + 3600 av-mod 1800 - + "
+        f"{T3} av@ av-mod {T4} av! {T4} av@ {C_PACE} av@ / floor {T5} av! "
         f"{T5} av@ {C_N} av@ < if av-dream-slot else 1 {C_N} av@ av-fill then then ;",
     ]
 
@@ -264,7 +266,9 @@ def app_words() -> List[str]:
     return [
         f": av-edges INDEXOF_HARDWARE_JOYSTICK1_RAW av@ {RAW} av! {edges} {RAW} av@ {L.C_PREV} av! ;",
         f": av-logic {logic} ;",
-        f": av-app av-edges {timer} {C_DT} av@ + {L.C_TIMER} av! av-steer av-tourw-app av-logic {frame} ;",
+        f": av-app av-edges {timer} {phase} {PH.PH_IN} = {phase} {PH.PH_OUT} = | "
+        f"if {L.C_SDT} av@ else {C_DT} av@ then + {L.C_TIMER} av! "
+        f"av-steer av-tourw-app av-logic {frame} ;",
     ]
 
 

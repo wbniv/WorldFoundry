@@ -1,5 +1,7 @@
 # Advent 24 Buildings: camera motion that shows the buildings are solid, and a way to steer it
 
+**Tablet return-flight report, 2026‑12‑14:** Will saw a jerk in the automatic sequence. Dream's flight and door schedule sampled wall time directly, while the wide camera used a smoothed clock. The automatic sequence now uses the smoothed clock, maintaining the clock-anchored schedule while filtering frame-to-frame variation; interactive flights use smoothed frame time. Will watched the tablet and reported that it looked better, then approved the smooth version as the sole behavior. The precise cause of the original jerk remains unverified.
+
 **TODO:** "Advent camera: motion, effects and user control" (T4), in [`TODO.md`](../../TODO.md). Parent plans: [Advent 24 Buildings](2026-12-01-advent-24-buildings.md), [building detail](2026-12-03-advent-building-detail.md).
 
 **Will, 2026‑12‑03:** "now that we have true 3d buildings, we should do more camera motion/effects to actually show that off!!!" and "and/or a way for user to control the camera?" Also, about the yaw of the buildings (the building-detail plan asked whether it should be switchable): "why not?"

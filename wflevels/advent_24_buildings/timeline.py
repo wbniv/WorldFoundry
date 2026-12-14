@@ -163,7 +163,8 @@ def dream(day: int, sod: float, still: bool = False, mode: int = L.CAM_TOUR, cam
     if n == 0:
         return _finish(f, 0, False)
     cycle = n * L.PACE + L.HOLD_END
-    p = math.fmod(sod, cycle)
+    offset = ((cam - sod % 3600 + 1800) % 3600 - 1800) if cam is not None else 0
+    p = (sod + offset) % cycle
     k = int(p // L.PACE)                     # the slot: door k + 1 is revealed in it
     if k >= n:                               # the final hold: everything eligible open
         for d in range(1, n + 1):
@@ -282,7 +283,8 @@ class App:
         self.prev = raw
         self.clock.update(sod, dt)
         self._steer(raw, dt, sod)
-        self.timer = f32(self.timer + f32(dt))
+        step = self.clock.sdt if self.phase in (L.PH_IN, L.PH_OUT) else dt
+        self.timer = f32(self.timer + f32(step))
         if self.phase == L.PH_WIDE or self.phase == L.PH_SHAKE:
             if self.phase == L.PH_SHAKE and self.timer >= L.T_SHAKE:
                 self.phase = L.PH_WIDE
