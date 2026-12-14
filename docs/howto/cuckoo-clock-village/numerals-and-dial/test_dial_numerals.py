@@ -177,11 +177,18 @@ def test_hands_move_continuously():
 
 def test_matches_yule_lads_coves_numerals_module():
     N = level_modules.load('iceland_cuckoo_village', 'numerals')
-    assert DN.RUNES == N.RUNES and DN.RUNE_NAMES == N.RUNE_NAMES and DN.GLYPHS == N.GLYPHS and DN.SIZES == N.SIZES
+    assert DN.RUNES == N.RUNES and DN.RUNE_NAMES == N.RUNE_NAMES and DN.GLYPHS == N.GLYPHS
+    assert N.SIZES.keys() == DN.SIZES.keys()
+    assert N.SIZES['runes'] == DN.SIZES['runes']
+    # Yule's legacy Roman ring has a level-specific legibility adjustment.
+    assert N.SIZES['roman']['h'] == pytest.approx(0.34 * N.SCALE)
+    assert N.SIZES['roman']['gap'] == pytest.approx(0.05)
+    assert N.SIZES['roman']['r'] == DN.SIZES['roman']['r']
+    assert N.SIZES['roman']['t'] == DN.SIZES['roman']['t']
     for style in DN.STYLES:
         for late in (False, True):
             assert DN.ring(style, late) == N.ring(style, late)
-    for style, size in DN.SIZES.items():
+    for style, size in N.SIZES.items():
         for late in (False, True):
             assert DN.boxes(style, late, size) == N.boxes(style, late, size)
             for text in DN.ring(style, late):

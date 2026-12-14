@@ -9,7 +9,7 @@ The files a village plan or build copies or imports for its clock dial. The stan
 | [example-dial.png](example-dial.png) | The example's picture (stand-in colours, not art). |
 | [test_dial_numerals.py](test_dial_numerals.py) | The tests: labels (Roman I–XII, no 24-hour Roman), strokes inside their boxes, fit and the Roman I–XII size, one-cell Roman ring cells, the ring switch, `require_cue` (labels or a lit face alone fail, the aperture passes; Arabic under both values of `ARABIC_24H_IS_A_CUE`), the aperture's and a lit face's ambiguity, continuous hands; the legacy 24-hour Roman shim, as legacy; and that the module rebuilds Yule Lads' Cove's labels, strokes, boxes, ring cells, hands and seven-segment digits, the German village's 24-hour labels, Roman ring and reversed dial and hands, the Yule Lads' Cove plan's pixel heights, and (when the font is present) Marigold Plaza's composited dial byte for byte. |
 
-On 2026‑12‑14 the Yule comparison test fails: the level overrides the legacy Roman size and gap for legibility, so its `SIZES` no longer equals the shared module's. The other 22 tests pass locally. Update that comparison as part of the Roman migration; the module's fixed-hour check does not judge sky or window cues.
+The Yule comparison test uses the level-specific legacy Roman size and gap, which were adjusted for legibility. All 23 tests passed locally on 2026‑12‑14. The module's fixed-hour check does not judge sky or window cues.
 
 **Using them.** From a village's generator, `layout_data.py` or texture script:
 

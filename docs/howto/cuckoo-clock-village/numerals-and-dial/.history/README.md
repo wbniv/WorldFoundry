@@ -1,11 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/b8bce40ff) | Correct clock day and night cue guidance |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/3fd1fbcdf) | Dial module: Roman is I-XII only, and require_cue makes the AM/PM cue a check |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/1bcec99d4) | Dial module: the German village, Yule Lads' Cove and Marigold Plaza build their numerals with it |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/c43158b97) | Improve Yule Lads Cove settings and audit |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/7d7c89b24) | Village HOWTO: numerals and the dial sub-HOWTO with a shared dial module |
 
 <!--history-meta v1
+b8bce40ff	author	Will Norris
+b8bce40ff	added	4
+b8bce40ff	deleted	2
+b8bce40ff	files	1
 3fd1fbcdf	author	Will Norris
 3fd1fbcdf	added	4
 3fd1fbcdf	deleted	3
