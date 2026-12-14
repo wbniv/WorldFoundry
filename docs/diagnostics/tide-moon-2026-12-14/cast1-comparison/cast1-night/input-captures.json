@@ -1,0 +1,134 @@
+{
+  "score_sha256": "f5ad7f3cdc89183d190f42a53948d0a276f17adb90c2cdb212b15a92e53f0730",
+  "host_start_wall": 1797240571.8622558,
+  "host_start_monotonic": 878.235876718,
+  "captures": [
+    {
+      "label": "camera-off",
+      "planned_ms": 26000,
+      "started": 1797240599.3444293,
+      "ended": 1797240601.1059632,
+      "file": "input-frame-001.png",
+      "bytes": 57286,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "panel-off",
+      "planned_ms": 63000,
+      "started": 1797240636.3445241,
+      "ended": 1797240637.7456846,
+      "file": "input-frame-002.png",
+      "bytes": 78929,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "setup-night",
+      "planned_ms": 85000,
+      "started": 1797240658.3444173,
+      "ended": 1797240659.7149732,
+      "file": "input-frame-003.png",
+      "bytes": 76097,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "baseline",
+      "planned_ms": 95000,
+      "started": 1797240668.3444195,
+      "ended": 1797240669.9444711,
+      "file": "input-frame-004.png",
+      "bytes": 34508,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "moon-off-setting",
+      "planned_ms": 164000,
+      "started": 1797240737.3444226,
+      "ended": 1797240738.7141569,
+      "file": "input-frame-005.png",
+      "bytes": 34137,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "moon-off",
+      "planned_ms": 173000,
+      "started": 1797240746.344445,
+      "ended": 1797240747.7745101,
+      "file": "input-frame-006.png",
+      "bytes": 83258,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "glow-off-setting",
+      "planned_ms": 248000,
+      "started": 1797240821.344427,
+      "ended": 1797240822.962886,
+      "file": "input-frame-007.png",
+      "bytes": 42388,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "glow-off",
+      "planned_ms": 257000,
+      "started": 1797240830.3445117,
+      "ended": 1797240831.7553077,
+      "file": "input-frame-008.png",
+      "bytes": 83258,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "glow-on-setting",
+      "planned_ms": 327000,
+      "started": 1797240900.3444655,
+      "ended": 1797240901.729534,
+      "file": "input-frame-009.png",
+      "bytes": 38351,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "baseline-repeat",
+      "planned_ms": 336000,
+      "started": 1797240909.3445282,
+      "ended": 1797240910.7470613,
+      "file": "input-frame-010.png",
+      "bytes": 83258,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "camera-restored",
+      "planned_ms": 383000,
+      "started": 1797240956.3710775,
+      "ended": 1797240957.9191642,
+      "file": "input-frame-011.png",
+      "bytes": 41077,
+      "schedule_lateness_ms": 27
+    },
+    {
+      "label": "panel-restored",
+      "planned_ms": 401000,
+      "started": 1797240974.3444815,
+      "ended": 1797240975.7604375,
+      "file": "input-frame-012.png",
+      "bytes": 40520,
+      "schedule_lateness_ms": 0
+    },
+    {
+      "label": "restore-settings",
+      "planned_ms": 425000,
+      "started": 1797240998.3479445,
+      "ended": 1797240999.9372053,
+      "file": "input-frame-013.png",
+      "bytes": 41956,
+      "schedule_lateness_ms": 4
+    },
+    {
+      "label": "restored",
+      "planned_ms": 434000,
+      "started": 1797241007.3455002,
+      "ended": 1797241008.8644567,
+      "file": "input-frame-014.png",
+      "bytes": 83258,
+      "schedule_lateness_ms": 1
+    }
+  ],
+  "result": "completed"
+}

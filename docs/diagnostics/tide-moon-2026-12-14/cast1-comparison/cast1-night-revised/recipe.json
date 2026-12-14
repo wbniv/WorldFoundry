@@ -1,0 +1,912 @@
+{
+  "input_script": [
+    {
+      "at": 2,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 4,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 15,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 23,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 26,
+      "capture": "camera-off"
+    },
+    {
+      "at": 30,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 33,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 36,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 51,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 52,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 53,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 60,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 63,
+      "capture": "panel-off"
+    },
+    {
+      "at": 67,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 68,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 69,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 70,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 71,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 72,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 73,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 74,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 75,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 82,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 85,
+      "capture": "setup-night"
+    },
+    {
+      "at": 90,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 95,
+      "capture": "baseline"
+    },
+    {
+      "at": 135,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 140,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 141,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 142,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 143,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 144,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 145,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 146,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 147,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 148,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 149,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 150,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 151,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 152,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 155,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 158,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 161,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 162,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 163,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 164,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 165,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 166,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 167,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 168,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 169,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 170,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 173,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 176,
+      "capture": "moon-off-setting"
+    },
+    {
+      "at": 180,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 185,
+      "capture": "moon-off"
+    },
+    {
+      "at": 225,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 230,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 231,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 232,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 233,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 234,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 235,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 236,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 237,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 238,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 239,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 240,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 241,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 242,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 245,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 248,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 251,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 252,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 253,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 254,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 255,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 256,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 257,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 258,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 259,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 260,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 263,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 266,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 269,
+      "key": "DPAD_RIGHT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 272,
+      "capture": "glow-off-setting"
+    },
+    {
+      "at": 276,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 281,
+      "capture": "glow-off"
+    },
+    {
+      "at": 321,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 326,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 327,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 328,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 329,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 330,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 331,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 332,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 333,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 334,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 335,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 336,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 337,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 338,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 341,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 344,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 347,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 348,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 349,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 350,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 351,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 352,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 353,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 354,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 355,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 356,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 357,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 360,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 363,
+      "capture": "glow-on-setting"
+    },
+    {
+      "at": 367,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 372,
+      "capture": "baseline-repeat"
+    },
+    {
+      "at": 412,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 1500
+    },
+    {
+      "at": 417,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 419,
+      "capture": "camera-restored"
+    },
+    {
+      "at": 422,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 423,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 424,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 425,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 426,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 427,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 428,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 429,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 430,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 431,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 432,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 433,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 434,
+      "key": "DPAD_UP",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 437,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 440,
+      "key": "DPAD_CENTER",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 443,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 444,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 445,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 446,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 449,
+      "capture": "panel-restored"
+    },
+    {
+      "at": 453,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 454,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 455,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 456,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 457,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 458,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 459,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 460,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 464,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 467,
+      "key": "DPAD_DOWN",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 470,
+      "key": "DPAD_LEFT",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 473,
+      "capture": "restore-settings"
+    },
+    {
+      "at": 477,
+      "key": "BACK",
+      "action": "hold",
+      "ms": 150
+    },
+    {
+      "at": 482,
+      "capture": "restored"
+    }
+  ]
+}
