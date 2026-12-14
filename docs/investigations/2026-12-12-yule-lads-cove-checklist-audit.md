@@ -41,7 +41,23 @@ check or prove every extreme value over a complete smoke or wind cycle. The
 collects the smoke setting comparisons; the full-resolution frames and
 reproduction scripts are in the [evidence folder](../diagnostics/yule-effects-pc-2026-12-14/README.md).
 
-**Subsequent sky update:** Version 1.5.10 brings the Yule sky layers closer together. The lines described in the historical results below disappeared in sampled PC views and fixed-view Cast1 stills. Sampled Cast1 video showed no prominent flicker, though its low frame rate limits that check; see the [evidence](../diagnostics/yule-sky-seam-2026-12-14/README.md).
+**Sky regression, 2026-12-14:** The closer layer spacing in version 1.5.10
+looked clean in sampled PC and Cast1 stills, but a Lenovo tablet at Dawn showed
+severe interference across the sky. An early wider-spacing 1.5.11 candidate also
+showed interference in the tablet's [still-camera frame](../diagnostics/input-frame-J-f970af97d810-019.png).
+Neither spacing is accepted. The 1.5.10 full bundle was installed on Cast1,
+Cast2, the Pixel and the tablet; that candidate was installed for tablet
+testing only. Returning to the original spacing removed the dense interference
+in a [tablet Dawn/Still view](../diagnostics/input-frame-J-89b99355bbe4-005.png),
+but the original faint seam remains. Replacement batch B‑6a33188349b4 installed
+on all four devices; launcher verification was complete on two when the install
+watch ended, and Cast2's continuation was held for personal use. See the
+[sky evidence](../diagnostics/yule-sky-seam-2026-12-14/README.md).
+
+A later transparent-base candidate showed no obvious stripes in sampled tablet
+Dawn and Dusk views, or a Cast1 Dawn still. Its tablet recording and tests are
+described in the evidence; Cast1 lost connectivity during cleanup, and the
+candidate still needs broader device verification before deployment.
 
 ## Confirmed gaps
 

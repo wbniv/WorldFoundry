@@ -200,11 +200,11 @@ static meshes, and simplify the basalt columns (about 1 100 triangles).
 ### Sky crossfade seams
 
 During the dawn and dusk crossfades (05:30–06:30, 17:30–18:30), faint lines followed the translucent dome's triangle
-edges. Version 1.5.10 places Yule's day and warm layers at scales 0.9999 and 0.9998. At 720p on the PC, the visible
-line disappears in held and sampled Journey views; wider separation made it more pronounced. [Comparison and
-transition clips](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md). Cast1 stills and sampled video at a
-fixed view also show no prominent seams; the low-rate recording does not rule out flicker. Other levels retain the
-shared builder's existing spacing.
+edges. Version 1.5.10 placed Yule's day and warm layers at scales 0.9999 and 0.9998. This removed the visible line in
+sampled PC and Cast1 views but produced severe interference on a Lenovo tablet. A 0.999/0.998 candidate also failed
+on the tablet. A new 1.5.11 candidate makes the night base translucent and places all three layers at the same scale,
+so the existing renderer does not write their depths. The original spacing remains the deployed fallback while this
+candidate is verified. [Comparison and device evidence](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md).
 
 ## Remaining work
 

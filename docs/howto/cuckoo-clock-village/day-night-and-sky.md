@@ -62,7 +62,7 @@ flowchart LR
     Wa --> M
 ```
 
-**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three descending scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
+**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None, transparent_base=False)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. With `transparent_base=True`, the night material uses opacity 0.999 and the scales may be equal. This is being tested for Yule; retain the defaults elsewhere until verified. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
 
 | Village | radius | centre_z | height | horizon_v | Panorama |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ With the shared recipe, a Dawn and a Dusk option give the same picture ([above](
 ## Pitfalls
 
 - **Three stacked full-screen domes drawn all the time** cost Lantern Bridge 6 to 7 fps on cast1 (the Dutch director's comment); draw only the layers a moment needs.
-- **Faint triangle-edge lines** can show through translucent layers during crossfades. Yule Lads' Cove uses `(1.0, 0.9999, 0.9998)` to bring the layers closer; this removed the visible lines in sampled PC views. Test for depth flicker on each target GPU before adopting close spacing elsewhere. Lantern Bridge retains the original spacing and has not been retested with this adjustment.
+- **Faint triangle-edge lines** can show through translucent layers during crossfades. Close spacing removed lines in sampled PC views but produced severe interference on a Lenovo tablet. Yule is testing equal-sized layers with a translucent night base; see the [comparison and device evidence](../diagnostics/yule-sky-seam-2026-12-14/README.md). Test each target GPU before adopting it elsewhere. Lantern Bridge retains the original spacing.
 - **A dome too small** for the Journey: a camera outside the twilight layer sees through it. Check every route point.
 - **Unlit windows that darken at night**: give them a prelit material.
 - **A separately painted dusk that does not match** the day panorama's skyline dissolves rather than relights.
@@ -135,3 +135,7 @@ With the shared recipe, a Dawn and a Dusk option give the same picture ([above](
 ---
 
 Provenance: the HOWTO's "World and light", "Day and night recipe" and "Building a skydome"; the German day-night plan (`docs/plans/2026-11-24-german-cuckoo-village-day-night.md`) and the German village's `daynight.py`; the shared builder `wflevels/clock_common/sky_dome.py` and its users (the Dutch village's `generate.py`, `director.py` and `capture.py`, Yule Lads' Cove's `generate.py`, `paint_sky.py`, `layout.py`, `timeline.py` and README, Lantern Bridge's and Cloudgate Gompa's `generate.py`, `layout.py` and `timeline.py`, the Advent level's generator and `forth.py`); the sky sections of the Cloudgate Gompa plan (`docs/plans/2026-12-02-himalayan-monastery-cuckoo-village.md`) and the Yule Lads' Cove plan (`docs/plans/2026-12-02-icelandic-cuckoo-village.md`); the engine's `mailbox.inc`.
+
+## Moon phase and glow
+
+For the reusable lunar calculation, phase meshes and phase-scaled halo, see [Moon phase and glow](moon-phase-and-glow.md).

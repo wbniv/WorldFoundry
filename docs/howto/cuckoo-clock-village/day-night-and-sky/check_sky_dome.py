@@ -71,4 +71,8 @@ with tempfile.TemporaryDirectory() as td:
             pass
         else:
             raise AssertionError(f'accepted invalid layer scales: {invalid}')
+    sky_dome.build(ROOT, here, 'source.tga', 'CheckTransparent', (7, 8, 9), 37, 3.5, 26, .62,
+                   layer_scales=(1, 1, 1), transparent_base=True)
+    assert bpy.data.objects['CheckTransparentNight'].data.materials[0]['wf_opacity'] == .999
+    assert all(bpy.data.objects['CheckTransparent' + kind].scale.x == 1 for kind in ('Night', 'Day', 'Warm'))
 print('sky_dome copies agree')
