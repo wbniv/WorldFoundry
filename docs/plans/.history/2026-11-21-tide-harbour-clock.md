@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/50e9a2e8f) | Fix Tide Harbour river panel number layout |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/053f88e7f) | Fix Tide Harbour night scene and Clocks loading presentation |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/ca8010f74) | Add nighttime paper lanterns to Tide Harbour |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
@@ -34,6 +35,10 @@
 | [2026-11-21](https://github.com/wbniv/WorldFoundry/commit/77614a8ce) | Tide Harbour plan: the second 3D clock, and the clocks bundle that holds it |
 
 <!--history-meta v1
+50e9a2e8f	author	Will Norris
+50e9a2e8f	added	1
+50e9a2e8f	deleted	1
+50e9a2e8f	files	1
 053f88e7f	author	Will Norris
 053f88e7f	added	2
 053f88e7f	deleted	0

@@ -1,9 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/ca8010f74) | Add nighttime paper lanterns to Tide Harbour |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a733ac187) | Dial standard: readable 24-hour Arabic digits count as the AM/PM cue (Will's decision) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/1fd3a3f28) | Audit every level for an AM/PM cue: investigation and five TODO items |
 
 <!--history-meta v1
+ca8010f74	author	Will Norris
+ca8010f74	added	2
+ca8010f74	deleted	0
+ca8010f74	files	1
 a733ac187	author	Will Norris
 a733ac187	added	1
 a733ac187	deleted	1
