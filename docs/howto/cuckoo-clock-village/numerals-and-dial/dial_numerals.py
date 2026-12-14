@@ -22,14 +22,6 @@ dial cue (or accepts readable Arabic digits); it does not assess a sky-led scene
     DN.label_fit('roman', DN.LABEL_SIZES['roman'], tick_r=2.43, boss_r=0.1)   # None when every label fits
     DN.require_cue('runes', DN.aperture)  # raises unless the cue tells 10:08 from 22:08 and switches at 06 and 18
 
-Legacy (the block at the end of this file). Yule Lads' Cove's current level ships a 24-hour Roman ring (XXIV for
-00, XIII ... XXIII) as Numerals value 1, named 'roman'. Its numerals.py re-exports this module's `STYLES`, `SIZES`,
-`roman`, `label`, `ring`, `boxes` and `fit` by those names, and its scene, timeline, director, capture and tests key
-the 24-hour Roman ring on the string 'roman' (actor names, cells 289 and 290, the radio text "Runes|Roman|Arabic").
-Renaming that style would change the level, which another session is revising, so the shim is the old functions
-under their old names, keeping 'roman' as `LEGACY_ROMAN_24` there and only there; the public functions above use
-new names. The shim is removed when Yule Lads' Cove moves to I-XII (TODO.md, "Dial standard"). Its sky is an accepted cue.
-
     python3 dial_numerals.py              prints every style's rings and the rune table
 """
 from __future__ import annotations
@@ -39,8 +31,7 @@ import math
 # --- labels -------------------------------------------------------------------------------------------------------
 
 # The style names, in the order of a Numerals radio field (Yule Lads' Cove's values 0, 1, 2, Runes the default; a test
-# there pins the order). In the public functions 'roman' is I-XII; in the legacy shim at the end it is Yule Lads'
-# Cove's 24-hour ring.
+# there pins the order). Roman is I-XII.
 STYLES = ('runes', 'roman', 'arabic')
 ONE_RING = ('roman',)                    # styles with one ring, the same all day; the rest have an early and a late
 
@@ -264,8 +255,7 @@ def tallest(style, size, tick_r, boss_r, margin=FIT_MARGIN, step=0.005):
 def ring_cells(hour, numerals, cells):
     """The visibility cells of the label rings: {cell: 0 or 1}. `cells` maps each style to its (early, late) cells,
     or to one cell for a one-ring style (Roman I-XII); `numerals` is the Numerals setting's index into STYLES. Only the
-    chosen style shows, and of a two-ring style only this half's ring. (Yule Lads' Cove's legacy 24-hour Roman passes
-    two cells for 'roman' and switches like any 24-hour style.)"""
+    chosen style shows, and of a two-ring style only this half's ring."""
     out = {}
     for k, style in enumerate(STYLES):
         if style not in cells:
@@ -280,14 +270,14 @@ def ring_cells(hour, numerals, cells):
 
 
 def aperture(hour, minute=0):
-    """The day-night aperture every dial carries: 'sun' from 06:00 to 17:59, 'moon' from 18:00 to 05:59. `minute` is
+    """An optional day-night aperture: 'sun' from 06:00 to 17:59, 'moon' from 18:00 to 05:59. `minute` is
     accepted, and ignored, so it can be passed to `require_cue` and `unambiguous` as cue(hour, minute)."""
     return 'sun' if 6 <= hour < 18 else 'moon'
 
 
 def face_lit(hour, minute=0, dusk=(17, 30), dawn=(6, 30)):
     """Whether a dial's face is lit: from the start of dusk to the end of dawn (the HOWTO's 17:30 and 06:30). Helps
-    reading at night; it is not the day/night cue."""
+    reading at night and can complement other scene cues."""
     m = hour * 60 + minute
     return m >= dusk[0] * 60 + dusk[1] or m < dawn[0] * 60 + dawn[1]
 
@@ -311,8 +301,6 @@ def require_cue(style, cue):
     minute), hour 0-23, that is `unambiguous` and switches at 06:00 and 18:00, such as `aperture`. The labels are
     not the cue: `cue=None` fails for runes and Roman I-XII, and for Arabic unless ARABIC_24H_IS_A_CUE; passing the
     24-hour ring's own switch (00:00 and 12:00) as the cue fails too. A lit face alone fails `unambiguous`."""
-    if style == LEGACY_ROMAN_24:
-        raise ValueError(f'{style}: there is no 24-hour Roman style; Roman is I-XII only')
     if style not in STYLES:
         raise ValueError(f'{style!r}: no such style')
     if cue is None:
@@ -373,53 +361,9 @@ def compose_numerals(im, labels, font_path, radius=0.58, size=0.15, ink=INK, rev
     return im, (cx, cy, r)
 
 
-# --- legacy: Yule Lads' Cove's 24-hour Roman ring --------------------------------------------------------------
-# Kept ONLY so Yule Lads' Cove's current build (which re-exports these names in its numerals.py) and its pinned
-# STYLES order keep rebuilding byte-identical. Not part of the standard: no new dial uses any name below. Removed when
-# Yule Lads' Cove moves to Roman I-XII with the day/night cue (TODO.md, "Dial standard: Roman is I-XII only, and every
-# dial carries an AM/PM cue"). In these functions the style 'roman' means LEGACY_ROMAN_24.
-
-LEGACY_ROMAN_24 = 'roman24'      # the public functions refuse it; the legacy ones below call it 'roman'
-SIZES = {'runes': RUNES_SIZE,    # Yule Lads' Cove's sizes; 'roman' is its 24-hour ring (tallest 0.32 m on 1.95 m)
-         'roman': dict(h=0.31 * SCALE, t=0.16, gap=0.10, r=1.30 * SCALE)}
-
-
-def roman(n):
-    """Legacy: 1 <= n <= 24 in additive-subtractive Roman numerals (IV, IX, XIV, XIX, XXIV)."""
-    assert 1 <= n <= 24, n
-    out = 'X' * (n // 10)
-    n %= 10
-    return out + ('IX' if n == 9 else 'V' + 'I' * (n - 5) if n >= 5 else 'IV' if n == 4 else 'I' * n)
-
-
-def label(style, hour):
-    """Legacy: the 24-hour label for hour 0-23, where 'roman' is Yule Lads' Cove's 24-hour ring (XXIV for 00, as on
-    Italian 24-hour dials); runes and Arabic as `hour_label`."""
-    assert 0 <= hour < 24, hour
-    if style == 'roman':
-        return roman(hour or 24)
-    return hour_label(style, hour)
-
-
-def ring(style, late):
-    """Legacy: the twelve labels of a 24-hour ring, dial position 0 (top) first: 00-11 (early) or 12-23 (late)."""
-    return [label(style, i + (12 if late else 0)) for i in range(12)]
-
-
-def boxes(style, late, size, reverse=False):
-    """Legacy: `label_boxes` over `ring` ('roman' the 24-hour ring)."""
-    return _ring_boxes(ring(style, late), size, reverse)
-
-
-def fit(style, size, tick_r, boss_r, margin=FIT_MARGIN):
-    """Legacy: `label_fit` over both of `ring`'s rings ('roman' the 24-hour ring)."""
-    return _rings_fit(style, [('early', ring(style, False)), ('late', ring(style, True))], size, tick_r, boss_r, margin)
-
-
 if __name__ == '__main__':
     for style in STYLES:
         print(f'{style:7s}', ' / '.join(' '.join(r) for r in rings(style)))
-    print('legacy 24-hour Roman (Yule Lads\' Cove only):', ' '.join(ring('roman', False)), '/', ' '.join(ring('roman', True)))
     print('hour  rune  name')
     for hour in range(24):
         print(f'{hour:02d}    {hour_label("runes", hour)}     {RUNE_NAMES[(hour - 1) % 24]}')

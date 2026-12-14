@@ -225,9 +225,12 @@ def world_words(ix):
     # the dial's label rings: the Numerals style's own ring for this half of the day, the other five hidden
     out.append(f'  ic-numerals {put("nu")}')
     for k, style in enumerate(N.STYLES):
-        early, late = L.DIAL_CELLS[style]
-        out.append(f'  {get("nu")} {k} = {get("hr")} 12 < & if 1 else 0 then {early} ic! '
-                   f'{get("nu")} {k} = {get("hr")} 12 >= & if 1 else 0 then {late} ic!')
+        if style == 'roman':
+            out.append(f'  {get("nu")} {k} = if 1 else 0 then {L.DIAL_CELLS[style]} ic!')
+        else:
+            early, late = L.DIAL_CELLS[style]
+            out.append(f'  {get("nu")} {k} = {get("hr")} 12 < & if 1 else 0 then {early} ic! '
+                       f'{get("nu")} {k} = {get("hr")} 12 >= & if 1 else 0 then {late} ic!')
     out[-1] += ' ;'
     return out
 

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/b8bce40ff) | Correct clock day and night cue guidance |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/112e75913) | Clear Yule Cove house entrances |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/867ca7ab2) | Refresh Yule Cove camera contact sheet |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/05f409146) | Improve touch menus and Yule Cove smoke |
@@ -24,6 +25,10 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+b8bce40ff	author	Will Norris
+b8bce40ff	added	4
+b8bce40ff	deleted	2
+b8bce40ff	files	1
 112e75913	author	Will Norris
 112e75913	added	5
 112e75913	deleted	3

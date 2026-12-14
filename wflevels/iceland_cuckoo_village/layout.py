@@ -339,9 +339,8 @@ PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD, WIND_PERIOD) + GRASS
 HOUSE_CELL0 = 200              # house i is drawn while cell 200 + i is 1 (i < Houses)
 LIT_CELL0 = 230                # its lit windows: shown, Window lights on, and after its dusk stagger
 LAMP_CELL = 280                # the lane's lamps: Window lights on, from dusk to dawn
-# the dial's label rings, per Numerals style (numerals.STYLES): the 00-11 ring (before noon) and the 12-23 ring (after),
-# one ring of one style drawn at a time (D6, Numerals). Arabic keeps the cells it shipped with.
-DIAL_CELLS = {'runes': (287, 288), 'roman': (289, 290), 'arabic': (281, 282)}
+# Roman I–XII uses one visibility cell; the 24-hour styles switch rings at noon.
+DIAL_CELLS = {'runes': (287, 288), 'roman': 289, 'arabic': (281, 282)}
 DIAL_LABEL_R, DIAL_DIGIT_H = 1.42 * DIAL_SCALE, 0.40 * DIAL_SCALE
 SKY_CELLS = (284, 285, 286)    # night, day and twilight domes: only the layers a moment needs are drawn
 LOW_SKY_CELLS = (329, 330, 331)

@@ -150,35 +150,33 @@ def test_numerals_offers_runes_roman_and_arabic_with_runes_first():
     assert [o["label"] for o in field["options"]] == ["Runes", "Roman", "Arabic"]
 
 
-def test_each_numerals_style_labels_the_24_hours_in_the_same_places():
-    """Every style: two rings of twelve, position i is hour i before noon and i + 12 after; runes are the Kylver row
-    with hour n the n-th rune and 00 the 24th; Roman has XXIV for 00; nothing repeats within a style."""
+def test_numerals_styles_use_24_hour_rings_or_one_roman_ring():
     N = level_modules.load("iceland_cuckoo_village", "numerals")
-    assert N.ring("arabic", False) == [f"{h:02d}" for h in range(12)]
-    assert N.ring("arabic", True) == [f"{h:02d}" for h in range(12, 24)]
-    assert N.ring("roman", False) == "XXIV I II III IV V VI VII VIII IX X XI".split()
-    assert N.ring("roman", True) == "XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII".split()
-    assert "".join(N.ring("runes", False) + N.ring("runes", True)) == "ᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞ"
-    for style in N.STYLES:
-        labels = N.ring(style, False) + N.ring(style, True)
+    assert N.labels("arabic", False) == [f"{h:02d}" for h in range(12)]
+    assert N.labels("arabic", True) == [f"{h:02d}" for h in range(12, 24)]
+    assert N.labels("roman", False) == N.labels("roman", True) == "XII I II III IV V VI VII VIII IX X XI".split()
+    assert "".join(N.labels("runes", False) + N.labels("runes", True)) == "ᛟᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞ"
+    for style in ("runes", "arabic"):
+        labels = N.labels(style, False) + N.labels(style, True)
         assert len(labels) == 24 == len(set(labels)), style
 
 
 def test_the_rune_and_roman_rings_are_drawn_where_the_labels_belong():
     """The scene's ring meshes: each label's strokes sit round its own dial position, inside its box, and the six
-    rings use six visibility cells."""
+    rings use five visibility cells."""
     import math
     L, N, S = level_modules.load("iceland_cuckoo_village", "layout", "numerals", "scene")
     models = S.build().models
-    cells = {name: cell for name, (_, _, cell) in models.items() if name in ("DialAM", "DialPM", "RunesAM", "RunesPM", "RomanAM", "RomanPM")}
-    assert sorted(cells.values()) == sorted(c for style in N.STYLES for c in L.DIAL_CELLS[style])
+    cells = {name: cell for name, (_, _, cell) in models.items() if name in ("DialAM", "DialPM", "RunesAM", "RunesPM", "Roman")}
+    assert sorted(cells.values()) == sorted(N.ring_cells(0, 0, L.DIAL_CELLS))
     d = L.DIAL
     for style, stem in (("runes", "Runes"), ("roman", "Roman")):
         size = N.SIZES[style]
-        for half, late in (("AM", False), ("PM", True)):
+        halves = (("", False),) if style == "roman" else (("AM", False), ("PM", True))
+        for half, late in halves:
             mesh = models[stem + half][0]
             want = []                                  # label by label, stroke by stroke, round its own position
-            for i, text in enumerate(N.ring(style, late)):
+            for i, text in enumerate(N.labels(style, late)):
                 a = math.tau * i / 12
                 cx, cz = d["x"] + size["r"] * math.sin(a), d["z"] + size["r"] * math.cos(a)
                 for (x0, z0), (x1, z1) in N.strokes(text, size["h"], size["t"], size["gap"]):

@@ -61,7 +61,7 @@ properties = [f'--property={L.SETTINGS_TYPE}.Camera motion={1 if args.still else
 if args.sky_detail is not None:
     properties.append(f'--property={L.SETTINGS_TYPE}.Sky detail={int(args.sky_detail == "reduced")}')
 width, height = (int(v) for v in args.size.split('x'))
-DIAL_RINGS = [c for style in N.STYLES for c in L.DIAL_CELLS[style]]
+DIAL_RINGS = list(N.ring_cells(0, 0, L.DIAL_CELLS))
 # what the frame must show before it is taken: the camera, every lad and prop, the puffin and the hatch
 CHECKED = (['Camera'] + [f'Lad{k + 1}' for k in range(L.N)] + [f'Prop{k + 1}' for k in range(L.N)] + ['Puffin'])
 

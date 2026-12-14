@@ -82,7 +82,7 @@ do not assume it exposes the desktop command line.
 | Camera motion | Journey / Still | Journey | the tour, or the front view held |
 | Houses | 0 to 24 | 13 | the first n house sites with their windows and smoke; the bays and the show never change |
 | Seasonal events | On / Off | On | show a shoe on the farmhouse window sill from 11 to 24 December; the lads and puffin perform all year |
-| Numerals | Runes / Roman / Arabic | Runes | the dial's 24-hour labels: the Elder Futhark row in order (hour n is the n-th rune, 00 the 24th), XXIV and I–XXIII, or 00–23 (added 2026‑12‑11) |
+| Numerals | Runes / Roman / Arabic | Runes | the dial labels: the 24-hour Elder Futhark row (hour n is the n-th rune, 00 the 24th), Roman I–XII, or Arabic 00–23 |
 | Chimney smoke | On / Off | On | smoke follows visible houses, rises and drifts from each chimney, fades, and can be switched off independently |
 | Surf foam, Waterfall streaks, Grass, Shore puffins, Sky | On / Off | On | show or hide each effect independently; Sky leaves the day/night lighting active |
 | Clockwork show | On / Off | On | pause or resume the Yule Lads, their gates and the clockwork puffin; the clock hands continue |
@@ -159,13 +159,7 @@ material so they read at night; the puffin's burrow is light so the black bird r
   them the bay openings rose from 2.6 to 3.3 m, the bays deepened from 1.3 to 1.8 m, the bank to 3.9 m and the hatch to
   1.3 × 1.2 m (centre z 4.9); the bays' arc, pitch, width and count are the plan's. The terraces behind the bank rose
   (1.8 m by y = 7.5, 4.2 m at the ridge's foot) so the houses still show over it. The turns at :16 and :19 take 1 s.
-- **Dial (HOWTO D6; Numerals, 2026‑12‑11):** one upright ring of 24-hour labels at a time, 00–11 before noon and
-  12–23 after, in the Numerals style: runes (default, cells 287 and 288), Roman (289, 290) or the seven-segment Arabic
-  digits it shipped with (281, 282), the German village's style. `numerals.py` holds the rune row, the Roman labels
-  and the stroke glyphs (flat faces, two triangles a stroke; no font), and `python3 numerals.py` prints the mapping.
-  At 720p the enlarged dial is about 116 px across: Arabic digits are roughly 11–12 px tall, runes about 16 px,
-  and Roman about 9 px. Desktop captures before and after are in the [audit](../../docs/investigations/2026-12-12-yule-lads-cove-checklist-audit.md).
-  Sixty minute ticks round the rim; the dial is prelit.
+- **Dial (HOWTO D6):** Runes (default, cells 287 and 288) and Arabic (281 and 282) switch 24-hour rings at noon. Roman I–XII is one ring all day (cell 289). The sky and nighttime windows provide the scene's day/night appearance. `numerals.py` uses the shared strokes and fit checks; the Roman ring is 0.58 m tall. [Day, night and transition captures](../../docs/diagnostics/yule-roman-i-xii-2026-12-14/README.md) show the rebuilt level. Sixty minute ticks surround the prelit face.
 - **Skydome:** `paint_sky.py` paints open Atlantic across the front, distant low flat-topped volcanic slopes over moss
   behind, broken cloud; no buildings, people, animals or text. Radius 37, height 26, centre z 3.5, horizon 0.62; the
   Journey stays within 73 % of its radius (clearance.py checks). Only the layers a moment needs are drawn (cells 284 to

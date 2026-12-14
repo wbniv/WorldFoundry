@@ -1,0 +1,250 @@
+[
+  {
+    "seq": 1,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1797249381.4955678,
+    "expires": 1797249411.4955678,
+    "result": {
+      "file": "input-frame-001.png",
+      "captured": 1797249381.8940895,
+      "bytes": 929733,
+      "latency": {
+        "queued_to_picked_up": 0.069,
+        "run_seconds": 3.651,
+        "recording": false,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "hold",
+    "state": "applied",
+    "created": 1797249400.5961092,
+    "expires": 1797249430.5961092,
+    "result": {
+      "keys": [
+        "DPAD_CENTER"
+      ],
+      "milliseconds": 1500,
+      "timeline": "step-0002-input-timeline.csv",
+      "latency": {
+        "queued_to_picked_up": 0.059,
+        "run_seconds": 6.683,
+        "recording": false,
+        "phases": {
+          "foreground": 0.689,
+          "bookkeeping": 0.092,
+          "push": 1.463,
+          "clock": 0.395,
+          "helper_start": 1.876,
+          "helper_connect": 0.067,
+          "device_run": 1.642,
+          "logcat": 0.505,
+          "logcat_bytes": 70688,
+          "attribute": 0.002
+        },
+        "helper": {
+          "mode": "persistent",
+          "request": 1,
+          "started_this_hold": true,
+          "pid": "958"
+        }
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1797249413.0607212,
+    "expires": 1797249443.0607212,
+    "result": {
+      "file": "input-frame-003.png",
+      "captured": 1797249413.3954575,
+      "bytes": 903488,
+      "latency": {
+        "queued_to_picked_up": 0.091,
+        "run_seconds": 3.125,
+        "recording": false,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "kind": "hold",
+    "state": "applied",
+    "created": 1797249431.278421,
+    "expires": 1797249461.278421,
+    "result": {
+      "keys": [
+        "DPAD_CENTER"
+      ],
+      "milliseconds": 1500,
+      "timeline": "step-0004-input-timeline.csv",
+      "latency": {
+        "queued_to_picked_up": 0.084,
+        "run_seconds": 3.227,
+        "recording": false,
+        "phases": {
+          "foreground": 0.677,
+          "bookkeeping": 0.0,
+          "push": 0.364,
+          "helper_connect": 0.008,
+          "device_run": 1.776,
+          "logcat": 0.405,
+          "logcat_bytes": 70688,
+          "attribute": 0.002
+        },
+        "helper": {
+          "mode": "persistent",
+          "request": 2,
+          "started_this_hold": false,
+          "pid": "958"
+        }
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1797249441.4573393,
+    "expires": 1797249471.4573393,
+    "result": {
+      "file": "input-frame-005.png",
+      "captured": 1797249441.8966637,
+      "bytes": 1355093,
+      "latency": {
+        "queued_to_picked_up": 0.131,
+        "run_seconds": 4.178,
+        "recording": false,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 6,
+    "kind": "hold",
+    "state": "applied",
+    "created": 1797249470.8045952,
+    "expires": 1797249500.8045952,
+    "result": {
+      "keys": [
+        "DPAD_CENTER"
+      ],
+      "milliseconds": 3500,
+      "timeline": "step-0006-input-timeline.csv",
+      "latency": {
+        "queued_to_picked_up": 0.077,
+        "run_seconds": 4.953,
+        "recording": false,
+        "phases": {
+          "foreground": 0.671,
+          "bookkeeping": 0.0,
+          "push": 0.137,
+          "helper_connect": 0.014,
+          "device_run": 3.872,
+          "logcat": 0.268,
+          "logcat_bytes": 70688,
+          "attribute": 0.002
+        },
+        "helper": {
+          "mode": "persistent",
+          "request": 3,
+          "started_this_hold": false,
+          "pid": "958"
+        }
+      }
+    }
+  },
+  {
+    "seq": 7,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1797249482.202658,
+    "expires": 1797249512.202658,
+    "result": {
+      "file": "input-frame-007.png",
+      "captured": 1797249482.6248736,
+      "bytes": 1319407,
+      "latency": {
+        "queued_to_picked_up": 0.059,
+        "run_seconds": 4.311,
+        "recording": false,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 8,
+    "kind": "hold",
+    "state": "applied",
+    "created": 1797249508.3311274,
+    "expires": 1797249538.3311274,
+    "result": {
+      "keys": [
+        "DPAD_CENTER"
+      ],
+      "milliseconds": 8000,
+      "timeline": "step-0008-input-timeline.csv",
+      "latency": {
+        "queued_to_picked_up": 0.106,
+        "run_seconds": 9.51,
+        "recording": false,
+        "phases": {
+          "foreground": 0.803,
+          "bookkeeping": 0.0,
+          "push": 0.182,
+          "helper_connect": 0.016,
+          "device_run": 8.064,
+          "logcat": 0.455,
+          "logcat_bytes": 70688,
+          "attribute": 0.003
+        },
+        "helper": {
+          "mode": "persistent",
+          "request": 4,
+          "started_this_hold": false,
+          "pid": "958"
+        }
+      }
+    }
+  },
+  {
+    "seq": 9,
+    "kind": "frame",
+    "state": "applied",
+    "created": 1797249532.9647624,
+    "expires": 1797249562.9647624,
+    "result": {
+      "file": "input-frame-009.png",
+      "captured": 1797249533.4351492,
+      "bytes": 469652,
+      "latency": {
+        "queued_to_picked_up": 0.056,
+        "run_seconds": 2.891,
+        "recording": false,
+        "phases": {}
+      }
+    }
+  },
+  {
+    "seq": 10,
+    "kind": "finish",
+    "state": "applied",
+    "created": 1797249569.0016723,
+    "expires": 1797249599.0016723,
+    "result": {
+      "finish": "requested",
+      "latency": {
+        "queued_to_picked_up": 0.045,
+        "run_seconds": 0.0,
+        "recording": false,
+        "phases": {}
+      }
+    }
+  }
+]

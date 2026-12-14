@@ -214,9 +214,10 @@ def gable(s):
                    d['z'] + L.DIAL_LABEL_R * math.cos(a), L.DIAL_DIGIT_H)
     for style, stem in (('runes', 'Runes'), ('roman', 'Roman')):
         size = N.SIZES[style]
-        for half, late in (('AM', False), ('PM', True)):
-            labels = s.mesh(stem + half, (0.0, 0.0, 0.0), L.DIAL_CELLS[style][1 if late else 0])
-            for i, text in enumerate(N.ring(style, late)):
+        halves = (('', False, L.DIAL_CELLS[style]),) if style == 'roman' else (('AM', False, L.DIAL_CELLS[style][0]), ('PM', True, L.DIAL_CELLS[style][1]))
+        for half, late, cell in halves:
+            labels = s.mesh(stem + half, (0.0, 0.0, 0.0), cell)
+            for i, text in enumerate(N.labels(style, late)):
                 a = TAU * i / 12
                 cx, cz = d['x'] + size['r'] * math.sin(a), d['z'] + size['r'] * math.cos(a)
                 for p, q in N.strokes(text, size['h'], size['t'], size['gap']):

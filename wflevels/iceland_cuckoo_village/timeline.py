@@ -342,10 +342,7 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
     cells[L.YULE_SHOE_CELL] = int(seasonal.shoes_visible(wall_day, seasonal_events))
     # the dial says which half of the day it is (HOWTO D6): the 00-11 ring before noon, the 12-23 ring after, in the
     # Numerals style only; the other two styles' rings are hidden
-    for k, style in enumerate(N.STYLES):
-        early, late = L.DIAL_CELLS[style]
-        cells[early] = 1 if numerals == k and hour < 12 else 0
-        cells[late] = 1 if numerals == k and hour >= 12 else 0
+    cells.update(N.ring_cells(hour, numerals, L.DIAL_CELLS))
 
     # the camera
     pose = camera(minute, second, still)
@@ -534,16 +531,16 @@ def selftest():
     assert L.dial_fraction() >= 0.10, L.dial_fraction()
     # Numerals: in every style and hour exactly one label ring is drawn, the style's own ring for that half of the day,
     # and the runes and Roman rings fit the dial clear of each other, the minute ticks and the boss
-    rings = [c for style in N.STYLES for c in L.DIAL_CELLS[style]]
-    assert len(set(rings)) == 6 and not set(rings) & ({L.LAMP_CELL, *L.SKY_CELLS} | set(range(L.HOUSE_CELL0, L.HOUSE_CELL0 + 24))
+    rings = list(N.ring_cells(0, 0, L.DIAL_CELLS))
+    assert len(set(rings)) == 5 and not set(rings) & ({L.LAMP_CELL, *L.SKY_CELLS} | set(range(L.HOUSE_CELL0, L.HOUSE_CELL0 + 24))
                                                       | set(range(L.LIT_CELL0, L.LIT_CELL0 + 24))), rings
     for numerals, style in enumerate(N.STYLES):
         for hour in range(24):
             cells = frame(hour, 7, 30.0, numerals=numerals)[1]
-            assert [c for c in rings if cells[c]] == [L.DIAL_CELLS[style][hour >= 12]], (style, hour)
+            assert [c for c in rings if cells[c]] == [(L.DIAL_CELLS[style] if style == 'roman' else L.DIAL_CELLS[style][hour >= 12])], (style, hour)
     assert frame(3, 0, 0.0)[1] == frame(3, 0, 0.0, numerals=0)[1], 'Runes is the default'
     for style in ('runes', 'roman'):
-        assert N.fit(style, N.SIZES[style], 0.86 * L.DIAL['r'], 0.1, N.FIT_MARGIN) is None, N.fit(style, N.SIZES[style], 0.86 * L.DIAL['r'], 0.1, N.FIT_MARGIN)
+        assert N.label_fit(style, N.SIZES[style], 0.86 * L.DIAL['r'], 0.1, N.FIT_MARGIN) is None, N.label_fit(style, N.SIZES[style], 0.86 * L.DIAL['r'], 0.1, N.FIT_MARGIN)
     # every actor stays inside the room, parked or not, at random times and all through the shows (Cloudgate pitfall)
     rng = random.Random(1225)
     samples = [(rng.randrange(24), rng.randrange(60), rng.uniform(0, 60)) for _ in range(3000)]
