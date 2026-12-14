@@ -38,7 +38,9 @@ for key, rgb in COLORS.items():
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = True
+    # The metal needs to respond to the Time of day light colours. Keep only
+    # the tiny night-lamp glow emissive; it is artwork, not a light source.
+    mat['wf_prelit'] = key == 'night_glow'
     mat['wf_double_sided'] = True
     materials[key] = mat
 
@@ -251,7 +253,26 @@ for angle in (0,math.pi/3,2*math.pi/3):
     x,z=.88*math.cos(angle),.88*math.sin(angle)
     balance.beam((-x,-z),(x,z),.055,-.04,.04,'steel')
 balance.sphere((0,0,0),.16,'ruby',segments=12,rings=6)
-actor('Balance','platform',balance,pos=(0,0,4.15))
+# The exporter triangulates quads. Keep each render object below the engine's
+# 32,000-vertex and 32,000-face limits without changing the visible geometry.
+balance_parts=[]
+part=Mesh('balance_part')
+triangle_count=0
+for face, colour in zip(balance.faces, balance.colors):
+    triangles=len(face)-2
+    if part.faces and (len(part.vertices)+len(face)>24000 or triangle_count+triangles>24000):
+        balance_parts.append(part)
+        part=Mesh('balance_part')
+        triangle_count=0
+    part.face([balance.vertices[index] for index in face], colour)
+    triangle_count+=triangles
+if part.faces:
+    balance_parts.append(part)
+balance_names=[]
+for number, part in enumerate(balance_parts, 1):
+    name='Balance' if number==1 else f'Balance{number}'
+    balance_names.append(name)
+    actor(name,'platform',part,pos=(0,0,4.15))
 bead=Mesh('bead');bead.sphere((0,0,0),.20,'bead',segments=16,rings=8)
 actor('SecondBead','platform',bead,pos=(3,0,4.15))
 
@@ -267,11 +288,25 @@ for name,length,width,colour in (('HourHand',.51,.07,'dark'),('MinuteHand',.78,.
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
 catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),str(OAS/'tourbillonsettings.oad')],text=True))
-fields={f['key']:f for f in catalog['fields']};drift=fields['Camera drift']['index']
+fields={f['key']:f for f in catalog['fields']};drift=fields['Camera drift']['index'];tod=fields['Time of day']['index']
 lines=[r'\ Triple-axis tourbillon: cage periods are 60 120 and 180 seconds.',
        ': tb-time INDEXOF_WALL_MINUTE read-mailbox 6 mod 60 * INDEXOF_WALL_SECOND read-mailbox + ;',
        ': tb-hour INDEXOF_WALL_HOUR read-mailbox 12 / INDEXOF_WALL_MINUTE read-mailbox 720 / + INDEXOF_WALL_SECOND read-mailbox 43200 / + ;',
-       ': tb-minute INDEXOF_WALL_MINUTE read-mailbox 60 / INDEXOF_WALL_SECOND read-mailbox 3600 / + ;']
+       ': tb-minute INDEXOF_WALL_MINUTE read-mailbox 60 / INDEXOF_WALL_SECOND read-mailbox 3600 / + ;',
+       f': tb-tod {idx["TourbillonSettings"]} {tod} property@ if else drop 0 then ;',
+       ': tb-vsod INDEXOF_WALL_HOUR read-mailbox 3600 * INDEXOF_WALL_MINUTE read-mailbox 60 * + INDEXOF_WALL_SECOND read-mailbox + ;',
+       ': tb-clamp 0 max 1 min ;',
+       ': tb-vday tb-tod dup 0 = if drop tb-vsod 19800 - 3600 / tb-clamp 1 tb-vsod 63000 - 3600 / tb-clamp - * else dup 2 = if drop 1 else 4 = if 0 else .5 then then then ;',
+       ': tb-vwarm tb-vday dup 1 swap - * 4 * ;',
+       ': tb-lamps tb-tod 0 = if INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | else tb-tod 4 = then ;',
+       ': tb-visual-lights',
+       f' tb-vday .90 * .10 + tb-vwarm .22 * + 3048 {idx["Sun"]} write-actor-mailbox',
+       f' tb-vday .76 * .14 + tb-vwarm .06 * + 3049 {idx["Sun"]} write-actor-mailbox',
+       f' tb-vday .50 * .25 + tb-vwarm .10 * - 3050 {idx["Sun"]} write-actor-mailbox',
+       f' tb-vday .72 * .28 + tb-vwarm .08 * + 3048 {idx["Ambient"]} write-actor-mailbox',
+       f' tb-vday .67 * .33 + tb-vwarm .03 * - 3049 {idx["Ambient"]} write-actor-mailbox',
+       f' tb-vday .55 * .45 + tb-vwarm .08 * - 3050 {idx["Ambient"]} write-actor-mailbox',
+       ' ;']
 def spline_word(component):
     def polynomial(segment):
         a,b,c,d=model.spline_coefficients(segment,component)
@@ -281,7 +316,7 @@ def spline_word(component):
     return f': tb-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} '+'then '*5+';'
 lines.extend(spline_word(i) for i in range(6))
 lines += [': tb-tick',
-       ' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | 780 write-mailbox',
+       ' tb-lamps 780 write-mailbox',
        f' tb-time 60 / INDEXOF_ROTATION_C {idx["OuterCage"]} write-actor-mailbox',
        # Euler order composes Z (outer), then Y (middle), then X (inner).
        f' tb-time 60 / INDEXOF_ROTATION_C {idx["MiddleCage"]} write-actor-mailbox',
@@ -289,14 +324,15 @@ lines += [': tb-tick',
        f' tb-time 60 / INDEXOF_ROTATION_C {idx["InnerCage"]} write-actor-mailbox',
        f' tb-time 120 / INDEXOF_ROTATION_B {idx["InnerCage"]} write-actor-mailbox',
        f' tb-time 180 / INDEXOF_ROTATION_A {idx["InnerCage"]} write-actor-mailbox',
-       f' tb-time 60 / INDEXOF_ROTATION_C {idx["Balance"]} write-actor-mailbox',
-       f' tb-time 120 / INDEXOF_ROTATION_B {idx["Balance"]} write-actor-mailbox',
-       f' tb-time 180 / INDEXOF_WALL_SECOND read-mailbox 2 / sin-rev .07 * + INDEXOF_ROTATION_A {idx["Balance"]} write-actor-mailbox',
        f' tb-time 60 / cos-rev 3 * INDEXOF_X_POS {idx["SecondBead"]} write-actor-mailbox',
        f' tb-time 60 / sin-rev 3 * INDEXOF_Y_POS {idx["SecondBead"]} write-actor-mailbox',
        f' tb-hour negate INDEXOF_ROTATION_B {idx["HourHand"]} write-actor-mailbox',
        f' tb-minute negate INDEXOF_ROTATION_B {idx["MinuteHand"]} write-actor-mailbox']
-for name in ('OuterCage','MiddleCage','InnerCage','Balance','SecondBead','HourHand','MinuteHand'):
+for name in balance_names:
+    lines.extend((f' tb-time 60 / INDEXOF_ROTATION_C {idx[name]} write-actor-mailbox',
+                  f' tb-time 120 / INDEXOF_ROTATION_B {idx[name]} write-actor-mailbox',
+                  f' tb-time 180 / INDEXOF_WALL_SECOND read-mailbox 2 / sin-rev .07 * + INDEXOF_ROTATION_A {idx[name]} write-actor-mailbox'))
+for name in ('OuterCage','MiddleCage','InnerCage',*balance_names,'SecondBead','HourHand','MinuteHand'):
     lines.append(f' 0 0 {idx[name]} fish-deform')
 lines.append(f' {idx["TourbillonSettings"]} {drift} property@ if 0 <> else drop 0 then if')
 axes=('INDEXOF_X_POS','INDEXOF_Y_POS','INDEXOF_Z_POS')
@@ -307,7 +343,7 @@ lines.append(' else')
 for i in range(6):
     target='cs_wide' if i<3 else 'LookAt'
     lines.append(f' tb-c{i} {axes[i%3]} {idx[target]} write-actor-mailbox')
-lines += [' then',';','tb-tick']
+lines += [' then',' tb-visual-lights',';','tb-tick']
 director['wf_Script']='\n'.join(lines)
 (HERE/'actor-map.json').write_text(json.dumps({'indices':idx},indent=2)+'\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(HERE/'triple_axis_tourbillon.blend'))

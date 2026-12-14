@@ -1,0 +1,62 @@
+{
+  "engine": "/build/wf-game-dev/src/engine/wf_game",
+  "clock": "2026-12-14T12:00:00+07:00@0",
+  "captures": [
+    {
+      "level": "minute_machine",
+      "state": "dawn",
+      "value": 1,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/minute_machine-dawn.png",
+      "bytes": 50693
+    },
+    {
+      "level": "minute_machine",
+      "state": "day",
+      "value": 2,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/minute_machine-day.png",
+      "bytes": 51115
+    },
+    {
+      "level": "minute_machine",
+      "state": "dusk",
+      "value": 3,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/minute_machine-dusk.png",
+      "bytes": 50803
+    },
+    {
+      "level": "minute_machine",
+      "state": "night",
+      "value": 4,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/minute_machine-night.png",
+      "bytes": 49672
+    },
+    {
+      "level": "triple_axis_tourbillon",
+      "state": "dawn",
+      "value": 1,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/triple_axis_tourbillon-dawn.png",
+      "bytes": 117622
+    },
+    {
+      "level": "triple_axis_tourbillon",
+      "state": "day",
+      "value": 2,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/triple_axis_tourbillon-day.png",
+      "bytes": 121069
+    },
+    {
+      "level": "triple_axis_tourbillon",
+      "state": "dusk",
+      "value": 3,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/triple_axis_tourbillon-dusk.png",
+      "bytes": 117739
+    },
+    {
+      "level": "triple_axis_tourbillon",
+      "state": "night",
+      "value": 4,
+      "frame": "docs/diagnostics/clocks-time-preview-2026-12-14/triple_axis_tourbillon-night.png",
+      "bytes": 106352
+    }
+  ]
+}

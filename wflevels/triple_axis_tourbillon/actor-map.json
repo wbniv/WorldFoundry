@@ -17,9 +17,11 @@
     "MiddleCage": 15,
     "InnerCage": 16,
     "Balance": 17,
-    "SecondBead": 18,
-    "Dial": 19,
-    "HourHand": 20,
-    "MinuteHand": 21
+    "Balance2": 18,
+    "Balance3": 19,
+    "SecondBead": 20,
+    "Dial": 21,
+    "HourHand": 22,
+    "MinuteHand": 23
   }
 }

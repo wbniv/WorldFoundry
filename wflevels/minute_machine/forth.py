@@ -34,6 +34,14 @@ def drift_field_index() -> int:
     return next(field['index'] for field in catalog['fields'] if field['key'] == 'Camera drift')
 
 
+def time_field_index() -> int:
+    root = Path(__file__).resolve().parents[2]
+    catalog = json.loads(subprocess.check_output([
+        str(root / 'wftools/wf_attr_edit/target/release/catalog'),
+        str(root / 'wfsource/source/oas/minutemachinesettings.oad')], text=True))
+    return next(field['index'] for field in catalog['fields'] if field['key'] == 'Time of day')
+
+
 def n(x: float) -> str:
     s = f"{x:.8f}".rstrip("0").rstrip(".")
     return "0" if s in ("", "-0") else s
@@ -142,6 +150,7 @@ def pieces(ix: Dict[str, int]) -> str:
     body.append(f"    mm-c-hammer-deg 360 / {A('hammer')} mm-b")
     body.append(f"  else 0 {A('bell')} mm-b {n(24 / 360)} {A('hammer')} mm-b then")
     body.append("  mm-cards")
+    body.append("  mm-visual-lights")
     # camera: drift from the minute of the ten-minute period, push-in from the channel
     body.append("  mm-mi mm@ 10 mm-mod 60 * mm-t mm@ + 600 / mm-sin "
                 f"{n(tl.DRIFT_DEG / 360)} * {ix['MinuteMachineSettings']} {drift_field_index()} property@ "
@@ -213,13 +222,29 @@ def pieces(ix: Dict[str, int]) -> str:
         "    mm-k mm@ 1 + dup mm-k mm! 4 =",
         "  until ;",
     ]
+    # Local computes a lighting envelope from wall time; the visual override
+    # never enters the mechanism's hour/minute/second channels above.
+    helpers += [
+        f": mm-vtod {ix['MinuteMachineSettings']} {time_field_index()} property@ if else drop 0 then ;",
+        ": mm-vsod INDEXOF_WALL_HOUR mm@ 3600 * INDEXOF_WALL_MINUTE mm@ 60 * + INDEXOF_WALL_SECOND mm@ + ;",
+        ": mm-vday mm-vtod dup 0 = if drop mm-vsod 19800 - 3600 / mm-c01 1 mm-vsod 63000 - 3600 / mm-c01 - * else dup 2 = if drop 1 else 4 = if 0 else .5 then then then ;",
+        ": mm-vwarm mm-vday dup 1 swap - * 4 * ;",
+        ": mm-visual-lights",
+        f"  mm-vday .48 * .32 + mm-vwarm .25 * + 3048 {ix['SunLight']} write-actor-mailbox",
+        f"  mm-vday .38 * .40 + mm-vwarm .05 * + 3049 {ix['SunLight']} write-actor-mailbox",
+        f"  mm-vday .17 * .55 + mm-vwarm .10 * - 3050 {ix['SunLight']} write-actor-mailbox",
+        f"  mm-vday .07 * .45 + mm-vwarm .03 * + 3048 {ix['AmbientLight']} write-actor-mailbox",
+        f"  mm-vday .10 * .49 + mm-vwarm .025 * - 3049 {ix['AmbientLight']} write-actor-mailbox",
+        f"  mm-vday .17 * .62 + mm-vwarm .08 * - 3050 {ix['AmbientLight']} write-actor-mailbox",
+        ";",
+    ]
     tick = [": mm-tick"] + body + [";"]
     return "\n".join(helpers + [""]) + "\n" + "\n".join(tick) + "\n"
 
 
 def default_indices() -> Dict[str, int]:
     """Made-up actor indices for tests: dominoes and each drum's cards contiguous, as the level builder guarantees."""
-    names = (["marble", "seesaw", "rod", "hopper_gate", "rail_gate", "hopper_sand", "bucket", "bucket_sand", "trough_sand",
+    names = (["SunLight", "AmbientLight", "marble", "seesaw", "rod", "hopper_gate", "rail_gate", "hopper_sand", "bucket", "bucket_sand", "trough_sand",
               "stream", "pour", "string_l", "string_r", "spring", "pin", "pawl", "marble_lift_screw", "sand_lift_screw",
               "bell", "hammer", "cs_wide", "LookAt", "MinuteMachineSettings"]
              + [f"domino_{i:02d}" for i in range(tl.DOMINO_COUNT)]

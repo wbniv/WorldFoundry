@@ -693,6 +693,7 @@ tasks:
       WF_CC_SETTING_ID: '{{.SETTING_ID | default ""}}'
       WF_CC_VALUE: '{{.VALUE | default ""}}'
       WF_CC_OVERRIDES: '{{.OVERRIDES | default ""}}'
+      WF_CC_LEVEL: '{{.LEVEL | default ""}}'
       WF_CC_ACTION: '{{.ACTION | default ""}}'
       WF_CC_FRAME_WIDTH: '{{.FRAME_WIDTH | default ""}}'
       WF_CC_FRAME_HEIGHT: '{{.FRAME_HEIGHT | default ""}}'
