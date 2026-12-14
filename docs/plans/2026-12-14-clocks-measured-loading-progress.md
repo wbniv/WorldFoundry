@@ -10,6 +10,23 @@ The missing work is identifiable in source. [`AssetSlot`](../../wfsource/source/
 
 The stored IFF bundle has already removed the old multi-second decompression delay. This plan addresses the remaining load and first-frame interval, not bundle compression.
 
+### Measured gap
+
+```mermaid
+gantt
+    title Yule Lads' Cove on cast2: 849 ms from load start to first frame
+    dateFormat X
+    axisFormat %L ms
+    section Current events
+    Asset count reported (10/10) :a, 0, 272
+    No measured progress        :b, 272, 577
+    section Proposed coverage
+    Level data and assets       :c, 0, 272
+    Actors, rooms, reset, render: d, 272, 577
+```
+
+The second pair of bars shows **where events are needed**, not measured durations for the individual proposed stages. Those durations must be collected before assigning progress weights.
+
 ## Intended result
 
 Keep one visible progress indicator throughout loading. Its fill advances on **completed engine work** during asset loading and scene construction. A short final segment ends only after the first successful frame swap. Show the current stage beside the indicator, for example “Loading assets,” “Building scene,” and “Starting display.” Do not present the asset fraction as whole-level percentage or fill to 100% before presentation. If the measured work is too brief to read, the animation may move independently of the fill.
@@ -27,6 +44,19 @@ The indicator represents completed work, not a promise of seconds remaining. Sta
 | macOS and iOS host hook initializers | Adapt their current `WFLoadingHooks` users to the new event signature. | Keep the engine event contract buildable on every backend it already serves. |
 
 Emit events on the engine thread as today. Throttle actor updates by changed visible progress or about one display frame so a level with many actors does not flood JNI or slow loading. Keep stage IDs stable and small; no asset or actor names need to cross the bridge.
+
+### Event path
+
+```mermaid
+flowchart LR
+    A["Level load<br/>data, assets, actors, rooms/reset"] -->|stage, done, total| B["Engine loading events<br/>generation scoped"]
+    B --> C["Android native bridge<br/>JNI"]
+    C --> D["TankPlayer<br/>UI thread + generation check"]
+    D --> E["LoadingProgress<br/>stage weights + monotonic fill"]
+    E --> F["Title overlay<br/>bar or themed indicator + stage label"]
+    G["First successful frame swap"] -->|complete generation| B
+    H["Cancel / next level / failed swap"] -->|cancel or hold| B
+```
 
 ## Android host and indicator
 
