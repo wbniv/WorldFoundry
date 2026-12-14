@@ -6,6 +6,9 @@ checking the actual build; record evidence and exceptions with the level's plan.
 For implementation details, see the [level-building guide](../level-building.md),
 the [screensaver pack recipe](combine-levels-chooser-and-screensaver-launch.md)
 and the [Android screensaver README](../../android/screensaver/README.md).
+The general sections apply to both Clocks and Aquarium; use the relevant
+type-specific section as well. The Aquarium-specific section is a starting
+point, not a completed release audit of the Aquarium roster.
 
 ## Design and authoring
 
@@ -56,6 +59,29 @@ and the [Android screensaver README](../../android/screensaver/README.md).
       is tracked in [TODO](../../TODO.md). Test any host-specific saved launch
       overrides separately from edits made in the level form.
 
+### WF Clocks shared controls
+
+- [ ] Every Clocks level offers **Time of day**: Local, Dawn, Day, Dusk, Night;
+      Local is the default. This previews the scene's sky, lighting, and related
+      day/night appearance while the clock hands, digits, chimes, calendar, and
+      scheduled shows continue to follow real local time. Check the setting live
+      at day and night, and restore Local. Do not add a choice that changes no
+      visible scene feature.
+- [ ] Every Clocks level offers a moving/still camera choice, **Show framerate**,
+      **Mipmapping**, and **About**. The camera label and moving mode may describe
+      the scene's actual motion (for example, Drift or Journey). Verify each
+      choice in the running level.
+
+### Aquarium-specific checks
+
+- [ ] Check the tank's applicable fish and other inhabitants, plants, water and
+      lighting in the running build. Verify their movement and scene-specific
+      settings over time, including interaction with tank boundaries and other
+      inhabitants where applicable.
+- [ ] For interactive Aquarium levels, check the applicable movement and action
+      controls, release and settling, and supported input devices against the
+      [movement and controls acceptance checks](../plans/2026-10-02-aquarium-movement-and-controls.md#acceptance-checks).
+
 Example feature checklist: choose controls that fit the scene, and add its other
 features too. The [village settings guide](cuckoo-clock-village.md#settings-and-sound)
 and its Alpine and Cloudgate Gompa examples provide models; these examples are
@@ -79,6 +105,12 @@ not a claim that every existing level has already implemented every control.
       changed inputs rebuild their dependants, and unrelated assets do not rebuild.
 - [ ] Build and inspect the standalone level; run it on the desktop and fix
       missing assets, export errors and visual or script problems.
+- [ ] For every Clocks and Aquarium level, verify the cooked textures fit in one
+      combined permanent (PERM) texture slot, with no separate room texture
+      pages. Record the actual PERM page width and height and its GPU memory
+      size in MiB (width × height × 4 bytes for RGBA8; note mipmaps separately),
+      together with the build and evidence. Check the target device limits; see
+      [texture pages and slots](../level-building.md).
 - [ ] Add the level to the appropriate pack manifest and Dream bundle; verify
       level IDs, labels, bundle order and that the APK contains the current assets.
       Follow the pack recipe for any autopilot variant and separate menu bundle.
