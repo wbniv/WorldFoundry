@@ -1,0 +1,128 @@
+[
+  {
+    "case": "baseline",
+    "setting": null,
+    "value": null,
+    "image": "baseline.png"
+  },
+  {
+    "case": "smoke-off",
+    "setting": "Chimney smoke",
+    "value": 0,
+    "image": "smoke-off.png"
+  },
+  {
+    "case": "surf-off",
+    "setting": "Surf foam",
+    "value": 0,
+    "image": "surf-off.png"
+  },
+  {
+    "case": "waterfall-off",
+    "setting": "Waterfall streaks",
+    "value": 0,
+    "image": "waterfall-off.png"
+  },
+  {
+    "case": "grass-off",
+    "setting": "Grass",
+    "value": 0,
+    "image": "grass-off.png"
+  },
+  {
+    "case": "puffins-off",
+    "setting": "Shore puffins",
+    "value": 0,
+    "image": "puffins-off.png"
+  },
+  {
+    "case": "sky-off",
+    "setting": "Sky",
+    "value": 0,
+    "image": "sky-off.png"
+  },
+  {
+    "case": "show-off",
+    "setting": "Clockwork show",
+    "value": 0,
+    "image": "show-off.png"
+  },
+  {
+    "case": "sea-off",
+    "setting": "Sea motion",
+    "value": 0,
+    "image": "sea-off.png"
+  },
+  {
+    "case": "boat-off",
+    "setting": "Boat motion",
+    "value": 0,
+    "image": "boat-off.png"
+  },
+  {
+    "case": "wind-off",
+    "setting": "Changing wind",
+    "value": 0,
+    "image": "wind-off.png"
+  },
+  {
+    "case": "wind-cycle",
+    "setting": "Wind cycle",
+    "value": 0,
+    "image": "wind-cycle.png"
+  },
+  {
+    "case": "smoke-cycle",
+    "setting": "Smoke cycle",
+    "value": 0,
+    "image": "smoke-cycle.png"
+  },
+  {
+    "case": "spacing",
+    "setting": "Smoke phase spacing percent",
+    "value": 0,
+    "image": "spacing.png"
+  },
+  {
+    "case": "drift",
+    "setting": "Smoke drift cm",
+    "value": 0,
+    "image": "drift.png"
+  },
+  {
+    "case": "rise",
+    "setting": "Smoke rise cm",
+    "value": 0,
+    "image": "rise.png"
+  },
+  {
+    "case": "opacity",
+    "setting": "Smoke opacity percent",
+    "value": 0,
+    "image": "opacity.png"
+  },
+  {
+    "case": "size",
+    "setting": "Smoke starting size percent",
+    "value": 10,
+    "image": "size.png"
+  },
+  {
+    "case": "growth",
+    "setting": "Smoke growth percent",
+    "value": 0,
+    "image": "growth.png"
+  },
+  {
+    "case": "fade-in",
+    "setting": "Smoke fade in percent",
+    "value": 99,
+    "image": "fade-in.png"
+  },
+  {
+    "case": "fade-out",
+    "setting": "Smoke fade out start percent",
+    "value": 1,
+    "image": "fade-out.png"
+  }
+]

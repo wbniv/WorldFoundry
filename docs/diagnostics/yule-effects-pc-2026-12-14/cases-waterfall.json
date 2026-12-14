@@ -1,0 +1,14 @@
+[
+  {
+    "case": "waterfall-on-journey",
+    "setting": "Waterfall streaks",
+    "value": 1,
+    "image": "waterfall-on-journey.png"
+  },
+  {
+    "case": "waterfall-off-journey",
+    "setting": "Waterfall streaks",
+    "value": 0,
+    "image": "waterfall-off-journey.png"
+  }
+]

@@ -8,6 +8,7 @@ Runs inside Blender (sky_dome imports bpy), in the Blender container:
 Prints "sky_dome copies agree" and exits 0, or raises.
 """
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +17,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'wflevels/clock_common'))
 
 import numpy as np  # noqa: E402
+import bpy  # noqa: E402
 
 import day_night as DNS  # noqa: E402
 import sky_dome  # noqa: E402
@@ -46,4 +48,27 @@ for args in ((30, 4, 20, .83), (88, 10, 60, .55), (37.0, 3.5, 26.0, .62), (34, 3
     inward = sum(1 for p in mesh.polygons if (p.center.x * p.normal.x + p.center.y * p.normal.y
                                                + (p.center.z - centre_z) * p.normal.z) < 0)
     assert inward == len(mesh.polygons), (args, inward, len(mesh.polygons))
+
+# Exercise the actual builder, including its default and per-level layer spacing.
+with tempfile.TemporaryDirectory() as td:
+    here = Path(td)
+    image = bpy.data.images.new('sky-test-source', width=8, height=8, alpha=True)
+    image.filepath_raw = str(here / 'source.tga')
+    image.file_format = 'TARGA'
+    image.save()
+    for prefix, override, expected in (('CheckDefault', None, (1.0, .997, .994)),
+                                       ('CheckTight', (1.0, .9999, .9998), (1.0, .9999, .9998))):
+        sky_dome.build(ROOT, here, 'source.tga', prefix, (1, 2, 3), 37, 3.5, 26, .62,
+                       alternate=(prefix + 'Low', (4, 5, 6), 8, 4), layer_scales=override)
+        for kind, scale in zip(('Night', 'Day', 'Warm'), expected):
+            for stem in (prefix, prefix + 'Low'):
+                assert abs(bpy.data.objects[stem + kind].scale.x - scale) < 1e-6
+    for invalid in ((1.0, 1.0, .9), (1.0, .9), (1.1, .9, .8)):
+        try:
+            sky_dome.build(ROOT, here, 'source.tga', 'Bad', (1, 2, 3), 37, 3.5, 26, .62,
+                           layer_scales=invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f'accepted invalid layer scales: {invalid}')
 print('sky_dome copies agree')

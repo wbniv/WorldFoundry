@@ -33,6 +33,25 @@ Use `ASYNC=true` to submit without waiting. Check/profile/record/capture/readd
 retain their existing Task names, variables, evidence locations and literal
 message handling. Pairing codes belong only in secure interactive prompts.
 
+### Temporary test APKs
+
+When preparing a spike or profiling APK, record its exact package ID, purpose,
+target devices and whether it is temporary. Prefer reusing one clearly named
+test package for successive variants when it is safe to replace, instead of
+installing a new package for every comparison. Give temporary apps a distinct
+launcher label that identifies the experiment; copied Tide Spike manifests
+must not all appear as “Tide Harbour spike”.
+
+At the end of the experiment, download the evidence, identify the installed
+temporary packages and check whether another session still needs them. Queue
+explicit coordinator `uninstall-package` jobs for the identified packages when
+their removal is authorized; follow each job through completion and verify its
+result. Uninstalling also deletes the app's saved data. Never remove a selected
+screensaver, an on-screen app or another session's active test package. Record
+any retained packages and the reason so a later cleanup can distinguish them
+from abandoned experiments. This is a producer/session cleanup responsibility;
+the coordinator's normal job cleanup does not automatically uninstall APKs.
+
 APK defaults remain here: Aquarium/other game flavor release outputs and verified
 Bomberman/Prime Numbers build receipts. Explicit APKs or recipes override them.
 The standalone client requires explicit artifacts and does not infer game paths.

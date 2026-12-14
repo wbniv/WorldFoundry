@@ -62,7 +62,7 @@ flowchart LR
     Wa --> M
 ```
 
-**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
+**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three descending scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
 
 | Village | radius | centre_z | height | horizon_v | Panorama |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ With the shared recipe, a Dawn and a Dusk option give the same picture ([above](
 ## Pitfalls
 
 - **Three stacked full-screen domes drawn all the time** cost Lantern Bridge 6 to 7 fps on cast1 (the Dutch director's comment); draw only the layers a moment needs.
-- **Faint triangle-edge lines** show through the translucent dome layers during the crossfades, visible at 1:1, more with high-contrast clouds (Yule Lads' Cove; fainter in Lantern Bridge). By day and by night (one layer) there are none. Not fixed; it comes from the shared builder's translucent layers.
+- **Faint triangle-edge lines** can show through translucent layers during crossfades. Yule Lads' Cove uses `(1.0, 0.9999, 0.9998)` to bring the layers closer; this removed the visible lines in sampled PC views. Test for depth flicker on each target GPU before adopting close spacing elsewhere. Lantern Bridge retains the original spacing and has not been retested with this adjustment.
 - **A dome too small** for the Journey: a camera outside the twilight layer sees through it. Check every route point.
 - **Unlit windows that darken at night**: give them a prelit material.
 - **A separately painted dusk that does not match** the day panorama's skyline dissolves rather than relights.
@@ -127,7 +127,7 @@ With the shared recipe, a Dawn and a Dusk option give the same picture ([above](
 
 - Make nadir flattening optional in the builder (Gompa's cloud sea).
 - Move the German village to the shared builder.
-- The triangle-edge lines during crossfades.
+- Verify the closer layer spacing on Chromecast GPUs and the other villages before changing their defaults.
 - A distinct dawn, if a village wants one.
 - Describe mailboxes 3048 to 3051 in [level-building.md](../../level-building.md).
 - The Advent level depends on the builder's private helpers; a public API for a single-layer sky would remove that.

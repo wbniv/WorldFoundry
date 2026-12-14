@@ -1,0 +1,68 @@
+[
+  {
+    "field": "Changing wind",
+    "value": 0,
+    "max_error": 6.999999999979245e-06,
+    "issues": []
+  },
+  {
+    "field": "Wind cycle",
+    "value": 0,
+    "max_error": 1.1818305704125454e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke cycle",
+    "value": 0,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke phase spacing percent",
+    "value": 0,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke drift cm",
+    "value": 0,
+    "max_error": 4.9999999935934625e-06,
+    "issues": []
+  },
+  {
+    "field": "Smoke rise cm",
+    "value": 0,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke opacity percent",
+    "value": 0,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke starting size percent",
+    "value": 10,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke growth percent",
+    "value": 0,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke fade in percent",
+    "value": 99,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  },
+  {
+    "field": "Smoke fade out start percent",
+    "value": 1,
+    "max_error": 1.3824159604214348e-05,
+    "issues": []
+  }
+]

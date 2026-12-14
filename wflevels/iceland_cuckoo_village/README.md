@@ -197,13 +197,14 @@ actors into a few groups (about −15 calls), merge the 24 lit-window actors int
 does (but then lights no longer follow the Houses count house by house), drop the grass groups and ledge puffins to
 static meshes, and simplify the basalt columns (about 1 100 triangles).
 
-### Known issue
+### Sky crossfade seams
 
-During the dawn and dusk crossfades (05:30–06:30, 17:30–18:30) faint light lines trace the dome's triangle edges, with
-one darker arc, visible at 1:1. Lantern Bridge shows the same artifact more faintly (captured 2026‑12‑09 for comparison),
-so it comes from the shared `clock_common/sky_dome.py` translucent layers, probably made more visible by this
-panorama's stronger cloud contrast. Not fixed here (shared builder; no engine changes). By day and by night (one
-layer) there are no lines, seams or gaps.
+During the dawn and dusk crossfades (05:30–06:30, 17:30–18:30), faint lines followed the translucent dome's triangle
+edges. Version 1.5.10 places Yule's day and warm layers at scales 0.9999 and 0.9998. At 720p on the PC, the visible
+line disappears in held and sampled Journey views; wider separation made it more pronounced. [Comparison and
+transition clips](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md). Cast1 stills and sampled video at a
+fixed view also show no prominent seams; the low-rate recording does not rule out flicker. Other levels retain the
+shared builder's existing spacing.
 
 ## Remaining work
 

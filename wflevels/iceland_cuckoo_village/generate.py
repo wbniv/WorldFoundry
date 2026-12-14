@@ -133,7 +133,8 @@ for name, (m, at, cell) in scene.models.items():
 # The skydome (HOWTO standard): open Atlantic, distant low volcanic slopes and cloud, painted by paint_sky.py.
 sky_dome.build(ROOT, HERE, 'iceland-panorama-source.png', 'IcelandSky', L.SKY_CELLS, radius=L.SKY['radius'],
                centre_z=L.SKY['centre_z'], height=L.SKY['height'], horizon_v=L.SKY['horizon_v'],
-               alternate=('IcelandSkyLow', L.LOW_SKY_CELLS, L.LOW_SKY_SEGMENTS, L.LOW_SKY_RINGS))
+               alternate=('IcelandSkyLow', L.LOW_SKY_CELLS, L.LOW_SKY_SEGMENTS, L.LOW_SKY_RINGS),
+               layer_scales=(1.0, .9999, .9998))
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices]
 assert not missing, f'actors the director writes are missing: {missing}'

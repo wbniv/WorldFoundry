@@ -1,0 +1,14 @@
+[
+  {
+    "case": "show-on-journey",
+    "setting": "Clockwork show",
+    "value": 1,
+    "image": "show-on-journey.png"
+  },
+  {
+    "case": "show-off-journey",
+    "setting": "Clockwork show",
+    "value": 0,
+    "image": "show-off-journey.png"
+  }
+]

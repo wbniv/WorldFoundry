@@ -1,0 +1,80 @@
+[
+  {
+    "case": "smoke-close-base",
+    "setting": "Chimney smoke",
+    "value": 1,
+    "image": "smoke-close-base.png"
+  },
+  {
+    "case": "smoke-close-off",
+    "setting": "Chimney smoke",
+    "value": 0,
+    "image": "smoke-close-off.png"
+  },
+  {
+    "case": "smoke-close-wind",
+    "setting": "Changing wind",
+    "value": 0,
+    "image": "smoke-close-wind.png"
+  },
+  {
+    "case": "smoke-close-wind-cycle",
+    "setting": "Wind cycle",
+    "value": 0,
+    "image": "smoke-close-wind-cycle.png"
+  },
+  {
+    "case": "smoke-close-cycle",
+    "setting": "Smoke cycle",
+    "value": 0,
+    "image": "smoke-close-cycle.png"
+  },
+  {
+    "case": "smoke-close-spacing",
+    "setting": "Smoke phase spacing percent",
+    "value": 0,
+    "image": "smoke-close-spacing.png"
+  },
+  {
+    "case": "smoke-close-drift",
+    "setting": "Smoke drift cm",
+    "value": 0,
+    "image": "smoke-close-drift.png"
+  },
+  {
+    "case": "smoke-close-rise",
+    "setting": "Smoke rise cm",
+    "value": 0,
+    "image": "smoke-close-rise.png"
+  },
+  {
+    "case": "smoke-close-opacity",
+    "setting": "Smoke opacity percent",
+    "value": 0,
+    "image": "smoke-close-opacity.png"
+  },
+  {
+    "case": "smoke-close-size",
+    "setting": "Smoke starting size percent",
+    "value": 10,
+    "image": "smoke-close-size.png"
+  },
+  {
+    "case": "smoke-close-growth",
+    "setting": "Smoke growth percent",
+    "value": 0,
+    "image": "smoke-close-growth.png"
+  },
+  {
+    "case": "smoke-close-fade-in",
+    "setting": "Smoke fade in percent",
+    "value": 99,
+    "image": "smoke-close-fade-in.png"
+  },
+  {
+    "case": "smoke-close-fade-out",
+    "setting": "Smoke fade out start percent",
+    "value": 1,
+    "image": "smoke-close-fade-out.png"
+  }
+]

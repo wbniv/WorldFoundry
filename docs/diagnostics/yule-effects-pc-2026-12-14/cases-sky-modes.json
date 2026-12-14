@@ -1,0 +1,38 @@
+[
+  {
+    "case": "sky-detail-full",
+    "setting": "Sky detail",
+    "value": 0,
+    "image": "sky-detail-full.png"
+  },
+  {
+    "case": "preview-local",
+    "setting": "Time of day",
+    "value": 0,
+    "image": "preview-local.png"
+  },
+  {
+    "case": "preview-dawn",
+    "setting": "Time of day",
+    "value": 1,
+    "image": "preview-dawn.png"
+  },
+  {
+    "case": "preview-day",
+    "setting": "Time of day",
+    "value": 2,
+    "image": "preview-day.png"
+  },
+  {
+    "case": "preview-dusk",
+    "setting": "Time of day",
+    "value": 3,
+    "image": "preview-dusk.png"
+  },
+  {
+    "case": "preview-night",
+    "setting": "Time of day",
+    "value": 4,
+    "image": "preview-night.png"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "case": "puffin-on-journey",
+    "setting": "Shore puffins",
+    "value": 1,
+    "image": "puffin-on-journey.png"
+  },
+  {
+    "case": "puffin-off-journey",
+    "setting": "Shore puffins",
+    "value": 0,
+    "image": "puffin-off-journey.png"
+  }
+]

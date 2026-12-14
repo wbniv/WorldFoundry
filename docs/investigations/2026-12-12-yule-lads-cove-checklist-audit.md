@@ -15,6 +15,34 @@ Will accepted the revised house placement and camera journey. The following chec
 | Seasonal shoe | The reference pose and visibility matched with the setting [on](../diagnostics/yule-pc-review-2026-12-14/18-00-00-still.png) and [off](../diagnostics/yule-pc-review-2026-12-14/18-00-00-stillarabic-shoe-off.png). In the full 720p scene it is too small to identify confidently; these are separate animated captures, not a controlled pixel-difference measurement. |
 | Settings | The desktop engine accepted the house-count override, produced 13 default houses and six with the override, and rejected 999. The script VM tested feature and smoke parameters against the reference; the focused settings suite passed 12 tests. In the live PC form, Still, 10 houses and Arabic were [selected](../diagnostics/yule-pc-review-2026-12-14/yule-changed-settings.png) and appeared in the [scene](../diagnostics/yule-pc-review-2026-12-14/yule-changed-scene.png). Window lights and Seasonal events switched [off](../diagnostics/yule-pc-review-2026-12-14/yule-lights-season-off.png); all eight Scene effects switches showed [off](../diagnostics/yule-pc-review-2026-12-14/yule-effects-off-1.png) in the form, including [sea and boat motion](../diagnostics/yule-pc-review-2026-12-14/yule-effects-off-2.png), and were restored. The checks do not establish each switch's individual visual effect, or exercise every Smoke parameter through the form. |
 
+## PC effects and motion follow-up, 2026-12-14
+
+These results supersede the earlier PC verification gaps below. The tests used
+the current standalone level and PC engine, with launch overrides to isolate
+each effect, then exercised all 12 Smoke fields through the real settings form.
+The [case list](../diagnostics/yule-effects-pc-2026-12-14/cases.json) records
+the fixed camera and individual overrides; still images show one instant and do
+not by themselves prove animation or physical-TV presentation.
+
+| Check | Result and evidence |
+|---|---|
+| Smoke visibility, surf, grass and sky | The baseline and corresponding disabled views show [smoke](../diagnostics/yule-effects-pc-2026-12-14/smoke-off.png), [surf](../diagnostics/yule-effects-pc-2026-12-14/surf-off.png), [grass](../diagnostics/yule-effects-pc-2026-12-14/grass-off.png) and [sky](../diagnostics/yule-effects-pc-2026-12-14/sky-off.png) removed. [Baseline](../diagnostics/yule-effects-pc-2026-12-14/baseline.png). |
+| Waterfall and shore puffins | The front view obscures these, so the same camera-journey position was used for each on/off pair: [waterfall on](../diagnostics/yule-effects-pc-2026-12-14/waterfall-on-journey.png), [off](../diagnostics/yule-effects-pc-2026-12-14/waterfall-off-journey.png); [puffins on](../diagnostics/yule-effects-pc-2026-12-14/puffin-on-journey.png), [off](../diagnostics/yule-effects-pc-2026-12-14/puffin-off-journey.png). Both switches visibly work. |
+| Clockwork show | At 10:00:10, the [on view](../diagnostics/yule-effects-pc-2026-12-14/show-on-journey.png) shows the lads out on the lane; the [off view](../diagnostics/yule-effects-pc-2026-12-14/show-off-journey.png) leaves them in their bays. The director VM additionally checks that the actors stop receiving show motion and resume when switched back on. |
+| Sea and boat motion | The PC engine's actor values matched the reference at seconds 03 and 04, with motion off and on; the off values stayed fixed and the on values changed. [Measurements](../diagnostics/yule-effects-pc-2026-12-14/motion-engine-values.json). |
+| Sky detail and preview | Full detail and each Local/Dawn/Day/Dusk/Night override were accepted. [Dawn](../diagnostics/yule-effects-pc-2026-12-14/preview-dawn.png), [day](../diagnostics/yule-effects-pc-2026-12-14/preview-day.png), [dusk](../diagnostics/yule-effects-pc-2026-12-14/preview-dusk.png), [night](../diagnostics/yule-effects-pc-2026-12-14/preview-night.png). Dawn and dusk intentionally use the same midpoint lighting. |
+| Smoke settings | All 12 fields responded to a change and were restored in a dedicated PC session; the [first](../diagnostics/yule-effects-pc-2026-12-14/ui-smoke-visibility.png), [drift](../diagnostics/yule-effects-pc-2026-12-14/ui-smoke-drift.png) and [last](../diagnostics/yule-effects-pc-2026-12-14/ui-smoke-fade-out.png) illustrate the form. For 11 wind, timing, spacing, drift, rise, opacity, size, growth and fade overrides, the actual PC engine's smoke position, rotation and scale matched the reference within 0.00002 in their respective units. [Measurements](../diagnostics/yule-effects-pc-2026-12-14/smoke-engine-values.json). Close-up views show the [baseline](../diagnostics/yule-effects-pc-2026-12-14/smoke-close-base.png), [zero drift](../diagnostics/yule-effects-pc-2026-12-14/smoke-close-drift.png) and [zero opacity](../diagnostics/yule-effects-pc-2026-12-14/smoke-close-opacity.png). Opacity is write-only, so the numeric readbacks do **not** verify opacity itself: the zero-opacity image visibly removes smoke, and the director VM checks the fade and opacity writes. |
+| Day/night transitions | The PC's accelerated wall clock produced [dawn](../diagnostics/yule-effects-pc-2026-12-14/dawn-transition.mp4) and [dusk](../diagnostics/yule-effects-pc-2026-12-14/dusk-transition.mp4) clips, each made from 65 captured frames at 5 fps; this is a sampled time-lapse, not real-time footage. Lighting, sky and lamps move between the expected states. Faint sky-dome triangle seams were visible during crossfades, a [previously documented shared-sky artifact](../../wflevels/iceland_cuckoo_village/README.md#sky-crossfade-seams). [Contact sheet](../diagnostics/yule-effects-pc-2026-12-14/transitions-contact.png). |
+
+The director VM compared 5,766 frames with zero mismatches, including effects,
+show and Smoke settings. PC captures do not replace a physical-TV acceptance
+check or prove every extreme value over a complete smoke or wind cycle. The
+[close-up contact sheet](../diagnostics/yule-effects-pc-2026-12-14/smoke-contact.png)
+collects the smoke setting comparisons; the full-resolution frames and
+reproduction scripts are in the [evidence folder](../diagnostics/yule-effects-pc-2026-12-14/README.md).
+
+**Subsequent sky update:** Version 1.5.10 brings the Yule sky layers closer together. The lines described in the historical results below disappeared in sampled PC views and fixed-view Cast1 stills. Sampled Cast1 video showed no prominent flicker, though its low frame rate limits that check; see the [evidence](../diagnostics/yule-sky-seam-2026-12-14/README.md).
+
 ## Confirmed gaps
 
 | Check | Finding and evidence | Next step |
