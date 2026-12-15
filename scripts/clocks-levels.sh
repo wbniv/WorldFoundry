@@ -226,6 +226,22 @@ check() {
         INPUTS+=("wflevels/$id" ":(glob)wflevels/$id*.iff")
     done < <(git -C "$root" show "$sha:wflevels/clocks-menu.manifest" |
         sed -nE 's/^level ([A-Za-z0-9_-]+)-standalone\.iff[[:space:]]*\|.*/\1/p')
+    # The About exporter reads concept images outside the level directories.
+    # Read the mapping from the revision being checked, not the working tree.
+    if git -C "$root" cat-file -e "$sha:scripts/clock_about.py" 2>/dev/null; then
+        while IFS= read -r artwork; do
+            [[ -z "$artwork" ]] || INPUTS+=("$artwork")
+        done < <(git -C "$root" show "$sha:scripts/clock_about.py" | python3 -c '
+import ast, sys
+tree = ast.parse(sys.stdin.read())
+for node in tree.body:
+    if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "CARDS" for t in node.targets):
+        for _, _, path in ast.literal_eval(node.value).values(): print(path)
+        break
+')
+    fi
+    INPUTS+=(docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png
+             docs/plans/2026-11-23-train-loops/concept-mockup.png)
     mkdir -p "$root/build-docker/level-check"
     local scratch
     scratch="$(mktemp -d "$root/build-docker/level-check/clocks-${sha:0:12}.XXXXXX")"

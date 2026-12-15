@@ -273,7 +273,7 @@ flowchart LR
 
 A new village joins the end of the roster, so it sits at the end of the biggest bundle the project ships. With stored bundles and the engine's single forward read of the permanent chunk, its place costs nothing. Its load is its own bytes: about 0.5 s plus its PERM megabytes over roughly 65 MB/s, plus converting and uploading its texture pages. Before deploying, check the APK with `check-screensaver-apk-assets.py`, launch the village twice on cast1 by id and read both logcats with `load_timeline.py`. The standard is the [loading screen and load time](cuckoo-clock-village/loading-and-load-time.md) sub-HOWTO, with the measured launch phases, the replay for a deflated bundle, the loading-art checks and the indicator rules; the mechanism is in the level guide's [Load time on Android](../level-building.md#load-time-on-android-bundle-compression-and-level-position).
 
-**Known gap:** `task clocks-check` archives only the inputs listed in [clocks-levels.sh](../../scripts/clocks-levels.sh), which names the older clocks. A new village’s directory and outputs need adding there (Cloudgate Gompa’s were added 2026‑12‑02; the Dutch village’s are still missing).
+`task clocks-check` derives level directories from the checked revision's roster and includes About artwork from that revision's clock-art mapping. Add a new clock's artwork to its dependency discovery and clean-build inputs, and verify a clean rebuild before relying on it.
 
 ### Pitfalls the engine does not explain
 
