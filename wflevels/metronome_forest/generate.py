@@ -16,6 +16,7 @@ import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
+import time_of_day as tod
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -40,7 +41,7 @@ for key, rgb in COLORS.items():
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = True
+    mat['wf_prelit'] = key in ('glow', 'green')       # the lamps and the counted arms shine; the lights do the rest
     mat['wf_double_sided'] = True
     materials[key] = mat
 
@@ -121,7 +122,7 @@ actor('Camera','camera',pos=(4.9,-7.7,11.44),fields={'Mobility':'Camera','Moves 
 actor('LookAt','target',pos=(0,0,.8))
 actor('cs_wide','camshot',pos=(4.9,-7.7,11.44),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
-actor('Sun','light',fields={'lightType':'Directional','lightRed':.9,'lightGreen':.8,'lightBlue':.7})
+actor('Sun','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x15100d})
 actor('MetronomeForestSettings','metronomeforestsettings',fields={'Editor Label':'Metronome Forest'})
 
@@ -161,8 +162,9 @@ def spline_word(component):
     branches=' '.join(f'dup {i+1} < if {polynomial(i)} else' for i in range(5))
     return f': mf-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} '+'then '*5+';'
 lines.extend(spline_word(i) for i in range(6))
-lines.append(': mf-tick')
-lines.append(' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | 780 write-mailbox')
+lines += tod.choice_word('mf',idx['MetronomeForestSettings'],fields[tod.FIELD]['index'])+tod.dark_word('mf')
+lines += tod.light_words('mf',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN})
+lines.append(': mf-tick mf-lights mf-dark 780 write-mailbox')
 for col in range(12):
     lines.append(f' mf-hour {col} > dup {800+col*2} write-mailbox 0 = {801+col*2} write-mailbox')
     for variant in ('Brass','Gray'):

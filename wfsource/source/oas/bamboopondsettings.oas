@@ -2,6 +2,7 @@
 TYPEHEADER(Bamboo Tipper and Pond Settings,BambooPondSettings)
 	@include settings.inc
 	@include clocksettings.inc
+	@include clocktime.inc
 	PROPERTY_SHEET_HEADER(Pond,1)
 	TYPEENTRYINT32(Water motion,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the pond surface")
 	TYPEENTRYINT32(Ripples,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Show ripples around the koi and lantern")

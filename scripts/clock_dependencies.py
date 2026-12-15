@@ -75,7 +75,8 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
     if clock not in ENTRYPOINTS:
         raise ValueError(f"clock source discovery has not been audited: {clock}")
     directory = root / "wflevels" / clock
-    result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags"}
+    result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags",
+              directory / f"{clock}-standalone.iff.txt"}        # the wrapper: the level's memory sizes
     if clock in CARDS:
         result.update((root / "scripts/clock_about.py", root / "scripts/about_art.py",
                        root / CARDS[clock][2]))

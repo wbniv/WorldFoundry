@@ -16,6 +16,7 @@ import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
+import time_of_day as tod
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -38,7 +39,7 @@ for key, rgb in COLORS.items():
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = True
+    mat['wf_prelit'] = key in ('lantern', 'night_glow')       # the lantern shines; the lights do the rest
     mat['wf_double_sided'] = True
     materials[key] = mat
 
@@ -76,7 +77,7 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
 
 
 def texture(key, source, size):
-    mat=materials[key];mat.diffuse_color=(1,1,1,1);mat['wf_prelit']=True
+    mat=materials[key];mat.diffuse_color=(1,1,1,1)
     node=mat.node_tree.nodes.new('ShaderNodeTexImage')
     node.image=bpy.data.images.load(str(HERE/source));_=len(node.image.pixels)
     node.image.scale(*size);node.image.filepath_raw=str(HERE/(key+'-texture.tga'))
@@ -157,8 +158,7 @@ actor('Camera','camera',pos=(0,-8,8.5),fields={'Mobility':'Camera','Moves Betwee
 actor('LookAt','target',pos=(.7,0,0))
 actor('cs_wide','camshot',pos=(0,-8,8.5),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
-sun=actor('Sun','light',fields={'lightType':'Directional','lightRed':1.,'lightGreen':.95,'lightBlue':.85})
-sun.rotation_euler=(0,0,math.pi)
+actor('Sun','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x20342c})
 actor('BambooPondSettings','bamboopondsettings',fields={'Editor Label':'Bamboo Tipper and Pond'})
 
@@ -277,8 +277,9 @@ def spline_word(component):
     branches=' '.join(f'dup {i+1} < if {polynomial(i)} else' for i in range(5))
     return f': bp-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} '+'then '*5+';'
 lines.extend(spline_word(i) for i in range(6))
-lines.append(': bp-tick')
-lines.append(' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | 780 write-mailbox')
+lines += tod.choice_word('bp',settings,fields[tod.FIELD]['index'])+tod.dark_word('bp')
+lines += tod.light_words('bp',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN})
+lines.append(': bp-tick bp-lights bp-dark 780 write-mailbox')
 for name,phase,radius in (('FloatingLantern','bp-hour',3.55),('NightLantern','bp-hour',3.55),('LanternRipples','bp-hour',3.55),('Koi','bp-minute',2.85),('KoiRipples','bp-minute',2.85)):
     lines += [f' {phase} sin-rev {radius} * INDEXOF_X_POS {idx[name]} write-actor-mailbox',
               f' {phase} cos-rev {radius} * INDEXOF_Y_POS {idx[name]} write-actor-mailbox']

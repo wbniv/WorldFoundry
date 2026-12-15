@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import about_art
 
 NAME = "Train Loops"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ART = ROOT / "docs/plans/2026-11-23-train-loops/concept-mockup.png"
 
 

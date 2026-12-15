@@ -15,6 +15,7 @@ import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
+import time_of_day as tod
 
 OAS = ROOT/'wfsource/source/oas'
 SCALE = 2.0  # Keep the lantern's fine triangles above the fixed-point area limit.
@@ -31,13 +32,21 @@ COLORS = {
     'hull': (.34,.14,.075), 'wood': (.52,.32,.15), 'sail': (.86,.80,.65),
     'glass': (.70,.64,.40), 'cloud': (.19,.25,.31), 'nightglow': (.45,.75,1.0),
 }
+AMBIENT = (.50,.52,.62)
+MOONLIGHT = (.75,.80,1.,45,90)
+def flat(rgb):
+    """The colour that the two lights above turn into `rgb` on a level surface: the sea and its foam were drawn unlit, and
+    look the same lit this way, until Time of day changes the lights."""
+    down = math.sin(math.radians(MOONLIGHT[3]))
+    return tuple(c/(a+m*down) for c,a,m in zip(rgb,AMBIENT,MOONLIGHT))
+for key in ('foam','foamlight'): COLORS[key] = flat(COLORS[key])
 materials = {}
 for key,rgb in COLORS.items():
     mat = bpy.data.materials.new(key)
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = key in ('sea','light','lamp','beam','beam_edge','reflection','foam','foamlight','glass','nightglow')
+    mat['wf_prelit'] = key in ('light','lamp','beam','beam_edge','reflection','glass','nightglow')
     mat['wf_double_sided'] = True
     if key == 'beam':
         mat['wf_opacity'] = .22
@@ -158,7 +167,7 @@ def rock(mesh,cx,cy,cz,sx,sy,sz,seed):
         for j,uv in enumerate(((i/sides,0),((i+1)/sides,0),((i+.5)/sides,.05))): mesh.rock_uv[start+j] = uv
 
 
-texture('sea','water-source.png',(128,128),(.19,.38,.62))
+texture('sea','water-source.png',(128,128),flat((.19,.38,.62)))
 texture('rock','stone-source.png',(512,512),(.52,.55,.58))
 actor('Level','levelobj')
 actor('Room','room',bounds=(-60,-60,-30,60,60,50))
@@ -167,9 +176,9 @@ actor('Player','player',pos=(0,20,0))
 actor('Camera','camera',pos=model.CAMERA_STILL[:3],fields={'Mobility':'Camera','Moves Between Rooms':'True','FoggingStartDistance':900.,'FoggingCompleteDistance':1000.})
 actor('LookAt','target',pos=model.CAMERA_STILL[3:])
 actor('cs_wide','camshot',pos=model.CAMERA_STILL[:3],fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
-actor('Ambient','light',fields={'lightType':'Ambient','lightRed':.50,'lightGreen':.52,'lightBlue':.62})
-sun = actor('Moonlight','light',fields={'lightType':'Directional','lightRed':.75,'lightGreen':.80,'lightBlue':1.})
-sun.rotation_euler = (0,math.radians(45),math.radians(90))
+actor('Ambient','light',fields={'lightType':'Ambient','lightRed':AMBIENT[0],'lightGreen':AMBIENT[1],'lightBlue':AMBIENT[2]})
+sun = actor('Moonlight','light',fields={'lightType':'Directional','lightRed':MOONLIGHT[0],'lightGreen':MOONLIGHT[1],'lightBlue':MOONLIGHT[2]})
+sun.rotation_euler = (0,math.radians(MOONLIGHT[3]),math.radians(MOONLIGHT[4]))
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x080f1c})
 actor('LighthouseSettings','lighthousesettings',fields={'Editor Label':'Lighthouse'})
 
@@ -333,8 +342,10 @@ lines = [r'\ Lighthouse: seconds beam, minutes boat, counted local hours.',
          ': lh-beam INDEXOF_WALL_SECOND read-mailbox 60 / ;',
          ': lh-wave-step 870 read-mailbox if 700 read-mailbox INDEXOF_DELTA_TIME read-mailbox 0 max .1 min 12 / + dup 1 >= if 1 - then 700 write-mailbox then ;']
 lines.extend(spline_word(i) for i in range(6))
-lines.append(': lh-tick')
-lines.append(' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | 780 write-mailbox')
+ambient,moonlight = tod.authored(AMBIENT,MOONLIGHT)
+lines += tod.choice_word('lh',idx['LighthouseSettings'],fields[tod.FIELD]['index'])+tod.dark_word('lh')
+lines += tod.light_words('lh',{idx['Ambient']:ambient,idx['Moonlight']:moonlight})
+lines.append(': lh-tick lh-lights lh-dark 780 write-mailbox')
 for i in range(11): lines.append(f' INDEXOF_WALL_HOUR read-mailbox 12 mod {i} > {800+i} write-mailbox')
 lines += [f' {idx["LighthouseSettings"]} {water_motion} property@ if 0 <> else drop 1 then 870 write-mailbox',
           ' 870 read-mailbox 871 write-mailbox',

@@ -9,6 +9,7 @@ sys.path[:0]=[str(ROOT/'wftools'),str(ROOT/'wflevels/clock_common')]
 import wf_blender, wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
+import time_of_day as tod
 OAS=ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 wf_blender.register()
@@ -21,7 +22,7 @@ materials={}
 for key,rgb in COLORS.items():
     mat=bpy.data.materials.new(key);mat.use_nodes=True;mat.diffuse_color=(*rgb,1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(*rgb,1)
-    mat['wf_prelit']=True;mat['wf_double_sided']=True
+    mat['wf_prelit']=key in ('amber','green','red','amberhaze','greenhaze','redhaze','nightlight');mat['wf_double_sided']=True
     if key.endswith('haze'):mat['wf_opacity']=.07 if key=='gauzehaze' else .22
     materials[key]=mat
 
@@ -61,7 +62,8 @@ director=actor('Director','director');actor('Player','player',pos=(0,15,0))
 actor('Camera','camera',pos=(0,-6,11.5),fields={'Mobility':'Camera','Moves Between Rooms':'True','FoggingStartDistance':900.,'FoggingCompleteDistance':1000.})
 actor('LookAt','target',pos=(0,0,1.9))
 actor('cs_wide','camshot',pos=(0,-6,11.5),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':40.,'Pan Time In Seconds':0.})
-actor('Ambient','light',fields={'lightType':'Ambient','lightRed':.5,'lightGreen':.5,'lightBlue':.5})
+actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
+actor('Sun','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x030507})
 actor('MirrorHazeSettings','mirrorhazesettings',fields={'Editor Label':'Mirror and Haze'})
 actor('HazeProbe','target')
@@ -128,8 +130,9 @@ lines=[r'\ Mirror and Haze: wall-clock hands with sub-second seconds motion.',
  ': mh-s INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 60 / ;',
  ': mh-m INDEXOF_WALL_MINUTE read-mailbox mh-s + 60 / ;',
  ': mh-h INDEXOF_WALL_HOUR read-mailbox 12 mod mh-m + 12 / ;',
- ': mh-tick mh-sub',
- ' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | 780 write-mailbox',
+ *tod.choice_word('mh',idx['MirrorHazeSettings'],fields[tod.FIELD]),*tod.dark_word('mh'),
+ *tod.light_words('mh',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN}),
+ ': mh-tick mh-sub mh-lights mh-dark 780 write-mailbox',
  f' {idx["MirrorHazeSettings"]} {haze} property@ if 0 <> else drop 1 then 840 write-mailbox',
  f' 840 read-mailbox INDEXOF_X_POS {idx["HazeProbe"]} write-actor-mailbox']
 for name,phase in (('Hour','mh-h'),('Minute','mh-m'),('Second','mh-s')):

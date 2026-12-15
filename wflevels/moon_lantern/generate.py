@@ -14,6 +14,7 @@ import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
+import time_of_day as tod
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -163,7 +164,12 @@ for i in range(32):actor('Moon'+str(i),'platform',phase_moon(i/32),pos=(0,-2.65,
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
 catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),str(OAS/'moonlanternsettings.oad')],text=True))
-drift=next(f['index'] for f in catalog['fields'] if f['key']=='Camera drift')
+fields={f['key']:f['index'] for f in catalog['fields']};drift=fields['Camera drift']
+# The time is two dark shadows on the stone, so every look keeps the stone about as bright as in Local and changes its
+# colour, and the dim ones deepen the shadows.
+ambient=((.5,.5,.56),(.62,.46,.50),(.76,.78,.82),(.72,.42,.36),(.32,.42,.80))
+sun=((1.,.88,.70,40,90),(1.,.72,.56,40,45),(1.,1.,.95,60,90),(1.,.50,.20,40,135),(.20,.32,.62,50,90))
+deeper=((1,1,1),(.4,.4,.4),(1,1,1),(.4,.4,.4),(.4,.4,.4))
 lines=[r'\ Moon Lantern: local time and approximate UTC lunar elongation.',
  ': ml-h INDEXOF_WALL_HOUR read-mailbox 12 mod 12 / INDEXOF_WALL_MINUTE read-mailbox 720 / + INDEXOF_WALL_SECOND read-mailbox 43200 / + ;',
  ': ml-m INDEXOF_WALL_MINUTE read-mailbox 60 / INDEXOF_WALL_SECOND read-mailbox 3600 / + ;',
@@ -171,8 +177,10 @@ lines=[r'\ Moon Lantern: local time and approximate UTC lunar elongation.',
  ': ml-frac dup floor - dup 1 >= if 1 - then ;',  # the engine floor; a tiny negative rounds to 1, which wraps to 0 as the old loop did
  ': ml-moon 218.316 ml-day 13.176396 * + ml-day 13.064993 * 134.963 + 360 / sin-rev 6.289 * + ;',
  ': ml-sun 280.460 ml-day .9856474 * + ml-day .9856003 * 357.528 + 360 / sin-rev 1.915 * + ;',
- ': ml-tick',
- ' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | 780 write-mailbox',
+ *tod.choice_word('ml',idx['MoonLanternSettings'],fields[tod.FIELD]),*tod.dark_word('ml'),
+ *tod.light_words('ml',{idx['Ambient']:ambient,idx['Key']:sun}),
+ *tod.tint_words('ml',{idx['HourShadow']:COLORS['shadow'],idx['MinuteShadow']:COLORS['shadow2']},deeper),
+ ': ml-tick ml-lights ml-tints ml-dark 780 write-mailbox',
  ' ml-moon ml-sun - 360 / ml-frac 650 write-mailbox',
  f' 650 read-mailbox INDEXOF_X_POS {idx["PhaseProbe"]} write-actor-mailbox',
  f' ml-h negate INDEXOF_ROTATION_C {idx["HourShadow"]} write-actor-mailbox',

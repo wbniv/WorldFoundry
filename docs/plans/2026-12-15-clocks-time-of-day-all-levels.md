@@ -99,6 +99,41 @@ Four levels needed more than that:
     tide_harbour: PASS
     ```
 
+    **The other levels: PASS.** Each line is from the same command; the frames are in the sheets in [Results](#results).
+
+    ```
+    train_loops 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    train_loops 1008 Local: 0.069 from /build/before, 0.00% of pixels changed
+    train_loops 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    train_loops 2208 Local: 0.069 from /build/before, 0.00% of pixels changed
+    train_loops: PASS
+    bamboo_tipper_pond 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    bamboo_tipper_pond 1008 Local: 0.152 from /build/before, 0.00% of pixels changed
+    bamboo_tipper_pond 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    bamboo_tipper_pond 2208 Local: 0.152 from /build/before, 0.00% of pixels changed
+    bamboo_tipper_pond: PASS
+    moon_lantern 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    moon_lantern 1008 Local: 0.031 from /build/before, 0.00% of pixels changed
+    moon_lantern 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    moon_lantern 2208 Local: 0.031 from /build/before, 0.00% of pixels changed
+    moon_lantern: PASS
+    metronome_forest 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    metronome_forest 1008 Local: 0.079 from /build/before, 0.00% of pixels changed
+    metronome_forest 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    metronome_forest 2208 Local: 0.079 from /build/before, 0.00% of pixels changed
+    metronome_forest: PASS
+    lighthouse 1008 Local restored: 0.321 from the first Local frame, 0.36% of pixels
+    lighthouse 1008 Local: 0.219 from /build/before, 0.01% of pixels changed
+    lighthouse 2208 Local restored: 0.313 from the first Local frame, 0.32% of pixels
+    lighthouse 2208 Local: 0.220 from /build/before, 0.02% of pixels changed
+    lighthouse: PASS
+    mirror_haze 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    mirror_haze 1008 Local: 0.016 from /build/before, 0.00% of pixels changed
+    mirror_haze 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    mirror_haze 2208 Local: 0.011 from /build/before, 0.00% of pixels changed
+    mirror_haze: PASS
+    ```
+
 2. The same tool with `--compare` checks Local against captures made before the change.
 3. [`tests/test_clock_time_of_day.py`](../../tests/test_clock_time_of_day.py) runs the shared words in the engine's Forth VM and checks every level's field, phone form and director. Each level's own tests run too.
 
@@ -116,6 +151,12 @@ Four levels needed more than that:
 
 ## Results
 
-| Level | Done | Local against before (10:08 / 22:08) | Capture |
-|---|---|---|---|
-| Tide Harbour 1.1.0 | 2026‑12‑15 | same, 0.00 % of pixels / same, 0.00 % | [sheet](2026-12-15-clocks-time-of-day-all-levels/tide_harbour.png) |
+| Level and About version | Done | Local against before (10:08 / 22:08) | Closest two choices | Capture |
+|---|---|---|---|---|
+| Tide Harbour 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 23.97 | [sheet](2026-12-15-clocks-time-of-day-all-levels/tide_harbour.png) |
+| Train Loops 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 3.48 | [sheet](2026-12-15-clocks-time-of-day-all-levels/train_loops.png) |
+| Bamboo Tipper and Pond 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 15.47 | [sheet](2026-12-15-clocks-time-of-day-all-levels/bamboo_tipper_pond.png) |
+| Moon Lantern 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.52 | [sheet](2026-12-15-clocks-time-of-day-all-levels/moon_lantern.png) |
+| Metronome Forest 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 2.94 | [sheet](2026-12-15-clocks-time-of-day-all-levels/metronome_forest.png) |
+| Lighthouse 1.1.0 | 2026‑12‑15 | 0.01 % of pixels / 0.02 % | 2.25 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lighthouse.png) |
+| Mirror and Haze 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.02 | [sheet](2026-12-15-clocks-time-of-day-all-levels/mirror_haze.png) |

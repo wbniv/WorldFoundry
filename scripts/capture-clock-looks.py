@@ -43,9 +43,9 @@ LOOKS = ("local", "dawn", "day", "dusk", "night")
 OK, UP, DOWN, RIGHT, LEFT = 1, 1 << 11, 1 << 12, 1 << 13, 1 << 14       # wfsource/source/hal/sjoystic.h
 TIME_MBX = 1906                      # the level clock: it stops while the settings form is open
 SPARE_CELL = 1899                    # a global user cell no clock's director uses: the frame counter below
-TIME_SECTION = 1                     # the form's second section, in every clock's settings type
 DISTINCT = 1.0                       # mean channel difference (0 to 255) that counts as another look
-SAME = 0.35                          # and the most two frames of one look may differ (water and lanterns move)
+SAME = 0.35                          # and the most two frames of one look may differ (water and lanterns move), unless
+MOVED = 0.01                         # no more than this share of the pixels changed (the Lava lamp's wax drifts)
 
 
 def settings_type(level):
@@ -55,6 +55,16 @@ def settings_type(level):
     found = [t for t in registry if t[:-len("Settings")].lower() in names and t not in ("LevelRenderSettings", "LevelSettings")]
     assert len(found) == 1, (level, names, found)
     return found[0]
+
+
+def time_section(level):
+    """Which section of the form Time of day is in, from the phone form: the same type, so the same order."""
+    asset = ROOT / "android/screensaver/src/clocks/assets" / f"{level.replace('_', '-')}-settings.json"
+    (owner,) = [o for o in json.loads(asset.read_text())["objects"] if o["type"] == settings_type(level)]
+    groups = list(dict.fromkeys(s.get("group") for s in owner["settings"]))
+    (group,) = [s["group"] for s in owner["settings"] if s["key"] == "Time of day"]
+    assert next(s["key"] for s in owner["settings"] if s.get("group") == group) == "Time of day", "not the first field of its section"
+    return groups.index(group)
 
 
 class Keyboard:
@@ -97,6 +107,7 @@ class Keyboard:
 class Engine:
     def __init__(self, level, stamp, iff, port, log, extra=()):
         kind = settings_type(level)
+        self.level = level
         source = "".join((ROOT / "wfsource/source/oas" / f"{kind.lower()}.oas").read_text())
         camera = "Camera drift" if "clocksettings.inc" in source else "Camera motion"
         env = dict(os.environ, WF_WALL_CLOCK=f"{stamp}@0", WF_REST_PORT="0")
@@ -109,6 +120,7 @@ class Engine:
             preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CORE, (0, 0)))
         self.client = BridgeClient(port=port, timeout=120)
         self.count = 0
+        self.section = None
         self.player = json.loads((ROOT / "wflevels" / level / "actor-map.json").read_text())["indices"]["Player"]
         self.client.watch(idx=self.player, mailbox=SPARE_CELL)
         self.client.watch(idx=self.player, mailbox=TIME_MBX)
@@ -154,13 +166,15 @@ class Engine:
 
     def choose(self, presses, form_shot=None):
         """Open the form, press `presses` on Time of day, and apply with Back."""
+        if self.section is None:
+            self.section = time_section(self.level)
         self.client.inject_input("joystick1_raw", OK, duration_frames=-1)
         limit = time.monotonic() + 120
         while not self.form_is_open():
             assert time.monotonic() < limit, "the settings form did not open"
         self.client.inject_input("joystick1_raw", 0, duration_frames=-1)
         self.frames(2)
-        for button in [UP] + [DOWN] * TIME_SECTION + [RIGHT] + list(presses):
+        for button in [UP] + [DOWN] * self.section + [RIGHT] + list(presses):
             self.press(button)
         if form_shot:
             self.shot(form_shot)
@@ -196,16 +210,18 @@ def changed(a, b):
     return float((np.abs(pixels(a) - pixels(b)).max(axis=2) > 8).mean())
 
 
-def sheet(rows, target, width=384):
-    """rows: [(label, [(name, path)])]; one labelled row of thumbnails for each clock time."""
+def sheet(rows, target, width=384, across=3):
+    """rows: [(clock time, [(look, path)])]. Every look at the first time, then Local at the others: a choice looks the
+    same at any hour."""
+    frames = [(f"{rows[0][0]} {name}", path) for name, path in rows[0][1]] + [(f"{label} {r[0][0]}", r[0][1]) for label, r in rows[1:]]
     height = width * 9 // 16
-    out = Image.new("RGB", (width * max(len(r) for _, r in rows), (height + 16) * len(rows)), (16, 16, 16))
+    out = Image.new("RGB", (width * across, (height + 16) * -(-len(frames) // across)), (16, 16, 16))
     draw = ImageDraw.Draw(out)
-    for y, (label, frames) in enumerate(rows):
-        for x, (name, path) in enumerate(frames):
-            out.paste(Image.open(path).convert("RGB").resize((width, height), Image.LANCZOS), (x * width, y * (height + 16) + 16))
-            draw.text((x * width + 4, y * (height + 16) + 2), f"{label}  {name}", fill=(230, 230, 230))
-    out.quantize(255, dither=Image.Dither.NONE).save(target, optimize=True)      # a small PNG: these are committed
+    for i, (label, path) in enumerate(frames):
+        x, y = i % across * width, i // across * (height + 16)
+        out.paste(Image.open(path).convert("RGB").resize((width, height), Image.LANCZOS), (x, y + 16))
+        draw.text((x + 4, y + 2), label, fill=(230, 230, 230))
+    out.quantize(128, dither=Image.Dither.NONE).save(target, optimize=True)      # a small PNG: these are committed
 
 
 def main():
@@ -250,7 +266,7 @@ def main():
                 engine.shot(restored)
                 back = difference(shots[0][1], restored)
                 print(f"{args.level} {hhmm} Local restored: {back:.3f} from the first Local frame, {changed(shots[0][1], restored):.2%} of pixels")
-                if back > SAME:
+                if back > SAME and changed(shots[0][1], restored) > MOVED:
                     bad.append(f"{hhmm}: Local did not come back ({back:.2f})")
                 for i, (name, path) in enumerate(shots):
                     row = [difference(path, other) for _, other in shots]
@@ -262,7 +278,7 @@ def main():
                 d = difference(before, args.compare / before.name)
                 print(f"{args.level} {hhmm} Local: {d:.3f} from {args.compare}, "
                       f"{changed(before, args.compare / before.name):.2%} of pixels changed")
-                if d > SAME:
+                if d > SAME and changed(before, args.compare / before.name) > MOVED:
                     bad.append(f"{hhmm}: Local changed ({d:.2f})")
             rows.append((stamp[11:16], shots))
         finally:

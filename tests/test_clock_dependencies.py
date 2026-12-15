@@ -224,3 +224,9 @@ def test_dial_module_is_tracked_by_every_level_that_imports_it():
     for clock in ("cuckoo_village", "iceland_cuckoo_village"):
         assert (ROOT / "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"
                 in deps.dependencies(clock)), clock
+
+
+def test_the_standalone_wrapper_is_a_build_dependency():
+    """It holds the level's memory sizes. Without it here a raised arena was never built in (Hour Tree, 2026-12-15)."""
+    for clock in deps.ENTRYPOINTS:
+        assert ROOT / f"wflevels/{clock}/{clock}-standalone.iff.txt" in deps.dependencies(clock), clock
