@@ -15,8 +15,7 @@ SOURCE_FILES = (
     'textures/src/flagstones.png', 'textures/src/gold-leaf.png', 'textures/src/drum-wrap.png',
     'textures/src/chorten-render.png', 'textures/src/brocade.png', 'textures/src/house-wall.png',
     'textures/src/window.png', 'textures/src/roof-edge.png', 'textures/src/roof-top.png',
-    'textures/src/stair-tread.png', 'textures/src/parapet-stone.png',
-    'textures/src/rubble-step.png', 'textures/src/timber.png', 'textures/src/chimney-smoke.png',
+    'textures/src/timber.png', 'textures/src/chimney-smoke.png',
 )
 
 
@@ -29,15 +28,18 @@ def texture_for(model: str, color: str, normal_z: float = 0.0) -> str | None:
     if model == 'Snowcaps' and color == 'snow':
         return 'snow-rock'
     if model in ('Terraces', 'TerracesOptimized', 'TerraceSides', 'TerraceSidesSmall'):
-        return {'earth': 'earth-grass', 'stone': 'drystone', 'wallshade': 'drystone'}.get(color)
+        return {'earth': 'earth-grass', 'court': 'flagstones', 'stone': 'drystone', 'rock': 'granite-cliff',
+                'rockdark': 'granite-dark'}.get(color)
+    if model == 'GateSill':
+        return 'flagstones'
+    if model == 'Gate':
+        if color == 'roofred':
+            return 'roof-top' if abs(normal_z) > .7 else 'roof-edge'
+        return {'white': 'hall-whitewash', 'stone': 'drystone', 'darkred': 'red-frieze', 'darkwood': 'timber'}.get(color)
     if model == 'Walls' and color == 'stone':
         return 'drystone'
     if model == 'Boulders':
         return {'rockdark': 'boulder', 'green': 'juniper', 'foliage-red': 'rhododendron'}.get(color)
-    if model == 'StairSlope':
-        return {'rock': 'granite-cliff', 'rockdark': 'granite-dark'}.get(color)
-    if model == 'Stair':
-        return {'stone': 'stair-tread', 'wallshade': 'drystone', 'white': 'parapet-stone', 'rubble-step': 'rubble-step'}.get(color)
     if model.startswith(('house_', 'HouseBlock')):
         if color == 'roofred':
             return 'roof-top' if abs(normal_z) > .7 else 'roof-edge'

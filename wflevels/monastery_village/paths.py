@@ -1,9 +1,9 @@
 """Cloudgate Gompa: the path network as routes, the hour's timetable of trips, and every walker's pose at any second of
-the hour (metres, seconds). The reference for the walkers: timeline.py compiles these same trips into the director, and
-the plan's mockup (docs/plans/2026-12-03-gompa-layout-and-paths/build_mockup.py) draws and checks them.
+the hour (metres, seconds). The reference for the walkers: timeline.py compiles these same trips into the director.
 
 Every trip begins and ends out of sight (behind a door, below the well) or at rest in a stall; a walker is never scaled.
-Plan: docs/plans/2026-12-03-gompa-layout-and-paths.md ("Paths and portals", "The timetable").
+Plans: docs/plans/2026-12-15-gompa-village-climb.md, and docs/plans/2026-12-03-gompa-layout-and-paths.md ("Paths and
+portals", "The timetable").
 """
 import heapq
 import math
@@ -96,7 +96,7 @@ def trip(w, legs, t0, speed=None, day=False, steady=False):
     return {'w': w, 'e': ids, 't': [round(t, 3) for t in ts], 'day': 1 if day else 0}
 
 
-KORA_WAY = ['TL2'] + [k[0] for k in L.KORA] + ['CN']     # the villager going up walks the kora before going in
+KORA_WAY = ['PT'] + [k[0] for k in L.KORA] + ['CN']     # the villager going up walks the kora before going in
 
 
 def route_via(points):
@@ -144,7 +144,7 @@ def timetable(n_houses=L.HOUSES_DEFAULT, villagers=True, others=True):
         if villagers and n_houses:
             t_up, picks_up = L.VILLAGER_UP
             home = L.HOUSES[picks_up[q] % n_houses][0] + 'i'
-            trips.append(trip('Villager0', route(home, 'TL2') + route_via(KORA_WAY) + route('CN', 'HDi'), base + t_up, day=True))
+            trips.append(trip('Villager0', route(home, 'PT') + route_via(KORA_WAY) + route('CN', 'HDi'), base + t_up, day=True))
             t_dn, picks_dn = L.VILLAGER_DOWN
             trips.append(trip('Villager1', route('HDi', L.HOUSES[picks_dn[q] % n_houses][0] + 'i'), base + t_dn, day=True))
         if not others:
@@ -265,7 +265,8 @@ def heading_of(dx, dy):
 
 
 def route_rows(legs, turn=TURN):
-    """The route's table rows (s, x, y, z, h), with the heading ramps inserted (see TURN)."""
+    """The route's table rows (s, x, y, z, h), with the heading ramps inserted (see TURN). Beside a chord shorter than two
+    ramps (the lane's rounded corners) the heading simply turns from vertex to vertex, which takes fewer rows."""
     v = legs_vertices(legs)
     heads = []
     for a, b in zip(v, v[1:]):
@@ -285,16 +286,42 @@ def route_rows(legs, turn=TURN):
 
     rows = [(v[0][0], *v[0][1:4], heads[0])]
     for k in range(1, len(v) - 1):
-        w = min(turn, .45 * seg[k - 1], .45 * seg[k])
         h0, h1 = heads[k - 1], heads[k]
-        if abs(h1 - h0) > 1e-9 and w > 1e-6:
-            rows.append((v[k][0] - w, *at(k - 1, v[k][0] - w), h0))
-            rows.append((v[k][0], *v[k][1:4], (h0 + h1) / 2))
-            rows.append((v[k][0] + w, *at(k, v[k][0] + w), h1))
-        else:
+        if abs(h1 - h0) < 1e-9 or turn <= 0:
             rows.append((v[k][0], *v[k][1:4], h1))
+            continue
+        soft = abs(h1 - h0) < .12                                         # under 43 degrees: part of a rounded corner
+        for k_, h_, way in ((k - 1, h0, -1), (k, h1, 1)):
+            if way > 0:
+                rows.append((v[k][0], *v[k][1:4], (h0 + h1) / 2))
+            if not (soft and seg[k_] < 2 * turn):
+                s_ = v[k][0] + way * min(turn, .45 * seg[k_])
+                rows.append((s_, *at(k_, s_), h_))
     rows.append((v[-1][0], *v[-1][1:4], heads[-1]))
     return rows
+
+
+def with_grade(rows, reach=.5):
+    """The rows with one more column: the climb per metre walked, averaged over `reach` metres either side."""
+    def z(s):
+        for a, b in zip(rows, rows[1:]):
+            if s <= b[0]:
+                return a[3] + (b[3] - a[3]) * max(0.0, s - a[0]) / max(1e-9, b[0] - a[0])
+        return rows[-1][3]
+    return [(*r, (z(r[0] + reach) - z(r[0] - reach)) / (min(rows[-1][0], r[0] + reach) - max(0.0, r[0] - reach))) for r in rows]
+
+
+def pruned(rows, tol=.004):
+    """The rows without those that a straight line between their neighbours already gives (positions within tol metres,
+    headings within a thousandth of a turn): the points where the houses' paths join the lane."""
+    keep = [rows[0]]
+    for r, after in zip(rows[1:], rows[2:]):
+        a = keep[-1]
+        u = (r[0] - a[0]) / (after[0] - a[0])
+        want = [p + (q - p) * u for p, q in zip(a, after)]
+        if max(abs(x - y) for x, y in zip(r[1:4], want[1:4])) > tol or any(abs(x - y) > .001 for x, y in zip(r[4:], want[4:])):
+            keep.append(r)
+    return keep + [rows[-1]]
 
 
 def deck_drop(x):
@@ -310,7 +337,7 @@ def route_length(legs):
 
 
 def time_rows(legs, kind, steady=False):
-    """(seconds from the start, s) at every change of pace along the route: a walker slows on stairs, steps, the well and
+    """(seconds from the start, s) at every change of pace along the route: a walker slows on the climb, in the well and
     in the tunnel (L.SLOW), unless steady (the caravan keeps one pace)."""
     v = L.SPEED[kind]
     rows = [(0.0, 0.0)]

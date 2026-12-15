@@ -30,7 +30,8 @@ SHARED = {"moon_phase": "wflevels/clock_common/moon_phase.py",
           "moon_forth": "wflevels/clock_common/moon_forth.py",
           "clock_mesh": "wflevels/clock_common/clock_mesh.py",
           "clockexpr": "wflevels/clock_common/clockexpr.py",
-          "sky_dome": "wflevels/clock_common/sky_dome.py"}
+          "sky_dome": "wflevels/clock_common/sky_dome.py",
+          "time_of_day": "wflevels/clock_common/time_of_day.py"}
 CROSS_LEVEL = {"cuckoo_village": {
                    "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py",
                    "flowers": "wflevels/cuckoo_village_assets/flowers.py"},

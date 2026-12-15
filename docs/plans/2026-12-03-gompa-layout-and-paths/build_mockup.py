@@ -1,3 +1,4 @@
+# Layout 3 (docs/plans/2026-12-15-gompa-village-climb.md) replaced what this reads: it reproduces layout 2 only at 7f22d7817.
 #!/usr/bin/env python3
 """Build the Cloudgate Gompa layout-2 mockup and check every walker's route.
 

@@ -1,6 +1,6 @@
 # Cloudgate Gompa layout 3: the village is the climb
 
-**Status:** placement plan, awaiting Will’s review. Nothing in the level has changed. · **Level:** `monastery_village` · **Replaces:** the terraces, village lanes and winding stair of [layout 2](2026-12-03-gompa-layout-and-paths.md)
+**Status:** built in the level 2026‑12‑15 (Will: “implement”); frame rate on cast1 still to measure. · **Level:** `monastery_village` · **Replaces:** the terraces, village lanes and winding stair of [layout 2](2026-12-03-gompa-layout-and-paths.md)
 
 Will, 2026‑12‑15: “instead of having rows of houses on terraces which then leads to stairs, have the houses and prayer beads all be part of the inclined path (use stairs sparingly) … connect to top level better than current … just come at it on just 1 side, not a corner.” Earlier the same day, on a first sketch: “not such a smooth, S shape. more jagged and organic”, and “consider how people and animals walking up will fit the whole way, including the top.” I read “prayer beads” as the prayer wheels.
 
@@ -109,21 +109,113 @@ No engine change is needed. Walkers already follow sloping paths on today’s st
 5. Cameras, flags, grazing yaks, boulders and shrubs.
 6. Textures, then cast1: look, frame rate, install.
 
+## Built
+
+What the engine shows, at 24 houses:
+
+<a href="2026-12-15-gompa-village-climb/engine/still-24.png"><img src="2026-12-15-gompa-village-climb/engine/still-24.png" width="700" alt="Still view with all 24 houses"></a>
+
+Changes from the placement plan, each found by a check:
+
+- Two grazing yaks stood against houses H13 and H14; they moved to open ground.
+- The *kani* follows photographs of the gates at Ghap and Kagbeni (links in the [level README](../../wflevels/monastery_village/README.md)): two slab roofs, a painted ceiling, a small chorten on top.
+- The Still view looks 2.5 m higher, so the tower top is in frame.
+- 128 prayer wheels in all: 108 on the climb, 20 at the hall.
+
 ## Verification
 
 1. The level’s layout and path tests pass with every check in the table above, at Houses 0, 14 and 24.
+
+    ```
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_monastery_layout.py tests/test_monastery_props_on_ground.py tests/test_monastery_village.py tests/test_gompa*.py
+    FAILED tests/test_gompa_about.py::test_the_touch_form_draws_the_about_row_from_the_real_catalog_and_card
+    1 failed, 92 passed, 25 skipped in 79.58s (0:01:19)
+    $ scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py
+    5831 frames; worst position 0.930 mm, rotation 9.00e-05 rev, fin-deform 4.76e-05; 0 mismatches
+    $ scripts/in-linux-container.sh python3 tests/forth_dict_usage.py
+    dictionary: 2118 bytes before the director, 104429 after; director 102311 bytes; 26643 of 131072 left
+    ```
+
+    **PASS.** The checks now cast rays at the meshes the level draws, instead of at footprint boxes. The one failure, the About touch form, also failed before this work: the trimmed worktree has no built `libwf_attr_edit.a`.
+
+    Run again after the dial, bridge and flag fixes, now with no test skipped (the 25 skipped above needed tools this worktree had not built, and two of them failed once they ran; both faults are fixed, see step 7):
+
+    ```
+    3 failed, 140 passed in 233.30s (0:03:53)
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_gompa_review.py tests/test_monastery_layout.py
+    34 passed in 55.59s
+    $ scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py
+    5831 frames; worst position 0.930 mm, rotation 9.00e-05 rev, fin-deform 4.76e-05; 0 mismatches
+    ```
+
+    The three: the About touch form as before, and two in `test_gompa_review.py` that pinned the old washing lines, updated and passing in the second run.
+
 2. In the engine, a camera above and behind the gate sees no gap or hollow at the join.
+
+    <a href="2026-12-15-gompa-village-climb/engine/gate-from-court.png"><img src="2026-12-15-gompa-village-climb/engine/gate-from-court.png" width="700" alt="The gate from above the court"></a>
+
+    <a href="2026-12-15-gompa-village-climb/engine/gate-from-lane.png"><img src="2026-12-15-gompa-village-climb/engine/gate-from-lane.png" width="700" alt="The gate from the lane, with a villager walking in"></a>
+
+    **PASS.** `test_no_sky_shows_round_the_gate` and `test_the_gate_is_roofed_and_its_floor_has_no_gap` check the same from five cameras.
+
 3. An engine recording follows the loaded pack yak from the byre to the hall door: no foot off the ground, no part through a wall, wheel or gate.
+
+    [![The pack yak, followed](2026-12-15-gompa-village-climb/engine/follow-yak.png)](2026-12-15-gompa-village-climb/engine/follow-yak.mp4)
+
+    **PASS.** [Recording](2026-12-15-gompa-village-climb/engine/follow-yak.mp4): one engine frame every 2 s, 55 in all, sped up 8 times. In a few frames the camera itself is inside a house or the gate. `test_every_walker_stands_on_the_drawn_ground` and `test_no_walker_passes_through_anything` check the whole path every 0.3 m.
+
 4. The same for a villager from the lowest house, through the gate and round the kora.
+
+    [![The villager, followed](2026-12-15-gompa-village-climb/engine/follow-vil.png)](2026-12-15-gompa-village-climb/engine/follow-vil.mp4)
+
+    **PASS.** [Recording](2026-12-15-gompa-village-climb/engine/follow-vil.mp4): 113 frames, made the same way.
+
 5. Stills from the Still view and all seven Journey stops, day and night; the dial is at least 10 % of picture height.
+
+    <a href="2026-12-15-gompa-village-climb/engine/journey-day.png"><img src="2026-12-15-gompa-village-climb/engine/journey-day.png" width="700" alt="Journey stops by day"></a>
+
+    <a href="2026-12-15-gompa-village-climb/engine/night-and-show.png"><img src="2026-12-15-gompa-village-climb/engine/night-and-show.png" width="700" alt="Still view and Journey stops by night, and the show"></a>
+
+    **PASS.** `test_the_still_view_shows_the_dial_large_enough`. The rings at the rim of the cloud at stop 5 were there before this change.
+
 6. The hour show is unchanged from its cameras.
+
+    **PASS.** The last row of the sheet above, and `test_the_show_keeps_the_dial_and_dancers_in_clear_sight`: no sightline blocked, dial ≥ 20 %, dancers ≥ 8 %. The gate is new at the left of the wide shots.
+
 7. cast1: presented frame rate over the whole Journey, before and after, same settings.
+
+    Presented frames, one whole Journey (300 s after a 40 s warm-up), default settings, 2026‑12‑15 between 17:55 and 18:15, the same engine, each level alone in the app:
+
+    ```
+    | Set | runs | fps | p50 ms | p95 ms | p99 ms | worst ms | missed % | PSS MiB | GL mtrack MiB | thermal |
+    | ev-J-8995d1cdfc34 (layout 2) | 1 | 12.34 | 83.42 | 116.78 | 133.47 | 150.2 | 100.0 | 225.6 | 114.5 | 0 |
+    | ev-J-5ce530ad1839 (layout 3) | 1 | 11.99 | 83.42 | 116.78 | 133.47 | 200.2 | 100.0 | 189.7 | 110.0 | 0 |
+    ```
+
+    **FAIL against the 30 fps floor, before and after.** The layouts cost the same within 0.4 fps. On 2026‑12‑06 the level presented 29.7 fps in the Still view and 22.8 to 30.0 on the Journey ([summary](../investigations/2026-12-12-gompa-30-fps-and-snow-summary.md)), so either something since then slowed it or the dusk and snow of this run cost far more than that day's scene; not found yet. Layout 3 also put two images without mip levels on its largest surfaces (`flagstones`, `granite`). They have them now, with the walls, roofs and dial, and it did **not** raise the frame rate (J‑5fb9f9b3499f, one run):
+
+    ```
+    | ev-J-5fb9f9b3499f (layout 3, mips) | 1 | 11.05 | 83.42 | 116.78 | 150.15 | 350.4 | 99.9 | 204.7 | 121.2 | 0 |
+    ```
+
+    So texture sampling is not what holds it near 12 fps today. The mips stay because the dial and the stone read better from a distance; they cost about 11 MiB of GPU memory. Next: a `--frame-profile` run to split CPU from the rest, and the 2026‑12‑04 and 2026‑12‑12 builds on cast1 to find when it slowed.
+
+    **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
 
 ### Checklist
 
-- [ ] Tests · [ ] Baseline failures noted · [ ] Generated files rebuilt · [ ] Seen on cast1 · [ ] Evidence saved · [ ] Device settings restored · [ ] Docs and level README · [ ] TODO · [ ] Commits · [ ] Worktree removed
+- [x] Tests: see step 1
+- [x] Baseline failures noted: the two in `test_gompa_about.py` (files missing from the trimmed worktree)
+- [x] Generated files rebuilt: `climb.json`, the level; a second build was byte-identical
+- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; the fixed build is not installed yet)
+- [x] Evidence saved: [engine/](2026-12-15-gompa-village-climb/engine/)
+- [x] Device restored: the full Clocks app with its menu is back (J‑36e77f32371c)
+- [x] Docs and level README
+- [x] TODO
+- [x] Commits
+- [ ] Worktree removed
 
-**Not verified:** nothing has been built in the engine. The drawings are grey boxes from the layout numbers, and no frame rate has been measured.
+**Not verified:** the cause of the low frame rate; the dial, bridge and flag fixes on the TV.
 
 ## Files
 

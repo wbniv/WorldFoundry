@@ -93,7 +93,7 @@ def source_material(key, prelit=False, double=False, repeat=False):
     # Blender lazily loads PNG pixels; scale also materializes them for TGA.
     width, height = img.size
     edge = 128 if key == 'chimney-smoke' else 1024 if key.endswith('-tile2') or key in (
-        'granite-cliff', 'granite-dark', 'clock-face', 'stair-tread',
+        'granite-cliff', 'granite-dark', 'clock-face',
         'house-wall', 'drystone', 'hall-whitewash', 'roof-edge', 'window',
         'earth-grass', 'flagstones', 'boulder',
     ) else 512
@@ -209,8 +209,9 @@ def build_mesh(name, m):
             axes = sorted(sorted(range(3), key=lambda j: abs(poly.normal[j]))[:2])
             if key and name not in ('Dial', 'DialLit') and not name.startswith('Smoke'):
                 # Larger repeats on extensive surfaces avoid thousands of
-                # extra triangles; keep stair and prop detail at four metres.
-                repeat = (16.0 if name == 'Rock' else
+                # extra triangles; keep prop detail at four metres.
+                repeat = (16.0 if name == 'Rock' or key.startswith('granite') else
+                          8.0 if key.startswith('earth-grass') or name.startswith('Terraces') else
                           4.0 if name in ('Terraces', 'TerracesOptimized', 'TerraceSides', 'TerraceSidesSmall', 'Walls') else
                           8.0 if name == 'Monastery' or name.startswith('HouseBlock') else 4.0)
                 pieces = fragments(points, axes, repeat=repeat)
