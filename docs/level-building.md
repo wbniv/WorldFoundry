@@ -565,7 +565,7 @@ The include only adds the sheet. The name, version and picture are a chunk insid
 | Pack | Show framerate | Mipmapping | About | Camera choice | Time of day |
 |---|---|---|---|---|---|
 | Clocks, 19 levels | 19 | 19 | 19 | 19 | **3**: Minute Machine, Triple-axis Tourbillon, Yule Lads' Cove |
-| Aquarium, 12 levels | 12 | **0**: not rebuilt since it was added | **0** | not required | not required |
+| Aquarium, 12 levels | 12 | 12 | 12 | not required | not required |
 
 [The Clocks audit](investigations/2026-12-14-clocks-common-settings.md) lists the 16 clocks still without Time of day.
 
