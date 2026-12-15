@@ -13,3 +13,5 @@ export AQUARIUM_FOLLOWER_ASSET=discus
 blender --background --python-exit-code 1 --python wflevels/aquarium/blender_create_aquarium.py
 bash wftools/wf_blender/build_level_binary.sh aquarium_discus
 python3 scripts/attach_indexed_palette.py wflevels/aquarium_discus-standalone.iff wflevels/aquarium_discus/discus-palettes.bin wflevels/aquarium_discus-standalone.iff
+# The About card (name, version, picture), after the level's other payloads
+python3 scripts/aquarium_about.py aquarium_discus wflevels/aquarium_discus-standalone.iff wflevels/aquarium_discus-standalone.iff

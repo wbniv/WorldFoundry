@@ -79,7 +79,9 @@ def main() -> int:
     ap.add_argument("--shots", default="40,160", help="frames to screenshot, comma-separated")
     ap.add_argument("--watch", default="", help="extra actor indices whose position and scale are recorded")
     ap.add_argument("--port", type=int, default=18421)
+    ap.add_argument("--size", default="1280x720", help="window size; the Xvfb screen must be as large")
     args = ap.parse_args()
+    width, height = (int(n) for n in args.size.split("x"))
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     level = args.level.resolve()
@@ -90,7 +92,7 @@ def main() -> int:
     player, director = names.index("Player") + 1, names.index("Director") + 1
     extra = [int(x) for x in args.watch.split(",") if x]
     shots = {int(x) for x in args.shots.split(",") if x}
-    cmd = [str(args.engine.resolve()), f"-L{level}", "-rate20", "-width=1280", "-height=720", "--no-fps",
+    cmd = [str(args.engine.resolve()), f"-L{level}", "-rate20", f"-width={width}", f"-height={height}", "--no-fps",
            # room for the tanks' largest textures (the Lionfish's 512x272 body), as the device's VRAM has
            "--vram-width=4096", "--vram-height=2048", "--vram-slot-width=1024", "--vram-slot-height=1024",
            "--vram-perm-width=1024", "--vram-perm-height=1024",

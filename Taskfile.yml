@@ -1386,6 +1386,7 @@ tasks:
             2>&1 | { grep -E '^\[aquarium\]|^Info: Exported|Error|Traceback|Assert' || true; }
           test -s wflevels/aquarium/aquarium.lev
           bash wftools/wf_blender/build_level_binary.sh aquarium
+          python3 scripts/aquarium_about.py aquarium wflevels/aquarium-standalone.iff wflevels/aquarium-standalone.iff
         else
           WF_AQUARIUM_FORWARD_OPTIONS=1 bash scripts/aquarium-levels.sh update aquarium
         fi
