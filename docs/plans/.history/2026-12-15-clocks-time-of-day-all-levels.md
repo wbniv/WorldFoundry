@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/86193878d) | Time of day plan: the merged tree's test results |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8368c79f8) | Time of day: the clock is readable in every look |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/632dd9c90) | Audit: require About in both packs, the camera choice and Time of day on clocks |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/6c4f2b3f3) | Time of day on Cloudgate Gompa |
@@ -10,6 +11,11 @@
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8a881c1fa) | Tide Harbour: Time of day replaces Night preview; shared words and capture tool |
 
 <!--history-meta v1
+86193878d	author	Will Norris
+86193878d	added	2
+86193878d	deleted	2
+86193878d	files	1
+86193878d	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 8368c79f8	author	Will Norris
 8368c79f8	added	67
 8368c79f8	deleted	17

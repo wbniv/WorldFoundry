@@ -1,6 +1,6 @@
 # Time of day on every Clocks level
 
-**Status, 2026‑12‑15:** all 16 levels are done and checked on the PC, on branch `clocks-time-of-day`. The device check (step 5) is open.
+**Status, 2026‑12‑15:** all 16 levels are done, checked on the PC and merged to `2026-new-level`. The device check (step 5) is open.
 
 TODO entry: "Clocks: add Time of day to the 16 levels without it, Tide Harbour first" in [TODO.md](../../TODO.md).
 
@@ -338,3 +338,5 @@ lantern_bridge        dial          local 15.2 dawn 14.0 day 15.2 dusk  8.0 nigh
 | Dutch Cuckoo Village 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 14.08 | [sheet](2026-12-15-clocks-time-of-day-all-levels/dutch_cuckoo_village.png) |
 | Lantern Bridge 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 14.44 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lantern_bridge.png) |
 | Cloudgate Gompa 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 18.47 | [sheet](2026-12-15-clocks-time-of-day-all-levels/monastery_village.png) |
+
+**On the merged tree, 2026‑12‑15 22:15** (162 test files that touch the clocks, the settings or About): 1746 passed, 170 skipped, 7 failed. Four failures are old (`test_cuckoo_village_size`, `test_dutch_house_atlas`, `test_bundle_tasks`, the balcony on/off setting). Two compare with app files that the next app build makes again. One, `test_planted_font_only_repacks_bundle`, came from the Aquarium About merge and is fixed.
