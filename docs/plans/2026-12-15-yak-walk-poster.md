@@ -12,45 +12,39 @@ Cloudgate Gompa's yaks used to skate: each planted hoof slid 23.9 cm a step. Si
 
 One A3 page in the family of the [sea star](2026-11-20-sea-stars-poster.md), [lava lamp](../reference/lava-lamp-poster/README.md) and [tide](../reference/chao-phraya-tide-poster/README.md) posters. It is for someone who likes animals or animation and has never rigged a leg. It says: most people get this wrong, here is the order, here is why feet slide, here is the cure.
 
-### Landscape, with 24 frames (Will's choice of direction, 2026‑12‑15)
+### Landscape: one cycle as a film strip
 
-Will: "do another variation of a3 landscape that way you can have many animation frames", and "do the hero yak as natural and do the animation step using better body details in the himalyan colors".
+[![Landscape poster: Himalayan yak, film strip of eight frames](2026-12-15-yak-walk-poster/landscape.png)](2026-12-15-yak-walk-poster/landscape.html)
 
-[![Landscape poster with 24 animation frames](2026-12-15-yak-walk-poster/landscape.png)](2026-12-15-yak-walk-poster/landscape.html)
+### Portrait: the four steps as a film strip
 
-- **One whole cycle, 24 frames, 15 a second**: 1.6 s and 0.70 m. Four columns, one per step; six frames down each.
-- **Time runs down the page on purpose.** A standing hoof then stays on one dotted vertical line, so the poster's main point can be checked with a ruler.
-- **The big yak is the natural-history painting; the frames wear the Himalayan colours.** Codex repainted that yak without legs ([`body-thangka.png`](../reference/yak-walk-poster/art/body-thangka.png)), and the script puts legs posed by the level's walk under the same body in all 24 frames. Codex never draws a walking leg there, so none can be wrong.
-- **Colour means movement:** the swinging leg is in its own colour, standing legs are indigo, and each hoof keeps its leg's colour throughout.
-- **Left out for space:** the portrait's "distance, not time" panel and the cow table, which is now one sentence.
+[![Portrait poster: Himalayan yak, film strip of four frames](2026-12-15-yak-walk-poster/portrait.png)](2026-12-15-yak-walk-poster/portrait.html)
 
-### Portrait, the earlier variation
+Both follow Will's directions of 2026‑12‑15:
 
-**Option A, natural-history plate.** It reads as a real animal, so the diagrams below it look like facts about one.
-
-[![Poster with the natural-history plate](2026-12-15-yak-walk-poster/poster-plate.png)](2026-12-15-yak-walk-poster/poster-plate.html)
-
-**Option B, Himalayan mineral colours.** Closer to the level's prayer flags and painted beams, and bolder from across a room; less like a real coat.
-
-[![Poster with the Himalayan-style painting](2026-12-15-yak-walk-poster/poster-thangka.png)](2026-12-15-yak-walk-poster/poster-thangka.html)
+- **The big yak wears the Himalayan colours; the frames show the realistic one** ("make main yak the himalyan one and use realistic one in animation frames"). Codex repainted the realistic yak without legs ([`body-plate.png`](../reference/yak-walk-poster/art/body-plate.png)); the script puts legs posed by the level's walk under it. Codex draws no leg in any frame, so none can be wrong.
+- **Eight frames across the landscape page** ("so you could have the original 8 frames of animation"), an eighth of a cycle apart. Portrait keeps four, one for each step, because the yaks would be too small with eight. An earlier 24-frame version was dropped.
+- **A film strip after Muybridge** ("i was imagining a film strip decoration around the frames (think muybridge look)"): perforated film and a numbered grid behind the animal. The grid is fixed to the ground and the camera keeps abreast of the yak. Line 4 is red: the left hind hoof lands on it and stays on it while the yak walks on past.
+- **Movement during each step, on both posters** ("this is what makes it realistic rather than sliding"). Panel 2 follows one step at lift-off, half way and landing, on one fixed ground. The body rolls 17.5 cm over three standing hooves; the fourth hoof covers 70 cm, starting and landing at almost no speed and reaching about 2.6 m/s half way.
 
 | Part | What it says | Where it comes from |
 |---|---|---|
 | Painting | one yak, three hooves down and one in the air | Codex, following leg positions from our walk |
 | 46.6 % | how many walking animals in museums, textbooks and toy shops are posed wrong, of 307 checked | [Horváth et al. 2009](https://arago.elte.hu/sites/default/files/QuadrupedGaitErrors_CB.pdf) |
-| Strip | the four steps of a cycle, one hoof in the air in each; the lift is drawn three times higher than the level's 6 cm, and says so | computed from `timeline.leg_pose` |
+| Film strip | one cycle in eight frames (portrait: four); standing hooves stay on the numbered grid; the lift is drawn three times higher than the level's 6 cm, and says so | computed from `timeline.leg_pose` |
 | 1 Four beats | left hind, left fore, right hind, right fore, a quarter cycle apart | Horváth et al.; `YAK_LEGS` |
-| 2 A planted hoof stays put | 23.9 cm before, 0.0 cm now | the gait study |
-| 3 One leg, one cycle | ¾ down, ¼ up, 26° each way, and why it is an arcsine | `DUTY`, `REACH`, `LIFT` |
-| 4 Distance, not time | hooves stay planted at any speed | `yak_legs` |
-| 5 Stopping | end each walk on a quarter cycle | `rest_stride` |
-| 6 Uphill | the body tilts, the legs stay upright | `yak_legs`, `grade` |
-| 7 Other gaits | pace and trot are the same legs with other start times | [University of Minnesota, pace](https://vanat.ahc.umn.edu/gaits/pace.html) and [trot](https://vanat.ahc.umn.edu/gaits/trot.html) |
-| 8 Cow and yak | measured cattle beside our numbers | [Tijssen et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294546/) |
+| 2 During each step | body +17.5 cm, swinging hoof +70 cm, standing hooves 0 | computed from `timeline.leg_pose` |
+| 3 A planted hoof stays put | 23.9 cm before, 0.0 cm now | the gait study |
+| 4 One leg, one cycle | ¾ down, ¼ up, 26° each way, and why it is an arcsine | `DUTY`, `REACH`, `LIFT` |
+| 5 Distance, not time | hooves stay planted at any speed | `yak_legs` |
+| 6 Stopping | end each walk on a quarter cycle | `rest_stride` |
+| 7 Uphill | the body tilts, the legs stay upright | `yak_legs`, `grade` |
+| 8 Other gaits | pace and trot are the same legs with other start times | [University of Minnesota, pace](https://vanat.ahc.umn.edu/gaits/pace.html) and [trot](https://vanat.ahc.umn.edu/gaits/trot.html) |
+| Footer | the timing is fitted to 17 dairy cows | [Tijssen et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294546/) |
 | 9 Forth | one leg, in the level's own script | `monastery_village.lev` |
 | QR code | the gait study's film | [gait-study.mp4](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4) |
 
-**What the poster must admit.** We found no study of how yaks walk, so the figures come from 17 dairy cows, and the poster says so. The cows' 0.45 s swing is worked out from their stance time and share of the cycle, not printed in the paper; it stays marked "about". The level's yaks only walk: pace and trot are general knowledge, not something we animated.
+**What the poster must admit.** We found no study of how yaks walk, so the figures come from 17 dairy cows, and the poster says so. The level's yaks only walk: pace and trot are general knowledge, not something we animated.
 
 ## How it is made
 
@@ -92,18 +86,18 @@ sequenceDiagram
     end
 ```
 
-Both test paintings passed that check at the first attempt, by eye. The knee of the raised leg is the painter's: our legs are rigid and hide under the fur, and the guide draws a bend only so the painting looks alive. Prompts, pictures and provenance are in [`docs/reference/yak-walk-poster/`](../reference/yak-walk-poster/art/PROVENANCE.md). At 167 mm wide on the page the painting prints at about 234 dpi.
+Both test paintings passed that check at the first attempt, by eye. The knee of the raised leg is the painter's: our legs are rigid and hide under the fur, and the guide draws a bend only so the painting looks alive. Prompts, pictures and provenance are in [`docs/reference/yak-walk-poster/`](../reference/yak-walk-poster/art/PROVENANCE.md). At 220 mm wide on the landscape page the painting prints at about 177 dpi.
 
 ## Steps
 
-1. `make_poster.py` in `docs/reference/yak-walk-poster/`, from `make_landscape.py`: hero painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.
-2. `export_poster.py`, from the sea-star poster's: one A3 page, bottom margin at least 6 mm, clickable links and QR code.
-3. `tests/test_poster_yak_walk.py`: the printed numbers equal the walk's; the Forth matches the level line for line; every source number has a source; the PDF is one A3 page.
+1. `make_poster.py` in `docs/reference/yak-walk-poster/`, from `make_posters.py`: hero painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.
+2. `export_poster.py`, from the sea-star poster's: one A3 page for each layout, bottom margin at least 6 mm, clickable links and QR code.
+3. `tests/test_poster_yak_walk.py`: the printed numbers equal the walk's; the Forth matches the level line for line; every source number has a source; each PDF is one A3 page.
 4. `task poster-yak-walk` and `task test-poster-yak-walk`; the poster's README; the docs index.
 
 ## Verification
 
-1. `task poster-yak-walk` writes one 297 × 420 mm page with at least 6 mm at the bottom.
+1. `task poster-yak-walk` writes the approved page or pages, landscape 420 × 297 mm and portrait 297 × 420 mm, each with at least 6 mm at the bottom.
 2. `task test-poster-yak-walk` passes.
 3. Mutation: change `DUTY` to 0.70 in a copy; the test fails.
 4. Compare the painting's legs with the pose guide, hoof by hoof.
@@ -130,6 +124,7 @@ Both test paintings passed that check at the first attempt, by eye. The knee of 
 
 ## Decisions
 
-1. **Paintings:** the natural-history yak as the hero, the Himalayan colours for the animation frames (Will, 2026‑12‑15).
-2. **Open: build the landscape only, or the portrait too?** Landscape only, unless Will says otherwise.
-3. **Open: the title.** "How a yak walks", unless Will wants one that puts all four-footed animals first.
+1. **Paintings:** Himalayan colours for the big yak, the realistic yak in the frames (Will, 2026‑12‑15, replacing the opposite choice earlier that day).
+2. **Film strip after Muybridge, and movement during each step on every poster** (Will, 2026‑12‑15).
+3. **Open: print the landscape, the portrait, or both?** Both are kept up to date until Will chooses.
+4. **Open: the title.** "How a yak walks", unless Will wants one that puts all four-footed animals first.

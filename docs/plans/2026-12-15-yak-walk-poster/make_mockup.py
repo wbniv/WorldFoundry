@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build the poster mockups: one self-contained poster-<style>.html per painted hero (reference/yak-walk-poster/art/hero-<style>.png), and its PNG.
-
-Every diagram is computed from the level's own walk (monastery_village/timeline.py); nothing here is drawn by eye.
-    python3 make_mockup.py [-h]
-"""
+"""The diagrams and shared numbers of the yak poster, drawn from the level's walk; make_posters.py lays them out."""
 import argparse
 import base64
 import html
@@ -219,10 +215,13 @@ def qr(url):
 def hero(style):
     from PIL import Image
     im = Image.open(ART / f'art/hero-{style}.png').convert('RGB')
-    im.thumbnail((800, 534))
+    im.thumbnail((860, 574))
+    paper = im.getpixel((6, 6))
+    px = [paper if max(abs(a - b) for a, b in zip(p, paper)) < 26 else p for p in zip(*[iter(im.tobytes())] * 3)]
+    im.frombytes(bytes(v for p in px for v in p))                # a flat background: a small palette would speckle the paper
     b = io.BytesIO()
     im.quantize(112, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.FLOYDSTEINBERG).save(b, 'PNG', optimize=True)
-    return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode(), '#%02x%02x%02x' % im.getpixel((6, 6))
+    return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode(), '#%02x%02x%02x' % paper
 
 
 def panel(n, title, art, text):
@@ -234,53 +233,3 @@ SRC = [('Horváth et al. 2009, Current Biology', 'https://arago.elte.hu/sites/de
        ('University of Minnesota, Gaits: pace and trot', 'https://vanat.ahc.umn.edu/gaits/pace.html')]
 VIDEO = ('https://github.com/wbniv/WorldFoundry/blob/2026-new-level/docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/'
          'yaks/gait-study.mp4')
-
-
-def page(style):
-    img, bg = hero(style)
-    P = [panel(1, 'Four beats, always in this order', footfall(), 'Left hind, left fore, right hind, right fore. Each hoof lands a quarter cycle after the last. Almost every walking four-footed animal does this. <sup>1</sup>'),
-         panel(2, 'A planted hoof stays put', slide(), 'Swing the legs like pendulums and every hoof skates. Ours slid 23.9 cm a step, until we pinned each hoof to the spot where it landed.'),
-         panel(3, 'One leg, one cycle', one_leg(), f'On the ground for ¾ of the cycle, in the air for ¼. While it is down, the hip rides over the hoof: the leg angle is the <i>arcsine</i> of the distance between them.'),
-         panel(4, 'Drive legs by distance, not time', distance(), 'Count metres walked, never seconds. The yak can speed up or dawdle, and the thick lines, hooves on the ground, stay flat.'),
-         panel(5, 'Stopping without a shuffle', stop(), 'Every quarter cycle, one hoof has just landed and the next has not yet lifted. Make each walk end there and the yak stands square on four feet.'),
-         panel(6, 'Uphill', uphill(), 'Tilt the body to the slope and its hips move with it. The legs stay upright, and each hoof takes the height of the ground at its own spot.'),
-         panel(7, 'Same legs, other gaits', gaits(), 'Change only when each leg starts, and how long it stays down, and the same rig can pace or trot. <sup>3</sup>'),
-         panel(8, 'A real cow and our yak', '<table><tr><th></th><th>cows <sup>2</sup></th><th>our yak</th></tr><tr><td>hoof on the ground</td><td>66 %</td><td>75 %</td></tr>'
-               f'<tr><td>swing forward</td><td>about 0.45 s</td><td>0.40 s</td></tr><tr><td>reach ahead</td><td>25°</td><td>{DEG:.0f}°</td></tr><tr><td>speed</td><td>their own pace</td><td>0.43 m/s, an amble</td></tr></table>',
-               'We found no study of how yaks walk, so the numbers come from 17 dairy cows. A slower walk keeps each hoof down for longer.'),
-         panel(9, 'The Forth that moves a hoof', f'<pre>{html.escape(FORTH)}</pre>', 'Copied from the level’s own script; the comments are added and the swing line is cut short.')]
-    srcs = ' '.join(f'<span><sup>{i}</sup> <a href="{u}">{n}</a></span>' for i, (n, u) in enumerate(SRC, 1))
-    return f'''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>How a yak walks: poster mockup ({style})</title><style>
-@page{{size:297mm 420mm;margin:0}}*{{box-sizing:border-box}}body{{margin:0;background:#6b635a;font-family:"DejaVu Sans",Verdana,sans-serif;color:{INK}}}
-.sheet{{width:1188px;height:1680px;margin:0 auto;background:{PAPER};padding:34px 38px;display:flex;flex-direction:column;overflow:hidden}}
-h1{{font:700 66px/1 "DejaVu Serif",Georgia,serif;margin:0;color:{RULE}}}.sub{{font-size:20px;margin:8px 0 12px}}
-.hero{{position:relative;height:404px;background:{bg};border:1px solid #d9cdb5;overflow:hidden}}.hero img{{height:100%;display:block;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
-.fact{{position:absolute;width:186px;font-size:15px;line-height:1.4}}.fact b{{display:block;font:700 40px/1.1 "DejaVu Serif",Georgia,serif;color:{RULE}}}
-.strip{{margin:8px 0 6px}}.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;flex:1}}section{{border-top:3px solid {RULE};padding-top:6px}}
-h2{{font:700 17px/1.2 "DejaVu Serif",Georgia,serif;margin:0 0 5px}}h2 b{{color:{RULE}}}p{{font-size:13.2px;line-height:1.38;margin:4px 0 0}}svg{{display:block}}
-pre{{background:#2b2320;color:#f3e6c8;font:11.3px/1.36 "DejaVu Sans Mono",monospace;padding:8px;margin:0;border-radius:4px}}
-table{{border-collapse:collapse;width:100%;font-size:13px}}td,th{{text-align:left;padding:5px 3px;border-bottom:1px solid #d9cdb5}}th{{color:{RULE}}}sup{{font-size:9px}}
-footer{{display:flex;gap:16px;align-items:center;font-size:12px;border-top:1px solid #b9a888;padding-top:8px}}footer img{{width:62px;display:block}}footer span{{margin-right:14px}}a{{color:#1d5c8a}}
-</style><div class="sheet"><h1>How a yak walks</h1><div class="sub">Animating four-footed animals, from the monastery clock Cloudgate Gompa</div>
-<div class="hero"><img alt="A painted yak walking to the right: the near foreleg is raised and the other three hooves are on the ground" src="{img}">
-<div class="fact" style="left:16px;top:16px"><b>46.6 %</b>of the walking animals checked in museums, textbooks and toy shops had their legs in the wrong place. <sup>1</sup></div>
-<div class="fact" style="right:16px;bottom:14px;text-align:right">This one is right: three hooves down, right fore in the air, {PHASE * 8:.0f}/8 of the way through a step cycle.</div></div>
-<div class="strip">{strip()}</div><div class="grid">{''.join(P)}</div>
-<footer><a href="{VIDEO}"><img alt="QR code: watch our yak walk" src="{qr(VIDEO)}"></a><div><a href="{VIDEO}">Watch it walk</a></div><div style="flex:1">{srcs}<br>Diagrams computed from the level’s own walk. Yak painted by Codex to our leg positions. World Foundry, 2026.</div></footer></div></html>'''
-
-
-def main():
-    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
-    chrome = shutil.which('google-chrome') or shutil.which('chromium')
-    for p in sorted((ART / 'art').glob('hero-*.png')):
-        style = p.stem[5:]
-        out = HERE / f'poster-{style}.html'
-        out.write_text(page(style))
-        with tempfile.TemporaryDirectory(dir=Path.home() / 'tmp') as prof:
-            subprocess.run([chrome, '--headless=new', '--no-sandbox', '--disable-gpu', f'--user-data-dir={prof}', '--hide-scrollbars', '--window-size=1188,1680',
-                            f'--screenshot={out.with_suffix(".png")}', out.as_uri()], check=True, capture_output=True, timeout=120)
-        print(out.name, out.stat().st_size // 1024, 'KB')
-
-
-if __name__ == '__main__':
-    main()
