@@ -13,13 +13,12 @@ flowchart LR
   T["scripts/aquarium_about.py<br/>name, version, picture"] --> C["About card"]
   S --> A["attach the card<br/>last build step"]
   C --> A --> M["menu bundle"]
-  G --> D["Dream variant<br/>own compile"] --> E["attach the same card"]
-  C --> E --> B["Dream bundle"]
+  G --> D["Dream variant<br/>own compile, no card"] --> B["Dream bundle"]
 ```
 
 - The include goes after `global_settings.inc`, so the sheet is last and no field id moves.
 - One table, `CARDS` in [`scripts/aquarium_about.py`](../../scripts/aquarium_about.py), holds the 12 cards, as `scripts/clock_about.py` does for the clocks. The script, `scripts/about_art.py` and the picture are build inputs of the tank.
-- The Dream (screensaver) compiles its own copy of each tank from the exported `.lev`. Without its own card it would say "This level carries no About card", so [`scripts/build-aquarium-screensaver-levels.py`](../../scripts/build-aquarium-screensaver-levels.py) attaches the same card.
+- The Dream (screensaver) compiles its own copy of each tank and gets no card. The Dream and its preview take no remote input, so nobody can open the form there, and 12 cards would add 38&nbsp;MB. Only a test tool that starts a tank by name (the `LEVEL` extra) reads that copy with the remote on; its About sheet then says "This level carries no About card". The first version attached the cards there too; the review took them out.
 - The form and the viewer are the engine's own and do not change, so the real captures below stand in for mockups.
 
 ## The 12 tanks
@@ -41,12 +40,14 @@ The name is the tank's row in the menu. Three settings types use a shorter name 
 | `aquarium_sea_stars` | Sea Stars | 1.0.0 | [sea-stars.png](2026-12-15-aquarium-about/art/sea-stars.png) | Engine capture | 2,342,912 | 4,874,240 |
 | `aquarium_discus` | Discus | 1.0.0 | [discus.png](2026-12-15-aquarium-about/art/discus.png) | Engine capture | 1,232,896 | 3,592,192 |
 
-Sizes are bytes. Both packed bundles grow by 34&nbsp;MB, and the Aquarium APK holds both:
+Sizes are bytes. The Aquarium APK holds both bundles, so it grows by about 30&nbsp;MB:
 
 | Bundle | Before | After |
 |---|---|---|
 | Menu, `wflevels/aquarium-menu-cd.iff` | 26,525,696 | 60,422,144 |
-| Dream, `wflevels/aquarium-screensaver-cd.iff` | 26,533,888 | 60,430,336 |
+| Dream, `wflevels/aquarium-screensaver-cd.iff` | 26,533,888 | 22,446,080 |
+
+The 12 cards are 38&nbsp;MB, nearly all of it uncompressed full-screen artwork. Both bundles also lost 4&nbsp;MB: since `b7ebf8f5d` (2026‑12‑04) the level compiler stores a one-room level's textures once, in the permanent page, and no longer again in a room page. The textured tanks had not been rebuilt since, or had been put back by `f7d411732`. Their scenes are unchanged (step 3).
 
 Only the clownfish had a clean picture of its own under `docs/plans/` or `android/screensaver/art-src/`. The rest of the art there is framed mockups, labelled sheets, or another level. The other 11 pictures are captures of the rebuilt levels with the framerate number off, made by [`make_art.py`](2026-12-15-aquarium-about/make_art.py).
 
@@ -57,7 +58,7 @@ Only the clownfish had a clean picture of its own under `docs/plans/` or `androi
 3. The scene is the same before and after the rebuild.
 4. Existing field ids do not move.
 5. The Aquarium and settings tests pass.
-6. The Dream variants carry the same cards.
+6. The Dream variants carry Mipmapping and no card.
 
 ### 1 and 2. Forms, cards and logs: PASS
 
@@ -130,7 +131,14 @@ The last three fail the same way in an export of `f70aa3523`. The Planted Tank c
 
 ### 6. Dream variants: PASS
 
-All 12 were built into the Dream bundle (no APK) and each file holds an About card. Their forms were not opened.
+Rebuilt in the review, 2026‑12‑15 20:30, after the cards were taken out of the Dream's build:
+
+```text
+aquarium-screensaver-cd.iff  22446080 bytes  Mipmapping=24  ABUT=0
+aquarium-menu-cd.iff         60422144 bytes  Mipmapping=24  ABUT=24
+```
+
+Each tank names Mipmapping twice, and each card shows its tag twice. Every one of the 12 Dream files is its menu tank without the card, to within one 2,048-byte sector.
 
 ### Checklist
 
@@ -147,7 +155,7 @@ All 12 were built into the Dream bundle (no APK) and each file holds an About ca
 - [x] **Commits.** On branch `aquarium-about`, not merged.
 - [ ] **Cleanup.** The worktree stays until the merge.
 
-**Not verified:** the APK, load time, memory and frame rate on a device with the larger bundles; the settings form in the Dream; `task aquarium-check`; the 19 clock tests; why the reef light bake differs.
+**Not verified:** the APK, load time, memory and frame rate on a device with the larger bundles; `task aquarium-check`; the 19 clock tests; why the reef light bake differs.
 
 ## What the rebuild found
 

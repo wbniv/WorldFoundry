@@ -19,7 +19,6 @@ from level_asset_links import link_source_assets
 import level_manifest
 import rotation_timer
 import build_node
-import aquarium_about
 
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = ROOT / "wflevels"
@@ -167,9 +166,6 @@ def build(tank: str) -> Path:
         from attach_indexed_palette import attach
         result = LEVELS / (target_name + '-standalone.iff')
         result.write_bytes(attach(result.read_bytes(), (source / 'discus-palettes.bin').read_bytes()))
-    # The Dream compiles its own level from the exported .lev, so it needs the tank's About card too.
-    result = LEVELS / (target_name + "-standalone.iff")
-    result.write_bytes(aquarium_about.attach(tank, result.read_bytes()))
     check_actor_settings((LEVELS / (target_name + "-standalone.iff")).read_bytes(), tank)
     return LEVELS / (target_name + "-standalone.iff")
 
@@ -279,9 +275,6 @@ def main() -> None:
         print(f"planted screensaver output: {build_planted(os.environ.get('WF_PLANTED_SKIP_BUNDLE') != '1')}", flush=True)
         return
     check_roster(TANKS)
-    if args.incremental:
-        import PIL   # cuts the About cards, so its version is a build input
-        os.environ["WF_BUILD_PILLOW_VERSION"] = PIL.__version__
     for tank in args.tanks or TANKS:
         print(f"Screensaver level: {tank}", flush=True)
         if args.incremental:
@@ -293,12 +286,11 @@ def main() -> None:
                       ROOT / "wftools/iffcomp-rs/target/release/iffcomp",
                       ROOT / "wftools/levcomp-rs/target/release/levcomp",
                       ROOT / "wftools/textile-rs/target/release/textile", *dream_source_assets(tank),
-                      *aquarium_about.inputs(tank),
                       driver_source / SCRIPT_NAMES.get(tank, "screensaver_player.fth")]
             outputs = [LEVELS / (tank + "_screensaver.iff"), LEVELS / (tank + "_screensaver-standalone.iff"),
                        LEVELS / (tank + "_screensaver") / "asset.inc"]
             build_node.run(ROOT / "build-docker/build-nodes" / ("dream-" + tank + ".json"), inputs, outputs,
-                           ["python3", str(Path(__file__)), tank], ["WF_LEVCOMP_ARGS", "WF_BUILD_PILLOW_VERSION"],
+                           ["python3", str(Path(__file__)), tank], ["WF_LEVCOMP_ARGS"],
                            excludes=["__pycache__", "*.pyc", "*.md", "*.log", "*.log.htm"],
                            schema_level=source / (tank + ".lev"), allow_schema_only=True, trace_schemas=True)
             check_dream_assets(tank)

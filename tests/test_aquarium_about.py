@@ -103,8 +103,10 @@ def test_the_card_is_the_last_build_step_and_its_files_are_build_inputs(tank):
     assert set(aquarium_about.inputs(tank)) <= set(tank_dependencies.dependencies(tank))
 
 
-def test_the_dream_variant_attaches_the_same_card_and_rebuilds_with_it():
+def test_the_screensaver_bundle_carries_no_card():
+    """The Dream and its preview take no remote input, so nobody can open the form there; 12 cards cost 38 MB."""
     script = (ROOT / "scripts/build-aquarium-screensaver-levels.py").read_text()
-    assert "aquarium_about.attach(tank, result.read_bytes())" in script
-    assert "*aquarium_about.inputs(tank)" in script
-    assert script.index("from attach_indexed_palette import attach") < script.index("aquarium_about.attach(")
+    assert "aquarium_about" not in script
+    java = ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver"
+    assert "setInteractive(false)" in (java / "AquariumDreamService.java").read_text()
+    assert "remoteInput(" not in (java / "ScreensaverPreviewActivity.java").read_text()
