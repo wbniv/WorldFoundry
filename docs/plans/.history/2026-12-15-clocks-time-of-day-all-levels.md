@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/6c4f2b3f3) | Time of day on Cloudgate Gompa |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/70a118d71) | Time of day on Cuckoo Village, Dutch Cuckoo Village and Lantern Bridge |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/58cee1029) | Time of day on Anamorphic Shards, Hour Tree, Corolla Gauge, Globe and Lava lamp |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/149dfabca) | Six clocks: Time of day for trains, pond, moon lantern, metronomes, lighthouse, mirrors |
@@ -7,6 +8,11 @@
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8a881c1fa) | Tide Harbour: Time of day replaces Night preview; shared words and capture tool |
 
 <!--history-meta v1
+6c4f2b3f3	author	Will Norris
+6c4f2b3f3	added	19
+6c4f2b3f3	deleted	0
+6c4f2b3f3	files	1
+6c4f2b3f3	body	Dawn, Day, Dusk and Night give the sky, the lights, the lit windows, the lamps, the dial's glow, the chimney smoke\nand the vultures another moment to show: 06:15, 12:00, 18:06 or 23:00. The hands, the shows, the walkers, the herd\nand the snow's months keep the real time. Local is the same as before: the old and new models agree on every value\nof 2,880 frames.\n\nThe field comes after the level's own, because the engine reads Yak coat and Flag colours by their place in the\nstructure. The edit in timeline.py stays out of the camera block. About 1.1.0.\n\nPlan: docs/plans/2026-12-15-clocks-time-of-day-all-levels.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 70a118d71	author	Will Norris
 70a118d71	added	18
 70a118d71	deleted	0
