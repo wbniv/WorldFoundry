@@ -35,6 +35,9 @@ point, not a completed release audit of the Aquarium roster.
 
 ## Settings: required for every level
 
+The list of standard settings, and how a level gets each one, is in the guide:
+[Standard level settings](../level-building.md#standard-level-settings).
+
 - [ ] Add and place a level-specific settings object, register its type and
       generate its schema and headers using the established mechanism. Give it
       live fields, connect them to the scene, and provide the normal way to open
