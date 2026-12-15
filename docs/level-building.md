@@ -510,15 +510,22 @@ height). You do nothing to get them:
 
 #### Standard level settings
 
-Every level's settings form carries these. Plan them first, then add the level's own fields.
+Plan these first, then add the level's own fields.
 
-| Setting | Values, default first | Required for | What it does | How a level gets it |
-|---|---|---|---|---|
-| **Show framerate** | On / Off | every level | The frames-per-second counter, bottom right | `@include global_settings.inc`; the engine does the rest |
-| **Mipmapping** | On / Off | every level | Smoother distant textures, where the level has [mip levels](#mipmaps-and-geometry-lod-are-separate) | the same include; the engine does the rest |
-| **About** | read-only: name, version, picture | every level | Says what the level is; selecting the picture opens the full artwork | `@include about_settings.inc`, and a card added at the end of the build ([below](#the-about-card)) |
-| **Camera drift**, or **Camera motion** for a guided tour | Slow / Off, or Journey / Still | every Clocks level | Keeps pixels moving against burn-in; the second choice holds the view still | Camera drift: `@include clocksettings.inc`. Camera motion: a field of your own. The director reads either one |
-| **Time of day** | Local / Dawn / Day / Dusk / Night | every Clocks level | Previews the sky and lighting; hands, calendar, chimes and shows stay on real time | `@include clocktime.inc`; the director reads it |
+**Every level, in every pack:**
+
+| Setting | Values, default first | What it does | How a level gets it |
+|---|---|---|---|
+| **Show framerate** | On / Off | The frames-per-second counter, bottom right | `@include global_settings.inc`; the engine does the rest |
+| **Mipmapping** | On / Off | Smoother distant textures, where the level has [mip levels](#mipmaps-and-geometry-lod-are-separate) | the same include; the engine does the rest |
+| **About** | read-only: name, version, picture | Says what the level is; selecting the picture opens the full artwork | `@include about_settings.inc`, and a card added at the end of the build ([below](#the-about-card)) |
+
+**Clocks only**, as well as the three above. An aquarium or a game level does not need them:
+
+| Setting | Values, default first | What it does | How a level gets it |
+|---|---|---|---|
+| **Camera drift**, or **Camera motion** for a guided tour | Slow / Off, or Journey / Still | Keeps pixels moving against burn-in; the second choice holds the view still | Camera drift: `@include clocksettings.inc`. Camera motion: a field of your own. The director reads either one |
+| **Time of day** | Local / Dawn / Day / Dusk / Night | Previews the sky and lighting; hands, calendar, chimes and shows stay on real time | `@include clocktime.inc`; the director reads it |
 
 Villages add Window lights, Houses, Seasonal events and, once they have audio, Sound: see [the village settings table](howto/cuckoo-clock-village.md#settings-and-sound).
 
