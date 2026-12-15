@@ -1,6 +1,7 @@
 """Compile the local-time timetable and a periodic camera spline to level zForth."""
 from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES, FRIET_OPEN, FRIET_CLOSE, FRY_QUEUE_VIS
 import forth
+import time_of_day as tod        # forth puts clock_common on the path
 
 # Landing, the fry shop, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
 # mill panorama and growers' bank. Each knot pairs an eye with its point of interest.
@@ -97,7 +98,7 @@ LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0)),
 def sky_words(ix):
     # Same envelope as the German village (cuckoo_village/daynight.py): dawn 05:30-06:30, dusk 17:30-18:30.
     out = [': quay-sky',
-           ' cv-hr cv@ 3600 * cv-tm cv@ + cv-s cv!',
+           ' cv-look-sod cv-s cv!',
            ' cv-s cv@ 19800 - 3600 / cv-sm 1 cv-s cv@ 63000 - 3600 / cv-sm - * cv-f cv!',   # daylight
            ' cv-f cv@ 1 cv-f cv@ - * 4 * cv-w cv!',                                          # twilight warmth
            f' cv-f cv@ 3051 {ix["DutchSkyDay"]} write-actor-mailbox',
@@ -121,6 +122,7 @@ def script(ix,fields):
     for word,label,default in [('quay-still','Camera motion',STILL_DEFAULT),('quay-lights','Window lights',1),
                                ('quay-wet','Rain',1)]:
         out.append(f': {word} {who} {fields[label]} property@ if else drop {default} then ;')
+    out+=tod.choice_word('cv',who,fields[tod.FIELD])+tod.seconds_word('cv','cv-hr cv@ 3600 * cv-tm cv@ +')
     out+=forth.hand_words(ix)+forth.clockwork_words(ix)
     out+=camera_words(ix)
     out+=sky_words(ix)
@@ -161,7 +163,7 @@ def script(ix,fields):
           ' then',
           f' cv-sc cv@ 2 * cv-frac -.16 * cv-s cv@ 90 - 30 / cv-sm 1.4 * - {ix["Runoff"]} cv-wz',
           f' cv-sc cv@ 12 / cv-sin .13 * {ix["WaterGlints"]} cv-wx',
-          ' cv-hr cv@ 60 * cv-mi cv@ + cv-s cv!']
+          ' cv-look-sod 60 / floor cv-s cv!']      # the windows' minute of the day
     for i in range(8):
         out.append(f' cv-sc cv@ 6 / {i*.123} + cv-sin .075 * {ix["Lamplight"+str(i)]} cv-wx')
         stagger=(i*5%8)*7.5

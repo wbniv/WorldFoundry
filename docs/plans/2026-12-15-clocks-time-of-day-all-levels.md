@@ -157,6 +157,21 @@ Four levels needed more than that:
     lava_lamp 2208 Local restored: 0.357 from the first Local frame, 0.77% of pixels
     lava_lamp 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
     lava_lamp: PASS
+    cuckoo_village 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    cuckoo_village 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    cuckoo_village 2208 Local restored: 0.004 from the first Local frame, 0.00% of pixels
+    cuckoo_village 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    cuckoo_village: PASS
+    dutch_cuckoo_village 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    dutch_cuckoo_village 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    dutch_cuckoo_village 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    dutch_cuckoo_village 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    dutch_cuckoo_village: PASS
+    lantern_bridge 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    lantern_bridge 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    lantern_bridge 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    lantern_bridge 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    lantern_bridge: PASS
     ```
 
 2. The same tool with `--compare` checks Local against captures made before the change.
@@ -205,3 +220,6 @@ Four levels needed more than that:
 | Corolla Gauge 1.1.0 | 2026‑12‑15 | 0.04 % of pixels / 0.04 % | 5.02 | [sheet](2026-12-15-clocks-time-of-day-all-levels/corolla_gauge.png) |
 | Globe in a 24‑hour Sun Ring 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.21 | [sheet](2026-12-15-clocks-time-of-day-all-levels/globe_sun_ring.png) |
 | Lava lamp 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 9.54 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lava_lamp.png) |
+| Cuckoo Village 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 12.28 | [sheet](2026-12-15-clocks-time-of-day-all-levels/cuckoo_village.png) |
+| Dutch Cuckoo Village 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 14.08 | [sheet](2026-12-15-clocks-time-of-day-all-levels/dutch_cuckoo_village.png) |
+| Lantern Bridge 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 14.44 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lantern_bridge.png) |

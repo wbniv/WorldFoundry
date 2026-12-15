@@ -23,7 +23,7 @@ CATALOG = ROOT / "wftools/wf_attr_edit/target/release/catalog"
 OAS2OAD = ROOT / "wftools/oas2oad-rs/target/release/oas2oad"
 PREP = ROOT / "wftools/prep/prep"
 TYPE = "LanternBridgeSettings"
-FIELDS = {"Camera motion": (0, 1, 0), "Window and lantern lights": (0, 1, 1)}
+FIELDS = {"Camera motion": (0, 1, 0), "Window and lantern lights": (0, 1, 1), "Time of day": (0, 4, 0)}
 
 
 def test_the_reference_model_checks_itself():

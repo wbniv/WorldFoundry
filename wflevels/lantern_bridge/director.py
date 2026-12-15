@@ -11,9 +11,14 @@ drummer's fast strokes turn into a visible 2e-4 revolutions.
 from __future__ import annotations
 
 import math
+import sys
+from pathlib import Path
 
 import layout as L
 import timeline as tl
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'clock_common'))
+import time_of_day as tod  # noqa: E402
 
 TAU = math.tau
 CELLS = ['t', 'sod', 'hr', 'mi', 'sc', 'mday', 'sh', 'wave', 'x', 'y', 'z', 'c', 'f', 'u', 'k', 'n', 'go', 'dance',
@@ -308,13 +313,15 @@ def script(ix, fields):
     out = common()
     for word, label, default in SETTINGS:
         out.append(f': lb-{word} {who} {fields[label]} property@ if else drop {default} then ;')
+    out += tod.choice_word('lb', who, fields[tod.FIELD])
+    out += tod.seconds_word('lb', f'{get("hr")} 3600 * {get("t")} +')
     out += path_words() + troupe_words(ix) + world_words(ix) + camera_words(ix)
     out += [
         ': lb-tick',
         f'  INDEXOF_WALL_SECOND lb@ {put("sc")} INDEXOF_WALL_MINUTE lb@ {put("mi")} INDEXOF_WALL_HOUR lb@ {put("hr")}',
         f'  {get("mi")} 60 * {get("sc")} + {put("t")}',
-        f'  {get("hr")} 3600 * {get("t")} + {put("sod")}',
-        f'  {get("hr")} 60 * {get("mi")} + {put("mday")}',
+        # the sky's and the lights' second and minute of the day: the clock's, or the Time of day setting's
+        f'  lb-look-sod dup {put("sod")} 60 / floor {put("mday")}',
         f'  {get("t")} 24 < if {get("t")} lb-head else {n(tl.LOOP)} then {put("sh")}',
         f'  {get("t")} 24 < if {get("t")} 2 - 1.5 / lb-sm 1 {get("t")} 18.5 - 1.5 / lb-sm - * else 0 then {put("wave")}',
         '  lb-hands lb-dragon lb-pearl lb-lion-l lb-lion-r lb-drummer lb-carp lb-boat lb-life lb-sky lb-cam ;',

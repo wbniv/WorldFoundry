@@ -304,8 +304,8 @@ settings['wf_Mass'] = 0.0
 settings['wf_original_bbox'] = (-.1, -.1, -.1, .1, .1, .1)
 settings['wf_had_authored_bbox'] = True
 catalog = json.loads(subprocess.check_output([str(ROOT / 'wftools/wf_attr_edit/target/release/catalog'), settings['wf_schema_path']], text=True))
-settings_fields = {f['key']: f['index'] for f in catalog['fields'] if f['width'] and f['key'] in tl.SETTINGS_DEFAULTS}
-assert set(settings_fields) == set(tl.SETTINGS_DEFAULTS), settings_fields
+settings_fields = {f['key']: f['index'] for f in catalog['fields'] if f['width'] and f['key'] in (*tl.SETTINGS_DEFAULTS, 'Time of day')}
+assert set(settings_fields) == {*tl.SETTINGS_DEFAULTS, 'Time of day'}, settings_fields
 
 if review_dir:
     # the Bavarian parts and the Classic ones they replace: show one set. The renders are for looking, so the visibility mailboxes

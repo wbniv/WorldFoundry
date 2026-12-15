@@ -23,7 +23,7 @@ def check_director(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, 'timeline', village_vm.tl)
     director = level_modules.load('dutch_cuckoo_village', 'director')
     ix = json.loads((HERE / 'actor-map.json').read_text())['indices']
-    fields = {'Camera motion': 129, 'Window lights': 130, 'Rain': 131}
+    fields = {'Camera motion': 129, 'Window lights': 130, 'Rain': 131, 'Time of day': 132}
     vm = village_vm.mm
 
     class Dutch:
@@ -64,6 +64,23 @@ def check_director(tmp_path, monkeypatch):
             assert writes[ix['Sun'], 3048] == pytest.approx(sun_red, abs=.001)
             # only the layers this moment needs: night by night, day by day, all three through dawn and dusk
             assert [cell(c) for c in director.SKY_CELLS] == [int(day < .999), int(day > .001), int(warm > .005)]
+
+        # Time of day: the sky, the lights and the windows of another moment; everything else keeps the real time.
+        look = {ix[name] for name in ('DutchSkyDay','DutchSkyWarm','Sun','Ambient')}
+        shown = (*director.SKY_CELLS, *range(200,208))
+        def frame(when, choice):
+            host.proc.stdin.write(f'P {ix["DutchCuckooVillageSettings"]} 132 {choice}\n')
+            result = host.frame(when)
+            assert result[:3] == (0, 0, 0)
+            return result[3], [cell(c) for c in shown], [cell(c) for c in (215, 216, director.FRY_QUEUE_VIS)]
+        for when in (10*3600+8*60+30, 22*3600+8*60+30, 11*3600+9):
+            real = frame(when, 0)
+            for choice in (1, 2, 3, 4, 0):
+                then = frame(director.tod.look_seconds(choice, when), 0)
+                got = frame(when, choice)
+                assert got[0] == {k: (then if k[0] in look else real)[0][k] for k in real[0]}, (when, choice)
+                assert got[1] == then[1] and got[2] == real[2], (when, choice)
+        host.proc.stdin.write(f'P {ix["DutchCuckooVillageSettings"]} 132 0\n')
 
         for hour, start, end in ((10,-9.45,3.75),(11,3.75,-9.45),(0,-9.45,3.75)):
             for sec, lift in ((24,0),(0,0),(2,.108),(4,.216),(10,.216),(16,.216),(21,0)):
