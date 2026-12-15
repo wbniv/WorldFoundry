@@ -211,6 +211,8 @@ public:
     bool CameraMatrices(float* view,float* proj) const override { return _backend.CameraMatrices(view,proj); }
     void DrawGlyphs(const bitmaptext::Quad* q,int n,int w,int h,RBTextureHandle t,bool depth,float x,float y,float z) override
     { Drain(); _backend.DrawGlyphs(q,n,w,h,t,depth,x,y,z); }
+    void DrawImage(const bitmaptext::Quad* q,int w,int h,RBTextureHandle t) override
+    { Drain(); _backend.DrawImage(q,w,h,t); }
     void EndFrame() override
     {
         Drain(); _backend.EndFrame();

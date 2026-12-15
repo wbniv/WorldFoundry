@@ -14,7 +14,7 @@ ART = ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png'
 
 def chunk():
     width, height, pixels = about_art.cut_thumbnail(ART)
-    return about_art.pack(NAME, VERSION, width, height, pixels)
+    return about_art.pack(NAME, VERSION, width, height, pixels, ART)
 
 
 if __name__ == '__main__':

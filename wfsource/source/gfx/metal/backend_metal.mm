@@ -609,12 +609,17 @@ public:
     }
     void DrawGlyphs(const bitmaptext::Quad* quads,int count,int width,int height,RBTextureHandle texture,
                     bool testDepth,float anchorX,float anchorY,float anchorDepth) override
+    { DrawBitmap(quads,count,width,height,texture,testDepth,anchorX,anchorY,anchorDepth,false); }
+    void DrawImage(const bitmaptext::Quad* quad,int width,int height,RBTextureHandle texture) override
+    { DrawBitmap(quad,1,width,height,texture,false,0,0,0,true); }
+    void DrawBitmap(const bitmaptext::Quad* quads,int count,int width,int height,RBTextureHandle texture,
+                    bool testDepth,float anchorX,float anchorY,float anchorDepth,bool image)
     {
         if(!texture||count<=0||width<=0||height<=0)return;Flush();
         float projection[16],modelview[16];std::memcpy(projection,_proj,sizeof(_proj));std::memcpy(modelview,_mv,sizeof(_mv));
-        const bool lighting=_lightingEnabled,fog=_fogEnabled,overlay=_overlay,palette=_paletteEnabled;
+        const bool lighting=_lightingEnabled,fog=_fogEnabled,overlay=_overlay,palette=_paletteEnabled,indexedPalette=_indexedPaletteEnabled;
         const float opacity=_opacity;Mat4Identity(_proj);Mat4Identity(_mv);_mvpDirty=true;
-        _lightingEnabled=_fogEnabled=_paletteEnabled=false;_overlay=!testDepth;_bitmapPass=true;_bitmapHandle=texture;
+        _lightingEnabled=_fogEnabled=_paletteEnabled=_indexedPaletteEnabled=false;_overlay=!testDepth;_bitmapPass=true;_bitmapImage=image;_bitmapHandle=texture;
         for(int i=0;i<count;++i){const auto& q=quads[i];_opacity=float(q.rgba&255)/255;
             float r=float(q.rgba>>24)/255,g=float((q.rgba>>16)&255)/255,b=float((q.rgba>>8)&255)/255;
             float left=2*(q.x0+anchorX)/width-1,right=2*(q.x1+anchorX)/width-1,top=1-2*(q.y0+anchorY)/height,bottom=1-2*(q.y1+anchorY)/height;
@@ -622,8 +627,8 @@ public:
             DrawTriangle(a,v,c,0,0,1,NULL,true,true);DrawTriangle(a,c,d,0,0,1,NULL,true,true);
             if(i%256==255)Flush();
         }
-        Flush();_bitmapPass=false;_bitmapHandle=NULL;std::memcpy(_proj,projection,sizeof(_proj));std::memcpy(_mv,modelview,sizeof(_mv));
-        _mvpDirty=true;_lightingEnabled=lighting;_fogEnabled=fog;_overlay=overlay;_paletteEnabled=palette;_opacity=opacity;
+        Flush();_bitmapPass=false;_bitmapImage=false;_bitmapHandle=NULL;std::memcpy(_proj,projection,sizeof(_proj));std::memcpy(_mv,modelview,sizeof(_mv));
+        _mvpDirty=true;_lightingEnabled=lighting;_fogEnabled=fog;_overlay=overlay;_paletteEnabled=palette;_indexedPaletteEnabled=indexedPalette;_opacity=opacity;
     }
 
     void EndFrame() override
@@ -744,7 +749,7 @@ private:
     id<MTLDepthStencilState> _blendDepth = nil;
     id<MTLDepthStencilState> _overlayDepth = nil;
     bool _overlay = false;
-    bool _bitmapPass=false;
+    bool _bitmapPass=false, _bitmapImage=false;
     RBTextureHandle _bitmapHandle=NULL;
     float _textView[16]={};
     float _textProj[16]={};
@@ -984,7 +989,7 @@ private:
         // sub-pixelmap correctly reports its atlas parent's texture.
         _boundTexture = _curTexture ? _curTexture->GetTextureHandle() : NULL;
         if(_bitmapPass)_boundTexture=_bitmapHandle;
-        u.use_tex = _bitmapPass ? 4 : (_boundTexture ? (_modulateTexture ? 3 : 1) : 0);
+        u.use_tex = _bitmapPass ? (_bitmapImage ? 3 : 4) : (_boundTexture ? (_modulateTexture ? 3 : 1) : 0);
         u._pad        = _indexedPaletteEnabled ? 1 : 0;
     }
 

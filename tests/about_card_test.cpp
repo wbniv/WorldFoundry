@@ -12,6 +12,13 @@ int main(int argc, char** argv) {
     assert(in.size() >= 8 && in[0] == 'A' && in[1] == 'B' && in[2] == 'U' && in[3] == 'T');
     const std::uint32_t size = in[4] | (in[5] << 8) | (in[6] << 16) | (std::uint32_t(in[7]) << 24);
     assert(8 + size <= in.size());
+    if (argc > 1 && std::string(argv[1]) == "full") {
+        wfabout::Card card;
+        assert(wfabout::parse(in.data() + 8, size, card));
+        std::cout << card.artWidth << " " << card.artHeight << " ";
+        std::cout.write(reinterpret_cast<const char*>(card.artwork.data()), card.artwork.size());
+        return 0;
+    }
     if (argc > 1) {                                            // damaged payloads are refused, the old card kept
         assert(wfabout::load(in.data() + 8, size));
         assert(!wfabout::load(in.data() + 8, size - 1));

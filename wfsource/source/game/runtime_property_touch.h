@@ -9,6 +9,8 @@ void touchInsets(int topPixels,int bottomPixels);
 bool touchEnabled();
 void touchReset();
 TouchRect touchEntryRect(int width,int height);
+// The viewer's Close control in surface pixels, including configured safe insets.
+TouchRect touchArtworkCloseRect(int width,int height);
 // Returns true when the event belongs to the settings UI or its entry button.
 bool touchEvent(TouchPhase phase,int pointer,float x,float y,int width,int height);
 // Returns false only for Pick in 3D, whose scene overlay remains the existing renderer.

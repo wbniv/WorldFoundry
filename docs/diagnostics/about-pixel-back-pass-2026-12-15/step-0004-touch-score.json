@@ -1,0 +1,61 @@
+{
+  "score": {
+    "version": 1,
+    "timebase": "milliseconds-from-run-start",
+    "frame": {
+      "width": 2244,
+      "height": 1008,
+      "rotation": 1,
+      "display_id": 0,
+      "content_rect": [
+        113,
+        0,
+        2244,
+        1008
+      ]
+    },
+    "events": [
+      {
+        "seq": 1,
+        "t": 200,
+        "contact": 0,
+        "action": "down",
+        "x": 2239,
+        "y": 500
+      },
+      {
+        "seq": 2,
+        "t": 300,
+        "contact": 0,
+        "action": "move",
+        "x": 2160,
+        "y": 500
+      },
+      {
+        "seq": 3,
+        "t": 400,
+        "contact": 0,
+        "action": "move",
+        "x": 2000,
+        "y": 500
+      },
+      {
+        "seq": 4,
+        "t": 500,
+        "contact": 0,
+        "action": "up",
+        "x": 1850,
+        "y": 500
+      }
+    ]
+  },
+  "captures": [
+    {
+      "t": 1500,
+      "label": "back",
+      "step": 4
+    }
+  ],
+  "sha256": "3766e19508066496306f529c616b1947ccf4db9be1bcacac077c7ae9c153ebe5",
+  "bytes": 413
+}

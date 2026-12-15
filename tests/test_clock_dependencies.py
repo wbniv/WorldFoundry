@@ -10,6 +10,29 @@ deps = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(deps)
 
 
+def test_monastery_about_art_dependencies():
+    paths = deps.dependencies("monastery_village")
+    assert ROOT / "scripts/about_art.py" in paths
+    assert ROOT / "wflevels/monastery_village/about.py" in paths
+    assert ROOT / "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" in paths
+
+
+def test_all_clock_about_art_sources_are_build_dependencies():
+    from clock_about import CARDS
+    for clock, (_, _, artwork) in CARDS.items():
+        paths = deps.dependencies(clock)
+        assert ROOT / artwork in paths, clock
+        assert ROOT / "scripts/about_art.py" in paths, clock
+    for clock, artwork in {
+        "train_loops": "docs/plans/2026-11-23-train-loops/concept-mockup.png",
+        "monastery_village": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png",
+        "iceland_cuckoo_village": "docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png",
+    }.items():
+        paths = deps.dependencies(clock)
+        assert ROOT / artwork in paths, clock
+        assert ROOT / "scripts/about_art.py" in paths, clock
+
+
 def test_bamboo_tracks_used_textures_not_unrelated_art():
     names = {path.name for path in deps.dependencies("bamboo_tipper_pond")}
     assert {"generate.py", "model.py", "water-source.png", "stone-grain-source.png"} <= names

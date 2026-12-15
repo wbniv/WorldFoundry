@@ -1,0 +1,68 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-15 12:45:45.497
+  package: org.worldfoundry.game.clocks
+    Historical Process Exit for uid=10133
+        ApplicationExitInfo #0:
+          timestamp=2026-12-15 13:16:59.834 pid=3633 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=239MB rss=283MB description=null state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-15 13:08:26.622 pid=2577 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop org.worldfoundry.game.clocks due to from pid 2909 state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-15 13:06:47.970 pid=2084 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=61MB rss=53MB description=stop org.worldfoundry.game.clocks due to from pid 2515 state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-15 12:56:02.704 pid=32461 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=236MB rss=287MB description=stop org.worldfoundry.game.clocks due to from pid 679 state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-15 12:52:55.839 pid=31161 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=56MB rss=57MB description=stop org.worldfoundry.game.clocks due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-15 12:33:35.721 pid=30046 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop org.worldfoundry.game.clocks due to from pid 30520 state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-15 12:30:04.649 pid=29554 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop org.worldfoundry.game.clocks due to from pid 29929 state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-12-15 12:20:10.063 pid=28706 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=236MB rss=278MB description=stop org.worldfoundry.game.clocks due to from pid 28924 state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-12-15 12:11:44.873 pid=26573 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=60MB rss=80MB description=null state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-12-15 11:44:17.447 pid=25022 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=56MB rss=64MB description=null state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-12-15 10:34:18.577 pid=24249 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=79MB rss=137MB description=null state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-12-15 10:06:30.708 pid=21654 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-12-15 09:53:46.917 pid=21596 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-12-15 09:53:38.084 pid=21548 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-12-15 09:53:35.051 pid=21501 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-12-15 09:53:32.330 pid=21452 realUid=10133 packageUid=10133 definingUid=10133 user=0
+          process=org.worldfoundry.game.clocks:dream reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=125 pss=0.00 rss=0.00 description=null state=empty trace=null

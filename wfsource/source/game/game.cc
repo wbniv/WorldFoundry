@@ -1076,6 +1076,7 @@ WFGame::RunLevelMenu()
         else menu.Build(w, h, &rects, &glyphs);
 		_display->RenderBegin();
 		Drawer()(rects.data(), int(rects.size()), w, h);
+		wfui::DrawAboutArtwork(w, h);
 		wfui::Draw(glyphs, w, h);		// the text, over the rectangles (game/ui_font.hp)
 		_display->RenderEnd();
 		nowMs += int64_t(_display->PageFlip().AsFloat() * 1000.0f);	// also pumps the window's input

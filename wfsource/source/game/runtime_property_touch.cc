@@ -136,6 +136,9 @@ void renderColour(Canvas& c,wfprops::Form& form){
 }
 void renderForm(Canvas& c,wfprops::Form& form){
  auto* object=form.edit.object();if(!object)return;
+ if(form.artwork&&wfabout::active().present()){
+  c.button(c.w-100,8,92,42,"Close",Kind::Back);return;
+ }
  bool tablet=c.w>=650&&c.h>=500;
  c.label(18,49,24,object->title,ink,true,c.w-36);
  if(form.drawer){if(colour(form.field()))renderColour(c,form);else{c.label(18,125,18,"Editing with the system keyboard");c.button(16,c.h-75,c.w-32,55,"Close editor",Kind::Back);}return;}
@@ -260,7 +263,8 @@ void activate(const Target& target,float x){
  case Kind::Row:
  case Kind::Slider:{
   if(form.section>=form.sections.size()||size_t(target.index)>=form.sections[form.section].size())break;
-  form.row=size_t(target.index);const auto* field=form.field();if(!field||field->readonly||field->kind==10)break;
+  form.row=size_t(target.index);const auto* field=form.field();if(!field)break;
+  if(wfprops::presentation(*field)==wfprops::Control::About){form.artwork=wfabout::active().present();break;}if(field->readonly||field->kind==10)break;
   if(target.kind==Kind::Slider){slider(form,*field,x,target.box.x1-target.box.x0-2*kBarPad,target.box.x0+kBarPad);break;}
   if(field->kind==9){if(form.action)form.action(field->key);}
   else if(field->kind==4)form.edit.set(field->id,form.value()=="1"?"0":"1");
@@ -285,6 +289,7 @@ void touchInsets(int topPixels,int bottomPixels){state.top=std::max(0,topPixels)
 bool touchEnabled(){return state.enabled;}
 void touchReset(){state.pointer=-1;state.targets.clear();state.sectionMenu=state.choiceMenu=false;state.session=0;}
 TouchRect touchEntryRect(int width,int height){float d=density(),w=width/d,h=(height-state.top-state.bottom)/d,top=state.top/d;return {(w-122)*d,(top+16)*d,(w-12)*d,(top+std::min(h-12,68.f))*d};}
+TouchRect touchArtworkCloseRect(int width,int height){float d=layoutDensity(height);return {width-100*d,state.top+8*d,width-8*d,state.top+50*d};}
 bool buildTouchHost(int width,int height,std::vector<PhonepadRect>& rects,std::vector<bitmaptext::Quad>* glyphs){return paint(width,height,&rects,glyphs);}
 bool touchEvent(TouchPhase phase,int pointer,float x,float y,int width,int height){
  if(!state.enabled)return false;

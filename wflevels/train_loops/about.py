@@ -13,7 +13,7 @@ ART = ROOT / "docs/plans/2026-11-23-train-loops/concept-mockup.png"
 
 def chunk():
     width, height, rgb = about_art.cut_thumbnail(ART)
-    return about_art.pack(NAME, VERSION, width, height, rgb)
+    return about_art.pack(NAME, VERSION, width, height, rgb, ART)
 
 
 if __name__ == "__main__":
