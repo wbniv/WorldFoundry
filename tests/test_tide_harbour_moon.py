@@ -36,23 +36,26 @@ def test_live_phase_and_glow_in_real_vm(tmp_path):
         host.close()
 
 
-def test_live_night_preview_preserves_clock_and_lunar_date(tmp_path):
+def test_live_time_of_day_preserves_clock_tide_and_lunar_date(tmp_path):
     ids, ix = v.build(tmp_path)
     host = v.Host(tmp_path, ids)
     host.ix, host.fields = ix, v.forth.settings_fields()
-    day, sod = 9844, 12 * 3600 + 12
     try:
-        frames = []
-        for options in ({}, {'night_preview': 1}, {}):
-            status, dsp, rsp, writes = host.frame_at(day, sod, options)
-            assert (status, dsp, rsp) == (0, 0, 0)
-            expected = v.tl.scene(day, sod, options)
-            assert host.read(v.tl.VIS['moon']) == expected.visible[v.tl.VIS['moon']]
-            for i in range(32):
-                cell = v.tl.VIS[f'moon_{i:02}']
-                assert host.read(cell) == expected.visible[cell]
-            frames.append((host.read(v.TIDE_CELL), writes[ix['hand_h'], ids['ROTATION_B']],
-                           host.read(v.forth.moon_forth.MOON_NEXT)))
-        assert frames[0] == frames[1] == frames[2]
+        for day, sod in ((9844, 12 * 3600 + 12), (9844, 2 * 3600 + 12)):
+            frames, looks = [], []
+            for choice in (0, 1, 2, 3, 4, 0):
+                options = {'time_of_day': choice}
+                status, dsp, rsp, writes = host.frame_at(day, sod, options)
+                assert (status, dsp, rsp) == (0, 0, 0)
+                expected = v.tl.scene(day, sod, options)
+                assert host.read(v.tl.VIS['moon']) == expected.visible[v.tl.VIS['moon']]
+                for i in range(32):
+                    cell = v.tl.VIS[f'moon_{i:02}']
+                    assert host.read(cell) == expected.visible[cell]
+                frames.append((host.read(v.TIDE_CELL), writes[ix['hand_h'], ids['ROTATION_B']], writes[ix['hand_m'], ids['ROTATION_B']],
+                               writes[ix['gauge_pointer'], ids['Z_POS']], host.read(v.forth.moon_forth.MOON_NEXT)))
+                looks.append(expected.q)
+            assert len(set(frames)) == 1
+            assert looks[0] == looks[5] and len(set(looks[1:5])) == 4, looks
     finally:
         host.close()

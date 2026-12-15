@@ -35,6 +35,9 @@ from pathlib import Path
 from typing import Dict, List, NamedTuple, Tuple
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "clock_common"))
+import time_of_day as tod  # noqa: E402
+
 CONSTANTS = json.loads((HERE / "tide_constants.json").read_text())
 
 # ---------------------------------------------------------------------------------------------
@@ -155,10 +158,11 @@ def decl_eqtime(g: float) -> Tuple[float, float]:
     return decl, eqtime
 
 
-def sun(day: int, sod: float) -> Sun:
+def sun(day: int, sod: float, choice: int = 0) -> Sun:
+    """The sun at that moment, or with a Time of day choice where the sky shows it."""
     decl, eqtime = decl_eqtime(year_angle(day, sod))
     tst = sod / 60.0 + eqtime + 4.0 * LON_DEG - 60.0 * ZONE_H          # true solar time, minutes
-    ha = tst / 1440.0 - 0.5                                              # revolutions
+    ha = tst / 1440.0 - 0.5 if choice == tod.LOCAL else look_ha(decl, choice)      # revolutions
     phi = math.radians(LAT_DEG)
     sd, cd = math.sin(decl), math.cos(decl)
     sh, ch = sin_rev(ha), cos_rev(ha)
@@ -167,6 +171,26 @@ def sun(day: int, sod: float) -> Sun:
     west = cd * sh
     alt = 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, up))))
     return Sun(decl, eqtime, ha, north, west, up, alt)
+
+
+# Time of day (clocktime.inc): where the sky's sun stands for each choice but Local. Dawn and dusk name the sun's altitude,
+# not an hour, so the picture is the same in June and December: at dawn the sun is up behind the camera, the sky golden and
+# the lanterns out; at dusk its disc is half down across the river, the windows are lit and the paper lanterns rise. Night
+# is about 21:00, where the Night preview setting it replaces stood. The clock, the tide and the moon's phase do not ask.
+DAWN_ALT_DEG, DUSK_ALT_DEG = 3.5, -0.5
+DAY_HA, NIGHT_HA = 0.0, 0.3625
+
+
+def look_ha(decl: float, choice: int) -> float:
+    """The sun's hour angle for a choice of Time of day (not Local)."""
+    if choice == tod.DAY:
+        return DAY_HA
+    if choice == tod.NIGHT:
+        return NIGHT_HA
+    phi = math.radians(LAT_DEG)
+    alt = math.radians(DAWN_ALT_DEG if choice == tod.DAWN else DUSK_ALT_DEG)
+    h = math.acos((math.sin(alt) - math.sin(phi) * math.sin(decl)) / (math.cos(phi) * math.cos(decl))) / (2 * math.pi)
+    return -h if choice == tod.DAWN else h
 
 
 def sunrise_sunset(day: int) -> Tuple[float, float]:
@@ -290,7 +314,6 @@ PARK = (0.0, SUN_Y, -40.0)                          # a hidden disc waits here, 
 ROOM = (-360.0, -80.0, -60.0, 360.0, 140.0, 240.0)    # one room holds everything, the sky included
 
 # Shared lunar model, in clock_common.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'clock_common'))
 import moon_phase as lunar
 
 # Visibility mailboxes (global cells the director writes; 1 shows the actor)
@@ -305,14 +328,15 @@ VIS['moon_glow'] = 978
 # with the clocks' shared clocksettings.inc). The director copies each field into its cell every frame with
 # property@; 0, a field's first choice, is the default.
 SETTINGS_ACTOR = "TideHarbourSettings"
-FIELD_LABELS = {"drift": "Camera drift", "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
+FIELD_LABELS = {"drift": "Camera drift", "time_of_day": tod.FIELD, "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
                 "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count",
                 "paper_lanterns": "Paper lanterns", "paper_count": "Paper lantern count", "paper_rate": "Paper lantern rate",
-                "moon": "Moon", "moon_glow": "Moon glow", "night_preview": "Night preview", "temples": "Temples", "skyline": "Skyline"}
-OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696,
-                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699, "moon": 864, "moon_glow": 865, "night_preview": 872, "temples": 874, "skyline": 875}
+                "moon": "Moon", "moon_glow": "Moon glow", "temples": "Temples", "skyline": "Skyline"}
+OPTION_CELLS = {"drift": 690, "time_of_day": 872, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696,
+                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699, "moon": 864, "moon_glow": 865, "temples": 874, "skyline": 875}
 OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "drift": ("Slow", "Off"),
+    "time_of_day": tod.CHOICES,
     "numerals": ("Roman", "Thai", "None"),     # Roman is the default (Will, 2026-11-21, reversing Q2)
     "gauge": ("On", "Off"),
     "life": ("On", "Off"),          # boats and birds
@@ -324,7 +348,6 @@ OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "paper_rate": ("Slow", "Normal", "Frequent"),
     "moon": ("On", "Off"),
     "moon_glow": ("On", "Off"),
-    "night_preview": ("Off", "On"),
     "temples": ("On", "Off"),
     "skyline": ("On", "Off"),
 }
@@ -364,10 +387,10 @@ class Scene(NamedTuple):
     sun: Sun
 
 
-def slow(day: int, sod: float):
-    """What the director evaluates once per whole second."""
+def slow(day: int, sod: float, choice: int = 0):
+    """What the director evaluates once per whole second, and when Time of day changes (the sky's sun alone follows it)."""
     s0 = math.floor(sod)
-    return tide_split_m(day, s0), sun(day, s0)
+    return tide_split_m(day, s0), sun(day, s0, choice)
 
 
 def moon_phase(ha: float) -> float:
@@ -436,9 +459,7 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
     opt = dict(DEFAULT_OPTIONS, **(options or {}))
     sod = sod % 86400.0
     t = sod % 3600.0                                  # second of the hour: every fast motion's period divides it
-    h, s = slow(day, sod)
-    if opt["night_preview"]:
-        s = sun(day, 21 * 3600.0)
+    h, s = slow(day, sod, opt["time_of_day"])
     q = look_q(s.alt_deg)
     P: Dict[str, Pose] = {}
 

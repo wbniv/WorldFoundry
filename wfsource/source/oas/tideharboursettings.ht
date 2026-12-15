@@ -16,6 +16,7 @@
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
 	int32 Cameradrift;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Dialnumerals;               /* Minumum: 0 Maximum: 2 Default: 0 */
 	int32 Gaugeboard;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Boatsandbirds;               /* Minumum: 0 Maximum: 1 Default: 0 */
@@ -28,7 +29,6 @@
 	int32 Paperlanternrate;               /* Minumum: 0 Maximum: 2 Default: 1 */
 	int32 Moon;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Moonglow;               /* Minumum: 0 Maximum: 1 Default: 0 */
-	int32 Nightpreview;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Temples;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Skyline;               /* Minumum: 0 Maximum: 1 Default: 0 */
 	int32 Showframerate;               /* Minumum: 0 Maximum: 1 Default: 1 */

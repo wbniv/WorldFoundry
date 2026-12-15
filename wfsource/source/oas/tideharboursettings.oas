@@ -3,11 +3,11 @@
 @*============================================================================
 @*
 @* A settings holder (settings.inc) with the clocks' shared Clock sheet
-@* (clocksettings.inc) and Tide Harbour's own fields (plan
+@* (clocksettings.inc), their Time of day sheet (clocktime.inc) and Tide Harbour's own fields (plan
 @* docs/plans/2026-11-21-tide-harbour-clock.md, D13 and Q9). One object of this
 @* type stands in the Tide Harbour level; levcomp lists it as editable because
 @* it declares SHOW_AS_LIVE fields (and its About the map row is read-only). The director reads every field each frame
-@* with property@ and copies it into global cells 690 to 694, so an edit takes
+@* with property@ and copies it into global cells, so an edit takes
 @* effect at once. Every field's first choice is its default, and 0.
 @*
 @* Help strings must not contain commas: prep splits macro arguments on them.
@@ -16,6 +16,7 @@
 TYPEHEADER(Tide Harbour Settings,TideHarbourSettings)
 	@include settings.inc
 	@include clocksettings.inc
+	@include clocktime.inc
 
 	PROPERTY_SHEET_HEADER(Tide Harbour,0)
 @*	-------------------------------------
@@ -36,7 +37,6 @@ TYPEHEADER(Tide Harbour Settings,TideHarbourSettings)
 	TYPEENTRYINT32(Paper lantern rate,,0,2,1,"Slow|Normal|Frequent",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How often paper lanterns rise")
 	TYPEENTRYINT32(Moon,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the current lunar phase at night")
 	TYPEENTRYINT32(Moon glow,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the moon halo at night")
-	TYPEENTRYINT32(Night preview,,0,1,0,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview the night sky while the clock and moon keep local time")
 	TYPEENTRYINT32(Temples,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the temples across the river")
 	TYPEENTRYINT32(Skyline,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the distant Bangkok skyline")
 	PROPERTY_SHEET_FOOTER
