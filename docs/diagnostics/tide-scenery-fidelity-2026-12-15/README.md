@@ -10,9 +10,27 @@ camera drift Off and the clock frozen at a Bangkok time, so the frame-rate count
 - [Day, 1080p](day-1080p.png), [day, 21:9](day-21x9.png), [dusk](dusk.png), [night](night.png), [night, 21:9](night-21x9.png)
 - [Board off](board-off.png), [Temples Off](temples-off.png), [Skyline Off](skyline-off.png)
 
+## Frame rate on cast1
+
+<img src="cast1/day.png" width="430"> <img src="cast1/night.png" width="430">
+
+Chromecast HD, Release, Clocks pack, default settings, 10 s warm-up and 30 s windows (the first two old-build day windows are 60 s), a fresh launch each time, no sampling holes.
+Old is the first pass, APK `50de6277`; new is APK `164dfeb1`. Night is the Night preview setting. Each number is one launch, and the summaries are in [cast1/](cast1/).
+
+| Scene | Old far shore, FPS | New far shore, FPS | Old median | New median |
+|---|---|---|---|---|
+| Day | 55.8, 40.4, 54.5, 40.5 | 40.8, 45.4, 44.0, 43.7 | 47.5 | 43.9 |
+| Night | 45.6, 49.7, 48.4 | 39.7, 41.4, 46.0 | 48.4 | 41.4 |
+| Festival night, 30 krathongs (the default) | 40.7 | 34.1 | 40.7 | 34.1 |
+| Festival night, 70 krathongs (the most the setting allows) | 28.7, 28.5 | 26.0, 25.9 | 28.6 | 25.9 |
+
+- The same old build ran at a steady 56 FPS on one launch and a steady 40 on the next, at the same temperature, so single windows cannot compare builds. The cause is not known.
+- By day the two builds overlap. At night the new far shore costs about 7 FPS.
+- 70 krathongs held 31 FPS on 2026‑11‑26. The old far shore already ran below 30 there before this change; the new one takes about 3 FPS more.
+
 ## Engine against the model
 
-`scripts/check-tide-harbour.py`'s comparison at 2026‑11‑21 10:08, 2026‑11‑21 18:12 and 2026‑11‑22 01:30, every posed actor except the krathongs, then every value of Temples, Skyline, Moon and
-River panel: **PASS**, worst position 0.353 mm, worst rotation 0.008°.
+`task check-tide-harbour`: **PASS**, 116 comparisons over eight times and every value of every setting, worst position 0.353 mm ([log](engine-check.txt)).
 
-The stock `--compare` fails on the 70 krathongs by day (`krathong_N` z is 191.019 mm off at 10:08). The unmodified level (`a1919ddd4`) fails the same way by the same amount, so it predates this change.
+It failed before this change too, on the 70 krathongs: the model keeps them hidden and the director leaves a hidden one where it was authored, so the check compared positions that mean nothing
+(191.019 mm at 10:08, the same on `a1919ddd4`). It now compares only the ones shown, and still checks that they are hidden.

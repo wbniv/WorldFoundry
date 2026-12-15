@@ -664,6 +664,7 @@ tasks:
       WF_CC_SCENE: '{{.SCENE | default ""}}'
       WF_CC_APK: '{{.APK | default ""}}'
       WF_CC_APK_ARGS: '{{.CLI_ARGS}}'
+      WF_CC_LARGE_APK: '{{.LARGE_APK | default ""}}'
       WF_CC_STAGE: '{{.STAGE | default ""}}'
       WF_CC_INTERACTIVE: '{{.INTERACTIVE | default ""}}'
       WF_CC_RECORD: '{{.RECORD | default ""}}'

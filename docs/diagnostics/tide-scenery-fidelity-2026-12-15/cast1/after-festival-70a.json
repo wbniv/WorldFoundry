@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "frames": 781,
+      "interval_count": 781,
+      "fps": 25.9784260637307,
+      "refresh_ms": 16.683333,
+      "p50_ms": 33.366741,
+      "p90_ms": 50.050164,
+      "p95_ms": 50.05034,
+      "p99_ms": 50.050844,
+      "worst_ms": 66.733796,
+      "missed_refresh_percent": 99.48783610755441,
+      "duration_seconds": 30.0,
+      "layer": "SurfaceView[org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksActivity](BLAST)#38900",
+      "measurement_anchor_ns": 658253650742462,
+      "measurement_start_wall_time": 1797331271.5285652,
+      "settling_reads": 2,
+      "sampling_holes": [],
+      "empty_sample_indices": [],
+      "latency_statistics_may_include_unobserved_bridges": false,
+      "observed_span_seconds": 30.063407155
+    }
+  ],
+  "median": {
+    "fps": 25.9784260637307
+  }
+}

@@ -79,20 +79,14 @@ The far shore is 10,584 faces (19,812 triangles) after the hidden ones are dropp
 2. `task check-tide-harbour` passes: the director still agrees with the model, and both settings still hide their actors.
 
    ```text
-   $ scripts/check-tide-harbour.py --compare --times 2026-11-21T10:08:22      (the unmodified level, a1919ddd4)
-   FAIL 2026-11-21T10:08:22  krathong_33 mailbox 3011: engine 2.647232 reference 2.456213 (off 0.191019)
-   ...
-   FAIL: 70 mismatches
-
-   $ the same comparison on this level, without the krathongs, and every value of temples, skyline, moon and panel
+   $ scripts/check-tide-harbour.py --compare --options
    2026-11-21T10:08:22 : 122 actors; settings answered 15; worst position 0.144 mm (panel_drum_0_h10/3011)
-   2026-11-21T18:12:30.5 : 122 actors; settings answered 15; worst position 0.353 mm (paper_lantern_0/3010)
-   2026-11-22T01:30:00 : 122 actors; settings answered 15; worst position 0.144 mm (panel_drum_0_h10/3011)
+   ... 116 comparisons, worst position 0.353 mm
    PASS
    ```
 
-   **FAIL as written, PASS for this change.** The stock task stops on the 70 krathongs, which are hidden by day; the level failed the same way, by the same 191.019 mm, before this
-   change. Everything else agrees. The krathong mismatch is its own `TODO.md` item.
+   **PASS**, after a fix to the check. It first failed on the 70 hidden krathongs, as it did on the unmodified level (`a1919ddd4`) by the same 191.019 mm: it compared positions the model does
+   not simulate. [Log](../diagnostics/tide-scenery-fidelity-2026-12-15/engine-check.txt).
 
 3. Desktop captures on the real engine: day with the board left and right, dusk, night, board off, 21:9, Temples Off and Skyline Off. Compare the day view with the concept.
 
@@ -100,14 +94,24 @@ The far shore is 10,584 faces (19,812 triangles) after the hidden ones are dropp
 
 4. cast1, Release, short windows: at least 30 FPS median by day and by night, compared with the first pass.
 
+   | Scene | First pass, median FPS | New, median FPS |
+   |---|---|---|
+   | Day (4 launches each) | 47.5 | 43.9 |
+   | Night (3 launches each) | 48.4 | 41.4 |
+   | Festival night, 30 krathongs (1 launch each) | 40.7 | 34.1 |
+   | Festival night, 70 krathongs, the maximum (2 launches each) | 28.6 | 25.9 |
+
+   **PASS by day and by night.** A festival night at the 70-krathong maximum is below 30, as it already was with the first pass.
+   [Every launch](../diagnostics/tide-scenery-fidelity-2026-12-15/README.md#frame-rate-on-cast1).
+
 ### Checklist
 
 - [x] Tests: 81 passed, 3 skipped
-- [x] Engine check: day, dusk, night and the settings this touches pass; the stock check's krathong mismatch is older ([record](../diagnostics/tide-scenery-fidelity-2026-12-15/README.md))
+- [x] Engine check: every time and setting passes, after fixing the check's krathong comparison
 - [x] Captures and comparison with the concept
-- [ ] cast1 frame rate, before and after
-- [ ] Docs: the parent plan's status, `TODO.md`, the plan index
-- [ ] Commits, worktree removed
+- [x] cast1 frame rate, before and after: 20 launches
+- [x] Docs: the parent plan's status, `TODO.md`, the plan index, the first pass's record
+- [x] Commits, worktree removed
 
 ## Not in this plan
 

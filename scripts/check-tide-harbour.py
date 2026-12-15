@@ -163,6 +163,9 @@ def check_scene(e: Engine, spec: str, options: dict | None, names: list[str] | N
     phase = tl.lunar.phase(day, int(sod // 3600), int(sod // 60) % 60, 0, 420)
     selected_moon = f"moon_{tl.lunar.phase_index(phase):02}"
     names = [name for name in names if not (name.startswith('moon_') and name[5:].isdigit()) or name == selected_moon]
+    # The model does not simulate krathong launches (it always has them hidden), and the director leaves a hidden one where it was
+    # authored, so their poses are not comparable. Their visibility is still checked below.
+    names = [name for name in names if not name.startswith('krathong_') or sc.visible[tl.VIS[name]]]
     # The bridge broadcasts a watch's first value in one write; a batch of hundreds of mailboxes loses its tail.
     for g in range(0, len(names), 10):
         group = names[g:g + 10]
