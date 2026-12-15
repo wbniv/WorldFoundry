@@ -77,8 +77,40 @@ Four levels needed more than that:
 ## Verification
 
 1. `scripts/capture-clock-looks.py LEVEL` starts the PC engine with the clock stopped at 10:08:30 and at 22:08:30 and the camera still. It changes the setting through the level's own form (hold OK, Right, Back): Local, Dawn, Day, Dusk, Night, Local. It fails if two choices look alike or if Local does not come back.
+
+    **Tide Harbour, 2026‑12‑15: PASS.** The last line of each block is step 2. At 10:08 Local is the Day look, and at 22:08 it is nearly the Night look.
+
+    ```
+    $ python3 scripts/capture-clock-looks.py tide_harbour --out /build/after --compare /build/before --sheet …/tide_harbour.png
+    tide_harbour 1008 Local restored: 0.001 from the first Local frame, 0.00% of pixels
+    tide_harbour 1008 local  differs by local=0.00 dawn=23.97 day=0.00 dusk=52.77 night=129.11
+    tide_harbour 1008 dawn   differs by local=23.97 dawn=0.00 day=23.97 dusk=35.51 night=112.17
+    tide_harbour 1008 day    differs by local=0.00 dawn=23.97 day=0.00 dusk=52.77 night=129.11
+    tide_harbour 1008 dusk   differs by local=52.77 dawn=35.51 day=52.77 dusk=0.00 night=76.67
+    tide_harbour 1008 night  differs by local=129.11 dawn=112.17 day=129.11 dusk=76.67 night=0.00
+    tide_harbour 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    tide_harbour 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    tide_harbour 2208 local  differs by local=0.00 dawn=112.30 day=129.26 dusk=76.76 night=0.05
+    tide_harbour 2208 dawn   differs by local=112.30 dawn=0.00 day=24.02 dusk=35.56 night=112.31
+    tide_harbour 2208 day    differs by local=129.26 dawn=24.02 day=0.00 dusk=52.84 night=129.27
+    tide_harbour 2208 dusk   differs by local=76.76 dawn=35.56 day=52.84 dusk=0.00 night=76.77
+    tide_harbour 2208 night  differs by local=0.05 dawn=112.31 day=129.27 dusk=76.77 night=0.00
+    tide_harbour 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    tide_harbour: PASS
+    ```
+
 2. The same tool with `--compare` checks Local against captures made before the change.
 3. [`tests/test_clock_time_of_day.py`](../../tests/test_clock_time_of_day.py) runs the shared words in the engine's Forth VM and checks every level's field, phone form and director. Each level's own tests run too.
+
+    **Tide Harbour, 2026‑12‑15: PASS.**
+
+    ```
+    $ python3 -m pytest -q -rs tests/test_tide_harbour_{settings,moon,timeline,forth,level}.py tests/test_clock_time_of_day.py
+    =========================== short test summary info ============================
+    SKIPPED [3] tests/test_tide_harbour_timeline.py:251: the sun is out of frame at this time
+    84 passed, 3 skipped in 555.18s (0:09:15)
+    ```
+
 4. `python3 scripts/audit-level-settings.py --roster clocks --strict` passes.
 5. On a device, after landing: open the form, change the value, and look at the frame rate at Night in Tide Harbour.
 
