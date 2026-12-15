@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/70a118d71) | Time of day on Cuckoo Village, Dutch Cuckoo Village and Lantern Bridge |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/58cee1029) | Time of day on Anamorphic Shards, Hour Tree, Corolla Gauge, Globe and Lava lamp |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/149dfabca) | Six clocks: Time of day for trains, pond, moon lantern, metronomes, lighthouse, mirrors |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/0b88ac0b8) | Time of day plan: Tide Harbour's evidence; take back the hook's TODO lines |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8a881c1fa) | Tide Harbour: Time of day replaces Night preview; shared words and capture tool |
 
 <!--history-meta v1
+70a118d71	author	Will Norris
+70a118d71	added	18
+70a118d71	deleted	0
+70a118d71	files	1
+70a118d71	body	The setting gives the sky, the lights and the windows another moment to show: 06:15, 12:00, 18:06 or 23:00. The\ndial, the cuckoo, the parades and the lanterns' count keep the real time. Local is the script's old result.\n\nNew checks in the engine's Forth VM prove that a choice writes only the look. Two checks in\ntests/test_cuckoo_village_settings.py that already failed are repaired: Mipmapping was missing from the list, and\noas2oad needs its types file. All three are About 1.1.0.\n\nPlan: docs/plans/2026-12-15-clocks-time-of-day-all-levels.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 58cee1029	author	Will Norris
 58cee1029	added	45
 58cee1029	deleted	0

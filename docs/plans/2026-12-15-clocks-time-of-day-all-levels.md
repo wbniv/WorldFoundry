@@ -1,6 +1,6 @@
 # Time of day on every Clocks level
 
-**Status, 2026‑12‑15:** in progress on branch `clocks-time-of-day`. The [results table](#results) says which levels are done.
+**Status, 2026‑12‑15:** all 16 levels are done and checked on the PC, on branch `clocks-time-of-day`. The device check (step 5) is open.
 
 TODO entry: "Clocks: add Time of day to the 16 levels without it, Tide Harbour first" in [TODO.md](../../TODO.md).
 
@@ -69,10 +69,10 @@ Four levels needed more than that:
 
 ## Order of work
 
-1. The capture tool, the shared words and their test, then Tide Harbour complete, in one commit.
-2. The levels in the brief's order, one commit each or in small groups. Each raises its About version.
-3. The audit script: About for both packs, the camera choice and Time of day for Clocks only.
-4. Merge `origin/2026-new-level`, then Cloudgate Gompa.
+1. ~~The capture tool, the shared words and their test, then Tide Harbour complete, in one commit.~~ `8a881c1fa`, `0b88ac0b8`
+2. ~~The levels in the brief's order, one commit each or in small groups. Each raises its About version.~~ `149dfabca`, `58cee1029`, `70a118d71`
+3. ~~The audit script: About for both packs, the camera choice and Time of day for Clocks only.~~ this plan's last commit
+4. ~~Merge `origin/2026-new-level`, then Cloudgate Gompa.~~ `1e4f4bad3`, `6c4f2b3f3`
 
 ## Verification
 
@@ -219,8 +219,54 @@ Four levels needed more than that:
     2880 frames, 1013476 values, 0 frames differ []
     ```
 
+    **The other 14 levels and the shared tests: PASS**, apart from failures that are not from this change (see the checklist).
+
+    The first six levels' run, with the plain levels after them, gave 60 passed and 7 failed. All 7 are in `test_loading_art.py`, whose pictures are outside this sparse checkout.
+
+    ```
+    $ python3 -m pytest -q tests/test_hour_tree.py tests/test_corolla_palette.py tests/test_globe_sun_ring.py tests/test_lava_lamp.py tests/test_clock_time_of_day.py tests/test_audit_level_settings.py
+    53 passed, 2 skipped in 120.13s (0:02:00)
+    $ python3 -m pytest -q tests/test_anamorphic_shards_settings.py tests/test_clock_time_of_day.py
+    26 passed in 9.77s
+    $ python3 -m pytest -q tests/test_cuckoo_village_forth.py tests/test_cuckoo_village_settings.py tests/test_dutch_cuckoo_village.py tests/test_lantern_bridge.py tests/test_clock_time_of_day.py
+    45 passed in 136.67s (0:02:16)
+    ```
+
 4. `python3 scripts/audit-level-settings.py --roster clocks --strict` passes.
+
+    **PASS.** Every row says yes in every column.
+
+    ```
+    $ python3 scripts/audit-level-settings.py --roster clocks --strict; echo "exit $?"
+    19 levels audited, 0 without every setting their pack requires
+    exit 0
+    ```
+
 5. On a device, after landing: open the form, change the value, and look at the frame rate at Night in Tide Harbour.
+
+    **Not run.** It comes after landing.
+
+### Checklist
+
+- [x] **Steps recorded.** Steps 1 to 4 above.
+- [x] **Tests.** Each level's own tests, [`test_clock_time_of_day.py`](../../tests/test_clock_time_of_day.py) and [`test_audit_level_settings.py`](../../tests/test_audit_level_settings.py), in the `linux-test` container. Counts are under step 3.
+- [x] **Regression guard.** Two mistakes made and fixed on the way have guards: the capture tool fails when Local changes, and [`test_clock_dependencies.py`](../../tests/test_clock_dependencies.py) checks that a level's memory file triggers its rebuild.
+- [x] **Baseline failures.** None of these reads a file this plan changed: `test_settings_capabilities_catalog.py` (counts nine fields, there are ten), `test_global_level_settings.py` on `balconysettings.oas` (an Off/On radio button), and the type generator's own test on `fieldtypes` and `gold`. Three stale tests that were failing are repaired: two in `test_cuckoo_village_settings.py` and one in `test_tide_harbour_settings_type.py`. The other failures here are files a sparse checkout leaves out: the aquarium levels and some pictures.
+- [x] **Generated files fresh.** Types, directors, phone forms and level files were rebuilt together with `scripts/clocks-levels.sh update`. Rebuilt `.blend` files differ in size with no change in the picture.
+- [ ] **Real target.** The PC engine only. Step 5 is open.
+- [x] **Before and after evidence.** The sheets in [Results](#results), and the Local comparisons under step 1.
+- [x] **Shared state restored.** n/a: no device was used.
+- [x] **Docs.** [Standard level settings](../level-building.md#standard-level-settings) and [the settings audit](../investigations/2026-12-14-clocks-common-settings.md).
+- [x] **TODO.** The coordinator updates it on landing.
+- [x] **Commits.** Listed in [Order of work](#order-of-work), all pushed.
+- [x] **Cleanup.** The scratch files are gone. The worktree stays until the branch lands.
+
+**Not verified:**
+
+- Any device: the phone form, the TV form, and the frame rate of the levels that now light artwork they drew unlit. Step 5 covers these.
+- Cloudgate Gompa's snow, flags and waterfall in the four looks, and its Journey camera in engine pictures. The captures needed a still scene; the model and the Forth VM cover the rest.
+- Tide Harbour's krathong and paper lantern counts above their first two values, in the running engine.
+- Scheduled shows in engine pictures while a look is chosen. The villages' directors are checked for it in the Forth VM.
 
 ## Results
 

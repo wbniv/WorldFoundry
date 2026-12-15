@@ -547,7 +547,10 @@ TYPEFOOTER
 ```
 
 - **The first choice is the default, and its value is 0.** The checkboxes and sliders state their own default.
-- **Time of day must change something you can see**, and only the look. Use it instead of a one-off preview setting. `wflevels/minute_machine/forth.py` is a working example.
+- **Time of day must change something you can see**, and only the look. Use it instead of a one-off preview setting. Take its words from [`clock_common/time_of_day.py`](../wflevels/clock_common/time_of_day.py): light colours, lamps, tints for unlit parts, or another moment for a sky that follows the hour. [The plan](plans/2026-12-15-clocks-time-of-day-all-levels.md) says which level uses which.
+- **Local must look exactly as the level does without the setting.** Capture it before and after with [`scripts/capture-clock-looks.py`](../scripts/capture-clock-looks.py), which also changes the value live and checks that Local comes back.
+- **A light reaches only materials without `wf_prelit`.** In a level drawn unlit, light everything but what shines, with a white ambient light in Local.
+- **If the holder's C++ reads a field** (`_oadData`, as `CorollaGaugeSettings` reads Palette), put new includes after that field. An include before it moves the field, and an engine built earlier then reads the wrong one.
 - **Adding an include above existing fields moves their ids.** Regenerate the `.oad`, the director and the phone asset, and rebuild the level.
 
 ##### The About card
@@ -558,16 +561,18 @@ The include only adds the sheet. The name, version and picture are a chunk insid
 
 ##### Checking a level
 
-`python3 scripts/audit-level-settings.py --roster levels` checks Show framerate and Mipmapping. Without the option, the script checks that each pack level has a settings object, live fields, a phone form and a test. **Neither checks About, the camera choice or Time of day**, so open the form and look: hold OK for one second on a TV, or the space bar on a PC.
+`python3 scripts/audit-level-settings.py` checks that each pack level has a settings object, live fields, a phone form, a test and an About card, and that each clock also has the camera choice and Time of day, read by its director. With `--roster levels` it checks Show framerate and Mipmapping instead. `--strict` fails on anything missing.
+
+The script can't see what a setting does, so open the form and look: hold OK for one second on a TV, or the space bar on a PC.
 
 ##### Where the packs stand, 2026‑12‑15
 
 | Pack | Show framerate | Mipmapping | About | Camera choice | Time of day |
 |---|---|---|---|---|---|
-| Clocks, 19 levels | 19 | 19 | 19 | 19 | **3**: Minute Machine, Triple-axis Tourbillon, Yule Lads' Cove |
+| Clocks, 19 levels | 19 | 19 | 19 | 19 | 19 |
 | Aquarium, 12 levels | 12 | **0**: not rebuilt since it was added | **0** | not required | not required |
 
-[The Clocks audit](investigations/2026-12-14-clocks-common-settings.md) lists the 16 clocks still without Time of day.
+[The Clocks audit](investigations/2026-12-14-clocks-common-settings.md) has the details.
 
 #### Adding a settings object to a level
 
@@ -706,9 +711,10 @@ brackets the level load on the same clock, and the five-second windows add the c
 
 ### Changing the look at run time without light control: translucent veils
 
-A script cannot change a light's colour or the clear colour (a `Light` reads its fields once, when it
-is built; runtime light control is a separate TODO item), so a scene that must turn from day to dusk
-and night uses parts that already move. Measured on the desktop engine on 2026‑11‑21 by the Tide Harbour
+A script **can** change a light: its colour through mailboxes 3048, 3049 and 3050 and its direction through its
+rotation ([`time_of_day.py`](../wflevels/clock_common/time_of_day.py) does both), so try that first. It can't change the
+clear colour, and no light reaches an unlit material. Veils are the older way, from before lights could change.
+Measured on the desktop engine on 2026‑11‑21 by the Tide Harbour
 Phase 0 spike (`wflevels/tide_spike/`, evidence in
 [`docs/diagnostics/tide-harbour-spike-2026-11-21/`](diagnostics/tide-harbour-spike-2026-11-21/README.md)):
 
