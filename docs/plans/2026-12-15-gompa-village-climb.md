@@ -202,6 +202,14 @@ Changes from the placement plan, each found by a check:
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
 
+8. Added 2026‑12‑15 (Will: "i just don't want the camera seeing through or cutting thru walls/rocks/etc"): the camera as the director flies it, side trips included, for whole hours.
+
+    ```
+    Whole-hour camera: 3.76 m closest outside the hour show, at 22:26:47; hours (10, 11, 22, 23)
+    ```
+
+    **PASS**, and now part of every build (`clearance.whole_hours`): no surface crossed, at least 3 m of room outside the hour show. Layout 2's camera flew in through the hall wall at 3:12 past the hour and out at 3:15; layout 3 as first built crossed nothing but came within 0.95 m of the cliff at 17:13, inside the near plane. The old check sampled only the plain loop and the show. The side trips to the bridge and the gate were straight blends; they now bow out in front of the cliff and round the hall, and Journey stop 6 moved 3 m west. 31 500 sight lines over half an hour met no wall or rock from behind.
+
 ### Checklist
 
 - [x] Tests: see step 1

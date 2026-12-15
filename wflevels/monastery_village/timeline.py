@@ -998,8 +998,12 @@ def program():
         gate_view = L.GATE_VIEW[k]
         feature = P.var('bridge_shot') * (1 - P.var('shotw'))
         pose = pose + (bridge_view - pose) * feature
+        if k == 1:
+            pose = pose - L.BRIDGE_BOW * 4 * feature * (1 - feature)           # ... swinging out in front of the cliff
         feature = P.var('gate_shot') * (1 - P.var('shotw')) * (1 - P.var('bridge_shot'))
         pose = pose + (gate_view - pose) * feature
+        if k in (0, 2):
+            pose = pose + (L.GATE_BOW[0] if k == 0 else L.GATE_BOW[1]) * 4 * feature * (1 - feature)   # ... round the hall
         if k == 2:
             pose = pose - NIGHT_DROP * (1 - dl) * (1 - P.var('shotw'))        # at night the Journey flies a little lower
         if k == 5:

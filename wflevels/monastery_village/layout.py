@@ -313,11 +313,15 @@ HIDE_PAD = 0.3
 CONCEPT_VIEW = (4.0, -38.0, 26.0, -8.0, 4.0, 15.5)       # the Still view and Journey stop 1 (eye, target): turned west and
 #   raised for layout 3, so the climb is in the picture beside the dial (10.5 % of picture height; the floor is 10 %)
 SHOW_VIEW = FRONT                                     # the hour show starts from the front view and ends at SHOW_RAISED
-BRIDGE_VIEW = (47.0, -21.0, 10.0, 14.0, 4.0, 16.0)        # the concept's bridge view, as near as the layout allows: the
+BRIDGE_VIEW = (44.0, -21.0, 10.0, 14.0, 4.0, 16.0)        # the concept's bridge view, as near as the layout allows: the
 #   caravan on the bridge heading for the gatehouse, the monastery and dial above, the village to the left. (The concept
 #   looks straight along the bridge at the dial; here the dial faces south and the bridge runs east-west, so the view is
 #   taken from the south-east, where both the caravan and the dial read.)
 GATE_VIEW = (-15.0, -8.0, 25.5, -4.0, 4.6, 18.5)          # the Journey's aside as the villager going up walks in at the gate
+# Easing from the Journey to an aside and back is a straight blend of the two poses, which ran along the cliff face and
+# past the hall roof (0.95 m from the rock at 17:13). The eye bows out by this much half way, in metres.
+BRIDGE_BOW = 16.0                                         # south, in front of the pillar
+GATE_BOW = (-6.0, 4.0)                                    # west over the village, and up
 JOURNEY = [  # eye x, y, z, target x, y, z: a closed loop, three laps a quarter
     CONCEPT_VIEW,
     (-41.0, -44.0, 6.0, -22.0, -14.0, 7.0),               # 2 low in front of the foot of the climb

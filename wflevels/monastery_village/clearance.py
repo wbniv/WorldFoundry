@@ -1,7 +1,9 @@
 """Check the Journey and the boat against the exported town before cooking the level (plan "Build, with gates").
 
 Samples every leg of the route (timeline.coefficients) against the scenery: the eye keeps 0.6 m from every
-surface, and rays through the desktop near plane's corners and centre hit nothing. 
+surface, and rays through the desktop near plane's corners and centre hit nothing. whole_hours() then runs the director's
+own camera through full hours, side trips to the bridge and the gate included: it crosses no surface and, outside the
+hour show, keeps ROOM from all of them.
 """
 import math
 
@@ -77,6 +79,7 @@ def check(models, headings=None):
                     samples += 1
                     if world.ray_cast(eye, ray.normalized(), ray.length + .10)[0] is not None:
                         bad.setdefault(f'hour {hour}', []).append((step / 10, tuple(round(c, 2) for c in eye), f'near plane {x},{y}'))
+    whole_hours(world, bad)
     yak_head_check(models, bad)
     for shot in shots:
         eye = Vector(shot[:3])
@@ -89,6 +92,33 @@ def check(models, headings=None):
     if bad:
         raise ValueError(f'Journey clearance failed on legs {sorted(bad, key=str)}')
     print(f'Journey clearance: {nearest:.2f} m minimum eye distance; {samples} near-plane samples clear')
+
+
+ROOM = 3.0      # metres the eye keeps from every surface outside the hour show
+
+
+def whole_hours(world, bad, hours=(10, 11, 22, 23)):
+    """The camera as the director flies it, each second of two hours by day and two by night (the side trips repeat every
+    half hour). Layout 2's camera flew through the hall wall at 3:12 past the hour: only the plain loop was checked (Will,
+    2026-12-15)."""
+    closest = (float('inf'), None)
+    for hour in hours:
+        before = None
+        for sec in range(3600):
+            values = tl.frame(hour, sec // 60, sec % 60)[0]
+            eye = Vector([values['Camera', a] for a in 'xyz'])
+            when = f'{hour}:{sec // 60:02d}:{sec % 60:02d}'
+            if before is not None and (eye - before).length > 1e-6:
+                step = eye - before
+                if world.ray_cast(before, step.normalized(), step.length)[0] is not None:
+                    bad.setdefault('whole hour', []).append((when, tuple(round(c, 2) for c in eye), 'crosses a surface'))
+            before = eye
+            if 60 <= sec < 3580:                           # the hour show works close in, and is checked above
+                distance = world.find_nearest(eye)[3]
+                closest = min(closest, (distance, when))
+                if distance < ROOM:
+                    bad.setdefault('whole hour', []).append((when, tuple(round(c, 2) for c in eye), f'eye {distance:.2f} m'))
+    print(f'Whole-hour camera: {closest[0]:.2f} m closest outside the hour show, at {closest[1]}; hours {hours}')
 
 
 NEAR = 1.0      # the engine's near plane (the desktop view: a fixed 60 degree field, 1 m hither; yak gait study, 2026-12-03)
