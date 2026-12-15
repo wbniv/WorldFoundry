@@ -21,7 +21,7 @@ Use the numbered inspection keys in the running level:
 | **← / →** | Hold to orbit around the current detail target |
 | **0** | Tap to reset camera distance and orbit; hold for 0.6 seconds to toggle cutaway |
 | **4** | Toggle fitted/exploded presentation |
-| **5** | Cycle fitted/released/removed handling |
+| **5** | Advance fitted → release → lift → remove inward → return/reseat |
 | **6** | Cycle Whole window and C1–C6 |
 | **7** | Toggle labels |
 | **8** | Toggle PV isolation/connection |
@@ -46,7 +46,7 @@ The level registers the value-only `BalconySettings` holder through the existing
 
 `task balcony:verify` checks the opening/pitch, six screens/rain/PV inserts, selected 60 W only, every physical part's fitted depth, actual tilted-module projection, minimum triangles, independent mode/removal behavior, consumed settings and resolved actor references. Native capture evidence is under [docs/diagnostics/balcony-window](../../docs/diagnostics/balcony-window/).
 
-Profile faces, hardware markers, side seals and connection envelopes remain provisional design geometry. The 20 mm complete solar stack is an assumption; the model is not approval of a manufactured junction box, extrusion, fastener, wind rating or water performance. Mesh texture and cell grid are indicative. Electrical equipment is shown with labelled illustrative envelopes and functional connections, not measured product dimensions. Exploded/removed inspection poses intentionally exceed the installed 100 mm envelope and are identified as inspection states. The fixed mounting rim and its load path stay in place when an insert is removed.
+Profile faces, hardware markers, side seals and connection envelopes remain provisional design geometry. The 20 mm complete solar stack is an assumption; the model is not approval of a manufactured junction box, extrusion, fastener, wind rating or water performance. Mesh texture and cell grid are indicative. Electrical equipment is shown with labelled illustrative envelopes and functional connections, not measured product dimensions. Exploded/removed inspection poses intentionally exceed the installed 100 mm envelope and are identified as inspection states. Fixed head/sill supports and their load paths stay in place when an insert and its edge rim are removed.
 
 The [physical plan](../../docs/plans/2026-11-09-condo-639-balcony-screen-frame.md) and [level plan](../../docs/plans/2026-11-29-balcony-window-world-foundry-level.md) describe the shared interface, depth equations and unresolved fabrication details. Retail pricing is a sourcing decision separate from the implemented geometry.
 
@@ -63,3 +63,21 @@ The seat is represented by a provisional folded 3 mm profile; shoes show a lower
 The uniform 100-units/metre scene scale fixes the native renderer's fixed one-unit near plane: it now represents 10 mm, rather than the old scene's 100 mm. Context, cameras, labels and one-metre ruler use the same conversion. Camera distance is bounded at 25 mm from the focus target; physical geometry is not individually exaggerated. The native near-plane source is `wfsource/source/gfx/gl/display.cc` (`SetProjection`, near = 1). Actual profile/load/attachment dimensions remain provisional. Detail views default to C3 when Whole window is selected; C6's neighbour view focuses its left joint with C5.
 
 In solar mode, Carrier detail plus cutaway focuses the PV side edge/support section rather than the empty central cutout. Neighbour views show copper magnet markers through the cutaway frame skin; their final recess, fastening and supplier dimensions remain unresolved.
+
+## Labelled mounting and ordered removal
+
+With labels enabled (**7**), camera-facing legends identify A hand-turn tab, B fixed pivot/base, C edge cap/receiver, D lower bearing (or lower screen lock), E lip, F neighbour magnet, G seal and J PV laminate. Physical dimension witnesses retain their actual lengths. All dimensions marked P are proposed interfaces.
+
+**5** advances five steps. Rain/solar inserts release two captive head cams, lift 8 mm above the 6 mm shoe lip, then move 300 mm inward for inspection. Return moves back before lowering; lock only after reseating. Solar handling displays PV isolation while battery lighting remains independent; illuminated modules remain live upstream of isolation. **4** switches to a separate exploded illustration and cancels the removal sequence.
+
+For a screen, remove its inner insert first. Four independent screen locks release; the top tilts 150 mm inward before an 18 mm lift clears the inner shoes. Return reverses this order. The 1058 mm screen has a 2 mm nominal head gap. Upper and lower service profiles keep the fixed bases and open cams clear of these paths.
+
+The common insert foot is 10 mm deep, with 1 / 2 mm compressed EPDM pads in a 13 mm lower pocket. The head uses two-sided receivers on the removable cap and quarter-turn cams at Z1095, capturing both pressure and suction. Raised receiver top Z1083 clears fixed hardware Z1085 by 2 mm. Actual hardware capacity, extrusion/backing, thermal allowances, drainage and fixings remain shop details.
+
+`task balcony:capture -- --sequence-only` verifies actual keyboard step transitions, completed lift/withdrawal/return readbacks, independent screen handling, PV isolation and labelled head/sill/PV views.
+
+## Flicker prevention
+
+World-space text boards stack using their actual cropped-atlas aspect ratio and a gap; fixed baseline intervals caused coplanar overlap. Part-key leader ribbons stop before their cards. Fixed latch shafts terminate inside thumb handles. The verifier rejects coplanar world-label overlap and exposed shaft/handle face overlap. Hidden, behind-camera and offscreen keys park safely at the bounded annotation plane; the room covers the permitted zoom/orbit.
+
+`task balcony:capture -- --labels-only` captures oblique equipment/control labels, the head handle and successive frames for visual review. Pixel differences are recorded rather than assumed to be identically zero.

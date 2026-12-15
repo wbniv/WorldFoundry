@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "native_scenarios": 6,
+  "scenarios": [
+    "removal-controls",
+    "screen-removal",
+    "solar-removed-isolated",
+    "labelled-head",
+    "labelled-sill-lift",
+    "labelled-pv-edge"
+  ],
+  "scope": "Current labelled mounting and ordered removal revision; five additional step captures from actual keyboard transitions. Earlier full/close captures remain historical evidence.",
+  "engine_sha256": "d1d71fc99fcf0b43a9e7b0a9ae842f6cd1a128adaa9dd48a5eb88ce68a7afb98",
+  "level_sha256": "9bf5dd2666b9bf551cd88e62e59be0446b17bfc820a6b0dd95da841776f99346",
+  "units_per_metre": 100,
+  "geometry_and_script": {
+    "passed": true,
+    "geometry_passed": true,
+    "parts": 171,
+    "units_per_metre": 100,
+    "selected_panel": "Invictus SRF-ME-60",
+    "angle_degrees": 4.4,
+    "maximum_pv_depth_mm": 92.8374,
+    "checks": [
+      "opening and carrier pitch",
+      "six independent screen and insert positions",
+      "selected 60W only",
+      "installed depth bounds for every physical part",
+      "minimum exported polygon area",
+      "actual PV projected geometry",
+      "independent visibility and removal",
+      "all nine settings consumed",
+      "resolved actor references",
+      "standalone built",
+      "matching 10 mm rain/PV bearing faces",
+      "two head retainers per insert",
+      "8 mm lift / 6 mm lip / 2 mm remaining clearances",
+      "screen head gap and toe-pivot sweep"
+    ],
+    "script_vm": "actual exported script: settings, edge controls, zoom bounds/reset, timed orbit, cutaways, ordered insert/screen removal/return and stability passed"
+  },
+  "settings_form_apply": "unverified; direct controls verified"
+}

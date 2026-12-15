@@ -31,9 +31,53 @@
     "opening": "Measured design input",
     "profiles_and_seats": "Provisional geometric envelopes; shop sections required",
     "solar_stack": "20 mm total envelope assumed; not selected module hardware",
-    "hardware": "Functional location markers; not rated manufactured fittings",
+    "hardware": "Proposed shared mounting geometry: two captive head retainers and two padded lower shoes; supplier rating and fixing details required",
     "mesh": "Plastic pet mesh; visual cutout pattern is indicative",
     "rain": "6 mm hollow UV polycarbonate candidate; final rebate and cut size TBD"
   },
-  "selected_solar": "Invictus SRF-ME-60"
+  "selected_solar": "Invictus SRF-ME-60",
+  "interface": {
+    "edge_depth": 10,
+    "cap_height": 25,
+    "cap_wall": 1.5,
+    "rain_end_gap": 3,
+    "lip_capture": 6,
+    "removal_lift": 8,
+    "removed_inward": 300,
+    "catch_end_offset": 70,
+    "catch_pivot_below_head": 15,
+    "shoe_front_y": 42,
+    "foot_bearing_z": 35,
+    "head_cap_top": 1075,
+    "confidence": "Proposed mounting targets, not measured supplier profiles or released cut dimensions",
+    "screen_lift": 18,
+    "screen_head_inward": 150,
+    "screen_tilt_degrees": 8.150683035998227,
+    "head_web_thickness": 3,
+    "head_service_pocket": "Underside access: Y40\u201390, Z1085\u20131107; actual head extrusion/backing required",
+    "head_clearance_z": 1085,
+    "head_receiver": {
+      "slot_y": [
+        44,
+        49
+      ],
+      "cam_y": [
+        45,
+        47
+      ],
+      "pad_thicknesses": [
+        1,
+        2
+      ],
+      "bottom_z": 1062,
+      "top_z": 1075,
+      "side_cheeks_x": [
+        -40,
+        -37,
+        16,
+        19
+      ]
+    }
+  },
+  "screen_head_gap": 2
 }

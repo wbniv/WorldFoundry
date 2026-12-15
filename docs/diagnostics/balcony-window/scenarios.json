@@ -1,15 +1,11 @@
 [
   [
-    "mesh-inside",
-    {}
-  ],
-  [
-    "head-close-fitted",
+    "labelled-head",
     {
       "Configuration": 1,
       "View": 4,
       "Carrier": 3,
-      "Labels": 0,
+      "Labels": 1,
       "_keys": [
         [
           "Up",
@@ -19,139 +15,32 @@
     }
   ],
   [
-    "head-close-released",
-    {
-      "Configuration": 1,
-      "View": 4,
-      "Carrier": 3,
-      "Handling": 1,
-      "Labels": 0,
-      "_keys": [
-        [
-          "Up",
-          0.7
-        ],
-        [
-          "0",
-          0.9
-        ]
-      ],
-      "_cutaway": true
-    }
-  ],
-  [
-    "head-close-cutaway",
-    {
-      "Configuration": 1,
-      "View": 4,
-      "Carrier": 3,
-      "Labels": 0,
-      "_keys": [
-        [
-          "Up",
-          0.7
-        ],
-        [
-          "0",
-          0.9
-        ]
-      ],
-      "_cutaway": true
-    }
-  ],
-  [
-    "sill-close-cutaway",
+    "labelled-sill-lift",
     {
       "Configuration": 1,
       "View": 5,
       "Carrier": 3,
-      "Labels": 0,
+      "Handling": 2,
+      "Labels": 1,
       "_keys": [
         [
           "Up",
-          0.7
-        ],
-        [
-          "Right",
-          0.6
-        ],
-        [
-          "0",
-          0.9
-        ]
-      ],
-      "_cutaway": true
-    }
-  ],
-  [
-    "solar-layers-exploded",
-    {
-      "Configuration": 2,
-      "View": 3,
-      "Carrier": 3,
-      "Presentation": 1,
-      "Labels": 0,
-      "_keys": [
-        [
-          "Up",
-          0.3
+          0.8
         ]
       ]
     }
   ],
   [
-    "solar-edge-cutaway",
+    "labelled-pv-edge",
     {
       "Configuration": 2,
       "View": 3,
       "Carrier": 3,
-      "Labels": 0,
+      "Labels": 1,
       "_keys": [
         [
           "Up",
-          1.1
-        ],
-        [
-          "Right",
-          0.9
-        ],
-        [
-          "0",
-          0.9
-        ]
-      ],
-      "_cutaway": true
-    }
-  ],
-  [
-    "joint-c1-close",
-    {
-      "View": 6,
-      "Carrier": 1,
-      "Labels": 0,
-      "_keys": [
-        [
-          "Up",
-          0.6
-        ],
-        [
-          "0",
-          0.9
-        ]
-      ],
-      "_cutaway": true
-    }
-  ],
-  [
-    "joint-c6-close",
-    {
-      "View": 6,
-      "Carrier": 6,
-      "Labels": 0,
-      "_keys": [
-        [
-          "Up",
-          0.6
+          0.8
         ],
         [
           "0",

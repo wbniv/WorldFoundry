@@ -7,11 +7,13 @@ HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 def run(*args,**kw):subprocess.run([str(a) for a in args],check=True,cwd=ROOT,**kw)
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def assets():
+ import inspection
+ inspection.assets(HERE)
  im=Image.new('RGB',(256,512),(0,0,0));d=ImageDraw.Draw(im)
  for x in range(0,256,8):d.line((x,0,x,512),fill=(85,110,99),width=1)
  for y in range(0,512,8):d.line((0,y,256,y),fill=(85,110,99),width=1)
  im.save(HERE/'pet-mesh.tga')
- texts=['BALCONY WINDOW 2680 x 1110 mm','100 mm TOTAL DEPTH | PROVISIONAL PROFILES','1 METRE']+[f'C{i} 438.33 x 1060' for i in range(1,7)]+['MPPT | BATTERY+BMS | FUSES | 12V | 24V','24V EXISTING STRIPS | STRINGS VOLTAGE TBD','EQUIPMENT ENVELOPES - NOT TO SCALE','2 MODE 3 VIEW 4 EXPLODE 5 REMOVE 6 SELECT', 'ARROWS: UP/DOWN ZOOM | LEFT/RIGHT ORBIT', '0 RESET CAMERA | HOLD 0 CUTAWAY | 7 LABELS']
+ texts=['BALCONY WINDOW 2680 x 1110 mm','100 mm TOTAL DEPTH | PROVISIONAL PROFILES','1 METRE']+[f'C{i} 438.33 x 1058' for i in range(1,7)]+['MPPT | BATTERY+BMS | FUSES | 12V | 24V','24V EXISTING STRIPS | STRINGS VOLTAGE TBD','EQUIPMENT ENVELOPES - NOT TO SCALE','2 MODE 3 VIEW 4 EXPLODE 5 REMOVE 6 SELECT', 'ARROWS: UP/DOWN ZOOM | LEFT/RIGHT ORBIT', '0 RESET CAMERA | HOLD 0 CUTAWAY | 7 LABELS']
  im=Image.new('RGB',(512,512),(20,30,39));d=ImageDraw.Draw(im);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
  for i,t in enumerate(texts):d.text((12,i*32+7),t,font=font,fill=(224,232,235))
  im.save(HERE/'labels.tga')

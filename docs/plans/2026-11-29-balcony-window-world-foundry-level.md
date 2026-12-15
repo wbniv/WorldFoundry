@@ -93,8 +93,8 @@ Keep source dimensions in millimetres in one manifest. Use X across the opening,
 |---|---|---|
 | Opening | 2680 × 1110 mm | Measured design input |
 | Fixed perimeter | 25 mm front face assumed; complete assembly uses ≤100 mm depth | Actual independent seat sections TBD |
-| Six equal carriers C1–C6 | 438.333… × 1060 mm; pitch = 2630/6 | Derived from assumed perimeter; retain full calculation precision |
-| Carrier clear face | 398.333… × 1020 mm | Derived from assumed 20 mm edges |
+| Six equal carriers C1–C6 | 438.333… × 1058 mm; pitch = 2630/6 | Proposed 2 mm screen head gap; derive from actual perimeter |
+| Carrier clear face | 398.333… × 1018 mm | Derived from assumed 20 mm edges |
 | Rain sheet | 6 mm hollow UV polycarbonate candidate | Final blank size/rebate TBD; do not copy solar backing cut size |
 | Optional solar backing | 418.333… × 1040 × 2 mm aluminium | Existing proposal, not rain-sheet order size |
 | Selected optional solar PV | Invictus 350 × 885 × 2 mm, nominal 60 W | Documented product; exact variant, sourcing/mounting unresolved |
@@ -233,7 +233,7 @@ Use the existing level-settings form for changes; do not create a new mouse orbi
 | Configuration | Mesh only / Rain + screen / Invictus 60 W solar, screen removed | Choose an assembly alternative; 60 W is optional and not a purchase decision |
 | Inspection | Whole window / C1–C6; camera/detail choice | Highlight selected carrier and show meaningful attachment labels |
 | Presentation | Fitted / Exploded; labels; dimensions | Explain relationships without altering installed dimensions |
-| Handling | Fitted / Released / Removed, for the selected insert or carrier | Discrete reversible poses with an inward removal sequence |
+| Handling | Fitted / Release / Lift / Remove inward / Return, for the selected insert or carrier | Ordered, time-based movement with separate screen tilt and insert lift paths |
 | Optional solar | Enabled / PV isolated; electronics/wiring view | Show isolation state and separate battery-fed loads |
 
 Start with discrete poses; smooth animation is secondary and uses the same transforms. The level should not allow an “insert removed” pose to leave its clips visually engaged. Mesh-only hides rain/solar inserts, not the screen carriers. Rain mode fits both independent rows. Preferred solar mode removes the corresponding outer screen; prevent a full-angle tray from intersecting a retained screen. Any screen-retained solar study needs its own smaller angle and shading label. All-carrier mode applies presentation choices consistently; selecting C3 changes only C3's handling state. Reset returns to mesh-only fitted view. These are reversible local inspection changes, with no sending, ordering or physical-device control.
@@ -320,7 +320,7 @@ All movable components use local-space meshes with explicit actor origins/pivots
 - [ ] Evidence contains actual World Foundry captures, not Blender renders presented as runtime proof. Label exploded spacing, perspective and functional wiring appropriately.
 - [ ] An editable assembly, reproducible level build, part inventory and concise authoring README are delivered. Only the pre-authorized value-only BalconySettings holder/registration is added; no unrelated engine behavior or baseline asset changes.
 
-**Design-filter review:** the main risk is a visually attractive model that still fails to explain attachment and removal. Defaulting to the inside mesh view, naming components, separating configurations and providing focused detail cameras addresses that risk. A second risk is false dimensional certainty; source/confidence metadata and unresolved hardware markers remain visible. Reuse of the existing settings form avoids a new input workflow. Disposition: framework proposed; runtime usability and export precision remain unverified until the acceptance scenarios are exercised. The value-only BalconySettings holder/registration uses the standing authorization for level settings. Any need beyond that existing mechanism requires a separate concrete proposal under repository instructions.
+**Design-filter review:** the main risk is a visually attractive model that still fails to explain attachment and removal. Defaulting to the inside mesh view, naming components, separating configurations and providing focused detail cameras addresses that risk. A second risk is false dimensional certainty; source/confidence metadata and unresolved hardware markers remain visible. Reuse of the existing settings form avoids a new input workflow. Disposition: implemented native inspection and export/geometry checks pass within the documented acceptance boundary; generic settings-form Apply/Cancel and actual shop hardware remain open. The value-only BalconySettings holder/registration uses the standing authorization for level settings. Any need beyond that existing mechanism requires a separate concrete proposal under repository instructions.
 
 ## Implementation evidence · 29 November 2026
 
@@ -337,7 +337,7 @@ The close-inspection revision uses a uniform **100 units/metre** authoring scale
 
 ### Implemented inspection controls and acceptance boundary
 
-Native direct controls: 2 configuration, 3 view, 4 fitted/exploded, 5 fitted/released/removed, 6 whole window/C1–C6, 7 labels, 8 PV connection and 9 battery-fed strips. Keys are edge-triggered, with the same part/pose logic as launch properties. The shared form is present and renders, but its automated keyboard Apply probe did not establish a configuration change; that specific Apply/Cancel scenario remains open. No shared UI engine code was changed to work around it. Use direct keys or launch overrides for the delivered inspection level. Actual Forth compilation, settings read consumption, property-change override, held-key edges and 100-frame stability are checked in the repository's script VM as well as native captures.
+Native direct controls: 2 configuration, 3 view, 4 fitted/exploded, 5 fitted/release/lift/remove/return, 6 whole window/C1–C6, 7 labels, 8 PV connection and 9 battery-fed strips. Keys are edge-triggered, with the same part/pose logic as launch properties. The shared form is present and renders, but its automated keyboard Apply probe did not establish a configuration change; that specific Apply/Cancel scenario remains open. No shared UI engine code was changed to work around it. Use direct keys or launch overrides for the delivered inspection level. Actual Forth compilation, settings read consumption, property-change override, held-key edges and 100-frame stability are checked in the repository's script VM as well as native captures.
 
 ### Final runtime preview
 
@@ -400,3 +400,81 @@ These images show the proposed provisional geometry at native resolution; the ru
 The solar cutaway targets the side-edge/support stack rather than the empty central opening. Magnet-height screen-frame cutaways remove the inward skin to expose the indicative embedded magnet; no corresponding hole is specified in the manufactured frame. This preserves the distinction between explanatory section geometry and proposed parts.
 
 **Close-inspection acceptance:** final geometry/exported-script checks pass. Nine native scenarios pass on the final bundle: the normal mesh overview and eight fitted/released/cutaway/exploded attachment checks. Camera/target readbacks and screenshots are retained in `docs/diagnostics/balcony-window/acceptance.json`; the earlier full runtime capture belongs to its recorded prior bundle hash. Visual review confirms the catch/tab, lower lip, panel edge and exposed magnet are present. Generic settings-form Apply remains unverified; the direct keys are tested. This resolves the zoom/occlusion issue; fabrication geometry remains conditional on actual supplier sections.
+
+## Labelled attachment and removal revision · 30 November 2026
+
+**Goal and evidence:** Will needs to identify parts, understand their interfaces and see a physically possible removal sequence. Existing close views have no attached part keys, and Handling jumps from release directly inward. The original 10 mm shoe lip needs more lift than the head flange permits. Opening dimensions are measured; hardware profiles are proposed. Apply the [shared design filter](/home/will/docs/howtos/alan-cooper-design-filter.md).
+
+**Proposed interface:** two head retainers, two padded lower shoes, a common 10 mm finished edge cap, 6 mm lip capture, 8 mm lift and 10 mm available head space. Use an open-underneath head service profile with fixed hardware above Z1085, pivots at Z1095 and two-sided receivers on each insert. The released cams clear the raised receiver; both pressure and suction act through the receiver, not a fixed downstand obstructing the screen path. Rain gets slim edge caps/ties with a 6 mm sheet; the future solar rim presents the same bearing/contact surfaces. The cassette's material/support and hardware load capacities still need supplier confirmation. No condo approval task is introduced.
+
+```text
+HEAD / C3                                  P = PROPOSED
+      B pivot/base ─ A hand-turn tab
+                         C common edge cap
+┌────────────────────────────────────────────────────────┐
+│ HEAD: A tab · B fixed pivot/base · C common cap          │
+│ P: 10 mm cap; 6 mm capture; lift 8; remaining gap 2 mm   │
+│ 2 LIFT: clear the lips before moving inward             │
+│ 5 NEXT STEP · 7 LABELS · hold 0 CUTAWAY                   │
+└────────────────────────────────────────────────────────┘
+```
+
+```mermaid
+flowchart LR
+ A[Fitted and locked] -->|5| B[Release both retainers]
+ B -->|5| C[Lift 8 mm clear of 6 mm lips]
+ C -->|5| D[Bring supported insert inward]
+ D -->|5| E[Return and lower into shoes]
+ E -->|5| A
+ S[Solar: isolate and disconnect unloaded PV branch first] --> B
+```
+
+**Interaction:** readable camera-facing legends name the keyed on-part callouts and distinguish P dimensions from measured opening sizes. Keep annotations readable during zoom/orbit. 5 advances five explicit states; movements interpolate with time, lift before withdrawal, and return inward displacement before lowering. The fitted position is recoverable. Exploded display and removal steps are mutually exclusive. Screen handling first requires the inner insert removed, then releases four own locks, tilts the top inward 150 mm and lifts 18 mm; rain/solar handling leaves the screen supports fixed. Electrical isolation is illustrative and must never imply that an illuminated PV module is dead.
+
+**Acceptance:** verify two retainer locations, matching rain/PV bearing faces, 100 mm installed envelope, 8 mm lift clearance under the head and over the lip, movement ordering and reseating, selected-carrier scope, independent screen retention, labels at different zoom/orbit positions, and actual native captures of every step. The labelled mounting specification and scaled section diagrams must agree with the geometry. Installer returns actual section/hardware details and a revised itemized quote; proposed targets are not an order-to-cut list.
+
+- [x] Implement labelled close views, ordered removal poses and common mounting details.
+- [x] Verify geometry, exported scripts, six native scenarios plus five keyboard-step captures, and rebuilt 40-page brief. Inspected new pages 12–15 for boundaries and section-label overlap.
+
+### Screen clearance and current attachment detail
+
+Current nominal screen carrier height is **1058 mm**, with a proposed **2 mm head gap** inside the 1060 mm opening between perimeter faces. Clear mesh face is 398.333… × 1018 mm. The screen lies at Y5–25 behind the outward stops, and pivots about its inner lower corner after all four of its own locks release and the inner insert is removed. Two upper and two lower cams retain the screen independently of neighbour magnets. Lower cams swing below the Z25 bearing datum; their thumb turns are accessible from the inward sill service bay. Its top moves 150 mm inward (about 8.15°), then the carrier lifts 18 mm to clear the inner insert shoes before withdrawal. Return reaches the screen seating plane while tilted/raised, lowers, then rotates back and locks. This differs from the rain/solar insert's straight 8 mm lift. No individual physical feature is enlarged for explanation.
+
+The native legends use A tab, B fixed base/pivot, C common cap/rim, D padded bearing, E retaining lip, F neighbour magnet, G edge seal and J PV laminate. On-part keys track moving parts; the screen and insert dimension witnesses retain true physical lengths. The PV cutaway distinguishes the 2 mm laminate from the assumed complete support stack. The shared interface and quotation schedule are in the [physical mounting specification](2026-11-09-condo-639-balcony-screen-frame.md#current-shared-mounting-specification).
+
+### Current revision evidence
+
+[Acceptance and build hashes](../diagnostics/balcony-window/acceptance.json) cover 171 physical parts and six native scenarios, plus the five keyboard-step captures. Earlier overview/close captures retain their own archived acceptance hashes. The actual exported Forth passes ordered lift/withdraw/return, screen tilt/lift/return, key debounce, zoom/orbit and stability checks.
+
+![Native labelled head attachment](../diagnostics/balcony-window/labelled-head.png)
+
+![Native lower lip and lifted insert](../diagnostics/balcony-window/labelled-sill-lift.png)
+
+![Native screen removal](../diagnostics/balcony-window/screen-removal.png)
+
+### Flickering label fix · 30 November
+
+Will's native screenshot shows diagonal breakup where the world-space equipment labels overlap. The cropped-atlas aspect ratios make their boards taller than the previous fixed baseline spacing; the control labels overlap too. Goal: readable, stable labels while zooming and orbiting. Apply the shared design filter's visual communication and context checks: preserve the existing controls, lay out rows from their actual quad heights with a gap, and stop part-key leaders before their cards. This changes annotation layout only. Acceptance: reject intersecting coplanar world-label bounds, rerun the exported script/geometry checks and inspect native oblique/zoomed views.
+
+Native validation also exposed an unbounded projection of hidden/behind-camera part keys during startup. Hidden keys now park at the camera annotation plane; visible keys are clipped to that plane's bounds. The room envelope includes the permitted far zoom/orbit so the annotation actors remain valid. Latch shafts end inside their thumb handles rather than flush with visible handle faces. These corrections are level content; no engine changes.
+
+- [x] Actual text-quad bounds and visible handle faces pass overlap checks.
+- [x] Exported-script checks pass, including bounded annotations across three configurations/eight views.
+- [x] Three native oblique/close scenarios pass; twelve successive review frames contain the rendered scene. Equipment labels, header/control rows and latch handle inspected visually. Current evidence/hashes: [flicker fix acceptance](../diagnostics/balcony-window/label-acceptance.json).
+
+### Review before commit · 2026‑12‑15
+
+The labelled mounting, ordered removal and flicker fix above were finished on 30 November and left uncommitted. They were reviewed and committed on 2026‑12‑15 with the bundle that was tested then (`8341145ad0480300…`, the hash in the acceptance record).
+
+| Check, all in containers | Result |
+|---|---|
+| `verify.py` on the working tree and on a copy without `build/` | PASS: 171 parts, 16 geometry checks and the exported script |
+| Full rebuild from source in a throwaway copy | PASS: every mesh, the script and the label textures are identical. The level differs only in the standard settings added since: Show framerate defaults to on, and Mipmapping is new |
+| Committed bundle on the engine built 2026‑12‑15, rain mode, inside view and carrier detail | PASS: both render, no script, assertion or memory error |
+| Mounting sections and both sets of drawings regenerated | PASS: identical files |
+
+**Fixed:** `verify.py` stopped in a fresh checkout because nothing created its ignored `build/script-vm` folder.
+
+**Not checked again:** the keyboard removal steps on the current engine. Their native run (`sequence-acceptance.json`) is from a bundle before the flicker fix; the exported-script check covers the same order on this one. The brief's PDF was not rebuilt.
+
+**Open:** the committed bundle predates Mipmapping; the next `task balcony:build` adds it.
