@@ -20,7 +20,8 @@ The current About control is rendered separately by `wfsource/source/game/runtim
 - [x] Build the Android engine and APK, run focused property-presentation and touch-layout tests, and capture the viewer on cast1 at 1920 × 1080.
 - [x] Exercise the About touch target, close button and Back in the touch-layout harness at Pixel dimensions; the viewer returns to the About row without producing a rectangle per image pixel.
 - [ ] Exercise the touch viewer on the Pixel at 2244 × 1008, including close and Back; inspect its full image and proportions.
-- [ ] Exercise the viewer on a Metal device and check an artwork source with a non-16:9 aspect ratio.
+- [x] Check an artwork source with a non-16:9 aspect ratio on cast1: Tide Harbour's 1440 × 900 [original](../diagnostics/about-tide-original-art-cast1-2026-12-15/input-frame-007.png) fits with side margins, without cropping (J‑aff8c86553ac; cleanup completed).
+- [ ] Exercise the viewer on a Metal device.
 
 ## Status
 
