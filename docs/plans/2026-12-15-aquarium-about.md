@@ -1,6 +1,6 @@
 # Aquarium: an About sheet and Mipmapping in every tank
 
-**Status:** built and checked on the desktop engine; not merged, no APK built, not seen on a device, 2026‑12‑15.
+**Status:** built and checked on the desktop engine; merged to `2026-new-level` 2026‑12‑15 (`4abf17209`); no APK built, not seen on a device.
 **Asked for:** every tank of [the Aquarium pack](../../wflevels/aquarium-menu.manifest) gets the standard **About** sheet (name, version, picture), and a rebuild so that it also carries **Mipmapping**.
 **Builds on:** [standard level settings](../level-building.md#standard-level-settings), [the Gompa's About sheet](2026-12-12-gompa-about-sheet.md), [the full-screen artwork viewer](2026-12-15-about-artwork-viewer.md), [the tanks' settings](2026-12-11-aquarium-tank-settings.md).
 
@@ -127,6 +127,8 @@ Full selection: 601 passed, 32 failed, 15 skipped. The 32:
 | `test_generated_player_variants…` | the test leaves out the rotation timer line and escaping that the Dream builder adds | still fails |
 | `test_single_bundle_shares_state…` | the packer lists two inputs the test's command does not; neither file touched here | still fails |
 
+On the merged tree, 2026‑12‑15 21:10: 316 passed and 1 failed (`test_no_settings_holder_declares…`) in the eight affected files, the 19 clock tests included. The review also fixed `scripts/plant_settings_actor.py`, which could not read a tank whose About card is followed by padding, and two Planted Tank expectations.
+
 The last three fail the same way in an export of `f70aa3523`. The Planted Tank count in `test_settings_capabilities_catalog` was already wrong there as well (10 fields, the test wanted 9). After the updates, the six affected files gave 156 passed.
 
 ### 6. Dream variants: PASS
@@ -152,10 +154,10 @@ Each tank names Mipmapping twice, and each card shows its tag twice. Every one o
 - [x] **Shared state restored.** n/a: no device or shared setting was used.
 - [x] **Docs.** The Aquarium row in [level building](../level-building.md).
 - [x] **TODO.** Device check and the three old failures added at the merge.
-- [x] **Commits.** On branch `aquarium-about`, not merged.
-- [ ] **Cleanup.** The worktree stays until the merge.
+- [x] **Commits.** Merged and pushed, `4abf17209`.
+- [x] **Cleanup.** Worktree and branch removed after the merge.
 
-**Not verified:** the APK, load time, memory and frame rate on a device with the larger bundles; `task aquarium-check`; the 19 clock tests; why the reef light bake differs.
+**Not verified:** the APK, load time, memory and frame rate on a device with the larger bundles; `task aquarium-check`; why the reef light bake differs.
 
 ## What the rebuild found
 
