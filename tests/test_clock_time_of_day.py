@@ -89,7 +89,7 @@ def test_the_table_is_the_pack():
     assert set(TYPES) == set(CLOCKS)
 
 
-WAITING = {"monastery_village"}        # the plan's order of work: a level leaves this set with the commit that gives it the setting
+WAITING = set()        # the plan's order of work: a level leaves this set with the commit that gives it the setting
 
 
 @pytest.mark.parametrize("level", [c for c in CLOCKS if c not in WAITING])

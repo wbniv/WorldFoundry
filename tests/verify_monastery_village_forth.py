@@ -45,7 +45,7 @@ HOST = (mm.HOST
 assert HOST.count("mg-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 
-FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136, "Flag flapping speed": 137, "Chimney smoke": 138, "Cliffs and court": 139, "Terraces": 140, "Retaining walls": 141, "Waterfall": 142, "Prayer flags": 143, "Smaller terrace stone": 144, "Smaller terrace earth": 145, "Waterfall streaks": 146, "Simplified waterfall": 147}
+FIELDS = {"Camera motion": 129, "Window lights": 130, "Snowfall": 131, "Houses": 134, "Prayer wheels": 135, "Cloud sea": 136, "Flag flapping speed": 137, "Chimney smoke": 138, "Cliffs and court": 139, "Terraces": 140, "Retaining walls": 141, "Waterfall": 142, "Prayer flags": 143, "Smaller terrace stone": 144, "Smaller terrace earth": 145, "Waterfall streaks": 146, "Simplified waterfall": 147, "Time of day": 148}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -65,6 +65,7 @@ class Host:
         for label in ('Smaller terrace stone', 'Smaller terrace earth'):
             self.proc.stdin.write(f"P {who} {FIELDS[label]} {(effects or {}).get(label, 0)}\n")
         self.proc.stdin.write(f"P {who} {FIELDS['Simplified waterfall']} {(effects or {}).get('Simplified waterfall', 1)}\n")
+        self.proc.stdin.write(f"P {who} {FIELDS['Time of day']} {(effects or {}).get('Time of day', 0)}\n")
 
     def frame(self, hour: int, minute: int, second: float, day: int = WINTER, *, reset_scene=True, level_time=0):
         if reset_scene:
@@ -262,6 +263,13 @@ def run(tmp: Path):
         host.settings(0, 1, 0, smoke=0)
         compare("smoke off at 18:05", host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, smoke=0), ids, ix, bad, worst)
         count += 1
+        for h, m, s in ((10, 8, 30.0), (22, 8, 30.0), (12, 0, 9.0), (6, 10, 0.0), (18, 5, 0.0)):
+            for choice in (1, 2, 3, 4, 0):
+                for still in (0, 1):
+                    host.settings(still, 1, 0, effects={'Time of day': choice})
+                    compare(f"{h:02}:{m:02} time of day {choice} still={still}", host.frame(h, m, s),
+                            tl.frame(h, m, s, day=WINTER, still=still, effects={'Time of day': choice}), ids, ix, bad, worst)
+                    count += 1
         for setting in L.PERFORMANCE_VISIBILITY:
             host.settings(0, 1, 0, effects={setting: 0})
             compare(f"{setting} off", host.frame(18, 5, 0.0), tl.frame(18, 5, 0.0, day=WINTER, effects={setting: 0}), ids, ix, bad, worst)

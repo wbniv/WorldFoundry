@@ -30,7 +30,7 @@ FIELDS = {"Camera motion": (0, 1, 0), "Window lights": (0, 1, 1), "Snowfall": (0
           "Flag flapping speed": (0, 200, 100), "Chimney smoke": (0, 1, 1), "Cliffs and court": (0, 1, 1),
           "Terraces": (0, 1, 1), "Retaining walls": (0, 1, 1), "Waterfall": (0, 1, 1), "Prayer flags": (0, 1, 1),
           "Smaller terrace stone": (0, 1, 0), "Smaller terrace earth": (0, 1, 0),
-          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1)}
+          "Waterfall streaks": (0, 1, 1), "Simplified waterfall": (0, 1, 1), "Time of day": (0, 4, 0)}
 
 
 def test_the_reference_model_checks_itself():
@@ -52,6 +52,29 @@ def test_flags_clear_village_houses():
                         roof = floor + height + .35
                         assert not (floor < point[2] < roof and layout.pip(
                             layout.rect_poly(x, y, width, depth, yaw, .1), *point[:2])), (strand.name, name, point)
+
+
+def test_time_of_day_changes_the_look_and_nothing_that_keeps_time():
+    """Each choice is its own moment's sky, lights, windows and lamps; the hands, the show, the herd and the Still camera
+    keep the real time; Local is the frame without the setting. The VM runs the same cases (verify_monastery_village_forth)."""
+    L, tl = level_modules.load("monastery_village", "layout", "timeline")
+    tod = tl.TOD
+    sky = {"GompaSkyDay", "GompaSkyWarm"} | {row[0] for row in L.LIGHTS}
+    windows = [L.DIALLIT_CELL, *L.SKY_CELLS, *(L.LIT_CELL0 + i for i in range(L.HOUSES_MAX))]
+    for hour, minute, second in ((10, 8, 30), (22, 8, 30), (12, 0, 9)):
+        real = tl.frame(hour, minute, second, still=1)
+        assert tl.frame(hour, minute, second, still=1, effects={tod.FIELD: tod.LOCAL}) == real
+        for choice in range(1, 5):
+            writes, cells = tl.frame(hour, minute, second, still=1, effects={tod.FIELD: choice})
+            moment = int(tod.SECONDS[choice])
+            then_writes, then_cells = tl.frame(moment // 3600, moment // 60 % 60, moment % 60, still=1)
+            for key, value in writes.items():
+                if key[0] in sky:
+                    assert value == pytest.approx(then_writes[key]), (choice, key)
+                elif not key[0].startswith(("Vulture", "Smoke")):
+                    assert value == real[0][key], (choice, key)
+            assert [cells[c] for c in windows] == [then_cells[c] for c in windows], choice
+            assert all(cells[c] == real[1][c] for c in (L.DANCER_CELL, L.SOLO_CELL, L.DRUM_CELL)), choice
 
 
 def test_chimney_smoke_setting_hides_and_stops_its_animation():

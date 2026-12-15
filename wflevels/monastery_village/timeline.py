@@ -23,6 +23,7 @@ SMOKE_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/smoke-and-tran
 for _module in (WATER_MODULE, SMOKE_MODULE):
     if str(_module) not in sys.path:
         sys.path.insert(0, str(_module))
+import time_of_day as TOD  # noqa: E402  the clocks' Time of day setting: the moment each choice shows
 import translucency as TR  # noqa: E402  the shared smoke module: smoke_pose and snow_drop, with clockexpr's frac, sm, sinr
 import water as W  # noqa: E402  the shared water module: scroll_offset, with clockexpr's frac
 from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx, trow, tseg, tval  # noqa: E402
@@ -673,8 +674,16 @@ def program():
     tm = P.var('t')
     set_('t', mi * 60 + sc)
     set_('sod', hr * 3600 + tm)
-    set_('mday', hr * 60 + mi)
-    t, sod, mday = tm, P.var('sod'), P.var('mday')
+    t, sod = tm, P.var('sod')
+    # Time of day: the second of the day that the sky, the lights, the windows, the lamps, the smoke and the vultures show.
+    # Local is the scene's own. The hands, the shows, the walkers and the snow's months do not ask.
+    look = prop(None, TOD.FIELD, TOD.LOCAL)
+    moment = TOD.SECONDS[TOD.NIGHT]
+    for choice in (TOD.DUSK, TOD.DAY, TOD.DAWN):
+        moment = ite(look < choice + .5, TOD.SECONDS[choice], moment)
+    set_('lsod', ite(look < .5, sod, moment))
+    set_('mday', ite(look < .5, hr * 60 + mi, floor(moment / 60)))
+    lsod, mday = P.var('lsod'), P.var('mday')
     wind = X('v', 'fp')  # accumulated elapsed wind time; speed changes do not reset phase
     set_('nh', prop(None, 'Houses', L.HOUSES_DEFAULT))          # the settings, read once a frame (each read is a call)
     set_('nw', ite(prop(None, 'Prayer wheels', L.PRAYER_WHEELS_DEFAULT) > .5, L.PRAYER_WHEELS_MAX, 0))
@@ -716,7 +725,7 @@ def program():
     set_('cs', mx(tq - H, 0) / (900 - H) * L.LAPS_PER_QUARTER)
     set_('lapk', floor(P.var('cs')))
     set_('g', frac(P.var('cs')))
-    set_('daylight', sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600)))
+    set_('daylight', sm((lsod - L.DAWN) / 3600) * (1 - sm((lsod - L.DUSK) / 3600)))
     dl = P.var('daylight')
 
     # the dial
@@ -845,7 +854,7 @@ def program():
     P.cell(L.VULTURE_CELL, ite(dl > .3, 1, 0))
 
     # chimney smoke in the mornings and evenings, the snow plume off the summit, the waterfall and its wheel
-    smoky = ((sod > 18000) & (sod < 36000)) | ((sod > 57600) & (sod < 79200))
+    smoky = ((lsod > 18000) & (lsod < 36000)) | ((lsod > 57600) & (lsod < 79200))
     houses = P.var('nh')
     set_('smoky', ite(smoky & (prop(None, 'Chimney smoke', 1) > .5), 1, 0))
     for i, k in enumerate(L.CHIMNEYS):

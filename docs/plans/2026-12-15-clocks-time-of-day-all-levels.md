@@ -172,7 +172,14 @@ Four levels needed more than that:
     lantern_bridge 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
     lantern_bridge 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
     lantern_bridge: PASS
+    monastery_village 1008 Local restored: 0.197 from the first Local frame, 0.40% of pixels
+    monastery_village 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    monastery_village 2208 Local restored: 0.069 from the first Local frame, 0.28% of pixels
+    monastery_village 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    monastery_village: PASS
     ```
+
+    Cloudgate Gompa is never still: its snow, flags, waterfall and walkers run on. Its captures, before and after, have snow off, the waterfall hidden and the flags' speed at 0.
 
 2. The same tool with `--compare` checks Local against captures made before the change.
 3. [`tests/test_clock_time_of_day.py`](../../tests/test_clock_time_of_day.py) runs the shared words in the engine's Forth VM and checks every level's field, phone form and director. Each level's own tests run too.
@@ -201,6 +208,17 @@ Four levels needed more than that:
     rc 0
     ```
 
+    **Cloudgate Gompa, 2026‑12‑15: PASS.** Its test suite also runs the director in the engine's Forth VM against the model at five times of day, with all five choices and both cameras. The two failures were a test that listed the form's sections without Time, and a file missing from the sparse checkout; both pass after that. A separate run compared the models before and after the change in Local.
+
+    ```
+    $ python3 -m pytest -q -rs tests/test_monastery_*.py tests/test_gompa_*.py tests/test_clock_time_of_day.py tests/test_audit_level_settings.py
+    2 failed, 176 passed, 2 skipped in 332.64s (0:05:32)
+    $ python3 -m pytest -q tests/test_gompa_about.py tests/test_monastery_yak_coats.py
+    17 passed in 62.41s (0:01:02)
+    $ python3 build-docker/same.py        # timeline.frame() before and after, every minute of the day, settings varied
+    2880 frames, 1013476 values, 0 frames differ []
+    ```
+
 4. `python3 scripts/audit-level-settings.py --roster clocks --strict` passes.
 5. On a device, after landing: open the form, change the value, and look at the frame rate at Night in Tide Harbour.
 
@@ -223,3 +241,4 @@ Four levels needed more than that:
 | Cuckoo Village 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 12.28 | [sheet](2026-12-15-clocks-time-of-day-all-levels/cuckoo_village.png) |
 | Dutch Cuckoo Village 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 14.08 | [sheet](2026-12-15-clocks-time-of-day-all-levels/dutch_cuckoo_village.png) |
 | Lantern Bridge 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 14.44 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lantern_bridge.png) |
+| Cloudgate Gompa 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 18.47 | [sheet](2026-12-15-clocks-time-of-day-all-levels/monastery_village.png) |
