@@ -289,6 +289,7 @@ void touchInsets(int topPixels,int bottomPixels){state.top=std::max(0,topPixels)
 bool touchEnabled(){return state.enabled;}
 void touchReset(){state.pointer=-1;state.targets.clear();state.sectionMenu=state.choiceMenu=false;state.session=0;}
 TouchRect touchEntryRect(int width,int height){float d=density(),w=width/d,h=(height-state.top-state.bottom)/d,top=state.top/d;return {(w-122)*d,(top+16)*d,(w-12)*d,(top+std::min(h-12,68.f))*d};}
+TouchRect touchArtworkCloseRect(int width,int height){float d=layoutDensity(height);return {width-100*d,state.top+8*d,width-8*d,state.top+50*d};}
 bool buildTouchHost(int width,int height,std::vector<PhonepadRect>& rects,std::vector<bitmaptext::Quad>* glyphs){return paint(width,height,&rects,glyphs);}
 bool touchEvent(TouchPhase phase,int pointer,float x,float y,int width,int height){
  if(!state.enabled)return false;

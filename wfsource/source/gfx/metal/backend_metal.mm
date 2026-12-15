@@ -222,7 +222,6 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
 #endif
                       sampler          smp         [[sampler(0)]])
 {
-    if (u.use_tex == 5) return tex.sample(smp, v.uv);
     // WF_STYLE selects the style program. Without it this text preprocesses to
     // the pre-style shader exactly (tests/test_metal_style_variants.py), like
     // GL's #ifdef WF_STYLE in backend_modern.cc: under fast-math even unused
@@ -990,7 +989,7 @@ private:
         // sub-pixelmap correctly reports its atlas parent's texture.
         _boundTexture = _curTexture ? _curTexture->GetTextureHandle() : NULL;
         if(_bitmapPass)_boundTexture=_bitmapHandle;
-        u.use_tex = _bitmapPass ? (_bitmapImage ? 5 : 4) : (_boundTexture ? (_modulateTexture ? 3 : 1) : 0);
+        u.use_tex = _bitmapPass ? (_bitmapImage ? 3 : 4) : (_boundTexture ? (_modulateTexture ? 3 : 1) : 0);
         u._pad        = _indexedPaletteEnabled ? 1 : 0;
     }
 

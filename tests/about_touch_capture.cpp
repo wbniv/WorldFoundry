@@ -78,7 +78,8 @@ int main(int argc,char** argv){
  tap(rowX,rowY);assert(host.form.artwork);
  rects.clear();glyphs.clear();assert(propertyui::buildTouchHost(w,h,rects,&glyphs));
  assert(rects.size()<10);  // the original image is a GPU texture, not a rectangle per pixel
- tap(w-54*d,29*d);assert(!host.form.artwork && host.form.titles[host.form.section]=="About");
+ const auto close=propertyui::touchArtworkCloseRect(w,h);
+ tap((close.x0+close.x1)*.5f,(close.y0+close.y1)*.5f);assert(!host.form.artwork && host.form.titles[host.form.section]=="About");
  tap(rowX,rowY);assert(host.form.artwork);
  assert(!host.form.back());assert(!host.form.artwork && host.form.titles[host.form.section]=="About");
  std::printf("about viewer: touch open, close, and Back passed\n");

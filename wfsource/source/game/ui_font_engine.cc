@@ -9,6 +9,7 @@
 // and the atlas texture's lifetime. Plan: docs/plans/2026-10-17-settings-editor-font.md.
 //==============================================================================
 #include "ui_font.hp"
+#include "runtime_property_touch.h"
 
 #include <gfx/renderer_backend.hp>
 #include <hal/asset_accessor.hp>
@@ -167,5 +168,10 @@ void DrawAboutArtwork(int width, int height)
     const float x = (width - iw * scale) * .5f, y = (height - ih * scale) * .5f;
     const bitmaptext::Quad quad{x, y, x + iw * scale, y + ih * scale, 0, 0, 1, 1, 0, 0xffffffffu};
     rb.DrawImage(&quad, width, height, texture);
+    if (propertyui::touchEnabled()) {
+        const auto close = propertyui::touchArtworkCloseRect(width, height);
+        const PhonepadRect backdrop{close.x0, close.y0, close.x1, close.y1, 0x233e31ffu};
+        rb.DrawOverlay(&backdrop, 1, width, height);
+    }
 }
 }
