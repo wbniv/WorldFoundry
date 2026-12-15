@@ -24,7 +24,7 @@ def main():
         proc = subprocess.Popen([str(args.binary.resolve()), '-L' + str(level),
                                  '--debug-port', '7797', '--debug-bind', '127.0.0.1',
                                  '-width=1280', '-height=720', '--no-fps',
-                                 '--capture-frame=1200=' + str(out)],
+                                 '--capture-frame=900=' + str(out)],
                                 cwd=ROOT / 'wfsource/source/game', stdout=log, stderr=subprocess.STDOUT)
         bridge = None
         try:
@@ -48,11 +48,11 @@ def main():
             press(DOWN)
             press(RIGHT)
             press(OK)
-            deadline = time.monotonic() + 90
+            deadline = time.monotonic() + 240
             while True:
                 if proc.poll() is not None or time.monotonic() > deadline:
                     raise RuntimeError('Metal frame was not captured; see ' + str(args.log))
-                if out.exists() and 'capture frame 1200 ->' in args.log.read_text(errors='replace'):
+                if out.exists() and 'capture frame 900 ->' in args.log.read_text(errors='replace'):
                     break
                 time.sleep(.2)
             print('Captured viewer candidate:', out, flush=True)
