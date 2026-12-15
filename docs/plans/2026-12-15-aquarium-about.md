@@ -1,6 +1,6 @@
 # Aquarium: an About sheet and Mipmapping in every tank
 
-**Status:** built and checked on the desktop engine; merged to `2026-new-level` 2026‑12‑15 (`4abf17209`); no APK built, not seen on a device.
+**Status:** built and checked on the desktop engine; merged to `2026-new-level` 2026‑12‑15 (`4abf17209`); installed on cast1 the same day, where Clownfish passes ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)).
 **Asked for:** every tank of [the Aquarium pack](../../wflevels/aquarium-menu.manifest) gets the standard **About** sheet (name, version, picture), and a rebuild so that it also carries **Mipmapping**.
 **Builds on:** [standard level settings](../level-building.md#standard-level-settings), [the Gompa's About sheet](2026-12-12-gompa-about-sheet.md), [the full-screen artwork viewer](2026-12-15-about-artwork-viewer.md), [the tanks' settings](2026-12-11-aquarium-tank-settings.md).
 
@@ -149,7 +149,7 @@ Each tank names Mipmapping twice, and each card shows its tag twice. Every one o
 - [x] **Regression guard.** `tests/test_aquarium_about.py`: card, name, version, picture, Mipmapping and own settings type for every tank.
 - [x] **Baseline failures.** Three, named above, confirmed at `f70aa3523`.
 - [x] **Generated files fresh.** The `.oad` tests and the phone asset `--check` pass. `task aquarium-check` was not run.
-- [ ] **Real target.** Desktop engine only.
+- [x] **Real target.** cast1, 2026‑12‑15: About, its artwork and Mipmapping in Clownfish, 60.4 FPS on screen ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)). The other 11 tanks were seen on the desktop engine only.
 - [x] **Before and after evidence.** The sheets above.
 - [x] **Shared state restored.** n/a: no device or shared setting was used.
 - [x] **Docs.** The Aquarium row in [level building](../level-building.md).
@@ -157,7 +157,7 @@ Each tank names Mipmapping twice, and each card shows its tag twice. Every one o
 - [x] **Commits.** Merged and pushed, `4abf17209`.
 - [x] **Cleanup.** Worktree and branch removed after the merge.
 
-**Not verified:** the APK, load time, memory and frame rate on a device with the larger bundles; `task aquarium-check`; why the reef light bake differs.
+**Not verified:** load time and memory on a device with the larger bundles; 11 of the 12 tanks on a device; `task aquarium-check`; why the reef light bake differs.
 
 ## What the rebuild found
 

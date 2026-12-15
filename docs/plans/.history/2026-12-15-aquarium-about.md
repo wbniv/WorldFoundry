@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/f200fb213) | Aquarium About plan: merged, with the merged tree's test results |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/c613573dc) | Yule Lads' Cove dial check passed at the TV; list Aquarium About's device check |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/d6c1d318d) | Aquarium Dream: leave the About cards out of the screensaver bundle |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/3e906b9a9) | Aquarium About: plan with results, and the pack's row in level building |
 
 <!--history-meta v1
+f200fb213	author	Will Norris
+f200fb213	added	6
+f200fb213	deleted	4
+f200fb213	files	1
+f200fb213	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 c613573dc	author	Will Norris
 c613573dc	added	1
 c613573dc	deleted	1
