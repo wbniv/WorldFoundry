@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/bf794dc37) | Clocks Time of day merged: TODO and plan; fix a test the Aquarium merge broke |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/86193878d) | Time of day plan: the merged tree's test results |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8368c79f8) | Time of day: the clock is readable in every look |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/632dd9c90) | Audit: require About in both packs, the camera choice and Time of day on clocks |
@@ -11,6 +12,11 @@
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8a881c1fa) | Tide Harbour: Time of day replaces Night preview; shared words and capture tool |
 
 <!--history-meta v1
+bf794dc37	author	Will Norris
+bf794dc37	added	3
+bf794dc37	deleted	1
+bf794dc37	files	1
+bf794dc37	body	test_incremental_single_screensavers copies the build scripts it runs, and\ntank_dependencies.py now imports aquarium_about.py.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 86193878d	author	Will Norris
 86193878d	added	2
 86193878d	deleted	2

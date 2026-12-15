@@ -1,6 +1,6 @@
 # Time of day on every Clocks level
 
-**Status, 2026‑12‑15:** all 16 levels are done, checked on the PC and merged to `2026-new-level`. The device check (step 5) is open.
+**Status, 2026‑12‑15:** all 16 levels are done, checked on the PC and merged to `2026-new-level`. The device check (step 5) is partly done: the setting works on cast1; the frame rate at Night in Tide Harbour is open.
 
 TODO entry: "Clocks: add Time of day to the 16 levels without it, Tide Harbour first" in [TODO.md](../../TODO.md).
 
@@ -247,6 +247,12 @@ Some levels needed more than that:
 
 5. On a device, after landing: open the form, change the value, and look at the frame rate at Night in Tide Harbour.
 
+   **PARTLY DONE** on cast1, 2026‑12‑15 ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)):
+
+   - Form and value: PASS. Corolla Gauge went from Local to Night and back with the remote (J‑4020863dc332).
+   - Frame rate at Local, new app against the earlier one: Corolla Gauge 29.2 and 29.6, Hour Tree 37.3 and 37.4, Metronome Forest 49.9 and 50.1 FPS, one run each.
+   - Frame rate at Night in Tide Harbour: **not measured** with this setting.
+
     **Not run.** It comes after landing.
 
 ### Readable in every look
@@ -303,7 +309,7 @@ lantern_bridge        dial          local 15.2 dawn 14.0 day 15.2 dusk  8.0 nigh
 - [x] **Baseline failures.** Cuckoo Village was 4.7 MB over its 9 MiB size gate before this plan, which added 2 KB (`test_cuckoo_village_size.py`). None of the others reads a file this plan changed: `test_settings_capabilities_catalog.py` (counts nine fields, there are ten), `test_global_level_settings.py` on `balconysettings.oas` (an Off/On radio button), and the type generator's own test on `fieldtypes` and `gold`. Three stale tests that were failing are repaired: two in `test_cuckoo_village_settings.py` and one in `test_tide_harbour_settings_type.py`. The other failures here are files a sparse checkout leaves out: the aquarium levels and some pictures.
 - [x] **Readable at Night.** Every level at 1920 x 1080, see [Readable in every look](#readable-in-every-look). One exception: the Dutch dial, 2.9:1 against 3:1.
 - [x] **Generated files fresh.** Types, directors, phone forms and level files were rebuilt together with `scripts/clocks-levels.sh update`. Rebuilt `.blend` files differ in size with no change in the picture.
-- [ ] **Real target.** The PC engine only. Step 5 is open.
+- [ ] **Real target.** The setting works on cast1 in Corolla Gauge. Step 5 still needs the frame rate at Night in Tide Harbour.
 - [x] **Before and after evidence.** The sheets in [Results](#results), and the Local comparisons under step 1.
 - [x] **Shared state restored.** n/a: no device was used.
 - [x] **Docs.** [Standard level settings](../level-building.md#standard-level-settings) and [the settings audit](../investigations/2026-12-14-clocks-common-settings.md).
