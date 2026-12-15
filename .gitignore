@@ -130,3 +130,6 @@ tests/mm-captures/
 # Touch UI tests (scripts/ios_touch_uitest.py): generated project and build products
 ios/uitests/WFTouchUITests.xcodeproj/
 build-uitests/
+
+# Mip texture pages the level cook writes beside Perm.tga; every level build makes them again.
+wflevels/*/Perm.miptex*.tga
