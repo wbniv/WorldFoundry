@@ -108,7 +108,7 @@ The legs stay rigid, with no knee: a knee needs four more actors for each yak, a
 - [x] Shared state restored: n/a, no device was used
 - [x] Docs: this plan, the poster
 - [x] TODO
-- [ ] Commits merged to `2026-new-level`
+- [x] Commits merged to `2026-new-level` (`cfcc50707`); the rebuilt level is byte-identical to the checked one, 172 tests passed
 - [ ] Cleanup: worktree
 
 **Not verified:** how it looks on the TV. From the side, the fur hides most of each leg, so a lifted hoof shows only briefly. The herder's and villagers' feet were not measured.
