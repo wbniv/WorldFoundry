@@ -44,36 +44,46 @@ def poly(pts, c, w=2, extra=''):
     return f'<polyline fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" {extra}/>'
 
 
-def leg(x, gy, k, q, c, w=6, reach=REACH):
-    """One rigid leg at cycle position q: hip over x, ground at gy, k pixels a metre."""
-    r, lift = TL.leg_pose(q, reach)
-    drop = HIP * math.sqrt(1 - r * r) + TL.LIFT * lift
-    fx, fy = x + HIP * r * k, gy - TL.LIFT * lift * k
-    return ln(x, gy - drop * k, fx, fy - 3, c, w) + f'<rect x="{fx - w * .9:.1f}" y="{fy - 5:.1f}" width="{w * 2:.1f}" height="5" rx="1.5" fill="{c}"/>'
+SHOW_LIFT = 3                # drawings lift a swinging hoof this many times higher than the level's 6 cm, and say so
+AIR = .7                    # how far through its swing a raised leg is drawn: past the middle, so no other leg hides it
+
+
+def leg(x, gy, k, q, c, w=6, fore=True):
+    """One leg at cycle position q: hip over x, ground at gy, k pixels a metre. A raised leg bends, its hoof lifted SHOW_LIFT times."""
+    r, lift = TL.leg_pose(q)
+    up = TL.LIFT * lift * SHOW_LIFT
+    hy, fx, fy = gy - HIP * math.sqrt(1 - r * r) * k, x + HIP * r * k, gy - up * k
+    bend = up * k * (.75 if fore else -.6)                         # a knee bends forwards, a hock backwards
+    out = poly([(x, hy), ((x + fx) / 2 + bend, (hy + fy) / 2), (fx, fy - w * .6)], c, w, 'stroke-linecap="round"')
+    return out + f'<rect x="{fx - w * .9:.1f}" y="{fy - w * .85:.1f}" width="{w * 2:.1f}" height="{w * .85:.1f}" rx="1.5" fill="{c}"/>'
 
 
 def yak(x, gy, k, phase, hi=None):
     """A plain outline yak walking right, its legs where the level puts them at `phase`."""
-    far = ''.join(leg(x - b * k, gy, k, phase - g, COL[n], 4) for n, b, g in ORDER if n in ('RL', 'FL'))
-    near = ''.join(leg(x - b * k, gy, k, phase - g, COL[n], 6) for n, b, g in ORDER if n in ('RR', 'FR'))
+    def one(n, b, g):
+        near = n[1] == 'R'
+        c = COL[n] if hi in (None, n) else ('#b3a58f' if near else '#cfc3ae')      # with `hi`, only that leg keeps its colour
+        return leg(x - b * k, gy, k, phase - g, c, max(6, k * .095) if near else max(4, k * .07), n[0] == 'F')
+    legs = ''.join(one(*o) for o in sorted(ORDER, key=lambda o: (o[0] == hi, o[0][1] == 'R')))
     P = lambda a, b: f'{x + a * k:.1f},{gy - b * k:.1f}'
     body = (f'<path fill="#4a3a32" d="M{P(-.98, .95)} C{P(-.95, 1.35)} {P(-.4, 1.3)} {P(.1, 1.36)} C{P(.35, 1.62)} {P(.7, 1.5)} {P(.82, 1.2)} '
-            f'C{P(1.0, 1.2)} {P(1.25, .98)} {P(1.3, .82)} C{P(1.28, .68)} {P(1.12, .7)} {P(1.0, .8)} C{P(.9, .62)} {P(.8, .45)} {P(.7, .4)} L{P(-.85, .4)} Z"/>'
+            f'C{P(1.0, 1.2)} {P(1.25, .98)} {P(1.3, .82)} C{P(1.28, .68)} {P(1.12, .7)} {P(1.0, .8)} C{P(.9, .62)} {P(.8, .64)} {P(.7, .58)} L{P(-.85, .58)} Z"/>'
             f'<path fill="none" stroke="#b9a888" stroke-width="{.05 * k:.1f}" stroke-linecap="round" d="M{P(.97, 1.15)} C{P(1.2, 1.2)} {P(1.22, 1.35)} {P(1.1, 1.48)}"/>'
             f'<path fill="none" stroke="#4a3a32" stroke-width="{.09 * k:.1f}" stroke-linecap="round" d="M{P(-.95, 1.05)} Q{P(-1.12, .8)} {P(-1.05, .5)}"/>')
-    return far + near + body
+    return legs + body
 
 
 def strip():
-    out, k = ln(0, 108, 1110, 108, '#8b7c66', 1.5), 51
-    for i in range(8):
-        ph, x = i / 8, 70 + i * 139
-        down = [n for n, _, g in ORDER if (ph - g) % 1 <= DUTY + 1e-9]
-        out += yak(x, 108, k, ph) + t(x, 126, f'{i}/8', 12, INK, 'middle', 700)
-        up = [NAME[n] for n, _, g in ORDER if n not in down]
-        land = [NAME[n] for n, _, g in ORDER if abs((ph - g) % 1) < 1e-9]
-        out += t(x, 141, f'{land[0]} lands' if land else f'{up[0]} in the air', 11, COL[[n for n in COL if NAME[n] == (land or up)[0]][0]], 'middle', 700)
-    return svg(1110, 148, out)
+    """The four steps of a cycle, one hoof in the air in each."""
+    gy, k, out = 156, 98, ln(0, 156, 1110, 156, '#8b7c66', 1.5)
+    for i, (n, b, g) in enumerate(ORDER):
+        x, q = 128 + i * 280, DUTY + (1 - DUTY) * AIR
+        out += yak(x, gy, k, g + q, n)
+        r, lift = TL.leg_pose(q)
+        fx, fy = x - b * k + HIP * r * k, gy - TL.LIFT * lift * SHOW_LIFT * k
+        out += f'<ellipse cx="{fx + 2:.1f}" cy="{fy - 4:.1f}" rx="19" ry="15" fill="none" stroke="{COL[n]}" stroke-width="2" stroke-dasharray="4 3"/>'
+        out += t(x, gy + 19, f'{i + 1}  {NAME[n]} in the air', 15, COL[n], 'middle', 700)
+    return svg(1110, 198, out + t(555, 194, 'Between one step and the next, all four hooves are down. Hooves are drawn lifted three times higher than in the level.', 11.5, '#75685a', 'middle'))
 
 
 def bars(rows, w=330, rh=22, x0=78, title=None, duty=None):
@@ -151,21 +161,18 @@ def distance():
 
 
 def stop():
-    return svg(330, 118, ln(6, 92, 324, 92, '#8b7c66', 1.5) + yak(88, 92, 52, 2.5 / 4 - .0) + yak(245, 92, 52, .5)
+    return svg(330, 118, ln(6, 92, 324, 92, '#8b7c66', 1.5) + yak(88, 92, 52, .5 + (1 - DUTY) * AIR) + yak(245, 92, 52, .5)
                + t(88, 108, 'anywhere: 3 down', 11, RULE, 'middle', 700) + t(245, 108, 'on a quarter: 4 down', 11, COL['RR'], 'middle', 700))
 
 
 def uphill():
     """As timeline.yak_legs does it: the body pitches with the slope, the legs keep to the vertical, each hoof at its own height."""
-    k, g, cx, gy, ph, out = 52, math.tan(math.radians(12)), 165, 98, .125, ''
+    k, g, cx, gy, ph, out = 52, math.tan(math.radians(12)), 165, 98, .5 + (1 - DUTY) * AIR, ''
     ground = lambda x: gy - g * (x - cx)
     for n, b, lag in sorted(ORDER, key=lambda o: o[0][1] == 'R'):
-        r, lift = TL.leg_pose(ph - lag)
         hx = cx - (b + HIP * g) * k
-        fx = hx + HIP * r * k
-        fy = ground(fx) - TL.LIFT * lift * k
-        out += ln(hx, fy - HIP * math.sqrt(1 - r * r) * k, fx, fy - 2, COL[n], 6 if n[1] == 'R' else 4)
-        out += f'<rect x="{fx - 6:.1f}" y="{fy - 5:.1f}" width="12" height="5" rx="1.5" fill="{COL[n]}"/>'
+        fx = hx + HIP * TL.leg_pose(ph - lag)[0] * k
+        out += leg(hx, ground(fx), k, ph - lag, COL[n], 6 if n[1] == 'R' else 4, n[0] == 'F')
     body = yak(cx, gy, k, ph)
     body = body[body.index('<path'):]
     return svg(330, 134, ln(0, ground(0), 330, ground(330), '#8b7c66', 2) + out + f'<g transform="rotate(-12 {cx} {gy})">{body}</g>'
@@ -247,7 +254,7 @@ def page(style):
 @page{{size:297mm 420mm;margin:0}}*{{box-sizing:border-box}}body{{margin:0;background:#6b635a;font-family:"DejaVu Sans",Verdana,sans-serif;color:{INK}}}
 .sheet{{width:1188px;height:1680px;margin:0 auto;background:{PAPER};padding:34px 38px;display:flex;flex-direction:column;overflow:hidden}}
 h1{{font:700 66px/1 "DejaVu Serif",Georgia,serif;margin:0;color:{RULE}}}.sub{{font-size:20px;margin:8px 0 12px}}
-.hero{{position:relative;height:446px;background:{bg};border:1px solid #d9cdb5;overflow:hidden}}.hero img{{height:100%;display:block;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
+.hero{{position:relative;height:404px;background:{bg};border:1px solid #d9cdb5;overflow:hidden}}.hero img{{height:100%;display:block;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
 .fact{{position:absolute;width:186px;font-size:15px;line-height:1.4}}.fact b{{display:block;font:700 40px/1.1 "DejaVu Serif",Georgia,serif;color:{RULE}}}
 .strip{{margin:8px 0 6px}}.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;flex:1}}section{{border-top:3px solid {RULE};padding-top:6px}}
 h2{{font:700 17px/1.2 "DejaVu Serif",Georgia,serif;margin:0 0 5px}}h2 b{{color:{RULE}}}p{{font-size:13.2px;line-height:1.38;margin:4px 0 0}}svg{{display:block}}

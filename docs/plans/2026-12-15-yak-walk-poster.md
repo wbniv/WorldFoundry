@@ -24,7 +24,7 @@ One A3 portrait page in the family of the [sea star](2026-11-20-sea-stars-poster
 |---|---|---|
 | Painting | one yak, three hooves down and one in the air | Codex, following leg positions from our walk |
 | 46.6 % | how many walking animals in museums, textbooks and toy shops are posed wrong, of 307 checked | [Horváth et al. 2009](https://arago.elte.hu/sites/default/files/QuadrupedGaitErrors_CB.pdf) |
-| Strip | one cycle in eight pictures | computed from `timeline.leg_pose` |
+| Strip | the four steps of a cycle, one hoof in the air in each; the lift is drawn three times higher than the level's 6 cm, and says so | computed from `timeline.leg_pose` |
 | 1 Four beats | left hind, left fore, right hind, right fore, a quarter cycle apart | Horváth et al.; `YAK_LEGS` |
 | 2 A planted hoof stays put | 23.9 cm before, 0.0 cm now | the gait study |
 | 3 One leg, one cycle | ¾ down, ¼ up, 26° each way, and why it is an arcsine | `DUTY`, `REACH`, `LIFT` |
