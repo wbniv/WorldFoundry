@@ -40,15 +40,6 @@ def test_roster_has_the_intended_browsing_order():
     ]
 
 
-def test_the_committed_bundle_holds_the_committed_levels():
-    """Plan Q12: the clocks commit their built levels and bundle (task clocks-check proves they rebuild identically)."""
-    data = (LEVELS / 'clocks-cd.iff').read_bytes()
-    toc = read_toc(data)
-    for (_, offset, size), clock in zip(toc[1:1 + len(MANIFEST.ids)], MANIFEST.ids):
-        assert data[offset:offset + size] == (LEVELS / f'{clock}-standalone.iff').read_bytes(), clock
-    assert read_menu(data)['entries'] == [(i, e.menu_name) for i, e in enumerate(MANIFEST.entries)]
-
-
 def test_every_manifest_id_has_a_level_source():
     """Each clock is built from wflevels/<id>/build.sh (the standalone .iff itself is a build output)."""
     missing = [i for i in MANIFEST.ids if not (LEVELS / i / 'build.sh').is_file()]

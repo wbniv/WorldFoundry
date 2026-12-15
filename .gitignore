@@ -109,8 +109,12 @@ wflevels/planted-screensaver-cd.iff
 # The Planted Tank APK's coordinator settings, generated from settings.oad by build_planted().
 android/screensaver/src/planted/assets/planted-settings.json
 
-# Minute Machine captures by scripts/check-minute-machine.py. The clocks' built levels and wflevels/clocks-cd.iff
-# are committed (plan docs/plans/2026-11-21-tide-harbour-clock.md, Q12); task clocks-check proves they are fresh.
+# Packed application bundles are reproducible from the committed standalone levels and manifests.
+/wflevels/clocks-cd.iff
+/wflevels/aquarium-cd.iff
+/wflevels/aquarium-menu-cd.iff
+
+# Minute Machine captures by scripts/check-minute-machine.py.
 tests/mm-captures/
 
 # Tide Harbour Phase 0 spike: throwaway builds, rebuilt by wflevels/tide_spike/build.sh

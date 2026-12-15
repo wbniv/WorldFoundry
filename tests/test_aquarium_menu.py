@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from level_menu_harness import read_menu, read_toc, SHELL_MENU, CDPACK
+from level_menu_harness import read_menu, read_toc, SHELL_MENU, SHELL, cdpack_binary
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -17,10 +17,9 @@ TITLES = [e.menu_name for e in MANIFEST.entries]
 
 def test_menu_matches_current_standalones_and_manifest(tmp_path):
     output = tmp_path / 'cd.iff'
-    subprocess.run([str(CDPACK), str(SHELL_MENU), '--manifest',
+    subprocess.run([str(cdpack_binary()), str(SHELL_MENU), '--manifest',
                     str(ROOT/'wflevels/aquarium-menu.manifest'), '-o', str(output)], check=True)
     data = output.read_bytes()
-    assert data == (ROOT/'wflevels/aquarium-menu-cd.iff').read_bytes()
     assert read_menu(data) == dict(version=1, levels=len(LEVELS), title=MANIFEST.title,
                                    prompt=MANIFEST.prompt, entries=list(enumerate(TITLES)))
     toc = read_toc(data)
@@ -32,13 +31,15 @@ def test_menu_matches_current_standalones_and_manifest(tmp_path):
         assert data[offset:offset+size] == (ROOT/'wflevels'/(level+'-standalone.iff')).read_bytes()
 
 
-def test_android_uses_selector_and_apple_keeps_direct_bundle():
+def test_android_uses_selector_and_apple_keeps_direct_bundle(tmp_path):
     # The combined Aquarium app (android/screensaver, flavor aquarium) carries the selector bundle as menu-cd.iff;
     # the standalone android/app flavor that used to is retired (docs/plans/2026-11-22-one-aquarium-apk.md).
     asset = ROOT/'android/screensaver/src/aquarium/assets/menu-cd.iff'
     assert asset.is_symlink()
     assert asset.resolve() == (ROOT/'wflevels/aquarium-menu-cd.iff').resolve()
-    assert all(t[0] != b'MENU' for t in read_toc((ROOT/'wflevels/aquarium-cd.iff').read_bytes()))
+    bundle = tmp_path / 'single.iff'
+    subprocess.run([str(cdpack_binary()), str(SHELL), str(ROOT/'wflevels/aquarium-standalone.iff'), '-o', str(bundle)], check=True)
+    assert all(t[0] != b'MENU' for t in read_toc(bundle.read_bytes()))
 
 
 def test_both_apk_builds_use_the_single_eight_tank_menu_task():
@@ -92,7 +93,8 @@ def test_aquarium_menu_lists_every_tank_and_picks_the_third(tmp_path_factory):
     """The menu logic (host build, no display) reads the real bundle, lists the tanks in manifest order and picks one."""
     from level_menu_harness import build_host, run_host, states
     host = build_host(tmp_path_factory.mktemp('aquarium-menu-host'))
-    bundle = ROOT/'wflevels/aquarium-menu-cd.iff'
+    bundle = tmp_path_factory.mktemp('aquarium-bundle') / 'menu.iff'
+    subprocess.run([str(cdpack_binary()), str(SHELL_MENU), '--manifest', str(ROOT/'wflevels/aquarium-menu.manifest'), '-o', str(bundle)], check=True)
     out = run_host(host, [f'bundle {bundle}', 'autopick'])
     assert out[:2] == ['TITLE WF Aquarium', 'PROMPT Choose a tank']
     assert out[2:2+len(TITLES)] == [f'ENTRY {i} {i} {t}' for i, t in enumerate(TITLES)]

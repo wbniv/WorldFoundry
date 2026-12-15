@@ -7,7 +7,7 @@
 #               the eight tanks of wflevels/aquarium-menu.manifest (the clownfish
 #               `aquarium` with task aquarium-level's recipe, the seven others with their
 #               build.sh), then wflevels/aquarium-cd.iff and wflevels/aquarium-menu-cd.iff
-#               with cdpack. It writes the tracked wflevels/ files in this tree.
+#               with cdpack. It writes tracked level files and local bundles in this tree.
 #   check       git archive of REF's inputs into a scratch directory, `regenerate` there,
 #               then scripts/level-outputs-compare.py: exits 1 with the list of stale
 #               tracked files and the command that regenerates them.
@@ -22,8 +22,8 @@ Usage: scripts/aquarium-levels.sh [-h|--help] regenerate|update [TANK]
        scripts/aquarium-levels.sh [-h|--help] check [--ref REF] [--keep]
 
   regenerate    rebuild the eight Aquarium tanks and both aquarium bundles in the
-                Blender container and write the tracked wflevels/ outputs here
-                (task aquarium-regenerate); commit what changes
+                Blender container and write tracked levels and local bundles here
+                (task aquarium-regenerate); commit changed levels
   update        rebuild changed tanks and bundles using content-based build nodes
                 optionally update one named tank without packing bundles
   check         rebuild REF's committed inputs (default HEAD) in a scratch copy under

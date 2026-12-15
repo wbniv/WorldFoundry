@@ -5,14 +5,12 @@
 #
 #   regenerate  in the Blender container (docker/Dockerfile.blender, scripts/in-linux-container.sh):
 #               every clock of wflevels/clocks-menu.manifest with its wflevels/<id>/build.sh, then
-#               wflevels/clocks-cd.iff with cdpack (scripts/pack-clocks-bundle.py). It writes the
-#               tracked wflevels/ files in this tree.
+#               wflevels/clocks-cd.iff with cdpack (scripts/pack-clocks-bundle.py). It writes tracked level files and the local bundle in this tree.
 #   check       git archive of REF's inputs into a scratch directory, `regenerate` there, then
 #               scripts/level-outputs-compare.py: exits 1 with the list of stale tracked files.
 #
-# Why (plan docs/plans/2026-11-21-tide-harbour-clock.md, Q12): the clocks commit their built levels
-# and bundle as the aquarium does, so a changed input (exporter, schema, generator, director) cannot
-# ship a stale bundle.
+# Built levels are tracked; the bundle is a local generated output. The content-based
+# bundle node follows the manifest, each standalone level, the shell, font and packer.
 set -euo pipefail
 
 usage() {
@@ -21,8 +19,8 @@ Usage: scripts/clocks-levels.sh [-h|--help] regenerate|update [CLOCK]
        scripts/clocks-levels.sh [-h|--help] check [--ref REF] [--keep]
 
   regenerate    rebuild every clock of wflevels/clocks-menu.manifest and wflevels/clocks-cd.iff in
-                the Blender container and write the tracked wflevels/ outputs here
-                (task clocks-regenerate); commit what changes
+                the Blender container and write tracked levels and a local bundle here
+                (task clocks-regenerate); commit changed levels
   update        rebuild changed clocks and the bundle using content-based build nodes;
                 with CLOCK, update only that clock and its settings
   check         rebuild REF's committed inputs (default HEAD) in a scratch copy under
@@ -49,7 +47,7 @@ INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wfleve
         wflevels/dutch_cuckoo_village wflevels/lantern_bridge wflevels/iceland_cuckoo_village
         ':(glob)wflevels/minute_machine*.iff' ':(glob)wflevels/tide_harbour*.iff' ':(glob)wflevels/cuckoo_village*.iff' ':(glob)wflevels/monastery_village*.iff'
         ':(glob)wflevels/dutch_cuckoo_village*.iff' ':(glob)wflevels/lantern_bridge*.iff' ':(glob)wflevels/iceland_cuckoo_village*.iff'
-        wflevels/clocks-cd.iff)
+)
 REGENERATE_CMD="task clocks-regenerate"
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

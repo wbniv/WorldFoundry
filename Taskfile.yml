@@ -1202,9 +1202,8 @@ tasks:
     cmds:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
       # The same recipe as build-cd-iff with one level: shell.fth's first run writes LEVEL_TO_RUN = 0,
-      # the aquarium never writes it, so the game stays in the tank. Deterministic output; the tracked
-      # wflevels/aquarium-cd.iff is checked against wflevels/aquarium-standalone.iff by
-      # tests/test_aquarium_android.py, so rebuild it (task aquarium-level does) whenever the level changes.
+      # the aquarium never writes it, so the game stays in the tank. The generated bundle is rebuilt
+      # when its standalone level, shell, font or packer changes.
       - python3 scripts/pack-single-aquarium.py '{{.CD_OUT}}'
 
   build-cd-iff-aquarium-menu:
@@ -1892,7 +1891,7 @@ tasks:
     deps: [clocks-update]
 
   clocks-regenerate:
-    desc: "Rebuild every clock of wflevels/clocks-menu.manifest and wflevels/clocks-cd.iff in the Blender container, writing the committed wflevels/ outputs; commit what changes. task clocks-check verifies them (plan docs/plans/2026-11-21-tide-harbour-clock.md, Q12)"
+    desc: "Rebuild every clock of wflevels/clocks-menu.manifest and the local clocks bundle in the Blender container; commit changed standalone levels. task clocks-check verifies them (plan docs/plans/2026-11-21-tide-harbour-clock.md, Q12)"
     cmds:
       - bash scripts/clocks-levels.sh regenerate
 
@@ -2449,7 +2448,7 @@ tasks:
       - scripts/compare-level-build-routes.sh {{.CLI_ARGS}}
 
   aquarium-regenerate:
-    desc: "Rebuild the eight Aquarium tanks and both aquarium bundles (aquarium-cd.iff, aquarium-menu-cd.iff) in the Blender container, writing the tracked wflevels/ outputs; commit what changes. task aquarium-check verifies them"
+    desc: "Rebuild the Aquarium tanks and both local bundles in the Blender container; commit changed standalone levels. task aquarium-check verifies them"
     cmds:
       - bash scripts/aquarium-levels.sh regenerate
 

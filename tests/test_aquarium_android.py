@@ -8,7 +8,7 @@ Everything here is static (no device, no display):
 
   * wflevels/aquarium-cd.iff (task build-cd-iff-aquarium) is a GAME bundle whose SHEL is
     wfsource/source/game/shell.fth and whose only level is today's wflevels/aquarium-standalone.iff,
-    byte for byte, so a rebuilt level with a stale bundle fails here.
+    byte for byte, when generated from the current level.
   * each flavor's assets: the aquarium ships the six-tank selector cd.iff (no level0.mid, so no music over the
     tank) plus the phone controller's page and layout (Phase E); snowgoons ships its snowgoons-only
     cd.iff, level0.mid and the soundfont and no phone controller; src/main/assets is gone.
@@ -61,8 +61,11 @@ def read_game_toc(data: bytes):
 
 # ---- the aquarium-only cd.iff -----------------------------------------------------------------
 
-def test_aquarium_cd_iff_is_shell_plus_the_current_level():
-    data = AQ_CD.read_bytes()
+def test_aquarium_cd_iff_is_shell_plus_the_current_level(tmp_path):
+    from level_menu_harness import cdpack
+    bundle = tmp_path / "aquarium-cd.iff"
+    cdpack(SHELL, AQ_LEVEL, "-o", bundle)
+    data = bundle.read_bytes()
     toc = read_game_toc(data)
     # cdpack packs the UI font last (docs/plans/2026-10-17-settings-editor-font.md).
     assert [t[0] for t in toc] == [b"SHEL", AQ_LEVEL.read_bytes()[:4], b"UIFT"], toc

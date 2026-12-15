@@ -42,7 +42,6 @@ PLAIN_BUNDLES = {
     "wflevels/smb-cd.iff": SMB_LEVELS,
     "wflevels/snowgoons-cd.iff": ["snowgoons-standalone.iff"],
     "wflevels/qbert-cd.iff": ["qbert_practice-standalone.iff"],
-    "wflevels/aquarium-cd.iff": ["aquarium-standalone.iff"],
     "wflevels/condo-cd.iff": ["condo_639_640-standalone.iff"],
 }
 
