@@ -18,6 +18,7 @@ The current About control is rendered separately by `wfsource/source/game/runtim
 - [x] Check the shared form opens and dismisses the viewer, returns to the About row, and refuses to open an absent card.
 - [x] Compare each rebuilt clock's original image dimensions and RGB bytes to its source.
 - [x] Build the Android engine and APK, run focused property-presentation and touch-layout tests, and capture the viewer on cast1 at 1920 × 1080.
+- [x] Exercise the About touch target, close button and Back in the touch-layout harness at Pixel dimensions; the viewer returns to the About row without producing a rectangle per image pixel.
 - [ ] Exercise the touch viewer on the Pixel at 2244 × 1008, including close and Back; inspect its full image and proportions.
 - [ ] Exercise the viewer on a Metal device and check an artwork source with a non-16:9 aspect ratio.
 

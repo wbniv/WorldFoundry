@@ -69,3 +69,4 @@ def test_the_touch_form_draws_the_about_row_from_the_real_catalog_and_card(tmp_p
                          check=True, capture_output=True, text=True)
     assert 'sections: [Cloudgate Gompa] [Display] [About]' in run.stdout
     assert f'card Cloudgate Gompa {gompa_about.VERSION}' in run.stdout and out.exists()
+    assert 'about viewer: touch open, close, and Back passed' in run.stdout

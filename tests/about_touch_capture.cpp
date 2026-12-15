@@ -67,6 +67,21 @@ int main(int argc,char** argv){
  const auto& font=wfui::Catalog();
  put<uint32_t>(out,uint32_t(font.Width()));put<uint32_t>(out,uint32_t(font.Height()));
  out.write(reinterpret_cast<const char*>(font.Pixels()),std::streamsize(size_t(font.Width())*font.Height()));
+
+ // A real touch on the About row opens the viewer; the close button and Back return to the same row.
+ const float d=density*std::max(.72f,std::min(1.f,(h/density)/600.f));
+ const float rowX=(about->x0+about->x1)*.5f*d,rowY=(about->y0+about->y1)*.5f*d;
+ auto tap=[&](float x,float y){
+  assert(propertyui::touchEvent(propertyui::TouchPhase::Down,7,x,y,w,h));
+  assert(propertyui::touchEvent(propertyui::TouchPhase::Up,7,x,y,w,h));
+ };
+ tap(rowX,rowY);assert(host.form.artwork);
+ rects.clear();glyphs.clear();assert(propertyui::buildTouchHost(w,h,rects,&glyphs));
+ assert(rects.size()<10);  // the original image is a GPU texture, not a rectangle per pixel
+ tap(w-54*d,29*d);assert(!host.form.artwork && host.form.titles[host.form.section]=="About");
+ tap(rowX,rowY);assert(host.form.artwork);
+ assert(!host.form.back());assert(!host.form.artwork && host.form.titles[host.form.section]=="About");
+ std::printf("about viewer: touch open, close, and Back passed\n");
  host.close();propertyui::touchConfigure(false,1);wfabout::reset();
  std::printf("about_touch_capture: ok\n");
  return 0;
