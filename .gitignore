@@ -113,6 +113,13 @@ android/screensaver/src/planted/assets/planted-settings.json
 /wflevels/clocks-cd.iff
 /wflevels/aquarium-cd.iff
 /wflevels/aquarium-menu-cd.iff
+/wflevels/cd.iff
+/wflevels/condo-cd.iff
+/wflevels/qbert-cd.iff
+/wflevels/smb-cd.iff
+/wflevels/smb-menu-cd.iff
+/wflevels/snowgoons-cd.iff
+/wfsource/source/game/cd.iff
 
 # Minute Machine captures by scripts/check-minute-machine.py.
 tests/mm-captures/

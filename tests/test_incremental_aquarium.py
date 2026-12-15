@@ -23,7 +23,7 @@ def test_aquarium_update_skips_and_rebuilds_only_affected_tank(tmp_path):
         shutil.copy(ROOT / "scripts" / name, dest)
     write("scripts/level-build.sh", "wf_level_build_tools() { :; }\n")
     write("scripts/update-plant-atlas.py", "pass\n")
-    write("scripts/level_manifest.py", f"class M: ids={('aquarium', *TANKS)!r}\ndef read(): return M()\n")
+    write("scripts/level_manifest.py", f"class M: ids={('aquarium', *TANKS)!r}\ndef read(*args): return M()\n")
     write("wflevels/aquarium-menu.manifest", "menu")
     write("wfsource/source/game/shell-menu.fth", "menu")
     write("wfsource/source/game/shell.fth", "shell")

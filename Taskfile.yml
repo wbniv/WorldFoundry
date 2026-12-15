@@ -664,6 +664,7 @@ tasks:
       WF_CC_SCENE: '{{.SCENE | default ""}}'
       WF_CC_APK: '{{.APK | default ""}}'
       WF_CC_APK_ARGS: '{{.CLI_ARGS}}'
+      WF_CC_LARGE_APK: '{{.LARGE_APK | default ""}}'
       WF_CC_STAGE: '{{.STAGE | default ""}}'
       WF_CC_INTERACTIVE: '{{.INTERACTIVE | default ""}}'
       WF_CC_RECORD: '{{.RECORD | default ""}}'
@@ -1153,7 +1154,7 @@ tasks:
       - cmake --build build-docker/jelly-engine --target wf_game
 
   baseline:fresh:
-    desc: "Prove the committed baseline outputs (level bundles, settings catalogs, actor map, main cd.iff) rebuild identically from their inputs. Exits 1 and leaves them rebuilt when stale, so commit them with the input change (scripts/baseline-fresh.py)"
+    desc: "Prove the committed baseline level outputs, settings catalogs and actor map rebuild identically. The main cd.iff is generated locally."
     cmds:
       - python3 scripts/baseline-fresh.py
 
@@ -1216,12 +1217,12 @@ tasks:
       CD_OUT: '{{.CD_OUT | default "wflevels/condo-cd.iff"}}'
     cmds:
       - cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
-      # Same recipe as build-cd-iff-aquarium. The tracked wflevels/condo-cd.iff is checked against
+      # Same recipe as build-cd-iff-aquarium. The local wflevels/condo-cd.iff is checked against
       # wflevels/condo_639_640-standalone.iff by tests/test_condo_android.py: rebuild it whenever the level changes.
       - python3 scripts/pack-game-bundle.py condo '{{.CD_OUT}}'
 
   # One cd.iff per game for the Android apps (docs/plans/2026-10-01-split-cd-iff-one-app-per-game.md); the desktop's
-  # multi-level build-cd-iff above is unchanged. Same recipe as build-cd-iff-condo. The tracked outputs are checked against
+  # multi-level build-cd-iff above is unchanged. Same recipe as build-cd-iff-condo. The local outputs are checked against
   # today's standalone levels by tests/test_game_apps_android.py: rebuild whenever one of the levels changes.
   build-cd-iff-smb:
     desc: "Assemble the SMB cd.iff (TOC 0..3 = W1-1..W1-4, the same indices as the desktop bundle, so the flag/axe LEVEL_TO_RUN chain 1, 2, 3, 0 is unchanged) via cdpack-rs → wflevels/smb-cd.iff, or CD_OUT=<path>. The Android smb app bundles it"
@@ -1904,6 +1905,25 @@ tasks:
     desc: "Check the committed WF Clocks outputs are fresh: rebuild HEAD's inputs in a scratch copy (build-docker/level-check/) and compare every tracked file, as task aquarium-check does; fails listing the stale files: task clocks-check [-- --ref REF --keep]"
     cmds:
       - bash scripts/clocks-levels.sh check {{.CLI_ARGS}}
+
+  bundles-build:
+    desc: "Build local desktop, Android game, Clocks and Aquarium bundles from committed standalone levels."
+    cmds:
+      - cargo build --release --locked --manifest-path wftools/cdpack-rs/Cargo.toml
+      - python3 scripts/build-main-cd.py
+      - python3 scripts/pack-game-bundle.py condo wflevels/condo-cd.iff
+      - python3 scripts/pack-game-bundle.py smb wflevels/smb-cd.iff
+      - python3 scripts/pack-game-bundle.py smb-menu wflevels/smb-menu-cd.iff
+      - python3 scripts/pack-game-bundle.py snowgoons wflevels/snowgoons-cd.iff
+      - python3 scripts/pack-game-bundle.py qbert wflevels/qbert-cd.iff
+      - python3 scripts/pack-single-aquarium.py wflevels/aquarium-cd.iff
+      - wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell-menu.fth --manifest wflevels/aquarium-menu.manifest -o wflevels/aquarium-menu-cd.iff
+      - python3 scripts/pack-clocks-bundle.py
+
+  bundles-check:
+    desc: "Build game and screensaver bundles twice from committed inputs and compare their hashes (offline Cargo cache required)."
+    cmds:
+      - python3 scripts/check-bundle-reproducibility.py {{.CLI_ARGS}}
 
   build-clocks-apk:
     desc: "WF Clocks release APK (org.worldfoundry.game.clocks, arm64-v8a + armeabi-v7a). Updates changed clocks and the bundle before packaging. Output: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk."

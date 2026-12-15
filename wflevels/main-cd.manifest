@@ -10,7 +10,7 @@
 #   2. APPEND a `level` line below. Never reorder or insert: shell.fth boots level 0, and levels
 #      chain by index (SMB W1-1 .. W1-4 write LEVEL_TO_RUN = 1, 2, 3, 0), as do launch scripts
 #      and device checks that name an index (the baseline is `7`).
-#   3. `task build-cd-iff`, then commit this file, the standalone .iff and wfsource/source/game/cd.iff.
+#   3. `task build-cd-iff`, then commit this file and the standalone .iff; cd.iff is a local output.
 #   4. `python3 -m pytest tests/test_main_cd_manifest.py tests/test_level_menu.py -q`
 #
 # Format: `level <path> | <name>`; paths are relative to this file; names are printable ASCII,

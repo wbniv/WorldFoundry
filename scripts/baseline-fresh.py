@@ -2,7 +2,7 @@
 """Prove the committed baseline outputs rebuild identically from their inputs (task baseline:fresh).
 
 The baseline's built files are committed: the level bundles, the actor map, the compiled settings
-catalogs and bindings, and the main cd.iff. A change to any input (baseline.blend, baseline.json,
+catalogs and bindings. The main cd.iff is generated locally. A change to any input (baseline.blend, baseline.json,
 memory-settings.json, a settings fixture, the exporter, a level tool) leaves them stale until
 someone rebuilds. This runs the same build as `task baseline:build` and `task build-cd-iff`, and
 compares the SHA-256 of every committed output before and after. A difference means the committed
@@ -28,7 +28,6 @@ STEPS = (
 PATTERNS = (
     "wflevels/baseline-standalone.iff",
     "wflevels/baseline.iff",
-    "wfsource/source/game/cd.iff",
     "wflevels/baseline/actor-map.json",
     "wflevels/baseline/settings-coverage.json",
     "wflevels/baseline/*.oas",

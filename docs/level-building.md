@@ -17,6 +17,7 @@ internals at the bottom. For per-symptom debugging recipes, see
 3. [Authoring conventions](#authoring-conventions)
    - [Materials and Cast1 performance](#materials-and-cast1-performance)
    - [Keep every actor inside its room, even when hidden](#keep-every-actor-inside-its-room-even-when-hidden)
+   - [Standard level settings](#standard-level-settings): what every level's settings form must offer
    - [Adding a settings object to a level](#adding-a-settings-object-to-a-level)
    - [Blender Viewport Display by Object Type](#blender-viewport-display-by-object-type)
 4. [Engine systems you wire from a level](#engine-systems-you-wire-from-a-level)
@@ -328,7 +329,7 @@ TOC index, and `task build-cd-iff` (`scripts/build-main-cd.py`), `wflevels/basel
 2. **Append** `level <name>-standalone.iff | <Name>` to the manifest. Never reorder or insert:
    `shell.fth` boots level 0, the SMB flag and axe chain levels by index (0 to 3), and scripts and
    device checks name an index (the baseline is 7).
-3. `task build-cd-iff`, then commit the manifest, the standalone `.iff` and `cd.iff` together.
+3. `task build-cd-iff`, then commit the manifest and standalone `.iff`. The generated `cd.iff` is local and ignored.
 4. `python3 -m pytest tests/test_main_cd_manifest.py tests/test_level_menu.py -q` and, for the
    baseline, `python3 wflevels/baseline/verify.py --bundle wfsource/source/game/cd.iff`.
 
@@ -405,8 +406,8 @@ from the committed bundles.
 
 ### Committed baseline outputs stay fresh, and its tests declare what they need
 
-The baseline's built files are committed too (the level bundles, `actor-map.json`, the compiled
-settings catalogs and bindings, and the main `cd.iff`). `task baseline:fresh`
+The baseline's built files are committed too (the level outputs, `actor-map.json`, and the compiled
+settings catalogs and bindings); the main `cd.iff` is generated locally. `task baseline:fresh`
 (`scripts/baseline-fresh.py`) rebuilds them from their inputs and compares the SHA-256 of every
 one before and after: it exits 0 when all rebuild identically, and 1 with the list of stale files
 (left rebuilt, so commit them with the input change). Unlike `aquarium-check` it rebuilds in place,
@@ -488,8 +489,8 @@ The baseline level also places `RuntimeDiagnostics`, which exposes runtime optio
 and read-only memory and behavior diagnostics in a separate form.
 
 **Every level offers the settings in `wfsource/source/oas/global_settings.inc`**
-(today **Show framerate**, a checkbox that switches the frames-per-second overlay,
-default off). You do nothing to get them:
+(**Show framerate** and **Mipmapping**, both on by default, and a hidden Maximum surface
+height). You do nothing to get them:
 
 - A holder you write ends its `.oas` with `@include global_settings.inc` just before
   `TYPEFOOTER`, so the **Display** sheet is its last sheet and none of its own field
@@ -506,6 +507,67 @@ default off). You do nothing to get them:
   --roster levels --strict` lists the levels a player can reach and fails while one
   lacks the settings.
 
+
+#### Standard level settings
+
+Plan these first, then add the level's own fields.
+
+**Every level, in every pack:**
+
+| Setting | Values, default first | What it does | How a level gets it |
+|---|---|---|---|
+| **Show framerate** | On / Off | The frames-per-second counter, bottom right | `@include global_settings.inc`; the engine does the rest |
+| **Mipmapping** | On / Off | Smoother distant textures, where the level has [mip levels](#mipmaps-and-geometry-lod-are-separate) | the same include; the engine does the rest |
+| **About** | read-only: name, version, picture | Says what the level is; selecting the picture opens the full artwork | `@include about_settings.inc`, and a card added at the end of the build ([below](#the-about-card)) |
+
+**Clocks only**, as well as the three above. An aquarium or a game level does not need them:
+
+| Setting | Values, default first | What it does | How a level gets it |
+|---|---|---|---|
+| **Camera drift**, or **Camera motion** for a guided tour | Slow / Off, or Journey / Still | Keeps pixels moving against burn-in; the second choice holds the view still | Camera drift: `@include clocksettings.inc`. Camera motion: a field of your own. The director reads either one |
+| **Time of day** | Local / Dawn / Day / Dusk / Night | Previews the sky and lighting; hands, calendar, chimes and shows stay on real time | `@include clocktime.inc`; the director reads it |
+
+Villages add Window lights, Houses, Seasonal events and, once they have audio, Sound: see [the village settings table](howto/cuckoo-clock-village.md#settings-and-sound).
+
+Then give **every visible feature of the level its own live control**: On / Off for a feature, a slider for a count (0 means none). Tide Harbour's are River panel, Temples, Skyline, Krathong count and so on.
+
+A clock's settings type puts the includes in this order:
+
+```
+TYPEHEADER(My Clock Settings,MyClockSettings)
+	@include settings.inc
+	@include clocksettings.inc
+	@include clocktime.inc
+	PROPERTY_SHEET_HEADER(My Clock,0)
+	...the level's own fields...
+	PROPERTY_SHEET_FOOTER
+	@include global_settings.inc
+	@include about_settings.inc
+TYPEFOOTER
+```
+
+- **The first choice is the default, and its value is 0.** The checkboxes and sliders state their own default.
+- **Time of day must change something you can see**, and only the look. Use it instead of a one-off preview setting. `wflevels/minute_machine/forth.py` is a working example.
+- **Adding an include above existing fields moves their ids.** Regenerate the `.oad`, the director and the phone asset, and rebuild the level.
+
+##### The About card
+
+The include only adds the sheet. The name, version and picture are a chunk inside the built level, which the last step of `build.sh` adds: for a clock, a row in `scripts/clock_about.py`; for any other level, `scripts/about_art.py`. Raise the version whenever the level changes.
+
+**If About is missing on the PC, suspect the engine first.** An engine older than the card's format drops the card and prints `ABOUT_CARD invalid locator` or `ABOUT_CARD invalid payload`. Rebuild the engine, then look again.
+
+##### Checking a level
+
+`python3 scripts/audit-level-settings.py --roster levels` checks Show framerate and Mipmapping. Without the option, the script checks that each pack level has a settings object, live fields, a phone form and a test. **Neither checks About, the camera choice or Time of day**, so open the form and look: hold OK for one second on a TV, or the space bar on a PC.
+
+##### Where the packs stand, 2026‑12‑15
+
+| Pack | Show framerate | Mipmapping | About | Camera choice | Time of day |
+|---|---|---|---|---|---|
+| Clocks, 19 levels | 19 | 19 | 19 | 19 | **3**: Minute Machine, Triple-axis Tourbillon, Yule Lads' Cove |
+| Aquarium, 12 levels | 12 | **0**: not rebuilt since it was added | **0** | not required | not required |
+
+[The Clocks audit](investigations/2026-12-14-clocks-common-settings.md) lists the 16 clocks still without Time of day.
 
 #### Adding a settings object to a level
 

@@ -30,7 +30,8 @@ def main() -> None:
     args = ["--manifest", str(manifest)] if game == "smb-menu" else [str(level) for level in levels]
     key = hashlib.sha256(str(output.resolve()).encode()).hexdigest()[:16]
     state = Path("build-docker/build-nodes") / f"game-{game}-{key}.json"
-    build_node.run(state, [packer, shell, font, *levels, *([manifest] if game == "smb-menu" else [])], [output],
+    build_node.run(state, [Path(__file__), Path("scripts/build_node.py"), Path("scripts/level_manifest.py"),
+                           packer, shell, font, *levels, *([manifest] if game == "smb-menu" else [])], [output],
                    [str(packer), str(shell), *args, "-o", str(output)], [])
 
 
