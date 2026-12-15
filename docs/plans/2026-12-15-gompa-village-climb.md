@@ -1,0 +1,130 @@
+# Cloudgate Gompa layout 3: the village is the climb
+
+**Status:** placement plan, awaiting Will’s review. Nothing in the level has changed. · **Level:** `monastery_village` · **Replaces:** the terraces, village lanes and winding stair of [layout 2](2026-12-03-gompa-layout-and-paths.md)
+
+Will, 2026‑12‑15: “instead of having rows of houses on terraces which then leads to stairs, have the houses and prayer beads all be part of the inclined path (use stairs sparingly) … connect to top level better than current … just come at it on just 1 side, not a corner.” Earlier the same day, on a first sketch: “not such a smooth, S shape. more jagged and organic”, and “consider how people and animals walking up will fit the whole way, including the top.” I read “prayer beads” as the prayer wheels.
+
+## In short
+
+- **One lane, 129 m, from the lowest house to the monastery.** It climbs 17.5 m at about 1 in 7, with **no steps at all**.
+- **Every house opens onto that lane.** 24 sites, 12 on each side, each turned its own way and set back its own distance. The pack yak’s byre is on it too, just before the second big turn.
+- **108 prayer wheels climb with it**, one full *mala*, always on your right going up.
+- **The lane meets the monastery square on, in the middle of its west side**, through a roofed gate. The corner entrance and the stair go away.
+- **Cliff, waterfall, bridge, stable, hall, clock and hour show stay where they are.**
+
+[![Wireframe of the whole climb](2026-12-15-gompa-village-climb/climb-3d.png)](2026-12-15-gompa-village-climb/climb-3d.html)
+
+The wireframe is live: open [climb-3d.html](2026-12-15-gompa-village-climb/climb-3d.html) to orbit it, jump between cameras, change Houses, and watch a loaded yak and two villagers walk it.
+
+## Placement, from above
+
+![Measured plan](2026-12-15-gompa-village-climb/plan-wireframe.svg)
+
+The lane starts at the low south-west end and zigzags up the ridge in three uneven runs, kinking every 5 to 8 m. There are only two big turns; both are widened into paved bays about 4.5 m across. The ground between runs is open hillside for the grazing yaks, boulders and shrubs.
+
+## The climb, pulled out straight
+
+![Unrolled section](2026-12-15-gompa-village-climb/section.svg)
+
+Each house floor is level with the lane at its own door, so nobody climbs steps to get home. Uphill houses are dug into the bank; downhill houses stand on a stone foundation, 2.3 m at the tallest. The last 8 m before the gate is the steepest stretch, at about 1 in 5.
+
+## The top: one side, roofed
+
+![Arrival today and proposed](2026-12-15-gompa-village-climb/arrival.svg)
+
+**What is wrong today.** The stair reaches the court at its south-west corner, so every walker makes two quick kinks to get round it. The rock under the stair is an open strip with no lid, which is why you can see in.
+
+**What replaces it.** The last 8 m runs due east to a *kani*, the walk-through gateway with a small chorten on top that stands at the edge of Himalayan villages. Its walls go down into the rock and its roof covers the join. The hillside is one closed surface that meets the cliff all along the west side, so there is no opening to look into. Inside, walkers make one easy turn north on open court and go straight in at the hall’s existing west door.
+
+| From below, at the gate | From the court |
+|---|---|
+| [![Gate wireframe](2026-12-15-gompa-village-climb/gate-wire.png)](2026-12-15-gompa-village-climb/gate-wire.png) | [![Gate from the court](2026-12-15-gompa-village-climb/court-blocks.png)](2026-12-15-gompa-village-climb/court-blocks.png) |
+
+## What the TV shows
+
+| Still view, 24 houses | Still view, the default 14 houses |
+|---|---|
+| [![Still view wireframe](2026-12-15-gompa-village-climb/still-wire.png)](2026-12-15-gompa-village-climb/still-wire.png) | [![Still view blocks](2026-12-15-gompa-village-climb/still-blocks.png)](2026-12-15-gompa-village-climb/still-blocks.png) |
+
+| On the lane | Journey stop 3 |
+|---|---|
+| [![On the lane](2026-12-15-gompa-village-climb/lane-blocks.png)](2026-12-15-gompa-village-climb/lane-blocks.png) | [![Journey stop 3](2026-12-15-gompa-village-climb/journey3-blocks.png)](2026-12-15-gompa-village-climb/journey3-blocks.png) |
+
+**The Still camera has to turn.** From today’s position much of the climb is outside the picture. Turned west and raised 8 m, it shows 16 of 24 roofs instead of 12, and a walker for 71 % of the climb instead of 43 %. The dial stays 10.5 % of the picture height, above our 10 % minimum. Journey stops 1, 2 and 3 move with it; stops 4 to 7 and the hour-show cameras do not. “Still camera as shipped” in the live wireframe shows the difference.
+
+## Does everyone fit?
+
+These checks run on the real level numbers ([layout_data.py](2026-12-15-gompa-village-climb/layout_data.py) reads the level’s own `layout.py`).
+
+| Check | Result |
+|---|---|
+| Slope | 13.6 % on average; single stretches run from 9 % to 21 % |
+| Ground under the lane | solid the whole way, within 14 cm at both edges |
+| Loaded yak, every corner | stays on the paving; 1.0 m from the nearest house, 0.6 m from the nearest wheel |
+| Yak passing a villager | 1.1 m to spare in the 2.8 m lane |
+| Loaded yak through the gate | 0.78 m clear on each side |
+| Loaded yak into the hall | 0.28 m from the nearest wheel (this is the tightest spot) |
+| Houses | no overlaps; the bank behind a house never reaches its eaves |
+| Time to climb | villager 154 s from the bottom, pack yak 91 s from the byre; nobody is on the court during a show |
+
+The yak check uses the pack yak at its level size, 2.07 m long, with a load 1.17 m wide. It tests the footprint, not the animated legs or horns; the engine run below covers those.
+
+## What changes in the level
+
+```mermaid
+flowchart LR
+    A["layout.py<br/>lane, houses, wheels,<br/>gate, cameras"] --> B["town.py<br/>hillside, paving,<br/>gate, foundations"]
+    A --> C["paths.py<br/>one lane, door spurs,<br/>court route"]
+    A --> D["timeline.py and director<br/>trips, wheel turns,<br/>Journey stops"]
+    B --> E["build.sh<br/>checks, then the level"]
+    C --> E
+    D --> E
+    E --> F["Desktop captures"] --> G["cast1: look and FPS"]
+```
+
+| Part | Today | Layout 3 |
+|---|---|---|
+| Ground | nine flat terraces with stone fronts | one sloping hillside, broken rock away from the lane |
+| Way up | 60-step stair plus village flights | one inclined lane, no steps |
+| Houses | 24 sites on terraces | 24 new sites on the lane; the Houses setting (0 to 24, default 14) is unchanged |
+| Prayer wheels | 30 on the stair, 34 on the court | 108 on the lane, 20 on the court; still one On/Off setting |
+| Court’s west wheel row | 15 in an unbroken row | 2 remain; the other 13 make way for the gate and the yak |
+| Entrance | open corner | roofed gate, 2.8 m wide, 3 m headroom |
+| Flag poles, grazing yaks | on terraces | moved to the slope |
+
+No engine change is needed. Walkers already follow sloping paths on today’s stair.
+
+## Risks
+
+- **Frame rate.** Today’s terraces are big flat faces, and Gompa already runs near 30 fps on cast1. A sloping hillside has more triangles, and there are 64 more wheels. The drawing’s 1 m grid is a placeholder: the build should use larger facets away from the lane, keep mip levels, and be measured on cast1 before it ships.
+- **Texture on a slope.** The terrace earth and stone textures need new mapping so the stone does not smear down the banks.
+- **The kani** comes from my general knowledge, not a checked source. Find a source and a reference photograph before modelling it.
+
+## Build order
+
+1. Move the new numbers into the level’s `layout.py`, with these checks as tests.
+2. Hillside, lane and gate. Capture the Still view and the gate from above.
+3. Houses, byre, foundations, washing lines, chimneys, lamps.
+4. Prayer wheels and their turning; walkers on the new routes; timetable.
+5. Cameras, flags, grazing yaks, boulders and shrubs.
+6. Textures, then cast1: look, frame rate, install.
+
+## Verification
+
+1. The level’s layout and path tests pass with every check in the table above, at Houses 0, 14 and 24.
+2. In the engine, a camera above and behind the gate sees no gap or hollow at the join.
+3. An engine recording follows the loaded pack yak from the byre to the hall door: no foot off the ground, no part through a wall, wheel or gate.
+4. The same for a villager from the lowest house, through the gate and round the kora.
+5. Stills from the Still view and all seven Journey stops, day and night; the dial is at least 10 % of picture height.
+6. The hour show is unchanged from its cameras.
+7. cast1: presented frame rate over the whole Journey, before and after, same settings.
+
+### Checklist
+
+- [ ] Tests · [ ] Baseline failures noted · [ ] Generated files rebuilt · [ ] Seen on cast1 · [ ] Evidence saved · [ ] Device settings restored · [ ] Docs and level README · [ ] TODO · [ ] Commits · [ ] Worktree removed
+
+**Not verified:** nothing has been built in the engine. The drawings are grey boxes from the layout numbers, and no frame rate has been measured.
+
+## Files
+
+[render.sh](2026-12-15-gompa-village-climb/render.sh) rebuilds every drawing from [layout_data.py](2026-12-15-gompa-village-climb/layout_data.py), [draw.py](2026-12-15-gompa-village-climb/draw.py) and [climb-3d.template.html](2026-12-15-gompa-village-climb/climb-3d.template.html). The earlier sketch by a Codex session (`2026-12-15-gompa-inclined-village/`, uncommitted) is superseded: its route ran through the cliff and over empty air.

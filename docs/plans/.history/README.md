@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/8f22bc0e2) | Plan index: Cloudgate Gompa's About sheet |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/1aebd2c9f) | Marigold Plaza plan: HOWTO template, grey-box views, Codex texture maps |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/4ba55744e) | Plan index: row for the .worktree-preservation review |
@@ -118,6 +119,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+8f22bc0e2	author	Will Norris
+8f22bc0e2	added	1
+8f22bc0e2	deleted	0
+8f22bc0e2	files	1
+8f22bc0e2	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 1aebd2c9f	author	Will Norris
 1aebd2c9f	added	1
 1aebd2c9f	deleted	1

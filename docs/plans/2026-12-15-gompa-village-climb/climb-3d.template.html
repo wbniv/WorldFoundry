@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cloudgate Gompa: the village is the climb</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#f4f1e8;font:14px/1.45 system-ui,sans-serif;color:#22303a}
+#v{position:absolute;inset:0 340px 0 0}canvas{width:100%;height:100%;display:block;cursor:grab}
+#cap{position:absolute;left:16px;top:12px;font-weight:700;font-size:17px}#cap small{display:block;font-weight:400;font-size:13px}
+aside{position:absolute;right:0;top:0;bottom:0;width:340px;padding:18px;background:#fff;border-left:1px solid #cbd3d4;overflow:auto}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:13px;margin:18px 0 6px;color:#0b7a75}button{font:inherit;padding:5px 10px;margin:0 4px 5px 0;border:1px solid #9fb0b4;background:#f7f9f8;border-radius:5px;cursor:pointer}
+button.on{background:#0b7a75;border-color:#0b7a75;color:#fff}p{margin:.3em 0}
+#form{background:#16222c;color:#e9eef0;border-radius:8px;padding:10px;outline:none}#form b{display:block;padding:2px 8px 8px}.row{display:flex;justify-content:space-between;padding:7px 8px;border-radius:5px;cursor:pointer}.row.f{background:#2b4657}
+ul{padding-left:18px;margin:.3em 0}li{margin:.25em 0}</style></head><body>
+<div id="v"><canvas id="c"></canvas><div id="cap"></div></div>
+<aside><h1>The village is the climb</h1><p>Drag to orbit, shift-drag to pan, wheel to zoom.</p>
+<h2>View</h2><div id="views"></div><h2>Drawing</h2><div id="modes"></div>
+<h2>Level Settings</h2><div id="form" tabindex="0"><b>Village</b><div class="row" data-k="houses"><span>Houses</span><span></span></div><div class="row" data-k="wheels"><span>Prayer wheels</span><span></span></div><div class="row" data-k="day"><span>Walkers</span><span></span></div></div><p>Click a row, then ◀ ▶ (or click its ends), as on the TV.</p>
+<h2>On the lane</h2><p>A loaded yak and two villagers climb from the byre and the lower houses, through the gate, to the hall door. Speed ×6.</p></aside>
+<script>
+const D=__DATA__;
+const st={view:'oblique',mode:'wire',houses:24,wheels:1,day:1};
+for(const kv of location.hash.slice(1).split('&')){const[k,v]=kv.split('=');if(k in st)st[k]=isNaN(+v)||v===''?v:+v}
+const C={rock:[.80,.78,.73],dark:[.66,.68,.69],hill:[.83,.77,.63],lane:[.56,.83,.79],wall:[.98,.95,.90],roof:[.72,.26,.18],wood:[.62,.48,.32],gold:[.86,.67,.25],red:[.62,.16,.16],wheel:[.72,.12,.40],white:[1,1,1],cloud:[.93,.95,.96],yak:[.22,.16,.12],man:[.55,.12,.16],ink:[.13,.19,.23],dial:[1,.99,.93]};
+function Mesh(){return{t:[],l:[]}}
+function tri(m,a,b,c,col){const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const L=Math.hypot(...n)||1;n=n.map(x=>x/L);for(const p of[a,b,c])m.t.push(...p,...n,...col)}
+function ln(m,a,b,col,w){m.l.push(...a,0,0,w||0,...col,...b,0,0,w||0,...col)}
+const ink=C.ink;
+function prism(m,poly,z0,z1,col,top,lc){const n=poly.length;let A=0;for(let i=0;i<n;i++){const a=poly[i],b=poly[(i+1)%n];A+=a[0]*b[1]-a[1]*b[0]}if(A<0)poly=[...poly].reverse();
+ for(let i=0;i<n;i++){const a=poly[i],b=poly[(i+1)%n],p=[...a,z0],q=[...b,z0],r=[...b,z1],s=[...a,z1];tri(m,p,q,r,col);tri(m,p,r,s,col);ln(m,s,r,lc||ink);ln(m,p,q,lc||ink);ln(m,p,s,lc||ink)}
+ for(let i=1;i<n-1;i++)tri(m,[...poly[0],z0],[...poly[i+1],z0],[...poly[i],z0],col);
+ for(let i=1;i<n-1;i++)tri(m,[...poly[0],z1],[...poly[i],z1],[...poly[i+1],z1],top||col)}
+const bx=(m,x0,y0,x1,y1,z0,z1,c,t,lc)=>prism(m,[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z0,z1,c,t,lc);
+function rp(x,y,yaw,w,d,u0=0,v0=0){const a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([u,v])=>[x+(u+u0)*c-(v+v0)*s,y+(u+u0)*s+(v+v0)*c])}
+const world=Mesh(),G=D.grid,soft=[.60,.55,.42],grey=[.55,.60,.62];
+const gz=(i,j)=>i<0||j<0||i>=G.nx||j>=G.ny?null:G.z[j*G.nx+i],gp=(i,j)=>[G.x0+i*G.d,G.y0+j*G.d,gz(i,j)];
+const isq=(i,j)=>[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].every(([a,b])=>gz(a,b)!=null);
+for(let j=0;j<G.ny-1;j++)for(let i=0;i<G.nx-1;i++){if(!isq(i,j))continue;const a=gp(i,j),b=gp(i+1,j),c=gp(i+1,j+1),d=gp(i,j+1);tri(world,a,b,c,C.hill);tri(world,a,c,d,C.hill);
+ ln(world,a,b,soft);ln(world,a,d,soft);
+ const sk=(p,q)=>{const r=[p[0],p[1],-15],s=[q[0],q[1],-15];tri(world,p,r,s,C.rock);tri(world,p,s,q,C.rock);ln(world,p,q,ink);ln(world,p,r,grey)};
+ if(!isq(i,j-1))sk(a,b);if(!isq(i+1,j))sk(b,c);if(!isq(i,j+1))sk(c,d);if(!isq(i-1,j))sk(d,a)}
+for(let i=0;i<D.laneTris.length;i+=3){const[a,b,c]=D.laneTris.slice(i,i+3),up=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0;up?tri(world,a,b,c,C.lane):tri(world,a,c,b,C.lane)}
+{const teal=[.02,.42,.40],key=p=>p[0]+','+p[1],E=new Map();for(let i=0;i<D.laneTris.length;i+=3)for(let k=0;k<3;k++){const a=D.laneTris[i+k],b=D.laneTris[i+(k+1)%3],q=[key(a),key(b)].sort().join('|');E.set(q,E.has(q)?null:[a,b])}for(const e of E.values())if(e)ln(world,e[0],e[1],teal,1)
+ for(let i=1;i<D.walk.length;i++){const a=[...D.walk[i-1]],b=[...D.walk[i]];a[2]+=.18;b[2]+=.18;if(i%2)ln(world,a,b,teal)}}
+for(const b of[...D.pillar,...D.far])bx(world,b[0],b[1],b[2],b[3],b[4],b[5],b[6]=='rock'?C.rock:C.dark,null,[.40,.46,.49]);
+{const h=D.hall,t=D.tower,z=18,d=D.dial;bx(world,h[0],h[1],h[2],h[3],z,23.4,C.wall);bx(world,h[0]-.5,h[1]-.5,h[2]+.5,h[3]+.5,23.4,24.1,C.gold);bx(world,t[0],t[1],t[2],t[3],24.1,33.2,C.red);bx(world,t[0]-.8,t[1]-.8,t[2]+.8,t[3]+.8,33.2,34,C.gold);bx(world,4.6,12,9.4,16.4,34,35.4,C.gold);
+ let pr=null;for(let i=0;i<=28;i++){const a=i/28*6.2832,p=[d.x+d.r*Math.cos(a),d.y-.1,d.z+d.r*Math.sin(a)];if(pr){tri(world,[d.x,d.y-.1,d.z],pr,p,C.dial);ln(world,pr,p,ink,1)}pr=p}ln(world,[d.x,d.y-.2,d.z],[d.x-1.5,d.y-.2,d.z+1.1],ink,1);ln(world,[d.x,d.y-.2,d.z],[d.x+1.6,d.y-.2,d.z+1.9],ink,1);
+ world.l.push();const q=(x0,x1,z1)=>{const y=h[1]-.03;tri(world,[x0,y,18],[x1,y,18],[x1,y,z1],C.ink);tri(world,[x0,y,18],[x1,y,z1],[x0,y,z1],C.ink)};q(5.65,7.75,20.6);q(0,1.2,20.4);
+ const s=D.stable;bx(world,s[0],s[1],s[2],s[3],18,21.6,C.wood);bx(world,s[0]-.3,s[1]-.3,s[2]+.3,s[3]+.3,21.6,22,C.roof);
+ const g=D.gatehouse;bx(world,g[0],g[1],g[2],g[3],g[4],g[5],C.wall);const f=D.farGate;bx(world,f[0],f[1],f[2],f[3],f[4],f[5],C.wall);
+ const c=D.chorten;bx(world,c[0]-1.4,c[1]-1.4,c[0]+1.4,c[1]+1.4,18,19.2,C.wall);bx(world,c[0]-.8,c[1]-.8,c[0]+.8,c[1]+.8,19.2,21,C.wall);
+ const B=D.bridge,bz=u=>B.z+.1-4*B.sag*u*(1-u);for(let i=0;i<24;i++){const a=i/24,b=(i+1)/24,xa=B.x0+18*a,xb=B.x0+18*b,y0=B.y-B.half_w,y1=B.y+B.half_w,p=[xa,y0,bz(a)],q=[xb,y0,bz(b)],r=[xb,y1,bz(b)],t=[xa,y1,bz(a)];tri(world,p,q,r,C.wood);tri(world,p,r,t,C.wood);tri(world,p,r,q,C.wood);tri(world,p,t,r,C.wood);ln(world,p,q,ink);ln(world,t,r,ink);ln(world,p,t,ink);for(const[m,n]of[[p,q],[t,r]])ln(world,[m[0],m[1],m[2]+1],[n[0],n[1],n[2]+1],ink)}
+ const F=D.fall;bx(world,F.x-F.w/2,F.y-.15,F.x+F.w/2,F.y,-8,F.z0,[.75,.88,.95],null,[.35,.6,.75])}
+// kani gate: solid walls down into the rock, a ceiling, a roof and a small chorten on top
+{const g=D.gate,a=g.y-g.clear/2,b=g.y+g.clear/2;bx(world,g.x0,a-g.wall,g.x1,a,12,21,C.wall);bx(world,g.x0,b,g.x1,b+g.wall,12,21,C.wall);bx(world,g.x0-.1,a-g.wall,g.x1,b+g.wall,21,21.5,C.red);bx(world,g.x0-.5,a-g.wall-.45,g.x1+.4,b+g.wall+.45,21.5,21.9,C.gold);const cx=(g.x0+g.x1)/2;bx(world,cx-.9,4.1,cx+.9,5.9,21.9,22.5,C.wall);bx(world,cx-.6,4.4,cx+.6,5.6,22.5,23.4,C.wall);bx(world,cx-.2,4.8,cx+.2,5.2,23.4,24.6,C.gold)}
+for(const[x,y,z,h]of D.poles)bx(world,x-.07,y-.07,x+.07,y+.07,z,z+h,C.wood);
+function yakAt(m,x,y,z,yaw,s=1,load){const w=s*1;prism(m,rp(x,y,yaw,1.7*s,.8*w),z+.45*s,z+1.45*s,C.yak);prism(m,rp(x,y,yaw,.5*s,.45*s,1.0*s),z+.7*s,z+1.3*s,C.yak);for(const u of[-.6,.6])for(const v of[-.25,.25])prism(m,rp(x,y,yaw,.2*s,.2*s,u*s,v*s),z,z+.45*s,C.yak);if(load)prism(m,rp(x,y,yaw,.8*s,1.3*s),z+.9*s,z+1.75*s,C.red)}
+for(const[x,y,z,a,s]of D.herd)yakAt(world,x,y,z,a*360,s);
+function house(h){const m=Mesh(),by=h.name=='Byre',w=h.w,d=h.d;prism(m,rp(h.x,h.y,h.yaw,w,d),h.z-3.2,h.z+h.h,by?C.wood:C.wall);if(!by)prism(m,rp(h.x,h.y,h.yaw,w+.05,d+.05),h.z+h.h-.5,h.z+h.h-.1,C.red);prism(m,rp(h.x,h.y,h.yaw,w+.6,d+.6),h.z+h.h,h.z+h.h+.35,by?C.wood:C.roof);
+ const q=(u0,u1,v,z0,z1)=>{const[a,b]=[[u0,v],[u1,v]].map(([u,v])=>{const c=Math.cos(h.yaw*Math.PI/180),s=Math.sin(h.yaw*Math.PI/180);return[h.x+u*c-v*s,h.y+u*s+v*c]});const A=[...a,h.z+z0],B=[...b,h.z+z0],E=[...b,h.z+z1],F=[...a,h.z+z1];tri(m,A,B,E,C.ink);tri(m,A,E,F,C.ink);tri(m,A,E,B,C.ink);tri(m,A,F,E,C.ink)};
+ q(by?-.7:-.45,by?.7:.45,-d/2-.04,0,by?2:1.9);if(!by)for(const s of[-1,1])for(const u of[-w*.32,w*.32])q(u-.25,u+.25,s*(d/2+.04),h.h*.5,h.h*.5+.55);return m}
+const houseM=D.houses.map(house);{const b=house(D.byre);world.t.push(...b.t);world.l.push(...b.l)}
+function wheelM(list){const m=Mesh(),pk=[.55,.05,.30];for(const[x,y,z,fx,fy]of list){const yaw=Math.atan2(fy,fx)*180/Math.PI+90,P=[];for(let i=0;i<6;i++)P.push([x+.19*Math.cos(i*1.0472),y+.19*Math.sin(i*1.0472)]);prism(m,P,z+.55,z+1.25,C.wheel,null,pk);prism(m,rp(x,y,yaw,.5,.46),z+1.55,z+1.67,C.roof,null,pk);prism(m,rp(x,y,yaw,.5,.4),z-.4,z+.4,C.rock,null,[.5,.5,.48])}return m}
+const wheelsA=wheelM(D.wheels),wheelsB=wheelM(D.courtWheels.map(w=>w));
+const V={oblique:['Whole climb',[-39,-62,47],[-15,-4,7]],still:['Still camera, re-aimed (TV picture)',D.still.slice(0,3),D.still.slice(3),1],old:['Still camera as shipped (TV picture)',D.stillOld.slice(0,3),D.stillOld.slice(3),1],gate:['At the gate',[-19.5,-6.5,23.2],[-2,5.6,18.6]],lane:['On the lane',[-41.5,-21.2,3.0],[-27,-22.5,3.4]],court:['From the court',[8.5,-1.5,24],[-5,6,18]],top:['From above',[-11,-4.5,82],[-11,-4,0]],journey3:['Journey stop 3 (TV picture)',D.journey[2].slice(0,3),D.journey[2].slice(3),1]};
+let eye,tgt,VP=[0,0,1,1];function setV(k){st.view=k;eye=[...V[k][1]];tgt=[...V[k][2]];ui()}
+const c=document.getElementById('c'),gl=c.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec3 p,n,k;uniform mat4 M;uniform float wire,isl;uniform vec3 eye;varying vec3 c;varying float f;void main(){vec3 q=isl>.5?mix(p,eye,min(.004,.03/distance(p,eye))):p;gl_Position=M*vec4(q,1.);float d=distance(p,eye);f=smoothstep(-4.,-13.,p.z);if(isl>.5){c=k;}else{float l=.62+.38*max(0.,dot(n,normalize(vec3(-.45,-.75,.9))));c=wire>.5?mix(vec3(.985,.975,.95),k,.16):k*l;}}`));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 c;varying float f;uniform vec3 bg;void main(){gl_FragColor=vec4(mix(c,bg,f),1.);}`));gl.linkProgram(P);gl.useProgram(P);const U=n=>gl.getUniformLocation(P,n),AT=['p','n','k'].map(n=>gl.getAttribLocation(P,n));AT.forEach(a=>gl.enableVertexAttribArray(a));
+const up=m=>{m.tb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.tb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.t),gl.STATIC_DRAW);m.lb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.lb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.l),gl.STATIC_DRAW);return m};
+[world,wheelsA,wheelsB,...houseM].forEach(up);const mov=Mesh();
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),nrm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function mat(){const f=nrm(sub(tgt,eye)),r=nrm(cr(f,Math.abs(f[2])>.999?[0,1,0]:[0,0,1])),u=cr(r,f),asp=VP[2]/VP[3],n=.5,F=260,t=1/Math.tan(Math.PI/6),a=(F+n)/(n-F),b=2*F*n/(n-F);const v=[[...r,-dot(r,eye)],[...u,-dot(u,eye)],[-f[0],-f[1],-f[2],dot(f,eye)]];const R=[v[0].map(x=>x*t/asp),v[1].map(x=>x*t),v[2].map((x,i)=>x*a+(i==3?b:0)),v[2].map(x=>-x)];const o=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)o.push(R[j][i]);return new Float32Array(o)}
+const way=[...D.walk.slice(0,-2),...D.courtWay],wd=[0];for(let i=1;i<way.length;i++)wd.push(wd[i-1]+Math.hypot(way[i][0]-way[i-1][0],way[i][1]-way[i-1][1]));
+function pos(s){s=Math.max(0,Math.min(wd[wd.length-1],s));let i=1;while(i<wd.length-1&&wd[i]<s)i++;const u=(s-wd[i-1])/((wd[i]-wd[i-1])||1);return[0,1,2].map(k=>way[i-1][k]+(way[i][k]-way[i-1][k])*u)}
+const along=(m,s,fn,hl)=>{const a=pos(s-hl),b=pos(s+hl),p=pos(s);fn(m,p[0],p[1],p[2]+.14,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI)};
+const man=off=>(m,x,y,z,a)=>{const r=a*Math.PI/180;x-=Math.sin(r)*off;y+=Math.cos(r)*off;prism(m,rp(x,y,a,.4,.5),z,z+1.4,C.man);prism(m,rp(x,y,a,.28,.28),z+1.4,z+1.75,[.75,.55,.42])};
+const still=location.hash.includes('t=');const t0=performance.now();let T=+((location.hash.match(/t=([\d.]+)/)||[])[1]||0);
+function frame(){const w=c.clientWidth*devicePixelRatio|0,h=c.clientHeight*devicePixelRatio|0;if(c.width!=w||c.height!=h){c.width=w;c.height=h}const tv=V[st.view][3];VP=tv?(w/h>16/9?[(w-h*16/9)/2,0,h*16/9,h]:[0,(h-w*9/16)/2,w,w*9/16]):[0,0,w,h];VP=VP.map(Math.round);const bg=[.955,.945,.91];gl.disable(gl.SCISSOR_TEST);gl.clearColor(...(tv?[.13,.19,.23]:bg),1);gl.clear(16640);gl.enable(gl.SCISSOR_TEST);gl.scissor(...VP);gl.clearColor(...bg,1);gl.clear(16640);gl.viewport(...VP);document.getElementById('cap').style.color=tv?'#fff':'';gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.uniformMatrix4fv(U('M'),false,mat());gl.uniform3f(U('bg'),...bg);gl.uniform3f(U('eye'),...eye);gl.uniform1f(U('wire'),st.mode=='wire'?1:0);
+ mov.t=[];mov.l=[];if(st.day){const t=still?T:(performance.now()-t0)/1000,L=wd[wd.length-1]-1.2;along(mov,66+((t*6*.68)%(L-66)),(m,x,y,z,a)=>yakAt(m,x,y,z,a,.9,1),1);along(mov,6+((t*6*.85)%(L-6)),man(-.75),.4);along(mov,L-((t*6*.85+30)%(L-20)),man(.8),.4);for(const[b,a]of[['tb','t'],['lb','l']]){mov[b]=mov[b]||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mov[b]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mov[a]),gl.DYNAMIC_DRAW)}}
+ const ms=[world,...houseM.slice(0,st.houses),...(st.wheels?[wheelsA,wheelsB]:[]),...(st.day?[mov]:[])];
+ for(const[b,a,g,l]of[['tb','t',gl.TRIANGLES,0],['lb','l',gl.LINES,1]]){gl.uniform1f(U('isl'),l);for(const m of ms){gl.bindBuffer(gl.ARRAY_BUFFER,m[b]);AT.forEach((x,i)=>gl.vertexAttribPointer(x,3,gl.FLOAT,false,36,i*12));gl.drawArrays(g,0,m[a].length/9)}}
+ if(!still)requestAnimationFrame(frame)}
+function ui(){document.getElementById('views').innerHTML=Object.entries(V).map(([k,v])=>`<button data-v="${k}" class="${k==st.view?'on':''}">${v[0].replace(' (TV picture)','')}</button>`).join('');document.getElementById('modes').innerHTML=[['wire','Wireframe'],['blocks','Solid blocks']].map(([k,n])=>`<button data-m="${k}" class="${k==st.mode?'on':''}">${n}</button>`).join('');
+ document.getElementById('cap').innerHTML=`${V[st.view][0]}<small>Houses ${st.houses} · Prayer wheels ${st.wheels?'On':'Off'}</small>`;document.querySelectorAll('.row').forEach((r,i)=>{r.classList.toggle('f',i==foc);const k=r.dataset.k;r.lastElementChild.textContent='◀ '+(k=='houses'?st.houses:st[k]?'On':'Off')+' ▶'})}
+let foc=0;const chg=d=>{const k=['houses','wheels','day'][foc];st[k]=k=='houses'?Math.max(0,Math.min(24,st.houses+d)):1-st[k];ui();if(still)frame()};
+document.querySelectorAll('.row').forEach((r,i)=>r.onclick=e=>{if(foc==i){const b=r.lastElementChild.getBoundingClientRect();chg(e.clientX<b.left+b.width/2?-1:1)}else{foc=i;ui()}});
+document.getElementById('form').onkeydown=e=>{const k=e.key;if(k=='ArrowLeft')chg(-1);else if(k=='ArrowRight')chg(1);else if(k=='ArrowUp')foc=(foc+2)%3,ui();else if(k=='ArrowDown')foc=(foc+1)%3,ui();else return;e.preventDefault()};
+document.onclick=e=>{const b=e.target;if(b.dataset.v)setV(b.dataset.v);else if(b.dataset.m){st.mode=b.dataset.m;ui()}if(still)frame()};
+let dr=null;c.onpointerdown=e=>{dr=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointerup=()=>dr=null;
+c.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr[0],dy=e.clientY-dr[1];dr=[e.clientX,e.clientY];const v=sub(eye,tgt),r=Math.hypot(...v);if(e.shiftKey){const f=nrm(v),s=nrm(cr([0,0,1],f)),u=cr(f,s),k=r*.0012;for(let i=0;i<3;i++){const o=(-dx*s[i]+dy*u[i])*k;eye[i]+=o;tgt[i]+=o}}else{let a=Math.atan2(v[1],v[0])-dx*.006,b=Math.asin(v[2]/r)+dy*.006;b=Math.max(-.3,Math.min(1.5,b));eye=[tgt[0]+r*Math.cos(b)*Math.cos(a),tgt[1]+r*Math.cos(b)*Math.sin(a),tgt[2]+r*Math.sin(b)]}if(still)frame()};
+c.onwheel=e=>{e.preventDefault();const v=sub(eye,tgt),k=Math.exp(e.deltaY*.001);eye=tgt.map((t,i)=>t+v[i]*k);if(still)frame()};
+setV(st.view);frame();document.body.dataset.ready=1;
+</script></body></html>

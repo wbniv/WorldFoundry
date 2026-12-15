@@ -2,6 +2,7 @@
 
 ## Open
 
+- [T4] **Cloudgate Gompa layout 3: the village is the climb.** Will 2026‑12‑15: no terrace rows or stair; 24 houses, the byre and 108 prayer wheels on one 129 m inclined lane that enters the court square on through a roofed gate on its west side. Placement plan with live wireframe and 15 passing layout checks; nothing built. Awaiting Will’s review, then build in the plan’s order and measure cast1. [Plan](docs/plans/2026-12-15-gompa-village-climb.md)
 - [verify T4] **Yule Lads' Cove: assess Roman dial legibility at a physical TV viewing distance.** Cast1 screenshots show the I–XII dial and the corrected Numerals help; an in-room readability review remains open. [Evidence](docs/diagnostics/yule-roman-i-xii-2026-12-14/README.md).
 
 - [T4] **Advent 24 Buildings: add stars and a moon at night.** Will chose a sky whose colour changes with the time of day, with stars and a moon showing the actual current lunar phase at night (2026‑12‑13). The sky already changes colour in Follow the clock; preserve the default Dusk mode and verify the transitions, phase accuracy and visibility. See the [night-sky plan](docs/plans/2026-12-13-advent-night-sky.md) and [AM/PM cue audit](docs/investigations/2026-12-13-am-pm-cue-audit.md).
