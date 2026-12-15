@@ -85,6 +85,9 @@ regenerate_in_container() {
     step cargo build -q --release --locked --manifest-path wftools/wf_attr_edit/Cargo.toml --bin catalog
     export WF_BUILD_BLENDER_VERSION
     WF_BUILD_BLENDER_VERSION="$(blender --version)"
+    # Every tank's About card is cut with Pillow (scripts/aquarium_about.py).
+    export WF_BUILD_PILLOW_VERSION
+    WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
     local common=(--input scripts/level-build.sh --input wftools/wf_blender
         --input wftools/iffcomp-rs/target/release/iffcomp
         --input wftools/levcomp-rs/target/release/levcomp
@@ -99,26 +102,21 @@ regenerate_in_container() {
         local aquarium_inputs=("${common[@]}") dependency shared
         shared="$(python3 scripts/tank_dependencies.py aquarium)" || return
         while IFS= read -r dependency; do [[ -z "$dependency" ]] || aquarium_inputs+=(--input "$dependency"); done <<< "$shared"
-        local aquarium_tools=()
-        if [[ "${AQUARIUM_FOLLOWER_ASSET:-clownfish}" != clownfish && -n "${AQUARIUM_SCHOOL_N-29}" && "${AQUARIUM_SCHOOL_N-29}" != 0 ]]; then
-            export WF_BUILD_PILLOW_VERSION
-            WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
-            aquarium_tools+=(--env WF_BUILD_PILLOW_VERSION)
-        fi
         step python3 scripts/build_node.py --state build-docker/build-nodes/tank-aquarium.json \
-            "${aquarium_inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS "${aquarium_tools[@]}" \
+            "${aquarium_inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS --env WF_BUILD_PILLOW_VERSION \
             --schema-level wflevels/aquarium/aquarium.lev --trace-schemas \
             --artifact-level wflevels/aquarium/aquarium.lev \
             --env-prefix AQUARIUM_ --env-prefix TANK_ \
             --exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm' \
             --exclude '*screensaver*.fth' \
             --output wflevels/aquarium/aquarium.lev --output wflevels/aquarium.iff --output wflevels/aquarium-standalone.iff -- \
-            bash -c 'set -e; AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 --python wflevels/aquarium/blender_create_aquarium.py; test -s wflevels/aquarium/aquarium.lev; bash wftools/wf_blender/build_level_binary.sh aquarium'
+            bash -c 'set -e; AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 --python wflevels/aquarium/blender_create_aquarium.py; test -s wflevels/aquarium/aquarium.lev; bash wftools/wf_blender/build_level_binary.sh aquarium; python3 scripts/aquarium_about.py aquarium wflevels/aquarium-standalone.iff wflevels/aquarium-standalone.iff'
       else
         step env AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 \
             --python wflevels/aquarium/blender_create_aquarium.py
         test -s wflevels/aquarium/aquarium.lev
         step bash wftools/wf_blender/build_level_binary.sh aquarium
+        step python3 scripts/aquarium_about.py aquarium wflevels/aquarium-standalone.iff wflevels/aquarium-standalone.iff
       fi
     fi
     local t
@@ -159,20 +157,13 @@ regenerate_in_container() {
             esac
             local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
             [[ "$t" == aquarium_sea_stars ]] || excludes+=(--exclude '*screensaver*.fth')
-            local tool_environment=()
-            case "$t" in
-                aquarium_lionfish|aquarium_plants|aquarium_tiger_barbs|aquarium_discus)
-                    export WF_BUILD_PILLOW_VERSION
-                    WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
-                    tool_environment+=(--env WF_BUILD_PILLOW_VERSION) ;;
-            esac
             step python3 scripts/build_node.py --state "build-docker/build-nodes/tank-$t.json" \
                 "${inputs[@]}" --env WF_BUILD_BLENDER_VERSION --env WF_LEVCOMP_ARGS \
                 --schema-level "wflevels/$t/$t.lev" --trace-schemas \
                 --artifact-level "wflevels/$t/$t.lev" \
                 --env-prefix AQUARIUM_ --env-prefix TANK_ --env-prefix LIONFISH_ --env-prefix BETTA_ \
                 --env-prefix PLANTED_ --env-prefix SHRIMP_ \
-                "${excludes[@]}" "${tool_environment[@]}" \
+                "${excludes[@]}" --env WF_BUILD_PILLOW_VERSION \
                 --output "wflevels/$t/$t.lev" --output "wflevels/$t.iff" --output "wflevels/$t-standalone.iff" -- bash "wflevels/$t/build.sh"
         else
             step bash "wflevels/$t/build.sh"
@@ -243,6 +234,20 @@ check() {
     done
     local sha
     sha="$(git -C "$root" rev-parse --verify "$ref^{commit}")"
+    # The About cards are made from pictures outside the level directories. Read the
+    # table from the revision being checked, not the working tree.
+    if git -C "$root" cat-file -e "$sha:scripts/aquarium_about.py" 2>/dev/null; then
+        local artwork
+        while IFS= read -r artwork; do
+            [[ -z "$artwork" ]] || INPUTS+=("$artwork")
+        done < <(git -C "$root" show "$sha:scripts/aquarium_about.py" | python3 -c '
+import sys
+scope = {"__name__": "aquarium_about", "__file__": sys.argv[1]}
+sys.path.insert(0, sys.argv[2])
+exec(compile(sys.stdin.read(), sys.argv[1], "exec"), scope)
+for _, _, path in scope["CARDS"].values(): print(path)
+' "$root/scripts/aquarium_about.py" "$root/scripts")
+    fi
     mkdir -p "$root/build-docker/level-check"
     local scratch
     scratch="$(mktemp -d "$root/build-docker/level-check/${sha:0:12}.XXXXXX")"

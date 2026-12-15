@@ -44,6 +44,10 @@
 	{ 'PERM'
 		{ 'ASS' $1fffffel [ "palPerm.tga" ] }  // TGA PERM fff:ffe
 		{ 'ASS' $1ffffffl [ "Perm.tga" ] }     // TGA PERM fff:fff
+		{ 'ASS' $1fffd00l [ "Perm.miptex1.tga" ] }
+		{ 'ASS' $1fffd01l [ "Perm.miptex1.mip1.tga" ] }
+		{ 'ASS' $1fffd02l [ "Perm.miptex1.mip2.tga" ] }
+		{ 'ASS' $1fffd03l [ "Perm.miptex1.mip3.tga" ] }
 		{ 'ASS' $5ffffffl [ "Perm.ruv" ] }     // RUV PERM fff:fff
 		{ 'ASS' $7ffffffl [ "Perm.cyc" ] }     // CYC PERM fff:fff
 		{ 'ASS' $3fff001l [ "sea_player_hull.iff" ] }  // IFF PERM fff:001

@@ -8,4 +8,5 @@ TYPEHEADER(Reef Settings,ReefSettings)
     TYPEENTRYINT32(Seed,,0,16777215,0,"",SHOW_AS_NUMBER|SHOW_AS_LIVE,"Random layout: 0 draws a new reef on every entry; any other value repeats it")
     PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

@@ -8,4 +8,5 @@ TYPEHEADER(Jellyfish Settings,JellyfishSettings)
     TYPEENTRYINT32(Jellyfish size,,0,2,1,"Small|Normal|Large",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Changes the displayed size of all jellyfish")
     PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

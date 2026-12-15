@@ -81,8 +81,9 @@ def test_help_and_names_have_no_commas_or_apostrophes(tank):
             assert "," not in m.group(1), m.group(1)
         if line.strip().startswith(("TYPEENTRY", "PROPERTY_SHEET_HEADER", "TYPEHEADER")):
             assert "'" not in line, line
-    assert (OAS / (TYPE[tank].lower() + ".oas")).read_text().rstrip().endswith(
-        "@include global_settings.inc\nTYPEFOOTER"), "the global sheet goes last"
+    tail = (OAS / (TYPE[tank].lower() + ".oas")).read_text().split("\n")[-4:]
+    assert [line.strip() for line in tail] == [
+        "@include global_settings.inc", "@include about_settings.inc", "TYPEFOOTER", ""], "Display, then About, go last"
 
 
 def test_the_types_are_appended_after_iceland_village_settings_in_manifest_order():

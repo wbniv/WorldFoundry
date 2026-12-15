@@ -12,3 +12,5 @@ blender --background --python-exit-code 1 \
 bash wftools/wf_blender/build_level_binary.sh aquarium_thai_reef
 # Static and Room #0 slot budgets for the kit (plan 2026-11-08 W5b); fails the build.
 python3 wflevels/aquarium_thai_reef/report_budget.py --cooked --level aquarium_thai_reef
+# The About card (name, version, picture), after the level's other payloads
+python3 scripts/aquarium_about.py aquarium_thai_reef wflevels/aquarium_thai_reef-standalone.iff wflevels/aquarium_thai_reef-standalone.iff

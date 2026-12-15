@@ -24,6 +24,11 @@ def test_aquarium_update_skips_and_rebuilds_only_affected_tank(tmp_path):
     write("scripts/level-build.sh", "wf_level_build_tools() { :; }\n")
     write("scripts/update-plant-atlas.py", "pass\n")
     write("scripts/level_manifest.py", f"class M: ids={('aquarium', *TANKS)!r}\ndef read(*args): return M()\n")
+    # The real card attaches to a real level; here each tank's picture only has to be a build input.
+    write("scripts/aquarium_about.py", "from pathlib import Path\nCARDS = dict.fromkeys(" + repr(("aquarium", *TANKS)) + ")\n"
+          "def inputs(tank, root):\n    return [root / 'cards' / (tank + '.png')]\n")
+    for tank in ("aquarium", *TANKS):
+        write(f"cards/{tank}.png", "picture")
     write("wflevels/aquarium-menu.manifest", "menu")
     write("wfsource/source/game/shell-menu.fth", "menu")
     write("wfsource/source/game/shell.fth", "shell")
@@ -111,9 +116,13 @@ printf x >> build-docker/pack-count
     write("wflevels/aquarium_blue_shrimp/mesh.iff", "damaged mesh")
     update("aquarium_blue_shrimp")
     assert (tmp_path / "build-docker/aquarium_blue_shrimp-count").read_text() == "xxxx"
+    write("cards/aquarium.png", "new picture")
+    write("cards/aquarium_betta.png", "new picture")
+    update()
+    for tank in ("aquarium", "aquarium_betta"):
+        assert (tmp_path / f"build-docker/{tank}-count").read_text() == "xx"
     before = {name: (tmp_path / f"build-docker/{name}-count").read_text() for name in ("aquarium", *TANKS)}
     pillow.write_text("__version__ = 'test-2'\n")
     update()
-    affected = {"aquarium_lionfish", "aquarium_plants", "aquarium_tiger_barbs", "aquarium_discus"}
-    for name, old in before.items():
-        assert (tmp_path / f"build-docker/{name}-count").read_text() == old + ("x" if name in affected else "")
+    for name, old in before.items():   # Pillow cuts every tank's About card
+        assert (tmp_path / f"build-docker/{name}-count").read_text() == old + "x"

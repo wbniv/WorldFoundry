@@ -15,4 +15,5 @@ TYPEHEADER(Lionfish Settings,LionfishSettings)
     TYPEENTRYINT32(Speed,,0,2,1,"Slow|Normal|Fast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How fast the lionfish and the goldfish swim and feed: half or normal or double speed")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+    @include about_settings.inc
 TYPEFOOTER

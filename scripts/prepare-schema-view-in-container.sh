@@ -18,7 +18,7 @@ python3 scripts/verify-schema-registry.py >&2
 if [[ "${1:-}" == planted || "${1:-}" == advent || "${1:-}" == clocks || "${1:-}" == seahorse || "${1:-}" == aquarium* ]]; then
     export WF_BUILD_BLENDER_VERSION
     WF_BUILD_BLENDER_VERSION="$(blender --version)"
-    if [[ "$1" == clocks || "$1" == aquarium || "$1" == aquarium:* ]]; then
+    if [[ "$1" == clocks || "$1" == aquarium* ]]; then
         export WF_BUILD_PILLOW_VERSION
         WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
     fi

@@ -7,4 +7,5 @@ TYPEHEADER(Discus Settings,DiscusSettings)
 	TYPEENTRYINT32(Speed,,0,2,1,"Slow|Normal|Fast",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"How fast the school swims: half or normal or double speed")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

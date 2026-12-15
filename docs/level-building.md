@@ -573,7 +573,7 @@ The script can't see what a setting does, so open the form and look: hold OK for
 | Pack | Show framerate | Mipmapping | About | Camera choice | Time of day |
 |---|---|---|---|---|---|
 | Clocks, 19 levels | 19 | 19 | 19 | 19 | 19 |
-| Aquarium, 12 levels | 12 | **0**: not rebuilt since it was added | **0** | not required | not required |
+| Aquarium, 12 levels | 12 | 12 | 12 | not required | not required |
 
 [The Clocks audit](investigations/2026-12-14-clocks-common-settings.md) has the details.
 

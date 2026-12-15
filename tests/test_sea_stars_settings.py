@@ -364,7 +364,7 @@ def test_the_asset_offers_exactly_the_nine_fields_with_the_d9_ranges():
     owner = doc["objects"][0]
     assert owner["type"] == "SeaStarsSettings"
     settings = {s["key"]: s for s in owner["settings"]}
-    assert list(settings) == list(FIELDS) + GLOBAL_FIELDS   # the nine, then the global sheet
+    assert list(settings) == list(FIELDS) + GLOBAL_FIELDS + ["About"]   # the nine, Display, then About
     for label, (low, high, default) in FIELDS.items():
         s = settings[label]
         assert not s["readonly"], label

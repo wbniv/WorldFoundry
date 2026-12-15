@@ -14,6 +14,9 @@ import os
 from pathlib import Path
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import aquarium_about  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 COMMON = ROOT / "wflevels/aquarium_tanks"
 KINDS = {"aquarium_betta": "betta", "aquarium_jellyfish": "jellyfish",
@@ -301,6 +304,8 @@ def dependencies(tank: str, common: Path = COMMON) -> list[Path]:
     found = _dependencies(tank, common)
     if tank in SETTINGS_TANKS:
         found = sorted(set(found) | {common / "tank_settings.py"})
+    if tank in aquarium_about.CARDS:
+        found = sorted(set(found) | set(aquarium_about.inputs(tank, common.parent.parent)))
     return found
 
 
