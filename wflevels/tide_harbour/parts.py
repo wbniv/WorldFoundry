@@ -20,6 +20,7 @@ import timeline as tl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "clock_common"))
 from clock_mesh import Mesh, face_normal  # noqa: E402
+import far_shore  # noqa: E402
 import panel_parts  # noqa: E402
 import moon_geometry  # noqa: E402
 
@@ -28,11 +29,7 @@ NONE: RGB = (0.0, 0.0, 0.0)
 
 # key -> (kind, day colour, lit colour, argument). Kinds are timeline.colour_of's; "fixed" is never re-coloured.
 MATERIALS: Dict[str, Tuple[str, RGB, RGB, float]] = {
-    "land": ("k", (0.20, 0.30, 0.20), NONE, 0.0),
-    "far_roof": ("k", (0.62, 0.30, 0.22), NONE, 0.0),
-    "city": ("k", (0.44, 0.56, 0.61), NONE, 0.0),
-    "city_roof": ("k", (0.55, 0.65, 0.67), NONE, 0.0),
-    "far_window": ("lit", (0.30, 0.30, 0.28), (1.00, 0.78, 0.42), 0.0),
+    **far_shore.MATERIALS,
     "deck": ("k", (0.58, 0.40, 0.24), NONE, 0.0),
     "post": ("k", (0.36, 0.25, 0.15), NONE, 0.0),
     "wall": ("k", (0.66, 0.50, 0.32), NONE, 0.0),
@@ -98,82 +95,6 @@ def sky_meshes() -> List[Mesh]:
         m.quad_y(-320.0, SKY_EDGES[i], 320.0, SKY_EDGES[i + 1], tl.SKY_Y, f"sky_{i}")
         out.append(m)
     return out
-
-
-def bank_mesh() -> Mesh:
-    m = Mesh("far_bank")
-    y0, y1 = 84.0, 96.0
-    m.box((-320.0, y0, -1.5), (320.0, y1, 2.2), "land")
-    for i in range(34):                                    # trees: dark blocks of varied height
-        x = -150.0 + 9.1 * i + (i * 37 % 5)
-        h = 4.0 + (i * 53 % 7) * 0.8
-        m.box((x, y0 + 1.0 + (i % 3), 2.2), (x + 5.0 + i % 3, y0 + 4.0 + (i % 3), 2.2 + h), "land")
-    for i, x in enumerate((-95.0, -62.0, -18.0, 26.0, 58.0, 90.0)):    # houses on the far bank, each with two lit windows
-        w = 7.0 + i % 3
-        m.box((x, y0 + 0.5, 2.2), (x + w, y0 + 6.0, 6.2), "far_roof")
-        for k in range(2):
-            wx = x + 1.2 + k * (w - 3.4)
-            m.box((wx, y0 + 0.45, 3.4), (wx + 1.0, y0 + 0.5, 4.6), "far_window")
-    # a temple prang on the far bank, left of centre
-    px, py = -42.0, y0 + 2.0
-    for k, (half, z0, z1) in enumerate(((6.0, 2.2, 5.0), (4.2, 5.0, 9.0), (2.8, 9.0, 13.5), (1.5, 13.5, 17.0))):
-        m.box((px - half, py, z0), (px + half, py + 2 * half, z1), "far_roof" if k % 2 else "land")
-    m.prism_xz([(px - 1.2, 17.0), (px + 1.2, 17.0), (px, 21.5)], py + 0.3, py + 2.7, "far_roof")
-    return m
-
-
-def temples_mesh() -> Mesh:
-    """Temple groups distributed along the bank, including the views revealed by the panel."""
-    m = Mesh("temples")
-    # Three recolourable materials per mesh, as required by the director.
-    for i, x in enumerate(range(-288, 289, 48)):
-        y = 82.0 + (i % 2) * 1.5
-        w = 11.0 + (i % 3) * 2.0
-        m.box((x-w/2, y, 2.3), (x+w/2, y+7, 6.4), "stone")
-        m.prism_xz([(x-w/2-1, 6.4), (x+w/2+1, 6.4), (x, 11.0 + i%3)], y-0.3, y+7.3, "far_roof")
-        m.prism_xz([(x-w/2, 8.0), (x+w/2, 8.0), (x, 12.2 + i%3)], y+0.2, y+6.8, "gold")
-        # Facade columns and tiered roof ridge make the hall legible at a distance.
-        for dx in (-0.36, -0.12, 0.12, 0.36):
-            m.box((x+dx*w-0.2, y-0.12, 2.4), (x+dx*w+0.2, y, 6.2), "gold")
-        m.box((x-0.18, y-0.2, 10.3+i%3), (x+0.18, y+0.2, 13.2+i%3), "gold")
-        # A slender stepped chedi beside the hall.
-        cx = x + w/2 + 4
-        for half, z0, z1 in ((2.4,2.3,4.3), (1.8,4.3,7.0), (1.1,7.0,9.5)):
-            m.box((cx-half,y+2,z0), (cx+half,y+2+2*half,z1), "gold")
-        m.prism_xz([(cx-0.9,9.5),(cx+0.9,9.5),(cx,14.0+i%3)], y+2.1, y+3.9, "gold")
-    return m
-
-
-def skyline_mesh() -> Mesh:
-    """Distant city between the far bank and the sky plane, with varied rooflines."""
-    m = Mesh("skyline")
-    for i, x in enumerate(range(-315, 316, 15)):
-        if -30 <= x <= 0:  # clear a view of Mahanakhon
-            continue
-        y = 104.0 + (i % 3) * 2.5
-        w = 9.0 + (i * 7 % 5)
-        h = 14.0 + (i * 17 % 23) + (8.0 if i % 9 == 3 else 0.0)
-        m.box((x, y, 1.0), (x+w, y+5.0, h), "city")
-        if i % 4 == 0:
-            m.box((x+2, y+1, h), (x+w-2, y+4, h+4), "city_roof")
-        if i % 9 == 3:
-            m.box((x+w*0.43, y+2, h), (x+w*0.57, y+3, h+7), "city_roof")
-        if i % 7 == 2:
-            m.box((x+w*0.45, y-0.12, h*0.32), (x+w*0.55, y, h*0.94), "city_roof")
-    # King Power Mahanakhon: a tall square glass tower with its distinctive
-    # pixelated, spiralling recess. Broad steps survive the distant camera view.
-    x, y = -22.0, 103.0
-    for z0, z1, left, right in ((1, 12, -6, 6), (12, 17, -6, 3),
-                                (17, 22, -3, 6), (22, 27, -6, 4),
-                                (27, 32, -6, 6), (32, 37, -4, 6),
-                                (37, 42, -6, 3), (42, 47, -3, 6),
-                                (47, 53, -6, 6), (53, 58, -6, 4),
-                                (58, 64, -6, 6)):
-        m.box((x + left, y, z0), (x + right, y + 7, z1), "city")
-    # Offset stepped glass blocks on the front evoke the cutout winding upward.
-    for z, dx in ((12, 1), (17, -4), (22, 0), (32, -4), (37, 1), (42, -3), (53, 0)):
-        m.box((x + dx, y - 0.18, z + 0.4), (x + dx + 3, y - 0.05, z + 4.2), "city_roof")
-    return m
 
 
 PIER_X = (-30.0, -1.0)
@@ -266,15 +187,15 @@ def gauge_board_mesh() -> Mesh:
 
 
 def static_meshes() -> List[Mesh]:
-    return sky_meshes() + [bank_mesh(), pier_mesh(), houses_mesh(), tower_mesh(), dial_mesh()]
+    return sky_meshes() + [far_shore.meshes()[name] for name in far_shore.ALWAYS] + [pier_mesh(), houses_mesh(), tower_mesh(), dial_mesh()]
 
 
 # Static actors the director shows or hides: built as platforms with a visibility mailbox
-VISIBLE_STATICS = {"gauge_board": "gauge", "temples": "temples", "skyline": "skyline"}
+VISIBLE_STATICS = {"gauge_board": "gauge", **far_shore.TOGGLED}
 
 
 def toggled_static_meshes() -> List[Mesh]:
-    return [gauge_board_mesh(), temples_mesh(), skyline_mesh()]
+    return [gauge_board_mesh()] + [far_shore.meshes()[name] for name in far_shore.TOGGLED]
 
 
 # ---------------------------------------------------------------------------------------------
