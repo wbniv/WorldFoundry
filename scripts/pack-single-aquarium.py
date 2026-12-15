@@ -21,7 +21,7 @@ def main() -> None:
     else:
         key = hashlib.sha256(str(output.resolve()).encode()).hexdigest()[:16]
         state = Path("build-docker/build-nodes") / f"aquarium-single-{key}.json"
-    build_node.run(state, [packer, font, shell, level], [output],
+    build_node.run(state, [Path(__file__), Path("scripts/build_node.py"), packer, font, shell, level], [output],
                    [str(packer), str(shell), str(level), "-o", str(output)], [])
 
 

@@ -158,7 +158,7 @@ android {
 
     // Asset pipeline (Phase 3 step 5): Gradle bundles src/<flavor>/assets/
     // into that flavor's APK (src/main/assets/ is empty). Every asset is a
-    // symlink to a tracked file:
+    // symlink to a locally generated bundle (run task bundles-build first):
     //   snowgoons: cd.iff → wflevels/snowgoons-cd.iff (task build-cd-iff-snowgoons;
     //     snowgoons is TOC level 0, so level0.mid now plays over it),
     //     plus level0.mid + florestan-subset.sf2 — the loose MIDI + soundfont

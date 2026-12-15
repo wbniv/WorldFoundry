@@ -175,7 +175,8 @@ regenerate_in_container() {
     done
     [[ -z "$selected" ]] || return 0
     log "bundle: wflevels/clocks-cd.iff"
-    local bundle_inputs=(--input scripts/pack-clocks-bundle.py --input scripts/level_manifest.py
+    local bundle_inputs=(--input scripts/clocks-levels.sh --input scripts/build_node.py
+        --input scripts/pack-clocks-bundle.py --input scripts/level_manifest.py
         --input wftools/cdpack-rs/target/release/cdpack --input wflevels/clocks-menu.manifest
         --input wfsource/source/game/shell-menu.fth --input wfsource/source/game/ui-font.wfga)
     for id in $(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print(" ".join(level_manifest.read("wflevels/clocks-menu.manifest").ids))'); do

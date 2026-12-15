@@ -195,6 +195,8 @@ workflows:
         script: |
           set -euo pipefail
           exec > >(tee -a "$CM_BUILD_DIR/cm-build.log") 2>&1
+          cargo build --release --locked --manifest-path "$CM_BUILD_DIR/wftools/cdpack-rs/Cargo.toml"
+          python3 "$CM_BUILD_DIR/scripts/build-main-cd.py"
           # CMakeLists.txt has full if(IOS) branches (Forth-only scripting,
           # hal/ios + gfx/metal, Jolt, MACOSX_BUNDLE with ios/Info.plist and
           # ios/LaunchScreen.storyboard). A configure failure here is a real
@@ -900,6 +902,8 @@ workflows:
       - name: Configure CMake for macOS desktop (arm64, Ninja)
         script: |
           set -euo pipefail
+          cargo build --release --locked --manifest-path "$CM_BUILD_DIR/wftools/cdpack-rs/Cargo.toml"
+          python3 "$CM_BUILD_DIR/scripts/build-main-cd.py"
           mkdir -p build-macos
           rm -rf build-macos/CMakeCache.txt build-macos/CMakeFiles
           mkdir -p "$CM_BUILD_DIR/loading-fixture"

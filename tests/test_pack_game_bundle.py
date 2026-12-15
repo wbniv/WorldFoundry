@@ -54,3 +54,8 @@ def test_game_bundle_tracks_its_actual_inputs(tmp_path, game, levels):
         manifest.write_text(manifest.read_text().replace("title Game", "title New Game"))
         pack("output/cd.iff")
         assert count.read_text() == "5"
+    before = int(count.read_text())
+    recipe = scripts / "pack-game-bundle.py"
+    recipe.write_text(recipe.read_text() + "\n# changed recipe\n")
+    pack("output/cd.iff")
+    assert int(count.read_text()) == before + 1

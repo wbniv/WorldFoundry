@@ -2,7 +2,7 @@
 
 `task build-cd-iff`, wflevels/baseline/verify.py and tests/level_menu_harness.py all read it, so
 adding a level is one appended line. These tests keep it that way: the manifest is valid, the
-committed bundle matches it, the build script reproduces the committed bytes, and no hand-written
+generated bundle matches it, the build script reproduces the local bytes, and no hand-written
 copy of the list creeps back in.
 """
 import importlib.util
@@ -65,7 +65,7 @@ def test_loader_rejects_bad_manifests(tmp_path, text, message):
         cd_manifest.load(manifest)
 
 
-def test_committed_bundle_matches_the_manifest():
+def test_generated_bundle_matches_the_manifest():
     levels = cd_manifest.load()
     data = BUNDLE.read_bytes()
     toc = _toc(data)
@@ -75,11 +75,11 @@ def test_committed_bundle_matches_the_manifest():
         tag, offset, size = toc[level.index + 1]
         assert offset % 2048 == 0
         assert data[offset:offset + size] == level.path.read_bytes(), \
-            "%s is stale in wfsource/source/game/cd.iff: run task build-cd-iff and commit it" % level.slug
+            "%s is stale in wfsource/source/game/cd.iff: run task build-cd-iff" % level.slug
 
 
 @pytest.mark.skipif(not CDPACK.is_file(), reason="cdpack is not built (cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml)")
-def test_build_script_reproduces_the_committed_bundle(tmp_path):
+def test_build_script_reproduces_the_generated_bundle(tmp_path):
     out = tmp_path / "cd.iff"
     subprocess.run([sys.executable, str(ROOT / "scripts/build-main-cd.py"), "-o", str(out)],
                    check=True, capture_output=True)

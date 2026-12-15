@@ -329,7 +329,7 @@ TOC index, and `task build-cd-iff` (`scripts/build-main-cd.py`), `wflevels/basel
 2. **Append** `level <name>-standalone.iff | <Name>` to the manifest. Never reorder or insert:
    `shell.fth` boots level 0, the SMB flag and axe chain levels by index (0 to 3), and scripts and
    device checks name an index (the baseline is 7).
-3. `task build-cd-iff`, then commit the manifest, the standalone `.iff` and `cd.iff` together.
+3. `task build-cd-iff`, then commit the manifest and standalone `.iff`. The generated `cd.iff` is local and ignored.
 4. `python3 -m pytest tests/test_main_cd_manifest.py tests/test_level_menu.py -q` and, for the
    baseline, `python3 wflevels/baseline/verify.py --bundle wfsource/source/game/cd.iff`.
 
@@ -406,8 +406,8 @@ from the committed bundles.
 
 ### Committed baseline outputs stay fresh, and its tests declare what they need
 
-The baseline's built files are committed too (the level bundles, `actor-map.json`, the compiled
-settings catalogs and bindings, and the main `cd.iff`). `task baseline:fresh`
+The baseline's built files are committed too (the level outputs, `actor-map.json`, and the compiled
+settings catalogs and bindings); the main `cd.iff` is generated locally. `task baseline:fresh`
 (`scripts/baseline-fresh.py`) rebuilds them from their inputs and compares the SHA-256 of every
 one before and after: it exits 0 when all rebuild identically, and 1 with the list of stale files
 (left rebuilt, so commit them with the input change). Unlike `aquarium-check` it rebuilds in place,

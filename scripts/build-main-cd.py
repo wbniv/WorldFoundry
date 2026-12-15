@@ -37,7 +37,8 @@ def main():
     print("main cd.iff: %d levels from wflevels/main-cd.manifest" % len(levels))
     key = hashlib.sha256(str(args.output.resolve()).encode()).hexdigest()[:16]
     state = ROOT / "build-docker/build-nodes" / f"main-cd-{key}.json"
-    build_node.run(state, [CDPACK, SHELL, ROOT / "wfsource/source/game/ui-font.wfga",
+    build_node.run(state, [Path(__file__), ROOT / "scripts/build_node.py", ROOT / "scripts/cd_manifest.py",
+                           ROOT / "wflevels/main-cd.manifest", CDPACK, SHELL, ROOT / "wfsource/source/game/ui-font.wfga",
                            *(level.path for level in levels)], [args.output], command, [])
 
 

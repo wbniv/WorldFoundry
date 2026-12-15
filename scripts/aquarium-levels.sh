@@ -181,14 +181,20 @@ regenerate_in_container() {
     if [[ -n "$selected" ]]; then log "done: $selected"; return; fi
     log "bundles: wflevels/aquarium-cd.iff, wflevels/aquarium-menu-cd.iff"
     local packer=wftools/cdpack-rs/target/release/cdpack
-    local pack_common=(--input "$packer" --input wfsource/source/game/ui-font.wfga)
+    local pack_common=(--input scripts/aquarium-levels.sh --input scripts/build_node.py
+        --input "$packer" --input wfsource/source/game/ui-font.wfga)
     step python3 scripts/build_node.py --state build-docker/build-nodes/aquarium-single-bundle.json \
         "${pack_common[@]}" --input wfsource/source/game/shell.fth --input wflevels/aquarium-standalone.iff \
         --output wflevels/aquarium-cd.iff -- "$packer" wfsource/source/game/shell.fth wflevels/aquarium-standalone.iff \
         -o wflevels/aquarium-cd.iff
-    local menu_inputs=("${pack_common[@]}" --input wfsource/source/game/shell-menu.fth
+    local menu_inputs=("${pack_common[@]}" --input scripts/level_manifest.py --input wfsource/source/game/shell-menu.fth
         --input wflevels/aquarium-menu.manifest --input wflevels/aquarium-standalone.iff)
-    for t in "${TANKS[@]}"; do menu_inputs+=(--input "wflevels/$t-standalone.iff"); done
+    local menu_ids
+    menu_ids="$(python3 -c 'import sys; sys.path.insert(0, "scripts"); import level_manifest; print("\n".join(level_manifest.read("wflevels/aquarium-menu.manifest").ids))' )" || return
+    while IFS= read -r t; do
+        [[ -n "$t" ]] || continue
+        menu_inputs+=(--input "wflevels/$t-standalone.iff")
+    done <<< "$menu_ids"
     step python3 scripts/build_node.py --state build-docker/build-nodes/aquarium-menu-bundle.json \
         "${menu_inputs[@]}" --output wflevels/aquarium-menu-cd.iff -- \
         "$packer" wfsource/source/game/shell-menu.fth \
