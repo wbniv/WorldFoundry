@@ -16,10 +16,15 @@ SEAM = 48                       # columns cross-faded so the panorama's two edge
 
 
 def _dome(name, radius, centre_z, height, horizon_v, segments=SEGMENTS, rings=RINGS):
-    """horizon_v: how far down the panorama (0 top, 1 bottom) its horizon is painted."""
+    """horizon_v: how far down the panorama (0 top, 1 bottom) its horizon is painted.
+    rings: how many equal bands of latitude, or the latitudes themselves in degrees from -90 to 90: a level whose camera never sees
+    the top and the bottom of its sky can leave rings out there, and the part it does see stays exactly as it was."""
     verts, uvs, faces = [], [], []
-    for i in range(rings + 1):
-        phi = -math.pi/2 + math.pi*i/rings
+    latitudes = [-math.pi/2 + math.pi*i/rings for i in range(rings + 1)] if isinstance(rings, int) else [math.radians(d) for d in rings]
+    if not isinstance(rings, int) and not (rings[0] == -90 and rings[-1] == 90 and list(rings) == sorted(set(rings))):
+        raise ValueError('sky latitudes must rise from -90 to 90')
+    rings = len(latitudes) - 1
+    for i, phi in enumerate(latitudes):
         for j in range(segments + 1):
             theta = math.tau*j/segments
             verts.append((radius*math.cos(theta)*math.cos(phi), -radius*math.sin(theta)*math.cos(phi),

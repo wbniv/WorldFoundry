@@ -8,8 +8,12 @@ MOON_VISIBILITY_BASE = 940
 MOON_ILLUMINATION = 977
 
 
-def definitions():
-    """Forth words for an initially empty level mailbox state."""
+def definitions(nearest=False):
+    """Forth words for an initially empty level mailbox state.
+
+    nearest: show the shape nearest to the phase (moon_phase.nearest_index), at most half a step away; by default a
+    shape is shown from its own phase on, up to a whole step late.
+    """
     bindings = {
         'MOON_STARTED': MOON_STARTED, 'MOON_DAY': MOON_DAY,
         'MOON_HOUR': MOON_HOUR, 'MOON_MINUTE': MOON_MINUTE,
@@ -19,7 +23,7 @@ def definitions():
         'MOON_ILLUMINATION': MOON_ILLUMINATION,
     }
     consts = '\n'.join(f': {name} {number} ;' for name, number in bindings.items())
-    return consts + r'''
+    words = r'''
 : moon@ read-mailbox ;
 : moon! write-mailbox ;
 : moon-day
@@ -37,7 +41,7 @@ def definitions():
 : moon-calculate
   moon-longitude sun-longitude - 360 / moon-frac dup MOON_PHASE moon!
   dup cos-rev 1 swap - .5 * MOON_ILLUMINATION moon!
-  MOON_PHASE_COUNT * floor MOON_NEXT moon! ;
+  MOON_PHASE_COUNT * {INDEX} MOON_NEXT moon! ;
 : moon-initialize
   MOON_PHASE_COUNT 0 do
     i MOON_NEXT moon@ = if 1 else 0 then
@@ -67,3 +71,4 @@ def definitions():
     MOON_STARTED moon@ 0 = if moon-initialize else moon-select then
   then ;
 '''
+    return consts + words.replace('{INDEX}', '.5 + floor dup MOON_PHASE_COUNT = if drop 0 then' if nearest else 'floor')

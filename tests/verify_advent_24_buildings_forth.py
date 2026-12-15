@@ -34,7 +34,7 @@ HOST = (mm.HOST
         .replace('eval("mm-tick")', 'eval("av-tick")')
         .replace('for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);',
                  'for (auto& w : writes) printf("W %d %d %.9g\\n", w.actor, w.idx, w.val);\n'
-                 '      for (auto& kv : mbx) if ((kv.first >= 300 && kv.first < 600) || kv.first == 1937 || kv.first == 1938) printf("V %d %.9g\\n", kv.first, kv.second);'))
+                 '      for (auto& kv : mbx) if ((kv.first >= 300 && kv.first < 600) || (kv.first >= 1020 && kv.first < 1044) || kv.first == 1937 || kv.first == 1938) printf("V %d %.9g\\n", kv.first, kv.second);'))
 assert 'eval("av-tick")' in HOST and '"V %d' in HOST, 'the Minute Machine host changed: patch points not found'
 CONSTANTS = ["FOG_NEAR", "FOG_FAR", "X_POS", "Y_POS", "Z_POS", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY",
              "DELTA_TIME", "HARDWARE_JOYSTICK1_RAW", "WALL_UTC_OFFSET", "MATERIAL_OPACITY"]

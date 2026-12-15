@@ -10,12 +10,13 @@ from moon_phase import MOON_PHASE_COUNT
 MOON_STRIP_ROWS = 32
 
 
-def moon_strips(index, rows=MOON_STRIP_ROWS):
+def moon_strips(index, rows=MOON_STRIP_ROWS, equal_angles=False):
     """Return polygons for a sampled moon phase, with no degenerate faces.
 
     The right side is lit while waxing and the left while waning, as viewed
     from the northern hemisphere. The actual sky placement is handled by the
-    level generator.
+    level generator. equal_angles spaces the rows by angle round the limb, not by
+    height: the caps stay round with half the rows.
     """
     if not 0 <= index < MOON_PHASE_COUNT:
         raise ValueError('invalid phase index')
@@ -31,9 +32,12 @@ def moon_strips(index, rows=MOON_STRIP_ROWS):
             return limb * cosine, limb
         return -limb, -limb * cosine
 
+    def height(i):
+        return -math.cos(math.pi * i / rows) if equal_angles else -1 + 2 * i / rows
+
     polygons = []
     for i in range(rows):
-        y0, y1 = -1 + 2 * i / rows, -1 + 2 * (i + 1) / rows
+        y0, y1 = height(i), height(i + 1)
         l0, r0 = endpoints(y0)
         l1, r1 = endpoints(y1)
         pts = [(l0, y0), (r0, y0), (r1, y1), (l1, y1)]

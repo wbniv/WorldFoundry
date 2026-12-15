@@ -11,6 +11,9 @@ with WF_WALL_CLOCK set, waits on the engine's own mailboxes (never on a fixed de
   --looks N       the review level built with ADVENT_LOOKS=all=N (every Level Settings texture checkbox starting at N): the
                   director's cells for the textured actors and their plain twins (layout.LOOKS), the lit windows following the
                   painted-facades checkbox, a wide capture and door 12 open
+  --night-sky [NAME ...]  the stars, the moon and the halo (docs/plans/2026-12-13-advent-night-sky.md): the still wide shot in Follow the
+                  clock at each time of SKY_TIMES, the lunar phases of SKY_PHASES at 23:00, the moving camera's views (SKY_VIEWS), the
+                  Dusk, Day and Night settings, and each sky setting off; all of them, or only the named captures
   --probe N       the texture-budget probe level (probe_build.sh N) with N-sized room slots: one capture of the
                   wide shot, to see the N x N test card at full resolution
 
@@ -93,7 +96,7 @@ class Run:
         self.until(WALL['WALL_SECOND'], lambda _v: self.wall() - start >= seconds or self.wall() < start, what, timeout=seconds + 60)
 
     def press(self, bits: int):
-        # One frame: Select acts only on a press shorter than 1 s (layout.T_SETTINGS_HOLD) and the software renderer takes
+        # One frame: Select acts only on a press shorter than layout.T_SETTINGS_HOLD and the software renderer takes
         # 0.3 s a frame on a full level, so two frames came close to the long press that opens the settings form.
         self.c.inject_input('joystick1_raw', bits, duration_frames=1)
 
@@ -211,6 +214,131 @@ def looks_run(args, fails):
         r.close()
 
 
+# Night sky: capture name -> (date and time, the settings that differ from the defaults, seconds of the level's clock to wait)
+CLOCK, STILL = {'Time of day': 1}, {'Camera motion': 0}
+SKY_DATE = '2026-12-12'                                  # a waxing crescent
+SKY_TIMES = {f'clock-{t}': (f'{SKY_DATE}T{t[:2]}:{t[2:]}:00', {**CLOCK, **STILL}, 11.0 if t == '1800' else 2.0)      # 18:00 eases in over ten seconds
+             for t in ('0529', '0559', '0600', '0601', '0630', '1200', '1729', '1759', '1800', '1801', '1830', '0000')}
+SKY_PHASES = {f'phase-{name}': (f'{date}T23:00:00', {**CLOCK, **STILL}, 2.0) for name, date in (
+    ('new', '2026-12-09'), ('near-new', '2026-12-10'), ('waxing-crescent', '2026-12-12'), ('first-quarter', '2026-12-17'), ('waxing-gibbous', '2026-12-20'),
+    ('full', '2026-12-24'), ('waning-gibbous', '2026-12-27'), ('last-quarter', '2026-12-30'), ('waning-crescent', '2027-01-04'))}
+SKY_VIEWS = {f'view-{name}': (f'2026-12-20T{t}', CLOCK, 1.0) for name, t in (      # the orbit's sweep of 72 s (layout.py), and in the Dream, where the
+    ('orbit-right', '23:00:54'), ('orbit-left', '23:01:30'),                          # tour needs no idle minute, the tour pass of every 90 s and a door
+    ('dream-tour-start', '23:15:05'), ('dream-tour-middle', '23:15:12'), ('dream-tour-end', '23:15:18'), ('dream-door', '23:07:48'))}
+SKY_SETTINGS = {
+    'setting-dusk': (f'{SKY_DATE}T23:00:00', STILL, 2.0), 'setting-day': (f'{SKY_DATE}T23:00:00', {**STILL, 'Time of day': 2}, 2.0),
+    'setting-night': (f'{SKY_DATE}T12:00:00', {**STILL, 'Time of day': 3}, 2.0),
+    **{f"off-{name.lower().replace(' ', '-')}": ('2026-12-20T23:00:00', {**CLOCK, **STILL, name: 0}, 2.0)
+       for name in ('Stars', 'Stars twinkle', 'Moon', 'Moon glow')}}
+SKY = {**SKY_TIMES, **SKY_PHASES, **SKY_VIEWS, **SKY_SETTINGS}
+
+
+def sky_want(clock, settings):
+    """(stars shown, the moon's shape or None, glow shown): what the director should show, from the settings and the lunar model."""
+    sys.path.insert(0, str(ROOT / 'wflevels/clock_common'))
+    import datetime as dt
+    import moon_phase
+    t = dt.datetime.fromisoformat(clock)
+    mode = settings.get('Time of day', 0)
+    night = mode == 3 or (mode == 1 and not 6 <= t.hour < 18)
+    days = (t - dt.datetime(2000, 1, 1)).days
+    shape = moon_phase.nearest_index(moon_phase.phase(days, t.hour, t.minute, 0, 0)) if night and settings.get('Moon', 1) else None
+    return int(night and settings.get('Stars', 1)), shape, int(bool(shape) and settings.get('Moon glow', 1))
+
+
+def sky_run(args, fails):
+    import forth
+    base = forth.moon_forth.MOON_VISIBILITY_BASE
+    for name in args.night_sky or SKY:
+        clock, settings, wait = SKY[name]
+        # the clock is UTC (Z), so the phase does not depend on the machine's time zone
+        r = Run('dream' if name.startswith('view-dream') else args.level, clock + 'Z', args.out, name, args.size, [f'--property=AdventSettings.{k}={v}' for k, v in {'Show framerate': 0, **settings}.items()])
+        try:
+            r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+            r.wait_wall(wait, f'{wait} seconds')
+            shown = [i for i in range(32) if int(r.value(base + i))]
+            got = (int(r.value(L.VIS_SKY_STARS)), shown[0] if len(shown) == 1 else shown or None, int(r.value(L.VIS_SKY_MOON_GLOW)))
+            expect(fails, f'{name}: (stars, moon shape, halo)', got, sky_want(clock, settings))
+            r.shot('sky')
+        finally:
+            r.close()
+
+
+def press_back():
+    """Backspace, the desktop's Back, as an X key event: it closes the settings form, and no joystick bit of the bridge does."""
+    import ctypes as C
+
+    class KeyEvent(C.Structure):
+        _fields_ = [('type', C.c_int), ('serial', C.c_ulong), ('send_event', C.c_int), ('display', C.c_void_p), ('window', C.c_ulong), ('root', C.c_ulong),
+                    ('subwindow', C.c_ulong), ('time', C.c_ulong), ('x', C.c_int), ('y', C.c_int), ('x_root', C.c_int), ('y_root', C.c_int), ('state', C.c_uint),
+                    ('keycode', C.c_uint), ('same_screen', C.c_int), ('padding', C.c_long * 24)]
+
+    x = C.CDLL('libX11.so.6')
+    x.XOpenDisplay.restype, x.XDefaultRootWindow.restype = C.c_void_p, C.c_ulong
+    display = C.c_void_p(x.XOpenDisplay(None))
+    root = C.c_ulong(x.XDefaultRootWindow(display))
+    ignored, windows, count = C.c_ulong(), C.POINTER(C.c_ulong)(), C.c_uint()
+    x.XQueryTree(display, root, C.byref(ignored), C.byref(ignored), C.byref(windows), C.byref(count))
+    keycode = x.XKeysymToKeycode(display, C.c_ulong(0xff08)) & 0xff
+    for window in windows[:count.value]:
+        for kind, mask in ((2, 1), (3, 2)):                  # KeyPress, KeyRelease
+            event = KeyEvent(type=kind, display=display, window=window, root=root, keycode=keycode, same_screen=1)
+            x.XSendEvent(display, C.c_ulong(window), 0, C.c_long(mask), C.byref(event))
+    x.XSync(display, 0)
+    x.XCloseDisplay(display)
+
+
+def sky_live_run(args, fails):
+    """One run from the level's defaults: the form's keys of the Chromecast recipe (advent-sky-fps.py) set the scene, then switch each sky setting
+    off and on again. The app must stay in the wide shot throughout: the hold that opens the form is not a press of OK."""
+    import forth
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('advent_sky_fps', Path(__file__).with_name('advent-sky-fps.py'))
+    recipe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recipe)
+    button = {'DPAD_LEFT': L.BTN_LEFT, 'DPAD_RIGHT': L.BTN_RIGHT}
+    base = forth.moon_forth.MOON_VISIBILITY_BASE
+    r = Run('app', '2026-12-20T12:00:00Z', args.out, 'live', args.size, ['--property=AdventSettings.Show framerate=0'])
+
+    def tap(bits):
+        r.press(bits)
+        time.sleep(.7)                                       # two software-rendered frames between presses: the form shows no state on the bridge
+
+    def visit(changes):
+        r.c.inject_input('joystick1_raw', L.BTN_A, duration_frames=-1)
+        time.sleep(3)                                        # the hold itself: the form opens after a second of frames counted for 0.2 s at most
+        r.c.inject_input('joystick1_raw', 0, duration_frames=1)
+        time.sleep(1)
+        row = 0
+        for field, key, presses in changes:
+            for bits in [L.BTN_DOWN] * (recipe.ROWS[field] - row) + [button[key]] * presses:
+                tap(bits)
+            row = recipe.ROWS[field]
+        press_back()
+        time.sleep(1)
+        r.wait_wall(1.0, 'the level to run again')
+
+    def check(label, want):
+        shown = [i for i in range(32) if int(r.value(base + i))]
+        expect(fails, f'live, {label}: (stars, moon, halo, phase of the app)',
+               (int(r.value(L.VIS_SKY_STARS)), len(shown), int(r.value(L.VIS_SKY_MOON_GLOW)), int(r.value(L.C_PHASE))), (*want, L.PH_WIDE))
+        r.shot(label.lower().replace(' ', '-'))
+
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        check('0 defaults', (0, 0, 0))
+        visit(recipe.SETUP)
+        check('1 Night', (1, 1, 1))
+        want = {'Stars': (0, 1, 1), 'Stars twinkle': (1, 1, 1), 'Moon': (1, 0, 0), 'Moon glow': (1, 1, 0), 'All four': (0, 0, 0)}
+        for i, (label, fields) in enumerate(recipe.OFF):
+            visit([(field, 'DPAD_LEFT', 1) for field in fields])
+            check(f'{i + 2} {label} off', want[label])
+            visit([(field, 'DPAD_RIGHT', 1) for field in fields])
+            check(f'{i + 2} {label} on', (1, 1, 1))
+    finally:
+        r.close()
+
+
 def probe_run(args, fails):
     n = args.probe
     extra = [f'--vram-slot-width={n}', f'--vram-slot-height={n}', '--vram-perm-width=1024', '--vram-perm-height=1024',
@@ -232,6 +360,9 @@ def main() -> int:
     ap.add_argument('--app', action='store_true')
     ap.add_argument('--looks', type=int, choices=(0, 1), default=None,
                     help='the review level built with ADVENT_LOOKS=all=N (wflevels/advent_24_buildings/build.sh)')
+    ap.add_argument('--night-sky', nargs='*', choices=tuple(SKY), default=None, metavar='NAME', help='the night-sky captures, all or the named: ' + ', '.join(SKY))
+    ap.add_argument('--level', default='app', help='with --night-sky: app, dream or a level name')
+    ap.add_argument('--night-sky-live', action='store_true', help='one run: the Chromecast recipe\'s keys (advent-sky-fps.py) in the Level Settings form, each sky setting off and on again')
     ap.add_argument('--probe', type=int, default=0, metavar='N')
     ap.add_argument('--halmem', type=int, default=0, metavar='BYTES', help='with --probe: the engine heap (desktop only)')
     ap.add_argument('--out', type=Path, default=Path('/build/advent-24/captures') if Path('/build').is_dir()
@@ -246,6 +377,10 @@ def main() -> int:
         app_run(args, fails)
     if args.looks is not None:
         looks_run(args, fails)
+    if args.night_sky is not None:
+        sky_run(args, fails)
+    if args.night_sky_live:
+        sky_live_run(args, fails)
     if args.probe:
         probe_run(args, fails)
     print('PASS' if not fails else f'FAIL ({len(fails)}): ' + ', '.join(fails))
