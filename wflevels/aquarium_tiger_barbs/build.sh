@@ -10,3 +10,5 @@ export AQUARIUM_SCHOOL_N=49
 export AQUARIUM_FOLLOWER_ASSET=barb_refined
 blender --background --python-exit-code 1 --python wflevels/aquarium/blender_create_aquarium.py
 bash wftools/wf_blender/build_level_binary.sh aquarium_tiger_barbs
+# The About card (name, version, picture), after the level's other payloads
+python3 scripts/aquarium_about.py aquarium_tiger_barbs wflevels/aquarium_tiger_barbs-standalone.iff wflevels/aquarium_tiger_barbs-standalone.iff

@@ -107,7 +107,7 @@ class Keyboard:
 
 
 class Engine:
-    def __init__(self, level, stamp, iff, port, log, extra=()):
+    def __init__(self, level, stamp, iff, port, log, extra=(), size=(1280, 720)):
         kind = settings_type(level)
         self.level = level
         source = "".join((ROOT / "wfsource/source/oas" / f"{kind.lower()}.oas").read_text())
@@ -116,7 +116,7 @@ class Engine:
         self.log = open(log, "w")
         self.proc = subprocess.Popen(
             [os.environ.get("WF_GAME", "/build/wf_game"), f"-L{iff}", "--debug-port", str(port), "--debug-bind", "127.0.0.1",
-             "-width=1280", "-height=720", "-rate20", "--no-fps", "--vram-slot-width=2048", "--vram-slot-height=1024",
+             f"-width={size[0]}", f"-height={size[1]}", "-rate20", "--no-fps", "--vram-slot-width=2048", "--vram-slot-height=1024",
              f"--property={kind}.{camera}=1", *extra],
             cwd=ROOT / "wfsource/source/game", env=env, stdout=self.log, stderr=subprocess.STDOUT,
             preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CORE, (0, 0)))
@@ -253,26 +253,33 @@ def main():
     ap.add_argument("--sheet", type=Path, help="write a contact sheet here")
     ap.add_argument("--form", type=Path, help="also capture the open settings form here")
     ap.add_argument("--settle", type=float, default=4.0, help="level seconds before the camera may count as settled")
+    ap.add_argument("--looks", default=",".join(LOOKS[1:]), help="the choices to capture after Local, in the form's order")
+    ap.add_argument("--size", default="1280x720", help="picture size; give xvfb-run a screen as large")
     ap.add_argument("--property", action="append", default=[], help="further launch overrides, Type.Field=value")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    size = tuple(int(v) for v in args.size.split("x"))
+    chosen = sorted(LOOKS.index(v) for v in args.looks.split(","))
     iff = args.iff or ROOT / "wflevels" / f"{args.level}-standalone.iff"
     rows, bad = [], []
     for k, stamp in enumerate(args.at or ["2026-12-15T10:08:30+07:00", "2026-12-15T22:08:30+07:00"]):
         hhmm = stamp[11:16].replace(":", "")
         base = args.out / f"{args.level}-{hhmm}"
-        engine = Engine(args.level, stamp, iff, 17830 + k, f"{base}.log", [f"--property={p}" for p in args.property])
+        engine = Engine(args.level, stamp, iff, 17830 + k, f"{base}.log", [f"--property={p}" for p in args.property], size)
         try:
             shots = [("local", Path(f"{base}-local.png"))]
             still = engine.settled(shots[0][1], args.settle)
             print(f"{args.level} {hhmm} camera settled after {still:.0f} level seconds")
             if not args.local_only:
                 engine.keyboard = Keyboard()
-                for i, look in enumerate(LOOKS[1:]):
-                    engine.choose([RIGHT], args.form if i == 0 and k == 0 else None)
+                at = 0
+                for i, choice in enumerate(chosen):
+                    look = LOOKS[choice]
+                    engine.choose([RIGHT] * (choice - at), args.form if i == 0 and k == 0 else None)
+                    at = choice
                     shots.append((look, Path(f"{base}-{look}.png")))
                     engine.shot(shots[-1][1])
-                engine.choose([LEFT] * 4)
+                engine.choose([LEFT] * at)
                 restored = Path(f"{base}-restored.png")
                 engine.shot(restored)
                 back = difference(shots[0][1], restored)

@@ -144,7 +144,9 @@ def required_for_profile(profile: str, allow_stale: bool = False) -> set[str] | 
             ids = [selected]
         clownfish = ("set -e; AQUARIUM_PROFILE=keyboard blender --background --python-exit-code 1 "
                      "--python wflevels/aquarium/blender_create_aquarium.py; test -s "
-                     "wflevels/aquarium/aquarium.lev; bash wftools/wf_blender/build_level_binary.sh aquarium")
+                     "wflevels/aquarium/aquarium.lev; bash wftools/wf_blender/build_level_binary.sh aquarium; "
+                     "python3 scripts/aquarium_about.py aquarium wflevels/aquarium-standalone.iff "
+                     "wflevels/aquarium-standalone.iff")
         nodes = [(f"tank-{name}", ["bash", "-c", clownfish] if name == "aquarium"
                   else ["bash", f"wflevels/{name}/build.sh"]) for name in ids]
         if not nodes:

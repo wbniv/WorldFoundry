@@ -1,11 +1,41 @@
 | Date | Change |
 |------|--------|
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/86193878d) | Time of day plan: the merged tree's test results |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8368c79f8) | Time of day: the clock is readable in every look |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/632dd9c90) | Audit: require About in both packs, the camera choice and Time of day on clocks |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/6c4f2b3f3) | Time of day on Cloudgate Gompa |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/70a118d71) | Time of day on Cuckoo Village, Dutch Cuckoo Village and Lantern Bridge |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/58cee1029) | Time of day on Anamorphic Shards, Hour Tree, Corolla Gauge, Globe and Lava lamp |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/149dfabca) | Six clocks: Time of day for trains, pond, moon lantern, metronomes, lighthouse, mirrors |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/0b88ac0b8) | Time of day plan: Tide Harbour's evidence; take back the hook's TODO lines |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/8a881c1fa) | Tide Harbour: Time of day replaces Night preview; shared words and capture tool |
 
 <!--history-meta v1
+86193878d	author	Will Norris
+86193878d	added	2
+86193878d	deleted	2
+86193878d	files	1
+86193878d	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+8368c79f8	author	Will Norris
+8368c79f8	added	67
+8368c79f8	deleted	17
+8368c79f8	files	1
+8368c79f8	body	Corolla Gauge's scale was wound backwards, so Night left it dark; Hour Tree's Day flattened the trunk. Bamboo, Moon\nLantern, Lighthouse, Mirror and Haze, Hour Tree and Globe get a brighter Night, and two a brighter Dusk.\nscripts/check-clock-readings.py measures the contrast of each reading in captures.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+632dd9c90	author	Will Norris
+632dd9c90	added	51
+632dd9c90	deleted	5
+632dd9c90	files	1
+632dd9c90	body	scripts/audit-level-settings.py checks that the form has each field, that the level's script reads it, and that the\nbuilt level carries its About card. --strict passes on the Clocks roster: all 19 levels have everything.\n\nThe level-building guide and the settings audit now say 19 of 19. The Time of day plan has its results, checklist and\nthe list of what was not checked. Tide Harbour's type test, stale since the moon and paper lantern fields, is repaired.\n\nPlan: docs/plans/2026-12-15-clocks-time-of-day-all-levels.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+6c4f2b3f3	author	Will Norris
+6c4f2b3f3	added	19
+6c4f2b3f3	deleted	0
+6c4f2b3f3	files	1
+6c4f2b3f3	body	Dawn, Day, Dusk and Night give the sky, the lights, the lit windows, the lamps, the dial's glow, the chimney smoke\nand the vultures another moment to show: 06:15, 12:00, 18:06 or 23:00. The hands, the shows, the walkers, the herd\nand the snow's months keep the real time. Local is the same as before: the old and new models agree on every value\nof 2,880 frames.\n\nThe field comes after the level's own, because the engine reads Yak coat and Flag colours by their place in the\nstructure. The edit in timeline.py stays out of the camera block. About 1.1.0.\n\nPlan: docs/plans/2026-12-15-clocks-time-of-day-all-levels.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+70a118d71	author	Will Norris
+70a118d71	added	18
+70a118d71	deleted	0
+70a118d71	files	1
+70a118d71	body	The setting gives the sky, the lights and the windows another moment to show: 06:15, 12:00, 18:06 or 23:00. The\ndial, the cuckoo, the parades and the lanterns' count keep the real time. Local is the script's old result.\n\nNew checks in the engine's Forth VM prove that a choice writes only the look. Two checks in\ntests/test_cuckoo_village_settings.py that already failed are repaired: Mipmapping was missing from the list, and\noas2oad needs its types file. All three are About 1.1.0.\n\nPlan: docs/plans/2026-12-15-clocks-time-of-day-all-levels.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 58cee1029	author	Will Norris
 58cee1029	added	45
 58cee1029	deleted	0

@@ -16,13 +16,21 @@ level's own source (wflevels/<id>/<id>.lev), so it does not depend on a naming r
             (scripts/gen-settings-capabilities.py makes it from the .oad)
   test      a tests/test_*.py mentions the type
 
+And the standard settings (docs/level-building.md, "Standard level settings"), for each pack's own rules (REQUIRED):
+
+  about     every pack: the form has the About sheet and the built wflevels/<id>-standalone.iff carries its
+            card (the name, version and picture that scripts/clock_about.py or scripts/about_art.py attaches)
+  camera    clocks only: a live Camera drift or Camera motion field, read by the director
+  time      clocks only: a live Time of day field with the five shared choices, read by the director
+            A level outside those packs, such as an aquarium, shows "-": it does not need them.
+
 Ways to open the settings, which follow from the six:
   hold A    on the TV remote or a gamepad, hold A (the centre button) alone for 1 second in the level:
             engine/runtime_property_host.cpp opens the form of the one editable object, or a picker
             of them. Needs `type`, `fields` and `level` (and a built level that lists the object).
   phone     the Dream form on the phone. Needs `phone`.
 
-Prints one row per level and exits 0; with --strict it exits 1 if any level lacks any of the six.
+Prints one row per level and exits 0; with --strict it exits 1 if any level lacks any of these.
 Roster `levels` is a different audit: every level a player can reach must carry the settings every level
 offers (wfsource/source/oas/global_settings.inc, today **Show framerate**), so the overlay can be switched
 on in any of them. A reachable level is one a pack manifest lists (wflevels/*.manifest) or an app ships on
@@ -34,6 +42,7 @@ practice and regression levels are not reachable, so they are not required to ha
 Docs: docs/howto/combine-levels-chooser-and-screensaver-launch.md, "Give every level settings".
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -45,6 +54,12 @@ ROSTERS = {
     "aquarium": ROOT / "wflevels" / "aquarium-menu.manifest",
 }
 CHECKS = ["type", "fields", "level", "director", "phone", "test"]
+# The standard settings each pack's levels must offer, beside Show framerate and Mipmapping (rosters `levels` and `built`).
+REQUIRED = {"clocks": ["about", "camera", "time"], "aquarium": ["about"]}
+CAMERA_KEYS = ("Camera drift", "Camera motion")
+TIME_KEY, TIME_CHOICES = "Time of day", "Local|Dawn|Day|Dusk|Night"
+EXTRA = ["about", "camera", "time"]
+ABOUT_CHUNK = b"ABUT"          # engine/about_card.h; its locator in the level's header starts with the same tag
 # Types that end in "Settings" but are not a level's own settings holder.
 NOT_A_LEVEL_TYPE = {"LevelRenderSettings", "Settings"}
 
@@ -165,10 +180,52 @@ def audit(level_id, types=None):
     return res
 
 
+def type_source(name):
+    """A settings type's .oas with the sheets it includes, in place."""
+    return re.sub(r"^\s*@include\s+([\w.-]+\.inc).*$", lambda m: read(OAS / m.group(1)), read(OAS / f"{name.lower()}.oas"), flags=re.M)
+
+
+def live_entries(source):
+    """{field: its whole TYPEENTRY line} of the live fields."""
+    return {m.group(1): m.group(0) for m in re.finditer(r"^\s*TYPEENTRY\w+\(([^,]+),.*$", source, re.M) if "SHOW_AS_LIVE" in m.group(0)}
+
+
+def field_ids(type_name, key):
+    """The runtime ids of a field, from the phone assets that describe the type (made from the same .oad)."""
+    ids = set()
+    for path in (ROOT / "android/screensaver/src").glob("*/assets/*.json"):
+        text = read(path)
+        if type_name in text:
+            for owner in json.loads(text).get("objects", []):
+                if owner.get("type") == type_name:
+                    ids |= {s["id"] for s in owner["settings"] if s["key"] == key}
+    return ids
+
+
+def director_reads(lev, ids):
+    """Whether the script reads one of these fields: `FIELD property@`, or a word that holds the number (`: x FIELD ;`)."""
+    return any(re.search(rf"\b{i} property@", lev) or re.search(rf": \S+ {i} ;", lev) or re.search(rf"\b{i} \S+-prop\b", lev) for i in ids)
+
+
+def standard(level_id, type_name):
+    """{about, camera, time: bool} for one level whose settings type is known."""
+    if not type_name:
+        return dict.fromkeys(("about", "camera", "time"), False)
+    lev, _ = level_source(level_id)
+    source = type_source(type_name)
+    live = live_entries(source)
+    built = ROOT / "wflevels" / f"{level_id}-standalone.iff"
+    return {
+        "about": "PROPERTY_SHEET_HEADER(About" in source and built.exists() and ABOUT_CHUNK in built.read_bytes(),
+        "camera": any(k in live and director_reads(lev, field_ids(type_name, k)) for k in CAMERA_KEYS),
+        "time": TIME_CHOICES in live.get(TIME_KEY, "") and director_reads(lev, field_ids(type_name, TIME_KEY)),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--roster", choices=[*ROSTERS, "all", "levels", "built"], default="all")
-    ap.add_argument("--strict", action="store_true", help="exit 1 if any level lacks any of the six")
+    ap.add_argument("--strict", action="store_true", help="exit 1 if any level lacks any of the checks its pack requires")
     args = ap.parse_args()
     if args.roster in ("levels", "built"):
         gaps = audit_globals(args.roster)
@@ -177,16 +234,18 @@ def main():
     gaps = total = 0
     for name in (ROSTERS if args.roster == "all" else [args.roster]):
         print(f"\n{name} ({ROSTERS[name].relative_to(ROOT)})")
-        print(f"{'level':26s} {'settings type':22s} " + " ".join(f"{k:8s}" for k in CHECKS) + " opens with")
+        print(f"{'level':26s} {'settings type':22s} " + " ".join(f"{k:8s}" for k in CHECKS + EXTRA) + " opens with")
         for level in roster(name):
             r = audit(level, types)
-            missing = [k for k in CHECKS if not r[k]]
+            r.update(standard(level, r["type_name"]))
+            required = CHECKS + REQUIRED[name]
+            missing = [k for k in required if not r[k]]
             total += 1
             gaps += bool(missing)
             ways = [w for w, ok in (("hold A", r["type"] and r["fields"] and r["level"]), ("phone", r["phone"])) if ok]
-            print(f"{level:26s} {(r['type_name'] or '-'):22s} " + " ".join(f"{'yes' if r[k] else 'MISSING':8s}" for k in CHECKS)
+            print(f"{level:26s} {(r['type_name'] or '-'):22s} " + " ".join(f"{'-' if k not in required else 'yes' if r[k] else 'MISSING':8s}" for k in CHECKS + EXTRA)
                   + (" " + " + ".join(ways) if ways else " NOTHING"))
-    print(f"\n{total} levels audited, {gaps} without a complete settings object")
+    print(f"\n{total} levels audited, {gaps} without every setting their pack requires")
     return 1 if (args.strict and gaps) else 0
 
 

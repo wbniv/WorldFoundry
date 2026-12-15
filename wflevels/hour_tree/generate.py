@@ -169,6 +169,11 @@ for item in destination.objects:
         trunk.face([tuple(item.matrix_world @ baked.vertices[v].co) for v in poly.vertices],'trunk')
     evaluated.to_mesh_clear()
     bpy.data.objects.remove(item,do_unlink=True)
+# Day's sun comes from the left, as the light on Local's trunk does, with little ambient light: more would take the bark to
+# full brightness on every side and flatten it.
+AMBIENT=(*tod.AMBIENT[:tod.DAY],(.58,.60,.64),(.78,.58,.48),tod.AMBIENT[tod.NIGHT])
+SUN=(*tod.SUN[:tod.DAY],(1,.97,.88,40,35),*tod.SUN[tod.DUSK:])
+AMBIENT,SUN=tod.bright_night(AMBIENT,SUN)      # the leaves and beads are the reading
 trunk_obj=actor('Trunk','platform',trunk,fields={'Visibility Mailbox':783})
 # Representative textured trunk section for the engine compatibility check.
 barkmat=bpy.data.materials.new('textured bark study'); barkmat.use_nodes=True
@@ -271,7 +276,7 @@ catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/targe
 fields={f['key']:f for f in catalog['fields']}
 lines=[': ht-hour INDEXOF_WALL_HOUR read-mailbox 12 mod ;', 
        *tod.choice_word('ht',idx['HourTreeSettings'],fields[tod.FIELD]['index']),*tod.dark_word('ht',since=tod.NIGHT),
-       *tod.light_words('ht',{idx['Ambient']:tod.AMBIENT,idx['SunLight']:tod.SUN}),
+       *tod.light_words('ht',{idx['Ambient']:AMBIENT,idx['SunLight']:SUN}),
        ': ht-tick ht-lights ht-dark dup 780 write-mailbox 0 = 781 write-mailbox',
        ' ht-tod 0 = if 1 0 else 0 1 then 783 write-mailbox 782 write-mailbox']
 for axis,mailbox in enumerate(('INDEXOF_X_POS','INDEXOF_Y_POS','INDEXOF_Z_POS')):

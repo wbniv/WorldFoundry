@@ -39,3 +39,10 @@ def test_default_random_policy_and_bundle_preservation():
         assert (tag,offset,size)==struct.unpack_from('<4sII',after,16+12*i)
         if before[offset:offset+size]!=after[offset:offset+size]:changed.append(i)
     assert changed==[6] and receipt['settings']['seed']==713
+
+def test_a_level_that_ends_in_sector_padding_after_its_about_card_is_read():
+    """An About card rarely ends on a chunk boundary, so a few zero bytes can follow it. Anything else is damage."""
+    from plant_settings_actor import chunks
+    data=b'ABUT'+struct.pack('<I',4)+b'card'
+    assert [tag for tag,_,_ in chunks(data+bytes(4),0,len(data)+4)]==[b'ABUT']
+    with pytest.raises(ValueError):list(chunks(data+b'\0\0\0x',0,len(data)+4))

@@ -16,7 +16,7 @@ def fixture(tmp_path):
         if executable:
             path.chmod(0o755)
         return path
-    for name in ("build_node.py", "schema_access.py", "update-seahorse-grid.py", "update-planted-level.sh", "tank_dependencies.py", "level_schema_inputs.py"):
+    for name in ("build_node.py", "schema_access.py", "update-seahorse-grid.py", "update-planted-level.sh", "tank_dependencies.py", "aquarium_about.py", "about_art.py", "level_schema_inputs.py"):
         dest = tmp_path / "scripts" / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "scripts" / name, dest)

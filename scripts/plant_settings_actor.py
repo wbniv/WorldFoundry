@@ -31,6 +31,7 @@ def validate(options):
 
 def chunks(data, start, end):
     while start < end:
+        if start+8>end and not any(data[start:end]): return   # zero padding to the sector, after an About card
         if start+8>end: raise ValueError('Truncated IFF chunk')
         tag=data[start:start+4];size=struct.unpack_from('<I',data,start+4)[0]
         begin=start+8;finish=begin+size

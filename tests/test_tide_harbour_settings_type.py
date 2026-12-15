@@ -24,6 +24,14 @@ def test_the_type_includes_settings_and_the_shared_clock_sheet():
                    "River panel": (0, 1, 0, "On|Off", True),
                    # Loy Krathong (a54cbd6ec, docs/plans/2026-11-24-tide-harbour-loy-krathong.md): when, and how many afloat
                    "River krathongs": (0, 1, 0, "Festival nights|Every night", True), "Krathong count": (0, 70, 30, "", True),
+                   # the moon, the paper lanterns and the far shore came later
+                   "Paper lanterns": (0, 1, 0, "On|Off", True),
+                   "Paper lantern count": (0, 8, 4, "", True),
+                   "Paper lantern rate": (0, 2, 1, "Slow|Normal|Frequent", True),
+                   "Moon": (0, 1, 0, "On|Off", True),
+                   "Moon glow": (0, 1, 0, "On|Off", True),
+                   "Temples": (0, 1, 0, "On|Off", True),
+                   "Skyline": (0, 1, 0, "On|Off", True),
                    "About the map": (0, 1, 0, "(c) OpenStreetMap contributors|ODbL: openstreetmap.org/copyright", False)}   # read-only: the credit
     assert "Camera drift" in shared and "Camera drift" not in oas                 # the shared field lives in the shared sheet
     assert (OAS / "tideharboursettings.oad").is_file() and (OAS / "tideharboursettings.ht").is_file()

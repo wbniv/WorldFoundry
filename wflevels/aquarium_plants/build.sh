@@ -9,3 +9,5 @@ export TANK_PROFILE="${TANK_PROFILE:-remote}"
 cargo build --release --offline --manifest-path wftools/wf_attr_edit/Cargo.toml
 blender --background --python-exit-code 1 --python wflevels/aquarium_tanks/generate.py -- aquarium_plants
 bash wftools/wf_blender/build_level_binary.sh aquarium_plants
+# The About card (name, version, picture), after the level's other payloads
+python3 scripts/aquarium_about.py aquarium_plants wflevels/aquarium_plants-standalone.iff wflevels/aquarium_plants-standalone.iff

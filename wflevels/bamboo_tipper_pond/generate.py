@@ -278,7 +278,7 @@ def spline_word(component):
     return f': bp-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} '+'then '*5+';'
 lines.extend(spline_word(i) for i in range(6))
 lines += tod.choice_word('bp',settings,fields[tod.FIELD]['index'])+tod.dark_word('bp')
-lines += tod.light_words('bp',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN})
+lines += tod.light_words('bp',dict(zip((idx['Ambient'],idx['Sun']),tod.bright_night())))
 lines.append(': bp-tick bp-lights bp-dark 780 write-mailbox')
 for name,phase,radius in (('FloatingLantern','bp-hour',3.55),('NightLantern','bp-hour',3.55),('LanternRipples','bp-hour',3.55),('Koi','bp-minute',2.85),('KoiRipples','bp-minute',2.85)):
     lines += [f' {phase} sin-rev {radius} * INDEXOF_X_POS {idx[name]} write-actor-mailbox',

@@ -36,4 +36,5 @@ TYPEHEADER(Sea Stars Settings,SeaStarsSettings)
 	TYPEENTRYINT32(Seed,,0,2147483647,0,"",SHOW_AS_NUMBER|SHOW_AS_LIVE,"Random number seed from 0 to 2147483647; 0 picks new resident spots on every entry")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER

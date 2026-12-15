@@ -162,6 +162,9 @@ director=actor('Director','director');actor('Player','player',pos=(0,15,0))
 actor('Camera','camera',pos=(0,-7,4.8),fields={'Mobility':'Camera','Moves Between Rooms':'True','FoggingStartDistance':900.,'FoggingCompleteDistance':1000.})
 actor('LookAt','target',pos=(.3,0,3.05))
 actor('cs_wide','camshot',pos=(0,-7,4.8),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':42.,'Pan Time In Seconds':0.})
+# Night is moonlight from the viewer's side: it falls on the scale and the pot label, which carry the reading, and leaves
+# the bench dark.
+SUN=(*tod.SUN[:tod.NIGHT],(.52,.56,.62,20,90))
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
 actor('Sun','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x151e19})
@@ -200,12 +203,12 @@ outer=Mesh('outer');petal(outer,0,0,'ivory');actor('MinutePetal','platform',oute
 gauge=Mesh('gauge');radius=2.38
 for i in range(60):
     a,b=math.radians(i),math.radians(i+1)
-    for y in (-.48,-.38):
-        gauge.face([(r*math.sin(t),y,r*math.cos(t)) for r,t in ((radius,a),(radius+.46,a),(radius+.46,b),(radius,b))],'brass')
+    for y,way in ((-.48,-1),(-.38,1)):      # each face's normal points out of the plate, so a light in front reaches the scale
+        gauge.face([(r*math.sin(t),y,r*math.cos(t)) for r,t in ((radius,a),(radius+.46,a),(radius+.46,b),(radius,b))[::way]],'brass')
     for r in (radius,radius+.46):
         gauge.face([(r*math.sin(t),y,r*math.cos(t)) for t,y in ((a,-.48),(b,-.48),(b,-.38),(a,-.38))],'brass')
     for r0,r1 in ((radius,radius+.025),(radius+.435,radius+.46)):
-        gauge.face([(r*math.sin(t),-.49,r*math.cos(t)) for r,t in ((r0,a),(r1,a),(r1,b),(r0,b))],'lightbrass')
+        gauge.face([(r*math.sin(t),-.49,r*math.cos(t)) for r,t in ((r0,b),(r1,b),(r1,a),(r0,a))],'lightbrass')
 for i in range(61):
     a=math.radians(i);r0=radius+.04;r1=radius+(.22 if i%5==0 else .13)
     gauge.beam((r0*math.sin(a),r0*math.cos(a)),(r1*math.sin(a),r1*math.cos(a)),.012 if i%5 else .022,-.52,-.50,'dark')
@@ -248,7 +251,7 @@ lines=[r'\ Corolla Gauge: one degree per minute, local 24-hour pot label.',
  ': cg-angle INDEXOF_WALL_MINUTE read-mailbox INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 60 / + 360 / ;',
  ': cg-arrival INDEXOF_WALL_MINUTE read-mailbox 0 = INDEXOF_WALL_SECOND read-mailbox 3 < & if 1 INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 3 / - 0 max 1.3 * else 0 then ;',
  *tod.choice_word('cg',idx['CorollaGaugeSettings'],fields[tod.FIELD]),
- *tod.light_words('cg',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN}),
+ *tod.light_words('cg',{idx['Ambient']:tod.AMBIENT,idx['Sun']:SUN}),
  ': cg-tick cg-lights cg-sub',f' cg-angle INDEXOF_ROTATION_B {idx["MinutePetal"]} write-actor-mailbox',
  f' cg-angle INDEXOF_ROTATION_B {idx["GaugePointer"]} write-actor-mailbox']
 for d in range(10):

@@ -343,6 +343,9 @@ lines = [r'\ Lighthouse: seconds beam, minutes boat, counted local hours.',
          ': lh-wave-step 870 read-mailbox if 700 read-mailbox INDEXOF_DELTA_TIME read-mailbox 0 max .1 min 12 / + dup 1 >= if 1 - then 700 write-mailbox then ;']
 lines.extend(spline_word(i) for i in range(6))
 ambient,moonlight = tod.authored(AMBIENT,MOONLIGHT)
+# The rocks mark the hours, so Dusk and Night keep more light on them.
+ambient = (*ambient[:tod.DUSK],(.52,.33,.31),(.40,.46,.68))
+moonlight = (*moonlight[:tod.DUSK],(1,.56,.24,24,135),(.50,.58,.80,45,90))
 lines += tod.choice_word('lh',idx['LighthouseSettings'],fields[tod.FIELD]['index'])+tod.dark_word('lh')
 lines += tod.light_words('lh',{idx['Ambient']:ambient,idx['Moonlight']:moonlight})
 lines.append(': lh-tick lh-lights lh-dark 780 write-mailbox')

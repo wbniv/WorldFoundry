@@ -133,7 +133,7 @@ def label_mesh(name, text, mat):
 # Time of day recolours the ring and its labels. The two lights shade the Earth, which is the clock's reading: they change
 # colour and never direction, and the sun, the city lights and the home pin keep their colours.
 GOLD, IVORY = (.72, .46, .18), (1.0, .87, .58)
-RING_TINTS = ((1, 1, 1), (1.12, .84, 1.5), (1.3, 1.3, 1.5), (1, .52, .18), (.34, .44, .95))
+RING_TINTS = ((1, 1, 1), (1.12, .84, 1.5), (1.3, 1.3, 1.5), (1, .52, .18), (.50, .62, 1.2))
 SUNLIGHT = ((.85, .85, .85), (1, .76, .82), (1, 1, .95), (1, .58, .30), (.46, .54, .85))
 AMBIENT = ((.25, .25, .31), (.34, .24, .30), (.45, .46, .50), (.26, .16, .16), (.10, .13, .28))
 gold = material('brass', GOLD)
