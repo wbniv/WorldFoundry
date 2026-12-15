@@ -587,16 +587,11 @@ def monastery(t):
     for sx in (x0 - .5, x1 + .5):
         for sy in (y0 - .4, y1 + .4):
             ellipsoid(m, (sx, sy, z + 6.2), (.3, .3, .5), 'gold', 8, 4)
-    # the dial: a face on the tower, its numerals as discs
+    # the dial: a face on the tower; numerals and minute marks are painted in clock-face.png
     d = L.DIAL
     dial = t.mesh('Dial')
     dial.disc_y(d['x'], d['z'], d['r'] + .2, d['y'] + .03, 'gold', 36)
     dial.disc_y(d['x'], d['z'], d['r'], d['y'] + .015, 'cream', 36)
-    for i in range(12):
-        a = TAU * i / 12
-        r = d['r'] * .84
-        s = .14 if i % 3 == 0 else .09
-        dial.disc_y(d['x'] + r * math.sin(a), d['z'] + r * math.cos(a), s, d['y'], 'dark', 8)
     dial.disc_y(d['x'], d['z'], .11, d['y'] - .1, 'gold', 10)
     lit = t.mesh('DialLit', visibility=L.DIALLIT_CELL)                       # the face glows from dusk (self-lit)
     lit.disc_y(d['x'], d['z'], d['r'], d['y'] + .008, 'cream', 36)
@@ -631,7 +626,7 @@ def bridge(t):
     for px in (x0, x1):
         for side in (-1, 1):
             box(posts, px - .14, side * hw - .14, 0, px + .14, side * hw + .14, 1.7, 'darkred')
-    for px in (x0 + .20, x1 + .35):
+    for px in (x0 - .10, x1 + .05):
         box(posts, px - .045, -hw - .045, 0, px + .045, -hw + .045, 4.65, 'darkwood')
 
 

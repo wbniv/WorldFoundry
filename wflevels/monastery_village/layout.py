@@ -68,7 +68,7 @@ PILLAR = [
     (21.0, -3.0, 24.0, -2.2, BASE, 6.0, 'rockdark'),
     (11.6, -1.4, 13.0, -0.6, 2.0, 17.2, 'rockdark'),
     (-3.0, 22.0, 25.0, 28.0, BASE, 12.0, 'rockdark'),         # a lower step behind the hall
-    (24.0, -2.5, 28.0, 5.0, BASE, 4.0, 'rockdark'),           # the east ledge: gatehouse, bridge head, water wheel
+    (24.0, -2.5, 27.0, 5.0, BASE, 4.0, 'rockdark'),           # the east ledge: gatehouse, bridge head; it ends at BRIDGE x0
 ]
 FAR = [
     (48.5, -9.0, 58.0, 8.0, BASE, 11.0, 'rock'),              # the far pinnacle
@@ -87,7 +87,7 @@ HOUSES_DEFAULT = 14
 BYRE_RAW = climb.BYRE_SITE          # the pack yak's shed, before the second big turn; always there
 # Grazing in place on the open hillside between the lane's runs, and the flag poles: their height is the ground's.
 HERD = [(x, y, round(ground(x, y), 3), heading, scale) for x, y, heading, scale in climb.HERD_SITES]
-FLAG_POLES = [(x, y, round(ground(x, y), 3), h) for x, y, h in ((-45.2, -20.6, 4.2), (-39.6, 8.0, 4.5), (-2.6, -22.8, 6.5))]
+FLAG_POLES = [(x, y, round(ground(x, y), 3), h) for x, y, h in ((-45.2, -20.6, 6.5), (-39.6, 8.0, 5.1), (-2.6, -22.8, 7.5))]
 
 
 def pip(poly, x, y):
@@ -337,10 +337,10 @@ def _pole(k):
 STRINGS = [  # x0, y0, z0, x1, y1, z1, sag
     (2.6, 12.6, 35.2, -2.6, -22.8, _pole(2), 2.4),         # tower to the pole at the first big turn
     (11.4, 12.6, 35.2, 53.0, -1.0, 14.0, 2.4),            # tower to the far pinnacle
-    (-0.3, 11.0, 24.6, -39.6, 8.0, _pole(1), 2.0),         # hall roof to the pole above the second big turn
-    (-39.6, 8.0, _pole(1), -45.2, -20.6, _pole(0), 1.6),    # from there down to the pole at the foot of the climb
+    (-0.3, 11.0, 24.6, -39.6, 8.0, _pole(1), 1.3),         # hall roof to the pole above the second big turn
+    (-45.2, -20.6, _pole(0), -2.6, -22.8, _pole(2), 1.2),   # over the lower village, foot of the climb to the first big turn
     (15.0, 11.0, 24.6, 23.5, 5.0, 21.6, .8),              # hall roof to the stable
-    (27.2, -0.3, 8.4, 45.35, -0.3, 8.6, 1.2),             # bridge-edge poles, clear of both portal roofs
+    (26.9, -0.3, 8.4, 45.05, -0.3, 8.6, 1.2),             # bridge-edge poles, clear of both portal roofs
     (0.0, 10.7, 23.0, 19.5, 10.7, 23.0, .6),              # bunting across the courtyard
 ]
 
@@ -599,9 +599,10 @@ def _line(i, j, sag, kind):
     return ends[0] + ends[1] + (sag, kind)
 
 
-# Washing and bunting: strings with the fin deformer, like the prayer flags, between houses that are near each other.
-LINE_HOUSES = [(HOUSE_INDEX[a], HOUSE_INDEX[b]) for a, b in (('H4', 'H21'), ('H3', 'H10'), ('H5', 'H12'))]
-LINES = [_line(i, j, .5, kind) for (i, j), kind in zip(LINE_HOUSES, ('cloth', 'pennant', 'pennant'))]
+# Washing and bunting between neighbouring houses 4-7 m apart, clear of the lane and the wheels, with the fin deformer like
+# the prayer flags.
+LINE_HOUSES = [(HOUSE_INDEX[a], HOUSE_INDEX[b]) for a, b in (('H7', 'H14'), ('H3', 'H11'), ('H12', 'H19'))]
+LINES = [_line(i, j, .5, kind) for (i, j), kind in zip(LINE_HOUSES, ('cloth', 'pennant', 'cloth'))]
 PENNANT_COLOURS = ('flagred', 'flagyellow', 'flagblue', 'flagwhite', 'flaggreen')
 FLAG_PITCH, FLAG_W, FLAG_H = .60, .52, .56
 FLAG_COLOURS = ('flagblue', 'flagwhite', 'flagred', 'flaggreen', 'flagyellow')

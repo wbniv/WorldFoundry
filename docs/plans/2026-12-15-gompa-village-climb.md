@@ -138,6 +138,18 @@ Changes from the placement plan, each found by a check:
 
     **PASS.** The checks now cast rays at the meshes the level draws, instead of at footprint boxes. The one failure, the About touch form, also failed before this work: the trimmed worktree has no built `libwf_attr_edit.a`.
 
+    Run again after the dial, bridge and flag fixes, now with no test skipped (the 25 skipped above needed tools this worktree had not built, and two of them failed once they ran; both faults are fixed, see step 7):
+
+    ```
+    3 failed, 140 passed in 233.30s (0:03:53)
+    $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_gompa_review.py tests/test_monastery_layout.py
+    34 passed in 55.59s
+    $ scripts/in-linux-container.sh python3 tests/verify_monastery_village_forth.py
+    5831 frames; worst position 0.930 mm, rotation 9.00e-05 rev, fin-deform 4.76e-05; 0 mismatches
+    ```
+
+    The three: the About touch form as before, and two in `test_gompa_review.py` that pinned the old washing lines, updated and passing in the second run.
+
 2. In the engine, a camera above and behind the gate sees no gap or hollow at the join.
 
     <a href="2026-12-15-gompa-village-climb/engine/gate-from-court.png"><img src="2026-12-15-gompa-village-climb/engine/gate-from-court.png" width="700" alt="The gate from above the court"></a>
@@ -172,22 +184,38 @@ Changes from the placement plan, each found by a check:
 
 7. cast1: presented frame rate over the whole Journey, before and after, same settings.
 
-    Not run yet.
+    Presented frames, one whole Journey (300 s after a 40 s warm-up), default settings, 2026‑12‑15 between 17:55 and 18:15, the same engine, each level alone in the app:
+
+    ```
+    | Set | runs | fps | p50 ms | p95 ms | p99 ms | worst ms | missed % | PSS MiB | GL mtrack MiB | thermal |
+    | ev-J-8995d1cdfc34 (layout 2) | 1 | 12.34 | 83.42 | 116.78 | 133.47 | 150.2 | 100.0 | 225.6 | 114.5 | 0 |
+    | ev-J-5ce530ad1839 (layout 3) | 1 | 11.99 | 83.42 | 116.78 | 133.47 | 200.2 | 100.0 | 189.7 | 110.0 | 0 |
+    ```
+
+    **FAIL against the 30 fps floor, before and after.** The layouts cost the same within 0.4 fps. On 2026‑12‑06 the level presented 29.7 fps in the Still view and 22.8 to 30.0 on the Journey ([summary](../investigations/2026-12-12-gompa-30-fps-and-snow-summary.md)), so either something since then slowed it or the dusk and snow of this run cost far more than that day's scene; not found yet. Layout 3 also put two images without mip levels on its largest surfaces (`flagstones`, `granite`). They have them now, with the walls, roofs and dial, and it did **not** raise the frame rate (J‑5fb9f9b3499f, one run):
+
+    ```
+    | ev-J-5fb9f9b3499f (layout 3, mips) | 1 | 11.05 | 83.42 | 116.78 | 150.15 | 350.4 | 99.9 | 204.7 | 121.2 | 0 |
+    ```
+
+    So texture sampling is not what holds it near 12 fps today. The mips stay because the dial and the stone read better from a distance; they cost about 11 MiB of GPU memory. Next: a `--frame-profile` run to split CPU from the rest, and the 2026‑12‑04 and 2026‑12‑12 builds on cast1 to find when it slowed.
+
+    **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
 
 ### Checklist
 
 - [x] Tests: see step 1
 - [x] Baseline failures noted: the two in `test_gompa_about.py` (files missing from the trimmed worktree)
 - [x] Generated files rebuilt: `climb.json`, the level; a second build was byte-identical
-- [ ] Seen on cast1
+- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; the fixed build is not installed yet)
 - [x] Evidence saved: [engine/](2026-12-15-gompa-village-climb/engine/)
-- [ ] Device settings restored
+- [x] Device restored: the full Clocks app with its menu is back (J‑36e77f32371c)
 - [x] Docs and level README
-- [ ] TODO
-- [ ] Commits
+- [x] TODO
+- [x] Commits
 - [ ] Worktree removed
 
-**Not verified:** frame rate and look on the TV.
+**Not verified:** the cause of the low frame rate; the dial, bridge and flag fixes on the TV.
 
 ## Files
 

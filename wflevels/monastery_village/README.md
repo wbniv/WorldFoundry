@@ -23,4 +23,6 @@ A cuckoo clock monastery above the clouds: a village strung along one climbing l
 
 **Snowfall** uses small randomly oriented, double-sided cards with a transparent Codex-generated flake sprite in the existing permanent texture page. The level retains its snowfall setting; the reduced smoke and snow geometry limits per-frame draw work when both effects overlap.
 
+**Textures with mip levels** are the ones named in `textile.flags` (`MIPMAP_TEXTURES`): drystone, earth, flagstones, both granites, the house and hall walls, the roofs and the dial. They share one 4096 × 4096 page. Add any new image that covers a large surface, or the Chromecast pays for it.
+
 **The prayer wheels**: 108 in 18 roofed runs on the right of the lane going up, two on the west approach, six at the hall front and six stacked pairs (128 in total). They can all be enabled or disabled together; villagers turn them as they pass, with 12 turning drums shared by both.

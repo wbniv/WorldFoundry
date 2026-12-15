@@ -1,5 +1,7 @@
 # Cloudgate Gompa: a layout that follows the concept, and paths that go somewhere
 
+> **Superseded 2026‑12‑15:** the terraces, lanes and stair described here were replaced by [layout 3: the village is the climb](2026-12-15-gompa-village-climb.md). The kora, stable, tunnel, bridge, show and walker tables still stand.
+
 **Status: built on PC, 2026‑12‑03; cast1 profile and packing still to do (phase E). Cost cut and stair wheels built 2026‑12‑04: see [Cost cut](#cost-cut).** Will passed the review round on dispatch; the decisions below are final. Layout 2 is in the level: phases B to D are done and the fourteen checks now run on the level's own `layout.py` (see [Built](#built) and [Verification](#verification)). The 3D mockup is in [the bundle](2026-12-03-gompa-layout-and-paths/layout-3d.html). Parent plan: [Cloudgate Gompa](2026-12-02-himalayan-monastery-cuckoo-village.md).
 
 Will, 2026‑12‑03, first round:

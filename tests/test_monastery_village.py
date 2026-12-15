@@ -110,12 +110,60 @@ def test_there_are_128_prayer_wheels():
     assert sum(w[5] == layout.CLIMB_RUN for w in layout.WHEELS) == 108
 
 
+def test_prayer_flags_hang_clear_of_the_hillside():
+    """A string ran from the upper turn down through the bulge of the hill (layout 3, 2026-12-15)."""
+    layout, flags = level_modules.load("monastery_village", "layout", "flags")
+    for strand in flags.strands():
+        for x, y, z in strand.vertices:
+            ground = layout.ground(x, y)
+            if ground is not None:
+                assert z - ground > (1.9 if strand.kind == "prayer" else 1.0), (strand.name, x, y, z, ground)
+
+
+def test_washing_lines_span_between_houses_and_keep_off_the_lane():
+    """Layout 3 first joined houses 35 cm apart, so the lines hung straight down."""
+    layout, climb = level_modules.load("monastery_village", "layout", "climb")
+    for x0, y0, _, x1, y1, *_ in layout.LINES:
+        assert 2.5 < math.hypot(x1 - x0, y1 - y0) < 8
+        for t in range(21):
+            p = (x0 + (x1 - x0) * t / 20, y0 + (y1 - y0) * t / 20)
+            for a, b in zip(climb.LANE, climb.LANE[1:]):
+                assert layout.seg_dist(p, a[:2], b[:2]) > 1.6, (x0, y0, p)
+
+
+def test_the_dial_has_no_discs_over_its_painted_numerals():
+    """Twelve dark discs from before the painted face sat on the digits (Will, 2026-12-15)."""
+    town = level_modules.load("monastery_village", "layout", "town")[1]
+    dial = town.build().models["Dial"][0]
+    assert "dark" not in dial.colors
+    assert "cream" in dial.colors
+
+
+def test_images_on_the_large_surfaces_have_mip_levels():
+    """A surface that changes image loses its mips silently; layout 3 did (Will, 2026-12-15)."""
+    flags = (ROOT / "wflevels/monastery_village/textile.flags").read_text()
+    named = re.search(r"^MIPMAP_TEXTURES=(.*)$", flags, re.M).group(1).split(",")
+    for key in ("drystone", "earth-grass", "flagstones", "granite-cliff", "granite-dark", "house-wall",
+                "hall-whitewash", "roof-top", "clock-face"):
+        assert f"gompa-{key}.tga" in named, key
+
+
 def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():
     layout = level_modules.load("monastery_village", "layout")
     east_ledge = next(r for r in layout.PILLAR if r[4] < 0 and r[5] == layout.BRIDGE['z'] and r[2] > layout.STABLE[2])
     far_ledge = layout.FAR[2]
     assert east_ledge[0] < layout.BRIDGE['x0'] <= east_ledge[2]
+    pole_w, pole_e = next((q[0], q[3]) for q in layout.STRINGS if abs(q[1] + .3) < .01 and q[0] > 26)
+    assert pole_w + .045 < east_ledge[2] and pole_e - .045 > far_ledge[0]   # the flag poles stand on the stone
     assert layout.BRIDGE['x1'] == far_ledge[0] and far_ledge[5] == layout.BRIDGE['z']
+    assert layout.BRIDGE['x0'] == east_ledge[2]              # the deck starts where the stone ends: the first planks were
+    town = level_modules.load("monastery_village", "town")   # sunk in a ledge 1 m too long (Will, 2026-12-15)
+    models = town.build().models
+    deck, at, _ = models['Bridge']
+    for x, y, z in deck.vertices:
+        p = (x + at[0], y + at[1], z + at[2])
+        assert not any(r[0] + .001 < p[0] < r[2] - .001 and r[1] < p[1] < r[3] and r[4] < p[2] < r[5]
+                       for r in layout.PILLAR + layout.FAR), p
     stage = len(layout.STRINGS) - 1                          # the bunting across the courtyard
     stage_flags = layout.STRINGS[stage]
     lowest_flag = min(stage_flags[2], stage_flags[5]) - stage_flags[6] - layout.FLAG_H

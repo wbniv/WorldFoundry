@@ -20,7 +20,7 @@ def test_house_counts_reveal_sites_across_the_village():
     for count in range(L.HOUSES_MAX + 1):
         assert len({house[0] for house in sites[:count]}) == count
     assert [(sites[i][0], sites[j][0]) for i, j in L.LINE_HOUSES] == [
-        ('H4', 'H21'), ('H3', 'H10'), ('H5', 'H12')]
+        ('H7', 'H14'), ('H3', 'H11'), ('H12', 'H19')]      # 4-7 m apart, off the lane
 
 
 def test_bridge_flag_strand_clears_both_portals_with_flutter_allowance():
@@ -44,7 +44,13 @@ def test_bridge_posts_are_in_a_separate_static_mesh():
 def test_village_pennants_share_the_printed_flag_texture():
     pennants = [s for s in flags.strands('printed') if s.kind == 'pennant']
     assert pennants and all(s.printed for s in pennants)
-    assert all(all(0 <= u <= 1 and 0 <= v <= 1 for u, v in s.uvs) for s in pennants)
+    for s in pennants:
+        assert all(0 <= v <= 1 for _, v in s.uvs)
+        for k in range(0, len(s.uvs), 3):
+            # u may pass 1 on a long string (cloth_strings.printed_u): the renderer drops its whole part per triangle,
+            # so a pennant must stay inside one design's column
+            us = [u * flags.DESIGNS for u, _ in s.uvs[k:k + 3]]
+            assert int(min(us)) == int(max(us)), (s.name, k, us)
 
 
 def test_snow_uses_the_original_small_crossed_flakes():
