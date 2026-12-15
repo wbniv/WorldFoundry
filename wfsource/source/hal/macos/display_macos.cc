@@ -22,6 +22,10 @@
 #include <gfx/authored_view.hp>
 #include <gfx/metal/metal_offscreen.h>
 #include <hal/macos/window_macos.h>
+#include <game/level_menu.h>
+#include <game/plant_ui.h>
+#include <game/runtime_property_ui.h>
+#include <game/ui_font.hp>
 
 #include <sys/time.h>
 #include <unistd.h>
@@ -84,6 +88,11 @@ ConvertTimeToScalar(const struct timeval& tv)
 // label presenter needs it since 1d90c3be).
 static Display* gActiveDisplay = nullptr;
 
+static void DrawLevelMenuRects(const PhonepadRect* rects, int count, int width, int height)
+{
+    RendererBackendGet().DrawOverlay(rects, count, width, height);
+}
+
 Display* Display::GetActive() { return gActiveDisplay; }
 
 //==============================================================================
@@ -129,6 +138,7 @@ Display::Display(int /*orderTableSize*/,
 
     RendererBackendGet().ResetModelView();
     RendererBackendGet().SetProjection(60.0f, projAspect, 1.0f, 1000.0f);
+    levelmenu::SetDrawer(&DrawLevelMenuRects);
 
     gActiveDisplay = this;
     ResetTime();
@@ -228,6 +238,17 @@ Display::RenderBegin()
 void
 Display::RenderEnd()
 {
+    if ((planted::state().active || wfprops::host().modal) && levelmenu::Drawer())
+    {
+        int w = 0, h = 0;
+        GetSurfaceSize(w, h);
+        std::vector<PhonepadRect> rects;
+        std::vector<bitmaptext::Quad> glyphs;
+        planted::buildUI(w, h, rects, &glyphs);
+        levelmenu::Drawer()(rects.data(), int(rects.size()), w, h);
+        wfui::DrawAboutArtwork(w, h);
+        wfui::Draw(glyphs, w, h);
+    }
     // Flush the batch into the live encoder FIRST, then close the frame —
     // EndFrame() is what issues the draw call, so committing before it would
     // present an empty target.
