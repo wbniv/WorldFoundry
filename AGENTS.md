@@ -9,6 +9,15 @@ with the shared `task md` renderer; keep executable IFF source examples as code.
 In plain-text mathematical notation, use `_` for subscripts and `^` for
 superscripts, as in TeX: `T_half` and `x^2`.
 
+# Physical device status
+
+Will's standing instruction (2026-12-15): physical devices can be controlled
+independently of an agent, so status reports are snapshots, not authoritative
+evidence of a device's present physical state or availability. Recheck current
+conditions and make an appropriate connection attempt when needed before drawing
+conclusions or asking Will to intervene. Respect ownership and reservations;
+for shared Chromecast devices, use the coordinator and its recovery policies.
+
 # Shared Chromecast testing
 
 In human-readable prose, tables and rendered job labels, write coordinator
