@@ -37,6 +37,8 @@ TYPEHEADER(Tide Harbour Settings,TideHarbourSettings)
 	TYPEENTRYINT32(Moon,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the current lunar phase at night")
 	TYPEENTRYINT32(Moon glow,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the moon halo at night")
 	TYPEENTRYINT32(Night preview,,0,1,0,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Preview the night sky while the clock and moon keep local time")
+	TYPEENTRYINT32(Temples,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the temples across the river")
+	TYPEENTRYINT32(Skyline,,0,1,0,"On|Off",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Show the distant Bangkok skyline")
 	PROPERTY_SHEET_FOOTER
 	@include global_settings.inc
 	@include about_settings.inc

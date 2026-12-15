@@ -332,7 +332,9 @@ def frame_words(ix: Dict[str, int]) -> List[str]:
           f"  th-opt-numerals th@ 0 = if 1 else 0 then {V['numerals_roman']} th!",
           f"  {sc('rise')} 1 = th-opt-panel th@ 0 = & if 1 else 0 then {V['arrow_up']} th!",
           f"  {sc('rise')} 1 = 0 = th-opt-panel th@ 0 = & if 1 else 0 then {V['arrow_dn']} th!",
-          f"  th-opt-panel th@ 0 = if 1 else 0 then {V['panel']} th! ;"]
+          f"  th-opt-panel th@ 0 = if 1 else 0 then {V['panel']} th!",
+          f"  th-opt-temples th@ 0 = if 1 else 0 then {V['temples']} th!",
+          f"  th-opt-skyline th@ 0 = if 1 else 0 then {V['skyline']} th! ;"]
     return L
 
 

@@ -294,7 +294,7 @@ import moon_phase as lunar
 
 # Visibility mailboxes (global cells the director writes; 1 shows the actor)
 VIS = {"sun": 700, "moon": 701, "birds": 702, "boats": 703, "gauge": 704, "numerals_thai": 705, "numerals_roman": 706,
-       "arrow_up": 707, "arrow_dn": 708, "panel": 709}
+       "arrow_up": 707, "arrow_dn": 708, "panel": 709, "temples": 979, "skyline": 980}
 KRATHONG_MAX = 70     # Will 2026-11-26: "cap the count at about 70" (cast1 at night: 24.58 FPS at 100, 30 FPS breaks near 75-80)
 VIS.update({f"krathong_{i}": 1100 + i for i in range(KRATHONG_MAX)})
 VIS.update({f"paper_lantern_{i}": 1200 + i for i in range(PAPER_LANTERN_MAX)})
@@ -307,9 +307,9 @@ SETTINGS_ACTOR = "TideHarbourSettings"
 FIELD_LABELS = {"drift": "Camera drift", "numerals": "Dial numerals", "gauge": "Gauge board", "life": "Boats and birds",
                 "panel": "River panel", "krathong_mode": "River krathongs", "krathong_count": "Krathong count",
                 "paper_lanterns": "Paper lanterns", "paper_count": "Paper lantern count", "paper_rate": "Paper lantern rate",
-                "moon": "Moon", "moon_glow": "Moon glow", "night_preview": "Night preview"}
+                "moon": "Moon", "moon_glow": "Moon glow", "night_preview": "Night preview", "temples": "Temples", "skyline": "Skyline"}
 OPTION_CELLS = {"drift": 690, "numerals": 691, "gauge": 692, "life": 693, "panel": 694, "krathong_mode": 695, "krathong_count": 696,
-                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699, "moon": 864, "moon_glow": 865, "night_preview": 872}
+                "paper_lanterns": 697, "paper_count": 698, "paper_rate": 699, "moon": 864, "moon_glow": 865, "night_preview": 872, "temples": 874, "skyline": 875}
 OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "drift": ("Slow", "Off"),
     "numerals": ("Roman", "Thai", "None"),     # Roman is the default (Will, 2026-11-21, reversing Q2)
@@ -324,6 +324,8 @@ OPTIONS = {   # name -> the values, default first (the cell holds the index)
     "moon": ("On", "Off"),
     "moon_glow": ("On", "Off"),
     "night_preview": ("Off", "On"),
+    "temples": ("On", "Off"),
+    "skyline": ("On", "Off"),
 }
 DEFAULT_OPTIONS = {k: 0 for k in OPTIONS}
 DEFAULT_OPTIONS["krathong_count"] = 30
@@ -537,7 +539,8 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
                VIS["boats"]: int(life), VIS["gauge"]: int(opt["gauge"] == 0),
                VIS["numerals_thai"]: int(opt["numerals"] == 1), VIS["numerals_roman"]: int(opt["numerals"] == 0),
                VIS["arrow_up"]: int(reading.rise and opt["panel"] == 0), VIS["arrow_dn"]: int(not reading.rise and opt["panel"] == 0),
-               VIS["panel"]: int(opt["panel"] == 0)}
+               VIS["panel"]: int(opt["panel"] == 0), VIS["temples"]: int(opt["temples"] == 0),
+               VIS["skyline"]: int(opt["skyline"] == 0)}
     phase = lunar.phase(day, int(sod // 3600), int(sod // 60) % 60, 0, utc_offset)
     index = lunar.phase_index(phase)
     visible.update({VIS[f"moon_{i:02}"]: int(moon_on and opt["moon"] == 0 and i == index and i != 0)

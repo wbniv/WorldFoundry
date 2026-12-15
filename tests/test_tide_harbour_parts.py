@@ -108,3 +108,20 @@ def test_the_gauge_reads_metres_true_to_scale():
     lo, hi = parts.gauge_board_mesh().bounds()
     assert abs(lo[2]) < 1e-9 and hi[2] >= tl.CONSTANTS["range_of_listed_extrema_m"][1] + 0.5
     assert tl.DECK_Z > tl.CONSTANTS["range_of_listed_extrema_m"][1] + 0.5
+
+
+def test_far_scenery_covers_board_and_drift_on_common_aspect_ratios():
+    """The side panel shifts the camera; both scenery layers extend past each visible edge."""
+    import math
+
+    for mesh, bank_y in ((parts.temples_mesh(), 82.0), (parts.skyline_mesh(), 104.0)):
+        lo, hi = mesh.bounds()
+        for panel in (0, 1):
+            for seconds in range(0, 86400, 10):
+                camera, look, _, _ = tl.camera_poses(seconds, {"panel": panel, "drift": 0})
+                yaw = math.atan2(look.x - camera.x, look.y - camera.y)
+                for aspect in (4 / 3, 16 / 9, 21 / 9):
+                    half_fov = math.atan(aspect * math.tan(math.radians(30)))
+                    for angle in (yaw - half_fov, yaw + half_fov):
+                        x = camera.x + (bank_y - camera.y) * math.tan(angle)
+                        assert lo[0] + 5 < x < hi[0] - 5, (mesh.name, panel, seconds, aspect, x)

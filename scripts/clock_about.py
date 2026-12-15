@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Name matches the level's settings label; versions change with authored scene revisions.
 CARDS = {
     "minute_machine": ("Minute Machine", "1.0.0", "docs/plans/2026-11-21-sixty-second-chain-reaction/machine.png"),
-    "tide_harbour": ("Tide Harbour", "1.0.0", "docs/plans/2026-11-21-tide-harbour-clock/harbour.png"),
+    "tide_harbour": ("Tide Harbour", "1.0.0", "docs/plans/2026-11-21-tide-harbour-clock/mahanakhon-concept.png"),
     "bamboo_tipper_pond": ("Bamboo Tipper and Pond", "1.0.0", "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png"),
     "triple_axis_tourbillon": ("Triple-axis Tourbillon", "1.0.0", "docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png"),
     "cuckoo_village": ("Cuckoo Village", "1.0.0", "docs/plans/2026-11-21-cuckoo-village/whole-village.png"),
