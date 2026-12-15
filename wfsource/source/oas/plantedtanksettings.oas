@@ -39,6 +39,7 @@ TYPEHEADER(Planted Tank Settings,PlantedTankSettings)
 	PROPERTY_SHEET_FOOTER
 
 	@include global_settings.inc
+	@include about_settings.inc
 TYPEFOOTER
 
 @*============================================================================

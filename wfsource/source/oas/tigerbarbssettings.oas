@@ -16,4 +16,5 @@ TYPEHEADER(Tiger Barbs Settings,TigerBarbsSettings)
     TYPEENTRYINT32(Population,,0,49,49,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How many tiger barbs swim with yours")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+    @include about_settings.inc
 TYPEFOOTER

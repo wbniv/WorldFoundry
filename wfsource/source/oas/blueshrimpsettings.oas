@@ -16,4 +16,5 @@ TYPEHEADER(Blue Shrimp Settings,BlueShrimpSettings)
     TYPEENTRYINT32(Population,,0,23,23,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"How many blue shrimp live in the tank besides yours")
     PROPERTY_SHEET_FOOTER
     @include global_settings.inc
+    @include about_settings.inc
 TYPEFOOTER
