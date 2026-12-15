@@ -167,8 +167,8 @@ catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/targe
 fields={f['key']:f['index'] for f in catalog['fields']};drift=fields['Camera drift']
 # The time is two dark shadows on the stone, so every look keeps the stone about as bright as in Local and changes its
 # colour, and the dim ones deepen the shadows.
-ambient=((.5,.5,.56),(.62,.46,.50),(.76,.78,.82),(.72,.42,.36),(.32,.42,.80))
-sun=((1.,.88,.70,40,90),(1.,.72,.56,40,45),(1.,1.,.95,60,90),(1.,.50,.20,40,135),(.20,.32,.62,50,90))
+ambient=((.5,.5,.56),(.62,.46,.50),(.76,.78,.82),(.72,.42,.36),(.62,.76,1.))
+sun=((1.,.88,.70,40,90),(1.,.72,.56,40,45),(1.,1.,.95,60,90),(1.,.50,.20,40,135),(.40,.56,.95,50,90))
 deeper=((1,1,1),(.4,.4,.4),(1,1,1),(.4,.4,.4),(.4,.4,.4))
 lines=[r'\ Moon Lantern: local time and approximate UTC lunar elongation.',
  ': ml-h INDEXOF_WALL_HOUR read-mailbox 12 mod 12 / INDEXOF_WALL_MINUTE read-mailbox 720 / + INDEXOF_WALL_SECOND read-mailbox 43200 / + ;',

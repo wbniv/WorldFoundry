@@ -34,10 +34,12 @@ flowchart LR
 
 **Fixed artwork was drawn unlit.** Most of these levels mark every material `wf_prelit`, so no light reaches it. The generators now leave only what shines (lamps, beams, glows, lit digits) unlit. In Local the level gets a white ambient light at full strength and no sun. A lit colour is the material's colour times the light, so that is the same picture as before, and the before-and-after captures check it.
 
-Four levels needed more than that:
+Some levels needed more than that:
 
 - **Moon Lantern and Lighthouse were lit already.** Local keeps their own two lights. The Moon Lantern's time is two dark shadows on dark stone, so its other looks keep the stone about as bright as Local and change its colour.
-- **Hour Tree mixed the two.** Only its trunk was lit. Local now shows a second copy of the trunk with that shading baked in, and the four looks light the first one. The level's room memory goes from 12 to 16 MB for it.
+- **Hour Tree mixed the two.** Only its trunk was lit. Local now shows a second copy of the trunk with that shading baked in, and the four looks light the first one. Day's light comes from the left, so that the trunk keeps its shape. The level's room memory goes from 12 to 16 MB for it.
+- **Corolla Gauge: the scale faced away from the light.** The front of its protractor was wound backwards, so the new lights missed it. It is turned round now, and Night's light comes from the viewer's side.
+- **Levels read by what the light falls on** (the pond's stones, the Hour Tree's leaves, the Lighthouse's rocks, the Mirror's ticks) get a brighter Night from `time_of_day.bright_night()` or their own table. See [Readable in every look](#readable-in-every-look).
 - **Globe: the lights are the reading.** They shade the day side of the Earth, so they change colour and never direction. The ring, its marks and its numbers are unlit and get their colour from the director.
 - **Lava lamp: everything is baked glow.** The engine lights no baked colours, so the wall's and the table's existing colour cells carry the change.
 
@@ -53,15 +55,15 @@ Four levels needed more than that:
 |---|---|---|---|---|
 | Tide Harbour | Golden sky, sun low behind the viewer, lanterns out | Blue sky, full daylight | Orange horizon, the sun's disc half down across the river, windows coming on, paper lanterns rising | Dark sky, moon, lit windows, lanterns and krathongs, as Night preview showed |
 | Train Loops | Rose light from the left | Bright, clear | Orange light from the right, station lights on | Dark blue, station lights on |
-| Bamboo Tipper and Pond | Pale rose garden | Full sun | Orange garden, lantern glowing | Moonlit garden, lantern glowing |
-| Moon Lantern | Rose metal and stone | Clear metal | Copper metal and stone, lantern glowing | Blue stone, dim metal, lantern glowing. The moon's phase and place are real |
+| Bamboo Tipper and Pond | Pale rose garden | Full sun | Orange garden, lantern glowing | Bright moonlit garden, lantern glowing |
+| Moon Lantern | Rose metal and stone | Clear metal | Copper metal and stone, lantern glowing | Blue stone, pale metal, lantern glowing. The moon's phase and place are real |
 | Metronome Forest | Rose brass | Bright brass | Copper brass, lamps on | Dark, lamps on |
 | Lighthouse | Rose tower, grey sea | White tower, blue sea | Orange tower, sea ring lit | Dark tower, sea ring lit, the beam brightest |
 | Anamorphic Shards | Rose digits | White light on the digits | Amber digits | Dim blue digits, still readable |
 | Hour Tree | Landscape in rose light | Landscape in full light | Landscape in orange light | The night backdrop |
 | Corolla Gauge | Soft rose light | Bright bench | Orange light from the right | Blue light |
 | Mirror and Haze | Rose metal | Bright metal | Copper metal, night ring on | Dark metal, night ring on. The beams always shine |
-| Globe in a 24‑hour Sun Ring | Rose ring | Bright ring | Amber ring | Dim blue ring. The sun and the Earth's day side are the clock's reading and never move |
+| Globe in a 24‑hour Sun Ring | Rose ring | Bright ring | Amber ring | Brown ring, blue numbers. The sun and the Earth's day side are the clock's reading and never move |
 | Lava lamp | Rose room | Bright room | Amber room | Dark room. The lamp glows in all of them |
 | Cuckoo, Dutch Cuckoo, Lantern Bridge, Cloudgate Gompa | The level's own 06:15 | Its noon | Its 18:06 | Its 23:00 |
 
@@ -73,6 +75,7 @@ Four levels needed more than that:
 2. ~~The levels in the brief's order, one commit each or in small groups. Each raises its About version.~~ `149dfabca`, `58cee1029`, `70a118d71`
 3. ~~The audit script: About for both packs, the camera choice and Time of day for Clocks only.~~ this plan's last commit
 4. ~~Merge `origin/2026-new-level`, then Cloudgate Gompa.~~ `1e4f4bad3`, `6c4f2b3f3`
+5. ~~Readable at Night, and the Hour Tree's trunk in Day.~~ [Readable in every look](#readable-in-every-look)
 
 ## Verification
 
@@ -122,10 +125,10 @@ Four levels needed more than that:
     metronome_forest 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
     metronome_forest 2208 Local: 0.079 from /build/before, 0.00% of pixels changed
     metronome_forest: PASS
-    lighthouse 1008 Local restored: 0.321 from the first Local frame, 0.36% of pixels
-    lighthouse 1008 Local: 0.219 from /build/before, 0.01% of pixels changed
-    lighthouse 2208 Local restored: 0.313 from the first Local frame, 0.32% of pixels
-    lighthouse 2208 Local: 0.220 from /build/before, 0.02% of pixels changed
+    lighthouse 1008 Local restored: 0.354 from the first Local frame, 0.53% of pixels
+    lighthouse 1008 Local: 0.214 from /build/before, 0.01% of pixels changed
+    lighthouse 2208 Local restored: 0.329 from the first Local frame, 0.43% of pixels
+    lighthouse 2208 Local: 0.222 from /build/before, 0.02% of pixels changed
     lighthouse: PASS
     mirror_haze 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
     mirror_haze 1008 Local: 0.016 from /build/before, 0.00% of pixels changed
@@ -138,14 +141,14 @@ Four levels needed more than that:
     anamorphic_shards 2208 Local: 0.024 from /build/before, 0.00% of pixels changed
     anamorphic_shards: PASS
     hour_tree 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
-    hour_tree 1008 Local: 0.254 from /build/before, 0.02% of pixels changed
+    hour_tree 1008 Local: 0.255 from /build/before, 0.02% of pixels changed
     hour_tree 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
     hour_tree 2208 Local: 0.124 from /build/before, 0.02% of pixels changed
     hour_tree: PASS
-    corolla_gauge 1008 Local restored: 0.291 from the first Local frame, 0.38% of pixels
-    corolla_gauge 1008 Local: 0.056 from /build/before, 0.04% of pixels changed
+    corolla_gauge 1008 Local restored: 0.290 from the first Local frame, 0.38% of pixels
+    corolla_gauge 1008 Local: 0.046 from /build/before, 0.00% of pixels changed
     corolla_gauge 2208 Local restored: 0.291 from the first Local frame, 0.38% of pixels
-    corolla_gauge 2208 Local: 0.056 from /build/before, 0.04% of pixels changed
+    corolla_gauge 2208 Local: 0.060 from /build/before, 0.07% of pixels changed
     corolla_gauge: PASS
     globe_sun_ring 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
     globe_sun_ring 1008 Local: 0.030 from /build/before, 0.00% of pixels changed
@@ -246,12 +249,59 @@ Four levels needed more than that:
 
     **Not run.** It comes after landing.
 
+### Readable in every look
+
+At Night the Corolla Gauge's label and scale were too dark to read, so every level was captured at 1920 x 1080 in all looks at 10:08:30. Metronome Forest was captured in Local and Night only. The seven levels changed for this (Bamboo, Moon Lantern, Lighthouse, Hour Tree, Corolla, Mirror and Haze, Globe) were also captured again at 22:08:30, and their figures in this plan and their sheets come from those runs. Corolla's are from 1280 x 720.
+
+How a reading is judged:
+
+1. The hands, digits or marks are looked at in full-size crops beside Local.
+2. [`check-clock-readings.py`](../../scripts/check-clock-readings.py) measures them. It splits a box that holds only marks and ground into the two, and takes the [WCAG contrast ratio](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) of their mean luminances. Hands and digits need 3:1, the marks around a bright hand 2:1. Where Local is itself lower, a look needs 90 % of Local.
+
+```
+$ python3 scripts/check-clock-readings.py build-docker/after
+tide_harbour          dial          local 14.0 dawn 14.0 day 14.0 dusk 13.3 night 14.0  ok
+tide_harbour          tide board    local  7.4 dawn  7.3 day  7.4 dusk  6.9 night  4.5  ok
+train_loops           station 00    local 10.3 dawn 12.3 day  8.7 dusk 13.7 night 15.2  ok
+bamboo_tipper_pond    stone         local  2.9 dawn  2.6 day  3.3 dusk  2.1 night  2.3  ok
+bamboo_tipper_pond    koi           local  5.4 dawn  4.3 day  5.5 dusk  3.0 night  4.2  ok
+bamboo_tipper_pond    lantern       local  5.8 dawn  8.1 day  5.1 dusk  6.5 night  5.7  ok
+cuckoo_village        dial          local  4.3 dawn  4.2 day  4.3 dusk  3.9 night  6.1  ok
+moon_lantern          hour hand     local  1.2 dawn  1.2 day  1.6 dusk  1.2 night  1.4  ok
+moon_lantern          minute hand   local  1.2 dawn  1.2 day  1.4 dusk  1.1 night  1.3  ok
+lighthouse            hour rock     local  3.1 dawn  2.1 day  4.6 dusk  2.2 night  2.4  ok
+lighthouse            beam          local  2.7 dawn  2.8 day  2.7 dusk  2.8 night  2.8  ok
+anamorphic_shards     near digits   local 11.6 dawn  7.2 day 13.8 dusk  5.7 night  3.4  ok
+anamorphic_shards     far digits    local 18.7 dawn 10.2 day 20.5 dusk  6.5 night  5.5  ok
+hour_tree             bead          local  4.5 dawn  3.4 day  4.9 dusk  3.7 night  3.8  ok
+hour_tree             leaf          local  3.4 dawn  3.3 day  6.0 dusk  3.2 night  3.5  ok
+corolla_gauge         hour label    local  8.8 dawn  6.3 day 11.1 dusk  4.9 night  3.6  ok
+corolla_gauge         minute scale  local  6.6 dawn  5.3 day  8.1 dusk  4.4 night  4.3  ok
+dutch_cuckoo_village  dial          local  7.6 dawn  7.4 day  7.6 dusk  5.3 night  2.9  LOW: night (limit 3.0)
+mirror_haze           right tick    local  8.7 dawn  3.9 day  6.7 dusk  2.3 night  2.5  ok
+mirror_haze           left tick     local  8.6 dawn  3.8 day  6.7 dusk  2.3 night  2.5  ok
+mirror_haze           minute hand   local  9.0 dawn  9.6 day  9.0 dusk 10.6 night 10.2  ok
+globe_sun_ring        number 06     local 11.8 dawn 10.0 day 14.6 dusk  6.1 night  4.7  ok
+globe_sun_ring        number 02     local 12.5 dawn 10.6 day 16.7 dusk  6.3 night  4.8  ok
+globe_sun_ring        number 12     local 14.9 dawn 12.4 day 19.3 dusk  7.3 night  5.7  ok
+lava_lamp             digits        local  3.2 dawn  3.2 day  3.2 dusk  3.2 night  3.2  ok
+monastery_village     dial          local  4.6 dawn  4.5 day  4.6 dusk  4.8 night  5.7  ok
+lantern_bridge        dial          local 15.2 dawn 14.0 day 15.2 dusk  8.0 night  3.7  ok
+```
+
+**PASS but for one.** What the figures do not say:
+
+- **Dutch Cuckoo Village, Night, 2.9:1.** Dark blue hands on a dimmed blue-grey face. They can be read, but this is the weakest dial. The same picture is what the level has always shown at 23:00, and Local must not change, so it stays.
+- **Moon Lantern, 1.1 to 1.6:1 in every look, Local included.** Its hands are shadows on dark stone by design. The shadows are thin at 10:08 in Local as well. The new Night is a little stronger than Local.
+- **Metronome Forest is judged by eye only,** because its beads swing. The lit green beads and the lamps stand out on the dark cases.
+
 ### Checklist
 
 - [x] **Steps recorded.** Steps 1 to 4 above.
 - [x] **Tests.** Each level's own tests, [`test_clock_time_of_day.py`](../../tests/test_clock_time_of_day.py) and [`test_audit_level_settings.py`](../../tests/test_audit_level_settings.py), in the `linux-test` container. Counts are under step 3.
 - [x] **Regression guard.** Two mistakes made and fixed on the way have guards: the capture tool fails when Local changes, and [`test_clock_dependencies.py`](../../tests/test_clock_dependencies.py) checks that a level's memory file triggers its rebuild.
 - [x] **Baseline failures.** None of these reads a file this plan changed: `test_settings_capabilities_catalog.py` (counts nine fields, there are ten), `test_global_level_settings.py` on `balconysettings.oas` (an Off/On radio button), and the type generator's own test on `fieldtypes` and `gold`. Three stale tests that were failing are repaired: two in `test_cuckoo_village_settings.py` and one in `test_tide_harbour_settings_type.py`. The other failures here are files a sparse checkout leaves out: the aquarium levels and some pictures.
+- [x] **Readable at Night.** Every level at 1920 x 1080, see [Readable in every look](#readable-in-every-look). One exception: the Dutch dial, 2.9:1 against 3:1.
 - [x] **Generated files fresh.** Types, directors, phone forms and level files were rebuilt together with `scripts/clocks-levels.sh update`. Rebuilt `.blend` files differ in size with no change in the picture.
 - [ ] **Real target.** The PC engine only. Step 5 is open.
 - [x] **Before and after evidence.** The sheets in [Results](#results), and the Local comparisons under step 1.
@@ -277,11 +327,11 @@ Four levels needed more than that:
 | Bamboo Tipper and Pond 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 15.47 | [sheet](2026-12-15-clocks-time-of-day-all-levels/bamboo_tipper_pond.png) |
 | Moon Lantern 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.52 | [sheet](2026-12-15-clocks-time-of-day-all-levels/moon_lantern.png) |
 | Metronome Forest 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 2.94 | [sheet](2026-12-15-clocks-time-of-day-all-levels/metronome_forest.png) |
-| Lighthouse 1.1.0 | 2026‑12‑15 | 0.01 % of pixels / 0.02 % | 2.25 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lighthouse.png) |
-| Mirror and Haze 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.02 | [sheet](2026-12-15-clocks-time-of-day-all-levels/mirror_haze.png) |
+| Lighthouse 1.1.0 | 2026‑12‑15 | 0.01 % of pixels / 0.02 % | 2.37 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lighthouse.png) |
+| Mirror and Haze 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.34 | [sheet](2026-12-15-clocks-time-of-day-all-levels/mirror_haze.png) |
 | Anamorphic Shards 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.23 | [sheet](2026-12-15-clocks-time-of-day-all-levels/anamorphic_shards.png) |
-| Hour Tree 1.1.0 | 2026‑12‑15 | 0.02 % of pixels / 0.02 % | 12.10 | [sheet](2026-12-15-clocks-time-of-day-all-levels/hour_tree.png) |
-| Corolla Gauge 1.1.0 | 2026‑12‑15 | 0.04 % of pixels / 0.04 % | 5.02 | [sheet](2026-12-15-clocks-time-of-day-all-levels/corolla_gauge.png) |
+| Hour Tree 1.1.0 | 2026‑12‑15 | 0.02 % of pixels / 0.02 % | 5.88 | [sheet](2026-12-15-clocks-time-of-day-all-levels/hour_tree.png) |
+| Corolla Gauge 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.07 % | 4.86 | [sheet](2026-12-15-clocks-time-of-day-all-levels/corolla_gauge.png) |
 | Globe in a 24‑hour Sun Ring 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.21 | [sheet](2026-12-15-clocks-time-of-day-all-levels/globe_sun_ring.png) |
 | Lava lamp 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 9.54 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lava_lamp.png) |
 | Cuckoo Village 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 12.28 | [sheet](2026-12-15-clocks-time-of-day-all-levels/cuckoo_village.png) |

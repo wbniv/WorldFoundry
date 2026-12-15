@@ -38,6 +38,15 @@ FACE_COLOR = 3037                                       # an actor's first mater
 AMBIENT = ((1, 1, 1), (.80, .58, .60), (.86, .88, .92), (.62, .36, .34), (.22, .29, .50))
 SUN = ((0, 0, 0, 45, 90), (.38, .24, .14, 20, 45), (.50, .48, .40, 60, 90), (.62, .28, .05, 15, 135), (.10, .15, .28, 50, 90))
 
+# Night for a level whose reading is drawn by the light (stones, leaves, ticks) rather than by lamps or lit digits: a
+# brighter moon, so that the reading keeps a contrast of about 3:1. Every look has to be readable.
+BRIGHT_NIGHT = ((.38, .46, .74), (.30, .38, .54, 45, 90))
+
+
+def bright_night(ambient: tuple = AMBIENT, sun: tuple = SUN) -> tuple[tuple, tuple]:
+    """The two light tables with BRIGHT_NIGHT in place of their Night."""
+    return (*ambient[:NIGHT], BRIGHT_NIGHT[0]), (*sun[:NIGHT], BRIGHT_NIGHT[1])
+
 
 def authored(ambient: tuple, sun: tuple) -> tuple[tuple, tuple]:
     """(ambient looks, sun looks) for a level whose artwork is already lit: its own two lights in Local."""

@@ -131,7 +131,7 @@ lines=[r'\ Mirror and Haze: wall-clock hands with sub-second seconds motion.',
  ': mh-m INDEXOF_WALL_MINUTE read-mailbox mh-s + 60 / ;',
  ': mh-h INDEXOF_WALL_HOUR read-mailbox 12 mod mh-m + 12 / ;',
  *tod.choice_word('mh',idx['MirrorHazeSettings'],fields[tod.FIELD]),*tod.dark_word('mh'),
- *tod.light_words('mh',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN}),
+ *tod.light_words('mh',dict(zip((idx['Ambient'],idx['Sun']),tod.bright_night()))),
  ': mh-tick mh-sub mh-lights mh-dark 780 write-mailbox',
  f' {idx["MirrorHazeSettings"]} {haze} property@ if 0 <> else drop 1 then 840 write-mailbox',
  f' 840 read-mailbox INDEXOF_X_POS {idx["HazeProbe"]} write-actor-mailbox']

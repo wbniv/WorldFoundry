@@ -549,7 +549,10 @@ TYPEFOOTER
 - **The first choice is the default, and its value is 0.** The checkboxes and sliders state their own default.
 - **Time of day must change something you can see**, and only the look. Use it instead of a one-off preview setting. Take its words from [`clock_common/time_of_day.py`](../wflevels/clock_common/time_of_day.py): light colours, lamps, tints for unlit parts, or another moment for a sky that follows the hour. [The plan](plans/2026-12-15-clocks-time-of-day-all-levels.md) says which level uses which.
 - **Local must look exactly as the level does without the setting.** Capture it before and after with [`scripts/capture-clock-looks.py`](../scripts/capture-clock-looks.py), which also changes the value live and checks that Local comes back.
-- **A light reaches only materials without `wf_prelit`.** In a level drawn unlit, light everything but what shines, with a white ambient light in Local.
+- **The clock must be readable in every choice, Night above all.** Capture at 1920x1080 (`--size`) and measure with [`scripts/check-clock-readings.py`](../scripts/check-clock-readings.py): hands and digits need a contrast of 3:1, hour marks around a bright hand 2:1. Use `time_of_day.bright_night()` when the reading has no light of its own. Then look at the pictures.
+- **A light reaches only materials without `wf_prelit`, and only faces whose normal points towards the viewer,** even when the material is double-sided.
+- **Light an unlit level from the side in Day,** or curved shapes such as a trunk turn flat.
+- **In a level drawn unlit, light everything but what shines,** with a white ambient light in Local.
 - **If the holder's C++ reads a field** (`_oadData`, as `CorollaGaugeSettings` reads Palette), put new includes after that field. An include before it moves the field, and an engine built earlier then reads the wrong one.
 - **Adding an include above existing fields moves their ids.** Regenerate the `.oad`, the director and the phone asset, and rebuild the level.
 
