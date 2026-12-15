@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "native_scenarios": 3,
+  "scenarios": [
+    "labels-equipment-oblique",
+    "labels-controls-oblique",
+    "labels-head-pointer"
+  ],
+  "engine_sha256": "d1d71fc99fcf0b43a9e7b0a9ae842f6cd1a128adaa9dd48a5eb88ce68a7afb98",
+  "level_sha256": "8341145ad04803000b087d27c5297cdf6d51a5ba2a6da5936970ad700200f8b7",
+  "settings_form_apply": "unverified; direct numbered and continuous zoom/orbit/cutaway controls are verified",
+  "units_per_metre": 100,
+  "geometry_and_script": {
+    "passed": true,
+    "geometry_passed": true,
+    "parts": 171,
+    "units_per_metre": 100,
+    "selected_panel": "Invictus SRF-ME-60",
+    "angle_degrees": 4.4,
+    "maximum_pv_depth_mm": 92.8374,
+    "checks": [
+      "opening and carrier pitch",
+      "six independent screen and insert positions",
+      "selected 60W only",
+      "installed depth bounds for every physical part",
+      "minimum exported polygon area",
+      "actual PV projected geometry",
+      "independent visibility and removal",
+      "all nine settings consumed",
+      "resolved actor references",
+      "standalone built",
+      "matching 10 mm rain/PV bearing faces",
+      "two head retainers per insert",
+      "8 mm lift / 6 mm lip / 2 mm remaining clearances",
+      "screen head gap and toe-pivot sweep",
+      "coplanar label boards do not overlap",
+      "no exposed coplanar shaft/handle faces"
+    ],
+    "script_vm": "actual exported script: settings, edge controls, zoom bounds/reset, timed orbit, cutaways, ordered insert/screen removal/return and stability passed"
+  },
+  "scope": "Current flicker fix: three native oblique/close views, twelve successive review frames, nonoverlapping text and shaft/handle geometry, bounded part-key projection. Earlier removal and full runtime evidence retains its original build hashes."
+}

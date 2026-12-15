@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850">
+<rect width="1000" height="850" fill="white"/>
+<text x="30" y="32" font-family="sans-serif" font-size="24" fill="#213746">COMMON RAIN / FUTURE SOLAR INTERFACE · P = PROPOSED</text>
+<text x="30" y="61" font-family="sans-serif" font-size="17" fill="#213746">Both sections: 4 drawing units = 1 mm. Dashed blue = lifted 8 mm. Not released shop cuts.</text>
+<text x="40" y="85" font-family="sans-serif" font-size="23" fill="#213746">HEAD · common cap and two fixed retainers</text>
+<path d="M 40 118 V 438" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 140 118 V 438" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 160 118 V 438" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 200 118 V 438" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 440 118 V 438" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<text x="40" y="463" font-family="sans-serif" font-size="16" fill="#213746">Y0 exterior  →  Y100 balcony side</text>
+<rect x="40" y="118" width="400" height="12" fill="#dce3e8" stroke="#45535d" stroke-width="1"/>
+<rect x="40" y="130" width="12" height="88" fill="#dce3e8" stroke="#45535d" stroke-width="1"/>
+<rect x="428" y="130" width="12" height="88" fill="#dce3e8" stroke="#45535d" stroke-width="1"/>
+<rect x="160" y="258" width="40" height="100" fill="#c5a476" stroke="#45535d" stroke-width="1"/>
+<rect x="160" y="226" width="40" height="100" fill="none" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="208" y="258" width="8" height="52" fill="#a8956b" stroke="#45535d" stroke-width="1"/>
+<rect x="236" y="258" width="8" height="52" fill="#a8956b" stroke="#45535d" stroke-width="1"/>
+<rect x="208" y="226" width="8" height="52" fill="none" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="236" y="226" width="8" height="52" fill="none" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="232" y="130" width="12" height="88" fill="#95a4af" stroke="#45535d" stroke-width="1"/>
+<rect x="192" y="130" width="64" height="12" fill="#95a4af" stroke="#45535d" stroke-width="1"/>
+<rect x="220" y="146" width="8" height="152" fill="#c26c32" stroke="#45535d" stroke-width="1"/>
+<rect x="216" y="146" width="4" height="152" fill="#263d37" stroke="#45535d" stroke-width="1"/>
+<rect x="228" y="146" width="8" height="152" fill="#263d37" stroke="#45535d" stroke-width="1"/>
+<rect x="244" y="158" width="12" height="40" fill="#c26c32" stroke="#45535d" stroke-width="1"/>
+<path d="M 272 258 V 218 M 267 258 h 10 M 267 218 h 10" fill="none" stroke="#0057b8" stroke-width="1.5"/>
+<text x="281" y="244.0" font-family="sans-serif" font-size="17" fill="#0057b8">10 head gap</text>
+<path d="M 372 226 V 218 M 367 226 h 10 M 367 218 h 10" fill="none" stroke="#0057b8" stroke-width="1.5"/>
+<text x="381" y="228.0" font-family="sans-serif" font-size="17" fill="#0057b8">2 clear</text>
+<text x="480" y="139" font-family="sans-serif" font-size="18" fill="#213746">A  Two quarter-turn cams: pivot Z1095</text>
+<text x="480" y="174" font-family="sans-serif" font-size="18" fill="#213746">B  Fixed base / cleat at Z1085–1107</text>
+<text x="480" y="209" font-family="sans-serif" font-size="18" fill="#213746">C  Receiver jaws on removable edge cap</text>
+<text x="480" y="244" font-family="sans-serif" font-size="18" fill="#213746">Slot 5 = cam 2 + compressed pads 1 / 2</text>
+<text x="480" y="279" font-family="sans-serif" font-size="18" fill="#213746">Released cam lowest Z1086 &gt; lifted top 1083</text>
+<text x="480" y="314" font-family="sans-serif" font-size="18" fill="#213746">Access below head; positive closed lock required</text>
+<text x="40" y="495" font-family="sans-serif" font-size="23" fill="#213746">SILL · shoe, pads and retaining lip</text>
+<path d="M 40 528 V 748" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 140 528 V 748" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 160 528 V 748" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 200 528 V 748" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<path d="M 440 528 V 748" stroke="#d5dee4" stroke-dasharray="3 4"/>
+<text x="40" y="773" font-family="sans-serif" font-size="16" fill="#213746">Y0 exterior  →  Y100 balcony side</text>
+<rect x="40" y="728" width="96" height="12" fill="#dce3e8" stroke="#45535d" stroke-width="1"/>
+<rect x="148" y="728" width="84" height="12" fill="#dce3e8" stroke="#45535d" stroke-width="1"/>
+<rect x="428" y="728" width="12" height="20" fill="#dce3e8" stroke="#45535d" stroke-width="1"/>
+<rect x="148" y="716" width="84" height="12" fill="#95a4af" stroke="#45535d" stroke-width="1"/>
+<rect x="148" y="688" width="8" height="28" fill="#95a4af" stroke="#45535d" stroke-width="1"/>
+<rect x="156" y="692" width="64" height="24" fill="#a8956b" stroke="#45535d" stroke-width="1"/>
+<rect x="208" y="664" width="12" height="28" fill="#a8956b" stroke="#45535d" stroke-width="1"/>
+<rect x="156" y="688" width="52" height="4" fill="#263d37" stroke="#45535d" stroke-width="1"/>
+<rect x="156" y="664" width="4" height="24" fill="#263d37" stroke="#45535d" stroke-width="1"/>
+<rect x="200" y="664" width="8" height="24" fill="#263d37" stroke="#45535d" stroke-width="1"/>
+<rect x="160" y="588" width="40" height="100" fill="#c5a476" stroke="#45535d" stroke-width="1"/>
+<rect x="160" y="556" width="40" height="100" fill="none" stroke="#0057b8" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="168" y="528" width="24" height="140" fill="#d8c8a7" stroke="#45535d" stroke-width="1"/>
+<path d="M 268 688 V 664 M 263 688 h 10 M 263 664 h 10" fill="none" stroke="#0057b8" stroke-width="1.5"/>
+<text x="277" y="682.0" font-family="sans-serif" font-size="17" fill="#0057b8">6 capture</text>
+<path d="M 368 664 V 656 M 363 664 h 10 M 363 656 h 10" fill="none" stroke="#0057b8" stroke-width="1.5"/>
+<text x="377" y="666.0" font-family="sans-serif" font-size="17" fill="#0057b8">2 clear</text>
+<text x="480" y="551" font-family="sans-serif" font-size="18" fill="#213746">D  Padded lower bearing: datum Z35</text>
+<text x="480" y="586" font-family="sans-serif" font-size="18" fill="#213746">E  Lip top Z41: lift foot to Z43</text>
+<text x="480" y="621" font-family="sans-serif" font-size="18" fill="#213746">10 mm cap + 1 / 2 mm compressed pads</text>
+<text x="480" y="656" font-family="sans-serif" font-size="18" fill="#213746">inside a 13 mm receiver pocket</text>
+<text x="480" y="691" font-family="sans-serif" font-size="18" fill="#213746">The same feet/seats accept the future solar rim</text>
+<text x="30" y="815" font-family="sans-serif" font-size="16" fill="#213746">Sections project hardware at its fixing stations. Screen service locks are separate; see native screen view.</text>
+<text x="30" y="838" font-family="sans-serif" font-size="16" fill="#213746">Material, loading, thermal allowance, drainage and actual profiles require installer/supplier details.</text>
+</svg>

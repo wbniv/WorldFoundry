@@ -208,7 +208,7 @@ For proportions only, 25 mm perimeter faces and 20 mm carrier edges produce appr
 
 All physical views use consistent world-unit geometry and declare their print scales for A4 at 100%: whole opening 1:20, enlarged carrier/front fixing view 1:12.5, top depth-envelope section 1:5, orthographic 3D parts 1:20, cassette front/rear 1:10 and cassette edge section 1:1 and inward-tilt side sections 1:12.5. Display zoom changes apparent size, not the labelled proportions. Parts in the exploded 3D view keep the same scale; the explicitly labelled 750 mm display displacement is not an assembled clearance. The detailed cassette proposal adds a 2 mm backing and 15 × 15 × 1.5 mm ribs; their suitability remains unproved. PV thickness, hardware shapes and exact mesh groove position are unconfirmed: face planes or location marks are used for these. Electrical diagrams describe connectivity rather than equipment footprints.
 
-The dimensioned elevation distinguishes the measured 2680 × 1110 mm opening, illustrative 438.3 × 1060 mm carrier envelope, illustrative 398.3 × 1020 mm visible clear face, and seller-listed 330 × 810 mm solar module. With the drawn module low in the carrier, the illustrative gaps are 190 mm above, 20 mm below and about 34.2 mm each side. The 25 mm perimeter face and 20 mm carrier edges are assumptions; the 45 mm frame depth is a separate front-to-back dimension. Visible clear-face sizes are not plate-rebate or cutting sizes.
+The dimensioned elevation distinguishes the measured 2680 × 1110 mm opening, illustrative 438.3 × 1058 mm carrier envelope, illustrative 398.3 × 1018 mm visible clear face, and selected 350 × 885 mm solar module. With the drawn module low in the carrier, the illustrative gaps are 113 mm above, 20 mm below and about 24.2 mm each side. The 25 mm perimeter face and 20 mm carrier edges are assumptions; the 45 mm frame depth is a separate front-to-back dimension. Visible clear-face sizes are not plate-rebate or cutting sizes.
 
 ![Six carriers with the proposed narrow panels](2026-11-09-condo-639-balcony-screen-frame/six-solar-layout.svg)
 
@@ -223,6 +223,51 @@ Use captive positive head catches and lower shoes on the independent insert row 
 Current access uses independent screen and insert rows as detailed above. Remove screens separately for the preferred solar mode; replace rain inserts with angled cassettes at the same inner seats. Return screens and flat rain inserts when desired. Routine swaps require no perimeter refabrication or removal of neighbouring inserts. Store unused components inside.
 
 ![Current independent insert and tilted-tray 3D view](2026-11-29-balcony-window-level/shared-insert-solar-3d.svg)
+
+## Current shared mounting specification
+
+**Proposed quotation basis, not released shop cuts.** Rain inserts and future angled solar cassettes use the same independently retained head/sill interface. Outer screen carriers retain their own locks and magnetic neighbour joints. No fixing loads the pet mesh. All fitted parts remain inside Y0–100 mm, measured inward from the exterior wall face. The opening is measured; dimensions marked **P** below are design targets for the actual shop sections to accommodate or revise together.
+
+### Common interface dimensions and parts
+
+| Interface / part | Proposed target, mm | Purpose / installer return |
+|---|---|---|
+| Opening / six pitches | Measured 2680 × 1110; P pitch 438.333… | Verify perimeter face/profile before deriving cuts |
+| Removable insert envelope | P 418.333… × 1040; bottom Z35, top Z1075 | Same overall bearing/head datums for rain and future solar rim |
+| Common edge cap / foot | P Y30–40: **10 finished depth**; top/bottom cap height 25 | Adjustable retainers and padded shoes contact the cap, not hollow sheet skins or active PV |
+| Lower receivers | Two per insert; P centres X47.5 and X390.833… from its left edge | Bearing/shoe spacers establish Z35; fix shoes into structural sill/perimeter |
+| Bearing and retaining lip | P bearing Z35; lip top Z41: **6 capture** | Positive inward restraint; load rating and final fastener/profile details from shop |
+| Shoe pocket and pads | P Y29–42: 13 clear; 1 outward pad + 10 cap + 2 inward pad | Closed-cell outdoor EPDM at proposed compressed thickness; actual free/compressed specification from supplier |
+| Lift and head clearance | **P lift 8**; available 10; remaining **2** | Lip clearance: 35 + 8 − 41 = 2. Head clearance: 1085 − (1075 + 8) = 2 |
+| Head service section | P top web Z1107–1110; outer/inner legs Z1085–1107; lowest fixed hardware Z1085 | Open underside gives access to the mechanisms. No fixed downstand crosses the screen withdrawal path below Z1085 |
+| Head retainers | **Two per insert**, P centres X70 and X368.333…; pivot Z1095, normal-to-window axis | Captive quarter-turn tab enters a receiver attached to the cap; positive closed-position detent/lock required |
+| Head receiver / cam | P receiver slot Y44–49; cam Y45–47; resilient pads 1 + 2 | Two-sided receiver captures pressure and suction. Open cam lowest Z1086 clears the raised receiver top Z1083 |
+| Retainer base and fixings | P fixed base Z1085–1107, mounted into structural head backing | Return rated model, grip, mounting footprint, fixing size/engagement and backing detail; no assumed self-tapper pull-out strength |
+
+**Rain construction:** proposed slim aluminium top/bottom channels with 1.5 mm walls, 10 mm outer depth and 25 mm engagement height, linked by narrow side ties so the sheet and edge caps lift as one assembly. A 6 mm sheet sits at Y32–38 with proposed 0.5 mm resilient liners inside the cap walls. The model's 1030 mm sheet height leaves 3 mm end space at each end of the cap cavity. These are proposed clearances, not manufacturer-verified thermal allowances or an order-to-cut list. Confirm sheet tolerance, expansion, cap grip, side seals and corners with the selected material/profile. Mechanically capture the sheet; adhesive alone does not retain the assembly against gusts.
+
+**Future solar construction:** its rigid rim and edge adapters present the same 10 mm bearing/contact depth and the same 418.333… × 1040 outer mounting envelope. The internally angled tray, fillers, module support and cable route remain solar-specific parts. Retain the proposed Invictus 350 × 885 × 2 mm module at 4.4°, conditional on the 20 mm complete support envelope. Obtain the module supplier's approved fastening/bonding, ventilation and rear-connection dimensions; do not drill the laminate. Common window seats are not an approval of the tray or its wind capacity.
+
+**Head and sill service profiles:** the proposed open head channel leaves underside access to the upper cams. The sill has separate screen and insert bearing decks, with an inward service bay for the lower screen-lock thumb turns. Their cams rotate below Z25 before screen withdrawal; the lower hand turns are at Y51–55. Both screen and infill release hardware stays attached to the fixed perimeter. Return actual extrusions, backing and accessible fixing details; the illustrated profiles establish space and movement requirements rather than stock-section availability.
+
+**Drainage:** provide outward sill weeps without draining into the inward service bay. Close hollow-sheet flutes with compatible manufacturer-specified end treatments; allow cap drainage and thermal movement without trapping water. Return the drainage route and seals with the shop section.
+
+**Materials and attachment requirements:** use compatible outdoor aluminium profiles for edge caps and shoes, weather-resistant EPDM pads/seals, corrosion-resistant captive hardware and compatible fixing isolation. The current shoe representation combines a 3 mm formed member with a spacer to reach the bearing datum; the shop may propose a stock section with the same retained geometry. Retainer tabs, lower shoes and the perimeter carry the insert's pressure/suction loads; magnets only couple adjacent screen edges. Return the actual profile/gauge, anchor substrate, corner joints, backing/fixing detail and relevant supported loads in the revised quote. No wind rating is inferred from this geometric fit check.
+
+![Common mounting sections, drawn at one uniform scale](2026-11-09-condo-639-balcony-screen-frame/shared-mounting-sections.svg)
+
+### Removal and return sequence
+
+**Rain / solar:** support the insert by its edge frame; release both captive head retainers; lift it **8 mm** to clear the **6 mm** lower lips; bring it inward while keeping the feet raised. Return in reverse: align the feet above the shoes, move back to the seating plane, lower onto the pads, then close both retainers. The head/sill supports stay fixed. The 2 mm residual clearances are nominal geometry margins, not an allowance for arbitrary profile substitutions.
+
+**Solar prerequisite:** open the PV isolator and disconnect the unloaded branch before releasing the cassette. Illuminated PV remains live upstream of isolation. Keep connectors supported/strain-relieved and clear of the lift path. This is independent of battery-fed lighting. **Screens:** first remove the inner rain/solar insert. Release all four separate screen locks (two upper, two lower), tilt the top 150 mm inward about the inner lower corner, then lift 18 mm and withdraw with the pet mesh still fitted; rain/solar catches do not retain the screen. The proposed screen carrier is 1058 mm high with a 2 mm head gap; its 18 mm lift happens only after its top is clear of the head, and clears the inner shoe lips by 2 mm. Return while tilted, lower, then rotate upright and lock.
+
+The native level's **5** key advances: fitted/locked → release → lift → inward withdrawal → return/reseat → fitted/locked. Movement is ordered: withdrawal waits until the lift clears the lip, and return reaches the seating plane before lowering. **4** is a separate exploded illustration; it does not represent an installed position or the routine removal path. Keyed on-part labels and camera-facing legends identify the catch, pivot, cap, lower bearing, retaining lip, magnets and PV/support edge.
+
+**Revised quote:** include the fixed perimeter, six independently retained screen carriers with the installer's existing plastic pet mesh, six sets of rain edge adapters, twelve insert head retainers, twelve padded lower receivers, twenty-four screen locks with their bases, joint seals, drainage and all agreed fixings in the revised base scope. State rain-sheet cutting/supply responsibility and whether installation is included. The earlier window price is ฿15,000 <small>≈$429</small>, subject to revision; awning removal remains ฿1,500 <small>≈$43</small>. Future filled solar rims/trays and PV/electronics remain separate additions; reusing the seats does not make those parts free. No assumed mounting surcharge is added.
+
+- [x] Proposed rain and solar interface datums and lift clearances agree in the level and scaled sections.
+- [ ] Installer returns actual profile sections, retained hardware/fixing details, final cuts/thermal clearances, supported loads and one itemized revised quote.
 
 ## Earlier carrier-mounted cassette · reference dimensions only
 
@@ -552,7 +597,7 @@ The previously recorded eight-module discounted checkout would make the four-car
 
 ### Validated panel-size comparison
 
-Catalogue/datasheet existence and nominal geometric fit checked 29 November 2026. A fitting outline is not approval of the complete mounting, connector clearance or wind/rain assembly. The usable face remains approximately **398.33 W × 1020 H mm**, pending installer measurement. Only an actual documented fitting product earns an upgrade column; 80/90/100 W custom targets are not established products for this opening.
+Catalogue/datasheet existence and nominal geometric fit checked 29 November 2026. A fitting outline is not approval of the complete mounting, connector clearance or wind/rain assembly. The usable face remains approximately **398.33 W × 1018 H mm**, pending installer measurement. Only an actual documented fitting product earns an upgrade column; 80/90/100 W custom targets are not established products for this opening.
 
 | Comparison | Current narrow retail reference | Documented fitting upgrade |
 |---|---|---|

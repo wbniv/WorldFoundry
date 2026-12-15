@@ -13,11 +13,11 @@ b=text(30,35,'Front elevation · six independent mesh carriers','title')+text(30
 b+=rect(ox,oz,2680*k,1110*k,'#687985')+rect(ox+25*k,oz+25*k,2630*k,1060*k,'#f4f7fa')
 for i in range(6):
  x=ox+(25+i*2630/6)*k
- b+=rect(x,oz+25*k,2630/6*k,1060*k,'#a2adb4')+rect(x+20*k,oz+45*k,(2630/6-40)*k,1020*k,'#e0ebe7')
+ b+=rect(x,oz+25*k,2630/6*k,1058*k,'#a2adb4')+rect(x+20*k,oz+45*k,(2630/6-40)*k,1018*k,'#e0ebe7')
  b+=text(x+45,oz+165,f'C{i+1}')
 b+=line(ox,91,ox+2680*k,91)+text(365,85,'2680 opening width')
 b+=line(ox+2680*k+22,oz,ox+2680*k+22,oz+1110*k)+text(30,461,'Opening height 1110 · perimeter face 25 assumed · carrier edges 20 assumed')
-b+=text(30,486,'Each carrier: 438.33 W × 1060 H · clear face: 398.33 W × 1020 H (provisional)')
+b+=text(30,486,'Each carrier: 438.33 W × 1058 H · clear face: 398.33 W × 1018 H (provisional)')
 b+=text(30,511,'Side magnets join C1 ↔ C2 ↔ C3 ↔ C4 ↔ C5 ↔ C6; perimeter retention is mechanical.')
 b+=line(65,544,65+500*k,544)+text(65,566,'500 mm scale bar')
 svg('front-elevation.svg',920,590,b)
@@ -26,14 +26,14 @@ def iso(x,y,z):return (155+.22*(x-y)*math.sqrt(3)/2,395+.22*(x+y)/2-.22*z)
 def poly(points,c):return '<polygon points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in points)+f'" fill="{c}" fill-opacity=".74" class="part"/>'
 def plane(dx,dy,dz,w,h,c):return poly([iso(dx,dy,dz),iso(dx+w,dy,dz),iso(dx+w,dy,dz+h),iso(dx,dy,dz+h)],c)
 b=text(25,32,'Exploded 3D · one carrier and alternative inserts','title')+text(25,57,'Isometric projection; equal scale on X/Y/Z. Exploded offsets are display spacing, not installed depth.')
-b+=plane(0,0,0,438.333,1060,'#758795')+plane(20,-200,20,398.333,1020,'#bad9c7')+plane(10,-400,10,418.333,1040,'#dcc48b')
-b+=plane(10,-650,10,418.333,1040,'#a9b6c2')+plane(54.1665,-670,40,330,810,'#314e77')
+b+=plane(0,0,0,438.333,1058,'#758795')+plane(20,-200,20,398.333,1018,'#bad9c7')+plane(10,-400,10,418.333,1040,'#dcc48b')
+b+=plane(10,-650,10,418.333,1040,'#a9b6c2')+plane(44.1665,-670,30,350,885,'#314e77')
 for x in [35,403]:
  px,py=iso(x,-430,500);b+=f'<circle cx="{px}" cy="{py}" r="5" fill="#aa4d36"/>'
-b+=text(500,111,'A  Rigid carrier: 438.33 × 1060')+text(500,138,'B  Fixed plastic pet mesh, outside')+text(500,165,'C  Rain sheet, inside mesh')+text(500,192,'D  Optional supported solar cassette')
+b+=text(500,111,'A  Rigid carrier: 438.33 × 1058')+text(500,138,'B  Fixed plastic pet mesh, outside')+text(500,165,'C  Rain insert + slim edge caps')+text(500,192,'D  Optional supported solar cassette')
 b+=text(500,232,'A/B remain together when rain sheet is removed.')+text(500,260,'C: independent sill shoes + head catches.')+text(500,288,'D: independent inner insert row; release its catches')+text(500,311,'Solar mode stores the independent screen.')
-b+=text(25,533,'C shown at solar-backing benchmark 418.33 × 1040 only; final rain rebate/cut size is unknown.')
-b+=text(25,558,'Clip dots are attachment-location markers; clip sizes/profile and count await fabricator details.')
+b+=text(25,533,'C: outer cap envelope 418.33 × 1040; proposed sheet height 1030 inside caps. Final cuts: shop return.')
+b+=text(25,558,'Clip dots locate the interface; current pair of head retainers and shoes is detailed in the mounting sections.')
 b+=text(25,583,'C and D are alternatives here, not a required stack of every available insert.')
 svg('exploded-isometric.svg',1000,610,b)
 # Section envelope proportional dimensions, schematic detail separately clearly marked.

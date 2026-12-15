@@ -44,7 +44,7 @@ def pv(px,py,k,label):
  d.text(px+175*k,py+442.5*k,label,21,'bold','#fff','middle')
 # Complete opening: six positions at one consistent scale.
 x,y,k=95,180,.3125
-ow,oh=2680*k,1110*k;face=25*k;edge=20*k;cw=(2680-50)/6*k;ch=1060*k
+ow,oh=2680*k,1110*k;face=25*k;edge=20*k;cw=(2680-50)/6*k;ch=1058*k
 d.rect(x,y,ow,oh,'#202b31','#202b31',0)
 for i in range(6):
  cx=x+face+i*cw;cy=y+face
@@ -62,20 +62,20 @@ d.text(530,660,'No permanent mullions between the six carriers.',20)
 d.text(25,707,'One carrier enlarged · 1:12.5 at A4 100%',26,'bold')
 # Enlarged carrier and actual listed module share one consistent scale.
 ex,ey,ek=750,790,.50
-cw=438.333333*ek;ch=1060*ek;edge=20*ek
+cw=438.333333*ek;ch=1058*ek;edge=20*ek
 ix,iy=ex+edge,ey+edge;iw,ih=cw-2*edge,ch-2*edge
 px=ex+(cw-350*ek)/2;py=ey+ch-edge-20*ek-885*ek
 d.rect(ex,ey,cw,ch,'#26343d','#26343d',0)
 d.rect(ix,iy,iw,ih,'#d6e1df','#8a9b99',0)
 pv(px,py,ek,'60 W PV')
 hdim(ex,ex+cw,763,ey,'≈438.3 · carrier outside width',20)
-vdim(ey,ey+ch,700,ex,'≈1060 · carrier outside height',20)
-vdim(iy,iy+ih,1015,ex+cw,'≈1020 · clear face height',20)
+vdim(ey,ey+ch,700,ex,'≈1058 · carrier outside height',20)
+vdim(iy,iy+ih,1015,ex+cw,'≈1018 · clear face height',20)
 vdim(py,py+885*ek,1120,px+350*ek,'885 · solar panel height',22)
 hdim(ix,ix+iw,1360,ey+ch,'≈398.3 · clear face width',20)
 hdim(px,px+350*ek,1417,ey+ch,'350 · solar panel width',22)
 # Gap callouts avoid text squeezed inside the narrow clearance.
-d.text(ex+cw/2,iy+40,'115 above PV',19,'bold',BLUE,'middle')
+d.text(ex+cw/2,iy+40,'113 above PV',19,'bold',BLUE,'middle')
 d.text(ex+cw/2,iy+66,'example gap',18,anchor='middle')
 d.path(f'M{ix} {py+220}H{px}M{ix} {py+212}V{py+228}M{px} {py+212}V{py+228}',BLUE,2)
 d.path(f'M{(ix+px)/2} {py+220}H620V1125',BLUE,1.7)
@@ -88,8 +88,8 @@ d.text(350,1235,'20 below PV',21,'bold',BLUE)
 d.text(350,1264,'example lower mounting clearance',18)
 d.box(25,775,555,265,'What each dimension means',[
  '2680 × 1110: the measured wall opening.',
- '≈438.3 × 1060: example carrier envelope.',
- '≈398.3 × 1020: example visible clear face.',
+ '≈438.3 × 1058: example carrier envelope.',
+ '≈398.3 × 1018: example visible clear face.',
  '350 × 885: listed solar module size.',
  '25: assumed perimeter face width.',
  '20: assumed carrier edge width.',
@@ -97,7 +97,7 @@ d.box(25,775,555,265,'What each dimension means',[
 ],fill='#f0f5f8')
 d.lines(25,1320,[
  'Gaps need backing/fillers and rain seals.',
- '115 + 885 + 20 = 1020 height (example).',
+ '113 + 885 + 20 = 1018 height (example).',
  '24.2 + 350 + 24.2 ≈ 398.3 width.',
  'Shop confirms rebates and cutting sizes.'
 ],19,30)

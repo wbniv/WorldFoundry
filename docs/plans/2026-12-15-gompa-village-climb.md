@@ -200,6 +200,22 @@ Changes from the placement plan, each found by a check:
 
     So texture sampling is not what holds it near 12 fps today. The mips stay because the dial and the stone read better from a distance; they cost about 11 MiB of GPU memory. Next: a `--frame-profile` run to split CPU from the rest, and the 2026‑12‑04 and 2026‑12‑12 builds on cast1 to find when it slowed.
 
+    **Night runs, 2026‑12‑15 23:38 to 2026‑12‑16 00:11 (after Will's look):** the 12 fps belongs to dusk, not to layout 3.
+
+    - **On screen** (profile jobs, Journey, night): today's level 29.84&nbsp;fps (J‑81cfbef950b6), and the very APK that gave 11.99 at 18:00 now gives 29.95 (J‑1c171cff03ac). 86&nbsp;% of frames last two refreshes. At 18:00 the same APK's frames lasted four to six refreshes, and its screenshots show dusk: the clouded pink sky, counter 8 to 9.
+    - **Engine windows** (`--frame-profile`, one-level probes on the Clocks app `d5eac20ea`, 200&nbsp;s each), from the logcats:
+
+    ```
+    | Run | windows | CPU ms a frame: median p50 (p95) | worst window p95 | frames a window (median fps) | update p50 | render p50 | triangles | draws |
+    | today's level, J‑f7d0c13b9ab6 | 37 | 29.10 (33.23) | 39.81 | 130–150 (28.8) | 4.90 | 24.30 | 36 040 | 309 |
+    | level of 2026‑12‑05 (20365e1f0), J‑f295e242d07d | 38 | 29.95 (35.97) | 47.15 | 108–150 (27.6) | 3.67 | 26.37 | 37 543 | 316 |
+    | level of 2026‑12‑13 (e65931d63), J‑4ef196422d03 | 37 | 24.11 (28.98) | 36.56 | 140–165 (29.8) | 3.84 | 20.36 | 34 196 | 235 |
+    ```
+
+    At night layout 3 costs what the old layouts cost. Drawing is main-thread CPU, 19 to 28&nbsp;ms a frame, so the busiest stretches of the Journey (the court and cliff, about 40&nbsp;k triangles and 320 draws) dip to 26 to 28&nbsp;fps; the rest holds 30.
+    - **Not found yet:** what dusk costs. Pinning Time of day to Dusk did not work in a test launch: the saved value read back 3, but the check job (J‑580b374e2feb) still drew the night sky: a one-level build starts through the engine's menu path, which does not apply saved settings (the full Clocks app does: it drew Day when Day was saved, J‑76682be7f1f8). Every run above installed the APK it names (`apk-installations.json`). Next: measure at a real dusk (about 18:00), with `--frame-profile`, to see whether the cost is CPU (render time rises) or the GPU (render time flat, frames slower), and then the sky and clouds that only dusk shows.
+    - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
+
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
 
 8. Added 2026‑12‑15 (Will: "i just don't want the camera seeing through or cutting thru walls/rocks/etc"): the camera as the director flies it, side trips included, for whole hours.
@@ -210,12 +226,14 @@ Changes from the placement plan, each found by a check:
 
     **PASS**, and now part of every build (`clearance.whole_hours`): no surface crossed, at least 3 m of room outside the hour show. Layout 2's camera flew in through the hall wall at 3:12 past the hour and out at 3:15; layout 3 as first built crossed nothing but came within 0.95 m of the cliff at 17:13, inside the near plane. The old check sampled only the plain loop and the show. The side trips to the bridge and the gate were straight blends; they now bow out in front of the cliff and round the hall, and Journey stop 6 moved 3 m west. 31 500 sight lines over half an hour met no wall or rock from behind.
 
+    On cast1 (2026‑12‑15), with the Clocks app built from `d5eac20ea`, where the bridge shot is retimed for the slower caravan (closest 3.17 m): Will, "camera ok". **PASS**
+
 ### Checklist
 
 - [x] Tests: see step 1
 - [x] Baseline failures noted: the two in `test_gompa_about.py` (files missing from the trimmed worktree)
 - [x] Generated files rebuilt: `climb.json`, the level; a second build was byte-identical
-- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; the fixed build is not installed yet)
+- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; since installed, with the yak walk fix; Will: "camera ok"; Time of day: "time of day checks out")
 - [x] Evidence saved: [engine/](2026-12-15-gompa-village-climb/engine/)
 - [x] Device restored: the full Clocks app with its menu is back (J‑36e77f32371c)
 - [x] Docs and level README

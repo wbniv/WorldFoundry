@@ -18,7 +18,7 @@ base.COLLECTIONS.clear();base.MATERIALS.clear()
 for c in bpy.data.collections:base.COLLECTIONS[c.name]=c
 S=model.SCALE
 colours={'frame':(.10,.14,.18),'stop':(.38,.45,.49),'seat':(.48,.54,.58),'screen':(.18,.25,.27),'mesh':(.28,.47,.40),'magnet':(.72,.30,.18),'seal':(.13,.17,.18),'rain':(.66,.57,.38),'rim':(.52,.59,.64),'pv50':(.08,.20,.38),'pv60':(.07,.27,.42),'filler50':(.55,.60,.64),'filler60':(.55,.60,.64),'shoe':(.64,.45,.20),'catch':(.83,.43,.19),'screenlock':(.45,.51,.55)}
-colours.update(screensection=colours['screen'],rainsection=colours['rain'],pvsection=colours['rim'],catchbase=colours['seat'])
+colours.update(rainstrike=colours['rim'],pvstrike=colours['rim'],screenbase=colours['seat'],pvedge=(.07,.27,.42),raincaps=colours['rim'],rimadapter=colours['rim'],seatpad=colours['seal'],catchpad=colours['seal'],fixing=(.8,.83,.85),screensection=colours['screen'],rainsection=colours['rain'],pvsection=colours['rim'],catchbase=colours['seat'])
 materials={k:base.material('bal_'+k,v) for k,v in colours.items()}
 # A black-key cutout gives an open indicative mesh without physically modelling fibres.
 materials['mesh']=base.material('petmesh',(1,1,1));m=materials['mesh'];m['wf_prelit']=True;m['wf_alpha_cutout']=True
@@ -29,7 +29,8 @@ def addgeo(name,kind,origin,boxes=(),quad=None,rotation=0,filler=None):
  g=base.Geometry(name)
  for j,(lo,hi) in enumerate(boxes):
   mat=materials[kind] if not kind.startswith('pv') or j==0 else materials['rim']
-  g.box(model.world(lo),model.world(hi),materials['rim'] if kind.startswith('pv') else mat)
+  if kind=='pvsection':mat=materials['pvedge'] if j%2==0 else materials['rim']
+  g.box(model.world(lo),model.world(hi),mat if kind=='pvsection' else materials['rim'] if kind.startswith('pv') else mat)
   if kind=='pv60' and j==0:
    w,_,h=hi
    g.face([model.world(v) for v in [(0,-.1,0),(w,-.1,0),(w,-.1,h),(0,-.1,h)]],materials['pv60'],[(0,1),(1,1),(1,0),(0,0)])
@@ -86,17 +87,32 @@ for i in range(6):
 
 # Labels use ordinary exportable meshes backed by an atlas, not viewport-only text.
 labels=[('BALCONY WINDOW 2680 x 1110 mm',(-12,1,24.5),24),('100 mm TOTAL DEPTH  |  PROVISIONAL PROFILES',(-12,1,22.2),24),('1 METRE',(-1.5,2,7.4),3)]
-for i in range(6):labels.append((f'C{i+1}  438.33 x 1060',(-13.15+i*model.PITCH*.01,2,9.0),model.PITCH*.01-.2))
+for i in range(6):labels.append((f'C{i+1}  438.33 x 1058',(-13.15+i*model.PITCH*.01,2,9.0),model.PITCH*.01-.2))
 labels += [('MPPT | BATTERY + BMS | FUSES | 12V | 24V',(18,4.4,13),15),('24V: EXISTING STRIPS | STRINGS VOLTAGE TBD',(18,4.4,12),15),('FUNCTIONAL EQUIPMENT ENVELOPES - NOT TO SCALE',(18,4.4,11),15)]
 labels += [('2 MODE 3 VIEW 4 EXPLODE 5 REMOVE 6 SELECT',(-12,1,27),24),('ARROWS: UP/DOWN ZOOM | LEFT/RIGHT ORBIT',(-12,1,28.4),24),('0 RESET CAMERA | HOLD 0 CUTAWAY | 7 LABELS',(-12,1,29.8),24)]
 # Atlas prepared by build.py; one board per row with no geometry smaller than the minimum area.
 mat=base.material('WindowLabels',(1,1,1));mat['wf_prelit']=True;node=mat.node_tree.nodes.new('ShaderNodeTexImage');node.image=bpy.data.images.load(str(HERE/'labels.tga'));mat.node_tree.links.new(node.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
 g=base.Geometry('Labels')
 widths=json.loads((HERE/'label-widths.json').read_text())
+# Stack coplanar text by its real quad height, not a fixed baseline interval.
+# The atlas row's aspect ratio changes with each cropped string width.
+def stack_rows(indices,bottom):
+ for i in indices:
+  title,(x,y,_),width=labels[i]
+  labels[i]=(title,(x,y,bottom),width)
+  bottom+=width*32/widths[i]+.3
+stack_rows(range(11,8,-1),11)
+stack_rows(range(12,15),labels[0][1][2]+labels[0][2]*32/widths[0]+.5)
 for i,(_,pos,w) in enumerate(labels):
  x,y,z=pos;u=widths[i]/512;h=w*32/widths[i];v=i/16;verts=[(x,y,z),(x+w,y,z),(x+w,y,z+h),(x,y,z+h)]
  g.face(list(reversed(verts)),mat,[(u,v),(0,v),(0,v+1/16),(u,v+1/16)])
 labelsobj=base.actor('Labels','platform','GUIDES',g.mesh(),fields={'Visibility Mailbox':300})
+# Record actual authored face bounds so verification can reject coplanar overlap.
+label_bounds=[]
+for title,face in zip((item[0] for item in labels),g.faces):
+ vertices=[g.vertices[j] for j in face]
+ label_bounds.append({'text':title,'bounds':[min(v[k] for v in vertices) for k in range(3)]+[max(v[k] for v in vertices) for k in range(3)]})
+(HERE/'label-layout.json').write_text(json.dumps(label_bounds,indent=2)+'\n')
 # Settings owner and stable view targets.
 settings=base.actor('WindowOptions','balconysettings','CONFIG',pos=(0,3,15),fields={'Editor Label':'Balcony window'})
 cat=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),settings['wf_schema_path']],text=True));fields={f['key']:f['index'] for f in cat['fields']}
@@ -109,7 +125,14 @@ bpy.data.objects['Ambient']['wf_lightRed']=.65;bpy.data.objects['Ambient']['wf_l
 bpy.data.objects['Background']['wf_Background Color']=0x202d36
 camera=bpy.data.objects['Camera'];camera['wf_FoggingStartDistance']=900.;camera['wf_FoggingCompleteDistance']=1000.
 bpy.data.objects['Room']['wf_original_bbox']=(-90,-90,-20,90,90,80)
-level=bpy.data.objects['Level'];level['wf_Number Of Mailboxes']=512;level['wf_Number Of Scratch Mailboxes']=64
+level=bpy.data.objects['Level'];level['wf_Number Of Mailboxes']=768;level['wf_Number Of Scratch Mailboxes']=64
+# Include the full allowed far zoom/orbit plus annotation planes in the room.
+# Offscreen/hidden badges are parked near the camera, never at an unbounded projection.
+reach=max(max(abs(t[0]),abs(t[1]))+3*math.hypot(c[0]-t[0],c[1]-t[1]) for c,t in model.VIEWPOSES)
+room_half=(reach+model.W/2000+2)*10
+room=bpy.data.objects['Room'];bounds=list(room['wf_original_bbox'])
+bounds[0]=bounds[1]=-room_half;bounds[3]=bounds[4]=room_half
+room['wf_original_bbox']=tuple(bounds)
 # Convert all context, labels, camera presets and baseline bounds from their 10-units/m authoring basis.
 factor=model.SPEC['world_units_per_metre']/10
 for obj in bpy.context.scene.objects:
@@ -118,6 +141,8 @@ for obj in bpy.context.scene.objects:
  if obj.type=='MESH':
   for v in obj.data.vertices:v.co*=factor
  if 'wf_original_bbox' in obj:obj['wf_original_bbox']=tuple(v*factor for v in obj['wf_original_bbox'])
+import inspection
+annotation_actors=inspection.build(base,bpy,HERE)
 # Main script is generated with exporter-resolved references, so no actor index literals in source.
 import runtime
 script=runtime.director(parts,fields)

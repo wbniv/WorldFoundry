@@ -34,109 +34,215 @@
 		$3000009l { 'STR' "c1_magnets.iff" }  // IFF RM0 000:009
 		$300000al { 'STR' "c1_rain.iff" }  // IFF RM0 000:00a
 		$300000bl { 'STR' "c1_rainsection.iff" }  // IFF RM0 000:00b
-		$300000cl { 'STR' "c1_rim.iff" }  // IFF RM0 000:00c
-		$300000dl { 'STR' "c1_pv60.iff" }  // IFF RM0 000:00d
-		$300000el { 'STR' "c1_pvsection.iff" }  // IFF RM0 000:00e
-		$300000fl { 'STR' "c1_fill60.iff" }  // IFF RM0 000:00f
-		$3000010l { 'STR' "c1_seals.iff" }  // IFF RM0 000:010
-		$3000011l { 'STR' "c1_shoes.iff" }  // IFF RM0 000:011
-		$3000012l { 'STR' "c1_catchbase.iff" }  // IFF RM0 000:012
-		$3000013l { 'STR' "c1_catches.iff" }  // IFF RM0 000:013
-		$3000014l { 'STR' "c1_screenlock.iff" }  // IFF RM0 000:014
-		$3000015l { 'STR' "c2_screen.iff" }  // IFF RM0 000:015
-		$3000016l { 'STR' "c2_screen_section.iff" }  // IFF RM0 000:016
-		$3000017l { 'STR' "c2_mesh.iff" }  // IFF RM0 000:017
-		$3000018l { 'STR' "c2_magnets.iff" }  // IFF RM0 000:018
-		$3000019l { 'STR' "c2_rain.iff" }  // IFF RM0 000:019
-		$300001al { 'STR' "c2_rainsection.iff" }  // IFF RM0 000:01a
-		$300001bl { 'STR' "c2_rim.iff" }  // IFF RM0 000:01b
-		$300001cl { 'STR' "c2_pv60.iff" }  // IFF RM0 000:01c
-		$300001dl { 'STR' "c2_pvsection.iff" }  // IFF RM0 000:01d
-		$300001el { 'STR' "c2_fill60.iff" }  // IFF RM0 000:01e
-		$300001fl { 'STR' "c2_seals.iff" }  // IFF RM0 000:01f
-		$3000020l { 'STR' "c2_shoes.iff" }  // IFF RM0 000:020
-		$3000021l { 'STR' "c2_catchbase.iff" }  // IFF RM0 000:021
-		$3000022l { 'STR' "c2_catches.iff" }  // IFF RM0 000:022
-		$3000023l { 'STR' "c2_screenlock.iff" }  // IFF RM0 000:023
-		$3000024l { 'STR' "c3_screen.iff" }  // IFF RM0 000:024
-		$3000025l { 'STR' "c3_screen_section.iff" }  // IFF RM0 000:025
-		$3000026l { 'STR' "c3_mesh.iff" }  // IFF RM0 000:026
-		$3000027l { 'STR' "c3_magnets.iff" }  // IFF RM0 000:027
-		$3000028l { 'STR' "c3_rain.iff" }  // IFF RM0 000:028
-		$3000029l { 'STR' "c3_rainsection.iff" }  // IFF RM0 000:029
-		$300002al { 'STR' "c3_rim.iff" }  // IFF RM0 000:02a
-		$300002bl { 'STR' "c3_pv60.iff" }  // IFF RM0 000:02b
-		$300002cl { 'STR' "c3_pvsection.iff" }  // IFF RM0 000:02c
-		$300002dl { 'STR' "c3_fill60.iff" }  // IFF RM0 000:02d
-		$300002el { 'STR' "c3_seals.iff" }  // IFF RM0 000:02e
-		$300002fl { 'STR' "c3_shoes.iff" }  // IFF RM0 000:02f
-		$3000030l { 'STR' "c3_catchbase.iff" }  // IFF RM0 000:030
-		$3000031l { 'STR' "c3_catches.iff" }  // IFF RM0 000:031
-		$3000032l { 'STR' "c3_screenlock.iff" }  // IFF RM0 000:032
-		$3000033l { 'STR' "c4_screen.iff" }  // IFF RM0 000:033
-		$3000034l { 'STR' "c4_screen_section.iff" }  // IFF RM0 000:034
-		$3000035l { 'STR' "c4_mesh.iff" }  // IFF RM0 000:035
-		$3000036l { 'STR' "c4_magnets.iff" }  // IFF RM0 000:036
-		$3000037l { 'STR' "c4_rain.iff" }  // IFF RM0 000:037
-		$3000038l { 'STR' "c4_rainsection.iff" }  // IFF RM0 000:038
-		$3000039l { 'STR' "c4_rim.iff" }  // IFF RM0 000:039
-		$300003al { 'STR' "c4_pv60.iff" }  // IFF RM0 000:03a
-		$300003bl { 'STR' "c4_pvsection.iff" }  // IFF RM0 000:03b
-		$300003cl { 'STR' "c4_fill60.iff" }  // IFF RM0 000:03c
-		$300003dl { 'STR' "c4_seals.iff" }  // IFF RM0 000:03d
-		$300003el { 'STR' "c4_shoes.iff" }  // IFF RM0 000:03e
-		$300003fl { 'STR' "c4_catchbase.iff" }  // IFF RM0 000:03f
-		$3000040l { 'STR' "c4_catches.iff" }  // IFF RM0 000:040
-		$3000041l { 'STR' "c4_screenlock.iff" }  // IFF RM0 000:041
-		$3000042l { 'STR' "c5_screen.iff" }  // IFF RM0 000:042
-		$3000043l { 'STR' "c5_screen_section.iff" }  // IFF RM0 000:043
-		$3000044l { 'STR' "c5_mesh.iff" }  // IFF RM0 000:044
-		$3000045l { 'STR' "c5_magnets.iff" }  // IFF RM0 000:045
-		$3000046l { 'STR' "c5_rain.iff" }  // IFF RM0 000:046
-		$3000047l { 'STR' "c5_rainsection.iff" }  // IFF RM0 000:047
-		$3000048l { 'STR' "c5_rim.iff" }  // IFF RM0 000:048
-		$3000049l { 'STR' "c5_pv60.iff" }  // IFF RM0 000:049
-		$300004al { 'STR' "c5_pvsection.iff" }  // IFF RM0 000:04a
-		$300004bl { 'STR' "c5_fill60.iff" }  // IFF RM0 000:04b
-		$300004cl { 'STR' "c5_seals.iff" }  // IFF RM0 000:04c
-		$300004dl { 'STR' "c5_shoes.iff" }  // IFF RM0 000:04d
-		$300004el { 'STR' "c5_catchbase.iff" }  // IFF RM0 000:04e
-		$300004fl { 'STR' "c5_catches.iff" }  // IFF RM0 000:04f
-		$3000050l { 'STR' "c5_screenlock.iff" }  // IFF RM0 000:050
-		$3000051l { 'STR' "c6_screen.iff" }  // IFF RM0 000:051
-		$3000052l { 'STR' "c6_screen_section.iff" }  // IFF RM0 000:052
-		$3000053l { 'STR' "c6_mesh.iff" }  // IFF RM0 000:053
-		$3000054l { 'STR' "c6_magnets.iff" }  // IFF RM0 000:054
-		$3000055l { 'STR' "c6_rain.iff" }  // IFF RM0 000:055
-		$3000056l { 'STR' "c6_rainsection.iff" }  // IFF RM0 000:056
-		$3000057l { 'STR' "c6_rim.iff" }  // IFF RM0 000:057
-		$3000058l { 'STR' "c6_pv60.iff" }  // IFF RM0 000:058
-		$3000059l { 'STR' "c6_pvsection.iff" }  // IFF RM0 000:059
-		$300005al { 'STR' "c6_fill60.iff" }  // IFF RM0 000:05a
-		$300005bl { 'STR' "c6_seals.iff" }  // IFF RM0 000:05b
-		$300005cl { 'STR' "c6_shoes.iff" }  // IFF RM0 000:05c
-		$300005dl { 'STR' "c6_catchbase.iff" }  // IFF RM0 000:05d
-		$300005el { 'STR' "c6_catches.iff" }  // IFF RM0 000:05e
-		$300005fl { 'STR' "c6_screenlock.iff" }  // IFF RM0 000:05f
-		$3000060l { 'STR' "wallcontext.iff" }  // IFF RM0 000:060
-		$3000061l { 'STR' "studiobackdrop.iff" }  // IFF RM0 000:061
-		$3000062l { 'STR' "metreruler.iff" }  // IFF RM0 000:062
-		$3000063l { 'STR' "highlight1.iff" }  // IFF RM0 000:063
-		$3000064l { 'STR' "highlight2.iff" }  // IFF RM0 000:064
-		$3000065l { 'STR' "highlight3.iff" }  // IFF RM0 000:065
-		$3000066l { 'STR' "highlight4.iff" }  // IFF RM0 000:066
-		$3000067l { 'STR' "highlight5.iff" }  // IFF RM0 000:067
-		$3000068l { 'STR' "highlight6.iff" }  // IFF RM0 000:068
-		$3000069l { 'STR' "labels.iff" }  // IFF RM0 000:069
-		$300006al { 'STR' "mppt.iff" }  // IFF RM0 000:06a
-		$300006bl { 'STR' "battery_bms.iff" }  // IFF RM0 000:06b
-		$300006cl { 'STR' "protection.iff" }  // IFF RM0 000:06c
-		$300006dl { 'STR' "dc12v.iff" }  // IFF RM0 000:06d
-		$300006el { 'STR' "dc24v.iff" }  // IFF RM0 000:06e
-		$300006fl { 'STR' "dc_wiring.iff" }  // IFF RM0 000:06f
-		$3000070l { 'STR' "pv_isolated.iff" }  // IFF RM0 000:070
-		$3000071l { 'STR' "pv_connected.iff" }  // IFF RM0 000:071
-		$3000072l { 'STR' "existing24vstrip.iff" }  // IFF RM0 000:072
+		$300000cl { 'STR' "c1_raincaps.iff" }  // IFF RM0 000:00c
+		$300000dl { 'STR' "c1_rainstrike.iff" }  // IFF RM0 000:00d
+		$300000el { 'STR' "c1_pvstrike.iff" }  // IFF RM0 000:00e
+		$300000fl { 'STR' "c1_rim.iff" }  // IFF RM0 000:00f
+		$3000010l { 'STR' "c1_rimadapter.iff" }  // IFF RM0 000:010
+		$3000011l { 'STR' "c1_pv60.iff" }  // IFF RM0 000:011
+		$3000012l { 'STR' "c1_pvsection.iff" }  // IFF RM0 000:012
+		$3000013l { 'STR' "c1_fill60.iff" }  // IFF RM0 000:013
+		$3000014l { 'STR' "c1_seals.iff" }  // IFF RM0 000:014
+		$3000015l { 'STR' "c1_shoes.iff" }  // IFF RM0 000:015
+		$3000016l { 'STR' "c1_seatpads.iff" }  // IFF RM0 000:016
+		$3000017l { 'STR' "c1_catch1.iff" }  // IFF RM0 000:017
+		$3000018l { 'STR' "c1_catchpad1.iff" }  // IFF RM0 000:018
+		$3000019l { 'STR' "c1_catch2.iff" }  // IFF RM0 000:019
+		$300001al { 'STR' "c1_catchpad2.iff" }  // IFF RM0 000:01a
+		$300001bl { 'STR' "c1_catchbase.iff" }  // IFF RM0 000:01b
+		$300001cl { 'STR' "c1_fixings.iff" }  // IFF RM0 000:01c
+		$300001dl { 'STR' "c1_screenlock1.iff" }  // IFF RM0 000:01d
+		$300001el { 'STR' "c1_screenlowerlock1.iff" }  // IFF RM0 000:01e
+		$300001fl { 'STR' "c1_screenlock2.iff" }  // IFF RM0 000:01f
+		$3000020l { 'STR' "c1_screenlowerlock2.iff" }  // IFF RM0 000:020
+		$3000021l { 'STR' "c1_screenbase.iff" }  // IFF RM0 000:021
+		$3000022l { 'STR' "c2_screen.iff" }  // IFF RM0 000:022
+		$3000023l { 'STR' "c2_screen_section.iff" }  // IFF RM0 000:023
+		$3000024l { 'STR' "c2_mesh.iff" }  // IFF RM0 000:024
+		$3000025l { 'STR' "c2_magnets.iff" }  // IFF RM0 000:025
+		$3000026l { 'STR' "c2_rain.iff" }  // IFF RM0 000:026
+		$3000027l { 'STR' "c2_rainsection.iff" }  // IFF RM0 000:027
+		$3000028l { 'STR' "c2_raincaps.iff" }  // IFF RM0 000:028
+		$3000029l { 'STR' "c2_rainstrike.iff" }  // IFF RM0 000:029
+		$300002al { 'STR' "c2_pvstrike.iff" }  // IFF RM0 000:02a
+		$300002bl { 'STR' "c2_rim.iff" }  // IFF RM0 000:02b
+		$300002cl { 'STR' "c2_rimadapter.iff" }  // IFF RM0 000:02c
+		$300002dl { 'STR' "c2_pv60.iff" }  // IFF RM0 000:02d
+		$300002el { 'STR' "c2_pvsection.iff" }  // IFF RM0 000:02e
+		$300002fl { 'STR' "c2_fill60.iff" }  // IFF RM0 000:02f
+		$3000030l { 'STR' "c2_seals.iff" }  // IFF RM0 000:030
+		$3000031l { 'STR' "c2_shoes.iff" }  // IFF RM0 000:031
+		$3000032l { 'STR' "c2_seatpads.iff" }  // IFF RM0 000:032
+		$3000033l { 'STR' "c2_catch1.iff" }  // IFF RM0 000:033
+		$3000034l { 'STR' "c2_catchpad1.iff" }  // IFF RM0 000:034
+		$3000035l { 'STR' "c2_catch2.iff" }  // IFF RM0 000:035
+		$3000036l { 'STR' "c2_catchpad2.iff" }  // IFF RM0 000:036
+		$3000037l { 'STR' "c2_catchbase.iff" }  // IFF RM0 000:037
+		$3000038l { 'STR' "c2_fixings.iff" }  // IFF RM0 000:038
+		$3000039l { 'STR' "c2_screenlock1.iff" }  // IFF RM0 000:039
+		$300003al { 'STR' "c2_screenlowerlock1.iff" }  // IFF RM0 000:03a
+		$300003bl { 'STR' "c2_screenlock2.iff" }  // IFF RM0 000:03b
+		$300003cl { 'STR' "c2_screenlowerlock2.iff" }  // IFF RM0 000:03c
+		$300003dl { 'STR' "c2_screenbase.iff" }  // IFF RM0 000:03d
+		$300003el { 'STR' "c3_screen.iff" }  // IFF RM0 000:03e
+		$300003fl { 'STR' "c3_screen_section.iff" }  // IFF RM0 000:03f
+		$3000040l { 'STR' "c3_mesh.iff" }  // IFF RM0 000:040
+		$3000041l { 'STR' "c3_magnets.iff" }  // IFF RM0 000:041
+		$3000042l { 'STR' "c3_rain.iff" }  // IFF RM0 000:042
+		$3000043l { 'STR' "c3_rainsection.iff" }  // IFF RM0 000:043
+		$3000044l { 'STR' "c3_raincaps.iff" }  // IFF RM0 000:044
+		$3000045l { 'STR' "c3_rainstrike.iff" }  // IFF RM0 000:045
+		$3000046l { 'STR' "c3_pvstrike.iff" }  // IFF RM0 000:046
+		$3000047l { 'STR' "c3_rim.iff" }  // IFF RM0 000:047
+		$3000048l { 'STR' "c3_rimadapter.iff" }  // IFF RM0 000:048
+		$3000049l { 'STR' "c3_pv60.iff" }  // IFF RM0 000:049
+		$300004al { 'STR' "c3_pvsection.iff" }  // IFF RM0 000:04a
+		$300004bl { 'STR' "c3_fill60.iff" }  // IFF RM0 000:04b
+		$300004cl { 'STR' "c3_seals.iff" }  // IFF RM0 000:04c
+		$300004dl { 'STR' "c3_shoes.iff" }  // IFF RM0 000:04d
+		$300004el { 'STR' "c3_seatpads.iff" }  // IFF RM0 000:04e
+		$300004fl { 'STR' "c3_catch1.iff" }  // IFF RM0 000:04f
+		$3000050l { 'STR' "c3_catchpad1.iff" }  // IFF RM0 000:050
+		$3000051l { 'STR' "c3_catch2.iff" }  // IFF RM0 000:051
+		$3000052l { 'STR' "c3_catchpad2.iff" }  // IFF RM0 000:052
+		$3000053l { 'STR' "c3_catchbase.iff" }  // IFF RM0 000:053
+		$3000054l { 'STR' "c3_fixings.iff" }  // IFF RM0 000:054
+		$3000055l { 'STR' "c3_screenlock1.iff" }  // IFF RM0 000:055
+		$3000056l { 'STR' "c3_screenlowerlock1.iff" }  // IFF RM0 000:056
+		$3000057l { 'STR' "c3_screenlock2.iff" }  // IFF RM0 000:057
+		$3000058l { 'STR' "c3_screenlowerlock2.iff" }  // IFF RM0 000:058
+		$3000059l { 'STR' "c3_screenbase.iff" }  // IFF RM0 000:059
+		$300005al { 'STR' "c4_screen.iff" }  // IFF RM0 000:05a
+		$300005bl { 'STR' "c4_screen_section.iff" }  // IFF RM0 000:05b
+		$300005cl { 'STR' "c4_mesh.iff" }  // IFF RM0 000:05c
+		$300005dl { 'STR' "c4_magnets.iff" }  // IFF RM0 000:05d
+		$300005el { 'STR' "c4_rain.iff" }  // IFF RM0 000:05e
+		$300005fl { 'STR' "c4_rainsection.iff" }  // IFF RM0 000:05f
+		$3000060l { 'STR' "c4_raincaps.iff" }  // IFF RM0 000:060
+		$3000061l { 'STR' "c4_rainstrike.iff" }  // IFF RM0 000:061
+		$3000062l { 'STR' "c4_pvstrike.iff" }  // IFF RM0 000:062
+		$3000063l { 'STR' "c4_rim.iff" }  // IFF RM0 000:063
+		$3000064l { 'STR' "c4_rimadapter.iff" }  // IFF RM0 000:064
+		$3000065l { 'STR' "c4_pv60.iff" }  // IFF RM0 000:065
+		$3000066l { 'STR' "c4_pvsection.iff" }  // IFF RM0 000:066
+		$3000067l { 'STR' "c4_fill60.iff" }  // IFF RM0 000:067
+		$3000068l { 'STR' "c4_seals.iff" }  // IFF RM0 000:068
+		$3000069l { 'STR' "c4_shoes.iff" }  // IFF RM0 000:069
+		$300006al { 'STR' "c4_seatpads.iff" }  // IFF RM0 000:06a
+		$300006bl { 'STR' "c4_catch1.iff" }  // IFF RM0 000:06b
+		$300006cl { 'STR' "c4_catchpad1.iff" }  // IFF RM0 000:06c
+		$300006dl { 'STR' "c4_catch2.iff" }  // IFF RM0 000:06d
+		$300006el { 'STR' "c4_catchpad2.iff" }  // IFF RM0 000:06e
+		$300006fl { 'STR' "c4_catchbase.iff" }  // IFF RM0 000:06f
+		$3000070l { 'STR' "c4_fixings.iff" }  // IFF RM0 000:070
+		$3000071l { 'STR' "c4_screenlock1.iff" }  // IFF RM0 000:071
+		$3000072l { 'STR' "c4_screenlowerlock1.iff" }  // IFF RM0 000:072
+		$3000073l { 'STR' "c4_screenlock2.iff" }  // IFF RM0 000:073
+		$3000074l { 'STR' "c4_screenlowerlock2.iff" }  // IFF RM0 000:074
+		$3000075l { 'STR' "c4_screenbase.iff" }  // IFF RM0 000:075
+		$3000076l { 'STR' "c5_screen.iff" }  // IFF RM0 000:076
+		$3000077l { 'STR' "c5_screen_section.iff" }  // IFF RM0 000:077
+		$3000078l { 'STR' "c5_mesh.iff" }  // IFF RM0 000:078
+		$3000079l { 'STR' "c5_magnets.iff" }  // IFF RM0 000:079
+		$300007al { 'STR' "c5_rain.iff" }  // IFF RM0 000:07a
+		$300007bl { 'STR' "c5_rainsection.iff" }  // IFF RM0 000:07b
+		$300007cl { 'STR' "c5_raincaps.iff" }  // IFF RM0 000:07c
+		$300007dl { 'STR' "c5_rainstrike.iff" }  // IFF RM0 000:07d
+		$300007el { 'STR' "c5_pvstrike.iff" }  // IFF RM0 000:07e
+		$300007fl { 'STR' "c5_rim.iff" }  // IFF RM0 000:07f
+		$3000080l { 'STR' "c5_rimadapter.iff" }  // IFF RM0 000:080
+		$3000081l { 'STR' "c5_pv60.iff" }  // IFF RM0 000:081
+		$3000082l { 'STR' "c5_pvsection.iff" }  // IFF RM0 000:082
+		$3000083l { 'STR' "c5_fill60.iff" }  // IFF RM0 000:083
+		$3000084l { 'STR' "c5_seals.iff" }  // IFF RM0 000:084
+		$3000085l { 'STR' "c5_shoes.iff" }  // IFF RM0 000:085
+		$3000086l { 'STR' "c5_seatpads.iff" }  // IFF RM0 000:086
+		$3000087l { 'STR' "c5_catch1.iff" }  // IFF RM0 000:087
+		$3000088l { 'STR' "c5_catchpad1.iff" }  // IFF RM0 000:088
+		$3000089l { 'STR' "c5_catch2.iff" }  // IFF RM0 000:089
+		$300008al { 'STR' "c5_catchpad2.iff" }  // IFF RM0 000:08a
+		$300008bl { 'STR' "c5_catchbase.iff" }  // IFF RM0 000:08b
+		$300008cl { 'STR' "c5_fixings.iff" }  // IFF RM0 000:08c
+		$300008dl { 'STR' "c5_screenlock1.iff" }  // IFF RM0 000:08d
+		$300008el { 'STR' "c5_screenlowerlock1.iff" }  // IFF RM0 000:08e
+		$300008fl { 'STR' "c5_screenlock2.iff" }  // IFF RM0 000:08f
+		$3000090l { 'STR' "c5_screenlowerlock2.iff" }  // IFF RM0 000:090
+		$3000091l { 'STR' "c5_screenbase.iff" }  // IFF RM0 000:091
+		$3000092l { 'STR' "c6_screen.iff" }  // IFF RM0 000:092
+		$3000093l { 'STR' "c6_screen_section.iff" }  // IFF RM0 000:093
+		$3000094l { 'STR' "c6_mesh.iff" }  // IFF RM0 000:094
+		$3000095l { 'STR' "c6_magnets.iff" }  // IFF RM0 000:095
+		$3000096l { 'STR' "c6_rain.iff" }  // IFF RM0 000:096
+		$3000097l { 'STR' "c6_rainsection.iff" }  // IFF RM0 000:097
+		$3000098l { 'STR' "c6_raincaps.iff" }  // IFF RM0 000:098
+		$3000099l { 'STR' "c6_rainstrike.iff" }  // IFF RM0 000:099
+		$300009al { 'STR' "c6_pvstrike.iff" }  // IFF RM0 000:09a
+		$300009bl { 'STR' "c6_rim.iff" }  // IFF RM0 000:09b
+		$300009cl { 'STR' "c6_rimadapter.iff" }  // IFF RM0 000:09c
+		$300009dl { 'STR' "c6_pv60.iff" }  // IFF RM0 000:09d
+		$300009el { 'STR' "c6_pvsection.iff" }  // IFF RM0 000:09e
+		$300009fl { 'STR' "c6_fill60.iff" }  // IFF RM0 000:09f
+		$30000a0l { 'STR' "c6_seals.iff" }  // IFF RM0 000:0a0
+		$30000a1l { 'STR' "c6_shoes.iff" }  // IFF RM0 000:0a1
+		$30000a2l { 'STR' "c6_seatpads.iff" }  // IFF RM0 000:0a2
+		$30000a3l { 'STR' "c6_catch1.iff" }  // IFF RM0 000:0a3
+		$30000a4l { 'STR' "c6_catchpad1.iff" }  // IFF RM0 000:0a4
+		$30000a5l { 'STR' "c6_catch2.iff" }  // IFF RM0 000:0a5
+		$30000a6l { 'STR' "c6_catchpad2.iff" }  // IFF RM0 000:0a6
+		$30000a7l { 'STR' "c6_catchbase.iff" }  // IFF RM0 000:0a7
+		$30000a8l { 'STR' "c6_fixings.iff" }  // IFF RM0 000:0a8
+		$30000a9l { 'STR' "c6_screenlock1.iff" }  // IFF RM0 000:0a9
+		$30000aal { 'STR' "c6_screenlowerlock1.iff" }  // IFF RM0 000:0aa
+		$30000abl { 'STR' "c6_screenlock2.iff" }  // IFF RM0 000:0ab
+		$30000acl { 'STR' "c6_screenlowerlock2.iff" }  // IFF RM0 000:0ac
+		$30000adl { 'STR' "c6_screenbase.iff" }  // IFF RM0 000:0ad
+		$30000ael { 'STR' "wallcontext.iff" }  // IFF RM0 000:0ae
+		$30000afl { 'STR' "studiobackdrop.iff" }  // IFF RM0 000:0af
+		$30000b0l { 'STR' "metreruler.iff" }  // IFF RM0 000:0b0
+		$30000b1l { 'STR' "highlight1.iff" }  // IFF RM0 000:0b1
+		$30000b2l { 'STR' "highlight2.iff" }  // IFF RM0 000:0b2
+		$30000b3l { 'STR' "highlight3.iff" }  // IFF RM0 000:0b3
+		$30000b4l { 'STR' "highlight4.iff" }  // IFF RM0 000:0b4
+		$30000b5l { 'STR' "highlight5.iff" }  // IFF RM0 000:0b5
+		$30000b6l { 'STR' "highlight6.iff" }  // IFF RM0 000:0b6
+		$30000b7l { 'STR' "labels.iff" }  // IFF RM0 000:0b7
+		$30000b8l { 'STR' "mppt.iff" }  // IFF RM0 000:0b8
+		$30000b9l { 'STR' "battery_bms.iff" }  // IFF RM0 000:0b9
+		$30000bal { 'STR' "protection.iff" }  // IFF RM0 000:0ba
+		$30000bbl { 'STR' "dc12v.iff" }  // IFF RM0 000:0bb
+		$30000bcl { 'STR' "dc24v.iff" }  // IFF RM0 000:0bc
+		$30000bdl { 'STR' "dc_wiring.iff" }  // IFF RM0 000:0bd
+		$30000bel { 'STR' "pv_isolated.iff" }  // IFF RM0 000:0be
+		$30000bfl { 'STR' "pv_connected.iff" }  // IFF RM0 000:0bf
+		$30000c0l { 'STR' "existing24vstrip.iff" }  // IFF RM0 000:0c0
+		$30000c1l { 'STR' "headlegend.iff" }  // IFF RM0 000:0c1
+		$30000c2l { 'STR' "silllegend.iff" }  // IFF RM0 000:0c2
+		$30000c3l { 'STR' "jointlegend.iff" }  // IFF RM0 000:0c3
+		$30000c4l { 'STR' "pvlegend.iff" }  // IFF RM0 000:0c4
+		$30000c5l { 'STR' "overviewlegend.iff" }  // IFF RM0 000:0c5
+		$30000c6l { 'STR' "screenlegend.iff" }  // IFF RM0 000:0c6
+		$30000c7l { 'STR' "steplegend0.iff" }  // IFF RM0 000:0c7
+		$30000c8l { 'STR' "steplegend1.iff" }  // IFF RM0 000:0c8
+		$30000c9l { 'STR' "steplegend2.iff" }  // IFF RM0 000:0c9
+		$30000cal { 'STR' "steplegend3.iff" }  // IFF RM0 000:0ca
+		$30000cbl { 'STR' "steplegend4.iff" }  // IFF RM0 000:0cb
+		$30000ccl { 'STR' "screenrelease.iff" }  // IFF RM0 000:0cc
+		$30000cdl { 'STR' "screenlift.iff" }  // IFF RM0 000:0cd
+		$30000cel { 'STR' "inspectionfooter.iff" }  // IFF RM0 000:0ce
+		$30000cfl { 'STR' "inspectionkeys.iff" }  // IFF RM0 000:0cf
+		$30000d0l { 'STR' "solarhandling.iff" }  // IFF RM0 000:0d0
+		$30000d1l { 'STR' "taga.iff" }  // IFF RM0 000:0d1
+		$30000d2l { 'STR' "tagb.iff" }  // IFF RM0 000:0d2
+		$30000d3l { 'STR' "tagc.iff" }  // IFF RM0 000:0d3
+		$30000d4l { 'STR' "tagd.iff" }  // IFF RM0 000:0d4
+		$30000d5l { 'STR' "tage.iff" }  // IFF RM0 000:0d5
+		$30000d6l { 'STR' "tagf.iff" }  // IFF RM0 000:0d6
+		$30000d7l { 'STR' "tagg.iff" }  // IFF RM0 000:0d7
+		$30000d8l { 'STR' "tagj.iff" }  // IFF RM0 000:0d8
+		$30000d9l { 'STR' "tagrim.iff" }  // IFF RM0 000:0d9
+		$30000dal { 'STR' "headgapwitness.iff" }  // IFF RM0 000:0da
+		$30000dbl { 'STR' "liftwitness.iff" }  // IFF RM0 000:0db
+		$30000dcl { 'STR' "screenliftwitness.iff" }  // IFF RM0 000:0dc
 	}
 	{ 'ALGN' .align(2048) }
 	{ 'LVL' [ "balcony_window.lvl" ] }
@@ -164,109 +270,215 @@
 		{ 'ASS' $3000009l [ "c1_magnets.iff" ] }  // IFF RM0 000:009
 		{ 'ASS' $300000al [ "c1_rain.iff" ] }  // IFF RM0 000:00a
 		{ 'ASS' $300000bl [ "c1_rainsection.iff" ] }  // IFF RM0 000:00b
-		{ 'ASS' $300000cl [ "c1_rim.iff" ] }  // IFF RM0 000:00c
-		{ 'ASS' $300000dl [ "c1_pv60.iff" ] }  // IFF RM0 000:00d
-		{ 'ASS' $300000el [ "c1_pvsection.iff" ] }  // IFF RM0 000:00e
-		{ 'ASS' $300000fl [ "c1_fill60.iff" ] }  // IFF RM0 000:00f
-		{ 'ASS' $3000010l [ "c1_seals.iff" ] }  // IFF RM0 000:010
-		{ 'ASS' $3000011l [ "c1_shoes.iff" ] }  // IFF RM0 000:011
-		{ 'ASS' $3000012l [ "c1_catchbase.iff" ] }  // IFF RM0 000:012
-		{ 'ASS' $3000013l [ "c1_catches.iff" ] }  // IFF RM0 000:013
-		{ 'ASS' $3000014l [ "c1_screenlock.iff" ] }  // IFF RM0 000:014
-		{ 'ASS' $3000015l [ "c2_screen.iff" ] }  // IFF RM0 000:015
-		{ 'ASS' $3000016l [ "c2_screen_section.iff" ] }  // IFF RM0 000:016
-		{ 'ASS' $3000017l [ "c2_mesh.iff" ] }  // IFF RM0 000:017
-		{ 'ASS' $3000018l [ "c2_magnets.iff" ] }  // IFF RM0 000:018
-		{ 'ASS' $3000019l [ "c2_rain.iff" ] }  // IFF RM0 000:019
-		{ 'ASS' $300001al [ "c2_rainsection.iff" ] }  // IFF RM0 000:01a
-		{ 'ASS' $300001bl [ "c2_rim.iff" ] }  // IFF RM0 000:01b
-		{ 'ASS' $300001cl [ "c2_pv60.iff" ] }  // IFF RM0 000:01c
-		{ 'ASS' $300001dl [ "c2_pvsection.iff" ] }  // IFF RM0 000:01d
-		{ 'ASS' $300001el [ "c2_fill60.iff" ] }  // IFF RM0 000:01e
-		{ 'ASS' $300001fl [ "c2_seals.iff" ] }  // IFF RM0 000:01f
-		{ 'ASS' $3000020l [ "c2_shoes.iff" ] }  // IFF RM0 000:020
-		{ 'ASS' $3000021l [ "c2_catchbase.iff" ] }  // IFF RM0 000:021
-		{ 'ASS' $3000022l [ "c2_catches.iff" ] }  // IFF RM0 000:022
-		{ 'ASS' $3000023l [ "c2_screenlock.iff" ] }  // IFF RM0 000:023
-		{ 'ASS' $3000024l [ "c3_screen.iff" ] }  // IFF RM0 000:024
-		{ 'ASS' $3000025l [ "c3_screen_section.iff" ] }  // IFF RM0 000:025
-		{ 'ASS' $3000026l [ "c3_mesh.iff" ] }  // IFF RM0 000:026
-		{ 'ASS' $3000027l [ "c3_magnets.iff" ] }  // IFF RM0 000:027
-		{ 'ASS' $3000028l [ "c3_rain.iff" ] }  // IFF RM0 000:028
-		{ 'ASS' $3000029l [ "c3_rainsection.iff" ] }  // IFF RM0 000:029
-		{ 'ASS' $300002al [ "c3_rim.iff" ] }  // IFF RM0 000:02a
-		{ 'ASS' $300002bl [ "c3_pv60.iff" ] }  // IFF RM0 000:02b
-		{ 'ASS' $300002cl [ "c3_pvsection.iff" ] }  // IFF RM0 000:02c
-		{ 'ASS' $300002dl [ "c3_fill60.iff" ] }  // IFF RM0 000:02d
-		{ 'ASS' $300002el [ "c3_seals.iff" ] }  // IFF RM0 000:02e
-		{ 'ASS' $300002fl [ "c3_shoes.iff" ] }  // IFF RM0 000:02f
-		{ 'ASS' $3000030l [ "c3_catchbase.iff" ] }  // IFF RM0 000:030
-		{ 'ASS' $3000031l [ "c3_catches.iff" ] }  // IFF RM0 000:031
-		{ 'ASS' $3000032l [ "c3_screenlock.iff" ] }  // IFF RM0 000:032
-		{ 'ASS' $3000033l [ "c4_screen.iff" ] }  // IFF RM0 000:033
-		{ 'ASS' $3000034l [ "c4_screen_section.iff" ] }  // IFF RM0 000:034
-		{ 'ASS' $3000035l [ "c4_mesh.iff" ] }  // IFF RM0 000:035
-		{ 'ASS' $3000036l [ "c4_magnets.iff" ] }  // IFF RM0 000:036
-		{ 'ASS' $3000037l [ "c4_rain.iff" ] }  // IFF RM0 000:037
-		{ 'ASS' $3000038l [ "c4_rainsection.iff" ] }  // IFF RM0 000:038
-		{ 'ASS' $3000039l [ "c4_rim.iff" ] }  // IFF RM0 000:039
-		{ 'ASS' $300003al [ "c4_pv60.iff" ] }  // IFF RM0 000:03a
-		{ 'ASS' $300003bl [ "c4_pvsection.iff" ] }  // IFF RM0 000:03b
-		{ 'ASS' $300003cl [ "c4_fill60.iff" ] }  // IFF RM0 000:03c
-		{ 'ASS' $300003dl [ "c4_seals.iff" ] }  // IFF RM0 000:03d
-		{ 'ASS' $300003el [ "c4_shoes.iff" ] }  // IFF RM0 000:03e
-		{ 'ASS' $300003fl [ "c4_catchbase.iff" ] }  // IFF RM0 000:03f
-		{ 'ASS' $3000040l [ "c4_catches.iff" ] }  // IFF RM0 000:040
-		{ 'ASS' $3000041l [ "c4_screenlock.iff" ] }  // IFF RM0 000:041
-		{ 'ASS' $3000042l [ "c5_screen.iff" ] }  // IFF RM0 000:042
-		{ 'ASS' $3000043l [ "c5_screen_section.iff" ] }  // IFF RM0 000:043
-		{ 'ASS' $3000044l [ "c5_mesh.iff" ] }  // IFF RM0 000:044
-		{ 'ASS' $3000045l [ "c5_magnets.iff" ] }  // IFF RM0 000:045
-		{ 'ASS' $3000046l [ "c5_rain.iff" ] }  // IFF RM0 000:046
-		{ 'ASS' $3000047l [ "c5_rainsection.iff" ] }  // IFF RM0 000:047
-		{ 'ASS' $3000048l [ "c5_rim.iff" ] }  // IFF RM0 000:048
-		{ 'ASS' $3000049l [ "c5_pv60.iff" ] }  // IFF RM0 000:049
-		{ 'ASS' $300004al [ "c5_pvsection.iff" ] }  // IFF RM0 000:04a
-		{ 'ASS' $300004bl [ "c5_fill60.iff" ] }  // IFF RM0 000:04b
-		{ 'ASS' $300004cl [ "c5_seals.iff" ] }  // IFF RM0 000:04c
-		{ 'ASS' $300004dl [ "c5_shoes.iff" ] }  // IFF RM0 000:04d
-		{ 'ASS' $300004el [ "c5_catchbase.iff" ] }  // IFF RM0 000:04e
-		{ 'ASS' $300004fl [ "c5_catches.iff" ] }  // IFF RM0 000:04f
-		{ 'ASS' $3000050l [ "c5_screenlock.iff" ] }  // IFF RM0 000:050
-		{ 'ASS' $3000051l [ "c6_screen.iff" ] }  // IFF RM0 000:051
-		{ 'ASS' $3000052l [ "c6_screen_section.iff" ] }  // IFF RM0 000:052
-		{ 'ASS' $3000053l [ "c6_mesh.iff" ] }  // IFF RM0 000:053
-		{ 'ASS' $3000054l [ "c6_magnets.iff" ] }  // IFF RM0 000:054
-		{ 'ASS' $3000055l [ "c6_rain.iff" ] }  // IFF RM0 000:055
-		{ 'ASS' $3000056l [ "c6_rainsection.iff" ] }  // IFF RM0 000:056
-		{ 'ASS' $3000057l [ "c6_rim.iff" ] }  // IFF RM0 000:057
-		{ 'ASS' $3000058l [ "c6_pv60.iff" ] }  // IFF RM0 000:058
-		{ 'ASS' $3000059l [ "c6_pvsection.iff" ] }  // IFF RM0 000:059
-		{ 'ASS' $300005al [ "c6_fill60.iff" ] }  // IFF RM0 000:05a
-		{ 'ASS' $300005bl [ "c6_seals.iff" ] }  // IFF RM0 000:05b
-		{ 'ASS' $300005cl [ "c6_shoes.iff" ] }  // IFF RM0 000:05c
-		{ 'ASS' $300005dl [ "c6_catchbase.iff" ] }  // IFF RM0 000:05d
-		{ 'ASS' $300005el [ "c6_catches.iff" ] }  // IFF RM0 000:05e
-		{ 'ASS' $300005fl [ "c6_screenlock.iff" ] }  // IFF RM0 000:05f
-		{ 'ASS' $3000060l [ "wallcontext.iff" ] }  // IFF RM0 000:060
-		{ 'ASS' $3000061l [ "studiobackdrop.iff" ] }  // IFF RM0 000:061
-		{ 'ASS' $3000062l [ "metreruler.iff" ] }  // IFF RM0 000:062
-		{ 'ASS' $3000063l [ "highlight1.iff" ] }  // IFF RM0 000:063
-		{ 'ASS' $3000064l [ "highlight2.iff" ] }  // IFF RM0 000:064
-		{ 'ASS' $3000065l [ "highlight3.iff" ] }  // IFF RM0 000:065
-		{ 'ASS' $3000066l [ "highlight4.iff" ] }  // IFF RM0 000:066
-		{ 'ASS' $3000067l [ "highlight5.iff" ] }  // IFF RM0 000:067
-		{ 'ASS' $3000068l [ "highlight6.iff" ] }  // IFF RM0 000:068
-		{ 'ASS' $3000069l [ "labels.iff" ] }  // IFF RM0 000:069
-		{ 'ASS' $300006al [ "mppt.iff" ] }  // IFF RM0 000:06a
-		{ 'ASS' $300006bl [ "battery_bms.iff" ] }  // IFF RM0 000:06b
-		{ 'ASS' $300006cl [ "protection.iff" ] }  // IFF RM0 000:06c
-		{ 'ASS' $300006dl [ "dc12v.iff" ] }  // IFF RM0 000:06d
-		{ 'ASS' $300006el [ "dc24v.iff" ] }  // IFF RM0 000:06e
-		{ 'ASS' $300006fl [ "dc_wiring.iff" ] }  // IFF RM0 000:06f
-		{ 'ASS' $3000070l [ "pv_isolated.iff" ] }  // IFF RM0 000:070
-		{ 'ASS' $3000071l [ "pv_connected.iff" ] }  // IFF RM0 000:071
-		{ 'ASS' $3000072l [ "existing24vstrip.iff" ] }  // IFF RM0 000:072
+		{ 'ASS' $300000cl [ "c1_raincaps.iff" ] }  // IFF RM0 000:00c
+		{ 'ASS' $300000dl [ "c1_rainstrike.iff" ] }  // IFF RM0 000:00d
+		{ 'ASS' $300000el [ "c1_pvstrike.iff" ] }  // IFF RM0 000:00e
+		{ 'ASS' $300000fl [ "c1_rim.iff" ] }  // IFF RM0 000:00f
+		{ 'ASS' $3000010l [ "c1_rimadapter.iff" ] }  // IFF RM0 000:010
+		{ 'ASS' $3000011l [ "c1_pv60.iff" ] }  // IFF RM0 000:011
+		{ 'ASS' $3000012l [ "c1_pvsection.iff" ] }  // IFF RM0 000:012
+		{ 'ASS' $3000013l [ "c1_fill60.iff" ] }  // IFF RM0 000:013
+		{ 'ASS' $3000014l [ "c1_seals.iff" ] }  // IFF RM0 000:014
+		{ 'ASS' $3000015l [ "c1_shoes.iff" ] }  // IFF RM0 000:015
+		{ 'ASS' $3000016l [ "c1_seatpads.iff" ] }  // IFF RM0 000:016
+		{ 'ASS' $3000017l [ "c1_catch1.iff" ] }  // IFF RM0 000:017
+		{ 'ASS' $3000018l [ "c1_catchpad1.iff" ] }  // IFF RM0 000:018
+		{ 'ASS' $3000019l [ "c1_catch2.iff" ] }  // IFF RM0 000:019
+		{ 'ASS' $300001al [ "c1_catchpad2.iff" ] }  // IFF RM0 000:01a
+		{ 'ASS' $300001bl [ "c1_catchbase.iff" ] }  // IFF RM0 000:01b
+		{ 'ASS' $300001cl [ "c1_fixings.iff" ] }  // IFF RM0 000:01c
+		{ 'ASS' $300001dl [ "c1_screenlock1.iff" ] }  // IFF RM0 000:01d
+		{ 'ASS' $300001el [ "c1_screenlowerlock1.iff" ] }  // IFF RM0 000:01e
+		{ 'ASS' $300001fl [ "c1_screenlock2.iff" ] }  // IFF RM0 000:01f
+		{ 'ASS' $3000020l [ "c1_screenlowerlock2.iff" ] }  // IFF RM0 000:020
+		{ 'ASS' $3000021l [ "c1_screenbase.iff" ] }  // IFF RM0 000:021
+		{ 'ASS' $3000022l [ "c2_screen.iff" ] }  // IFF RM0 000:022
+		{ 'ASS' $3000023l [ "c2_screen_section.iff" ] }  // IFF RM0 000:023
+		{ 'ASS' $3000024l [ "c2_mesh.iff" ] }  // IFF RM0 000:024
+		{ 'ASS' $3000025l [ "c2_magnets.iff" ] }  // IFF RM0 000:025
+		{ 'ASS' $3000026l [ "c2_rain.iff" ] }  // IFF RM0 000:026
+		{ 'ASS' $3000027l [ "c2_rainsection.iff" ] }  // IFF RM0 000:027
+		{ 'ASS' $3000028l [ "c2_raincaps.iff" ] }  // IFF RM0 000:028
+		{ 'ASS' $3000029l [ "c2_rainstrike.iff" ] }  // IFF RM0 000:029
+		{ 'ASS' $300002al [ "c2_pvstrike.iff" ] }  // IFF RM0 000:02a
+		{ 'ASS' $300002bl [ "c2_rim.iff" ] }  // IFF RM0 000:02b
+		{ 'ASS' $300002cl [ "c2_rimadapter.iff" ] }  // IFF RM0 000:02c
+		{ 'ASS' $300002dl [ "c2_pv60.iff" ] }  // IFF RM0 000:02d
+		{ 'ASS' $300002el [ "c2_pvsection.iff" ] }  // IFF RM0 000:02e
+		{ 'ASS' $300002fl [ "c2_fill60.iff" ] }  // IFF RM0 000:02f
+		{ 'ASS' $3000030l [ "c2_seals.iff" ] }  // IFF RM0 000:030
+		{ 'ASS' $3000031l [ "c2_shoes.iff" ] }  // IFF RM0 000:031
+		{ 'ASS' $3000032l [ "c2_seatpads.iff" ] }  // IFF RM0 000:032
+		{ 'ASS' $3000033l [ "c2_catch1.iff" ] }  // IFF RM0 000:033
+		{ 'ASS' $3000034l [ "c2_catchpad1.iff" ] }  // IFF RM0 000:034
+		{ 'ASS' $3000035l [ "c2_catch2.iff" ] }  // IFF RM0 000:035
+		{ 'ASS' $3000036l [ "c2_catchpad2.iff" ] }  // IFF RM0 000:036
+		{ 'ASS' $3000037l [ "c2_catchbase.iff" ] }  // IFF RM0 000:037
+		{ 'ASS' $3000038l [ "c2_fixings.iff" ] }  // IFF RM0 000:038
+		{ 'ASS' $3000039l [ "c2_screenlock1.iff" ] }  // IFF RM0 000:039
+		{ 'ASS' $300003al [ "c2_screenlowerlock1.iff" ] }  // IFF RM0 000:03a
+		{ 'ASS' $300003bl [ "c2_screenlock2.iff" ] }  // IFF RM0 000:03b
+		{ 'ASS' $300003cl [ "c2_screenlowerlock2.iff" ] }  // IFF RM0 000:03c
+		{ 'ASS' $300003dl [ "c2_screenbase.iff" ] }  // IFF RM0 000:03d
+		{ 'ASS' $300003el [ "c3_screen.iff" ] }  // IFF RM0 000:03e
+		{ 'ASS' $300003fl [ "c3_screen_section.iff" ] }  // IFF RM0 000:03f
+		{ 'ASS' $3000040l [ "c3_mesh.iff" ] }  // IFF RM0 000:040
+		{ 'ASS' $3000041l [ "c3_magnets.iff" ] }  // IFF RM0 000:041
+		{ 'ASS' $3000042l [ "c3_rain.iff" ] }  // IFF RM0 000:042
+		{ 'ASS' $3000043l [ "c3_rainsection.iff" ] }  // IFF RM0 000:043
+		{ 'ASS' $3000044l [ "c3_raincaps.iff" ] }  // IFF RM0 000:044
+		{ 'ASS' $3000045l [ "c3_rainstrike.iff" ] }  // IFF RM0 000:045
+		{ 'ASS' $3000046l [ "c3_pvstrike.iff" ] }  // IFF RM0 000:046
+		{ 'ASS' $3000047l [ "c3_rim.iff" ] }  // IFF RM0 000:047
+		{ 'ASS' $3000048l [ "c3_rimadapter.iff" ] }  // IFF RM0 000:048
+		{ 'ASS' $3000049l [ "c3_pv60.iff" ] }  // IFF RM0 000:049
+		{ 'ASS' $300004al [ "c3_pvsection.iff" ] }  // IFF RM0 000:04a
+		{ 'ASS' $300004bl [ "c3_fill60.iff" ] }  // IFF RM0 000:04b
+		{ 'ASS' $300004cl [ "c3_seals.iff" ] }  // IFF RM0 000:04c
+		{ 'ASS' $300004dl [ "c3_shoes.iff" ] }  // IFF RM0 000:04d
+		{ 'ASS' $300004el [ "c3_seatpads.iff" ] }  // IFF RM0 000:04e
+		{ 'ASS' $300004fl [ "c3_catch1.iff" ] }  // IFF RM0 000:04f
+		{ 'ASS' $3000050l [ "c3_catchpad1.iff" ] }  // IFF RM0 000:050
+		{ 'ASS' $3000051l [ "c3_catch2.iff" ] }  // IFF RM0 000:051
+		{ 'ASS' $3000052l [ "c3_catchpad2.iff" ] }  // IFF RM0 000:052
+		{ 'ASS' $3000053l [ "c3_catchbase.iff" ] }  // IFF RM0 000:053
+		{ 'ASS' $3000054l [ "c3_fixings.iff" ] }  // IFF RM0 000:054
+		{ 'ASS' $3000055l [ "c3_screenlock1.iff" ] }  // IFF RM0 000:055
+		{ 'ASS' $3000056l [ "c3_screenlowerlock1.iff" ] }  // IFF RM0 000:056
+		{ 'ASS' $3000057l [ "c3_screenlock2.iff" ] }  // IFF RM0 000:057
+		{ 'ASS' $3000058l [ "c3_screenlowerlock2.iff" ] }  // IFF RM0 000:058
+		{ 'ASS' $3000059l [ "c3_screenbase.iff" ] }  // IFF RM0 000:059
+		{ 'ASS' $300005al [ "c4_screen.iff" ] }  // IFF RM0 000:05a
+		{ 'ASS' $300005bl [ "c4_screen_section.iff" ] }  // IFF RM0 000:05b
+		{ 'ASS' $300005cl [ "c4_mesh.iff" ] }  // IFF RM0 000:05c
+		{ 'ASS' $300005dl [ "c4_magnets.iff" ] }  // IFF RM0 000:05d
+		{ 'ASS' $300005el [ "c4_rain.iff" ] }  // IFF RM0 000:05e
+		{ 'ASS' $300005fl [ "c4_rainsection.iff" ] }  // IFF RM0 000:05f
+		{ 'ASS' $3000060l [ "c4_raincaps.iff" ] }  // IFF RM0 000:060
+		{ 'ASS' $3000061l [ "c4_rainstrike.iff" ] }  // IFF RM0 000:061
+		{ 'ASS' $3000062l [ "c4_pvstrike.iff" ] }  // IFF RM0 000:062
+		{ 'ASS' $3000063l [ "c4_rim.iff" ] }  // IFF RM0 000:063
+		{ 'ASS' $3000064l [ "c4_rimadapter.iff" ] }  // IFF RM0 000:064
+		{ 'ASS' $3000065l [ "c4_pv60.iff" ] }  // IFF RM0 000:065
+		{ 'ASS' $3000066l [ "c4_pvsection.iff" ] }  // IFF RM0 000:066
+		{ 'ASS' $3000067l [ "c4_fill60.iff" ] }  // IFF RM0 000:067
+		{ 'ASS' $3000068l [ "c4_seals.iff" ] }  // IFF RM0 000:068
+		{ 'ASS' $3000069l [ "c4_shoes.iff" ] }  // IFF RM0 000:069
+		{ 'ASS' $300006al [ "c4_seatpads.iff" ] }  // IFF RM0 000:06a
+		{ 'ASS' $300006bl [ "c4_catch1.iff" ] }  // IFF RM0 000:06b
+		{ 'ASS' $300006cl [ "c4_catchpad1.iff" ] }  // IFF RM0 000:06c
+		{ 'ASS' $300006dl [ "c4_catch2.iff" ] }  // IFF RM0 000:06d
+		{ 'ASS' $300006el [ "c4_catchpad2.iff" ] }  // IFF RM0 000:06e
+		{ 'ASS' $300006fl [ "c4_catchbase.iff" ] }  // IFF RM0 000:06f
+		{ 'ASS' $3000070l [ "c4_fixings.iff" ] }  // IFF RM0 000:070
+		{ 'ASS' $3000071l [ "c4_screenlock1.iff" ] }  // IFF RM0 000:071
+		{ 'ASS' $3000072l [ "c4_screenlowerlock1.iff" ] }  // IFF RM0 000:072
+		{ 'ASS' $3000073l [ "c4_screenlock2.iff" ] }  // IFF RM0 000:073
+		{ 'ASS' $3000074l [ "c4_screenlowerlock2.iff" ] }  // IFF RM0 000:074
+		{ 'ASS' $3000075l [ "c4_screenbase.iff" ] }  // IFF RM0 000:075
+		{ 'ASS' $3000076l [ "c5_screen.iff" ] }  // IFF RM0 000:076
+		{ 'ASS' $3000077l [ "c5_screen_section.iff" ] }  // IFF RM0 000:077
+		{ 'ASS' $3000078l [ "c5_mesh.iff" ] }  // IFF RM0 000:078
+		{ 'ASS' $3000079l [ "c5_magnets.iff" ] }  // IFF RM0 000:079
+		{ 'ASS' $300007al [ "c5_rain.iff" ] }  // IFF RM0 000:07a
+		{ 'ASS' $300007bl [ "c5_rainsection.iff" ] }  // IFF RM0 000:07b
+		{ 'ASS' $300007cl [ "c5_raincaps.iff" ] }  // IFF RM0 000:07c
+		{ 'ASS' $300007dl [ "c5_rainstrike.iff" ] }  // IFF RM0 000:07d
+		{ 'ASS' $300007el [ "c5_pvstrike.iff" ] }  // IFF RM0 000:07e
+		{ 'ASS' $300007fl [ "c5_rim.iff" ] }  // IFF RM0 000:07f
+		{ 'ASS' $3000080l [ "c5_rimadapter.iff" ] }  // IFF RM0 000:080
+		{ 'ASS' $3000081l [ "c5_pv60.iff" ] }  // IFF RM0 000:081
+		{ 'ASS' $3000082l [ "c5_pvsection.iff" ] }  // IFF RM0 000:082
+		{ 'ASS' $3000083l [ "c5_fill60.iff" ] }  // IFF RM0 000:083
+		{ 'ASS' $3000084l [ "c5_seals.iff" ] }  // IFF RM0 000:084
+		{ 'ASS' $3000085l [ "c5_shoes.iff" ] }  // IFF RM0 000:085
+		{ 'ASS' $3000086l [ "c5_seatpads.iff" ] }  // IFF RM0 000:086
+		{ 'ASS' $3000087l [ "c5_catch1.iff" ] }  // IFF RM0 000:087
+		{ 'ASS' $3000088l [ "c5_catchpad1.iff" ] }  // IFF RM0 000:088
+		{ 'ASS' $3000089l [ "c5_catch2.iff" ] }  // IFF RM0 000:089
+		{ 'ASS' $300008al [ "c5_catchpad2.iff" ] }  // IFF RM0 000:08a
+		{ 'ASS' $300008bl [ "c5_catchbase.iff" ] }  // IFF RM0 000:08b
+		{ 'ASS' $300008cl [ "c5_fixings.iff" ] }  // IFF RM0 000:08c
+		{ 'ASS' $300008dl [ "c5_screenlock1.iff" ] }  // IFF RM0 000:08d
+		{ 'ASS' $300008el [ "c5_screenlowerlock1.iff" ] }  // IFF RM0 000:08e
+		{ 'ASS' $300008fl [ "c5_screenlock2.iff" ] }  // IFF RM0 000:08f
+		{ 'ASS' $3000090l [ "c5_screenlowerlock2.iff" ] }  // IFF RM0 000:090
+		{ 'ASS' $3000091l [ "c5_screenbase.iff" ] }  // IFF RM0 000:091
+		{ 'ASS' $3000092l [ "c6_screen.iff" ] }  // IFF RM0 000:092
+		{ 'ASS' $3000093l [ "c6_screen_section.iff" ] }  // IFF RM0 000:093
+		{ 'ASS' $3000094l [ "c6_mesh.iff" ] }  // IFF RM0 000:094
+		{ 'ASS' $3000095l [ "c6_magnets.iff" ] }  // IFF RM0 000:095
+		{ 'ASS' $3000096l [ "c6_rain.iff" ] }  // IFF RM0 000:096
+		{ 'ASS' $3000097l [ "c6_rainsection.iff" ] }  // IFF RM0 000:097
+		{ 'ASS' $3000098l [ "c6_raincaps.iff" ] }  // IFF RM0 000:098
+		{ 'ASS' $3000099l [ "c6_rainstrike.iff" ] }  // IFF RM0 000:099
+		{ 'ASS' $300009al [ "c6_pvstrike.iff" ] }  // IFF RM0 000:09a
+		{ 'ASS' $300009bl [ "c6_rim.iff" ] }  // IFF RM0 000:09b
+		{ 'ASS' $300009cl [ "c6_rimadapter.iff" ] }  // IFF RM0 000:09c
+		{ 'ASS' $300009dl [ "c6_pv60.iff" ] }  // IFF RM0 000:09d
+		{ 'ASS' $300009el [ "c6_pvsection.iff" ] }  // IFF RM0 000:09e
+		{ 'ASS' $300009fl [ "c6_fill60.iff" ] }  // IFF RM0 000:09f
+		{ 'ASS' $30000a0l [ "c6_seals.iff" ] }  // IFF RM0 000:0a0
+		{ 'ASS' $30000a1l [ "c6_shoes.iff" ] }  // IFF RM0 000:0a1
+		{ 'ASS' $30000a2l [ "c6_seatpads.iff" ] }  // IFF RM0 000:0a2
+		{ 'ASS' $30000a3l [ "c6_catch1.iff" ] }  // IFF RM0 000:0a3
+		{ 'ASS' $30000a4l [ "c6_catchpad1.iff" ] }  // IFF RM0 000:0a4
+		{ 'ASS' $30000a5l [ "c6_catch2.iff" ] }  // IFF RM0 000:0a5
+		{ 'ASS' $30000a6l [ "c6_catchpad2.iff" ] }  // IFF RM0 000:0a6
+		{ 'ASS' $30000a7l [ "c6_catchbase.iff" ] }  // IFF RM0 000:0a7
+		{ 'ASS' $30000a8l [ "c6_fixings.iff" ] }  // IFF RM0 000:0a8
+		{ 'ASS' $30000a9l [ "c6_screenlock1.iff" ] }  // IFF RM0 000:0a9
+		{ 'ASS' $30000aal [ "c6_screenlowerlock1.iff" ] }  // IFF RM0 000:0aa
+		{ 'ASS' $30000abl [ "c6_screenlock2.iff" ] }  // IFF RM0 000:0ab
+		{ 'ASS' $30000acl [ "c6_screenlowerlock2.iff" ] }  // IFF RM0 000:0ac
+		{ 'ASS' $30000adl [ "c6_screenbase.iff" ] }  // IFF RM0 000:0ad
+		{ 'ASS' $30000ael [ "wallcontext.iff" ] }  // IFF RM0 000:0ae
+		{ 'ASS' $30000afl [ "studiobackdrop.iff" ] }  // IFF RM0 000:0af
+		{ 'ASS' $30000b0l [ "metreruler.iff" ] }  // IFF RM0 000:0b0
+		{ 'ASS' $30000b1l [ "highlight1.iff" ] }  // IFF RM0 000:0b1
+		{ 'ASS' $30000b2l [ "highlight2.iff" ] }  // IFF RM0 000:0b2
+		{ 'ASS' $30000b3l [ "highlight3.iff" ] }  // IFF RM0 000:0b3
+		{ 'ASS' $30000b4l [ "highlight4.iff" ] }  // IFF RM0 000:0b4
+		{ 'ASS' $30000b5l [ "highlight5.iff" ] }  // IFF RM0 000:0b5
+		{ 'ASS' $30000b6l [ "highlight6.iff" ] }  // IFF RM0 000:0b6
+		{ 'ASS' $30000b7l [ "labels.iff" ] }  // IFF RM0 000:0b7
+		{ 'ASS' $30000b8l [ "mppt.iff" ] }  // IFF RM0 000:0b8
+		{ 'ASS' $30000b9l [ "battery_bms.iff" ] }  // IFF RM0 000:0b9
+		{ 'ASS' $30000bal [ "protection.iff" ] }  // IFF RM0 000:0ba
+		{ 'ASS' $30000bbl [ "dc12v.iff" ] }  // IFF RM0 000:0bb
+		{ 'ASS' $30000bcl [ "dc24v.iff" ] }  // IFF RM0 000:0bc
+		{ 'ASS' $30000bdl [ "dc_wiring.iff" ] }  // IFF RM0 000:0bd
+		{ 'ASS' $30000bel [ "pv_isolated.iff" ] }  // IFF RM0 000:0be
+		{ 'ASS' $30000bfl [ "pv_connected.iff" ] }  // IFF RM0 000:0bf
+		{ 'ASS' $30000c0l [ "existing24vstrip.iff" ] }  // IFF RM0 000:0c0
+		{ 'ASS' $30000c1l [ "headlegend.iff" ] }  // IFF RM0 000:0c1
+		{ 'ASS' $30000c2l [ "silllegend.iff" ] }  // IFF RM0 000:0c2
+		{ 'ASS' $30000c3l [ "jointlegend.iff" ] }  // IFF RM0 000:0c3
+		{ 'ASS' $30000c4l [ "pvlegend.iff" ] }  // IFF RM0 000:0c4
+		{ 'ASS' $30000c5l [ "overviewlegend.iff" ] }  // IFF RM0 000:0c5
+		{ 'ASS' $30000c6l [ "screenlegend.iff" ] }  // IFF RM0 000:0c6
+		{ 'ASS' $30000c7l [ "steplegend0.iff" ] }  // IFF RM0 000:0c7
+		{ 'ASS' $30000c8l [ "steplegend1.iff" ] }  // IFF RM0 000:0c8
+		{ 'ASS' $30000c9l [ "steplegend2.iff" ] }  // IFF RM0 000:0c9
+		{ 'ASS' $30000cal [ "steplegend3.iff" ] }  // IFF RM0 000:0ca
+		{ 'ASS' $30000cbl [ "steplegend4.iff" ] }  // IFF RM0 000:0cb
+		{ 'ASS' $30000ccl [ "screenrelease.iff" ] }  // IFF RM0 000:0cc
+		{ 'ASS' $30000cdl [ "screenlift.iff" ] }  // IFF RM0 000:0cd
+		{ 'ASS' $30000cel [ "inspectionfooter.iff" ] }  // IFF RM0 000:0ce
+		{ 'ASS' $30000cfl [ "inspectionkeys.iff" ] }  // IFF RM0 000:0cf
+		{ 'ASS' $30000d0l [ "solarhandling.iff" ] }  // IFF RM0 000:0d0
+		{ 'ASS' $30000d1l [ "taga.iff" ] }  // IFF RM0 000:0d1
+		{ 'ASS' $30000d2l [ "tagb.iff" ] }  // IFF RM0 000:0d2
+		{ 'ASS' $30000d3l [ "tagc.iff" ] }  // IFF RM0 000:0d3
+		{ 'ASS' $30000d4l [ "tagd.iff" ] }  // IFF RM0 000:0d4
+		{ 'ASS' $30000d5l [ "tage.iff" ] }  // IFF RM0 000:0d5
+		{ 'ASS' $30000d6l [ "tagf.iff" ] }  // IFF RM0 000:0d6
+		{ 'ASS' $30000d7l [ "tagg.iff" ] }  // IFF RM0 000:0d7
+		{ 'ASS' $30000d8l [ "tagj.iff" ] }  // IFF RM0 000:0d8
+		{ 'ASS' $30000d9l [ "tagrim.iff" ] }  // IFF RM0 000:0d9
+		{ 'ASS' $30000dal [ "headgapwitness.iff" ] }  // IFF RM0 000:0da
+		{ 'ASS' $30000dbl [ "liftwitness.iff" ] }  // IFF RM0 000:0db
+		{ 'ASS' $30000dcl [ "screenliftwitness.iff" ] }  // IFF RM0 000:0dc
 	}
 	{ 'ALGN' .align(2048) }
 }

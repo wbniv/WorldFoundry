@@ -19,6 +19,17 @@ J‑4020863dc332, [recipe](time-of-day-check.json): Corolla Gauge, Local to Nigh
 
 [![Corolla Gauge on cast1: Night chosen, Night scene, Local chosen, Local scene](time-of-day.png)](time-of-day.png)
 
+## Clocks: a saved Time of day: PASS
+
+The phone form saves the choice in the app, and the next start applies it. Tested on 2026‑12‑16 between 00:28 and 00:32 by saving the value through the coordinator, then starting the clock:
+
+- Cloudgate Gompa, Day saved: daylight at 00:30 (J‑76682be7f1f8).
+- Corolla Gauge, Night saved: the Night look in the app (J‑51a34bba3243) and as the screensaver.
+
+[![Gompa in daylight at 00:30; Corolla Gauge's Night look as the screensaver](saved-time-of-day.png)](saved-time-of-day.png)
+
+**Runs that do not count.** Before this, cast1 held a one-level Gompa test build (`c4a5f1d6d235…`) and not the Clocks app. Its "menu" start shows Gompa without saved settings, and any other clock ends `target-left-foreground` (J‑27fb3e3a2dcc and six more). Read the installed app's SHA-256 before a test. The Clocks app was put back and verified by J‑0a60c618c034.
+
 ## Frame rate: the new lighting costs nothing measurable
 
 Eleven clocks with fixed artwork now light what they used to draw unlit. One on-screen reading each, soon after the start ([sheet](eleven-clocks.png)): Train Loops 59.7, Bamboo 56.9, Moon Lantern 59.7, Lighthouse 56.0, Anamorphic Shards 59.0, Globe 56.0, Lava lamp 59.4. Mirror and Haze read 91.4, above the display's rate, so that reading is only its start. The three lowest were measured with `profile` (12 s warm-up, 20 s window, Local, one run each):
@@ -35,7 +46,7 @@ One run each cannot show a difference smaller than the launch-to-launch spread.
 
 ## Not checked
 
-The phone's form, the other 11 tanks and 18 clocks with the remote, the looks other than Local for frame rate, memory, and load time.
+The phone's form on a phone (only the saved value it writes), the other 11 tanks and 18 clocks with the remote, the looks other than Local for frame rate, memory, and load time.
 
 ## Restored
 

@@ -1,0 +1,53 @@
+[
+  [
+    "labels-equipment-oblique",
+    {
+      "Configuration": 2,
+      "View": 7,
+      "Labels": 1,
+      "_keys": [
+        [
+          "Up",
+          0.3
+        ],
+        [
+          "Right",
+          0.6
+        ]
+      ]
+    }
+  ],
+  [
+    "labels-controls-oblique",
+    {
+      "Configuration": 1,
+      "View": 0,
+      "Labels": 1,
+      "_keys": [
+        [
+          "Up",
+          0.3
+        ],
+        [
+          "Right",
+          0.6
+        ]
+      ]
+    }
+  ],
+  [
+    "labels-head-pointer",
+    {
+      "Configuration": 1,
+      "View": 4,
+      "Carrier": 3,
+      "Labels": 1,
+      "_keys": [
+        [
+          "Up",
+          0.45
+        ]
+      ]
+    }
+  ]
+]

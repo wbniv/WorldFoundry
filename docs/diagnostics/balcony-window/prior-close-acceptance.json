@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "native_scenarios": 9,
+  "scenarios": [
+    "mesh-inside",
+    "head-close-fitted",
+    "head-close-released",
+    "head-close-cutaway",
+    "sill-close-cutaway",
+    "solar-layers-exploded",
+    "solar-edge-cutaway",
+    "joint-c1-close",
+    "joint-c6-close"
+  ],
+  "scope": "Final bundle: eight close inspection scenarios and normal mesh overview. Prior full runtime capture retained separately.",
+  "engine_sha256": "d1d71fc99fcf0b43a9e7b0a9ae842f6cd1a128adaa9dd48a5eb88ce68a7afb98",
+  "level_sha256": "8ac7c84712a3a4fec8fa07a819413844cf1d48735e525157a3c9295ce71d5fdf",
+  "units_per_metre": 100,
+  "geometry_and_script": {
+    "passed": true,
+    "parts": 93,
+    "units_per_metre": 100,
+    "selected_panel": "Invictus SRF-ME-60",
+    "angle_degrees": 4.4,
+    "maximum_pv_depth_mm": 92.8374,
+    "checks": [
+      "opening and carrier pitch",
+      "six independent screen and insert positions",
+      "selected 60W only",
+      "installed depth bounds for every physical part",
+      "minimum exported polygon area",
+      "actual PV projected geometry",
+      "independent visibility and removal",
+      "all nine settings consumed",
+      "resolved actor references",
+      "standalone built"
+    ],
+    "script_vm": "actual exported script: settings, edge controls, zoom bounds/reset, timed orbit, cutaway visibility/hold debounce and stability passed"
+  },
+  "settings_form_apply": "unverified; direct inspection controls verified"
+}
