@@ -31,6 +31,7 @@ import turns
 import krathong_calendar
 import moon_forth
 import moon_geometry
+import time_of_day as tod
 
 CELLS = ["t", "sod", "hr", "mi", "sec", "day", "key", "ckey", "cday", "tide", "q", "w1", "w2", "w3", "w4", "w5",
          "kr", "kg", "kb", "hor-r", "hor-g", "hor-b", "zen-r", "zen-g", "zen-b", "sun-r", "sun-g", "sun-b", "lit",
@@ -38,6 +39,7 @@ CELLS = ["t", "sod", "hr", "mi", "sec", "day", "key", "ckey", "cday", "tide", "q
          "son", "mon", "i", "u", "bz", "dy", "dz", "az", "sn", "cs", "kk", "sv"]
 assert 600 + len(CELLS) <= 689
 PREVQ = 689
+PREV_LOOK = 873                  # the Time of day choice th-slow last saw: a change is evaluated at once
 SCAN0 = 720                      # the next-turn scan's cells: 720-759 state and results, 760-783 the scan, 784-807 its result
 SCAN_BURST = 20                  # samples per frame: a scan of 182 takes about ten frames, and runs only when a turn has passed
 SCAN_CELLS = ["s", "s0day", "s0sec", "ya", "yb", "yc", "nt", "act", "rdy", "nht", "nhh", "nlt", "nlh", "rday", "rsec", "rise",
@@ -52,7 +54,7 @@ PANEL_CELLS = ["pl", "pv", "ps", "pd", "pe", "pw", "px", "pk", "ph", "pcu", "lx"
 assert len(PANEL_CELLS) <= 50 and not set(PANEL_CELLS) & set(CELLS)
 WORDS = {"floor", "frac", "trunc", "mod", "c01", "x", "y", "z", "a", "b", "c", "sx", "sy", "sz", "col", "byte", "pack",
          "ramp", "tide-sum", "sun", "slow", "palette", "bar-rgb", "recolour", "bars", "boats", "sky", "lights", "clock",
-         "show", "tick", "prevq", "poll", "settings", "scan", "slide", "pframe", "pplace", "pdrum", "pdrums", "panel", "cam@", "paper"} | {"opt-" + k for k in tl.OPTION_CELLS} | {"f-" + k for k in tl.OPTION_CELLS}
+         "show", "tick", "prevq", "poll", "settings", "scan", "slide", "pframe", "pplace", "pdrum", "pdrums", "panel", "cam@", "paper", "look-ha"} | {"opt-" + k for k in tl.OPTION_CELLS} | {"f-" + k for k in tl.OPTION_CELLS}
 WORDS |= {"sc-" + c for c in SCAN_CELLS} | {"sc-y", "sc-add", "sc-turn", "sc-step", "sc-start", "sc-finish", "sc-kept", "sc-res", "sc-append", "sc-replace", "sc-pick"}
 
 
@@ -126,7 +128,14 @@ def sun_words() -> List[str]:
     phi = math.radians(tl.LAT_DEG)
     sp, cp = math.sin(phi), math.cos(phi)
     g = get("g")
+    look = "th-opt-time_of_day th@"
+    s_dawn, s_dusk = (math.sin(math.radians(alt)) for alt in (tl.DAWN_ALT_DEG, tl.DUSK_ALT_DEG))
     return [
+        # the sky's hour angle for a Time of day choice (timeline.look_ha)
+        f": th-look-ha {look} dup {tod.DAY} = if drop {n(tl.DAY_HA)} else {tod.NIGHT} = if {n(tl.NIGHT_HA)} else",
+        f"  {look} {tod.DAWN} = if {n(s_dawn)} else {n(s_dusk)} then",
+        f"  {n(sp)} {get('sd')} * - {n(cp)} {get('cd')} * / acos-rev",
+        f"  {look} {tod.DAWN} = if 0 swap - then then then ;",
         ": th-sun",
         f"  {get('dd')} {get('hh')} 12 - 24 / + {n(tl.YEAR_DAYS)} / {cell('g')} th!",
         # the equation of time (minutes) and the declination (radians): NOAA's series in the year angle
@@ -141,6 +150,7 @@ def sun_words() -> List[str]:
         f"  {get('dec')} {n(1 / (2 * math.pi))} * sincos-rev {cell('cd')} th! {cell('sd')} th!",
         # the hour angle from true solar time, then the unit vector toward the sun
         f"  {get('key')} 60 / {get('eqt')} + {n(4.0 * tl.LON_DEG - 60.0 * tl.ZONE_H)} + 1440 / .5 - {cell('ha')} th!",
+        f"  {look} if th-look-ha {cell('ha')} th! then",
         f"  {get('ha')} sincos-rev {cell('ch')} th! {cell('sh')} th!",
         f"  {n(sp)} {get('sd')} * {n(cp)} {get('cd')} * {get('ch')} * + {cell('up')} th!",
         f"  {n(cp)} {get('sd')} * {n(sp)} {get('cd')} * {get('ch')} * - {cell('no')} th!",
@@ -158,8 +168,7 @@ def slow_words() -> List[str]:
             f"  {get('day')} {tl.EPOCH_DAY} - {cell('dd')} th!",
             f"  {get('key')} 3600 / {cell('hh')} th!",
             "  th-tide-sum",
-            "  th-opt-night_preview th@ if th-key th@ >r 75600 th-key th! 21 th-hh th! th-sun r> th-key th! else th-sun then",
-            "  th-opt-night_preview th@ 873 th!",
+            f"  th-sun th-opt-time_of_day th@ {PREV_LOOK} th!",
             f"  {get('key')} {cell('ckey')} th! {get('day')} 1 + {cell('cday')} th! ;"]
 
 
@@ -588,7 +597,7 @@ def tick() -> List[str]:
             f"  {get('mi')} 60 * {get('sec')} + {cell('t')} th!",
             f"  {get('hr')} 3600 * {get('mi')} 60 * + {get('sec')} th-floor + {cell('key')} th!",
             "  th-poll",
-            f"  {get('key')} {get('ckey')} <> {get('day')} 1 + {get('cday')} <> | th-opt-night_preview th@ 873 th@ <> | if th-slow then",
+            f"  {get('key')} {get('ckey')} <> {get('day')} 1 + {get('cday')} <> | th-opt-time_of_day th@ {PREV_LOOK} th@ <> | if th-slow then",
             "  th-moon th-scan",
             "  th-bars th-boats th-sky th-lights th-clock th-panel th-show th-krathongs th-paper",
             f"  {get('q')} 100 + th-prevq th@ <> if th-recolour {get('q')} 100 + th-prevq th! then ;"]
@@ -599,7 +608,7 @@ def krathong_words(ix: Dict[str, int]) -> List[str]:
     out = [": th-krathongs",
            f"  {get('alt')} 0 < if",
            "    th-opt-krathong_mode th@ 1 = if 1 else",
-           f"      {get('day')} {get('hr')} 12 < if 1 - then"]
+           f"      {get('day')} {get('hr')} 12 < th-opt-time_of_day th@ 0 = & if 1 - then"]
     for j, day in enumerate(krathong_calendar.FESTIVAL_DAYS):
         out.append(f"      {'dup ' if j < len(krathong_calendar.FESTIVAL_DAYS)-1 else ''}{day} =" + (" >r" if j < len(krathong_calendar.FESTIVAL_DAYS)-1 else ""))
     out += ["      r> | r> | r> |", "    then", "  else 0 then",

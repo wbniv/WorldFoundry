@@ -1,0 +1,121 @@
+# Time of day on every Clocks level
+
+**Status, 2026‑12‑15:** in progress on branch `clocks-time-of-day`. The [results table](#results) says which levels are done.
+
+TODO entry: "Clocks: add Time of day to the 16 levels without it, Tide Harbour first" in [TODO.md](../../TODO.md).
+
+[Time of day](../level-building.md#standard-level-settings) (Local / Dawn / Day / Dusk / Night, default Local) is a standard setting for clocks. Three of the 19 clocks have it. This plan adds it to the other 16, Tide Harbour first and Cloudgate Gompa last. The agreed behaviour is in [the first two levels' plan](2026-12-14-clocks-time-of-day-look.md) and [the settings audit](../investigations/2026-12-14-clocks-common-settings.md).
+
+## Rules
+
+1. The setting changes the look only. Hands, digits, calendar, chimes, scheduled shows, the tide and the moon's phase stay on real time.
+2. Local looks exactly as the level did before. It is the default.
+3. Changing the value in the running level works, and so does going back to Local.
+4. Each of the four choices is visibly different from the others. This includes Dawn and Dusk.
+5. No new scenery. A level on a plain background changes by its lighting alone. No engine change.
+
+## Design
+
+The words live once, in [`time_of_day.py`](../../wflevels/clock_common/time_of_day.py), and each level's generator calls the ones it needs.
+
+| Kind of level | Levels | How it changes |
+|---|---|---|
+| The sky already follows the hour | Tide Harbour, Cuckoo Village, Dutch Cuckoo Village, Lantern Bridge, Cloudgate Gompa | The setting gives the sky, the lights and the windows another moment to show. The clock keeps the real one |
+| Fixed artwork | the other 11 | The setting gives the level's lights another colour and direction. The level's night lamps, where it has them, are lit at Dusk and Night |
+
+```mermaid
+flowchart LR
+    F["Time of day<br/>(settings form or phone)"] --> D["the level's director,<br/>every frame"]
+    W["the wall clock"] --> D
+    W --> H["hands, digits, chimes,<br/>shows, tide, moon phase"]
+    D -->|"Local"| L["the look the level had before"]
+    D -->|"Dawn, Day, Dusk, Night"| K["sky moment, light colours,<br/>lamps and lit windows"]
+```
+
+**Fixed artwork was drawn unlit.** Most of these levels mark every material `wf_prelit`, so no light reaches it. The generators now leave only what shines (lamps, beams, glows, lit digits) unlit. In Local the level gets a white ambient light at full strength and no sun. A lit colour is the material's colour times the light, so that is the same picture as before, and the before-and-after captures check it.
+
+Four levels needed more than that:
+
+- **Moon Lantern and Lighthouse were lit already.** Local keeps their own two lights. The Moon Lantern's time is two dark shadows on dark stone, so its other looks keep the stone about as bright as Local and change its colour.
+- **Hour Tree mixed the two.** Only its trunk was lit. Local now shows a second copy of the trunk with that shading baked in, and the four looks light the first one. The level's room memory goes from 12 to 16 MB for it.
+- **Globe: the lights are the reading.** They shade the day side of the Earth, so they change colour and never direction. The ring, its marks and its numbers are unlit and get their colour from the director.
+- **Lava lamp: everything is baked glow.** The engine lights no baked colours, so the wall's and the table's existing colour cells carry the change.
+
+**The villages' dawn and dusk.** Their sky fades for an hour around 06:00 and 18:00, and the two midpoints are the same picture. The setting shows 06:15 for Dawn and 18:06 for Dusk: dawn is pale with most windows dark, dusk is deeper with most windows lit.
+
+**Rejected:** translucent veils in front of the camera. They need no relighting, but they cover the whole screen, which costs the Chromecast the most, and they would dim the digits too.
+
+**Rejected:** copying Minute Machine's words into each level. There, Local itself follows the hour, which would change how these levels look today. Its Dawn and Dusk are also the same picture: their frames differ by 0.04 of 255.
+
+## What each level shows
+
+| Level | Dawn | Day | Dusk | Night |
+|---|---|---|---|---|
+| Tide Harbour | Golden sky, sun low behind the viewer, lanterns out | Blue sky, full daylight | Orange horizon, the sun's disc half down across the river, windows coming on, paper lanterns rising | Dark sky, moon, lit windows, lanterns and krathongs, as Night preview showed |
+| Train Loops | Rose light from the left | Bright, clear | Orange light from the right, station lights on | Dark blue, station lights on |
+| Bamboo Tipper and Pond | Pale rose garden | Full sun | Orange garden, lantern glowing | Moonlit garden, lantern glowing |
+| Moon Lantern | Rose metal and stone | Clear metal | Copper metal and stone, lantern glowing | Blue stone, dim metal, lantern glowing. The moon's phase and place are real |
+| Metronome Forest | Rose brass | Bright brass | Copper brass, lamps on | Dark, lamps on |
+| Lighthouse | Rose tower, grey sea | White tower, blue sea | Orange tower, sea ring lit | Dark tower, sea ring lit, the beam brightest |
+| Anamorphic Shards | Rose digits | White light on the digits | Amber digits | Dim blue digits, still readable |
+| Hour Tree | Landscape in rose light | Landscape in full light | Landscape in orange light | The night backdrop |
+| Corolla Gauge | Soft rose light | Bright bench | Orange light from the right | Blue light |
+| Mirror and Haze | Rose metal | Bright metal | Copper metal, night ring on | Dark metal, night ring on. The beams always shine |
+| Globe in a 24‑hour Sun Ring | Rose ring | Bright ring | Amber ring | Dim blue ring. The sun and the Earth's day side are the clock's reading and never move |
+| Lava lamp | Rose room | Bright room | Amber room | Dark room. The lamp glows in all of them |
+| Cuckoo, Dutch Cuckoo, Lantern Bridge, Cloudgate Gompa | The level's own 06:15 | Its noon | Its 18:06 | Its 23:00 |
+
+**Tide Harbour's Night preview goes.** It moved only the sky's sun to 21:00. That made the moon rise and also turned on the paper lanterns and, if their setting allowed it, the krathongs, because both start when the sun is down. Time of day: Night does the same. Dawn and Dusk are set by the sun's height (3.5° up, 0.5° down), not by an hour, so they look the same in June and December. One thing improves: on a festival date, Night and Dusk show that evening's krathongs at any hour. With Night preview they were missing before noon, because the level took the dark for the end of the night before.
+
+## Order of work
+
+1. The capture tool, the shared words and their test, then Tide Harbour complete, in one commit.
+2. The levels in the brief's order, one commit each or in small groups. Each raises its About version.
+3. The audit script: About for both packs, the camera choice and Time of day for Clocks only.
+4. Merge `origin/2026-new-level`, then Cloudgate Gompa.
+
+## Verification
+
+1. `scripts/capture-clock-looks.py LEVEL` starts the PC engine with the clock stopped at 10:08:30 and at 22:08:30 and the camera still. It changes the setting through the level's own form (hold OK, Right, Back): Local, Dawn, Day, Dusk, Night, Local. It fails if two choices look alike or if Local does not come back.
+
+    **Tide Harbour, 2026‑12‑15: PASS.** The last line of each block is step 2. At 10:08 Local is the Day look, and at 22:08 it is nearly the Night look.
+
+    ```
+    $ python3 scripts/capture-clock-looks.py tide_harbour --out /build/after --compare /build/before --sheet …/tide_harbour.png
+    tide_harbour 1008 Local restored: 0.001 from the first Local frame, 0.00% of pixels
+    tide_harbour 1008 local  differs by local=0.00 dawn=23.97 day=0.00 dusk=52.77 night=129.11
+    tide_harbour 1008 dawn   differs by local=23.97 dawn=0.00 day=23.97 dusk=35.51 night=112.17
+    tide_harbour 1008 day    differs by local=0.00 dawn=23.97 day=0.00 dusk=52.77 night=129.11
+    tide_harbour 1008 dusk   differs by local=52.77 dawn=35.51 day=52.77 dusk=0.00 night=76.67
+    tide_harbour 1008 night  differs by local=129.11 dawn=112.17 day=129.11 dusk=76.67 night=0.00
+    tide_harbour 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    tide_harbour 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    tide_harbour 2208 local  differs by local=0.00 dawn=112.30 day=129.26 dusk=76.76 night=0.05
+    tide_harbour 2208 dawn   differs by local=112.30 dawn=0.00 day=24.02 dusk=35.56 night=112.31
+    tide_harbour 2208 day    differs by local=129.26 dawn=24.02 day=0.00 dusk=52.84 night=129.27
+    tide_harbour 2208 dusk   differs by local=76.76 dawn=35.56 day=52.84 dusk=0.00 night=76.77
+    tide_harbour 2208 night  differs by local=0.05 dawn=112.31 day=129.27 dusk=76.77 night=0.00
+    tide_harbour 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    tide_harbour: PASS
+    ```
+
+2. The same tool with `--compare` checks Local against captures made before the change.
+3. [`tests/test_clock_time_of_day.py`](../../tests/test_clock_time_of_day.py) runs the shared words in the engine's Forth VM and checks every level's field, phone form and director. Each level's own tests run too.
+
+    **Tide Harbour, 2026‑12‑15: PASS.**
+
+    ```
+    $ python3 -m pytest -q -rs tests/test_tide_harbour_{settings,moon,timeline,forth,level}.py tests/test_clock_time_of_day.py
+    =========================== short test summary info ============================
+    SKIPPED [3] tests/test_tide_harbour_timeline.py:251: the sun is out of frame at this time
+    84 passed, 3 skipped in 555.18s (0:09:15)
+    ```
+
+4. `python3 scripts/audit-level-settings.py --roster clocks --strict` passes.
+5. On a device, after landing: open the form, change the value, and look at the frame rate at Night in Tide Harbour.
+
+## Results
+
+| Level | Done | Local against before (10:08 / 22:08) | Capture |
+|---|---|---|---|
+| Tide Harbour 1.1.0 | 2026‑12‑15 | same, 0.00 % of pixels / same, 0.00 % | [sheet](2026-12-15-clocks-time-of-day-all-levels/tide_harbour.png) |
