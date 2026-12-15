@@ -1,6 +1,6 @@
 # Yaks that really walk: hooves pinned to the ground on every trip
 
-**Status: built and checked on the desktop engine; a look on cast1 remains.** Follows the [yak gait study](2026-12-03-yak-gait-study.md).
+**Status: done.** Will watched it on cast1: "they look ok". Follows the [yak gait study](2026-12-03-yak-gait-study.md).
 
 ## Why
 
@@ -96,14 +96,14 @@ The legs stay rigid, with no knee: a knee needs four more actors for each yak, a
 
     Desktop engine: [the caravan walking home over the bridge](2026-12-15-yak-walk-on-the-climb/caravan-home.mp4), 33 frames a tenth of a second apart. Standing hooves keep to their planks. PASS
 
-    cast1: not done yet.
+    cast1, with the Clocks app built from `d5eac20ea`: Will, "they look ok". PASS
 
 ### Checklist
 
 - [x] Tests: new `tests/test_monastery_yak_walk.py`; 153 passed
 - [x] Baseline failures: 6 in `test_clock_dependencies.py`, from a folder missing in the sparse checkout
 - [x] Generated files: the level rebuilt
-- [ ] Real target: cast1
+- [x] Real target: cast1, watched by Will
 - [x] Evidence pasted under each step
 - [x] Shared state restored: n/a, no device was used
 - [x] Docs: this plan, the poster
@@ -111,4 +111,4 @@ The legs stay rigid, with no knee: a knee needs four more actors for each yak, a
 - [x] Commits merged to `2026-new-level` (`cfcc50707`); the rebuilt level is byte-identical to the checked one, 172 tests passed
 - [ ] Cleanup: worktree
 
-**Not verified:** how it looks on the TV. From the side, the fur hides most of each leg, so a lifted hoof shows only briefly. The herder's and villagers' feet were not measured.
+**Not verified:** from the side, the fur hides most of each leg, so a lifted hoof shows only briefly. The herder's and villagers' feet were not measured.

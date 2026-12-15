@@ -3,7 +3,6 @@
 ## Open
 
 - [verify T4] **Cloudgate Gompa layout 3: the village is the climb.** Will 2026‑12‑15: no terrace rows or stair; 24 houses, the byre and 108 prayer wheels on one 129 m inclined lane that enters the court square on through a roofed gate on its west side. Placement plan with live wireframe and 15 passing layout checks; built in the level 2026‑12‑15. Open: step 7 fails the 30 fps floor, about 12 fps on cast1 over the Journey, the same as layout 2 (12.3) and no better with mip levels (11.1); next a `--frame-profile` run, then the 2026‑12‑04 and 2026‑12‑12 builds to see when it slowed. Install `clocks-gompa-climb-final.apk` once cast1 accepts debugging again. [Plan](docs/plans/2026-12-15-gompa-village-climb.md)
-- [verify T4] **Gompa yaks: no sliding hooves on return trips, bends and stall exits.** Will 2026‑12‑15: "they sure still look slidey to me". Built; a look on cast1 remains. [Plan](docs/plans/2026-12-15-yak-walk-on-the-climb.md).
 - [T3] **How a yak walks: A3 poster about animating four-footed animals.** Will 2026‑12‑15, with Codex for the artwork. Landscape and portrait mockups with a Muybridge film strip; build the PDF after Will approves. [Plan](docs/plans/2026-12-15-yak-walk-poster.md).
 
 - [wip T4] **Advent 24 Buildings: add stars and a moon at night.** Will chose a sky whose colour changes with the time of day, with stars and a moon showing the actual current lunar phase at night (2026‑12‑13). The sky already changes colour in Follow the clock; preserve the default Dusk mode and verify the transitions, phase accuracy and visibility. See the [night-sky plan](docs/plans/2026-12-13-advent-night-sky.md) and [AM/PM cue audit](docs/investigations/2026-12-13-am-pm-cue-audit.md). <!-- agent:a5ffb58f621db5468 -->
@@ -307,6 +306,7 @@
 
 ## Done
 
+- ✅ 2026-12-15 — [gompa-yak-walk] Planted hooves stay put on return trips and bends; Will passed it on cast1. See [plan](docs/plans/2026-12-15-yak-walk-on-the-climb.md).
 - ✅ 2026‑12‑15 — [yule-roman-dial] Will reads the time and the Roman numerals on cast1 from his seat. See [evidence](docs/diagnostics/yule-roman-i-xii-2026-12-14/README.md).
 - ✅ 2026‑12‑15 — [tide-far-shore] Tide Harbour's temples and skyline rebuilt to the concept artwork; cast1 medians 43.9 FPS day, 41.4 night. See [plan](docs/plans/2026-12-15-tide-harbour-scenery-fidelity.md).
 - ✅ 2026‑12‑13 — [am-pm-audit] 35 levels audited under the original fixed-hour criterion; Will subsequently accepted sky and time-of-day appearance for the five proposed aperture remediations, which are canceled. See the [historical investigation](docs/investigations/2026-12-13-am-pm-cue-audit.md).

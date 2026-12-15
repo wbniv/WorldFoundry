@@ -210,12 +210,14 @@ Changes from the placement plan, each found by a check:
 
     **PASS**, and now part of every build (`clearance.whole_hours`): no surface crossed, at least 3 m of room outside the hour show. Layout 2's camera flew in through the hall wall at 3:12 past the hour and out at 3:15; layout 3 as first built crossed nothing but came within 0.95 m of the cliff at 17:13, inside the near plane. The old check sampled only the plain loop and the show. The side trips to the bridge and the gate were straight blends; they now bow out in front of the cliff and round the hall, and Journey stop 6 moved 3 m west. 31 500 sight lines over half an hour met no wall or rock from behind.
 
+    On cast1 (2026‑12‑15), with the Clocks app built from `d5eac20ea`, where the bridge shot is retimed for the slower caravan (closest 3.17 m): Will, "camera ok". **PASS**
+
 ### Checklist
 
 - [x] Tests: see step 1
 - [x] Baseline failures noted: the two in `test_gompa_about.py` (files missing from the trimmed worktree)
 - [x] Generated files rebuilt: `climb.json`, the level; a second build was byte-identical
-- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; the fixed build is not installed yet)
+- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; since installed, with the yak walk fix; Will: "camera ok"; Time of day: "time of day checks out")
 - [x] Evidence saved: [engine/](2026-12-15-gompa-village-climb/engine/)
 - [x] Device restored: the full Clocks app with its menu is back (J‑36e77f32371c)
 - [x] Docs and level README
