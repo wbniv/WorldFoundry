@@ -49,6 +49,6 @@ def test_sloped_face_keeps_its_plane_and_area():
 def test_material_selection_distinguishes_roof_face_and_roof_edge():
     assert selection.texture_for('HouseBlock0', 'roofred', 1.0) == 'roof-top'
     assert selection.texture_for('HouseBlock0', 'roofred', 0.0) == 'roof-edge'
-    assert selection.texture_for('Stair', 'rubble-step', 1.0) == 'rubble-step'
+    assert selection.texture_for('Terraces', 'court', 1.0) == 'flagstones'
     assert selection.texture_for('Rock', 'rock', 0.0) == 'granite-cliff'
     assert selection.texture_for('SnowFlight0', 'snowflake', 0.0) is None

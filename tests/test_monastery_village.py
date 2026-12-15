@@ -103,13 +103,49 @@ def test_optimized_terraces_preserve_tops_and_visible_faces():
     assert new == old
 
 
-def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
-    """Every wheel is supported by the stair, the ground, or a shared spindle."""
+def test_there_are_128_prayer_wheels():
+    """108 along the climb (a full round of a prayer string) and 20 at the hall."""
     layout = level_modules.load("monastery_village", "layout")
-    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 64
-    for w in layout.WHEELS:
-        offset = .75 if w[5].endswith(' upper') else 0
-        assert abs(layout.wheel_ground(w) - (w[2] - offset)) < 1e-6, w
+    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 128
+    assert sum(w[5] == layout.CLIMB_RUN for w in layout.WHEELS) == 108
+
+
+def test_prayer_flags_hang_clear_of_the_hillside():
+    """A string ran from the upper turn down through the bulge of the hill (layout 3, 2026-12-15)."""
+    layout, flags = level_modules.load("monastery_village", "layout", "flags")
+    for strand in flags.strands():
+        for x, y, z in strand.vertices:
+            ground = layout.ground(x, y)
+            if ground is not None:
+                assert z - ground > (1.9 if strand.kind == "prayer" else 1.0), (strand.name, x, y, z, ground)
+
+
+def test_washing_lines_span_between_houses_and_keep_off_the_lane():
+    """Layout 3 first joined houses 35 cm apart, so the lines hung straight down."""
+    layout, climb = level_modules.load("monastery_village", "layout", "climb")
+    for x0, y0, _, x1, y1, *_ in layout.LINES:
+        assert 2.5 < math.hypot(x1 - x0, y1 - y0) < 8
+        for t in range(21):
+            p = (x0 + (x1 - x0) * t / 20, y0 + (y1 - y0) * t / 20)
+            for a, b in zip(climb.LANE, climb.LANE[1:]):
+                assert layout.seg_dist(p, a[:2], b[:2]) > 1.6, (x0, y0, p)
+
+
+def test_the_dial_has_no_discs_over_its_painted_numerals():
+    """Twelve dark discs from before the painted face sat on the digits (Will, 2026-12-15)."""
+    town = level_modules.load("monastery_village", "layout", "town")[1]
+    dial = town.build().models["Dial"][0]
+    assert "dark" not in dial.colors
+    assert "cream" in dial.colors
+
+
+def test_images_on_the_large_surfaces_have_mip_levels():
+    """A surface that changes image loses its mips silently; layout 3 did (Will, 2026-12-15)."""
+    flags = (ROOT / "wflevels/monastery_village/textile.flags").read_text()
+    named = re.search(r"^MIPMAP_TEXTURES=(.*)$", flags, re.M).group(1).split(",")
+    for key in ("drystone", "earth-grass", "flagstones", "granite-cliff", "granite-dark", "house-wall",
+                "hall-whitewash", "roof-top", "clock-face"):
+        assert f"gompa-{key}.tga" in named, key
 
 
 def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():
@@ -117,7 +153,17 @@ def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():
     east_ledge = next(r for r in layout.PILLAR if r[4] < 0 and r[5] == layout.BRIDGE['z'] and r[2] > layout.STABLE[2])
     far_ledge = layout.FAR[2]
     assert east_ledge[0] < layout.BRIDGE['x0'] <= east_ledge[2]
+    pole_w, pole_e = next((q[0], q[3]) for q in layout.STRINGS if abs(q[1] + .3) < .01 and q[0] > 26)
+    assert pole_w + .045 < east_ledge[2] and pole_e - .045 > far_ledge[0]   # the flag poles stand on the stone
     assert layout.BRIDGE['x1'] == far_ledge[0] and far_ledge[5] == layout.BRIDGE['z']
+    assert layout.BRIDGE['x0'] == east_ledge[2]              # the deck starts where the stone ends: the first planks were
+    town = level_modules.load("monastery_village", "town")   # sunk in a ledge 1 m too long (Will, 2026-12-15)
+    models = town.build().models
+    deck, at, _ = models['Bridge']
+    for x, y, z in deck.vertices:
+        p = (x + at[0], y + at[1], z + at[2])
+        assert not any(r[0] + .001 < p[0] < r[2] - .001 and r[1] < p[1] < r[3] and r[4] < p[2] < r[5]
+                       for r in layout.PILLAR + layout.FAR), p
     stage = len(layout.STRINGS) - 1                          # the bunting across the courtyard
     stage_flags = layout.STRINGS[stage]
     lowest_flag = min(stage_flags[2], stage_flags[5]) - stage_flags[6] - layout.FLAG_H
@@ -146,30 +192,18 @@ def test_waterfall_has_a_stable_lip_and_separate_depth_layers():
     assert 'FallSheet0' in scene.models and 'FallSheet1' in scene.models
 
 
-def test_no_stair_face_lies_in_a_terrace_top():
-    """Will, 2026-12-04: "flickering at base of stairs". The stair's foot landing was a stone top flush with terrace C's
-    earth top (both z 8), so the two z-fought on the device. No upward face of the stair may lie within 5 cm of the top
-    of a terrace piece or rock block it overlaps."""
+def test_no_flat_face_lies_flush_with_the_ground_it_covers():
+    """Will, 2026-12-04: "flickering at base of stairs": two tops at one height z-fight on the device. The gate's sill
+    covers the join between the lane and the court, so it must stand clear of both."""
     layout, town = level_modules.load("monastery_village", "layout", "town")
     scene = town.Town()
-    town.stair(scene)
-    stair = scene.models["Stair"][0]
-    flush = []
-    for face in stair.faces:
-        pts = [stair.vertices[i] for i in face]
-        zs = {round(p[2], 6) for p in pts}
-        area = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
-        if len(zs) != 1 or area <= 0:
-            continue                                                     # only flat faces looking up
-        z = zs.pop()
-        for k in range(9):                                               # sample the face, not just its centre
-            u, v = (k % 3 + .5) / 3, (k // 3 + .5) / 3
-            x = pts[0][0] + (pts[1][0] - pts[0][0]) * u + (pts[-1][0] - pts[0][0]) * v
-            y = pts[0][1] + (pts[1][1] - pts[0][1]) * u + (pts[-1][1] - pts[0][1]) * v
-            ground = layout.top_z(x, y)
-            if ground is not None and abs(ground - z) < .05:
-                flush.append((round(x, 2), round(y, 2), z, ground))
-    assert not flush, flush[:5]
+    town.gate(scene)
+    sill = max(v[2] for v in scene.models["GateSill"][0].vertices)
+    assert .005 <= sill - (layout.COURT_Z + .01) <= .03 or .005 <= sill - layout.COURT_Z <= .03
+    xs = [v[0] for v in scene.models["GateSill"][0].vertices]
+    for k in range(20):
+        x = min(xs) + (max(xs) - min(xs)) * (k + .5) / 20
+        assert sill - layout.top_z(x, layout.GATE["y"]) >= .005, x
 
 
 def test_the_director_matches_the_reference_model_in_the_real_vm():

@@ -1,6 +1,6 @@
 """Cloudgate Gompa, layout 3: the village is the climb. Numbers, terrain and checks for the plan's drawings.
 
-Reads the shipped level's layout.py for everything that stays (court, hall, pillar, bridge, cameras) and defines what
+Reads layout2.py, the level's layout.py frozen as it was before layout 3, for everything that stays (court, hall, pillar, bridge, cameras) and defines what
 changes: one inclined lane, a hillside fitted to it, 24 houses and 108 prayer wheels along it, the kani gate.
 Run: python3 layout_data.py   -> checks on stdout, layout.json beside this file. Exits 1 if a check fails.
 """
@@ -16,8 +16,8 @@ from shapely.ops import unary_union
 from shapely import contains_xy
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / 'wflevels/monastery_village'))
-import layout as L  # noqa: E402  (the shipped level)
+sys.path.insert(0, str(HERE))
+import layout2 as L  # noqa: E402  (layout 2, frozen; layout 3 itself now lives in wflevels/monastery_village/climb.py)
 
 # ---- the lane: hand-placed corners (x, y, z). Uneven runs, two big turns, no stairs. ---------------------------------
 LANE = [

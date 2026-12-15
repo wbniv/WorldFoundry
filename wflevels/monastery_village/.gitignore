@@ -6,6 +6,7 @@
 !*.lev
 !*-standalone.iff.txt
 !actor-map.json
+!climb.json
 !textile.flags
 !*.wav
 !settings-capabilities.json
