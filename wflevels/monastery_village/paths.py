@@ -301,6 +301,27 @@ def route_rows(legs, turn=TURN):
     return rows
 
 
+def softened(rows, lo, hi, reach=.8, step=.3):
+    """The rows with the stretch from s = lo to hi rounded: every `step` metres, the place and heading averaged over
+    `reach` metres either side (less near the route's ends, which stay put). A yak is 2.3 m long: it cannot take a sharp corner
+    with all its hooves on the ground. s stays the distance along the unrounded route."""
+    def at(s):
+        for a, b in zip(rows, rows[1:]):
+            if s <= b[0] or b is rows[-1]:
+                u = (s - a[0]) / (b[0] - a[0])
+                return [p + (q - p) * u for p, q in zip(a[1:], b[1:])]
+
+    def mean(s):
+        r = min(reach, s - rows[0][0], rows[-1][0] - s)
+        got = [at(s + r * (i + .5 - 8) / 8) for i in range(16)]
+        z = at(s)[2]                                                 # the height is the ground's: not averaged
+        m = [sum(c) / 16 for c in zip(*got)]
+        return (s, m[0], m[1], z, *m[3:])
+    count = max(1, round((hi - lo) / step))
+    mids = [mean(lo + (hi - lo) * i / count) for i in range(count + 1)]
+    return [r for r in rows if r[0] < lo - 1e-6] + mids + [r for r in rows if r[0] > hi + 1e-6]
+
+
 def with_grade(rows, reach=.5):
     """The rows with one more column: the climb per metre walked, averaged over `reach` metres either side."""
     def z(s):

@@ -291,11 +291,13 @@ def test_the_director_walks_the_timetable(houses):
                 continue
             if vis:
                 d = math.hypot(w[name, "x"] - pos[0], w[name, "y"] - pos[1])
+                # a yak's corner in the stable corridor and outside the byre is rounded (paths.softened): up to 40 cm inside it
+                rounded = "Yak" in name and ((pos[0] > 18 and pos[1] > 5.4 and pos[2] > 17.5) or math.dist(pos[:2], (-22.85, -11.75)) < 2)
                 # within 3 cm: the director keeps the bridge as its chord and adds the sag from x (paths.deck_drop),
                 # so along the deck it runs up to 2 cm off the timetable's sagging polyline
-                assert d < .03, (houses, sec, name, (w[name, "x"], w[name, "y"]), pos)
+                assert d < (.4 if rounded else .03), (houses, sec, name, (w[name, "x"], w[name, "y"]), pos)
                 assert abs(w[name, "z"] - pos[2]) < .16, (houses, sec, name, w[name, "z"], pos)   # body bob, the deck's dip
-                worst = max(worst, d)
+                worst = max(worst, 0 if rounded else d)
     assert flips < 40, flips
     print(f"houses {houses}: worst {worst * 1000:.2f} mm, {flips} portal-instant differences")
 

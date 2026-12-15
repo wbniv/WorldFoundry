@@ -134,9 +134,33 @@ DURING = ('The body never stops: it rolls 17.5 cm forward over three standing ho
           'the fourth hoof covers 70 cm: slowly at first, fast past the middle, slowly again to land.')
 
 
-def stop():
-    return M.svg(330, 118, ln(6, 92, 324, 92, '#8b7c66', 1.5) + yak(82, 92, 55, .5 + (1 - DUTY) * M.AIR) + yak(240, 92, 55, .5)
-                 + t(86, 109, 'anywhere: 3 down', 11, M.RULE, 'middle', 700) + t(246, 109, 'on a quarter: 4 down', 11, COL['RR'], 'middle', 700))
+def bend():
+    """Seen from above, walking right: one stance of the right hind leg while the yak turns 50 degrees. Left, its leg is fixed to
+    the body; right, its hoof is pinned to the ground."""
+    k, turn, out = 56, 50, ''
+    b = ORDER[2][1]
+    R = DUTY * STRIDE / math.radians(turn)                         # the bend's radius: one stance walks 0.525 m round it
+
+    def at(x0, f, ahead, side):
+        """A point of the body (metres ahead and to the right of its middle) on the page, at fraction f of the stance."""
+        h = math.radians(turn * (f - .5))                          # heading, clockwise
+        return (x0 + (R * math.sin(h) + ahead * math.cos(h) - side * math.sin(h)) * k,
+                58 + (R * (1 - math.cos(h)) + ahead * math.sin(h) + side * math.cos(h)) * k)
+
+    for x0, word, c in ((80, 'fixed to the body: slides', M.RULE), (248, 'pinned: stays put', COL['RR'])):
+        for f in (0, 1):
+            x, y = at(x0, f, 0, 0)
+            look = 'fill="none" stroke="#7a5238" stroke-width="1.6" stroke-dasharray="4 3"' if f == 0 else 'fill="#7a5238" fill-opacity=".38" stroke="#7a5238" stroke-width="1.6"'
+            out += (f'<g transform="translate({x:.1f} {y:.1f}) rotate({turn * (f - .5)}) scale({k / 100})"><path vector-effect="non-scaling-stroke" {look} '
+                    'd="M-92,-18 Q-95,-30 -60,-32 L40,-34 Q70,-30 76,-15 L104,-12 Q116,0 104,12 L76,15 Q70,30 40,34 L-60,32 Q-95,30 -92,18 Z"/></g>')
+        pin = at(x0, .5, -b, .3)
+        hoofs = [at(x0, i / 20, -b + HIP * TL.leg_pose(min(DUTY * i / 20, DUTY - 1e-6))[0], .3) for i in range(21)] if c == M.RULE else [pin, pin]
+        out += poly(hoofs, c, 4) if c == M.RULE else ''
+        for f, q in ((0, hoofs[0]), (1, hoofs[-1])):
+            hip = at(x0, f, -b, .3)
+            out += ln(*hip, *q, M.INK, 2.2) + f'<circle cx="{hip[0]:.1f}" cy="{hip[1]:.1f}" r="2.6" fill="{M.INK}"/><circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="5" fill="{c}"/>'
+        out += t(x0, 133, word, 11, c, 'middle', 700)
+    return M.svg(330, 138, out)
 
 
 def uphill():
@@ -157,8 +181,8 @@ def panels():
     return {'beats': ('Four beats, always in this order', M.footfall(), 'Left hind, left fore, right hind, right fore, a quarter cycle apart. Almost every walking four-footed animal does this. <sup>1</sup>'),
             'slide': ('A planted hoof stays put', M.slide(), 'Swing the legs like pendulums and every hoof skates: ours slid 23.9 cm a step. Now each stays where it lands.'),
             'leg': ('One leg, one cycle', M.one_leg(), 'Down for ¾ of the cycle, up for ¼. While it is down, the leg angle is the <i>arcsine</i> of how far the hoof is from the hip.'),
-            'distance': ('Distance, not time', M.distance(), 'Count metres walked, never seconds. The yak can speed up or dawdle, and hooves on the ground, the thick lines, stay flat.'),
-            'stop': ('Stopping', stop(), 'Every quarter cycle one hoof has just landed and the next has not yet lifted. End each walk there and all four feet are down.'),
+            'distance': ('Distance, not time', M.distance(), 'Count metres walked, never seconds, and a hoof on the ground, the thick lines, stays put at any pace. Never count down: on the way home, our yaks’ legs ran backwards.'),
+            'bend': ('Round a bend', bend(), 'Seen from above. When the body turns, its hooves must not turn with it: ours swept up to 60 cm. Pin each hoof to the ground and tilt the leg to reach it.'),
             'uphill': ('Uphill', uphill(), 'Tilt the body and its hips move with it. The legs stay upright; each hoof takes the ground’s height at its own spot.'),
             'gaits': ('Same legs, other gaits', M.gaits(), 'Change when each leg starts, and how long it stays down, and the same rig can pace or trot. <sup>3</sup>'),
             'forth': ('The Forth that moves a hoof', f'<pre>{html.escape(FORTH)}</pre>', 'Level script, shortened, names for numbers.')}
@@ -177,7 +201,7 @@ def page(wide):
         strip = film([i / 8 for i in range(8)], 1616, 71, eighth) + NOTE % 'lands on it at 0/8 and stays there until 6/8'
         body = (f'<div class="top"><div class="left"><div><h1>How a yak walks</h1>{sub}</div><div class="fact">{fact} This one is right.</div>{show(1, "beats")}</div>{hero}</div>'
                 f'<div class="left right">{show(2, "during")}{show(3, "slide")}</div></div><div class="strip">{strip}</div>'
-                f'<div class="grid">{"".join(show(4 + i, k) for i, k in enumerate(("leg", "distance", "stop", "uphill", "gaits", "forth")))}</div>')
+                f'<div class="grid">{"".join(show(4 + i, k) for i, k in enumerate(("leg", "distance", "bend", "uphill", "gaits", "forth")))}</div>')
         css = ('.sheet{width:1680px;height:1188px;padding:22px 32px 12px}.top{display:grid;grid-template-columns:318px 1fr 372px;gap:22px;grid-template-rows:628px;height:628px}.right section:last-child svg{width:76%;margin:0 auto}h1{font-size:62px}.sub{font-size:15px;margin:8px 0 0}'
                '.left{display:flex;flex-direction:column;justify-content:space-between}.hero{display:flex;align-items:center}.hero img{width:100%}.fact b{font-size:40px;display:block}'
                '.grid{grid-template-columns:repeat(5,1fr) 1.28fr;gap:16px}pre{font-size:9.9px}p{font-size:12.4px}')
@@ -187,7 +211,7 @@ def page(wide):
         strip += NOTE % 'comes down on it after step 1 and stays there through steps 2, 3 and 4'
         body = (f'<h1>How a yak walks</h1>{sub}{hero}<div class="fact" style="position:absolute;left:16px;top:14px;width:190px">{fact}</div>'
                 f'<div class="fact" style="position:absolute;right:16px;bottom:12px;width:180px;text-align:right">This one is right: three hooves down, right fore in the air.</div></div><div class="strip">{strip}</div>'
-                f'<div class="grid">{"".join(show(1 + i, k) for i, k in enumerate(("beats", "during", "slide", "leg", "distance", "stop", "uphill", "gaits", "forth")))}</div>')
+                f'<div class="grid">{"".join(show(1 + i, k) for i, k in enumerate(("beats", "during", "slide", "leg", "distance", "bend", "uphill", "gaits", "forth")))}</div>')
         css = ('.sheet{width:1188px;height:1680px;padding:28px 38px 14px}h1{font-size:64px}.sub{font-size:19px;margin:6px 0 10px}.hero{position:relative;height:366px}.hero img{height:100%;margin:0 auto}'
                '.fact b{font-size:38px;display:block}.grid{grid-template-columns:repeat(3,1fr);gap:8px 18px}pre{font-size:10.8px}p{font-size:12.6px}')
     return f'''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>How a yak walks: {"landscape" if wide else "portrait"} mockup</title><style>

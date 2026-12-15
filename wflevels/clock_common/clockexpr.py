@@ -15,6 +15,7 @@ engine's real VM.
     k = P.var('k');  P.set('k', tseg(T, s))     # the segment holding s (clamped to the first and last)
     P.write('Walker', 'x', tval(T, k, s, 0))    # column 0 interpolated (extrapolated past the ends) at s
     P.write('Wheel', 'x', trow(T, k, 0))        # column 0 of row k exactly (col -1: the row's key)
+    with P.routine('leg'): ...                  # `set` statements kept as one zForth word; P.call('leg') runs them
     with P.when(moving, rest=True):             # statements run only while `moving` (a zForth if); their writes
         ...                                     #   hold their at-rest values otherwise (rest=False: no writes at all)
 
@@ -111,11 +112,12 @@ class Program:
         self.tables = []                      # rows [key, v0, slope0, v1, slope1, ...], float32-rounded
         self._rest = []                       # the rest=True blocks still waiting for their at-rest values (finish())
         self._blocks = []
+        self.routines = {}                    # name -> statements (routine())
 
     def walk(self, stmts=None):
         """Every statement, those inside `when` blocks included, in program order."""
         for st in self.stmts if stmts is None else stmts:
-            if st[0] == 'when':
+            if st[0] in ('when', 'call'):
                 yield from self.walk(st[2])
             else:
                 yield st
@@ -141,10 +143,32 @@ class Program:
                 P.stmts = self_.saved
                 assert not any(s[0] in ('cell', 'cells_below', 'cells_range') for s in P.walk(body)), 'no cells inside a when block'
                 if rest:
-                    assert not any(s[0] in ('fin', 'when') for s in body), 'no fin or nested block in a rest=True block'
+                    assert not any(s[0] == 'fin' or (s[0] == 'when' and any(q[0] != 'set' for q in P.walk(s[2]))) for s in body), \
+                        'in a rest=True block: no fin, and a nested block may only set variables'
                     P._rest.append(st)
                 return False
         return _Block()
+
+    def routine(self, name):
+        """A block of `set` statements kept as one zForth word, however often it runs: `with P.routine('leg'): ...`, then
+        P.call('leg') wherever it is wanted. Its parameters are variables set before each call."""
+        P, body = self, []
+        assert name not in self.routines, name
+
+        class _Routine:
+            def __enter__(self_):
+                self_.saved = P.stmts
+                P.stmts = body
+
+            def __exit__(self_, *exc):
+                P.stmts = self_.saved
+                assert all(s[0] == 'set' for s in P.walk(body)), 'a routine only sets variables'
+                P.routines[name] = body
+                return False
+        return _Routine()
+
+    def call(self, name):
+        self.stmts.append(('call', name, self.routines[name]))
 
     def finish(self, rest_samples, settings=None):
         """Fill in every rest=True block's at-rest writes. rest_samples: clock inputs ({'hr', 'mi', 'sc', 'day'}). The
@@ -266,6 +290,8 @@ class Program:
                 elif st[0] == 'cells_range':
                     lines.append(f'{ind}_lo, _hi = {self._py(st[3])}, {self._py(st[4])}')
                     lines.append(f'{ind}for _k in range({st[2]}): C[{st[1]} + _k] = 1.0 if _k > _lo - .5 and _k < _hi - .5 else 0.0')
+                elif st[0] == 'call':
+                    emit(st[2], ind)
                 elif st[0] == 'when' and force:
                     if st[4] is not None:
                         lines.append(f'{ind}RAT[{st[5]}] = bool({self._py(st[4])})')
@@ -319,6 +345,8 @@ class Program:
                     lo, hi = self._ev(st[3], env, settings), self._ev(st[4], env, settings)
                     for k in range(st[2]):
                         cells[st[1] + k] = 1.0 if lo - .5 < k < hi - .5 else 0.0
+                elif st[0] == 'call':
+                    run(st[2])
                 elif st[0] == 'when':
                     if self._ev(st[1], env, settings):
                         run(st[2])
@@ -408,6 +436,7 @@ class Program:
         # variables live in scratch cells; `set` of an input name shadows nothing because inputs are words
         names = list(self.names)
         assert not self._rest, 'finish() the rest=True blocks first'
+        called = {}                      # routine -> its word(s), defined at the first call
         blocks = []                      # a when block's body (and its else) become words of their own, defined first
 
         def lines_of(stmts):
@@ -428,6 +457,10 @@ class Program:
                 elif st[0] == 'cells_range':
                     lines.append(f'{self._f(st[3], ix)} {self._f(st[4], ix)} {st[2]} 0 do over i swap .5 - > over i swap .5 - < & '
                                  f'if 1 else 0 then i {st[1]} + {p}! loop drop drop')
+                elif st[0] == 'call':
+                    if st[1] not in called:
+                        called[st[1]] = ' '.join(words_of(lines_of(st[2]), f'{p}-r{st[1]}'))
+                    lines.append(called[st[1]])
                 elif st[0] == 'when':
                     yes = words_of(lines_of(st[2]), f'{p}-b{len(blocks)}')
                     no = words_of(lines_of(st[3]), f'{p}-b{len(blocks)}e') if st[3] else []

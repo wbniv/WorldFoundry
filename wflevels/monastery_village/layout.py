@@ -284,7 +284,8 @@ edge('HSw', 'HSs', 'stable', 'in the stable')
 # ---- who walks where, and when -------------------------------------------------------------------------------------
 # Walker sizes (metres, at scale 1): length along the heading, width, height. The hide rule uses them.
 KINDS = {'yak': (2.3, 1.0, 1.6), 'person': (0.5, 0.5, 1.75)}
-SPEED = {'yak': 0.8, 'person': 1.0}
+SPEED = {'yak': 0.4375,        # a 1.6 s cycle for a yak of size 1: the pace the gait was worked out for (timeline.DUTY)
+         'person': 1.0}
 SLOW = {'climb': 0.85, 'well': 0.6, 'tunnel': 0.85}     # speed factor on climbing edges
 WALKERS = [  # id, kind, scale, colour, label
     ('CaravanYak0', 'yak', 1.0, 'yakload', 'Caravan yak 1'),
@@ -296,12 +297,12 @@ WALKERS = [  # id, kind, scale, colour, label
     ('Villager1', 'person', 1.0, 'villager2', 'Villager coming down'),
 ]
 CARAVAN_GAP = 3.0                     # metres between caravan walkers (along the route)
-CROSSINGS = (60.0, 350.0, 640.0)      # seconds into each quarter: three crossings a quarter (one every five minutes)
+CROSSINGS = (35.0, 325.0, 610.0)      # seconds into each quarter: three crossings a quarter (one every five minutes)
 #   crossing n of the hour (n = 3 * quarter + k) is inbound when n is even, so the caravan is away during the hour show
 #   (n = 11 outbound) and in its stalls at :15 and :45.
 VILLAGER_UP = (120.0, [0, 5, 3, 9])     # start time in the quarter; per quarter, the site (index) it leaves, taken
 VILLAGER_DOWN = (640.0, [6, 1, 8, 2])   # modulo the Houses setting, so it is always a house that is there (none at 0)
-PACK = (330.0, 60.0)                  # starts up from the byre at this time in the quarter; stays inside the hall this long
+PACK = (230.0, 60.0)                  # behind the villager going up, and well down the lane before the next comes down: starts up from the byre at this time in the quarter; stays inside the hall this long
 SHOW_WINDOWS = ((-20.0, 26.0), (880.0, 900.0))       # quarter seconds when nothing may cross the courtyard (lead + show)
 
 # Visibility: a walker is drawn unless it is on a hidden edge, or far enough along a portal edge:

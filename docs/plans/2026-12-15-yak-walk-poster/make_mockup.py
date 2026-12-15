@@ -190,19 +190,19 @@ def gaits():
     return svg(330, 134, out)
 
 
-# The right hind leg's lines. The level writes numbers here: walked 690, cycle 691, reach 692 (mailboxes), right-hind-leg 183 (actor).
-FORTH = '''\\ how far through its cycle is this hoof?
-walked mg@ 0 - mg-frac cycle mg!
+# From the level's `leg` routine (timeline.leg_routine). The names stand for its numbered mailboxes, which are scratch cells:
+# walked rlwalked, stride rlstride, lag rllag, steps rlp, step rln, spot rlu, back rlf; right-hind-leg is the actor.
+FORTH = '''\\ which step is this leg on?
+walked mg@ stride mg@ / lag mg@ - steps mg!
+steps mg@ floor step mg!
 
-\\ on the ground: slide back under the hip
-\\ in the air: a smooth swing to the front
-cycle mg@ 0.75 <
-if   0.43728159 1 cycle mg@ 2.666666667 * - *
-else ( ... the swing cubic ... )
-then reach mg!
+\\ its hoof's one spot on the path for that step
+step mg@ lag mg@ + 0.375 + stride mg@ * spot mg!
 
-\\ turn the leg to match
-reach mg@ asin-rev negate right-hind-leg mg-wa'''
+\\ ( ... in the air: glide on to the next spot ... )
+
+\\ lean the leg from its hip to the hoof
+back mg@ asin-rev right-hind-leg mg-wa'''
 
 
 def qr(url):

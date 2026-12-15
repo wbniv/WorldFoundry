@@ -175,6 +175,85 @@ def yak_legs(P, body, s, bx, by, gz, c, csin, ccos, dist, scale=None, stride=Non
                 w(name, cell, scale)
 
 
+def leg_routine(P):
+    """The zForth word that works out one leg of a yak on a route (route_legs sets its parameters, and writes the leg).
+
+    Each stance of each leg owns one fixed point in the world, where the hoof belongs when the body is half way through
+    the stance. A planted hoof stays on it; a swinging hoof glides from one to the next (a smoothstep, so it leaves and
+    lands at ground speed zero). The leg pitches and rolls from its hip to the hoof, so nothing slides on a bend, in a
+    turn or while backing out of a stall. Straight ahead this is yak_legs' walk exactly."""
+    set_, v, b = P.set, P.var, L.BRIDGE
+
+    def spot(k, later):
+        """The fixed point of the stance after `later` more: rl{k}x, y, z, and the body's heading there, rl{k}h."""
+        set_('rlu', (v('rln') + later + v('rllag') + DUTY / 2) * v('rlstride'))          # metres walked at mid-stance
+        u, end = v('rlu'), v('rlend')
+        # where that is along the route: the caravan turns back at its end; the pack yak turns round out of sight (rlway
+        # 1 up, 2 down), so a spot beyond the end just carries on
+        set_('rls', ite(v('rlway') < .5, end - absx(u - end), ite(v('rlway') < 1.5, u, 2 * end - u)))
+        at, table = v('rls'), v('rltable')
+        set_('rlk', tseg(table, at))
+        col = lambda c: tval(table, v('rlk'), at, c)
+        set_('rlx', col(0))
+        x = v('rlx')
+        set_('rlw', mn(mx((x - b['x0']) / (b['x1'] - b['x0']), 0), 1))          # on the bridge: the deck, its sag and its dip
+        on = sm((x - b['x0'] + .3) / .6) * (1 - sm((x - b['x1'] + .3) / .6))
+        set_(f'rl{k}h', col(3) + v('rlround') * sm((u - end - v('rlback')) / v('rlease')) + v('rlflip'))
+        set_('rlsin', sinr(v(f'rl{k}h')))
+        set_('rlcos', cosr(v(f'rl{k}h')))
+        # how steeply the ground rises ahead of the yak, and how far behind the body's centre the hoof belongs: under the
+        # hip, which a pitched body carries
+        set_('rlg', col(4) * ite(v('rlway') < .5, ite(u < end, 1, -1), 3 - 2 * v('rlway')))
+        set_('rlb', v('rlsy') + v('rlpitch') * v('rlhip') * v('rlg'))
+        set_(f'rl{k}x', x + v('rlsx') * v('rlcos') - v('rlb') * v('rlsin'))
+        set_(f'rl{k}y', col(1) + v('rlsx') * v('rlsin') + v('rlb') * v('rlcos'))
+        set_(f'rl{k}z', col(2) + (.1 - .14 * v('load')) * on - 4 * b['sag'] * v('rlw') * (1 - v('rlw')) - v('rlb') * v('rlg'))
+
+    with P.routine('leg'):
+        set_('rlp', v('rlwalked') / v('rlstride') - v('rllag'))
+        set_('rln', floor(v('rlp')))
+        set_('rlq', mx((v('rlp') - v('rln') - DUTY) / (1 - DUTY), 0))               # swing progress, 0 while planted
+        spot('A', 0)
+        with P.when(v('rlq') > 0):
+            spot('B', 1)
+            set_('rle', sm(v('rlq')))
+            for ax in 'xyzh':
+                set_(f'rlA{ax}', v(f'rlA{ax}') + (v(f'rlB{ax}') - v(f'rlA{ax}')) * v('rle'))
+            set_('rlAz', v('rlAz') + LIFT / L.YAK_HIP * v('rlhip') * .5 * (1 - cosr(v('rlq'))))
+        back = v('rlsy') + v('rlhip') * v('rllean')                                # the hip, behind the body's centre
+        set_('rlhx', v('rlbx') + v('rlsx') * v('rlbcos') - back * v('rlbsin'))
+        set_('rlhy', v('rlby') + v('rlsx') * v('rlbsin') + back * v('rlbcos'))
+        set_('rlsin', sinr(v('rlAh')))
+        set_('rlcos', cosr(v('rlAh')))
+        dx, dy = v('rlAx') - v('rlhx'), v('rlAy') - v('rlhy')
+        set_('rlf', (dy * v('rlcos') - dx * v('rlsin')) / v('rlhip'))             # the hoof behind its hip, and to its side,
+        set_('rll', (dx * v('rlcos') + dy * v('rlsin')) / v('rlhip'))             # over the leg's length
+        set_('rlr', sqrtx(1 - v('rlf') * v('rlf')))
+
+
+def route_legs(P, body, s, u, stride, table, end, bx, by, csin, ccos, turn=(0, 1, 0), way=0, flip=0, lean=None):
+    """Pose the four legs of a yak that walks a route (leg_routine). `u` is how far it has walked, out and back: it only ever
+    rises. `table` holds the route (s, x, y, z, heading, climb), `end` its length, `turn` how it turns round after `end`
+    (TURN_OUT), `way` and `flip` the pack yak's direction, `lean` its body's pitch, as a climb."""
+    w, set_, v = P.write, P.set, P.var
+    for name, value in (('walked', u), ('stride', stride), ('table', table), ('end', end), ('back', turn[0]), ('ease', turn[1]),
+                        ('round', turn[2]), ('way', way), ('flip', flip), ('hip', L.YAK_HIP * s), ('bx', bx), ('by', by),
+                        ('bsin', csin), ('bcos', ccos), ('pitch', 0 if lean is None else 1), ('lean', 0 if lean is None else lean)):
+        set_('rl' + name, value)
+    for tag, sx, sy, lag in YAK_LEGS:
+        name = f'{body}Legs{tag}'
+        set_('rlsx', sx * s)
+        set_('rlsy', sy * s)
+        set_('rllag', lag)
+        P.call('leg')
+        w(name, 'x', v('rlhx'))
+        w(name, 'y', v('rlhy'))
+        w(name, 'z', v('rlAz') + v('rlhip') * sqrtx(v('rlr') * v('rlr') - v('rll') * v('rll')))
+        w(name, 'a', asinr(v('rlf')))
+        w(name, 'b', -asinr(v('rll') / v('rlr')))
+        w(name, 'c', v('rlAh'))
+
+
 def person_legs(P, body, bx, by, bz, c, csin, ccos, phase, amp, scale=None):
     w = P.write
     k = 1.0 if scale is None else scale
@@ -192,11 +271,13 @@ def person_legs(P, body, bx, by, bz, c, csin, ccos, phase, amp, scale=None):
 
 def hoof(w, name, s):
     """World (x, y, z) of a yak leg's hoof sole from a frame's writes: the leg pivots about its hip by its pitch `a`
-    (positive swings the hoof back, towards the tail) and turns with the body's heading `c` (the yak faces local -y)."""
-    k = s * w.get((name, 3040), 1.0)              # walkers are never scaled (layout 2); the stable yak's legs carry 1
-    a, c = TAU * w[name, 'a'], TAU * w[name, 'c']
-    back = L.YAK_HIP * k * math.sin(a)
-    return (w[name, 'x'] - back * math.sin(c), w[name, 'y'] + back * math.cos(c), w[name, 'z'] - L.YAK_HIP * k * math.cos(a))
+    (positive swings the hoof back, towards the tail) and its roll `b`, then turns with its heading `c` (the yak faces
+    local -y): the engine's Euler order, Matrix34::ConstructEuler."""
+    k = L.YAK_HIP * s * w.get((name, 3040), 1.0)  # walkers are never scaled (layout 2); the stable yak's legs carry 1
+    a, b, c = TAU * w[name, 'a'], TAU * w.get((name, 'b'), 0.0), TAU * w[name, 'c']
+    side, back = -k * math.cos(a) * math.sin(b), k * math.sin(a)
+    return (w[name, 'x'] + side * math.cos(c) - back * math.sin(c), w[name, 'y'] + side * math.sin(c) + back * math.cos(c),
+            w[name, 'z'] - k * math.cos(a) * math.cos(b))
 
 
 def planted_slip(body, s, stride, walked, instants, ground):
@@ -222,6 +303,50 @@ def planted_slip(body, s, stride, walked, instants, ground):
     return worst
 
 
+def walked_on_route(body, t):
+    """Metres the caravan yak or the pack yak has walked of its trip out and back at `t` seconds into the hour, worked out
+    from the timetable alone (None while it is not on a trip)."""
+    quarter, tq = divmod(t, 900)
+    if body == 'PackYak':
+        R = COMMON['pk']
+        up, back = L.PACK[0], L.PACK[0] + R['time'][-1][0] + L.PACK[1]
+        tau = tq - up if tq < back else R['time'][-1][0] - (tq - back)
+        if not 0 < tau < R['time'][-1][0]:
+            return None
+        s = next(a[1] + (b[1] - a[1]) * (tau - a[0]) / (b[0] - a[0]) for a, b in zip(R['time'], R['time'][1:]) if tau <= b[0])
+        return s if tq < back else 2 * R['L'] - s
+    R, k = CARAVAN_ROUTES[body], sum(tq >= c for c in L.CROSSINGS) - 1
+    if k < 0:
+        return None
+    coming = (quarter * 3 + k) % 2 == 0
+    d = min(R['L'], max(0.0, V_YAK * (tq - L.CROSSINGS[k] - R['off_in' if coming else 'off_out'])))
+    return d if coming else R['L'] + d
+
+
+def route_slip(body, s, length, cell, t0, t1, dt=.1, at=None):
+    """(stances, the furthest a planted hoof gets from where it landed in metres, the most a leg leans in degrees) for a yak
+    on its route, over every moment it is in view from t0 to t1 seconds into the 10:00 hour: bends, turns and stalls included."""
+    stride, landed, worst, lean, n_ = rest_stride(length, s), {}, 0.0, 0.0, 0
+    for i in range(int((t1 - t0) / dt)):
+        t = t0 + i * dt
+        w, cells = (at or frame)(10, int(t // 60), t % 60)
+        u = walked_on_route(body, t)
+        if cells[cell] != 1 or u is None:
+            landed = {}
+            continue
+        for tag, _, _, lag in YAK_LEGS:
+            name = f'{body}Legs{tag}'
+            stance = math.floor(u / stride - lag)
+            lean = max(lean, math.degrees(math.acos(math.cos(TAU * w[name, 'a']) * math.cos(TAU * w.get((name, 'b'), 0.0)))))
+            if u / stride - lag - stance < DUTY - .001:
+                foot = hoof(w, name, s)
+                if (tag, stance) not in landed:
+                    landed[tag, stance] = foot
+                    n_ += 1
+                worst = max(worst, math.dist(foot[:2], landed[tag, stance][:2]))
+    return n_, worst, lean
+
+
 # ---- the walkers: the trips of paths.py, compiled to tables ------------------------------------------------
 # Plans docs/plans/2026-12-15-gompa-village-climb.md and docs/plans/2026-12-03-gompa-layout-and-paths.md. Every walker is a
 # distance s along its route, a function of the time in the quarter; the route's table gives its feet and heading at s,
@@ -233,7 +358,15 @@ STALL_OF = {'CaravanYak0': 'SS0', 'CaravanYak1': 'SS1', 'CaravanYak2': 'SS2', 'H
 OUT_ORDER = ('CaravanYak2', 'CaravanYak1', 'CaravanYak0', 'Herder')     # outbound the order is reversed: nobody passes
 V_YAK = L.SPEED['yak']
 GAP_T = L.CARAVAN_GAP / V_YAK
+# A caravan yak leaving its stall backs out this far (m), then turns round over this many metres, this way (turns). In the
+# corridor the first two turn straight into their way out; the third, with the well straight behind it, turns right round.
+TURN_OUT = {'CaravanYak0': (.8, 2.2, -.5), 'CaravanYak1': (.8, 2.2, -.5), 'CaravanYak2': (.2, 3.6, -.5)}
 DAY_GATE = .3                   # a villager or the pack yak sets out only while daylight is above this
+# The bridge shot of a crossing, coming in and going out: seconds after the crossing starts that it is fully in, and how long it
+# holds. The lead yak is on the bridge 14 to 71 s after the start coming in, 177 to 234 s going out. The camera eases over
+# from the Journey for 45 s and back for 45 s, and these are times when neither move comes within 3 m of the hall or a
+# cliff; clearance.whole_hours fails the build when a change of pace or of CROSSINGS breaks that.
+BRIDGE_SHOT = ((38.0, 37.0), (210.0, 12.0))
 WHEEL_REACH = 1.3               # distance from a person's centre to the wheel centre
 WHEEL_TURN = 3.5                # ... once round, clockwise, eased over this many seconds; each pass adds a turn
 SWITCH = .8                     # a villager changes from its house's table to the climb's this far up the lane from the join
@@ -241,6 +374,10 @@ SWITCH = .8                     # a villager changes from its house's table to t
 
 def _same_way_back(there, start, back, end):
     assert PA.nodes_of(back, end) == list(reversed(PA.nodes_of(there, start))), (start, end)
+
+
+def to_well_top(legs):
+    return PA.dist_to(legs, 'WLt') + .3
 
 
 def _caravan():
@@ -252,7 +389,10 @@ def _caravan():
         legs = PA.route('BEY', STALL_OF[w])
         _same_way_back(legs, 'BEY', legs_out[w], STALL_OF[w])
         out[w] = {'legs': legs, 'rows': PA.route_rows(legs), 'L': PA.route_length(legs), 'spans': PA.visible_spans(legs, w),
-                  'off_in': j * GAP_T, 'off_out': OUT_ORDER.index(w) * GAP_T + (far - to_well[w]) / V_YAK}
+                  'turn': TURN_OUT.get(w, (.2, .8, .5)), 'off_in': j * GAP_T, 'off_out': OUT_ORDER.index(w) * GAP_T + (far - to_well[w]) / V_YAK}
+        if w != 'Herder':                                            # the stable's narrow corridor
+            R = out[w]
+            R['rows'] = PA.with_grade(PA.softened(R['rows'], to_well_top(legs), R['L']))
     return out
 
 
@@ -287,6 +427,8 @@ COMMON = {}
 for _tag, _legs in (('c0', C0_LEGS), ('c1', C1_LEGS), ('pk', PACK_LEGS)):
     _kind = 'yak' if _tag == 'pk' else 'person'
     _rows = PA.route_rows(_legs)
+    if _tag == 'pk':
+        _rows = PA.softened(_rows, 2.6, 5.4)                             # the sharp corner outside the byre
     COMMON[_tag] = {'legs': _legs, 'rows': PA.pruned(PA.with_grade(_rows) if _tag == 'pk' else _rows, .012), 'L': PA.route_length(_legs),
                     'time': PA.time_rows(_legs, _kind), 'spans': PA.visible_spans(_legs, 'PackYak' if _tag == 'pk' else 'Villager0')}
 for _k in SITES:                                     # the villagers' trips are exactly paths.py's routes
@@ -418,18 +560,21 @@ def walkers(P, tq, sod, t, mi):
     set_('cin', ite(fmod(q4 * 3 + P.var('ck'), 2) < .5, 1, 0))
     set_('ce', tq - chain(tq, [c[2] - 900, c[0], c[1], c[2]], list(c)))
     ce, cin = P.var('ce'), P.var('cin')
-    b = L.BRIDGE
+    b, tabs = L.BRIDGE, {}
     for j, name in enumerate(CARAVAN):
         R = CARAVAN_ROUTES[name]
         Lw = R['L']
         tag = f'cv{j}'
-        set_(tag + 's', ite(cin > .5, mn(mx(V_YAK * (ce - R['off_in']), 0), Lw), Lw - mn(mx(V_YAK * (ce - R['off_out']), 0), Lw)))
+        # metres walked, out and back as one journey: 0 to L coming in, L to 2 L going out, so it only ever rises
+        set_(tag + 'u_', ite(cin > .5, mn(mx(V_YAK * (ce - R['off_in']), 0), Lw), Lw + mn(mx(V_YAK * (ce - R['off_out']), 0), Lw)))
+        set_(tag + 's', Lw - absx(P.var(tag + 'u_') - Lw))
         sv = P.var(tag + 's')
-        P.cell(L.CARAVAN_CELLS[j], ite(_spans_test(sv, R['spans'], Lw), 1, 0))
+        set_(tag + 'vis', ite(_spans_test(sv, R['spans'], Lw), 1, 0))
+        P.cell(L.CARAVAN_CELLS[j], P.var(tag + 'vis'))
         set_(tag + 'mv', ite((sv > .01) & (sv < Lw - .01), 1, 0))     # on the way (else at its stall, or away and hidden)
     for j, name in enumerate(CARAVAN):
         R = CARAVAN_ROUTES[name]
-        tab = P.table(R['rows'])
+        tab = tabs[name] = P.table(R['rows'])
         tag = f'cv{j}'
         sv = P.var(tag + 's')
         with P.when(P.var(tag + 'mv') > .5):
@@ -442,6 +587,7 @@ def walkers(P, tq, sod, t, mi):
     set_('load', mn(1, .5 * sum((ite(P.var(f'cv{j}mv') > .5, P.var(f'cv{j}onb'), 0) for j in range(len(CARAVAN))),
                               X('c', 0.0))))
     load = P.var('load')
+    leg_routine(P)
     w('Bridge', 'z', L.BRIDGE['z'] - .14 * load)
     w('Bridge', 'a', .005 * load * sinr(t / 1.3))
     for j, name in enumerate(CARAVAN):
@@ -450,14 +596,17 @@ def walkers(P, tq, sod, t, mi):
         sv = P.var(tag + 's')
         person = name == 'Herder'
         at_stall = P.var(tag + 's') > R['L'] - .01
-        with P.when(P.var(tag + 'mv') > .5, rest=True, rest_at=at_stall):
+        with P.when((P.var(tag + 'mv') > .5) & (P.var(tag + 'vis') > .5), rest=True, rest_at=at_stall):      # hidden: not worked out
             set_(tag + 'u', mn(mx((P.var(tag + 'x') - b['x0']) / (b['x1'] - b['x0']), 0), 1))
             uu = P.var(tag + 'u')
             # on the deck: its sag (paths.deck_drop), its 0.1 m planks, and the dip under the load
             set_(tag + 'gz', P.var(tag + 'z') + (.1 - .14 * load) * P.var(tag + 'onb') - 4 * b['sag'] * uu * (1 - uu))
-            set_(tag + 'bz', P.var(tag + 'gz') + .05 * absx(sinr(sv / 1.1 + j * .35)))
-            back, ease_ = (.2, .8) if person else (.4, 1.6)                                 # outbound: back out of the stall, turning
-            set_(tag + 'c', P.var(tag + 'h') + ite(cin > .5, 0, .5 * sm((R['L'] - sv - back) / ease_)))
+            size = 1.0 - .05 * j
+            stride = .9 if person else rest_stride(R['L'], size)
+            # the body rises twice a cycle, in step with the legs
+            set_(tag + 'bz', P.var(tag + 'gz') + .05 * absx(sinr(P.var(tag + 'u_') / stride)))
+            back, ease_, round_ = R['turn']                                 # outbound: back out of the stall, turning
+            set_(tag + 'c', P.var(tag + 'h') + ite(cin > .5, 0, round_ * sm((R['L'] - sv - back) / ease_)))
             bx, by, cc = P.var(tag + 'x'), P.var(tag + 'y'), P.var(tag + 'c')
             w(name, 'x', bx)
             w(name, 'y', by)
@@ -466,8 +615,7 @@ def walkers(P, tq, sod, t, mi):
             if person:
                 person_legs(P, name, bx, by, P.var(tag + 'bz'), cc, sinr(cc), cosr(cc), sv / .9, 1.0)
             else:
-                size = 1.0 - .05 * j
-                yak_legs(P, name, size, bx, by, P.var(tag + 'gz'), cc, sinr(cc), cosr(cc), sv, None, rest_stride(R['L'], size))
+                route_legs(P, name, size, P.var(tag + 'u_'), stride, tabs[name], R['L'], bx, by, sinr(cc), cosr(cc), R['turn'])
 
     # -- the pack yak: up from the byre to the hall's west door at PACK[0], inside for PACK[1] s, and back; out of sight
     # (in the byre or the hall) whenever it is not on the way
@@ -491,7 +639,9 @@ def walkers(P, tq, sod, t, mi):
             set_('pk' + ax, tval(ptab, P.var('pkk'), sv, col))
         set_('pkup', P.var('pkg') * (1 - 2 * P.var('pkd')))              # how steeply the lane rises ahead of it
         set_('pkc', P.var('pkh') + .5 * P.var('pkd'))
-        set_('pkbz', P.var('pkz') + .05 * absx(sinr(sv / 1.0)))
+        set_('pku', ite(P.var('pkd') > .5, 2 * R['L'] - sv, sv))         # metres walked, up and back down
+        stride = rest_stride(R['L'], .9)
+        set_('pkbz', P.var('pkz') + .05 * absx(sinr(P.var('pku') / stride)))
         pc = P.var('pkc')
         w('PackYak', 'x', P.var('pkx'))
         w('PackYak', 'y', P.var('pky'))
@@ -499,8 +649,8 @@ def walkers(P, tq, sod, t, mi):
         w('PackYak', 'c', pc)
         up = P.var('pkup')
         w('PackYak', 'a', -asinr(up / sqrtx(1 + up * up)))               # its body pitches with the lane
-        yak_legs(P, 'PackYak', .9, P.var('pkx'), P.var('pky'), P.var('pkz'), pc, sinr(pc), cosr(pc), sv, None,
-                 rest_stride(R['L'], .9), up)
+        route_legs(P, 'PackYak', .9, P.var('pku'), stride, ptab, R['L'], P.var('pkx'), P.var('pky'), sinr(pc), cosr(pc),
+                   way=1 + P.var('pkd'), flip=.5 * P.var('pkd'), lean=up)          # it turns round inside the hall, out of sight
 
     # -- the villagers: one goes up at VILLAGER_UP[0] (house, the lane, the gate, the kora, the hall's west door), one comes
     # down at VILLAGER_DOWN[0] (the hall, the gate, the lane, a house); the house is the quarter's pick modulo Houses. Its
@@ -984,13 +1134,13 @@ def program():
     bridge_shots = []
     for i, start in enumerate(L.CROSSINGS):
         inbound = fmod(P.var('q4') * 3 + i, 2) < .5
-        bridge_time = tq - start - ite(inbound, 0, 94)
-        bridge_shots.append(sm((bridge_time + 45) / 45) * (1 - sm((bridge_time - 35) / 45)))
+        bridge_time = tq - start - ite(inbound, BRIDGE_SHOT[0][0], BRIDGE_SHOT[1][0])
+        bridge_shots.append(sm((bridge_time + 45) / 45) * (1 - sm((bridge_time - ite(inbound, BRIDGE_SHOT[0][1], BRIDGE_SHOT[1][1])) / 45)))
     set_('bridge_shot', mx(bridge_shots[0], mx(bridge_shots[1], bridge_shots[2])))
     # The villager going up: ease over to the gate before it gets there, and away once it is in.
     at_gate = P.var('vl0sf') - GATE_TIME
     set_('gate_shot', ite(P.var('vl0act') > .5,
-         sm((tq - L.VILLAGER_UP[0]) / 35) * sm((at_gate + 45) / 35) * (1 - sm((at_gate - 8) / 35)), 0))
+         sm((tq - L.VILLAGER_UP[0]) / 35) * sm((at_gate + 49) / 35) * (1 - sm((at_gate - 8) / 35)), 0))
     still = prop(None, 'Camera motion', 0)
     coefs = [coefficients(i) for i in range(legs)]
     names = ('x', 'y', 'z')
@@ -1025,7 +1175,7 @@ def program():
         w('LookAt', names[k], P.var(f'cam{k + 3}'))
     # the at-rest poses of the caravan at its stalls and the stable yak in its stall, from the reference itself
     P.finish([{'hr': h, 'mi': m, 'sc': s_, 'rh': h, 'rm': m, 'rs': s_, 'day': 8000, 'fp': 0,
-               **show_inputs(h, m, s_, 8000)} for h in (2, 10, 13, 21) for m in range(0, 60, 2) for s_ in (5.3, 34.9)])
+               **show_inputs(h, m, s_, 8000)} for h in (2, 10, 13, 21) for m in range(60) for s_ in (5.3, 34.9)])
     return P
 
 
@@ -1210,12 +1360,14 @@ def selftest():
                          + [(12, 0, i / 200) for i in range(41)]
                          + [(12, 0, YAK_RETURN - .2 + i / 200) for i in range(int((YAK_BACK_SECONDS + .4) * 200))], L.COURT_Z)
     assert worst < .01, worst
-    # the lead caravan yak on the bridge, inbound in the hour's first crossing (n = 0): s = V_YAK * (t - 60)
-    R = CARAVAN_ROUTES['CaravanYak0']
-    on = next(sec for sec in range(60, 300) if L.BRIDGE['x0'] + 2 < frame(10, sec // 60, sec % 60)[0]['CaravanYak0', 'x'] < L.BRIDGE['x1'] - 8)
-    worst_c = planted_slip('CaravanYak0', 1.0, rest_stride(R['L'], 1.0), lambda w: V_YAK * (w['_t'] - 60),
-                           [(10, (on + i // 100) // 60, (on + i // 100) % 60 + (i % 100) / 100) for i in range(800)], None)
-    assert worst_c < .01, worst_c
+    # ... and every yak on a route, there and back, round every bend and in and out of its stall (the caravan's two directions
+    # take half an hour). Until 2026-12-15 only a straight stretch was checked, and the way back walked with its legs reversed.
+    worst_c, steps = 0.0, 0
+    for body, size, length, cell, until in [(f'CaravanYak{j}', 1 - .05 * j, CARAVAN_ROUTES[f'CaravanYak{j}']['L'], L.CARAVAN_CELLS[j], 1800)
+                                            for j in range(3)] + [('PackYak', .9, COMMON['pk']['L'], L.PACK_CELL, 900)]:
+        count, slid, lean = route_slip(body, size, length, cell, 0, until)
+        assert count > 500 and slid < .001 and lean < 52, (body, count, slid, lean)
+        worst_c, steps = max(worst_c, slid), steps + count
     gap = [abs(frame(10, 30, 3 + i / 20)[0]['CymbalR', 'x'] - frame(10, 30, 3 + i / 20)[0]['CymbalL', 'x']) for i in range(0, 60)]
     assert max(gap) > .7 and min(gap) < .3, (max(gap), min(gap))
     assert frame(10, 8, 0)[0]['MillWheel', 'b'] == frame(10, 8, 0)[0]['WaterWheel', 'b']
@@ -1251,7 +1403,7 @@ def selftest():
             prev = cur
     print(f'timeline selftest: OK (closest dancers {near:.2f} m; dial {L.dial_fraction() * 100:.1f} % of picture height; '
           f'camera moves at most {step * 10:.2f} m/s; planted hooves slide at most {worst * 1000:.4f} mm/s (stable yak), '
-          f'{worst_c * 1000:.4f} mm/s (caravan); the stable yak walks out in {YAK_OUT_SECONDS:.1f} s at '
+          f'{worst_c * 1000:.4f} mm in {steps} steps on the routes; the stable yak walks out in {YAK_OUT_SECONDS:.1f} s at '
           f'{YAK_OUT / YAK_OUT_SECONDS:.2f} m/s, peak {v_out:.2f} m/s, shortest swing {swing_out:.2f} s, and back in '
           f'{YAK_BACK_SECONDS:.1f} s, shortest swing {swing_back:.2f} s)')
 

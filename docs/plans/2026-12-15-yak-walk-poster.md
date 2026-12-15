@@ -36,12 +36,12 @@ Both follow Will's directions of 2026‑12‑15:
 | 2 During each step | body +17.5 cm, swinging hoof +70 cm, standing hooves 0 | computed from `timeline.leg_pose` |
 | 3 A planted hoof stays put | 23.9 cm before, 0.0 cm now | the gait study |
 | 4 One leg, one cycle | ¾ down, ¼ up, 26° each way, and why it is an arcsine | `DUTY`, `REACH`, `LIFT` |
-| 5 Distance, not time | hooves stay planted at any speed | `yak_legs` |
-| 6 Stopping | end each walk on a quarter cycle | `rest_stride` |
+| 5 Distance, not time | hooves stay planted at any pace; never count down, because our yaks' legs ran backwards on the way home | [the yak walk fix](2026-12-15-yak-walk-on-the-climb.md) |
+| 6 Round a bend | seen from above: a leg fixed to the body sweeps its hoof, up to 60 cm in our level; a pinned hoof stays | `leg_routine`; the yak walk fix |
 | 7 Uphill | the body tilts, the legs stay upright | `yak_legs`, `grade` |
 | 8 Other gaits | pace and trot are the same legs with other start times | [University of Minnesota, pace](https://vanat.ahc.umn.edu/gaits/pace.html) and [trot](https://vanat.ahc.umn.edu/gaits/trot.html) |
 | Footer | the timing is fitted to 17 dairy cows | [Tijssen et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294546/) |
-| 9 Forth | one leg from the level's script, with names in place of its numbers (Will, 2026‑12‑15): `walked` is mailbox 690, `cycle` 691, `reach` 692, and `right-hind-leg` is actor 183 | `monastery_village.lev` |
+| 9 Forth | lines from the level's shared `leg` word, with names in place of its numbers (Will, 2026‑12‑15); they are temporary mailboxes, listed in `make_mockup.py` | `timeline.leg_routine` |
 | QR code | the gait study's film | [gait-study.mp4](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4) |
 
 **What the poster must admit.** We found no study of how yaks walk, so the figures come from 17 dairy cows, and the poster says so. The level's yaks only walk: pace and trot are general knowledge, not something we animated.
