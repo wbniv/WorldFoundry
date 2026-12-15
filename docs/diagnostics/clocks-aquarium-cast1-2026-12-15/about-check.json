@@ -1,0 +1,77 @@
+{
+ "workflow": "check",
+ "app": "aquarium",
+ "apk": "/home/will/WorldFoundry-wbniv/build/coordinator-artifacts/aquarium-about-2026-12-15/aquarium-bf794dc37.apk",
+ "panel": "require-hidden",
+ "duration": 60,
+ "input_script": [
+  {
+   "at": 6,
+   "key": "DPAD_CENTER",
+   "action": "hold",
+   "ms": 150
+  },
+  {
+   "at": 16,
+   "capture": "scene"
+  },
+  {
+   "at": 22,
+   "key": "DPAD_CENTER",
+   "action": "hold",
+   "ms": 2000
+  },
+  {
+   "at": 26,
+   "key": "DPAD_UP",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 27.2,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 28.5,
+   "capture": "display"
+  },
+  {
+   "at": 34.5,
+   "key": "DPAD_DOWN",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 36,
+   "capture": "about"
+  },
+  {
+   "at": 42,
+   "key": "DPAD_RIGHT",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 43.5,
+   "key": "DPAD_CENTER",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 46,
+   "capture": "artwork"
+  },
+  {
+   "at": 52,
+   "key": "BACK",
+   "action": "hold",
+   "ms": 120
+  },
+  {
+   "at": 54,
+   "capture": "after"
+  }
+ ]
+}
