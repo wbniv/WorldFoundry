@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "job": "J-095205d34bce",
+  "device": "3A131FDJG005WF",
+  "package": "org.worldfoundry.game.clocks",
+  "apk": "66c2fd2bccd4238c18538f172e9867ea5a8cec0b22b4b7533314195ec2c6fe6a.apk",
+  "score_sha256": "3766e19508066496306f529c616b1947ccf4db9be1bcacac077c7ae9c153ebe5",
+  "frame": {
+    "width": 2244,
+    "height": 1008,
+    "rotation": 1,
+    "display_id": 0,
+    "content_rect": [
+      113,
+      0,
+      2244,
+      1008
+    ]
+  },
+  "initial": {
+    "file": "step-0004-touch-initial.png",
+    "sha256": "97f5266501ede0eb94f60cec1f7ca550f8542ae6772260b4236442d83ea7dc60",
+    "bytes": 234674,
+    "width": 2244,
+    "height": 1008,
+    "started": 1797317437.9668832,
+    "ended": 1797317438.805853
+  },
+  "final": {
+    "file": "step-0004-touch-final.png",
+    "sha256": "967ef94127385bb37202395df76f4a472856f835cc11a666d7afefd4fff49a0a",
+    "bytes": 42211,
+    "width": 2244,
+    "height": 1008,
+    "started": 1797317442.6112187,
+    "ended": 1797317443.3155549
+  },
+  "captures": [
+    {
+      "file": "step-0004-touch-frame-001.png",
+      "sha256": "967ef94127385bb37202395df76f4a472856f835cc11a666d7afefd4fff49a0a",
+      "bytes": 42211,
+      "width": 2244,
+      "height": 1008,
+      "started": 1797317441.440797,
+      "ended": 1797317441.9690728,
+      "label": "back",
+      "planned_ms": 1500,
+      "host_lateness_ms": 1225,
+      "planned_device_uptime_ms": 10683405
+    }
+  ],
+  "device_anchor": {
+    "device_uptime_ms": 10681905,
+    "device_wall_ms": 1797317439798
+  },
+  "observed_edges": {
+    "1": {
+      "device_uptime_ms": 10682150,
+      "contact": 0,
+      "action": 0,
+      "x": 2239,
+      "y": 500,
+      "accepted": true,
+      "device_reported_wall_ms": 1797317440043
+    },
+    "2": {
+      "device_uptime_ms": 10682229,
+      "contact": 0,
+      "action": 1,
+      "x": 2160,
+      "y": 500,
+      "accepted": true,
+      "device_reported_wall_ms": 1797317440122
+    },
+    "3": {
+      "device_uptime_ms": 10682324,
+      "contact": 0,
+      "action": 1,
+      "x": 2000,
+      "y": 500,
+      "accepted": true,
+      "device_reported_wall_ms": 1797317440217
+    },
+    "4": {
+      "device_uptime_ms": 10682429,
+      "contact": 0,
+      "action": 2,
+      "x": 1850,
+      "y": 500,
+      "accepted": true,
+      "device_reported_wall_ms": 1797317440322
+    }
+  },
+  "host_start_wall": 1797317439.244103,
+  "host_start_monotonic": 77745.617722797,
+  "result": "device-edges-verified",
+  "timeline": "step-0004-touch-timeline.csv"
+}
