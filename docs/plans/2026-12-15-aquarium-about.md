@@ -151,7 +151,7 @@ Each tank names Mipmapping twice, and each card shows its tag twice. Every one o
 - [x] **Before and after evidence.** The sheets above.
 - [x] **Shared state restored.** n/a: no device or shared setting was used.
 - [x] **Docs.** The Aquarium row in [level building](../level-building.md).
-- [ ] **TODO.** Left to the session that merges this branch.
+- [x] **TODO.** Device check and the three old failures added at the merge.
 - [x] **Commits.** On branch `aquarium-about`, not merged.
 - [ ] **Cleanup.** The worktree stays until the merge.
 
