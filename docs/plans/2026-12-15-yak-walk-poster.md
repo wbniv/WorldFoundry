@@ -10,9 +10,23 @@ Cloudgate Gompa's yaks used to skate: each planted hoof slid 23.9 cm a step. Si
 
 ## The poster
 
-One A3 portrait page in the family of the [sea star](2026-11-20-sea-stars-poster.md), [lava lamp](../reference/lava-lamp-poster/README.md) and [tide](../reference/chao-phraya-tide-poster/README.md) posters. It is for someone who likes animals or animation and has never rigged a leg. Read top to bottom it says: most people get this wrong, here is the order, here is why feet slide, here is the cure.
+One A3 page in the family of the [sea star](2026-11-20-sea-stars-poster.md), [lava lamp](../reference/lava-lamp-poster/README.md) and [tide](../reference/chao-phraya-tide-poster/README.md) posters. It is for someone who likes animals or animation and has never rigged a leg. It says: most people get this wrong, here is the order, here is why feet slide, here is the cure.
 
-**Option A, natural-history plate (recommended).** It reads as a real animal, so the diagrams below it look like facts about one.
+### Landscape, with 24 frames (Will's choice of direction, 2026‑12‑15)
+
+Will: "do another variation of a3 landscape that way you can have many animation frames", and "do the hero yak as natural and do the animation step using better body details in the himalyan colors".
+
+[![Landscape poster with 24 animation frames](2026-12-15-yak-walk-poster/landscape.png)](2026-12-15-yak-walk-poster/landscape.html)
+
+- **One whole cycle, 24 frames, 15 a second**: 1.6 s and 0.70 m. Four columns, one per step; six frames down each.
+- **Time runs down the page on purpose.** A standing hoof then stays on one dotted vertical line, so the poster's main point can be checked with a ruler.
+- **The big yak is the natural-history painting; the frames wear the Himalayan colours.** Codex repainted that yak without legs ([`body-thangka.png`](../reference/yak-walk-poster/art/body-thangka.png)), and the script puts legs posed by the level's walk under the same body in all 24 frames. Codex never draws a walking leg there, so none can be wrong.
+- **Colour means movement:** the swinging leg is in its own colour, standing legs are indigo, and each hoof keeps its leg's colour throughout.
+- **Left out for space:** the portrait's "distance, not time" panel and the cow table, which is now one sentence.
+
+### Portrait, the earlier variation
+
+**Option A, natural-history plate.** It reads as a real animal, so the diagrams below it look like facts about one.
 
 [![Poster with the natural-history plate](2026-12-15-yak-walk-poster/poster-plate.png)](2026-12-15-yak-walk-poster/poster-plate.html)
 
@@ -82,7 +96,7 @@ Both test paintings passed that check at the first attempt, by eye. The knee of 
 
 ## Steps
 
-1. `make_poster.py` in `docs/reference/yak-walk-poster/`, from the mockup script: chosen painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.
+1. `make_poster.py` in `docs/reference/yak-walk-poster/`, from `make_landscape.py`: hero painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.
 2. `export_poster.py`, from the sea-star poster's: one A3 page, bottom margin at least 6 mm, clickable links and QR code.
 3. `tests/test_poster_yak_walk.py`: the printed numbers equal the walk's; the Forth matches the level line for line; every source number has a source; the PDF is one A3 page.
 4. `task poster-yak-walk` and `task test-poster-yak-walk`; the poster's README; the docs index.
@@ -114,7 +128,8 @@ Both test paintings passed that check at the first attempt, by eye. The knee of 
 - Trotting or galloping yaks in the level.
 - Changing the walk itself. If drawing a panel shows a fault, it gets its own TODO item.
 
-## For Will to decide
+## Decisions
 
-1. **Which painting?** A, the natural-history plate, unless you say otherwise.
-2. **The title.** "How a yak walks", unless you want one that puts all four-footed animals first.
+1. **Paintings:** the natural-history yak as the hero, the Himalayan colours for the animation frames (Will, 2026‑12‑15).
+2. **Open: build the landscape only, or the portrait too?** Landscape only, unless Will says otherwise.
+3. **Open: the title.** "How a yak walks", unless Will wants one that puts all four-footed animals first.

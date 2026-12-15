@@ -726,6 +726,9 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [ ] **(triage)** The moon's phase, spring and neap tides as a display, weather, sound, other harbours. — _from [2026-11-21-tide-harbour-clock.md](docs/plans/2026-11-21-tide-harbour-clock.md)_  <!-- fp:ec90982db77df66b -->
 - [ ] **(triage)** A painterly texture pass (D9), a runtime settings screen beyond the clock choice. (Thai dial numerals were listed here before Will's answer to Q2 put them in scope.) — _from [2026-11-21-tide-harbour-clock.md](docs/plans/2026-11-21-tide-harbour-clock.md)_  <!-- fp:5cc62fa1e1db9204 -->
 - [ ] **(triage)** Any claim that the on-screen tide is a navigation-grade prediction. It is a picture of the tide, to the accuracy Phase 0 measures and prints. — _from [2026-11-21-tide-harbour-clock.md](docs/plans/2026-11-21-tide-harbour-clock.md)_  <!-- fp:506b5aec13db90b1 -->
+- [ ] **(triage)** Trotting or galloping yaks in the level. — _from [2026-12-15-yak-walk-poster.md](docs/plans/2026-12-15-yak-walk-poster.md)_  <!-- fp:2b8e32e467beb5e5 -->
+- [ ] **(triage)** Changing the walk itself. If drawing a panel shows a fault, it gets its own TODO item. — _from [2026-12-15-yak-walk-poster.md](docs/plans/2026-12-15-yak-walk-poster.md)_  <!-- fp:6d97c690622162a2 -->
+- [verify] **2026-12-15-yak-walk-poster** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-15-yak-walk-poster.md](docs/plans/2026-12-15-yak-walk-poster.md)_  <!-- fp:a67e6fc17d115a74 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->
