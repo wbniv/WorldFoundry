@@ -44,6 +44,15 @@ fit_assets=here.parent/'2026-11-29-balcony-window-level'
 shared_svgs=''.join('<div style="width:170mm;margin:0 auto">'+(fit_assets/name).read_text()+'</div>' for name in ['shared-insert-side-sections.svg','shared-insert-solar-3d.svg'])
 shared_pages+=shared_page('2c · Current independent insert and angled tray',shared_svgs)
 shared_pages+=shared_page('2d · Power, track choice and revised quote',render(shared_power))
+subprocess.run([sys.executable,str(here/'build_mounting_sections.py')],check=True,capture_output=True)
+mount=between('## Current shared mounting specification','## Earlier carrier-mounted cassette')
+mount_a,mount_b=mount.split('### Removal and return sequence',1)
+mount_a=mount_a.split('![Common mounting sections',1)[0]
+mount_table,mount_materials=mount_a.split('**Rain construction:**',1)
+mount_pages=shared_page('2e · Shared mounting · proposed targets',render(mount_table))
+mount_pages+=shared_page('2f · Shared mounting · scaled sections','<div style="width:180mm;margin:0 auto">'+(here/'shared-mounting-sections.svg').read_text()+'</div>')
+mount_pages+=shared_page('2g · Construction and shared bearing faces',render('**Rain construction:**'+mount_materials))
+mount_pages+=shared_page('2h · Removal, return and quotation',render(mount_b))
 subprocess.run([sys.executable,str(here/'build_six_solar_diagrams.py')],check=True,capture_output=True)
 diagrams=(here/'six-solar-diagram-pages.html').read_text()
 for a,b in [('10 · Six-frame solar layout','3 · Six-frame solar layout'),('10b · Solar mounting detail','4 · Solar mounting detail'),('11 · Solar modules','5 · Solar modules'),('12 · Battery, protection','6 · Battery, protection'),('13 · Loads and','7 · Loads and')]:diagrams=diagrams.replace(a,b)
@@ -53,6 +62,6 @@ energy=between('## Updated generation, value and payback','## Acceptance and rem
 energy_a,energy_b=energy.split('Simple payback holds output',1)
 energy_pages='<section class="current-page energy"><h1>9b · Updated generation and simple payback</h1>'+render(energy_a)+'</section><section class="current-page energy"><h1>9c · Replacement and tariff sensitivity</h1>'+render('Simple payback holds output'+energy_b)+'</section>'
 last='<section class="current-page"><h1>10 · Confirmation before fabrication and purchase</h1>'+render(checks)+'</section>'
-s='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Condo 639 balcony window specification v5</title>'+style+'</head><body>'+front+cost_review+selected_page+mechanical_page+shared_pages+diagrams+controller_page+pricing()+energy_pages+last+'</body></html>'
+s='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Condo 639 balcony window specification v5</title>'+style+'</head><body>'+front+cost_review+selected_page+mechanical_page+shared_pages+mount_pages+diagrams+controller_page+pricing()+energy_pages+last+'</body></html>'
 p=rfq/'2026-11-29-639-balcony-screen-frame-spec-v5.html'
 p.write_text(s);print(p)

@@ -4,11 +4,11 @@ The [current plan](2026-11-09-condo-639-balcony-screen-frame.md) and [existing s
 
 ## Recommended base and current scope
 
-Six equal inward-removable carriers with the installer's existing plastic pet mesh, in a proposed 45 mm black aluminium perimeter without permanent mullions. The recommended first quote is plain UV-protected 6 mm hollow rain sheets on the balcony side of the mesh, supported below and retained by captive hand-turn clips with broad bearing pads. Have the fabricator confirm selected-sheet/clip support in the quote. Neighbouring carriers couple through magnetic side joints, while each carrier is independently mechanically retained in the fixed perimeter. Solar modules and solid-sheet perforation tests remain optional alternatives. No four additional carriers are assumed. The whole support/seal scope goes into one revised window quote. Earlier six-carrier base price is ฿15,000 <small>≈$429</small>, awning removal ฿1,500 <small>≈$43</small>; installation inclusion and revised-specification increase remain open. USD planning rate: ฿35/$1.
+Six equal inward-removable carriers with the installer's existing plastic pet mesh, within a proposed 100 mm total frame/service depth without permanent mullions. The recommended first quote is plain UV-protected 6 mm hollow rain sheets on the balcony side of the mesh, supported below and retained by captive hand-turn clips with broad bearing pads. Have the fabricator confirm selected-sheet/clip support in the quote. Neighbouring carriers couple through magnetic side joints, while each carrier is independently mechanically retained in the fixed perimeter. Solar modules and solid-sheet perforation tests remain optional alternatives. No four additional carriers are assumed. The whole support/seal scope goes into one revised window quote. Earlier six-carrier base price is ฿15,000 <small>≈$429</small>, awning removal ฿1,500 <small>≈$43</small>; installation inclusion and revised-specification increase remain open. USD planning rate: ฿35/$1.
 
-Proposed attachment: flexible panel to a rigid support plate using approved bonding or existing panel fixing holes; plate edges captured by stops and captive tool-free turn clips attached to the aluminium carrier. Mesh has its own groove and carries no module load. The mounting proposal is not yet confirmed buildable, weather-tight or suitable for the actual flexible module.
+Current mounting supersedes the earlier eight-catch backing/lap study: independent screen and insert interfaces, two captive head cams with two-sided receivers and two padded lower shoes per rain/solar insert. A 10 mm finished foot fits the common 13 mm padded pocket. The insert lifts 8 mm past a 6 mm lip, leaving nominal 2 mm clearances. Four independent locks retain each screen; remove its inner insert before tilting the screen top inward 150 mm, lifting 18 mm and withdrawing. The head/sill service profiles keep open hardware clear of these paths. Actual extrusion, backing, hardware capacity, thermal allowances and drainage remain fabricator returns.
 
-The current specification now includes a detailed prototype proposal: 2 mm 5052 aluminium backing, two 15 × 15 × 1.5 mm rear ribs, a continuous EPDM gasket and eight proposed captive hand catches, with scaled front/rear and edge sections and a nine-step fabrication/acceptance process. The 418.3 × 1040 mm backing assumes a new 10 mm exterior lap; all sizes, catch fit/load capacity, PV attachment and water performance still require a full-size sample before repeat fabrication.
+Rain uses slim aluminium caps/ties around the 6 mm sheet. A future rigid solar rim has the same mounting datums while its internal tray tilts; its support/bonding and 20 mm complete-stack assumption still need supplier dimensions. The older 2 mm backing/eight-catch pages are labelled prior load studies, not the current mounting selection.
 
 ## Rain-only cost comparison
 
@@ -81,3 +81,11 @@ The old elevation is labelled as an archived comparison; the current proportiona
 - [x] Exploded rim, infill and supported PV tray are separate; head catch base and moving tab are separate, with provisional folded seats and shoe retaining lips.
 - [x] Geometry and actual exported-script checks cover zoom bounds/reset, orbit timing, hold debounce and cutaway visibility; native evidence is in the level plan.
 - [ ] Supplier/fabricator hardware dimensions and attachment/load verification remain open; enlarged provisional geometry is not a fabrication measurement.
+
+## Labelled mounting revision · 30 November
+
+- [x] Common mounting targets and scaled head/sill sections agree with the 171-part level.
+- [x] Five-state release/lift/withdraw/return control, readable part-key legends and independent screen path implemented.
+- [x] Exported-geometry/script checks and six native scenarios pass; five additional captures show actual keyboard steps. Current hashes are in the native acceptance record.
+- [x] Existing specification PDF rebuilt to 40 pages; new mounting pages 12–15 inspected.
+- [ ] Fabricator returns actual sections, hardware/fixing and supported-load details, drainage and one revised itemized quote.
