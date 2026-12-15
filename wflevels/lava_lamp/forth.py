@@ -25,9 +25,10 @@ from pathlib import Path
 from typing import Dict, List
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parent / 'clock_common')]
 import lamp as L  # noqa: E402
 import model as M  # noqa: E402
+import time_of_day as tod  # noqa: E402
 
 F = M.F
 lit = M.lit
@@ -214,7 +215,11 @@ def palette_words() -> List[str]:
                 v = f"{w} {lit(0.5)} * {rd(L.SET_LAVA)} {L.LAVA_TABLE} {ch} ll-col {lit(0.5)} * +"
             else:
                 v = f"{w} {expr}"
+            if name in ("WallGlow", "TableLight"):          # Time of day: part of it another colour (Local: none)
+                v += f" 1 {rd(L.LOOK_MIX)} - * {rd(L.LOOK_RGB + ch)} {rd(L.LOOK_MIX)} * +"
             words.append(f"{v} {wr(blk + 6 + ch)}")
+        if name in ("WallGlow", "TableLight"):
+            glow += f" {rd(L.LOOK_GLOW)} *"
         zero = " ".join(f"0 {wr(blk + w)}" for w in range(6))
         tints.append(f"{zero} {' '.join(words)} {glow} {wr(blk + 9)}")
     out.append(f": ll-tint {wax} " + " ".join(tints) + " ;")
@@ -222,14 +227,19 @@ def palette_words() -> List[str]:
 
 
 def settings_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
-    """ll-settings: read the three Lava lamp fields with property@ every frame and apply them on change only."""
+    """ll-settings: read the three Lava lamp fields and Time of day with property@ every frame and apply them on change only."""
     s = ix["LavaLampSettings"]
     out = [f": ll-prop {s} swap property@ if nip else drop then ;"]    # ( default field -- v )
+    looks = [f"{' '.join(lit(v) for v in (*rgb, mix, glow))} {wr(L.LOOK_GLOW)} {wr(L.LOOK_MIX)} "
+             f"{wr(L.LOOK_RGB + 2)} {wr(L.LOOK_RGB + 1)} {wr(L.LOOK_RGB)}" for rgb, mix, glow in L.LOOKS]
+    out += tod.choice_word("ll", s, fields[tod.FIELD])
+    out += [f": ll-look{k} {words} ;" for k, words in enumerate(looks)]
+    out.append(f": ll-look ll-tod dup {wr(L.SET_LOOK)} " + " ".join(f"dup {k} = if ll-look{k} then" for k in range(5)) + " drop ;")
     tint_calls = " ".join(f"{L.BLOCK_TINT0 + 10 * k} 10 7 {ix[name]} deform-block drop" for k, name in enumerate(L.TINTED))
     out.append(
         f": ll-settings {rd(L.SET_INIT)} 0 = if ll-tables -1 {wr(L.SET_LAVA)} then "
         f"{L.DEFAULT_LAVA} {fields['Lava color']} ll-prop {L.DEFAULT_WATER} {fields['Water color']} ll-prop "
-        f"over {rd(L.SET_LAVA)} = over {rd(L.SET_WATER)} = * {rd(L.SET_INIT)} * if drop drop else "
+        f"over {rd(L.SET_LAVA)} = over {rd(L.SET_WATER)} = * {rd(L.SET_INIT)} * ll-tod {rd(L.SET_LOOK)} = * if drop drop else ll-look "
         f"{wr(L.SET_WATER)} {wr(L.SET_LAVA)} 1 {wr(L.SET_INIT)} ll-tint {tint_calls} then "
         f"{L.DEFAULT_TIME} {fields['Time display']} ll-prop {wr(L.SET_TIME)} ;")
     return out
@@ -299,4 +309,4 @@ def default_indices() -> Dict[str, int]:
 
 
 def default_fields() -> Dict[str, int]:
-    return {"Camera drift": 30, "Lava color": 31, "Water color": 32, "Time display": 33}
+    return {"Camera drift": 30, "Lava color": 31, "Water color": 32, "Time display": 33, tod.FIELD: 34}

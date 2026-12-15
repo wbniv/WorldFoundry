@@ -67,6 +67,6 @@ def test_the_touch_form_draws_the_about_row_from_the_real_catalog_and_card(tmp_p
     run = subprocess.run([sys.executable, str(ROOT / 'tests/capture_gompa_about_touch.py'),
                           '--level', str(ROOT / 'wflevels/monastery_village-standalone.iff'), '--out', str(out)],
                          check=True, capture_output=True, text=True)
-    assert 'sections: [Cloudgate Gompa] [Display] [About]' in run.stdout
+    assert 'sections: [Cloudgate Gompa] [Time] [Display] [About]' in run.stdout
     assert f'card Cloudgate Gompa {gompa_about.VERSION}' in run.stdout and out.exists()
     assert 'about viewer: touch open, close, and Back passed' in run.stdout

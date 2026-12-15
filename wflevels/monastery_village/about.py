@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import about_art  # noqa: E402
 
 NAME = 'Cloudgate Gompa'          # the settings holder's Editor Label (generate.py); test_gompa_about.py checks they agree
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 ART = ROOT / 'docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png'
 
 

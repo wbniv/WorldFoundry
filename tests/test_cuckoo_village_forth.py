@@ -49,3 +49,27 @@ def test_the_candle_switch_only_adds_the_rest_of_the_year():
         assert (tl.christmas_season(d) or switch) is want, (tl.date_of(d), switch)
     assert tl.SETTINGS_DEFAULTS["Candles all year"] == 0
     assert tl.SETTINGS_DEFAULTS["Detailed flowers"] == 1                     # the detailed flowers are the default
+
+
+def test_time_of_day_moves_the_sky_the_lights_and_the_windows_and_nothing_else(tmp_path):
+    """Each choice shows its own moment's sky, lights, windows and candle flames; the hands, the figures, the bird and the
+    camera keep the real time; Local is the first frame again."""
+    import verify_cuckoo_village_forth as v
+    ids, ix = v.build(tmp_path)
+    host = v.Host(tmp_path, ids, ix)
+    look = {ix[name] for name in ("SunLight", "AmbientLight", "AlpineSkyDay", "AlpineSkyWarm")}
+    day = v.day_of(2026, 12, 15)                     # in the season, so the candles are lit
+
+    def frame(sod, choice):
+        writes = host.frame_at(day, sod, look=choice)
+        return writes, [host.read(500 + i) for i in range(v.tl.HOUSES)]
+    try:
+        for when in (10 * 3600 + 8 * 60 + 30.0, 22 * 3600 + 8 * 60 + 30.0, 12 * 3600 + 5.0):
+            real = frame(when, 0)
+            for choice in (1, 2, 3, 4, 0):
+                then = frame(v.forth.tod.look_seconds(choice, when), 0)
+                got = frame(when, choice)
+                assert got[0] == {k: (then if k[0] in look else real)[0][k] for k in real[0]}, (when, choice)
+                assert got[1] == then[1], (when, choice)
+    finally:
+        host.close()

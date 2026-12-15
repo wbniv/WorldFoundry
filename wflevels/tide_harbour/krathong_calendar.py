@@ -16,13 +16,15 @@ FESTIVAL_DATES = (
 FESTIVAL_DAYS = tuple((day - DAY_ZERO).days for day in FESTIVAL_DATES)
 
 
-def festival_night(day: int, seconds: float, sun_altitude: float) -> bool:
+def festival_night(day: int, seconds: float, sun_altitude: float, choice: int = 0) -> bool:
     """Whether this local instant belongs to a listed festival night.
 
     Solar altitude below zero defines night. After local midnight the evening's
     date is yesterday; the noon boundary is safely within daylight in Bangkok.
+    With a Time of day `choice` the dark is the evening of today's date, whatever
+    the hour, so a festival date's morning already previews its own night.
     """
     if sun_altitude >= 0:
         return False
-    evening_day = day - (seconds % 86400 < 43200)
+    evening_day = day - (choice == 0 and seconds % 86400 < 43200)
     return evening_day in FESTIVAL_DAYS

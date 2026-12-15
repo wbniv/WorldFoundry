@@ -34,6 +34,7 @@ FIELDS = {
     "Detailed flowers": (0, 1, 1),
     "Houses": (0, 24, 13),
     "Trees": (0, 24, 12),
+    "Time of day": (0, 4, 0),                # the clocks' shared sheet, oas/clocktime.inc
 }
 TYPE = "CuckooVillageSettings"
 
@@ -67,7 +68,7 @@ def test_houses_and_trees_are_sliders_the_tv_form_can_change():
     for label in ("Houses", "Trees"):
         assert fields[label]["show"] == SHOW_SLIDER, f"{label} must be SHOW_AS_SLIDER"
 
-GLOBAL_FIELDS = {"Show framerate"}   # oas/global_settings.inc: every settings type carries these
+GLOBAL_FIELDS = {"Show framerate", "Mipmapping"}   # oas/global_settings.inc: every settings type carries these
 
 
 def test_only_the_seven_settings_fields_and_the_global_ones_are_live():
@@ -133,7 +134,7 @@ def test_the_oad_is_what_the_tool_makes_from_the_oas():
         pytest.skip("build prep first: bash wftools/prep/build.sh")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "cuckoovillagesettings.oad"
-        subprocess.run([str(OAS2OAD), f"--prep={PREP}", "-o", str(out), str(OAS / "cuckoovillagesettings.oas")],
+        subprocess.run([str(OAS2OAD), f"--prep={PREP}", "--types=types3ds.s", "--objects-lc=objects.lc", "-o", str(out), str(OAS / "cuckoovillagesettings.oas")],
                        check=True, capture_output=True, cwd=str(OAS))
         assert out.read_bytes() == (OAS / "cuckoovillagesettings.oad").read_bytes(), \
             "cuckoovillagesettings.oad is stale: regenerate it with oas2oad"

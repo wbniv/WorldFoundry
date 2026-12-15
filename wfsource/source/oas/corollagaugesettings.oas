@@ -5,6 +5,8 @@ TYPEHEADER(Corolla Gauge Settings,CorollaGaugeSettings)
 	PROPERTY_SHEET_HEADER(Tulip,0)
 	TYPEENTRYINT32(Palette,,0,5,0,"Scarlet|Rose|Apricot|Golden|Violet|Ivory",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Petal color while this level is loaded")
 	PROPERTY_SHEET_FOOTER
+@*	After Palette, which CorollaGaugeSettings::update() reads at its place in the structure.
+	@include clocktime.inc
 	@include global_settings.inc
 	@include about_settings.inc
 TYPEFOOTER

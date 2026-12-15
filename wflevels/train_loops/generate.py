@@ -16,6 +16,7 @@ import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
+import time_of_day as tod
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -36,7 +37,7 @@ for key, rgb in COLORS.items():
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = True
+    mat['wf_prelit'] = key in ('window', 'white')       # lamps and station numbers shine; the lights do the rest
     mat['wf_double_sided'] = True
     materials[key] = mat
 
@@ -163,6 +164,7 @@ actor('cs_wide','camshot',pos=(0,-10.6,14.2),fields={'Follow':'LookAt','Target':
       'Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
 actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x101828})
+actor('Sun','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 actor('TrainLoopsSettings','trainloopssettings',fields={'Editor Label':'Train Loops'})
 
 table=Mesh('table')
@@ -194,7 +196,7 @@ for i in range(34):
         continue
     tree(scenery,radius*math.sin(angle),radius*math.cos(angle),random.uniform(.55,.95))
 actor('StationsAndTrees','platform',scenery)
-actor('StationLights','platform',lights,fields={'Visibility Mailbox':701})
+actor('StationLights','platform',lights,fields={'Visibility Mailbox':702})
 
 # Switch all twelve station labels together at noon and midnight.
 digits = ((-.4,.85,.4,1),(.33,.05,.48,.9),(.33,-.9,.48,-.05),(-.4,-1,.4,-.85),
@@ -245,8 +247,12 @@ def spline_word(component):
     return f': tl-c{component} INDEXOF_WALL_SECOND read-mailbox 10 / {branches} {polynomial(5)} ' + 'then '*5 + ';'
 
 lines.extend(spline_word(component) for component in range(6))
-lines.append(': tl-tick')
+lines += tod.choice_word('tl',idx['TrainLoopsSettings'],fields[tod.FIELD]['index'])
+lines += tod.light_words('tl',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN})
+lines.append(': tl-tick tl-lights')
 lines.append('  INDEXOF_WALL_HOUR read-mailbox 12 < dup 700 write-mailbox 0 = 701 write-mailbox')
+# The station lights go with the afternoon numbers in Local, and with dusk and night in the other looks.
+lines.append(f'  tl-tod dup 0 = if drop 701 read-mailbox else {tod.DUSK} >= if 1 else 0 then then 702 write-mailbox')
 for name in ('StationAM', 'StationPM', 'StationLights'):
     lines.append(f'  0 0 {idx[name]} fish-deform')
 for name,kind,loop,offset in vehicles:

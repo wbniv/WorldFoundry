@@ -41,6 +41,7 @@ BLOCK_TINT0 = 530             # liquid, glass, wall glow, table light
 TINTED = ("Liquid", "Glass", "WallGlow", "TableLight")
 SET_LAVA, SET_WATER, SET_TIME, SET_INIT, TIME_KEY = 600, 601, 602, 603, 604
 WAX_RGB = 605                 # 605..607, the wax tint the blobs and the pool carry
+LOOK_RGB, LOOK_MIX, LOOK_GLOW, SET_LOOK = 608, 611, 612, 613     # 608..610 the room's colour for a Time of day
 DIGITS = 690                  # 690..693, the four digits of the time
 TAKEN0 = 670                  # 670..677, a blob already shown in a merged pair this frame
 MERGES = 678                  # merged meshes used this frame
@@ -57,6 +58,9 @@ LAVA = [("Red", "#e0281e"), ("Orange", "#ff6516"), ("Yellow", "#ffc417"), ("Pink
 WATER = [("Clear", "#d9d3c4"), ("Yellow", "#ffd23a"), ("Orange", "#ff8a1e"), ("Pink", "#ff5aa8"),
          ("Violet", "#7a2cff"), ("Blue", "#1f6bff"), ("Turquoise", "#14c8c0"), ("Green", "#2fbf4f")]
 DEFAULT_LAVA, DEFAULT_WATER, DEFAULT_TIME = 1, 4, 0
+# Time of day: the lamp and its wax stay as they are and the light on the wall and the table changes. For each choice
+# (Local first): a colour, how much of it replaces the light of the lamp there, and the brightness.
+LOOKS = (((0, 0, 0), 0, 1), ((1, .52, .56), .80, 1.15), ((.80, .90, 1), .80, 1.6), ((1, .40, .08), .80, 1.0), ((.12, .20, .62), .80, .55))
 WAX_WATER_MIX = 0.14          # the wax seen through the liquid: 14 % water colour
 
 

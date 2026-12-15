@@ -2,6 +2,7 @@
 TYPEHEADER(Lighthouse Settings,LighthouseSettings)
 	@include settings.inc
 	@include clocksettings.inc
+	@include clocktime.inc
 	PROPERTY_SHEET_HEADER(Sea,0)
 	TYPEENTRYINT32(Water motion,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Animate the surface of the sea")
 	PROPERTY_SHEET_FOOTER

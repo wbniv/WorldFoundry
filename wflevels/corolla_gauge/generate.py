@@ -7,6 +7,7 @@ sys.path[:0]=[str(ROOT/'wftools'),str(ROOT/'wflevels/clock_common')]
 import wf_blender,wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
+import time_of_day as tod
 OAS=ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True);wf_blender.register()
 COLORS={'bench':(.30,.18,.11),'benchlight':(.47,.29,.16),'pot':(.57,.25,.12),'potedge':(.76,.40,.20),
@@ -17,7 +18,7 @@ materials={}
 for key,rgb in COLORS.items():
     mat=bpy.data.materials.new(key);mat.use_nodes=True;mat.diffuse_color=(*rgb,1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(*rgb,1)
-    mat['wf_prelit']=True;mat['wf_double_sided']=True;materials[key]=mat
+    mat['wf_prelit']=False;mat['wf_double_sided']=True;materials[key]=mat
 for key in ('ivory','rose','ivory_fold','rose_fold','leaf','pot','bench','brass','anther','pistil'):
     mat=materials[key];mat.diffuse_color=(1,1,1,1);tex=mat.node_tree.nodes.new('ShaderNodeTexImage')
     filename={'ivory':'petal-ivory-index.png','rose':'petal-rose-index.png','ivory_fold':'petal-ivory-fold-index.png','rose_fold':'petal-rose-fold-index.png','leaf':'generated-leaf-source.png','pot':'terracotta-natural-source.png','bench':'bench-source.png','brass':'protractor-brass-source.png','anther':'anther-pollen-source.png','pistil':'pistil-veined-source.png'}[key]
@@ -161,7 +162,8 @@ director=actor('Director','director');actor('Player','player',pos=(0,15,0))
 actor('Camera','camera',pos=(0,-7,4.8),fields={'Mobility':'Camera','Moves Between Rooms':'True','FoggingStartDistance':900.,'FoggingCompleteDistance':1000.})
 actor('LookAt','target',pos=(.3,0,3.05))
 actor('cs_wide','camshot',pos=(0,-7,4.8),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':42.,'Pan Time In Seconds':0.})
-actor('Ambient','light',fields={'lightType':'Ambient','lightRed':.65,'lightGreen':.65,'lightBlue':.65})
+actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
+actor('Sun','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x151e19})
 actor('CorollaGaugeSettings','corollagaugesettings',fields={'Editor Label':'Corolla Gauge'})
 
@@ -240,12 +242,14 @@ for place,x in ((0,-.34),(1,.04)):
 bpy.context.view_layer.update();objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
 catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),str(OAS/'corollagaugesettings.oad')],text=True))
-drift=next(f['index'] for f in catalog['fields'] if f['key']=='Camera drift')
+fields={f['key']:f['index'] for f in catalog['fields']};drift=fields['Camera drift']
 lines=[r'\ Corolla Gauge: one degree per minute, local 24-hour pot label.',
  ': cg-sub INDEXOF_WALL_SECOND read-mailbox 701 read-mailbox <> if INDEXOF_WALL_SECOND read-mailbox 701 write-mailbox 0 700 write-mailbox else 700 read-mailbox INDEXOF_DELTA_TIME read-mailbox 0 max .1 min + .98 min 700 write-mailbox then ;',
  ': cg-angle INDEXOF_WALL_MINUTE read-mailbox INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 60 / + 360 / ;',
  ': cg-arrival INDEXOF_WALL_MINUTE read-mailbox 0 = INDEXOF_WALL_SECOND read-mailbox 3 < & if 1 INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 3 / - 0 max 1.3 * else 0 then ;',
- ': cg-tick cg-sub',f' cg-angle INDEXOF_ROTATION_B {idx["MinutePetal"]} write-actor-mailbox',
+ *tod.choice_word('cg',idx['CorollaGaugeSettings'],fields[tod.FIELD]),
+ *tod.light_words('cg',{idx['Ambient']:tod.AMBIENT,idx['Sun']:tod.SUN}),
+ ': cg-tick cg-lights cg-sub',f' cg-angle INDEXOF_ROTATION_B {idx["MinutePetal"]} write-actor-mailbox',
  f' cg-angle INDEXOF_ROTATION_B {idx["GaugePointer"]} write-actor-mailbox']
 for d in range(10):
     lines.append(f' INDEXOF_WALL_HOUR read-mailbox {d*10} >= INDEXOF_WALL_HOUR read-mailbox {(d+1)*10} < & {900+d} write-mailbox')

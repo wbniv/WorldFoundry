@@ -30,7 +30,8 @@ SHARED = {"moon_phase": "wflevels/clock_common/moon_phase.py",
           "moon_forth": "wflevels/clock_common/moon_forth.py",
           "clock_mesh": "wflevels/clock_common/clock_mesh.py",
           "clockexpr": "wflevels/clock_common/clockexpr.py",
-          "sky_dome": "wflevels/clock_common/sky_dome.py"}
+          "sky_dome": "wflevels/clock_common/sky_dome.py",
+          "time_of_day": "wflevels/clock_common/time_of_day.py"}
 CROSS_LEVEL = {"cuckoo_village": {
                    "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py",
                    "flowers": "wflevels/cuckoo_village_assets/flowers.py"},
@@ -74,7 +75,8 @@ def dependencies(clock: str, root: Path = ROOT) -> list[Path]:
     if clock not in ENTRYPOINTS:
         raise ValueError(f"clock source discovery has not been audited: {clock}")
     directory = root / "wflevels" / clock
-    result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags"}
+    result = {directory / "build.sh", directory / "textile.flags", directory / "mesh.flags",
+              directory / f"{clock}-standalone.iff.txt"}        # the wrapper: the level's memory sizes
     if clock in CARDS:
         result.update((root / "scripts/clock_about.py", root / "scripts/about_art.py",
                        root / CARDS[clock][2]))

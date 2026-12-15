@@ -28,13 +28,12 @@ import level_modules  # noqa: E402
 
 tl, _parts, forth = level_modules.load("tide_harbour", "timeline", "parts", "forth")
 
-Q9 = {"drift": ("Slow", "Off"), "numerals": ("Roman", "Thai", "None"), "gauge": ("On", "Off"), "life": ("On", "Off"),
+Q9 = {"drift": ("Slow", "Off"), "time_of_day": ("Local", "Dawn", "Day", "Dusk", "Night"), "numerals": ("Roman", "Thai", "None"), "gauge": ("On", "Off"), "life": ("On", "Off"),
       "panel": ("On", "Off"), "krathong_mode": ("Festival nights", "Every night"), "krathong_count": tuple(str(i) for i in range(tl.KRATHONG_MAX + 1)),
       "paper_lanterns": ("On", "Off"),
       "paper_count": tuple(str(i) for i in range(tl.PAPER_LANTERN_MAX + 1)),
       "paper_rate": ("Slow", "Normal", "Frequent"), "moon": ("On", "Off"),
-      "moon_glow": ("On", "Off"), "night_preview": ("Off", "On"),
-      "temples": ("On", "Off"), "skyline": ("On", "Off")}
+      "moon_glow": ("On", "Off"), "temples": ("On", "Off"), "skyline": ("On", "Off")}
 MAP = json.loads((ROOT / "wflevels/tide_harbour/actor-map.json").read_text())
 TODAY = tl.wall_day(dt.date(2026, 11, 21))
 
@@ -139,6 +138,27 @@ def test_festival_launches_gradually_in_the_real_vm(vm):
     host.proc.stdin.write(f"M {ids['DELTA_TIME']} 0\n")
 
 
+def test_night_shows_the_lanterns_at_noon_and_day_hides_them_at_night(vm):
+    """The two lantern settings were viewable by day with Night preview; Time of day: Night keeps that."""
+    v, host, ix, ids = vm
+    festival = tl.wall_day(dt.date(2026, 11, 24))
+    krathongs = lambda: sum(host.read(tl.VIS[f'krathong_{i}']) for i in range(8))  # noqa: E731
+    paper = lambda: sum(host.read(tl.VIS[f'paper_lantern_{i}']) for i in range(tl.PAPER_LANTERN_MAX))  # noqa: E731
+    host.proc.stdin.write(f"M {ids['DELTA_TIME']} 0.1\n")
+    # (day, hour, the two settings, krathongs expected, paper lanterns expected)
+    cases = [(festival + 3, 12, {'time_of_day': 4, 'krathong_mode': 1}, 1, 4), (festival + 3, 12, {'time_of_day': 4}, 0, 4),
+             (festival, 9, {'time_of_day': 4}, 1, 4), (festival, 9, {'time_of_day': 3}, 1, 4), (festival, 9, {}, 0, 0),
+             (festival, 20, {'time_of_day': 2}, 0, 0), (festival, 20, {'time_of_day': 1}, 0, 0), (festival, 20, {}, 1, 4)]
+    for day, hour, options, floats, rising in cases:
+        host.frame_at(day, hour * 3600, {**options, 'krathong_count': 0}, reset_look=False)
+        for _ in range(14):
+            result, ds, rs, _ = host.frame_at(day, hour * 3600, {**options, 'krathong_count': 1}, reset_look=False)
+            assert (result, ds, rs) == (0, 0, 0)
+        assert (krathongs(), paper()) == (floats, rising), (day - festival, hour, options)
+    host.frame_at(festival, 12 * 3600, {'krathong_count': 0}, reset_look=False)
+    host.proc.stdin.write(f"M {ids['DELTA_TIME']} 0\n")
+
+
 def test_the_maximum_can_accumulate_without_an_early_departure(vm):
     _, host, _, ids = vm
     day = tl.wall_day(dt.date(2026, 11, 24))
@@ -176,6 +196,6 @@ def test_a_settings_object_that_does_not_answer_leaves_the_last_values(vm):
     _r, dsp, rsp, writes = host.frame_at(TODAY, 54150.5, answer=False)
     assert (dsp, rsp) == (0, 0)
     assert host.read(v.ANSWERED_CELL) == 0
-    assert [host.read(c) for c in tl.OPTION_CELLS.values()] == [1, 2, 1, 1, 1, 0, 30, 0, 4, 1, 0, 0, 0, 0, 0]
+    assert [host.read(c) for c in tl.OPTION_CELLS.values()] == [1, 0, 2, 1, 1, 1, 0, 30, 0, 4, 1, 0, 0, 0, 0]
     want = tl.scene(TODAY, 54150.5, last).poses["cs_wide"]
     assert abs(writes[(ix["cs_wide"], ids["X_POS"])] - want.x) < 1e-3

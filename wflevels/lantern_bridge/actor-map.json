@@ -165,9 +165,10 @@
     "Template Object": 127,
     "Camera motion": 129,
     "Window and lantern lights": 130,
-    "Show framerate": 132,
-    "Maximum surface height": 133,
-    "Mipmapping": 134,
-    "About": 136
+    "Time of day": 132,
+    "Show framerate": 134,
+    "Maximum surface height": 135,
+    "Mipmapping": 136,
+    "About": 138
   }
 }

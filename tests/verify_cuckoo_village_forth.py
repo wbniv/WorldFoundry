@@ -46,6 +46,7 @@ CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C"
 NAMES = ["tower_figure_1", "tower_figure_2", "tower_figure_3", "tower_figure_4", "tower_figure_b1", "tower_figure_b2", "tower_figure_b3", "tower_figure_b4", "tower_bird", "hour_hand", "minute_hand",
          "cs_wide", "LookAt", "CuckooVillageSettings", "SunLight", "AmbientLight", "AlpineSkyDay", "AlpineSkyWarm"]
 FIELDS = {label: 129 + i for i, label in enumerate(tl.SETTINGS_DEFAULTS)}
+TIME_OF_DAY = 129 + len(FIELDS)                      # forth.director_script's default for the shared setting
 
 
 class Shim:
@@ -73,7 +74,7 @@ class Host(mm.Host):
         super().__init__(tmp, ids)
         self.ix = ix
 
-    def frame_at(self, day: int, sod: float, candles=None, lights=None, flowers=None, bavaria=None, houses=None, trees=None):
+    def frame_at(self, day: int, sod: float, candles=None, lights=None, flowers=None, bavaria=None, houses=None, trees=None, look=None):
         """One frame at local day `day` and second-of-day `sod`; candles: the Candles all year field (None: unanswered, so its default Off);
         bavaria: the Bavaria mode field likewise. Returns the director's actor-mailbox writes, {(actor index, mailbox id): value}."""
         self.proc.stdin.write("Q\n")
@@ -89,6 +90,8 @@ class Host(mm.Host):
             self.proc.stdin.write(f"P {self.ix['CuckooVillageSettings']} {FIELDS['Houses']} {houses}\n")
         if trees is not None:
             self.proc.stdin.write(f"P {self.ix['CuckooVillageSettings']} {FIELDS['Trees']} {trees}\n")
+        if look is not None:
+            self.proc.stdin.write(f"P {self.ix['CuckooVillageSettings']} {TIME_OF_DAY} {look}\n")
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sod % 60.0)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")

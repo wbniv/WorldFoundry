@@ -189,13 +189,15 @@
     "Template Object": 127,
     "Clock": 128,
     "Camera drift": 129,
-    "Globe": 130,
-    "City lights": 131,
-    "Earth image": 132,
-    "Display": 133,
-    "Show framerate": 134,
-    "Maximum surface height": 135,
-    "Mipmapping": 136,
-    "About": 138
+    "Time": 130,
+    "Time of day": 131,
+    "Globe": 132,
+    "City lights": 133,
+    "Earth image": 134,
+    "Display": 135,
+    "Show framerate": 136,
+    "Maximum surface height": 137,
+    "Mipmapping": 138,
+    "About": 140
   }
 }

@@ -16,6 +16,7 @@
 	int32 shadowPageOffset;                 /* offset in page data for this objects page */
 	int32 TemplateObject;        /* Default: 0 */
 	int32 Cameradrift;               /* Minumum: 0 Maximum: 1 Default: 0 */
+	int32 Timeofday;               /* Minumum: 0 Maximum: 4 Default: 0 */
 	int32 Lavacolor;               /* Minumum: 0 Maximum: 7 Default: 1 */
 	int32 Watercolor;               /* Minumum: 0 Maximum: 7 Default: 4 */
 	int32 Timedisplay;               /* Minumum: 0 Maximum: 1 Default: 0 */

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/0e6f7eb2a) | Refresh Clocks bundle and retain Tide Harbour moon evidence |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/01a07eec2) | Close Tide Harbour lantern motion gate by visual sign-off |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/282e6d62d) | Refresh Clocks release sweep and related evidence docs |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/50e9a2e8f) | Fix Tide Harbour river panel number layout |
@@ -37,6 +38,10 @@
 | [2026-11-21](https://github.com/wbniv/WorldFoundry/commit/77614a8ce) | Tide Harbour plan: the second 3D clock, and the clocks bundle that holds it |
 
 <!--history-meta v1
+0e6f7eb2a	author	Will Norris
+0e6f7eb2a	added	2
+0e6f7eb2a	deleted	0
+0e6f7eb2a	files	1
 01a07eec2	author	Will Norris
 01a07eec2	added	1
 01a07eec2	deleted	1

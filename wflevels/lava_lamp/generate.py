@@ -23,12 +23,13 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(ROOT / 'wftools'), str(HERE)]
+sys.path[:0] = [str(ROOT / 'wftools'), str(ROOT / 'wflevels/clock_common'), str(HERE)]
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import lamp as L  # noqa: E402
+import time_of_day as tod  # noqa: E402
 import shapes  # noqa: E402
 
 OAS = ROOT / 'wfsource/source/oas'
@@ -516,7 +517,7 @@ idx = {o.name: i + 1 for i, o in enumerate(objects)}
 catalog = json.loads(subprocess.check_output([str(ROOT / 'wftools/wf_attr_edit/target/release/catalog'), str(SETTINGS_OAD)],
                                              text=True))
 by_key = {f['key']: f['index'] for f in catalog['fields']}
-fields = {name: by_key[name] for name in ('Camera drift', 'Lava color', 'Water color', 'Time display')}
+fields = {name: by_key[name] for name in ('Camera drift', 'Lava color', 'Water color', 'Time display', tod.FIELD)}
 director["wf_Script"] = forth.director_script(idx, fields, cam0=(0.0, EYE_Z))
 
 # blob actors are moved by the director; their bounding boxes must hold every pose (unit sphere x scale 1)

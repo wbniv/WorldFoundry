@@ -45,7 +45,7 @@ HOST = (mm.HOST
         .replace('eval("mm-tick")', 'eval("lb-tick")'))
 assert HOST.count("lb-tick") == 1 and "(int)id == 178" in HOST and '"V %d' in HOST, "the Minute Machine host changed: patch points not found"
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND"]
-FIELDS = {"Camera motion": 129, "Window and lantern lights": 130}
+FIELDS = {"Camera motion": 129, "Window and lantern lights": 130, "Time of day": 131}
 AXES = {"x": "X_POS", "y": "Y_POS", "z": "Z_POS", "a": "ROTATION_A", "b": "ROTATION_B", "c": "ROTATION_C"}
 
 
@@ -132,6 +132,25 @@ def compare(tag, got, want, ids, ix, bad, worst):
             bad.append(f"{tag} cell {c}: forth {cells.get(c)} reference {value}")
 
 
+def time_of_day(host, ix):
+    """Time of day: each choice gives the sky, the lights and the lit windows of its own moment, the clock and the troupe
+    keep the real time, and Local is the first frame again."""
+    look = {ix[name] for name in ("LanternSkyDay", "LanternSkyWarm", "Sun", "Ambient")}
+    bad, who = [], ix["LanternBridgeSettings"]
+    for h, m, s in ((10, 8, 30.0), (22, 8, 30.0), (12, 0, 9.0)):
+        real = host.frame(h, m, s)
+        for choice in (1, 2, 3, 4, 0):
+            sod = D.tod.look_seconds(choice, h * 3600 + m * 60 + s)
+            host.proc.stdin.write(f"P {who} {FIELDS['Time of day']} 0\n")
+            then = host.frame(int(sod // 3600), int(sod // 60) % 60, sod % 60)
+            host.proc.stdin.write(f"P {who} {FIELDS['Time of day']} {choice}\n")
+            got = host.frame(h, m, s)
+            want = {k: (then if k[0] in look else real)[3][k] for k in real[3]}
+            if got[:3] != (0, 0, 0) or got[3] != want or got[4] != then[4]:
+                bad.append(f"{h:02}:{m:02} time of day {choice}: {[k for k in want if got[3].get(k) != want[k]][:5]} {got[:3]}")
+    return bad
+
+
 def run(tmp: Path):
     ids, ix = build(tmp)
     host = Host(tmp, ids, ix)
@@ -143,6 +162,7 @@ def run(tmp: Path):
                 count += 1
                 compare(f"{h:02}:{m:02}:{s:06.3f} still={still} lights={lights}", host.frame(h, m, s),
                         tl.frame(h, m, s, still=still, lights=lights), ids, ix, bad, worst)
+        bad += time_of_day(host, ix)
         host.proc.stdin.write("Q\n")                               # no settings object: the defaults apply
         count += 1
         compare("defaults 21:40", host.frame(21, 40, 0.0), tl.frame(21, 40, 0.0), ids, ix, bad, worst)
