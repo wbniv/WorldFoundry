@@ -217,7 +217,7 @@ Changes from the placement plan, each found by a check:
 - [x] Tests: see step 1
 - [x] Baseline failures noted: the two in `test_gompa_about.py` (files missing from the trimmed worktree)
 - [x] Generated files rebuilt: `climb.json`, the level; a second build was byte-identical
-- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; since installed, with the yak walk fix; Will: "camera ok")
+- [x] Seen on cast1: Will watched it and reported the dial and the bridge (both fixed since; since installed, with the yak walk fix; Will: "camera ok"; Time of day: "time of day checks out")
 - [x] Evidence saved: [engine/](2026-12-15-gompa-village-climb/engine/)
 - [x] Device restored: the full Clocks app with its menu is back (J‑36e77f32371c)
 - [x] Docs and level README
@@ -225,7 +225,7 @@ Changes from the placement plan, each found by a check:
 - [x] Commits
 - [ ] Worktree removed
 
-**Not verified:** the cause of the low frame rate; the dial, bridge and flag fixes on the TV, and Time of day, which Will has not commented on.
+**Not verified:** the cause of the low frame rate; the dial, bridge and flag fixes on the TV.
 
 ## Files
 
