@@ -43,6 +43,17 @@ def test_a_damaged_card_is_refused(tool):
     assert run(tool, chunk, 'damaged').returncode == 0
 
 
+def test_original_artwork_survives_export_and_engine_load(tool):
+    from PIL import Image
+    chunk = about_art.pack('Cloudgate Gompa', '1.0.0', *about_art.cut_thumbnail(ART), artwork=ART)
+    with Image.open(ART) as image:
+        image = image.convert('RGB')
+        expected = f'{image.width} {image.height} '.encode() + image.tobytes()
+    result = run(tool, chunk, 'full')
+    assert result.returncode == 0 and result.stdout == expected
+    assert run(tool, chunk, 'damaged').returncode == 0
+
+
 def test_non_ascii_name_and_odd_lengths_keep_the_pixels_aligned(tool):
     for name, version in (('Gompa', '1'), ('Cloudgate Gompa ཨ', '12.3.456')):
         chunk = about_art.pack(name, version, 2, 2, bytes(range(12)))

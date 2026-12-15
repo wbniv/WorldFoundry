@@ -12,7 +12,10 @@
 
 #include <gfx/renderer_backend.hp>
 #include <hal/asset_accessor.hp>
+#include "../../../engine/about_card.h"
+#include "../../../engine/runtime_property_host.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -135,5 +138,34 @@ void Draw(const bitmaptext::Quad* quads, int count, int width, int height)
         if (!gTexture) Unavailable("the atlas texture could not be created");
     }
     rb.DrawGlyphs(quads, count, width, height, gTexture, false);
+}
+
+void DrawAboutArtwork(int width, int height)
+{
+    auto& host = wfprops::host();
+    if (!host.modal || host.picker || !host.form.artwork || width <= 24 || height <= 24) return;
+    const auto& card = wfabout::active();
+    if (!card.present()) return;
+    const bool full = !card.artwork.empty();
+    const int iw = full ? card.artWidth : card.width, ih = full ? card.artHeight : card.height;
+    const auto& rgb = full ? card.artwork : card.rgb;
+    static RBTextureHandle texture = nullptr;
+    static unsigned generation = 0, revision = ~0u;
+    RendererBackend& rb = RendererBackendGet();
+    if (!rb.BitmapTextSupported()) return;
+    if (!texture || revision != wfabout::revision() || generation != rb.TextureGeneration()) {
+        if (texture && generation == rb.TextureGeneration()) rb.DestroyTexture(texture);
+        std::vector<uint8_t> rgba(size_t(iw) * ih * 4);
+        for (size_t i = 0; i < size_t(iw) * ih; ++i) {
+            rgba[i*4] = rgb[i*3]; rgba[i*4+1] = rgb[i*3+1]; rgba[i*4+2] = rgb[i*3+2]; rgba[i*4+3] = 255;
+        }
+        texture = rb.CreateTexture(iw, ih, RB_TEX_RGBA8, rgba.data());
+        generation = rb.TextureGeneration(); revision = wfabout::revision();
+    }
+    if (!texture) return;
+    const float scale = std::min((width - 24.f) / iw, (height - 24.f) / ih);
+    const float x = (width - iw * scale) * .5f, y = (height - ih * scale) * .5f;
+    const bitmaptext::Quad quad{x, y, x + iw * scale, y + ih * scale, 0, 0, 1, 1, 0, 0xffffffffu};
+    rb.DrawImage(&quad, width, height, texture);
 }
 }

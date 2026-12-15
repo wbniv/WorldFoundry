@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The About card of a level's settings: name, version and a small picture, stored in the level.
+"""The About card of a level's settings: name, version, thumbnail and original artwork, stored in the level.
 
 The picture is not a loose file: the card is an 'ABUT' chunk appended to the standalone level after its other
 payloads (sector-aligned) and found through a 12-byte locator in the RAM sector's padding, exactly like the
@@ -7,8 +7,9 @@ indexed palettes ('IPLT', scripts/attach_indexed_palette.py) and the glyph catal
 do not know 'ABUT' skip the locator. docs/plans/2026-12-12-gompa-about-sheet.md.
 
 Chunk: 'ABUT', u32 payload size, payload, zero padding to the next 2048-byte sector.
-Payload (little endian): u16 version=1, u16 format=1 (RGB, 3 bytes a pixel), u16 width, u16 height,
+Payload (little endian): u16 version=1 or 2, u16 format=1 (RGB, 3 bytes a pixel), u16 width, u16 height,
 u8 name length, u8 version length, name and version as UTF-8, zero padding to a multiple of 4, then the pixels.
+Version 2 follows the thumbnail with u16 original width, u16 original height and original RGB pixels.
 """
 import argparse
 from pathlib import Path
@@ -38,15 +39,22 @@ def thumbnail_image(source, size=THUMB):
     return Image.frombytes('RGB', (w, h), rgb)
 
 
-def pack(name, version, width, height, rgb):
+def pack(name, version, width, height, rgb, artwork=None):
     n, v = name.encode(), version.encode()
     if not (n and v and len(n) < 256 and len(v) < 256):
         raise ValueError('name and version must be 1 to 255 bytes of UTF-8')
     if len(rgb) != width * height * 3:
         raise ValueError('pixel data does not match width and height')
-    head = struct.pack('<HHHHBB', 1, 1, width, height, len(n), len(v)) + n + v
+    head = struct.pack('<HHHHBB', 2 if artwork else 1, 1, width, height, len(n), len(v)) + n + v
     head += bytes((-len(head)) % 4)
     payload = head + rgb
+    if artwork:
+        from PIL import Image
+        with Image.open(artwork) as image:
+            image = image.convert('RGB')
+            if not (0 < image.width <= 4096 and 0 < image.height <= 4096 and image.width * image.height <= 2048 * 2048):
+                raise ValueError('artwork dimensions exceed the pixel budget')
+            payload += struct.pack('<HH', image.width, image.height) + image.tobytes()
     chunk = TAG + struct.pack('<I', len(payload)) + payload
     return chunk + bytes((-len(chunk)) % SECTOR)
 
@@ -59,15 +67,24 @@ def unpack(chunk):
         raise ValueError('truncated or unaligned ABUT chunk')
     payload = chunk[8:8 + size]
     version, fmt, w, h, nl, vl = struct.unpack_from('<HHHHBB', payload)
-    if version != 1 or fmt != 1 or not w or not h:
+    if version not in (1, 2) or fmt != 1 or not w or not h:
         raise ValueError('unsupported ABUT version or format')
     name = payload[10:10 + nl].decode()
     ver = payload[10 + nl:10 + nl + vl].decode()
     start = 10 + nl + vl
     start += (-start) % 4
-    rgb = payload[start:]
+    rgb = payload[start:start + w * h * 3]
     if len(rgb) != w * h * 3:
         raise ValueError('ABUT pixel data does not match its size')
+    rest = payload[start + w * h * 3:]
+    if version == 1 and rest:
+        raise ValueError('unexpected ABUT data')
+    if version == 2:
+        if len(rest) < 4:
+            raise ValueError('missing full artwork')
+        aw, ah = struct.unpack_from('<HH', rest)
+        if not (0 < aw <= 4096 and 0 < ah <= 4096 and aw * ah <= 2048 * 2048) or len(rest) != 4 + aw * ah * 3:
+            raise ValueError('invalid full artwork')
     return name, ver, w, h, rgb
 
 
@@ -116,4 +133,4 @@ if __name__ == '__main__':
     parser.add_argument('--version', required=True)
     args = parser.parse_args()
     w, h, rgb = cut_thumbnail(args.art)
-    args.output.write_bytes(attach(args.level.read_bytes(), pack(args.name, args.version, w, h, rgb)))
+    args.output.write_bytes(attach(args.level.read_bytes(), pack(args.name, args.version, w, h, rgb, args.art)))

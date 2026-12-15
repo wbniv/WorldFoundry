@@ -708,7 +708,7 @@ Level::Level
     for (unsigned off = 44; off + 12 <= ramSize + 8 && off + 12 <= 2048; off += 4) {
         uint32 locator[3]; std::memcpy(locator, memoryConfigurationBytes + off, 12);
         if (locator[0] != IFFTAG('A','B','U','T')) continue;
-        if (locator[1] < 2048 || locator[1] % 2048 || locator[2] < 2048 || locator[2] > 1024 * 1024 ||
+        if (locator[1] < 2048 || locator[1] % 2048 || locator[2] < 2048 || locator[2] > 13 * 1024 * 1024 ||
             locator[2] % 2048 || locator[1] > uint32(INT32_MAX - propertyRamStart) - locator[2]) {
             std::fprintf(stderr, "ABOUT_CARD invalid locator\n"); break;
         }

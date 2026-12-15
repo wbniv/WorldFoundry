@@ -14,6 +14,7 @@ bool desktopPointer(int phase,float px,float py,int width,int height){
  if(phase==3){desktopDragging=false;return true;}
  float x=px*1920.f/width,y=py*1080.f/height;
  auto& f=host.form;
+ if(f.artwork){if(phase==0)f.back();return true;}
  if(phase==4||phase==5){if(!host.picker&&!f.drawer){uint32_t key=phase==4?(1u<<11):(1u<<12);input(f,0);input(f,key);input(f,0);}return true;}
  auto slider=[&](){const auto* field=f.field();if(!field||field->readonly||field->show!=2||field->kind>2)return;
   double fraction=std::max(0.f,std::min(1.f,(x-630.f)/1000.f));
@@ -44,7 +45,7 @@ bool desktopPointer(int phase,float px,float py,int width,int height){
  if(f.section>=f.sections.size())return true;
  for(const auto& r:drawnRows())if(x>=r.x0&&x<r.x1&&y>=r.y0&&y<r.y1&&r.control!="spacer"){
   auto* obj=f.edit.object();if(!obj)return true;const auto& rows=f.sections[f.section];for(size_t i=0;i<rows.size();++i)if(obj->fields[rows[i]].id==r.field){f.row=i;f.rail=false;break;}
-  const auto* field=f.field();if(!field||field->readonly)return true;
+  const auto* field=f.field();if(!field)return true;if(wfprops::presentation(*field)==wfprops::Control::About){f.artwork=wfabout::active().present();return true;}if(field->readonly)return true;
   if(field->show==2&&field->kind<=2){desktopDragging=true;slider();return true;}
   auto type=wfprops::presentation(*field);
   if(field->kind==4){f.edit.set(field->id,f.value()=="1"?"0":"1");return true;}
@@ -71,6 +72,10 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
  float sx=w/1920.f,sy=h/1080.f;drawnRows().clear();
  auto rect=[&](float x,float y,float width,float height,uint32_t color){out.push_back({x*sx,y*sy,(x+width)*sx,(y+height)*sy,color});};
  auto text=[&](float x,float y,float scale,const std::string& str,uint32_t color=0xf1f2e4ffu){drawText(glyphs,sx,sy,x,y,scale,str,color);};
+ if(editor.artwork&&wfabout::active().present()){
+  out.push_back({0,0,float(w),float(h),0x061014ffu});
+  return;
+ }
  rect(0,0,1920,1080,0x061014ffu);rect(180,110,1560,820,0x142d25ffu);
  syncText(editor,phone);auto& f=editor;auto* object=f.edit.object();if(!object)return;text(225,150,4,object->title);
  struct ArrowPainter {decltype(rect)& draw;void Rect(float x0,float y0,float x1,float y1,uint32_t c){draw(x0,y0,x1-x0,y1-y0,c);}} painter{rect};

@@ -95,10 +95,12 @@ int main(int argc,char** argv){
    std::string control="none";for(const auto& r:propertyui::drawnRows())if(r.field==about->id)control=r.control;return control;};
   size_t bare=0,withCard=0;int none=0,thumb=0;wfabout::reset();
   const std::string c0=rowsOf(bare,0x1188ee,none);
+  press(A);assert(!f.artwork);
   std::vector<uint8_t> payload={1,0,1,0,16,0,9,0,5,3,'G','o','m','p','a','1','.','0',0,0};
   for(int i=0;i<16*9;++i){payload.push_back(0x11);payload.push_back(0x88);payload.push_back(0xee);}
   assert(wfabout::load(payload.data(),payload.size()));
   const std::string c1=rowsOf(withCard,0x1188ee,thumb);
+  press(A);assert(f.artwork);assert(!f.back());assert(!f.artwork && f.field()->id==about->id);
   std::printf("about %s %s bare %zu card %zu thumbnail-rects %d bare-thumbnail-rects %d\n",c0.c_str(),c1.c_str(),bare,withCard,thumb,none);
   wfabout::reset();*about=saved;f.edit.set(about->id,"0");propertyui::syncText(f);}
  host.close();host.bind(nullptr);std::printf("done\n");

@@ -204,6 +204,7 @@ public:
     virtual bool CameraMatrices(float* /*view16*/, float* /*proj16*/) const { return false; }
     virtual void DrawGlyphs(const bitmaptext::Quad*, int, int, int, RBTextureHandle,
                             bool, float = 0, float = 0, float = 0) {}
+    virtual void DrawImage(const bitmaptext::Quad*, int, int, RBTextureHandle) {}
 
     // ---- textures (D4/O3 of docs/plans/2026-09-20-macos-metal-renderer.md) --
     //

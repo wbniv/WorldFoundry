@@ -1,4 +1,5 @@
 #include "runtime_property_form.hpp"
+#include "about_card.h"
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -6,7 +7,7 @@
 namespace wfprops {
 bool Form::begin(Registry& registry,uint32_t actor,uint32_t openingButtons){
     if(!edit.begin(registry,actor))return false;
-    sections.clear();titles.clear();section=row=0;rail=adjust=drawer=list=false;listIndex=0;previous=openingButtons;repeatDirection=0;key=0;
+    sections.clear();titles.clear();section=row=0;rail=adjust=drawer=list=artwork=false;listIndex=0;previous=openingButtons;repeatDirection=0;key=0;
     auto* object=edit.object();
     for(size_t i=0;i<object->fields.size();++i){const auto& f=object->fields[i];
         if(f.kind==5){sections.emplace_back();titles.push_back(f.label);}
@@ -35,7 +36,7 @@ void Form::change(int direction){const auto* f=field();if(!f||f->readonly)return
         const double scale=f->scale?f->scale:1;const long long raw=std::llround(std::strtod(value().c_str(),nullptr)*scale);
         edit.set(f->id,std::to_string(stepRaw(raw,f->defaultValue,f->minimum,f->maximum,f->stepUp,f->stepDown,direction)/scale));}
 }
-bool Form::back(){if(list){list=false;return false;}if(drawer){drawer=false;adjust=false;return false;}return true;}
+bool Form::back(){if(artwork){artwork=false;return false;}if(list){list=false;return false;}if(drawer){drawer=false;adjust=false;return false;}return true;}
 void Form::input(uint32_t buttons){uint32_t edge=buttons&~previous;previous=buttons;repeatDirection=0;act(edge,false);}
 void Form::input(uint32_t buttons,uint64_t nowMs){
     const uint32_t directions=(1u<<11)|(1u<<12)|(1u<<13)|(1u<<14);
@@ -53,6 +54,7 @@ void Form::input(uint32_t buttons,uint64_t nowMs){
     act(edge|repeatDirection,true);
 }
 void Form::act(uint32_t edge,bool repeat){if(!edit.open||sections.empty())return;
+    if(artwork){if((edge&1)&&!repeat)artwork=false;return;}
     const uint32_t up=1u<<11,down=1u<<12,right=1u<<13,left=1u<<14;
     if(drawer){int x=key%3,y=key/3;if(edge&left)x=std::max(0,x-1);if(edge&right)x=std::min(2,x+1);if(edge&up)y=std::max(0,y-1);if(edge&down)y=std::min(4,y+1);key=y*3+x;
         if(edge&1){const auto* f=field();if(!f)return;std::string text=value();if(key<9||key==10||key==12||key==13){if(replaceText){text.clear();replaceText=false;}char c=key<9?'1'+key:key==10?'0':key==12?'-':'.';if(text.size()<f->maxLength)text+=c;edit.set(f->id,text);}else if(key==9){if(!text.empty())text.pop_back();replaceText=false;edit.set(f->id,text);}else if(key==11){replaceText=false;edit.set(f->id,"");}else drawer=false;}
@@ -79,7 +81,8 @@ void Form::act(uint32_t edge,bool repeat){if(!edit.open||sections.empty())return
     if((edge&up)&&!rail&&row==0&&sections.size()>1){if(!repeat){adjust=false;rail=true;}return;}
     if(edge&(up|down)){adjust=false;int delta=edge&down?1:-1;if(rail){section=size_t(std::max(0,std::min(int(sections.size())-1,int(section)+delta)));row=0;}else if(section<sections.size()){int next=int(row)+delta;while(next>=0&&next<int(sections[section].size())){auto* o=edit.object();if(o&&o->fields[sections[section][next]].kind!=10)break;next+=delta;}row=size_t(std::max(0,std::min(int(sections[section].size())-1,next)));}}
     if(!repeat){if(edge&left)rail=true;if(edge&right)rail=false;}
-    if(!(edge&1))return;if(rail){rail=false;return;}const auto* f=field();if(!f||f->readonly)return;
+    if(!(edge&1))return;if(rail){rail=false;return;}const auto* f=field();if(!f)return;
+    if(presentation(*f)==Control::About){artwork=wfabout::active().present();return;}if(f->readonly)return;
     if(f->kind==9){if(action)action(f->key);return;}
     if(f->kind==10)return;
     if(f->kind==4)edit.set(f->id,value()=="1"?"0":"1");

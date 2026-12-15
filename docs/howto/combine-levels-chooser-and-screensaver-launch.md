@@ -238,7 +238,7 @@ Single-level apps (Seahorse Grid, the Planted Tank app) are not part of this mec
 
 **Precedence:** only fields the user changed are saved and sent. A saved value wins over the level's OAD default, choosing the default again clears it, and every other field stays at the OAD default. Values are read when a level starts, so a value set while a Dream runs reaches the engine the next time a Dream process starts that level.
 
-**The About sheet** (Will, 2026‑12‑12): a village's settings end with a read-only sheet of its Name, Version and a small concept-art thumbnail, the thumbnail stored in the level's own chunks and never as a separate file. Its rows are read-only, so the phone asset lists them with `readonly: true` and the Dream never offers them for editing. Plan, mockups and status: [Cloudgate Gompa's About sheet](../plans/2026-12-12-gompa-about-sheet.md); the standard is in the [village HOWTO](cuckoo-clock-village.md#settings-and-sound).
+**The About sheet:** settings show Name, Version and a concept-art thumbnail. Selecting the card opens the original artwork fitted to the screen; Back returns to About. Both images are stored in the level's own `ABUT` chunk. The card is read-only, so the phone asset lists it with `readonly: true` and the Dream never offers it for editing. The [viewer plan](../plans/2026-12-15-about-artwork-viewer.md) records packaging and device verification; the [village HOWTO](cuckoo-clock-village.md#settings-and-sound) has the authoring checklist.
 
 Minute Machine's object is still the Tide Harbour plan's Phase 2b.
 

@@ -750,6 +750,11 @@ public:
     }
     void DrawGlyphs(const bitmaptext::Quad* quads,int count,int width,int height,RBTextureHandle texture,
                     bool testDepth,float anchorX,float anchorY,float anchorDepth) override
+    { DrawTexturedQuads(quads,count,width,height,texture,testDepth,anchorX,anchorY,anchorDepth,false); }
+    void DrawImage(const bitmaptext::Quad* quad,int width,int height,RBTextureHandle texture) override
+    { DrawTexturedQuads(quad,1,width,height,texture,false,0,0,0,true); }
+    void DrawTexturedQuads(const bitmaptext::Quad* quads,int count,int width,int height,RBTextureHandle texture,
+                    bool testDepth,float anchorX,float anchorY,float anchorDepth,bool image)
     {
         wflifetime::Scope backendCache(wflifetime::Persistent);
         if(!texture||count<=0||width<=0||height<=0)return;
@@ -765,7 +770,7 @@ public:
         const bool depth=glIsEnabled(GL_DEPTH_TEST),blend=glIsEnabled(GL_BLEND),cull=glIsEnabled(GL_CULL_FACE),scissor=glIsEnabled(GL_SCISSOR_TEST);
         if(!_glyphProgram){
             const char* vertex="layout(location=0) in vec3 a_pos;\nlayout(location=1) in vec2 a_uv;\nlayout(location=2) in vec4 a_color;\nuniform vec2 u_surface;\nuniform vec3 u_anchor;\nout vec2 v_uv;\nout vec4 v_color;\nvoid main(){vec2 p=a_pos.xy+u_anchor.xy;gl_Position=vec4(2.0*p.x/u_surface.x-1.0,1.0-2.0*p.y/u_surface.y,u_anchor.z,1.0);v_uv=a_uv;v_color=a_color;}\n";
-            const char* fragment="in vec2 v_uv;\nin vec4 v_color;\nuniform sampler2D u_tex;\nout vec4 frag;\nvoid main(){float a=texture(u_tex,v_uv).r;if(a==0.0)discard;frag=vec4(v_color.rgb,v_color.a*a);}\n";
+            const char* fragment="in vec2 v_uv;\nin vec4 v_color;\nuniform sampler2D u_tex;\nuniform int u_image;\nout vec4 frag;\nvoid main(){vec4 sampleColor=texture(u_tex,v_uv);if(u_image!=0){frag=sampleColor*v_color;}else{float a=sampleColor.r;if(a==0.0)discard;frag=vec4(v_color.rgb,v_color.a*a);}}\n";
             GLuint vs=CompileShader(GL_VERTEX_SHADER,vertex),fs=CompileShader(GL_FRAGMENT_SHADER,fragment);
             _glyphProgram=LinkProgram(vs,fs);glDeleteShader(vs);glDeleteShader(fs);
             glGenVertexArrays(1,&_glyphVao);glGenBuffers(1,&_glyphBuffer);
@@ -780,6 +785,7 @@ public:
         glUniform2f(glGetUniformLocation(_glyphProgram,"u_surface"),float(width),float(height));
         glUniform3f(glGetUniformLocation(_glyphProgram,"u_anchor"),anchorX,anchorY,anchorDepth);
         glUniform1i(glGetUniformLocation(_glyphProgram,"u_tex"),0);glBindTexture(GL_TEXTURE_2D,(GLuint)(uintptr_t)texture);
+        glUniform1i(glGetUniformLocation(_glyphProgram,"u_image"),image?1:0);
         glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);glDepthMask(GL_FALSE);
         if(testDepth)glEnable(GL_DEPTH_TEST);else glDisable(GL_DEPTH_TEST);
         glDisable(GL_CULL_FACE);glDisable(GL_SCISSOR_TEST);

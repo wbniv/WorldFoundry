@@ -101,6 +101,8 @@ void LoadOrDie(bool levelOverride);
 // RendererBackend::DrawGlyphs. Creates the atlas texture on first use and
 // re-creates it whenever the backend's TextureGeneration() changes.
 void Draw(const bitmaptext::Quad* quads, int count, int width, int height);
+// Draw the active About artwork over the settings background, if its viewer is open.
+void DrawAboutArtwork(int width, int height);
 inline void Draw(const std::vector<bitmaptext::Quad>& quads, int width, int height)
 {
     Draw(quads.data(), int(quads.size()), width, height);

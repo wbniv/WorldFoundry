@@ -19,7 +19,7 @@ ART = ROOT / 'docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-vi
 
 def chunk():
     w, h, rgb = about_art.cut_thumbnail(ART)
-    return about_art.pack(NAME, VERSION, w, h, rgb)
+    return about_art.pack(NAME, VERSION, w, h, rgb, ART)
 
 
 if __name__ == '__main__':

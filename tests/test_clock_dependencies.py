@@ -10,6 +10,13 @@ deps = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(deps)
 
 
+def test_monastery_about_art_dependencies():
+    paths = deps.dependencies("monastery_village")
+    assert ROOT / "scripts/about_art.py" in paths
+    assert ROOT / "wflevels/monastery_village/about.py" in paths
+    assert ROOT / "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" in paths
+
+
 def test_bamboo_tracks_used_textures_not_unrelated_art():
     names = {path.name for path in deps.dependencies("bamboo_tipper_pond")}
     assert {"generate.py", "model.py", "water-source.png", "stone-grain-source.png"} <= names

@@ -1,0 +1,28 @@
+# Full-screen artwork from the About setting
+
+**Request (Will, 2026-12-15):** selecting the artwork in a level's About setting should show the full artwork covering the screen, or nearly so with restrained ornamentation.
+
+## Behavior
+
+- Selecting the About artwork opens a screen-filling viewer on TV and touch layouts. Preserve the artwork's aspect ratio and scale it to fit; center it over a dark, unobtrusive backdrop with a small border and a clear close hint.
+- Back closes the viewer and returns to the same About sheet and focused row. Touch users can tap the image to open it and use the visible close control or device Back gesture to dismiss it.
+- Keep the existing Name and Version information and thumbnail in the About sheet. The viewer must show the original artwork, including its full composition, at its original resolution; the Gompa source is 1200 × 675. Update the packaged level artwork and its loader to carry that image alongside the thumbnail. Do not change settings values or save behavior.
+- If a level has no picture, leave its current explanatory state in place and do not open an empty viewer.
+
+## Implementation
+
+The current About control is rendered separately by `wfsource/source/game/runtime_property_ui.cc` (TV) and `wfsource/source/game/runtime_property_touch.cc` (touch), while shared navigation and Back handling live in `engine/runtime_property_form.*`. Viewer state and input are implemented. Extend the artwork package and loader to retain the source image, and render it as a texture rather than emitting a rectangle per pixel; the current rectangle renderer makes the 256 × 144 thumbnail visibly pixelated and does not scale to the original. Fit the entire image to the available bounds. Keep the image inside the level bundle and preserve the existing thumbnail presentation.
+
+## Verification
+
+- [x] Check the shared form opens and dismisses the viewer, returns to the About row, and refuses to open an absent card.
+- [x] Compare each rebuilt clock's original image dimensions and RGB bytes to its source.
+- [x] Build the Android engine and APK, run focused property-presentation and touch-layout tests, and capture the viewer on cast1 at 1920 × 1080.
+- [ ] Exercise the touch viewer on the Pixel at 2244 × 1008, including close and Back; inspect its full image and proportions.
+- [ ] Exercise the viewer on a Metal device and check an artwork source with a non-16:9 aspect ratio.
+
+## Status
+
+The level exporter now stores the 256 × 144 thumbnail and original RGB artwork together in an `ABUT` version 2 payload. The viewer uploads the original as a texture and draws it at the largest size that fits the screen. All 19 rebuilt clock levels have been checked against their source image dimensions and pixels. The TV and touch form share viewer state; the thumbnail remains in the About row. The Clocks APK passed its bundle and ABI checks.
+
+On cast1, job J‑6b273d2f0496 installed APK SHA-256 `c77f53cb2a8d5089206a1f8e72e8c60fc39e51e5240156a84e3bd74f0f4e5df0`, opened Gompa's [original artwork](../diagnostics/about-original-art-cast1-2026-12-15/input-frame-007.png), and returned to the [About sheet](../diagnostics/about-original-art-cast1-2026-12-15/input-frame-009.png) on Back. Cleanup completed and the device reported ready. Touch, Metal and additional clock artwork have not yet been exercised on a device with this build.
