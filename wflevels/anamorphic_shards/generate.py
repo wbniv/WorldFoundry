@@ -9,11 +9,12 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(ROOT / 'wftools'), str(HERE)]
+sys.path[:0] = [str(ROOT / 'wftools'), str(ROOT / 'wflevels/clock_common'), str(HERE)]
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 import model
+import time_of_day as tod
 
 OAS = ROOT / 'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -46,7 +47,7 @@ def material(name, color):
     mat.use_nodes = True
     mat.diffuse_color = (*color, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*color, 1)
-    mat['wf_prelit'] = True
+    mat['wf_prelit'] = False
     mat['wf_double_sided'] = True
     return mat
 
@@ -83,8 +84,12 @@ actor('cs_wide', 'camshot', pos=(0, model.CAMERA_Y, model.CAMERA_Z), fields={
     'Follow': 'LookAt', 'Target': 'LookAt', 'Track Object': 'LookAt', 'Rotation': 'Fixed',
     'Position X': 'Absolute', 'Position Y': 'Absolute', 'Position Z': 'Absolute',
     'Hither': 1.0, 'Yon': 200.0, 'FOV': 50.0, 'Pan Time In Seconds': 0.0})
+# The digits are all there is, so each look is a plain colour on them: pink, white, deep orange, blue.
+AMBIENT = ((1, 1, 1), (1, .62, .95), tod.AMBIENT[tod.DAY], (1, .42, .10), (.30, .40, 1))
+SUN = ((0, 0, 0, 45, 90), (0, 0, 0, 45, 90), tod.SUN[tod.DAY], (0, 0, 0, 45, 90), (.06, .12, .90, 30, 90))
 actor('SunLight', 'light', fields={'lightType': 'Ambient', 'lightRed': 1., 'lightGreen': 1., 'lightBlue': 1.})
 actor('Background', 'matte', fields={'Matte Type': 'Color', 'Background Color': 0x101828})
+actor('Sun', 'light', fields={'lightType': 'Directional', 'lightRed': 0., 'lightGreen': 0., 'lightBlue': 0.})
 actor('AnamorphicShardsSettings', 'anamorphicshardssettings', fields={'Editor Label': 'Anamorphic Shards'})
 
 for d in range(4):
@@ -117,7 +122,8 @@ objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 indices = {o.name: i+1 for i,o in enumerate(objects)}
 catalog = json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),
                                                 str(OAS/'anamorphicshardssettings.oad')], text=True))
-drift = next(f for f in catalog['fields'] if f['key'] == 'Camera drift')
+fields = {f['key']: f for f in catalog['fields']}
+drift = fields['Camera drift']
 assert drift['live']
 
 def show_expr(d, s):
@@ -131,7 +137,9 @@ lines = [r'\ Anamorphic Shards: wall-clock-driven visibility and camera.',
          '  dup 1 = if drop INDEXOF_WALL_HOUR read-mailbox 10 sh-mod else',
          '  dup 2 = if drop INDEXOF_WALL_MINUTE read-mailbox 10 / floor else',
          '  drop INDEXOF_WALL_MINUTE read-mailbox 10 sh-mod then then then ;',
-         ': sh-tick',
+         *tod.choice_word('sh', indices['AnamorphicShardsSettings'], fields[tod.FIELD]['index']),
+         *tod.light_words('sh', {indices['SunLight']: AMBIENT, indices['Sun']: SUN}),
+         ': sh-tick sh-lights',
          f'  {indices["AnamorphicShardsSettings"]} {drift["index"]} property@ if 0 <> else drop 0 then',
          '  if 0 else INDEXOF_WALL_SECOND read-mailbox 4 - 0 max 56 / cos-rev negate 1 + 1.35 * then',
          f'  dup INDEXOF_X_POS {indices["cs_wide"]} write-actor-mailbox',

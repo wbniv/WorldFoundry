@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +17,7 @@ import wf_core
 from wf_blender.export_level import _seed_defaults
 from clock_mesh import Mesh
 import model
+import time_of_day as tod
 
 OAS = ROOT/'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -40,7 +42,7 @@ for key, rgb in COLORS.items():
     mat.use_nodes = True
     mat.diffuse_color = (*rgb, 1)
     mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value = (*rgb, 1)
-    mat['wf_prelit'] = True
+    mat['wf_prelit'] = key in ('night_sky', 'night_star')       # the sky at night; the lights do the rest
     mat['wf_double_sided'] = True
     materials[key] = mat
 
@@ -103,8 +105,8 @@ actor('Player','player',pos=(0,15,0))
 actor('Camera','camera',pos=(0,-10,5.5),fields={'Mobility':'Camera','Moves Between Rooms':'True'})
 actor('LookAt','target',pos=(0,0,4))
 actor('cs_wide','camshot',pos=(0,-10,5.5),fields={'Follow':'LookAt','Target':'LookAt','Track Object':'LookAt','Rotation':'Fixed','Position X':'Absolute','Position Y':'Absolute','Position Z':'Absolute','Hither':1.,'Yon':200.,'FOV':50.,'Pan Time In Seconds':0.})
-actor('SunLight','light',fields={'lightType':'Directional','lightRed':.9,'lightGreen':.85,'lightBlue':.75})
-actor('Ambient','light',fields={'lightType':'Ambient','lightRed':.5,'lightGreen':.5,'lightBlue':.5})
+actor('SunLight','light',fields={'lightType':'Directional','lightRed':0.,'lightGreen':0.,'lightBlue':0.})
+actor('Ambient','light',fields={'lightType':'Ambient','lightRed':1.,'lightGreen':1.,'lightBlue':1.})
 actor('Background','matte',fields={'Matte Type':'Color','Background Color':0x526e80})
 actor('HourTreeSettings','hourtreesettings',fields={'Editor Label':'Hour Tree'})
 backdrop=Mesh('landscape')
@@ -117,7 +119,7 @@ for x,z in ((-7,8),(-5,10),(-2.5,8.7),(1.2,9.5),(7.5,9.2),(9,7)):
     night_backdrop.disc_y(x,z,.065,6.95,'night_star',sides=8)
 actor('NightLandscape','platform',night_backdrop,fields={'Visibility Mailbox':780})
 backmat=bpy.data.materials.new('landscape texture'); backmat.use_nodes=True
-backmat.diffuse_color=(1,1,1,1); backmat['wf_double_sided']=True; backmat['wf_prelit']=True
+backmat.diffuse_color=(1,1,1,1); backmat['wf_double_sided']=True; backmat['wf_prelit']=False
 backtex=backmat.node_tree.nodes.new('ShaderNodeTexImage')
 backtex.image=bpy.data.images.load(str(HERE/'landscape-source.png'))
 _ = len(backtex.image.pixels); backtex.image.scale(128,64)
@@ -167,7 +169,7 @@ for item in destination.objects:
         trunk.face([tuple(item.matrix_world @ baked.vertices[v].co) for v in poly.vertices],'trunk')
     evaluated.to_mesh_clear()
     bpy.data.objects.remove(item,do_unlink=True)
-trunk_obj=actor('Trunk','platform',trunk)
+trunk_obj=actor('Trunk','platform',trunk,fields={'Visibility Mailbox':783})
 # Representative textured trunk section for the engine compatibility check.
 barkmat=bpy.data.materials.new('textured bark study'); barkmat.use_nodes=True
 barkmat.diffuse_color=(1,1,1,1); barkmat['wf_double_sided']=True
@@ -183,6 +185,35 @@ for poly in trunk_obj.data.polygons:
     for loop in poly.loop_indices:
         p=trunk_obj.data.vertices[trunk_obj.data.loops[loop].vertex_index].co
         uv.data[loop].uv=((math.atan2(p.y,p.x)/math.tau+.5), 1-max(0,min(1,p.z/7.5)))
+# The trunk of Local. Until Time of day this one mesh was lit, by a sun along +x, while the rest of the level was drawn
+# unlit. The lights now leave Local's colours alone, so that shading is baked into a second trunk, shown in Local only.
+OLD_AMBIENT,OLD_SUN=(.5,.5,.5),(.9,.85,.75)
+GAIN=OLD_AMBIENT[0]+OLD_SUN[0]
+def baked_bark(name,gain):
+    """The bark, unlit and times the baked shade. A face toward the old sun was brighter than its texture, which a shade
+    of at most 1 cannot be, so its texture is `gain` times brighter and its shade that much darker."""
+    mat=bpy.data.materials.new(name); mat.use_nodes=True; mat.diffuse_color=(1,1,1,1)
+    for flag in ('wf_double_sided','wf_prelit','wf_baked_vertex_color'): mat[flag]=True
+    image=image_node.image
+    if gain!=1:
+        image=bpy.data.images.load(str(HERE/'bark-source.png'),check_existing=False); _=len(image.pixels); image.scale(64,64)
+        image.pixels=[v if k%4==3 else min(1.,v*gain) for k,v in enumerate(image.pixels)]
+        image.filepath_raw=str(HERE/'bark-sunlit.tga'); image.file_format='TARGA'; image.save()
+    node=mat.node_tree.nodes.new('ShaderNodeTexImage'); node.image=image
+    mat.node_tree.links.new(node.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    return mat
+def baked_trunk():
+    mesh=trunk_obj.data.copy(); mesh.name='trunk-local'
+    mesh.materials.clear(); mesh.materials.append(baked_bark('bark in Local',1)); mesh.materials.append(baked_bark('sunlit bark in Local',GAIN))   # before the faces: clear() resets their material
+    work=bmesh.new(); work.from_mesh(mesh); bmesh.ops.triangulate(work,faces=work.faces)   # as the exporter does
+    work.normal_update()
+    layer=work.loops.layers.color.new('shade')
+    for face in work.faces:
+        shade=[a+s*max(0.,-face.normal.x) for a,s in zip(OLD_AMBIENT,OLD_SUN)]
+        face.material_index=int(max(shade)>1)
+        for loop in face.loops: loop[layer]=(*(v/(GAIN if face.material_index else 1) for v in shade),1.)
+    work.to_mesh(mesh); work.free()
+    return mesh
 def leaf(mesh,x,y,z,side=1,scale=1):
     # Veined, pointed leaf, with a raised centre for a soft three-dimensional silhouette.
     tip=(x+side*.30*scale,y,z+.10*scale); base=(x-side*.10*scale,y,z-.03*scale)
@@ -232,12 +263,17 @@ for j in range(15):
     actor(('Leaf' if j<11 else 'Bud')+str(j if j<11 else j-11),'platform',mesh,fields={'Visibility Mailbox':830+j})
 actor('FallingLeaves','platform',fall,fields={'Visibility Mailbox':850})
 bpy.context.view_layer.update()
+trunk_local=actor('TrunkLocal','platform',trunk,fields={'Visibility Mailbox':782})
+trunk_local.data=baked_trunk(); trunk_local['wf_baked_vertex_color']='shade'
 objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
 idx={o.name:i+1 for i,o in enumerate(objects)}
 catalog=json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/target/release/catalog'),str(OAS/'hourtreesettings.oad')],text=True))
 fields={f['key']:f for f in catalog['fields']}
-lines=[': ht-hour INDEXOF_WALL_HOUR read-mailbox 12 mod ;', ': ht-tick']
-lines.append(' INDEXOF_WALL_HOUR read-mailbox dup 6 < swap 18 >= | dup 780 write-mailbox 0 = 781 write-mailbox')
+lines=[': ht-hour INDEXOF_WALL_HOUR read-mailbox 12 mod ;', 
+       *tod.choice_word('ht',idx['HourTreeSettings'],fields[tod.FIELD]['index']),*tod.dark_word('ht',since=tod.NIGHT),
+       *tod.light_words('ht',{idx['Ambient']:tod.AMBIENT,idx['SunLight']:tod.SUN}),
+       ': ht-tick ht-lights ht-dark dup 780 write-mailbox 0 = 781 write-mailbox',
+       ' ht-tod 0 = if 1 0 else 0 1 then 783 write-mailbox 782 write-mailbox']
 for axis,mailbox in enumerate(('INDEXOF_X_POS','INDEXOF_Y_POS','INDEXOF_Z_POS')):
     tips=[(leaf_positions[i][0][0]-(.20 if leaf_positions[i][1][0]>leaf_positions[i][0][0] else -.20),leaf_positions[i][0][1]+.1,leaf_positions[i][0][2]+.22)[axis] for i in range(12)]
     expr=' '.join(f'ht-hour {i} = if {tips[i]:.7f} else' for i in range(11))+f' {tips[11]:.7f} '+'then '*11

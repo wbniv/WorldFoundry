@@ -15,6 +15,8 @@ run proves three things at once:
   restored  the last Local frame is the first one again
 
 Writes <out>/<level>-<HHMM>-<look>.png, and with --sheet one labelled contact sheet of them all.
+The Local frame is taken once the picture has stopped moving: some cameras ease into place, and a busy
+machine is slower to get there.
 --local-only takes the Local frame alone, which also works on a level that has no such setting yet:
 run it before and after a rebuild and compare with --compare BEFORE_DIR.
 
@@ -154,6 +156,22 @@ class Engine:
             assert time.monotonic() < limit, f"the level clock stopped at {self.seconds()}"
             self.frames(1)
 
+    def settled(self, path, level_seconds, step=2, most=30):
+        """Write the first frame that looks like the one `step` level seconds before it. Some cameras ease into place,
+        and a busy machine, which draws few frames a second, takes longer over it: wait for the picture, not for a time."""
+        self.run_for(level_seconds)
+        earlier, waited = path.with_suffix(".moving.png"), level_seconds
+        self.shot(path)
+        while True:
+            path.replace(earlier)
+            self.run_for(step)
+            waited += step
+            self.shot(path)
+            if difference(earlier, path) <= SAME and changed(earlier, path) <= MOVED:
+                earlier.unlink()
+                return waited
+            assert waited < most, f"the picture still moves after {waited} level seconds: {path}"
+
     def press(self, button):
         # Down for one frame. The form repeats a direction held for 400 ms, and on a loaded machine two frames are longer.
         self.client.inject_input("joystick1_raw", button, duration_frames=1)
@@ -234,7 +252,7 @@ def main():
     ap.add_argument("--compare", type=Path, metavar="DIR", help="report the Local frames' difference from DIR's")
     ap.add_argument("--sheet", type=Path, help="write a contact sheet here")
     ap.add_argument("--form", type=Path, help="also capture the open settings form here")
-    ap.add_argument("--settle", type=float, default=2.0, help="level seconds before the first frame")
+    ap.add_argument("--settle", type=float, default=4.0, help="level seconds before the camera may count as settled")
     ap.add_argument("--property", action="append", default=[], help="further launch overrides, Type.Field=value")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -245,17 +263,10 @@ def main():
         base = args.out / f"{args.level}-{hhmm}"
         engine = Engine(args.level, stamp, iff, 17830 + k, f"{base}.log", [f"--property={p}" for p in args.property])
         try:
-            engine.run_for(args.settle)
             shots = [("local", Path(f"{base}-local.png"))]
-            before = shots[0][1]
-            engine.shot(before)
+            still = engine.settled(shots[0][1], args.settle)
+            print(f"{args.level} {hhmm} camera settled after {still:.0f} level seconds")
             if not args.local_only:
-                # The camera of some levels is still easing into its place in the first seconds. The frame above matches
-                # --compare's, taken at the same moment; the looks are compared with one taken after the camera stopped.
-                engine.run_for(4)
-                before = shots[0][1]
-                shots = [("local", Path(f"{base}-settled.png"))]
-                engine.shot(shots[0][1])
                 engine.keyboard = Keyboard()
                 for i, look in enumerate(LOOKS[1:]):
                     engine.choose([RIGHT], args.form if i == 0 and k == 0 else None)
@@ -275,10 +286,11 @@ def main():
                         if i and d < DISTINCT:
                             bad.append(f"{hhmm}: {name} and {other} look alike ({d:.2f})")
             if args.compare:
-                d = difference(before, args.compare / before.name)
+                before = args.compare / shots[0][1].name
+                d = difference(shots[0][1], before)
                 print(f"{args.level} {hhmm} Local: {d:.3f} from {args.compare}, "
-                      f"{changed(before, args.compare / before.name):.2%} of pixels changed")
-                if d > SAME and changed(before, args.compare / before.name) > MOVED:
+                      f"{changed(shots[0][1], before):.2%} of pixels changed")
+                if d > SAME:
                     bad.append(f"{hhmm}: Local changed ({d:.2f})")
             rows.append((stamp[11:16], shots))
         finally:

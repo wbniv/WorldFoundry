@@ -132,6 +132,31 @@ Four levels needed more than that:
     mirror_haze 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
     mirror_haze 2208 Local: 0.011 from /build/before, 0.00% of pixels changed
     mirror_haze: PASS
+    anamorphic_shards 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    anamorphic_shards 1008 Local: 0.022 from /build/before, 0.00% of pixels changed
+    anamorphic_shards 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    anamorphic_shards 2208 Local: 0.024 from /build/before, 0.00% of pixels changed
+    anamorphic_shards: PASS
+    hour_tree 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    hour_tree 1008 Local: 0.254 from /build/before, 0.02% of pixels changed
+    hour_tree 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    hour_tree 2208 Local: 0.124 from /build/before, 0.02% of pixels changed
+    hour_tree: PASS
+    corolla_gauge 1008 Local restored: 0.291 from the first Local frame, 0.38% of pixels
+    corolla_gauge 1008 Local: 0.056 from /build/before, 0.04% of pixels changed
+    corolla_gauge 2208 Local restored: 0.291 from the first Local frame, 0.38% of pixels
+    corolla_gauge 2208 Local: 0.056 from /build/before, 0.04% of pixels changed
+    corolla_gauge: PASS
+    globe_sun_ring 1008 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    globe_sun_ring 1008 Local: 0.030 from /build/before, 0.00% of pixels changed
+    globe_sun_ring 2208 Local restored: 0.000 from the first Local frame, 0.00% of pixels
+    globe_sun_ring 2208 Local: 0.007 from /build/before, 0.00% of pixels changed
+    globe_sun_ring: PASS
+    lava_lamp 1008 Local restored: 0.358 from the first Local frame, 0.77% of pixels
+    lava_lamp 1008 Local: 0.000 from /build/before, 0.00% of pixels changed
+    lava_lamp 2208 Local restored: 0.357 from the first Local frame, 0.77% of pixels
+    lava_lamp 2208 Local: 0.000 from /build/before, 0.00% of pixels changed
+    lava_lamp: PASS
     ```
 
 2. The same tool with `--compare` checks Local against captures made before the change.
@@ -144,6 +169,21 @@ Four levels needed more than that:
     =========================== short test summary info ============================
     SKIPPED [3] tests/test_tide_harbour_timeline.py:251: the sun is out of frame at this time
     84 passed, 3 skipped in 555.18s (0:09:15)
+    ```
+
+    The level's own engine check also passes: the running engine against the Python model, for every value of every setting and for eight dates. The two long count settings, krathongs and paper lanterns, were cut to their first two values; a run with all of them reached its 25-minute limit with no difference printed and no verdict.
+
+    ```
+    $ python3 build-docker/th-options.py      # check-tide-harbour.py --compare --options, two values for each count
+    PASS
+    options rc 0
+    $ python3 scripts/check-tide-harbour.py --compare
+    2026-11-21T10:08:22 : 122 actors; settings answered 15; tide 2.3562 m (model 2.3562); worst position 0.144 mm (panel_drum_0_h10/3011), rotation 0.008 deg (panel_drum_0_t01/3012), scale 0.00001 (bird_5/3042)
+    2026-11-21T18:12:30.5 : 122 actors; settings answered 15; tide 2.5821 m (model 2.5821); worst position 0.353 mm (paper_lantern_0/3010), rotation 0.008 deg (panel_drum_0_m10/3012), scale 0.00001 (bird_1/3042)
+    2027-03-02T02:45:00 : 122 actors; settings answered 15; tide 2.5899 m (model 2.5899); worst position 0.144 mm (panel_drum_0_h10/3011), rotation 0.008 deg (panel_drum_0_h1/3012), scale 0.00000 (rope_0/3041)
+    (five more dates, all within 0.31 mm)
+    PASS
+    rc 0
     ```
 
 4. `python3 scripts/audit-level-settings.py --roster clocks --strict` passes.
@@ -160,3 +200,8 @@ Four levels needed more than that:
 | Metronome Forest 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 2.94 | [sheet](2026-12-15-clocks-time-of-day-all-levels/metronome_forest.png) |
 | Lighthouse 1.1.0 | 2026‑12‑15 | 0.01 % of pixels / 0.02 % | 2.25 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lighthouse.png) |
 | Mirror and Haze 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.02 | [sheet](2026-12-15-clocks-time-of-day-all-levels/mirror_haze.png) |
+| Anamorphic Shards 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.23 | [sheet](2026-12-15-clocks-time-of-day-all-levels/anamorphic_shards.png) |
+| Hour Tree 1.1.0 | 2026‑12‑15 | 0.02 % of pixels / 0.02 % | 12.10 | [sheet](2026-12-15-clocks-time-of-day-all-levels/hour_tree.png) |
+| Corolla Gauge 1.1.0 | 2026‑12‑15 | 0.04 % of pixels / 0.04 % | 5.02 | [sheet](2026-12-15-clocks-time-of-day-all-levels/corolla_gauge.png) |
+| Globe in a 24‑hour Sun Ring 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 1.21 | [sheet](2026-12-15-clocks-time-of-day-all-levels/globe_sun_ring.png) |
+| Lava lamp 1.1.0 | 2026‑12‑15 | 0.00 % of pixels / 0.00 % | 9.54 | [sheet](2026-12-15-clocks-time-of-day-all-levels/lava_lamp.png) |

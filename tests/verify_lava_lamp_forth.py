@@ -253,6 +253,21 @@ def check_settings(host: Lamp, bad):
         res, _w, deforms = host.run("ll-settings")       # unchanged: nothing re-sent
         if deforms:
             bad.append(f"settings {values}: unchanged settings re-sent {deforms}")
+
+    # Time of day: the wall and the table change, the lamp and its wax do not, and Local is the first picture again
+    def tint_cells(names):
+        return [host.read(L.BLOCK_TINT0 + 10 * k + c) for k, n in enumerate(L.TINTED) if n in names for c in range(10)]
+    seen = []
+    for look in (0, 1, 2, 3, 4, 0):
+        host.settings({"Lava color": 2, "Water color": 5, "Time of day": look})
+        res, _w, _deforms = host.run("ll-settings")
+        balanced(res, f"time of day {look}", bad)
+        seen.append((tint_cells(("WallGlow", "TableLight")), tint_cells(("Liquid", "Glass")) + [host.read(L.WAX_RGB + c) for c in range(3)]))
+        if not all(0 <= v <= 1.5 for v in seen[-1][0]):
+            bad.append(f"time of day {look}: {seen[-1][0]}")
+    rooms, lamps = zip(*seen)
+    if rooms[0] != rooms[5] or len({tuple(r) for r in rooms}) != 5 or any(lamp != lamps[0] for lamp in lamps):
+        bad.append(f"time of day: the room {rooms} and the lamp {lamps}")
     return len(cases)
 
 

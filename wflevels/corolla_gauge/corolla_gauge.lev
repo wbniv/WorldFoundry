@@ -293,7 +293,7 @@
 		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Corolla Gauge: one degree per minute, local 24-hour pot label.\n: cg-sub INDEXOF_WALL_SECOND read-mailbox 701 read-mailbox <> if INDEXOF_WALL_SECOND read-mailbox 701 write-mailbox 0 700 write-mailbox else 700 read-mailbox INDEXOF_DELTA_TIME read-mailbox 0 max .1 min + .98 min 700 write-mailbox then ;\n: cg-angle INDEXOF_WALL_MINUTE read-mailbox INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 60 / + 360 / ;\n: cg-arrival INDEXOF_WALL_MINUTE read-mailbox 0 = INDEXOF_WALL_SECOND read-mailbox 3 < & if 1 INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 3 / - 0 max 1.3 * else 0 then ;\n: cg-tick cg-sub\n cg-angle INDEXOF_ROTATION_B 19 write-actor-mailbox\n cg-angle INDEXOF_ROTATION_B 21 write-actor-mailbox\n INDEXOF_WALL_HOUR read-mailbox 0 >= INDEXOF_WALL_HOUR read-mailbox 10 < & 900 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 0 = 910 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 >= INDEXOF_WALL_HOUR read-mailbox 20 < & 901 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 1 = 911 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 20 >= INDEXOF_WALL_HOUR read-mailbox 30 < & 902 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 2 = 912 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 30 >= INDEXOF_WALL_HOUR read-mailbox 40 < & 903 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 3 = 913 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 40 >= INDEXOF_WALL_HOUR read-mailbox 50 < & 904 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 4 = 914 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 50 >= INDEXOF_WALL_HOUR read-mailbox 60 < & 905 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 5 = 915 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 60 >= INDEXOF_WALL_HOUR read-mailbox 70 < & 906 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 6 = 916 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 70 >= INDEXOF_WALL_HOUR read-mailbox 80 < & 907 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 7 = 917 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 80 >= INDEXOF_WALL_HOUR read-mailbox 90 < & 908 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 8 = 918 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 90 >= INDEXOF_WALL_HOUR read-mailbox 100 < & 909 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 9 = 919 write-mailbox\n cg-arrival INDEXOF_X_POS 12 write-actor-mailbox\n 0 0 12 fish-deform\n cg-arrival INDEXOF_X_POS 13 write-actor-mailbox\n 0 0 13 fish-deform\n cg-arrival INDEXOF_X_POS 14 write-actor-mailbox\n 0 0 14 fish-deform\n cg-arrival INDEXOF_X_POS 18 write-actor-mailbox\n 0 0 18 fish-deform\n cg-arrival INDEXOF_X_POS 19 write-actor-mailbox\n 0 0 19 fish-deform\n cg-arrival INDEXOF_X_POS 20 write-actor-mailbox\n 0 0 20 fish-deform\n cg-arrival INDEXOF_X_POS 21 write-actor-mailbox\n 0 0 21 fish-deform\n cg-arrival INDEXOF_X_POS 15 write-actor-mailbox\n 0 0 15 fish-deform\n cg-arrival INDEXOF_X_POS 16 write-actor-mailbox\n 0 0 16 fish-deform\n cg-arrival INDEXOF_X_POS 17 write-actor-mailbox\n 0 0 17 fish-deform\n cg-arrival INDEXOF_X_POS 22 write-actor-mailbox\n 0 0 22 fish-deform\n cg-arrival INDEXOF_X_POS 23 write-actor-mailbox\n 0 0 23 fish-deform\n cg-arrival INDEXOF_X_POS 24 write-actor-mailbox\n 0 0 24 fish-deform\n cg-arrival INDEXOF_X_POS 25 write-actor-mailbox\n 0 0 25 fish-deform\n cg-arrival INDEXOF_X_POS 26 write-actor-mailbox\n 0 0 26 fish-deform\n cg-arrival INDEXOF_X_POS 27 write-actor-mailbox\n 0 0 27 fish-deform\n cg-arrival INDEXOF_X_POS 28 write-actor-mailbox\n 0 0 28 fish-deform\n cg-arrival INDEXOF_X_POS 29 write-actor-mailbox\n 0 0 29 fish-deform\n cg-arrival INDEXOF_X_POS 30 write-actor-mailbox\n 0 0 30 fish-deform\n cg-arrival INDEXOF_X_POS 31 write-actor-mailbox\n 0 0 31 fish-deform\n cg-arrival INDEXOF_X_POS 32 write-actor-mailbox\n 0 0 32 fish-deform\n cg-arrival INDEXOF_X_POS 33 write-actor-mailbox\n 0 0 33 fish-deform\n cg-arrival INDEXOF_X_POS 34 write-actor-mailbox\n 0 0 34 fish-deform\n cg-arrival INDEXOF_X_POS 35 write-actor-mailbox\n 0 0 35 fish-deform\n cg-arrival INDEXOF_X_POS 36 write-actor-mailbox\n 0 0 36 fish-deform\n cg-arrival INDEXOF_X_POS 37 write-actor-mailbox\n 0 0 37 fish-deform\n cg-arrival INDEXOF_X_POS 38 write-actor-mailbox\n 0 0 38 fish-deform\n cg-arrival INDEXOF_X_POS 39 write-actor-mailbox\n 0 0 39 fish-deform\n cg-arrival INDEXOF_X_POS 40 write-actor-mailbox\n 0 0 40 fish-deform\n cg-arrival INDEXOF_X_POS 41 write-actor-mailbox\n 0 0 41 fish-deform\n cg-arrival INDEXOF_TIME read-mailbox 19 / 0.000000 + sin-rev .055 * + INDEXOF_X_POS 15 write-actor-mailbox\n INDEXOF_TIME read-mailbox 23 / 0.000000 + sin-rev .006 * INDEXOF_ROTATION_B 15 write-actor-mailbox\n cg-arrival INDEXOF_TIME read-mailbox 23 / 0.333333 + sin-rev .055 * + INDEXOF_X_POS 16 write-actor-mailbox\n INDEXOF_TIME read-mailbox 28 / 0.333333 + sin-rev .006 * INDEXOF_ROTATION_B 16 write-actor-mailbox\n cg-arrival INDEXOF_TIME read-mailbox 27 / 0.666667 + sin-rev .055 * + INDEXOF_X_POS 17 write-actor-mailbox\n INDEXOF_TIME read-mailbox 33 / 0.666667 + sin-rev .006 * INDEXOF_ROTATION_B 17 write-actor-mailbox\n 10 129 property@ if 0 <> else drop 0 then if 0 else INDEXOF_TIME read-mailbox 90 / sin-rev 1.65 * then INDEXOF_X_POS 7 write-actor-mailbox\n 10 129 property@ if 0 <> else drop 0 then if 4.8 else 4.8 INDEXOF_TIME read-mailbox 140 / sin-rev .3 * + then INDEXOF_Z_POS 7 write-actor-mailbox\n;\ncg-tick" } }
+		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Corolla Gauge: one degree per minute, local 24-hour pot label.\n: cg-sub INDEXOF_WALL_SECOND read-mailbox 701 read-mailbox <> if INDEXOF_WALL_SECOND read-mailbox 701 write-mailbox 0 700 write-mailbox else 700 read-mailbox INDEXOF_DELTA_TIME read-mailbox 0 max .1 min + .98 min 700 write-mailbox then ;\n: cg-angle INDEXOF_WALL_MINUTE read-mailbox INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 60 / + 360 / ;\n: cg-arrival INDEXOF_WALL_MINUTE read-mailbox 0 = INDEXOF_WALL_SECOND read-mailbox 3 < & if 1 INDEXOF_WALL_SECOND read-mailbox 700 read-mailbox + 3 / - 0 max 1.3 * else 0 then ;\n: cg-tod 11 133 property@ if else drop 0 then ;\n: cg-light ( r g b actor -- ) >r 3050 r> dup >r write-actor-mailbox 3049 r> dup >r write-actor-mailbox 3048 r> write-actor-mailbox ;\n: cg-look-0 1 1 1 8 cg-light 0 0 0 9 cg-light 0.125 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: cg-look-1 0.8 0.58 0.6 8 cg-light 0.38 0.24 0.14 9 cg-light 0.05555556 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.125 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: cg-look-2 0.86 0.88 0.92 8 cg-light 0.5 0.48 0.4 9 cg-light 0.16666667 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: cg-look-3 0.62 0.36 0.34 8 cg-light 0.62 0.28 0.05 9 cg-light 0.04166667 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.375 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: cg-look-4 0.22 0.29 0.5 8 cg-light 0.1 0.15 0.28 9 cg-light 0.13888889 INDEXOF_ROTATION_B 9 write-actor-mailbox 0.25 INDEXOF_ROTATION_C 9 write-actor-mailbox ;\n: cg-lights cg-tod dup 0 = if drop cg-look-0 else dup 1 = if drop cg-look-1 else dup 2 = if drop cg-look-2 else 3 = if cg-look-3 else cg-look-4 then then then then ;\n: cg-tick cg-lights cg-sub\n cg-angle INDEXOF_ROTATION_B 20 write-actor-mailbox\n cg-angle INDEXOF_ROTATION_B 22 write-actor-mailbox\n INDEXOF_WALL_HOUR read-mailbox 0 >= INDEXOF_WALL_HOUR read-mailbox 10 < & 900 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 0 = 910 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 >= INDEXOF_WALL_HOUR read-mailbox 20 < & 901 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 1 = 911 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 20 >= INDEXOF_WALL_HOUR read-mailbox 30 < & 902 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 2 = 912 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 30 >= INDEXOF_WALL_HOUR read-mailbox 40 < & 903 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 3 = 913 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 40 >= INDEXOF_WALL_HOUR read-mailbox 50 < & 904 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 4 = 914 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 50 >= INDEXOF_WALL_HOUR read-mailbox 60 < & 905 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 5 = 915 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 60 >= INDEXOF_WALL_HOUR read-mailbox 70 < & 906 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 6 = 916 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 70 >= INDEXOF_WALL_HOUR read-mailbox 80 < & 907 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 7 = 917 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 80 >= INDEXOF_WALL_HOUR read-mailbox 90 < & 908 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 8 = 918 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 90 >= INDEXOF_WALL_HOUR read-mailbox 100 < & 909 write-mailbox\n INDEXOF_WALL_HOUR read-mailbox 10 mod 9 = 919 write-mailbox\n cg-arrival INDEXOF_X_POS 13 write-actor-mailbox\n 0 0 13 fish-deform\n cg-arrival INDEXOF_X_POS 14 write-actor-mailbox\n 0 0 14 fish-deform\n cg-arrival INDEXOF_X_POS 15 write-actor-mailbox\n 0 0 15 fish-deform\n cg-arrival INDEXOF_X_POS 19 write-actor-mailbox\n 0 0 19 fish-deform\n cg-arrival INDEXOF_X_POS 20 write-actor-mailbox\n 0 0 20 fish-deform\n cg-arrival INDEXOF_X_POS 21 write-actor-mailbox\n 0 0 21 fish-deform\n cg-arrival INDEXOF_X_POS 22 write-actor-mailbox\n 0 0 22 fish-deform\n cg-arrival INDEXOF_X_POS 16 write-actor-mailbox\n 0 0 16 fish-deform\n cg-arrival INDEXOF_X_POS 17 write-actor-mailbox\n 0 0 17 fish-deform\n cg-arrival INDEXOF_X_POS 18 write-actor-mailbox\n 0 0 18 fish-deform\n cg-arrival INDEXOF_X_POS 23 write-actor-mailbox\n 0 0 23 fish-deform\n cg-arrival INDEXOF_X_POS 24 write-actor-mailbox\n 0 0 24 fish-deform\n cg-arrival INDEXOF_X_POS 25 write-actor-mailbox\n 0 0 25 fish-deform\n cg-arrival INDEXOF_X_POS 26 write-actor-mailbox\n 0 0 26 fish-deform\n cg-arrival INDEXOF_X_POS 27 write-actor-mailbox\n 0 0 27 fish-deform\n cg-arrival INDEXOF_X_POS 28 write-actor-mailbox\n 0 0 28 fish-deform\n cg-arrival INDEXOF_X_POS 29 write-actor-mailbox\n 0 0 29 fish-deform\n cg-arrival INDEXOF_X_POS 30 write-actor-mailbox\n 0 0 30 fish-deform\n cg-arrival INDEXOF_X_POS 31 write-actor-mailbox\n 0 0 31 fish-deform\n cg-arrival INDEXOF_X_POS 32 write-actor-mailbox\n 0 0 32 fish-deform\n cg-arrival INDEXOF_X_POS 33 write-actor-mailbox\n 0 0 33 fish-deform\n cg-arrival INDEXOF_X_POS 34 write-actor-mailbox\n 0 0 34 fish-deform\n cg-arrival INDEXOF_X_POS 35 write-actor-mailbox\n 0 0 35 fish-deform\n cg-arrival INDEXOF_X_POS 36 write-actor-mailbox\n 0 0 36 fish-deform\n cg-arrival INDEXOF_X_POS 37 write-actor-mailbox\n 0 0 37 fish-deform\n cg-arrival INDEXOF_X_POS 38 write-actor-mailbox\n 0 0 38 fish-deform\n cg-arrival INDEXOF_X_POS 39 write-actor-mailbox\n 0 0 39 fish-deform\n cg-arrival INDEXOF_X_POS 40 write-actor-mailbox\n 0 0 40 fish-deform\n cg-arrival INDEXOF_X_POS 41 write-actor-mailbox\n 0 0 41 fish-deform\n cg-arrival INDEXOF_X_POS 42 write-actor-mailbox\n 0 0 42 fish-deform\n cg-arrival INDEXOF_TIME read-mailbox 19 / 0.000000 + sin-rev .055 * + INDEXOF_X_POS 16 write-actor-mailbox\n INDEXOF_TIME read-mailbox 23 / 0.000000 + sin-rev .006 * INDEXOF_ROTATION_B 16 write-actor-mailbox\n cg-arrival INDEXOF_TIME read-mailbox 23 / 0.333333 + sin-rev .055 * + INDEXOF_X_POS 17 write-actor-mailbox\n INDEXOF_TIME read-mailbox 28 / 0.333333 + sin-rev .006 * INDEXOF_ROTATION_B 17 write-actor-mailbox\n cg-arrival INDEXOF_TIME read-mailbox 27 / 0.666667 + sin-rev .055 * + INDEXOF_X_POS 18 write-actor-mailbox\n INDEXOF_TIME read-mailbox 33 / 0.666667 + sin-rev .006 * INDEXOF_ROTATION_B 18 write-actor-mailbox\n 11 129 property@ if 0 <> else drop 0 then if 0 else INDEXOF_TIME read-mailbox 90 / sin-rev 1.65 * then INDEXOF_X_POS 7 write-actor-mailbox\n 11 129 property@ if 0 <> else drop 0 then if 4.8 else 4.8 INDEXOF_TIME read-mailbox 140 / sin-rev .3 * + then INDEXOF_Z_POS 7 write-actor-mailbox\n;\ncg-tick" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
@@ -825,13 +825,112 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "lightRed" } { 'DATA' 0.6500000000000000(1.15.16) } { 'STR' "0.65" } }
-		{ 'FX32' { 'NAME' "lightGreen" } { 'DATA' 0.6500000000000000(1.15.16) } { 'STR' "0.65" } }
-		{ 'FX32' { 'NAME' "lightBlue" } { 'DATA' 0.6500000000000000(1.15.16) } { 'STR' "0.65" } }
+		{ 'FX32' { 'NAME' "lightRed" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "lightGreen" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "lightBlue" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
 		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
 		{ 'I32' { 'NAME' "lightType" } { 'DATA' 1l } { 'STR' "Ambient" } }  //Directional|Ambient
+	}
+	{ 'OBJ' 
+		{ 'NAME' "Sun" }
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //x,y,z
+		} }
+		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
+		} }
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -0.0500000000000000(1.15.16) -0.0500000000000000(1.15.16) -0.0500000000000000(1.15.16) 0.0500000000000000(1.15.16) 0.0500000000000000(1.15.16) 0.0500000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		} }
+		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "light" } }
+		{ 'I32' { 'NAME' "MovementClass" } { 'DATA' 23l } { 'STR' "23" } }
+		{ 'I32' { 'NAME' "Mobility" } { 'STR' "Anchored" } }
+		{ 'FX32' { 'NAME' "Mass" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "Moves Between Rooms" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Movement Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "Step Size" } { 'DATA' 0.5499877929687500(1.15.16) } { 'STR' "0.54998779296875" } }
+		{ 'FX32' { 'NAME' "Vertical Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Horizontal Elasticity" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Surface Friction" } { 'DATA' 0.9499969482421875(1.15.16) } { 'STR' "0.9499969482421875" } }
+		{ 'I32' { 'NAME' "At End Of Path" } { 'STR' "Ping-Pong" } }
+		{ 'STR' { 'NAME' "Object To Follow" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Follow Offset" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "Running Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Running Deceleration" } { 'DATA' 0.8999938964843750(1.15.16) } { 'STR' "0.899993896484375" } }
+		{ 'FX32' { 'NAME' "Max Ground Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Turn Rate" } { 'DATA' 5.0000000000000000(1.15.16) } { 'STR' "5.0" } }
+		{ 'FX32' { 'NAME' "Crawling Acceleration" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Jumping Acceleration" } { 'DATA' 18.0000000000000000(1.15.16) } { 'STR' "18.0" } }
+		{ 'FX32' { 'NAME' "Jumping Momentum Transfer" } { 'DATA' 0.5000000000000000(1.15.16) } { 'STR' "0.5" } }
+		{ 'FX32' { 'NAME' "Air Acceleration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Horiz Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Vert Air Drag" } { 'DATA' 0.2500000000000000(1.15.16) } { 'STR' "0.25" } }
+		{ 'FX32' { 'NAME' "Max Air Speed" } { 'DATA' 10.0000000000000000(1.15.16) } { 'STR' "10.0" } }
+		{ 'FX32' { 'NAME' "Falling Acceleration" } { 'DATA' 9.8099975585937500(1.15.16) } { 'STR' "9.80999755859375" } }
+		{ 'FX32' { 'NAME' "Fall Anim Threshold" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "Stun Threshold" } { 'DATA' 2.5000000000000000(1.15.16) } { 'STR' "2.5" } }
+		{ 'FX32' { 'NAME' "Stun Duration" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'STR' { 'NAME' "Tool A" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool B" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool C" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool D" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool E" } { 'STR' "" } }
+		{ 'STR' { 'NAME' "Tool F" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "hp" } { 'DATA' 32767.0000000000000000(1.15.16) } { 'STR' "32767.0" } }
+		{ 'I32' { 'NAME' "Number Of Local Mailboxes" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
+		{ 'I32' { 'NAME' "Animation Mailbox" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'I32' { 'NAME' "Visibility Mailbox" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Matte Type" } { 'DATA' 1l } { 'STR' "Color" } }  //None|Color|Image
+		{ 'I32' { 'NAME' "Background Color" } { 'DATA' 0l } { 'STR' "0" } }
+		{ 'I32' { 'NAME' "Debug Background Color" } { 'DATA' 7829367l } { 'STR' "7829367" } }
+		{ 'FX32' { 'NAME' "Distance" } { 'DATA' 8000.0000000000000000(1.15.16) } { 'STR' "8000.0" } }
+		{ 'FILE' { 'NAME' "Tiles" } { 'STR' "" } }
+		{ 'FILE' { 'NAME' "Map" } { 'STR' "" } }
+		{ 'FX32' { 'NAME' "X Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "Y Rotation Scale" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'I32' { 'NAME' "generationType" } { 'STR' "Pulse" } }
+		{ 'FX32' { 'NAME' "period" } { 'DATA' 0.1499938964843750(1.15.16) } { 'STR' "0.149993896484375" } }
+		{ 'FX32' { 'NAME' "timeDelay" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "yArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "zArc" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "initialSphereRadius" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'FX32' { 'NAME' "sphereExpansionRate" } { 'DATA' 0.0999908447265625(1.15.16) } { 'STR' "0.0999908447265625" } }
+		{ 'I32' { 'NAME' "nParticles" } { 'DATA' 1l } { 'STR' "1" } }
+		{ 'FX32' { 'NAME' "initialVelocity" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "initialAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "initialAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "deltaAngleC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lifeTime" } { 'DATA' 2.0000000000000000(1.15.16) } { 'STR' "2.0" } }
+		{ 'FX32' { 'NAME' "initialAlpha" } { 'DATA' 1.0000000000000000(1.15.16) } { 'STR' "1.0" } }
+		{ 'FX32' { 'NAME' "alphaDecrement" } { 'DATA' 0.0499877929687500(1.15.16) } { 'STR' "0.04998779296875" } }
+		{ 'I32' { 'NAME' "Type" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "forceType" } { 'STR' "None" } }
+		{ 'FX32' { 'NAME' "magnitude2" } { 'DATA' 0.2999877929687500(1.15.16) } { 'STR' "0.29998779296875" } }
+		{ 'FX32' { 'NAME' "vectorX2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorY2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "vectorZ2" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
+		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
+		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
+		{ 'FX32' { 'NAME' "lightRed" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lightGreen" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lightBlue" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lightX" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lightY" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'FX32' { 'NAME' "lightZ" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.0" } }
+		{ 'I32' { 'NAME' "lightType" } { 'DATA' 0l } { 'STR' "Directional" } }  //Directional|Ambient
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Background" }
@@ -1019,6 +1118,7 @@
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Camera drift" } { 'DATA' 0l } { 'STR' "Slow" } }  //Slow|Off
 		{ 'I32' { 'NAME' "Palette" } { 'DATA' 0l } { 'STR' "Scarlet" } }  //Scarlet|Rose|Apricot|Golden|Violet|Ivory
+		{ 'I32' { 'NAME' "Time of day" } { 'DATA' 0l } { 'STR' "Local" } }  //Local|Dawn|Day|Dusk|Night
 		{ 'I32' { 'NAME' "Show framerate" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "Mipmapping" } { 'DATA' 1l } { 'STR' "1" } }
 		{ 'I32' { 'NAME' "About" } { 'DATA' 0l } { 'STR' "0" } }

@@ -75,8 +75,9 @@
   },
   "fields": {
     "Camera drift": 129,
-    "Lava color": 131,
-    "Water color": 132,
-    "Time display": 133
+    "Lava color": 133,
+    "Water color": 134,
+    "Time display": 135,
+    "Time of day": 131
   }
 }

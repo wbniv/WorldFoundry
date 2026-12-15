@@ -9,11 +9,12 @@ import bpy
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path[:0] = [str(ROOT / 'wftools'), str(HERE)]
+sys.path[:0] = [str(ROOT / 'wftools'), str(ROOT / 'wflevels/clock_common'), str(HERE)]
 import wf_blender
 import wf_core
 from wf_blender.export_level import _seed_defaults
 import model
+import time_of_day as tod
 
 OAS = ROOT / 'wfsource/source/oas'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -129,8 +130,14 @@ def label_mesh(name, text, mat):
     return data
 
 
-gold = material('brass', (.72, .46, .18))
-ivory = material('ring-markings', (1.0, .87, .58))
+# Time of day recolours the ring and its labels. The two lights shade the Earth, which is the clock's reading: they change
+# colour and never direction, and the sun, the city lights and the home pin keep their colours.
+GOLD, IVORY = (.72, .46, .18), (1.0, .87, .58)
+RING_TINTS = ((1, 1, 1), (1.12, .84, 1.5), (1.3, 1.3, 1.5), (1, .52, .18), (.34, .44, .95))
+SUNLIGHT = ((.85, .85, .85), (1, .76, .82), (1, 1, .95), (1, .58, .30), (.46, .54, .85))
+AMBIENT = ((.25, .25, .31), (.34, .24, .30), (.45, .46, .50), (.26, .16, .16), (.10, .13, .28))
+gold = material('brass', GOLD)
+ivory = material('ring-markings', IVORY)
 red = material('home-pin', (1.0, .24, .12))
 lights = material('city-lights', (1.0, .72, .24))
 earth = material('earth-texture', (1, 1, 1), prelit=False)
@@ -237,7 +244,12 @@ catalog = json.loads(subprocess.check_output([str(ROOT/'wftools/wf_attr_edit/tar
 fields = {f['key']: f for f in catalog['fields']}
 assert fields['Camera drift']['live'] and fields['City lights']['live']
 settings = indices['GlobeSunRingSettings']
-lines = [r'\ Globe Sun Ring: civil-time calibrated home meridian.', ': gs-tick']
+lines = [r'\ Globe Sun Ring: civil-time calibrated home meridian.',
+         *tod.choice_word('gs', settings, fields[tod.FIELD]['index']),
+         *tod.light_words('gs', {indices['SunLight']: SUNLIGHT, indices['Ambient']: AMBIENT}),
+         *tod.tint_words('gs', {indices['Ring']: GOLD, indices['RingTicks']: IVORY, indices['RingNumbers']: IVORY,
+                                indices['HomeLabel']: IVORY}, RING_TINTS),
+         ': gs-tick gs-lights gs-tints']
 for i, (offset, (_, latitude, longitude)) in enumerate(homes):
     lower = -2000 if i == 0 else (homes[i-1][0] + offset)//2 + 1
     upper = 2001 if i+1 == len(homes) else (offset + homes[i+1][0])//2 + 1

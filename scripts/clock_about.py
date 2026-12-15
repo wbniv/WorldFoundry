@@ -16,13 +16,13 @@ CARDS = {
     "moon_lantern": ("Moon Lantern", "1.1.0", "docs/plans/2026-11-24-moon-lantern/concept-mockup.png"),
     "metronome_forest": ("Metronome Forest", "1.1.0", "docs/plans/2026-11-24-metronome-forest/concept-mockup.png"),
     "lighthouse": ("Lighthouse", "1.1.0", "docs/plans/2026-11-24-lighthouse/concept-mockup.png"),
-    "anamorphic_shards": ("Anamorphic Shards", "1.0.0", "docs/plans/2026-11-23-anamorphic-shards-clock/pc-bars-aligned.png"),
-    "hour_tree": ("Hour Tree", "1.0.0", "docs/plans/2026-11-23-hour-tree/concept-mockup.png"),
-    "corolla_gauge": ("The Corolla Gauge", "1.0.0", "docs/plans/2026-11-24-corolla-gauge/concept-mockup.png"),
+    "anamorphic_shards": ("Anamorphic Shards", "1.1.0", "docs/plans/2026-11-23-anamorphic-shards-clock/pc-bars-aligned.png"),
+    "hour_tree": ("Hour Tree", "1.1.0", "docs/plans/2026-11-23-hour-tree/concept-mockup.png"),
+    "corolla_gauge": ("The Corolla Gauge", "1.1.0", "docs/plans/2026-11-24-corolla-gauge/concept-mockup.png"),
     "dutch_cuckoo_village": ("Dutch Cuckoo Village", "1.0.0", "docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png"),
     "mirror_haze": ("Mirror and Haze", "1.1.0", "docs/plans/2026-11-24-mirror-haze/concept-mockup.png"),
-    "globe_sun_ring": ("Globe in a 24-hour Sun Ring", "1.0.0", "docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png"),
-    "lava_lamp": ("Lava lamp", "1.0.0", "docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png"),
+    "globe_sun_ring": ("Globe in a 24-hour Sun Ring", "1.1.0", "docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png"),
+    "lava_lamp": ("Lava lamp", "1.1.0", "docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png"),
     "lantern_bridge": ("Lantern Bridge", "1.0.0", "wflevels/lantern_bridge/lantern-panorama-source.png"),
 }
 

@@ -2,6 +2,7 @@
 TYPEHEADER(Anamorphic Shards Settings,AnamorphicShardsSettings)
 	@include settings.inc
 	@include clocksettings.inc
+	@include clocktime.inc
 	@include global_settings.inc
 	@include about_settings.inc
 TYPEFOOTER

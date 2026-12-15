@@ -17,6 +17,7 @@
 TYPEHEADER(Lava Lamp Settings,LavaLampSettings)
 	@include settings.inc
 	@include clocksettings.inc
+	@include clocktime.inc
 	PROPERTY_SHEET_HEADER(Lava lamp,0)
 	TYPEENTRYINT32(Lava color,,0,7,1,"Red|Orange|Yellow|Pink|Purple|Turquoise|Green|White",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Wax color while this level is loaded")
 	TYPEENTRYINT32(Water color,,0,7,4,"Clear|Yellow|Orange|Pink|Violet|Blue|Turquoise|Green",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Liquid color while this level is loaded")
