@@ -161,7 +161,7 @@ def panels():
             'stop': ('Stopping', stop(), 'Every quarter cycle one hoof has just landed and the next has not yet lifted. End each walk there and all four feet are down.'),
             'uphill': ('Uphill', uphill(), 'Tilt the body and its hips move with it. The legs stay upright; each hoof takes the ground’s height at its own spot.'),
             'gaits': ('Same legs, other gaits', M.gaits(), 'Change when each leg starts, and how long it stays down, and the same rig can pace or trot. <sup>3</sup>'),
-            'forth': ('The Forth that moves a hoof', f'<pre>{html.escape(FORTH)}</pre>', 'The level’s own script, shortened.')}
+            'forth': ('The Forth that moves a hoof', f'<pre>{html.escape(FORTH)}</pre>', 'Level script, shortened, names for numbers.')}
 
 
 def page(wide):

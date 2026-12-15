@@ -190,18 +190,19 @@ def gaits():
     return svg(330, 134, out)
 
 
+# The right hind leg's lines. The level writes numbers here: walked 690, cycle 691, reach 692 (mailboxes), right-hind-leg 183 (actor).
 FORTH = '''\\ how far through its cycle is this hoof?
-690 mg@ 0 - mg-frac 691 mg!
+walked mg@ 0 - mg-frac cycle mg!
 
 \\ on the ground: slide back under the hip
 \\ in the air: a smooth swing to the front
-691 mg@ 0.75 <
-if   0.43728159 1 691 mg@ 2.666666667 * - *
+cycle mg@ 0.75 <
+if   0.43728159 1 cycle mg@ 2.666666667 * - *
 else ( ... the swing cubic ... )
-then 692 mg!
+then reach mg!
 
 \\ turn the leg to match
-692 mg@ asin-rev negate 183 mg-wa'''
+reach mg@ asin-rev negate right-hind-leg mg-wa'''
 
 
 def qr(url):

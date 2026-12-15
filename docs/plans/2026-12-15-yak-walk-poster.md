@@ -41,7 +41,7 @@ Both follow Will's directions of 2026‑12‑15:
 | 7 Uphill | the body tilts, the legs stay upright | `yak_legs`, `grade` |
 | 8 Other gaits | pace and trot are the same legs with other start times | [University of Minnesota, pace](https://vanat.ahc.umn.edu/gaits/pace.html) and [trot](https://vanat.ahc.umn.edu/gaits/trot.html) |
 | Footer | the timing is fitted to 17 dairy cows | [Tijssen et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8294546/) |
-| 9 Forth | one leg, in the level's own script | `monastery_village.lev` |
+| 9 Forth | one leg from the level's script, with names in place of its numbers (Will, 2026‑12‑15): `walked` is mailbox 690, `cycle` 691, `reach` 692, and `right-hind-leg` is actor 183 | `monastery_village.lev` |
 | QR code | the gait study's film | [gait-study.mp4](2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4) |
 
 **What the poster must admit.** We found no study of how yaks walk, so the figures come from 17 dairy cows, and the poster says so. The level's yaks only walk: pace and trot are general knowledge, not something we animated.
@@ -92,7 +92,7 @@ Both test paintings passed that check at the first attempt, by eye. The knee of 
 
 1. `make_poster.py` in `docs/reference/yak-walk-poster/`, from `make_posters.py`: hero painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.
 2. `export_poster.py`, from the sea-star poster's: one A3 page for each layout, bottom margin at least 6 mm, clickable links and QR code.
-3. `tests/test_poster_yak_walk.py`: the printed numbers equal the walk's; the Forth matches the level line for line; every source number has a source; each PDF is one A3 page.
+3. `tests/test_poster_yak_walk.py`: the printed numbers equal the walk's; the Forth matches the level line for line once the names are turned back into numbers; every source number has a source; each PDF is one A3 page.
 4. `task poster-yak-walk` and `task test-poster-yak-walk`; the poster's README; the docs index.
 
 ## Verification
