@@ -20,7 +20,7 @@ def test_house_counts_reveal_sites_across_the_village():
     for count in range(L.HOUSES_MAX + 1):
         assert len({house[0] for house in sites[:count]}) == count
     assert [(sites[i][0], sites[j][0]) for i, j in L.LINE_HOUSES] == [
-        ('H6', 'H10'), ('H2', 'H10'), ('H11', 'H12')]
+        ('H4', 'H21'), ('H3', 'H10'), ('H5', 'H12')]
 
 
 def test_bridge_flag_strand_clears_both_portals_with_flutter_allowance():

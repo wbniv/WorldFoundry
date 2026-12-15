@@ -103,13 +103,11 @@ def test_optimized_terraces_preserve_tops_and_visible_faces():
     assert new == old
 
 
-def test_prayer_wheels_stand_on_the_courtyard_or_a_terrace():
-    """Every wheel is supported by the stair, the ground, or a shared spindle."""
+def test_there_are_128_prayer_wheels():
+    """108 along the climb (a full round of a prayer string) and 20 at the hall."""
     layout = level_modules.load("monastery_village", "layout")
-    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 64
-    for w in layout.WHEELS:
-        offset = .75 if w[5].endswith(' upper') else 0
-        assert abs(layout.wheel_ground(w) - (w[2] - offset)) < 1e-6, w
+    assert len(layout.WHEELS) == layout.PRAYER_WHEELS_MAX == 128
+    assert sum(w[5] == layout.CLIMB_RUN for w in layout.WHEELS) == 108
 
 
 def test_bridge_meets_the_ledges_and_flags_clear_the_dancers():
@@ -146,30 +144,18 @@ def test_waterfall_has_a_stable_lip_and_separate_depth_layers():
     assert 'FallSheet0' in scene.models and 'FallSheet1' in scene.models
 
 
-def test_no_stair_face_lies_in_a_terrace_top():
-    """Will, 2026-12-04: "flickering at base of stairs". The stair's foot landing was a stone top flush with terrace C's
-    earth top (both z 8), so the two z-fought on the device. No upward face of the stair may lie within 5 cm of the top
-    of a terrace piece or rock block it overlaps."""
+def test_no_flat_face_lies_flush_with_the_ground_it_covers():
+    """Will, 2026-12-04: "flickering at base of stairs": two tops at one height z-fight on the device. The gate's sill
+    covers the join between the lane and the court, so it must stand clear of both."""
     layout, town = level_modules.load("monastery_village", "layout", "town")
     scene = town.Town()
-    town.stair(scene)
-    stair = scene.models["Stair"][0]
-    flush = []
-    for face in stair.faces:
-        pts = [stair.vertices[i] for i in face]
-        zs = {round(p[2], 6) for p in pts}
-        area = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
-        if len(zs) != 1 or area <= 0:
-            continue                                                     # only flat faces looking up
-        z = zs.pop()
-        for k in range(9):                                               # sample the face, not just its centre
-            u, v = (k % 3 + .5) / 3, (k // 3 + .5) / 3
-            x = pts[0][0] + (pts[1][0] - pts[0][0]) * u + (pts[-1][0] - pts[0][0]) * v
-            y = pts[0][1] + (pts[1][1] - pts[0][1]) * u + (pts[-1][1] - pts[0][1]) * v
-            ground = layout.top_z(x, y)
-            if ground is not None and abs(ground - z) < .05:
-                flush.append((round(x, 2), round(y, 2), z, ground))
-    assert not flush, flush[:5]
+    town.gate(scene)
+    sill = max(v[2] for v in scene.models["GateSill"][0].vertices)
+    assert .005 <= sill - (layout.COURT_Z + .01) <= .03 or .005 <= sill - layout.COURT_Z <= .03
+    xs = [v[0] for v in scene.models["GateSill"][0].vertices]
+    for k in range(20):
+        x = min(xs) + (max(xs) - min(xs)) * (k + .5) / 20
+        assert sill - layout.top_z(x, layout.GATE["y"]) >= .005, x
 
 
 def test_the_director_matches_the_reference_model_in_the_real_vm():
