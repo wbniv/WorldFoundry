@@ -206,6 +206,8 @@ def colour_expr(kind: str, day, lit, arg: float) -> str:
             out.append(f"{get(HOR[ch])} dup {get(ZEN[ch])} swap - {n(arg)} * +")
         elif kind == "cloud":
             out.append(f"{n(day[ch])} {get(K[ch])} * dup {get(HOR[ch])} swap - .35 * +")
+        elif kind == "haze":
+            out.append(f"{n(day[ch])} {get(K[ch])} * dup {get(HOR[ch])} swap - {n(arg)} * +")
         elif kind == "glint":
             out.append(f"{get(HOR[ch])} .8 * .25 + dup {n(tl.MOON_GLINT[ch])} swap - {get('lit')} * +")
         elif kind == "sun":
@@ -568,7 +570,7 @@ def moon_words(ix: Dict[str, int]) -> List[str]:
            '    866 th@ 869 th! MOON_NEXT moon@ 867 th! 1 868 th!',
            '  then',
            f"  {get('mon')} if 60 120 {get('mf')} * - else {n(tl.PARK[0])} then 870 th!",
-           f"  {get('mon')} if {get('mf')} .5 * sin-rev 30 * 4 + else {n(tl.PARK[2])} then 871 th!",
+           f"  {get('mon')} if {get('mf')} .5 * sin-rev {n(tl.MOON_ARC)} * 4 + else {n(tl.PARK[2])} then 871 th!",
            f'  870 th@ {start} MOON_NEXT moon@ + th-x 871 th@ {start} MOON_NEXT moon@ + th-z',
            f'  866 th@ th-opt-moon_glow th@ 0 = & if 1 else 0 then {tl.VIS["moon_glow"]} th!']
     for ring in range(8):

@@ -274,6 +274,7 @@ HAND_LEN = {"hand_h": 2.0, "hand_m": 2.95, "hand_s": 3.2}
 HAND_Y = {"hand_h": DIAL[1] - 0.10, "hand_m": DIAL[1] - 0.16, "hand_s": DIAL[1] - 0.22}
 SKY_Y = 118.0
 SUN_Y = 112.0                                       # the sun and moon discs: in front of the sky, behind the far bank
+MOON_ARC = 50.0                                     # how high the moon's arc rises: over the towers and the clock tower, which hid it half the night at 30
 CLOUD_Y = 106.0
 CLOUDS = [(30.0 + 7 * i, 86400.0 / (72 + 12 * i), 0.19 * i, 14.0 + 3 * i) for i in range(6)]   # (z, period, phase, half-length)
 CLOUD_SPAN = 230.0
@@ -406,6 +407,8 @@ def colour_of(kind: str, day_rgb, lit_rgb, pal, arg: float = 0.0):
         return mix(far, near, arg)
     if kind == "cloud":
         return mix(mul(day_rgb, k), hor, 0.35)
+    if kind == "haze":                      # the far shore: a colour `arg` of the way to the horizon's, so distance takes the sky's light
+        return mix(mul(day_rgb, k), hor, arg)
     if kind == "glint":
         return mix(tuple(0.25 + 0.8 * h for h in hor), MOON_GLINT, lit)
     if kind == "sun":
@@ -479,7 +482,7 @@ def scene(day: int, sod: float, options: Dict[str, int] | None = None, display: 
     # the moon: a disc on an arc across the night, right to left; no claim about its phase or place
     f = moon_phase(s.ha)
     moon_on = 0.0 < f < 1.0 and s.alt_deg < -4.0
-    moon_pose = Pose(60.0 - 120.0 * f, SUN_Y, 4.0 + 30.0 * sin_rev(0.5 * f)) if moon_on else Pose(*PARK)
+    moon_pose = Pose(60.0 - 120.0 * f, SUN_Y, 4.0 + MOON_ARC * sin_rev(0.5 * f)) if moon_on else Pose(*PARK)
     for i in range(lunar.MOON_PHASE_COUNT):
         P[f"moon_{i:02}"] = moon_pose
     for i in range(8):
