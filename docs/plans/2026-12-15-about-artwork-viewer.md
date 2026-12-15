@@ -23,6 +23,8 @@ The current About control is rendered separately by `wfsource/source/game/runtim
 - [x] Check an artwork source with a non-16:9 aspect ratio on cast1: Tide Harbour's 1440 × 900 [original](../diagnostics/about-tide-original-art-cast1-2026-12-15/input-frame-007.png) fits with side margins, without cropping (J‑aff8c86553ac; cleanup completed).
 - [ ] Exercise the viewer on a Metal device.
 
+The Metal bitmap pass temporarily disables indexed-palette mode for artwork and glyphs, then restores the scene's mode; this prevents an indexed level from interpreting RGB artwork as palette indices. The shader regression checks pass, but do not replace a Metal device capture.
+
 ## Status
 
 The level exporter now stores the 256 × 144 thumbnail and original RGB artwork together in an `ABUT` version 2 payload. The viewer uploads the original as a texture and draws it at the largest size that fits the screen. All 19 rebuilt clock levels have been checked against their source image dimensions and pixels. The TV and touch form share viewer state; the thumbnail remains in the About row. The Clocks APK passed its bundle and ABI checks.

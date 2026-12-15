@@ -617,9 +617,9 @@ public:
     {
         if(!texture||count<=0||width<=0||height<=0)return;Flush();
         float projection[16],modelview[16];std::memcpy(projection,_proj,sizeof(_proj));std::memcpy(modelview,_mv,sizeof(_mv));
-        const bool lighting=_lightingEnabled,fog=_fogEnabled,overlay=_overlay,palette=_paletteEnabled;
+        const bool lighting=_lightingEnabled,fog=_fogEnabled,overlay=_overlay,palette=_paletteEnabled,indexedPalette=_indexedPaletteEnabled;
         const float opacity=_opacity;Mat4Identity(_proj);Mat4Identity(_mv);_mvpDirty=true;
-        _lightingEnabled=_fogEnabled=_paletteEnabled=false;_overlay=!testDepth;_bitmapPass=true;_bitmapImage=image;_bitmapHandle=texture;
+        _lightingEnabled=_fogEnabled=_paletteEnabled=_indexedPaletteEnabled=false;_overlay=!testDepth;_bitmapPass=true;_bitmapImage=image;_bitmapHandle=texture;
         for(int i=0;i<count;++i){const auto& q=quads[i];_opacity=float(q.rgba&255)/255;
             float r=float(q.rgba>>24)/255,g=float((q.rgba>>16)&255)/255,b=float((q.rgba>>8)&255)/255;
             float left=2*(q.x0+anchorX)/width-1,right=2*(q.x1+anchorX)/width-1,top=1-2*(q.y0+anchorY)/height,bottom=1-2*(q.y1+anchorY)/height;
@@ -628,7 +628,7 @@ public:
             if(i%256==255)Flush();
         }
         Flush();_bitmapPass=false;_bitmapImage=false;_bitmapHandle=NULL;std::memcpy(_proj,projection,sizeof(_proj));std::memcpy(_mv,modelview,sizeof(_mv));
-        _mvpDirty=true;_lightingEnabled=lighting;_fogEnabled=fog;_overlay=overlay;_paletteEnabled=palette;_opacity=opacity;
+        _mvpDirty=true;_lightingEnabled=lighting;_fogEnabled=fog;_overlay=overlay;_paletteEnabled=palette;_indexedPaletteEnabled=indexedPalette;_opacity=opacity;
     }
 
     void EndFrame() override
