@@ -148,6 +148,7 @@ exit 0
 # test says the path works; everything else is a no-op that succeeds.
 OSASCRIPT = r'''#!/bin/bash
 all="$*"
+case "$all" in *'"System Events"'*) [ "$STUB_EVENTS" = works ] || exit 124 ;; esac   # timed out on a consent dialog
 case "$all" in
   *"UI elements enabled"*) echo true ;;
   *'keystroke "q" using command down'*) [ "$STUB_CMDQ" = works ] && kill -USR1 "$(cat "$CM_BUILD_DIR/game.pid")" ;;
@@ -169,6 +170,7 @@ case "$1" in
           echo "probe: main display mode 1920x1080 points, 1920x1080 pixels, refresh 60.0"
           echo "probe: NSScreen[0] frame=0,0 1920x1080 backingScaleFactor=1.0" ;;
   windows) echo "probe: window layer=0 onscreen=true bounds=$STUB_WIN" ;;
+  key) [ "${4:-}" = cmd ] && [ "$STUB_EVENTS" != works ] && kill -USR1 "$2" ;;
   axclose|axbutton) exit 1 ;;
 esac
 exit 0
@@ -183,7 +185,7 @@ def _exe(path, body):
 
 
 def _run(tmp_path, strict='', cmdq='works', red='works', win='0,0 1920x1080', keys='works',
-         finder='works', launch='works'):
+         finder='works', launch='works', events='works', args=()):
     build = tmp_path / 'build'
     (build / 'wfsource' / 'source' / 'game').mkdir(parents=True)
     (build / 'engine/wf_game.app/Contents/MacOS').mkdir(parents=True)
@@ -202,8 +204,8 @@ def _run(tmp_path, strict='', cmdq='works', red='works', win='0,0 1920x1080', ke
     _exe(stubs / 'sudo', '#!/bin/bash\nexit 1\n')  # no sudo: TCC grants are skipped
     env = dict(os.environ, CM_BUILD_DIR=str(build), CLOSE_PATHS_STRICT=strict,
                PATH=f'{stubs}:{os.environ["PATH"]}', STUB_CMDQ=cmdq, STUB_RED=red, STUB_WIN=win,
-               STUB_KEYS=keys, STUB_FINDER=finder, STUB_LAUNCH=launch)
-    p = subprocess.run(['bash', os.path.join(REPO, SCRIPT)], cwd=build, env=env,
+               STUB_KEYS=keys, STUB_FINDER=finder, STUB_LAUNCH=launch, STUB_EVENTS=events)
+    p = subprocess.run(['bash', os.path.join(REPO, SCRIPT), *args], cwd=build, env=env,
                        capture_output=True, text=True, timeout=240)
     return p
 
@@ -279,3 +281,19 @@ def test_macos_info_plist_uses_cmake_variables_only():
     body = open(os.path.join(REPO, 'macos', 'Info.plist')).read()
     assert '$(' not in body
     assert '<string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>' in body
+
+
+def test_cmd_q_still_works_when_system_events_is_blocked(tmp_path):
+    # macOS 27 (Codemagic build 56): every System Events call hangs on a consent dialog.
+    p = _run(tmp_path, strict='cmdq bundle', events='blocked')
+    assert p.returncode == 0, p.stdout[-3000:]
+    assert re.search(r'^MACOS CMD-Q: OK \(via cgevent-pid', p.stdout, re.M)
+    assert re.search(r'^MACOS BUNDLE LAUNCH: OK .*quit by ⌘Q via cgevent-pid', p.stdout, re.M)
+    # One hang is enough to learn that: each costs 20 s of Mac time.
+    assert p.stdout.count('osascript rc=124') == 1
+
+
+def test_grant_only_stops_before_the_runs(tmp_path):
+    p = _run(tmp_path, args=('--grant-only',))
+    assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+    assert 'TCC grants' in p.stdout and 'run A' not in p.stdout
