@@ -3,7 +3,6 @@
 ## Open
 
 - [verify T4] **Cloudgate Gompa layout 3: the village is the climb.** Will 2026‑12‑15: no terrace rows or stair; 24 houses, the byre and 108 prayer wheels on one 129 m inclined lane that enters the court square on through a roofed gate on its west side. Placement plan with live wireframe and 15 passing layout checks; built in the level 2026‑12‑15. Will passed the camera and Time of day on cast1. Open: step 7, frame rate. At night it holds 30 fps on screen (29.84; 26–28 in the busiest stretch), the same as older layouts. The 12 fps of 2026‑12‑15 was dusk (counter 8–9); next, measure at a real dusk (forcing Dusk in a test launch did not work). [Plan](docs/plans/2026-12-15-gompa-village-climb.md)
-- [T3] **How a yak walks: A3 poster about animating four-footed animals.** Will 2026‑12‑15, with Codex for the artwork. Landscape and portrait mockups with a Muybridge film strip; build the PDF after Will approves. [Plan](docs/plans/2026-12-15-yak-walk-poster.md).
 
 - [verify T4] **Advent 24 Buildings: add stars and a moon at night.** Will chose a sky whose colour changes with the time of day, with stars and a moon showing the actual current lunar phase at night (2026‑12‑13). The sky already changes colour in Follow the clock; Dusk stays the default. Built and checked on the desktop engine 2026‑12‑16 (35,114 triangles; moon phase within 2° of the US Naval Observatory, 2026 to 2050). On cast1 it holds 30 fps with every sky feature on or off (one run, camera still, no snow). Remaining: more independent twinkling (32 star groups, started), the star settings Will asks for, and his look at the stars and the moon on the TV. See the [night-sky plan](docs/plans/2026-12-13-advent-night-sky.md) and [AM/PM cue audit](docs/investigations/2026-12-13-am-pm-cue-audit.md). <!-- agent:a5ffb58f621db5468 -->
 - [T4] **Advent 24 Buildings: candle timing choices.** Will chose Off / On / Night, December-only; Night is 18:00–06:00 local time, and candles are independent of Window lights (2026‑12‑13). Keep On as the default and preserve the forest and flicker controls. Implement and verify as in the [candle plan](docs/plans/2026-12-04-advent-candles-and-time-of-day.md#planned-candle-choices-will-20261213).
@@ -306,6 +305,7 @@
 
 ## Done
 
+- ✅ 2026-12-16 — [yak-walk-poster] A3 landscape poster built and verified; Forth read from the level. See [plan](docs/plans/2026-12-15-yak-walk-poster.md).
 - ✅ 2026-12-15 — [gompa-yak-walk] Planted hooves stay put on return trips and bends; Will passed it on cast1. See [plan](docs/plans/2026-12-15-yak-walk-on-the-climb.md).
 - ✅ 2026‑12‑15 — [yule-roman-dial] Will reads the time and the Roman numerals on cast1 from his seat. See [evidence](docs/diagnostics/yule-roman-i-xii-2026-12-14/README.md).
 - ✅ 2026‑12‑15 — [tide-far-shore] Tide Harbour's temples and skyline rebuilt to the concept artwork; cast1 medians 43.9 FPS day, 41.4 night. See [plan](docs/plans/2026-12-15-tide-harbour-scenery-fidelity.md).

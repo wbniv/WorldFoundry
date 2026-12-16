@@ -2057,6 +2057,28 @@ tasks:
     cmds:
       - scripts/in-linux-container.sh python3 -m pytest tests/test_poster_sea_stars.py -v
 
+  poster-yak-walk:
+    desc: "How a yak walks, A3 landscape poster (docs/plans/2026-12-15-yak-walk-poster.md): the reviewed layout, painting at full size, Forth read from the shipped monastery_village.lev -> docs/reference/yak-walk-poster/{poster.html,yak-walk-a3-landscape.pdf,poster.png,layout-review.json}; fails if the PDF is not one A3 landscape page or ink is within 6 mm of the bottom. Needs google-chrome or chromium, pdfinfo and pdftoppm"
+    cmds:
+      - python3 docs/reference/yak-walk-poster/make_poster.py
+    sources:
+      - docs/reference/yak-walk-poster/make_poster.py
+      - docs/plans/2026-12-15-yak-walk-poster/make_posters.py
+      - docs/plans/2026-12-15-yak-walk-poster/make_mockup.py
+      - docs/reference/yak-walk-poster/art/*.png
+      - wflevels/monastery_village/monastery_village.lev
+      - wflevels/monastery_village/timeline.py
+    generates:
+      - docs/reference/yak-walk-poster/poster.html
+      - docs/reference/yak-walk-poster/yak-walk-a3-landscape.pdf
+      - docs/reference/yak-walk-poster/poster.png
+      - docs/reference/yak-walk-poster/layout-review.json
+
+  test-poster-yak-walk:
+    desc: "Regression guard for the yak-walk poster: one A3 landscape page with a bottom margin and live links, the printed numbers are the level's walk, the Forth is the shipped level's once names go back to numbers, every source mark has a source"
+    cmds:
+      - scripts/in-linux-container.sh python3 -m pytest tests/test_poster_yak_walk.py -v
+
   poster-lava-lamp:
     desc: "Lava lamp A3 poster (docs/plans/2026-11-26-lava-lamp.md, Phase P): research-checked claims, the Cycles hero, six patents with QR codes, the level's Forth -> docs/reference/lava-lamp-poster/{poster.html,poster.png,layout-review.json} and the PDF. A marked review draft until docs/reference/lava-lamp-research.md records Will's approval. Needs Python Playwright with Chromium and pdftoppm"
     cmds:

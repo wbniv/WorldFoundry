@@ -190,19 +190,51 @@ def gaits():
     return svg(330, 134, out)
 
 
-# From the level's `leg` routine (timeline.leg_routine). The names stand for its numbered mailboxes, which are scratch cells:
-# walked rlwalked, stride rlstride, lag rllag, steps rlp, step rln, spot rlu, back rlf; right-hind-leg is the actor.
-FORTH = '''\\ which step is this leg on?
-walked mg@ stride mg@ / lag mg@ - steps mg!
-steps mg@ floor step mg!
+# The level's shared `leg` word, read out of the shipped .lev, with names in place of its numbers. The cells are scratch
+# mailboxes the word sets (timeline.leg_routine: rlwalked, rlstride, rllag, rlp, rln, rlu, rlf); the actor is the first
+# leg the word leans, a caravan yak's left hind.
+LEV = HERE.parents[2] / 'wflevels/monastery_village/monastery_village.lev'
+CELLS = {'rlwalked': 'walked', 'rlstride': 'stride', 'rllag': 'lag', 'rlp': 'steps', 'rln': 'step', 'rlu': 'spot', 'rlf': 'back'}
+LEGS = {'FL': 'left-fore-leg', 'FR': 'right-fore-leg', 'RL': 'left-hind-leg', 'RR': 'right-hind-leg'}
 
-\\ its hoof's one spot on the path for that step
-step mg@ lag mg@ + 0.375 + stride mg@ * spot mg!
 
-\\ ( ... in the air: glide on to the next spot ... )
+def level_script():
+    """The director's Forth and the actors' runtime numbers (generate.py: scene order, counted from 1), from the .lev."""
+    import re
+    s = LEV.read_text()
+    i = s.index('"\\\\ Cloudgate Gompa director')
+    raw = s[i + 1:s.index('" }', i)]
+    script = re.sub(r'\\(.)', lambda m: '\n' if m.group(1) == 'n' else m.group(1), raw)
+    actors = {n: k for k, n in enumerate(re.findall(r"^\t\{ 'OBJ' \n\t\t\{ 'NAME' \"([^\"]+)\"", s, re.M), 1)}
+    return script, actors
 
-\\ lean the leg from its hip to the hoof
-back mg@ asin-rev right-hind-leg mg-wa'''
+
+def cell_names():
+    """Mailbox number -> poster name, for the leg word's cells."""
+    P = TL.PROGRAM
+    return {P.cell0 + P.names.index(k): v for k, v in CELLS.items()}
+
+
+def forth():
+    """Four lines of the shipped leg word, verbatim but for names, under the poster's comments."""
+    import re
+    script, actors = level_script()
+    cell = cell_names()
+    num = {v: k for k, v in cell.items()}
+    word = script[script.index(': mg-rleg-0'):]
+    lines = [x.strip() for x in word[:word.index('\n ;')].split('\n')[1:]]
+    sets = lambda name: next(x for x in lines if x.endswith(f' {num[name]} mg!'))        # the line that sets that cell
+    m = re.search(rf'^  ({num["back"]} mg@ asin-rev (\d+) mg-wa)$', script, re.M)      # the first leg the word leans
+    leg = next(n for n, k in actors.items() if k == int(m.group(2)))
+    name = lambda line: re.sub(r'\b(\d+)(?= mg[@!])', lambda g: cell.get(int(g.group(1)), g.group(1)), line)
+    lean = name(m.group(1)).replace(f' {m.group(2)} mg-wa', f' {LEGS[leg[-2:]]} mg-wa')
+    return ('\\ which step is this leg on?\n' + name(sets('steps')) + '\n' + name(sets('step')) + '\n\n'
+            '\\ its hoof\'s one spot on the path for that step\n' + name(sets('spot')) + '\n\n'
+            '\\ ( ... in the air: glide on to the next spot ... )\n\n'
+            '\\ lean the leg from its hip to the hoof\n' + lean)
+
+
+FORTH = forth()
 
 
 def qr(url):
@@ -213,15 +245,17 @@ def qr(url):
     return 'data:image/svg+xml;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
-def hero(style):
+def hero(style, full=False):
+    """The painting on a flat paper colour: small and quantized for the mockups, full size for print."""
     from PIL import Image
     im = Image.open(ART / f'art/hero-{style}.png').convert('RGB')
-    im.thumbnail((860, 574))
+    if not full:
+        im.thumbnail((860, 574))
     paper = im.getpixel((6, 6))
     px = [paper if max(abs(a - b) for a, b in zip(p, paper)) < 26 else p for p in zip(*[iter(im.tobytes())] * 3)]
     im.frombytes(bytes(v for p in px for v in p))                # a flat background: a small palette would speckle the paper
     b = io.BytesIO()
-    im.quantize(112, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.FLOYDSTEINBERG).save(b, 'PNG', optimize=True)
+    (im if full else im.quantize(112, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.FLOYDSTEINBERG)).save(b, 'PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode(), '#%02x%02x%02x' % paper
 
 

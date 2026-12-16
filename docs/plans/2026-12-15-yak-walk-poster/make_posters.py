@@ -188,8 +188,8 @@ def panels():
             'forth': ('The Forth that moves a hoof', f'<pre>{html.escape(FORTH)}</pre>', 'Level script, shortened, names for numbers.')}
 
 
-def page(wide):
-    img, bg = M.hero('thangka')
+def page(wide, full=False):
+    img, bg = M.hero('thangka', full)
     P = panels()
     P['during'] = ('During each step', during() if wide else during(42, 70), DURING)
     show = lambda n, key: M.panel(n, *P[key])
