@@ -308,7 +308,34 @@ stateDiagram-v2
     The sky's horizon now follows the camera's eye (D2): Gompa and Lantern Bridge show more of their mountains, Iceland's day shows its mountain band rather than the clouds above it, Dutch's tree line sits lower. The world is unchanged; Gompa's 18:40 pair is a slightly different moment of its camera route (frame timing is not locked to the frozen clock). Gompa at Dusk, desktop, after step 4 (no backdrop flag): upload bytes 0.585 MB a frame (1.93 MB before, Day 0.585), three matte draws. **PASS**.
 
 7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
+
+    ```
+    Dusk J-4a5f90c707fa installed 57e93bd34d86  fps 21.74 19.99 20.97
+    Day  J-bee812a839d0 installed 2759d7b6dad7  fps 29.92 29.41 28.68
+    ```
+
+    | Gompa on cast1 | Job | fps, each launch | CPU ms a frame | render ms | uploads a frame |
+    |---|---|---|---:|---:|---:|
+    | Dusk, before any fix | J‑caccd70340f0 | 11.15 | 82.7 | 77.0 | 1.928 MB |
+    | Dusk, backdrop flag | J‑a662ed2dcd23 | 19.66, 20.27, 19.99 | 43.7–45.6 | 39.2–41.6 | 1.928 MB |
+    | **Dusk, Mesh mattes** | J‑4a5f90c707fa | 21.74, 19.99, 20.97 | 28.0–29.4 | 23.0–24.2 | 0.585 MB |
+    | Dusk, sky layers opaque (the bound, test only) | J‑44b8be1f77d1 | 26.16, 28.89, 27.65 | 28.3–31.8 | 23.3–26.9 | 0.585 MB |
+    | Day, before | J‑da2c486bde21 | 29.18 | 26.9 | 22.4 | 0.583 MB |
+    | **Day, Mesh mattes** | J‑bee812a839d0 | 29.92, 29.41, 28.68 | 23.1–28.5 | 19.3–22.6 | 0.583 MB |
+
+    **PASS on the criterion:** Dusk uploads are within 1 % of Day's. **The frame rate did not follow:** Dusk's median is 20.97 fps against the 27.65 bound, though its CPU time is now Day's. What is left is on the GPU, in the two part‑transparent layers over the opaque one. Likely cause, **not tested**: the matte pass draws all three layers over the whole screen before the world, so the GPU also blends them where the mountain and houses then cover them; the backdrop queue and the opaque test drew with the depth test on.
+
+    The probe is the Clocks app `d5eac20ea` with this branch's engine library and a one‑level pack of Gompa, its Time of day default set to Dusk or Day. `wf.log` on the device keeps every earlier session, so the figures above read only the last session of each run's log.
+
+    Building the probe found two faults of step 3, both fixed: the engine did not compile for Android (`257ba0f8a`), and the four rebuilt sky levels had lost the screensaver rotation timer (`9e7e94365`).
 8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
+
+    ```
+    J-73e746afbe24 install: installed_sha256 8234a77650df6616c1bced53c4dfcb79be088cf75069df8b0f10f911a2d46c7b
+    J-e073e04ab5f4 setting: value iceland_cuckoo_village, previous_value iceland_cuckoo_village
+    ```
+
+    **PASS.**
 9. **Baseline sky.** Desktop captures of Baseline at 06:00, 12:00, 18:00 and 00:00 with Local, and at 12:00 with each override: the sky matches the setting; the Baseline contract and settings tests (`task` baseline checks) pass; the docs of step 7 describe it.
 
     ```
