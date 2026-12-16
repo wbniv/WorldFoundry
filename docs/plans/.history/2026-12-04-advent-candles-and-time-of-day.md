@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f67dee6bb) | Advent: the forest's flames are a deeper amber |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1c5263e92) | Advent: every-tree forest flames measured on cast1 at a locked 30 fps |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/2ef1f0051) | Advent: Candles on every forest tree, two flame-only candles on each of the 280 firs |
@@ -12,6 +13,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8bd5d24ec) | Plan: Advent candles with flickering flames, and Candles, Flicker and Time of day settings |
 
 <!--history-meta v1
+fdf4f0e97	author	Will Norris
+fdf4f0e97	added	6
+fdf4f0e97	deleted	0
+fdf4f0e97	files	1
 f67dee6bb	author	Will Norris
 f67dee6bb	added	2
 f67dee6bb	deleted	0

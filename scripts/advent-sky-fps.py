@@ -3,6 +3,8 @@
 
   --set sky (the default)        each sky setting off and on again
   --set stars                    240 stars, 240 large ones, Sparkle, no stars at all, and snow with the moving camera, each against the defaults
+  --set candles                  Candles Off and Night (lit from 18:00 to 06:00 by the device's own clock, so the hour of the run decides what Night shows), Window lights
+                                 off (the candles stay), and the forest and flicker checkboxes off (docs/plans/2026-12-04-advent-candles-and-time-of-day.md)
 
   recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
                                  the Level Settings form, then change one thing and put it back, with a window of steady frames each time
@@ -55,7 +57,10 @@ OFF = (('Stars', ['Stars']), ('Stars twinkle', ['Stars twinkle']), ('Moon', ['Mo
 MORE = ('Star count', 'DPAD_RIGHT', 16)                                          # from 80 to 240, ten a press
 CASES = {'sky': [(f'{label} off', [(f, 'DPAD_LEFT', 1) for f in fields]) for label, fields in OFF],
          'stars': [('240 stars', [MORE]), ('240 large stars', [MORE, ('Star size', 'DPAD_RIGHT', 1)]), ('Sparkle', [('Twinkle style', 'DPAD_RIGHT', 1)]),
-                   ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])]}
+                   ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])],
+         'candles': [('Candles Off', [('Candles', 'DPAD_LEFT', 1)]), ('Candles Night', [('Candles', 'DPAD_RIGHT', 1)]), ('Window lights off', [('Window lights', 'DPAD_LEFT', 1)]),
+                     ('Forest candles off', [('Forest candles', 'DPAD_LEFT', 1)]), ('Every forest tree off', [('Candles on every forest tree', 'DPAD_LEFT', 1)]),
+                     ('Flicker off', [('Flicker', 'DPAD_LEFT', 1)])]}
 BACK = {'DPAD_LEFT': 'DPAD_RIGHT', 'DPAD_RIGHT': 'DPAD_LEFT'}
 
 

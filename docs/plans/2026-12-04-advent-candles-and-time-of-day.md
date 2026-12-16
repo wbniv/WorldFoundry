@@ -72,7 +72,27 @@ Not taken from the village: **Houses** and **Trees** (Advent has 24 doors and a 
 
 Change **Candles** from a checkbox to **Off / On / Night**, with **On** as the default to preserve the existing default. Candles remain December-only in all modes: Off never lights them; On lights them throughout the day in December; Night lights them in December from 18:00 inclusive to 06:00 exclusive, using the local wall clock. They no longer depend on **Window lights**. Forest candles, Candles on every forest tree and Flicker retain their separate controls and dependencies on Candles and Forest; the finale tree still depends on its calendar day. The Night choice follows the real clock independently of the visual Time of day setting.
 
-Implemented in the level setting and generated schema, director and reference model, and rebuilt in the normal level assets. Real-VM tests exercise all three modes, December boundaries, 05:59/06:00 and 17:59/18:00, Window lights on and off, forest controls and flicker, and clock jumps in one running director. Device verification remains; compare performance with live settings at a fixed camera and recorded FPS windows.
+Implemented in the level setting and generated schema, director and reference model, and rebuilt in the normal level assets. Real-VM tests exercise all three modes, December boundaries, 05:59/06:00 and 17:59/18:00, Window lights on and off, forest controls and flicker, and clock jumps in one running director. **Checked 2026‑12‑16 on the desktop engine instead of cast1** (Will: "you can check on desktop instead of cast1 [...] that's probably better"): the choices changed through the form's Lights page with the remote's keys, and Night run across 18:00 and 06:00 on the desktop level's own clock (`WF_WALL_CLOCK`; no device's clock is touched).
+
+```text
+$ scripts/in-linux-container.sh xvfb-run -a python3 scripts/check-advent-24-buildings.py --out /build/advent-stars --size 960x540 --candles-live
+  ok   candles, the defaults at 12:00: (candles, forest, forest candles, every forest tree): (1, 1, 1, 1) (want (1, 1, 1, 1))
+  ok   candles, Candles Off at 12:00: (0, 1, 0, 0) (want (0, 1, 0, 0))
+  ok   candles, Candles Night at 12:00: (0, 1, 0, 0) (want (0, 1, 0, 0))
+  ok   candles, Window lights off at 12:00: (1, 1, 1, 1) (want (1, 1, 1, 1))
+  ok   candles, Forest candles off at 12:00: (1, 1, 0, 1) (want (1, 1, 0, 1))
+  ok   candles, Every forest tree off at 12:00: (1, 1, 1, 0) (want (1, 1, 1, 0))
+  ok   candles, Flicker off at 12:00: (1, 1, 1, 1) (want (1, 1, 1, 1))
+  ok   candles, Night at 17:59:30: (lit, still before 18:00): (0, True) (want (0, True))
+  ok   candles, Night changes at 18:00 and not before (seen 0.03 s after): True (want True)
+  ok   candles, Night at 05:59:30: (lit, still before 06:00): (1, True) (want (1, True))
+  ok   candles, Night changes at 06:00 and not before (seen 0.04 s after): True (want True)
+PASS
+```
+
+**PASS** (each change was also undone and read back; those lines are left out here). [The choices side by side](../diagnostics/2026-12-16-advent-candles/candles.png).
+
+**Not measured: the frame rate of each choice on cast1.** The default lights every candle except the finale tree's (from 24 December) and held 30.0 fps there on 2026‑12‑16 (the star settings' run, in the [night sky plan](2026-12-13-advent-night-sky.md)); every other choice draws less. `advent-sky-fps.py --set candles` prints the recipe if it is ever wanted.
 
 **What the village did.** A day, a warm and a night sky layer blended by the engine's per-material opacity, and scripted light colour from the local clock, both merged on this branch; windows and flames are self-lit, so they stay readable. The transitions are 05:30 to 06:30 and 17:30 to 18:30.
 
