@@ -3,8 +3,8 @@
 
   --set sky (the default)        each sky setting off and on again
   --set stars                    240 stars, 240 large ones, Sparkle, no stars at all, and snow with the moving camera, each against the defaults
-  --set candles                  Candles Off and Night (lit from 18:00 to 06:00 by the device's own clock, so the hour of the run decides what Night shows), Window lights
-                                 off (the candles stay), and the forest and flicker checkboxes off (docs/plans/2026-12-04-advent-candles-and-time-of-day.md)
+  --set candles                  Candles Off and Night (lit: the score sets Time of day to Night, which the candles follow), Window lights off (the candles
+                                 stay), and the forest and flicker checkboxes off (docs/plans/2026-12-04-advent-candles-and-time-of-day.md)
 
   recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
                                  the Level Settings form, then change one thing and put it back, with a window of steady frames each time

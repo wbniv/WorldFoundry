@@ -436,14 +436,17 @@ def detail_lod_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
 
 
 def candle_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
-    """Candles are off, on in December, or on during December nights; the finale tree's candles also need its day. Each flame class
+    """Candles are off, on in December, or (Night) on in December while the scene is dark, as the Time of day setting has it: at Dusk and Night, not
+    by Day, and from 18:00 to 06:00 with Follow the clock (timeline.candles_dark). The finale tree's candles also need its day. Each flame class
     shows pose 1 while sin(2 pi (2.3 t + p)) + sin(2 pi (3.7 t + 2 p)) > 0 and pose 2 otherwise (Flicker off holds pose 1)."""
     settings = ix['AdventSettings']
 
     def get(name: str) -> str:
         return f"{settings} {fields[name]} property@ if else drop 1 then"
 
-    steps = [f"{get(CANDLES_FIELD)} dup 1 = swap 2 = {C_SOD} av@ 21600 < {C_SOD} av@ 64800 >= | & | {C_N} av@ 0 > & if 1 else 0 then {L.C_CAND} av!",
+    time_of_day = f"{settings} {fields[TIME_FIELD]} property@ if else drop {L.TOD_DUSK} then"
+    dark = f"{time_of_day} dup {L.TOD_CLOCK} = if drop {C_SOD} av@ 21600 < {C_SOD} av@ 64800 >= | if 1 else 0 then else {L.TOD_DAY} = if 0 else 1 then then"
+    steps = [f"{get(CANDLES_FIELD)} dup 1 = if drop 1 else 2 = if {dark} else 0 then then {C_N} av@ 0 > if 1 else 0 then * {L.C_CAND} av!",
              f"{get(FLICKER_FIELD)} {L.C_FLK} av!",
              f"{C_MS} av@ 60 av-mod {L.C_FT} av!"]
     steps.insert(2, f"{L.C_CAND} av@ {get(FOREST_FIELD)} * {get(FOREST_CANDLES_FIELD)} * {L.C_FOR} av!")

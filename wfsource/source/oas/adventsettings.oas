@@ -26,7 +26,7 @@ TYPEHEADER(Advent Settings,AdventSettings)
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Lights,0)
     TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light windows after a reveal")
-    TYPEENTRYINT32(Candles,,0,2,1,"Off|On|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Candles in December: always on, off, or on from 18:00 to 06:00")
+    TYPEENTRYINT32(Candles,,0,2,1,"Off|On|Night",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Candles in December; Night lights them at dusk and night but not by day")
     TYPEENTRYINT32(Forest candles,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A few candles on the forest trees on the back shelf: 3 each on 24 trees (needs Forest and Candles)")
     TYPEENTRYINT32(Candles on every forest tree,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"A small flickering flame, two on every forest tree (needs Forest and Candles; costs frames)")
     TYPEENTRYINT32(Flicker,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"The candle flames flicker; off holds them still")

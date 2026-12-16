@@ -318,12 +318,12 @@ def change_settings(r, recipe, changes):
 
 
 def candles_live_run(args, fails):
-    """The candle settings through the form's pages, on 16 December: each choice and checkbox from the director's own cells, then Night across 18:00
-    and across 06:00 on the desktop level's own clock (WF_WALL_CLOCK: no device's or computer's clock is touched).
+    """The candle settings through the form's pages, on 16 December: each choice and checkbox from the director's own cells, then Night against each
+    Time of day, and, with Follow the clock, across 18:00 and 06:00 on the desktop level's own clock (WF_WALL_CLOCK: no device's or computer's clock is touched).
     docs/plans/2026-12-04-advent-candles-and-time-of-day.md, Planned candle choices."""
     recipe = sky_recipe()
     cells = lambda r: tuple(int(r.value(c)) for c in (L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FOREST_CANDLES, L.VIS_MANY_CANDLES))
-    want = {'Candles Off': (0, 1, 0, 0), 'Candles Night': (0, 1, 0, 0), 'Window lights off': (1, 1, 1, 1), 'Forest candles off': (1, 1, 0, 1),
+    want = {'Candles Off': (0, 1, 0, 0), 'Candles Night': (1, 1, 1, 1), 'Window lights off': (1, 1, 1, 1), 'Forest candles off': (1, 1, 0, 1),
             'Every forest tree off': (1, 1, 1, 0), 'Flicker off': (1, 1, 1, 1)}
     r = Run('app', '2026-12-16T12:00:00', args.out, 'candles', args.size, ['--property=AdventSettings.Show framerate=0'])
     try:
@@ -339,8 +339,18 @@ def candles_live_run(args, fails):
         expect(fails, 'candles: the app is still in the wide shot', int(r.value(L.C_PHASE)), L.PH_WIDE)
     finally:
         r.close()
+    r = Run('app', '2026-12-16T12:00:00', args.out, 'candles-tod', args.size, ['--property=AdventSettings.Show framerate=0', '--property=AdventSettings.Candles=2'])
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        expect(fails, 'candles, Night with Time of day Dusk at 12:00', int(r.value(L.VIS_CANDLES)), 1)
+        for label, lit in (('Follow the clock', 0), ('Day', 0), ('Night', 1)):
+            change_settings(r, recipe, [('Time of day', 'DPAD_RIGHT', 1)])
+            expect(fails, f'candles, Night with Time of day {label} at 12:00', int(r.value(L.VIS_CANDLES)), lit)
+            r.shot(label.lower().replace(' ', '-'))
+    finally:
+        r.close()
     for clock, hour, before, after in (('17:59:30', 18, 0, 1), ('05:59:30', 6, 1, 0)):
-        r = Run('app', f'2026-12-16T{clock}', args.out, f'candles-night-{hour:02}', args.size, ['--property=AdventSettings.Show framerate=0', '--property=AdventSettings.Candles=2'])
+        r = Run('app', f'2026-12-16T{clock}', args.out, f'candles-night-{hour:02}', args.size, ['--property=AdventSettings.Show framerate=0', '--property=AdventSettings.Candles=2', '--property=AdventSettings.Time of day=1'])
         try:
             r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
             expect(fails, f'candles, Night at {clock}: (lit, still before {hour:02}:00)', (int(r.value(L.VIS_CANDLES)), r.wall() < hour * 3600), (before, True))

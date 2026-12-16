@@ -110,7 +110,7 @@ def compare_frame(tag, got, frame, sod, ix, ids, bad, worst, candle_settings=(1,
         if got_angle is None or abs((got_angle - expected + .5) % 1.0 - .5) > 1e-4:
             bad.append(f"{tag} {name}: expected {expected}, got {got_angle}")
     poses, want_cells = tl.poses(frame, sod)
-    want_cells.update(tl.candle_cells(frame, sod, candles=candle_settings[0], flicker=candle_settings[1], forest_candles=candle_settings[2], many_candles=candle_settings[3]))
+    want_cells.update(tl.candle_cells(frame, sod, candles=candle_settings[0], flicker=candle_settings[1], forest_candles=candle_settings[2], many_candles=candle_settings[3], tod=tod))
     want_cells.update(tl.tod_cells(sod, tod))
     want_cells.update(tl.haze_cells(haze))
     for name, want in tl.tod_opacity(sod, tod).items():          # the sky layers' and veils' opacity writes
@@ -255,15 +255,15 @@ def run_app(tmp: Path):
                 frames += 1
             other.close()
     # Time of day: each mode at the edges and middles of both transitions, noon, evening and night (the opacities, the visibility
-    # cells and the veils following the camera)
+    # cells and the veils following the camera), with Candles = Night, which follows the same setting
     for tod in (0, 1, 2, 3):
         for hour in (0.0, 5.4, 5.75, 6.0, 6.25, 6.6, 12.0, 17.4, 17.75, 18.0, 18.25, 18.6, 23.0):
             other, model, sod4 = Host(tmp, ids), tl.App(), hour * 3600.0
             for _ in range(8):
                 sod4 += dt
-                got = other.frame(day, sod4, dt, 0, tod=tod)
+                got = other.frame(day, sod4, dt, 0, tod=tod, candles=2, many_candles=1)
                 want = model.step(day, sod4, dt, 0)
-                compare_frame(f"app time of day {tod} at {hour} frame {frames}", got, want, sod4, ix, ids, bad, worst, tod=tod)
+                compare_frame(f"app time of day {tod} at {hour} frame {frames}", got, want, sod4, ix, ids, bad, worst, candle_settings=(2, 1, 1, 1), tod=tod)
                 frames += 1
             other.close()
     # Depth haze: the camera's fog distances follow the checkbox, ticked or not, in the app and with the other settings changed

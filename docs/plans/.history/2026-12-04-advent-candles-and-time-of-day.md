@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/a9e6d22eb) | Advent candles: Off, On and Night checked through the form on the desktop |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/f67dee6bb) | Advent: the forest's flames are a deeper amber |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1c5263e92) | Advent: every-tree forest flames measured on cast1 at a locked 30 fps |
@@ -13,6 +14,11 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/8bd5d24ec) | Plan: Advent candles with flickering flames, and Candles, Flicker and Time of day settings |
 
 <!--history-meta v1
+a9e6d22eb	author	Will Norris
+a9e6d22eb	added	21
+a9e6d22eb	deleted	1
+a9e6d22eb	files	1
+a9e6d22eb	body	check-advent-24-buildings.py --candles-live changes each candle setting with the\nremote's keys, and runs Night across 18:00 and 06:00 on the desktop level's own\nclock. Will chose the desktop over cast1 for this. advent-sky-fps.py has the\nmatching --set candles recipe.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 fdf4f0e97	author	Will Norris
 fdf4f0e97	added	6
 fdf4f0e97	deleted	0
