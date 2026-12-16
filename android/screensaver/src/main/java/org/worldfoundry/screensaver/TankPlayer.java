@@ -45,6 +45,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private int requestedWidth;
     private int requestedHeight;
     private GompaLoadingView gompaLoading;
+    private GompaLoadingView loadedTitle;
     private final LoadingGeneration loadingGeneration = new LoadingGeneration();
     private volatile long loadingEpoch;
     private volatile boolean loadingFailure;
@@ -195,6 +196,11 @@ final class TankPlayer implements SurfaceHolder.Callback {
     }
 
     /** Back released in the tank menu: closes a settings form, returns from a tank, or leaves. */
+    /** A key press ends the minimum display time of a title screen whose level has already loaded. */
+    void dismissTitle() {
+        if (gompaLoading != null && gompaLoading == loadedTitle) clearLoadingOverlay();
+    }
+
     void back() { if (loadingFailure) exitAfterLoadingFailure(); else nativeBack(); }
 
     /** Hands the engine a launch-parameter line on the next start; unset leaves other flavors untouched. */
@@ -262,10 +268,16 @@ final class TankPlayer implements SurfaceHolder.Callback {
             final GompaLoadingView finishing = gompaLoading;
             if (finishing == null) return;
             finishing.setComplete();
-            finishing.postOnAnimation(() -> finishing.post(() -> {
+            loadedTitle = finishing;
+            // A tank loads in well under a second, so its title screen stays up for the package's minimum
+            // (res/values loading_title_min_ms; 0 removes it on the next frame). Any key dismisses it.
+            final long hold = LoadingProgress.holdMillis(
+                    view.getContext().getResources().getInteger(R.integer.loading_title_min_ms),
+                    finishing.firstDrawnMillis(), android.os.SystemClock.uptimeMillis());
+            finishing.postOnAnimation(() -> finishing.postDelayed(() -> {
                 if (started && epoch == loadingEpoch && loadingGeneration.isLatest(generation)
                         && gompaLoading == finishing) clearLoadingOverlay();
-            }));
+            }, hold));
         });
     }
 

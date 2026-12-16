@@ -96,6 +96,9 @@ final class GompaLoadingView extends View {
         invalidate();
     }
 
+    /** Uptime of the first draw, 0 before it. */
+    long firstDrawnMillis() { return firstDrawMillis; }
+
     void setFailure() {
         failed = true;
         removeCallbacks(animationTick);

@@ -24,21 +24,22 @@ ROOT = Path(__file__).resolve().parent.parent
 GRADLE = ROOT / "android/screensaver/build.gradle.kts"
 
 
-def clocks_loading_art(gradle: Path = GRADLE) -> dict[str, str]:
-    """The packaged member and repository source of each `clocksLoadingArt` pair in the Gradle script."""
-    block = re.search(r"val clocksLoadingArt = listOf\((.*?)\n\)", gradle.read_text(), re.S)
+def loading_art(flavor: str, gradle: Path = GRADLE) -> dict[str, str]:
+    """The packaged member and repository source of each `<flavor>LoadingArt` pair in the Gradle script."""
+    block = re.search(rf"val {flavor}LoadingArt = listOf\((.*?)\n\)", gradle.read_text(), re.S)
     if not block:
-        raise ValueError(f"{gradle}: no clocksLoadingArt list")
+        raise ValueError(f"{gradle}: no {flavor}LoadingArt list")
     return {f"assets/{asset}": source for source, asset in re.findall(r'"([^"]+)" to "([^"]+)"', block.group(1))}
 
 
 ASSETS = {
     "clocks": {"assets/cd.iff": "wflevels/clocks-cd.iff",
                "assets/levels.manifest": "wflevels/clocks-menu.manifest",
-               **clocks_loading_art()},
+               **loading_art("clocks")},
     "aquarium": {"assets/cd.iff": "wflevels/aquarium-screensaver-cd.iff",
                  "assets/menu-cd.iff": "wflevels/aquarium-menu-cd.iff",
-                 "assets/levels.manifest": "wflevels/aquarium-menu.manifest"},
+                 "assets/levels.manifest": "wflevels/aquarium-menu.manifest",
+                 **loading_art("aquarium")},
     "advent": {"assets/cd.iff": "android/screensaver/build/advent-assets/cd.iff",
                "assets/menu-cd.iff": "android/screensaver/build/advent-assets/menu-cd.iff",
                "assets/wf_args.txt": "android/screensaver/build/advent-assets/wf_args.txt"},

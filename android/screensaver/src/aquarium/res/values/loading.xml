@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Aquarium tanks load in about 0.25 s on cast1, so their title screens are held. -->
+    <integer name="loading_title_min_ms">3000</integer>
+</resources>
