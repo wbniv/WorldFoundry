@@ -29,6 +29,12 @@ targets:
       properties:
         UILaunchScreen: {}
         CFBundleDisplayName: WFTouchHost
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: WFTouchHostSceneDelegate
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.worldfoundry.wf-touch-host

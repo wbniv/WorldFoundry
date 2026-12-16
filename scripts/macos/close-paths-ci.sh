@@ -88,12 +88,21 @@ run_to() {
 }
 
 # se "applescript line" ... — osascript with a timeout; prints result and status.
+# macOS 27 keeps the Apple Events grants where this script cannot write them, so System
+# Events raises a consent dialog and every call hangs for the whole timeout (9 minutes of
+# build 56). After the first such hang the rest are skipped: each check that needs a key
+# or a click has a mechanism that does not go through System Events.
+SE_BLOCKED=0
 se() {
     local rc=0 outp a
     local argv=()
     for a in "$@"; do argv+=(-e "$a"); done
+    case "$*" in *'"System Events"'*)
+        [ "$SE_BLOCKED" = 0 ] || { say "  osascript skipped: System Events is blocked"; return 124; } ;;
+    esac
     outp=$(run_to 20 osascript "${argv[@]}" 2>&1) || rc=$?
     say "  osascript rc=$rc: ${outp:-<no output>}"
+    case "$rc$*" in 124*'"System Events"'*) SE_BLOCKED=1 ;; esac
     return "$rc"
 }
 
@@ -476,11 +485,19 @@ wait_bundle_up() {  # 45 s for a wf_game process with an on-screen window
     done
     return 1
 }
-bundle_quit() {  # ⌘Q via System Events; 0 if the process is gone within 10 s
-    local n=0
+bundle_quit() {  # ⌘Q; 0 if the process is gone within 10 s, QUIT_MECH says which way worked
     probe activate "$B_PID" || true
     se "tell application \"System Events\" to set frontmost of (first process whose unix id is $B_PID) to true" || true
-    se 'tell application "System Events" to keystroke "q" using command down' || true
+    QUIT_MECH=system-events
+    if se 'tell application "System Events" to keystroke "q" using command down' && bundle_gone; then return 0; fi
+    # The same fallback as run A: a real ⌘Q posted to the process (macOS 27 blocks the one above).
+    probe activate "$B_PID" || true
+    QUIT_MECH=cgevent-pid
+    probe key "$B_PID" 12 cmd || true
+    bundle_gone
+}
+bundle_gone() {   # up to 10 s for B_PID to exit
+    local n=0
     while [ "$n" -lt 50 ]; do
         kill -0 "$B_PID" 2>/dev/null || { EXIT_SECS=$(awk -v n="$n" 'BEGIN { printf "%.1f", n / 5 }'); return 0; }
         sleep 0.2; n=$((n + 1))
@@ -528,7 +545,7 @@ if [ -n "$B_MECH" ]; then
     run_to 20 screencapture -x "$OUT_DIR/macos-bundle-launch.png" || say "  screencapture failed"
     if bundle_quit; then
         R_BUNDLE=OK
-        V_BUNDLE="OK (via $B_MECH; pid $B_PID, parent pid $B_PPID, arguments [${B_ARGS}]; on-screen window $B_WIN; quit by ⌘Q, gone ${EXIT_SECS} s later; CFBundleExecutable=$PL_EXE)"
+        V_BUNDLE="OK (via $B_MECH; pid $B_PID, parent pid $B_PPID, arguments [${B_ARGS}]; on-screen window $B_WIN; quit by ⌘Q via $QUIT_MECH, gone ${EXIT_SECS} s later; CFBundleExecutable=$PL_EXE)"
     else
         V_BUNDLE="FAIL (via $B_MECH a window came up ($B_WIN) but ⌘Q did not end pid $B_PID within 10 s)"
         bundle_kill

@@ -5,10 +5,22 @@ from pathlib import Path
 import subprocess
 import time
 
+from compare_renderer_frames import read_png
 from debug_bridge_client import BridgeClient
 
 ROOT = Path(__file__).resolve().parents[1]
 OK, DOWN, RIGHT, LEFT = 1, 1 << 12, 1 << 13, 1 << 14
+# About is the last page and the page list stops there, so more Downs than any level has
+# pages always reach it. Two used to; then Gompa gained a Time page and the step kept
+# passing on a picture of Display (Codemagic build 56, 2026-12-16).
+PAGE_DOWNS = 8
+# A settings page has a few hundred colours; a full-screen painting has tens of thousands.
+ARTWORK_COLOURS = 20000
+
+
+def colours(png):
+    _, _, rgb = read_png(png)
+    return len({bytes(rgb[i:i + 3]) for i in range(0, len(rgb), 3)})
 
 
 def main():
@@ -44,8 +56,8 @@ def main():
 
             press(OK, 3)
             press(LEFT)
-            press(DOWN)
-            press(DOWN)
+            for _ in range(PAGE_DOWNS):
+                press(DOWN, .3)
             press(RIGHT)
             press(OK)
             deadline = time.monotonic() + 240
@@ -55,7 +67,10 @@ def main():
                 if out.exists() and 'capture frame 900 ->' in args.log.read_text(errors='replace'):
                     break
                 time.sleep(.2)
-            print('Captured viewer candidate:', out, flush=True)
+            seen = colours(out)
+            if seen < ARTWORK_COLOURS:
+                raise RuntimeError(f'{out} has {seen} colours: a settings page, not the artwork')
+            print(f'Captured the artwork viewer ({seen} colours):', out, flush=True)
         finally:
             if bridge:
                 bridge.close()

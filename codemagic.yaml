@@ -132,6 +132,7 @@ workflows:
       - name: Check loading lifecycle state machine
         script: |
           set -euo pipefail
+          exec > >(tee -a "$CM_BUILD_DIR/cm-build.log") 2>&1
           clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_events_test.cpp" -o "$CM_BUILD_DIR/loading-events-test"
           "$CM_BUILD_DIR/loading-events-test"
           clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_catalog_test.cpp" -o "$CM_BUILD_DIR/loading-catalog-test"
@@ -856,6 +857,7 @@ workflows:
       - name: Check loading lifecycle state machine
         script: |
           set -euo pipefail
+          exec > >(tee -a "$CM_BUILD_DIR/cm-build.log") 2>&1
           clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_events_test.cpp" -o "$CM_BUILD_DIR/loading-events-test"
           "$CM_BUILD_DIR/loading-events-test"
           clang++ -std=c++17 -I "$CM_BUILD_DIR/wfsource/source" "$CM_BUILD_DIR/tests/loading_catalog_test.cpp" -o "$CM_BUILD_DIR/loading-catalog-test"

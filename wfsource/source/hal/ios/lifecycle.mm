@@ -4,9 +4,9 @@
 // Part of the World Foundry 3D video game engine/production environment
 // for more information about World Foundry, see www.worldfoundry.org
 //=============================================================================
-// AppDelegate / UIViewController lifecycle callbacks (native_app_entry.mm)
-// call HALNotifySuspend / Resume on applicationWillResignActive /
-// viewWillDisappear and applicationDidBecomeActive / viewDidAppear; the game
+// Scene delegate / UIViewController lifecycle callbacks (native_app_entry.mm)
+// call HALNotifySuspend / Resume on sceneWillResignActive /
+// viewWillDisappear and sceneDidBecomeActive / viewDidAppear; the game
 // loop reads HALIsSuspended to skip rendering. Atomic bool — identical shape to hal/android/lifecycle.cc.
 //=============================================================================
 
