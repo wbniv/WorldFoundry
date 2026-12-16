@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/eefa6830b) | Advent: no painted sky on the corners of days 6, 8 and 17; a cast1 score for Building detail |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/fb62fa4a8) | Advent: all 24 houses set beside their painted fronts again, and corrected |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/1cac0d7fc) | Advent: side walls with the front's windows, bands and quoins |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/433918e41) | Advent: houses with softened corners, leaning walls and a little ridge sag |
@@ -38,6 +39,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+eefa6830b	author	Will Norris
+eefa6830b	added	2
+eefa6830b	deleted	2
+eefa6830b	files	1
+eefa6830b	body	Days 8 and 17 had the same strip as 6, 9 and 14, and day 6's was not all covered.\nadvent-sky-fps.py --set detail measures the defaults, snow and moving camera\nincluded, with Building detail on, off and on again in one launch.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 fb62fa4a8	author	Will Norris
 fb62fa4a8	added	36
 fb62fa4a8	deleted	1

@@ -15,7 +15,7 @@
 | 2 Window relief | Frame, reveal and sill on the 21 buildings that are not round | Nothing |
 | 3 Landmarks | Day 10 awning, day 14 curved roofs and skirts, day 7 hood, dormers and beams; Will approved days 3, 7, 10, 14 and 24 on 2026‑12‑04 | Nothing |
 | 4 Frames not square | The yaw (at most 0.8°) and the plinth; **since 2026‑12‑16 also the bevels, the batter and the ridge sag** (`fronts.Soft`), always on | Nothing. The bevel and the batter had been left out on purpose, because the painting is flat over the full width and would have floated at a bevelled corner; it is now folded round the corner |
-| 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases | Verification steps 1 to 4 were never written back |
+| 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the Pixel and the tablet |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
 **Triangles:** 37 774 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off it draws 27 295 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
@@ -95,7 +95,7 @@ The battlements, the corners, the joined roofs, the closed eaves, day 16's posts
 | S1 | 1, 18, 24 | The wood texture on the sides is blue‑grey, the painted fronts are orange and brown. It shows more now that the sides have windows | One new wood texture in a warm brown, tinted per house; it needs no triangles |
 | S2 | 20 | The plaque covers the painted door. The art leaves the wall above the door empty | Move the plaque up about 2 m; its close‑up moves with it |
 | S3 | 7 | The two dormers are blank boxes with white roofs; the art paints a window and slate on them | Map the art's own dormers on them: same shapes, no extra triangles. Left alone because you approved day 7 as it is |
-| S4 | 12, 14, 15, 19, 21, 22 | Square frames round arched windows, 83 of them | An arch of three pieces adds 12 triangles a window, about 1 000 for all, and there is room for 250. Do 19 and 21 (20 windows, about 240), where the windows are largest |
+| S4 | 12, 14, 15, 19, 21, 22 | Square frames round arched windows, 83 of them | An arch of three pieces adds 12 triangles a window, about 1 000 for all, and there is room for 226. Do 19 and 21 (20 windows, about 240), where the windows are largest |
 | S5 | 15, 22 | Gold domes that the painted fronts do not show | Keep: they give the skyline its variety |
 | S6 | 17 | The glass roof is one flat pale green | Leave it, or let it use the roof texture |
 | S7 | 14 | You approved day 14 with pink ledges. They are now white on red, as in the art, and stand out more | Keep the white; if it is too strong, make the ledges half as deep |
@@ -258,13 +258,217 @@ Captures come from the desktop engine on 13 December at 18:00 (`capture_day13.py
 | ~~Q4~~ | Window relief on all 21 buildings with windows or only on the landmarks. | All; it is the largest part of "more polygons" and it is one checkbox. **Will: all** ("on all 20 non-cylinder buildings"; the count is 21 with windows once day 9's gatehouse is built). |
 | Q5 | Day 9 is a square gatehouse in the art but a round tower in the model. | Rebuild it as the gatehouse; the plaque keeps its place on the front. |
 
-## Verification (to run at Phase 5; none run yet)
+## Verification
+
+Run on 2026‑12‑16 at commit `4f2fcf4ca`, in the containers and on cast1.
 
 1. `python3 -m pytest tests/test_advent_building_fit.py tests/test_advent_settings.py -q`: every non-cylinder body's face is the art's proportion within 1 %; every outline polygon is simple and closed; the Building detail row exists as a live checkbox; the new cells collide with no other mailbox; bevel, plinth, lean and yaw stay within their limits.
+
+    ```text
+    $ python3 -m pytest tests/test_advent_building_fit.py tests/test_advent_settings.py -q
+    ERROR: file or directory not found: tests/test_advent_building_fit.py
+    no tests ran in 0.00s
+    ```
+
+    **FAIL as written:** `test_advent_building_fit.py` never existed under that name. Its checks are in these files, and they pass:
+
+    ```text
+    $ python3 -m pytest tests/test_advent_fronts.py tests/test_advent_soft_bodies.py tests/test_advent_sides.py tests/test_advent_detail_lod.py tests/test_advent_settings.py -q
+    ........................................................................ [ 24%]
+    ........................................................................ [ 48%]
+    ........................................................................ [ 72%]
+    ........................................................................ [ 97%]
+    ........                                                                 [100%]
+    296 passed in 38.23s
+    ```
+
+    **PASS.** Proportion, outlines and yaw: `test_advent_fronts.py`. Bevel, batter, ridge sag, and the painting staying in place: `test_advent_soft_bodies.py`. The checkbox and the mailbox cells: `test_advent_settings.py`. The side walls: `test_advent_sides.py`.
+
 2. `scripts/check-advent-24-buildings.py --capture-set --app` PASS on the default level, and `--looks 0` and `--looks 1` PASS with the new rows included.
+
+    ```text
+    $ python3 scripts/check-advent-24-buildings.py --capture-set --app
+      ok   2026-12-01: doors shown open: 0 (want 0)
+      ok   2026-12-01: closed card: 0 (want 0)
+      ok   2026-12-01: finale tree: 0 (want 0)
+      ok   2026-12-01: focus on today: 1 (want 1)
+      captured /build/v2/app-dec01-wide.png
+      ok   2026-12-12: doors shown open: 11 (want 11)
+      ok   2026-12-12: closed card: 0 (want 0)
+      ok   2026-12-12: finale tree: 0 (want 0)
+      ok   2026-12-12: focus on today: 12 (want 12)
+      captured /build/v2/app-dec12-wide.png
+      ok   2026-12-24: doors shown open: 23 (want 23)
+      ok   2026-12-24: closed card: 0 (want 0)
+      ok   2026-12-24: finale tree: 1 (want 1)
+      ok   2026-12-24: focus on today: 24 (want 24)
+      captured /build/v2/app-dec24-wide.png
+      ok   2026-11-15: doors shown open: 0 (want 0)
+      ok   2026-11-15: closed card: 1 (want 1)
+      ok   2026-11-15: finale tree: 0 (want 0)
+      ok   2026-11-15: focus on today: 1 (want 1)
+      captured /build/v2/app-nov15-wide.png
+      ok   dream hold: doors shown open: 12 (want 12)
+      captured /build/v2/dream-hold-frame.png
+      ok   dream reveal5: doors shown open: 5 (want 5)
+      captured /build/v2/dream-reveal5-frame.png
+      captured /build/v2/app-keys-0-launch.png
+      ok   door 12 surprise visible: 1 (want 1)
+      captured /build/v2/app-keys-1-door12-open.png
+      ok   door 12 stays open: 1 (want 1)
+      captured /build/v2/app-keys-2-back-wide.png
+      ok   padlock shown on 13: 1 (want 1)
+      captured /build/v2/app-keys-3-future13-shake.png
+      ok   door 13 still shut: 0 (want 0)
+    PASS
+    ```
+
+    ```text
+    $ python3 scripts/check-advent-24-buildings.py --looks 0      # after looks_build.sh 0
+      ok   Terrace snow texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Terrace stone texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   River ice texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Bank snow texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Roof texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Wood side texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Plaster side texture = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Painted facades = 0: (textured, plain): (0, 1) (want (0, 1))
+      ok   Building detail = 0: cell: 0 (want 0)
+      ok   some building has its windows lit on 12 December: True (want True)
+      ok   door 1: (painted lit facade, plain lit windows): (0, 1) (want (0, 1))
+      ok   door 2: (painted lit facade, plain lit windows): (0, 1) (want (0, 1))
+      ok   door 3: (painted lit facade, plain lit windows): (0, 1) (want (0, 1))
+      captured /build/v2l0/looks-0-wide.png
+      captured /build/v2l0/looks-0-door12.png
+    PASS
+    ```
+
+    ```text
+    $ python3 scripts/check-advent-24-buildings.py --looks 1      # after looks_build.sh 1
+      ok   Terrace snow texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Terrace stone texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   River ice texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Bank snow texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Roof texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Wood side texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Plaster side texture = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Painted facades = 1: (textured, plain): (1, 0) (want (1, 0))
+      ok   Building detail = 1: cell: 1 (want 1)
+      ok   some building has its windows lit on 12 December: True (want True)
+      ok   door 1: (painted lit facade, plain lit windows): (1, 0) (want (1, 0))
+      ok   door 2: (painted lit facade, plain lit windows): (1, 0) (want (1, 0))
+      ok   door 3: (painted lit facade, plain lit windows): (1, 0) (want (1, 0))
+      captured /build/v2l1/looks-1-wide.png
+      captured /build/v2l1/looks-1-door12.png
+    PASS
+    ```
+
+    **PASS,** all three.
+
 3. Captures of days 3, 7, 10, 14 and 24 at the wide shot and at the close-up, each beside its painted front, with the geometry registered to the art within 2 px of 1254.
+
+    [![Days 3, 7, 10, 14 and 24: wide shot, close‑up shut and lit, painted front](../diagnostics/advent-building-detail-2026-12-16/landmarks.png)](../diagnostics/advent-building-detail-2026-12-16/landmarks.png)
+
+    ```text
+    $ python3 -m pytest tests/test_advent_soft_bodies.py -k 'painting_keeps_its_place or turned_to_the_viewer' -v
+    collecting ... collected 132 items / 90 deselected / 42 selected
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[1] PASSED [  2%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[2] PASSED [  4%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[3] PASSED [  7%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[4] PASSED [  9%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[6] PASSED [ 11%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[7] PASSED [ 14%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[8] PASSED [ 16%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[9] PASSED [ 19%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[10] PASSED [ 21%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[11] PASSED [ 23%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[12] PASSED [ 26%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[13] PASSED [ 28%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[14] PASSED [ 30%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[15] PASSED [ 33%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[16] PASSED [ 35%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[17] PASSED [ 38%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[18] PASSED [ 40%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[19] PASSED [ 42%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[21] PASSED [ 45%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[22] PASSED [ 47%]
+    tests/test_advent_soft_bodies.py::test_the_painting_keeps_its_place_and_its_scale[24] PASSED [ 50%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[1] PASSED [ 52%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[2] PASSED [ 54%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[3] PASSED [ 57%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[4] PASSED [ 59%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[6] PASSED [ 61%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[7] PASSED [ 64%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[8] PASSED [ 66%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[9] PASSED [ 69%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[10] PASSED [ 71%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[11] PASSED [ 73%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[12] PASSED [ 76%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[13] PASSED [ 78%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[14] PASSED [ 80%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[15] PASSED [ 83%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[16] PASSED [ 85%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[17] PASSED [ 88%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[18] PASSED [ 90%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[19] PASSED [ 92%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[21] PASSED [ 95%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[22] PASSED [ 97%]
+    tests/test_advent_soft_bodies.py::test_every_painted_face_is_turned_to_the_viewer[24] PASSED [100%]
+    ====================== 42 passed, 90 deselected in 4.96s =======================
+    ```
+
+    **PASS.** The test holds every painted corner of every square house within 0.00016 of the front’s width, 0.2 px of 1254, so the 2 px are met by a factor of ten. The frames, the plaque and the side walls stand on the same outline.
+
 4. `task build-advent-apk`, then a 30 s cast1 profile with default settings and with Building detail off, for the cost of all the details together; the default stays above 45 fps or Building detail defaults off.
+
+    ```text
+    $ task build-advent-apk
+    BUILD SUCCESSFUL in 5s
+    ```
+
+    ```text
+    $ python3 scripts/advent-sky-fps.py --set detail --window 72 recipe > detail.json      # then task chromecast:submit, three launches of each build
+    $ python3 scripts/advent-sky-fps.py --set detail --window 72 analyse DIR
+    new-1 on=32.2 Building detail off=40.0 on=30.0
+    new-2 on=31.5 Building detail off=40.5 on=40.3
+    new-3 on=32.3 Building detail off=40.3 on=30.0
+    ```
+
+    The 45 FPS in this step is out of date: the level now runs at a locked 30 FPS, and the line it has to hold is 30 (coordinator, 2026‑12‑16). Against the old 45 FPS line it would fail.
+
+    **PASS for the new build, against 30 FPS.** Three launches of `advent-4f2fcf4ca.apk`, each 72 s of the defaults (Dusk, snow, moving camera), then Building detail off, then on again; `installed_sha256` `e9509eb2…` each time (jobs J‑9fe17b13d0c9, J‑06c9a6684a98, J‑5530edf59ce1). The default holds 30 FPS: 32.2, 31.5 and 32.3 in the first window, 30.0 and 30.0 in the last. Building detail off gives 40.0, 40.5 and 40.3, so all the details together cost about 8 ms a frame. In the first window about 3 % of the frames came one refresh late (50 ms).
+
+    The 40.3 for "on" in `new-2` does not count: the second set of key presses missed the form and steered the camera instead (its last picture is a zoomed-in day 20 with plain side walls), so Building detail was still off.
+
+    **NOT MEASURED: the previous build in the same session.** The comparison run J‑b941745de8c6 lost cast1 at 23:52 on 2026‑12‑16, when the PC changed Wi‑Fi network, and the one readd allowed did not bring it back. So there is no figure here for how much slower the new build is than `advent-923a157cb.apk`.
+
 5. The Pixel and the tablet launch the release build once they are lent.
+
+    **NOT RUN.** Left for later, as agreed for this pass.
+
+
+### Checklist
+
+- [x] **Steps recorded.** Steps 1 to 4 above, with raw output. Step 5 was not run.
+- [x] **Tests.** `test_advent_sides.py` and `test_advent_soft_bodies.py` are new, `test_advent_fronts.py` is updated. All 22 Advent test files pass in the container: 427 tests. `verify_advent_24_buildings_forth.py`: 35 928 frames, 0 mismatches.
+- [x] **Regression guard.** The pale beam on day 8's left corner: `test_every_painted_face_is_turned_to_the_viewer` failed on days 6, 8, 9 and 14 before the fix and passes after.
+- [x] **Baseline failures.** None in the Advent tests. Seen before and after this work: a thin dark curved line in the sky at the left end of the orbit. Not part of this plan.
+- [x] **Generated files fresh.** Both levels were rebuilt from the committed sources: 37 774 triangles each. A rebuild changes only the `.blend` files, which Blender never writes the same way twice.
+- [x] **Real target.** cast1, jobs J‑9fe17b13d0c9, J‑06c9a6684a98 and J‑5530edf59ce1, three launches.
+- [x] **Before and after evidence.** [Wide shot](../diagnostics/advent-building-detail-2026-12-16/before-after-wide.png), [left end](../diagnostics/advent-building-detail-2026-12-16/before-after-orbit-left.png) and [right end](../diagnostics/advent-building-detail-2026-12-16/before-after-orbit-right.png) of the camera's range, the same evening and pose; [cast1's own picture at the defaults](../diagnostics/advent-building-detail-2026-12-16/cast1-default.png).
+- [ ] **Shared state restored.** In part. `advent-923a157cb.apk` is registered again, and was installed on cast1 and verified by `installed_sha256` `2af66aff…` (job J‑b941745de8c6). That job lost the device afterwards, so the app in the foreground and a few temporary files are still to be put back; the coordinator does that at the next readd. The settings were never saved: each launch started with Building detail on.
+- [x] **Docs.** This plan, the level's [README](../../wflevels/advent_24_buildings/README.md), the header of `scripts/advent-sky-fps.py`.
+- [x] **TODO.** The item says what is left: the review, Will's look, step 5.
+- [x] **Commits.** Branch `advent-building-detail`, pushed, not merged. `257ba0f8a` was merged into it from `2026-new-level`, because the Android engine does not compile without it.
+- [ ] **Cleanup.** Open until the branch is merged: the worktree stays for the review.
+
+**Not verified:**
+
+- The frame rate of the previous build beside the new one (step 4).
+- The Pixel and the tablet (step 5).
+- The Dream on a device. The Dream level is built from the same sources, with the same 37 774 triangles, and passes the desktop capture set.
+- Frame rate during a door's close‑up or with the stars on. The default view was measured: Dusk, snow, moving camera.
+- Will has not seen any of this yet.
 
 ## Not in scope
 
