@@ -1110,7 +1110,11 @@ CaptureFrame(int xSize, int ySize, int liveW, int liveH)
     const int pixelBytes = xSize * ySize * 3;
     glFinish();
     uint8_t* pixels = (uint8_t*)malloc(pixelBytes);
+    // GL pads each row to 4 bytes by default, which wrote past this buffer at
+    // any width that is not a multiple of 4.
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
     glReadPixels(0, 0, xSize, ySize, GL_BGR, GL_UNSIGNED_BYTE, pixels);
+    glPixelStorei(GL_PACK_ALIGNMENT, 4);
     if (bRecordVideo && gCapturePipe)
         fwrite(pixels, 1, pixelBytes, gCapturePipe);
 

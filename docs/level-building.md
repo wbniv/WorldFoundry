@@ -653,7 +653,7 @@ One image, several colourways, chosen at run time (Discus tank, `ce269fe7a`; Clo
 
 - **One table is active per level**, for every indexed material in it. Two indexed users split the 256 indices into banks, and the table count is the product of their choices (Gompa: yak coats 0–127, prayer flags 128–255, table = coat × flag sets + flag set).
 - **Sampling is nearest.** Indices can't be filtered, so a texel can show as a square up close.
-- **Alpha comes from the index texel.** An alpha‑0 texel (the zero texel after the cook) is a hole under `ALPHA_CUTOUT`; every real index has blue 8 and stays opaque. Metal has no texture‑alpha cutout.
+- **Alpha comes from the index texel.** An alpha‑0 texel (the zero texel after the cook) is a hole under `ALPHA_CUTOUT`; every real index has blue 8 and stays opaque. Metal follows the same rule since 2026‑12‑17.
 - **Indexed meshes bake as static meshes** like any other: the flag is part of each run's material state, and the table is read at draw time. They used to be streamed, which cost cast1 about 5 ms a frame on the Gompa's yaks.
 
 ### No-palette opaque shader and level prewarm

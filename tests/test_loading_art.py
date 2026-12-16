@@ -1,4 +1,4 @@
-"""Per-level loading artwork for the Clocks package (HOWTO "Loading screens").
+"""Per-level loading artwork for the Clocks and Aquarium packages (HOWTO "Loading screens").
 
 Every `loading/<level-id>.png` that build.gradle.kts's `clocksLoadingArt` packages must come from a
 tracked PNG that decodes at the size the overlay was laid out for, and belong to a level in the
@@ -23,7 +23,7 @@ ROSTER = ROOT / "wflevels/clocks-menu.manifest"
 # Checked source sizes for every roster title screen. The view fits each full
 # image under its title and progress panel without cropping it.
 EXPECTED_SIZE = {
-    "minute_machine": (1920, 1080), "tide_harbour": (1280, 720),
+    "minute_machine": (1280, 720), "tide_harbour": (1280, 720),
     "train_loops": (1672, 941), "bamboo_tipper_pond": (1672, 941),
     "triple_axis_tourbillon": (1672, 941), "cuckoo_village": (1672, 941),
     "moon_lantern": (1672, 941), "metronome_forest": (1752, 897),
@@ -43,7 +43,7 @@ def roster_ids():
 
 def per_level_art():
     return {member.removeprefix("assets/loading/").removesuffix(".png"): source
-            for member, source in check.clocks_loading_art().items() if member.startswith("assets/loading/")}
+            for member, source in check.loading_art("clocks").items() if member.startswith("assets/loading/")}
 
 
 def decode_png(data: bytes) -> tuple[int, int]:
@@ -69,7 +69,7 @@ def decode_png(data: bytes) -> tuple[int, int]:
 
 
 def test_gompa_pair_is_unchanged():
-    assert GOMPA in check.clocks_loading_art().items()
+    assert GOMPA in check.loading_art("clocks").items()
 
 
 def test_every_packaged_loading_image_is_listed_in_the_apk_check():
@@ -108,6 +108,40 @@ MOCK = ROOT / "docs/plans/2026-12-02-icelandic-cuckoo-village/build_loading_mock
 
 def indicator_styles():
     return dict(re.findall(r'styles\.put\("([^"]+)", Style\.(\w+)\);', INDICATOR.read_text()))
+
+
+AQUARIUM_ROSTER = ROOT / "wflevels/aquarium-menu.manifest"
+
+
+def aquarium_art():
+    return {member.removeprefix("assets/loading/").removesuffix(".png"): source
+            for member, source in check.loading_art("aquarium").items()}
+
+
+def test_every_aquarium_tank_has_a_title_screen_the_apk_check_verifies():
+    tanks = [line.split("|", 1)[0].split(None, 1)[1].strip().removesuffix("-standalone.iff")
+             for raw in AQUARIUM_ROSTER.read_text().splitlines() if (line := raw.strip()).startswith("level ")]
+    assert sorted(aquarium_art()) == sorted(tanks)
+    assert set(check.loading_art("aquarium")) <= set(check.ASSETS["aquarium"])
+
+
+@pytest.mark.parametrize("tank", sorted(aquarium_art()))
+def test_aquarium_title_art_decodes(tank):
+    assert aquarium_art()[tank] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{tank}.png"  # concept art
+    assert decode_png((ROOT / aquarium_art()[tank]).read_bytes()) == (1280, 720)
+
+
+@pytest.mark.parametrize("level", ["minute_machine", "tide_harbour"])
+def test_clock_title_is_concept_art_not_an_engine_capture(level):
+    assert per_level_art()[level] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{level}.png"
+
+
+def test_title_hold_times():
+    res = ROOT / "android/screensaver/src"
+    def hold(flavor):
+        text = (res / flavor / "res/values/loading.xml").read_text()
+        return int(re.search(r'name="loading_title_min_ms">(\d+)<', text).group(1))
+    assert (hold("aquarium"), hold("clocks"), hold("main")) == (2000, 2000, 0)
 
 
 def test_indicator_styles_are_keyed_by_level():

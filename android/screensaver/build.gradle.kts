@@ -10,6 +10,31 @@ val copyAquariumLevelCatalog by tasks.registering(Copy::class) {
     rename { "levels.manifest" }
     into(aquariumCatalogAssets)
 }
+val aquariumLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/aquarium/assets")
+// The Aquarium's title screens, as clocksLoadingArt below: each tank's concept art (never an engine capture), one pair per line.
+val aquariumLoadingArt = listOf(
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium.png" to "loading/aquarium.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_blue_shrimp.png" to "loading/aquarium_blue_shrimp.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_betta.png" to "loading/aquarium_betta.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_jellyfish.png" to "loading/aquarium_jellyfish.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_lionfish.png" to "loading/aquarium_lionfish.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_plants.png" to "loading/aquarium_plants.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_arowana.png" to "loading/aquarium_arowana.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_tiger_barbs.png" to "loading/aquarium_tiger_barbs.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef.png" to "loading/aquarium_thai_reef.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_thai_reef_anime.png" to "loading/aquarium_thai_reef_anime.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_sea_stars.png" to "loading/aquarium_sea_stars.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/aquarium_discus.png" to "loading/aquarium_discus.png",
+)
+val copyAquariumLoadingArt by tasks.registering(Copy::class) {
+    aquariumLoadingArt.forEach { (source, asset) ->
+        from(rootProject.file("../$source")) {
+            rename { asset.substringAfterLast('/') }
+            into(asset.substringBeforeLast('/', ""))
+        }
+    }
+    into(aquariumLoadingAssets)
+}
 // WF Clocks (docs/plans/2026-11-21-tide-harbour-clock.md): the same, from wflevels/clocks-menu.manifest.
 // Test builds only (task build-clocks-two-entry-apk): -PwfClocksManifest=<manifest> and
 // -PwfClocksAssets=<dir holding its cd.iff> replace the shipped roster and bundle for that build.
@@ -24,8 +49,8 @@ val clocksLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/clocks
 // with no pair gets the neutral screen. scripts/check-screensaver-apk-assets.py and
 // tests/test_loading_art.py read these pairs, so keep them one `"source" to "asset"` per line.
 val clocksLoadingArt = listOf(
-    "docs/diagnostics/clocks-title-review-2026-12-14/minute_machine.png" to "loading/minute_machine.png",
-    "docs/diagnostics/clocks-title-review-2026-12-14/tide_harbour.png" to "loading/tide_harbour.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/minute_machine.png" to "loading/minute_machine.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/tide_harbour.png" to "loading/tide_harbour.png",
     "docs/plans/2026-11-23-train-loops/concept-mockup.png" to "loading/train_loops.png",
     "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" to "loading/bamboo_tipper_pond.png",
     "docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" to "loading/triple_axis_tourbillon.png",
@@ -170,6 +195,7 @@ android {
     // The aquarium flavor's level roster: wflevels/aquarium-menu.manifest, copied (never checked
     // in twice) into generated assets as levels.manifest, which LevelCatalog reads at runtime.
     sourceSets.getByName("aquarium").assets.srcDir(aquariumCatalogAssets)
+    sourceSets.getByName("aquarium").assets.srcDir(aquariumLoadingAssets)
     sourceSets.getByName("clocks").assets.setSrcDirs(listOf(clocksBundleAssets, clocksCatalogAssets, clocksLoadingAssets))
     sourceSets.getByName("advent").assets.srcDir(adventAssets)
     // Lava lamp device runs (docs/plans/2026-11-26-lava-lamp.md, Phase 0 and 6): the tidespike activities (level 0 of
@@ -188,3 +214,7 @@ tasks.matching { it.name.startsWith("mergeClocks") && it.name.endsWith("Assets")
     .configureEach { dependsOn(copyClocksLoadingArt) }
 tasks.matching { it.name.contains("Clocks") && it.name.contains("lintVital", ignoreCase = true) }
     .configureEach { dependsOn(copyClocksLoadingArt) }
+tasks.matching { it.name.startsWith("mergeAquarium") && it.name.endsWith("Assets") }
+    .configureEach { dependsOn(copyAquariumLoadingArt) }
+tasks.matching { it.name.contains("Aquarium") && it.name.contains("lintVital", ignoreCase = true) }
+    .configureEach { dependsOn(copyAquariumLoadingArt) }

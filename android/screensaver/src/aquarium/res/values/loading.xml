@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tanks load in about 0.25 s on cast1, so their title screens stay up for 2 s. Will, 2026-12-17. -->
+    <integer name="loading_title_min_ms">2000</integer>
+</resources>
