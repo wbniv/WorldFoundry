@@ -1,5 +1,20 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/eefa6830b) | Advent: no painted sky on the corners of days 6, 8 and 17; a cast1 score for Building detail |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/fb62fa4a8) | Advent: all 24 houses set beside their painted fronts again, and corrected |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/1cac0d7fc) | Advent: side walls with the front's windows, bands and quoins |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/433918e41) | Advent: houses with softened corners, leaning walls and a little ridge sag |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/cc8020487) | Advent building detail: what is built, what is left |
+| [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/5c3163adb) | Advent: day 5's crown takes the stone texture and day 20's cap the shingle texture |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/825461222) | Advent: the roof texture is mapped at a fixed 3.5 m a repeat on every roof |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/fd2714976) | Advent: day 23 loses its added top; the windmill's sails turn once every 10 seconds |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/ebd2509ea) | Advent building detail: days 3, 7, 10, 14 and 24 confirmed by Will on the tablet |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/dac40f7db) | Advent: day 7's dormers stand over the painted ones, the cross-gable slopes are plain slate, the chimney cap grows no cones |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/6a907dfa2) | Advent: day 3 is a row of three touching houses, each 40 percent of the old width |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1073a4078) | Advent: capture check of day 13's pointed frames and day 3's roof (both pass); caps stay slate |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e36792513) | Advent: day 3's roof is a 45 degree gable wholly behind the stepped front, with the wall tops capped |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/21e0dbec2) | Advent: the windmill gets a conical cap with its sails on the front, the lighthouse a gallery, lantern and red roof |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/3193acf94) | Plan: the Advent forest on the full-depth back shelf, optional candles, scope of this build |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/d483e8c1f) | Advent: the back ridge's snow mounds are gone and the top shelf is shortened to 14.5 m behind its buildings |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e36c683f5) | Advent: day 14's curved roofs reshaped to the art's traced silhouette (option B) |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1d84efb67) | Advent: day 19's library at the art's own proportions |
@@ -24,6 +39,81 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+eefa6830b	author	Will Norris
+eefa6830b	added	2
+eefa6830b	deleted	2
+eefa6830b	files	1
+eefa6830b	body	Days 8 and 17 had the same strip as 6, 9 and 14, and day 6's was not all covered.\nadvent-sky-fps.py --set detail measures the defaults, snow and moving camera\nincluded, with Building detail on, off and on again in one launch.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+fb62fa4a8	author	Will Norris
+fb62fa4a8	added	36
+fb62fa4a8	deleted	1
+fb62fa4a8	files	1
+fb62fa4a8	body	Day 9 gets the battlements its art paints, cut from the art, in place of two\nblocks. Window frames and base courses take the colour of each house's own\npainted stone, iron, wood or gold, and the frames round doorways and a lamp are\ngone. Day 23's collars lie in their painted red bands, day 14's ledges are snow on\nred, day 16's posts are timber. Textured roof faces stay joined at their ridges,\nthe timber houses' roofs are closed underneath, and no strip of painted sky shows\non a corner.\n\nSeven judgement calls are listed in the plan for Will; none is built.\n37 750 triangles of 38 000.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+1cac0d7fc	author	Will Norris
+1cac0d7fc	added	41
+1cac0d7fc	deleted	3
+1cac0d7fc	files	1
+1cac0d7fc	body	The camera swings 30 degrees each way by itself and 40 with the remote, and it\npassed blank walls. sides.py carries each front's own painting round the corner:\nwhole bays on the nine houses with plain sides, window panes on the twelve with a\nwood or plaster side, the cornice and string courses on all of them, and the\npainting of the three round towers past its edge. They light up with the front.\n\nAll of it is behind Building detail; off is the same picture as before, pixel for\npixel. 2 024 triangles, 37 828 in all, under the 38 000 cap.\n\nDetail is now dropped beyond 97 m instead of 90: at the ends of the orbit the far\nhouses are 92 to 94 m away and lost it just as the camera came round to them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+433918e41	author	Will Norris
+433918e41	added	1
+433918e41	deleted	1
+433918e41	files	1
+433918e41	body	Design point 5 of the building detail plan: every body has 0.1 m bevels on its\nvertical edges and walls that lean in by at most 1 %, and the four plain gable\nroofs sag by at most 0.05 m, each a little different from a seeded random.\nThe painting is trimmed and folded round the bevel at its own scale, so frames,\nplaque and niche stay on their painted places. Walls that face straight back,\nwhich no camera sees, are no longer drawn. 35 882 -> 36 074 triangles.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+cc8020487	author	Will Norris
+cc8020487	added	25
+cc8020487	deleted	0
+cc8020487	files	1
+cc8020487	body	The plan gets a status table, phase by phase, and the way the rest will be\nbuilt: soft corners with the painting folded round them, and modelled relief\non the side walls. The TODO item says what is left.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+5c3163adb	author	Will Norris
+5c3163adb	added	4
+5c3163adb	deleted	0
+5c3163adb	files	1
+5c3163adb	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+825461222	author	Will Norris
+825461222	added	4
+825461222	deleted	0
+825461222	files	1
+825461222	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+fd2714976	author	Will Norris
+fd2714976	added	4
+fd2714976	deleted	0
+fd2714976	files	1
+fd2714976	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+ebd2509ea	author	Will Norris
+ebd2509ea	added	2
+ebd2509ea	deleted	0
+ebd2509ea	files	1
+ebd2509ea	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+dac40f7db	author	Will Norris
+dac40f7db	added	4
+dac40f7db	deleted	0
+dac40f7db	files	1
+dac40f7db	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+6a907dfa2	author	Will Norris
+6a907dfa2	added	7
+6a907dfa2	deleted	0
+6a907dfa2	files	1
+6a907dfa2	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+1073a4078	author	Will Norris
+1073a4078	added	10
+1073a4078	deleted	0
+1073a4078	files	1
+1073a4078	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+e36792513	author	Will Norris
+e36792513	added	3
+e36792513	deleted	1
+e36792513	files	1
+e36792513	body	Will, 2026-12-04: the roof went to the ends of the building at too shallow a slope and showed above the lower steps with the forest through the gap; it must be steeper, entirely behind the front, and "add some geometry to cap the tops of the sides". Eaves 0.14 m inside the widest step, flat caps on both wall tops, back gable closed; a test holds the roof's profile inside the stepped silhouette. Level outputs regenerated; APK a5b14a5e3188a414a5198b3c674fd988839d785d6f33c5461c5110e628590f91.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+21e0dbec2	author	Will Norris
+21e0dbec2	added	4
+21e0dbec2	deleted	0
+21e0dbec2	files	1
+21e0dbec2	body	Will, 2026-12-04: day 20 "comical", day 23's roof "non-sensical". Day 20 had the generic cottage gable on a cylinder and sails hovering above it. Test, capture and level outputs regenerated; APK 7dfff7a2e9f51625617e5e4b7b56b87714ddd953fa85049d2edc199144e1ba70.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+3193acf94	author	Will Norris
+3193acf94	added	1
+3193acf94	deleted	1
+3193acf94	files	1
+3193acf94	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 d483e8c1f	author	Will Norris
 d483e8c1f	added	1
 d483e8c1f	deleted	1

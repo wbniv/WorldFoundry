@@ -6,6 +6,9 @@
   --set candles                  Candles Off and Night (lit: the score sets Time of day to Night, which the candles follow), Window lights off (the candles
                                  stay), and the forest and flicker checkboxes off (docs/plans/2026-12-04-advent-candles-and-time-of-day.md)
 
+  --set detail                   Building detail off and on again, with everything else at its default: the snow falls and the camera moves. Give it
+                                 --window 72, one whole swing of the camera (docs/plans/2026-12-03-advent-building-detail.md)
+
   recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
                                  the Level Settings form, then change one thing and put it back, with a window of steady frames each time
   windows                        prints the windows (seconds from the score's start)
@@ -60,7 +63,8 @@ CASES = {'sky': [(f'{label} off', [(f, 'DPAD_LEFT', 1) for f in fields]) for lab
                    ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])],
          'candles': [('Candles Off', [('Candles', 'DPAD_LEFT', 1)]), ('Candles Night', [('Candles', 'DPAD_RIGHT', 1)]), ('Window lights off', [('Window lights', 'DPAD_LEFT', 1)]),
                      ('Forest candles off', [('Forest candles', 'DPAD_LEFT', 1)]), ('Every forest tree off', [('Candles on every forest tree', 'DPAD_LEFT', 1)]),
-                     ('Flicker off', [('Flicker', 'DPAD_LEFT', 1)])]}
+                     ('Flicker off', [('Flicker', 'DPAD_LEFT', 1)])],
+         'detail': [('Building detail off', [('Building detail', 'DPAD_LEFT', 1)])]}
 BACK = {'DPAD_LEFT': 'DPAD_RIGHT', 'DPAD_RIGHT': 'DPAD_LEFT'}
 
 
@@ -89,7 +93,8 @@ def score(window: float, which: str = 'sky'):
         windows.append((label, round(at, 3), round(at + window, 3)))
         at += window
 
-    visit(SETUP)
+    if which != 'detail':                                    # that set is about the defaults
+        visit(SETUP)
     measure('on')
     for label, changes in CASES[which]:
         visit(changes)

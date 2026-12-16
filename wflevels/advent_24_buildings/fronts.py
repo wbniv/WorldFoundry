@@ -16,10 +16,96 @@ The traced numbers are read off the art on a 0.05 grid (docs/plans/2026-12-03-ad
 """
 from __future__ import annotations
 
+import math
+import random
 from dataclasses import dataclass, field
 from typing import Dict, List, Tuple
 
 Pt = Tuple[float, float, float]
+
+
+# ---- bodies that are not perfectly square (the plan's design point 5; Will, 2026-12-03: "they're PERFECTLY square"). These are the
+# limits; every door has its own values a little under them, from a seeded random, so a build always gives the same houses.
+BEVEL = 0.10                           # metres cut off each vertical edge of a body, along both walls
+BATTER = 0.01                          # how far the walls lean in: metres inwards a metre up, to the eave line
+RIDGE_SAG = 0.05                       # metres the middle of a ridge hangs below its ends
+SAG_DOORS = (1, 8, 16, 18)             # the gable roofs (3, 7 and 24 have ridges too, and Will approved those roofs as they are)
+SAG_STEPS = 4                          # a sagging slope is this many strips wide
+
+
+@dataclass(frozen=True)
+class Soft:
+    """The softened outline of a body w x d x h at any height: an octagon with bevelled corners that gets smaller upwards.
+
+    The painting keeps its scale: the front is narrower by the lean and ends at the bevel, and the painting is trimmed and folded round the
+    bevel with it. So a painted point keeps its x and z, and only its y follows the lean (point)."""
+    w: float
+    d: float
+    h: float
+    bevel: float = 0.0
+    batter: float = 0.0
+    sag: float = 0.0
+
+    def lean(self, z: float) -> float:
+        """How far the walls stand inside the footprint at height z. Nothing above the eave line leans further."""
+        return self.batter * min(max(z, 0.0), self.h)
+
+    def half(self, z: float) -> float:
+        return self.w / 2 - self.lean(z)
+
+    def depth(self, z: float) -> float:
+        return self.d / 2 - self.lean(z)
+
+    def flat(self, z: float) -> float:
+        """Half the width of the flat front, between the bevels."""
+        return self.half(z) - self.bevel
+
+    def point(self, p: Pt) -> Pt:
+        """Where a point of the square body, or of something standing on it or in front of it, goes. In x the painting stays where it is and
+        only what would stick out of the side is brought in; in y everything moves with the wall it belongs to."""
+        x, y, z = p
+        lean, sx, sy = self.lean(z), math.copysign(1, x), math.copysign(1, y)
+        x = x - sx * lean if abs(x) >= self.w / 2 - 1e-9 else sx * min(abs(x), self.half(z))
+        y = y - sy * lean if abs(y) >= self.d / 2 - 1e-9 else y * self.depth(z) / (self.d / 2)
+        return (x, y, z)
+
+    def outline(self, z: float, out: float = 0.0):
+        """The front of the octagon at height z, `out` metres proud of it, from the back of the left wall to the back of the right one."""
+        m, hx, hy, b = out * math.tan(math.pi / 8), self.half(z), self.depth(z), self.bevel
+        right = [(hx - b + m, -hy - out, z), (hx + out, -hy + b - m, z), (hx + out, hy, z)]
+        return [(-x, y, z) for x, y, _ in reversed(right)] + right
+
+    def push(self, p: Pt, normal: Pt, out: float) -> Pt:
+        """p moved `out` metres off its face. The corners of the octagon move along the mitre, so two neighbouring faces stay joined."""
+        x, y, z = p
+        for (a, b, _), (a1, b1, _) in zip(self.outline(z), self.outline(z, out)):
+            if abs(x - a) < 5e-3 and abs(y - b) < 5e-3 and b < 0:
+                return (a1, b1, z)
+        n = math.sqrt(sum(c * c for c in normal))
+        return tuple(c + k / n * out for c, k in zip(p, normal))
+
+
+def soft(n: int, W: float, d: float, wall_h: float) -> Soft:
+    rng = random.Random(104729 * n)
+    return Soft(W, d, wall_h, BEVEL * rng.uniform(.8, 1), BATTER * rng.uniform(.75, 1), RIDGE_SAG * rng.uniform(.7, 1) if n in SAG_DOORS else 0.0)
+
+
+def sag_strips(quad, sag: float, uvs=None, steps: int = SAG_STEPS):
+    """A roof slope (eave, eave, ridge, ridge in either order) as strips whose ridge hangs `sag` lower in the middle: [(points, uvs)]."""
+    top = max(p[2] for p in quad)
+    ridge = [abs(p[2] - top) < 1e-6 for p in quad]
+    if not sag or len(quad) != 4 or sum(ridge) != 2:
+        return [(list(quad), uvs)]
+    k = next(i for i in range(4) if not ridge[i] and not ridge[(i + 1) % 4])      # the eave runs from k to k + 1
+    (a, b, c, e), uv = [quad[(k + i) % 4] for i in range(4)], None if uvs is None else [uvs[(k + i) % 4] for i in range(4)]
+    mix = lambda p, q, t: tuple(i + (j - i) * t for i, j in zip(p, q))
+    low = lambda p, t: (p[0], p[1], p[2] - sag * 4 * t * (1 - t))
+    out = []
+    for i in range(steps):
+        t0, t1 = i / steps, (i + 1) / steps
+        out.append(([mix(a, b, t0), mix(a, b, t1), low(mix(e, c, t1), t1), low(mix(e, c, t0), t0)],
+                    None if uv is None else [mix(uv[0], uv[1], t0), mix(uv[0], uv[1], t1), mix(uv[3], uv[2], t1), mix(uv[3], uv[2], t0)]))
+    return out
 
 
 @dataclass
@@ -29,6 +115,9 @@ class Fit:
     facade: List[Tuple[List[Pt], List[Tuple[float, float]], Pt]] = field(default_factory=list)
     solid: List[Tuple[List[Pt], str, Pt]] = field(default_factory=list)
     roof: List[Tuple[List[Pt], Pt]] = field(default_factory=list)
+    top_v: float = 0.0                 # the art row at the eave line: the wall shows the art from here down (walls)
+    houses: int = 1                    # how many times the wall shows the art side by side (day 3)
+    soft: Soft = None
 
 
 # stepped gable of day 3, traced (trace_outline.py, outlines.json): (v top, v bottom, u left, u right) of each crow step above the
@@ -53,13 +142,63 @@ def _quad(pts, normal, uvs=None):
     return list(pts), uvs, normal
 
 
-def _wall_box(W, d, h, fy):
-    """Four walls and the floor of a body, vertex-coloured; the painted front goes over the front wall."""
-    x0, x1, y1 = -W / 2, W / 2, fy + d
-    return [([(x0, fy, 0), (x1, fy, 0), (x1, fy, h), (x0, fy, h)], 'wall', (0, -1, 0)),
-            ([(x0, y1, 0), (x1, y1, 0), (x1, y1, h), (x0, y1, h)], 'wall', (0, 1, 0)),
-            ([(x0, fy, 0), (x0, y1, 0), (x0, y1, h), (x0, fy, h)], 'wall', (-1, 0, 0)),
-            ([(x1, fy, 0), (x1, y1, 0), (x1, y1, h), (x1, fy, h)], 'wall', (1, 0, 0))]
+# How far in from its edge a door's art still paints the sky beside the building: the folded corner takes the wall next to it instead
+SKY_EDGE = {6: .018, 8: .026, 9: .013, 14: .031, 17: .009}
+
+
+def walls(fit: Fit, sky: float = 0.0):
+    """The walls of a softened body: the painted front, folded round its two bevels, the two sides, the back and its bevels."""
+    so, h = fit.soft, fit.wall_h
+    lo, hi = so.outline(0.0), so.outline(h)
+    W, hw = so.w, so.w / fit.houses
+    uv = lambda x, z, k: ((x + W / 2 - k * hw) / hw, 1 - (1 - fit.top_v) * z / h)
+    last, e = fit.houses - 1, W / 2 - sky * hw
+    inside = lambda uvs: [(min(max(u, sky), 1 - sky), v) for u, v in uvs] if sky else uvs
+    for i, k, out in ((1, 0, (-1, -1, 0)), (3, last, (1, -1, 0))):               # the bevels carry the strip of the art that belongs there
+        pts = [lo[i], lo[i + 1], hi[i + 1], hi[i]]
+        fit.facade.append((pts, inside([uv(x, z, k) for x, _, z in pts]), out))
+    strip = e < so.flat(h)                         # the painted sky reaches past the bevel on to the flat front
+    if strip:
+        for s_, k in ((-1, 0), (1, last)):
+            pts = [(s_ * x, -so.depth(z), z) for x, z in ((e, 0.0), (so.flat(0.0), 0.0), (so.flat(h), h), (e, h))]
+            pts = pts[::s_]                        # seen from the front, both go round the same way
+            fit.facade.append((pts, inside([uv(x, z, k) for x, _, z in pts]), (0, -1, 0)))
+    for k in range(fit.houses):
+        edge = lambda i, z: -W / 2 + i * hw if 0 < i < fit.houses else math.copysign(e if strip else so.flat(z), i - .5)
+        pts = [(edge(i, z), -so.depth(z), z) for i, z in ((k, 0.0), (k + 1, 0.0), (k + 1, h), (k, h))]
+        fit.facade.append((pts, [uv(x, z, k) for x, _, z in pts], (0, -1, 0)))
+    b = so.bevel
+    for s_ in (-1, 1):
+        side = lambda y, z: (s_ * so.half(z), y * (so.depth(z) - b), z)
+        back = lambda z: (s_ * so.flat(z), so.depth(z), z)
+        fit.solid += [([side(-1, 0.0), side(1, 0.0), side(1, h), side(-1, h)], 'wall', (s_, 0, 0)),
+                      ([side(1, 0.0), back(0.0), back(h), side(1, h)], 'wall', (s_, 1, 0))]
+        if so.bevel:                   # what stands on the wall keeps square corners, like a cornice: its underside over the bevel
+            x, y = so.half(h), -so.depth(h)
+            fit.solid.append(([(s_ * (x - b), y, h), (s_ * x, y, h), (s_ * x, y + b, h)], 'wall', (0, 0, -1)))
+    fit.solid.append(([(-so.flat(0.0), so.depth(0.0), 0.0), (so.flat(0.0), so.depth(0.0), 0.0), (so.flat(h), so.depth(h), h),
+                       (-so.flat(h), so.depth(h), h)], 'wall', (0, 1, 0)))
+
+
+def soften(fit: Fit, so: Soft, keep=(), sky: float = 0.0) -> Fit:
+    """Bring the roofs and the skyline of a square body in to the softened one, and add its walls. keep: the keys of solid faces that stay
+    (a roof that overhangs the walls stays too: it covers them either way)."""
+    def facade(pts, uvs, normal):
+        moved = [so.point(p) for p in pts]
+        (xa, ua), (xb, ub) = [f((p[0], q[0]) for p, q in zip(pts, uvs)) for f in (min, max)]
+        return moved, [(u + (m[0] - p[0]) * (ub - ua) / (xb - xa), v) for p, m, (u, v) in zip(pts, moved, uvs)], normal
+    fit.soft = so
+    fit.facade = [facade(*f) for f in fit.facade]
+    fit.solid = [(pts if key in keep else [so.point(p) for p in pts], key, o) for pts, key, o in fit.solid]
+    if all(abs(x) <= so.w / 2 + 1e-9 for pts, _ in fit.roof for x, _, _ in pts):
+        fit.roof = [([so.point(p) for p in pts], o) for pts, o in fit.roof]
+    walls(fit, sky)
+    return fit
+
+
+def box(n: int, W: float, d: float, wall_h: float) -> Fit:
+    """A plain body with the whole art on its front (the timber houses 16 and 18): the generator adds the gable roof."""
+    return soften(Fit(wall_h, 0.0), soft(n, W, d, wall_h))
 
 
 def stepped(W: float, d: float, wall_v: float = WALL_V_3, houses: int = HOUSES_3) -> Fit:
@@ -71,7 +210,7 @@ def stepped(W: float, d: float, wall_v: float = WALL_V_3, houses: int = HOUSES_3
     wall_h = z(wall_v)
     hw = W / houses
     xs = row_xscale(W, houses)
-    fit = Fit(wall_h, rise=H - wall_h)
+    fit = Fit(wall_h, rise=H - wall_h, top_v=wall_v, houses=houses)
     t, y0, y1 = 0.3, fy + 0.3, fy + d
     e = (STEPS_3[0][3] - 0.5) * ART_3 * xs - STEPPED_EAVE_INSET           # half the roof's width at the eaves
     ridge = wall_h + e * math.tan(math.radians(STEPPED_PITCH))
@@ -79,13 +218,6 @@ def stepped(W: float, d: float, wall_v: float = WALL_V_3, houses: int = HOUSES_3
     for k in range(houses):
         cx = (k - (houses - 1) / 2) * hw
         xl, xr = cx - hw / 2, cx + hw / 2
-        fit.facade.append(_quad([(xl, fy, 0), (xr, fy, 0), (xr, fy, wall_h), (xl, fy, wall_h)], (0, -1, 0),
-                                [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
-        fit.solid.append(([(xl, y1, 0), (xr, y1, 0), (xr, y1, wall_h), (xl, y1, wall_h)], 'wall', (0, 1, 0)))
-        if k == 0:
-            fit.solid.append(([(xl, fy, 0), (xl, y1, 0), (xl, y1, wall_h), (xl, fy, wall_h)], 'wall', (-1, 0, 0)))
-        if k == houses - 1:
-            fit.solid.append(([(xr, fy, 0), (xr, y1, 0), (xr, y1, wall_h), (xr, fy, wall_h)], 'wall', (1, 0, 0)))
         pieces = [([(a, vb), (b, vb), (b, vt), (a, vt)], t / ART_3) for vt, vb, a, b in STEPS_3]
         pieces.append((list(FINIAL_3), t / ART_3))
         for wing in WINGS_3:
@@ -113,9 +245,7 @@ def gable_end(W: float, d: float, wall_h: float, eave_v: float = 0.19, peak_u: f
     slope = zl(0) - wall_h
     apex = zl(0) + slope * x_edge / (W / 2 - x_edge)  # the bargeboard line continued to the middle
     fit = Fit(wall_h, rise=apex - wall_h)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, eave_v), (0, eave_v)]))
+    fit.top_v = eave_v
     # the textured gable: a trapezoid from the eave line to the top of the art
     fit.facade.append(_quad([(-W / 2, fy, wall_h), (W / 2, fy, wall_h), (x_edge, fy, zl(0)), (-x_edge, fy, zl(0))], (0, -1, 0),
                             [(0, eave_v), (1, eave_v), (1 - peak_u, 0), (peak_u, 0)]))
@@ -140,9 +270,7 @@ def cross_gable(W: float, d: float, wall_v: float = 0.285) -> Fit:
     wall_h = z(wall_v)
     ridge = H
     fit = Fit(wall_h, rise=ridge - wall_h)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
+    fit.top_v = wall_v
     # the slate band on the front slope: eave at the front, ridge over the middle of the depth
     fit.facade.append(_quad([(-W / 2, fy, wall_h), (W / 2, fy, wall_h), (W / 2, 0.0, ridge), (-W / 2, 0.0, ridge)], (0, -0.8, 0.6),
                             [(0, wall_v), (1, wall_v), (1, 0), (0, 0)]))
@@ -162,18 +290,13 @@ def cross_gable(W: float, d: float, wall_v: float = 0.285) -> Fit:
     return fit
 
 
-import math
-
-
 def low_roof(W: float, d: float, wall_h: float, rise: float = 0.7, inset: float = 0.6, top_v: float = 0.0,
              glass: bool = False) -> Fit:
     """Flat-topped art (2, 10, 11, 17, 19, 21, 22): the art covers the whole wall, and a low hip roof sits behind the painted
     cornice instead of a generic slate gable. glass: the roof is vertex-coloured glazing, not the slate texture."""
     fy = -d / 2
     fit = Fit(wall_h, rise)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, top_v), (0, top_v)]))
+    fit.top_v = top_v
     _frustum(fit, W, d, fy, wall_h, rise, inset, glass)
     return fit
 
@@ -204,9 +327,7 @@ def mansard(W: float, d: float, top_v: float = 0.13) -> Fit:
     wall_h = (1 - top_v) * H
     rise = top_v * H
     fit = Fit(wall_h, rise)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, top_v), (0, top_v)]))
+    fit.top_v = top_v
     inset = 0.7
     ub = (W / 2 - inset) / W
     _frustum(fit, W, d, fy, wall_h, rise, inset, front_uv=[(0, top_v), (1, top_v), (0.5 + ub, 0.0), (0.5 - ub, 0.0)])
@@ -275,9 +396,7 @@ def arched(W: float, d: float, profile=ARCH_12, wall_v: float = WALL_V_12) -> Fi
     wall_h = (1 - wall_v) * H
     pts = list(profile) + [(1 - u, v) for u, v in reversed(profile[:-1])]
     fit = Fit(wall_h, H - wall_h)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
+    fit.top_v = wall_v
     t = 0.3
     extrude_pieces(fit, [([(ua, wall_v), (ub, wall_v), (ub, vb), (ua, va)], t / W) for (ua, va), (ub, vb) in zip(pts, pts[1:])], W, fy)
     for (ua, va), (ub, vb) in zip(pts, pts[1:]):      # the barrel roof behind the strips
@@ -318,9 +437,7 @@ def pagoda(W: float, d: float, g=PAGODA_14) -> Fit:
     z = lambda v: (1 - v) * H
     wall_h = z(g['wall_v'])
     fit = Fit(wall_h, H - wall_h)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, g['wall_v']), (0, g['wall_v'])]))
+    fit.top_v = g['wall_v']
     o = g['overhang']
     a, b = W / 2 + o, d / 2 + o
     # the low roof: its ridge at low_ridge_v runs almost to the ends (the art's side roofs are level from u 0.03 to 0.27), and
@@ -351,31 +468,44 @@ def silhouette_envelope(fit: Fit, u: float, W: float) -> float:
                 best = zz if best is None or zz > best else best
     return 1.0 if best is None else 1 - best / W
 
-def gatehouse(W: float, d: float, wall_v: float = 0.10, tower_u: float = 0.17) -> Fit:
-    """Day 9: the art is a square gatehouse, a crenellated curtain between two taller square towers, with an arched door."""
+# Day 9's battlements, read off the art: (u from, u to) of the merlons on the curtain and on the left tower (mirrored for the right one); v of
+# the crenel floors and of the merlon tops
+CURTAIN_9, CURTAIN_V_9 = ((.203, .265), (.298, .355), (.390, .440), (.475, .530), (.563, .615), (.650, .700), (.740, .797)), (.080, .043)
+TOWER_9, TOWER_V_9 = ((.005, .045), (.080, .120), (.147, .197)), (.046, .008)
+MERLON_DEPTH = 0.35
+
+
+def gatehouse(W: float, d: float, tower_u: float = 0.20, bevel: float = 0.0, lean: float = 0.0) -> Fit:
+    """Day 9: the art is a square gatehouse, a crenellated curtain between two taller square towers, with an arched door. The merlons are cut
+    from the art and stand on the walls (they were one plain block on each tower and none on the curtain until 2026-12-16)."""
     fy = -d / 2
     H = W
-    wall_h = (1 - wall_v) * H
-    fit = Fit(wall_h, 0.98 * H + 0.5 - wall_h)       # the tower tops and their merlons
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, wall_v), (0, wall_v)]))
+    wall_v, tower_v = CURTAIN_V_9[0], TOWER_V_9[0]
+    wall_h, th = (1 - wall_v) * H, (1 - tower_v) * H
+    fit = Fit(wall_h, (1 - TOWER_V_9[1]) * H - wall_h)
+    fit.top_v = wall_v
     tw = tower_u * W
-    th = 0.98 * H
+    c = W / 2 - lean - bevel                            # the outer corner of a tower is bevelled like the wall below it
+    u = lambda px: 0.5 + px / W
     for sx in (-1, 1):
-        x0, x1 = (sx * (W / 2 - tw), sx * W / 2) if sx > 0 else (-W / 2, -(W / 2 - tw))
+        x0, x1 = (W / 2 - tw, W / 2) if sx > 0 else (-W / 2, -(W / 2 - tw))
         # the tower rises above the curtain: front, top and sides (the front takes the art's tower top)
-        u0, u1 = (0.5 + x0 / W), (0.5 + x1 / W)
-        fit.facade.append(_quad([(x0, fy, wall_h), (x1, fy, wall_h), (x1, fy, th), (x0, fy, th)], (0, -1, 0), [(u0, wall_v), (u1, wall_v), (u1, 0.02), (u0, 0.02)]))
-        fit.solid += [([(x0, fy, th), (x1, fy, th), (x1, fy + d, th), (x0, fy + d, th)], 'stone', (0, 0, 1)),
-                      ([(x0, fy, wall_h), (x0, fy + d, wall_h), (x0, fy + d, th), (x0, fy, th)], 'wall', (-1, 0, 0)),
-                      ([(x1, fy, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x1, fy, th)], 'wall', (1, 0, 0)),
-                      ([(x0, fy + d, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x0, fy + d, th)], 'wall', (0, 1, 0))]
-        for k in range(3):                              # merlons on the tower top
-            mx = x0 + (k + 0.5) * (x1 - x0) / 3
-            fit.solid.append(([(mx - .25, fy + .1, th), (mx + .25, fy + .1, th), (mx + .25, fy + .1, th + .5), (mx - .25, fy + .1, th + .5)], 'stone', (0, -1, 0)))
-    # the curtain top between the towers: a flat roof with merlons along the front
+        f0, f1 = max(x0, -c), min(x1, c)
+        fit.facade.append(_quad([(f0, fy, wall_h), (f1, fy, wall_h), (f1, fy, th), (f0, fy, th)], (0, -1, 0), [(u(f0), wall_v), (u(f1), wall_v), (u(f1), tower_v), (u(f0), tower_v)]))
+        if bevel:
+            a, b = (sx * c, fy), (sx * W / 2, fy + bevel)
+            fit.facade.append(([(*a, wall_h), (*b, wall_h), (*b, th), (*a, th)][::sx],      # seen from the front, both go round the same way
+                               [(u(a[0]), wall_v), (u(b[0]), wall_v), (u(b[0]), tower_v), (u(a[0]), tower_v)][::sx], (sx, -1, 0)))
+        y0, y1 = (fy + bevel if sx < 0 else fy), (fy + bevel if sx > 0 else fy)      # where the left and the right wall of the tower start
+        fit.solid += [([(f0, fy, th), (f1, fy, th), (x1, y1, th), (x1, fy + d, th), (x0, fy + d, th), (x0, y0, th)], 'stone', (0, 0, 1)),
+                      ([(x0, y0, wall_h), (x0, fy + d, wall_h), (x0, fy + d, th), (x0, y0, th)], 'stone', (-1, 0, 0)),
+                      ([(x1, y1, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x1, y1, th)], 'stone', (1, 0, 0)),
+                      ([(x0, fy + d, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x0, fy + d, th)], 'stone', (0, 1, 0))]
+    # the curtain top between the towers: a flat roof
     fit.solid.append(([(-W / 2 + tw, fy, wall_h), (W / 2 - tw, fy, wall_h), (W / 2 - tw, fy + d, wall_h), (-W / 2 + tw, fy + d, wall_h)], 'stone', (0, 0, 1)))
+    towers = TOWER_9 + tuple((1 - ub, 1 - ua) for ua, ub in TOWER_9)
+    extrude_pieces(fit, [([(ua, lo), (ub, lo), (ub, hi), (ua, hi)], MERLON_DEPTH / W)
+                         for spans, (lo, hi) in ((CURTAIN_9, CURTAIN_V_9), (towers, TOWER_V_9)) for ua, ub in spans], W, fy, key='stone')
     return fit
 
 
@@ -424,7 +554,7 @@ def gothic_envelope(u: float, g=GOTHIC_13) -> float:
     return best
 
 
-def extrude_pieces(fit, pieces, W, fy, xs=1.0, cx=0.0):
+def extrude_pieces(fit, pieces, W, fy, xs=1.0, cx=0.0, key='wall'):
     """Cut each convex UV polygon out of a uniformly scaled art (x = (u - 0.5) W, z = (1 - v) W) and extrude it back by its
     depth (in units of W): the front takes the art, the back and the sides are the body colour. The first edge of each
     polygon sits on what is below it, so it gets no side face."""
@@ -433,12 +563,12 @@ def extrude_pieces(fit, pieces, W, fy, xs=1.0, cx=0.0):
         front = [(cx + (u - .5) * W * xs, fy, (1 - v) * W) for u, v in poly]
         back = [(px, fy + t, pz) for px, _, pz in front]
         fit.facade.append((front, list(poly), (0, -1, 0)))
-        fit.solid.append((back[::-1], 'wall', (0, 1, 0)))
+        fit.solid.append((back[::-1], key, (0, 1, 0)))
         for i in range(1, len(poly)):
             a, b = front[i], front[(i + 1) % len(poly)]
             ex, ez = b[0] - a[0], b[2] - a[2]
             ln = math.hypot(ex, ez)
-            fit.solid.append(([a, (a[0], fy + t, a[2]), (b[0], fy + t, b[2]), b], 'wall', (ez / ln, 0, -ex / ln)))
+            fit.solid.append(([a, (a[0], fy + t, a[2]), (b[0], fy + t, b[2]), b], key, (ez / ln, 0, -ex / ln)))
 
 
 def painted_envelope(fit: Fit, u: float) -> float:
@@ -460,9 +590,7 @@ def gothic_gable(W: float, d: float, g=GOTHIC_13) -> Fit:
     wall_h = z(g['parapet_v'])
     rise = g['roof_rise']
     fit = Fit(wall_h, rise)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, g['parapet_v']), (0, g['parapet_v'])]))
+    fit.top_v = g['parapet_v']
     extrude_pieces(fit, gothic_pieces(g), W, fy)
     _frustum(fit, W, d, fy, wall_h, rise, g['roof_inset'])
     return fit
@@ -474,9 +602,7 @@ def pediment(W: float, d: float, eave_v: float = 0.155) -> Fit:
     fy, H = -d / 2, W
     wall_h = (1 - eave_v) * H
     fit = Fit(wall_h, rise=H - wall_h)
-    fit.solid += _wall_box(W, d, wall_h, fy)
-    fit.facade.append(_quad([(-W / 2, fy, 0), (W / 2, fy, 0), (W / 2, fy, wall_h), (-W / 2, fy, wall_h)], (0, -1, 0),
-                            [(0, 1), (1, 1), (1, eave_v), (0, eave_v)]))
+    fit.top_v = eave_v
     t = 0.35
     extrude_pieces(fit, [([(0.0, eave_v), (1.0, eave_v), (0.5, 0.0)], t / W)], W, fy)
     o, y0, y1, eave = 0.3, fy + t, fy + d + 0.3, wall_h - 0.1
@@ -531,6 +657,12 @@ LANCET = {13: {'skip': ((0.4299, 0.758), (0.5064, 0.758))}}
 LANCET_RISE, LANCET_RISE_MAX = 0.6, 0.55            # the arch rises 0.6 of the window's width, but never over 0.55 of its height
 
 
+# Painted glass that is not a window in the wall, as (u from, u to, v from) of the middles that get no frame: day 17's centre is an iron arch with a
+# glazed door and side lights, all curved, and the boxes round them stood in front of the ironwork; days 12, 13 and 15 have arched doorways; and
+# day 10's is a lamp (the sweep of 2026-12-16).
+NO_FRAME = {10: (.60, .70, 0), 12: (.40, .61, 0), 13: (.42, .58, .65), 15: (.40, .60, .65), 17: (.30, .70, 0)}
+
+
 def window_shapes(n: int, W: float, wall_h: float, table):
     """(rect, lancet) for each window of door n that sits on the wall and has a believable size; rect is (x0, x1, z0, z1) in
     world metres and lancet says the head is a pointed arch."""
@@ -547,7 +679,10 @@ def window_shapes(n: int, W: float, wall_h: float, table):
                     continue
                 out.append(((x0, x1, z0, z1), False))
         return out
+    lo, hi, top = NO_FRAME.get(n, (1, 0, 0))
     for u0, v0, u1, v1 in table:
+        if lo < (u0 + u1) / 2 < hi and v0 > top:
+            continue
         x0, x1 = (u0 - .5) * W, (u1 - .5) * W
         z1, z0 = z_of_v(n, W, wall_h, v0), z_of_v(n, W, wall_h, v1)
         if z0 < 0.15 or z1 > wall_h - 0.1 or not (0.3 <= x1 - x0 <= 2.4) or not (0.4 <= z1 - z0 <= 3.2):
@@ -630,6 +765,14 @@ def relief(rects, fy: float, lancet=()):
 
 
 def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
+    """Door n's fitted body, softened (Soft)."""
+    so = soft(n, W, d, square(n, W, d, wall_h).wall_h)
+    return soften(square(n, W, d, wall_h, so), so, keep=('slate', 'gold') if KINDS[n] == 'pagoda' else (),     # day 14's roofs overhang
+                  sky=SKY_EDGE.get(n, 0.0))
+
+
+def square(n: int, W: float, d: float, wall_h: float, so: Soft = Soft(1, 1, 1)) -> Fit:
+    """What stands on door n's walls, over the square body."""
     kind = KINDS[n]
     if kind == 'stepped':
         return stepped(W, d)
@@ -651,7 +794,7 @@ def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
         return gothic_gable(W, d)
     if kind == 'pediment':
         return pediment(W, d)
-    return gatehouse(W, d)
+    return gatehouse(W, d, bevel=so.bevel, lean=so.lean(wall_h))
 
 
 # ---- Phase 3 landmarks (behind the Building detail checkbox): the day 10 awning, the day 14 skirts, the day 7 hood and dormers
@@ -705,7 +848,7 @@ def skirt(x0: float, x1: float, z: float, fy: float, depth: float = 0.45, sag: f
         outer = lambda x: (x, fy - depth, z - sag + up(x))
         faces.append(([inner(a), inner(b), outer(b), outer(a)], 'skirt', (0, -0.5, 0.85)))
         o1, o2 = outer(a), outer(b)
-        faces.append(([o1, o2, (o2[0], o2[1], o2[2] - 0.12), (o1[0], o1[1], o1[2] - 0.12)], 'skirt', (0, -1, 0)))
+        faces.append(([o1, o2, (o2[0], o2[1], o2[2] - 0.12), (o1[0], o1[1], o1[2] - 0.12)], 'eave', (0, -1, 0)))
     return faces
 
 
@@ -760,15 +903,16 @@ def tudor_extras(W: float, d: float, wall_h: float, fy: float):
 PLINTH_H, PLINTH_OUT = 0.28, 0.09
 
 
-def plinth(W: float, d: float, fy: float):
-    """A base course round the front and the two sides, standing 0.09 m proud of the wall and 0.28 m high (Building detail).
-    Returns [(points, outward)]; the tops take the snow."""
-    o, h = PLINTH_OUT, PLINTH_H
-    x0, x1, yb = -W / 2 - o, W / 2 + o, fy + d
-    yf = fy - o
-    return [([(x0, yf, 0), (x1, yf, 0), (x1, yf, h), (x0, yf, h)], (0, -1, 0)),
-            ([(x0, yf, 0), (x0, yb, 0), (x0, yb, h), (x0, yf, h)], (-1, 0, 0)),
-            ([(x1, yf, 0), (x1, yf, h), (x1, yb, h), (x1, yb, 0)], (1, 0, 0)),
-            ([(x0, yf, h), (x1, yf, h), (x1, fy, h), (x0, fy, h)], (0, 0, 1)),
-            ([(x0, fy, h), (-W / 2, fy, h), (-W / 2, yb, h), (x0, yb, h)], (0, 0, 1)),
-            ([(W / 2, fy, h), (x1, fy, h), (x1, yb, h), (W / 2, yb, h)], (0, 0, 1))]
+def course(so: Soft, z0: float, z1: float, out: float, front: bool = True, sides=(-1, 1)):
+    """A band standing `out` metres proud of the walls from z0 to z1, following the softened outline: along the front (or only round the
+    corner, with front False) and the given sides. Returns [(points, outward)]: the faces, then the tops, which take the snow."""
+    lo, hi, wall = so.outline(z0, out), so.outline(z1, out), so.outline(z1)
+    outward = ((-1, 0, 0), (-1, -1, 0), (0, -1, 0), (1, -1, 0), (1, 0, 0))
+    runs = [i for i in range(5) if (i == 2 and front) or (i < 2 and -1 in sides) or (i > 2 and 1 in sides)]
+    return ([([lo[i], lo[i + 1], hi[i + 1], hi[i]], outward[i]) for i in runs]
+            + [([hi[i], hi[i + 1], wall[i + 1], wall[i]], (0, 0, 1)) for i in runs])
+
+
+def plinth(so: Soft):
+    """A base course round the front and the two sides, standing 0.09 m proud of the wall and 0.28 m high (Building detail)."""
+    return course(so, 0.0, PLINTH_H, PLINTH_OUT)

@@ -96,7 +96,7 @@ def test_day_thirteens_windows_have_pointed_frames_inside_the_boxed_ones():
     w, d, h, _ = L.BODY[13]
     shapes = fronts.window_shapes(13, w, h, table['13'])
     rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
-    assert sum(lancets) >= 20 and not all(lancets), 'the lancets are pointed, the two door leaves stay flat-topped'
+    assert len(lancets) >= 20 and all(lancets), 'every window is pointed; the glass of the arched doorway gets no frame (fronts.NO_FRAME)'
     w12, _, h12, _ = L.BODY[12]
     other = fronts.window_shapes(12, w12, h12, table['12'])
     assert not any(lc for _, lc in other), 'only the gothic front has lancets'
@@ -133,10 +133,10 @@ def test_phase_three_landmarks_are_small_shallow_and_on_their_walls():
 
 def test_the_plinth_is_low_shallow_and_snowy_on_top():
     w, d, h, _ = L.BODY[3]
-    faces = fronts.plinth(w, d, -d / 2)
+    faces = fronts.plinth(fronts.soft(3, w, d, h))
     assert max(z for pts, _ in faces for _, _, z in pts) == pytest.approx(fronts.PLINTH_H)
     assert min(y for pts, _ in faces for _, y, _ in pts) == pytest.approx(-d / 2 - fronts.PLINTH_OUT)
-    assert sum(1 for _, o in faces if o == (0, 0, 1)) == 3, 'the tops that take the snow'
+    assert sum(1 for _, o in faces if o == (0, 0, 1)) == 5, 'the tops that take the snow: front, two bevels, two sides'
 
 
 def test_the_yaw_is_small_seeded_and_does_not_touch_the_cylinders():
@@ -203,12 +203,15 @@ def test_a_revised_front_is_uniform_and_its_skyline_follows_the_traced_art(n):
                 hw, off = w / fronts.HOUSES_3, x - (u - 0.5) * fronts.ART_3 * fronts.row_xscale(w)
                 assert min(abs(off - k * hw) for k in (-1, 0, 1)) < 0.02 and z == pytest.approx((1 - v) * fronts.ART_3, abs=0.02), (n, x, z, u, v)
                 continue
-            assert x == pytest.approx((u - 0.5) * w, abs=0.02) and z == pytest.approx((1 - v) * w, abs=0.02), (n, x, z, u, v)
+            edge = fronts.SKY_EDGE.get(n, 0)                                # out here the art paints the sky beside the house: the wall goes on instead
+            beside = edge and abs(x) >= (0.5 - edge) * w - 1e-9 and min(u, 1 - u) == pytest.approx(edge)
+            assert (beside or x == pytest.approx((u - 0.5) * w, abs=0.02)) and z == pytest.approx((1 - v) * w, abs=0.02), (n, x, z, u, v)
     trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())[str(n)]
     cols = trace['columns']
-    err = sorted(abs(fronts.painted_envelope(fit, (k + .5) / cols) - t) for k, t in enumerate(trace['top_v']))
-    mean, p90 = sum(err) / cols, err[int(0.9 * cols)]
-    assert mean <= 0.01 and p90 <= 0.025, (n, mean, p90)
+    trim = fit.soft.lean(h) / w                                             # the walls lean in: this much of the art is trimmed at each end of the top
+    err = sorted(abs(fronts.painted_envelope(fit, (k + .5) / cols) - t) for k, t in enumerate(trace['top_v']) if trim <= (k + .5) / cols <= 1 - trim)
+    mean, p90 = sum(err) / len(err), err[int(0.9 * len(err))]
+    assert len(err) >= cols - 6 and mean <= 0.01 and p90 <= 0.025, (n, mean, p90)
 
 
 def test_day_fourteen_keeps_its_curved_roofs_and_their_silhouette_follows_the_traced_art():
@@ -263,7 +266,7 @@ def test_day_threes_roof_is_steep_wholly_behind_the_stepped_front_and_capped():
     # the wall tops outside the eaves are capped, flat at the eave height, out to the walls (and between the houses) over the full depth
     caps = [pts for pts, normal in fit.roof if normal == (0, 0, 1)]
     assert len(caps) == 2 * n_h
-    assert sorted(min(px for px, _, _ in pts) for pts in caps)[0] == -w / 2 and max(px for pts in caps for px, _, _ in pts) == w / 2
+    assert sorted(min(px for px, _, _ in pts) for pts in caps)[0] == -fit.soft.half(h) and max(px for pts in caps for px, _, _ in pts) == fit.soft.half(h)
     assert all(len({round(z, 6) for _, _, z in pts}) == 1 and abs(pts[0][2] - h) < 0.02 for pts in caps)
     # and every house's back gable is closed
     back = [pts for pts, key, normal in fit.solid if normal == (0, 1, 0) and len(pts) == 3]
@@ -277,8 +280,10 @@ def test_day_three_is_three_houses_each_forty_percent_of_the_old_width_and_touch
     assert fronts.HOUSES_3 == 3
     old_width = fronts.ART_3
     assert w / fronts.HOUSES_3 == pytest.approx(0.4 * old_width)
-    fronts_ = [pts for pts, uvs, normal in fit.facade if tuple(normal) == (0, -1, 0) and len(pts) == 4 and uvs[0] == (0, 1)]
-    assert len(fronts_) == 3
+    fronts_ = [pts for pts, uvs, normal in fit.facade if len(pts) == 4 and uvs[0][1] == 1 and uvs[1][1] == 1]
+    fronts_.sort(key=lambda p: min(x for x, _, _ in p))
+    assert len(fronts_) == 5, 'three fronts, and the folds round the two bevelled corners'
+    fronts_ = [fronts_[0] + fronts_[1], fronts_[2], fronts_[3] + fronts_[4]]          # an end house is its flat front and its fold
     spans = sorted((min(x for x, _, _ in p), max(x for x, _, _ in p)) for p in fronts_)
     assert all(b[0] == pytest.approx(a[1]) for a, b in zip(spans, spans[1:])), 'the houses touch'
     assert spans[0][0] == pytest.approx(-w / 2) and spans[-1][1] == pytest.approx(w / 2)

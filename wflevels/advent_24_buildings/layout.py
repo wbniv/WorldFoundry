@@ -19,14 +19,14 @@ TERRACE_DEPTH = 9.0
 BODY = {
     1: (6.5, 5.0, 4.4, 2.5), 2: (8.4, 5.0, 6.0, 3.48), 3: (8.4, 5.0, 4.87, 4.06), 4: (7.6, 5.0, 6.61, 4.33),
     5: (5.0, 5.0, 10.0, 5.4), 6: (7.6, 5.0, 6.08, 4.56), 7: (6.6, 5.0, 4.72, 3.89), 8: (8.0, 6.0, 6.76, 4.16),
-    9: (7.5, 5.0, 6.75, 4.65), 10: (7.0, 5.0, 6.0, 4.38), 11: (7.0, 5.0, 6.4, 2.43), 12: (8.0, 6.0, 6.82, 4.64),
+    9: (7.5, 5.0, 6.9, 4.65), 10: (7.0, 5.0, 6.0, 4.38), 11: (7.0, 5.0, 6.4, 2.43), 12: (8.0, 6.0, 6.82, 4.64),
     13: (6.4, 6.0, 5.86, 3.55), 14: (6.4, 5.0, 5.44, 3.01), 15: (6.0, 6.0, 5.0, 3.35), 16: (6.6, 5.0, 5.0, 2.6),
     17: (8.0, 6.0, 8.0, 5.04), 18: (6.2, 5.0, 4.6, 2.6), 19: (9.0, 6.0, 9.0, 7.2), 20: (4.4, 4.4, 7.5, 1.5),
     21: (9.0, 6.0, 6.8, 4.56), 22: (7.6, 5.0, 6.4, 3.2), 23: (3.8, 3.8, 11.0, 3.2), 24: (9.0, 6.0, 4.8, 3.26),
 }
 # Fitted fronts (fronts.py, plan 2026-12-03-advent-building-detail.md): BODY's h is the eave line for these doors, ROOF_RISE
 # is how far the roof peaks above it, and ph puts the plaque on the painted medallion of the art.
-ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.14, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.24, 9: 1.1, 10: 0.7, 11: 0.7, 12: 1.18, 13: 2.3, 14: 0.96, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
+ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.14, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.24, 9: 0.54, 10: 0.7, 11: 0.7, 12: 1.18, 13: 2.3, 14: 0.96, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
 CHIMNEY_DZ = {7: 2.7, 18: 3.6}    # a chimney's top above the eave line; the default 2.0 suits the flat-topped boxes (18's gable is 2.8 high and buried it)
 
 
@@ -132,7 +132,9 @@ VIS_FACADE_LIT0 = 1020         # 1020..1043: door n's painted lit facade (its wi
 VIS_PLAIN_WIN0 = 430           # 430..453: door n's plain lit windows (its window light, with the facades off)
 VIS_DETAIL = 398               # the Building detail checkbox: the window relief and the other modelled extras are drawn
 VIS_DETAIL0 = 980              # 980..1003: per-building detail, controlled by distance LOD
-DETAIL_LOD_DISTANCE = 90.0     # keep full detail in the normal fixed wide view
+VIS_SIDE0, VIS_SIDE_LIT0 = 1068, 1092    # 1068..1091: door n's painted side walls (its detail, with the painted facades on); 1092..1115: their lit windows
+DETAIL_LOD_DISTANCE = 97.0     # keep full detail wherever the camera goes at its usual distance, to both ends of the steering (94.4 m); it was 90,
+                               # and the houses at the far end lost their side walls and frames while the orbit passed
 DETAIL_LOD_HYSTERESIS = 2.0    # metres either side of the cutoff
 # The forest and the candles (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): three visibility cells for the static meshes
 # and one cell for each pose of each flame class. The flames of every tree are split over FLAME_CLASSES classes, a candle k in
