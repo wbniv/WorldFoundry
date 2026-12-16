@@ -131,23 +131,55 @@ FAILED tests/test_poster_yak_walk.py::test_the_printed_numbers_are_the_walks
 
 PASS. Patching `DUTY` in memory does not work, because `tests/level_modules.py` reloads `timeline`; the mutation has to be in a copy of the files.
 4. Compare the painting's legs with the pose guide, hoof by hoof.
+
+```
+$ python3 -c 'import pose_guide as G; ...legs(G.PHASE)'      # PHASE 0.625
+RL left hind (far) hoof x -0.78 m, height 0.000 m, down
+FL left fore (far) hoof x 0.55 m, height 0.000 m, down
+RR right hind (near) hoof x -0.42 m, height 0.000 m, down
+FR right fore (near) hoof x 0.55 m, height 0.060 m, AIR
+```
+
+| Hoof | Guide | `hero-thangka.png` | |
+|---|---|---|---|
+| left hind (far) | down, furthest back | down, furthest back | match |
+| right hind (near) | down, 0.36 m ahead of it | down, ahead of the far hind | match |
+| left fore (far) | down, under the chest | down, under the chest | match |
+| right fore (near) | in the air, mid‑swing | in the air, hoof just ahead of the planted fore | match; lifted higher than 6 cm, with a bent knee: the painter's, as the plan allows |
+
+PASS, by eye, guide and painting stacked at the same width. The page's claim "three hooves down, right fore in the air" and the alt text "the near foreleg is raised" agree with the guide: the near legs are the right ones.
+
 5. Open every source link, and scan the QR code from the PDF.
+
+```
+$ curl -sIL -o /dev/null -w '%{http_code} %{url_effective}' <each /URI in the PDF>
+https://arago.elte.hu/sites/default/files/QuadrupedGaitErrors_CB.pdf  200 (no redirect)
+https://github.com/wbniv/WorldFoundry/blob/2026-new-level/docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4  200 (no redirect)
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8294546/  200 (no redirect)
+https://vanat.ahc.umn.edu/gaits/pace.html  200 (no redirect)
+$ git cat-file -e origin/2026-new-level:docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/yaks/gait-study.mp4 && echo video-on-origin
+video-on-origin
+$ pdftoppm -r 600 … ; compare the printed QR's grid with qrcode's matrix for the video URL
+QR box 319x319 px at 600 dpi; 49x49 modules (version 8); cell 6.51 px; mismatched modules: 0 of 2401
+```
+
+PASS, with one difference from the step as written: no QR decoder exists on the host or in either container image (`zbarimg`, `cv2` missing), so instead of decoding, the QR was read from the PDF at 600 dpi and compared module by module with the code for the video URL; all 2401 match. It is 13.5 mm wide (0.28 mm a module): fine for a phone held close, small from a distance. Not scanned with a phone.
 6. Read the page at full size: no clipped or overlapping text.
 
-PASS: the whole page at 90 dpi, and the bottom edge and the Forth panel at 150 dpi, read by eye. Nothing is clipped; the longest Forth line fits its panel. Steps 4 and 5 are not yet run.
+PASS: the whole page at 90 dpi, and the bottom edge and the Forth panel at 150 dpi, read by eye. Nothing is clipped; the longest Forth line fits its panel.
 
 ### Checklist
 
 - [x] Tests: 4 pass; the DUTY mutation fails one
 - [x] Generated files rebuilt: the PDF, `poster.png`, both mockups (the Forth now names the left hind)
 - [x] Real target: the PDF looked at, page edges included
-- [ ] Evidence pasted under each step: steps 1–3 and 6; steps 4 and 5 still open
+- [x] Evidence pasted under each step: all six
 - [x] Docs: README, index
-- [ ] TODO
-- [ ] Commits pushed
-- [ ] Cleanup
+- [x] TODO: moved to Done
+- [x] Commits pushed to `2026-new-level`
+- [x] Cleanup: scratch crops and the mutation copy deleted
 
-**Not verified:** a paper print; that needs a person and a printer.
+**Not verified:** a paper print, and a phone scan of the printed QR code; those need a person, a printer and a phone.
 
 ## Out of scope
 
