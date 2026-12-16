@@ -1,5 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/5c3163adb) | Advent: day 5's crown takes the stone texture and day 20's cap the shingle texture |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/825461222) | Advent: the roof texture is mapped at a fixed 3.5 m a repeat on every roof |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/fd2714976) | Advent: day 23 loses its added top; the windmill's sails turn once every 10 seconds |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/ebd2509ea) | Advent building detail: days 3, 7, 10, 14 and 24 confirmed by Will on the tablet |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/dac40f7db) | Advent: day 7's dormers stand over the painted ones, the cross-gable slopes are plain slate, the chimney cap grows no cones |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/6a907dfa2) | Advent: day 3 is a row of three touching houses, each 40 percent of the old width |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1073a4078) | Advent: capture check of day 13's pointed frames and day 3's roof (both pass); caps stay slate |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e36792513) | Advent: day 3's roof is a 45 degree gable wholly behind the stepped front, with the wall tops capped |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/21e0dbec2) | Advent: the windmill gets a conical cap with its sails on the front, the lighthouse a gallery, lantern and red roof |
+| [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/3193acf94) | Plan: the Advent forest on the full-depth back shelf, optional candles, scope of this build |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/d483e8c1f) | Advent: the back ridge's snow mounds are gone and the top shelf is shortened to 14.5 m behind its buildings |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/e36c683f5) | Advent: day 14's curved roofs reshaped to the art's traced silhouette (option B) |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/1d84efb67) | Advent: day 19's library at the art's own proportions |
@@ -24,6 +34,56 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+5c3163adb	author	Will Norris
+5c3163adb	added	4
+5c3163adb	deleted	0
+5c3163adb	files	1
+5c3163adb	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+825461222	author	Will Norris
+825461222	added	4
+825461222	deleted	0
+825461222	files	1
+825461222	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+fd2714976	author	Will Norris
+fd2714976	added	4
+fd2714976	deleted	0
+fd2714976	files	1
+fd2714976	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+ebd2509ea	author	Will Norris
+ebd2509ea	added	2
+ebd2509ea	deleted	0
+ebd2509ea	files	1
+ebd2509ea	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+dac40f7db	author	Will Norris
+dac40f7db	added	4
+dac40f7db	deleted	0
+dac40f7db	files	1
+dac40f7db	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+6a907dfa2	author	Will Norris
+6a907dfa2	added	7
+6a907dfa2	deleted	0
+6a907dfa2	files	1
+6a907dfa2	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+1073a4078	author	Will Norris
+1073a4078	added	10
+1073a4078	deleted	0
+1073a4078	files	1
+1073a4078	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+e36792513	author	Will Norris
+e36792513	added	3
+e36792513	deleted	1
+e36792513	files	1
+e36792513	body	Will, 2026-12-04: the roof went to the ends of the building at too shallow a slope and showed above the lower steps with the forest through the gap; it must be steeper, entirely behind the front, and "add some geometry to cap the tops of the sides". Eaves 0.14 m inside the widest step, flat caps on both wall tops, back gable closed; a test holds the roof's profile inside the stepped silhouette. Level outputs regenerated; APK a5b14a5e3188a414a5198b3c674fd988839d785d6f33c5461c5110e628590f91.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+21e0dbec2	author	Will Norris
+21e0dbec2	added	4
+21e0dbec2	deleted	0
+21e0dbec2	files	1
+21e0dbec2	body	Will, 2026-12-04: day 20 "comical", day 23's roof "non-sensical". Day 20 had the generic cottage gable on a cylinder and sails hovering above it. Test, capture and level outputs regenerated; APK 7dfff7a2e9f51625617e5e4b7b56b87714ddd953fa85049d2edc199144e1ba70.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
+3193acf94	author	Will Norris
+3193acf94	added	1
+3193acf94	deleted	1
+3193acf94	files	1
+3193acf94	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 d483e8c1f	author	Will Norris
 d483e8c1f	added	1
 d483e8c1f	deleted	1
