@@ -167,3 +167,19 @@ def test_camera_motion_and_control_settings():
     assert (motion['kind'], motion['min'], motion['max'], motion['default'], motion['live']) == ('Enum', 0, 3, 3, True)
     assert (control['kind'], control['default'], control['live']) == ('Bool', 1, True)
     assert motion['index'] == forth.DEFAULT_FIELDS['Camera motion'] and control['index'] == forth.DEFAULT_FIELDS['Camera control']
+
+
+def test_every_actor_of_the_level_knows_its_own_class():
+    """A schema regenerated without the list of classes gave the settings object class 0 (2026-12-17); nothing else noticed."""
+    import re
+    kinds = re.findall(r'^\s*(\w+)_KIND\b', (ROOT / 'wfsource/source/oas/objects.e').read_text(), re.M)
+    for level in ('advent_24_buildings', 'advent_24_buildings_screensaver'):
+        text = (ROOT / f'wflevels/{level}/{level}.lev').read_text()
+        seen = {}
+        for actor in re.split(r"(?=\{ 'OBJ')", text)[1:]:
+            cls = re.search(r"\"Class Name\" \} \{ 'DATA' \"(\w+)\"", actor)
+            number = re.search(r"\"MovementClass\" \} \{ 'DATA' (\d+)l", actor)
+            if cls and number:
+                seen[cls[1].lower()] = int(number[1])
+        assert 'adventsettings' in seen and len(seen) >= 8
+        assert seen == {name: [k.lower() for k in kinds].index(name) for name in seen}
