@@ -22,7 +22,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector  # noqa: E402
 
-STONE_TILE_M, SHINGLE_TILE_M = 2.5, 1.6    # metres one repeat covers: the stone crown of day 5, the shingled cap of day 20
+SHINGLE_TILE_M = 1.6                       # metres one repeat covers on the shingled cap of day 20
 ROOF_TILE_M = 3.5     # Will, 2026-12-04: "roof textures are scaled too big on roofs": one repeat of the slate texture covers this many metres on every roof
 
 HERE = Path(__file__).resolve().parent
@@ -32,6 +32,7 @@ import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
+import copper  # noqa: E402
 import fronts  # noqa: E402
 import lit_glass  # noqa: E402
 import sides  # noqa: E402
@@ -143,7 +144,7 @@ class Geo:
         self.warp = None              # a function that moves every point of a face first (a softened body, fronts.Soft)
 
     def face(self, pts, rgb, snowy=True, emit=False, outward=None, tex=None):
-        """tex: the name of a texture ('stone', 'shingle'): the face then goes to that texture's actor instead of this mesh's vertex colours."""
+        """tex: the name of a texture ('shingle'): the face then goes to that texture's actor instead of this mesh's vertex colours."""
         pts = rot(pts if self.warp is None else [self.warp(p) for p in pts])
         outward = None if outward is None else rot_dir(outward)
         n = normal_of(pts)
@@ -174,7 +175,7 @@ class Geo:
         if 'top' not in omit:
             self.face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], rgb, outward=(0, 0, 1), **kw)
 
-    def cylinder(self, cx, cy, z0, w, d, h, rgb, n=16, lean=0.0, **kw):
+    def cylinder(self, cx, cy, z0, w, d, h, rgb, n=16, lean=0.0, closed=True, **kw):
         """Closed elliptical tower, with an edge centred on the front plane; its top is `lean` metres narrower all round."""
         # Half-segment rotation puts a vertex at the front and keeps the plaque
         # flush with the frontmost point, at cy - d/2.
@@ -184,7 +185,8 @@ class Geo:
             j, mid = (i + 1) % n, angles[i] + math.pi / n
             self.face([(*ring[i], z0), (*ring[j], z0), (*top[j], z0 + h), (*top[i], z0 + h)],
                       rgb, outward=(math.cos(mid), math.sin(mid), 0), **kw)
-        self.face([(a, b, z0 + h) for a, b in top], rgb, outward=(0, 0, 1), **kw)
+        if closed:
+            self.face([(a, b, z0 + h) for a, b in top], rgb, outward=(0, 0, 1), **kw)
 
     def gable(self, cx, cy, z0, w, d, rh, rgb, omit_slopes=False, ends=True, sag=0.0):
         o = 0.4
@@ -361,7 +363,7 @@ if full_art:
         if geo.f:
             platform(f'Plain_{key}', geo, vis=L.VIS_LOOK_PLAIN0 + L.LOOKS.index(key))
 roof_quads = []
-wood_sides, plaster_sides = [], []
+wood_sides, plaster_sides, copper_faces = [], [], []
 
 # These provisional pairs are used only by the isolated multi-facade test.
 # Their fitted views and state transitions still need review before release.
@@ -391,6 +393,20 @@ FACADE_PAIRS = {
     23: ('lighthouse-unlit-concept.png', 'lighthouse-lit-concept.png'),
     24: ('lodge-unlit-concept.png', 'lodge-lit-concept.png'),
 }
+
+def prelit(image, name):
+    """A material that shows image as it is painted, saved beside the level."""
+    image.filepath_raw = str(OUT / f'{name.lower()}.tga')
+    image.file_format = 'TARGA'
+    image.save()
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat['wf_prelit'] = True
+    tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = image
+    mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    return mat
+
 
 def art_mesh(name, faces, mat, vis):
     """An actor mapped with a painted front: faces are (points, uvs, outward) in the world, before the building's turn."""
@@ -456,9 +472,15 @@ for n in range(1, 25):
                 side = rot(shift([soft.push(p, outward, .01) for p in pts]))
                 if sum(a * b for a, b in zip(normal_of(side), rot_dir(outward))) < 0:
                     side.reverse()                           # wound outward: the left wall was culled from outside before the orbit showed it
-                (wood_sides if side_key == 'wood_sides' else plaster_sides).append(side)
+                if n in sides.PLANKS:                        # its own front's boards (below), and plain brown behind the stone base
+                    g.face(shift(pts), colour, outward=outward)
+                else:
+                    (wood_sides if side_key == 'wood_sides' else plaster_sides).append(side)
             else:
-                g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
+                if n == 17 and key == 'glass' and full_art:
+                    copper_faces.append((shift(pts), fronts.copper_uv(len(copper_faces), pts, w, d), outward, shade(colour, normal_of(pts) if sum(a * b for a, b in zip(normal_of(pts), outward)) > 0 else tuple(-c for c in normal_of(pts)), False)))
+                else:
+                    g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
             g.face(shift(pts), ROOF if normal[2] > .3 else rgb, outward=normal)
         for pts, outward in fit.roof:
@@ -469,7 +491,10 @@ for n in range(1, 25):
                 quad.reverse()                                   # wind it so the face points outward (back faces are culled)
             roof_quads.append(Sagging(rot(quad), soft.sag))
     elif n in (5, 20, 23) or (n == 9 and fit is None):
-        g.cylinder(x, y, z, w, d, h, rgb, lean=soft.lean(h))
+        g.cylinder(x, y, z, w, d, h, rgb, lean=soft.lean(h), closed=not (n == 5 and full_art))
+        crown_stone, crown_plain = fronts.crown(soft, h) if n == 5 and full_art else ((), ())
+        for pts, outward in crown_plain:
+            g.face([(x + a, y + b, z + c) for a, b, c in pts], hexrgb('#aaa9a2'), outward=outward)
     else:
         side_target = wood_sides if n in (1, 18, 24) else plaster_sides if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
         g.box(x, y, z, w, d, h, rgb, omit=('left', 'right') if full_art and side_target is not None else ())
@@ -504,6 +529,14 @@ for n in range(1, 25):
     g.disc(cx, fy - .020, cz, s, hexrgb('#513522'), n=24, emit=True)
     g.disc(cx, fy - .025, cz, s * .82, hexrgb('#d89948'), n=24, emit=True)
     g.warp = None
+    if n == 20:                                      # the round tower falls back behind the flat rim: a collar closes the gap to its wall
+        rim_y, ring = fy - .020 + soft.lean(cz - z), [(s * math.cos(math.tau * i / 24), s * math.sin(math.tau * i / 24)) for i in range(25)]
+        def wall_y(dx, dz):
+            half, deep = soft.half(cz + dz - z), soft.depth(cz + dz - z)
+            return y - deep * math.sqrt(1 - (dx / half) ** 2) + .05                # .05: the tower has sixteen flat faces inside its circle
+        for (ax, az), (bx, bz) in zip(ring, ring[1:]):
+            g.face([(cx + ax, rim_y, cz + az), (cx + bx, rim_y, cz + bz), (cx + bx, wall_y(bx, bz), cz + bz), (cx + ax, wall_y(ax, az), cz + az)],
+                   hexrgb('#513522'), emit=True, snowy=False, outward=(ax + bx, 0, az + bz))
     # Window rows share one list for unlit and illuminated geometry. Exclude
     # the entire plaque aperture in both dimensions so the reveal stays clear.
     cols = max(2, int(w // 2.2))
@@ -544,12 +577,12 @@ for n in range(1, 25):
         if n == 3:      # the plaque hangs over the middle house's front: no frames round windows it covers
             shapes = [(r, lc) for r, lc in shapes if not (r[0] < L.PLAQUE_R * 1.18 and r[1] > -L.PLAQUE_R * 1.18
                                                           and r[2] < ph + L.PLAQUE_R * 1.18 and r[3] > ph - L.PLAQUE_R * 1.18)]
-        rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
+        rects, heads = [r for r, _ in shapes], [head for _, head in shapes]
         frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
                  tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))
         frame = hexrgb(FRAMES[n]) if n in FRAMES else frame
         dg = Geo()
-        for pts, outward in fronts.relief(rects, -d / 2, lancets):
+        for pts, outward in fronts.relief(rects, -d / 2, heads, fronts.ROUND.get(n, (0, 1.0))[1]):
             dg.face(at(pts), frame, outward=outward)
         # Phase 3 landmarks, in the same actor so the one checkbox switches them with the relief
         extra = {'skirt': SNOW, 'eave': hexrgb('#7a2a2a'),      # day 14's ledges: snow on red wood, as in the art
@@ -646,12 +679,24 @@ for n in range(1, 25):
     if n == 10 and full_art and facade_pair:
         # the awning of day 10: a sloped, scalloped mesh mapped with the front's own striped band (Building detail)
         art_mesh('Awning10', [(at(pts), uvs, outward) for pts, uvs, outward in awning_tex], art_mats['Unlit'], L.VIS_DETAIL)
+    if n in sides.PLANKS and full_art and facade_pair:
+        art_mesh(f'Planks{n:02}', [([(x + a, y + b, z + c) for a, b, c in pts], uvs, outward) for s_ in (-1, 1) for pts, uvs, outward in sides.planks(n, soft, fit.wall_h, s_)],
+                 art_mats['Unlit'], L.VIS_LOOK0 + L.LOOKS.index('wood_sides'))
+    if copper_faces and n == 17:
+        metal = copper.painting([c for *_, c in copper_faces], w, d)
+        image = bpy.data.images.new('copper', width=fronts.COPPER_PX, height=fronts.COPPER_PX)
+        image.pixels.foreach_set(np.dstack([metal, np.ones(metal.shape[:2])])[::-1].astype(np.float32).ravel())
+        art_mesh('CopperRoof', [f[:3] for f in copper_faces], prelit(image, 'copper'), 1)
+    if n == 5 and full_art and facade_pair:
+        art_mesh('TowerCrown', [([(x + a, y + b, z + c) for a, b, c in pts], uvs, outward) for pts, uvs, outward in crown_stone], art_mats['Unlit'], 1)
     if n in (5, 20, 23) and full_art:
         walls, here = [sides.shell(soft, h)], lambda pts: [(x + a, y + b, z + c) for a, b, c in pts]
     if fit is not None or (n in (5, 20, 23) and full_art):
+        painted_dormers, lit_dormers = fronts.dormers(w, d, h) if n == 7 else ([], [])
+        dress = lambda faces: [([tuple(a - b for a, b in zip(p, (x, y, z))) for p in at(pts)], uvs, outward) for pts, uvs, outward in faces]
         # the side walls: the front's bays, panels and courses carried round the corner (Building detail), and their lit windows
-        for name, layer, faces, vis in (('Side', 'Unlit', [f for wall in walls for f in wall.textured], L.VIS_SIDE0),
-                                        ('SideLit', 'Lit', [f for wall in walls for f in wall.lit], L.VIS_SIDE_LIT0)):
+        for name, layer, faces, vis in (('Side', 'Unlit', [f for wall in walls for f in wall.textured] + (dress(painted_dormers) if fit is not None else []), L.VIS_SIDE0),
+                                        ('SideLit', 'Lit', [f for wall in walls for f in wall.lit] + (dress(lit_dormers) if fit is not None else []), L.VIS_SIDE_LIT0)):
             art_mesh(f'{name}{n:02}', [(here(pts), uvs, outward) for pts, uvs, outward in faces], art_mats[layer], vis + n - 1)
     lit = Geo()
     for wx, bottom, left_depth, right_depth in windows:
@@ -686,18 +731,21 @@ for n in range(1, 25):
     if n == 12:
         # The station clock is real geometry; its hands follow local wall time.
         # The separate clock sits above the plaque so neither can obscure the other.
-        clock_pos = (x, fy + soft.lean(h) - .16, z + h + .65)
+        # Its place is the small painted ring in the gable, and it fits inside the ring.
+        ring_v, clock_r = fronts.CLOCK_12
+        ring_z, k_ = fronts.z_of_v(12, w, h, ring_v), clock_r / .62
+        clock_pos = (x, fy + soft.lean(ring_z) - .08, z + ring_z)
         face = Geo()
-        face.disc(0, .03, 0, .62, hexrgb('#d2a949'), emit=True)
-        face.disc(0, .01, 0, .53, hexrgb('#f4ecd9'), emit=True)
+        face.disc(0, .03, 0, .62 * k_, hexrgb('#d2a949'), emit=True)
+        face.disc(0, .01, 0, .53 * k_, hexrgb('#f4ecd9'), emit=True)
         for k in range(12):
             angle = math.tau * k / 12
-            face.box(.43 * math.sin(angle), -.01, .43 * math.cos(angle) - .035,
-                     .06, .025, .07, hexrgb('#252b3b'), emit=True, snowy=False)
+            face.box(.43 * k_ * math.sin(angle), -.01, (.43 * math.cos(angle) - .035) * k_,
+                     .06 * k_, .025, .07 * k_, hexrgb('#252b3b'), emit=True, snowy=False)
         platform('StationClockFace', face, pos=clock_pos, mat='thin', bounds=(-.7, -.15, -.7, .7, .15, .7))
         for hand_name, length, width, depth in (('StationHour', .29, .07, -.04), ('StationMinute', .43, .045, -.07)):
             hand = Geo()
-            hand.box(0, depth, -.02, width, .03, length, hexrgb('#20273a'), emit=True, snowy=False)
+            hand.box(0, depth, -.02 * k_, width * k_, .03, length * k_, hexrgb('#20273a'), emit=True, snowy=False)
             platform(hand_name, hand, pos=clock_pos, bounds=(-.5, -.15, -.5, .5, .15, .5))
     if n == 16:
         wheel = Geo()
@@ -741,22 +789,21 @@ for n in range(1, 25):
 if full_art:
     shared_mats = {}                  # one material, and so one texture in the level, per source image
 
-    def textured_quads(key, name, filename, quads, world_tile=None, size=256):
-        """world_tile: the metres one repeat of the texture covers (the engine repeats UVs above 1), instead of stretching it over each face."""
-        if filename not in shared_mats:
-            image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
+    def textured_quads(key, name, filename, quads, world_tile=None, size=256, dye=None):
+        """world_tile: the metres one repeat of the texture covers (the engine repeats UVs above 1), instead of stretching it over each face.
+        dye: give the texture this mean colour, keeping its light and dark."""
+        if (filename, dye) not in shared_mats:
+            image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=dye is None)
             image.scale(size, size)
-            image.filepath_raw = str(OUT / f'{name.lower()}.tga')
-            image.file_format = 'TARGA'
-            image.save()
-            mat = bpy.data.materials.new(name)
-            mat.use_nodes = True
-            mat['wf_prelit'] = True
-            tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
-            tex.image = image
-            mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-            shared_mats[filename] = mat
-        mat = shared_mats[filename]
+            if dye is not None:
+                a = np.empty(size * size * 4, dtype=np.float32)
+                image.pixels.foreach_get(a)
+                a = a.reshape((-1, 4))
+                light = a[:, :3].mean(axis=1) / a[:, :3].mean()
+                a[:, :3] = np.clip(light[:, None] * np.array(dye), 0, 1)
+                image.pixels.foreach_set(a.ravel())
+            shared_mats[filename, dye] = prelit(image, name)
+        mat = shared_mats[filename, dye]
         data = bpy.data.meshes.new(name)
         faces = []                                          # (points, uvs): quads, triangles and the strips of a sagging roof
         for quad in quads:
@@ -783,11 +830,16 @@ if full_art:
         obj.pop('wf_baked_vertex_color', None)
 
     textured_quads('roofs', 'SnowyRoofs', 'roof-concept.png', roof_quads, world_tile=ROOF_TILE_M, size=128)
-    textured_quads('wood_sides', 'WoodSides', 'wood-concept.png', wood_sides)
+    (dyed, rect), = sides.TINTS.items()                  # only day 18's walls are left in wood_sides (sides.PLANKS)
+    beams = np.empty(256 * 256 * 4, dtype=np.float32)
+    front = bpy.data.images.load(str(HERE / 'textures/src' / FACADE_PAIRS[dyed][0]), check_existing=False)
+    front.scale(256, 256)
+    front.pixels.foreach_get(beams)
+    beams = beams.reshape((256, 256, 4))[::-1]
+    u0, v0, u1, v1 = (round(c * 256) for c in rect)
+    textured_quads('wood_sides', 'WoodSides', 'wood-concept.png', wood_sides, size=128, dye=tuple(float(c) for c in beams[v0:v1, u0:u1, :3].mean(axis=(0, 1))))
     textured_quads('plaster_sides', 'PlasterSides', 'plaster-concept.png', plaster_sides)
-    # Parts that always take a texture (no checkbox): the day 5 tower's stone crown, the day 20 windmill's shingled cap (Geo.face tex=)
-    if Geo.tex_quads.get('stone'):
-        textured_quads(None, 'TowerCrown', 'stone-concept.png', Geo.tex_quads['stone'], world_tile=STONE_TILE_M)
+    # A part that always takes a texture (no checkbox): the day 20 windmill's shingled cap (Geo.face tex=)
     if Geo.tex_quads.get('shingle'):
         textured_quads(None, 'MillCap', 'wood-concept.png', Geo.tex_quads['shingle'], world_tile=SHINGLE_TILE_M)
     snow_quads, stone_quads = [], []

@@ -52,11 +52,6 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0, soft=No
         g.box(x, y, top, w * .8, d * .8, .8, dark)
         for dx in (-w*.23, w*.23):
             g.box(x + dx, y, top + .8, .7, .7, .65, stone)
-    elif n in (5, 9, 13):
-        # Parapet blocks retain a recognizable castle/tower outline.
-        g.box(x, y, top, w*.86, d*.86, .65, stone, tex='stone')          # textured: the art's grey stone (a plain colour looked flat beside the textured tower)
-        for dx in (-.36, -.12, .12, .36):
-            g.box(x + dx*w, y - d*.39, top + .65, w*.14, .45, .7, stone, tex='stone')
     elif n in (6, 15, 22):
         # Low faceted dome, with a lantern at the peak.
         g.box(x, y, top, w*.57, d*.57, .55, stone)

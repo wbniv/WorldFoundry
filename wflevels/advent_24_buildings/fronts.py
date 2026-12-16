@@ -320,6 +320,23 @@ def _frustum(fit, W, d, fy, z0, rise, inset, glass=False, front_uv=None):
             fit.roof.append((pts, outward))
 
 
+COPPER_PX, COPPER_M = 256, 8.2            # day 17's copper: the texture's width, and the metres it covers across a slope
+COPPER_SEAM = .5                          # metres between two seams, counted from the corners: those of two slopes meet on the hip
+# each face of the roof takes its own rows of the texture, (from, to) in pixels, in _frustum's order (front, back, left, right, top), because each
+# has its own light and its own weathering. The rows run from the ridge down to the eaves; on the top from the back to the front.
+COPPER_ROWS = ((4, 60), (68, 92), (100, 148), (156, 204), (212, 252))
+
+
+def copper_uv(face: int, pts, W: float, d: float):
+    """UVs of a face of day 17's roof: u runs along the eaves at one scale and v down the slope, so the seams run straight down it."""
+    v0, v1 = (r / COPPER_PX for r in COPPER_ROWS[face])
+    along = 1 if face in (2, 3) else 0                                        # the sloped ends run along y
+    down = [p[1] for p in pts] if face == 4 else [p[2] for p in pts]
+    lo, hi = min(down), max(down)
+    t = [(hi - q) / (hi - lo) for q in down]
+    return [(.5 + p[along] / COPPER_M, v0 + (v1 - v0) * k) for p, k in zip(pts, t)]
+
+
 def mansard(W: float, d: float, top_v: float = 0.13) -> Fit:
     """Day 4: uniform scale (W high). The painted slate band with its dormers is the steep front slope of a mansard."""
     fy = -d / 2
@@ -623,10 +640,13 @@ GLASS = (17,)
 
 # The blank medallion (or blank panel) each plaque hangs on: (u, v, clear half-width in u). layout.BODY's ph is derived from it
 # (medallion_z), so the plaque sits on the art and not over a painted window (Will 2026-12-03: "MOVING").
-MEDALLION = {1: (0.5, 0.5, 0.2), 2: (0.5, 0.42, 0.11), 3: (0.5, 0.42, 0.15), 4: (0.5, 0.43, 0.12), 6: (0.5, 0.40, 0.12), 7: (0.5, 0.41, 0.17),
-             8: (0.5, 0.48, 0.14), 9: (0.5, 0.38, 0.11), 10: (0.5, 0.27, 0.11), 11: (0.5, 0.62, 0.15), 12: (0.5, 0.42, 0.10),
-             13: (0.5, 0.445, 0.14), 14: (0.5, 0.53, 0.15), 15: (0.5, 0.33, 0.12), 17: (0.5, 0.37, 0.10), 19: (0.5, 0.20, 0.07), 21: (0.5, 0.33, 0.15),
+MEDALLION = {1: (0.5, 0.5, 0.2), 2: (0.5, 0.4621, 0.11), 3: (0.5, 0.42, 0.15), 4: (0.5, 0.43, 0.12), 6: (0.5, 0.4647, 0.12), 7: (0.5, 0.41, 0.17),
+             8: (0.5, 0.48, 0.14), 9: (0.5, 0.38, 0.11), 10: (0.5, 0.27, 0.11), 11: (0.5, 0.62, 0.15), 12: (0.5, 0.4418, 0.10),
+             13: (0.5, 0.445, 0.14), 14: (0.5, 0.53, 0.15), 15: (0.5, 0.33, 0.12), 17: (0.5, 0.37, 0.10), 19: (0.5, 0.2643, 0.07), 21: (0.5, 0.33, 0.15),
              22: (0.5, 0.50, 0.10), 24: (0.5, 0.45, 0.18)}
+
+
+CLOCK_12 = (0.1718, 0.50)          # the small ring in day 12's gable: the art row of its centre, and the radius in metres of a clock that fits inside it (0.52)
 
 
 def z_of_v(n: int, W: float, wall_h: float, v: float) -> float:
@@ -658,14 +678,20 @@ LANCET_RISE, LANCET_RISE_MAX = 0.6, 0.55            # the arch rises 0.6 of the 
 
 
 # Painted glass that is not a window in the wall, as (u from, u to, v from) of the middles that get no frame: day 17's centre is an iron arch with a
-# glazed door and side lights, all curved, and the boxes round them stood in front of the ironwork; days 12, 13 and 15 have arched doorways; and
+# glazed door and side lights, all curved, and the boxes round them stood in front of the ironwork; days 6, 12, 13 and 15 have arched doorways; and
 # day 10's is a lamp (the sweep of 2026-12-16).
-NO_FRAME = {10: (.60, .70, 0), 12: (.40, .61, 0), 13: (.42, .58, .65), 15: (.40, .60, .65), 17: (.30, .70, 0)}
+NO_FRAME = {6: (.45, .55, .65), 10: (.60, .70, 0), 12: (.40, .61, 0), 13: (.42, .58, .65), 15: (.40, .60, .65), 17: (.30, .70, 0)}
+
+
+# Doors whose windows have round heads and get frames that follow them: how far the glass goes on above windows.json's rectangles, which stop short
+# of the heads (in art rows), and the height of the arch as a part of half the window's width (1 is a half circle).
+ROUND = {19: (.015, 1.0), 21: (.011, .85)}
+ROUND_STEPS = 4
 
 
 def window_shapes(n: int, W: float, wall_h: float, table):
-    """(rect, lancet) for each window of door n that sits on the wall and has a believable size; rect is (x0, x1, z0, z1) in
-    world metres and lancet says the head is a pointed arch."""
+    """(rect, head) for each window of door n that sits on the wall and has a believable size; rect is (x0, x1, z0, z1) in
+    world metres and head is True for a pointed arch, 'round' for a round one and False for a straight one."""
     skip = LANCET.get(n, {}).get('skip', ())
     out = []
     if n == 3:                                    # a row of houses: the windows of the art, once in each house, squeezed with it
@@ -687,7 +713,9 @@ def window_shapes(n: int, W: float, wall_h: float, table):
         z1, z0 = z_of_v(n, W, wall_h, v0), z_of_v(n, W, wall_h, v1)
         if z0 < 0.15 or z1 > wall_h - 0.1 or not (0.3 <= x1 - x0 <= 2.4) or not (0.4 <= z1 - z0 <= 3.2):
             continue
-        out.append(((x0, x1, z0, z1), n in LANCET and (u0, v0) not in skip))
+        if n in ROUND:
+            z1 = z_of_v(n, W, wall_h, v0 - ROUND[n][0])
+        out.append(((x0, x1, z0, z1), 'round' if n in ROUND else n in LANCET and (u0, v0) not in skip))
     return out
 
 
@@ -729,17 +757,38 @@ def _lancet_faces(x0, x1, z0, z1, y0, y1, f):
     return faces
 
 
-def relief(rects, fy: float, lancet=()):
-    """Faces (points, outward) of a shallow frame, reveal and sill around each rectangle, on the front plane y = fy. Where
-    lancet (window_shapes) is true for a window, its frame and reveal follow a pointed head instead of boxing it in."""
+def _round_faces(x0, x1, z0, z1, y0, y1, f, bulge):
+    """Faces (points, outward) of the frame and reveal of a round-headed window, the arch drawn as ROUND_STEPS straight pieces. The underside of
+    the arch (no camera of the level gets below it) and the ledge behind the bottom bar (7 cm, behind the bar) are left out: they pay for the curve."""
+    xm, a = (x0 + x1) / 2, (x1 - x0) / 2
+    b = a * bulge
+    zs, X0, X1, Z0 = z1 - b, x0 - f, x1 + f, z0 - f
+    arc = [(math.cos(math.pi * k / ROUND_STEPS), math.sin(math.pi * k / ROUND_STEPS)) for k in range(ROUND_STEPS + 1)]      # from the right to the left
+    inner, outer = [(xm + a * c, zs + b * s) for c, s in arc], [(xm + (a + f) * c, zs + (b + f) * s) for c, s in arc]
+    faces = [([(X0, y0, Z0), (X1, y0, Z0), (X1, y0, z0), (X0, y0, z0)], (0, -1, 0)),                     # the bottom, left and right bars
+             ([(X0, y0, z0), (x0, y0, z0), (x0, y0, zs), (X0, y0, zs)], (0, -1, 0)),
+             ([(x1, y0, z0), (X1, y0, z0), (X1, y0, zs), (x1, y0, zs)], (0, -1, 0)),
+             ([(X0, y0, Z0), (X0, y1, Z0), (X0, y1, zs), (X0, y0, zs)], (-1, 0, 0)),                     # the outside
+             ([(X1, y0, Z0), (X1, y0, zs), (X1, y1, zs), (X1, y1, Z0)], (1, 0, 0)),
+             ([(x0, y0, z0), (x0, y0, zs), (x0, y1, zs), (x0, y1, z0)], (1, 0, 0)),                      # the reveal
+             ([(x1, y0, z0), (x1, y1, z0), (x1, y1, zs), (x1, y0, zs)], (-1, 0, 0))]
+    for (pi, qi), (po, qo) in zip(zip(inner, inner[1:]), zip(outer, outer[1:])):
+        faces.append(([(p[0], y0, p[1]) for p in (pi, po, qo, qi)], (0, -1, 0)))
+        faces.append(([(po[0], y0, po[1]), (po[0], y1, po[1]), (qo[0], y1, qo[1]), (qo[0], y0, qo[1])], ((po[0] + qo[0]) / 2 - xm, 0, (po[1] + qo[1]) / 2 - zs)))
+    return faces
+
+
+def relief(rects, fy: float, heads=(), bulge: float = 1.0):
+    """Faces (points, outward) of a shallow frame, reveal and sill around each rectangle, on the front plane y = fy. heads (window_shapes) says
+    which windows have a pointed or a round head: their frame and reveal follow it instead of boxing it in. bulge: ROUND's, for the round ones."""
     t, f = RELIEF_DEPTH, RELIEF_FRAME
     y0, y1 = fy - t, fy                               # the front of the relief and the wall
     faces = []
     for i, (x0, x1, z0, z1) in enumerate(rects):
         q = lambda pts, out: faces.append((pts, out))
         X0, X1, Z0, Z1 = x0 - f, x1 + f, z0 - f, z1 + f
-        if i < len(lancet) and lancet[i]:
-            faces += _lancet_faces(x0, x1, z0, z1, y0, y1, f)
+        if i < len(heads) and heads[i]:
+            faces += _round_faces(x0, x1, z0, z1, y0, y1, f, bulge) if heads[i] == 'round' else _lancet_faces(x0, x1, z0, z1, y0, y1, f)
         else:
             # the frame ring, seen from the front
             q([(X0, y0, z1), (X1, y0, z1), (X1, y0, Z1), (X0, y0, Z1)], (0, -1, 0))        # top bar
@@ -795,6 +844,45 @@ def square(n: int, W: float, d: float, wall_h: float, so: Soft = Soft(1, 1, 1)) 
     if kind == 'pediment':
         return pediment(W, d)
     return gatehouse(W, d, bevel=so.bevel, lean=so.lean(wall_h))
+
+
+# ---- the round tower's battlements (day 5)
+CROWN_SIDES, CROWN_WALL, CROWN_MERLON, CROWN_DEPTH = 16, .65, .70, .42       # the tower's own sides; metres up to the deck, then to the top; a merlon's depth
+CROWN_PROUD = .012                                                           # flush with the painting on the tower (its layers stand .010 and .015 off)
+CROWN_V = .55                                                                # the art row at the crown's foot: plain courses from here up to the windows' sills
+
+
+def crown(so: Soft, h: float):
+    """Day 5's battlements: a ring on the tower's own sixteen sides and as wide as its top, with a merlon on every second side. Returns
+    (painted [(points, uvs, outward)], plain [(points, outward)]). The stone is the tower's own painting at the tower's own scale (the front spreads
+    it over 180 degrees, and behind that it runs back, as sides.shell has it); the deck and the merlons' tops are plain, with snow on them."""
+    r = so.half(h) + CROWN_PROUD
+    ring = lambda k, rad, z: (rad * math.sin(math.tau * k / CROWN_SIDES), -rad * math.cos(math.tau * k / CROWN_SIDES), z)
+    def u_at(k):
+        turn = ((k / CROWN_SIDES + .5) % 1.0 - .5) * 2                        # -1..1 from the back round the front (0) to the back
+        return .5 + (turn if abs(turn) <= .5 else math.copysign(1 - abs(turn), turn))
+    deck, top, scale = h + CROWN_WALL, h + CROWN_WALL + CROWN_MERLON, 1 / h
+    v_at = lambda z: CROWN_V - (z - h) * scale
+    painted, plain = [], [([ring(k, r, deck) for k in range(CROWN_SIDES)], (0, 0, 1))]
+    for k in range(CROWN_SIDES):
+        a, b, merlon = k, k + 1, k % 2 == 0
+        ua, ub = u_at(a), u_at(b)
+        mid, z1 = math.tau * (k + .5) / CROWN_SIDES, top if merlon else deck
+        out = (math.sin(mid), -math.cos(mid), 0)
+        painted.append(([ring(a, r, h), ring(b, r, h), ring(b, r, z1), ring(a, r, z1)], [(ua, v_at(h)), (ub, v_at(h)), (ub, v_at(z1)), (ua, v_at(z1))], out))
+        if not merlon:
+            continue
+        q = r - CROWN_DEPTH
+        du = CROWN_DEPTH / (math.pi * so.half(0.0))
+        painted.append(([ring(a, q, deck), ring(b, q, deck), ring(b, q, top), ring(a, q, top)],
+                        [(ua, v_at(deck)), (ub, v_at(deck)), (ub, v_at(top)), (ua, v_at(top))], tuple(-c for c in out)))
+        for e, u, side in ((a, ua, -1), (b, ub, 1)):
+            t = math.tau * e / CROWN_SIDES
+            u2 = u + du if u < .5 else u - du
+            painted.append(([ring(e, r, deck), ring(e, q, deck), ring(e, q, top), ring(e, r, top)],
+                            [(u, v_at(deck)), (u2, v_at(deck)), (u2, v_at(top)), (u, v_at(top))], (side * math.cos(t), side * math.sin(t), 0)))
+        plain.append(([ring(a, r, top), ring(b, r, top), ring(b, q, top), ring(a, q, top)], (0, 0, 1)))
+    return [f for f in painted if f[2][1] < .95], plain                       # four faces turned straight back, which no camera sees, are left out
 
 
 # ---- Phase 3 landmarks (behind the Building detail checkbox): the day 10 awning, the day 14 skirts, the day 7 hood and dormers
@@ -863,8 +951,42 @@ def pagoda_skirts(W: float, fy: float, n: int = 14):
 DORMER_SETBACK = 0.42       # metres behind the front plane (it was 0.7: the painted dormer's frame showed under the box)
 
 
+# Day 7's dormers in the art: (u of the left wall, the apex, the right wall), the rows of the sill, the eaves and the apex, and the lit window
+DORMERS_7 = ((.098, .179, .258), (.746, .825, .902))
+DORMER_V = (.239, .108, .018)
+DORMER_WINDOWS = ((.113, .118, .244, .226), (.763, .118, .887, .226))
+DORMER_CHEEK = (.025, .522, .155, .612)                  # braced plaster from under the left windows
+DORMER_ROOF = (.278, .004, .392, .108)                   # slates with their snow, between the left dormer and the middle gable
+
+
+def dormers(W: float, d: float, wall_h: float, proud: float = .006):
+    """Day 7's two dormers, from its own painting: (painted, lit), each [(points, uvs, outward)]. Each stands upright on the slate slope over the
+    painted dormer, as large as the art draws it, with a level ridge that runs back into the slope; lit is its window, `proud` in front."""
+    fy = -d / 2
+    yf, rate = fy + DORMER_SETBACK, (W - wall_h) / (d / 2)
+    sill, eave, apex = DORMER_V
+    zb = wall_h + rate * DORMER_SETBACK                                       # the slope at the dormer's foot
+    z_at = lambda v: zb + (sill - v) * W
+    back = lambda z: yf + (z - zb) / rate                                     # where a level line at height z meets the slope
+    zt, zp, o = z_at(eave), z_at(apex), .07
+    painted, lit = [], []
+    for (ul, um, ur), (a, va, b, vb) in zip(DORMERS_7, DORMER_WINDOWS):
+        xl, xm, xr = ((u - .5) * W for u in (ul, um, ur))
+        painted.append(([(xl, yf, zb), (xr, yf, zb), (xr, yf, zt), (xm, yf, zp), (xl, yf, zt)],
+                        [(ul, sill), (ur, sill), (ur, eave), (um, apex), (ul, eave)], (0, -1, 0)))
+        u0, v0, u1, v1 = DORMER_CHEEK
+        r0, q0, r1, q1 = DORMER_ROOF
+        drop = o * (zp - zt) / (xm - xl)                                      # the eaves go on o metres past the walls, down the same slope
+        for x, s in ((xl, -1), (xr, 1)):
+            painted.append(([(x, yf, zb), (x, yf, zt), (x, back(zt), zt)], [(u0, v1), (u0, v0), (u1, v0)], (s, 0, 0)))
+            painted.append(([(x + s * o, yf - o, zt - drop), (xm, yf - o, zp + .03), (xm, back(zp), zp + .03), (x + s * o, back(zt - drop), zt - drop)],
+                            [(r0, q1), (r0, q0), (r1, q0), (r1, q1)], (s * .6, 0, .8)))
+        lit.append(([((u - .5) * W, yf - proud, z_at(v)) for u, v in ((a, vb), (b, vb), (b, va), (a, va))], [(a, vb), (b, vb), (b, va), (a, va)], (0, -1, 0)))
+    return painted, lit
+
+
 def tudor_extras(W: float, d: float, wall_h: float, fy: float):
-    """Day 7: a door hood, two dormers on the slate slope and three floor beams, as (points, key, outward)."""
+    """Day 7: a door hood and three floor beams, as (points, key, outward). Its dormers are painted (dormers)."""
     z = lambda v: (1 - v) * W
     f = []
     # the hood over the door: a small gable standing out from the wall, snow on its roof (key 'slate' is snowy off, 'hood' on)
@@ -873,24 +995,6 @@ def tudor_extras(W: float, d: float, wall_h: float, fy: float):
     L1, L2, R1, R2 = (-hx, fy - hp, hz0), (-hx, fy, hz0), (hx, fy - hp, hz0), (hx, fy, hz0)
     f += [([L2, L1, A, B], 'hood', (-0.5, -0.3, 0.8)), ([R1, R2, B, A], 'hood', (0.5, -0.3, 0.8)),
           ([L1, R1, A], 'cream', (0, -1, 0))]
-    # the dormers: a small gabled house front standing on the slope over each painted dormer
-    ridge = W
-    rate = (ridge - wall_h) / (-fy)
-    for sx in (-1, 1):
-        cx = sx * 0.33 * W
-        dw, dd, hw, hp = 1.3, 1.1, 0.75, 0.4         # width, depth back along the slope, wall height, gable height
-        yf = fy + DORMER_SETBACK                     # the front stands low enough on the slope to hide the painted dormer's window frame
-        yb = yf + dd
-        zb = wall_h + rate * (yf - fy)              # the slope's height at the dormer front
-        zb2 = wall_h + rate * (yb - fy)
-        zt, zp = zb + hw, zb + hw + hp
-        xl, xr = cx - dw / 2, cx + dw / 2
-        f += [([(xl, yf, zb), (xr, yf, zb), (xr, yf, zt), (xl, yf, zt)], 'cream', (0, -1, 0)),
-              ([(xl, yf, zt), (xr, yf, zt), (cx, yf, zp)], 'cream', (0, -1, 0)),
-              ([(xl, yf, zb), (xl, yf, zt), (xl, yb, zb2 + hw), (xl, yb, zb2)], 'cream', (-1, 0, 0)),
-              ([(xr, yf, zb), (xr, yb, zb2), (xr, yb, zb2 + hw), (xr, yf, zt)], 'cream', (1, 0, 0)),
-              ([(xl - .08, yf - .08, zt), (cx, yf - .08, zp + .05), (cx, yb, zb2 + hw + hp + .05), (xl - .08, yb, zb2 + hw)], 'slate', (-0.5, 0, 0.8)),
-              ([(xr + .08, yf - .08, zt), (xr + .08, yb, zb2 + hw), (cx, yb, zb2 + hw + hp + .05), (cx, yf - .08, zp + .05)], 'slate', (0.5, 0, 0.8))]
     # three floor-line beams across the front, 0.08 m proud
     for v in (0.285, 0.595, 0.865):
         zz = z(v)

@@ -30,6 +30,12 @@ PANELS = {1: ((.045, .205, .30, .42),), 2: ((.08, .115, .225, .82),), 4: ((.05, 
           8: ((.075, .275, .295, .865),), 12: ((.05, .30, .315, .90),), 13: ((.05, .165, .29, .93),), 15: ((.05, .07, .265, .91),),
           18: ((.095, .04, .40, .25), (.045, .325, .30, .535), (.07, .625, .35, .84)), 19: ((.065, .11, .325, .88),),
           22: ((.06, .075, .345, .97),), 24: ((.065, .26, .305, .915),)}
+# Timber houses whose side walls are brown like their fronts (the shared wood texture is blue-grey; Will, 2026-12-17). PLANKS: the plain boards or
+# logs of the front's own painting, (u0, v0, u1, v1), and how many rows of them, each the mirror of the one below, reach from the stone base to the
+# eaves. TINTS: day 18's front has posts and beams but no boards to take, so its sides keep the shared texture, dyed in the colour of its beams
+# (the rectangle of the art the colour comes from).
+PLANKS = {1: ((.30, .165, .70, .70), 1), 24: ((.325, .27, .675, .56), 2)}
+TINTS = {18: (.10, .275, .90, .296)}
 PANEL_AT = (.27, .73)                                  # where their middles stand, from the front corner to the back one
 # the front's horizontals: (v from, v to, metres proud), the cornice first; COURSE_U is the stretch of the art they take
 COURSES = {
@@ -148,6 +154,23 @@ def side(n: int, so: fronts.Soft, wall_h: float, table, s: int, full: bool = Tru
         end = [at(0, z0, 0), at(0, z0, proud), at(0, z1, proud), at(0, z1, 0)]
         out.textured.append((end, [(a, v1), (a + .01, v1), (a + .01, v0), (a, v0)], (0, -1, 0)))
         out.plain.append(([at(0, z1, 0), at(1, z1, 0), at(1, z1, proud), at(0, z1, proud)], 'snow', (0, 0, 1)))
+    return out
+
+
+def planks(n: int, so: fronts.Soft, wall_h: float, s: int, off: float = .010) -> list:
+    """The brown boards of one side wall (PLANKS), [(points, uvs, outward)], where the shared wood texture would be."""
+    (u0, v0, u1, v1), rows = PLANKS[n]
+    foot = fronts.z_of_v(n, so.w, wall_h, COURSES[n][-1][0])
+    def at(t, z):
+        return (s * (so.half(z) + off), (2 * t - 1) * (so.depth(z) - so.bevel), z)
+    out = []
+    for r in range(rows):
+        z0, z1 = (foot + (wall_h - foot) * k / rows for k in (r, r + 1))
+        lo, hi = (v1, v0) if r % 2 == 0 else (v0, v1)
+        for k in range(COURSE_REPEATS):
+            a, b = (u0, u1) if k % 2 == 0 else (u1, u0)
+            t0, t1 = k / COURSE_REPEATS, (k + 1) / COURSE_REPEATS
+            out.append(([at(t0, z0), at(t1, z0), at(t1, z1), at(t0, z1)], [(a, lo), (b, lo), (b, hi), (a, hi)], (s, 0, 0)))
     return out
 
 
