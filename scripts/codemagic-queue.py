@@ -10,7 +10,7 @@ read a few hundred tokens instead of digging through logs. Costs no tokens while
 Guards: no new build starts after --stop-after (UTC) or once this month's Mac-minutes,
 counted by scripts/codemagic-budget.sh, reach --cap.
 
-  scripts/codemagic-queue.py [--run WORKFLOW:BRANCH ...] [--cap 300] [--stop-after 2026-09-30T20:30:00Z]
+  scripts/codemagic-queue.py [--run WORKFLOW:BRANCH ...] [--cap 200] [--stop-after 2026-09-30T20:30:00Z]
 
 Needs ~/.config/codemagic/token and app-id; triggering reuses the codemagic-build skill's driver.
 """
@@ -50,7 +50,7 @@ def say(out, msg):
 
 
 def mac_minutes_used():
-    env = dict(os.environ, DRY_RUN='1', BUDGET_MINUTES='500', STATE_FILE='/tmp/codemagic-queue-budget.json',
+    env = dict(os.environ, DRY_RUN='1', STATE_FILE='/tmp/codemagic-queue-budget.json',
                CODEMAGIC_API_TOKEN=token(), WF_APP_ID=app_id())
     r = subprocess.run(['bash', str(REPO / 'scripts' / 'codemagic-budget.sh')], env=env, capture_output=True, text=True)
     m = re.search(r'used=(\d+)', r.stdout)
@@ -104,7 +104,7 @@ def main():
                                  epilog='Results: OUT/queue.log and OUT/<workflow>-<id6>/summary.txt')
     ap.add_argument('--run', action='append', default=[], metavar='WORKFLOW:BRANCH', help='build to trigger after the active ones (repeatable)')
     ap.add_argument('--out', default=str(Path.home() / 'tmp' / 'codemagic-runs'))
-    ap.add_argument('--cap', type=int, default=300, help='do not start a build once this many Mac-minutes are used this month')
+    ap.add_argument('--cap', type=int, default=200, help='do not start a build once this many Mac-minutes are used this month')
     ap.add_argument('--stop-after', default=None, help='UTC ISO time after which no new build is started')
     ap.add_argument('--poll', type=int, default=30)
     args = ap.parse_args()
