@@ -21,7 +21,7 @@ def test_star_settings_are_live_with_the_scripts_defaults():
     import forth
     catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
     fields = {f['key']: f for f in json.loads(subprocess.check_output([catalog, ROOT / 'wfsource/source/oas/adventsettings.oad'], text=True))['fields']}
-    want = {'Star count': ('Int32', 0, 240), 'Star size': ('Enum', 0, 2), 'Twinkle strength': ('Int32', 0, 100), 'Twinkle speed': ('Int32', 1, 10), 'Twinkle style': ('Enum', 0, 1)}
+    want = {'Star count': ('Int32', 0, 240), 'Star size': ('Enum', 0, 2), 'Twinkle strength': ('Int32', 0, 200), 'Twinkle speed': ('Int32', 1, 10), 'Twinkle style': ('Enum', 0, 2)}
     assert list(want) == list(forth.STAR_FIELDS)
     for name, (kind, least, most) in want.items():
         field = fields[name]

@@ -1,5 +1,6 @@
-"""The live sky settings, the 06:00 and 18:00 edges and the moon selection in the real level director (zForth VM)."""
+"""The live sky settings, the stars' twinkle, the 06:00 and 18:00 edges and the moon selection in the real level director (zForth VM)."""
 import math
+import random
 import statistics
 import sys
 from pathlib import Path
@@ -12,7 +13,11 @@ import verify_advent_24_buildings_forth as verify
 OPACITY = 3051
 DUSK, CLOCK, DAY, NIGHT = range(4)
 TODAY = 9840                                   # 2026-12-10
-L, MF = verify.L, verify.AF.moon_forth
+L, MF, night_sky = verify.L, verify.AF.moon_forth, verify.AF.night_sky
+NATURAL, BREATHE, SPARKLE = L.STYLE_NATURAL, L.STYLE_BREATHE, L.STYLE_SPARKLE
+BEFORE = {'style': BREATHE, 'strength': 80}          # the default until 2026-12-17, when Will saw it on the TV: "i think the stars twinkle too fast. model reality"
+ELEVATIONS = [night_sky.star_elevation(s) for s in night_sky.stars()]
+SWAY = [L.star_sway(e) for e in ELEVATIONS]
 MOONS = range(MF.MOON_VISIBILITY_BASE, MF.MOON_VISIBILITY_BASE + MF.MOON_PHASE_COUNT)
 
 
@@ -78,13 +83,14 @@ def test_the_moon_and_its_halo_turn_with_the_camera(sky):
             assert math.isclose(sky.writes[(sky.ix[actor], sky.ids['ROTATION_C'])], heading, abs_tol=1e-4), sod
 
 
-def test_every_star_twinkles_on_its_own_and_off_is_steady(sky):
+@pytest.mark.parametrize('style', [BREATHE, NATURAL])
+def test_every_star_twinkles_on_its_own_and_off_is_steady(sky, style):
     """Will, 2026-12-16: "the stars don't twinkle". They did, by a third, twenty at a time."""
-    series = list(zip(*(sky.frame(22 * 3600 + t * .9)['stars'] for t in range(2000))))           # half an hour: the slowest pair takes 10 minutes to drift through a whole twinkle
-    least = 1 - L.SKY_TWINKLE_STRENGTH / 100
-    assert least <= .4
+    series = list(zip(*(sky.frame(22 * 3600 + t * .9, style=style, strength=80)['stars'] for t in range(2000))))           # half an hour: Breathe's slowest pair takes 10 minutes to drift through a whole twinkle
     for star in series:
-        assert least - .001 < min(star) < least + .05 and .95 < max(star) <= 1
+        assert 0 < min(star) and max(star) <= 1
+        if style == BREATHE:
+            assert .199 < min(star) < .25 and .95 < max(star)
     for i, a in enumerate(series):
         for b in series[:i]:
             assert abs(statistics.correlation(a, b)) < .5                # no two stay in step, or opposite
@@ -96,20 +102,80 @@ def test_twinkle_strength_speed_and_style(sky):
         return [sky.frame(22 * 3600 + t / 20, **settings)['stars'][star] for t in range(seconds * 20)]
 
     for strength in (0, 50, 100):
-        got = wave(3, 8, strength=strength)
+        got = wave(3, 8, strength=strength, style=BREATHE)
         assert math.isclose(min(got), 1 - strength / 100, abs_tol=.01) and max(got) > .99
+    assert wave(3, 4, strength=200, style=BREATHE) == wave(3, 4, strength=100, style=BREATHE)      # past 100 only Natural grows
     for speed in (1, 3, 10):
-        got = wave(7, 60, speed=speed)
+        got = wave(7, 60, speed=speed, **BEFORE)
         rises = sum(a < .6 <= b for a, b in zip(got, got[1:]))
         assert abs(rises - 60 * L.star_twinkles(7, speed) / 86400) <= 1, (speed, rises)
-    breathe, sparkle = (wave(11, 30, style=style, strength=100) for style in (0, 1))
+    breathe, sparkle = (wave(11, 30, style=style, strength=100) for style in (BREATHE, SPARKLE))
     bright = [sum(v > .5 for v in got) / len(got) for got in (breathe, sparkle)]
     assert .4 < bright[0] < .6 and .08 < bright[1] < .2 and max(sparkle) > .95               # a flash, then mostly dark
 
 
-def test_the_twinkle_runs_on_through_midnight(sky):
-    before, after = (sky.frame(sod)['stars'] for sod in (86400 - 1 / 64, 0))
-    assert max(abs(a - b) for a, b in zip(before, after)) < .04
+def test_breathe_and_sparkle_are_as_they_were(sky):
+    """The formula the two styles had before Natural, for the same strength and speed."""
+    for style, power in ((BREATHE, 1), (SPARKLE, 16)):
+        for speed, strength in ((3, 80), (1, 100), (10, 45)):
+            for sod in (0, 2 * 3600, 22 * 3600 + 1.5, 23 * 3600 + 7.25, 86399):
+                for i, got in enumerate(sky.frame(sod, style=style, speed=speed, strength=strength)['stars']):
+                    waves = [((math.sin(math.tau * (n * sod / 86400 + i * L.STAR_PHASE_K)) + 1) / 2) ** power
+                             for n in (L.star_twinkles(i, speed) + k for k in (-1, 0, 1))]                     # float32 may round the twinkles a day either way
+                    assert min(abs(got - (1 + (wave - 1) * strength / 100)) for wave in waves) < .06, (style, speed, sod, i)
+
+
+def test_natural_is_the_reference(sky):
+    """Every star at every speed, also at the last moments of an hour, against layout.star_natural."""
+    rng = random.Random(17122026)
+    for speed in range(1, 11):
+        for second in (0, 1 / 64, 59.99, 60, 3599.5, 3599.98, *(rng.uniform(0, 3600) for _ in range(6))):
+            for strength in (100, 200):
+                got = sky.frame(22 * 3600 + second, count=240, speed=speed, strength=strength)['stars']
+                for i, value in enumerate(got):
+                    assert abs(value - L.star_natural(i, second, SWAY[i], strength, speed)) < .012 * strength / 100, (speed, second, strength, i)
+
+
+def test_natural_moves_as_much_as_the_star_is_low(sky):
+    """The standard deviation of every star's log opacity is the one for its own elevation: strong near the horizon, weak high up."""
+    series = list(zip(*(sky.frame(22 * 3600 + t * 1.37)['stars'] for t in range(2600))))              # an hour
+    got = [statistics.pstdev(math.log(v) for v in star) for star in series]
+    for i, value in enumerate(got):
+        assert math.isclose(value, L.star_sway(ELEVATIONS[i]), rel_tol=.06), (i, ELEVATIONS[i], value)
+    low, high = min(range(80), key=ELEVATIONS.__getitem__), max(range(80), key=ELEVATIONS.__getitem__)
+    assert got[low] > 2 * got[high]
+    assert all(sky.frame(23 * 3600 + t, strength=0)['stars'] == [1] * L.SKY_STARS_DEFAULT for t in range(5))
+
+
+def test_natural_is_much_calmer_than_the_old_default(sky):
+    """Will, 2026-12-17: "i think the stars twinkle too fast". The mean change of opacity a second, at 30 frames a second."""
+    def change(**settings):
+        rows = [sky.frame(22 * 3600 + t / 30, **settings)['stars'] for t in range(1800)]
+        return [statistics.mean(abs(b - a) for a, b in zip(star, star[1:])) * 30 for star in zip(*rows)]
+
+    now, before = change(), change(**BEFORE)
+    assert statistics.mean(now) < .4 * statistics.mean(before)
+    assert max(now) < .6 * min(before)
+
+
+def test_the_twinkle_never_jumps(sky):
+    """At the minute, the hour and midnight the stars move no further than at any other moment."""
+    step = 1 / 32
+    for settings, most in (({}, .05), ({'speed': 1}, .12), (BEFORE, .06)):
+        for edge in (22 * 3600 + 60, 23 * 3600, 86400):
+            a, b, c = (sky.frame(t % 86400, **settings)['stars'] for t in (edge - 2 * step, edge - step, edge))
+            assert max(abs(x - y) for pair in ((a, b), (b, c)) for x, y in zip(*pair)) < most, (settings, edge)
+
+
+def test_the_scintillation_is_the_published_one():
+    """Dravins et al. 1997: a variance of 0.058 was measured for Vega 31 degrees from the zenith with a 5 cm aperture. The power the model takes
+    from their spectrum has to make that when all of it, to the 45 Hz where it falls off, is counted."""
+    at = lambda zenith, hertz: L.eye_rms(90 - zenith) ** 2 * hertz / L.SCINT_EYE_HZ
+    assert math.isclose(at(31, 45), .058, rel_tol=.2)
+    assert L.eye_rms(90) < .11 and math.isclose(L.eye_rms(45), math.sqrt(.03), rel_tol=1e-6)
+    assert L.eye_rms(20) == L.eye_rms(10) == L.eye_rms(-5) > 4 * L.eye_rms(90)                         # it has stopped growing
+    rises = [L.eye_rms(e) for e in range(90, 19, -5)]
+    assert all(a < b for a, b in zip(rises, rises[1:]))
 
 
 def test_star_count_shows_exactly_that_many(sky):

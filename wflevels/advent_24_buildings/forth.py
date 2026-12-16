@@ -11,6 +11,7 @@ numbers written in. State lives in the level's user mailboxes (layout.py, "mailb
 """
 from __future__ import annotations
 
+import math
 import os
 import sys
 from pathlib import Path
@@ -20,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'clock_common'))
 import layout as L  # noqa: E402
 import moon_forth  # noqa: E402
+import night_sky  # noqa: E402
 import smoke  # noqa: E402
 
 # scratch cells
@@ -43,7 +45,7 @@ FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = '
 HAZE_FIELD = 'Depth haze'
 STARS_FIELD, TWINKLE_FIELD, MOON_FIELD, GLOW_FIELD = 'Stars', 'Stars twinkle', 'Moon', 'Moon glow'
 COUNT_FIELD, SIZE_FIELD, STRENGTH_FIELD, SPEED_FIELD, STYLE_FIELD = 'Star count', 'Star size', 'Twinkle strength', 'Twinkle speed', 'Twinkle style'
-STAR_FIELDS = {COUNT_FIELD: L.SKY_STARS_DEFAULT, SIZE_FIELD: 1, STRENGTH_FIELD: L.SKY_TWINKLE_STRENGTH, SPEED_FIELD: L.SKY_TWINKLE_SPEED, STYLE_FIELD: 0}      # and their defaults
+STAR_FIELDS = {COUNT_FIELD: L.SKY_STARS_DEFAULT, SIZE_FIELD: 1, STRENGTH_FIELD: L.SKY_TWINKLE_STRENGTH, SPEED_FIELD: L.SKY_TWINKLE_SPEED, STYLE_FIELD: L.STYLE_NATURAL}      # and their defaults
 DETAIL_LOD_FIELD = 'Detail LOD'
 MANY_CANDLES_FIELD = 'Candles on every forest tree'     # the forest and the candles (candle_words)
 # Each setting's number, for the tests and the defaults; the generator reads them from adventsettings.oad.
@@ -349,11 +351,11 @@ def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
                 'SKY_CLOCK_SECONDS': C_SOD, 'SKY_EDGE_AMOUNT': 978, 'SKY_STARS_AMOUNT': 979, 'SKY_STARS_VISIBLE': L.VIS_SKY_STARS,
                 'SKY_TWINKLE': 930, 'SKY_SPEED': 931, 'SKY_STYLE': 932, 'SKY_COUNT': 933, 'SKY_LAST_COUNT': 934, 'SKY_LAST_SIZE': 935, 'SKY_SCALE': 936,
                 'SKY_DAY_PART': 937, 'SKY_TMP': 938, 'STAR_FIRST': ix['Star000'], 'STAR_TENS': L.VIS_STAR_TENS0,
-                'SKY_GLOW_VISIBLE': L.VIS_SKY_MOON_GLOW,
+                'SKY_GLOW_VISIBLE': L.VIS_SKY_MOON_GLOW, 'STAR_SWAY': L.STAR_SWAY0, 'STAR_BAND': L.C_STAR_BAND, 'STAR_GAIN': L.C_STAR_GAIN, 'STAR_HOUR': L.C_STAR_HOUR,
                 'SKY_NIGHT_END': 6 * 3600, 'SKY_NIGHT_START': 18 * 3600}
     names = [f': {name} {number} ;' for name, number in bindings.items()]
     clock_mode = f"{get(TIME_FIELD, L.TOD_DUSK)} {L.TOD_CLOCK} ="
-    steps = ['moon-tick',
+    steps = ['moon-tick', 'SKY_INITIALIZED av@ 0 = if star-sways then',
              # The night sky layer is still clear at 18:00 and 06:00, the middle of the blue hour. Follow the clock keeps the stars and the
              # moon up from 18:00 to 06:00 at no less than their floors, so they tell evening from morning; SKY_EDGE_AMOUNT eases them in and out.
              f"{clock_mode} if SKY_CLOCK_SECONDS av@ SKY_NIGHT_START < if SKY_NIGHT_END SKY_CLOCK_SECONDS av@ - "
@@ -368,7 +370,8 @@ def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
              f"{get(SIZE_FIELD)} 1 + dup SKY_LAST_SIZE av@ = not if dup SKY_LAST_SIZE av! "
              f"dup 1 = if {lit(L.SKY_STAR_SIZES[0])} else dup 2 = if {lit(L.SKY_STAR_SIZES[1])} else {lit(L.SKY_STAR_SIZES[2])} then then SKY_SCALE av! stars-size then drop",
              f"{get(TWINKLE_FIELD)} if {get(STRENGTH_FIELD, L.SKY_TWINKLE_STRENGTH)} 100 / else 0 then SKY_TWINKLE av!",
-             f"{get(SPEED_FIELD, L.SKY_TWINKLE_SPEED)} 1 max SKY_SPEED av! {get(STYLE_FIELD, 0)} SKY_STYLE av! SKY_CLOCK_SECONDS av@ 86400 / SKY_DAY_PART av!",
+             f"{get(SPEED_FIELD, L.SKY_TWINKLE_SPEED)} 1 max SKY_SPEED av! {get(STYLE_FIELD, L.STYLE_NATURAL)} SKY_STYLE av! SKY_CLOCK_SECONDS av@ 86400 / SKY_DAY_PART av!",
+             f"{lit(math.sqrt(3) * 3600 / L.STAR_SINES)} SKY_SPEED av@ / STAR_BAND av! SKY_TWINKLE av@ {lit(math.sqrt(2 / L.STAR_SINES))} * STAR_GAIN av! {C_MS} av@ 3600 / STAR_HOUR av!",
              "SKY_COUNT av@ 0 do i star-opacity loop then"]
     steps += [
         f"{get(MOON_FIELD)} SKY_AMOUNT av@ 0 > * if 1 else 0 then SKY_GATE av!",
@@ -386,7 +389,11 @@ def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
     ]
     slow, fast = (86400 / k for k in reversed(L.SKY_TWINKLE_SPREAD))                       # twinkles a day at a speed of 1 s
     (bright, bright_more), (faint, faint_more) = L.STAR_BRIGHT_R, L.STAR_FAINT_R
-    # i is a star's number, as in layout.star_bright, star_radius and star_twinkles
+    # ( sum i -- sum i ): one of the sines of layout.star_natural
+    sines = ' '.join(f'dup {k} star-part {j} + STAR_BAND av@ * floor 1 + STAR_HOUR av@ * over {p} star-part + dup floor - sin-rev rot + swap'
+                     for j, (k, p) in enumerate(zip(L.STAR_SINE_K, L.STAR_SINE_P)))
+    sways = ' '.join(f'{lit(L.star_sway(night_sky.star_elevation(s)))} {L.STAR_SWAY0 + i} av!' for i, s in enumerate(night_sky.stars()))
+    # i is a star's number, as in layout.star_bright, star_radius, star_twinkles and star_natural
     stars = [': star-part * dup floor - ;',                                                # ( i k -- 0..1 )
              f': star-bright dup 5 av-mod dup 0 = swap 2 = rot {L.SKY_STARS_DEFAULT} < & | ;',
              f': star-radius dup star-bright if {lit(bright)} {lit(bright_more)} else {lit(faint)} {lit(faint_more)} then rot {L.STAR_RADIUS_K} star-part * + ;',
@@ -398,8 +405,10 @@ def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
              f': stars-show {L.SKY_STARS_MAX // L.SKY_STARS_PER_CELL} 0 do SKY_COUNT av@ i {L.SKY_STARS_PER_CELL} * > if 1 else 0 then STAR_TENS i + av! loop '
              f'{L.SKY_STARS_MAX} 0 do i SKY_COUNT av@ < if else i star-off then loop ;',
              f': star-twinkles {L.STAR_RATE_K} star-part {lit(fast - slow)} * {lit(slow)} + SKY_SPEED av@ / floor ;',
-             f': star-wave dup star-twinkles SKY_DAY_PART av@ * swap {L.STAR_PHASE_K} star-part + sin-rev 1 + .5 * SKY_STYLE av@ if dup * dup * dup * dup * then ;',
-             ': star-opacity dup star-wave 1 - SKY_TWINKLE av@ * 1 + SKY_STARS_AMOUNT av@ * INDEXOF_MATERIAL_OPACITY rot STAR_FIRST + write-actor-mailbox ;']
+             f': star-wave dup star-twinkles SKY_DAY_PART av@ * swap {L.STAR_PHASE_K} star-part + sin-rev 1 + .5 * SKY_STYLE av@ {L.STYLE_BREATHE} > if dup * dup * dup * dup * then ;',
+             f': star-sways {sways} ;',
+             f': star-natural dup STAR_SWAY + av@ STAR_GAIN av@ * swap 0 swap {sines} drop {L.STAR_SINES} - * exp ;',
+             f': star-opacity dup SKY_STYLE av@ {L.STYLE_NATURAL} = if star-natural else star-wave 1 - SKY_TWINKLE av@ 1 min * 1 + then SKY_STARS_AMOUNT av@ * INDEXOF_MATERIAL_OPACITY rot STAR_FIRST + write-actor-mailbox ;']
     return names + stars + [': av-sky ' + ' '.join(steps) + ' ;']
 
 

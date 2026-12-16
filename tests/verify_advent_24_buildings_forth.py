@@ -50,7 +50,7 @@ class Host:
               ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1,
               candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1, many_candles: int = 0, haze: int = 1,
               stars: int = 1, twinkle: int = 1, count: int = L.SKY_STARS_DEFAULT, size: int = 1, strength: int = L.SKY_TWINKLE_STRENGTH,
-              speed: int = L.SKY_TWINKLE_SPEED, style: int = 0, moon: int = 1, glow: int = 1, utc_offset: int = 0, detail: int = 1, detail_lod: int = 1):
+              speed: int = L.SKY_TWINKLE_SPEED, style: int = L.STYLE_NATURAL, moon: int = 1, glow: int = 1, utc_offset: int = 0, detail: int = 1, detail_lod: int = 1):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),

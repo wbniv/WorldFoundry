@@ -8,6 +8,7 @@ reference model can never disagree about them.
 from __future__ import annotations
 
 import math
+import struct
 
 # ---------------------------------------------------------------- the set
 ROWS = ((26.0, 12.0), (13.0, 6.0), (0.0, 0.0))     # (y, ground z) of the back, middle and front terraces
@@ -159,9 +160,20 @@ VIS_STAR_TENS0 = 1044          # 1044..1067: ten stars each
 SKY_STARS_MAX, SKY_STARS_DEFAULT, SKY_STARS_PER_CELL = 240, 80, 10
 SKY_STAR_SIZES = (0.65, 1.0, 1.6)                       # Star size: Small, Medium, Large
 STAR_BRIGHT_R, STAR_FAINT_R = (0.7, 0.35), (0.2, 0.1)   # metres from the centre to a point: the least, and the spread above it
-SKY_TWINKLE_STRENGTH, SKY_TWINKLE_SPEED = 80, 3         # per cent a star dims (32 until 2026-12-16: invisible on the TV); seconds a twinkle takes, in the middle of the stars' periods
+SKY_TWINKLE_STRENGTH, SKY_TWINKLE_SPEED = 100, 3        # per cent of the real amount (Natural) or of full brightness a star dims by (Breathe, Sparkle); seconds a twinkle takes
+STYLE_NATURAL, STYLE_BREATHE, STYLE_SPARKLE = 0, 1, 2
 SKY_TWINKLE_SPREAD = (0.72, 1.28)                       # the quickest and the slowest star's period against that
 STAR_RADIUS_K, STAR_RATE_K, STAR_PHASE_K = 0.754878, 0.618034, 0.56984      # star i's share of a range is frac(i * K): spread evenly, unlike its neighbours'
+# Natural twinkle: the scintillation that Dravins et al. measured (docs/plans/2026-12-13-advent-night-sky.md, "Natural twinkle", has the sources).
+SCINT_POWER = 0.002            # relative intensity variance per Hz below about 30 Hz, for apertures of 2.5 to 5 cm and less, 45 degrees from the zenith
+SCINT_EYE_HZ = 15.0            # the naked eye sees nothing faster
+SCINT_SATURATES = 70.0         # degrees from the zenith: past this it grows no more
+DISPLAY_GAMMA = 2.2            # opacity is blended in display values, and light goes with their 2.2th power
+STAR_SINES = 4                 # a star's log brightness is a sum of this many sines of equal size
+STAR_SINE_K = (0.618034, 0.754878, 0.56984, 0.819173)         # star i's rate and phase in sine j are frac(i * K[j]) and frac(i * P[j]) of their ranges
+STAR_SINE_P = (0.414214, 0.236068, 0.302776, 0.645751)
+STAR_SWAY0 = 1200              # 1200..1439: each star's rms in log opacity (star_sway), written at the start
+C_STAR_BAND, C_STAR_GAIN, C_STAR_HOUR = 1440, 1441, 1442
 SKY_STARS_FLOOR, SKY_MOON_FLOOR = 0.75, 0.95            # Follow the clock: their least opacity from 18:00 to 06:00, while the night sky layer is still fading in or out
 SKY_EDGE = 10.0                # seconds they take to appear from 18:00 and to go before 06:00 (Follow the clock), so nothing pops
 SKY_GLOW_ALPHA = 0.042         # the opacity of one halo disc under a full moon; it falls with the square root of the lit part
@@ -215,3 +227,34 @@ def star_twinkles(i: int, speed: float = SKY_TWINKLE_SPEED) -> int:
     """Star i's twinkles a day. A whole number, so nothing jumps at midnight."""
     slow, fast = (86400 / (SKY_TWINKLE_SPEED * k) for k in reversed(SKY_TWINKLE_SPREAD))
     return int((slow + (fast - slow) * (i * STAR_RATE_K % 1)) * SKY_TWINKLE_SPEED / speed)
+
+
+def eye_rms(elevation: float) -> float:
+    """The rms brightness change the naked eye sees in a star this many degrees up, as a part of its mean. Variance goes as sec(Z)^(11/6) and the
+    scintillation slows as sec(Z), which brings that much more of it under the eye's limit."""
+    zenith = min(90.0 - elevation, SCINT_SATURATES)
+    return math.sqrt(SCINT_POWER * SCINT_EYE_HZ * (math.cos(math.radians(45)) / math.cos(math.radians(zenith))) ** (11 / 6 + 1))
+
+
+def star_sway(elevation: float) -> float:
+    """The same as the standard deviation of the logarithm of a star's opacity (a log-normal factor)."""
+    return math.sqrt(math.log(1 + eye_rms(elevation) ** 2)) / DISPLAY_GAMMA
+
+
+def f32(value: float) -> float:
+    return struct.unpack('f', struct.pack('f', value))[0]
+
+
+def star_cycles(i: int, j: int, speed: float = SKY_TWINKLE_SPEED) -> int:
+    """Sine j's cycles an hour in star i. Whole numbers, so nothing jumps at the hour (or at midnight). The sines share out a flat band from 0 to
+    sqrt(3) / speed Hz: its rms frequency is one cycle in speed seconds."""
+    share = f32(i * f32(STAR_SINE_K[j]))                              # rounded at each step as the director's cells are: a whole number either side of
+    share = f32(j + f32(share - math.floor(share)))                   # a step would put a star a full turn out by the end of the hour
+    return math.floor(f32(share * f32(f32(round(math.sqrt(3) * 3600 / STAR_SINES, 6)) / speed))) + 1
+
+
+def star_natural(i: int, second: float, sway: float, strength: float = SKY_TWINKLE_STRENGTH, speed: float = SKY_TWINKLE_SPEED) -> float:
+    """Star i's opacity at this second of the hour. A steady value times a log-normal factor, where the steady value is as high as it can be with
+    the brightest moment still at 1."""
+    total = sum(math.sin(math.tau * (star_cycles(i, j, speed) * second / 3600 + i * STAR_SINE_P[j])) for j in range(STAR_SINES))
+    return math.exp(strength / 100 * sway * math.sqrt(2 / STAR_SINES) * (total - STAR_SINES))

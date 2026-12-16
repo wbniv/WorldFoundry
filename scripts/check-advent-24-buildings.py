@@ -232,7 +232,7 @@ SKY_SETTINGS = {
        for name in ('Stars', 'Stars twinkle', 'Moon', 'Moon glow')},
     **{f'stars-{name}': ('2026-12-20T23:00:00', {**CLOCK, **STILL, **change}, 2.0) for name, change in (
         ('default', {}), ('0', {'Star count': 0}), ('10', {'Star count': 10}), ('240', {'Star count': 240}), ('small', {'Star size': 0}), ('large', {'Star size': 2}),
-        ('sparkle', {'Twinkle style': 1, 'Star count': 240}), ('most', {'Star count': 240, 'Star size': 2, 'Twinkle strength': 100}))},
+        ('sparkle', {'Twinkle style': 2, 'Star count': 240}), ('most', {'Star count': 240, 'Star size': 2, 'Twinkle strength': 200}))},
     # the same view at 1.5 s steps: the stars twinkle and the smoke rises
     **{f'motion-{k}': (f'2026-12-20T23:00:{10 + 1.5 * k:04.1f}', {**CLOCK, **STILL, 'Snowfall': 0}, 1.0) for k in range(5)}}
 SKY = {**SKY_TIMES, **SKY_PHASES, **SKY_VIEWS, **SKY_SETTINGS}
@@ -397,9 +397,9 @@ def sky_live_run(args, fails):
         rest = (L.SKY_STARS_DEFAULT, 1.0, L.SKY_TWINKLE_STRENGTH / 100, L.SKY_TWINKLE_SPEED, 0)
         expect(fails, 'live, the star settings start at their defaults', cells(), rest)
         for i, (label, changes) in enumerate([c for c in recipe.CASES['stars'] if 'Snow' not in c[0]]
-                                             + [('Full strength', [('Twinkle strength', 'DPAD_RIGHT', 4)]), ('Slowest', [('Twinkle speed', 'DPAD_RIGHT', 7)])]):
+                                             + [('Twice the strength', [('Twinkle strength', 'DPAD_RIGHT', 10)]), ('Slowest', [('Twinkle speed', 'DPAD_RIGHT', 7)])]):
             visit(changes)
-            now = {'240 stars': (240, *rest[1:]), '240 large stars': (240, L.SKY_STAR_SIZES[2], *rest[2:]), 'Sparkle': (*rest[:4], 1), 'Full strength': (*rest[:2], 1.0, *rest[3:]),
+            now = {'240 stars': (240, *rest[1:]), '240 large stars': (240, L.SKY_STAR_SIZES[2], *rest[2:]), 'Sparkle': (*rest[:4], 2), 'Twice the strength': (*rest[:2], 2.0, *rest[3:]),
                    'Slowest': (*rest[:3], 10, 0), 'No stars': (0, *rest[1:])}[label]
             expect(fails, f'live, {label}: (count, size, strength, seconds, style)', cells(), now)
             check(f'{i + 7} {label}', (int(label != 'No stars'), 1, 1))

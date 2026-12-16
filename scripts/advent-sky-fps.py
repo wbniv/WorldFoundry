@@ -9,6 +9,8 @@
   --set detail                   Building detail off and on again, with everything else at its default: the snow falls and the camera moves. Give it
                                  --window 72, one whole swing of the camera (docs/plans/2026-12-03-advent-building-detail.md)
 
+  --set night                    Time of day = Night and back, with everything else at its default: stars, snow and the moving camera. --window 72 too
+
   recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
                                  the Level Settings form, then change one thing and put it back, with a window of steady frames each time
   windows                        prints the windows (seconds from the score's start)
@@ -59,12 +61,13 @@ SETUP = (('Snowfall', 'DPAD_LEFT', 1), ('Camera motion', 'DPAD_LEFT', 3), ('Time
 OFF = (('Stars', ['Stars']), ('Stars twinkle', ['Stars twinkle']), ('Moon', ['Moon']), ('Moon glow', ['Moon glow']), ('All four', ['Stars', 'Moon']))
 MORE = ('Star count', 'DPAD_RIGHT', 16)                                          # from 80 to 240, ten a press
 CASES = {'sky': [(f'{label} off', [(f, 'DPAD_LEFT', 1) for f in fields]) for label, fields in OFF],
-         'stars': [('240 stars', [MORE]), ('240 large stars', [MORE, ('Star size', 'DPAD_RIGHT', 1)]), ('Sparkle', [('Twinkle style', 'DPAD_RIGHT', 1)]),
+         'stars': [('240 stars', [MORE]), ('240 large stars', [MORE, ('Star size', 'DPAD_RIGHT', 1)]), ('Sparkle', [('Twinkle style', 'DPAD_RIGHT', 2)]),
                    ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])],
          'candles': [('Candles Off', [('Candles', 'DPAD_LEFT', 1)]), ('Candles Night', [('Candles', 'DPAD_RIGHT', 1)]), ('Window lights off', [('Window lights', 'DPAD_LEFT', 1)]),
                      ('Forest candles off', [('Forest candles', 'DPAD_LEFT', 1)]), ('Every forest tree off', [('Candles on every forest tree', 'DPAD_LEFT', 1)]),
                      ('Flicker off', [('Flicker', 'DPAD_LEFT', 1)])],
-         'detail': [('Building detail off', [('Building detail', 'DPAD_LEFT', 1)])]}
+         'detail': [('Building detail off', [('Building detail', 'DPAD_LEFT', 1)])],
+         'night': [('Night', [('Time of day', 'DPAD_RIGHT', 3)])]}
 BACK = {'DPAD_LEFT': 'DPAD_RIGHT', 'DPAD_RIGHT': 'DPAD_LEFT'}
 
 
@@ -93,7 +96,7 @@ def score(window: float, which: str = 'sky'):
         windows.append((label, round(at, 3), round(at + window, 3)))
         at += window
 
-    if which != 'detail':                                    # that set is about the defaults
+    if which not in ('detail', 'night'):                      # those sets are about the defaults
         visit(SETUP)
     measure('on')
     for label, changes in CASES[which]:

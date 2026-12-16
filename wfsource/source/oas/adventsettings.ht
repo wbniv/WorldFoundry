@@ -24,9 +24,9 @@
     int32 Starcount;               /* Minumum: 0 Maximum: 240 Default: 80 */
     int32 Starsize;               /* Minumum: 0 Maximum: 2 Default: 1 */
     int32 Starstwinkle;               /* Minumum: 0 Maximum: 1 Default: 1 */
-    int32 Twinklestrength;               /* Minumum: 0 Maximum: 100 Default: 80 */
+    int32 Twinklestrength;               /* Minumum: 0 Maximum: 200 Default: 100 */
     int32 Twinklespeed;               /* Minumum: 1 Maximum: 10 Default: 3 */
-    int32 Twinklestyle;               /* Minumum: 0 Maximum: 1 Default: 0 */
+    int32 Twinklestyle;               /* Minumum: 0 Maximum: 2 Default: 0 */
     int32 Moon;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Moonglow;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Windowlights;               /* Minumum: 0 Maximum: 1 Default: 1 */

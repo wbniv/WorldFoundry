@@ -98,6 +98,12 @@ def stars() -> List[dict]:
     return [{**next(taking[i < L.SKY_STARS_DEFAULT, L.star_bright(i)]), 'bright': L.star_bright(i), 'r': L.star_radius(i)} for i in range(L.SKY_STARS_MAX)]
 
 
+def star_elevation(star: dict) -> float:
+    """Degrees above the horizon, from the middle of the village (the look point, where the arc is centred). The wide shot's camera is 30 m up and
+    far back: from there every star is under 21 degrees, and they would all twinkle like stars at the horizon."""
+    return math.degrees(math.atan2(star['z'] - L.WIDE_LOOK[2], SKY_R))
+
+
 def star_mesh(bright: bool) -> List[Polygon]:
     """A star of unit radius facing -y; its actor turns it by minus its azimuth and scales it. A faint star is a diamond; a bright one is two thin
     crossed diamonds, the four-pointed shape no snowflake has."""
