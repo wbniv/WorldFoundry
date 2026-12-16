@@ -48,7 +48,7 @@ mesh = (common('GompaSkyDay', 'Matte') + "<div class='f'><label>Visibility Mailb
         "<div class='f'><label>Distance</label><div class='v new'>900 &nbsp;<span style='color:#aaa'>(night 1000, warm 800: farthest draws first)</span></div></div>"
         "<div class='grp'>Mailboxes the sky already uses</div>"
         "<div class='f'><label>Material Opacity (3051)</label><div class='v dim'>written by the level script</div></div>"
-        "<div class='note'>Drawn before every room, farthest first (after the night dome, before the warm one), never depth-sorted and never written to depth. "
+        "<div class='note'>Drawn behind the world, only where nothing solid covers it, farthest first (after the night dome, before the warm one). Never depth-sorted, never written to depth. "
         "Kept on the GPU; opacity applied at draw time, so a fade costs nothing extra.</div>")
 image = (common('Clouds', 'Matte') + "<div class='f'><label>Visibility Mailbox</label><div class='v'>1</div></div>"
          "<div class='grp'>Matte</div><div class='f'><label>Matte Type</label>" + radio('Image') + "</div>"
@@ -95,14 +95,14 @@ before = (L('clear to black', 'colour matte ignored', '#000', 'bad')
           + L('room pass: opaque world, night dome among it', 'night dome = platform, static mesh', '#57606a')
           + L('translucent queue: day + warm domes + world glass, smoke…', 'one sort; domes first via backdrop flag', '#8a5a2b', 'bad')
           + L('', '1.93 MB streamed a frame · 20 fps', '#cf222e'))
-after = (L('clear to the matte colour', '#9CC2EA', '#5b86b0', 'good') + L('matte pass: night, day, warm domes, farthest first', 'kept on the GPU · no depth writes', '#1a7f37', 'good')
-         + L('room pass: opaque world', 'houses, rock, yaks…', '#57606a')
+after = (L('clear to the matte colour', '#9CC2EA', '#5b86b0', 'good') + L('room pass: opaque world', 'houses, rock, yaks…', '#57606a')
+         + L('matte pass: night, day, warm domes, farthest first', 'only where the screen is empty · kept on the GPU', '#1a7f37', 'good')
          + L('translucent queue: world glass, smoke…', 'sorted as today', '#8a5a2b')
-         + L('', 'expected ≈ 0.6 MB a frame · ≈ 27 fps (solid-dome measurement)', '#1a7f37'))
+         + L('', '0.59 MB a frame · 27 fps, measured on cast1', '#1a7f37'))
 page('frame-layers', 'One Gompa frame at dusk, drawn in order: today and after',
      'Top to bottom is drawing order. Red: today\'s costs; green: what this plan changes.',
      f"<div class='cols'><div class='col'><h2>Today (commit 2e2678950)</h2>{before}</div><div class='col'><h2>After this plan</h2>{after}</div></div>"
-     "<p class='foot'>The 27 fps is the measured upper bound (the same domes drawn solid, J‑44b8be1f77d1, 27.65 fps; Day 29.18). The see-through layers still blend, which that measurement shows costs little.</p>", LAY_CSS)
+     "<p class='foot'>Measured on cast1 at Dusk, median of three launches: 27.18 fps (J‑87ef4aa63cc6). The same domes drawn solid ran at 27.65, Day at 29.41. Drawn before the world instead, the skies left Dusk at 20.97.</p>", LAY_CSS)
 
 # --- Where the sky is: fixed in the world, or centred on the camera (decision D2) ---------------------------------
 import math
@@ -170,7 +170,7 @@ placement = ("<div class='cols'>" + ''.join(
     f"<div class='col'><h2>{t}</h2><p class='what'>{w}</p>{plan_svg(c)}<div class='lbl'>what each camera sees of the peak, all the way round</div>{strip_svg(c)}</div>"
     for t, w, c in (
         ('Fixed in the world', 'The dome is a mesh at the village centre; the camera moves inside it. How the sky looks depends on where the camera stands.', False),
-        ('Centred on the camera — decided', 'The dome moves with the camera, so only its turn and tilt matter. Every camera sees the same sky, as with any distant sky. The circles cross the village, but that does not matter: a matte is drawn first and behind everything.', True))) + "</div>")
+        ('Centred on the camera — decided', 'The dome moves with the camera, so only its turn and tilt matter. Every camera sees the same sky, as with any distant sky. The circles cross the village, but that does not matter: a matte is always drawn behind everything.', True))) + "</div>")
 page('matte-placement', 'Where is the sky? Two pictures of a Mesh matte (decision D2)',
      "Gompa from above, to scale. Two cameras: A, the wide shot, and B, a camera near the village's edge. Left: what today's domes do. Right: a matte as the background at infinity.",
      placement, ".cols{display:flex;gap:28px}.col{flex:1;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px}"

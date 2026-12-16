@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/e124f16f8) | Baseline gets a sky: three Mesh mattes from 3 x 6 pixel textures |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/f4bc6d786) | Global level settings, phase 4: the docs and the starting level say the global sheet is automatic |
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/0e4965c15) | Declare the baseline tests' build dependencies; check committed outputs are fresh |
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/57ea118dc) | Baseline settings: two owners, Field types and Runtime settings |
@@ -11,6 +12,11 @@
 | [2026-10-06](https://github.com/wbniv/WorldFoundry/commit/ef6806c23) | Implement reusable World Foundry baseline level and verification toolkit |
 
 <!--history-meta v1
+e124f16f8	author	Will Norris
+e124f16f8	added	48
+e124f16f8	deleted	5
+e124f16f8	files	1
+e124f16f8	body	Mesh mattes plan, steps 7 and 8. Baseline's background is now three nested\ndomes (Night, Day, Warm) driven by the device clock, or held at Dawn, Day,\nDusk or Night by a Time of day setting. The setting sits on a new holder\nclass, BaselineSettings (clocktime.inc plus the global settings). The sky's\nactors come after every earlier one, so no actor index moved.\n\nThe textures are as small as the engine samples cleanly. CalcVRAMuv keeps\nonly the whole part of u*(w-1), the filter blends the texels round that\ncorner, and a triangle whose three u are all 1 is wrapped back to 0; so n\ncolour stops take 3 x (n+2) pixels. 1x4 and 2x8 came out flat and dark.\ntests/test_baseline_sky.py guards the rule.\n\nDocs: a Backgrounds section in level-building, a table of sky symptoms in\nlevel-design-troubleshooting, the Matte entry of the actor reference, the\nday/night and translucency HOWTOs, and Baseline's README (the textures and\ntheir stats), scene contract and contract check.\n\nbaseline-standalone.iff also picks up b7ebf8f5d: a one-room level packs its\natlas into the permanent page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
 f4bc6d786	author	Will Norris
 f4bc6d786	added	9
 f4bc6d786	deleted	0

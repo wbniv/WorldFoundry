@@ -182,7 +182,7 @@ public:
     }
     void SetOpacity(float opacity) override
     { assert(opacity >= 0 && opacity <= 1); _opacity=opacity; }
-    void SetMattePass(bool on) override { Drain(); _matte=on; _backend.SetMattePass(on); }
+    void SetMattePass(bool on) override { _matte=on; _backend.SetMattePass(on); }	// no drain: the queued faces belong over the sky
     bool MattePass() const override { return _matte; }
     void DrawTriangle(const RBVertex& a,const RBVertex& b,const RBVertex& c,
                       float nx,float ny,float nz,const PixelMap* texture,bool exempt,bool prelit) override

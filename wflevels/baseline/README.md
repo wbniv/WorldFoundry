@@ -76,7 +76,7 @@ more room memory than a bare baseline, so `room_asset_bytes` is 8 000 000. See t
 ## The sky
 
 The sky is the worked example of a Mesh matte, the engine's background mesh: three nested
-domes, drawn round the camera before the world, farthest **Distance** first. Night is opaque;
+domes, drawn round the camera behind the world, farthest **Distance** first. Night is opaque;
 Day and Warm fade over it. [scripts/sky.fth](scripts/sky.fth) sets them from the device
 clock, or from the **Time of day** setting (Local, Dawn, Day, Dusk, Night), with the cuckoo
 villages' [day and night recipe](../../docs/howto/cuckoo-clock-village/day-night-and-sky.md).

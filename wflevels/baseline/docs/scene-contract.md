@@ -36,7 +36,7 @@ from `actor-map.json`, never hard-code them.
 
 `SKY` contains three Mesh mattes, `SkyNight`, `SkyDay` and `SkyWarm`, each a dome of radius
 100 round the origin with a 3 × 6 pixel prelit texture. The engine draws them round the
-camera before the world, farthest Distance first (100, 99, 98). Their visibility mailboxes are
+camera behind the world, farthest Distance first (100, 99, 98). Their visibility mailboxes are
 123, 124 and 125. `SkySettings` (class `BaselineSettings`, shown as **Time of day**) holds the
 shared Time of day field. The Director's `base-sky` reads it and writes the opacity of Day
 and Warm. The sky is created after `TEAPOTS`, so it takes indices 30–33 and moves no earlier

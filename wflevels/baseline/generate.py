@@ -189,8 +189,8 @@ def settings_owners():
         obj=actor(name, schema, 'CONFIG', pos=POSITION)
         obj['wf_Editor Label'] = 'Field types' if name == 'FieldTypes' else 'Runtime settings'
 
-# The sky (docs/plans/2026-12-16-mesh-mattes.md, step 8): three Mesh mattes on one dome, each textured by one column of
-# four texels from the horizon (bottom) to the zenith (top), stretched round the dome by bilinear filtering. Night is
+# The sky (docs/plans/2026-12-16-mesh-mattes.md, step 8): three Mesh mattes on one dome, each with a 3 x 6 pixel texture:
+# four colours from the horizon (bottom) to the zenith (top), stretched round the dome by bilinear filtering. Night is
 # opaque and farthest; Day and Warm fade over it by the device clock, or hold the moment Time of day picks.
 SKY_LAYERS = (   # name, horizon -> zenith, Distance (farthest draws first), authored opacity
     ('SkyNight', ('#1d2a44', '#141f38', '#0c152b', '#060b1c'), 100.0, None),

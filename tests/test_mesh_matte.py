@@ -1,4 +1,4 @@
-"""Matte Type Mesh: a matte that draws a mesh round the camera, before the world.
+"""Matte Type Mesh: a matte that draws a mesh round the camera, behind the world.
 
 docs/plans/2026-12-16-mesh-mattes.md, step 3. The compositor's matte pass is exercised in
 tests/test_translucent_queue.py; this file covers the exporter, the class definition and the
@@ -95,15 +95,25 @@ def test_mattes_draw_farthest_first_and_equal_distances_keep_level_order():
     assert "GetDistance() >= distance" in body and "_meshMattes.insert(at, matte)" in body
 
 
-def test_mesh_mattes_are_drawn_once_before_the_world_and_skipped_in_the_rooms():
+def test_mesh_mattes_are_drawn_once_after_the_solid_world_and_skipped_in_the_rooms():
     src = (SRC / "game" / "level.cc").read_text()
     scene = re.search(r"Level::RenderScene\(\)\s*\{(.*?)\n\}", src, re.S).group(1)
     begin = scene.index("_camera->RenderBegin();")
-    assert scene.index("RenderMeshMattes();", begin) < scene.index("ListIter(ROOM_OBJECT_LIST_RENDER)", begin)
+    # After the first room's solid faces, so the GPU skips the covered sky; before RenderEnd draws the translucent ones.
+    assert scene.index("ListIter(ROOM_OBJECT_LIST_RENDER)", begin) < scene.index("RenderMeshMattes();", begin) < scene.index("_camera->RenderEnd();", begin)
     assert "actor->isVisible() && !IsMeshMatte(actor)" in scene
     passes = re.search(r"Level::RenderMeshMattes\(\)\s*\{(.*?)\n\}", src, re.S).group(1)
     assert "backend.SetMattePass(true)" in passes and "backend.SetMattePass(false)" in passes
     assert "attributes.SetPosition(eye)" in passes and "attributes.SetPosition(authored)" in passes
+
+
+def test_mattes_land_only_where_nothing_solid_was_drawn():
+    """Drawn after the world, a matte with no depth test would cover all of it: both backends pin it to the far depth."""
+    gl = re.search(r"void SetMattePass\(bool on\) override\s*\{(.*?)\n    \}", (SRC / "gfx/glpipeline/backend_modern.cc").read_text(), re.S).group(1)
+    assert "on ? 1.0f : 0.0f" in gl and "glDepthFunc(on ? GL_LEQUAL : GL_LESS)" in gl and "GL_DEPTH_TEST" not in gl
+    mm = (SRC / "gfx/metal/backend_metal.mm").read_text()
+    metal = re.search(r"void SetMattePass\(bool on\) override\s*\{(.*?)\n    \}", mm, re.S).group(1)
+    assert "if (on) vp.znear = 1.0;" in metal and "setViewport:vp" in metal and "_mattePass ? _matteDepth" in mm
 
 
 def test_sky_domes_are_mesh_mattes():

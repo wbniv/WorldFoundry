@@ -1043,15 +1043,17 @@ A `matte` actor is the level's background. Its **Matte Type** says which kind:
 | Matte Type | What it does | Fields |
 |---|---|---|
 | **Color** | Every frame clears to this colour. One per level: the exporter refuses a second. Without one, the frame clears to black | `Background Color`, `Model Type='None'` |
-| **Mesh** | Draws its mesh round the camera, before the world. Any number per level | `Mesh Name`, `Distance`, `Visibility Mailbox`, `Model Type='Matte'` |
+| **Mesh** | Draws its mesh round the camera, behind the world. Any number per level | `Distance`, `Visibility Mailbox`. The exporter fills in `Mesh Name` and `Model Type='Matte'` |
 | **Image** | The older scrolling tile map | the tile and map fields |
 
 A **Mesh matte** is how a level gets a sky dome:
 
+- **The matte is the object.** Give the Blender object its mesh and set `wf_Matte Type` to `Mesh`; the exporter writes the mesh file and its `Mesh Name`, as for any actor. It is a file name and not an object reference because there is no second actor: the matte's own opacity and visibility apply to its own mesh. Mattes that share one Blender mesh share one file.
 - **It is centred on the camera's eye.** It turns and tilts with the view but never gets nearer, so the camera cannot leave it. Build the mesh round its own origin, with the horizon at z = 0.
-- **The world always draws over it.** It is neither depth tested nor depth written, so its size matters only for the far clip and the fog: keep the radius under `Yon` and under the fog's start distance.
+- **The world always draws over it.** It is drawn after the solid world and only where that left the screen empty, whatever its distance, so the GPU skips the covered sky. So its size matters only for the far clip and the fog: keep the radius under `Yon` and under the fog's start distance.
 - **Distance sets the order between mattes**, farthest first; equal Distances keep level order. It does not move or scale the mesh.
 - **It can fade.** Give the material `wf_opacity` just under 1 and write mailbox 3051 (`MATERIAL_OPACITY`); the mesh stays in the GPU cache while it fades.
+- **What it costs.** On a Chromecast HD, Cloudgate Gompa runs at 27 fps at dusk (three layers, two of them fading) and 29 by day (one layer). Hide each layer that is not needed with its `Visibility Mailbox`. An ordinary translucent mesh in the same place took dusk to 11 fps ([measurements](plans/2026-12-16-mesh-mattes.md#verification)).
 - **Make it `wf_prelit`** so the scene's lights leave its colours alone, and turn its faces inwards.
 
 The worked example is the Baseline level's sky: three domes (Night, Day, Warm) driven by the clock or by a Time of day setting, with textures of 18 pixels each. See [its README](../wflevels/baseline/README.md#the-sky), and `add_sky` in [`generate.py`](../wflevels/baseline/generate.py). For a painted panorama use [`sky_dome.py`](../wflevels/clock_common/sky_dome.py) and the [day, night and sky HOWTO](howto/cuckoo-clock-village/day-night-and-sky.md).

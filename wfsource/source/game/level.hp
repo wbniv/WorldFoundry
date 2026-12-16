@@ -160,8 +160,9 @@ class Level
 	// `Background Color`), black when it has none. A level holds at most one.
 	void SetBackgroundColor(const Color& color);
 	const Color& BackgroundColor() const { return _backgroundColor; }
-	// Matte Type Mesh: drawn before the world, centred on the camera (turn and
-	// tilt only), farthest Distance first, never depth tested or written.
+	// Matte Type Mesh: drawn behind the world, centred on the camera (turn and
+	// tilt only), farthest Distance first. Drawn after the first room's solid
+	// faces, only where they left the screen empty; writes no depth.
 	void AddMeshMatte(Actor* matte);
 	bool IsMeshMatte(const Actor* actor) const;
 	void RenderMeshMattes();

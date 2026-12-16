@@ -1810,11 +1810,6 @@ Level::RenderScene()
 #endif
 
 		_camera->RenderBegin();
-		if(!mattesDrawn)
-		{
-			mattesDrawn = true;
-			RenderMeshMattes();			// the sky: before any world actor, under the first room's lights
-		}
 		BaseObjectIteratorWrapper poIter = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER);
 		while( !poIter.Empty() )
 		{
@@ -1846,6 +1841,11 @@ Level::RenderScene()
 			}
 			++poIter;
 	 	}
+		if(!mattesDrawn)
+		{
+			mattesDrawn = true;
+			RenderMeshMattes();			// the sky: after the first room's solid faces, where they left the screen empty, and under its
+		}								// translucent ones, which RenderEnd draws. Later rooms draw over it: it writes no depth.
 		_camera->RenderEnd();
 		++roomIter;
 	}
