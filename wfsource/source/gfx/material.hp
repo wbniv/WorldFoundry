@@ -132,10 +132,7 @@ public:
         TEXTURE_PALETTE = 64, // Shared grayscale sample maps between two per-instance colors.
         TEXTURE_MODULATE = 32, // Explicit albedo × vertex shading; legacy replacement remains default.
         TEXTURE_INDEXED = 128, // Immutable encoded indices resolved through the level's palette table.
-        // A translucent backdrop (a sky dome): behind everything else, seen from inside, so its faces never overlap on
-        // screen. Its translucent faces skip the per-face depth sort and draw first, as one batch per material, in the
-        // order they were submitted: a level lists nested backdrops outermost first.
-        BACKDROP = 4096,
+        // 4096 was BACKDROP (a sky dome drawn before the depth sort); Mesh mattes replaced it (2026-12-16-mesh-mattes).
 
 		POLYGON_TYPE_FLAGS	= GOURAUD_SHADED | TEXTURE_MAPPED,
 
@@ -153,7 +150,7 @@ public:
 		TEXTURE_TRANSLUCENCY_ONE_BACK_QUARTER_PRIMITIVE = 4<< 8|TEXTURE_TRANSLUCENCY_ON,
 		// bit 10 indicates on/off, bits 8-9 indicate rate
 
-		MATERIAL_FLAGS_MASK=BACKDROP|TEXTURE_INDEXED|TEXTURE_PALETTE|TEXTURE_MODULATE|DOUBLE_SIDED|ALPHA_CUTOUT|RENDERER_SELECTION_MASK|TEXTURE_TRANSLUCENCY_HALF_BACK_HALF_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_NEGATIVE_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_QUARTER_PRIMITIVE
+		MATERIAL_FLAGS_MASK=TEXTURE_INDEXED|TEXTURE_PALETTE|TEXTURE_MODULATE|DOUBLE_SIDED|ALPHA_CUTOUT|RENDERER_SELECTION_MASK|TEXTURE_TRANSLUCENCY_HALF_BACK_HALF_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_NEGATIVE_ONE_PRIMITIVE|TEXTURE_TRANSLUCENCY_ONE_BACK_QUARTER_PRIMITIVE
 	};
 
 #if DO_IOSTREAMS

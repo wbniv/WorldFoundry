@@ -486,6 +486,15 @@ public:
     {
         sClearColor = MTLClearColorMake(r, g, b, 1.0);
     }
+    // The matte pass (Level::RenderMeshMattes): no depth test, no depth writes,
+    // through the overlay's depth state, until it ends.
+    void SetMattePass(bool on) override
+    {
+        if (_mattePass == on) return;
+        Flush();
+        _mattePass = on;
+    }
+    bool MattePass() const override { return _mattePass; }
     void SetOpacity(float opacity) override
     {
         if (_opacity == opacity) return;
@@ -756,6 +765,7 @@ private:
     id<MTLDepthStencilState> _blendDepth = nil;
     id<MTLDepthStencilState> _overlayDepth = nil;
     bool _overlay = false;
+    bool _mattePass = false;
     bool _bitmapPass=false, _bitmapImage=false;
     RBTextureHandle _bitmapHandle=NULL;
     float _textView[16]={};
@@ -1106,7 +1116,7 @@ private:
                                               : (styled ? _indexedStylePipeline : _indexedPipeline))];
         }
         if (_depthState)
-            [_encoder setDepthStencilState:(_overlay ? _overlayDepth : (_bitmapPass||_opacity < 1.0f ? _blendDepth : _depthState))];
+            [_encoder setDepthStencilState:((_overlay || _mattePass) ? _overlayDepth : (_bitmapPass||_opacity < 1.0f ? _blendDepth : _depthState))];
         // One batch = one texture (DrawTriangle flushes on a texture change),
         // so a single bind per flush is correct.
         // Always bind something at texture(0) — see _whiteTexture in LazyInit.

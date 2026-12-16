@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_cross_actor_sort_state_and_frame_lifetime(tmp_path):
-    """Also: backdrop faces (Material::BACKDROP) draw first, in submission order, so nested sky domes stay one batch each."""
+    """Also: the matte pass draws Mesh mattes at once, in order, before the world."""
     # Small platform/allocator adapters let us compile the production compositor
     # without a window. Backend records verify submitted geometry and state.
     files = {
@@ -50,12 +50,13 @@ LMalloc testMemory;
 // no hook asks for a simulated loss here.
 bool StaticMeshEndFrame() { return false; }
 void ModernBackendSimulateSurfaceLoss() {}
-struct Recorded { float x,z,opacity,ambient,fog; bool prelit,modulate,palette; unsigned dark,light; };
+struct Recorded { float x,z,opacity,ambient,fog; bool prelit,modulate,palette; unsigned dark,light; bool matte; };
 struct Backend : RendererBackend {
  std::vector<Recorded> draws;
  float opacity=1, ambient=0, fog=0;
  int ambientCalls=0;
- bool modulate=false,palette=false;unsigned dark=0,light=0xffffff;
+ bool modulate=false,palette=false,matte=false;unsigned dark=0,light=0xffffff;
+ void SetMattePass(bool on) override { matte=on; }
  void SetProjection(float,float,float,float) override {}
  void SetModelView(const Matrix34&) override {}
  void ResetModelView() override {}
@@ -69,7 +70,7 @@ struct Backend : RendererBackend {
  void SetTextureModulation(bool x) override { modulate=x; }
  void DrawTriangle(const RBVertex& a,const RBVertex&,const RBVertex&,
                    float,float,float,const PixelMap*,bool,bool p) override {
-   draws.push_back({a.x,a.z,opacity,ambient,fog,p,modulate,palette,dark,light});
+   draws.push_back({a.x,a.z,opacity,ambient,fog,p,modulate,palette,dark,light,matte});
  }
  void EndFrame() override {}
  RBTextureHandle CreateTexture(int,int,RBTextureFormat,const void*) override { return nullptr; }
@@ -123,25 +124,24 @@ int main() {
  assert(backend.ambientCalls-before<=1);
  for(int i=0;i<40;++i) assert(backend.draws[drawStart+i].dark==(i%2?0x550000u:0x330000u));
  assert(testMemory.allocated==0);
- // Backdrops (Material::BACKDROP, a sky dome) draw first and in submission order, whatever their depth: two
- // nested domes whose faces alternate in depth stay one run each (Gompa at dusk broke the batch at every face).
- // Ordinary translucent faces after them keep the far-to-near sort.
- r.SetTexturePalette(false,0,0xffffff);
- const size_t backStart=backend.draws.size();
- auto at=[&](float z,float x,float o,bool back){ v.z=z; v.x=x; r.SetOpacity(o); r.SetBackdrop(back); submit(); };
- at(-5,1,.3f,false);                                    // a near cloud, submitted first
- for(int i=0;i<4;++i) at(-90.f+i*2,10,.6f,true);         // the outer dome, faces at -90 -88 -86 -84
- for(int i=0;i<4;++i) at(-89.f+i*2,20,.7f,true);         // the inner dome, faces between them
- at(-30,2,.4f,false);                                   // a farther cloud
- r.SetBackdrop(false); r.EndFrame();
- assert(backend.draws.size()==backStart+10);
- for(int i=0;i<4;++i) assert(backend.draws[backStart+i].x==10 && backend.draws[backStart+i].z==-90.f+i*2);
- for(int i=0;i<4;++i) assert(backend.draws[backStart+4+i].x==20 && backend.draws[backStart+4+i].opacity==.7f);
- assert(backend.draws[backStart+8].x==2 && backend.draws[backStart+9].x==1);   // then far-to-near
- // An opaque face ignores the flag.
- r.SetBackdrop(true); r.SetOpacity(1); v.x=3; submit(); r.SetBackdrop(false);
- assert(backend.draws.back().x==3 && backend.draws.back().opacity==1);
+ auto at=[&](float z,float x,float o){ v.z=z; v.x=x; r.SetOpacity(o); submit(); };
+ // The matte pass (Mesh mattes, Level::RenderMeshMattes): a translucent face queued before it drains first; inside
+ // it, part-transparent matte faces are drawn at once, in submission order, with the backend told (no depth test or
+ // writes there); after it, a world face farther away than every matte still draws after them.
+ const size_t matteStart=backend.draws.size();
+ at(-4,4,.5f);                                    // a world face queued before the pass
+ r.SetMattePass(true);
+ assert(r.MattePass() && backend.matte && backend.draws.size()==matteStart+1 && backend.draws[matteStart].x==4);
+ for(int i=0;i<3;++i) at(-80.f+i*5,30,.6f);       // the farther matte, faces nearer one by one
+ for(int i=0;i<3;++i) at(-95.f+i*5,40,.8f);       // the nearer matte, faces farther than the first's
+ assert(backend.draws.size()==matteStart+7);             // drawn at once, not queued
+ for(int i=0;i<3;++i) assert(backend.draws[matteStart+1+i].x==30 && backend.draws[matteStart+1+i].opacity==.6f && backend.draws[matteStart+1+i].matte);
+ for(int i=0;i<3;++i) assert(backend.draws[matteStart+4+i].x==40 && backend.draws[matteStart+4+i].opacity==.8f);
+ r.SetMattePass(false);
+ assert(!r.MattePass() && !backend.matte);
+ at(-500,5,.3f);                                  // world, farther than every matte
  r.EndFrame();
+ assert(backend.draws.size()==matteStart+8 && backend.draws.back().x==5 && !backend.draws.back().matte);
  assert(testMemory.allocated==0);
 }
 '''

@@ -992,12 +992,15 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		const Material& mat = _materialList[g.materialIndex];
 		mat.Validate();
 		const float opacity = mat.GetOpacity();
-		if(opacity < 1)
+		if(opacity < 1 && !backend.MattePass())
 		{
 			// Translucent now: stream it in place, through the sorted queue.
 			StreamFaces(g.firstFace, g.endFace);
 			continue;
 		}
+		if(opacity <= 0)
+			continue;					// faded out: nothing to draw
+		// Opaque, or a Mesh matte in the matte pass: from the bake, at this opacity.
 		// The state calls StreamFaces makes at the start of a material run.
 		backend.SetAlphaCutout(mat.IsAlphaCutout());
 		backend.SetTextureModulation((mat.GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);

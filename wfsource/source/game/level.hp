@@ -160,6 +160,11 @@ class Level
 	// `Background Color`), black when it has none. A level holds at most one.
 	void SetBackgroundColor(const Color& color);
 	const Color& BackgroundColor() const { return _backgroundColor; }
+	// Matte Type Mesh: drawn before the world, centred on the camera (turn and
+	// tilt only), farthest Distance first, never depth tested or written.
+	void AddMeshMatte(Actor* matte);
+	bool IsMeshMatte(const Actor* actor) const;
+	void RenderMeshMattes();
 	inline ViewPort& GetViewPort();
 	inline int GetActiveRoomIndex(int roomIndex) const;  // converts level room index into active room index (handles perm index as well)
 	inline AssetManager& GetAssetManager();
@@ -229,6 +234,7 @@ private:
 	bool _movingPositionWritten = false;
 	Color _backgroundColor = Color(0, 0, 0);
 	bool _hasBackgroundColor = false;
+	std::vector<Actor*> _meshMattes;		// farthest Distance first; equal Distances in level order
 	const PhysicalObject* _positionWrittenWatch = NULL;
 	void removePendingObjects();
 

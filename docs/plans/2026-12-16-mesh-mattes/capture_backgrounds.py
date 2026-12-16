@@ -34,42 +34,64 @@ def levels():
     return out
 
 
+def capture_one(engine, level, png, frame, clock, timeout):
+    """Run ENGINE on LEVEL until it writes frame FRAME to PNG; True when the engine says it was written."""
+    png.unlink(missing_ok=True)
+    cmd = ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', str(engine),
+           '-L' + str(level), '-width=640', '-height=360', f'--capture-frame={frame}={png}'] + VRAM
+    env = dict(os.environ, WF_WALL_CLOCK=f'{clock}@0', WF_REST_PORT='0')
+    log = png.with_suffix('.log').open('w')
+    proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=subprocess.PIPE,
+                            stderr=log, text=True)
+    lines = queue.Queue()
+    threading.Thread(target=lambda: [lines.put(l) for l in proc.stdout] + [lines.put(None)], daemon=True).start()
+    deadline, ok = time.monotonic() + timeout, False
+    while True:                                    # the engine's own line says the PNG is written
+        try:
+            line = lines.get(timeout=max(0.0, deadline - time.monotonic()))
+        except queue.Empty:                        # failure guard only: no capture line in time
+            break
+        if line is None:                           # the engine exited first
+            break
+        log.write(line)
+        if 'capture frame' in line:
+            ok = 'written' in line
+            break
+    proc.terminate()
+    try:
+        proc.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+    log.close()
+    return ok
+
+
 def capture(engine, outdir, frame, clock, timeout):
     outdir.mkdir(parents=True, exist_ok=True)
     failed = []
     for name, _ in levels():
         png = outdir / f'{name}.png'
-        png.unlink(missing_ok=True)
-        cmd = ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', str(engine),
-               '-L' + str(ROOT / 'wflevels' / f'{name}-standalone.iff'), '-width=640', '-height=360',
-               f'--capture-frame={frame}={png}'] + VRAM
-        env = dict(os.environ, WF_WALL_CLOCK=f'{clock}@0', WF_REST_PORT='0')
-        log = (outdir / f'{name}.log').open('w')
-        proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=subprocess.PIPE,
-                                stderr=log, text=True)
-        lines = queue.Queue()
-        threading.Thread(target=lambda: [lines.put(l) for l in proc.stdout] + [lines.put(None)], daemon=True).start()
-        deadline, ok = time.monotonic() + timeout, False
-        while True:                                    # the engine's own line says the PNG is written
-            try:
-                line = lines.get(timeout=max(0.0, deadline - time.monotonic()))
-            except queue.Empty:                        # failure guard only: no capture line in time
-                break
-            if line is None:                           # the engine exited first
-                break
-            log.write(line)
-            if 'capture frame' in line:
-                ok = 'written' in line
-                break
-        proc.terminate()
-        try:
-            proc.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        log.close()
-        print(f'{name}: {"ok" if ok else "FAILED (see " + str(outdir / (name + ".log")) + ")"}', flush=True)
+        ok = capture_one(engine, ROOT / 'wflevels' / f'{name}-standalone.iff', png, frame, clock, timeout)
+        print(f'{name}: {"ok" if ok else "FAILED (see " + str(png.with_suffix(".log")) + ")"}', flush=True)
         if not ok:
             failed.append(name)
+    return failed
+
+
+def pairs(before_engine, before_dir, after_engine, outdir, names, clocks, frame, timeout):
+    """Each level in NAMES at each clock: BEFORE_ENGINE on BEFORE_DIR/<name>-before-standalone.iff, and AFTER_ENGINE on the
+    tree's level, written as <name>-<HH>-before.png and <name>-<HH>-after.png (verification 6's side by side)."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    failed = []
+    for name in names:
+        for clock in clocks:
+            for side, engine, level in (('before', before_engine, before_dir / f'{name}-before-standalone.iff'),
+                                        ('after', after_engine, ROOT / 'wflevels' / f'{name}-standalone.iff')):
+                png = outdir / f'{name}-{clock[:2]}-{side}.png'
+                ok = capture_one(engine, level, png, frame, clock, timeout)
+                print(f'{png.name}: {"ok" if ok else "FAILED"}', flush=True)
+                if not ok:
+                    failed.append(png.name)
     return failed
 
 
@@ -121,7 +143,19 @@ def main():
     d.add_argument('before', type=Path)
     d.add_argument('after', type=Path)
     d.add_argument('--md')
+    q = sub.add_parser('pairs', help="the sky levels before and after, side by side (verification 6)")
+    q.add_argument('before_engine', type=Path)
+    q.add_argument('before_dir', type=Path, help='holds <name>-before-standalone.iff')
+    q.add_argument('after_engine', type=Path)
+    q.add_argument('outdir', type=Path)
+    q.add_argument('--levels', default='monastery_village,iceland_cuckoo_village,dutch_cuckoo_village,lantern_bridge')
+    q.add_argument('--clocks', default='12:00:00,18:40:00')
+    q.add_argument('--frame', type=int, default=240)
+    q.add_argument('--timeout', type=float, default=240)
     a = ap.parse_args()
+    if a.cmd == 'pairs':
+        sys.exit(1 if pairs(a.before_engine.resolve(), a.before_dir.resolve(), a.after_engine.resolve(), a.outdir.resolve(),
+                            a.levels.split(','), a.clocks.split(','), a.frame, a.timeout) else 0)
     if a.cmd == 'capture':
         sys.exit(1 if capture(a.engine.resolve(), a.outdir.resolve(), a.frame, a.clock, a.timeout) else 0)
     sys.exit(1 if compare(a.before, a.after, a.md) else 0)

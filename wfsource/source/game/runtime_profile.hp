@@ -39,13 +39,14 @@ enum Section { Update, Actors, Director, Render, School, Pose, Animation, Total,
 // (culling off or a cull-exempt run). Their sum is the static share of
 // faces-submitted. static-gpu-vertex-bytes and static-gpu-index-bytes split
 // static-gpu-bytes into vertex buffers and index buffers (sampled per frame).
+// matte-draws: Mesh mattes drawn by the matte pass (Level::RenderMeshMattes).
 enum Counter { LevelObjects, RenderActors, Draws, Triangles, ActorMailboxWrites, FishDeformations,
     Uploads, UploadBytes, FacesSubmitted, FacesCulled,
     StaticObjects, StaticDraws, StaticFacesCulled, StaticIndexBytes, StaticBakes, StaticBakeUs,
     StaticGpuBytes, StaticCpuBytes, StaticExcludedObjects, StaticDeferredObjects,
     NoPalettePrograms, NoPaletteDraws, MixedPaletteDraws,
     StaticCullExactFaces, StaticCullFastFaces, StaticCullOffFaces,
-    StaticGpuVertexBytes, StaticGpuIndexBytes, CounterCount };
+    StaticGpuVertexBytes, StaticGpuIndexBytes, MatteDraws, CounterCount };
 struct State {
     bool enabled = false;
     std::array<double,Count> frame{};
@@ -114,7 +115,7 @@ inline void fold_frame() {
         "static-gpu-bytes","static-cpu-bytes","static-excluded-objects","static-deferred-objects",
         "no-palette-programs","no-palette-draws","mixed-palette-draws",
         "static-cull-exact-faces","static-cull-fast-faces","static-cull-off-faces",
-        "static-gpu-vertex-bytes","static-gpu-index-bytes"};
+        "static-gpu-vertex-bytes","static-gpu-index-bytes","matte-draws"};
     // max= is the largest single-frame value in the window (appended after
     // mean=, so existing `frames=N mean=X` parsers are unaffected).
     for(int k=0;k<CounterCount;k++) fprintf(stderr,"frame-count: %s frames=%zu mean=%.3f max=%lu\n",counterNames[k],s.frames.size(),double(s.totals[k])/s.frames.size(),s.maxima[k]);

@@ -563,6 +563,15 @@ public:
         Flush();
         _mipmappingEnabled = enabled;
     }
+    // The matte pass: no depth test, no depth writes (see the flush), until it ends.
+    void SetMattePass(bool on) override
+    {
+        if (_mattePass == on) return;
+        Flush();
+        _mattePass = on;
+        if (on) glDisable(GL_DEPTH_TEST); else glEnable(GL_DEPTH_TEST);
+    }
+    bool MattePass() const override { return _mattePass; }
     void SetOpacity(float opacity) override
     {
         if (_opacity == opacity) return;
@@ -1306,6 +1315,7 @@ private:
 
     bool _alphaCutout = false;
     bool _modulateTexture = false;
+    bool _mattePass = false;           // SetMattePass: depth test and writes off
     bool  _fogEnabled = false;
     float _fogColor[3] = { 0.0f, 0.0f, 0.0f };
     float _fogStart = 1.0f;
@@ -1542,7 +1552,7 @@ private:
             glDepthMask(GL_FALSE);
         } else {
             glDisable(GL_BLEND);
-            glDepthMask(GL_TRUE);
+            glDepthMask(_mattePass ? GL_FALSE : GL_TRUE);	// the matte pass writes no depth
         }
         glUniformMatrix4fv(uniforms.mvp, 1, GL_FALSE, _mvp);
         glUniformMatrix4fv(uniforms.mv,  1, GL_FALSE, _mv);

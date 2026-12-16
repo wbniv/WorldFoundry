@@ -161,7 +161,7 @@ stateDiagram-v2
 5. `sky_dome.build` makes Mesh mattes; rebuild Gompa, Iceland, Dutch and Lantern Bridge; object numbers unchanged.
 6. Measure Gompa on cast1 at Dusk and Day, three launches each; check the other three sky levels on desktop.
 7. Docs (Will, 2026‑12‑16: "update docs, level authoring guides, faqs, troubleshooting, etc."): [`docs/level-building.md`](../level-building.md) (the matte class: Color, Mesh, Image; Distance; one Color matte; camera‑centred), [`docs/level-design-troubleshooting.md`](../level-design-troubleshooting.md) (the repository's troubleshooting and FAQ page: "my background is black", "the sky draws over the world", "two Color mattes refused", "the sky layers are in the wrong order", "a fading object streams every frame"), [`docs/2026-05-03-oas-actor-types.md`](../2026-05-03-oas-actor-types.md) (the matte class), the cuckoo‑village HOWTOs [day, night and sky](../howto/cuckoo-clock-village/day-night-and-sky.md) and [smoke and translucency](../howto/cuckoo-clock-village/smoke-and-translucency.md) (sky domes are Mesh mattes; the backdrop flag is gone), the Baseline level's [README](../../wflevels/baseline/README.md) and [scene contract](../../wflevels/baseline/docs/scene-contract.md), the measuring HOWTO if a command changes, and this plan's record.
-8. Baseline sky (Will, 2026‑12‑16: "update baseline level to include a skydome based on clock time of day and overridable with level settings"): the [Baseline level](../../wflevels/baseline/README.md) gets a `sky_dome.build` sky of three Mesh mattes, chosen by the time of day of the device clock, with a **Time of day** level setting (Follow the clock, Dawn, Day, Dusk, Night; default Follow the clock) that overrides it, as the cuckoo villages do. Baseline is the reference every new level starts from, so this is the worked example of a Mesh matte. A mockup of its settings page and the sky at each setting goes in this plan's bundle before it is built. **Tiny textures** (Will: "the baseline skydome should use TINY textures … how small can you make it?? :)"): each layer is one column of pixels, horizon to zenith, stretched round the dome by bilinear filtering; the target is 1×4 pixels a layer (12 bytes of colour). The floor is whatever the texture tool and the VRAM atlas accept, found by trying smaller until one refuses, and recorded here.
+8. Baseline sky (Will, 2026‑12‑16: "update baseline level to include a skydome based on clock time of day and overridable with level settings"): the [Baseline level](../../wflevels/baseline/README.md) gets a `sky_dome.build` sky of three Mesh mattes, chosen by the time of day of the device clock, with a **Time of day** level setting (Follow the clock, Dawn, Day, Dusk, Night; default Follow the clock) that overrides it, as the cuckoo villages do. Baseline is the reference every new level starts from, so this is the worked example of a Mesh matte. A mockup of its settings page and the sky at each setting goes in this plan's bundle before it is built. **Tiny textures** (Will: "the baseline skydome should use TINY textures … how small can you make it?? :)"): each layer is one column of pixels, horizon to zenith, stretched round the dome by bilinear filtering; the target is 1×4 pixels a layer (12 bytes of colour). The floor is whatever the texture tool and the VRAM atlas accept, found by trying smaller until one refuses, and recorded here. The textures themselves go in the docs (Will: "be sure to embed baseline skydome textures to docs (and stats)"): the Baseline README shows each layer's image, enlarged with nearest‑neighbour so every pixel is visible, beside its stats: pixel size, bytes in the `.tga`, bytes in the level, and the VRAM it takes.
 
 ## Verification
 
@@ -260,8 +260,47 @@ stateDiagram-v2
     **PASS** (with the counter substituted, as above).
 
 4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, farthest first (Distance), before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
+
+    ```
+    $ python3 -m pytest -q tests/test_translucent_queue.py        # the new matte-pass block
+    .                                                             [100%]
+    1 passed in 1.42s
+    $ # the same with backend_factory.cc at HEAD (no matte pass)
+    queue.cc:109: int main(): Assertion `r.MattePass() && backend.matte && backend.draws.size()==matteStart+1 && backend.draws[matteStart].x==4' failed.
+    1 failed in 1.47s
+    ```
+
+    The block: a world face queued before the pass drains first; inside it two part‑transparent mattes (the farther first, its faces nearer than the second's) are drawn at once in submission order with the backend told; after it a world face at depth −500, farther than both, still draws after them. Distance order itself is the level's (`Level::AddMeshMatte`, farthest first, ties in level order; `tests/test_mesh_matte.py`). **PASS**.
+
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
+
+    ```
+    $ python3 -m pytest -q tests/test_mesh_matte.py tests/test_color_matte.py
+    .............                                                 [100%]
+    13 passed in 3.00s
+    ```
+
+    Two Color mattes: refused naming both (`test_exporter_refuses_a_second_color_matte`, step 1). A Mesh matte with no faces: refused naming it (`meshless_mesh_matte_names`, `test_exporter_refuses_a_mesh_matte_with_no_faces`); the engine also asserts a Mesh Name. A Mesh matte exports as Model Type Matte (5), Matte Type Mesh (3). **PASS**.
+
 6. **Sky levels: look compared.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared side by side. Expected differences: only the sky's placement, now centred on the camera (D2), and the clear colour behind the dome; any other difference fails. Object numbers of every actor unchanged.
+
+    ```
+    $ python3 docs/plans/2026-12-16-mesh-mattes/capture_backgrounds.py pairs /build/wf_game.after /build /build/wf_game.step3 /build/mattes/sky-pairs
+    monastery_village-12-before.png: ok          … 16 of 16 ok
+    $ # actor names in level order, HEAD's .lev against the rebuilt one
+    monastery_village: 223 actors, same order
+    iceland_cuckoo_village: 194 actors, same order
+    dutch_cuckoo_village: 131 actors, same order
+    lantern_bridge: 78 actors, same order
+    $ python3 …/capture_backgrounds.py capture /build/wf_game.step3 /build/mattes/step3-all; … compare /build/mattes/after /build/mattes/step3-all
+    every level without a sky: 0–3,027 pixels changed (Corolla 76,418, Moon Lantern 15,556: within step 1's run-to-run noise)
+    the four sky levels: 50,490–200,038 (the sky moved)
+    ```
+
+    [![The four sky levels at 12:00 and 18:40, frame 240: the old engine and level on the left, Mesh mattes on the right](2026-12-16-mesh-mattes/sky-before-after.png)](2026-12-16-mesh-mattes/sky-before-after.png)
+
+    The sky's horizon now follows the camera's eye (D2): Gompa and Lantern Bridge show more of their mountains, Iceland's day shows its mountain band rather than the clouds above it, Dutch's tree line sits lower. The world is unchanged; Gompa's 18:40 pair is a slightly different moment of its camera route (frame timing is not locked to the frozen clock). Gompa at Dusk, desktop, after step 4 (no backdrop flag): upload bytes 0.585 MB a frame (1.93 MB before, Day 0.585), three matte draws. **PASS**.
+
 7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
 8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
 9. **Baseline sky.** Desktop captures of Baseline at 06:00, 12:00, 18:00 and 00:00 with Follow the clock, and at 12:00 with each override: the sky matches the setting; the Baseline contract and settings tests (`task` baseline checks) pass; the docs of step 7 describe it.

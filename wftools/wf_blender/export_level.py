@@ -810,7 +810,6 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
             flags |= 1 | 32
         if mat.get('wf_alpha_cutout', False): flags |= 16
         if mat.get('wf_atlas_repeat', False): flags |= 2048
-        if mat.get('wf_backdrop', False): flags |= 4096    # Material::BACKDROP: a sky dome, drawn before the depth sort
         return flags, color, tex
 
     mats = blobj.data.materials if blobj.data and blobj.data.materials else []
@@ -1300,6 +1299,19 @@ def color_matte_names(objects) -> list[str]:
     return [o.name for o in objects if is_matte(o) and o.get("wf_Matte Type") in ("Color", 1)]
 
 
+def is_mesh_matte(obj) -> bool:
+    """A matte actor whose Matte Type is Mesh: its mesh is drawn round the camera before the world
+    (game/level.cc, Level::RenderMeshMattes), so its Model Type is Matte, not Mesh."""
+    return (os.path.splitext(os.path.basename(str(obj.get(SCHEMA_PATH_KEY, ""))))[0] == "matte"
+            and obj.get("wf_Matte Type") in ("Mesh", 3))
+
+
+def meshless_mesh_matte_names(objects) -> list[str]:
+    """Names of the Mesh mattes with no faces to draw (the export refuses them)."""
+    return [o.name for o in objects if is_mesh_matte(o)
+            and not (getattr(o, "data", None) is not None and getattr(o.data, "polygons", None))]
+
+
 def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[bool, str]:
     """Write the current Blender scene to a .lev text IFF. Returns (ok, message).
 
@@ -1320,6 +1332,10 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     if len(colour_mattes) > 1:
         return False, ("Export refused: a level holds at most one Color matte (the colour every frame "
                        "clears to), found " + ", ".join(colour_mattes))
+    meshless = meshless_mesh_matte_names(objects)
+    if meshless:
+        return False, ("Export refused: a Mesh matte draws its mesh round the camera, but these have no faces: "
+                       + ", ".join(meshless))
 
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     lines = ["{ 'LVL' "]
@@ -1436,9 +1452,12 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
                 else:
                     mesh_filename = ""
 
+        if has_mesh and model_type == 1 and is_mesh_matte(obj):
+            model_type = 5  # Matte: a Mesh matte
         if has_mesh:
+            label = {1: "Mesh", 5: "Matte"}.get(model_type, "None")
             lines.append(f'\t\t{{ \'FILE\' {{ \'NAME\' "Mesh Name" }} {{ \'STR\' "{mesh_filename}" }} }}')
-            lines.append(f'\t\t{{ \'I32\'  {{ \'NAME\' "Model Type" }} {{ \'DATA\' {model_type}l }} {{ \'STR\' "{"Mesh" if model_type == 1 else "None"}" }} }}')
+            lines.append(f'\t\t{{ \'I32\'  {{ \'NAME\' "Model Type" }} {{ \'DATA\' {model_type}l }} {{ \'STR\' "{label}" }} }}')
 
         # A native Blender LIGHT object carries its colour/type on the datablock
         # rather than in wf_light* custom properties.  Derive them into those

@@ -227,6 +227,54 @@ Level::SetBackgroundColor(const Color& color)
 
 //==============================================================================
 
+void
+Level::AddMeshMatte(Actor* matte)
+{
+	assert(ValidPtr(matte));
+	const Scalar distance = matte->GetMeshBlockPtr()->GetDistance();
+	auto at = _meshMattes.begin();
+	while(at != _meshMattes.end() && (*at)->GetMeshBlockPtr()->GetDistance() >= distance)
+		++at;						// after every matte as far or farther: equal Distances keep level order
+	_meshMattes.insert(at, matte);
+}
+
+bool
+Level::IsMeshMatte(const Actor* actor) const
+{
+	return actor->kind() == Actor::Matte_KIND && actor->GetMeshBlockPtr()->MatteType == MATTE_TYPE_MESH;
+}
+
+//==============================================================================
+// The matte pass: every visible Mesh matte, farthest first, moved to the
+// camera's position for its draw (so only the camera's turn and tilt show), with
+// depth testing and writing off. Called inside the first room's render bracket,
+// after its lights, before any world actor. Each matte's translucent faces are
+// drawn at once, in order, never sorted against the world.
+
+void
+Level::RenderMeshMattes()
+{
+	if(_meshMattes.empty())
+		return;
+	RendererBackend& backend = RendererBackendGet();
+	const Vector3 eye = _camera->GetRenderCamera().GetPosition()[3];
+	backend.SetMattePass(true);
+	for(Actor* matte : _meshMattes)
+	{
+		if(!matte->isVisible())
+			continue;
+		PhysicalAttributes& attributes = matte->GetWritablePhysicalAttributes();
+		const Vector3 authored = attributes.Position();
+		attributes.SetPosition(eye);
+		_camera->Render(*matte, LevelClock());
+		attributes.SetPosition(authored);
+		wf_profile::count(wf_profile::MatteDraws);
+	}
+	backend.SetMattePass(false);
+}
+
+//==============================================================================
+
 bool
 Level::PrewarmNoPaletteProgram() const
 {
@@ -1700,6 +1748,7 @@ Level::RenderScene()
 			++countRooms;
 		}
 	}
+	bool mattesDrawn = false;
 	while(!roomIter.Empty())
 	{
 		if (_renderCurrentRoomOnly && &(*roomIter) != currentRenderRoom) {
@@ -1761,13 +1810,18 @@ Level::RenderScene()
 #endif
 
 		_camera->RenderBegin();
+		if(!mattesDrawn)
+		{
+			mattesDrawn = true;
+			RenderMeshMattes();			// the sky: before any world actor, under the first room's lights
+		}
 		BaseObjectIteratorWrapper poIter = cur_room->ListIter(ROOM_OBJECT_LIST_RENDER);
 		while( !poIter.Empty() )
 		{
 			assert(IsActor(&(*poIter)));
 	  		Actor* const actor = static_cast<Actor*>(&(*poIter));
 
-			if ( actor && actor->isVisible() )
+			if ( actor && actor->isVisible() && !IsMeshMatte(actor) )
 			{
                 wf_profile::count(1);
                 bool bitmapLabel=false;

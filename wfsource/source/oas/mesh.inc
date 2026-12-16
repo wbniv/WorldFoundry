@@ -11,7 +11,7 @@
                                                                   
                                                                   
                                                                                 
-	TYPEENTRYINT32(Matte Type,,0,2,1,"None|Color|Image",SHOW_AS_RADIOBUTTONS,"What kind of matte to use","ModelType == 5")
+	TYPEENTRYINT32(Matte Type,,0,3,1,"None|Color|Image|Mesh",SHOW_AS_RADIOBUTTONS,"What kind of matte to use: Mesh draws Mesh Name round the camera, before the world, farthest Distance first","ModelType == 5")
 
 	GROUP_START(Matte Color,,"ModelType == 5 && MatteType==1")
 		TYPEENTRYCOLOR(Background Color,Background,0,,"ModelType == 5 && MatteType==1")
@@ -19,7 +19,7 @@
 	GROUP_STOP()
 
 	GROUP_START(Matte Image Specification,,"ModelType == 5 && MatteType==2")
-		TYPEENTRYFIXED32(Distance,,FIXED32(0),FIXED32(8000),FIXED32(8000),,,"ModelType == 5 && MatteType==2")
+		TYPEENTRYFIXED32(Distance,,FIXED32(0),FIXED32(8000),FIXED32(8000),,,"ModelType == 5 && (MatteType==2 || MatteType==3)")
 		TYPEENTRYFILENAME(Tiles,,BITMAP_FILESPEC,,"ModelType == 5 && MatteType==2")
 		TYPEENTRYFILENAME(Map,,MAP_FILESPEC,,"ModelType == 5 && MatteType==2")
 @*		TYPEENTRYBOOLEAN(Stretch Image,,0,SHOW_AS_CHECKBOX,,"ModelType == 5 && MatteType==2")

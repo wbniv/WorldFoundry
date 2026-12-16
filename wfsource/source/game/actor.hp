@@ -74,6 +74,7 @@ enum
 	MATTE_TYPE_NONE=0,
 	MATTE_TYPE_COLOR,
 	MATTE_TYPE_IMAGE,
+	MATTE_TYPE_MESH,
 };
 
 //==============================================================================

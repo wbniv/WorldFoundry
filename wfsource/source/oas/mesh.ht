@@ -12,7 +12,7 @@
 	int32 ModelType;               /* Minumum: 0 Maximum: 6 Default: 0 */
 	int32 AnimationMailbox;               /* Minumum: 0 Maximum: 4999 Default: 1 */
 	int32 VisibilityMailbox;               /* Minumum: 0 Maximum: 4999 Default: DEFAULT_VISIBILITY */
-	int32 MatteType;               /* Minumum: 0 Maximum: 2 Default: 1 */
+	int32 MatteType;               /* Minumum: 0 Maximum: 3 Default: 1 */
 		int32 BackgroundColor;
 		int32 DebugBackgroundColor;
 		fixed32 Distance;         /* Minumum: ( ((long) 0 * 65536.0)) Maximum: ( ((long) 8000 * 65536.0)) */

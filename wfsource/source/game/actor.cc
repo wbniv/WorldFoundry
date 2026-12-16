@@ -473,6 +473,16 @@ Actor::BindAssets(Memory& memory)
 			break;
 
       case MODEL_TYPE_MATTE:
+         if ( GetMeshBlockPtr()->MatteType == MATTE_TYPE_MESH )
+         {
+            // A Mesh matte is an ordinary mesh; Level::RenderMeshMattes draws it.
+            AssertMsg(GetMeshName(), *this << ": a Mesh matte needs a Mesh Name");
+            packedAssetID assetID( GetMeshName() );
+            binistream binis = theLevel->GetAssetManager().GetAssetStream(assetID);
+            assert(binis.good());
+            _renderActor = new (memory) RenderActor3DAnimates(memory,binis,assetID.ID(), GameGfxCallbacks(theLevel->GetAssetManager()));
+            break;
+         }
          {
             packedAssetID tiles( GetMeshBlockPtr()->Tiles);
             assert(tiles.ValidAssetID());

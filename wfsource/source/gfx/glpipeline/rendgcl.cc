@@ -55,7 +55,6 @@ RenderObject3D::RenderPoly3DGouraudColorLit(Primitive* primitive)
 
     const Vector3_PS& n = globalRendererVariables.currentRenderFace->normal;
     RendererBackendGet().SetOpacity(globalRendererVariables.currentRenderMaterial->GetOpacity());
-    RendererBackendGet().SetBackdrop((globalRendererVariables.currentRenderMaterial->GetMaterialFlags() & Material::BACKDROP) != 0);
     RendererBackendGet().DrawTriangle(v[0], v[1], v[2],
                                       n.X().AsFloat(),
                                       n.Y().AsFloat(),
