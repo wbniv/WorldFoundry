@@ -354,7 +354,7 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 
   Twinkle, from six frames over five seconds with the camera still: the star pixels change by up to 89 of 765 with twinkle on and by 0 with it off ([frames](../diagnostics/2026-12-13-advent-night-sky/2026-12-16/twinkle.png), on at the left, off at the right).
 
-  **PASS** for the live settings. **NOT RUN** for FPS on cast1: the TV was in use, and an APK with this build does not exist yet. [advent-sky-fps.py](../../scripts/advent-sky-fps.py) writes the recipe (one build, one run of 498 s, eleven 30 s windows: everything on before and after each setting off) and works out each setting's cost from the job's frames.
+  **PASS** for the live settings. **PASS** for FPS on cast1, one run (2026‑12‑16, J‑9de94bbf106c, APK `8484a4b8c5c6…` built from `7b5573d8f`, installed hash verified): 30.0 fps in all eleven 30 s windows, with everything on and with Stars, Stars twinkle, Moon, Moon glow or all four off. All 616 key edges were accepted and [the pictures](../diagnostics/2026-12-13-advent-night-sky/2026-12-16/cast1.png) show each setting off in its turn (everything on, then Stars, twinkle, Moon, Moon glow and all four off). The level runs at half the TV's refresh rate, so this shows that the night sky does not push it under 30 fps; it does not show how much time is left in a frame. Camera still, no snow, Night. [advent-sky-fps.py](../../scripts/advent-sky-fps.py) writes the recipe and works out the costs; the app is registered as `advent-calendar` (a new build needs `chromecast:app:register … ACTIVITY=org.worldfoundry.screensaver.AdventActivity REPLACE=true`). The second and third runs were skipped because the stars are being changed.
 
 - Record captures, settings and results, including whether the midpoint supplies a usable AM/PM cue. Update the task and level documentation after verification.
 
@@ -377,11 +377,11 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 - [x] **Docs.** This plan, the evidence README and the level README.
 - [ ] **TODO.** Left to the landing.
 - [x] **Commits.** On branch `advent-night-sky`, pushed.
-- [ ] **Cleanup.** The worktree stays until the branch lands.
+- [x] **Cleanup.** Landed on `2026-new-level` on 2026‑12‑16; the worktree and the branch are removed.
 
 **Not verified:**
 
-- FPS on cast1, for the level and for each setting; whether the level starts there. An earlier review build ran there at 30 to 32 FPS.
+- FPS on cast1 with snow and the moving camera, and more than one launch. An earlier review build ran there at 30 to 32 FPS.
 - How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.
 - The twinkle in motion by eye. Its steps and its steadiness were measured from frames.
 - Detail LOD and the mip maps, which this work did not touch.

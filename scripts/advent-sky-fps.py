@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What the stars, their twinkle, the moon and its halo each cost on a Chromecast, in one build and one run (docs/plans/2026-12-13-advent-night-sky.md).
 
-  recipe --app NAME --apk PATH   prints the coordinator's `profile` recipe: the remote's keys set a still camera, no snow and Time of day = Night in
+  recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
                                  the Level Settings form, then switch one sky setting off and on again, with a window of steady frames each time
   windows                        prints the windows (seconds from the score's start)
   analyse EVIDENCE_DIR...        FPS of every window of those jobs (input-timeline.json and run-1/presents-ns.json), and each setting's cost:
@@ -78,15 +78,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--window', type=float, default=30.0)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    recipe = sub.add_parser('recipe')
-    recipe.add_argument('--app', required=True)
-    recipe.add_argument('--apk', required=True)
+    sub.add_parser('recipe')
     sub.add_parser('windows')
     sub.add_parser('analyse').add_argument('folders', nargs='+', type=Path)
     args = ap.parse_args()
     keys, windows, duration = score(args.window)
     if args.cmd == 'recipe':
-        json.dump({'workflow': 'profile', 'app': args.app, 'apk': args.apk, 'duration': duration, 'runs': 1, 'panel': 'require-hidden', 'input_script': keys}, sys.stdout, indent=1)
+        json.dump({'workflow': 'profile', 'app': 'advent-calendar', 'duration': duration, 'runs': 1, 'panel': 'require-hidden', 'input_script': keys}, sys.stdout, indent=1)
         print()
     elif args.cmd == 'windows':
         for label, start, end in windows:
