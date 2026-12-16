@@ -16,16 +16,54 @@
 | 3 Landmarks | Day 10 awning, day 14 curved roofs and skirts, day 7 hood, dormers and beams; Will approved days 3, 7, 10, 14 and 24 on 2026‑12‑04 | Nothing |
 | 4 Frames not square | The yaw (at most 0.8°) and the plinth; **since 2026‑12‑16 also the bevels, the batter and the ridge sag** (`fronts.Soft`), always on | Nothing. The bevel and the batter had been left out on purpose, because the painting is flat over the full width and would have floated at a bevelled corner; it is now folded round the corner |
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases | Verification steps 1 to 4 were never written back |
-| 6 Side walls (added 2026‑12‑16) | Nothing | The side walls are blank, and the moving camera shows them all the time |
+| 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
-**Triangles at this point:** 35 882 of 38 000 in the app level (`actor-map.json`).
+**Triangles:** 37 828 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off the level draws 27 109 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
 
 ### Finishing it
 
 1. **Point 5, always on.** The painting is trimmed and folded, not floated: the front plane ends where the bevel starts, and the bevel face carries the strip of the painting that belongs there, at the same scale. The batter leans the wall back and trims the side of the painting by the same amount, so every painted point keeps its x and z. One function in `fronts.py` gives the softened outline at any height, and the body, the painting, the frames, the plinth, the niche and the side textures all take it from there. *Rejected:* squeezing the painting into the narrower top, which moves painted windows out of their modelled frames.
-2. **Side walls, behind Building detail.** The cornice, the string courses and the plinth of the front go round the corner as modelled bands in the colour the art has there. Windows on the side walls are the front's own painted windows, on a small pane with a modelled frame and sill, at the height of the front's rows; they light up with the front. *Rejected:* covering the whole side wall with a strip of the painting. It is cheaper, but it would hide the wood and plaster side textures, whose checkboxes Will uses.
+2. **Side walls, behind Building detail.** The cornice, the string courses and the plinth of the front go round the corner as modelled bands in the colour the art has there. Windows on the side walls are the front's own painted windows, on a small pane with a modelled frame and sill, at the height of the front's rows; they light up with the front. *Rejected:* covering the whole side wall with a strip of the painting. It is cheaper, but it would hide the wood and plaster side textures, whose checkboxes Will uses. (The nine houses whose sides had one plain colour and no texture do get whole bays of the painting: there was nothing to hide.)
 3. **Where the triangles go.** The automatic orbit swings 30° each way and the remote 40°, from 58 m. A building left of the middle shows its right side, and the other way round; the four middle columns show both. So each building gets windows on the sides this camera sees, and bands only on the others. Faces that point straight back are never seen by any camera of the level and are dropped to pay for it.
 4. A fresh sweep of all 24 beside their art, then the verification steps.
+
+### Side walls: what each building got
+
+Two kinds, by what the side had before. **Bays:** the nine houses with plain-coloured sides (3, 7, 9, 10, 11, 14, 16, 17, 21) get upright strips of their own front, at its scale, with the windows in them. **Panels:** the twelve with a wood or plaster side texture (1, 2, 4, 6, 8, 12, 13, 15, 18, 19, 22, 24) keep it, and get the front's windows as separate panes on it. Both get the front's cornice and string courses as bands that stand out from the wall, at the front's heights. The three round towers (5, 20, 23) have no corner; their painting goes on past its edge, where a bare stripe showed. Everything is made from the fronts' own textures, so it lights up with the front.
+
+A side the camera sees in the orbit gets frames, sills and all its courses; the other side gets the painting and the cornice. Triangles:
+
+| Day | Left side | Right side | Together |
+|---|---|---|---|
+| 1 | 16 (plain) | 44 | 60 |
+| 2 | 16 (plain) | 52 | 68 |
+| 3 | 64 | 64 | 128 |
+| 4 | 52 | 52 | 104 |
+| 6 | 52 | 52 | 104 |
+| 7 | 80 | 16 (plain) | 96 |
+| 8 | 44 | 16 (plain) | 60 |
+| 9 | 20 (plain) | 44 | 64 |
+| 10 | 26 (plain) | 62 | 88 |
+| 11 | 64 | 64 | 128 |
+| 12 | 52 | 52 | 104 |
+| 13 | 60 | 60 | 120 |
+| 14 | 36 | 36 | 72 |
+| 15 | 52 | 16 (plain) | 68 |
+| 16 | 72 | 16 (plain) | 88 |
+| 17 | 20 (plain) | 60 | 80 |
+| 18 | 32 (plain) | 116 | 148 |
+| 19 | 60 | 60 | 120 |
+| 21 | 40 | 40 | 80 |
+| 22 | 60 | 60 | 120 |
+| 24 | 36 | 16 (plain) | 52 |
+| 5, 20, 23 | 12 each | 12 each | 72 |
+| **All** | | | **2 024** |
+
+Day 17 gave back 270: it lost the square frames round its arched iron centre, which stood in front of the ironwork. Walls that face straight back get nothing, because no camera sees them.
+
+**Off is unchanged:** with Building detail unticked, the desktop engine's pictures before and after this step are the same, pixel for pixel (1920 × 1080; the wide shot and the steering's two ends, held still).
+
+**The distance at which detail is dropped goes from 90 m to 97 m** (`layout.DETAIL_LOD_DISTANCE`). At the ends of the orbit the far houses are up to 91.9 m away, and 94.4 m at the remote's 40°, so they lost their frames, and would have lost their side walls, just when the camera turned to them. The 90 had no recorded reason. Zoomed all the way out (106 m) the far houses still drop it.
 
 ## History
 

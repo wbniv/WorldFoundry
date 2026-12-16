@@ -33,6 +33,7 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import fronts  # noqa: E402
+import sides  # noqa: E402
 import candles  # noqa: E402
 import night_sky  # noqa: E402
 import smoke  # noqa: E402
@@ -388,6 +389,27 @@ FACADE_PAIRS = {
     24: ('lodge-unlit-concept.png', 'lodge-lit-concept.png'),
 }
 
+def art_mesh(name, faces, mat, vis):
+    """An actor mapped with a painted front: faces are (points, uvs, outward) in the world, before the building's turn."""
+    verts, polys, uvs_all = [], [], []
+    for pts, uvs, outward in faces:
+        quad = rot(pts)
+        if sum(a * b for a, b in zip(normal_of(quad), rot_dir(outward))) < 0:
+            quad, uvs = quad[::-1], uvs[::-1]
+        polys.append(tuple(range(len(verts), len(verts) + len(quad))))
+        verts += quad
+        uvs_all.append(uvs)
+    data = bpy.data.meshes.new(name.lower())
+    data.from_pydata(verts, [], polys)
+    data.materials.append(mat)
+    data.update()
+    uv = data.uv_layers.new(name='UVMap')
+    for poly, uvs in zip(data.polygons, uvs_all):
+        for li, coords in zip(poly.loop_indices, uvs):
+            uv.data[li].uv = coords
+    actor(name, 'platform', data, fields={'Visibility Mailbox': vis}).pop('wf_baked_vertex_color', None)
+
+
 class Sagging(list):
     """A roof quad whose ridge hangs `sag` metres lower in the middle (textured_quads cuts it into strips, once it knows the texture's scale)."""
     sag = 0.0
@@ -533,8 +555,13 @@ for n in range(1, 25):
             awning_tex, awning_plain = fronts.awning(w, h, -d / 2)
             for pts, key, outward in awning_plain:
                 dg.face(at(pts), extra[key], snowy=False, outward=outward)
+        walls = [sides.side(n, soft, fit.wall_h, WINDOWS[str(n)], s_, full=s_ in sides.shown(n)) for s_ in (-1, 1)]
+        here = lambda pts: [(x + a, y + b, z + c) for a, b, c in pts]
+        for pts, key, outward in (f for wall in walls for f in wall.plain):
+            dg.face(here(pts), SNOW if key == 'snow' else frame, outward=outward)
         if dg.f:
             platform(f'Detail{n:02}', dg, vis=L.VIS_DETAIL0 + n - 1)
+    art_mats = {}
     if facade_pair:
         # Paired layers occupy the same surface; the lit one takes the same
         # visibility mailbox as the building's ordinary illuminated windows.
@@ -563,8 +590,7 @@ for n in range(1, 25):
             image.file_format = 'TARGA'
             image.save()
             facade_mat = bpy.data.materials.new(f'facade{n:02}_{layer.lower()}')
-            if layer == 'Unlit':
-                unlit_mat = facade_mat
+            art_mats[layer] = facade_mat
             facade_mat.use_nodes = True
             facade_mat['wf_prelit'] = True
             texture = facade_mat.node_tree.nodes.new('ShaderNodeTexImage')
@@ -612,25 +638,14 @@ for n in range(1, 25):
             facade.pop('wf_baked_vertex_color', None)
     if n == 10 and full_art and facade_pair:
         # the awning of day 10: a sloped, scalloped mesh mapped with the front's own striped band (Building detail)
-        verts, polys, uvs_all = [], [], []
-        for pts, uvs, outward in awning_tex:
-            quad = rot(at(pts))
-            if sum(a * b for a, b in zip(normal_of(quad), rot_dir(outward))) < 0:
-                quad.reverse()
-                uvs = uvs[::-1]
-            polys.append(tuple(range(len(verts), len(verts) + len(quad))))
-            verts += quad
-            uvs_all.append(uvs)
-        awning_mesh = bpy.data.meshes.new('awning10')
-        awning_mesh.from_pydata(verts, [], polys)
-        awning_mesh.materials.append(unlit_mat)
-        awning_mesh.update()
-        uv = awning_mesh.uv_layers.new(name='UVMap')
-        for poly, uvs in zip(awning_mesh.polygons, uvs_all):
-            for li, (u_, v_) in zip(poly.loop_indices, uvs):
-                uv.data[li].uv = (u_, v_)
-        awning_obj = actor('Awning10', 'platform', awning_mesh, fields={'Visibility Mailbox': L.VIS_DETAIL})
-        awning_obj.pop('wf_baked_vertex_color', None)
+        art_mesh('Awning10', [(at(pts), uvs, outward) for pts, uvs, outward in awning_tex], art_mats['Unlit'], L.VIS_DETAIL)
+    if n in (5, 20, 23) and full_art:
+        walls, here = [sides.shell(soft, h)], lambda pts: [(x + a, y + b, z + c) for a, b, c in pts]
+    if fit is not None or (n in (5, 20, 23) and full_art):
+        # the side walls: the front's bays, panels and courses carried round the corner (Building detail), and their lit windows
+        for name, layer, faces, vis in (('Side', 'Unlit', [f for wall in walls for f in wall.textured], L.VIS_SIDE0),
+                                        ('SideLit', 'Lit', [f for wall in walls for f in wall.lit], L.VIS_SIDE_LIT0)):
+            art_mesh(f'{name}{n:02}', [(here(pts), uvs, outward) for pts, uvs, outward in faces], art_mats[layer], vis + n - 1)
     lit = Geo()
     for wx, bottom, left_depth, right_depth in windows:
         window_face(lit, wx, bottom, left_depth, right_depth, .05, LIT, emit=True)

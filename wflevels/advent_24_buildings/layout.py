@@ -132,7 +132,9 @@ VIS_FACADE_LIT0 = 1020         # 1020..1043: door n's painted lit facade (its wi
 VIS_PLAIN_WIN0 = 430           # 430..453: door n's plain lit windows (its window light, with the facades off)
 VIS_DETAIL = 398               # the Building detail checkbox: the window relief and the other modelled extras are drawn
 VIS_DETAIL0 = 980              # 980..1003: per-building detail, controlled by distance LOD
-DETAIL_LOD_DISTANCE = 90.0     # keep full detail in the normal fixed wide view
+VIS_SIDE0, VIS_SIDE_LIT0 = 1068, 1092    # 1068..1091: door n's painted side walls (its detail, with the painted facades on); 1092..1115: their lit windows
+DETAIL_LOD_DISTANCE = 97.0     # keep full detail wherever the camera goes at its usual distance, to both ends of the steering (94.4 m); it was 90,
+                               # and the houses at the far end lost their side walls and frames while the orbit passed
 DETAIL_LOD_HYSTERESIS = 2.0    # metres either side of the cutoff
 # The forest and the candles (docs/plans/2026-12-04-advent-candles-and-time-of-day.md): three visibility cells for the static meshes
 # and one cell for each pose of each flame class. The flames of every tree are split over FLAME_CLASSES classes, a candle k in

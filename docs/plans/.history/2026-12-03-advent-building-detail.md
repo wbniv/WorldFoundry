@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/433918e41) | Advent: houses with softened corners, leaning walls and a little ridge sag |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/cc8020487) | Advent building detail: what is built, what is left |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/5c3163adb) | Advent: day 5's crown takes the stone texture and day 20's cap the shingle texture |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/825461222) | Advent: the roof texture is mapped at a fixed 3.5 m a repeat on every roof |
@@ -35,6 +36,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+433918e41	author	Will Norris
+433918e41	added	1
+433918e41	deleted	1
+433918e41	files	1
+433918e41	body	Design point 5 of the building detail plan: every body has 0.1 m bevels on its\nvertical edges and walls that lean in by at most 1 %, and the four plain gable\nroofs sag by at most 0.05 m, each a little different from a seeded random.\nThe painting is trimmed and folded round the bevel at its own scale, so frames,\nplaque and niche stay on their painted places. Walls that face straight back,\nwhich no camera sees, are no longer drawn. 35 882 -> 36 074 triangles.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 cc8020487	author	Will Norris
 cc8020487	added	25
 cc8020487	deleted	0

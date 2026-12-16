@@ -637,6 +637,11 @@ LANCET = {13: {'skip': ((0.4299, 0.758), (0.5064, 0.758))}}
 LANCET_RISE, LANCET_RISE_MAX = 0.6, 0.55            # the arch rises 0.6 of the window's width, but never over 0.55 of its height
 
 
+# Painted glass that is not a window in the wall, as (u from, u to) of the middles that get no frame: day 17's centre is an iron arch with a
+# glazed door and side lights, all curved, and the boxes round them stood in front of the ironwork (the sweep of 2026-12-16).
+NO_FRAME = {17: (.30, .70)}
+
+
 def window_shapes(n: int, W: float, wall_h: float, table):
     """(rect, lancet) for each window of door n that sits on the wall and has a believable size; rect is (x0, x1, z0, z1) in
     world metres and lancet says the head is a pointed arch."""
@@ -653,7 +658,10 @@ def window_shapes(n: int, W: float, wall_h: float, table):
                     continue
                 out.append(((x0, x1, z0, z1), False))
         return out
+    lo, hi = NO_FRAME.get(n, (1, 0))
     for u0, v0, u1, v1 in table:
+        if lo < (u0 + u1) / 2 < hi:
+            continue
         x0, x1 = (u0 - .5) * W, (u1 - .5) * W
         z1, z0 = z_of_v(n, W, wall_h, v0), z_of_v(n, W, wall_h, v1)
         if z0 < 0.15 or z1 > wall_h - 0.1 or not (0.3 <= x1 - x0 <= 2.4) or not (0.4 <= z1 - z0 <= 3.2):
