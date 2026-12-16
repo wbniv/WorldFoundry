@@ -33,6 +33,7 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import fronts  # noqa: E402
+import lit_glass  # noqa: E402
 import sides  # noqa: E402
 import candles  # noqa: E402
 import night_sky  # noqa: E402
@@ -581,8 +582,7 @@ for n in range(1, 25):
             image = bpy.data.images.load(str(HERE / 'textures/src' / filename), check_existing=True)
             image.scale(256, 256)
             if layer == 'Lit' and (full_art or os.environ.get('ADVENT_COMPOSITE_WINDOWS') == '1'):
-                # Preserve the original facade outside dark window glass. AI
-                # edits can otherwise shift the masonry when the lights turn on.
+                # Only the window glass comes from the lit painting (lit_glass.py).
                 base = bpy.data.images.load(str(HERE / 'textures/src' / facade_pair[0]), check_existing=True)
                 base.scale(256, 256)
                 u = np.empty(256 * 256 * 4, dtype=np.float32)
@@ -590,9 +590,7 @@ for n in range(1, 25):
                 base.pixels.foreach_get(u)
                 image.pixels.foreach_get(v)
                 u, v = u.reshape((-1, 4)), v.reshape((-1, 4))
-                dark = np.max(u[:, :3], axis=1) < .32
-                warm = (v[:, 0] > v[:, 2] * 1.15) & (v[:, 0] > u[:, 0] + .035)
-                u[dark & warm, :3] = v[dark & warm, :3]
+                lit_glass.light(u, v)
                 image = bpy.data.images.new(f'facade{n:02}_composite', width=256, height=256)
                 image.pixels.foreach_set(u.ravel())
             image.filepath_raw = str(OUT / f'facade{n:02}_{layer.lower()}.tga')
