@@ -160,7 +160,8 @@ stateDiagram-v2
 4. Remove `Material::BACKDROP`, `wf_backdrop`, `backdrop=`; convert `tests/test_translucent_queue.py`'s backdrop case to a matte‑pass case.
 5. `sky_dome.build` makes Mesh mattes; rebuild Gompa, Iceland, Dutch and Lantern Bridge; object numbers unchanged.
 6. Measure Gompa on cast1 at Dusk and Day, three launches each; check the other three sky levels on desktop.
-7. Docs: `docs/level-building.md` (mattes), the measuring HOWTO if a command changes, this plan's record.
+7. Docs (Will, 2026‑12‑16: "update docs, level authoring guides, faqs, troubleshooting, etc."): [`docs/level-building.md`](../level-building.md) (the matte class: Color, Mesh, Image; Distance; one Color matte; camera‑centred), [`docs/level-design-troubleshooting.md`](../level-design-troubleshooting.md) (the repository's troubleshooting and FAQ page: "my background is black", "the sky draws over the world", "two Color mattes refused", "the sky layers are in the wrong order", "a fading object streams every frame"), [`docs/2026-05-03-oas-actor-types.md`](../2026-05-03-oas-actor-types.md) (the matte class), the cuckoo‑village HOWTOs [day, night and sky](../howto/cuckoo-clock-village/day-night-and-sky.md) and [smoke and translucency](../howto/cuckoo-clock-village/smoke-and-translucency.md) (sky domes are Mesh mattes; the backdrop flag is gone), the Baseline level's [README](../../wflevels/baseline/README.md) and [scene contract](../../wflevels/baseline/docs/scene-contract.md), the measuring HOWTO if a command changes, and this plan's record.
+8. Baseline sky (Will, 2026‑12‑16: "update baseline level to include a skydome based on clock time of day and overridable with level settings"): the [Baseline level](../../wflevels/baseline/README.md) gets a `sky_dome.build` sky of three Mesh mattes, chosen by the time of day of the device clock, with a **Time of day** level setting (Follow the clock, Dawn, Day, Dusk, Night; default Follow the clock) that overrides it, as the cuckoo villages do. Baseline is the reference every new level starts from, so this is the worked example of a Mesh matte. A mockup of its settings page and the sky at each setting goes in this plan's bundle before it is built.
 
 ## Verification
 
@@ -263,6 +264,7 @@ stateDiagram-v2
 6. **Sky levels: look compared.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared side by side. Expected differences: only the sky's placement, now centred on the camera (D2), and the clear colour behind the dome; any other difference fails. Object numbers of every actor unchanged.
 7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
 8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
+9. **Baseline sky.** Desktop captures of Baseline at 06:00, 12:00, 18:00 and 00:00 with Follow the clock, and at 12:00 with each override: the sky matches the setting; the Baseline contract and settings tests (`task` baseline checks) pass; the docs of step 7 describe it.
 
 ### Checklist
 
