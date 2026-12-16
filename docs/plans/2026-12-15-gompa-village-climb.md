@@ -1,6 +1,6 @@
 # Cloudgate Gompa layout 3: the village is the climb
 
-**Status:** built in the level 2026‑12‑15 (Will: “implement”); frame rate on cast1 still to measure. · **Level:** `monastery_village` · **Replaces:** the terraces, village lanes and winding stair of [layout 2](2026-12-03-gompa-layout-and-paths.md)
+**Status:** built in the level 2026‑12‑15 (Will: “implement”); **done 2026‑12‑17**: Will accepted 27 fps at Dusk. · **Level:** `monastery_village` · **Replaces:** the terraces, village lanes and winding stair of [layout 2](2026-12-03-gompa-layout-and-paths.md)
 
 Will, 2026‑12‑15: “instead of having rows of houses on terraces which then leads to stairs, have the houses and prayer beads all be part of the inclined path (use stairs sparingly) … connect to top level better than current … just come at it on just 1 side, not a corner.” Earlier the same day, on a first sketch: “not such a smooth, S shape. more jagged and organic”, and “consider how people and animals walking up will fit the whole way, including the top.” I read “prayer beads” as the prayer wheels.
 
@@ -255,6 +255,8 @@ Changes from the placement plan, each found by a check:
       Opaque domes stay in the static‑mesh cache and cost about what Day costs (29.18 fps, one launch), so the stream is most of the gap and the blending little of it. Next (proposal, 2026‑12‑16): opacity applied at draw time instead of baked into the static mesh (so a fade is not a re‑bake, and two fades no longer demote an object to streaming for good), and backdrop runs drawn from the static‑mesh cache before the sorted queue; a per‑object sort class later, when another translucent object needs it.
 
       **Done as [Mesh mattes](2026-12-16-mesh-mattes.md), 2026‑12‑16,** which replaced the backdrop flag. Three launches each: Dusk 20.97 fps with the skies cached on the GPU but drawn first, then **27.18** with them drawn after the solid world, only where nothing covers them; Day 29.41. So there were two limits at about the same level, not mostly the stream, as written above: 44 ms of CPU a frame, and the GPU blending sky that the world then covered. Removing the first alone gained 1 fps.
+
+      **Accepted.** Will, 2026‑12‑17: "27 fps at Dusk good enough to close it". Dusk 27.2 fps and Day 29.4, medians of three launches with test builds; the shipped Clocks app does not have the new sky drawing yet.
     - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
@@ -280,9 +282,9 @@ Changes from the placement plan, each found by a check:
 - [x] Docs and level README
 - [x] TODO
 - [x] Commits
-- [ ] Worktree removed
+- [x] Worktree removed (`gompa-village-climb`); the frame‑rate work was done in `gompa-camera-route`
 
-**Not verified:** the cause of the low frame rate; the dial, bridge and flag fixes on the TV.
+**Not verified:** the new sky drawing in a shipped Clocks app; the dial, bridge and flag fixes on the TV.
 
 ## Files
 
