@@ -176,6 +176,60 @@ page('matte-placement', 'Where is the sky? Two pictures of a Mesh matte (decisio
      placement, ".cols{display:flex;gap:28px}.col{flex:1;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px}"
      "h2{font-size:17px;margin:0 0 4px}.what{margin:0 0 8px;color:#57606a;font-size:13px}.lbl{font-size:12px;color:#656d76;margin:6px 0 2px}")
 
+# 6. The Baseline sky (step 8): the Level Settings form's Time of day, and the sky each choice shows, from three 1x4 textures.
+import json as _json
+SKY_LAYERS = {   # horizon first, zenith last: one column of four texels, stretched round the dome by bilinear filtering
+    'Night': ['#1d2a44', '#141f38', '#0c152b', '#060b1c'],
+    'Day':   ['#dfeaf2', '#b5d3ea', '#7fb0dc', '#4a86c5'],
+    'Warm':  ['#f6b26b', '#e9876b', '#9c6b9e', '#4b4f8a'],
+}
+def _sm(u):
+    u = min(1.0, max(0.0, u)); return u*u*(3 - 2*u)
+def _look(sod):          # the villages' recipe (docs/howto/cuckoo-clock-village/day-night-and-sky.md): Dutch table, warm 0.45 w
+    d = _sm((sod - 19800)/3600) * (1 - _sm((sod - 63000)/3600)); w = 4*d*(1 - d)
+    return {'day': round(d, 3), 'warm': round(.45*w, 3)}
+LOOKS = {'Local': _look(12*3600), 'Dawn': _look(6*3600 + 15*60), 'Day': _look(12*3600), 'Dusk': _look(18*3600 + 6*60), 'Night': _look(23*3600)}
+def _swatch(name, cols):
+    cells = ''.join(f"<div style='background:{c}'></div>" for c in reversed(cols))
+    return (f"<div class='tex'><div class='px'>{cells}</div><div><b>{name}</b><br>1 × 4 pixels<br>12 bytes of colour"
+            f"<br>.tga 30 bytes<br><span class='tbd'>in the level, VRAM: measured when built</span></div></div>")
+choices = ''.join(f"<span class='ch' data-c='{c}'><i></i>{c}</span>" for c in LOOKS)
+baseline = (
+    "<div class='grid'><div class='tv'><div class='tvh'>Level Settings</div><div class='tvl'><div class='pg on'>Sky</div>"
+    "<div class='pg'>Field types</div><div class='pg'>Runtime settings</div><div class='pg dim'>↺ Defaults</div></div>"
+    f"<div class='tvr'><div class='row sel'>Time of day: {choices}</div>"
+    "<div class='hint'>Local follows this device's clock: day 06:30 to 17:30, dawn and dusk fade over an hour, night between. "
+    "The others hold one moment: Dawn 06:15, Day 12:00, Dusk 18:06, Night 23:00. Only the sky and the light change; the level never moves.</div></div>"
+    "<div class='cap'>Replica of the level's own Level Settings form (TV: hold OK; the phone opens the same form). Click a choice. Mockup, not an engine capture.</div></div>"
+    "<div class='view'><div class='sky'><div id='night' class='l'></div><div id='day' class='l'></div><div id='warm' class='l'></div></div>"
+    "<div class='floor'></div><div class='tag' id='tag'></div></div></div>"
+    "<div class='texs'>" + ''.join(_swatch(n, c) for n, c in SKY_LAYERS.items()) +
+    "<div class='why'><b>Three Mesh mattes</b> on the Baseline's sky dome, each one column of four texels from the horizon to the zenith, stretched "
+    "round the dome by the GPU's bilinear filter. Night is opaque and farthest; Day and Warm fade in over it, as in the villages. "
+    "1 × 4 is the target; the floor is whatever the texture tool and the VRAM atlas accept, measured by trying smaller.</div></div>"
+    "<script>const L=" + _json.dumps(SKY_LAYERS) + ",K=" + _json.dumps(LOOKS) + ";"
+    "const g=c=>'linear-gradient(to top,'+c.map((x,i)=>x+' '+(12.5+25*i)+'%').join(',')+')';"
+    "for(const n of ['night','day','warm'])document.getElementById(n).style.background=g(L[n[0].toUpperCase()+n.slice(1)]);"
+    "function pick(c){document.querySelectorAll('.ch').forEach(e=>e.classList.toggle('on',e.dataset.c==c));"
+    "document.getElementById('day').style.opacity=K[c].day;document.getElementById('warm').style.opacity=K[c].warm;"
+    "document.getElementById('tag').textContent=c+(c=='Local'?' (device clock 12:00)':'')+' · day '+K[c].day+' · warm '+K[c].warm;}"
+    "document.querySelectorAll('.ch').forEach(e=>e.onclick=()=>pick(e.dataset.c));pick('Dusk');</script>")
+page('baseline-sky', 'Baseline: a sky from three tiny textures, chosen by Time of day',
+     "Step 8. The Baseline level gets the villages' day, dusk and night sky as three Mesh mattes, from the smallest textures that work. "
+     "Left: the level's settings form; right: the sky it gives (shown: Dusk).",
+     baseline,
+     ".grid{display:flex;gap:24px}.tv{width:640px;height:520px;background:#152d27;color:#efeee4;padding:22px 24px;position:relative;font-size:19px}"
+     ".tvh{font-size:26px;font-weight:600;margin-bottom:16px}.tvl{position:absolute;left:24px;top:76px;width:150px}.pg{padding:8px 10px;margin-bottom:6px}"
+     ".pg.on{background:#203b33}.pg.dim{color:#6f7d74}.tvr{margin-left:170px}.row{padding:10px 12px;line-height:2.2}.row.sel{background:#4a7f52}"
+     ".ch{cursor:pointer;margin-left:14px;white-space:nowrap}.ch i{display:inline-block;width:16px;height:16px;border:2px solid #efeee4;border-radius:50%;"
+     "margin-right:6px;vertical-align:-2px}.ch.on i{background:radial-gradient(#efeee4 40%,transparent 45%)}.hint{color:#a9b3aa;font-size:15.5px;margin:18px 12px}"
+     ".cap{position:absolute;bottom:14px;left:24px;right:24px;color:#8aa097;font-size:13px}.view{flex:1;height:520px;position:relative;overflow:hidden;"
+     "border-radius:6px;border:1px solid #d0d7de}.sky{position:absolute;inset:0}.l{position:absolute;inset:0}.floor{position:absolute;left:0;right:0;bottom:0;"
+     "height:38%;background:repeating-linear-gradient(90deg,#2b3138 0 2px,transparent 2px 60px),repeating-linear-gradient(0deg,#2b3138 0 2px,#3d454e 2px 40px)}"
+     ".tag{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 8px;border-radius:4px}"
+     ".texs{display:flex;gap:26px;margin-top:22px;align-items:flex-start}.tex{display:flex;gap:12px;font-size:13.5px}.px{display:flex;flex-direction:column;"
+     "border:1px solid #888}.px div{width:44px;height:30px}.tbd{color:#9a6700}.why{flex:1;font-size:13.5px;color:#57606a}")
+
 chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
 if not chrome:
     sys.exit('no Chrome or Chromium on PATH for the PNGs')
