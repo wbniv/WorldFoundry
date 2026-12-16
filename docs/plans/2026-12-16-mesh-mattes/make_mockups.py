@@ -45,10 +45,9 @@ mesh = (common('GompaSkyDay', 'Matte') + "<div class='f'><label>Visibility Mailb
         "<div class='grp'>Matte</div><div class='f'><label>Matte Type</label>" + radio('Mesh') + "</div>"
         "<div class='grp'>Matte Mesh</div>"
         "<div class='f'><label>Mesh Name</label><div class='v new'>gompaskyday.iff</div></div>"
-        "<div class='f'><label>Layer</label><div class='v new'>2 &nbsp;<span style='color:#aaa'>(drawn after 1, before 3)</span></div></div>"
         "<div class='grp'>Mailboxes the sky already uses</div>"
         "<div class='f'><label>Material Opacity (3051)</label><div class='v dim'>written by the level script</div></div>"
-        "<div class='note'>Drawn before every room, in Layer order, never depth-sorted and never written to depth. "
+        "<div class='note'>Drawn before every room, in level order (after the night dome, before the warm one), never depth-sorted and never written to depth. "
         "Kept on the GPU; opacity applied at draw time, so a fade costs nothing extra.</div>")
 image = (common('Clouds', 'Matte') + "<div class='f'><label>Visibility Mailbox</label><div class='v'>1</div></div>"
          "<div class='grp'>Matte</div><div class='f'><label>Matte Type</label>" + radio('Image') + "</div>"
@@ -95,7 +94,7 @@ before = (L('clear to black', 'colour matte ignored', '#000', 'bad')
           + L('room pass: opaque world, night dome among it', 'night dome = platform, static mesh', '#57606a')
           + L('translucent queue: day + warm domes + world glass, smoke…', 'one sort; domes first via backdrop flag', '#8a5a2b', 'bad')
           + L('', '1.93 MB streamed a frame · 20 fps', '#cf222e'))
-after = (L('clear to the matte colour', '#9CC2EA', '#5b86b0', 'good') + L('matte pass: night, day, warm domes, by Layer', 'kept on the GPU · no depth writes', '#1a7f37', 'good')
+after = (L('clear to the matte colour', '#9CC2EA', '#5b86b0', 'good') + L('matte pass: night, day, warm domes, in level order', 'kept on the GPU · no depth writes', '#1a7f37', 'good')
          + L('room pass: opaque world', 'houses, rock, yaks…', '#57606a')
          + L('translucent queue: world glass, smoke…', 'sorted as today', '#8a5a2b')
          + L('', 'expected ≈ 0.6 MB a frame · ≈ 27 fps (solid-dome measurement)', '#1a7f37'))
