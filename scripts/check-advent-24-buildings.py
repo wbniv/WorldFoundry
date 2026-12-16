@@ -301,7 +301,7 @@ def sky_live_run(args, fails):
     spec = importlib.util.spec_from_file_location('advent_sky_fps', Path(__file__).with_name('advent-sky-fps.py'))
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)
-    button = {'DPAD_LEFT': L.BTN_LEFT, 'DPAD_RIGHT': L.BTN_RIGHT}
+    button = {'DPAD_LEFT': L.BTN_LEFT, 'DPAD_RIGHT': L.BTN_RIGHT, 'DPAD_UP': L.BTN_UP, 'DPAD_DOWN': L.BTN_DOWN}
     base = forth.moon_forth.MOON_VISIBILITY_BASE
     r = Run('app', '2026-12-20T12:00:00Z', args.out, 'live', args.size, ['--property=AdventSettings.Show framerate=0'])
 
@@ -314,11 +314,8 @@ def sky_live_run(args, fails):
         time.sleep(3)                                        # the hold itself: the form opens after a second of frames counted for 0.2 s at most
         r.c.inject_input('joystick1_raw', 0, duration_frames=1)
         time.sleep(1)
-        row = 0
-        for field, key, presses in changes:
-            for bits in [L.BTN_DOWN] * (recipe.ROWS[field] - row) + [button[key]] * presses:
-                tap(bits)
-            row = recipe.ROWS[field]
+        for key in recipe.route(changes):
+            tap(button[key])
         press_back()
         time.sleep(1)
         r.wait_wall(1.0, 'the level to run again')
@@ -357,6 +354,34 @@ def sky_live_run(args, fails):
         r.close()
 
 
+def settings_pages_run(args, fails):
+    """The Level Settings form, page by page (advent-sky-fps.py's pages()): one picture of each page's top and, where it is longer than the screen, its end."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('advent_sky_fps', Path(__file__).with_name('advent-sky-fps.py'))
+    recipe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recipe)
+    button = {'DPAD_RIGHT': L.BTN_RIGHT, 'DPAD_UP': L.BTN_UP, 'DPAD_DOWN': L.BTN_DOWN}
+    r = Run('app', '2026-12-20T12:00:00Z', args.out, 'form', args.size, ['--property=AdventSettings.Show framerate=0'])
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        for title, names in recipe.pages():
+            for at, name in (('top', names[0]), ('end', names[-1])) if len(names) > 5 else (('top', names[0]),):
+                r.c.inject_input('joystick1_raw', L.BTN_A, duration_frames=-1)
+                time.sleep(3)                                # as in sky_live_run: the hold opens the form
+                r.c.inject_input('joystick1_raw', 0, duration_frames=1)
+                time.sleep(1)
+                for key in recipe.route([(name, '', 0)]):
+                    r.press(button[key])
+                    time.sleep(.7)
+                r.shot(f"{title.lower().replace(' ', '-')}-{at}")
+                press_back()
+                time.sleep(1)
+                r.wait_wall(1.0, 'the level to run again')
+                expect(fails, f'{title}, {at}: the app is still in the wide shot', int(r.value(L.C_PHASE)), L.PH_WIDE)
+    finally:
+        r.close()
+
+
 def probe_run(args, fails):
     n = args.probe
     extra = [f'--vram-slot-width={n}', f'--vram-slot-height={n}', '--vram-perm-width=1024', '--vram-perm-height=1024',
@@ -381,6 +406,7 @@ def main() -> int:
     ap.add_argument('--night-sky', nargs='*', choices=tuple(SKY), default=None, metavar='NAME', help='the night-sky captures, all or the named: ' + ', '.join(SKY))
     ap.add_argument('--level', default='app', help='with --night-sky: app, dream or a level name')
     ap.add_argument('--night-sky-live', action='store_true', help='one run: the Chromecast recipe\'s keys (advent-sky-fps.py) in the Level Settings form, each sky setting off and on again')
+    ap.add_argument('--settings-pages', action='store_true', help='one picture of each page of the Level Settings form (two of a long one)')
     ap.add_argument('--probe', type=int, default=0, metavar='N')
     ap.add_argument('--halmem', type=int, default=0, metavar='BYTES', help='with --probe: the engine heap (desktop only)')
     ap.add_argument('--out', type=Path, default=Path('/build/advent-24/captures') if Path('/build').is_dir()
@@ -397,7 +423,9 @@ def main() -> int:
         looks_run(args, fails)
     if args.night_sky is not None:
         sky_run(args, fails)
-    if args.night_sky_live:
+    if args.settings_pages:
+        settings_pages_run(args, fails)
+    elif args.night_sky_live:
         sky_live_run(args, fails)
     if args.probe:
         probe_run(args, fails)

@@ -31,6 +31,41 @@ def test_star_settings_are_live_with_the_scripts_defaults():
         assert fields[name]['index'] == forth.DEFAULT_FIELDS[name], name
 
 
+def test_settings_are_in_pages_that_fit_the_form():
+    """Will, 2026-12-16: "way too many settings on a single tab". The form (runtime_property_ui.cc) lists six pages at once and cuts a title at 17 letters."""
+    import importlib.util
+    import sys
+    sys.path.insert(0, str(ROOT / 'wflevels/advent_24_buildings'))
+    import forth
+    spec = importlib.util.spec_from_file_location('advent_sky_fps', ROOT / 'scripts/advent-sky-fps.py')
+    recipe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recipe)
+    pages = recipe.pages()
+    assert [title for title, _ in pages] == ['Scene', 'Night sky', 'Lights', 'Camera', 'Surfaces', 'Display']
+    assert len(pages) <= 6 and all(len(title) <= 17 for title, _ in pages) and all(len(names) <= 10 for _, names in pages)
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    data = json.loads(subprocess.check_output([catalog, ROOT / 'wfsource/source/oas/adventsettings.oad'], text=True))['fields']
+    own = [f for f in data if f['index'] >= min(forth.DEFAULT_FIELDS.values()) - 1]
+    assert own[0]['key'] == 'Scene'
+    in_form = [(f['key'], f['index']) for f in own if f['width'] and f['key'] != 'Maximum surface height']               # what the .oad says, against the .oas the routes are read from
+    assert [name for name, _ in in_form] == [name for _, names in pages for name in names]
+    assert {name: index for name, index in in_form if name in forth.DEFAULT_FIELDS} == forth.DEFAULT_FIELDS
+    names = [f['key'] for f in own if f['kind'] != 'GroupEnd']
+    assert len(names) == len(set(names))                         # a heading named like a setting would hide it from --property and the exporter
+
+
+def test_the_remotes_way_through_the_pages():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('advent_sky_fps', ROOT / 'scripts/advent-sky-fps.py')
+    recipe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(recipe)
+    U, D, R, X = 'DPAD_UP', 'DPAD_DOWN', 'DPAD_RIGHT', 'X'
+    sheets = [('a', ['a0', 'a1', 'a2']), ('b', ['b0', 'b1']), ('c', ['c0'])]
+    assert recipe.route([('a2', X, 1)], sheets) == [D, D, X]
+    assert recipe.route([('b1', X, 2)], sheets) == [U, D, R, D, X, X]
+    assert recipe.route([('a1', X, 1), ('c0', X, 1), ('a0', X, 1)], sheets) == [D, X, U, U, D, D, R, X, U, U, U, R, X]
+
+
 def test_candle_modes_are_live_and_default_on():
     catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
     oad = ROOT / 'wfsource/source/oas/adventsettings.oad'
