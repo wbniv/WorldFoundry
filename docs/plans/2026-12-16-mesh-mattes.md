@@ -46,8 +46,25 @@ Sky domes are built by [`sky_dome.build`](../../wflevels/clock_common/sky_dome.p
 [![A matte actor in Blender: Color, Mesh and Image](2026-12-16-mesh-mattes/matte-property-sheet.png)](2026-12-16-mesh-mattes/matte-property-sheet.html)
 
 - `Matte Type` gains a fourth value, **Mesh**: `None|Color|Image|Mesh`.
+- A Mesh matte is drawn **centred on the camera**: the camera's turn and tilt move it, its position never does (D2).
 - A Mesh matte uses the existing `Mesh Name` field (its show condition widened to Model Type Matte) and a new **Layer** (an integer: lower draws first; equal Layers keep level order).
 - Visibility and opacity keep using the mailboxes every actor has: `Visibility Mailbox` and `EMAILBOX_MATERIAL_OPACITY` (3051), which the sky scripts already write.
+
+### Where the sky is (D2)
+
+[![Gompa from above, to scale: the dome fixed in the world, and centred on the camera](2026-12-16-mesh-mattes/matte-placement.png)](2026-12-16-mesh-mattes/matte-placement.html)
+
+There are two ways a Mesh matte could sit in the world. The mockup shows both, to scale, for Gompa's 88 m dome and two cameras: A, the wide shot, and B, a camera near the village's north‑east edge.
+
+| | Fixed in the world (today's domes) | Centred on the camera (decided) |
+|---|---|---|
+| What moves the sky in view | the camera's position, turn and tilt | the camera's turn and tilt only |
+| Sky straight ahead (east), from A / from B | 74 m / 21 m away | 88 m / 88 m |
+| A peak painted due north, seen from A / from B | 357°, 7° wide / 308°, 13° wide | 0°, 10° wide / 0°, 10° wide |
+| The dome's size | matters: the camera must stay well inside it, and it must stay inside the far clip | does not matter |
+| Cloud layers at different heights | a little parallax | none: they move as one |
+
+Today's domes are the left picture: from B the sky is 21 m away and its painted peaks have slid 50° round and grown. A matte means the background at infinity, as the Image matte already behaves (it scrolls with the camera's turn and tilt only), so the right picture is the design.
 
 ### Drawing order
 
@@ -132,7 +149,7 @@ stateDiagram-v2
 ## Decisions for Will
 
 - **D1. Clear colour for all 20 levels.** Proposal: yes, honour what each level declares, and accept the visible change; before‑and‑after captures of each are part of verification. Alternative: honour it only in the sky levels. **Will, 2026‑12‑16: "sure".**
-- **D2. Follow Camera.** ~~A Mesh matte centred on the camera each frame.~~ **Dropped. Will, 2026‑12‑16: "why? that's meaningless."** A matte is drawn first and never writes depth, so it is already behind everything; a field that no level turns on is dead weight.
+- **D2. Follow Camera.** **Dropped as a setting. Will, 2026‑12‑16: "why? that's meaningless."** The question showed two pictures of a matte: a mesh fixed in the world that the camera moves inside, or the background at infinity. Will left the choice to me ("you're the one that asked me the question"). **Decided: a matte is the background at infinity.** Every Mesh matte is drawn centred on the camera: the camera's turn and tilt move it, its position never does, as the Image matte already behaves. The dome can never be clipped, its size stops mattering, and the sky looks the same from anywhere on the route; the cloud layers lose their slight parallax.
 - **D3. Image matte.** Proposal: leave it as it is (unused, unchecked); a separate item if a level ever wants it. **Will, 2026‑12‑16: "yeah, pretty much".**
 
 ## Steps
@@ -152,7 +169,7 @@ stateDiagram-v2
 3. **Opacity does not churn.** A test object whose material opacity changes three times stays baked: the `static-churn` counter is 0 and `static-draws` is unchanged.
 4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, in Layer order, before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
-6. **Sky levels unchanged in look.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared, differing at most by the clear colour hidden behind the dome; object numbers of every actor unchanged.
+6. **Sky levels: look compared.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared side by side. Expected differences: only the sky's placement, now centred on the camera (D2), and the clear colour behind the dome; any other difference fails. Object numbers of every actor unchanged.
 7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
 8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
 
@@ -180,3 +197,4 @@ Built by [`make_mockups.py`](2026-12-16-mesh-mattes/make_mockups.py), which read
 - [frame-layers.html](2026-12-16-mesh-mattes/frame-layers.html): one Gompa frame, today and after.
 - [matte-property-sheet.html](2026-12-16-mesh-mattes/matte-property-sheet.html): the matte in Blender, Color, Mesh and Image.
 - [background-colours.html](2026-12-16-mesh-mattes/background-colours.html): what each of the 20 levels clears to, today and after.
+- [matte-placement.html](2026-12-16-mesh-mattes/matte-placement.html): where the sky is, fixed in the world or centred on the camera (D2), to scale.

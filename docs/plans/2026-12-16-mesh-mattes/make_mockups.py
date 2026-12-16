@@ -104,6 +104,78 @@ page('frame-layers', 'One Gompa frame at dusk, drawn in order: today and after',
      f"<div class='cols'><div class='col'><h2>Today (commit 2e2678950)</h2>{before}</div><div class='col'><h2>After this plan</h2>{after}</div></div>"
      "<p class='foot'>The 27 fps is the measured upper bound (the same domes drawn solid, J‑44b8be1f77d1, 27.65 fps; Day 29.18). The see-through layers still blend, which that measurement shows costs little.</p>", LAY_CSS)
 
+# --- Where the sky is: fixed in the world, or centred on the camera (decision D2) ---------------------------------
+import math
+R, ROOMB = 88.0, (-70, -70, 80, 70)             # Gompa's dome radius (generate.py sky_dome.build) and room bounds (x0,y0,x1,y1)
+CAMS = {'A': (7.0, -34.0, 'wide shot (layout.py FRONT)'), 'B': (55.0, 45.0, 'a Still or follow camera near the edge')}
+PEAK, PEAKW = 90.0, 10.0                         # a peak painted on the dome due north (+y), 10° wide as seen from the centre
+
+def bearing(dx, dy):
+    return math.degrees(math.atan2(dy, dx)) % 360
+
+def peak_seen(cam, centred):
+    if centred:
+        return PEAK, PEAKW, R
+    px, py = R*math.cos(math.radians(PEAK)), R*math.sin(math.radians(PEAK))
+    dx, dy = px-cam[0], py-cam[1]; d = math.hypot(dx, dy)
+    return bearing(dx, dy), math.degrees(R*math.radians(PEAKW)/d), d
+
+def east_wall(cam, centred):                     # metres from the camera to the sky, looking east (+x)
+    return R if centred else math.sqrt(R*R-cam[1]**2)-cam[0]
+
+def plan_svg(centred):
+    S, OX, OY = 1.9, 190, 300                    # px per metre, where the village centre sits (fits both panels)
+    X = lambda x: OX+x*S; Y = lambda y: OY-y*S
+    g = [f"<svg width='540' height='540' viewBox='0 0 540 540'><rect width='540' height='540' fill='#fff'/>"]
+    x0, y0, x1, y1 = ROOMB
+    g.append(f"<rect x='{X(x0)}' y='{Y(y1)}' width='{(x1-x0)*S}' height='{(y1-y0)*S}' fill='#eef3e8' stroke='#9bb08a' stroke-dasharray='4 3'/>")
+    g.append(f"<text x='{X(x0)+6}' y='{Y(y1)+16}' font-size='12' fill='#5a7048'>the village (room bounds)</text>")
+    cols = {'A': '#1f6feb', 'B': '#cf222e'}
+    domes = [(0, 0, '#8250df')] if not centred else [(c[0], c[1], cols[k]) for k, c in CAMS.items()]
+    for cx, cy, col in domes:
+        g.append(f"<circle cx='{X(cx)}' cy='{Y(cy)}' r='{R*S}' fill='none' stroke='{col}' stroke-width='2.5' stroke-opacity='.8'/>")
+        px, py = cx+R*math.cos(math.radians(PEAK)), cy+R*math.sin(math.radians(PEAK))
+        g.append(f"<path d='M{X(px)-9},{Y(py)+4} L{X(px)},{Y(py)-12} L{X(px)+9},{Y(py)+4} Z' fill='{col}'/>")
+    for k, c in CAMS.items():
+        col = cols[k]
+        e = east_wall(c, centred)
+        g.append(f"<line x1='{X(c[0])}' y1='{Y(c[1])}' x2='{X(c[0]+e)}' y2='{Y(c[1])}' stroke='{col}' stroke-width='1.5' stroke-dasharray='5 3'/>")
+        g.append(f"<text x='{X(c[0]+e/2)}' y='{Y(c[1])-6}' font-size='12' text-anchor='middle' fill='{col}'>{e:.0f} m</text>")
+        b, w, d = peak_seen(c, centred); dc = (c[0] if not centred else c[0], c[1])
+        tx, ty = (0+R*math.cos(math.radians(PEAK)), R*math.sin(math.radians(PEAK))) if not centred else (c[0], c[1]+R)
+        g.append(f"<line x1='{X(c[0])}' y1='{Y(c[1])}' x2='{X(tx)}' y2='{Y(ty)}' stroke='{col}' stroke-width='1' stroke-opacity='.5'/>")
+        g.append(f"<circle cx='{X(c[0])}' cy='{Y(c[1])}' r='7' fill='{col}'/><text x='{X(c[0])+10}' y='{Y(c[1])+18}' font-size='14' font-weight='700' fill='{col}'>{k}</text>")
+    g.append(f"<text x='530' y='532' font-size='11' text-anchor='end' fill='#656d76'>N ↑ · dome radius {R:.0f} m · ▲ = a peak painted due north</text></svg>")
+    return ''.join(g)
+
+def strip_svg(centred):
+    W, H = 540, 104
+    g = [f"<svg width='{W}' height='{H}' viewBox='0 0 {W} {H}'><rect width='{W}' height='{H}' fill='#fff'/>"]
+    for i, (k, c) in enumerate(CAMS.items()):
+        col = '#1f6feb' if k == 'A' else '#cf222e'; y = 14+i*40
+        g.append(f"<rect x='30' y='{y}' width='{W-40}' height='30' fill='#dbe8f5'/><text x='8' y='{y+20}' font-size='14' font-weight='700' fill='{col}'>{k}</text>")
+        b, w, d = peak_seen(c, centred)
+        comp = (90-b) % 360                    # compass bearing, clockwise from north
+        cx = 30+(W-40)*(((comp+180) % 360)/360)  # strip runs south → west → north (middle) → east → south
+        hw = (W-40)*w/360/2
+        g.append(f"<path d='M{cx-hw},{y+30} L{cx},{y+4} L{cx+hw},{y+30} Z' fill='{col}'/>")
+        side = 'start' if cx < W/2+60 else 'end'; tx = cx+hw+6 if side == 'start' else cx-hw-6
+        g.append(f"<text x='{tx}' y='{y+20}' font-size='12' text-anchor='{side}' fill='#1f2328'>at {comp:.0f}° (north = 0°), {w:.0f}° wide</text>")
+    for lab, f in (('S', 0), ('W', .25), ('N', .5), ('E', .75)):
+        g.append(f"<text x='{30+(W-40)*f+3}' y='{H-2}' font-size='10' fill='#656d76'>{lab}</text>")
+    g.append("</svg>")
+    return ''.join(g)
+
+placement = ("<div class='cols'>" + ''.join(
+    f"<div class='col'><h2>{t}</h2><p class='what'>{w}</p>{plan_svg(c)}<div class='lbl'>what each camera sees of the peak, all the way round</div>{strip_svg(c)}</div>"
+    for t, w, c in (
+        ('Fixed in the world', 'The dome is a mesh at the village centre; the camera moves inside it. How the sky looks depends on where the camera stands.', False),
+        ('Centred on the camera — decided', 'The dome moves with the camera, so only its turn and tilt matter. Every camera sees the same sky, as with any distant sky. The circles cross the village, but that does not matter: a matte is drawn first and behind everything.', True))) + "</div>")
+page('matte-placement', 'Where is the sky? Two pictures of a Mesh matte (decision D2)',
+     "Gompa from above, to scale. Two cameras: A, the wide shot, and B, a camera near the village's edge. Left: what today's domes do. Right: a matte as the background at infinity.",
+     placement, ".cols{display:flex;gap:28px}.col{flex:1;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px}"
+     "h2{font-size:17px;margin:0 0 4px}.what{margin:0 0 8px;color:#57606a;font-size:13px}.lbl{font-size:12px;color:#656d76;margin:6px 0 2px}")
+
 chrome = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
 if not chrome:
     sys.exit('no Chrome or Chromium on PATH for the PNGs')
