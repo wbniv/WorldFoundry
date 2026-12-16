@@ -16,11 +16,11 @@
 
 Gompa at dusk runs at 11 fps on cast1 against 29 for Day. Step 7 of the [Gompa plan](2026-12-15-gompa-village-climb.md) found the cause: the part‑transparent day and warm sky domes. Two measured steps since:
 
-| cast1, 08:07, Dusk | fps on screen | render p50 | draws | sent to the GPU a frame |
+| cast1 at Dusk (08:07) | fps | render p50 | draws | uploaded a frame |
 |---|---:|---:|---:|---:|
 | before (J‑caccd70340f0) | 11.15 | 77.1 ms | 810 | 1.93 MB |
-| backdrop flag, `2e2678950` (J‑a662ed2dcd23, 3 launches) | 19.99 | 38.7–41.7 ms | 253–302 | 1.93 MB |
-| the same domes drawn solid (J‑44b8be1f77d1, 3 launches) | 27.65 | 23.3–26.9 ms | 258–307 | 0.59 MB |
+| backdrop flag, `2e2678950` (J‑a662ed2dcd23, 3 launches) | 19.99 | 38.7⁠–⁠41.7 ms | 253⁠–⁠302 | 1.93 MB |
+| the same domes drawn solid (J‑44b8be1f77d1, 3 launches) | 27.65 | 23.3⁠–⁠26.9 ms | 258⁠–⁠307 | 0.59 MB |
 | Day (J‑da2c486bde21) | 29.18 | 22.4 ms | 273 | 0.58 MB |
 
 The flag fixed the draw count. What remains is **streaming**: part‑transparent triangles never go into the static‑mesh cache, so the domes' vertices are sent every frame. The blending itself costs little (the solid row).
@@ -31,8 +31,8 @@ Will asked how to keep them on the GPU generically, then how the backdrop flag r
 
 | | Where | State |
 |---|---|---|
-| `matte` class | [`matte.oas`](../../wfsource/source/oas/matte.oas), [`matte.cc`](../../wfsource/source/game/matte.cc) | Default Model Type **None**, so a matte actor draws nothing. 20 levels declare one. |
-| Matte Type **Color** | [`mesh.inc`](../../wfsource/source/oas/mesh.inc) `Background Color` | **Ignored.** Nothing in the game calls `Display::SetBackgroundColor`; GL clears to its default black and Metal clears to a fixed `MTLClearColorMake(0, 0, 0, 1)`. Also `display.hpi` divides red by 256 and green and blue by 255. |
+| `matte` class | [`matte.oas`](../../wfsource/source/oas/matte.oas), [`matte.cc`](../../wfsource/source/game/matte.cc) | Default Model Type **None**, so a matte actor draws nothing. 20 levels declare one. |
+| Matte Type **Color** | [`mesh.inc`](../../wfsource/source/oas/mesh.inc) `Background Color` | **Ignored.** Nothing in the game calls `Display::SetBackgroundColor`; GL clears to its default black and Metal clears to a fixed `MTLClearColorMake(0, 0, 0, 1)`. Also `display.hpi` divides red by 256 and green and blue by 255. **Never wired, as far as the history goes:** in the oldest commit (`a2784f6ef`, the 2010 import) only the test programs and the menu call `SetBackgroundColor`, nothing reads the matte's `Background Color`, and the PlayStation display clears to whatever colour it was given. Older history is not in the repository. |
 | Matte Type **Image** | [`rendmatt.cc`](../../wfsource/source/gfx/rendmatt.cc) `ScrollingMatte` | A PlayStation‑era scroller of 16‑pixel tiles, offset by the camera's turn and tilt. No level uses it; whether it still draws on today's renderers is unchecked. Out of scope. |
 | `Material::BACKDROP` | [`backend_factory.cc`](../../wfsource/source/gfx/glpipeline/backend_factory.cc) | Added in `2e2678950`: draws a material's see‑through faces first, in submission order. Nothing checks that the material really is behind everything. |
 | Static‑mesh cache | [`static_mesh.cc`](../../wfsource/source/gfx/glpipeline/static_mesh.cc) | Bakes opaque runs only. A material's opacity is part of the bake: a change re‑bakes, and a second change demotes the object to streaming for good (`STATIC_CHURN`). GL's compact layout already takes opacity as a per‑draw constant (`glVertexAttrib1f(4, _batchOpacity)`); the older layout stores it in every vertex. Metal has no static meshes and streams everything. |
@@ -54,17 +54,17 @@ Sky domes are built by [`sky_dome.build`](../../wflevels/clock_common/sky_dome.p
 
 [![Gompa from above, to scale: the dome fixed in the world, and centred on the camera](2026-12-16-mesh-mattes/matte-placement.png)](2026-12-16-mesh-mattes/matte-placement.html)
 
-There are two ways a Mesh matte could sit in the world. The mockup shows both, to scale, for Gompa's 88 m dome and two cameras: A, the wide shot, and B, a camera near the village's north‑east edge.
+There are two ways a Mesh matte could sit in the world. The mockup shows both, to scale, for Gompa's 88 m dome and two cameras: A, the wide shot, and B, a camera near the village's north‑east edge.
 
 | | Fixed in the world (today's domes) | Centred on the camera (decided) |
 |---|---|---|
 | What moves the sky in view | the camera's position, turn and tilt | the camera's turn and tilt only |
-| Sky straight ahead (east), from A / from B | 74 m / 21 m away | 88 m / 88 m |
-| A peak painted due north, seen from A / from B | 357°, 7° wide / 308°, 13° wide | 0°, 10° wide / 0°, 10° wide |
+| Sky straight ahead (east), from A / from B | 74 m / 21 m away | 88 m / 88 m |
+| A peak painted due north, seen from A / from B | 357°, 7° wide / 308°, 13° wide | 0°, 10° wide / 0°, 10° wide |
 | The dome's size | matters: the camera must stay well inside it, and it must stay inside the far clip | does not matter |
 | Cloud layers at different heights | a little parallax | none: they move as one |
 
-Today's domes are the left picture: from B the sky is 21 m away and its painted peaks have slid 50° round and grown. A matte means the background at infinity, as the Image matte already behaves (it scrolls with the camera's turn and tilt only), so the right picture is the design.
+Today's domes are the left picture: from B the sky is 21 m away and its painted peaks have slid 50° round and grown. A matte means the background at infinity, as the Image matte already behaves (it scrolls with the camera's turn and tilt only), so the right picture is the design.
 
 ### Drawing order
 
@@ -139,7 +139,7 @@ stateDiagram-v2
 - `display.hpi` divides all three channels by 255.
 - Metal's three render passes take their `clearColor` from the display's background colour instead of fixed black.
 - A level with no Color matte keeps clearing to black.
-- **Visible change:** the colour shows wherever nothing else covers the screen. For the four sky‑dome levels it sits behind the dome; for the dark clocks (Lava Lamp, Mirror Haze, Moon Lantern) it is near black. The verification captures each of the 20 levels before and after.
+- **Visible change:** the colour shows wherever nothing else covers the screen. For the four sky‑dome levels it sits behind the dome; for the dark clocks (Lava Lamp, Mirror Haze, Moon Lantern) it is near black. The verification captures each of the 20 levels before and after.
 
 ### The sky levels move over
 
@@ -148,13 +148,13 @@ stateDiagram-v2
 
 ## Decisions for Will
 
-- **D1. Clear colour for all 20 levels.** Proposal: yes, honour what each level declares, and accept the visible change; before‑and‑after captures of each are part of verification. Alternative: honour it only in the sky levels. **Will, 2026‑12‑16: "sure".**
+- **D1. Clear colour for all 20 levels.** Proposal: yes, honour what each level declares, and accept the visible change; before‑and‑after captures of each are part of verification. Alternative: honour it only in the sky levels. **Will, 2026‑12‑16: "sure".**
 - **D2. Follow Camera.** **Dropped as a setting. Will, 2026‑12‑16: "why? that's meaningless."** The question showed two pictures of a matte: a mesh fixed in the world that the camera moves inside, or the background at infinity. Will left the choice to me ("you're the one that asked me the question"). **Decided: a matte is the background at infinity.** Every Mesh matte is drawn centred on the camera: the camera's turn and tilt move it, its position never does, as the Image matte already behaves. The dome can never be clipped, its size stops mattering, and the sky looks the same from anywhere on the route; the cloud layers lose their slight parallax.
 - **D3. Image matte.** Proposal: leave it as it is (unused, unchecked); a separate item if a level ever wants it. **Will, 2026‑12‑16: "yeah, pretty much".**
 
 ## Steps
 
-1. Colour matte: `Matte` applies `Background Color`; the 255 fix; Metal clear colour; the exporter refuses a second Color matte. Captures of all 20 levels before and after, on desktop.
+1. Colour matte: `Matte` applies `Background Color`; the 255 fix; Metal clear colour; the exporter refuses a second Color matte. Captures of all 20 levels before and after, on desktop.
 2. Opacity at draw time: out of the bake's staleness test; the older GL layout reads it as a constant attribute. Test: an object faded twice stays baked.
 3. Matte Type Mesh: `mesh.inc` (`Mesh`, `Layer`, the widened `Mesh Name` condition), `oas` rebuild, `RenderActorMatteMesh`, matte registration, the matte pass in `level.cc`, the compositor's matte mode (GL and Metal), part‑transparent static runs drawn in that mode.
 4. Remove `Material::BACKDROP`, `wf_backdrop`, `backdrop=`; convert `tests/test_translucent_queue.py`'s backdrop case to a matte‑pass case.
@@ -165,7 +165,7 @@ stateDiagram-v2
 ## Verification
 
 1. **Colour matte, unit.** The engine's material/GL tests build and pass, plus a new test that constructs a Color matte and reads back `Display`'s background colour (all three channels, 255 scale).
-2. **Captures.** Desktop engine (`linux-test` container), each of the 20 levels with a Color matte, the same fixed time, one frame before and after: saved in this plan's bundle. Expected: only the cleared background differs.
+2. **Captures.** Desktop engine (`linux-test` container), each of the 20 levels with a Color matte, the same fixed time, one frame before and after: saved in this plan's bundle. Expected: only the cleared background differs.
 3. **Opacity does not churn.** A test object whose material opacity changes three times stays baked: the `static-churn` counter is 0 and `static-draws` is unchanged.
 4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, in Layer order, before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
@@ -196,5 +196,5 @@ Built by [`make_mockups.py`](2026-12-16-mesh-mattes/make_mockups.py), which read
 
 - [frame-layers.html](2026-12-16-mesh-mattes/frame-layers.html): one Gompa frame, today and after.
 - [matte-property-sheet.html](2026-12-16-mesh-mattes/matte-property-sheet.html): the matte in Blender, Color, Mesh and Image.
-- [background-colours.html](2026-12-16-mesh-mattes/background-colours.html): what each of the 20 levels clears to, today and after.
+- [background-colours.html](2026-12-16-mesh-mattes/background-colours.html): what each of the 20 levels clears to, today and after.
 - [matte-placement.html](2026-12-16-mesh-mattes/matte-placement.html): where the sky is, fixed in the world or centred on the camera (D2), to scale.
