@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Make the Aquarium's title-screen concept art with Codex's built-in image generator.
+"""Make title-screen concept art (the Aquarium's tanks, and two WF Clocks levels) with Codex's built-in image generator.
 
     python3 make_art.py [-h] [--jobs N] [--redo] [NAME ...]   # default: every tank whose art/<name>.png is missing
 
 One `codex exec` per prompts/<tank>.txt (+ _common.txt), with the reef poster's painting attached as the style
 reference and the tank's About picture as the content reference. The output is centre-cropped to 16:9 and stored as
-art/<name>.png at 1280 x 720. aquarium_thai_reef is not generated: it is a crop of the reef painting itself.
+art/<name>.png at 1280 x 720. The clocks (CLOCKS below) take _common_clocks.txt and only a content reference.
+aquarium_thai_reef is not generated: it is a crop of the reef painting itself.
 """
 import argparse
 import concurrent.futures as cf
@@ -26,6 +27,8 @@ STYLE = ROOT / 'docs/reference/gulf-of-thailand-reef-poster/reef-hero-illustrati
 ABOUT = ROOT / 'docs/plans/2026-12-15-aquarium-about/art'
 CONTENT = {'aquarium': ROOT / 'docs/plans/2026-09-30-aquarium-chromecast/frame-b-1920x1080.png',
            'aquarium_plants': ABOUT / 'planted-tank.png'}
+CLOCKS = {'minute_machine': ROOT / 'docs/diagnostics/clocks-title-review-2026-12-14/minute_machine.png',
+          'tide_harbour': ROOT / 'docs/plans/2026-12-15-tide-harbour-temples-skyline-concept.png'}
 MODEL, EFFORT = 'gpt-6.1-terra', 'high'
 
 
@@ -39,15 +42,17 @@ def store(source, name):
 
 
 def run(name):
-    prompt = (PROMPTS / f'{name}.txt').read_text().strip() + ' ' + (PROMPTS / '_common.txt').read_text().strip()
-    content = CONTENT.get(name, ABOUT / (name.removeprefix('aquarium_').replace('_', '-') + '.png'))
+    common = '_common_clocks.txt' if name in CLOCKS else '_common.txt'
+    prompt = (PROMPTS / f'{name}.txt').read_text().strip() + ' ' + (PROMPTS / common).read_text().strip()
+    content = CLOCKS.get(name) or CONTENT.get(name, ABOUT / (name.removeprefix('aquarium_').replace('_', '-') + '.png'))
+    references = ['-i', str(content)] if name in CLOCKS else ['-i', str(STYLE), '-i', str(content)]
     text = (f'Use your built-in image generation tool to create this picture: {prompt} '
             f'Then copy the PNG that you generated in this session (no other image) into the current working '
             f'directory as {name}.png and reply only with its path.')
     with tempfile.TemporaryDirectory(dir=Path.home() / 'tmp', prefix='aq-codex-') as work:
         result = subprocess.run(['codex', 'exec', '--skip-git-repo-check', '-s', 'workspace-write', '-m', MODEL,
                                  '-c', f'model_reasoning_effort={EFFORT}', '-C', work, text,
-                                 '-i', str(STYLE), '-i', str(content)],
+                                 *references],
                                 capture_output=True, text=True, timeout=1500, stdin=subprocess.DEVNULL)
         raw = Path(work) / f'{name}.png'
         if not raw.exists():
@@ -60,7 +65,7 @@ def run(name):
         store(raw, name)
         with open(HERE / 'PROVENANCE.md', 'a') as out:
             out.write(f'- `art/{name}.png`: {datetime.date.today().isoformat()}, Codex built-in image generator '
-                      f'(`codex exec -m {MODEL}`, effort {EFFORT}), prompt `prompts/{name}.txt` + `_common.txt`; '
+                      f'(`codex exec -m {MODEL}`, effort {EFFORT}), prompt `prompts/{name}.txt` + `{common}`; '
                       f'raw SHA-256 `{sha(raw)}`, committed SHA-256 `{sha(ART / (name + ".png"))}`.\n')
     return name, ''
 

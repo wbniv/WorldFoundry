@@ -23,7 +23,7 @@ ROSTER = ROOT / "wflevels/clocks-menu.manifest"
 # Checked source sizes for every roster title screen. The view fits each full
 # image under its title and progress panel without cropping it.
 EXPECTED_SIZE = {
-    "minute_machine": (1920, 1080), "tide_harbour": (1280, 720),
+    "minute_machine": (1280, 720), "tide_harbour": (1280, 720),
     "train_loops": (1672, 941), "bamboo_tipper_pond": (1672, 941),
     "triple_axis_tourbillon": (1672, 941), "cuckoo_village": (1672, 941),
     "moon_lantern": (1672, 941), "metronome_forest": (1752, 897),
@@ -129,6 +129,11 @@ def test_every_aquarium_tank_has_a_title_screen_the_apk_check_verifies():
 def test_aquarium_title_art_decodes(tank):
     assert aquarium_art()[tank] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{tank}.png"  # concept art
     assert decode_png((ROOT / aquarium_art()[tank]).read_bytes()) == (1280, 720)
+
+
+@pytest.mark.parametrize("level", ["minute_machine", "tide_harbour"])
+def test_clock_title_is_concept_art_not_an_engine_capture(level):
+    assert per_level_art()[level] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{level}.png"
 
 
 def test_title_hold_times():

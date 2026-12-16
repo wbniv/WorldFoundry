@@ -49,8 +49,8 @@ val clocksLoadingAssets = layout.buildDirectory.dir("generated/loadingArt/clocks
 // with no pair gets the neutral screen. scripts/check-screensaver-apk-assets.py and
 // tests/test_loading_art.py read these pairs, so keep them one `"source" to "asset"` per line.
 val clocksLoadingArt = listOf(
-    "docs/diagnostics/clocks-title-review-2026-12-14/minute_machine.png" to "loading/minute_machine.png",
-    "docs/diagnostics/clocks-title-review-2026-12-14/tide_harbour.png" to "loading/tide_harbour.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/minute_machine.png" to "loading/minute_machine.png",
+    "docs/plans/2026-12-17-aquarium-title-concept-art/art/tide_harbour.png" to "loading/tide_harbour.png",
     "docs/plans/2026-11-23-train-loops/concept-mockup.png" to "loading/train_loops.png",
     "docs/plans/2026-11-24-bamboo-tipper-pond/concept-mockup.png" to "loading/bamboo_tipper_pond.png",
     "docs/plans/2026-11-24-triple-axis-tourbillon/concept-mockup.png" to "loading/triple_axis_tourbillon.png",

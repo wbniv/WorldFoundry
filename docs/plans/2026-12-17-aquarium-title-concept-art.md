@@ -114,7 +114,19 @@ verified clocks APK bundle, roster and loading art (21 entries), level bundles s
 
 <img src="2026-12-17-aquarium-title-concept-art/cast1-2s.png" width="900">
 
-Minute Machine's and Tide Harbour's title art are engine captures, not concept art; they were not changed.
+Minute Machine's and Tide Harbour's title art were engine captures here; they were painted next ([below](#two-clock-paintings)).
 
 **Not verified:** the other clocks and tanks on a device; the screensavers; the home-screen tile check for this Aquarium install; phone, tablet and cast2 (not installed).
+
+## Two clock paintings
+
+Asked, 2026‑12‑17, whether to paint concept art for Minute Machine and Tide Harbour, whose title art was engine captures, Will answered "sure". [`make_art.py`](2026-12-17-aquarium-title-concept-art/make_art.py) paints both, from their [prompts](2026-12-17-aquarium-title-concept-art/prompts/) and one picture of each scene.
+
+| Minute Machine | Tide Harbour |
+|---|---|
+| <img src="2026-12-17-aquarium-title-concept-art/art/minute_machine.png" width="420"> | <img src="2026-12-17-aquarium-title-concept-art/art/tide_harbour.png" width="420"> |
+
+**PASS** on cast1 (install J‑4477198035e1, check J‑e0d76fe87a83, APK `b583f4f99f87…`, installed hash the same): each clock shows its painting and name 1&nbsp;s after OK, and Tide Harbour's scene is on screen 10&nbsp;s after it. The APK check reports 21 entries, and `tests/test_loading_art.py` 41 passed.
+
+<img src="2026-12-17-aquarium-title-concept-art/cast1-clocks.png" width="900">
 
