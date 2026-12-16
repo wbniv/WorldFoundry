@@ -305,7 +305,7 @@
 
 ## Done
 
-- ✅ 2026-12-16 — [advent-candle-choices] Candles Off / On / Night checked on the desktop engine, Night across 18:00 and 06:00. See [plan](docs/plans/2026-12-04-advent-candles-and-time-of-day.md).
+- ✅ 2026-12-16 — [advent-candle-choices] Candles Off / On / Night; Night follows the Time of day setting. Checked on the desktop and cast1. See [plan](docs/plans/2026-12-04-advent-candles-and-time-of-day.md).
 - ✅ 2026‑12‑16 — [advent-settings-pages] Advent's 33 settings on one page are now in five named pages plus Display. See [guide](docs/level-building.md#pages).
 - ✅ 2026-12-16 — [yak-walk-poster] A3 landscape poster built and verified; Forth read from the level. See [plan](docs/plans/2026-12-15-yak-walk-poster.md).
 - ✅ 2026-12-15 — [gompa-yak-walk] Planted hooves stay put on return trips and bends; Will passed it on cast1. See [plan](docs/plans/2026-12-15-yak-walk-on-the-climb.md).

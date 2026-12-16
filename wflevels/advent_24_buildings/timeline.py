@@ -366,12 +366,19 @@ def flame_cells(sod: float, lit: int, lit_finale: int, flicker: int, lit_forest:
     return out
 
 
-def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1, forest_candles: int = 1, many_candles: int = 1):
-    """The visibility cells of the forest and the candles for frame f: on in December, off, or on only at night according to Candles;
+def candles_dark(sod: float, tod: int = L.TOD_DUSK) -> bool:
+    """Whether Candles = Night lights them: the scene is dark, as the Time of day setting has it (Will, 2026-12-16). Dusk and Night are, Day is not,
+    and Follow the clock is from 18:00 to 06:00."""
+    return sod < 21600 or sod >= 64800 if tod == L.TOD_CLOCK else tod != L.TOD_DAY
+
+
+def candle_cells(f: Frame, sod: float, candles: int = 1, flicker: int = 1, forest: int = 1, lights: int = 1, forest_candles: int = 1, many_candles: int = 1,
+                 tod: int = L.TOD_DUSK):
+    """The visibility cells of the forest and the candles for frame f: on in December, off, or on only in the dark according to Candles;
     the finale tree's candles also need its day, the forest trees' need Forest and Forest candles, and the
     many-candles trees' need Forest and More forest candles."""
     december = 1 if f.card == 0 else 0
-    lit = int(candles == 1 or (candles == 2 and (sod < 21600 or sod >= 64800))) * december
+    lit = int(candles == 1 or (candles == 2 and candles_dark(sod, tod))) * december
     lit_finale = lit * f.tree
     lit_forest = lit * forest * forest_candles
     lit_many = lit * forest * many_candles
