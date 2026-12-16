@@ -323,7 +323,7 @@ stateDiagram-v2
     | Day, before | J‑da2c486bde21 | 29.18 | 26.9 | 22.4 | 0.583 MB |
     | **Day, Mesh mattes** | J‑bee812a839d0 | 29.92, 29.41, 28.68 | 23.1–28.5 | 19.3–22.6 | 0.583 MB |
 
-    **PASS on the criterion:** Dusk uploads are within 1 % of Day's. **The frame rate did not follow:** Dusk's median is 20.97 fps against the 27.65 bound, though its CPU time is now Day's. What is left is on the GPU, in the two part‑transparent layers over the opaque one. Likely cause, **not tested**: the matte pass draws all three layers over the whole screen before the world, so the GPU also blends them where the mountain and houses then cover them; the backdrop queue and the opaque test drew with the depth test on.
+    **PASS on the criterion:** Dusk uploads are within 1 % of Day's. **The frame rate did not follow:** Dusk's median is 20.97 fps against the 27.65 bound, with the same CPU time as the bound. So the difference is most likely GPU work in the two part‑transparent layers; GPU time itself was not measured. **Why they cost that much is open.** One idea, **not tested**: the matte pass draws all the layers over the whole screen before the world, including where the mountain and houses then cover them. Day counts against part of it: its one opaque layer is drawn first too, and Day did not slow down (29.41 fps, 29.18 before). The blending itself, on the sky that stays visible, may be the cost instead.
 
     The probe is the Clocks app `d5eac20ea` with this branch's engine library and a one‑level pack of Gompa, its Time of day default set to Dusk or Day. `wf.log` on the device keeps every earlier session, so the figures above read only the last session of each run's log.
 
@@ -382,7 +382,7 @@ stateDiagram-v2
 - [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-**Not verified:** iOS (Metal) on a device: the Metal changes are compiled and reviewed but not run, since no iOS build is in this campaign.
+**Not verified:** Metal (iOS): the changes were written and read through, but **not compiled** and not run. The settings form for Baseline on a TV or phone. GPU time on cast1.
 
 ## Mockups
 
