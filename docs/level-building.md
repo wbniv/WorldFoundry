@@ -1043,11 +1043,12 @@ A `matte` actor is the level's background. Its **Matte Type** says which kind:
 | Matte Type | What it does | Fields |
 |---|---|---|
 | **Color** | Every frame clears to this colour. One per level: the exporter refuses a second. Without one, the frame clears to black | `Background Color`, `Model Type='None'` |
-| **Mesh** | Draws its mesh round the camera, behind the world. Any number per level | `Mesh Name`, `Distance`, `Visibility Mailbox`, `Model Type='Matte'` |
+| **Mesh** | Draws its mesh round the camera, behind the world. Any number per level | `Distance`, `Visibility Mailbox`. The exporter fills in `Mesh Name` and `Model Type='Matte'` |
 | **Image** | The older scrolling tile map | the tile and map fields |
 
 A **Mesh matte** is how a level gets a sky dome:
 
+- **The matte is the object.** Give the Blender object its mesh and set `wf_Matte Type` to `Mesh`; the exporter writes the mesh file and its `Mesh Name`, as for any actor. It is a file name and not an object reference because there is no second actor: the matte's own opacity and visibility apply to its own mesh. Mattes that share one Blender mesh share one file.
 - **It is centred on the camera's eye.** It turns and tilts with the view but never gets nearer, so the camera cannot leave it. Build the mesh round its own origin, with the horizon at z = 0.
 - **The world always draws over it.** It is drawn after the solid world and only where that left the screen empty, whatever its distance, so the GPU skips the covered sky. So its size matters only for the far clip and the fog: keep the radius under `Yon` and under the fog's start distance.
 - **Distance sets the order between mattes**, farthest first; equal Distances keep level order. It does not move or scale the mesh.
