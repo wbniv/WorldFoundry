@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/fb62fa4a8) | Advent: all 24 houses set beside their painted fronts again, and corrected |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/1cac0d7fc) | Advent: side walls with the front's windows, bands and quoins |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/433918e41) | Advent: houses with softened corners, leaning walls and a little ridge sag |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/cc8020487) | Advent building detail: what is built, what is left |
@@ -37,6 +38,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+fb62fa4a8	author	Will Norris
+fb62fa4a8	added	36
+fb62fa4a8	deleted	1
+fb62fa4a8	files	1
+fb62fa4a8	body	Day 9 gets the battlements its art paints, cut from the art, in place of two\nblocks. Window frames and base courses take the colour of each house's own\npainted stone, iron, wood or gold, and the frames round doorways and a lamp are\ngone. Day 23's collars lie in their painted red bands, day 14's ledges are snow on\nred, day 16's posts are timber. Textured roof faces stay joined at their ridges,\nthe timber houses' roofs are closed underneath, and no strip of painted sky shows\non a corner.\n\nSeven judgement calls are listed in the plan for Will; none is built.\n37 750 triangles of 38 000.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 1cac0d7fc	author	Will Norris
 1cac0d7fc	added	41
 1cac0d7fc	deleted	3

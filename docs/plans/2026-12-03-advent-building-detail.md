@@ -18,7 +18,7 @@
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases | Verification steps 1 to 4 were never written back |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
-**Triangles:** 37 750 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off it draws 27 271 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
+**Triangles:** 37 774 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off it draws 27 295 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
 
 ### Finishing it
 
@@ -81,7 +81,7 @@ Each model square‑on in the desktop engine (doors shut, Dusk), beside its pain
 | 16, 18 | From a level eye you looked under the eaves and through the hollow roof at the sky | The roof is closed underneath |
 | 16 | Pale stone corner posts on a timber house | Dark timber |
 | 14 | The four snowy ledges were pink | Snow on a red edge, as painted |
-| 6, 9, 14 | A strip of painted sky at the art's edge showed on the corner | The corner takes the wall next to it |
+| 6, 8, 9, 14, 17 | A strip of painted sky at the art's edge showed on the corner | The corner takes the wall next to it |
 | 3, 8, 9, 11 to 15, 17, 19, 21, 22 | Window frames in one mixed cream, pinkish on the red houses and bright on the dark ones | The stone, iron, wood or gold sampled round each house's own painted windows |
 | 10, 12, 13, 15, 17 | Square frames round a lamp, and round the glass in arched doorways | Those frames are gone |
 | All with a textured hip or gable roof | A dashed light line along the ridges and hips: the roof faces were each moved outwards and came apart | They move straight up and stay joined |

@@ -47,13 +47,18 @@ def test_the_walls_are_closed_and_lean_in(n):
             if {a[2], b[2]} == {0.0, h}:
                 lo, hi = sorted((a, b), key=lambda p: p[2])
                 edges[tuple(round(c, 6) for c in (*lo[:2], *hi[:2]))] += 1
-    strips = 2 if n == 14 else 0                                             # the corner of the art that paints sky (fronts.SKY_EDGE)
+    strips = 2 * sky_strip(n, fit)                                             # the corner of the art that paints sky (fronts.SKY_EDGE)
     assert len(edges) == 8 + (fit.houses - 1) + strips and set(edges.values()) == {2}, edges
     for x0, y0, x1, y1 in edges:
         if abs(abs(x0) - so.w / 2) < 1e-6:
             assert abs(x0) - abs(x1) == pytest.approx(so.batter * h, abs=1e-5)
         if abs(abs(y0) - so.d / 2) < 1e-6:
             assert abs(y0) - abs(y1) == pytest.approx(so.batter * h, abs=1e-5)
+
+
+def sky_strip(n, fit):
+    """Whether the sky painted beside the building reaches past the bevel on to the flat front, which then has a strip of its own at each edge."""
+    return (.5 - fronts.SKY_EDGE.get(n, 0)) * fit.soft.w < fit.soft.flat(fit.wall_h)
 
 
 @pytest.mark.parametrize('n', WALLED)
@@ -110,7 +115,7 @@ def test_the_painted_layers_stay_joined_at_the_folds(n):
         for pts, _, normal in fit.facade:
             if all(p[2] <= fit.wall_h + 1e-9 for p in pts) and min(p[2] for p in pts) == 0:
                 ends.update({tuple(round(c, 5) for c in fit.soft.push(p, normal, out)) for p in pts})
-        assert sorted(ends.values()) == [1] * 4 + [2] * (2 * (fit.houses + 1 + (2 if n == 14 else 0))), 'each inner corner is shared by its two faces'
+        assert sorted(ends.values()) == [1] * 4 + [2] * (2 * (fit.houses + 1 + 2 * sky_strip(n, fit))), 'each inner corner is shared by its two faces'
 
 
 def test_a_sagging_ridge_hangs_in_the_middle_and_keeps_its_ends_and_eaves():

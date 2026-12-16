@@ -143,7 +143,7 @@ def _quad(pts, normal, uvs=None):
 
 
 # How far in from its edge a door's art still paints the sky beside the building: the folded corner takes the wall next to it instead
-SKY_EDGE = {6: .012, 9: .013, 14: .031}
+SKY_EDGE = {6: .018, 8: .026, 9: .013, 14: .031, 17: .009}
 
 
 def walls(fit: Fit, sky: float = 0.0):
