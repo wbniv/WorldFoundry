@@ -5,7 +5,7 @@ Mesh mattes plan, Verification 2 (docs/plans/2026-12-16-mesh-mattes.md). Runs in
 linux-test container (scripts/in-linux-container.sh), repo at /src.
 
   capture_backgrounds.py capture ENGINE OUTDIR [--frame N] [--clock HH:MM:SS]
-      Runs ENGINE on each wflevels/<level>-standalone.iff under xvfb-run, with the wall clock
+      ENGINE must be built with WF_DESIGNER_CHEATS (the GL --capture-frame). Runs ENGINE on each wflevels/<level>-standalone.iff under xvfb-run, with the wall clock
       frozen, and writes OUTDIR/<level>.png from --capture-frame (engine frame N). Waits for the
       engine's own "capture frame" line, then stops it; a level that never prints it fails.
   capture_backgrounds.py compare BEFORE AFTER [--md FILE]
@@ -14,7 +14,7 @@ linux-test container (scripts/in-linux-container.sh), repo at /src.
 
 Levels are found from generate.py files that declare a Color matte; the colour is read there too.
 """
-import argparse, os, re, subprocess, sys, time
+import argparse, os, queue, re, subprocess, sys, threading, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -47,13 +47,19 @@ def capture(engine, outdir, frame, clock, timeout):
         log = (outdir / f'{name}.log').open('w')
         proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=subprocess.PIPE,
                                 stderr=log, text=True)
-        started, ok = time.monotonic(), False
-        for line in proc.stdout:                       # the engine's own line says the PNG is written
+        lines = queue.Queue()
+        threading.Thread(target=lambda: [lines.put(l) for l in proc.stdout] + [lines.put(None)], daemon=True).start()
+        deadline, ok = time.monotonic() + timeout, False
+        while True:                                    # the engine's own line says the PNG is written
+            try:
+                line = lines.get(timeout=max(0.0, deadline - time.monotonic()))
+            except queue.Empty:                        # failure guard only: no capture line in time
+                break
+            if line is None:                           # the engine exited first
+                break
             log.write(line)
             if 'capture frame' in line:
                 ok = 'written' in line
-                break
-            if time.monotonic() - started > timeout:   # failure guard only
                 break
         proc.terminate()
         try:
