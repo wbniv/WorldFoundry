@@ -83,12 +83,15 @@ def _save(here, name, pixels, size):
 
 
 def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None,
-          layer_scales=None, transparent_base=False):
+          layer_scales=None, transparent_base=False, backdrop=False):
     """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes.
     dusk_source: an optional separately painted dusk panorama of the same composition for the Warm layer (otherwise a tint of the day).
     alternate: optional (prefix, cells, segments, rings) for a second mesh resolution sharing the same images and materials.
     layer_scales: optional night/day/warm scales, ordered from outermost to innermost.
-    transparent_base: make the night layer translucent so it does not write depth."""
+    transparent_base: make the night layer translucent so it does not write depth.
+    backdrop: mark the layers' materials Material::BACKDROP, so the engine draws the part-transparent day and warm layers
+    as one batch each, outermost first, instead of face by face in the depth sort (Gompa at dusk: 11 fps without it).
+    The layers are added Night, Day, Warm, which is the order the engine then draws them in."""
     if layer_scales is not None and (len(layer_scales) != 3 or not 1 >= layer_scales[0] >= layer_scales[1] >= layer_scales[2] > 0
                                      or (not transparent_base and not layer_scales[0] > layer_scales[1] > layer_scales[2])):
         raise ValueError('sky layer scales must descend in (0, 1]; equality requires a transparent base')
@@ -125,6 +128,8 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
         mat.use_nodes = True
         mat.diffuse_color = (1, 1, 1, 1)
         mat['wf_prelit'] = True
+        if backdrop:
+            mat['wf_backdrop'] = True
         if opacity:
             mat['wf_opacity'] = opacity
         tex = mat.node_tree.nodes.new('ShaderNodeTexImage')

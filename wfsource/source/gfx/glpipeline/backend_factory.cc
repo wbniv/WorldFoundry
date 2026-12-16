@@ -43,7 +43,7 @@ class CompositingBackend : public RendererBackend
         RBVertex vertices[3];
         float normal[3], depth, opacity;
         const PixelMap* texture;
-        int32 state, order, cullExempt, prelit;
+        int32 state, order, cullExempt, prelit, backdrop;
     };
     enum { MAX_TRIANGLES = 8192, MAX_STATES = 64 };
     RendererBackend& _backend;
@@ -54,6 +54,7 @@ class CompositingBackend : public RendererBackend
     Matrix34 _modelView;
     float _matrix[12] = {1,0,0,0,1,0,0,0,1,0,0,0};
     float _opacity = 1;
+    bool _backdrop = false;
     bool _identity = true;
     bool _mipmappingEnabled = true;
 
@@ -97,6 +98,11 @@ class CompositingBackend : public RendererBackend
     {
         const Triangle& x = *static_cast<const Triangle*>(a);
         const Triangle& y = *static_cast<const Triangle*>(b);
+        // Backdrop faces (Material::BACKDROP, a sky dome) come first, in submission order: they lie behind
+        // everything and never overlap themselves on screen, so sorting them face by face would only interleave
+        // nested domes and break the batch at every face (Gompa at dusk: 600 extra draws a frame).
+        if (x.backdrop != y.backdrop) return x.backdrop ? -1 : 1;
+        if (x.backdrop) return (x.order > y.order) - (x.order < y.order);
         // Camera looks down -Z: more negative is farther away. Submission
         // order breaks equal-depth ties deterministically.
         if (x.depth < y.depth) return -1;
@@ -181,6 +187,7 @@ public:
     }
     void SetOpacity(float opacity) override
     { assert(opacity >= 0 && opacity <= 1); _opacity=opacity; }
+    void SetBackdrop(bool backdrop) override { _backdrop=backdrop; }
     void DrawTriangle(const RBVertex& a,const RBVertex& b,const RBVertex& c,
                       float nx,float ny,float nz,const PixelMap* texture,bool exempt,bool prelit) override
     {
@@ -198,7 +205,7 @@ public:
         Transform(nx,ny,nz,t.normal,false);
         t.depth=(t.vertices[0].z+t.vertices[1].z+t.vertices[2].z)/3;
         t.opacity=_opacity; t.texture=texture; t.state=CaptureState();
-        t.order=_count++; t.cullExempt=exempt; t.prelit=prelit;
+        t.order=_count++; t.cullExempt=exempt; t.prelit=prelit; t.backdrop=_backdrop;
     }
     void FlushTranslucency() override { Drain(); }
     void DrawOverlay(const PhonepadRect* rects, int count, int w, int h) override
