@@ -415,7 +415,14 @@ stateDiagram-v2
 
 The frame rates above come from a test app. No clock from this one has been started on a device by these jobs, and Gompa has not been measured in it.
 
-**Not verified:** Metal (iOS): the changes were written and read through, but **not compiled** and not run. The settings form for Baseline on a TV or phone. GPU time on cast1.
+**iOS, 2026‑12‑17.** Will: "sure, make iOS work again on codemagic.io". Two `ios-simulator-debug` builds, both passing on the iPhone and iPad simulators:
+
+- `6b22ca648f4a550021a7eaa1` (`39f1f18ed`): the Metal side of the mattes compiles. On the iPhone, Baseline, Lantern Bridge, Gompa and Yule Lads' Cove show their sky behind the world, the same as desktop captures at the same clock time. The Dutch picture has no sky in view.
+- That comparison also showed Yule Lads' Cove's chimney smoke in dark squares. It was not caused by this plan: the Metal backend never handled `ALPHA_CUTOUT`. Fixed with a shader variant of its own (`WF_CUTOUT`, compiled on first use). `6b22d31b9cb90f24690aba29` (`9a66dd44d`) shows the smoke without the squares.
+
+![On the iPhone simulator: Baseline, Lantern Bridge and Gompa at dusk, then the Yule Lads' smoke before and after the cutout fix](2026-12-16-mesh-mattes/ios-simulator.png)
+
+**Not verified:** a real iPhone or iPad, and macOS. The Dutch village's sky on iOS. The settings form for Baseline on a TV or phone. GPU time on cast1.
 
 ## Mockups
 

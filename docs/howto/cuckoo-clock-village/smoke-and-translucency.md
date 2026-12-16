@@ -52,7 +52,7 @@ From the source (the tests read each of these, so a change fails there first):
 - **Opacity between** queues the triangle in eye space with its lighting, fog and cutout state; at the end of the camera's pass the queue is **sorted by the triangle's centroid depth**, farthest first, submission order breaking ties, and drawn with source-over blending, the depth test on and **depth writes off** ([backend_factory.cc](../../../wfsource/source/gfx/glpipeline/backend_factory.cc), [backend_modern.cc](../../../wfsource/source/gfx/glpipeline/backend_modern.cc)). The queue holds **8192 triangles and 64 state snapshots**; more is an assertion.
 - **Consequences.** Intersecting or cyclically overlapping translucent triangles can sort wrongly; it is not order-independent transparency. Adjacent compatible triangles batch after sorting, so interleaved materials split batches (the waterfall's draw count, [Water](water.md#what-it-costs)). Coplanar translucent faces do not z-fight (no depth writes) but their order can swap as the camera moves.
 - **Mailbox 3051 (`MATERIAL_OPACITY`) sets the opacity of material slot 0 only** ([actor.cc](../../../wfsource/source/game/actor.cc)). The value is clamped to 0 … 1 and rounded to 1/255; since 2026‑12‑16 it is read when the object is drawn, so a change re-bakes nothing. Reading 3051 returns 0. The sky domes fade with it (HOWTO, "Day and night recipe").
-- **Metal** has the matching blend pipeline but no texture-alpha cutout; the condo plan records no Apple compile or device check of this path.
+- **Metal** has the matching blend pipeline, and since 2026‑12‑17 the same cutout rule as GL, in its own shader variant. Before that each smoke card drew as a dark square on iOS. Seen on the iPhone simulator, not on a real iPhone.
 
 ![The worked example: a chimney whose stack top shares the cap's plane (found by the check) beside the fix; one smoke puff's opacity and rise over its 9 s cycle; stacked opacity for one to four layers; a cloud sea in section](smoke-and-translucency/example-translucency.png)
 
@@ -174,7 +174,7 @@ Test each live control against the actual director as well as the reference mode
 | `wf_opacity` (0 to 1) | `OPAC` chunk, per slot | smoke, steam, mist, glass, shades, falling water; 0 to hide collision faces | expect texture alpha to blend; put two of them where the thing has one surface |
 | `wf_prelit` | flag 4 | lit windows, lamps, the dial at night, snow, falling water | use it on smoke that must darken at night |
 | `wf_double_sided` | flag 8 | cards, flakes, sheets, wings, cloth: loose flat faces seen from both sides | use it on solid models (single-sided gained 5.6 FPS at Lantern Bridge) |
-| `wf_alpha_cutout` | flag 16 | holes from pure black texels (cloth, smoke wisps) | expect it on Metal; expect soft edges |
+| `wf_alpha_cutout` | flag 16 | holes from pure black texels (cloth, smoke wisps) | expect soft edges |
 
 The documented export list in level-building.md names `wf_texture_palette`, `wf_prelit`, `wf_alpha_cutout` and `wf_opacity` but not `wf_double_sided`; it describes the `DOUBLE_SIDED` flag only under winding. This table is the reference until that guide says so.
 
