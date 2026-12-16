@@ -810,6 +810,7 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
             flags |= 1 | 32
         if mat.get('wf_alpha_cutout', False): flags |= 16
         if mat.get('wf_atlas_repeat', False): flags |= 2048
+        if mat.get('wf_backdrop', False): flags |= 4096    # Material::BACKDROP: a sky dome, drawn before the depth sort
         return flags, color, tex
 
     mats = blobj.data.materials if blobj.data and blobj.data.materials else []
