@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# local-ci.sh: the local CI. Builds wf_game and runs the renderer-freshness and snowgoons
-# arena-faces tests on one commit, in a throwaway sparse clone, in the Linux test container;
+# local-ci.sh: the local CI. Builds wf_game and runs the renderer-freshness, snowgoons
+# arena-faces and village HOWTO tests on one commit, in a throwaway sparse clone, in the Linux test container;
 # when their inputs changed, also the Aquarium-outputs check and the Blender add-on test
 # in the Blender image (these replaced two GitHub workflows on 2026-11-27).
 # Plan: docs/plans/2026-11-14-local-ci.md. Installed as a systemd user timer by
@@ -18,6 +18,9 @@ Blender steps.
 
 Steps:   build            the engine, by --builder (below)
          arena-faces-up   tests/test_snowgoons_arena_faces_up.py
+         village-howto    the tests beside the village HOWTO's shared modules
+                          (docs/howto/cuckoo-clock-village), which compare them with the
+                          shipped villages; every run, since a level change can break them
          renderer-fresh   tests/test_renderer_references_fresh.py (under xvfb-run)
          aquarium-check   scripts/aquarium-levels.sh check --ref COMMIT (Blender image);
                           only when the Aquarium inputs changed
@@ -185,7 +188,10 @@ git clone -q --local --no-checkout "$root" "$wt"
     git -C "$wt" sparse-checkout set --no-cone '/*' \
         '!/docs/plans/' '!/docs/diagnostics/' '!/docs/papers/' '!/docs/reference/' \
         '/docs/**/*.iff' '/docs/**/*.c' '/docs/**/*.cc' '/docs/**/*.cpp' \
-        '/docs/**/*.h' '/docs/**/*.hpp' '/docs/**/*.inc'
+        '/docs/**/*.h' '/docs/**/*.hpp' '/docs/**/*.inc' \
+        '/docs/plans/2026-12-02-icelandic-cuckoo-village/*.py' \
+        '/docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png' \
+        '/docs/diagnostics/cuckoo-village-flowers-2026-11-22/report.json'
     git -C "$wt" checkout -q --detach "$sha"
 } >"$out/checkout.log" 2>&1 || { tail -20 "$out/checkout.log" >&2; die "checkout of ${sha:0:12} failed"; }
 if [ -n "$rev" ]; then
@@ -269,6 +275,16 @@ record arena-faces-up "$(pytest_verdict "$rc" "$out/arena-faces-up.log")" $((SEC
 else
     echo "not run: --only $only" >"$out/arena-faces-up.log"
     record arena-faces-up "SKIP (not selected)" 0
+fi
+
+if selected village-howto; then
+s=$SECONDS rc=0
+in_container python3 -m pytest -v -rs -p no:cacheprovider docs/howto/cuckoo-clock-village \
+    >"$out/village-howto.log" 2>&1 || rc=$?
+record village-howto "$(pytest_verdict "$rc" "$out/village-howto.log")" $((SECONDS - s))
+else
+    echo "not run: --only $only" >"$out/village-howto.log"
+    record village-howto "SKIP (not selected)" 0
 fi
 
 if ! selected renderer-fresh; then

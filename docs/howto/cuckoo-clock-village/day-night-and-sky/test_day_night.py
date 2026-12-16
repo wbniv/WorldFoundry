@@ -16,10 +16,12 @@ import pytest
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / 'wflevels' / 'clock_common'))
 sys.path.insert(0, str(ROOT / 'tests'))
 
 import day_night as DNS  # noqa: E402
 import level_modules  # noqa: E402
+import time_of_day as TOD  # noqa: E402  the standard Time of day setting
 
 
 def hm(h, m=0, s=0.0):
@@ -60,9 +62,17 @@ def test_a_jump_needs_no_history():
     assert got[0] == got[2]
 
 
-def test_the_preview_override_touches_only_the_light():
-    assert DNS.override_daylight('clock', .3) == .3 and DNS.override_daylight('day', .3) == 1
-    assert DNS.override_daylight('night', .3) == 0 and DNS.override_daylight('dusk', .3) == DNS.override_daylight('dawn', .3) == .5
+def test_the_time_of_day_settings_moments_look_different():
+    day = [DNS.daylight(TOD.look_seconds(c, hm(9, 41))) for c in range(5)]
+    assert day[TOD.LOCAL] == DNS.daylight(hm(9, 41)) and day[TOD.DAY] == 1 and day[TOD.NIGHT] == 0
+    # the fades' midpoints (06:00, 18:00) are one picture; the setting's Dawn and Dusk lie past them, pale and deep
+    assert day[TOD.DAWN] > .8 and .3 < day[TOD.DUSK] < .4
+
+
+def test_a_sky_that_is_not_drawn_keeps_its_opacity():
+    on, shown = DNS.sky(.5, 1, 'X', (284, 285, 286))
+    off, hidden = DNS.sky(.5, 1, 'X', (284, 285, 286), drawn=False)
+    assert on == off and set(shown.values()) == {1} and hidden == {284: 0, 285: 0, 286: 0}
 
 
 def test_the_dome_encloses_its_route():
@@ -95,17 +105,25 @@ def test_pixel_steps():
 def test_matches_yule_lads_coves_sky_lights_and_windows():
     L, T = level_modules.load('iceland_cuckoo_village', 'layout', 'timeline')
     assert L.LIGHTS == DNS.LIGHTS_DUTCH and (L.DAWN, L.DUSK) == (DNS.DAWN, DNS.DUSK)
+    # two sets of domes: Sky detail 0 is the original, 1 (the default) the one with fewer triangles; Sky Off hides both
+    sets = (('IcelandSky', L.SKY_CELLS), ('IcelandSkyLow', L.LOW_SKY_CELLS))
     for h in range(24):
         for m in (0, 7, 15, 29, 30, 44, 59):
-            writes, cells = T.frame(h, m, 30.0, houses=L.MAX_HOUSES)
             day = DNS.daylight(hm(h, m, 30.0))
             warm = DNS.warmth(day)
-            sw, sc = DNS.sky(day, warm, 'IcelandSky', L.SKY_CELLS)
-            for k, v in {**sw, **DNS.light_writes(L.LIGHTS, day, warm)}.items():
-                assert writes[k] == pytest.approx(v), (h, m, k)
-            assert {c: cells[c] for c in sc} == sc, (h, m)
-            for i in range(L.MAX_HOUSES):
-                assert cells[L.LIT_CELL0 + i] == DNS.window_lit(i, h, m), (h, m, i)
+            for on, detail in ((1, 0), (1, 1), (0, 1)):
+                writes, cells = T.frame(h, m, 30.0, houses=L.MAX_HOUSES, sky=on, sky_detail=detail)
+                for k, v in DNS.light_writes(L.LIGHTS, day, warm).items():
+                    assert writes[k] == pytest.approx(v), (h, m, k)
+                for n, (prefix, layer_cells) in enumerate(sets):
+                    sw, sc = DNS.sky(day, warm, prefix, layer_cells, drawn=on and n == detail)
+                    for k, v in sw.items():
+                        assert writes[k] == pytest.approx(v), (h, m, on, detail, k)
+                    assert {c: cells[c] for c in sc} == sc, (h, m, on, detail, prefix)
+                for i in range(L.MAX_HOUSES):
+                    assert cells[L.LIT_CELL0 + i] == DNS.window_lit(i, h, m), (h, m, i)
+            writes, cells = T.frame(h, m, 30.0)                             # the level's defaults draw the second set
+            assert {c: cells[c] for c in L.LOW_SKY_CELLS} == DNS.sky(day, warm, 'IcelandSkyLow', L.LOW_SKY_CELLS)[1]
 
 
 def test_matches_the_german_villages_envelope():

@@ -1,0 +1,41 @@
+12-14 10:23:31.386 25036 25063 I wf_dream: start level 18
+12-14 10:23:31.688 25036 25065 I wf_dream: audio: miniaudio v0.11.25 ready
+12-14 10:23:31.704 25036 25065 I wf_dream: UI_FONT 1024x2048 atlas, 2770432 bytes
+12-14 10:23:31.731 25036 25063 I wf_dream: loading: start level=18 generation=1
+12-14 10:23:31.731 25036 25063 I wf_dream: loading: progress generation=1 stage=0 done=0 total=1
+12-14 10:23:31.733 25036 25065 I wf_dream: Level::Level: leveldata= 0xe41ed678, object count  = 196
+12-14 10:23:31.733 25036 25063 I wf_dream: loading: progress generation=1 stage=0 done=1 total=1
+12-14 10:23:31.733 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=0 total=1
+12-14 10:23:31.739 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=0 total=10
+12-14 10:23:31.741 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=1 total=10
+12-14 10:23:31.960 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=2 total=10
+12-14 10:23:31.961 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=3 total=10
+12-14 10:23:31.961 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=4 total=10
+12-14 10:23:31.962 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=5 total=10
+12-14 10:23:31.962 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=6 total=10
+12-14 10:23:31.963 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=7 total=10
+12-14 10:23:31.963 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=8 total=10
+12-14 10:23:31.964 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=9 total=10
+12-14 10:23:31.965 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=10 total=10
+12-14 10:23:31.965 25036 25063 I wf_dream: loading: progress generation=1 stage=1 done=1 total=1
+12-14 10:23:31.965 25036 25063 I wf_dream: loading: progress generation=1 stage=2 done=0 total=195
+12-14 10:23:32.000 25036 25063 I wf_dream: loading: progress generation=1 stage=2 done=195 total=195
+12-14 10:23:32.000 25036 25063 I wf_dream: loading: progress generation=1 stage=3 done=0 total=3
+12-14 10:23:32.000 25036 25063 I wf_dream: loading: progress generation=1 stage=3 done=1 total=3
+12-14 10:23:32.105 25036 25036 I WFLoading: artwork drawn uptime-ms=545595820
+12-14 10:23:32.120 25036 25063 I wf_dream: loading: progress generation=1 stage=3 done=2 total=3
+12-14 10:23:32.137 25036 25063 I wf_dream: loading: progress generation=1 stage=3 done=3 total=3
+12-14 10:23:32.137 25036 25063 I wf_dream: loading: progress generation=1 stage=4 done=0 total=1
+12-14 10:23:32.137 25036 25063 I wf_dream: loading: progress generation=1 stage=4 done=1 total=1
+12-14 10:23:32.138 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=0 total=1000
+12-14 10:23:32.138 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=200 total=1000
+12-14 10:23:32.188 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=0 total=1000
+12-14 10:23:32.382 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=200 total=1000
+12-14 10:23:32.442 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=0 total=1000
+12-14 10:23:32.460 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=200 total=1000
+12-14 10:23:32.519 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=250 total=1000
+12-14 10:23:32.615 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=900 total=1000
+12-14 10:23:32.616 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=900 total=1000
+12-14 10:23:32.627 25036 25063 I wf_dream: loading: progress generation=1 stage=5 done=1000 total=1000
+12-14 10:23:32.633 25036 25063 I wf_dream: loading: presented generation=1
+12-14 10:23:32.655 25036 25036 I WFLoading: completed indicator drawn; draws=16 draw-fps=29.09091

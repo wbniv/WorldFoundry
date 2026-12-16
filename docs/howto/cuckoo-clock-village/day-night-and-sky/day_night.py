@@ -67,13 +67,17 @@ THRESHOLDS = (.999, .001, .005)          # night shows while day < .999, day whi
 THRESHOLDS_GOMPA = (.97, .01, .01)
 
 
-def sky(day, warm, prefix, cells, warm_opacity=.45, thresholds=THRESHOLDS):
+def sky(day, warm, prefix, cells, warm_opacity=.45, thresholds=THRESHOLDS, drawn=True):
     """(writes, cells): the day and twilight domes' opacity (mailbox 3051) and the three domes' visibility cells
-    (night, day, twilight). The night dome is opaque and never takes an opacity."""
+    (night, day, twilight). The night dome is opaque and never takes an opacity.
+    With `drawn` false no layer is drawn, though the opacities still follow the clock. A level with a Sky On/Off or a
+    Sky detail setting (Yule Lads' Cove: the original domes and a set with fewer triangles, each on its own three
+    cells) calls this once for each set and passes whether the settings choose it."""
     night_cell, day_cell, warm_cell = cells
     tn, td, tw = thresholds
     writes = {(prefix + 'Day', OPACITY): day, (prefix + 'Warm', OPACITY): warm_opacity * warm}
-    vis = {night_cell: 1 if day < tn else 0, day_cell: 1 if day > td else 0, warm_cell: 1 if warm > tw else 0}
+    vis = {night_cell: 1 if drawn and day < tn else 0, day_cell: 1 if drawn and day > td else 0,
+           warm_cell: 1 if drawn and warm > tw else 0}
     return writes, vis
 
 
@@ -85,14 +89,6 @@ def window_lit(i, hour, minute, shown=1, lights=1, on=1050, off=330, step=7.5):
     mod = hour * 60 + minute
     stagger = (i * 5 % 8) * step
     return 1 if shown and lights and (mod >= on + stagger or mod < off + stagger) else 0
-
-
-# --- the preview override ----------------------------------------------------------------------------------------
-
-def override_daylight(mode, clock_day):
-    """A Time of day setting for the light only (never the hands or the show): 'clock' follows the local clock,
-    'day' is 1, 'night' 0, and 'dusk' or 'dawn' 0.5 (the Advent level's Dusk). Dawn and dusk are the same here."""
-    return {'clock': clock_day, 'day': 1.0, 'night': 0.0, 'dusk': 0.5, 'dawn': 0.5}[mode]
 
 
 # --- the panorama and the dome (copies of sky_dome.py's steps, without bpy) -----------------------------------
@@ -175,12 +171,14 @@ def encloses(radius, centre_z, height, points, margin=1.0, scale=.994):
 
 # --- the director's Forth (the Dutch village's sky_words, generalised) ----------------------------------------
 
-def sky_forth(word, p, ix, prefix, lights, cells, warm_opacity=.45, thresholds=THRESHOLDS, hour='hr', in_hour='tm',
+def sky_forth(word, p, ix, prefix, lights, cells, warm_opacity=.45, thresholds=THRESHOLDS, sod=None,
               all_layers=False):
     """Forth lines for the sky and lights, in the Dutch village's form: `p` is the level's cell prefix (`cv`), `ix`
-    actor name -> runtime index; `<p>-<hour>` holds the hour and `<p>-<in_hour>` the seconds into it."""
+    actor name -> runtime index. `sod` is Forth that leaves the second of the day the sky shows: by default
+    `<p>-look-sod`, the word of the standard Time of day setting (clock_common/time_of_day.py, `choice_word` and then
+    `seconds_word`, both before these lines). A level without the setting passes its real second of the day."""
     out = [f': {word}',
-           f' {p}-{hour} {p}@ 3600 * {p}-{in_hour} {p}@ + {p}-s {p}!',
+           f' {sod or p + "-look-sod"} {p}-s {p}!',
            f' {p}-s {p}@ {DAWN:.0f} - {FADE:.0f} / {p}-sm 1 {p}-s {p}@ {DUSK:.0f} - {FADE:.0f} / {p}-sm - * {p}-f {p}!',
            f' {p}-f {p}@ 1 {p}-f {p}@ - * 4 * {p}-w {p}!',
            f' {p}-f {p}@ {OPACITY} {ix[prefix + "Day"]} write-actor-mailbox',

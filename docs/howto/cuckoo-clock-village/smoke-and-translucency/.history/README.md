@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/3d2284a83) | Smoke module: Gompa builds and poses its smoke, cloud sea and snow with it; Yule Lads' Cove's face test imports zfight |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/a858281f8) | Village HOWTO: smoke, steam, cloud and translucency sub-HOWTO and its module |
 
 <!--history-meta v1
+3d2284a83	author	Will Norris
+3d2284a83	added	2
+3d2284a83	deleted	0
+3d2284a83	files	1
+3d2284a83	body	Gompa's town.py builds the smoke cards, cloud sea (layers, floor, opaque option) and snow groups with\ncrossed_cards, cloud_sea, cloud_disc and snow_group; timeline.py poses smoke and snow with smoke_pose and\nsnow_drop, which now take an optional frac/sm/sin_rev so the timeline passes clockexpr's and emits the same\nForth. tests/test_iceland_cuckoo_village_faces.py imports zfight.coplanar_overlaps instead of its own copy.\nscripts/clock_dependencies.py tracks translucency.py for monastery_village (task clocks-update failed on the\nunaudited import), with a test.\nProof: WF_ROTATION_TIMER=1 build.sh in the Blender container, in a sparse worktree of HEAD, before and after:\n  monastery_village-standalone.iff  e84f34472920178eeaf2b020b2a00269c9ed9b0b1e06f8240594bbbe0313f71b both (= committed)\nYule Lads' Cove's face test: 4 passed before and after in that clean worktree (it does not read the\nuncommitted Yule Lads' Cove files in the main tree).\n\nCaptures (docs/diagnostics/smoke-module-2026-12-12/):\n- The smoke fade does not reach Gompa's cards: desktop engine, frozen clock, Houses 1 (chimney 0 alone),\n  each frame against Chimney smoke Off: 74 and 68 px changed at median 165/168 with the director's 3051 at\n  0.005 and 0.0, against 300 px at 181 at 0.75. New open TODO item (T2) to put the faded material in slot 0.\n- No flicker seen on cast1 on Gompa's Rock or Lantern Bridge's BackWall pairs: 90 s Journey records at night\n  (J-8b302c10ab6c, J-cd1938c4559c, the installed Clocks pack; device restored by the job's cleanup).\n\nSub-HOWTO, its README, Gompa README (and capture.py's --auto-vram) and TODO updated.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 a858281f8	author	Will Norris
 a858281f8	added	39
 a858281f8	deleted	0

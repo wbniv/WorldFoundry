@@ -44,6 +44,10 @@ EXPECTED = {
         'host start → presented': 0.544},
     'pack-stored-gompa-J-6826abaaf39a': {
         'loading: start → assets=0/N': 0.518, 'loading: start → presented': 2.189, 'host start → presented': 2.284},
+    # a build that reports six stages (since 2026-12-14); its diagnostic's table gives 234 ms and 902 ms
+    'pack-staged-yule-J-e3d10ce6a590': {
+        'loading: start → assets=0/N': 0.008, 'assets=0/N → assets=N/N': 0.226, 'loading: start → presented': 0.902,
+        'host start → presented': 1.247},
 }
 
 
@@ -59,6 +63,8 @@ def test_timeline_counts_and_overlay_rate():
     found = T.timeline((FIX / 'pack-deflated-yule-J-2e6d445b270c.logcat.txt').read_text())
     assert (found['level'], found['assets']) == (18, 7)
     assert found['draw-fps'] == pytest.approx(15.31, abs=0.01)
+    staged = T.timeline((FIX / 'pack-staged-yule-J-e3d10ce6a590.logcat.txt').read_text())
+    assert (staged['level'], staged['assets']) == (18, 10)                  # not the 0 of 1 written before the read
 
 
 def test_timeline_tolerates_missing_markers():
@@ -105,17 +111,19 @@ def level_bytes(base, assets, asset_size):
     return body
 
 
-def bundle(levels, assets=7, asset_size=3000, filler=0):
-    """A GAME bundle: TOC, shell, `filler` bytes of other content, then `levels` identical levels, then UIFT."""
+def game(contents, filler=0):
+    """A GAME bundle of the given levels: TOC, shell, `filler` bytes of other content, the levels, then UIFT."""
     shell = pad(b'shell')
-    offsets, body, pos = [], b'', S + len(shell) + filler
-    for _ in range(levels):
-        lv = level_bytes(pos, assets, asset_size)
-        offsets.append((pos, len(lv)))
-        body += lv
+    entries, pos = [(b'SHEL', S, 5)], S + len(shell) + filler
+    for lv in contents:
+        entries.append((b'L4\0\0', pos, len(lv) - 1))
         pos += len(lv)
-    entries = [(b'SHEL', S, 5)] + [(b'L4\0\0', o, n - 1) for o, n in offsets] + [(b'UIFT', pos, 10)]
-    return toc(entries, 0) + shell + bytes(filler) + body + pad(b'U' * 10)
+    return b''.join([toc(entries + [(b'UIFT', pos, 10)], 0), shell, bytes(filler), *contents, pad(b'U' * 10)])
+
+
+def bundle(levels, assets=7, asset_size=3000, filler=0):
+    """A GAME bundle of `levels` identical made-up levels."""
+    return game([level_bytes(0, assets, asset_size)] * levels, filler)
 
 
 def test_replay_finds_levels():
@@ -163,27 +171,31 @@ def test_sweep_prints_a_row_per_level(tmp_path, capsys):
 # ---------------------------------------------------------------- the copy matches the plan's script
 
 ORIGINAL = ROOT / 'docs/plans/2026-12-02-icelandic-cuckoo-village/load_seek_replay.py'
-CLOCKS = ROOT / 'wflevels/clocks-cd.iff'
 
 
-@pytest.mark.skipif(not (ORIGINAL.exists() and CLOCKS.exists()), reason='needs the plan script and the committed Clocks bundle')
+@pytest.fixture(scope='module')
+def clocks():
+    """The committed clocks in one bundle, in the menu's order. The pack itself, wflevels/clocks-cd.iff, is a local file
+    that a clean checkout does not have (since 2026-12-15), so this packs the levels it is made from."""
+    menu = (ROOT / 'wflevels/clocks-menu.manifest').read_text().splitlines()
+    return game([pad((ROOT / 'wflevels' / line.split()[1]).read_bytes()) for line in menu if line.startswith('level ')])
+
+
 @pytest.mark.parametrize('engine', ['5d2c651b9', 'a2'])
-def test_copy_replays_the_committed_clocks_bundle_like_the_original(engine):
+def test_copy_replays_the_committed_clocks_like_the_original(engine, clocks):
     spec = importlib.util.spec_from_file_location('original_replay', ORIGINAL)
     orig = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(orig)
-    data = CLOCKS.read_bytes()
-    levels = R.level_count(data)
-    assert levels == orig.level_count(data) and len(levels) >= 10
+    levels = R.level_count(clocks)
+    assert levels == orig.level_count(clocks) and len(levels) >= 10
     for lv in levels:
-        assert R.replay(data, lv, engine) == orig.replay(data, lv, engine)
+        assert R.replay(clocks, lv, engine) == orig.replay(clocks, lv, engine)
 
 
-@pytest.mark.skipif(not CLOCKS.exists(), reason='needs the committed Clocks bundle')
-def test_current_reader_never_seeks_back_in_any_clocks_level():
-    data = CLOCKS.read_bytes()
-    for lv in R.level_count(data):
-        assert R.price(data, lv)['precount_rewinds'] == 0
+def test_current_reader_never_seeks_back_in_any_clocks_level(clocks):
+    for lv in R.level_count(clocks):
+        priced = R.price(clocks, lv)
+        assert priced['precount_rewinds'] == 0 and priced['assets'] > 0, lv
 
 
 # ---------------------------------------------------------------- loading art
@@ -246,7 +258,8 @@ def test_host_facts():
     assert 'enum Style { BAR, PRAYER_FLAGS, LAVA_HALO }' in ind
     assert 'return style == null ? Style.BAR : style;' in ind
     prog = (JAVA / 'LoadingProgress.java').read_text()
-    assert 'highest = Math.max(highest' in prog          # the indicator never moves backwards
+    assert 'filled = Math.max(filled, Math.min(.99f,' in prog    # never moves backwards; the last 1 % waits for the first frame
+    assert 'nextStage < stage) return filled;' in prog           # nor does a late report of an earlier stage
 
 
 def test_build_and_engine_facts():
@@ -255,11 +268,12 @@ def test_build_and_engine_facts():
     assert 'val clocksLoadingArt = listOf(' in gradle
     assert 'noCompress += ".iff"' in (ROOT / 'android/app/build.gradle.kts').read_text()
     host = (ROOT / 'android/screensaver/src/main/cpp/dream_host.cc').read_text()
-    for line in ('loading: start level=%d generation=%llu', 'loading: progress generation=%llu assets=%llu/%llu',
+    for line in ('loading: start level=%d generation=%llu', 'loading: progress generation=%llu stage=%d done=%llu total=%llu',
                  'loading: presented generation=%llu', '"start level %d"'):
         assert line in host
     perm = (ROOT / 'wfsource/source/asset/permread.hp').read_text()
     assert 'inline bool ReadPermanentAssets' in perm and 'file.SeekRandom(offset);' in perm
+    assert 'PermanentAssets = 1' in (ROOT / 'wfsource/source/game/loading_events.h').read_text()   # load_timeline's stage=1
     assert '_hasSeeked' not in (ROOT / 'wfsource/source/hal/dfhd.cc').read_text()
     mac = (ROOT / 'wfsource/source/hal/macos/window_macos.mm').read_text()
     assert 'WF_LOADING_TEST_HOLD_MS' in mac and 'holdMs <= 5000' in mac

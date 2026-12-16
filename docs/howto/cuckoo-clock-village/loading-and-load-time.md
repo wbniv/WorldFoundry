@@ -10,7 +10,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 2. **The engine reads a level forward.** The permanent chunk (PERM) is one seek and one read, parsed in memory; disk reads continue from the current position without a seek; nothing reads a bundle piecewise in a loop. A new engine reader keeps to this.
 3. **A village's load cost is its own bytes**, not its place in the roster: about the PERM chunk read once, plus converting and uploading its texture pages, plus its first frame. Measure it on cast1 ([below](#measuring-load-phases-on-cast1)).
 4. **One loading image per village**: 1280 × 720 PNG, about 2&nbsp;MB, made from concept art that matches the built scene, with the title panel over a calm part of the picture. Plain bar unless the plan asks for a styled indicator.
-5. **The indicator is honest**: it counts only the permanent assets, shows "Loading…" without a bar while the total is unknown, never moves backwards, and the overlay stays until the first complete frame is swapped.
+5. **The indicator is honest**: one fill runs across the engine's six loading stages ([measured progress](#the-loading-screen), since 2026‑12‑14), never moves backwards, keeps its last 1 % for the first frame, and the overlay stays until the first complete frame is swapped.
 6. **No timing hold in normal builds.** The capture-only hold exists on macOS and iOS for CI captures, off by default; Android has none.
 
 ## How a launch is spent
@@ -26,7 +26,7 @@ flowchart LR
     G -->|"actors, first frame, swap"| H["presented<br/>(overlay removed)"]
 ```
 
-Each label is a logcat line from the engine thread (`wf_dream`, `__android_log_print`) or stdio forwarded by the host's pump thread (`audio`, `UI_FONT`, `leveldata`), whose timestamps are an upper bound on when the line was written. `loading: start`, `progress … assets=` and `presented` are written by [dream_host.cc](../../../android/screensaver/src/main/cpp/dream_host.cc); `WFLoading: artwork drawn` and `completed indicator drawn; draws=D draw-fps=F` by the loading view.
+Each label is a logcat line from the engine thread (`wf_dream`, `__android_log_print`) or stdio forwarded by the host's pump thread (`audio`, `UI_FONT`, `leveldata`), whose timestamps are an upper bound on when the line was written. `loading: start`, `progress …` and `presented` are written by [dream_host.cc](../../../android/screensaver/src/main/cpp/dream_host.cc); `WFLoading: artwork drawn` and `completed indicator drawn; draws=D draw-fps=F` by the loading view. Since 2026‑12‑14 the progress line reads `stage=S done=D total=T`, and `assets=0/N` and `assets=N/N` here are its stage 1, the permanent assets; [`load_timeline.py`](loading-and-load-time/load_timeline.py) reads both forms.
 
 ### Measured on cast1
 

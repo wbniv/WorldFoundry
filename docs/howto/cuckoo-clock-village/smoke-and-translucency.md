@@ -64,11 +64,11 @@ The [worked example](smoke-and-translucency/example_translucency.py), drawn from
 
 Two shipped forms; pick by the camera's distance and the look:
 
-| | Yule Lads' Cove: puff column | Cloudgate Gompa: crossed cards |
+| | Yule Lads' Cove: crossed cards in a turning wind | Cloudgate Gompa: crossed cards |
 |---|---|---|
 | Mesh | 2 crossed vertical cards 1.6 × 2.2 m, starting at the chimney top ([`crossed_cards`](smoke-and-translucency/translucency.py)) | 2 crossed vertical cards 1.6 × 2.2 m ([`crossed_cards`](smoke-and-translucency/translucency.py)) |
 | Material | 128-pixel smoke texture, `wf_alpha_cutout`, `wf_opacity` **0.45**, lit and double-sided | 128-pixel smoke texture, `wf_alpha_cutout`, `wf_opacity` **0.82**, double-sided |
-| Motion | Every 9 s (phase 0.31 i): rises and drifts from the chimney, grows and fades by mailbox 3051, peaking at 0.45 opacity. | Every 9 s (phase 0.31 i): drifts 1.6 m, rises 2.4 m, scales 0.5 to 1.7, opacity 0.75 × ease-in over the first fifth × ease-out over the last 45 % by mailbox 3051 ([`smoke_pose`](smoke-and-translucency/translucency.py)) |
+| Motion | Every 9 s (phase 0.31 i): as Gompa's, peaking at 0.45 opacity, but the drift follows one wind shared by all chimneys, which turns once in 300 s, and each puff leans downwind ([`smoke_pose`](smoke-and-translucency/translucency.py) with `wind`) | Every 9 s (phase 0.31 i): drifts 1.6 m, rises 2.4 m, scales 0.5 to 1.7, opacity 0.75 × ease-in over the first fifth × ease-out over the last 45 % by mailbox 3051 ([`smoke_pose`](smoke-and-translucency/translucency.py)) |
 | Shown | With its house (the house's cell) | Mornings 05:00 to 10:00 and evenings 16:00 to 22:00, when its house is present and **Chimney smoke** is On ([`smoky`](smoke-and-translucency/translucency.py)) |
 
 **Colour.** Yule's former untextured spheres used (226, 228, 230) at 0.45 after a darker grey nearly vanished at night. The current cards reuse Gompa's smoke texture; review them against both day and night skies.
@@ -81,7 +81,7 @@ No village has built steam. Build it as smoke: the same forms, whiter, faster an
 
 ### 3. Cloud seas and drifting clouds
 
-[`cloud_sea`](smoke-and-translucency/translucency.py) builds the standard: mist discs (20 sides, 75 m) at the cloud top and 2.5 m below, each **0.42** opacity (together about 0.66), over an opaque floor 6 m under the top. The rock runs down through the layers to below the floor, so it fades into the cloud rather than standing on a plate. Gompa keeps the first release's single opaque disc as the **Cloud sea** setting's second choice (Translucent, the default; Opaque).
+[`cloud_sea`](smoke-and-translucency/translucency.py) builds the standard: mist discs (20 sides, 140 m) at the cloud top and 2.5 m below, each **0.42** opacity (together about 0.66), over an opaque floor 6 m under the top. The rock runs down through the layers to below the floor, so it fades into the cloud rather than standing on a plate. The rim must lie outside every view: Gompa's was 75 m until its raised Still view saw past it (2026‑12‑15); pass `radius` for another size. Gompa keeps the first release's single opaque disc as the **Cloud sea** setting's second choice (Translucent, the default; Opaque).
 
 Drifting puffs over the sea (Gompa: 3 actors of 7 flat 12-sided puffs each on the `wf_opacity` 0.82 cloud material) sway 4 m along x and 2 m along y on periods of 150 to 220 s. A summit plume (Gompa: 2 actors of 2 ellipsoids) drifts 7 m and rises 1.2 m over 10 s, opacity 0.8 eased in and out by mailbox 3051, scale 0.6 to 2.0.
 

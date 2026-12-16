@@ -5,18 +5,19 @@ builder (wflevels/clock_common/clock_mesh.py): no Blender.
 
     import sys; sys.path.insert(0, '<repo>/docs/howto/cuckoo-clock-village/smoke-and-translucency')
     import translucency as TR
-    TR.puff_column(t.mesh('Smoke01', chimney_top))                   # three spheres, Yule Lads' Cove
-    TR.crossed_cards(t.mesh('Smoke0', chimney_top))                   # two crossed cards, Cloudgate Gompa
+    TR.crossed_cards(t.mesh('Smoke0', chimney_top))                   # two crossed cards: Gompa, Yule Lads' Cove
+    TR.puff_column(t.mesh('Smoke01', chimney_top))                   # or three spheres
 
-Each builder reproduces a shipped village's output exactly (test_translucency.py proves it): the puff column is Yule
-Lads' Cove's chimney smoke, the crossed cards, the smoke pose, the cloud discs and the snow are Cloudgate Gompa's.
+test_translucency.py proves what reproduces a shipped village exactly: the crossed cards and the smoke pose are
+Cloudgate Gompa's and, with a wind, Yule Lads' Cove's; the cloud discs and the snow are Gompa's. The puff column is
+Yule Lads' Cove's first smoke, replaced by the cards on 2026-12-13.
 Cloudgate Gompa builds and moves its smoke, cloud sea and snow by calling it (2026-12-12).
 """
 from __future__ import annotations
 
 import math
 import random
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 TAU = 2 * math.pi
 
@@ -68,23 +69,28 @@ def crossed_cards(mesh, half_width: float = .8, height: float = 2.2, color: str 
 
 def smoke_pose(t: float, i: int, base: Tuple[float, float, float], period: float = 9.0, phase_step: float = .31,
                drift: float = 1.6, rise: float = 2.4, peak: float = .75, scale0: float = .5,
-               grow: float = 1.2, frac=frac, sm=sm) -> Dict[str, float]:
+               grow: float = 1.2, wind: Optional[float] = None, lean: float = .025, frac=frac, sm=sm,
+               sin_rev=sin_rev, cos_rev=cos_rev) -> Dict[str, float]:
     """Cloudgate Gompa's rising puff: over each `period` seconds it drifts `drift` m along x, rises `rise` m and grows
     from `scale0` to `scale0 + grow`, while its opacity (mailbox 3051) eases in over the first fifth and out over the
     last 45 %. Returns x, y, z, opacity and scale (mailboxes 3040 to 3042).
+    `wind` is the direction the smoke drifts, in revolutions from +x towards +y: the drift turns that way, and the
+    result also has `a` and `b`, the rotations (revolutions) that lean the puff downwind by `lean` for each metre of
+    drift. All chimneys share one wind. Yule Lads' Cove turns it once in 300 s (wind = t / 300), a period that divides
+    the hour, with a peak opacity of 0.45.
     A timeline that writes its director as expressions passes its own `frac` and `sm` (clockexpr's, with t an
-    expression): Gompa's timeline.py does, so the director it emits is the one it emitted before it called this."""
+    expression), and with a wind its `sinr` and `cosr`: Gompa's timeline.py does, without a wind, so the director it
+    emits is the one it emitted before it called this."""
     u = frac(t / period + i * phase_step)
     x, y, z = base
-    return {'x': x + drift * u, 'y': y, 'z': z + rise * u,
+    pose = {'x': x + drift * u, 'y': y, 'z': z + rise * u,
             'opacity': peak * sm(u * 5) * (1 - sm((u - .55) / .45)),
             'scale': scale0 + grow * u}
-
-
-def smoke_sway(t: float, i: int) -> Tuple[float, float]:
-    """Yule Lads' Cove's smoke: the column tilts about its chimney (rotation a and b, revolutions) on 6 s and 4 s
-    periods, phased per house."""
-    return .035 * sin_rev(t / 6.0 + i * .29), .03 * cos_rev(t / 4.0 + i * .13)
+    if wind is not None:
+        along, across = cos_rev(wind), sin_rev(wind)
+        pose.update(x=x + drift * u * along, y=y + drift * u * across,
+                    a=-lean * drift * across, b=lean * drift * along)
+    return pose
 
 
 def smoky(second_of_day: float) -> bool:
@@ -94,23 +100,26 @@ def smoky(second_of_day: float) -> bool:
 
 
 # ---- cloud seas -----------------------------------------------------------------------------------------------------
-def cloud_disc(mesh, z: float, radius: float = 75.0, sides: int = 20, color: str = 'cloud'):
+CLOUD_RADIUS = 140.0     # Gompa's; its 75 m until 2026-12-15 let a raised front view see past the rim
+
+
+def cloud_disc(mesh, z: float, radius: float = CLOUD_RADIUS, sides: int = 20, color: str = 'cloud'):
     """One flat disc of cloud: a mist layer, the opaque floor under them, or (as an option) one opaque sea.
-    Gompa: 20 sides, 75 m, vertices at half-steps."""
+    Gompa: 20 sides, vertices at half-steps. The rim must lie outside every camera's view."""
     mesh.face([(radius * math.cos(TAU * (k + .5) / sides), radius * math.sin(TAU * (k + .5) / sides), z)
                for k in range(sides)], color)
 
 
-def cloud_sea(layers, floor_z: float, make_mesh):
+def cloud_sea(layers, floor_z: float, make_mesh, radius: float = CLOUD_RADIUS):
     """The standard cloud sea: translucent mist discs at the given (z, opacity) over an opaque floor that ends the
     view. `make_mesh(name)` returns a new mesh (a Town's `mesh` with the right visibility cell). Returns the names;
     the layer opacities go on their material. Gompa: two layers at the cloud top and 2.5 m below, 0.42 each; the floor
     6 m under the top."""
     names = []
     for i, (z, _opacity) in enumerate(layers):
-        cloud_disc(make_mesh(f'CloudLayer{i}'), z)
+        cloud_disc(make_mesh(f'CloudLayer{i}'), z, radius)
         names.append(f'CloudLayer{i}')
-    cloud_disc(make_mesh('CloudFloor'), floor_z)
+    cloud_disc(make_mesh('CloudFloor'), floor_z, radius)
     return names + ['CloudFloor']
 
 

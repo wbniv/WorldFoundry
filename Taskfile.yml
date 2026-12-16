@@ -2461,7 +2461,7 @@ tasks:
       - python3 -m pytest tests/test_level_menu.py -v
 
   ci:local:
-    desc: "Local CI: build wf_game and run the renderer-freshness and snowgoons arena tests on origin/2026-new-level (or COMMIT=) in a throwaway sparse clone, in the Linux test container; results in build-docker/local-ci/latest (docs/plans/2026-11-14-local-ci.md)"
+    desc: "Local CI: build wf_game and run the renderer-freshness, snowgoons arena and village HOWTO tests on origin/2026-new-level (or COMMIT=) in a throwaway sparse clone, in the Linux test container; results in build-docker/local-ci/latest (docs/plans/2026-11-14-local-ci.md)"
     cmds:
       - scripts/local-ci.sh {{.COMMIT}}
 

@@ -1,6 +1,6 @@
 # Day, night and the sky
 
-A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md). It is the standard for the day-night cycle and the skydome: the daylight and warmth recipe, the shared sky builder, lights and window lights that follow the clock, prelit materials at night, a painted dusk, and a preview override. Its attached resources are in [`day-night-and-sky/`](day-night-and-sky/) ([README](day-night-and-sky/README.md)); a plan copies or imports them rather than linking to older plans.
+A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md). It is the standard for the day-night cycle and the skydome: the daylight and warmth recipe, the shared sky builder, lights and window lights that follow the clock, prelit materials at night, a painted dusk, and the Time of day setting. Its attached resources are in [`day-night-and-sky/`](day-night-and-sky/) ([README](day-night-and-sky/README.md)); a plan copies or imports them rather than linking to older plans.
 
 **Use it when** building any village: day, dusk, night and dawn and a skydome are HOWTO standards.
 
@@ -9,7 +9,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 1. **Day, dusk, night and dawn on local time:** daylight rises over 05:30 to 06:30 and falls over 17:30 to 18:30. These are authored clock times, not the place's real sunrise and sunset; a plan says so.
 2. **One envelope drives everything:** sky, lights, windows, lamps, any daylight-gated life. It is a pure function of the local second of the day ([`daylight`](day-night-and-sky/day_night.py)), so a start mid-dusk, a jump either way, midnight and a resume are right at once.
 3. **A skydome that says where the village is,** built by the shared sky builder from one daylight panorama: no other buildings or villages, no mirroring or seams, no black gaps, never competing with the dial, surrounding every camera position inside the far clip without touching the village.
-4. **Draw only the domes a moment needs:** the night dome alone at night, the day dome alone by day, all three only while dawn or dusk crossfades them ([`sky`](day-night-and-sky/day_night.py)).
+4. **Draw only the domes a moment needs:** the night dome alone at night, the day dome alone by day, all three only while dawn or dusk crossfades them ([`sky`](day-night-and-sky/day_night.py)). A level with a second set of domes (Yule Lads' Cove's **Sky detail**: the original 64 × 24 domes, or the default 16 × 8 ones on their own three cells) or a **Sky** On/Off setting draws only the chosen set: call `sky` once for each set, with `drawn`.
 5. **Lights follow the clock** through the light actors' colour mailboxes; **windows, lamps, flames and the dial face are prelit** so they keep their colour at night.
 6. **Windows come on with a fixed stagger,** never random and never per frame, and follow the Houses count and the Window lights setting.
 7. **The dial and the performers stay readable at night.**
@@ -78,7 +78,7 @@ flowchart LR
 3. **Size the dome** to stay inside the far clip and nearer than the fog's start distance. It follows the camera, so it no longer has to enclose the camera route (before 2026‑12‑16 it did, and [`encloses`](day-night-and-sky/day_night.py) checked it).
 4. **Call the builder** with three free visibility cells.
 5. **Make room for the textures:** the three layers are 1024 × 256, 1024 × 256 and 512 × 256. The Dutch village's `textile.flags` gives a 2048 × 1024 page and a 1024 × 1024 permanent page, and its desktop capture passes `--vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 --vram-perm-width=1024 --vram-perm-height=1024`; the HOWTO asks for a 48 MB `ROOM` in the standalone wrapper. Count the pages in the budget.
-6. **Drive it from the director** ([the recipe](#the-recipe)); [`sky_forth`](day-night-and-sky/day_night.py) generates the Dutch village's Forth, which a test pins to that level's output.
+6. **Drive it from the director** ([the recipe](#the-recipe)); [`sky_forth`](day-night-and-sky/day_night.py) generates the Dutch village's Forth, which a test pins to that level's output. It reads the second of the day from `<p>-look-sod`, the word of the standard [Time of day](#settings) setting, so put `choice_word` and `seconds_word` from [time_of_day.py](../../../wflevels/clock_common/time_of_day.py) before it. The windows and lamps read the same word; the hands and the show never do.
 7. **Check the real engine** at 06:00, 12:00, 18:00 and 23:00, and along the whole camera route at each.
 
 ### A painted dusk
@@ -102,9 +102,9 @@ The builder always fades the bottom 40 rows of each layer (in Blender's bottom-u
 | Setting | Type | Default | What it does | Status |
 |---|---|---|---|---|
 | **Window lights** | live checkbox | On | Hides lit windows, lamps and flame glow; the sky and lights still change | Standard |
-| **Time of day** | live radio | follow the clock | A preview override of the light only, never the hands or the show: Marigold Plaza plans Local clock / Dawn / Day / Dusk / Night; the Advent level ships Dusk / Follow the clock / Day / Night, with Dusk at daylight 0.5 ([`override_daylight`](day-night-and-sky/day_night.py)) | Optional; the one departure from T1, said in the plan |
+| **Time of day** | live radio | Local | Local / Dawn / Day / Dusk / Night. Changes the look only, never the hands or the show: the sky, the lights, the windows and the lamps show 06:15, 12:00, 18:06 or 23:00 instead of the real time ([time_of_day.py](../../../wflevels/clock_common/time_of_day.py), `choice_word` and `seconds_word`) | [Standard for clocks](../../level-building.md#standard-level-settings) since 2026‑12‑15; the one departure from T1 |
 
-With the shared recipe, a Dawn and a Dusk option give the same picture ([above](#the-recipe)).
+The setting's Dawn and Dusk are not the midpoints of the two fades, which are the same picture ([above](#the-recipe)): 06:15 is pale with most windows dark, 18:06 is deeper with most windows lit. Two levels are older than the standard: Yule Lads' Cove shows 06:00 and 18:00, so its Dawn and Dusk have the same sky and light, and the Advent level offers Dusk / Follow the clock / Day / Night.
 
 ## Verification
 

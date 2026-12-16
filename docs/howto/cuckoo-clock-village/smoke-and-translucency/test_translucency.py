@@ -102,15 +102,25 @@ def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_uses_crossed_cards()
 
 def test_yule_lads_cove_smoke_rises_and_fades_from_the_chimney():
     L, tl = level_modules.load('iceland_cuckoo_village', 'layout', 'timeline')
-    w = tl.frame(10, 8, 21.5)[0]
-    t = 8 * 60 + 21.5
-    for i in L.SMOKES:
-        pose = TR.smoke_pose(t, i, L.chimney(i), peak=L.SMOKE_OPACITY)
-        for axis in ('x', 'y', 'z'):
-            assert w[f'Smoke{i + 1:02}', axis] == pytest.approx(pose[axis], abs=1e-9)
-        assert w[f'Smoke{i + 1:02}', 3051] == pytest.approx(pose['opacity'], abs=1e-9)
-        for axis in (3040, 3041, 3042):
-            assert w[f'Smoke{i + 1:02}', axis] == pytest.approx(pose['scale'], abs=1e-9)
+    for minute, second, changing in ((8, 21.5, 1), (0, 0.0, 1), (33, 47.25, 1), (59, 59.0, 1), (8, 21.5, 0)):
+        w = tl.frame(10, minute, second, wind=changing)[0]
+        t = minute * 60 + second
+        for i in L.SMOKES:
+            # the cove's shared wind turns once in 300 s; with Changing wind off it holds its direction
+            pose = TR.smoke_pose(t, i, L.chimney(i), peak=L.SMOKE_OPACITY, wind=changing * t / 300)
+            for axis in ('x', 'y', 'z', 'a', 'b'):
+                assert w[f'Smoke{i + 1:02}', axis] == pytest.approx(pose[axis], abs=1e-9), (minute, second, i, axis)
+            assert w[f'Smoke{i + 1:02}', 3051] == pytest.approx(pose['opacity'], abs=1e-9)
+            for axis in (3040, 3041, 3042):
+                assert w[f'Smoke{i + 1:02}', axis] == pytest.approx(pose['scale'], abs=1e-9)
+
+
+def test_a_wind_turns_the_drift_and_leans_the_puff_downwind():
+    still = TR.smoke_pose(4.0, 0, (1, 2, 3))
+    east, north = (TR.smoke_pose(4.0, 0, (1, 2, 3), wind=w) for w in (0.0, .25))
+    assert set(still) == {'x', 'y', 'z', 'opacity', 'scale'} and {k: east[k] for k in still} == pytest.approx(still)
+    assert (north['x'], north['y']) == pytest.approx((1, 2 + still['x'] - 1))
+    assert (east['a'], east['b']) == pytest.approx((0, .04)) and (north['a'], north['b']) == pytest.approx((-.04, 0))
 
 
 def test_gompa_smoke_cards_cloud_sea_and_snow():
@@ -124,12 +134,12 @@ def test_gompa_smoke_cards_cloud_sea_and_snow():
         TR.crossed_cards(mine)
         _same(t.models[f'Smoke{i}'][0], mine)
     made = {}
-    names = TR.cloud_sea(L.CLOUD_LAYERS, L.CLOUD_FLOOR, lambda n: made.setdefault(n, Mesh(n)))
-    assert names == ['CloudLayer0', 'CloudLayer1', 'CloudFloor']
+    names = TR.cloud_sea(L.CLOUD_LAYERS, L.CLOUD_FLOOR, lambda n: made.setdefault(n, Mesh(n)), L.CLOUD_RADIUS)
+    assert names == ['CloudLayer0', 'CloudLayer1', 'CloudFloor'] and L.CLOUD_RADIUS == TR.CLOUD_RADIUS
     for n in names:
         _same(t.models[n][0], made[n])
     sea = Mesh('CloudSea')
-    TR.cloud_disc(sea, L.CLOUD_Z)
+    TR.cloud_disc(sea, L.CLOUD_Z, L.CLOUD_RADIUS)
     _same(t.models['CloudSea'][0], sea)
     assert all(0 < op < 1 for _, op in L.CLOUD_LAYERS) and L.CLOUD_FLOOR < min(z for z, _ in L.CLOUD_LAYERS)
     rng = random.Random(41)

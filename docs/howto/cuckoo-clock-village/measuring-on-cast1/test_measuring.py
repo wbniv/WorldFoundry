@@ -80,7 +80,8 @@ def test_aba_effect_against_drift():
 # ---------------------------------------------------------------- presented
 
 FLOWERS = ROOT / 'docs/diagnostics/cuckoo-village-flowers-2026-11-22/report.json'
-PROFILE_RUN = ROOT / 'docs/diagnostics/advent-atlas24-no-surfaces-profile-2026-12-02'
+# One coordinator profile job on cast1, 2026-12-02: its run folder's summary, present times and meminfo
+PROFILE_RUN = FIX / 'advent-atlas24-profile'
 
 
 def test_flowers_verdict_reproduced():

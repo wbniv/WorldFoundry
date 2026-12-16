@@ -13,8 +13,10 @@ Markers, in order (the first match after the previous marker; a missing one is l
   UI_FONT         wf_dream: UI_FONT WxH atlas      (stdio, forwarded: an upper bound)
   loading: start  wf_dream: loading: start level=N generation=G
   leveldata       wf_dream: Level::Level: leveldata=   (stdio, forwarded: an upper bound)
-  assets=0/N      first  wf_dream: loading: progress ... assets=0/N  with N > 0
-  assets=N/N      first  ... assets=N/N  after it
+  assets=0/N      wf_dream: loading: progress ... stage=1 done=0 total=N: the permanent assets, stage 1 of six since
+                  2026-12-14. The engine writes 0 of 1 before it reads them and 0 of N once it has: the last one counts.
+                  Older builds: the first  ... assets=0/N  with N > 0
+  assets=N/N      first  ... stage=1 done=N total=N  (older: assets=N/N)  after it
   presented       wf_dream: loading: presented generation=G
 
 and, from the loading view (GompaLoadingView): `WFLoading: artwork drawn` (first draw of the
@@ -39,10 +41,11 @@ MARKERS = [  # (name, tag, regex on the message)
     ('UI_FONT', 'wf_dream', re.compile(r'^UI_FONT \d+x\d+ atlas')),
     ('loading: start', 'wf_dream', re.compile(r'^loading: start level=(\d+) generation=(\d+)')),
     ('leveldata', 'wf_dream', re.compile(r'^Level::Level: leveldata=')),
-    ('assets=0/N', 'wf_dream', re.compile(r'^loading: progress generation=\d+ assets=0/([1-9]\d*)$')),
+    ('assets=0/N', 'wf_dream', re.compile(r'^loading: progress generation=\d+ (?:assets=0/([1-9]\d*)|stage=1 done=0 total=([1-9]\d*))$')),
     ('assets=N/N', 'wf_dream', None),  # filled in from the total found at assets=0/N
     ('presented', 'wf_dream', re.compile(r'^loading: presented generation=\d+')),
 ]
+ZERO = dict((name, rx) for name, _, rx in MARKERS)['assets=0/N']
 ARTWORK = re.compile(r'^artwork drawn uptime-ms=(\d+)')
 COMPLETED = re.compile(r'^completed indicator drawn; draws=(\d+) draw-fps=([\d.]+)')
 
@@ -70,7 +73,7 @@ def stamp(text):
 
 def timeline(text):
     """{marker: seconds} for the first launch in a logcat, plus 'assets', 'level', 'draw-fps'."""
-    found, i, total = {}, 0, None
+    found, i = {}, 0
     for raw in text.splitlines():
         m = LINE.match(raw)
         if not m:
@@ -85,11 +88,16 @@ def timeline(text):
             continue
         if tag != 'wf_dream' or 'presented' in found:
             continue
+        again = ZERO.match(msg)
+        if again and again.group(2) and found.get('assets=0/N') and 'assets=N/N' not in found:
+            found['assets=0/N'], found['assets'] = when, int(again.group(2))   # 0 of 1 was before the read
+            continue
         # A marker may be absent in an older build; look for any later one, in order.
         for j in range(i, len(MARKERS)):
             name, _, rx = MARKERS[j]
             if name == 'assets=N/N':
-                if total is None or msg != f'loading: progress generation={found.get("generation")} assets={total}/{total}':
+                n, head = found.get('assets'), f'loading: progress generation={found.get("generation")} '
+                if n is None or msg not in (f'{head}assets={n}/{n}', f'{head}stage=1 done={n} total={n}'):
                     continue
                 hit = True
             else:
@@ -98,8 +106,7 @@ def timeline(text):
                 if hit and name == 'loading: start':
                     found['level'], found['generation'] = int(mm.group(1)), mm.group(2)
                 if hit and name == 'assets=0/N':
-                    total = int(mm.group(1))
-                    found['assets'] = total
+                    found['assets'] = int(mm.group(1) or mm.group(2))
                 if hit and name == 'host start' and 'level' not in found:
                     found['level'] = int(mm.group(1))
             if hit:
