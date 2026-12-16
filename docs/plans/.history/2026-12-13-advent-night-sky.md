@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/6d502ebb2) | Advent 24 Buildings: each star twinkles on its own, five star settings, real smoke |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/dd704cfc5) | Advent night sky: 30 fps on cast1 with every sky feature on or off |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/04d119d71) | Advent 24 Buildings: a night sky that can be seen, with a proven moon phase |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+6d502ebb2	author	Will Norris
+6d502ebb2	added	71
+6d502ebb2	deleted	0
+6d502ebb2	files	1
+6d502ebb2	body	Will: "the stars don't twinkle" and "the smoke is stuck".\n\n- Every star is its own actor with its own period and phase; they share six\n  small meshes. Up to 240 of them; the first 80 stand where they stood.\n- New live settings: Star count, Star size, Twinkle strength, Twinkle speed,\n  Twinkle style (Breathe or Sparkle).\n- The twinkle's defaults are stronger and quicker: down by 80% (was 32%), in\n  about 3 s (was 5 s).\n- Chimney smoke is five see-through puffs a chimney that rise, grow, drift and\n  fade, not one rigid clump that slid up and jumped back.\n- Door 18's chimney was buried under its gable; it clears the roof now.\n- advent-sky-fps.py --set stars measures the new settings on a Chromecast.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 dd704cfc5	author	Will Norris
 dd704cfc5	added	3
 dd704cfc5	deleted	3

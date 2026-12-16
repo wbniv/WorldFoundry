@@ -2,7 +2,7 @@
 
 **Status:** built, 2026‑12‑16; the Chromecast measurements are open. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
 
-**State, 2026‑12‑16: built and checked on the desktop; the Chromecast measurements are open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 114 triangles (it was 40 158), and both normal levels are rebuilt. Not done: the FPS of each feature on cast1, and Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
+**State, 2026‑12‑16: built, checked on the desktop and measured on cast1 (30 fps in every setup); Will’s look on the TV is open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 882 triangles (it was 40 158), and both normal levels are rebuilt. Each star is its own actor since then, with five settings, and the chimney smoke was rebuilt ([stars](#one-actor-for-each-star-and-five-star-settings-2026-12-16), [smoke](#chimney-smoke-2026-12-16)). Not done: Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
 
 [night_sky.py](../../wflevels/advent_24_buildings/night_sky.py) places the moon, the halo and the stars; [moon_phase.py](../../wflevels/clock_common/moon_phase.py) is the Python reference and [moon_forth.py](../../wflevels/clock_common/moon_forth.py) schedules the lunar calculation; `sky_words` in [forth.py](../../wflevels/advent_24_buildings/forth.py) drives the settings and the opacities.
 
@@ -165,7 +165,21 @@ The level has 35 882 triangles (it had 35 114; the cap is 38 000).
 
 4. cast1: frame rate at Night with 80 stars, 240 stars, 240 large stars, Sparkle, no stars, and snow with the moving camera (`scripts/advent-sky-fps.py --set stars`), against the build with four groups (30.0 fps).
 
-   Not run yet.
+   Job J‑697cafb1ec77, `advent-6d502ebb2.apk` (installed SHA-256 `23226f99a878…`, read back from the device), 30 s a window, every key edge accepted:
+
+   ```
+   $ python3 scripts/advent-sky-fps.py --set stars analyse EVIDENCE
+   on=30.0 240 stars=30.0 on=30.0 240 large stars=30.0 on=29.9 Sparkle=30.0 on=30.0 No stars=30.0 on=30.0 Snow and moving camera=30.0 on=30.0
+   240 stars: +0.00 ms a frame (median of 1: +0.00)
+   240 large stars: +0.07 ms a frame (median of 1: +0.07)
+   Sparkle: +0.08 ms a frame (median of 1: +0.08)
+   No stars: +0.00 ms a frame (median of 1: +0.00)
+   Snow and moving camera: -0.00 ms a frame (median of 1: -0.00)
+   ```
+
+   The [pictures from the device](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/cast1.png) show that each setting took effect. This is one launch. The level runs at 30 fps with no stars too, so the run shows that the stars fit, not how much room is left.
+
+   **PASS**
 
 ## Lunar-phase math
 
@@ -442,7 +456,7 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 - [x] **Regression guard.** GAME OVER from 21 December: `test_advent_settings.py` keeps the level off the HUD's mailboxes. The door that opened after Level Settings: `test_advent_settings_hold.py`, 5 failed before the fix and 9 passed after it.
 - [x] **Baseline failures.** None.
 - [x] **Generated files fresh.** Both levels were rebuilt by the two commands of their `build.sh`. `task advent-update` was not run, because its Rust build did not fit on the disk.
-- [ ] **Real target.** Not run on a Chromecast.
+- [x] **Real target.** cast1, 2026‑12‑16: two runs, the sky settings with four star groups and the star settings with an actor a star; 30 fps in every window.
 - [x] **Before and after evidence.** The [first captures](../diagnostics/2026-12-13-advent-night-sky/README.md) and those of this date beside them.
 - [x] n/a — **Shared state restored.** No device and no shared setting was touched.
 - [x] **Docs.** This plan, the evidence README and the level README.
@@ -452,7 +466,7 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 
 **Not verified:**
 
-- FPS on cast1 with snow and the moving camera, and more than one launch. An earlier review build ran there at 30 to 32 FPS.
+- FPS on cast1 over more than one launch of the same build, and how much room is left above 30 fps.
 - How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.
 - The twinkle in motion by eye. Its steps and its steadiness were measured from frames.
 - Detail LOD and the mip maps, which this work did not touch.
