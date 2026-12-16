@@ -131,6 +131,14 @@ def test_aquarium_title_art_decodes(tank):
     assert decode_png((ROOT / aquarium_art()[tank]).read_bytes()) == (1280, 720)
 
 
+def test_title_hold_times():
+    res = ROOT / "android/screensaver/src"
+    def hold(flavor):
+        text = (res / flavor / "res/values/loading.xml").read_text()
+        return int(re.search(r'name="loading_title_min_ms">(\d+)<', text).group(1))
+    assert (hold("aquarium"), hold("clocks"), hold("main")) == (2000, 2000, 0)
+
+
 def test_indicator_styles_are_keyed_by_level():
     # Yule Lads' Cove draws the lava crack with a halo, Gompa keeps its flags, every other level the bar.
     styles = indicator_styles()

@@ -26,9 +26,9 @@ public final class LoadingProgressTest {
         progress.complete();
         equal(progress.filled(), 1);
         equal(LoadingProgress.holdMillis(0, 100, 200), 0);
-        equal(LoadingProgress.holdMillis(3000, 0, 200), 3000);
-        equal(LoadingProgress.holdMillis(3000, 1000, 1200), 2800);
-        equal(LoadingProgress.holdMillis(3000, 1000, 9000), 0);
+        equal(LoadingProgress.holdMillis(2000, 0, 200), 2000);
+        equal(LoadingProgress.holdMillis(2000, 1000, 1200), 1800);
+        equal(LoadingProgress.holdMillis(2000, 1000, 9000), 0);
         System.out.println("LoadingProgress: staged checks passed");
     }
 }

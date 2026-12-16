@@ -23,23 +23,25 @@ sequenceDiagram
   E->>T: loading started
   T->>V: artwork, tank name, bar
   E->>T: first frame presented (about 0.23 s)
-  T->>V: "Ready", stay until 3 s after the first draw
+  T->>V: "Ready", stay until 2 s after the first draw
   Note over T,V: any key press removes it at once
   T->>V: remove
 ```
 
 - The art is concept art, not engine captures. [`make_art.py`](2026-12-17-aquarium-title-concept-art/make_art.py) makes 11 paintings from [one prompt each](2026-12-17-aquarium-title-concept-art/prompts/); the realistic Gulf of Thailand reef is a crop of the reef poster's painting. Sources and checksums: [PROVENANCE.md](2026-12-17-aquarium-title-concept-art/PROVENANCE.md).
-- The minimum time is the `loading_title_min_ms` resource: 3000 for the Aquarium, 0 elsewhere, so the clocks do not change. The level runs underneath while the title is up.
+- The minimum time is the `loading_title_min_ms` resource: 2000 for the Aquarium and WF Clocks, 0 elsewhere. It was 3000 for the Aquarium alone in the first version; Will, 2026‑12‑17: "adjust to 2 seconds instead of 3, apply same to clock levels". The level runs underneath while the title is up.
 - The About sheets keep their pictures.
 
 ## Verification
 
 1. `tests/test_loading_art.py` and `task test-screensaver-loading-state` pass.
 2. The APK check reports the 12 pictures packaged byte for byte.
-3. On cast1: a tank's title screen shows its painting and name, stays about 3&nbsp;s, and gives way to the tank.
+3. On cast1: a tank's title screen shows its painting and name, stays about 2&nbsp;s, and gives way to the tank.
 4. On cast1: a key press during the title screen removes it.
 
 ### Results, 2026‑12‑17
+
+Steps 3 and 4 below ran on the first version, with the 3&nbsp;s hold; the 2&nbsp;s results are under [2&nbsp;s hold and the clocks](#2s-hold-and-the-clocks).
 
 **1. PASS**
 
@@ -61,7 +63,7 @@ verified aquarium APK bundle, roster and loading art (15 entries), level bundles
 
 The Clocks package, which shares the changed Java, also compiles (`:screensaver:compileClocksReleaseJavaWithJavac`, exit 0).
 
-**3. PASS** for Clownfish (J‑846cd02b11a4, APK `e166f4b29ba7…`, installed SHA-256 the same). The capture 1&nbsp;s after OK shows the painting, "Clownfish" and "Ready"; the capture at 7&nbsp;s shows the tank. The 3&nbsp;s length itself was not timed on the device; its arithmetic is in `LoadingProgressTest`.
+**3. PASS** for Clownfish (J‑846cd02b11a4, APK `e166f4b29ba7…`, installed SHA-256 the same). The capture 1&nbsp;s after OK shows the painting, "Clownfish" and "Ready"; the capture at 7&nbsp;s shows the tank. The length of the hold was not timed on the device; its arithmetic is in `LoadingProgressTest`.
 
 **4. PASS** for Blue Shrimp, same job: a key 1&nbsp;s after OK, and the capture 0.5&nbsp;s later already shows the tank.
 
@@ -85,3 +87,34 @@ The APK grew from 90,864,873 to 107,415,424 bytes.
 - [x] **Cleanup.** No worktree was made.
 
 **Not verified:** the other 10 tanks on a device; the screensaver (Dream), where the same minimum applies; phone and tablet (both disconnected, not installed).
+
+## 2 s hold and the clocks
+
+Steps 1 to 3 again, 2026‑12‑17. The APKs were built from the remote branch head (`9a66dd44d`), which carries the new mesh mattes, with the bundle files of the two apps already installed on cast1.
+
+```text
+$ scripts/in-linux-container.sh python3 -m pytest -q tests/test_loading_art.py
+39 passed in 8.00s
+$ task test-screensaver-loading-state
+LoadingGeneration: 18 checks passed
+LoadingProgress: staged checks passed
+LoadingIndicator: 19 checks passed
+$ python3 scripts/check-screensaver-apk-assets.py aquarium <aquarium apk>
+verified aquarium APK bundle, roster and loading art (15 entries), level bundles stored
+$ python3 scripts/check-screensaver-apk-assets.py clocks <clocks apk>
+verified clocks APK bundle, roster and loading art (21 entries), level bundles stored
+```
+
+**PASS** on cast1. Each app's first level: the title is up 1&nbsp;s after OK and the level is on screen 4&nbsp;s after it. The exact 2&nbsp;s was not timed on the device.
+
+| App | APK SHA‑256 | Install | Check |
+|---|---|---|---|
+| Aquarium | `944b99a39fd0…` | J‑be98252aff06: `launcher-unverified`, installed hash matches | J‑6a339db1d0ef |
+| WF Clocks | `55a1e82e8fad…` | J‑27761093da3d | J‑bf8f50308ee6 |
+
+<img src="2026-12-17-aquarium-title-concept-art/cast1-2s.png" width="900">
+
+Minute Machine's and Tide Harbour's title art are engine captures, not concept art; they were not changed.
+
+**Not verified:** the other clocks and tanks on a device; the screensavers; the home-screen tile check for this Aquarium install; phone, tablet and cast2 (not installed).
+

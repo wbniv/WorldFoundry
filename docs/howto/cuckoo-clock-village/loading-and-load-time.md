@@ -112,6 +112,8 @@ sequenceDiagram
 
 The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Cove's art (that level ships the Night halo instead; this is what a level without a style gets).
 
+**How long it stays** (Will, 2026‑12‑17). At least 2&nbsp;s from its first draw, however fast the level loads; any key dismisses it once the level has loaded. The level runs underneath meanwhile. This is `loading_title_min_ms` in `android/screensaver/src/clocks/res/values/loading.xml`, the same in the Aquarium ([Loading screens](../combine-levels-chooser-and-screensaver-launch.md#loading-screens)). So judge a village's loading art as a picture the viewer has 2&nbsp;s to look at. A measured load time is still the engine's `loading: presented`, not the moment the title leaves.
+
 **What the Android view draws** ([GompaLoadingView.java](../../../android/screensaver/src/main/java/org/worldfoundry/screensaver/GompaLoadingView.java), read from the source):
 
 - the art from `loading/<level-id>.png` (Gompa: `gompa-loading.png`), decoded as RGB_565 and fitted to the screen on a dark backdrop; a level without art gets the same panel on the backdrop;
@@ -134,7 +136,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 
 **Measured progress, updated 2026-12-14.** The engine now emits ordered, generation-scoped stages for level data, permanent assets, actor construction, finalization, prewarm and first-frame work. The Android view keeps one monotonic fill across those stages, with 100% reserved for the first successful swap. Stage weights are initial work-proportion estimates from the [Yule Lads’ Cove traces](../../diagnostics/clocks-loading-progress-2026-12-14/README.md); the label identifies the actual stage, and the view does not print a whole-level percentage. The previous `assets=0/0` reset and unfilled “Preparing scene…” state are gone. A styled indicator is optional: choose it in `LoadingIndicator.STYLES`, keep ambient motion independent of fill, and check legibility on a TV.
 
-**The capture-only hold.** `WF_LOADING_TEST_HOLD_MS` (1 to 5000&nbsp;ms) keeps the loading overlay up after it is shown, for a CI screenshot; it exists only in the macOS and iOS hosts ([window_macos.mm](../../../wfsource/source/hal/macos/window_macos.mm), [native_app_entry.mm](../../../wfsource/source/hal/ios/native_app_entry.mm)) and in [codemagic.yaml](../../../codemagic.yaml)'s capture steps. Android has none, so on cast1 a lit indicator lasts too short for the capture tool and only mocks show it. A TODO keeps the Android hold parked until a load is long enough to need it.
+**The capture-only hold.** `WF_LOADING_TEST_HOLD_MS` (1 to 5000&nbsp;ms) keeps the loading overlay up after it is shown, for a CI screenshot; it exists only in the macOS and iOS hosts ([window_macos.mm](../../../wfsource/source/hal/macos/window_macos.mm), [native_app_entry.mm](../../../wfsource/source/hal/ios/native_app_entry.mm)) and in [codemagic.yaml](../../../codemagic.yaml)'s capture steps. Android has no such switch and needs none for a picture of the finished title: the 2&nbsp;s minimum above gives a capture 1&nbsp;s after OK the art, the title, a full indicator and “Ready”. A part-filled indicator still lasts too short to capture, and only mocks show it.
 
 ## Verification
 
@@ -157,7 +159,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 
 - The stored read rate: one chunk's measurement, not a device figure.
 - Texture conversion and upload of large pages: seconds for a big page; not yet broken down per page or format.
-- No Android capture-only hold (parked until a load is long enough to need it).
+- No Android capture of a part-filled indicator (the 2&nbsp;s minimum shows only the finished one).
 - The Pixel and the tablet: launches not timed (the tablet's `screensaver-show` keeps no logcat).
 - The macOS and iOS hosts have no `WF_LOADING_ASSETS_DIR` entry for Yule Lads' Cove yet.
 - Every flavor other than Clocks needs a rebuilt native library to get the current reader; until it is rebuilt, its old reader's rewinds cost one sector each on a stored APK, and the next Gradle build of each flavor stores its bundles by the build setting.
