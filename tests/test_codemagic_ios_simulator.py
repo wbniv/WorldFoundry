@@ -111,9 +111,15 @@ case "$1" in
       [ -z "${STUB_CRASH:-}" ] || { : > "${a#--stdout=}"; mkdir -p "$HOME/Library/Logs/DiagnosticReports"; sleep 0
         echo '{"crash": 1}' > "$HOME/Library/Logs/DiagnosticReports/wf_game-stub.ips"; continue; }
       printf 'loading-ui: shown generation=1 art=yes\nloading-trace: presented generation=1\nloading-ui: removed generation=1\nengine stdout\nFPS CHECK PASS backend=metal raw=0 script=0 generation=1\nFPS CHECK PASS backend=metal raw=59.9 script=59.9 generation=1\n' > "${a#--stdout=}"
-      echo "${a#--stdout=}" > "$STUB_CALLS.stdout";; esac; done
+      echo "${a#--stdout=}" > "$STUB_CALLS.stdout"
+      if [ -n "${STUB_LATE:-}" ]; then   # no frame until the step has slept this long
+        echo 'loading-ui: shown generation=1 art=yes' > "${a#--stdout=}"
+        echo "$STUB_LATE" > "$STUB_CALLS.late"; echo 1 > "$STUB_CALLS.generation"
+      fi;; esac; done
     if [ "${3:-}" = org.worldfoundry.wf-game ] && [ "${2:-}" != --terminate-running-process ] && [ -s "$STUB_CALLS.stdout" ]; then
+      if [ -f "$STUB_CALLS.late" ]; then echo 2 > "$STUB_CALLS.generation"; else
       printf 'FPS CHECK PASS backend=metal raw=0 script=0 generation=2\nFPS CHECK PASS backend=metal raw=60 script=60 generation=2\n' >> "$(cat "$STUB_CALLS.stdout")"
+      fi
     fi
     [ -n "${STUB_LAUNCH_FAIL:-}" ] && exit 1
     [ -n "${STUB_CRASH:-}" ] && STUB_PID=999999999
@@ -123,6 +129,17 @@ case "$1" in
   spawn) echo "wf_game: engine thread spawned" ;;
   *) : ;;
 esac
+'''
+# Takes no time, but counts down STUB_LATE and then writes the slow app's first frames.
+SLEEP = r'''#!/usr/bin/env bash
+set -euo pipefail
+[ -f "$STUB_CALLS.late" ] || exit 0
+left=$(( $(cat "$STUB_CALLS.late") - $1 ))
+echo "$left" > "$STUB_CALLS.late"
+[ "$left" -le 0 ] || exit 0
+g=$(cat "$STUB_CALLS.generation")
+printf 'loading-trace: presented generation=1\nloading-ui: removed generation=1\nFPS CHECK PASS backend=metal raw=0.000000 script=0.000000 generation=%s\nFPS CHECK PASS backend=metal raw=3.357149 script=3.357149 generation=%s\n' "$g" "$g" >> "$(cat "$STUB_CALLS.stdout")"
+rm "$STUB_CALLS.late"
 '''
 SIPS = r'''#!/usr/bin/env bash
 set -euo pipefail
@@ -141,7 +158,7 @@ def _exe(path, body):
 
 
 def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, crash=False, app=True, devices=None,
-         blank_fn=lambda x, y: (0, 0, 0), aquarium=False):
+         blank_fn=lambda x, y: (0, 0, 0), aquarium=False, late=0):
     build = tmp_path / 'build'
     stubs = tmp_path / 'stubs'
     build.mkdir()
@@ -160,14 +177,14 @@ def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, crash=False,
     _exe(stubs / 'xcrun', XCRUN)
     _exe(stubs / 'sips', SIPS)
     _exe(stubs / 'plutil', '#!/bin/sh\necho "CFBundleIdentifier => org.worldfoundry.wf-game"\n')
-    _exe(stubs / 'sleep', '#!/bin/sh\nexit 0\n')
+    _exe(stubs / 'sleep', SLEEP)
     env = dict(os.environ,
                PATH=f"{stubs}:{os.environ['PATH']}", HOME=str(tmp_path),
                CM_BUILD_DIR=str(build), STUB_CALLS=str(tmp_path / 'calls'),
                STUB_DEVICES=str(tmp_path / 'devices.json'), STUB_PID=str(os.getpid()),
                STUB_SHOT=str(tmp_path / 'shot.png'), STUB_BLANK=str(tmp_path / 'blank.png'),
                STUB_BLANK_UDID=blank_udid, STUB_LAUNCH_FAIL='1' if launch_fail else '',
-               STUB_CRASH='1' if crash else '')
+               STUB_CRASH='1' if crash else '', STUB_LATE=str(late or ''))
     r = subprocess.run(['bash', '-c', _script(wf, RUN_STEP)], env=env, cwd=build,
                        text=True, capture_output=True, timeout=120)
     calls = (tmp_path / 'calls').read_text() if (tmp_path / 'calls').exists() else ''
@@ -224,7 +241,7 @@ def test_alive_window_outlasts_coreaudio_abort(wf):
     # The simulator CoreAudio RPC abort hit ~11 s after launch; an 8 s liveness check passed it.
     script = _script(wf, RUN_STEP)
     # Counted from the launch to the check, whatever the step does in between.
-    waited = script[script.index('launch=yes'):script.index('ps -p "$pid"')]
+    waited = script[script.index('launch=yes'):script.index('alive=yes; fi')]
     assert sum(int(n) for n in re.findall(r'^\s*sleep (\d+)', waited, re.M)) >= 20
     assert 'alive_after_20s' in script
     assert '-gt 50' in script and '-gt 1 ' not in script
@@ -274,6 +291,20 @@ def test_launch_failure_fails_both(wf, tmp_path):
 def test_missing_app_fails_loudly(wf, tmp_path):
     r, _, _ = _run(wf, tmp_path, app=False)
     assert 'no wf_game.app' in r.stdout and 'IOS IPHONE: FAIL' in r.stdout
+    assert r.returncode != 0
+
+
+def test_a_slow_device_gets_its_first_frame_before_the_round_trip(wf, tmp_path):
+    """2026-12-16: Metal took 42 s to start on a newly booted iPad simulator. The step left
+    the app after 20 s, so every frame-rate sample came after the return and the check failed."""
+    r, _, _ = _run(wf, tmp_path, late=42)
+    assert 'IOS IPHONE: OK' in r.stdout and 'IOS IPAD: OK' in r.stdout, r.stdout + r.stderr
+    assert r.returncode == 0
+
+
+def test_an_app_that_never_draws_fails_and_the_step_ends(wf, tmp_path):
+    r, _, _ = _run(wf, tmp_path, late=100000)
+    assert 'checks=no-first-frame,loading-screen-not-removed,frame-rate' in r.stdout, r.stdout + r.stderr
     assert r.returncode != 0
 
 
