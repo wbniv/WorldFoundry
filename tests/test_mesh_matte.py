@@ -1,4 +1,4 @@
-"""Matte Type Mesh: a matte that draws a mesh round the camera, before the world.
+"""Matte Type Mesh: a matte that draws a mesh round the camera, behind the world.
 
 docs/plans/2026-12-16-mesh-mattes.md, step 3. The compositor's matte pass is exercised in
 tests/test_translucent_queue.py; this file covers the exporter, the class definition and the

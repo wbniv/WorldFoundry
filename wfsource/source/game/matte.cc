@@ -42,7 +42,7 @@ Matte::Matte(const SObjectStartupData* startupData) : Actor(startupData), _matte
 		const uint32 rgb = uint32( GetMeshBlockPtr()->BackgroundColor );
 		theLevel->SetBackgroundColor( Color( uint8(rgb >> 16), uint8(rgb >> 8), uint8(rgb) ) );
 	}
-	// Matte Type Mesh: Mesh Name drawn round the camera before the world (Level::RenderMeshMattes).
+	// Matte Type Mesh: Mesh Name drawn round the camera behind the world (Level::RenderMeshMattes).
 	if ( GetMeshBlockPtr()->MatteType == MATTE_TYPE_MESH )
 		theLevel->AddMeshMatte( this );
 }

@@ -1423,6 +1423,7 @@ How skies work is in [Backgrounds](level-building.md#backgrounds--the-matte). Th
 | "Export refused: a Mesh matte draws its mesh round the camera, but these have no faces" | Matte Type Mesh on an empty | Put the mesh on the matte object itself |
 | One sky layer hides another | The wrong `Distance` order: the farthest draws first, so an opaque layer must have the largest | Give the opaque night layer the largest Distance |
 | The sky draws over the world | The dome is an ordinary mesh actor, sorted with the world's translucent faces | Make it a Mesh matte |
+| The frame rate falls at dawn and dusk only | Part-transparent sky domes that are ordinary meshes: each triangle is sorted and sent every frame | Make them Mesh mattes and show only the layers the moment needs. Gompa at Dusk on cast1: 11 to 27 fps |
 | The sky moves past as the camera travels, or the camera leaves it | Same: an ordinary mesh stands still in the world | Make it a Mesh matte, built round its own origin |
 | The sky is tinted like the fog | The dome's radius is beyond the fog's start distance | Use a smaller radius: it changes nothing else |
 | A tiny sky texture shows one flat colour, dark or at half brightness | Its u or v reaches 0 or 1, so the filter blends in the texture next to it in the atlas | Keep inside: at least 3 pixels across, n + 2 down for n colours, every u and v under 1 |

@@ -1,6 +1,6 @@
 # Mesh mattes: sky domes become the engine's background, and the colour matte works
 
-**Status:** approved 2026‑12‑16 (D1 yes; D2: no setting, every Mesh matte centred on the camera, Will: "yes"; D3 leave); in progress. · **Asked:** "fold" (Will, 2026‑12‑16: fold the backdrop material flag into the matte class). · **Follows:** [Gompa layout 3, step 7](2026-12-15-gompa-village-climb.md) (the dusk measurements) · **Engine:** yes; Will's permission is this request.
+**Status:** approved 2026‑12‑16 (D1 yes; D2: no setting, every Mesh matte centred on the camera, Will: "yes"; D3 leave); **done 2026‑12‑16**, iOS not compiled. · **Asked:** "fold" (Will, 2026‑12‑16: fold the backdrop material flag into the matte class). · **Follows:** [Gompa layout 3, step 7](2026-12-15-gompa-village-climb.md) (the dusk measurements) · **Engine:** yes; Will's permission is this request.
 
 ## In short
 
@@ -8,7 +8,7 @@
 - **It stays on the GPU.** A Mesh matte is drawn from the static‑mesh cache even when it is part‑transparent, with its **opacity applied at draw time**. Fading it costs nothing extra, and a fade no longer forces the cached copy to be rebuilt.
 - **The colour matte works.** Every level's `Background Color` has been ignored: the game never calls `SetBackgroundColor`, so every level clears to black. From now on each frame clears to the level's matte colour, on GL and on Metal.
 - **The backdrop material flag goes away.** `Material::BACKDROP` and `wf_backdrop` (commit `2e2678950`) are replaced by the matte class; the sky layers built by `sky_dome.build` become Mesh mattes.
-- **Expected on cast1:** Gompa at dusk from 20 to about 27 fps. That is the measured upper bound: the same domes drawn solid ran at 27.65 fps, with Day at 29.18.
+- **Expected on cast1:** Gompa at dusk from 20 to about 27 fps. That is the measured upper bound: the same domes drawn solid ran at 27.65 fps, with Day at 29.18. **Measured:** 27.18 fps (median of three launches), Day 29.41.
 
 [![One Gompa frame at dusk, drawn in order: today and after](2026-12-16-mesh-mattes/frame-layers.png)](2026-12-16-mesh-mattes/frame-layers.html)
 
@@ -23,7 +23,7 @@ Gompa at dusk runs at 11 fps on cast1 against 29 for Day. Step 7 of the [Gompa 
 | the same domes drawn solid (J‑44b8be1f77d1, 3 launches) | 27.65 | 23.3⁠–⁠26.9 ms | 258⁠–⁠307 | 0.59 MB |
 | Day (J‑da2c486bde21) | 29.18 | 22.4 ms | 273 | 0.58 MB |
 
-The flag fixed the draw count. What remains is **streaming**: part‑transparent triangles never go into the static‑mesh cache, so the domes' vertices are sent every frame. The blending itself costs little (the solid row).
+The flag fixed the draw count. What remains is **streaming**: part‑transparent triangles never go into the static‑mesh cache, so the domes' vertices are sent every frame. The blending itself costs little (the solid row). **Only half right, as verification 7 shows:** with the streaming gone Dusk gained 1 fps, because the GPU was also blending sky that the world then covered. Both had to go.
 
 Will asked how to keep them on the GPU generically, then how the backdrop flag relates to the engine's `matte` class. The answer: "drawn behind everything, never sorted against the world" is a property of the whole object, which is the matte's definition, so the flag belongs in the class.
 
@@ -394,12 +394,12 @@ stateDiagram-v2
 - [x] **Steps recorded.** Verifications 1–9 above.
 - [x] **Tests.** pytest in the `linux-test` container, the 14 test files for Baseline, mattes, translucency and settings: 237 passed, 42 failed, 3 skipped, the same 42 by name as before the last change. `test_rotation_timer.py`'s new test passes. The whole suite cannot be collected in this sparse checkout (46 files need missing levels) and was not run.
 - [x] **Regression guard.** The far‑depth test above; a committed clock without the rotation timer now fails `test_rotation_timer.py`. The Android compile break has no test: only an Android build shows it.
-- [x] **Baseline failures.** 41 of the 42 need levels or files left out of this checkout; `test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons` fails on `balconysettings.oas`, which this plan did not touch.
-- [x] **Generated files fresh.** `.oad` files and headers rebuilt in steps 3 and 8, the four sky levels and Baseline too. One drift left: Matte Type's help text in `mesh.inc` still says "before the world". Correcting it rebuilds every actor type's `.oad`, so it waits for the next `mesh.inc` change.
+- [x] **Baseline failures.** 41 of the 42 need levels or files left out of this checkout; `test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons` fails on `balconysettings.oas`, which this plan did not touch. Nine tests of the village HOWTOs fail too, the same nine on the code from before this plan: some need files missing here, the rest are levels that moved on from the shared modules (own TODO item).
+- [x] **Generated files fresh.** `.oad` files and headers rebuilt in steps 3 and 8, the four sky levels and Baseline too. Matte Type's help text now says "behind the world" in `mesh.inc` and all 70 `.oad` files.
 - [x] **Real target.** cast1: J‑4a5f90c707fa, J‑bee812a839d0, J‑87ef4aa63cc6.
 - [x] **Before and after evidence.** In this plan's bundle: the background captures, the sky pairs and the Baseline sheet.
 - [x] **Shared state restored.** Verification 8.
-- [x] **Docs.** Step 7, and the new draw order in the level‑building guide, the actor types, the two HOWTOs, and Baseline's README and scene contract.
+- [x] **Docs.** Step 7, and the new draw order in the level‑building guide, the actor types, the HOWTOs (sky, translucency, measuring, the pack steps), troubleshooting, Baseline's README and scene contract, the builder's and exporter's comments, the mockups, and the Gompa plan.
 - [x] **TODO.** Moved to Done; compiling the Metal side is its own item.
 - [x] **Commits.** `2619ac04a`, `3e70d2b52`, `e124f16f8`, `257ba0f8a`, `9e7e94365`, `c77d4295e`, `52a68bf5a` and the one that carries this line, on `2026-new-level`.
 - [x] **Cleanup.** Probe APKs, test packs and scratch captures deleted. The worktree stays for Gompa layout 3.

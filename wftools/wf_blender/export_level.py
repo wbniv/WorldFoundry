@@ -1300,7 +1300,7 @@ def color_matte_names(objects) -> list[str]:
 
 
 def is_mesh_matte(obj) -> bool:
-    """A matte actor whose Matte Type is Mesh: its mesh is drawn round the camera before the world
+    """A matte actor whose Matte Type is Mesh: its mesh is drawn round the camera behind the world
     (game/level.cc, Level::RenderMeshMattes), so its Model Type is Matte, not Mesh."""
     return (os.path.splitext(os.path.basename(str(obj.get(SCHEMA_PATH_KEY, ""))))[0] == "matte"
             and obj.get("wf_Matte Type") in ("Mesh", 3))

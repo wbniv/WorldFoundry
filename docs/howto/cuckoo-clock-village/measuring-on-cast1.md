@@ -145,6 +145,7 @@ Fill in the [measurement log](measuring-on-cast1/measurement-log.md) for each ef
 - **Mixed views.** Windows from different views, or a moving camera against a still one, do not compare.
 - **The settings form** keeps the profiler counting while updates pause: drop those windows.
 - **Bounded logs.** The logcat buffer can lose the baseline (one Gompa isolation run lost its full-scene windows), and a 100&nbsp;s run's logcat held 21 of its 22 windows where the `wf.log` tail held all 22. Collect both, and collect long runs during the run.
+- **`wf.log` holds earlier launches too.** It grows across launches and other builds up to about 4 MB, then drops the oldest. Read only from the last `frame-profile: update frames=1` line on, or the numbers are another build's (met 2026‑12‑16).
 - **First launch after install** and **another job on the device** (another app in the background) change the numbers: note both; a screenshot proves which app was in front.
 - **A launch from the engine's menu** runs the level at its defaults, whatever was saved.
 - **Missed-refresh percentages** at a steady 30&nbsp;fps read 100 %.

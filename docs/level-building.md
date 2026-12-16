@@ -1052,6 +1052,7 @@ A **Mesh matte** is how a level gets a sky dome:
 - **The world always draws over it.** It is drawn after the solid world and only where that left the screen empty, whatever its distance, so the GPU skips the covered sky. So its size matters only for the far clip and the fog: keep the radius under `Yon` and under the fog's start distance.
 - **Distance sets the order between mattes**, farthest first; equal Distances keep level order. It does not move or scale the mesh.
 - **It can fade.** Give the material `wf_opacity` just under 1 and write mailbox 3051 (`MATERIAL_OPACITY`); the mesh stays in the GPU cache while it fades.
+- **What it costs.** On a Chromecast HD, Cloudgate Gompa runs at 27 fps at dusk (three layers, two of them fading) and 29 by day (one layer). Hide each layer that is not needed with its `Visibility Mailbox`. An ordinary translucent mesh in the same place took dusk to 11 fps ([measurements](plans/2026-12-16-mesh-mattes.md#verification)).
 - **Make it `wf_prelit`** so the scene's lights leave its colours alone, and turn its faces inwards.
 
 The worked example is the Baseline level's sky: three domes (Night, Day, Warm) driven by the clock or by a Time of day setting, with textures of 18 pixels each. See [its README](../wflevels/baseline/README.md#the-sky), and `add_sky` in [`generate.py`](../wflevels/baseline/generate.py). For a painted panorama use [`sky_dome.py`](../wflevels/clock_common/sky_dome.py) and the [day, night and sky HOWTO](howto/cuckoo-clock-village/day-night-and-sky.md).

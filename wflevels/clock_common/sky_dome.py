@@ -89,8 +89,8 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
     alternate: optional (prefix, cells, segments, rings) for a second mesh resolution sharing the same images and materials.
     layer_scales: optional night/day/warm scales, ordered from outermost to innermost.
     transparent_base: make the night layer translucent so it does not write depth.
-    Each layer is a Mesh matte (Matte Type Mesh): the engine draws it round the camera, before the world, never depth
-    tested or written, farthest Distance first. Distance is the layer's radius after its scale, so Night is drawn first,
+    Each layer is a Mesh matte (Matte Type Mesh): the engine draws it round the camera, behind the world: after the
+    solid faces, only where they left the screen empty, farthest Distance first, no depth written. Distance is the layer's radius after its scale, so Night is drawn first,
     then Day, then Warm. The dome is built round 0, not centre_z: a matte is centred on the camera's eye, so its horizon
     sits at eye level wherever the camera goes (plan 2026-12-16-mesh-mattes, D2)."""
     if layer_scales is not None and (len(layer_scales) != 3 or not 1 >= layer_scales[0] >= layer_scales[1] >= layer_scales[2] > 0

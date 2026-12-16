@@ -253,6 +253,8 @@ Changes from the placement plan, each found by a check:
       | the same domes drawn opaque (J‑44b8be1f77d1) | 27.65 | 26.4, 23.3, 26.9 ms | 0.59 MB |
 
       Opaque domes stay in the static‑mesh cache and cost about what Day costs (29.18 fps, one launch), so the stream is most of the gap and the blending little of it. Next (proposal, 2026‑12‑16): opacity applied at draw time instead of baked into the static mesh (so a fade is not a re‑bake, and two fades no longer demote an object to streaming for good), and backdrop runs drawn from the static‑mesh cache before the sorted queue; a per‑object sort class later, when another translucent object needs it.
+
+      **Done as [Mesh mattes](2026-12-16-mesh-mattes.md), 2026‑12‑16,** which replaced the backdrop flag. Three launches each: Dusk 20.97 fps with the skies cached on the GPU but drawn first, then **27.18** with them drawn after the solid world, only where nothing covers them; Day 29.41. So there were two limits at about the same level, not mostly the stream, as written above: 44 ms of CPU a frame, and the GPU blending sky that the world then covered. Removing the first alone gained 1 fps.
     - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.

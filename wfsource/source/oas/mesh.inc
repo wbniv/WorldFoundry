@@ -11,7 +11,7 @@
                                                                   
                                                                   
                                                                                 
-	TYPEENTRYINT32(Matte Type,,0,3,1,"None|Color|Image|Mesh",SHOW_AS_RADIOBUTTONS,"What kind of matte to use: Mesh draws Mesh Name round the camera, before the world, farthest Distance first","ModelType == 5")
+	TYPEENTRYINT32(Matte Type,,0,3,1,"None|Color|Image|Mesh",SHOW_AS_RADIOBUTTONS,"What kind of matte to use: Mesh draws Mesh Name round the camera, behind the world, farthest Distance first","ModelType == 5")
 
 	GROUP_START(Matte Color,,"ModelType == 5 && MatteType==1")
 		TYPEENTRYCOLOR(Background Color,Background,0,,"ModelType == 5 && MatteType==1")
