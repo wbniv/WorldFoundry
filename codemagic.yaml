@@ -5,10 +5,11 @@
 #   ios-simulator-debug (manual)           — Simulator .app, run on iPhone + iPad, no signing.
 #   ios-device-release  (manual/tag)       — Phase 4+, signed arm64 IPA.
 #
-# Build budget: 500 free Mac-min/month on the individual plan (the free-tier
-# hook — Mac runners are the expensive resource elsewhere). Linux minutes
-# are paid. iOS Mac builds avg 3.4 min/build as of 2026-04-22 — ~100-150
-# Mac builds/mo feasible.
+# Build budget: 250 free Mac-min/month on the individual plan since 2026-12-16
+# (500 before), M2 only, reset on the 1st; after that $0.095/min
+# (https://docs.codemagic.io/billing/pricing/). Linux minutes are paid. On
+# 2026-12-16 macos-desktop-debug took 11-18 min and ios-simulator-debug 18, so
+# about 15 builds a month. Usage: scripts/codemagic-budget-run.sh.
 
 workflows:
   #------------------------------------------------------------------------------

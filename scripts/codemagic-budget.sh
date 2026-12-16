@@ -13,7 +13,10 @@
 #
 # What it does
 #   1. Sums Mac instance-minutes for the current UTC month across the WF app(s).
-#   2. Compares against BUDGET_MINUTES (500 on the free individual plan).
+#   2. Compares against BUDGET_MINUTES (250 on the free individual plan since
+#      2026-12-16; it was 500). Codemagic resets the count on the 1st of each
+#      month and reset it once more on 2026-12-16 (QUOTA_RESET below). Past 250
+#      the M2 rate is $0.095/minute: https://docs.codemagic.io/billing/pricing/
 #   3. Fires a PagerDuty Events API v2 alert, plus a desktop notification, the
 #      first time each of the 50 / 80 / 95 % thresholds is crossed in a given
 #      UTC month.
@@ -39,12 +42,12 @@ Environment:
   CODEMAGIC_API_TOKEN    (required) Codemagic API token, sent as x-auth-token.
   WF_APP_ID              (required) Codemagic app id. Space- or comma-separated
                          for several apps; their Mac minutes are summed, since
-                         the 500-minute pool is account-wide.
+                         the 250-minute pool is account-wide.
   PAGERDUTY_ROUTING_KEY  (optional) Events API v2 routing key for the
                          worldfoundry-codemagic-budget service. If unset, the
                          script still reports usage and updates state, but only
                          logs the alerts it would have sent.
-  BUDGET_MINUTES         (default 500) Monthly Mac-minute budget. Lower it to
+  BUDGET_MINUTES         (default 250) Monthly Mac-minute budget. Lower it to
                          force threshold crossings for a dry run.
   STATE_FILE             (default .budget-state.json) Where the already-fired
                          threshold list is kept between runs.
@@ -68,7 +71,7 @@ esac
 : "${CODEMAGIC_API_TOKEN:?CODEMAGIC_API_TOKEN is required (Codemagic -> Settings -> Integrations -> Codemagic API)}"
 : "${WF_APP_ID:?WF_APP_ID is required (the hex in the codemagic.io/app/<id> URL)}"
 
-BUDGET_MINUTES="${BUDGET_MINUTES:-500}"
+BUDGET_MINUTES="${BUDGET_MINUTES:-250}"
 STATE_FILE="${STATE_FILE:-.budget-state.json}"
 PAGERDUTY_ROUTING_KEY="${PAGERDUTY_ROUTING_KEY:-}"
 DRY_RUN="${DRY_RUN:-0}"
@@ -81,6 +84,11 @@ PAGE_SIZE=100
 
 MONTH="$(date -u +%Y-%m)"
 SINCE="$(date -u +%Y-%m-01T00:00:00Z)"
+# The account's latest reset outside the 1st. Its hour is not published, so the whole day
+# counts: the total can be too high, never too low. Later months start after it, so it
+# needs no clean-up.
+QUOTA_RESET="2026-12-16T00:00:00Z"
+if [[ "$SINCE" < "$QUOTA_RESET" ]]; then SINCE="$QUOTA_RESET"; fi
 
 for tool in curl jq; do
     command -v "$tool" >/dev/null 2>&1 || { echo "ERROR: $tool not found on PATH" >&2; exit 1; }
@@ -165,7 +173,7 @@ done
 used_minutes=$(( (total_seconds + 59) / 60 ))     # round up: Codemagic bills whole minutes
 pct=$(( 100 * used_minutes / BUDGET_MINUTES ))
 
-echo "month=${MONTH} used=${used_minutes} pct=${pct}%  (budget=${BUDGET_MINUTES} min)"
+echo "month=${MONTH} used=${used_minutes} pct=${pct}%  (budget=${BUDGET_MINUTES} min, counted since ${SINCE})"
 
 #------------------------------------------------------------------------------
 # State: which thresholds already fired this month
