@@ -79,5 +79,24 @@ def test_host_builds_and_selects_both_programs():
     for name in ("_stylePipeline", "_styleBlendPipeline"):
         assert f"{name} = [_device newRenderPipelineStateWithDescriptor" in source
     selection = re.search(r"setRenderPipelineState:\(_bitmapPass[^;]+;", source, re.S)
-    assert selection and "RBStyleShadingActive" in source[selection.start() - 200:selection.start()]
+    assert selection and "RBStyleShadingActive" in source[selection.start() - 700:selection.start()]
     assert "_styleBlendPipeline" in selection.group(0) and "_stylePipeline" in selection.group(0)
+
+
+def test_cutout_materials_have_their_own_program():
+    """Without it, iOS drew each chimney smoke card of Yule Lads' Cove as a dark square
+    (2026-12-17): only the GL backend dropped an ALPHA_CUTOUT picture's empty texels."""
+    rule = " ".join(TOKEN.findall(
+        "if ((is_white > 0.5 || (u.use_tex & 2) != 0) && hole_alpha < 0.5) discard_fragment();"))
+    for extra in (set(), {"WF_STYLE"}, {"WF_INDEXED_PALETTE"}, {"WF_STYLE", "WF_INDEXED_PALETTE"}):
+        assert rule in " ".join(preprocess(kmsl(), {"WF_CUTOUT"} | extra))
+        assert "hole_alpha" not in preprocess(kmsl(), extra), "only cutout batches pay for the test"
+    indexed = " ".join(preprocess(kmsl(), {"WF_CUTOUT", "WF_INDEXED_PALETTE"}))
+    assert "hole_alpha = tex . read ( p ) . a ;" in indexed
+    gl = (ROOT / "wfsource/source/gfx/glpipeline/backend_modern.cc").read_text()
+    assert "(is_white > 0.5 || (WF_TEX_MODE & 2) != 0) && texel.a < 0.5) discard;" in gl, "GL changed its rule: change both"
+
+    source = BACKEND.read_text()
+    setter = re.search(r"void SetAlphaCutout\(bool enabled\) override\s*\{(.*?)\n    \}", source, re.S).group(1)
+    assert setter.index("Flush();") < setter.index("_alphaCutout = enabled;")
+    assert "if (_alphaCutout && !_bitmapPass && u.use_tex != 0)" in source

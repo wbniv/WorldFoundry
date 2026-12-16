@@ -264,6 +264,9 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
     if (u.use_tex != 0) {
         float is_white = step(0.99, min(v.color.r, min(v.color.g, v.color.b)));
         float3 sample=tex.sample(smp,v.uv).rgb;
+#ifdef WF_CUTOUT
+        float hole_alpha=tex.sample(smp,v.uv).a;
+#endif
 #ifdef WF_INDEXED_PALETTE
         if (u._pad != 0) {
             float2 dims = float2(tex.get_width(), tex.get_height());
@@ -272,7 +275,15 @@ fragment float4 wf_fs(VertexOut v                  [[stage_in]],
             uint hi = uint(floor(index_texel.r * 255.0 + 0.5)) / 8;
             uint lo = uint(floor(index_texel.g * 255.0 + 0.5)) / 8;
             sample = index_palette.read(uint2(hi * 8 + lo, 0)).rgb;
+#ifdef WF_CUTOUT
+            hole_alpha = tex.read(p).a;
+#endif
         }
+#endif
+#ifdef WF_CUTOUT
+        // backend_modern.cc's u_alpha_cutout rule: in an ALPHA_CUTOUT material a
+        // texel under half alpha (a black one, as the textures load) is a hole.
+        if ((is_white > 0.5 || (u.use_tex & 2) != 0) && hole_alpha < 0.5) discard_fragment();
 #endif
         float3 albedo=v.palette_dark.a>0.5 ? mix(v.palette_dark.xyz,v.palette_light,clamp((sample.r-.08)/.85,0.0,1.0)) : ((u.use_tex & 2)!=0 ? sample*v.color : mix(v.color,sample,is_white));
         c=float4(albedo*WF_LIT,1.0);
@@ -510,6 +521,13 @@ public:
         if (_opacity == opacity) return;
         if ((_opacity < 1.0f) != (opacity < 1.0f)) Flush();
         _opacity = opacity;
+    }
+
+    void SetAlphaCutout(bool enabled) override
+    {
+        if (_alphaCutout == enabled) return;
+        Flush();
+        _alphaCutout = enabled;
     }
 
     void SetFogEnabled(bool enabled) override
@@ -771,6 +789,9 @@ private:
     id<MTLRenderPipelineState> _indexedBlendPipeline = nil;
     id<MTLRenderPipelineState> _indexedStylePipeline = nil;
     id<MTLRenderPipelineState> _indexedStyleBlendPipeline = nil;
+    // ALPHA_CUTOUT materials, compiled with WF_CUTOUT on first use and indexed
+    // [indexed palette][style][blend], so every other batch keeps its program.
+    id<MTLRenderPipelineState> _cutoutPipelines[2][2][2] = {};
     MTLVertexDescriptor* _vertexDescriptor = nil;
     id<MTLDepthStencilState> _blendDepth = nil;
     id<MTLDepthStencilState> _overlayDepth = nil;
@@ -785,6 +806,7 @@ private:
     id<MTLSamplerState> _glyphSampler=nil;
     float _opacity = 1.0f;
     bool _modulateTexture = false;
+    bool _alphaCutout = false;
     bool _paletteEnabled=false; unsigned _paletteDark=0,_paletteLight=0xffffff;
     bool _indexedPaletteEnabled=false;
     RBTextureHandle _indexedPaletteTexture=nullptr;
@@ -1062,6 +1084,37 @@ private:
         return true;
     }
 
+    id<MTLRenderPipelineState> CutoutPipeline(bool indexed, bool styled, bool blend)
+    {
+        id<MTLRenderPipelineState>& pipeline = _cutoutPipelines[indexed][styled][blend];
+        if (pipeline) return pipeline;
+        NSError* error = nil;
+        NSMutableDictionary* macros = [NSMutableDictionary dictionaryWithObject:@1 forKey:@"WF_CUTOUT"];
+        if (indexed) macros[@"WF_INDEXED_PALETTE"] = @1;
+        if (styled) macros[@"WF_STYLE"] = @1;
+        MTLCompileOptions* options = [[MTLCompileOptions alloc] init];
+        options.preprocessorMacros = macros;
+        id<MTLLibrary> library = [_device newLibraryWithSource:[NSString stringWithUTF8String:kMSL]
+                                                       options:options error:&error];
+        if (!library) { NSLog(@"wf_game: cutout shader compile failed: %@", error); return nil; }
+        MTLRenderPipelineDescriptor* pd = [[MTLRenderPipelineDescriptor alloc] init];
+        pd.vertexDescriptor = _vertexDescriptor;
+        pd.vertexFunction = [library newFunctionWithName:@"wf_vs"];
+        pd.fragmentFunction = [library newFunctionWithName:@"wf_fs"];
+        pd.colorAttachments[0].pixelFormat = MTLPixelFormatBGRA8Unorm;
+        pd.depthAttachmentPixelFormat = kDepthFormat;
+        if (blend) {
+            pd.colorAttachments[0].blendingEnabled = YES;
+            pd.colorAttachments[0].sourceRGBBlendFactor = MTLBlendFactorSourceAlpha;
+            pd.colorAttachments[0].destinationRGBBlendFactor = MTLBlendFactorOneMinusSourceAlpha;
+            pd.colorAttachments[0].sourceAlphaBlendFactor = MTLBlendFactorOne;
+            pd.colorAttachments[0].destinationAlphaBlendFactor = MTLBlendFactorOneMinusSourceAlpha;
+        }
+        pipeline = [_device newRenderPipelineStateWithDescriptor:pd error:&error];
+        if (!pipeline) NSLog(@"wf_game: cutout pipeline failed: %@", error);
+        return pipeline;
+    }
+
     void Flush()
     {
         if (_cpu.empty()) {
@@ -1119,7 +1172,12 @@ private:
         // SetStyleShading flushes whenever activity changes, so one batch has one program.
         const bool styled = RBStyleShadingActive(_style);
         if (_indexedPaletteEnabled && !EnsureIndexedPipelines()) std::abort();
-        if (!_indexedPaletteEnabled) {
+        // Text and images have their own alpha; an untextured batch has no holes.
+        if (_alphaCutout && !_bitmapPass && u.use_tex != 0) {
+            id<MTLRenderPipelineState> cutout = CutoutPipeline(_indexedPaletteEnabled, styled, _opacity < 1.0f);
+            if (!cutout) std::abort();
+            [_encoder setRenderPipelineState:cutout];
+        } else if (!_indexedPaletteEnabled) {
             [_encoder setRenderPipelineState:(_bitmapPass||_opacity < 1.0f
                                               ? (styled ? _styleBlendPipeline : _blendPipeline)
                                               : (styled ? _stylePipeline : _pipeline))];
