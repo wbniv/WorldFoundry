@@ -18,7 +18,7 @@
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the Pixel and the tablet |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
-**Triangles:** 37 928 of 38 000 in the app level (`actor-map.json`) since 2026‑12‑17, so **72 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 295 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
+**Triangles:** 37 928 of 38 000 in the app level (`actor-map.json`) since 2026‑12‑17, so **72 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 079 of them (27 295 on 2026‑12‑16, 27 085 before this work); the rest stay in memory, so the cap counts them either way.
 
 ### Finishing it
 
@@ -127,6 +127,98 @@ Each picture shows the house before and after, beside its art: [1](../diagnostic
 **Doors and rings.** The rings are measured in the art itself, by rays from the middle and a fitted circle. Before this, a door was placed from a hand‑written table, and its test read the same table. Off by more than 0.1 m and left alone, as agreed: day 8 (0.89 m above the middle of its blank panel), 22 (about 0.36 m) and 21 (about 0.2 m). These three have a panel, not a ring.
 
 **Triangles, 37 928 of 38 000.** To pay for the arches, the crown and the dormers, these went: the back side of every forest tree, four faces of the crown that point straight back, the undersides of the arched frames, and the 7 cm ledge behind each arched frame’s bottom bar. No camera of the level sees the trees’ backs, the crown’s backs or the arches’ undersides (the first two are tested against every eye); the ledge would show its edge from above, and cannot be told from the painted sill. The arches have seven straight pieces: with four there was a corner at the top, and they looked pointed.
+
+### Verification of the twelve houses, 2026‑12‑17
+
+1. All the Advent tests and the Forth check, in containers.
+
+   ```
+   $ python3 -m pytest -q <each of tests/test_advent_*.py, tests/test_incremental_advent.py>
+   tests/test_advent_24_buildings_forth.py: 2 passed in 292.27s (0:04:52) (293 s)
+   tests/test_advent_camera.py: 18 passed in 8.94s (10 s)
+   tests/test_advent_camera_transition.py: 2 passed in 7.21s (8 s)
+   tests/test_advent_candles.py: 10 passed in 5.96s (7 s)
+   tests/test_advent_candles_forth.py: 1 passed in 5.15s (6 s)
+   tests/test_advent_dependencies.py: 18 passed in 14.21s (15 s)
+   tests/test_advent_detail_lod.py: 4 passed in 6.69s (8 s)
+   tests/test_advent_fronts.py: 76 passed in 19.87s (20 s)
+   tests/test_advent_house_fixes.py: 77 passed in 200.04s (0:03:20) (201 s)
+   tests/test_advent_moon_accuracy.py: 7 passed in 12.62s (14 s)
+   tests/test_advent_moon_forth.py: 3 passed in 6.63s (7 s)
+   tests/test_advent_moon_geometry.py: 1 passed in 0.41s (2 s)
+   tests/test_advent_moon_phase.py: 3 passed in 1.16s (2 s)
+   tests/test_advent_night_sky.py: 21 passed in 6.88s (7 s)
+   tests/test_advent_roofs.py: 3 passed in 1.04s (2 s)
+   tests/test_advent_settings.py: 12 passed in 3.48s (4 s)
+   tests/test_advent_settings_hold.py: 9 passed in 29.35s (30 s)
+   tests/test_advent_sides.py: 73 passed in 16.72s (18 s)
+   tests/test_advent_sky_forth.py: 33 passed in 477.92s (0:07:57) (479 s)
+   tests/test_advent_smoke.py: 7 passed in 23.19s (24 s)
+   tests/test_advent_soft_bodies.py: 132 passed in 22.50s (23 s)
+   tests/test_advent_vram_args.py: 3 passed in 0.72s (2 s)
+   tests/test_incremental_advent.py: 1 passed in 4.42s (5 s)
+   $ python3 tests/verify_advent_24_buildings_forth.py
+   dream: 1044 frames, worst position 2.39e-03 m, worst heading 1.83e-05 rev, 0 mismatches
+   app: 35928 frames, worst position 9.40e-04 m, worst heading 2.36e-05 rev, 0 mismatches
+   PASS
+   ```
+
+   516 tests.
+
+   **PASS**
+
+2. The desktop engine: the capture set, every sky and star setting, the settings changed live with the remote’s keys, and the pages of the form.
+
+   ```
+   $ xvfb-run -a python3 scripts/check-advent-24-buildings.py --<set> --app --out OUT
+   --capture-set      22 ok, PASS
+   --night-sky        51 ok, PASS
+   --night-sky-live   35 ok, PASS
+   --settings-pages   12 ok, PASS
+   ```
+
+   All but `--night-sky` ran again on the final level, after the class number below was put right.
+
+   **PASS**
+
+3. Each house from its close‑up (windows dark and lit), the wide shot and both ends of the camera’s range, before and after beside the art: the twelve pictures above, looked at one by one. Days 2 and 6 have only their close‑ups there; in the wide shot and at both ends they were checked in the full pictures.
+
+   **PASS**
+
+4. Day 17’s seams must not shimmer in the wide shot while the camera moves. 180 frames, 1/30 s of level time apart, 1920 × 1080; for each pixel of the roof, the part that the frames before and after do not explain:
+
+   ```
+   before copper pixels a frame 5972 jitter mean 0.25, 99th percentile 12.17 of 255
+   after copper pixels a frame 5980 jitter mean 0.57, 99th percentile 11.17 of 255
+   ```
+
+   **PASS** on the desktop engine. On the TV it has not been looked at in motion.
+
+5. cast1: three launches at the defaults and at Night, 30 fps at both. `advent-45f1e3a97.apk`, `installed_sha256` `9ea047aa4c786a73…` before each launch; it stays installed.
+
+   ```
+   $ python3 scripts/advent-sky-fps.py --set night --window 72 analyse fixes-1 fixes-2 fixes-3
+   fixes-1 on=31.8 Night=30.0 on=30.0
+   fixes-2 on=31.8 Night=30.0 on=30.0
+   fixes-3 on=31.3 Night=29.9 on=30.0
+   Night: -1.00 ms a frame (median of 3: -1.03, -1.00, -0.78)
+   ```
+
+   Jobs J‑30bf1fd63dea, J‑21a6d1e973fb and J‑01c641b06331. "on" is the defaults (Dusk, snow, moving camera); each window is 72 s. The frames are tied to the screen’s refresh, so 30.0 says that the level fits, not how much room is left. Late frames (50 ms or more): 2.2 to 3.8% in the first window, 2.1 to 2.7% at Night, 0.6 to 0.8% in the last.
+
+   The [device’s own pictures](../diagnostics/advent-house-fixes-2026-12-17/cast1-night-and-dusk.png) of the first launch show Night and the return to Dusk.
+
+   **PASS**
+
+**Found on the way:** the schema regenerated by hand for the new star style had lost the settings object’s class number (0 instead of 56). The APK was built with the right one. Now `test_every_actor_of_the_level_knows_its_own_class` checks it; it failed on the committed level and passes on the corrected one.
+
+**The second set of keys.** On 2026‑12‑16 the second press of OK in a run did not open the settings in two launches (`new-2`, `merged-2`). Looked at with three ideas, none of which holds: slow or missing frames (the key was down for 1 493 to 1 513 ms and no gap was longer than 50 ms, in the good and the bad launches alike); a key left pressed in the app (every way in releases what it presses); a lost release (every key edge was accepted on time). In these three launches it worked each time, and in the desktop engine’s live checks too. The cause is not known. What is missing is the form’s state and the pressed buttons, logged on the device during a press that fails.
+
+**Not verified:**
+
+- The frame rate in a door’s close‑up, and the Dream on a device. The Dream level has the same sources and triangles.
+- The Pixel and the tablet.
+- Will has not seen this build yet.
 
 ## History
 

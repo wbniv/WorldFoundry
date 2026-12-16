@@ -1,6 +1,6 @@
 # Advent 24 Buildings: stars and moon
 
-**Status:** built, 2026‑12‑16; the Chromecast measurements are open. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
+**Status:** built and measured on cast1, 2026‑12‑17 (30 fps at the defaults and at Night, three launches); the stars twinkle [as real ones do](#natural-twinkle-20261217) since then. Open: Will’s look on the TV. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
 
 **State, 2026‑12‑16: built, checked on the desktop and measured on cast1 (30 fps in every setup); Will’s look on the TV is open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 882 triangles (it was 40 158), and both normal levels are rebuilt. Each star is its own actor since then, with five settings, and the chimney smoke was rebuilt ([stars](#one-actor-for-each-star-and-five-star-settings-2026-12-16), [smoke](#chimney-smoke-2026-12-16)). Not done: Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
 
@@ -220,6 +220,48 @@ The level has 35 882 triangles (it had 35 114; the cap is 38 000).
    The [pictures from the device](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/cast1.png) show that each setting took effect. This is one launch. The level runs at 30 fps with no stars too, so the run shows that the stars fit, not how much room is left.
 
    **PASS**
+
+### Verification of the natural twinkle, 2026‑12‑17
+
+1. The level’s own script in the real zForth VM, against the Python reference: every star at every speed, the amount by elevation, no jump at the minute, the hour or midnight, the pace against the old default, and Breathe and Sparkle unchanged.
+
+   ```
+   $ python3 -m pytest -q tests/test_advent_sky_forth.py tests/test_advent_night_sky.py tests/test_advent_settings.py
+   tests/test_advent_night_sky.py: 21 passed in 6.88s (7 s)
+   tests/test_advent_settings.py: 12 passed in 3.48s (4 s)
+   tests/test_advent_sky_forth.py: 33 passed in 477.92s (0:07:57) (479 s)
+   ```
+
+   Four of the sky tests failed first, and the tests were wrong, not the level. One sampled an hour 2 628 times, and two sines of star 21 add up to exactly that many cycles; it takes 4 500 samples now, and its limit went from 6% to 1%. The other compared Breathe and Sparkle with an exact sine, where the level rounds each step to 32 bits; it rounds the same way now, and its limit went from 0.06 to 0.002.
+
+   **PASS**
+
+2. The stars in the engine, old beside new, the camera still: 12 s recorded at about 18 pictures a second of level time, played in real time.
+
+   ```
+   before 23 stars; mean change a second 0.485 of the star's own maximum; lowest/highest mean 0.34
+   after 24 stars; mean change a second 0.154 of the star's own maximum; lowest/highest mean 0.63
+   ```
+
+   Measured on the brightest stars in the picture: 3.1 times calmer, as calculated (0.53 and 0.18 over all 80).
+
+   **PASS**
+
+3. cast1: three launches at the defaults and at Night with stars, snow and the moving camera; 30 fps at both.
+
+   ```
+   $ python3 scripts/advent-sky-fps.py --set night --window 72 analyse fixes-1 fixes-2 fixes-3
+   fixes-1 on=31.8 Night=30.0 on=30.0
+   fixes-2 on=31.8 Night=30.0 on=30.0
+   fixes-3 on=31.3 Night=29.9 on=30.0
+   Night: -1.00 ms a frame (median of 3: -1.03, -1.00, -0.78)
+   ```
+
+   Jobs J‑30bf1fd63dea, J‑21a6d1e973fb and J‑01c641b06331. "on" is the defaults (Dusk, snow, moving camera); each window is 72 s. The frames are tied to the screen’s refresh, so 30.0 says that the level fits, not how much room is left. Late frames (50 ms or more): 2.2 to 3.8% in the first window, 2.1 to 2.7% at Night, 0.6 to 0.8% in the last.
+
+   **PASS**
+
+**Not verified:** the new twinkle on a TV by eye; Breathe and Sparkle at their new shared strength of 100% by eye.
 
 ## Lunar-phase math
 
@@ -506,7 +548,7 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 
 **Not verified:**
 
-- FPS on cast1 over more than one launch of the same build, and how much room is left above 30 fps.
+- How much room is left above 30 fps on cast1. (More than one launch was measured on 2026‑12‑17.)
 - How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.
 - The twinkle in motion by eye. Its steps and its steadiness were measured from frames.
 - Detail LOD and the mip maps, which this work did not touch.

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/875033ece) | Advent 24 Buildings: both levels rebuilt, with tests and before/after pictures |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/d998c72d4) | Advent building detail: the verification steps written back, 30 FPS on cast1 |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/eefa6830b) | Advent: no painted sky on the corners of days 6, 8 and 17; a cast1 score for Building detail |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/fb62fa4a8) | Advent: all 24 houses set beside their painted fronts again, and corrected |
@@ -40,6 +41,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+875033ece	author	Will Norris
+875033ece	added	35
+875033ece	deleted	7
+875033ece	files	1
+875033ece	body	Round arches in seven pieces, paid for with the back sides of the forest trees\n(37,928 of 38,000 triangles). Copper seams run from corner to corner. New tests\nmeasure the door rings in the art, the glass of every front, the battlements,\nthe dormers, the side walls and the copper roof. Plans and README updated.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 d998c72d4	author	Will Norris
 d998c72d4	added	207
 d998c72d4	deleted	3

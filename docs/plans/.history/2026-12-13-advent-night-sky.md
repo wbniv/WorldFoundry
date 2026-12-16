@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/875033ece) | Advent 24 Buildings: both levels rebuilt, with tests and before/after pictures |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/62660b63a) | Advent stars: 30 fps on cast1 with 240 large stars, and with snow and the moving camera |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/6d502ebb2) | Advent 24 Buildings: each star twinkles on its own, five star settings, real smoke |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/dd704cfc5) | Advent night sky: 30 fps on cast1 with every sky feature on or off |
@@ -7,6 +8,11 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+875033ece	author	Will Norris
+875033ece	added	42
+875033ece	deleted	2
+875033ece	files	1
+875033ece	body	Round arches in seven pieces, paid for with the back sides of the forest trees\n(37,928 of 38,000 triangles). Copper seams run from corner to corner. New tests\nmeasure the door rings in the art, the glass of every front, the battlements,\nthe dormers, the side walls and the copper roof. Plans and README updated.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 62660b63a	author	Will Norris
 62660b63a	added	18
 62660b63a	deleted	4
