@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-usage: scripts/macos/close-paths-ci.sh [-h|--help]
+usage: scripts/macos/close-paths-ci.sh [-h|--help] [--grant-only]
 
 Codemagic macos-desktop-debug step: prove wf_game's macOS close paths and
 -fullscreen with no human and no VNC client.
@@ -34,6 +34,9 @@ Each check tries delivery mechanisms in order and names the one that worked:
 !! Events / ScreenCapture grants) with sudo. That is ONLY acceptable on an
 !! ephemeral CI VM; never run this on a machine you keep.
 
+  --grant-only         write those grants and stop, so that an earlier CI step can
+                       take a screenshot (the same ephemeral-VM rule applies)
+
 Environment:
   CM_BUILD_DIR         repo checkout (required; Codemagic sets it)
   OUT_DIR              where logs go (default: $CM_BUILD_DIR)
@@ -42,8 +45,10 @@ Environment:
 EOF
 }
 
+GRANT_ONLY=0
 case "${1:-}" in
     -h|--help) usage; exit 0 ;;
+    --grant-only) GRANT_ONLY=1 ;;
     "") ;;
     *) usage >&2; exit 2 ;;
 esac
@@ -120,7 +125,9 @@ while [ -n "$p" ] && [ "$p" -gt 1 ]; do
 done
 
 say "=== build wf_ui_probe ==="
-if run_to 180 swiftc -O -o "$PROBE" "$PROBE_SRC"; then
+if [ "$GRANT_ONLY" = 1 ]; then
+    say "skipped (--grant-only)"
+elif run_to 180 swiftc -O -o "$PROBE" "$PROBE_SRC"; then
     say "wf_ui_probe built: $PROBE"
 else
     say "wf_ui_probe did NOT build — ax-api / cgevent-pid mechanisms and window bounds unavailable"
@@ -175,6 +182,7 @@ if sudo -n true 2>/dev/null; then
 else
     say "no passwordless sudo: TCC grants skipped"
 fi
+[ "$GRANT_ONLY" = 0 ] || exit 0
 
 say "=== permission preflight ==="
 probe preflight || true
