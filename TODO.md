@@ -725,8 +725,6 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-05-gompa-texture-review-and-flags** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-05-gompa-texture-review-and-flags.md](docs/plans/2026-12-05-gompa-texture-review-and-flags.md)_  <!-- fp:aa8a263366e100ef -->
 - [verify] **2026-12-05-gompa-texture-review-and-flags** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-05-gompa-texture-review-and-flags.md](docs/plans/2026-12-05-gompa-texture-review-and-flags.md)_  <!-- fp:aa8a263366e100ef -->
 - [verify] **2026-12-06-gompa-loading-screen** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-06-gompa-loading-screen.md](docs/plans/2026-12-06-gompa-loading-screen.md)_  <!-- fp:0b1f5df123d93f80 -->
-- [ ] **(triage)** Trotting or galloping yaks in the level. — _from [2026-12-15-yak-walk-poster.md](docs/plans/2026-12-15-yak-walk-poster.md)_  <!-- fp:2b8e32e467beb5e5 -->
-- [ ] **(triage)** Changing the walk itself. If drawing a panel shows a fault, it gets its own TODO item. — _from [2026-12-15-yak-walk-poster.md](docs/plans/2026-12-15-yak-walk-poster.md)_  <!-- fp:6d97c690622162a2 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->
