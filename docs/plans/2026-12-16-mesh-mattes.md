@@ -4,7 +4,7 @@
 
 ## In short
 
-- **A new Matte Type, Mesh.** A matte actor that draws a mesh: a sky dome, a cloud layer, a distant mountain ring. Every Mesh matte is drawn **before the world, in its Layer order, never depth‑sorted and never written to depth**.
+- **A new Matte Type, Mesh.** A matte actor that draws a mesh: a sky dome, a cloud layer, a distant mountain ring. Every Mesh matte is drawn **before the world, farthest first (Distance), never depth‑sorted and never written to depth**.
 - **It stays on the GPU.** A Mesh matte is drawn from the static‑mesh cache even when it is part‑transparent, with its **opacity applied at draw time**. Fading it costs nothing extra, and a fade no longer forces the cached copy to be rebuilt.
 - **The colour matte works.** Every level's `Background Color` has been ignored: the game never calls `SetBackgroundColor`, so every level clears to black. From now on each frame clears to the level's matte colour, on GL and on Metal.
 - **The backdrop material flag goes away.** `Material::BACKDROP` and `wf_backdrop` (commit `2e2678950`) are replaced by the matte class; the sky layers built by `sky_dome.build` become Mesh mattes.
@@ -47,7 +47,7 @@ Sky domes are built by [`sky_dome.build`](../../wflevels/clock_common/sky_dome.p
 
 - `Matte Type` gains a fourth value, **Mesh**: `None|Color|Image|Mesh`.
 - A Mesh matte is drawn **centred on the camera**: the camera's turn and tilt move it, its position never does (D2).
-- A Mesh matte uses the existing `Mesh Name` field (its show condition widened to Model Type Matte) and a new **Layer** (an integer: lower draws first; equal Layers keep level order).
+- A Mesh matte uses the existing `Mesh Name` field (its show condition widened to Model Type Matte) and the existing **Distance** field (until now Image mattes only; its show condition widens to Image or Mesh). **Mesh mattes draw farthest first; equal Distances keep level order.** Will, 2026‑12‑16: an explicit rank "seems fragile and hard to determine"; Distance "seems perfect". It says what the matte is (how far away), both fields are already in the layout so no level needs rebuilding, and `sky_dome.build` sets Night farthest, then Day, then Warm (today's 1.0, 0.997 and 0.994 dome scales say the same).
 - Visibility and opacity keep using the mailboxes every actor has: `Visibility Mailbox` and `EMAILBOX_MATERIAL_OPACITY` (3051), which the sky scripts already write.
 
 ### Where the sky is (D2)
@@ -71,7 +71,7 @@ Today's domes are the left picture: from B the sky is 21 m away and its painted
 ```mermaid
 flowchart TD
     A["Frame starts"] --> B["Clear to the level's matte colour<br/>(black when the level has no Color matte)"]
-    B --> C["Matte pass, once per camera<br/>every visible Mesh matte, by Layer"]
+    B --> C["Matte pass, once per camera<br/>every visible Mesh matte, farthest first"]
     C --> D{"For each active room"}
     D --> E["Room pass: opaque world<br/>static meshes and streamed faces"]
     E --> F["Translucent queue for the room<br/>depth-sorted per face, as today"]
@@ -95,7 +95,7 @@ sequenceDiagram
         M->>B: Display::SetBackgroundColor(Background Color)
     else Mesh
         M->>R: load the mesh named in Mesh Name
-        M->>L: register in the level's matte list, by Layer
+        M->>L: register in the level's matte list, by Distance
     end
     F->>B: clear to the background colour
     F->>B: SetMattePass(true)
@@ -143,7 +143,7 @@ stateDiagram-v2
 
 ### The sky levels move over
 
-- `sky_dome.build` makes each layer (Night, Day, Warm) a `matte` actor with Matte Type Mesh and Layers 1, 2, 3, instead of a `platform`. `backdrop=` and `wf_backdrop` go away, and so do `Material::BACKDROP` and the compositor's backdrop ordering. The queue test's backdrop case becomes a matte‑pass test.
+- `sky_dome.build` makes each layer (Night, Day, Warm) a `matte` actor with Matte Type Mesh and Distances Night > Day > Warm, instead of a `platform`. `backdrop=` and `wf_backdrop` go away, and so do `Material::BACKDROP` and the compositor's backdrop ordering. The queue test's backdrop case becomes a matte‑pass test.
 - The four levels are rebuilt. Their scripts already address the sky actors by object number for visibility and opacity, and the numbers come from object order, so they must not move: the build compares the level's object list before and after.
 
 ## Decisions for Will
@@ -156,11 +156,12 @@ stateDiagram-v2
 
 1. Colour matte: `Matte` applies `Background Color`; the 255 fix; Metal clear colour; the exporter refuses a second Color matte. Captures of all 20 levels before and after, on desktop.
 2. Opacity at draw time: out of the bake's staleness test; the older GL layout reads it as a constant attribute. Test: an object faded twice stays baked.
-3. Matte Type Mesh: `mesh.inc` (`Mesh`, `Layer`, the widened `Mesh Name` condition), `oas` rebuild, `RenderActorMatteMesh`, matte registration, the matte pass in `level.cc`, the compositor's matte mode (GL and Metal), part‑transparent static runs drawn in that mode.
+3. Matte Type Mesh: `mesh.inc` (the `Mesh` label, the widened `Mesh Name` and `Distance` conditions; no layout change), `oas` rebuild, `RenderActorMatteMesh`, matte registration, the matte pass in `level.cc`, the compositor's matte mode (GL and Metal), part‑transparent static runs drawn in that mode.
 4. Remove `Material::BACKDROP`, `wf_backdrop`, `backdrop=`; convert `tests/test_translucent_queue.py`'s backdrop case to a matte‑pass case.
 5. `sky_dome.build` makes Mesh mattes; rebuild Gompa, Iceland, Dutch and Lantern Bridge; object numbers unchanged.
 6. Measure Gompa on cast1 at Dusk and Day, three launches each; check the other three sky levels on desktop.
-7. Docs: `docs/level-building.md` (mattes), the measuring HOWTO if a command changes, this plan's record.
+7. Docs (Will, 2026‑12‑16: "update docs, level authoring guides, faqs, troubleshooting, etc."): [`docs/level-building.md`](../level-building.md) (the matte class: Color, Mesh, Image; Distance; one Color matte; camera‑centred), [`docs/level-design-troubleshooting.md`](../level-design-troubleshooting.md) (the repository's troubleshooting and FAQ page: "my background is black", "the sky draws over the world", "two Color mattes refused", "the sky layers are in the wrong order", "a fading object streams every frame"), [`docs/2026-05-03-oas-actor-types.md`](../2026-05-03-oas-actor-types.md) (the matte class), the cuckoo‑village HOWTOs [day, night and sky](../howto/cuckoo-clock-village/day-night-and-sky.md) and [smoke and translucency](../howto/cuckoo-clock-village/smoke-and-translucency.md) (sky domes are Mesh mattes; the backdrop flag is gone), the Baseline level's [README](../../wflevels/baseline/README.md) and [scene contract](../../wflevels/baseline/docs/scene-contract.md), the measuring HOWTO if a command changes, and this plan's record.
+8. Baseline sky (Will, 2026‑12‑16: "update baseline level to include a skydome based on clock time of day and overridable with level settings"): the [Baseline level](../../wflevels/baseline/README.md) gets a `sky_dome.build` sky of three Mesh mattes, chosen by the time of day of the device clock, with a **Time of day** level setting (Follow the clock, Dawn, Day, Dusk, Night; default Follow the clock) that overrides it, as the cuckoo villages do. Baseline is the reference every new level starts from, so this is the worked example of a Mesh matte. A mockup of its settings page and the sky at each setting goes in this plan's bundle before it is built. **Tiny textures** (Will: "the baseline skydome should use TINY textures … how small can you make it?? :)"): each layer is one column of pixels, horizon to zenith, stretched round the dome by bilinear filtering; the target is 1×4 pixels a layer (12 bytes of colour). The floor is whatever the texture tool and the VRAM atlas accept, found by trying smaller until one refuses, and recorded here.
 
 ## Verification
 
@@ -258,11 +259,12 @@ stateDiagram-v2
 
     **PASS** (with the counter substituted, as above).
 
-4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, in Layer order, before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
+4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, farthest first (Distance), before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
 6. **Sky levels: look compared.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared side by side. Expected differences: only the sky's placement, now centred on the camera (D2), and the clear colour behind the dome; any other difference fails. Object numbers of every actor unchanged.
 7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
 8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
+9. **Baseline sky.** Desktop captures of Baseline at 06:00, 12:00, 18:00 and 00:00 with Follow the clock, and at 12:00 with each override: the sky matches the setting; the Baseline contract and settings tests (`task` baseline checks) pass; the docs of step 7 describe it.
 
 ### Checklist
 
