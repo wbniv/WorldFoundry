@@ -43,4 +43,13 @@ int main(int argc,char** argv){
  assert(form.begin(registry,1));form.row=1;press(1);auto stale=form.edit.session;assert(form.begin(registry,1));propertyui::syncText(form);propertyui::completeText(stale,202,"Old form",true);assert(form.edit.draft[202]=="Original name");
  object->fields[0].readonly=1;assert(form.begin(registry,1));press(1);assert(!form.drawer&&form.value()==std::to_string(0x58a78c));assert(!form.edit.set(201,"0"));
  propertyui::textHost()=propertyui::TextHost{};form.row=1;press(1);assert(!form.drawer&&form.edit.error=="Enter text using a connected browser");
+ // The list of pages marks the one that is open while the focus is on its rows; with the focus on the list, the green focus says it.
+ assert(form.begin(registry,1));form.sections={{0},{1},{2},{0},{1},{2},{0},{1}};form.titles={"A","B","C","D","E","F","G","H"};
+ auto marks=[&](uint32_t colour,float width){std::vector<float> found;rects.clear();propertyui::build(form,false,1920,1080,rects);
+  for(const auto& r:rects)if(r.x0==225&&r.x1-r.x0==width&&r.y1-r.y0==68&&r.rgba==colour)found.push_back(r.y0);return found;};
+ const uint32_t bar=0xefce83ffu,focus=0x497b51ffu;using At=std::vector<float>;
+ form.rail=false;form.section=1;assert(marks(bar,8)==At{325}&&marks(focus,330).empty());
+ form.rail=true;assert(marks(bar,8).empty()&&marks(focus,330)==At{325});
+ form.rail=false;form.section=7;assert(marks(bar,8)==At{240+5*85});                    // the list has scrolled: the open page is its last line
+ form.sections={{0}};form.titles={"A"};form.section=0;assert(marks(bar,8).empty());     // one page only: nothing to tell apart
 }

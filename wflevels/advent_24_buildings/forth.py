@@ -46,10 +46,13 @@ COUNT_FIELD, SIZE_FIELD, STRENGTH_FIELD, SPEED_FIELD, STYLE_FIELD = 'Star count'
 STAR_FIELDS = {COUNT_FIELD: L.SKY_STARS_DEFAULT, SIZE_FIELD: 1, STRENGTH_FIELD: L.SKY_TWINKLE_STRENGTH, SPEED_FIELD: L.SKY_TWINKLE_SPEED, STYLE_FIELD: 0}      # and their defaults
 DETAIL_LOD_FIELD = 'Detail LOD'
 MANY_CANDLES_FIELD = 'Candles on every forest tree'     # the forest and the candles (candle_words)
-DEFAULT_FIELDS = {'Snowfall': 129, 'Ambient motion': 130, 'Camera drift': 131, 'Window lights': 132, 'Reveal pace': 133,
-                  **{name: 134 + i for i, name in enumerate(LOOK_FIELDS)}, DETAIL_FIELD: 142, 'Camera motion': 143, 'Camera control': 144,
-                  FOREST_FIELD: 145, CANDLES_FIELD: 146, FOREST_CANDLES_FIELD: 147, MANY_CANDLES_FIELD: 148, FLICKER_FIELD: 149, TIME_FIELD: 150, HAZE_FIELD: 151,
-                  STARS_FIELD: 152, TWINKLE_FIELD: 153, **{name: 154 + i for i, name in enumerate(STAR_FIELDS)}, MOON_FIELD: 159, GLOW_FIELD: 160, DETAIL_LOD_FIELD: 161}
+# Each setting's number, for the tests and the defaults; the generator reads them from adventsettings.oad.
+DEFAULT_FIELDS = {'Time of day': 129, 'Snowfall': 130, 'Ambient motion': 131, 'Depth haze': 132, 'Forest': 133, 'Stars': 136, 'Star count': 137,
+                  'Star size': 138, 'Stars twinkle': 139, 'Twinkle strength': 140, 'Twinkle speed': 141, 'Twinkle style': 142, 'Moon': 145,
+                  'Moon glow': 146, 'Window lights': 149, 'Candles': 150, 'Forest candles': 151, 'Candles on every forest tree': 152,
+                  'Flicker': 153, 'Camera motion': 155, 'Camera drift': 156, 'Camera control': 157, 'Reveal pace': 158, 'Painted facades': 161,
+                  'Building detail': 162, 'Detail LOD': 163, 'Roof texture': 164, 'Wood side texture': 165, 'Plaster side texture': 166,
+                  'Terrace snow texture': 169, 'Terrace stone texture': 170, 'River ice texture': 171, 'Bank snow texture': 172}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed

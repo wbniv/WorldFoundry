@@ -293,35 +293,77 @@ def press_back():
     x.XCloseDisplay(display)
 
 
-def sky_live_run(args, fails):
-    """One run from the level's defaults: the form's keys of the Chromecast recipe (advent-sky-fps.py) set the scene, then switch each sky setting
-    off and on again. The app must stay in the wide shot throughout: the hold that opens the form is not a press of OK."""
-    import forth
+def sky_recipe():
+    """scripts/advent-sky-fps.py: the Chromecast recipe, its settings and the remote's way through the form's pages."""
     import importlib.util
     spec = importlib.util.spec_from_file_location('advent_sky_fps', Path(__file__).with_name('advent-sky-fps.py'))
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)
-    button = {'DPAD_LEFT': L.BTN_LEFT, 'DPAD_RIGHT': L.BTN_RIGHT}
+    return recipe
+
+
+def change_settings(r, recipe, changes):
+    """Open the Level Settings form, make the changes [(setting, key, presses)] with the recipe's keys, and close it."""
+    button = {'DPAD_LEFT': L.BTN_LEFT, 'DPAD_RIGHT': L.BTN_RIGHT, 'DPAD_UP': L.BTN_UP, 'DPAD_DOWN': L.BTN_DOWN}
+    r.c.inject_input('joystick1_raw', L.BTN_A, duration_frames=-1)
+    time.sleep(3)                                            # the hold itself: the form opens after a second of frames counted for 0.2 s at most
+    r.c.inject_input('joystick1_raw', 0, duration_frames=1)
+    time.sleep(1)
+    for key in recipe.route(changes):
+        r.press(button[key])
+        time.sleep(.7)                                       # two software-rendered frames between presses: the form shows no state on the bridge
+    press_back()
+    time.sleep(1)
+    r.wait_wall(1.0, 'the level to run again')
+
+
+def candles_live_run(args, fails):
+    """The candle settings through the form's pages, on 16 December: each choice and checkbox from the director's own cells, then Night across 18:00
+    and across 06:00 on the desktop level's own clock (WF_WALL_CLOCK: no device's or computer's clock is touched).
+    docs/plans/2026-12-04-advent-candles-and-time-of-day.md, Planned candle choices."""
+    recipe = sky_recipe()
+    cells = lambda r: tuple(int(r.value(c)) for c in (L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FOREST_CANDLES, L.VIS_MANY_CANDLES))
+    want = {'Candles Off': (0, 1, 0, 0), 'Candles Night': (0, 1, 0, 0), 'Window lights off': (1, 1, 1, 1), 'Forest candles off': (1, 1, 0, 1),
+            'Every forest tree off': (1, 1, 1, 0), 'Flicker off': (1, 1, 1, 1)}
+    r = Run('app', '2026-12-16T12:00:00', args.out, 'candles', args.size, ['--property=AdventSettings.Show framerate=0'])
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        expect(fails, 'candles, the defaults at 12:00: (candles, forest, forest candles, every forest tree)', cells(r), (1, 1, 1, 1))
+        r.shot('on-1200')
+        for label, changes in recipe.CASES['candles']:
+            change_settings(r, recipe, changes)
+            expect(fails, f'candles, {label} at 12:00', cells(r), want[label])
+            r.shot(label.lower().replace(' ', '-'))
+            change_settings(r, recipe, recipe.undo(changes))
+            expect(fails, f'candles, {label} undone', cells(r), (1, 1, 1, 1))
+        expect(fails, 'candles: the app is still in the wide shot', int(r.value(L.C_PHASE)), L.PH_WIDE)
+    finally:
+        r.close()
+    for clock, hour, before, after in (('17:59:30', 18, 0, 1), ('05:59:30', 6, 1, 0)):
+        r = Run('app', f'2026-12-16T{clock}', args.out, f'candles-night-{hour:02}', args.size, ['--property=AdventSettings.Show framerate=0', '--property=AdventSettings.Candles=2'])
+        try:
+            r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+            expect(fails, f'candles, Night at {clock}: (lit, still before {hour:02}:00)', (int(r.value(L.VIS_CANDLES)), r.wall() < hour * 3600), (before, True))
+            r.shot('before')
+            r.until(L.VIS_CANDLES, lambda v: int(v) == after, f'the candles to change at {hour:02}:00', timeout=180)
+            late = r.wall() - hour * 3600
+            expect(fails, f'candles, Night changes at {hour:02}:00 and not before (seen {late:.2f} s after)', late >= 0, True)
+            r.wait_wall(1.0, 'a second')
+            r.shot('after')
+        finally:
+            r.close()
+
+
+def sky_live_run(args, fails):
+    """One run from the level's defaults: the form's keys of the Chromecast recipe (advent-sky-fps.py) set the scene, then switch each sky setting
+    off and on again. The app must stay in the wide shot throughout: the hold that opens the form is not a press of OK."""
+    import forth
+    recipe = sky_recipe()
     base = forth.moon_forth.MOON_VISIBILITY_BASE
     r = Run('app', '2026-12-20T12:00:00Z', args.out, 'live', args.size, ['--property=AdventSettings.Show framerate=0'])
 
-    def tap(bits):
-        r.press(bits)
-        time.sleep(.7)                                       # two software-rendered frames between presses: the form shows no state on the bridge
-
     def visit(changes):
-        r.c.inject_input('joystick1_raw', L.BTN_A, duration_frames=-1)
-        time.sleep(3)                                        # the hold itself: the form opens after a second of frames counted for 0.2 s at most
-        r.c.inject_input('joystick1_raw', 0, duration_frames=1)
-        time.sleep(1)
-        row = 0
-        for field, key, presses in changes:
-            for bits in [L.BTN_DOWN] * (recipe.ROWS[field] - row) + [button[key]] * presses:
-                tap(bits)
-            row = recipe.ROWS[field]
-        press_back()
-        time.sleep(1)
-        r.wait_wall(1.0, 'the level to run again')
+        change_settings(r, recipe, changes)
 
     def check(label, want):
         shown = [i for i in range(32) if int(r.value(base + i))]
@@ -357,6 +399,31 @@ def sky_live_run(args, fails):
         r.close()
 
 
+def settings_pages_run(args, fails):
+    """The Level Settings form, page by page (advent-sky-fps.py's pages()): one picture of each page's top and, where it is longer than the screen, its end."""
+    recipe = sky_recipe()
+    button = {'DPAD_RIGHT': L.BTN_RIGHT, 'DPAD_UP': L.BTN_UP, 'DPAD_DOWN': L.BTN_DOWN}
+    r = Run('app', '2026-12-20T12:00:00Z', args.out, 'form', args.size, ['--property=AdventSettings.Show framerate=0'])
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        for title, names in recipe.pages():
+            for at, name in (('top', names[0]), ('end', names[-1])) if len(names) > 5 else (('top', names[0]),):
+                r.c.inject_input('joystick1_raw', L.BTN_A, duration_frames=-1)
+                time.sleep(3)                                # as in sky_live_run: the hold opens the form
+                r.c.inject_input('joystick1_raw', 0, duration_frames=1)
+                time.sleep(1)
+                for key in recipe.route([(name, '', 0)]):
+                    r.press(button[key])
+                    time.sleep(.7)
+                r.shot(f"{title.lower().replace(' ', '-')}-{at}")
+                press_back()
+                time.sleep(1)
+                r.wait_wall(1.0, 'the level to run again')
+                expect(fails, f'{title}, {at}: the app is still in the wide shot', int(r.value(L.C_PHASE)), L.PH_WIDE)
+    finally:
+        r.close()
+
+
 def probe_run(args, fails):
     n = args.probe
     extra = [f'--vram-slot-width={n}', f'--vram-slot-height={n}', '--vram-perm-width=1024', '--vram-perm-height=1024',
@@ -381,6 +448,8 @@ def main() -> int:
     ap.add_argument('--night-sky', nargs='*', choices=tuple(SKY), default=None, metavar='NAME', help='the night-sky captures, all or the named: ' + ', '.join(SKY))
     ap.add_argument('--level', default='app', help='with --night-sky: app, dream or a level name')
     ap.add_argument('--night-sky-live', action='store_true', help='one run: the Chromecast recipe\'s keys (advent-sky-fps.py) in the Level Settings form, each sky setting off and on again')
+    ap.add_argument('--candles-live', action='store_true', help='the candle settings through the form with the same keys, and Night across 18:00 and 06:00')
+    ap.add_argument('--settings-pages', action='store_true', help='one picture of each page of the Level Settings form (two of a long one)')
     ap.add_argument('--probe', type=int, default=0, metavar='N')
     ap.add_argument('--halmem', type=int, default=0, metavar='BYTES', help='with --probe: the engine heap (desktop only)')
     ap.add_argument('--out', type=Path, default=Path('/build/advent-24/captures') if Path('/build').is_dir()
@@ -397,8 +466,12 @@ def main() -> int:
         looks_run(args, fails)
     if args.night_sky is not None:
         sky_run(args, fails)
-    if args.night_sky_live:
+    if args.settings_pages:
+        settings_pages_run(args, fails)
+    elif args.night_sky_live:
         sky_live_run(args, fails)
+    if args.candles_live:
+        candles_live_run(args, fails)
     if args.probe:
         probe_run(args, fails)
     print('PASS' if not fails else f'FAIL ({len(fails)}): ' + ', '.join(fails))

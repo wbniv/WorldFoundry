@@ -86,7 +86,10 @@ void build(wfprops::Form& editor,bool phone,int w,int h,std::vector<PhonepadRect
  if(phone){text(225,350,4,"Edit properties on your connected phone");}
  else {
   size_t sectionStart=f.section>5?f.section-5:0;
-  for(size_t i=sectionStart;i<f.titles.size()&&i<sectionStart+6;++i)item(f.rail&&i==f.section,225,240+(i-sectionStart)*85,330,68,f.titles[i]);
+  for(size_t i=sectionStart;i<f.titles.size()&&i<sectionStart+6;++i){const float y=240+(i-sectionStart)*85;item(f.rail&&i==f.section,225,y,330,68,f.titles[i]);
+   // The page whose rows are on the right keeps a mark while the focus is on a row: a lighter card with a bar at its left edge (Will, 2026-12-16).
+   if(!f.rail&&i==f.section&&f.titles.size()>1){rect(225,y,330,68,0x35563fffu);rect(225,y,8,68,0xefce83ffu);}
+  }
   if(f.section<f.sections.size()){
    const auto& rows=f.sections[f.section];
    auto options=[](const wfprops::Field& field){std::vector<std::string> labels;size_t start=0;while(start<=field.choices.size()){auto end=field.choices.find('|',start);labels.push_back(field.choices.substr(start,end==std::string::npos?end:end-start));if(end==std::string::npos)break;start=end+1;}return labels;};

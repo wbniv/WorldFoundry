@@ -3,6 +3,8 @@
 
   --set sky (the default)        each sky setting off and on again
   --set stars                    240 stars, 240 large ones, Sparkle, no stars at all, and snow with the moving camera, each against the defaults
+  --set candles                  Candles Off and Night (lit from 18:00 to 06:00 by the device's own clock, so the hour of the run decides what Night shows), Window lights
+                                 off (the candles stay), and the forest and flicker checkboxes off (docs/plans/2026-12-04-advent-candles-and-time-of-day.md)
 
   recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
                                  the Level Settings form, then change one thing and put it back, with a window of steady frames each time
@@ -10,23 +12,55 @@
   analyse EVIDENCE_DIR...        FPS of every window of those jobs (input-timeline.json and run-1/presents-ns.json), and each setting's cost:
                                  its window against the mean of the windows with everything on before and after it
 
-The rows of the form are checked against the level by `check-advent-24-buildings.py --night-sky-live`, which drives the same form.
+The way through the form's pages is read from adventsettings.oas and checked against the level by `check-advent-24-buildings.py --night-sky-live`, which drives the same form.
 """
 import argparse
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
 
-# presses of Down from the top of the Advent Calendar sheet (the order of the fields in wfsource/source/oas/adventsettings.oas)
-ROWS = {'Snowfall': 0, 'Camera motion': 14, 'Time of day': 21, 'Stars': 23, 'Stars twinkle': 24, 'Star count': 25, 'Star size': 26, 'Twinkle strength': 27,
-        'Twinkle speed': 28, 'Twinkle style': 29, 'Moon': 30, 'Moon glow': 31}
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def pages(oas: Path = ROOT / 'wfsource/source/oas/adventsettings.oas'):
+    """[(page title, [setting, ...])] of the Level Settings form: every sheet of the .oas is a page, in this order."""
+    out = []
+    for line in oas.read_text(encoding='utf-8').splitlines():
+        if found := re.match(r'\s*PROPERTY_SHEET_HEADER\(([^,)]+)', line):
+            out.append((found[1], []))
+        elif (found := re.match(r'\s*TYPEENTRY\w+\(([^,]+),', line)) and 'SHOW_AS_HIDDEN' not in line:
+            out[-1][1].append(found[1])
+        elif re.match(r'\s*@include global_settings\.inc', line):
+            out += pages(oas.with_name('global_settings.inc'))
+    return out
+
+
+def route(changes, sheets=None):
+    """The remote's keys for [(setting, key, presses)] in a form that has just opened (first page, first row). Up on a page's first row goes to the list
+    of pages, Up and Down choose one there, and Right enters it at its first row."""
+    place = {name: (page, row) for page, (_, names) in enumerate(sheets or pages()) for row, name in enumerate(names)}
+    keys, page, row = [], 0, 0
+    for field, key, presses in changes:
+        to_page, to_row = place[field]
+        if to_page != page:
+            keys += ['DPAD_UP'] * (row + 1) + ['DPAD_DOWN' if to_page > page else 'DPAD_UP'] * abs(to_page - page) + ['DPAD_RIGHT']
+            page, row = to_page, 0
+        keys += ['DPAD_DOWN' if to_row > row else 'DPAD_UP'] * abs(to_row - row) + [key] * presses
+        row = to_row
+    return keys
+
+
 SETUP = (('Snowfall', 'DPAD_LEFT', 1), ('Camera motion', 'DPAD_LEFT', 3), ('Time of day', 'DPAD_RIGHT', 3))       # off, Still, Night
 OFF = (('Stars', ['Stars']), ('Stars twinkle', ['Stars twinkle']), ('Moon', ['Moon']), ('Moon glow', ['Moon glow']), ('All four', ['Stars', 'Moon']))
 MORE = ('Star count', 'DPAD_RIGHT', 16)                                          # from 80 to 240, ten a press
 CASES = {'sky': [(f'{label} off', [(f, 'DPAD_LEFT', 1) for f in fields]) for label, fields in OFF],
          'stars': [('240 stars', [MORE]), ('240 large stars', [MORE, ('Star size', 'DPAD_RIGHT', 1)]), ('Sparkle', [('Twinkle style', 'DPAD_RIGHT', 1)]),
-                   ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])]}
+                   ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])],
+         'candles': [('Candles Off', [('Candles', 'DPAD_LEFT', 1)]), ('Candles Night', [('Candles', 'DPAD_RIGHT', 1)]), ('Window lights off', [('Window lights', 'DPAD_LEFT', 1)]),
+                     ('Forest candles off', [('Forest candles', 'DPAD_LEFT', 1)]), ('Every forest tree off', [('Candles on every forest tree', 'DPAD_LEFT', 1)]),
+                     ('Flicker off', [('Flicker', 'DPAD_LEFT', 1)])]}
 BACK = {'DPAD_LEFT': 'DPAD_RIGHT', 'DPAD_RIGHT': 'DPAD_LEFT'}
 
 
@@ -44,12 +78,9 @@ def score(window: float, which: str = 'sky'):
         nonlocal at
         keys.append({'at': round(at, 3), 'key': 'DPAD_CENTER', 'action': 'hold', 'ms': HOLD})
         at += HOLD / 1000 + OPEN
-        row = 0
-        for field, key, presses in changes:
-            for name in ['DPAD_DOWN'] * (ROWS[field] - row) + [key] * presses:
-                keys.append({'at': round(at, 3), 'key': name, 'action': 'hold', 'ms': PRESS})
-                at += STEP
-            row = ROWS[field]
+        for name in route(changes):
+            keys.append({'at': round(at, 3), 'key': name, 'action': 'hold', 'ms': PRESS})
+            at += STEP
         keys.append({'at': round(at, 3), 'key': 'BACK', 'action': 'hold', 'ms': PRESS})
         at += SETTLE
 
