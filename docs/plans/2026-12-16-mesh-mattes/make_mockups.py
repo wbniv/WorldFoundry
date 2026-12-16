@@ -46,7 +46,6 @@ mesh = (common('GompaSkyDay', 'Matte') + "<div class='f'><label>Visibility Mailb
         "<div class='grp'>Matte Mesh</div>"
         "<div class='f'><label>Mesh Name</label><div class='v new'>gompaskyday.iff</div></div>"
         "<div class='f'><label>Layer</label><div class='v new'>2 &nbsp;<span style='color:#aaa'>(drawn after 1, before 3)</span></div></div>"
-        "<div class='f'><label>Follow Camera</label><div class='v new'>☐ off</div></div>"
         "<div class='grp'>Mailboxes the sky already uses</div>"
         "<div class='f'><label>Material Opacity (3051)</label><div class='v dim'>written by the level script</div></div>"
         "<div class='note'>Drawn before every room, in Layer order, never depth-sorted and never written to depth. "

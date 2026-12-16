@@ -1,6 +1,6 @@
 # Mesh mattes: sky domes become the engine's background, and the colour matte works
 
-**Status:** proposal for Will's review, 2026‑12‑16. · **Asked:** "fold" (Will, 2026‑12‑16: fold the backdrop material flag into the matte class). · **Follows:** [Gompa layout 3, step 7](2026-12-15-gompa-village-climb.md) (the dusk measurements) · **Engine:** yes; Will's permission is this request.
+**Status:** approved 2026‑12‑16 (D1 yes, D2 dropped, D3 leave); in progress. · **Asked:** "fold" (Will, 2026‑12‑16: fold the backdrop material flag into the matte class). · **Follows:** [Gompa layout 3, step 7](2026-12-15-gompa-village-climb.md) (the dusk measurements) · **Engine:** yes; Will's permission is this request.
 
 ## In short
 
@@ -48,7 +48,6 @@ Sky domes are built by [`sky_dome.build`](../../wflevels/clock_common/sky_dome.p
 - `Matte Type` gains a fourth value, **Mesh**: `None|Color|Image|Mesh`.
 - A Mesh matte uses the existing `Mesh Name` field (its show condition widened to Model Type Matte) and a new **Layer** (an integer: lower draws first; equal Layers keep level order).
 - Visibility and opacity keep using the mailboxes every actor has: `Visibility Mailbox` and `EMAILBOX_MATERIAL_OPACITY` (3051), which the sky scripts already write.
-- **Follow Camera** is decision D2 below, not part of the default build.
 
 ### Drawing order
 
@@ -132,9 +131,9 @@ stateDiagram-v2
 
 ## Decisions for Will
 
-- **D1. Clear colour for all 20 levels.** Proposal: yes, honour what each level declares, and accept the visible change; before‑and‑after captures of each are part of verification. Alternative: honour it only in the sky levels.
-- **D2. Follow Camera.** A Mesh matte centred on the camera each frame, so it acts as an infinitely distant sky that never clips and can be small. Proposal: build the field but leave it off for the four skies, so their look does not change now; turn it on per level later.
-- **D3. Image matte.** Proposal: leave it as it is (unused, unchecked); a separate item if a level ever wants it.
+- **D1. Clear colour for all 20 levels.** Proposal: yes, honour what each level declares, and accept the visible change; before‑and‑after captures of each are part of verification. Alternative: honour it only in the sky levels. **Will, 2026‑12‑16: "sure".**
+- **D2. Follow Camera.** ~~A Mesh matte centred on the camera each frame.~~ **Dropped. Will, 2026‑12‑16: "why? that's meaningless."** A matte is drawn first and never writes depth, so it is already behind everything; a field that no level turns on is dead weight.
+- **D3. Image matte.** Proposal: leave it as it is (unused, unchecked); a separate item if a level ever wants it. **Will, 2026‑12‑16: "yeah, pretty much".**
 
 ## Steps
 
