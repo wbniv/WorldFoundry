@@ -235,6 +235,15 @@ Changes from the placement plan, each found by a check:
       | Dusk, every house's windows lit | 838 | 742 | 1.93&nbsp;MB | 102 | 36&nbsp;718 |
 
       **Found: the part-transparent sky domes.** At dusk the day dome (opacity = daylight) and the warm dome (0.85 × warm) are both between 0 and 1, so their 3&nbsp;000‑odd triangles go one by one through the engine's depth-sorted translucent queue, and the batch breaks at nearly every triangle: about 600 extra draws and uploads a frame. Drawn opaque, the same triangles cost nothing extra, so the layers themselves are not the cost; their transparency is. The windows are not it. In Local this happens for about an hour at each dawn and dusk (the crossfade); with Time of day set to Dawn or Dusk, all the time. A fix needs a choice: a level-side one (opaque domes, with the crossfade baked into a few precomposed dome textures) or an engine one (draw a whole translucent mesh that sits behind everything as one batch, outside the sort), which needs Will's permission.
+      **Engine fix, 2026‑12‑16 (Will: "fix engine"):** a new material flag, `Material::BACKDROP` (4096, `wf_backdrop` in Blender, `backdrop=True` in `sky_dome.build`), tells the translucent queue in `backend_factory.cc` to draw that material's faces first and in submission order, one batch each, instead of depth‑sorting them face by face; the sky layers are submitted outermost first. Only Gompa opts in. `tests/test_translucent_queue.py` covers two nested domes whose faces alternate in depth, and fails with the ordering taken out. The same probe, the engine library rebuilt (installed hash checked):
+
+      | cast1, 08:07 | fps on screen | render p50 | draws | upload bytes |
+      |---|---:|---:|---:|---:|
+      | Dusk before (J‑caccd70340f0) | 11.15 | 77.1 ms | 810 | 1.93 MB |
+      | Dusk, backdrop skies (J‑864288b528d7) | 20.38 | 38.7 ms | 253 | 1.93 MB |
+      | Day (J‑da2c486bde21) | 29.18 | 22.4 ms | 273 | 0.58 MB |
+
+      The draws are back to Day's, but Dusk still streams 1.93 MB a frame: the part‑transparent dome triangles go through the per‑frame vertex stream, where opaque ones stay in the static‑mesh cache on the GPU. The rest of the gap is that stream and the blending of two full‑screen domes.
     - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.

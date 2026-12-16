@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_cross_actor_sort_state_and_frame_lifetime(tmp_path):
+    """Also: backdrop faces (Material::BACKDROP) draw first, in submission order, so nested sky domes stay one batch each."""
     # Small platform/allocator adapters let us compile the production compositor
     # without a window. Backend records verify submitted geometry and state.
     files = {
@@ -121,6 +122,26 @@ int main() {
  assert(backend.draws.size()==drawStart+40);
  assert(backend.ambientCalls-before<=1);
  for(int i=0;i<40;++i) assert(backend.draws[drawStart+i].dark==(i%2?0x550000u:0x330000u));
+ assert(testMemory.allocated==0);
+ // Backdrops (Material::BACKDROP, a sky dome) draw first and in submission order, whatever their depth: two
+ // nested domes whose faces alternate in depth stay one run each (Gompa at dusk broke the batch at every face).
+ // Ordinary translucent faces after them keep the far-to-near sort.
+ r.SetTexturePalette(false,0,0xffffff);
+ const size_t backStart=backend.draws.size();
+ auto at=[&](float z,float x,float o,bool back){ v.z=z; v.x=x; r.SetOpacity(o); r.SetBackdrop(back); submit(); };
+ at(-5,1,.3f,false);                                    // a near cloud, submitted first
+ for(int i=0;i<4;++i) at(-90.f+i*2,10,.6f,true);         // the outer dome, faces at -90 -88 -86 -84
+ for(int i=0;i<4;++i) at(-89.f+i*2,20,.7f,true);         // the inner dome, faces between them
+ at(-30,2,.4f,false);                                   // a farther cloud
+ r.SetBackdrop(false); r.EndFrame();
+ assert(backend.draws.size()==backStart+10);
+ for(int i=0;i<4;++i) assert(backend.draws[backStart+i].x==10 && backend.draws[backStart+i].z==-90.f+i*2);
+ for(int i=0;i<4;++i) assert(backend.draws[backStart+4+i].x==20 && backend.draws[backStart+4+i].opacity==.7f);
+ assert(backend.draws[backStart+8].x==2 && backend.draws[backStart+9].x==1);   // then far-to-near
+ // An opaque face ignores the flag.
+ r.SetBackdrop(true); r.SetOpacity(1); v.x=3; submit(); r.SetBackdrop(false);
+ assert(backend.draws.back().x==3 && backend.draws.back().opacity==1);
+ r.EndFrame();
  assert(testMemory.allocated==0);
 }
 '''
