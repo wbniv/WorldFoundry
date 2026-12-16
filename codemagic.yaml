@@ -328,14 +328,14 @@ workflows:
           fi
 
           # run_device LABEL UDID NAME — never aborts the step; appends one
-          # "label|name|install|launch|alive|colours" line to $VERDICT.
+          # "label|name|install|launch|alive|colours|dominant|checks" line to $VERDICT.
           run_device() {
             local label="$1" udid="$2" name="$3"
             local shot="$CM_BUILD_DIR/ios-$label-screenshot.png"
             local log="$CM_BUILD_DIR/ios-$label-launch.log"
             local out="$CM_BUILD_DIR/ios-$label-stdout.tmp"
             local err="$CM_BUILD_DIR/ios-$label-stderr.tmp"
-            local install=no launch=no alive=no colours=0 dominant=100 pid="" launch_out=""
+            local install=no launch=no alive=no colours=0 dominant=100 pid="" launch_out="" checks=not-run
             local marker="$CM_BUILD_DIR/.ios-$label-start"
             touch "$marker"
             echo "=== $label: $name ($udid) ==="
@@ -343,7 +343,7 @@ workflows:
             xcrun simctl boot "$udid" || true
             if ! xcrun simctl bootstatus "$udid" -b; then
               echo "$label: boot failed"
-              echo "$label|$name|$install|$launch|$alive|$colours|$dominant" >> "$VERDICT"
+              echo "$label|$name|$install|$launch|$alive|$colours|$dominant|$checks" >> "$VERDICT"
               return 0
             fi
             echo "--- install ---"
@@ -368,21 +368,19 @@ workflows:
               sleep 2
               xcrun simctl launch "$udid" "$BUNDLE_ID"
               sleep 3
-              if ! grep -q 'loading-trace: presented generation=' "$err" "$out"; then
-                echo "$label: loading first-frame notification missing"
-                tail -100 "$err" || true
-                return 1
+              # Record what is wrong and carry on: returning here used to lose the
+              # launch log, the screenshot and the crash report that say why.
+              checks=""
+              grep -q 'loading-trace: presented generation=' "$err" "$out" || checks="$checks no-first-frame"
+              if [ "${WF_LOADING_CI_FIXTURE:-0}" = 1 ]; then   # else the app carries no picture
+                grep -q 'loading-ui: shown .*art=yes' "$err" "$out" || checks="$checks no-loading-artwork"
               fi
-              if ! grep -q 'loading-ui: shown .*art=yes' "$err" "$out" || ! grep -q 'loading-ui: removed' "$err" "$out"; then
-                echo "$label: loading artwork show/remove notification missing"
-                tail -100 "$err" || true
-                return 1
-              fi
+              grep -q 'loading-ui: removed' "$err" "$out" || checks="$checks loading-screen-not-removed"
               python3 "$CM_BUILD_DIR/tests/check_frame_rate_log.py" "$out" --resume || {
                 grep 'FPS CHECK' "$out" || true
-                tail -50 "$out"
-                return 1
+                checks="$checks frame-rate"
               }
+              checks=${checks:- ok}; checks=${checks# }; checks=${checks// /,}
               # Simulator apps are host processes, so ps sees the launched pid.
               if ps -p "$pid" > /dev/null 2>&1; then alive=yes; fi
               echo "--- screenshot ---"
@@ -411,7 +409,7 @@ workflows:
             fi
             {
               echo "=== $label: $name ($udid) on ${RUNTIME} ==="
-              echo "install=$install launch=$launch pid=${pid:-none} alive_after_20s=$alive centre_colours=$colours dominant_pct=$dominant"
+              echo "install=$install launch=$launch pid=${pid:-none} alive_after_20s=$alive centre_colours=$colours dominant_pct=$dominant checks=$checks"
               echo "=== stdout ==="; cat "$out" 2>/dev/null || true
               echo "=== stderr ==="; cat "$err" 2>/dev/null || true
               echo "=== unified log (wf_game, last 2m) ==="
@@ -433,7 +431,7 @@ workflows:
             rm -f "$marker" "$marker.crashes"
             xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
             xcrun simctl shutdown "$udid" || true
-            echo "$label|$name|$install|$launch|$alive|$colours|$dominant" >> "$VERDICT"
+            echo "$label|$name|$install|$launch|$alive|$colours|$dominant|$checks" >> "$VERDICT"
           }
 
           if [ -n "${IPHONE_ID:-}" ]; then run_device iphone "$IPHONE_ID" "$IPHONE_NAME"; fi
@@ -473,12 +471,12 @@ workflows:
             if [ -z "$line" ]; then
               echo "IOS $upper: FAIL (no $label simulator available)"; rc=1; continue
             fi
-            IFS='|' read -r _ name install launch alive colours dominant <<EOF
+            IFS='|' read -r _ name install launch alive colours dominant checks <<EOF
           $line
           EOF
-            echo "$label: $name install=$install launch=$launch alive_after_20s=$alive centre_colours=$colours dominant_pct=${dominant:-100} (OK needs centre_colours > 50)"
+            echo "$label: $name install=$install launch=$launch alive_after_20s=$alive centre_colours=$colours dominant_pct=${dominant:-100} checks=$checks (OK needs centre_colours > 50 and checks=ok)"
             if [ "$install" = yes ] && [ "$launch" = yes ] && [ "$alive" = yes ] \
-               && [ "${colours:-0}" -gt 50 ] 2>/dev/null; then
+               && [ "$checks" = ok ] && [ "${colours:-0}" -gt 50 ] 2>/dev/null; then
               echo "IOS $upper: OK"
             else
               echo "IOS $upper: FAIL"; rc=1
@@ -488,10 +486,10 @@ workflows:
             line=$(grep "^$label|" "$VERDICT" || true)
             [ -n "$line" ] || continue
             upper=$(echo "$label" | tr '[:lower:]-' '[:upper:] ')
-            IFS='|' read -r _ name install launch alive colours dominant <<EOF
+            IFS='|' read -r _ name install launch alive colours dominant checks <<EOF
           $line
           EOF
-            echo "$label: $name install=$install launch=$launch alive_after_20s=$alive centre_colours=$colours dominant_pct=${dominant:-100}"
+            echo "$label: $name install=$install launch=$launch alive_after_20s=$alive centre_colours=$colours dominant_pct=${dominant:-100} checks=$checks"
             if [ "$install" = yes ] && [ "$launch" = yes ] && [ "$alive" = yes ] \
                && [ "${colours:-0}" -gt 50 ] 2>/dev/null; then
               echo "IOS $upper: OK (informational)"
@@ -1114,12 +1112,18 @@ workflows:
           # when it does not. The log distinguishes the two cases explicitly.
           WF_GAME="$CM_BUILD_DIR/engine/wf_game.app/Contents/MacOS/wf_game"
           LEVEL="$CM_BUILD_DIR/wflevels/snowgoons-blender/snowgoons-standalone.iff"
+          # screencapture needs the Screen Recording grant; without it the picture of
+          # the loading screen failed with "could not create image from display".
+          bash "$CM_BUILD_DIR/scripts/macos/close-paths-ci.sh" --grant-only
           cd wfsource/source/game
+          rm -f "$CM_BUILD_DIR/macos-windowed.log"
           ( WF_LOADING_TRACE=1 WF_LOADING_TEST_HOLD_MS=4000 "$WF_GAME" --windowed --frame-step-smoke=30 --cycles=1 -L"$LEVEL" -rate20 \
             --no-fps --capture-frame=20="$CM_BUILD_DIR/macos-frame20-windowed.png" \
             2>&1 | tee "$CM_BUILD_DIR/macos-windowed.log" ) &
           load_pid=$!
-          sleep 2
+          # The engine holds the loading screen for 4 s after it prints this line.
+          until grep -q 'loading-ui: shown' "$CM_BUILD_DIR/macos-windowed.log" 2>/dev/null \
+                || ! kill -0 "$load_pid" 2>/dev/null; do sleep 0.1; done
           screencapture -x "$CM_BUILD_DIR/macos-loading-screen.png" || true
           wait "$load_pid" || true
           # TODO.md:7 — -width/-height must actually reach the window, not just
