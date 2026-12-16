@@ -14,7 +14,7 @@
 | 1 Fitted fronts | 19 doors: 1, 2, 3, 4, 6 to 15, 17, 19, 21, 22 and 24 (`fronts.KINDS`) | 16 and 18 (timber houses) and 5, 20 and 23 (round towers) keep plain bodies: 19 + 5 = 24, none is missing. Q5 (day 9 as a gatehouse) has no answer from Will |
 | 2 Window relief | Frame, reveal and sill on the 21 buildings that are not round | Nothing |
 | 3 Landmarks | Day 10 awning, day 14 curved roofs and skirts, day 7 hood, dormers and beams; Will approved days 3, 7, 10, 14 and 24 on 2026‑12‑04 | Nothing |
-| 4 Frames not square | The yaw (at most 0.8°) and the plinth | **The bevels, the batter and the ridge sag** of design point 5. The bevel and the batter were left out on purpose: the painting is flat over the full width, so it would have floated at a bevelled corner. The sag was never mentioned again |
+| 4 Frames not square | The yaw (at most 0.8°) and the plinth; **since 2026‑12‑16 also the bevels, the batter and the ridge sag** (`fronts.Soft`), always on | Nothing. The bevel and the batter had been left out on purpose, because the painting is flat over the full width and would have floated at a bevelled corner; it is now folded round the corner |
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases | Verification steps 1 to 4 were never written back |
 | 6 Side walls (added 2026‑12‑16) | Nothing | The side walls are blank, and the moving camera shows them all the time |
 

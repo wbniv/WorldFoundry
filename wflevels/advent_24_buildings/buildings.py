@@ -8,7 +8,8 @@ footprint so the neighbouring houses and the plaque assemblies retain their spac
 WINDMILL_HUB_DZ = 1.0     # the windmill's sails hub above the top of its tower (blender_create_advent_24_buildings.py puts the sails platform there)
 
 
-def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0):
+def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0, soft=None):
+    """soft: the softened outline of the body (fronts.Soft), for what follows a wall; None is a square one."""
     roof = colour('#4a3426')
     snow = colour('#e5e8ec')
     gold = colour('#d5ab4a')
@@ -23,15 +24,16 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0):
             g.box(x + w * .28, y + d * .14, top + fitted - .1, .85, .85, .22, snow, snowy=False)    # snowy would pile cones on the cap
         return
     # Frame only the sides and upper edge: the numbered door and swing remain clear.
+    post = .075 if soft else 0.0                             # corner posts end where the bevel starts
     if n in (1, 7, 18, 24):
         for side in (-1, 1):
-            g.box(x + side * (w/2 - .20), front + .08, z, .26, .20, h, roof, snowy=False)
+            g.box(x + side * (w/2 - .20 - post), front + .08, z, .26, .20, h, roof, snowy=False)
         g.box(x, front + .08, top - .30, w, .20, .26, roof, snowy=False)
     elif n in (2, 4, 8, 12, 19, 21):
         g.box(x, front + .08, top - .30, w, .20, .24, gold if n == 21 else snow, snowy=False)
     elif n in (3, 10, 11, 13, 16):
         for side in (-1, 1):
-            g.box(x + side * (w/2 - .18), front + .08, z, .22, .20, h, stone, snowy=False)
+            g.box(x + side * (w/2 - .18 - post), front + .08, z, .22, .20, h, stone, snowy=False)
     if n in (1, 7, 18, 24):
         # Chimney is behind the eave and away from the plaque's swing.
         g.box(x + w * .28, y + d * .14, top, .65, .65, chimney, stone)
@@ -81,7 +83,8 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0):
         g.box(x, y-d*.31, top+.7, w*.9, .25, .3, gold)
     elif n == 23:
         for fraction in (.28, .62):
-            g.cylinder(x, y, z + h*fraction, w + .03, d + .03, .32, colour('#b33a37'))
+            low, high = (soft.lean(h*fraction + k) if soft else 0.0 for k in (0, .32))
+            g.cylinder(x, y, z + h*fraction, w + .03 - 2*low, d + .03 - 2*low, .32, colour('#b33a37'), lean=high - low)
         # No lantern, gallery or roof on top (Will, 2026-12-04: "you could just get rid of the new top, too -- it's already a very tall building"):
         # the art shows only the white tower and its two red bands, and the tower ends flat.
     elif n == 20:

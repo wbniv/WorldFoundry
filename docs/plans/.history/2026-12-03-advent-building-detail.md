@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/cc8020487) | Advent building detail: what is built, what is left |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/5c3163adb) | Advent: day 5's crown takes the stone texture and day 20's cap the shingle texture |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/825461222) | Advent: the roof texture is mapped at a fixed 3.5 m a repeat on every roof |
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/fd2714976) | Advent: day 23 loses its added top; the windmill's sails turn once every 10 seconds |
@@ -34,6 +35,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+cc8020487	author	Will Norris
+cc8020487	added	25
+cc8020487	deleted	0
+cc8020487	files	1
+cc8020487	body	The plan gets a status table, phase by phase, and the way the rest will be\nbuilt: soft corners with the painting folded round them, and modelled relief\non the side walls. The TODO item says what is left.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 5c3163adb	author	Will Norris
 5c3163adb	added	4
 5c3163adb	deleted	0
