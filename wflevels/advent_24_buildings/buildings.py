@@ -8,7 +8,7 @@ footprint so the neighbouring houses and the plaque assemblies retain their spac
 WINDMILL_HUB_DZ = 1.0     # the windmill's sails hub above the top of its tower (blender_create_advent_24_buildings.py puts the sails platform there)
 
 
-def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
+def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0):
     roof = colour('#4a3426')
     snow = colour('#e5e8ec')
     gold = colour('#d5ab4a')
@@ -34,8 +34,8 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None):
             g.box(x + side * (w/2 - .18), front + .08, z, .22, .20, h, stone, snowy=False)
     if n in (1, 7, 18, 24):
         # Chimney is behind the eave and away from the plaque's swing.
-        g.box(x + w * .28, y + d * .14, top, .65, .65, 2.0, stone)
-        g.box(x + w * .28, y + d * .14, top + 1.9, .85, .85, .22, snow)
+        g.box(x + w * .28, y + d * .14, top, .65, .65, chimney, stone)
+        g.box(x + w * .28, y + d * .14, top + chimney - .1, .85, .85, .22, snow, snowy=False)
     elif n in (2, 8, 19):
         # Projecting cornice and columns at the outer edges of the front.
         g.box(x, y - d/2 + .18, top - .35, w, .36, .35, snow)

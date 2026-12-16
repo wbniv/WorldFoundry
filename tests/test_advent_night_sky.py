@@ -47,7 +47,7 @@ def on_screen(point, azimuth_deg=0.0):
 
 def stars_in_view(azimuth_deg):
     out = []
-    for star in (s for group in sky.stars() for s in group):
+    for star in sky.stars()[:L.SKY_STARS_DEFAULT]:
         column, row, depth = project(sky.star_point(star['azimuth'], star['z']), azimuth_deg)
         if depth > 0 and 0 < column < 1920 and 0 < row < SKYLINE:
             out.append((star, column, row, depth))
@@ -93,7 +93,7 @@ def test_halo_fades_outwards_and_lies_behind_the_moon():
     assert list(sky.GLOW_RADII) == sorted(sky.GLOW_RADII) and len(sky.GLOW_RADII) >= 6
     behind = [on_screen(polygon[0])[2] for polygon in sky.glow()]
     assert min(behind) > max(on_screen(p)[2] for polygon in sky.moon(16) for p in polygon)
-    for star in (s for group in sky.stars() for s in group):
+    for star in sky.stars():
         x, y, z = sky.star_point(star['azimuth'], star['z'])
         assert math.dist((x, z), (sky.MOON_POS[0], sky.MOON_POS[2])) > 2.5 * sky.MOON_R or y < 40      # clear of the brighter halo
 
@@ -102,7 +102,7 @@ def test_behind_the_forest_and_inside_the_sky_dome():
     forest = max(tree['base'][1] + max(r for _, r, _ in tree['tiers']) for tree in candles.forest())
     place = lambda p: tuple(a + b for a, b in zip(p, sky.MOON_POS))
     everything = [place(p) for i in range(32) for polygon in sky.moon(i) for p in polygon] + [place(p) for polygon in sky.glow() for p in polygon] \
-        + [p for group in sky.stars() for s in group for polygon in sky.star(s) for p in polygon]
+        + [sky.star_point(s['azimuth'], s['z'], a * r, b * r) for s in sky.stars() for r in (s['r'] * L.SKY_STAR_SIZES[-1],) for a, b in ((-1, 0), (1, 0), (0, 1), (0, -1))]
     assert sky.MOON_POS[1] - sky.MOON_R > forest
     for x, y, z in everything:
         assert (x * x + y * y) / 140 ** 2 + ((z - 8) / 100) ** 2 < 1        # the dome's inner layer, less its facets
@@ -110,5 +110,33 @@ def test_behind_the_forest_and_inside_the_sky_dome():
 
 def test_triangles():
     count = sum(len(p) - 2 for i in range(32) for p in sky.moon(i)) + sum(len(p) - 2 for p in sky.glow()) \
-        + sum(len(p) - 2 for group in sky.stars() for s in group for p in sky.star(s))
-    assert count <= 1400                                                   # it was 2 498
+        + sum(len(p) - 2 for s in sky.stars() for p in sky.star_mesh(s['bright']))
+    assert count <= 1700                                                   # 2 498 in the first version; 1 294 with 80 stars, and the 160 more of Star count add 384
+
+
+def test_the_first_eighty_stars_are_the_old_ones_and_any_count_is_spread_out():
+    stars = sky.stars()
+    assert len(stars) == L.SKY_STARS_MAX and sum(s['bright'] for s in stars[:80]) == 32
+    first = stars[0]
+    assert (round(first['azimuth'], 6), round(first['z'], 6)) == (-2.124088, 35.929718)
+    for count in (10, 20, 40, 80, 160, 240):
+        sides = [sum(low <= math.degrees(s['azimuth']) < low + 62.5 for s in stars[:count]) for low in (-125, -62.5, 0, 62.5)]
+        assert min(sides) >= int(count / 4 * .6), (count, sides)
+
+
+def test_the_stars_mesh_and_its_place_agree():
+    """A unit star at the origin, turned by minus its azimuth, scaled and moved, is the star that star_point() describes."""
+    for s in sky.stars()[::37]:
+        c, d = math.cos(-s['azimuth']), math.sin(-s['azimuth'])
+        for x, y, z in (p for polygon in sky.star_mesh(s['bright']) for p in polygon):
+            place = [a + s['r'] * b for a, b in zip(sky.star_point(s['azimuth'], s['z']), (x * c - y * d, x * d + y * c, z))]
+            assert math.dist(place, sky.star_point(s['azimuth'], s['z'], x * s['r'], z * s['r'])) < 1e-9
+
+
+def test_neighbouring_stars_drift_apart_quickly():
+    """At the default count and speed, stars within 12 m of each other (about 9 degrees of the sky) are in step for a moment only: a whole twinkle apart in minutes."""
+    stars = sky.stars()[:L.SKY_STARS_DEFAULT]
+    for i, a in enumerate(stars):
+        for j, b in enumerate(stars[:i]):
+            if math.hypot((a['azimuth'] - b['azimuth']) * sky.SKY_R, a['z'] - b['z']) < 12:
+                assert 86400 / abs(L.star_twinkles(i) - L.star_twinkles(j)) < 300, (i, j)

@@ -35,6 +35,7 @@ import forth  # noqa: E402
 import fronts  # noqa: E402
 import candles  # noqa: E402
 import night_sky  # noqa: E402
+import smoke  # noqa: E402
 import moon_forth  # noqa: E402
 WINDOWS = json.loads((HERE / 'windows.json').read_text())   # trace_windows.py: every painted window, in art coordinates
 import layout as L  # noqa: E402
@@ -385,6 +386,7 @@ FACADE_PAIRS = {
     23: ('lighthouse-unlit-concept.png', 'lighthouse-lit-concept.png'),
     24: ('lodge-unlit-concept.png', 'lodge-lit-concept.png'),
 }
+smoke_mesh = None                                             # made at the first chimney, shared by every puff
 for n in range(1, 25):
     facade_pair = (FACADE_PAIRS.get(n) if full_art
                    else FACADE_PAIRS.get(1) if n == 1 and os.environ.get('ADVENT_TEXTURE_PROBE') == '1'
@@ -438,7 +440,7 @@ for n in range(1, 25):
             ridge = top + min(3.5, w * .45)
             roof_quads.extend([rot([(x0, y0, top+.025), (x1, y0, top+.025), (x1, y, ridge+.025), (x0, y, ridge+.025)]),
                                rot([(x1, y1, top+.025), (x0, y1, top+.025), (x0, y, ridge+.025), (x1, y, ridge+.025)])])
-    buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb, fitted=(L.CHIMNEY_DZ.get(n, 2.0) if fit is not None else None))
+    buildings.dress(g, n, x, y, z, w, d, h, rgb, hexrgb, fitted=(L.CHIMNEY_DZ.get(n, 2.0) if fit is not None else None), chimney=L.CHIMNEY_DZ.get(n, 2.0))
     fy = y - d / 2
     cx, cy, cz = L.plaque_centre(n)
     s = L.PLAQUE_R * 1.18
@@ -669,11 +671,16 @@ for n in range(1, 25):
         platform('WindmillSails', sails, pos=(x, fy-.15, z+h+buildings.WINDMILL_HUB_DZ),
                  mat='thin', bounds=(-1.6, -.3, -1.6, 1.6, .3, 1.6))
     if n in L.SMOKE_DOORS:
-        smoke = Geo()
-        for dx, dy, dz, radius in ((0, 0, 0, .23), (.16, .04, .26, .29), (-.08, .03, .54, .36)):
-            smoke.cone(dx, dy, dz, radius, radius * 1.4, hexrgb('#c1c8d5'), n=8, snowy=False)
-        platform(f'Smoke{n:02}', smoke, pos=(x+w*.28, y+d*.14, z+h+L.smoke_dz(n)),
-                 bounds=(-.7, -.7, -.1, .7, .7, 4.5))
+        assert math.dist(smoke.chimney(n), (x+w*.28, y+d*.14, z+h+L.smoke_dz(n))) < .01, n
+        if smoke_mesh is None:                                # one mesh for every puff: the director moves, grows and fades them (smoke.py)
+            puff = Geo()
+            for polygon in smoke.mesh():
+                puff.face(polygon, hexrgb(smoke.COLOUR), snowy=False, emit=True, outward=(0, -1, 0))
+            MATS['smoke'] = material('smoke', double=True)
+            MATS['smoke']['wf_opacity'] = smoke.ALPHA
+            smoke_mesh = mesh('smoke_puff', puff, 'smoke')
+        for k in range(smoke.PUFFS):
+            actor(f'Smoke{n:02}{"abcde"[k]}', 'platform', smoke_mesh, pos=smoke.chimney(n), fields={'Visibility Mailbox': 1}, bounds=(-.5, -.5, -.5, .5, .5, .5))
     if n == 12:
         train = Geo()
         train.box(0, 0, .18, .95, .36, .32, hexrgb('#9a2d28'), snowy=False)
@@ -925,12 +932,17 @@ for phase_index in range(moon_forth.MOON_PHASE_COUNT):
     platform(f'NightMoon{phase_index:02}', geometry, pos=night_sky.MOON_POS, mat='celestial',
              vis=moon_forth.MOON_VISIBILITY_BASE + phase_index)
 
-for group, group_stars in enumerate(night_sky.stars()):
-    stars = Geo()
-    for star_ in group_stars:
-        for polygon in night_sky.star(star_):
-            stars.face(polygon, hexrgb(star_['colour']), snowy=False, emit=True, outward=(-math.sin(star_['azimuth']), -math.cos(star_['azimuth']), 0))
-    platform(f'NightStars{group}', stars, mat='celestial', vis=L.VIS_SKY_STARS)
+star_meshes = {}                                              # two shapes in three colours, shared by all the stars
+for number, star_ in enumerate(night_sky.stars()):
+    look = (star_['bright'], star_['colour'])
+    if look not in star_meshes:
+        shape = Geo()
+        for polygon in night_sky.star_mesh(star_['bright']):
+            shape.face(polygon, hexrgb(star_['colour']), snowy=False, emit=True, outward=(0, -1, 0))
+        star_meshes[look] = mesh(f"star_{'bright' if look[0] else 'faint'}_{look[1][1:]}", shape, 'celestial')
+    star_actor = actor(f'Star{number:03}', 'platform', star_meshes[look], pos=night_sky.star_point(star_['azimuth'], star_['z']),
+                       fields={'Visibility Mailbox': L.VIS_STAR_TENS0 + number // L.SKY_STARS_PER_CELL}, bounds=(-.5, -.1, -.5, .5, .1, .5))
+    star_actor.rotation_euler.z = -star_['azimuth']
 
 glow = Geo()
 for polygon in night_sky.glow():

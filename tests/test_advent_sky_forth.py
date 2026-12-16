@@ -1,5 +1,6 @@
 """The live sky settings, the 06:00 and 18:00 edges and the moon selection in the real level director (zForth VM)."""
 import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -19,16 +20,17 @@ class Sky:
     """One frame of the director, reduced to what the sky shows."""
 
     def __init__(self, host, ids, ix):
-        self.host, self.ids, self.ix = host, ids, ix
+        self.host, self.ids, self.ix, self.level = host, ids, ix, {}
 
     def frame(self, sod=23 * 3600, day=TODAY, tod=CLOCK, **settings):
         result, dsp, rsp, writes, cells = self.host.frame(day, sod, tod=tod, **settings)
         assert (result, dsp, rsp) == (0, 0, 0)
         self.writes, self.cells = writes, cells
+        self.level.update({i: writes[key] for i in range(L.SKY_STARS_MAX) if (key := (self.ix[f'Star{i:03}'], OPACITY)) in writes})      # each star's last opacity
         shown = [i for i, cell in enumerate(MOONS) if cells.get(cell)]
         assert len(shown) <= 1
         opacity = lambda name: writes.get((self.ix[name], OPACITY))
-        return {'stars': [opacity(f'NightStars{i}') for i in range(L.SKY_STAR_GROUPS)] if cells[L.VIS_SKY_STARS] else None,
+        return {'stars': [opacity(f'Star{i:03}') for i in range(settings.get('count', L.SKY_STARS_DEFAULT))] if cells[L.VIS_SKY_STARS] else None,
                 'moon': shown[0] if shown else None, 'moon opacity': opacity(f'NightMoon{shown[0]:02}') if shown else None,
                 'glow': opacity('NightMoonGlow') if cells[L.VIS_SKY_MOON_GLOW] else None}
 
@@ -37,7 +39,7 @@ class Sky:
 def sky(request, tmp_path, monkeypatch):
     marker = '(kv.first >= 300 && kv.first < 600)'
     assert marker in verify.HOST
-    monkeypatch.setattr(verify, 'HOST', verify.HOST.replace(marker, '(' + marker + ' || (kv.first >= 920 && kv.first < 980))'))
+    monkeypatch.setattr(verify, 'HOST', verify.HOST.replace(marker, '(' + marker + ' || (kv.first >= 920 && kv.first < 980) || (kv.first >= 1044 && kv.first < 1068))'))
     ids, ix = verify.build(tmp_path, request.param)
     host = verify.Host(tmp_path, ids)
     yield Sky(host, ids, ix)
@@ -76,14 +78,57 @@ def test_the_moon_and_its_halo_turn_with_the_camera(sky):
             assert math.isclose(sky.writes[(sky.ix[actor], sky.ids['ROTATION_C'])], heading, abs_tol=1e-4), sod
 
 
-def test_twinkle_is_staggered_and_off_is_steady(sky):
-    series = [sky.frame(23 * 3600 + t / 4)['stars'] for t in range(40)]
-    for group in zip(*series):
-        assert .67 < min(group) and max(group) <= 1 and max(group) - min(group) > .25
-    peaks = [max(range(20), key=lambda t: series[t][g]) for g in range(L.SKY_STAR_GROUPS)]
-    assert len(set(peaks)) == L.SKY_STAR_GROUPS                # no two groups peak together
-    steady = [sky.frame(23 * 3600 + t / 4, twinkle=0)['stars'] for t in range(40)]
-    assert all(value == [1] * L.SKY_STAR_GROUPS for value in steady)
+def test_every_star_twinkles_on_its_own_and_off_is_steady(sky):
+    """Will, 2026-12-16: "the stars don't twinkle". They did, by a third, twenty at a time."""
+    series = list(zip(*(sky.frame(22 * 3600 + t * .9)['stars'] for t in range(2000))))           # half an hour: the slowest pair takes 10 minutes to drift through a whole twinkle
+    least = 1 - L.SKY_TWINKLE_STRENGTH / 100
+    assert least <= .4
+    for star in series:
+        assert least - .001 < min(star) < least + .05 and .95 < max(star) <= 1
+    for i, a in enumerate(series):
+        for b in series[:i]:
+            assert abs(statistics.correlation(a, b)) < .5                # no two stay in step, or opposite
+    assert all(sky.frame(23 * 3600 + t / 4, twinkle=0)['stars'] == [1] * L.SKY_STARS_DEFAULT for t in range(20))
+
+
+def test_twinkle_strength_speed_and_style(sky):
+    def wave(star, seconds, **settings):
+        return [sky.frame(22 * 3600 + t / 20, **settings)['stars'][star] for t in range(seconds * 20)]
+
+    for strength in (0, 50, 100):
+        got = wave(3, 8, strength=strength)
+        assert math.isclose(min(got), 1 - strength / 100, abs_tol=.01) and max(got) > .99
+    for speed in (1, 3, 10):
+        got = wave(7, 60, speed=speed)
+        rises = sum(a < .6 <= b for a, b in zip(got, got[1:]))
+        assert abs(rises - 60 * L.star_twinkles(7, speed) / 86400) <= 1, (speed, rises)
+    breathe, sparkle = (wave(11, 30, style=style, strength=100) for style in (0, 1))
+    bright = [sum(v > .5 for v in got) / len(got) for got in (breathe, sparkle)]
+    assert .4 < bright[0] < .6 and .08 < bright[1] < .2 and max(sparkle) > .95               # a flash, then mostly dark
+
+
+def test_the_twinkle_runs_on_through_midnight(sky):
+    before, after = (sky.frame(sod)['stars'] for sod in (86400 - 1 / 64, 0))
+    assert max(abs(a - b) for a, b in zip(before, after)) < .04
+
+
+def test_star_count_shows_exactly_that_many(sky):
+    for count in (80, 240, 0, 10, 35, 240, 80):
+        sky.frame(count=count)
+        drawn = [i for i in range(L.SKY_STARS_MAX) if sky.cells.get(L.VIS_STAR_TENS0 + i // L.SKY_STARS_PER_CELL) and sky.level.get(i, 1) > 0]
+        assert drawn == list(range(count)), count
+    sky.frame(count=80, stars=0)
+    assert not any(sky.cells.get(L.VIS_STAR_TENS0 + k) for k in range(24))
+
+
+def test_star_size_scales_every_star_once(sky):
+    scale = lambda i, axis: sky.writes.get((sky.ix[f'Star{i:03}'], sky.ids[f'{axis}_SCALE']))
+    for size, factor in ((1, 1.0), (0, L.SKY_STAR_SIZES[0]), (2, L.SKY_STAR_SIZES[2])):
+        sky.frame(size=size)
+        for i in (0, 1, 2, 79, 80, 81, 82, 239):
+            assert all(math.isclose(scale(i, axis), L.star_radius(i) * factor, rel_tol=1e-3) for axis in 'XYZ'), (size, i)
+        sky.frame(size=size)
+        assert scale(0, 'X') is None                              # not written again while it stays
 
 
 def test_default_dusk_and_day_have_no_night_sky_and_night_always_has(sky):
@@ -91,7 +136,7 @@ def test_default_dusk_and_day_have_no_night_sky_and_night_always_has(sky):
         for tod in (DUSK, DAY):
             assert sky.frame(hour * 3600, tod=tod) == {'stars': None, 'moon': None, 'moon opacity': None, 'glow': None}, (hour, tod)
         got = sky.frame(hour * 3600, tod=NIGHT, twinkle=0)
-        assert got['stars'] == [1] * L.SKY_STAR_GROUPS and got['moon opacity'] == 1, hour
+        assert got['stars'] == [1] * L.SKY_STARS_DEFAULT and got['moon opacity'] == 1, hour
 
 
 def test_follow_the_clock_edges(sky):

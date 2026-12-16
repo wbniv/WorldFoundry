@@ -229,7 +229,12 @@ SKY_SETTINGS = {
     'setting-dusk': (f'{SKY_DATE}T23:00:00', STILL, 2.0), 'setting-day': (f'{SKY_DATE}T23:00:00', {**STILL, 'Time of day': 2}, 2.0),
     'setting-night': (f'{SKY_DATE}T12:00:00', {**STILL, 'Time of day': 3}, 2.0),
     **{f"off-{name.lower().replace(' ', '-')}": ('2026-12-20T23:00:00', {**CLOCK, **STILL, name: 0}, 2.0)
-       for name in ('Stars', 'Stars twinkle', 'Moon', 'Moon glow')}}
+       for name in ('Stars', 'Stars twinkle', 'Moon', 'Moon glow')},
+    **{f'stars-{name}': ('2026-12-20T23:00:00', {**CLOCK, **STILL, **change}, 2.0) for name, change in (
+        ('default', {}), ('0', {'Star count': 0}), ('10', {'Star count': 10}), ('240', {'Star count': 240}), ('small', {'Star size': 0}), ('large', {'Star size': 2}),
+        ('sparkle', {'Twinkle style': 1, 'Star count': 240}), ('most', {'Star count': 240, 'Star size': 2, 'Twinkle strength': 100}))},
+    # the same view at 1.5 s steps: the stars twinkle and the smoke rises
+    **{f'motion-{k}': (f'2026-12-20T23:00:{10 + 1.5 * k:04.1f}', {**CLOCK, **STILL, 'Snowfall': 0}, 1.0) for k in range(5)}}
 SKY = {**SKY_TIMES, **SKY_PHASES, **SKY_VIEWS, **SKY_SETTINGS}
 
 
@@ -243,7 +248,7 @@ def sky_want(clock, settings):
     night = mode == 3 or (mode == 1 and not 6 <= t.hour < 18)
     days = (t - dt.datetime(2000, 1, 1)).days
     shape = moon_phase.nearest_index(moon_phase.phase(days, t.hour, t.minute, 0, 0)) if night and settings.get('Moon', 1) else None
-    return int(night and settings.get('Stars', 1)), shape, int(bool(shape) and settings.get('Moon glow', 1))
+    return int(bool(night and settings.get('Stars', 1) and settings.get('Star count', 80))), shape, int(bool(shape) and settings.get('Moon glow', 1))
 
 
 def sky_run(args, fails):
@@ -335,6 +340,19 @@ def sky_live_run(args, fails):
             check(f'{i + 2} {label} off', want[label])
             visit([(field, 'DPAD_RIGHT', 1) for field in fields])
             check(f'{i + 2} {label} on', (1, 1, 1))
+        # the five star settings, from the director's own cells (forth.sky_words)
+        cells = lambda: tuple(round(float(r.value(c)), 3) for c in (933, 936, 930, 931, 932))                  # count, size, strength, seconds, style
+        rest = (L.SKY_STARS_DEFAULT, 1.0, L.SKY_TWINKLE_STRENGTH / 100, L.SKY_TWINKLE_SPEED, 0)
+        expect(fails, 'live, the star settings start at their defaults', cells(), rest)
+        for i, (label, changes) in enumerate([c for c in recipe.CASES['stars'] if 'Snow' not in c[0]]
+                                             + [('Full strength', [('Twinkle strength', 'DPAD_RIGHT', 4)]), ('Slowest', [('Twinkle speed', 'DPAD_RIGHT', 7)])]):
+            visit(changes)
+            now = {'240 stars': (240, *rest[1:]), '240 large stars': (240, L.SKY_STAR_SIZES[2], *rest[2:]), 'Sparkle': (*rest[:4], 1), 'Full strength': (*rest[:2], 1.0, *rest[3:]),
+                   'Slowest': (*rest[:3], 10, 0), 'No stars': (0, *rest[1:])}[label]
+            expect(fails, f'live, {label}: (count, size, strength, seconds, style)', cells(), now)
+            check(f'{i + 7} {label}', (int(label != 'No stars'), 1, 1))
+            visit(recipe.undo(changes))
+            expect(fails, f'live, {label} undone', cells(), rest)
     finally:
         r.close()
 
