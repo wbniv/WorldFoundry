@@ -391,6 +391,8 @@ The engine reports a generation for each load, measured permanent-asset counts w
 
 For macOS and iOS builds, `WF_LOADING_ASSETS_DIR` names a build input directory containing `levels.manifest` and optional `<level-id>.png` images. CMake bundles the manifest separately and images under `Resources/loading`, so they are available before `cd.iff` is loaded. Keep the manifest order aligned with the bundle; for a standalone `-L` launch use a one-entry manifest. Omitting the directory uses the neutral fallback. The native hosts use the same level identifiers and retain Gompa's waving flag treatment. Add the manifest and image sources to the app's dependency tree, and verify the packaged resources, artwork, transition, orientation and lifecycle on each target. CodeMagic's `WF_LOADING_TEST_HOLD_MS` is an opt-in, bounded test capture delay; it must not be enabled in normal builds.
 
+The Aquarium package has its own list, `aquariumLoadingArt`, with all 12 tanks. Each tank's title screen is concept art from [docs/plans/2026-12-17-aquarium-title-concept-art](../plans/2026-12-17-aquarium-title-concept-art.md), never an engine capture, with the plain bar. Tanks load in about a quarter of a second, so the Aquarium keeps the title up for at least `loading_title_min_ms` (3000, `android/screensaver/src/aquarium/res/values/loading.xml`; 0 everywhere else); any key dismisses it. `tests/test_loading_art.py` requires every tank in `wflevels/aquarium-menu.manifest` to have one, and `scripts/check-screensaver-apk-assets.py aquarium <apk>` checks the packaged bytes.
+
 ## 10. Check your work
 
 | What | Command |

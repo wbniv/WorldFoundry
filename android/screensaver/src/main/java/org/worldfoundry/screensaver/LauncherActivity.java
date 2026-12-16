@@ -71,6 +71,7 @@ public abstract class LauncherActivity extends Activity {
     /** Interactive launcher runs take remote keys; Dream-style starts retain system handling. */
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (player != null && event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) player.dismissTitle();
         if (mode.usesRemote()) {
             int action = event.getAction();
             if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {

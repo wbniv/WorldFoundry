@@ -33,4 +33,13 @@ final class LoadingProgress {
     }
 
     void complete() { filled = 1f; }
+
+    /**
+     * How much longer a finished title screen stays up so that it has been visible for {@code minimum} ms.
+     * {@code firstDrawn} is 0 when the artwork has not been drawn yet; 0 minimum never holds.
+     */
+    static long holdMillis(long minimum, long firstDrawn, long now) {
+        if (minimum <= 0) return 0;
+        return firstDrawn <= 0 ? minimum : Math.max(0, minimum - (now - firstDrawn));
+    }
 }
