@@ -203,7 +203,9 @@ def test_a_revised_front_is_uniform_and_its_skyline_follows_the_traced_art(n):
                 hw, off = w / fronts.HOUSES_3, x - (u - 0.5) * fronts.ART_3 * fronts.row_xscale(w)
                 assert min(abs(off - k * hw) for k in (-1, 0, 1)) < 0.02 and z == pytest.approx((1 - v) * fronts.ART_3, abs=0.02), (n, x, z, u, v)
                 continue
-            assert x == pytest.approx((u - 0.5) * w, abs=0.02) and z == pytest.approx((1 - v) * w, abs=0.02), (n, x, z, u, v)
+            edge = fronts.SKY_EDGE.get(n, 0)                                # out here the art paints the sky beside the house: the wall goes on instead
+            beside = edge and abs(x) >= (0.5 - edge) * w - 1e-9 and min(u, 1 - u) == pytest.approx(edge)
+            assert (beside or x == pytest.approx((u - 0.5) * w, abs=0.02)) and z == pytest.approx((1 - v) * w, abs=0.02), (n, x, z, u, v)
     trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())[str(n)]
     cols = trace['columns']
     trim = fit.soft.lean(h) / w                                             # the walls lean in: this much of the art is trimmed at each end of the top

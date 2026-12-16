@@ -161,6 +161,7 @@ def walls(fit: Fit, sky: float = 0.0):
     if strip:
         for s_, k in ((-1, 0), (1, last)):
             pts = [(s_ * x, -so.depth(z), z) for x, z in ((e, 0.0), (so.flat(0.0), 0.0), (so.flat(h), h), (e, h))]
+            pts = pts[::s_]                        # seen from the front, both go round the same way
             fit.facade.append((pts, inside([uv(x, z, k) for x, _, z in pts]), (0, -1, 0)))
     for k in range(fit.houses):
         edge = lambda i, z: -W / 2 + i * hw if 0 < i < fit.houses else math.copysign(e if strip else so.flat(z), i - .5)
@@ -493,7 +494,8 @@ def gatehouse(W: float, d: float, tower_u: float = 0.20, bevel: float = 0.0, lea
         fit.facade.append(_quad([(f0, fy, wall_h), (f1, fy, wall_h), (f1, fy, th), (f0, fy, th)], (0, -1, 0), [(u(f0), wall_v), (u(f1), wall_v), (u(f1), tower_v), (u(f0), tower_v)]))
         if bevel:
             a, b = (sx * c, fy), (sx * W / 2, fy + bevel)
-            fit.facade.append(([(*a, wall_h), (*b, wall_h), (*b, th), (*a, th)], [(u(a[0]), wall_v), (u(b[0]), wall_v), (u(b[0]), tower_v), (u(a[0]), tower_v)], (sx, -1, 0)))
+            fit.facade.append(([(*a, wall_h), (*b, wall_h), (*b, th), (*a, th)][::sx],      # seen from the front, both go round the same way
+                               [(u(a[0]), wall_v), (u(b[0]), wall_v), (u(b[0]), tower_v), (u(a[0]), tower_v)][::sx], (sx, -1, 0)))
         y0, y1 = (fy + bevel if sx < 0 else fy), (fy + bevel if sx > 0 else fy)      # where the left and the right wall of the tower start
         fit.solid += [([(f0, fy, th), (f1, fy, th), (x1, y1, th), (x1, fy + d, th), (x0, fy + d, th), (x0, y0, th)], 'stone', (0, 0, 1)),
                       ([(x0, y0, wall_h), (x0, fy + d, wall_h), (x0, fy + d, th), (x0, y0, th)], 'stone', (-1, 0, 0)),

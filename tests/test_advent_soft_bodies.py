@@ -139,3 +139,14 @@ def test_a_course_follows_the_outline_and_turns_the_corner():
     assert min(p[0] for pts, _ in side for p in pts) == pytest.approx(so.flat(5.0) + .1 * math.tan(math.pi / 8), abs=.06)
     for pts, o in whole:
         assert all(abs(p[0]) <= so.half(5.0) + .1 + 1e-9 and 5.0 <= p[2] <= 5.3 for p in pts)
+
+
+@pytest.mark.parametrize('n', WALLED)
+def test_every_painted_face_is_turned_to_the_viewer(n):
+    """The painted faces go into their mesh as they are listed, so one listed the other way round is culled and the plain wall shows through
+    (a pale beam down day 8's left corner, 2026-12-16)."""
+    for pts, _, normal in build(n).facade:
+        a, b, c = pts[0], pts[1], pts[2]
+        u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+        cross = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        assert sum(p * q for p, q in zip(cross, normal)) > 0, (n, pts, normal)
