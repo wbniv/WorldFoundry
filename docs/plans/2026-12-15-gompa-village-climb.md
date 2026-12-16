@@ -244,6 +244,15 @@ Changes from the placement plan, each found by a check:
       | Day (J‑da2c486bde21) | 29.18 | 22.4 ms | 273 | 0.58 MB |
 
       The draws are back to Day's, but Dusk still streams 1.93 MB a frame: the part‑transparent dome triangles go through the per‑frame vertex stream, where opaque ones stay in the static‑mesh cache on the GPU. The rest of the gap is that stream and the blending of two full‑screen domes.
+
+      **Stream or blend? 2026‑12‑16, three launches each, the same new engine:**
+
+      | cast1, 08:07, Dusk | fps on screen | render p50 (3 launches) | upload bytes |
+      |---|---:|---|---:|
+      | backdrop skies, as committed (J‑a662ed2dcd23) | 19.99 | 41.7, 38.7, 39.7 ms | 1.93 MB |
+      | the same domes drawn opaque (J‑44b8be1f77d1) | 27.65 | 26.4, 23.3, 26.9 ms | 0.59 MB |
+
+      Opaque domes stay in the static‑mesh cache and cost about what Day costs (29.18 fps, one launch), so the stream is most of the gap and the blending little of it. Next (proposal, 2026‑12‑16): opacity applied at draw time instead of baked into the static mesh (so a fade is not a re‑bake, and two fades no longer demote an object to streaming for good), and backdrop runs drawn from the static‑mesh cache before the sorted queue; a per‑object sort class later, when another translucent object needs it.
     - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
