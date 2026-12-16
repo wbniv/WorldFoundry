@@ -5,6 +5,7 @@ footprint so the neighbouring houses and the plaque assemblies retain their spac
 """
 
 
+BANDS_23 = (.27, .755)    # the collars of the lighthouse, inside the two bands its art paints red (they were at .28 and .62: one stood out above its band, one lay on the white)
 WINDMILL_HUB_DZ = 1.0     # the windmill's sails hub above the top of its tower (blender_create_advent_24_buildings.py puts the sails platform there)
 
 
@@ -32,8 +33,8 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0, soft=No
     elif n in (2, 4, 8, 12, 19, 21):
         g.box(x, front + .08, top - .30, w, .20, .24, gold if n == 21 else snow, snowy=False)
     elif n in (3, 10, 11, 13, 16):
-        for side in (-1, 1):
-            g.box(x + side * (w/2 - .18 - post), front + .08, z, .22, .20, h, stone, snowy=False)
+        for side in (-1, 1):                    # day 16's corner posts are dark timber in the art
+            g.box(x + side * (w/2 - .18 - post), front + .08, z, .22, .20, h, colour('#3a2a1c') if n == 16 else stone, snowy=False)
     if n in (1, 7, 18, 24):
         # Chimney is behind the eave and away from the plaque's swing.
         g.box(x + w * .28, y + d * .14, top, .65, .65, chimney, stone)
@@ -82,7 +83,7 @@ def dress(g, n, x, y, z, w, d, h, rgb, colour, fitted=None, chimney=2.0, soft=No
         g.box(x, y, top, w*.82, d*.6, 1.0, rgb)
         g.box(x, y-d*.31, top+.7, w*.9, .25, .3, gold)
     elif n == 23:
-        for fraction in (.28, .62):
+        for fraction in BANDS_23:
             low, high = (soft.lean(h*fraction + k) if soft else 0.0 for k in (0, .32))
             g.cylinder(x, y, z + h*fraction, w + .03 - 2*low, d + .03 - 2*low, .32, colour('#b33a37'), lean=high - low)
         # No lantern, gallery or roof on top (Will, 2026-12-04: "you could just get rid of the new top, too -- it's already a very tall building"):

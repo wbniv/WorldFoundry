@@ -195,6 +195,8 @@ class Geo:
         if ends:
             self.face([(cx - w / 2, cy - d / 2, z0), (cx - w / 2, cy + d / 2, z0), (cx - w / 2, cy, zr)], rgb, outward=(-1, 0, 0))
             self.face([(cx + w / 2, cy - d / 2, z0), (cx + w / 2, cy + d / 2, z0), (cx + w / 2, cy, zr)], rgb, outward=(1, 0, 0))
+            # under the eaves: without it a level eye looked through the hollow roof at the sky
+            self.face([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], rgb, outward=(0, 0, -1))
 
     def cone(self, cx, cy, z0, r, h, rgb, n=8, **kw):
         for i in range(n):
@@ -419,6 +421,11 @@ class Sagging(list):
         self.sag = sag
 
 
+# Window frames and plinths whose art is neither cream stone nor dark timber (the rule in the loop below): the art's own stone, iron, wood and gold,
+# sampled round its painted windows and a little lighter, as the painted frames are
+FRAMES = {3: '#cdc4c2', 8: '#a9adc2', 9: '#7d8690', 11: '#33573f', 12: '#8f96ab', 13: '#a9aabe', 14: '#8a2230', 15: '#bfc2d0', 17: '#2f6b54', 19: '#b0b0c0',
+          21: '#c0934a', 22: '#b9bdd0'}
+PLINTHS = {17: '#2c5d49', 21: '#6d6064'}
 smoke_mesh = None                                             # made at the first chimney, shared by every puff
 for n in range(1, 25):
     facade_pair = (FACADE_PAIRS.get(n) if full_art
@@ -456,7 +463,7 @@ for n in range(1, 25):
         for pts, outward in fit.roof:
             for strip, _ in fronts.sag_strips(shift(pts), soft.sag):
                 plain['roofs'].face(strip, ROOF, outward=outward)
-            quad = [(px + outward[0] * .025, py + outward[1] * .025, pz + outward[2] * .025) for px, py, pz in shift(pts)]
+            quad = [(px, py, pz + .025) for px, py, pz in shift(pts)]      # straight up, so two slopes stay joined at their ridge
             if sum(a * b for a, b in zip(normal_of(quad), outward)) < 0:
                 quad.reverse()                                   # wind it so the face points outward (back faces are culled)
             roof_quads.append(Sagging(rot(quad), soft.sag))
@@ -539,18 +546,20 @@ for n in range(1, 25):
         rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
         frame = (hexrgb('#3a2a1c') if n in (1, 7, 16, 18, 24) else
                  tuple(c + (e - c) * .6 for c, e in zip(rgb, hexrgb('#e8e2d2'))))
+        frame = hexrgb(FRAMES[n]) if n in FRAMES else frame
         dg = Geo()
         for pts, outward in fronts.relief(rects, -d / 2, lancets):
             dg.face(at(pts), frame, outward=outward)
         # Phase 3 landmarks, in the same actor so the one checkbox switches them with the relief
-        extra = {'skirt': hexrgb('#7a2a2a'), 'cream': hexrgb('#e8d9b8'), 'hood': hexrgb('#3d4a68'), 'slate': hexrgb('#3d4a68'),
+        extra = {'skirt': SNOW, 'eave': hexrgb('#7a2a2a'),      # day 14's ledges: snow on red wood, as in the art
+                  'cream': hexrgb('#e8d9b8'), 'hood': hexrgb('#3d4a68'), 'slate': hexrgb('#3d4a68'),
                  'timber': hexrgb('#3a2a1c')}
         extras = (fronts.pagoda_skirts(w, -d / 2) if n == 14 else fronts.tudor_extras(w, d, h, -d / 2) if n == 7 else [])
         for pts, key, outward in extras:
-            dg.face(at(pts), extra[key], snowy=key in ('skirt', 'hood', 'slate'), outward=outward)
+            dg.face(at(pts), extra[key], snowy=key in ('hood', 'slate'), outward=outward)
         if n not in (5, 20, 23):                          # the base course (cylinders have none)
             for pts, outward in fronts.plinth(soft):
-                dg.face([(x + a, y + b, z + c) for a, b, c in pts], tuple(c * .8 for c in frame) if n not in (1, 7, 16, 18, 24) else hexrgb('#5a4a3c'), outward=outward)
+                dg.face([(x + a, y + b, z + c) for a, b, c in pts], hexrgb(PLINTHS[n]) if n in PLINTHS else tuple(c * .8 for c in frame) if n not in (1, 7, 16, 18, 24) else hexrgb('#5a4a3c'), outward=outward)
         if n == 10:
             awning_tex, awning_plain = fronts.awning(w, h, -d / 2)
             for pts, key, outward in awning_plain:

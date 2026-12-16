@@ -18,7 +18,7 @@
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases | Verification steps 1 to 4 were never written back |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
-**Triangles:** 37 828 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off the level draws 27 109 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
+**Triangles:** 37 750 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off it draws 27 271 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
 
 ### Finishing it
 
@@ -64,6 +64,41 @@ Day 17 gave back 270: it lost the square frames round its arched iron centre, wh
 **Off is unchanged:** with Building detail unticked, the desktop engine's pictures before and after this step are the same, pixel for pixel (1920 × 1080; the wide shot and the steering's two ends, held still).
 
 **The distance at which detail is dropped goes from 90 m to 97 m** (`layout.DETAIL_LOD_DISTANCE`). At the ends of the orbit the far houses are up to 91.9 m away, and 94.4 m at the remote's 40°, so they lost their frames, and would have lost their side walls, just when the camera turned to them. The 90 had no recorded reason. Zoomed all the way out (106 m) the far houses still drop it.
+
+### Sweep of all 24, 2026‑12‑16
+
+Each model square‑on in the desktop engine (doors shut, Dusk), beside its painted front: [days 1 to 12](2026-12-03-advent-building-detail/sweep-2026-12-16-1.png), [days 13 to 24](2026-12-03-advent-building-detail/sweep-2026-12-16-2.png).
+
+[![Sweep of days 1 to 12, model beside art](2026-12-03-advent-building-detail/sweep-2026-12-16-1.png)](2026-12-03-advent-building-detail/sweep-2026-12-16-1.png)
+[![Sweep of days 13 to 24, model beside art](2026-12-03-advent-building-detail/sweep-2026-12-16-2.png)](2026-12-03-advent-building-detail/sweep-2026-12-16-2.png)
+
+**Fixed, because the model plainly disagreed with its art:**
+
+| Day | What was wrong | Now |
+|---|---|---|
+| 9 | One plain block on each tower and nothing on the curtain, where the art paints battlements | The painted merlons, cut out and 0.35 m deep: seven on the curtain, three on each tower |
+| 23 | The upper red collar lay on the white brick, a third stripe, and the lower one stood out above its band | Each lies inside its painted red band |
+| 16, 18 | From a level eye you looked under the eaves and through the hollow roof at the sky | The roof is closed underneath |
+| 16 | Pale stone corner posts on a timber house | Dark timber |
+| 14 | The four snowy ledges were pink | Snow on a red edge, as painted |
+| 6, 9, 14 | A strip of painted sky at the art's edge showed on the corner | The corner takes the wall next to it |
+| 3, 8, 9, 11 to 15, 17, 19, 21, 22 | Window frames in one mixed cream, pinkish on the red houses and bright on the dark ones | The stone, iron, wood or gold sampled round each house's own painted windows |
+| 10, 12, 13, 15, 17 | Square frames round a lamp, and round the glass in arched doorways | Those frames are gone |
+| All with a textured hip or gable roof | A dashed light line along the ridges and hips: the roof faces were each moved outwards and came apart | They move straight up and stay joined |
+
+The battlements, the corners, the joined roofs, the closed eaves, day 16's posts and the collars belong to the bodies, so they show with Building detail off as well; the frames and the ledges belong to Building detail.
+
+**For Will to judge (nothing built):**
+
+| # | Day | What | Recommendation |
+|---|---|---|---|
+| S1 | 1, 18, 24 | The wood texture on the sides is blue‑grey, the painted fronts are orange and brown. It shows more now that the sides have windows | One new wood texture in a warm brown, tinted per house; it needs no triangles |
+| S2 | 20 | The plaque covers the painted door. The art leaves the wall above the door empty | Move the plaque up about 2 m; its close‑up moves with it |
+| S3 | 7 | The two dormers are blank boxes with white roofs; the art paints a window and slate on them | Map the art's own dormers on them: same shapes, no extra triangles. Left alone because you approved day 7 as it is |
+| S4 | 12, 14, 15, 19, 21, 22 | Square frames round arched windows, 83 of them | An arch of three pieces adds 12 triangles a window, about 1 000 for all, and there is room for 250. Do 19 and 21 (20 windows, about 240), where the windows are largest |
+| S5 | 15, 22 | Gold domes that the painted fronts do not show | Keep: they give the skyline its variety |
+| S6 | 17 | The glass roof is one flat pale green | Leave it, or let it use the roof texture |
+| S7 | 14 | You approved day 14 with pink ledges. They are now white on red, as in the art, and stand out more | Keep the white; if it is too strong, make the ledges half as deep |
 
 ## History
 

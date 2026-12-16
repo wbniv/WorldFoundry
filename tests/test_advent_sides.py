@@ -127,6 +127,40 @@ def test_the_painting_of_a_round_tower_goes_on_past_its_edge(n):
         assert math.degrees(math.atan2(abs(dx), dy) + math.acos(w / 2 / math.hypot(dx, dy))) <= a1
 
 
+# ---- the sweep of 2026-12-16 (the plan's table): what the model now takes from the art
+
+def test_the_battlements_of_day_9_are_the_painted_ones():
+    w, d, h, _ = L.BODY[9]
+    fit = fronts.fit(9, w, d, h)
+    tops = sorted((min(x for x, _, _ in pts) / w + .5, max(x for x, _, _ in pts) / w + .5) for pts, _, o in fit.facade if o == (0, -1, 0)
+                  and max(z for *_, z in pts) == pytest.approx((1 - fronts.CURTAIN_V_9[1]) * w))
+    assert len(tops) == len(fronts.CURTAIN_9) == 7
+    assert all(a == pytest.approx(c, abs=1e-6) and b == pytest.approx(e, abs=1e-6) for (a, b), (c, e) in zip(tops, fronts.CURTAIN_9))
+    spans = sorted([*fronts.CURTAIN_9, *fronts.TOWER_9])
+    assert all(b < c for (_, b), (c, _) in zip(spans, spans[1:])), 'there is air between the merlons (they used to run into one block)'
+    assert fit.wall_h + fit.rise == pytest.approx((1 - fronts.TOWER_V_9[1]) * w) and L.BODY[9][2] == pytest.approx(fit.wall_h)
+
+
+def test_the_collars_of_the_lighthouse_lie_in_its_painted_red_bands():
+    from PIL import Image
+    buildings = level_modules.load('advent_24_buildings', 'buildings')
+    art = Image.open(ROOT / 'wflevels/advent_24_buildings/textures/src/lighthouse-unlit-concept.png').convert('RGB')
+    h = L.BODY[23][2]
+    for fraction in buildings.BANDS_23:
+        for z in (h * fraction, h * fraction + .32):
+            r, g, b = art.resize((1, 200), Image.BOX).getpixel((0, round((1 - z / h) * 199)))
+            assert r > 1.5 * g, (fraction, z, (r, g, b))
+
+
+def test_no_square_frame_stands_round_an_arched_doorway():
+    for n, (lo, hi, top) in fronts.NO_FRAME.items():
+        w, d, h, _ = L.BODY[n]
+        fit = fronts.fit(n, w, d, h)
+        below = fronts.z_of_v(n, w, fit.wall_h, top)
+        for (x0, x1, _, z1), _ in fronts.window_shapes(n, w, fit.wall_h, WINDOWS[str(n)]):
+            assert not (lo < (x0 + x1) / 2 / w + .5 < hi and z1 < below), (n, x0, x1, z1)
+
+
 if __name__ == '__main__':                                                    # the cost table of the plan
     for n in WALLED:
         both = build(n)[1]

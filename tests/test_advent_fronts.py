@@ -96,7 +96,7 @@ def test_day_thirteens_windows_have_pointed_frames_inside_the_boxed_ones():
     w, d, h, _ = L.BODY[13]
     shapes = fronts.window_shapes(13, w, h, table['13'])
     rects, lancets = [r for r, _ in shapes], [lc for _, lc in shapes]
-    assert sum(lancets) >= 20 and not all(lancets), 'the lancets are pointed, the two door leaves stay flat-topped'
+    assert len(lancets) >= 20 and all(lancets), 'every window is pointed; the glass of the arched doorway gets no frame (fronts.NO_FRAME)'
     w12, _, h12, _ = L.BODY[12]
     other = fronts.window_shapes(12, w12, h12, table['12'])
     assert not any(lc for _, lc in other), 'only the gothic front has lancets'

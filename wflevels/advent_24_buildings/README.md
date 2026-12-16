@@ -38,4 +38,5 @@ scripts/in-linux-container.sh bash -c 'cd /src && timeout 1400 xvfb-run -a -s "-
 - **Keep off the engine's HUD mailboxes.** On the desktop the engine reads 70 to 72, 420, 590 and 591 for its arcade HUD; a level that writes 420 shows GAME OVER.
 - **The houses are not square boxes.** `fronts.Soft` gives each one its bevelled corners, its walls that lean in by at most 1 % and its ridge sag, seeded by door, within the limits at the top of [`fronts.py`](fronts.py). The body, the painting, the frames and the side walls all take their outline from it, so change it there and nowhere else.
 - **Side walls** ([`sides.py`](sides.py)) reuse the front's own painting, unlit and lit, and belong to Building detail. `sides.shown` says which sides the orbit passes; only those get frames.
+- **Frame colours** are `FRAMES` in the generator, sampled from each house's own painted windows; `fronts.NO_FRAME` names the painted glass that gets no frame (doorways and a lamp).
 - **Triangles.** At most 38 000, asserted by the generator: a level of 41 200 ran on Android and one of 43 700 ran out of memory.

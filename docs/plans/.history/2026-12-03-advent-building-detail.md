@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/1cac0d7fc) | Advent: side walls with the front's windows, bands and quoins |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/433918e41) | Advent: houses with softened corners, leaning walls and a little ridge sag |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/cc8020487) | Advent building detail: what is built, what is left |
 | [2026-12-05](https://github.com/wbniv/WorldFoundry/commit/5c3163adb) | Advent: day 5's crown takes the stone texture and day 20's cap the shingle texture |
@@ -36,6 +37,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+1cac0d7fc	author	Will Norris
+1cac0d7fc	added	41
+1cac0d7fc	deleted	3
+1cac0d7fc	files	1
+1cac0d7fc	body	The camera swings 30 degrees each way by itself and 40 with the remote, and it\npassed blank walls. sides.py carries each front's own painting round the corner:\nwhole bays on the nine houses with plain sides, window panes on the twelve with a\nwood or plaster side, the cornice and string courses on all of them, and the\npainting of the three round towers past its edge. They light up with the front.\n\nAll of it is behind Building detail; off is the same picture as before, pixel for\npixel. 2 024 triangles, 37 828 in all, under the 38 000 cap.\n\nDetail is now dropped beyond 97 m instead of 90: at the ends of the orbit the far\nhouses are 92 to 94 m away and lost it just as the camera came round to them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 433918e41	author	Will Norris
 433918e41	added	1
 433918e41	deleted	1

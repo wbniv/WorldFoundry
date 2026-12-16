@@ -47,7 +47,8 @@ def test_the_walls_are_closed_and_lean_in(n):
             if {a[2], b[2]} == {0.0, h}:
                 lo, hi = sorted((a, b), key=lambda p: p[2])
                 edges[tuple(round(c, 6) for c in (*lo[:2], *hi[:2]))] += 1
-    assert len(edges) == 8 + (fit.houses - 1) and set(edges.values()) == {2}, edges
+    strips = 2 if n == 14 else 0                                             # the corner of the art that paints sky (fronts.SKY_EDGE)
+    assert len(edges) == 8 + (fit.houses - 1) + strips and set(edges.values()) == {2}, edges
     for x0, y0, x1, y1 in edges:
         if abs(abs(x0) - so.w / 2) < 1e-6:
             assert abs(x0) - abs(x1) == pytest.approx(so.batter * h, abs=1e-5)
@@ -64,7 +65,8 @@ def test_the_painting_keeps_its_place_and_its_scale(n):
     for pts, uvs, _ in fit.facade:
         for (x, _, z), (u, v) in zip(pts, uvs):
             centres = [(k - (fit.houses - 1) / 2) * hw for k in range(fit.houses)]
-            assert min(abs(x - c - (u - .5) * hw) for c in centres) < 0.00016 * w, (n, x, u)
+            sky = fronts.SKY_EDGE.get(n, 0)                                    # this far in from the edge the art paints sky: the wall goes on there
+            assert min(abs(x - c - (u - .5) * hw) for c in centres) < 0.00016 * w or (sky and abs(min(u, 1 - u) - sky) < 1e-9 and abs(x) >= (.5 - sky) * w - 1e-9), (n, x, u)
             if n in fronts.KINDS and 0 < z < fit.wall_h:
                 assert z == pytest.approx(fronts.z_of_v(n, w if n != 3 else fronts.ART_3, h, v), abs=0.02)
 
@@ -108,7 +110,7 @@ def test_the_painted_layers_stay_joined_at_the_folds(n):
         for pts, _, normal in fit.facade:
             if all(p[2] <= fit.wall_h + 1e-9 for p in pts) and min(p[2] for p in pts) == 0:
                 ends.update({tuple(round(c, 5) for c in fit.soft.push(p, normal, out)) for p in pts})
-        assert sorted(ends.values()) == [1] * 4 + [2] * (2 * (fit.houses + 1)), 'each inner corner is shared by its two faces'
+        assert sorted(ends.values()) == [1] * 4 + [2] * (2 * (fit.houses + 1 + (2 if n == 14 else 0))), 'each inner corner is shared by its two faces'
 
 
 def test_a_sagging_ridge_hangs_in_the_middle_and_keeps_its_ends_and_eaves():
