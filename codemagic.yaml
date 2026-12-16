@@ -105,6 +105,8 @@ workflows:
       xcode: latest
       vars:
         WF_LOADING_CI_FIXTURE: "1"
+        # Levels to run and photograph after the checks, e.g. "baseline lantern_bridge".
+        WF_IOS_LEVELS: "baseline monastery_village iceland_cuckoo_village dutch_cuckoo_village lantern_bridge"
 
     # python-tui-lib submodule points at a local dev path; not needed for engine
     # build, so skip submodule init on CI.
@@ -485,6 +487,25 @@ workflows:
             echo "aquarium: skipped (WF_IOS_AQUARIUM=${WF_IOS_AQUARIUM:-1}, $AQ_IFF present: $([ -f "$AQ_IFF" ] && echo yes || echo no))"
           fi
 
+          # More levels on the iPhone, for a look at their pictures: WF_IOS_LEVELS names them
+          # (wflevels/NAME-standalone.iff), empty for none; about 1 Mac-minute each.
+          # Informational like the aquarium, but a named level that cannot be packed says so.
+          for level in ${WF_IOS_LEVELS:-}; do
+            rm -rf "$CM_BUILD_DIR/level-app"; mkdir -p "$CM_BUILD_DIR/level-app"
+            cp -R "$APP" "$CM_BUILD_DIR/level-app/wf_game.app"
+            if ! wftools/cdpack-rs/target/release/cdpack wfsource/source/game/shell.fth \
+                "wflevels/$level-standalone.iff" -o "$CM_BUILD_DIR/level-app/cd.iff"; then
+              echo "IOS LEVEL $level: FAIL (informational; could not pack it)"; continue
+            fi
+            find "$CM_BUILD_DIR/level-app/wf_game.app" -name cd.iff > level-cdiff.txt || true
+            while IFS= read -r f; do cp "$CM_BUILD_DIR/level-app/cd.iff" "$f"; done < level-cdiff.txt
+            DEFAULT_APP="$APP"; APP="$CM_BUILD_DIR/level-app/wf_game.app"
+            if [ -n "${IPHONE_ID:-}" ]; then run_device "level-$level" "$IPHONE_ID" "$IPHONE_NAME"; fi
+            APP="$DEFAULT_APP"
+            echo "IOS LEVEL $level: $(grep "^level-$level|" "$VERDICT" || echo "not run") (informational)"
+          done
+          rm -rf "$CM_BUILD_DIR/level-app"
+
           echo "=== iOS simulator verdict (runtime ${RUNTIME:-none}) ==="
           rc=0
           for label in iphone ipad; do
@@ -532,6 +553,8 @@ workflows:
       - ios-aquarium-iphone.png
       - ios-aquarium-ipad.png
       - ios-aquarium-*-launch.log
+      - ios-level-*.png
+      - ios-level-*-launch.log
       - ios-iphone-launch.log
       - ios-ipad-launch.log
       - ios-*-stdout.tmp

@@ -158,7 +158,7 @@ def _exe(path, body):
 
 
 def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, crash=False, app=True, devices=None,
-         blank_fn=lambda x, y: (0, 0, 0), aquarium=False, late=0):
+         blank_fn=lambda x, y: (0, 0, 0), aquarium=False, late=0, levels=''):
     build = tmp_path / 'build'
     stubs = tmp_path / 'stubs'
     build.mkdir()
@@ -170,6 +170,9 @@ def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, crash=False,
     if aquarium:
         (build / 'wflevels').mkdir()
         (build / 'wflevels/aquarium-cd.iff').write_bytes(b'AQUARIUM')
+    packer = build / 'wftools/cdpack-rs/target/release/cdpack'
+    packer.parent.mkdir(parents=True)                          # cdpack SHELL LEVEL -o OUT; a level called "missing" does not exist
+    _exe(packer, '#!/bin/sh\ncase "$2" in *missing*) exit 1;; esac\necho "$2" > "$4"\n')
     (tmp_path / 'devices.json').write_text(devices or DEVICES_JSON % (IPAD if ipad else
         '{"udid": "PHONE-2", "name": "iPhone SE", "isAvailable": true}'))
     (tmp_path / 'shot.png').write_bytes(_png(40, 40, lambda x, y: (x * 6, y * 6, 90)))
@@ -184,7 +187,7 @@ def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, crash=False,
                STUB_DEVICES=str(tmp_path / 'devices.json'), STUB_PID=str(os.getpid()),
                STUB_SHOT=str(tmp_path / 'shot.png'), STUB_BLANK=str(tmp_path / 'blank.png'),
                STUB_BLANK_UDID=blank_udid, STUB_LAUNCH_FAIL='1' if launch_fail else '',
-               STUB_CRASH='1' if crash else '', STUB_LATE=str(late or ''))
+               STUB_CRASH='1' if crash else '', STUB_LATE=str(late or ''), WF_IOS_LEVELS=levels)
     r = subprocess.run(['bash', '-c', _script(wf, RUN_STEP)], env=env, cwd=build,
                        text=True, capture_output=True, timeout=120)
     calls = (tmp_path / 'calls').read_text() if (tmp_path / 'calls').exists() else ''
@@ -264,6 +267,17 @@ def test_aquarium_pass_skipped_without_level_file(wf, tmp_path):
     r, build, _ = _run(wf, tmp_path)
     assert 'aquarium: skipped' in r.stdout and 'IOS AQUARIUM' not in r.stdout
     assert r.returncode == 0
+
+
+def test_named_levels_run_on_the_iphone_and_do_not_change_the_verdict(wf, tmp_path):
+    r, build, calls = _run(wf, tmp_path, levels='baseline missing lantern_bridge')
+    assert r.returncode == 0, r.stdout + r.stderr
+    for level in ('baseline', 'lantern_bridge'):
+        assert re.search(rf'IOS LEVEL {level}: level-{level}\|.*\|ok \(informational\)', r.stdout), r.stdout
+        assert (build / f'ios-level-{level}-screenshot.png').exists() and (build / f'ios-level-{level}-launch.log').exists()
+    assert 'IOS LEVEL missing: FAIL' in r.stdout
+    assert calls.count('install PHONE-1 ' + str(build / 'level-app/wf_game.app')) == 2 and 'install PAD-1 ' + str(build / 'level-app') not in calls
+    assert (build / 'engine/Debug-iphonesimulator/wf_game.app/cd.iff').read_bytes() == b'DEFAULT'
 
 
 def test_no_ipad_runtime_fails_ipad_and_prints_list(wf, tmp_path):
