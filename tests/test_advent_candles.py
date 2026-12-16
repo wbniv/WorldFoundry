@@ -80,7 +80,7 @@ def test_the_flame_cells_are_clear_of_every_other_cell():
     used = (set(range(L.FLAME0, L.FLAME0 + 2 * L.FLAME_CLASS_COUNT)) | {L.VIS_CANDLES, L.VIS_FOREST, L.VIS_FIN_CANDLES, L.VIS_FOREST_CANDLES, L.VIS_MANY_CANDLES}
             | {L.VIS_TOD_SKY_DAY, L.VIS_TOD_SKY_NIGHT, L.VIS_TOD_VEIL_DAY, L.VIS_TOD_VEIL_NIGHT})
     assert len(used) == 5 + 2 * L.FLAME_CLASS_COUNT + 4, 'no two of them share a cell'
-    others = (set(range(300, 324)) | set(range(330, 354)) | set(range(360, 364)) | set(range(370, 398)) | set(range(400, 424))
+    others = (set(range(300, 324)) | set(range(330, 354)) | set(range(360, 364)) | set(range(370, 398)) | set(range(L.VIS_FACADE_LIT0, L.VIS_FACADE_LIT0 + 24))
               | set(range(430, 454)) | {L.VIS_DETAIL, L.VIS_TRAIN})
     assert not used & others
     assert max(used) < L.C_STARTED

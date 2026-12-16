@@ -87,8 +87,10 @@ CLOSE_LOOK = (-0.4, 0.0, 0.3)
 ARC_IN, ARC_OUT = 10.0, -8.0                          # sideways bow of the fly-in and fly-out, metres
 T_FLY, T_SWING, T_HOLD_MAX, T_SHAKE = 2.5, 1.5, 12.0, 0.4
 # Holding OK for 1 s opens the engine's Level Settings form (engine/runtime_property_host.cpp, Host::gesture), so the
-# level acts on Select only when a press is released sooner: a long press stays the form's.
-T_SETTINGS_HOLD = 1.0
+# level acts on Select only when a press is released sooner: a long press stays the form's. The form stops the level on
+# the very frame that completes its second, so the level has counted one frame less, and a frame counts for 0.2 s at most:
+# it must give up by 0.8 s. At 1.0 it took the OK that opened the form for a short press and flew to a door on closing it.
+T_SETTINGS_HOLD = 0.75
 PACE, HOLD_END, T_CLOSE = 20.0, 60.0, 2.0             # Dream: one slot per door, the final hold, the cycle's close
 
 # ---------------------------------------------------------------- camera motion and steering (plan 2026-12-03-advent-camera.md)
@@ -125,7 +127,8 @@ VIS_TRAIN = 378
 LOOKS = ('terrace_snow', 'terrace_stone', 'river_ice', 'bank_snow', 'roofs', 'wood_sides', 'plaster_sides', 'facades')
 VIS_LOOK0 = 380                # 380..387: the textured actor of each look is visible
 VIS_LOOK_PLAIN0 = 390          # 390..397: its plain twin is visible
-VIS_FACADE_LIT0 = 400          # 400..423: door n's painted lit facade (its window light, with the facades on)
+VIS_FACADE_LIT0 = 1020         # 1020..1043: door n's painted lit facade (its window light, with the facades on). It was 400..423, and the desktop
+                               # engine's arcade HUD reads mailbox 420 as GAME OVER: door 21's lit windows drew it over the level
 VIS_PLAIN_WIN0 = 430           # 430..453: door n's plain lit windows (its window light, with the facades off)
 VIS_DETAIL = 398               # the Building detail checkbox: the window relief and the other modelled extras are drawn
 VIS_DETAIL0 = 980              # 980..1003: per-building detail, controlled by distance LOD
@@ -149,8 +152,10 @@ FLAME_PHASE = 0.618034         # class c has phase frac(c * FLAME_PHASE)
 # camera, which lighten or darken everything it sees. A layer is only drawn (its visibility cell) while its opacity is above zero.
 VIS_TOD_SKY_DAY, VIS_TOD_SKY_NIGHT, VIS_TOD_VEIL_DAY, VIS_TOD_VEIL_NIGHT = 490, 491, 492, 493
 VIS_SKY_STARS, VIS_SKY_MOON_GLOW = 928, 929
-SKY_STAR_GROUPS, SKY_STARS_PER_GROUP = 4, 24
-SKY_GLOW_RINGS, SKY_GLOW_SEGMENTS = 8, 24
+SKY_STAR_GROUPS = 4            # each twinkles on its own phase; the stars, the moon and the halo are placed by night_sky.py
+SKY_STARS_FLOOR, SKY_MOON_FLOOR = 0.75, 0.95            # Follow the clock: their least opacity from 18:00 to 06:00, while the night sky layer is still fading in or out
+SKY_EDGE = 10.0                # seconds they take to appear from 18:00 and to go before 06:00 (Follow the clock), so nothing pops
+SKY_GLOW_ALPHA = 0.042         # the opacity of one halo disc under a full moon; it falls with the square root of the lit part
 OPACITY_CELL = 3051            # the engine's per-actor material opacity mailbox (actor.cc)
 TOD_DUSK, TOD_CLOCK, TOD_DAY, TOD_NIGHT = 0, 1, 2, 3
 TOD_RISE, TOD_FALL, TOD_FADE = 19800, 63000, 3600       # light rises 05:30 to 06:30 and falls 17:30 to 18:30 (seconds of the day)

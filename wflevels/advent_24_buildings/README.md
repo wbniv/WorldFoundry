@@ -12,10 +12,12 @@ There are two levels, both made by one generator: `advent_24_buildings` is the a
 | `timeline.py` | The reference model: civil date from `WALL_DAY`, the December gate, the Dream cycle as a pure function of the clock, the app state machine, and the framing check. `--selftest` |
 | `forth.py` | Generates the zForth director (`--mode` app or dream) that mirrors `timeline.py` |
 | `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev`, the `.blend` and `actor-map.json` |
+| `night_sky.py` | The places and shapes of the stars, the moon and its halo, without Blender, so the tests can check them against the camera |
 | `build.sh` | Blender, then `build_level_binary.sh`. Writes `wflevels/advent_24_buildings{,-standalone}.iff` |
 | `device_test_apk.sh` | Builds a throwaway device APK: the lava lamp spike APK with this level as `cd.iff`, its package renamed to `org.worldfoundry.adventspk` |
 | `../../tests/verify_advent_24_buildings_forth.py` | Runs both directors in the real zForth VM and compares them with `timeline.py` frame by frame |
-| `../../scripts/check-advent-24-buildings.py` | Runs the desktop engine in the container: dated captures and a scripted remote over the bridge |
+| `../../scripts/check-advent-24-buildings.py` | Runs the desktop engine in the container: dated captures, a scripted remote over the bridge, and the night sky (`--night-sky`, `--night-sky-live`) |
+| `../../scripts/advent-sky-fps.py` | Writes the Chromecast recipe that measures each sky setting in one run, and works out the costs |
 
 ## Checks
 
@@ -28,6 +30,8 @@ scripts/in-linux-container.sh bash -c 'cd /src && timeout 1400 xvfb-run -a -s "-
 
 ## Things to know
 
-- **Select acts on release.** Holding OK for 1 s opens the engine's Level Settings form, so a door opens only when a press shorter than that is released.
+- **Select acts on release.** Holding OK for 1 s opens the engine's Level Settings form, so a door opens only when a press shorter than 0.75 s (`T_SETTINGS_HOLD`) is released. The margin matters: the form stops the level one frame before the level has counted the full second.
 - **Device input only reaches a level in menu mode.** The TV remote gets to a level only when the app was started in menu mode, from the launcher and chooser (`dream_host.cc`, `menuMode`). The single-level test APK therefore shows the Dream, but its remote input can't be tested on the device until the Advent package exists.
 - **Texture budget.** The host's texture page is 2048², with a 1024² room slot and a 1024² perm slot. A single-room level gets 2 × 1024² unless the flavour's `wf_args.txt` raises the slot sizes.
+- **Keep off the engine's HUD mailboxes.** On the desktop the engine reads 70 to 72, 420, 590 and 591 for its arcade HUD; a level that writes 420 shows GAME OVER.
+- **Triangles.** At most 38 000, asserted by the generator: a level of 41 200 ran on Android and one of 43 700 ran out of memory.

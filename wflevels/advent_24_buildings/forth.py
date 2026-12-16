@@ -20,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'clock_common'))
 import layout as L  # noqa: E402
 import moon_forth  # noqa: E402
-import moon_geometry  # noqa: E402
 
 # scratch cells
 T0, T1, T2, T3, T4, T5, T6, T7, T8, T9 = range(L.C_TMP0, L.C_TMP0 + 10)
@@ -319,37 +318,38 @@ def sky_words(ix: Dict[str, int], fields: Dict[str, int]) -> List[str]:
 
     bindings = {'SKY_LAST_GATE': 972, 'SKY_LAST_INDEX': 973, 'SKY_INITIALIZED': 974,
                 'SKY_AMOUNT': 975, 'SKY_GATE': 976, 'SKY_NIGHT_AMOUNT': L.C_FLK,
-                'SKY_CLOCK_SECONDS': C_SOD, 'SKY_STARS_VISIBLE': L.VIS_SKY_STARS,
+                'SKY_CLOCK_SECONDS': C_SOD, 'SKY_EDGE_AMOUNT': 978, 'SKY_STARS_AMOUNT': 979, 'SKY_STARS_VISIBLE': L.VIS_SKY_STARS,
                 'SKY_GLOW_VISIBLE': L.VIS_SKY_MOON_GLOW,
                 'SKY_NIGHT_END': 6 * 3600, 'SKY_NIGHT_START': 18 * 3600}
     names = [f': {name} {number} ;' for name, number in bindings.items()]
+    clock_mode = f"{get(TIME_FIELD, L.TOD_DUSK)} {L.TOD_CLOCK} ="
     steps = ['moon-tick',
-             # At the blue-hour midpoint the sky's night opacity is zero.
-             # Keep a visible night cue until 06:00 and from 18:00.
-             f"SKY_NIGHT_AMOUNT av@ SKY_AMOUNT av! "
-             f"{get(TIME_FIELD, L.TOD_DUSK)} {L.TOD_CLOCK} = if "
-             f"SKY_CLOCK_SECONDS av@ SKY_NIGHT_END < SKY_CLOCK_SECONDS av@ SKY_NIGHT_START >= | if "
-             f"SKY_AMOUNT av@ .35 max SKY_AMOUNT av! else 0 SKY_AMOUNT av! then then",
-             f"{get(STARS_FIELD)} SKY_AMOUNT av@ 0 > * if 1 else 0 then SKY_STARS_VISIBLE av!"]
+             # The night sky layer is still clear at 18:00 and 06:00, the middle of the blue hour. Follow the clock keeps the stars and the
+             # moon up from 18:00 to 06:00 at no less than their floors, so they tell evening from morning; SKY_EDGE_AMOUNT eases them in and out.
+             f"{clock_mode} if SKY_CLOCK_SECONDS av@ SKY_NIGHT_START < if SKY_NIGHT_END SKY_CLOCK_SECONDS av@ - "
+             f"else SKY_CLOCK_SECONDS av@ SKY_NIGHT_START - 1 + then {lit(L.SKY_EDGE)} / 0 max 1 min else 1 then SKY_EDGE_AMOUNT av!",
+             f"SKY_NIGHT_AMOUNT av@ {clock_mode} if {lit(L.SKY_STARS_FLOOR)} max then SKY_EDGE_AMOUNT av@ * SKY_STARS_AMOUNT av!",
+             f"SKY_NIGHT_AMOUNT av@ {clock_mode} if {lit(L.SKY_MOON_FLOOR)} max then SKY_EDGE_AMOUNT av@ * SKY_AMOUNT av!",
+             f"{get(STARS_FIELD)} SKY_STARS_AMOUNT av@ 0 > * if 1 else 0 then SKY_STARS_VISIBLE av!"]
     steps.append('SKY_STARS_VISIBLE av@ if')
     for group in range(L.SKY_STAR_GROUPS):
         steps.append(f"{get(TWINKLE_FIELD)} if SKY_CLOCK_SECONDS av@ 5 / {lit(group * .23)} + sin-rev .16 * .84 + "
-                     f"else 1 then SKY_AMOUNT av@ * INDEXOF_MATERIAL_OPACITY {ix[f'NightStars{group}']} write-actor-mailbox")
+                     f"else 1 then SKY_STARS_AMOUNT av@ * INDEXOF_MATERIAL_OPACITY {ix[f'NightStars{group}']} write-actor-mailbox")
     steps.append('then')
     steps += [
         f"{get(MOON_FIELD)} SKY_AMOUNT av@ 0 > * if 1 else 0 then SKY_GATE av!",
         f"SKY_INITIALIZED av@ 0 = SKY_GATE av@ SKY_LAST_GATE av@ = not | MOON_INDEX moon@ SKY_LAST_INDEX av@ = not | if "
         f"SKY_GATE av@ MOON_VISIBILITY_BASE MOON_INDEX moon@ + av! "
         f"SKY_GATE av@ SKY_LAST_GATE av! MOON_INDEX moon@ SKY_LAST_INDEX av! 1 SKY_INITIALIZED av! then",
-        f"SKY_GATE av@ if SKY_AMOUNT av@ INDEXOF_MATERIAL_OPACITY {ix['NightMoon00']} MOON_INDEX moon@ + write-actor-mailbox then",
-        f"{get(GLOW_FIELD)} SKY_GATE av@ * if 1 else 0 then SKY_GLOW_VISIBLE av!",
+        # the moon and its halo turn with the camera's heading: their disc stays parallel with the picture (night_sky.moon_point)
+        f"SKY_GATE av@ if SKY_AMOUNT av@ INDEXOF_MATERIAL_OPACITY {ix['NightMoon00']} MOON_INDEX moon@ + write-actor-mailbox "
+        f"{OUT_E} av@ {OUT_L} av@ - {OUT_L + 1} av@ {OUT_E + 1} av@ - atan2-rev dup INDEXOF_ROTATION_C {ix['NightMoon00']} MOON_INDEX moon@ + write-actor-mailbox "
+        f"INDEXOF_ROTATION_C {ix['NightMoonGlow']} write-actor-mailbox then",
+        # no halo round the new moon: its disc is not drawn either
+        f"{get(GLOW_FIELD)} SKY_GATE av@ * MOON_INDEX moon@ 0 > * if 1 else 0 then SKY_GLOW_VISIBLE av!",
+        f"SKY_GLOW_VISIBLE av@ if MOON_ILLUMINATION moon@ sqrt SKY_AMOUNT av@ * {lit(L.SKY_GLOW_ALPHA)} * "
+        f"INDEXOF_MATERIAL_OPACITY {ix['NightMoonGlow']} write-actor-mailbox then",
     ]
-    steps.append('SKY_GLOW_VISIBLE av@ if')
-    for ring in range(L.SKY_GLOW_RINGS):
-        alpha = moon_geometry.glow_alpha(ring, L.SKY_GLOW_RINGS)
-        steps.append(f"MOON_ILLUMINATION moon@ SKY_AMOUNT av@ * {lit(alpha)} * "
-                     f"INDEXOF_MATERIAL_OPACITY {ix[f'NightMoonGlow{ring}']} write-actor-mailbox")
-    steps.append('then')
     return names + [': av-sky ' + ' '.join(steps) + ' ;']
 
 
@@ -463,7 +463,7 @@ def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
 def definitions(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFAULT_FIELDS) -> str:
     assert mode in ('app', 'dream')
     lines = [f"\\ Advent 24 Buildings director ({mode}; generated by wflevels/advent_24_buildings/forth.py; do not edit)"]
-    lines += base_words() + [moon_forth.definitions()] + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall']) + look_words(ix, fields) + detail_lod_words(ix, fields) + candle_words(ix, fields) + haze_words(ix, fields) + tod_words(ix, fields) + sky_words(ix, fields)
+    lines += base_words() + [moon_forth.definitions(nearest=True)] + camera_words() + start_words() + clock_words(ix, fields) + finish_words(ix, fields['Snowfall']) + look_words(ix, fields) + detail_lod_words(ix, fields) + candle_words(ix, fields) + haze_words(ix, fields) + tod_words(ix, fields) + sky_words(ix, fields)
     lines += dream_words() if mode == 'dream' else app_words()
     body = "av-dream" if mode == 'dream' else "av-app"
     lines.append(f": av-tick av-clock {L.C_STARTED} av@ 0 = if av-start then {body} av-doors av-marks av-snow av-looks av-detail-lod av-candles av-tod av-sky av-haze ;")
@@ -477,7 +477,7 @@ def director_script(ix: Dict[str, int], mode: str, fields: Dict[str, int] = DEFA
 def default_indices() -> Dict[str, int]:
     """Actor indices for tests run without a generated level (the generator passes the real map)."""
     names = ['cs_wide', 'Camera', 'LookAt', 'Focus', 'Lock', 'TodSkyDay', 'TodSkyNight', 'TodVeilDay', 'TodVeilNight'] + [f'Plaque{d:02}' for d in range(1, 25)] + [f'Surprise{d:02}' for d in range(1, 25)] + ['StationHour', 'StationMinute', 'WatermillWheel', 'WindmillSails', 'StationTrain', 'AdventSettings'] + [f'Smoke{d:02}' for d in L.SMOKE_DOORS] + [f'SnowFlight{g:02}' for g in range(L.SNOW_GROUPS)]
-    names += [f'NightMoon{i:02}' for i in range(moon_forth.MOON_PHASE_COUNT)] + [f'NightStars{i}' for i in range(L.SKY_STAR_GROUPS)] + [f'NightMoonGlow{i}' for i in range(L.SKY_GLOW_RINGS)]
+    names += [f'NightMoon{i:02}' for i in range(moon_forth.MOON_PHASE_COUNT)] + [f'NightStars{i}' for i in range(L.SKY_STAR_GROUPS)] + ['NightMoonGlow']
     return {n: 10 + k for k, n in enumerate(names)}
 
 

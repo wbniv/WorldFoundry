@@ -1,5 +1,24 @@
 # Advent night-sky review captures
 
+## 2026‑12‑16: the finished sky
+
+Desktop engine captures (Xvfb, Mesa software rendering) of the rebuilt normal levels, made by `scripts/check-advent-24-buildings.py --night-sky` in the container. The [plan](../../plans/2026-12-13-advent-night-sky.md#verification) has the results.
+
+![Day, 17:59, 18:00, midnight, crescent, full and near-new](2026-12-16/contact.png)
+
+| File | What |
+| --- | --- |
+| [contact.png](2026-12-16/contact.png) | Day, 17:59, 18:00, midnight, crescent, full and near-new |
+| [clock.png](2026-12-16/clock.png) | Follow the clock at the plan's twelve times |
+| [phases.png](2026-12-16/phases.png) | Nine phases, the moon enlarged twice |
+| [views.png](2026-12-16/views.png) | The ends of the orbit, the Dream's tour and a door |
+| [settings.png](2026-12-16/settings.png) | Dusk, Day, Night, and each sky setting off |
+| [live.png](2026-12-16/live.png) | One run, each setting switched off and on from Level Settings |
+| [twinkle.png](2026-12-16/twinkle.png) | Six frames over 5 s, twinkle on at the left and off at the right |
+| [1800-1080p.png](2026-12-16/1800-1080p.png) | 18:00 at 1920 × 1080 |
+
+## 2026‑12‑13: the first review build
+
 These are real desktop engine captures from an isolated app-mode review build, rendered under Xvfb with Mesa software rendering. The camera was Still, Time of day was Follow the clock, and Stars, Stars twinkle, Moon and Moon glow were on. The clock was set to local 23:00 on the dates below. Snowfall is also on, so many white flecks are snow rather than stars. The FPS overlay is the desktop software renderer and is not a Chromecast performance result.
 
 | 24 December 2026: near full | 12 December 2026: waxing crescent |

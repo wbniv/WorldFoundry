@@ -65,7 +65,10 @@ def test_look_cells_do_not_collide_with_the_levels_other_mailboxes():
               'facade lit': range(L.VIS_FACADE_LIT0, L.VIS_FACADE_LIT0 + 24), 'plain windows': range(L.VIS_PLAIN_WIN0, L.VIS_PLAIN_WIN0 + 24),
               'surprise': range(L.VIS_SURPRISE0, L.VIS_SURPRISE0 + 24), 'windows': range(L.VIS_WINDOWS0, L.VIS_WINDOWS0 + 24),
               'snow': range(L.SNOW_CELL0, L.SNOW_CELL0 + L.SNOW_GROUPS), 'singles': (L.VIS_FOCUS, L.VIS_LOCK, L.VIS_CARD, L.VIS_TREE, L.VIS_TRAIN),
-              'state': range(L.C_STARTED, L.C_SWING0 + 24), 'scratch': range(L.C_TMP0, L.C_TMP0 + 172)}
+              'state': range(L.C_STARTED, L.C_SWING0 + 24), 'scratch': range(L.C_TMP0, L.C_TMP0 + 172),
+              'moon and sky': range(920, 980), 'detail LOD': range(L.VIS_DETAIL0, 1013),
+              # game.cc draws the desktop's arcade HUD from these: with door 21's lit facade in 420 it said GAME OVER from 21 December
+              "the engine's arcade HUD": (70, 71, 72, 420, 590, 591)}
     seen = {}
     for name, cells in ranges.items():
         for cell in cells:

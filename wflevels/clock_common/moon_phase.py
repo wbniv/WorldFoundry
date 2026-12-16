@@ -23,6 +23,13 @@ def phase_index(value):
     return int(value * MOON_PHASE_COUNT)
 
 
+def nearest_index(value):
+    """The shape nearest to a phase in [0, 1): shape 0 (new) is shown from half a step before new to half a step after."""
+    if not 0 <= value < 1:
+        raise ValueError('phase must be in [0, 1)')
+    return int(value * MOON_PHASE_COUNT + .5) % MOON_PHASE_COUNT
+
+
 def illuminated_fraction(value):
     return (1 - math.cos(2 * math.pi * value)) / 2
 

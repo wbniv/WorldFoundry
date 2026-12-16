@@ -34,7 +34,7 @@ from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import fronts  # noqa: E402
 import candles  # noqa: E402
-import moon_geometry  # noqa: E402
+import night_sky  # noqa: E402
 import moon_forth  # noqa: E402
 WINDOWS = json.loads((HERE / 'windows.json').read_text())   # trace_windows.py: every painted window, in art coordinates
 import layout as L  # noqa: E402
@@ -49,9 +49,7 @@ MODE = next((a.split('=', 1)[1] for a in argv if a.startswith('--mode=')), 'app'
 assert MODE in ('app', 'dream'), MODE
 NAME = 'advent_24_buildings' if MODE == 'app' else 'advent_24_buildings_screensaver'
 import os  # noqa: E402
-if os.environ.get('ADVENT_SKY_DIAGNOSTIC') == '1':
-    NAME += '_night_sky_diagnostic'  # lower-detail startup control, not a production build
-elif os.environ.get('ADVENT_SKY_REVIEW') == '1':
+if os.environ.get('ADVENT_SKY_REVIEW') == '1':
     NAME += '_night_sky_review'  # isolated artifacts for night-sky validation
 if os.environ.get('ADVENT_SHOW_FPS') == '1':
     NAME += '_fps'  # isolated review build (its own name); the normal app now shows the framerate by default too (the Dream does not)
@@ -881,7 +879,10 @@ sky_mat['wf_prelit'] = True
 sky_tex = sky_mat.node_tree.nodes.new('ShaderNodeTexImage')
 sky_tex.image = sky_image
 sky_mat.node_tree.links.new(sky_tex.outputs['Color'], sky_mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
-sky_mesh = sky_dome._dome('winter_sky', 150, 8, 110, .78)
+# Three layers share this mesh (blue hour, day, night): at the builder's 24 bands they were 8 832 of the level's 40 158 triangles. The bands the
+# camera sees (its view ends 25 degrees above the horizon, in the tour pass) are kept as they were; ten of the 24 are left out.
+SKY_LATITUDES = (-90, -52.5, -37.5, -30, -22.5, -15, -7.5, 0, 7.5, 15, 22.5, 30, 37.5, 52.5, 90)
+sky_mesh = sky_dome._dome('winter_sky', 150, 8, 110, .78, rings=SKY_LATITUDES)
 sky_mesh.materials.append(sky_mat)
 sky_actor = actor('WinterSky', 'platform', sky_mesh)
 sky_actor.pop('wf_baked_vertex_color', None)
@@ -915,36 +916,26 @@ MATS['celestial'] = material('celestial', double=True)
 MATS['celestial']['wf_opacity'] = 0.999
 MATS['moon_glow'] = material('moon_glow', double=True)
 MATS['moon_glow']['wf_opacity'] = 0.999
-moon_x, moon_y, moon_z, moon_r = 0.0, 120.0, 39.0, 4.0
 for phase_index in range(moon_forth.MOON_PHASE_COUNT):
     geometry = Geo()
-    rows = 2 if os.environ.get('ADVENT_SKY_DIAGNOSTIC') == '1' else moon_geometry.MOON_STRIP_ROWS
-    for polygon in moon_geometry.moon_strips(phase_index, rows=rows):
-        geometry.face([(moon_x + moon_r * x, moon_y, moon_z + moon_r * z) for x, z in polygon],
-                      hexrgb('#f8e8b1'), snowy=False, emit=True, outward=(0, -1, 0))
-    if not geometry.f:
-        geometry.face([(0, moon_y, moon_z), (.001, moon_y, moon_z), (0, moon_y, moon_z + .001)],
-                      hexrgb('#151b32'), snowy=False, emit=True, outward=(0, -1, 0))
-    platform(f'NightMoon{phase_index:02}', geometry, mat='celestial',
+    for polygon in night_sky.moon(phase_index):
+        geometry.face(polygon, hexrgb(night_sky.MOON_COLOUR), snowy=False, emit=True, outward=(0, -1, 0))
+    if not geometry.f:                                        # new moon: nothing is lit, but the actor needs a mesh
+        geometry.face([(0, 0, 0), (.001, 0, 0), (0, 0, .001)], hexrgb('#151b32'), snowy=False, emit=True, outward=(0, -1, 0))
+    platform(f'NightMoon{phase_index:02}', geometry, pos=night_sky.MOON_POS, mat='celestial',
              vis=moon_forth.MOON_VISIBILITY_BASE + phase_index)
 
-stars_rng = random.Random(24122026)
-for group in range(L.SKY_STAR_GROUPS):
+for group, group_stars in enumerate(night_sky.stars()):
     stars = Geo()
-    for unused in range(L.SKY_STARS_PER_GROUP):
-        x, z = stars_rng.uniform(-85, 85), stars_rng.uniform(44, 85)
-        radius = stars_rng.uniform(.12, .28)
-        stars.face([(x - radius, 125, z), (x, 125, z + radius),
-                    (x + radius, 125, z), (x, 125, z - radius)],
-                   hexrgb('#fff4cb'), snowy=False, emit=True, outward=(0, -1, 0))
+    for star_ in group_stars:
+        for polygon in night_sky.star(star_):
+            stars.face(polygon, hexrgb(star_['colour']), snowy=False, emit=True, outward=(-math.sin(star_['azimuth']), -math.cos(star_['azimuth']), 0))
     platform(f'NightStars{group}', stars, mat='celestial', vis=L.VIS_SKY_STARS)
 
-for ring in range(L.SKY_GLOW_RINGS):
-    glow = Geo()
-    for polygon in moon_geometry.glow_ring(ring, L.SKY_GLOW_RINGS, L.SKY_GLOW_SEGMENTS):
-        glow.face([(moon_x + moon_r*x, moon_y + 1, moon_z + moon_r*z) for x, z in polygon],
-                  hexrgb('#ffe7b0'), snowy=False, emit=True, outward=(0, -1, 0))
-    platform(f'NightMoonGlow{ring}', glow, mat='moon_glow', vis=L.VIS_SKY_MOON_GLOW)
+glow = Geo()
+for polygon in night_sky.glow():
+    glow.face(polygon, hexrgb(night_sky.GLOW_COLOUR), snowy=False, emit=True, outward=(0, -1, 0))
+platform('NightMoonGlow', glow, pos=night_sky.MOON_POS, mat='moon_glow', vis=L.VIS_SKY_MOON_GLOW)
 
 MATS['veil'] = material('veil', double=True)
 MATS['veil']['wf_opacity'] = 0.999
@@ -1000,7 +991,7 @@ for item in filter(None, os.environ.get('ADVENT_LOOKS', '').split(',')):
     assert value in ('0', '1') and (key == 'all' or key in look_start), f'ADVENT_LOOKS: {item!r}'
     look_start.update({k: int(value) for k in (look_start if key == 'all' else [key])})
 actor('AdventSettings', 'adventsettings', fields={'Show framerate': 1 if MODE == 'app' else 0,   # Will, 2026-12-04: "default FPS on" in the app (the Level Settings checkbox unticks it); the Dream stays clean
-                                                 **({'Camera motion': 'Still', 'Show framerate': 1} if os.environ.get('ADVENT_SKY_REVIEW') == '1' or os.environ.get('ADVENT_SKY_DIAGNOSTIC') == '1' else {}),
+                                                 **({'Camera motion': 'Still', 'Show framerate': 1} if os.environ.get('ADVENT_SKY_REVIEW') == '1' else {}),
                                                  forth.MANY_CANDLES_FIELD: 0 if os.environ.get('ADVENT_MANY_CANDLES') == '0' else 1,
                                                  forth.HAZE_FIELD: 0 if os.environ.get('ADVENT_NO_HAZE') == '1' else 1,
                                                  'Snowfall': 0 if os.environ.get('ADVENT_SNOW_OFF') == '1' else 1,
@@ -1033,9 +1024,8 @@ meshes = sum(1 for o in objects if o.type == 'MESH')
 print(f'{TAG} {len(objects)} actors, {meshes} meshes, {tris} triangles')
 # The room's memory pool holds about 136 bytes a triangle: the Android heap (64 MB) ran a 41 200 triangle level and died
 # at 43 700 with "Lmalloc ... out of memory ... Named Room #0" (plan 2026-12-03-advent-building-detail.md, Phase 0 probe).
-# Will chose the full night-sky geometry; cast1 validation is required because
-# the previous 38,000-triangle safety margin no longer applies.
-assert TRI_PROBE or tris <= 41200, f'triangle budget: {tris} > 41200'
+# The cap keeps 3 200 triangles of margin below the largest level that ran.
+assert TRI_PROBE or tris <= 38000, f'triangle budget: {tris} > 38000'
 (OUT / 'actor-map.json').write_text(json.dumps({'indices': idx, 'mode': MODE, 'triangles': tris, 'meshes': meshes}, indent=1) + '\n')
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f'{NAME}.blend'))
 bpy.ops.wf.export_level(filepath=str(OUT / f'{NAME}.lev'))
