@@ -160,6 +160,9 @@ public:
     // Material::BACKDROP: the next translucent faces belong to a backdrop (a sky dome), drawn before the sorted
     // translucent faces in submission order. Set beside SetOpacity for every face; opaque faces ignore it.
     virtual void SetBackdrop(bool /*backdrop*/) {}
+    // The colour a frame clears to (the level's Color matte, 0..1). GL clears through
+    // Display (glClearColor), so only backends with their own render passes need it.
+    virtual void SetClearColor(float /*r*/, float /*g*/, float /*b*/) {}
 
     // Finish the current camera's world pass before overlays or another view.
     virtual void FlushTranslucency() {}

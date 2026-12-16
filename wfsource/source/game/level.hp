@@ -156,6 +156,10 @@ class Level
 	// Level-owned renderer setting from this level's Level Object; false for
 	// levels compiled before the field existed (game/levelobj_fields.hp).
 	bool PrewarmNoPaletteProgram() const;
+	// The colour every frame clears to: the level's Color matte (Matte Type Color,
+	// `Background Color`), black when it has none. A level holds at most one.
+	void SetBackgroundColor(const Color& color);
+	const Color& BackgroundColor() const { return _backgroundColor; }
 	inline ViewPort& GetViewPort();
 	inline int GetActiveRoomIndex(int roomIndex) const;  // converts level room index into active room index (handles perm index as well)
 	inline AssetManager& GetAssetManager();
@@ -223,6 +227,8 @@ private:
 	void finishWatchTeleport();
 	void finishPositionWrites();
 	bool _movingPositionWritten = false;
+	Color _backgroundColor = Color(0, 0, 0);
+	bool _hasBackgroundColor = false;
 	const PhysicalObject* _positionWrittenWatch = NULL;
 	void removePendingObjects();
 

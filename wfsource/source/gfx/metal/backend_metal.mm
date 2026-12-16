@@ -86,6 +86,9 @@ namespace
 // and the render pass descriptor must all agree or pipeline creation fails at
 // runtime with a message that does not name the mismatch.
 static constexpr MTLPixelFormat kDepthFormat = MTLPixelFormatDepth32Float;
+// The colour every render pass clears to: the level's Color matte, black when it has
+// none (RendererBackend::SetClearColor, set by WFGame::LoadLevel).
+static MTLClearColor sClearColor = {0.0, 0.0, 0.0, 1.0};
 
 // ---- RBTextureHandle <-> id<MTLTexture> -------------------------------------
 // The handle crosses a void* boundary into shared C++ (PixelMap), so ownership
@@ -478,6 +481,10 @@ public:
     {
         if (_indexedPaletteEnabled != enabled) Flush();
         _indexedPaletteEnabled = enabled;
+    }
+    void SetClearColor(float r, float g, float b) override
+    {
+        sClearColor = MTLClearColorMake(r, g, b, 1.0);
     }
     void SetOpacity(float opacity) override
     {
@@ -1254,9 +1261,9 @@ bool BeginFrame(int width, int height)
     rp.colorAttachments[0].texture     = sOffscreen.color;
     rp.colorAttachments[0].loadAction  = MTLLoadActionClear;
     rp.colorAttachments[0].storeAction = MTLStoreActionStore;
-    // Opaque black. Not cornflower blue: a debug clear colour that looks like
-    // "something rendered" is exactly how a blank frame gets called a pass.
-    rp.colorAttachments[0].clearColor  = MTLClearColorMake(0.0, 0.0, 0.0, 1.0);
+    // The level's colour, black by default. Never a debug colour such as cornflower
+    // blue: one that looks like "something rendered" is how a blank frame gets called a pass.
+    rp.colorAttachments[0].clearColor  = sClearColor;
 
     rp.depthAttachment.texture      = sOffscreen.depth;
     rp.depthAttachment.loadAction   = MTLLoadActionClear;
@@ -1370,7 +1377,7 @@ bool BeginFrameToLayer(void* caMetalLayer, int width, int height)
     rp.colorAttachments[0].texture     = sDrawable.texture;
     rp.colorAttachments[0].loadAction  = MTLLoadActionClear;
     rp.colorAttachments[0].storeAction = MTLStoreActionStore;
-    rp.colorAttachments[0].clearColor  = MTLClearColorMake(0.0, 0.0, 0.0, 1.0);
+    rp.colorAttachments[0].clearColor  = sClearColor;
     rp.depthAttachment.texture      = sOffscreen.depth;
     rp.depthAttachment.loadAction   = MTLLoadActionClear;
     rp.depthAttachment.storeAction  = MTLStoreActionDontCare;
@@ -1531,7 +1538,7 @@ bool BeginFrameToLayer(void* caMetalLayer, int /*width*/, int /*height*/)
     rp.colorAttachments[0].texture     = tex;
     rp.colorAttachments[0].loadAction  = MTLLoadActionClear;
     rp.colorAttachments[0].storeAction = MTLStoreActionStore;
-    rp.colorAttachments[0].clearColor  = MTLClearColorMake(0.0, 0.0, 0.0, 1.0);
+    rp.colorAttachments[0].clearColor  = sClearColor;
     rp.depthAttachment.texture     = sIosDepth;
     rp.depthAttachment.loadAction  = MTLLoadActionClear;
     rp.depthAttachment.storeAction = MTLStoreActionDontCare;

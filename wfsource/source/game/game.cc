@@ -393,6 +393,13 @@ WFGame::LoadLevel(_DiskFile* levelFile)
     _curLevel = new (HALLmalloc) Level( *this, levelFile, *_viewPort, *_videoMemory, _gameMailboxes );
 	DBSTREAM3( cprogress << "new level at address " << _curLevel << ", sizeof " << sizeof(Level) << std::endl; )
 	assert( ValidPtr(_curLevel));
+	// The level's Color matte, or black: every frame of this level clears to it,
+	// on GL through the display and on Metal through the backend's render passes.
+	{
+		const Color& bg = _curLevel->BackgroundColor();
+		_display->SetBackgroundColor( bg );
+		RendererBackendGet().SetClearColor( bg.Red() / 255.0f, bg.Green() / 255.0f, bg.Blue() / 255.0f );
+	}
 	wfloading::progress(WFLoadingStage::Prewarm, 0, 1);
 	// Level-owned opt-in, read from this level's own Level Object: link the
 	// no-palette opaque program now, as part of the level transition, rather

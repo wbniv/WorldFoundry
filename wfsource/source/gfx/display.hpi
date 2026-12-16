@@ -50,7 +50,7 @@ Display::SetBackgroundColor(const Color& color)
 {
 	Validate();
 	_backgroundColor = color;
-	_backgroundColorRed = color.Red() / 256.0;
+	_backgroundColorRed = color.Red() / 255.0;
 	_backgroundColorGreen = color.Green() / 255.0;
 	_backgroundColorBlue = color.Blue() / 255.0;
 	Validate();

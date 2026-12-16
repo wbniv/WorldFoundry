@@ -68,6 +68,14 @@ enum
 	MODEL_TYPE_MAX
 };
 
+// keep this in sync with oas: mesh.inc `Matte Type`
+enum
+{
+	MATTE_TYPE_NONE=0,
+	MATTE_TYPE_COLOR,
+	MATTE_TYPE_IMAGE,
+};
+
 //==============================================================================
 
 class Actor;

@@ -35,6 +35,13 @@
 
 Matte::Matte(const SObjectStartupData* startupData) : Actor(startupData), _matte(NULL)
 {
+	// Matte Type Color: the level's frames clear to Background Color (0x00RRGGBB).
+	// Applied to the display when the level finishes loading (WFGame::LoadLevel).
+	if ( GetMeshBlockPtr()->MatteType == MATTE_TYPE_COLOR )
+	{
+		const uint32 rgb = uint32( GetMeshBlockPtr()->BackgroundColor );
+		theLevel->SetBackgroundColor( Color( uint8(rgb >> 16), uint8(rgb >> 8), uint8(rgb) ) );
+	}
 }
 
 //============================================================================

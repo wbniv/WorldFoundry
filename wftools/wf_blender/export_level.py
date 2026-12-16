@@ -1292,6 +1292,14 @@ def _sanitize_mesh_name(name: str) -> str:
     return re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_')
 
 
+def color_matte_names(objects) -> list[str]:
+    """Names of the matte actors whose Matte Type is Color. The engine clears every frame
+    to that matte's Background Color (game/matte.cc), so a level may hold one."""
+    def is_matte(o):
+        return os.path.splitext(os.path.basename(str(o.get(SCHEMA_PATH_KEY, ""))))[0] == "matte"
+    return [o.name for o in objects if is_matte(o) and o.get("wf_Matte Type") in ("Color", 1)]
+
+
 def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[bool, str]:
     """Write the current Blender scene to a .lev text IFF. Returns (ok, message).
 
@@ -1308,6 +1316,10 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     # order, and object-reference fields are checked against the exported names
     # (wftools/wf_blender/actor_refs.py).
     refs = {"indices": _actor_refs_module().index_map(o.name for o in objects), "errors": []}
+    colour_mattes = color_matte_names(objects)
+    if len(colour_mattes) > 1:
+        return False, ("Export refused: a level holds at most one Color matte (the colour every frame "
+                       "clears to), found " + ", ".join(colour_mattes))
 
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     lines = ["{ 'LVL' "]

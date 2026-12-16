@@ -217,6 +217,16 @@ Level::initLevelOad()
 
 //==============================================================================
 
+void
+Level::SetBackgroundColor(const Color& color)
+{
+	AssertMsg( !_hasBackgroundColor, "a level holds at most one Color matte" );
+	_hasBackgroundColor = true;
+	_backgroundColor = color;
+}
+
+//==============================================================================
+
 bool
 Level::PrewarmNoPaletteProgram() const
 {
