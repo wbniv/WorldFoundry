@@ -21,6 +21,7 @@ internals at the bottom. For per-symptom debugging recipes, see
    - [Adding a settings object to a level](#adding-a-settings-object-to-a-level)
    - [Blender Viewport Display by Object Type](#blender-viewport-display-by-object-type)
 4. [Engine systems you wire from a level](#engine-systems-you-wire-from-a-level)
+   - [Backgrounds — the matte](#backgrounds--the-matte): background colour, sky domes drawn round the camera, how small a sky texture can be
    - [Composing actors — sensors + visuals](#composing-actors--sensors--visuals-reach-for-this-before-a-new-class) — prefer composition over new classes; `ActBox` trigger volumes; catalog of live primitives
    - [Scripting System](#scripting-system) — per-frame player script, camera-relative input (SW iso), Director / ActBoxOR pattern, level selection without scripts
    - [Camera System](#camera-system) — state machine, EMAILBOX_CAMSHOT bootstrap
@@ -760,7 +761,7 @@ will see at runtime.
 The two `wf_Model Type` values that *do* render in-engine are:
 
 - **`Mesh`** — the actor renders the geometry from its `Mesh Name` (.iff) reference.
-- **`Matte`** — the actor renders its `Matte Type` background (colour or tiled image).
+- **`Matte`** — the actor renders its `Matte Type` background: a mesh round the camera, or a tiled image (see [Backgrounds](#backgrounds--the-matte)).
 
 `None`, `Scarecrow`, `Emitter`, and unset are internal scaffolding the engine
 uses for physics / triggers / messaging but draws nothing.
@@ -836,7 +837,8 @@ bounds. Pattern: [`wflevels/condo_639_640/blender_create_condo.py`](../wflevels/
 | Class | Typical `wf_Model Type` | Renders in-engine? | Wireframe in Blender? |
 |-------|-------------------------|--------------------|-----------------------|
 | `statplat`, `player`, `enemy`, `missile` (with mesh) | `Mesh` | yes | ✗ |
-| `matte` | `None` (background painted via `Matte Type`/`Background Color`) | yes (backdrop) | ✗ |
+| `matte`, Color | `None` (`Matte Type='Color'` + `Background Color`) | yes (the frame's clear colour) | ✗ |
+| `matte`, Mesh | `Matte` (`Matte Type='Mesh'` + `Mesh Name` + `Distance`) | yes (the sky, round the camera) | ✗ |
 | `room` | *(no OAD on the bbox visualisation mesh)* | no | ✓ **and hidden** (`hide_set(True)`, `hide_render=True`) |
 | `actboxor`, `actbox` | `None` | no | ✓ |
 | `camshot` | `None` (override default `Box`) | no | ✓ |
@@ -850,11 +852,9 @@ bounds. Pattern: [`wflevels/condo_639_640/blender_create_condo.py`](../wflevels/
 For each `wf_Model Type='None'` row above where the OAS schema's default
 `Model Type` is `Box`, the `blender_create_*.py` script *must* set
 `obj['wf_Model Type'] = 'None'` explicitly — otherwise the actor renders as
-a random debug cube and obscures real geometry. The matte row also flips
-from `Matte` to `None`: matte's backdrop drawing is independent of its
-Model Type field, and `Model Type='Matte'` plus the `MODEL_TYPE_BOX`-default
-behaviour combine to surprising results in practice. Use `'None'` and rely
-on `Matte Type='Color'` + `Background Color` for the backdrop.
+a random debug cube and obscures real geometry. A Color matte takes `'None'` too: its
+colour clears the frame whatever its Model Type is. Only a Mesh or Image matte, which
+draws something itself, takes `'Matte'`.
 
 Authoring scripts (`blender_create_*.py`) should apply the snippet above as a
 last step before saving the .blend, so the `wf_Model Type` settings stay in
@@ -1036,6 +1036,28 @@ Picking the value: ~0.4 grey is a "clear-day outdoor / studio-with-fill" floor (
 
 See `docs/level-design-troubleshooting.md` "Actor renders pure black despite light" for the troubleshooting flow.
 
+### Backgrounds — the matte
+
+A `matte` actor is the level's background. Its **Matte Type** says which kind:
+
+| Matte Type | What it does | Fields |
+|---|---|---|
+| **Color** | Every frame clears to this colour. One per level: the exporter refuses a second. Without one, the frame clears to black | `Background Color`, `Model Type='None'` |
+| **Mesh** | Draws its mesh round the camera, before the world. Any number per level | `Mesh Name`, `Distance`, `Visibility Mailbox`, `Model Type='Matte'` |
+| **Image** | The older scrolling tile map | the tile and map fields |
+
+A **Mesh matte** is how a level gets a sky dome:
+
+- **It is centred on the camera's eye.** It turns and tilts with the view but never gets nearer, so the camera cannot leave it. Build the mesh round its own origin, with the horizon at z = 0.
+- **The world always draws over it.** It is neither depth tested nor depth written, so its size matters only for the far clip and the fog: keep the radius under `Yon` and under the fog's start distance.
+- **Distance sets the order between mattes**, farthest first; equal Distances keep level order. It does not move or scale the mesh.
+- **It can fade.** Give the material `wf_opacity` just under 1 and write mailbox 3051 (`MATERIAL_OPACITY`); the mesh stays in the GPU cache while it fades.
+- **Make it `wf_prelit`** so the scene's lights leave its colours alone, and turn its faces inwards.
+
+The worked example is the Baseline level's sky: three domes (Night, Day, Warm) driven by the clock or by a Time of day setting, with textures of 18 pixels each. See [its README](../wflevels/baseline/README.md#the-sky), and `add_sky` in [`generate.py`](../wflevels/baseline/generate.py). For a painted panorama use [`sky_dome.py`](../wflevels/clock_common/sky_dome.py) and the [day, night and sky HOWTO](howto/cuckoo-clock-village/day-night-and-sky.md).
+
+**Very small textures: keep u and v inside the texture.** The engine turns a coordinate into the whole part of `u × (width − 1)` and the filter blends the pixels that meet at that corner. Corner 0 blends in whatever lies beside the texture in the atlas, and a triangle with u (or v) = 1 at all three corners is wrapped to 0. On a large texture neither shows; on a tiny one the whole surface changes colour. Use corners 1 to width − 2: at least 3 pixels across, and n + 2 down for n colours.
+
 ### Composing actors — sensors + visuals (reach for this *before* a new class)
 
 WF game objects are usually **compositions of small, single-purpose primitive actors**, not
@@ -1140,7 +1162,7 @@ The authoritative list of what actually instantiates at runtime is the factory i
 | `Camera` | camera control actor |
 | `Director` | orchestration; runs *after* the main loop each tick |
 | `Light` | light source (directional/omni) |
-| `Matte` | background fill (e.g. SMB sky colour) |
+| `Matte` | the background: a fill colour (e.g. SMB sky colour) or a [sky mesh](#backgrounds--the-matte) |
 | `LevelObj` | level-wide object (mailbox count, etc.) |
 | `Shadow` | drop-shadow caster for a referenced template |
 | `Tool` | held item / weapon |

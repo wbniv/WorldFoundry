@@ -48,7 +48,10 @@
     "scratch": 32,
     "init": 120,
     "previous_input": 121,
-    "camera_mode": 122
+    "camera_mode": 122,
+    "sky_night": 123,
+    "sky_day": 124,
+    "sky_warm": 125
   },
   "presets": [
     "default",

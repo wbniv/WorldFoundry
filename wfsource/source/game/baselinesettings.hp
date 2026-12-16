@@ -1,0 +1,19 @@
+//==============================================================================
+// baselinesettings.hp: the Baseline level's settings holder (its Time page: Time of day). It never renders or
+// updates; the level's director reads its fields. Plan: docs/plans/2026-12-16-mesh-mattes.md, step 8.
+//==============================================================================
+#ifndef _BaselineSettings_HP
+#define _BaselineSettings_HP
+#include "actor.hp"
+class BaselineSettings : public Actor {
+public:
+    BaselineSettings(const SObjectStartupData* startupData);
+    virtual ~BaselineSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadBaselineSettings(const SObjectStartupData* startupData);
+#endif

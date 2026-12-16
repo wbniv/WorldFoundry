@@ -87,6 +87,7 @@ int collisionTable[] =
         	0,	// ArowanaSettings
         	0,	// TigerBarbsSettings
         	0,	// MinuteMachineSettings
+        	0,	// BaselineSettings
 	
 };
 

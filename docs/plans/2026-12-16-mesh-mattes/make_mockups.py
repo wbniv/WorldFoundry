@@ -178,7 +178,7 @@ page('matte-placement', 'Where is the sky? Two pictures of a Mesh matte (decisio
 
 # 6. The Baseline sky (step 8): the Level Settings form's Time of day, and the sky each choice shows, from three 1x4 textures.
 import json as _json
-SKY_LAYERS = {   # horizon first, zenith last: one column of four texels, stretched round the dome by bilinear filtering
+SKY_LAYERS = {   # horizon first, zenith last: the four colour stops of wflevels/baseline/generate.py
     'Night': ['#1d2a44', '#141f38', '#0c152b', '#060b1c'],
     'Day':   ['#dfeaf2', '#b5d3ea', '#7fb0dc', '#4a86c5'],
     'Warm':  ['#f6b26b', '#e9876b', '#9c6b9e', '#4b4f8a'],
@@ -191,22 +191,22 @@ def _look(sod):          # the villages' recipe (docs/howto/cuckoo-clock-village
 LOOKS = {'Local': _look(12*3600), 'Dawn': _look(6*3600 + 15*60), 'Day': _look(12*3600), 'Dusk': _look(18*3600 + 6*60), 'Night': _look(23*3600)}
 def _swatch(name, cols):
     cells = ''.join(f"<div style='background:{c}'></div>" for c in reversed(cols))
-    return (f"<div class='tex'><div class='px'>{cells}</div><div><b>{name}</b><br>1 × 4 pixels<br>12 bytes of colour"
-            f"<br>.tga 30 bytes<br><span class='tbd'>in the level, VRAM: measured when built</span></div></div>")
+    return (f"<div class='tex'><div class='px'>{cells}</div><div><b>{name}</b><br>four colour stops<br>3 × 6 pixels"
+            f"<br>.tga 72 bytes<br>VRAM 36 bytes</div></div>")
 choices = ''.join(f"<span class='ch' data-c='{c}'><i></i>{c}</span>" for c in LOOKS)
 baseline = (
-    "<div class='grid'><div class='tv'><div class='tvh'>Level Settings</div><div class='tvl'><div class='pg on'>Sky</div>"
+    "<div class='grid'><div class='tv'><div class='tvh'>Level Settings</div><div class='tvl'><div class='pg on'>Time</div>"
     "<div class='pg'>Field types</div><div class='pg'>Runtime settings</div><div class='pg dim'>↺ Defaults</div></div>"
     f"<div class='tvr'><div class='row sel'>Time of day: {choices}</div>"
     "<div class='hint'>Local follows this device's clock: day 06:30 to 17:30, dawn and dusk fade over an hour, night between. "
-    "The others hold one moment: Dawn 06:15, Day 12:00, Dusk 18:06, Night 23:00. Only the sky and the light change; the level never moves.</div></div>"
+    "The others hold one moment: Dawn 06:15, Day 12:00, Dusk 18:06, Night 23:00. Only the sky changes.</div></div>"
     "<div class='cap'>Replica of the level's own Level Settings form (TV: hold OK; the phone opens the same form). Click a choice. Mockup, not an engine capture.</div></div>"
     "<div class='view'><div class='sky'><div id='night' class='l'></div><div id='day' class='l'></div><div id='warm' class='l'></div></div>"
     "<div class='floor'></div><div class='tag' id='tag'></div></div></div>"
     "<div class='texs'>" + ''.join(_swatch(n, c) for n, c in SKY_LAYERS.items()) +
-    "<div class='why'><b>Three Mesh mattes</b> on the Baseline's sky dome, each one column of four texels from the horizon to the zenith, stretched "
+    "<div class='why'><b>Three Mesh mattes</b> on the Baseline's sky dome, each coloured by four stops from the horizon to the zenith, stretched "
     "round the dome by the GPU's bilinear filter. Night is opaque and farthest; Day and Warm fade in over it, as in the villages. "
-    "1 × 4 is the target; the floor is whatever the texture tool and the VRAM atlas accept, measured by trying smaller.</div></div>"
+    "3 × 6 is the smallest that samples cleanly: the engine can only use the corners between pixels inside the texture.</div></div>"
     "<script>const L=" + _json.dumps(SKY_LAYERS) + ",K=" + _json.dumps(LOOKS) + ";"
     "const g=c=>'linear-gradient(to top,'+c.map((x,i)=>x+' '+(12.5+25*i)+'%').join(',')+')';"
     "for(const n of ['night','day','warm'])document.getElementById(n).style.background=g(L[n[0].toUpperCase()+n.slice(1)]);"

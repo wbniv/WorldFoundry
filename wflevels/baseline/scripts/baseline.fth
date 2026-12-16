@@ -10,6 +10,7 @@
 : base-held INDEXOF_HARDWARE_JOYSTICK1_RAW read-mailbox & 0 <> ;
 : base-edge dup base-held swap base-previous-input read-mailbox & 0 = & ;
 : base-tick
+  base-sky
   base-init read-mailbox 0 = if
     1 base-init write-mailbox 0 base-camera-mode write-mailbox base-reset
   then

@@ -28,7 +28,11 @@
     "Teapot_4032": 26,
     "Teapot_9120": 27,
     "Teapot_16256": 28,
-    "TeapotLabels": 29
+    "TeapotLabels": 29,
+    "SkySettings": 30,
+    "SkyNight": 31,
+    "SkyDay": 32,
+    "SkyWarm": 33
   },
   "preset": "default"
 }

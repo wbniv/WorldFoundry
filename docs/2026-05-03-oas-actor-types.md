@@ -15,7 +15,7 @@ A flag-trail at the bottom of a `TYPEHEADER` (e.g. `LEVELCONFLAGROOM`, `LEVELCON
 These `.inc` files are pulled in by multiple OAS classes and define shared field blocks. Skim these first if you're trying to figure out where a field "comes from."
 
 - **`actor.inc`** — Base actor block. Pulls in `movebloc.inc`, `toolset.inc`, `common.inc`; adds `Mesh Name` filename field (conditional on `Model Type==Box|Mesh`), mesh configuration (`Model Type` enum, `Animation Mailbox`, `Visibility Mailbox`), matte/emitter groups (background colour, image tiles, particle emission). This is the workhorse — most actor types `@include` it.
-- **`mesh.inc`** — Mesh/rendering. `Model Type` enum (`Box | Mesh | Scarecrow | None | Light | Matte | Emitter`), Animation/Visibility mailbox refs, `Matte Type` (`None | Color | Image`) with conditional colour picker or tile/map groups, `Emitter` (`Pulse | Continuous`) with period/delay, particle emission (radius, velocity, angles, lifetime, alpha fade), dual force fields (constant/random/radial with magnitude and vector).
+- **`mesh.inc`** — Mesh/rendering. `Model Type` enum (`Box | Mesh | Scarecrow | None | Light | Matte | Emitter`), Animation/Visibility mailbox refs, `Matte Type` (`None | Color | Image | Mesh`) with conditional colour picker or tile/map groups, `Emitter` (`Pulse | Continuous`) with period/delay, particle emission (radius, velocity, angles, lifetime, alpha fade), dual force fields (constant/random/radial with magnitude and vector).
 - **`common.inc`** — Health and AI. `hp` (hit points, 0–32767), `Number Of Local Mailboxes` (0–40 for runtime script state), `Poof` actor reference (spawned on death), `Is Needle Gun Target` (boolean), `Write To Mailbox On Death` (mailbox index), `Script` (XData script field), `Script Controls Input` (boolean), slope plane coefficients `slopeA/B/C/D` (hidden, for walking-surface math).
 - **`movebloc.inc`** — Movement mechanics. `Movement Class` (integer), `Mobility` enum (`Anchored | Physics | Path | Camera | Follow`), `Mass` (0–100 fixed), `Moves Between Rooms` (boolean), `Movement Mailbox` (integer), `Step Size` (fixed), elasticity X/Y (0–1), `Surface Friction` (0–1). Physics-conditional subgroups: **On Ground** (Running Accel/Decel, Max Speed, Turn Rate), **Crawling** (Accel), **Jumping** (Accel, Momentum Transfer), **In Air** (Air Accel, Horiz/Vert Drag, Max Speed), **Falling** (Accel, Anim Threshold). Path-conditional: `At End Of Path` enum (`Ping-Pong | Stop | Jumpback | Delete | Derail | WarpBack`), `Object To Follow`, `Follow Offset`. Stun mechanics (Threshold, Duration).
 - **`toolset.inc`** — Tool slots. `Tool A` through `Tool F` — each a `TYPEENTRYOBJREFERENCE` to a tool/weapon actor.
@@ -291,9 +291,9 @@ Sections sorted alphabetically by class name.
 
 **Source:** `matte.oas`
 **Includes:** `actor.inc` (default model=none)
-**Purpose.** Distant background plane (static colour or scrolling tile). Configured via `Model Type=Matte` in `mesh.inc` (background colour or tiled image).
+**Purpose.** The level's background. `Matte Type` picks the kind: **Color** (the colour every frame clears to; at most one per level), **Mesh** (a mesh such as a sky dome, drawn round the camera before the world) or **Image** (a scrolling tile map). See [Backgrounds](level-building.md#backgrounds--the-matte).
 
-**Key OAD fields:** Inherited from `mesh.inc` Matte groups (colour picker or tile/map config).
+**Key OAD fields:** Inherited from `mesh.inc`: `Background Color` for Color; `Mesh Name` and `Distance` (farthest draws first) for Mesh; the tile and map fields for Image. `Visibility Mailbox` shows and hides a Mesh matte.
 
 **Likely uses for arcade ports:** Single-colour starfield / sky (Q✱bert pyramid backdrop, Galaga starfield, Pac-Man maze surround). `mm_practice` uses one with `Matte Type=Color`.
 
@@ -539,7 +539,7 @@ These are bindings from common port-implementation needs to the actor types abov
 | Moving platform / kinematic surface | `Platform` |
 | Sprite-strip animation (e.g. character walk cycle) | `Movie` |
 | Static directional light | `Light` (set rotation `(π/2, 0, 0)`) |
-| Solid-colour or scrolling-tile backdrop | `Matte` (with `Model Type=Matte`) |
+| Solid-colour backdrop, sky dome or scrolling tiles | `Matte` (Matte Type Color, Mesh or Image) |
 | Look-at / follow target for a CamShot | `Target Position` |
 | Per-level config + SFX bank + music | `Level Object` (one per level) |
 | Per-level orchestration script | `Director` |

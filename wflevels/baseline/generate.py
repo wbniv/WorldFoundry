@@ -5,6 +5,7 @@ Export a reviewed file: --python generate.py -- --export <reviewed.blend>
 Edit a reviewed file in place, keeping manual edits:
   --add-teapots <reviewed.blend>     append the TEAPOTS collection
   --settings-owners <reviewed.blend> swap the SampleSettings owners for FieldTypes and RuntimeSettings
+  --add-sky <reviewed.blend>         append the SKY collection (three Mesh mattes) and the Time of day settings owner
 """
 import argparse
 import json
@@ -188,6 +189,102 @@ def settings_owners():
         obj=actor(name, schema, 'CONFIG', pos=POSITION)
         obj['wf_Editor Label'] = 'Field types' if name == 'FieldTypes' else 'Runtime settings'
 
+# The sky (docs/plans/2026-12-16-mesh-mattes.md, step 8): three Mesh mattes on one dome, each textured by one column of
+# four texels from the horizon (bottom) to the zenith (top), stretched round the dome by bilinear filtering. Night is
+# opaque and farthest; Day and Warm fade over it by the device clock, or hold the moment Time of day picks.
+SKY_LAYERS = (   # name, horizon -> zenith, Distance (farthest draws first), authored opacity
+    ('SkyNight', ('#1d2a44', '#141f38', '#0c152b', '#060b1c'), 100.0, None),
+    ('SkyDay',   ('#dfeaf2', '#b5d3ea', '#7fb0dc', '#4a86c5'), 99.0, .999),
+    ('SkyWarm',  ('#f6b26b', '#e9876b', '#9c6b9e', '#4b4f8a'), 98.0, .999),
+)
+SKY_RADIUS, SKY_SEGMENTS = 100.0, 24
+SKY_TEXELS = (3, 6)              # the smallest texture the engine samples cleanly for four colour stops
+
+def sky_tga(colours):
+    """The sky texture: 3 x 6 pixels, 72 bytes, for four colours from the horizon to the zenith.
+
+    gfx/material.cc keeps only the whole part of u*(w-1) and v*(h-1), and the filter then blends the two columns and two
+    rows that meet at that texel corner. Corner 0 blends in the texture's neighbour in the atlas, and a triangle whose
+    three u (or v) are all 1 is wrapped back to 0, so the last corner is out too. What is left is corners 1 to w-2 and
+    1 to h-2: one clean column needs 3 pixels across, and four stops need 6 down.
+    Corner r shows the mean of rows r-1 and r, so the rows are the midpoints between stops and the end rows carry the
+    slope on past the ends: the horizon and the zenith come out exact, and no two rows are equal, which would leave a
+    flat band in the sky. The bottom row is never sampled."""
+    c = [[int(x[i:i + 2], 16) for i in (1, 3, 5)] for x in reversed(colours)]        # zenith first, as v counts the rows
+    mid = [[(p + q) / 2 for p, q in zip(x, y)] for x, y in zip(c, c[1:])]
+    past = lambda end, inner: [2 * p - q for p, q in zip(end, inner)]
+    rows = [past(c[0], mid[0])] + mid + [past(c[-1], mid[-1])] * 2
+    rows = [[max(0, min(255, round(x))) for x in row] for row in rows]
+    w, h = SKY_TEXELS
+    assert len(rows) == h
+    head = bytes([0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, w, 0, h, 0, 24, 0])
+    return head + b''.join(bytes((b, g, r)) * w for r, g, b in reversed(rows))      # a TGA stores the bottom row first
+
+def sky_rings():
+    """(elevation, v) of each ring: straight down and the horizon take the horizon's colour, then one ring a colour stop.
+    The half keeps a fixed-point product from truncating to the corner below, and every v stays under 1."""
+    v = lambda corner: (corner + .5) / (SKY_TEXELS[1] - 1)
+    return [(-math.pi / 2, v(4)), (0.0, v(4)), (math.asin(1 / 3), v(3)), (math.asin(2 / 3), v(2)), (math.pi / 2, v(1))]
+
+def sky_dome(mat):
+    """A sphere round the origin, faces inward, its rings on the texture's colour stops."""
+    g, u = Geometry('sky'), 1.5 / (SKY_TEXELS[0] - 1)
+    rings = sky_rings()
+    at = lambda phi, j: (SKY_RADIUS * math.cos(math.tau * j / SKY_SEGMENTS) * math.cos(phi),
+                         SKY_RADIUS * math.sin(math.tau * j / SKY_SEGMENTS) * math.cos(phi), SKY_RADIUS * math.sin(phi))
+    for i, ((lo, vlo), (hi, vhi)) in enumerate(zip(rings, rings[1:])):
+        for j in range(SKY_SEGMENTS):
+            a, b, c, d = at(lo, j), at(lo, j + 1), at(hi, j + 1), at(hi, j)
+            # wound clockwise seen from outside, so the face points in, at the camera; the pole rings are triangles
+            if i == 0:
+                g.face([d, c, a], mat, [(u, vhi), (u, vhi), (u, vlo)])
+            elif i == len(rings) - 2:
+                g.face([c, b, a], mat, [(u, vhi), (u, vlo), (u, vlo)])
+            else:
+                g.face([d, c, b, a], mat, [(u, vhi), (u, vhi), (u, vlo), (u, vlo)])
+    return g
+
+def add_sky():
+    """The SKY collection and its Time of day owner, after everything else so every earlier actor keeps its index."""
+    present = [n for n in ['SkySettings'] + [l[0] for l in SKY_LAYERS] if n in bpy.data.objects]
+    if present:
+        raise RuntimeError('%s already exists; refusing to add the sky twice' % ', '.join(present))
+    sys.path.insert(0, str(ROOT / 'wflevels' / 'clock_common'))
+    settings = actor('SkySettings', 'baselinesettings', 'CONFIG', pos=(2, -4, 1))
+    settings['wf_Editor Label'] = 'Time of day'
+    mb = C['mailboxes']
+    for name, colours, distance, opacity in SKY_LAYERS:
+        tga = name.lower() + '.tga'
+        (HERE / tga).write_bytes(sky_tga(colours))
+        mat = material(name.lower(), (1, 1, 1), tga)        # prelit: the sky keeps its own colour at night
+        if opacity:
+            mat['wf_opacity'] = opacity
+        g = sky_dome(mat)
+        cell = mb['sky_' + name[3:].lower()]
+        actor(name, 'matte', 'SKY', g.mesh(), fields={'Model Type': 'Matte', 'Matte Type': 'Mesh', 'Distance': distance,
+              'Visibility Mailbox': cell})   # one room, so not 'Moves Between Rooms': that would move the atlas to PERM
+    write_scripts()
+
+def write_scripts():
+    """The player's and the director's scripts: generated actor and mailbox constants, then the .fth source."""
+    import time_of_day as tod
+    # Numbered as export() numbers them: actors of excluded collections are detached first, so they take no index.
+    objects = [o for o in bpy.context.scene.objects if o.get('wf_schema_path') and not o.get('wf_baseline_excluded')]
+    ids = {o.name: i + 1 for i, o in enumerate(objects)}
+    mb = C['mailboxes']
+    header = '\\ Explicit generated baseline actor constants\n' + ''.join(f': base-{n.lower()} {ids[n]} ;\n' for n in ['Player', 'Follow', 'FirstPerson'])
+    header += ''.join(f': base-{n.replace("_", "-")} {v} ;\n' for n, v in mb.items() if n not in ['count', 'scratch'])
+    header += ''.join(f': base-spawn-{a} {v} ;\n' for a, v in zip('xyz', C['spawn']))
+    header += f': base-spawn-heading {C["spawn_heading"]} ;\n'
+    sky = ''
+    if 'SkySettings' in ids:
+        sky = (''.join(f': base-{n.lower()} {ids[n]} ;\n' for n in ['SkyDay', 'SkyWarm'])
+               + tod.choice_word('base', ids['SkySettings'], tod.field_index(ROOT / 'wfsource/source/oas/baselinesettings.oad'))[0] + '\n'
+               + (HERE / 'scripts/sky.fth').read_text())
+    bpy.data.objects['Player']['wf_Script'] = header + (HERE / 'scripts/player.fth').read_text()
+    bpy.data.objects['Director']['wf_Script'] = header + sky + (HERE / 'scripts/baseline.fth').read_text()
+    return ids
+
 def relativize():
     """Make schema and texture references portable relative to the saved file."""
     for obj in bpy.context.scene.objects:
@@ -281,14 +378,8 @@ def build(preset):
     # Settings actors provide scalar examples and runtime diagnostics.
     settings_owners()
     add_teapots()
-    objects=[o for o in bpy.context.scene.objects if o.get('wf_schema_path')]
-    ids={o.name:i+1 for i,o in enumerate(objects)}
-    header='\\ Explicit generated baseline actor constants\n'+''.join(f': base-{n.lower()} {ids[n]} ;\n' for n in ['Player','Follow','FirstPerson'])
-    header+=''.join(f': base-{n.replace("_","-")} {v} ;\n' for n,v in mb.items() if n not in ['count','scratch'])
-    header+=''.join(f': base-spawn-{a} {v} ;\n' for a,v in zip('xyz',C['spawn']))
-    header+=f': base-spawn-heading {C["spawn_heading"]} ;\n'
-    player['wf_Script']=header+(HERE/'scripts/player.fth').read_text()
-    director['wf_Script']=header+(HERE/'scripts/baseline.fth').read_text()
+    add_sky()                     # last: every earlier actor keeps its index; also writes the scripts
+    ids=write_scripts()
     bpy.context.scene['baseline_preset']=preset
     bpy.context.scene['baseline_config']=json.dumps(C)
     bpy.context.scene['baseline_actor_map']=json.dumps(ids)
@@ -322,8 +413,14 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path);ap.add_argument('--export',type=Path);ap.add_argument('--overwrite',action='store_true');ap.add_argument('--preset',choices=C['presets'],default='default')
     ap.add_argument('--add-teapots',type=Path,metavar='BLEND',help='append the TEAPOTS collection to a reviewed Blender file, keeping its manual edits; refuses if it is already there')
     ap.add_argument('--settings-owners',type=Path,metavar='BLEND',help='replace the three SampleSettings owners of a reviewed Blender file with FieldTypes and RuntimeSettings, keeping its manual edits; refuses if they are already there')
+    ap.add_argument('--add-sky',type=Path,metavar='BLEND',help='append the SKY collection (three Mesh mattes) and its Time of day owner to a reviewed Blender file, keeping its manual edits; refuses if it is already there')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
-    if args.settings_owners:
+    if args.add_sky:
+        wf_blender.register();bpy.ops.wm.open_mainfile(filepath=str(args.add_sky.resolve()))
+        add_sky();relativize()
+        bpy.ops.wm.save_mainfile()
+        print('Added SKY to',args.add_sky)
+    elif args.settings_owners:
         wf_blender.register();bpy.ops.wm.open_mainfile(filepath=str(args.settings_owners.resolve()))
         settings_owners();relativize()
         bpy.ops.wm.save_mainfile()

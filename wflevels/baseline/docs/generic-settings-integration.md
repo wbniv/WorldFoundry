@@ -13,7 +13,8 @@ device acceptance is also complete on both Chromecasts.
 > section, the three `SampleSettings` owners and the `settings-gallery` preset are gone;
 > the 118-field gallery remains only as a build-time test fixture. Sections below that
 > mention sample owners or the gallery preset are dated records of what was accepted
-> then. See the
+> then. Since 2026‑12‑16 a third owner, **Time of day** (schema `BaselineSettings`),
+> stands at the same spot and picks the level's sky. See the
 > [cleanup plan](../../../docs/plans/2026-10-31-baseline-settings-cleanup.md).
 
 The baseline already exports two independently addressed OAD catalog owners.

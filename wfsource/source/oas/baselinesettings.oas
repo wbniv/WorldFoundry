@@ -1,0 +1,10 @@
+@*============================================================================
+@* baselinesettings.oas: the Baseline level's Time page (the clocks' shared one). Time of day (clocktime.inc) picks the sky: Local follows
+@* the device clock, the others hold one moment. Plan: docs/plans/2026-12-16-mesh-mattes.md, step 8.
+@*============================================================================
+
+TYPEHEADER(Baseline Settings,BaselineSettings)
+    @include settings.inc
+    @include clocktime.inc
+    @include global_settings.inc
+TYPEFOOTER

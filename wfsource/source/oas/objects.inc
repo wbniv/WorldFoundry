@@ -142,6 +142,8 @@
 #include "tigerbarbssettings.hp"
         	
 #include "minutemachinesettings.hp"
+        	
+#include "baselinesettings.hp"
 
 
 

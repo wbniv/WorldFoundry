@@ -34,11 +34,11 @@ def levels():
     return out
 
 
-def capture_one(engine, level, png, frame, clock, timeout):
+def capture_one(engine, level, png, frame, clock, timeout, extra=()):
     """Run ENGINE on LEVEL until it writes frame FRAME to PNG; True when the engine says it was written."""
     png.unlink(missing_ok=True)
     cmd = ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24', str(engine),
-           '-L' + str(level), '-width=640', '-height=360', f'--capture-frame={frame}={png}'] + VRAM
+           '-L' + str(level), '-width=640', '-height=360', f'--capture-frame={frame}={png}'] + VRAM + list(extra)
     env = dict(os.environ, WF_WALL_CLOCK=f'{clock}@0', WF_REST_PORT='0')
     log = png.with_suffix('.log').open('w')
     proc = subprocess.Popen(cmd, cwd=ROOT / 'wfsource/source/game', env=env, stdout=subprocess.PIPE,
@@ -75,6 +75,22 @@ def capture(engine, outdir, frame, clock, timeout):
         print(f'{name}: {"ok" if ok else "FAILED (see " + str(png.with_suffix(".log")) + ")"}', flush=True)
         if not ok:
             failed.append(name)
+    return failed
+
+
+def baseline_sky(engine, outdir, frame, timeout):
+    """Verification 9: Baseline at 06:00, 12:00, 18:00 and 00:00 with Time of day Local, and at 12:00 with each override."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    runs = [(f'local-{c[:2]}', c, None) for c in ('06:00:00', '12:00:00', '18:00:00', '00:00:00')]
+    runs += [(f'{name.lower()}-12', '12:00:00', i) for i, name in enumerate(('Local', 'Dawn', 'Day', 'Dusk', 'Night')) if i]
+    failed = []
+    for name, clock, choice in runs:
+        png = outdir / f'baseline-{name}.png'
+        extra = [] if choice is None else [f'--property=BaselineSettings.Time of day={choice}']
+        ok = capture_one(engine, ROOT / 'wflevels/baseline-standalone.iff', png, frame, clock, timeout, extra)
+        print(f'{png.name}: {"ok" if ok else "FAILED"}', flush=True)
+        if not ok:
+            failed.append(png.name)
     return failed
 
 
@@ -152,7 +168,14 @@ def main():
     q.add_argument('--clocks', default='12:00:00,18:40:00')
     q.add_argument('--frame', type=int, default=240)
     q.add_argument('--timeout', type=float, default=240)
+    b = sub.add_parser('baseline', help='the Baseline sky at four clock times and each Time of day (verification 9)')
+    b.add_argument('engine', type=Path)
+    b.add_argument('outdir', type=Path)
+    b.add_argument('--frame', type=int, default=120)
+    b.add_argument('--timeout', type=float, default=240)
     a = ap.parse_args()
+    if a.cmd == 'baseline':
+        sys.exit(1 if baseline_sky(a.engine.resolve(), a.outdir.resolve(), a.frame, a.timeout) else 0)
     if a.cmd == 'pairs':
         sys.exit(1 if pairs(a.before_engine.resolve(), a.before_dir.resolve(), a.after_engine.resolve(), a.outdir.resolve(),
                             a.levels.split(','), a.clocks.split(','), a.frame, a.timeout) else 0)
