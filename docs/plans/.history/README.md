@@ -1,5 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c49e9393b) | Cloudgate Gompa layout 3 closed: Will accepts 27 fps at Dusk |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/70ec10025) | Mesh mattes are drawn after the solid world: Gompa at Dusk 21 -> 27 fps |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/b52bed73c) | Plan: Mesh mattes, the sky domes as the engine's background, and a working colour matte |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/8e167a33c) | Yak poster verified: legs against the guide, links, QR |
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/c1c9cfb49) | Yak poster: the A3 landscape print, with its Forth read from the level |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/794bc7fd4) | Yak walk plan: passed on cast1 |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/443560e24) | Gompa yaks: hooves stay planted on return trips, bends and stall exits |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/921413124) | Plan: How a yak walks, an A3 poster on animating four-footed animals |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/c613573dc) | Yule Lads' Cove dial check passed at the TV; list Aquarium About's device check |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/abd20dcf4) | Gompa layout 3: clean dial, bridge meets the stone, flags clear roofs and hill |
+| [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/7d0bf0071) | Record Tide Harbour's far-shore frame rates and fix its engine check |
 | [2026-12-15](https://github.com/wbniv/WorldFoundry/commit/7f22d7817) | Plan Cloudgate Gompa layout 3: the village is the climb |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/8f22bc0e2) | Plan index: Cloudgate Gompa's About sheet |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/1aebd2c9f) | Marigold Plaza plan: HOWTO template, grey-box views, Codex texture maps |
@@ -120,6 +131,61 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+c49e9393b	author	Will Norris
+c49e9393b	added	1
+c49e9393b	deleted	1
+c49e9393b	files	1
+c49e9393b	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+70ec10025	author	Will Norris
+70ec10025	added	1
+70ec10025	deleted	1
+70ec10025	files	1
+70ec10025	body	Drawn first with no depth test, the three sky layers were blended over the\nwhole screen, including everything the world then covered. Now the matte pass\nruns after the first room's solid faces with every pixel pinned to the far\ndepth, so it lands only where the screen is still empty; translucent world\nfaces stay queued and go over it.\n\ncast1, three launches: 25.32, 27.18, 27.39 fps (21.74, 19.99, 20.97 before),\nsame CPU time and uploads. Desktop frames match. cast1 is back on the shipped\nClocks app. The Metal side is ported but not compiled (own TODO item).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+b52bed73c	author	Will Norris
+b52bed73c	added	1
+b52bed73c	deleted	0
+b52bed73c	files	1
+b52bed73c	body	Folds the backdrop material flag into the matte class (Will: "fold"): Matte Type Mesh,\ndrawn first by Layer from the GPU cache with opacity at draw time; every level's ignored\nBackground Color honoured; the sky_dome levels move over. Diagrams and three mockups;\nfor Will's review.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+8e167a33c	author	Will Norris
+8e167a33c	added	1
+8e167a33c	deleted	1
+8e167a33c	files	1
+8e167a33c	body	Step 4: the painting matches the pose guide hoof for hoof. Step 5: all four links answer\n200 and the video is on origin; the printed QR matches the video URL module for module\n(2401 of 2401; no decoder installed, so not a scan). Moved to Done.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+c1c9cfb49	author	Will Norris
+c1c9cfb49	added	1
+c1c9cfb49	deleted	1
+c1c9cfb49	files	1
+c1c9cfb49	body	Will chose landscape. make_poster.py prints the reviewed layout as one A3 page (420 x 297 mm,\n6.5 mm bottom margin, 10 live links) with the painting at full size. The Forth panel is now read\nout of the shipped monastery_village.lev with names for numbers; doing so found the typed\nversion named the wrong leg (object 183 is the left hind, not the right hind).\n\ntests/test_poster_yak_walk.py: one A3 landscape page, the printed numbers are the walk's, the\nForth turns back into the level's own lines, every source mark has a source. A DUTY=0.70\nmutation in a copy fails it. task poster-yak-walk / test-poster-yak-walk.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+794bc7fd4	author	Will Norris
+794bc7fd4	added	1
+794bc7fd4	deleted	1
+794bc7fd4	files	1
+794bc7fd4	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+443560e24	author	Will Norris
+443560e24	added	1
+443560e24	deleted	0
+443560e24	files	1
+443560e24	body	Return trips counted distance down, so the legs walked backwards; on bends the\nhooves turned with the body. Each stance now owns a fixed point in the world.\nThe caravan walks at the pace the gait was made for, and the bridge camera is\nretimed to stay clear of the hall. The poster follows.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+921413124	author	Will Norris
+921413124	added	1
+921413124	deleted	0
+921413124	files	1
+921413124	body	Two mockups with computed diagrams and Codex paintings that follow leg\npositions taken from the level's own walk.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+c613573dc	author	Will Norris
+c613573dc	added	1
+c613573dc	deleted	0
+c613573dc	files	1
+c613573dc	body	Will read the time and the Roman numerals on cast1 from his seat. The plan index\ngets the Aquarium About row, and TODO.md the device check and three old failures.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+abd20dcf4	author	Will Norris
+abd20dcf4	added	1
+abd20dcf4	deleted	1
+abd20dcf4	files	1
+abd20dcf4	body	Remove the twelve discs left over the dial's painted numerals, end the east\nledge where the bridge deck starts, restring the prayer flags and washing\nlines that ran through houses and the hillside, and give the large surfaces\nmip levels. Update the settings help, the HOWTO, the plans and TODO.\n\ncast1 presents about 12 fps over the Journey, the same as layout 2; the mip\nlevels did not change that. Step 7 of the plan stays open.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+7d0bf0071	author	Will Norris
+7d0bf0071	added	1
+7d0bf0071	deleted	0
+7d0bf0071	files	1
+7d0bf0071	body	cast1 medians with the rebuilt far shore: 43.9 FPS by day (47.5 with the first\npass), 41.4 at night (48.4), 34.1 on a festival night with the default 30\nkrathongs (40.7). At the 70-krathong maximum it is 25.9 (28.6), so a TODO item\nasks what to do about that cap.\n\ncheck-tide-harbour compared the poses of hidden krathongs, which the model does\nnot simulate, and so failed on the previous level as well. It now skips them\nand passes. The Chromecast tasks forward LARGE_APK, which the Clocks pack\nneeds for an upload and which was dropped without a word.\n\nPlan: docs/plans/2026-12-15-tide-harbour-scenery-fidelity.md\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 7f22d7817	author	Will Norris
 7f22d7817	added	1
 7f22d7817	deleted	0

@@ -115,14 +115,19 @@ def test_twinkle_strength_speed_and_style(sky):
 
 
 def test_breathe_and_sparkle_are_as_they_were(sky):
-    """The formula the two styles had before Natural, for the same strength and speed."""
+    """The formula the two styles had before Natural, for the same strength and speed. Every step is rounded to 32 bits as the director's
+    cells are: at 119 000 twinkles a day that moves Sparkle by as much as 0.07 from the exact sine, before Natural as now."""
+    def turns(i, n, sod):
+        share = L.f32(i * L.f32(L.STAR_PHASE_K))
+        return L.f32(L.f32(n * L.f32(sod / 86400)) + L.f32(share % 1))
+
     for style, power in ((BREATHE, 1), (SPARKLE, 16)):
         for speed, strength in ((3, 80), (1, 100), (10, 45)):
             for sod in (0, 2 * 3600, 22 * 3600 + 1.5, 23 * 3600 + 7.25, 86399):
                 for i, got in enumerate(sky.frame(sod, style=style, speed=speed, strength=strength)['stars']):
-                    waves = [((math.sin(math.tau * (n * sod / 86400 + i * L.STAR_PHASE_K)) + 1) / 2) ** power
+                    waves = [((math.sin(math.tau * turns(i, n, sod)) + 1) / 2) ** power
                              for n in (L.star_twinkles(i, speed) + k for k in (-1, 0, 1))]                     # float32 may round the twinkles a day either way
-                    assert min(abs(got - (1 + (wave - 1) * strength / 100)) for wave in waves) < .06, (style, speed, sod, i)
+                    assert min(abs(got - (1 + (wave - 1) * strength / 100)) for wave in waves) < .002, (style, speed, sod, i)
 
 
 def test_natural_is_the_reference(sky):
@@ -137,11 +142,13 @@ def test_natural_is_the_reference(sky):
 
 
 def test_natural_moves_as_much_as_the_star_is_low(sky):
-    """The standard deviation of every star's log opacity is the one for its own elevation: strong near the horizon, weak high up."""
-    series = list(zip(*(sky.frame(22 * 3600 + t * 1.37)['stars'] for t in range(2600))))              # an hour
+    """The standard deviation of every star's log opacity is the one for its own elevation: strong near the horizon, weak high up.
+    4500 samples an hour are more than twice the fastest sine's cycles, so no two sines of a star can alias onto each other."""
+    assert 2 * max(L.star_cycles(i, j) for i in range(80) for j in range(L.STAR_SINES)) < 4500
+    series = list(zip(*(sky.frame(22 * 3600 + t * .8)['stars'] for t in range(4500))))                # an hour
     got = [statistics.pstdev(math.log(v) for v in star) for star in series]
     for i, value in enumerate(got):
-        assert math.isclose(value, L.star_sway(ELEVATIONS[i]), rel_tol=.06), (i, ELEVATIONS[i], value)
+        assert math.isclose(value, L.star_sway(ELEVATIONS[i]), rel_tol=.01), (i, ELEVATIONS[i], value)
     low, high = min(range(80), key=ELEVATIONS.__getitem__), max(range(80), key=ELEVATIONS.__getitem__)
     assert got[low] > 2 * got[high]
     assert all(sky.frame(23 * 3600 + t, strength=0)['stars'] == [1] * L.SKY_STARS_DEFAULT for t in range(5))
