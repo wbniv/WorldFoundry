@@ -23,7 +23,7 @@ task baseline:check
 ```
 
 Build exports the reviewed Blender file, compiles the level and its OAS sources,
-attaches the two settings owners' property catalogs and creates an isolated
+attaches the Field types and Runtime settings owners' property catalogs and creates an isolated
 `build/cd.iff`. Logs, receipts and native screenshots are under `build/`.
 `baseline:check` starts and closes its own desktop runtime, uses port 7785,
 and verifies native movement, release, grounding, collision, camera switching,
@@ -73,12 +73,54 @@ wflevels/baseline/baseline.blend`; it refuses if they are already there. The lad
 more room memory than a bare baseline, so `room_asset_bytes` is 8 000 000. See the
 [teapot plan](../../docs/plans/2026-10-31-baseline-utah-teapots.md).
 
+## The sky
+
+The sky is the worked example of a Mesh matte, the engine's background mesh: three nested
+domes, drawn round the camera before the world, farthest **Distance** first. Night is opaque;
+Day and Warm fade over it. [scripts/sky.fth](scripts/sky.fth) sets them from the device
+clock, or from the **Time of day** setting (Local, Dawn, Day, Dusk, Night), with the cuckoo
+villages' [day and night recipe](../../docs/howto/cuckoo-clock-village/day-night-and-sky.md).
+
+![The sky from the first-person camera at Dawn, Day, Dusk and Night](docs/images/sky-first-person.png)
+
+Each dome is coloured by a texture of 3 × 6 pixels, stretched from the horizon (bottom) to
+the zenith (top) by the texture filter. Enlarged 40 times:
+
+| | Night | Day | Warm |
+|---|---|---|---|
+| Texture | ![Night sky texture](docs/images/skynight.png) | ![Day sky texture](docs/images/skyday.png) | ![Warm sky texture](docs/images/skywarm.png) |
+| File | [skynight.tga](skynight.tga) | [skyday.tga](skyday.tga) | [skywarm.tga](skywarm.tga) |
+| Size | 3 × 6 pixels | 3 × 6 pixels | 3 × 6 pixels |
+| `.tga` | 72 bytes (18 header, 54 colour) | 72 bytes | 72 bytes |
+| In VRAM (16-bit) | 36 bytes | 36 bytes | 36 bytes |
+| Dome mesh in the level | 3 224 bytes | 3 244 bytes | 3 244 bytes |
+| Distance | 100 | 99 | 98 |
+
+The three textures hold 108 bytes of texels. The texture packer spends more: it puts them in
+a new 48-pixel column, so the atlas grows from 768 × 320 to 816 × 320 (30 720 bytes). With
+the domes, their actors, the scripts and the settings owner, the level grows by 53 248 bytes,
+from 1 331 200 to 1 384 448 (the same tools, with and without the sky).
+
+**Why 3 × 6 and not smaller.** The engine keeps only the whole part of `u × (width − 1)` and
+`v × (height − 1)`, and the filter then blends the pixels that meet at that corner. Corner 0
+blends in whatever lies next to the texture in the atlas. The last corner needs a coordinate
+of exactly 1, which wraps to 0 when all three corners of a triangle have it. So one clean
+column takes 3 pixels across, and four colour stops take 6 down. Smaller ones were tried: at
+1 × 4 and 2 × 8 the sky came out flat and dark, mixed with its neighbour.
+[test_baseline_sky.py](../../tests/test_baseline_sky.py) guards the rule.
+
+To add the sky to an already reviewed Blender file, run `blender --background --python
+wflevels/baseline/generate.py -- --add-sky wflevels/baseline/baseline.blend`; it refuses if
+the sky is already there.
+
+## Controls
+
 Native controls: Up/Down moves forward/backward; Left/Right turns; A jumps,
 B resets, C changes camera. A Chromecast remote uses Up+OK to reset and
 Down+OK to switch camera. Hold A/OK alone for one second to open the shared
-settings object picker; choose **Field types** or **Runtime settings** with Up/Down
-and OK, or use Pick in 3D: both owners stand on one spot, so pointing at it lists the
-two of them under "Objects here". Back
+settings object picker; choose **Field types**, **Runtime settings** or **Time of day** with Up/Down
+and OK, or use Pick in 3D: the three owners stand on one spot, so pointing at it lists
+them under "Objects here". Back
 applies a valid form and closes it; Cancel discards the draft. The first-person shot is an inspection camera with
 no separate player-controller implementation. Camera obstruction behavior is
 the existing engine's behavior.
@@ -117,12 +159,13 @@ The rebuilt bundle passed all 167 checks on 2026‑10‑31; the previous shell a
 entries and bodies also match byte-for-byte. See the
 [final acceptance evidence](../../docs/diagnostics/baseline/generic-settings/README.md).
 
-The level has two settings owners, both `target` actors in `CONFIG` at (2, −4, 1):
+The level has three settings owners in `CONFIG` at (2, −4, 1), the first two `target` actors:
 
 | Owner | Source | Carries |
 |---|---|---|
 | **Field types** (`FieldTypes`, schema `FieldTypes`) | [field_types.py](field_types.py) → `field-types.oas` | One field per case in the [touch settings examples](../../docs/plans/2026-10-29-touch-settings-examples.json): 27 rows in six sections (Numbers 9, Choices 9, Switches 2, Text 4, References 1, Actions 2). Labels and values come from that JSON. The action row has no consumer and does nothing |
 | **Runtime settings** (`RuntimeSettings`, schema `Settings`) | [settings_fixture.py](settings_fixture.py) → `runtime-settings.oas` | Runtime Options (79 rows in 8 groups), Level Memory (4), Level Behavior (2): 85 rows |
+| **Time of day** (`SkySettings`, schema `BaselineSettings`) | [baselinesettings.oas](../../wfsource/source/oas/baselinesettings.oas) | The clocks' shared **Time** page ([`clocktime.inc`](../../wfsource/source/oas/clocktime.inc)), which picks [the sky](#the-sky), and the global **Display** page |
 
 **Every level offers Show framerate.** It is the one *global* setting
 ([`global_settings.inc`](../../wfsource/source/oas/global_settings.inc), a **Display** sheet that goes last in every

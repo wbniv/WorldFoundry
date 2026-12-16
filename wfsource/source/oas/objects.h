@@ -85,6 +85,7 @@ enum EActorKind {
         ArowanaSettings_KIND,
         TigerBarbsSettings_KIND,
         MinuteMachineSettings_KIND,
+        BaselineSettings_KIND,
 	};
 
 

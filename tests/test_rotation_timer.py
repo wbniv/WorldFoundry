@@ -83,3 +83,12 @@ def test_committed_clocks_levels_and_bundle_carry_the_rotation_timer():
     missing = [i for i in ids if (ROOT / f"wflevels/{i}-standalone.iff").read_bytes().count(b"wf-rotation-tick") < 2]
     assert not missing, f"rebuild with WF_ROTATION_TIMER=1: {missing}"
     apk_assets.verify_rotation((ROOT / "wflevels/clocks-cd.iff").read_bytes(), manifest)
+
+
+def test_every_committed_clock_of_the_pack_carries_the_timer():
+    """The Clocks pack bundles the committed levels as they are. One rebuilt by hand with wflevels/<level>/build.sh and no
+    WF_ROTATION_TIMER=1 loses the timer, and the rotating screensaver then never leaves it (four did, 2026-12-16)."""
+    import level_manifest
+    built = {i: ROOT / "wflevels" / f"{i}-standalone.iff" for i in level_manifest.read(ROOT / "wflevels/clocks-menu.manifest").ids}
+    missing = [i for i, p in built.items() if p.exists() and b"wf-rotation-tick" not in p.read_bytes()]
+    assert not missing, f"rebuild with WF_ROTATION_TIMER=1: {missing}"

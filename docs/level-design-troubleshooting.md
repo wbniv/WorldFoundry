@@ -1412,11 +1412,29 @@ Discovered while building the moon Earth/Sun pass — see [`docs/investigations/
 
 ---
 
+## The sky: wrong order, flat colour, or over the world {#sky-mattes}
+
+How skies work is in [Backgrounds](level-building.md#backgrounds--the-matte). The symptoms:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The background is black | No Color matte, or its `Matte Type` is `None` | [Configure one](#black-screen--matte-actor-not-configured). Engines before 2026‑12‑16 ignored `Background Color` and always cleared to black |
+| "Export refused: a level holds at most one Color matte" | Two Color mattes | Keep one. A second background that comes and goes is a Mesh matte |
+| "Export refused: a Mesh matte draws its mesh round the camera, but these have no faces" | Matte Type Mesh on an empty | Put the mesh on the matte object itself |
+| One sky layer hides another | The wrong `Distance` order: the farthest draws first, so an opaque layer must have the largest | Give the opaque night layer the largest Distance |
+| The sky draws over the world | The dome is an ordinary mesh actor, sorted with the world's translucent faces | Make it a Mesh matte |
+| The sky moves past as the camera travels, or the camera leaves it | Same: an ordinary mesh stands still in the world | Make it a Mesh matte, built round its own origin |
+| The sky is tinted like the fog | The dome's radius is beyond the fog's start distance | Use a smaller radius: it changes nothing else |
+| A tiny sky texture shows one flat colour, dark or at half brightness | Its u or v reaches 0 or 1, so the filter blends in the texture next to it in the atlas | Keep inside: at least 3 pixels across, n + 2 down for n colours, every u and v under 1 |
+| A fading object costs uploads every frame | It is translucent and not a matte, so its triangles are sorted and sent each frame | A background fades for free as a Mesh matte. For anything else, keep it opaque except while it fades |
+
+---
+
 ## Black screen — Matte actor not configured
 
 **Symptom:** Level loads, geometry is present, but background is black and no background colour is visible.
 
-**Cause:** The Matte actor requires explicit `Matte Type`, `Background Color`, and `Visibility Mailbox` OAD fields. With only `Mobility`/`MovementClass`/`Model Type` set, the matte renders nothing.
+**Cause:** The Matte actor requires explicit `Matte Type`, `Background Color`, and `Visibility Mailbox` OAD fields. With only `Mobility`/`MovementClass`/`Model Type` set, the matte renders nothing. (Until 2026‑12‑16 the engine ignored `Background Color` and cleared to black even with all of them set.)
 
 **Fix:**
 
@@ -1434,7 +1452,7 @@ make_empty('Matte', ROOM_POS, 'matte',
 
 > **Note:** Earlier guidance here suggested `Model Type='Box'`. That causes a
 > random-coloured debug cube to render at the matte's world position, on top
-> of the real geometry. Always use `'None'` for matte (and any other
+> of the real geometry. Always use `'None'` for a Color matte (and any other
 > infrastructure actor with no real mesh). See "Infrastructure actors render
 > as random-coloured debug cubes" below.
 

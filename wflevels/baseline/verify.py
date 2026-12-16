@@ -43,7 +43,11 @@ def structural():
     check('teapots are visual-only platform actors in TEAPOTS',all(o['collection']=='TEAPOTS' and o['schema']=='platform.oad' and o['properties'].get('Mass')==0 for o in ladder+[objs['TeapotLabels']]))
     check('teapots stand in one row at the configured spacing',all(abs(a-b)<1e-4 for o,i in zip(ladder,range(len(ladder))) for a,b in zip(o['position'],[cfg['first_x']+i*cfg['spacing'],cfg['row_y'],0])))
     ids=json.loads((HERE/'actor-map.json').read_text())['indices']
-    check('teapot actor ids are appended after every existing actor',min(v for k,v in ids.items() if k.startswith('Teapot'))>max(v for k,v in ids.items() if not k.startswith('Teapot')))
+    sky=['SkySettings','SkyNight','SkyDay','SkyWarm'];pots=[v for k,v in ids.items() if k.startswith('Teapot')]
+    check('teapot actor ids are appended after every earlier actor',min(pots)>max(v for k,v in ids.items() if not k.startswith('Teapot') and k not in sky))
+    check('sky actor ids are appended after the teapots',[ids[n] for n in sky]==list(range(max(pots)+1,max(pots)+5)))
+    check('sky layers are Mesh mattes, farthest first',all(objs[n]['schema']=='matte.oad' and objs[n]['properties']['Matte Type']=='Mesh' for n in sky[1:]) and [objs[n]['properties']['Distance'] for n in sky[1:]]==sorted((objs[n]['properties']['Distance'] for n in sky[1:]),reverse=True))
+    check('Time of day is on its own BaselineSettings owner',objs['SkySettings']['schema']=='baselinesettings.oad')
     spec=json.loads((HERE/'settings-coverage.json').read_text())
     from settings_fixture import TYPES,SHOW
     check('every declared descriptor type accounted for',set(TYPES)=={f['type'] for f in spec['fields']}|set(spec['exclusions'])|set(spec['structural_types']))

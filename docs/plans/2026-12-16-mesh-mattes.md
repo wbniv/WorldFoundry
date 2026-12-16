@@ -161,11 +161,13 @@ stateDiagram-v2
 5. `sky_dome.build` makes Mesh mattes; rebuild Gompa, Iceland, Dutch and Lantern Bridge; object numbers unchanged.
 6. Measure Gompa on cast1 at Dusk and Day, three launches each; check the other three sky levels on desktop.
 7. Docs (Will, 2026‑12‑16: "update docs, level authoring guides, faqs, troubleshooting, etc."): [`docs/level-building.md`](../level-building.md) (the matte class: Color, Mesh, Image; Distance; one Color matte; camera‑centred), [`docs/level-design-troubleshooting.md`](../level-design-troubleshooting.md) (the repository's troubleshooting and FAQ page: "my background is black", "the sky draws over the world", "two Color mattes refused", "the sky layers are in the wrong order", "a fading object streams every frame"), [`docs/2026-05-03-oas-actor-types.md`](../2026-05-03-oas-actor-types.md) (the matte class), the cuckoo‑village HOWTOs [day, night and sky](../howto/cuckoo-clock-village/day-night-and-sky.md) and [smoke and translucency](../howto/cuckoo-clock-village/smoke-and-translucency.md) (sky domes are Mesh mattes; the backdrop flag is gone), the Baseline level's [README](../../wflevels/baseline/README.md) and [scene contract](../../wflevels/baseline/docs/scene-contract.md), the measuring HOWTO if a command changes, and this plan's record.
-8. Baseline sky (Will, 2026‑12‑16: "update baseline level to include a skydome based on clock time of day and overridable with level settings"): the [Baseline level](../../wflevels/baseline/README.md) gets a `sky_dome.build` sky of three Mesh mattes, chosen by the time of day of the device clock, with a **Time of day** level setting (the clocks' shared field, [`clocktime.inc`](../../wfsource/source/oas/clocktime.inc): Local, Dawn, Day, Dusk, Night; default Local, which follows the device clock) that overrides it, as the cuckoo villages do. It lives on a new **Sky** settings page: a small settings class (`BaselineSettings`, a trivial engine holder like the villages' `…Settings`) that includes `clocktime.inc`, since neither of Baseline's two settings owners (Field types, Runtime settings) is about the scene.
+8. Baseline sky (Will, 2026‑12‑16: "update baseline level to include a skydome based on clock time of day and overridable with level settings"): the [Baseline level](../../wflevels/baseline/README.md) gets a `sky_dome.build` sky of three Mesh mattes, chosen by the time of day of the device clock, with a **Time of day** level setting (the clocks' shared field, [`clocktime.inc`](../../wfsource/source/oas/clocktime.inc): Local, Dawn, Day, Dusk, Night; default Local, which follows the device clock) that overrides it, as the cuckoo villages do. It lives on the clocks' **Time** settings page, which `clocktime.inc` brings with it: a small settings class (`BaselineSettings`, a trivial engine holder like the villages' `…Settings`) that includes `clocktime.inc`, since neither of Baseline's two settings owners (Field types, Runtime settings) is about the scene.
 
-    [![The Baseline sky mockup: the Level Settings form's Sky page with Time of day, the sky each choice gives, and the three 1 × 4 textures with their stats](2026-12-16-mesh-mattes/baseline-sky.png)](2026-12-16-mesh-mattes/baseline-sky.html)
+    [![The Baseline sky mockup: the Level Settings form's Time page with Time of day, the sky each choice gives, and the three 3 × 6 textures with their stats](2026-12-16-mesh-mattes/baseline-sky.png)](2026-12-16-mesh-mattes/baseline-sky.html)
 
     Baseline is the reference every new level starts from, so this is the worked example of a Mesh matte. A mockup of its settings page and the sky at each setting goes in this plan's bundle before it is built. **Tiny textures** (Will: "the baseline skydome should use TINY textures … how small can you make it?? :)"): each layer is one column of pixels, horizon to zenith, stretched round the dome by bilinear filtering; the target is 1×4 pixels a layer (12 bytes of colour). The floor is whatever the texture tool and the VRAM atlas accept, found by trying smaller until one refuses, and recorded here. The textures themselves go in the docs (Will: "be sure to embed baseline skydome textures to docs (and stats)"): the Baseline README shows each layer's image, enlarged with nearest‑neighbour so every pixel is visible, beside its stats: pixel size, bytes in the `.tga`, bytes in the level, and the VRAM it takes.
+
+    **Built 2026‑12‑16. The floor is 3×6 pixels a layer** (72‑byte `.tga`, 36 bytes of VRAM), not 1×4. `CalcVRAMuv` in [`material.cc`](../../wfsource/source/gfx/material.cc) keeps only the whole part of `u·(w−1)` and `v·(h−1)`, and the filter blends the texels that meet at that corner. Corner 0 blends in the atlas neighbour. The last corner needs a coordinate of 1, and a triangle whose three corners all have 1 is wrapped back to 0. So n colour stops take 3 × (n+2) pixels. 1×4 and 2×8 were tried and came out flat and dark. The level has its own dome (rings on the four stops) instead of `sky_dome.build`, whose domes use painted textures and are not affected: they keep v within 0.02–0.95. The textures and stats are in the [Baseline README](../../wflevels/baseline/README.md#the-sky); [`test_baseline_sky.py`](../../tests/test_baseline_sky.py) guards the sampling rule.
 
 ## Verification
 
@@ -306,8 +308,64 @@ stateDiagram-v2
     The sky's horizon now follows the camera's eye (D2): Gompa and Lantern Bridge show more of their mountains, Iceland's day shows its mountain band rather than the clouds above it, Dutch's tree line sits lower. The world is unchanged; Gompa's 18:40 pair is a slightly different moment of its camera route (frame timing is not locked to the frozen clock). Gompa at Dusk, desktop, after step 4 (no backdrop flag): upload bytes 0.585 MB a frame (1.93 MB before, Day 0.585), three matte draws. **PASS**.
 
 7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
+
+    ```
+    Dusk J-4a5f90c707fa installed 57e93bd34d86  fps 21.74 19.99 20.97
+    Day  J-bee812a839d0 installed 2759d7b6dad7  fps 29.92 29.41 28.68
+    ```
+
+    | Gompa on cast1 | Job | fps, each launch | CPU ms a frame | render ms | uploads a frame |
+    |---|---|---|---:|---:|---:|
+    | Dusk, before any fix | J‑caccd70340f0 | 11.15 | 82.7 | 77.0 | 1.928 MB |
+    | Dusk, backdrop flag | J‑a662ed2dcd23 | 19.66, 20.27, 19.99 | 43.7–45.6 | 39.2–41.6 | 1.928 MB |
+    | **Dusk, Mesh mattes** | J‑4a5f90c707fa | 21.74, 19.99, 20.97 | 28.0–29.4 | 23.0–24.2 | 0.585 MB |
+    | Dusk, sky layers opaque (the bound, test only) | J‑44b8be1f77d1 | 26.16, 28.89, 27.65 | 28.3–31.8 | 23.3–26.9 | 0.585 MB |
+    | Day, before | J‑da2c486bde21 | 29.18 | 26.9 | 22.4 | 0.583 MB |
+    | **Day, Mesh mattes** | J‑bee812a839d0 | 29.92, 29.41, 28.68 | 23.1–28.5 | 19.3–22.6 | 0.583 MB |
+
+    **PASS on the criterion:** Dusk uploads are within 1 % of Day's. **The frame rate did not follow:** Dusk's median is 20.97 fps against the 27.65 bound, with the same CPU time as the bound. So the difference is most likely GPU work in the two part‑transparent layers; GPU time itself was not measured. **Why they cost that much is open.** One idea, **not tested**: the matte pass draws all the layers over the whole screen before the world, including where the mountain and houses then cover them. Day counts against part of it: its one opaque layer is drawn first too, and Day did not slow down (29.41 fps, 29.18 before). The blending itself, on the sky that stays visible, may be the cost instead.
+
+    The probe is the Clocks app `d5eac20ea` with this branch's engine library and a one‑level pack of Gompa, its Time of day default set to Dusk or Day. `wf.log` on the device keeps every earlier session, so the figures above read only the last session of each run's log.
+
+    Building the probe found two faults of step 3, both fixed: the engine did not compile for Android (`257ba0f8a`), and the four rebuilt sky levels had lost the screensaver rotation timer (`9e7e94365`).
 8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
+
+    ```
+    J-73e746afbe24 install: installed_sha256 8234a77650df6616c1bced53c4dfcb79be088cf75069df8b0f10f911a2d46c7b
+    J-e073e04ab5f4 setting: value iceland_cuckoo_village, previous_value iceland_cuckoo_village
+    ```
+
+    **PASS.**
 9. **Baseline sky.** Desktop captures of Baseline at 06:00, 12:00, 18:00 and 00:00 with Local, and at 12:00 with each override: the sky matches the setting; the Baseline contract and settings tests (`task` baseline checks) pass; the docs of step 7 describe it.
+
+    ```
+    $ python3 docs/plans/2026-12-16-mesh-mattes/capture_backgrounds.py baseline /build/wf_game.step8 /build/mattes/baseline7
+    baseline-local-06.png: ok
+    baseline-local-12.png: ok
+    baseline-local-18.png: ok
+    baseline-local-00.png: ok
+    baseline-dawn-12.png: ok
+    baseline-day-12.png: ok
+    baseline-dusk-12.png: ok
+    baseline-night-12.png: ok
+    Local, clock 06:00: sky (178, 153, 129)
+    Local, clock 12:00: sky (220, 228, 236)
+    Local, clock 18:00: sky (178, 153, 129)
+    Local, clock 00:00: sky (28, 40, 64)
+    Dawn, clock 12:00: sky (202, 193, 184)
+    Day, clock 12:00: sky (220, 228, 236)
+    Dusk, clock 12:00: sky (156, 134, 116)
+    Night, clock 12:00: sky (28, 40, 64)
+    $ python3 wflevels/baseline/verify.py      # the contract
+    139 checks True
+    exit 0
+    $ python3 -m pytest -q <the test-baseline suites, test_global_level_settings, test_audit_level_settings, test_mesh_matte, test_color_matte, test_translucent_queue>
+    42 failed, 236 passed, 3 skipped in 197.68s (0:03:17)
+    ```
+
+    ![Baseline at four clock times with Local, and at 12:00 with each override](2026-12-16-mesh-mattes/baseline-sky-captures.png)
+
+    The sky matches each clock time and each override. No earlier actor changed its index (33 actors; the new four are 30–33). The world below the sky is the same in all 16 captures to within 2 steps of 255 on at most 344 pixels. **PASS** for Baseline. None of the 42 test failures come from this change: 41 need levels or files outside this sparse checkout (the aquariums, Mario, three clock levels, one SVG), and `test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons` fails on `balconysettings.oas`, which this change does not touch. Not checked: the settings form itself on a TV or phone; `--property` set the overrides.
 
 ### Checklist
 
@@ -324,7 +382,7 @@ stateDiagram-v2
 - [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-**Not verified:** iOS (Metal) on a device: the Metal changes are compiled and reviewed but not run, since no iOS build is in this campaign.
+**Not verified:** Metal (iOS): the changes were written and read through, but **not compiled** and not run. The settings form for Baseline on a TV or phone. GPU time on cast1.
 
 ## Mockups
 

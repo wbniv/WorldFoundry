@@ -20,9 +20,9 @@ Only UnitCube is a StatPlat obstacle. Other references use anchored Platform
 actors and do not become static world collision geometry. Text labels use
 one 512 × 256 atlas and one mesh. Labels are exported, not viewport annotations.
 
-`CONFIG` contains two Target actors, `FieldTypes` and `RuntimeSettings`, each carrying
+`CONFIG` contains `SkySettings` (below) and two Target actors, `FieldTypes` and `RuntimeSettings`, each carrying
 its own supplemental property catalog: one field per touch-settings example, and the
-Runtime Options, Level Memory and Level Behavior sheets. Both stand at (2, −4, 1), so
+Runtime Options, Level Memory and Level Behavior sheets. All three stand at (2, −4, 1), so
 Pick in 3D shows them as one bracket with an "Objects here" list. Director is unique by
 engine contract; these owners do not introduce extra Directors. The 118-field
 descriptor gallery is a build-time test fixture, not an owner.
@@ -33,6 +33,14 @@ standing face-count boards. All are anchored `Platform` actors with `Mass 0`, so
 visual only. The collection is created after `CONFIG`, so the teapots take actor indices
 21–29 after the two settings owners (19 and 20). Every preset includes them; read indices
 from `actor-map.json`, never hard-code them.
+
+`SKY` contains three Mesh mattes, `SkyNight`, `SkyDay` and `SkyWarm`, each a dome of radius
+100 round the origin with a 3 × 6 pixel prelit texture. The engine draws them round the
+camera before the world, farthest Distance first (100, 99, 98). Their visibility mailboxes are
+123, 124 and 125. `SkySettings` (class `BaselineSettings`, shown as **Time of day**) holds the
+shared Time of day field. The Director's `base-sky` reads it and writes the opacity of Day
+and Warm. The sky is created after `TEAPOTS`, so it takes indices 30–33 and moves no earlier
+actor.
 
 `DIAGNOSTICS` contains box/wall, camera wall, three steps, three wedges and an
 asymmetric UV swatch. All have an explicit export exclusion flag outside the

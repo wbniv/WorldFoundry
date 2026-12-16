@@ -1169,7 +1169,7 @@ tasks:
     desc: "Baseline and settings suites (teapots, field types, main cd.iff manifest, runtime options, host, touch examples, level memory, capabilities), with the build outputs they need declared as deps"
     deps: [build-test-tools]
     cmds:
-      - python3 -m pytest tests/test_baseline_teapots.py tests/test_baseline_field_types.py tests/test_main_cd_manifest.py tests/test_touch_settings_plan_examples.py tests/test_runtime_options.py tests/test_runtime_property_host.py tests/test_level_memory_settings.py tests/test_settings_capabilities_catalog.py -q
+      - python3 -m pytest tests/test_baseline_teapots.py tests/test_baseline_sky.py tests/test_baseline_field_types.py tests/test_main_cd_manifest.py tests/test_touch_settings_plan_examples.py tests/test_runtime_options.py tests/test_runtime_property_host.py tests/test_level_memory_settings.py tests/test_settings_capabilities_catalog.py -q
 
   build-level:
     desc: "Build a level's inner + standalone .iff (usage: task build-level -- qbert_practice)"

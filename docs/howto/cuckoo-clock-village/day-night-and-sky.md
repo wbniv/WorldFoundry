@@ -57,12 +57,12 @@ flowchart LR
     R --> Ni["Night layer: × 0.14, 0.20, 0.36<br/>1024 × 256, scale 1, opaque"]
     R --> Wa["Twilight: × .95, .60, .38 + .06, .015, 0<br/>512 × 256, scale .994, wf_opacity .999"]
     R2 -.->|"replaces the tint"| Wa
-    Day --> M["one dome mesh, 64 × 24,<br/>faces turned inwards, wf_prelit,<br/>Moves Between Rooms"]
+    Day --> M["one dome mesh, 64 × 24,<br/>faces turned inwards, wf_prelit,<br/>a Mesh matte, Moves Between Rooms"]
     Ni --> M
     Wa --> M
 ```
 
-**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None, transparent_base=False)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. With `transparent_base=True`, the night material uses opacity 0.999 and the scales may be equal. This is being tested for Yule; retain the defaults elsewhere until verified. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
+**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None, transparent_base=False)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. With `transparent_base=True`, the night material uses opacity 0.999 and the scales may be equal. This is being tested for Yule; retain the defaults elsewhere until verified. Each layer is a **Mesh matte** ([Backgrounds](../../level-building.md#backgrounds--the-matte)): the engine draws it round the camera's eye, before the world, farthest Distance first, from the GPU cache even while it fades. `Distance` is the radius times the layer's scale, so Night is drawn first, then Day, then Twilight. The dome is built round 0, so its horizon sits at eye level and `centre_z` no longer moves it. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
 
 | Village | radius | centre_z | height | horizon_v | Panorama |
 |---|---|---|---|---|---|
@@ -75,7 +75,7 @@ flowchart LR
 
 1. **Paint one daylight panorama**, about 3:1 (the HOWTO's 2172 × 724), with no buildings, people, animals, vehicles or text, and plain ground along the bottom (or a deliberate lower half, such as Gompa's cloud sea). Save it as `<name>-panorama-source.png` in the level directory. Codex paints it; a procedural painter is fine if it is seeded and in the repository.
 2. **Note its horizon** as a fraction from the top (`horizon_v`). The dome maps the horizon ring to that row and clamps v to 0.02 … 0.95, so the zenith and nadir take the panorama's top and bottom rows ([`dome`](day-night-and-sky/day_night.py)).
-3. **Size the dome** so every camera point stays inside the innermost (twilight, scale 0.994) layer with margin ([`encloses`](day-night-and-sky/day_night.py)), and the dome stays inside the far clip and the room.
+3. **Size the dome** to stay inside the far clip and nearer than the fog's start distance. It follows the camera, so it no longer has to enclose the camera route (before 2026‑12‑16 it did, and [`encloses`](day-night-and-sky/day_night.py) checked it).
 4. **Call the builder** with three free visibility cells.
 5. **Make room for the textures:** the three layers are 1024 × 256, 1024 × 256 and 512 × 256. The Dutch village's `textile.flags` gives a 2048 × 1024 page and a 1024 × 1024 permanent page, and its desktop capture passes `--vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 --vram-perm-width=1024 --vram-perm-height=1024`; the HOWTO asks for a 48 MB `ROOM` in the standalone wrapper. Count the pages in the budget.
 6. **Drive it from the director** ([the recipe](#the-recipe)); [`sky_forth`](day-night-and-sky/day_night.py) generates the Dutch village's Forth, which a test pins to that level's output.

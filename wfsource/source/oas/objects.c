@@ -277,6 +277,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadMinuteMachineSettings(startData); 
 			break;
+        	case Actor::BaselineSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadBaselineSettings(startData); 
+			break;
 
 
 
@@ -541,6 +545,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::MinuteMachineSettings_KIND:
 			object = OadMinuteMachineSettings(startData); 
+			break;
+        	case Actor::BaselineSettings_KIND:
+			object = OadBaselineSettings(startData); 
 			break;
 
 
