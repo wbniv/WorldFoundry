@@ -229,6 +229,35 @@ stateDiagram-v2
     **PASS.**
 
 3. **Opacity does not churn.** A test object whose material opacity changes three times stays baked: the `static-churn` counter is 0 and `static-draws` is unchanged.
+
+    The engine has no churn counter; the evidence is the frame profile's `static-excluded-objects` (objects the cache refuses: churned, or "no opaque run") and `static-bakes`, plus a GL check of the draw‑time constant.
+
+    ```
+    $ # Cloudgate Gompa, desktop, WF_WALL_CLOCK=08:07:00 running, 75 s, --frame-profile, the old engine against step 2
+    $ # (Dusk: --property="MonasterySettings.Time of day=3"); mean of the 12 one-second windows after warm-up
+                     Day: before  step 2     Dusk: before  step 2
+    static-excluded-objects   26      14              28      14
+    static-objects             -       -            75.2    89.1
+    static-bakes              0       0               0       0
+    upload-bytes          0.585   0.585 MB         1.928   1.928 MB
+    static-gpu-bytes                                4.40    4.96 MB
+    static-cpu-bytes                                1.36    1.52 MB
+    $ xvfb-run -a ctest -R "mesh_index|opaque_material|prelit_material_flags|prelit_vertex_gl"
+    100% tests passed, 0 tests failed out of 5
+    $ # the same with backend_modern.cc at HEAD (opacity baked into the older layout)
+    mesh_index_shared ... Failed   static_mesh_index_gl: wrong opacity from compact per-draw constant
+    $ # (message since made specific: "legacy static mesh did not take the draw's opacity")
+    $ xvfb-run -a python3 tests/static_mesh_check.py --check bake|cull|soa --frames 120 --level …
+    qbert_practice: PASS (bake, cull, soa), old engine and step 2 alike
+    monastery_village: PASS (bake, soa), step 2: object-draws=10096 triangle-mismatches=0
+    ```
+
+    Fourteen more Gompa objects (the fading and the always part‑transparent ones) now stay in the cache instead of being refused, and none re‑bakes. Uploads do not move yet: at Dusk the domes are part‑transparent, so in the world they still stream through the sorted queue; the matte pass (step 3) draws them from the cache. The cache grows by 0.56 MB on the GPU (translucent runs are baked too).
+
+    **Baseline failures, not this change:** ctest's `mesh_bake`, `mesh_cull`, `static_cull_soa` and `static_cull_path` fail in this build copy because `scripts/build-wf-game-container.sh` copies no level files (the engine exits on the missing level); run by hand under Xvfb, `snowgoons-blender.iff` exits 1 with both engines (its CMake path, `wflevels/snowgoons-blender/snowgoons-standalone.iff`, is outside this sparse checkout).
+
+    **PASS** (with the counter substituted, as above).
+
 4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, in Layer order, before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
 6. **Sky levels: look compared.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared side by side. Expected differences: only the sky's placement, now centred on the camera (D2), and the clear colour behind the dome; any other difference fails. Object numbers of every actor unchanged.

@@ -20,12 +20,15 @@
 //    (same flush boundaries, same uniforms, same submission order).
 //  * Same cull. The decision comes from WfFaceIsBackfacing on the same floats
 //    (gfx/backface_cull.hp), unless the measured `fast` form is selected.
-//  * Translucent runs (opacity < 1) are not baked: they are streamed through
-//    the compositing layer's sorted queue, in place, as before.
+//  * Every run is baked, whatever its opacity, and opacity is not part of the
+//    bake: it is read from the material at draw time. A run that is
+//    translucent now (opacity < 1) is streamed through the compositing layer's
+//    sorted queue, in place, as before; when it is opaque again it is drawn
+//    from the bake. So a fade neither re-bakes nor demotes the object.
 //
 // What makes a bake stale, and what happens then:
 //  * content: the primitives were rebuilt (ApplyMaterials bumps a version:
-//    SetMaterialColor, the scarecrow flipbook), a material's flags, opacity or
+//    SetMaterialColor, the scarecrow flipbook), a material's flags or
 //    palette changed, or the face/vertex/primitive/material arrays moved
 //    -> re-bake; a second content invalidation demotes the object to
 //    streaming for good (STATIC_CHURN), since re-baking per frame costs more
@@ -222,8 +225,9 @@ namespace
 			   || !SameBits(x.u, y.u) || !SameBits(x.v, y.v))
 				return false;
 		}
+		// Not opacity: it is not baked (a static draw takes the material's
+		// current opacity as a constant), so a fade since the bake is no change.
 		return SameBits(a.nx, b.nx) && SameBits(a.ny, b.ny) && SameBits(a.nz, b.nz)
-		    && SameBits(a.opacity, b.opacity)
 		    && a.paletteDark == b.paletteDark && a.paletteLight == b.paletteLight
 		    && a.paletteEnabled == b.paletteEnabled;
 	}
@@ -418,10 +422,10 @@ namespace
 struct StaticMeshGroup
 {
 	int32 firstFace, endFace;			// faces [firstFace, endFace) of the face list
-	int32 firstTriangle;				// its first triangle in the static mesh; -1 = streamed
+	int32 firstTriangle;				// its first triangle in the static mesh
 	int32 materialIndex;
 	int32 materialFlags;				// snapshot, compared at every draw
-	float opacity;
+	float opacity;						// at bake time: only to check the run is uniform
 	uint32 paletteDark, paletteLight;
 	const PixelMap* texture;
 	uint8 prelit, cullExempt, paletteEnabled;
@@ -659,8 +663,9 @@ RenderObject3D::BakeFromRecording(RBStaticTriangle* triangles, RecordedFace* fac
 			g.prelit = faces[f].prelit;
 			g.cullExempt = faces[f].cullExempt;
 			g.paletteEnabled = uint8(triangles[f].paletteEnabled);
-			// Opaque exactly when the compositing layer would pass it straight on.
-			g.firstTriangle = (g.opacity >= 1) ? out : -1;
+			// Every run is baked; RenderStatic streams one that is translucent
+			// at draw time.
+			g.firstTriangle = out;
 			// The recorded state must be the material's (what the snapshot checks).
 			consistent = g.opacity == mat.GetOpacity()
 				&& g.paletteDark == mat.PaletteDark() && g.paletteLight == mat.PaletteLight();
@@ -802,7 +807,7 @@ RenderObject3D::StaticBakeStale() const
 	{
 		const StaticMeshGroup& g = bake.groups[i];
 		const Material& mat = _materialList[g.materialIndex];
-		if(mat.GetMaterialFlags() != g.materialFlags || mat.GetOpacity() != g.opacity
+		if(mat.GetMaterialFlags() != g.materialFlags
 		   || mat.PaletteDark() != g.paletteDark || mat.PaletteLight() != g.paletteLight)
 			return STALE_CONTENT;
 	}
@@ -984,15 +989,16 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 	for(int32 i = 0; i < bake.groupCount; ++i)
 	{
 		const StaticMeshGroup& g = bake.groups[i];
-		if(g.firstTriangle < 0)
+		const Material& mat = _materialList[g.materialIndex];
+		mat.Validate();
+		const float opacity = mat.GetOpacity();
+		if(opacity < 1)
 		{
-			// Translucent run: stream it in place, through the sorted queue.
+			// Translucent now: stream it in place, through the sorted queue.
 			StreamFaces(g.firstFace, g.endFace);
 			continue;
 		}
 		// The state calls StreamFaces makes at the start of a material run.
-		const Material& mat = _materialList[g.materialIndex];
-		mat.Validate();
 		backend.SetAlphaCutout(mat.IsAlphaCutout());
 		backend.SetTextureModulation((mat.GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
 		backend.SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE) != 0, mat.PaletteDark(), mat.PaletteLight());
@@ -1000,7 +1006,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		backend.SetMipmapped(mat.HasMipLevels());
 		// The renderers set this before every triangle; one call per run leaves
 		// the compositing layer in the same state.
-		backend.SetOpacity(g.opacity);
+		backend.SetOpacity(opacity);
 
 		int32 count = 0, culled = 0;
 		const TriFace* face = _faceList + g.firstFace;
