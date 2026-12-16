@@ -329,6 +329,18 @@ workflows:
             xcrun simctl list devices available || true
           fi
 
+          # wait_log SECONDS PID PATTERN FILE... — until PATTERN is in one of the files.
+          # Fails when the time is up or the app is gone. Fixed sleeps were not enough:
+          # on 2026-12-16 Metal took 41 s to start on a newly booted iPad simulator (9 s
+          # on the iPhone), so the step sent the app away before its first frame.
+          wait_log() {
+            local left="$1" pid="$2" pattern="$3"; shift 3
+            until grep -q "$pattern" "$@" 2>/dev/null; do
+              [ "$left" -gt 0 ] && ps -p "$pid" > /dev/null 2>&1 || return 1
+              sleep 1; left=$((left - 1))
+            done
+          }
+
           # run_device LABEL UDID NAME — never aborts the step; appends one
           # "label|name|install|launch|alive|colours|dominant|checks" line to $VERDICT.
           run_device() {
@@ -337,7 +349,7 @@ workflows:
             local log="$CM_BUILD_DIR/ios-$label-launch.log"
             local out="$CM_BUILD_DIR/ios-$label-stdout.tmp"
             local err="$CM_BUILD_DIR/ios-$label-stderr.tmp"
-            local install=no launch=no alive=no colours=0 dominant=100 pid="" launch_out="" checks=not-run
+            local install=no launch=no alive=no colours=0 dominant=100 pid="" launch_out="" checks=not-run left=0
             local marker="$CM_BUILD_DIR/.ios-$label-start"
             touch "$marker"
             echo "=== $label: $name ($udid) ==="
@@ -360,16 +372,24 @@ workflows:
               fi
             fi
             if [ "$launch" = yes ]; then
-              # 20 s: HALStart, cd.iff load, steady-state frames, and well past
-              # the ~11 s at which the simulator CoreAudio RPC used to abort.
-              sleep 2
+              # The engine holds the loading screen for 4 s after it shows it.
+              wait_log 60 "$pid" 'loading-ui: shown' "$err" "$out" || true
               xcrun simctl io "$udid" screenshot "$CM_BUILD_DIR/ios-$label-loading.png" || true
-              sleep 18
+              wait_log 180 "$pid" 'loading-trace: presented generation=' "$err" "$out" || true
+              wait_log 60 "$pid" 'FPS CHECK PASS .* raw=[0-9.]*[1-9]' "$out" || true
+              # 20 s of steady-state frames, well past the ~11 s at which the
+              # simulator CoreAudio RPC used to abort.
+              sleep 20
               # Exercise real UIKit background/resume, retaining this process.
               xcrun simctl launch "$udid" com.apple.Preferences
               sleep 2
               xcrun simctl launch "$udid" "$BUNDLE_ID"
-              sleep 3
+              # A frame rate of zero and then a positive one, both after the return.
+              left=60
+              until python3 "$CM_BUILD_DIR/tests/check_frame_rate_log.py" "$out" --resume > /dev/null 2>&1; do
+                [ "$left" -gt 0 ] && ps -p "$pid" > /dev/null 2>&1 || break
+                sleep 1; left=$((left - 1))
+              done
               # Record what is wrong and carry on: returning here used to lose the
               # launch log, the screenshot and the crash report that say why.
               checks=""
