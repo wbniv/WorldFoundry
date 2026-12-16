@@ -15,6 +15,22 @@ def test_sky_and_lod_are_live_default_on_checkboxes():
         assert (setting['kind'], setting['min'], setting['max'], setting['default'], setting['live']) == ('Bool', 0, 1, 1, True)
 
 
+def test_star_settings_are_live_with_the_scripts_defaults():
+    import sys
+    sys.path.insert(0, str(ROOT / 'wflevels/advent_24_buildings'))
+    import forth
+    catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
+    fields = {f['key']: f for f in json.loads(subprocess.check_output([catalog, ROOT / 'wfsource/source/oas/adventsettings.oad'], text=True))['fields']}
+    want = {'Star count': ('Int32', 0, 240), 'Star size': ('Enum', 0, 2), 'Twinkle strength': ('Int32', 0, 100), 'Twinkle speed': ('Int32', 1, 10), 'Twinkle style': ('Enum', 0, 1)}
+    assert list(want) == list(forth.STAR_FIELDS)
+    for name, (kind, least, most) in want.items():
+        field = fields[name]
+        assert (field['min'], field['max'], field['default'], field['live']) == (least, most, forth.STAR_FIELDS[name], True), name
+        assert field['index'] == forth.DEFAULT_FIELDS[name], name
+    for name in (forth.MOON_FIELD, forth.GLOW_FIELD, forth.DETAIL_LOD_FIELD):
+        assert fields[name]['index'] == forth.DEFAULT_FIELDS[name], name
+
+
 def test_candle_modes_are_live_and_default_on():
     catalog = ROOT / 'wftools/wf_attr_edit/target/release/catalog'
     oad = ROOT / 'wfsource/source/oas/adventsettings.oad'
@@ -66,7 +82,7 @@ def test_look_cells_do_not_collide_with_the_levels_other_mailboxes():
               'surprise': range(L.VIS_SURPRISE0, L.VIS_SURPRISE0 + 24), 'windows': range(L.VIS_WINDOWS0, L.VIS_WINDOWS0 + 24),
               'snow': range(L.SNOW_CELL0, L.SNOW_CELL0 + L.SNOW_GROUPS), 'singles': (L.VIS_FOCUS, L.VIS_LOCK, L.VIS_CARD, L.VIS_TREE, L.VIS_TRAIN),
               'state': range(L.C_STARTED, L.C_SWING0 + 24), 'scratch': range(L.C_TMP0, L.C_TMP0 + 172),
-              'moon and sky': range(920, 980), 'detail LOD': range(L.VIS_DETAIL0, 1013),
+              'moon and sky': range(920, 980), 'smoke': range(906, 911), 'stars': range(L.VIS_STAR_TENS0, L.VIS_STAR_TENS0 + L.SKY_STARS_MAX // L.SKY_STARS_PER_CELL), 'detail LOD': range(L.VIS_DETAIL0, 1013),
               # game.cc draws the desktop's arcade HUD from these: with door 21's lit facade in 420 it said GAME OVER from 21 December
               "the engine's arcade HUD": (70, 71, 72, 420, 590, 591)}
     seen = {}

@@ -27,7 +27,7 @@ BODY = {
 # Fitted fronts (fronts.py, plan 2026-12-03-advent-building-detail.md): BODY's h is the eave line for these doors, ROOF_RISE
 # is how far the roof peaks above it, and ph puts the plaque on the painted medallion of the art.
 ROOF_RISE = {1: 0.65, 2: 0.7, 3: 2.14, 4: 0.99, 6: 2.4, 7: 1.88, 8: 1.24, 9: 1.1, 10: 0.7, 11: 0.7, 12: 1.18, 13: 2.3, 14: 0.96, 15: 2.7, 17: 0.7, 19: 0.7, 21: 0.7, 22: 2.1, 24: 1.57}
-CHIMNEY_DZ = {7: 2.7}             # a chimney's top above the eave line; the default 2.0 suits the flat-topped boxes
+CHIMNEY_DZ = {7: 2.7, 18: 3.6}    # a chimney's top above the eave line; the default 2.0 suits the flat-topped boxes (18's gable is 2.8 high and buried it)
 
 
 def smoke_dz(n: int) -> float:
@@ -152,7 +152,14 @@ FLAME_PHASE = 0.618034         # class c has phase frac(c * FLAME_PHASE)
 # camera, which lighten or darken everything it sees. A layer is only drawn (its visibility cell) while its opacity is above zero.
 VIS_TOD_SKY_DAY, VIS_TOD_SKY_NIGHT, VIS_TOD_VEIL_DAY, VIS_TOD_VEIL_NIGHT = 490, 491, 492, 493
 VIS_SKY_STARS, VIS_SKY_MOON_GLOW = 928, 929
-SKY_STAR_GROUPS = 4            # each twinkles on its own phase; the stars, the moon and the halo are placed by night_sky.py
+# Every star is an actor of its own, Star000 to Star239, in the order the Star count setting adds them; night_sky.py places them, the moon and the halo.
+VIS_STAR_TENS0 = 1044          # 1044..1067: ten stars each
+SKY_STARS_MAX, SKY_STARS_DEFAULT, SKY_STARS_PER_CELL = 240, 80, 10
+SKY_STAR_SIZES = (0.65, 1.0, 1.6)                       # Star size: Small, Medium, Large
+STAR_BRIGHT_R, STAR_FAINT_R = (0.7, 0.35), (0.2, 0.1)   # metres from the centre to a point: the least, and the spread above it
+SKY_TWINKLE_STRENGTH, SKY_TWINKLE_SPEED = 80, 3         # per cent a star dims (32 until 2026-12-16: invisible on the TV); seconds a twinkle takes, in the middle of the stars' periods
+SKY_TWINKLE_SPREAD = (0.72, 1.28)                       # the quickest and the slowest star's period against that
+STAR_RADIUS_K, STAR_RATE_K, STAR_PHASE_K = 0.754878, 0.618034, 0.56984      # star i's share of a range is frac(i * K): spread evenly, unlike its neighbours'
 SKY_STARS_FLOOR, SKY_MOON_FLOOR = 0.75, 0.95            # Follow the clock: their least opacity from 18:00 to 06:00, while the night sky layer is still fading in or out
 SKY_EDGE = 10.0                # seconds they take to appear from 18:00 and to go before 06:00 (Follow the clock), so nothing pops
 SKY_GLOW_ALPHA = 0.042         # the opacity of one halo disc under a full moon; it falls with the square root of the lit part
@@ -189,3 +196,20 @@ TOUCH_RATE = {BTN_LEFT: TOUCH_AZ_GAIN, BTN_RIGHT: TOUCH_AZ_GAIN, BTN_UP: TOUCH_G
 def smooth(u: float) -> float:
     u = max(0.0, min(1.0, u))
     return u * u * (3 - 2 * u)
+
+
+def star_bright(i: int) -> bool:
+    """Whether star i has four points: 32 of the first 80, and one in five of the others (forth.sky_words works it out the same way)."""
+    return i % 5 == 0 or (i < SKY_STARS_DEFAULT and i % 5 == 2)
+
+
+def star_radius(i: int) -> float:
+    """Star i's radius in metres at the Medium size."""
+    least, spread = STAR_BRIGHT_R if star_bright(i) else STAR_FAINT_R
+    return least + spread * (i * STAR_RADIUS_K % 1)
+
+
+def star_twinkles(i: int, speed: float = SKY_TWINKLE_SPEED) -> int:
+    """Star i's twinkles a day. A whole number, so nothing jumps at midnight."""
+    slow, fast = (86400 / (SKY_TWINKLE_SPEED * k) for k in reversed(SKY_TWINKLE_SPREAD))
+    return int((slow + (fast - slow) * (i * STAR_RATE_K % 1)) * SKY_TWINKLE_SPEED / speed)

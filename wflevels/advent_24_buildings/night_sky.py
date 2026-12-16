@@ -33,11 +33,9 @@ SKY_ARC_DEG = 125.0
 SKY_LOW_Z, SKY_HIGH_Z = (27.0, 44.5), (44.5, 64.0)
 MOON_CLEAR = 2.6                                 # moon radii round the moon that stay free of stars (the brighter part of the halo)
 STAR_COLOURS = ('#fff3cf', '#ffffff', '#cfe0ff')
-BRIGHT_PER_GROUP, FAINT_PER_GROUP = 8, 12        # four-pointed stars, and plain diamonds
-BRIGHT_R, FAINT_R = (.7, 1.05), (.2, .3)         # metres from the centre to a point; about 0.13 degrees a metre from the wide shot
 BRIGHT_WAIST = .16                               # half the width of a bright star's arms, as a part of its radius
-STAR_GROUPS = L.SKY_STAR_GROUPS
-STAR_SEED = 24122026
+FIRST_SEED, MORE_SEED = 24122026, 16122026
+STAR_ROOM = 1.3                                  # metres that stay free round a star beyond the first 80
 
 Point = Tuple[float, float, float]
 Polygon = List[Point]
@@ -66,28 +64,42 @@ def star_point(azimuth: float, z: float, across: float = 0.0, up: float = 0.0) -
     return (L.WIDE_LOOK[0] + SKY_R * s + across * c, L.WIDE_LOOK[1] + SKY_R * c - across * s, z + up)
 
 
-def stars() -> List[List[dict]]:
-    """One list of stars for each twinkle group: {'azimuth', 'z', 'r', 'bright', 'colour'}. Spread by azimuth slots, so no part of the arc
-    is bare and neighbours are in different groups (they do not flash together)."""
-    rng = random.Random(STAR_SEED)
-    out: List[List[dict]] = [[] for _ in range(STAR_GROUPS)]
+def _spread(rng, total: int, taken: List[dict], room: float, step: int) -> List[dict]:
+    """total stars, one in each slot of the arc, returned in an order in which the first few are spread out too (step: coprime with total)."""
     moon_az = math.atan2(MOON_POS[0] - L.WIDE_LOOK[0], MOON_POS[1] - L.WIDE_LOOK[1])
-    for bright, per_group, radii in ((True, BRIGHT_PER_GROUP, BRIGHT_R), (False, FAINT_PER_GROUP, FAINT_R)):
-        total = per_group * STAR_GROUPS
-        for k in range(total):
-            spread = 1.0
-            while True:
-                azimuth = math.radians(-SKY_ARC_DEG + 2 * SKY_ARC_DEG * (k + .5 + spread * (rng.random() - .5)) / total)
-                z = rng.uniform(*(SKY_HIGH_Z if k % 5 == 4 else SKY_LOW_Z))
-                if math.hypot((azimuth - moon_az) * SKY_R, z - MOON_POS[2]) > MOON_CLEAR * MOON_R:
-                    break
-                spread += .25                       # its slot is behind the moon: look further to the sides
-            out[k % STAR_GROUPS].append({'azimuth': azimuth, 'z': z, 'r': rng.uniform(*radii), 'bright': bright, 'colour': rng.choice(STAR_COLOURS)})
-    return out
+    out: List[dict] = []
+    for k in range(total):
+        spread = 1.0
+        while True:
+            azimuth = math.radians(-SKY_ARC_DEG + 2 * SKY_ARC_DEG * (k + .5 + spread * (rng.random() - .5)) / total)
+            z = rng.uniform(*(SKY_HIGH_Z if k % 5 == 4 else SKY_LOW_Z))
+            if math.hypot((azimuth - moon_az) * SKY_R, z - MOON_POS[2]) > MOON_CLEAR * MOON_R and (
+                    not room or all(math.hypot((azimuth - s['azimuth']) * SKY_R, z - s['z']) > room for s in taken + out)):
+                break
+            spread += .25                           # its slot is behind the moon or taken: look further to the sides
+        if not room:
+            rng.random()                            # the first 80 drew a radius here: without it they would all move
+        out.append({'azimuth': azimuth, 'z': z, 'colour': rng.choice(STAR_COLOURS)})
+    return [out[k * step % total] for k in range(total)]
 
 
-def star(s: dict) -> List[Polygon]:
-    """A faint star is a diamond; a bright one is two thin crossed diamonds, the four-pointed shape no snowflake has."""
-    r = s['r']
-    arms = ((r, r),) if not s['bright'] else ((r, r * BRIGHT_WAIST), (r * BRIGHT_WAIST, r))
-    return [[star_point(s['azimuth'], s['z'], *p) for p in ((-a, 0), (0, u), (a, 0), (0, -u))] for a, u in arms]
+def stars() -> List[dict]:
+    """Every star in the order the Star count setting adds them: {'azimuth', 'z', 'r', 'bright', 'colour'}. The first 80 stand where the first
+    version put them. Which ones have four points and how large each one is follows from its number (layout.star_bright, star_radius)."""
+    rng, more = random.Random(FIRST_SEED), random.Random(MORE_SEED)
+    total = {(first, bright): sum(L.star_bright(i) == bright for i in (range(L.SKY_STARS_DEFAULT) if first else range(L.SKY_STARS_DEFAULT, L.SKY_STARS_MAX)))
+             for first in (True, False) for bright in (True, False)}
+    queues = {(True, True): _spread(rng, total[True, True], [], 0, 13)}
+    queues[True, False] = _spread(rng, total[True, False], [], 0, 19)
+    taken = queues[True, True] + queues[True, False]
+    queues[False, True] = _spread(more, total[False, True], taken, 2 * STAR_ROOM, 13)
+    queues[False, False] = _spread(more, total[False, False], taken + queues[False, True], STAR_ROOM, 51)
+    taking = {key: iter(queue) for key, queue in queues.items()}
+    return [{**next(taking[i < L.SKY_STARS_DEFAULT, L.star_bright(i)]), 'bright': L.star_bright(i), 'r': L.star_radius(i)} for i in range(L.SKY_STARS_MAX)]
+
+
+def star_mesh(bright: bool) -> List[Polygon]:
+    """A star of unit radius facing -y; its actor turns it by minus its azimuth and scales it. A faint star is a diamond; a bright one is two thin
+    crossed diamonds, the four-pointed shape no snowflake has."""
+    arms = ((1, BRIGHT_WAIST), (BRIGHT_WAIST, 1)) if bright else ((1, 1),)
+    return [[(-a, 0, 0), (0, 0, u), (a, 0, 0), (0, 0, -u)] for a, u in arms]

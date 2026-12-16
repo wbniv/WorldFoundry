@@ -13,11 +13,12 @@ There are two levels, both made by one generator: `advent_24_buildings` is the a
 | `forth.py` | Generates the zForth director (`--mode` app or dream) that mirrors `timeline.py` |
 | `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev`, the `.blend` and `actor-map.json` |
 | `night_sky.py` | The places and shapes of the stars, the moon and its halo, without Blender, so the tests can check them against the camera |
+| `smoke.py` | The chimney smoke: its puffs' path, size and opacity (the reference for the director's words) and their shared mesh |
 | `build.sh` | Blender, then `build_level_binary.sh`. Writes `wflevels/advent_24_buildings{,-standalone}.iff` |
 | `device_test_apk.sh` | Builds a throwaway device APK: the lava lamp spike APK with this level as `cd.iff`, its package renamed to `org.worldfoundry.adventspk` |
 | `../../tests/verify_advent_24_buildings_forth.py` | Runs both directors in the real zForth VM and compares them with `timeline.py` frame by frame |
 | `../../scripts/check-advent-24-buildings.py` | Runs the desktop engine in the container: dated captures, a scripted remote over the bridge, and the night sky (`--night-sky`, `--night-sky-live`) |
-| `../../scripts/advent-sky-fps.py` | Writes the Chromecast recipe that measures each sky setting in one run, and works out the costs |
+| `../../scripts/advent-sky-fps.py` | Writes the Chromecast recipe that measures each sky setting (`--set sky`) or the star settings (`--set stars`) in one run, and works out the costs |
 
 ## Checks
 

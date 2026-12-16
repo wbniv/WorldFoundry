@@ -2,7 +2,7 @@
 
 **Status:** built, 2026‑12‑16; the Chromecast measurements are open. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
 
-**State, 2026‑12‑16: built and checked on the desktop; the Chromecast measurements are open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 114 triangles (it was 40 158), and both normal levels are rebuilt. Not done: the FPS of each feature on cast1, and Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
+**State, 2026‑12‑16: built, checked on the desktop and measured on cast1 (30 fps in every setup); Will’s look on the TV is open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 882 triangles (it was 40 158), and both normal levels are rebuilt. Each star is its own actor since then, with five settings, and the chimney smoke was rebuilt ([stars](#one-actor-for-each-star-and-five-star-settings-2026-12-16), [smoke](#chimney-smoke-2026-12-16)). Not done: Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
 
 [night_sky.py](../../wflevels/advent_24_buildings/night_sky.py) places the moon, the halo and the stars; [moon_phase.py](../../wflevels/clock_common/moon_phase.py) is the Python reference and [moon_forth.py](../../wflevels/clock_common/moon_forth.py) schedules the lunar calculation; `sky_words` in [forth.py](../../wflevels/advent_24_buildings/forth.py) drives the settings and the opacities.
 
@@ -95,6 +95,91 @@ The level was at 40 158 in both modes. The limit is the room's memory on Android
 Provide independently switchable live settings for **Stars**, **Stars twinkle**, **Moon** and **Moon glow**, each on by default. Twinkle depends on Stars being on; with twinkle off the stars remain steady. The glow depends on Moon being on, and all celestial elements appear only when the night sky is visible; changing one must not change the other setting values. Keep the existing **Time of day** setting and its Dusk default. The moon's actual phase is automatic, not a manual phase override. Compare each feature on and off in the same running build, with the time, camera and other settings fixed, and record FPS over each measurement window. If a proposed representation cannot be switched independently with the existing engine, record that limitation and seek permission before any engine change.
 
 Twinkle should be subtle and staggered rather than having all stars flash together. Design it using level-side actors or materials and existing director facilities, and test that disabling it leaves steady stars. Record a moving capture as well as still images so the effect can be reviewed.
+
+### One actor for each star, and five star settings, 2026‑12‑16
+
+Will, 2026‑12‑16: "split the stars into more groups so they flicker more independently", then "finish the star split and add the five settings", then, having looked at the build with four groups on the TV, "the stars don't twinkle". They did: twenty stars at a time, each down to 68% and back in 5 s. On a TV that is too little and too slow to see.
+
+**Each star is its own actor.** The engine queues every see-through triangle of a frame, sorts them and draws them in batches with the opacity in the vertices ([backend_factory.cc](../../wfsource/source/gfx/glpipeline/backend_factory.cc)), so more actors do not mean more draw calls. The 240 actors share six meshes of unit radius: four-pointed and plain, in three colours. Nothing in the engine changes.
+
+| Setting | Control | Default | In the level |
+|---|---|---|---|
+| **Star count** | slider, 0 to 240, ten a press | 80 | Stars 0 to 79 stand where the old ones stood; 80 to 239 are new, one in five of them four-pointed. Any count is spread over the whole arc. Ten stars share a visibility cell, and the rest of the last ten get opacity 0, which the engine does not draw |
+| **Star size** | Small, Medium, Large | Medium | The actor's scale mailboxes: 0.65, 1 and 1.6 times the star's own radius |
+| **Twinkle strength** | slider, 0 to 100%, five a press | 80 (it was 32) | How far a star dims from full |
+| **Twinkle speed** | slider, 1 to 10 s | 3 (it was 5) | The middle of the stars' periods; each star has its own, 0.72 to 1.28 times that |
+| **Twinkle style** | Breathe, Sparkle | Breathe | A sine, or its 16th power: a short flash and a long dim |
+
+Every star makes a whole number of twinkles a day, so nothing jumps at midnight. No two stars have the same period: at the defaults, two within 9° of each other drift a whole twinkle apart in under 4 minutes, and the slowest pair anywhere takes 10. **Stars twinkle** off still holds them steady.
+
+### Chimney smoke, 2026‑12‑16
+
+Will, 2026‑12‑16: "the smoke is stuck". The smoke of each chimney (doors 1, 7, 18 and 24) was one rigid clump of three cones that slid 3 m up in 12 s and jumped back. Each clump looked like a small fir hung in the air ([cast1, six moments](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/smoke-before-cast1.png)).
+
+Each chimney now has five see-through puffs ([smoke.py](../../wflevels/advent_24_buildings/smoke.py)). A puff appears small at the chimney, rises 4.2 m in 10 s while it grows to four and a half times its size, drifts with a slowly changing wind and has faded out before it starts again. All twenty share one mesh of three stacked discs that turns with the camera. **Ambient motion** off holds them still. Door 18's chimney was buried under its gable, so its smoke came from behind the ridge; it is 3.6 m high now.
+
+The level has 35 882 triangles (it had 35 114; the cap is 38 000).
+
+### Verification of the stars and the smoke
+
+1. Tests in the real zForth VM and of the geometry: independence, the midnight change, each setting's effect and its range, the old stars' places, and the smoke against its reference.
+
+   ```
+   $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_advent*.py
+   216 passed in 489.86s (0:08:09)
+   $ scripts/in-linux-container.sh python3 -m pytest -q tests/test_advent_smoke.py tests/test_advent_roofs.py tests/test_advent_fronts.py tests/test_advent_night_sky.py tests/test_advent_settings.py      # after door 18's chimney
+   116 passed in 23.32s
+   $ scripts/in-linux-container.sh python3 tests/verify_advent_24_buildings_forth.py
+   dream: 1044 frames, worst position 2.39e-03 m, worst heading 1.83e-05 rev, 0 mismatches
+   app: 35928 frames, worst position 9.40e-04 m, worst heading 2.36e-05 rev, 0 mismatches
+   PASS
+   ```
+
+   **PASS**
+
+2. Desktop engine captures: counts of 0, 10, 80 and 240; the three sizes; Sparkle; the twinkle and the smoke at steps of 1.5 s.
+
+   ```
+   $ scripts/in-linux-container.sh xvfb-run -a python3 scripts/check-advent-24-buildings.py --out OUT --size 1280x720 --night-sky motion-0 motion-1 motion-2 motion-3 motion-4 stars-default stars-0 stars-10 stars-240 stars-small stars-large stars-sparkle stars-most setting-dusk
+   PASS
+   ```
+
+   Of 30 stars found in the still view, the 16 I read swing between about 55 and 118 of 255, each at its own time: [twinkle](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/twinkle.png). The other pictures: [settings](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/settings.png) (with snow, whose flakes look like faint stars), [smoke](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/smoke-1500ms-steps.png), [door 18's chimney](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/door18-chimney.png).
+
+   **PASS**
+
+3. The Level Settings form in the desktop engine: the remote's keys change each of the five settings and put it back, and the director's cells are read each time.
+
+   ```
+   $ scripts/in-linux-container.sh xvfb-run -a python3 scripts/check-advent-24-buildings.py --out OUT --size 960x540 --night-sky-live
+     ok   live, the star settings start at their defaults: (80.0, 1.0, 0.8, 3.0, 0.0) (want (80, 1.0, 0.8, 3, 0))
+     ok   live, 240 large stars: (count, size, strength, seconds, style): (240.0, 1.6, 0.8, 3.0, 0.0) (want (240, 1.6, 0.8, 3, 0))
+     ok   live, Sparkle: (count, size, strength, seconds, style): (80.0, 1.0, 0.8, 3.0, 1.0) (want (80, 1.0, 0.8, 3, 1))
+     ok   live, No stars: (count, size, strength, seconds, style): (0.0, 1.0, 0.8, 3.0, 0.0) (want (0, 1.0, 0.8, 3, 0))
+     ok   live, Full strength: (count, size, strength, seconds, style): (80.0, 1.0, 1.0, 3.0, 0.0) (want (80, 1.0, 1.0, 3, 0))
+     ok   live, Slowest: (count, size, strength, seconds, style): (80.0, 1.0, 0.8, 10.0, 0.0) (want (80, 1.0, 0.8, 10, 0))
+   PASS
+   ```
+
+   **PASS**
+
+4. cast1: frame rate at Night with 80 stars, 240 stars, 240 large stars, Sparkle, no stars, and snow with the moving camera (`scripts/advent-sky-fps.py --set stars`), against the build with four groups (30.0 fps).
+
+   Job J‑697cafb1ec77, `advent-6d502ebb2.apk` (installed SHA-256 `23226f99a878…`, read back from the device), 30 s a window, every key edge accepted:
+
+   ```
+   $ python3 scripts/advent-sky-fps.py --set stars analyse EVIDENCE
+   on=30.0 240 stars=30.0 on=30.0 240 large stars=30.0 on=29.9 Sparkle=30.0 on=30.0 No stars=30.0 on=30.0 Snow and moving camera=30.0 on=30.0
+   240 stars: +0.00 ms a frame (median of 1: +0.00)
+   240 large stars: +0.07 ms a frame (median of 1: +0.07)
+   Sparkle: +0.08 ms a frame (median of 1: +0.08)
+   No stars: +0.00 ms a frame (median of 1: +0.00)
+   Snow and moving camera: -0.00 ms a frame (median of 1: -0.00)
+   ```
+
+   The [pictures from the device](../diagnostics/2026-12-13-advent-night-sky/2026-12-16-stars/cast1.png) show that each setting took effect. This is one launch. The level runs at 30 fps with no stars too, so the run shows that the stars fit, not how much room is left.
+
+   **PASS**
 
 ## Lunar-phase math
 
@@ -371,7 +456,7 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 - [x] **Regression guard.** GAME OVER from 21 December: `test_advent_settings.py` keeps the level off the HUD's mailboxes. The door that opened after Level Settings: `test_advent_settings_hold.py`, 5 failed before the fix and 9 passed after it.
 - [x] **Baseline failures.** None.
 - [x] **Generated files fresh.** Both levels were rebuilt by the two commands of their `build.sh`. `task advent-update` was not run, because its Rust build did not fit on the disk.
-- [ ] **Real target.** Not run on a Chromecast.
+- [x] **Real target.** cast1, 2026‑12‑16: two runs, the sky settings with four star groups and the star settings with an actor a star; 30 fps in every window.
 - [x] **Before and after evidence.** The [first captures](../diagnostics/2026-12-13-advent-night-sky/README.md) and those of this date beside them.
 - [x] n/a — **Shared state restored.** No device and no shared setting was touched.
 - [x] **Docs.** This plan, the evidence README and the level README.
@@ -381,7 +466,7 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 
 **Not verified:**
 
-- FPS on cast1 with snow and the moving camera, and more than one launch. An earlier review build ran there at 30 to 32 FPS.
+- FPS on cast1 over more than one launch of the same build, and how much room is left above 30 fps.
 - How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.
 - The twinkle in motion by eye. Its steps and its steadiness were measured from frames.
 - Detail LOD and the mip maps, which this work did not touch.

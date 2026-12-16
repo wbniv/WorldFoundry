@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""What the stars, their twinkle, the moon and its halo each cost on a Chromecast, in one build and one run (docs/plans/2026-12-13-advent-night-sky.md).
+"""What the stars, their settings, the moon and its halo each cost on a Chromecast, in one build and one run (docs/plans/2026-12-13-advent-night-sky.md).
+
+  --set sky (the default)        each sky setting off and on again
+  --set stars                    240 stars, 240 large ones, Sparkle, no stars at all, and snow with the moving camera, each against the defaults
 
   recipe                         prints the coordinator's `profile` recipe (submit it with APP=advent-calendar APK=/absolute/frozen.apk): the remote's keys set a still camera, no snow and Time of day = Night in
-                                 the Level Settings form, then switch one sky setting off and on again, with a window of steady frames each time
+                                 the Level Settings form, then change one thing and put it back, with a window of steady frames each time
   windows                        prints the windows (seconds from the score's start)
   analyse EVIDENCE_DIR...        FPS of every window of those jobs (input-timeline.json and run-1/presents-ns.json), and each setting's cost:
                                  its window against the mean of the windows with everything on before and after it
@@ -16,14 +19,24 @@ import sys
 from pathlib import Path
 
 # presses of Down from the top of the Advent Calendar sheet (the order of the fields in wfsource/source/oas/adventsettings.oas)
-ROWS = {'Snowfall': 0, 'Camera motion': 14, 'Time of day': 21, 'Stars': 23, 'Stars twinkle': 24, 'Moon': 25, 'Moon glow': 26}
+ROWS = {'Snowfall': 0, 'Camera motion': 14, 'Time of day': 21, 'Stars': 23, 'Stars twinkle': 24, 'Star count': 25, 'Star size': 26, 'Twinkle strength': 27,
+        'Twinkle speed': 28, 'Twinkle style': 29, 'Moon': 30, 'Moon glow': 31}
 SETUP = (('Snowfall', 'DPAD_LEFT', 1), ('Camera motion', 'DPAD_LEFT', 3), ('Time of day', 'DPAD_RIGHT', 3))       # off, Still, Night
 OFF = (('Stars', ['Stars']), ('Stars twinkle', ['Stars twinkle']), ('Moon', ['Moon']), ('Moon glow', ['Moon glow']), ('All four', ['Stars', 'Moon']))
+MORE = ('Star count', 'DPAD_RIGHT', 16)                                          # from 80 to 240, ten a press
+CASES = {'sky': [(f'{label} off', [(f, 'DPAD_LEFT', 1) for f in fields]) for label, fields in OFF],
+         'stars': [('240 stars', [MORE]), ('240 large stars', [MORE, ('Star size', 'DPAD_RIGHT', 1)]), ('Sparkle', [('Twinkle style', 'DPAD_RIGHT', 1)]),
+                   ('No stars', [('Star count', 'DPAD_LEFT', 8)]), ('Snow and moving camera', [('Snowfall', 'DPAD_RIGHT', 1), ('Camera motion', 'DPAD_RIGHT', 3)])]}
+BACK = {'DPAD_LEFT': 'DPAD_RIGHT', 'DPAD_RIGHT': 'DPAD_LEFT'}
+
+
+def undo(changes):
+    return [(field, BACK[key], presses) for field, key, presses in changes]
 
 START, HOLD, OPEN, STEP, PRESS, SETTLE = 15.0, 1500, .7, .25, 80, 3.0      # s to the first key; ms of OK; s for the form; s between keys; ms a key; s after closing
 
 
-def score(window: float):
+def score(window: float, which: str = 'sky'):
     """(input_script, [(label, start, end)], duration)."""
     keys, windows, at = [], [], START
 
@@ -47,12 +60,12 @@ def score(window: float):
 
     visit(SETUP)
     measure('on')
-    for label, fields in OFF:
-        visit([(f, 'DPAD_LEFT', 1) for f in fields])
+    for label, changes in CASES[which]:
+        visit(changes)
         measure(label)
-        keys.append({'at': round(at, 3), 'capture': label.lower().replace(' ', '-') + '-off'})       # after the window: a capture costs frames
+        keys.append({'at': round(at, 3), 'capture': label.lower().replace(' ', '-')})       # after the window: a capture costs frames
         at += 4
-        visit([(f, 'DPAD_RIGHT', 1) for f in fields])
+        visit(undo(changes))
         measure('on')
     return keys, windows, int(at + 5)
 
@@ -77,12 +90,13 @@ def analyse(folder: Path, windows):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--window', type=float, default=30.0)
+    ap.add_argument('--set', choices=tuple(CASES), default='sky')
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('recipe')
     sub.add_parser('windows')
     sub.add_parser('analyse').add_argument('folders', nargs='+', type=Path)
     args = ap.parse_args()
-    keys, windows, duration = score(args.window)
+    keys, windows, duration = score(args.window, args.set)
     if args.cmd == 'recipe':
         json.dump({'workflow': 'profile', 'app': 'advent-calendar', 'duration': duration, 'runs': 1, 'panel': 'require-hidden', 'input_script': keys}, sys.stdout, indent=1)
         print()
