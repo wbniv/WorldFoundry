@@ -223,6 +223,18 @@ Changes from the placement plan, each found by a check:
       | J‑f7d0c13b9ab6 (2026‑12‑15 23:38) | Local, night | 28.8 | 24.3 | 264 | 167 (0.58&nbsp;MB) | 96 | 31&nbsp;108 |
 
       **The cost is the dusk lighting, not the hour's activity, and it is on the CPU's render side:** update, director and actors take the same time in all three; render alone triples. Two candidates, not yet separated: (a) at dusk the day and warm sky domes (about 1&nbsp;500 triangles each) are both part-transparent, so every one of their triangles joins the engine's depth-sorted translucent queue (`backend_factory.cc` `Drain`), where each change of texture or opacity between neighbours breaks the batch; (b) at 18:06 not all houses' windows are lit, so lit windows use the per-house actors instead of the merged blocks. Next: count draws and uploads in a desktop engine run (the counts do not depend on the device) with the domes opaque, and with all windows lit, to see which one it is. The 200‑second check job (J‑8b95b4a6f66e) failed with `target-left-foreground`, cause not found; the profile job logged the same counters. cast1 was restored to `clocks-d5eac20ea` (J‑52373ae611ba, `installed_sha256` `8234a77650df…`) and its screensaver clock read back as `iceland_cuckoo_village` (J‑77a917185c97).
+
+      **Which dusk content, 2026‑12‑16 (desktop engine in the `linux-test` container, Release, `WF_WALL_CLOCK=08:07:00`, 75&nbsp;s a run, first four windows skipped).** The counters do not depend on the GPU, and the desktop Day run matches cast1 (230 draws against 238). Each variant is the committed level with one change in a scratch copy ([`dusk-variants.sh`](2026-12-15-gompa-village-climb/dusk-variants.sh)):
+
+      | Variant | draws | uploads a frame | upload bytes | actors drawn | triangles |
+      |---|---:|---:|---:|---:|---:|
+      | Day | 230 | 141 | 0.58&nbsp;MB | 89 | 30&nbsp;564 |
+      | Dusk | 839 | 740 | 1.93&nbsp;MB | 105 | 36&nbsp;642 |
+      | Dusk, day and warm sky layers hidden | 247 | 148 | 0.59&nbsp;MB | 103 | 30&nbsp;754 |
+      | Dusk, day and warm sky layers at opacity 1 | 249 | 148 | 0.59&nbsp;MB | 105 | 36&nbsp;639 |
+      | Dusk, every house's windows lit | 838 | 742 | 1.93&nbsp;MB | 102 | 36&nbsp;718 |
+
+      **Found: the part-transparent sky domes.** At dusk the day dome (opacity = daylight) and the warm dome (0.85 × warm) are both between 0 and 1, so their 3&nbsp;000‑odd triangles go one by one through the engine's depth-sorted translucent queue, and the batch breaks at nearly every triangle: about 600 extra draws and uploads a frame. Drawn opaque, the same triangles cost nothing extra, so the layers themselves are not the cost; their transparency is. The windows are not it. In Local this happens for about an hour at each dawn and dusk (the crossfade); with Time of day set to Dawn or Dusk, all the time. A fix needs a choice: a level-side one (opaque domes, with the crossfade baked into a few precomposed dome textures) or an engine one (draw a whole translucent mesh that sits behind everything as one batch, outside the sort), which needs Will's permission.
     - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
