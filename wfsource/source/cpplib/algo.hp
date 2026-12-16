@@ -25,6 +25,9 @@
 #ifndef _ALGO_HP
 #define _ALGO_HP
 
+#include <iterator>
+#include <type_traits>
+
 //==============================================================================
 
 template <class WFIterator, class Function>
@@ -42,7 +45,12 @@ Function for_each(WFIterator iter, Function f)
 
 //==============================================================================
 
-template <class T>
+// != for any type that has ==. Not for std::reverse_iterator, which has its own: libc++ (Android, iOS) compares two of
+// them when a std::vector grows, and this catch-all made that comparison ambiguous.
+template <class T> struct HasOwnNotEqual { static const bool value = false; };
+template <class I> struct HasOwnNotEqual< std::reverse_iterator<I> > { static const bool value = true; };
+
+template <class T, class = typename std::enable_if< !HasOwnNotEqual<T>::value >::type>
 bool operator!=(const T& a, const T& b)
 {
     return !(a == b);
