@@ -165,7 +165,69 @@ stateDiagram-v2
 ## Verification
 
 1. **Colour matte, unit.** The engine's material/GL tests build and pass, plus a new test that constructs a Color matte and reads back `Display`'s background colour (all three channels, 255 scale).
+
+    ```
+    $ scripts/in-linux-container.sh python3 -m pytest -q /src/tests/test_color_matte.py
+    5 passed in 0.70s
+    $ # the same tests with the six changed files put back to their HEAD^ versions
+    FAILED test_exporter_finds_color_mattes_only / test_exporter_refuses_a_second_color_matte /
+    test_matte_type_enum_matches_mesh_inc / test_display_scales_every_channel_by_255 /
+    test_level_load_applies_the_colour_on_gl_and_metal
+    5 failed in 0.79s
+    $ # clean build (build dir removed), WF_DESIGNER_CHEATS=ON, then:
+    $ cmake --build . --target wf_opaque_material_gl_test wf_prelit_material_flags_test wf_prelit_vertex_gl_test
+    $ xvfb-run -a ctest -R "opaque_material|prelit_material_flags|prelit_vertex_gl"
+    100% tests passed, 0 tests failed out of 3
+    $ cmp build-docker/wf-game/src/engine/wf_game build-docker/wf_game.after
+    clean build == after-capture engine
+    ```
+
+    The display's colour is read back in the pixels rather than by a C++ test: step 2 finds each level's exact colour, red channel included. An earlier GL run failed 2 of 3 on a build that mixed objects from before and after the patch (re‑copying the sources gave them older times than the objects); the clean build above is the record.
+
+    **PASS.**
+
 2. **Captures.** Desktop engine (`linux-test` container), each of the 20 levels with a Color matte, the same fixed time, one frame before and after: saved in this plan's bundle. Expected: only the cleared background differs.
+
+    ```
+    $ scripts/in-linux-container.sh python3 /src/docs/plans/2026-12-16-mesh-mattes/capture_backgrounds.py capture /build/wf_game.before /build/mattes/before1 --timeout 120   # and before2
+    $ … capture /build/wf_game.after /build/mattes/after --timeout 120
+    57 of 57 "ok" (19 levels × 3 runs)
+    $ … capture_backgrounds.py compare /build/mattes/before1 /build/mattes/after --md /build/mattes/compare.md
+    ```
+
+    | Level | Background Color | pixels changed | black → colour | other changes | colour on screen after |
+    |---|---|---:|---:|---:|---:|
+    | anamorphic_shards | #101828 | 224162 | 223878 | 284 | 97.2 % |
+    | bamboo_tipper_pond | #20342C | 2624 | 0 | 2624 | 0.0 % |
+    | baseline | #172028 | 28818 | 28818 | 0 | 12.5 % |
+    | corolla_gauge | #151E19 | 220432 | 145963 | 74469 | 63.5 % |
+    | dutch_cuckoo_village | #869D9D | 62 | 0 | 62 | 0.0 % |
+    | globe_sun_ring | #101828 | 200281 | 199983 | 298 | 86.8 % |
+    | hour_tree | #526E80 | 61 | 0 | 61 | 0.0 % |
+    | iceland_cuckoo_village | #9FB8C8 | 51 | 0 | 51 | 0.0 % |
+    | lantern_bridge | #A9C4D4 | 68 | 0 | 68 | 0.0 % |
+    | lava_lamp | #07050B | 466 | 0 | 466 | 0.0 % |
+    | lighthouse | #080F1C | 186721 | 185188 | 1533 | 80.4 % |
+    | metronome_forest | #15100D | 184897 | 184657 | 240 | 80.1 % |
+    | mexican_cuckoo_village | #C8D4E0 | 97191 | 97160 | 31 | 42.2 % |
+    | mirror_haze | #030507 | 195851 | 178054 | 17797 | 77.4 % |
+    | monastery_village | #9CC2EA | 228822 | 0 | 228822 | 0.0 % |
+    | moon_lantern | #080E1A | 207792 | 191716 | 16076 | 83.2 % |
+    | train_loops | #101828 | 192887 | 192649 | 238 | 83.6 % |
+    | triple_axis_tourbillon | #21180F | 203144 | 202960 | 184 | 88.1 % |
+    | yak_gait_study | #9CC2EA | 40320 | 40320 | 0 | 17.5 % |
+
+    [![Every level with a Color matte, before and after](2026-12-16-mesh-mattes/backgrounds-before-after.png)](2026-12-16-mesh-mattes/backgrounds-before-after.png)
+
+    19 levels, not 20: `cuckoo_village_assets` and `flag_spike` declare a Color matte but have no built level. Both engines are Release builds with `WF_DESIGNER_CHEATS=ON` (the GL `--capture-frame` is compiled only with it); "before" is the same tree with commit `2619ac04a` reversed. Frame 120, wall clock frozen at 12:00:00, 640×360.
+
+    - **Run‑to‑run noise.** The same engine twice (before1 against before2) changes 0 to 3919 pixels a level from animation, and 14 984 to 222 698 in Moon Lantern, Corolla Gauge and Cloudgate Gompa, whose scenes move continuously.
+    - **The colour shows where nothing covers the screen.** In 12 levels almost every changed pixel went from black to exactly the level's colour (the red channel included, which tests the /255 fix). Mexican Cuckoo Village's sky goes from black to pale blue‑grey; Yak Gait Study fills its empty bottom band.
+    - **7 levels show no change beyond noise** (Bamboo Tipper Pond, Dutch, Hour Tree, Iceland, Lantern Bridge, Lava Lamp, Cloudgate Gompa): their "before" frames hold no black pixel at all, so the scene covers the whole screen.
+    - **Other changes beyond noise** are translucent surfaces now seen over a colour instead of black: Mirror Haze's glass wall (17 702 pixels, median channel change 7); Moon Lantern and Corolla Gauge stay within their noise.
+
+    **PASS.**
+
 3. **Opacity does not churn.** A test object whose material opacity changes three times stays baked: the `static-churn` counter is 0 and `static-draws` is unchanged.
 4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, in Layer order, before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
