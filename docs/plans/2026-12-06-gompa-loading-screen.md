@@ -45,6 +45,13 @@ The first iOS CodeMagic build failed at CMake configuration because the runner's
 
 The host overlays and the Simulator target correction are committed and pushed as `c9c786c59`. Updated CodeMagic jobs are Mac `6b16c987b75ad411c31fabfa` and iOS `6b16c988cb1ed71b99d68375`; both were still waiting or queued before provisioning at the last check. CI packages a per-level Gompa artwork fixture and enables a bounded capture-only loading hold; normal launches do not incur that hold. The CI screenshots, overlay logs and first-frame traces must be inspected before claiming either platform passes.
 
+**Apple results, 2026‑12‑16: the loading picture shows on the Mac, the iPhone and the iPad.** Two causes had kept it off, neither in the overlay code:
+
+- **Mac: the picture list was never packed into the app.** CMake's Ninja and Makefile generators treat `*.manifest` as a Windows manifest and skip it, so `loading-ui: shown` said `art=no`. [`cmake/loading-assets.cmake`](../../cmake/loading-assets.cmake) marks the files so that every generator copies them; [`tests/test_apple_loading_assets.py`](../../tests/test_apple_loading_assets.py) fails without it. Build [56](https://codemagic.io/app/6aafa6886ab3f21cf431a6cb/build/6b227c7ef480bc923a7894f5) says `art=yes`, and [6b2281c9](https://codemagic.io/app/6aafa6886ab3f21cf431a6cb/build/6b2281c9f43b99ef37bf880a) passes every step ([screenshot](../diagnostics/apple-loading-2026-12-16/mac-loading-screen.png)).
+- **iOS: the app stopped at launch, before any picture.** Codemagic's image moved to Xcode 27.2, and UIKit stops an app built with the iOS 27 SDK whose app delegate owns the window. The window now belongs to a scene (see [the iOS plan](2026-04-21-ios-port-codemagic.md)). The step had hidden this since 2026‑12‑07: it returned at the first missing log line, before it saved the crash report.
+
+iOS build [6b228bdb](https://codemagic.io/app/6aafa6886ab3f21cf431a6cb/build/6b228bdbe67e14b052cf5059) (commit `5ffea4498`, 17.0&nbsp;min) is `IOS IPHONE: OK` and `IOS IPAD: OK`: `loading-ui: shown … art=yes`, then `presented`, then `removed` on both ([loading picture and game, iPhone then iPad](../diagnostics/apple-loading-2026-12-16/ios-loading-and-game.png)). All of this is on simulators and Codemagic's Mac; no real iPhone or iPad has run it.
+
 The previous `task build-clocks-apk` font failure came from `scripts/clock_dependencies.py` making an external font path relative to the repository root. Absolute external dependency paths are now retained, the dependency tests pass, and the bundle progressed past the prior failure. A separate missing Gradle lint dependency on the artwork-copy task was corrected; release packaging succeeded.
 
 **Implementation in progress · 2026-12-06**
