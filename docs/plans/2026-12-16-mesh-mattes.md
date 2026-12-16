@@ -4,7 +4,7 @@
 
 ## In short
 
-- **A new Matte Type, Mesh.** A matte actor that draws a mesh: a sky dome, a cloud layer, a distant mountain ring. Every Mesh matte is drawn **before the world, farthest first (Distance), never depth‑sorted and never written to depth**.
+- **A new Matte Type, Mesh.** A matte actor that draws a mesh: a sky dome, a cloud layer, a distant mountain ring. Every Mesh matte is drawn **behind the world, farthest first (Distance), never depth‑sorted and never written to depth**.
 - **It stays on the GPU.** A Mesh matte is drawn from the static‑mesh cache even when it is part‑transparent, with its **opacity applied at draw time**. Fading it costs nothing extra, and a fade no longer forces the cached copy to be rebuilt.
 - **The colour matte works.** Every level's `Background Color` has been ignored: the game never calls `SetBackgroundColor`, so every level clears to black. From now on each frame clears to the level's matte colour, on GL and on Metal.
 - **The backdrop material flag goes away.** `Material::BACKDROP` and `wf_backdrop` (commit `2e2678950`) are replaced by the matte class; the sky layers built by `sky_dome.build` become Mesh mattes.
@@ -71,15 +71,17 @@ Today's domes are the left picture: from B the sky is 21 m away and its painted
 ```mermaid
 flowchart TD
     A["Frame starts"] --> B["Clear to the level's matte colour<br/>(black when the level has no Color matte)"]
-    B --> C["Matte pass, once per camera<br/>every visible Mesh matte, farthest first"]
-    C --> D{"For each active room"}
+    B --> D{"For each active room"}
     D --> E["Room pass: opaque world<br/>static meshes and streamed faces"]
-    E --> F["Translucent queue for the room<br/>depth-sorted per face, as today"]
+    E --> C["Matte pass, first room only<br/>every visible Mesh matte, farthest first,<br/>only where the screen is still empty"]
+    C --> F["Translucent queue for the room<br/>depth-sorted per face, as today"]
     F --> D
     D --> G["Overlays, page flip"]
 ```
 
-The matte pass is its own `RenderBegin`/`RenderEnd`, ahead of the rooms in [`level.cc`](../../wfsource/source/game/level.cc). Inside it the compositor is in **matte mode**: see‑through triangles are drawn immediately instead of being queued for the sort, and depth writes are off, so everything in the rooms draws over the mattes whatever its distance. A Mesh matte is drawn whatever room the camera is in, so the sky no longer needs `Moves Between Rooms`.
+The matte pass runs inside the first room's `RenderBegin`/`RenderEnd`, after that room's solid faces and before its translucent ones, in [`level.cc`](../../wfsource/source/game/level.cc). The backend pins every matte pixel to the far end of the depth range and writes no depth, so the sky lands only where nothing solid was drawn, whatever its distance, and later rooms draw over it. The compositor is in **matte mode**: see‑through matte triangles are drawn immediately instead of being queued for the sort, and world faces already queued stay queued, so smoke and clouds go over the sky. A Mesh matte is drawn whatever room the camera is in, so the sky no longer needs `Moves Between Rooms`.
+
+**Changed 2026‑12‑16 after measuring.** The first version drew the mattes before the world with the depth test off, and Gompa at Dusk stayed at 21 fps on cast1. Drawn after the world it runs at 27 (verification 7).
 
 ### How a Mesh matte comes to be drawn
 
@@ -129,7 +131,7 @@ stateDiagram-v2
 - Opacity leaves the bake: it stops being part of `StaticMeshGroup`'s staleness test. The older GL vertex layout reads opacity from a constant attribute at draw time, as the compact layout already does.
 - In the world (outside the matte pass), part‑transparent runs are still streamed into the per‑face sort, exactly as today; only their opacity changes no longer churn the bake.
 - In the matte pass, part‑transparent runs are drawn from the cache: that is what removes the 1.93 MB a frame.
-- Metal has no static‑mesh cache. There Mesh mattes stream, but still skip the sort and are drawn first.
+- Metal has no static‑mesh cache. There Mesh mattes stream, but still skip the sort.
 
 ### The colour matte fix
 
@@ -278,6 +280,8 @@ stateDiagram-v2
 
     The block: a world face queued before the pass drains first; inside it two part‑transparent mattes (the farther first, its faces nearer than the second's) are drawn at once in submission order with the backend told; after it a world face at depth −500, farther than both, still draws after them. Distance order itself is the level's (`Level::AddMeshMatte`, farthest first, ties in level order; `tests/test_mesh_matte.py`). **PASS**.
 
+    **PASS.** The order changed later the same day (verification 7): the mattes now come after the solid world, and the test now checks that a queued world face waits until after them and lands over the sky. `test_mattes_land_only_where_nothing_solid_was_drawn` checks that both backends pin the pass to the far depth.
+
 5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
 
     ```
@@ -325,6 +329,21 @@ stateDiagram-v2
 
     **PASS on the criterion:** Dusk uploads are within 1 % of Day's. **The frame rate did not follow:** Dusk's median is 20.97 fps against the 27.65 bound, with the same CPU time as the bound. So the difference is most likely GPU work in the two part‑transparent layers; GPU time itself was not measured. **Why they cost that much is open.** One idea, **not tested**: the matte pass draws all the layers over the whole screen before the world, including where the mountain and houses then cover them. Day counts against part of it: its one opaque layer is drawn first too, and Day did not slow down (29.41 fps, 29.18 before). The blending itself, on the sky that stays visible, may be the cost instead.
 
+    **Then the sky was drawn after the solid world**, only where nothing covers it:
+
+    ```
+    Dusk J-87ef4aa63cc6 installed f7be7e52ce2b  fps 25.32 27.18 27.39
+    ```
+
+    | Gompa on cast1, Dusk | fps, each launch | Median | p95 ms, each launch | CPU ms a frame |
+    |---|---|---:|---|---:|
+    | Sky drawn first | 21.74, 19.99, 20.97 | 20.97 | 67, 50, 50 | 28.0–29.4 |
+    | **Sky drawn after the world** | 25.32, 27.18, 27.39 | **27.18** | 67, 67, 67 | 27.8–28.3 |
+
+    The same CPU work and uploads, and 6 fps more, close to the 27.65 bound: most of the gap was sky that the world then covered. The 95th‑percentile frame did not improve. Day was not measured again with this order.
+
+    It looks the same. On the desktop at 12:00, 18:00 and 00:00, Iceland, Lantern Bridge and Dutch differ from the earlier order by at most 72 of 230,400 pixels; two runs of one engine differ by at most 75. In Baseline, more pixels differ than between repeats, 83 to 249 of them by more than 2 steps. Gompa's camera moves between runs, so its frames were compared by eye.
+
     The probe is the Clocks app `d5eac20ea` with this branch's engine library and a one‑level pack of Gompa, its Time of day default set to Dusk or Day. `wf.log` on the device keeps every earlier session, so the figures above read only the last session of each run's log.
 
     Building the probe found two faults of step 3, both fixed: the engine did not compile for Android (`257ba0f8a`), and the four rebuilt sky levels had lost the screensaver rotation timer (`9e7e94365`).
@@ -333,6 +352,9 @@ stateDiagram-v2
     ```
     J-73e746afbe24 install: installed_sha256 8234a77650df6616c1bced53c4dfcb79be088cf75069df8b0f10f911a2d46c7b
     J-e073e04ab5f4 setting: value iceland_cuckoo_village, previous_value iceland_cuckoo_village
+    after the second Dusk run:
+    J-30fe43ed7289 install: installed_sha256 8234a77650df6616c1bced53c4dfcb79be088cf75069df8b0f10f911a2d46c7b
+    J-bf579a412cac setting: value iceland_cuckoo_village, previous_value iceland_cuckoo_village
     ```
 
     **PASS.**
@@ -369,18 +391,18 @@ stateDiagram-v2
 
 ### Checklist
 
-- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts.
-- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
-- [ ] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one.
-- [ ] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed.
-- [ ] **Real target.** The change ran where it ships (device, browser, deployed host), not only in a simulation. Record the job or run IDs.
-- [ ] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths.
-- [ ] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back.
-- [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers.
-- [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
-- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
-- [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
+- [x] **Steps recorded.** Verifications 1–9 above.
+- [x] **Tests.** pytest in the `linux-test` container, the 14 test files for Baseline, mattes, translucency and settings: 237 passed, 42 failed, 3 skipped, the same 42 by name as before the last change. `test_rotation_timer.py`'s new test passes. The whole suite cannot be collected in this sparse checkout (46 files need missing levels) and was not run.
+- [x] **Regression guard.** The far‑depth test above; a committed clock without the rotation timer now fails `test_rotation_timer.py`. The Android compile break has no test: only an Android build shows it.
+- [x] **Baseline failures.** 41 of the 42 need levels or files left out of this checkout; `test_no_settings_holder_declares_an_on_off_setting_as_off_on_radio_buttons` fails on `balconysettings.oas`, which this plan did not touch.
+- [x] **Generated files fresh.** `.oad` files and headers rebuilt in steps 3 and 8, the four sky levels and Baseline too. One drift left: Matte Type's help text in `mesh.inc` still says "before the world". Correcting it rebuilds every actor type's `.oad`, so it waits for the next `mesh.inc` change.
+- [x] **Real target.** cast1: J‑4a5f90c707fa, J‑bee812a839d0, J‑87ef4aa63cc6.
+- [x] **Before and after evidence.** In this plan's bundle: the background captures, the sky pairs and the Baseline sheet.
+- [x] **Shared state restored.** Verification 8.
+- [x] **Docs.** Step 7, and the new draw order in the level‑building guide, the actor types, the two HOWTOs, and Baseline's README and scene contract.
+- [x] **TODO.** Moved to Done; compiling the Metal side is its own item.
+- [x] **Commits.** `2619ac04a`, `3e70d2b52`, `e124f16f8`, `257ba0f8a`, `9e7e94365`, `c77d4295e`, `52a68bf5a` and the one that carries this line, on `2026-new-level`.
+- [x] **Cleanup.** Probe APKs, test packs and scratch captures deleted. The worktree stays for Gompa layout 3.
 
 **Not verified:** Metal (iOS): the changes were written and read through, but **not compiled** and not run. The settings form for Baseline on a TV or phone. GPU time on cast1.
 

@@ -157,9 +157,10 @@ public:
 
     // Explicit opt-in material opacity. Legacy materials remain opaque.
     virtual void SetOpacity(float /*opacity*/) {}
-    // The matte pass (Level::RenderMeshMattes): while on, nothing is depth tested
-    // or written, and translucent faces and static runs are drawn at once, in
-    // submission order, instead of joining the sorted translucent queue.
+    // The matte pass (Level::RenderMeshMattes): while on, faces land only where
+    // nothing solid was drawn, whatever their distance, and write no depth.
+    // Translucent faces and static runs are drawn at once, in submission order;
+    // faces already in the sorted translucent queue stay there, to go over them.
     virtual void SetMattePass(bool /*on*/) {}
     virtual bool MattePass() const { return false; }
     // The colour a frame clears to (the level's Color matte, 0..1). GL clears through

@@ -291,7 +291,7 @@ Sections sorted alphabetically by class name.
 
 **Source:** `matte.oas`
 **Includes:** `actor.inc` (default model=none)
-**Purpose.** The level's background. `Matte Type` picks the kind: **Color** (the colour every frame clears to; at most one per level), **Mesh** (a mesh such as a sky dome, drawn round the camera before the world) or **Image** (a scrolling tile map). See [Backgrounds](level-building.md#backgrounds--the-matte).
+**Purpose.** The level's background. `Matte Type` picks the kind: **Color** (the colour every frame clears to; at most one per level), **Mesh** (a mesh such as a sky dome, drawn round the camera, behind the world) or **Image** (a scrolling tile map). See [Backgrounds](level-building.md#backgrounds--the-matte).
 
 **Key OAD fields:** Inherited from `mesh.inc`: `Background Color` for Color; `Mesh Name` and `Distance` (farthest draws first) for Mesh; the tile and map fields for Image. `Visibility Mailbox` shows and hides a Mesh matte.
 

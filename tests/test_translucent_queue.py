@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_cross_actor_sort_state_and_frame_lifetime(tmp_path):
-    """Also: the matte pass draws Mesh mattes at once, in order, before the world."""
+    """Also: the matte pass draws Mesh mattes at once, in order; queued world faces wait until after it."""
     # Small platform/allocator adapters let us compile the production compositor
     # without a window. Backend records verify submitted geometry and state.
     files = {
@@ -125,23 +125,24 @@ int main() {
  for(int i=0;i<40;++i) assert(backend.draws[drawStart+i].dark==(i%2?0x550000u:0x330000u));
  assert(testMemory.allocated==0);
  auto at=[&](float z,float x,float o){ v.z=z; v.x=x; r.SetOpacity(o); submit(); };
- // The matte pass (Mesh mattes, Level::RenderMeshMattes): a translucent face queued before it drains first; inside
- // it, part-transparent matte faces are drawn at once, in submission order, with the backend told (no depth test or
- // writes there); after it, a world face farther away than every matte still draws after them.
+ // The matte pass (Mesh mattes, Level::RenderMeshMattes): a translucent face queued before it stays queued, so
+ // it lands over the sky; inside the pass, part-transparent matte faces are drawn at once, in submission order, with
+ // the backend told; after it, the queued faces draw by depth, even one farther away than every matte.
  const size_t matteStart=backend.draws.size();
  at(-4,4,.5f);                                    // a world face queued before the pass
  r.SetMattePass(true);
- assert(r.MattePass() && backend.matte && backend.draws.size()==matteStart+1 && backend.draws[matteStart].x==4);
+ assert(r.MattePass() && backend.matte && backend.draws.size()==matteStart);
  for(int i=0;i<3;++i) at(-80.f+i*5,30,.6f);       // the farther matte, faces nearer one by one
  for(int i=0;i<3;++i) at(-95.f+i*5,40,.8f);       // the nearer matte, faces farther than the first's
- assert(backend.draws.size()==matteStart+7);             // drawn at once, not queued
- for(int i=0;i<3;++i) assert(backend.draws[matteStart+1+i].x==30 && backend.draws[matteStart+1+i].opacity==.6f && backend.draws[matteStart+1+i].matte);
- for(int i=0;i<3;++i) assert(backend.draws[matteStart+4+i].x==40 && backend.draws[matteStart+4+i].opacity==.8f);
+ assert(backend.draws.size()==matteStart+6);             // drawn at once, not queued
+ for(int i=0;i<3;++i) assert(backend.draws[matteStart+i].x==30 && backend.draws[matteStart+i].opacity==.6f && backend.draws[matteStart+i].matte);
+ for(int i=0;i<3;++i) assert(backend.draws[matteStart+3+i].x==40 && backend.draws[matteStart+3+i].opacity==.8f);
  r.SetMattePass(false);
  assert(!r.MattePass() && !backend.matte);
  at(-500,5,.3f);                                  // world, farther than every matte
  r.EndFrame();
- assert(backend.draws.size()==matteStart+8 && backend.draws.back().x==5 && !backend.draws.back().matte);
+ assert(backend.draws.size()==matteStart+8 && backend.draws[matteStart+6].x==5 && !backend.draws[matteStart+6].matte);
+ assert(backend.draws.back().x==4 && !backend.draws.back().matte);
  assert(testMemory.allocated==0);
 }
 '''

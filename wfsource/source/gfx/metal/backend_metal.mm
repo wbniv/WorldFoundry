@@ -63,9 +63,14 @@
 // settings at 0, the default) this does nothing and the full-target viewport
 // set just before it stands. Metal's origin is top-left, GL's bottom-left; the
 // rectangle is full height and centred, so the numbers are the same.
+// It also remembers the frame's viewport, for the matte pass to change its depth range.
+static MTLViewport sFrameViewport;
 static void
 ApplyAuthoredViewport(id<MTLRenderCommandEncoder> enc, NSUInteger width, NSUInteger height)
 {
+    sFrameViewport.originX = 0.0; sFrameViewport.originY = 0.0;
+    sFrameViewport.width = (double)width; sFrameViewport.height = (double)height;
+    sFrameViewport.znear = 0.0; sFrameViewport.zfar = 1.0;
     const wfview::View view = wfview::current((int)width, (int)height);
     if (!view.pillarbox || !enc) return;
     MTLViewport vp;
@@ -73,6 +78,7 @@ ApplyAuthoredViewport(id<MTLRenderCommandEncoder> enc, NSUInteger width, NSUInte
     vp.width   = (double)view.width; vp.height = (double)view.height;
     vp.znear   = 0.0; vp.zfar = 1.0;
     [enc setViewport:vp];
+    sFrameViewport = vp;
     MTLScissorRect r;
     r.x = (NSUInteger)view.x; r.y = 0;
     r.width = (NSUInteger)view.width; r.height = (NSUInteger)view.height;
@@ -486,13 +492,17 @@ public:
     {
         sClearColor = MTLClearColorMake(r, g, b, 1.0);
     }
-    // The matte pass (Level::RenderMeshMattes): no depth test, no depth writes,
-    // through the overlay's depth state, until it ends.
+    // The matte pass (Level::RenderMeshMattes): every pixel sits at the far end of the
+    // depth range and passes only where nothing solid was drawn; no depth writes.
     void SetMattePass(bool on) override
     {
         if (_mattePass == on) return;
         Flush();
         _mattePass = on;
+        if (!_encoder) return;
+        MTLViewport vp = sFrameViewport;
+        if (on) vp.znear = 1.0;
+        [_encoder setViewport:vp];
     }
     bool MattePass() const override { return _mattePass; }
     void SetOpacity(float opacity) override
@@ -764,6 +774,7 @@ private:
     MTLVertexDescriptor* _vertexDescriptor = nil;
     id<MTLDepthStencilState> _blendDepth = nil;
     id<MTLDepthStencilState> _overlayDepth = nil;
+    id<MTLDepthStencilState> _matteDepth = nil;
     bool _overlay = false;
     bool _mattePass = false;
     bool _bitmapPass=false, _bitmapImage=false;
@@ -933,6 +944,8 @@ private:
         _depthState = [_device newDepthStencilStateWithDescriptor:dsd];
         dsd.depthWriteEnabled = NO;
         _blendDepth = [_device newDepthStencilStateWithDescriptor:dsd];
+        dsd.depthCompareFunction = MTLCompareFunctionLessEqual;
+        _matteDepth = [_device newDepthStencilStateWithDescriptor:dsd];
         dsd.depthCompareFunction = MTLCompareFunctionAlways;
         _overlayDepth = [_device newDepthStencilStateWithDescriptor:dsd];
 
@@ -1116,7 +1129,7 @@ private:
                                               : (styled ? _indexedStylePipeline : _indexedPipeline))];
         }
         if (_depthState)
-            [_encoder setDepthStencilState:((_overlay || _mattePass) ? _overlayDepth : (_bitmapPass||_opacity < 1.0f ? _blendDepth : _depthState))];
+            [_encoder setDepthStencilState:(_overlay ? _overlayDepth : _mattePass ? _matteDepth : (_bitmapPass||_opacity < 1.0f ? _blendDepth : _depthState))];
         // One batch = one texture (DrawTriangle flushes on a texture change),
         // so a single bind per flush is correct.
         // Always bind something at texture(0) — see _whiteTexture in LazyInit.
