@@ -1,0 +1,183 @@
+# Mesh mattes: sky domes become the engine's background, and the colour matte works
+
+**Status:** proposal for Will's review, 2026‑12‑16. · **Asked:** "fold" (Will, 2026‑12‑16: fold the backdrop material flag into the matte class). · **Follows:** [Gompa layout 3, step 7](2026-12-15-gompa-village-climb.md) (the dusk measurements) · **Engine:** yes; Will's permission is this request.
+
+## In short
+
+- **A new Matte Type, Mesh.** A matte actor that draws a mesh: a sky dome, a cloud layer, a distant mountain ring. Every Mesh matte is drawn **before the world, in its Layer order, never depth‑sorted and never written to depth**.
+- **It stays on the GPU.** A Mesh matte is drawn from the static‑mesh cache even when it is part‑transparent, with its **opacity applied at draw time**. Fading it costs nothing extra, and a fade no longer forces the cached copy to be rebuilt.
+- **The colour matte works.** Every level's `Background Color` has been ignored: the game never calls `SetBackgroundColor`, so every level clears to black. From now on each frame clears to the level's matte colour, on GL and on Metal.
+- **The backdrop material flag goes away.** `Material::BACKDROP` and `wf_backdrop` (commit `2e2678950`) are replaced by the matte class; the sky layers built by `sky_dome.build` become Mesh mattes.
+- **Expected on cast1:** Gompa at dusk from 20 to about 27 fps. That is the measured upper bound: the same domes drawn solid ran at 27.65 fps, with Day at 29.18.
+
+[![One Gompa frame at dusk, drawn in order: today and after](2026-12-16-mesh-mattes/frame-layers.png)](2026-12-16-mesh-mattes/frame-layers.html)
+
+## Why
+
+Gompa at dusk runs at 11 fps on cast1 against 29 for Day. Step 7 of the [Gompa plan](2026-12-15-gompa-village-climb.md) found the cause: the part‑transparent day and warm sky domes. Two measured steps since:
+
+| cast1, 08:07, Dusk | fps on screen | render p50 | draws | sent to the GPU a frame |
+|---|---:|---:|---:|---:|
+| before (J‑caccd70340f0) | 11.15 | 77.1 ms | 810 | 1.93 MB |
+| backdrop flag, `2e2678950` (J‑a662ed2dcd23, 3 launches) | 19.99 | 38.7–41.7 ms | 253–302 | 1.93 MB |
+| the same domes drawn solid (J‑44b8be1f77d1, 3 launches) | 27.65 | 23.3–26.9 ms | 258–307 | 0.59 MB |
+| Day (J‑da2c486bde21) | 29.18 | 22.4 ms | 273 | 0.58 MB |
+
+The flag fixed the draw count. What remains is **streaming**: part‑transparent triangles never go into the static‑mesh cache, so the domes' vertices are sent every frame. The blending itself costs little (the solid row).
+
+Will asked how to keep them on the GPU generically, then how the backdrop flag relates to the engine's `matte` class. The answer: "drawn behind everything, never sorted against the world" is a property of the whole object, which is the matte's definition, so the flag belongs in the class.
+
+## What is there today
+
+| | Where | State |
+|---|---|---|
+| `matte` class | [`matte.oas`](../../wfsource/source/oas/matte.oas), [`matte.cc`](../../wfsource/source/game/matte.cc) | Default Model Type **None**, so a matte actor draws nothing. 20 levels declare one. |
+| Matte Type **Color** | [`mesh.inc`](../../wfsource/source/oas/mesh.inc) `Background Color` | **Ignored.** Nothing in the game calls `Display::SetBackgroundColor`; GL clears to its default black and Metal clears to a fixed `MTLClearColorMake(0, 0, 0, 1)`. Also `display.hpi` divides red by 256 and green and blue by 255. |
+| Matte Type **Image** | [`rendmatt.cc`](../../wfsource/source/gfx/rendmatt.cc) `ScrollingMatte` | A PlayStation‑era scroller of 16‑pixel tiles, offset by the camera's turn and tilt. No level uses it; whether it still draws on today's renderers is unchecked. Out of scope. |
+| `Material::BACKDROP` | [`backend_factory.cc`](../../wfsource/source/gfx/glpipeline/backend_factory.cc) | Added in `2e2678950`: draws a material's see‑through faces first, in submission order. Nothing checks that the material really is behind everything. |
+| Static‑mesh cache | [`static_mesh.cc`](../../wfsource/source/gfx/glpipeline/static_mesh.cc) | Bakes opaque runs only. A material's opacity is part of the bake: a change re‑bakes, and a second change demotes the object to streaming for good (`STATIC_CHURN`). GL's compact layout already takes opacity as a per‑draw constant (`glVertexAttrib1f(4, _batchOpacity)`); the older layout stores it in every vertex. Metal has no static meshes and streams everything. |
+
+Sky domes are built by [`sky_dome.build`](../../wflevels/clock_common/sky_dome.py) in four levels: Cloudgate Gompa (`monastery_village`), Iceland, Dutch and Lantern Bridge cuckoo villages. Advent 24 Buildings uses only its helpers, for one opaque dome; it is unaffected.
+
+## Design
+
+### The matte in Blender
+
+[![A matte actor in Blender: Color, Mesh and Image](2026-12-16-mesh-mattes/matte-property-sheet.png)](2026-12-16-mesh-mattes/matte-property-sheet.html)
+
+- `Matte Type` gains a fourth value, **Mesh**: `None|Color|Image|Mesh`.
+- A Mesh matte uses the existing `Mesh Name` field (its show condition widened to Model Type Matte) and a new **Layer** (an integer: lower draws first; equal Layers keep level order).
+- Visibility and opacity keep using the mailboxes every actor has: `Visibility Mailbox` and `EMAILBOX_MATERIAL_OPACITY` (3051), which the sky scripts already write.
+- **Follow Camera** is decision D2 below, not part of the default build.
+
+### Drawing order
+
+```mermaid
+flowchart TD
+    A["Frame starts"] --> B["Clear to the level's matte colour<br/>(black when the level has no Color matte)"]
+    B --> C["Matte pass, once per camera<br/>every visible Mesh matte, by Layer"]
+    C --> D{"For each active room"}
+    D --> E["Room pass: opaque world<br/>static meshes and streamed faces"]
+    E --> F["Translucent queue for the room<br/>depth-sorted per face, as today"]
+    F --> D
+    D --> G["Overlays, page flip"]
+```
+
+The matte pass is its own `RenderBegin`/`RenderEnd`, ahead of the rooms in [`level.cc`](../../wfsource/source/game/level.cc). Inside it the compositor is in **matte mode**: see‑through triangles are drawn immediately instead of being queued for the sort, and depth writes are off, so everything in the rooms draws over the mattes whatever its distance. A Mesh matte is drawn whatever room the camera is in, so the sky no longer needs `Moves Between Rooms`.
+
+### How a Mesh matte comes to be drawn
+
+```mermaid
+sequenceDiagram
+    participant L as Level load
+    participant M as Matte actor
+    participant R as RenderActorMatteMesh
+    participant F as Each frame
+    participant B as Backend (GL / Metal)
+    L->>M: construct (Matte Type)
+    alt Color
+        M->>B: Display::SetBackgroundColor(Background Color)
+    else Mesh
+        M->>R: load the mesh named in Mesh Name
+        M->>L: register in the level's matte list, by Layer
+    end
+    F->>B: clear to the background colour
+    F->>B: SetMattePass(true)
+    loop every registered matte that is visible
+        F->>R: Render: static mesh when it can, else stream
+        R->>B: SetOpacity(mailbox opacity), DrawStaticTriangles
+    end
+    F->>B: SetMattePass(false)
+    F->>B: room passes as today
+```
+
+A matte registers itself when it is constructed; the engine never scans for actor types at runtime. The exporter checks the rules when the level is built and fails the build otherwise: **at most one Color matte per level**, and a Mesh matte must name a mesh.
+
+### Opacity at draw time (generic, every object)
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Today" as T {
+        [*] --> Baked
+        Baked --> Rebaked: opacity changes
+        Rebaked --> Streaming: opacity changes again
+        Streaming --> Streaming: for good (STATIC_CHURN)
+    }
+    state "After" as A {
+        [*] --> Baked2
+        Baked2 --> Baked2: opacity changes (draw-time constant)
+    }
+```
+
+- Opacity leaves the bake: it stops being part of `StaticMeshGroup`'s staleness test. The older GL vertex layout reads opacity from a constant attribute at draw time, as the compact layout already does.
+- In the world (outside the matte pass), part‑transparent runs are still streamed into the per‑face sort, exactly as today; only their opacity changes no longer churn the bake.
+- In the matte pass, part‑transparent runs are drawn from the cache: that is what removes the 1.93 MB a frame.
+- Metal has no static‑mesh cache. There Mesh mattes stream, but still skip the sort and are drawn first.
+
+### The colour matte fix
+
+[![What each level clears to, today and after](2026-12-16-mesh-mattes/background-colours.png)](2026-12-16-mesh-mattes/background-colours.html)
+
+- `Matte` applies its `Background Color` through `Display::SetBackgroundColor` when it is constructed (Color type only, whatever its Model Type, since the levels leave Model Type at None).
+- `display.hpi` divides all three channels by 255.
+- Metal's three render passes take their `clearColor` from the display's background colour instead of fixed black.
+- A level with no Color matte keeps clearing to black.
+- **Visible change:** the colour shows wherever nothing else covers the screen. For the four sky‑dome levels it sits behind the dome; for the dark clocks (Lava Lamp, Mirror Haze, Moon Lantern) it is near black. The verification captures each of the 20 levels before and after.
+
+### The sky levels move over
+
+- `sky_dome.build` makes each layer (Night, Day, Warm) a `matte` actor with Matte Type Mesh and Layers 1, 2, 3, instead of a `platform`. `backdrop=` and `wf_backdrop` go away, and so do `Material::BACKDROP` and the compositor's backdrop ordering. The queue test's backdrop case becomes a matte‑pass test.
+- The four levels are rebuilt. Their scripts already address the sky actors by object number for visibility and opacity, and the numbers come from object order, so they must not move: the build compares the level's object list before and after.
+
+## Decisions for Will
+
+- **D1. Clear colour for all 20 levels.** Proposal: yes, honour what each level declares, and accept the visible change; before‑and‑after captures of each are part of verification. Alternative: honour it only in the sky levels.
+- **D2. Follow Camera.** A Mesh matte centred on the camera each frame, so it acts as an infinitely distant sky that never clips and can be small. Proposal: build the field but leave it off for the four skies, so their look does not change now; turn it on per level later.
+- **D3. Image matte.** Proposal: leave it as it is (unused, unchecked); a separate item if a level ever wants it.
+
+## Steps
+
+1. Colour matte: `Matte` applies `Background Color`; the 255 fix; Metal clear colour; the exporter refuses a second Color matte. Captures of all 20 levels before and after, on desktop.
+2. Opacity at draw time: out of the bake's staleness test; the older GL layout reads it as a constant attribute. Test: an object faded twice stays baked.
+3. Matte Type Mesh: `mesh.inc` (`Mesh`, `Layer`, the widened `Mesh Name` condition), `oas` rebuild, `RenderActorMatteMesh`, matte registration, the matte pass in `level.cc`, the compositor's matte mode (GL and Metal), part‑transparent static runs drawn in that mode.
+4. Remove `Material::BACKDROP`, `wf_backdrop`, `backdrop=`; convert `tests/test_translucent_queue.py`'s backdrop case to a matte‑pass case.
+5. `sky_dome.build` makes Mesh mattes; rebuild Gompa, Iceland, Dutch and Lantern Bridge; object numbers unchanged.
+6. Measure Gompa on cast1 at Dusk and Day, three launches each; check the other three sky levels on desktop.
+7. Docs: `docs/level-building.md` (mattes), the measuring HOWTO if a command changes, this plan's record.
+
+## Verification
+
+1. **Colour matte, unit.** The engine's material/GL tests build and pass, plus a new test that constructs a Color matte and reads back `Display`'s background colour (all three channels, 255 scale).
+2. **Captures.** Desktop engine (`linux-test` container), each of the 20 levels with a Color matte, the same fixed time, one frame before and after: saved in this plan's bundle. Expected: only the cleared background differs.
+3. **Opacity does not churn.** A test object whose material opacity changes three times stays baked: the `static-churn` counter is 0 and `static-draws` is unchanged.
+4. **Matte pass ordering.** `tests/test_translucent_queue.py` (or its successor): two nested part‑transparent Mesh mattes are drawn first, in Layer order, before any world triangle, and a world triangle at a greater depth still draws over them. Fails with the matte pass taken out.
+5. **Exporter rules.** Building a level with two Color mattes fails with a message naming both; a Mesh matte with no mesh fails.
+6. **Sky levels unchanged in look.** Gompa, Iceland, Dutch and Lantern Bridge on desktop at 08:07 Dusk and 12:00 Day: frames before and after compared, differing at most by the clear colour hidden behind the dome; object numbers of every actor unchanged.
+7. **cast1.** Gompa probe at Dusk and Day, three launches each (`task chromecast:profile`, `WF_CC_RUNS=3`), installed hash checked: Dusk upload bytes within 10 % of Day's, Dusk fps reported against the 27.65 bound.
+8. **Shipped app restored.** cast1 back on the Clocks APK (installed hash `8234a776…`) and its saved clock read back.
+
+### Checklist
+
+- [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
+- [ ] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts.
+- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
+- [ ] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one.
+- [ ] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed.
+- [ ] **Real target.** The change ran where it ships (device, browser, deployed host), not only in a simulation. Record the job or run IDs.
+- [ ] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths.
+- [ ] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back.
+- [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers.
+- [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
+- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
+- [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
+
+**Not verified:** iOS (Metal) on a device: the Metal changes are compiled and reviewed but not run, since no iOS build is in this campaign.
+
+## Mockups
+
+Built by [`make_mockups.py`](2026-12-16-mesh-mattes/make_mockups.py), which reads the level colours from each `generate.py`.
+
+- [frame-layers.html](2026-12-16-mesh-mattes/frame-layers.html): one Gompa frame, today and after.
+- [matte-property-sheet.html](2026-12-16-mesh-mattes/matte-property-sheet.html): the matte in Blender, Color, Mesh and Image.
+- [background-colours.html](2026-12-16-mesh-mattes/background-colours.html): what each of the 20 levels clears to, today and after.
