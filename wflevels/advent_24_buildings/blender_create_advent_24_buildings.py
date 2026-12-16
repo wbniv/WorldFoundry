@@ -201,8 +201,11 @@ class Geo:
             # under the eaves: without it a level eye looked through the hollow roof at the sky
             self.face([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], rgb, outward=(0, 0, -1))
 
-    def cone(self, cx, cy, z0, r, h, rgb, n=8, **kw):
+    def cone(self, cx, cy, z0, r, h, rgb, n=8, omit=(), **kw):
+        """omit: the sides to leave out, counted from +x by way of +y (the back)."""
         for i in range(n):
+            if i in omit:
+                continue
             a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
             p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0), z0)
             p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1), z0)
@@ -478,7 +481,7 @@ for n in range(1, 25):
                     (wood_sides if side_key == 'wood_sides' else plaster_sides).append(side)
             else:
                 if n == 17 and key == 'glass' and full_art:
-                    copper_faces.append((shift(pts), fronts.copper_uv(len(copper_faces), pts, w, d), outward, shade(colour, normal_of(pts) if sum(a * b for a, b in zip(normal_of(pts), outward)) > 0 else tuple(-c for c in normal_of(pts)), False)))
+                    copper_faces.append((shift(pts), fronts.copper_uv(len(copper_faces), pts), outward, shade(colour, normal_of(pts) if sum(a * b for a, b in zip(normal_of(pts), outward)) > 0 else tuple(-c for c in normal_of(pts)), False)))
                 else:
                     g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
@@ -683,7 +686,7 @@ for n in range(1, 25):
         art_mesh(f'Planks{n:02}', [([(x + a, y + b, z + c) for a, b, c in pts], uvs, outward) for s_ in (-1, 1) for pts, uvs, outward in sides.planks(n, soft, fit.wall_h, s_)],
                  art_mats['Unlit'], L.VIS_LOOK0 + L.LOOKS.index('wood_sides'))
     if copper_faces and n == 17:
-        metal = copper.painting([c for *_, c in copper_faces], w, d)
+        metal = copper.painting([c for *_, c in copper_faces], [pts for pts, key, _ in fit.solid if key == 'glass'])
         image = bpy.data.images.new('copper', width=fronts.COPPER_PX, height=fronts.COPPER_PX)
         image.pixels.foreach_set(np.dstack([metal, np.ones(metal.shape[:2])])[::-1].astype(np.float32).ravel())
         art_mesh('CopperRoof', [f[:3] for f in copper_faces], prelit(image, 'copper'), 1)
@@ -913,7 +916,7 @@ for tree_ in candles.forest():
     bx_, by_, bz_ = tree_['base']
     green_ = hexrgb(('#2d5a42', '#356349', '#2a5240')[tree_['index'] % 3])
     for dz_, r_, h_ in tree_['tiers']:
-        forest_geo.cone(bx_, by_, bz_ + dz_, r_, h_, green_, n=6, snowy=False)
+        forest_geo.cone(bx_, by_, bz_ + dz_, r_, h_, green_, n=6, omit=candles.FOREST_HIDDEN, snowy=False)
 platform('Forest', forest_geo, vis=L.VIS_FOREST)
 STICK, FLAME = hexrgb('#efe6cf'), hexrgb('#ffd36b')
 FOREST_FLAME = hexrgb('#c98a34')     # Will, 2026-12-04: the forest's flames were "a bit too bright" (there are 560 of them): a deeper amber than a real candle's

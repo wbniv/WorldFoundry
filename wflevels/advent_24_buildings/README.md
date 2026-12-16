@@ -13,7 +13,10 @@ There are two levels, both made by one generator: `advent_24_buildings` is the a
 | `forth.py` | Generates the zForth director (`--mode` app or dream) that mirrors `timeline.py` |
 | `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev`, the `.blend` and `actor-map.json` |
 | `night_sky.py` | The places and shapes of the stars, the moon and its halo, without Blender, so the tests can check them against the camera |
+| `copper.py` | Day 17’s roof: the seams and weathering of its copper, painted into one texture |
+| `lit_glass.py` | Which pixels of a painted front are lit windows |
 | `smoke.py` | The chimney smoke: its puffs' path, size and opacity (the reference for the director's words) and their shared mesh |
+| `../../scripts/advent-star-chart.py` | Draws the twinkle of a high and a low star, before and now |
 | `build.sh` | Blender, then `build_level_binary.sh`. Writes `wflevels/advent_24_buildings{,-standalone}.iff` |
 | `device_test_apk.sh` | Builds a throwaway device APK: the lava lamp spike APK with this level as `cd.iff`, its package renamed to `org.worldfoundry.adventspk` |
 | `../../tests/verify_advent_24_buildings_forth.py` | Runs both directors in the real zForth VM and compares them with `timeline.py` frame by frame |
@@ -39,4 +42,7 @@ scripts/in-linux-container.sh bash -c 'cd /src && timeout 1400 xvfb-run -a -s "-
 - **The houses are not square boxes.** `fronts.Soft` gives each one its bevelled corners, its walls that lean in by at most 1 % and its ridge sag, seeded by door, within the limits at the top of [`fronts.py`](fronts.py). The body, the painting, the frames and the side walls all take their outline from it, so change it there and nowhere else.
 - **Side walls** ([`sides.py`](sides.py)) reuse the front's own painting, unlit and lit, and belong to Building detail. `sides.shown` says which sides the orbit passes; only those get frames.
 - **Frame colours** are `FRAMES` in the generator, sampled from each house's own painted windows; `fronts.NO_FRAME` names the painted glass that gets no frame (doorways and a lamp).
-- **Triangles.** At most 38 000, asserted by the generator: a level of 41 200 ran on Android and one of 43 700 ran out of memory.
+- **Triangles.** At most 38 000, asserted by the generator: a level of 41 200 ran on Android and one of 43 700 ran out of memory. The level is at 37 928 since 2026‑12‑17, so an addition has to take something away.
+- **Brown side walls.** A timber house’s sides take their own front’s boards (`sides.PLANKS`) or, when the front shows none, the wood texture dyed in its beams’ colour (`sides.TINTS`).
+- **A door hangs on its painted ring.** `test_advent_house_fixes.py` finds the ring in the art itself and allows 0.1 m.
+- **A new shared texture** needs its name in both `textile.flags` for mipmaps. A name there that no mesh uses stops the packer, and `build_level_binary.sh` sends its message to `/dev/null`.

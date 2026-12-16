@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/62660b63a) | Advent stars: 30 fps on cast1 with 240 large stars, and with snow and the moving camera |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/6d502ebb2) | Advent 24 Buildings: each star twinkles on its own, five star settings, real smoke |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/dd704cfc5) | Advent night sky: 30 fps on cast1 with every sky feature on or off |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/04d119d71) | Advent 24 Buildings: a night sky that can be seen, with a proven moon phase |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+62660b63a	author	Will Norris
+62660b63a	added	18
+62660b63a	deleted	4
+62660b63a	files	1
+62660b63a	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 6d502ebb2	author	Will Norris
 6d502ebb2	added	71
 6d502ebb2	deleted	0

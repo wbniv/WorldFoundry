@@ -106,11 +106,51 @@ Will, 2026‑12‑16: "split the stars into more groups so they flicker more ind
 |---|---|---|---|
 | **Star count** | slider, 0 to 240, ten a press | 80 | Stars 0 to 79 stand where the old ones stood; 80 to 239 are new, one in five of them four-pointed. Any count is spread over the whole arc. Ten stars share a visibility cell, and the rest of the last ten get opacity 0, which the engine does not draw |
 | **Star size** | Small, Medium, Large | Medium | The actor's scale mailboxes: 0.65, 1 and 1.6 times the star's own radius |
-| **Twinkle strength** | slider, 0 to 100%, five a press | 80 (it was 32) | How far a star dims from full |
+| **Twinkle strength** | slider, 0 to 200%, ten a press | 100 (80 until 2026‑12‑17, 32 before) | Natural: per cent of the real amount. Breathe and Sparkle: how far a star dims from full, at most all the way |
 | **Twinkle speed** | slider, 1 to 10 s | 3 (it was 5) | The middle of the stars' periods; each star has its own, 0.72 to 1.28 times that |
-| **Twinkle style** | Breathe, Sparkle | Breathe | A sine, or its 16th power: a short flash and a long dim |
+| **Twinkle style** | Natural, Breathe, Sparkle | Natural (Breathe until 2026‑12‑17) | [Natural](#natural-twinkle-20261217): as real stars do. Breathe is a sine, Sparkle its 16th power: a short flash and a long dim |
 
 Every star makes a whole number of twinkles a day, so nothing jumps at midnight. No two stars have the same period: at the defaults, two within 9° of each other drift a whole twinkle apart in under 4 minutes, and the slowest pair anywhere takes 10. **Stars twinkle** off still holds them steady.
+
+### Natural twinkle, 2026‑12‑17
+
+Will, 2026‑12‑17: "i think the stars twinkle too fast. model reality". The build he saw had every star swing between 20% and 100% on a plain sine, about once in 3 s. Real stars do not pulse: their brightness wanders at random, little overhead and much near the horizon.
+
+[![Brightness of a high and a low star over 30 s, before and now](../diagnostics/advent-star-twinkle-2026-12-17/brightness.png)](../diagnostics/advent-star-twinkle-2026-12-17/brightness.png)
+
+[Video, 12 s in real time, before on the left and now on the right](../diagnostics/advent-star-twinkle-2026-12-17/before-after.mp4): the desktop engine, Time of day Night, camera still, no snow.
+
+**What the measurements say**
+
+| Property | Published | Source |
+|---|---|---|
+| Distribution | Log‑normal near the zenith; less exactly so low down | [Dravins et al. 1997](https://iopscience.iop.org/article/10.1086/133872) |
+| Amount | For openings under about 5 cm the size of the opening stops mattering, so a 2.5 cm telescope stands for the pupil. At 45° from the zenith its power is flat at about 2 × 10⁻³ per Hz up to about 30 Hz (read off their Fig. 1) | [Dravins et al. 1998](https://iopscience.iop.org/article/10.1086/316161) |
+| Elevation | For small openings the variance goes as sec(Z)^(11/6), Z being the angle from the zenith. The amount grows to a Z of 60° or 70° and then saturates | [Dravins et al. 1997](https://iopscience.iop.org/article/10.1086/133872), [1998](https://iopscience.iop.org/article/10.1086/316161), [Osborn et al. 2015](https://arxiv.org/abs/1506.06921) |
+| Speed | One light‑and‑dark pattern lasts about 10 ms; nothing is left of it after 60 ms. The eye sees no flicker faster than about 15 Hz. Low stars change more slowly, roughly as sec(Z) | [Dravins et al. 1997](https://iopscience.iop.org/article/10.1086/133872) |
+| By eye | Little twinkling near the zenith; almost none in good summer air on La Palma | [NBS Technical Note 225](https://www.govinfo.gov/content/pkg/GOVPUB-C13-25e8f6a9029e9512530c959bd47f5642/pdf/GOVPUB-C13-25e8f6a9029e9512530c959bd47f5642.pdf), [Dravins et al. 1997](https://iopscience.iop.org/article/10.1086/133872) |
+
+**Not found:** a published figure for the amount the eye itself sees (a pupil, nothing above 15 Hz) against elevation. The amounts below are derived from the rows above: 2 × 10⁻³ per Hz times 15 Hz at 45°, then scaled by sec(Z)^(17/6), which is the 11/6 of the total and one more for the slowing that brings more of it under the eye’s limit.
+
+| Elevation | Light, rms | On screen (opacity), rms |
+|---|---|---|
+| 90° | 10.6% | 4.8% |
+| 45° | 17.3% | 7.8% |
+| 38° (the highest star) | 20.8% | 9.4% |
+| 30° | 28% | 12.6% |
+| 20° and lower | 48.5% | 20.9% |
+
+The level blends opacity in display values, and light goes with about their 2.2th power, which gives the last column.
+
+**Modelled:** the log‑normal distribution, the amount at each star’s own elevation (seen from the middle of the village), the saturation near the horizon, and stars that know nothing of each other.
+
+**Approximated: the speed.** Real twinkling runs up to the eye’s limit of 15 Hz. At the app’s 30 frames a second that would be a flicker from frame to frame, and it is the opposite of what Will asked for. So the whole amount the eye sees is kept, and its pace is slowed until a star makes on average one swing in **Twinkle speed** seconds, 3 by default. *Rejected:* showing only the part of the real spectrum that is this slow. It comes to about 6% on screen, less than the 32% that was "the stars don’t twinkle".
+
+**How.** Each star’s log brightness is a sum of four sines, each in its own quarter of a flat band, scaled to the star’s rms and shifted so that its brightest moment is full. Every sine makes a whole number of cycles an hour, so nothing jumps at the minute, the hour or midnight, and no pattern is seen to return. The elevations go into 240 cells once, when the level starts (`star-sways` and `star-natural` in [forth.py](../../wflevels/advent_24_buildings/forth.py), with the engine’s own `sin-rev` and `exp`). [layout.py](../../wflevels/advent_24_buildings/layout.py) holds the same formulas as the Python reference.
+
+On average a star now changes by 0.18 of full brightness a second. It was 0.53, three times as much.
+
+**For the other two styles** nothing changed except the default strength, which is shared: at 100% they dim all the way to dark, where the old 80% left a fifth. **Saved values:** none need converting. Snowfall is the only Advent setting the app stores, so moving Breathe from the first to the second place disturbs nobody.
 
 ### Chimney smoke, 2026‑12‑16
 

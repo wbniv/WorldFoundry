@@ -18,7 +18,7 @@
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the Pixel and the tablet |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
-**Triangles:** 37 774 of 38 000 in the app level (`actor-map.json`); 35 882 before this work. With Building detail off it draws 27 295 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
+**Triangles:** 37 928 of 38 000 in the app level (`actor-map.json`) since 2026‑12‑17, so **72 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 295 of them (27 085 before); the rest stay in memory, so the cap counts them either way.
 
 ### Finishing it
 
@@ -88,17 +88,45 @@ Each model square‑on in the desktop engine (doors shut, Dusk), beside its pain
 
 The battlements, the corners, the joined roofs, the closed eaves, day 16's posts and the collars belong to the bodies, so they show with Building detail off as well; the frames and the ledges belong to Building detail.
 
-**For Will to judge (nothing built):**
+**For Will to judge** (he has answered S1 to S4 and S6; [built 2026‑12‑17](#twelve-houses-corrected-20261217)):
 
 | # | Day | What | Recommendation |
 |---|---|---|---|
-| S1 | 1, 18, 24 | The wood texture on the sides is blue‑grey, the painted fronts are orange and brown. It shows more now that the sides have windows | One new wood texture in a warm brown, tinted per house; it needs no triangles |
-| S2 | 20 | The plaque covers the painted door. The art leaves the wall above the door empty | Move the plaque up about 2 m; its close‑up moves with it |
-| S3 | 7 | The two dormers are blank boxes with white roofs; the art paints a window and slate on them | Map the art's own dormers on them: same shapes, no extra triangles. Left alone because you approved day 7 as it is |
-| S4 | 12, 14, 15, 19, 21, 22 | Square frames round arched windows, 83 of them | An arch of three pieces adds 12 triangles a window, about 1 000 for all, and there is room for 226. Do 19 and 21 (20 windows, about 240), where the windows are largest |
+| S1 | 1, 18, 24 | The wood texture on the sides is blue‑grey, the painted fronts are orange and brown. It shows more now that the sides have windows | ✓ Brown, each from its own front |
+| S2 | 20 | The plaque covers the painted door. The art leaves the wall above the door empty | ✓ Moved up 2.6 m |
+| S3 | 7 | The two dormers are blank boxes with white roofs; the art paints a window and slate on them | ✓ The art's own dormers |
+| S4 | 12, 14, 15, 19, 21, 22 | Square frames round arched windows, 83 of them | An arch of three pieces adds 12 triangles a window, about 1 000 for all, and there is room for 226. ✓ Days 19 and 21 only |
 | S5 | 15, 22 | Gold domes that the painted fronts do not show | Keep: they give the skyline its variety |
-| S6 | 17 | The glass roof is one flat pale green | Leave it, or let it use the roof texture |
+| S6 | 17 | The glass roof is one flat pale green | ✓ Kept green as copper patina, with seams and weathering |
 | S7 | 14 | You approved day 14 with pink ledges. They are now white on red, as in the art, and stand out more | Keep the white; if it is too strong, make the ledges half as deep |
+
+### Twelve houses corrected, 2026‑12‑17
+
+Will went through close‑ups of all 24 houses and approved these one by one. The middle column is what he said, or the suggestion he sent back.
+
+| Day | Asked for | Built |
+|---|---|---|
+| 1, 18, 24 | "brown side wall, not blue‑grey" | Days 1 and 24: the boards and logs of the front’s own painting (`sides.PLANKS`). Day 18’s front has beams but no boards to take, so its sides keep the wood texture, dyed in its beams’ brown (`sides.TINTS`). Windows and stone base as before |
+| 2 | "yes, a little" | Door 0.25 m lower |
+| 5 | "make them round" | A parapet on the tower’s own sixteen sides and as wide as its top, with a merlon on every second side, in the tower’s own painting at its own scale (`fronts.crown`). Snow on the deck and the merlons |
+| 6 | "door is mis‑aligned" | Door 0.49 m lower, on its ring; the square frame round the painted entrance is gone |
+| 7 | "paint the two blank roof windows from the art" | The art’s own dormers: front, window, snowy slates. The cheeks, which the art does not show, take the braced plaster from under its left windows. The windows light with the rest |
+| 12 | "a bit too high" | Door 0.17 m lower, on its ring; the clock sits inside the small ring in the gable (1.0 m across, it was 1.24) |
+| 17 | "let’s say it’s copper patina", "add the seams and weathering" | The same green, with seams down every slope about every 0.5 m, faint streaks, and a few brown patches near the edges. Painted by [copper.py](../../wflevels/advent_24_buildings/copper.py); no triangles |
+| 19 | "a bit too high" | Door 0.58 m lower, on its ring; arched window frames |
+| 20 | "number plaque up about 2 m, off the painted door" | Up 2.6 m. At 2 m the rim would still cover the stones of the door’s arch |
+| 21 | Arched window frames | Arched window frames |
+| All | No patches in the lit windows | One rule for all 24 and their side walls (below) |
+
+Each picture shows the house before and after, beside its art: [1](../diagnostics/advent-house-fixes-2026-12-17/day-01.png), [2](../diagnostics/advent-house-fixes-2026-12-17/day-02.png), [5](../diagnostics/advent-house-fixes-2026-12-17/day-05.png), [6](../diagnostics/advent-house-fixes-2026-12-17/day-06.png), [7](../diagnostics/advent-house-fixes-2026-12-17/day-07.png), [12](../diagnostics/advent-house-fixes-2026-12-17/day-12.png), [17](../diagnostics/advent-house-fixes-2026-12-17/day-17.png), [18](../diagnostics/advent-house-fixes-2026-12-17/day-18.png), [19](../diagnostics/advent-house-fixes-2026-12-17/day-19.png), [20](../diagnostics/advent-house-fixes-2026-12-17/day-20.png), [21](../diagnostics/advent-house-fixes-2026-12-17/day-21.png), [24](../diagnostics/advent-house-fixes-2026-12-17/day-24.png).
+
+[![Day 7 before and after, beside its art](../diagnostics/advent-house-fixes-2026-12-17/day-07.png)](../diagnostics/advent-house-fixes-2026-12-17/day-07.png)
+
+**Patches in lit windows.** The lit front is the dark painting with only its glass taken from the lit one. Glass was "any pixel darker than 0.32", so panes painted in a brighter evening blue stayed dark: up to half the glass of day 2 and two thirds of day 15. A pixel now also counts when it is cold, bluer than it is red ([lit_glass.py](../../wflevels/advent_24_buildings/lit_glass.py)). It still has to turn warm and brighter in the lit painting, so blue doors, the painted sky, snow and day 22’s blue stone stay as they were. *Rejected:* raising the darkness limit alone; that lit red doors and walls on days 10, 14, 21, 23 and 24.
+
+**Doors and rings.** The rings are measured in the art itself, by rays from the middle and a fitted circle. Before this, a door was placed from a hand‑written table, and its test read the same table. Off by more than 0.1 m and left alone, as agreed: day 8 (0.89 m above the middle of its blank panel), 22 (about 0.36 m) and 21 (about 0.2 m). These three have a panel, not a ring.
+
+**Triangles, 37 928 of 38 000.** To pay for the arches, the crown and the dormers, these went: the back side of every forest tree, four faces of the crown that point straight back, the undersides of the arched frames, and the 7 cm ledge behind each arched frame’s bottom bar. No camera of the level sees the trees’ backs, the crown’s backs or the arches’ undersides (the first two are tested against every eye); the ledge would show its edge from above, and cannot be told from the painted sill. The arches have seven straight pieces: with four there was a corner at the top, and they looked pointed.
 
 ## History
 

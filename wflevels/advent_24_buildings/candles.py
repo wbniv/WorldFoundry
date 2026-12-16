@@ -64,6 +64,9 @@ GLOW_POSES = ((0.65, 0.05), (0.48, -0.05))                # (height, lean in x) 
 BASE_Z = L.ROWS[0][1]                   # the back shelf's snow
 
 
+FOREST_HIDDEN = (1,)     # of a forest tree's six sides, the one that faces straight back: no camera of the level gets behind the houses, let alone the trees
+
+
 @functools.lru_cache(maxsize=None)
 def forest(count: int = FOREST_COUNT, seed: int = FOREST_SEED) -> List[dict]:
     """Planted firs on the back shelf: dicts with base (x, y, z), scale s, two_tier (the nearest ones) and index. Seeded dart

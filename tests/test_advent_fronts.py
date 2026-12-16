@@ -99,7 +99,7 @@ def test_day_thirteens_windows_have_pointed_frames_inside_the_boxed_ones():
     assert len(lancets) >= 20 and all(lancets), 'every window is pointed; the glass of the arched doorway gets no frame (fronts.NO_FRAME)'
     w12, _, h12, _ = L.BODY[12]
     other = fronts.window_shapes(12, w12, h12, table['12'])
-    assert not any(lc for _, lc in other), 'only the gothic front has lancets'
+    assert not any(lc is True for _, lc in other), 'only the gothic front has lancets'
     boxed = fronts.relief(rects, -d / 2)
     pointed = fronts.relief(rects, -d / 2, lancets)
     assert len(boxed) < len(pointed) <= len(boxed) + 4 * len(rects)
@@ -297,14 +297,14 @@ def test_day_sevens_dormers_stand_low_enough_to_cover_the_painted_dormers_and_si
     import json
     w, d, h, _ = L.BODY[7]
     fy = -d / 2
-    extras = fronts.tudor_extras(w, d, h, fy)
+    painted, _ = fronts.dormers(w, d, h)
     rate = (w - h) / (-fy)
     table = json.loads((ROOT / 'wflevels/advent_24_buildings/windows.json').read_text())['7']
     slope = [r for r in table if r[3] < 0.285]                      # the painted windows in the slate band, art v above the wall
     painted_bottom = max(r[3] for r in slope)                       # the lowest edge of a painted dormer window (largest v)
     t = (0.285 - painted_bottom) / 0.285
     y_painted, z_painted = fy + t * (-fy), h + t * (w - h)           # on the slope, at the painted window's bottom edge
-    fronts_ = [pts for pts, key, out in extras if key == 'cream' and tuple(out) == (0, -1, 0) and len(pts) == 4 and pts[0][1] > fy + 0.1]
+    fronts_ = [pts for pts, _, out in painted if tuple(out) == (0, -1, 0)]
     assert len(fronts_) == 2
     for pts in fronts_:
         yf, zb = pts[0][1], pts[0][2]

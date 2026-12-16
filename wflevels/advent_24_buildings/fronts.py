@@ -321,13 +321,20 @@ def _frustum(fit, W, d, fy, z0, rise, inset, glass=False, front_uv=None):
 
 
 COPPER_PX, COPPER_M = 256, 8.2            # day 17's copper: the texture's width, and the metres it covers across a slope
-COPPER_SEAM = .5                          # metres between two seams, counted from the corners: those of two slopes meet on the hip
+COPPER_SEAM = .5                          # metres between two seams, or as near as fits from corner to corner: those of two slopes meet on the hip
 # each face of the roof takes its own rows of the texture, (from, to) in pixels, in _frustum's order (front, back, left, right, top), because each
 # has its own light and its own weathering. The rows run from the ridge down to the eaves; on the top from the back to the front.
 COPPER_ROWS = ((4, 60), (68, 92), (100, 148), (156, 204), (212, 252))
 
 
-def copper_uv(face: int, pts, W: float, d: float):
+def copper_seams(face: int, pts):
+    """(from, to, pitch) in metres along the eaves of a face of day 17's roof: a whole number of seams from corner to corner."""
+    along = [p[1 if face in (2, 3) else 0] for p in pts]
+    lo, hi = min(along), max(along)
+    return lo, hi, (hi - lo) / round((hi - lo) / COPPER_SEAM)
+
+
+def copper_uv(face: int, pts):
     """UVs of a face of day 17's roof: u runs along the eaves at one scale and v down the slope, so the seams run straight down it."""
     v0, v1 = (r / COPPER_PX for r in COPPER_ROWS[face])
     along = 1 if face in (2, 3) else 0                                        # the sloped ends run along y
@@ -686,7 +693,7 @@ NO_FRAME = {6: (.45, .55, .65), 10: (.60, .70, 0), 12: (.40, .61, 0), 13: (.42, 
 # Doors whose windows have round heads and get frames that follow them: how far the glass goes on above windows.json's rectangles, which stop short
 # of the heads (in art rows), and the height of the arch as a part of half the window's width (1 is a half circle).
 ROUND = {19: (.015, 1.0), 21: (.011, .85)}
-ROUND_STEPS = 4
+ROUND_STEPS = 7                          # an odd number: the crown is flat (with four pieces it had a corner there and looked pointed)
 
 
 def window_shapes(n: int, W: float, wall_h: float, table):
@@ -759,7 +766,7 @@ def _lancet_faces(x0, x1, z0, z1, y0, y1, f):
 
 def _round_faces(x0, x1, z0, z1, y0, y1, f, bulge):
     """Faces (points, outward) of the frame and reveal of a round-headed window, the arch drawn as ROUND_STEPS straight pieces. The underside of
-    the arch (no camera of the level gets below it) and the ledge behind the bottom bar (7 cm, behind the bar) are left out: they pay for the curve."""
+    the arch (no camera of the level gets below it) and the ledge behind the bottom bar (7 cm, behind the bar) are left out."""
     xm, a = (x0 + x1) / 2, (x1 - x0) / 2
     b = a * bulge
     zs, X0, X1, Z0 = z1 - b, x0 - f, x1 + f, z0 - f
