@@ -2,18 +2,25 @@
 // bundle needs a target application; the tests drive wf_game by bundle id.
 #import <UIKit/UIKit.h>
 
-@interface WFTouchHostDelegate : UIResponder <UIApplicationDelegate>
+// The window belongs to a scene (project.yml names this class): UIKit stops an
+// app built with the iOS 27 SDK at launch when its app delegate owns the window.
+@interface WFTouchHostSceneDelegate : UIResponder <UIWindowSceneDelegate>
 @property (strong, nonatomic) UIWindow* window;
 @end
 
-@implementation WFTouchHostDelegate
-- (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:(NSDictionary*)options
+@implementation WFTouchHostSceneDelegate
+- (void)scene:(UIScene*)scene willConnectToSession:(UISceneSession*)session options:(UISceneConnectionOptions*)options
 {
-    self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+    self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene*)scene];
     self.window.rootViewController = [[UIViewController alloc] init];
     [self.window makeKeyAndVisible];
-    return YES;
 }
+@end
+
+@interface WFTouchHostDelegate : UIResponder <UIApplicationDelegate>
+@end
+
+@implementation WFTouchHostDelegate
 @end
 
 int main(int argc, char* argv[])

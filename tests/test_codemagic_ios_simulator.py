@@ -11,6 +11,7 @@ verdicts when driven with stub xcrun / plutil / sips / sleep binaries.
     python3 -m pytest tests/test_codemagic_ios_simulator.py -v
 """
 import os
+import plistlib
 import re
 import stat
 import struct
@@ -107,12 +108,15 @@ case "$1" in
     # The engine runs with WF_FRAME_RATE_CHECKS=1 and the step checks its log with tests/check_frame_rate_log.py
     # --resume (dd7388aec): a zero baseline and a positive rate, then both again after the Preferences round trip.
     for a in "$@"; do case "$a" in --stdout=*)
-      printf 'engine stdout\nFPS CHECK PASS backend=metal raw=0 script=0 generation=1\nFPS CHECK PASS backend=metal raw=59.9 script=59.9 generation=1\n' > "${a#--stdout=}"
+      [ -z "${STUB_CRASH:-}" ] || { : > "${a#--stdout=}"; mkdir -p "$HOME/Library/Logs/DiagnosticReports"; sleep 0
+        echo '{"crash": 1}' > "$HOME/Library/Logs/DiagnosticReports/wf_game-stub.ips"; continue; }
+      printf 'loading-ui: shown generation=1 art=yes\nloading-trace: presented generation=1\nloading-ui: removed generation=1\nengine stdout\nFPS CHECK PASS backend=metal raw=0 script=0 generation=1\nFPS CHECK PASS backend=metal raw=59.9 script=59.9 generation=1\n' > "${a#--stdout=}"
       echo "${a#--stdout=}" > "$STUB_CALLS.stdout";; esac; done
     if [ "${3:-}" = org.worldfoundry.wf-game ] && [ "${2:-}" != --terminate-running-process ] && [ -s "$STUB_CALLS.stdout" ]; then
       printf 'FPS CHECK PASS backend=metal raw=0 script=0 generation=2\nFPS CHECK PASS backend=metal raw=60 script=60 generation=2\n' >> "$(cat "$STUB_CALLS.stdout")"
     fi
     [ -n "${STUB_LAUNCH_FAIL:-}" ] && exit 1
+    [ -n "${STUB_CRASH:-}" ] && STUB_PID=999999999
     echo "org.worldfoundry.wf-game: $STUB_PID" ;;
   io) udid="$2"; out="$4"
       if [ "$udid" = "${STUB_BLANK_UDID:-}" ]; then cp "$STUB_BLANK" "$out"; else cp "$STUB_SHOT" "$out"; fi ;;
@@ -136,7 +140,7 @@ def _exe(path, body):
     os.chmod(path, os.stat(path).st_mode | stat.S_IEXEC)
 
 
-def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, app=True, devices=None,
+def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, crash=False, app=True, devices=None,
          blank_fn=lambda x, y: (0, 0, 0), aquarium=False):
     build = tmp_path / 'build'
     stubs = tmp_path / 'stubs'
@@ -162,7 +166,8 @@ def _run(wf, tmp_path, ipad=True, blank_udid='', launch_fail=False, app=True, de
                CM_BUILD_DIR=str(build), STUB_CALLS=str(tmp_path / 'calls'),
                STUB_DEVICES=str(tmp_path / 'devices.json'), STUB_PID=str(os.getpid()),
                STUB_SHOT=str(tmp_path / 'shot.png'), STUB_BLANK=str(tmp_path / 'blank.png'),
-               STUB_BLANK_UDID=blank_udid, STUB_LAUNCH_FAIL='1' if launch_fail else '')
+               STUB_BLANK_UDID=blank_udid, STUB_LAUNCH_FAIL='1' if launch_fail else '',
+               STUB_CRASH='1' if crash else '')
     r = subprocess.run(['bash', '-c', _script(wf, RUN_STEP)], env=env, cwd=build,
                        text=True, capture_output=True, timeout=120)
     calls = (tmp_path / 'calls').read_text() if (tmp_path / 'calls').exists() else ''
@@ -218,7 +223,9 @@ def test_few_colours_are_not_a_scene(wf, tmp_path):
 def test_alive_window_outlasts_coreaudio_abort(wf):
     # The simulator CoreAudio RPC abort hit ~11 s after launch; an 8 s liveness check passed it.
     script = _script(wf, RUN_STEP)
-    assert 'sleep 20' in script and 'sleep 8' not in script
+    # Counted from the launch to the check, whatever the step does in between.
+    waited = script[script.index('launch=yes'):script.index('ps -p "$pid"')]
+    assert sum(int(n) for n in re.findall(r'^\s*sleep (\d+)', waited, re.M)) >= 20
     assert 'alive_after_20s' in script
     assert '-gt 50' in script and '-gt 1 ' not in script
 
@@ -268,3 +275,31 @@ def test_missing_app_fails_loudly(wf, tmp_path):
     r, _, _ = _run(wf, tmp_path, app=False)
     assert 'no wf_game.app' in r.stdout and 'IOS IPHONE: FAIL' in r.stdout
     assert r.returncode != 0
+
+
+def test_a_crash_at_launch_keeps_its_evidence(wf, tmp_path):
+    """The step used to return at the first missing log line, before it copied the crash
+    report (2026-12-07: a red build with nothing to diagnose)."""
+    r, build, _ = _run(wf, tmp_path, crash=True)
+    assert r.returncode != 0
+    for label in ('iphone', 'ipad'):
+        assert f'IOS {label.upper()}: FAIL' in r.stdout, r.stdout + r.stderr
+        assert (build / f'ios-{label}-launch.log').exists()
+        assert (build / f'ios-{label}-screenshot.png').exists()
+    assert 'checks=no-first-frame,' in r.stdout
+    assert list(build.glob('ios-crash-*wf_game-stub.ips'))
+
+
+# ── scene life cycle (iOS 27 stops an app without it at launch) ──────────────
+
+def test_the_window_belongs_to_a_scene():
+    manifest = plistlib.loads(open(os.path.join(REPO, 'ios/Info.plist'), 'rb').read())['UIApplicationSceneManifest']
+    assert manifest['UIApplicationSupportsMultipleScenes'] is False   # one engine, one Metal layer
+    host = yaml.safe_load(open(os.path.join(REPO, 'ios/uitests/project.yml')))['targets']['WFTouchHost']
+    for scenes, source in ((manifest, 'wfsource/source/hal/ios/native_app_entry.mm'),
+                           (host['info']['properties']['UIApplicationSceneManifest'], 'ios/uitests/host/main.m')):
+        body = open(os.path.join(REPO, source)).read()
+        (scene,) = scenes['UISceneConfigurations']['UIWindowSceneSessionRoleApplication']
+        # UIKit finds the class by this name at run time; a typo would be a black screen.
+        assert f"@implementation {scene['UISceneDelegateClassName']}\n" in body
+        assert 'initWithWindowScene:' in body and 'initWithFrame:[[UIScreen' not in body

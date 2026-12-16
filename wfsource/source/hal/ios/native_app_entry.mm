@@ -12,11 +12,15 @@
 // Phase 3: a WFTouchHudView (hal/ios/input.mm) sits over the Metal view and
 // turns touches into the joystick bitmask. Lifecycle — mirrors Android's
 // APP_CMD_PAUSE / RESUME (hal/android/native_app_entry.cc):
-//   applicationWillResignActive, viewWillDisappear → WFSuspend
-//   applicationDidBecomeActive,  viewDidAppear     → WFResume
+//   sceneWillResignActive, viewWillDisappear → WFSuspend
+//   sceneDidBecomeActive,  viewDidAppear     → WFResume
 // WFSuspend flips HALIsSuspended (game.cc skips render + PageFlip), releases
 // every held touch bit so no button stays stuck, and pauses the display
 // link. Both are idempotent, since UIKit may send more than one of these.
+//
+// The window belongs to a UIWindowScene (ios/Info.plist names WFSceneDelegate).
+// An app built with the iOS 27 SDK that keeps its window in the app delegate is
+// stopped by UIKit at launch, before the engine runs (Codemagic 2026-12-16).
 //=============================================================================
 
 #import <UIKit/UIKit.h>
@@ -370,31 +374,45 @@ static void WFResume(UIView* root, const char* why)
 
 //=============================================================================
 
-@interface WFAppDelegate : UIResponder <UIApplicationDelegate>
+// One scene: ios/Info.plist turns multiple scenes off. The app delegate only
+// starts the process; UIKit makes the scene and this delegate from the manifest.
+@interface WFSceneDelegate : UIResponder <UIWindowSceneDelegate>
 @property (strong, nonatomic) UIWindow* window;
 @end
 
-@implementation WFAppDelegate
+@implementation WFSceneDelegate
 
-- (BOOL)application:(UIApplication*)application
-    didFinishLaunchingWithOptions:(NSDictionary*)launchOptions
+- (void)scene:(UIScene*)scene
+    willConnectToSession:(UISceneSession*)session
+    options:(UISceneConnectionOptions*)connectionOptions
 {
-    self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-    self.window.rootViewController = [[WFRootViewController alloc] init];
+    // UIKit may drop a background scene and connect a new one while the process
+    // lives. The engine thread draws to the first controller's Metal layer, so
+    // every scene shows that same controller.
+    static WFRootViewController* sRoot = [[WFRootViewController alloc] init];
+    self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene*)scene];
+    self.window.rootViewController = sRoot;
     [self.window makeKeyAndVisible];
-    return YES;
 }
 
-- (void)applicationWillResignActive:(UIApplication*)application
+- (void)sceneWillResignActive:(UIScene*)scene
 {
-    WFSuspend(self.window.rootViewController.view, "applicationWillResignActive");
+    WFSuspend(self.window.rootViewController.view, "sceneWillResignActive");
 }
 
-- (void)applicationDidBecomeActive:(UIApplication*)application
+- (void)sceneDidBecomeActive:(UIScene*)scene
 {
-    WFResume(self.window.rootViewController.view, "applicationDidBecomeActive");
+    WFResume(self.window.rootViewController.view, "sceneDidBecomeActive");
 }
 
+@end
+
+//=============================================================================
+
+@interface WFAppDelegate : UIResponder <UIApplicationDelegate>
+@end
+
+@implementation WFAppDelegate
 @end
 
 //=============================================================================
