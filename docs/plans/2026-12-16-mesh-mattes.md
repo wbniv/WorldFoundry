@@ -404,6 +404,17 @@ stateDiagram-v2
 - [x] **Commits.** `2619ac04a`, `3e70d2b52`, `e124f16f8`, `257ba0f8a`, `9e7e94365`, `c77d4295e`, `52a68bf5a` and the one that carries this line, on `2026-new-level`.
 - [x] **Cleanup.** Probe APKs, test packs and scratch captures deleted. The worktree stays for Gompa layout 3.
 
+**Deployed 2026‑12‑17.** Will: "yes, update cast1. deploy everywhere, actually". One release WF Clocks app with all 19 clocks, built from `4e301e50d` (SHA‑256 `d716a71120cc…`). Before installing, all 19 clocks started on the desktop engine and drew a full frame, and the app held the same file names as the one it replaces.
+
+| Device | Job | State at 00:48 |
+|---|---|---|
+| cast1 (Chromecast HD) | J‑6ac6c7ccbebb | Installed, the installed copy's hash matches, start‑up check passed |
+| cast2 (Chromecast 4K) | J‑7e28077f44d3 | Installed, the installed copy's hash matches. The start‑up check waits for the personal‑use hold to end |
+| Pixel 8 Pro | J‑dfb4655224a3 | Queued: not reachable |
+| Lenovo tablet | J‑98e388af8f12 | Queued: its debugging connection does not answer |
+
+The frame rates above come from a test app. Gompa has not been measured in this one.
+
 **Not verified:** Metal (iOS): the changes were written and read through, but **not compiled** and not run. The settings form for Baseline on a TV or phone. GPU time on cast1.
 
 ## Mockups
