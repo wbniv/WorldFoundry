@@ -200,7 +200,7 @@ Changes from the placement plan, each found by a check:
 
     So texture sampling is not what holds it near 12 fps today. The mips stay because the dial and the stone read better from a distance; they cost about 11 MiB of GPU memory. Next: a `--frame-profile` run to split CPU from the rest, and the 2026‑12‑04 and 2026‑12‑12 builds on cast1 to find when it slowed.
 
-    **Night runs, 2026‑12‑15 23:38 to 2026‑12‑16 00:11 (after Will's look):** the 12 fps belongs to dusk, not to layout 3.
+    **Night runs, 2026‑12‑15 23:38 to 2026‑12‑16 00:11 (after Will's look):** the 12 fps belongs to dusk, not to layout 3.
 
     - **On screen** (profile jobs, Journey, night): today's level 29.84&nbsp;fps (J‑81cfbef950b6), and the very APK that gave 11.99 at 18:00 now gives 29.95 (J‑1c171cff03ac). 86&nbsp;% of frames last two refreshes. At 18:00 the same APK's frames lasted four to six refreshes, and its screenshots show dusk: the clouded pink sky, counter 8 to 9.
     - **Engine windows** (`--frame-profile`, one-level probes on the Clocks app `d5eac20ea`, 200&nbsp;s each), from the logcats:
@@ -214,6 +214,27 @@ Changes from the placement plan, each found by a check:
 
     At night layout 3 costs what the old layouts cost. Drawing is main-thread CPU, 19 to 28&nbsp;ms a frame, so the busiest stretches of the Journey (the court and cliff, about 40&nbsp;k triangles and 320 draws) dip to 26 to 28&nbsp;fps; the rest holds 30.
     - **Not found yet:** what dusk costs. Pinning Time of day to Dusk did not work in a test launch: the saved value read back 3, but the check job (J‑580b374e2feb) still drew the night sky: a one-level build starts through the engine's menu path, which does not apply saved settings (the full Clocks app does: it drew Day when Day was saved, J‑76682be7f1f8). Every run above installed the APK it names (`apk-installations.json`). Next: measure at a real dusk (about 18:00), with `--frame-profile`, to see whether the cost is CPU (render time rises) or the GPU (render time flat, frames slower), and then the sky and clouds that only dusk shows.
+    - **Dusk, 2026‑12‑16 08:07 (Will: "don't wait for 18:00, just change time of day to dusk in level settings"):** a copy of the level with the settings object's Time of day default set to Dusk (one byte differs from the committed level, 0 → 3), and a control with Day (0 → 2), both run at the same morning hour. Each job installed its own APK (`installed_sha256` `eb929b72bd66…` and `0c9faa6aa754…`).
+
+      | Profile job | Time of day | fps on screen | render p50 ms | draws | uploads (bytes) a frame | actors drawn | triangles |
+      |---|---|---:|---:|---:|---:|---:|---:|
+      | J‑caccd70340f0 | Dusk | 11.15 | 76.2 | 902 | 772 (1.93&nbsp;MB) | 119 | 46&nbsp;555 |
+      | J‑da2c486bde21 | Day | 29.18 | 23.2 | 238 | 146 (0.58&nbsp;MB) | 90 | 31&nbsp;041 |
+      | J‑f7d0c13b9ab6 (2026‑12‑15 23:38) | Local, night | 28.8 | 24.3 | 264 | 167 (0.58&nbsp;MB) | 96 | 31&nbsp;108 |
+
+      **The cost is the dusk lighting, not the hour's activity, and it is on the CPU's render side:** update, director and actors take the same time in all three; render alone triples. Two candidates, not yet separated: (a) at dusk the day and warm sky domes (about 1&nbsp;500 triangles each) are both part-transparent, so every one of their triangles joins the engine's depth-sorted translucent queue (`backend_factory.cc` `Drain`), where each change of texture or opacity between neighbours breaks the batch; (b) at 18:06 not all houses' windows are lit, so lit windows use the per-house actors instead of the merged blocks. Next: count draws and uploads in a desktop engine run (the counts do not depend on the device) with the domes opaque, and with all windows lit, to see which one it is. The 200‑second check job (J‑8b95b4a6f66e) failed with `target-left-foreground`, cause not found; the profile job logged the same counters. cast1 was restored to `clocks-d5eac20ea` (J‑52373ae611ba, `installed_sha256` `8234a77650df…`) and its screensaver clock read back as `iceland_cuckoo_village` (J‑77a917185c97).
+
+      **Which dusk content, 2026‑12‑16 (desktop engine in the `linux-test` container, Release, `WF_WALL_CLOCK=08:07:00`, 75&nbsp;s a run, first four windows skipped).** The counters do not depend on the GPU, and the desktop Day run matches cast1 (230 draws against 238). Each variant is the committed level with one change in a scratch copy ([`dusk-variants.sh`](2026-12-15-gompa-village-climb/dusk-variants.sh)):
+
+      | Variant | draws | uploads a frame | upload bytes | actors drawn | triangles |
+      |---|---:|---:|---:|---:|---:|
+      | Day | 230 | 141 | 0.58&nbsp;MB | 89 | 30&nbsp;564 |
+      | Dusk | 839 | 740 | 1.93&nbsp;MB | 105 | 36&nbsp;642 |
+      | Dusk, day and warm sky layers hidden | 247 | 148 | 0.59&nbsp;MB | 103 | 30&nbsp;754 |
+      | Dusk, day and warm sky layers at opacity 1 | 249 | 148 | 0.59&nbsp;MB | 105 | 36&nbsp;639 |
+      | Dusk, every house's windows lit | 838 | 742 | 1.93&nbsp;MB | 102 | 36&nbsp;718 |
+
+      **Found: the part-transparent sky domes.** At dusk the day dome (opacity = daylight) and the warm dome (0.85 × warm) are both between 0 and 1, so their 3&nbsp;000‑odd triangles go one by one through the engine's depth-sorted translucent queue, and the batch breaks at nearly every triangle: about 600 extra draws and uploads a frame. Drawn opaque, the same triangles cost nothing extra, so the layers themselves are not the cost; their transparency is. The windows are not it. In Local this happens for about an hour at each dawn and dusk (the crossfade); with Time of day set to Dawn or Dusk, all the time. A fix needs a choice: a level-side one (opaque domes, with the crossfade baked into a few precomposed dome textures) or an engine one (draw a whole translucent mesh that sits behind everything as one batch, outside the sort), which needs Will's permission.
     - `wf.log` on the device keeps earlier runs, so read each job's `logcat.txt`, not its `wf.log`.
 
     **Fixed after Will watched it on cast1 (2026‑12‑15):** the twelve dark discs left over the dial's painted numerals; the bridge's first planks sunk in a ledge 1 m too long. Found on the way, in tests my earlier run had *skipped* because this worktree lacked `catalog`, `oas2oad` and `prep`: a prayer-flag string through house H4's roof, another through house H7 and the hillside (now strung along the lower village), and washing lines between houses 35 cm apart. Each has a test.
