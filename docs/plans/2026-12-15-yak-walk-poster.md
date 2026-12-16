@@ -1,6 +1,6 @@
 # How a yak walks: an A3 poster about animating four-footed animals
 
-**Status: plan, awaiting Will's go-ahead.** The mockups below are real layouts with real artwork and computed diagrams; the poster itself is not built.
+**Status: the landscape poster is built** (2026‑12‑16): [`yak-walk-a3-landscape.pdf`](../reference/yak-walk-poster/yak-walk-a3-landscape.pdf), one A3 page, 420 × 297 mm. Will chose landscape. The portrait mockup stays below for the record; it is not printed.
 
 ## Context
 
@@ -90,27 +90,59 @@ Both test paintings passed that check at the first attempt, by eye. The knee of 
 
 ## Steps
 
-1. `make_poster.py` in `docs/reference/yak-walk-poster/`, from `make_posters.py`: hero painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.
-2. `export_poster.py`, from the sea-star poster's: one A3 page for each layout, bottom margin at least 6 mm, clickable links and QR code.
-3. `tests/test_poster_yak_walk.py`: the printed numbers equal the walk's; the Forth matches the level line for line once the names are turned back into numbers; every source number has a source; each PDF is one A3 page.
-4. `task poster-yak-walk` and `task test-poster-yak-walk`; the poster's README; the docs index.
+1. ~~`make_poster.py` in `docs/reference/yak-walk-poster/`, from `make_posters.py`: hero painting at full resolution, the Forth read out of the shipped `.lev` instead of typed, print sizes in millimetres.~~ Done 2026‑12‑16. It reuses the reviewed layout (`make_posters.page(full=True)`), scales the 1680‑pixel sheet to 420 mm and gives it a 26‑pixel bottom pad in print. `make_mockup.forth()` reads the Forth for the mockups too. Reading it found a mistake in the typed version: the leg it leans is object 183, `CaravanYak0LegsRL`, the left hind, not the right hind.
+2. ~~`export_poster.py`, from the sea-star poster's: one A3 page for each layout, bottom margin at least 6 mm, clickable links and QR code.~~ Folded into `make_poster.py`, landscape only.
+3. ~~`tests/test_poster_yak_walk.py`~~ (done): the printed numbers equal the walk's; the Forth matches the level line for line once the names are turned back into numbers; every source number has a source; each PDF is one A3 page.
+4. ~~`task poster-yak-walk` and `task test-poster-yak-walk`; the poster's README; the docs index.~~ Done.
 
 ## Verification
 
 1. `task poster-yak-walk` writes the approved page or pages, landscape 420 × 297 mm and portrait 297 × 420 mm, each with at least 6 mm at the bottom.
+
+```
+$ task poster-yak-walk
+task: [poster-yak-walk] python3 docs/reference/yak-walk-poster/make_poster.py
+{'pages': 1, 'page_mm': [420.2, 297.0], 'bottom_margin_mm': 6.5, 'links': 10}
+```
+
+PASS: landscape only, as approved. The first print left 3.7 mm at the bottom and failed the check; the print bottom pad fixed it.
+
 2. `task test-poster-yak-walk` passes.
+
+```
+$ task test-poster-yak-walk
+tests/test_poster_yak_walk.py::test_layout_is_one_a3_landscape_page_with_a_bottom_margin PASSED [ 25%]
+tests/test_poster_yak_walk.py::test_the_printed_numbers_are_the_walks PASSED [ 50%]
+tests/test_poster_yak_walk.py::test_the_forth_is_the_shipped_level_once_names_go_back_to_numbers PASSED [ 75%]
+tests/test_poster_yak_walk.py::test_every_source_mark_has_a_source PASSED [100%]
+============================== 4 passed in 3.59s ===============================
+```
+
+PASS.
+
 3. Mutation: change `DUTY` to 0.70 in a copy; the test fails.
+
+```
+$ sed -i 's/^DUTY = .75 /DUTY = .70 /' <copy>/wflevels/monastery_village/timeline.py; pytest tests/test_poster_yak_walk.py
+E       AssertionError: assert ('24° behind' in '     How a yak walks  Animating four-footed animals, ...')
+FAILED tests/test_poster_yak_walk.py::test_the_printed_numbers_are_the_walks
+1 failed, 3 passed in 2.20s
+```
+
+PASS. Patching `DUTY` in memory does not work, because `tests/level_modules.py` reloads `timeline`; the mutation has to be in a copy of the files.
 4. Compare the painting's legs with the pose guide, hoof by hoof.
 5. Open every source link, and scan the QR code from the PDF.
 6. Read the page at full size: no clipped or overlapping text.
 
+PASS: the whole page at 90 dpi, and the bottom edge and the Forth panel at 150 dpi, read by eye. Nothing is clipped; the longest Forth line fits its panel. Steps 4 and 5 are not yet run.
+
 ### Checklist
 
-- [ ] Tests
-- [ ] Generated files rebuilt
-- [ ] Real target: the PDF looked at, page edges included
-- [ ] Evidence pasted under each step
-- [ ] Docs: README, index
+- [x] Tests: 4 pass; the DUTY mutation fails one
+- [x] Generated files rebuilt: the PDF, `poster.png`, both mockups (the Forth now names the left hind)
+- [x] Real target: the PDF looked at, page edges included
+- [ ] Evidence pasted under each step: steps 1–3 and 6; steps 4 and 5 still open
+- [x] Docs: README, index
 - [ ] TODO
 - [ ] Commits pushed
 - [ ] Cleanup
@@ -126,5 +158,5 @@ Both test paintings passed that check at the first attempt, by eye. The knee of 
 
 1. **Paintings:** Himalayan colours for the big yak, the realistic yak in the frames (Will, 2026‑12‑15, replacing the opposite choice earlier that day).
 2. **Film strip after Muybridge, and movement during each step on every poster** (Will, 2026‑12‑15).
-3. **Open: print the landscape, the portrait, or both?** Both are kept up to date until Will chooses.
+3. **Landscape** (Will, 2026‑12‑16: "landscape poster").
 4. **Open: the title.** "How a yak walks", unless Will wants one that puts all four-footed animals first.
