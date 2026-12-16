@@ -408,12 +408,12 @@ stateDiagram-v2
 
 | Device | Job | State at 00:48 |
 |---|---|---|
-| cast1 (Chromecast HD) | J‑6ac6c7ccbebb | Installed, the installed copy's hash matches, start‑up check passed |
-| cast2 (Chromecast 4K) | J‑7e28077f44d3 | Installed, the installed copy's hash matches. The start‑up check waits for the personal‑use hold to end |
+| cast1 (Chromecast HD) | J‑6ac6c7ccbebb | Installed, the installed copy's hash matches, its tile is on the home screen |
+| cast2 (Chromecast 4K) | J‑7e28077f44d3 | Installed, the installed copy's hash matches. The home‑screen tile check waits for the personal‑use hold to end |
 | Pixel 8 Pro | J‑dfb4655224a3 | Queued: not reachable |
 | Lenovo tablet | J‑98e388af8f12 | Queued: its debugging connection does not answer |
 
-The frame rates above come from a test app. Gompa has not been measured in this one.
+The frame rates above come from a test app. No clock from this one has been started on a device by these jobs, and Gompa has not been measured in it.
 
 **Not verified:** Metal (iOS): the changes were written and read through, but **not compiled** and not run. The settings form for Baseline on a TV or phone. GPU time on cast1.
 
