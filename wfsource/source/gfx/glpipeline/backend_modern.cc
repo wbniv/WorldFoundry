@@ -1132,6 +1132,9 @@ public:
                                 GLsizeiptr(size_t(n) * 3 * sizeof(Vert)), chunk.data());
             }
             SetupVertexAttribs();
+            // The baked per-vertex opacity is not read: the draw supplies the
+            // material's current opacity as a constant (glVertexAttrib1f(4)).
+            glDisableVertexAttribArray(4);
         }
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh->ibo);   // recorded in the VAO
         glBindVertexArray(0);
@@ -1207,9 +1210,12 @@ public:
         if (count <= 0) return;             // all culled: DrawTriangle would queue nothing
         StaticMeshGL* mesh = static_cast<StaticMeshGL*>(handle);
         // Same batch key as DrawTriangle, with the mesh as part of it.
-        const bool changedConstants = _curMesh && _curMesh->compact &&
-            (_batchOpacity != _opacity || _batchPaletteEnabled != _paletteEnabled ||
-             _batchPaletteDark != _paletteDark || _batchPaletteLight != _paletteLight);
+        // Opacity is a draw-time constant for every static mesh (it is not baked:
+        // a fade must not re-bake); the palette is one only for a compact mesh.
+        const bool changedConstants = _curMesh &&
+            (_batchOpacity != _opacity || (_curMesh->compact &&
+             (_batchPaletteEnabled != _paletteEnabled ||
+              _batchPaletteDark != _paletteDark || _batchPaletteLight != _paletteLight)));
         if ((texture != _curTexture || prelit != _curPrelit || mesh != _curMesh || changedConstants) && !BatchEmpty())
             Flush();
         _curTexture = texture;
@@ -1506,7 +1512,7 @@ private:
         // built-in program below links kVS, which decodes the compact layout
         // when u_static_compact is set.
         const bool compactDraw = _curMesh && _curMesh->compact;
-        const float drawOpacity = compactDraw ? _batchOpacity : _opacity;
+        const float drawOpacity = _curMesh ? _batchOpacity : _opacity;
         const bool opaque = !_customProgram && drawOpacity >= 1.0f && !_alphaCutout;
         const bool opaqueTex = opaque && _curTexture && !_modulateTexture;
         // Wholly ordinary eligible batches take the no-palette program;
@@ -1619,9 +1625,9 @@ private:
             const size_t count = mesh.index32 ? _idx32.size() : _idx16.size();
             const size_t bytes = mesh.index32 ? count * sizeof(uint32_t) : count * sizeof(uint16_t);
             glBindVertexArray(mesh.vao);
+            glVertexAttrib1f(4, _batchOpacity);     // every static mesh: opacity is not baked
             if (mesh.compact)
             {
-                glVertexAttrib1f(4, _batchOpacity);
                 glVertexAttrib4f(5,
                     float((_batchPaletteDark >> 16) & 255) / 255.f,
                     float((_batchPaletteDark >> 8) & 255) / 255.f,

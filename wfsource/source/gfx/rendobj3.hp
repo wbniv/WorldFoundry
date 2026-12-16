@@ -162,7 +162,7 @@ private:
 		STATIC_SHARED_COPY,				// copy constructor: shares vertices/materials with another object
 		STATIC_UNBAKEABLE,				// state varies inside a material run, or the backend refused
 		STATIC_CHURN,					// invalidated repeatedly (materials re-applied per frame)
-		STATIC_NO_OPAQUE				// every run is translucent: nothing to bake
+		STATIC_NO_OPAQUE				// no faces: nothing to bake (every run is baked, whatever its opacity)
 	};
 	StaticMeshBake* _staticBake = NULL;
 	uint16 _staticVersion = 0;			// bumped whenever the primitives are rebuilt

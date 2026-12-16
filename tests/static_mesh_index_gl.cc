@@ -35,12 +35,12 @@ static void Pixel(int x, int y, unsigned char r, unsigned char g, unsigned char 
     Require(p[0] == r && p[1] == g && p[2] == b, "wrong pixel after indexed draw");
 }
 
-static void PixelRedNear(int x, int y, int expected)
+static void PixelRedNear(int x, int y, int expected,
+                         const char* what = "wrong opacity from compact per-draw constant")
 {
     unsigned char p[4] = {};
     glReadPixels(x, y, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, p);
-    Require(std::abs(int(p[0]) - expected) <= 1 && p[1] == 0 && p[2] == 0,
-            "wrong opacity from compact per-draw constant");
+    Require(std::abs(int(p[0]) - expected) <= 1 && p[1] == 0 && p[2] == 0, what);
 }
 
 static size_t Gpu(RendererBackend* backend)
@@ -120,6 +120,27 @@ int main(int argc, char** argv)
     backend->SetOpacity(1.f);
     backend->DestroyStaticMesh(compact);
     Require(Gpu(backend) == 0, "compact cleanup retained GPU bytes");
+
+    // Opacity is not baked, in the older layout either: a mesh baked at
+    // opacity 1 takes each draw's opacity (Mesh mattes plan, step 2), so a
+    // fade never needs a re-bake.
+    {
+        // Green 0.001 is no byte value (so the legacy layout) and still reads 0.
+        RBStaticTriangle faded[2] = {Triangle(-.9f, 1, .001f, 0), Triangle(.1f, 1, .001f, 0)};
+        RBStaticMeshHandle old = backend->CreateStaticMesh(faded, 2);
+        Require(old && Gpu(backend) == 2 * 3 * 76, "faded mesh did not use the legacy stride");
+        glClear(GL_COLOR_BUFFER_BIT);
+        backend->SetOpacity(.25f);
+        backend->DrawStaticTriangles(old, &first, 1, nullptr, true);
+        backend->SetOpacity(.75f);
+        backend->DrawStaticTriangles(old, &second, 1, nullptr, true);
+        backend->EndFrame();
+        PixelRedNear(16, 24, 64, "legacy static mesh did not take the draw's opacity");
+        PixelRedNear(48, 24, 191, "legacy static mesh did not take the draw's opacity");
+        backend->SetOpacity(1.f);
+        backend->DestroyStaticMesh(old);
+        Require(Gpu(backend) == 0, "faded legacy cleanup retained GPU bytes");
+    }
 
     // An arbitrary float color cannot be byte-exact. Bake it with the old
     // layout and compare its pixel to the unchanged streaming path.
