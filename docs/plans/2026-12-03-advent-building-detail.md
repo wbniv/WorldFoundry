@@ -206,6 +206,8 @@ Three faults found on the way, each with a test in [test_advent_rooftops.py](../
 
 Will looked at days 1 and 2 on the TV (the slates and the eaves of `76c1a3da4`): "1 and 2 look fine".
 
+**Accepted, 2026‑12‑17.** Asked whether the four new roofs are right, and the other corrected houses (days 3, 5, 6, 7, 12, 17, 18, 19, 20 and 24), Will answered "yes" to both.
+
 ### Verification of the twelve houses, 2026‑12‑17
 
 1. All the Advent tests and the Forth check, in containers.
