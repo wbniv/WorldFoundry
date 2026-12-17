@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/4033e9569) | Dutch village: roofs wear roof textures, not the fry shop's signs |
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/0c3bb42b0) | Dutch village: Rain setting (On/Off, default On, live); phone settings asset and registry row |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/51e87602b) | Dutch Cuckoo Village: cast1 frame rate with the house textures |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/4aca75613) | Dutch Cuckoo Village: Codex-painted brick, plaster and roof textures on every house |
@@ -13,6 +14,11 @@
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/bb5afed8d) | Plan Dutch Cuckoo Village and its animated canal town |
 
 <!--history-meta v1
+4033e9569	author	Will Norris
+4033e9569	added	12
+4033e9569	deleted	0
+4033e9569	files	1
+4033e9569	body	The roof list was "every texture after the walls", so it took in the four\nshop signs added on 2026-12-06. It now picks roofs by name. The hall, weigh\nhouse, boat shed and mills use the pantile and slate textures too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 0c3bb42b0	author	Will Norris
 0c3bb42b0	added	3
 0c3bb42b0	deleted	2

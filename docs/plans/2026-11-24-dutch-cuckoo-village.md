@@ -322,6 +322,8 @@ Will asked for the fixes Lantern Bridge needed on the device to be applied here 
 
 ### Roofs that were just lines, 2026‑12‑17
 
+**Accepted by Will on cast1, 2026‑12‑17**, with De Dampkring without its hanging sign.
+
 Will: "roofs on some buildings in dutch village are just lines instead of roof texture". The fry shop's signs joined the
 houses' texture page on 2026‑12‑06, and the roof list was "every texture after the walls", so it took in the four signs: about half the
 houses wore a stretched menu board. The list now picks the roof textures by name. The town hall, its spire, the weigh house, the

@@ -1,6 +1,6 @@
 # Advent 24 Buildings: stars and moon
 
-**Status:** built and measured on cast1, 2026‑12‑17 (30 fps at the defaults and at Night, three launches); the stars twinkle [as real ones do](#natural-twinkle-20261217) since then. Will, 2026‑12‑17: "stars ok". Open: his look at the smoke and the moon. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
+**Status:** built and measured on cast1, 2026‑12‑17 (30 fps at the defaults and at Night, three launches); the stars twinkle [as real ones do](#natural-twinkle-20261217) since then. Will, 2026‑12‑17: "stars ok", then "ok" to the chimney smoke and the moon at Night on cast1. Done. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
 
 **State, 2026‑12‑16: built, checked on the desktop and measured on cast1 (30 fps in every setup); Will’s look on the TV is open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 882 triangles (it was 40 158), and both normal levels are rebuilt. Each star is its own actor since then, with five settings, and the chimney smoke was rebuilt ([stars](#one-actor-for-each-star-and-five-star-settings-2026-12-16), [smoke](#chimney-smoke-2026-12-16)). Not done: Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
 
@@ -544,14 +544,14 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 - [x] **Before and after evidence.** The [first captures](../diagnostics/2026-12-13-advent-night-sky/README.md) and those of this date beside them.
 - [x] n/a — **Shared state restored.** No device and no shared setting was touched.
 - [x] **Docs.** This plan, the evidence README and the level README.
-- [ ] **TODO.** Left to the landing.
+- [x] **TODO.** Moved to Done, 2026‑12‑17.
 - [x] **Commits.** On branch `advent-night-sky`, pushed.
 - [x] **Cleanup.** Landed on `2026-new-level` on 2026‑12‑16; the worktree and the branch are removed.
 
 **Not verified:**
 
 - How much room is left above 30 fps on cast1. (More than one launch was measured on 2026‑12‑17.)
-- How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.
+- ~~How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.~~ Accepted by Will on cast1, 2026‑12‑17.
 - The twinkle in motion by eye. Its steps and its steadiness were measured from frames.
-- Detail LOD and the mip maps, which this work did not touch.
+- Detail LOD and the mip maps, which this work did not touch; now under Advent building detail in `TODO.md`.
 - The moon's direction of light for the southern hemisphere: the level shows the northern view everywhere.

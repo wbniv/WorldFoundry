@@ -82,3 +82,19 @@ def test_bundle_toc_order_is_the_manifest_order(tmp_path, monkeypatch):
         assert data[offset:offset + size] == (LEVELS / f'{clock}-standalone.iff').read_bytes(), clock
     assert read_menu(data) == dict(version=1, levels=len(ids), title=MANIFEST.title, prompt=MANIFEST.prompt,
                                    entries=[(i, e.menu_name) for i, e in enumerate(MANIFEST.entries)])
+
+
+def test_the_clocks_tests_need_none_of_the_main_games_levels():
+    """A checkout without the Mario levels once could not even start this file."""
+    import level_menu_harness
+    assert "PLAIN_BUNDLES" not in vars(level_menu_harness), "read the main game's level list only when a test asks for it"
+
+
+def test_every_committed_clock_has_the_rotation_timer():
+    """Yule Lads' Cove was committed without it on 2026-12-17: a plain build.sh run leaves it out; build with WF_ROTATION_TIMER=1."""
+    names = [word for line in (ROOT / "wflevels/clocks-menu.manifest").read_text().splitlines() if line.startswith("level ")
+             for word in line.split() if word.endswith("-standalone.iff")]
+    assert len(names) > 10
+    without = [name for name in names if (ROOT / "wflevels" / name).exists()
+               and (ROOT / "wflevels" / name).read_bytes().count(b"wf-rotation-tick") < 2]
+    assert not without, without

@@ -18,7 +18,7 @@
 | 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the Pixel and the tablet |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
-**Triangles:** 37 928 of 38 000 in the app level (`actor-map.json`) since 2026‑12‑17, so **72 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 079 of them (27 295 on 2026‑12‑16, 27 085 before this work); the rest stay in memory, so the cap counts them either way.
+**Triangles:** 37 974 of 38 000 in the app level (`actor-map.json`) since the [painted roof tops](#painted-roof-tops-days-5-9-14-and-23-20261217), so **26 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 079 of them (27 295 on 2026‑12‑16, 27 085 before this work); the rest stay in memory, so the cap counts them either way.
 
 ### Finishing it
 
@@ -127,6 +127,86 @@ Each picture shows the house before and after, beside its art: [1](../diagnostic
 **Doors and rings.** The rings are measured in the art itself, by rays from the middle and a fitted circle. Before this, a door was placed from a hand‑written table, and its test read the same table. Off by more than 0.1 m and left alone, as agreed: day 8 (0.89 m above the middle of its blank panel), 22 (about 0.36 m) and 21 (about 0.2 m). These three have a panel, not a ring.
 
 **Triangles, 37 928 of 38 000.** To pay for the arches, the crown and the dormers, these went: the back side of every forest tree, four faces of the crown that point straight back, the undersides of the arched frames, and the 7 cm ledge behind each arched frame’s bottom bar. No camera of the level sees the trees’ backs, the crown’s backs or the arches’ undersides (the first two are tested against every eye); the ledge would show its edge from above, and cannot be told from the painted sill. The arches have seven straight pieces: with four there was a corner at the top, and they looked pointed.
+
+### Painted roof tops: days 5, 9, 14 and 23, 2026‑12‑17
+
+Will, asked whether the plain white tops of days 5, 9 and 23 and day 14’s plain blue roof should get a texture: "sure, why not?"
+
+| Day | Was | Now |
+|---|---|---|
+| 5 | A plain white disc | Stone flags, swept in the middle, with snow blown against the battlements |
+| 9 | Plain white, the left tower’s top nearly black | Flags with snow behind the merlons and along the towers; both tower tops alike |
+| 14 | One plain blue | Blue glazed tiles in rolls and courses, snow on the ridge, along the eaves and in some channels |
+| 23 | A plain white disc | Red metal plates round a snowy ventilator, snow at the rim |
+
+[![The four tops before (upper row) and after: days 5, 9, 14, 14 from the left, 23](2026-12-03-advent-building-detail/roof-tops-before-after.png)](2026-12-03-advent-building-detail/roof-tops-before-after.png)
+
+Two 256 × 256 pictures painted in code ([rooftops.py](../../wflevels/advent_24_buildings/rooftops.py)) replace the plain faces, so the texture itself costs no triangles. Like day 17’s copper they have no checkbox.
+
+Three faults found on the way, each with a test in [test_advent_rooftops.py](../../tests/test_advent_rooftops.py):
+
+- **Day 9’s dark left tower.** Its top named one corner twice, so it had no normal and was shaded as if it faced away.
+- **Day 14’s roof vanished from the low side views.** Roof faces are one‑sided. It now has dark red boards under the eaves (60 triangles), paid for by the 48 of the low roof that lay hidden under the raised one.
+- **A thin red line across day 14’s tiles** was the top of the wall coming through; the eaves are 5 cm higher.
+
+### Verification of the roof tops, 2026‑12‑17
+
+1. All the Advent tests and the Forth check, in containers, on the rebuilt levels.
+
+   ```
+   $ python3 -m pytest -q <each of tests/test_advent_*.py, tests/test_incremental_advent.py>
+   tests/test_advent_candles_forth.py: 1 passed in 6.86s (8 s)
+   tests/test_advent_candles.py: 10 passed in 7.24s (9 s)
+   tests/test_advent_camera.py: 18 passed in 9.63s (11 s)
+   tests/test_advent_camera_transition.py: 2 passed in 11.54s (13 s)
+   tests/test_advent_detail_lod.py: 4 passed in 7.97s (9 s)
+   tests/test_advent_dependencies.py: 18 passed in 21.09s (22 s)
+   tests/test_advent_moon_accuracy.py: 7 passed in 12.40s (13 s)
+   tests/test_advent_moon_forth.py: 3 passed in 6.94s (8 s)
+   tests/test_advent_moon_geometry.py: 1 passed in 0.57s (2 s)
+   tests/test_advent_moon_phase.py: 3 passed in 1.09s (2 s)
+   tests/test_advent_fronts.py: 76 passed in 25.40s (26 s)
+   tests/test_advent_roofs.py: 3 passed in 0.99s (2 s)
+   tests/test_advent_inspect.py: 11 passed in 23.50s (24 s)
+   tests/test_advent_roof_faces.py: 22 passed in 7.41s (8 s)
+   tests/test_advent_settings.py: 12 passed in 4.82s (5 s)
+   tests/test_advent_night_sky.py: 21 passed in 10.65s (11 s)
+   tests/test_advent_rooftops.py: 9 passed in 8.06s (9 s)
+   tests/test_advent_sides.py: 73 passed in 18.60s (20 s)
+   tests/test_advent_smoke.py: 7 passed in 30.71s (31 s)
+   tests/test_advent_vram_args.py: 3 passed in 1.71s (3 s)
+   tests/test_advent_settings_hold.py: 9 passed in 39.69s (41 s)
+   tests/test_incremental_advent.py: 1 passed in 7.24s (9 s)
+   tests/test_advent_soft_bodies.py: 132 passed in 32.90s (34 s)
+   tests/test_advent_house_fixes.py: 77 passed in 243.57s (0:04:03) (245 s)
+   tests/test_advent_24_buildings_forth.py: 2 passed in 527.71s (0:08:47) (529 s)
+   tests/test_advent_sky_forth.py: 33 passed in 709.55s (0:11:49) (711 s)
+   ```
+
+   **PASS:** 558 tests.
+
+2. The four houses walked with the remote in the desktop engine, every view, and the wide view at 18:00.
+
+   ```
+   $ python3 scripts/check-advent-24-buildings.py --out /build/inspect/tops --inspect 5 9 14 23
+     ok   back in the wide view, marker on: 1 (want 1)
+   PASS
+   ```
+
+   **PASS:** the roof, left and right views of all four looked at (picture above); after the eaves were raised, day 14’s roof and whole views and the wide view again.
+
+3. On cast1.
+
+   ```
+   installed_sha256 811d875c482e58ef7f52c0a395e1705b2aa7afc65553face0517af9434afc8d0, status verified
+   summary.json: frames 6716, fps 37.2, duration_seconds 178; seconds 2 to 44, before the first key: 37.4 fps
+   ```
+
+   **PASS** for the install and the 30 fps floor, one launch. **No pictures of the four roofs from cast1:** Will was testing with the remote while the tour pressed its keys, so it photographed other houses; a second tour was cancelled when cast1 went offline.
+
+Will looked at days 1 and 2 on the TV (the slates and the eaves of `76c1a3da4`): "1 and 2 look fine".
+
+**Accepted, 2026‑12‑17.** Asked whether the four new roofs are right, and the other corrected houses (days 3, 5, 6, 7, 12, 17, 18, 19, 20 and 24), Will answered "yes" to both.
 
 ### Verification of the twelve houses, 2026‑12‑17
 

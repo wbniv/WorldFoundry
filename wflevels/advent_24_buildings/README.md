@@ -15,6 +15,7 @@ There are two levels, both made by one generator: `advent_24_buildings` is the a
 | `find_inspect_shots.py`, `inspect_shots.py` | Inspect houses: the search for a clear camera place for every view of every house, and its result. **Run it again when a house changes shape** (the command is at its top) |
 | `night_sky.py` | The places and shapes of the stars, the moon and its halo, without Blender, so the tests can check them against the camera |
 | `copper.py` | Day 17’s roof: the seams and weathering of its copper, painted into one texture |
+| `rooftops.py` | The painted tops of days 5, 9 and 23 (snowy flags, the lighthouse’s red cap) and day 14’s glazed tiles, in two textures |
 | `lit_glass.py` | Which pixels of a painted front are lit windows |
 | `smoke.py` | The chimney smoke: its puffs' path, size and opacity (the reference for the director's words) and their shared mesh |
 | `../../scripts/advent-star-chart.py` | Draws the twinkle of a high and a low star, before and now |

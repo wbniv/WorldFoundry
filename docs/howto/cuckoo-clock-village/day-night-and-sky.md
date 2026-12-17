@@ -104,7 +104,7 @@ The builder always fades the bottom 40 rows of each layer (in Blender's bottom-u
 | **Window lights** | live checkbox | On | Hides lit windows, lamps and flame glow; the sky and lights still change | Standard |
 | **Time of day** | live radio | Local | Local / Dawn / Day / Dusk / Night. Changes the look only, never the hands or the show: the sky, the lights, the windows and the lamps show 06:15, 12:00, 18:06 or 23:00 instead of the real time ([time_of_day.py](../../../wflevels/clock_common/time_of_day.py), `choice_word` and `seconds_word`) | [Standard for clocks](../../level-building.md#standard-level-settings) since 2026‑12‑15; the one departure from T1 |
 
-The setting's Dawn and Dusk are not the midpoints of the two fades, which are the same picture ([above](#the-recipe)): 06:15 is pale with most windows dark, 18:06 is deeper with most windows lit. Two levels are older than the standard: Yule Lads' Cove shows 06:00 and 18:00, so its Dawn and Dusk have the same sky and light, and the Advent level offers Dusk / Follow the clock / Day / Night.
+The setting's Dawn and Dusk are not the midpoints of the two fades, which are the same picture ([above](#the-recipe)): 06:15 is pale with most windows dark, 18:06 is deeper with most windows lit. Yule Lads' Cove follows it since 2026‑12‑17 (it showed 06:00 and 18:00, one and the same picture). One level is older than the standard: the Advent level offers Dusk / Follow the clock / Day / Night.
 
 ## Verification
 

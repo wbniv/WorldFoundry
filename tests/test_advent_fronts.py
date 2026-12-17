@@ -218,7 +218,8 @@ def test_day_fourteen_keeps_its_curved_roofs_and_their_silhouette_follows_the_tr
     """Day 14 (option B, Will 2026-12-04): the 3D curved roofs stay and take the art's two-level silhouette."""
     import json
     fit, (w, d, h, _) = build(14)
-    assert sum(1 for _, key, _ in fit.solid if key == 'slate') >= 2 * (20 * 10 + 16 * 6)          # two curved roofs, not plates
+    low, high = [sum(1 for _, key, _ in fit.solid if key == k) for k in ('tile_low', 'tile_high')]                      # two curved roofs, not plates
+    assert high == 2 * 16 * 6 and 2 * 20 * 10 - 60 <= low < 2 * 20 * 10, 'only cells under the raised roof are left out'
     trace = json.loads((ROOT / 'wflevels/advent_24_buildings/outlines.json').read_text())['14']
     cols = trace['columns']
     err = sorted(abs(fronts.silhouette_envelope(fit, (k + .5) / cols, w) - t) for k, t in enumerate(trace['top_v']))

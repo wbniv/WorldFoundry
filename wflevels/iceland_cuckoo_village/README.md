@@ -43,7 +43,7 @@ The **Smoke** settings page controls visibility, changing wind, wind and wisp cy
 From the repository root:
 
 ```sh
-bash wflevels/iceland_cuckoo_village/build.sh            # -> wflevels/iceland_cuckoo_village-standalone.iff
+WF_ROTATION_TIMER=1 bash wflevels/iceland_cuckoo_village/build.sh   # -> wflevels/iceland_cuckoo_village-standalone.iff (the timer is for the Clocks pack)
 scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village.py
 scripts/in-linux-container.sh scripts/build-wf-game-container.sh   # once: /build/wf-game/src/engine/wf_game
 scripts/in-linux-container.sh xvfb-run -a python3 tests/verify_iceland_cli_overrides.py --engine /build/wf-game/src/engine/wf_game

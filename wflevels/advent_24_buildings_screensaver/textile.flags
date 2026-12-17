@@ -2,4 +2,4 @@ PAGEX=2048
 PAGEY=2048
 PERMPAGEX=1024
 PERMPAGEY=1024
-MIPMAP_TEXTURES=terracesnow.tga,terracestone.tga,riverice.tga,snowyroofs.tga,woodsides.tga,plastersides.tga,millcap.tga,copper.tga
+MIPMAP_TEXTURES=terracesnow.tga,terracestone.tga,riverice.tga,snowyroofs.tga,woodsides.tga,plastersides.tga,millcap.tga,copper.tga,roofdecks.tga,rooftiles.tga

@@ -781,6 +781,16 @@ Will, 2026‑12‑03: "the top of the clock should be more like a dome, like the
 
     **FAIL** (2026‑12‑03). The defaults run at 29.0 fps (30.4 ms CPU, ceiling 19.6 ms), the limits at 17.6 fps, under the 30 floor. See [Cost on cast1 (layout 2)](#cost-on-cast1-layout-2).
 
+    **Re-run on layout 3, 2026‑12‑17** (Houses 24 and Cloud sea Translucent set in the TV form; Prayer wheels is now On/Off and was On; the installed Clocks app, not reinstalled, its hash not recorded; one launch, about 15:00 local, so day lighting):
+
+    ```
+    $ task chromecast:submit DEVICE=chromecast-test-01 APP=clocks WORKFLOW=check RECIPE=h24.json   # J-70b8a7680b1b
+    on-screen frame counter in seven captures, 12 to 57 s after Apply, every 7.5 s:
+    28.8 28.7 26.7 26.1 27.9 30.2 27.9   (median 27.9)
+    ```
+
+    **FAIL** against the 30 fps floor. These are counter readings, not presented-frame timing, and cover only the first minute of the Journey. The job ended early (a recipe error), and there is no 14-house run to compare. [Captures](2026-12-03-gompa-layout-and-paths/houses-24-cast1-2026-12-17.png).
+
 7. After phase E: pack, check that no newer pack APK exists, install, and confirm the level on cast1 and the tablet.
 
     ```

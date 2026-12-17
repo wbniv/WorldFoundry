@@ -98,6 +98,21 @@ def test_most_of_every_part_is_in_sight_and_every_place_fits_the_directors_numbe
             assert packed < 2 ** 24 and (packed // 32768 - 180, packed // 256 % 128, packed % 256 / 10) == (az, el, dist)
 
 
+def test_no_open_door_next_door_stands_in_the_sight_line():
+    """Day 4's right side was once seen through day 5's open door: the search had only known the doors shut."""
+    for n in range(1, 25):
+        for v, name in enumerate(L.INSPECT_VIEWS):
+            eye, look = tl.unpolar(tl.inspect_pose(n, v))
+            for d in set(range(1, 25)) - {n}:
+                hx, hy, hz = L.plaque_hinge(d)
+                a = L.OPEN_REV * math.tau
+                leaf = (hx + L.PLAQUE_R * math.cos(a), hy + L.PLAQUE_R * math.sin(a), hz)
+                line = [look[i] - eye[i] for i in range(3)]
+                u = max(0, min(1, sum((leaf[i] - eye[i]) * line[i] for i in range(3)) / sum(c * c for c in line)))
+                off = math.dist(leaf, [eye[i] + u * line[i] for i in range(3)])
+                assert off > L.PLAQUE_R, f"day {d}'s open door hides day {n}, {name} ({off:.2f} m from the sight line)"
+
+
 def test_the_cells_are_free():
     cells = [*range(L.C_SHOT0, L.C_SHOT0 + 120), *range(L.C_TOP0, L.C_TOP0 + 24), L.C_INSP, L.C_VIEW, L.C_IAZ, L.C_IZOOM, L.C_HOPT, L.C_LIFT, L.C_SHUT,
              *range(L.C_FROM, L.C_FROM + 6), *range(L.C_TO, L.C_TO + 6), *range(L.C_IHOLD, L.C_IHOLD + 4), *range(L.C_ITAP, L.C_ITAP + 4), *range(L.C_ITMP, L.C_ITMP + 8)]

@@ -36,14 +36,20 @@ def _main_cd_levels():
     return [level.path.name for level in module.load()]
 
 
-# Every tracked bundle built without a manifest, with its recipe (Taskfile.yml build-cd-iff*; the main one is wflevels/main-cd.manifest): shell.fth + these levels.
-PLAIN_BUNDLES = {
-    "wfsource/source/game/cd.iff": _main_cd_levels(),
-    "wflevels/smb-cd.iff": SMB_LEVELS,
-    "wflevels/snowgoons-cd.iff": ["snowgoons-standalone.iff"],
-    "wflevels/qbert-cd.iff": ["qbert_practice-standalone.iff"],
-    "wflevels/condo-cd.iff": ["condo_639_640-standalone.iff"],
-}
+def __getattr__(name):
+    """PLAIN_BUNDLES, read only when a test asks for it: the Clocks and Aquarium tests use this file too and have nothing
+    to do with the main game's levels."""
+    if name != "PLAIN_BUNDLES":
+        raise AttributeError(name)
+    # Every tracked bundle built without a manifest, with its recipe (Taskfile.yml build-cd-iff*; the main one is
+    # wflevels/main-cd.manifest): shell.fth + these levels.
+    return {
+        "wfsource/source/game/cd.iff": _main_cd_levels(),
+        "wflevels/smb-cd.iff": SMB_LEVELS,
+        "wflevels/snowgoons-cd.iff": ["snowgoons-standalone.iff"],
+        "wflevels/qbert-cd.iff": ["qbert_practice-standalone.iff"],
+        "wflevels/condo-cd.iff": ["condo_639_640-standalone.iff"],
+    }
 
 
 def cdpack_binary() -> Path:
