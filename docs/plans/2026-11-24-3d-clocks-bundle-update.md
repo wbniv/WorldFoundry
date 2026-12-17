@@ -1,6 +1,6 @@
 # Update the 3D Clocks bundle with finished levels
 
-**Status: plan, 2026-11-24.** Add all newly finished clock levels to the combined app and screensaver in one batch. This document plans the work; it does not itself authorize engine changes. Follow the [3D Clocks batch workflow](../howto/combine-levels-chooser-and-screensaver-launch.md#3d-clocks-batch-workflow), including standalone device checks before adding levels to the pack.
+**Status (2026‑12‑17): carried out.** Every level in the batch below is in the [manifest](../../wflevels/clocks-menu.manifest) in this order (Lava-lamp Digits as its replacement, `lava_lamp`), and the pack is installed on cast1 2026‑12‑15 ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)); the per-level TV checks in the table are recorded in each level's plan, not here. Planned 2026‑11‑24. Add all newly finished clock levels to the combined app and screensaver in one batch. This document plans the work; it does not itself authorize engine changes. Follow the [3D Clocks batch workflow](../howto/combine-levels-chooser-and-screensaver-launch.md#3d-clocks-batch-workflow), including standalone device checks before adding levels to the pack.
 
 ## Scope and inventory
 

@@ -176,7 +176,7 @@ Test each live control against the actual director as well as the reference mode
 | `wf_double_sided` | flag 8 | cards, flakes, sheets, wings, cloth: loose flat faces seen from both sides | use it on solid models (single-sided gained 5.6 FPS at Lantern Bridge) |
 | `wf_alpha_cutout` | flag 16 | holes from pure black texels (cloth, smoke wisps) | expect soft edges |
 
-The documented export list in level-building.md names `wf_texture_palette`, `wf_prelit`, `wf_alpha_cutout` and `wf_opacity` but not `wf_double_sided`; it describes the `DOUBLE_SIDED` flag only under winding. This table is the reference until that guide says so.
+The documented export list in level-building.md names `wf_texture_palette`, `wf_prelit`, `wf_alpha_cutout` and `wf_opacity`; the guide describes `wf_double_sided` separately, under winding.
 
 ## Verification
 
@@ -203,7 +203,6 @@ The documented export list in level-building.md names `wf_texture_palette`, `wf_
 - The GPU cost of large translucent sheets and veils in front of the world on cast1.
 - Steam: no village yet; spike it.
 - A matched snow comparison (original, cards, off) in one build and one camera.
-- `wf_double_sided` and mailbox 3051 in [level-building.md](../../level-building.md).
 - Cloudgate Gompa builds and poses its smoke cards, cloud sea and snow with the module. Yule Lads' Cove builds textured smoke cards with its own director and wind controls; the Dutch village and Lantern Bridge use the module only in its tests.
 
 ---

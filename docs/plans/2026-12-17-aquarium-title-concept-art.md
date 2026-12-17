@@ -32,6 +32,12 @@ sequenceDiagram
 - The minimum time is the `loading_title_min_ms` resource: 2000 for the Aquarium and WF Clocks, 0 elsewhere. It was 3000 for the Aquarium alone in the first version; Will, 2026‑12‑17: "adjust to 2 seconds instead of 3, apply same to clock levels". The level runs underneath while the title is up.
 - The About sheets keep their pictures.
 
+## Three more clocks, 2026‑12‑17
+
+Anamorphic Shards, Corolla Gauge and Lantern Bridge still used engine captures as title art. `make_art.py` now paints all three at 1280 x 720, and `clocksLoadingArt` packages the paintings. Content references: the shards plan's own [illustration](2026-12-17-aquarium-title-concept-art/refs/anamorphic_shards.png), the Corolla Gauge [concept mockup](2026-11-24-corolla-gauge/concept-mockup.png) (nearly square, so repainted wide) and a Lantern Bridge capture used for layout only. All 19 clock title screens are now paintings.
+
+`tests/test_loading_art.py`: 44 passed. Not verified: no APK was built, and none of the three was seen on a device.
+
 ## Verification
 
 1. `tests/test_loading_art.py` and `task test-screensaver-loading-state` pass.

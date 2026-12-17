@@ -31,13 +31,16 @@ wf_game {switches} [level#]
 | `-width=N` / `-height=N` | Linux (X11), web | Window size in pixels — and, with `-record_video` / `WF_GAME_SCREENSHOT_PPM`, the capture size (default 640 × 480). Parsed by the platform layer (`hal/linux/platform_init.cc`); since 2026‑09‑19 the game parser recognises them too (before that `-height=` was mistaken for `-h` and exited with usage). |
 | `-xpos=N` / `-ypos=N` | Linux (X11) | Window position |
 | `-fullscreen` / `-window` | Linux (X11) | Fullscreen at the screen's size (`_NET_WM_STATE_FULLSCREEN`; `-width/-height` still override the capture size) / windowed |
-| `--vram-width=N` | always | Total VRAM box width (default 1024) |
-| `--vram-height=N` | always | Total VRAM box height (default 512) |
+| `--vram-width=N` | always | Total VRAM box width (default 8192) |
+| `--vram-height=N` | always | Total VRAM box height (default 8192) |
 | `--vram-slot-width=N` | always | Transient texture slot width (default 256) — raise for textures > 256² (e.g. 1024 for moon Site 01) |
 | `--vram-slot-height=N` | always | Transient texture slot height (default 256) — raise for textures > 256² |
+| `--vram-perm-width=N` / `--vram-perm-height=N` | always | Permanent texture page limit (default 8192) |
 
-> **High-res textures:** a texture wider/taller than the transient slot (256²)
-> aborts at load (`texture.cc:74`). Size `--vram-width/height` and
+> **High-res textures:** this applies to levels cooked without their page sizes (`VRPG`); for later
+> cooks the engine sizes the slots from the level and these switches are upper limits. In an older
+> level a texture wider/taller than the transient slot (256²)
+> aborts at load (`texture.cc:88`). Size `--vram-width/height` and
 > `--vram-slot-width/height` to fit — see `task run-moon` and the
 > [level-design troubleshooting note](level-design-troubleshooting.md). Not
 > web-specific; native needs the same switches.
@@ -57,7 +60,7 @@ so a red is detectable (`0` = pass).
 | `--wfmut-thread-test` | `WF_DEBUG_BRIDGE` or `WF_ENABLE_EDITOR` | Cross-thread death-test — expected to abort inside the X5 guard. |
 | `--debug-port N` | `WF_DEBUG_BRIDGE` | Debug-bridge listen port (default 7777). `0` disables the bridge. |
 | `--debug-bind ADDR` | `WF_DEBUG_BRIDGE` | Debug-bridge bind address (default `127.0.0.1`). |
-| `--debug-print-actors` | always | Dump the actor table after level load. |
+| `--debug-print-actors` | `DO_TEST_CODE` | Dump the actor table after level load. |
 | `--editor` | `WF_ENABLE_EDITOR` | Start the collaborative editor instead of the game. |
 | `-record_video` | `DESIGNER_CHEATS` | Capture frames to video (size from `-width`/`-height`). |
 

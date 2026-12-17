@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make title-screen concept art (the Aquarium's tanks, and two WF Clocks levels) with Codex's built-in image generator.
+"""Make title-screen concept art (the Aquarium's tanks, and five WF Clocks levels) with Codex's built-in image generator.
 
     python3 make_art.py [-h] [--jobs N] [--redo] [NAME ...]   # default: every tank whose art/<name>.png is missing
 
@@ -28,7 +28,10 @@ ABOUT = ROOT / 'docs/plans/2026-12-15-aquarium-about/art'
 CONTENT = {'aquarium': ROOT / 'docs/plans/2026-09-30-aquarium-chromecast/frame-b-1920x1080.png',
            'aquarium_plants': ABOUT / 'planted-tank.png'}
 CLOCKS = {'minute_machine': ROOT / 'docs/diagnostics/clocks-title-review-2026-12-14/minute_machine.png',
-          'tide_harbour': ROOT / 'docs/plans/2026-12-15-tide-harbour-temples-skyline-concept.png'}
+          'tide_harbour': ROOT / 'docs/plans/2026-12-15-tide-harbour-temples-skyline-concept.png',
+          'anamorphic_shards': HERE / 'refs/anamorphic_shards.png',  # the plan's original-illustration.svg
+          'corolla_gauge': ROOT / 'docs/plans/2026-11-24-corolla-gauge/concept-mockup.png',
+          'lantern_bridge': ROOT / 'docs/plans/2026-12-04-lantern-bridge-water-from-dutch-village/after.png'}
 MODEL, EFFORT = 'gpt-6.1-terra', 'high'
 
 

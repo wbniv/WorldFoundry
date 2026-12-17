@@ -144,7 +144,8 @@ See the [implementation plan](plans/2026-10-19-chromecast-multiple-apk-commands.
 ## Aquarium screensaver
 
 The separate `android/screensaver` APK runs a live aquarium level Dream and a
-fullscreen launcher activity. It selects one of eight tanks at Dream startup,
+fullscreen launcher activity. It selects one tank of the
+[roster](../wflevels/aquarium-menu.manifest) at Dream startup,
 using the tank choice exposed by the selected Dream to the coordinator tray.
 It has no phone-controller prompt, QR code, or phone server. Build and freeze
 its APK locally, then use the
@@ -169,7 +170,7 @@ For a repeatable Dream capture through the coordinator, run:
 
 ```sh
 task chromecast:queue
-task chromecast:submit DEVICE=chromecast-test-01 APP=screensaver WORKFLOW=dream-check APK=/path/frozen-screensaver.apk ASYNC=true
+task chromecast:submit DEVICE=chromecast-test-01 APP=aquarium WORKFLOW=dream-check APK=/path/frozen-screensaver.apk ASYNC=true
 task chromecast:watch JOB=J-example
 task chromecast:evidence JOB=J-example OUT=docs/diagnostics/screensaver-cast1-check
 ```
@@ -180,7 +181,7 @@ idle timeout and restores the prior settings and foreground when it finishes.
 It does not remove cast1's persistent aquarium Dream selection.
 
 ```sh
-task chromecast:submit DEVICE=chromecast-test-01,chromecast-test-02 APP=screensaver WORKFLOW=dream-check APK=/path/frozen-screensaver.apk ASYNC=true
+task chromecast:submit DEVICE=chromecast-test-01,chromecast-test-02 APP=aquarium WORKFLOW=dream-check APK=/path/frozen-screensaver.apk ASYNC=true
 task chromecast:watch BATCH=B-example
 task chromecast:evidence BATCH=B-example OUT=docs/diagnostics/screensaver-dream
 ```

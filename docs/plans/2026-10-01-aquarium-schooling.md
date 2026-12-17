@@ -1,6 +1,6 @@
 # Ten more fish that school and swarm around the player's fish
 
-Status: **proposed** (2026‑10‑01 17:55 (+07) = 10:55 UTC, revised 18:40 after the user asked "did you research swarming before implementing anything?": **the first draft had not**, see § Research); nothing is built. The mockups are of the *behaviour* (a simulation in the tank's real proportions); the engine implementation is Forth. Tier ranks below are recommendations; ranking is set in `TODO.md` by a Fable session.
+Status: **built: Phases 1–2 run on the Chromecast (`ace2e0be`, `0797aab2`), the dart startle from Phase 3 landed (`8b23b54d`), and the school is in the seven-tank app (`673d8f31`); Phase 0, the rest of Phase 3 and Phase 4 are open.** First written as proposed (2026‑10‑01 17:55 (+07) = 10:55 UTC, revised 18:40 after the user asked "did you research swarming before implementing anything?": **the first draft had not**, see § Research), when nothing was built. The mockups are of the *behaviour* (a simulation in the tank's real proportions); the engine implementation is Forth. Tier ranks below are recommendations; ranking is set in `TODO.md` by a Fable session.
 
 - [ ] Phase 0: measure first: ten **static** extra fish, what do they cost on Linux and on the Chromecast?
 - [x] Phase 1: the fish rig made per-fish, and ten more fish in the level (**done 2026‑10‑01**)

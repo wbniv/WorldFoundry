@@ -1,6 +1,6 @@
 # Per-level MAX_ACTIVE_ROOMS
 
-**Status:** Parked — defer until after first level ships  
+**Status:** Done 2026‑06‑12 by another route: an optional `'SLOT'` field in the level's RAM chunk sets the active room-slot count (absent = 3; moon 9, filesys 1), read in `wfsource/source/game/level.cc` (`628e9311`, `f6c7ae35`). Earlier: parked — defer until after first level ships  
 **Date:** 2026-05-17  
 **Investigation:** [docs/qbert/investigations/2026-05-10-qbert-engine-caps.md](../../WorldFoundry.2026-new-level/docs/qbert/investigations/2026-05-10-qbert-engine-caps.md)
 

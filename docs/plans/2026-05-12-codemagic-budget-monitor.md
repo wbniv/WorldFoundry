@@ -1,6 +1,6 @@
 # Codemagic budget: caching + monitor + bleed reduction
 
-**Status:** PARTIAL.
+**Status:** PARTIAL — steps 1, 2, 6 and 7 landed (`ios-simulator-debug` now has a `cache:` block, `codemagic.yaml:91`, so the step-2 bullet below is stale); step 3 open (`android-apk-debug` is still defined twice, `codemagic.yaml:21` and `:762`); steps 4–5 not checked.
 
 > **2026‑11‑27: the monitor moved off GitHub Actions.** It now runs from the `codemagic-budget.timer` systemd user timer on the same UTC schedule (`scripts/install-codemagic-budget.sh`, `scripts/codemagic-budget-run.sh`), keeps its state in `~/.local/state/wf/codemagic-budget.json`, and adds a desktop notification beside PagerDuty. `.github/workflows/codemagic-budget.yml`, named below, is deleted. See [the retirement plan](2026-11-27-retire-github-actions.md).
 

@@ -344,15 +344,15 @@ No hard blockers — Jolt is functional and all scripting engines are smoke-test
 ### Dead code
 - **Batch 8** — Jolt replaces WF physics (in progress).
 - **`hal/_list` + `hal/_mempool` migration** — refactor `MsgPort` onto `cpplib`/`memory`, then delete the HAL remnants.
-- **`eval/` (120 LOC)** — tool-side callers need porting to the Blender plugin first.
+- **`eval/` (120 LOC)** — removed; `wfsource/source/eval` is no longer in the tree.
 
 ### Content pipeline
 - **Blender → `cd.iff` pipeline** — Phases 2a–2c landed (37 objects, valid Jolt bodies); real path/channel keyframes remain.
-- **iffcomp: Rust is primary** — four implementations pass the torture test; Rust (`iffcomp-rs/`) is going-forward, C++ is the oracle, Go/Node.js superseded.
+- **iffcomp: Rust is primary** — Rust (`wftools/iffcomp-rs/`) is going-forward and C++ was the oracle; the Go port is no longer in the tree.
 
 ### Larger / deferred work
-- **Audio (miniaudio)** — Phases 1–5 complete; the API is Lua-only (not mailbox-wired), so the other seven engines can't trigger music or SFX.
-- **Mobile port** — Android Phases 1+2 done; immediate-mode-GL retirement step 4c (real directional-lighting/fog/matte shader ports, not stubs) remains, and iOS is blocked on Android.
+- **Audio (miniaudio)** — Phases 1–5 complete; SFX are mailbox-wired (`EMAILBOX_SOUND`) so any scripting engine can trigger them, while the music mailboxes are still deferred.
+- **Mobile port** — Android is closed (2026‑04‑18); iOS draws the engine's frames on the Simulator (Phase 2C‑B, 2026‑10‑01).
 - **Multiplayer / voice / mobile input** — blocked on the mobile port.
 - **Steam packaging** — Phases 1+2 done; depot build + store page deferred, blocked on a Steamworks partner account and capsule art.
 

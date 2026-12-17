@@ -36,7 +36,7 @@ Recall session starts.
 Device work uses the shared coordinator. After deploying the reviewed Primes
 registration, use the frozen APK path from the receipt:
 
-For a single terminal command that authenticates the reviewed upgrade, installs
+For a single terminal command that checks the coordinator's capabilities, installs
 on Chromecast 1, verifies remote controls, and saves all output/evidence:
 
 ```sh
@@ -45,7 +45,7 @@ python3 android/prime-numbers/install.py
 
 The installer writes `docs/diagnostics/prime-numbers-chromecast/installation.log`
 and persists job IDs before watching, so interruption can resume the same jobs.
-It never asks for a password in chat; sudo authentication stays in the terminal.
+It needs no sudo and never upgrades the coordinator.
 If an install or check job ends with `needs-local-setup`, it automatically runs
 one bounded coordinator reconnect sequence, waits for completion, saves its evidence,
 and submits a replacement workflow job. An interrupted reconnect resumes its
@@ -80,15 +80,10 @@ automated button presses both reach the app and can invalidate navigation
 assertions. A failed check saves its evidence; investigate that output before
 using `--retry-check`.
 
-The registration upgrade uses the existing maintenance/drain/rollback helper:
-
-```sh
-sudo python3 android/bomberman/deploy-coordinator.py --review android/prime-numbers/deploy-review.json
-```
-
-The review pins previous and new adapter hashes. Regenerate and review it if
-either installed code or local adapters change; a mismatch stops before mutation.
-Deployment preserves reservations and queued jobs and waits for active sessions.
+The app registration and the `prime-study` validator are part of the coordinator
+service, which is upgraded from its own repository (see the
+[device coordinator guide](../../docs/device-coordinator.md#service-administration)).
+`deploy-review.json` here is the record of the original registration upgrade.
 
 ## Verified release, 2026-10-06
 

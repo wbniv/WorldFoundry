@@ -1,6 +1,6 @@
 # Plan: `scripts/fetch-paper.py` — closed-access paper acquisition
 
-**Status:** PARTIAL — Unpaywall (row #1) + input normalisation done (`fe55ab9b`); remaining source rows (OpenAlex, Semantic Scholar, arXiv, …) not implemented.
+**Status:** PARTIAL — Unpaywall (row #1) + input normalisation done (`fe55ab9b`); rows 2–5 and 9–12 followed the same day (`9a9218af`, `acfe25b2`; OpenAlex, Semantic Scholar, arXiv and CORE are in `scripts/fetch-paper.py`); rows 6–8 (Internet Archive Scholar, OpenAIRE/BASE, author-page heuristic) not implemented.
 
 ## Context
 

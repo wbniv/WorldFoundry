@@ -9,13 +9,13 @@ Node.js versions (the Go and Node.js experiments were removed).
 
 ```
 cargo build --release
-# binary: target/release/iffcomp-rs
+# binary: target/release/iffcomp
 ```
 
 ## Usage
 
 ```
-iffcomp-rs [-o=<file>] [-binary|-ascii] [-v] [-q] <input.iff.txt>
+iffcomp [-o=<file>] [-binary|-ascii] [-v] [-q] <input.iff.txt>
 ```
 
 | Flag | Default | Meaning |

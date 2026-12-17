@@ -40,7 +40,7 @@ see and hear each other without leaving the tool.
 | Edit Position / Orientation / a movement field → the **viewport updates live** | ✅ (subset — see [Live viewport preview](#live-viewport-preview)) |
 | Duplicate / delete actors | ✅ (live for templated actors; otherwise on reload) |
 | Save back to `.lev`; compile `.lev` → `.iff` | ✅ |
-| Voice + video calling between editor instances in the same room | ✅ (LAN, Linux) |
+| Voice + video calling between editor instances in the same room | ✅ (WebRTC, LAN or internet) |
 | Real-time multi-user co-editing over a network (presence, relay, chat, disk persistence) | ✅ (WebSocket relay; only at-rest **BYOK** snapshot encryption is deferred — see [Known limitations](#known-limitations)) |
 | Run the **whole editor in a web browser** (WASM/WebGL2) — same C++ ImGui app, co-edit + presence + chat over the relay | ✅ (Linux build cross-compiled to Emscripten; **voice + video too**, via the browser's WebRTC — see [Running in the browser](#running-in-the-browser-wasmwebgl2)) |
 
@@ -61,15 +61,17 @@ The editor is gated behind `WF_ENABLE_EDITOR` and built as a **Debug** CMake bui
 ```bash
 # from the repo root
 cmake -S . -B build-editor -DWF_ENABLE_EDITOR=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build-editor --target wf-edit -j
+cmake --build build-editor --target wf_edit -j
 ```
+
+or `task build-wf-edit`, which runs the same two commands and fails if the binary is left stale.
 
 This produces `build-editor/wf-edit`. Debug host builds default to
 ASan+UBSan; pass `-DWF_ASAN=OFF` if you need a faster (un-instrumented) editor.
 
 `WF_ENABLE_EDITOR=ON` also implies `WF_ENABLE_CRDT=ON` (the editor owns the `Doc`).
-The `task build-editor` Taskfile target builds the CRDT smoke tests and runs them; the
-editor binary itself comes from the `cmake … -B build-editor` invocation above.
+The `task build-editor` Taskfile target also builds the editor/dev engine and runs the CRDT
+smoke tests before building the editor binary.
 
 ### Voice + video prerequisites
 
@@ -313,8 +315,8 @@ the snow:
 |---|---|
 | ![House resting on the snow](../tests/screenshots/wfedit_m3_before.png) | ![House lifted off the snow after a Position edit](../tests/screenshots/wfedit_m3_after.png) |
 
-**What propagates live (v1):** `Position`, `Orientation`, and ~15 movement/physics
-fields — `Mass`, `Mobility`, `Step Size`, `Max Ground Speed`, and the rest of that set.
+**What propagates live:** `Position`, `Orientation`, and the common/movement/mesh OAD
+fields — `Mass`, `Mobility`, `Step Size`, `Max Ground Speed`, and the rest of the 77-field map.
 Editing these moves/rotates the actor or changes its physics behaviour across stepped
 frames.
 
@@ -323,10 +325,9 @@ frames.
 actor is unchanged. Most of these (elasticities, bounding box, script, notes) produce no
 visible change even when applied.
 
-> The ~15-field limit is in the **editor's bridge**, not the engine: the engine's mutation
-> API (`wfmut`) now accepts 77 fields (auto-generated from the schema), but the editor's
-> `engine_bridge` keeps its own ~15-entry name→path table for routing panel edits. Widening
-> the editor's live-preview coverage to match is a planned follow-up.
+> The editor's `engine_bridge` routes panel edits through a generated name→path table
+> (`engine/wf_edit/name_to_path_generated.inc`, 77 entries), the same field set the engine's
+> mutation API (`wfmut`) accepts.
 
 Sync is **one-way**, `Doc` → engine: the viewport reflects your edit because the engine
 re-renders the mutated actor; physics moving an actor does **not** write back into the
@@ -355,8 +356,8 @@ brings snowgoons to 37 actors):
 
 ![Outliner after duplicating the House — 37 actors, the new House selected](../tests/screenshots/wfedit_outliner_struct.png)
 
-> There is **no undo** for add/delete in v1. Save deliberately (it overwrites the `.lev`),
-> and keep your `.blend` as the golden source.
+> Add/delete can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Save deliberately (it overwrites the
+> `.lev`), and keep your `.blend` as the golden source.
 
 ---
 
@@ -427,7 +428,7 @@ meter per peer, and **Mute mic** / **Cam off** buttons:
 
 Two editor instances in the same room (`--room=demo-266485`), each seeing the other. The
 peer has no camera, so it shows as a coloured initials avatar (**E** for "Editor", the
-fixed v1 display name); the self row reads *[cam off]* with *Unmute mic* / *Cam on* toggles:
+default display name); the self row reads *[cam off]* with *Unmute mic* / *Cam on* toggles:
 
 ![Collaborators panel — a second instance appears as the "Editor" peer (initials avatar) in the same room](../tests/screenshots/wfedit_collab.png)
 
@@ -436,7 +437,8 @@ multicast group `239.255.42.99:9877`, filtered by room ID. Voice is
 [Opus](https://opus-codec.org/) (48 kHz mono, 20 ms frames) over UDP; video is
 [VP8](https://www.webmproject.org/vp8/) (libvpx) from a V4L2 camera over UDP, fragmented to
 fit the MTU. Each editor binds **ephemeral** UDP ports (OS-assigned), so several instances
-can run on one machine. Your display name is currently fixed to *"Editor"*.
+can run on one machine. Your display name defaults to *"Editor"* and can be changed in the editor
+(it persists to `identity.json`).
 
 **Limitations:** audio is a flat stereo mix (no spatialisation). Text chat rides the separate
 WebSocket co-editing relay, not this voice/video path. If `/dev/video0` is absent you appear
@@ -469,7 +471,7 @@ peer-to-peer (or via TURN), never through the tunnel.
   shows *Establishing → Registering → Resolving*; if it can't (outbound port 7844 blocked, or
   Cloudflare rate-limited the account-less tunnel), it reports the reason instead of hanging.
 - **Ephemeral:** the link lives only for that session, and account-less quick tunnels are
-  rate-limited. For durable/team hosting, run a named tunnel or a fixed relay (planned).
+  rate-limited. For durable/team hosting, run a [named tunnel](#named-tunnel--durable-rate-limit-free-stable-hostname).
 
 #### Two computers
 
@@ -668,8 +670,8 @@ workflow — they exist so the editor can be proven headlessly.
   room). The one deferred piece is **BYOK** at-rest snapshot encryption: the relay's
   snapshot writer takes a `wrap: bytes → bytes` hook that is identity today, leaving room
   to drop in customer-key encryption later without re-encoding existing snapshots.
-- **Voice/video is LAN-only** (multicast discovery; no STUN/relay/remote peers). Text chat
-  is available separately over the WebSocket co-editing relay.
+- **Voice/video across strict NATs needs a TURN server** (none is hosted for you; see
+  [Calls over the internet](#calls-over-the-internet-stun--turn)).
 - **Live viewport preview** covers Position/Orientation + all 77 common/movebloc/mesh OAD
   fields (the full generated field map) — they propagate live through the CRDT→engine
   bridge. The one exception is **mesh geometry** (Model Type / Tiles / Map): the value
@@ -694,8 +696,7 @@ workflow — they exist so the editor can be proven headlessly.
   Blender/`.lev` source. See the [load-binary-iff plan](plans/2026-05-25-wf-edit-load-binary-iff.md).
 - **Native build is Linux/X11 only.** Wayland and native mobile hosts are v2+. The editor
   also runs as a **WASM/WebGL2 browser build** ([Running in the browser](#running-in-the-browser-wasmwebgl2)),
-  which is cross-platform via the browser but drops voice/video and Save+Compile (native+web
-  seed interop is a tracked follow-up — see that section).
+  which is cross-platform via the browser but has no Save or Save+Compile (export the `.lev` instead).
 
 ---
 

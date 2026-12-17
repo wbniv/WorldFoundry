@@ -1,6 +1,6 @@
 # Lighthouse clock
 
-Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; this plan records no device result.
+Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; cast1 showed it at 56.0 FPS on 2026‑12‑15 ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)); this plan records no other device check.
 
 ## Experience and reading
 

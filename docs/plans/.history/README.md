@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/08ce51f65) | Docs: sweep stale statuses and broken links in plans and top-level docs |
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c35f9720a) | Docs: bring Yule Lads' Cove's status, settings, frame rate and numerals up to date |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f1a99dc64) | Advent stars: two tests measured wrongly, and the plan's index row |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/2b43a7cd9) | Aquarium: a concept-art title screen for every tank, held 3 s |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c49e9393b) | Cloudgate Gompa layout 3 closed: Will accepts 27 fps at Dusk |
@@ -133,6 +135,16 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+08ce51f65	author	Will Norris
+08ce51f65	added	16
+08ce51f65	deleted	3
+08ce51f65	files	1
+08ce51f65	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
+c35f9720a	author	Will Norris
+c35f9720a	added	1
+c35f9720a	deleted	1
+c35f9720a	files	1
+c35f9720a	body	Will, 2026-12-17: numerals look fine.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 f1a99dc64	author	Will Norris
 f1a99dc64	added	1
 f1a99dc64	deleted	0

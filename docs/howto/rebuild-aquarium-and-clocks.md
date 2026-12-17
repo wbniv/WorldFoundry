@@ -102,11 +102,11 @@ variant uses it.
 Clock source discovery follows local and audited shared Python imports,
 including literal dynamic imports. It stops on an unrecognized import instead
 of silently omitting it. Dutch Cuckoo Village uses the shared Cuckoo Village
-Forth generator, and changes to it update both villages. The Corolla Gauge and
-Cloudgate Gompa nodes also track the Pillow version used to generate textures.
-The Lionfish, Plants, Tiger Barbs and Discus tank nodes track it for the same
-reason. The canonical Aquarium node also tracks it when a non-clownfish school
-is requested. A Pillow update does not invalidate tanks that do not use it.
+Forth generator, and changes to it update both villages. The Corolla Gauge,
+Cloudgate Gompa and Yule Lads' Cove nodes also track the Pillow version used to
+generate textures, as does Dutch Cuckoo Village's house-atlas node. Every
+Aquarium tank node tracks it too, because each tank's About card is cut with
+Pillow (`scripts/aquarium_about.py`), so a Pillow update rebuilds all the tanks.
 The Aquarium generator audits follow local Python imports and reject
 unrecognized dynamic imports rather than silently omitting them. This covers
 the shared tank generator and the Clownfish, Tiger Barbs and Discus family;

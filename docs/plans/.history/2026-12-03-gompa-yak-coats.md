@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/b0df8f2be) | Gompa yak coats plan: indices 48-95 reserved for per-yak coats (a second sheet stored at +48), with its VRAM cost |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/7feac2888) | Gompa yak coats, the Discus way: one indexed sheet, a live Yak coat setting, banks shared with the flags |
 
 <!--history-meta v1
+b0df8f2be	author	Will Norris
+b0df8f2be	added	5
+b0df8f2be	deleted	3
+b0df8f2be	files	1
+b0df8f2be	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 7feac2888	author	Will Norris
 7feac2888	added	292
 7feac2888	deleted	0

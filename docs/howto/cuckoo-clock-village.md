@@ -305,7 +305,7 @@ A new village joins the end of the roster, so it sits at the end of the biggest 
 ## Known gaps
 
 - `wflevels/cuckoo_village/timeline.py` embeds the German tower’s coordinates and figure names. Supplying them per village would give one implementation of the clock maths.
-- Neither existing village has finished audio.
+- No village has finished audio.
 - The German village has not moved to the shared sky builder.
 - A village that goes up rather than out (Cloudgate Gompa) puts its cloud sea in the lower half of the dome; the shared builder has a separate `dusk_source` (Gompa uses it), but its nadir flattening is not yet optional.
 

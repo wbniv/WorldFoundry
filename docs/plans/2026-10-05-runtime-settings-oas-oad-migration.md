@@ -1,6 +1,6 @@
 # TODO: move entity settings from C++ state into OAS/OAD definitions
 
-Status: **audit complete; conversions pending**. Audited 5 October 2026.
+Status: **audit complete; the Planted Tank conversion landed 2026‑11‑10** (`wfsource/source/oas/plantedtanksettings.oas` with Seed, Water type and Growth speed; `616dc316`, `edf5de87`); the checklist below was not ticked and the diagnostic-override mapping was not re-checked. Audited 5 October 2026.
 Requested while reviewing the sea-anemone implementation. This records follow-up
 work; it does not authorize engine modifications.
 

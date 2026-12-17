@@ -2,7 +2,7 @@
 
 The favicon badge choice below is superseded by the user-approved [wflogo badge standard](../reference/android-brand-badge.md) and [2026-10-02 rollout](2026-10-02-android-wflogo-badge.md).
 
-Status: **art, scripts and resources generated; not yet built into an APK or seen on the Chromecast** (2026‑10‑01 12:10 (+07) = 05:10 UTC). Every Verification step says which.
+Status: **built into the APKs (Verification 5 PASS) and seen in the Chromecast's Apps row (6 PARTIAL, 2026‑10‑01 ~17:00; banners via long-press, `0e435a50`); a phone launcher under a real mask (7) is PENDING.** First written 2026‑10‑01 12:10 (+07) = 05:10 UTC. Every Verification step says which.
 
 - [x] Phase A: the art: a snowgoon, the aquarium's fish and anemone, a pulled-back condo
 - [x] Phase B: the logo as a separate script, and one generator for every game's icons and banner

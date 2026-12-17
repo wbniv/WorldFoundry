@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/38dca2875) | Marigold Plaza plan: two versions, one kit (Will, 2026-12-13) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/3dda6f3fb) | Marigold Plaza: record why the original papel picado colours stay (truer to reality) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8eb1bdc06) | Marigold Plaza: keep the original papel picado colours (Will's decision) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/a1abee9ba) | Marigold Plaza: papel picado colours reconsidered against the measured palette (preview) |
@@ -32,6 +33,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+38dca2875	author	Will Norris
+38dca2875	added	212
+38dca2875	deleted	6
+38dca2875	files	1
+38dca2875	body	New section "Two versions, one kit": version A (the shore plaza, with an island landmark in its\nlake) and version B (the whole village on an island), with ids, names, what is shared and what\ndiffers, the shared module for the build, and one level against two weighed with numbers\n(recommended: two levels, about 47 MB more in the pack, an estimate). Shape and camera gains\nA's island landmark (outside the held view: a Journey landmark) and B's layout, held view and\nJourney; Region and cultural care gains the Janitzio research, cited and marked candidate,\nand four new risks for Will's review; Settings (one holder type, two instances), the model\ncatalogue, Mockups, Cost and budget (each version measured on its own), new phases S, A-I and\nB0 to B7, per-version Acceptance, risks, questions 19 to 28 and the decision. TODO entry\nmentions the two versions.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ27txgGawkBNgGXnh
 3dda6f3fb	author	Will Norris
 3dda6f3fb	added	1
 3dda6f3fb	deleted	1

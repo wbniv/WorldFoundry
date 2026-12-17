@@ -89,9 +89,9 @@ Three documents to keep open while building any level. They cover
   `camera`, etc.) suggest. Notable types people miss on a first pass:
   - `Generator` + `Template` — spawn-by-mailbox primitive.
   - `Warp` / `Destroyer` — paired spawn/despawn for projectiles + pickups.
-  - `Meter` — on-screen mailbox-driven HUD gauge (score, timer, lives,
-    counters). Wires straight to a director-side mailbox; no bitmap-
-    font subsystem needed for basic readouts.
+  - `Meter` — **not usable yet**: it has an `.oas` but is commented out of
+    `objects.mac`, so there is no on-screen HUD gauge to place (see
+    [Dead stubs](#composing-actors--sensors--visuals-reach-for-this-before-a-new-class)).
   - `Activation Box` / `Activation Box Object Reference` — collision
     triggers that write to mailboxes; the `Object Reference` variant
     is how the camera switches between `CamShot`s in `mm_practice`.
@@ -113,9 +113,10 @@ Three documents to keep open while building any level. They cover
   — TCP/JSON debug bridge on port 7777. Watch any mailbox at runtime,
   pause / step the simulation, edit OAD properties live. Launch with
   `task run-debug -- wflevels/<level>.iff` (binds 127.0.0.1) or
-  `task run-debug-remote ...` (binds 0.0.0.0). Pending bridge ops
-  (mailbox-write, input-inject, shader hot-reload, script hot-swap,
-  DAP breakpoints) are tracked in
+  `task run-debug-remote ...` (binds 0.0.0.0). Mailbox write, input
+  injection, shader swap and script reload are implemented
+  (`set_mailbox`, `inject_input`, `set_shader`, `reload_script`); the
+  plan they came from, including DAP breakpoints, is
   [docs/plans/2026-05-03-debug-bridge-gap-features.md](plans/2026-05-03-debug-bridge-gap-features.md).
 
 For a **cuckoo clock village** or other clock-driven model (a troupe that parades on the interval), start with the [village HOWTO](howto/cuckoo-clock-village.md); its "Read these first" list says which of these documents to read before which step.
@@ -249,28 +250,17 @@ version against the repo when a level relies on a recent exporter feature — th
 
 ### Headless Blender export fallback
 
-`bpy.ops.wf.export_level` is only registered when MCP is connected (the `debug_bridge`
-module injected by the MCP server is needed by `wf_blender/__init__.py`). For headless
-`blender --background --python` runs (i.e. any `blender_create_*.py` driver script that
-needs to run from the command line), use the direct module loader:
+`bpy.ops.wf.export_level` is registered by the `wf_blender` add-on itself, MCP or not,
+so a headless `blender --background --python` driver script (`blender_create_*.py`) calls
+it directly once the add-on is enabled:
 
 ```python
-try:
-    bpy.ops.wf.export_level(filepath=OUT_LEV)
-except AttributeError:
-    import importlib.util as _ilu
-    _addon = os.path.expanduser('~/.config/blender/4.0/scripts/addons/wf_blender')
-    _spec = _ilu.spec_from_file_location(
-        'wf_blender.export_level', os.path.join(_addon, 'export_level.py'))
-    _mod = _ilu.module_from_spec(_spec)
-    _spec.loader.exec_module(_mod)
-    ok, msg = _mod.export_scene_to_lev(bpy.context, OUT_LEV)
-    if not ok:
-        raise RuntimeError(f'export_scene_to_lev failed: {msg}')
+assert bpy.ops.wf.export_level(filepath=OUT_LEV) == {'FINISHED'}, "export refused (see the report above)"
 ```
 
-This bypasses `__init__.py` entirely and calls `export_scene_to_lev` directly. Used by
-both `blender_create_mm_practice.py` and `blender_create_qbert.py`.
+If the operator is missing, the add-on is not enabled or its compiled `wf_core`
+extension did not import (`register()` in `wftools/wf_blender/__init__.py` then
+registers nothing).
 
 ### Build & Run
 
@@ -310,8 +300,8 @@ Inside the container:
 - `iffcomp-rs`, `levcomp-rs`, `textile-rs` and `wf_py` are built with `cargo --locked` for the
   container's toolchain, and `wf_py`'s `libwf_core.so` is copied to `wftools/wf_blender/wf_core.so`.
   Crates are cached in `build-docker/cargo-home`;
-- exported `TANK_*`, `AQUARIUM_*`, `LIONFISH_*`, `BETTA_*`, `PLANTED_*` and `SHRIMP_*` settings
-  are forwarded, so `TANK_PROFILE=touch bash wflevels/aquarium_betta/build.sh` still works.
+- exported `TANK_*`, `AQUARIUM_*`, `LIONFISH_*`, `BETTA_*`, `PLANTED_*`, `SHRIMP_*`, `ADVENT_*`,
+  `LANTERN_*`, `DUTCH_*`, `GOMPA_*` and `WF_ROTATION_TIMER` settings are forwarded, so `TANK_PROFILE=touch bash wflevels/aquarium_betta/build.sh` still works.
 
 The first build creates the image (`task blender-image`, a ~375 MB download). `WF_LEVEL_BUILD_HOST=1`
 runs the old host route. `task level-build-compare` builds each tank both ways and compares
@@ -334,9 +324,9 @@ TOC index, and `task build-cd-iff` (`scripts/build-main-cd.py`), `wflevels/basel
 4. `python3 -m pytest tests/test_main_cd_manifest.py tests/test_level_menu.py -q` and, for the
    baseline, `python3 wflevels/baseline/verify.py --bundle wfsource/source/game/cd.iff`.
 
-`tests/test_main_cd_manifest.py` fails if the committed `cd.iff` is stale against any level in the
+`tests/test_main_cd_manifest.py` fails if the generated `cd.iff` is stale against any level in the
 manifest (`<level> is stale ...: run task build-cd-iff`), if the build script no longer reproduces
-the committed bytes, or if a hand-written copy of the list reappears in the Taskfile or `verify.py`.
+those bytes, or if a hand-written copy of the list reappears in the Taskfile or `verify.py`.
 The per-app bundles (`build-cd-iff-aquarium`, `-condo`, the menu bundles) are separate and keep
 their own recipes.
 
@@ -417,8 +407,8 @@ files it owns, so other people's uncommitted edits do not matter.
 
 The baseline and settings suites compile against, or run, build outputs that no checkout contains:
 the Rust tools (`wf_attr_edit` library and `catalog`, `oas2oad`, `cdpack`) and the cooked Planted
-Tank catalog. `task test-baseline` declares them as dependencies (`build-test-tools`, and
-`build-planted-level` once) and then runs the suites. Run `pytest` directly in a fresh checkout and a
+Tank catalog. `task test-baseline` declares the tools as a dependency (`build-test-tools`) and
+then runs the suites; build the catalog once with `task build-planted-level`. Run `pytest` directly in a fresh checkout and a
 suite that needs a missing output is skipped with the command that produces it, so a missing build
 shows as a named skip, not a linker error. `tests/conftest.py` finds the outputs a suite needs by
 scanning it for the paths in `BUILD_OUTPUTS`; add a path there when a new suite depends on a new
@@ -426,10 +416,10 @@ build output.
 
 ### Committed Aquarium outputs stay fresh
 
-The built Aquarium files are committed (`.lev`, `.lvl`, mesh `.iff`, `actor-map.json`, the
-level `.iff` files and the `aquarium-cd.iff` / `aquarium-menu-cd.iff` bundles), so a change to
+The built Aquarium level files are committed (`.lev`, `.lvl`, mesh `.iff`, `actor-map.json` and the
+level `.iff` files; the `aquarium-cd.iff` / `aquarium-menu-cd.iff` bundles are local and ignored), so a change to
 any input — the exporter, an `.oas` schema, a generator, a Forth script — leaves them stale until
-someone rebuilds them. `task aquarium-regenerate` rebuilds all eight tanks of
+someone rebuilds them. `task aquarium-regenerate` rebuilds every tank of
 `wflevels/aquarium-menu.manifest` and both bundles in the Blender container; commit what it
 changes together with the input change. `task aquarium-check` proves the commit is fresh: it
 `git archive`s HEAD's inputs into `build-docker/level-check/`, runs the same regenerate there,
@@ -439,7 +429,7 @@ byte-reproducible, so any difference means a stale file. On failure it lists the
 ```text
 level outputs STALE: 2 of 1943 tracked files do not rebuild identically from 0123456789ab:
   changed  wflevels/aquarium_betta/actor-map.json
-  changed  wflevels/aquarium-menu-cd.iff
+  changed  wflevels/aquarium_betta-standalone.iff
 Regenerate them with `task aquarium-regenerate`, then commit the changed files.
 ```
 
@@ -767,18 +757,17 @@ The two `wf_Model Type` values that *do* render in-engine are:
 uses for physics / triggers / messaging but draws nothing.
 
 > ⚠️ **`Model Type='Box'` is NOT non-rendering.** The engine's
-> `RenderActor3DBox` (instantiated by `actor.cc:398` for any Box-model actor)
-> renders as a small **random-coloured** cube via `MakeRandMaterialList`.
-> If a Box actor falls inside the camera frustum, it will obscure real
-> geometry with a magenta / lime / olive cube whose colour changes between
-> runs. Always set infrastructure actors to `Model Type='None'`. See
+> `RenderActor3DBox` (instantiated by `actor.cc:422` for any Box-model actor)
+> renders as a small flat-coloured cube (`MakeBoxMaterialList`, a fixed colour
+> sequence). If a Box actor falls inside the camera frustum, it will obscure real
+> geometry with a magenta / lime / olive cube. Always set infrastructure actors to `Model Type='None'`. See
 > `level-design-troubleshooting.md` § "Infrastructure actors render as
 > random-coloured debug cubes" for the full diagnosis.
 
 > ⚠️ **Actors authored outside every room's bbox silently don't render.**
 > The room bbox isn't just a runtime culling volume — it controls
 > render-set membership at level-export time. levcomp-rs
-> ([`wftools/levcomp-rs/src/rooms.rs:168-178`](../wftools/levcomp-rs/src/rooms.rs))
+> ([`wftools/levcomp-rs/src/rooms.rs:169-180`](../wftools/levcomp-rs/src/rooms.rs))
 > assigns each non-room actor to the first room whose bbox contains the
 > actor's world-space *center*. Actors whose center falls outside every
 > room's bbox get no `room.entries` push, so the `.lev` lists them in the
@@ -883,7 +872,7 @@ sinks into the floor:
    [Physics-mobility rule #1](#physics-mobility-actor-authoring-rules).
 2. **Scaling.** The runtime `X/Y/Z_SCALE` mailboxes 3040-3042 — and the
    load-time OAD scale — **column-multiply the world matrix about the local
-   origin** ([`rendacto.cc:481-483`](../wfsource/source/renderassets/rendacto.cc)):
+   origin** ([`rendacto.cc:489-491`](../wfsource/source/renderassets/rendacto.cc)):
    `matrix[0]*=scaleX; matrix[1]*=scaleY; matrix[2]*=scaleZ`. A vertex at local
    z=0 is unaffected; a vertex at local z=−h moves to −h·scaleZ. So a
    **center-pivot** box grows *symmetrically — downward through the floor* — as
@@ -959,7 +948,7 @@ reproduction) actually use.
 
 ### Lighting — every level needs Directional **and** Ambient
 
-WF's vertex shader (`wfsource/source/gfx/glpipeline/backend_modern.cc:84`) builds the per-vertex `v_lit` term as `u_ambient + Σ(N·L × light_color)`. **There is no implicit ambient term** — `u_ambient` comes from `Camera::SetAmbientColor`, which `wfsource/source/game/level.cc:1158` defaults to `Color::black`. The only way to raise it is to author an `Ambient`-type Light actor (`wfsource/source/game/light.hpi:57` is where that flows back to the camera).
+WF's vertex shader (`wfsource/source/gfx/glpipeline/backend_modern.cc:124`) builds the per-vertex `v_lit` term as `u_ambient + Σ(N·L × light_color)`. **There is no implicit ambient term** — `u_ambient` comes from `Camera::SetAmbientColor`, which `wfsource/source/game/level.cc:1760` defaults to `Color::black`. The only way to raise it is to author an `Ambient`-type Light actor (`wfsource/source/game/light.hpi:67` is where that flows back to the camera).
 
 If you author only Directional lights, any face whose normal isn't facing one of them gets `N·L ≈ 0` → `v_lit ≈ 0` → the face renders pure black, regardless of the actor's material color or texture. Flat-shaded cubes (qbert, SMB blocks) get away with this because their lit faces *are* fully lit and their shadowed faces are intentionally pure black. Curved-geometry actors (spheres, terrain meshes, anything smooth-shaded) and any sub-grazing single-directional setup (the moon's near-horizon sun) fall apart.
 
@@ -1022,7 +1011,7 @@ ambient['wf_lightBlue']  = 0.50
 ```
 
 A room may hold up to **three** Directional Lights plus **one** Ambient
-(`RenderCamera::MAX_LIGHTS`, `wfsource/source/gfx/camera.hp:82`; the room loop in
+(`RenderCamera::MAX_LIGHTS`, `wfsource/source/gfx/camera.hp:93`; the room loop in
 `wfsource/source/game/level.cc`). A second Directional is the usual "fill from the
 opposite quarter" trick — see `FillLight` in
 `wflevels/condo_639_640/blender_create_condo.py` and its `wf_light_aim()` helper. Before
@@ -1092,7 +1081,7 @@ e.g. a CamShot — used for camera-zone switches.)
 
 - the pole + flag are a plain **`statplat`** (just the art);
 - drop an **`ActBox`** volume on the flagpole with `Activated By Actor = Player`,
-  `MailBox = 1905` (`INDEXOF_END_OF_LEVEL`, [`mailbox.inc:31`](../wfsource/source/mailbox/mailbox.inc)),
+  `MailBox = 1905` (`INDEXOF_END_OF_LEVEL`, [`mailbox.inc:151`](../wfsource/source/mailbox/mailbox.inc)),
   `MailBoxValue = 1`.
 
 Mario walks into the volume → the ActBox writes `1` to `END_OF_LEVEL` → the level unloads
@@ -1108,7 +1097,7 @@ no coordinate, no class.
   way for the author to "know" that number. Use a trigger volume **co-located** with the goal.
 - ❌ **Overloading a class to get capabilities** — e.g. making the flagpole a `generator` just
   because `generator` is the only anchored + collidable + **scriptable** class (`statplat`
-  forbids scripts — `actor.cc:736`). That's the actor-kind-vs-capability smell. Compose a sensor
+  forbids scripts — `actor.cc:764`). That's the actor-kind-vs-capability smell. Compose a sensor
   (`ActBox`) next to the dumb visual instead.
 
 **Catalog of composable primitives (all LIVE today)** — sensors/references you wire to other
@@ -1145,7 +1134,7 @@ The authoritative list of what actually instantiates at runtime is the factory i
 |-------|------|
 | `Player` | the playable character (Ground/Air handlers, jump) |
 | `Enemy` | damage-dealing NPC |
-| `StatPlat` | static platform / scenery — **scripts forbidden** (`actor.cc:736` asserts) |
+| `StatPlat` | static platform / scenery — **scripts forbidden** (`actor.cc:764` asserts) |
 | `Platform` | movable / path-following surface (C++ minimal; motion via OAS movement block) |
 | `Generator` | spawns its `Object To Throw` actor on activation; the actor can be any type marked `Template Object = 1` |
 | `Gold` | collectible coin *(template-only — spawned, not placed directly)* |
@@ -1328,9 +1317,9 @@ WF mailboxes form a hierarchy. Understanding scope prevents the most common cros
 |---|---|---|---|
 | 0–1 | `EMAILBOX_FALSE` / `EMAILBOX_TRUE` | Global, read-only | Set by engine at level load; write attempts are silently dropped (assert in debug builds). Use mb[1] as a "always-true" visibility mailbox. |
 | 2–1900 | Global user | **Shared across all actors** | Director, player, cube actors, etc. all read/write the same cells. `GLOBAL_USER_MAX` is 1900, inclusive (raised from 999 on 2026‑05‑09; [`mailbox.inc`](../wfsource/source/mailbox/mailbox.inc)). Q✱bert's cube-state mailboxes (200–227) and round counter (425) live here, as do the Minute Machine's scratch cells (600–699). A script may also use any of them as another actor's `wf_Visibility Mailbox`: write 1 or 0 and the actor is drawn or not (the tide spike used 700–716). |
-| 1901–1934 | Global system | Global, side-effects | `GLOBAL_SYSTEM_START` is 1901 and `GLOBAL_SYSTEM_MAX` 1935, exclusive ([`mailbox.inc`](../wfsource/source/mailbox/mailbox.inc)); this table said 1000–1999 until 2026‑11‑21. `INDEXOF_CAMSHOT` = **1921** writes the active camera. **It is NOT 1021**: an ActBoxOR/script that writes the wrong slot silently fails to switch the camera. 1922 to 1926 are read-only: `WALL_HOUR`, `WALL_MINUTE`, `WALL_SECOND`, `WALL_DAY` (whole days since 2000‑01‑01) and `WALL_UTC_OFFSET` (minutes), see [command-line-switches.md](command-line-switches.md). 1927 to 1934 are read-only too, the screen's shape (added 2026‑11‑22, [plan](plans/2026-11-22-display-mailboxes.md)): `DISPLAY_ASPECT` (the projection's width over height, 1.778 on a 16:9 television), `DISPLAY_VFOV` (degrees), `DISPLAY_WIDTH` and `DISPLAY_HEIGHT` (the surface, pixels) and `DISPLAY_VIEW_X`, `_Y`, `_WIDTH`, `_HEIGHT` (the rectangle actually drawn, which a maximum aspect pillarboxes). They are the view the projection uses ([`authored_view.hp`](../wfsource/source/gfx/authored_view.hp)), written at the start of a level and when the surface changes size or the view settings change, **not** every frame, so a script may read them each frame for free and a rotated phone or resized window moves whatever it lays out within one frame. Lay out against the screen with `d tan(DISPLAY_VFOV / 2) × DISPLAY_ASPECT`, the half-width of the view at distance `d` (Tide Harbour's river panel does). |
+| 1901–1938 | Global system | Global, side-effects | `GLOBAL_SYSTEM_START` is 1901 and `GLOBAL_SYSTEM_MAX` 1939, exclusive ([`mailbox.inc`](../wfsource/source/mailbox/mailbox.inc)); this table said 1000–1999 until 2026‑11‑21. `INDEXOF_CAMSHOT` = **1921** writes the active camera. **It is NOT 1021**: an ActBoxOR/script that writes the wrong slot silently fails to switch the camera. 1922 to 1926 are read-only: `WALL_HOUR`, `WALL_MINUTE`, `WALL_SECOND`, `WALL_DAY` (whole days since 2000‑01‑01) and `WALL_UTC_OFFSET` (minutes), see [command-line-switches.md](command-line-switches.md). 1927 to 1934 are read-only too, the screen's shape (added 2026‑11‑22, [plan](plans/2026-11-22-display-mailboxes.md)): `DISPLAY_ASPECT` (the projection's width over height, 1.778 on a 16:9 television), `DISPLAY_VFOV` (degrees), `DISPLAY_WIDTH` and `DISPLAY_HEIGHT` (the surface, pixels) and `DISPLAY_VIEW_X`, `_Y`, `_WIDTH`, `_HEIGHT` (the rectangle actually drawn, which a maximum aspect pillarboxes). They are the view the projection uses ([`authored_view.hp`](../wfsource/source/gfx/authored_view.hp)), written at the start of a level and when the surface changes size or the view settings change, **not** every frame, so a script may read them each frame for free and a rotated phone or resized window moves whatever it lays out within one frame. Lay out against the screen with `d tan(DISPLAY_VFOV / 2) × DISPLAY_ASPECT`, the half-width of the view at distance `d` (Tide Harbour's river panel does). 1935 and 1936 are read-only screensaver rotation values (`ROTATION_SECONDS`, `ROTATION_ELAPSED`); 1937 and 1938 are the camera's fog distances, read/write (`FOG_NEAR`, `FOG_FAR`). |
 | 2000–2099 | Local user | Per-actor | Each actor has its own storage at this range. Rarely needed for game logic. |
-| 3000–3036 | Local system | Per-actor, side-effects | **`INDEXOF_X_POS` = 3009, `INDEXOF_Y_POS` = 3010, `INDEXOF_Z_POS` = 3011.** Writing here moves the *calling actor's* position. |
+| 3000–3051 | Local system | Per-actor, side-effects | **`INDEXOF_X_POS` = 3009, `INDEXOF_Y_POS` = 3010, `INDEXOF_Z_POS` = 3011.** Writing here moves the *calling actor's* position. The top of the range holds scale (3040–3042), collision (3044–3047), light colour (3048–3050) and material opacity (3051). |
 | 4000–4099 | Scratch | Per-script-call | Temporary storage within a single script execution. |
 
 **Critical implication — you cannot teleport another actor from the director:**
@@ -1368,17 +1357,17 @@ Most gameplay actors (platform, statplat) default to `VisibilityMailbox = 1` (re
 - **ActBoxOR objects**: write a named object's index to a mailbox when the Player enters
   their trigger volume. In snowgoons, one ActBoxOR writes `CamShot01`'s index to mailbox 1921 (`INDEXOF_CAMSHOT`)
   (`EMAILBOX_CAMSHOT`) when the Player enters.
-- **NullInterpreter stub**: `engine/stubs/scripting_stub.cc` — replaces Tcl scripting
-  with a no-op. All `RunScript()` calls return 0. This is intentional pending replacement
-  with a non-Tcl scripting system.
+- **Script dispatch**: `engine/stubs/scripting_stub.cc` (`ScriptRouter`) routes each
+  script to the compiled-in engine by sigil or language id; despite the file name it is
+  not a no-op stub. Tcl is gone.
 
 #### Per-tick execution order (and why signal chains pick up a 1-tick lag)
 
 There is **no priority/phase/dependency mechanism for actor scripts.** Execution order per tick is:
 
-1. **Main update loop** ([`level.cc:876`](../wfsource/source/game/level.cc) — `UpdatePhysics(...)`) — iterates every active actor in **actor-index order** (= the order the `.lev` file lists them = the order the Blender exporter wrote them = the creation order in the `blender_create_*.py` script). For each actor: physics step, then `Actor::update()` runs the actor's MovementHandler, then `EvalScript()` runs its Forth script.
+1. **Main update loop** ([`level.cc:1537`](../wfsource/source/game/level.cc) — `UpdatePhysics(...)`) — iterates every active actor in **actor-index order** (= the order the `.lev` file lists them = the order the Blender exporter wrote them = the creation order in the `blender_create_*.py` script). For each actor: physics step, then `Actor::update()` runs the actor's MovementHandler, then `EvalScript()` runs its Forth script.
 2. **`updateRoomContents()`** (room-membership housekeeping).
-3. **Director runs last, alone** ([`level.cc:881-888`](../wfsource/source/game/level.cc)) — hardcoded special case prefixed by the comment *"FIX - manually update director until we get priorities working in updates"*. The Director update is not part of the main loop; it gets its own slot after everything else.
+3. **Director runs last, alone** ([`level.cc:1545`](../wfsource/source/game/level.cc)) — hardcoded special case prefixed by the comment *"FIX - manually update director until we get priorities working in updates"*. The Director update is not part of the main loop; it gets its own slot after everything else.
 
 **What this means for cross-actor signal mailbox chains** — the pattern of `actor A writes global → actor B reads, computes, writes another global → actor C reads, applies on self`:
 
@@ -1388,23 +1377,23 @@ There is **no priority/phase/dependency mechanism for actor scripts.** Execution
 
 **The alternative pattern — Director writes another actor's local mailbox directly via [`write-actor-mailbox`](../engine/stubs/scripting_zforth.cc) (custom syscall 2, signature `( val idx actor_idx -- )`)** — *also has the 1-tick lag*, because the target actor's update (which is what reads the changed mailbox) runs in the main loop before the Director's after-loop slot. The signal-chain design isn't slower than the direct-poke design on this metric; it's just architecturally cleaner. The direct-poke primitive stays: every aquarium rig, the condo camera, baseline, the reef and Q*bert drive it every frame (the removal review closed on 2026‑11‑14).
 
-**Controlling actor-index order within the main loop** — actors run in the order the Blender script creates them. To get producer-before-consumer ordering inside one tick, create the producer actor first in the `blender_create_*.py` script. If you're not sure, dump actor indices with `--debug-print-actors` (see [§ `--debug-print-actors`](#--debug-print-actors-debug-builds-only) above) and read off the load-order column. Note that this only gates intra-main-loop chains; it can't shorten chains that cross through the Director.
+**Controlling actor-index order within the main loop** — actors run in the order the Blender script creates them. To get producer-before-consumer ordering inside one tick, create the producer actor first in the `blender_create_*.py` script. If you're not sure, dump actor indices with `--debug-print-actors` (see [§ `--debug-print-actors`](#--debug-print-actors-debug-builds-only) below) and read off the load-order column. Note that this only gates intra-main-loop chains; it can't shorten chains that cross through the Director.
 
-**There is no way to declare a dependency like "run my script after actor X's script."** The closest workaround is to add the dependent logic to the Director's script (so it runs after every main-loop actor). Past that, you accept the 1-tick lag or restructure the chain. A real priority/phase mechanism is the right long-term fix; tracked in `TODO.md` § `SCRIPTING INFRASTRUCTURE` as "Finish 'priorities working in updates'".
+**There is no way to declare a dependency like "run my script after actor X's script."** The closest workaround is to add the dependent logic to the Director's script (so it runs after every main-loop actor). Past that, you accept the 1-tick lag or restructure the chain. A real priority/phase mechanism is the right long-term fix; tracked in `TODO.md` § `Scripting` as "Finish 'priorities working in updates'".
 
 #### Level Selection Without Scripts
 
-`_desiredLevelNum` in `WFGame` must be set before `assert(_desiredLevelNum >= 0)` fires.
-Normally the shell script (cubemenu) writes `EMAILBOX_LEVEL_TO_RUN` to choose a level.
-**Fix (game.cc):** initialize `_desiredLevelNum = 4` (snowgoons) in the constructor
-initializer list, and move the `_overrideLevelNum` check to BEFORE the asserts.
+`_desiredLevelNum` in `WFGame` must not be negative when `assert(_desiredLevelNum >= 0)`
+runs. It starts at 0 (the first level in the TOC). The shell script normally writes
+`EMAILBOX_LEVEL_TO_RUN` to choose a level, a `-l` level override replaces that choice, and a
+negative value (written by the menu shell) opens the level menu ([`game.cc`](../wfsource/source/game/game.cc)).
 
 ### Camera System
 
 #### Camera State Machine
 
 - **DelayCameraHandler**: waits up to 5 frames for `EMAILBOX_CAMSHOT > 0` then transitions.
-  Assertion at `movecam.cc:885` fires if nobody writes a valid CamShot index within 5 frames.
+  Assertion at `movecam.cc:895` fires if nobody writes a valid CamShot index within 5 frames.
 - **BungeeCameraHandler** (levels with the wrapper's bungeecam flag): reads `EMAILBOX_CAMSHOT`
   every frame and never clears it — the last index written stays active; springs the physics
   camera toward the shot pose and climbs on bbox contact (see below).
@@ -1414,7 +1403,7 @@ initializer list, and move the `_overrideLevelNum` check to BEFORE the asserts.
 
 #### CamShot — what `Rotation`, `Position X/Y/Z`, `Follow` and `Target` actually do (verified 2026-09-19)
 
-`SetCameraParametersFromShot` ([`movecam.cc:255-388`](../wfsource/source/game/movecam.cc)) computes
+`SetCameraParametersFromShot` ([`movecam.cc:276-429`](../wfsource/source/game/movecam.cc)) computes
 the desired camera pose from the active CamShot every tick. In world space:
 
 ```
@@ -1426,7 +1415,7 @@ Rotation == Track    → position offset, direction and up are all rotated by Tr
 ```
 
 **Correction (2026‑09‑30, aquarium Phase 0): in bungee-cam levels the aim is different.**
-`BungeeCameraHandler::update` ([`movecam.cc`](../wfsource/source/game/movecam.cc) ≈ line 1020) re-aims after
+`BungeeCameraHandler::update` ([`movecam.cc`](../wfsource/source/game/movecam.cc) ≈ line 1048) re-aims after
 the spring step as `direction = (Target − Follow + TrackObject) − camera`, so `Track Object` *does* steer a bungee
 camera. Every shipped level with `'FLAG' 1l 1l` in its standalone wrapper (snowgoons, the moon, the condo, …) is in
 bungee mode. The formula block above is the normal-mode (`NormalCameraHandler`) behaviour. A camera meant to be
@@ -1451,18 +1440,20 @@ Rules that fall out of the formulas:
   their differences are what matter.
 - `Target` and `Follow` are `ObjRef`s the exporter resolves **by object name** — rename the
   object *and* the property, and check the exported `.lev` (`{ 'STR' { 'NAME' "Target" } … }`):
-  an unresolvable name makes levcomp write 0 and the engine asserts `shotData->Target`
-  ([`movecam.cc:310`](../wfsource/source/game/movecam.cc)) on load.
+  an unresolvable name makes levcomp write 0 and the engine stops, naming the shot and field
+  (`RequireShotReference`, [`movecam.cc:246-262`](../wfsource/source/game/movecam.cc)).
 - `FOV`, `Hither`, `Yon` are stored and even interpolated during pans but **never reach the
   renderer** — `CameraHandler::SetCamera` still carries the 2003 `#pragma message "write field
-  of view, hither and yon code"` and `display.cc` projects with a fixed 60° / 1.0 m / 1000 m.
+  of view, hither and yon code"` and `display.cc` projects with 1.0 m / 1000 m planes and a 60°
+  vertical field of view (widened only to keep a level's authored aspect on a narrower screen,
+  [`authored_view.hp`](../wfsource/source/gfx/authored_view.hp)).
   Don't tune them expecting a change.
 
 **The camera is a physics body, and it climbs.** In bungee mode (below) the `Camera` actor is
 sprung toward the desired position (`Elasticity`), and every tick its bbox overlaps any actor
-with `Mass > 0` (`Actor::CanCollide`, [`actor.cc:1079`](../wfsource/source/game/actor.cc)) it
+with `Mass > 0` (`Actor::CanCollide`, [`actor.cc:1104`](../wfsource/source/game/actor.cc)) it
 stops seeking Z and adds `Climb Rate` upward until |Δz| exceeds the camera-to-target range
-([`movecam.cc:966-985`](../wfsource/source/game/movecam.cc)). The test is a **bbox** overlap,
+([`movecam.cc:1012-1037`](../wfsource/source/game/movecam.cc)). The test is a **bbox** overlap,
 not a mesh contact, so: a first-person camera placed inside a room sails up 10–30 m (the unit
 shell's bbox is the whole room); a world-sized actor such as a sky dome must have `Mass 0` or
 every camera "collides" with it forever; put POV cameras in free air *outside* every bbox
@@ -1472,21 +1463,21 @@ nearer a Mass > 0 actor's reach if the `Camera` gets a small authored box: the a
 ±0.2 m so camshot B sits 0.55 m outside the glass, clear of the Mass‑1 fish at its front limit.
 In bungee mode the 10-unit-per-frame slew clamp (below) never applies (`gBungeeCam`
 short-circuits it). The spring sets the camera's velocity to remaining distance / (Δt ×
-`Elasticity`) ([`movecam.cc:972`](../wfsource/source/game/movecam.cc)), averaged with last tick's,
+`Elasticity`) ([`movecam.cc:1023`](../wfsource/source/game/movecam.cc)), averaged with last tick's,
 so it closes roughly 1/`Elasticity` of the gap per tick (10 % at the default 10). A shot switch
 is a short flight, not a cut.
 
 **Bungee vs normal mode** is a per-level flag: the standalone wrapper's `'FLAG' <doomstick>
-<bungeecam>` ([`level.cc:434`](../wfsource/source/game/level.cc) → `gBungeeCam`). Normal mode
+<bungeecam>` ([`level.cc:715`](../wfsource/source/game/level.cc) → `gBungeeCam`). Normal mode
 pans between shots (`PanCameraHandler`, `Pan Time In Seconds`) and **clears `INDEXOF_CAMSHOT`
 after every tick**, so something must re-write it every tick — an `ActBoxOR` under the player —
 or `NormalCameraHandler` asserts "found no ActBoxOR". Bungee mode **never clears it**: the
 handler re-reads the mailbox each tick, the last index written wins, and a change cuts
 immediately (the spring supplies the motion; no pan).
 
-**Switching shots** = writing a CamShot's object index to `INDEXOF_CAMSHOT` (1021):
+**Switching shots** = writing a CamShot's object index to `INDEXOF_CAMSHOT` (1921):
 
-- At load the engine writes the **first CamShot in the level** ([`level.cc:205`](../wfsource/source/game/level.cc)),
+- At load the engine writes the **first CamShot in the level** ([`level.cc:327`](../wfsource/source/game/level.cc)),
   so no ActBoxOR is needed for a single-shot level in bungee mode.
 - `ActBoxOR` (`wf_MovementClass` **17** — `actboxor.cc:67` asserts it and a `target` prototype
   carries 3; `Activated By = Actor`, `Activated By Actor = Player`, `MailBox`, `Object = <camshot
@@ -1528,7 +1519,7 @@ the `camera` actor and set the fog to match your *actual* setting:
 | Indoor / arcade      |     `0x000000` |                  999.0 |                    1000.0 |
 | Dust / haze planet   |   tint match   |                  ~50.0 |                    ~200.0 |
 
-Far-clip is 1000 m ([`gfx/gl/display.cc:307`](../wfsource/source/gfx/gl/display.cc)),
+Far-clip is 1000 m ([`gfx/gl/display.cc:675`](../wfsource/source/gfx/gl/display.cc)),
 so pushing `FoggingCompleteDistance` past 1000 m effectively disables fog. See
 [`wflevels/moon_site01/blender_create_moon.py`](../wflevels/moon_site01/blender_create_moon.py)
 for a vacuum template and [`level-design-troubleshooting.md`](level-design-troubleshooting.md#vista-camera-renders-flat-mid-grey-chase-camera-looks-fine--snowgoons-fog-inheritance)
@@ -1550,14 +1541,14 @@ There is still a one-time **bootstrap**: in `level.cc::constructObject`, when a
 that CamShot's actor index. This seeds the *initial* shot (the first CamShot constructed)
 so a level with a single camshot needs no ActBoxOR at all.
 
-`BungeeCameraHandler::predictPosition()` originally cleared the mailbox after use (line 988);
+`BungeeCameraHandler::predictPosition()` originally cleared the mailbox after use (commented out around line 998);
 that clear is suppressed here, so the mailbox **persists** at the last written value. A
 single-camshot level therefore stays on the bootstrapped shot forever; a multi-camshot level
 must have an in-room ActBoxOR (or the Director) overwrite `INDEXOF_CAMSHOT` to switch shots.
 
 #### Per-frame camera slew clamp (10 units/frame, hardcoded)
 
-`NormalCameraHandler::_update()` ([`movecam.cc:495-511`](../wfsource/source/game/movecam.cc)) applies a slew clamp to the final camera position vector every tick the active CamShot index is unchanged from last frame:
+`NormalCameraHandler::_update()` ([`movecam.cc:563-590`](../wfsource/source/game/movecam.cc)) applies a slew clamp to the final camera position vector every tick the active CamShot index is unchanged from last frame:
 
 ```cpp
 #define XSLEW SCALAR_CONSTANT(10)
@@ -1568,15 +1559,15 @@ destCam.position = LimitRelativeMovementMagnitude(
     destCam.position, cd.oldCameraPosition, Vector3(XSLEW, YSLEW, ZSLEW));
 ```
 
-`LimitRelativeMovementMagnitude` is per-axis: each axis can move at most 10 units between consecutive frames. The clamp is applied **after** the per-axis Absolute/Relative mux (lines 235-248 in `SetCameraParametersFromShot`), so it constrains all three axes regardless of which mode each is in — an Absolute axis is just as clamped as a Relative one.
+`LimitRelativeMovementMagnitude` is per-axis: each axis can move at most 10 units between consecutive frames. The clamp is applied **after** the per-axis Absolute/Relative mux (lines 294-308 in `SetCameraParametersFromShot`), so it constrains all three axes regardless of which mode each is in — an Absolute axis is just as clamped as a Relative one.
 
 The original author left a comment beside the constants: *"I don't understand why they are necessary, since we specify the pan time in seconds in the OAD. So, I'm defining them as constants here just to get this code working. — Phil"*. Take this as licence to tune the numbers when a level design needs to.
 
 **When it doesn't bite:**
 
-- **Player-driven follow cameras.** Mario's `Max Ground Speed` is 6 (`wflevels/smb_w1_1/blender_create_smb.py:274`); any speed under 10 leaves the slew dormant for normal tracking. SMB-style scroll, MM iso, and standard 3rd-person follow all stay well under budget.
-- **First-frame handler activation.** Line 510 guards the clamp with `if(cd.idxOldCamShotActor)`, so the very first frame after `DelayCameraHandler` hands off (or after a CamShot switch) is exempt. A script can seed a fresh camera position with any delta on its first tick.
-- **`gBungeeCam` global true.** Line 499 short-circuits the entire else-branch when set, skipping the slew. This is the existing knob for "I want the camera to teleport".
+- **Player-driven follow cameras.** The limit is per frame, not per second: Mario's `Max Ground Speed` of 32 (`wflevels/smb_w1_1/blender_create_smb.py:534`) is about 0.5 units per 60 Hz frame. SMB-style scroll, MM iso, and standard 3rd-person follow all stay well under budget.
+- **First-frame handler activation.** Line 582 guards the clamp with `if(cd.idxOldCamShotActor)`, so the very first frame after `DelayCameraHandler` hands off (or after a CamShot switch) is exempt. A script can seed a fresh camera position with any delta on its first tick.
+- **`gBungeeCam` global true.** Line 571 short-circuits the entire else-branch when set, skipping the slew. This is the existing knob for "I want the camera to teleport".
 
 **When it does bite:**
 
@@ -1589,9 +1580,9 @@ The slew limit is a 1996-vintage workaround, not a load-bearing invariant. Three
 
 | Route | Mechanism | Trade-off |
 |-------|-----------|-----------|
-| **Edit C++ constants** | Bump `XSLEW`/`YSLEW`/`ZSLEW` at [`movecam.cc:495-497`](../wfsource/source/game/movecam.cc) | One-line engine edit. Affects every level. Easy, blunt instrument. |
+| **Edit C++ constants** | Bump `XSLEW`/`YSLEW`/`ZSLEW` at [`movecam.cc:567-569`](../wfsource/source/game/movecam.cc) | One-line engine edit. Affects every level. Easy, blunt instrument. |
 | **Per-CamShot OAS field** | Add `Slew X/Y/Z` (or a single `Slew Max`) to [`camshot.oas`](../wfsource/source/oas/camshot.oas) and read them in `_update()` | Per-CamShot tunability. Currently gated by the "no new OAS fields pre-merge" rule until the first level ships ([`feedback_no_new_oas_fields_premerge`](../../.claude/projects/-home-will-WorldFoundry/memory/feedback_no_new_oas_fields_premerge.md)). |
-| **Toggle `gBungeeCam`** | Set the existing `extern bool gBungeeCam` true (line 49); the slew else-branch is skipped entirely | No engine code change. Crude — bypasses slew globally, not per-axis. Use as runtime escape hatch. |
+| **Toggle `gBungeeCam`** | Set the existing `extern bool gBungeeCam` true (line 52); the slew else-branch is skipped entirely | No engine code change. Crude — bypasses slew globally, not per-axis. Use as runtime escape hatch. |
 
 If a level design hits this clamp, prefer the C++-constant bump for one-off relief and reserve the OAS field for when per-CamShot tuning becomes a recurring need across multiple games.
 
@@ -1608,7 +1599,7 @@ Actors with `wf_Mobility = 'Physics'` are driven by [Jolt's `CharacterVirtual`](
 
 2. **Collision shape = visual-mesh AABB (auto-derived).** The Blender exporter writes a `Global Bounding Box` (BOX3) per actor from the visual mesh AABB, and the engine turns it into a Z-up [`CapsuleShape`](../wfsource/source/physics/jolt/jolt_backend.cc) (radius = `min(halfX, halfY)`, halfHeight = `halfZ − radius`). For Mario-shaped actors (taller than wide) you get a capsule that fills the silhouette; for short, wide actors (halfZ ≤ radiusXY) the engine falls back to a single-radius sphere. There is no separate `wf_ColSpace` override field yet — see [`docs/investigations/2026-05-17-colspace-authoring.md`](investigations/2026-05-17-colspace-authoring.md) for when one might be worth adding.
 
-3. **One Physics actor per level minimum** (today). Mario in `smb_w1_1` is the only Physics actor in any committed level — `qbert_practice`, `mm_practice`, `snowgoons-blender` all use `Anchored` (the script handles all movement). Every aspect of the Physics path is currently exercised by exactly one actor.
+3. **Physics is opt-in per actor.** The SMB levels, the Aquarium swimmers, the baseline and the moon author `Physics` actors; `qbert_practice`, `mm_practice` and `snowgoons-blender` use `Anchored` (the script handles all movement).
 
 **What to verify after authoring a Physics actor:**
 
@@ -1665,8 +1656,9 @@ a **walker**, and that leaks into anything that swims or flies
 
 Run with `--debug-port 7777` (or use `task run-debug -- wflevels/<level>.iff`) to
 expose a TCP/JSON port. The bridge broadcasts per-frame state and accepts
-commands (`ping`, `pause`, `step`, `resume`, `pick`, `screenshot`, `set_mailbox`,
-`reload_script`).
+commands (`ping`, `pause`, `step`, `undo_step`, `resume`, `revert_all`, `scene:pick`,
+`scene:set_prop`, `scene:set_transform`, `screenshot`, `set_mailbox`, `inject_input`,
+`reload_script`, `set_shader`, `watch`, `unwatch`).
 
 #### Identifier spaces — three different "id" fields
 
@@ -1678,7 +1670,7 @@ and confusing them sends you down the wrong rabbit hole.
 |---|---|---|---|
 | **WF actor `idx`** | Bridge `{"op":"state","idx":N,"pos":[…]}` and `{"op":"perf","actors":N}` | The current level's actor table (load order) | `idx=9` = "the 9th actor in this level" |
 | **Jolt body `id`** | `jolt_backend.cc` stderr: `jolt: body STATIC pos=… id=N`, `jolt: body MESH_STATIC … id=N` | `JPH::BodyID` — Jolt's internal rigid-body handle (large numbers with high bits set) | `id=8388608` = "Jolt body #0 in the STATIC pool" |
-| **Jolt character `handle`** | `jolt: character N created at (…) ctr=(…)` | Index into `gCharacters` in [`jolt_backend.cc:443`](../wfsource/source/physics/jolt/jolt_backend.cc) — separate namespace from body ids | `handle=0` = "the first `Mobility=Physics` actor" |
+| **Jolt character `handle`** | `jolt: character N created at (…) ctr=(…)` | Index into `gCharacters` in [`jolt_backend.cc:482`](../wfsource/source/physics/jolt/jolt_backend.cc) — separate namespace from body ids | `handle=0` = "the first `Mobility=Physics` actor" |
 
 **A bridge `idx` is not a Jolt id.** Static colliders have ids; characters have
 handles; bridge events use WF actor indices. There's no direct cross-reference
@@ -1799,7 +1791,7 @@ comes from the sampler. Do not infer a flat goal surface from an object record.
 
 ### Marble Actor: Use `sphere.iff`, Not `player.iff`
 
-`player.iff` in the `marble-madness/` directory is a cube (8 verts, 576 bytes). The
+`player.iff` in the `marble-madness/` directory is a cube (8 verts, 584 bytes; a link to `mm_practice`'s). The
 marble must use `sphere.iff` (pre-built UV sphere, 21 KB):
 
 ```python
@@ -1885,15 +1877,12 @@ The `objects.<x>s` files are `prep` templates that `@include objects.mac`; the
 ### Regenerating — and the part that still needs reviving
 
 [`wfsource/source/oas/regen-headers.sh`](../wfsource/source/oas/regen-headers.sh)
-(`task gen-oas-headers`) currently regenerates **only** `objects.{c,e,h}` and all
-`*.ht`. The *rest* of the table — `objects.ctb`, `objects.car` (via `coltab.pl`),
-`objects.col`, `objects.lc`, `objects.inc`, `objects.p`, `objects.iff` … — is **not
-yet wired into any task**; those steps were part of the lost GNUmakefile build and
-have to be **revived** before a new class can land cleanly. Until they are, those
-files are the stale checked-in copies, and any class you add by editing only
-`objects.mac` will be invisible to the collision table and to levcomp. (Tracking:
-[TODO § BUILD / TOOLCHAIN](../TODO.md) — the `.ht` codegen repair, dispatched
-2026-05-20, is the first piece.)
+(`task gen-oas-headers`) regenerates all `*.ht`, `objects.{c,col,e,h,inc,lc,names}`
+and `engine/mutation/kpropmap_generated.inc`. The collision side —
+`objects.ctb` and `objects.car` (via `coltab.pl`) — and `objects.{p,iff,mak,xml}` are
+**not yet wired into any task**; those steps were part of the lost GNUmakefile build.
+Until they are revived, those files are the stale checked-in copies, so a new class
+with COLTABLE rows does not reach the collision table by itself.
 
 ### Checklist
 
@@ -1985,7 +1974,7 @@ many such per-level files.
 - LVLHDR `{lvasTag, fileSize}` at byte offset 0
 - TOC IFF chunk: array of `TOCENTRYONDISK {tag, offset, size}` entries
 
-**Level index in cd.iff (snowgoons project):**
+**Level index in the original snowgoons-project `cd.iff`** (historical; today's main bundle is listed in [`main-cd.manifest`](../wflevels/main-cd.manifest), see [Adding a level to the main cd.iff](#adding-a-level-to-the-main-cdiff)):
 | Index | Tag  | Name       |
 |-------|------|------------|
 | 0     | SHEL | cubemenu shell |
@@ -2001,7 +1990,7 @@ many such per-level files.
 
 #### DO_CD_IFF
 
-Defined at `game/game.cc:26`. When defined, loads levels from `cd.iff` via DiskTOC.
+Defined at `game/game.cc:33`. When defined, loads levels from `cd.iff` via DiskTOC.
 When undefined, loads `level%d.iff` from disk directly.
 
 #### Level Object Count

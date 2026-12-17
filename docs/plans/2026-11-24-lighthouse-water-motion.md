@@ -1,6 +1,6 @@
 # Lighthouse: moving water, surf and wake
 
-Status: implemented and verified on PC; ready for visual feedback. This is the water-effects follow-up to the [Lighthouse clock plan](2026-11-24-lighthouse.md). Chromecast testing, bundling and deployment remain deferred until the current clock batch is ready.
+Status (2026‑12‑17): bundled since; the Lighthouse, with its Water motion setting (a checkbox since `02377b71e`), is in the WF Clocks pack, which TODO.md records as installed on cast1 2026‑12‑15, where it showed 56.0 FPS ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)). Implemented and verified on PC; ready for visual feedback. This is the water-effects follow-up to the [Lighthouse clock plan](2026-11-24-lighthouse.md). Chromecast testing, bundling and deployment remain deferred until the current clock batch is ready.
 
 ## Goal and visual target
 

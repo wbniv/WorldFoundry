@@ -1,6 +1,6 @@
 # Cuckoo Village window boxes: trailing petunias and edelweiss
 
-**Status:** proposal for review, 2026‑11‑22. Nothing is in the level yet: the geometry and the renders below are a prototype, and the level build is untouched. Revised 2026‑11‑22: the flowers sit behind a settings toggle, so one APK can be profiled both ways, and a script writes the before-and-after report.
+**Status (2026‑12‑17):** built 2026‑11‑22 (`33b6d3b8f`, the window boxes behind the Detailed flowers setting) and profiled on cast1, 30 fps with the field On and Off (`cfd8ed997`); the size gate was re-set to 9 MiB by Will 2026‑11‑27 (Verification step 7). The level-of-detail follow-up is parked. Proposed for review 2026‑11‑22, when the geometry and renders below were a prototype. Revised 2026‑11‑22: the flowers sit behind a settings toggle, so one APK can be profiled both ways, and a script writes the before-and-after report.
 
 ## Context
 

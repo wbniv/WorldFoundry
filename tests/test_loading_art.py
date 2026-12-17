@@ -131,7 +131,8 @@ def test_aquarium_title_art_decodes(tank):
     assert decode_png((ROOT / aquarium_art()[tank]).read_bytes()) == (1280, 720)
 
 
-@pytest.mark.parametrize("level", ["minute_machine", "tide_harbour"])
+@pytest.mark.parametrize("level", ["minute_machine", "tide_harbour", "anamorphic_shards",
+                                   "corolla_gauge", "lantern_bridge"])
 def test_clock_title_is_concept_art_not_an_engine_capture(level):
     assert per_level_art()[level] == f"docs/plans/2026-12-17-aquarium-title-concept-art/art/{level}.png"
 
