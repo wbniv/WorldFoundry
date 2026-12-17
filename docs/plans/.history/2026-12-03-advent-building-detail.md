@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/e02d57e1c) | Advent roofs: painted tops for days 5, 9, 14 and 23 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f2fa0c289) | Advent plans: verified on the desktop engine and on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/875033ece) | Advent 24 Buildings: both levels rebuilt, with tests and before/after pictures |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/d998c72d4) | Advent building detail: the verification steps written back, 30 FPS on cast1 |
@@ -42,6 +43,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+e02d57e1c	author	Will Norris
+e02d57e1c	added	68
+e02d57e1c	deleted	1
+e02d57e1c	files	1
+e02d57e1c	body	Will: "sure, why not?" to texturing the plain tops. Snowy flags on the two\nkeeps, a red metal cap on the lighthouse, glazed tiles on the pagoda, in two\npictures painted in code.\n\nAlso fixed there: day 9's left tower top was dark (a corner named twice gave\nit no normal), day 14's roof vanished from the low side views (no underside),\nand its wall came through the tiles as a red line.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 f2fa0c289	author	Will Norris
 f2fa0c289	added	93
 f2fa0c289	deleted	1

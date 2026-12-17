@@ -195,6 +195,17 @@ Three faults found on the way, each with a test in [test_advent_rooftops.py](../
 
    **PASS:** the roof, left and right views of all four looked at (picture above); after the eaves were raised, day 14’s roof and whole views and the wide view again.
 
+3. On cast1.
+
+   ```
+   installed_sha256 811d875c482e58ef7f52c0a395e1705b2aa7afc65553face0517af9434afc8d0, status verified
+   summary.json: frames 6716, fps 37.2, duration_seconds 178; seconds 2 to 44, before the first key: 37.4 fps
+   ```
+
+   **PASS** for the install and the 30 fps floor, one launch. **No pictures of the four roofs from cast1:** Will was testing with the remote while the tour pressed its keys, so it photographed other houses; a second tour was cancelled when cast1 went offline.
+
+Will looked at days 1 and 2 on the TV (the slates and the eaves of `76c1a3da4`): "1 and 2 look fine".
+
 ### Verification of the twelve houses, 2026‑12‑17
 
 1. All the Advent tests and the Forth check, in containers.
