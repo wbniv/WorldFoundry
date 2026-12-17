@@ -291,6 +291,15 @@ def relativize():
         if obj.get('wf_schema_path'):obj['wf_schema_path']=bpy.path.relpath(obj['wf_schema_path'])
     for image in bpy.data.images:
         if image.filepath:image.filepath=bpy.path.relpath(image.filepath)
+    pack_textures()
+
+def pack_textures():
+    """Store every texture inside the .blend, from the files prepare_assets.py writes: the
+    exporter writes them out again, so baseline.blend builds without its loose .tga files."""
+    for image in bpy.data.images:
+        if not image.filepath:continue
+        data=Path(bpy.path.abspath(image.filepath)).read_bytes()
+        if not image.packed_file or image.packed_file.data!=data:image.pack(data=data,data_len=len(data))
 
 def build(preset):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -414,8 +423,14 @@ if __name__=='__main__':
     ap.add_argument('--add-teapots',type=Path,metavar='BLEND',help='append the TEAPOTS collection to a reviewed Blender file, keeping its manual edits; refuses if it is already there')
     ap.add_argument('--settings-owners',type=Path,metavar='BLEND',help='replace the three SampleSettings owners of a reviewed Blender file with FieldTypes and RuntimeSettings, keeping its manual edits; refuses if they are already there')
     ap.add_argument('--add-sky',type=Path,metavar='BLEND',help='append the SKY collection (three Mesh mattes) and its Time of day owner to a reviewed Blender file, keeping its manual edits; refuses if it is already there')
+    ap.add_argument('--pack-textures',type=Path,metavar='BLEND',help='store the current .tga files inside a reviewed Blender file, keeping its manual edits; run it again after prepare_assets.py changes one')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
-    if args.add_sky:
+    if args.pack_textures:
+        bpy.ops.wm.open_mainfile(filepath=str(args.pack_textures.resolve()))
+        pack_textures()
+        bpy.ops.wm.save_mainfile()
+        print('Packed into',args.pack_textures,':',', '.join(sorted(i.name for i in bpy.data.images if i.packed_file)))
+    elif args.add_sky:
         wf_blender.register();bpy.ops.wm.open_mainfile(filepath=str(args.add_sky.resolve()))
         add_sky();relativize()
         bpy.ops.wm.save_mainfile()

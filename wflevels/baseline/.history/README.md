@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/70ec10025) | Mesh mattes are drawn after the solid world: Gompa at Dusk 21 -> 27 fps |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/e124f16f8) | Baseline gets a sky: three Mesh mattes from 3 x 6 pixel textures |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/f4bc6d786) | Global level settings, phase 4: the docs and the starting level say the global sheet is automatic |
 | [2026-10-31](https://github.com/wbniv/WorldFoundry/commit/0e4965c15) | Declare the baseline tests' build dependencies; check committed outputs are fresh |
@@ -12,6 +13,11 @@
 | [2026-10-06](https://github.com/wbniv/WorldFoundry/commit/ef6806c23) | Implement reusable World Foundry baseline level and verification toolkit |
 
 <!--history-meta v1
+70ec10025	author	Will Norris
+70ec10025	added	1
+70ec10025	deleted	1
+70ec10025	files	1
+70ec10025	body	Drawn first with no depth test, the three sky layers were blended over the\nwhole screen, including everything the world then covered. Now the matte pass\nruns after the first room's solid faces with every pixel pinned to the far\ndepth, so it lands only where the screen is still empty; translucent world\nfaces stay queued and go over it.\n\ncast1, three launches: 25.32, 27.18, 27.39 fps (21.74, 19.99, 20.97 before),\nsame CPU time and uploads. Desktop frames match. cast1 is back on the shipped\nClocks app. The Metal side is ported but not compiled (own TODO item).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
 e124f16f8	author	Will Norris
 e124f16f8	added	48
 e124f16f8	deleted	5

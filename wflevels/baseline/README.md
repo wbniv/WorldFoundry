@@ -46,6 +46,12 @@ It never regenerates `baseline.blend`. To replace a generated file deliberately,
 use `generate.py --output <file> --overwrite`; export accepts `--export <file>`
 independently. `build.py --blend <file>` builds manual edits without regeneration.
 
+The textures are packed inside `baseline.blend`, and the exporter writes out any
+that are missing ([how](../../docs/level-building.md#keeping-the-textures-inside-the-blend)).
+`prepare_assets.py` still makes the `.tga` files. After it changes one, store the new
+one with `blender --background --python wflevels/baseline/generate.py -- --pack-textures
+wflevels/baseline/baseline.blend`; until then the export is refused, because the two differ.
+
 Load-time configuration lives in [memory-settings.json](memory-settings.json).
 The build validates it, generates read-only **Level Memory** and **Level
 Behavior** settings, and writes the same values into the legacy RAM chunk.

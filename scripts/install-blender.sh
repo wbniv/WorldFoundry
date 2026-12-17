@@ -76,15 +76,26 @@ WORK=$(mktemp -d)
 # shellcheck disable=SC2064  # WORK fixed at trap-set time, this is the intent
 trap "rm -rf '$WORK'" EXIT
 
+# fetch OUT URL: curl, or Python where there is none (the wf-blender image has no curl)
+fetch() {
+    if command -v curl >/dev/null; then
+        curl -fsSL -o "$1" "$2"
+    else
+        python3 -c 'import shutil, sys, urllib.request
+with urllib.request.urlopen(sys.argv[2], timeout=60) as r, open(sys.argv[1], "wb") as f:
+    shutil.copyfileobj(r, f)' "$1" "$2"
+    fi
+}
+
 echo "install-blender: downloading $URL"
-if ! curl -fsSL -o "$WORK/$TARBALL" "$URL"; then
+if ! fetch "$WORK/$TARBALL" "$URL"; then
     echo "ERROR: failed to download $URL" >&2
     exit 3
 fi
 
 echo "install-blender: fetching SHA256 manifest"
 SHA_FILE="$WORK/checksums.sha256"
-if ! curl -fsSL -o "$SHA_FILE" "$SHA_URL"; then
+if ! fetch "$SHA_FILE" "$SHA_URL"; then
     echo "ERROR: failed to download $SHA_URL" >&2
     exit 3
 fi

@@ -465,6 +465,68 @@ def _mrph_module():
     return mrph_chunk
 
 
+def _packed_textures_module():
+    try:
+        from . import packed_textures
+    except ImportError:          # loaded outside the add-on package (tests, scripts)
+        import packed_textures
+    return packed_textures
+
+
+def _material_image(mat):
+    """The image node linked straight to the Principled Base Color, which is the one a mesh exports."""
+    if mat is None or not mat.use_nodes:
+        return None
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    base_input = bsdf.inputs.get('Base Color') if bsdf else None
+    if not base_input or not base_input.links:
+        return None
+    node = base_input.links[0].from_node
+    return node.image if node.type == 'TEX_IMAGE' else None
+
+
+def _texture_file_name(image) -> str:
+    """The file name a mesh's MATL chunk gives textile for this image."""
+    if image.packed_file:
+        return _packed_textures_module().packed_file_name(image.filepath, image.name, image.packed_file.data)
+    return os.path.basename(image.filepath or image.name)
+
+
+def _packed_texture_writes(objects, directory: str):
+    """Pictures packed in the .blend that the exported meshes use: ({file name: bytes}, [errors])."""
+    used = {}
+    palette_files = set()
+    for obj in objects:
+        if not (_has_mesh(obj) and getattr(obj.data, 'polygons', None)):
+            continue
+        for mat in obj.data.materials:
+            image = _material_image(mat)
+            if image is not None and image.packed_file:
+                used[image.name_full] = image
+            if mat is not None and mat.get('wf_texture_palette', False):
+                palette_files.add(str(mat.get('wf_palette_texture', '')))
+    if palette_files:
+        for image in bpy.data.images:
+            if image.packed_file and _texture_file_name(image) in palette_files:
+                used[image.name_full] = image
+    errors, pictures = [], []
+    for name, image in sorted(used.items()):
+        if image.source == 'TILED':
+            errors.append(f'packed picture "{name}" is a UDIM tile set; a mesh takes one picture')
+        elif image.is_dirty:
+            errors.append(f'packed picture "{name}" was painted on since it was packed; pack it again')
+        else:
+            pictures.append((name, _texture_file_name(image), image.packed_file.data))
+    writes, refused = _packed_textures_module().plan_writes(pictures, directory)
+    return writes, errors + refused
+
+
+def _has_mesh(obj) -> bool:
+    """Whether the exported actor names a mesh: an imported actor keeps what it was imported with."""
+    orig_mesh = obj.get("wf_original_mesh_name", None)
+    return bool((orig_mesh != "") if orig_mesh is not None else getattr(obj.data, 'polygons', None))
+
+
 def _collect_morph(blobj):
     """MRPH inputs for one mesh, or None: target names and, per target, the
     shape key's position delta per Blender vertex and the name of its optional
@@ -785,7 +847,7 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
         if base_input and base_input.links:
             from_node = base_input.links[0].from_node
             if from_node.type == 'TEX_IMAGE' and from_node.image:
-                tex = os.path.basename(from_node.image.filepath or from_node.image.name)
+                tex = _texture_file_name(from_node.image)
                 flags = 0x02
         else:
             bc = base_input.default_value if base_input else None
@@ -1337,12 +1399,22 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
         return False, ("Export refused: a Mesh matte draws its mesh round the camera, but these have no faces: "
                        + ", ".join(meshless))
 
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    lines = ["{ 'LVL' "]
     level_dir = os.path.dirname(filepath)
     mesh_out_dir = mesh_dir or level_dir          # where per-mesh .iff files land
+    # Pictures packed in the .blend go beside the meshes, where textile looks for them
+    # (packed_textures.py). Every reason to refuse is found before anything is written.
+    texture_writes, texture_errors = _packed_texture_writes(objects, mesh_out_dir)
+    if texture_errors:
+        return False, "Export refused: " + "; ".join(texture_errors)
+
+    os.makedirs(level_dir, exist_ok=True)
+    lines = ["{ 'LVL' "]
     if mesh_dir:
         os.makedirs(mesh_dir, exist_ok=True)
+    try:
+        _packed_textures_module().write_files(texture_writes, mesh_out_dir)
+    except OSError as e:
+        return False, f"Cannot write packed texture: {e}"
 
     # Mesh dedup: objects sharing one Blender mesh datablock export ONE .iff (named for
     # the first user) and the rest reference it — so N identical actors cost one room-pool
@@ -1428,7 +1500,7 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
             lines.append(f'\t\t{{ \'STR\' {{ \'NAME\' "Editor Label" }} {{ \'STR\' "{label}" }} }}')
 
         orig_mesh = obj.get("wf_original_mesh_name", None)
-        has_mesh = (orig_mesh != "") if orig_mesh is not None else (obj.data and obj.data.polygons)
+        has_mesh = _has_mesh(obj)
         mesh_filename = ""
         model_type    = 0  # 0=None/Box
         if has_mesh and obj.data and obj.data.polygons:
@@ -1545,7 +1617,10 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     except OSError as e:
         return False, f"Cannot write file: {e}"
 
-    return True, f"Exported {len(objects)} objects to {filepath}"
+    message = f"Exported {len(objects)} objects to {filepath}"
+    if texture_writes:
+        message += f"; wrote {len(texture_writes)} packed textures: " + ", ".join(sorted(texture_writes))
+    return True, message
 
 
 # ── export operator ───────────────────────────────────────────────────────────
