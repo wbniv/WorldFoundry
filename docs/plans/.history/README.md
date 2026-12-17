@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/08ce51f65) | Docs: sweep stale statuses and broken links in plans and top-level docs |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c35f9720a) | Docs: bring Yule Lads' Cove's status, settings, frame rate and numerals up to date |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f1a99dc64) | Advent stars: two tests measured wrongly, and the plan's index row |
@@ -135,6 +136,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+bd5b0b458	author	Will Norris
+bd5b0b458	added	6
+bd5b0b458	deleted	6
+bd5b0b458	files	1
+bd5b0b458	body	Reads the text rather than only links: 35 plan status lines, TODO.md items\n(7 done, 27 updated, 20 duplicate Inbox lines removed), the HOWTOs and the\nlonger guides, and six plan index rows.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 08ce51f65	author	Will Norris
 08ce51f65	added	16
 08ce51f65	deleted	3

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Inspect houses</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15151d;color:#e9e6f2;font:17px/1.4 system-ui,sans-serif}
+#stage{position:relative;width:1440px;height:900px;overflow:hidden}
+#tv{position:absolute;left:24px;top:24px;width:1080px;height:608px;border-radius:6px;background:linear-gradient(#3d3569,#8f83bd)}
+#ring{position:absolute;width:56px;height:56px;border:4px solid #ffd977;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#side{position:absolute;left:1128px;top:24px;width:288px}
+h2{font-size:19px;margin:0 0 8px;font-weight:650}#where{font-size:30px;font-weight:700;line-height:1.15;min-height:70px}
+#views div{padding:5px 12px;border-radius:5px;color:#aaa5bd}#views .on{background:#ffd977;color:#221c08;font-weight:650}
+#pad{display:grid;grid-template-columns:repeat(3,78px);grid-auto-rows:60px;gap:8px;margin:22px auto 10px;width:250px}
+button{font:inherit;font-size:22px;background:#33314a;color:#fff;border:1px solid #55527a;border-radius:9px;cursor:pointer}button:active,button.down{background:#6a64a5}
+#form{position:absolute;left:24px;top:656px;width:1080px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{background:#1f1e2b;border-radius:8px;padding:16px 20px}.row{display:flex;justify-content:space-between;padding:5px 10px;border-radius:5px;color:#c9c5da}.row.sel{background:#3a3759;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}td{padding:4px 8px 4px 0;vertical-align:top}td:first-child{white-space:nowrap;color:#ffd977}
+</style>
+<div id="stage"><canvas id="tv" width="1080" height="608"></canvas><div id="ring"></div>
+<div id="side"><h2 id="mode"></h2><div id="where"></div><div id="views"></div>
+<div id="pad"><i></i><button data-k="ArrowUp">▲</button><i></i><button data-k="ArrowLeft">◀</button><button data-k="Enter">OK</button><button data-k="ArrowRight">▶</button><i></i><button data-k="ArrowDown">▼</button></div></div>
+<div id="form"><div class="panel"><h2>Level Settings: Camera</h2><div class="row"><span>Camera motion</span><span>Orbit and tour</span></div><div class="row"><span>Camera drift</span><span>☑</span></div><div class="row"><span>Camera control</span><span>☑</span></div><div class="row"><span>Reveal pace</span><span>20</span></div><div class="row sel" id="box"><span>Inspect houses</span><span id="tick">☑</span></div></div>
+<div class="panel"><h2>Remote, with Inspect houses on</h2><table><tr><td>Tap ◀ ▶</td><td>House before, house after</td></tr><tr><td>Tap ▲ ▼</td><td>Next view, view before</td></tr><tr><td>Hold ◀ ▶</td><td>Turn round the house</td></tr><tr><td>Hold ▲ ▼</td><td>Closer, further away</td></tr><tr><td>OK</td><td>To the house, back to the wide view</td></tr></table></div></div></div>
+<script>
+const MESH=/*MESH*/0,ATLAS=/*ATLAS*/0,SHOTS=/*SHOTS*/0,LOOKS=/*LOOKS*/0,N=/*COUNT*/0;
+const NAMES=['Whole house','Door','Left side','Right side','Roof'],$=i=>document.getElementById(i),T=Math.PI*2,D=Math.PI/180;
+$('views').innerHTML=NAMES.map(n=>`<div>${n}</div>`).join('');
+let on=true,inside=false,house=19,view=0,turn=0,zoom=0,t=1,span=1,lift=0,held={},from,now;
+const wide=()=>polar([Math.sin(performance.now()/72000*T*.25)*8,-46,30],[0,12,5]);
+function polar(e,l){const x=e[0]-l[0],y=e[1]-l[1],z=e[2]-l[2],f=Math.hypot(x,y);return[...l,Math.atan2(x,-y),Math.atan2(z,f),Math.hypot(f,z)]}
+function target(){if(!inside)return wide();const s=SHOTS[house-1][view];return[...LOOKS[house-1][view],s[0]*D+turn,s[1]*D,s[2]*(1+zoom)]}
+const smooth=u=>(u=Math.max(0,Math.min(1,u)),u*u*(3-2*u));
+function hop(){from=now.slice();t=0;turn=zoom=0;const g=target(),d=Math.hypot(g[0]-from[0],g[1]-from[1],g[2]-from[2]);span=Math.max(1.2,Math.min(2.5,d/20));lift=Math.min(14,2+d*.35)}
+function tap(k){if(k=='Enter'){if(!on)return;inside=!inside;hop()}else if(inside){if(k=='ArrowLeft')house=(house+22)%24+1;if(k=='ArrowRight')house=house%24+1;if(k=='ArrowUp')view=(view+1)%5;if(k=='ArrowDown')view=(view+4)%5;hop()}
+else{if(k=='ArrowLeft')house=Math.max(1,house-1);if(k=='ArrowRight')house=Math.min(24,house+1);if(k=='ArrowUp'&&house>8)house-=8;if(k=='ArrowDown'&&house<17)house+=8}}
+const press=k=>{if(!(k in held))held[k]=performance.now()},lift_=k=>{if(k in held){if(performance.now()-held[k]<500)tap(k);delete held[k]}};
+addEventListener('keydown',e=>{if(/Arrow|Enter/.test(e.key)){e.preventDefault();press(e.key)}});addEventListener('keyup',e=>lift_(e.key));
+document.querySelectorAll('button').forEach(b=>{b.onpointerdown=()=>press(b.dataset.k);b.onpointerup=b.onpointerleave=()=>lift_(b.dataset.k)});
+$('box').onclick=()=>{on=!on;$('tick').textContent=on?'☑':'☐';if(!on&&inside){inside=false;hop()}};
+(async()=>{
+const bytes=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(MESH),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const V=N*3,q=new Int16Array(bytes.buffer,0,V*5),kind=bytes.subarray(V*10),data=new Float32Array(V*6);
+for(let i=0;i<V;i++){data.set([q[i]/100,q[V+i]/100,q[2*V+i]/100,q[3*V+i],q[4*V+i],kind[i/3|0]],i*6)}
+const gl=$('tv').getContext('webgl',{alpha:true,preserveDrawingBuffer:true}),sh=(y,s)=>{const o=gl.createShader(y);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o},p=gl.createProgram();
+gl.attachShader(p,sh(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec2 uv;varying vec3 col;varying float k;void main(){gl_Position=m*vec4(p,1.);k=c.z;uv=c.xy/2048.;float r=floor(c.x/128.);col=vec3(r/255.,(c.x-r*128.)/127.,c.y/255.);}`));
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 uv;varying vec3 col;varying float k;uniform sampler2D a;void main(){if(k>200.){gl_FragColor=vec4(col,1.);}else{float i=floor(k+.5);vec2 f=clamp(fract(uv),.006,.994);gl_FragColor=vec4(texture2D(a,(vec2(mod(i,8.),floor(i/8.))+f)/vec2(8.,5.)).rgb,1.);}}`));
+gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+for(const[n,o]of[['p',0],['c',12]]){const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,o)}
+const im=new Image();im.src=ATLAS;await im.decode();gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+gl.enable(gl.DEPTH_TEST);now=wide();from=now;
+const q0=new URLSearchParams(location.hash.slice(1));if(q0.has('h')){house=+q0.get('h');view=+q0.get('v');inside=true;hop();t=9}
+let last=performance.now();
+function frame(ms){const dt=Math.min(.1,(ms-last)/1000);last=ms;t+=dt/span;
+const h=k=>k in held&&ms-held[k]>500?1:0;if(inside){const b=SHOTS[house-1][view][0]*D;turn=Math.max(-110*D-b,Math.min(110*D-b,turn+(h('ArrowRight')-h('ArrowLeft'))*40*D*dt));zoom=Math.max(-.6,Math.min(.8,zoom+(h('ArrowDown')-h('ArrowUp'))*.5*dt))}
+const s=smooth(t),g=target();now=g.map((v,i)=>from[i]+(v-from[i])*s);
+const f=Math.cos(now[4])*now[5],e=[now[0]+Math.sin(now[3])*f,now[1]-Math.cos(now[3])*f,now[2]+Math.sin(now[4])*now[5]+lift*Math.sin(Math.PI*s)],l=now;
+let F=[0,1,2].map(i=>l[i]-e[i]),n=Math.hypot(...F);F=F.map(v=>v/n);let R=[F[1],-F[0],0];n=Math.hypot(R[0],R[1]);R=R.map(v=>v/n);const U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]];
+const c=1/Math.tan(30*D),A=1080/608,zn=.5,zf=300,dot=a=>a[0]*e[0]+a[1]*e[1]+a[2]*e[2],za=(zf+zn)/(zf-zn),zb=-2*zf*zn/(zf-zn),M=[];
+for(let i=0;i<3;i++)M.push(R[i]*c/A,U[i]*c,F[i]*za,F[i]);M.push(-dot(R)*c/A,-dot(U)*c,-dot(F)*za+zb,-dot(F));
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(gl.getUniformLocation(p,'m'),false,M);gl.drawArrays(gl.TRIANGLES,0,V);
+const P=LOOKS[house-1][1],w=M[3]*P[0]+M[7]*P[1]+M[11]*P[2]+M[15];$('ring').style.display=inside?'none':'';$('ring').style.left=24+540*(1+(M[0]*P[0]+M[4]*P[1]+M[8]*P[2]+M[12])/w)+'px';$('ring').style.top=24+304*(1-(M[1]*P[0]+M[5]*P[1]+M[9]*P[2]+M[13])/w)+'px';
+$('mode').textContent=inside?'At a house':'Wide view';$('where').textContent=inside?`Day ${house}: ${NAMES[view].toLowerCase()}`:`Day ${house} is chosen`;[...$('views').children].forEach((d,i)=>d.className=inside&&i==view?'on':'');
+document.querySelectorAll('button').forEach(b=>b.className=b.dataset.k in held?'down':'');document.documentElement.dataset.ready='1';requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+</script></html>

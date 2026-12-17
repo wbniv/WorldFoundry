@@ -38,6 +38,7 @@
     int32 Cameradrift;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Cameracontrol;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Revealpace;               /* Minumum: 12 Maximum: 40 Default: 20 */
+    int32 Inspecthouses;               /* Minumum: 0 Maximum: 1 Default: 0 */
     int32 Paintedfacades;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 Buildingdetail;               /* Minumum: 0 Maximum: 1 Default: 1 */
     int32 DetailLOD;               /* Minumum: 0 Maximum: 1 Default: 1 */

@@ -36,6 +36,7 @@ TYPEHEADER(Advent Settings,AdventSettings)
     TYPEENTRYINT32(Camera drift,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Move the wide camera gently")
     TYPEENTRYINT32(Camera control,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Hold the D-pad to turn and move the camera")
     TYPEENTRYINT32(Reveal pace,,12,40,20,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Seconds per Dream reveal")
+    TYPEENTRYINT32(Inspect houses,,0,1,0,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"OK flies to a house and stays. Left and Right: next house. Up and Down: next view. Hold: turn and zoom")
     PROPERTY_SHEET_FOOTER
     PROPERTY_SHEET_HEADER(Surfaces,0)
     GROUP_START(Buildings)

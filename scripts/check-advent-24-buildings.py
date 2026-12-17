@@ -14,6 +14,8 @@ with WF_WALL_CLOCK set, waits on the engine's own mailboxes (never on a fixed de
   --night-sky [NAME ...]  the stars, the moon and the halo (docs/plans/2026-12-13-advent-night-sky.md): the still wide shot in Follow the
                   clock at each time of SKY_TIMES, the lunar phases of SKY_PHASES at 23:00, the moving camera's views (SKY_VIEWS), the
                   Dusk, Day and Night settings, and each sky setting off; all of them, or only the named captures
+  --inspect [N ...]  Inspect houses (docs/plans/2026-12-17-advent-inspect-houses.md): walks the remote through every view of every house (or
+                  of houses N) on 17 December, checks where the camera asked to be, and captures each
   --probe N       the texture-budget probe level (probe_build.sh N) with N-sized room slots: one capture of the
                   wide shot, to see the N x N test card at full resolution
 
@@ -107,7 +109,7 @@ class Run:
                               (m.get('filename') == str(path) or m.get('what') == 'screenshot'), timeout=60)
         if not msg or msg.get('op') != 'screenshot_done':
             raise SystemExit(f'screenshot failed: {msg}')
-        print(f'  captured {path}')
+        print(f'  captured {path}', flush=True)
         return path
 
     def close(self):
@@ -210,6 +212,49 @@ def looks_run(args, fails):
         r.until(L.C_PHASE, lambda v: v == L.PH_OPEN, 'the fly-in to end')
         r.wait_wall(L.T_SWING + 1.0, 'the swing')
         r.shot('door12')
+    finally:
+        r.close()
+
+
+def inspect_run(args, fails):
+    """Inspect houses, by the remote's own presses: every house in the first view, then in the next."""
+    want = args.inspect or list(range(1, 25))
+    r = Run('app', '2026-12-17T18:00:00', args.out, 'inspect', '1280x720', ['--property=AdventSettings.Show framerate=0', '--property=AdventSettings.Inspect houses=1'])
+
+    camera = r.ids['Camera']
+    for i in range(3):
+        r.c.watch(camera, 3009 + i)
+
+    def arrive(house, view):
+        r.until(L.C_FOCUS, lambda v: v == house, f'house {house}')
+        r.until(L.C_VIEW, lambda v: v == view, f'view {view}')
+        # the engine's camera covers a tenth of what is left each frame, and this renderer draws few: wait for the camera itself
+        eye, _ = tl.unpolar(tl.inspect_pose(house, view))
+        cells = [(camera, 3009 + i) for i in range(3)]
+        deadline = time.time() + 180
+        while max(abs(r.c.mailbox_values.get(c, 1e9) - e) for c, e in zip(cells, eye)) > .05:
+            if time.time() > deadline or r.proc.poll() is not None:
+                raise SystemExit(f'the camera did not reach day {house} view {view}: {[r.c.mailbox_values.get(c) for c in cells]}, want {eye}')
+            r.c.wait_for(lambda m: m.get('op') == 'mailbox' and m.get('mailbox') in (3009, 3010, 3011), timeout=1.0)
+        r.until(L.C_SHUT, lambda v: v == (1 if view == L.VIEW_DOOR else 0), 'the door to finish')
+
+    try:
+        r.until(L.C_STARTED, lambda v: v == 1, 'the director to start')
+        r.press(L.BTN_A)
+        house = 17
+        for view, name in enumerate(L.INSPECT_VIEWS):
+            arrive(house, view)
+            for _ in range(24):
+                if house in want:
+                    r.shot(f'{house:02}-{view}-{name}')
+                house = house % 24 + 1
+                r.press(L.BTN_RIGHT)
+                arrive(house, view)
+            r.press(L.BTN_UP)
+        r.until(L.C_VIEW, lambda v: v == 0, 'the first view again')
+        r.press(L.BTN_A)
+        r.until(L.C_PHASE, lambda v: v == L.PH_WIDE, 'the way back')
+        expect(fails, 'back in the wide view, marker on', int(r.value(L.VIS_FOCUS)), 1)
     finally:
         r.close()
 
@@ -460,6 +505,7 @@ def main() -> int:
     ap.add_argument('--night-sky-live', action='store_true', help='one run: the Chromecast recipe\'s keys (advent-sky-fps.py) in the Level Settings form, each sky setting off and on again')
     ap.add_argument('--candles-live', action='store_true', help='the candle settings through the form with the same keys, and Night across 18:00 and 06:00')
     ap.add_argument('--settings-pages', action='store_true', help='one picture of each page of the Level Settings form (two of a long one)')
+    ap.add_argument('--inspect', nargs='*', type=int, default=None, metavar='N', help='Inspect houses: every view of every house, or of houses N')
     ap.add_argument('--probe', type=int, default=0, metavar='N')
     ap.add_argument('--halmem', type=int, default=0, metavar='BYTES', help='with --probe: the engine heap (desktop only)')
     ap.add_argument('--out', type=Path, default=Path('/build/advent-24/captures') if Path('/build').is_dir()
@@ -470,6 +516,8 @@ def main() -> int:
     fails: list[str] = []
     if args.capture_set:
         capture_set(args, fails)
+    if args.inspect is not None:
+        inspect_run(args, fails)
     if args.app:
         app_run(args, fails)
     if args.looks is not None:

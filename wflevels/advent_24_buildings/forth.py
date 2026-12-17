@@ -39,7 +39,7 @@ CL0, CL1, CL2, CL3 = range(L.C_TMP0 + 40, L.C_TMP0 + 44)   # av-close's scratch
 LOOK_FIELDS = ('Terrace snow texture', 'Terrace stone texture', 'River ice texture', 'Bank snow texture', 'Roof texture',
                'Wood side texture', 'Plaster side texture', 'Painted facades')
 LOOK_DEFAULTS = (1, 0, 1, 1, 1, 1, 1, 1)
-CAMERA_FIELDS = (('Camera motion', 3, C_MODE), ('Camera control', 1, C_CTRL))
+CAMERA_FIELDS = (('Camera motion', 3, C_MODE), ('Camera control', 1, C_CTRL), ('Inspect houses', 0, L.C_INSP))
 DETAIL_FIELD = 'Building detail'      # one checkbox for every modelled extra (window relief and, later, the awning and the pagoda skirts)
 FOREST_FIELD, CANDLES_FIELD, FOREST_CANDLES_FIELD, FLICKER_FIELD, TIME_FIELD = 'Forest', 'Candles', 'Forest candles', 'Flicker', 'Time of day'
 HAZE_FIELD = 'Depth haze'
@@ -52,9 +52,9 @@ MANY_CANDLES_FIELD = 'Candles on every forest tree'     # the forest and the can
 DEFAULT_FIELDS = {'Time of day': 129, 'Snowfall': 130, 'Ambient motion': 131, 'Depth haze': 132, 'Forest': 133, 'Stars': 136, 'Star count': 137,
                   'Star size': 138, 'Stars twinkle': 139, 'Twinkle strength': 140, 'Twinkle speed': 141, 'Twinkle style': 142, 'Moon': 145,
                   'Moon glow': 146, 'Window lights': 149, 'Candles': 150, 'Forest candles': 151, 'Candles on every forest tree': 152,
-                  'Flicker': 153, 'Camera motion': 155, 'Camera drift': 156, 'Camera control': 157, 'Reveal pace': 158, 'Painted facades': 161,
-                  'Building detail': 162, 'Detail LOD': 163, 'Roof texture': 164, 'Wood side texture': 165, 'Plaster side texture': 166,
-                  'Terrace snow texture': 169, 'Terrace stone texture': 170, 'River ice texture': 171, 'Bank snow texture': 172}
+                  'Flicker': 153, 'Camera motion': 155, 'Camera drift': 156, 'Camera control': 157, 'Reveal pace': 158, 'Inspect houses': 159, 'Painted facades': 162,
+                  'Building detail': 163, 'Detail LOD': 164, 'Roof texture': 165, 'Wood side texture': 166, 'Plaster side texture': 167,
+                  'Terrace snow texture': 170, 'Terrace stone texture': 171, 'River ice texture': 172, 'Bank snow texture': 173}
 OUT_E, OUT_L = 614, 617          # the camera this frame: eye 614..616, look 617..619
 W_E, W_L = 620, 623              # the wide shot
 K_E, K_L = 626, 629              # the close-up of the door being revealed
@@ -168,7 +168,10 @@ def camera_words() -> List[str]:
 def start_words() -> List[str]:
     centres = " ".join(f"{lit(v)} {CENTRE0 + 3 * (d - 1) + i} av!" for d in range(1, 25) for i, v in enumerate(L.plaque_centre(d)))
     opens = " ".join(f"{d} {C_N} av@ < if 1 else 0 then {L.C_OPEN0 + d - 1} av!" for d in range(1, 25))
-    return [f": av-start {centres} {opens} {C_N} av@ 1 max {L.C_FOCUS} av! 0 {L.C_PHASE} av! 0 {L.C_TIMER} av! "
+    shots = " ".join(f"{L.inspect_packed(d, v)} {L.C_SHOT0 + 5 * (d - 1) + v} av!" for d in range(1, 25) for v in range(len(L.INSPECT_VIEWS)))
+    tops = " ".join(f"{lit(L.inspect_top(d))} {L.C_TOP0 + d - 1} av!" for d in range(1, 25))
+    return [f": av-start-inspect {shots} {tops} ;",
+            f": av-start av-start-inspect {centres} {opens} {C_N} av@ 1 max {L.C_FOCUS} av! 0 {L.C_PHASE} av! 0 {L.C_TIMER} av! "
             f"0 {L.C_ACTIVE} av! 0 {L.C_PREV} av! 0 {L.C_AHOLD} av! 1 {L.C_STARTED} av! ;"]
 
 
@@ -230,6 +233,65 @@ def dream_words() -> List[str]:
     ]
 
 
+def inspect_words() -> List[str]:
+    """Inspect houses (timeline.py: polar, inspect_pose, hop, hop_pose, App._inspect_keys): the camera flies from house to house and view to view."""
+    names = {'IN-VIEW': L.C_VIEW, 'IN-TURN': L.C_IAZ, 'IN-ZOOM': L.C_IZOOM, 'IN-SECONDS': L.C_HOPT, 'IN-LIFT': L.C_LIFT, 'IN-SHUT': L.C_SHUT, 'IN-FROM': L.C_FROM,
+             'IN-TO': L.C_TO, 'IN-A': L.C_ACTIVE, 'IN-T': L.C_TIMER, 'IN-PACKED': L.C_ITMP, 'IN-S': L.C_ITMP + 1, 'IN-SRC': L.C_ITMP + 2, 'IN-DST': L.C_ITMP + 3,
+             'IN-DX': L.C_ITMP + 4, 'IN-DY': L.C_ITMP + 5, 'IN-DZ': L.C_ITMP + 6, 'IN-FLAT': L.C_ITMP + 7}
+    out = [f': {name} {cell} ;' for name, cell in names.items()]
+    inspecting = f"{L.C_PHASE} av@ {L.PH_INSPECT} ="
+    keys = []
+    for (bit, touch), hold, tap in zip(L.TOUCH_STEER, range(L.C_IHOLD, L.C_IHOLD + 4), range(L.C_ITAP, L.C_ITAP + 4)):
+        keys.append(f"0 {tap} av! {inspecting} {RAW} av@ {bit} av-b {RAW} av@ {touch} av-b | * if {hold} av@ {C_DT} av@ + {hold} av! "
+                    f"{RAW} av@ {touch} av-b if {hold} av@ {lit(L.TOUCH_START)} max {hold} av! then "
+                    f"else {inspecting} {hold} av@ 0 > * {hold} av@ {lit(L.HOLD_START)} < * if 1 {tap} av! then 0 {hold} av! then")
+    turn = [f"{hold} av@ {lit(L.HOLD_START)} - {lit(L.HOLD_RAMP)} / av-sm {RAW} av@ {touch} av-b if {lit(L.TOUCH_RATE[bit])} * then {t} av!"
+            for (bit, touch), hold, t in zip(L.TOUCH_STEER, range(L.C_IHOLD, L.C_IHOLD + 4), (T1, T2, T3, T4))]
+    base = "in-unpack IN-PACKED av@ 32768 / floor 180 - 360 /"
+    out += [
+        f": in-unpack IN-A av@ 1 - 5 * IN-VIEW av@ + {L.C_SHOT0} + av@ IN-PACKED av! ;",
+        ": in-keys " + " ".join(keys) + " " + " ".join(turn) + " "
+        f"{T1} av@ {T2} av@ + {T3} av@ + {T4} av@ + 0 > if {base} {T5} av! "
+        f"IN-TURN av@ {T2} av@ {T1} av@ - {lit(L.INSPECT_AZ_RATE)} * {L.C_SDT} av@ * + {lit(-L.INSPECT_AZ_MAX)} {T5} av@ - max {lit(L.INSPECT_AZ_MAX)} {T5} av@ - min IN-TURN av! "
+        f"IN-ZOOM av@ {T4} av@ {T3} av@ - {lit(L.INSPECT_ZOOM_RATE)} * {L.C_SDT} av@ * + {lit(L.INSPECT_ZOOM_MIN)} max {lit(L.INSPECT_ZOOM_MAX)} min IN-ZOOM av! then ;",
+        # ( from to -- ): six cells of eye and look point as look point, revolutions round, revolutions up and metres
+        ": in-polar IN-DST av! IN-SRC av! "
+        + " ".join(f"IN-SRC av@ {3 + i} + av@ IN-DST av@ {i} + av!" for i in range(3)) + " "
+        + " ".join(f"IN-SRC av@ {i} + av@ IN-SRC av@ {3 + i} + av@ - {cell} av!" for i, cell in enumerate(('IN-DX', 'IN-DY', 'IN-DZ'))) + " "
+        "IN-DX av@ dup * IN-DY av@ dup * + sqrt IN-FLAT av! "
+        "IN-DX av@ IN-DY av@ negate atan2-rev IN-DST av@ 3 + av! IN-DZ av@ IN-FLAT av@ atan2-rev IN-DST av@ 4 + av! "
+        "IN-FLAT av@ dup * IN-DZ av@ dup * + sqrt IN-DST av@ 5 + av! ;",
+        # the pose of the view of the house, with the held turn and zoom, into IN-TO
+        f": in-pose in-unpack IN-VIEW av@ {L.VIEW_DOOR} = if "
+        + " ".join(f"IN-A av@ 1 - 3 * {CENTRE0 + i} + av@ IN-TO {i} + av!" for i in range(3)) + " else "
+        f"IN-A av@ 1 - 8 av-mod 3.5 - {lit(L.COLW)} * IN-TO av! IN-A av@ 1 - 8 / floor dup {lit(L.ROWS[0][0] - L.ROWS[1][0])} * {lit(L.ROWS[0][0])} swap - IN-TO 1 + av! "
+        f"{lit(L.ROWS[0][1] - L.ROWS[1][1])} * {lit(L.ROWS[0][1])} swap - IN-A av@ 1 - {L.C_TOP0} + av@ IN-VIEW av@ {L.VIEW_ROOF} = if {lit(L.INSPECT_LOOK[1])} else {lit(L.INSPECT_LOOK[0])} then * + IN-TO 2 + av! then "
+        "IN-PACKED av@ 32768 / floor 180 - 360 / IN-TURN av@ + IN-TO 3 + av! IN-PACKED av@ 256 / floor 128 av-mod 360 / IN-TO 4 + av! "
+        "IN-PACKED av@ 256 av-mod 10 / 1 IN-ZOOM av@ + * IN-TO 5 + av! ;",
+        # ( phase -- ): start a flight from wherever the camera is to IN-TO
+        f": in-hop {L.C_PHASE} av! 0 IN-T av! {OUT_E} IN-FROM in-polar "
+        + " ".join(f"IN-TO {i} + av@ IN-FROM {i} + av@ - dup *" + (" +" if i else "") for i in range(3)) + " sqrt "
+        f"dup {lit(L.HOP_SPEED)} / {lit(L.HOP_MAX)} min {lit(L.HOP_MIN)} max IN-SECONDS av! {lit(L.HOP_LIFT)} * {lit(L.HOP_LIFT0)} + {lit(L.HOP_LIFT_MAX)} min IN-LIFT av! ;",
+        f": in-go 0 IN-TURN av! 0 IN-ZOOM av! IN-A av@ {L.C_FOCUS} av! in-pose {L.PH_INSPECT} in-hop ;",
+        f": in-logic {E_A} av@ {L.C_INSP} av@ 0 = if 1 else 0 then | if av-wide {W_E} IN-TO in-polar {L.PH_LEAVE} in-hop else "
+        f"{L.C_ITAP} av@ {L.C_ITAP + 1} av@ {L.C_ITAP + 2} av@ {L.C_ITAP + 3} av@ | | | if "
+        # one key a frame: the first of left, right, up and down
+        f"{L.C_ITAP} av@ if IN-A av@ 22 + 24 av-mod 1 + IN-A av! else {L.C_ITAP + 1} av@ if IN-A av@ 24 av-mod 1 + IN-A av! else "
+        f"{L.C_ITAP + 2} av@ if IN-VIEW av@ 1 + 5 av-mod IN-VIEW av! else IN-VIEW av@ 4 + 5 av-mod IN-VIEW av! then then then in-go then then ;",
+        f": in-shut IN-A av@ 0 > if {inspecting} IN-VIEW av@ {L.VIEW_DOOR} = * if 1 else 0 then IN-SHUT av@ - "
+        f"{C_DT} av@ {lit(L.T_SHUT)} / negate max {C_DT} av@ {lit(L.T_SHUT)} / min IN-SHUT av@ + else 0 then IN-SHUT av! ;",
+        # the frame: the flight, or the pose it ended in
+        f": in-frame {inspecting} if in-pose else {W_E} IN-TO in-polar then IN-T av@ IN-SECONDS av@ / av-sm IN-S av! "
+        + " ".join(f"IN-FROM {i} + av@ IN-TO {i} + av@ IN-FROM {i} + av@ - IN-S av@ * + IN-TO {i} + av!" for i in range(6)) + " "
+        + " ".join(f"IN-TO {i} + av@ {OUT_L + i} av!" for i in range(3)) + " "
+        "IN-TO 4 + av@ .25 + sin-rev IN-TO 5 + av@ * IN-FLAT av! "
+        f"{OUT_L} av@ IN-TO 3 + av@ sin-rev IN-FLAT av@ * + {OUT_E} av! {OUT_L + 1} av@ IN-TO 3 + av@ .25 + sin-rev IN-FLAT av@ * - {OUT_E + 1} av! "
+        f"{OUT_L + 2} av@ IN-TO 4 + av@ sin-rev IN-TO 5 + av@ * + IN-S av@ .5 * sin-rev IN-LIFT av@ * + {OUT_E + 2} av! "
+        f"IN-A av@ 1 - {L.C_SWING0} + dup av@ 1 IN-SHUT av@ av-sm - * swap av! ;",
+    ]
+    return out
+
+
 def app_words() -> List[str]:
     PH = L
     edges = " ".join(
@@ -246,10 +308,11 @@ def app_words() -> List[str]:
            f"{E_R} av@ if {focus} 1 + 24 min {L.C_FOCUS} av! else "
            f"{E_U} av@ if {focus} 8 > if {focus} 8 - {L.C_FOCUS} av! then else "
            f"{E_D} av@ if {focus} 17 < if {focus} 8 + {L.C_FOCUS} av! then else "
+           f"{E_A} av@ {L.C_INSP} av@ * if {focus} {L.C_ACTIVE} av! in-go else "
            f"{E_A} av@ {C_N} av@ 0 > * if "
            f"  {focus} {C_N} av@ > if {PH.PH_SHAKE} {L.C_PHASE} av! 0 {L.C_TIMER} av! "
            f"  else {PH.PH_IN} {L.C_PHASE} av! 0 {L.C_TIMER} av! {focus} {L.C_ACTIVE} av! then "
-           f"then then then then then")
+           f"then then then then then then")
     logic = (
         f"{phase} {PH.PH_WIDE} = {phase} {PH.PH_SHAKE} = | if "
         f"  {phase} {PH.PH_SHAKE} = if {timer} {lit(L.T_SHAKE)} < not if {PH.PH_WIDE} {L.C_PHASE} av! then then "
@@ -261,7 +324,10 @@ def app_words() -> List[str]:
         f"    {timer} {L.C_OPENEND} av! {PH.PH_OUT} {L.C_PHASE} av! 0 {L.C_TIMER} av! then then "
         f"else {phase} {PH.PH_OUT} = if "
         f"  {timer} {lit(L.T_FLY)} < not if {PH.PH_WIDE} {L.C_PHASE} av! 0 {L.C_TIMER} av! 0 {L.C_ACTIVE} av! then "
-        f"then then then then")
+        f"else {phase} {PH.PH_INSPECT} = if in-logic "
+        f"else {phase} {PH.PH_LEAVE} = if "
+        f"  {timer} IN-SECONDS av@ < not if {PH.PH_WIDE} {L.C_PHASE} av! 0 {L.C_TIMER} av! 0 {L.C_ACTIVE} av! then "
+        f"then then then then then then in-shut")
     base_swing = " ".join(f"{L.C_OPEN0 + d - 1} av@ {d} {C_N} av@ > not if else drop 0 then {L.C_SWING0 + d - 1} av!"
                           for d in range(1, 25))
     act = f"{L.C_ACTIVE} av@"
@@ -270,12 +336,13 @@ def app_words() -> List[str]:
         f"{phase} {PH.PH_IN} = if {act} 0 av-close {timer} {lit(L.T_FLY)} / av-fly-in 0 {act} 1 - {L.C_SWING0} + av! then "
         f"{phase} {PH.PH_OPEN} = if {act} {timer} av-close av-cam-k {timer} {lit(L.T_SWING)} / av-sm {act} 1 - {L.C_SWING0} + av! then "
         f"{phase} {PH.PH_OUT} = if {act} {L.C_OPENEND} av@ av-close {timer} {lit(L.T_FLY)} / av-fly-out then "
-        f"{C_N} av@ 0 > {phase} {PH.PH_WIDE} = {phase} {PH.PH_SHAKE} = | * if 1 {C_FOCVIS} av! then "
+        f"{phase} {PH.PH_SHAKE} > if in-frame then "
+        f"{C_N} av@ {L.C_INSP} av@ + 0 > {phase} {PH.PH_WIDE} = {phase} {PH.PH_SHAKE} = | * if 1 {C_FOCVIS} av! then "
         f"{phase} {PH.PH_SHAKE} = if {timer} 10 * sin-rev .02 * 1 {timer} {lit(L.T_SHAKE)} / - * {C_SHAKE} av! then")
-    return [
+    return inspect_words() + [
         f": av-edges INDEXOF_HARDWARE_JOYSTICK1_RAW av@ {RAW} av! {edges} {RAW} av@ {L.C_PREV} av! ;",
         f": av-logic {logic} ;",
-        f": av-app av-edges {timer} {phase} {PH.PH_IN} = {phase} {PH.PH_OUT} = | "
+        f": av-app av-edges in-keys {timer} {phase} {PH.PH_IN} = {phase} {PH.PH_OUT} = | {phase} {PH.PH_SHAKE} > | "
         f"if {L.C_SDT} av@ else {C_DT} av@ then + {L.C_TIMER} av! "
         f"av-steer av-tourw-app av-logic {frame} ;",
     ]
@@ -516,7 +583,7 @@ def finish_words(ix: Dict[str, int], snow_field: int) -> List[str]:
         f"{T0} av@ 2 + av@ 1.6 + INDEXOF_Z_POS {foc} write-actor-mailbox "
         f"{T0} av@ av@ .8 + INDEXOF_X_POS {lock} write-actor-mailbox {T0} av@ 1 + av@ -.3 + INDEXOF_Y_POS {lock} write-actor-mailbox "
         f"{T0} av@ 2 + av@ .8 + INDEXOF_Z_POS {lock} write-actor-mailbox "
-        f"{C_FOCVIS} av@ {L.VIS_FOCUS} av! {C_FOCVIS} av@ {L.C_FOCUS} av@ {C_N} av@ > * if 1 else 0 then {L.VIS_LOCK} av! "
+        f"{C_FOCVIS} av@ {L.VIS_FOCUS} av! {C_FOCVIS} av@ {L.C_FOCUS} av@ {C_N} av@ > * {L.C_INSP} av@ 0 = * if 1 else 0 then {L.VIS_LOCK} av! "
         f"{C_N} av@ 0 = if 1 else 0 then {L.VIS_CARD} av! {C_N} av@ 23 > if 1 else 0 then {L.VIS_TREE} av! "
         f"{OUT_E} av@ INDEXOF_X_POS {shot} write-actor-mailbox {OUT_E + 1} av@ INDEXOF_Y_POS {shot} write-actor-mailbox "
         f"{OUT_E + 2} av@ INDEXOF_Z_POS {shot} write-actor-mailbox "

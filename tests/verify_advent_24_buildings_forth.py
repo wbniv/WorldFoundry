@@ -50,7 +50,7 @@ class Host:
               ambient: int = 1, drift: int = 1, lights: int = 1, pace: int = 20, mode: int = 3, control: int = 1,
               candles: int = 1, flicker: int = 1, tod: int = 0, forest_candles: int = 1, many_candles: int = 0, haze: int = 1,
               stars: int = 1, twinkle: int = 1, count: int = L.SKY_STARS_DEFAULT, size: int = 1, strength: int = L.SKY_TWINKLE_STRENGTH,
-              speed: int = L.SKY_TWINKLE_SPEED, style: int = L.STYLE_NATURAL, moon: int = 1, glow: int = 1, utc_offset: int = 0, detail: int = 1, detail_lod: int = 1):
+              speed: int = L.SKY_TWINKLE_SPEED, style: int = L.STYLE_NATURAL, moon: int = 1, glow: int = 1, utc_offset: int = 0, detail: int = 1, detail_lod: int = 1, inspect: int = 0):
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         sec = sod % 60.0
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sec),
@@ -58,7 +58,7 @@ class Host:
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")
         # the property@ stub answers field N from mailbox 1000 + N: every settings field has its default unless set here
         values = {"Snowfall": snow, "Ambient motion": ambient, "Camera drift": drift, "Window lights": lights, "Reveal pace": pace,
-                  "Camera motion": mode, "Camera control": control, AF.DETAIL_FIELD: detail,
+                  "Camera motion": mode, "Camera control": control, "Inspect houses": inspect, AF.DETAIL_FIELD: detail,
                   AF.FOREST_FIELD: 1, AF.CANDLES_FIELD: candles, AF.FOREST_CANDLES_FIELD: forest_candles, AF.MANY_CANDLES_FIELD: many_candles, AF.FLICKER_FIELD: flicker, AF.TIME_FIELD: tod, AF.HAZE_FIELD: haze,
                   AF.STARS_FIELD: stars, AF.TWINKLE_FIELD: twinkle, AF.COUNT_FIELD: count, AF.SIZE_FIELD: size, AF.STRENGTH_FIELD: strength,
                   AF.SPEED_FIELD: speed, AF.STYLE_FIELD: style, AF.MOON_FIELD: moon, AF.GLOW_FIELD: glow, AF.DETAIL_LOD_FIELD: detail_lod,
@@ -240,6 +240,28 @@ def run_app(tmp: Path):
                 want = model.step(day, sod2, dt, raw)
                 compare_frame(f"app mode {mode} control {control} frame {frames} raw {raw}", got, want, sod2, ix, ids, bad, worst)
                 frames += 1
+        other.close()
+    # Inspect houses: every house in every view, taps, holds, touch, a change of mind in mid-flight, the way back, a long OK, the setting
+    # switched off from under it, a future door, and outside December
+    R, Lf, U, Dn, A = L.BTN_RIGHT, L.BTN_LEFT, L.BTN_UP, L.BTN_DOWN, L.BTN_A
+    tour = [(30, 0), (1, A), (160, 0)]
+    for _ in L.INSPECT_VIEWS:
+        tour += [(3, R), (90, 0)] * 24 + [(3, U), (90, 0)]
+    tour += [(3, Lf), (20, 0), (3, Lf), (90, 0), (3, Dn), (90, 0), (90, R), (30, 0), (200, Lf), (10, 0), (60, U), (200, Dn), (3, R), (100, 0),
+             (30, L.BTN_TURN_L), (30, L.BTN_IN), (30, 0), (3, R | U), (90, 0), (70, A), (30, 0), (3, A), (40, 0), (3, A), (200, 0), (3, A), (150, 0)]
+    for date, seconds, segments in ((day, 0, tour), (tl.day_number(2026, 7, 1), 0, tour[:8] + [(3, A), (200, 0)]), (day, 1, tour[:8])):
+        other, model, sod6 = Host(tmp, ids), tl.App(inspect=1), 64800.0
+        for count, raw in segments + [(0, 0)] + ([(200, -1)] if seconds else []):
+            for _ in range(count):
+                sod6 += dt
+                model.inspect = 0 if raw == -1 else 1
+                got = other.frame(date, sod6, dt, max(raw, 0), inspect=model.inspect)
+                want = model.step(date, sod6, dt, max(raw, 0))
+                compare_frame(f"app inspect frame {frames} raw {raw}", got, want, sod6, ix, ids, bad, worst)
+                frames += 1
+                if len(bad) > 20:
+                    other.close()
+                    return frames, worst, bad
         other.close()
     # Candles off, and Flicker off, against the model: the sticks and flames hide, or pose 1 holds; and the same on a day before the finale
     # (24 December has the tree, so its candles and flames show) and outside December (nothing is lit)
