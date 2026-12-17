@@ -1,6 +1,6 @@
 # Plan: runtime VRAM size overrides via CLI
 
-**Status:** Not started
+**Status (2026-12-17):** implemented 2026-05-31 (`b16ad452f`, `2f8edb48c`: `--vram-{width,height,slot-width,slot-height}`); Moon Site 01 shipped its 1024² texture on it (`5e4690173`).
 **Date:** 2026-05-30
 **Estimate:** 0.5–1 day (average-programmer scale)
 **Driver:** [Moon-surface Tier 2 plan](2026-05-30-moon-surface-tier2.md) — terrain at native NAC density (1.2 m/px over a 1 km play area) needs a 1024² texture; VRAM slot caps at 256² today.

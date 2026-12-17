@@ -1,7 +1,6 @@
 # Tulpenkade
 
-Dutch Cuckoo Village is a standalone World Foundry clock. This worktree's branch is
-`feat/dutch-cuckoo-village`, targeting `2026-new-level`. The plan contains the visual
+Dutch Cuckoo Village is a standalone World Foundry clock. The plan contains the visual
 references, animation timetable and desktop captures. [Plan and PC views](../../docs/plans/2026-11-24-dutch-cuckoo-village.md)
 
 From the repository root, build and run the interactive desktop level with
@@ -12,7 +11,7 @@ engine/wf_game -Lwflevels/dutch_cuckoo_village-standalone.iff -width=1280 -heigh
 ```
 
 Journey follows a closed spline above the quay and inland streets. Still holds an elevated
-view across the tulip beds. Hold OK for one second to choose the camera or toggle window
+view across the tulip beds. Hold OK for one second to choose the camera or the Time of day, or toggle window
 lights or rain (Rain Off hides the 90-second shower every ten minutes: the falling rain, the rings on
 the canal and the gutter runoff). Both modes use local time. On even hours the loaded barge travels east, and on odd
 hours it returns west. Sound and general camera collision detection are tracked in [TODO](../../TODO.md).

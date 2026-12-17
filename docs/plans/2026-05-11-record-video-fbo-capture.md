@@ -1,7 +1,7 @@
 # Plan — capture frames via FBO so `-record_video` survives window occlusion
 
 **Date:** 2026-05-11
-**Status:** OPEN — X11-occlusion blackout root-caused; the FBO-render mitigation not coded. Workaround: keep the window unobstructed while recording.
+**Status (2026-12-17):** implemented 2026-05-11 in `78a087a8b`: `-record_video` captures from an offscreen FBO (`gCaptureFBO` in `display.cc`).
 
 ## Problem
 

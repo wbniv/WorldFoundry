@@ -98,7 +98,7 @@ Three documents to keep open while building any level. They cover
   - `Enemy` — generic NPC base with path-follow support.
 - **Worked-example port plans** — read these to see how shipped
   primitives actually wire together end-to-end:
-  - **[docs/plans/2026-05-03-qbert-mvp.md](plans/2026-05-03-qbert-mvp.md)** — content-only port (no
+  - **[docs/plans/2026-05-03-qbert-mvp.md](qbert/plans/2026-05-03-qbert-mvp.md)** — content-only port (no
     engine changes): 28-cube pyramid + hop state machine + colour-flip
     win condition + fall-and-respawn, built entirely from shipped OAS
     types + Forth scripts in actor Script fields + mailboxes. The
@@ -602,7 +602,7 @@ A settings object is an empty actor of its own `<Name>Settings` type whose field
 
     The Aquarium tanks do steps 6 and 7 through one helper, `wflevels/aquarium_tanks/tank_settings.py` (`place`, then `apply` on the assembled scripts); its Speed field is the pattern for a tank-wide speed: one time word times a factor, and every velocity the script writes to the engine times the same factor ([plan](plans/2026-12-11-aquarium-tank-settings.md)).
 
-7. **Read the fields from the script.** Get the field indices from the catalog tool (`wftools/wf_attr_edit/target/release/catalog <oad>`, build it with `task build-tools`) in the generator and write them into the director at export time, never by hand. The pattern, with a default for an absent overlay or field: `: word OWNER FIELD property@ if else drop DEFAULT then ;` (`property@` is `( actor field -- value valid )`; `OWNER` is the settings actor's index from the export). Test that every field changes the running scene. A real-VM director test needs the word too: append `: property@ 178 sys ;` to the bootstrap and answer syscall 178 from a table (`tests/verify_lantern_bridge_forth.py` and `tests/verify_iceland_cuckoo_village_forth.py`, which also checks the defaults with no holder at all).
+7. **Read the fields from the script.** Get the field indices from the catalog tool (`wftools/wf_attr_edit/target/release/catalog <oad>`, build it with `task build-test-tools`) in the generator and write them into the director at export time, never by hand. The pattern, with a default for an absent overlay or field: `: word OWNER FIELD property@ if else drop DEFAULT then ;` (`property@` is `( actor field -- value valid )`; `OWNER` is the settings actor's index from the export). Test that every field changes the running scene. A real-VM director test needs the word too: append `: property@ 178 sys ;` to the bootstrap and answer syscall 178 from a table (`tests/verify_lantern_bridge_forth.py` and `tests/verify_iceland_cuckoo_village_forth.py`, which also checks the defaults with no holder at all).
 8. **Make the phone asset** with `scripts/gen-settings-capabilities.py` from the `.oad` into `android/screensaver/src/<flavor>/assets/`, and add the test (`tests/test_<name>_settings.py`: ranges, defaults, registry position; model `tests/test_sea_stars_settings.py`).
 9. **Audit and check on a device:** `python3 scripts/audit-level-settings.py --roster clocks --strict`; then install, start the level, hold OK for one second and expect the form to list your fields. The audit walks a roster manifest, so a level not yet in the pack is not listed; check it with the script's own `audit("<id>")` (import `scripts/audit-level-settings.py`) until it joins the roster. `--strict` exits 1 when any roster level lacks a piece, not only yours.
 
@@ -802,7 +802,7 @@ uses for physics / triggers / messaging but draws nothing.
 > authored position — including off-camera "parking" locations the
 > scripts want to teleport actors to — lands inside the room.
 > Worked example: see
-> [docs/plans/2026-05-11-qbert-player-death-and-curse-bubble.md](plans/2026-05-11-qbert-player-death-and-curse-bubble.md)
+> [docs/plans/2026-05-11-qbert-player-death-and-curse-bubble.md](qbert/plans/2026-05-11-qbert-player-death-and-curse-bubble.md)
 > § "2026-05-12 implementation notes" — the curse bubble at authored
 > `Z=-100` was outside the room and didn't render until the room bbox
 > was expanded.

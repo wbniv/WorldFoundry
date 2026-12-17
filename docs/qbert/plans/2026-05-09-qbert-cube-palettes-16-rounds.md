@@ -17,9 +17,9 @@ mailbox-at-cap crash retest both deferred to follow-ups.
 ## Context
 
 Q✱bert arcade has 4 levels × 4 rounds = 16 distinct cube colour palettes.
-Today [`wflevels/qbert_practice/gen_cube.py`](../../wflevels/qbert_practice/gen_cube.py)
+Today [`wflevels/qbert_practice/gen_cube.py`](../../../wflevels/qbert_practice/gen_cube.py)
 only ships 4 (L1R1..L1R4), and
-[`blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py)
+[`blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py)
 cycles `cur_pal = round_num % 4`, so after R3 the practice level loops
 the L1 palette set rather than progressing through L2/L3/L4 colours. The
 investigation [qbert_cube_face_colors.md](../investigations/qbert_cube_face_colors.md)
@@ -43,7 +43,7 @@ That exceeds `GLOBAL_USER_MAX = 999`. Resolution (decided): raise
 
 ## Files to modify
 
-- [`wflevels/qbert_practice/gen_cube.py`](../../wflevels/qbert_practice/gen_cube.py)
+- [`wflevels/qbert_practice/gen_cube.py`](../../../wflevels/qbert_practice/gen_cube.py)
   — extend `ROUND_COLORS` to 16 entries (canonical
   `(state0_top, state2_top, lit_side, shadow_side)` tuples drawn from
   [qbert_cube_face_colors.md](../investigations/qbert_cube_face_colors.md)).
@@ -52,7 +52,7 @@ That exceeds `GLOBAL_USER_MAX = 999`. Resolution (decided): raise
   (`cube_state{0,1,2}_r{0..15}.iff`). Two arcade rounds (L2R4, L4R2)
   are documented as flat-shaded with sides == top — preserve that
   authentically.
-- [`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py):
+- [`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py):
   - line 79: `NUM_ROUNDS = 4` → `NUM_ROUNDS = 16`
   - line 714 Forth: `"425 read-mailbox 4 % "` → `"425 read-mailbox "`
     (drop modulo so `cur_pal == round_num`)

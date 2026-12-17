@@ -1,6 +1,6 @@
 # Plan: Pure-Python Asset Provider for Blender Plugin
 
-**Status:** OPEN — pure-Python provider port not started (the [`wf_blender`](../../wftools/wf_blender) addon exists, but no provider seam).
+**Status (2026-12-17):** done 2026-05-28 per TODO.md: a pure-Python `providers.py` with no C extensions.
 
 ## Context
 

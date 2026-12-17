@@ -2,7 +2,7 @@
 plan: qbert-hop-arc-motion
 date: 2026-05-10
 status: Parked 2026-05-11
-scope: ~30 LOC of zForth in [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py); 6 new local mailboxes (435–440); no engine, no mailbox.inc, no OAS.
+scope: ~30 LOC of zForth in [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py); 6 new local mailboxes (435–440); no engine, no mailbox.inc, no OAS.
 ---
 
 # Q✱bert hop-arc motion (Phase 1.5)
@@ -19,7 +19,7 @@ This is a teleport-based fix (still no Jolt physics on the player). The [physics
 
 ## Existing facts to reuse
 
-- `do-hop` at [blender_create_qbert.py:480-503](../../wflevels/qbert_practice/blender_create_qbert.py) currently computes target X/Y/Z from `(new_row, new_col)` and writes them directly to `INDEXOF_X/Y/Z_POS`. Same math stays — just routes the result to local storage instead of immediate position writes.
+- `do-hop` at [blender_create_qbert.py:480-503](../../../wflevels/qbert_practice/blender_create_qbert.py) currently computes target X/Y/Z from `(new_row, new_col)` and writes them directly to `INDEXOF_X/Y/Z_POS`. Same math stays — just routes the result to local storage instead of immediate position writes.
 - `HOP_COOLDOWN` (mb 402) gates joystick + the rotation lerp. Same gate works for the position lerp.
 - The rotation lerp's "self-correcting" pattern (read current each frame, divide remaining delta by frames-left) is inappropriate here because position must follow a deterministic parabolic curve. Use a fixed `(start, end)` pair stored in mailboxes and compute `t` from cooldown each frame.
 - Free local mailboxes: 433 (HOP_FACING target yaw, in use), 434 (free now — unused since the rotation refactor), 435+ (free).
@@ -95,7 +95,7 @@ Or skip and let `cd=0` gate the lerp entirely (which it does — the lerp block 
 
 | File | Change |
 |---|---|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | `do-hop`: save start XYZ, route target XYZ to mb 438/439/440, bump cd to 13. New per-tick lerp block. Off-edge fall path: write to mb 440 instead of `INDEXOF_Z_POS`. |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | `do-hop`: save start XYZ, route target XYZ to mb 438/439/440, bump cd to 13. New per-tick lerp block. Off-edge fall path: write to mb 440 instead of `INDEXOF_Z_POS`. |
 
 No engine changes. No `mailbox.inc` changes. No new OAS. No new Forth word definitions.
 
@@ -113,6 +113,6 @@ Per memory: edit script → blender headless → `build_level_binary.sh qbert_pr
 
 ## Out of scope
 
-- **Mesh stretch-and-squash** — separate plan, requires wiring per-actor non-uniform scale (`EMAILBOX_X_SCALE/Y_SCALE/Z_SCALE`) through actor → renderer. Significant engine work. The OAS already has stored-but-unread `x_scale/y_scale/z_scale` fields ([levelcon.h:87](../../wfsource/source/oas/levelcon.h)) that this plan would also wire up.
+- **Mesh stretch-and-squash** — separate plan, requires wiring per-actor non-uniform scale (`EMAILBOX_X_SCALE/Y_SCALE/Z_SCALE`) through actor → renderer. Significant engine work. The OAS already has stored-but-unread `x_scale/y_scale/z_scale` fields ([levelcon.h:87](../../../wfsource/source/oas/levelcon.h)) that this plan would also wire up.
 - **Variable arc height** based on hop distance/direction — currently constant `2.0`. Could ramp with `|Δz|` for more arcade-authentic "big leaps look bigger."
 - **Physics-driven hops** — the [physics-hops plan](2026-05-10-qbert-physics-hops.md) eventually replaces this whole block with velocity-driven arcs through CharacterVirtual + Jolt gravity. This plan is the cheap visual win until then.

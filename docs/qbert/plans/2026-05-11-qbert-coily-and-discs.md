@@ -116,7 +116,7 @@ Bounding box authored to be tall-skinny so the engine's collision approximation 
 
 | File | Change |
 |---|---|
-| [`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py) | (a) Add `coily_egg_script()`, `coily_snake_script()`, `disc_script()` generators. (b) Add procedural Coily mesh (stacked 4-segment icospheres + eye dots, purple). (c) Add procedural disc mesh (flat cylinder, purple-blue). (d) Pre-create 1 egg + 1 snake + 2 disc actors with park-Z positions; capture `COILY_EGG_ACTOR_IDX`, `COILY_SNAKE_ACTOR_IDX`, `DISC_LEFT_ACTOR_IDX`, `DISC_RIGHT_ACTOR_IDX` for director addressing. (e) Director: append per-round Coily-spawn block, egg→snake transition watcher, ROUND_CLEAR retire block, and round-init disc activation. |
+| [`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py) | (a) Add `coily_egg_script()`, `coily_snake_script()`, `disc_script()` generators. (b) Add procedural Coily mesh (stacked 4-segment icospheres + eye dots, purple). (c) Add procedural disc mesh (flat cylinder, purple-blue). (d) Pre-create 1 egg + 1 snake + 2 disc actors with park-Z positions; capture `COILY_EGG_ACTOR_IDX`, `COILY_SNAKE_ACTOR_IDX`, `DISC_LEFT_ACTOR_IDX`, `DISC_RIGHT_ACTOR_IDX` for director addressing. (e) Director: append per-round Coily-spawn block, egg→snake transition watcher, ROUND_CLEAR retire block, and round-init disc activation. |
 | (no engine changes) | EMAILBOX_X/Y/Z_POS, FACE_COLOR, X/Y/Z_SCALE handlers all reused. write-actor-mailbox addresses fixed actor indices. |
 
 ## Verification

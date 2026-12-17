@@ -1,7 +1,7 @@
 # Plan — Shared cursors b2: viewport selection rings + camera frustums
 
 **Date:** 2026-05-31
-**Status:** Planned (not started)
+**Status (2026-12-17):** implemented 2026-05-31 in `d4edfdc98`.
 **Parent:** §B of [A-E-B plan](2026-05-30-a-e-b-audit-follow-up-mailbox-999-fix-shared-curso.md)
 **Predecessor commit:** [`39ebb708`](.) — b1 (presence camera-pose payload + sidebar tiles)
 

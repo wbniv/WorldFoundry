@@ -5,7 +5,7 @@
 This is the trip report. We needed the exact RGB values for every cube top
 state (0/1/2) across all 16 of Q✱bert's rounds (L1R1–L4R4), to drive the
 WF port's per-round palette swap in
-[`wflevels/qbert_practice/`](../../wflevels/qbert_practice/). Final result:
+[`wflevels/qbert_practice/`](../../../wflevels/qbert_practice/). Final result:
 all 48 cube-top color cells filled in
 [`docs/investigations/qbert_cube_face_colors.md`](qbert_cube_face_colors.md);
 side-face colors for all 16 rounds; a deterministic multi-round walker that
@@ -63,7 +63,7 @@ The Q✱bert ROM has a documented DIP switch:
 1P-Start press advances to the next round. Demo Mode also makes the ROM
 auto-play (Demo AI hops Q✱bert), and Unlim Lives prevents game-over.
 
-[`scripts/research/mame/qbert_round_shots.lua`](../../scripts/research/mame/qbert_round_shots.lua)
+[`scripts/research/mame/qbert_round_shots.lua`](../../../scripts/research/mame/qbert_round_shots.lua)
 is the script that uses this:
 
 1. Boot, set the cheat DIP to 1.
@@ -79,7 +79,7 @@ This produced 15 of 16 visually-correct round captures
 ([`qbert_hop_L*R*.png`](mame-screenshots/) under `mame-screenshots/`),
 with the file→visual-round mapping off-by-one due to L2/L3/L4 transition
 zoom screens consuming snap slots. The off-by-one is documented in
-[`sample_cube_colors.py`'s `FILE_MAP`](../../scripts/research/mame/sample_cube_colors.py).
+[`sample_cube_colors.py`'s `FILE_MAP`](../../../scripts/research/mame/sample_cube_colors.py).
 
 Sampling the post-hop snaps at `(137, 80)` gave state-1 for 2-step rounds
 (L2/L4) and state-2 for 1-step rounds (L1/L3). The HUD's "CHANGE TO"
@@ -98,7 +98,7 @@ already hopped many cubes; the (137, 80) sample showed multi-state
 contamination.
 
 The breakthrough came from
-[`scripts/research/mame/qbert_round_byte_hunt.lua`](../../scripts/research/mame/qbert_round_byte_hunt.lua).
+[`scripts/research/mame/qbert_round_byte_hunt.lua`](../../../scripts/research/mame/qbert_round_byte_hunt.lua).
 That script was originally written to hunt for the visual-round counter
 byte (which doesn't exist in usable form — see footnote\^[#dead-end-2]).
 It snapshotted RAM **and a screenshot** at the same `+119`-frame moment
@@ -113,7 +113,7 @@ zoom transition animation hasn't completed. At about 90–120 frames in,
 the transition completes, the HUD updates, and Q✱bert is at apex with
 all cubes in L4R1's state-0 green.
 
-[`scripts/research/mame/qbert_l4r1_walker.lua`](../../scripts/research/mame/qbert_l4r1_walker.lua)
+[`scripts/research/mame/qbert_l4r1_walker.lua`](../../../scripts/research/mame/qbert_l4r1_walker.lua)
 combines this insight with the 2-hop dance, exiting after L4R1:
 
 ```
@@ -152,7 +152,7 @@ which set out to build a unified MAME-side walker for the regression
 suite. Same protocol on both engines (MAME for arcade reference, WF for
 port output), pixel-diff at sample points = palette regression test.
 
-[`scripts/research/mame/qbert_walker.lua`](../../scripts/research/mame/qbert_walker.lua)
+[`scripts/research/mame/qbert_walker.lua`](../../../scripts/research/mame/qbert_walker.lua)
 is the result. It's structurally `qbert_round_byte_hunt.lua` plus the
 state-0/state-1 snap pair at every round, skipping the three transition
 screens (L2/L3/L4 zoom-ins which have no usable cube state).
@@ -182,7 +182,7 @@ L4R4 state1=#0066EF                            ✓
 canonical values exactly. L4R1 in multi-round mode hits a known edge
 case: by the time the L4 transition zoom completes, Demo AI is already
 mid-play and our snap dance overlaps with its hops. The standalone
-[`qbert_l4r1_walker.lua`](../../scripts/research/mame/qbert_l4r1_walker.lua)
+[`qbert_l4r1_walker.lua`](../../../scripts/research/mame/qbert_l4r1_walker.lua)
 remains the canonical L4R1 capture path because it exits after L4R1 and
 its dance perfectly aligns with the post-transition window.
 
@@ -232,16 +232,16 @@ you're debugging a script that "stopped working," check NVRAM first.
 - [`docs/investigations/qbert_cube_face_colors.md`](qbert_cube_face_colors.md):
   16 rounds × 3 cube-top states + lit/shadow side colors. No `unknown ⚠️`
   markers. `grep -ni "unknown\|⚠️\|unconfirmed"` returns zero results.
-- [`scripts/research/mame/qbert_walker.lua`](../../scripts/research/mame/qbert_walker.lua):
+- [`scripts/research/mame/qbert_walker.lua`](../../../scripts/research/mame/qbert_walker.lua):
   multi-round walker, DIP-cheat-driven, deterministic. Captures 32 PNGs
   (state-0 + state-1 per round) in a single ~95-second `-speed 10` run.
-- [`scripts/research/mame/qbert_l4r1_walker.lua`](../../scripts/research/mame/qbert_l4r1_walker.lua):
+- [`scripts/research/mame/qbert_l4r1_walker.lua`](../../../scripts/research/mame/qbert_l4r1_walker.lua):
   standalone L4R1 capture for the multi-round edge case.
-- [`scripts/research/mame/sample_cube_colors.py`](../../scripts/research/mame/sample_cube_colors.py):
+- [`scripts/research/mame/sample_cube_colors.py`](../../../scripts/research/mame/sample_cube_colors.py):
   reads each PNG at `(120, 56)` apex top, `(137, 80)` cube (1,1), and
   `(40, 55)` HUD CHANGE TO indicator; classifies 1-step vs 2-step rounds
   by comparing post-hop sample to state-2 target.
-- [`scripts/research/mame/qbert_round_byte_hunt.lua`](../../scripts/research/mame/qbert_round_byte_hunt.lua):
+- [`scripts/research/mame/qbert_round_byte_hunt.lua`](../../../scripts/research/mame/qbert_round_byte_hunt.lua):
   diagnostic that proved the +119-frame timing.
 
 Phase E (WF-side parity) is now well-scoped — the walker protocol is
@@ -274,7 +274,7 @@ not the oracle. Lossless ROM-rendered PNGs are.
 
 ### <a name="dead-end-2"></a>2. The visual-round counter byte that doesn't exist
 
-[`scripts/research/mame/qbert_round_byte_hunt.lua`](../../scripts/research/mame/qbert_round_byte_hunt.lua)
+[`scripts/research/mame/qbert_round_byte_hunt.lua`](../../../scripts/research/mame/qbert_round_byte_hunt.lua)
 was originally written to find the byte the HUD reads to display
 "LEVEL: X ROUND: Y". Strategy: snapshot RAM at known visual rounds
 (L1R1, L1R4, L2R1, L2R4, L3R1, L3R4, L4R1, L4R4), then look for bytes
@@ -294,12 +294,12 @@ boot/reset only, not at runtime. Setting the cheat field's value mid-run
 is a silent no-op — `fields[CHEAT]:set_value(0)` succeeds, but the ROM
 doesn't see it. Three different attempts failed identically before we
 realized DIPs aren't runtime-toggleable. See
-[`qbert_capture_v2.lua`](../../scripts/research/mame/qbert_capture_v2.lua).
+[`qbert_capture_v2.lua`](../../../scripts/research/mame/qbert_capture_v2.lua).
 
 ### <a name="dead-end-4"></a>4. `qbert_bot.lua`'s round-clear heuristic
 
 The full Warnsdorff bot at
-[`scripts/research/mame/qbert_bot.lua`](../../scripts/research/mame/qbert_bot.lua)
+[`scripts/research/mame/qbert_bot.lua`](../../../scripts/research/mame/qbert_bot.lua)
 treats `cubes_done >= 28` as the round-complete signal — i.e., "I, the
 bot, think I've visited all 28 cubes; therefore the ROM has round-cleared."
 This is bot self-narrative, not ROM truth.
@@ -315,7 +315,7 @@ collapsed in dead-end #5 below.
 
 ### <a name="dead-end-5"></a>5. Position byte hunt — `0x0D64` collisions
 
-[`scripts/research/mame/qbert_position_hunt.lua`](../../scripts/research/mame/qbert_position_hunt.lua)
+[`scripts/research/mame/qbert_position_hunt.lua`](../../../scripts/research/mame/qbert_position_hunt.lua)
 ran a strict-uniqueness diff: drive Q✱bert through a known sequence of 5
 cubes (apex / (1,1) / (2,1) / (3,2) / (1,0)), find bytes whose values
 are stable per position and distinct between positions. Found *one*
@@ -323,7 +323,7 @@ strict candidate: `0x0D64`, with apex `0xB8`, (1,1) `0xF5`, etc. We
 celebrated. Phase A done in ten minutes.
 
 The follow-up
-[`scripts/research/mame/qbert_pos_calibrate.lua`](../../scripts/research/mame/qbert_pos_calibrate.lua)
+[`scripts/research/mame/qbert_pos_calibrate.lua`](../../../scripts/research/mame/qbert_pos_calibrate.lua)
 visiting all 28 cubes told the truth: `0x0D64` collides hard. `(6,0)`,
 `(6,2)`, `(6,4)`, `(6,6)` all share `0x26`. `(5,0)`, `(5,2)`, `(5,4)`
 all share `0x69`. `(3,0)` and `(3,2)` both `0xEF`. The byte appears to
@@ -372,7 +372,7 @@ disrupt the calibration.
 
 ### <a name="dead-end-8"></a>8. Burst-snap during L4R1
 
-[`scripts/research/mame/qbert_l4r1_burst.lua`](../../scripts/research/mame/qbert_l4r1_burst.lua)
+[`scripts/research/mame/qbert_l4r1_burst.lua`](../../../scripts/research/mame/qbert_l4r1_burst.lua)
 took a different angle: at L4R1 entry, snap a screenshot every 4 frames
 for 1200 frames (20 seconds). Surely *some* of those frames would catch
 cube (1,1) in state-1 cleanly?
@@ -423,7 +423,7 @@ interpretation.
 ### <a name="dead-end-12"></a>12. The "flat" rounds aren't really flat
 
 L2R4 and L4R2 are documented as "flat" rounds in
-[`sample_cube_colors.py`](../../scripts/research/mame/sample_cube_colors.py)
+[`sample_cube_colors.py`](../../../scripts/research/mame/sample_cube_colors.py)
 because the cubes appear without visible side faces — top diamond
 floating against black background. The original doc table marked their
 side colors as `flat | flat`.

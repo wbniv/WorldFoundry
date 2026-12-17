@@ -11,15 +11,15 @@ The Phase E walker captured 30 state-pair PNGs across L1R1..L4R3 and surfaced a 
 1. **Cube goes BLACK / disappears when Q✱bert lands on it** — instead of flipping from state-0 colour to the round's state-2 colour.
 2. **The cube top doesn't show the level-correct colour** when it does flip — secondary symptom of the same wiring issue.
 
-The state-0 (round-start) colours are fine; the bug is on the state transition specifically. Reading [scripts/research/wf/qbert_walker_diff.py](../../scripts/research/wf/qbert_walker_diff.py) output, the WF state-1 column reads `#000000` for most rounds, with three rounds (L3R3, L4R2, L4R3) showing some non-canonical colour — all 32 cells fail the diff vs MAME.
+The state-0 (round-start) colours are fine; the bug is on the state transition specifically. Reading [scripts/research/wf/qbert_walker_diff.py](../../../scripts/research/wf/qbert_walker_diff.py) output, the WF state-1 column reads `#000000` for most rounds, with three rounds (L3R3, L4R2, L4R3) showing some non-canonical colour — all 32 cells fail the diff vs MAME.
 
 ## What we know
 
-The architecture is **one actor per (cube_N, round_r, state_s)** = 28 × 4 × 3 = 336 actors, each with `wf_Mesh Name = cube_state{s}_r{r}.iff` and `wf_Visibility Mailbox = 440 + r*84 + N*3 + s` ([blender_create_qbert.py:798–807](../../wflevels/qbert_practice/blender_create_qbert.py)). The 12 mesh IFFs exist with distinct contents; verified via xxd that `cube_state2_r0.iff` MATL block contains `de de 00` = 0xDEDE00 = the canonical L1R1 state-2 yellow. Initially only `(r==0, s==0)` actors are visible.
+The architecture is **one actor per (cube_N, round_r, state_s)** = 28 × 4 × 3 = 336 actors, each with `wf_Mesh Name = cube_state{s}_r{r}.iff` and `wf_Visibility Mailbox = 440 + r*84 + N*3 + s` ([blender_create_qbert.py:798–807](../../../wflevels/qbert_practice/blender_create_qbert.py)). The 12 mesh IFFs exist with distinct contents; verified via xxd that `cube_state2_r0.iff` MATL block contains `de de 00` = 0xDEDE00 = the canonical L1R1 state-2 yellow. Initially only `(r==0, s==0)` actors are visible.
 
-The director's per-frame fan-out at [blender_create_qbert.py:708–735](../../wflevels/qbert_practice/blender_create_qbert.py) computes `vis_addr = 440 + r*84 + N*3 + s` for each (combo_r, combo_s) and writes 1 to the address whose (r, s) matches `(cur_palette, cube_state[N])`, 0 elsewhere. The math matches each actor's wired Visibility Mailbox.
+The director's per-frame fan-out at [blender_create_qbert.py:708–735](../../../wflevels/qbert_practice/blender_create_qbert.py) computes `vis_addr = 440 + r*84 + N*3 + s` for each (combo_r, combo_s) and writes 1 to the address whose (r, s) matches `(cur_palette, cube_state[N])`, 0 elsewhere. The math matches each actor's wired Visibility Mailbox.
 
-The cube-state advance on landing at [blender_create_qbert.py:692–695](../../wflevels/qbert_practice/blender_create_qbert.py) hardcodes `cube_state := 2` when player lands on a cube whose state was 0 (skips state 1 entirely). For 1-step rounds where state 1 == state 2 that's fine; for 2-step rounds it skips an intermediate frame. Not the bug we're chasing — even with the skip, state-2 should render the round's state-2 colour, not black.
+The cube-state advance on landing at [blender_create_qbert.py:692–695](../../../wflevels/qbert_practice/blender_create_qbert.py) hardcodes `cube_state := 2` when player lands on a cube whose state was 0 (skips state 1 entirely). For 1-step rounds where state 1 == state 2 that's fine; for 2-step rounds it skips an intermediate frame. Not the bug we're chasing — even with the skip, state-2 should render the round's state-2 colour, not black.
 
 ## Hypotheses
 
@@ -45,11 +45,11 @@ After A/B/C we'll know which hypothesis applies. The fix follows the diagnosis:
 
 | File | Section | Why |
 |---|---|---|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | :692–695 (state advance) | hardcoded 0→2; not the cause of black but worth noting |
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | :708–735 (vis fan-out) | computes `vis_addr` from (cur_pal, cube_state) |
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | :771–810 (cube creation) | sets `wf_Mesh Name`, `wf_Visibility Mailbox`, `initial_vis` |
-| [wflevels/qbert_practice/gen_cube.py](../../wflevels/qbert_practice/gen_cube.py) | :150–175 (ROUND_COLORS) | per-(round, state) authored colours; verified to land in IFFs |
-| [wflevels/qbert_practice/qbert_practice.lev](../../wflevels/qbert_practice/qbert_practice.lev) | (generated) | grep here to verify `wf_Visibility Mailbox` survived export |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | :692–695 (state advance) | hardcoded 0→2; not the cause of black but worth noting |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | :708–735 (vis fan-out) | computes `vis_addr` from (cur_pal, cube_state) |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | :771–810 (cube creation) | sets `wf_Mesh Name`, `wf_Visibility Mailbox`, `initial_vis` |
+| [wflevels/qbert_practice/gen_cube.py](../../../wflevels/qbert_practice/gen_cube.py) | :150–175 (ROUND_COLORS) | per-(round, state) authored colours; verified to land in IFFs |
+| [wflevels/qbert_practice/qbert_practice.lev](../../../wflevels/qbert_practice/qbert_practice.lev) | (generated) | grep here to verify `wf_Visibility Mailbox` survived export |
 | `wfsource/source/` (TBD) | actor visibility consumer | engine side — find via grep `Visibility Mailbox` and trace |
 
 ## Verification

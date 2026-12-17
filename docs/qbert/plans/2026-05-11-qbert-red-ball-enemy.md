@@ -26,10 +26,10 @@ This plan implements one Red Ball that bounces continuously down the pyramid in 
 
 | Infrastructure | Where |
 |---|---|
-| Player hop state machine, ROW/COL globals (mb 400/401) | [blender_create_qbert.py:440-572](../../wflevels/qbert_practice/blender_create_qbert.py) |
-| Death pipeline: FALL_DEATH (mb 414) → cs_death → lives-- → game-over | [blender_create_qbert.py:932-937](../../wflevels/qbert_practice/blender_create_qbert.py) |
-| `cube_world_position(row, col)` (Python) and equivalent math accessible from Forth | [blender_create_qbert.py:117-126](../../wflevels/qbert_practice/blender_create_qbert.py) |
-| Enemy schema | [wfsource/source/oas/enemy.oad](../../wfsource/source/oas/enemy.oad); class `Enemy: public Actor` at [enemy.hp:53](../../wfsource/source/game/enemy.hp) |
+| Player hop state machine, ROW/COL globals (mb 400/401) | [blender_create_qbert.py:440-572](../../../wflevels/qbert_practice/blender_create_qbert.py) |
+| Death pipeline: FALL_DEATH (mb 414) → cs_death → lives-- → game-over | [blender_create_qbert.py:932-937](../../../wflevels/qbert_practice/blender_create_qbert.py) |
+| `cube_world_position(row, col)` (Python) and equivalent math accessible from Forth | [blender_create_qbert.py:117-126](../../../wflevels/qbert_practice/blender_create_qbert.py) |
+| Enemy schema | [wfsource/source/oas/enemy.oad](../../../wfsource/source/oas/enemy.oad); class `Enemy: public Actor` at [enemy.hp:53](../../../wfsource/source/game/enemy.hp) |
 | `write-actor-mailbox` zForth primitive — for cross-actor writes | added in commit `746bfac` |
 
 ## What's missing
@@ -118,7 +118,7 @@ Since zForth scripts on one actor can only *write* (not read) another actor's ma
 
 | File | Change |
 |---|---|
-| [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | (a) Remove `'enemy'` from DELETE_CLASSES OR add red ball actor explicitly. (b) Create 1 `redball_1` actor with enemy schema, mesh=cube.iff, position=apex, scale=0.4. (c) Embed RB_ACTOR_INDEX in director Forth. (d) Append red ball wf_Script (~50 lines). (e) Append director respawn block (~10 lines). |
+| [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | (a) Remove `'enemy'` from DELETE_CLASSES OR add red ball actor explicitly. (b) Create 1 `redball_1` actor with enemy schema, mesh=cube.iff, position=apex, scale=0.4. (c) Embed RB_ACTOR_INDEX in director Forth. (d) Append red ball wf_Script (~50 lines). (e) Append director respawn block (~10 lines). |
 | (no engine changes) | All infrastructure already present from cube consolidation |
 
 ## Verification
@@ -131,7 +131,7 @@ Since zForth scripts on one actor can only *write* (not read) another actor's ma
 
 ## Risks
 
-- **Enemy schema may have unexpected requirements** — Mobility, Mass, NumberOfLocalMailboxes. Verify by checking how snowgoons enemies set these (or by reading [enemy.cc](../../wfsource/source/game/enemy.cc) for the init path). If `Mobility = Anchored` doesn't work for an Enemy, may need to use Platform instead.
+- **Enemy schema may have unexpected requirements** — Mobility, Mass, NumberOfLocalMailboxes. Verify by checking how snowgoons enemies set these (or by reading [enemy.cc](../../../wfsource/source/game/enemy.cc) for the init path). If `Mobility = Anchored` doesn't work for an Enemy, may need to use Platform instead.
 - **`INDEXOF_X/Y/Z_POS` writes go via the same path we just fixed**: the new `JoltCharacterSetPosition` push works for Jolt-character actors. Red Ball would need either (a) `JoltMakeCharacter` so it has a character body that respects mailbox teleports, or (b) `Mobility = Anchored` so it has no physics body and `_position` is the only state. Path (b) is simpler for v1 (the ball is purely scripted, no physics interaction with cubes or player).
 - **Actor index ordering**: same concern as cube-template-spawn (the next/deferred plan). Mitigation: red ball is added in a fixed position before cubes, with a hardcoded RB_ACTOR_INDEX computed at Blender-export time the way CUBE_ACTOR_BASE already is.
 - **Visual quality** — a small red cube is not a red ball. v2 follow-up: `gen_redball.py` emits an icosphere or octahedron mesh.

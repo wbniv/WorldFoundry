@@ -1,6 +1,6 @@
 # Level Settings form: hold to repeat
 
-**Status:** proposed, 2026‑12‑03 (Will: "hold to repeat in form. implement"). It goes to the slider-steps agent as phase 6, on branch `slider-steps`, once phases 1–4 of [Slider steps up and down](2026-12-03-slider-up-down-steps.md) are in. Both change `Form::input` and `tests/object_property_core_test.cpp`.
+**Status (2026‑12‑17):** built 2026‑12‑03 (`953f432cb`) and merged 2026‑12‑12 (`59f3adffe`); TODO.md still lists it as in progress. Proposed 2026‑12‑03 (Will: "hold to repeat in form. implement"). It goes to the slider-steps agent as phase 6, on branch `slider-steps`, once phases 1–4 of [Slider steps up and down](2026-12-03-slider-up-down-steps.md) are in. Both change `Form::input` and `tests/object_property_core_test.cpp`.
 
 ## Context
 

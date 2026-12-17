@@ -1,6 +1,6 @@
 # Aquarium tank sources and runtime plants
 
-Shared source toolkit for Betta, Jellyfish, Lionfish and Planted Tank. The current Android bundle uses the eight-tank selector in `wflevels/aquarium-menu.manifest`. Older six-tank preview commands below are retained as development history.
+Shared source toolkit for Betta, Jellyfish, Lionfish and Planted Tank. The current Android bundle uses the twelve-tank selector in `wflevels/aquarium-menu.manifest`. Older six-tank preview commands below are retained as development history.
 
 | Tank | Animals | Visual rig | Scene |
 |---|---:|---|---|

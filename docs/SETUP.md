@@ -108,7 +108,7 @@ There is no API to look this up — it is the hex id in the dashboard URL.
 3. Copy the id out of the URL: `codemagic.io/app/<APP_ID>/...`
 
 It is not a secret, so the prompt echoes it. It is stored as a GitHub Actions **variable**
-(`gh variable set WF_CODEMAGIC_APP_ID`, not `gh secret set`) because the budget workflow reads
+(`gh variable set WF_CODEMAGIC_APP_ID`, not `gh secret set`) because the former budget workflow read
 it as `vars.WF_CODEMAGIC_APP_ID`, and additionally written to `~/.config/codemagic/app-id`.
 
 **What changed to make that local file work:** `~/.claude/skills/codemagic-build/codemagic.py`

@@ -2,8 +2,8 @@
 
 Rust port of [iffcomp](../iffcomp/), the WorldFoundry IFF compiler.
 Reads a human-readable `.iff.txt` DSL and writes a binary or text IFF file.
-Drop-in CLI replacement for the C++, [Go](../iffcomp-go/), and
-[Node.js](../iffcomp-node/) versions.
+Drop-in CLI replacement for the C++, Go, and
+Node.js versions (the Go and Node.js experiments were removed).
 
 ## Build
 

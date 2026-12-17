@@ -1,6 +1,6 @@
 # Plan: gate the arcade HUD on whether the level wrote any HUD mailbox
 
-**Status:** In progress
+**Status (2026-12-17):** implemented 2026-05-31 in `6c4466271`; HUD regression screenshots in `b2156d734` and `1e09aa126`.
 **Date:** 2026-05-31
 **Estimate:** 15 min
 

@@ -6,7 +6,7 @@
 
 WF's actor convention is **+X forward**, +Y left, +Z up (see [project_wf_axis_convention](../../../.claude/projects/-home-will-WorldFoundry/memory/project_wf_axis_convention.md)). The original draft of this plan authored the mesh with the snout on **+Y** because the camera at `(0, -22, 23)` looks +Y, so "+Y in mesh space = toward the viewer." Visually correct for the rest pose, but **wrong** for the engine — when the [Phase 1 hop-rotation feature](2026-05-10-qbert-hop-facing-rotation.md) shipped, it computed yaw deltas in engine-+X-forward terms, so the visible mesh appeared ~180° off from the script's intended facing.
 
-The corrected wiring (in [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py)):
+The corrected wiring (in [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py)):
 
 - Mesh snout / eyes / feet point **+X** in mesh-local space.
 - Legs straddle the **±Y** axis (was ±X).
@@ -20,19 +20,19 @@ The qbert_practice level currently uses a placeholder two-box mesh for the playe
 
 The fix: author a real 3D Q✱bert in Blender using primitives (sphere body, smaller sphere head, conical snout, two cylinder legs), with proper materials, and let the standard `wf_blender/export_level.py` pipeline produce the binary `.iff`. Drop the `gen_player.py` workaround entirely.
 
-The exporter ([wftools/wf_blender/export_level.py](../../wftools/wf_blender/export_level.py) `_write_mesh_iff`, ~lines 422–537) already supports unlimited materials per mesh, per-face `material_index` → MATL slot mapping, and Principled BSDF Base Color → RGB conversion. The cube system (3 materials × 48 meshes) proves the multi-material path works.
+The exporter ([wftools/wf_blender/export_level.py](../../../wftools/wf_blender/export_level.py) `_write_mesh_iff`, ~lines 422–537) already supports unlimited materials per mesh, per-face `material_index` → MATL slot mapping, and Principled BSDF Base Color → RGB conversion. The cube system (3 materials × 48 meshes) proves the multi-material path works.
 
 Q✱bert silhouette (3D interpretation — only the 2D arcade sprite is copyrighted): orange spherical body, smaller orange head on top, prominent tubular/conical snout, two stubby orange cylinder legs, no arms. Peach/skin accent inside the snout. Total height matches existing ~2-unit footprint so camera framing and hop physics stay valid.
 
 ## Approach
 
-Build the player mesh procedurally in [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) using `bpy.ops.mesh.primitive_*` operations, joined into a single mesh object with multiple material slots. Let the existing exporter handle the binary write. Do **not** modify any binary `.iff` or `.lev` files directly.
+Build the player mesh procedurally in [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) using `bpy.ops.mesh.primitive_*` operations, joined into a single mesh object with multiple material slots. Let the existing exporter handle the binary write. Do **not** modify any binary `.iff` or `.lev` files directly.
 
 ### Critical files
 
 | File | Change |
 |------|--------|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | Add `_build_qbert_player_mesh()` that replaces the imported snowgoons placeholder. Called in place of the current Player import around line 249–296. Set `wf_Mesh Name = 'player.iff'`. Remove the `gen_player.py` call and `cp qbert_player.iff player.iff` step (~line 858–867). |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | Add `_build_qbert_player_mesh()` that replaces the imported snowgoons placeholder. Called in place of the current Player import around line 249–296. Set `wf_Mesh Name = 'player.iff'`. Remove the `gen_player.py` call and `cp qbert_player.iff player.iff` step (~line 858–867). |
 | [wflevels/qbert_practice/gen_player.py](../../wflevels/qbert_practice/gen_player.py) | **Delete** (`git rm`). |
 | `wflevels/qbert_practice/qbert_player.iff` | **Delete** (`git rm`) — no longer generated. |
 | Taskfile / build glue invoking gen_player.py | Remove the rule, if separate from `blender_create_qbert.py`. |

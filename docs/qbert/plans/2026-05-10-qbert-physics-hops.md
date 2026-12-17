@@ -9,9 +9,9 @@ The [hop-facing-rotation plan](2026-05-10-qbert-hop-facing-rotation.md) lands fi
 
 ## Context
 
-Today's `do-hop` (in [wflevels/qbert_practice/blender_create_qbert.py:334-348](../../wflevels/qbert_practice/blender_create_qbert.py)) writes `INDEXOF_X_POS / Y_POS / Z_POS` directly. Per [wfsource/source/game/actor.cc:1313-1338](../../wfsource/source/game/actor.cc), those calls go through `_physicalAttributes.SetPosition()` + `SetPredictedPosition()` — i.e. they teleport Q✱bert's Jolt character body. The existing `JoltMakeCharacter()` rig at [actor.cc:707](../../wfsource/source/game/actor.cc), gravity, and cube collision are all functional but bypassed.
+Today's `do-hop` (in [wflevels/qbert_practice/blender_create_qbert.py:334-348](../../../wflevels/qbert_practice/blender_create_qbert.py)) writes `INDEXOF_X_POS / Y_POS / Z_POS` directly. Per [wfsource/source/game/actor.cc:1313-1338](../../../wfsource/source/game/actor.cc), those calls go through `_physicalAttributes.SetPosition()` + `SetPredictedPosition()` — i.e. they teleport Q✱bert's Jolt character body. The existing `JoltMakeCharacter()` rig at [actor.cc:707](../../../wfsource/source/game/actor.cc), gravity, and cube collision are all functional but bypassed.
 
-Result: gameplay is 2.5D arithmetic. Hops are integer (row, col) deltas → world XYZ via `1.4142136 *` math; Z is `(6-row)*2 + 1 + 2`. The fall animation is a manual `FALL_PHASE` state machine at [blender_create_qbert.py:392-403](../../wflevels/qbert_practice/blender_create_qbert.py) that decrements `INDEXOF_Z_POS` one unit per tick. None of this uses physics.
+Result: gameplay is 2.5D arithmetic. Hops are integer (row, col) deltas → world XYZ via `1.4142136 *` math; Z is `(6-row)*2 + 1 + 2`. The fall animation is a manual `FALL_PHASE` state machine at [blender_create_qbert.py:392-403](../../../wflevels/qbert_practice/blender_create_qbert.py) that decrements `INDEXOF_Z_POS` one unit per tick. None of this uses physics.
 
 ## Goal
 
@@ -21,7 +21,7 @@ The (row, col) bookkeeping stays — it's how we identify which cube was just la
 
 ## Decisions
 
-- **Velocity mailboxes**, not impulses. `INDEXOF_XSPEED / YSPEED / ZSPEED` already exist ([actor.cc:1405-1428](../../wfsource/source/game/actor.cc)) and call `JoltCharacterSetLinVelocity` on the Jolt CharacterVirtual. Single mailbox write per axis per hop.
+- **Velocity mailboxes**, not impulses. `INDEXOF_XSPEED / YSPEED / ZSPEED` already exist ([actor.cc:1405-1428](../../../wfsource/source/game/actor.cc)) and call `JoltCharacterSetLinVelocity` on the Jolt CharacterVirtual. Single mailbox write per axis per hop.
 - **Keep current gravity.** Jolt `selftest ok (sphere fell to z=5.098)` log line says gravity ≈ -9.8. We tune *hop velocity* to match arcade pacing (≈0.4-0.5s per hop), not the world.
 - **Snap-to-cube on landing** to prevent drift accumulation. After Q✱bert's vertical velocity crosses zero (apex of arc) and Z stabilises near a cube top, snap (X, Y) to the exact center of the inferred (row, col) cube. Drift would compound across rounds.
 - **Drop the manual FALL_PHASE state machine.** Off-edge falls become free behaviour: no cube under Q✱bert → gravity ramps him down. Death detection is `INDEXOF_Z_POS < threshold` (e.g. -5).
@@ -58,7 +58,7 @@ A new per-tick player block watches for landing (vertical velocity transitions f
 
 ### Phase 3 — Off-edge fall via physics
 
-Remove `FALL_PHASE` machine ([blender_create_qbert.py:392-403](../../wflevels/qbert_practice/blender_create_qbert.py)) and the off-edge branch in `do-hop` ([:340-348](../../wflevels/qbert_practice/blender_create_qbert.py)). Replace with:
+Remove `FALL_PHASE` machine ([blender_create_qbert.py:392-403](../../../wflevels/qbert_practice/blender_create_qbert.py)) and the off-edge branch in `do-hop` ([:340-348](../../../wflevels/qbert_practice/blender_create_qbert.py)). Replace with:
 
 - During `HOP_IN_FLIGHT`, if Z < `FALL_DEATH_Z` (e.g. -5), trigger death: clear flight flag, decrement lives, set `FALL_DEATH = 1`.
 - The existing apex respawn handler (`mb[426]` flag) already snaps to apex on respawn — keep it, but it now sets velocity to zero too.
@@ -69,7 +69,7 @@ Boot, play with the keyboard/joystick, confirm Q✱bert hops with arcs, lands cl
 
 ### Phase 5 — Autopilot revisit
 
-The autopilot's 32-step Warnsdorff coverage path ([blender_create_qbert.py:407-433](../../wflevels/qbert_practice/blender_create_qbert.py)) currently hops one per tick using the cooldown. After Phase 2, autopilot must wait for `QBERT_LANDED` between steps instead of fixed cooldown. Trivial change.
+The autopilot's 32-step Warnsdorff coverage path ([blender_create_qbert.py:407-433](../../../wflevels/qbert_practice/blender_create_qbert.py)) currently hops one per tick using the cooldown. After Phase 2, autopilot must wait for `QBERT_LANDED` between steps instead of fixed cooldown. Trivial change.
 
 The walker harness and pixel-diff become orthogonal — once Q✱bert flies in arcs, a screenshot won't pixel-match an arcade frame. Walker can be archived; arcade-palette regression can be re-tooled later as a static cube-color check (no player in frame) if useful.
 
@@ -77,7 +77,7 @@ The walker harness and pixel-diff become orthogonal — once Q✱bert flies in a
 
 | File | Action |
 |---|---|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | rewrite `do-hop`, add landing watcher, remove `FALL_PHASE` machine |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | rewrite `do-hop`, add landing watcher, remove `FALL_PHASE` machine |
 | (none in engine) | velocity mailbox path already exists |
 | `docs/plans/2026-05-10-qbert-physics-hops.md` | this doc |
 

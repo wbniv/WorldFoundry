@@ -1,6 +1,6 @@
 # Slider steps up and down: Right goes up X, Left goes down Y
 
-**Status:** proposed, 2026‑12‑03. One decision for Will (the anchor, [D1](#decisions)); the rest has a recommendation.
+**Status (2026‑12‑17):** merged 2026‑12‑12 (`59f3adffe`, slider steps and held-direction repeat); TODO.md still lists it as in progress. Proposed 2026‑12‑03. One decision for Will (the anchor, [D1](#decisions)); the rest has a recommendation.
 
 ## Context
 

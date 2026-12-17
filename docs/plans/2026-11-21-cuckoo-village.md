@@ -1,6 +1,6 @@
 # Cuckoo Village: a glockenspiel clock
 
-**Status: layout and tower artwork prototype implemented; clock behavior and device acceptance outstanding, 2026‑11‑21.** This is the third clock implementation. It belongs in the shared **3D Clocks** screensaver package alongside all other World Foundry clock implementations. Work on that package is already in progress; coordinate with its current implementation before fixing names, interfaces or bundle order. This plan does not authorize engine changes.
+**Status (2026‑12‑17): built and in the WF Clocks pack; Bavaria mode was merged and seen on cast1 2026‑11‑22 (parade included), and TODO.md keeps the four settings fields open.** This is the third clock implementation. It belongs in the shared **3D Clocks** screensaver package alongside all other World Foundry clock implementations. Work on that package is already in progress; coordinate with its current implementation before fixing names, interfaces or bundle order. This plan does not authorize engine changes.
 
 The [original idea](../../../homeboard-tv/docs/investigations/2026-11-21-3d-timepieces.md#48-cuckoo-village) is a model village around a clock tower. A figure steps onto the balcony each quarter, the four parade on the hour, and a bird calls the count. Read the time from the small tower dial; watch for the hourly parade and house windows lighting at dusk.
 

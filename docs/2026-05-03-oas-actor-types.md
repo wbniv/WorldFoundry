@@ -551,7 +551,7 @@ These are bindings from common port-implementation needs to the actor types abov
 
 ## Notes on the Q✱bert MVP plan in light of this index
 
-Two specific friction items in [docs/plans/2026-05-03-qbert-mvp.md](plans/2026-05-03-qbert-mvp.md) should be re-evaluated against this index before being implemented as listed:
+Two specific friction items in [docs/plans/2026-05-03-qbert-mvp.md](qbert/plans/2026-05-03-qbert-mvp.md) should be re-evaluated against this index before being implemented as listed:
 
 1. **§ 2 "Cube colour state" friction (84 actors / scripts).** The plan considers a "Visibility = mailbox value matches integer N" predicate as a hypothetical runtime helper. It does not exist in the index above — the visibility model in `mesh.inc` uses a single `Visibility Mailbox` slot (0=hidden, 1=shown). The 84-actor approach stands. (No reduction.)
 
