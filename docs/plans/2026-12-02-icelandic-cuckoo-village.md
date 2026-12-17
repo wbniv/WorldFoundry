@@ -40,7 +40,7 @@ $ capture.py, new build: 12:01:20 12:01:40 12:01:55 12:02:10; 12:01:20 --still; 
 engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses, dial rings (runes), seasonal shoe   (all six)
 ```
 
-PASS on the desktop, with 13 and with 24 houses. Not yet seen on a device.
+PASS on the desktop, with 13 and with 24 houses. `clocks-a0835a900.apk` (sha256 `e625589a354a45c6…`) was installed on the Pixel (J‑af7f8b55ea35) and cast1 (J‑b58e6b3568a3) on 2026‑12‑17; Will’s look is open.
 
 ### A window shoe you can see, 2026‑12‑17
 

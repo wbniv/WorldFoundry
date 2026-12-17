@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/a0835a900) | Yule Lads' Cove: the river runs round the houses, not through them |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/444e95759) | Yule Lads' Cove plan and TODO: what the Pixel showed, Dawn still to see |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/37069acca) | Yule Lads' Cove: Will accepts the window shoe, Dawn and Dusk |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/b7b86bec8) | Yule Lads' Cove: the new shoe, Dawn and Dusk are on cast1 |
@@ -35,6 +36,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+a0835a900	author	Will Norris
+a0835a900	added	19
+a0835a900	deleted	0
+a0835a900	files	1
+a0835a900	body	The stream's course predates the houses' move: it ran through house 13 and\nthe corner of house 8. It now passes east of the village, and the build\nstops if the water touches a house site or the bank.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 444e95759	author	Will Norris
 444e95759	added	4
 444e95759	deleted	0
