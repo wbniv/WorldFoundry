@@ -495,15 +495,13 @@ def houses(s):
             mesh.vertices[:] = [turn(v, deg / 360.0) for v in mesh.vertices]
         top = L.chimney(i)
         if top:                                                # its smoke, shown with the house
-            # Keep a short trace at the cap while the main wisp drifts away.
-            # It uses the same visibility cell as the house's smoke.
-            base = s.mesh(f'SmokeBase{i + 1:02}', top, L.SMOKE_CELL0 + i)
-            base.face([(-.24, 0, 0), (.24, 0, 0), (.34, 0, .8), (-.34, 0, .8)], 'smoke')
-            base.face([(0, -.24, 0), (0, .24, 0), (0, .34, .8), (0, -.34, .8)], 'smoke')
-            smoke = s.mesh(f'Smoke{i + 1:02}', top, L.SMOKE_CELL0 + i)
-            # Crossed cards start at the cap; the director lifts, drifts and fades them.
-            smoke.face([(-.8, 0, 0), (.8, 0, 0), (.8, 0, 2.2), (-.8, 0, 2.2)], 'smoke')
-            smoke.face([(0, -.8, 0), (0, .8, 0), (0, .8, 2.2), (0, -.8, 2.2)], 'smoke')
+            for wisp, _ in L.WISPS:
+                smoke = s.mesh(f'{wisp}{i + 1:02}', top, L.SMOKE_CELL0 + i)
+                # Crossed cards start at the cap; the director lifts, drifts and fades them.
+                # The picture's bottom 17 % is empty, so the cards reach below the pivot and the smoke's own tip is at the cap.
+                lo, hi = -.37, 1.83
+                smoke.face([(-.8, 0, lo), (.8, 0, lo), (.8, 0, hi), (-.8, 0, hi)], 'smoke')
+                smoke.face([(0, -.8, lo), (0, .8, lo), (0, .8, hi), (0, -.8, hi)], 'smoke')
 
 
 # ---- the shore ------------------------------------------------------------------------------------------------------------

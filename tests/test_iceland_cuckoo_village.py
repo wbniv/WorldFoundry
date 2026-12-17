@@ -72,11 +72,27 @@ def test_smoke_settings_change_wind_and_wisp():
     assert abs(fixed[name, 'y'] - y) < 1e-9
 
 
+def test_no_smoke_stands_still_at_a_chimney():
+    """Will, 2026-12-17: "there's always a smoke puff stuck on many(all?) houses in lads cove": a fixed wisp stood on every
+    chimney. Every smoke model must rise and fade out, and between them a chimney is never without smoke."""
+    L, scene, tl = level_modules.load("iceland_cuckoo_village", "layout", "scene", "timeline")
+    frames = [tl.frame(10, 1, 10 + k * .25)[0] for k in range(37)]          # one 9 s smoke cycle
+    models = [m for m in scene.build().models if m.startswith("Smoke")]
+    assert len(models) == len(L.SMOKES) * len(L.WISPS)
+    for name in models:
+        heights = [f[name, "z"] for f in frames]
+        assert max(heights) - min(heights) > 2, name
+        assert min(f[name, 3051] for f in frames) < .01, name
+    for i in L.SMOKES:
+        assert min(max(f[f"{w}{i + 1:02}", 3051] for w, _ in L.WISPS) for f in frames) > .2, i
+
+
 def test_effect_controls_are_bound_to_the_correct_models():
     L, scene = level_modules.load("iceland_cuckoo_village", "layout", "scene")
     models = scene.build().models
     for i in L.SMOKES:
-        assert models[f"Smoke{i + 1:02}"][2] == L.SMOKE_CELL0 + i
+        for wisp, _ in L.WISPS:
+            assert models[f"{wisp}{i + 1:02}"][2] == L.SMOKE_CELL0 + i
     for i in range(L.WAVES_N):
         assert models[f"Wave{i}"][2] == L.SURF_CELL
     assert models["FallStreaks"][2] == L.FALL_CELL

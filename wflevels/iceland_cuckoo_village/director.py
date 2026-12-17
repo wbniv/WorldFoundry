@@ -25,9 +25,10 @@ assert all(abs(L.lane_y(x) - (LANE_C0 - LANE_A * x * x)) < 1e-12 for x in (-20.0
 CELLS = ['t', 'sod', 'hr', 'mi', 'sc', 'mday', 'show', 'o1', 'o2', 'r1', 'r2', 'adv', 'env', 'walk', 'gate',
          'ct1', 'ct2', 'ct3', 'ct4', 'q', 'x', 'y', 'z', 'c', 'e', 'g', 'wk', 'ph', 'tb', 'w', 'cc', 'lx', 'ly',
          'sf', 'se', 'sw', 'sg', 'lid', 'py', 'pz', 'pa', 'nc', 'end', 'k', 'u', 'b', 'day', 'warm', 'tq', 'hold',
-         'uu', 'u2', 'gg', 'nh', 'li', 'nu', 'civil', 'month', 'dom', 'smk', 'sea-on', 'boat-on', 'sky-low', 'tod']
+         'uu', 'u2', 'gg', 'nh', 'li', 'nu', 'civil', 'month', 'dom', 'smk', 'sea-on', 'boat-on', 'sky-low', 'tod',
+         'wi', 'wt', 'wdx', 'wdy', 'wup', 'wsz', 'wgr', 'wfi', 'wfo', 'wop', 'wsp']
 WORDS = (['sm', 'frac', 'mod', 'wx', 'wy', 'wz', 'wa', 'wb', 'wc', 'still', 'houses', 'lights', 'numerals', 'seasonal', 'smoke', 'surf', 'fall', 'grass', 'birds', 'sky-visible', 'clockwork', 'sea-motion', 'boat-motion', 'sky-detail', 'time-preview', 'civil-date', 'hands', 'show-words',
-          'solo-words', 'puffin', 'life', 'sky', 'homes', 'front', 'cam', 'tick']
+          'solo-words', 'puffin', 'wisp', 'life', 'sky', 'homes', 'front', 'cam', 'tick']
          + [f'lad{k + 1}' for k in range(L.N)] + [f'leg{i}' for i in range(len(L.JOURNEY))])
 C = Cells(CELLS, WORDS)
 get, put = C.get, C.put
@@ -149,6 +150,8 @@ def puffin_word(ix):
 
 def world_words(ix):
     t = get('t')
+    smoke_period = 'ic-smoke-cycle 0 = if 6 else ic-smoke-cycle 1 = if 9 else ic-smoke-cycle 2 = if 12 else 18 then then then'
+    wind_period = 'ic-wind-cycle 0 = if 60 else ic-wind-cycle 1 = if 120 else ic-wind-cycle 2 = if 300 else 600 then then then'
     # Gregorian conversion shared with Advent's civil_from_days: (WALL_DAY -- month day).
     out = [
         f': ic-civil-date 730425 + dup 146097 / floor 146097 * - dup {put("civil")} '
@@ -159,6 +162,17 @@ def world_words(ix):
         ': ic-hands',
         f'  {get("mi")} {get("sc")} 60 / + 60 / {ix["minute_hand"]} ic-wb',
         f'  {get("hr")} 12 ic-mod {get("mi")} 60 / + {get("sc")} 3600 / + 12 / {ix["hour_hand"]} ic-wb ;',
+        # One wisp of chimney smoke: ( x y z phase actor -- ), from the frame's shared values set at the end of ic-life.
+        ': ic-wisp',
+        f'  {put("wi")} {get("wt")} + ic-frac {put("u")}',
+        f'  {get("u")} {get("wup")} * + {get("wi")} ic-wz {get("u")} {get("wdy")} * + {get("wi")} ic-wy '
+        f'{get("u")} {get("wdx")} * + {get("wi")} ic-wx',
+        f'  0 {get("wdy")} 40 / - {get("wi")} ic-wa {get("wdx")} 40 / {get("wi")} ic-wb',
+        f'  {get("u")} 100 * {get("wfi")} / ic-sm 1 {get("u")} 100 * {get("wfo")} - 100 {get("wfo")} - / ic-sm - * {get("wop")} * '
+        f'3051 {get("wi")} write-actor-mailbox',
+        f'  {get("u")} {get("wgr")} * {get("wsz")} + {put("u")}',
+        *[f'  {get("u")} {axis} {get("wi")} write-actor-mailbox' for axis in (3040, 3041, 3042)],
+        '  ;',
         ': ic-life',
         f'  ic-sea-motion {put("sea-on")} ic-boat-motion {put("boat-on")}',
         f'  {t} {n(L.BOAT_ROCK)} / sin-rev .04 * {get("boat-on")} * {n(L.SEA_Z)} + {ix["Boat"]} ic-wz',
@@ -174,20 +188,15 @@ def world_words(ix):
                 f'  {t} {n(L.GRASS_PERIODS[1])} / {n(i * 0.29)} + cos-rev .02 * {ix[f"Grass{i}"]} ic-wb']
     for i in range(L.LEDGE_BIRDS):
         out.append(f'  {t} {n(L.LEDGE_PERIOD)} / {n(i * 0.37)} + sin-rev .12 * {ix[f"LedgePuffin{i}"]} ic-wc')
+    out.append(f'  {t} {smoke_period} / {put("wt")} {t} ic-wind * {wind_period} / {put("u")}')
+    out += [f'  {get("u")} cos-rev ic-smoke-drift * 100 / {put("wdx")} {get("u")} sin-rev ic-smoke-drift * 100 / {put("wdy")}',
+            f'  ic-smoke-rise 100 / {put("wup")} ic-smoke-size 100 / {put("wsz")} ic-smoke-growth 100 / {put("wgr")}',
+            f'  ic-smoke-fade-in {put("wfi")} ic-smoke-fade-out {put("wfo")} ic-smoke-opacity 100 / {put("wop")}',
+            f'  ic-smoke-spacing 100 / {put("wsp")}']
     for i in L.SMOKES:
-        sm_ = ix[f'Smoke{i + 1:02}']
         x, y, z = L.chimney(i)
-        smoke_period = 'ic-smoke-cycle 0 = if 6 else ic-smoke-cycle 1 = if 9 else ic-smoke-cycle 2 = if 12 else 18 then then then'
-        wind_period = 'ic-wind-cycle 0 = if 60 else ic-wind-cycle 1 = if 120 else ic-wind-cycle 2 = if 300 else 600 then then then'
-        out += [f'  {t} {smoke_period} / {i} ic-smoke-spacing * 100 / + ic-frac {put("u")}',
-                f'  {n(x)} {get("u")} ic-smoke-drift * 100 / {t} ic-wind * {wind_period} / cos-rev * + {sm_} ic-wx',
-                f'  {n(y)} {get("u")} ic-smoke-drift * 100 / {t} ic-wind * {wind_period} / sin-rev * + {sm_} ic-wy',
-                f'  {n(z)} {get("u")} ic-smoke-rise * 100 / + {sm_} ic-wz',
-                f'  0 ic-smoke-drift 4000 / {t} ic-wind * {wind_period} / sin-rev * - {sm_} ic-wa',
-                f'  ic-smoke-drift 4000 / {t} ic-wind * {wind_period} / cos-rev * {sm_} ic-wb',
-                f'  {get("u")} 100 * ic-smoke-fade-in / ic-sm 1 {get("u")} 100 * ic-smoke-fade-out - 100 ic-smoke-fade-out - / ic-sm - * ic-smoke-opacity * 100 / 3051 {sm_} write-actor-mailbox']
-        out += [f'  ic-smoke-size {get("u")} ic-smoke-growth * + 100 / {axis} {sm_} write-actor-mailbox' for axis in (3040, 3041, 3042)]
-        out.append(f'  ic-smoke-opacity 100 / 3051 {ix[f"SmokeBase{i + 1:02}"]} write-actor-mailbox')
+        for wisp, phase in L.WISPS:
+            out.append(f'  {n(x)} {n(y)} {n(z)} {i} {get("wsp")} * {n(phase)} + {ix[f"{wisp}{i + 1:02}"]} ic-wisp')
     out[-1] += ' ;'
     out += [
         ': ic-sky',
@@ -300,8 +309,7 @@ ACTORS = (['minute_hand', 'hour_hand']
           + [f'{kind}{k + 1}' for k in range(L.N) for kind in ('Lad', 'Prop', 'GateL', 'GateR')]
           + ['Hatch', 'Puffin', 'Boat', 'Sea'] + [f'Wave{i}' for i in range(L.WAVES_N)] + ['FallStreaks']
           + [f'Grass{i}' for i in range(len(L.GRASS))] + [f'LedgePuffin{i}' for i in range(L.LEDGE_BIRDS)]
-          + [f'Smoke{i + 1:02}' for i in L.SMOKES]
-          + [f'SmokeBase{i + 1:02}' for i in L.SMOKES]
+          + [f'{wisp}{i + 1:02}' for i in L.SMOKES for wisp, _ in L.WISPS]
           + ['IcelandSkyNight', 'IcelandSkyDay', 'IcelandSkyWarm', 'IcelandSkyLowNight', 'IcelandSkyLowDay',
              'IcelandSkyLowWarm', 'Sun', 'Ambient', 'Camera', 'cs_wide', 'LookAt',
              L.SETTINGS_TYPE])

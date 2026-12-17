@@ -331,6 +331,9 @@ LEDGE_BIRDS = 5
 LEDGE_PERIOD = 3.0
 SMOKE_PERIODS = (9.0,)
 WIND_PERIOD = 300.0          # a shared, slowly turning wind; divides the hour for a seamless loop
+# Each chimney has two wisps, half a cycle apart: one is always rising while the other fades. Nothing stays at the cap (Will,
+# 2026-12-17: "there's always a smoke puff stuck on many(all?) houses in lads cove": a fixed wisp stood there before).
+WISPS = (('Smoke', 0.0), ('SmokeB', 0.5))
 SMOKE_OPACITY = 0.45          # the chimney smoke's material opacity (wf_opacity): sky and chimney show through
 SAWTOOTH = {('FallStreaks', 'z'): FALL_STEP}    # wraps by exactly one pattern step: not a jump (HOWTO pitfall)
 PERIODS = (BOAT_ROCK, SEA_SWELL, FALL_PERIOD, LEDGE_PERIOD, WIND_PERIOD) + GRASS_PERIODS + SMOKE_PERIODS + (900.0, 3600.0)

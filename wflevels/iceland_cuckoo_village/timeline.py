@@ -295,18 +295,17 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
         w[f'Grass{i}', 'b'] = 0.02 * cosr(t / L.GRASS_PERIODS[1] + i * 0.29)
     for i in range(L.LEDGE_BIRDS):
         w[f'LedgePuffin{i}', 'c'] = 0.12 * sinr(t / L.LEDGE_PERIOD + i * 0.37)
-    for i in L.SMOKES:
-        name = f'Smoke{i + 1:02}'
+    direction = t * wind / (60, 120, 300, 600)[wind_cycle]
+    for i, (wisp, phase) in ((i, wisp) for i in L.SMOKES for wisp in L.WISPS):
+        name = f'{wisp}{i + 1:02}'
         x, y, z = L.chimney(i)
-        u = frac(t / (6, 9, 12, 18)[smoke_cycle] + i * smoke_spacing / 100)
-        direction = t * wind / (60, 120, 300, 600)[wind_cycle]
+        u = frac(t / (6, 9, 12, 18)[smoke_cycle] + i * smoke_spacing / 100 + phase)
         w[name, 'x'] = x + smoke_drift / 100 * u * cosr(direction)
         w[name, 'y'] = y + smoke_drift / 100 * u * sinr(direction)
         w[name, 'z'] = z + smoke_rise / 100 * u
         w[name, 'a'] = -smoke_drift / 4000 * sinr(direction)
         w[name, 'b'] = smoke_drift / 4000 * cosr(direction)
         w[name, 3051] = smoke_opacity / 100 * sm(u * 100 / smoke_fade_in) * (1 - sm((u * 100 - smoke_fade_out) / (100 - smoke_fade_out)))
-        w[f'SmokeBase{i + 1:02}', 3051] = smoke_opacity / 100
         for axis in (3040, 3041, 3042):
             w[name, axis] = (smoke_size + smoke_growth * u) / 100
 
@@ -370,7 +369,7 @@ FIXED = {'Puffin': {'x': L.HATCH['x']}, 'Hatch': {'x': L.HATCH['x'], 'y': L.HATC
 FIXED.update({f'Wave{i}': {'x': 0.0} for i in range(L.WAVES_N)})
 FIXED.update({'FallStreaks': {'x': L.FALL['x'], 'y': L.RIDGE_Y - 0.12}})
 FIXED.update({f'Grass{i}': {'x': g[0], 'y': g[1], 'z': L.ground_z(*g)} for i, g in enumerate(L.GRASS)})
-FIXED.update({f'Smoke{i + 1:02}': dict(zip('xyz', L.chimney(i))) for i in L.SMOKES})
+FIXED.update({f'{wisp}{i + 1:02}': dict(zip('xyz', L.chimney(i))) for i in L.SMOKES for wisp, _ in L.WISPS})
 FIXED.update({f'Gate{s}{k + 1}': {'x': L.HINGES[k][i][0], 'y': L.HINGES[k][i][1], 'z': 0.0}
               for k in range(L.N) for i, s in enumerate('LR')})
 

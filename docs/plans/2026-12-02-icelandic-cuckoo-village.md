@@ -286,6 +286,12 @@ The default draws 660 fewer triangles than before by day, and 482 fewer by night
 
 ## Chimneys and smoke (2026‑12‑11)
 
+**Stuck puffs, fixed 2026‑12‑17.** Will: "there's always a smoke puff stuck on many(all?) houses in lads cove". Every chimney had a
+fixed wisp (`SmokeBase`) beside its moving one. Now each has two moving wisps half a cycle apart (`layout.WISPS`), the same number of
+actors, and the smoke starts at the cap: the bottom 17 % of its picture is empty, so it used to start in mid-air.
+
+![One smoke cycle, before on the left and after on the right](2026-12-02-icelandic-cuckoo-village/smoke-stuck-before-after.png)
+
 Will, 2026‑12‑11: "Fix flicker on chimney tops" and, of the chimney smoke, "Are those supposed to be smoke from fireplaces? Make them translucent."
 
 **Flicker: the cause.** Each chimney was a basalt stack (0.36 m square) from the roof to `top`, under a wider dark cap (0.44 m) from `top − 0.08` to `top`. The stack's top face and the cap's top face lay in the same plane at `top`. They faced the same way and overlapped, so the depth test had no winner, and the pair flickered between basalt and dark as the camera moved; the TV's depth buffer makes it worse. All 19 chimneys (farms and huts) had it.

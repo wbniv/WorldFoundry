@@ -61,7 +61,7 @@ def test_the_smoke_alone_is_translucent():
     assert 0.0 < L.SMOKE_OPACITY < 1.0
     models = S.build().models
     smoke = sorted(n for n in models if M.material_for(n) == "smoke")
-    expected = [f"{prefix}{i + 1:02}" for i in L.SMOKES for prefix in ("Smoke", "SmokeBase")]
+    expected = [f"{prefix}{i + 1:02}" for i in L.SMOKES for prefix, _ in L.WISPS]
     assert smoke == sorted(expected) and smoke
     assert all(M.material_for(n) == "glow" for n in ("DialAM", "DialPM", "RunesAM", "RunesPM", "Roman"))
     source = (ROOT / "wflevels/iceland_cuckoo_village/generate.py").read_text()

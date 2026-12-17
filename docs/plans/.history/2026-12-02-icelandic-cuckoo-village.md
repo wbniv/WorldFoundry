@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c35f9720a) | Docs: bring Yule Lads' Cove's status, settings, frame rate and numerals up to date |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/5303af029) | Use a twelve-hour Roman dial in Yule Lads Cove |
 | [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/b8bce40ff) | Correct clock day and night cue guidance |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/112e75913) | Clear Yule Cove house entrances |
@@ -26,6 +27,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+c35f9720a	author	Will Norris
+c35f9720a	added	14
+c35f9720a	deleted	2
+c35f9720a	files	1
+c35f9720a	body	Will, 2026-12-17: numerals look fine.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 5303af029	author	Will Norris
 5303af029	added	3
 5303af029	deleted	3
