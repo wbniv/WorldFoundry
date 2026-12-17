@@ -3,7 +3,7 @@
 **Written:** 2026‑12‑18. **Covers:** 2026‑04‑11, the first commit of the year, to 2026‑12‑18.
 **Sources:** the 539 plans in [docs/plans](../plans/README.md) (399 of them feature, platform, tooling or infrastructure plans), the level manifests in [wflevels](../../wflevels/), the [porting status](../porting-status.md), and `git log` on `2026-new-level` (4 839 commits this year).
 
-Each row links to its plan. **Status** comes from the plan's own status line, where it has one:
+Within each section, rows run from the most important or far-reaching feature to the least, not by date; the order is my judgment of impact on the engine and its apps, and each row keeps the date its plan started. Each row links to its plan. **Status** comes from the plan's own status line, where it has one:
 ✅ shipped; 🟡 partly done, or done and still being verified; 📝 plan only; ⏸ parked; ✗ retired.
 Where a plan has no status line and the feature is in use in the repository, it is marked ✅.
 
@@ -24,32 +24,32 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑04‑15 | [Dead-code removal](../plans/2026-04-15-dead-code-removal.md): 64K to 36K lines in `wfsource/source` | ✅ |
 | 2026‑04‑16 | [Jolt Physics integration finished](../plans/2026-04-16-jolt-physics-finish.md); later [scripted positions synced into Jolt](../plans/2026-09-20-jolt-kinematic-position-sync.md) | ✅ |
-| 2026‑04‑16 | [Engine directory reorganised](../plans/2026-04-16-engine-directory-reorganization.md) into a top-level `engine/` | ✅ |
+| 2026‑05‑19 | [Engine mutation API `wfmut::`](../plans/2026-05-19-engine-mutation-api.md): spawn, change and delete actors while running | ✅ |
+| 2026‑05‑18 | [External GL context](../plans/2026-05-18-engine-external-gl-context.md) and the [frame-step API](../plans/2026-05-18-engine-frame-step-api.md) (`StepFrame`), so an editor can host the engine | ✅ |
+| 2026‑12‑06 | [Production mipmapping](../plans/2026-12-06-production-mipmapping.md) | ✅ |
+| 2026‑10‑16 | [Runtime object editing on OAS/OAD](../plans/2026-10-16-runtime-object-editing.md): any object, standard types; the [generic object editor](../plans/2026-10-06-runtime-oas-oad-object-editor.md) | ✅ |
+| 2026‑10‑02 | [Translucency](../plans/2026-10-02-condo-translucency.md): material opacity and a compositor | 🟡 Apple and WebGL not validated |
+| 2026‑06‑03 | [Per-actor scale through the export pipeline](../plans/2026-06-03-smb-export-scale-pipeline-and-mesh-collapse.md), shared unit meshes and a [game-wide mesh directory](../plans/2026-06-03-smb-shared-mesh-dir.md) | ✅ |
+| 2026‑04‑15 | [Dead-code removal](../plans/2026-04-15-dead-code-removal.md): 64K to 36K lines in `wfsource/source` | ✅ |
+| 2026‑10‑03 | [Frame rate through a system mailbox](../plans/2026-10-03-engine-framerate-system-mailbox.md) and an [FPS counter](../plans/2026-10-03-demo-fps-overlay-chromecast.md) in every demo | ✅ |
+| 2026‑12‑04 | [Texture CPU copies freed after upload](../plans/2026-12-04-free-texture-cpu-copy.md); [single-room levels keep textures in the permanent page](../plans/2026-12-04-single-room-levels-use-perm-vram.md) | ✅ |
+| 2026‑12‑05 | [Device performance tier](../plans/2026-12-05-device-performance-tier-and-smoke-default.md), with smoke on by default only where the device can afford it | ✅ |
+| 2026‑11‑13 | [Object, allocation and resource lifetime diagnostics](../plans/2026-11-13-engine-lifetime-diagnostics.md) | ✅ |
 | 2026‑04‑18 | [Audio assets come from `.iff`](../plans/2026-04-18-audio-assets-from-iff.md), not loose files; [sound effects without Lua](../plans/2026-10-01-sfx-without-lua.md), a per-level sound bank; a [reproducible soundfont](../plans/2026-10-01-soundfont-subset.md) | ✅ |
 | 2026‑05‑09 | [Blender-authored ambient lights](../plans/2026-05-09-blender-authored-ambient-lights-and-friends-in-wf.md); [real key lighting](../plans/2026-09-20-relight-swept-levels.md) for older levels | ✅ |
 | 2026‑05‑17 | [Per-actor collision mailboxes](../plans/2026-05-17-per-actor-collision-mailboxes.md) | ✅ |
-| 2026‑05‑17 | [LMalloc debug canary](../plans/2026-05-17-engine-caps-lmalloc-debug-canary.md), [`--debug-print-actors`](../plans/2026-05-17-debug-print-actors-flag-for-wf-game.md) | ✅ |
-| 2026‑05‑18 | [External GL context](../plans/2026-05-18-engine-external-gl-context.md) and the [frame-step API](../plans/2026-05-18-engine-frame-step-api.md) (`StepFrame`), so an editor can host the engine | ✅ |
-| 2026‑05‑19 | [Engine mutation API `wfmut::`](../plans/2026-05-19-engine-mutation-api.md): spawn, change and delete actors while running | ✅ |
-| 2026‑05‑30 | [VRAM size overrides on the command line](../plans/2026-05-30-runtime-vram-cli-overrides.md) | ✅ |
-| 2026‑05‑31 | [HUD scales with the window](../plans/2026-05-31-hud-scale-with-window.md); [`Display::GetSurfaceSize()`](../plans/2026-05-31-display-getsurfacesize-refactor.md) | ✅ |
-| 2026‑06‑03 | [Per-actor scale through the export pipeline](../plans/2026-06-03-smb-export-scale-pipeline-and-mesh-collapse.md), shared unit meshes and a [game-wide mesh directory](../plans/2026-06-03-smb-shared-mesh-dir.md) | ✅ |
 | 2026‑06‑13 | [Engine-wide backface culling](../plans/2026-06-13-planetarium-dome-view-engine-wide-backface-culling.md) | ✅ |
 | 2026‑06‑13 | [`spawn-template`](../plans/2026-06-13-spawn-template-forth-primitive.md) and [`read-actor-mailbox`](../plans/2026-06-13-add-read-actor-mailbox-to-the-scripting-engines.md) for scripts | ✅ |
-| 2026‑10‑02 | [Translucency](../plans/2026-10-02-condo-translucency.md): material opacity and a compositor | 🟡 Apple and WebGL not validated |
-| 2026‑10‑03 | [Frame rate through a system mailbox](../plans/2026-10-03-engine-framerate-system-mailbox.md) and an [FPS counter](../plans/2026-10-03-demo-fps-overlay-chromecast.md) in every demo | ✅ |
-| 2026‑10‑06 | [Runtime colour picker](../plans/2026-10-06-runtime-colour-picker.md) | ✅ |
-| 2026‑10‑16 | [Runtime object editing on OAS/OAD](../plans/2026-10-16-runtime-object-editing.md): any object, standard types; the [generic object editor](../plans/2026-10-06-runtime-oas-oad-object-editor.md) | ✅ |
-| 2026‑10‑17 | [Atkinson Hyperlegible Next](../plans/2026-10-17-settings-editor-font.md) as the UI font everywhere | ✅ |
-| 2026‑10‑30 | [Modern level memory settings](../plans/2026-10-30-level-memory-settings-modernization.md) | ✅ |
-| 2026‑11‑01 | [Face normals for deformers](../plans/2026-11-01-deformer-face-normals.md) | ✅ |
-| 2026‑11‑13 | [Object, allocation and resource lifetime diagnostics](../plans/2026-11-13-engine-lifetime-diagnostics.md) | ✅ |
 | 2026‑11‑22 | [Display mailboxes](../plans/2026-11-22-display-mailboxes.md): the screen's shape for level scripts | ✅ |
-| 2026‑12‑04 | [Texture CPU copies freed after upload](../plans/2026-12-04-free-texture-cpu-copy.md); [single-room levels keep textures in the permanent page](../plans/2026-12-04-single-room-levels-use-perm-vram.md) | ✅ |
-| 2026‑12‑05 | [Device performance tier](../plans/2026-12-05-device-performance-tier-and-smoke-default.md), with smoke on by default only where the device can afford it | ✅ |
-| 2026‑12‑06 | [Production mipmapping](../plans/2026-12-06-production-mipmapping.md) | ✅ |
+| 2026‑10‑30 | [Modern level memory settings](../plans/2026-10-30-level-memory-settings-modernization.md) | ✅ |
+| 2026‑10‑17 | [Atkinson Hyperlegible Next](../plans/2026-10-17-settings-editor-font.md) as the UI font everywhere | ✅ |
+| 2026‑05‑31 | [HUD scales with the window](../plans/2026-05-31-hud-scale-with-window.md); [`Display::GetSurfaceSize()`](../plans/2026-05-31-display-getsurfacesize-refactor.md) | ✅ |
+| 2026‑04‑16 | [Engine directory reorganised](../plans/2026-04-16-engine-directory-reorganization.md) into a top-level `engine/` | ✅ |
+| 2026‑11‑01 | [Face normals for deformers](../plans/2026-11-01-deformer-face-normals.md) | ✅ |
+| 2026‑10‑06 | [Runtime colour picker](../plans/2026-10-06-runtime-colour-picker.md) | ✅ |
+| 2026‑05‑30 | [VRAM size overrides on the command line](../plans/2026-05-30-runtime-vram-cli-overrides.md) | ✅ |
+| 2026‑05‑17 | [LMalloc debug canary](../plans/2026-05-17-engine-caps-lmalloc-debug-canary.md), [`--debug-print-actors`](../plans/2026-05-17-debug-print-actors-flag-for-wf-game.md) | ✅ |
 | 2026‑12‑12 | [Material animation mailboxes](../plans/2026-12-12-material-animation-mailboxes.md) (animated texture coordinates) | 📝 request, waiting for a decision |
 
 ## Scripting
@@ -57,65 +57,65 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑04‑14 | [Forth as a scripting engine](../plans/2026-04-14-forth-scripting-engine.md): zForth by default, five other Forths as options | ✅ zForth is the level language |
-| 2026‑04‑13 to 04-16 | [Lua 5.4](../plans/2026-04-13-lua-interpreter-spike.md), [Fennel](../plans/2026-04-14-fennel-on-lua.md), [Wren](../plans/2026-04-14-wren-scripting-engine.md), [QuickJS and JerryScript](../plans/2026-04-14-pluggable-scripting-engine.md), [wasm3](../plans/2026-04-14-wasm3-scripting-engine.md) then [WAMR](../plans/2026-04-14-wamr-dev-aot-ship.md) | ✅ landed as compile-time options; new levels use zForth only; wasm3 ✗ replaced |
+| 2026‑11‑21 | [Trig words](../plans/2026-11-21-forth-trig-words.md) and [exponentials, logarithms and rounding](../plans/2026-11-26-forth-math-words.md) on the hardware FPU | ✅ |
+| 2026‑05‑17 | [Standard Forth words, tiers 1 and 2](../plans/2026-05-17-add-tier-1-2-standard-forth-words-to-the-wf-zforth.md) | ✅ |
 | 2026‑04‑16 | [Script language recorded in OAS/OAD](../plans/2026-04-16-script-language-oad-field.md), not detected at run time | ✅ |
 | 2026‑05‑03 | [Debug bridge](../plans/2026-05-03-debug-bridge-gap-features.md): mailbox writes, input injection, script hot-swap | ✅ |
-| 2026‑05‑03 | [Script debugger over DAP](../plans/2026-05-03-script-debugger-dap.md) | 📝 deferred |
-| 2026‑05‑10 | [Lua remote step debugger](../plans/2026-05-10-lua-default-on-linux-debug.md) | ✅ |
-| 2026‑05‑17 | [Standard Forth words, tiers 1 and 2](../plans/2026-05-17-add-tier-1-2-standard-forth-words-to-the-wf-zforth.md) | ✅ |
+| 2026‑04‑13 to 04-16 | [Lua 5.4](../plans/2026-04-13-lua-interpreter-spike.md), [Fennel](../plans/2026-04-14-fennel-on-lua.md), [Wren](../plans/2026-04-14-wren-scripting-engine.md), [QuickJS and JerryScript](../plans/2026-04-14-pluggable-scripting-engine.md), [wasm3](../plans/2026-04-14-wasm3-scripting-engine.md) then [WAMR](../plans/2026-04-14-wamr-dev-aot-ship.md) | ✅ landed as compile-time options; new levels use zForth only; wasm3 ✗ replaced |
 | 2026‑05‑22 | [neural-forth](../plans/2026-05-22-neural-forth.md): fuzzy logic and neural networks for game AI | 🟡 core and tests shipped, in-game use deferred |
+| 2026‑05‑10 | [Lua remote step debugger](../plans/2026-05-10-lua-default-on-linux-debug.md) | ✅ |
 | 2026‑05‑30 | [PILOT](../plans/2026-05-30-pilot-for-world-foundry-in-engine-object-script-la.md) as an object-script language | see plan |
-| 2026‑11‑21 | [Trig words](../plans/2026-11-21-forth-trig-words.md) and [exponentials, logarithms and rounding](../plans/2026-11-26-forth-math-words.md) on the hardware FPU | ✅ |
+| 2026‑05‑03 | [Script debugger over DAP](../plans/2026-05-03-script-debugger-dap.md) | 📝 deferred |
 
 ## Platforms
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑04‑16 | [Android port](../plans/2026-04-16-android-port.md): arm64 APK, GLES 3, touch and gamepad; [HAL lifecycle](../plans/2026-04-17-android-phase-2.md), [size trims](../plans/2026-04-18-android-size-trim-iter-2.md), [adaptive icons](../plans/2026-04-18-android-launcher-polish.md) | ✅ |
 | 2026‑04‑23 | [Chromecast with Google TV](../plans/2026-04-23-chromecast-google-tv-port.md): the remote's [OK is button A](../plans/2026-10-01-chromecast-ok-button.md); the release APK holds 60 fps on a Chromecast HD | ✅ |
-| 2026‑04‑21 | [iOS through Codemagic](../plans/2026-04-21-ios-port-codemagic.md); [iOS CI revived](../plans/2026-09-30-ios-ci-revival.md) on iPhone and iPad simulators | 🟡 simulators only |
-| 2026‑05‑26 | [macOS runtime](../plans/2026-05-26-macos-port-runtime-bringup.md) and the [Metal renderer](../plans/2026-09-20-macos-metal-renderer.md), pixel-matching Linux; [clean quit paths](../plans/2026-09-21-macos-close-paths.md) | 🟡 no real Mac yet |
-| 2026‑06‑11 | [Web port](../plans/2026-06-11-web-canvas-port.md) through Emscripten and WebGL 2 | ✅ builds |
-| 2026‑04‑17 | [Steam release](../plans/2026-04-17-steam.md) | 🟡 Steamworks not integrated |
-| 2026‑10‑01 | [One Android app per game](../plans/2026-10-01-split-cd-iff-one-app-per-game.md), [new launcher icons and TV banners](../plans/2026-10-01-android-icons.md), a [World Foundry badge](../plans/2026-10-02-android-wflogo-badge.md), a [window icon](../plans/2026-09-21-world-foundry-window-icon.md) | ✅ |
+| 2026‑04‑16 | [Android port](../plans/2026-04-16-android-port.md): arm64 APK, GLES 3, touch and gamepad; [HAL lifecycle](../plans/2026-04-17-android-phase-2.md), [size trims](../plans/2026-04-18-android-size-trim-iter-2.md), [adaptive icons](../plans/2026-04-18-android-launcher-polish.md) | ✅ |
 | 2026‑10‑17 | [Screensavers (Dreams) on Google TV](../plans/2026-10-17-aquarium-screensaver.md), [landscape by default](../plans/2026-10-24-screensaver-landscape-orientation.md), a [shared 3D Clocks app](../plans/2026-11-21-screensaver-app-and-remediation.md), [random rotation](../plans/2026-12-03-random-screensaver-rotation.md) and a ["use for screensaver" chooser](../plans/2026-11-27-screensaver-chooser.md) | ✅ |
+| 2026‑05‑26 | [macOS runtime](../plans/2026-05-26-macos-port-runtime-bringup.md) and the [Metal renderer](../plans/2026-09-20-macos-metal-renderer.md), pixel-matching Linux; [clean quit paths](../plans/2026-09-21-macos-close-paths.md) | 🟡 no real Mac yet |
+| 2026‑04‑21 | [iOS through Codemagic](../plans/2026-04-21-ios-port-codemagic.md); [iOS CI revived](../plans/2026-09-30-ios-ci-revival.md) on iPhone and iPad simulators | 🟡 simulators only |
 | 2026‑10‑29 | [Touch settings on phones and tablets](../plans/2026-10-29-touch-settings-phone-tablet.md), [touch controls over story cards](../plans/2026-11-01-touch-controls-over-cards.md), an [on-screen controller](../plans/2026-11-22-aquarium-clocks-touch-controls.md) | ✅ |
+| 2026‑06‑11 | [Web port](../plans/2026-06-11-web-canvas-port.md) through Emscripten and WebGL 2 | ✅ builds |
+| 2026‑10‑01 | [One Android app per game](../plans/2026-10-01-split-cd-iff-one-app-per-game.md), [new launcher icons and TV banners](../plans/2026-10-01-android-icons.md), a [World Foundry badge](../plans/2026-10-02-android-wflogo-badge.md), a [window icon](../plans/2026-09-21-world-foundry-window-icon.md) | ✅ |
 | 2026‑11‑25 | [4K rendering on Android](../plans/2026-11-25-android-4k-rendering.md) with [verified fallback](../plans/2026-11-25-android-4k-verification-and-fallback.md) | 🟡 verification open |
 | 2026‑11‑26 | [32-bit ARMv8 build](../plans/2026-11-26-armv8-32bit-build.md) for the Chromecasts; a [route to run native tests on devices](../plans/2026-11-26-device-native-test-route.md) | ✅ |
+| 2026‑04‑17 | [Steam release](../plans/2026-04-17-steam.md) | 🟡 Steamworks not integrated |
 
 ## Level settings (the standard form)
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑10‑11 | [Property catalog](../plans/2026-10-11-rp02-property-catalog.md): one schema, per-owner values | ✅ |
 | 2026‑11‑01 | [Field presentations](../plans/2026-11-01-field-presentations.md): a distinct control for every field type | ✅ |
-| 2026‑11‑21 | [Menu key latch](../plans/2026-11-21-menu-key-latch.md): a short press is never lost | ✅ |
-| 2026‑11‑22 | [Global level settings](../plans/2026-11-22-global-level-settings.md): Show framerate in every level | ✅ |
-| 2026‑11‑24 | [Backspace and mouse on PC](../plans/2026-11-24-pc-level-settings-mouse-and-back.md) | ✅ |
-| 2026‑12‑03 | [Hold to repeat](../plans/2026-12-03-form-hold-to-repeat.md), [slider steps up and down](../plans/2026-12-03-slider-up-down-steps.md) | ✅ |
-| 2026‑12‑12 | About sheets: [Cloudgate Gompa](../plans/2026-12-12-gompa-about-sheet.md), [every Aquarium tank](../plans/2026-12-15-aquarium-about.md), [full-screen artwork](../plans/2026-12-15-about-artwork-viewer.md) | ✅ |
-| 2026‑12‑14 | [Measured loading progress](../plans/2026-12-14-clocks-measured-loading-progress.md) for Clocks | ✅ |
+| 2026‑10‑11 | [Property catalog](../plans/2026-10-11-rp02-property-catalog.md): one schema, per-owner values | ✅ |
 | 2026‑12‑15 | [Time of day on every Clocks level](../plans/2026-12-15-clocks-time-of-day-all-levels.md) | ✅ |
+| 2026‑11‑22 | [Global level settings](../plans/2026-11-22-global-level-settings.md): Show framerate in every level | ✅ |
+| 2026‑12‑12 | About sheets: [Cloudgate Gompa](../plans/2026-12-12-gompa-about-sheet.md), [every Aquarium tank](../plans/2026-12-15-aquarium-about.md), [full-screen artwork](../plans/2026-12-15-about-artwork-viewer.md) | ✅ |
+| 2026‑12‑03 | [Hold to repeat](../plans/2026-12-03-form-hold-to-repeat.md), [slider steps up and down](../plans/2026-12-03-slider-up-down-steps.md) | ✅ |
+| 2026‑11‑24 | [Backspace and mouse on PC](../plans/2026-11-24-pc-level-settings-mouse-and-back.md) | ✅ |
+| 2026‑12‑14 | [Measured loading progress](../plans/2026-12-14-clocks-measured-loading-progress.md) for Clocks | ✅ |
+| 2026‑11‑21 | [Menu key latch](../plans/2026-11-21-menu-key-latch.md): a short press is never lost | ✅ |
 | 2026‑11‑27 | [Settings that persist across launches](../plans/2026-11-27-persist-level-settings.md) | 📝 draft |
 
 ## Tools and pipeline
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑04‑15 | [`iffcomp` rewritten in Rust](../plans/2026-04-15-iffcomp-rs-rewrite.md) (after a [Go attempt](../plans/2026-04-11-iffcomp-go-rewrite.md)); `levcomp-rs`, `textile-rs`, [`levtree-rs`](../plans/2026-05-20-iff-lev-ydoc-translator.md) | ✅ |
 | 2026‑04‑16 | [Blender ↔ level round trip](../plans/2026-04-16-blender-level-roundtrip.md) | ✅ |
+| 2026‑04‑15 | [`iffcomp` rewritten in Rust](../plans/2026-04-15-iffcomp-rs-rewrite.md) (after a [Go attempt](../plans/2026-04-11-iffcomp-go-rewrite.md)); `levcomp-rs`, `textile-rs`, [`levtree-rs`](../plans/2026-05-20-iff-lev-ydoc-translator.md) | ✅ |
 | 2026‑04‑28 | [Blender add-on packaging and manual](../plans/2026-04-28-blender-addon-packaging.md), [split into two add-ons](../plans/2026-04-29-addon-split.md), a [Run in Engine operator](../plans/2026-04-29-blender-run-operator.md) | ✅ |
+| 2026‑10‑16 | [Blender in a container](../plans/2026-10-16-blender-in-container.md) | ✅ |
+| 2026‑10‑05 | [The World Foundry baseline level](../plans/2026-10-05-world-foundry-baseline.md), the start point for new levels; [a ladder of Utah teapots](../plans/2026-10-31-baseline-utah-teapots.md) | ✅ |
+| 2026‑11‑14 | [One desktop build](../plans/2026-11-14-single-desktop-build.md) through CMake; [local CI](../plans/2026-11-14-local-ci.md) on this PC; [GitHub Actions retired](../plans/2026-11-27-retire-github-actions.md) | ✅ |
+| 2026‑05‑17 | [apt.worldfoundry.org](../plans/2026-05-17-apt-worldfoundry-org-bootstrap.md): the add-on and tools as Debian packages | ✅ |
 | 2026‑04‑28 | [Licensed-asset browser](../plans/2026-04-28-blender-asset-browser-plugin.md), a [pure-Python provider](../plans/2026-04-28-wf-asset-provider-pure-python.md), the [Godot Asset Library](../plans/2026-05-28-godot-asset-library-provider.md) | ✅ |
 | 2026‑05‑01 | [Frame capture to MPEG-4 video](../plans/2026-05-01-frame-capture.md) | ✅ |
-| 2026‑05‑01 | [Level recreation workflow](../plans/2026-05-02-level-recreation-workflow.md) | ✅ |
-| 2026‑05‑16 | [levcomp warns on actors outside the room](../plans/2026-05-16-levcomp-actor-outside-bbox-warning.md) | ✅ |
-| 2026‑05‑17 | [apt.worldfoundry.org](../plans/2026-05-17-apt-worldfoundry-org-bootstrap.md): the add-on and tools as Debian packages | ✅ |
 | 2026‑05‑21 | [Test matrix across Blender versions](../plans/2026-05-21-blender-version-test-matrix.md); [OAD `kPropMap` code generation](../plans/2026-05-21-oad-kpropmap-codegen.md) | ✅ |
-| 2026‑10‑05 | [The World Foundry baseline level](../plans/2026-10-05-world-foundry-baseline.md), the start point for new levels; [a ladder of Utah teapots](../plans/2026-10-31-baseline-utah-teapots.md) | ✅ |
-| 2026‑10‑16 | [Blender in a container](../plans/2026-10-16-blender-in-container.md) | ✅ |
-| 2026‑11‑14 | [One desktop build](../plans/2026-11-14-single-desktop-build.md) through CMake; [local CI](../plans/2026-11-14-local-ci.md) on this PC; [GitHub Actions retired](../plans/2026-11-27-retire-github-actions.md) | ✅ |
+| 2026‑05‑01 | [Level recreation workflow](../plans/2026-05-02-level-recreation-workflow.md) | ✅ |
 | 2026‑12‑03 | [Incremental screensaver builds](../plans/2026-12-03-screensaver-incremental-builds.md) | ✅ |
 | 2026‑05‑12 | [Codemagic budget monitor](../plans/2026-05-12-codemagic-budget-monitor.md) | ✅ |
+| 2026‑05‑16 | [levcomp warns on actors outside the room](../plans/2026-05-16-levcomp-actor-outside-bbox-warning.md) | ✅ |
 
 ## Devices: the coordinator
 
@@ -130,15 +130,15 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑04‑29 | [Live editor bridge](../plans/2026-04-29-live-editor-bridge.md): play in editor, scene debugger, remote device debugging | ✅ |
+| 2026‑05‑21 | [Real-time co-editing](../plans/2026-05-21-realtime-coediting.md); [shared cursors, selection rings and camera frustums](../plans/2026-05-31-shared-cursors-b2-viewport-rings-frustums.md) | ✅ |
 | 2026‑05‑18 | [Yrs CRDT binding](../plans/2026-05-18-yrs-c-abi-binding.md), a [C++ wrapper](../plans/2026-05-19-wfcrdt-cpp-raii-wrapper.md), the [CRDT-to-engine bridge](../plans/2026-05-20-crdt-engine-bridge.md), [`observe_deep`](../plans/2026-05-25-observe-deep-bridge.md) | ✅ |
 | 2026‑05‑20 | [App shell](../plans/2026-05-20-editor-app-shell.md) (Dear ImGui with the engine viewport), [property panel](../plans/2026-05-20-editor-property-panel.md) with [sections](../plans/2026-05-22-property-panel-displayname-sections.md) and [collapsible sheets](../plans/2026-05-31-collapsible-property-sheets.md) | ✅ |
-| 2026‑05‑21 | [Save round trip](../plans/2026-05-21-editor-save-roundtrip.md), [lossless schema](../plans/2026-05-21-lossless-doc-schema.md), [add and delete actors](../plans/2026-05-22-add-actor.md), [grouped outliner](../plans/2026-05-31-outliner-prefix-grouping.md) | ✅ |
-| 2026‑05‑21 | [Real-time co-editing](../plans/2026-05-21-realtime-coediting.md); [shared cursors, selection rings and camera frustums](../plans/2026-05-31-shared-cursors-b2-viewport-rings-frustums.md) | ✅ |
-| 2026‑05‑22 | [Translate and rotate gizmo](../plans/2026-05-22-viewport-gizmo.md); [native undo and redo](../plans/2026-05-22-yrs-upgrade-and-native-undo.md) | ✅ |
-| 2026‑05‑21 | [Voice and video calls](../plans/2026-05-21-voice-video-collab.md), [over the Internet with WebRTC](../plans/2026-05-26-internet-voice-video-webrtc.md), [TURN](../plans/2026-05-27-webrtc-phase3-turn-generic-client.md), ["share a link" tunnels](../plans/2026-05-27-webrtc-phase4-quick-tunnel-reachability.md), [named tunnels](../plans/2026-05-30-quick-tunnel-named-tunnel.md), [fast keyframe recovery](../plans/2026-06-13-rtcp-pli-keyframe-request.md) | ✅ |
-| 2026‑05‑25 | [Level picker](../plans/2026-05-25-wf-edit-cdiff-level-picker.md), [binary `.iff` loading](../plans/2026-05-25-wf-edit-load-binary-iff.md), [Markdown chat](../plans/2026-05-25-wf-edit-chat-sidebar-markdown.md) and [notes](../plans/2026-05-26-wf-edit-notes-markdown.md) | ✅ |
 | 2026‑06‑12 | [`wf-edit` in the browser](../plans/2026-06-12-wf-edit-in-the-browser.md), with [voice and video](../plans/2026-06-13-web-editor-audio-video.md) | ✅ |
+| 2026‑05‑21 | [Save round trip](../plans/2026-05-21-editor-save-roundtrip.md), [lossless schema](../plans/2026-05-21-lossless-doc-schema.md), [add and delete actors](../plans/2026-05-22-add-actor.md), [grouped outliner](../plans/2026-05-31-outliner-prefix-grouping.md) | ✅ |
+| 2026‑05‑21 | [Voice and video calls](../plans/2026-05-21-voice-video-collab.md), [over the Internet with WebRTC](../plans/2026-05-26-internet-voice-video-webrtc.md), [TURN](../plans/2026-05-27-webrtc-phase3-turn-generic-client.md), ["share a link" tunnels](../plans/2026-05-27-webrtc-phase4-quick-tunnel-reachability.md), [named tunnels](../plans/2026-05-30-quick-tunnel-named-tunnel.md), [fast keyframe recovery](../plans/2026-06-13-rtcp-pli-keyframe-request.md) | ✅ |
+| 2026‑04‑29 | [Live editor bridge](../plans/2026-04-29-live-editor-bridge.md): play in editor, scene debugger, remote device debugging | ✅ |
+| 2026‑05‑22 | [Translate and rotate gizmo](../plans/2026-05-22-viewport-gizmo.md); [native undo and redo](../plans/2026-05-22-yrs-upgrade-and-native-undo.md) | ✅ |
+| 2026‑05‑25 | [Level picker](../plans/2026-05-25-wf-edit-cdiff-level-picker.md), [binary `.iff` loading](../plans/2026-05-25-wf-edit-load-binary-iff.md), [Markdown chat](../plans/2026-05-25-wf-edit-chat-sidebar-markdown.md) and [notes](../plans/2026-05-26-wf-edit-notes-markdown.md) | ✅ |
 | 2026‑07‑05 | [glTF import and export](../plans/2026-07-05-gltf-import-export.md); a [virtual tabletop](../plans/2026-07-07-vtt-wedge.md) | 📝 plan only |
 
 ## Apps
@@ -149,25 +149,25 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 | Clock | Plan |
 |---|---|
-| Minute Machine: a sixty-second chain reaction | [plan](../plans/2026-11-21-sixty-second-chain-reaction.md) |
 | Tide Harbour, with [Loy Krathong](../plans/2026-11-24-tide-harbour-loy-krathong.md), [panel numerals](../plans/2026-11-24-tide-panel-numeral-design.md) and [scenery up to the concept art](../plans/2026-12-15-tide-harbour-scenery-fidelity.md) | [plan](../plans/2026-11-21-tide-harbour-clock.md) |
-| Train Loops | [plan](../plans/2026-11-23-train-loops.md) |
-| Bamboo Tipper and Pond | [plan](../plans/2026-11-24-bamboo-tipper-pond.md) |
-| Triple-axis Tourbillon | [plan](../plans/2026-11-24-triple-axis-tourbillon.md) |
 | Cuckoo Village: a glockenspiel clock, with [models](../plans/2026-11-21-cuckoo-village-models.md), [candle flicker](../plans/2026-11-22-cuckoo-village-candle-flicker.md), [flowers](../plans/2026-11-22-cuckoo-village-flowers.md), [Alpine hills](../plans/2026-11-24-german-cuckoo-village-alpine-hills.md), [day and night](../plans/2026-11-24-german-cuckoo-village-day-night.md) | [plan](../plans/2026-11-21-cuckoo-village.md) |
-| Moon Lantern | [plan](../plans/2026-11-24-moon-lantern.md) |
-| Metronome Forest | [plan](../plans/2026-11-24-metronome-forest.md) |
-| Lighthouse, with [moving water](../plans/2026-11-24-lighthouse-water-motion.md) | [plan](../plans/2026-11-24-lighthouse.md) |
-| Anamorphic Shards | [plan](../plans/2026-11-23-anamorphic-shards-clock.md) |
-| Hour Tree | [plan](../plans/2026-11-23-hour-tree.md) |
-| The Corolla Gauge | [plan](../plans/2026-11-24-corolla-gauge.md) |
+| Cloudgate Gompa: a monastery above the clouds; [layout 3, the village is the climb](../plans/2026-12-15-gompa-village-climb.md), [yaks that walk](../plans/2026-12-15-yak-walk-on-the-climb.md), [a loading screen](../plans/2026-12-06-gompa-loading-screen.md) | [plan](../plans/2026-12-02-himalayan-monastery-cuckoo-village.md) 🟡 layout 3 in verification |
+| Yule Lads' Cove: an Icelandic village, its river round the houses | [plan](../plans/2026-12-02-icelandic-cuckoo-village.md) 🟡 in verification |
 | Dutch Cuckoo Village (Tulpenkade), with a [coffeeshop](../plans/2026-12-04-dutch-village-coffeeshop.md) | [plan](../plans/2026-11-24-dutch-cuckoo-village.md) |
-| Mirror and Haze | [plan](../plans/2026-11-24-mirror-haze.md) |
+| Lantern Bridge: a Chinese water town | [plan](../plans/2026-12-02-chinese-water-town-cuckoo-village.md) |
+| Minute Machine: a sixty-second chain reaction | [plan](../plans/2026-11-21-sixty-second-chain-reaction.md) |
+| Triple-axis Tourbillon | [plan](../plans/2026-11-24-triple-axis-tourbillon.md) |
+| Lighthouse, with [moving water](../plans/2026-11-24-lighthouse-water-motion.md) | [plan](../plans/2026-11-24-lighthouse.md) |
+| Train Loops | [plan](../plans/2026-11-23-train-loops.md) |
 | Globe in a 24-hour Sun Ring | [plan](../plans/2026-11-23-globe-sun-ring.md) |
 | Lava lamp, [with the time in its base](../plans/2026-11-26-lava-lamp.md) | [plan](../plans/2026-11-24-lava-lamp-digits.md) |
-| Cloudgate Gompa: a monastery above the clouds; [layout 3, the village is the climb](../plans/2026-12-15-gompa-village-climb.md), [yaks that walk](../plans/2026-12-15-yak-walk-on-the-climb.md), [a loading screen](../plans/2026-12-06-gompa-loading-screen.md) | [plan](../plans/2026-12-02-himalayan-monastery-cuckoo-village.md) 🟡 layout 3 in verification |
-| Lantern Bridge: a Chinese water town | [plan](../plans/2026-12-02-chinese-water-town-cuckoo-village.md) |
-| Yule Lads' Cove: an Icelandic village, its river round the houses | [plan](../plans/2026-12-02-icelandic-cuckoo-village.md) 🟡 in verification |
+| Bamboo Tipper and Pond | [plan](../plans/2026-11-24-bamboo-tipper-pond.md) |
+| Metronome Forest | [plan](../plans/2026-11-24-metronome-forest.md) |
+| Moon Lantern | [plan](../plans/2026-11-24-moon-lantern.md) |
+| Hour Tree | [plan](../plans/2026-11-23-hour-tree.md) |
+| Anamorphic Shards | [plan](../plans/2026-11-23-anamorphic-shards-clock.md) |
+| Mirror and Haze | [plan](../plans/2026-11-24-mirror-haze.md) |
+| The Corolla Gauge | [plan](../plans/2026-11-24-corolla-gauge.md) |
 
 Not in the bundle: [Versailles topiary clock](../plans/2026-11-24-versailles-topiary-clock.md) (see plan), [Marigold Plaza](../plans/2026-12-12-mexican-cuckoo-village.md) (open), [Moon Colony](../plans/2026-12-01-moon-colony-cuckoo-village.md) ⏸ and [Yukemuri Onsen](../plans/2026-12-02-japanese-onsen-cuckoo-village.md) ⏸.
 
@@ -178,10 +178,10 @@ Clownfish and Sea Anemone, Blue Shrimp, Calm Betta, Jellyfish, Lionfish, Planted
 | Date | Feature |
 |---|---|
 | 2026‑09‑30 | [The first tank](../plans/2026-09-30-aquarium-level.md), [its own Chromecast app](../plans/2026-09-30-aquarium-chromecast.md), [on every platform](../plans/2026-09-30-aquarium-platforms.md); [clownfish idle animation](../plans/2026-09-30-clownfish-idle-animation.md) |
-| 2026‑10‑01 | [Schooling](../plans/2026-10-01-aquarium-schooling.md), [startled by a dart](../plans/2026-10-02-school-dart-startle.md); [movement and controls for all players](../plans/2026-10-02-aquarium-movement-and-controls.md) |
-| 2026‑10‑02 | Tanks: [Blue Shrimp](../plans/2026-10-02-aquarium-levels-blue-shrimp.md) and [its varieties](../plans/2026-10-03-aquarium-blue-shrimp-varieties.md), [Betta, Jellyfish, Lionfish, Planted Tank](../plans/2026-10-02-aquarium-three-more-tanks.md), [Tiger Barbs](../plans/2026-10-02-aquarium-tiger-barbs.md), [Asian Arowana](../plans/2026-10-02-asian-arowana.md), [Gulf of Thailand Reef](../plans/2026-11-02-gulf-of-thailand-reef-tank.md) ([finished](../plans/2026-11-08-reef-tanks-finish.md)), [Sea Stars](../plans/2026-11-10-starfish-tank.md), [Discus](../plans/2026-11-22-discus-tank.md) with a [palette selector](../plans/2026-11-23-discus-palette-selector.md) |
-| 2026‑10‑02 | Realism: [flowing betta fins](../plans/2026-10-02-betta-poster-and-flowing-fins.md), [lionfish](../plans/2026-10-05-lionfish-realism.md) and [their feeding](../plans/2026-10-02-lionfish-goldfish-feeding.md), [sea anemone](../plans/2026-10-05-sea-anemone-realism.md), [sea urchin](../plans/2026-10-05-sea-urchin-realism.md), [plant clumps](../plans/2026-10-03-aquatic-plant-clumps-and-poster.md), a [rainbow goby](../plans/2026-10-06-freshwater-rainbow-goby.md), [seahorses](../plans/2026-10-16-saltwater-seahorses.md) |
 | 2026‑10‑17 | [Screensaver](../plans/2026-10-17-aquarium-screensaver.md) with [live players and tray settings](../plans/2026-10-18-aquarium-screensaver-player-and-tray-settings.md); [one Aquarium app](../plans/2026-11-21-one-aquarium-app.md) and [one APK](../plans/2026-11-22-one-aquarium-apk.md) |
+| 2026‑10‑02 | Tanks: [Blue Shrimp](../plans/2026-10-02-aquarium-levels-blue-shrimp.md) and [its varieties](../plans/2026-10-03-aquarium-blue-shrimp-varieties.md), [Betta, Jellyfish, Lionfish, Planted Tank](../plans/2026-10-02-aquarium-three-more-tanks.md), [Tiger Barbs](../plans/2026-10-02-aquarium-tiger-barbs.md), [Asian Arowana](../plans/2026-10-02-asian-arowana.md), [Gulf of Thailand Reef](../plans/2026-11-02-gulf-of-thailand-reef-tank.md) ([finished](../plans/2026-11-08-reef-tanks-finish.md)), [Sea Stars](../plans/2026-11-10-starfish-tank.md), [Discus](../plans/2026-11-22-discus-tank.md) with a [palette selector](../plans/2026-11-23-discus-palette-selector.md) |
+| 2026‑10‑01 | [Schooling](../plans/2026-10-01-aquarium-schooling.md), [startled by a dart](../plans/2026-10-02-school-dart-startle.md); [movement and controls for all players](../plans/2026-10-02-aquarium-movement-and-controls.md) |
+| 2026‑10‑02 | Realism: [flowing betta fins](../plans/2026-10-02-betta-poster-and-flowing-fins.md), [lionfish](../plans/2026-10-05-lionfish-realism.md) and [their feeding](../plans/2026-10-02-lionfish-goldfish-feeding.md), [sea anemone](../plans/2026-10-05-sea-anemone-realism.md), [sea urchin](../plans/2026-10-05-sea-urchin-realism.md), [plant clumps](../plans/2026-10-03-aquatic-plant-clumps-and-poster.md), a [rainbow goby](../plans/2026-10-06-freshwater-rainbow-goby.md), [seahorses](../plans/2026-10-16-saltwater-seahorses.md) |
 | 2026‑12‑11 | [Settings for every tank](../plans/2026-12-11-aquarium-tank-settings.md), [About and mipmapping](../plans/2026-12-15-aquarium-about.md), [a concept-art title screen for every tank](../plans/2026-12-17-aquarium-title-concept-art.md) |
 
 A3 research posters went with several tanks: [moon jellies](../plans/2026-10-02-jellyfish-biomechanics-poster.md), [swarming](../plans/2026-10-01-swarming-poster.md), [sea stars](../plans/2026-11-20-sea-stars-poster.md).
@@ -199,12 +199,12 @@ A [walkthrough of two condo units](../plans/2026-09-19-condo-639-640-level.md) w
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑05‑17 to 06-04 | Super Mario Bros. World [1-1](../plans/2026-05-30-smb-w1-1-faithful-expansion.md), [1-2](../plans/2026-06-01-smb-fireworks-rework-and-faithful-w1-2.md), [1-3](../plans/2026-06-03-build-faithful-smb-w1-3.md) and [1-4](../plans/2026-06-03-build-faithful-smb-w1-4.md): scrolling camera, `?` blocks, power-ups, enemies, fireballs, flagpole, pipes, scoring | ✅ |
+| 2026‑10‑01 | [A level menu for multi-level bundles](../plans/2026-10-01-level-menu-selector.md) | ✅ |
+| 2026‑05‑30 | A [walkable lunar south-pole site](../plans/2026-05-30-moon-surface-tier2.md) with a [lander](../plans/2026-05-31-moon-artemis-lander.md), [launch sequence](../plans/2026-06-02-moon-lander-launch-sequence.md), [vehicles](../plans/2026-06-03-moon-ground-clamping-extra-cruisers-entry-exit.md) and a [minimap](../plans/2026-05-31-position-display-hud-overlay-on-the-moon-level-tex.md) | ✅; [chunk streaming](../plans/2026-06-04-moon-overhead-map-and-chunk-texture-streaming.md) 🟡 phase 1 of 5 |
 | 2026‑05‑05 | Q\*bert: [autopilot](../plans/2026-05-05-qbert-autopilot-script-qbert-practice.md), [enemies](../plans/2026-05-11-distinct-enemy-meshes-slick-sam-ugg-wrong-way-coily.md), [difficulty scaling](../plans/2026-05-15-qbert-per-round-difficulty-scaling.md), a [16-round test](../plans/2026-05-16-qbert-16round-test.md) | ✅ |
 | 2026‑05‑01 | [Marble Madness](../plans/2026-05-01-marble-madness-faithful.md), and [Astra in cd.iff](../plans/2026-09-21-add-marble-astra-to-cd-iff.md) | ✅ |
-| 2026‑05‑30 | A [walkable lunar south-pole site](../plans/2026-05-30-moon-surface-tier2.md) with a [lander](../plans/2026-05-31-moon-artemis-lander.md), [launch sequence](../plans/2026-06-02-moon-lander-launch-sequence.md), [vehicles](../plans/2026-06-03-moon-ground-clamping-extra-cruisers-entry-exit.md) and a [minimap](../plans/2026-05-31-position-display-hud-overlay-on-the-moon-level-tex.md) | ✅; [chunk streaming](../plans/2026-06-04-moon-overhead-map-and-chunk-texture-streaming.md) 🟡 phase 1 of 5 |
-| 2026‑06‑12 | Filesystem viewers: [FSN-style browser](../plans/2026-06-12-filesys-browser-level.md), [sunburst](../plans/2026-06-13-filesystem-viz-on-a-flat-table-forth-policy-core-f.md), [treemap](../plans/2026-06-13-kdirstat-treemap-view.md), [planetarium dome](../plans/2026-06-13-planetarium-dome-view.md) | ✅ |
-| 2026‑10‑01 | [A level menu for multi-level bundles](../plans/2026-10-01-level-menu-selector.md) | ✅ |
 | 2026‑11‑13 | Snowgoons: a [one-acre backyard](../plans/2026-11-13-snowgoons-one-acre-arena.md) and a [rigged snowgoon](../plans/2026-11-14-snowgoon-character.md) | ✅ |
+| 2026‑06‑12 | Filesystem viewers: [FSN-style browser](../plans/2026-06-12-filesys-browser-level.md), [sunburst](../plans/2026-06-13-filesystem-viz-on-a-flat-table-forth-policy-core-f.md), [treemap](../plans/2026-06-13-kdirstat-treemap-view.md), [planetarium dome](../plans/2026-06-13-planetarium-dome-view.md) | ✅ |
 | 2026‑04‑22 | [Party Games platform](../plans/2026-04-22-party-games-platform-phase-1.md), later [its own repository](../plans/2026-05-22-party-games-new-repo.md); [Bomberman online](../plans/2026-10-04-bomberman-online-multiplayer.md) | see plans |
 | 2026‑04‑28 | [Joust clone](../plans/2026-04-28-joust-clone-plan.md) | see plan |
 
