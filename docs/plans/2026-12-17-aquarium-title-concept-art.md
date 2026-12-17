@@ -38,6 +38,10 @@ Anamorphic Shards, Corolla Gauge and Lantern Bridge still used engine captures a
 
 `tests/test_loading_art.py`: 44 passed. Deployed to cast1 (J‑712d3587eb97, APK `8fc6cf4bc2c5…` from `3a8a27489` with the level bundle of the 09:15 build, installed SHA‑256 the same): all three title screens were captured with their names and progress bars, each followed by its level. Not verified: the screensaver (Dream) and any other device.
 
+## Lantern Bridge About picture, 2026‑12‑17
+
+The Lantern Bridge About card was cut from the level's sky panorama. It now uses the title painting. The card was swapped in `lantern_bridge-standalone.iff` without re-running Blender (removing and re-attaching the old card reproduces the old file byte for byte), and the new bundle went into the installed APK, re-signed with the same key. Verified on cast1 (J‑8ccaf518e891, installed SHA‑256 `53754479a596…`): the About page and its full-screen artwork show the painting.
+
 ## Verification
 
 1. `tests/test_loading_art.py` and `task test-screensaver-loading-state` pass.
