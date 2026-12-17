@@ -30,7 +30,7 @@ Scanline equivalents are a time unit some plans quote; they are not real scanlin
 
 | Village, view | Engine CPU ms a frame (median p50) | Rate | Reading |
 |---|---:|---|---|
-| Yule Lads' Cove, five runs (defaults day and night, Still, Houses 24, the hour's procession) | 9.9 to 11.6 | engine 40.6 to 47.0&nbsp;fps | CPU a third of the floor; the limit is GPU or presentation |
+| Yule Lads' Cove, five runs (defaults day and night, Still, Houses 24, the hour's procession) | 9.9 to 11.6 | engine 40.6 to 47.0&nbsp;fps | CPU a third of the floor; the limit is GPU or presentation (2026‑12‑11 build; [later builds measured lower](../../investigations/2026-12-12-yule-lads-cove-checklist-audit.md)) |
 | Cloudgate Gompa, fixed view, before mipmaps | render alone about 22 to 30 | presented 19.98&nbsp;fps, every frame three refreshes | texture sampling of large tiled surfaces; mip levels moved it to 29.74 |
 | Cuckoo Village | not recorded | presented 29.97&nbsp;fps, every frame two refreshes | steady at the floor |
 

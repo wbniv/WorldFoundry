@@ -1,6 +1,6 @@
 # Yule Lads' Cove: an Icelandic cuckoo clock village
 
-**Status: built and packaged; farmstead revision in progress (2026‑12‑13).** The current level, settings and existing Cast1 evidence are documented in the [level README](../../wflevels/iceland_cuckoo_village/README.md) and [checklist audit](../investigations/2026-12-12-yule-lads-cove-checklist-audit.md). The new farmstead layout and camera checks are below; the earlier drawings and dated verification sections are historical. The scene is a whimsical Icelandic setting, not a reconstruction of one specific farm. No sound is implemented.
+**Status (2026‑12‑17): built, in the WF Clocks bundle and deployed; acceptance not complete.** Will accepted the house placement and camera journey (2026‑12‑14) and the numerals (2026‑12‑15, and again 2026‑12‑17: "numerals look fine"). Still open: the moving-camera frame rate with the current build, the sky crossfades on all target GPUs, the window shoe on a TV, and the unticked [Acceptance](#acceptance) boxes. The current state is in the [level README](../../wflevels/iceland_cuckoo_village/README.md) and [checklist audit](../investigations/2026-12-12-yule-lads-cove-checklist-audit.md); the drawings and dated verification sections below are historical. The scene is a whimsical Icelandic setting, not a reconstruction of one specific farm. No sound is implemented.
 
 **Day/night and Roman dial update:** Will accepts the sky and time-of-day appearance as the AM/PM cue; the proposed extra dial aperture is canceled. Nighttime window lights remain a desirable part of the village appearance. The Roman option now uses one I–XII ring; the 24-hour Roman descriptions below record the earlier level. The rebuilt standalone and Clocks bundle and [desktop captures](../diagnostics/yule-roman-i-xii-2026-12-14/README.md) reflect the new ring.
 
@@ -121,6 +121,14 @@ One `IcelandVillageSettings` holder using the established level-settings mechani
 | Houses | slider 0 to 24, live | 13 |
 | Seasonal events | On / Off | On; shows a shoe on the farmhouse windowsill from 11–24 December, local date |
 | Numerals | Runes / Roman / Arabic | Runes (added 2026‑12‑11; see [Numerals](#numerals)) |
+| Surf foam, Waterfall streaks, Grass, Shore puffins | On / Off each | On |
+| Sea motion, Boat motion | On / Off each | On |
+| Clockwork show | On / Off | On; off pauses the lads, gates and puffin, not the clock hands |
+| Sky | On / Off | On |
+| Sky detail | Full / Reduced | Reduced |
+| Time of day | Local / Dawn / Day / Dusk / Night | Local; previews the sky and lighting only |
+| Chimney smoke, Changing wind | On / Off each | On |
+| Wind cycle, Smoke cycle and the other Smoke sliders | radios and sliders | see [`icelandvillagesettings.oas`](../../wfsource/source/oas/icelandvillagesettings.oas) |
 | Show framerate | On / Off | On, the global sheet's default (and Mipmapping, also global) |
 
 [![Level Settings form replica with the Houses slider focused](2026-12-02-icelandic-cuckoo-village/settings.png)](2026-12-02-icelandic-cuckoo-village/settings.html)
@@ -235,6 +243,8 @@ No historic rune system numbered the hours of a clock, so the dial's runes are a
 
 ### Roman
 
+**Current (2026‑12‑14): one I–XII ring, the same all day**, with the sky and the lit windows as the AM/PM cue. The next paragraph, the Roman column of the rune table and the Roman rows and renders under [Size and legibility](#size-and-legibility) describe the earlier 24-hour labels.
+
 The labels are 24-hour Roman numerals: **XXIV, I … XI before noon and XII … XXIII after**. XXIV stands for 00, as on Italian 24-hour dials, and IV, IX, XIV and XIX are subtractive. The labels change at noon like the Arabic ones, so the dial needs **no night cue**: D7's cue was only for a 12-hour I–XII dial, where 3 and 15 would look the same. V and X are a little condensed, as on clock faces, so that XVIII still fits beside XVII at the foot of the dial.
 
 ### Size and legibility
@@ -311,7 +321,7 @@ Renders at 1080p, before (HEAD) and after, from the same frozen clocks. The clos
 5. ~~Grey-box moved the front eye to (0, −26, 9) over the cove and grew the dial to r 1.95~~ — accepted (Will, 2026‑12‑09: "1. ok"); the 13-bay layout is untouched and shortening the arc stays the fallback.
 6. ~~Cast scale~~ — accepted at my recommendation (Will, 2026‑12‑09: "2. your recommendation"): the lads and the puffin are scaled up in the final art (about 1.5× in the wide view) so the thirteen silhouettes read at 720p; the grey-box's lad height of about 25 px is the failing baseline.
 
-7. ~~Dial labels (HOWTO D6)~~ — decided 2026‑12‑10: the proposed 24-hour Arabic labels stay, one ring at a time (00–11 before noon, 12–23 after); no Roman numerals, and the dial art is unchanged. **Superseded 2026‑12‑11** (Will: "add level settings for icelandic runes vs. roman vs. arabic numbers (default runes)"): a live **Numerals** setting, Runes (default), Roman or Arabic, each with the same two rings of twelve; Roman needs no night cue, because its labels are 24-hour (XXIV, I … XXIII) and switch at noon like the Arabic ones. See [Numerals](#numerals).
+7. ~~Dial labels (HOWTO D6)~~ — decided 2026‑12‑10: the proposed 24-hour Arabic labels stay, one ring at a time (00–11 before noon, 12–23 after); no Roman numerals, and the dial art is unchanged. **Superseded 2026‑12‑11** (Will: "add level settings for icelandic runes vs. roman vs. arabic numbers (default runes)"): a live **Numerals** setting, Runes (default), Roman or Arabic, each with the same two rings of twelve; Roman needs no night cue, because its labels are 24-hour (XXIV, I … XXIII) and switch at noon like the Arabic ones. See [Numerals](#numerals). **Superseded in part 2026‑12‑14:** Roman is now one I–XII ring ([Numerals](#numerals)).
 
 ## Grey-box verification (2026‑12‑09)
 
@@ -557,6 +567,8 @@ Phase 5 (plan build step 5) followed the recipe [Adding a settings object to a l
     PASS for this level: all six pieces are present. It is not on the Clocks roster until phase 6, so the roster audit does not list it. The roster's exit code 1 comes from 16 other levels, mostly missing their phone assets, which predates this work. **Not done:** the recipe's device check (hold OK and see the form), which is phase 6.
 
 ## Cost on cast1 (2026‑12‑11)
+
+**These figures are for the 2026‑12‑11 build; do not quote them for the current level.** The [checklist audit](../investigations/2026-12-12-yule-lads-cove-checklist-audit.md) later measured 8.79–11.53 engine fps on the moving Journey (2026‑12‑12, full-detail sky) and traced the cost to the sky domes. Reduced sky detail became the default and measured 29.97 fps with the camera Still at Dusk. The moving Journey and daytime have no recorded figure with that default, and the [sky-dome draw change](2026-12-16-mesh-mattes.md) of 2026‑12‑16 was measured on Cloudgate Gompa only.
 
 **Above the 30 fps floor at every probe, below the 60 fps aim.** On chromecast‑test‑01 (Chromecast HD, 1080p59.94 output) the level runs at a median of **40.6 to 47.0 fps** in steady 5 s windows, at **9.9 to 11.6 ms of CPU a frame**. That is a third of the 33 ms floor, and under 16.7 ms too, so **the CPU does not set the frame rate**. Three of the five runs open with three to six windows locked at exactly 150 frames (30 fps) in the 15 to 30 s after launch, then settle at 200 to 269 frames, at the same CPU cost. So the limit is on the GPU or presentation side. Memory is 75 to 83 MB, and no `wf.log` has a FatalError or assert. The 10:00 procession costs no more than the rest of the hour.
 

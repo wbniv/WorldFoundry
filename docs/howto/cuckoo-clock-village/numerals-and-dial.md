@@ -66,7 +66,7 @@ Heights on screen in the held front view, Yule Lads' Cove (eye at 31.6 m from th
 |---|---|---|---|---|---|
 | Runes | 0.54 m | 7 cm | 1.25 m | 11 / 16 | read cleanly at both |
 | Arabic, seven-segment | 0.40 m | 5.6 cm | 1.42 m | 8 / 12 | reads, only just, at 720p; 0/8 and 1/7 confusable |
-| Roman I–XII (enlarged dial) | 0.58 m | 9.3 cm | 1.80 m | 11 / 17 (estimate) | [Desktop day/night captures](../../diagnostics/yule-roman-i-xii-2026-12-14/README.md); TV viewing-distance check open |
+| Roman I–XII (enlarged dial) | 0.58 m | 9.3 cm | 1.80 m | 11 / 17 (estimate) | [Desktop day/night captures](../../diagnostics/yule-roman-i-xii-2026-12-14/README.md); Read on cast1 from the sofa (Will, 2026‑12‑15) |
 | *Legacy:* Roman 24-hour | 0.31 m | 5 cm | 1.30 m | 6 / 9 | reads at 1080p; at 720p XXIV, IX and IV smudge (no longer a style) |
 
 **How these were found.** The pixel heights are `label_pixels` (a pinhole estimate from the front eye and the dial, 60° vertical), which agrees with the plan's figures to within a pixel (a test checks it). The verdicts are **from desktop-engine renders** at 720p and 1080p, enlarged with 1:1 crops, in one level; they are not a measured threshold. **Assumed guideline:** aim for at least 10 px of label height at the target resolution (cast1 runs 1080p), more for narrow multi-letter labels such as XXIV. Check in a capture; never claim TV readability from a desktop image alone.

@@ -1,6 +1,7 @@
 | Date | Change |
 |------|--------|
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f1a99dc64) | Advent stars: two tests measured wrongly, and the plan's index row |
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/2b43a7cd9) | Aquarium: a concept-art title screen for every tank, held 3 s |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c49e9393b) | Cloudgate Gompa layout 3 closed: Will accepts 27 fps at Dusk |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/70ec10025) | Mesh mattes are drawn after the solid world: Gompa at Dusk 21 -> 27 fps |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/b52bed73c) | Plan: Mesh mattes, the sky domes as the engine's background, and a working colour matte |
@@ -137,6 +138,11 @@ f1a99dc64	added	1
 f1a99dc64	deleted	0
 f1a99dc64	files	1
 f1a99dc64	body	The elevation test sampled an hour 2,628 times and star 21's sines alias at\nexactly that rate; 4,500 samples cannot. The Breathe test compared with an\nexact sine where the level rounds each step to 32 bits; it now rounds the same\nway, so its limit goes from 0.06 to 0.002. The level itself is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+2b43a7cd9	author	Will Norris
+2b43a7cd9	added	1
+2b43a7cd9	deleted	0
+2b43a7cd9	files	1
+2b43a7cd9	body	Every tank now has artwork on the loading screen: concept art, not engine\ncaptures (11 paintings from make_art.py, the reef from the poster). Tanks\nload in about 0.23 s, so the Aquarium holds the title for 3 s; any key\ndismisses it. Checked on cast1.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 c49e9393b	author	Will Norris
 c49e9393b	added	1
 c49e9393b	deleted	1
