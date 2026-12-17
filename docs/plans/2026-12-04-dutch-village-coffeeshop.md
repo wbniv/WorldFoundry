@@ -82,6 +82,8 @@ Awning, leaf sign, terrace tables and the tulip planters read clearly. The bicyc
 
 ## Leaf signs (2026‑12‑04)
 
+**Removed 2026‑12‑17.** Will: "also get rid of the hanging sign from de dampkring; that's very out-of-character". The red and yellow projecting sign, its leaf and its arm are gone; the blue oval over the door stays.
+
 Will: "i thought there was going to be a leaf sign". The first leaf was two small ellipsoids and read as a ring. It is now a cream disc with a seven‑finger leaf (seven thin triangles and a stem), on the fascia and again on a flag sign hanging from an arm off the landing‑side wall, so it reads from the bridge and the canal. Clearance check unchanged (1.22 m).
 
 <img src="2026-12-04-dutch-village-coffeeshop/journey-close-leaf.png" width="700">

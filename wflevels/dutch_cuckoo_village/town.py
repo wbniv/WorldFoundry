@@ -586,32 +586,7 @@ def coffeeshop(t):
     board(m,x0,F0-.03,1.455,w-.06,.05,.05,'leaf')
     for k in range(13):
         ellipsoid(m,(L+.08+k*(w-.16)/12,F0-.06,1.475),(.014,.014,.014),'yellow',6,3)
-    def leaf(lx,lz,R,y,disc='cream'):
-        """A seven-finger leaf (each finger a thin triangle), optionally on a disc: a leaf, not a blob."""
-        if disc:
-            m.disc_y(lx,lz,R*1.22,y+.023,disc,24)
-        for ang,length in ((90,1.0),(62,.86),(118,.86),(36,.62),(144,.62),(14,.38),(166,.38)):
-            a=math.radians(ang)
-            ux,uz=math.cos(a),math.sin(a)
-            px,pz=-uz,ux
-            base=.10*R
-            m.prism_xz([(lx+ux*.12*R+px*base,lz+uz*.12*R+pz*base),(lx+ux*.12*R-px*base,lz+uz*.12*R-pz*base),
-                        (lx+ux*R*length,lz+uz*R*length)],y,y+.02,'leaf')
-    # The projecting sign, like the real one: red, a yellow border and a yellow oval; the leaf sits on the oval where the
-    # real sign has its name (Will asked for a leaf sign, 2026-12-04). It hangs from an arm off the landing-side wall,
-    # facing the approach from the bridge and the canal.
-    ax=L
-    spar(m,(ax,fy-.06,1.80),(ax-.34,fy-.06,1.80),.025,'dark')
-    for ddx in (-.10,-.30):
-        spar(m,(ax+ddx,fy-.06,1.80),(ax+ddx,fy-.06,1.68),.008,'dark')
-    sgx,sgz=ax-.19,1.57
-    board(m,sgx,fy-.06,sgz-.11,.32,.02,.22,'red')
-    for bz in (sgz-.10,sgz+.088):
-        board(m,sgx,fy-.075,bz,.30,.01,.012,'yellow')
-    for bx in (sgx-.145,sgx+.145):
-        board(m,bx,fy-.075,sgz-.10,.012,.01,.20,'yellow')
-    ellipse_y(m,sgx,sgz,.10,.075,fy-.08,'yellow')
-    leaf(sgx,sgz,.06,fy-.11,disc=None)
+    # No projecting sign: Will, 2026-12-17, "very out-of-character". The oval over the door names the shop.
     # No terrace: De Dampkring has no tables outside (Will, 2026-12-06: "need to smoke inside"); the tables, the cup and
     # its steam are gone.
     # Menu board: a dark A-frame with chalk lines, on the pavement clear of the shopfront.

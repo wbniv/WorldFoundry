@@ -10,7 +10,7 @@ ROUTE = [
     # Low over the canal in front of the fry shop, looking in under its awning through the serving window (Will,
     # 2026-12-06: "we don't see into the fry stall"; open water in front of the front row leaves the camera a clear run).
     (2.49,-3.40,1.55,2.49,-.60,.75),
-    # Over the canal, low and close to the coffeeshop's awning, terrace and sign (plan 2026-12-04-dutch-village-coffeeshop).
+    # Over the canal, low and close to the coffeeshop's front (plan 2026-12-04-dutch-village-coffeeshop).
     (-3.30,-4.10,2.90,-4.05,-1.00,.95),
     (-5.95,-3.65,5.75,-6.55,.75,1.45),
     (-6.48,1.50,4.80,-6.80,4.65,.98),

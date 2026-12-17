@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/524641123) | Dutch village: update Vleminckx fry shop and shutters |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/205ee2d2f) | Dutch village: the fry shop moves into front-row house 5; a low canal pass looks in |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/1b0b408f0) | Dutch village: no terrace at De Dampkring; the fry stall keeps Vleminckx's hours, doors animated |
 | [2026-12-06](https://github.com/wbniv/WorldFoundry/commit/cad58185c) | Dutch village: De Dampkring's upper floors from photos; fry stall rebuilt after Vleminckx |
@@ -10,6 +11,10 @@
 | [2026-12-04](https://github.com/wbniv/WorldFoundry/commit/48cfb18d2) | Plan: coffeeshop for the Dutch village |
 
 <!--history-meta v1
+524641123	author	Will Norris
+524641123	added	44
+524641123	deleted	0
+524641123	files	1
 205ee2d2f	author	Will Norris
 205ee2d2f	added	4
 205ee2d2f	deleted	0

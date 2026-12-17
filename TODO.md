@@ -303,6 +303,7 @@
 
 ## Done
 
+- ✅ 2026-12-17 — [dampkring-sign] De Dampkring has no hanging sign any more. See [plan](docs/plans/2026-12-04-dutch-village-coffeeshop.md).
 - ✅ 2026-12-17 — [dutch-roofs] Dutch village: roofs no longer wear the fry shop's signs; all pitched roofs textured. See [plan](docs/plans/2026-11-24-dutch-cuckoo-village.md).
 - ✅ 2026-12-17 — [ios-mattes] Skies draw behind the world on the iPhone simulator; smoke loses its dark squares. See [plan](docs/plans/2026-12-16-mesh-mattes.md).
 - ✅ 2026-12-17 — [village-howto-tests] Village HOWTO modules match the shipped levels again; their 141 tests run in the local CI. See [plan](docs/plans/2026-11-14-local-ci.md).
