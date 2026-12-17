@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
@@ -45,7 +45,14 @@ for o in bpy.context.scene.objects:
                 if abs(c.x - x) < w / 2 + .6 and abs(c.y - y) < dep / 2 + .6 and c.z > z - .05:
                     door = d
         polys.append(ids); house.append(door); mids.append(c); normals.append(n); areas.append(p.area)
-tree = BVHTree.FromPolygons(verts, polys)
+# A door that stands open hides what is behind it as well as a shut one does (the built scene has them shut).
+solid_verts, solid_polys = list(verts), list(polys)
+for d in range(1, 25):
+    o, hinge = bpy.data.objects[f'Plaque{d:02}'], Vector(L.plaque_hinge(d))
+    base, turn = len(solid_verts), Matrix.Rotation(L.OPEN_REV * math.tau, 3, 'Z')
+    solid_verts += [hinge + turn @ (o.matrix_world @ v.co - hinge) for v in o.data.vertices]
+    solid_polys += [[base + i for i in p.vertices] for p in o.data.polygons]
+tree = BVHTree.FromPolygons(solid_verts, solid_polys)
 tops = {d: max(verts[i].z for k, ids in enumerate(polys) if house[k] == d for i in ids) for d in range(1, 25)}
 pts = {d: [verts[i] for k, ids in enumerate(polys) if house[k] == d for i in ids] for d in range(1, 25)}
 
@@ -96,7 +103,7 @@ def sees(eye, p, n=None):
 
 
 RANGES = {'whole': (range(-40, 41, 10), range(5, 46, 5), range(8, 21)), 'left': (range(-90, -25, 5), range(5, 66, 5), range(5, 17)),
-          'right': (range(30, 91, 5), range(5, 66, 5), range(5, 17)), 'roof': (range(-40, 41, 10), range(25, 56, 5), range(6, 16))}
+          'right': (range(30, 91, 5), range(5, 66, 5), range(5, 17)), 'roof': (range(-20, 21, 10), range(25, 56, 5), range(6, 16))}
 
 
 def best(d, view):
