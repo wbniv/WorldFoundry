@@ -10,14 +10,19 @@ import about_art  # noqa: E402
 import clock_about  # noqa: E402
 
 
-def test_lantern_bridge_card_is_the_painting_not_the_sky_backdrop():
-    assert clock_about.CARDS["lantern_bridge"][2].endswith("art/lantern_bridge.png")
+# Cards that once showed the wrong picture: a sky backdrop (Lantern Bridge), an engine capture (Anamorphic Shards).
+PAINTED = ["anamorphic_shards", "lantern_bridge"]
 
 
-def test_lantern_bridge_level_carries_that_card():
+@pytest.mark.parametrize("clock", PAINTED)
+def test_card_is_the_painting(clock):
+    assert clock_about.CARDS[clock][2].endswith(f"art/{clock}.png")
+
+
+@pytest.mark.parametrize("clock", PAINTED)
+def test_level_carries_that_card(clock):
     pytest.importorskip("PIL")
-    level = ROOT / "wflevels/lantern_bridge-standalone.iff"
-    assert clock_about.card("lantern_bridge") in level.read_bytes()
+    assert clock_about.card(clock) in (ROOT / f"wflevels/{clock}-standalone.iff").read_bytes()
 
 
 @pytest.mark.parametrize("clock", sorted(clock_about.CARDS))
