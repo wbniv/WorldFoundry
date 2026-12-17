@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/903ed112c) | Yule Lads' Cove: the new river is on the Pixel and cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/a0835a900) | Yule Lads' Cove: the river runs round the houses, not through them |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/444e95759) | Yule Lads' Cove plan and TODO: what the Pixel showed, Dawn still to see |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/37069acca) | Yule Lads' Cove: Will accepts the window shoe, Dawn and Dusk |
@@ -36,6 +37,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+903ed112c	author	Will Norris
+903ed112c	added	1
+903ed112c	deleted	1
+903ed112c	files	1
+903ed112c	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 a0835a900	author	Will Norris
 a0835a900	added	19
 a0835a900	deleted	0

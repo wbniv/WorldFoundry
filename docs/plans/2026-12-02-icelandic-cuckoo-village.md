@@ -27,9 +27,10 @@ These are generated concept art, not engine captures or construction drawings. T
 
 Will: "Yule Lads' Cove river runs thru houses". It ran through the middle of house 13 and cut a corner of house 8, both shown at the default of 13 houses. The stream's course was drawn before the houses were set back, and the placement check compared houses, doors, bank and clock, but never the water.
 
-![Before, left, and after, right: from the Journey camera above the waterfall, and the front view](2026-12-02-icelandic-cuckoo-village/river-before-after.png)
+![Seen from the Journey camera. Top, 13 houses: before and after. Bottom, all 24: the first new course, which seemed to enter the church, and the final one](2026-12-02-icelandic-cuckoo-village/river-before-after.png)
 
 - The houses stay where Will accepted them. There is no gap among them wide enough for the river, so it now runs from the plunge pool round the east side, past the church and house 8, and down to the same mouth.
+- With all 24 houses the church stands on that side. The first new course passed 0.6 m from it, and from above the river seemed to run into the church (Will: "did you check setting of max number of houses?"). It now swings wider, 2.2 m from the church at the nearest point.
 - It bends smoothly, and lies on the land as it is drawn, 13 cm above it at each step.
 - The build stops if the stream or its pool touches a house site (all 24) or the lads' bank, with 0.3 m to spare. Two tests: the old course must be refused for houses 8 and 13, and the land must not show through the water.
 
@@ -40,7 +41,7 @@ $ capture.py, new build: 12:01:20 12:01:40 12:01:55 12:02:10; 12:01:20 --still; 
 engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses, dial rings (runes), seasonal shoe   (all six)
 ```
 
-PASS on the desktop, with 13 and with 24 houses. `clocks-a0835a900.apk` (sha256 `e625589a354a45c6…`) was installed on the Pixel (J‑af7f8b55ea35) and cast1 (J‑b58e6b3568a3) on 2026‑12‑17; Will’s look is open.
+PASS on the desktop, with 13 and with 24 houses. The wider course passes the same tests and pictures (12:02:05 to 12:02:30 with 24 houses). The first course, `clocks-a0835a900.apk` (sha256 `e625589a354a45c6…`) was installed on the Pixel (J‑af7f8b55ea35) and cast1 (J‑b58e6b3568a3) on 2026‑12‑17; Will’s look is open.
 
 ### A window shoe you can see, 2026‑12‑17
 

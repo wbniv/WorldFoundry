@@ -168,7 +168,8 @@ FALL = {**P.FALL, 'y': P.FALL['y'] + VILLAGE_SETBACK}
 # The stream runs from the plunge pool round the outside of the village, east of the church (site 22) and house 8, past the
 # end of the bank to the cove. The plan's course crossed bay 13's doorstep, and the next one ran through house 13 and the
 # corner of house 8 once the houses had moved (Will, 2026-12-17); site_obstructions() now checks the water too.
-STREAM = [(20.9, 18.9), (23.3, 18.0), (25.3, 16.2), (26.0, 13.0), (25.7, 9.5), (24.9, 6.0), (23.6, 2.0), (22.6, -2.0),
+# It swings wide of the church, so the Journey camera sees grass between them and the water does not seem to enter it.
+STREAM = [(20.9, 18.9), (24.0, 18.5), (27.6, 17.2), (29.6, 14.0), (28.9, 10.0), (26.8, 6.0), (24.2, 2.0), (22.6, -2.0),
           (21.9, -6.0), (21.2, -9.0)]
 STREAM_W = 0.9
 STREAM_GAP = 0.3               # the least dry ground between the water and a house's roof edge or the bank
