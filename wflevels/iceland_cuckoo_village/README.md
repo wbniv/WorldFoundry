@@ -1,4 +1,4 @@
-# Yule Lads' Cove (grey-box)
+# Yule Lads' Cove
 
 An Icelandic cuckoo clock village (idea 13): thirteen Yule Lads in bays cut into a turf bank above a cove, a clock in
 the timber gable of the central farmhouse, and a clockwork puffin in a burrow beside the dial. At the hour all
@@ -8,7 +8,7 @@ puffin bobs the hour. Sheep-Cote Clod, Door Slammer and Candle Beggar take the q
 [village HOWTO](../../docs/howto/cuckoo-clock-village.md)
 
 **State:** Original procedural models, a procedural skydome and the `IcelandVillageSettings` holder; no sound.
-The level is in the Clocks manifest and has historical Chromecast measurements in the plan. Its About card is
+The level is in the Clocks manifest and was deployed with the 2026‑12‑17 WF Clocks release; the Chromecast measurements in the plan are from earlier builds. Its About card is
 attached to the standalone level by `about.py`; bump its `VERSION` when the level changes.
 The level id `iceland_cuckoo_village` never changes once saved Dream choices use it.
 
@@ -95,8 +95,8 @@ do not assume it exposes the desktop command line.
 The director's words `ic-still`, `ic-houses`, `ic-lights` and `ic-numerals` read them with `property@ ( actor field -- value valid )`,
 the field indices taken from the catalog tool at export (`actor-map.json` keeps them); an absent holder or field gives
 the default. No Sound until the level has audio. The phone asset is
-`android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json` (made by `build.sh`); the level reaches
-the Clocks roster in phase 6.
+`android/screensaver/src/clocks/assets/iceland-cuckoo-village-settings.json` (made by `build.sh`); the level is on
+the Clocks roster.
 
 **Recipe corrections** made while following docs/level-building.md's "Adding a settings object to a level" for the
 first time (2026‑12‑10, same commit): no apostrophes in names or strings, as well as no commas (`prep` swallowed
@@ -173,7 +173,7 @@ material so they read at night; the puffin's burrow is light so the black bird r
   wheelhouse. Solid models are single-sided; water, foam and grass use a double-sided material; windows, lamps and
   the dial use the prelit material.
 
-### Budget (desktop counts; not measured on a device)
+### Budget (desktop counts, 2026‑12‑09 dressing; device frame rates are in the [checklist audit](../../docs/investigations/2026-12-12-yule-lads-cove-checklist-audit.md))
 
 | | Yule Lads' Cove | Lantern Bridge | Cloudgate Gompa |
 |---|---|---|---|
@@ -196,13 +196,11 @@ static meshes, and simplify the basalt columns (about 1 100 triangles).
 During the dawn and dusk crossfades (05:30–06:30, 17:30–18:30), faint lines followed the translucent dome's triangle
 edges. Version 1.5.10 placed Yule's day and warm layers at scales 0.9999 and 0.9998. This removed the visible line in
 sampled PC and Cast1 views but produced severe interference on a Lenovo tablet. A 0.999/0.998 candidate also failed
-on the tablet. A new 1.5.11 candidate makes the night base translucent and places all three layers at the same scale.
-The GL renderer disables depth writes for translucent draws. Tablet and PC samples look clean; Cast1 showed a clean
-Dawn still but disconnected during cleanup, and more device checks remain. The original spacing remains the deployed
-fallback while this candidate is verified. [Comparison and device evidence](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md).
+on the tablet. Version 1.5.11 makes the night base translucent and places all three layers at the same scale (`transparent_base=True` in `generate.py`); it is in the 2026‑12‑17 release.
+The GL renderer disables depth writes for translucent draws. Tablet and PC samples looked clean; Cast1 samples showed no prominent
+seam from one fixed view. Other angles and devices are not checked. [Comparison and device evidence](../../docs/diagnostics/yule-sky-seam-2026-12-14/README.md).
 
 ## Remaining work
 
-The level has no sound, so it has no Sound control. Seasonal events, Clocks bundle integration and Chromecast
-measurements are in place; current verification gaps and device results are tracked in the
+The level has no sound, so it has no Sound control. Seasonal events and Clocks bundle integration are in place. The moving-camera frame rate needs measuring on the current build, and the window shoe needs a look on a TV; current verification gaps and device results are tracked in the
 [checklist audit](../../docs/investigations/2026-12-12-yule-lads-cove-checklist-audit.md).
