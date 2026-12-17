@@ -582,6 +582,20 @@ Phase 5 (plan build step 5) followed the recipe [Adding a settings object to a l
 
     PASS for this level: all six pieces are present. It is not on the Clocks roster until phase 6, so the roster audit does not list it. The roster's exit code 1 comes from 16 other levels, mostly missing their phone assets, which predates this work. **Not done:** the recipe's device check (hold OK and see the form), which is phase 6.
 
+## Journey frame rate on cast1 (2026‑12‑17)
+
+**39 to 40 fps with the camera moving; no 15 s stretch below 30.** Presented frames, three fresh launches of one whole Journey lap
+(225 s after a 20 s warm-up), in daylight at default settings (13 houses, reduced sky), with the grass roofs and the new smoke. App
+`clocks-3b01b519c.apk` (`76e483e8…`); cast1's saved settings were the same before and after.
+
+| Run (job) | fps | slowest 15 s | frames at 60 / 30 fps | PSS |
+|---|---:|---:|---:|---:|
+| 1 (`J‑be2cd3dd188a`) | 39.8 | 32.1 | 49.5 % / 50.4 % | 93.5 MiB |
+| 2 (`J‑e1022183748a`) | 39.4 | 30.0 | 47.9 % / 52.0 % | 93.1 MiB |
+| 3 (`J‑4340268fd888`) | 38.9 | 30.2 | 45.8 % / 54.1 % | 97.3 MiB |
+
+Not measured: night, 24 houses, and a lap across the hour's procession.
+
 ## Cost on cast1 (2026‑12‑11)
 
 **These figures are for the 2026‑12‑11 build; do not quote them for the current level.** The [checklist audit](../investigations/2026-12-12-yule-lads-cove-checklist-audit.md) later measured 8.79–11.53 engine fps on the moving Journey (2026‑12‑12, full-detail sky) and traced the cost to the sky domes. Reduced sky detail became the default and measured 29.97 fps with the camera Still at Dusk. The moving Journey and daytime have no recorded figure with that default, and the [sky-dome draw change](2026-12-16-mesh-mattes.md) of 2026‑12‑16 was measured on Cloudgate Gompa only.
