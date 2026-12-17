@@ -36,7 +36,7 @@ sequenceDiagram
 
 Anamorphic Shards, Corolla Gauge and Lantern Bridge still used engine captures as title art. `make_art.py` now paints all three at 1280 x 720, and `clocksLoadingArt` packages the paintings. Content references: the shards plan's own [illustration](2026-12-17-aquarium-title-concept-art/refs/anamorphic_shards.png), the Corolla Gauge [concept mockup](2026-11-24-corolla-gauge/concept-mockup.png) (nearly square, so repainted wide) and a Lantern Bridge capture used for layout only. All 19 clock title screens are now paintings.
 
-`tests/test_loading_art.py`: 44 passed. Not verified: no APK was built, and none of the three was seen on a device.
+`tests/test_loading_art.py`: 44 passed. Deployed to cast1 (J‑712d3587eb97, APK `8fc6cf4bc2c5…` from `3a8a27489` with the level bundle of the 09:15 build, installed SHA‑256 the same): all three title screens were captured with their names and progress bars, each followed by its level. Not verified: the screensaver (Dream) and any other device.
 
 ## Verification
 
