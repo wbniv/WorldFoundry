@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/b7b86bec8) | Yule Lads' Cove: the new shoe, Dawn and Dusk are on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bb42d412a) | Yule Lads' Cove: a window shoe you can see, and Dawn unlike Dusk |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/49ce887dc) | Yule Lads' Cove: Will accepts the grass roofs and the smoke on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/7fa275a37) | Yule Lads' Cove: Journey runs at 39 to 40 fps on cast1 |
@@ -32,6 +33,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+b7b86bec8	author	Will Norris
+b7b86bec8	added	2
+b7b86bec8	deleted	2
+b7b86bec8	files	1
+b7b86bec8	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 bb42d412a	author	Will Norris
 bb42d412a	added	31
 bb42d412a	deleted	0
