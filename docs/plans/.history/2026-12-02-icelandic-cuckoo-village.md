@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/37069acca) | Yule Lads' Cove: Will accepts the window shoe, Dawn and Dusk |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/b7b86bec8) | Yule Lads' Cove: the new shoe, Dawn and Dusk are on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bb42d412a) | Yule Lads' Cove: a window shoe you can see, and Dawn unlike Dusk |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/49ce887dc) | Yule Lads' Cove: Will accepts the grass roofs and the smoke on cast1 |
@@ -33,6 +34,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+37069acca	author	Will Norris
+37069acca	added	3
+37069acca	deleted	3
+37069acca	files	1
+37069acca	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 b7b86bec8	author	Will Norris
 b7b86bec8	added	2
 b7b86bec8	deleted	2

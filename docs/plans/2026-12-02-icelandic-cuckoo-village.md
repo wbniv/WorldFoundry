@@ -501,6 +501,10 @@ Phase 4 (plan build step 4), desktop only, in the project's containers. As befor
 
     PASS by day and night, FAIL at twilight (minor). The route is clear, the grass runs to the dome, and there is no panorama seam or black gap. During the dawn and dusk crossfades, faint light lines trace the dome's triangle edges, with one darker arc, visible at 1:1. Lantern Bridge, which uses the same shared `clock_common/sky_dome.py`, shows the same artifact more faintly when captured at 18:00 and 06:02. It is not fixed here: the builder is shared and engine changes are out of scope. An earlier dome (r 34) also showed a missing-layer patch in the corner at 06:00; enlarging it to r 37 removed that.
 
+    **On the Pixel 8 Pro, 2026‑12‑17** (`clocks-bb42d412a.apk`, `installed_sha256` `1e2f269d52f72f16…`, J‑91d5cd8e0032): at Dusk, with Sky detail at its default (Reduced), the part of the sky in the one picture taken shows no lines and no gap, at 133.1 fps; Night shows none either, at 127 to 131 fps. Dawn was not reached: the phone went to its home screen and the session ended (the app had not crashed).
+
+    <img src="2026-12-02-icelandic-cuckoo-village/pixel-dusk.png" width="700">
+
 4. **Reference model, real VM and the gates after the scale and life changes.**
 
     ```
