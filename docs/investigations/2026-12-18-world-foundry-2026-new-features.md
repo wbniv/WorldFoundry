@@ -15,7 +15,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Scripting | zForth is the level language, with standard, trig and math words; Lua, Fennel, Wren, QuickJS, JerryScript and WebAssembly were tried as compile-time options |
 | Platforms | Android phones and tablets, Chromecast with Google TV (60 fps release build), macOS and iOS through Metal, the web through Emscripten |
 | Tools | Rust rewrites of the level tools, a Blender add-on with a round trip, a licensed-asset browser, Blender in a container, apt packages, local CI |
-| Editor | `wf-edit`: a Dear ImGui editor on a CRDT, real-time co-editing, voice and video over WebRTC, and a browser version |
+| Editor | `wf-edit`: a level editor several people can work in at once, each on their own computer, seeing each other's changes as they happen; voice and video calls built in; also runs in a web browser |
 | Settings | A standard Level Settings form for every level: field types, touch, mouse, hold-to-repeat, Show framerate, Time of day, About sheets |
 | Apps | WF Clocks (19 clocks), Aquarium (12 tanks), Advent 24 Buildings, the condo walkthrough, screensavers on Google TV |
 | Content | Faithful Super Mario Bros. World 1-1 to 1-4, Q\*bert, Marble Madness, a lunar site, filesystem viewers |
@@ -25,10 +25,10 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑04‑16 | [Jolt Physics integration finished](../plans/2026-04-16-jolt-physics-finish.md); later [scripted positions synced into Jolt](../plans/2026-09-20-jolt-kinematic-position-sync.md) | ✅ |
-| 2026‑05‑19 | [Engine mutation API `wfmut::`](../plans/2026-05-19-engine-mutation-api.md): spawn, change and delete actors while running | ✅ |
-| 2026‑05‑18 | [External GL context](../plans/2026-05-18-engine-external-gl-context.md) and the [frame-step API](../plans/2026-05-18-engine-frame-step-api.md) (`StepFrame`), so an editor can host the engine | ✅ |
+| 2026‑05‑19 | [Change a level while it runs](../plans/2026-05-19-engine-mutation-api.md): add, change and remove objects without restarting | ✅ |
+| 2026‑05‑18 | [The engine can draw into another program's window](../plans/2026-05-18-engine-external-gl-context.md) and [be run one frame at a time](../plans/2026-05-18-engine-frame-step-api.md), so the editor can show the live game inside itself | ✅ |
 | 2026‑12‑06 | [Production mipmapping](../plans/2026-12-06-production-mipmapping.md) | ✅ |
-| 2026‑10‑16 | [Runtime object editing on OAS/OAD](../plans/2026-10-16-runtime-object-editing.md): any object, standard types; the [generic object editor](../plans/2026-10-06-runtime-oas-oad-object-editor.md) | ✅ |
+| 2026‑10‑16 | [Edit any object's settings while the game runs](../plans/2026-10-16-runtime-object-editing.md), from the description every object type already has; the [general object editor](../plans/2026-10-06-runtime-oas-oad-object-editor.md) | ✅ |
 | 2026‑10‑02 | [Translucency](../plans/2026-10-02-condo-translucency.md): material opacity and a compositor | 🟡 Apple and WebGL not validated |
 | 2026‑06‑03 | [Per-actor scale through the export pipeline](../plans/2026-06-03-smb-export-scale-pipeline-and-mesh-collapse.md), shared unit meshes and a [game-wide mesh directory](../plans/2026-06-03-smb-shared-mesh-dir.md) | ✅ |
 | 2026‑04‑15 | [Dead-code removal](../plans/2026-04-15-dead-code-removal.md): 64K to 36K lines in `wfsource/source` | ✅ |
@@ -49,7 +49,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑11‑01 | [Face normals for deformers](../plans/2026-11-01-deformer-face-normals.md) | ✅ |
 | 2026‑10‑06 | [Runtime colour picker](../plans/2026-10-06-runtime-colour-picker.md) | ✅ |
 | 2026‑05‑30 | [VRAM size overrides on the command line](../plans/2026-05-30-runtime-vram-cli-overrides.md) | ✅ |
-| 2026‑05‑17 | [LMalloc debug canary](../plans/2026-05-17-engine-caps-lmalloc-debug-canary.md), [`--debug-print-actors`](../plans/2026-05-17-debug-print-actors-flag-for-wf-game.md) | ✅ |
+| 2026‑05‑17 | [Memory-overrun detection in debug builds](../plans/2026-05-17-engine-caps-lmalloc-debug-canary.md), [`--debug-print-actors`](../plans/2026-05-17-debug-print-actors-flag-for-wf-game.md) | ✅ |
 | 2026‑12‑12 | [Material animation mailboxes](../plans/2026-12-12-material-animation-mailboxes.md) (animated texture coordinates) | 📝 request, waiting for a decision |
 
 ## Scripting
@@ -59,13 +59,13 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑04‑14 | [Forth as a scripting engine](../plans/2026-04-14-forth-scripting-engine.md): zForth by default, five other Forths as options | ✅ zForth is the level language |
 | 2026‑11‑21 | [Trig words](../plans/2026-11-21-forth-trig-words.md) and [exponentials, logarithms and rounding](../plans/2026-11-26-forth-math-words.md) on the hardware FPU | ✅ |
 | 2026‑05‑17 | [Standard Forth words, tiers 1 and 2](../plans/2026-05-17-add-tier-1-2-standard-forth-words-to-the-wf-zforth.md) | ✅ |
-| 2026‑04‑16 | [Script language recorded in OAS/OAD](../plans/2026-04-16-script-language-oad-field.md), not detected at run time | ✅ |
+| 2026‑04‑16 | [Each script says which language it is in](../plans/2026-04-16-script-language-oad-field.md), as a field of its object, instead of the engine guessing | ✅ |
 | 2026‑05‑03 | [Debug bridge](../plans/2026-05-03-debug-bridge-gap-features.md): mailbox writes, input injection, script hot-swap | ✅ |
 | 2026‑04‑13 to 04-16 | [Lua 5.4](../plans/2026-04-13-lua-interpreter-spike.md), [Fennel](../plans/2026-04-14-fennel-on-lua.md), [Wren](../plans/2026-04-14-wren-scripting-engine.md), [QuickJS and JerryScript](../plans/2026-04-14-pluggable-scripting-engine.md), [wasm3](../plans/2026-04-14-wasm3-scripting-engine.md) then [WAMR](../plans/2026-04-14-wamr-dev-aot-ship.md) | ✅ landed as compile-time options; new levels use zForth only; wasm3 ✗ replaced |
 | 2026‑05‑22 | [neural-forth](../plans/2026-05-22-neural-forth.md): fuzzy logic and neural networks for game AI | 🟡 core and tests shipped, in-game use deferred |
 | 2026‑05‑10 | [Lua remote step debugger](../plans/2026-05-10-lua-default-on-linux-debug.md) | ✅ |
 | 2026‑05‑30 | [PILOT](../plans/2026-05-30-pilot-for-world-foundry-in-engine-object-script-la.md) as an object-script language | see plan |
-| 2026‑05‑03 | [Script debugger over DAP](../plans/2026-05-03-script-debugger-dap.md) | 📝 deferred |
+| 2026‑05‑03 | [A step-through script debugger usable from ordinary code editors](../plans/2026-05-03-script-debugger-dap.md) | 📝 deferred |
 
 ## Platforms
 
@@ -111,7 +111,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑05‑17 | [apt.worldfoundry.org](../plans/2026-05-17-apt-worldfoundry-org-bootstrap.md): the add-on and tools as Debian packages | ✅ |
 | 2026‑04‑28 | [Licensed-asset browser](../plans/2026-04-28-blender-asset-browser-plugin.md), a [pure-Python provider](../plans/2026-04-28-wf-asset-provider-pure-python.md), the [Godot Asset Library](../plans/2026-05-28-godot-asset-library-provider.md) | ✅ |
 | 2026‑05‑01 | [Frame capture to MPEG-4 video](../plans/2026-05-01-frame-capture.md) | ✅ |
-| 2026‑05‑21 | [Test matrix across Blender versions](../plans/2026-05-21-blender-version-test-matrix.md); [OAD `kPropMap` code generation](../plans/2026-05-21-oad-kpropmap-codegen.md) | ✅ |
+| 2026‑05‑21 | [Test matrix across Blender versions](../plans/2026-05-21-blender-version-test-matrix.md); [the editor's list of object fields generated from the object descriptions](../plans/2026-05-21-oad-kpropmap-codegen.md), not kept by hand | ✅ |
 | 2026‑05‑01 | [Level recreation workflow](../plans/2026-05-02-level-recreation-workflow.md) | ✅ |
 | 2026‑12‑03 | [Incremental screensaver builds](../plans/2026-12-03-screensaver-incremental-builds.md) | ✅ |
 | 2026‑05‑12 | [Codemagic budget monitor](../plans/2026-05-12-codemagic-budget-monitor.md) | ✅ |
@@ -130,12 +130,12 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑05‑21 | [Real-time co-editing](../plans/2026-05-21-realtime-coediting.md); [shared cursors, selection rings and camera frustums](../plans/2026-05-31-shared-cursors-b2-viewport-rings-frustums.md) | ✅ |
-| 2026‑05‑18 | [Yrs CRDT binding](../plans/2026-05-18-yrs-c-abi-binding.md), a [C++ wrapper](../plans/2026-05-19-wfcrdt-cpp-raii-wrapper.md), the [CRDT-to-engine bridge](../plans/2026-05-20-crdt-engine-bridge.md), [`observe_deep`](../plans/2026-05-25-observe-deep-bridge.md) | ✅ |
-| 2026‑05‑20 | [App shell](../plans/2026-05-20-editor-app-shell.md) (Dear ImGui with the engine viewport), [property panel](../plans/2026-05-20-editor-property-panel.md) with [sections](../plans/2026-05-22-property-panel-displayname-sections.md) and [collapsible sheets](../plans/2026-05-31-collapsible-property-sheets.md) | ✅ |
+| 2026‑05‑21 | [Several people editing the same level at once](../plans/2026-05-21-realtime-coediting.md); [see what the others have selected and where each one is looking](../plans/2026-05-31-shared-cursors-b2-viewport-rings-frustums.md) | ✅ |
+| 2026‑05‑18 | The shared level document: [a library that merges everyone's edits without conflicts](../plans/2026-05-18-yrs-c-abi-binding.md), [made safe to use from the engine's code](../plans/2026-05-19-wfcrdt-cpp-raii-wrapper.md), and [every change to the document shown at once in the running level](../plans/2026-05-20-crdt-engine-bridge.md), [however deep in the level it is](../plans/2026-05-25-observe-deep-bridge.md) | ✅ |
+| 2026‑05‑20 | [The editor window](../plans/2026-05-20-editor-app-shell.md), with the live game in the middle, [property panel](../plans/2026-05-20-editor-property-panel.md) with [sections](../plans/2026-05-22-property-panel-displayname-sections.md) and [collapsible sheets](../plans/2026-05-31-collapsible-property-sheets.md) | ✅ |
 | 2026‑06‑12 | [`wf-edit` in the browser](../plans/2026-06-12-wf-edit-in-the-browser.md), with [voice and video](../plans/2026-06-13-web-editor-audio-video.md) | ✅ |
 | 2026‑05‑21 | [Save round trip](../plans/2026-05-21-editor-save-roundtrip.md), [lossless schema](../plans/2026-05-21-lossless-doc-schema.md), [add and delete actors](../plans/2026-05-22-add-actor.md), [grouped outliner](../plans/2026-05-31-outliner-prefix-grouping.md) | ✅ |
-| 2026‑05‑21 | [Voice and video calls](../plans/2026-05-21-voice-video-collab.md), [over the Internet with WebRTC](../plans/2026-05-26-internet-voice-video-webrtc.md), [TURN](../plans/2026-05-27-webrtc-phase3-turn-generic-client.md), ["share a link" tunnels](../plans/2026-05-27-webrtc-phase4-quick-tunnel-reachability.md), [named tunnels](../plans/2026-05-30-quick-tunnel-named-tunnel.md), [fast keyframe recovery](../plans/2026-06-13-rtcp-pli-keyframe-request.md) | ✅ |
+| 2026‑05‑21 | [Voice and video calls](../plans/2026-05-21-voice-video-collab.md), [over the Internet, not only at home](../plans/2026-05-26-internet-voice-video-webrtc.md), [through strict home and office networks](../plans/2026-05-27-webrtc-phase3-turn-generic-client.md), ["share a link" tunnels](../plans/2026-05-27-webrtc-phase4-quick-tunnel-reachability.md), [named tunnels](../plans/2026-05-30-quick-tunnel-named-tunnel.md), [video that recovers quickly after a glitch](../plans/2026-06-13-rtcp-pli-keyframe-request.md) | ✅ |
 | 2026‑04‑29 | [Live editor bridge](../plans/2026-04-29-live-editor-bridge.md): play in editor, scene debugger, remote device debugging | ✅ |
 | 2026‑05‑22 | [Translate and rotate gizmo](../plans/2026-05-22-viewport-gizmo.md); [native undo and redo](../plans/2026-05-22-yrs-upgrade-and-native-undo.md) | ✅ |
 | 2026‑05‑25 | [Level picker](../plans/2026-05-25-wf-edit-cdiff-level-picker.md), [binary `.iff` loading](../plans/2026-05-25-wf-edit-load-binary-iff.md), [Markdown chat](../plans/2026-05-25-wf-edit-chat-sidebar-markdown.md) and [notes](../plans/2026-05-26-wf-edit-notes-markdown.md) | ✅ |
