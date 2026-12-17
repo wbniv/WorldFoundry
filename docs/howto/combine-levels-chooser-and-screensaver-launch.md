@@ -190,7 +190,7 @@ stateDiagram-v2
 | Caller | State |
 |---|---|
 | `adb shell am start ... --es org.worldfoundry.screensaver.LEVEL <id>` | works with the build that has `ec9b872e` or later; run on cast1 through the coordinator on 2026‑11‑21 (plan Verification 5; Verification 6 only through the unit tests) |
-| Coordinator `screensaver-show` | works with `WF_CC_LEVEL` in the environment ([section 6](#6-test-it-on-a-real-chromecast-through-the-coordinator)): verified on cast1 for Clocks on 2026‑11‑22 and for the Aquarium on 2026‑12‑12. The merge into the coordinator's main is the open TODO item "Screensaver `LEVEL` extra: the remaining clocks and the coordinator merge" |
+| Coordinator `screensaver-show` | works with `LEVEL=<id>` or `WF_CC_LEVEL` in the environment ([section 6](#6-test-it-on-a-real-chromecast-through-the-coordinator)): verified on cast1 for Clocks on 2026‑11‑22 and for the Aquarium on 2026‑12‑12. The coordinator's main carries `LEVEL` (`1186421d`); remaining acceptance is tracked in the TODO items "Screensaver `LEVEL` extra" |
 | Homeboard Preview, idle timer, remote key | Homeboard's Stage 5; filed in its `TODO.md` |
 
 ## 4. Make a new pack (an app that is also the screensaver)
@@ -223,7 +223,7 @@ Single-level apps (Seahorse Grid, the Planted Tank app) are not part of this mec
 
 ## 5. Give every level settings, and a way to open them
 
-**Every 3D clock must have a settings object and the hold-A keypress that opens it** (Will, 2026‑11‑21), and every aquarium tank should; the audit exits 1 until they do. A level offers user-controlled settings when it carries a **settings object**: an empty actor of a `<Name>Settings` type whose fields are `SHOW_AS_LIVE`. Six pieces make one, and `scripts/audit-level-settings.py` checks all six for every level in both rosters.
+**Every 3D clock must have a settings object and the hold-A keypress that opens it** (Will, 2026‑11‑21), and every aquarium tank should; `audit-level-settings.py --strict` exits 1 until they do. A level offers user-controlled settings when it carries a **settings object**: an empty actor of a `<Name>Settings` type whose fields are `SHOW_AS_LIVE`. Six pieces make one, and `scripts/audit-level-settings.py` checks all six for every level in both rosters.
 
 | Piece | What it is | Model to copy |
 |---|---|---|
@@ -261,7 +261,7 @@ Adding a type touches engine registration and its small settings-holder actor. W
 
 ### The settings every level offers (Show framerate)
 
-**Every settings holder also carries the global sheet, declared once** in `wfsource/source/oas/global_settings.inc` (today **Show framerate**, a live checkbox, default **on** since 2026‑12‑04, and the hidden Maximum surface height). A holder gets it by ending its `.oas` with `@include global_settings.inc` just before `TYPEFOOTER`; it goes **last**, so none of the holder's own field ids move. A level with no settings of its own places one **`LevelSettings`** object (`levelsettings.oas`, the minimal holder: nothing but the global sheet), made the same way as the table above. The engine's side is one row per global in `wfsource/source/game/global_settings.cc` (`"Show framerate"` sets `fpscounter::enabled`), applied when a holder is edited and once when the level loads. At load a stored "1" turns the counter on and a "0" leaves it as the command line set it; the Dream host no longer passes `--no-fps` (2026‑12‑04), so on the TV a level's own setting decides, and a value the user saved for the level wins over the level's default. Every level in a pack should carry the sheet (its holder includes it, or a minimal `LevelSettings` stands in); a level without it shows no counter. A level built before the default changed still carries "0" until it is rebuilt.
+**Every settings holder also carries the global sheet, declared once** in `wfsource/source/oas/global_settings.inc` (today **Show framerate**, a live checkbox, default **on** since 2026‑12‑04, **Mipmapping**, a live checkbox, default on, and the hidden Maximum surface height). A holder gets it by ending its `.oas` with `@include global_settings.inc` just before `TYPEFOOTER`; it goes **last**, so none of the holder's own field ids move. A level with no settings of its own places one **`LevelSettings`** object (`levelsettings.oas`, the minimal holder: nothing but the global sheet), made the same way as the table above. The engine's side is one row per global in `wfsource/source/game/global_settings.cc` (`"Show framerate"` sets `fpscounter::enabled`), applied when a holder is edited and once when the level loads. At load a stored "1" turns the counter on and a "0" leaves it as the command line set it; the Dream host no longer passes `--no-fps` (2026‑12‑04), so on the TV a level's own setting decides, and a value the user saved for the level wins over the level's default. Every level in a pack should carry the sheet (its holder includes it, or a minimal `LevelSettings` stands in); a level without it shows no counter. A level built before the default changed still carries "0" until it is rebuilt.
 
 To add a global setting: one line in `global_settings.inc`, one row in `global_settings.cc`, then regenerate every holder's `.oad` and `.ht` (`oas2oad`, `wfsource/source/oas/regen-headers.sh`), the phone assets (`scripts/gen-settings-capabilities.py`) and rebuild the levels. `tests/test_global_level_settings.py` fails if a holder forgets the include, if the `.inc` and the engine table disagree, or if a compiled `.oad` lacks the field. Plan and roll-out status: [global level settings](../plans/2026-11-22-global-level-settings.md); until the levels are rebuilt, a level built earlier works unchanged and simply lacks the field.
 
@@ -285,7 +285,7 @@ A level whose row ends in `NOTHING` has no way to open settings. Then test on a 
 Devices belong to the coordinator's queue: use it, not raw `adb`. Everything here is a job; each device runs one job at a time.
 
 1. **Install.** `task chromecast:screensaver:install DEVICE=chromecast-test-01 APK=/absolute/path/screensaver-aquarium-release.apk`. Its launcher check (`verify-launch`) compares the **home-screen icon artwork**; it does not start the app, and neither does a separate `verify-launch` job.
-2. **A normal launch** (the menu): `task chromecast:check DEVICE=chromecast-test-01 APP=screensaver DURATION=20`. It runs `am start -W -n …/org.worldfoundry.screensaver.AquariumActivity`, holds for the duration, then restores the previous screen. Download the evidence with `task chromecast:evidence JOB=<id> OUT=<empty-dir>`: `screenshot.png` shows the screen, `wf.log` the app's own log (section 8).
+2. **A normal launch** (the menu): `task chromecast:check DEVICE=chromecast-test-01 APP=aquarium DURATION=20`. It runs `am start -W -n …/org.worldfoundry.screensaver.AquariumActivity`, holds for the duration, then restores the previous screen. Download the evidence with `task chromecast:evidence JOB=<id> OUT=<empty-dir>`: `screenshot.png` shows the screen, `wf.log` the app's own log (section 8).
 3. **A tank for one run** (no menu). `screensaver-show` acts on the **selected** screensaver, so select the app first, then restore the original:
    ```
    task chromecast:screensaver:select DEVICE=… COMPONENT=org.worldfoundry.game.aquarium/org.worldfoundry.screensaver.AquariumDreamService
@@ -299,7 +299,7 @@ Devices belong to the coordinator's queue: use it, not raw `adb`. Everything her
 Gotchas, each one met in practice:
 
 - `screensaver-show` on a screensaver without level support (Seahorse Grid selected) is refused with `screensaver-level-unavailable` before anything launches. That is the check working.
-- **`LEVEL=aquarium_plants` on the `task` line is dropped silently**, whatever the coordinator version: the Taskfile maps `OVERRIDES` but not `LEVEL`, so the client never sees it. Put the level in the environment as `WF_CC_LEVEL=aquarium_plants task chromecast:screensaver:show DEVICE=…` (measured on cast1, 2026‑11‑22: the `am start` line gained `--es …LEVEL aquarium_plants` only then). Before coordinator 0.1.219 the service also ignores a level without an error. Either way, look at `commands.json` (step 3) for the `LEVEL` extra.
+- **The level for `screensaver-show` is `LEVEL=aquarium_plants` on the `task` line or `WF_CC_LEVEL` in the environment**: the coordinator's Taskfile maps `LEVEL` to `WF_CC_LEVEL` since `1186421d`. An older checkout drops `LEVEL` silently (measured on cast1, 2026‑11‑22: the `am start` line gained `--es …LEVEL aquarium_plants` only through the environment), and before coordinator 0.1.219 the service also ignores a level without an error. Either way, look at `commands.json` (step 3) for the `LEVEL` extra.
 - `screensaver-select` of a component that is **not installed** used to end `plugin-error` and fence the device (a readd had to clear it). From 0.1.219 it is a clean refusal, `invalid-request` with `screensaver-component-not-installed`, health unchanged.
 - A direct screenshot (`capture PERSONAL=true`) is refused while another job holds the device; a queued `capture` job is not.
 - The coordinator tasks run from the `chromecast-coordinator` checkout; the APK path is a file path, not a hash.
@@ -342,7 +342,7 @@ Each package writes its engine log to `/sdcard/Android/data/<package>/files/wf.l
 | Line | Meaning |
 |---|---|
 | `=== wf_dream start the menu (…) of N ===` | menu mode: a normal start |
-| `level-menu: showing 11 entries ("WF Aquarium")` | the menu opened with the manifest's eleven tanks |
+| `level-menu: showing 12 entries ("WF Aquarium")` | the menu opened with the manifest's twelve tanks |
 | `=== wf_dream start level N ===` | a tank, by its index in the bundle (manifest order), for the Dream, the preview or `LEVEL` |
 | `Back in a tank: returning to the menu`, `Back on the menu: leaving the app` | Back handling |
 | `PLANTS generation=… shoots=… mode=saltwater` | the planted-tank generator ran: the Planted Urchin tank |
@@ -355,7 +355,7 @@ The coordinator knows a screensaver package through one entry in `scripts/wf_dev
 
 | Field | What it is | Aquarium | 3D Clocks | Seahorse Grid |
 |---|---|---|---|---|
-| key | the registry name | `screensaver` | `clocks-screensaver` | `seahorse-screensaver` |
+| key | the registry name | `aquarium` | `clocks` | `seahorse-screensaver` |
 | `package` | Android package | `org.worldfoundry.game.aquarium` | `org.worldfoundry.game.clocks` | `org.worldfoundry.seahorsegrid` |
 | `kind` | `screensaver` | yes | yes | yes |
 | `activity` | what a plain `launch` starts: the menu for the Aquarium | `…/org.worldfoundry.screensaver.AquariumActivity` | `…/org.worldfoundry.screensaver.ClocksActivity` | `…/…SeahorseGridActivity` |
@@ -384,7 +384,7 @@ For the Clocks package the mapping is the `clocksLoadingArt` list in `android/sc
 | `monastery_village` (Cloudgate Gompa) | `gompa-loading.png` | `docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png` | 1200×675, 1.66&nbsp;MB |
 | `iceland_cuckoo_village` (Yule Lads' Cove) | `loading/iceland_cuckoo_village.png` | `docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png`, made from `village-day.png` by `make_loading_screen.py` | 1280×720, 2.04&nbsp;MB |
 
-Minute Machine and Tide Harbour use paintings made by `make_art.py` in [the Aquarium title art plan](../plans/2026-12-17-aquarium-title-concept-art.md). Title art is concept art, not an engine capture. The other entries use existing concept art or, in some older ones, representative scene captures; their exact sources and dimensions are in the mapping and `EXPECTED_SIZE` in `tests/test_loading_art.py`. To add a level: prefer a landscape PNG near 16:9 and about 1280×720 (that size decodes to about 1.8&nbsp;MB in RGB_565), add its pair, inspect the title and progress panel over it at 1920×1080 and 1280×720 (`docs/plans/2026-12-02-icelandic-cuckoo-village/build_loading_mock.py` is a template), then record the checked size in `EXPECTED_SIZE`. That test requires every roster level to have decodable art, and `scripts/check-screensaver-apk-assets.py clocks <apk>` compares every pair byte for byte with the APK.
+Title art is concept art, not an engine capture. Minute Machine, Tide Harbour, Anamorphic Shards, Corolla Gauge and Lantern Bridge use paintings made by `make_art.py` in [the title art plan](../plans/2026-12-17-aquarium-title-concept-art.md); the other entries use each level's own concept art. Their exact sources and dimensions are in the mapping and `EXPECTED_SIZE` in `tests/test_loading_art.py`. To add a level: prefer a landscape PNG near 16:9 and about 1280×720 (that size decodes to about 1.8&nbsp;MB in RGB_565), add its pair, inspect the title and progress panel over it at 1920×1080 and 1280×720 (`docs/plans/2026-12-02-icelandic-cuckoo-village/build_loading_mock.py` is a template), then record the checked size in `EXPECTED_SIZE`. That test requires every roster level to have decodable art, and `scripts/check-screensaver-apk-assets.py clocks <apk>` compares every pair byte for byte with the APK.
 
 The progress indicator is chosen separately, per level, in `LoadingIndicator.STYLES` (`android/screensaver/src/main/java/org/worldfoundry/screensaver/LoadingIndicator.java`). Cloudgate Gompa has `PRAYER_FLAGS` and Yule Lads' Cove has `LAVA_HALO`, a lava crack with a halo at its head and no bar (variation 4.13). Every other level has the plain `BAR`. `task test-screensaver-loading-state` and `tests/test_loading_art.py` check the table.
 
