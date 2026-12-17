@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/0c3bb42b0) | Dutch village: Rain setting (On/Off, default On, live); phone settings asset and registry row |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/51e87602b) | Dutch Cuckoo Village: cast1 frame rate with the house textures |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/4aca75613) | Dutch Cuckoo Village: Codex-painted brick, plaster and roof textures on every house |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/b562df337) | Dutch Cuckoo Village: cast1 budget, nothing in the canals, hoists on every tall house |
@@ -12,6 +13,11 @@
 | [2026-11-24](https://github.com/wbniv/WorldFoundry/commit/bb5afed8d) | Plan Dutch Cuckoo Village and its animated canal town |
 
 <!--history-meta v1
+0c3bb42b0	author	Will Norris
+0c3bb42b0	added	3
+0c3bb42b0	deleted	2
+0c3bb42b0	files	1
+0c3bb42b0	body	Will 2026-12-12: "go ahead and add setting, sure". The water sub-HOWTO wants every effect with a\ncost to have a live On/Off setting so it can be measured A/B/A on cast1; the Dutch rain had none.\n\n- DutchCuckooVillageSettings gains Rain (131, checkbox, live, default 1), appended after Window\n  lights; .ht/.oad regenerated for this holder only (prep + oas2oad, no objects.* change)\n- director.py: quay-wet reads Rain with property@ (default 1). On runs the weather words exactly\n  as before; Off writes 0 to every rain mailbox (RAIN_CELLS: runoff 216, ring frames 217-224,\n  flights 230-253) and skips the flight and ring words\n- the settings asset moves from wflevels/dutch_cuckoo_village/settings-capabilities.json to\n  android/screensaver/src/clocks/assets/dutch-cuckoo-village-settings.json (build.sh --out), as\n  Tide Harbour, Anamorphic Shards and Yule Lads' Cove do; LevelSettingsRegistry gets the\n  dutch_cuckoo_village row, so the phone and the coordinator can set its fields\n- capture.py: --rain on|off and --level; perm page 2048x1024 (the level's perm page is now\n  2048x1024, so the old 1024x1024 limit stopped the engine)\n- tests: the VM test turns Rain Off mid-shower (every rain cell 0, live) and back On (the same\n  cells as before); LevelOverridesTest checks the Dutch row\n- plan, README and water.md (the gap line and open item) say so\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPPT2SLYzteykNGTrK
 51e87602b	author	Will Norris
 51e87602b	added	1
 51e87602b	deleted	0

@@ -184,14 +184,14 @@ def mill(t,name,x,y,large):
             spar(base,(*pt,1.2),(*pt,1.48),.04,'cream')
             end=(1.07*math.cos(angle+math.tau/12),1.07*math.sin(angle+math.tau/12))
             spar(base,(*pt,1.48),(*end,1.48),.04,'cream')
-        roof(base,0,0,2.50,1.33,1.32,.52,'slate')
+        roof(base,0,0,2.50,1.33,1.32,.52,'r_slate',end='dark')
         hub_z,offset,radius=2.43,-.83,1.89
     else:
         for dx in (-.36,.36):
             for dy in (-.31,.31):
                 spar(base,(dx,dy,0),(0,0,.85),.105,'oak')
         board(base,0,0,.63,.88,.72,.85,'rose')
-        roof(base,0,0,1.47,.97,.85,.36,'slate')
+        roof(base,0,0,1.47,.97,.85,.36,'r_slate',end='rose')
         pane(base,0,-.375,.93,.27,.32,'glass')
         for k in range(5):
             board(base,0,.66-k*.054,.07+k*.13,.30,.075,.035,'oak')
@@ -224,7 +224,7 @@ def person(m,x,y,z,coat='coat',height=1):
 def clock_tower(t):
     m=t.mesh('Stadhuis')
     board(m,0,.47,.12,3.6,2.54,1.98,'brick')
-    roof(m,0,.47,2.09,3.76,2.69,.88,'tile')
+    roof(m,0,.47,2.09,3.76,2.69,.88,'r_orange',end='brick')
     board(m,0,-.10,.16,2.35,1.93,5.06,'stone')
     for z,width in ((1.96,2.56),(2.48,2.68),(3.44,2.48),(4.93,2.46),(5.92,2.53)):
         board(m,0,-.10,z,width,2.03,.095,'cream')
@@ -268,7 +268,7 @@ def clock_tower(t):
             m.face([(x*math.cos(a)-y*math.sin(a),-.1+x*math.sin(a)+y*math.cos(a),z) for x,y,z in (s.vertices[i] for i in face)],c)
     corners=[(-1.22,-1.18,6.02),(1.22,-1.18,6.02),(1.22,.98,6.02),(-1.22,.98,6.02)]
     for i,p in enumerate(corners):
-        m.face([p,corners[(i+1)%4],(0,-.1,7.19)],'slate')
+        m.face([p,corners[(i+1)%4],(0,-.1,7.19)],'r_slate')
         m.column_z(p[0]*.88,p[1]*.88,5.98,6.27,.082,'cream',6)
     m.column_z(0,-.1,7.14,7.53,.028,'gold',7)
     m.prism_xz([(-.28,7.40),(.24,7.48),(-.17,7.56)],-.13,-.08,'gold')
@@ -370,7 +370,7 @@ def stalls(t):
     m=t.mesh('WeighHouse')
     x,y=MARKET
     board(m,x,y+.76,.13,2.63,1.5,2.13,'brick')
-    roof(m,x,y+.76,2.24,2.78,1.64,.94,'tile')
+    roof(m,x,y+.76,2.24,2.78,1.64,.94,'r_orange',end='brick')
     m.quad_y(x-.80,.18,x+.80,1.73,y-.009,'dark')
     for side in (-1,1):
         board(m,x+side*.94,y-.05,.15,.26,.12,1.65,'green')
@@ -843,7 +843,7 @@ def build():
         for dy in (-.57,.57):
             board(yard,5.9+dx,.04+dy,.14,.09,.09,1.18,'oak')
         spar(yard,(5.9+dx,-1.89,.04),(5.9+dx,.75,.47),.075,'wood')
-    roof(yard,5.9,.04,1.33,1.57,1.47,.54,'tile')
+    roof(yard,5.9,.04,1.33,1.57,1.47,.54,'r_orange',end='oak')
     boat(t.mesh('YardHull',(5.9,.04,.42)),1.45,.53)
     for xx,yy in ((5.7,3.31),(9.11,6.12),(4.44,-.99)):
         spar(yard,(xx,yy,.14),(xx,yy,2.24),.09,'wood')

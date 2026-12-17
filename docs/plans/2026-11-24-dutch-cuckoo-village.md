@@ -320,6 +320,18 @@ Will asked for the fixes Lantern Bridge needed on the device to be applied here 
     - `dutch-panorama-source.png`, which the build reads, had never been committed; it is now tracked with the atlas.
     - **cast1 with the textures** (2048-wide slots, 45 s runs, `J‑e055998e299d`): Journey 45.9 and 47.1 fps (44.0 before the textures); Still 44.6 and 34.3. The 34.3 run is unexplained: it fell outside the showers (minutes 0–2 of each ten), and the job records nothing else unusual. Both views stay above the 30 fps floor.
 
+### Roofs that were just lines, 2026‑12‑17
+
+Will: "roofs on some buildings in dutch village are just lines instead of roof texture". The fry shop's signs joined the
+houses' texture page on 2026‑12‑06, and the roof list was "every texture after the walls", so it took in the four signs: about half the
+houses wore a stretched menu board. The list now picks the roof textures by name. The town hall, its spire, the weigh house, the
+boat shed and both mills used an older 32‑pixel pattern that also read as lines; they now have the pantile and slate textures.
+`tests/test_dutch_house_atlas.py` checks every pitched roof. The two flat roofs (De Dampkring and Vleminckx) are unchanged.
+
+![Before and after, from the Journey at 12:01:25 and 12:01:55](2026-11-24-dutch-cuckoo-village/roofs-before-after.png)
+
+(The left pictures come from an engine older than the skies, so their sky is black.)
+
 ## Acceptance
 
 - **Can you read it from the sofa?** Capture 10:08 in daylight and repeat the front view
