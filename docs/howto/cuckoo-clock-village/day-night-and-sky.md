@@ -116,7 +116,7 @@ The setting's Dawn and Dusk are not the midpoints of the two fades, which are th
 ## Pitfalls
 
 - **Three stacked full-screen domes drawn all the time** cost Lantern Bridge 6 to 7 fps on cast1 (the Dutch director's comment); draw only the layers a moment needs. That was before Mesh mattes; since 2026‑12‑16 the engine skips the parts of the sky the world covers, and Lantern Bridge has not been measured again.
-- **Faint triangle-edge lines** can show through translucent layers during crossfades. Close spacing removed lines in sampled PC views but produced severe interference on a Lenovo tablet. Yule ships equal-sized layers with a translucent night base (2026‑12‑17 release), checked on only some GPUs and views; see the [comparison and device evidence](../diagnostics/yule-sky-seam-2026-12-14/README.md). Test each target GPU before adopting it elsewhere. Lantern Bridge retains the original spacing.
+- **Faint triangle-edge lines** can show through translucent layers during crossfades. Close spacing removed lines in sampled PC views but produced severe interference on a Lenovo tablet. Yule ships equal-sized layers with a translucent night base (2026‑12‑17 release), checked on only some GPUs and views; see the [comparison and device evidence](../../diagnostics/yule-sky-seam-2026-12-14/README.md). Test each target GPU before adopting it elsewhere. Lantern Bridge retains the original spacing.
 - **A dome too small** for the Journey: a camera outside the twilight layer sees through it. Check every route point.
 - **Unlit windows that darken at night**: give them a prelit material.
 - **A separately painted dusk that does not match** the day panorama's skyline dissolves rather than relights.

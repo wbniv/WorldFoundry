@@ -11,7 +11,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 3. **A village's load cost is its own bytes**, not its place in the roster: about the PERM chunk read once, plus converting and uploading its texture pages, plus its first frame. Measure it on cast1 ([below](#measuring-load-phases-on-cast1)).
 4. **One loading image per village**: 1280 × 720 PNG, about 2&nbsp;MB, made from concept art that matches the built scene, with the title panel over a calm part of the picture. Plain bar unless the plan asks for a styled indicator.
 5. **The indicator is honest**: one fill runs across the engine's six loading stages ([measured progress](#the-loading-screen), since 2026‑12‑14), never moves backwards, keeps its last 1 % for the first frame, and the overlay stays until the first complete frame is swapped.
-6. **No timing hold in normal builds.** The capture-only hold exists on macOS and iOS for CI captures, off by default; Android has none.
+6. **No test hold in normal builds.** The capture-only hold exists on macOS and iOS for CI captures, off by default; Android has none. The Aquarium and WF Clocks keep the title up for a 2 s minimum since 2026‑12‑17 ("How long it stays", below).
 
 ## How a launch is spent
 
