@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f2fa0c289) | Advent plans: verified on the desktop engine and on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/875033ece) | Advent 24 Buildings: both levels rebuilt, with tests and before/after pictures |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/62660b63a) | Advent stars: 30 fps on cast1 with 240 large stars, and with snow and the moving camera |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/6d502ebb2) | Advent 24 Buildings: each star twinkles on its own, five star settings, real smoke |
@@ -8,6 +9,11 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+f2fa0c289	author	Will Norris
+f2fa0c289	added	44
+f2fa0c289	deleted	2
+f2fa0c289	files	1
+f2fa0c289	body	Three launches of advent-45f1e3a97.apk hold 30 fps at the defaults and at\nNight (one Night window at 29.9). Records the tests, the copper roof in motion,\nand what is known about the second key press that twice did nothing.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 875033ece	author	Will Norris
 875033ece	added	42
 875033ece	deleted	2

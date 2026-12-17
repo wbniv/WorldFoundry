@@ -1,6 +1,6 @@
 # Advent 24 Buildings: stars and moon
 
-**Status:** built and measured on cast1, 2026‑12‑17 (30 fps at the defaults and at Night, three launches); the stars twinkle [as real ones do](#natural-twinkle-20261217) since then. Open: Will’s look on the TV. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
+**Status:** built and measured on cast1, 2026‑12‑17 (30 fps at the defaults and at Night, three launches); the stars twinkle [as real ones do](#natural-twinkle-20261217) since then. Will, 2026‑12‑17: "stars ok". Open: his look at the smoke and the moon. Will chose a sky that changes colour with the time of day, with stars and a moon at night. This is the day/night cue for Advent's Follow the clock mode.
 
 **State, 2026‑12‑16: built, checked on the desktop and measured on cast1 (30 fps in every setup); Will’s look on the TV is open.** The stars, the moon and the halo were re-placed so that the wide shot and the moving camera see them, the phase is proven against the US Naval Observatory for 2026 to 2050, the level is at 35 882 triangles (it was 40 158), and both normal levels are rebuilt. Each star is its own actor since then, with five settings, and the chimney smoke was rebuilt ([stars](#one-actor-for-each-star-and-five-star-settings-2026-12-16), [smoke](#chimney-smoke-2026-12-16)). Not done: Will's own look at it on a TV. Results are under [Verification](#verification); what changed and why is under [Placement and legibility](#placement-and-legibility-2026-12-16).
 
@@ -261,7 +261,9 @@ The level has 35 882 triangles (it had 35 114; the cap is 38 000).
 
    **PASS**
 
-**Not verified:** the new twinkle on a TV by eye; Breathe and Sparkle at their new shared strength of 100% by eye.
+**Will’s verdict, 2026‑12‑17:** "stars ok". Natural stays the default, at 100% strength and 3 s.
+
+**Not verified:** Breathe and Sparkle at their new shared strength of 100% by eye.
 
 ## Lunar-phase math
 
