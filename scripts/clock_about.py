@@ -16,7 +16,7 @@ CARDS = {
     "moon_lantern": ("Moon Lantern", "1.1.0", "docs/plans/2026-11-24-moon-lantern/concept-mockup.png"),
     "metronome_forest": ("Metronome Forest", "1.1.0", "docs/plans/2026-11-24-metronome-forest/concept-mockup.png"),
     "lighthouse": ("Lighthouse", "1.1.0", "docs/plans/2026-11-24-lighthouse/concept-mockup.png"),
-    "anamorphic_shards": ("Anamorphic Shards", "1.1.0", "docs/plans/2026-11-23-anamorphic-shards-clock/pc-bars-aligned.png"),
+    "anamorphic_shards": ("Anamorphic Shards", "1.1.0", "docs/plans/2026-12-17-aquarium-title-concept-art/art/anamorphic_shards.png"),
     "hour_tree": ("Hour Tree", "1.1.0", "docs/plans/2026-11-23-hour-tree/concept-mockup.png"),
     "corolla_gauge": ("The Corolla Gauge", "1.1.0", "docs/plans/2026-11-24-corolla-gauge/concept-mockup.png"),
     "dutch_cuckoo_village": ("Dutch Cuckoo Village", "1.1.0", "docs/plans/2026-11-24-dutch-cuckoo-village/whole-village.png"),
