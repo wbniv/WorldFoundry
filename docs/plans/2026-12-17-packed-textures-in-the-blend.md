@@ -65,12 +65,7 @@ flowchart TD
 
 No mockup: the only visible change is the text of the export message.
 
-## Out of scope
-
-Nothing is deferred. Two things stay as they are, by design:
-
-- The object schemas (`.oad`) are part of the World Foundry tools, not of a level, so they stay outside the `.blend`.
-- Packing pictures stays the author's choice (Blender: File → External Data → Pack Resources). Levels with loose files work as before.
+Two things stay as they are. The object schemas (`.oad`) are part of the World Foundry tools, not of a level, so they stay outside the `.blend`. And packing is the author's choice: levels with loose files work as before.
 
 ## Verification
 
