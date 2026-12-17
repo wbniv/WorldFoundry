@@ -20,7 +20,7 @@ The supporting infrastructure is already in place: `CUBE_STATE_BASE` (mb 200–2
 
 ## Critical file
 
-[`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py) — DIRECTOR_SCRIPT landing handler (~line 2578)
+[`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py) — DIRECTOR_SCRIPT landing handler (~line 2578)
 
 ## Change — landing handler
 

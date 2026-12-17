@@ -1,6 +1,6 @@
 # Plan: moon lander launch sequence (Starship HLS ascent)
 
-**Status:** In progress
+**Status (2026-12-17):** implemented 2026-06-02 in `07100eabd`, with fixes through 2026-06-04 (`a5f2d156a`).
 **Date:** 2026-06-02
 **Estimate:** ~2 h
 

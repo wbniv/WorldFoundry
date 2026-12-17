@@ -1,7 +1,7 @@
 # Plan: SMB W1-1 Faithful Expansion (224 tiles)
 
 **Date:** 2026-05-30  
-**Status:** Not started
+**Status (2026-12-17):** implemented 2026-05-31 in `ef28b75cc` (49 → 224 tiles).
 
 ## Context
 

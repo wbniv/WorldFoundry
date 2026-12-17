@@ -1,6 +1,6 @@
 # Plan: "Run in Engine" Blender operator
 
-**Status:** OPEN — design documented; the export+build+launch Blender operator is not wired.
+**Status (2026-12-17):** built 2026-04-29 in `11adacef0`: `wf.run_level` ("Run in Engine") in `wftools/wf_blender/operators.py` exports, builds and launches.
 
 ## Goal
 

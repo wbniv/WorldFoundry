@@ -1,6 +1,6 @@
 # Anamorphic Shards — 3D clock
 
-**Status: implementation and standalone verification in progress.** Add this clock to the shared 3D Clocks pack after its PC and Chromecast checks. On 2026‑11‑23 Will approved the normal new-level settings holder and object-registry changes; other engine changes still require explicit permission.
+**Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; this plan records no device result.** Add this clock to the shared 3D Clocks pack after its PC and Chromecast checks. On 2026‑11‑23 Will approved the normal new-level settings holder and object-registry changes; other engine changes still require explicit permission.
 
 ## Experience
 

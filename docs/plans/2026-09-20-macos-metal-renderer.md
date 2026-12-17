@@ -1,7 +1,7 @@
 # Plan: macOS Metal renderer — finish the shared Metal path, with macOS as the bench
 
 **Date:** 2026‑09‑20
-**Status:** Plan only — nothing implemented. Written for review; several decisions below are the user's call.
+**Status (2026‑12‑17):** phases 0–3 done 2026‑09‑20/21 and the phase 4 proxy gate passed 2026‑09‑21, per TODO.md, where the rest stays open.
 **TODO entry:** `TODO.md:9` — *"macOS Metal renderer"* (Open → Platform / Display).
 **Companion investigation:** [2026-05-26-macos-port-estimate.md](../investigations/2026-05-26-macos-port-estimate.md) — **its central premise is now false**; see §2.
 **Prior plan:** [2026-05-26-macos-port-runtime-bringup.md](2026-05-26-macos-port-runtime-bringup.md) — the headless half, landed; this is its deferred "gfx half".

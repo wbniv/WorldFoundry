@@ -27,5 +27,5 @@ scripts/in-linux-container.sh bash -c 'xvfb-run -a -s "-screen 0 1280x720x24" py
 ```
 
 The engine must know the `LanternBridgeSettings` type (`scripts/build-wf-game-container.sh`). Hold OK for one
-second for the settings: Camera motion (Journey or Still) and Window and lantern lights. `LANTERN_NO_SETTINGS=1`
+second for the settings: Camera motion (Journey or Still), Window and lantern lights, Time of day, Show framerate, Mipmapping and the About sheet. `LANTERN_NO_SETTINGS=1`
 builds a probe without the holder, for an engine that predates the type; the director then uses the defaults.

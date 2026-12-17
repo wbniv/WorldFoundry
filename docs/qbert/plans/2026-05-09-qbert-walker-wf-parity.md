@@ -8,13 +8,13 @@
 
 ## Context
 
-Phases A–D of the parent plan produced ROM-grounded MAME captures of cube colors for all 16 Q✱bert rounds (15/16 in `qbert_walker.lua`, L4R1 via standalone `qbert_l4r1_walker.lua`). The MAME-side walker protocol is now fully specified: at each round entry, snap state-0 at apex, force a DR hop, force UL back to apex, snap state-1, advance round, repeat. Sample points `(120,56)` apex / `(137,80)` cube(1,1) / `(40,55)` HUD-target give a 3-pixel signature that distinguishes 1-step from 2-step rounds (see [scripts/research/mame/sample_cube_colors.py](../../scripts/research/mame/sample_cube_colors.py)).
+Phases A–D of the parent plan produced ROM-grounded MAME captures of cube colors for all 16 Q✱bert rounds (15/16 in `qbert_walker.lua`, L4R1 via standalone `qbert_l4r1_walker.lua`). The MAME-side walker protocol is now fully specified: at each round entry, snap state-0 at apex, force a DR hop, force UL back to apex, snap state-1, advance round, repeat. Sample points `(120,56)` apex / `(137,80)` cube(1,1) / `(40,55)` HUD-target give a 3-pixel signature that distinguishes 1-step from 2-step rounds (see [scripts/research/mame/sample_cube_colors.py](../../../scripts/research/mame/sample_cube_colors.py)).
 
 Phase E mirrors the same protocol in WF so the two engines emit comparable image pairs. WF already has the pieces: an autopilot Forth director (`mb[430] AUTOPILOT_ON`), no Demo AI to fight, no HUD-update lag — the protocol is "trivial" on the WF side per the parent plan. What's missing: a way for the engine to dump a PNG at the moment the director reaches each capture point, plus host-side glue to drive the run and diff against MAME.
 
 ## Decisions
 
-- **mb[432] CAPTURE_TRIGGER** — mb[431] is already AUTOPILOT_STEP ([blender_create_qbert.py:73](../../wflevels/qbert_practice/blender_create_qbert.py)).
+- **mb[432] CAPTURE_TRIGGER** — mb[431] is already AUTOPILOT_STEP ([blender_create_qbert.py:73](../../../wflevels/qbert_practice/blender_create_qbert.py)).
 - **PNG via vendored stb_image_write.h** — single public-domain header, ~1k LOC; no system dep.
 - **Auto-derive sample points** from cube world positions projected via the WF camera; no hardcoded pixel coords.
 - **Host scripts in `scripts/research/wf/`** — mirrors `scripts/research/mame/`; these are research/regression tools, not unit tests.
@@ -34,7 +34,7 @@ Phase E mirrors the same protocol in WF so the two engines emit comparable image
 
 ### 2. Director script: emit `mb[432] CAPTURE_TRIGGER`
 
-In [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) (DIRECTOR_SCRIPT at :616, autopilot block at :408–411, round-clear state machine at :731–750):
+In [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) (DIRECTOR_SCRIPT at :616, autopilot block at :408–411, round-clear state machine at :731–750):
 
 - Add **mb[432] CAPTURE_TRIGGER** to the mailbox-constant comment block at :72–76.
 - Per round, woven into existing autopilot:
@@ -48,7 +48,7 @@ In [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practi
 
 ### 3. Host harness: `scripts/research/wf/qbert_wf_walker.py`
 
-Pure-stdlib socket client (model on [tests/debug_bridge_client.py](../../tests/debug_bridge_client.py)):
+Pure-stdlib socket client (model on [tests/debug_bridge_client.py](../../../tests/debug_bridge_client.py)):
 
 1. Connect to `localhost:7777`. Read engine hello.
 2. `watch` for `mb[432]` (CAPTURE_TRIGGER) and `mb[425]` (ROUND_NUMBER).

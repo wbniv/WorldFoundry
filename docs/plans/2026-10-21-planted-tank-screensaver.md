@@ -1,6 +1,6 @@
 # Planted Tank screensaver
 
-Date: 2026‑10‑21. Status (2026‑10‑22): **Phases 0–4b implemented; offline checks pass; coordinator deployed; Phase 5 awaits device availability.** Decisions made with Will on 2026‑10‑21: a generic launch-override seam (approved), `hold` as a parameter, and **plants only: no urchin, no goby, no seahorses.**
+Date: 2026‑10‑21. Status (2026‑12‑17): **Phase 5 passed 2026‑11‑13 per TODO.md (1× timing, 50-reload soak, icons); Will dropped the PSS-spread gate.** Decisions made with Will on 2026‑10‑21: a generic launch-override seam (approved), `hold` as a parameter, and **plants only: no urchin, no goby, no seahorses.**
 
 ## Context
 

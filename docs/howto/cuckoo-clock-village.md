@@ -1,6 +1,6 @@
 # How to build a cuckoo clock village
 
-**Draft, 2026‑12‑01, for Will’s review.** A cuckoo clock village is a model village around a clock, where a troupe parades on the interval and an animal calls the count. Two exist: [German](../plans/2026-11-21-cuckoo-village.md) and [Dutch](../plans/2026-11-24-dutch-cuckoo-village.md).
+**Draft, 2026‑12‑01, for Will’s review.** A cuckoo clock village is a model village around a clock, where a troupe parades on the interval and an animal calls the count. Five are in WF Clocks: [German](../plans/2026-11-21-cuckoo-village.md), [Dutch](../plans/2026-11-24-dutch-cuckoo-village.md), [Cloudgate Gompa](../plans/2026-12-02-himalayan-monastery-cuckoo-village.md), [Lantern Bridge](../plans/2026-12-02-chinese-water-town-cuckoo-village.md) and [Yule Lads' Cove](../plans/2026-12-02-icelandic-cuckoo-village.md).
 
 **Standards** are required; a plan that departs from one says so and why. **Guidelines** are defaults to change freely. Rows marked **new** are proposals that neither existing village established.
 
@@ -133,6 +133,8 @@ Smoke, steam, cloud seas, snow and translucent sheets follow [Smoke, steam, clou
 | Window lights | On / Off | On | Standard |
 | Camera motion | Journey / Still | Journey | Standard |
 | Show framerate | On / Off | On | Standard: the global sheet |
+| Mipmapping | On / Off | On | Standard: the global sheet |
+| Time of day | Local / Dawn / Day / Dusk / Night | Local | Standard for clocks since 2026‑12‑15 ([Day, night and the sky](cuckoo-clock-village/day-night-and-sky.md#settings)) |
 | Houses | slider, 0 to the number of sites designed (no fixed cap) | about half | Standard for every village (Will, 2026‑12‑03) |
 | About | read-only sheet: Name, Version, Artwork | n/a | Standard for every new village (Will, 2026‑12‑12); see below |
 | Seasonal events | On / Off | On | Standard for a village of a real place (Will, 2026‑12‑09) |
@@ -267,7 +269,7 @@ flowchart LR
 1. **Level.** `wflevels/<id>/build.sh` produces `wflevels/<id>-standalone.iff`. The id is the file name without `-standalone.iff`, and saved Dream choices use it, so never rename it.
 2. **Settings.** Add the `<Name>Settings` holder, ending in `@include global_settings.inc`, and its capabilities asset: follow the [recipe in the level guide](../level-building.md#adding-a-settings-object-to-a-level) (the [six pieces](combine-levels-chooser-and-screensaver-launch.md#5-give-every-level-settings-and-a-way-to-open-them) are its checklist), then run `python3 scripts/audit-level-settings.py --roster clocks`.
 3. **Roster.** Append one line to [clocks-menu.manifest](../../wflevels/clocks-menu.manifest): `level <id>-standalone.iff | <menu name> | <Dream label>`. Append at the **end**: the position is the level’s index.
-4. **Fit the video memory.** The package’s [wf_args.txt](../../android/screensaver/src/clocks/assets/wf_args.txt) gives 2048 × 1024 slots, with a 1024 × 1024 permanent slot by default. A village whose textures exceed that needs the file changed and every clock rechecked. Check the standalone’s `ROOM` allocation too.
+4. **Fit the video memory.** The package’s [wf_args.txt](../../android/screensaver/src/clocks/assets/wf_args.txt) gives 2048 × 1024 room slots; the permanent page's default limit is 8192 × 8192 (a ceiling in the Dream host, `dream_host.cc`, not an allocation). A village whose textures exceed that needs the file changed and every clock rechecked. Check the standalone’s `ROOM` allocation too.
 5. **Bundle.** `task clocks-bundle` packs the committed standalones into the local generated `wflevels/clocks-cd.iff`. After changing a level's inputs, rebuild its standalone first with `bash scripts/clocks-levels.sh update <id>` (or `task clocks-regenerate` for all). Both set `WF_ROTATION_TIMER=1`; a plain `wflevels/<id>/build.sh` builds a level without the Dream’s rotation timer, and step 7 then refuses the APK (it happened to Cloudgate Gompa’s About rebuild, `52e3ee0b5`, and to four villages in `3e70d2b52`; `tests/test_rotation_timer.py` checks the clocks and bundle). Commit the changed standalone and source inputs; the bundle is ignored and rebuilt locally.
 6. **APK.** In a clean worktree, `ANDROID_HOME=/home/will/android-sdk-local task build-clocks-apk`; copy `android/local.properties` into it first. It builds `android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk` for both Chromecast and phone ABIs. **After any engine change, run this build before pushing:** Android’s C++ library differs from Linux’s, and `3e70d2b52` compiled on Linux but not here. It builds the engine from the working tree: if another session has uncommitted engine or schema changes, build from a clean worktree of `HEAD`.
 7. **Check the bytes.** Confirm the APK’s `assets/cd.iff` is the bundle you just packed, and that it is *stored*: `python3 scripts/check-screensaver-apk-assets.py clocks <apk>` checks both. A successful build can still carry an old bundle, and a deflated one makes a late village load in seconds ([load time](#load-time-and-the-pack)).

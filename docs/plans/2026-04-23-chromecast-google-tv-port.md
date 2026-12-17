@@ -1,7 +1,7 @@
 # Plan: Chromecast / Google TV port
 
 **Date:** 2026-04-23
-**Status:** Not started
+**Status (2026-12-17):** reached under later plans: snowgoons runs on a Chromecast HD with the remote working, 2026-10-01 ([OK button plan](2026-10-01-chromecast-ok-button.md)).
 **Goal:** Run World Foundry (snowgoons) on a Chromecast with Google TV device — launch
 from the TV leanback launcher, take gamepad input, render correctly at TV resolution.
 

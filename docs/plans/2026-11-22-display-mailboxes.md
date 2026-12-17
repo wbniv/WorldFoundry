@@ -1,6 +1,6 @@
 # Display system mailboxes: the screen's shape, for level scripts
 
-**Status:** proposal for review, 2026‑11‑22. Nothing is implemented. Will's direction (2026‑11‑22): "you can't hardcode the position, it has to be calculated at runtime", "just exposing settings via system mailboxes", written "only initially and if display size changes".
+**Status (2026‑12‑17):** built 2026‑11‑22 (`ec7782262`, verification recorded in `a7097f770`); TODO.md keeps it under verify. Proposed 2026‑11‑22. Will's direction (2026‑11‑22): "you can't hardcode the position, it has to be calculated at runtime", "just exposing settings via system mailboxes", written "only initially and if display size changes".
 
 ## Context
 

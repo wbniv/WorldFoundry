@@ -5,7 +5,7 @@
 
 ## Context
 
-The TODO entry under **QBERT ARCADE FIDELITY / Visual polish** ([TODO.md](../../TODO.md)) calls out:
+The TODO entry under **QBERT ARCADE FIDELITY / Visual polish** ([TODO.md](../../../TODO.md)) calls out:
 
 > Distinct enemy meshes — Slick/Sam currently use a hat-on-body flipper proxy; Ugg/Wrong-Way use a climber blob; Coily is stacked spheres. Replace with arcade-recognizable 3D characters.
 
@@ -47,7 +47,7 @@ References:
 
 | File | Change |
 |------|--------|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | Replace `_flipper_build_mesh()` (lines 1291–1331), the climber `_climber_build_mesh()` (~lines 1401–1481), and the Coily egg + snake builders (~lines 1673–1793). Mailboxes, scripts, schema wiring, rotation composition (Ugg/WW pitch+yaw) all stay; **only the geometry changes**. |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | Replace `_flipper_build_mesh()` (lines 1291–1331), the climber `_climber_build_mesh()` (~lines 1401–1481), and the Coily egg + snake builders (~lines 1673–1793). Mailboxes, scripts, schema wiring, rotation composition (Ugg/WW pitch+yaw) all stay; **only the geometry changes**. |
 | `docs/plans/screenshots/` | Add MAME / web reference screenshots for each enemy (silhouette + palette) before/during implementation. |
 
 **No changes** to: `enemy.oad`, `redball_script` Forth source, mailbox layouts, the `_build_*_actor` wiring (only the mesh-building helper signatures change). Slick/Sam keep `wf_Mesh Name = 'slick_mesh.iff'` / `'sam_mesh.iff'`, etc.
@@ -77,8 +77,8 @@ After the 2026-05-11 face-count doubling pass, each humanoid enemy lands at ~234
 From `_build_qbert_player_mesh` ([2026-05-10-qbert-player-mesh.md](2026-05-10-qbert-player-mesh.md) §"Mesh construction"):
 
 1. Single mesh object per enemy, primitives joined with `bpy.ops.object.join()`.
-2. Multiple material slots; per-face `material_index` for colour partitioning. The existing flipper builder ([blender_create_qbert.py:1336–1358](../../wflevels/qbert_practice/blender_create_qbert.py)) already shows the multi-material idiom.
-3. Materials use `Principled BSDF` `Base Color`; the exporter `_write_mesh_iff` ([wftools/wf_blender/export_level.py:422–537](../../wftools/wf_blender/export_level.py)) reads them.
+2. Multiple material slots; per-face `material_index` for colour partitioning. The existing flipper builder ([blender_create_qbert.py:1336–1358](../../../wflevels/qbert_practice/blender_create_qbert.py)) already shows the multi-material idiom.
+3. Materials use `Principled BSDF` `Base Color`; the exporter `_write_mesh_iff` ([wftools/wf_blender/export_level.py:422–537](../../../wftools/wf_blender/export_level.py)) reads them.
 4. Vert budget: cubes / red ball / green ball are all 42 verts; player is 206. **Original per-enemy target was "stay under ~150 verts"**, but after the face-doubling pass (`cb42484`) and arcade-faithful detail additions (hair / snout / antennae / coil / tongue) the humanoid enemies settled at 252–286 verts — see [Mesh budgets](#mesh-budgets--actual-vertface-counts) table above. Still well under the 28-cube static pyramid's contribution to the level pool.
 5. Reuse `_REDBALL_VERTS` / `_REDBALL_FACES` (~42 verts, 80 faces) as a stock icosphere primitive for "body ball" components — already imported above the flipper builder.
 
@@ -100,7 +100,7 @@ Each phase is self-contained: one mesh builder swap, one rebuild, one capture fo
 
 Goal: cube-flipper humanoid silhouette.
 
-1. Replace the shared-mesh `_flipper_build_mesh()` + `_build_flipper_actor()` pair with a single per-actor `_build_flipper_actor(name, mesh_name, hat_rgb, location)` that uses `bpy.ops.mesh.primitive_*` + `bpy.ops.object.join()` (matches the player-mesh pattern at [`_build_qbert_player_mesh`](../../wflevels/qbert_practice/blender_create_qbert.py)).
+1. Replace the shared-mesh `_flipper_build_mesh()` + `_build_flipper_actor()` pair with a single per-actor `_build_flipper_actor(name, mesh_name, hat_rgb, location)` that uses `bpy.ops.mesh.primitive_*` + `bpy.ops.object.join()` (matches the player-mesh pattern at [`_build_qbert_player_mesh`](../../../wflevels/qbert_practice/blender_create_qbert.py)).
 2. Components:
    - Body: icosphere subdiv 2, scale 0.45, Z-squash 0.75. **Green**.
    - **Hair:** cluster of 7 orange cones on top of the body — one tall centre spike (radius1=0.12, depth=0.30) plus 6 shorter cones (radius1=0.07, depth=0.22) in a ring around it, each tilted ~20° outward so they fan out like punk-rock hair. Initial commit (`bf3f61f`) replaced an earlier flat 16-sided cylinder which read as a saucer-hat — the arcade sprite has orange spiky **hair**, not a hat.

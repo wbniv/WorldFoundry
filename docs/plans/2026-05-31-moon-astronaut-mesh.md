@@ -1,6 +1,6 @@
 # Plan: build a primitive astronaut for the moon-Site-01 player
 
-**Status:** Not started
+**Status (2026-12-17):** implemented 2026-05-31 in `5051f755f`.
 **Date:** 2026-05-31
 **Estimate:** 30–45 min
 **Move-to:** `docs/plans/2026-05-31-moon-astronaut-mesh.md` once plan mode exits.

@@ -17,7 +17,7 @@ documents per-round cube colors captured from MAME for all 16 rounds. **15 of
 2-hop snap window. Multiple attempts on 2026-05-08 failed:
 
 - **DIP runtime toggle** does not propagate — DIP switches are sampled at
-  boot/reset only, not at runtime, so [`qbert_capture_v2.lua`](../../scripts/research/mame/qbert_capture_v2.lua)'s
+  boot/reset only, not at runtime, so [`qbert_capture_v2.lua`](../../../scripts/research/mame/qbert_capture_v2.lua)'s
   cheat-toggle approach silently fails.
 - **`qbert_bot.lua` Warnsdorff** (no cheat, RAM unlim-lives at `0x0D00`) never
   actually round-clears in ROM — bot's `cubes_done >= 28` heuristic uses
@@ -60,12 +60,12 @@ two engines produce comparable image pairs.
 ### Phase A — find Q✱bert's real position byte(s) (1–2 hours)
 
 The qbert ROM almost certainly has a single byte (or pair) holding Q✱bert's
-current `(row, col)` or cube index. [`qbert_bot.lua`](../../scripts/research/mame/qbert_bot.lua)
+current `(row, col)` or cube index. [`qbert_bot.lua`](../../../scripts/research/mame/qbert_bot.lua)
 notes "0x0081 increments with hops" — that's a *hop counter*, not position.
 We need true position.
 
 Strategy: extend the existing
-[`qbert_full_diff.lua`](../../scripts/research/mame/qbert_full_diff.lua)
+[`qbert_full_diff.lua`](../../../scripts/research/mame/qbert_full_diff.lua)
 diff-scan tool to capture RAM snapshots at known Q✱bert positions:
 
 1. Boot, drive to `(0,0)` apex, snapshot RAM. Tag = `apex`.
@@ -82,7 +82,7 @@ addresses, valid range, and encoding (likely `(row << 4) | col` or cube index
 
 ### Phase B — round-clear detection via palette tap (30 min)
 
-Current [`qbert_bot.lua`](../../scripts/research/mame/qbert_bot.lua) installs
+Current [`qbert_bot.lua`](../../../scripts/research/mame/qbert_bot.lua) installs
 a write-tap on `0x5000–0x501F` that increments `pal_writes` per palette write
 (line 196–200). At round-clear, the ROM rewrites the palette for the new
 round's colors → `pal_writes` jumps by ~32 (16 pens × 2 bytes).
@@ -106,7 +106,7 @@ Build on `qbert_bot.lua`'s Warnsdorff core but add:
 - **Death tolerance**: when ROM position resets to apex unexpectedly +
   `pal_writes` did *not* delta, that's a death. Reset bot state, continue.
 - **Walker snap injection** (already drafted in
-  [`qbert_bot.lua`](../../scripts/research/mame/qbert_bot.lua) lines 161–186,
+  [`qbert_bot.lua`](../../../scripts/research/mame/qbert_bot.lua) lines 161–186,
   368–399): PRE → AFTER_DR → AFTER_UL state machine. Keep as-is; it just
   needs the round-clear signal to reset properly.
 
@@ -141,7 +141,7 @@ Now well-scoped — the MAME-side walker protocol is fully defined:
 **WF-side implementation:**
 
 1. WF autopilot already exists (`mb[430]` in
-   [`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py)
+   [`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py)
    `DIRECTOR_SCRIPT`). It currently runs a 32-hop coverage path.
 2. Add `mb[431] CAPTURE_TRIGGER` mailbox: director writes `1` at apex
    pre-hop (= state0 snap point), `2` at apex post-DR-UL-dance (= state1
@@ -214,7 +214,7 @@ End-to-end pass:
 
 - Address: `0x0D64`. Apex value `0xB8`. Each cube has a unique value
   (verified across (0,0), (1,1), (2,1), (3,2), (1,0)).
-- Tool: [`scripts/research/mame/qbert_position_hunt.lua`](../../scripts/research/mame/qbert_position_hunt.lua).
+- Tool: [`scripts/research/mame/qbert_position_hunt.lua`](../../../scripts/research/mame/qbert_position_hunt.lua).
   Drives Q✱bert through a known position sequence with revisits, finds
   bytes that are stable per-position and distinct between positions.
 - Note: byte appears to be a sprite-Y or cube-pixel-Y coordinate, not a
@@ -367,11 +367,11 @@ trivially.
 
 #### How it closed
 
-The breakthrough was [`qbert_round_byte_hunt.lua`](../../scripts/research/mame/qbert_round_byte_hunt.lua)
+The breakthrough was [`qbert_round_byte_hunt.lua`](../../../scripts/research/mame/qbert_round_byte_hunt.lua)
 — it snapped RAM **and a screenshot** at the same `+119`-frame moment
 for 8 known visual rounds (L1R1, L1R4, L2R1, L2R4, L3R1, L3R4, **L4R1**,
 L4R4). Snap 6 of that run visually showed `LEVEL 4 ROUND 1` with score
-520 — proof that the [`qbert_round_shots.lua`](../../scripts/research/mame/qbert_round_shots.lua)
+520 — proof that the [`qbert_round_shots.lua`](../../../scripts/research/mame/qbert_round_shots.lua)
 timing window (`hop_snap_at = ram_change + HOP_DELAY + HOP_HOLD +
 INTER_HOP + HOP_HOLD + POST_HOP_WAIT = ram_change + 119`) is exactly
 when the HUD has updated to L4R1 under DIP-cheat-driven advance.
@@ -403,7 +403,7 @@ Two compounding bugs that obscured the +119 window:
    ```
    No else branch — `set()` only fires when the condition is true, so
    Start *stays asserted* after frame 740 forever. Caused subtle ROM
-   state divergence vs [`qbert_round_byte_hunt.lua`](../../scripts/research/mame/qbert_round_byte_hunt.lua)
+   state divergence vs [`qbert_round_byte_hunt.lua`](../../../scripts/research/mame/qbert_round_byte_hunt.lua)
    which used the proper conditional-set pattern (sets to 0 outside the
    window). Once I matched that, behavior aligned.
 
@@ -507,14 +507,14 @@ across runs.
 
 ### Useful artifacts in repo
 
-- [`scripts/research/mame/qbert_position_hunt.lua`](../../scripts/research/mame/qbert_position_hunt.lua) — Phase A position-byte tool (5-cube subset)
-- [`scripts/research/mame/qbert_pos_calibrate.lua`](../../scripts/research/mame/qbert_pos_calibrate.lua) — full 28-cube calibration walk (revealed `0x0D64` collisions and X/Y transients)
-- [`scripts/research/mame/qbert_walker.lua`](../../scripts/research/mame/qbert_walker.lua) — final multi-round walker (DIP-cheat-driven, 15/16 rounds clean)
-- [`scripts/research/mame/qbert_round_byte_hunt.lua`](../../scripts/research/mame/qbert_round_byte_hunt.lua) — diagnostic that proved the +119 timing
-- [`scripts/research/mame/qbert_l4r1_walker.lua`](../../scripts/research/mame/qbert_l4r1_walker.lua) — standalone L4R1 capture (cheat-advance + fixed-timing dance)
-- [`scripts/research/mame/walker_snaps.txt`](../../scripts/research/mame/walker_snaps.txt) — snap log per run (idx → round/label/frame)
+- [`scripts/research/mame/qbert_position_hunt.lua`](../../../scripts/research/mame/qbert_position_hunt.lua) — Phase A position-byte tool (5-cube subset)
+- [`scripts/research/mame/qbert_pos_calibrate.lua`](../../../scripts/research/mame/qbert_pos_calibrate.lua) — full 28-cube calibration walk (revealed `0x0D64` collisions and X/Y transients)
+- [`scripts/research/mame/qbert_walker.lua`](../../../scripts/research/mame/qbert_walker.lua) — final multi-round walker (DIP-cheat-driven, 15/16 rounds clean)
+- [`scripts/research/mame/qbert_round_byte_hunt.lua`](../../../scripts/research/mame/qbert_round_byte_hunt.lua) — diagnostic that proved the +119 timing
+- [`scripts/research/mame/qbert_l4r1_walker.lua`](../../../scripts/research/mame/qbert_l4r1_walker.lua) — standalone L4R1 capture (cheat-advance + fixed-timing dance)
+- [`scripts/research/mame/walker_snaps.txt`](../../../scripts/research/mame/walker_snaps.txt) — snap log per run (idx → round/label/frame)
 - [`docs/investigations/qbert_walker_run.log`](../investigations/qbert_walker_run.log) — multi-round walker run log
-- [`scripts/research/mame/round_byte_hunt.txt`](../../scripts/research/mame/round_byte_hunt.txt), [`l4r1_walker.txt`](../../scripts/research/mame/l4r1_walker.txt), [`position_hunt.txt`](../../scripts/research/mame/position_hunt.txt), [`pos_calibrate.txt`](../../scripts/research/mame/pos_calibrate.txt) — log artifacts
+- [`scripts/research/mame/round_byte_hunt.txt`](../../../scripts/research/mame/round_byte_hunt.txt), [`l4r1_walker.txt`](../../../scripts/research/mame/l4r1_walker.txt), [`position_hunt.txt`](../../../scripts/research/mame/position_hunt.txt), [`pos_calibrate.txt`](../../../scripts/research/mame/pos_calibrate.txt) — log artifacts
 
 ### Things that turned out to be dead ends
 

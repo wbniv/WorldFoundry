@@ -1,7 +1,7 @@
 # One Aquarium app: the tank menu when launched normally, the screensaver when started as one
 
 Date: 2026‑11‑21  
-Status: plan written by the coordinator session for Will; the implementing agent records what it measures and decides under **Open for the implementer**, then builds. **Built 2026‑11‑21** (branch `one-aquarium-app`); Verification 1 to 3 and 8 recorded below; 4 to 7 wait for the coordinator session on Cast1. Nothing is installed.
+Status: plan written by the coordinator session for Will; the implementing agent records what it measures and decides under **Open for the implementer**, then builds. **Built 2026‑11‑21** (branch `one-aquarium-app`); Verification 1 to 3 and 8 recorded below; 4 to 7 passed on Cast1 2026‑11‑22 and the menu key latch is merged, per TODO.md (2026‑12‑17).
 
 ## Context
 

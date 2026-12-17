@@ -1,7 +1,7 @@
 # Plan — Fix `wf-edit --relay --frames N` `ReadActorNames` crash, unblock the b2 two-editor screenshot
 
 **Date:** 2026-05-31
-**Status:** Planned (not started)
+**Status (2026-12-17):** fixed 2026-05-31 per TODO.md.
 **Parent:** §2 of [B-leftovers plan](2026-05-31-shared-cursors-b-leftovers.md)
 
 ## Context

@@ -123,7 +123,7 @@ needed, no "no-side" cube variant.
 | L4R3  | `#DEDE00` yellow | `#FF6666` red      | `#5646EF` purple    | `#56A999` teal  | `#314646` dark-teal |
 | L4R4  | `#990066` magenta| `#0066EF` blue     | `#A9B910` olive     | `#778888` gray-teal | `#101099` dark-blue |
 
-**L4R1 state-1 captured 2026-05-08** via [`qbert_l4r1_walker.lua`](../../scripts/research/mame/qbert_l4r1_walker.lua):
+**L4R1 state-1 captured 2026-05-08** via [`qbert_l4r1_walker.lua`](../../../scripts/research/mame/qbert_l4r1_walker.lua):
 DIP cheat ON to advance ROM through rounds, fixed-timing 2-hop dance at
 round_num=16 ending at +119 frames (matches the moment HUD updates to
 LEVEL 4 ROUND 1). ROM position byte at `0x0D64` (apex=`0xB8`) used to
@@ -144,7 +144,7 @@ round screenshot — apex top `(120, 56)`, HUD CHANGE TO `(40, 55)`, and (1,1) c
 top `(137, 80)`. Reports kind (1-step/2-step) by comparing post-hop to state 2.
 
 L4R1 state-1 captured 2026-05-08 via the targeted hybrid script
-[`scripts/research/mame/qbert_l4r1_walker.lua`](../../scripts/research/mame/qbert_l4r1_walker.lua) —
+[`scripts/research/mame/qbert_l4r1_walker.lua`](../../../scripts/research/mame/qbert_l4r1_walker.lua) —
 DIP cheat advances ROM to round 16, then a fixed-timing 2-hop dance fires
 at the moment HUD updates to LEVEL 4 ROUND 1 (frame ram-change + 119,
 matching `qbert_round_shots.lua`'s post-hop snap window). All 16 rounds

@@ -11,14 +11,14 @@ Landed in two commits on 2026-05-10:
 
 ### Engine wiring (commit `746bfac`)
 
-- **Mailboxes** in [mailbox.inc:97-99](../../wfsource/source/mailbox/mailbox.inc):
+- **Mailboxes** in [mailbox.inc:97-99](../../../wfsource/source/mailbox/mailbox.inc):
   - `EMAILBOX_FACE_COLOR_TOP` = 3037 (material[0], cube top)
   - `EMAILBOX_FACE_COLOR_LIT` = 3038 (material[1], lit side)
   - `EMAILBOX_FACE_COLOR_SHADOW` = 3039 (material[2], shadow side)
-- **Write handlers** at [actor.cc:1460-1480](../../wfsource/source/game/actor.cc) decode packed 24-bit RGB (0xRRGGBB) from the mailbox value's `.WholePart()` and call `_renderActor->SetMaterialColor(idx, color)` where `idx = boxnum - EMAILBOX_FACE_COLOR_TOP` (0/1/2). Read handlers (around [:1189-1191](../../wfsource/source/game/actor.cc)) are write-only stubs returning 0.
+- **Write handlers** at [actor.cc:1460-1480](../../../wfsource/source/game/actor.cc) decode packed 24-bit RGB (0xRRGGBB) from the mailbox value's `.WholePart()` and call `_renderActor->SetMaterialColor(idx, color)` where `idx = boxnum - EMAILBOX_FACE_COLOR_TOP` (0/1/2). Read handlers (around [:1189-1191](../../../wfsource/source/game/actor.cc)) are write-only stubs returning 0.
 - **Storage deviation from plan**: the plan called for a per-Actor 3 × uint32 override array + dirty bit checked by the renderer. The actual landing instead **mutates the material colors in place** on `RenderObject3D::_materialList` (changed from `const Material*` to `Material*`), then re-runs `ApplyMaterials()` so the pre-baked Primitive RGBs pick up the new value on the next frame. Simpler than the override array — no override storage, no dirty bit, no per-draw branch.
 
-  **Cost analysis.** `ApplyMaterials()` ([rendobj3.cc:120-136](../../wfsource/source/gfx/rendobj3.cc)) walks `ORDER_TABLES × _faceCount` and calls `Material::InitPrimitive()` for each triangle. Each `InitPrimitive` writes the material's RGB into the platform-specific Primitive struct used by the renderer's draw path (e.g. the per-vertex color the GL backend feeds into the vertex stream). After this re-bake, the GL `Render()` path is unchanged — it reads from `_primList` exactly as before. So the override is "free" at draw time; the work is paid up-front, at the moment of the mailbox write.
+  **Cost analysis.** `ApplyMaterials()` ([rendobj3.cc:120-136](../../../wfsource/source/gfx/rendobj3.cc)) walks `ORDER_TABLES × _faceCount` and calls `Material::InitPrimitive()` for each triangle. Each `InitPrimitive` writes the material's RGB into the platform-specific Primitive struct used by the renderer's draw path (e.g. the per-vertex color the GL backend feeds into the vertex stream). After this re-bake, the GL `Render()` path is unchanged — it reads from `_primList` exactly as before. So the override is "free" at draw time; the work is paid up-front, at the moment of the mailbox write.
 
   For a cube: 12 faces × `ORDER_TABLES` (1 on Linux, 2 on PSX-class double-buffered targets, 4 with quad-buffer-of-double-buffer). So one TOP-color write costs ~12 InitPrimitive calls on Linux (per-cube), times 28 cubes if the director broadcasts to all of them in one tick.
 
@@ -30,13 +30,13 @@ Landed in two commits on 2026-05-10:
   Contrast with the plan's override-array approach: that would have paid `ORDER_TABLES × _faceCount × 28 cubes × 60 Hz` worth of per-draw branches forever (the dirty-bit check is cheap but non-zero, and override fan-in on every triangle adds an indirection). For a write frequency this low, write-time re-bake wins decisively. If a future use case ever sweeps colors per-frame (e.g. animated palette cycle), revisit — at that point the override-array tradeoff inverts.
 - **New zForth primitive** `write-actor-mailbox ( val idx actor_idx -- )` — lets a script on one actor write a mailbox on another. The director needs this to address each of the 28 cubes individually. (`746bfac` Forth-side support; without this, the consolidation isn't expressible from a single director script.)
 
-### Asset side (commit `f3d2fe6`, [gen_cube.py](../../wflevels/qbert_practice/gen_cube.py))
+### Asset side (commit `f3d2fe6`, [gen_cube.py](../../../wflevels/qbert_practice/gen_cube.py))
 
 - Dropped the `16 rounds × 3 states` outer loop. Emits **one** 1112-byte `cube.iff` with 3 placeholder white materials (`#FFFFFF`).
 - Per-round color data moved out of gen_cube.py into Python module-level constants `ROUND_TOP_COLORS`, `LEVEL_SIDE_COLORS`, `ROUND_SIDE_OVERRIDES` (per-round side overrides exist for L2R4, L4R2 flat rounds, plus a few other arcade-quirk rounds where the arcade deviates from the level-default side palette).
 - Removed 447 prebaked variant .iff files (`cube_NN_rN_sN.iff`, `cube_stateN_rN.iff`, etc.) — visible in the commit's deleted-file list.
 
-### Level / director side (commit `f3d2fe6`, [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py))
+### Level / director side (commit `f3d2fe6`, [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py))
 
 - **Cube creation loop**: 1344 actor creates → 28. All 28 reference the same `cube.iff` (single mesh datablock in Blender; iffcomp deduplicates the on-disk asset).
 - **Mailbox layout**: `INDEXOF_VIS_BASE` (1344 slots) deleted; `NUM_MAILBOXES` drops 1800 → 500.
@@ -50,9 +50,9 @@ Landed in two commits on 2026-05-10:
 
 | File | Constant | Pre-bump | Post-revert (current) |
 |---|---|---|---|
-| [level.cc:1296](../../wfsource/source/game/level.cc) | `MAX_ASMP_SIZE` | 16 sectors | 16 sectors (annotated: "was bumped to 64 on 2026-05-10 for the qbert 1344-actor pyramid, reverted 2026-05-10 after Phase 1 cube consolidation dropped ASS chunk count to 18") |
-| [assets.hp:88](../../wfsource/source/asset/assets.hp) | `MAX_ASSETS_PER_ROOM` | 1024 | 1024 (annotated: "bumped to 4000 on 2026-05-10 for fan-out, reverted 2026-05-10") |
-| [assets.hp:116](../../wfsource/source/asset/assets.hp) | `_assetStringMap[]` | 1024 | 1024 (same annotation) |
+| [level.cc:1296](../../../wfsource/source/game/level.cc) | `MAX_ASMP_SIZE` | 16 sectors | 16 sectors (annotated: "was bumped to 64 on 2026-05-10 for the qbert 1344-actor pyramid, reverted 2026-05-10 after Phase 1 cube consolidation dropped ASS chunk count to 18") |
+| [assets.hp:88](../../../wfsource/source/asset/assets.hp) | `MAX_ASSETS_PER_ROOM` | 1024 | 1024 (annotated: "bumped to 4000 on 2026-05-10 for fan-out, reverted 2026-05-10") |
+| [assets.hp:116](../../../wfsource/source/asset/assets.hp) | `_assetStringMap[]` | 1024 | 1024 (same annotation) |
 
 ### Measured savings (from commit message)
 
@@ -109,26 +109,26 @@ After consolidation, the May-10 cap bumps become unnecessary — they can revert
 
 ### 1. Engine change — runtime per-face material color
 
-Materials are currently `const Material* _materialList` in [wfsource/source/gfx/rendobj3.hp:76](../../wfsource/source/gfx/rendobj3.hp); colors are baked into the renderer's primitives at load via `RenderObject3D::ApplyMaterials()` ([rendobj3.cc:118-134](../../wfsource/source/gfx/rendobj3.cc)). Make this mutable on a per-actor basis.
+Materials are currently `const Material* _materialList` in [wfsource/source/gfx/rendobj3.hp:76](../../../wfsource/source/gfx/rendobj3.hp); colors are baked into the renderer's primitives at load via `RenderObject3D::ApplyMaterials()` ([rendobj3.cc:118-134](../../../wfsource/source/gfx/rendobj3.cc)). Make this mutable on a per-actor basis.
 
-**New mailbox slots** in [wfsource/source/mailbox/mailbox.inc](../../wfsource/source/mailbox/mailbox.inc):
+**New mailbox slots** in [wfsource/source/mailbox/mailbox.inc](../../../wfsource/source/mailbox/mailbox.inc):
 - `EMAILBOX_FACE_COLOR_TOP` — color for material index 0 (cube top)
 - `EMAILBOX_FACE_COLOR_LIT` — color for material index 1 (lit side)
 - `EMAILBOX_FACE_COLOR_SHADOW` — color for material index 2 (shadow side)
 
-Three is the minimum that matches the cube's existing 3-material layout (set by [gen_cube.py:86-137](../../wflevels/qbert_practice/gen_cube.py)) and stays useful for any other STAT actor with up to 3 colored faces.
+Three is the minimum that matches the cube's existing 3-material layout (set by [gen_cube.py:86-137](../../../wflevels/qbert_practice/gen_cube.py)) and stays useful for any other STAT actor with up to 3 colored faces.
 
-**Wire the mailboxes** in [wfsource/source/game/actor.cc](../../wfsource/source/game/actor.cc) WriteSystemMailbox switch (around the existing X_POS/XSPEED handlers near :1313-1428). Each handler writes into a per-actor color override array (3 × uint32 RGB, default = 0xFFFFFF means "use the loaded material color").
+**Wire the mailboxes** in [wfsource/source/game/actor.cc](../../../wfsource/source/game/actor.cc) WriteSystemMailbox switch (around the existing X_POS/XSPEED handlers near :1313-1428). Each handler writes into a per-actor color override array (3 × uint32 RGB, default = 0xFFFFFF means "use the loaded material color").
 
 **Override storage**: add a small struct on Actor (or in PhysicalAttributes) — 3 × uint32 = 12 bytes, plus a "dirty" bit that the renderer checks at draw time. Cheap; lives on every actor regardless of whether they use it.
 
-**Renderer applies override**: in the per-frame draw path that reads material colors (the OpenGL backend at [wfsource/source/gfx/gl/rendobj3.cc:49](../../wfsource/source/gfx/gl/rendobj3.cc) `RenderObject3D::Render()`), check the actor's override before falling back to the loaded `_materialList[i]._color`. The simplest path is to plumb a Vector3-or-RGB array through Render() rather than mutating the const Material — keeps the load-time cache intact.
+**Renderer applies override**: in the per-frame draw path that reads material colors (the OpenGL backend at [wfsource/source/gfx/gl/rendobj3.cc:49](../../../wfsource/source/gfx/gl/rendobj3.cc) `RenderObject3D::Render()`), check the actor's override before falling back to the loaded `_materialList[i]._color`. The simplest path is to plumb a Vector3-or-RGB array through Render() rather than mutating the const Material — keeps the load-time cache intact.
 
 **Estimated engine LOC**: ~50-100, concentrated in actor.cc + one renderer file. No data structure layout changes that affect on-disk format.
 
 ### 2. Asset change — one cube .iff, neutral colors
 
-Rewrite [wflevels/qbert_practice/gen_cube.py](../../wflevels/qbert_practice/gen_cube.py):
+Rewrite [wflevels/qbert_practice/gen_cube.py](../../../wflevels/qbert_practice/gen_cube.py):
 - Drop the 16-round, 3-state outer loop. Emit a single `cube.iff` with the same 8-vertex geometry, 12 faces, and the same 3-material MATL chunk — but with **placeholder colors** (e.g., white). The runtime override replaces them.
 - Remove `ROUND_COLORS` from gen_cube.py; move it to blender_create_qbert.py where the director Forth needs it as a lookup table.
 
@@ -136,7 +136,7 @@ Result: 48 × 1112 byte cube .iffs → 1 × 1112 byte cube.iff. Asset count drop
 
 ### 3. Level change — 28 cube actors, simpler director Forth
 
-In [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py):
+In [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py):
 
 - **Cube creation loop** (currently :777-856): collapse from `for r in range(16): for state in range(3): create actor` to a single per-position loop that creates 28 actors, all referencing the same `cube.iff`. Each actor still gets its world position + the per-cube state mailbox (200+N).
 

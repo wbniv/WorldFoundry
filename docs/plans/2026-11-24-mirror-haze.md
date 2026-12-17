@@ -1,6 +1,6 @@
 # Mirror and Haze
 
-Status: standalone implemented and verified on PC. Chromecast measurement, bundle integration and deployment remain deferred until the batch is declared ready.
+Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; this plan records no device result.
 
 ## Experience and visual target
 

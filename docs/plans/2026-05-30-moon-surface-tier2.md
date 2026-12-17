@@ -1,6 +1,6 @@
 # Plan: Moon-surface Tier 2 — walkable Artemis south-pole site
 
-**Status:** Not started
+**Status (2026-12-17):** Tier 2 shipped 2026-05-31 (`5e4690173`, recorded in the investigation by `24e90132f`).
 **Date:** 2026-05-30
 **Estimate:** 5–10 days (average-programmer scale)
 **Background:** [Moon mapping data investigation](../investigations/2026-05-30-moon-mapping-data.md)

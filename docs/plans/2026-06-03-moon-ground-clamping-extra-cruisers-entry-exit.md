@@ -1,6 +1,6 @@
 # Moon Site 01 — Ground Clamping + Extra Cruisers + Vehicle Physics
 
-**Status:** Not started
+**Status (2026-12-17):** implemented 2026-06-03 in `a3e029041` (ground clamping, three driveable cruisers, entry and exit).
 
 **Context:** Three related tasks:
 1. All placed assets sit at Z=0, floating above/below uneven lunar terrain.
