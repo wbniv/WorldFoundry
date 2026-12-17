@@ -7,6 +7,7 @@ comparison is tests/verify_iceland_cuckoo_village_forth.py; the Journey clearanc
 
     scripts/in-linux-container.sh python3 -m pytest -q tests/test_iceland_cuckoo_village.py
 """
+import math
 import json
 from pathlib import Path
 import sys
@@ -140,3 +141,24 @@ def test_the_dial_says_which_half_of_the_day_it_is():
     data = json.loads((LEVEL / "actor-map.json").read_text())
     assert {"DialAM", "DialPM", "RunesAM", "RunesPM", "Roman", "IcelandSkyNight", "IcelandSkyDay",
             "IcelandSkyWarm"} <= set(data["indices"])
+
+
+def test_every_lad_has_a_grass_roof_and_the_houses_show_over_them():
+    """Will, 2026-12-17: "the lads' coves are missing their little grass roofs. after you add them, you'll have to raise the
+    buildings behind them". Bay 7 is the doorway under the clock's gable and has none, as in the concept art."""
+    L, scene, clearance = level_modules.load("iceland_cuckoo_village", "layout", "scene", "clearance")
+    assert [k + 1 for k, apex in enumerate(L.BAY_APEX) if apex is None] == [7]
+    models = scene.build().models
+    bank = models["Bank"][0]
+    turf = [bank.vertices[i] for face, colour in zip(bank.faces, bank.colors) if colour == "turf" for i in face]
+    for b, apex in zip(L.BAYS, L.BAY_APEX):
+        if apex:
+            assert max(z for x, y, z in turf if math.hypot(x - b["x"], y - b["y"]) < 1.5) > apex, b["n"]
+    world = clearance.World({"Bank": models["Bank"]})                    # only the bays and their roofs
+    eye = L.FRONT[:3]
+    for x, y, w, d, h, deg, kind in L.HOUSES[:L.DEFAULT_HOUSES]:
+        a = math.radians(deg)
+        door = (x + d / 2 * math.sin(a), y - d / 2 * math.cos(a), L.ground_z(x, y) + 0.5)
+        ray = [q - p for p, q in zip(eye, door)]
+        length = math.sqrt(sum(c * c for c in ray))
+        assert not world.hit(eye, [c / length for c in ray], length), (x, y, kind)

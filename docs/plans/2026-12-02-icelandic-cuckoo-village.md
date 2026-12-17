@@ -23,6 +23,16 @@ These are generated concept art, not engine captures or construction drawings. T
 
 ## Shape and camera
 
+### Grass roofs over the bays, 2026‑12‑17
+
+Will: "compare the concept art vs. the level. note how the lads' coves are missing their little grass roofs. after you add them, you'll
+have to raise the buildings behind them agan". Twelve bays now have a small gable: turf roof, wooden edge boards and a window that lights
+with the lamps. Bay 7 has none; in the art it is the doorway under the clock. Bays 6 and 8 are lower, so the puffin and the window shoe
+stay in view (`layout.BAY_APEX`). The hillside, its houses, the cliff, the peaks and the high part of the Journey stand 1.5 m higher
+(`layout.HILL`), and the grass now meets the roofs without a ditch. From the front every default house's doorstep shows over the roofs; the leftmost hut moved half a metre for that.
+
+![Before above, after below](2026-12-02-icelandic-cuckoo-village/bay-roofs-before-after.png)
+
 ### Current farmsteads and camera checks — 2026‑12‑13
 
 **Grounding correction:** the Cast1 review exposed four houses on tall dark foundations. Their extra lifts have been removed, their footings changed to turf, and the hillside raised smoothly behind the bank; chimney smoke moves with each house. The bank and roofs still hide some chimney bases from the front, so drifting smoke can appear disconnected from that angle. The [front view](2026-12-02-icelandic-cuckoo-village/grounded-front.png) and [Journey view](2026-12-02-icelandic-cuckoo-village/grounded-journey.png) show the earlier grounded layout; the six-frame sheet below shows the subsequent placement correction. Full Clocks bundle installed and visually sampled on Cast1 in coordinator job J‑74819c2f40d3; the short capture does not cover the complete Journey.

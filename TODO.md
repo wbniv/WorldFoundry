@@ -303,6 +303,7 @@
 
 ## Done
 
+- ✅ 2026-12-17 — [lads-cove-roofs] Each lad's cove has its grass roof; the houses behind stand 1.5 m higher. See [plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md).
 - ✅ 2026-12-17 — [lads-cove-smoke] No stuck smoke puffs on the chimneys: every wisp rises and fades. See [plan](docs/plans/2026-12-02-icelandic-cuckoo-village.md).
 - ✅ 2026-12-17 — [dampkring-sign] De Dampkring has no hanging sign any more. See [plan](docs/plans/2026-12-04-dutch-village-coffeeshop.md).
 - ✅ 2026-12-17 — [dutch-roofs] Dutch village: roofs no longer wear the fry shop's signs; all pitched roofs textured. See [plan](docs/plans/2026-11-24-dutch-cuckoo-village.md).

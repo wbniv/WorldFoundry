@@ -293,7 +293,7 @@
 		{ 'STR' { 'NAME' "Poof" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Is Needle Gun Target" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'I32' { 'NAME' "Write To Mailbox On Death" } { 'DATA' 0l } { 'STR' "0" } }
-		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Yule Lads' Cove director (wflevels/iceland_cuckoo_village/director.py) (generated; do not edit)\n: ic@ read-mailbox ; : ic! write-mailbox ;\n: ic-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;\n: ic-frac dup floor - ;\n: ic-mod ( a b -- r ) over over / floor * - ;\n: ic-wx ( v actor -- ) INDEXOF_X_POS swap write-actor-mailbox ;\n: ic-wy ( v actor -- ) INDEXOF_Y_POS swap write-actor-mailbox ;\n: ic-wz ( v actor -- ) INDEXOF_Z_POS swap write-actor-mailbox ;\n: ic-wa ( v actor -- ) INDEXOF_ROTATION_A swap write-actor-mailbox ;\n: ic-wb ( v actor -- ) INDEXOF_ROTATION_B swap write-actor-mailbox ;\n: ic-wc ( v actor -- ) INDEXOF_ROTATION_C swap write-actor-mailbox ;\n: ic-t 600 ;\n: ic-sod 601 ;\n: ic-hr 602 ;\n: ic-mi 603 ;\n: ic-sc 604 ;\n: ic-mday 605 ;\n: ic-show 606 ;\n: ic-o1 607 ;\n: ic-o2 608 ;\n: ic-r1 609 ;\n: ic-r2 610 ;\n: ic-adv 611 ;\n: ic-env 612 ;\n: ic-walk 613 ;\n: ic-gate 614 ;\n: ic-ct1 615 ;\n: ic-ct2 616 ;\n: ic-ct3 617 ;\n: ic-ct4 618 ;\n: ic-q 619 ;\n: ic-x 620 ;\n: ic-y 621 ;\n: ic-z 622 ;\n: ic-c 623 ;\n: ic-e 624 ;\n: ic-g 625 ;\n: ic-wk 626 ;\n: ic-ph 627 ;\n: ic-tb 628 ;\n: ic-w 629 ;\n: ic-cc 630 ;\n: ic-lx 631 ;\n: ic-ly 632 ;\n: ic-sf 633 ;\n: ic-se 634 ;\n: ic-sw 635 ;\n: ic-sg 636 ;\n: ic-lid 637 ;\n: ic-py 638 ;\n: ic-pz 639 ;\n: ic-pa 640 ;\n: ic-nc 641 ;\n: ic-end 642 ;\n: ic-k 643 ;\n: ic-u 644 ;\n: ic-b 645 ;\n: ic-day 646 ;\n: ic-warm 647 ;\n: ic-tq 648 ;\n: ic-hold 649 ;\n: ic-uu 650 ;\n: ic-u2 651 ;\n: ic-gg 652 ;\n: ic-nh 653 ;\n: ic-li 654 ;\n: ic-nu 655 ;\n: ic-civil 656 ;\n: ic-month 657 ;\n: ic-dom 658 ;\n: ic-smk 659 ;\n: ic-sea-on 660 ;\n: ic-boat-on 661 ;\n: ic-sky-low 662 ;\n: ic-tod 663 ;\n: ic-wi 664 ;\n: ic-wt 665 ;\n: ic-wdx 666 ;\n: ic-wdy 667 ;\n: ic-wup 668 ;\n: ic-wsz 669 ;\n: ic-wgr 670 ;\n: ic-wfi 671 ;\n: ic-wfo 672 ;\n: ic-wop 673 ;\n: ic-wsp 674 ;\n: ic-still 10 130 property@ if else drop 0 then ;\n: ic-houses 10 131 property@ if else drop 13 then ;\n: ic-lights 10 129 property@ if else drop 1 then ;\n: ic-numerals 10 133 property@ if else drop 0 then ;\n: ic-seasonal 10 132 property@ if else drop 1 then ;\n: ic-smoke 10 150 property@ if else drop 1 then ;\n: ic-surf 10 139 property@ if else drop 1 then ;\n: ic-fall 10 140 property@ if else drop 1 then ;\n: ic-grass 10 141 property@ if else drop 1 then ;\n: ic-birds 10 142 property@ if else drop 1 then ;\n: ic-sky-visible 10 143 property@ if else drop 1 then ;\n: ic-clockwork 10 144 property@ if else drop 1 then ;\n: ic-sea-motion 10 145 property@ if else drop 1 then ;\n: ic-boat-motion 10 146 property@ if else drop 1 then ;\n: ic-sky-detail 10 147 property@ if else drop 1 then ;\n: ic-wind 10 151 property@ if else drop 1 then ;\n: ic-wind-cycle 10 152 property@ if else drop 2 then ;\n: ic-smoke-cycle 10 153 property@ if else drop 1 then ;\n: ic-smoke-spacing 10 154 property@ if else drop 31 then ;\n: ic-smoke-drift 10 155 property@ if else drop 160 then ;\n: ic-smoke-rise 10 156 property@ if else drop 240 then ;\n: ic-smoke-opacity 10 157 property@ if else drop 45 then ;\n: ic-smoke-size 10 158 property@ if else drop 50 then ;\n: ic-smoke-growth 10 159 property@ if else drop 120 then ;\n: ic-smoke-fade-in 10 160 property@ if else drop 20 then ;\n: ic-smoke-fade-out 10 161 property@ if else drop 55 then ;\n: ic-time-preview 10 148 property@ if else drop 0 then ;\n: ic-show-words\n  ic-t ic@ 0.6 - 1 / ic-sm ic-o1 ic! ic-t ic@ 1.3 - 1.7 / ic-sm ic-o2 ic!\n  ic-t ic@ 16.4 - 3 / ic-sm ic-r1 ic! ic-t ic@ 19.8 - 2.1 / ic-sm ic-r2 ic!\n  ic-t ic@ 3.5 - 3 / 0 max 4 min ic-q ic!\n  ic-q ic@ floor ic-q ic@ ic-frac .5 / ic-sm + 0.4 * ic-adv ic!\n  ic-t ic@ 3.2 - 0.6 / ic-sm 1 ic-t ic@ 15.6 - 0.4 / ic-sm - * ic-env ic!\n  ic-t ic@ 0.6 - 0.3 / ic-sm 1 ic-t ic@ 2.8 - 0.3 / ic-sm - * ic-t ic@ 16.4 - 0.3 / ic-sm 1 ic-t ic@ 21.7 - 0.3 / ic-sm - * + ic-walk ic!\n  ic-t ic@ 0 - 0.8 / ic-sm 1 ic-t ic@ 22 - 1.5 / ic-sm - * ic-gate ic!\n  ic-t ic@ 1.4 - 1.2 / ic-sm ic-ct1 ic! ic-t ic@ 3.2 - 0.6 / ic-sm ic-ct2 ic!\n  ic-t ic@ 16 - 1 / ic-sm ic-ct3 ic! ic-t ic@ 19 - 1 / ic-sm ic-ct4 ic! ;\n: ic-solo-words\n  ic-sc ic@ 0.4 - 1.5 / ic-sm 1 ic-sc ic@ 5.6 - 1.5 / ic-sm - * ic-sf ic! ic-sc ic@ 1.6 - 0.5 / ic-sm 1 ic-sc ic@ 5.4 - 0.4 / ic-sm - * ic-se ic!\n  ic-sc ic@ 0.4 - 0.3 / ic-sm 1 ic-sc ic@ 1.9 - 0.3 / ic-sm - * ic-sc ic@ 5.6 - 0.3 / ic-sm 1 ic-sc ic@ 7.1 - 0.3 / ic-sm - * + ic-sw ic!\n  ic-sc ic@ 0 - 0.6 / ic-sm 1 ic-sc ic@ 7.1 - 0.8 / ic-sm - * ic-sg ic! ;\n: ic-lad1\n  -19.573947748 ic-x ic! 0.056729773 ic-y ic! 0.060998034 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -19.573947748 0.635711172 ic-o1 ic@ * + -0.261763424 ic-o2 ic@ * + ic-adv ic@ - 2.460079821 ic-r1 ic@ * + -1.23402757 ic-r2 ic@ * + ic-x ic!\n    -19.2 ic-adv ic@ - dup * -0.0105 * 3.87072 + 0.056729773 + -1.576664614 ic-o1 ic@ * + -2.550785159 ic-o2 ic@ * + 1.738865522 ic-r1 ic@ * + 3.060584251 ic-r2 ic@ * + ic-y ic!\n    0.060998034 -0.060998034 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.560998034 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.2 - 1 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  else ic-mi ic@ 15 = ic-sc ic@ 8 < & if\n    0.860079821 ic-sf ic@ * -19.573947748 + ic-x ic!\n    -2.133134478 ic-sf ic@ * 0.056729773 + ic-y ic!\n    ic-se ic@ ic-e ic! ic-sc ic@ 1.6 - 1 / ic-ph ic!\n    ic-sw ic@ ic-wk ic! ic-sg ic@ ic-g ic! ic-sc ic@ ic-tb ic!\n  then then\n  ic-e ic@ ic-ph ic@ sin-rev abs * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * 0.24 ic-w ic@ * + ic-z ic!\n  ic-x ic@ 31 ic-wx ic-y ic@ 31 ic-wy ic-z ic@ 31 ic-wz 0 ic-w ic@ * 31 ic-wa ic-cc ic@ 31 ic-wc\n  0.6 ic-lx ic! -0.075 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 32 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 32 ic-wy\n  ic-z ic@ 0 + 32 ic-wz\n  0.05 ic-w ic@ * 32 ic-wa 0 ic-w ic@ * 32 ic-wb ic-cc ic@ 32 ic-wc\n  0.060998034 .25 ic-g ic@ * - 33 ic-wc 0.060998034 .25 ic-g ic@ * + 34 ic-wc ;\n: ic-lad2\n  -16.31850187 ic-x ic! 1.259922232 ic-y ic! 0.051589857 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -16.31850187 0.541453179 ic-o1 ic@ * + -0.222951309 ic-o2 ic@ * + ic-adv ic@ - 2.332554301 ic-r1 ic@ * + -1.051056171 ic-r2 ic@ * + ic-x ic!\n    -16 ic-adv ic@ - dup * -0.0105 * 2.688 + 1.259922232 + -1.611467795 ic-o1 ic@ * + -2.536454437 ic-o2 ic@ * + 1.584258865 ic-r1 ic@ * + 3.128143367 ic-r2 ic@ * + ic-y ic!\n    0.051589857 -0.051589857 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.551589857 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.43 - 2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev 0 max * ic-w ic!\n  ic-c ic@ 0.06 ic-w ic@ * + ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 35 ic-wx ic-y ic@ 35 ic-wy ic-z ic@ 35 ic-wz 0 ic-w ic@ * 35 ic-wa ic-cc ic@ 35 ic-wc\n  0 ic-lx ic! -0.63 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 36 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 36 ic-wy\n  ic-z ic@ 1.05 + 0.15 ic-w ic@ * + 36 ic-wz\n  0 ic-w ic@ * 36 ic-wa 0.12 ic-w ic@ * 36 ic-wb ic-cc ic@ 36 ic-wc\n  0.051589857 .25 ic-g ic@ * - 37 ic-wc 0.051589857 .25 ic-g ic@ * + 38 ic-wc ;\n: ic-lad3\n  -13.059585566 ic-x ic! 2.245400112 ic-y ic! 0.041792979 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -13.059585566 0.441295462 ic-o1 ic@ * + -0.181709896 ic-o2 ic@ * + ic-adv ic@ - 2.197046802 ic-r1 ic@ * + -0.856632368 ic-r2 ic@ * + ic-x ic!\n    -12.8 ic-adv ic@ - dup * -0.0105 * 1.72032 + 2.245400112 + -1.64172419 ic-o1 ic@ * + -2.523995922 ic-o2 ic@ * + 1.435803743 ic-r1 ic@ * + 3.186876368 ic-r2 ic@ * + ic-y ic!\n    0.041792979 -0.041792979 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.541792979 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.66 - 2.4 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 39 ic-wx ic-y ic@ 39 ic-wy ic-z ic@ 39 ic-wz 0 ic-w ic@ * 39 ic-wa ic-cc ic@ 39 ic-wc\n  0 ic-lx ic! -0.51 0.15 ic-w ic@ * + ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 40 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 40 ic-wy\n  ic-z ic@ 0.825 + 1.05 ic-w ic@ * + 40 ic-wz\n  -0.05 ic-w ic@ * 40 ic-wa 0 ic-w ic@ * 40 ic-wb ic-cc ic@ 40 ic-wc\n  0.041792979 .25 ic-g ic@ * - 41 ic-wc 0.041792979 .25 ic-g ic@ * + 42 ic-wc ;\n: ic-lad4\n  -9.797624023 ic-x ic! 3.012597892 ic-y ic! 0.031661257 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -9.797624023 0.335960839 ic-o1 ic@ * + -0.138336816 ic-o2 ic@ * + ic-adv ic@ - 2.054535253 ic-r1 ic@ * + -0.652159276 ic-r2 ic@ * + ic-x ic!\n    -9.6 ic-adv ic@ - dup * -0.0105 * 0.96768 + 3.012597892 + -1.666472416 ic-o1 ic@ * + -2.513805476 ic-o2 ic@ * + 1.294800848 ic-r1 ic@ * + 3.234917044 ic-r2 ic@ * + ic-y ic!\n    0.031661257 -0.031661257 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.531661257 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.89 - 1.6 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 43 ic-wx ic-y ic@ 43 ic-wy ic-z ic@ 43 ic-wz 0 ic-w ic@ * 43 ic-wa ic-cc ic@ 43 ic-wc\n  0.48 ic-lx ic! -0.375 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 44 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 44 ic-wy\n  ic-z ic@ 1.2 + 0.225 ic-w ic@ * + 44 ic-wz\n  0.08 ic-w ic@ * 44 ic-wa 0 ic-w ic@ * 44 ic-wb ic-cc ic@ 0.12 ic-w ic@ * + 44 ic-wc\n  0.031661257 .25 ic-g ic@ * - 45 ic-wc 0.031661257 .25 ic-g ic@ * + 46 ic-wc ;\n: ic-lad5\n  -6.533202343 ic-x ic! 3.561008864 ic-y ic! 0.021263008 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -6.533202343 0.226443984 ic-o1 ic@ * + -0.09324164 ic-o2 ic@ * + ic-adv ic@ - 1.90636539 ic-r1 ic@ * + -0.439567733 ic-r2 ic@ * + ic-x ic!\n    -6.4 ic-adv ic@ - dup * -0.0105 * 0.43008 + 3.561008864 + -1.684851068 ic-o1 ic@ * + -2.506237795 ic-o2 ic@ * + 1.162415613 ic-r1 ic@ * + 3.27059325 ic-r2 ic@ * + ic-y ic!\n    0.021263008 -0.021263008 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.521263008 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.12 - 1.2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 47 ic-wx ic-y ic@ 47 ic-wy ic-z ic@ 47 ic-wz 0.05 ic-w ic@ * 47 ic-wa ic-cc ic@ 47 ic-wc\n  0 0.09 ic-w ic@ * + ic-lx ic! -0.75 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 48 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 48 ic-wy\n  ic-z ic@ 0.75 + 48 ic-wz\n  0 ic-w ic@ * 48 ic-wa 0 ic-w ic@ * 48 ic-wb ic-cc ic@ 0.05 ic-w ic@ * + 48 ic-wc\n  0.021263008 .25 ic-g ic@ * - 49 ic-wc 0.021263008 .25 ic-g ic@ * + 50 ic-wc ;\n: ic-lad6\n  -3.26704878 ic-x ic! 3.890229699 ic-y ic! 0.010679156 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -3.26704878 0.113982926 ic-o1 ic@ * + -0.046934146 ic-o2 ic@ * + ic-adv ic@ - 1.754212193 ic-r1 ic@ * + -0.221260973 ic-r2 ic@ * + ic-x ic!\n    -3.2 ic-adv ic@ - dup * -0.0105 * 0.10752 + 3.890229699 + -1.696174488 ic-o1 ic@ * + -2.501575211 ic-o2 ic@ * + 1.039575693 ic-r1 ic@ * + 3.292574006 ic-r2 ic@ * + ic-y ic!\n    0.010679156 -0.010679156 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.510679156 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.35 - 2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev 0 max * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 51 ic-wx ic-y ic@ 51 ic-wy ic-z ic@ 51 ic-wz 0 ic-w ic@ * 51 ic-wa ic-cc ic@ 51 ic-wc\n  0 ic-lx ic! -0.675 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 52 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 52 ic-wy\n  ic-z ic@ 1.38 + 0.45 ic-w ic@ * + 52 ic-wz\n  0.1 ic-w ic@ * 52 ic-wa 0 ic-w ic@ * 52 ic-wb ic-cc ic@ 52 ic-wc\n  0.010679156 .25 ic-g ic@ * - 53 ic-wc 0.010679156 .25 ic-g ic@ * + 54 ic-wc ;\n: ic-lad7\n  0 ic-x ic! 4 ic-y ic! 0 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    0 ic-adv ic@ - 1.6 ic-r1 ic@ * + ic-x ic!\n    0 ic-adv ic@ - dup * -0.0105 * 0 + 4 + -1.7 ic-o1 ic@ * + -2.5 ic-o2 ic@ * + 0.92688 ic-r1 ic@ * + 3.3 ic-r2 ic@ * + ic-y ic!\n    0 .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.5 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.58 - 2.2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  else ic-mi ic@ 30 = ic-sc ic@ 8 < & if\n    0 ic-sf ic@ * 0 + ic-x ic!\n    -2.3 ic-sf ic@ * 4 + ic-y ic!\n    ic-se ic@ ic-e ic! ic-sc ic@ 1.6 - 2.2 / ic-ph ic!\n    ic-sw ic@ ic-wk ic! ic-sg ic@ ic-g ic! ic-sc ic@ ic-tb ic!\n  then then\n  ic-e ic@ ic-ph ic@ sin-rev 0 max * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 55 ic-wx ic-y ic@ 55 ic-wy ic-z ic@ 55 ic-wz 0.06 ic-w ic@ * 55 ic-wa ic-cc ic@ 55 ic-wc\n  0.54 ic-lx ic! -0.45 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 56 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 56 ic-wy\n  ic-z ic@ 0.15 + 56 ic-wz\n  0 ic-w ic@ * 56 ic-wa 0 ic-w ic@ * 56 ic-wb ic-cc ic@ 0.22 ic-w ic@ * + 56 ic-wc\n  0 .25 ic-g ic@ * - 57 ic-wc 0 .25 ic-g ic@ * + 58 ic-wc ;\n: ic-lad8\n  3.26704878 ic-x ic! 3.890229699 ic-y ic! -0.010679156 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    3.26704878 -0.113982926 ic-o1 ic@ * + 0.046934146 ic-o2 ic@ * + ic-adv ic@ - 1.445787807 ic-r1 ic@ * + 0.221260973 ic-r2 ic@ * + ic-x ic!\n    3.2 ic-adv ic@ - dup * -0.0105 * 0.10752 + 3.890229699 + -1.696174488 ic-o1 ic@ * + -2.501575211 ic-o2 ic@ * + 0.824535693 ic-r1 ic@ * + 3.292574006 ic-r2 ic@ * + ic-y ic!\n    -0.010679156 0.010679156 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.489320844 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.81 - 0.9 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 59 ic-wx ic-y ic@ 59 ic-wy ic-z ic@ 59 ic-wz 0 ic-w ic@ * 59 ic-wa ic-cc ic@ 59 ic-wc\n  0.45 ic-lx ic! -0.75 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 60 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 60 ic-wy\n  ic-z ic@ 1.275 + 0.3 ic-w ic@ * + 60 ic-wz\n  0.15 ic-w ic@ * 60 ic-wa 0 ic-w ic@ * 60 ic-wb ic-cc ic@ 60 ic-wc\n  -0.010679156 .25 ic-g ic@ * - 61 ic-wc -0.010679156 .25 ic-g ic@ * + 62 ic-wc ;\n: ic-lad9\n  6.533202343 ic-x ic! 3.561008864 ic-y ic! -0.021263008 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    6.533202343 -0.226443984 ic-o1 ic@ * + 0.09324164 ic-o2 ic@ * + ic-adv ic@ - 1.29363461 ic-r1 ic@ * + 0.439567733 ic-r2 ic@ * + ic-x ic!\n    6.4 ic-adv ic@ - dup * -0.0105 * 0.43008 + 3.561008864 + -1.684851068 ic-o1 ic@ * + -2.506237795 ic-o2 ic@ * + 0.732335613 ic-r1 ic@ * + 3.27059325 ic-r2 ic@ * + ic-y ic!\n    -0.021263008 0.021263008 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.478736992 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.04 - 2.6 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 63 ic-wx ic-y ic@ 63 ic-wy ic-z ic@ 63 ic-wz 0 ic-w ic@ * 63 ic-wa ic-cc ic@ 63 ic-wc\n  0.45 ic-lx ic! -0.3 0.6 ic-w ic@ * + ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 64 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 64 ic-wy\n  ic-z ic@ 1.5 + 64 ic-wz\n  0.06 ic-w ic@ * 64 ic-wa 0 ic-w ic@ * 64 ic-wb ic-cc ic@ 64 ic-wc\n  -0.021263008 .25 ic-g ic@ * - 65 ic-wc -0.021263008 .25 ic-g ic@ * + 66 ic-wc ;\n: ic-lad10\n  9.797624023 ic-x ic! 3.012597892 ic-y ic! -0.031661257 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    9.797624023 -0.335960839 ic-o1 ic@ * + 0.138336816 ic-o2 ic@ * + ic-adv ic@ - 1.145464747 ic-r1 ic@ * + 0.652159276 ic-r2 ic@ * + ic-x ic!\n    9.6 ic-adv ic@ - dup * -0.0105 * 0.96768 + 3.012597892 + -1.666472416 ic-o1 ic@ * + -2.513805476 ic-o2 ic@ * + 0.649680848 ic-r1 ic@ * + 3.234917044 ic-r2 ic@ * + ic-y ic!\n    -0.031661257 0.031661257 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.468338743 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.27 - 2.4 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ 0.04 ic-w ic@ * + ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 67 ic-wx ic-y ic@ 67 ic-wy ic-z ic@ 67 ic-wz 0 ic-w ic@ * 67 ic-wa ic-cc ic@ 67 ic-wc\n  0 0.45 ic-w ic@ * + ic-lx ic! -0.675 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 68 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 68 ic-wy\n  ic-z ic@ 1.65 + 68 ic-wz\n  0 ic-w ic@ * 68 ic-wa 0 ic-w ic@ * 68 ic-wb ic-cc ic@ 68 ic-wc\n  -0.031661257 .25 ic-g ic@ * - 69 ic-wc -0.031661257 .25 ic-g ic@ * + 70 ic-wc ;\n: ic-lad11\n  13.059585566 ic-x ic! 2.245400112 ic-y ic! -0.041792979 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    13.059585566 -0.441295462 ic-o1 ic@ * + 0.181709896 ic-o2 ic@ * + ic-adv ic@ - 1.002953198 ic-r1 ic@ * + 0.856632368 ic-r2 ic@ * + ic-x ic!\n    12.8 ic-adv ic@ - dup * -0.0105 * 1.72032 + 2.245400112 + -1.64172419 ic-o1 ic@ * + -2.523995922 ic-o2 ic@ * + 0.575643743 ic-r1 ic@ * + 3.186876368 ic-r2 ic@ * + ic-y ic!\n    -0.041792979 0.041792979 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.458207021 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.5 - 1.8 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ 0.08 ic-w ic@ * + ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * 0.06 ic-w ic@ * + ic-z ic!\n  ic-x ic@ 71 ic-wx ic-y ic@ 71 ic-wy ic-z ic@ 71 ic-wz 0 ic-w ic@ * 71 ic-wa ic-cc ic@ 71 ic-wc\n  0.51 ic-lx ic! -0.45 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 72 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 72 ic-wy\n  ic-z ic@ 1.2 + 0.15 ic-w ic@ * + 72 ic-wz\n  0 ic-w ic@ * 72 ic-wa 0 ic-w ic@ * 72 ic-wb ic-cc ic@ 72 ic-wc\n  -0.041792979 .25 ic-g ic@ * - 73 ic-wc -0.041792979 .25 ic-g ic@ * + 74 ic-wc ;\n: ic-lad12\n  16.31850187 ic-x ic! 1.259922232 ic-y ic! -0.051589857 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    16.31850187 -0.541453179 ic-o1 ic@ * + 0.222951309 ic-o2 ic@ * + ic-adv ic@ - 0.867445699 ic-r1 ic@ * + 1.051056171 ic-r2 ic@ * + ic-x ic!\n    16 ic-adv ic@ - dup * -0.0105 * 2.688 + 1.259922232 + -1.611467795 ic-o1 ic@ * + -2.536454437 ic-o2 ic@ * + 0.509058865 ic-r1 ic@ * + 3.128143367 ic-r2 ic@ * + ic-y ic!\n    -0.051589857 0.051589857 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.448410143 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.73 - 3 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 75 ic-wx ic-y ic@ 75 ic-wy ic-z ic@ 75 ic-wz 0 ic-w ic@ * 75 ic-wa ic-cc ic@ 75 ic-wc\n  0.45 ic-lx ic! -0.3 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 76 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 76 ic-wy\n  ic-z ic@ 1.35 + 0.675 ic-w ic@ * + 76 ic-wz\n  0 ic-w ic@ * 76 ic-wa 0 ic-w ic@ * 76 ic-wb ic-cc ic@ 76 ic-wc\n  -0.051589857 .25 ic-g ic@ * - 77 ic-wc -0.051589857 .25 ic-g ic@ * + 78 ic-wc ;\n: ic-lad13\n  19.573947748 ic-x ic! 0.056729773 ic-y ic! -0.060998034 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    19.573947748 -0.635711172 ic-o1 ic@ * + 0.261763424 ic-o2 ic@ * + ic-adv ic@ - 0.739920179 ic-r1 ic@ * + 1.23402757 ic-r2 ic@ * + ic-x ic!\n    19.2 ic-adv ic@ - dup * -0.0105 * 3.87072 + 0.056729773 + -1.576664614 ic-o1 ic@ * + -2.550785159 ic-o2 ic@ * + 0.448625522 ic-r1 ic@ * + 3.060584251 ic-r2 ic@ * + ic-y ic!\n    -0.060998034 0.060998034 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.439001966 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.96 - 2.6 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  else ic-mi ic@ 45 = ic-sc ic@ 8 < & if\n    -0.860079821 ic-sf ic@ * 19.573947748 + ic-x ic!\n    -2.133134478 ic-sf ic@ * 0.056729773 + ic-y ic!\n    ic-se ic@ ic-e ic! ic-sc ic@ 1.6 - 2.6 / ic-ph ic!\n    ic-sw ic@ ic-wk ic! ic-sg ic@ ic-g ic! ic-sc ic@ ic-tb ic!\n  then then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 79 ic-wx ic-y ic@ 79 ic-wy ic-z ic@ 79 ic-wz 0 ic-w ic@ * 79 ic-wa ic-cc ic@ 79 ic-wc\n  0.45 ic-lx ic! -0.45 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 80 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 80 ic-wy\n  ic-z ic@ 1.35 + 0.6 ic-w ic@ * + 80 ic-wz\n  0.05 ic-w ic@ * 80 ic-wa 0 ic-w ic@ * 80 ic-wb ic-cc ic@ 80 ic-wc\n  -0.060998034 .25 ic-g ic@ * - 81 ic-wc -0.060998034 .25 ic-g ic@ * + 82 ic-wc ;\n: ic-puffin\n  0 ic-lid ic! 6.15 ic-py ic! 4.28 ic-pz ic! 0 ic-pa ic!\n  ic-hr ic@ 12 ic-mod dup 0 = if drop 12 then ic-nc ic!\n  ic-show ic@ if\n    .3 ic-t ic@ 0 - 0.6 / ic-sm 1 ic-t ic@ 22.2 - 1.3 / ic-sm - * * ic-lid ic!\n    ic-nc ic@ 1 - 1.4 * 1.8 + ic-end ic!\n    ic-t ic@ 0.2 - 0.7 / ic-sm ic-t ic@ ic-end ic@ - .4 - 1.2 / ic-sm - -1.1 * 6.15 + ic-py ic!\n    ic-t ic@ 1 - 1.4 / floor ic-k ic!\n    ic-t ic@ 1 - ic-k ic@ 1.4 * - 0.8 / ic-u ic!\n    ic-k ic@ 0 >= ic-k ic@ ic-nc ic@ < & ic-u ic@ 1 < & if\n      4 ic-u ic@ * 1 ic-u ic@ - * ic-b ic!\n      ic-py ic@ 0.18 ic-b ic@ * - ic-py ic! ic-pz ic@ 0.12 ic-b ic@ * + ic-pz ic! .1 ic-b ic@ * ic-pa ic!\n    then\n  then\n  ic-lid ic@ negate 29 ic-wa\n  ic-py ic@ 30 ic-wy ic-pz ic@ 30 ic-wz ic-pa ic@ 30 ic-wa ;\n: ic-civil-date 730425 + dup 146097 / floor 146097 * - dup ic-civil ic! dup 1460 / floor - ic-civil ic@ 36524 / floor + ic-civil ic@ 146096 / floor - 365 / floor dup 365 * over 4 / floor + swap 100 / floor - ic-civil ic@ swap - dup 5 * 2 + 153 / floor dup 153 * 2 + 5 / floor rot swap - 1 + swap dup 10 < if 3 + else 9 - then swap ;\n: ic-hands\n  ic-mi ic@ ic-sc ic@ 60 / + 60 / 28 ic-wb\n  ic-hr ic@ 12 ic-mod ic-mi ic@ 60 / + ic-sc ic@ 3600 / + 12 / 27 ic-wb ;\n: ic-wisp\n  ic-wi ic! ic-wt ic@ + ic-frac ic-u ic!\n  ic-u ic@ ic-wup ic@ * + ic-wi ic@ ic-wz ic-u ic@ ic-wdy ic@ * + ic-wi ic@ ic-wy ic-u ic@ ic-wdx ic@ * + ic-wi ic@ ic-wx\n  0 ic-wdy ic@ 40 / - ic-wi ic@ ic-wa ic-wdx ic@ 40 / ic-wi ic@ ic-wb\n  ic-u ic@ 100 * ic-wfi ic@ / ic-sm 1 ic-u ic@ 100 * ic-wfo ic@ - 100 ic-wfo ic@ - / ic-sm - * ic-wop ic@ * 3051 ic-wi ic@ write-actor-mailbox\n  ic-u ic@ ic-wgr ic@ * ic-wsz ic@ + ic-u ic!\n  ic-u ic@ 3040 ic-wi ic@ write-actor-mailbox\n  ic-u ic@ 3041 ic-wi ic@ write-actor-mailbox\n  ic-u ic@ 3042 ic-wi ic@ write-actor-mailbox\n  ;\n: ic-life\n  ic-sea-motion ic-sea-on ic! ic-boat-motion ic-boat-on ic!\n  ic-t ic@ 4 / sin-rev .04 * ic-boat-on ic@ * -0.6 + 171 ic-wz\n  ic-t ic@ 4 / .25 + sin-rev .012 * ic-boat-on ic@ * 171 ic-wb\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.6 + 16 ic-wz\n  ic-t ic@ 6 / 0 + sin-rev .45 * ic-sea-on ic@ * -11.65 + 172 ic-wy\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.54 + 172 ic-wz\n  ic-t ic@ 6 / 0.333333333 + sin-rev .45 * ic-sea-on ic@ * -11.65 + 173 ic-wy\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.54 + 173 ic-wz\n  ic-t ic@ 6 / 0.666666667 + sin-rev .45 * ic-sea-on ic@ * -11.65 + 174 ic-wy\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.54 + 174 ic-wz\n  8.7 ic-t ic@ 1 / ic-frac 0.75 * - 175 ic-wz\n  ic-t ic@ 4 / 0 + sin-rev .025 * 176 ic-wa\n  ic-t ic@ 5 / 0 + cos-rev .02 * 176 ic-wb\n  ic-t ic@ 4 / 0.17 + sin-rev .025 * 177 ic-wa\n  ic-t ic@ 5 / 0.29 + cos-rev .02 * 177 ic-wb\n  ic-t ic@ 4 / 0.34 + sin-rev .025 * 178 ic-wa\n  ic-t ic@ 5 / 0.58 + cos-rev .02 * 178 ic-wb\n  ic-t ic@ 4 / 0.51 + sin-rev .025 * 179 ic-wa\n  ic-t ic@ 5 / 0.87 + cos-rev .02 * 179 ic-wb\n  ic-t ic@ 4 / 0.68 + sin-rev .025 * 180 ic-wa\n  ic-t ic@ 5 / 1.16 + cos-rev .02 * 180 ic-wb\n  ic-t ic@ 4 / 0.85 + sin-rev .025 * 181 ic-wa\n  ic-t ic@ 5 / 1.45 + cos-rev .02 * 181 ic-wb\n  ic-t ic@ 4 / 1.02 + sin-rev .025 * 182 ic-wa\n  ic-t ic@ 5 / 1.74 + cos-rev .02 * 182 ic-wb\n  ic-t ic@ 4 / 1.19 + sin-rev .025 * 183 ic-wa\n  ic-t ic@ 5 / 2.03 + cos-rev .02 * 183 ic-wb\n  ic-t ic@ 3 / 0 + sin-rev .12 * 184 ic-wc\n  ic-t ic@ 3 / 0.37 + sin-rev .12 * 185 ic-wc\n  ic-t ic@ 3 / 0.74 + sin-rev .12 * 186 ic-wc\n  ic-t ic@ 3 / 1.11 + sin-rev .12 * 187 ic-wc\n  ic-t ic@ 3 / 1.48 + sin-rev .12 * 188 ic-wc\n  ic-t ic@ ic-smoke-cycle 0 = if 6 else ic-smoke-cycle 1 = if 9 else ic-smoke-cycle 2 = if 12 else 18 then then then / ic-wt ic! ic-t ic@ ic-wind * ic-wind-cycle 0 = if 60 else ic-wind-cycle 1 = if 120 else ic-wind-cycle 2 = if 300 else 600 then then then / ic-u ic!\n  ic-u ic@ cos-rev ic-smoke-drift * 100 / ic-wdx ic! ic-u ic@ sin-rev ic-smoke-drift * 100 / ic-wdy ic!\n  ic-smoke-rise 100 / ic-wup ic! ic-smoke-size 100 / ic-wsz ic! ic-smoke-growth 100 / ic-wgr ic!\n  ic-smoke-fade-in ic-wfi ic! ic-smoke-fade-out ic-wfo ic! ic-smoke-opacity 100 / ic-wop ic!\n  ic-smoke-spacing 100 / ic-wsp ic!\n  -9.956577229 7.706882484 7.083666667 0 ic-wsp ic@ * 0 + 85 ic-wisp\n  -9.956577229 7.706882484 7.083666667 0 ic-wsp ic@ * 0.5 + 86 ic-wisp\n  9.488661519 8.607785545 7.203333333 1 ic-wsp ic@ * 0 + 89 ic-wisp\n  9.488661519 8.607785545 7.203333333 1 ic-wsp ic@ * 0.5 + 90 ic-wisp\n  -15.611862484 6.517263419 6.709314555 2 ic-wsp ic@ * 0 + 93 ic-wisp\n  -15.611862484 6.517263419 6.709314555 2 ic-wsp ic@ * 0.5 + 94 ic-wisp\n  15.620039157 6.220503948 6.527777778 3 ic-wsp ic@ * 0 + 97 ic-wisp\n  15.620039157 6.220503948 6.527777778 3 ic-wsp ic@ * 0.5 + 98 ic-wisp\n  -5.264857401 12.96420406 7.263333333 4 ic-wsp ic@ * 0 + 101 ic-wisp\n  -5.264857401 12.96420406 7.263333333 4 ic-wsp ic@ * 0.5 + 102 ic-wisp\n  7.325147572 14.109849328 8.136666667 5 ic-wsp ic@ * 0 + 105 ic-wisp\n  7.325147572 14.109849328 8.136666667 5 ic-wsp ic@ * 0.5 + 106 ic-wisp\n  -22.313737484 5.174325755 4.678339682 6 ic-wsp ic@ * 0 + 109 ic-wisp\n  -22.313737484 5.174325755 4.678339682 6 ic-wsp ic@ * 0.5 + 110 ic-wisp\n  21.332056499 7.853560768 6.583333333 7 ic-wsp ic@ * 0 + 113 ic-wisp\n  21.332056499 7.853560768 6.583333333 7 ic-wsp ic@ * 0.5 + 114 ic-wisp\n  -13.534081458 11.228153798 7.752133333 8 ic-wsp ic@ * 0 + 117 ic-wisp\n  -13.534081458 11.228153798 7.752133333 8 ic-wsp ic@ * 0.5 + 118 ic-wisp\n  14.808167621 11.728548213 7.29752 9 ic-wsp ic@ * 0 + 121 ic-wisp\n  14.808167621 11.728548213 7.29752 9 ic-wsp ic@ * 0.5 + 122 ic-wisp\n  16.879018372 15.570890802 8.012666667 10 ic-wsp ic@ * 0 + 125 ic-wisp\n  16.879018372 15.570890802 8.012666667 10 ic-wsp ic@ * 0.5 + 126 ic-wisp\n  -19.713338954 9.723213264 7.028853333 11 ic-wsp ic@ * 0 + 129 ic-wisp\n  -19.713338954 9.723213264 7.028853333 11 ic-wsp ic@ * 0.5 + 130 ic-wisp\n  19.136537484 11.743725755 7.301653333 12 ic-wsp ic@ * 0 + 133 ic-wisp\n  19.136537484 11.743725755 7.301653333 12 ic-wsp ic@ * 0.5 + 134 ic-wisp\n  -21.9157 13.634679677 7.860333333 13 ic-wsp ic@ * 0 + 137 ic-wisp\n  -21.9157 13.634679677 7.860333333 13 ic-wsp ic@ * 0.5 + 138 ic-wisp\n  0.998848767 14.554873446 8.076986667 14 ic-wsp ic@ * 0 + 141 ic-wisp\n  0.998848767 14.554873446 8.076986667 14 ic-wsp ic@ * 0.5 + 142 ic-wisp\n  12.034142599 15.01620406 7.936933333 15 ic-wsp ic@ * 0 + 145 ic-wisp\n  12.034142599 15.01620406 7.936933333 15 ic-wsp ic@ * 0.5 + 146 ic-wisp\n  -10.298947572 15.711349328 8.15 16 ic-wsp ic@ * 0 + 149 ic-wisp\n  -10.298947572 15.711349328 8.15 16 ic-wsp ic@ * 0.5 + 150 ic-wisp\n  -22.099820041 -4.01220699 3.25 17 ic-wsp ic@ * 0 + 153 ic-wisp\n  -22.099820041 -4.01220699 3.25 17 ic-wsp ic@ * 0.5 + 154 ic-wisp\n  -17.258737484 14.685525755 7.693893333 20 ic-wsp ic@ * 0 + 161 ic-wisp\n  -17.258737484 14.685525755 7.693893333 20 ic-wsp ic@ * 0.5 + 162 ic-wisp ;\n: ic-sky\n  ic-sod ic@ 19800 - 3600 / ic-sm 1 ic-sod ic@ 63000 - 3600 / ic-sm - * ic-day ic!\n  ic-day ic@ 1 ic-day ic@ - * 4 * ic-warm ic!\n  ic-day ic@ 3051 191 write-actor-mailbox\n  ic-warm ic@ .45 * 3051 193 write-actor-mailbox\n  ic-day ic@ 3051 192 write-actor-mailbox\n  ic-warm ic@ .45 * 3051 194 write-actor-mailbox\n  ic-sky-detail ic-sky-low ic!\n  ic-day ic@ .999 < ic-sky-visible ic-sky-low ic@ 0 = & & if 1 else 0 then 284 ic!\n  ic-day ic@ .001 > ic-sky-visible ic-sky-low ic@ 0 = & & if 1 else 0 then 285 ic!\n  ic-warm ic@ .005 > ic-sky-visible ic-sky-low ic@ 0 = & & if 1 else 0 then 286 ic!\n  ic-day ic@ .999 < ic-sky-visible ic-sky-low ic@ 1 = & & if 1 else 0 then 329 ic!\n  ic-day ic@ .001 > ic-sky-visible ic-sky-low ic@ 1 = & & if 1 else 0 then 330 ic!\n  ic-warm ic@ .005 > ic-sky-visible ic-sky-low ic@ 1 = & & if 1 else 0 then 331 ic!\n  0.2 ic-day ic@ 0.58 * + ic-warm ic@ 0.14 * + 3048 9 write-actor-mailbox\n  0.24 ic-day ic@ 0.52 * + ic-warm ic@ 0.04 * + 3049 9 write-actor-mailbox\n  0.36 ic-day ic@ 0.33 * + ic-warm ic@ 0 * + 3050 9 write-actor-mailbox\n  0.28 ic-day ic@ 0.36 * + ic-warm ic@ 0.04 * + 3048 8 write-actor-mailbox\n  0.31 ic-day ic@ 0.32 * + ic-warm ic@ 0.01 * + 3049 8 write-actor-mailbox\n  0.42 ic-day ic@ 0.2 * + ic-warm ic@ 0 * + 3050 8 write-actor-mailbox ;\n: ic-homes\n  ic-houses ic-nh ic! ic-lights ic-li ic! ic-smoke ic-smk ic!\n  0 ic-nh ic@ < if 1 else 0 then dup 200 ic! ic-li ic@ & ic-mday ic@ 1050 >= ic-mday ic@ 330 < | & if 1 else 0 then 230 ic!\n  0 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 300 ic!\n  1 ic-nh ic@ < if 1 else 0 then dup 201 ic! ic-li ic@ & ic-mday ic@ 1087.5 >= ic-mday ic@ 367.5 < | & if 1 else 0 then 231 ic!\n  1 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 301 ic!\n  2 ic-nh ic@ < if 1 else 0 then dup 202 ic! ic-li ic@ & ic-mday ic@ 1065 >= ic-mday ic@ 345 < | & if 1 else 0 then 232 ic!\n  2 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 302 ic!\n  3 ic-nh ic@ < if 1 else 0 then dup 203 ic! ic-li ic@ & ic-mday ic@ 1102.5 >= ic-mday ic@ 382.5 < | & if 1 else 0 then 233 ic!\n  3 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 303 ic!\n  4 ic-nh ic@ < if 1 else 0 then dup 204 ic! ic-li ic@ & ic-mday ic@ 1080 >= ic-mday ic@ 360 < | & if 1 else 0 then 234 ic!\n  4 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 304 ic!\n  5 ic-nh ic@ < if 1 else 0 then dup 205 ic! ic-li ic@ & ic-mday ic@ 1057.5 >= ic-mday ic@ 337.5 < | & if 1 else 0 then 235 ic!\n  5 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 305 ic!\n  6 ic-nh ic@ < if 1 else 0 then dup 206 ic! ic-li ic@ & ic-mday ic@ 1095 >= ic-mday ic@ 375 < | & if 1 else 0 then 236 ic!\n  6 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 306 ic!\n  7 ic-nh ic@ < if 1 else 0 then dup 207 ic! ic-li ic@ & ic-mday ic@ 1072.5 >= ic-mday ic@ 352.5 < | & if 1 else 0 then 237 ic!\n  7 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 307 ic!\n  8 ic-nh ic@ < if 1 else 0 then dup 208 ic! ic-li ic@ & ic-mday ic@ 1050 >= ic-mday ic@ 330 < | & if 1 else 0 then 238 ic!\n  8 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 308 ic!\n  9 ic-nh ic@ < if 1 else 0 then dup 209 ic! ic-li ic@ & ic-mday ic@ 1087.5 >= ic-mday ic@ 367.5 < | & if 1 else 0 then 239 ic!\n  9 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 309 ic!\n  10 ic-nh ic@ < if 1 else 0 then dup 210 ic! ic-li ic@ & ic-mday ic@ 1065 >= ic-mday ic@ 345 < | & if 1 else 0 then 240 ic!\n  10 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 310 ic!\n  11 ic-nh ic@ < if 1 else 0 then dup 211 ic! ic-li ic@ & ic-mday ic@ 1102.5 >= ic-mday ic@ 382.5 < | & if 1 else 0 then 241 ic!\n  11 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 311 ic!\n  12 ic-nh ic@ < if 1 else 0 then dup 212 ic! ic-li ic@ & ic-mday ic@ 1080 >= ic-mday ic@ 360 < | & if 1 else 0 then 242 ic!\n  12 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 312 ic!\n  13 ic-nh ic@ < if 1 else 0 then dup 213 ic! ic-li ic@ & ic-mday ic@ 1057.5 >= ic-mday ic@ 337.5 < | & if 1 else 0 then 243 ic!\n  13 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 313 ic!\n  14 ic-nh ic@ < if 1 else 0 then dup 214 ic! ic-li ic@ & ic-mday ic@ 1095 >= ic-mday ic@ 375 < | & if 1 else 0 then 244 ic!\n  14 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 314 ic!\n  15 ic-nh ic@ < if 1 else 0 then dup 215 ic! ic-li ic@ & ic-mday ic@ 1072.5 >= ic-mday ic@ 352.5 < | & if 1 else 0 then 245 ic!\n  15 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 315 ic!\n  16 ic-nh ic@ < if 1 else 0 then dup 216 ic! ic-li ic@ & ic-mday ic@ 1050 >= ic-mday ic@ 330 < | & if 1 else 0 then 246 ic!\n  16 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 316 ic!\n  17 ic-nh ic@ < if 1 else 0 then dup 217 ic! ic-li ic@ & ic-mday ic@ 1087.5 >= ic-mday ic@ 367.5 < | & if 1 else 0 then 247 ic!\n  17 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 317 ic!\n  18 ic-nh ic@ < if 1 else 0 then dup 218 ic! ic-li ic@ & ic-mday ic@ 1065 >= ic-mday ic@ 345 < | & if 1 else 0 then 248 ic!\n  18 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 318 ic!\n  19 ic-nh ic@ < if 1 else 0 then dup 219 ic! ic-li ic@ & ic-mday ic@ 1102.5 >= ic-mday ic@ 382.5 < | & if 1 else 0 then 249 ic!\n  19 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 319 ic!\n  20 ic-nh ic@ < if 1 else 0 then dup 220 ic! ic-li ic@ & ic-mday ic@ 1080 >= ic-mday ic@ 360 < | & if 1 else 0 then 250 ic!\n  20 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 320 ic!\n  21 ic-nh ic@ < if 1 else 0 then dup 221 ic! ic-li ic@ & ic-mday ic@ 1057.5 >= ic-mday ic@ 337.5 < | & if 1 else 0 then 251 ic!\n  21 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 321 ic!\n  22 ic-nh ic@ < if 1 else 0 then dup 222 ic! ic-li ic@ & ic-mday ic@ 1095 >= ic-mday ic@ 375 < | & if 1 else 0 then 252 ic!\n  22 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 322 ic!\n  23 ic-nh ic@ < if 1 else 0 then dup 223 ic! ic-li ic@ & ic-mday ic@ 1072.5 >= ic-mday ic@ 352.5 < | & if 1 else 0 then 253 ic!\n  23 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 323 ic!\n  ic-surf if 1 else 0 then 324 ic!\n  ic-fall if 1 else 0 then 325 ic!\n  ic-grass if 1 else 0 then 326 ic!\n  ic-birds if 1 else 0 then 327 ic!\n  INDEXOF_WALL_DAY ic@ ic-civil-date ic-dom ic! ic-month ic! ic-month ic@ 12 = ic-dom ic@ 11 >= & ic-dom ic@ 24 <= & ic-seasonal & if 1 else 0 then 328 ic!\n  ic-li ic@ ic-mday ic@ 1040 >= ic-mday ic@ 345 < | & if 1 else 0 then 280 ic!\n  ic-numerals ic-nu ic!\n  ic-nu ic@ 0 = ic-hr ic@ 12 < & if 1 else 0 then 287 ic! ic-nu ic@ 0 = ic-hr ic@ 12 >= & if 1 else 0 then 288 ic!\n  ic-nu ic@ 1 = if 1 else 0 then 289 ic!\n  ic-nu ic@ 2 = ic-hr ic@ 12 < & if 1 else 0 then 281 ic! ic-nu ic@ 2 = ic-hr ic@ 12 >= & if 1 else 0 then 282 ic! ;\n: ic-front 0 dup 5 ic-wx 7 ic-wx -26 dup 5 ic-wy 7 ic-wy 9 dup 5 ic-wz 7 ic-wz 0 6 ic-wx 5.5 6 ic-wy 4.6 6 ic-wz ;\n: ic-leg0 ic-uu ic@ 0 - 0.110757725 / ic-u2 ic!\n  ic-u2 ic@ 10.189361365 * -23.123280724 + ic-u2 ic@ * 3.933919359 + ic-u2 ic@ * 0 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -17.163054333 * 32.043205185 + ic-u2 ic@ * 1.619849148 + ic-u2 ic@ * -26 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 7.221339635 * -12.191590869 + ic-u2 ic@ * 0.370251234 + ic-u2 ic@ * 9 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 23.042050742 * -40.356120953 + ic-u2 ic@ * 2.314070211 + ic-u2 ic@ * 0 + 6 ic-wx\n  ic-u2 ic@ 9.785034874 * -15.524733169 + ic-u2 ic@ * 3.239698296 + ic-u2 ic@ * 5.5 + 6 ic-wy\n  ic-u2 ic@ 3.535297323 * -6.183236982 + ic-u2 ic@ * 0.647939659 + ic-u2 ic@ * 4.6 + 6 ic-wz\n ;\n: ic-leg1 ic-uu ic@ 0.110757725 - 0.06842286 / ic-u2 ic!\n  ic-u2 ic@ 8.112153864 * -10.856711858 + ic-u2 ic@ * -7.255442006 + ic-u2 ic@ * -9 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 3.327104493 * -5.610007973 + ic-u2 ic@ * 8.782903481 + ic-u2 ic@ * -9.5 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 2.066615209 * 0.184473192 + ic-u2 ic@ * -1.451088401 + ic-u2 ic@ * 4.4 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -1.757348419 * 7.48532895 + ic-u2 ic@ * -5.727980531 + ic-u2 ic@ * -15 + 6 ic-wx\n  ic-u2 ic@ -8.162973887 * 12.208310465 + ic-u2 ic@ * 0.954663422 + ic-u2 ic@ * 3 + 6 ic-wy\n  ic-u2 ic@ -0.46970378 * 1.357061443 + ic-u2 ic@ * -0.687357664 + ic-u2 ic@ * 2.6 + 6 ic-wz\n ;\n: ic-leg2 ic-uu ic@ 0.179180585 - 0.086667243 / ic-u2 ic!\n  ic-u2 ic@ 1.969328913 * 3.398266957 + ic-u2 ic@ * -5.86759587 + ic-u2 ic@ * -19 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -2.984096288 * 4.0282973 + ic-u2 ic@ * 9.555798988 + ic-u2 ic@ * -3 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -8.371937825 * 12.689641436 + ic-u2 ic@ * 6.48229639 + ic-u2 ic@ * 5.2 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -6.133707329 * 10.104339441 + ic-u2 ic@ * 5.029367888 + ic-u2 ic@ * -15 + 6 ic-wx\n  ic-u2 ic@ 3.471277425 * -7.588914733 + ic-u2 ic@ * 1.117637309 + ic-u2 ic@ * 8 + 6 ic-wy\n  ic-u2 ic@ -1.070699901 * 1.488353785 + ic-u2 ic@ * 0.782346116 + ic-u2 ic@ * 2.8 + 6 ic-wz\n ;\n: ic-leg3 ic-uu ic@ 0.265847828 - 0.103477988 / ic-u2 ic!\n  ic-u2 ic@ -6.187354682 * 13.524279464 + ic-u2 ic@ * 8.163075218 + ic-u2 ic@ * -19.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -2.09300437 * 0.153109095 + ic-u2 ic@ * 10.339895276 + ic-u2 ic@ * 7.6 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 1.691896848 * -5.746131062 + ic-u2 ic@ * 8.054234215 + ic-u2 ic@ * 16 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 8.172601192 * -10.335676409 + ic-u2 ic@ * 8.163075218 + ic-u2 ic@ * -6 + 6 ic-wx\n  ic-u2 ic@ 5.10047234 * -5.746832224 + ic-u2 ic@ * -4.353640116 + ic-u2 ic@ * 5 + 6 ic-wy\n  ic-u2 ic@ 1.198933562 * -1.851979579 + ic-u2 ic@ * 0.653046017 + ic-u2 ic@ * 4 + 6 ic-wz\n ;\n: ic-leg4 ic-uu ic@ 0.369325816 - 0.086081179 / ic-u2 ic!\n  ic-u2 ic@ -5.623082962 * 6.772653062 + ic-u2 ic@ * 13.8504299 + ic-u2 ic@ * -4 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -1.622159328 * -2.410740318 + ic-u2 ic@ * 3.632899646 + ic-u2 ic@ * 16 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -1.295400305 * -1.066937063 + ic-u2 ic@ * 1.362337367 + ic-u2 ic@ * 20 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -12.600895877 * 18.610421851 + ic-u2 ic@ * 9.990474026 + ic-u2 ic@ * 0 + 6 ic-wx\n  ic-u2 ic@ -0.070184646 * 4.524297102 + ic-u2 ic@ * -0.454112456 + ic-u2 ic@ * 0 + 6 ic-wy\n  ic-u2 ic@ -1.313000661 * 1.858888205 + ic-u2 ic@ * 0.454112456 + ic-u2 ic@ * 4 + 6 ic-wz\n ;\n: ic-leg5 ic-uu ic@ 0.455406995 - 0.098732104 / ic-u2 ic!\n  ic-u2 ic@ 2.223848002 * -6.697360864 + ic-u2 ic@ * 12.073512862 + ic-u2 ic@ * 11 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 4.400506925 * -10.055565899 + ic-u2 ic@ * -6.944941027 + ic-u2 ic@ * 15.6 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 4.435117351 * -8.092855022 + ic-u2 ic@ * -5.342262328 + ic-u2 ic@ * 19 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -0.987789133 * -5.60358077 + ic-u2 ic@ * 10.791369903 + ic-u2 ic@ * 16 + 6 ic-wx\n  ic-u2 ic@ -27.395018572 * 31.778946381 + ic-u2 ic@ * 9.616072191 + ic-u2 ic@ * 4 + 6 ic-wy\n  ic-u2 ic@ -1.098298209 * 0.331185092 + ic-u2 ic@ * 0.267113116 + ic-u2 ic@ * 5 + 6 ic-wz\n ;\n: ic-leg6 ic-uu ic@ 0.554139098 - 0.076575603 / ic-u2 ic!\n  ic-u2 ic@ -1.517611403 * -0.732053456 + ic-u2 ic@ * 4.14966486 + ic-u2 ic@ * 18.6 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 1.809955598 * -3.064507646 + ic-u2 ic@ * -10.745447952 + ic-u2 ic@ * 3 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 0.244781741 * 0.532597938 + ic-u2 ic@ * -6.377379679 + ic-u2 ic@ * 10 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 9.225829057 * -16.804988094 + ic-u2 ic@ * -2.620840964 + ic-u2 ic@ * 20.2 + 6 ic-wx\n  ic-u2 ic@ 36.145369678 * -59.156460441 + ic-u2 ic@ * -6.988909237 + ic-u2 ic@ * 18 + 6 ic-wy\n  ic-u2 ic@ 3.336726753 * -5.202138079 + ic-u2 ic@ * -1.834588675 + ic-u2 ic@ * 4.5 + 6 ic-wz\n ;\n: ic-leg7 ic-uu ic@ 0.630714701 - 0.050553079 / ic-u2 ic!\n  ic-u2 ic@ 2.034985144 * -5.802261407 + ic-u2 ic@ * -1.232723737 + ic-u2 ic@ * 20.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 3.105380055 * -2.549976506 + ic-u2 ic@ * -7.55540355 + ic-u2 ic@ * -9 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -0.422477973 * 1.444639392 + ic-u2 ic@ * -3.02216142 + ic-u2 ic@ * 4.4 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -4.109669496 * 5.756339517 + ic-u2 ic@ * -5.646670021 + ic-u2 ic@ * 10 + 6 ic-wx\n  ic-u2 ic@ -14.595695626 * 27.729974541 + ic-u2 ic@ * -11.134278915 + ic-u2 ic@ * -12 + 6 ic-wy\n  ic-u2 ic@ -1.255882112 * 2.72719754 + ic-u2 ic@ * -1.471315428 + ic-u2 ic@ * 0.8 + 6 ic-wz\n ;\n: ic-leg8 ic-uu ic@ 0.68126778 - 0.043309987 / ic-u2 ic!\n  ic-u2 ic@ 1.717002796 * -3.449293915 + ic-u2 ic@ * -5.767708881 + ic-u2 ic@ * 15.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -3.777575576 * 7.438359181 + ic-u2 ic@ * -2.860783605 + ic-u2 ic@ * -16 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 0.273599764 * 0.326083683 + ic-u2 ic@ * -1.199683447 + ic-u2 ic@ * 2.4 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 4.54186322 * -7.004862694 + ic-u2 ic@ * -5.537000526 + ic-u2 ic@ * 6 + 6 ic-wx\n  ic-u2 ic@ 3.827832769 * -5.28924948 + ic-u2 ic@ * 0.46141671 + ic-u2 ic@ * -10 + 6 ic-wy\n  ic-u2 ic@ -0.524338912 * 0.739772228 + ic-u2 ic@ * 0.184566684 + ic-u2 ic@ * 0.8 + 6 ic-wz\n ;\n: ic-leg9 ic-uu ic@ 0.724577767 - 0.146866292 / ic-u2 ic!\n  ic-u2 ic@ 21.24936424 * -21.264652563 + ic-u2 ic@ * -25.484711677 + ic-u2 ic@ * 8 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -7.842205542 * 7.725413571 + ic-u2 ic@ * 2.316791971 + ic-u2 ic@ * -15.2 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 1.166048463 * -0.292765251 + ic-u2 ic@ * 0.926716788 + ic-u2 ic@ * 1.8 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 16.987617275 * -14.90875353 + ic-u2 ic@ * -20.078863745 + ic-u2 ic@ * -2 + 6 ic-wx\n  ic-u2 ic@ -0.567947637 * 2.934363696 + ic-u2 ic@ * 4.633583941 + ic-u2 ic@ * -11 + 6 ic-wy\n  ic-u2 ic@ 2.121923331 * -2.430828928 + ic-u2 ic@ * 0.308905596 + ic-u2 ic@ * 1.2 + 6 ic-wz\n ;\n: ic-leg10 ic-uu ic@ 0.871444059 - 0.128555941 / ic-u2 ic!\n  ic-u2 ic@ -34.167995276 * 55.402071193 + ic-u2 ic@ * -3.734075917 + ic-u2 ic@ * -17.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 22.839148365 * -30.798145877 + ic-u2 ic@ * -5.041002488 + ic-u2 ic@ * -13 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -7.009582909 * 9.048914584 + ic-u2 ic@ * 3.360668325 + ic-u2 ic@ * 3.6 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -36.380551232 * 55.447032253 + ic-u2 ic@ * 0.933518979 + ic-u2 ic@ * -20 + 6 ic-wx\n  ic-u2 ic@ -7.538166717 * 9.336635139 + ic-u2 ic@ * 7.701531578 + ic-u2 ic@ * -4 + 6 ic-wy\n  ic-u2 ic@ -4.460957394 * 6.27397513 + ic-u2 ic@ * 1.586982265 + ic-u2 ic@ * 1.2 + 6 ic-wz\n ;\n: ic-cam\n  ic-still if ic-front else\n  ic-mi ic@ 15 ic-mod 60 * ic-sc ic@ + ic-tq ic!\n  ic-mi ic@ 15 < if 24 else 8 then ic-hold ic!\n  ic-tq ic@ ic-hold ic@ < if ic-front else\n  ic-tq ic@ ic-hold ic@ - 900 ic-hold ic@ - / 4 * ic-frac ic-gg ic!\n  ic-gg ic@ 0.08 < if ic-gg ic@ dup * 6.793478261 * else\n  ic-gg ic@ 0.92 > if 1 1 ic-gg ic@ - dup * 6.793478261 * - else\n  ic-gg ic@ 0.04 - 1.086956522 * then then ic-uu ic!\n  ic-uu ic@ 0.110757725 < if ic-leg0 else\n  ic-uu ic@ 0.179180585 < if ic-leg1 else\n  ic-uu ic@ 0.265847828 < if ic-leg2 else\n  ic-uu ic@ 0.369325816 < if ic-leg3 else\n  ic-uu ic@ 0.455406995 < if ic-leg4 else\n  ic-uu ic@ 0.554139098 < if ic-leg5 else\n  ic-uu ic@ 0.630714701 < if ic-leg6 else\n  ic-uu ic@ 0.68126778 < if ic-leg7 else\n  ic-uu ic@ 0.724577767 < if ic-leg8 else\n  ic-uu ic@ 0.871444059 < if ic-leg9 else\n  ic-leg10 then then then then then then then then then then \n  then then ;\n: ic-tick\n  INDEXOF_WALL_SECOND ic@ ic-sc ic! INDEXOF_WALL_MINUTE ic@ ic-mi ic! INDEXOF_WALL_HOUR ic@ ic-hr ic!\n  ic-mi ic@ 60 * ic-sc ic@ + ic-t ic!\n  ic-hr ic@ 3600 * ic-t ic@ + ic-sod ic!\n  ic-time-preview ic-tod ic!\n  ic-tod ic@ 1 = if 21600 ic-sod ic! then\n  ic-tod ic@ 2 = if 43200 ic-sod ic! then\n  ic-tod ic@ 3 = if 64800 ic-sod ic! then\n  ic-tod ic@ 4 = if 82800 ic-sod ic! then\n  ic-sod ic@ 60 / floor ic-mday ic!\n  ic-t ic@ 24 < ic-show ic!\n  ic-show-words ic-solo-words ic-hands ic-clockwork if ic-lad1 ic-lad2 ic-lad3 ic-lad4 ic-lad5 ic-lad6 ic-lad7 ic-lad8 ic-lad9 ic-lad10 ic-lad11 ic-lad12 ic-lad13 ic-puffin then ic-life ic-sky ic-homes ic-cam ;\nic-tick\n" } }
+		{ 'STR' { 'NAME' "Script" } { 'STR' "\\ Yule Lads' Cove director (wflevels/iceland_cuckoo_village/director.py) (generated; do not edit)\n: ic@ read-mailbox ; : ic! write-mailbox ;\n: ic-sm 0 max 1 min dup dup * swap 2 * 3 swap - * ;\n: ic-frac dup floor - ;\n: ic-mod ( a b -- r ) over over / floor * - ;\n: ic-wx ( v actor -- ) INDEXOF_X_POS swap write-actor-mailbox ;\n: ic-wy ( v actor -- ) INDEXOF_Y_POS swap write-actor-mailbox ;\n: ic-wz ( v actor -- ) INDEXOF_Z_POS swap write-actor-mailbox ;\n: ic-wa ( v actor -- ) INDEXOF_ROTATION_A swap write-actor-mailbox ;\n: ic-wb ( v actor -- ) INDEXOF_ROTATION_B swap write-actor-mailbox ;\n: ic-wc ( v actor -- ) INDEXOF_ROTATION_C swap write-actor-mailbox ;\n: ic-t 600 ;\n: ic-sod 601 ;\n: ic-hr 602 ;\n: ic-mi 603 ;\n: ic-sc 604 ;\n: ic-mday 605 ;\n: ic-show 606 ;\n: ic-o1 607 ;\n: ic-o2 608 ;\n: ic-r1 609 ;\n: ic-r2 610 ;\n: ic-adv 611 ;\n: ic-env 612 ;\n: ic-walk 613 ;\n: ic-gate 614 ;\n: ic-ct1 615 ;\n: ic-ct2 616 ;\n: ic-ct3 617 ;\n: ic-ct4 618 ;\n: ic-q 619 ;\n: ic-x 620 ;\n: ic-y 621 ;\n: ic-z 622 ;\n: ic-c 623 ;\n: ic-e 624 ;\n: ic-g 625 ;\n: ic-wk 626 ;\n: ic-ph 627 ;\n: ic-tb 628 ;\n: ic-w 629 ;\n: ic-cc 630 ;\n: ic-lx 631 ;\n: ic-ly 632 ;\n: ic-sf 633 ;\n: ic-se 634 ;\n: ic-sw 635 ;\n: ic-sg 636 ;\n: ic-lid 637 ;\n: ic-py 638 ;\n: ic-pz 639 ;\n: ic-pa 640 ;\n: ic-nc 641 ;\n: ic-end 642 ;\n: ic-k 643 ;\n: ic-u 644 ;\n: ic-b 645 ;\n: ic-day 646 ;\n: ic-warm 647 ;\n: ic-tq 648 ;\n: ic-hold 649 ;\n: ic-uu 650 ;\n: ic-u2 651 ;\n: ic-gg 652 ;\n: ic-nh 653 ;\n: ic-li 654 ;\n: ic-nu 655 ;\n: ic-civil 656 ;\n: ic-month 657 ;\n: ic-dom 658 ;\n: ic-smk 659 ;\n: ic-sea-on 660 ;\n: ic-boat-on 661 ;\n: ic-sky-low 662 ;\n: ic-tod 663 ;\n: ic-wi 664 ;\n: ic-wt 665 ;\n: ic-wdx 666 ;\n: ic-wdy 667 ;\n: ic-wup 668 ;\n: ic-wsz 669 ;\n: ic-wgr 670 ;\n: ic-wfi 671 ;\n: ic-wfo 672 ;\n: ic-wop 673 ;\n: ic-wsp 674 ;\n: ic-still 10 130 property@ if else drop 0 then ;\n: ic-houses 10 131 property@ if else drop 13 then ;\n: ic-lights 10 129 property@ if else drop 1 then ;\n: ic-numerals 10 133 property@ if else drop 0 then ;\n: ic-seasonal 10 132 property@ if else drop 1 then ;\n: ic-smoke 10 150 property@ if else drop 1 then ;\n: ic-surf 10 139 property@ if else drop 1 then ;\n: ic-fall 10 140 property@ if else drop 1 then ;\n: ic-grass 10 141 property@ if else drop 1 then ;\n: ic-birds 10 142 property@ if else drop 1 then ;\n: ic-sky-visible 10 143 property@ if else drop 1 then ;\n: ic-clockwork 10 144 property@ if else drop 1 then ;\n: ic-sea-motion 10 145 property@ if else drop 1 then ;\n: ic-boat-motion 10 146 property@ if else drop 1 then ;\n: ic-sky-detail 10 147 property@ if else drop 1 then ;\n: ic-wind 10 151 property@ if else drop 1 then ;\n: ic-wind-cycle 10 152 property@ if else drop 2 then ;\n: ic-smoke-cycle 10 153 property@ if else drop 1 then ;\n: ic-smoke-spacing 10 154 property@ if else drop 31 then ;\n: ic-smoke-drift 10 155 property@ if else drop 160 then ;\n: ic-smoke-rise 10 156 property@ if else drop 240 then ;\n: ic-smoke-opacity 10 157 property@ if else drop 45 then ;\n: ic-smoke-size 10 158 property@ if else drop 50 then ;\n: ic-smoke-growth 10 159 property@ if else drop 120 then ;\n: ic-smoke-fade-in 10 160 property@ if else drop 20 then ;\n: ic-smoke-fade-out 10 161 property@ if else drop 55 then ;\n: ic-time-preview 10 148 property@ if else drop 0 then ;\n: ic-show-words\n  ic-t ic@ 0.6 - 1 / ic-sm ic-o1 ic! ic-t ic@ 1.3 - 1.7 / ic-sm ic-o2 ic!\n  ic-t ic@ 16.4 - 3 / ic-sm ic-r1 ic! ic-t ic@ 19.8 - 2.1 / ic-sm ic-r2 ic!\n  ic-t ic@ 3.5 - 3 / 0 max 4 min ic-q ic!\n  ic-q ic@ floor ic-q ic@ ic-frac .5 / ic-sm + 0.4 * ic-adv ic!\n  ic-t ic@ 3.2 - 0.6 / ic-sm 1 ic-t ic@ 15.6 - 0.4 / ic-sm - * ic-env ic!\n  ic-t ic@ 0.6 - 0.3 / ic-sm 1 ic-t ic@ 2.8 - 0.3 / ic-sm - * ic-t ic@ 16.4 - 0.3 / ic-sm 1 ic-t ic@ 21.7 - 0.3 / ic-sm - * + ic-walk ic!\n  ic-t ic@ 0 - 0.8 / ic-sm 1 ic-t ic@ 22 - 1.5 / ic-sm - * ic-gate ic!\n  ic-t ic@ 1.4 - 1.2 / ic-sm ic-ct1 ic! ic-t ic@ 3.2 - 0.6 / ic-sm ic-ct2 ic!\n  ic-t ic@ 16 - 1 / ic-sm ic-ct3 ic! ic-t ic@ 19 - 1 / ic-sm ic-ct4 ic! ;\n: ic-solo-words\n  ic-sc ic@ 0.4 - 1.5 / ic-sm 1 ic-sc ic@ 5.6 - 1.5 / ic-sm - * ic-sf ic! ic-sc ic@ 1.6 - 0.5 / ic-sm 1 ic-sc ic@ 5.4 - 0.4 / ic-sm - * ic-se ic!\n  ic-sc ic@ 0.4 - 0.3 / ic-sm 1 ic-sc ic@ 1.9 - 0.3 / ic-sm - * ic-sc ic@ 5.6 - 0.3 / ic-sm 1 ic-sc ic@ 7.1 - 0.3 / ic-sm - * + ic-sw ic!\n  ic-sc ic@ 0 - 0.6 / ic-sm 1 ic-sc ic@ 7.1 - 0.8 / ic-sm - * ic-sg ic! ;\n: ic-lad1\n  -19.573947748 ic-x ic! 0.056729773 ic-y ic! 0.060998034 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -19.573947748 0.635711172 ic-o1 ic@ * + -0.261763424 ic-o2 ic@ * + ic-adv ic@ - 2.460079821 ic-r1 ic@ * + -1.23402757 ic-r2 ic@ * + ic-x ic!\n    -19.2 ic-adv ic@ - dup * -0.0105 * 3.87072 + 0.056729773 + -1.576664614 ic-o1 ic@ * + -2.550785159 ic-o2 ic@ * + 1.738865522 ic-r1 ic@ * + 3.060584251 ic-r2 ic@ * + ic-y ic!\n    0.060998034 -0.060998034 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.560998034 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.2 - 1 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  else ic-mi ic@ 15 = ic-sc ic@ 8 < & if\n    0.860079821 ic-sf ic@ * -19.573947748 + ic-x ic!\n    -2.133134478 ic-sf ic@ * 0.056729773 + ic-y ic!\n    ic-se ic@ ic-e ic! ic-sc ic@ 1.6 - 1 / ic-ph ic!\n    ic-sw ic@ ic-wk ic! ic-sg ic@ ic-g ic! ic-sc ic@ ic-tb ic!\n  then then\n  ic-e ic@ ic-ph ic@ sin-rev abs * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * 0.24 ic-w ic@ * + ic-z ic!\n  ic-x ic@ 31 ic-wx ic-y ic@ 31 ic-wy ic-z ic@ 31 ic-wz 0 ic-w ic@ * 31 ic-wa ic-cc ic@ 31 ic-wc\n  0.6 ic-lx ic! -0.075 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 32 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 32 ic-wy\n  ic-z ic@ 0 + 32 ic-wz\n  0.05 ic-w ic@ * 32 ic-wa 0 ic-w ic@ * 32 ic-wb ic-cc ic@ 32 ic-wc\n  0.060998034 .25 ic-g ic@ * - 33 ic-wc 0.060998034 .25 ic-g ic@ * + 34 ic-wc ;\n: ic-lad2\n  -16.31850187 ic-x ic! 1.259922232 ic-y ic! 0.051589857 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -16.31850187 0.541453179 ic-o1 ic@ * + -0.222951309 ic-o2 ic@ * + ic-adv ic@ - 2.332554301 ic-r1 ic@ * + -1.051056171 ic-r2 ic@ * + ic-x ic!\n    -16 ic-adv ic@ - dup * -0.0105 * 2.688 + 1.259922232 + -1.611467795 ic-o1 ic@ * + -2.536454437 ic-o2 ic@ * + 1.584258865 ic-r1 ic@ * + 3.128143367 ic-r2 ic@ * + ic-y ic!\n    0.051589857 -0.051589857 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.551589857 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.43 - 2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev 0 max * ic-w ic!\n  ic-c ic@ 0.06 ic-w ic@ * + ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 35 ic-wx ic-y ic@ 35 ic-wy ic-z ic@ 35 ic-wz 0 ic-w ic@ * 35 ic-wa ic-cc ic@ 35 ic-wc\n  0 ic-lx ic! -0.63 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 36 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 36 ic-wy\n  ic-z ic@ 1.05 + 0.15 ic-w ic@ * + 36 ic-wz\n  0 ic-w ic@ * 36 ic-wa 0.12 ic-w ic@ * 36 ic-wb ic-cc ic@ 36 ic-wc\n  0.051589857 .25 ic-g ic@ * - 37 ic-wc 0.051589857 .25 ic-g ic@ * + 38 ic-wc ;\n: ic-lad3\n  -13.059585566 ic-x ic! 2.245400112 ic-y ic! 0.041792979 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -13.059585566 0.441295462 ic-o1 ic@ * + -0.181709896 ic-o2 ic@ * + ic-adv ic@ - 2.197046802 ic-r1 ic@ * + -0.856632368 ic-r2 ic@ * + ic-x ic!\n    -12.8 ic-adv ic@ - dup * -0.0105 * 1.72032 + 2.245400112 + -1.64172419 ic-o1 ic@ * + -2.523995922 ic-o2 ic@ * + 1.435803743 ic-r1 ic@ * + 3.186876368 ic-r2 ic@ * + ic-y ic!\n    0.041792979 -0.041792979 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.541792979 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.66 - 2.4 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 39 ic-wx ic-y ic@ 39 ic-wy ic-z ic@ 39 ic-wz 0 ic-w ic@ * 39 ic-wa ic-cc ic@ 39 ic-wc\n  0 ic-lx ic! -0.51 0.15 ic-w ic@ * + ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 40 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 40 ic-wy\n  ic-z ic@ 0.825 + 1.05 ic-w ic@ * + 40 ic-wz\n  -0.05 ic-w ic@ * 40 ic-wa 0 ic-w ic@ * 40 ic-wb ic-cc ic@ 40 ic-wc\n  0.041792979 .25 ic-g ic@ * - 41 ic-wc 0.041792979 .25 ic-g ic@ * + 42 ic-wc ;\n: ic-lad4\n  -9.797624023 ic-x ic! 3.012597892 ic-y ic! 0.031661257 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -9.797624023 0.335960839 ic-o1 ic@ * + -0.138336816 ic-o2 ic@ * + ic-adv ic@ - 2.054535253 ic-r1 ic@ * + -0.652159276 ic-r2 ic@ * + ic-x ic!\n    -9.6 ic-adv ic@ - dup * -0.0105 * 0.96768 + 3.012597892 + -1.666472416 ic-o1 ic@ * + -2.513805476 ic-o2 ic@ * + 1.294800848 ic-r1 ic@ * + 3.234917044 ic-r2 ic@ * + ic-y ic!\n    0.031661257 -0.031661257 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.531661257 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 3.89 - 1.6 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 43 ic-wx ic-y ic@ 43 ic-wy ic-z ic@ 43 ic-wz 0 ic-w ic@ * 43 ic-wa ic-cc ic@ 43 ic-wc\n  0.48 ic-lx ic! -0.375 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 44 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 44 ic-wy\n  ic-z ic@ 1.2 + 0.225 ic-w ic@ * + 44 ic-wz\n  0.08 ic-w ic@ * 44 ic-wa 0 ic-w ic@ * 44 ic-wb ic-cc ic@ 0.12 ic-w ic@ * + 44 ic-wc\n  0.031661257 .25 ic-g ic@ * - 45 ic-wc 0.031661257 .25 ic-g ic@ * + 46 ic-wc ;\n: ic-lad5\n  -6.533202343 ic-x ic! 3.561008864 ic-y ic! 0.021263008 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -6.533202343 0.226443984 ic-o1 ic@ * + -0.09324164 ic-o2 ic@ * + ic-adv ic@ - 1.90636539 ic-r1 ic@ * + -0.439567733 ic-r2 ic@ * + ic-x ic!\n    -6.4 ic-adv ic@ - dup * -0.0105 * 0.43008 + 3.561008864 + -1.684851068 ic-o1 ic@ * + -2.506237795 ic-o2 ic@ * + 1.162415613 ic-r1 ic@ * + 3.27059325 ic-r2 ic@ * + ic-y ic!\n    0.021263008 -0.021263008 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.521263008 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.12 - 1.2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 47 ic-wx ic-y ic@ 47 ic-wy ic-z ic@ 47 ic-wz 0.05 ic-w ic@ * 47 ic-wa ic-cc ic@ 47 ic-wc\n  0 0.09 ic-w ic@ * + ic-lx ic! -0.75 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 48 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 48 ic-wy\n  ic-z ic@ 0.75 + 48 ic-wz\n  0 ic-w ic@ * 48 ic-wa 0 ic-w ic@ * 48 ic-wb ic-cc ic@ 0.05 ic-w ic@ * + 48 ic-wc\n  0.021263008 .25 ic-g ic@ * - 49 ic-wc 0.021263008 .25 ic-g ic@ * + 50 ic-wc ;\n: ic-lad6\n  -3.26704878 ic-x ic! 3.890229699 ic-y ic! 0.010679156 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    -3.26704878 0.113982926 ic-o1 ic@ * + -0.046934146 ic-o2 ic@ * + ic-adv ic@ - 1.754212193 ic-r1 ic@ * + -0.221260973 ic-r2 ic@ * + ic-x ic!\n    -3.2 ic-adv ic@ - dup * -0.0105 * 0.10752 + 3.890229699 + -1.696174488 ic-o1 ic@ * + -2.501575211 ic-o2 ic@ * + 1.039575693 ic-r1 ic@ * + 3.292574006 ic-r2 ic@ * + ic-y ic!\n    0.010679156 -0.010679156 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.510679156 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.35 - 2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev 0 max * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 51 ic-wx ic-y ic@ 51 ic-wy ic-z ic@ 51 ic-wz 0 ic-w ic@ * 51 ic-wa ic-cc ic@ 51 ic-wc\n  0 ic-lx ic! -0.675 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 52 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 52 ic-wy\n  ic-z ic@ 1.38 + 0.45 ic-w ic@ * + 52 ic-wz\n  0.1 ic-w ic@ * 52 ic-wa 0 ic-w ic@ * 52 ic-wb ic-cc ic@ 52 ic-wc\n  0.010679156 .25 ic-g ic@ * - 53 ic-wc 0.010679156 .25 ic-g ic@ * + 54 ic-wc ;\n: ic-lad7\n  0 ic-x ic! 4 ic-y ic! 0 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    0 ic-adv ic@ - 1.6 ic-r1 ic@ * + ic-x ic!\n    0 ic-adv ic@ - dup * -0.0105 * 0 + 4 + -1.7 ic-o1 ic@ * + -2.5 ic-o2 ic@ * + 0.92688 ic-r1 ic@ * + 3.3 ic-r2 ic@ * + ic-y ic!\n    0 .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.5 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.58 - 2.2 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  else ic-mi ic@ 30 = ic-sc ic@ 8 < & if\n    0 ic-sf ic@ * 0 + ic-x ic!\n    -2.3 ic-sf ic@ * 4 + ic-y ic!\n    ic-se ic@ ic-e ic! ic-sc ic@ 1.6 - 2.2 / ic-ph ic!\n    ic-sw ic@ ic-wk ic! ic-sg ic@ ic-g ic! ic-sc ic@ ic-tb ic!\n  then then\n  ic-e ic@ ic-ph ic@ sin-rev 0 max * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 55 ic-wx ic-y ic@ 55 ic-wy ic-z ic@ 55 ic-wz 0.06 ic-w ic@ * 55 ic-wa ic-cc ic@ 55 ic-wc\n  0.54 ic-lx ic! -0.45 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 56 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 56 ic-wy\n  ic-z ic@ 0.15 + 56 ic-wz\n  0 ic-w ic@ * 56 ic-wa 0 ic-w ic@ * 56 ic-wb ic-cc ic@ 0.22 ic-w ic@ * + 56 ic-wc\n  0 .25 ic-g ic@ * - 57 ic-wc 0 .25 ic-g ic@ * + 58 ic-wc ;\n: ic-lad8\n  3.26704878 ic-x ic! 3.890229699 ic-y ic! -0.010679156 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    3.26704878 -0.113982926 ic-o1 ic@ * + 0.046934146 ic-o2 ic@ * + ic-adv ic@ - 1.445787807 ic-r1 ic@ * + 0.221260973 ic-r2 ic@ * + ic-x ic!\n    3.2 ic-adv ic@ - dup * -0.0105 * 0.10752 + 3.890229699 + -1.696174488 ic-o1 ic@ * + -2.501575211 ic-o2 ic@ * + 0.824535693 ic-r1 ic@ * + 3.292574006 ic-r2 ic@ * + ic-y ic!\n    -0.010679156 0.010679156 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.489320844 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 4.81 - 0.9 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 59 ic-wx ic-y ic@ 59 ic-wy ic-z ic@ 59 ic-wz 0 ic-w ic@ * 59 ic-wa ic-cc ic@ 59 ic-wc\n  0.45 ic-lx ic! -0.75 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 60 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 60 ic-wy\n  ic-z ic@ 1.275 + 0.3 ic-w ic@ * + 60 ic-wz\n  0.15 ic-w ic@ * 60 ic-wa 0 ic-w ic@ * 60 ic-wb ic-cc ic@ 60 ic-wc\n  -0.010679156 .25 ic-g ic@ * - 61 ic-wc -0.010679156 .25 ic-g ic@ * + 62 ic-wc ;\n: ic-lad9\n  6.533202343 ic-x ic! 3.561008864 ic-y ic! -0.021263008 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    6.533202343 -0.226443984 ic-o1 ic@ * + 0.09324164 ic-o2 ic@ * + ic-adv ic@ - 1.29363461 ic-r1 ic@ * + 0.439567733 ic-r2 ic@ * + ic-x ic!\n    6.4 ic-adv ic@ - dup * -0.0105 * 0.43008 + 3.561008864 + -1.684851068 ic-o1 ic@ * + -2.506237795 ic-o2 ic@ * + 0.732335613 ic-r1 ic@ * + 3.27059325 ic-r2 ic@ * + ic-y ic!\n    -0.021263008 0.021263008 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.478736992 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.04 - 2.6 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 63 ic-wx ic-y ic@ 63 ic-wy ic-z ic@ 63 ic-wz 0 ic-w ic@ * 63 ic-wa ic-cc ic@ 63 ic-wc\n  0.45 ic-lx ic! -0.3 0.6 ic-w ic@ * + ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 64 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 64 ic-wy\n  ic-z ic@ 1.5 + 64 ic-wz\n  0.06 ic-w ic@ * 64 ic-wa 0 ic-w ic@ * 64 ic-wb ic-cc ic@ 64 ic-wc\n  -0.021263008 .25 ic-g ic@ * - 65 ic-wc -0.021263008 .25 ic-g ic@ * + 66 ic-wc ;\n: ic-lad10\n  9.797624023 ic-x ic! 3.012597892 ic-y ic! -0.031661257 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    9.797624023 -0.335960839 ic-o1 ic@ * + 0.138336816 ic-o2 ic@ * + ic-adv ic@ - 1.145464747 ic-r1 ic@ * + 0.652159276 ic-r2 ic@ * + ic-x ic!\n    9.6 ic-adv ic@ - dup * -0.0105 * 0.96768 + 3.012597892 + -1.666472416 ic-o1 ic@ * + -2.513805476 ic-o2 ic@ * + 0.649680848 ic-r1 ic@ * + 3.234917044 ic-r2 ic@ * + ic-y ic!\n    -0.031661257 0.031661257 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.468338743 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.27 - 2.4 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ 0.04 ic-w ic@ * + ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 67 ic-wx ic-y ic@ 67 ic-wy ic-z ic@ 67 ic-wz 0 ic-w ic@ * 67 ic-wa ic-cc ic@ 67 ic-wc\n  0 0.45 ic-w ic@ * + ic-lx ic! -0.675 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 68 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 68 ic-wy\n  ic-z ic@ 1.65 + 68 ic-wz\n  0 ic-w ic@ * 68 ic-wa 0 ic-w ic@ * 68 ic-wb ic-cc ic@ 68 ic-wc\n  -0.031661257 .25 ic-g ic@ * - 69 ic-wc -0.031661257 .25 ic-g ic@ * + 70 ic-wc ;\n: ic-lad11\n  13.059585566 ic-x ic! 2.245400112 ic-y ic! -0.041792979 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    13.059585566 -0.441295462 ic-o1 ic@ * + 0.181709896 ic-o2 ic@ * + ic-adv ic@ - 1.002953198 ic-r1 ic@ * + 0.856632368 ic-r2 ic@ * + ic-x ic!\n    12.8 ic-adv ic@ - dup * -0.0105 * 1.72032 + 2.245400112 + -1.64172419 ic-o1 ic@ * + -2.523995922 ic-o2 ic@ * + 0.575643743 ic-r1 ic@ * + 3.186876368 ic-r2 ic@ * + ic-y ic!\n    -0.041792979 0.041792979 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.458207021 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.5 - 1.8 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ ic-ph ic@ sin-rev * ic-w ic!\n  ic-c ic@ 0.08 ic-w ic@ * + ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * 0.06 ic-w ic@ * + ic-z ic!\n  ic-x ic@ 71 ic-wx ic-y ic@ 71 ic-wy ic-z ic@ 71 ic-wz 0 ic-w ic@ * 71 ic-wa ic-cc ic@ 71 ic-wc\n  0.51 ic-lx ic! -0.45 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 72 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 72 ic-wy\n  ic-z ic@ 1.2 + 0.15 ic-w ic@ * + 72 ic-wz\n  0 ic-w ic@ * 72 ic-wa 0 ic-w ic@ * 72 ic-wb ic-cc ic@ 72 ic-wc\n  -0.041792979 .25 ic-g ic@ * - 73 ic-wc -0.041792979 .25 ic-g ic@ * + 74 ic-wc ;\n: ic-lad12\n  16.31850187 ic-x ic! 1.259922232 ic-y ic! -0.051589857 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    16.31850187 -0.541453179 ic-o1 ic@ * + 0.222951309 ic-o2 ic@ * + ic-adv ic@ - 0.867445699 ic-r1 ic@ * + 1.051056171 ic-r2 ic@ * + ic-x ic!\n    16 ic-adv ic@ - dup * -0.0105 * 2.688 + 1.259922232 + -1.611467795 ic-o1 ic@ * + -2.536454437 ic-o2 ic@ * + 0.509058865 ic-r1 ic@ * + 3.128143367 ic-r2 ic@ * + ic-y ic!\n    -0.051589857 0.051589857 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.448410143 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.73 - 3 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 75 ic-wx ic-y ic@ 75 ic-wy ic-z ic@ 75 ic-wz 0 ic-w ic@ * 75 ic-wa ic-cc ic@ 75 ic-wc\n  0.45 ic-lx ic! -0.3 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 76 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 76 ic-wy\n  ic-z ic@ 1.35 + 0.675 ic-w ic@ * + 76 ic-wz\n  0 ic-w ic@ * 76 ic-wa 0 ic-w ic@ * 76 ic-wb ic-cc ic@ 76 ic-wc\n  -0.051589857 .25 ic-g ic@ * - 77 ic-wc -0.051589857 .25 ic-g ic@ * + 78 ic-wc ;\n: ic-lad13\n  19.573947748 ic-x ic! 0.056729773 ic-y ic! -0.060998034 ic-c ic! 0 ic-e ic! 0 ic-g ic! 0 ic-wk ic! 0 ic-ph ic! 0 ic-tb ic!\n  ic-show ic@ if\n    19.573947748 -0.635711172 ic-o1 ic@ * + 0.261763424 ic-o2 ic@ * + ic-adv ic@ - 0.739920179 ic-r1 ic@ * + 1.23402757 ic-r2 ic@ * + ic-x ic!\n    19.2 ic-adv ic@ - dup * -0.0105 * 3.87072 + 0.056729773 + -1.576664614 ic-o1 ic@ * + -2.550785159 ic-o2 ic@ * + 0.448625522 ic-r1 ic@ * + 3.060584251 ic-r2 ic@ * + ic-y ic!\n    -0.060998034 0.060998034 ic-ct1 ic@ * + .125 ic-ct2 ic@ * - .375 ic-ct3 ic@ * - 0.439001966 ic-ct4 ic@ * + ic-c ic!\n    ic-env ic@ ic-e ic! ic-t ic@ 5.96 - 2.6 / ic-ph ic!\n    ic-walk ic@ ic-wk ic! ic-gate ic@ ic-g ic! ic-t ic@ ic-tb ic!\n  else ic-mi ic@ 45 = ic-sc ic@ 8 < & if\n    -0.860079821 ic-sf ic@ * 19.573947748 + ic-x ic!\n    -2.133134478 ic-sf ic@ * 0.056729773 + ic-y ic!\n    ic-se ic@ ic-e ic! ic-sc ic@ 1.6 - 2.6 / ic-ph ic!\n    ic-sw ic@ ic-wk ic! ic-sg ic@ ic-g ic! ic-sc ic@ ic-tb ic!\n  then then\n  ic-e ic@ .5 .5 ic-ph ic@ cos-rev * - * ic-w ic!\n  ic-c ic@ ic-cc ic!\n  0.075 ic-wk ic@ * ic-tb ic@ .4 / sin-rev abs * ic-z ic!\n  ic-x ic@ 79 ic-wx ic-y ic@ 79 ic-wy ic-z ic@ 79 ic-wz 0 ic-w ic@ * 79 ic-wa ic-cc ic@ 79 ic-wc\n  0.45 ic-lx ic! -0.45 ic-ly ic!\n  ic-lx ic@ ic-cc ic@ cos-rev * ic-ly ic@ ic-cc ic@ sin-rev * - ic-x ic@ + 80 ic-wx\n  ic-lx ic@ ic-cc ic@ sin-rev * ic-ly ic@ ic-cc ic@ cos-rev * + ic-y ic@ + 80 ic-wy\n  ic-z ic@ 1.35 + 0.6 ic-w ic@ * + 80 ic-wz\n  0.05 ic-w ic@ * 80 ic-wa 0 ic-w ic@ * 80 ic-wb ic-cc ic@ 80 ic-wc\n  -0.060998034 .25 ic-g ic@ * - 81 ic-wc -0.060998034 .25 ic-g ic@ * + 82 ic-wc ;\n: ic-puffin\n  0 ic-lid ic! 6.15 ic-py ic! 4.28 ic-pz ic! 0 ic-pa ic!\n  ic-hr ic@ 12 ic-mod dup 0 = if drop 12 then ic-nc ic!\n  ic-show ic@ if\n    .3 ic-t ic@ 0 - 0.6 / ic-sm 1 ic-t ic@ 22.2 - 1.3 / ic-sm - * * ic-lid ic!\n    ic-nc ic@ 1 - 1.4 * 1.8 + ic-end ic!\n    ic-t ic@ 0.2 - 0.7 / ic-sm ic-t ic@ ic-end ic@ - .4 - 1.2 / ic-sm - -1.1 * 6.15 + ic-py ic!\n    ic-t ic@ 1 - 1.4 / floor ic-k ic!\n    ic-t ic@ 1 - ic-k ic@ 1.4 * - 0.8 / ic-u ic!\n    ic-k ic@ 0 >= ic-k ic@ ic-nc ic@ < & ic-u ic@ 1 < & if\n      4 ic-u ic@ * 1 ic-u ic@ - * ic-b ic!\n      ic-py ic@ 0.18 ic-b ic@ * - ic-py ic! ic-pz ic@ 0.12 ic-b ic@ * + ic-pz ic! .1 ic-b ic@ * ic-pa ic!\n    then\n  then\n  ic-lid ic@ negate 29 ic-wa\n  ic-py ic@ 30 ic-wy ic-pz ic@ 30 ic-wz ic-pa ic@ 30 ic-wa ;\n: ic-civil-date 730425 + dup 146097 / floor 146097 * - dup ic-civil ic! dup 1460 / floor - ic-civil ic@ 36524 / floor + ic-civil ic@ 146096 / floor - 365 / floor dup 365 * over 4 / floor + swap 100 / floor - ic-civil ic@ swap - dup 5 * 2 + 153 / floor dup 153 * 2 + 5 / floor rot swap - 1 + swap dup 10 < if 3 + else 9 - then swap ;\n: ic-hands\n  ic-mi ic@ ic-sc ic@ 60 / + 60 / 28 ic-wb\n  ic-hr ic@ 12 ic-mod ic-mi ic@ 60 / + ic-sc ic@ 3600 / + 12 / 27 ic-wb ;\n: ic-wisp\n  ic-wi ic! ic-wt ic@ + ic-frac ic-u ic!\n  ic-u ic@ ic-wup ic@ * + ic-wi ic@ ic-wz ic-u ic@ ic-wdy ic@ * + ic-wi ic@ ic-wy ic-u ic@ ic-wdx ic@ * + ic-wi ic@ ic-wx\n  0 ic-wdy ic@ 40 / - ic-wi ic@ ic-wa ic-wdx ic@ 40 / ic-wi ic@ ic-wb\n  ic-u ic@ 100 * ic-wfi ic@ / ic-sm 1 ic-u ic@ 100 * ic-wfo ic@ - 100 ic-wfo ic@ - / ic-sm - * ic-wop ic@ * 3051 ic-wi ic@ write-actor-mailbox\n  ic-u ic@ ic-wgr ic@ * ic-wsz ic@ + ic-u ic!\n  ic-u ic@ 3040 ic-wi ic@ write-actor-mailbox\n  ic-u ic@ 3041 ic-wi ic@ write-actor-mailbox\n  ic-u ic@ 3042 ic-wi ic@ write-actor-mailbox\n  ;\n: ic-life\n  ic-sea-motion ic-sea-on ic! ic-boat-motion ic-boat-on ic!\n  ic-t ic@ 4 / sin-rev .04 * ic-boat-on ic@ * -0.6 + 171 ic-wz\n  ic-t ic@ 4 / .25 + sin-rev .012 * ic-boat-on ic@ * 171 ic-wb\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.6 + 16 ic-wz\n  ic-t ic@ 6 / 0 + sin-rev .45 * ic-sea-on ic@ * -11.65 + 172 ic-wy\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.54 + 172 ic-wz\n  ic-t ic@ 6 / 0.333333333 + sin-rev .45 * ic-sea-on ic@ * -11.65 + 173 ic-wy\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.54 + 173 ic-wz\n  ic-t ic@ 6 / 0.666666667 + sin-rev .45 * ic-sea-on ic@ * -11.65 + 174 ic-wy\n  ic-t ic@ 6 / sin-rev .05 * ic-sea-on ic@ * -0.54 + 174 ic-wz\n  10.2 ic-t ic@ 1 / ic-frac 0.75 * - 175 ic-wz\n  ic-t ic@ 4 / 0 + sin-rev .025 * 176 ic-wa\n  ic-t ic@ 5 / 0 + cos-rev .02 * 176 ic-wb\n  ic-t ic@ 4 / 0.17 + sin-rev .025 * 177 ic-wa\n  ic-t ic@ 5 / 0.29 + cos-rev .02 * 177 ic-wb\n  ic-t ic@ 4 / 0.34 + sin-rev .025 * 178 ic-wa\n  ic-t ic@ 5 / 0.58 + cos-rev .02 * 178 ic-wb\n  ic-t ic@ 4 / 0.51 + sin-rev .025 * 179 ic-wa\n  ic-t ic@ 5 / 0.87 + cos-rev .02 * 179 ic-wb\n  ic-t ic@ 4 / 0.68 + sin-rev .025 * 180 ic-wa\n  ic-t ic@ 5 / 1.16 + cos-rev .02 * 180 ic-wb\n  ic-t ic@ 4 / 0.85 + sin-rev .025 * 181 ic-wa\n  ic-t ic@ 5 / 1.45 + cos-rev .02 * 181 ic-wb\n  ic-t ic@ 4 / 1.02 + sin-rev .025 * 182 ic-wa\n  ic-t ic@ 5 / 1.74 + cos-rev .02 * 182 ic-wb\n  ic-t ic@ 4 / 1.19 + sin-rev .025 * 183 ic-wa\n  ic-t ic@ 5 / 2.03 + cos-rev .02 * 183 ic-wb\n  ic-t ic@ 3 / 0 + sin-rev .12 * 184 ic-wc\n  ic-t ic@ 3 / 0.37 + sin-rev .12 * 185 ic-wc\n  ic-t ic@ 3 / 0.74 + sin-rev .12 * 186 ic-wc\n  ic-t ic@ 3 / 1.11 + sin-rev .12 * 187 ic-wc\n  ic-t ic@ 3 / 1.48 + sin-rev .12 * 188 ic-wc\n  ic-t ic@ ic-smoke-cycle 0 = if 6 else ic-smoke-cycle 1 = if 9 else ic-smoke-cycle 2 = if 12 else 18 then then then / ic-wt ic! ic-t ic@ ic-wind * ic-wind-cycle 0 = if 60 else ic-wind-cycle 1 = if 120 else ic-wind-cycle 2 = if 300 else 600 then then then / ic-u ic!\n  ic-u ic@ cos-rev ic-smoke-drift * 100 / ic-wdx ic! ic-u ic@ sin-rev ic-smoke-drift * 100 / ic-wdy ic!\n  ic-smoke-rise 100 / ic-wup ic! ic-smoke-size 100 / ic-wsz ic! ic-smoke-growth 100 / ic-wgr ic!\n  ic-smoke-fade-in ic-wfi ic! ic-smoke-fade-out ic-wfo ic! ic-smoke-opacity 100 / ic-wop ic!\n  ic-smoke-spacing 100 / ic-wsp ic!\n  -9.956577229 7.706882484 8.583666667 0 ic-wsp ic@ * 0 + 85 ic-wisp\n  -9.956577229 7.706882484 8.583666667 0 ic-wsp ic@ * 0.5 + 86 ic-wisp\n  9.488661519 8.607785545 8.703333333 1 ic-wsp ic@ * 0 + 89 ic-wisp\n  9.488661519 8.607785545 8.703333333 1 ic-wsp ic@ * 0.5 + 90 ic-wisp\n  -15.611862484 6.517263419 8.25 2 ic-wsp ic@ * 0 + 93 ic-wisp\n  -15.611862484 6.517263419 8.25 2 ic-wsp ic@ * 0.5 + 94 ic-wisp\n  15.620039157 6.220503948 8.25 3 ic-wsp ic@ * 0 + 97 ic-wisp\n  15.620039157 6.220503948 8.25 3 ic-wsp ic@ * 0.5 + 98 ic-wisp\n  -5.264857401 12.96420406 8.763333333 4 ic-wsp ic@ * 0 + 101 ic-wisp\n  -5.264857401 12.96420406 8.763333333 4 ic-wsp ic@ * 0.5 + 102 ic-wisp\n  7.325147572 14.109849328 9.636666667 5 ic-wsp ic@ * 0 + 105 ic-wisp\n  7.325147572 14.109849328 9.636666667 5 ic-wsp ic@ * 0.5 + 106 ic-wisp\n  -21.909537484 5.556325755 7.95 6 ic-wsp ic@ * 0 + 109 ic-wisp\n  -21.909537484 5.556325755 7.95 6 ic-wsp ic@ * 0.5 + 110 ic-wisp\n  21.332056499 7.853560768 8.083333333 7 ic-wsp ic@ * 0 + 113 ic-wisp\n  21.332056499 7.853560768 8.083333333 7 ic-wsp ic@ * 0.5 + 114 ic-wisp\n  -13.534081458 11.228153798 9.252133333 8 ic-wsp ic@ * 0 + 117 ic-wisp\n  -13.534081458 11.228153798 9.252133333 8 ic-wsp ic@ * 0.5 + 118 ic-wisp\n  14.808167621 11.728548213 8.79752 9 ic-wsp ic@ * 0 + 121 ic-wisp\n  14.808167621 11.728548213 8.79752 9 ic-wsp ic@ * 0.5 + 122 ic-wisp\n  16.879018372 15.570890802 9.512666667 10 ic-wsp ic@ * 0 + 125 ic-wisp\n  16.879018372 15.570890802 9.512666667 10 ic-wsp ic@ * 0.5 + 126 ic-wisp\n  -19.713338954 9.723213264 8.528853333 11 ic-wsp ic@ * 0 + 129 ic-wisp\n  -19.713338954 9.723213264 8.528853333 11 ic-wsp ic@ * 0.5 + 130 ic-wisp\n  19.136537484 11.743725755 8.801653333 12 ic-wsp ic@ * 0 + 133 ic-wisp\n  19.136537484 11.743725755 8.801653333 12 ic-wsp ic@ * 0.5 + 134 ic-wisp\n  -21.9157 13.634679677 9.360333333 13 ic-wsp ic@ * 0 + 137 ic-wisp\n  -21.9157 13.634679677 9.360333333 13 ic-wsp ic@ * 0.5 + 138 ic-wisp\n  0.998848767 14.554873446 9.576986667 14 ic-wsp ic@ * 0 + 141 ic-wisp\n  0.998848767 14.554873446 9.576986667 14 ic-wsp ic@ * 0.5 + 142 ic-wisp\n  12.034142599 15.01620406 9.436933333 15 ic-wsp ic@ * 0 + 145 ic-wisp\n  12.034142599 15.01620406 9.436933333 15 ic-wsp ic@ * 0.5 + 146 ic-wisp\n  -10.298947572 15.711349328 9.65 16 ic-wsp ic@ * 0 + 149 ic-wisp\n  -10.298947572 15.711349328 9.65 16 ic-wsp ic@ * 0.5 + 150 ic-wisp\n  -22.099820041 -4.01220699 3.25 17 ic-wsp ic@ * 0 + 153 ic-wisp\n  -22.099820041 -4.01220699 3.25 17 ic-wsp ic@ * 0.5 + 154 ic-wisp\n  -17.258737484 14.685525755 9.193893333 20 ic-wsp ic@ * 0 + 161 ic-wisp\n  -17.258737484 14.685525755 9.193893333 20 ic-wsp ic@ * 0.5 + 162 ic-wisp ;\n: ic-sky\n  ic-sod ic@ 19800 - 3600 / ic-sm 1 ic-sod ic@ 63000 - 3600 / ic-sm - * ic-day ic!\n  ic-day ic@ 1 ic-day ic@ - * 4 * ic-warm ic!\n  ic-day ic@ 3051 191 write-actor-mailbox\n  ic-warm ic@ .45 * 3051 193 write-actor-mailbox\n  ic-day ic@ 3051 192 write-actor-mailbox\n  ic-warm ic@ .45 * 3051 194 write-actor-mailbox\n  ic-sky-detail ic-sky-low ic!\n  ic-day ic@ .999 < ic-sky-visible ic-sky-low ic@ 0 = & & if 1 else 0 then 284 ic!\n  ic-day ic@ .001 > ic-sky-visible ic-sky-low ic@ 0 = & & if 1 else 0 then 285 ic!\n  ic-warm ic@ .005 > ic-sky-visible ic-sky-low ic@ 0 = & & if 1 else 0 then 286 ic!\n  ic-day ic@ .999 < ic-sky-visible ic-sky-low ic@ 1 = & & if 1 else 0 then 329 ic!\n  ic-day ic@ .001 > ic-sky-visible ic-sky-low ic@ 1 = & & if 1 else 0 then 330 ic!\n  ic-warm ic@ .005 > ic-sky-visible ic-sky-low ic@ 1 = & & if 1 else 0 then 331 ic!\n  0.2 ic-day ic@ 0.58 * + ic-warm ic@ 0.14 * + 3048 9 write-actor-mailbox\n  0.24 ic-day ic@ 0.52 * + ic-warm ic@ 0.04 * + 3049 9 write-actor-mailbox\n  0.36 ic-day ic@ 0.33 * + ic-warm ic@ 0 * + 3050 9 write-actor-mailbox\n  0.28 ic-day ic@ 0.36 * + ic-warm ic@ 0.04 * + 3048 8 write-actor-mailbox\n  0.31 ic-day ic@ 0.32 * + ic-warm ic@ 0.01 * + 3049 8 write-actor-mailbox\n  0.42 ic-day ic@ 0.2 * + ic-warm ic@ 0 * + 3050 8 write-actor-mailbox ;\n: ic-homes\n  ic-houses ic-nh ic! ic-lights ic-li ic! ic-smoke ic-smk ic!\n  0 ic-nh ic@ < if 1 else 0 then dup 200 ic! ic-li ic@ & ic-mday ic@ 1050 >= ic-mday ic@ 330 < | & if 1 else 0 then 230 ic!\n  0 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 300 ic!\n  1 ic-nh ic@ < if 1 else 0 then dup 201 ic! ic-li ic@ & ic-mday ic@ 1087.5 >= ic-mday ic@ 367.5 < | & if 1 else 0 then 231 ic!\n  1 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 301 ic!\n  2 ic-nh ic@ < if 1 else 0 then dup 202 ic! ic-li ic@ & ic-mday ic@ 1065 >= ic-mday ic@ 345 < | & if 1 else 0 then 232 ic!\n  2 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 302 ic!\n  3 ic-nh ic@ < if 1 else 0 then dup 203 ic! ic-li ic@ & ic-mday ic@ 1102.5 >= ic-mday ic@ 382.5 < | & if 1 else 0 then 233 ic!\n  3 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 303 ic!\n  4 ic-nh ic@ < if 1 else 0 then dup 204 ic! ic-li ic@ & ic-mday ic@ 1080 >= ic-mday ic@ 360 < | & if 1 else 0 then 234 ic!\n  4 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 304 ic!\n  5 ic-nh ic@ < if 1 else 0 then dup 205 ic! ic-li ic@ & ic-mday ic@ 1057.5 >= ic-mday ic@ 337.5 < | & if 1 else 0 then 235 ic!\n  5 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 305 ic!\n  6 ic-nh ic@ < if 1 else 0 then dup 206 ic! ic-li ic@ & ic-mday ic@ 1095 >= ic-mday ic@ 375 < | & if 1 else 0 then 236 ic!\n  6 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 306 ic!\n  7 ic-nh ic@ < if 1 else 0 then dup 207 ic! ic-li ic@ & ic-mday ic@ 1072.5 >= ic-mday ic@ 352.5 < | & if 1 else 0 then 237 ic!\n  7 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 307 ic!\n  8 ic-nh ic@ < if 1 else 0 then dup 208 ic! ic-li ic@ & ic-mday ic@ 1050 >= ic-mday ic@ 330 < | & if 1 else 0 then 238 ic!\n  8 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 308 ic!\n  9 ic-nh ic@ < if 1 else 0 then dup 209 ic! ic-li ic@ & ic-mday ic@ 1087.5 >= ic-mday ic@ 367.5 < | & if 1 else 0 then 239 ic!\n  9 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 309 ic!\n  10 ic-nh ic@ < if 1 else 0 then dup 210 ic! ic-li ic@ & ic-mday ic@ 1065 >= ic-mday ic@ 345 < | & if 1 else 0 then 240 ic!\n  10 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 310 ic!\n  11 ic-nh ic@ < if 1 else 0 then dup 211 ic! ic-li ic@ & ic-mday ic@ 1102.5 >= ic-mday ic@ 382.5 < | & if 1 else 0 then 241 ic!\n  11 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 311 ic!\n  12 ic-nh ic@ < if 1 else 0 then dup 212 ic! ic-li ic@ & ic-mday ic@ 1080 >= ic-mday ic@ 360 < | & if 1 else 0 then 242 ic!\n  12 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 312 ic!\n  13 ic-nh ic@ < if 1 else 0 then dup 213 ic! ic-li ic@ & ic-mday ic@ 1057.5 >= ic-mday ic@ 337.5 < | & if 1 else 0 then 243 ic!\n  13 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 313 ic!\n  14 ic-nh ic@ < if 1 else 0 then dup 214 ic! ic-li ic@ & ic-mday ic@ 1095 >= ic-mday ic@ 375 < | & if 1 else 0 then 244 ic!\n  14 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 314 ic!\n  15 ic-nh ic@ < if 1 else 0 then dup 215 ic! ic-li ic@ & ic-mday ic@ 1072.5 >= ic-mday ic@ 352.5 < | & if 1 else 0 then 245 ic!\n  15 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 315 ic!\n  16 ic-nh ic@ < if 1 else 0 then dup 216 ic! ic-li ic@ & ic-mday ic@ 1050 >= ic-mday ic@ 330 < | & if 1 else 0 then 246 ic!\n  16 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 316 ic!\n  17 ic-nh ic@ < if 1 else 0 then dup 217 ic! ic-li ic@ & ic-mday ic@ 1087.5 >= ic-mday ic@ 367.5 < | & if 1 else 0 then 247 ic!\n  17 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 317 ic!\n  18 ic-nh ic@ < if 1 else 0 then dup 218 ic! ic-li ic@ & ic-mday ic@ 1065 >= ic-mday ic@ 345 < | & if 1 else 0 then 248 ic!\n  18 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 318 ic!\n  19 ic-nh ic@ < if 1 else 0 then dup 219 ic! ic-li ic@ & ic-mday ic@ 1102.5 >= ic-mday ic@ 382.5 < | & if 1 else 0 then 249 ic!\n  19 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 319 ic!\n  20 ic-nh ic@ < if 1 else 0 then dup 220 ic! ic-li ic@ & ic-mday ic@ 1080 >= ic-mday ic@ 360 < | & if 1 else 0 then 250 ic!\n  20 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 320 ic!\n  21 ic-nh ic@ < if 1 else 0 then dup 221 ic! ic-li ic@ & ic-mday ic@ 1057.5 >= ic-mday ic@ 337.5 < | & if 1 else 0 then 251 ic!\n  21 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 321 ic!\n  22 ic-nh ic@ < if 1 else 0 then dup 222 ic! ic-li ic@ & ic-mday ic@ 1095 >= ic-mday ic@ 375 < | & if 1 else 0 then 252 ic!\n  22 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 322 ic!\n  23 ic-nh ic@ < if 1 else 0 then dup 223 ic! ic-li ic@ & ic-mday ic@ 1072.5 >= ic-mday ic@ 352.5 < | & if 1 else 0 then 253 ic!\n  23 ic-nh ic@ < ic-smk ic@ & if 1 else 0 then 323 ic!\n  ic-surf if 1 else 0 then 324 ic!\n  ic-fall if 1 else 0 then 325 ic!\n  ic-grass if 1 else 0 then 326 ic!\n  ic-birds if 1 else 0 then 327 ic!\n  INDEXOF_WALL_DAY ic@ ic-civil-date ic-dom ic! ic-month ic! ic-month ic@ 12 = ic-dom ic@ 11 >= & ic-dom ic@ 24 <= & ic-seasonal & if 1 else 0 then 328 ic!\n  ic-li ic@ ic-mday ic@ 1040 >= ic-mday ic@ 345 < | & if 1 else 0 then 280 ic!\n  ic-numerals ic-nu ic!\n  ic-nu ic@ 0 = ic-hr ic@ 12 < & if 1 else 0 then 287 ic! ic-nu ic@ 0 = ic-hr ic@ 12 >= & if 1 else 0 then 288 ic!\n  ic-nu ic@ 1 = if 1 else 0 then 289 ic!\n  ic-nu ic@ 2 = ic-hr ic@ 12 < & if 1 else 0 then 281 ic! ic-nu ic@ 2 = ic-hr ic@ 12 >= & if 1 else 0 then 282 ic! ;\n: ic-front 0 dup 5 ic-wx 7 ic-wx -26 dup 5 ic-wy 7 ic-wy 9 dup 5 ic-wz 7 ic-wz 0 6 ic-wx 5.5 6 ic-wy 4.6 6 ic-wz ;\n: ic-leg0 ic-uu ic@ 0 - 0.110198268 / ic-u2 ic!\n  ic-u2 ic@ 10.261307676 * -23.195227034 + ic-u2 ic@ * 3.933919359 + ic-u2 ic@ * 0 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -17.250147235 * 32.130298088 + ic-u2 ic@ * 1.619849148 + ic-u2 ic@ * -26 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 8.157250872 * -13.127502106 + ic-u2 ic@ * 0.370251234 + ic-u2 ic@ * 9 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 23.098850461 * -40.412920672 + ic-u2 ic@ * 2.314070211 + ic-u2 ic@ * 0 + 6 ic-wx\n  ic-u2 ic@ 9.775568254 * -15.51526655 + ic-u2 ic@ * 3.239698296 + ic-u2 ic@ * 5.5 + 6 ic-wy\n  ic-u2 ic@ 4.463635264 * -7.111574923 + ic-u2 ic@ * 0.647939659 + ic-u2 ic@ * 4.6 + 6 ic-wz\n ;\n: ic-leg1 ic-uu ic@ 0.110198268 - 0.069176078 / ic-u2 ic!\n  ic-u2 ic@ 7.998719233 * -10.671330916 + ic-u2 ic@ * -7.327388317 + ic-u2 ic@ * -9 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 3.481764089 * -5.851760472 + ic-u2 ic@ * 8.869996383 + ic-u2 ic@ * -9.5 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 0.34423761 * 2.842762029 + ic-u2 ic@ * -0.886999638 + ic-u2 ic@ * 4.4 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -1.778586721 * 7.563366971 + ic-u2 ic@ * -5.78478025 + ic-u2 ic@ * -15 + 6 ic-wx\n  ic-u2 ic@ -8.14560473 * 12.181474688 + ic-u2 ic@ * 0.964130042 + ic-u2 ic@ * 3 + 6 ic-wy\n  ic-u2 ic@ -2.892509945 * 4.70820555 + ic-u2 ic@ * -0.115695605 + ic-u2 ic@ * 2.6 + 6 ic-wz\n ;\n: ic-leg2 ic-uu ic@ 0.179374346 - 0.086229471 / ic-u2 ic!\n  ic-u2 ic@ 2.010817233 * 3.315290316 + ic-u2 ic@ * -5.826107549 + ic-u2 ic@ * -19 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -3.051662981 * 4.163430687 + ic-u2 ic@ * 9.488232294 + ic-u2 ic@ * -3 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -7.585471463 * 11.116708711 + ic-u2 ic@ * 7.268762752 + ic-u2 ic@ * 6.7 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -6.169268747 * 10.175462276 + ic-u2 ic@ * 4.993806471 + ic-u2 ic@ * -15 + 6 ic-wx\n  ic-u2 ic@ 3.463374887 * -7.573109659 + ic-u2 ic@ * 1.109734771 + ic-u2 ic@ * 8 + 6 ic-wy\n  ic-u2 ic@ 1.240075844 * -2.316890184 + ic-u2 ic@ * 0.77681434 + ic-u2 ic@ * 4.3 + 6 ic-wz\n ;\n: ic-leg3 ic-uu ic@ 0.265603817 - 0.102955302 / ic-u2 ic!\n  ic-u2 ic@ -6.187354682 * 13.524279464 + ic-u2 ic@ * 8.163075218 + ic-u2 ic@ * -19.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -2.09300437 * 0.153109095 + ic-u2 ic@ * 10.339895276 + ic-u2 ic@ * 7.6 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 1.691896848 * -5.746131062 + ic-u2 ic@ * 8.054234215 + ic-u2 ic@ * 17.5 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 8.172601192 * -10.335676409 + ic-u2 ic@ * 8.163075218 + ic-u2 ic@ * -6 + 6 ic-wx\n  ic-u2 ic@ 5.10047234 * -5.746832224 + ic-u2 ic@ * -4.353640116 + ic-u2 ic@ * 5 + 6 ic-wy\n  ic-u2 ic@ 0.38262604 * -0.219364536 + ic-u2 ic@ * -0.163261504 + ic-u2 ic@ * 4 + 6 ic-wz\n ;\n: ic-leg4 ic-uu ic@ 0.368559119 - 0.085646367 / ic-u2 ic!\n  ic-u2 ic@ -5.623082962 * 6.772653062 + ic-u2 ic@ * 13.8504299 + ic-u2 ic@ * -4 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -1.622159328 * -2.410740318 + ic-u2 ic@ * 3.632899646 + ic-u2 ic@ * 16 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -1.295400305 * -1.066937063 + ic-u2 ic@ * 1.362337367 + ic-u2 ic@ * 21.5 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -12.600895877 * 18.610421851 + ic-u2 ic@ * 9.990474026 + ic-u2 ic@ * 0 + 6 ic-wx\n  ic-u2 ic@ -0.070184646 * 4.524297102 + ic-u2 ic@ * -0.454112456 + ic-u2 ic@ * 0 + 6 ic-wy\n  ic-u2 ic@ -0.61434001 * 1.160227554 + ic-u2 ic@ * 0.454112456 + ic-u2 ic@ * 4 + 6 ic-wz\n ;\n: ic-leg5 ic-uu ic@ 0.454205487 - 0.09823339 / ic-u2 ic!\n  ic-u2 ic@ 2.105297612 * -6.578810474 + ic-u2 ic@ * 12.073512862 + ic-u2 ic@ * 11 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 4.70749004 * -10.362549013 + ic-u2 ic@ * -6.944941027 + ic-u2 ic@ * 15.6 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 3.791239305 * -7.448976977 + ic-u2 ic@ * -5.342262328 + ic-u2 ic@ * 20.5 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -0.912915203 * -5.6784547 + ic-u2 ic@ * 10.791369903 + ic-u2 ic@ * 16 + 6 ic-wx\n  ic-u2 ic@ -27.195354758 * 31.579282567 + ic-u2 ic@ * 9.616072191 + ic-u2 ic@ * 4 + 6 ic-wy\n  ic-u2 ic@ -3.244547108 * 3.176094643 + ic-u2 ic@ * 1.068452466 + ic-u2 ic@ * 5 + 6 ic-wz\n ;\n: ic-leg6 ic-uu ic@ 0.552438877 - 0.080141151 / ic-u2 ic!\n  ic-u2 ic@ -1.436412989 * -0.93180226 + ic-u2 ic@ * 4.268215249 + ic-u2 ic@ * 18.6 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 1.274041021 * -2.221609954 + ic-u2 ic@ * -11.052431066 + ic-u2 ic@ * 3 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 1.375492893 * -1.24199126 + ic-u2 ic@ * -7.233501633 + ic-u2 ic@ * 11.5 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 8.979858982 * -16.484144087 + ic-u2 ic@ * -2.695714894 + ic-u2 ic@ * 20.2 + 6 ic-wx\n  ic-u2 ic@ 35.608333183 * -58.419760131 + ic-u2 ic@ * -7.188573051 + ic-u2 ic@ * 18 + 6 ic-wy\n  ic-u2 ic@ 5.318139303 * -8.631138877 + ic-u2 ic@ * -1.887000426 + ic-u2 ic@ * 6 + 6 ic-wz\n ;\n: ic-leg7 ic-uu ic@ 0.632580028 - 0.050297726 / ic-u2 ic!\n  ic-u2 ic@ 2.072337119 * -5.876965358 + ic-u2 ic@ * -1.195371762 + ic-u2 ic@ * 20.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 3.334311518 * -3.00783943 + ic-u2 ic@ * -7.326472087 + ic-u2 ic@ * -9 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -0.909311079 * 2.418305605 + ic-u2 ic@ * -3.508994526 + ic-u2 ic@ * 4.4 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -3.93857335 * 5.414147226 + ic-u2 ic@ * -5.475573876 + ic-u2 ic@ * 10 + 6 ic-wx\n  ic-u2 ic@ -14.258322944 * 27.055229178 + ic-u2 ic@ * -10.796906234 + ic-u2 ic@ * -12 + 6 ic-wy\n  ic-u2 ic@ -1.789706413 * 3.794846142 + ic-u2 ic@ * -2.005139729 + ic-u2 ic@ * 0.8 + 6 ic-wz\n ;\n: ic-leg8 ic-uu ic@ 0.682877754 - 0.04309122 / ic-u2 ic!\n  ic-u2 ic@ 1.717002796 * -3.449293915 + ic-u2 ic@ * -5.767708881 + ic-u2 ic@ * 15.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -3.777575576 * 7.438359181 + ic-u2 ic@ * -2.860783605 + ic-u2 ic@ * -16 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 0.273599764 * 0.326083683 + ic-u2 ic@ * -1.199683447 + ic-u2 ic@ * 2.4 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 4.54186322 * -7.004862694 + ic-u2 ic@ * -5.537000526 + ic-u2 ic@ * 6 + 6 ic-wx\n  ic-u2 ic@ 3.827832769 * -5.28924948 + ic-u2 ic@ * 0.46141671 + ic-u2 ic@ * -10 + 6 ic-wy\n  ic-u2 ic@ -0.524338912 * 0.739772228 + ic-u2 ic@ * 0.184566684 + ic-u2 ic@ * 0.8 + 6 ic-wz\n ;\n: ic-leg9 ic-uu ic@ 0.725968974 - 0.146124444 / ic-u2 ic!\n  ic-u2 ic@ 21.24936424 * -21.264652563 + ic-u2 ic@ * -25.484711677 + ic-u2 ic@ * 8 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ -7.842205542 * 7.725413571 + ic-u2 ic@ * 2.316791971 + ic-u2 ic@ * -15.2 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ 1.166048463 * -0.292765251 + ic-u2 ic@ * 0.926716788 + ic-u2 ic@ * 1.8 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ 16.987617275 * -14.90875353 + ic-u2 ic@ * -20.078863745 + ic-u2 ic@ * -2 + 6 ic-wx\n  ic-u2 ic@ -0.567947637 * 2.934363696 + ic-u2 ic@ * 4.633583941 + ic-u2 ic@ * -11 + 6 ic-wy\n  ic-u2 ic@ 2.121923331 * -2.430828928 + ic-u2 ic@ * 0.308905596 + ic-u2 ic@ * 1.2 + 6 ic-wz\n ;\n: ic-leg10 ic-uu ic@ 0.872093418 - 0.127906582 / ic-u2 ic!\n  ic-u2 ic@ -34.167995276 * 55.402071193 + ic-u2 ic@ * -3.734075917 + ic-u2 ic@ * -17.5 + dup 5 ic-wx 7 ic-wx\n  ic-u2 ic@ 22.839148365 * -30.798145877 + ic-u2 ic@ * -5.041002488 + ic-u2 ic@ * -13 + dup 5 ic-wy 7 ic-wy\n  ic-u2 ic@ -7.009582909 * 9.048914584 + ic-u2 ic@ * 3.360668325 + ic-u2 ic@ * 3.6 + dup 5 ic-wz 7 ic-wz\n  ic-u2 ic@ -36.380551232 * 55.447032253 + ic-u2 ic@ * 0.933518979 + ic-u2 ic@ * -20 + 6 ic-wx\n  ic-u2 ic@ -7.538166717 * 9.336635139 + ic-u2 ic@ * 7.701531578 + ic-u2 ic@ * -4 + 6 ic-wy\n  ic-u2 ic@ -4.460957394 * 6.27397513 + ic-u2 ic@ * 1.586982265 + ic-u2 ic@ * 1.2 + 6 ic-wz\n ;\n: ic-cam\n  ic-still if ic-front else\n  ic-mi ic@ 15 ic-mod 60 * ic-sc ic@ + ic-tq ic!\n  ic-mi ic@ 15 < if 24 else 8 then ic-hold ic!\n  ic-tq ic@ ic-hold ic@ < if ic-front else\n  ic-tq ic@ ic-hold ic@ - 900 ic-hold ic@ - / 4 * ic-frac ic-gg ic!\n  ic-gg ic@ 0.08 < if ic-gg ic@ dup * 6.793478261 * else\n  ic-gg ic@ 0.92 > if 1 1 ic-gg ic@ - dup * 6.793478261 * - else\n  ic-gg ic@ 0.04 - 1.086956522 * then then ic-uu ic!\n  ic-uu ic@ 0.110198268 < if ic-leg0 else\n  ic-uu ic@ 0.179374346 < if ic-leg1 else\n  ic-uu ic@ 0.265603817 < if ic-leg2 else\n  ic-uu ic@ 0.368559119 < if ic-leg3 else\n  ic-uu ic@ 0.454205487 < if ic-leg4 else\n  ic-uu ic@ 0.552438877 < if ic-leg5 else\n  ic-uu ic@ 0.632580028 < if ic-leg6 else\n  ic-uu ic@ 0.682877754 < if ic-leg7 else\n  ic-uu ic@ 0.725968974 < if ic-leg8 else\n  ic-uu ic@ 0.872093418 < if ic-leg9 else\n  ic-leg10 then then then then then then then then then then \n  then then ;\n: ic-tick\n  INDEXOF_WALL_SECOND ic@ ic-sc ic! INDEXOF_WALL_MINUTE ic@ ic-mi ic! INDEXOF_WALL_HOUR ic@ ic-hr ic!\n  ic-mi ic@ 60 * ic-sc ic@ + ic-t ic!\n  ic-hr ic@ 3600 * ic-t ic@ + ic-sod ic!\n  ic-time-preview ic-tod ic!\n  ic-tod ic@ 1 = if 21600 ic-sod ic! then\n  ic-tod ic@ 2 = if 43200 ic-sod ic! then\n  ic-tod ic@ 3 = if 64800 ic-sod ic! then\n  ic-tod ic@ 4 = if 82800 ic-sod ic! then\n  ic-sod ic@ 60 / floor ic-mday ic!\n  ic-t ic@ 24 < ic-show ic!\n  ic-show-words ic-solo-words ic-hands ic-clockwork if ic-lad1 ic-lad2 ic-lad3 ic-lad4 ic-lad5 ic-lad6 ic-lad7 ic-lad8 ic-lad9 ic-lad10 ic-lad11 ic-lad12 ic-lad13 ic-puffin then ic-life ic-sky ic-homes ic-cam ;\nic-tick\n" } }
 		{ 'I32' { 'NAME' "Script Controls Input" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Model Type" } { 'STR' "None" } }
@@ -1153,7 +1153,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -39.0000000000000000(1.15.16) -12.5000000000000000(1.15.16) -1.2999999523162842(1.15.16) 39.0000000000000000(1.15.16) 21.0000000000000000(1.15.16) 4.1999998092651367(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -39.0000000000000000(1.15.16) -12.5000000000000000(1.15.16) -1.2999999523162842(1.15.16) 39.0000000000000000(1.15.16) 21.0000000000000000(1.15.16) 5.6999998092651367(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "ground.iff" } }
@@ -1241,8 +1241,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1758082322205392(1.15.16) } { 'STR' "-0.175808" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.9478003704684904(1.15.16) } { 'STR' "0.947800" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.4201901107812407(1.15.16) } { 'STR' "-0.420190" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.7476100780612207(1.15.16) } { 'STR' "0.747610" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -1349,7 +1349,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -39.0000000000000000(1.15.16) 19.4769878387451172(1.15.16) -0.5000000000000000(1.15.16) 39.0000000000000000(1.15.16) 39.0000000000000000(1.15.16) 15.0000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -39.0000000000000000(1.15.16) 19.4769878387451172(1.15.16) -0.5000000000000000(1.15.16) 39.0000000000000000(1.15.16) 39.0000000000000000(1.15.16) 16.5000000000000000(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "ridge.iff" } }
@@ -1436,8 +1436,8 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0002289656860069(1.15.16) } { 'STR' "-0.000229" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000046338977(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0002289668051195(1.15.16) } { 'STR' "-0.000229" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000045430369(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0070611230302148(1.15.16) } { 'STR' "0.007061" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
@@ -1447,7 +1447,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 18.7999992370605469(1.15.16) -9.1022529602050781(1.15.16) -0.1099999994039536(1.15.16) 22.6487388610839844(1.15.16) 20.4599990844726562(1.15.16) 9.0200004577636719(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' 18.7999992370605469(1.15.16) -9.1022529602050781(1.15.16) -0.0599999986588955(1.15.16) 22.6487388610839844(1.15.16) 20.4599990844726562(1.15.16) 10.5200004577636719(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "water.iff" } }
@@ -1534,9 +1534,9 @@
 		{ 'STR' { 'NAME' "Shadow Object Template" } { 'STR' "" } }
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
-		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0169695030199364(1.15.16) } { 'STR' "0.016970" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.2354773348197341(1.15.16) } { 'STR' "-0.235477" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.8498381599783897(1.15.16) } { 'STR' "0.849838" } }
+		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0106577073946403(1.15.16) } { 'STR' "0.010658" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.1087688418578297(1.15.16) } { 'STR' "-0.108769" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.9485082922000734(1.15.16) } { 'STR' "0.948508" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -1741,7 +1741,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -22.4445152282714844(1.15.16) -1.8796370029449463(1.15.16) 0.0000000000000000(1.15.16) 22.4445152282714844(1.15.16) 5.6073169708251953(1.15.16) 4.0900001525878906(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -22.4445152282714844(1.15.16) -1.8796370029449463(1.15.16) 0.0000000000000000(1.15.16) 22.4445152282714844(1.15.16) 5.8493299484252930(1.15.16) 5.5140886306762695(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "bank.iff" } }
@@ -1829,8 +1829,8 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000012417634(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000001240695249(1.15.16) } { 'STR' "-0.000000" } }
+		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0051312608210769(1.15.16) } { 'STR' "0.005131" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
 	{ 'OBJ' 
@@ -8107,7 +8107,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House01" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.0402002334594727(1.15.16) 8.5024995803833008(1.15.16) 3.1336667537689209(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.0402002334594727(1.15.16) 8.5024995803833008(1.15.16) 4.6336665153503418(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8201,11 +8201,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000149948792(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000048499062(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0015364227904820(1.15.16) } { 'STR' "-0.001536" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0048145277030024(1.15.16) } { 'STR' "-0.004815" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0071191615224137(1.15.16) } { 'STR' "-0.007119" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit01" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.0402002334594727(1.15.16) 8.5024995803833008(1.15.16) 3.1336667537689209(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.0402002334594727(1.15.16) 8.5024995803833008(1.15.16) 4.6336665153503418(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8303,7 +8303,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke01" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -9.9565773010253906(1.15.16) 7.7068824768066406(1.15.16) 7.0836668014526367(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -9.9565773010253906(1.15.16) 7.7068824768066406(1.15.16) 8.5836668014526367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8401,7 +8401,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB01" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -9.9565773010253906(1.15.16) 7.7068824768066406(1.15.16) 7.0836668014526367(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -9.9565773010253906(1.15.16) 7.7068824768066406(1.15.16) 8.5836668014526367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8499,7 +8499,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House02" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.6000003814697266(1.15.16) 9.3999996185302734(1.15.16) 3.2533333301544189(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.6000003814697266(1.15.16) 9.3999996185302734(1.15.16) 4.7533335685729980(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8593,11 +8593,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000083409015(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000009137505(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0015364183929976(1.15.16) } { 'STR' "-0.001536" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0049984096835971(1.15.16) } { 'STR' "-0.004998" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0073030376394041(1.15.16) } { 'STR' "-0.007303" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit02" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.6000003814697266(1.15.16) 9.3999996185302734(1.15.16) 3.2533333301544189(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.6000003814697266(1.15.16) 9.3999996185302734(1.15.16) 4.7533335685729980(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8695,7 +8695,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke02" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.4886617660522461(1.15.16) 8.6077852249145508(1.15.16) 7.2033333778381348(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.4886617660522461(1.15.16) 8.6077852249145508(1.15.16) 8.7033329010009766(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8793,7 +8793,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB02" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.4886617660522461(1.15.16) 8.6077852249145508(1.15.16) 7.2033333778381348(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 9.4886617660522461(1.15.16) 8.6077852249145508(1.15.16) 8.7033329010009766(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8891,7 +8891,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House03" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.8053998947143555(1.15.16) 7.2934999465942383(1.15.16) 2.9593145847320557(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.8053998947143555(1.15.16) 7.2934999465942383(1.15.16) 4.5000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -8985,11 +8985,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000053419257(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000095592355(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0007014328348596(1.15.16) } { 'STR' "-0.000701" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0020757457074213(1.15.16) } { 'STR' "-0.002076" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0031564330458795(1.15.16) } { 'STR' "-0.003156" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit03" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.8053998947143555(1.15.16) 7.2934999465942383(1.15.16) 2.9593145847320557(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.8053998947143555(1.15.16) 7.2934999465942383(1.15.16) 4.5000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9087,7 +9087,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke03" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.6118621826171875(1.15.16) 6.5172634124755859(1.15.16) 6.7093143463134766(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.6118621826171875(1.15.16) 6.5172634124755859(1.15.16) 8.2500000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9185,7 +9185,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB03" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.6118621826171875(1.15.16) 6.5172634124755859(1.15.16) 6.7093143463134766(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -15.6118621826171875(1.15.16) 6.5172634124755859(1.15.16) 8.2500000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9283,7 +9283,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House04" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.8000001907348633(1.15.16) 7.0000000000000000(1.15.16) 2.7777776718139648(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.8000001907348633(1.15.16) 7.0000000000000000(1.15.16) 4.5000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9377,11 +9377,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000293337324(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000038892968(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0007014424683476(1.15.16) } { 'STR' "-0.000701" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0019480149787378(1.15.16) } { 'STR' "-0.001948" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0031560548596639(1.15.16) } { 'STR' "-0.003156" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit04" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.8000001907348633(1.15.16) 7.0000000000000000(1.15.16) 2.7777776718139648(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.8000001907348633(1.15.16) 7.0000000000000000(1.15.16) 4.5000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9479,7 +9479,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke04" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.6200389862060547(1.15.16) 6.2205038070678711(1.15.16) 6.5277776718139648(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.6200389862060547(1.15.16) 6.2205038070678711(1.15.16) 8.2500000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9577,7 +9577,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB04" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.6200389862060547(1.15.16) 6.2205038070678711(1.15.16) 6.5277776718139648(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 15.6200389862060547(1.15.16) 6.2205038070678711(1.15.16) 8.2500000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9675,7 +9675,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House05" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.4000000953674316(1.15.16) 13.6000003814697266(1.15.16) 3.8133332729339600(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.4000000953674316(1.15.16) 13.6000003814697266(1.15.16) 5.3133335113525391(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9769,11 +9769,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000103742261(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000493247298(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0080244971168673(1.15.16) } { 'STR' "0.008024" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0306008086914786(1.15.16) } { 'STR' "0.030601" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0426375562799687(1.15.16) } { 'STR' "0.042638" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit05" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.4000000953674316(1.15.16) 13.6000003814697266(1.15.16) 3.8133332729339600(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.4000000953674316(1.15.16) 13.6000003814697266(1.15.16) 5.3133335113525391(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9871,7 +9871,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke05" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.2648572921752930(1.15.16) 12.9642038345336914(1.15.16) 7.2633333206176758(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.2648572921752930(1.15.16) 12.9642038345336914(1.15.16) 8.7633333206176758(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -9969,7 +9969,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB05" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.2648572921752930(1.15.16) 12.9642038345336914(1.15.16) 7.2633333206176758(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -5.2648572921752930(1.15.16) 12.9642038345336914(1.15.16) 8.7633333206176758(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10067,7 +10067,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House06" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.1999998092651367(1.15.16) 14.8999996185302734(1.15.16) 3.9866666793823242(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.1999998092651367(1.15.16) 14.8999996185302734(1.15.16) 5.4866666793823242(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10161,11 +10161,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000062791057(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000405096033(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0023071157938152(1.15.16) } { 'STR' "-0.002307" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0091971432771656(1.15.16) } { 'STR' "-0.009197" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0126578169678885(1.15.16) } { 'STR' "-0.012658" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit06" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.1999998092651367(1.15.16) 14.8999996185302734(1.15.16) 3.9866666793823242(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.1999998092651367(1.15.16) 14.8999996185302734(1.15.16) 5.4866666793823242(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10263,7 +10263,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke06" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.3251476287841797(1.15.16) 14.1098489761352539(1.15.16) 8.1366662979125977(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.3251476287841797(1.15.16) 14.1098489761352539(1.15.16) 9.6366662979125977(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10361,7 +10361,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB06" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.3251476287841797(1.15.16) 14.1098489761352539(1.15.16) 8.1366662979125977(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 7.3251476287841797(1.15.16) 14.1098489761352539(1.15.16) 9.6366662979125977(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10459,7 +10459,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House07" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.4041996002197266(1.15.16) 5.8179998397827148(1.15.16) 1.2283396720886230(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.0000000000000000(1.15.16) 6.1999998092651367(1.15.16) 4.5000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10553,11 +10553,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000194280962(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000414025934(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0080245004174278(1.15.16) } { 'STR' "0.008025" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0098574883626464(1.15.16) } { 'STR' "0.009857" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0361109359926140(1.15.16) } { 'STR' "0.036111" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit07" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.4041996002197266(1.15.16) 5.8179998397827148(1.15.16) 1.2283396720886230(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.0000000000000000(1.15.16) 6.1999998092651367(1.15.16) 4.5000000000000000(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10651,11 +10651,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000496705373(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000003029902776(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0000028756260188(1.15.16) } { 'STR' "-0.000003" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0000029712914843(1.15.16) } { 'STR' "-0.000003" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke07" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.3137378692626953(1.15.16) 5.1743259429931641(1.15.16) 4.6783394813537598(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -21.9095382690429688(1.15.16) 5.5563259124755859(1.15.16) 7.9499998092651367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10749,11 +10749,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.4999999701976776(1.15.16) } { 'STR' "0.500000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.4999999701976776(1.15.16) } { 'STR' "-0.500000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -13.7440310869197901(1.15.16) } { 'STR' "-13.744031" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -13.7329312722127383(1.15.16) } { 'STR' "-13.732931" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB07" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.3137378692626953(1.15.16) 5.1743259429931641(1.15.16) 4.6783394813537598(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -21.9095382690429688(1.15.16) 5.5563259124755859(1.15.16) 7.9499998092651367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10847,11 +10847,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.4999999701976776(1.15.16) } { 'STR' "0.500000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.4999999701976776(1.15.16) } { 'STR' "-0.500000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -13.7440310869197901(1.15.16) } { 'STR' "-13.744031" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -13.7329312722127383(1.15.16) } { 'STR' "-13.732931" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House08" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3999996185302734(1.15.16) 8.5000000000000000(1.15.16) 3.1333334445953369(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3999996185302734(1.15.16) 8.5000000000000000(1.15.16) 4.6333332061767578(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -10945,11 +10945,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000089595589(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000020748452(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0080244926253568(1.15.16) } { 'STR' "0.008024" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0251432017481967(1.15.16) } { 'STR' "0.025143" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0371799387730437(1.15.16) } { 'STR' "0.037180" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit08" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3999996185302734(1.15.16) 8.5000000000000000(1.15.16) 3.1333334445953369(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3999996185302734(1.15.16) 8.5000000000000000(1.15.16) 4.6333332061767578(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11047,7 +11047,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke08" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3320560455322266(1.15.16) 7.8535609245300293(1.15.16) 6.5833334922790527(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3320560455322266(1.15.16) 7.8535609245300293(1.15.16) 8.0833330154418945(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11145,7 +11145,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB08" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3320560455322266(1.15.16) 7.8535609245300293(1.15.16) 6.5833334922790527(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 21.3320560455322266(1.15.16) 7.8535609245300293(1.15.16) 8.0833330154418945(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11243,7 +11243,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House09" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.6730003356933594(1.15.16) 12.0159997940063477(1.15.16) 3.6021332740783691(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.6730003356933594(1.15.16) 12.0159997940063477(1.15.16) 5.1021332740783691(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11337,11 +11337,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000066539776(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000060448107(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0023071084479379(1.15.16) } { 'STR' "-0.002307" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0083106757215067(1.15.16) } { 'STR' "-0.008311" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0117713383934136(1.15.16) } { 'STR' "-0.011771" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit09" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.6730003356933594(1.15.16) 12.0159997940063477(1.15.16) 3.6021332740783691(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.6730003356933594(1.15.16) 12.0159997940063477(1.15.16) 5.1021332740783691(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11439,7 +11439,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke09" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.5340814590454102(1.15.16) 11.2281541824340820(1.15.16) 7.7521333694458008(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.5340814590454102(1.15.16) 11.2281541824340820(1.15.16) 9.2521333694458008(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11537,7 +11537,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB09" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.5340814590454102(1.15.16) 11.2281541824340820(1.15.16) 7.7521333694458008(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -13.5340814590454102(1.15.16) 11.2281541824340820(1.15.16) 9.2521333694458008(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11635,7 +11635,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House10" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.9764003753662109(1.15.16) 12.3563995361328125(1.15.16) 3.6475200653076172(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.9764003753662109(1.15.16) 12.3563995361328125(1.15.16) 5.1475200653076172(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11729,11 +11729,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000026407121(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000116945822(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0075663333275564(1.15.16) } { 'STR' "0.007566" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0275985366843597(1.15.16) } { 'STR' "0.027599" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0389480366756943(1.15.16) } { 'STR' "0.038948" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit10" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.9764003753662109(1.15.16) 12.3563995361328125(1.15.16) 3.6475200653076172(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.9764003753662109(1.15.16) 12.3563995361328125(1.15.16) 5.1475200653076172(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11831,7 +11831,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke10" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.8081674575805664(1.15.16) 11.7285480499267578(1.15.16) 7.2975201606750488(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.8081674575805664(1.15.16) 11.7285480499267578(1.15.16) 8.7975196838378906(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -11929,7 +11929,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB10" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.8081674575805664(1.15.16) 11.7285480499267578(1.15.16) 7.2975201606750488(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 14.8081674575805664(1.15.16) 11.7285480499267578(1.15.16) 8.7975196838378906(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12027,7 +12027,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House11" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8449993133544922(1.15.16) 16.2199993133544922(1.15.16) 4.1626667976379395(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8449993133544922(1.15.16) 16.2199993133544922(1.15.16) 5.6626667976379395(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12121,11 +12121,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000066960914(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000022163119(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0071106000352789(1.15.16) } { 'STR' "0.007111" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0295989099339048(1.15.16) } { 'STR' "0.029599" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0402648099868231(1.15.16) } { 'STR' "0.040265" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit11" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8449993133544922(1.15.16) 16.2199993133544922(1.15.16) 4.1626667976379395(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8449993133544922(1.15.16) 16.2199993133544922(1.15.16) 5.6626667976379395(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12223,7 +12223,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke11" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8790187835693359(1.15.16) 15.5708904266357422(1.15.16) 8.0126667022705078(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8790187835693359(1.15.16) 15.5708904266357422(1.15.16) 9.5126667022705078(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12321,7 +12321,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB11" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8790187835693359(1.15.16) 15.5708904266357422(1.15.16) 8.0126667022705078(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 16.8790187835693359(1.15.16) 15.5708904266357422(1.15.16) 9.5126667022705078(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12419,7 +12419,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House12" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.9141998291015625(1.15.16) 10.3414001464843750(1.15.16) 3.3788533210754395(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.9141998291015625(1.15.16) 10.3414001464843750(1.15.16) 4.8788533210754395(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12513,11 +12513,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000067904026(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000511166416(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0075663114426659(1.15.16) } { 'STR' "0.007566" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0255647927032645(1.15.16) } { 'STR' "0.025565" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0369142598672633(1.15.16) } { 'STR' "0.036914" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit12" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.9141998291015625(1.15.16) 10.3414001464843750(1.15.16) 3.3788533210754395(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.9141998291015625(1.15.16) 10.3414001464843750(1.15.16) 4.8788533210754395(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12615,7 +12615,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke12" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.7133388519287109(1.15.16) 9.7232131958007812(1.15.16) 7.0288534164428711(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.7133388519287109(1.15.16) 9.7232131958007812(1.15.16) 8.5288534164428711(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12713,7 +12713,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB12" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.7133388519287109(1.15.16) 9.7232131958007812(1.15.16) 7.0288534164428711(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -19.7133388519287109(1.15.16) 9.7232131958007812(1.15.16) 8.5288534164428711(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12811,7 +12811,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House13" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.2269992828369141(1.15.16) 12.3873996734619141(1.15.16) 3.6516532897949219(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.2269992828369141(1.15.16) 12.3873996734619141(1.15.16) 5.1516532897949219(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -12905,11 +12905,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000171646287(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000138637386(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0075663286595690(1.15.16) } { 'STR' "0.007566" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0276301107013595(1.15.16) } { 'STR' "0.027630" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0389796036907130(1.15.16) } { 'STR' "0.038980" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit13" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.2269992828369141(1.15.16) 12.3873996734619141(1.15.16) 3.6516532897949219(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.2269992828369141(1.15.16) 12.3873996734619141(1.15.16) 5.1516532897949219(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13007,7 +13007,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke13" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.1365375518798828(1.15.16) 11.7437257766723633(1.15.16) 7.3016533851623535(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.1365375518798828(1.15.16) 11.7437257766723633(1.15.16) 8.8016529083251953(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13105,7 +13105,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB13" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.1365375518798828(1.15.16) 11.7437257766723633(1.15.16) 7.3016533851623535(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 19.1365375518798828(1.15.16) 11.7437257766723633(1.15.16) 8.8016529083251953(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13203,7 +13203,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House14" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.3157005310058594(1.15.16) 14.3275003433227539(1.15.16) 3.9103333950042725(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.3157005310058594(1.15.16) 14.3275003433227539(1.15.16) 5.4103331565856934(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13297,11 +13297,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000069351316(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' -0.0000000122770573(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0015364207209313(1.15.16) } { 'STR' "-0.001536" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0060082479156981(1.15.16) } { 'STR' "-0.006008" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0083128786307838(1.15.16) } { 'STR' "-0.008313" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit14" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.3157005310058594(1.15.16) 14.3275003433227539(1.15.16) 3.9103333950042725(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -22.3157005310058594(1.15.16) 14.3275003433227539(1.15.16) 5.4103331565856934(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13399,7 +13399,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke14" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -21.9157009124755859(1.15.16) 13.6346797943115234(1.15.16) 7.8603334426879883(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -21.9157009124755859(1.15.16) 13.6346797943115234(1.15.16) 9.3603334426879883(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13497,7 +13497,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB14" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -21.9157009124755859(1.15.16) 13.6346797943115234(1.15.16) 7.8603334426879883(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -21.9157009124755859(1.15.16) 13.6346797943115234(1.15.16) 9.3603334426879883(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13595,7 +13595,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House15" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 1.0555000305175781(1.15.16) 15.2024002075195312(1.15.16) 4.0269865989685059(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 1.0555000305175781(1.15.16) 15.2024002075195312(1.15.16) 5.5269865989685059(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13689,11 +13689,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000125433825(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000185321403(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0066593634800161(1.15.16) } { 'STR' "0.006659" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0268174624642401(1.15.16) } { 'STR' "0.026817" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0368065076842643(1.15.16) } { 'STR' "0.036807" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit15" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 1.0555000305175781(1.15.16) 15.2024002075195312(1.15.16) 4.0269865989685059(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 1.0555000305175781(1.15.16) 15.2024002075195312(1.15.16) 5.5269865989685059(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13791,7 +13791,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke15" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.9988487958908081(1.15.16) 14.5548734664916992(1.15.16) 8.0769863128662109(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.9988487958908081(1.15.16) 14.5548734664916992(1.15.16) 9.5769863128662109(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13889,7 +13889,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB15" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.9988487958908081(1.15.16) 14.5548734664916992(1.15.16) 8.0769863128662109(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 0.9988487958908081(1.15.16) 14.5548734664916992(1.15.16) 9.5769863128662109(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -13987,7 +13987,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House16" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 11.8990001678466797(1.15.16) 15.6520004272460938(1.15.16) 4.0869331359863281(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 11.8990001678466797(1.15.16) 15.6520004272460938(1.15.16) 5.5869331359863281(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14081,11 +14081,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000043383128(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000384789479(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0071105921180298(1.15.16) } { 'STR' "0.007111" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0290611684377521(1.15.16) } { 'STR' "0.029061" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0397270566147968(1.15.16) } { 'STR' "0.039727" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit16" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 11.8990001678466797(1.15.16) 15.6520004272460938(1.15.16) 4.0869331359863281(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 11.8990001678466797(1.15.16) 15.6520004272460938(1.15.16) 5.5869331359863281(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14183,7 +14183,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke16" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 12.0341424942016602(1.15.16) 15.0162038803100586(1.15.16) 7.9369335174560547(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 12.0341424942016602(1.15.16) 15.0162038803100586(1.15.16) 9.4369335174560547(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14281,7 +14281,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB16" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 12.0341424942016602(1.15.16) 15.0162038803100586(1.15.16) 7.9369335174560547(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 12.0341424942016602(1.15.16) 15.0162038803100586(1.15.16) 9.4369335174560547(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14379,7 +14379,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House17" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.1738004684448242(1.15.16) 16.5014991760253906(1.15.16) 4.1999998092651367(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.1738004684448242(1.15.16) 16.5014991760253906(1.15.16) 5.6999998092651367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14473,11 +14473,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000008434620(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000266159106(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0015364231957668(1.15.16) } { 'STR' "-0.001536" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0064525465079586(1.15.16) } { 'STR' "-0.006453" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0087571813016089(1.15.16) } { 'STR' "-0.008757" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit17" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.1738004684448242(1.15.16) 16.5014991760253906(1.15.16) 4.1999998092651367(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.1738004684448242(1.15.16) 16.5014991760253906(1.15.16) 5.6999998092651367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14575,7 +14575,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke17" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.2989473342895508(1.15.16) 15.7113494873046875(1.15.16) 8.1499996185302734(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.2989473342895508(1.15.16) 15.7113494873046875(1.15.16) 9.6499996185302734(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -14673,7 +14673,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB17" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.2989473342895508(1.15.16) 15.7113494873046875(1.15.16) 8.1499996185302734(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -10.2989473342895508(1.15.16) 15.7113494873046875(1.15.16) 9.6499996185302734(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -15555,7 +15555,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House21" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.3491992950439453(1.15.16) 15.3291997909545898(1.15.16) 4.0438933372497559(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.3491992950439453(1.15.16) 15.3291997909545898(1.15.16) 5.5438933372497559(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -15649,11 +15649,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' -0.0000000207484523(1.15.16) } { 'STR' "-0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000425343272(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0075663288329351(1.15.16) } { 'STR' "0.007566" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0305984387411806(1.15.16) } { 'STR' "0.030598" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0419479319905832(1.15.16) } { 'STR' "0.041948" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit21" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.3491992950439453(1.15.16) 15.3291997909545898(1.15.16) 4.0438933372497559(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.3491992950439453(1.15.16) 15.3291997909545898(1.15.16) 5.5438933372497559(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -15751,7 +15751,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Smoke21" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.2587375640869141(1.15.16) 14.6855258941650391(1.15.16) 7.6938934326171875(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.2587375640869141(1.15.16) 14.6855258941650391(1.15.16) 9.1938934326171875(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -15849,7 +15849,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "SmokeB21" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.2587375640869141(1.15.16) 14.6855258941650391(1.15.16) 7.6938934326171875(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -17.2587375640869141(1.15.16) 14.6855258941650391(1.15.16) 9.1938934326171875(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1477265506982803(1.15.16) -0.2033281475305557(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -15947,7 +15947,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "House22" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 22.8768005371093750(1.15.16) 14.0890998840332031(1.15.16) 3.8785467147827148(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 22.8768005371093750(1.15.16) 14.0890998840332031(1.15.16) 5.3785467147827148(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -16041,11 +16041,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' -0.0011240298097784(1.15.16) } { 'STR' "-0.001124" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0043596021260338(1.15.16) } { 'STR' "-0.004360" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' -0.0060456468407014(1.15.16) } { 'STR' "-0.006046" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Lit22" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 22.8768005371093750(1.15.16) 14.0890998840332031(1.15.16) 3.8785467147827148(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 22.8768005371093750(1.15.16) 14.0890998840332031(1.15.16) 5.3785467147827148(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -16637,7 +16637,7 @@
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
-		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -22.7399997711181641(1.15.16) -8.5399999618530273(1.15.16) 1.9400000572204590(1.15.16) 21.1399993896484375(1.15.16) -2.6600000858306885(1.15.16) 2.2999999523162842(1.15.16)  //min(x,y,z)-max(x,y,z)
+		{ 'BOX3' { 'NAME' "Global Bounding Box" } { 'DATA' -22.7399997711181641(1.15.16) -8.5399999618530273(1.15.16) 1.9400000572204590(1.15.16) 21.1399993896484375(1.15.16) 2.7056694030761719(1.15.16) 4.2272000312805176(1.15.16)  //min(x,y,z)-max(x,y,z)
 		} }
 		{ 'STR' { 'NAME' "Class Name" } { 'DATA' "platform" } }
 		{ 'FILE' { 'NAME' "Mesh Name" } { 'STR' "lampglow.iff" } }
@@ -16725,7 +16725,7 @@
 		{ 'I32' { 'NAME' "Check Below Only Once" } { 'DATA' 1l } { 'STR' "True" } }  //False|True
 		{ 'I32' { 'NAME' "Template Object" } { 'DATA' 0l } { 'STR' "False" } }  //False|True
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
-		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
+		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0000000872100011(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.0000000000000000(1.15.16) } { 'STR' "0.000000" } }
 	}
@@ -17123,7 +17123,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "FallStreaks" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 20.2000007629394531(1.15.16) 20.3799991607666016(1.15.16) 8.6999998092651367(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 20.2000007629394531(1.15.16) 20.3799991607666016(1.15.16) 10.1999998092651367(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0000000000000000(1.15.16) -0.0000000000000000(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -17809,7 +17809,7 @@
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Grass6" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -4.0000000000000000(1.15.16) 9.1999998092651367(1.15.16) 3.2266666889190674(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' -4.0000000000000000(1.15.16) 9.1999998092651367(1.15.16) 4.7266664505004883(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.0196872986853123(1.15.16) -0.0078904889523983(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -17903,11 +17903,11 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0034959156598364(1.15.16) } { 'STR' "0.003496" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0035718913589205(1.15.16) } { 'STR' "0.003572" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2531289436987468(1.15.16) } { 'STR' "0.253129" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.8356404678154555(1.15.16) } { 'STR' "0.835640" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 1.2153338230129327(1.15.16) } { 'STR' "1.215334" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "Grass7" }
-		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 5.0000000000000000(1.15.16) 10.5000000000000000(1.15.16) 3.4000000953674316(1.15.16)  //x,y,z
+		{ 'VEC3' { 'NAME' "Position" } { 'DATA' 5.0000000000000000(1.15.16) 10.5000000000000000(1.15.16) 4.9000000953674316(1.15.16)  //x,y,z
 		} }
 		{ 'EULR' { 'NAME' "Orientation" } { 'DATA' 0.1460489332675934(1.15.16) 0.1234378591179848(1.15.16) 0.0000000000000000(1.15.16)  //a,b,c
 		} }
@@ -18001,7 +18001,7 @@
 		{ 'FX32' { 'NAME' "slopeA" } { 'DATA' 0.0007287466100284(1.15.16) } { 'STR' "0.000729" } }
 		{ 'FX32' { 'NAME' "slopeB" } { 'DATA' 0.0049445288521903(1.15.16) } { 'STR' "0.004945" } }
 		{ 'FX32' { 'NAME' "slopeC" } { 'DATA' 0.2531289458274841(1.15.16) } { 'STR' "0.253129" } }
-		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 0.9161997259518435(1.15.16) } { 'STR' "0.916200" } }
+		{ 'FX32' { 'NAME' "slopeD" } { 'DATA' 1.2958931446930697(1.15.16) } { 'STR' "1.295893" } }
 	}
 	{ 'OBJ' 
 		{ 'NAME' "LedgePuffin0" }

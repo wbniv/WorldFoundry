@@ -30,6 +30,13 @@ BAY_W, BAY_H = P.BAY_W, 3.3
 NICHE_D = 1.8                  # how deep each bay is cut into the bank
 BANK_H = 3.9                   # turf bank top
 BANK_D = 2.5                   # bank depth behind the bay front line (the layout check keeps houses behind it)
+# Each bay has its own small gabled turf roof, as in the concept art (Will, 2026-12-17: "the lads' coves are missing their
+# little grass roofs"). The heights vary; bays 6 and 8 stay low, below the puffin's shelf and the window shoe in the front view,
+# and bay 7 has none: it is the doorway under the clock's own gable, as in the art.
+BAY_EAVE = 3.42
+BAY_APEX = (5.20, 5.05, 4.90, 5.05, 4.90, 4.30, None, 4.30, 4.90, 5.05, 4.90, 5.05, 5.20)
+BAY_ROOF_W = 1.62              # half the width of a roof: neighbours meet in a valley over the post between two bays
+HILL = 1.5                     # the hillside behind (and its cliff and peaks) stands this much higher, to show over those roofs
 HOME_D = 1.0                   # a figure stands this deep in its bay between shows
 STEP_D = 0.7                   # the doorstep in front of the bay: figures leave along the bay's axis through it
 APPROACH_D = 2.3               # coming home they first reach this point on the axis, past the open gate leaves' tips
@@ -156,7 +163,7 @@ JETTY = P.JETTY
 JETTY_Z = 0.35
 BOAT = P.BOAT
 VILLAGE_SETBACK = 2.0  # move the houses and back cliff away from the clock and procession
-RIDGE_Y, RIDGE_H = P.RIDGE_Y + VILLAGE_SETBACK + 1.5, P.RIDGE_H
+RIDGE_Y, RIDGE_H = P.RIDGE_Y + VILLAGE_SETBACK + 1.5, P.RIDGE_H + HILL
 FALL = {**P.FALL, 'y': P.FALL['y'] + VILLAGE_SETBACK}
 # GREY-BOX: the plan's stream ran down x = 18.6 to 19.6 across bay 13's doorstep and mark (19.2, -4.07); it now runs
 # east of the bank's end, clear of bay 13 and its walk.
@@ -186,7 +193,7 @@ HOUSES = [(x, y + (0.0 if kind == 'shed' else VILLAGE_SETBACK), w, d, h, yaw, ki
           for x, y, w, d, h, yaw, kind in HOUSES]
 # Clear every modeled front door and separate intersecting buildings, including
 # optional sites. Positions are world coordinates after the village setback.
-for _i, (_x, _y) in {0: (-10.0402, 8.5025), 2: (-15.8054, 7.2935), 6: (-22.4042, 5.818),
+for _i, (_x, _y) in {0: (-10.0402, 8.5025), 2: (-15.8054, 7.2935), 6: (-22.0, 6.2),
                        8: (-13.673, 12.016), 9: (14.9764, 12.3564), 10: (16.845, 16.22),
                        11: (-19.9142, 10.3414), 12: (19.227, 12.3874), 13: (-22.3157, 14.3275),
                        14: (1.0555, 15.2024), 15: (11.899, 15.652), 16: (-10.1738, 16.5015),
@@ -196,6 +203,11 @@ DEFAULT_HOUSES = P.DEFAULT_HOUSES
 MAX_HOUSES = len(HOUSES)
 
 
+def hill_foot(x):
+    """(y where the hillside starts, how far it takes to rise) at x: behind the niches, gentler past the bank's ends."""
+    return P.bay_y(min(abs(x), BAYS[-1]['x'])) + 1.95, 1.0 + 3.0 * min(1.0, max(0.0, (abs(x) - 21.0) / 3.0))
+
+
 def ground_z(x, y):
     """The terrain under the village: the lane and bank floor at 0, terraces rising behind toward the ridge, the beach
     falling to the sea. (The bank and the cliff are solid models on top of this.)"""
@@ -203,13 +215,10 @@ def ground_z(x, y):
         return SEA_Z - 0.7
     if y < BEACH[3]:
         return SEA_Z * (BEACH[3] - y) / (BEACH[3] - BEACH[1])
-    # The hillside rises behind the bank, carrying the houses with it.
-    if y < 4.5:
-        return 0.0
-    if y < 7.5:
-        u = (y - 4.5) / 3.0
-        return 3.0 * u * u * (3 - 2 * u)
-    return 3.0 + min(1.0, (y - 7.5) / 9.0) * 1.2
+    # The hillside rises inside the back of the bank and carries the houses: grass meets the bays' roofs with no ditch between.
+    start, run = hill_foot(x)
+    u = min(1.0, max(0.0, (y - start) / run))
+    return (3.0 + HILL) * u * u * (3 - 2 * u) + min(1.0, max(0.0, (y - 7.5) / 9.0)) * 1.2
 
 
 def chimney(i):
@@ -298,11 +307,11 @@ HITHER = 0.12
 JOURNEY = [
     FRONT,
     (-9.0, -9.5, 4.4, -15.0, 3.0, 2.6),         # over the lane, toward the western gables and windows
-    (-19.0, -3.0, 5.2, -15.0, 8.0, 2.8),        # the gables (plan stop 2)
-    (-19.5, 7.6, 16.0, -6.0, 5.0, 4.0),         # rise above the western terraces
-    (-4.0, 16.0, 20.0, 0.0, 0.0, 4.0),           # look over the farmhouse and roofs toward the cove
-    (11.0, 15.6, 19.0, 16.0, 4.0, 5.0),          # descend toward the waterfall
-    (18.6, 3.0, 10.0, 20.2, 18.0, 4.5),         # past the waterfall, above the set-back houses
+    (-19.0, -3.0, 5.2 + HILL, -15.0, 8.0, 2.8 + HILL),        # the gables (plan stop 2)
+    (-19.5, 7.6, 16.0 + HILL, -6.0, 5.0, 4.0),         # rise above the western terraces
+    (-4.0, 16.0, 20.0 + HILL, 0.0, 0.0, 4.0),           # look over the farmhouse and roofs toward the cove
+    (11.0, 15.6, 19.0 + HILL, 16.0, 4.0, 5.0),          # descend toward the waterfall
+    (18.6, 3.0, 10.0 + HILL, 20.2, 18.0, 4.5 + HILL),         # past the waterfall, above the set-back houses
     (20.5, -9.0, 4.4, 10.0, -12.0, 0.8),        # down past the stream's mouth
     (15.5, -16.0, 2.4, 6.0, -10.0, 0.8),        # out over the water, seaward of the sheds
     (8.0, -15.2, 1.8, -2.0, -11.0, 1.2),        # low along the cove and jetty (plan stop 5)

@@ -91,16 +91,20 @@ def bar(m, p, q, w, color):
 def ground(s):
     g = s.mesh('Ground')
     x0, y0, x1, y1 = L.ROOM[0] + 1, L.BEACH[1] - 0.5, L.ROOM[3] - 1, L.RIDGE_Y + 0.5
-    nx, ny = 29, 16
+    nx = 29
     xs = [x0 + (x1 - x0) * i / nx for i in range(nx + 1)]
-    ys = [y0 + (y1 - y0) * j / ny for j in range(ny + 1)]
-    ys = sorted(set(ys + [L.BEACH[3], 6.0]))
-    for j in range(len(ys) - 1):
-        for i in range(nx):
-            a, b, c_, d = xs[i], xs[i + 1], ys[j], ys[j + 1]
-            key = 'sand' if d <= L.BEACH[3] + 1e-6 else 'grass'
-            g.face([(a, c_, L.ground_z(a, c_)), (b, c_, L.ground_z(b, c_)), (b, d, L.ground_z(b, d)),
-                    (a, d, L.ground_z(a, d))], key)
+
+    def line(y):
+        return lambda x: y
+
+    def hill(f):                                               # a row along the hillside's foot, which follows the bays' arc
+        return lambda x: L.hill_foot(x)[0] + f * L.hill_foot(x)[1]
+    rows = [line(y0), line((y0 + L.BEACH[3]) / 2), line(L.BEACH[3]), line(-5.0)] + [hill(i / 8) for i in range(9)]
+    rows += [line(7.5 + (y1 - 7.5) * i / 5) for i in range(6)]
+    for j, (near, far) in enumerate(zip(rows, rows[1:])):
+        for a, b in zip(xs, xs[1:]):
+            g.face([(x, y, L.ground_z(x, y)) for x, y in ((a, near(a)), (b, near(b)), (b, far(b)), (a, far(a)))],
+                   'sand' if j < 2 else 'grass')
     # the lane and its thirteen marks (paving stones), level with the bank floor
     lane = s.mesh('Lane')
     xs = [-23.0 + 0.8 * i for i in range(56)]
@@ -113,7 +117,7 @@ def ground(s):
     # the ridge and its cliff at the back, with low volcanic peaks beyond
     r = s.mesh('Ridge')
     box(r, L.ROOM[0] + 1, L.RIDGE_Y, -0.5, L.ROOM[3] - 1, L.ROOM[4] - 1, L.RIDGE_H, 'cliff')
-    for cx, w, h in ((-18.0, 14.0, 13.5), (-2.0, 18.0, 15.0), (16.0, 16.0, 13.0)):
+    for cx, w, h in ((-18.0, 14.0, 13.5 + L.HILL), (-2.0, 18.0, 15.0 + L.HILL), (16.0, 16.0, 13.0 + L.HILL)):
         r.prism_xz([(cx - w / 2, L.RIDGE_H - 0.1), (cx + w / 2, L.RIDGE_H - 0.1), (cx + w * 0.1, h), (cx - w * 0.15, h)],
                    23.0 + L.VILLAGE_SETBACK, 26.5 + L.VILLAGE_SETBACK, 'ridge')
     # basalt columns stand along the cliff's foot (hexagonal, of varied heights), leaving the waterfall clear
@@ -132,10 +136,15 @@ def ground(s):
             (fx + fw / 2, fy, L.RIDGE_H + 0.02), (fx - fw / 2, fy, L.RIDGE_H + 0.02)], 'foam')
     pz = L.ground_z(fx, fy - 1.0) + 0.05                       # the plunge pool's foam
     f.face([(fx - 1.4, fy - 1.9, pz), (fx + 1.4, fy - 1.9, pz), (fx + 1.4, fy - 0.1, pz), (fx - 1.4, fy - 0.1, pz)], 'foam')
+    course = []                                                # short steps, so the stream follows the hillside down
     for (ax, ay), (bx, by) in zip(L.STREAM, L.STREAM[1:]):
+        steps = math.ceil(math.hypot(bx - ax, by - ay) / 0.5)
+        course += [(ax + (bx - ax) * i / steps, ay + (by - ay) * i / steps) for i in range(steps)]
+    course.append(L.STREAM[-1])
+    for (ax, ay), (bx, by) in zip(course, course[1:]):
         d = math.hypot(bx - ax, by - ay)
         ox, oy = -(by - ay) / d * 0.45, (bx - ax) / d * 0.45
-        za, zb = L.ground_z(ax, ay) + 0.04, L.ground_z(bx, by) + 0.04
+        za, zb = L.ground_z(ax, ay) + 0.09, L.ground_z(bx, by) + 0.09
         f.face([(ax - ox, ay - oy, za), (bx - ox, by - oy, zb), (bx + ox, by + oy, zb), (ax + ox, ay + oy, za)], 'stream')
     # the sea (moves: it swells) and the puffin rock on the beach at the headland's tip
     sea = s.mesh('Sea', (0.0, 0.0, L.SEA_Z))
@@ -168,6 +177,44 @@ def bank(s):
         for x in (-half - 0.08, half - 0.04):                # the bay's frame posts
             box(m, x, -0.08, 0.0, x + 0.12, 0.04, L.BAY_H, 'timber', c, at)
         box(m, -half, 0.0, 0.0, half, L.NICHE_D, 0.04, 'wood', c, at)   # the bay floor
+        if L.BAY_APEX[k]:
+            bay_roof(m, L.BAY_APEX[k] + lift, c, at)
+
+
+BAY_FRONT = -0.14                                             # the little gable's timber face, in front of the bay's lintel
+BAY_WINDOW = (0.42, 0.40)                                     # its window: width, height
+
+
+def bay_window_z(apex):
+    return L.BAY_EAVE + (apex - L.BAY_EAVE) * 0.24
+
+
+def bay_roof(m, apex, c, at):
+    """One bay's gable after the concept art: a timber face with a small window, carved edge boards, a turf roof over it."""
+    hw, (w, h), z = L.BAY_ROOF_W, BAY_WINDOW, bay_window_z(apex)
+    h = min(h, (apex - L.BAY_EAVE) * 0.45)
+    first = len(m.vertices)
+    m.prism_xz([(-hw, L.BAY_EAVE), (hw, L.BAY_EAVE), (0.0, apex)], BAY_FRONT, 0.02, 'timber')
+    for sx in (-1, 1):
+        bar(m, (sx * (hw + 0.04), BAY_FRONT - 0.14, L.BAY_EAVE - 0.02), (0.0, BAY_FRONT - 0.14, apex + 0.04), 0.17, 'wood')
+    for i in range(first, len(m.vertices)):
+        m.vertices[i] = turn(m.vertices[i], c, at)
+    roof(m, -hw, hw, BAY_FRONT - 0.12, L.BANK_D + 0.35, L.BAY_EAVE + 0.1, apex + 0.1, 'turf', c, at, over=0.0, thick=0.26)
+    box(m, -w / 2 - 0.06, BAY_FRONT - 0.04, z - 0.06, w / 2 + 0.06, BAY_FRONT + 0.01, z + h + 0.06, 'wood', c, at)
+    box(m, -w / 2, BAY_FRONT - 0.06, z, w / 2, BAY_FRONT - 0.03, z + h, 'window', c, at)
+
+
+def bay_lights(glow):
+    """The gables' windows at night: four warm panes each, lit with the lane's lamps."""
+    for k, b in enumerate(L.BAYS):
+        if L.BAY_APEX[k]:
+            apex = L.BAY_APEX[k] + 0.01 * (k % 2)
+            (w, h), z = BAY_WINDOW, bay_window_z(apex)
+            h = min(h, (apex - L.BAY_EAVE) * 0.45)
+            for x in (-w / 4, w / 4):
+                for zz in (z + h / 4, z + h * 3 / 4):
+                    box(glow, x - w / 4 + 0.02, BAY_FRONT - 0.08, zz - h / 4 + 0.02, x + w / 4 - 0.02, BAY_FRONT - 0.06,
+                        zz + h / 4 - 0.02, 'glow', b['c'], (b['x'], b['y'], 0.0))
 
 
 def gable(s):
@@ -519,6 +566,7 @@ def shore(s, rest):
     glow = s.mesh('LampGlow', (0.0, 0.0, 0.0), L.LAMP_CELL)
     for x, y in LAMPS:
         box(glow, x - 0.14, y - 0.14, L.ground_z(x, y) + 2.0, x + 0.14, y + 0.14, L.ground_z(x, y) + 2.3, 'glow')
+    bay_lights(glow)
     b = s.mesh('Boat', (L.BOAT[0], L.BOAT[1], rest['Boat', 'z']))
     box(b, -0.7, -1.6, -0.2, 0.7, 1.4, 0.35, 'boat')
     b.prism_xz([(-0.7, -0.2), (0.7, -0.2), (0.0, 0.35)], 1.4, 2.1, 'boat')               # the bow
