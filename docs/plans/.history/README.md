@@ -1,5 +1,8 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0bd582818) | Blender exporter: textures packed in the .blend are written out |
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0d6a3b65a) | Advent: Inspect houses, a way to go from house to house up close |
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/87cf93335) | TODO: park shared geometry for Gompa's dancers |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/08ce51f65) | Docs: sweep stale statuses and broken links in plans and top-level docs |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c35f9720a) | Docs: bring Yule Lads' Cove's status, settings, frame rate and numerals up to date |
@@ -136,6 +139,21 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+0bd582818	author	Will Norris
+0bd582818	added	1
+0bd582818	deleted	0
+0bd582818	files	1
+0bd582818	body	A mesh holds only its texture's file name, and textile needs a file of that\nname beside it, so a level whose textures were packed in its Blender file\ncould not be built without the loose files too. The export now writes each\npacked texture its meshes use, byte for byte. It refuses, before writing\nanything, when a different file it did not write is already there, when\ntextile cannot read the format, when two textures share a name, and when one\nwas painted on since it was packed.\n\nBaseline is the worked example: its textures are packed, and the level built\nfrom baseline.blend alone is byte-identical to the committed one.\n\ninstall.sh now links every module; its fixed list had left out three that the\nexporter imports. install-blender.sh downloads with Python where there is no\ncurl, as in the Blender image.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+0d6a3b65a	author	Will Norris
+0d6a3b65a	added	1
+0d6a3b65a	deleted	0
+0d6a3b65a	files	1
+0d6a3b65a	body	Will: "i need a way to move between viewing the advent houses in detail for\nverification purposes", then "show roof, sides, all days, etc". A checkbox on\nthe Camera page, off by default. OK flies to a house and stays; Left and Right\nchange house, Up and Down change view (whole, door, left, right, roof), holding\nturns and zooms. Every house can be visited on any day; future doors stay shut.\n\nfind_inspect_shots.py searches the built scene for the place that sees most of\neach of the 120 views past the neighbours, and checks that no flight goes\nthrough a wall. No engine change.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+87cf93335	author	Will Norris
+87cf93335	added	1
+87cf93335	deleted	0
+87cf93335	files	1
+87cf93335	body	Parked by Will on 2026-12-17. Its plan was linked from TODO.md but had never\nbeen committed; it is now in docs/plans, marked parked.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
 bd5b0b458	author	Will Norris
 bd5b0b458	added	6
 bd5b0b458	deleted	6

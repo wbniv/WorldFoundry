@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/7054c0951) | Advent: Will approved the natural stars |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f2fa0c289) | Advent plans: verified on the desktop engine and on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/875033ece) | Advent 24 Buildings: both levels rebuilt, with tests and before/after pictures |
 | [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/62660b63a) | Advent stars: 30 fps on cast1 with 240 large stars, and with snow and the moving camera |
@@ -9,6 +10,11 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+7054c0951	author	Will Norris
+7054c0951	added	4
+7054c0951	deleted	2
+7054c0951	files	1
+7054c0951	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 f2fa0c289	author	Will Norris
 f2fa0c289	added	44
 f2fa0c289	deleted	2

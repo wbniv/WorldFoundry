@@ -2,7 +2,7 @@
 
 **Will, 2026‑12‑17:** "i need a way to move between viewing the advent houses in detail for verification purposes / what can we add to camera and controls to achieve this?", then "write up plan and implement full plan to show roof, sides, all days, etc".
 
-**Status, 2026‑12‑17:** built. The script matches the model in 50,491 frames and the levels and the app build. All 120 views are looked at on the desktop, the Advent tests pass, and the app is on cast1. Left: Will’s look on the TV. Rank T4.
+**Status, 2026‑12‑17:** built. The script matches the model in 50,491 frames and the levels and the app build. All 120 views are looked at on the desktop, the Advent tests pass, and the app is on cast1. Will accepted it on the TV: “ok”. Done. Rank T4.
 
 ## Context
 
@@ -148,11 +148,11 @@ Phone and tablet: a drag turns and a pinch zooms here too, but touch has never h
 
 7. Will’s look on the TV.
 
-   Not done yet.
+   Will, 2026‑12‑17, asked whether the keys and views work: “ok”. **PASS.**
 
 ### Checklist
 
-- [x] **Steps recorded.** 1 to 6; 7 is Will’s.
+- [x] **Steps recorded.** All seven.
 - [x] **Tests.** `test_advent_inspect.py` 11 passed; Advent set 526 passed (see step 5).
 - [x] **Regression guard.** The open-door test fails on the old camera places (“day 5's open door hides day 4, right”) and passes on the new.
 - [x] **Baseline failures.** None in the Advent set.
@@ -161,8 +161,8 @@ Phone and tablet: a drag turns and a pinch zooms here too, but touch has never h
 - [x] **Before and after evidence.** Frame rate, step 6.
 - [x] **Shared state restored.** The new app stays on cast1 on purpose; the jobs changed no setting for good.
 - [x] **Docs.** This plan, its mockup and the level’s README.
-- [x] **TODO.** Stays `[verify T4]` until step 7.
+- [x] **TODO.** Moved to Done.
 - [x] **Commits.** On `2026-new-level`.
-- [ ] **Cleanup.** The worktree goes when Will has approved the houses.
+- [ ] **Cleanup.** The worktree goes when Will has approved the houses themselves (the building detail item).
 
 **Not verified:** touch; the Pixel and the tablet; the whole Advent set again after step 4’s corrections; on the TV, only days 17, 18, 24 and 1 were photographed.
