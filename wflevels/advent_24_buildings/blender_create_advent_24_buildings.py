@@ -33,6 +33,7 @@ import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
 import forth  # noqa: E402
 import copper  # noqa: E402
+import rooftops  # noqa: E402
 import fronts  # noqa: E402
 import lit_glass  # noqa: E402
 import sides  # noqa: E402
@@ -367,6 +368,7 @@ if full_art:
             platform(f'Plain_{key}', geo, vis=L.VIS_LOOK_PLAIN0 + L.LOOKS.index(key))
 roof_quads = []
 wood_sides, plaster_sides, copper_faces = [], [], []
+deck_faces, tile_faces = [], []                                # the painted tops of days 5, 9 and 23, and of day 14 (rooftops.py)
 
 # These provisional pairs are used only by the isolated multi-facade test.
 # Their fitted views and state transitions still need review before release.
@@ -469,7 +471,8 @@ for n in range(1, 25):
             if outward[1] > 0 and outward[2] == 0:
                 continue          # a wall that faces straight back: no camera of the level gets behind the houses (layout.py), so it is never drawn
             colour = {'wall': rgb, 'trim': hexrgb('#4a3426'), 'gold': hexrgb('#d5ab4a'), 'stone': hexrgb('#aaa9a2'),
-                      'glass': hexrgb('#9cc2b4'), 'slate': hexrgb('#3d4a68')}[key]
+                      'glass': hexrgb('#9cc2b4'), 'slate': hexrgb('#3d4a68'),
+                      'deck': hexrgb('#aaa9a2'), 'tile_low': hexrgb('#3d4a68'), 'tile_high': hexrgb('#3d4a68'), 'eaves': hexrgb('#6b1f22')}[key]
             if side_key and key == 'wall' and abs(outward[0]) == 1 and outward[2] == 0 and abs(pts[0][2]) < 1e-6 and max(p[2] for p in pts) == fit.wall_h:
                 plain[side_key].face(shift(pts), colour, outward=outward)       # the side walls take the wood or plaster texture
                 side = rot(shift([soft.push(p, outward, .01) for p in pts]))
@@ -482,8 +485,12 @@ for n in range(1, 25):
             else:
                 if n == 17 and key == 'glass' and full_art:
                     copper_faces.append((shift(pts), fronts.copper_uv(len(copper_faces), pts), outward, shade(colour, normal_of(pts) if sum(a * b for a, b in zip(normal_of(pts), outward)) > 0 else tuple(-c for c in normal_of(pts)), False)))
+                elif key == 'deck' and full_art:
+                    deck_faces.append((rot(shift(pts)), rooftops.deck_uv(n, pts), outward))
+                elif key in ('tile_low', 'tile_high') and full_art:
+                    tile_faces.append((rot(shift(pts)), rooftops.tile_uv(pts, fronts.pagoda_roofs(w, d)[key == 'tile_high']), outward))
                 else:
-                    g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
+                    g.face(shift(pts), colour, snowy=key in ('wall', 'trim', 'stone', 'deck'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
             g.face(shift(pts), ROOF if normal[2] > .3 else rgb, outward=normal)
         for pts, outward in fronts.soffits(fit.roof, soft.w, d, soft.sag):
@@ -496,9 +503,13 @@ for n in range(1, 25):
                 quad.reverse()                                   # wind it so the face points outward (back faces are culled)
             roof_quads.append(Sagging(rot(quad), soft.sag))
     elif n in (5, 20, 23) or (n == 9 and fit is None):
-        g.cylinder(x, y, z, w, d, h, rgb, lean=soft.lean(h), closed=not (n == 5 and full_art))
+        g.cylinder(x, y, z, w, d, h, rgb, lean=soft.lean(h), closed=not (n in (5, 23) and full_art))
         crown_stone, crown_plain = fronts.crown(soft, h) if n == 5 and full_art else ((), ())
-        for pts, outward in crown_plain:
+        if n in (5, 23) and full_art:
+            r = soft.half(h)
+            deck = crown_plain[0][0] if n == 5 else [(r * math.sin(math.tau * k / 16), -r * math.cos(math.tau * k / 16), h) for k in range(16)]
+            deck_faces.append(([(x + a, y + b, z + c) for a, b, c in deck], rooftops.deck_uv(n, deck), (0, 0, 1)))
+        for pts, outward in crown_plain[1:]:
             g.face([(x + a, y + b, z + c) for a, b, c in pts], hexrgb('#aaa9a2'), outward=outward)
     else:
         side_target = wood_sides if n in (1, 18, 24) else plaster_sides if n in (2, 4, 6, 8, 12, 13, 15, 19, 22) else None
@@ -831,6 +842,13 @@ if full_art:
         obj = actor(name, 'platform', data, fields={} if key is None else {'Visibility Mailbox': L.VIS_LOOK0 + L.LOOKS.index(key)})
         obj.pop('wf_baked_vertex_color', None)
 
+    (w9, d9), so5, so23 = L.BODY[9][:2], *(fronts.soft(k, *L.BODY[k][:3]) for k in (5, 23))
+    for name, faces, a in (('RoofDecks', deck_faces, rooftops.decks((w9 / 2, d9 / 2, .20 * w9), so5.half(L.BODY[5][2]), so23.half(L.BODY[23][2]))),
+                           ('RoofTiles', tile_faces, rooftops.tiles(fronts.pagoda_roofs(*L.BODY[14][:2]),
+                                                                    lambda v: shade((1, 1, 1), tuple(c / math.hypot(*v) for c in v), False)[2]))):
+        image = bpy.data.images.new(name.lower(), width=rooftops.PX, height=rooftops.PX)
+        image.pixels.foreach_set(np.dstack([a, np.ones(a.shape[:2])])[::-1].astype(np.float32).ravel())
+        art_mesh(name, faces, prelit(image, name.lower()), 1)
     textured_quads('roofs', 'SnowyRoofs', 'roof-concept.png', roof_quads, world_tile=ROOF_TILE_M, size=128)
     (dyed, rect), = sides.TINTS.items()                  # only day 18's walls are left in wood_sides (sides.PLANKS)
     beams = np.empty(256 * 256 * 4, dtype=np.float32)

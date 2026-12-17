@@ -467,45 +467,79 @@ PAGODA_14 = dict(wall_v=0.15, low_ridge_v=0.077, low_tip_v=0.065, high_u=0.275, 
                  high_eave_v=0.12, finial_v=0.0, overhang=0.55)
 
 
-def _curved_hip(fit, a, b, ra, z_eave, z_top, lift, n_x, n_y, y0=0.0):
-    """A concave hip roof over |x| <= a, |y - y0| <= b with its ridge along |x| <= ra, the corners turned up by lift."""
-    def z_at(x, y):
-        s_ = min(1.0, max((abs(x) - ra) / (a - ra), abs(y - y0) / b))
-        return z_eave + (z_top - z_eave) * (1 - s_) ** 1.7 + lift * (abs(x) / a) ** 4 * (abs(y - y0) / b) ** 2
-    grid = [[(-a + 2 * a * i / n_x, y0 - b + 2 * b * j / n_y) for i in range(n_x + 1)] for j in range(n_y + 1)]
-    for j in range(n_y):
-        for i in range(n_x):
-            q = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
-            p3 = [(x, y, z_at(x, y)) for x, y in q]
-            cx, cy = sum(x for x, _ in q) / 4, sum(y for _, y in q) / 4
-            out = (cx / a * .5, (cy - y0) / b * .5, 0.85)
-            fit.solid.append(([p3[0], p3[1], p3[2]], 'slate', out))
-            fit.solid.append(([p3[0], p3[2], p3[3]], 'slate', out))
-    return z_at
+class Curved:
+    """A concave hip roof over |x| <= a, |y| <= b with its ridge along |x| <= ra, the corners turned up by lift."""
+    POWER = 1.7
+
+    def __init__(self, a, b, ra, z_eave, z_top, lift, n_x, n_y, high=False):
+        self.a, self.b, self.ra, self.z_eave, self.z_top, self.lift, self.n_x, self.n_y, self.high = a, b, ra, z_eave, z_top, lift, n_x, n_y, high
+
+    def down(self, x, y):
+        """How far down the slope a point lies: 0 on the ridge, 1 at the eaves."""
+        return min(1.0, max(0.0, (abs(x) - self.ra) / (self.a - self.ra), abs(y) / self.b))
+
+    def z_at(self, x, y):
+        return self.z_eave + (self.z_top - self.z_eave) * (1 - self.down(x, y)) ** self.POWER + self.lift * (abs(x) / self.a) ** 4 * (abs(y) / self.b) ** 2
+
+    def covers(self, x, y, z):
+        return abs(x) <= self.a and abs(y) <= self.b and z < self.z_at(x, y) - .02
+
+    def edge(self, i, j):
+        """A corner of the grid, i of n_x along and j of n_y back."""
+        x, y = -self.a + 2 * self.a * i / self.n_x, -self.b + 2 * self.b * j / self.n_y
+        return x, y, self.z_at(x, y)
+
+    def faces(self, key, under=None):
+        """[(points, key, outward)]; the cells that lie wholly under another roof are left out."""
+        out = []
+        for j in range(self.n_y):
+            for i in range(self.n_x):
+                p = [self.edge(i, j), self.edge(i + 1, j), self.edge(i + 1, j + 1), self.edge(i, j + 1)]
+                if under is not None and all(under.covers(*q) for q in p):
+                    continue
+                cx, cy = sum(q[0] for q in p) / 4, sum(q[1] for q in p) / 4
+                way = (cx / self.a * .5, cy / self.b * .5, .85)
+                out += [([p[0], p[1], p[2]], key, way), ([p[0], p[2], p[3]], key, way)]
+        return out
+
+
+def pagoda_roofs(W: float, d: float, g=PAGODA_14):
+    """Day 14's low roof over the whole body and the raised one in its middle."""
+    z = lambda v: (1 - v) * W
+    eave, o = z(g['wall_v']), g['overhang']               # 5 cm lower, the wall's top came through the tiles as a red line
+    # the low roof: its ridge at low_ridge_v runs almost to the ends (the art's side roofs are level from u 0.03 to 0.27), and
+    # the corners turn up to low_tip_v
+    low = Curved(W / 2 + o, d / 2 + o, 0.47 * W, eave, z(g['low_ridge_v']), z(g['low_tip_v']) - eave, 20, 10)
+    # the raised central roof, set back from the front so its eave stands on the low roof; its tips at u 0.275 reach high_tip_v
+    ha, ze, zt = (0.5 - g['high_u']) * W, z(g['high_eave_v']), z(g['high_ridge_v'])
+    return low, Curved(ha, d / 2 * 0.6, ha * 0.92, ze, zt, z(g['high_tip_v']) - ze, 16, 6, high=True)
+
+
+# The corners of the low roof's grid that the boards under its eaves follow: all of them where the edge curves up, few where it is level
+EAVES_14 = (0, 1, 2, 3, 4, 10, 16, 17, 18, 19, 20)
 
 
 def pagoda(W: float, d: float, g=PAGODA_14) -> Fit:
     """Day 14: the art is a red four-storey front under curved roofs with upturned corners. Uniform scale (W high). The 3D roofs
     take the art's two-level silhouette: low side roofs over the whole body and a raised central roof with a gold finial."""
-    fy, H = -d / 2, W
+    H = W
     z = lambda v: (1 - v) * H
     wall_h = z(g['wall_v'])
     fit = Fit(wall_h, H - wall_h)
     fit.top_v = g['wall_v']
-    o = g['overhang']
-    a, b = W / 2 + o, d / 2 + o
-    # the low roof: its ridge at low_ridge_v runs almost to the ends (the art's side roofs are level from u 0.03 to 0.27), and
-    # the corners turn up to low_tip_v
-    lift_low = z(g['low_tip_v']) - (wall_h - 0.05)
-    _curved_hip(fit, a, b, 0.47 * W, wall_h - 0.05, z(g['low_ridge_v']), lift_low, 20, 10)
-    # the raised central roof, set back from the front so its eave stands on the low roof; its tips at u 0.275 reach high_tip_v
-    ha = (0.5 - g['high_u']) * W
-    hb = d / 2 * 0.6
-    lift_high = z(g['high_tip_v']) - z(g['high_ridge_v'])
-    ze, zt = z(g['high_eave_v']), z(g['high_ridge_v'])
-    _curved_hip(fit, ha, hb, ha * 0.92, ze, zt, lift_high + (zt - ze), 16, 6)
+    low, high = pagoda_roofs(W, d, g)
+    fit.solid += low.faces('tile_low', under=high) + high.faces('tile_high')
+    # the boards under the eaves, from the edge in to the wall: roof faces are one-sided, so from below there was no roof at all
+    def board(p, q, way):
+        inner = lambda c: (c[0] * W / 2 / low.a, c[1] * d / 2 / low.b, wall_h)
+        fit.solid.append(([(*p[:2], p[2] - .01), (*q[:2], q[2] - .01), inner(q), inner(p)], 'eaves', way))
+    for i, k in zip(EAVES_14, EAVES_14[1:]):
+        board(low.edge(i, 0), low.edge(k, 0), (0, -.3, -1))
+    for j in range(low.n_y):
+        board(low.edge(0, j), low.edge(0, j + 1), (-.3, 0, -1))
+        board(low.edge(low.n_x, j), low.edge(low.n_x, j + 1), (.3, 0, -1))
     # the gold finial at the middle of the ridge, to the top of the art
-    zf = z(g['finial_v'])
+    zt, zf = high.z_top, z(g['finial_v'])
     fit.solid.append(([(-.1, -.1, zt - .1), (.1, -.1, zt - .1), (.06, .06, zf), (-.06, .06, zf)], 'gold', (0, -1, 0)))
     fit.solid.append(([(.1, -.1, zt - .1), (.1, .1, zt - .1), (.06, .06, zf)], 'gold', (1, 0, 0)))
     fit.solid.append(([(-.1, .1, zt - .1), (-.1, -.1, zt - .1), (-.06, .06, zf)], 'gold', (-1, 0, 0)))
@@ -551,12 +585,14 @@ def gatehouse(W: float, d: float, tower_u: float = 0.20, bevel: float = 0.0, lea
             fit.facade.append(([(*a, wall_h), (*b, wall_h), (*b, th), (*a, th)][::sx],      # seen from the front, both go round the same way
                                [(u(a[0]), wall_v), (u(b[0]), wall_v), (u(b[0]), tower_v), (u(a[0]), tower_v)][::sx], (sx, -1, 0)))
         y0, y1 = (fy + bevel if sx < 0 else fy), (fy + bevel if sx > 0 else fy)      # where the left and the right wall of the tower start
-        fit.solid += [([(f0, fy, th), (f1, fy, th), (x1, y1, th), (x1, fy + d, th), (x0, fy + d, th), (x0, y0, th)], 'stone', (0, 0, 1)),
+        top = [(f0, fy, th), (f1, fy, th), (x1, y1, th), (x1, fy + d, th), (x0, fy + d, th), (x0, y0, th)]
+        top = [p for p, q in zip(top, top[-1:] + top) if p != q]             # a corner named twice gave the left tower's top no normal: it was dark
+        fit.solid += [(top, 'deck', (0, 0, 1)),
                       ([(x0, y0, wall_h), (x0, fy + d, wall_h), (x0, fy + d, th), (x0, y0, th)], 'stone', (-1, 0, 0)),
                       ([(x1, y1, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x1, y1, th)], 'stone', (1, 0, 0)),
                       ([(x0, fy + d, wall_h), (x1, fy + d, wall_h), (x1, fy + d, th), (x0, fy + d, th)], 'stone', (0, 1, 0))]
     # the curtain top between the towers: a flat roof
-    fit.solid.append(([(-W / 2 + tw, fy, wall_h), (W / 2 - tw, fy, wall_h), (W / 2 - tw, fy + d, wall_h), (-W / 2 + tw, fy + d, wall_h)], 'stone', (0, 0, 1)))
+    fit.solid.append(([(-W / 2 + tw, fy, wall_h), (W / 2 - tw, fy, wall_h), (W / 2 - tw, fy + d, wall_h), (-W / 2 + tw, fy + d, wall_h)], 'deck', (0, 0, 1)))
     towers = TOWER_9 + tuple((1 - ub, 1 - ua) for ua, ub in TOWER_9)
     extrude_pieces(fit, [([(ua, lo), (ub, lo), (ub, hi), (ua, hi)], MERLON_DEPTH / W)
                          for spans, (lo, hi) in ((CURTAIN_9, CURTAIN_V_9), (towers, TOWER_V_9)) for ua, ub in spans], W, fy, key='stone')
@@ -853,7 +889,7 @@ def relief(rects, fy: float, heads=(), bulge: float = 1.0):
 def fit(n: int, W: float, d: float, wall_h: float) -> Fit:
     """Door n's fitted body, softened (Soft)."""
     so = soft(n, W, d, square(n, W, d, wall_h).wall_h)
-    return soften(square(n, W, d, wall_h, so), so, keep=('slate', 'gold') if KINDS[n] == 'pagoda' else (),     # day 14's roofs overhang
+    return soften(square(n, W, d, wall_h, so), so, keep=('tile_low', 'tile_high', 'eaves', 'gold') if KINDS[n] == 'pagoda' else (),     # day 14's roofs overhang
                   sky=SKY_EDGE.get(n, 0.0))
 
 

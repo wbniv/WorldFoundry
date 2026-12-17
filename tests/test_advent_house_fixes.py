@@ -347,5 +347,5 @@ def test_the_copper_stays_the_green_it_was():
 def test_the_shared_textures_that_are_seen_small_have_mipmaps():
     for level in ('advent_24_buildings', 'advent_24_buildings_screensaver'):
         flags = (ROOT / 'wflevels' / level / 'textile.flags').read_text()
-        for name in ('copper', 'woodsides', 'millcap', 'terracestone', 'snowyroofs'):
+        for name in ('copper', 'woodsides', 'millcap', 'terracestone', 'snowyroofs', 'roofdecks', 'rooftiles'):
             assert name + '.tga' in flags, (level, name)
