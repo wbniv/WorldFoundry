@@ -12,6 +12,7 @@ There are two levels, both made by one generator: `advent_24_buildings` is the a
 | `timeline.py` | The reference model: civil date from `WALL_DAY`, the December gate, the Dream cycle as a pure function of the clock, the app state machine, and the framing check. `--selftest` |
 | `forth.py` | Generates the zForth director (`--mode` app or dream) that mirrors `timeline.py` |
 | `blender_create_advent_24_buildings.py` | Blender, run in the container: the grey-box scene with shading baked into vertex colours. Writes the `.lev`, the `.blend` and `actor-map.json` |
+| `find_inspect_shots.py`, `inspect_shots.py` | Inspect houses: the search for a clear camera place for every view of every house, and its result. **Run it again when a house changes shape** (the command is at its top) |
 | `night_sky.py` | The places and shapes of the stars, the moon and its halo, without Blender, so the tests can check them against the camera |
 | `copper.py` | Day 17’s roof: the seams and weathering of its copper, painted into one texture |
 | `lit_glass.py` | Which pixels of a painted front are lit windows |
@@ -35,6 +36,7 @@ scripts/in-linux-container.sh bash -c 'cd /src && timeout 1400 xvfb-run -a -s "-
 ## Things to know
 
 - **The settings are in six pages** (Scene, Night sky, Lights, Camera, Surfaces, Display), in the order of [adventsettings.oas](../../wfsource/source/oas/adventsettings.oas). The remote reaches the list of pages with Up on a page's first row. `check-advent-24-buildings.py --settings-pages` takes a picture of each page.
+- **Inspect houses** (Camera page, off by default) is the way to check the houses: OK flies to a house and stays; Left and Right change house, Up and Down change view, holding turns and zooms. `check-advent-24-buildings.py --inspect` takes the picture of all 120 views by the same presses.
 - **Select acts on release.** Holding OK for 1 s opens the engine's Level Settings form, so a door opens only when a press shorter than 0.75 s (`T_SETTINGS_HOLD`) is released. The margin matters: the form stops the level one frame before the level has counted the full second.
 - **Device input only reaches a level in menu mode.** The TV remote gets to a level only when the app was started in menu mode, from the launcher and chooser (`dream_host.cc`, `menuMode`). The single-level test APK therefore shows the Dream only; test remote input with the Advent package (flavour `advent`, `task build-advent-apk`, since 2026‑12‑03).
 - **Texture budget.** A single-room level cooks its textures into the perm page (Advent's is 2048 × 1920). The app's `wf_args.txt`, written by `scripts/advent-levels.sh`, sets only 2048² room slots and must not cap the perm page (`tests/test_advent_vram_args.py`).

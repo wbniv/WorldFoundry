@@ -127,6 +127,38 @@ def fly(u: float, a, b, arc: float):
     return (eye[0] + bow, eye[1], eye[2] + 0.3 * abs(bow)), look
 
 
+
+# ---- Inspect houses (docs/plans/2026-12-17-advent-inspect-houses.md): a pose as the point looked at and the eye round it
+def polar(eye, look):
+    """(look x y z, revolutions round, revolutions up, metres): the flights blend these, so the eye swings round a house and not through it."""
+    dx, dy, dz = (eye[i] - look[i] for i in range(3))
+    flat = math.hypot(dx, dy)
+    return (*look, math.atan2(dx, -dy) / math.tau, math.atan2(dz, flat) / math.tau, math.hypot(flat, dz))
+
+
+def unpolar(p, lift: float = 0.0):
+    az, el = p[3] * math.tau, p[4] * math.tau
+    flat = math.cos(el) * p[5]
+    return (p[0] + math.sin(az) * flat, p[1] - math.cos(az) * flat, p[2] + math.sin(el) * p[5] + lift), tuple(p[:3])
+
+
+def inspect_pose(n: int, view: int, turn: float = 0.0, zoom: float = 0.0):
+    """The polar pose of a view of house n, turned and zoomed by the held keys."""
+    az, el, dist = L.SHOTS[n][1][L.INSPECT_VIEWS[view]][:3]
+    return (*L.inspect_look(n, view), az / 360 + turn, el / 360, dist * (1 + zoom))
+
+
+def hop(a, b):
+    """(seconds, metres the eye rises) of a flight between two polar poses."""
+    span = math.dist(a[:3], b[:3])
+    return max(L.HOP_MIN, min(L.HOP_MAX, span / L.HOP_SPEED)), min(L.HOP_LIFT_MAX, L.HOP_LIFT0 + span * L.HOP_LIFT)
+
+
+def hop_pose(a, b, u: float, lift: float):
+    s = L.smooth(u)
+    return unpolar(tuple(a[i] + (b[i] - a[i]) * s for i in range(6)), lift * math.sin(math.pi * s))
+
+
 # ---------------------------------------------------------------- the frame state
 @dataclass
 class Frame:
@@ -222,7 +254,14 @@ class CameraClock:
 class App:
     """The remote-driven level (plan: "App mode"), stepped once per frame like the director."""
 
-    def __init__(self, mode: int = L.CAM_TOUR, control: int = 1):
+    def __init__(self, mode: int = L.CAM_TOUR, control: int = 1, inspect: int = 0):
+        self.inspect = inspect                               # the Inspect houses setting
+        self.view = 0
+        self.turn = self.zoom = self.shut = self.lift = 0.0
+        self.hop_t = L.HOP_MIN
+        self.ihold = {L.BTN_LEFT: 0.0, L.BTN_RIGHT: 0.0, L.BTN_UP: 0.0, L.BTN_DOWN: 0.0}
+        self.start = (0.0,) * 6
+        self.eye, self.look = L.WIDE_EYE, L.WIDE_LOOK        # the last frame's camera
         self.mode, self.control = mode, control              # the Camera motion and Camera control settings
         self.az = self.dist = self.ret = self.idle = self.tw = self.open_end = 0.0     # steering offsets, release timer, idle seconds, tour weight
         self.clock = CameraClock()
@@ -265,6 +304,37 @@ class App:
         target = 1.0 if (self.mode == L.CAM_TOUR and active and self.idle >= L.APP_IDLE and wide) else 0.0
         self.tw = f32(self.tw + max(-dt / L.TOUR_RAMP, min(dt / L.TOUR_RAMP, target - self.tw)))
 
+    def _inspect_keys(self, raw: int, dt: float):
+        """While a house is inspected: a tap of a direction, and what a held one (or its touch twin) turns and zooms. Returns the tapped key."""
+        tap = 0
+        dt, sdt = f32(dt), self.clock.sdt
+        for bit, touch in L.TOUCH_STEER:
+            if self.phase == L.PH_INSPECT and raw & (bit | touch):
+                self.ihold[bit] = f32(self.ihold[bit] + dt)
+                if raw & touch:
+                    self.ihold[bit] = max(self.ihold[bit], f32(L.TOUCH_START))
+            else:
+                if self.phase == L.PH_INSPECT and 0 < self.ihold[bit] < L.HOLD_START:
+                    tap = tap or bit
+                self.ihold[bit] = 0.0
+        on = {bit: L.smooth((self.ihold[bit] - L.HOLD_START) / L.HOLD_RAMP) * (L.TOUCH_RATE[bit] if raw & touch else 1) for bit, touch in L.TOUCH_STEER}
+        if any(v > 0 for v in on.values()):
+            base = L.SHOTS[self.active][1][L.INSPECT_VIEWS[self.view]][0] / 360
+            self.turn = f32(max(-L.INSPECT_AZ_MAX - base, min(L.INSPECT_AZ_MAX - base, self.turn + (on[L.BTN_RIGHT] - on[L.BTN_LEFT]) * L.INSPECT_AZ_RATE * sdt)))
+            self.zoom = f32(max(L.INSPECT_ZOOM_MIN, min(L.INSPECT_ZOOM_MAX, self.zoom + (on[L.BTN_DOWN] - on[L.BTN_UP]) * L.INSPECT_ZOOM_RATE * sdt)))
+        return tap
+
+    def _hop(self, phase: int, target):
+        """Start a flight from wherever the camera is."""
+        self.start = polar(self.eye, self.look)
+        self.hop_t, self.lift = hop(self.start, target)
+        self.phase, self.timer = phase, 0.0
+
+    def _to_house(self):
+        self.turn = self.zoom = 0.0
+        self.focus = self.active
+        self._hop(L.PH_INSPECT, inspect_pose(self.active, self.view))
+
     def step(self, day: int, sod: float, dt: float, raw: int, still: bool = False) -> Frame:
         n = eligible(day)
         if not self.started:                         # D6: doors before today already open, today's shut
@@ -283,7 +353,8 @@ class App:
         self.prev = raw
         self.clock.update(sod, dt)
         self._steer(raw, dt, sod)
-        step = self.clock.sdt if self.phase in (L.PH_IN, L.PH_OUT) else dt
+        tap = self._inspect_keys(raw, dt)
+        step = self.clock.sdt if self.phase in (L.PH_IN, L.PH_OUT, L.PH_INSPECT, L.PH_LEAVE) else dt
         self.timer = f32(self.timer + f32(step))
         if self.phase == L.PH_WIDE or self.phase == L.PH_SHAKE:
             if self.phase == L.PH_SHAKE and self.timer >= L.T_SHAKE:
@@ -297,6 +368,9 @@ class App:
                     self.focus = self.focus - 8 if self.focus > 8 else self.focus
                 elif edge & L.BTN_DOWN:
                     self.focus = self.focus + 8 if self.focus <= 16 else self.focus
+                elif edge & L.BTN_A and self.inspect:
+                    self.active = self.focus
+                    self._to_house()
                 elif edge & L.BTN_A and n > 0:
                     if self.focus <= n:
                         self.phase, self.timer, self.active = L.PH_IN, 0.0, self.focus
@@ -313,6 +387,18 @@ class App:
         elif self.phase == L.PH_OUT:
             if self.timer >= L.T_FLY:
                 self.phase, self.timer, self.active = L.PH_WIDE, 0.0, 0
+        elif self.phase == L.PH_INSPECT:
+            if edge & L.BTN_A or not self.inspect:
+                self._hop(L.PH_LEAVE, polar(*wide_cam(self.clock.ct, still, self.mode, self.az, self.dist, L.smooth(self.tw))))
+            elif tap:
+                self.active = (self.active - 1 + {L.BTN_LEFT: -1, L.BTN_RIGHT: 1}.get(tap, 0)) % 24 + 1
+                self.view = (self.view + {L.BTN_UP: 1, L.BTN_DOWN: -1}.get(tap, 0)) % len(L.INSPECT_VIEWS)
+                self._to_house()
+        elif self.phase == L.PH_LEAVE:
+            if self.timer >= self.hop_t:
+                self.phase, self.timer, self.active = L.PH_WIDE, 0.0, 0
+        shut = 1.0 if self.phase == L.PH_INSPECT and self.view == L.VIEW_DOOR else 0.0
+        self.shut = f32(self.shut + max(-f32(dt) / L.T_SHUT, min(f32(dt) / L.T_SHUT, shut - self.shut))) if self.active else 0.0
         # the frame
         december = n > 0
         f = Frame()
@@ -329,9 +415,14 @@ class App:
             f.swing[self.active] = L.smooth(self.timer / L.T_SWING)
         elif self.phase == L.PH_OUT:
             f.eye, f.look = fly(self.timer / L.T_FLY, close_cam(self.active, self.open_end, arc), wide, L.ARC_OUT)
-        if december and self.phase in (L.PH_WIDE, L.PH_SHAKE):
+        elif self.phase in (L.PH_INSPECT, L.PH_LEAVE):
+            target = inspect_pose(self.active, self.view, self.turn, self.zoom) if self.phase == L.PH_INSPECT else polar(*wide)
+            f.eye, f.look = hop_pose(self.start, target, self.timer / self.hop_t, self.lift)
+            f.swing[self.active] *= 1 - L.smooth(self.shut)
+        self.eye, self.look = f.eye, f.look
+        if (december or self.inspect) and self.phase in (L.PH_WIDE, L.PH_SHAKE):
             f.focus = self.focus
-            f.lock = 1 if self.focus > n else 0
+            f.lock = 1 if self.focus > n and not self.inspect else 0
         if self.phase == L.PH_SHAKE:
             f.shake = 0.02 * math.sin(2 * math.pi * 10 * self.timer) * (1 - self.timer / L.T_SHAKE)
         return _finish(f, n, december)

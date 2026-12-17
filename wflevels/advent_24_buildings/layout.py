@@ -9,6 +9,11 @@ from __future__ import annotations
 
 import math
 import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from inspect_shots import SHOTS  # noqa: E402
 
 # ---------------------------------------------------------------- the set
 ROWS = ((26.0, 12.0), (13.0, 6.0), (0.0, 0.0))     # (y, ground z) of the back, middle and front terraces
@@ -115,6 +120,40 @@ CLOSE_ARC_DEG, CLOSE_PUSH, T_ARC = 12.0, 0.12, 14.0    # the close-up swings +-1
 HOLD_RAMP, RETURN_RAMP = 0.6, 1.0                     # the steer and the glide back ease in over these many seconds (no jerk at the start)
 
 
+# ---------------------------------------------------------------- Inspect houses (plan 2026-12-17-advent-inspect-houses.md)
+# With the setting on, OK flies to a house and stays there. inspect_shots.py, written by find_inspect_shots.py, has the clear camera place of
+# every view of every house: degrees round to the right, degrees up and metres from the point it looks at.
+INSPECT_VIEWS = ('whole', 'door', 'left', 'right', 'roof')
+VIEW_DOOR, VIEW_ROOF = 1, 4
+INSPECT_LOOK = 0.5, 0.8                               # how far up the house a view looks, and the roof view (the door view looks at the plaque)
+HOP_MIN, HOP_MAX, HOP_SPEED = 1.2, 2.5, 20.0          # seconds a flight takes, at least and at most, and metres a second between them
+HOP_LIFT0, HOP_LIFT, HOP_LIFT_MAX = 2.0, 0.35, 14.0   # the eye rises over what is between: metres, metres more per metre between the two points looked at, and the most
+INSPECT_AZ_MAX, INSPECT_AZ_RATE = 110.0 / 360.0, 40.0 / 360.0          # a held Left or Right: revolutions from straight on, and a second
+INSPECT_ZOOM_MIN, INSPECT_ZOOM_MAX, INSPECT_ZOOM_RATE = -0.6, 0.8, 0.5  # a held Up or Down: parts of the view's distance, and a second
+T_SHUT = 1.0                                          # the door view shuts the door, so it shows on its painted ring
+
+
+def inspect_top(n: int) -> float:
+    """The height of house n's top above its ground."""
+    return SHOTS[n][0]
+
+
+def inspect_look(n: int, view: int):
+    """The point a view of house n looks at."""
+    if view == VIEW_DOOR:
+        return plaque_centre(n)
+    x, y, z = building_origin(n)
+    return (x, y, z + INSPECT_LOOK[view == VIEW_ROOF] * inspect_top(n))
+
+
+def inspect_packed(n: int, view: int) -> int:
+    """A view's place as one whole number the director can hold: degrees round + 180, degrees up (7 bits), decimetres away (8 bits)."""
+    az, el, dist = SHOTS[n][1][INSPECT_VIEWS[view]][:3]
+    tenths = round(dist * 10)
+    assert -180 <= az < 180 and 0 <= el < 90 and 0 < tenths < 256 and az == int(az) and el == int(el)
+    return ((az + 180) * 128 + el) * 256 + tenths
+
+
 # ---------------------------------------------------------------- mailbox cells (the level's user mailboxes)
 VIS_SURPRISE0 = 300            # 300..323: door n's surprise is visible
 VIS_WINDOWS0 = 330             # 330..353: door n's building windows are lit
@@ -191,7 +230,12 @@ C_CT, C_CTI, C_SDT, C_CE = range(891, 895)           # the camera's clock: its s
 CAM_SMOOTH, CAM_SNAP = 0.1, 1.0                       # per frame: how far the camera's clock moves towards the wall clock; the gap (s) past which it jumps there
 C_TMP0 = 700                   # 700..: scratch
 
-PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE = 0, 1, 2, 3, 4
+# Inspect houses: the packed places, the tops, the state, and the two ends of the flight (look point, then revolutions round, up, and metres)
+C_SHOT0, C_TOP0 = 1450, 1570   # 1450..1569: five views a house; 1570..1593
+C_INSP, C_VIEW, C_IAZ, C_IZOOM, C_HOPT, C_LIFT, C_SHUT = range(1594, 1601)     # the setting, the view, the held turn and zoom, a flight's seconds and lift, the door's shutting
+C_FROM, C_TO, C_IHOLD, C_ITAP, C_ITMP = 1602, 1608, 1614, 1618, 1622           # 6, 6, 4 (left right up down), 4 and 8 cells
+
+PH_WIDE, PH_IN, PH_OPEN, PH_OUT, PH_SHAKE, PH_INSPECT, PH_LEAVE = range(7)
 
 # Joystick bits (wfsource/source/hal/sjoystic.h): EJ_BUTTONB_A 0, UP 11, DOWN 12, RIGHT 13, LEFT 14
 BTN_A, BTN_UP, BTN_DOWN, BTN_RIGHT, BTN_LEFT = 1, 0x0800, 0x1000, 0x2000, 0x4000
