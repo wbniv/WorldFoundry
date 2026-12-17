@@ -22,13 +22,12 @@ After it finishes, add the env-var lines it prints to `~/.bashrc` /
 ```
 task build-apk        # → android/app/build/outputs/apk/<app>/release/worldfoundry-<app>-release.apk
 task build-apk-debug  # → android/app/build/outputs/apk/<app>/debug/worldfoundry-<app>-debug.apk
-task install-apk      # APP=aquarium|snowgoons|condo|smb|qbert: install + start the release APK (scripts/android-device-run.sh)
-task chromecast-aquarium -- <ip>   # network ADB: install, launch, screenshot, logcat, frame pacing → ~/tmp
+task install-apk      # APP=snowgoons|condo|smb|qbert: install + start the release APK (scripts/android-device-run.sh)
 adb logcat -s wf_game # stream engine logs
 ```
 
 Without sudo, the SDK + NDK in `~/android-sdk-local` also build it (`task build-apk` stops at its `android-sdk-install` step, which wants `sudo`):
-`cd android && ANDROID_HOME=~/android-sdk-local ./gradlew :app:assembleCondoRelease` (or `AquariumRelease`, `SmbRelease`, `QbertRelease`; the `snowgoons` release also needs the gitignored
+`cd android && ANDROID_HOME=~/android-sdk-local ./gradlew :app:assembleCondoRelease` (or `SmbRelease`, `QbertRelease`; the `snowgoons` release also needs the gitignored
 soundfont, `task soundfont`, or `-x lintVitalAnalyzeSnowgoonsRelease -x lintVitalReportSnowgoonsRelease -x lintVitalSnowgoonsRelease`; the other flavors ship no soundfont and need neither).
 
 **One app per game.** Gradle product flavors (`android/app/build.gradle.kts`) build the same
@@ -49,7 +48,7 @@ Astra Marble Madness) ships in no app; Astra Marble Madness has no app.
 
 Gradle calls the repo-root CMake (via `externalNativeBuild`) for arm64-v8a **and armeabi-v7a** (the Chromecast HD is 32-bit only)
 with `-DCMAKE_BUILD_TYPE=RelWithDebInfo` and packages the resulting
-`libwf_game.so` under `lib/arm64-v8a/` in the APK.
+`libwf_game.so` under `lib/<abi>/` in the APK.
 
 ## Status
 
@@ -66,11 +65,10 @@ icons + light polish.
 - **Post-boot polish**: viewport/projection aspect, pause/resume EGL context
   preservation, zForth `if/else/then` director fix, on-screen touch HUD ✅
 
-Remaining before full closure: adaptive-icon XML (`res/mipmap-anydpi-v26/`)
-layered on top of the legacy mipmap PNGs just landed, and the
-audio-assets-from-iff remediation (`docs/plans/2026-04-18-audio-assets-from-iff.md`)
-that collapses the three-symlink transitional `assets/` layout to a single
-bundled `cd.iff`. See `docs/investigations/2026-04-18-android-port-closure.md`.
+Adaptive-icon XML (`res/mipmap-anydpi-v26/`) is in place, not yet verified on a
+device. Still open: the audio-assets-from-iff remediation
+(`docs/plans/2026-04-18-audio-assets-from-iff.md`), which moves the audio files into
+the bundled `cd.iff`. See `docs/investigations/2026-04-18-android-port-closure.md`.
 
 See `docs/plans/2026-04-16-android-port.md` for the full plan.
 
@@ -78,11 +76,11 @@ See `docs/plans/2026-04-16-android-port.md` for the full plan.
 
 Plans: [the Chromecast plan](../docs/plans/2026-09-30-aquarium-chromecast.md) (Phase E, the phone), [the OK button](../docs/plans/2026-10-01-chromecast-ok-button.md).
 
-- **The remote.** The D-pad walks (the aquarium: moves the fish) and **OK is button A**. In the condo, A toggles the project-room glass doors and the balcony zip screen
+- **The remote.** The D-pad walks and **OK is button A**. In the condo, A toggles the project-room glass doors and the balcony zip screen
   when you stand near them (there is no hop; B does nothing). Back hides the phone panel below. The remote has no other buttons the game can use.
-- **The phone as a gamepad** (aquarium and condo only; snowgoons starts no server). The app shows a panel on the TV with a QR code, a URL (for example `192.168.4.38:8765`) and a PIN.
+- **The phone as a gamepad** (condo only; snowgoons starts no server). The app shows a panel on the TV with a QR code, a URL (for example `192.168.4.38:8765`) and a PIN.
   Join the **same Wi-Fi as the TV** (a guest network, the other band, mobile data or a VPN looks like a page that never loads), scan the QR, and the phone becomes the controller:
-  aquarium = stick, A, B; condo = stick, doors/shade (A), teleport (C), orbit (hold D, then the stick), zoom in/out (E/F). Nothing is installed on the phone; the page is served by the TV app
+  condo = stick, doors/shade (A), teleport (C), orbit (hold D, then the stick), zoom in/out (E/F). Nothing is installed on the phone; the page is served by the TV app
   over the local network only, behind a fresh PIN each launch, and the TV releases every button if the phone stops sending for 1 s. The PIN changes every time the app starts.
   The QR carries the World Foundry logo in the middle (the planet picture by default; `qr_logo=full` or `qr_logo=none` in `src/<flavor>/assets/wf_args.txt` for the whole logo or a plain code), and it still scans: the code is ECC H and the logo covers under 10 % of it.
 - **Logs.** `adb logcat -s wf_game` shows one line per remote key (`key code=23 …`), per accepted phone connection and per button change.

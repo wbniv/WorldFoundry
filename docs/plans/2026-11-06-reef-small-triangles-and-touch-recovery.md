@@ -1,6 +1,6 @@
 # Reef small triangles and touch recovery: investigation and proposal
 
-**Status: investigation and candidate authorized, 2026‑11‑06.** Will approved reproducing the failure and modifying the engine as needed for an identical-geometry candidate comparison. The first 18 catalogue pages changed geometry to survive export; those changes were workarounds and their existence does not establish that their geometry was the right result.
+**Status (2026‑12‑17): the fix is implemented and on `2026-new-level`** (`f2cc71621` "Correct normals for small reef triangles", 2026‑11‑07; the restored catalogue models in `f704cec7e`); this plan does not record the [acceptance](#acceptance-and-evidence) Pixel captures or the A/B performance gate as passed. **Investigation and candidate authorized, 2026‑11‑06.** Will approved reproducing the failure and modifying the engine as needed for an identical-geometry candidate comparison. The first 18 catalogue pages changed geometry to survive export; those changes were workarounds and their existence does not establish that their geometry was the right result.
 
 ## Decision requested
 

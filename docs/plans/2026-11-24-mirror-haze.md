@@ -1,6 +1,6 @@
 # Mirror and Haze
 
-Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; this plan records no device result.
+Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; it started on cast1 on 2026‑12‑15 (its one reading, 91.4 FPS, was taken at the start) ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)); this plan records no other device check.
 
 ## Experience and visual target
 

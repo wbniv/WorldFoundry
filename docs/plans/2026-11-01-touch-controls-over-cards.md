@@ -1,6 +1,6 @@
 # Touch controls over story cards (Android phones)
 
-**Status:** implemented on `fix/touch-controls-over-cards`; on-device confirmation pending.
+**Status (2026‑12‑17):** implemented and merged (`17ef73174` is on `2026-new-level`); the Pixel check is partial (`2c2b45c30`: card open PASS, the taps NOT RUN), so on-device confirmation of the rest is still pending.
 **Asked by:** Will, 2026‑11‑01.
 **Evidence:** finding-your-way `docs/diagnostics/v0.11-arm64-pixel-2026-10-31/README.md` and its `pixel-temple.png` (Pixel 8 Pro, v0.11, landscape surface 2244×1008). With a card open, the touch joystick covers `SELECT: continue` and the D, B, C, A block sits over the bottom-right of the card.
 

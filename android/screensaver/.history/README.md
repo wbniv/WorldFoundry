@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-14](https://github.com/wbniv/WorldFoundry/commit/f5d42a247) | Enable remote input for direct launcher levels |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/a915ca9c6) | Rotate random screensaver levels through saved shuffle |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/d0069369b) | Track incremental level and bundle dependencies |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/1323b23a4) | Screensaver chooser: one "use for screensaver" list for every pack |
@@ -32,6 +33,10 @@
 | [2026-10-18](https://github.com/wbniv/WorldFoundry/commit/54f44b515) | Add live aquarium screensaver with per-tank players |
 
 <!--history-meta v1
+f5d42a247	author	Will Norris
+f5d42a247	added	2
+f5d42a247	deleted	2
+f5d42a247	files	1
 a915ca9c6	author	Will Norris
 a915ca9c6	added	1
 a915ca9c6	deleted	1

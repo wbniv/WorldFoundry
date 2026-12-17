@@ -1,10 +1,22 @@
 | Date | Change |
 |------|--------|
+| [2026-12-16](https://github.com/wbniv/WorldFoundry/commit/7d15c3661) | Plans: the Mac and iOS results of 2026-12-16, all checks passing |
+| [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/cc22ca5a0) | Codemagic budget monitor: systemd user timer replaces the GitHub workflow |
 | [2026-09-20](https://github.com/wbniv/WorldFoundry/commit/2e4d894ad) | feat(ci): Codemagic Mac-minute budget monitor on GitHub Actions |
 | [2026-05-25](https://github.com/wbniv/WorldFoundry/commit/84418c7c2) | docs(plans): Waves B–E of status sweep — stamp/accurate-ize the rest |
 | [2026-05-12](https://github.com/wbniv/WorldFoundry/commit/64d64c629) | ci(codemagic): stop-bleed — disable ios-simulator-debug auto-trigger |
 
 <!--history-meta v1
+7d15c3661	author	Will Norris
+7d15c3661	added	2
+7d15c3661	deleted	0
+7d15c3661	files	1
+7d15c3661	body	Mac build 6b2281c9 and iOS build 6b228bdb pass. Records why the loading\npicture was missing, the scene life cycle, the About capture that passed on\nthe wrong page, and the 250-minute allowance, with screenshots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+cc22ca5a0	author	Will Norris
+cc22ca5a0	added	2
+cc22ca5a0	deleted	0
+cc22ca5a0	files	1
+cc22ca5a0	body	GitHub Actions is retired (Will, 2026-11-27). codemagic-budget.timer runs on\nthe workflow's UTC schedule (hourly 06-22, plus 00:00); codemagic-budget-run.sh\nloads the token and app id from ~/.config/codemagic and the PagerDuty key from\nSSM. State moves to ~/.local/state/wf/codemagic-budget.json (old repo-root file\ncopied once). A desktop notification fires beside each PagerDuty alert (D3).\nPlan 2026-11-27-retire-github-actions Phase 2; verification step 3 PASS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNTUqFTmHmqAtzA9X1
 2e4d894ad	author	Will Norris
 2e4d894ad	added	14
 2e4d894ad	deleted	3

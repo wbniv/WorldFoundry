@@ -91,7 +91,7 @@ LD_LIBRARY_PATH=../../../engine/libs DISPLAY=:0 \
   ../../../engine/wf_game
 ```
 
-`cd.iff` is read from the current directory. Snowgoons is the hardcoded default boot level (see [docs/plans/2026-04-engine-start-snowgoons-directly.md](plans/2026-04-engine-start-snowgoons-directly.md)).
+`cd.iff` is read from the current directory (build it with `task build-cd-iff`). Its `shell.fth` boots level 0, the first entry of [`wflevels/main-cd.manifest`](../wflevels/main-cd.manifest) (World 1-1).
 
 ### Editor (`wf-edit`)
 
@@ -99,8 +99,10 @@ The collaborative level editor builds only under `WF_ENABLE_EDITOR=ON`. Debug is
 
 ```bash
 cmake -S . -B build-editor -DWF_ENABLE_EDITOR=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build-editor --target wf-edit -j
+cmake --build build-editor --target wf_edit -j
 ```
+
+Or run `task build-wf-edit`, which does both.
 
 Output: `build-editor/wf-edit`. Voice + video calling are **required** — CMake
 configure fails if either system library is missing:

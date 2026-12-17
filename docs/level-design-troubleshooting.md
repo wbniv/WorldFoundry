@@ -55,7 +55,7 @@ Heading 13/256 ≈ 18° = ENE (Practice level)
 ### Player orientation — Euler C and `currentDir()`
 
 `currentDir()` (`physicalobject.hpi:50`) returns **(cos C, sin C, 0)** —
-**not** `(sin C, cos C, 0)` as the comment in `movement.cc:698` claims.
+**not** `(sin C, cos C, 0)` as the comment in `movement.cc:711` claims.
 The comment is wrong; the implementation is authoritative.
 
 | C (radians) | currentDir | faces |
@@ -159,13 +159,13 @@ assert ROOM_POS.z - abs(ROOM_LOCAL_BBOX[5]) < P.z < ROOM_POS.z + abs(ROOM_LOCAL_
 
 ## Object not appearing in-game (invisible)
 
-### 1. Object placed on room bbox boundary → assigned to PERM
+### 1. Object centre outside every room bbox
 
 **Symptom:** Object is in the level file, no crashes, but never renders.
 
-**Cause:** `levcomp` assigns each object to a room by checking whether its position falls *strictly inside* a room's bounding box. If the position lands exactly on the boundary (e.g. Z equals the room's `maxZ`), the object falls through to PERM (the permanent/global pool), which is outside the room render list.
+**Cause:** `levcomp` assigns each actor to the first room whose bounding box contains the actor's bbox centre (`point_in_box` in [`rooms.rs`](../wftools/levcomp-rs/src/rooms.rs); the boundary counts as inside). An actor outside every room is in no room's render list.
 
-**Fix:** Move the object at least a small epsilon inside the room. If the room ceiling is Z=5.0, place the object at Z=4.5 or 4.9.
+**Fix:** Move the object inside a room, or expand the room.
 
 ---
 
@@ -218,7 +218,7 @@ Note: this is distinct from the older "wrong-coordinate-system" variant where th
 
 **Status: fixed 2026‑05‑19** ([`6bb9a14a`](https://github.com/wbniv/WorldFoundry/commit/6bb9a14a)): `actor.cc` registers `JoltContactDispatch` through `JoltSetContactCallback`, so Jolt character contacts now call `Actor::Collision` on both actors and `COLLIDER_IDX` / `COLLISION_NORMAL_*` populate in interactive play. The entry below records the original failure.
 
-**Symptom:** Forth script that reads `INDEXOF_COLLIDER_IDX`, `INDEXOF_COLLISION_NORMAL_X/Y/Z` (mailboxes 3044–3047, added by [`f4071a3`](https://github.com/anthropics/wf/commit/f4071a3) — per-actor collision mailboxes) never sees a non-zero value during *interactive* play, even though the same script behaves correctly when the bridge directly `set_mailbox`'es those values. SMB W1-1's `?`-block "bump from below" trigger looks like this:
+**Symptom:** Forth script that reads `INDEXOF_COLLIDER_IDX`, `INDEXOF_COLLISION_NORMAL_X/Y/Z` (mailboxes 3044–3047, added by [`f4071a3`](https://github.com/wbniv/WorldFoundry/commit/f4071a3) — per-actor collision mailboxes) never sees a non-zero value during *interactive* play, even though the same script behaves correctly when the bridge directly `set_mailbox`'es those values. SMB W1-1's `?`-block "bump from below" trigger looks like this:
 
 ```forth
 INDEXOF_COLLIDER_IDX read-mailbox 0<> if
@@ -244,7 +244,7 @@ then
 
 **Symptom:** A Forth script animates an anchored actor's position by writing `INDEXOF_Z_POS` (3011) — say, an SMB `?`-block coin that should pop up and fall back over 60 ticks — but the actor either teleports off-screen on the first write, or moves by twice the expected amount, or stays put.
 
-**Cause:** `EMAILBOX_Z_POS` writes update `_position`, which the renderer concatenates onto the mesh vertices via `Matrix34(orientation, position)` ([`renderassets/rendacto.cc:466`](../wfsource/source/renderassets/rendacto.cc)). The *visible* world Z is therefore `mesh_vertex_z + _position.z`. Two authoring patterns exist in the codebase, and they need *different* script conventions:
+**Cause:** `EMAILBOX_Z_POS` writes update `_position`, which the renderer concatenates onto the mesh vertices via the actor's physical matrix ([`renderassets/rendacto.cc:474`](../wfsource/source/renderassets/rendacto.cc)). The *visible* world Z is therefore `mesh_vertex_z + _position.z`. Two authoring patterns exist in the codebase, and they need *different* script conventions:
 
 - **Mesh-in-local-space** (qbert popup pattern — [`wflevels/qbert_practice/blender_create_qbert.py`](../wflevels/qbert_practice/blender_create_qbert.py) `_make_popup_actor`): mesh vertices centered at origin, `actor.location` set separately. Exporter records `Position = actor.location`, mesh bbox is local. Z_POS writes are **absolute world Z**. Idle: `actor.location.z = baked`; on write: `_position.z = new_world_z` overrides.
 - **Mesh-in-world-space** (SMB `add_box()` pattern — [`wflevels/smb_w1_1/blender_create_smb.py`](../wflevels/smb_w1_1/blender_create_smb.py)): `bpy.ops.mesh.primitive_cube_add(location=…)` + `transform_apply(scale=True)` bakes location into vertices; `actor.location` ends up at origin. Exporter records `Position = (0,0,0)` and mesh bbox in world coords. Z_POS writes are **additive offsets** on top of the world-baked mesh — writing `world_z` would push the actor to `world_z * 2`.
@@ -253,7 +253,7 @@ You can tell which variant any given actor is by reading its `.lev` entry: look 
 
 **Fix:** Match the convention to the authoring style. For world-baked meshes, write just the *delta* (e.g. `0 → 3 → 0` for a 3 m up-then-down arc) and skip any "world Z" addition. For local meshes, write absolute world Z.
 
-**Trap when copying patterns**: the SMB W1-1 coin originally copied the qbert popup_500 snippet *literally* (`7.5 + write-actor-mailbox`) without noticing the authoring difference, and the coin spent ~1 s at world z ≈ 15 m where nobody could see it. Now corrected in [`8a4f822`](https://github.com/anthropics/wf/commit/8a4f822) → [`856f69c`](https://github.com/anthropics/wf/commit/856f69c).
+**Trap when copying patterns**: the SMB W1-1 coin originally copied the qbert popup_500 snippet *literally* (`7.5 + write-actor-mailbox`) without noticing the authoring difference, and the coin spent ~1 s at world z ≈ 15 m where nobody could see it. Now corrected in [`8a4f822`](https://github.com/wbniv/WorldFoundry/commit/8a4f822) → [`856f69c`](https://github.com/wbniv/WorldFoundry/commit/856f69c).
 
 ---
 
@@ -412,9 +412,11 @@ with the current levcomp if you hit it.
 
 ## `ActBox` aborts the instant it fires — "attempt to write to mailbox #0"
 
+**Status: fixed.** [`actbox.cc:84`](../wfsource/source/game/actbox.cc) now writes the activator only when `Activated Actor Mailbox` is 2 or more, so the default 0 means "don't record". The entry below records the original failure.
+
 **Symptom:** you place an `ActBox` trigger volume (e.g. to write `END_OF_LEVEL`), the player
 enters it, and the engine aborts: `AssertMsg: attempt to write to mailbox #0, which is not
-allowed` ([`mailbox.cc:63`](../wfsource/source/game/mailbox.cc) — mailboxes 0 and 1 are reserved,
+allowed` ([`mailbox.cc:68`](../wfsource/source/game/mailbox.cc) — mailboxes 0 and 1 are reserved,
 `mailbox >= 2`).
 
 **Cause:** `ActBox::activate` ([`actbox.cc:84`](../wfsource/source/game/actbox.cc)) writes the
@@ -436,8 +438,8 @@ flagtrig['wf_Activated By Actor']      = 'Player'
 flagtrig['wf_Activated Actor Mailbox'] = 4005   # scratch — discard the activator (must be >= 2)
 ```
 
-The engine-side alternative (guard the write so `0` means "don't record") is logged in
-[`TODO.md`](../TODO.md) § ENGINE ROBUSTNESS but deferred.
+The engine-side guard (`0` means "don't record") is now in place, so this setting is only needed
+when you want to record who triggered the box.
 
 ---
 
@@ -451,15 +453,14 @@ activate.cc:42
 ```
 
 **Cause:** The `ActBox` OAD field `Activated By` has four enum values: `All`, `Actor`, `Class`, `List`.
-Default is `All`. If the field is left at `Actor` (either explicitly or because a stale import left
-it that way) without setting `Activated By Actor` to a live object name, `ActBox::activate`
-reads a null actor pointer and asserts.
+Default is `Actor` ([`activate.inc`](../wfsource/source/oas/activate.inc)). If the field is left at
+`Actor` without setting `Activated By Actor` to a live object name, the activation check asserts.
 
 This commonly surfaces when creating entry-trigger volumes programmatically and forgetting to set
 `Activated By`:
 
 ```python
-# Wrong — Activated By defaults to 'All' (or may be stale 'Actor' from import)
+# Wrong — Activated By defaults to 'Actor'
 trig['wf_MailBox']      = MOON_ACTIVE_VEHICLE
 trig['wf_MailBoxValue'] = vehicle_id
 
@@ -487,7 +488,10 @@ unrelated lines), so e.g. an enemy stops moving entirely.
 editing only `mailbox.inc` relinks the binary with a **stale** `scripting_stub.o` — the new
 constants never make it in. (Confirm: `strings engine/wf_game | grep INDEXOF_FOO` → MISSING.)
 
-**Fix:** force the recompile — `touch engine/stubs/scripting_stub.cc wfsource/source/mailbox/mailbox.cc`
+**Status:** this was the old `build_game.sh` sweep. The single CMake build (2026‑11‑14) tracks
+`#include`d files, so a plain `task build` now picks up an edited `mailbox.inc`.
+
+**Fix on an old binary:** force the recompile — `touch engine/stubs/scripting_stub.cc wfsource/source/mailbox/mailbox.cc`
 then `task build`. Re-check `strings engine/wf_game | grep INDEXOF_FOO` → PRESENT. (Surfaced
 2026-05-25 adding the SMB enemy/respawn mailboxes; see
 [the plan](plans/2026-05-25-smb-enemy-walk-stomp.md).)
@@ -517,7 +521,7 @@ Generator in `gBodies`).
 
 ```bash
 cd wfsource/source/game
-DISPLAY=:0 engine/wf_game -L/abs/path/to/level-standalone.iff
+LD_LIBRARY_PATH=../../../engine/libs DISPLAY=:0 ../../../engine/wf_game -L/abs/path/to/level-standalone.iff
 ```
 
 The standalone wrapper format:
@@ -546,12 +550,11 @@ The corresponding `iffcomp` source is:
 }
 ```
 
-Build the standalone with:
+Build it from the repository root; the script also builds `<name>-standalone.iff` when
+`wflevels/<name>/<name>-standalone.iff.txt` exists:
 
 ```bash
-cd wflevels/<name>
-bash ../../wftools/wf_blender/build_level_binary.sh <name>
-iffcomp-rs -binary -o=../<name>-standalone.iff <name>-standalone.iff.txt
+bash wftools/wf_blender/build_level_binary.sh <name>
 ```
 
 ---
@@ -563,13 +566,13 @@ Authoring a tiny level (e.g. the `pilot_demo` in-engine PILOT demo —
 stripping it, and adding your own geometry hits four crashes in order. Each one's *visible*
 symptom points away from its real cause:
 
-1. **`level.cc:426` assert `plmc->tagRam == IFFTAG('R','A','M','\0')`** — you ran the inner
+1. **`level.cc:708` assert `plmc->tagRam == IFFTAG('R','A','M','\0')`** — you ran the inner
    `<name>.iff` instead of the L4-wrapped `<name>-standalone.iff`. The engine's `-L` loader
    expects the `RAM`-tagged standalone form. Fix: add a `<name>-standalone.iff.txt` wrapper
    (see "How to run a standalone level" above) so the pipeline emits `<name>-standalone.iff`,
    and run *that*. (`-L<level>` runs a level directly — no `cd.iff` needed.)
 
-2. **`assets.cc:190` assert `roundedSize == entry._size`** (with a `DiskTOC: Entries=…` dump) —
+2. **`assets.cc:196` assert `roundedSize == entry._size`** (with a `DiskTOC: Entries=…` dump) —
    the level has **no renderable room geometry**, so levcomp emitted `nRooms = 0` (check
    `<name>.ini` → `[Rooms] nRooms`) and the room-slot loader reads a bogus TOC entry. A bare
    player isn't enough — its mesh goes to `PERM`. Fix: include ≥1 mesh actor whose
@@ -588,8 +591,8 @@ symptom points away from its real cause:
 
 4. **CamShot `Target`/`Follow` dangle after deleting imported objects → camera assert.**
    Deleting imported objects shifts object indices, so a CamShot's `Target` (look-at) and
-   `Follow` (anchor) `OBJREFERENCE`s can dangle → `SetCameraParametersFromShot` asserts on
-   `shotData->Target` / `Follow` (`movecam.cc`). Fix: set `camshot['wf_Target']` and
+   `Follow` (anchor) `OBJREFERENCE`s can dangle → `SetCameraParametersFromShot` stops the game,
+   naming `Target` or `Follow` (`RequireShotReference` in `movecam.cc`). Fix: set `camshot['wf_Target']` and
    `camshot['wf_Follow']` to a *live* object's name (e.g. the player's `obj.name`) and aim the
    shot to frame it.
    - As of 2026-06-13 a dangling/destroyed **`Track Object`** no longer crashes — the camera
@@ -615,7 +618,7 @@ iff/iffread.cc:108
 or, one layer deeper, after the bundle opens:
 
 ```
-plmc->tagRam == IFFTAG('R','A','M','\0')   level.cc:426
+plmc->tagRam == IFFTAG('R','A','M','\0')   level.cc:708
 ```
 
 **Cause:** `cd.iff` is a `GAME` form whose `TOC` lists `SHEL` + N level bodies
@@ -627,23 +630,16 @@ plmc->tagRam == IFFTAG('R','A','M','\0')   level.cc:426
    copying a `-standalone.iff` straight to `cd.iff`), the loader reads a phantom
    12-byte entry out of the alignment padding and runs off the end. Always build
    `cd.iff` through cdpack, never by hand.
-2. **Wrong level-body flavor** (the `tagRam` abort). `game.cc:250` seeks to
+2. **Wrong level-body flavor** (the `tagRam` abort). `game.cc:348` seeks to
    `tocLevelEntry._offsetInDiskFile + SECTOR_SIZE` — **one sector past** the TOC
    offset — before reading the `RAM`/`OBJD`/`PERM`/`ROOM`/`FLAG` config. So each
    level body needs a leading `ALGN` sector. The **`-standalone.iff`** (`L4`-rooted,
    `RAM\0` at its own offset 2048) has it; the bare **`*.iff`** (`LVAS`-rooted) does
    **not**. Feed cdpack the `-standalone.iff` files.
 
-**Fix / reproducible build** (`task build-cd-iff`):
-
-```bash
-cargo build --release --manifest-path wftools/cdpack-rs/Cargo.toml
-wftools/cdpack-rs/target/release/cdpack \
-  wfsource/source/game/shell.fth \
-  wflevels/snowgoons-standalone.iff \
-  wflevels/qbert_practice-standalone.iff \
-  -o wfsource/source/game/cd.iff
-```
+**Fix / reproducible build:** `task build-cd-iff` packs the levels listed in
+[`wflevels/main-cd.manifest`](../wflevels/main-cd.manifest) with `scripts/build-main-cd.py`, which
+feeds cdpack the `-standalone.iff` files.
 
 Level order = TOC order: `GetTOCEntry` is a plain array index ([disktoc.hpi:48](../wfsource/source/iff/disktoc.hpi)),
 so the TOC tags are cosmetic — the first level argument becomes level 0 (the
@@ -682,8 +678,8 @@ After patching rebuild the level IFF and standalone:
 
 ```bash
 cd wflevels/<name>
-iffcomp-rs -o=../<name>.iff <name>.iff.txt
-iffcomp-rs -binary -o=../<name>-standalone.iff <name>-standalone.iff.txt
+../../wftools/iffcomp-rs/target/release/iffcomp -binary -o=../<name>.iff <name>.iff.txt
+../../wftools/iffcomp-rs/target/release/iffcomp -binary -o=../<name>-standalone.iff <name>-standalone.iff.txt
 ```
 
 ---
@@ -695,6 +691,10 @@ Check both the build and the runtime: the global Mipmapping checkbox cannot enab
 Mipmapping does not create geometry LOD. Verify that a level explicitly authors and switches its mesh variants before assuming distance-based detail reduction is active; check transitions and measure the feature with a live setting. Discuss engine changes separately.
 
 ## Texture atlas empty / Room0.tga is 146 bytes
+
+**Status:** the first bug below is fixed: `rgba_555()` now makes only texels with alpha below 85
+transparent, and an opaque black keeps bit 15 set, so 32-bit RGBA textures pack. The entry records
+the original failure.
 
 **Symptom:** After `textile-rs` runs, `Room0.tga` is only 146 bytes (4×16 pixels). The mesh
 material has `TEXTURE_MAPPED` set and references a TGA file that exists, but the atlas
@@ -768,7 +768,8 @@ below 8 produces `(0, 0, 0)` = 0x0000 = transparent.
 `(40, 40, 40)` is a safe minimum that is visually near-black and rounds to a non-zero
 BGR555 value.
 
-**Rule:** no intentionally-opaque colour should have all three RGB channels below 8.
+**Rule:** no intentionally-opaque colour should have all three RGB channels below 8. (This applies to
+24-bit and palettised textures; opaque black in a 32-bit RGBA texture stays opaque.)
 
 Full root-cause analysis: [docs/investigations/2026-05-16-textile-rs-rgba555-dedup-bug.md](investigations/2026-05-16-textile-rs-rgba555-dedup-bug.md).
 
@@ -973,7 +974,7 @@ Combined friction ≈ 0.06; the ball rolls down grades of 4°+ without joystick 
 
 **Cause:** Under Jolt, `Surface Friction` and the air-drag fields are **not consulted** for
 doom-stick/`MarbleHandler` actors (TurnRate == 0). The *only* horizontal decay applied is
-`Running Deceleration` (`movement.cc:689`, `MarbleHandler`: `vel.X *= 1 - RunningDeceleration *
+`Running Deceleration` (`movement.cc:680`, `MarbleHandler`: `vel.X *= 1 - RunningDeceleration *
 dt * 30`; `:233`, `GroundHandler`: same). Its movebloc default is **0.90** — that's ≈ a full
 stop within a single frame, so any actor that doesn't override it loses all horizontal momentum
 on contact. (Airborne motion is fine because `AirHandler` doesn't apply this decay.)
@@ -1016,7 +1017,7 @@ When `MaxAirSpeed = 0`, `maxSpeed = 0`, and the condition `newSpeed > 0` is imme
 
 ## Marble / sphere physics on slopes: velocity accumulation
 
-*(Historical note: this section describes the `GroundHandler` approach that predates `MarbleHandler`. Marble actors now use `MarbleHandler` which is not affected by this issue. The fix described here is still in `jolt_backend.cc` and benefits non-marble characters on slopes.)*
+*(Historical note: this section describes the `GroundHandler` approach that predates `MarbleHandler`. Marble actors now use `MarbleHandler` which is not affected by this issue. `jolt_backend.cc` has since replaced the fix below: it now takes all three velocity components from the position delta, on the ground and in the air.)*
 
 **Symptom:** Character on a sloped surface moves extremely slowly (~0.001 WF-units/frame).
 
@@ -1046,17 +1047,13 @@ if (dt > 0.0f)
 
 **Symptom:** Game runs, then prints `Room::UpdateRoomContents: object N fell out of room 0; re-adding` followed by `is not in any room (or is in the wrong room at startup)` and then crashes.
 
-**Cause:** The room's `Global Bounding Box` does not extend far enough in the direction the actor travels. `levcomp` assigns actors to rooms by checking whether the actor's world **position** falls strictly inside the room bbox — but the room also defines the *containment volume* checked by `Room::UpdateRoomContents` each frame. If the actor drifts outside, the re-add fails and the engine terminates.
+**Cause:** The room's `Global Bounding Box` does not extend far enough in the direction the actor travels. `levcomp` assigns actors to rooms by checking whether the actor's bbox **centre** is inside the room bbox — but the room also defines the *containment volume* checked by `Room::UpdateRoomContents` each frame. If the actor drifts outside, the re-add fails and the engine terminates.
 
 **Fix:** The room bbox and the playfield geometry are independent. Extending a ramp mesh does not grow the room — you must update the room `Global Bounding Box` separately to cover the full volume the player can reach.
 
 **Rule:** Room bbox Z-min must be lower than the lowest point the player can reach. For a ramp ending at Z=−4, set room Z-min to −10 or lower to give headroom.
 
-**Debugging the out-of-bounds position:** `Room::UpdateRoomContents` only prints the object index and kind, not its coordinates. To get the actual position at crash time, temporarily add a print to `room.cc` before the `cerror` line:
-```cpp
-Vector3 pp = po->GetPhysicalAttributes().Position();
-cerror << "pos=(" << pp.X().AsFloat() << "," << pp.Y().AsFloat() << "," << pp.Z().AsFloat() << ") ";
-```
+**Debugging the out-of-bounds position:** the `fell out of room` line from `Room::UpdateRoomContents` ([`room.cc`](../wfsource/source/room/room.cc)) already gives the object's kind and position and the room's position and box.
 
 ---
 
@@ -1090,6 +1087,9 @@ Related: the clock-village HOWTO's [pitfalls](howto/cuckoo-clock-village.md#pitf
 ---
 
 ## Spawning a new OAD class → `terminate called without an active exception`
+
+**Status:** the disguise is gone: the debug-bridge listener thread is now detached, so the failed
+`kind()` assert shows directly. The cause and fix below still apply.
 
 **Symptom:** The instant a newly-added actor class is *constructed* (e.g. a
 `Generator` throws a new collectible), the engine prints
@@ -1133,14 +1133,14 @@ object also collides with nothing).
 
 ---
 
-## Mesh asset names are capped at 31 bytes — `assets.cc:254` `stringIter->BytesLeft() < 32`
+## Mesh asset names are capped at 31 bytes — `assets.cc:278` `stringIter->BytesLeft() < 32`
 
 **Symptom:** the level builds cleanly but `wf_game -L` asserts immediately while reading the
 asset map:
 
 ```
 |stringIter->BytesLeft() < 32                                                 |
-|in file ".../wfsource/source/asset/assets.cc" on line 254
+|in file ".../wfsource/source/asset/assets.cc" on line 278
 ```
 
 **Cause:** `AssetManager::ReadAssetMap` copies every `ASMP` name into a fixed 32-byte
@@ -1342,7 +1342,8 @@ with a capture, not by reasoning: compare a face's rendered colour to its author
 
 **Symptom.** You export `MY_KNOB=…` before `bash wflevels/<level>/build.sh` and the Blender script reads the
 default. **Cause.** The build re-runs itself in the Blender container, and `scripts/level-build.sh` forwards only
-`TANK_*`, `AQUARIUM_*`, `LIONFISH_*`, `BETTA_*`, `PLANTED_*` and `SHRIMP_*`. **Fix.** Name the knob with one of
+`TANK_*`, `AQUARIUM_*`, `LIONFISH_*`, `BETTA_*`, `PLANTED_*`, `SHRIMP_*`, `ADVENT_*`, `LANTERN_*`, `DUTCH_*`,
+`GOMPA_*` and `WF_ROTATION_TIMER`. **Fix.** Name the knob with one of
 those prefixes (the spike used `TANK_SPIKE_SUN`), or set it inside the build script after the
 `wf_level_build "$0" "$@"` line, where it already runs in the container. An experiment that sweeps a knob
 this way produces identical output for every setting, which is the tell.
@@ -1378,9 +1379,9 @@ and [face-normal convention](#mesh-face-normals--backface-culling).
 
 **Symptom:** A spherical (or other large-curvature) actor renders pure black on the side facing the camera, even though a directional Light actor is set up correctly and the terrain lights up fine. Especially obvious on the Moon level where the directional sun sits near the horizon (`SUN_ALT_DEG=2`); any sphere-like actor (an Earth globe, a planted flag base, a lunar lander dome) has at most a thin lit crescent and the rest disappears into the black sky.
 
-**Cause:** WF's vertex shader (`wfsource/source/gfx/glpipeline/backend_modern.cc:84`) computes lighting as `lit = u_ambient + Σ u_light_color[i] * max(0, dot(N, u_light_dir[i]))`. There is **no implicit ambient term**: the `u_ambient` value comes from `Camera::SetAmbientColor`, which `wfsource/source/game/level.cc:1158` defaults to `Color::black`. With a grazing-angle directional light, the dot-product term is near-zero across most of any curved actor → the whole `lit` collapses to zero → the actor renders pure black, regardless of its material colour or texture.
+**Cause:** WF's vertex shader (`wfsource/source/gfx/glpipeline/backend_modern.cc:124`) computes lighting as `lit = u_ambient + Σ u_light_color[i] * max(0, dot(N, u_light_dir[i]))`. There is **no implicit ambient term**: the `u_ambient` value comes from `Camera::SetAmbientColor`, which `wfsource/source/game/level.cc:1760` defaults to `Color::black`. With a grazing-angle directional light, the dot-product term is near-zero across most of any curved actor → the whole `lit` collapses to zero → the actor renders pure black, regardless of its material colour or texture.
 
-**Fix:** Author an `Ambient`-type Light actor in addition to the Directional one. The Light actor's class supports `wf_lightType` enum values `Directional|Ambient`; the runtime path is `wfsource/source/game/light.hpi:57` (`AMBIENT_LIGHT` branch calls `camera.GetRenderCamera().SetAmbientColor(_color)`).
+**Fix:** Author an `Ambient`-type Light actor in addition to the Directional one. The Light actor's class supports `wf_lightType` enum values `Directional|Ambient`; the runtime path is `wfsource/source/game/light.hpi:67` (`AMBIENT_LIGHT` branch calls `camera.GetRenderCamera().SetAmbientColor(_color)`).
 
 Pattern (Blender/MCP — duplicate the existing directional light, retype it):
 
@@ -1461,10 +1462,10 @@ make_empty('Matte', ROOM_POS, 'matte',
 
 ## Infrastructure actors render as random-coloured debug cubes (Model Type=Box)
 
-**Symptom:** A small, oddly-coloured cube (often magenta, lime, olive, or grey) appears in front of real geometry. Sometimes appears to "obscure" a cube, an apex, or a target, and the colour is different on different runs.
+**Symptom:** A small, oddly-coloured cube (often magenta, lime, olive, or grey) appears in front of real geometry. Sometimes appears to "obscure" a cube, an apex, or a target.
 
-**Cause:** `wfsource/source/game/actor.cc:398` (`MODEL_TYPE_BOX` branch in
-`Actor::ConstructRenderActor`) instantiates `RenderActor3DBox(memory, min, max)` for any actor with `Model Type=Box`.  That class calls `MakeRandMaterialList(memory, 6)`, so the actor draws as a 6-material cube with **random colours generated at engine startup**. This is debug visualisation that was never gated off.
+**Cause:** `wfsource/source/game/actor.cc:422` (`MODEL_TYPE_BOX` branch in
+`Actor::BindAssets`) instantiates `RenderActor3DBox(memory, min, max)` for any actor with `Model Type=Box`.  That class calls `MakeBoxMaterialList(memory, 6)`, so the actor draws as a cube in one flat colour taken from a fixed colour sequence. This is debug visualisation that was never gated off.
 
 The OAS schemas for several "abstract" actor types (camera, levelobj, matte, camshot, target, etc.) default `Model Type` to `Box`. Any such actor inside the camera frustum will render as one of these random debug cubes.
 
@@ -1480,7 +1481,7 @@ for obj in (levelobj, matte, camera, camshot, cs_death,
 
 The `player` and any `statplat`-mesh children should keep `Model Type='Mesh'` (they actually point at a `.iff`).
 
-The proper long-term fix is to gate `RenderActor3DBox`'s random-material rendering behind a `SHOW_ABSTRACT_ACTORS_AS_BOXES` debug flag — but that is an engine change, out of scope for content-only level work.
+The proper long-term fix is to gate `RenderActor3DBox`'s coloured-box rendering behind a `SHOW_ABSTRACT_ACTORS_AS_BOXES` debug flag — but that is an engine change, out of scope for content-only level work.
 
 ---
 
@@ -1488,7 +1489,7 @@ The proper long-term fix is to gate `RenderActor3DBox`'s random-material renderi
 
 **Symptom:** Mesh actor that has both real Blender mesh data and a `wf_Mesh Name` property override (pointing at a hand-authored `.iff`) renders with the *Blender* mesh's material — not the override file's material. In the Q✱bert MVP this caused all 84 cubes to render white instead of their intended palette colours, even though `cube_state{0,1,2}.iff` had the right `MATL` chunks on disk.
 
-**Cause:** `wftools/wf_blender/export_level.py:994` writes a `Mesh Name` line **before** iterating the OAS schema fields, exporting the Blender geometry to `<obj_name>.iff` (overwriting any same-named file in the level dir!). The schema iteration then emits a *second* `Mesh Name` line from the `wf_Mesh Name` override. The engine's lev parser uses the first occurrence; the override is silently ignored.
+**Cause:** `wftools/wf_blender/export_level.py:1459` writes a `Mesh Name` line **before** iterating the OAS schema fields, exporting the Blender geometry to `<obj_name>.iff` (overwriting any same-named file in the level dir!). The schema iteration then emits a *second* `Mesh Name` line from the `wf_Mesh Name` override. The engine's lev parser uses the first occurrence; the override is silently ignored.
 
 **Fix (until the exporter is fixed upstream):** After `bpy.ops.wf.export_level`, overwrite the auto-generated per-actor `.iff` with the intended hand-authored content. Example from `wflevels/qbert_practice/blender_create_qbert.py`:
 
@@ -1512,6 +1513,8 @@ If the exporter is later fixed (e.g. by skipping the Blender mesh emit when `wf_
 ---
 
 ## Texture assertion: `width < map.GetXSize()+1` (width = 320)
+
+**Status: fixed.** `pal_x_page` in `wftools/textile-rs/src/config.rs` is now 256. The entry records the original failure.
 
 **Symptom:** Engine crashes immediately at startup with assertion failure:
 
@@ -1571,6 +1574,10 @@ transforms in step with each house instance.
 Same assert as the `width = 320` palette case above, but here the number is your
 **texture's own dimension** and the fix is a runtime switch, not a textile rebuild.
 
+**Status:** applies only to levels cooked before 2026‑12‑04. Later cooks record their page sizes
+(`VRPG`) and the engine sizes the slots from them; the `--vram-*` switches are then upper limits (see
+[level building](level-building.md#textured-blender-assets-atlas-and-runtime-checks)).
+
 **Symptom:** A level with a **high-resolution texture** (e.g. a 1024² terrain
 composite) black-screens or aborts at load:
 
@@ -1584,11 +1591,11 @@ and aborted at exit with `free(): invalid pointer`. See [BUGS.md](BUGS.md).)
 
 **Cause:** `LoadTexture` (`texture.cc`) checks the TGA width against its
 destination PixelMap — the **transient texture slot** in VRAM
-(`VideoMemory::GetSlotTexturePixelMap`, `assslot.cc:89`). That slot defaults to
-**256×256** (`VideoMemory::VRAMTransientWidth/Height`, `vmem.cc:40-41`), and the
-total VRAM box defaults to **1024×512** (`Display::VRAMWidth/Height`,
-`display.cc:32-33`). Any texture larger than the slot overflows it — so a 1024²
-texture needs both a bigger box *and* a bigger slot. **This is platform-independent**
+(`VideoMemory::GetSlotTexturePixelMap`, `assslot.cc:113`). Without `VRPG` that slot is
+**256×256** (`VideoMemory::VRAMTransientWidth/Height`, `vmem.cc:43-44`); the
+total VRAM box defaults to **8192×8192** (`Display::VRAMWidth/Height`,
+`display.cc:34-35`). Any texture larger than the slot overflows it, so a 1024²
+texture in such a level needs a bigger slot. **This is platform-independent**
 — it bites native and web identically; it is not a renderer/WebGL issue.
 
 **Fix (runtime, per-level):** pass the VRAM-override switches sized for your
@@ -1607,9 +1614,8 @@ Full switch list: [command-line-switches.md](command-line-switches.md); design
 rationale: [plans/2026-05-30-runtime-vram-cli-overrides.md](plans/2026-05-30-runtime-vram-cli-overrides.md)
 (moon also needs the int16-UV widening, [plans/2026-05-30-uv-int16-widening.md](plans/2026-05-30-uv-int16-widening.md)).
 
-**Rule of thumb:** keep level textures ≤ 256² unless you ship the matching
-`--vram-slot-*` overrides *with* the level — otherwise it black-screens on load,
-on every platform.
+**Rule of thumb:** rebuild an old level so that it carries its page sizes; otherwise keep its
+textures ≤ 256² or ship the matching `--vram-slot-*` overrides with it.
 
 ---
 
@@ -1669,7 +1675,7 @@ Logical / CORE helpers defined in the WF bootstrap (expanded 2026-06-02): `not` 
 
 ## Checklist: new actor not showing up
 
-1. Is the actor position strictly inside a room bbox (not on the boundary)?
+1. Is the actor's centre inside a room bbox?
 2. Is `Model Type` set to `Mesh` (or `Box`), not `None`?
 3. Is `Visibility Mailbox` = 1 (always visible) or a live mailbox that is currently true?
 4. Is the camera actually pointing toward the actor? Check Target/TrackObject positions.
@@ -1685,19 +1691,14 @@ hits four traps that all silently break script execution. Fix all four together
 when bringing up a new actor with non-trivial Forth.
 
 **1. Use real `\n` newlines in Python strings, not `"\\n"` text.**
-The wf_blender exporter (`export_level.py:1304`) escapes literal `\` to `\\` when
+The wf_blender exporter (`export_level.py:1906`) escapes literal `\` to `\\` when
 writing the .lev STR field. Python `"\n"` (1 char) round-trips to a real newline
-at runtime. Python `"\\n"` (2 chars) round-trips to `\n` (backslash + n) — which
-zForth treats as the unknown word `\` followed by `n`. Symptom: the first
-statement in a script runs, the rest is silently skipped because zForth has no
-`\` line-comment word.
+at runtime. Python `"\\n"` (2 chars) round-trips to `\n` (backslash + n), which
+zForth treats as an unknown word, so the script fails to compile.
 
-**2. zForth has no `\` line-comment word. Only the FIRST line of an actor script is auto-skipped.**
-The script handler (`engine/stubs/scripting_zforth.cc:275-279`) skips one leading
-line as the sigil (typically `\ wf` or `\ wf description`). Every subsequent line
-is fed to `zf_eval` verbatim. Starting a non-first line with `\` triggers
-`ZF_ABORT_NOT_A_WORD` (error code 7) at compile time. For inline comments use
-`( ... )` — `(` is the `_(` primitive (PRIM_COMMENT).
+**2. Comments: `\` to end of line, or `( ... )`.**
+zForth has had a `\` line-comment primitive since 2026‑09‑25 (`PRIM_LINE_COMMENT`); before that only
+the leading `\ wf` sigil line was skipped. The `\` must be a word on its own, followed by a space.
 
 **3. Stay within ASCII inside script bodies.**
 The tokenizer chokes on multi-byte UTF-8 (`→`, `—`, smart quotes, em-dashes).
@@ -1707,8 +1708,8 @@ Use plain `->`, `--`, `'`, `"`.
 Every `: word ... ;` definition consumes dictionary slots; same word in two
 actors compiles twice. If you see `zforth compile error 2` (`ZF_ABORT_OUTSIDE_MEM`)
 at compile time, the dict is full. Remediation: bump `ZF_DICT_SIZE` in
-`engine/stubs/zfconf.h` and rebuild the engine. Default raised 2026-05-03 from
-16 KB to 64 KB to fit the Q✱bert MVP director + player scripts.
+`engine/stubs/zfconf.h` and rebuild the engine. Raised 2026‑05‑03 from
+16 KB to 64 KB to fit the Q✱bert MVP director + player scripts; it is now 128 KB.
 
 **Diagnosing all of the above:** watch engine stderr after each level boot for
 `zforth compile error N` lines. Engine continues running with broken/missing
@@ -1747,17 +1748,10 @@ its jump patch. Workaround: move the `if/else/then` lines *after* the last
 
 ## zForth standard-Forth gaps
 
-The WF bootstrap is deliberately small. Words you may reach for that are
-**not** defined: `2dup`, `2drop`, `2swap`, `nip`, `tuck`, `?dup`, `abs`,
-`negate`, `min`, `max`, `+!`, `inc`, `dec`, `mod`. See
-`memory/reference_zforth_bootstrap_words.md` for the full catalog and 1-line
-inline workarounds. Common substitutions:
-
-- `2dup` → `over over`
-- `nip` → `swap drop`
-- `abs` → `dup 0 < if 0 swap - then`
-- `min` / `max` → `over over > if swap then drop` (min) / `<` (max)
-- `+!` → `dup @ rot + swap !`
+The WF bootstrap is deliberately small. Since 2026‑06‑02 it defines `2dup`, `2drop`, `2swap`, `nip`,
+`tuck`, `?dup`, `abs`, `negate`, `min`, `max`, `+!` and `mod` (the list is `kCoreBootstrap` in
+[`scripting_zforth.cc`](../engine/stubs/scripting_zforth.cc)); older scripts inline the equivalents.
+`inc` and `dec` are not defined: use `1+` and `1-`.
 
 ## Actor not rendering — "falls outside every room bbox" warning
 
@@ -1776,7 +1770,7 @@ center, the actor is omitted from all room render-entry lists. The engine never
 constructs the actor's renderer, so it is completely invisible.
 
 **Fix:** In Blender, select the room actor and enlarge its bounding box
-(`RoomMinX/Y/Z`, `RoomMaxX/Y/Z` fields) until it encompasses the offending
+(the room object's mesh, or its `wf_original_bbox`) until it encompasses the offending
 actor's world-space position. Re-export and rebuild.
 
 **Common cases:**
@@ -1850,12 +1844,12 @@ it the same way: write one mailbox and watch that actor, or read `--debug-print-
 
 **Symptom:** A generator fires and the spawned object appears for a single
 frame (or is invisible entirely), then vanishes — even though the actor's TTL
-(e.g. `kGoldTTL = 3.0f`) should keep it alive for seconds. The object IS
+(e.g. `kGoldTTL`, 5 s) should keep it alive for seconds. The object IS
 being constructed (you may see a brief flash), but its `update()` calls
 `SetPendingRemove` on the very first tick.
 
 **Cause:** `SObjectStartupData::currentTime` is a **value-copy** of the level
-clock taken at level-load time (`level.cc:267`):
+clock taken at level-load time (`level.cc:390`):
 
 ```cpp
 startupData.currentTime = LevelClock();   // frozen at t≈0
@@ -1904,7 +1898,7 @@ Generato: calling ConstructTemplateObject(idx=12, pos=(11.88,-0.12,7.77), vel=(0
 Generato: ConstructTemplateObject returned NULL (collision blocked or out of mem)
 ```
 
-**Cause:** `SafelyConstructTemplateObject` (`level.cc:1586`) runs a collision
+**Cause:** `SafelyConstructTemplateObject` (`level.cc:2357`) runs a collision
 check at the *spawn position* before instantiating. If the template's
 collision box (`coarse.minX..maxZ` from the OAD) overlaps *any* collidable
 object in the room at that position, spawn is rejected. If the template has
@@ -1914,7 +1908,7 @@ instrumentation).
 
 **Specific gotcha — generator anchor vs. spawn position:** the generator
 spawns at `_physicalAttributes.GetColSpace().GetCenter(currentPos()) +
-displacement` (`generator.cc:118`), **not** at the authored Blender `location`.
+displacement` (`generator.cc:112`), **not** at the authored Blender `location`.
 The collision-space centre includes the generator's own mesh-offset. In SMB
 W1-1's `coin_spawner_NN`, authored Z = `block_top + 0.4` (= 7.9), but the
 generator's actual spawn Z came out as **7.77** — a 0.13 m drop from the
@@ -2066,7 +2060,7 @@ enum value from `objects.lc` at generation time. If Gold_KIND doesn't exist
 yet, MovementClass defaults to 0 (NULL_KIND). At runtime, `Gold::kind()`
 asserts `MovementClass == Gold_KIND` and fires.
 
-**Additionally:** `objects.{car,col,ctb}` (collision tables) are derived from
+**Additionally:** `objects.{car,ctb}` (collision tables) are derived from
 `objects.mac` via `coltab.pl`. If you add `OBJECTONLYTEMPLATEENTRY(Gold,1)` to
 `objects.mac` but forget to regenerate the collision tables, `Actor::CanCollide()`
 indexes past the end of the collision table (global buffer overflow, caught by
@@ -2076,9 +2070,10 @@ ASan as a stack-smash or silent wrong-answer).
 
 1. Add `OBJECTONLYTEMPLATEENTRY(Gold,1)` + `COLTABLEENTRY(Gold,...)` rows to
    `objects.mac`.
-2. Run `task gen-oas-headers` (regenerates `objects.{c,e,h,inc,car,col,ctb}`
-   from the `.mas`/`.mac` master files).
-3. Generate `gold.oad` via `task oas2oad` — Gold_KIND now exists in objects.lc.
+2. Run `task gen-oas-headers` (regenerates `objects.{c,col,e,h,inc,lc,names}`; `objects.ctb` and
+   `objects.car` still need `prep`/`coltab.pl` by hand, no task runs them).
+3. Generate `gold.oad` with the `oas2oad` tool ([command](level-building.md#adding-a-settings-object-to-a-level),
+   step 2): Gold_KIND now exists in objects.lc.
 4. Rebuild the level binaries (`build_level_binary.sh <level>`).
 5. Build the engine (`task build`).
 
@@ -2221,7 +2216,7 @@ know which one you're using.
 carries its real size as a Blender object scale → exported as a `{ VEC3 "Scale" }` field
 **and** a pre-scaled `{ BOX3 "Global Bounding Box" }` (`export_level.py` multiplies the
 bbox corners by scale; it does NOT bake verts or call `transform_apply`). At load the
-`Actor` ctor reads `_scaleX/Y/Z` (`actor.cc:712-727`) and `BindAssets` now pushes them
+`Actor` ctor reads `_scaleX/Y/Z` (`actor.cc:740-750`) and `BindAssets` now pushes them
 into the render actor via `SetActorScale` (`actor.cc` just after `_renderActor->Validate()`).
 So **render is scaled** (the fix, 2026-06-03 — before it, load-time scale rendered as a
 unit cube while only the BOX3 collided, so wide shared-box statplats drew as 1-tile cubes;
@@ -2250,14 +2245,14 @@ Discovered 2026-06-04 while building W1-4.
 **Symptom:** You stretch/squash an actor at runtime via the scale mailboxes (e.g. qbert)
 and the mesh visibly changes, but it still collides/blocks as its original size.
 
-**Why:** the mailbox write forwards to `SetActorScale` (`actor.cc:1606-1628`) at draw time;
+**Why:** the mailbox write forwards to `SetActorScale` (`actor.cc:1660-1676`) at draw time;
 nothing re-derives the collision bbox or Jolt shape mid-frame. This is fine and intended for
 squash/stretch effects. For a gameplay-size change at **author time**, use path (a) above (or
 a real mesh edit). A first-class runtime "scale that also rescales collision + physics" (Jolt
-`ScaledShape`) is a tracked follow-up — see `TODO.md` § *DEFERRED UNTIL LEVEL*.
+`ScaledShape`) is a tracked follow-up — see `TODO.md` § *Deferred until level / phase*.
 
 **Pivot gotcha:** the scale column-multiplies the world matrix **about the actor's local
-origin** (`rendacto.cc:481-483`), so a **center-pivot** mesh grows *symmetrically — downward
+origin** (`rendacto.cc:489-491`), so a **center-pivot** mesh grows *symmetrically — downward
 through the floor* — as Z-scale increases, even when it placed fine at scale=1. Author
 surface-resting meshes **base-pivot** (lowest vertex at local z=0) so scale grows them
 upward only. This is the general [Mesh origin convention](level-building.md#mesh-origin--base-lowest-vertex-at-local-z0); the FSN `filesys` towers hit exactly this (2026-06-12).
@@ -2276,7 +2271,7 @@ the `Warp` actor (`SetPredictedPosition`) or a script writing `INDEXOF_X/Y/Z_POS
 Jolt-safe (`jolt/physical.hpi::Update()` explicitly pushes WF-side warps into the Jolt
 character). The room system then follows on its own:
 
-- `ActiveRooms::UpdateRoom(watchObject)` ([actrooms.cc:293](../wfsource/source/room/actrooms.cc))
+- `ActiveRooms::UpdateRoom(watchObject)` ([actrooms.cc:327](../wfsource/source/room/actrooms.cc))
   runs each frame with `_camera->GetWatchObject()` — the active CamShot's **Track Object**
   (normally the player). When it leaves `_activeRooms[0]`'s bbox it loops over **every** room
   and switches to the first one whose bbox contains it. **Adjacency is NOT required for the
@@ -2299,7 +2294,7 @@ character). The room system then follows on its own:
 - The one transition frame prints `Room::UpdateRoomContents: object N … fell out of room 0
   … re-adding` — **harmless**; `AddObjectToRoom` re-homes the actor to whatever room now
   contains it. A `… is not in any room` line is **also not a crash** — it's a graceful
-  `SetPendingRemove` ([rooms.cc:188](../wfsource/source/room/rooms.cc); the old assert is
+  `SetPendingRemove` ([rooms.cc:197](../wfsource/source/room/rooms.cc); the old assert is
   `#if 0`). It means the destination coords missed every room bbox — fix the coords.
 
 ### Required objects / properties for a second room (each bit was a real bug)
@@ -2309,26 +2304,26 @@ character). The room system then follows on its own:
    underground. (Anchored markers — targets, camshots — have no asset and don't need it.)
 2. **Each room needs its OWN light.** Lights are room-scoped; the surface light unloads on the
    switch, so the destination renders **pure black** (engine logs ` has no lights, gonna be
-   hard to see!`, [level.cc:1200](../wfsource/source/game/level.cc)). Add a directional light
+   hard to see!`, [level.cc:1809](../wfsource/source/game/level.cc)). Add a directional light
    inside each room's bbox. (No matte needed underground — black is SMB-faithful.)
 3. **Each room that the camera visits needs a CamShot framing it.** The surface camera's
    Position Z is `Absolute`, so it will *not* follow the player down — the underground needs
    its own camshot (e.g. a static shot over the coin room).
 4. **The rooms must be MUTUALLY ADJACENT for the camera to follow.** This is the subtle one:
    the **camera entity is updated only via the active room's update list**
-   ([level.cc:948-964](../wfsource/source/game/level.cc); `updateMainCharacter` merely sets
+   ([level.cc:1537](../wfsource/source/game/level.cc); `updateMainCharacter` merely sets
    `_mainCharacter` — the camera is *not* a special/global actor). With a hard switch the
    camera lives in the now-inactive source room and **freezes at its last pose**, never
    adopting the new shot → the destination room renders off-camera (black). Listing the two
    rooms as each other's `Adjacent Room 1` keeps **both** active simultaneously
-   (`MAX_ACTIVE_ROOMS = MAX_ADJACENT_ROOMS + 1 = 3`, [assets.hp:39](../wfsource/source/asset/assets.hp)),
+   (`DEFAULT_ACTIVE_ROOM_SLOTS = 3`, [assets.hp](../wfsource/source/asset/assets.hp)),
    so the camera keeps ticking and follows. `adjacentRooms[0]=self` is implicit
-   ([room.cc:152](../wfsource/source/room/room.cc)) — author only the neighbour.
+   ([room.cc:156](../wfsource/source/room/room.cc)) — author only the neighbour.
    `levcomp-rs` resolves `Adjacent Room 1/2` by name ([rooms.rs](../wftools/levcomp-rs/src/rooms.rs)).
 
 ### `INDEXOF_CAMSHOT` is **1921**, not 1021
 
-`MAILBOXENTRY( CAMSHOT, 1921 )` ([mailbox.inc:59](../wfsource/source/mailbox/mailbox.inc)).
+`MAILBOXENTRY( CAMSHOT, 1921 )` ([mailbox.inc:167](../wfsource/source/mailbox/mailbox.inc)).
 An ActBoxOR (or Director) that switches cameras must write `MailBox = 1921`. The
 `level-building.md` mailbox-scope table said 1021 — **wrong** (now corrected). Writing the
 wrong slot fails *silently*: the camera keeps reading the bootstrapped shot and never
@@ -2430,7 +2425,7 @@ break this:
   direction the character pushes against the contacted body" — falling onto the floor pushes
   down, so `Z < 0` (a bump-from-*below* gives `Z > 0`). Floor-landing gate: `NORMAL_Z -0.5 <`.
 - **`_lastCollisionNormal` is NOT cleared per-frame** (only `_lastColliderIdx` is, at
-  `StartFrame`, `actor.cc:1106`). So the normal goes **stale** and a bare normal gate re-fires
+  `StartFrame`, `actor.cc:1147`). So the normal goes **stale** and a bare normal gate re-fires
   every frame — including mid-air. Either also require descent (`ZSPEED 0 <`) or, cleaner,
   **consume** it: `COLLISION_NORMAL_Z` is script-writable, so write `0` to it after acting, and
   it only goes non-zero again on a genuine new contact. This keeps the bounce ground-aware —
@@ -2469,7 +2464,7 @@ watcher keeps reporting the **last pre-death value** — typically `ALIVE = 1` a
 **Do not assert a kill by watching `ALIVE → 0`** (you'll see a stale `1` forever and conclude it
 survived — this cost real debugging time on the SMB fireball-defeat test). Instead probe the
 removal directly: `set_mailbox` on a removed actor replies `{"op":"error", "msg":"... actor not
-found"}` ([`debug_server.cc:796`](../engine/stubs/debug_server.cc)). A frozen position + a
+found"}` ([`debug_server.cc:876`](../engine/stubs/debug_server.cc)). A frozen position + a
 "not found" reply is the definitive "it died" signal.
 (SMB Fire Flower + Star, 2026-05-26 — [plan](plans/2026-05-26-smb-fire-flower-and-star.md).)
 
@@ -2487,9 +2482,9 @@ flaky: the behaviour may not have advanced within those steps. **Loop on elapsed
 ## Flag → next-level transition (and verifying it headlessly)
 
 Advancing levels is a **`cd.iff`-only** feature, by construction: the meta-loop
-(`game.cc:233-264`) that reads `_desiredLevelNum` and loads the next TOC level only runs when
+(`game.cc:300-350`) that reads `_desiredLevelNum` and loads the next TOC level only runs when
 booting `cd.iff`. `-L<path>` (`task run-level`/`run-smb`) sets `gLevelOverridePath`, runs **one**
-level, and returns (`game.cc:177-188`) — no meta-loop, so a flag there just ends the process.
+level, and returns (`game.cc:238-262`) — no meta-loop, so a flag there just ends the process.
 **To make a flag advance, the level must be inside `cd.iff` (build via `task build-cd-iff`), and
 you must `task run` it — never `-L`.**
 
@@ -2497,14 +2492,14 @@ The flagpole composition: the visual `statplat` + an invisible `actbox` writing
 `END_OF_LEVEL`(1905)=1 + a **second** invisible `actbox` at the same volume writing
 `LEVEL_TO_RUN`(5000)=`<next TOC index>`. A level-side write of 5000 routes
 `LevelMailboxes → GameMailboxes → WFGame::WriteSystemMailbox → _desiredLevelNum`
-(`mailbox.cc:59-104`, `game.cc:705`); `shell.fth` only seeds it on first boot (gated on mailbox
+(`mailbox.cc:59-104`, `game.cc:1232`); `shell.fth` only seeds it on first boot (gated on mailbox
 6000 in the **shell's** `GameMailboxes`), so `_desiredLevelNum` **persists** across the reload.
 **A level's own writes to 6000+ do not persist:** each level gets a fresh `GameMailboxes`
-(`game.cc:361`), deleted in `UnloadLevel` (`game.cc:443`), so only 5000 survives; the shell's
+(`game.cc:391`), deleted in `UnloadLevel` (`game.cc:484`), so only 5000 survives; the shell's
 instance is the one `shell.fth` sees. (Corrected 2026-10-21 by the Planted Tank spike,
 [S1/S2](plans/2026-10-21-planted-tank-screensaver/spikes/S1-S2.md).) **Never write 0 to
 `END_OF_LEVEL`:** in `Level::WriteSystemMailbox` that case falls through to `CAMSHOT` when the value
-is false (`level.cc:1807-1817`); write only 1. Death sets only `END_OF_LEVEL`, so dying
+is false (`level.cc:2153-2167`); write only 1. Death sets only `END_OF_LEVEL`, so dying
 restarts the same level — only the flag advances. The last level loops back (index 0) so the meta-
 loop never indexes past the TOC (`GetTOCEntry` asserts). (2026-05-31 —
 [plan](plans/2026-05-31-smb-flag-next-level-transition-and-w1-2-scaffold.md).)

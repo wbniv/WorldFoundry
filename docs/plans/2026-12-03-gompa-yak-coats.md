@@ -4,7 +4,7 @@
 
 **Will, 2026‑12‑03:** "do it discus way and add per-yak option to TODO", and palette support is "what discus already does". So this reuses the Discus tank's indexed-palette path ([plan](2026-11-23-discus-palette-selector.md), commit `ce269fe7a`) rather than adding sheets, and changes the engine only where Cloudgate Gompa can't use it as it stands.
 
-**Status:** built and verified on the desktop (2026‑12‑03), on top of the hour‑call walk‑out (`ce3cdb8c1`) and the printed prayer flags (`9b88e587f`). It ships with the 10 % bigger yak head Will approved the same day. Cast1: +0.33 ms CPU a frame, matched by lap phase (14.1 ms, ceiling 19.6 ms). **Not deployed** to the devices; no APK beyond the cast1 probe.
+**Status:** built and verified on the desktop (2026‑12‑03), on top of the hour‑call walk‑out (`ce3cdb8c1`) and the printed prayer flags (`9b88e587f`). It ships with the 10 % bigger yak head Will approved the same day. Cast1: +0.33 ms CPU a frame, matched by lap phase (14.1 ms, ceiling 19.6 ms). **Deployed since (2026‑12‑17):** the coats (`7feac2888`) are in Cloudgate Gompa, which ships in the WF Clocks pack that TODO.md records as installed on cast1 2026‑12‑15; when this was written there was no APK beyond the cast1 probe.
 
 ## What it does
 

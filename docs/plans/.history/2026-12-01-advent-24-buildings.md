@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/ea48d852f) | Advent: every texture is a live Level Settings checkbox, each with a plain twin |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/47800fdff) | Advent: plain stone fronts measured on cast1 at 47.6 fps; decision recorded |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/073a93270) | Advent: ADVENT_GROUND_PARTS knob; the textured stone fronts cost the most (30 fps alone) |
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/cf8d34f42) | Advent: the textured ground costs about 15 fps on cast1; roofs and walls about 2 |
@@ -22,6 +23,11 @@
 | [2026-12-01](https://github.com/wbniv/WorldFoundry/commit/6587aac4a) | Plan the Advent calendar's 24 Buildings World Foundry level |
 
 <!--history-meta v1
+ea48d852f	author	Will Norris
+ea48d852f	added	23
+ea48d852f	deleted	0
+ea48d852f	files	1
+ea48d852f	body	Terrace snow, terrace stone (default off), river ice, bank snow, roofs, wood sides, plaster sides and the painted\nfacades are eight checkboxes in the Advent Calendar sheet. Each surface is built twice, textured and plain, and the\ndirector writes both visibility cells from the checkbox every frame, so each texture can be tried on the TV without a\nrebuild. The ADVENT_NO_SURFACES, ADVENT_SURFACE_MODE and ADVENT_GROUND_PARTS knobs are gone; ADVENT_LOOKS sets the\nstarting values of a review level (looks_build.sh).\n\ncast1, default settings: 47.3 and 47.4 fps (47.6 before), so the hidden twins cost about 0.3 fps. Desktop checks\n(capture set, key run, all-off and all-on review levels) pass. The settings holder's MovementClass stays 0 as\ncommitted; a fresh oas2oad build gives 56.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 47800fdff	author	Will Norris
 47800fdff	added	4
 47800fdff	deleted	0

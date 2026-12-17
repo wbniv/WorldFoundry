@@ -2,7 +2,7 @@
 
 **Superseded 2026‑10‑16** by [runtime object editing on OAS/OAD](2026-10-16-runtime-object-editing.md): settings become standard OAS object types and the runtime reads the `.oad`, so no `RP02` chunk is needed. Kept for its trace of why `RP01` exists.
 
-Status: **proposed, not started.** Engine changes for this feature were authorised by Will on 2026‑10‑06 (see [generic settings integration](../../wflevels/baseline/docs/generic-settings-integration.md)); this plan needs a go-ahead on the decisions marked **Decision** before work starts.
+Status: **superseded 2026‑10‑16, never built** (see the line above). Before that: proposed, not started. Engine changes for this feature were authorised by Will on 2026‑10‑06 (see [generic settings integration](../../wflevels/baseline/docs/generic-settings-integration.md)); this plan needs a go-ahead on the decisions marked **Decision** before work starts.
 
 ## Context
 

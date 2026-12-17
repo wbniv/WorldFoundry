@@ -1,6 +1,6 @@
 # The Corolla Gauge
 
-Status: Will approved the standalone for inclusion in the 3D Clocks batch on 2026-11-24. The bundle owner will integrate and deploy it with the other clocks.
+Status (2026‑12‑17): in the WF Clocks pack ([`wflevels/clocks-menu.manifest`](../../wflevels/clocks-menu.manifest)), installed on cast1 2026‑12‑15, where it profiled at 29.2 FPS, just under the 30 floor, and passed the Time of day check with the remote ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)); the frame rate is an open TODO.md item. Will approved the standalone for inclusion in the 3D Clocks batch on 2026‑11‑24.
 
 ## Experience and visual target
 

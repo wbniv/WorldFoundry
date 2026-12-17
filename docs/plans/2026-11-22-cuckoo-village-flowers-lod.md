@@ -2,7 +2,7 @@
 
 Moved out of the [window boxes plan](2026-11-22-cuckoo-village-flowers.md) on 2026‑11‑22 at Will's request ("move LOD follow-up to its own plan"). The text below is that plan's follow-up section, unchanged except that references to "the plan above" now name the flowers plan and its headings are one level up. It is a **follow-up, not part of that change**.
 
-**Status: proposal, not started.** It starts only after the flowers plan is built and profiled, and its Phase 0 decides whether it is built at all. Rank: T4 (design and a lot of profiling on cast1, where a wrong turn costs hours of device time). Mockups: none yet, because the visible surface is the pop between two levels of detail, and its before-and-after frames are produced in step F6; the flowers themselves are drawn in the flowers plan.
+**Status: parked 2026‑11‑27 (Will; TODO.md `## Parked`, `927cb6600`); not started.** The flowers it follows are built and profiled (`33b6d3b8f`, `cfd8ed997`). It starts only after the flowers plan is built and profiled, and its Phase 0 decides whether it is built at all. Rank: T4 (design and a lot of profiling on cast1, where a wrong turn costs hours of device time). Mockups: none yet, because the visible surface is the pop between two levels of detail, and its before-and-after frames are produced in step F6; the flowers themselves are drawn in the flowers plan.
 
 **Status: a follow-up, not part of this change.** It starts only after the flowers plan is built and profiled, and **its first phase decides whether it is built at all**: if the profiling shows the full flowers cost almost nothing, the follow-up closes with its numbers and no code.
 

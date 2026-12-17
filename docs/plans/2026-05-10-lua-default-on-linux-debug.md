@@ -1,6 +1,6 @@
 # Lua remote step debugger — default Lua on in Linux debug build, then wire MobDebug
 
-**Status:** OPEN — Lua stays OFF in the canonical build; the Taskfile default flip + MobDebug vendor (Phase B) not done.
+**Status:** PARTIAL — Phase A done by the one desktop build (2026‑11‑14, `b4e0899a`): `task build` links Lua (`Taskfile.yml`, `cmake/wf-game-dev.cmake`). Phase B (MobDebug + LuaSocket vendor) and Phase C (IDE config, `docs/dev/lua-step-debugging.md`) not done: neither is in the tree.
 **Date:** 2026-05-10
 
 ## Context

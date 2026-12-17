@@ -7,7 +7,7 @@ code paths rather than just toggling features.
 
 | Switch | Options | What it controls |
 |--------|---------|-----------------|
-| `WF_TARGET_*` | `LINUX` / `ANDROID` / `IOS` / `MACOS` / `WEB` | Platform — drives toolchain, HAL, input, renderer. **Not a switch you pass**: exactly one is defined by `CMakeLists.txt`'s platform block from the toolchain/generator in use, alongside the matching `RENDERER_*`. Linux and web get `RENDERER_GL`/`RENDERER_GLES` + `__LINUX__` (which here means *POSIX*, not Linux — see `WF_POSIX` in `pigsys/pigsys.hp`); Android gets `RENDERER_GLES`; iOS and macOS get **no** `RENDERER_*` at all, because both render through a Metal path that is not finished — macOS currently uses the true no-op backend (`engine/stubs/renderer_stub.cc`). All five define `SCALAR_TYPE_FLOAT`. |
+| `WF_TARGET_*` | `LINUX` / `ANDROID` / `IOS` / `MACOS` / `WEB` | Platform — drives toolchain, HAL, input, renderer. **Not a switch you pass**: exactly one is defined by `CMakeLists.txt`'s platform block from the toolchain/generator in use, alongside the matching `RENDERER_*`. Linux and web get `RENDERER_GL`/`RENDERER_GLES` + `__LINUX__` (which here means *POSIX*, not Linux — see `WF_POSIX` in `pigsys/pigsys.hp`); Android gets `RENDERER_GLES`; iOS and macOS get **no** `RENDERER_*` at all — iOS renders through the Metal backend (`gfx/metal/`), while macOS currently uses the true no-op backend (`engine/stubs/renderer_stub.cc`). All five define `SCALAR_TYPE_FLOAT`. |
 | `BUILDMODE` | `debug` / `safe-fast` / `release` / `final` / `profile` / `tool` / `kts` | Assertions, cheats, optimizations, debug streaming (see table below) |
 | `SCALAR_TYPE` | `fixed` / `float` / `double` | All math, physics, and vector/matrix operations |
 | `BUILD_STREAMING` | `hd` / `cd` / `off` | Asset streaming strategy |
@@ -15,7 +15,10 @@ code paths rather than just toggling features.
 ## Scripting Engine Switches
 
 A build may compile in any subset of engines (including none). Each engine is gated by
-its own switch; `ScriptRouter` currently dispatches at runtime by leading-byte sigil.
+its own switch. `ScriptRouter` dispatches at runtime by a language id (0 Lua, 1 Fennel, 2 Wren,
+3 Forth, 4 JS, 5 Wasm, 6 PILOT); actor scripts are passed the Forth id, and a script whose first
+line is `R:pilot` is re-routed to PILOT. The sigil and planned-enum columns below describe the
+older design.
 
 > **Planned change:** sigil dispatch will be replaced by a `ScriptLanguage` integer
 > field in the actor's OAD attribute (a dropmenu in the Blender plugin). `ScriptRouter`
@@ -88,9 +91,8 @@ system. Toggle them by editing the file listed.
 
 | Switch | File | Default | What it controls |
 |--------|------|---------|-----------------|
-| `DO_CD_IFF` | `game/game.cc:26` | on | Mounts `cd.iff` as the asset filesystem |
+| `DO_CD_IFF` | `game/game.cc:33` | on | Mounts `cd.iff` as the asset filesystem |
 | `DO_CD_STREAMING` | `hal/diskfile.cc:29` | off (commented out) | CD-speed streaming path in disk file HAL |
-| `DO_HDUMP` | `hal/dfhd.cc:39` | `0` | Hex-dump logging in the HD disk-file driver |
 | `DO_3RD_CHECK` | `physics/physical.cc:40` | on | Extra collision third-pass check in `Physical` |
 
 ## Assertion Macro Note

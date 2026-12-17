@@ -72,11 +72,12 @@ Binary cost figures are `.text` section size, compiled `-O2`, measured from obje
 | Forth (embed) | `WF_FORTH_ENGINE=embed` | ~5 KB VM (MIT; 16-bit cells; embed.c + image.c) | — |
 | Forth (libforth) | `WF_FORTH_ENGINE=libforth` | ~50 KB (MIT; libforth.c; C-global bridge) | — |
 | Forth (pForth) | `WF_FORTH_ENGINE=pforth` | ~120 KB (0-BSD; 12 C files; loads system.fth at init) | — |
-| *Concatenative stack language; scripts compile to a compact bytecode dictionary at load time. WF's zForth build uses `ZF_DICT_SIZE=131072` (128 KB dictionary, raised from 64 KB on 2026‑10‑19) and **4-byte float cells** (`ZF_CELL=float`, `zfconf.h:23`) — so `/` is floating-point division, **not** integer; use `mod` (or its native alias `%`) for integer remainder and round explicitly where you need integers. Dictionary pre-loaded with `INDEXOF_*` constants, the `read-mailbox` / `write-mailbox` / `write-actor-mailbox` host words, and a standard ANS CORE word set — `0= 0< 0> negate abs min max ?dup nip tuck rot -rot 2dup 2drop 2swap +! mod`, plus `if/else/then`, `begin/until`, `do/loop`, the comparisons, and `1+ 1- over` (defined in `engine/stubs/scripting_zforth.cc` `kCoreBootstrap`; see [`docs/level-building.md` § Scripting System](level-building.md#scripting-system) for the full vocabulary). zForth renames a few standard words: `&`=`and`, `|`=`or`, `<0`=`0<`, `%`=`mod` — writing `and`/`or`/`mod`-via-`/` will misbehave. No GC; no heap allocation after init — real-time safe. `WF_FORTH_ENGINE` is a compile-time backend switch; the same Forth source runs unchanged on all backends. embed note: on PC dev, mailbox float values are truncated to 16-bit int; correct on the real fixed-point target. pForth note: loads `system.fth` from `engine/vendor/pforth-*/fth/` at init to build the full ANS word set (IF/ELSE/THEN, DO/LOOP, etc.). Runtime memory column (`—`) pending measured values.* | | | |
+| *Concatenative stack language; scripts compile to a compact bytecode dictionary at load time. WF's zForth build uses `ZF_DICT_SIZE=131072` (128 KB dictionary, raised from 64 KB on 2026‑10‑23) and **4-byte float cells** (`ZF_CELL=float`, `zfconf.h:23`) — so `/` is floating-point division, **not** integer; use `mod` (or its native alias `%`) for integer remainder and round explicitly where you need integers. Dictionary pre-loaded with `INDEXOF_*` constants, the `read-mailbox` / `write-mailbox` / `write-actor-mailbox` host words, and a standard ANS CORE word set — `0= 0< 0> negate abs min max ?dup nip tuck rot -rot 2dup 2drop 2swap +! mod`, plus `if/else/then`, `begin/until`, `do/loop`, the comparisons, and `1+ 1- over` (defined in `engine/stubs/scripting_zforth.cc` `kCoreBootstrap`; see [`docs/level-building.md` § Scripting System](level-building.md#scripting-system) for the full vocabulary). zForth renames a few standard words: `&`=`and`, `|`=`or`, `<0`=`0<`, `%`=`mod` — writing `and`/`or`/`mod`-via-`/` will misbehave. No GC; no heap allocation after init — real-time safe. `WF_FORTH_ENGINE` is a compile-time backend switch; the same Forth source runs unchanged on all backends. embed note: on PC dev, mailbox float values are truncated to 16-bit int; correct on the real fixed-point target. pForth note: loads `system.fth` from `engine/vendor/pforth-*/fth/` at init to build the full ANS word set (IF/ELSE/THEN, DO/LOOP, etc.). Runtime memory column (`—`) pending measured values.* | | | |
 | Wren 0.4.0 | `WF_ENABLE_WREN=1` | ~146 KB | ~100 KB initial; GC trigger default 10 MB (**must be overridden** for 2 MB target — set `WrenConfiguration.initialHeapSize` / `minHeapSize`) |
 | *Class-based OO with single inheritance; built-in Fiber support for multi-tick scripts. Assign `Fiber.new { ... }` to a module-level `var _thread` — the engine stores and resumes it once per tick, same model as Lua coroutines. Helper `Fn` objects called from inside the fiber can call `Fiber.yield()` freely. Mailbox access via foreign class `Env` (`Env.read_mailbox(idx)` / `Env.write_mailbox(idx, val)`); `INDEXOF_*` constants injected as module-level `var` declarations at engine init. GC heap defaults to 10 MB trigger — **must be overridden** before shipping on 2 MB hardware.* | | | |
 
-**All engines are currently enabled in the dev build.** For a shipping
+**The dev build (`task build`) compiles in Lua, zForth and PILOT** (`cmake/wf-game-dev.cmake`);
+[PILOT](pilot-language.md) is a further engine not listed in the table. For a shipping
 binary, compile in only the language(s) your scripts actually use — each
 engine adds 5–978 KB to `.text`. A game scripted entirely in Lua needs
 only `WF_LUA_ENGINE=lua54`; a Forth-scripted game needs only
@@ -130,8 +131,8 @@ position, so the script reads as a linear sequence of authored events rather
 than an inside-out state machine.
 
 Tick-counting is used for timing. WF has a variable tick rate, so tick counts
-are approximations. Once `INDEXOF_GAME_TIME_S` and `INDEXOF_DT` mailboxes are
-available (deferred), replace tick loops with real-time accumulation.
+are approximations. For real-time waits, use the `INDEXOF_TIME` and
+`INDEXOF_DELTA_TIME` mailboxes instead of tick loops.
 
 Wren uses `var _thread = Fiber.new { ... }` to declare a multi-tick fiber.
 JS (QuickJS) uses an immediately-invoked generator function `(function*() { ... })()`.
@@ -210,8 +211,8 @@ Script ends; mailbox persists.
   `if`/state-variable patterns instead.
 - **Forth (zForth)**: no native coroutine. Use `dup N = if ... fi` dispatch
   keyed on an `INDEXOF_PHASE` mailbox; tick counts in a second scratch mailbox.
-  Do not define words inside game scripts — the zForth dictionary is
-  append-only and re-definitions accumulate each tick. `fi` closes conditionals
+  Words defined in a script are compiled once, at load (everything up to the last `;`); only
+  the text after it runs each tick. `fi` closes conditionals
   (`then` also works — both are defined). Engine-level YIELD (snapshot/restore of
   `zf_ctx` across ticks) would enable linear coroutine syntax and is a future feature.
   **Available words** (see `docs/level-building.md` § Scripting System for the full
@@ -244,8 +245,8 @@ Script ends; mailbox persists.
 ## Files
 
 - `engine/stubs/scripting_stub.cc` — `ScriptRouter`, `lua_engine`, Fennel sub-dispatch.
-- `wftools/engine/stubs/scripting_{js,quickjs,jerryscript,wamr,forth,wren}.{hp,cc}` — per-engine plugs.
-- `wftools/engine/stubs/fennel.lua` — vendored Fennel 1.6.1 (minified by `scripts/minify_lua.py`).
+- `engine/stubs/scripting_*.{hp,cc}` — per-engine plugs (JS, WAMR, Forth backends, Wren, PILOT).
+- `engine/stubs/fennel.lua` — vendored Fennel 1.6.1 (minified by `scripts/minify_lua.py`).
 - `engine/vendor/{quickjs-v0.14.0,jerryscript-v3.0.0,wamr-2.2.0,wren-0.4.0,zforth-*,ficl,atlast,embed,libforth,pforth}/` — vendored runtimes.
 - `scripts/patch_snowgoons_*.py` — per-language snowgoons iff patchers.
 - `docs/plans/2026-04-1{3,4}-*.md` — per-engine spike/integration plans.

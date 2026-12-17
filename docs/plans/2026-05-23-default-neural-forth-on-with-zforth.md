@@ -1,7 +1,7 @@
 # Plan: Default WF_NEURAL_FORTH=ON when WF_FORTH_ENGINE=zforth
 
 **Date:** 2026-05-23
-**Status:** PARTIAL — CMake default flipped ON (verified); `engine/build_game.sh` neural-forth integration + `wf_game` symbol check remain.
+**Status:** DONE — CMake default flipped ON (verified); the `engine/build_game.sh` step is moot: that script retired 2026‑11‑14 (`b4e0899a`) and `task build` is the CMake build with neural-forth on (`cmake/wf-game-dev.cmake`). The `wf_game` symbol check was never recorded.
 
 ## Context
 

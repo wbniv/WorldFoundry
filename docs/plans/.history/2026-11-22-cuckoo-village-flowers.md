@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/34c6f5ce0) | Cuckoo Village: size gate re-set to 9 MiB (Will), enforced by a test |
 | [2026-11-27](https://github.com/wbniv/WorldFoundry/commit/d40783ad2) | Cuckoo Village size gate: account the growth and propose 9 MiB (awaiting Will) |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/a377e5243) | Move the flowers' level-of-detail follow-up to its own plan; TODO item |
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/cfd8ed997) | Flowers: the village profiled on cast1 (30 fps both ways) and the generated report |
@@ -15,6 +16,11 @@
 | [2026-11-22](https://github.com/wbniv/WorldFoundry/commit/0cd9d6ddc) | Cuckoo Village window boxes: plan and prototype for trailing petunias and edelweiss |
 
 <!--history-meta v1
+34c6f5ce0	author	Will Norris
+34c6f5ce0	added	1
+34c6f5ce0	deleted	1
+34c6f5ce0	files	1
+34c6f5ce0	body	Will accepted the proposed 9,437,184-byte gate after the size accounting in\nthe flowers plan (step 7). tests/test_cuckoo_village_size.py enforces it; the\nlevel is 8,787,968 bytes today.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPBXQwjNMi8EXwe2or
 d40783ad2	author	Will Norris
 d40783ad2	added	22
 d40783ad2	deleted	0
