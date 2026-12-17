@@ -15,6 +15,7 @@ from __future__ import annotations
 import layout as L
 import numerals as N
 import timeline as tl
+from timeline import tod
 from forth import Cells, bump, common, n, window
 
 LANE_C0 = L.P.bay_y(0.0) - L.LANE_SETBACK          # lane_y(x) = LANE_C0 - LANE_A * x * x
@@ -294,7 +295,7 @@ def script(ix, fields):
         f'  {get("hr")} 3600 * {get("t")} + {put("sod")}',
         f'  ic-time-preview {put("tod")}',
         *[f'  {get("tod")} {mode} = if {seconds} {put("sod")} then'
-          for mode, seconds in ((1, 21600), (2, 43200), (3, 64800), (4, 82800))],
+          for mode, seconds in enumerate(tod.SECONDS) if seconds],
         f'  {get("sod")} 60 / floor {put("mday")}',
         f'  {get("t")} 24 < {put("show")}',
         '  ic-show-words ic-solo-words ic-hands ic-clockwork if '

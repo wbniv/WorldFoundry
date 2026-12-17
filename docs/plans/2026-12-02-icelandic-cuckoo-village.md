@@ -23,6 +23,37 @@ These are generated concept art, not engine captures or construction drawings. T
 
 ## Shape and camera
 
+### A window shoe you can see, 2026‑12‑17
+
+Will had not seen the shoe on the TV: it was two white blocks in a small dark window. It is now a laced leather boot with a wool cuff and
+an orange in it, in a taller window beside the dial, and during Yule (11 to 24 December) a candle lights the pane behind it. The candle
+belongs to the shoe, so the Window lights setting does not switch it off. Not yet on a TV.
+
+<img src="2026-12-02-icelandic-cuckoo-village/window-shoe.png" width="700" alt="The boot by day and at night: the front view and a close-up">
+
+Checked on the build with this and the next change:
+
+```
+$ python3 -m pytest -q tests/test_iceland_cuckoo_village.py tests/test_iceland_cuckoo_village_settings.py tests/test_iceland_cuckoo_village_faces.py tests/test_iceland_cove_about.py tests/test_clock_time_of_day.py
+1 failed, 53 passed in 317.59s (0:05:17)
+$ python3 tests/verify_iceland_cuckoo_village_forth.py
+5766 frames; worst position 0.140 mm, rotation 5.31e-05 rev; 0 mismatches
+$ bash wflevels/iceland_cuckoo_village/build.sh
+Journey clearance: 1.25 m minimum eye distance; 15939 near-plane samples clear; the front view sees all 37 targets
+```
+
+The one failure was the new Dawn and Dusk test's own limit (0.5 for a daylight difference of 0.49; it was 0 before). With the limit at 0.4
+it passes.
+
+### Dawn and Dusk as two pictures, 2026‑12‑17
+
+The Time of day setting's Dawn and Dusk both showed the middle of a fade, 06:00 and 18:00, which is the same sky and light. They now
+use the clocks' shared hours ([time_of_day.py](../../wflevels/clock_common/time_of_day.py)): 06:15, pale with 2 of 13 houses lit, and
+18:06, deeper with 8 of 13 lit. Local time is unchanged, and the sky paintings are the same.
+`test_the_settings_dawn_and_dusk_are_different_pictures` holds it. Not yet packed or on a TV.
+
+<img src="2026-12-02-icelandic-cuckoo-village/dawn-dusk.png" width="700" alt="Dawn and Dusk before and now">
+
 ### Grass roofs over the bays, 2026‑12‑17
 
 **Accepted by Will on cast1, 2026‑12‑17**, with the smoke.

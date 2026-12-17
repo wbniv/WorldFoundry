@@ -82,3 +82,9 @@ def test_bundle_toc_order_is_the_manifest_order(tmp_path, monkeypatch):
         assert data[offset:offset + size] == (LEVELS / f'{clock}-standalone.iff').read_bytes(), clock
     assert read_menu(data) == dict(version=1, levels=len(ids), title=MANIFEST.title, prompt=MANIFEST.prompt,
                                    entries=[(i, e.menu_name) for i, e in enumerate(MANIFEST.entries)])
+
+
+def test_the_clocks_tests_need_none_of_the_main_games_levels():
+    """A checkout without the Mario levels once could not even start this file."""
+    import level_menu_harness
+    assert "PLAIN_BUNDLES" not in vars(level_menu_harness), "read the main game's level list only when a test asks for it"

@@ -17,11 +17,16 @@ Plan: docs/plans/2026-12-02-icelandic-cuckoo-village.md, "The show".
 from __future__ import annotations
 
 import math
+from pathlib import Path
 import random
+import sys
 
 import layout as L
 import numerals as N
 import seasonal
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'clock_common'))
+import time_of_day as tod  # noqa: E402
 
 TAU = math.tau
 SOLO_LEN = 8.0
@@ -255,7 +260,7 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
     w, cells = {}, {}
     t = minute * 60 + second                   # seconds after the hour: the hour show runs while t < 24
     sod = hour * 3600 + t
-    sod = {1: 21600, 2: 43200, 3: 64800, 4: 82800}.get(time_of_day, sod)
+    sod = tod.SECONDS[time_of_day] or sod      # the setting's hours are the clocks' shared ones
 
     # the dial
     w['minute_hand', 'b'] = (minute + second / 60) / 60

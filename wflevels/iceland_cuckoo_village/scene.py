@@ -217,6 +217,31 @@ def bay_lights(glow):
                         zz + h / 4 - 0.02, 'glow', b['c'], (b['x'], b['y'], 0.0))
 
 
+YULE_WINDOW = (-4.42, -2.88, 4.55, 6.15)                      # x, x, z, z: as tall as the dial beside it allows
+
+
+def yule_shoe(m, y0):
+    """The shoe an Icelandic child leaves on the sill from 11 December: a laced leather boot with a wool cuff and an orange in it,
+    dark against a candle-lit pane so that it reads from across the room."""
+    wx0, wx1, wz0, wz1 = YULE_WINDOW
+    box(m, wx0 + 0.04, y0 - 0.15, wz0 + 0.04, wx1 - 0.04, y0 - 0.13, wz1 - 0.04, 'glow')
+    x, z, front, back = wx0 + 0.1, wz0, y0 - 0.56, y0 - 0.20     # the heel's corner; the boot's near and far side
+
+    def part(points, color, grow=0.0):
+        m.prism_xz([(x + u, z + v) for u, v in points], front - grow, back + grow, color)
+    part([(0.04, 0.0), (0.42, 0.0), (0.42, 0.12), (0.04, 0.12)], 'black', 0.02)                           # the heel
+    part([(0.02, 0.10), (0.42, 0.10), (0.80, 0.02), (1.34, 0.02), (1.42, 0.14), (0.02, 0.17)], 'black', 0.02)   # the sole
+    part([(0.05, 0.16), (0.74, 0.15), (0.74, 0.66), (0.70, 0.98), (0.02, 0.98)], 'peat')                  # the heel and shaft
+    part([(0.74, 0.15), (1.12, 0.14), (1.12, 0.44), (0.74, 0.66)], 'peat')                                # the instep
+    part([(1.08, 0.14), (1.38, 0.14), (1.42, 0.24), (1.33, 0.37), (1.08, 0.46)], 'rust', 0.015)           # the toe cap
+    part([(-0.04, 0.94), (0.76, 0.94), (0.78, 1.16), (-0.06, 1.16)], 'cream', 0.05)                       # the wool cuff
+    for u, v in ((0.60, 0.80), (0.64, 0.64), (0.80, 0.54), (0.94, 0.46)):                                 # the laces
+        bar(m, (x + u - 0.13, front - 0.02, z + v - 0.10), (x + u + 0.06, front - 0.02, z + v), 0.045, 'cream')
+    m.prism_xz([(x + 0.36 + 0.24 * math.cos(TAU * k / 10), z + 1.24 + 0.24 * math.sin(TAU * k / 10)) for k in range(10)],
+               front + 0.04, back - 0.04, 'orange')
+    box(m, x + 0.33, front + 0.10, z + 1.45, x + 0.50, back - 0.10, z + 1.52, 'pine')                     # its leaf
+
+
 def gable(s):
     g = s.mesh('Gable')
     cl = L.CLOCK
@@ -227,16 +252,12 @@ def gable(s):
     box(g, -0.2, y0 - 0.3, L.GABLE_APEX + 0.1, 0.2, y1 + 0.3, L.GABLE_APEX + 0.45, 'turf')
     for x in (x0 + 0.15, x1 - 0.45):                         # corner boards
         box(g, x, y0 - 0.06, 0.0, x + 0.3, y0 + 0.02, cl['h'], 'timber')
-    # A small window and sill remain year-round; the shoe is added only during Yule.
-    box(g, -4.5, y0 - 0.10, 4.4, -2.6, y0 - 0.02, 5.8, 'timber')
-    box(g, -4.4, y0 - 0.13, 4.5, -2.7, y0 - 0.11, 5.7, 'window')
-    box(g, -4.6, y0 - 0.32, 4.32, -2.5, y0 - 0.04, 4.42, 'wood')
-    shoe = s.mesh('YuleShoe', visibility=L.YULE_SHOE_CELL)
-    # Exaggerated to read from the normal TV view, while staying inside the window frame.
-    box(shoe, -4.32, y0 - 0.30, 4.42, -2.83, y0 - 0.12, 4.83, 'white')
-    box(shoe, -4.32, y0 - 0.30, 4.83, -3.48, y0 - 0.12, 5.45, 'white')
-    box(shoe, -4.32, y0 - 0.31, 4.40, -2.83, y0 - 0.11, 4.47, 'dark')
-    box(shoe, -4.27, y0 - 0.32, 5.25, -3.53, y0 - 0.31, 5.36, 'rust')
+    # A window and its sill remain year-round; during Yule a candle lights it and the shoe stands on the sill.
+    wx0, wx1, wz0, wz1 = YULE_WINDOW
+    box(g, wx0 - 0.1, y0 - 0.10, wz0 - 0.1, wx1 + 0.1, y0 - 0.02, wz1 + 0.1, 'timber')
+    box(g, wx0, y0 - 0.13, wz0, wx1, y0 - 0.11, wz1, 'window')
+    box(g, wx0 - 0.15, y0 - 0.62, wz0 - 0.12, wx1 + 0.25, y0 - 0.04, wz0, 'wood')
+    yule_shoe(s.mesh('YuleShoe', visibility=L.YULE_SHOE_CELL), y0)
     # the puffin's burrow: a dark recess behind the hatch, and the grassy shelf it stands on
     h = L.HATCH
     g.quad_y(h['x'] - h['w'] / 2 - 0.05, h['z'] - h['h'] / 2 - 0.02, h['x'] + h['w'] / 2 + 0.05, h['z'] + h['h'] / 2 + 0.05,

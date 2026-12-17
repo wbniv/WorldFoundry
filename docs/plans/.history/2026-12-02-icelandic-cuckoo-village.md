@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/49ce887dc) | Yule Lads' Cove: Will accepts the grass roofs and the smoke on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/7fa275a37) | Yule Lads' Cove: Journey runs at 39 to 40 fps on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/1dc28d3ae) | Yule Lads' Cove: a grass roof over each lad's bay, the village raised behind |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/dfc3ff772) | Yule Lads' Cove: no smoke puff stands still on a chimney |
@@ -30,6 +31,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+49ce887dc	author	Will Norris
+49ce887dc	added	3
+49ce887dc	deleted	1
+49ce887dc	files	1
+49ce887dc	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 7fa275a37	author	Will Norris
 7fa275a37	added	14
 7fa275a37	deleted	0

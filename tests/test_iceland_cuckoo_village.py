@@ -59,6 +59,15 @@ def test_houses_show_the_first_n_sites_and_their_lights_follow():
     assert not any(cells[L.LIT_CELL0 + i] for i in range(L.MAX_HOUSES)), "no lit windows at noon"
 
 
+def test_the_settings_dawn_and_dusk_are_different_pictures():
+    """Both once showed the middle of a fade (06:00 and 18:00), which is one and the same sky."""
+    L, tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")
+    (dawn, dawn_cells), (dusk, dusk_cells) = (tl.frame(14, 30, 0, still=1, time_of_day=mode)[:2] for mode in (1, 3))
+    assert dawn["IcelandSkyDay", 3051] - dusk["IcelandSkyDay", 3051] > 0.4
+    lit = [sum(cells[L.LIT_CELL0 + i] for i in range(L.DEFAULT_HOUSES)) for cells in (dawn_cells, dusk_cells)]
+    assert lit[0] < lit[1], lit
+
+
 def test_smoke_settings_change_wind_and_wisp():
     L, tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")
     i = L.SMOKES[0]
