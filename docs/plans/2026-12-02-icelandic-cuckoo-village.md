@@ -41,7 +41,7 @@ $ capture.py, new build: 12:01:20 12:01:40 12:01:55 12:02:10; 12:01:20 --still; 
 engine vs timeline.py: 0.0 mm worst over camera, 13 lads, 13 props, puffin, houses, dial rings (runes), seasonal shoe   (all six)
 ```
 
-PASS on the desktop, with 13 and with 24 houses. The wider course passes the same tests and pictures (12:02:05 to 12:02:30 with 24 houses). The first course, `clocks-a0835a900.apk` (sha256 `e625589a354a45c6…`) was installed on the Pixel (J‑af7f8b55ea35) and cast1 (J‑b58e6b3568a3) on 2026‑12‑17; Will’s look is open.
+PASS on the desktop, with 13 and with 24 houses. The wider course passes the same tests and pictures (12:02:05 to 12:02:30 with 24 houses). The first course, `clocks-a0835a900.apk` (sha256 `e625589a354a45c6…`) was installed on the Pixel (J‑af7f8b55ea35) and cast1 (J‑b58e6b3568a3) on 2026‑12‑17, and replaced there the same night by the wider one, `clocks-3b5e799f2.apk` (sha256 `c91808912700169a…`; cast1 J‑1a00f768e5db, Pixel J‑cf7fbddae34c). Will on the first: "it goes around for default"; the look with all 24 houses is open.
 
 ### A window shoe you can see, 2026‑12‑17
 

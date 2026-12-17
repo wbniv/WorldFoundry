@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/3b5e799f2) | Yule Lads' Cove: the river swings wide of the church too |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/903ed112c) | Yule Lads' Cove: the new river is on the Pixel and cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/a0835a900) | Yule Lads' Cove: the river runs round the houses, not through them |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/444e95759) | Yule Lads' Cove plan and TODO: what the Pixel showed, Dawn still to see |
@@ -37,6 +38,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+3b5e799f2	author	Will Norris
+3b5e799f2	added	3
+3b5e799f2	deleted	2
+3b5e799f2	files	1
+3b5e799f2	body	With all 24 houses shown, the first new course passed so close behind the\nchurch that the river seemed to run into it from the Journey camera.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 903ed112c	author	Will Norris
 903ed112c	added	1
 903ed112c	deleted	1
