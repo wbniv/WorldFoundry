@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/78620685d) | Advent: Will accepts the new roof tops and the corrected houses |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/593db14e9) | Advent roof tops: installed on cast1 at 37 fps; days 1 and 2 accepted |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/e02d57e1c) | Advent roofs: painted tops for days 5, 9, 14 and 23 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f2fa0c289) | Advent plans: verified on the desktop engine and on cast1 |
@@ -44,6 +45,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+78620685d	author	Will Norris
+78620685d	added	2
+78620685d	deleted	0
+78620685d	files	1
+78620685d	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 593db14e9	author	Will Norris
 593db14e9	added	11
 593db14e9	deleted	0

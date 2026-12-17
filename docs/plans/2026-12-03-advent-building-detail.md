@@ -202,7 +202,9 @@ Three faults found on the way, each with a test in [test_advent_rooftops.py](../
    summary.json: frames 6716, fps 37.2, duration_seconds 178; seconds 2 to 44, before the first key: 37.4 fps
    ```
 
-   **PASS** for the install and the 30 fps floor, one launch. **No pictures of the four roofs from cast1:** Will was testing with the remote while the tour pressed its keys, so it photographed other houses; a second tour was cancelled when cast1 went offline.
+   **PASS:** installed, and over the 30 fps floor in two launches (37.2 and 36.6 fps over three minutes of touring). Will was using the remote during both tours, so neither kept to its route, but the second shows all four roofs on the TV: days 5, 14 and 23 on the left, day 9 on the right. cast1’s debugging connection was lost after that tour, cause not known.
+
+   [![The roofs on cast1](2026-12-03-advent-building-detail/roof-tops-cast1.png)](2026-12-03-advent-building-detail/roof-tops-cast1.png)
 
 Will looked at days 1 and 2 on the TV (the slates and the eaves of `76c1a3da4`): "1 and 2 look fine".
 
