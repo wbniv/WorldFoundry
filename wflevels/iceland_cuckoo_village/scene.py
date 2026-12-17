@@ -87,6 +87,24 @@ def bar(m, p, q, w, color):
         m.face([corners[i], corners[j], top[j], top[i]], color)
 
 
+def surface_z(m, x, y):
+    """The height of mesh m's highest face over (x, y): the land as it is drawn, not the curve it was sampled from."""
+    best = None
+    for face in m.faces:
+        v = [m.vertices[i] for i in face]
+        for a, b, c in ((v[0], v[k], v[k + 1]) for k in range(1, len(v) - 1)):
+            d = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+            if abs(d) < 1e-9:
+                continue
+            p = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y - a[1])) / d
+            q = ((b[0] - a[0]) * (y - a[1]) - (x - a[0]) * (b[1] - a[1])) / d
+            if p >= -1e-6 and q >= -1e-6 and p + q <= 1 + 1e-6:
+                z = a[2] + p * (b[2] - a[2]) + q * (c[2] - a[2])
+                best = z if best is None else max(best, z)
+    assert best is not None, f'no ground at {x:.2f}, {y:.2f}'
+    return best
+
+
 # ---- the land -------------------------------------------------------------------------------------------------------------
 def ground(s):
     g = s.mesh('Ground')
@@ -134,18 +152,12 @@ def ground(s):
     fx, fy, fw = L.FALL['x'], L.RIDGE_Y - 0.04, L.FALL['w']
     f.face([(fx - fw / 2, fy, L.ground_z(fx, fy) + 0.02), (fx + fw / 2, fy, L.ground_z(fx, fy) + 0.02),
             (fx + fw / 2, fy, L.RIDGE_H + 0.02), (fx - fw / 2, fy, L.RIDGE_H + 0.02)], 'foam')
+    px0, py0, px1, py1 = L.POOL
     pz = L.ground_z(fx, fy - 1.0) + 0.05                       # the plunge pool's foam
-    f.face([(fx - 1.4, fy - 1.9, pz), (fx + 1.4, fy - 1.9, pz), (fx + 1.4, fy - 0.1, pz), (fx - 1.4, fy - 0.1, pz)], 'foam')
-    course = []                                                # short steps, so the stream follows the hillside down
-    for (ax, ay), (bx, by) in zip(L.STREAM, L.STREAM[1:]):
-        steps = math.ceil(math.hypot(bx - ax, by - ay) / 0.5)
-        course += [(ax + (bx - ax) * i / steps, ay + (by - ay) * i / steps) for i in range(steps)]
-    course.append(L.STREAM[-1])
-    for (ax, ay), (bx, by) in zip(course, course[1:]):
-        d = math.hypot(bx - ax, by - ay)
-        ox, oy = -(by - ay) / d * 0.45, (bx - ax) / d * 0.45
-        za, zb = L.ground_z(ax, ay) + 0.09, L.ground_z(bx, by) + 0.09
-        f.face([(ax - ox, ay - oy, za), (bx - ox, by - oy, zb), (bx + ox, by + oy, zb), (ax + ox, ay + oy, za)], 'stream')
+    f.face([(px0, py0, pz), (px1, py0, pz), (px1, py1, pz), (px0, py1, pz)], 'foam')
+    edges = [[(x, y, surface_z(g, x, y) + 0.13) for x, y in pair] for pair in L.stream_banks()]
+    for (al, ar), (bl, br) in zip(edges, edges[1:]):            # short steps, so the stream lies on the hillside as drawn
+        f.face([al, bl, br, ar], 'stream')
     # the sea (moves: it swells) and the puffin rock on the beach at the headland's tip
     sea = s.mesh('Sea', (0.0, 0.0, L.SEA_Z))
     sea.face([(L.ROOM[0] + 1, L.ROOM[1] + 1, 0), (L.ROOM[3] - 1, L.ROOM[1] + 1, 0), (L.ROOM[3] - 1, L.BEACH[1] + 0.6, 0),

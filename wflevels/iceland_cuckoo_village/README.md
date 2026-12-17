@@ -132,7 +132,8 @@ first engine capture, and the HOWTO's layout checks still pass on the level's ho
    at 720p. `timeline.py`'s self-test checks that every
    lad, prop and gate stays inside the picture's width. The alternative was to shorten the arc.
 2. **Gates**: low wicket gates (0.75 m), so the lads stay visible in their bays between shows (HOWTO C3).
-3. **Stream**: it ran down x = 18.6 to 19.6, across bay 13's doorstep and mark; it now runs east of the bank's end.
+3. **Stream**: it ran down x = 18.6 to 19.6, across bay 13's doorstep and mark; it now runs east of the bank's end, and since 2026‑12‑17
+   outside the whole village, east of the church and house 8. `site_obstructions()` checks it against every house site.
 4. **Puffin ledge**: (−19, −4) sat on mark 1; the mechanical puffins' rock now stands on the beach at (−21, −10.2).
 5. **House sites 19, 20 and 23** (fish sheds): on the front view's sightlines to marks 1, 2, 12 and 13 once Houses
    passed 18; moved seaward onto the beach, below those sightlines.

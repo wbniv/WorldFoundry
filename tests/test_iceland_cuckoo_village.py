@@ -31,6 +31,36 @@ def test_house_sites_and_front_doors_are_clear():
     assert L.site_obstructions() == []
 
 
+def test_the_stream_runs_past_every_house_and_the_bank():
+    """Will, 2026-12-17: "river runs thru houses". The houses had moved and nothing checked the water against them."""
+    L = level_modules.load("iceland_cuckoo_village", "layout")
+    assert not [p for p in L.site_obstructions() if "stream" in p]
+    good = L.STREAM
+    L.STREAM = [(20.2, 18.8), (19.6, 9.0), (20.0, 5.5), (21.8, 2.0), (22.2, -2.0), (21.9, -6.0), (21.2, -9.0)]
+    try:
+        found = L.site_obstructions()
+    finally:
+        L.STREAM = good
+    assert "the stream runs through house 8" in found and "the stream runs through house 13" in found
+
+
+def test_the_stream_lies_on_the_drawn_ground():
+    S = level_modules.load("iceland_cuckoo_village", "layout", "scene")[1]
+    s = S.Scene()
+    S.ground(s)
+    land, water = s.models["Ground"][0], s.models["Water"][0]
+    heights = []
+    for face in water.faces[2:]:                                  # after the waterfall and its pool: the stream's steps
+        a, b, c, d = (water.vertices[i] for i in face)
+        for u in (0.0, 0.25, 0.5, 0.75, 1.0):
+            for v in (0.0, 0.25, 0.5, 0.75, 1.0):
+                x, y, z = ((1 - v) * ((1 - u) * a[i] + u * b[i]) + v * ((1 - u) * d[i] + u * c[i]) for i in range(3))
+                heights.append(z - S.surface_z(land, x, y))
+    assert len(heights) > 1000
+    assert min(heights) > 0.02, "the land shows through the water"
+    assert max(heights) < 0.25, "the water hangs in the air"
+
+
 def test_the_reference_model_checks_itself():
     tl = level_modules.load("iceland_cuckoo_village", "layout", "timeline")[1]
     tl.selftest()

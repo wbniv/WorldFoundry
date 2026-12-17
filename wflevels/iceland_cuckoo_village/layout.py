@@ -165,9 +165,41 @@ BOAT = P.BOAT
 VILLAGE_SETBACK = 2.0  # move the houses and back cliff away from the clock and procession
 RIDGE_Y, RIDGE_H = P.RIDGE_Y + VILLAGE_SETBACK + 1.5, P.RIDGE_H + HILL
 FALL = {**P.FALL, 'y': P.FALL['y'] + VILLAGE_SETBACK}
-# GREY-BOX: the plan's stream ran down x = 18.6 to 19.6 across bay 13's doorstep and mark (19.2, -4.07); it now runs
-# east of the bank's end, clear of bay 13 and its walk.
-STREAM = [(20.2, 16.8 + VILLAGE_SETBACK), (19.6, 9.0), (20.0, 5.5), (21.8, 2.0), (22.2, -2.0), (21.9, -6.0), (21.2, -9.0)]
+# The stream runs from the plunge pool round the outside of the village, east of the church (site 22) and house 8, past the
+# end of the bank to the cove. The plan's course crossed bay 13's doorstep, and the next one ran through house 13 and the
+# corner of house 8 once the houses had moved (Will, 2026-12-17); site_obstructions() now checks the water too.
+STREAM = [(20.9, 18.9), (23.3, 18.0), (25.3, 16.2), (26.0, 13.0), (25.7, 9.5), (24.9, 6.0), (23.6, 2.0), (22.6, -2.0),
+          (21.9, -6.0), (21.2, -9.0)]
+STREAM_W = 0.9
+STREAM_GAP = 0.3               # the least dry ground between the water and a house's roof edge or the bank
+POOL = (FALL['x'] - 1.4, RIDGE_Y - 1.94, FALL['x'] + 1.4, RIDGE_Y - 0.14)      # the plunge pool: x0, y0, x1, y1
+
+
+def stream_course(step=0.25):
+    """The stream's centre line in short steps: a Catmull-Rom curve through STREAM, so it bends without corners."""
+    q = [STREAM[0]] + STREAM + [STREAM[-1]]
+    course = []
+    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
+        n = math.ceil(math.dist(b, c) / step)
+        for k in range(n):
+            u = k / n
+            course.append(tuple(0.5 * (2 * b[i] + (c[i] - a[i]) * u + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * u * u
+                                       + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * u ** 3) for i in (0, 1)))
+    return course + [STREAM[-1]]
+
+
+def stream_banks(half=STREAM_W / 2):
+    """The stream's (left, right) edge points, one pair for each point of its course, shared by neighbouring steps."""
+    course = stream_course()
+    pairs = []
+    for i, (x, y) in enumerate(course):
+        (ax, ay), (bx, by) = course[max(0, i - 1)], course[min(len(course) - 1, i + 1)]
+        d = math.hypot(bx - ax, by - ay)
+        ox, oy = -(by - ay) / d * half, (bx - ax) / d * half
+        pairs.append(((x - ox, y - oy), (x + ox, y + oy)))
+    return pairs
+
+
 # GREY-BOX: the plan's puffin ledge (-19, -4) sat on mark 1; the mechanical puffins' rock now stands on the beach at
 # the headland's tip, out of every walk.
 LEDGE = (-21.0, -10.2)
@@ -270,7 +302,15 @@ def site_obstructions():
                       2.4 if i == N-1 else 1.75, BANK_D)
             for i, b in enumerate(BAYS)]
     problems = []
+    # The stream, with STREAM_GAP of dry ground on each side, and the plunge pool.
+    edges = stream_banks(STREAM_W / 2 + STREAM_GAP)
+    water = [[a[0], b[0], b[1], a[1]] for a, b in zip(edges, edges[1:])]
+    water.append([(POOL[0], POOL[1]), (POOL[2], POOL[1]), (POOL[2], POOL[3]), (POOL[0], POOL[3])])
+    if any(intersects(w, bay) for w in water for bay in bank):
+        problems.append('the stream runs into the bay bank')
     for i, h in enumerate(HOUSES):
+        if any(intersects(w, footprints[i]) for w in water):
+            problems.append(f'the stream runs through house {i+1}')
         if h[6] in ('farm', 'hut', 'church') and h[1] > 4:
             # Leave room for the basalt columns and roof overhang in front of
             # the solid cliff, not just the wall at RIDGE_Y.
