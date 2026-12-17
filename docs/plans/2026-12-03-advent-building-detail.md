@@ -15,7 +15,7 @@
 | 2 Window relief | Frame, reveal and sill on the 21 buildings that are not round | Nothing |
 | 3 Landmarks | Day 10 awning, day 14 curved roofs and skirts, day 7 hood, dormers and beams; Will approved days 3, 7, 10, 14 and 24 on 2026‑12‑04 | Nothing |
 | 4 Frames not square | The yaw (at most 0.8°) and the plinth; **since 2026‑12‑16 also the bevels, the batter and the ridge sag** (`fronts.Soft`), always on | Nothing. The bevel and the batter had been left out on purpose, because the painting is flat over the full width and would have floated at a bevelled corner; it is now folded round the corner |
-| 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the Pixel and the tablet |
+| 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the tablet (the Pixel passed) |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
 **Triangles:** 37 974 of 38 000 in the app level (`actor-map.json`) since the [painted roof tops](#painted-roof-tops-days-5-9-14-and-23-20261217), so **26 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 079 of them (27 295 on 2026‑12‑16, 27 085 before this work); the rest stay in memory, so the cap counts them either way.
@@ -299,7 +299,7 @@ Will looked at days 1 and 2 on the TV (the slates and the eaves of `76c1a3da4`):
 **Not verified:**
 
 - The frame rate in a door’s close‑up, and the Dream on a device. The Dream level has the same sources and triangles.
-- The Pixel and the tablet.
+- The tablet. (The Pixel passed later, 2026‑12‑17: [step 5](#verification).)
 - Will has not seen this build yet.
 
 ## History
@@ -646,12 +646,20 @@ Run on 2026‑12‑16 at commit `4f2fcf4ca`, in the containers and on cast1.
 
 5. The Pixel and the tablet launch the release build once they are lent.
 
-    **NOT RUN.** Left for later, as agreed for this pass.
+    ```
+    J-40dbcd74458c install: installed_sha256 811d875c482e58ef… (advent-roof-tops.apk), status verified
+    J-8eb9ea6a31b3 touch session, Pixel 8 Pro, Android 17, 2244 x 1008: completed
+    frame rate counter in six pictures: 123.9  122.7  143.7  98.4  118.7  87.9
+    ```
+
+    **PASS on the Pixel, 2026‑12‑17; NOT RUN on the tablet** (unreachable). The whole village is drawn, the Settings button opens the form, its first page fits the screen, and Cancel returns to the village. The install job itself ended as `install-foreground-changed`: another app came to the front after the file was verified. Not shown: that a swipe turns the view, because the camera was moving by itself. A tap on a house did nothing visible.
+
+    <img src="2026-12-03-advent-building-detail/pixel-first-launch.png" width="700">
 
 
 ### Checklist
 
-- [x] **Steps recorded.** Steps 1 to 4 above, with raw output. Step 5 was not run.
+- [x] **Steps recorded.** Steps 1 to 4 above, with raw output. Step 5 was run on the Pixel 2026‑12‑17, not on the tablet.
 - [x] **Tests.** `test_advent_sides.py` and `test_advent_soft_bodies.py` are new, `test_advent_fronts.py` is updated. All 22 Advent test files pass in the container: 427 tests. `verify_advent_24_buildings_forth.py`: 35 928 frames, 0 mismatches.
 - [x] **Regression guard.** The pale beam on day 8's left corner: `test_every_painted_face_is_turned_to_the_viewer` failed on days 6, 8, 9 and 14 before the fix and passes after.
 - [x] **Baseline failures.** None in the Advent tests. Seen before and after this work: a thin dark curved line in the sky at the left end of the orbit. Not part of this plan.
@@ -667,7 +675,7 @@ Run on 2026‑12‑16 at commit `4f2fcf4ca`, in the containers and on cast1.
 **Not verified:**
 
 - The frame rate of the previous build beside the new one (step 4).
-- The Pixel and the tablet (step 5).
+- The tablet (step 5). On the Pixel: steering the view by touch.
 - The Dream on a device. The Dream level is built from the same sources, with the same 37 774 triangles, and passes the desktop capture set.
 - Frame rate during a door's close‑up or with the stars on. The default view was measured: Dusk, snow, moving camera.
 - Will has not seen any of this yet.
