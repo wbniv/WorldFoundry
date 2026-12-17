@@ -23,7 +23,7 @@ CARDS = {
     "mirror_haze": ("Mirror and Haze", "1.1.0", "docs/plans/2026-11-24-mirror-haze/concept-mockup.png"),
     "globe_sun_ring": ("Globe in a 24-hour Sun Ring", "1.1.0", "docs/plans/2026-11-23-globe-sun-ring/concept-mockup.png"),
     "lava_lamp": ("Lava lamp", "1.1.0", "docs/plans/2026-11-24-lava-lamp-digits/concept-mockup.png"),
-    "lantern_bridge": ("Lantern Bridge", "1.1.0", "wflevels/lantern_bridge/lantern-panorama-source.png"),
+    "lantern_bridge": ("Lantern Bridge", "1.1.0", "docs/plans/2026-12-17-aquarium-title-concept-art/art/lantern_bridge.png"),
 }
 
 
