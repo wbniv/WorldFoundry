@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bb42d412a) | Yule Lads' Cove: a window shoe you can see, and Dawn unlike Dusk |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/49ce887dc) | Yule Lads' Cove: Will accepts the grass roofs and the smoke on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/7fa275a37) | Yule Lads' Cove: Journey runs at 39 to 40 fps on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/1dc28d3ae) | Yule Lads' Cove: a grass roof over each lad's bay, the village raised behind |
@@ -31,6 +32,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+bb42d412a	author	Will Norris
+bb42d412a	added	31
+bb42d412a	deleted	0
+bb42d412a	files	1
+bb42d412a	body	Will had not seen the shoe: it is now a laced boot with an orange in it, in a\ntaller, candle-lit window. The Time of day setting's Dawn and Dusk use the\nclocks' shared hours (06:15 and 18:06); both were the middle of a fade before.\nThe Clocks tests no longer read the main game's level list (Will: "smb should\nhave nothing to do with clock bundle"). Will accepts the Dutch village's roofs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 49ce887dc	author	Will Norris
 49ce887dc	added	3
 49ce887dc	deleted	1

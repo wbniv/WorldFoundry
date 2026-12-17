@@ -27,7 +27,7 @@ These are generated concept art, not engine captures or construction drawings. T
 
 Will had not seen the shoe on the TV: it was two white blocks in a small dark window. It is now a laced leather boot with a wool cuff and
 an orange in it, in a taller window beside the dial, and during Yule (11 to 24 December) a candle lights the pane behind it. The candle
-belongs to the shoe, so the Window lights setting does not switch it off. Not yet on a TV.
+belongs to the shoe, so the Window lights setting does not switch it off. On cast1 since 2026‑12‑17; Will has not judged it yet.
 
 <img src="2026-12-02-icelandic-cuckoo-village/window-shoe.png" width="700" alt="The boot by day and at night: the front view and a close-up">
 
@@ -50,7 +50,7 @@ it passes.
 The Time of day setting's Dawn and Dusk both showed the middle of a fade, 06:00 and 18:00, which is the same sky and light. They now
 use the clocks' shared hours ([time_of_day.py](../../wflevels/clock_common/time_of_day.py)): 06:15, pale with 2 of 13 houses lit, and
 18:06, deeper with 8 of 13 lit. Local time is unchanged, and the sky paintings are the same.
-`test_the_settings_dawn_and_dusk_are_different_pictures` holds it. Not yet packed or on a TV.
+`test_the_settings_dawn_and_dusk_are_different_pictures` holds it. On cast1 since 2026‑12‑17.
 
 <img src="2026-12-02-icelandic-cuckoo-village/dawn-dusk.png" width="700" alt="Dawn and Dusk before and now">
 
