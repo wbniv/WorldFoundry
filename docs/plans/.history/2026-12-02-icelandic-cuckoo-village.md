@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/7fa275a37) | Yule Lads' Cove: Journey runs at 39 to 40 fps on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/1dc28d3ae) | Yule Lads' Cove: a grass roof over each lad's bay, the village raised behind |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/dfc3ff772) | Yule Lads' Cove: no smoke puff stands still on a chimney |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/c35f9720a) | Docs: bring Yule Lads' Cove's status, settings, frame rate and numerals up to date |
@@ -29,6 +30,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+7fa275a37	author	Will Norris
+7fa275a37	added	14
+7fa275a37	deleted	0
+7fa275a37	files	1
+7fa275a37	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 1dc28d3ae	author	Will Norris
 1dc28d3ae	added	10
 1dc28d3ae	deleted	0

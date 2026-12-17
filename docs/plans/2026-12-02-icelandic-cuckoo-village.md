@@ -25,6 +25,8 @@ These are generated concept art, not engine captures or construction drawings. T
 
 ### Grass roofs over the bays, 2026‑12‑17
 
+**Accepted by Will on cast1, 2026‑12‑17**, with the smoke.
+
 Will: "compare the concept art vs. the level. note how the lads' coves are missing their little grass roofs. after you add them, you'll
 have to raise the buildings behind them agan". Twelve bays now have a small gable: turf roof, wooden edge boards and a window that lights
 with the lamps. Bay 7 has none; in the art it is the doorway under the clock. Bays 6 and 8 are lower, so the puffin and the window shoe
@@ -296,7 +298,7 @@ The default draws 660 fewer triangles than before by day, and 482 fewer by night
 
 ## Chimneys and smoke (2026‑12‑11)
 
-**Stuck puffs, fixed 2026‑12‑17.** Will: "there's always a smoke puff stuck on many(all?) houses in lads cove". Every chimney had a
+**Stuck puffs, fixed 2026‑12‑17, accepted by Will on cast1 the same day.** Will: "there's always a smoke puff stuck on many(all?) houses in lads cove". Every chimney had a
 fixed wisp (`SmokeBase`) beside its moving one. Now each has two moving wisps half a cycle apart (`layout.WISPS`), the same number of
 actors, and the smoke starts at the cap: the bottom 17 % of its picture is empty, so it used to start in mid-air.
 
