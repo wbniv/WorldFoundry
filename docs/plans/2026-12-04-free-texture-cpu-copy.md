@@ -1,6 +1,6 @@
 # Engine: free each texture page's CPU copy after upload
 
-**Status: implemented on `perm-vram` (commit `e3ad88eb4`, local, not pushed), 2026‑12‑04; verification steps 1 and 2 PASS 2026‑12‑05, step 3 not run; the diff is past the ~100-line stop and waits for Will (see [Simulated PR](#simulated-pr)).** It was reviewed as a plan first. It is a follow-up to [one-room levels use the perm page](2026-12-04-single-room-levels-use-perm-vram.md). That plan's work is on the local branch `perm-vram`, in the worktree `.worktrees/perm-vram`, not yet pushed, with its Simulated PR waiting for Will's review. This change is a separate commit on top, so that review stays as it is.
+**Status (2026‑12‑17): `e3ad88eb4` was merged into `2026-new-level` with the perm-page work (`55c6b179e`, 2026‑12‑05); step 3 is not recorded as run.** Earlier: verification steps 1 and 2 PASS 2026‑12‑05; the diff was past the ~100-line stop and waited for Will (see [Simulated PR](#simulated-pr)).** It was reviewed as a plan first. It is a follow-up to [one-room levels use the perm page](2026-12-04-single-room-levels-use-perm-vram.md). That plan's work is on the local branch `perm-vram`, in the worktree `.worktrees/perm-vram`, not yet pushed, with its Simulated PR waiting for Will's review. This change is a separate commit on top, so that review stays as it is.
 
 Will, 2026‑12‑04: "any reason not to free after upload?" and "so you recommend we do?" Answer: yes, with the stricter cast1 budget.
 

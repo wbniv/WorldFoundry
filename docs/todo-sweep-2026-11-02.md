@@ -11,11 +11,11 @@ Will asked for a staleness sweep of the Open items (2026‑11‑02: "staleness s
 
 Retired item, verbatim:
 
-> - [T5] **Chromecast/Google TV Phase 2** — on-device verification on physical hardware + CI (banner image already shipped). [plan](docs/plans/2026-04-23-chromecast-googletv-port.md)
+> - [T5] **Chromecast/Google TV Phase 2** — on-device verification on physical hardware + CI (banner image already shipped). [plan](plans/2026-04-23-chromecast-googletv-port.md)
 
 Reworded item, before:
 
-> - [T3] **Condo wall shading is flat — walls/corners/ceiling seams unreadable.** Floor darkening (shipped) only separates floor from wall; wall-to-wall corners and the wall/ceiling line are still one flat colour because the scene uses only 1 of the engine's 3 directional light slots and the engine has no shadows/AO. Add a 2nd fill directional light + generalize `darken_floors()` into a seam-shade pass + small ambient trim, all in `blender_create_condo.py`. [plan](docs/plans/2026-09-20-condo-wall-shading-definition.md)
+> - [T3] **Condo wall shading is flat — walls/corners/ceiling seams unreadable.** Floor darkening (shipped) only separates floor from wall; wall-to-wall corners and the wall/ceiling line are still one flat colour because the scene uses only 1 of the engine's 3 directional light slots and the engine has no shadows/AO. Add a 2nd fill directional light + generalize `darken_floors()` into a seam-shade pass + small ambient trim, all in `blender_create_condo.py`. [plan](plans/2026-09-20-condo-wall-shading-definition.md)
 
 ## Checked and still valid
 

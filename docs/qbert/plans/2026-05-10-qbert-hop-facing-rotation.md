@@ -2,12 +2,12 @@
 plan: qbert-hop-facing-rotation
 date: 2026-05-10
 status: Done 2026-05-11
-scope: ~30 LOC of zForth in [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py)
+scope: ~30 LOC of zForth in [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py)
 ---
 
 # Q✱bert hop-direction facing rotation (Phase 1: smooth yaw)
 
-**Status:** Done 2026-05-11 — `HOP_FACING` (mb 433) + DELTA_YAW lerp block landed in [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py); resets wired into restart + apex-respawn paths.
+**Status:** Done 2026-05-11 — `HOP_FACING` (mb 433) + DELTA_YAW lerp block landed in [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py); resets wired into restart + apex-respawn paths.
 
 ## Context
 
@@ -17,20 +17,20 @@ User direction: since we're in real 3D rather than 2D sprite cels, **smoothly in
 
 ## Existing facts to reuse
 
-- **Hop state machine** lives in the Q✱bert player wf_Script at [blender_create_qbert.py:366–572](../../wflevels/qbert_practice/blender_create_qbert.py). The hop is currently *instant* — `do-hop` ([line 463](../../wflevels/qbert_practice/blender_create_qbert.py)) writes the new XYZ in one tick, then sets `mb 402 HOP_COOLDOWN = 12` to gate further input.
+- **Hop state machine** lives in the Q✱bert player wf_Script at [blender_create_qbert.py:366–572](../../../wflevels/qbert_practice/blender_create_qbert.py). The hop is currently *instant* — `do-hop` ([line 463](../../../wflevels/qbert_practice/blender_create_qbert.py)) writes the new XYZ in one tick, then sets `mb 402 HOP_COOLDOWN = 12` to gate further input.
 - **Hop-direction deltas** already exist as `(dr, dc)` pairs passed into `do-hop`:
   - `(-1, 0)` UP → NE diagonal
   - `( 1, 1)` RIGHT → SE diagonal
   - `( 1, 0)` DOWN → SW diagonal
   - `(-1,-1)` LEFT → NW diagonal
-- **`DELTA_YAW` mailbox (3034)** is the right primitive — handler at [actor.cc:1377-1383](../../wfsource/source/game/actor.cc) does `RotateAboutAxis(lookUp, Angle::Revolution(value))`, applying an *incremental* world-Z rotation each write. This means the script doesn't have to track or compute absolute yaw — only the per-frame Δ.
-- **Tick-cooldown pattern** for short timed actions: see fall-animation at [blender_create_qbert.py:521-535](../../wflevels/qbert_practice/blender_create_qbert.py) — a counter that decrements each frame and runs side effects until it hits zero. We'll mirror it.
+- **`DELTA_YAW` mailbox (3034)** is the right primitive — handler at [actor.cc:1377-1383](../../../wfsource/source/game/actor.cc) does `RotateAboutAxis(lookUp, Angle::Revolution(value))`, applying an *incremental* world-Z rotation each write. This means the script doesn't have to track or compute absolute yaw — only the per-frame Δ.
+- **Tick-cooldown pattern** for short timed actions: see fall-animation at [blender_create_qbert.py:521-535](../../../wflevels/qbert_practice/blender_create_qbert.py) — a counter that decrements each frame and runs side effects until it hits zero. We'll mirror it.
 - **Free local mailboxes**: 400..436 are this actor's user-range. Currently used: 400, 401, 402, 411–420, 422, 425, 426, 430, 431, 432. **Slots 433 and 434 are free** for our two new state cells.
 - **Constraints already on file**: angles in revolutions (0 ≤ rev < 1) per memory; no nested `:` defs in script body; zForth `/` is float division (fine here — `0.25 / 12` returns the per-frame fractional revolution); mailboxes are fixed-point on real target so 0.25/12 ≈ 0.0208 rev/frame is well within precision.
 
 ## Approach
 
-Two new local mailboxes + edits to `do-hop` + a new per-tick block before the existing `tick-cd`. All in the player script body in [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py).
+Two new local mailboxes + edits to `do-hop` + a new per-tick block before the existing `tick-cd`. All in the player script body in [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py).
 
 ### State
 
@@ -53,7 +53,7 @@ For a U-turn (`delta = -2`), Q✱bert rotates 180° over 12 frames — slightly 
 
 ### New tick block — interpolate yaw across cooldown (~2 LOC added)
 
-Insert **between the existing autopilot/joystick block and `tick-cd`** (around [line 564](../../wflevels/qbert_practice/blender_create_qbert.py)):
+Insert **between the existing autopilot/joystick block and `tick-cd`** (around [line 564](../../../wflevels/qbert_practice/blender_create_qbert.py)):
 
 ```
 \\ smooth yaw across remaining cooldown frames
@@ -67,7 +67,7 @@ Insert **between the existing autopilot/joystick block and `tick-cd`** (around [
 `HOP_FACING` defaults to whatever the player's authored rest yaw is in the `.blend`. Two approaches:
 
 - **Cheap**: start mb 433 = 2 (SW). If the rest pose doesn't match, the *first* hop will appear to rotate from SW to wherever; one frame of cosmetic glitch on first input. Acceptable for Phase 1.
-- **Tidy** (preferred): also write mb 433's reset value alongside the existing per-game restart block at [blender_create_qbert.py:489-505](../../wflevels/qbert_practice/blender_create_qbert.py) (the `0 400 write-mailbox` family), and the round-clear apex-respawn block at [line 514](../../wflevels/qbert_practice/blender_create_qbert.py). Pick whichever facing index matches the authored rest pose; verify by inspection in the running game.
+- **Tidy** (preferred): also write mb 433's reset value alongside the existing per-game restart block at [blender_create_qbert.py:489-505](../../../wflevels/qbert_practice/blender_create_qbert.py) (the `0 400 write-mailbox` family), and the round-clear apex-respawn block at [line 514](../../../wflevels/qbert_practice/blender_create_qbert.py). Pick whichever facing index matches the authored rest pose; verify by inspection in the running game.
 
 Plan goes with the tidy approach — same 5 lines also reset mb 434 = 0 so a stale half-completed turn from before respawn doesn't leak through.
 
@@ -75,7 +75,7 @@ Plan goes with the tidy approach — same 5 lines also reset mb 434 = 0 so a sta
 
 | File | Change |
 |---|---|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) | Player script body only: ~12 LOC added inside `do-hop`, ~2 LOC of new tick block, ~3 LOC of mb-433/434 resets in restart + apex-respawn blocks |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) | Player script body only: ~12 LOC added inside `do-hop`, ~2 LOC of new tick block, ~3 LOC of mb-433/434 resets in restart + apex-respawn blocks |
 
 No engine changes. No `mailbox.inc` changes (using actor-local mailboxes 433/434). No `.lev` / `.iff` text changes. No new OAS fields.
 

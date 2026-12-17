@@ -5,14 +5,14 @@
 
 ## TL;DR
 
-- The cubes are [statplat](../../wftools/wf_oad/tests/fixtures/statplat.oad) actors. **The engine asserts that StatPlats have no script and no local mailboxes** at [actor.cc:679-681](../../wfsource/source/game/actor.cc) — so per-cube scripts are not just a "would they be nicer" question; they require either lifting that restriction or switching cubes to a non-StatPlat schema.
+- The cubes are [statplat](../../../wftools/wf_oad/tests/fixtures/statplat.oad) actors. **The engine asserts that StatPlats have no script and no local mailboxes** at [actor.cc:679-681](../../../wfsource/source/game/actor.cc) — so per-cube scripts are not just a "would they be nicer" question; they require either lifting that restriction or switching cubes to a non-StatPlat schema.
 - The actual savings — and they are real — are mostly **clarity**: each cube's state-detect-and-recolor logic is currently encoded as a Forth `28 0 do … loop` in the director, addressing peer actors via `write-actor-mailbox`. A per-cube script reduces that to ~3 lines of "read my own state, write my own color" — no peer addressing, no `CUBE_ACTOR_BASE` indirection, no shared 28-slot mailbox arrays for state/prev-state.
 - Costs are real too: 28 `NonStatPlatData` instances instead of 0, a Jolt body kind that isn't `JoltMakeStatic()`, 28 scriptinterpreter VMs ticking per frame instead of 1, and engine work to either teach StatPlats to run scripts or swap the cube schema.
 - Net: **worth doing later** once the cube logic outgrows what's expressible in a single director loop (e.g. once enemies start landing on cubes and triggering per-cube animations / sound / particle spawns). For today's Phase-1 colour-swap workload, the director-only design is the right shape.
 
 ## What the engine forbids today
 
-[actor.cc:674-688](../../wfsource/source/game/actor.cc), the `Actor::Init()` StatPlat path:
+[actor.cc:674-688](../../../wfsource/source/game/actor.cc), the `Actor::Init()` StatPlat path:
 
 ```cpp
 if ( objdata->type == Actor::StatPlat_KIND )
@@ -102,14 +102,14 @@ Per-cube wins on the most-touched code path (state→colour, runs every cube eve
 ### Option A: switch cubes from StatPlat → Platform (or new "ActiveStatPlat")
 
 Requires:
-- Switch the cube schema from [statplat.oad](../../wftools/wf_oad/tests/fixtures/statplat.oad) → [platform.oad](../../wftools/wf_oad/tests/fixtures/platform.oad). The names line up with the class hierarchy: **`StatPlat: public Actor`** ([statplat.hp:49](../../wfsource/source/game/statplat.hp)) and **`Platform: public Actor`** ([platform.hp:52](../../wfsource/source/game/platform.hp)) are *sibling* `Actor` subclasses. `StatPlat` is the "Static Platform" — anchored geometry with no script, no local mailboxes, no NonStatPlatData (the four asserts above are the optimisation). `Platform` is the scriptable counterpart, built for moving floors but accepts `Mobility = Anchored`. ([Director](../../wfsource/source/game/director.hp), by contrast, is invisible-logic-only — no mesh, no body — which is what `director_obj` itself uses; not a candidate for cubes.)
+- Switch the cube schema from [statplat.oad](../../../wftools/wf_oad/tests/fixtures/statplat.oad) → [platform.oad](../../../wftools/wf_oad/tests/fixtures/platform.oad). The names line up with the class hierarchy: **`StatPlat: public Actor`** ([statplat.hp:49](../../../wfsource/source/game/statplat.hp)) and **`Platform: public Actor`** ([platform.hp:52](../../../wfsource/source/game/platform.hp)) are *sibling* `Actor` subclasses. `StatPlat` is the "Static Platform" — anchored geometry with no script, no local mailboxes, no NonStatPlatData (the four asserts above are the optimisation). `Platform` is the scriptable counterpart, built for moving floors but accepts `Mobility = Anchored`. ([Director](../../../wfsource/source/game/director.hp), by contrast, is invisible-logic-only — no mesh, no body — which is what `director_obj` itself uses; not a candidate for cubes.)
 - 28 × `NonStatPlatData` allocations from level memory. Rough estimate: at minimum a script-interpreter handle (a few hundred bytes for a zForth VM state), an `AnimManager*`, hitpoints scalar, shield slot, plus the local-mailbox array (3 cells × 4 bytes if we use the minimal layout above). Call it ~1–2 KB per cube × 28 = **~30–60 KB** added back to HalLmalloc.
 - Jolt: today's `_physicalAttributes.JoltMakeStatic()` only fires under the StatPlat branch. The Platform branch creates a dynamic-by-default body; we'd need a code path that says "anchored Platform → static body" so we don't pay 28 dynamic-body costs (Jolt dynamic-body memory is several × static).
 - Per-frame: 28 script interpreters tick instead of 1. Each script is ~10 zForth ops on the steady-state path (state-change detect that almost always returns "no change"). zForth is a threaded interpreter; per-op cost is sub-µs on Linux but real on PSX-class targets. Worst case 28 × 10 ops × 60 Hz = 16800 op-dispatches/sec — dust on Linux, measurable on a 33 MHz R3000.
 
 ### Option B: lift the StatPlat script restriction
 
-The four asserts at [actor.cc:679-682](../../wfsource/source/game/actor.cc) date back to the StatPlat optimisation as a memory measure — StatPlats use the static `_statPlatData` sentinel to skip per-actor allocations. Lifting them means:
+The four asserts at [actor.cc:679-682](../../../wfsource/source/game/actor.cc) date back to the StatPlat optimisation as a memory measure — StatPlats use the static `_statPlatData` sentinel to skip per-actor allocations. Lifting them means:
 
 - StatPlats that opt in to scripts must own a real `NonStatPlatData`. Effectively this collapses into "StatPlat is the same as Platform-with-anchored when scripted" — i.e., Option A with extra steps.
 - Or: add a `NonStatPlatData_Lite` with only the script-interpreter + minimal local mailbox slab, skipping animation/input/hitpoints. ~200 bytes/actor instead of ~2 KB. **This is the interesting variant** — it would let StatPlats grow scripts at proportional cost.
@@ -145,5 +145,5 @@ Until then, the Phase-1 design holds.
 ## See also
 
 - [Phase 1 cube consolidation plan](../plans/2026-05-10-qbert-cube-consolidation.md) — director-only design and measured savings
-- [actor.cc:670-705](../../wfsource/source/game/actor.cc) — StatPlat vs non-StatPlat init paths
-- [statplat.hp](../../wfsource/source/game/statplat.hp), [platform.hp](../../wfsource/source/game/platform.hp), [director.hp](../../wfsource/source/game/director.hp) — sibling `Actor` subclasses; StatPlat is the script-free "Static Platform" optimisation of Platform
+- [actor.cc:670-705](../../../wfsource/source/game/actor.cc) — StatPlat vs non-StatPlat init paths
+- [statplat.hp](../../../wfsource/source/game/statplat.hp), [platform.hp](../../../wfsource/source/game/platform.hp), [director.hp](../../../wfsource/source/game/director.hp) — sibling `Actor` subclasses; StatPlat is the script-free "Static Platform" optimisation of Platform

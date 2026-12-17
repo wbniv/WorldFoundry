@@ -10,7 +10,7 @@ distortion at seams.
 
 ## Before / After
 
-![UV seam comparison](uv_seam_fix_comparison.png)
+![UV seam comparison](../wftools/wf_blender/docs/uv_seam_fix_comparison.png)
 
 **Before (top row):** the round-trip cylinder (right) shows zigzag distortion at the
 UV seam. The original (left) is correct.

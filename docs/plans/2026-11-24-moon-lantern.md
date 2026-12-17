@@ -1,6 +1,6 @@
 # Moon Lantern
 
-Status: standalone implementation open for PC feedback. Chromecast testing, bundling and deployment are deferred until the current batch is ready.
+Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; this plan records no device result.
 
 ## Experience
 

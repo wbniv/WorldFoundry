@@ -24,8 +24,8 @@ After all five bumps the engine boots Q✱bert cleanly with the 1344-actor diamo
 
 ## How it manifested
 
-1. Engine boots, Jolt initialises, then asserts `_chunkID.Valid()` at [iffread.cc:49](../../wfsource/source/iff/iffread.cc) with a non-printable byte for the chunk id.
-2. The assert fires regardless of OBJD/ROOM budget values in the standalone iff wrapper, *until* the standalone .iff.txt budgets push so high that `AssetManager::AssetManager` itself OOMs at line [assets.cc:41](../../wfsource/source/asset/assets.cc) (`_cbPermMemory + MAX_ACTIVE_ROOMS × _cbRoomMemory`).
+1. Engine boots, Jolt initialises, then asserts `_chunkID.Valid()` at [iffread.cc:49](../../../wfsource/source/iff/iffread.cc) with a non-printable byte for the chunk id.
+2. The assert fires regardless of OBJD/ROOM budget values in the standalone iff wrapper, *until* the standalone .iff.txt budgets push so high that `AssetManager::AssetManager` itself OOMs at line [assets.cc:41](../../../wfsource/source/asset/assets.cc) (`_cbPermMemory + MAX_ACTIVE_ROOMS × _cbRoomMemory`).
 3. So the symptom is a chunkID parse failure, but the root cause is a write past the end of an undersized internal buffer (the 32 KB `MAX_ASMP_SIZE` read into by `Level::LoadLevelData`) that overwrites whatever sits next in HalLmalloc, including the chunk header that's about to be read.
 
 This is a stress test of an old assumption (snowgoons-class levels with ~50 ASS chunks) against the qbert-class actor explosion (1353 ASS chunks). The May-9 commit recognised the explosion and bumped some of the caps but missed several others; the misses didn't surface until the build artifact had to be re-generated, which only happened today.
@@ -34,23 +34,23 @@ This is a stress test of an old assumption (snowgoons-class levels with ~50 ASS 
 
 ### 1. `MAX_ASMP_SIZE` — the chunkID smoking gun
 
-[wfsource/source/game/level.cc:1296](../../wfsource/source/game/level.cc) declared a 16-sector (32 KB) buffer for the ASMP (asset string map) chunk. The qbert ASMP chunk is 0xa818 = 43 KB. Reading 43 KB into a 32 KB buffer overflows the buffer by 11 KB into adjacent HalLmalloc memory; the next IFFChunkIter read finds garbage where it expected a chunk header.
+[wfsource/source/game/level.cc:1296](../../../wfsource/source/game/level.cc) declared a 16-sector (32 KB) buffer for the ASMP (asset string map) chunk. The qbert ASMP chunk is 0xa818 = 43 KB. Reading 43 KB into a 32 KB buffer overflows the buffer by 11 KB into adjacent HalLmalloc memory; the next IFFChunkIter read finds garbage where it expected a chunk header.
 
-A separate copy of the same constant in [assets.cc:218](../../wfsource/source/asset/assets.cc) had already been bumped 16 → 64 in the May-9 commit. The level.cc copy was missed.
+A separate copy of the same constant in [assets.cc:218](../../../wfsource/source/asset/assets.cc) had already been bumped 16 → 64 in the May-9 commit. The level.cc copy was missed.
 
 ### 2 & 3 & 4. `MAX_ASSETS_PER_ROOM` / `_assetStringMap[1024]` / `assetStringMapEntries <= 1024`
 
-Three coupled caps in [assets.hp:88,116](../../wfsource/source/asset/assets.hp) and [assets.cc:233](../../wfsource/source/asset/assets.cc). All three were 1024. Q✱bert has 1344 cube actor variants (28 cubes × 16 rounds × 3 states) plus a handful of perm assets — 1345 string-map entries.
+Three coupled caps in [assets.hp:88,116](../../../wfsource/source/asset/assets.hp) and [assets.cc:233](../../../wfsource/source/asset/assets.cc). All three were 1024. Q✱bert has 1344 cube actor variants (28 cubes × 16 rounds × 3 states) plus a handful of perm assets — 1345 string-map entries.
 
 The May-9 commit bumped the related `maxAsset < 4000` asserts at assets.cc:138/189 (which gate the ASS-chunk loop count) but missed the per-room *string* map. After bumping the string map to 4000 the engine cleared this assert.
 
 ### 5. `binistream(len) < 512000`
 
-[wfsource/source/streams/binstrm.cc:301](../../wfsource/source/streams/binstrm.cc) — comment says "kts arbitrary large number". Some now-larger chunk (probably the LVL chunk at 357 KB plus padding, or RM0 at 1.5 MB) tripped this. Bumped to 8 MB.
+[wfsource/source/streams/binstrm.cc:301](../../../wfsource/source/streams/binstrm.cc) — comment says "kts arbitrary large number". Some now-larger chunk (probably the LVL chunk at 357 KB plus padding, or RM0 at 1.5 MB) tripped this. Bumped to 8 MB.
 
 ### 6. Jolt body pool
 
-[jolt_backend.cc:669](../../wfsource/source/physics/jolt/jolt_backend.cc) — `gPhysicsSystem->Init(1024, ...)` reserves space for 1024 physics bodies. Q✱bert creates 1344 static-mesh bodies (one per cube-actor variant). Body 1025 onwards comes back as JPH `BodyID(0xFFFFFFFF)` — invalid, but the WF wrapper at [jolt_backend.cc:312-319](../../wfsource/source/physics/jolt/jolt_backend.cc) stores the handle anyway. Later when the next `JoltMakeStaticMesh` runs and sees a non-invalid handle, it calls `JoltBodyDestroy` → `RemoveBody(0xFFFFFFFF)` → segfault inside `JPH::BodyManager::DestroyBodies`.
+[jolt_backend.cc:669](../../../wfsource/source/physics/jolt/jolt_backend.cc) — `gPhysicsSystem->Init(1024, ...)` reserves space for 1024 physics bodies. Q✱bert creates 1344 static-mesh bodies (one per cube-actor variant). Body 1025 onwards comes back as JPH `BodyID(0xFFFFFFFF)` — invalid, but the WF wrapper at [jolt_backend.cc:312-319](../../../wfsource/source/physics/jolt/jolt_backend.cc) stores the handle anyway. Later when the next `JoltMakeStaticMesh` runs and sees a non-invalid handle, it calls `JoltBodyDestroy` → `RemoveBody(0xFFFFFFFF)` → segfault inside `JPH::BodyManager::DestroyBodies`.
 
 Bumped to 4096. **Defensive follow-up** (not done in this pass): the wrapper at jolt_backend.cc:312 should detect `id.IsInvalid()` and bail out with `kJoltInvalidBodyID` instead of storing a handle that points at a non-existent body — silently accepting the failure is what turned a clean OOM into an obscure segfault.
 
@@ -91,7 +91,7 @@ The Phase 1 budget that boots cleanly is now `OBJD=200K ROOM=500K PERM=500K` —
 
 ### What's allocated
 
-The AssetManager's char[] (line [assets.cc:41](../../wfsource/source/asset/assets.cc)) reserves `cbPerm + MAX_ACTIVE_ROOMS × cbRoom` upfront — for our `OBJD=4M ROOM=8M`, that's 0.5M + 3 × 8M = **24.5 MB** consumed before any level data is loaded. `MAX_ACTIVE_ROOMS = MAX_ADJACENT_ROOMS + 1 = 3` is a compile-time constant from [levelcon.h:52](../../wfsource/source/oas/levelcon.h); Q✱bert only ever uses 1 room, so 2/3 of that reservation is wasted memory.
+The AssetManager's char[] (line [assets.cc:41](../../../wfsource/source/asset/assets.cc)) reserves `cbPerm + MAX_ACTIVE_ROOMS × cbRoom` upfront — for our `OBJD=4M ROOM=8M`, that's 0.5M + 3 × 8M = **24.5 MB** consumed before any level data is loaded. `MAX_ACTIVE_ROOMS = MAX_ADJACENT_ROOMS + 1 = 3` is a compile-time constant from [levelcon.h:52](../../../wfsource/source/oas/levelcon.h); Q✱bert only ever uses 1 room, so 2/3 of that reservation is wasted memory.
 
 Jolt's PhysicsSystem allocates ~5–8 MB for its body pool, broad-phase, and contact constraints (sized for 4096 bodies post-fix). The `Level DMalloc` pool is created from OBJD (4 MB).
 
@@ -101,7 +101,7 @@ So a rough breakdown for qbert-16-round at 29.24 MB used:
 - Level DMalloc (active portion): proportional to actor count, ~hundred KB to single MB
 - Misc engine init: 1–2 MB
 
-Most of the 15 KB/cube cost lives inside `_assetMemory[slot]` — each cube actor's iff is read into the room slot at [assslot.cc:99](../../wfsource/source/asset/assslot.cc) (the wasteful "extra copy" the source comment flags). Mesh consolidation (collapsing 1344 actors → 28 with dynamic colour) would cut this 14× — but is deferred per the [physics-hops plan](../plans/2026-05-10-qbert-physics-hops.md).
+Most of the 15 KB/cube cost lives inside `_assetMemory[slot]` — each cube actor's iff is read into the room slot at [assslot.cc:99](../../../wfsource/source/asset/assslot.cc) (the wasteful "extra copy" the source comment flags). Mesh consolidation (collapsing 1344 actors → 28 with dynamic colour) would cut this 14× — but is deferred per the [physics-hops plan](../plans/2026-05-10-qbert-physics-hops.md).
 
 ## Headroom
 
@@ -151,7 +151,7 @@ The committed working `wflevels/qbert_practice-standalone.iff` is bit-for-bit wh
 - No Python wrap is needed.
 - The `_chunkID.Valid()` symptom from the May-10 morning chase was caused by the buffer overruns documented above (the five engine caps), not by iffcomp-rs output. The "120 KB threshold" was inferred from the broken-then-working ranges but is most plausibly a coincidence: at the 1.93 MB regime the overruns clobbered the chunk header; at 45 KB they don't.
 
-The rebuild pipeline now runs iffcomp-rs as `[5/5]` in [`wftools/wf_blender/build_level_binary.sh`](../../wftools/wf_blender/build_level_binary.sh) and produces both inner and standalone in a single `bash wftools/wf_blender/build_level_binary.sh qbert_practice` invocation. The misleading NOTE in `qbert_practice-standalone.iff.txt` has been removed.
+The rebuild pipeline now runs iffcomp-rs as `[5/5]` in [`wftools/wf_blender/build_level_binary.sh`](../../../wftools/wf_blender/build_level_binary.sh) and produces both inner and standalone in a single `bash wftools/wf_blender/build_level_binary.sh qbert_practice` invocation. The misleading NOTE in `qbert_practice-standalone.iff.txt` has been removed.
 
 If a future level grows the inner past some threshold and `_chunkID.Valid()` returns, treat it as a *new* investigation, not a recurrence of an iffcomp-rs bug — re-check the engine caps first.
 

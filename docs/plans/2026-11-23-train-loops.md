@@ -1,6 +1,6 @@
 # Train Loops
 
-Status: standalone implemented and PC-verified; live window opened for review. Device testing and bundling wait for the current batch.
+Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; this plan records no device result.
 
 ## Experience
 

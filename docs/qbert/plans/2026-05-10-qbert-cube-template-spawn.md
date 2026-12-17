@@ -7,7 +7,7 @@
 
 Phase 1 (the cube-consolidation plan) collapses 1344 cube actors → 28, with all 28 baked into the .lev file via blender_create_qbert.py's per-position actor-creation loop. Each cube is an explicit, named Actor record in the level data carrying mesh ref + script slot + position.
 
-WF already has the **OAD Template Object** mechanism ([oad.h:42](../../wfsource/source/oas/oad.h)) and the **Generator** actor ([generator.cc:107](../../wfsource/source/game/generator.cc)) that spawns instances of a template via `Level::ConstructTemplateObject` ([level.cc:1489](../../wfsource/source/game/level.cc)). Today these are used only for dynamic enemy spawning.
+WF already has the **OAD Template Object** mechanism ([oad.h:42](../../../wfsource/source/oas/oad.h)) and the **Generator** actor ([generator.cc:107](../../../wfsource/source/game/generator.cc)) that spawns instances of a template via `Level::ConstructTemplateObject` ([level.cc:1489](../../../wfsource/source/game/level.cc)). Today these are used only for dynamic enemy spawning.
 
 This Phase 2 plan converts qbert from "28 baked cube instances" to "1 cube template + 28 generators that spawn cubes at level init", reusing existing engine infrastructure with **zero engine changes** (or 10 LOC for an optional self-destruct optimisation in Phase 2.5).
 
@@ -39,14 +39,14 @@ The non-quantitative wins matter more:
 
 ### 1. Mark cube as Template Object
 
-In Blender (or by direct .lev edit), set the cube object's `TemplateObject` flag to 1 ([statplat.pp:103](../../wfsource/source/oas/statplat.pp) `"Template Object"` field). The cube class declaration stays in the .lev as a template; the level loader at [level.cc:519](../../wfsource/source/game/level.cc) routes it to the template pool — it does NOT spawn as a live actor at load time.
+In Blender (or by direct .lev edit), set the cube object's `TemplateObject` flag to 1 ([statplat.pp:103](../../wfsource/source/oas/statplat.pp) `"Template Object"` field). The cube class declaration stays in the .lev as a template; the level loader at [level.cc:519](../../../wfsource/source/game/level.cc) routes it to the template pool — it does NOT spawn as a live actor at load time.
 
 ### 2. Place 28 generators
 
-In blender_create_qbert.py, replace the 28-cube creation loop (currently [:777-856](../../wflevels/qbert_practice/blender_create_qbert.py)) with a 28-generator creation loop:
+In blender_create_qbert.py, replace the 28-cube creation loop (currently [:777-856](../../../wflevels/qbert_practice/blender_create_qbert.py)) with a 28-generator creation loop:
 
 - For each `(row, col)` in the pyramid:
-  - Create a Generator actor at world position `cube_world_position(row, col)` ([:97-102](../../wflevels/qbert_practice/blender_create_qbert.py))
+  - Create a Generator actor at world position `cube_world_position(row, col)` ([:97-102](../../../wflevels/qbert_practice/blender_create_qbert.py))
   - Set `ObjectToThrow` = cube template index
   - Set `ActivationMailBox` = a shared mailbox slot (e.g., `INDEXOF_CUBE_SPAWN_TRIGGER = 460`)
   - Set `GenerationRate` = max (so we don't worry about re-fire timing)
@@ -57,7 +57,7 @@ The generator inherits the cube's spawn position from its own placement — no p
 
 ### 3. Director triggers spawn at first tick
 
-Add a one-shot block to the director's wf_Script (the [LEVEL_INITIALIZED](../../wflevels/qbert_practice/blender_create_qbert.py) flag at mb 421 already gates first-tick init):
+Add a one-shot block to the director's wf_Script (the [LEVEL_INITIALIZED](../../../wflevels/qbert_practice/blender_create_qbert.py) flag at mb 421 already gates first-tick init):
 
 ```forth
 \ first tick: trigger all 28 generators to spawn their cubes
@@ -83,7 +83,7 @@ The 28-cube creation loop in blender_create_qbert.py deletes entirely. Only the 
 To recover the ~4 KB of idle-generator overhead, add a `"Single Shot"` boolean to Generator's OAS. When set, the generator removes itself from the level after spawning its first instance:
 
 - [wfsource/source/oas/generator.pp](../../wfsource/source/oas/generator.pp): add `int32 "Single Shot"` field (default 0)
-- [wfsource/source/game/generator.cc:107-118](../../wfsource/source/game/generator.cc): after `theLevel->AddObject(createdObject, pos)`, check `getOad()->SingleShot` — if set, mark this generator for removal (use existing actor-removal pattern; see how enemies kill themselves).
+- [wfsource/source/game/generator.cc:107-118](../../../wfsource/source/game/generator.cc): after `theLevel->AddObject(createdObject, pos)`, check `getOad()->SingleShot` — if set, mark this generator for removal (use existing actor-removal pattern; see how enemies kill themselves).
 
 Total Phase 2.5 engine LOC: ~10. Saves ~4 KB OBJD pool.
 
@@ -113,7 +113,7 @@ This is genuinely optional — 4 KB is noise next to Phase 1's 25-MB savings. Li
 ## Risks
 
 - **Generator's GenerationRate timing**: even with `ActivationMailBox = 0` after tick 1, each generator's `_timeToGenerate` keeps advancing. If the activation mailbox accidentally goes to non-zero later, every generator fires immediately. Mitigation: Phase 2.5 self-destruct, OR director-side audit that `mb[460]` stays 0.
-- **`AddObject` after init may have constraints**: Generator's spawn path calls `theLevel->AddObject(createdObject, pos)` ([generator.cc:118](../../wfsource/source/game/generator.cc)). This is the dynamic-add path used by enemies during gameplay; should work at first-tick init too, but verify no level-load assumption is violated (room actor list freshness, asset bindings, etc.).
+- **`AddObject` after init may have constraints**: Generator's spawn path calls `theLevel->AddObject(createdObject, pos)` ([generator.cc:118](../../../wfsource/source/game/generator.cc)). This is the dynamic-add path used by enemies during gameplay; should work at first-tick init too, but verify no level-load assumption is violated (room actor list freshness, asset bindings, etc.).
 - **Spawned-cube mailbox slot assignment**: dynamically-spawned actors need their per-actor mailbox slots assigned the same way as load-time actors get them. Generator already handles this for enemies (which carry mailboxes), but verify the cube's TOP/LIT/SHADOW color mailboxes from Phase 1 work correctly when the cube is spawned via Generator vs. baked at load.
 - **Per-instance script binding**: Phase 1 cubes are pure-data actors (no per-cube wf_Script). If we kept a script, each spawned instance would need its own zForth context — Phase 1 already removes per-cube scripts so this is moot, but worth noting.
 
@@ -128,7 +128,7 @@ This is genuinely optional — 4 KB is noise next to Phase 1's 25-MB savings. Li
 
 ### Shared / reference-counted RenderObject3D
 
-Today (post Phase 1) each of the 28 cube actors constructs its own `RenderObject3D` from the same `cube.iff` bytes ([rendobj3.cc:140](../../wfsource/source/gfx/rendobj3.cc) on-disk constructor). That gives 28 independent Material arrays — necessary because Phase 1 stores the runtime per-face color override on each Material's `_color`. Side effect: vertex / face / primitive data is duplicated 28× in RAM even though every cube has identical geometry.
+Today (post Phase 1) each of the 28 cube actors constructs its own `RenderObject3D` from the same `cube.iff` bytes ([rendobj3.cc:140](../../../wfsource/source/gfx/rendobj3.cc) on-disk constructor). That gives 28 independent Material arrays — necessary because Phase 1 stores the runtime per-face color override on each Material's `_color`. Side effect: vertex / face / primitive data is duplicated 28× in RAM even though every cube has identical geometry.
 
 Estimated additional saving if RenderObject3D were ref-counted (or pooled by source-asset hash) and the per-actor color override moved out of Material onto the Actor itself:
 

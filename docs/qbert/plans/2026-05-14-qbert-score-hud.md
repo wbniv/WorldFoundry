@@ -5,9 +5,9 @@
 
 ## Context
 
-`DrawHud()` in [`wfsource/source/gfx/gl/display.cc:68-133`](../../wfsource/source/gfx/gl/display.cc) already renders SCORE / TIMER / LIVES from mb 70/71/72 using [STB Easy Font](https://github.com/nothings/stb/blob/master/stb_easy_font.h). `build_game.sh` passes `-DDESIGNER_CHEATS=1` so it's active in every dev build. No C++ changes needed.
+`DrawHud()` in [`wfsource/source/gfx/gl/display.cc:68-133`](../../../wfsource/source/gfx/gl/display.cc) already renders SCORE / TIMER / LIVES from mb 70/71/72 using [STB Easy Font](https://github.com/nothings/stb/blob/master/stb_easy_font.h). `build_game.sh` passes `-DDESIGNER_CHEATS=1` so it's active in every dev build. No C++ changes needed.
 
-The gaps are entirely in the Forth director script embedded in [`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py):
+The gaps are entirely in the Forth director script embedded in [`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py):
 - mb 70 (SCORE) is initialized to 0 and never incremented.
 - mb 71 (TIMER) is initialized to 0 and never ticked.
 - On full-game restart, mb 70/71 are not reset.

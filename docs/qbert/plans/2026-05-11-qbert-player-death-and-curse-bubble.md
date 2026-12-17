@@ -1,7 +1,7 @@
 # Plan — Q✱bert player death animation + curse bubble
 
 **Date:** 2026-05-11
-**Status:** Implemented (commits `e3a50b4`, `2229963`, 2026-05-12) — Forth wiring complete and verified working end-to-end. Two debugging false trails (OAS-class-controls-rendering, zForth-int-vs-float) along the way are post-mortem'd in [docs/investigations/2026-05-12-curse-bubble-non-bugs.md](../investigations/2026-05-12-curse-bubble-non-bugs.md).
+**Status:** Implemented (commits `e3a50b4`, `2229963`, 2026-05-12) — Forth wiring complete and verified working end-to-end. Two debugging false trails (OAS-class-controls-rendering, zForth-int-vs-float) along the way are post-mortem'd in [docs/investigations/2026-05-12-curse-bubble-non-bugs.md](../../investigations/2026-05-12-curse-bubble-non-bugs.md).
 
 ## 2026-05-12 implementation notes
 
@@ -15,9 +15,9 @@ Built end-to-end on a verified plumbing staircase:
 
 The actual mechanism, traced through the build pipeline + engine:
 
-1. **levcomp-rs** ([`wftools/levcomp-rs/src/rooms.rs:168-178`](../../wftools/levcomp-rs/src/rooms.rs)) assigns each non-room object to the first room whose bbox contains the object's world-space *center*. Objects whose center falls outside every room's bbox get no `room.entries` push — they're absent from the `.lev` room-entry lists.
+1. **levcomp-rs** ([`wftools/levcomp-rs/src/rooms.rs:168-178`](../../../wftools/levcomp-rs/src/rooms.rs)) assigns each non-room object to the first room whose bbox contains the object's world-space *center*. Objects whose center falls outside every room's bbox get no `room.entries` push — they're absent from the `.lev` room-entry lists.
 2. **Level::Level** loads the `.lev` and constructs every actor (`object count` includes them all), but only objects listed in a room's entries get added to that room's `ROOM_OBJECT_LIST_RENDER` via `Room::AddObject` / `CanRender`.
-3. **ActiveRooms** ([`wfsource/source/room/actrooms.cc:83`](../../wfsource/source/room/actrooms.cc)) walks `ROOM_OBJECT_LIST_RENDER` to call `BindAssets` on each entry — that's the path that constructs `RenderActor3DAnimates` for `MODEL_TYPE_MESH` actors. Objects not in any room never get `BindAssets` called, so no render-actor is created.
+3. **ActiveRooms** ([`wfsource/source/room/actrooms.cc:83`](../../../wfsource/source/room/actrooms.cc)) walks `ROOM_OBJECT_LIST_RENDER` to call `BindAssets` on each entry — that's the path that constructs `RenderActor3DAnimates` for `MODEL_TYPE_MESH` actors. Objects not in any room never get `BindAssets` called, so no render-actor is created.
 
 Diagnose via `grep -c RenderActor3DAnimates wf_game.log` against the expected animated-mesh count — one short means an actor's authored center is outside every room's bbox.
 
@@ -31,7 +31,7 @@ Diagnose via `grep -c RenderActor3DAnimates wf_game.log` against the expected an
 
 ## Context
 
-The arcade-fidelity TODO ([TODO.md](../../TODO.md), QBERT ARCADE FIDELITY / Visual polish) flags the current player death as a placeholder: a flat 30-tick Z-ramp followed by an instant teleport back to the apex. No tumble, no splat, no acknowledgement that the player died. The arcade has a discrete fall with the player tumbling, then a brief flattened "splat" on impact before respawn.
+The arcade-fidelity TODO ([TODO.md](../../../TODO.md), QBERT ARCADE FIDELITY / Visual polish) flags the current player death as a placeholder: a flat 30-tick Z-ramp followed by an instant teleport back to the apex. No tumble, no splat, no acknowledgement that the player died. The arcade has a discrete fall with the player tumbling, then a brief flattened "splat" on impact before respawn.
 
 This plan keeps the death event small, fun, and self-contained: same 30-tick budget, same scale/rotation mailboxes, no engine changes. Only the Forth fall handler in the player script and one new pre-placed bubble actor change.
 
@@ -39,7 +39,7 @@ Bundled: the curse-bubble overlay (`"@!#?@!"` speech-bubble visual — sibling T
 
 ## Approach — tumble + splat + bubble, reusing existing mailboxes
 
-The existing death state machine lives in [blender_create_qbert.py:542–557](../../wflevels/qbert_practice/blender_create_qbert.py) and runs over `FALL_PHASE ∈ [1, 30]`. The hop stretch-and-squash code at [blender_create_qbert.py:624–648](../../wflevels/qbert_practice/blender_create_qbert.py) shows the idiom for writing per-frame scale to mailboxes 3040/3041/3042. The hop-rotation block at [blender_create_qbert.py:583–594](../../wflevels/qbert_practice/blender_create_qbert.py) drives DELTA_YAW (mb 3034) the same way. Reuse both during the fall.
+The existing death state machine lives in [blender_create_qbert.py:542–557](../../../wflevels/qbert_practice/blender_create_qbert.py) and runs over `FALL_PHASE ∈ [1, 30]`. The hop stretch-and-squash code at [blender_create_qbert.py:624–648](../../../wflevels/qbert_practice/blender_create_qbert.py) shows the idiom for writing per-frame scale to mailboxes 3040/3041/3042. The hop-rotation block at [blender_create_qbert.py:583–594](../../../wflevels/qbert_practice/blender_create_qbert.py) drives DELTA_YAW (mb 3034) the same way. Reuse both during the fall.
 
 Three additive behaviours, layered onto the existing Z-decrement (no removal of current code):
 
@@ -79,9 +79,9 @@ A pre-placed `curse_bubble` actor sits parked off-screen by default (Z = -100). 
 
 ![Q✱bert death curse bubble — white speech balloon with black @!#?@! glyphs](../screenshots/qbert-curse-bubble-arcade-ref.png)
 
-*Captured from MAME demo-mode death, qbert ROM, frame 1280 of the 30-fps extract from [scripts/research/mame/qbert_curse_capture.lua](../../scripts/research/mame/qbert_curse_capture.lua). White bubble, black outline, single-colour black glyphs `@!#?@!`.*
+*Captured from MAME demo-mode death, qbert ROM, frame 1280 of the 30-fps extract from [scripts/research/mame/qbert_curse_capture.lua](../../../scripts/research/mame/qbert_curse_capture.lua). White bubble, black outline, single-colour black glyphs `@!#?@!`.*
 
-Mesh — fully 3D speech balloon, authored in Blender alongside the other procedural mesh helpers in [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py):
+Mesh — fully 3D speech balloon, authored in Blender alongside the other procedural mesh helpers in [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py):
 
 - **Bubble body** — squashed UV sphere (`primitive_uv_sphere_add` segments=20 rings=12), scaled `(1.2, 1.2, 0.7)` so it reads as a rounded lozenge with real depth from any camera angle, not a flat disc.
 - **Tail** — small cone (`primitive_cone_add` vertices=8, depth=0.4) joined to the underside, pointing down-and-toward-camera so it visually connects to the falling player.
@@ -93,7 +93,7 @@ Mesh — fully 3D speech balloon, authored in Blender alongside the other proced
   - Outline ring: **black** `(0.05, 0.05, 0.05)`, thin torus around the bubble equator
 - Vert budget: ≤ 150 verts (well under the 206-vert player reference; bubble body ~80, tail ~17, glyphs ~50).
 
-Actor — single `actor3d`-class actor (`wf_Mesh Name = 'curse_bubble.iff'`), no script of its own, no physics, `Mobility = Anchored`. The player script writes the bubble's position via `write-actor-mailbox` (same pattern the director uses for cube colour writes per [blender_create_qbert.py:18](../../wflevels/qbert_practice/blender_create_qbert.py)).
+Actor — single `actor3d`-class actor (`wf_Mesh Name = 'curse_bubble.iff'`), no script of its own, no physics, `Mobility = Anchored`. The player script writes the bubble's position via `write-actor-mailbox` (same pattern the director uses for cube colour writes per [blender_create_qbert.py:18](../../../wflevels/qbert_practice/blender_create_qbert.py)).
 
 Forth driver in the death state-machine — inside the existing `dup 30 <` branch:
 
@@ -114,8 +114,8 @@ Already snaps Z to 15 and clears FALL_PHASE. Add four more writes:
 
 | File | Change |
 |------|--------|
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) (death state machine, ~lines 542–557) | Tumble + air-stretch + curse-bubble-position writes inside the `dup 30 <` branch; splat-override writes in a new `dup 27 >` sub-branch; scale/rotation reset + bubble-park in the respawn (`else`) branch. |
-| [wflevels/qbert_practice/blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) (new builder) | Add `_build_curse_bubble_actor()` + mesh helper, modelled on the existing enemy builders. Emits `curse_bubble.iff` mesh and one `actor3d` instance parked at Z = -100. |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) (death state machine, ~lines 542–557) | Tumble + air-stretch + curse-bubble-position writes inside the `dup 30 <` branch; splat-override writes in a new `dup 27 >` sub-branch; scale/rotation reset + bubble-park in the respawn (`else`) branch. |
+| [wflevels/qbert_practice/blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) (new builder) | Add `_build_curse_bubble_actor()` + mesh helper, modelled on the existing enemy builders. Emits `curse_bubble.iff` mesh and one `actor3d` instance parked at Z = -100. |
 
 **No changes** to:
 
@@ -140,7 +140,7 @@ Already snaps Z to 15 and clears FALL_PHASE. Add four more writes:
    - For the last 3 frames the player flattens to a pancake.
    - On apex respawn, the player is back to identity scale and zero rotation rate, and no bubble visible.
 4. **Regression check** — Do a normal pyramid hop afterward; confirm the stretch-and-squash hop animation still plays correctly.
-5. **Capture** — Save a short `qbert-death-anim.mp4` via the FBO-capture path ([2026-05-11-record-video-fbo-capture.md](2026-05-11-record-video-fbo-capture.md)) and link from the commit message.
+5. **Capture** — Save a short `qbert-death-anim.mp4` via the FBO-capture path ([2026-05-11-record-video-fbo-capture.md](../../plans/2026-05-11-record-video-fbo-capture.md)) and link from the commit message.
 
 ## Out of scope
 

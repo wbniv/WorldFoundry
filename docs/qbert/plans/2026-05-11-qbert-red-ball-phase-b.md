@@ -178,7 +178,7 @@ Spawn-interval curve: `max(60, 300 - 12 * ROUND_NUMBER)` ticks. At ROUND 0 → 5
 
 | File | Change |
 |---|---|
-| [`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py) | (a) Capture `REDBALL_ACTOR_BASE` before redball block. (b) Loop creating 3 ball actors at park position (Z=-30, hidden), name `redball_K`, each gets `redball_script(K)`. (c) Rewrite `REDBALL_SCRIPT` as `redball_script(k)` generator with the 8-slot layout. (d) Director: insert seed/timer init into LEVEL_INITIALIZED block; insert post-intro spawn-timing + 3 unrolled activation blocks. (e) Update drift assertion to count 3 balls. (f) Drop `_RB_MB_PATTERN`. |
+| [`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py) | (a) Capture `REDBALL_ACTOR_BASE` before redball block. (b) Loop creating 3 ball actors at park position (Z=-30, hidden), name `redball_K`, each gets `redball_script(K)`. (c) Rewrite `REDBALL_SCRIPT` as `redball_script(k)` generator with the 8-slot layout. (d) Director: insert seed/timer init into LEVEL_INITIALIZED block; insert post-intro spawn-timing + 3 unrolled activation blocks. (e) Update drift assertion to count 3 balls. (f) Drop `_RB_MB_PATTERN`. |
 | (no engine changes) | All needed infra (Enemy schema, write-actor-mailbox, Jolt-aware position writes, FALL_DEATH pipeline) already in place. |
 
 **Respect existing mesh.** The user already increased the icosphere face count; the new generator code should not touch the mesh subdivision — only the actor/script side.

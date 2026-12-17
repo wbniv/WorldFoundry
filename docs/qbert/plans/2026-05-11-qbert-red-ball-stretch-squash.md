@@ -6,7 +6,7 @@
 
 ## Context
 
-Phase B's red balls hop on a smoothstep XY lerp + parabolic Z arc, but the mesh stays at scale (1, 1, 1) throughout. Q✱bert's player has a stretch-and-squash deformation across each hop ([blender_create_qbert.py:624-648](../../wflevels/qbert_practice/blender_create_qbert.py)) which sells the "alive, springy" feel; the balls currently look rigid by comparison. The user wants the same idiom applied to the ball but **at a reduced amplitude — more subdued than the player**, since the ball should read as a bouncing object rather than a character.
+Phase B's red balls hop on a smoothstep XY lerp + parabolic Z arc, but the mesh stays at scale (1, 1, 1) throughout. Q✱bert's player has a stretch-and-squash deformation across each hop ([blender_create_qbert.py:624-648](../../../wflevels/qbert_practice/blender_create_qbert.py)) which sells the "alive, springy" feel; the balls currently look rigid by comparison. The user wants the same idiom applied to the ball but **at a reduced amplitude — more subdued than the player**, since the ball should read as a bouncing object rather than a character.
 
 Concrete goal: per hop, the ball compresses at takeoff, stretches mid-air, compresses at landing, snaps back to unit scale on the landing frame — mirroring the player but with half the deformation magnitude.
 
@@ -14,7 +14,7 @@ Concrete goal: per hop, the ball compresses at takeoff, stretches mid-air, compr
 
 ### Reuse the player's formula
 
-The player at [blender_create_qbert.py:639-647](../../wflevels/qbert_practice/blender_create_qbert.py) computes scale from the linear hop progress `t ∈ [0, 1]`:
+The player at [blender_create_qbert.py:639-647](../../../wflevels/qbert_practice/blender_create_qbert.py) computes scale from the linear hop progress `t ∈ [0, 1]`:
 
 - `bell = 4*t*(1-t)`     — peaks at mid-air (t=0.5)
 - `imp  = (2t-1)²`        — peaks at takeoff (t=0) and landing (t=1)
@@ -45,7 +45,7 @@ Compare to player at strength 1.0: takeoff z=0.6 / xy=1.4 (extreme crouch). Ball
 
 ### Per-ball script changes
 
-In `redball_script(K)` in [blender_create_qbert.py](../../wflevels/qbert_practice/blender_create_qbert.py) (current Phase B body ~lines 870-960), add a Forth block after the Z position write and before the contact check:
+In `redball_script(K)` in [blender_create_qbert.py](../../../wflevels/qbert_practice/blender_create_qbert.py) (current Phase B body ~lines 870-960), add a Forth block after the Z position write and before the contact check:
 
 ```forth
 \\ Stretch-and-squash. Mailboxes 3040/3041/3042 = X/Y/Z_SCALE.
@@ -89,8 +89,8 @@ No new mailboxes. Reuses the per-actor system slots already wired by the engine:
 
 | File | Change |
 |---|---|
-| [`wflevels/qbert_practice/blender_create_qbert.py`](../../wflevels/qbert_practice/blender_create_qbert.py) | Add `REDBALL_SS_STRENGTH` + 4 derived coefficients near `REDBALL_HOP_TICKS` constants. Append S&S Forth block to `redball_script(k)` after the Z write, before the contact check. |
-| (no engine changes) | EMAILBOX_X/Y/Z_SCALE handlers exist on `RenderActor3D` (per [actor.cc:1482-1499](../../wfsource/source/game/actor.cc), the same path the player uses for its S&S). |
+| [`wflevels/qbert_practice/blender_create_qbert.py`](../../../wflevels/qbert_practice/blender_create_qbert.py) | Add `REDBALL_SS_STRENGTH` + 4 derived coefficients near `REDBALL_HOP_TICKS` constants. Append S&S Forth block to `redball_script(k)` after the Z write, before the contact check. |
+| (no engine changes) | EMAILBOX_X/Y/Z_SCALE handlers exist on `RenderActor3D` (per [actor.cc:1482-1499](../../../wfsource/source/game/actor.cc), the same path the player uses for its S&S). |
 
 ## Verification
 
