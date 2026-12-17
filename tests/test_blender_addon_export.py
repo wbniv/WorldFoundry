@@ -301,3 +301,14 @@ def test_baked_vertex_colors_preserve_seams_and_default_white(tmp_path: Path, wf
     subprocess.run([str(blender), '--background', '--factory-startup', '--python-exit-code', '1',
                     '--python', str(REPO/'tests/blender_runner/baked_vertex_colors.py'), '--',
                     str(REPO), str(tmp_path), str(wf_core_so.parent)], check=True, timeout=120)
+
+
+def test_packed_pictures_are_exported(tmp_path: Path, wf_core_so: Path) -> None:
+    """docs/plans/2026-12-17-packed-textures-in-the-blend.md: a scene with packed pictures, saved,
+    moved alone to an empty folder and reopened, exports with its texture files."""
+    blender = _blender_bin()
+    result = subprocess.run([str(blender), '--background', '--factory-startup', '--python-exit-code', '1',
+                             '--python', str(REPO/'tests/blender_runner/check_packed_textures.py'), '--',
+                             str(REPO), str(tmp_path), str(wf_core_so.parent)],
+                            capture_output=True, text=True, timeout=180)
+    assert result.returncode == 0 and 'PACKED TEXTURES OK' in result.stdout, result.stdout[-3000:] + result.stderr[-3000:]

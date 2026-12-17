@@ -10,7 +10,7 @@
 # reflected immediately without re-running this script.  Only wf_core.so
 # (a built artifact) is copied.
 #
-# Re-run only when wf_core.so changes (i.e. after `maturin build`).
+# Re-run when wf_core.so changes (i.e. after `maturin build`) or a Python file is added.
 #
 # After running this, enable "World Foundry" in:
 #   Blender > Edit > Preferences > Add-ons
@@ -69,8 +69,9 @@ DEST="$ADDONS_DIR/wf_blender"
 mkdir -p "$DEST"
 
 # ── symlink add-on Python files (edits to source are live immediately) ────────
-for pyfile in __init__.py operators.py panels.py export_level.py extract_iff_chunks.py debug_bridge.py; do
-    ln -sf "$SCRIPT_DIR/$pyfile" "$DEST/$pyfile"
+# Every module, not a list: a list went stale and left out three that the exporter imports.
+for pyfile in "$SCRIPT_DIR"/*.py; do
+    ln -sf "$pyfile" "$DEST/${pyfile##*/}"
 done
 
 # ── copy native libraries ─────────────────────────────────────────────────────

@@ -148,6 +148,28 @@ Blender and use entirely different atlas rows in the engine if this is reversed.
 Verify named test colors in an actual cooked engine capture before investing in
 more texture work; see the [texture FAQ](level-design-troubleshooting.md#textured-asset-looks-correct-in-blender-but-colors-change-in-world-foundry).
 
+#### Keeping the textures inside the `.blend`
+
+Pack the textures (Blender: File → External Data → Pack Resources, or
+`image.pack()` in a generator) and the level needs no loose texture files: the
+exporter writes each packed picture its meshes use beside the meshes, where
+textile looks for it, byte for byte as packed. A picture painted in Blender and
+packed is written as `<image name>.png`. Loose files work as before.
+
+- It never overwrites a file it did not write itself. If `grid.tga` beside the
+  level differs from the packed copy, the export is refused: pack the file again
+  to use it, or delete it to use the packed copy. `packed-textures.json` beside
+  the meshes lists what the exporter wrote.
+- It refuses pictures textile cannot read (only TGA, BMP and PNG), pictures
+  painted on since they were packed, and two different ones with one file name.
+- What stays outside the `.blend`: the object schemas (`.oad`, part of the tools)
+  and the level's small text files, such as `textile.flags`.
+
+The worked example is [Baseline](../wflevels/baseline/README.md), whose `.blend`
+builds the same level, byte for byte, from a folder without its `.tga` files. The
+rules are in [`packed_textures.py`](../wftools/wf_blender/packed_textures.py)
+([plan](plans/2026-12-17-packed-textures-in-the-blend.md)).
+
 Texture pages come from the cook, and the engine sizes its VRAM slots from them
 ([one-room levels use the perm page](plans/2026-12-04-single-room-levels-use-perm-vram.md)).
 A level with one room has all its textures in `Perm.tga`: textile-rs starts at

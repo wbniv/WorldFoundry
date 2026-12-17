@@ -2,6 +2,7 @@
 
 ## Open
 
+- [T2] **`task blender-matrix` cannot run: the Blender image lacks three libraries, and its Q\*bert test file needs Blender 5.** Found 2026‑12‑17. Blender 4.0.2, 4.2.21 and 4.5.10 stop at `--version` without `libsm6`, `libice6` and `libgl1` (the script hides the message): add them to `docker/Dockerfile.blender` and `Dockerfile.blender.public`, rebuild when there is disk space, update the container registry. Then 4.0 and 4.2 still cannot open `qbert_practice.blend`, which `750a8db4a` saved with Blender 5: give the test a file they can read, with the stale golden (Parked). [What was found](docs/plans/2026-12-17-packed-textures-in-the-blend.md#verification).
 
 - [verify T4] **Advent 24 Buildings: add stars and a moon at night.** Will chose a sky whose colour changes with the time of day, with stars and a moon showing the actual current lunar phase at night (2026‑12‑13). The sky already changes colour in Follow the clock; Dusk stays the default. Built and checked on the desktop engine 2026‑12‑16 (35,114 triangles; moon phase within 2° of the US Naval Observatory, 2026 to 2050). On cast1 it holds 30 fps with every sky feature on or off (one run, camera still, no snow). Every star is its own actor since 2026‑12‑16, with live Star count, Star size, Twinkle strength, Twinkle speed and Twinkle style; the twinkle is stronger and quicker, and the chimney smoke ("stuck") is real puffs now. On cast1 it holds 30 fps with 240 large stars, and with snow and the moving camera. Since 2026‑12‑17 the stars twinkle as real ones do ("i think the stars twinkle too fast. model reality"): Natural is the default style, three times calmer, by elevation; three launches on cast1 hold 30 fps at the defaults and at Night. Merged 2026‑12‑17; Will on the stars, the same day: "stars ok". Remaining: his look at the smoke and the moon. See the [night-sky plan](docs/plans/2026-12-13-advent-night-sky.md) and [AM/PM cue audit](docs/investigations/2026-12-13-am-pm-cue-audit.md). <!-- agent:a5ffb58f621db5468 -->
 
@@ -301,6 +302,7 @@
 
 ## Done
 
+- ✅ 2026-12-17 — [packed-textures] Textures packed in a `.blend` are written out at export; Baseline builds from its `.blend`. See [plan](docs/plans/2026-12-17-packed-textures-in-the-blend.md).
 - ✅ 2026-11-21 — [forth-trig-words] Forth math words: verification steps 1–6 all PASS, recorded in `853d2849b`. See [plan](docs/plans/2026-11-21-forth-trig-words.md).
 - ✅ 2026-11-22 — [one-apk-app-and-dream] One APK is both the playable Aquarium app and its Dream (`org.worldfoundry.game.aquarium`). See [plan](docs/plans/2026-11-22-one-aquarium-apk.md).
 - ✅ 2026-11-10 — [reef-tiles-flowerpot] Reef surface tiles 0–6 repainted and the flowerpot rebuilt as *Goniopora*; Will approved both. See [plan](docs/plans/2026-11-08-reef-tanks-finish.md).
@@ -713,6 +715,8 @@ _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage 
 - [verify] **2026-12-05-gompa-texture-review-and-flags** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-05-gompa-texture-review-and-flags.md](docs/plans/2026-12-05-gompa-texture-review-and-flags.md)_  <!-- fp:aa8a263366e100ef -->
 - [verify] **2026-12-06-gompa-loading-screen** — Verification section present but no PASS recorded — run + record the steps. _from [2026-12-06-gompa-loading-screen.md](docs/plans/2026-12-06-gompa-loading-screen.md)_  <!-- fp:0b1f5df123d93f80 -->
 - [verify] **2026-11-21-cuckoo-village** — Verification section present but no PASS recorded — run + record the steps. _from [2026-11-21-cuckoo-village.md](docs/plans/2026-11-21-cuckoo-village.md)_  <!-- fp:d945669b9b752f6f -->
+- [ ] **(triage)** The object schemas (`.oad`) are part of the World Foundry tools, not of a level, so they stay outside the `.blend`. — _from [2026-12-17-packed-textures-in-the-blend.md](docs/plans/2026-12-17-packed-textures-in-the-blend.md)_  <!-- fp:e1a8e04ec89356fe -->
+- [ ] **(triage)** Packing pictures stays the author's choice (Blender: File → External Data → Pack Resources). Levels with loose files work as before. — _from [2026-12-17-packed-textures-in-the-blend.md](docs/plans/2026-12-17-packed-textures-in-the-blend.md)_  <!-- fp:f28c54f8f647ea41 -->
 <!-- END auto-captured-deferrals -->
 - [ ] **(triage)** A second machine, and the rule that picks one for each minute (D10). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:9ef908da50e937e2 -->
 - [ ] **(triage)** Sound (D8). — _from [2026-11-21-sixty-second-chain-reaction.md](docs/plans/2026-11-21-sixty-second-chain-reaction.md)_  <!-- fp:208c993d9c8f6dc6 -->
