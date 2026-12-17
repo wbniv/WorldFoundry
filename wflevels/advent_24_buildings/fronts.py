@@ -108,6 +108,36 @@ def sag_strips(quad, sag: float, uvs=None, steps: int = SAG_STEPS):
     return out
 
 
+def slate_uv(quad, tile: float):
+    """The slates' UVs for one face of a roof: u along the eaves and v down the slope (0 at the face's highest point), in repeats of the texture
+    `tile` metres across. They depend only on where a point lies in the face's plane, so a hip's trapezoid keeps straight rows however it is cut
+    into triangles. Taken from the face's normal, not from its first edge, which on a side slope is the slanted hip."""
+    a, b, c = quad[0], quad[1], quad[2]
+    u_, w_ = [q - p for p, q in zip(a, b)], [q - p for p, q in zip(a, c)]
+    n = [u_[1] * w_[2] - u_[2] * w_[1], u_[2] * w_[0] - u_[0] * w_[2], u_[0] * w_[1] - u_[1] * w_[0]]
+    size = math.hypot(*n) * (1 if n[2] >= 0 else -1)
+    n = [v / size for v in n]                                    # the upward unit normal
+    up = [-n[2] * n[0], -n[2] * n[1], 1 - n[2] * n[2]]           # world up, laid into the face
+    size = math.hypot(*up)
+    up = [v / size for v in up] if size > 1e-6 else [0.0, 1.0, 0.0]          # a flat top: the rows run across it
+    across = [up[1] * n[2] - up[2] * n[1], up[2] * n[0] - up[0] * n[2], up[0] * n[1] - up[1] * n[0]]
+    us = [sum(i * j for i, j in zip(p, across)) for p in quad]
+    vs = [sum(i * j for i, j in zip(p, up)) for p in quad]
+    return [((u - min(us)) / tile, (max(vs) - v) / tile) for u, v in zip(us, vs)]
+
+
+def soffits(roof, W: float, d: float, sag: float):
+    """The undersides of a fitted roof's overhanging slopes, 2 cm below them: [(points, outward)]. Roof faces are one-sided, so from below the
+    eaves (the side views of Inspect houses) an overhang without one is not drawn at all. Slopes that face the back are never seen from below."""
+    out = []
+    for pts, (ox, oy, oz) in roof:
+        if oy > 0 or not any(abs(x) > W / 2 + .02 or abs(y) > d / 2 + .02 for x, y, _ in pts):
+            continue
+        for strip, _ in sag_strips(pts, sag):
+            out.append(([(x, y, z - .02) for x, y, z in strip], (-ox, -oy, -oz)))
+    return out
+
+
 @dataclass
 class Fit:
     wall_h: float                      # the eave line above the ground (layout.BODY h)

@@ -486,6 +486,8 @@ for n in range(1, 25):
                     g.face(shift(pts), colour, snowy=key not in ('glass', 'gold', 'slate'), outward=outward)
         for pts, uvs, normal in fit.facade:     # the plain fronts show when the Painted facades checkbox is off
             g.face(shift(pts), ROOF if normal[2] > .3 else rgb, outward=normal)
+        for pts, outward in fronts.soffits(fit.roof, soft.w, d, soft.sag):
+            g.face(shift(pts), hexrgb('#4a3426'), outward=outward, snowy=False)       # closed eaves, seen from below
         for pts, outward in fit.roof:
             for strip, _ in fronts.sag_strips(shift(pts), soft.sag):
                 plain['roofs'].face(strip, ROOF, outward=outward)
@@ -810,11 +812,8 @@ if full_art:
         data = bpy.data.meshes.new(name)
         faces = []                                          # (points, uvs): quads, triangles and the strips of a sagging roof
         for quad in quads:
-            if world_tile:      # u along the first edge, v along the last: the slates keep one size on every roof
-                p0, p1, plast = [Vector(v) for v in (quad[0], quad[1], quad[-1])]
-                lu = (p1 - p0).length / world_tile
-                lv = (plast - p0).length / world_tile if len(quad) == 4 else (p1 - p0).cross(Vector(quad[2]) - p0).length / (p1 - p0).length / world_tile
-                tile = ((0, lv), (lu, lv), (lu, 0), (0, 0)) if len(quad) == 4 else ((0, lv), (lu, lv), (lu / 2, 0))
+            if world_tile:      # planar, along the eaves and down the slope: the slates keep one size and straight rows on every roof
+                tile = fronts.slate_uv(quad, world_tile)
             else:
                 tile = ((0, 1), (1, 1), (1, 0), (0, 0)) if len(quad) == 4 else ((0, 1), (1, 1), (.5, 0))
             faces += fronts.sag_strips(quad, getattr(quad, 'sag', 0.0), tile)
