@@ -118,15 +118,6 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑05‑12 | [Codemagic budget monitor](../plans/2026-05-12-codemagic-budget-monitor.md) | ✅ |
 | 2026‑05‑16 | [levcomp warns on actors outside the room](../plans/2026-05-16-levcomp-actor-outside-bbox-warning.md) | ✅ |
 
-## Devices: the coordinator
-
-| Date | Feature | Status |
-|---|---|---|
-| 2026‑10‑03 | [Shared device coordination](../plans/2026-10-03-chromecast-shared-device-coordination.md): reservations, queued jobs | ✅ |
-| 2026‑10‑04 | [Background installs](../plans/2026-10-04-chromecast-background-install.md), [several devices](../plans/2026-10-05-chromecast-multiple-device-commands.md) and [several APKs](../plans/2026-10-19-chromecast-multiple-apk-commands.md) per command | ✅ |
-| 2026‑10‑06 | [Runtime diagnostics over the debug bridge](../plans/2026-10-06-runtime-diagnostics-bridge.md); the coordinator [became its own project](../plans/2026-10-06-standalone-chromecast-coordinator.md) | ✅ |
-| 2026‑11‑06 | Recovery without reboots: [touch](../plans/2026-11-06-coordinator-touch-cancellation-recovery.md) and [installers](../plans/2026-11-07-coordinator-installer-self-recovery.md) | ✅ |
-
 ## The collaborative editor, `wf-edit`
 
 | Date | Feature | Status |
