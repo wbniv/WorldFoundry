@@ -47,3 +47,7 @@ On 26 November, Homeboard 4K Tester job J‑2ba2fe642904 ran on cast2. Its [capt
 ## Pixel touch verification
 
 After pairing and unlocking the Pixel, touch job J‑94b372597b17 completed using the observed landscape window bounds (113, 0, 2244, 1008). The [after capture](../diagnostics/android-4k-baseline-2026-11-25/pixel-touch-pass/touch-frame-002.png) shows Minute Machine after tapping its chooser row; the coordinator recorded both touch edges. This verifies that selection in this landscape configuration; rotation and settings-touch coverage remain open.
+
+## Background and foreground recovery
+
+Cast2 check J‑541ec88a46c4 sent Home, waited about three seconds and relaunched Clocks. The coordinator's `poke-resume` validator reported `resume-process-changed`: PID 2267 became PID 2423, so its same-process criterion failed. The host deliberately ends its engine process when stopped; that validator outcome cannot be treated as a same-process pass. The failure capture shows the chooser visible after relaunch, and the accumulated engine log records a new 3840×2160 surface and viewport. This supports recovery by process restart in this run, but not preservation of the prior scene or same-process surface recreation. Evidence: [resume result](../diagnostics/android-4k-baseline-2026-11-25/cast2-resume/resume.json), [capture](../diagnostics/android-4k-baseline-2026-11-25/cast2-resume/screenshot.png), [log](../diagnostics/android-4k-baseline-2026-11-25/cast2-resume/wf.log).
