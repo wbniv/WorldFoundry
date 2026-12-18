@@ -1,0 +1,893 @@
+docker.io/pytorch/pytorch@sha256:a55ff10111eb11f998884327d37361592e632899edd24fce99886b69289e33e6: Pulling from pytorch/pytorch
+43f89b94cd7d: Pulling fs layer
+dd4939a04761: Pulling fs layer
+a14a8a8a6ebc: Pulling fs layer
+7d61afc7a3ac: Pulling fs layer
+1532d9024b9c: Pulling fs layer
+04fc8a31fa53: Pulling fs layer
+8bd2762ffdd9: Pulling fs layer
+c78a04f5ba1b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b0d7cc89b769: Pulling fs layer
+2a5ee6fadd42: Pulling fs layer
+22ba0fb08ae2: Pulling fs layer
+5f6a8bf28537: Pulling fs layer
+4d37a6bba88f: Pulling fs layer
+58eb6f4c1dee: Pulling fs layer
+04fc8a31fa53: Download complete
+7d61afc7a3ac: Download complete
+2a5ee6fadd42: Download complete
+1532d9024b9c: Download complete
+8bd2762ffdd9: Download complete
+4f4fb700ef54: Download complete
+4d37a6bba88f: Download complete
+58eb6f4c1dee: Download complete
+dd4939a04761: Download complete
+c78a04f5ba1b: Download complete
+43f89b94cd7d: Download complete
+b0d7cc89b769: Download complete
+43f89b94cd7d: Pull complete
+dd4939a04761: Pull complete
+1532d9024b9c: Pull complete
+b0d7cc89b769: Pull complete
+04fc8a31fa53: Pull complete
+a14a8a8a6ebc: Download complete
+22ba0fb08ae2: Download complete
+a14a8a8a6ebc: Pull complete
+7d61afc7a3ac: Pull complete
+5f6a8bf28537: Download complete
+2a5ee6fadd42: Pull complete
+8bd2762ffdd9: Pull complete
+4d37a6bba88f: Pull complete
+22ba0fb08ae2: Pull complete
+c78a04f5ba1b: Pull complete
+5f6a8bf28537: Pull complete
+4f4fb700ef54: Pull complete
+58eb6f4c1dee: Pull complete
+Digest: sha256:a55ff10111eb11f998884327d37361592e632899edd24fce99886b69289e33e6
+Status: Downloaded newer image for pytorch/pytorch@sha256:a55ff10111eb11f998884327d37361592e632899edd24fce99886b69289e33e6
+docker.io/pytorch/pytorch@sha256:a55ff10111eb11f998884327d37361592e632899edd24fce99886b69289e33e6
+41e2530bb9c9aaae639a4a69b572205c0d6220b3a86df3f930142f288dd4d5a1
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package less.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14378 files and directories currently installed.)
+Preparing to unpack .../00-less_590-1ubuntu0.22.04.3_amd64.deb ...
+Unpacking less (590-1ubuntu0.22.04.3) ...
+Selecting previously unselected package libmd0:amd64.
+Preparing to unpack .../01-libmd0_1.0.4-1build1_amd64.deb ...
+Unpacking libmd0:amd64 (1.0.4-1build1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../02-libbsd0_0.11.5-1_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.5-1) ...
+Selecting previously unselected package libelf1:amd64.
+Preparing to unpack .../03-libelf1_0.186-1ubuntu0.1_amd64.deb ...
+Unpacking libelf1:amd64 (0.186-1ubuntu0.1) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../04-libexpat1_2.4.7-1ubuntu0.9_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.9) ...
+Selecting previously unselected package libglib2.0-0:amd64.
+Preparing to unpack .../05-libglib2.0-0_2.72.4-0ubuntu2.11_amd64.deb ...
+Unpacking libglib2.0-0:amd64 (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libglib2.0-data.
+Preparing to unpack .../06-libglib2.0-data_2.72.4-0ubuntu2.11_all.deb ...
+Unpacking libglib2.0-data (2.72.4-0ubuntu2.11) ...
+Selecting previously unselected package libicu70:amd64.
+Preparing to unpack .../07-libicu70_70.1-2_amd64.deb ...
+Unpacking libicu70:amd64 (70.1-2) ...
+Selecting previously unselected package libxml2:amd64.
+Preparing to unpack .../08-libxml2_2.9.13+dfsg-1ubuntu0.14_amd64.deb ...
+Unpacking libxml2:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Selecting previously unselected package shared-mime-info.
+Preparing to unpack .../09-shared-mime-info_2.1-2_amd64.deb ...
+Unpacking shared-mime-info (2.1-2) ...
+Selecting previously unselected package xdg-user-dirs.
+Preparing to unpack .../10-xdg-user-dirs_0.17-2ubuntu4_amd64.deb ...
+Unpacking xdg-user-dirs (0.17-2ubuntu4) ...
+Selecting previously unselected package libcbor0.8:amd64.
+Preparing to unpack .../11-libcbor0.8_0.8.0-2ubuntu1_amd64.deb ...
+Unpacking libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Selecting previously unselected package libdrm-common.
+Preparing to unpack .../12-libdrm-common_2.4.113-2~ubuntu0.22.04.1_all.deb ...
+Unpacking libdrm-common (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libdrm2:amd64.
+Preparing to unpack .../13-libdrm2_2.4.113-2~ubuntu0.22.04.1_amd64.deb ...
+Unpacking libdrm2:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../14-libedit2_3.1-20210910-1build1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20210910-1build1) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../15-libfido2-1_1.10.0-1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.10.0-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../16-libnghttp2-14_1.43.0-1ubuntu0.4_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../17-libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package libusb-1.0-0:amd64.
+Preparing to unpack .../18-libusb-1.0-0_2%3a1.0.25-1ubuntu2_amd64.deb ...
+Unpacking libusb-1.0-0:amd64 (2:1.0.25-1ubuntu2) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../19-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../20-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../21-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../22-libx11-data_2%3a1.7.5-1ubuntu0.4_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../23-libx11-6_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../24-libxext6_2%3a1.3.4-1build1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1build1) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../25-libxmuu1_2%3a1.1.3-3_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../26-openssh-client_1%3a8.9p1-3ubuntu0.18_amd64.deb ...
+Unpacking openssh-client (1:8.9p1-3ubuntu0.18) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../27-publicsuffix_20211207.1025-1_all.deb ...
+Unpacking publicsuffix (20211207.1025-1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../28-xauth_1%3a1.1-1build2_amd64.deb ...
+Unpacking xauth (1:1.1-1build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../29-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../30-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../31-libssh-4_0.9.6-2ubuntu0.22.04.8_amd64.deb ...
+Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.8) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../32-libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../33-liberror-perl_0.17029-1_all.deb ...
+Unpacking liberror-perl (0.17029-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../34-git-man_1%3a2.34.1-1ubuntu1.18_all.deb ...
+Unpacking git-man (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package git.
+Preparing to unpack .../35-git_1%3a2.34.1-1ubuntu1.18_amd64.deb ...
+Unpacking git (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package libdrm-amdgpu1:amd64.
+Preparing to unpack .../36-libdrm-amdgpu1_2.4.113-2~ubuntu0.22.04.1_amd64.deb ...
+Unpacking libdrm-amdgpu1:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libpciaccess0:amd64.
+Preparing to unpack .../37-libpciaccess0_0.16-3_amd64.deb ...
+Unpacking libpciaccess0:amd64 (0.16-3) ...
+Selecting previously unselected package libdrm-intel1:amd64.
+Preparing to unpack .../38-libdrm-intel1_2.4.113-2~ubuntu0.22.04.1_amd64.deb ...
+Unpacking libdrm-intel1:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libdrm-nouveau2:amd64.
+Preparing to unpack .../39-libdrm-nouveau2_2.4.113-2~ubuntu0.22.04.1_amd64.deb ...
+Unpacking libdrm-nouveau2:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libdrm-radeon1:amd64.
+Preparing to unpack .../40-libdrm-radeon1_2.4.113-2~ubuntu0.22.04.1_amd64.deb ...
+Unpacking libdrm-radeon1:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Selecting previously unselected package libwayland-server0:amd64.
+Preparing to unpack .../41-libwayland-server0_1.20.0-1ubuntu0.1_amd64.deb ...
+Unpacking libwayland-server0:amd64 (1.20.0-1ubuntu0.1) ...
+Selecting previously unselected package libxcb-randr0:amd64.
+Preparing to unpack .../42-libxcb-randr0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-randr0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libgbm1:amd64.
+Preparing to unpack .../43-libgbm1_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libgbm1:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libglapi-mesa:amd64.
+Preparing to unpack .../44-libglapi-mesa_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libglapi-mesa:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libwayland-client0:amd64.
+Preparing to unpack .../45-libwayland-client0_1.20.0-1ubuntu0.1_amd64.deb ...
+Unpacking libwayland-client0:amd64 (1.20.0-1ubuntu0.1) ...
+Selecting previously unselected package libx11-xcb1:amd64.
+Preparing to unpack .../46-libx11-xcb1_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-xcb1:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxcb-dri2-0:amd64.
+Preparing to unpack .../47-libxcb-dri2-0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-dri2-0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-dri3-0:amd64.
+Preparing to unpack .../48-libxcb-dri3-0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-dri3-0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-present0:amd64.
+Preparing to unpack .../49-libxcb-present0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-present0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-sync1:amd64.
+Preparing to unpack .../50-libxcb-sync1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-sync1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-xfixes0:amd64.
+Preparing to unpack .../51-libxcb-xfixes0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-xfixes0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxshmfence1:amd64.
+Preparing to unpack .../52-libxshmfence1_1.3-1build4_amd64.deb ...
+Unpacking libxshmfence1:amd64 (1.3-1build4) ...
+Selecting previously unselected package libegl-mesa0:amd64.
+Preparing to unpack .../53-libegl-mesa0_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libegl-mesa0:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libgl1-amber-dri:amd64.
+Preparing to unpack .../54-libgl1-amber-dri_21.3.9-0ubuntu1~22.04.2_amd64.deb ...
+Unpacking libgl1-amber-dri:amd64 (21.3.9-0ubuntu1~22.04.2) ...
+Selecting previously unselected package libllvm15:amd64.
+Preparing to unpack .../55-libllvm15_1%3a15.0.7-0ubuntu0.22.04.3_amd64.deb ...
+Unpacking libllvm15:amd64 (1:15.0.7-0ubuntu0.22.04.3) ...
+Selecting previously unselected package libsensors-config.
+Preparing to unpack .../56-libsensors-config_1%3a3.6.0-7ubuntu1_all.deb ...
+Unpacking libsensors-config (1:3.6.0-7ubuntu1) ...
+Selecting previously unselected package libsensors5:amd64.
+Preparing to unpack .../57-libsensors5_1%3a3.6.0-7ubuntu1_amd64.deb ...
+Unpacking libsensors5:amd64 (1:3.6.0-7ubuntu1) ...
+Selecting previously unselected package libgl1-mesa-dri:amd64.
+Preparing to unpack .../58-libgl1-mesa-dri_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libgl1-mesa-dri:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libxcb-glx0:amd64.
+Preparing to unpack .../59-libxcb-glx0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-glx0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxcb-shm0:amd64.
+Preparing to unpack .../60-libxcb-shm0_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb-shm0:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libxfixes3:amd64.
+Preparing to unpack .../61-libxfixes3_1%3a6.0.0-1_amd64.deb ...
+Unpacking libxfixes3:amd64 (1:6.0.0-1) ...
+Selecting previously unselected package libxxf86vm1:amd64.
+Preparing to unpack .../62-libxxf86vm1_1%3a1.1.4-1build3_amd64.deb ...
+Unpacking libxxf86vm1:amd64 (1:1.1.4-1build3) ...
+Selecting previously unselected package libglx-mesa0:amd64.
+Preparing to unpack .../63-libglx-mesa0_23.2.1-1ubuntu3.1~22.04.4_amd64.deb ...
+Unpacking libglx-mesa0:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Selecting previously unselected package libglvnd0:amd64.
+Preparing to unpack .../64-libglvnd0_1.4.0-1_amd64.deb ...
+Unpacking libglvnd0:amd64 (1.4.0-1) ...
+Selecting previously unselected package libegl1:amd64.
+Preparing to unpack .../65-libegl1_1.4.0-1_amd64.deb ...
+Unpacking libegl1:amd64 (1.4.0-1) ...
+Selecting previously unselected package libglx0:amd64.
+Preparing to unpack .../66-libglx0_1.4.0-1_amd64.deb ...
+Unpacking libglx0:amd64 (1.4.0-1) ...
+Selecting previously unselected package libgl1:amd64.
+Preparing to unpack .../67-libgl1_1.4.0-1_amd64.deb ...
+Unpacking libgl1:amd64 (1.4.0-1) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.9) ...
+Setting up libwayland-server0:amd64 (1.20.0-1ubuntu0.1) ...
+Setting up libpciaccess0:amd64 (0.16-3) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up xdg-user-dirs (0.17-2ubuntu4) ...
+Setting up libglib2.0-0:amd64 (2.72.4-0ubuntu2.11) ...
+No schema files found: doing nothing.
+Setting up libglvnd0:amd64 (1.4.0-1) ...
+Setting up libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libsensors-config (1:3.6.0-7ubuntu1) ...
+Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Setting up less (590-1ubuntu0.22.04.3) ...
+Setting up liberror-perl (0.17029-1) ...
+Setting up libglib2.0-data (2.72.4-0ubuntu2.11) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.4) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Setting up libsensors5:amd64 (1:3.6.0-7ubuntu1) ...
+Setting up libglapi-mesa:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.8) ...
+Setting up libmd0:amd64 (1.0.4-1build1) ...
+Setting up libxshmfence1:amd64 (1.3-1build4) ...
+Setting up git-man (1:2.34.1-1ubuntu1.18) ...
+Setting up libusb-1.0-0:amd64 (2:1.0.25-1ubuntu2) ...
+Setting up libfido2-1:amd64 (1.10.0-1) ...
+Setting up libbsd0:amd64 (0.11.5-1) ...
+Setting up libdrm-common (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libelf1:amd64 (0.186-1ubuntu0.1) ...
+Setting up publicsuffix (20211207.1025-1) ...
+Setting up libicu70:amd64 (70.1-2) ...
+Setting up libwayland-client0:amd64 (1.20.0-1ubuntu0.1) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-xfixes0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-glx0:amd64 (1.14-3ubuntu3) ...
+Setting up libedit2:amd64 (3.1-20210910-1build1) ...
+Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up libxcb-shm0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-present0:amd64 (1.14-3ubuntu3) ...
+Setting up libxcb-sync1:amd64 (1.14-3ubuntu3) ...
+Setting up git (1:2.34.1-1ubuntu1.18) ...
+Setting up libxcb-dri2-0:amd64 (1.14-3ubuntu3) ...
+Setting up libdrm2:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libxcb-randr0:amd64 (1.14-3ubuntu3) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up libxml2:amd64 (2.9.13+dfsg-1ubuntu0.14) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3) ...
+Setting up libdrm-amdgpu1:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libxcb-dri3-0:amd64 (1.14-3ubuntu3) ...
+Setting up libx11-xcb1:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up libdrm-nouveau2:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libgbm1:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libdrm-radeon1:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up openssh-client (1:8.9p1-3ubuntu0.18) ...
+update-alternatives: using /usr/bin/ssh to provide /usr/bin/rsh (rsh) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rsh.1.gz because associated file /usr/share/man/man1/ssh.1.gz (of link group rsh) doesn't exist
+update-alternatives: using /usr/bin/slogin to provide /usr/bin/rlogin (rlogin) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rlogin.1.gz because associated file /usr/share/man/man1/slogin.1.gz (of link group rlogin) doesn't exist
+update-alternatives: using /usr/bin/scp to provide /usr/bin/rcp (rcp) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rcp.1.gz because associated file /usr/share/man/man1/scp.1.gz (of link group rcp) doesn't exist
+Setting up libdrm-intel1:amd64 (2.4.113-2~ubuntu0.22.04.1) ...
+Setting up libxext6:amd64 (2:1.3.4-1build1) ...
+Setting up libxxf86vm1:amd64 (1:1.1.4-1build3) ...
+Setting up libegl-mesa0:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libxfixes3:amd64 (1:6.0.0-1) ...
+Setting up shared-mime-info (2.1-2) ...
+Setting up xauth (1:1.1-1build2) ...
+Setting up libllvm15:amd64 (1:15.0.7-0ubuntu0.22.04.3) ...
+Setting up libegl1:amd64 (1.4.0-1) ...
+Setting up libgl1-amber-dri:amd64 (21.3.9-0ubuntu1~22.04.2) ...
+Setting up libgl1-mesa-dri:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libglx-mesa0:amd64 (23.2.1-1ubuntu3.1~22.04.4) ...
+Setting up libglx0:amd64 (1.4.0-1) ...
+Setting up libgl1:amd64 (1.4.0-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.4) ...
+Cloning into '/opt/TRELLIS'...
+Submodule 'trellis/representations/mesh/flexicubes' (https://github.com/MaxtirError/FlexiCubes.git) registered for path 'trellis/representations/mesh/flexicubes'
+Cloning into '/opt/TRELLIS/trellis/representations/mesh/flexicubes'...
+Submodule path 'trellis/representations/mesh/flexicubes': checked out '815e075a2a400d06c48d94c347674344ed6ae5c5'
+Note: switching to '193e0502b5cb3eb5997ec457d5340e95d09b158e'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 193e050 Merge pull request #364 from danfiedler-msft/danfiedler/pin-actions
+Requirement already satisfied: numpy==1.26.4 in /opt/conda/lib/python3.11/site-packages (1.26.4)
+Requirement already satisfied: pillow in /opt/conda/lib/python3.11/site-packages (10.4.0)
+Collecting imageio
+  Downloading imageio-2.38.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting imageio-ffmpeg
+  Downloading imageio_ffmpeg-0.8.1-py3-none-manylinux_2_28_x86_64.whl.metadata (1.5 kB)
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.11/site-packages (4.66.4)
+Collecting easydict
+  Downloading easydict-1.14-py3-none-any.whl.metadata (2.9 kB)
+Collecting scipy
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 3.0 MB/s eta 0:00:00
+Requirement already satisfied: ninja in /opt/conda/lib/python3.11/site-packages (1.11.1.1)
+Collecting rembg==2.0.59
+  Downloading rembg-2.0.59-py3-none-any.whl.metadata (17 kB)
+Collecting onnxruntime
+  Downloading onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting trimesh
+  Downloading trimesh-5.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting huggingface-hub==0.27.1
+  Downloading huggingface_hub-0.27.1-py3-none-any.whl.metadata (13 kB)
+Collecting transformers==4.46.3
+  Downloading transformers-4.46.3-py3-none-any.whl.metadata (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.1/44.1 kB 4.6 MB/s eta 0:00:00
+Collecting opencv-python-headless==4.10.0.84
+  Downloading opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting plyfile
+  Downloading plyfile-1.1.5-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 4.5 MB/s eta 0:00:00
+Collecting open3d==0.18.0
+  Downloading open3d-0.18.0-cp311-cp311-manylinux_2_27_x86_64.whl.metadata (4.2 kB)
+Requirement already satisfied: jsonschema in /opt/conda/lib/python3.11/site-packages (from rembg==2.0.59) (4.19.2)
+Collecting pooch (from rembg==2.0.59)
+  Downloading pooch-1.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting pymatting (from rembg==2.0.59)
+  Downloading pymatting-1.1.16-py3-none-any.whl.metadata (9.1 kB)
+Collecting scikit-image (from rembg==2.0.59)
+  Downloading scikit_image-0.26.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.27.1) (3.13.1)
+Requirement already satisfied: fsspec>=2023.5.0 in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.27.1) (2024.6.1)
+Requirement already satisfied: packaging>=20.9 in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.27.1) (24.1)
+Requirement already satisfied: pyyaml>=5.1 in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.27.1) (6.0.1)
+Requirement already satisfied: requests in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.27.1) (2.32.3)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.27.1) (4.11.0)
+Collecting regex!=2019.12.17 (from transformers==4.46.3)
+  Downloading regex-2026.11.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 kB 4.4 MB/s eta 0:00:00
+Collecting tokenizers<0.21,>=0.20 (from transformers==4.46.3)
+  Downloading tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors>=0.4.1 (from transformers==4.46.3)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting dash>=2.6.0 (from open3d==0.18.0)
+  Downloading dash-4.5.0-py3-none-any.whl.metadata (11 kB)
+Collecting werkzeug>=2.2.3 (from open3d==0.18.0)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting nbformat>=5.7.0 (from open3d==0.18.0)
+  Downloading nbformat-5.11.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting configargparse (from open3d==0.18.0)
+  Downloading configargparse-1.9.0-py3-none-any.whl.metadata (24 kB)
+Collecting ipywidgets>=8.0.4 (from open3d==0.18.0)
+  Downloading ipywidgets-8.1.9-py3-none-any.whl.metadata (2.4 kB)
+Collecting addict (from open3d==0.18.0)
+  Downloading addict-2.4.0-py3-none-any.whl.metadata (1.0 kB)
+Collecting matplotlib>=3 (from open3d==0.18.0)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 4.8 MB/s eta 0:00:00
+Collecting pandas>=1.0 (from open3d==0.18.0)
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 5.7 MB/s eta 0:00:00
+Collecting scikit-learn>=0.21 (from open3d==0.18.0)
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting pyquaternion (from open3d==0.18.0)
+  Downloading pyquaternion-0.9.9-py3-none-any.whl.metadata (1.4 kB)
+Collecting flatbuffers (from onnxruntime)
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting protobuf>=4.25.8 (from onnxruntime)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+INFO: pip is looking at multiple versions of plyfile to determine which version is compatible with other requirements. This could take a while.
+Collecting plyfile
+  Downloading plyfile-1.1.4-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 4.9 MB/s eta 0:00:00
+  Downloading plyfile-1.1.3-py3-none-any.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 4.6 MB/s eta 0:00:00
+Collecting Flask<3.2,>=1.0.4 (from dash>=2.6.0->open3d==0.18.0)
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting plotly>=5.0.0 (from dash>=2.6.0->open3d==0.18.0)
+  Downloading plotly-7.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting importlib-metadata (from dash>=2.6.0->open3d==0.18.0)
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting retrying (from dash>=2.6.0->open3d==0.18.0)
+  Downloading retrying-1.4.2-py3-none-any.whl.metadata (5.5 kB)
+Collecting nest-asyncio (from dash>=2.6.0->open3d==0.18.0)
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: setuptools in /opt/conda/lib/python3.11/site-packages (from dash>=2.6.0->open3d==0.18.0) (69.5.1)
+Collecting janus>=1.0.0 (from dash>=2.6.0->open3d==0.18.0)
+  Downloading janus-2.0.0-py3-none-any.whl.metadata (5.3 kB)
+Collecting pydantic>=2.10 (from dash>=2.6.0->open3d==0.18.0)
+  Downloading pydantic-2.14.3-py3-none-any.whl.metadata (141 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 141.5/141.5 kB 6.6 MB/s eta 0:00:00
+Collecting comm (from dash>=2.6.0->open3d==0.18.0)
+  Downloading comm-0.2.3-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: ipython>=6.1.0 in /opt/conda/lib/python3.11/site-packages (from ipywidgets>=8.0.4->open3d==0.18.0) (8.25.0)
+Requirement already satisfied: traitlets>=4.3.1 in /opt/conda/lib/python3.11/site-packages (from ipywidgets>=8.0.4->open3d==0.18.0) (5.14.3)
+Collecting widgetsnbextension~=4.0.16 (from ipywidgets>=8.0.4->open3d==0.18.0)
+  Downloading widgetsnbextension-4.0.16-py3-none-any.whl.metadata (1.6 kB)
+Collecting jupyterlab_widgets~=3.0.17 (from ipywidgets>=8.0.4->open3d==0.18.0)
+  Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl.metadata (20 kB)
+Collecting contourpy>=1.0.1 (from matplotlib>=3->open3d==0.18.0)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib>=3->open3d==0.18.0)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib>=3->open3d==0.18.0)
+  Downloading fonttools-4.68.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (139 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.9/139.9 kB 7.1 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib>=3->open3d==0.18.0)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib>=3->open3d==0.18.0)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib>=3->open3d==0.18.0)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting fastjsonschema>=2.15 (from nbformat>=5.7.0->open3d==0.18.0)
+  Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+Collecting jupyter-core!=5.0.*,>=4.12 (from nbformat>=5.7.0->open3d==0.18.0)
+  Downloading jupyter_core-5.9.1-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: attrs>=22.2.0 in /opt/conda/lib/python3.11/site-packages (from jsonschema->rembg==2.0.59) (23.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /opt/conda/lib/python3.11/site-packages (from jsonschema->rembg==2.0.59) (2023.7.1)
+Requirement already satisfied: referencing>=0.28.4 in /opt/conda/lib/python3.11/site-packages (from jsonschema->rembg==2.0.59) (0.30.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /opt/conda/lib/python3.11/site-packages (from jsonschema->rembg==2.0.59) (0.10.6)
+Requirement already satisfied: pytz>=2020.1 in /opt/conda/lib/python3.11/site-packages (from pandas>=1.0->open3d==0.18.0) (2024.1)
+Collecting tzdata>=2022.7 (from pandas>=1.0->open3d==0.18.0)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting joblib>=1.4.0 (from scikit-learn>=0.21->open3d==0.18.0)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=0.21->open3d==0.18.0)
+  Downloading narwhals-2.28.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=0.21->open3d==0.18.0)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/conda/lib/python3.11/site-packages (from werkzeug>=2.2.3->open3d==0.18.0) (2.1.3)
+Requirement already satisfied: platformdirs>=2.5.0 in /opt/conda/lib/python3.11/site-packages (from pooch->rembg==2.0.59) (3.10.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.27.1) (2.0.4)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.27.1) (3.7)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.27.1) (2.2.2)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.27.1) (2024.7.4)
+Collecting numba>=0.60.0 (from pymatting->rembg==2.0.59)
+  Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Requirement already satisfied: networkx>=3.0 in /opt/conda/lib/python3.11/site-packages (from scikit-image->rembg==2.0.59) (3.3)
+Collecting tifffile>=2022.8.12 (from scikit-image->rembg==2.0.59)
+  Downloading tifffile-2026.3.3-py3-none-any.whl.metadata (31 kB)
+Collecting lazy-loader>=0.4 (from scikit-image->rembg==2.0.59)
+  Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting blinker>=1.9.0 (from Flask<3.2,>=1.0.4->dash>=2.6.0->open3d==0.18.0)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: click>=8.1.3 in /opt/conda/lib/python3.11/site-packages (from Flask<3.2,>=1.0.4->dash>=2.6.0->open3d==0.18.0) (8.1.7)
+Collecting itsdangerous>=2.2.0 (from Flask<3.2,>=1.0.4->dash>=2.6.0->open3d==0.18.0)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/conda/lib/python3.11/site-packages (from Flask<3.2,>=1.0.4->dash>=2.6.0->open3d==0.18.0) (3.1.4)
+Requirement already satisfied: decorator in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (5.1.1)
+Requirement already satisfied: jedi>=0.16 in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.19.1)
+Requirement already satisfied: matplotlib-inline in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.1.6)
+Requirement already satisfied: prompt-toolkit<3.1.0,>=3.0.41 in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (3.0.43)
+Requirement already satisfied: pygments>=2.4.0 in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (2.15.1)
+Requirement already satisfied: stack-data in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.2.0)
+Requirement already satisfied: pexpect>4.3 in /opt/conda/lib/python3.11/site-packages (from ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (4.8.0)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=0.21->open3d==0.18.0)
+  Downloading cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.60.0->pymatting->rembg==2.0.59)
+  Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.10->dash>=2.6.0->open3d==0.18.0)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.4 (from pydantic>=2.10->dash>=2.6.0->open3d==0.18.0)
+  Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=3.7.4.3 (from huggingface-hub==0.27.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.10->dash>=2.6.0->open3d==0.18.0)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting zipp>=3.20 (from importlib-metadata->dash>=2.6.0->open3d==0.18.0)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib-metadata->dash>=2.6.0->open3d==0.18.0)
+  Downloading lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Requirement already satisfied: parso<0.9.0,>=0.8.3 in /opt/conda/lib/python3.11/site-packages (from jedi>=0.16->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.8.3)
+Requirement already satisfied: ptyprocess>=0.5 in /opt/conda/lib/python3.11/site-packages (from pexpect>4.3->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.7.0)
+Requirement already satisfied: wcwidth in /opt/conda/lib/python3.11/site-packages (from prompt-toolkit<3.1.0,>=3.0.41->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.2.5)
+Requirement already satisfied: executing in /opt/conda/lib/python3.11/site-packages (from stack-data->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.8.3)
+Requirement already satisfied: asttokens in /opt/conda/lib/python3.11/site-packages (from stack-data->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (2.0.5)
+Requirement already satisfied: pure-eval in /opt/conda/lib/python3.11/site-packages (from stack-data->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (0.2.2)
+Requirement already satisfied: six in /opt/conda/lib/python3.11/site-packages (from asttokens->stack-data->ipython>=6.1.0->ipywidgets>=8.0.4->open3d==0.18.0) (1.16.0)
+Downloading rembg-2.0.59-py3-none-any.whl (39 kB)
+Downloading huggingface_hub-0.27.1-py3-none-any.whl (450 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 450.7/450.7 kB 8.9 MB/s eta 0:00:00
+Downloading transformers-4.46.3-py3-none-any.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 22.9 MB/s eta 0:00:00
+Downloading opencv_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (49.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 49.9/49.9 MB 21.0 MB/s eta 0:00:00
+Downloading open3d-0.18.0-cp311-cp311-manylinux_2_27_x86_64.whl (399.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 399.7/399.7 MB 3.3 MB/s eta 0:00:00
+Downloading imageio-2.38.1-py3-none-any.whl (328 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 328.4/328.4 kB 5.2 MB/s eta 0:00:00
+Downloading imageio_ffmpeg-0.8.1-py3-none-manylinux_2_28_x86_64.whl (68.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 9.4 MB/s eta 0:00:00
+Downloading easydict-1.14-py3-none-any.whl (6.9 kB)
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 18.4 MB/s eta 0:00:00
+Downloading onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl (27.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 19.2 MB/s eta 0:00:00
+Downloading trimesh-5.2.1-py3-none-any.whl (754 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 754.2/754.2 kB 20.4 MB/s eta 0:00:00
+Downloading plyfile-1.1.3-py3-none-any.whl (36 kB)
+Downloading dash-4.5.0-py3-none-any.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 23.7 MB/s eta 0:00:00
+Downloading ipywidgets-8.1.9-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.1/140.1 kB 17.7 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 25.7 MB/s eta 0:00:00
+Downloading nbformat-5.11.1-py3-none-any.whl (79 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 kB 13.4 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 23.5 MB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 18.3 MB/s eta 0:00:00
+Downloading regex-2026.11.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (805 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.0/806.0 kB 18.6 MB/s eta 0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.0/516.0 kB 18.9 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 7.0 MB/s eta 0:00:00
+Downloading tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 2.7 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 2.7 MB/s eta 0:00:00
+Downloading addict-2.4.0-py3-none-any.whl (3.8 kB)
+Downloading configargparse-1.9.0-py3-none-any.whl (37 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 kB 9.6 MB/s eta 0:00:00
+Downloading pymatting-1.1.16-py3-none-any.whl (56 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 8.2 MB/s eta 0:00:00
+Downloading pyquaternion-0.9.9-py3-none-any.whl (14 kB)
+Downloading scikit_image-0.26.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (13.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 10.4 MB/s eta 0:00:00
+Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 11.1 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 10.3 MB/s eta 0:00:00
+Downloading fonttools-4.68.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 13.5 MB/s eta 0:00:00
+Downloading janus-2.0.0-py3-none-any.whl (12 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 13.2 MB/s eta 0:00:00
+Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl (217 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.3/217.3 kB 12.0 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 14.9 MB/s eta 0:00:00
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading narwhals-2.28.0-py3-none-any.whl (490 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 490.6/490.6 kB 14.6 MB/s eta 0:00:00
+Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 16.7 MB/s eta 0:00:00
+Downloading plotly-7.1.0-py3-none-any.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 18.2 MB/s eta 0:00:00
+Downloading pydantic-2.14.3-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.1/494.1 kB 16.9 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 19.5 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 7.8 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 14.7 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 12.9 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tifffile-2026.3.3-py3-none-any.whl (243 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.0/244.0 kB 14.8 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 17.4 MB/s eta 0:00:00
+Downloading widgetsnbextension-4.0.16-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 21.0 MB/s eta 0:00:00
+Downloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Downloading retrying-1.4.2-py3-none-any.whl (10 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 11.0 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Installing collected packages: flatbuffers, easydict, addict, zipp, widgetsnbextension, werkzeug, tzdata, typing-extensions, trimesh, tifffile, threadpoolctl, scipy, safetensors, retrying, regex, pyquaternion, pyparsing, protobuf, plyfile, opencv-python-headless, nest-asyncio, narwhals, llvmlite, lazy-loader, lazy-importer, kiwisolver, jupyterlab_widgets, jupyter-core, janus, itsdangerous, imageio-ffmpeg, imageio, fonttools, fastjsonschema, cycler, contourpy, configargparse, comm, cloudpickle, blinker, annotated-types, typing-inspection, scikit-image, python-dateutil, pydantic-core, pooch, plotly, onnxruntime, numba, joblib, importlib-metadata, huggingface-hub, Flask, tokenizers, scikit-learn, pymatting, pydantic, pandas, matplotlib, transformers, rembg, nbformat, ipywidgets, dash, open3d
+  Attempting uninstall: typing-extensions
+    Found existing installation: typing_extensions 4.11.0
+    Uninstalling typing_extensions-4.11.0:
+      Successfully uninstalled typing_extensions-4.11.0
+Successfully installed Flask-3.1.3 addict-2.4.0 annotated-types-0.8.0 blinker-1.9.0 cloudpickle-3.1.2 comm-0.2.3 configargparse-1.9.0 contourpy-1.3.3 cycler-0.12.1 dash-4.5.0 easydict-1.14 fastjsonschema-2.22.3 flatbuffers-25.12.19 fonttools-4.68.0 huggingface-hub-0.27.1 imageio-2.38.1 imageio-ffmpeg-0.8.1 importlib-metadata-10.2.0 ipywidgets-8.1.9 itsdangerous-2.2.0 janus-2.0.0 joblib-1.6.0 jupyter-core-5.9.1 jupyterlab_widgets-3.0.17 kiwisolver-1.5.1 lazy-importer-0.1.0 lazy-loader-0.6 llvmlite-0.50.0 matplotlib-3.11.2 narwhals-2.28.0 nbformat-5.11.1 nest-asyncio-1.6.0 numba-0.68.1 onnxruntime-1.32.0 open3d-0.18.0 opencv-python-headless-4.10.0.84 pandas-2.2.3 plotly-7.1.0 plyfile-1.1.3 pooch-1.9.0 protobuf-7.36.2 pydantic-2.14.3 pydantic-core-2.50.4 pymatting-1.1.16 pyparsing-3.3.3 pyquaternion-0.9.9 python-dateutil-4.0.0 regex-2026.11.9 rembg-2.0.59 retrying-1.4.2 safetensors-0.8.0 scikit-image-0.26.0 scikit-learn-1.9.1 scipy-1.17.1 threadpoolctl-3.8.0 tifffile-2026.3.3 tokenizers-0.20.3 transformers-4.46.3 trimesh-5.2.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 werkzeug-3.1.9 widgetsnbextension-4.0.16 zipp-4.1.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Looking in indexes: https://download.pytorch.org/whl/cu121
+Collecting xformers==0.0.27.post2
+  Downloading https://download.pytorch.org/whl/cu121/xformers-0.0.27.post2-cp311-cp311-manylinux2014_x86_64.whl (20.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.8/20.8 MB 88.0 MB/s eta 0:00:00
+Requirement already satisfied: numpy in /opt/conda/lib/python3.11/site-packages (from xformers==0.0.27.post2) (1.26.4)
+Requirement already satisfied: torch==2.4.0 in /opt/conda/lib/python3.11/site-packages (from xformers==0.0.27.post2) (2.4.0)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.11/site-packages (from torch==2.4.0->xformers==0.0.27.post2) (3.13.1)
+Requirement already satisfied: typing-extensions>=4.8.0 in /opt/conda/lib/python3.11/site-packages (from torch==2.4.0->xformers==0.0.27.post2) (4.16.0)
+Requirement already satisfied: sympy in /opt/conda/lib/python3.11/site-packages (from torch==2.4.0->xformers==0.0.27.post2) (1.13.1)
+Requirement already satisfied: networkx in /opt/conda/lib/python3.11/site-packages (from torch==2.4.0->xformers==0.0.27.post2) (3.3)
+Requirement already satisfied: jinja2 in /opt/conda/lib/python3.11/site-packages (from torch==2.4.0->xformers==0.0.27.post2) (3.1.4)
+Requirement already satisfied: fsspec in /opt/conda/lib/python3.11/site-packages (from torch==2.4.0->xformers==0.0.27.post2) (2024.6.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/conda/lib/python3.11/site-packages (from jinja2->torch==2.4.0->xformers==0.0.27.post2) (2.1.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/conda/lib/python3.11/site-packages (from sympy->torch==2.4.0->xformers==0.0.27.post2) (1.3.0)
+Installing collected packages: xformers
+Successfully installed xformers-0.0.27.post2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Collecting spconv-cu120
+  Downloading spconv_cu120-2.3.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting pccm>=0.4.0 (from spconv-cu120)
+  Downloading pccm-0.4.16-py3-none-any.whl.metadata (1.1 kB)
+Collecting ccimport>=0.4.0 (from spconv-cu120)
+  Downloading ccimport-0.4.4-py3-none-any.whl.metadata (1.4 kB)
+Collecting pybind11>=2.6.0 (from spconv-cu120)
+  Downloading pybind11-3.1.0-py3-none-any.whl.metadata (10 kB)
+Collecting fire (from spconv-cu120)
+  Downloading fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)
+Requirement already satisfied: numpy in /opt/conda/lib/python3.11/site-packages (from spconv-cu120) (1.26.4)
+Collecting cumm-cu120<0.5.0,>=0.4.5 (from spconv-cu120)
+  Downloading cumm_cu120-0.4.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.3 kB)
+Requirement already satisfied: ninja in /opt/conda/lib/python3.11/site-packages (from ccimport>=0.4.0->spconv-cu120) (1.11.1.1)
+Requirement already satisfied: requests in /opt/conda/lib/python3.11/site-packages (from ccimport>=0.4.0->spconv-cu120) (2.32.3)
+Collecting lark>=1.0.0 (from pccm>=0.4.0->spconv-cu120)
+  Downloading lark-1.3.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting portalocker>=2.3.2 (from pccm>=0.4.0->spconv-cu120)
+  Downloading portalocker-4.4.2-py3-none-any.whl.metadata (10 kB)
+Collecting termcolor (from fire->spconv-cu120)
+  Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/conda/lib/python3.11/site-packages (from requests->ccimport>=0.4.0->spconv-cu120) (2.0.4)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.11/site-packages (from requests->ccimport>=0.4.0->spconv-cu120) (3.7)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/conda/lib/python3.11/site-packages (from requests->ccimport>=0.4.0->spconv-cu120) (2.2.2)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.11/site-packages (from requests->ccimport>=0.4.0->spconv-cu120) (2024.7.4)
+Downloading spconv_cu120-2.3.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (76.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 76.3/76.3 MB 22.8 MB/s eta 0:00:00
+Downloading ccimport-0.4.4-py3-none-any.whl (27 kB)
+Downloading cumm_cu120-0.4.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.2/26.2 MB 78.3 MB/s eta 0:00:00
+Downloading pccm-0.4.16-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.7/73.7 kB 12.9 MB/s eta 0:00:00
+Downloading pybind11-3.1.0-py3-none-any.whl (319 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 319.4/319.4 kB 46.2 MB/s eta 0:00:00
+Downloading fire-0.7.1-py3-none-any.whl (115 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 115.9/115.9 kB 21.0 MB/s eta 0:00:00
+Downloading lark-1.3.1-py3-none-any.whl (113 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 113.2/113.2 kB 20.0 MB/s eta 0:00:00
+Downloading portalocker-4.4.2-py3-none-any.whl (129 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 129.7/129.7 kB 23.1 MB/s eta 0:00:00
+Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Installing collected packages: termcolor, pybind11, portalocker, lark, fire, ccimport, pccm, cumm-cu120, spconv-cu120
+Successfully installed ccimport-0.4.4 cumm-cu120-0.4.11 fire-0.7.1 lark-1.3.1 pccm-0.4.16 portalocker-4.4.2 pybind11-3.1.0 spconv-cu120-2.3.6 termcolor-3.3.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Looking in links: https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121.html
+Collecting kaolin==0.17.0
+  Downloading https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121/kaolin-0.17.0-cp311-cp311-linux_x86_64.whl (5.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 31.5 MB/s eta 0:00:00
+Collecting ipycanvas (from kaolin==0.17.0)
+  Downloading ipycanvas-0.14.3-py2.py3-none-any.whl.metadata (6.6 kB)
+Collecting ipyevents (from kaolin==0.17.0)
+  Downloading ipyevents-2.0.4-py3-none-any.whl.metadata (3.0 kB)
+Collecting jupyter-client<8 (from kaolin==0.17.0)
+  Downloading jupyter_client-7.4.9-py3-none-any.whl.metadata (8.5 kB)
+Requirement already satisfied: flask in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (3.1.3)
+Collecting tornado (from kaolin==0.17.0)
+  Downloading tornado-6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.6 kB)
+Requirement already satisfied: comm>=0.1.3 in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (0.2.3)
+Collecting usd-core (from kaolin==0.17.0)
+  Downloading usd_core-26.11-cp311-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.8 kB)
+Requirement already satisfied: numpy<2.0 in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (1.26.4)
+Requirement already satisfied: pybind11 in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (3.1.0)
+Requirement already satisfied: Pillow>=8.0.0 in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (10.4.0)
+Requirement already satisfied: tqdm>=4.51.0 in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (4.66.4)
+Requirement already satisfied: scipy in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (1.17.1)
+Collecting pygltflib (from kaolin==0.17.0)
+  Downloading pygltflib-1.16.5-py3-none-any.whl.metadata (33 kB)
+Collecting warp-lang (from kaolin==0.17.0)
+  Downloading warp_lang-1.19.0-py3-none-manylinux_2_28_x86_64.whl.metadata (26 kB)
+Requirement already satisfied: ipython in /opt/conda/lib/python3.11/site-packages (from kaolin==0.17.0) (8.25.0)
+Collecting entrypoints (from jupyter-client<8->kaolin==0.17.0)
+  Downloading entrypoints-0.4.2-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: jupyter-core>=4.9.2 in /opt/conda/lib/python3.11/site-packages (from jupyter-client<8->kaolin==0.17.0) (5.9.1)
+Requirement already satisfied: nest-asyncio>=1.5.4 in /opt/conda/lib/python3.11/site-packages (from jupyter-client<8->kaolin==0.17.0) (1.6.0)
+Requirement already satisfied: python-dateutil>=2.8.2 in /opt/conda/lib/python3.11/site-packages (from jupyter-client<8->kaolin==0.17.0) (4.0.0)
+Collecting pyzmq>=23.0 (from jupyter-client<8->kaolin==0.17.0)
+  Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Requirement already satisfied: traitlets in /opt/conda/lib/python3.11/site-packages (from jupyter-client<8->kaolin==0.17.0) (5.14.3)
+Requirement already satisfied: blinker>=1.9.0 in /opt/conda/lib/python3.11/site-packages (from flask->kaolin==0.17.0) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /opt/conda/lib/python3.11/site-packages (from flask->kaolin==0.17.0) (8.1.7)
+Requirement already satisfied: itsdangerous>=2.2.0 in /opt/conda/lib/python3.11/site-packages (from flask->kaolin==0.17.0) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/conda/lib/python3.11/site-packages (from flask->kaolin==0.17.0) (3.1.4)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/conda/lib/python3.11/site-packages (from flask->kaolin==0.17.0) (2.1.3)
+Requirement already satisfied: werkzeug>=3.1.0 in /opt/conda/lib/python3.11/site-packages (from flask->kaolin==0.17.0) (3.1.9)
+Requirement already satisfied: ipywidgets<9,>=7.6.0 in /opt/conda/lib/python3.11/site-packages (from ipycanvas->kaolin==0.17.0) (8.1.9)
+Requirement already satisfied: decorator in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (5.1.1)
+Requirement already satisfied: jedi>=0.16 in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (0.19.1)
+Requirement already satisfied: matplotlib-inline in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (0.1.6)
+Requirement already satisfied: prompt-toolkit<3.1.0,>=3.0.41 in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (3.0.43)
+Requirement already satisfied: pygments>=2.4.0 in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (2.15.1)
+Requirement already satisfied: stack-data in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (0.2.0)
+Requirement already satisfied: typing-extensions>=4.6 in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (4.16.0)
+Requirement already satisfied: pexpect>4.3 in /opt/conda/lib/python3.11/site-packages (from ipython->kaolin==0.17.0) (4.8.0)
+Collecting dataclasses-json>=0.0.25 (from pygltflib->kaolin==0.17.0)
+  Downloading dataclasses_json-0.6.7-py3-none-any.whl.metadata (25 kB)
+Collecting deprecated (from pygltflib->kaolin==0.17.0)
+  Downloading deprecated-1.3.1-py2.py3-none-any.whl.metadata (5.9 kB)
+Collecting marshmallow<4.0.0,>=3.18.0 (from dataclasses-json>=0.0.25->pygltflib->kaolin==0.17.0)
+  Downloading marshmallow-3.26.2-py3-none-any.whl.metadata (7.3 kB)
+Collecting typing-inspect<1,>=0.4.0 (from dataclasses-json>=0.0.25->pygltflib->kaolin==0.17.0)
+  Downloading typing_inspect-0.9.0-py3-none-any.whl.metadata (1.5 kB)
+Requirement already satisfied: widgetsnbextension~=4.0.16 in /opt/conda/lib/python3.11/site-packages (from ipywidgets<9,>=7.6.0->ipycanvas->kaolin==0.17.0) (4.0.16)
+Requirement already satisfied: jupyterlab_widgets~=3.0.17 in /opt/conda/lib/python3.11/site-packages (from ipywidgets<9,>=7.6.0->ipycanvas->kaolin==0.17.0) (3.0.17)
+Requirement already satisfied: parso<0.9.0,>=0.8.3 in /opt/conda/lib/python3.11/site-packages (from jedi>=0.16->ipython->kaolin==0.17.0) (0.8.3)
+Requirement already satisfied: platformdirs>=2.5 in /opt/conda/lib/python3.11/site-packages (from jupyter-core>=4.9.2->jupyter-client<8->kaolin==0.17.0) (3.10.0)
+Requirement already satisfied: ptyprocess>=0.5 in /opt/conda/lib/python3.11/site-packages (from pexpect>4.3->ipython->kaolin==0.17.0) (0.7.0)
+Requirement already satisfied: wcwidth in /opt/conda/lib/python3.11/site-packages (from prompt-toolkit<3.1.0,>=3.0.41->ipython->kaolin==0.17.0) (0.2.5)
+Requirement already satisfied: tzdata in /opt/conda/lib/python3.11/site-packages (from python-dateutil>=2.8.2->jupyter-client<8->kaolin==0.17.0) (2026.6)
+Collecting wrapt<3,>=1.10 (from deprecated->pygltflib->kaolin==0.17.0)
+  Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Requirement already satisfied: executing in /opt/conda/lib/python3.11/site-packages (from stack-data->ipython->kaolin==0.17.0) (0.8.3)
+Requirement already satisfied: asttokens in /opt/conda/lib/python3.11/site-packages (from stack-data->ipython->kaolin==0.17.0) (2.0.5)
+Requirement already satisfied: pure-eval in /opt/conda/lib/python3.11/site-packages (from stack-data->ipython->kaolin==0.17.0) (0.2.2)
+Requirement already satisfied: packaging>=17.0 in /opt/conda/lib/python3.11/site-packages (from marshmallow<4.0.0,>=3.18.0->dataclasses-json>=0.0.25->pygltflib->kaolin==0.17.0) (24.1)
+Collecting mypy-extensions>=0.3.0 (from typing-inspect<1,>=0.4.0->dataclasses-json>=0.0.25->pygltflib->kaolin==0.17.0)
+  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Requirement already satisfied: six in /opt/conda/lib/python3.11/site-packages (from asttokens->stack-data->ipython->kaolin==0.17.0) (1.16.0)
+Downloading jupyter_client-7.4.9-py3-none-any.whl (133 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.5/133.5 kB 7.1 MB/s eta 0:00:00
+Downloading tornado-6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (534 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 534.5/534.5 kB 24.8 MB/s eta 0:00:00
+Downloading ipycanvas-0.14.3-py2.py3-none-any.whl (142 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.0/143.0 kB 24.9 MB/s eta 0:00:00
+Downloading ipyevents-2.0.4-py3-none-any.whl (102 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 102.4/102.4 kB 20.0 MB/s eta 0:00:00
+Downloading pygltflib-1.16.5-py3-none-any.whl (27 kB)
+Downloading usd_core-26.11-cp311-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (28.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.8/28.8 MB 74.9 MB/s eta 0:00:00
+Downloading warp_lang-1.19.0-py3-none-manylinux_2_28_x86_64.whl (149.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 149.3/149.3 MB 6.7 MB/s eta 0:00:00
+Downloading dataclasses_json-0.6.7-py3-none-any.whl (28 kB)
+Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (875 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 875.0/875.0 kB 57.5 MB/s eta 0:00:00
+Downloading deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Downloading entrypoints-0.4.2-py3-none-any.whl (5.3 kB)
+Downloading marshmallow-3.26.2-py3-none-any.whl (50 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.0/51.0 kB 9.2 MB/s eta 0:00:00
+Downloading typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 37.9 MB/s eta 0:00:00
+Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Installing collected packages: wrapt, warp-lang, usd-core, tornado, pyzmq, mypy-extensions, marshmallow, entrypoints, typing-inspect, jupyter-client, deprecated, dataclasses-json, pygltflib, ipyevents, ipycanvas, kaolin
+Successfully installed dataclasses-json-0.6.7 deprecated-1.3.1 entrypoints-0.4.2 ipycanvas-0.14.3 ipyevents-2.0.4 jupyter-client-7.4.9 kaolin-0.17.0 marshmallow-3.26.2 mypy-extensions-1.2.0 pygltflib-1.16.5 pyzmq-27.3.0 tornado-6.6.1 typing-inspect-0.9.0 usd-core-26.11 warp-lang-1.19.0 wrapt-2.5.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Collecting git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
+  Cloning https://github.com/EasternJournalist/utils3d.git (to revision 9a4eb15e4021b67b12c460c7057d642626897ec8) to /tmp/pip-req-build-hvcdnvxz
+  Running command git clone --filter=blob:none --quiet https://github.com/EasternJournalist/utils3d.git /tmp/pip-req-build-hvcdnvxz
+  Running command git rev-parse -q --verify 'sha^9a4eb15e4021b67b12c460c7057d642626897ec8'
+  Running command git fetch -q https://github.com/EasternJournalist/utils3d.git 9a4eb15e4021b67b12c460c7057d642626897ec8
+  Running command git checkout -q 9a4eb15e4021b67b12c460c7057d642626897ec8
+  Resolved https://github.com/EasternJournalist/utils3d.git to commit 9a4eb15e4021b67b12c460c7057d642626897ec8
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting moderngl (from utils3d==0.0.2)
+  Downloading moderngl-5.13.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.1 kB)
+Requirement already satisfied: numpy in /opt/conda/lib/python3.11/site-packages (from utils3d==0.0.2) (1.26.4)
+Requirement already satisfied: plyfile in /opt/conda/lib/python3.11/site-packages (from utils3d==0.0.2) (1.1.3)
+Requirement already satisfied: scipy in /opt/conda/lib/python3.11/site-packages (from utils3d==0.0.2) (1.17.1)
+Collecting glcontext>=3.0.0 (from moderngl->utils3d==0.0.2)
+  Downloading glcontext-3.1.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.2 kB)
+Downloading moderngl-5.13.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (301 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 301.8/301.8 kB 6.3 MB/s eta 0:00:00
+Downloading glcontext-3.1.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (47 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.5/47.5 kB 5.8 MB/s eta 0:00:00
+Building wheels for collected packages: utils3d
+  Building wheel for utils3d (pyproject.toml): started
+  Building wheel for utils3d (pyproject.toml): finished with status 'done'
+  Created wheel for utils3d: filename=utils3d-0.0.2-py3-none-any.whl size=88958 sha256=1c2a6f7a3327c2e84301e4dbcf3be061e16657b369cdabb4b03c2cddd98bf342
+  Stored in directory: /root/.cache/pip/wheels/14/9c/d3/48cd29fa1e0ecfea75b47558f1054b426ece306185162ed228
+Successfully built utils3d
+Installing collected packages: glcontext, moderngl, utils3d
+Successfully installed glcontext-3.1.0 moderngl-5.13.0 utils3d-0.0.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files:   5%|▌         | 1/19 [00:00<00:04,  3.89it/s]Fetching 19 files:  21%|██        | 4/19 [00:03<00:12,  1.17it/s]Fetching 19 files:  63%|██████▎   | 12/19 [00:09<00:05,  1.20it/s]Fetching 19 files:  95%|█████████▍| 18/19 [00:12<00:00,  1.52it/s]Fetching 19 files: 100%|██████████| 19/19 [00:12<00:00,  1.52it/s]
+/opt/conda/lib/python3.11/site-packages/xformers/ops/fmha/flash.py:211: FutureWarning: `torch.library.impl_abstract` was renamed to `torch.library.register_fake`. Please use that instead; we will remove `torch.library.impl_abstract` in a future version of PyTorch.
+  @torch.library.impl_abstract("xformers_flash::flash_fwd")
+/opt/conda/lib/python3.11/site-packages/xformers/ops/fmha/flash.py:344: FutureWarning: `torch.library.impl_abstract` was renamed to `torch.library.register_fake`. Please use that instead; we will remove `torch.library.impl_abstract` in a future version of PyTorch.
+  @torch.library.impl_abstract("xformers_flash::flash_bwd")
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:47: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  _TORCH_CUSTOM_FWD = amp.custom_fwd(cast_inputs=torch.float16)
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:96: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:162: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:242: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:331: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:368: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:388: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+/opt/conda/lib/python3.11/site-packages/spconv/pytorch/functional.py:411: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  @_TORCH_CUSTOM_BWD
+Downloading: "https://github.com/facebookresearch/dinov2/zipball/main" to /root/.cache/torch/hub/main.zip
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:43: UserWarning: xFormers is available (SwiGLU)
+  warnings.warn("xFormers is available (SwiGLU)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:27: UserWarning: xFormers is available (Attention)
+  warnings.warn("xFormers is available (Attention)")
+/root/.cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:33: UserWarning: xFormers is available (Block)
+  warnings.warn("xFormers is available (Block)")
+Downloading: "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_reg4_pretrain.pth" to /root/.cache/torch/hub/checkpoints/dinov2_vitl14_reg4_pretrain.pth
+[SPARSE] Backend: spconv, Attention: xformers
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA L4" (22 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.19.0
+[SPARSE][CONV] spconv algo: native
+[ATTENTION] Using backend: xformers
+  0%|          | 0.00/1.13G [00:00<?, ?B/s]  1%|          | 8.38M/1.13G [00:00<00:14, 84.1MB/s]  2%|▏         | 26.6M/1.13G [00:00<00:08, 146MB/s]   4%|▍         | 45.4M/1.13G [00:00<00:06, 169MB/s]  6%|▌         | 65.4M/1.13G [00:00<00:06, 184MB/s]  8%|▊         | 90.6M/1.13G [00:00<00:05, 207MB/s] 10%|▉         | 114M/1.13G [00:00<00:05, 218MB/s]  12%|█▏        | 140M/1.13G [00:00<00:04, 238MB/s] 14%|█▍        | 163M/1.13G [00:00<00:04, 227MB/s] 16%|█▌        | 186M/1.13G [00:00<00:04, 222MB/s] 18%|█▊        | 208M/1.13G [00:01<00:04, 217MB/s] 20%|█▉        | 228M/1.13G [00:01<00:05, 179MB/s] 21%|██▏       | 249M/1.13G [00:01<00:05, 183MB/s] 23%|██▎       | 267M/1.13G [00:01<00:05, 181MB/s] 25%|██▍       | 285M/1.13G [00:01<00:05, 169MB/s] 26%|██▌       | 304M/1.13G [00:01<00:05, 178MB/s] 28%|██▊       | 323M/1.13G [00:01<00:04, 177MB/s] 30%|██▉       | 343M/1.13G [00:01<00:04, 186MB/s] 32%|███▏      | 373M/1.13G [00:01<00:03, 222MB/s] 35%|███▍      | 403M/1.13G [00:02<00:03, 249MB/s] 37%|███▋      | 427M/1.13G [00:02<00:03, 235MB/s] 39%|███▉      | 453M/1.13G [00:02<00:03, 244MB/s] 41%|████▏     | 480M/1.13G [00:02<00:02, 257MB/s] 44%|████▎     | 505M/1.13G [00:02<00:02, 245MB/s] 46%|████▌     | 531M/1.13G [00:02<00:02, 253MB/s] 48%|████▊     | 556M/1.13G [00:02<00:02, 240MB/s] 50%|█████     | 585M/1.13G [00:02<00:02, 255MB/s] 53%|█████▎    | 610M/1.13G [00:02<00:02, 245MB/s] 55%|█████▍    | 633M/1.13G [00:03<00:02, 214MB/s] 57%|█████▋    | 658M/1.13G [00:03<00:02, 225MB/s] 59%|█████▉    | 684M/1.13G [00:03<00:02, 237MB/s] 61%|██████    | 707M/1.13G [00:03<00:01, 238MB/s] 63%|██████▎   | 730M/1.13G [00:03<00:01, 237MB/s] 65%|██████▍   | 753M/1.13G [00:03<00:01, 225MB/s] 67%|██████▋   | 782M/1.13G [00:03<00:01, 243MB/s] 69%|██████▉   | 805M/1.13G [00:03<00:01, 236MB/s] 71%|███████▏  | 828M/1.13G [00:03<00:01, 234MB/s] 73%|███████▎  | 850M/1.13G [00:04<00:01, 223MB/s] 75%|███████▌  | 872M/1.13G [00:04<00:01, 205MB/s] 77%|███████▋  | 897M/1.13G [00:04<00:01, 221MB/s] 80%|███████▉  | 924M/1.13G [00:04<00:01, 230MB/s] 81%|████████▏ | 946M/1.13G [00:04<00:01, 207MB/s] 83%|████████▎ | 967M/1.13G [00:04<00:01, 200MB/s] 85%|████████▍ | 986M/1.13G [00:04<00:00, 194MB/s] 87%|████████▋ | 0.98G/1.13G [00:04<00:00, 196MB/s] 89%|████████▉ | 1.01G/1.13G [00:05<00:00, 217MB/s] 91%|█████████ | 1.03G/1.13G [00:05<00:00, 204MB/s] 93%|█████████▎| 1.05G/1.13G [00:05<00:00, 225MB/s] 95%|█████████▌| 1.08G/1.13G [00:05<00:00, 244MB/s] 97%|█████████▋| 1.10G/1.13G [00:05<00:00, 232MB/s] 99%|█████████▉| 1.13G/1.13G [00:05<00:00, 238MB/s]100%|██████████| 1.13G/1.13G [00:05<00:00, 209MB/s]
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx' to file '/root/.u2net/u2net.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  2%|▉                                     | 4.34M/176M [00:00<00:03, 43.4MB/s]  7%|██▌                                   | 12.0M/176M [00:00<00:02, 62.7MB/s] 11%|████▎                                 | 19.7M/176M [00:00<00:02, 69.6MB/s] 16%|█████▉                                | 27.5M/176M [00:00<00:02, 72.7MB/s] 20%|███████▌                              | 35.3M/176M [00:00<00:01, 74.7MB/s] 24%|█████████▎                            | 43.1M/176M [00:00<00:01, 75.7MB/s] 29%|██████████▉                           | 50.9M/176M [00:00<00:01, 76.5MB/s] 33%|████████████▋                         | 58.6M/176M [00:00<00:01, 75.3MB/s] 38%|██████████████▎                       | 66.4M/176M [00:00<00:01, 76.3MB/s] 42%|███████████████▉                      | 74.1M/176M [00:01<00:01, 72.6MB/s] 46%|█████████████████▋                    | 81.7M/176M [00:01<00:01, 73.9MB/s] 51%|███████████████████▎                  | 89.5M/176M [00:01<00:01, 75.0MB/s] 55%|████████████████████▉                 | 97.2M/176M [00:01<00:01, 75.6MB/s] 60%|███████████████████████▎               | 105M/176M [00:01<00:00, 76.2MB/s] 64%|████████████████████████▉              | 113M/176M [00:01<00:00, 76.5MB/s] 68%|██████████████████████████▋            | 120M/176M [00:01<00:00, 76.8MB/s] 73%|████████████████████████████▍          | 128M/176M [00:01<00:00, 77.2MB/s] 77%|██████████████████████████████▏        | 136M/176M [00:01<00:00, 77.0MB/s] 82%|███████████████████████████████▊       | 144M/176M [00:01<00:00, 77.4MB/s] 86%|█████████████████████████████████▌     | 152M/176M [00:02<00:00, 77.7MB/s] 91%|███████████████████████████████████▎   | 160M/176M [00:02<00:00, 78.0MB/s] 95%|█████████████████████████████████████  | 167M/176M [00:02<00:00, 78.1MB/s]100%|██████████████████████████████████████▊| 175M/176M [00:02<00:00, 78.8MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|████████████████████████████████████████| 176M/176M [00:00<00:00, 976GB/s]
+Sampling:   0%|          | 0/24 [00:00<?, ?it/s]Sampling:   4%|▍         | 1/24 [00:00<00:16,  1.37it/s]Sampling:   8%|▊         | 2/24 [00:01<00:15,  1.42it/s]Sampling:  12%|█▎        | 3/24 [00:02<00:14,  1.44it/s]Sampling:  17%|█▋        | 4/24 [00:02<00:13,  1.45it/s]Sampling:  21%|██        | 5/24 [00:03<00:13,  1.45it/s]Sampling:  25%|██▌       | 6/24 [00:04<00:12,  1.45it/s]Sampling:  29%|██▉       | 7/24 [00:04<00:11,  1.45it/s]Sampling:  33%|███▎      | 8/24 [00:05<00:11,  1.45it/s]Sampling:  38%|███▊      | 9/24 [00:06<00:10,  1.45it/s]Sampling:  42%|████▏     | 10/24 [00:06<00:09,  1.45it/s]Sampling:  46%|████▌     | 11/24 [00:07<00:08,  1.45it/s]Sampling:  50%|█████     | 12/24 [00:08<00:08,  1.45it/s]Sampling:  54%|█████▍    | 13/24 [00:08<00:07,  1.45it/s]Sampling:  58%|█████▊    | 14/24 [00:09<00:06,  1.45it/s]Sampling:  62%|██████▎   | 15/24 [00:10<00:06,  1.45it/s]Sampling:  67%|██████▋   | 16/24 [00:11<00:05,  1.46it/s]Sampling:  71%|███████   | 17/24 [00:11<00:04,  1.45it/s]Sampling:  75%|███████▌  | 18/24 [00:12<00:04,  1.45it/s]Sampling:  79%|███████▉  | 19/24 [00:13<00:03,  1.46it/s]Sampling:  83%|████████▎ | 20/24 [00:13<00:02,  1.55it/s]Sampling:  88%|████████▊ | 21/24 [00:14<00:01,  1.62it/s]Sampling:  92%|█████████▏| 22/24 [00:14<00:01,  1.68it/s]Sampling:  96%|█████████▌| 23/24 [00:15<00:00,  1.72it/s]Sampling: 100%|██████████| 24/24 [00:15<00:00,  1.74it/s]Sampling: 100%|██████████| 24/24 [00:15<00:00,  1.51it/s]
+Sampling:   0%|          | 0/24 [00:00<?, ?it/s]Sampling:   4%|▍         | 1/24 [00:01<00:27,  1.19s/it]Sampling:   8%|▊         | 2/24 [00:02<00:22,  1.02s/it]Sampling:  12%|█▎        | 3/24 [00:02<00:20,  1.04it/s]Sampling:  17%|█▋        | 4/24 [00:03<00:18,  1.06it/s]Sampling:  21%|██        | 5/24 [00:04<00:17,  1.08it/s]Sampling:  25%|██▌       | 6/24 [00:05<00:16,  1.09it/s]Sampling:  29%|██▉       | 7/24 [00:06<00:15,  1.10it/s]Sampling:  33%|███▎      | 8/24 [00:07<00:14,  1.10it/s]Sampling:  38%|███▊      | 9/24 [00:08<00:13,  1.10it/s]Sampling:  42%|████▏     | 10/24 [00:09<00:12,  1.11it/s]Sampling:  46%|████▌     | 11/24 [00:10<00:11,  1.11it/s]Sampling:  50%|█████     | 12/24 [00:11<00:10,  1.11it/s]Sampling:  54%|█████▍    | 13/24 [00:11<00:09,  1.11it/s]Sampling:  58%|█████▊    | 14/24 [00:12<00:09,  1.11it/s]Sampling:  62%|██████▎   | 15/24 [00:13<00:08,  1.11it/s]Sampling:  67%|██████▋   | 16/24 [00:14<00:07,  1.11it/s]Sampling:  71%|███████   | 17/24 [00:15<00:06,  1.11it/s]Sampling:  75%|███████▌  | 18/24 [00:16<00:05,  1.11it/s]Sampling:  79%|███████▉  | 19/24 [00:17<00:04,  1.11it/s]Sampling:  83%|████████▎ | 20/24 [00:18<00:03,  1.18it/s]Sampling:  88%|████████▊ | 21/24 [00:18<00:02,  1.24it/s]Sampling:  92%|█████████▏| 22/24 [00:19<00:01,  1.27it/s]Sampling:  96%|█████████▌| 23/24 [00:20<00:00,  1.30it/s]Sampling: 100%|██████████| 24/24 [00:21<00:00,  1.33it/s]Sampling: 100%|██████████| 24/24 [00:21<00:00,  1.14it/s]
+Sampling:   0%|          | 0/24 [00:00<?, ?it/s]Sampling:   4%|▍         | 1/24 [00:00<00:13,  1.66it/s]Sampling:   8%|▊         | 2/24 [00:01<00:14,  1.53it/s]Sampling:  12%|█▎        | 3/24 [00:01<00:14,  1.48it/s]Sampling:  17%|█▋        | 4/24 [00:02<00:13,  1.46it/s]Sampling:  21%|██        | 5/24 [00:03<00:13,  1.45it/s]Sampling:  25%|██▌       | 6/24 [00:04<00:12,  1.44it/s]Sampling:  29%|██▉       | 7/24 [00:04<00:11,  1.43it/s]Sampling:  33%|███▎      | 8/24 [00:05<00:11,  1.44it/s]Sampling:  38%|███▊      | 9/24 [00:06<00:10,  1.43it/s]Sampling:  42%|████▏     | 10/24 [00:06<00:09,  1.43it/s]Sampling:  46%|████▌     | 11/24 [00:07<00:09,  1.43it/s]Sampling:  50%|█████     | 12/24 [00:08<00:08,  1.43it/s]Sampling:  54%|█████▍    | 13/24 [00:09<00:07,  1.43it/s]Sampling:  58%|█████▊    | 14/24 [00:09<00:07,  1.42it/s]Sampling:  62%|██████▎   | 15/24 [00:10<00:06,  1.43it/s]Sampling:  67%|██████▋   | 16/24 [00:11<00:05,  1.42it/s]Sampling:  71%|███████   | 17/24 [00:11<00:04,  1.42it/s]Sampling:  75%|███████▌  | 18/24 [00:12<00:04,  1.42it/s]Sampling:  79%|███████▉  | 19/24 [00:13<00:03,  1.42it/s]Sampling:  83%|████████▎ | 20/24 [00:13<00:02,  1.51it/s]Sampling:  88%|████████▊ | 21/24 [00:14<00:01,  1.58it/s]Sampling:  92%|█████████▏| 22/24 [00:14<00:01,  1.64it/s]Sampling:  96%|█████████▌| 23/24 [00:15<00:00,  1.67it/s]Sampling: 100%|██████████| 24/24 [00:16<00:00,  1.70it/s]Sampling: 100%|██████████| 24/24 [00:16<00:00,  1.50it/s]
+Sampling:   0%|          | 0/24 [00:00<?, ?it/s]Sampling:   4%|▍         | 1/24 [00:00<00:21,  1.09it/s]Sampling:   8%|▊         | 2/24 [00:01<00:20,  1.09it/s]Sampling:  12%|█▎        | 3/24 [00:02<00:19,  1.09it/s]Sampling:  17%|█▋        | 4/24 [00:03<00:18,  1.09it/s]Sampling:  21%|██        | 5/24 [00:04<00:17,  1.09it/s]Sampling:  25%|██▌       | 6/24 [00:05<00:16,  1.08it/s]Sampling:  29%|██▉       | 7/24 [00:06<00:15,  1.08it/s]Sampling:  33%|███▎      | 8/24 [00:07<00:14,  1.08it/s]Sampling:  38%|███▊      | 9/24 [00:08<00:13,  1.08it/s]Sampling:  42%|████▏     | 10/24 [00:09<00:12,  1.08it/s]Sampling:  46%|████▌     | 11/24 [00:10<00:12,  1.08it/s]Sampling:  50%|█████     | 12/24 [00:11<00:11,  1.09it/s]Sampling:  54%|█████▍    | 13/24 [00:11<00:10,  1.09it/s]Sampling:  58%|█████▊    | 14/24 [00:12<00:09,  1.08it/s]Sampling:  62%|██████▎   | 15/24 [00:13<00:08,  1.08it/s]Sampling:  67%|██████▋   | 16/24 [00:14<00:07,  1.08it/s]Sampling:  71%|███████   | 17/24 [00:15<00:06,  1.08it/s]Sampling:  75%|███████▌  | 18/24 [00:16<00:05,  1.08it/s]Sampling:  79%|███████▉  | 19/24 [00:17<00:04,  1.08it/s]Sampling:  83%|████████▎ | 20/24 [00:18<00:03,  1.15it/s]Sampling:  88%|████████▊ | 21/24 [00:18<00:02,  1.21it/s]Sampling:  92%|█████████▏| 22/24 [00:19<00:01,  1.25it/s]Sampling:  96%|█████████▌| 23/24 [00:20<00:00,  1.27it/s]Sampling: 100%|██████████| 24/24 [00:21<00:00,  1.30it/s]Sampling: 100%|██████████| 24/24 [00:21<00:00,  1.13it/s]

@@ -1,0 +1,187 @@
+addict==2.4.0
+anaconda-anon-usage @ file:///croot/anaconda-anon-usage_1710965072196/work
+annotated-types==0.8.0
+archspec @ file:///croot/archspec_1709217642129/work
+asttokens @ file:///opt/conda/conda-bld/asttokens_1646925590279/work
+astunparse==1.6.3
+attrs @ file:///croot/attrs_1695717823297/work
+beautifulsoup4 @ file:///croot/beautifulsoup4-split_1718029820055/work
+blinker==1.9.0
+boltons @ file:///work/ci_py311/boltons_1677685195580/work
+Brotli @ file:///croot/brotli-split_1714483155106/work
+ccimport==0.4.4
+certifi @ file:///croot/certifi_1720453481653/work/certifi
+cffi @ file:///croot/cffi_1714483155441/work
+chardet @ file:///work/ci_py311/chardet_1676830276092/work
+charset-normalizer @ file:///tmp/build/80754af9/charset-normalizer_1630003229654/work
+click @ file:///croot/click_1698129812380/work
+cloudpickle==3.1.2
+comm==0.2.3
+conda @ file:///croot/conda_1715635703388/work
+conda-build @ file:///croot/conda-build_1716991285767/work
+conda-content-trust @ file:///croot/conda-content-trust_1714483159009/work
+conda-libmamba-solver @ file:///croot/conda-libmamba-solver_1706733287605/work/src
+conda-package-handling @ file:///croot/conda-package-handling_1718138267740/work
+conda_index @ file:///croot/conda-index_1719338209492/work
+conda_package_streaming @ file:///croot/conda-package-streaming_1718136078615/work
+ConfigArgParse==1.9.0
+contourpy==1.3.3
+cryptography @ file:///croot/cryptography_1714660666131/work
+cumm-cu120==0.4.11
+cycler==0.12.1
+dash==4.5.0
+dataclasses-json==0.6.7
+decorator @ file:///opt/conda/conda-bld/decorator_1643638310831/work
+Deprecated==1.3.1
+distro @ file:///croot/distro_1714488253808/work
+dnspython==2.6.1
+easydict==1.14
+entrypoints==0.4.2
+executing @ file:///opt/conda/conda-bld/executing_1646925071911/work
+expecttest==0.2.1
+fastjsonschema==2.22.3
+filelock @ file:///croot/filelock_1700591183607/work
+fire==0.7.1
+Flask==3.1.3
+flatbuffers==25.12.19
+fonttools==4.68.0
+frozendict @ file:///croot/frozendict_1713194832637/work
+fsspec==2024.6.1
+glcontext==3.1.0
+gmpy2 @ file:///work/ci_py311/gmpy2_1676839849213/work
+huggingface-hub==0.27.1
+hypothesis==6.108.4
+idna @ file:///croot/idna_1714398848350/work
+ImageIO==2.38.1
+imageio-ffmpeg==0.8.1
+importlib_metadata==10.2.0
+ipycanvas==0.14.3
+ipyevents==2.0.4
+ipython @ file:///croot/ipython_1718287989724/work
+ipywidgets==8.1.9
+itsdangerous==2.2.0
+janus==2.0.0
+jedi @ file:///croot/jedi_1721058342488/work
+Jinja2 @ file:///croot/jinja2_1716993405101/work
+joblib==1.6.0
+jsonpatch @ file:///croot/jsonpatch_1714483231291/work
+jsonpointer==2.1
+jsonschema @ file:///croot/jsonschema_1699041609003/work
+jsonschema-specifications @ file:///croot/jsonschema-specifications_1699032386549/work
+jupyter_client==7.4.9
+jupyter_core==5.9.1
+jupyterlab_widgets==3.0.17
+kaolin==0.17.0
+kiwisolver==1.5.1
+lark==1.3.1
+lazy-importer==0.1.0
+lazy-loader==0.6
+libarchive-c @ file:///tmp/build/80754af9/python-libarchive-c_1617780486945/work
+libmambapy @ file:///croot/mamba-split_1714483352891/work/libmambapy
+lintrunner==0.12.5
+llvmlite==0.50.0
+MarkupSafe @ file:///croot/markupsafe_1704205993651/work
+marshmallow==3.26.2
+matplotlib==3.11.2
+matplotlib-inline @ file:///work/ci_py311/matplotlib-inline_1676823841154/work
+menuinst @ file:///croot/menuinst_1718132535249/work
+mkl-fft @ file:///croot/mkl_fft_1695058164594/work
+mkl-random @ file:///croot/mkl_random_1695059800811/work
+mkl-service==2.4.0
+moderngl==5.13.0
+more-itertools @ file:///croot/more-itertools_1700662129964/work
+mpmath @ file:///croot/mpmath_1690848262763/work
+mypy_extensions==1.2.0
+narwhals==2.28.0
+nbformat==5.11.1
+nest-asyncio==1.6.0
+networkx @ file:///croot/networkx_1720002482208/work
+ninja==1.11.1.1
+numba==0.68.1
+numpy @ file:///croot/numpy_and_numpy_base_1708638617955/work/dist/numpy-1.26.4-cp311-cp311-linux_x86_64.whl#sha256=5f96f274d410a1682519282ae769c877d32fdbf171aa8badec7bf5e1d3a1748a
+onnxruntime==1.32.0
+open3d==0.18.0
+opencv-python-headless==4.10.0.84
+optree==0.12.1
+packaging @ file:///croot/packaging_1720101850331/work
+pandas==2.2.3
+parso @ file:///opt/conda/conda-bld/parso_1641458642106/work
+pccm==0.4.16
+pexpect @ file:///tmp/build/80754af9/pexpect_1605563209008/work
+pillow @ file:///croot/pillow_1721059439630/work
+pkginfo @ file:///croot/pkginfo_1715695984887/work
+platformdirs @ file:///croot/platformdirs_1692205439124/work
+plotly==7.1.0
+pluggy @ file:///work/ci_py311/pluggy_1676822818071/work
+plyfile==1.1.3
+pooch==1.9.0
+portalocker==4.4.2
+prompt-toolkit @ file:///croot/prompt-toolkit_1704404351921/work
+protobuf==7.36.2
+psutil @ file:///work/ci_py311_2/psutil_1679337388738/work
+ptyprocess @ file:///tmp/build/80754af9/ptyprocess_1609355006118/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl
+pure-eval @ file:///opt/conda/conda-bld/pure_eval_1646925070566/work
+pybind11==3.1.0
+pycosat @ file:///croot/pycosat_1714510623388/work
+pycparser @ file:///tmp/build/80754af9/pycparser_1636541352034/work
+pydantic==2.14.3
+pydantic_core==2.50.4
+pygltflib==1.16.5
+Pygments @ file:///croot/pygments_1684279966437/work
+PyMatting==1.1.16
+pyparsing==3.3.3
+pyquaternion==0.9.9
+PySocks @ file:///work/ci_py311/pysocks_1676822712504/work
+python-dateutil==4.0.0
+python-etcd==0.4.5
+pytz @ file:///croot/pytz_1713974312559/work
+PyYAML @ file:///croot/pyyaml_1698096049011/work
+pyzmq==27.3.0
+referencing @ file:///croot/referencing_1699012038513/work
+regex==2026.11.9
+rembg==2.0.59
+requests @ file:///croot/requests_1721410876868/work
+retrying==1.4.2
+rpds-py @ file:///croot/rpds-py_1698945930462/work
+ruamel.yaml @ file:///work/ci_py311/ruamel.yaml_1676838772170/work
+safetensors==0.8.0
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.17.1
+six @ file:///tmp/build/80754af9/six_1644875935023/work
+sortedcontainers==2.4.0
+soupsieve @ file:///croot/soupsieve_1696347547217/work
+spconv-cu120==2.3.6
+stack-data @ file:///opt/conda/conda-bld/stack_data_1646927590127/work
+sympy==1.13.1
+termcolor==3.3.0
+threadpoolctl==3.8.0
+tifffile==2026.3.3
+tokenizers==0.20.3
+torch==2.4.0
+torchaudio==2.4.0
+torchelastic==0.2.2
+torchvision==0.19.0
+tornado==6.6.1
+tqdm @ file:///croot/tqdm_1716395931952/work
+traitlets @ file:///croot/traitlets_1718227057033/work
+transformers==4.46.3
+trimesh==5.2.1
+triton==3.0.0
+truststore @ file:///croot/truststore_1695244293384/work
+types-dataclasses==0.6.6
+typing-inspect==0.9.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3 @ file:///croot/urllib3_1718912636303/work
+usd-core==26.11
+utils3d @ git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
+warp-lang==1.19.0
+wcwidth @ file:///Users/ktietz/demo/mc3/conda-bld/wcwidth_1629357192024/work
+Werkzeug==3.1.9
+widgetsnbextension==4.0.16
+wrapt==2.5.2
+xformers==0.0.27.post2
+zipp==4.1.2
+zstandard @ file:///croot/zstandard_1714677652653/work

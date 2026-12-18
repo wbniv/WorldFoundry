@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "orientation": {
+    "up": "-Y",
+    "yaw_degrees": 90,
+    "height_m": 2.2
+  },
+  "raw_triangles": 668104,
+  "retopo_method": "collapse decimate (chosen) + collapse to target",
+  "retopo_triangles": 2800,
+  "bounds": {
+    "X": [
+      -0.6731693148612976,
+      1.2475494146347046
+    ],
+    "Y": [
+      -0.9151937365531921,
+      0.9251275658607483
+    ],
+    "Z": [
+      0.020518451929092407,
+      2.216488838195801
+    ]
+  },
+  "texture_px": [
+    512,
+    512
+  ],
+  "projection_views": [
+    "front.png",
+    "left.png",
+    "back.png",
+    "right.png"
+  ],
+  "projection_cameras": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "depth_test": true,
+  "review_only": true
+}

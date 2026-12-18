@@ -1,0 +1,43 @@
+docker.io/pytorch/pytorch@sha256:a55ff10111eb11f998884327d37361592e632899edd24fce99886b69289e33e6: Pulling from pytorch/pytorch
+43f89b94cd7d: Pulling fs layer
+dd4939a04761: Pulling fs layer
+4d37a6bba88f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+58eb6f4c1dee: Pulling fs layer
+c78a04f5ba1b: Pulling fs layer
+1532d9024b9c: Pulling fs layer
+b0d7cc89b769: Pulling fs layer
+04fc8a31fa53: Pulling fs layer
+22ba0fb08ae2: Pulling fs layer
+8bd2762ffdd9: Pulling fs layer
+a14a8a8a6ebc: Pulling fs layer
+7d61afc7a3ac: Pulling fs layer
+5f6a8bf28537: Pulling fs layer
+2a5ee6fadd42: Pulling fs layer
+4f4fb700ef54: Download complete
+1532d9024b9c: Download complete
+7d61afc7a3ac: Download complete
+c78a04f5ba1b: Download complete
+2a5ee6fadd42: Download complete
+04fc8a31fa53: Download complete
+4d37a6bba88f: Download complete
+8bd2762ffdd9: Download complete
+58eb6f4c1dee: Download complete
+dd4939a04761: Download complete
+43f89b94cd7d: Download complete
+b0d7cc89b769: Download complete
+43f89b94cd7d: Pull complete
+dd4939a04761: Pull complete
+1532d9024b9c: Pull complete
+04fc8a31fa53: Pull complete
+b0d7cc89b769: Pull complete
+a14a8a8a6ebc: Download complete
+22ba0fb08ae2: Download complete
+a14a8a8a6ebc: Pull complete
+7d61afc7a3ac: Pull complete
+5f6a8bf28537: Download complete
+2a5ee6fadd42: Pull complete
+8bd2762ffdd9: Pull complete
+4d37a6bba88f: Pull complete
+22ba0fb08ae2: Pull complete
+c78a04f5ba1b: Pull complete

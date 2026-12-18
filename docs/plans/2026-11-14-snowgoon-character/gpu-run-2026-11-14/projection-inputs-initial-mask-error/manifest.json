@@ -1,0 +1,58 @@
+{
+  "front": {
+    "path": "front.png",
+    "size": [
+      543,
+      543
+    ],
+    "figureBox": [
+      0,
+      0,
+      543,
+      543
+    ],
+    "opaque_pixels": 294849
+  },
+  "left": {
+    "path": "left.png",
+    "size": [
+      543,
+      543
+    ],
+    "figureBox": [
+      0,
+      0,
+      543,
+      543
+    ],
+    "opaque_pixels": 294849
+  },
+  "back": {
+    "path": "back.png",
+    "size": [
+      543,
+      543
+    ],
+    "figureBox": [
+      0,
+      0,
+      543,
+      543
+    ],
+    "opaque_pixels": 294849
+  },
+  "right": {
+    "path": "right.png",
+    "size": [
+      543,
+      543
+    ],
+    "figureBox": [
+      0,
+      0,
+      543,
+      543
+    ],
+    "opaque_pixels": 294849
+  }
+}
