@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b989a975b) | New-features report: level of detail and mipmapping second and third |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/db5fa7b49) | New-features report: hosting the engine above changing a running level |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b7bd64cc5) | New-features report: the HUD is not a general feature yet |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/bdda9b71c) | New-features report: lighting, collision mailboxes and culling above the memory fixes |
@@ -9,6 +10,11 @@
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/03dd5df23) | Investigations: every new World Foundry feature of 2026, by area, linked to its plan |
 
 <!--history-meta v1
+b989a975b	author	Will Norris
+b989a975b	added	2
+b989a975b	deleted	1
+b989a975b	files	1
+b989a975b	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 db5fa7b49	author	Will Norris
 db5fa7b49	added	1
 db5fa7b49	deleted	1
