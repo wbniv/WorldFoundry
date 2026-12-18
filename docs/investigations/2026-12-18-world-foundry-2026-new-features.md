@@ -25,8 +25,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑04‑16 | [Jolt Physics integration finished](../plans/2026-04-16-jolt-physics-finish.md); later [scripted positions synced into Jolt](../plans/2026-09-20-jolt-kinematic-position-sync.md) | ✅ |
-| 2026‑05‑19 | [Change a level while it runs](../plans/2026-05-19-engine-mutation-api.md): add, change and remove objects without restarting | ✅ |
 | 2026‑05‑18 | [The engine can draw into another program's window](../plans/2026-05-18-engine-external-gl-context.md) and [be run one frame at a time](../plans/2026-05-18-engine-frame-step-api.md), so the editor can show the live game inside itself | ✅ |
+| 2026‑05‑19 | [Change a level while it runs](../plans/2026-05-19-engine-mutation-api.md): add, change and remove objects without restarting | ✅ |
 | 2026‑12‑06 | [Production mipmapping](../plans/2026-12-06-production-mipmapping.md) | ✅ |
 | 2026‑10‑16 | [Edit any object's settings while the game runs](../plans/2026-10-16-runtime-object-editing.md), from the description every object type already has; the [general object editor](../plans/2026-10-06-runtime-oas-oad-object-editor.md) | ✅ |
 | 2026‑10‑02 | [Translucency](../plans/2026-10-02-condo-translucency.md): material opacity and a compositor | 🟡 Apple and WebGL not validated |
