@@ -128,7 +128,7 @@ Clocks suit the method less well. A dial with moving hands works as sprites, but
 
 1. **Try one tank.** Render one fish and one background from an existing level, and build a sideloaded screensaver. Success is 60 FPS on a Streaming Stick Plus and an acceptable look on a 512 MB model at 720p.
 2. **Get test devices first.** At minimum a 3830X, a 512 MB model such as the 3840X, and the 3810X that Roku certifies against. Roku's cloud emulator [draws in software](https://forum.developer.roku.com/t/dev-summit-2026-q-a-recap/11740), so it cannot answer speed questions.
-3. **Ask Roku about the NDK** only if there is a commercial case to put to them. It costs one email, but the public evidence suggests a no.
+3. **Ask Roku about the NDK** only if there is a commercial case to put to them. It costs one email, but the public evidence suggests a no. A draft is ready: [the email to Roku](2026-12-18-roku-ndk-access-email.md).
 
 **Revisit the engine port if** Roku reopens native code, or adds WebAssembly together with a 3D drawing API. Either one alone of the last two is not enough.
 
