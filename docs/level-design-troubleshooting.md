@@ -805,7 +805,9 @@ the same level from a one-level bundle loads in a fraction of a second. Levels l
 bundle are slow; levels near its front are fast.
 
 **Cause:** the APK holds the bundle (`assets/cd.iff` or `menu-cd.iff`) deflated. Every backward
-`AAsset` seek re-inflates it from byte 0, and loading the permanent assets makes about 12 of them.
+`AAsset` seek re-inflates it from byte 0. The 5d2c651b9 reader made about 12 of them loading the
+permanent assets; the current reader (A2) makes none there, but the UI font read and the seek to a
+late level still inflate everything in front of it.
 **Fix:** store `.iff` bundles uncompressed (`androidResources.noCompress += ".iff"`, already set
 for every flavor); check the APK with `python3 scripts/check-screensaver-apk-assets.py --audit
 APK`. Details, measurement and the sweep of every flavor are in the level guide's

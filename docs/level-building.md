@@ -386,16 +386,27 @@ chunk) cost another 1.0&nbsp;s for every level. The full evidence is in the Yule
 - **Device:** the coordinator's `check` logcat. `wf_dream: loading: start` → `loading: progress
   assets=0/N` is the uncounted phase; `assets=N/N` → `loading: presented` is the tail. With stored
   bundles, the first gap should be a fraction of a second.
-- **Offline:** [`load_seek_replay.py`](plans/2026-12-02-icelandic-cuckoo-village/load_seek_replay.py)
+- **Offline:** the shared loading module's
+  [`load_seek_replay.py`](howto/cuckoo-clock-village/loading-and-load-time/load_seek_replay.py)
   replays the engine's seeks against an APK's or bundle's bytes and prices them:
   `load_seek_replay.py PACK.apk [LEVEL ...]` per stage, or `--sweep [LABEL=]PATH[,MANIFEST] ...` for
-  a table over every level. It matched cast1 within about 0.3&nbsp;s on two levels of different
-  layout.
+  a table over every level. It defaults to the current reader (`--engine a2`); `--engine 5d2c651b9`
+  replays the older per-asset reader. It matched cast1 within about 0.3&nbsp;s on two levels of
+  different layout. `load_timeline.py` beside it turns `check` logcats into the stage table. How to
+  run both, and the cast1 method, are in the sub-HOWTO
+  [Loading screen and load time](howto/cuckoo-clock-village/loading-and-load-time.md#measuring-load-phases-on-cast1).
 
-**If an APK must ship a compressed bundle** (some store or size limit): put heavy levels (many PERM
-assets, big PERM chunks) **early** in the roster, since the cost is offset × backward seeks; keep
-each level's PERM to few assets; and expect every MB in front of a level to cost about 13&nbsp;MB of
-inflate before its first frame.
+**If an APK must ship a compressed bundle** (some store or size limit), since A2 a level's inflate
+cost no longer depends on how many PERM assets it has: there are no backward seeks in PERM. Before
+its count it pays the UI font read (the whole bundle), the seek to the level (its offset), one more
+inflate from byte 0 to the locator if its header has an IPLT or DLOG locator (at least its offset
+again), and its own PERM bytes once. So every MB in front of a level costs about 1&nbsp;MB of
+inflate (2&nbsp;MB with a locator), not the 13&nbsp;MB of the 5d2c651b9 reader, and every MB of the
+bundle costs 1&nbsp;MB more for every level. Put levels with a locator or a big PERM chunk **early**
+in the roster. Re-measured with the module on the committed Clocks levels on 2026‑12‑18 (raw output
+in the sub-HOWTO's
+[re-measure](howto/cuckoo-clock-village/loading-and-load-time.md#re-measured-on-the-committed-clocks-levels)):
+0 backward seeks in PERM for all 19 levels, against 8 to 17 with the old reader.
 
 **Sweep, 2026‑12‑11** (replay of the shipped or committed bundles, deflated as they all were; the
 full per-level table is in the plan section). Levels over 2&nbsp;s before the fix:

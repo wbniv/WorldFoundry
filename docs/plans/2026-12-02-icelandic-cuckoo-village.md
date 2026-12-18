@@ -991,7 +991,7 @@ Rejected: reordering the roster so the pinned level comes first (it moves the co
 ### Reproduce
 
 - Timeline from a coordinator logcat: the `wf_dream` lines above (`start level`, `audio: miniaudio`, `UI_FONT`, `loading: start`, `Level::Level: leveldata`, `progress … assets=`, `presented`).
-- Inflate cost per level and stage, and every backward seek: [`load_seek_replay.py`](2026-12-02-icelandic-cuckoo-village/load_seek_replay.py) `PACK.apk [LEVEL …] [--rewinds]`. It replays `game.cc`, `Level::Level`, `LoadLevelData`, `LoadPermanents`, `ReadCompactMipAssets` and `ReadAlignedFileRange` against the APK's own `cd.iff`.
+- Inflate cost per level and stage, and every backward seek: [`load_seek_replay.py`](2026-12-02-icelandic-cuckoo-village/load_seek_replay.py) `PACK.apk [LEVEL …] [--rewinds]`. It replays `game.cc`, `Level::Level`, `LoadLevelData`, `LoadPermanents`, `ReadCompactMipAssets` and `ReadAlignedFileRange` against the APK's own `cd.iff`. This copy defaults to the reader of the day (`--engine 5d2c651b9`) to reproduce the run below; for a current bundle use the shared copy, [`loading-and-load-time/load_seek_replay.py`](../howto/cuckoo-clock-village/loading-and-load-time/load_seek_replay.py), which defaults to `--engine a2` and whose tests prove it replays the committed clocks exactly as this one does.
 
 ```text
 $ load_seek_replay.py screensaver-clocks-release-lavahalo1-fb8ec85dc.apk 0 16 17 18

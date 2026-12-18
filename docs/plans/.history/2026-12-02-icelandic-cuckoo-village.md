@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/fef9656df) | Yule Lads' Cove: the wider river is on cast1 and the Pixel |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/3b5e799f2) | Yule Lads' Cove: the river swings wide of the church too |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/903ed112c) | Yule Lads' Cove: the new river is on the Pixel and cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/a0835a900) | Yule Lads' Cove: the river runs round the houses, not through them |
@@ -38,6 +39,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+fef9656df	author	Will Norris
+fef9656df	added	1
+fef9656df	deleted	1
+fef9656df	files	1
+fef9656df	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 3b5e799f2	author	Will Norris
 3b5e799f2	added	3
 3b5e799f2	deleted	2

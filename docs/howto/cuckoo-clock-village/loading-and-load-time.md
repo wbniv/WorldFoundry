@@ -83,6 +83,109 @@ The default `--engine a2` on the same APK gives 0 rewinds and pre-counts of 0.00
 
 `load_seek_replay.py --sweep [LABEL=]PATH[,MANIFEST] ...` prints one row per level of every bundle given. Run over every shipped flavor with the old reader, deflated, it flagged ten levels over 2&nbsp;s, all late in a big bundle: Clocks 11 to 18 (2.2 to 11.6&nbsp;s) and the Aquarium's last two tanks (2.7 and 3.0&nbsp;s). Every other level of Advent, Seahorse, Planted, the spikes and the game apps was under 2&nbsp;s because its bundle is small or the level sits near the front. Every flavor's newest APK, rewritten stored with `swap-apk-assets.py`, passes `check-screensaver-apk-assets.py`. Run the sweep on a new pack with the default reader: every pre-count should be the PERM read and nothing else.
 
+### Re-measured on the committed Clocks levels
+
+Run on 2026‑12‑18 with this module, for the level guide's
+[compressed-bundle rule](../../level-building.md#load-time-on-android-bundle-compression-and-level-position).
+The input is the 19 committed `wflevels/*-standalone.iff` clocks packed in `clocks-menu.manifest` order into one 186&nbsp;MB
+bundle, exactly as `test_loading.py`'s `clocks` fixture builds it (each standalone file carries its own padding, so
+offsets are larger than in the 79&nbsp;MB shipped pack; the seek counts are the point). Run in the `linux-test`
+container; times are the deflated price at 77.5&nbsp;MB/s.
+
+What it shows: with the current reader, no level has a backward seek in PERM, so its pre-count is its PERM bytes
+alone (Gompa 57.36&nbsp;MB, 0.74&nbsp;s deflated) whatever its asset count; the one backward seek left is in the
+header of a level with a locator (The Corolla Gauge and Cloudgate Gompa). With the 5d2c651b9 reader the same
+levels make 8 to 17 backward seeks each, and 15 of 19 exceed 2&nbsp;s if deflated.
+
+```text
+$ load_seek_replay.py --engine a2 clocks-committed.iff 0 16 17 18
+UI font read (fresh handle, inflates to the end): 2.40 s; UIFT at 186.36 MB
+level  assets  offset MB  seek s  header s  pre-count s (rewinds)  loop s
+L0          5       0.00    0.00      0.00         0.00 ( 0)          0.00
+L16        13     108.72    1.40      2.19         0.74 ( 0)          0.00
+L17         7     172.02    2.22      0.00         0.03 ( 0)          0.00
+L18        10     177.97    2.30      0.00         0.03 ( 0)          0.00
+
+$ load_seek_replay.py --engine 5d2c651b9 clocks-committed.iff 0 16 17 18
+UI font read (fresh handle, inflates to the end): 2.40 s; UIFT at 186.36 MB
+level  assets  offset MB  seek s  header s  pre-count s (rewinds)  loop s
+L0          5       0.00    0.00      0.00         0.01 (11)          0.00
+L16        13     108.72    1.40      2.19        26.50 (14)          4.99
+L17         7     172.02    2.22      0.00        26.92 (12)          0.03
+L18        10     177.97    2.30      0.00        34.84 (15)          0.03
+```
+
+<details><summary>Sweeps, both readers (raw output)</summary>
+
+```text
+$ load_seek_replay.py --engine a2 --sweep clocks=clocks-committed.iff,wflevels/clocks-menu.manifest
+| Bundle | # | Level | Bundle MB | Level offset MB | PERM MB | Assets | Backward seeks | Deflated: font + seek + header s | Deflated: pre-count s | Stored: pre-count s |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| clocks | 0 | Minute Machine | 186.4 | 0.00 | 0.00 | 5 | 0 | 2.41 | 0.00 | 0.00 |
+| clocks | 1 | Tide Harbour | 186.4 | 4.22 | 0.00 | 4 | 0 | 2.46 | 0.00 | 0.00 |
+| clocks | 2 | Train Loops | 186.4 | 10.83 | 0.00 | 4 | 0 | 2.54 | 0.00 | 0.00 |
+| clocks | 3 | Bamboo Tipper and Pond | 186.4 | 15.97 | 0.14 | 4 | 0 | 2.61 | 0.00 | 0.00 |
+| clocks | 4 | Triple-axis Tourbillon | 186.4 | 21.36 | 0.04 | 4 | 0 | 2.68 | 0.00 | 0.00 |
+| clocks | 5 | Cuckoo Village | 186.4 | 27.42 | 6.48 | 8 | 0 | 2.76 | 0.08 | 0.06 |
+| clocks | 6 | Moon Lantern | 186.4 | 41.57 | 0.14 | 4 | 0 | 2.94 | 0.00 | 0.00 |
+| clocks | 7 | Metronome Forest | 186.4 | 47.45 | 0.04 | 4 | 0 | 3.02 | 0.00 | 0.00 |
+| clocks | 8 | Lighthouse | 186.4 | 53.01 | 0.66 | 4 | 0 | 3.09 | 0.01 | 0.01 |
+| clocks | 9 | Anamorphic Shards | 186.4 | 59.47 | 0.00 | 4 | 0 | 3.17 | 0.00 | 0.00 |
+| clocks | 10 | Hour Tree | 186.4 | 62.44 | 0.07 | 4 | 0 | 3.21 | 0.00 | 0.00 |
+| clocks | 11 | The Corolla Gauge | 186.4 | 69.17 | 4.20 | 4 | 1 | 4.25 | 0.05 | 0.04 |
+| clocks | 12 | Dutch Cuckoo Village | 186.4 | 78.93 | 4.39 | 7 | 0 | 3.42 | 0.06 | 0.04 |
+| clocks | 13 | Mirror and Haze | 186.4 | 92.03 | 0.00 | 4 | 0 | 3.59 | 0.00 | 0.00 |
+| clocks | 14 | Globe in a 24-hour Sun Ring | 186.4 | 97.09 | 1.05 | 4 | 0 | 3.66 | 0.01 | 0.01 |
+| clocks | 15 | Lava lamp | 186.4 | 103.27 | 0.00 | 4 | 0 | 3.74 | 0.00 | 0.00 |
+| clocks | 16 | Cloudgate Gompa | 186.4 | 108.72 | 57.36 | 13 | 1 | 6.00 | 0.74 | 0.57 |
+| clocks | 17 | Lantern Bridge | 186.4 | 172.02 | 2.29 | 7 | 0 | 4.63 | 0.03 | 0.02 |
+| clocks | 18 | Yule Lads' Cove | 186.4 | 177.97 | 2.31 | 10 | 0 | 4.70 | 0.03 | 0.02 |
+
+Flagged over 2 s if deflated: 0
+
+$ load_seek_replay.py --engine 5d2c651b9 --sweep clocks=clocks-committed.iff,wflevels/clocks-menu.manifest
+| Bundle | # | Level | Bundle MB | Level offset MB | PERM MB | Assets | Backward seeks | Deflated: font + seek + header s | Deflated: pre-count s | Stored: pre-count s |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| clocks | 0 | Minute Machine | 186.4 | 0.00 | 0.00 | 5 | 11 | 2.41 | 0.01 | 0.00 |
+| clocks | 1 | Tide Harbour | 186.4 | 4.22 | 0.00 | 4 | 9 | 2.46 | 0.51 | 0.00 |
+| clocks | 2 | Train Loops | 186.4 | 10.83 | 0.00 | 4 | 9 | 2.54 | 1.26 | 0.00 |
+| clocks | 3 | Bamboo Tipper and Pond | 186.4 | 15.97 | 0.14 | 4 | 8 | 2.61 | 1.67 | 0.00 |
+| clocks | 4 | Triple-axis Tourbillon | 186.4 | 21.36 | 0.04 | 4 | 8 | 2.68 | 2.21 **⚠** | 0.00 |
+| clocks | 5 | Cuckoo Village | 186.4 | 27.42 | 6.48 | 8 | 14 | 2.76 | 6.04 **⚠** | 0.06 |
+| clocks | 6 | Moon Lantern | 186.4 | 41.57 | 0.14 | 4 | 8 | 2.94 | 4.31 **⚠** | 0.00 |
+| clocks | 7 | Metronome Forest | 186.4 | 47.45 | 0.04 | 4 | 8 | 3.02 | 4.91 **⚠** | 0.00 |
+| clocks | 8 | Lighthouse | 186.4 | 53.01 | 0.66 | 4 | 8 | 3.09 | 5.54 **⚠** | 0.01 |
+| clocks | 9 | Anamorphic Shards | 186.4 | 59.47 | 0.00 | 4 | 9 | 3.17 | 6.91 **⚠** | 0.00 |
+| clocks | 10 | Hour Tree | 186.4 | 62.44 | 0.07 | 4 | 8 | 3.21 | 6.46 **⚠** | 0.00 |
+| clocks | 11 | The Corolla Gauge | 186.4 | 69.17 | 4.20 | 4 | 9 | 4.25 | 7.52 **⚠** | 0.04 |
+| clocks | 12 | Dutch Cuckoo Village | 186.4 | 78.93 | 4.39 | 7 | 12 | 3.42 | 12.84 **⚠** | 0.04 |
+| clocks | 13 | Mirror and Haze | 186.4 | 92.03 | 0.00 | 4 | 9 | 3.59 | 10.69 **⚠** | 0.00 |
+| clocks | 14 | Globe in a 24-hour Sun Ring | 186.4 | 97.09 | 1.05 | 4 | 8 | 3.66 | 10.12 **⚠** | 0.01 |
+| clocks | 15 | Lava lamp | 186.4 | 103.27 | 0.00 | 4 | 9 | 3.74 | 12.00 **⚠** | 0.00 |
+| clocks | 16 | Cloudgate Gompa | 186.4 | 108.72 | 57.36 | 13 | 17 | 6.00 | 31.49 **⚠** | 0.57 |
+| clocks | 17 | Lantern Bridge | 186.4 | 172.02 | 2.29 | 7 | 12 | 4.63 | 26.95 **⚠** | 0.02 |
+| clocks | 18 | Yule Lads' Cove | 186.4 | 177.97 | 2.31 | 10 | 15 | 4.70 | 34.87 **⚠** | 0.02 |
+
+Flagged over 2 s if deflated: 15
+- clocks #4 Triple-axis Tourbillon: 2.2 s
+- clocks #5 Cuckoo Village: 6.0 s
+- clocks #6 Moon Lantern: 4.3 s
+- clocks #7 Metronome Forest: 4.9 s
+- clocks #8 Lighthouse: 5.5 s
+- clocks #9 Anamorphic Shards: 6.9 s
+- clocks #10 Hour Tree: 6.5 s
+- clocks #11 The Corolla Gauge: 7.5 s
+- clocks #12 Dutch Cuckoo Village: 12.8 s
+- clocks #13 Mirror and Haze: 10.7 s
+- clocks #14 Globe in a 24-hour Sun Ring: 10.1 s
+- clocks #15 Lava lamp: 12.0 s
+- clocks #16 Cloudgate Gompa: 31.5 s
+- clocks #17 Lantern Bridge: 27.0 s
+- clocks #18 Yule Lads' Cove: 34.9 s
+```
+
+</details>
+
 ## Measuring load phases on cast1
 
 ```mermaid
