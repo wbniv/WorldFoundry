@@ -16,7 +16,7 @@ The level id `iceland_cuckoo_village` never changes once saved Dream choices use
 |---|---|
 | `layout.py` | every number: imports the plan's `layout_data.py` and adds the bays' frames, homes and doorsteps, the cast and their gestures, the hatch and puffin, the Journey's look points, the mailboxes |
 | `numerals.py` | the dial's three label styles (runes, Roman, Arabic): the rune row with its sources, the stroke glyphs and the fit check |
-| `timeline.py` | the reference model: every pose from the local clock; `python3 timeline.py` runs its self-test |
+| `timeline.py` | the reference model: every pose from the local clock; `python3 timeline.py` runs its self-test. Its sky, lights and lit windows call the [shared day-night module](../../docs/howto/cuckoo-clock-village/day-night-and-sky/README.md) (`daylight`, `warmth`, `sky` for each Sky detail set, `light_writes`, `window_lit`) |
 | `forth.py`, `director.py` | compile the same formulas to the level's zForth director |
 | `scene.py`, `materials.py` | the geometry (pure Python): bank and bays, gable and dial, the 13 lads and their props, puffin, turf farms, huts, fish racks and church, basalt cliff and headland, beach, waves, waterfall, stream, smoke, grass, lamps; and its flat colour atlas |
 | `paint_sky.py`, `iceland-panorama-source.png` | the skydome's daylight panorama, painted procedurally (fixed seed); `clock_common/sky_dome.py` tints it for dusk and night |

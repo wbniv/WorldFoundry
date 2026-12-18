@@ -20,12 +20,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'clock_common'))
 WATER_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/water'
 SMOKE_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/smoke-and-translucency'
-for _module in (WATER_MODULE, SMOKE_MODULE):
+DAY_NIGHT_MODULE = HERE.parents[1] / 'docs/howto/cuckoo-clock-village/day-night-and-sky'
+for _module in (WATER_MODULE, SMOKE_MODULE, DAY_NIGHT_MODULE):
     if str(_module) not in sys.path:
         sys.path.insert(0, str(_module))
 import time_of_day as TOD  # noqa: E402  the clocks' Time of day setting: the moment each choice shows
 import translucency as TR  # noqa: E402  the shared smoke module: smoke_pose and snow_drop, with clockexpr's frac, sm, sinr
 import water as W  # noqa: E402  the shared water module: scroll_offset, with clockexpr's frac
+import day_night as DNS  # noqa: E402  the shared day-night module: daylight with clockexpr's sm, sky with its ite, the lights
 from clockexpr import Program, X, absx, asinr, cosr, floor, frac, fmod, ite, mn, mx, prop, sinr, sm, sqrtx, trow, tseg, tval  # noqa: E402
 import layout as L  # noqa: E402
 import paths as PA  # noqa: E402
@@ -449,7 +451,7 @@ def _spans_test(sv, spans, end):
 
 
 def _daylight(sod_x):
-    return sm((sod_x - L.DAWN) / 3600) * (1 - sm((sod_x - L.DUSK) / 3600))
+    return DNS.daylight(sod_x, L.DAWN, L.DUSK, smooth=sm)
 
 
 def _table_time(P, tab, tv):
@@ -875,7 +877,7 @@ def program():
     set_('cs', mx(tq - H, 0) / (900 - H) * L.LAPS_PER_QUARTER)
     set_('lapk', floor(P.var('cs')))
     set_('g', frac(P.var('cs')))
-    set_('daylight', sm((lsod - L.DAWN) / 3600) * (1 - sm((lsod - L.DUSK) / 3600)))
+    set_('daylight', _daylight(lsod))
     dl = P.var('daylight')
 
     # the dial
@@ -1063,18 +1065,18 @@ def program():
             w(f'SnowFlight{g:02}', 'x', x)
         P.cell(L.SNOW_CELL0 + g, ite(P.var('snow') > .5, 1, 0))
 
-    # day, dusk, night and dawn
+    # day, dusk, night and dawn, from the shared day-night module (docs/howto/cuckoo-clock-village/day-night-and-sky.md).
+    # The warmth stays written here: DNS.warmth multiplies in another order (4 d (1 - d)), the same number but another
+    # Forth expression, and the level's script must not change
     set_('warm', dl * (1 - dl) * 4)
     wm = P.var('warm')
-    w('GompaSkyDay', 3051, dl)
-    w('GompaSkyWarm', 3051, L.WARM_OPACITY * wm)
-    for actor, night, full, glow in L.LIGHTS:
-        for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
-            w(actor, cell, a + dl * (b - a) + wm * g)
-    # draw only the dome layers each moment needs (each is a full-screen layer at 1080p): night alone, day alone, or all three while crossfading
-    P.cell(L.SKY_CELLS[0], ite(dl < .97, 1, 0))
-    P.cell(L.SKY_CELLS[1], ite(dl > .01, 1, 0))
-    P.cell(L.SKY_CELLS[2], ite(wm > .01, 1, 0))
+    # draw only the dome layers each moment needs (each is a full-screen layer at 1080p): night alone, day alone, or all
+    # three while crossfading, at Gompa's own thresholds and twilight opacity (with its painted dusk)
+    sky_writes, sky_cells = DNS.sky(dl, wm, 'GompaSky', L.SKY_CELLS, L.WARM_OPACITY, DNS.THRESHOLDS_GOMPA, ite=ite)
+    for (actor, mailbox), value in {**sky_writes, **DNS.light_writes(L.LIGHTS, dl, wm)}.items():
+        w(actor, mailbox, value)
+    for cell, value in sky_cells.items():
+        P.cell(cell, value)
     # the village and the galleries: the Houses and Prayer wheels settings show the first N sites (no house or wheel moves);
     # a house's windows light at dusk, staggered in four groups as before, while the house is there
     # (the cost cut: a whole block of four houses, and its lit windows once all four are lit, is one mesh; a house of the

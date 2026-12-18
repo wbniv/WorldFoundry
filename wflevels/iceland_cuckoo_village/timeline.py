@@ -27,6 +27,10 @@ import seasonal
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'clock_common'))
 import time_of_day as tod  # noqa: E402
+DAY_NIGHT = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-village/day-night-and-sky'
+if str(DAY_NIGHT) not in sys.path:
+    sys.path.insert(0, str(DAY_NIGHT))
+import day_night as DNS  # noqa: E402  the shared day-night module: sky, lights and windows
 
 TAU = math.tau
 SOLO_LEN = 8.0
@@ -314,32 +318,27 @@ def frame(hour, minute, second, still=0, lights=1, houses=L.DEFAULT_HOUSES, nume
         for axis in (3040, 3041, 3042):
             w[name, axis] = (smoke_size + smoke_growth * u) / 100
 
-    # day, dusk, night and dawn: the sky domes and the two lights (HOWTO "Day and night recipe")
-    day = sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600))
-    warm = 4 * day * (1 - day)
-    w['IcelandSkyDay', 3051] = day
-    w['IcelandSkyWarm', 3051] = 0.45 * warm
-    w['IcelandSkyLowDay', 3051] = day
-    w['IcelandSkyLowWarm', 3051] = 0.45 * warm
-    for actor, night, full, glow in L.LIGHTS:
-        for cell, a, b, gl in zip((3048, 3049, 3050), night, full, glow):
-            w[actor, cell] = a + day * (b - a) + warm * gl
-    # draw only the dome layers this moment needs (Lantern Bridge's cast1 lesson): night alone, day alone, all three
-    # only while dawn or dusk crossfades them
-    for detail, (night_cell, day_cell, warm_cell) in enumerate((L.SKY_CELLS, L.LOW_SKY_CELLS)):
-        enabled = sky and sky_detail == detail
-        cells[night_cell] = 1 if enabled and day < 0.999 else 0
-        cells[day_cell] = 1 if enabled and day > 0.001 else 0
-        cells[warm_cell] = 1 if enabled and warm > 0.005 else 0
+    # day, dusk, night and dawn: the sky domes and the two lights, from the shared day-night module
+    # (docs/howto/cuckoo-clock-village/day-night-and-sky.md). Two sets of domes (Sky detail): each takes the opacities;
+    # only the chosen one is drawn, and only the layers this moment needs (night alone, day alone, all three while
+    # dawn or dusk crossfades them; Lantern Bridge's cast1 lesson)
+    day = DNS.daylight(sod, L.DAWN, L.DUSK)
+    warm = DNS.warmth(day)
+    sky_cells = {}
+    for detail, (prefix, layer_cells) in enumerate((('IcelandSky', L.SKY_CELLS), ('IcelandSkyLow', L.LOW_SKY_CELLS))):
+        sky_writes, drawn = DNS.sky(day, warm, prefix, layer_cells, drawn=sky and sky_detail == detail)
+        w.update(sky_writes)
+        sky_cells.update(drawn)
+    w.update(DNS.light_writes(L.LIGHTS, day, warm))
+    cells.update(sky_cells)
 
     # houses: the first `houses` sites, and their windows after a fixed dusk stagger
     mod = int(sod // 60)
     for i in range(L.MAX_HOUSES):
         shown = 1 if i < houses else 0
-        stagger = (i * 5 % 8) * 7.5
         cells[L.HOUSE_CELL0 + i] = shown
         cells[L.SMOKE_CELL0 + i] = int(bool(shown and smoke))
-        cells[L.LIT_CELL0 + i] = 1 if shown and lights and (mod >= 1050 + stagger or mod < 330 + stagger) else 0
+        cells[L.LIT_CELL0 + i] = DNS.window_lit(i, mod // 60, mod % 60, shown, lights)
     cells[L.LAMP_CELL] = 1 if lights and (mod >= 1040 or mod < 345) else 0
     cells.update({L.SURF_CELL: int(bool(surf)), L.FALL_CELL: int(bool(fall)),
                   L.GRASS_CELL: int(bool(grass)), L.BIRDS_CELL: int(bool(birds))})

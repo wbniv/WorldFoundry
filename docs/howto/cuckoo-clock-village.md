@@ -107,6 +107,8 @@ Guideline: let the tour reveal several districts with something happening in eac
 
 Day, night and the skydome have their own standard: [Day, night and the sky](cuckoo-clock-village/day-night-and-sky.md), with attached resources in [`day-night-and-sky/`](cuckoo-clock-village/day-night-and-sky/README.md): the daylight and warmth recipe and light tables, the shared sky builder `wflevels/clock_common/sky_dome.py` and its parameters per village, drawing only the domes a moment needs, a painted dusk, prelit windows and lamps, and the Time of day preview override.
 
+**Standard: every village uses the shared module and builder** (Will, 2026‑12‑18: "this should be standard for all villages"). A village's `timeline.py` (and a Forth director that does not compile the timeline) calls [`day_night.py`](cuckoo-clock-village/day-night-and-sky/day_night.py) for daylight and warmth, the sky layers' opacity and cells, the Sun and Ambient light table and the lit windows' stagger, and its generator builds the skydome with [`sky_dome.py`](../../wflevels/clock_common/sky_dome.py). It does not copy the formulas. What stays local is the place's own: its light table's numbers (kept in `layout.py`, passed in, pinned by a test), lamps, candles and flames with their own hours, a dial or aperture switched by the clock, and a village-specific stagger. Who uses it today, and what each keeps local, is in [the sub-HOWTO](cuckoo-clock-village/day-night-and-sky.md#who-uses-the-module): the German village, the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa; Marigold Plaza is planned on it.
+
 ### Cloth, flags and other flexible things
 
 Cloth on strings (prayer flags, papel picado, bunting, washing) has its own standard: [Cloth on strings](cuckoo-clock-village/cloth-and-flags.md), with attached resources in [`cloth/`](cuckoo-clock-village/cloth/README.md).
@@ -196,7 +198,7 @@ For scenery changes, compare original and optimized geometry from both the Still
 
 1. **Plan**, starting with the concept art and its **[palette study](#palette-study)**, with mockups (day, night, performance, settings form), grey-box and wireframe views, the generated and catalogued texture maps, and diagrams. Start from the [attached files](#starting-a-village-the-attached-files), including the [plan template](cuckoo-clock-village/plan-template.md). The plan stops at "awaiting review"; the level is built after approval.
 2. **Spike what is risky first**, on a device (many animated cloths, translucent steam, a very tall layout), before committing the design to it. **Grey-box** the sightlines and camera route.
-3. **Clock first:** `timeline.py`, director and VM test.
+3. **Clock first:** `timeline.py`, director and VM test; the day and night through the shared [`day_night.py`](cuckoo-clock-village/day-night-and-sky/day_night.py), never a copy.
 4. **Dress** the troupe and animal, then the village.
 5. **Verify on the PC**, then batch to devices and the pack.
 
@@ -300,14 +302,15 @@ A new village joins the end of the roster, so it sits at the end of the biggest 
 - [ ] The About sheet shows the name, version (equal to `VERSION`) and concept thumbnail on TV and phone; selecting it opens the full original artwork, fitted without cropping, and Back returns to About.
 - [ ] The source artwork and About exporter are build dependencies; the rebuilt level contains both the thumbnail and the original image. Verify source dimensions and pixels, including for artwork that is not 16:9.
 - [ ] Every independently measured effect has a live setting, and the cast1 comparisons followed the pack HOWTO's procedure.
+- [ ] The day, night and sky come from the shared module and builder: `timeline.py` (or the director) imports `day_night.py`, the generator calls `sky_dome.build`, and nothing re-implements `daylight`, `warmth`, `sky`, `light_writes` or `window_lit`; anything kept local is named in the plan with its reason.
 - [ ] Chromecast: readability, frame rate and a sustained run are recorded.
 
 ## Known gaps
 
 - `wflevels/cuckoo_village/timeline.py` embeds the German tower’s coordinates and figure names. Supplying them per village would give one implementation of the clock maths.
 - No village has finished audio.
-- The German village has not moved to the shared sky builder.
-- A village that goes up rather than out (Cloudgate Gompa) puts its cloud sea in the lower half of the dome; the shared builder has a separate `dusk_source` (Gompa uses it), but its nadir flattening is not yet optional.
+- The German village's sky is still its own `alpine_sky.py` (its envelope, lights and windows are on the shared module since 2026‑12‑18): moving it to the shared builder changes how it looks ([why](cuckoo-clock-village/day-night-and-sky.md#who-uses-the-module)).
+- A village that goes up rather than out (Cloudgate Gompa) puts its cloud sea in the lower half of the dome; the shared builder has a separate `dusk_source` (Gompa uses it), and its nadir flattening is optional since 2026‑12‑18 (`flat_nadir=False`), though Gompa still ships with it on until Will decides.
 
 ## To decide
 

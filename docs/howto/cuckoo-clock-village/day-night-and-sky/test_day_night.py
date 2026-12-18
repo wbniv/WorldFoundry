@@ -127,19 +127,69 @@ def test_matches_yule_lads_coves_sky_lights_and_windows():
 
 
 def test_matches_the_german_villages_envelope():
+    F = level_modules.load('cuckoo_village', 'forth')
+    assert F.DNS.LIGHTS_GERMAN is DNS.LIGHTS_GERMAN and DNS.LIGHTS_GERMAN[0][1] == (.20, .22, .30)   # forth.py writes this table
     D = level_modules.load('cuckoo_village', 'daynight')
     for s in range(0, 86400, 37):
         day, warm = D.appearance(float(s))
         assert DNS.daylight(s) == pytest.approx(day, abs=1e-12) and DNS.warmth(DNS.daylight(s)) == pytest.approx(warm, abs=1e-12)
 
 
+# The Dutch village's sky Forth as its director wrote it before it called sky_forth (2026-12-18): pinned, so a change
+# to the module that would change the level's script fails here and not only in a byte-for-byte rebuild.
+DUTCH_SKY_FORTH = [
+    ': quay-sky',
+    ' cv-look-sod cv-s cv!',
+    ' cv-s cv@ 19800 - 3600 / cv-sm 1 cv-s cv@ 63000 - 3600 / cv-sm - * cv-f cv!',
+    ' cv-f cv@ 1 cv-f cv@ - * 4 * cv-w cv!',
+    ' cv-f cv@ 3051 41 write-actor-mailbox',
+    ' cv-w cv@ .45 * 3051 42 write-actor-mailbox',
+    ' 0.2 cv-f cv@ 0.5800 * + cv-w cv@ 0.14 * + 3048 7 write-actor-mailbox',
+    ' 0.24 cv-f cv@ 0.5200 * + cv-w cv@ 0.04 * + 3049 7 write-actor-mailbox',
+    ' 0.36 cv-f cv@ 0.3300 * + cv-w cv@ 0 * + 3050 7 write-actor-mailbox',
+    ' 0.28 cv-f cv@ 0.3600 * + cv-w cv@ 0.04 * + 3048 8 write-actor-mailbox',
+    ' 0.31 cv-f cv@ 0.3200 * + cv-w cv@ 0.01 * + 3049 8 write-actor-mailbox',
+    ' 0.42 cv-f cv@ 0.2000 * + cv-w cv@ 0 * + 3050 8 write-actor-mailbox',
+    ' cv-f cv@ .999 < if 1 else 0 then 284 cv!',
+    ' cv-f cv@ .001 > if 1 else 0 then 285 cv!',
+    ' cv-w cv@ .005 > if 1 else 0 then 286 cv! ;',
+]
+
+
 def test_matches_the_dutch_villages_sky_forth():
     D = level_modules.load('dutch_cuckoo_village', 'director')
     ix = {'DutchSkyDay': 41, 'DutchSkyWarm': 42, 'Sun': 7, 'Ambient': 8}
     assert D.LIGHTS == DNS.LIGHTS_DUTCH
-    want = D.sky_words(ix)
     got = DNS.sky_forth('quay-sky', 'cv', ix, 'DutchSky', DNS.LIGHTS_DUTCH, D.SKY_CELLS)
-    assert got == want
+    assert got == DUTCH_SKY_FORTH and D.sky_words(ix) == DUTCH_SKY_FORTH       # the director calls sky_forth
+    all_layers = DNS.sky_forth('quay-sky', 'cv', ix, 'DutchSky', DNS.LIGHTS_DUTCH, D.SKY_CELLS, all_layers=True)
+    assert all_layers == DUTCH_SKY_FORTH[:-3] + [' 1 284 cv! 1 285 cv! 1 286 cv! ;']   # the DUTCH_SKY_ALL probe
+
+
+def test_a_clockexpr_level_gets_the_same_recipe():
+    """Cloudgate Gompa writes its clock programme in clockexpr: daylight with clockexpr's sm and sky with its ite give
+    expressions that evaluate to the plain recipe (to float32 rounding, as the engine's VM does)."""
+    import clockexpr as CE
+    P = CE.Program(prefix='dn')
+    sod = CE.X('v', 'hr') * 3600 + CE.X('v', 'mi') * 60 + CE.X('v', 'sc')
+    P.set('daylight', DNS.daylight(sod, smooth=CE.sm))
+    d = P.var('daylight')
+    P.set('warm', d * (1 - d) * 4)                       # Gompa's own order of the warmth product
+    w = P.var('warm')
+    writes, cells = DNS.sky(d, w, 'G', (284, 285, 286), .85, DNS.THRESHOLDS_GOMPA, ite=CE.ite)
+    for (actor, mailbox), e in {**writes, **DNS.light_writes(DNS.LIGHTS_GOMPA, d, w)}.items():
+        P.write(actor, mailbox, e)
+    for cell, e in cells.items():
+        P.cell(cell, e)
+    for h in range(24):
+        for m in (0, 15, 29, 30, 44, 59):
+            got_w, got_c = P.run({'hr': h, 'mi': m, 'sc': 30.0, 'day': 0}, {})
+            day = DNS.daylight(hm(h, m, 30.0))
+            warm = DNS.warmth(day)
+            want_w, want_c = DNS.sky(day, warm, 'G', (284, 285, 286), .85, DNS.THRESHOLDS_GOMPA)
+            want_w.update(DNS.light_writes(DNS.LIGHTS_GOMPA, day, warm))
+            assert got_w.keys() == want_w.keys() and all(got_w[k] == pytest.approx(v, abs=1e-6) for k, v in want_w.items())
+            assert {c: int(got_c[c]) for c in want_c} == want_c, (h, m)
 
 
 def test_matches_gompa_and_lantern_bridge_light_tables():

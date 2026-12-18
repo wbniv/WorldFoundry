@@ -24,6 +24,10 @@ import timeline as tl
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "clock_common"))
 import time_of_day as tod  # noqa: E402
+DAY_NIGHT = Path(__file__).resolve().parents[2] / "docs/howto/cuckoo-clock-village/day-night-and-sky"
+if str(DAY_NIGHT) not in sys.path:
+    sys.path.insert(0, str(DAY_NIGHT))
+import day_night as DNS  # noqa: E402  the shared day-night module
 
 CELLS = ["sod", "hr", "mi", "sc", "tm", "i", "hx", "f", "bow", "s", "w", "ent", "th", "lx", "ly", "cl", "hop", "vx", "vy",
          "n", "o", "bob", "k", "on", "lap", "hold", "u", "bb", "phi", "r", "h", "day", "doy", "at", "fp", "fx", "fl", "light", "warm"]
@@ -209,16 +213,16 @@ def director_script(ix: Dict[str, int], fields: Dict[str, int] = None) -> str:
     ]
     L += hand_words(ix)
     L += [
+        # the shared day-night module's envelope, mailboxes and this village's light table (LIGHTS_GERMAN), in this
+        # village's own Forth form (DNS.sky_forth writes the Dutch form); all three Alpine domes are always drawn (cv-vis)
         ": cv-daynight",
-        "  cv-sod cv@ 19800 - 3600 / cv-sm  1 cv-sod cv@ 63000 - 3600 / cv-sm - * cv-light cv!",
+        f"  cv-sod cv@ {n(DNS.DAWN)} - {n(DNS.FADE)} / cv-sm  1 cv-sod cv@ {n(DNS.DUSK)} - {n(DNS.FADE)} / cv-sm - * cv-light cv!",
         "  cv-light cv@ 1 cv-light cv@ - * 4 * cv-warm cv!",
-        f"  cv-light cv@ 3051 {ix.get('AlpineSkyDay', 0)} write-actor-mailbox",
-        f"  cv-warm cv@ .45 * 3051 {ix.get('AlpineSkyWarm', 0)} write-actor-mailbox",
+        f"  cv-light cv@ {DNS.OPACITY} {ix.get('AlpineSkyDay', 0)} write-actor-mailbox",
+        f"  cv-warm cv@ .45 * {DNS.OPACITY} {ix.get('AlpineSkyWarm', 0)} write-actor-mailbox",
         *[f"  {n(base)} cv-light cv@ {n(day-base)} * + cv-warm cv@ {n(warm)} * + {cell} {ix.get(actor, 0)} write-actor-mailbox"
-          for actor, base_rgb, day_rgb, warm_rgb in (
-              ('SunLight', (.20, .22, .30), (.80, .78, .72), (.12, .035, 0)),
-              ('AmbientLight', (.23, .25, .32), (.42, .42, .42), (.035, .008, 0)))
-          for cell, base, day, warm in zip((3048,3049,3050),base_rgb,day_rgb,warm_rgb)],
+          for actor, base_rgb, day_rgb, warm_rgb in DNS.LIGHTS_GERMAN
+          for cell, base, day, warm in zip(DNS.RGB, base_rgb, day_rgb, warm_rgb)],
         " ;",
         f": cv-vis  cv-s-bavaria-mode if 1 else 0 then {tl.BAVARIA_CELL} cv!  cv-s-bavaria-mode if 0 else 1 then {tl.CLASSIC_CELL} cv!",
         "  0 799 cv!",

@@ -13,7 +13,14 @@ mailboxes against all_poses() here. Units are Blender/World Foundry units, angle
 from __future__ import annotations
 
 import math
+from pathlib import Path
+import sys
 from typing import Dict, List, Tuple
+
+DAY_NIGHT = Path(__file__).resolve().parents[2] / "docs/howto/cuckoo-clock-village/day-night-and-sky"
+if str(DAY_NIGHT) not in sys.path:
+    sys.path.insert(0, str(DAY_NIGHT))
+import day_night as DNS  # noqa: E402  the shared day-night module
 
 TAU = math.tau
 Pose = Tuple[float, float, float, float, float, float, float, float, float]
@@ -48,8 +55,8 @@ BIRD_SHOW_AT, BIRD_EASE = 0.2, 0.6   # the bird is shown (visibility mailbox) fr
 BIRD_LUNGE = 0.05                   # how far the bird leans toward the viewer on a call
 
 # --- windows: local-time schedule, one stagger per house ---------------------------------------
-DUSK_START, DUSK_LEN = 17.5 * 3600, 3600.0
-DAWN_START, DAWN_LEN = 5.5 * 3600, 3600.0
+DUSK_START, DUSK_LEN = DNS.DUSK, DNS.FADE     # the shared module's dusk and dawn (17:30 and 05:30, an hour each); the
+DAWN_START, DAWN_LEN = DNS.DAWN, DNS.FADE     # stagger, 13 steps of that hour, is this village's own
 HOUSES = 24                          # authored cottage sites; the clock tower is separate
 
 

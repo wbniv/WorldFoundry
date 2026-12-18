@@ -357,7 +357,10 @@ for strand in flags.strands(FLAG_VARIANT, spacing=.3 if FLAG_VARIANT == 'printed
     obj = actor(strand.name, 'platform', (0, 0, 0), mesh, **{'Visibility Mailbox': cell})
 
 sky_dome.build(ROOT, HERE, 'gompa-panorama-source.png', 'GompaSky', L.SKY_CELLS, radius=88, centre_z=10, height=60,
-               horizon_v=.55, dusk_source=L.DUSK_SOURCE if (HERE / L.DUSK_SOURCE).exists() else None)
+               horizon_v=.55, dusk_source=L.DUSK_SOURCE if (HERE / L.DUSK_SOURCE).exists() else None,
+               # GOMPA_FLAT_NADIR=0 keeps the cloud sea's texture at the nadir (the plan's wish; a visual change, not
+               # yet Will's choice): the shipped level keeps the builder's default flattening
+               flat_nadir=os.environ.get('GOMPA_FLAT_NADIR', '1') != '0')
 indices = {obj.name: i for i, obj in enumerate(bpy.context.scene.objects, 1)}
 missing = [n for n in director.ACTORS if n not in indices]
 assert not missing, f'actors the director writes are missing: {missing}'

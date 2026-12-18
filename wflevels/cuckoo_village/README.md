@@ -34,7 +34,7 @@ the art therefore flows into this level, and a geometry change fails the build l
 
 - ~~cast1 with this art~~: installed in the Clocks APK and run on cast1 on 2026‑11‑22 (the plan's job `J‑946137df5b8f`).
 - The bird's door is hidden behind the carved alcove, so the bird is shown and hidden by a visibility mailbox.
-- Seasonal events other than the candles, audio (Bavaria mode and the scripted day-night lighting are built: see `bavaria.py`, `daynight.py` and the plan),
+- Seasonal events other than the candles, audio (Bavaria mode and the scripted day-night lighting are built: see `bavaria.py`, `daynight.py` and the plan; the envelope, the light table `LIGHTS_GERMAN` and the windows' dusk and dawn come from the [shared day-night module](../../docs/howto/cuckoo-clock-village/day-night-and-sky/README.md) since 2026‑12‑18, while the sky stays `alpine_sky.py`),
   a measured frame rate on cast1 (the tower alone is
   about 21,000 triangles), the 10% dial target on the device, and the desktop camera mismatch: in the container the engine
   camera did not follow the shot position, on the device it did. Cause not found.

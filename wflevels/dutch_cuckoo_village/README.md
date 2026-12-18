@@ -17,7 +17,7 @@ the canal and the gutter runoff). Both modes use local time. On even hours the l
 hours it returns west. Sound and general camera collision detection are tracked in [TODO](../../TODO.md).
 
 A polder skydome (`clock_common/sky_dome.py`, from `dutch-panorama-source.png`) crossfades through
-day, twilight and night with the local clock. It needs 1024-pixel VRAM slots, which the capture script
+day, twilight and night with the local clock; the director's sky and light Forth is the [shared day-night module](../../docs/howto/cuckoo-clock-village/day-night-and-sky/README.md)'s `sky_forth`. It needs 1024-pixel VRAM slots, which the capture script
 passes; `--engine` selects another engine build.
 
 To reproduce the captures and clock checks, run

@@ -30,10 +30,12 @@ def sm(u):
     return u * u * (3 - 2 * u)
 
 
-def daylight(sod, dawn=DAWN, dusk=DUSK, fade=FADE):
+def daylight(sod, dawn=DAWN, dusk=DUSK, fade=FADE, smooth=sm):
     """0 at night, 1 by day: rises over [dawn, dawn + fade], falls over [dusk, dusk + fade]. sod: local seconds of
-    the day (WALL_HOUR × 3600 + WALL_MINUTE × 60 + WALL_SECOND)."""
-    return sm((sod - dawn) / fade) * (1 - sm((sod - dusk) / fade))
+    the day (WALL_HOUR × 3600 + WALL_MINUTE × 60 + WALL_SECOND). `smooth` is the smooth step: a level whose clock
+    programme is a clockexpr expression (Cloudgate Gompa) passes clockexpr's `sm` and a symbolic `sod`, and gets the
+    same formula back as an expression."""
+    return smooth((sod - dawn) / fade) * (1 - smooth((sod - dusk) / fade))
 
 
 def warmth(day):
@@ -49,6 +51,8 @@ LIGHTS_DUTCH = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0)),
                 ('Ambient', (.28, .31, .42), (.64, .63, .62), (.04, .01, 0)))      # also Yule Lads' Cove
 LIGHTS_GOMPA = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .05, 0.)),
                 ('Ambient', (.30, .32, .42), (.62, .62, .60), (.05, .02, 0.)))     # also Lantern Bridge
+LIGHTS_GERMAN = (('SunLight', (.20, .22, .30), (.80, .78, .72), (.12, .035, 0)),
+                 ('AmbientLight', (.23, .25, .32), (.42, .42, .42), (.035, .008, 0)))   # the German village (its own Forth)
 
 
 def light_writes(lights, day, warm):
@@ -67,15 +71,19 @@ THRESHOLDS = (.999, .001, .005)          # night shows while day < .999, day whi
 THRESHOLDS_GOMPA = (.97, .01, .01)
 
 
-def sky(day, warm, prefix, cells, warm_opacity=.45, thresholds=THRESHOLDS, drawn=True):
+def sky(day, warm, prefix, cells, warm_opacity=.45, thresholds=THRESHOLDS, drawn=True, ite=None):
     """(writes, cells): the day and twilight domes' opacity (mailbox 3051) and the three domes' visibility cells
     (night, day, twilight). The night dome is opaque and never takes an opacity.
     With `drawn` false no layer is drawn, though the opacities still follow the clock. A level with a Sky On/Off or a
     Sky detail setting (Yule Lads' Cove: the original domes and a set with fewer triangles, each on its own three
-    cells) calls this once for each set and passes whether the settings choose it."""
+    cells) calls this once for each set and passes whether the settings choose it.
+    `ite`: a level whose `day` and `warm` are clockexpr expressions (Cloudgate Gompa) passes clockexpr's `ite`, and
+    the cells come back as `ite(condition, 1, 0)` expressions; such a level is always drawn (`drawn` is ignored)."""
     night_cell, day_cell, warm_cell = cells
     tn, td, tw = thresholds
     writes = {(prefix + 'Day', OPACITY): day, (prefix + 'Warm', OPACITY): warm_opacity * warm}
+    if ite is not None:
+        return writes, {night_cell: ite(day < tn, 1, 0), day_cell: ite(day > td, 1, 0), warm_cell: ite(warm > tw, 1, 0)}
     vis = {night_cell: 1 if drawn and day < tn else 0, day_cell: 1 if drawn and day > td else 0,
            warm_cell: 1 if drawn and warm > tw else 0}
     return writes, vis

@@ -83,12 +83,14 @@ def _save(here, name, pixels, size):
 
 
 def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None,
-          layer_scales=None, transparent_base=False):
+          layer_scales=None, transparent_base=False, flat_nadir=True):
     """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes.
     dusk_source: an optional separately painted dusk panorama of the same composition for the Warm layer (otherwise a tint of the day).
     alternate: optional (prefix, cells, segments, rings) for a second mesh resolution sharing the same images and materials.
     layer_scales: optional night/day/warm scales, ordered from outermost to innermost.
     transparent_base: make the night layer translucent so it does not write depth.
+    flat_nadir: fade the bottom rows of the day panorama (and of dusk_source) to one ground colour, so the nadir shows no
+    radial streaks (the default); False keeps the panorama's own bottom rows, for a lower half that is scenery (a cloud sea).
     Each layer is a Mesh matte (Matte Type Mesh): the engine draws it round the camera, behind the world: after the
     solid faces, only where they left the screen empty, farthest Distance first, no depth written. Distance is the layer's radius after its scale, so Night is drawn first,
     then Day, then Warm. The dome is built round 0, not centre_z: a matte is centred on the camera's eye, so its horizon
@@ -100,7 +102,8 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
     day.scale(1024, 256)
     pixels = np.empty(1024*256*4, dtype=np.float32)
     day.pixels.foreach_get(pixels)
-    day_pixels = _flat_nadir(_seamless(pixels.reshape((256, 1024, 4))))
+    flatten = _flat_nadir if flat_nadir else (lambda p: p)
+    day_pixels = flatten(_seamless(pixels.reshape((256, 1024, 4))))
     night_pixels = day_pixels.copy()
     night_pixels[..., :3] *= np.array((.14, .20, .36), dtype=np.float32)
     warm_pixels = day_pixels.copy()
@@ -111,7 +114,7 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
         dusk.scale(1024, 256)
         dpix = np.empty(1024*256*4, dtype=np.float32)
         dusk.pixels.foreach_get(dpix)
-        warm_pixels = _flat_nadir(_seamless(dpix.reshape((256, 1024, 4))))
+        warm_pixels = flatten(_seamless(dpix.reshape((256, 1024, 4))))
     mesh = _dome(prefix.lower(), radius, 0, height, horizon_v)
     alternate_mesh = (_dome(alternate[0].lower(), radius, 0, height, horizon_v, alternate[2], alternate[3])
                       if alternate else None)

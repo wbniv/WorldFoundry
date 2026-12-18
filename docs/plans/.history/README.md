@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/2f9e7bd28) | Plan index: every row in one of the seven categories; pages show their source file |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd0450889) | Advent: Will accepts Inspect houses, the chimney smoke and the moon; both items done |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0bd582818) | Blender exporter: textures packed in the .blend are written out |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0d6a3b65a) | Advent: Inspect houses, a way to go from house to house up close |
@@ -140,6 +141,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+2f9e7bd28	author	Will Norris
+2f9e7bd28	added	13
+2f9e7bd28	deleted	13
+2f9e7bd28	files	1
+2f9e7bd28	body	13 hand-written rows had drifted to Proposal, Engine, Infrastructure, Build\nor no category; the report misread them as uncategorised. python-tui-lib's\ncheck-plan-index.sh now flags such rows. wf-brand-html.py puts the\nMarkdown file's repo path, linked to GitHub, above each page's title.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 bd0450889	author	Will Norris
 bd0450889	added	1
 bd0450889	deleted	1

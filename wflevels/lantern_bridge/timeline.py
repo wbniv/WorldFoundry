@@ -23,6 +23,10 @@ WATER_MODULE = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-vi
 if str(WATER_MODULE) not in sys.path:
     sys.path.insert(0, str(WATER_MODULE))
 import water as W  # noqa: E402  the shared water module: the glints' sway
+DAY_NIGHT = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-village/day-night-and-sky'
+if str(DAY_NIGHT) not in sys.path:
+    sys.path.insert(0, str(DAY_NIGHT))
+import day_night as DNS  # noqa: E402  the shared day-night module: sky, lights and windows
 
 TAU = math.tau
 LOOP = L.path_length()
@@ -303,25 +307,19 @@ def frame(hour, minute, second, still=0, lights=1):
     w['WaterGlints', 'x'] = W.water_sway(tm)        # 0.13 m: the director's since cb6e40bef (this said 0.12)
     w['LanternReflections', 'x'] = 0.06 * sinr(tm / 5)
 
-    # day, dusk, night and dawn: the sky domes and the two lights (HOWTO "Day and night recipe")
-    day = sm((sod - L.DAWN) / 3600) * (1 - sm((sod - L.DUSK) / 3600))
-    warm = 4 * day * (1 - day)
-    w['LanternSkyDay', 3051] = day
-    w['LanternSkyWarm', 3051] = 0.45 * warm
-    for actor, night, full, glow in L.LIGHTS:
-        for cell, a, b, g in zip((3048, 3049, 3050), night, full, glow):
-            w[actor, cell] = a + day * (b - a) + warm * g
-    # Draw only the dome layers this moment needs: on cast1 the three stacked full-screen domes cost 6 to 7 fps
-    # (plan "Built", Device). By day the day dome alone, by night the night dome alone; all three only while
-    # dawn or dusk crossfades them.
-    night_cell, day_cell, warm_cell = L.SKY_CELLS
-    cells[night_cell] = 1 if day < 0.999 else 0
-    cells[day_cell] = 1 if day > 0.001 else 0
-    cells[warm_cell] = 1 if warm > 0.005 else 0
+    # day, dusk, night and dawn: the sky domes and the two lights, from the shared day-night module
+    # (docs/howto/cuckoo-clock-village/day-night-and-sky.md). Draw only the dome layers this moment needs: on cast1 the
+    # three stacked full-screen domes cost 6 to 7 fps (plan "Built", Device). By day the day dome alone, by night the
+    # night dome alone; all three only while dawn or dusk crossfades them.
+    day = DNS.daylight(sod, L.DAWN, L.DUSK)
+    warm = DNS.warmth(day)
+    sky_writes, sky_cells = DNS.sky(day, warm, 'LanternSky', L.SKY_CELLS)
+    w.update(sky_writes)
+    w.update(DNS.light_writes(L.LIGHTS, day, warm))
+    cells.update(sky_cells)
     mod = hour * 60 + minute
-    for i in range(L.LIT_GROUPS):
-        stagger = (i * 5 % 8) * 7.5
-        cells[L.LIT_CELL0 + i] = 1 if lights and (mod >= 1050 + stagger or mod < 330 + stagger) else 0
+    for i in range(L.LIT_GROUPS):                   # the window groups' fixed stagger (the module's window_lit)
+        cells[L.LIT_CELL0 + i] = DNS.window_lit(i, hour, minute, lights=lights)
     cells[L.LANTERN_CELL] = 1 if lights and (mod >= 1040 or mod < 345) else 0
 
     # the camera: Journey (four laps a quarter, held at the front for each show) or Still

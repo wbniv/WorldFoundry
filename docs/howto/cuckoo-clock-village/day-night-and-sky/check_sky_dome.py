@@ -75,4 +75,32 @@ with tempfile.TemporaryDirectory() as td:
                    layer_scales=(1, 1, 1), transparent_base=True)
     assert bpy.data.objects['CheckTransparentNight'].data.materials[0]['wf_opacity'] == .999
     assert all(bpy.data.objects['CheckTransparent' + kind].scale.x == 1 for kind in ('Night', 'Day', 'Warm'))
+
+    # flat_nadir: the default fades the bottom rows (Blender's row 0) to one colour; False keeps the panorama's own
+    # rows there, and both agree above row 40, for the day layer, its tints and a painted dusk
+    rng = np.random.default_rng(11)
+    for name in ('nadir-source', 'nadir-dusk'):
+        noisy = bpy.data.images.new(name, width=64, height=32, alpha=True)
+        noisy.pixels.foreach_set(rng.random(64 * 32 * 4).astype(np.float32))
+        noisy.filepath_raw = str(here / (name + '.tga'))
+        noisy.file_format = 'TARGA'
+        noisy.save()
+
+    def layer(name):
+        img = bpy.data.images[name]
+        px = np.empty(img.size[0] * img.size[1] * 4, dtype=np.float32)
+        img.pixels.foreach_get(px)
+        return px.reshape((img.size[1], img.size[0], 4))
+
+    for dusk in (None, 'nadir-dusk.tga'):
+        flat_prefix, raw_prefix = ('Flat', 'Raw') if dusk is None else ('FlatDusk', 'RawDusk')
+        sky_dome.build(ROOT, here, 'nadir-source.tga', flat_prefix, (11, 12, 13), 37, 3.5, 26, .62, dusk_source=dusk)
+        sky_dome.build(ROOT, here, 'nadir-source.tga', raw_prefix, (14, 15, 16), 37, 3.5, 26, .62, dusk_source=dusk,
+                       flat_nadir=False)
+        for kind in ('Night', 'Day', 'Warm'):
+            flat, raw = layer(flat_prefix + kind), layer(raw_prefix + kind)
+            top = 40 * flat.shape[0] // 256                       # the rows the flattening never touches
+            assert np.array_equal(flat[top:], raw[top:]), (dusk, kind)
+            assert np.ptp(flat[0, :, :3], axis=0).max() < 2 / 255, (dusk, kind)        # one ground colour
+            assert np.ptp(raw[0, :, :3], axis=0).max() > .1, (dusk, kind)              # the panorama's own row
 print('sky_dome copies agree')

@@ -1,7 +1,15 @@
 """Compile the local-time timetable and a periodic camera spline to level zForth."""
+from pathlib import Path
+import sys
+
 from town import BERTHS, BRIDGE, MARKET, SPAN, RAIN_CELL, RAIN_GROUPS, RAIN_TOP, RAIN_TRAVEL, RAIN_WIND, RING_FRAMES, FRIET_OPEN, FRIET_CLOSE, FRY_QUEUE_VIS
 import forth
 import time_of_day as tod        # forth puts clock_common on the path
+
+DAY_NIGHT = Path(__file__).resolve().parents[2] / 'docs/howto/cuckoo-clock-village/day-night-and-sky'
+if str(DAY_NIGHT) not in sys.path:
+    sys.path.insert(0, str(DAY_NIGHT))
+import day_night as DNS  # noqa: E402  the shared day-night module: the sky and lights' Forth
 
 # Landing, the fry shop, the coffeeshop, over the west quay, courtyard lane, square, footbridge, boatyard,
 # mill panorama and growers' bank. Each knot pairs an eye with its point of interest.
@@ -96,25 +104,12 @@ LIGHTS = (('Sun', (.20, .24, .36), (.78, .76, .69), (.14, .04, 0)),
 
 
 def sky_words(ix):
-    # Same envelope as the German village (cuckoo_village/daynight.py): dawn 05:30-06:30, dusk 17:30-18:30.
-    out = [': quay-sky',
-           ' cv-look-sod cv-s cv!',
-           ' cv-s cv@ 19800 - 3600 / cv-sm 1 cv-s cv@ 63000 - 3600 / cv-sm - * cv-f cv!',   # daylight
-           ' cv-f cv@ 1 cv-f cv@ - * 4 * cv-w cv!',                                          # twilight warmth
-           f' cv-f cv@ 3051 {ix["DutchSkyDay"]} write-actor-mailbox',
-           f' cv-w cv@ .45 * 3051 {ix["DutchSkyWarm"]} write-actor-mailbox']
-    out += [f' {night} cv-f cv@ {day-night:.4f} * + cv-w cv@ {warm} * + {cell} {ix[actor]} write-actor-mailbox'
-            for actor, night_rgb, day_rgb, warm_rgb in LIGHTS
-            for cell, night, day, warm in zip((3048, 3049, 3050), night_rgb, day_rgb, warm_rgb)]
-    if SKY_ALL:
-        return out + [' ' + ' '.join(f'1 {c} cv!' for c in SKY_CELLS) + ' ;']
-    # Only the layers this moment needs (as Lantern Bridge found on cast1, three stacked full-screen domes cost
-    # 6 to 7 fps): the day dome by day, the night dome by night, all three only while dawn or dusk crossfades them.
-    night, day, warm = SKY_CELLS
-    return out + [f' cv-f cv@ .999 < if 1 else 0 then {night} cv!',
-                  f' cv-f cv@ .001 > if 1 else 0 then {day} cv!',
-                  f' cv-w cv@ .005 > if 1 else 0 then {warm} cv! ;']
-
+    # The shared day-night module's Forth (docs/howto/cuckoo-clock-village/day-night-and-sky.md): the envelope of the
+    # German village (dawn 05:30-06:30, dusk 17:30-18:30) at the Time of day setting's second, the domes' opacities and
+    # the two lights. Only the layers this moment needs are drawn (as Lantern Bridge found on cast1, three stacked
+    # full-screen domes cost 6 to 7 fps): the day dome by day, the night dome by night, all three only while dawn or
+    # dusk crossfades them; SKY_ALL (the DUTCH_SKY_ALL budget probe) draws all three all the time.
+    return DNS.sky_forth('quay-sky', 'cv', ix, 'DutchSky', LIGHTS, SKY_CELLS, all_layers=SKY_ALL)
 
 def script(ix,fields):
     who=ix['DutchCuckooVillageSettings']

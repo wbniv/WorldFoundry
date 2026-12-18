@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd5b0b458) | Docs: check plan statuses, TODO.md and long guides against the code |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/38dca2875) | Marigold Plaza plan: two versions, one kit (Will, 2026-12-13) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/3dda6f3fb) | Marigold Plaza: record why the original papel picado colours stay (truer to reality) |
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/8eb1bdc06) | Marigold Plaza: keep the original papel picado colours (Will's decision) |
@@ -33,6 +34,11 @@
 | [2026-12-12](https://github.com/wbniv/WorldFoundry/commit/010815004) | Plan: Marigold Plaza, a Mexican cuckoo clock village (awaiting Will's review) |
 
 <!--history-meta v1
+bd5b0b458	author	Will Norris
+bd5b0b458	added	1
+bd5b0b458	deleted	1
+bd5b0b458	files	1
+bd5b0b458	body	Reads the text rather than only links: 35 plan status lines, TODO.md items\n(7 done, 27 updated, 20 duplicate Inbox lines removed), the HOWTOs and the\nlonger guides, and six plan index rows.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
 38dca2875	author	Will Norris
 38dca2875	added	212
 38dca2875	deleted	6

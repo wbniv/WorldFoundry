@@ -37,7 +37,7 @@ flowchart LR
 | Sun colour (3048 to 3050) | 0.20, 0.24, 0.36 | 0.78, 0.76, 0.69 | 0.14, 0.04, 0 (Gompa, Lantern Bridge: 0.14, 0.05, 0) |
 | Ambient colour (3048 to 3050) | 0.28, 0.31, 0.42 (Gompa, Lantern Bridge: 0.30, 0.32, 0.42) | 0.64, 0.63, 0.62 (0.62, 0.62, 0.60) | 0.04, 0.01, 0 (0.05, 0.02, 0) |
 
-Two tables are in use, the Dutch village's (also Yule Lads' Cove) and Cloudgate Gompa's (also Lantern Bridge); a test pins each to its levels. Tune per village by eye in the engine, in motion, not in stills.
+Three tables are in use: the Dutch village's (also Yule Lads' Cove), Cloudgate Gompa's (also Lantern Bridge), and the German village's `LIGHTS_GERMAN` (Sun 0.20, 0.22, 0.30 at night to 0.80, 0.78, 0.72 by day, warmth 0.12, 0.035, 0; Ambient 0.23, 0.25, 0.32 to 0.42, 0.42, 0.42, warmth 0.035, 0.008, 0); a test pins each to its levels. Tune per village by eye in the engine, in motion, not in stills.
 
 ![The worked example: daylight, warmth, the Sun's colour and the domes drawn over 24 hours, then the Dutch panorama's day, twilight and night layers](day-night-and-sky/example-day-night.png)
 
@@ -46,6 +46,19 @@ The [worked example](day-night-and-sky/example_day_night.py), from the module an
 **Dawn and dusk look the same.** Daylight and warmth are symmetrical, so 06:10 and 17:50 give the same light and the same sky. A village that wants a different dawn needs something more (a separate dawn painting, a direction-dependent cue); none has built one.
 
 **The engine side, from the source.** `LIGHT_RED`, `LIGHT_GREEN`, `LIGHT_BLUE` (3048 to 3050) and `MATERIAL_OPACITY` (3051) are per-actor mailboxes ([mailbox.inc](../../../wfsource/source/mailbox/mailbox.inc)); the director writes them with `write-actor-mailbox`. `MATERIAL_OPACITY` sets the actor's first material's opacity, clamped to 0 … 1 and rounded to 1/255, and, since 2026‑12‑16, read when the object is drawn, so a change re-bakes nothing ([actor.cc](../../../wfsource/source/game/actor.cc), [rendobj3.cc](../../../wfsource/source/gfx/rendobj3.cc) `SetMaterialOpacity`). The builder authors the day and twilight layers at `wf_opacity` 0.999 so they start translucent; whether a material authored opaque can be faded this way has **not been checked**. [level-building.md](../../level-building.md) covers them only briefly ("translucent veils" and "Backgrounds"); this page and the source are the reference. Every level still needs both a Directional and an Ambient light ([level-building.md, "Lighting"](../../level-building.md#lighting--every-level-needs-directional-and-ambient)): with no Ambient light, faces that do not face a directional light render black.
+
+### Who uses the module
+
+**Standard for every village** (Will, 2026‑12‑18): the daylight and warmth envelope, the sky layers' opacity and cells, the light table and the lit windows come from [`day_night.py`](day-night-and-sky/day_night.py), and the skydome from `sky_dome.build`. A village passes its own numbers in (its `DAWN`, `DUSK`, `LIGHTS` and sky cells, kept in `layout.py`) and never copies the formulas. The module's tests pin each village's table. A part stays local only for a reason the village's plan names. Each move below was proved by rebuilding the level byte for byte before and after ([plan](../../plans/2026-12-18-day-night-module-adoption.md)).
+
+| Village | Calls | Stays local, and why |
+|---|---|---|
+| German village (Cuckoo Village) | `daynight.py`'s envelope is `daylight` and `warmth`; `forth.py` takes the envelope's times, `OPACITY`, `RGB` and its table `LIGHTS_GERMAN` from the module; `timeline.py` its dawn and dusk | The sky, `alpine_sky.py`: a Mesh dome with its own tints (night 0.20, 0.27, 0.40; twilight 0.90, 0.58, 0.36 + 0.05, 0.012, 0), no seam fade or nadir flattening, its own UV slope (0.65 − 0.75 φ) and size (50 × 25 about z = 10), Day on cell 284 and Night on 285, all three always drawn. The shared builder would change how it looks. Its Forth is in its own form (`cv-light`, `cv-warm`, numbers by `n`), and its windows' stagger is 13 steps of an hour |
+| Dutch village | `director.py`: `sky_forth` (with `all_layers` for the `DUTCH_SKY_ALL` probe) | the windows' Forth |
+| Yule Lads' Cove | `timeline.py`: `daylight`, `warmth`, `sky` for each Sky detail set (`drawn`), `light_writes`, `window_lit` | the lane's lamps (17:20 to 05:45); `director.py`'s Forth, which its VM test compares with the timeline |
+| Lantern Bridge | `timeline.py`: `daylight`, `warmth`, `sky`, `light_writes`, `window_lit` | the lanterns (17:20 to 05:45); `director.py`'s Forth, as Yule's |
+| Cloudgate Gompa | `timeline.py` (clockexpr, compiled to its director): `daylight` with clockexpr's `sm` (`smooth=`), `sky` with `ite=` and `THRESHOLDS_GOMPA`, `light_writes` | its warmth, `dl * (1 - dl) * 4`: `warmth` multiplies in another order, the same number in another Forth expression; the windows' four stagger groups and block cells |
+| Marigold Plaza (planned) | the [plan](../../plans/2026-12-12-mexican-cuckoo-village.md#world-and-life): `daylight`, `warmth`, `sky`, `light_writes`, `window_lit`, `sky_forth` | the clock house's day-night aperture and lit dial; its candles and lamps; a violet night, if Will wants it, needs a night tint the builder does not have yet |
 
 ## The skydome
 
@@ -62,7 +75,7 @@ flowchart LR
     Wa --> M
 ```
 
-**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None, transparent_base=False)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. With `transparent_base=True`, the night material uses opacity 0.999 and the scales may be equal. Yule Lads' Cove ships this with all three scales 1.0 ([pitfalls](#pitfalls)); retain the defaults elsewhere until verified. Each layer is a **Mesh matte** ([Backgrounds](../../level-building.md#backgrounds--the-matte)): the engine draws it round the camera's eye, behind the world, farthest Distance first, from the GPU cache even while it fades. `Distance` is the radius times the layer's scale, so Night is drawn first, then Day, then Twilight, all after the solid world and only where it left the screen empty. The dome is built round 0, so its horizon sits at eye level and `centre_z` no longer moves it. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
+**The builder** is `wflevels/clock_common/sky_dome.py`, `build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None, layer_scales=None, transparent_base=False, flat_nadir=True)`. It adds `<prefix>Night`, `<prefix>Day` and `<prefix>Warm` actors on visibility cells `cells` (every village so far uses 284, 285, 286). Optional `layer_scales` supplies three scales for the night, day and warm layers; the defaults remain `(1.0, 0.997, 0.994)`. With `transparent_base=True`, the night material uses opacity 0.999 and the scales may be equal. Yule Lads' Cove ships this with all three scales 1.0 ([pitfalls](#pitfalls)); retain the defaults elsewhere until verified. Each layer is a **Mesh matte** ([Backgrounds](../../level-building.md#backgrounds--the-matte)): the engine draws it round the camera's eye, behind the world, farthest Distance first, from the GPU cache even while it fades. `Distance` is the radius times the layer's scale, so Night is drawn first, then Day, then Twilight, all after the solid world and only where it left the screen empty. The dome is built round 0, so its horizon sits at eye level and `centre_z` no longer moves it. Its users: the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa through `build`; the Advent level through its private helpers; the German village still has its own `alpine_sky.py`.
 
 | Village | radius | centre_z | height | horizon_v | Panorama |
 |---|---|---|---|---|---|
@@ -87,7 +100,7 @@ Tinting cannot make alpenglow (pink peaks under a darkening sky), so Cloudgate G
 
 ### Nadir flattening
 
-The builder always fades the bottom 40 rows of each layer (in Blender's bottom-up order) to the mean of the lowest 20, so the dome's nadir shows one ground colour instead of radial streaks. A village whose lower half is scenery (Gompa's cloud sea) loses the texture there; making the flattening optional was planned for Gompa but **not built**: a gap.
+The builder fades the bottom 40 rows of each layer (in Blender's bottom-up order) to the mean of the lowest 20, so the dome's nadir shows one ground colour instead of radial streaks. Since 2026‑12‑18 this is optional: `flat_nadir=False` keeps the panorama's own bottom rows in the day layer, its tints and a painted dusk, for a village whose lower half is scenery (Gompa's cloud sea). Every village still builds with the default, **Gompa included**: dropping the flattening changes Gompa's sky, so it waits for Will's say. `GOMPA_FLAT_NADIR=0 bash wflevels/monastery_village/build.sh` builds the variant to compare; [`check_sky_dome.py`](day-night-and-sky/check_sky_dome.py) checks both settings.
 
 ## Lights, windows and night materials
 
@@ -125,7 +138,7 @@ The setting's Dawn and Dusk are not the midpoints of the two fades, which are th
 
 ## Open items
 
-- Make nadir flattening optional in the builder (Gompa's cloud sea).
+- Decide whether Gompa's cloud sea drops the nadir flattening (`GOMPA_FLAT_NADIR=0` builds it; a visual change, so Will's call).
 - Move the German village to the shared builder.
 - Verify Yule's transparent-base approach across the remaining target GPUs and
   camera views before adopting it in other villages. The close-spacing
