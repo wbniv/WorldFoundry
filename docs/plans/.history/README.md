@@ -1,5 +1,8 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/94f68129f) | Plan index: the season calendar adoption |
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b32fce747) | Plan: stop tracking built levels and mesh pieces (for Will's review) |
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/22ca51d7b) | Day-night module: five villages call it, and it is the standard for every village |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/2f9e7bd28) | Plan index: every row in one of the seven categories; pages show their source file |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd0450889) | Advent: Will accepts Inspect houses, the chimney smoke and the moon; both items done |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0bd582818) | Blender exporter: textures packed in the .blend are written out |
@@ -141,6 +144,21 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+94f68129f	author	Will Norris
+94f68129f	added	1
+94f68129f	deleted	0
+94f68129f	files	1
+94f68129f	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+b32fce747	author	Will Norris
+b32fce747	added	1
+b32fce747	deleted	0
+b32fce747	files	1
+b32fce747	body	Git tracks 1,357 .iff files (453 MB at HEAD), almost all build output: 123\nlevel files hold 426 MB and changed 723 times in a month; 1,185 mesh pieces\nthe exporter rewrites are most of the count. Phase 0 is a census of what\nmakes each file and whether it rebuilds byte for byte; then the pieces and\nthe levels leave Git as the bundles did on 2026-12-15. Open for Will:\nD1, where Codemagic gets levels; D2, levels that cannot be rebuilt.\nDiagrams and a terminal-output mockup with three states.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqNpfJ8nbYox2z1KzCP
+22ca51d7b	author	Will Norris
+22ca51d7b	added	1
+22ca51d7b	deleted	0
+22ca51d7b	files	1
+22ca51d7b	body	The German and Dutch villages, Yule Lads' Cove, Lantern Bridge and Cloudgate\nGompa now take their day-night envelope, sky layers, light tables and window\nstagger from docs/howto/cuckoo-clock-village/day-night-and-sky/day_night.py.\nEach level was rebuilt before and after the change, and all 15 outputs\n(.lev, .iff, -standalone.iff) are byte-identical. Every timeline frame() and\ndirector's Forth text is also identical, and the builds are deterministic.\n\n- Module: daylight(smooth=) and sky(ite=) for clockexpr (Gompa),\n  LIGHTS_GERMAN; the Dutch sky Forth pinned literally; a clockexpr test.\n- sky_dome.build(flat_nadir=True): nadir flattening is optional. Every\n  village keeps the default, Gompa included, because turning it off changes\n  how the sky looks; GOMPA_FLAT_NADIR=0 builds the variant to compare.\n  check_sky_dome.py checks both settings.\n- German village: envelope, light table and window times from the module;\n  alpine_sky.py stays (moving it changes the look; the plan lists why).\n- HOWTO: the module and builder are standard for every village (Will,\n  2026-12-18), with an acceptance-checklist line; Marigold Plaza's plan\n  specifies its day and night on the module.\n\nPlan: docs/plans/2026-12-18-day-night-module-adoption.md\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 2f9e7bd28	author	Will Norris
 2f9e7bd28	added	13
 2f9e7bd28	deleted	13
