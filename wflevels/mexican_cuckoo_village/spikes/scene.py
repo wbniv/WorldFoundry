@@ -38,32 +38,31 @@ TILING = ('cobbles', 'earth', 'hill-grass', 'water', 'roof-tiles', 'stone-canter
 CELL = {**{k: (TILE, TILE) for k in TILING}, 'papel-picado-strip': (1024, 128), 'candles': (512, 512)}
 STRINGS_ALL_YEAR = ('PapelW1', 'PapelE1', 'PapelW2', 'PapelE2', 'PapelPortal')
 
-# Open question 13: the proposed layout (the hillside behind the clock house, rising from y = 12) or the alternative
-# with the hillside moved to one side of the square: here the east side, rising from x = 18 at 1.2 m a metre, with the
-# stair climbing from the fountain corner to a lookout above the east frontage. MCV_LAYOUT=alt selects it.
-LAYOUT = os.environ.get('MCV_LAYOUT', 'proposed')
-ALT_HILL_X0, ALT_SLOPE = 18.0, 1.2
-ALT_STAIR = [(16.6, -11.4), (18.6, -10.6), (20.4, -9.8), (21.9, -9.0)]
-ALT_MIRADOR = {'x': 23.2, 'y': -6.9, 'r': 1.4}
-LOOKOUT = {'proposed': (tuple(D.REVIEW_VIEWS['hillside']['eye']), tuple(D.REVIEW_VIEWS['hillside']['look'])),
-           'alt': ((21.4, -8.6, (21.4 - ALT_HILL_X0) * ALT_SLOPE + 5.0), (-1.0, -2.0, 2.0))}   # 5 m over the ground, as proposed
+# Open question 13 (decided 2026-12-12: the hillside east of the square, now layout_data.py's layout of record). The
+# spike levels measured on cast1 were built from the first proposal, the hillside behind the clock house, which
+# layout_data.py keeps as BEHIND; MCV_LAYOUT=behind (the default here, so the probe rebuilds as measured) builds it,
+# MCV_LAYOUT=record the layout of record.
+LAYOUT = os.environ.get('MCV_LAYOUT', 'behind')
+assert LAYOUT in ('behind', 'record'), LAYOUT
+LOOKOUT = {'behind': (tuple(D.BEHIND['lookout_eye']), (-1.0, -2.0, 2.0)),
+           'record': (tuple(D.REVIEW_VIEWS['hillside']['eye']), tuple(D.REVIEW_VIEWS['hillside']['look']))}
 
 
 def ground_z(x, y):
-    return max(0.0, (x - ALT_HILL_X0) * ALT_SLOPE) if LAYOUT == 'alt' else D.ground_z(x, y)
+    return D.ground_z_behind(x, y) if LAYOUT == 'behind' else D.ground_z(x, y)
 
 
 def stair():
-    return ALT_STAIR if LAYOUT == 'alt' else D.STAIR
+    return D.BEHIND['stair'] if LAYOUT == 'behind' else D.STAIR
 
 
 def mirador():
-    return ALT_MIRADOR if LAYOUT == 'alt' else D.MIRADOR
+    return D.BEHIND['mirador'] if LAYOUT == 'behind' else D.MIRADOR
 
 
 def hill_rect():
     fx0, fy0, fx1, fy1 = D.FOOTPRINT
-    return (ALT_HILL_X0, fy0, fx1, fy1) if LAYOUT == 'alt' else (fx0, D.HILL_Y0, fx1, fy1)
+    return (fx0, D.BEHIND['hill_y0'], fx1, fy1) if LAYOUT == 'behind' else (D.HILL_X0, fy0, fx1, fy1)
 
 
 # Visibility groups: each is one live switch in the spike's director (a visibility mailbox).

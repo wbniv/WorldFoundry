@@ -33,7 +33,7 @@ assert NAME in ORDER + ('mcvs_alt', 'mcvs_page'), NAME          # mcvs_alt: desk
 # mcvs_page: no level to run, only the cook: every map of the plan's catalogue at the cells of one perm-page plan
 # (MCV_PAGE=2048x2048, 2048x4096 or 4096x4096, the plan's table), to see what textile builds from them (spike 3)
 if NAME == 'mcvs_alt':
-    os.environ['MCV_LAYOUT'] = 'alt'
+    os.environ['MCV_LAYOUT'] = 'record'                         # the layout of record (the east hillside)
 import scene as S  # noqa: E402
 D = S.D
 OUT = Path(os.environ.get('MCV_OUT', ROOT / 'build-docker/mcv-spike')) / NAME

@@ -1,5 +1,6 @@
 """Spike 5 (open question 13): what each lookout sees of the square and the dial, the proposed layout against the
-alternative with the hillside on the east side of the square. Pure Python, from scene.py's two layouts.
+alternative with the hillside on the east side of the square (decided 2026-12-12; now the layout of record). Pure
+Python, from scene.py's two layouts: `behind` (the first proposal, layout_data.BEHIND) and `record` (layout_data.py).
 
     python3 lookout_compare.py
 
@@ -89,7 +90,7 @@ def report(layout):
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] in ('-h', '--help'):
         sys.exit(__doc__)
-    for layout in ('proposed', 'alt'):
+    for layout in ('behind', 'record'):
         r = report(layout)
         print(f"{r['layout']:9s} eye {r['eye']}  square seen {r['square_seen']:.0%}  promenade loop {r['loop_seen']}  "
               f"dial: {r['dial']}  blocked by {r['blocked_by']}  eye {r['eye_height_over_ground']} m over the ground, "

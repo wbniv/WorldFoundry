@@ -42,7 +42,7 @@ def test_the_scene_keeps_the_square_lake_and_ground_out_of_one_plane():
 
 
 def test_alternative_lookout_sees_the_square_and_the_proposed_does_not():
-    proposed, alt = LC.report('proposed'), LC.report('alt')
-    LC.load('proposed')
+    proposed, alt = LC.report('behind'), LC.report('record')
+    LC.load('behind')
     assert proposed['square_seen'] < .1 and proposed['dial'] == 'faces away'
     assert alt['square_seen'] > .7 and alt['dial'] == 'visible'
