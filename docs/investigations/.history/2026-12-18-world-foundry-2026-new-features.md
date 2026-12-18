@@ -1,5 +1,7 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/193e5048a) | Report and press release in World Foundry's look: logo, colours, fonts, picture rows |
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/00834028d) | New-features report: drop the Chromecast coordinator, a separate project |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b989a975b) | New-features report: level of detail and mipmapping second and third |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/db5fa7b49) | New-features report: hosting the engine above changing a running level |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b7bd64cc5) | New-features report: the HUD is not a general feature yet |
@@ -10,6 +12,16 @@
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/03dd5df23) | Investigations: every new World Foundry feature of 2026, by area, linked to its plan |
 
 <!--history-meta v1
+193e5048a	author	Will Norris
+193e5048a	added	25
+193e5048a	deleted	0
+193e5048a	files	1
+193e5048a	body	scripts/wf-brand-html.py renders Markdown with md-to-html.sh, then applies\nworldfoundry.org's colours and embeds its Anton and Space Grotesk fonts\n(docs/brand, OFL). scripts/make-photo-strip.py joins a section's captures\ninto one wide, short row. The report gets a row per section; the press\nrelease gets the logo and links the live web demo.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+00834028d	author	Will Norris
+00834028d	added	0
+00834028d	deleted	9
+00834028d	files	1
+00834028d	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 b989a975b	author	Will Norris
 b989a975b	added	2
 b989a975b	deleted	1
