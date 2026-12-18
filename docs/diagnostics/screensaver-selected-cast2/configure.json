@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "device": "chromecast-test-02",
+  "collected_at": "2026-10-17T12:06:52.210876+00:00",
+  "configuration": "aquarium-screensaver",
+  "changes": [
+    {
+      "kind": "configuration",
+      "namespace": "secure",
+      "key": "screensaver_components",
+      "state": "set",
+      "value": "com.google.android.apps.tv.dreamx/.service.Backdrop",
+      "target": "org.worldfoundry.screensaver/.AquariumDreamService",
+      "changed": true
+    }
+  ],
+  "persistent_settings_changed": true,
+  "reverse_with": [
+    "google-tv-ambient"
+  ],
+  "note": "persistent: cleanup does not undo this. Originals are recorded per setting; run a configuration in reverse_with to put the device back."
+}

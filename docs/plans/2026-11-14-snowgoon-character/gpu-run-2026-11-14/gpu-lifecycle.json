@@ -1,0 +1,35 @@
+{
+  "run": "snowgoon-multiview-20261114-01",
+  "backend": "GCP Compute Engine Spot g2-standard-4 with one NVIDIA L4",
+  "zone": "us-central1-a",
+  "automatic_max_run_duration": "4h",
+  "spot_price_usd_per_hour_at_preflight": 0.402748,
+  "price_source": "https://cloud.google.com/spot-vms/pricing",
+  "successful_attempt": {
+    "created_utc": "2026-11-14T14:22:41Z",
+    "outcome": "both seeds 42 and 7 generated; downloaded and verified",
+    "worker": "route_c_multiview_worker-patched.sh",
+    "worker_change": "quote printf format with double quotes so pip constraints are newline separated",
+    "code_revision": "193e0502b5cb3eb5997ec457d5340e95d09b158e",
+    "model_revision": "25e0d31ffbebe4b5a97464dd851910efc3002d96",
+    "outputs": "gpu-output-retry1/candidates/",
+    "verification": "download-verification.json"
+  },
+  "cleanup": {
+    "deleted": true,
+    "verified_remaining_instances": 0,
+    "verified_remaining_disks": 0,
+    "verified_remaining_addresses": 0
+  },
+  "other_attempts": [
+    {
+      "created_utc": "2026-11-14T13:47:52Z",
+      "outcome": "deleted before upload after action-sheet head-order correction; no inference"
+    },
+    {
+      "created_utc": "2026-11-14T14:01:06Z",
+      "outcome": "pip constraints quoting bug prevented inference; Spot VM later reclaimed; partial worker log retained at gpu-output/worker.log"
+    }
+  ],
+  "cost_note": "Spot compute rate estimate only; disk and transfer charges are additional; not an invoice."
+}

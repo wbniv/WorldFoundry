@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "manifest_sha256": "3b30d22d269848e3d2ffae6b63653747a317dfbba1ae5f7dbbf3982fe8757f80",
+  "conditioning": {
+    "front": "bfef7b3e513a64b66ede41405de935e08d11fa586ef28e65c473b0a363a2a541",
+    "left": "8143a6d4c81d1bab650698df3250140d1821ae86c7c162fc9cfc575476f8ba54",
+    "back": "6e6c7d865351c1bbd40bac0a9d1870dc70b08c6b71a26395428dd27151b52077",
+    "right": "2d34bc61c2dd58b6ca6f7cbf905f5a6d83c3ee5ed6aa3611ae25e666701b0fb7"
+  },
+  "candidates": [
+    {
+      "seed": 42,
+      "meshes": {
+        "raw": {
+          "file": "seed-42-raw.glb",
+          "bytes": 12026576,
+          "sha256": "b307076c7763f1643331d59c1049b0527522542b16dc374dea2c404affedc152",
+          "meshes": 1,
+          "triangles": 668104,
+          "vertices": 334046,
+          "attributes": [
+            "POSITION"
+          ],
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "colour": {
+          "file": "seed-42-colour.glb",
+          "bytes": 13362968,
+          "sha256": "2adc89176f80b84d2b23bac1985c0979a3539aba84cea91a8727c7d6db6e79de",
+          "meshes": 1,
+          "triangles": 668104,
+          "vertices": 334046,
+          "attributes": [
+            "COLOR_0",
+            "POSITION"
+          ],
+          "generator": "https://github.com/mikedh/trimesh"
+        }
+      },
+      "auxiliary_sha256": {
+        "gaussian.ply": "ae2e747c2dff644959005cc2e6661d4a2e53af0f6e09ab84b35e100ec02b6bb8",
+        "vertex-attributes.npy": "54443c32eb0831cbcc4a7570a81b94c893eb8a07ac9edd985fe5305662a54dd6"
+      },
+      "receipt_sha256": "ff9bf547d3b58ebc06ff2c655c341ac6a2de9bc9f1e838415f5a911f53b91a3d"
+    },
+    {
+      "seed": 7,
+      "meshes": {
+        "raw": {
+          "file": "seed-7-raw.glb",
+          "bytes": 12208136,
+          "sha256": "112d87099a1c10d6cbb7e0d81aab1e9a209536158ba9062693385f06c647f491",
+          "meshes": 1,
+          "triangles": 678196,
+          "vertices": 339084,
+          "attributes": [
+            "POSITION"
+          ],
+          "generator": "https://github.com/mikedh/trimesh"
+        },
+        "colour": {
+          "file": "seed-7-colour.glb",
+          "bytes": 13564680,
+          "sha256": "4cf495e72df230046dfb93ac9d18ae186dac1f1f275925d5c89bfee66e24ae4d",
+          "meshes": 1,
+          "triangles": 678196,
+          "vertices": 339084,
+          "attributes": [
+            "COLOR_0",
+            "POSITION"
+          ],
+          "generator": "https://github.com/mikedh/trimesh"
+        }
+      },
+      "auxiliary_sha256": {
+        "gaussian.ply": "ff2e19da9468fba048dda0ffc58f3ef965a1ccda9cadca125c6fa7625c833270",
+        "vertex-attributes.npy": "2c03681df874c9a538fe62439b7671ec4b39c985819376a181aed6820bf12887"
+      },
+      "receipt_sha256": "98706487ee01ef16e824db9802a81370f682197238749c584ad353e07ffb880a"
+    }
+  ]
+}
