@@ -18,7 +18,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Editor | `wf-edit`: a level editor several people can work in at once, each on their own computer, seeing each other's changes as they happen; voice and video calls built in; also runs in a web browser |
 | Settings | A standard Level Settings form for every level: field types, touch, mouse, hold-to-repeat, Show framerate, Time of day, About sheets |
 | Apps | WF Clocks (19 clocks), Aquarium (12 tanks), Advent 24 Buildings, the condo walkthrough, screensavers on Google TV |
-| Content | Faithful Super Mario Bros. World 1-1 to 1-4, Q\*bert, Marble Madness, a lunar site, filesystem viewers |
+| Content | Super Mario Bros. World 1-1 to 1-4 rebuilt in 3D after the originals (their layouts and main pieces, not exact copies), Q\*bert, Marble Madness, a lunar site, filesystem viewers |
 
 ## Engine
 
