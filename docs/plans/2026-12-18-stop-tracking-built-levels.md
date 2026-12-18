@@ -17,6 +17,39 @@ Measured on `origin/2026-new-level` at `92c8c7a82`, 2026‑12‑18:
 - **The mesh pieces are where the clutter is.** There are 1,185 of them, but they are small: `wflevels/balcony_window/` alone holds 220. The exporter rewrites them from the level's `.blend` and build script on every build.
 - **There is a precedent.** On 2026‑12‑15 Will asked that the bundles stop being committed and be rebuilt from what is committed. Commit [`e32da1324`](https://github.com/wbniv/WorldFoundry/commit/e32da1324) did that: `task bundles-build` packs them from the committed levels, and `task bundles-check` builds them twice and compares hashes. This plan does the same one step earlier, for the levels.
 
+### The levels
+
+The 123 level files are 66 levels. Most are stored twice: `NAME.iff` (L) and `NAME-standalone.iff` (S), which carries the level plus its shared assets. Size is both files together. `monastery_village` (Cloudgate Gompa) alone is 124 MB of the 426 MB.
+
+| Level | Files | Size | Level | Files | Size | Level | Files | Size |
+|---|---|--:|---|---|--:|---|---|--:|
+| `anamorphic_shards` | L+S | 3.1 MB | `cuckoo_village` | L+S | 23.5 MB | `moon_lantern` | L+S | 6.9 MB |
+| `aquarium` | L+S | 6.7 MB | `dome` | L+S | 0.1 MB | `moon_site01` | L+S | 6.0 MB |
+| `aquarium_arowana` | L+S | 3.6 MB | `dutch_cuckoo_village` | L+S | 21.4 MB | `pilot_demo` | L+S | 49 KB |
+| `aquarium_betta` | L+S | 3.3 MB | `filelight` | L+S | 0.1 MB | `qbert_practice` | L+S | 0.7 MB |
+| `aquarium_blue_shrimp` | L+S | 3.5 MB | `filesys` | L+S | 0.1 MB | `seahorse_grid` | L+S | 2.2 MB |
+| `aquarium_discus` | L+S | 4.3 MB | `globe_sun_ring` | L+S | 7.5 MB | `smb_w1_1` | L+S | 0.3 MB |
+| `aquarium_idle` | L+S | 0.2 MB | `hour_tree` | L+S | 8.6 MB | `smb_w1_2` | L+S | 0.3 MB |
+| `aquarium_jellyfish` | L+S | 3.2 MB | `iceland_cuckoo_village` | L+S | 11.9 MB | `smb_w1_3` | L+S | 0.3 MB |
+| `aquarium_lionfish` | L+S | 4.1 MB | `lantern_bridge` | L+S | 9.0 MB | `smb_w1_4` | L+S | 0.3 MB |
+| `aquarium_plants` | L+S | 6.3 MB | `lava_lamp` | L+S | 6.1 MB | `snowgoons` | L+S | 0.4 MB |
+| `aquarium_sea_stars` | L+S | 6.9 MB | `lighthouse` | L+S | 8.1 MB | `snowgoons-blender` | L+S | 0.3 MB |
+| `aquarium_thai_reef` | L+S | 16.2 MB | `marble-madness` | L+S | 0.1 MB | `style_flat_anime` | S | 4.6 MB |
+| `aquarium_thai_reef_anime` | L+S | 15.8 MB | `marble-madness-2` | L+S | 0.1 MB | `style_flat_realistic` | S | 4.9 MB |
+| `aquarium_tiger_barbs` | L+S | 3.4 MB | `marble-madness-3d-astra` | S | 0.3 MB | `style_geom_anime` | S | 4.6 MB |
+| `balcony_window` | L+S | 5.1 MB | `metronome_forest` | L+S | 6.3 MB | `style_geom_realistic` | S | 4.9 MB |
+| `bamboo_tipper_pond` | L+S | 6.0 MB | `mexican_cuckoo_village` | L+S | 1.3 MB | `teleport_regression` | S | 0.1 MB |
+| `baseline` | L+S | 2.8 MB | `minute_machine` | L+S | 4.4 MB | `tide_harbour` | L+S | 8.4 MB |
+| `cd_full` | L | 4.7 MB | `mirror_haze` | L+S | 5.3 MB | `train_loops` | L+S | 5.4 MB |
+| `condo_639_640` | L+S | 4.9 MB | `mm_practice` | L+S | 49 KB | `treemap` | L+S | 0.1 MB |
+| `condo_639_640_touch` | L+S | 4.9 MB | `mm_practice_blender` | L+S | 0.1 MB | `triple_axis_tourbillon` | L+S | 7.3 MB |
+| `condo_639_640_tour` | L+S | 4.8 MB | `mm_practice_blender_rt` | L+S | 0.1 MB | `unloaded_actor_regression` | S | 0.1 MB |
+| `corolla_gauge` | L+S | 14.7 MB | **`monastery_village`** | L+S | 124.0 MB | `yak_gait_study` | S | 1.5 MB |
+
+Inside level folders, 10 more level files, several of them older copies of top‑level ones:
+
+`wflevels/full_cd/L5` (L, 3.4 MB), `wflevels/main_game/main_game` (L, 3.4 MB), `wflevels/marble-madness/mm_fromscratch` (S, 49 KB), `wflevels/marble-madness/mm_intermediate` (S, 47 KB), `wflevels/marble-madness/mm_practice_rom` (S, 0.1 MB), `wflevels/marble-madness-2/marble-madness-2` (S, 0.1 MB), `wflevels/mm_practice/mm_practice` (S, 27 KB), `wflevels/mm_practice/mm_practice_blender` (S, 29 KB), `wflevels/qbert_practice/qbert_practice` (L+S, 2.2 MB), `wflevels/snowgoons-blender/snowgoons` (S, 0.2 MB).
+
 What reads the committed levels today, and so must get them some other way:
 
 - `task bundles-build` and the bundle scripts (`scripts/build-main-cd.py`, `scripts/pack-game-bundle.py`, `scripts/pack-clocks-bundle.py`).
@@ -74,7 +107,9 @@ These describe committed levels and must change in the same commits:
 - the containers table in [`CLAUDE.md`](../../CLAUDE.md)
 - the Taskfile descriptions of `aquarium-regenerate`, `clocks-regenerate` and `bundles-build`, which today say "commit changed standalone levels"
 
-### Decisions for Will
+### Decisions
+
+Both decided by Will on 2026‑12‑18 ("D1, D2: as you recommend"): D1 is the level cache in R2, D2 is keeping each unbuildable level tracked and listed.
 
 - **D1 — Where Codemagic gets its levels.** Recommended: a level cache that local CI fills, in an R2 bucket like the one behind `apt.worldfoundry.org`, so no Mac minutes go on Blender. The alternatives:
   - Install Blender on the Codemagic Mac and build there. This uses up the 250-minute budget.
@@ -198,4 +233,4 @@ Three states side by side:
 - [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-**Not verified:** nothing yet; this plan is waiting for Will's review and for decisions D1 and D2.
+**Not verified:** nothing yet; Phase 0 is under way.
