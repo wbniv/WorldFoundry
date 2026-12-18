@@ -44,7 +44,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑11‑22 | [Display mailboxes](../plans/2026-11-22-display-mailboxes.md): the screen's shape for level scripts | ✅ |
 | 2026‑10‑30 | [Modern level memory settings](../plans/2026-10-30-level-memory-settings-modernization.md) | ✅ |
 | 2026‑10‑17 | [Atkinson Hyperlegible Next](../plans/2026-10-17-settings-editor-font.md) as the UI font everywhere | ✅ |
-| 2026‑05‑31 | [HUD scales with the window](../plans/2026-05-31-hud-scale-with-window.md); [`Display::GetSurfaceSize()`](../plans/2026-05-31-display-getsurfacesize-refactor.md) | ✅ |
+| 2026‑05‑31 | [The existing HUD scales with the window](../plans/2026-05-31-hud-scale-with-window.md), and [one place to ask the window's size](../plans/2026-05-31-display-getsurfacesize-refactor.md) | 🟡 the HUD is not yet a general feature levels can build on |
 | 2026‑04‑16 | [Engine directory reorganised](../plans/2026-04-16-engine-directory-reorganization.md) into a top-level `engine/` | ✅ |
 | 2026‑11‑01 | [Face normals for deformers](../plans/2026-11-01-deformer-face-normals.md) | ✅ |
 | 2026‑10‑06 | [Runtime colour picker](../plans/2026-10-06-runtime-colour-picker.md) | ✅ |
