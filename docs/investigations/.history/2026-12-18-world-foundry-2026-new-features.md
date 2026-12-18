@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/2f9e7bd28) | Plan index: every row in one of the seven categories; pages show their source file |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/193e5048a) | Report and press release in World Foundry's look: logo, colours, fonts, picture rows |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/00834028d) | New-features report: drop the Chromecast coordinator, a separate project |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b989a975b) | New-features report: level of detail and mipmapping second and third |
@@ -12,6 +13,11 @@
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/03dd5df23) | Investigations: every new World Foundry feature of 2026, by area, linked to its plan |
 
 <!--history-meta v1
+2f9e7bd28	author	Will Norris
+2f9e7bd28	added	3
+2f9e7bd28	deleted	3
+2f9e7bd28	files	1
+2f9e7bd28	body	13 hand-written rows had drifted to Proposal, Engine, Infrastructure, Build\nor no category; the report misread them as uncategorised. python-tui-lib's\ncheck-plan-index.sh now flags such rows. wf-brand-html.py puts the\nMarkdown file's repo path, linked to GitHub, above each page's title.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 193e5048a	author	Will Norris
 193e5048a	added	25
 193e5048a	deleted	0
