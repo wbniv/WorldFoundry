@@ -1,6 +1,6 @@
 <div class="wf-masthead"><img class="wf-logo" src="../../wflogo.png" width="108" alt="World Foundry logo"><span class="wf-wordmark">World Foundry</span></div>
 
-# World Foundry v2: the open game engine from the SourceForge era returns, rebuilt for TVs, phones and the desktop
+# World Foundry v2: the 1990s PlayStation game engine returns, rebuilt for TVs, phones and the desktop
 
 **DRAFT for review, 2026‑12‑18.** Items in [square brackets] are placeholders to be filled in or confirmed before release; see the checklist at the end.
 
@@ -8,7 +8,7 @@
 
 **FOR IMMEDIATE RELEASE**
 
-**[CITY], [RELEASE DATE]**: World Foundry, the open-source 3D game engine first published on SourceForge around 2000 as the World Foundry Game Developer's Kit, returns today as **World Foundry v2**. The engine has been rebuilt from the original source into a modern C++17 engine with a Rust toolchain and Blender as its level editor, and it runs the same level files on Linux, macOS, Android phones and tablets, Google TV devices and the web.
+**[CITY], [RELEASE DATE]**: World Foundry, the 3D game engine built in the late 1990s for the original PlayStation, returns today as **World Foundry v2**. The engine has been rebuilt from the original source into a modern C++17 engine with a Rust toolchain and Blender as its level editor, and it runs the same level files on Linux, macOS, Android phones and tablets, Google TV devices and the web.
 
 World Foundry v2 ships with a set of finished apps that show what the engine does: a pack of animated 3D clocks, a living aquarium, and a 3D Advent calendar of 24 buildings. They run on hardware as modest as a Chromecast HD, where the release build holds 60 frames per second.
 
@@ -39,7 +39,7 @@ World Foundry v2 is [available now / available from DATE] at [worldfoundry.org](
 
 ## About World Foundry
 
-World Foundry is a 3D game engine and game development kit. It was released as free software on SourceForge around 2000 as the World Foundry Game Developer's Kit (WF-GDK), under the GNU General Public License. Version 2 is a ground-up revival of that code base for today's platforms, with the original level format and actor model carried forward.
+World Foundry is a 3D game engine and game development kit. It was built in the late 1990s for the original PlayStation and Windows, and later released as free software under the GNU General Public License. Version 2 is a ground-up revival of that code base for today's platforms, with the original level format and actor model carried forward.
 
 ## Media contact
 
