@@ -19,6 +19,11 @@ OUT_DIR = pathlib.Path.home() / 'tmp'
 MARK = '<!-- wf-brand -->'
 
 
+from html import escape as html_escape
+GITHUB = 'https://github.com/wbniv/WorldFoundry'
+BRANCH = '2026-new-level'
+
+
 def face(family, weight, name):
     data = base64.b64encode((FONTS / name).read_bytes()).decode()
     return (f"@font-face{{font-family:'{family}';font-weight:{weight};font-style:normal;font-display:block;"
@@ -56,6 +61,8 @@ tr:nth-child(2n) td{background:rgba(255,255,255,.03)!important}
 hr{border:0!important;height:2px!important;background:var(--wf-accent)!important}
 blockquote{border-left:3px solid var(--wf-accent)!important;color:var(--wf-muted)!important}
 img.wf-logo{image-rendering:pixelated;width:108px;height:auto}
+.wf-source{font-size:.82rem;color:var(--wf-muted);margin:0 0 .6rem}
+.wf-source code{font-size:.82rem}
 .wf-masthead{display:flex;align-items:center;gap:28px;margin:0 0 1.2rem}
 .wf-masthead .wf-wordmark{font-family:var(--wf-display);font-size:1.05rem;letter-spacing:.3em;text-transform:uppercase;color:var(--wf-muted)}
 img.wf-strip{display:block;width:100%;height:auto;margin:.6rem 0 1rem;border-top:2px solid var(--wf-accent)}
@@ -65,9 +72,27 @@ img.wf-strip{display:block;width:100%;height:auto;margin:.6rem 0 1rem;border-top
 """
 
 
-def brand(html):
+def source_line(md):
+    """The Markdown file's path in the repository, linked to it on GitHub's 2026-new-level branch."""
+    path = pathlib.Path(md).resolve()
+    try:
+        top = pathlib.Path(subprocess.run(['git', '-C', str(path.parent), 'rev-parse', '--show-toplevel'],
+                                          check=True, capture_output=True, text=True).stdout.strip())
+        rel = path.relative_to(top).as_posix()
+    except (subprocess.CalledProcessError, ValueError):
+        return f'<p class="wf-source"><code>{html_escape(path.name)}</code></p>'
+    url = f'{GITHUB}/blob/{BRANCH}/{rel}'
+    return f'<p class="wf-source">Source: <a href="{url}"><code>{html_escape(rel)}</code></a></p>'
+
+
+def brand(html, md=None):
     if MARK in html:
         return html
+    if md:
+        src = source_line(md)
+        j = html.find('<h1')
+        if j >= 0:
+            html = html[:j] + src + html[j:]
     fonts = ''.join([face('WF Anton', 400, 'anton-400.woff2'),
                      face('WF Space Grotesk', 400, 'space-grotesk-400.woff2'),
                      face('WF Space Grotesk', 500, 'space-grotesk-500.woff2'),
@@ -88,7 +113,7 @@ def main(argv):
     for md in files:
         subprocess.run([str(RENDER), md], check=True, stdout=subprocess.DEVNULL)
         out = OUT_DIR / (pathlib.Path(md).stem + '.html')
-        out.write_text(brand(out.read_text()))
+        out.write_text(brand(out.read_text(), md))
         print(f'{out} ({out.stat().st_size // 1024} KB, branded)')
         if want_open:
             subprocess.Popen(['setsid', '-f', 'xdg-open', str(out)],

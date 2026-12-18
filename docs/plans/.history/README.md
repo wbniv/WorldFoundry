@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd0450889) | Advent: Will accepts Inspect houses, the chimney smoke and the moon; both items done |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0bd582818) | Blender exporter: textures packed in the .blend are written out |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/0d6a3b65a) | Advent: Inspect houses, a way to go from house to house up close |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/87cf93335) | TODO: park shared geometry for Gompa's dancers |
@@ -139,6 +140,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+bd0450889	author	Will Norris
+bd0450889	added	1
+bd0450889	deleted	1
+bd0450889	files	1
+bd0450889	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 0bd582818	author	Will Norris
 0bd582818	added	1
 0bd582818	deleted	0

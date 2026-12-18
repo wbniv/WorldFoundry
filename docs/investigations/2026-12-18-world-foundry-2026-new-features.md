@@ -3,7 +3,7 @@
 # World Foundry in 2026: every new feature
 
 **Written:** 2026‑12‑18. **Covers:** 2026‑04‑11, the first commit of the year, to 2026‑12‑18.
-**Sources:** the 539 plans in [docs/plans](../plans/README.md) (399 of them feature, platform, tooling or infrastructure plans), the level manifests in [wflevels](../../wflevels/), the [porting status](../porting-status.md), and `git log` on `2026-new-level` (4 839 commits this year).
+**Sources:** the 540 plans in [docs/plans](../plans/README.md) (399 of them feature, platform, tooling or infrastructure plans), the level manifests in [wflevels](../../wflevels/), the [porting status](../porting-status.md), and `git log` on `2026-new-level` (4 839 commits this year).
 
 Within each section, rows run from the most important or far-reaching feature to the least, not by date; the order is my judgment of impact on the engine and its apps, and each row keeps the date its plan started. Each row links to its plan. **Status** comes from the plan's own status line, where it has one:
 ✅ shipped; 🟡 partly done, or done and still being verified; 📝 plan only; ⏸ parked; ✗ retired.
@@ -226,8 +226,8 @@ A [walkthrough of two condo units](../plans/2026-09-19-condo-639-640-level.md) w
 
 ## Notes on this report
 
-- It lists features, not fixes or investigations: the 140 plans the index files as Fix, Investigation or Docs are left out.
-- Plans after 2026‑10‑17 often have no category in the index; they were sorted by their contents.
+- It lists features, not fixes or investigations: the 141 plans the index files as Fix, Investigation or Docs are left out.
+- Every plan has one of the index's seven categories. Until 2026‑12‑18, 13 hand-written rows had drifted to labels outside that list (Proposal, Engine, Infrastructure, Build) or had none; they are corrected, and [check-plan-index.sh](https://github.com/wbniv/python-tui-lib/blob/main/scripts/check-plan-index.sh), run after every commit, now reports any row whose category is not one of the declared seven.
 - "See plan" means the plan has no status line, and I did not check the code to decide whether it shipped.
 - The rows of pictures are the plans' own captures, joined by [`scripts/make-photo-strip.py`](../../scripts/make-photo-strip.py). The page is styled by [`scripts/wf-brand-html.py`](../../scripts/wf-brand-html.py) with the [brand kit](../brand/README.md).
 - Duplicate plans for the same feature (for example two Chromecast port plans) are linked once.
