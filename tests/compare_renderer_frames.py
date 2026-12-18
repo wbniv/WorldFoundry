@@ -62,11 +62,21 @@ def main():
     # Only for a different rasterizer than the reference's (llvmpipe in the Linux container
     # against the host-GL reference: 3 snowgoons and 2 aquarium edge pixels on a correct build).
     parser.add_argument("--allow-pixels", type=int, default=0)
+    # Rectangles left out of the comparison, x0,y0,x1,y1 inclusive; repeatable. For an overlay
+    # that is not the scene, such as the frame-rate counter a level's saved Show framerate
+    # setting turns back on over --no-fps (docs/plans/2026-10-02-condo-translucency.md).
+    parser.add_argument("--ignore-box", action="append", default=[], metavar="X0,Y0,X1,Y1")
     args = parser.parse_args()
     if not 0 <= args.tolerance <= 255:
         parser.error("tolerance must be in [0,255]")
     if args.allow_pixels < 0:
         parser.error("allow-pixels must be >= 0")
+    try:
+        boxes = [tuple(int(v) for v in spec.split(",")) for spec in args.ignore_box]
+    except ValueError:
+        parser.error("ignore-box must be four integers x0,y0,x1,y1")
+    if any(len(box) != 4 for box in boxes):
+        parser.error("ignore-box must be four integers x0,y0,x1,y1")
     w, h, a = read_png(args.reference)
     wb, hb, b = read_png(args.actual)
     if (w, h) != (wb, hb):
@@ -75,15 +85,23 @@ def main():
     differences = Counter()
     bad = []
     both = union = 0
+    ignored = 0
     for i in range(w*h):
+        x, y = i % w, i // w
+        if any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in boxes):
+            ignored += 1
+            continue
         ca, cb = a[3*i:3*i+3], b[3*i:3*i+3]
         delta = max(abs(x-y) for x, y in zip(ca, cb))
         differences[delta] += 1
         if delta > args.tolerance:
-            bad.append((i % w, i // w))
+            bad.append((x, y))
         both += bool(any(ca) and any(cb))
         union += bool(any(ca) or any(cb))
-    print(f"{w}x{h}: exact={differences[0]}/{w*h} ({100*differences[0]/(w*h):.6f}%)")
+    compared = w*h - ignored
+    if ignored:
+        print(f"ignored {ignored} pixels in {len(boxes)} box(es)")
+    print(f"{w}x{h}: exact={differences[0]}/{compared} ({100*differences[0]/max(compared,1):.6f}%)")
     print(f"max channel delta histogram: {dict(sorted(differences.items()))}")
     print(f"coverage IoU={both}/{union} ({100*both/max(union,1):.6f}%)")
     print(f"pixels exceeding tolerance {args.tolerance}: {len(bad)}")

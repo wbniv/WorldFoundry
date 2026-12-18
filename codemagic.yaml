@@ -1122,6 +1122,34 @@ workflows:
             echo "AQUARIUM PARITY: DIFFERS"
           fi
 
+      - name: Translucency through Metal against the Linux references (informational)
+        script: |
+          set -euo pipefail
+          exec > >(tee -a "$CM_BUILD_DIR/cm-build.log") 2>&1
+          # Apple check of engine translucency (docs/plans/2026-10-02-condo-translucency.md):
+          # the Blue Shrimp tank (clear Blue Jelly shells) and the Jellyfish tank (translucent
+          # bells), frame 20 of the same 30-step -rate20 run as the aquarium gate, against Linux
+          # GL captures that two container runs reproduced exactly. The levels' saved Show
+          # framerate setting turns the counter back on over --no-fps, so its corner
+          # (560,440 to 639,479) is left out of the comparison. Reports; does not fail the build.
+          WF_GAME="$CM_BUILD_DIR/engine/wf_game.app/Contents/MacOS/wf_game"
+          for TANK in aquarium_blue_shrimp aquarium_jellyfish; do
+            cd "$CM_BUILD_DIR/wfsource/source/game"
+            "$WF_GAME" --frame-step-smoke=30 --cycles=1 -L"$CM_BUILD_DIR/wflevels/$TANK-standalone.iff" -rate20 \
+              --no-fps --capture-frame=20="$CM_BUILD_DIR/macos-$TANK-frame20.png" \
+              2>&1 | tee "$CM_BUILD_DIR/macos-$TANK.log" || true
+            cd "$CM_BUILD_DIR"
+            echo "--- $TANK translucency parity verdict ---"
+            if [ -s "macos-$TANK-frame20.png" ]; then
+              python3 tests/compare_renderer_frames.py \
+                "tests/fixtures/renderer/$TANK-linux-frame20.png" "macos-$TANK-frame20.png" \
+                --tolerance 3 --ignore-box 560,440,639,479 \
+                | tee "macos-$TANK-comparison.log" || true
+            else
+              echo "no capture written (see macos-$TANK.log)" | tee "macos-$TANK-comparison.log"
+            fi
+          done
+
       - name: Aquarium screenshots through Metal (later frames + a real window)
         script: |
           set -euo pipefail
@@ -1247,6 +1275,13 @@ workflows:
       - macos-aquarium-frame200.png
       - macos-aquarium-windowed.png
       - macos-aquarium-windowed.log
+      # Translucency through Metal (informational; condo-translucency plan).
+      - macos-aquarium_blue_shrimp-frame20.png
+      - macos-aquarium_blue_shrimp-comparison.log
+      - macos-aquarium_blue_shrimp.log
+      - macos-aquarium_jellyfish-frame20.png
+      - macos-aquarium_jellyfish-comparison.log
+      - macos-aquarium_jellyfish.log
       - macos-frame20-windowed.png
       - macos-windowed.log
       - macos-loading-ui.log
