@@ -142,13 +142,28 @@ linux: capture frame 120 -> /build/alone/shot.png (1280x720) written, non-black 
 
 **PASS for this change; the golden part could not be checked.** The golden has been stale since `750a8db4a`, and that commit also saved the test file with Blender 5, which 4.0 and 4.2 cannot read. Both are older than this change. Step 2's comparison stands in for the golden on 5.0.1.
 
+**Follow-up, 2026-12-18: `task blender-matrix` runs again.** The image gained `libsm6`, `libice6` and `libgl1` (both Dockerfiles, last layer), `install-blender.sh` reports why a Blender will not start, and the Q\*bert case no longer needs a file every Blender can read. Results of `task blender-matrix` on the rebuilt `wf-blender:local` (from `docker/Dockerfile.blender.public`; Blender 5.0.1, python3-numpy 2.3.5, Pillow 12.1.1, pytest 9.0.2, maturin 1.11.5 as pinned):
+
+| Blender | Q\*bert golden | Face direction | Vertex colours | Packed pictures (new) |
+|---|---|---|---|---|
+| 5.0.1 | fails: stale golden (byte 1072) | pass | pass | pass |
+| 4.5.10 | fails: stale golden (byte 1072); opens the Blender 5 file | pass | pass | pass |
+| 4.2.21 | skipped: cannot open the file; regenerated, which differs from the golden in float noise | pass (on the regeneration) | pass | pass |
+| 4.0.2 | skipped: cannot open the file; same as 4.2.21 | pass (on the regeneration) | pass | pass |
+
+The matrix still exits 1: the two golden failures are the stale golden (parked item in `TODO.md`), and the two skips are shown as skips, not passes.
+
+How the Q\*bert case works on 4.0 and 4.2: the test asks the Blender whether it can open `qbert_practice.blend`; if not, it regenerates the scene with that Blender from `blender_create_qbert.py` in a scratch copy of the level folder (the shipped `.blend` and `.iff` are not touched) and exports that. Checked on 2026-12-18: a 5.0.1 regeneration exports byte for byte what the checked-in file exports (276,421 bytes, identical), so the regeneration is the same level. 4.0.2, 4.2.21 and 4.5.10 regenerations differ from it in the `slopeA` to `slopeD` fields of two actors, by about 1e-8 (4.0.2 and 4.2.21 agree with each other, 4.5.10 differs from both). That float noise is why the golden comparison is an explicit skip on a regenerated file and not a pass or a failure; the face-direction test and the `wf_core` export still run on it. The generator needed one change for this: upstream Blenders bundle a Python without Pillow, so `_generate_curse_bubble_texture` keeps the committed `curse_bubble_text.tga` when Pillow cannot be imported.
+
+Two things found on the way. `download.blender.org` has answered scripts with a Cloudflare challenge (HTTP 403) since 2026-12-18, so `install-blender.sh` falls back to the official mirrors [mirrors.dotsrc.org](https://mirrors.dotsrc.org/blender/release/) and [ftp.nluug.nl](https://ftp.nluug.nl/pub/graphics/blender/release/), and the tarball and its SHA-256 manifest come from the same mirror (the three mirrors tried gave the same 4.0.2 checksum). `docker/Dockerfile.blender.public` no longer built from scratch (the live build tools raised `gcc-16-base` past the snapshot's, so apt could not install `blender`); its build tools now go in after the snapshot packages. The public image was rebuilt from that file in full (about 50 minutes, mostly the snapshot mirror). `docker/Dockerfile.blender` (the lab stack) has no such step and was not rebuilt: its registry `registry.lab.home.arpa:5000` has no route from this machine, so `task blender-image` fails at `FROM`.
+
 
 ### Checklist
 
 - [x] **Steps recorded.** All six, above.
 - [x] **Tests.** `tests/test_packed_textures.py`, and `test_packed_pictures_are_exported` in `tests/test_blender_addon_export.py`; counts under steps 1 and 6.
 - [x] **Regression guard.** The Blender test fails without the change (step 2). A second guard covers `install.sh`, whose fixed file list had left out three modules the exporter imports.
-- [x] **Baseline failures.** The Q\*bert golden, stale since `750a8db4a`, and its test file that Blender 4.0 and 4.2 cannot open.
+- [x] **Baseline failures.** The Q\*bert golden, stale since `750a8db4a`, and its test file that Blender 4.0 and 4.2 cannot open (the matrix now regenerates it for them; see the follow-up under step 6).
 - [x] **Generated files fresh.** Baseline rebuilt before and after: same bytes as committed.
 - [x] **Real target.** The exporter ran in Blender 5.0.1, 4.5.10, 4.2.21 and 4.0.2; the level ran on the desktop engine. The level's bytes are unchanged, so no device run was needed.
 - [x] **Before and after evidence.** Same SHA-256 before and after; the picture under step 5.

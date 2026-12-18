@@ -11,10 +11,16 @@ To run locally against an arbitrary Blender install:
 If $BLENDER_BIN is unset the test is skipped (so the broader pytest run
 doesn't fail on developer machines without a pinned Blender). CI sets the
 env var explicitly per matrix job.
+
+The fixture .blend is saved by the newest Blender in the matrix, which older ones cannot
+open. For those, the test regenerates the scene with the running Blender from the
+fixture's own build script (wflevels/qbert_practice/blender_create_qbert.py) in a
+scratch copy, and exports that instead. See _qbert_input().
 """
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import textwrap
@@ -27,8 +33,10 @@ REPO = Path(__file__).resolve().parent.parent
 ADDON_PARENT = REPO / "wftools"
 ADDON_DIR = ADDON_PARENT / "wf_blender"
 WF_PY_DIR = ADDON_PARENT / "wf_py"
+WF_OAD_DIR = ADDON_PARENT / "wf_oad"
 FIXTURE_BLEND = REPO / "wflevels" / "qbert_practice" / "qbert_practice.blend"
 GOLDEN_LEV = REPO / "tests" / "fixtures" / "qbert_practice-golden.lev"
+INPUT_CHECKED_IN = "checked-in file"
 RUNNER = REPO / "tests" / "blender_runner" / "run_export.py"
 
 
@@ -92,14 +100,100 @@ def _blender_version(bin_path: Path) -> str:
         [str(bin_path), "--version"],
         capture_output=True, text=True, timeout=15,
     )
-    # First line: "Blender X.Y.Z"
-    return out.stdout.splitlines()[0].split()[-1] if out.stdout else "unknown"
+    # First line: "Blender X.Y.Z", or "Blender X.Y.Z LTS" for the long-term-support releases
+    m = re.match(r"Blender (\d+\.\d+\.\d+)", out.stdout)
+    return m.group(1) if m else "unknown"
+
+
+def _can_open(bin_path: Path, blend: Path) -> bool:
+    """Whether this Blender opens `blend`. Asked of Blender itself: a file saved by a newer
+    release is refused by some (4.0 and 4.2 stop at "not a blend file") and read by others
+    (4.5 reads a 5.0 file), so the version numbers alone do not say."""
+    result = subprocess.run(
+        [str(bin_path), "--background", "--factory-startup", str(blend),
+         "--python-expr", "import bpy; print('WF_BLEND_OPENED', len(bpy.data.objects))"],
+        capture_output=True, text=True, timeout=120,
+    )
+    return "WF_BLEND_OPENED" in result.stdout
+
+
+def _addon_sandbox(tmp_path: Path, wf_core_so: Path) -> Path:
+    """A throwaway $BLENDER_USER_RESOURCES holding the wf_blender add-on from the repo
+    plus wf_core.so beside its __init__.py, so Blender (a) doesn't pick up the
+    developer's installed add-ons from ~/.config/blender/<ver>/ and (b) DOES find
+    wf_blender from the repo's source tree.
+
+    We need the *RESOURCES* env var (not SCRIPTS) because --factory-startup
+    excludes user scripts from addon-discovery; pointing the whole user-
+    resources dir at a sandbox sidesteps that gating. Layout under it:
+    scripts/addons/<addon> (NO version subdir — that's only how
+    ~/.config/blender/<ver>/ is laid out; the BLENDER_USER_RESOURCES override
+    uses a flat layout per Blender's bpy.utils.user_resource('SCRIPTS') resolution).
+    The addon source is copied (rather than symlinked) so wf_core.so can sit
+    beside it without polluting the developer's working tree."""
+    user_resources = tmp_path / "blender-user-resources"
+    addons_dir = user_resources / "scripts" / "addons"
+    addons_dir.mkdir(parents=True)
+    sandbox_addon = addons_dir / "wf_blender"
+    shutil.copytree(ADDON_DIR, sandbox_addon, symlinks=False)
+    shutil.copy(wf_core_so, sandbox_addon / "wf_core.so")
+    return user_resources
+
+
+def _regenerate_qbert_blend(bin_path: Path, tmp_path: Path, wf_core_so: Path) -> Path:
+    """Rebuild qbert_practice.blend with `bin_path` from its build script; return the new file.
+
+    The script writes qbert_practice.blend and .lev beside itself and finds the rest of
+    the repo from its own location, so it runs in a scratch tree: a copy of the level
+    folder without its .blend files, with the rest of the repo it reads symlinked in.
+    The shipped files are never touched."""
+    scratch = tmp_path / "qbert-regenerate"
+    level = scratch / "wflevels" / "qbert_practice"
+    shutil.copytree(FIXTURE_BLEND.parent, level, ignore=shutil.ignore_patterns("*.blend", "*.blend1"))
+    for rel in ("wflevels/snowgoons-blender", "wfsource", "wftools"):
+        os.symlink(REPO / rel, scratch / rel)
+    env = os.environ.copy()
+    user_resources = _addon_sandbox(scratch, wf_core_so)
+    # The importer finds the object schemas (.oad) by walking up from the add-on's own location
+    # looking for wf_oad/tests/fixtures (export_level._default_oad_dirs); the add-on copy sits in
+    # the sandbox, so put wf_oad where that walk reaches it. Without it every imported object
+    # comes in with no schema and the build script cannot tell actors from others.
+    os.symlink(WF_OAD_DIR, user_resources / "wf_oad")
+    env["BLENDER_USER_RESOURCES"] = str(user_resources)
+    result = subprocess.run(
+        [str(bin_path), "--background", "--python-exit-code", "1",
+         "--python", str(level / "blender_create_qbert.py")],
+        capture_output=True, text=True, env=env, timeout=600,
+    )
+    blend = level / "qbert_practice.blend"
+    if result.returncode != 0 or not blend.is_file():
+        pytest.fail(f"regenerating qbert_practice.blend failed (exit {result.returncode})\n"
+                    f"--- stdout (tail) ---\n{result.stdout[-3000:]}\n--- stderr (tail) ---\n{result.stderr[-3000:]}")
+    return blend
+
+
+def _qbert_input(tmp_path: Path, wf_core_so: Path, bin_path: Path, bl_ver: str) -> tuple[Path, str]:
+    """(the .blend to export, how it was got) for this Blender.
+
+    The checked-in file when this Blender can open it; otherwise a regeneration of it
+    by this Blender, because the file was saved by a newer one (750a8db4a saved it
+    with Blender 5; 4.0 and 4.2 cannot read that, 4.5 can).
+    WF_QBERT_REGENERATE=1 regenerates whatever the version, to compare a regeneration with the file."""
+    forced = bool(os.environ.get("WF_QBERT_REGENERATE"))
+    if forced or not _can_open(bin_path, FIXTURE_BLEND):
+        script = FIXTURE_BLEND.with_name("blender_create_qbert.py").name
+        note = (f"regenerated by Blender {bl_ver} from {script} (WF_QBERT_REGENERATE is set)" if forced else
+                f"{FIXTURE_BLEND.name} cannot be opened by Blender {bl_ver} (saved by a newer one); "
+                f"regenerated by it from {script}")
+        print(f"\n  {note}")
+        return _regenerate_qbert_blend(bin_path, tmp_path, wf_core_so), note
+    return FIXTURE_BLEND, INPUT_CHECKED_IN
 
 
 _EXPORT_CACHE: dict = {}
 
 
-def _export_fixture(tmp_path: Path, wf_core_so: Path) -> tuple[Path, str]:
+def _export_fixture(tmp_path: Path, wf_core_so: Path) -> tuple[Path, str, str]:
     """Run the headless export of the qbert fixture once per session; both tests below
     read the same output directory (the .lev plus the per-mesh .iff files beside it)."""
     if 'out' in _EXPORT_CACHE:
@@ -114,32 +208,11 @@ def _export_fixture(tmp_path: Path, wf_core_so: Path) -> tuple[Path, str]:
     print(f"\n  Testing against Blender {bl_ver} ({bin_path})")
 
     out_lev = tmp_path / "qbert_practice-out.lev"
-
-    # Build a $BLENDER_USER_RESOURCES sandbox — a clean, throwaway user
-    # resources dir so Blender (a) doesn't pick up the developer's actually-
-    # installed addons from ~/.config/blender/<ver>/ and (b) DOES find
-    # wf_blender from the repo's source tree.
-    #
-    # We need the *RESOURCES* env var (not SCRIPTS) because --factory-startup
-    # excludes user scripts from addon-discovery; pointing the whole user-
-    # resources dir at a sandbox sidesteps that gating.
-    user_resources = tmp_path / "blender-user-resources"
-    # Layout under BLENDER_USER_RESOURCES: scripts/addons/<addon> (NO
-    # version subdir — that's only how ~/.config/blender/<ver>/ is laid out;
-    # the BLENDER_USER_RESOURCES override uses a flat layout per Blender's
-    # bpy.utils.user_resource('SCRIPTS') resolution).
-    addons_dir = user_resources / "scripts" / "addons"
-    addons_dir.mkdir(parents=True)
-    # Copy the addon source into place (rather than symlinking the whole
-    # source dir) so we can also drop wf_core.so beside the __init__.py
-    # without polluting the developer's working tree.
-    sandbox_addon = addons_dir / "wf_blender"
-    shutil.copytree(ADDON_DIR, sandbox_addon, symlinks=False)
-    shutil.copy(wf_core_so, sandbox_addon / "wf_core.so")
+    blend, how = _qbert_input(tmp_path, wf_core_so, bin_path, bl_ver)
 
     env = os.environ.copy()
     env["WF_EXPORT_OUT"] = str(out_lev)
-    env["BLENDER_USER_RESOURCES"] = str(user_resources)
+    env["BLENDER_USER_RESOURCES"] = str(_addon_sandbox(tmp_path, wf_core_so))
 
     # Run Blender headless with our runner. NO --factory-startup: that flag
     # disables user-scripts entirely, defeating the sandbox we built above.
@@ -149,7 +222,7 @@ def _export_fixture(tmp_path: Path, wf_core_so: Path) -> tuple[Path, str]:
         [
             str(bin_path),
             "--background",
-            str(FIXTURE_BLEND),
+            str(blend),
             "--python", str(RUNNER),
             "--python-exit-code", "1",  # propagate script errors to exit code
         ],
@@ -170,8 +243,8 @@ def _export_fixture(tmp_path: Path, wf_core_so: Path) -> tuple[Path, str]:
 
     if not out_lev.is_file():
         pytest.fail(f"runner exited cleanly but {out_lev} was not produced")
-    _EXPORT_CACHE['out'] = (out_lev, bl_ver)
-    return out_lev, bl_ver
+    _EXPORT_CACHE['out'] = (out_lev, bl_ver, how)
+    return _EXPORT_CACHE['out']
 
 
 def test_blender_addon_export_qbert_practice(tmp_path: Path, wf_core_so: Path) -> None:
@@ -183,7 +256,16 @@ def test_blender_addon_export_qbert_practice(tmp_path: Path, wf_core_so: Path) -
         BLENDER_BIN=$(which blender) python3 -m pytest tests/test_blender_addon_export.py
         cp <printed out.lev> tests/fixtures/qbert_practice-golden.lev
     """
-    out_lev, bl_ver = _export_fixture(tmp_path, wf_core_so)
+    out_lev, bl_ver, how = _export_fixture(tmp_path, wf_core_so)
+
+    if how != INPUT_CHECKED_IN:
+        # The golden is the export of the checked-in file. A regeneration by an older Blender
+        # gives the same level but not the same bytes: checked 2026-12-18, 4.0.2, 4.2.21 and 4.5.10
+        # each differed from 5.0.1 in the slopeA..D fields of two actors, by about 1e-8
+        # (a 5.0.1 regeneration reproduces the file's export byte for byte). So there is nothing to compare; say so, never pass.
+        pytest.skip(f"golden compare needs the checked-in file, which Blender {bl_ver} cannot open; "
+                    f"its regeneration differs from the golden in float noise (slope fields) — "
+                    f"the export itself ran and the face-direction test checks it")
 
     if not GOLDEN_LEV.is_file():
         # On first run there's no golden yet. Print the produced output and
@@ -216,6 +298,7 @@ def test_blender_addon_export_qbert_practice(tmp_path: Path, wf_core_so: Path) -
                     Export output differs from golden at byte {i}.
 
                     Blender version: {bl_ver}
+                    Input: {how}
                     Actual:   {out_lev} ({len(actual)} bytes)
                     Expected: {GOLDEN_LEV} ({len(expected)} bytes)
 
@@ -277,7 +360,7 @@ def _wf_faces(iff_path: Path):
 
 
 def test_exported_faces_are_wf_outward(tmp_path: Path, wf_core_so: Path) -> None:
-    out_lev, _ = _export_fixture(tmp_path, wf_core_so)
+    out_lev, _, _ = _export_fixture(tmp_path, wf_core_so)
     boxes = []
     for iff in sorted(out_lev.parent.glob('*.iff')):
         verts, faces = _wf_faces(iff)

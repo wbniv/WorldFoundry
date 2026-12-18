@@ -2829,7 +2829,17 @@ def _generate_curse_bubble_texture(level_dir):
     (the engine transparent-key colour).  (20,20,20) rounds to (0,0,0)=0x0000
     which disappears; (40,40,40) rounds to (1,1,1)=0x0421, clearly visible.
     """
-    from PIL import Image, ImageDraw, ImageFont
+    out = os.path.join(level_dir, 'curse_bubble_text.tga')
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        # An upstream Blender tarball (tests/test_blender_addon_export.py regenerates the
+        # level with 4.0 and 4.2, which cannot open the Blender 5 file) bundles its own
+        # Python without Pillow. The committed texture is this function's output; reuse it.
+        if os.path.isfile(out):
+            print(f"[qbert] Pillow not available; keeping the existing {out}")
+            return out
+        raise
     W, H = 128, 64
     BG   = (255, 255, 255)   # white background — RGB, no alpha
     FG   = (40,  40,  40)    # dark grey text (rounds to 0x0421 in BGR555, non-transparent)
@@ -2845,7 +2855,6 @@ def _generate_curse_bubble_texture(level_dir):
     x  = (W - (bb[2] - bb[0])) // 2 - bb[0]
     y  = (H - (bb[3] - bb[1])) // 2 - bb[1]
     draw.text((x, y), text, fill=FG, font=font)
-    out = os.path.join(level_dir, 'curse_bubble_text.tga')
     img.save(out)
     return out
 

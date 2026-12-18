@@ -35,12 +35,18 @@ ARG PIL_DEB=12.1.1-2ubuntu1.3
 # build-essential). They only build the Rust extension; Blender, Python, numpy and Pillow
 # still come from the snapshot at the pinned versions, which is what the host parity needs.
 # snapshot.ubuntu.com answers 503 under load (2026-12-04: after 50 min of downloads), so apt retries each fetch.
+# The order matters: the live build tools go in last, after the snapshot packages (2026-12-18:
+# installed first they upgraded gcc-16-base past the snapshot's, and blender's libgfortran5 needs the
+# snapshot's exact version, so apt answered "Unable to satisfy dependencies"). Installed last, they
+# upgrade whatever they need, libgfortran5 included, and the pinned blender, numpy and Pillow stay.
 RUN echo 'Acquire::Retries "10";' > /etc/apt/apt.conf.d/80-retries \
  && apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates build-essential git pkg-config \
+ && apt-get install -y --no-install-recommends ca-certificates \
  && apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
  && apt-get install -y --no-install-recommends --snapshot "${UBUNTU_SNAPSHOT}" \
       "blender=${BLENDER_DEB}" "python3-numpy=${NUMPY_DEB}" "python3-pil=${PIL_DEB}" python3 \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends build-essential git pkg-config \
  && rm -rf /var/lib/apt/lists/*
 
 # Intel Open Image Denoise (`oidnDenoise`), for cleaning Cycles grain. Ubuntu's Blender 5.0.1
@@ -91,3 +97,11 @@ RUN apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
  && CARGO_HOME=/opt/cargo cargo install --locked --version "${MATURIN_VERSION}" maturin \
  && rm -rf /opt/cargo/registry /opt/cargo/git \
  && chmod -R a+rX /opt/cargo
+
+# The upstream Blender tarballs that `task blender-matrix` unpacks (4.0.2, 4.2.21, 4.5.10) link
+# libSM, libICE and libGL, which Ubuntu's own blender package does not need, so they stopped at
+# `blender --version` ("cannot open shared object file"). Same archive snapshot as above; the
+# image's own Blender does not use them. Found 2026-12-17 (docs/plans/2026-12-17-packed-textures-in-the-blend.md step 6).
+RUN apt-get update --snapshot "${UBUNTU_SNAPSHOT}" \
+ && apt-get install -y --no-install-recommends --snapshot "${UBUNTU_SNAPSHOT}" libsm6 libice6 libgl1 \
+ && rm -rf /var/lib/apt/lists/*

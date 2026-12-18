@@ -58,8 +58,11 @@ fi
 MAJOR_MINOR="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
 
 TARBALL="blender-${BL_VERSION}-linux-x64.tar.xz"
-URL="https://download.blender.org/release/Blender${MAJOR_MINOR}/${TARBALL}"
-SHA_URL="https://download.blender.org/release/Blender${MAJOR_MINOR}/blender-${BL_VERSION}.sha256"
+# download.blender.org first, then official mirrors: since 2026-12-18 it answers scripts (curl,
+# Python) with a Cloudflare "Just a moment..." challenge, HTTP 403. The tarball and its checksum
+# manifest always come from the same base; the mirrors' manifests carried the same SHA256 as the
+# primary's for 4.0.2 (checked against three mirrors). Override with BLENDER_MIRRORS (space-separated).
+read -r -a BASES <<<"${BLENDER_MIRRORS:-https://download.blender.org/release https://mirrors.dotsrc.org/blender/release https://ftp.nluug.nl/pub/graphics/blender/release}"
 
 # Idempotency: if Blender is already installed at TARGET_DIR/blender and
 # reports the requested version, skip.
@@ -87,16 +90,20 @@ with urllib.request.urlopen(sys.argv[2], timeout=60) as r, open(sys.argv[1], "wb
     fi
 }
 
-echo "install-blender: downloading $URL"
-if ! fetch "$WORK/$TARBALL" "$URL"; then
-    echo "ERROR: failed to download $URL" >&2
-    exit 3
-fi
-
-echo "install-blender: fetching SHA256 manifest"
 SHA_FILE="$WORK/checksums.sha256"
-if ! fetch "$SHA_FILE" "$SHA_URL"; then
-    echo "ERROR: failed to download $SHA_URL" >&2
+URL=""
+for BASE in "${BASES[@]}"; do
+    URL="${BASE}/Blender${MAJOR_MINOR}/${TARBALL}"
+    SHA_URL="${BASE}/Blender${MAJOR_MINOR}/blender-${BL_VERSION}.sha256"
+    echo "install-blender: downloading $URL"
+    if fetch "$WORK/$TARBALL" "$URL" 2>"$WORK/err" && fetch "$SHA_FILE" "$SHA_URL" 2>>"$WORK/err"; then
+        break
+    fi
+    echo "install-blender: $BASE failed ($(tail -n 1 "$WORK/err")); trying the next" >&2
+    URL=""
+done
+if [[ -z "$URL" ]]; then
+    echo "ERROR: failed to download $TARBALL from any of: ${BASES[*]}" >&2
     exit 3
 fi
 
@@ -128,5 +135,16 @@ if [[ ! -x "${TARGET_DIR}/blender" ]]; then
     exit 3
 fi
 
-INSTALLED_VERSION=$("${TARGET_DIR}/blender" --version 2>/dev/null | head -1 | awk '{print $2}')
+# Show why it will not run: a missing shared library (libSM, libICE, libGL ...) is the usual
+# cause, and the loader's message is the only clue. List the unresolved ones.
+if ! VERSION_OUT=$("${TARGET_DIR}/blender" --version 2>&1); then
+    echo "ERROR: ${TARGET_DIR}/blender --version failed:" >&2
+    printf '%s\n' "$VERSION_OUT" | head -5 >&2
+    if command -v ldd >/dev/null; then
+        MISSING=$(ldd "${TARGET_DIR}/blender" 2>&1 | grep 'not found' || true)
+        [[ -z "$MISSING" ]] || { echo "  unresolved libraries:" >&2; printf '%s\n' "$MISSING" >&2; }
+    fi
+    exit 3
+fi
+INSTALLED_VERSION=$(printf '%s\n' "$VERSION_OUT" | head -1 | awk '{print $2}')
 echo "install-blender: ${TARGET_DIR}/blender is Blender $INSTALLED_VERSION"
