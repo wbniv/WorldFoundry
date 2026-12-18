@@ -33,13 +33,13 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑06‑03 | [Per-actor scale through the export pipeline](../plans/2026-06-03-smb-export-scale-pipeline-and-mesh-collapse.md), shared unit meshes and a [game-wide mesh directory](../plans/2026-06-03-smb-shared-mesh-dir.md) | ✅ |
 | 2026‑04‑15 | [Dead-code removal](../plans/2026-04-15-dead-code-removal.md): 64K to 36K lines in `wfsource/source` | ✅ |
 | 2026‑10‑03 | [Frame rate through a system mailbox](../plans/2026-10-03-engine-framerate-system-mailbox.md) and an [FPS counter](../plans/2026-10-03-demo-fps-overlay-chromecast.md) in every demo | ✅ |
+| 2026‑05‑09 | [Blender-authored ambient lights](../plans/2026-05-09-blender-authored-ambient-lights-and-friends-in-wf.md); [real key lighting](../plans/2026-09-20-relight-swept-levels.md) for older levels | ✅ |
+| 2026‑05‑17 | [Per-actor collision mailboxes](../plans/2026-05-17-per-actor-collision-mailboxes.md) | ✅ |
+| 2026‑06‑13 | [Engine-wide backface culling](../plans/2026-06-13-planetarium-dome-view-engine-wide-backface-culling.md) | ✅ |
 | 2026‑12‑04 | [Texture CPU copies freed after upload](../plans/2026-12-04-free-texture-cpu-copy.md); [single-room levels keep textures in the permanent page](../plans/2026-12-04-single-room-levels-use-perm-vram.md) | ✅ |
 | 2026‑12‑05 | [Device performance tier](../plans/2026-12-05-device-performance-tier-and-smoke-default.md), with smoke on by default only where the device can afford it | ✅ |
 | 2026‑11‑13 | [Object, allocation and resource lifetime diagnostics](../plans/2026-11-13-engine-lifetime-diagnostics.md) | ✅ |
 | 2026‑04‑18 | [Audio assets come from `.iff`](../plans/2026-04-18-audio-assets-from-iff.md), not loose files; [sound effects without Lua](../plans/2026-10-01-sfx-without-lua.md), a per-level sound bank; a [reproducible soundfont](../plans/2026-10-01-soundfont-subset.md) | ✅ |
-| 2026‑05‑09 | [Blender-authored ambient lights](../plans/2026-05-09-blender-authored-ambient-lights-and-friends-in-wf.md); [real key lighting](../plans/2026-09-20-relight-swept-levels.md) for older levels | ✅ |
-| 2026‑05‑17 | [Per-actor collision mailboxes](../plans/2026-05-17-per-actor-collision-mailboxes.md) | ✅ |
-| 2026‑06‑13 | [Engine-wide backface culling](../plans/2026-06-13-planetarium-dome-view-engine-wide-backface-culling.md) | ✅ |
 | 2026‑06‑13 | [`spawn-template`](../plans/2026-06-13-spawn-template-forth-primitive.md) and [`read-actor-mailbox`](../plans/2026-06-13-add-read-actor-mailbox-to-the-scripting-engines.md) for scripts | ✅ |
 | 2026‑11‑22 | [Display mailboxes](../plans/2026-11-22-display-mailboxes.md): the screen's shape for level scripts | ✅ |
 | 2026‑10‑30 | [Modern level memory settings](../plans/2026-10-30-level-memory-settings-modernization.md) | ✅ |
