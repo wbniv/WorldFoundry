@@ -1,6 +1,6 @@
 # Can World Foundry run on Roku?
 
-2026‑12‑17 · Desk research: Roku's current developer documentation and forums, plus World Foundry's own measurements on the Chromecast HD. Nothing was built for, or run on, a Roku.
+2026‑12‑17 · Desk research: Roku's current developer documentation and forums, plus World Foundry's own measurements on the Chromecast HD. Nothing was built for, or run on, a Roku. Updated 2026‑12‑18 with our own measurement of the Hermes interpreter on the PC.
 
 ## The answer
 
@@ -9,7 +9,7 @@
 - **Native C++ is for selected partners only.** The public kit that allowed it, the IDK, is gone.
 - **WebAssembly is refused** by Roku's new TypeScript runtime, so the existing web build cannot run there either.
 - **There is no public 3D drawing API** on any model. Apps get rectangles, lines, text and images.
-- **Rewriting the engine in Roku's languages would be far too slow:** roughly 8 to 13 FPS of processor time alone for the simplest fish tank, and 1 to 3 FPS for a full level (estimate, [explained below](#rewriting-it-in-typescript-estimated)).
+- **Rewriting the engine in Roku's languages would be far too slow:** roughly 7 to 10 FPS of processor time alone for the simplest fish tank, and 1 to 2 FPS for a full level (estimate from a measured slowdown, [explained below](#rewriting-it-in-typescript-estimated)).
 
 **What can work is shipping the pictures, not the engine:** render a tank on the PC, and have a small Roku app play the results as sprites. Another developer already does this with an aquarium at about 60 FPS on a current Roku stick.
 
@@ -74,15 +74,35 @@ Gompa's triangle count comes from [a later run of the same view](2026-12-05-gomp
 
 ### Rewriting it in TypeScript (estimated)
 
-Roku's SDK runs TypeScript on Hermes, an interpreter. In [one public benchmark](https://github.com/KusStar/benchmark-static-hermes), a numeric test took interpreted Hermes 841 ms, against 53 ms when compiled ahead of time and 35 ms in Chrome's engine: 16 to 24 times slower. Applying that range to the table above:
+Roku's SDK runs TypeScript on Hermes, an interpreter. **We measured it: Hermes is 20 to 30 times slower than compiled C on engine-like work.**
+
+The test is a small benchmark of the three jobs a software-drawn engine does, written twice with the same arithmetic: in C ([hermes-bench.c](2026-12-17-roku-port-feasibility/hermes-bench.c)) and in JavaScript ([hermes-bench.js](2026-12-17-roku-port-feasibility/hermes-bench.js)). The C was compiled with `gcc -O2`. The JavaScript ran in the Hermes command-line tool from the [v0.13.0 release](https://github.com/facebook/hermes/releases/tag/v0.13.0), which reports itself as release 0.12.0.
+
+| Job | Compiled C | Hermes | Slowdown |
+|---|---:|---:|---:|
+| Transform and light 3,286 triangles | 0.66 ms | 19.1 ms | 22 to 29 times |
+| Transform and light 25,000 triangles | 5.7 ms | 166 ms | 25 to 29 times |
+| Sort 1,658 triangles and split them into sprites | 0.15 ms | 3.9 ms | 24 to 25 times |
+| Fill textured, depth-tested pixels | 34 ns each | 945 ns each | 22 to 28 times |
+
+Times are the best of seven runs. Each slowdown range runs from the ratio of the median times to the ratio of the best times. An earlier set of seven runs gave 20 to 30 times. Node.js, which compiles JavaScript as it runs, was 4 to 15 times faster than Hermes on the same file across both sets. To repeat the measurement, run [run.sh](2026-12-17-roku-port-feasibility/run.sh); both sets are in [results-2026-12-18.txt](2026-12-17-roku-port-feasibility/results-2026-12-18.txt).
+
+Applying 20 to 30 times to the table above:
 
 | Level | Native | Estimated in TypeScript | Best possible rate |
 |---|---:|---:|---:|
-| One-fish aquarium | 4.9 ms | 80 to 120 ms | 8 to 13 FPS |
-| 29 tiger barbs | 21.5 ms | 340 to 520 ms | 2 to 3 FPS |
-| Cloudgate Gompa | 31.9 ms | 510 to 770 ms | 1 to 2 FPS |
+| One-fish aquarium | 4.9 ms | 100 to 150 ms | 7 to 10 FPS |
+| 29 tiger barbs | 21.5 ms | 430 to 650 ms | about 2 FPS |
+| Cloudgate Gompa | 31.9 ms | 640 to 960 ms | 1 to 2 FPS |
 
-This is an order of magnitude, not a prediction: the benchmark is one person's, run on a Mac, and Roku's Hermes version may differ. It also leaves out drawing, which has no usable API.
+This is still an order of magnitude, not a prediction:
+
+- **It ran on the PC, not a Roku.** The processor was an Intel Core i7-1185G7, and the machine was busy with other work throughout, so the absolute times are inflated. The runs were interleaved, so the ratios should hold. An ARM processor may give a different ratio.
+- **Roku's Hermes version is unknown,** and may be newer than the one tested.
+- **The benchmark is not the engine.** It is about 30 lines of arithmetic on typed arrays, which is the kind of code an interpreter handles best.
+- **Drawing is left out,** because Roku has no usable API for it.
+
+A [public benchmark](https://github.com/KusStar/benchmark-static-hermes) by someone else gives a similar figure. Its numeric test took interpreted Hermes 841 ms, against 53 ms when compiled ahead of time and 35 ms in Chrome's engine: 16 to 24 times slower.
 
 **A real Roku result agrees.** The developer who tried WebAssembly also ran a Game Boy emulator in the new SDK. It took [about 468 ms per frame](https://forum.developer.roku.com/t/rsg-2-0-hermes-optimisation-access-and-real-time-emulation-feasibility/12115), some 28 times too slow for a 1989 handheld.
 
@@ -136,6 +156,6 @@ Clocks suit the method less well. A dial with moving hands works as sprites, but
 
 - **The IDK's end.** I found no official Roku announcement. The evidence is the developer's account, the missing pages, and a 2023‑06‑16 [community post](https://community.roku.com/t5/Independent-Developer-Kit/bd-p/independent-developer-kit) titled "Roku IDK has been deprecated", seen only in search results. Roku's hardware page still mentions IDK apps.
 - **WebAssembly and the Game Boy figure** come from one developer's post of 2026‑12‑14. Roku had not replied when I read it.
-- **No measurement of our own code in Hermes.** I prepared a small engine-like benchmark, but the session's automatic safety check blocked it, so the estimate rests on published figures.
+- **The Hermes slowdown was measured on a PC, with a small benchmark.** Neither the engine's own code nor a Roku was involved, so the TypeScript frame rates are estimates.
 - **Aquatic Life's removal** was announced for 2026‑12‑01; I did not confirm that it happened.
 - **Mirroring support by model** was not checked against an official list.

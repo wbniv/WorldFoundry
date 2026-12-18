@@ -1,0 +1,47 @@
+Hermes versus compiled C, 2026-12-18. Produced by run.sh in this folder.
+
+===== Set 2 (run.sh 7), the figures quoted in the report =====
+cpu: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | load 27.91 17.46 13.88 | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  Hermes release version: 0.12.0
+  HBC bytecode version: 96
+load after 30.01 20.55 15.26
+
+7 runs each. Best / median. geom and split in ms per pass, fill in ns per pixel.
+                                 geom 3286            geom 25000                 split            fill ns/px
+native-O2                  0.664 /   1.137       5.688 /   7.394       0.154 /   0.207      34.240 /  50.760
+native-O3-native           0.623 /   0.838       5.024 /   6.834       0.171 /   0.182      33.660 /  40.440
+native-O2-novec            0.777 /   1.078       6.238 /   7.685       0.154 /   0.207      32.980 /  45.460
+hermes-O                  19.130 /  24.920     165.700 / 187.150       3.910 /   4.890     945.000 /1102.700
+node                       2.614 /   2.898      14.334 /  16.573       0.775 /   1.004      89.700 / 108.600
+pixels filled per run: native-O2 1311000, native-O3-native 1311000, native-O2-novec 1311000, hermes-O 1312200, node 1312200
+
+Hermes time divided by the other build's time. Best over best / median over median.
+                                 geom 3286            geom 25000                 split            fill ns/px
+native-O2                   28.8 /    21.9        29.1 /    25.3        25.4 /    23.6        27.6 /    21.7
+native-O3-native            30.7 /    29.7        33.0 /    27.4        22.8 /    26.8        28.1 /    27.3
+native-O2-novec             24.6 /    23.1        26.6 /    24.4        25.4 /    23.6        28.7 /    24.3
+node                         7.3 /     8.6        11.6 /    11.3         5.0 /     4.9        10.5 /    10.2
+
+===== Set 1, an earlier run of the same sources and container =====
+cpu: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | load 15.59 8.52 10.80 | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  LLVH version 8.0.0svn
+  Hermes release version: 0.12.0
+  HBC bytecode version: 96
+  Features:
+load after 28.35 14.51 12.70
+
+7 runs each. Best / median. geom and split in ms per pass, fill in ns per pixel.
+                                 geom 3286            geom 25000                 split            fill ns/px
+native-O2                  0.807 /   1.315       6.770 /   9.232       0.176 /   0.227      34.620 /  49.230
+native-O3-native           0.696 /   0.994       5.877 /   5.978       0.174 /   0.204      36.660 /  47.350
+native-O2-novec            0.781 /   1.024       6.494 /   8.527       0.191 /   0.205      39.180 /  48.750
+hermes-O                  22.230 /  28.510     195.000 / 251.200       3.850 /   4.450    1019.700 /1312.300
+node                       2.609 /   2.904      13.464 /  19.091       0.788 /   1.148      91.500 / 128.200
+pixels filled per run: native-O2 1311000, native-O3-native 1311000, native-O2-novec 1311000, hermes-O 1312200, node 1312200
+
+Hermes time divided by the other build's time. Best over best / median over median.
+                                 geom 3286            geom 25000                 split            fill ns/px
+native-O2                   27.6 /    21.7        28.8 /    27.2        21.9 /    19.6        29.5 /    26.7
+native-O3-native            32.0 /    28.7        33.2 /    42.0        22.1 /    21.9        27.8 /    27.7
+native-O2-novec             28.5 /    27.8        30.0 /    29.5        20.1 /    21.7        26.0 /    26.9
+node                         8.5 /     9.8        14.5 /    13.2         4.9 /     3.9        11.1 /    10.2
