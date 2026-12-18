@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- Plan mockup: terminal output of task levels-census and of a test run without built levels.
+     Self-contained, 1440x900. Numbers in states 1 and 2 are illustrative, not measured. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup — levels-census output</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: #eef1f4;
+         font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; color: #1f2328; }
+  header { padding: 18px 28px 6px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0; color: #59636e; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 14px 28px; }
+  .state h2 { font-size: 15px; margin: 0 0 6px; }
+  .state h2 span { font-weight: normal; color: #59636e; }
+  .term { background: #0d1117; color: #c9d1d9; border-radius: 8px; padding: 12px 14px; height: 720px;
+          font: 12px/1.5 ui-monospace, "DejaVu Sans Mono", monospace; white-space: pre; overflow: hidden;
+          box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  .p { color: #7ee787; } .c { color: #79c0ff; } .d { color: #8b949e; }
+  .ok { color: #3fb950; } .warn { color: #d29922; } .bad { color: #f85149; } .b { font-weight: bold; color: #f0f6fc; }
+</style>
+</head>
+<body>
+<header>
+  <h1>task levels-census, and a test run without built levels</h1>
+  <p>Phase 0 report (states 1 and 2) and the Phase 2 test failure (state 3). The counts in states 1 and 2 are examples, not measurements.</p>
+</header>
+<div class="row">
+  <section class="state">
+    <h2>1 · Clean census <span>(every file accounted for)</span></h2>
+<div class="term"><span class="p">$</span> <span class="c">task levels-census</span>
+<span class="d">2026-12-19T03:12:40Z fresh clone of 92c8c7a82
+2026-12-19T03:12:41Z Blender image wf-blender:local</span>
+<span class="d">2026-12-19T03:58:02Z 61 producers run in 45 min 21 s</span>
+
+<span class="b">  Kind              Files    Size</span>
+  level               112   418.9 MB
+  level in subfolder   11     7.3 MB
+  mesh piece        1,174    25.5 MB
+  fixture              49     1.2 MB
+  ───────────────────────────────────
+  tracked .iff      1,346   452.9 MB
+
+<span class="b">  Result                       Files</span>
+  <span class="ok">● rebuilds identical</span>        1,297
+  <span class="warn">◆ rebuilds different</span>            0
+  <span class="bad">✗ producer failed</span>               0
+  <span class="d">○ no producer (fixtures)</span>        49
+  ───────────────────────────────────
+  accounted for              1,346 / 1,346
+
+<span class="ok">✓ Phase 1 and 2 can untrack 1,297 files.</span>
+<span class="d">  slowest: condo_639_640_tour  6 min 02 s
+           balcony_window      3 min 40 s
+  report:  build-docker/level-census/census.json</span>
+</div>
+  </section>
+  <section class="state">
+    <h2>2 · Mixed census <span>(the likely first result)</span></h2>
+<div class="term"><span class="p">$</span> <span class="c">task levels-census</span>
+<span class="d">2026-12-19T03:12:40Z fresh clone of 92c8c7a82
+2026-12-19T03:51:17Z 61 producers run, 2 failed</span>
+
+<span class="b">  Result                       Files</span>
+  <span class="ok">● rebuilds identical</span>        1,218
+  <span class="warn">◆ rebuilds different</span>           41
+  <span class="bad">✗ producer failed</span>               4
+  <span class="d">○ no producer</span>                   83
+  ───────────────────────────────────
+  accounted for              1,346 / 1,346
+
+<span class="warn">◆ rebuilds different</span> <span class="d">(committed copy is stale,
+  or the build is not deterministic)</span>
+  wflevels/smb_w1_2-standalone.iff
+      committed 4f1c… built 9a07…  <span class="d">differs at
+      byte 18,432: chunk 'TEXT'</span>
+  wflevels/condo_639_640/*.iff   <span class="d">36 pieces</span>
+  … 4 more  <span class="d">(census.json)</span>
+
+<span class="bad">✗ producer failed</span>
+  mm_practice_blender      <span class="d">ambient lost (known,
+                           todo-prune-2026-11-01)</span>
+  mm_practice_blender_rt   <span class="d">same</span>
+
+<span class="d">○ no producer</span>
+  49 fixtures outside wflevels/   <span class="d">stay tracked</span>
+  wflevels/oad/*.iff  34          <span class="d">→ D2 exception?</span>
+
+<span class="warn">Next: rebuild the 41 and compare twice;
+list failures in wflevels/tracked-levels.txt.</span>
+</div>
+  </section>
+  <section class="state">
+    <h2>3 · Test without levels <span>(after Phase 2, fresh clone)</span></h2>
+<div class="term"><span class="p">$</span> <span class="c">task linux-container -- \
+    pytest tests/test_aquarium_menu.py</span>
+<span class="d">============ test session starts ============</span>
+collected 6 items
+
+<span class="bad">EEEEEE</span>
+
+<span class="d">================== ERRORS ===================</span>
+<span class="bad">___ ERROR at setup of test_menu_lists_tanks ___</span>
+
+<span class="bad">LevelsNotBuilt:</span> 13 levels this test needs are
+not built in this checkout:
+
+  wflevels/aquarium-standalone.iff
+  wflevels/aquarium_betta-standalone.iff
+  wflevels/aquarium_discus-standalone.iff
+  … 10 more
+
+Levels are build output and are not in Git
+(docs/plans/
+ 2026-12-18-stop-tracking-built-levels.md).
+Build them, then run the tests again:
+
+    <span class="b">task levels-build</span>
+
+<span class="d">(about 40 min on a fresh clone; levels whose
+inputs have not changed are skipped after that)</span>
+
+<span class="bad">======= 6 errors in 0.41s =======</span>
+<span class="d">A missing level is an error, never a skip.</span>
+</div>
+  </section>
+</div>
+</body>
+</html>
