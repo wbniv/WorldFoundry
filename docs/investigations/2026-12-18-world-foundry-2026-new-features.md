@@ -24,7 +24,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## Engine
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/engine.png" width="2400" alt="Mipmapping off and on in Cloudgate Gompa, see-through Blue Jelly shrimp, Advent views, backface culling on the planetarium dome, the snowgoon">
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/engine.png" width="2400" alt="Top row: mipmapping off and on in Cloudgate Gompa; see-through Blue Jelly shrimp; a marble finishing the Astra course under Jolt physics; the editor showing the live Snowgoons level with a selected object; the on-device object picker. Bottom row: Snowgoons before and after real key lighting; Advent 24 Buildings with Detail LOD on, where far houses drop their side walls, and off">
 
 | Date | Feature | Status |
 |---|---|---|

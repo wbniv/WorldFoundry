@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/24453c87c) | Translucency checked on macOS Metal and WebGL 2 against the Linux references |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/2f9e7bd28) | Plan index: every row in one of the seven categories; pages show their source file |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/193e5048a) | Report and press release in World Foundry's look: logo, colours, fonts, picture rows |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/00834028d) | New-features report: drop the Chromecast coordinator, a separate project |
@@ -13,6 +14,11 @@
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/03dd5df23) | Investigations: every new World Foundry feature of 2026, by area, linked to its plan |
 
 <!--history-meta v1
+24453c87c	author	Will Norris
+24453c87c	added	1
+24453c87c	deleted	1
+24453c87c	files	1
+24453c87c	body	Blue Shrimp and Jellyfish at frame 20: Metal matches Linux GL to within\n13 and 1 stray edge pixels of 304 000 (Codemagic build 6b247c9d); a WebGL 2\nbuild in headless Chrome renders the same translucent shells and bells with\nno GL errors. CMake gains WF_WEB_EXTRA_LEVELS (empty by default) to preload\nextra levels into a test web build. iOS was not run.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 2f9e7bd28	author	Will Norris
 2f9e7bd28	added	3
 2f9e7bd28	deleted	3
