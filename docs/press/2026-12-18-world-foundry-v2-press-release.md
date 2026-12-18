@@ -1,3 +1,5 @@
+<div class="wf-masthead"><img class="wf-logo" src="../../wflogo.png" width="108" alt="World Foundry logo"><span class="wf-wordmark">World Foundry</span></div>
+
 # World Foundry v2: the open game engine from the SourceForge era returns, rebuilt for TVs, phones and the desktop
 
 **DRAFT for review, 2026‑12‑18.** Items in [square brackets] are placeholders to be filled in or confirmed before release; see the checklist at the end.
@@ -12,7 +14,7 @@ World Foundry v2 ships with a set of finished apps that show what the engine doe
 
 ## What is new in v2
 
-- **A modern engine core.** C++17 and CMake, [Jolt Physics](https://github.com/jrouwe/JoltPhysics) for physics, OpenGL on Linux and Android, and Metal on macOS and iOS. A WebGL 2 build runs the engine in the browser.
+- **A modern engine core.** C++17 and CMake, [Jolt Physics](https://github.com/jrouwe/JoltPhysics) for physics, OpenGL on Linux and Android, and Metal on macOS and iOS. A WebGL 2 build runs the engine in the browser: [try it at worldfoundry.org/v2/play](https://worldfoundry.org/v2/play/).
 - **Blender is the level editor.** Levels are built in [Blender](https://www.blender.org/) with the World Foundry add-on and exported unchanged to every platform. Author once, ship everywhere.
 - **A Rust toolchain.** The level compiler, the asset packer and the texture tools (`levcomp-rs`, `iffcomp-rs`, `textile-rs`) were rewritten in [Rust](https://www.rust-lang.org/). The add-on and command-line tools install as Debian packages from [apt.worldfoundry.org](https://apt.worldfoundry.org/).
 - **Forth for game logic.** Actor behaviour is scripted in a compact embedded Forth ([zForth](https://github.com/zevv/zForth)), small enough to run comfortably on a TV stick.
@@ -58,7 +60,7 @@ World Foundry is a 3D game engine and game development kit. It was released as f
 | Licence for v2 | The original kit was GPL ([docs/LICENSE](../LICENSE)); the repository has no top-level licence file, so confirm |
 | How people get the apps (store, sideload) | Placeholder |
 | iOS | Builds and runs in the iPhone and iPad simulators only; touch input not done; no real device yet ([porting status](../porting-status.md)). Kept out of the "runs on" list on purpose |
-| Web build | The engine builds for WebGL 2; confirm a public demo page before naming one |
+| Web build | Live at [worldfoundry.org/v2/play](https://worldfoundry.org/v2/play/) with the demo levels, linked in the release; its levels are the classic-game demos, so check they suit a press audience |
 | Collaborative editor's web version | Confirm it is ready to be named in public |
 | Original authors and studio | Not named, because the repository does not record them clearly; add if wanted |
 | Classic-game recreations in the repository | Left out: they use other companies' characters and trademarks |

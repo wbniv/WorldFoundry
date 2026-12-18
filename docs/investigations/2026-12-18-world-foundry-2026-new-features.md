@@ -1,3 +1,5 @@
+<div class="wf-masthead"><img class="wf-logo" src="../../wflogo.png" width="108" alt="World Foundry logo"><span class="wf-wordmark">World Foundry</span></div>
+
 # World Foundry in 2026: every new feature
 
 **Written:** 2026‑12‑18. **Covers:** 2026‑04‑11, the first commit of the year, to 2026‑12‑18.
@@ -21,6 +23,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Content | Super Mario Bros. World 1-1 to 1-4 rebuilt in 3D after the originals (their layouts and main pieces, not exact copies), Q\*bert, Marble Madness, a lunar site, filesystem viewers |
 
 ## Engine
+
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/engine.png" width="2400" alt="Mipmapping off and on in Cloudgate Gompa, see-through Blue Jelly shrimp, Advent views, backface culling on the planetarium dome, the snowgoon">
 
 | Date | Feature | Status |
 |---|---|---|
@@ -55,6 +59,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## Scripting
 
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/scripting.png" width="2400" alt="The swarming poster and its Forth data flow, mailboxes and frame budget, and the schooling tank it drives">
+
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑04‑14 | [Forth as a scripting engine](../plans/2026-04-14-forth-scripting-engine.md): zForth by default, five other Forths as options | ✅ zForth is the level language |
@@ -69,6 +75,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑05‑03 | [A step-through script debugger usable from ordinary code editors](../plans/2026-05-03-script-debugger-dap.md) | 📝 deferred |
 
 ## Platforms
+
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/platforms.png" width="2400" alt="The aquarium through Metal on macOS, the iPad simulator, a Google TV banner, the screensaver chooser on the TV, and a Pixel phone">
 
 | Date | Feature | Status |
 |---|---|---|
@@ -86,6 +94,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## Level settings (the standard form)
 
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/settings.png" width="2400" alt="The Level Settings form on a TV, Show framerate, hold to repeat, Advent's settings and the form on a phone">
+
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑11‑01 | [Field presentations](../plans/2026-11-01-field-presentations.md): a distinct control for every field type | ✅ |
@@ -100,6 +110,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑11‑27 | [Settings that persist across launches](../plans/2026-11-27-persist-level-settings.md) | 📝 draft |
 
 ## Tools and pipeline
+
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/tools.png" width="2400" alt="The baseline level, the Utah teapot ladder, the licensed-asset browser, and Blender studies of the hour tree and the yaks">
 
 | Date | Feature | Status |
 |---|---|---|
@@ -120,6 +132,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## The collaborative editor, `wf-edit`
 
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/wf-edit.png" width="2400" alt="wf-edit: two people editing together, the docked editor, the gizmo, the grouped outliner and the browser version">
+
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑05‑21 | [Several people editing the same level at once](../plans/2026-05-21-realtime-coediting.md); [see what the others have selected and where each one is looking](../plans/2026-05-31-shared-cursors-b2-viewport-rings-frustums.md) | ✅ |
@@ -136,6 +150,8 @@ Where a plan has no status line and the feature is in use in the repository, it 
 ## Apps
 
 ### WF Clocks: 19 clocks that tell the real time
+
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/clocks.png" width="2400" alt="Minute Machine, Cloudgate Gompa, Yule Lads' Cove at dusk, Dutch Cuckoo Village and Lantern Bridge at night">
 
 [Tide Harbour](../plans/2026-11-21-tide-harbour-clock.md) started the bundle on 2026‑11‑21; the roster is in [clocks-menu.manifest](../../wflevels/clocks-menu.manifest).
 
@@ -165,6 +181,8 @@ Not in the bundle: [Versailles topiary clock](../plans/2026-11-24-versailles-top
 
 ### Aquarium: 12 tanks
 
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/aquarium.png" width="2400" alt="The clownfish school, the Blue Shrimp tank, the lionfish with goldfish, and the Discus tank through Metal">
+
 Clownfish and Sea Anemone, Blue Shrimp, Calm Betta, Jellyfish, Lionfish, Planted Tank, Asian Arowana, Tiger Barbs, Gulf of Thailand Reef (realistic and anime), Sea Stars and Discus ([aquarium-menu.manifest](../../wflevels/aquarium-menu.manifest)).
 
 | Date | Feature |
@@ -180,13 +198,19 @@ A3 research posters went with several tanks: [moon jellies](../plans/2026-10-02-
 
 ### Advent 24 Buildings
 
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/advent.png" width="2400" alt="Advent 24 Buildings on a Pixel, at 18:00, a chimney at night, and a modelled house">
+
 A 3D Advent calendar of 24 buildings ([plan](../plans/2026-12-01-advent-24-buildings.md)), with [camera motion and an Inspect houses mode](../plans/2026-12-03-advent-camera.md), [a forest, flickering candles and Time of day](../plans/2026-12-04-advent-candles-and-time-of-day.md), [stars and a moon](../plans/2026-12-13-advent-night-sky.md) and [modelled detail](../plans/2026-12-03-advent-building-detail.md) (🟡 in verification).
 
 ### Condo walkthrough
 
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/condo.png" width="2400" alt="The condo walkthrough from above, a pull-back view, wall shading, and the master-bedroom window">
+
 A [walkthrough of two condo units](../plans/2026-09-19-condo-639-640-level.md) with a [guided tour video](../plans/2026-09-19-condo-639-tour-video.md), [the real sun position](../plans/2026-09-20-condo-sun-solar-position.md), [the site's sky and surroundings](../plans/2026-09-19-condo-site-surroundings.md), [walkthrough camera controls](../plans/2026-09-25-condo-camera-controls.md), [teleport between units](../plans/2026-09-25-condo-unit-teleport.md), and [on the Chromecast](../plans/2026-10-01-condo-chromecast.md). A [balcony window assembly](../plans/2026-11-29-balcony-window-world-foundry-level.md) became a level object.
 
 ## Games and other levels
+
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/games.png" width="2400" alt="Super Mario Bros. World 1-1 and 1-2, Q*bert, the lunar site, the snowgoons yard and Marble Madness">
 
 | Date | Feature | Status |
 |---|---|---|
@@ -205,4 +229,5 @@ A [walkthrough of two condo units](../plans/2026-09-19-condo-639-640-level.md) w
 - It lists features, not fixes or investigations: the 140 plans the index files as Fix, Investigation or Docs are left out.
 - Plans after 2026‑10‑17 often have no category in the index; they were sorted by their contents.
 - "See plan" means the plan has no status line, and I did not check the code to decide whether it shipped.
+- The rows of pictures are the plans' own captures, joined by [`scripts/make-photo-strip.py`](../../scripts/make-photo-strip.py). The page is styled by [`scripts/wf-brand-html.py`](../../scripts/wf-brand-html.py) with the [brand kit](../brand/README.md).
 - Duplicate plans for the same feature (for example two Chromecast port plans) are linked once.
