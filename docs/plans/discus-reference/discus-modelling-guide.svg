@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+<title id="title">Discus fish modelling guide: side and front</title><desc id="desc">Schematic side and front views with normalized suggested dimensions, clearly marked as design estimates, not specimen measurements.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8Z" fill="#ad512b"/></marker><style>text{font-family:DejaVu Sans,sans-serif;fill:#193740}.title{font-size:36px;font-weight:bold}.sub{font-size:19px}.label{font-size:20px;font-weight:bold}.small{font-size:16px}.note{font-size:17px}.dim{stroke:#ad512b;stroke-width:2;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}.ext{stroke:#ad512b;stroke-width:1.5}.outline{stroke:#245367;stroke-width:3;stroke-linejoin:round}.detail{fill:none;stroke:#527783;stroke-width:2}.guide{stroke:#8eaeb0;stroke-width:1;stroke-dasharray:7 6}</style></defs>
+<rect width="1600" height="1050" fill="#f6f6ed"/><text x="60" y="65" class="title">DISCUS  /  MODELLING REFERENCE</text><text x="60" y="98" class="sub">Orthographic construction guide · +X nose · +Z up · +Y body width · neutral pose</text>
+<text x="80" y="156" class="label">SIDE  ·  looking along +Y</text><text x="1030" y="156" class="label">FRONT  ·  looking along −X</text>
+<!-- side total length 720 px = 200 units; height 648 px = 180 units -->
+<line x1="120" y1="515" x2="920" y2="515" class="guide"/>
+<!-- tail root to outer -->
+<path d="M310 474 Q250 469 205 414 Q183 397 150 414 Q162 469 155 515 Q162 561 150 616 Q183 633 205 616 Q250 561 310 556 Z" fill="#a8c5c2" class="outline"/>
+<!-- dorsal and anal fin outline -->
+<path d="M300 468 Q310 330 414 246 Q535 177 693 229 Q757 250 804 315 L784 392 Q650 311 507 342 Q387 369 300 468Z" fill="#b6d1cc" class="outline"/>
+<path d="M300 562 Q315 705 414 784 Q535 850 693 802 Q755 781 804 715 L784 638 Q650 719 507 688 Q386 660 300 562Z" fill="#b6d1cc" class="outline"/>
+<!-- body -->
+<path d="M310 468 Q340 362 458 325 Q573 286 686 323 Q757 345 811 406 Q842 440 851 478 L870 495 L859 511 L869 522 L847 535 Q837 590 799 630 Q745 689 660 710 Q550 738 450 699 Q347 660 310 562 Q295 541 288 533 L277 530 L277 500 L288 496 Q298 485 310 468Z" fill="#83b9b4" class="outline"/>
+<path d="M761 402 Q729 448 730 516 Q729 582 766 620" class="detail"/><circle cx="790" cy="450" r="17" fill="#cf785a" stroke="#245367" stroke-width="3"/><circle cx="790" cy="450" r="8" fill="#182e36"/><circle cx="794" cy="446" r="3" fill="white"/>
+<!-- pectoral and pelvic -->
+<path d="M739 510 Q675 493 646 525 Q667 558 735 546Z" fill="#d3e6db" fill-opacity=".8" class="outline"/><path d="M712 682 Q685 758 668 839 Q709 793 728 688Z" fill="#d3e6db" class="outline"/>
+<path d="M310 468 Q412 312 600 321 M310 562 Q412 718 600 709" class="detail"/>
+<!-- dimensions -->
+<line x1="150" y1="895" x2="870" y2="895" class="dim"/><line x1="150" y1="620" x2="150" y2="911" class="ext"/><line x1="870" y1="525" x2="870" y2="911" class="ext"/><text x="350" y="885" class="label">200 units  ·  total length (TL)</text>
+<line x1="950" y1="191" x2="950" y2="839" class="dim"/><line x1="650" y1="191" x2="966" y2="191" class="ext"/><line x1="668" y1="839" x2="966" y2="839" class="ext"/><text x="970" y="390" class="small">180 units</text><text x="970" y="414" class="small">overall height</text><text x="970" y="438" class="small">including pelvic tip</text>
+<text x="130" y="250" class="note">Small terminal mouth</text><path d="M285 242 L835 472" class="detail"/><text x="128" y="288" class="note">Continuous dorsal / anal fins</text><path d="M425 282 L500 232" class="detail"/>
+<!-- front: body height and assumed width, aligned vertically -->
+<line x1="1240" y1="205" x2="1240" y2="840" class="guide"/>
+<path d="M1240 208 Q1211 277 1191 385 Q1174 451 1177 515 Q1174 579 1191 645 Q1211 753 1240 820 Q1269 753 1289 645 Q1306 579 1303 515 Q1306 451 1289 385 Q1269 277 1240 208Z" fill="#b6d1cc" class="outline"/>
+<path d="M1240 318 Q1194 340 1177 441 Q1164 515 1177 589 Q1194 690 1240 712 Q1286 690 1303 589 Q1316 515 1303 441 Q1286 340 1240 318Z" fill="#83b9b4" class="outline"/>
+<path d="M1182 480 Q1122 455 1090 502 Q1129 510 1175 524 M1298 480 Q1358 455 1390 502 Q1351 510 1305 524" fill="#d3e6db" class="outline"/>
+<path d="M1214 691 Q1200 780 1191 832 M1266 691 Q1280 780 1289 832" class="detail"/>
+<line x1="1177" y1="870" x2="1303" y2="870" class="dim"/><line x1="1177" y1="540" x2="1177" y2="885" class="ext"/><line x1="1303" y1="540" x2="1303" y2="885" class="ext"/><text x="1090" y="908" class="label">35 units · body width*</text>
+<text x="60" y="962" class="small">* All drawn dimensions are proposed modelling proportions, not measurements of the pictured fish. TL 200 is a convenient scale.</text>
+<text x="60" y="988" class="small">Height includes the extended pelvic tip; width excludes fins. Front thickness and fin spread are estimated, not derived from a front photograph.</text>
+<text x="60" y="1014" class="small">Reference: Kohda et al. (2016), PLOS ONE, doi:10.1371/journal.pone.0154543 · UF/IFAS FA166: adult length and height approximately 150–200 mm.</text>
+</svg>

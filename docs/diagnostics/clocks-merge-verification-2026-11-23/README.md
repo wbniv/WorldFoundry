@@ -1,0 +1,16 @@
+# Clocks merge verification, 2026-11-23
+
+- Merge commit: `75e757ad`; this build used a working tree with pre-existing uncommitted engine changes, so it does not isolate the merge commit.
+- `pytest` focused source checks: 41 passed with four checks deselected: the staged-deleted launcher HOWTO, a stale Aquarium screensaver APK, and two stale game APK checks. Three stale Aquarium source assertions were updated to match the current asset layout and coordinator task.
+- Offline `:screensaver:assembleClocksRelease` passed. Frozen `clocks-release.apk` SHA-256 `54e6e676540a73221dd9f60da7cbd225eb8788ace27e5a87b56e3337f764a005`. Both ARM libraries, `assets/cd.iff` and `assets/levels.manifest` are present. Build used existing committed bundle; it did not regenerate levels.
+- APK package: `org.worldfoundry.clocks`. Coordinator receipts record `org.worldfoundry.game.clocks` for the `clocks` app. The coordinator application registry marks the former package retired and requires the latter. Its install-review code rejects a package mismatch; the receipts report `ValueError` at that check, and the APK badging confirms the mismatch.
+- Cast1 jobs J‑3a28395aae2c and J‑05aaa24b2006, and cast2 job J‑b5cfef3fceaa returned `uncertain`, `plugin-error`, with `ValueError` in coordinator `review_install`; all were before a completed app check. The coordinator reports safe restoration, and the automatic readd following the first and third jobs completed. See `check-1/`, `check-2/`, `check-3/`.
+- Device verification has **not passed**. No cleanup of saved merge backups, original worktrees, or stashes was performed because the user requested cleanup only after passing verification.
+
+## Corrected package and device checks
+
+- Applied the previously authored clocks package rename to `org.worldfoundry.game.clocks`, including the provider and Dream authority. These changes and the three corrected source assertions remain uncommitted in the existing dirty working tree.
+- Rebuilt offline; frozen `clocks-renamed.apk` SHA-256 `9a5971ffcc4ca734701abd89027366c927eefcda1f61b589cf6b55c3815aeb87`. `aapt` confirms the package. The build uses the existing committed clock bundle and the dirty working tree's engine sources; it is not an isolated merge-commit build.
+- Focused checks: 41 passed, four deselected (staged-deleted HOWTO and old Aquarium APK checks). `:screensaver:testClocksReleaseUnitTest` passed.
+- Cast1 J‑e800e2528f1f: succeeded, verified installed APK hash, captured three-entry chooser. Cast1 J‑868e20c45116: succeeded with scripted chooser input; the four captures show chooser, Minute Machine, Tide Harbour and Cuckoo Village in sequence. See `renamed-check/`, `chooser-check/` and `chooser-check/contact.png`. These do not establish Dream persistence or cast2 gameplay.
+- Cleanup: the temporary 33-file backup was removed after SHA-256 verification against the merged checkout. Unique untracked evidence from the old clocks worktree was copied to the main checkout; conflicting transcript names were preserved with `-clocks-worktree` suffixes. The worktree and safety stash remain because the worktree includes substantial ignored build outputs and the full recovery audit is incomplete.
