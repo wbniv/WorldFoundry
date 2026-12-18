@@ -7,7 +7,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 ## The standard
 
 1. **One Seasonal events setting, live, On by default.** On lets the date decide; Off shows the plain village. It never forces an event on out of season.
-2. **One season calendar.** A single function maps the local instant to the set of active events; every visible change reads it ([`season_calendar.active`](seasonal-events/season_calendar.py)).
+2. **One season calendar.** A single function maps the local instant to the set of active events; every visible change reads it ([`season_calendar.active`](seasonal-events/season_calendar.py)). The German village and Tide Harbour call it since 2026‑12‑18 ([plan](../../plans/2026-12-18-season-calendar-adoption.md)): each keeps its own table in its level (`timeline.SEASONAL_EVENTS`, `krathong_calendar.EVENTS`), and a byte-identical rebuild proved neither level changed.
 3. **A pure function of the local date and clock** (HOWTO T1, T2): no stored state, so a start inside a window, a resume, a clock correction, a time-zone or DST change and a midnight crossing show the right scene at once.
 4. **Every event is a row in the plan's table** with its window, what appears, its source and its **status**, which stays **"candidate, unverified"** until someone has read the source and recorded what it says. Never state a custom's date as certain on the strength of a search result.
 5. **Events swap visibility, nothing else.** Each event's meshes exist all year and are hidden outside its window; hidden meshes draw nothing. A swap (pennants for papel picado) hides the plain piece only inside the window.
@@ -96,8 +96,8 @@ Fields are appended to the settings holder after the existing ones, so saved val
 
 The director reads `WALL_DAY` each frame. Two working patterns:
 
-- **A day-of-year window** (the German village's `cv-season`): `WALL_DAY mod 1461` gives a leap year then three common years, from which the day of the year and a leap flag; the window compares against the start's day of the year plus the flag. **It is right only from 2000 to 2099** (2100 is not a leap year; a test shows the window opening a day late in December 2100). [`doy_window_forth`](seasonal-events/season_calendar.py) emits that exact, VM-tested text for a year-end window; zForth's true is −1, so the word turns the flag into 1 or 0 before storing it.
-- **A date table** (Tide Harbour's `th-krathongs`): compare `WALL_DAY` with each listed day number, generated from the Python table so the two cannot drift.
+- **A day-of-year window** (the German village's `cv-season`): `WALL_DAY mod 1461` gives a leap year then three common years, from which the day of the year and a leap flag; the window compares against the start's day of the year plus the flag. **It is right only from 2000 to 2099** (2100 is not a leap year; a test shows the window opening a day late in December 2100). [`doy_window_forth`](seasonal-events/season_calendar.py) emits that exact, VM-tested text for a year-end window, and the German `forth.py` generates its `cv-season` with it from its table's dates; zForth's true is −1, so the word turns the flag into 1 or 0 before storing it.
+- **A date table** (Tide Harbour's `th-krathongs`): compare `WALL_DAY` with each listed day number, generated from the Python table (`krathong_calendar.FESTIVAL_DAYS`, the days of its `Nights` window) so the two cannot drift.
 
 A window with a time of day, or a movable window, needs the same care: generate the director from the Python model, and test the director in the real zForth VM against that model at every boundary instant (`boundary_instants`) and the second before it.
 
@@ -129,7 +129,7 @@ A window with a time of day, or a movable window, needs the same care: generate 
 - No Bavarian event and no Marigold Plaza event is built yet; the German candles, Tide Harbour's krathongs and the Yule Lads' Cove window shoe are built.
 - Every candidate in the plans still needs its source read and the status updated.
 - Tide Harbour's krathong dates after 2026 are forecasts; the list ends in 2029.
-- Forth generators for timed, movable and table windows are not shared (each level writes its own).
+- Forth generators for timed, movable and table windows are not shared (each level writes its own); only the year-end day-of-year window is (`doy_window_forth`, used by the German village).
 - The German village exposes a Seasonal events field that does nothing yet.
 
 ---

@@ -8,6 +8,8 @@ The files a village plan or build copies or imports for its seasonal events. The
 | [event_tables.py](event_tables.py) | Example tables in that form: the German village's (Christmas candles built; Nikolaus, Krampus, Fasching, Oktoberfest and maypole dressing planned), Marigold Plaza's (Día de Muertos, Independence, the posadas; Guelaguetza not built) and Tide Harbour's Loy Krathong nights. Every row keeps its plan's status; **none is a verified fact about the custom**. |
 | [test_season_calendar.py](test_season_calendar.py) | The tests: the engine's day number, half-open and wrapping windows, timed starts, Easter 2026 to 2040 and the German plan's Shrove Tuesdays, Fasching and Oktoberfest, listed nights after midnight, Seasonal events Off, a swap, every boundary in three years, a jump needing no history; and that the module reproduces the German village's Christmas season for every day from 2000 to 2099 (Python and Forth text), Tide Harbour's krathong calendar for five years, and that the engine source still defines `WALL_DAY` as stated. |
 
+**Who uses them** (since 2026‑12‑18, [plan](../../../plans/2026-12-18-season-calendar-adoption.md)): the German village's `timeline.py` (its table `SEASONAL_EVENTS`, an `Annual` window for the candles) and `forth.py` (`cv-season` is `doy_window_forth` of that window); Tide Harbour's `krathong_calendar.py` (its table `EVENTS`, one `Nights` window of every listed date, `evening_day`). Each was proved unchanged by rebuilding it byte for byte. The example tables in `event_tables.py` stay separate; the tests compare them with what the levels ship.
+
 **Using them.** From a village's `timeline.py` or director generator:
 
 ```python

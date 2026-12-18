@@ -154,6 +154,12 @@ def common_words() -> List[str]:
     return L
 
 
+def season_words() -> List[str]:
+    """cv-season ( -- 1|0 ): the Christmas candles' window, from the village's seasonal table (timeline.SEASONAL_EVENTS) by the shared
+    season calendar's day-of-year generator; right from 2000 to 2099 (the 1461-day cycle)."""
+    return tl.SC.doy_window_forth("cv", tl.CHRISTMAS.start, tl.CHRISTMAS.end)
+
+
 def director_script(ix: Dict[str, int], fields: Dict[str, int] = None) -> str:
     """fields: settings label -> field index in CuckooVillageSettings (the catalog's index); None = made-up, for tests."""
     check_names()
@@ -179,12 +185,11 @@ def director_script(ix: Dict[str, int], fields: Dict[str, int] = None) -> str:
         f": cv-wins  0 cv-i cv!  begin  cv-i cv@ cv-win  cv-i cv@ 1 + dup cv-i cv! {tl.HOUSES} =  until ;",
     ]
     # Christmas candles: always lit from 1 December to 6 January; the "Candles all year" switch lights them the rest of the year. WALL_DAY counts whole local days from 2000-01-01, a leap year, and
-    # between 2001 and 2099 a leap year is every fourth: a 1461-day cycle is one leap year then three common ones.
+    # between 2001 and 2099 a leap year is every fourth: a 1461-day cycle is one leap year then three common ones. The word is the
+    # shared season calendar's doy_window_forth of the village's own table row (timeline.SEASONAL_EVENTS), so the Python and the Forth
+    # read one pair of dates; it turns zForth's true (-1) into 1 or 0.
     L += [
-        ": cv-season",
-        "  INDEXOF_WALL_DAY cv@ 1461 cv-mod cv-day cv!",
-        "  cv-day cv@ 366 < if cv-day cv@ cv-doy cv!  1 else cv-day cv@ 366 - 365 cv-mod cv-doy cv!  0 then",
-        "  334 + cv-doy cv@ swap >=  cv-doy cv@ 6 <  + if 1 else 0 then ;",      # zForth true is -1: make the flag 1 or 0
+        *season_words(),
         # the window boxes: the detailed flowers when the setting is On, today's blocks when it is Off (docs/plans/2026-11-22-cuckoo-village-flowers.md)
         f": cv-flowers  cv-s-detailed-flowers if 1 else 0 then dup {tl.FLOWERS_CELL} cv!  1 swap - {tl.BLOCKS_CELL} cv! ;",
         f": cv-candles  cv-season cv-s-candles-all-year + if 1 else 0 then {tl.CANDLE_CELL} cv! ;",      # season, or the switch

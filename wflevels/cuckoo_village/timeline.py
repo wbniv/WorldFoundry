@@ -21,6 +21,10 @@ DAY_NIGHT = Path(__file__).resolve().parents[2] / "docs/howto/cuckoo-clock-villa
 if str(DAY_NIGHT) not in sys.path:
     sys.path.insert(0, str(DAY_NIGHT))
 import day_night as DNS  # noqa: E402  the shared day-night module
+SEASONAL = Path(__file__).resolve().parents[2] / "docs/howto/cuckoo-clock-village/seasonal-events"
+if str(SEASONAL) not in sys.path:
+    sys.path.insert(0, str(SEASONAL))
+import season_calendar as SC  # noqa: E402  the shared season calendar
 
 TAU = math.tau
 Pose = Tuple[float, float, float, float, float, float, float, float, float]
@@ -178,14 +182,25 @@ FLOWERS_CELL = 227                # cottage_flowers (the petunia and geranium bo
 BLOCKS_CELL = 228                 # cottage_flower_blocks (today's blocks) shows when it is Off
 
 
+# The village's seasonal table, in the shared season calendar's form (docs/howto/cuckoo-clock-village/seasonal-events.md).
+# One row is built: the candles, a design choice (a look, not a custom). The Bavarian candidates (Nikolaus, Krampus,
+# Fasching, Oktoberfest, the maypole dressing) are rows in the module's example table until they are built.
+SEASONAL_EVENTS = (
+    SC.Event('Christmas candles', SC.Annual((12, 1), (1, 7)), 'design choice', (),
+             'Candles on the village trees (both modes; Candles all year lights them the rest of the year)', (CANDLE_CELL,),
+             window_text='1 Dec 00:00 up to 7 Jan 00:00'),
+)
+CHRISTMAS = SEASONAL_EVENTS[0].window      # the director's cv-season is generated from these two dates (forth.py)
+
+
 def date_of(day: int) -> _dt.date:
     return DAY0 + _dt.timedelta(days=int(day))
 
 
 def christmas_season(day: int) -> bool:
-    """True from 1 December through 6 January inclusive; the range wraps the year boundary."""
-    d = date_of(day)
-    return d.month == 12 or (d.month == 1 and d.day <= 6)
+    """True from 1 December through 6 January inclusive; the range wraps the year boundary. An all-day window, so any
+    second of the day gives the same answer."""
+    return CHRISTMAS.active(day, 0)
 
 
 # The settings object (CuckooVillageSettings, wfsource/source/oas/cuckoovillagesettings.oas): label -> (default, field read by the director).

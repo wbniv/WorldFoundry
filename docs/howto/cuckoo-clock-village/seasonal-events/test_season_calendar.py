@@ -160,9 +160,17 @@ def test_the_forth_day_of_year_is_right_from_2000_to_2099_only():
 
 
 def test_the_forth_generator_emits_the_german_villages_vm_tested_season_word():
-    src = (ROOT / 'wflevels/cuckoo_village/forth.py').read_text()
-    for line in SC.doy_window_forth('cv', (12, 1), (1, 7)):
-        assert line.strip() in src.replace('\\n', ''), line
+    # The German village generates its cv-season with doy_window_forth (2026-12-18), so check the director it writes
+    # holds the word, line for line, with its own table's dates (the VM test, tests/verify_cuckoo_village_forth.py,
+    # checks what the word does).
+    tl, forth = level_modules.load('cuckoo_village', 'timeline', 'forth')
+    assert (tl.CHRISTMAS.start, tl.CHRISTMAS.end) == ((12, 1), (1, 7))
+    lines = forth.season_words()
+    assert lines == SC.doy_window_forth('cv', (12, 1), (1, 7))
+    assert lines == [': cv-season',
+                     '  INDEXOF_WALL_DAY cv@ 1461 cv-mod cv-day cv!',
+                     '  cv-day cv@ 366 < if cv-day cv@ cv-doy cv!  1 else cv-day cv@ 366 - 365 cv-mod cv-doy cv!  0 then',
+                     '  334 + cv-doy cv@ swap >=  cv-doy cv@ 6 <  + if 1 else 0 then ;']
 
 
 def test_matches_tide_harbours_krathong_calendar():

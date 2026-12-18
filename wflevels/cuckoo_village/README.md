@@ -14,8 +14,8 @@ the art therefore flows into this level, and a geometry change fails the build l
 
 | File | What |
 |---|---|
-| `timeline.py` | Reference: every moving pose as a pure function of the clock (dial, quarter solos, hourly parade, bird, windows, camera). |
-| `forth.py` | Generates the zForth director from the same formulas. |
+| `timeline.py` | Reference: every moving pose as a pure function of the clock (dial, quarter solos, hourly parade, bird, windows, camera); the seasonal table `SEASONAL_EVENTS` in the shared [season calendar](../../docs/howto/cuckoo-clock-village/seasonal-events.md)'s form (the Christmas candles). |
+| `forth.py` | Generates the zForth director from the same formulas; `cv-season` is the season calendar's `doy_window_forth` of the candles' window. |
 | `blender_create_cuckoo_village.py` | Blender (container): the layout art plus actor wiring, initial poses, director script. Writes `cuckoo_village.lev`. |
 | `build.sh` | Level build: Blender, then `build_level_binary.sh`. Output `wflevels/cuckoo_village{,-standalone}.iff`. |
 | `build_engine_apk.sh` | Gradle: the Minute Machine flavor APK from this branch's engine (needs `android/local.properties`, the Jolt tree; about 10 min; its `assets/cd.iff` symlink target is made with `cdpack`). |

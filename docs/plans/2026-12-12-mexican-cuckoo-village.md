@@ -339,15 +339,40 @@ One `MexicanVillageSettings` holder on the [settings recipe](../level-building.m
 
 **The About artwork.** The thumbnail above is cut from the [dusk concept painting](2026-12-12-mexican-cuckoo-village/concept.html), the only art that exists. That painting shows things this village must not (crosses on the towers, the hillside chapel, the crowd), so it is a stand-in: when Codex paints the settled-layout dusk image (open question 11, decided), that image replaces it and the mockup is rebuilt. Like Gompa's card, the rows are plain read-only rows with no padlock (the HOWTO now says so too). Open question 17, decided.
 
-**Seasonal events, candidates, unverified**, each a pure function of the local date and clock:
+**Seasonal events, candidates, unverified**, each a pure function of the local date and clock. The table is in the shared season calendar's form ([Seasonal events](../howto/cuckoo-clock-village/seasonal-events.md#the-event-table), module [`season_calendar.py`](../howto/cuckoo-clock-village/seasonal-events/season_calendar.py), 2026‑12‑18): each window is half-open in local time, from its start up to, not including, its end, so "2 Nov 23:59" is written as up to 3 Nov 00:00. **Status** stays `candidate, unverified` until someone reads the source and records what it says; none has been read for this plan. **Cells** are the visibility mailboxes each event shows (and, for a swap, hides); the level has none for seasonal sets yet, so they are assigned when Phase 5 builds the sets.
 
-| Event | Window, local date (proposal) | What the village shows | Source | Region |
-|---|---|---|---|---|
-| Día de Muertos | 31 Oct 00:00 to 2 Nov 23:59 | Ofrenda tables beside the square (patterned frames, no faces, no religious images), a marigold-petal path from the stair to the square, more candles, lake candles at night | [UNESCO](https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054); Michoacán 1 and 2 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/dia-de-muertos-patzcuaro.html)); Oaxaca's 2026 programme 26 Oct to 3 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/oaxaca-fiesta-dia-de-muertos.html)) | both |
-| Independence (the Grito) | 15 Sep 18:00 to 16 Sep 23:59 | Green, white and red bunting and lanterns; no flag or coat of arms | [Expansión](https://politica.expansion.mx/sociedad/2026/09/14/que-se-celebra-15-y-16-de-septiembre-mexico) | both |
-| The posadas season | 16 to 24 Dec | Paper lanterns and one piñata over the square; no procession, no nativity figures (a religious observance) | [Mexico News Daily](https://mexiconewsdaily.com/culture/primer-why-do-mexicans-celebrate-posadas), [Expansión](https://expansion.mx/tendencias/2024/12/06/cuando-inician-las-posadas-navidenas-en-mexico) | both |
-| Noche de Rábanos | 23 Dec | Carved-radish stalls on the square | [México Desconocido](https://www.mexicodesconocido.com.mx/noche-de-rabanos-oaxaca-tradicion-diciembre.html), [Visit Mexico](https://visitmexico.com/en/actividad/832/-) | B only |
-| Guelaguetza | The two Mondays after 16 July (a week later when the first falls on 18 July) | Banners and garlands; no dancers copied without the review's advice | [Mexican embassy to the Holy See](https://embamex.sre.gob.mx/vaticano/index.php/noticias/771-la-guelaguetza) | B only |
+| Event | Window, local date (half-open) | What the village shows | Source | Status | Cells | Region |
+|---|---|---|---|---|---|---|
+| Día de Muertos | `Annual((10, 31), (11, 3))`: 31 Oct 00:00 up to 3 Nov 00:00 | Ofrenda tables beside the square (patterned frames, no faces, no religious images), a marigold-petal path from the stair to the square, more candles, lake candles at night | [UNESCO](https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054); Michoacán 1 and 2 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/dia-de-muertos-patzcuaro.html)); Oaxaca's 2026 programme 26 Oct to 3 Nov ([México Desconocido](https://www.mexicodesconocido.com.mx/oaxaca-fiesta-dia-de-muertos.html)) | candidate, unverified | shows the ofrendas, the petal path, the extra candles; to assign | both |
+| Independence (the Grito) | `Annual((9, 15, 18, 0), (9, 17))`: 15 Sep 18:00 up to 17 Sep 00:00 | Green, white and red bunting and lanterns; no flag or coat of arms | [Expansión](https://politica.expansion.mx/sociedad/2026/09/14/que-se-celebra-15-y-16-de-septiembre-mexico) | candidate, unverified | shows the bunting; hides the outer papel picado strings if the bunting replaces them (a swap); to assign | both |
+| The posadas season | `Annual((12, 16), (12, 25))`: 16 Dec 00:00 up to 25 Dec 00:00 | Paper lanterns and one piñata over the square; no procession, no nativity figures (a religious observance) | [Mexico News Daily](https://mexiconewsdaily.com/culture/primer-why-do-mexicans-celebrate-posadas), [Expansión](https://expansion.mx/tendencias/2024/12/06/cuando-inician-las-posadas-navidenas-en-mexico) | candidate, unverified | shows the lanterns and the piñata; to assign | both |
+| Noche de Rábanos | `Annual((12, 23), (12, 24))`: 23 Dec | Carved-radish stalls on the square | [México Desconocido](https://www.mexicodesconocido.com.mx/noche-de-rabanos-oaxaca-tradicion-diciembre.html), [Visit Mexico](https://visitmexico.com/en/actividad/832/-) | candidate, unverified; not built (Oaxaca only, question 9) | none | B only |
+| Guelaguetza | `Movable(guelaguetza)`: the two Mondays after 16 July (a week later when the first falls on 18 July), each a whole day | Banners and garlands; no dancers copied without the review's advice | [Mexican embassy to the Holy See](https://embamex.sre.gob.mx/vaticano/index.php/noticias/771-la-guelaguetza) | candidate, unverified; not built (Oaxaca only, question 9) | none | B only |
+
+The same rows as the level's `timeline.py` will hold them, in the module's `Event` form (the cell numbers are the template's placeholders until Phase 5 assigns real ones; `problems()` must report nothing, and the VM test checks the director against `active` at every `boundary_instants` edge and the second before it):
+
+```python
+import sys; sys.path.insert(0, str(ROOT / 'docs/howto/cuckoo-clock-village/seasonal-events'))
+import season_calendar as SC
+from season_calendar import Annual, Event
+
+SEASONAL_EVENTS = (
+    Event('Día de Muertos', Annual((10, 31), (11, 3)), 'candidate, unverified',
+          ('UNESCO', 'México Desconocido (Pátzcuaro, 1 and 2 Nov)'),
+          'Ofrenda tables, a marigold-petal path, more candles, lake candles at night', (921,),
+          region='both', window_text='31 Oct 00:00 up to 3 Nov 00:00'),
+    Event('Independence (the Grito)', Annual((9, 15, 18, 0), (9, 17)), 'candidate, unverified', ('Expansión',),
+          'Green, white and red bunting and lanterns; no flag or coat of arms', (922,), hides=(931,),
+          region='both', window_text='15 Sep 18:00 up to 17 Sep 00:00'),
+    Event('The posadas season', Annual((12, 16), (12, 25)), 'candidate, unverified',
+          ('Mexico News Daily', 'Expansión'),
+          'Paper lanterns and one piñata over the square', (923,), region='both',
+          window_text='16 Dec 00:00 up to 25 Dec 00:00'),
+)
+# the director: SC.cells(SEASONAL_EVENTS, day, sod, enabled=<Seasonal events>) gives every cell's 0 or 1
+```
+
+`hides=(931,)` makes the bunting a swap for the outer papel picado strings, as the [module's example](../howto/cuckoo-clock-village/seasonal-events/event_tables.py) has it; if the bunting is hung beside the strings instead, drop `hides`. Noche de Rábanos and the Guelaguetza are not in the level's table: they belong to region B, which was set aside.
 
 **The year-round question.** The concept makes the village a Día de Muertos scene every day. My proposal: the troupe, the hour animal, marigold planters, papel picado and candles are the look all year (clockwork figures in a folk-art tradition), but the **ofrendas appear only in the Día de Muertos window**, because an ofrenda commemorates real people at a particular time. With Seasonal events Off they never appear. Open question 3.
 
