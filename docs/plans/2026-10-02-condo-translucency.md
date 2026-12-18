@@ -1,6 +1,6 @@
 # Engine translucency support: materials, compositing and backends
 
-**Date:** 2026-10-02; implementation/writeup 2026-10-03. **Status:** engine support implemented and exercised with the mixed shrimp tank on desktop GL and Chromecast GLES. Metal changes await Apple validation; WebGL runtime validation remains open. Condo material/geometry integration implemented 2026-10-05; desktop captures and Chromecast release checks pass. Planning SVGs are labelled separately from actual game captures.
+**Date:** 2026-10-02; implementation/writeup 2026-10-03. **Status:** engine support implemented and exercised with the mixed shrimp tank on desktop GL and Chromecast GLES. macOS Metal and WebGL 2 checked against Linux references on 2026‑12‑18 (iOS not run; see Metal and WebGL validation below). Condo material/geometry integration implemented 2026-10-05; desktop captures and Chromecast release checks pass. Planning SVGs are labelled separately from actual game captures.
 
 The engine work is shared by the condo shade/glass and the separately planned shrimp materials. Material authoring/serialization, render-state transport, sorted compositing and backend parity belong here. Shrimp content and its A3 poster are in the [mixed shrimp tank plan](2026-10-03-aquarium-blue-shrimp-varieties.md). Will authorized condo material/geometry integration on 2026-10-05 and specified 10 cm black aluminum borders on every sliding pane.
 
@@ -87,10 +87,26 @@ The first implementation held opacity in a uniform and flushed whenever it chang
 - [x] [Desktop runtime checks](2026-10-03-aquarium-blue-shrimp-varieties/engine/checks.json): resident animation, both cameras, six directional bounds, leaving those bounds and backward tail flick pass. [Motion recording](2026-10-03-aquarium-blue-shrimp-varieties/engine/shrimp-motion.mp4) shows the real mixed colony. The old six-second wall deadline was too short for the existing 0.70 m/s movement and 0.28 m/s descent; checks now allow travel and turning time without changing the controller.
 - [x] Updated release installed on Chromecast HD; log confirms selector level 1, Blue Shrimp. The app also survived Home/resume and later tank changes; the final [resume capture](2026-10-03-aquarium-blue-shrimp-varieties/device/blue-shrimp-resumed.png) shows the subsequently selected Planted Tank, not a matched shrimp resume comparison. [Actual game capture](2026-10-03-aquarium-blue-shrimp-varieties/device/blue-shrimp-optimized.png) shows both appearances, opaque eyes and scenery through Jelly shells.
 - [x] Chromecast full-colony pacing spot checks: [initial implementation](2026-10-03-aquarium-blue-shrimp-varieties/device/shrimp-frames.txt), 126 intervals, median **83.42 ms ≈12 FPS**, p90 **100.10 ms**; [per-vertex batching implementation](2026-10-03-aquarium-blue-shrimp-varieties/device/shrimp-frames-optimized.txt), 126 intervals, median **33.37 ms ≈30 FPS**, p90 **50.05 ms**. These are samples of the running tank, not a controlled opaque baseline comparison or proof of sustained 30 FPS.
-- [ ] Apple compile/runtime checks and WebGL browser checks.
+- [x] ~~Apple compile/runtime checks and WebGL browser checks.~~ macOS Metal and WebGL 2 checked 2026‑12‑18 against Linux GL references (see [Metal and WebGL validation](#metal-and-webgl-validation--2026-12-18)). iOS was not run.
 - [ ] Numeric pixel tests against analytical layer colours, a controlled opaque-baseline performance comparison, and the broader legacy-level capture sweep.
 
 The desktop debug/ASan timing estimate is approximately **108.8 ms/frame** and is recorded separately from device release results. No claim of a universal performance improvement or backend parity follows from these measurements.
+
+### Metal and WebGL validation — 2026‑12‑18
+
+Two translucent tanks, Blue Shrimp (Blue Jelly shells over opaque Blue Dream) and Jellyfish (translucent bells), captured at frame 20 with a fixed frame step on each backend. Left to right in each picture: Linux GL (Mesa llvmpipe, the reference), macOS Metal (Codemagic, Mac M2), WebGL 2 (headless Chrome, SwiftShader).
+
+<img src="2026-10-02-condo-translucency/validation-2026-12-18/aquarium_blue_shrimp-linux-metal-webgl.png" width="900" alt="Blue Shrimp frame 20 on Linux GL, macOS Metal and WebGL 2">
+
+<img src="2026-10-02-condo-translucency/validation-2026-12-18/aquarium_jellyfish-linux-metal-webgl.png" width="900" alt="Jellyfish frame 20 on Linux GL, macOS Metal and WebGL 2">
+
+| Backend | How | Result |
+|---|---|---|
+| Linux GL | `wf_game --frame-step-smoke=30 --capture-frame=20`, dev build in the linux-test container, run twice | The two runs are identical once the frame-rate box (560,440–639,479) is left out: the level's saved Show framerate setting overrides `--no-fps` |
+| macOS Metal | Codemagic `macos-desktop-debug`, step "Translucency through Metal against the Linux references", [build 6b247c9d](https://codemagic.io/app/6aafa6886ab3f21cf431a6cb/build/6b247c9d1dbbba6400b559e8) | Jellyfish: 1 of 304 000 compared pixels differs by more than 3 levels. Blue Shrimp: 13 scattered single pixels, mostly antenna edges; the shells and what shows through them match. `compare_renderer_frames.py` still prints FAIL, because its tolerance allows no stray pixel |
+| WebGL 2 | Emscripten build with the tanks preloaded (`-DWF_WEB_EXTRA_LEVELS`), headless Chrome with SwiftShader, canvas captured after 90 browser frames | Translucent shells and bells render as on Linux; `gl.getError()` is 0 and the console has no WebGL errors. Not compared pixel for pixel: the browser canvas is 16:9 and its frame count is not locked to the engine's |
+
+Not covered: iOS; a pixel-matched WebGL capture; the condo glass and shade on Metal or WebGL.
 
 ### Limits and follow-up
 

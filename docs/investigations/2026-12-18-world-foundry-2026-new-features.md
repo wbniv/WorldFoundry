@@ -34,7 +34,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | 2026‑05‑18 | [The engine can draw into another program's window](../plans/2026-05-18-engine-external-gl-context.md) and [be run one frame at a time](../plans/2026-05-18-engine-frame-step-api.md), so the editor can show the live game inside itself | ✅ |
 | 2026‑05‑19 | [Change a level while it runs](../plans/2026-05-19-engine-mutation-api.md): add, change and remove objects without restarting | ✅ |
 | 2026‑10‑16 | [Edit any object's settings while the game runs](../plans/2026-10-16-runtime-object-editing.md), from the description every object type already has; the [general object editor](../plans/2026-10-06-runtime-oas-oad-object-editor.md) | ✅ |
-| 2026‑10‑02 | [Translucency](../plans/2026-10-02-condo-translucency.md): material opacity and a compositor | 🟡 Apple and WebGL not validated |
+| 2026‑10‑02 | [Translucency](../plans/2026-10-02-condo-translucency.md): material opacity and a compositor | ✅ Linux, Android, macOS Metal and WebGL checked; iOS not run |
 | 2026‑06‑03 | [Per-actor scale through the export pipeline](../plans/2026-06-03-smb-export-scale-pipeline-and-mesh-collapse.md), shared unit meshes and a [game-wide mesh directory](../plans/2026-06-03-smb-shared-mesh-dir.md) | ✅ |
 | 2026‑04‑15 | [Dead-code removal](../plans/2026-04-15-dead-code-removal.md): 64K to 36K lines in `wfsource/source` | ✅ |
 | 2026‑10‑03 | [Frame rate through a system mailbox](../plans/2026-10-03-engine-framerate-system-mailbox.md) and an [FPS counter](../plans/2026-10-03-demo-fps-overlay-chromecast.md) in every demo | ✅ |

@@ -1263,6 +1263,11 @@ elseif(EMSCRIPTEN)
         smb_w1_1-standalone     smb_w1_2-standalone        smb_w1_3-standalone
         smb_w1_4-standalone     marble-madness-standalone  pilot_demo-standalone
     )
+    # Extra levels for a test build only, never the published bundle: for example
+    # -DWF_WEB_EXTRA_LEVELS="aquarium_blue_shrimp-standalone;aquarium_jellyfish-standalone"
+    # for the WebGL translucency check (docs/plans/2026-10-02-condo-translucency.md).
+    set(WF_WEB_EXTRA_LEVELS "" CACHE STRING "Extra -standalone levels to preload into a test web build")
+    list(APPEND WF_WEB_LEVELS ${WF_WEB_EXTRA_LEVELS})
     foreach(_lvl ${WF_WEB_LEVELS})
         target_link_options(wf_game PRIVATE
             "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/wflevels/${_lvl}.iff@/${_lvl}.iff")
