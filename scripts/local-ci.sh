@@ -285,13 +285,18 @@ elif [ ! -f "$wt/scripts/levels-build.py" ]; then
 else
     # A function with explicit returns: errexit does not apply inside a list followed by ||.
     levels_build_step() {
-        local docs_inputs
-        docs_inputs="$(cd "$wt" && python3 scripts/level_producers.py docs-inputs)" || return
-        if [ -n "$docs_inputs" ]; then
+        # The dependency audits behind docs-inputs read the work tree, and what they read can sit
+        # in the docs/ files the list adds, so add until a pass adds nothing new (at most 3 passes).
+        local docs_inputs pass previous=""
+        for pass in 1 2 3; do
+            docs_inputs="$(cd "$wt" && python3 scripts/level_producers.py docs-inputs)" || return
+            [ -n "$docs_inputs" ] && [ "$docs_inputs" != "$previous" ] || break
             mapfile -t docs_inputs_list <<<"$docs_inputs"
             git -C "$wt" sparse-checkout add "${docs_inputs_list[@]/#//}" || return
-            log "added ${#docs_inputs_list[@]} docs/ files level builds read to the sparse checkout"
-        fi
+            log "pass $pass: ${#docs_inputs_list[@]} docs/ files level builds read are in the sparse checkout"
+            previous="$docs_inputs"
+        done
+        [ "$docs_inputs" = "$previous" ] || { log "docs-inputs still growing after 3 passes"; return 1; }
         # Seed the container's crate cache from the runner's, so the clone does not download every crate.
         if [ -d "$root/build-docker/cargo-home" ]; then
             mkdir -p "$wt/build-docker" && cp -a "$root/build-docker/cargo-home" "$wt/build-docker/cargo-home" || return

@@ -414,15 +414,37 @@ def docs_inputs(root: Path, rev: str = "HEAD") -> list[str]:
     - every file there that the scripts, the level generators, the exporter, the village HOWTO
       modules or those Python files name by path with its extension (the About cards' concept art,
       layout data, reference pictures).
-    A superset is harmless. tests/test_level_producers.py checks it against the dependency audits."""
+    - every file there that the rosters' dependency audits report (scripts/tank_dependencies.py for
+      each tank, scripts/clock_dependencies.py for each clock): the audits know the paths a
+      generator builds at run time, such as the tanks' About art (`ART + "blue-shrimp.png"` in
+      scripts/aquarium_about.py), which local CI's first run missed.
+    A superset is harmless. The audits read the work tree, so in a sparse clone call this again
+    after adding what it printed, until it adds nothing (scripts/local-ci.sh does).
+    tests/test_level_producers.py checks the result against the audits and the plan modules."""
     files = set(git("ls-tree", "-r", "--name-only", rev, "--", *EXCLUDED_DOCS, cwd=root).split("\n")) - {""}
+    audited = set(audited_reads(root))
     python = {f for f in files if f.endswith(".py")}
     named = subprocess.run(["git", "grep", "-ohE", DOCS_PATTERN, rev, "--", "scripts/*.py", "scripts/*.sh",
                             "wflevels/*.py", "wflevels/*.sh", "wftools/wf_blender/*.py", "docs/*.py"],
                            cwd=root, capture_output=True, text=True)
     if named.returncode not in (0, 1):
         raise RuntimeError(f"git grep failed: {named.stderr.strip()}")
-    return sorted(python | ({p.split(":", 1)[-1] for p in named.stdout.split()} & files))
+    return sorted(python | (({p.split(":", 1)[-1] for p in named.stdout.split()} | audited) & files))
+
+
+def audited_reads(root: Path) -> list[str]:
+    """Every path the dependency audits of the Aquarium tanks and the clocks report as an input."""
+    out: set[str] = set()
+    for script, manifest in (("scripts/tank_dependencies.py", "wflevels/aquarium-menu.manifest"),
+                             ("scripts/clock_dependencies.py", "wflevels/clocks-menu.manifest")):
+        if not (root / script).is_file():
+            continue
+        for level in manifest_ids(root, manifest):
+            r = subprocess.run([sys.executable, script, level], cwd=root, capture_output=True, text=True)
+            if r.returncode:
+                raise RuntimeError(f"{script} {level} failed: {r.stderr.strip()[-300:]}")
+            out.update(line.strip() for line in r.stdout.splitlines() if line.strip())
+    return sorted(out)
 
 
 def main() -> int:

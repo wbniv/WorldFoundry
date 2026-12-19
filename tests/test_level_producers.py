@@ -130,3 +130,31 @@ def test_a_link_to_a_piece_the_producer_writes_is_not_an_input():
     prod = next(p for p in plan if p["name"] == "blender:mm_practice_blender")
     assert (ROOT / "wflevels/mm_practice_blender/player.iff").is_symlink()
     assert "wflevels/mm_practice_blender/player.iff" not in {str(p) for p in build.node_inputs(ROOT, prod)}
+
+
+EXCLUDED = lp.EXCLUDED_DOCS
+
+
+def test_docs_inputs_cover_what_the_audits_and_the_about_cards_read():
+    # Local CI's sparse clone leaves out EXCLUDED; a level build that reads a file there fails in CI
+    # and nowhere else (2026-12-20: the tanks' About art, built from ART + name at run time).
+    listed = set(lp.docs_inputs(ROOT))
+    audited = {p for p in lp.audited_reads(ROOT) if p.startswith(EXCLUDED)}
+    assert audited and audited <= listed, sorted(audited - listed)
+    for script in ("aquarium_about", "clock_about"):
+        cards = load(script, f"{script}.py").CARDS
+        art = {path for *_, path in cards.values() if path.startswith(EXCLUDED)}
+        assert art <= listed, (script, sorted(art - listed))
+
+
+def test_docs_inputs_cover_every_plan_module_a_level_imports():
+    # wflevels/mexican_cuckoo_village/layout.py and the Midnight Painters import layout_data from
+    # their plan's folder after a sys.path insert (2026-12-20: ModuleNotFoundError in local CI).
+    listed = set(lp.docs_inputs(ROOT))
+    for layout in ("mexican_cuckoo_village", "midnight_painters"):
+        text = (ROOT / "wflevels" / layout / "layout.py").read_text()
+        folders = {m for m in __import__("re").findall(r"docs/plans/[A-Za-z0-9_.-]+", text) if (ROOT / m).is_dir()}
+        assert folders, layout
+        for folder in folders:
+            modules = {str(p.relative_to(ROOT)) for p in (ROOT / folder).glob("*.py")}
+            assert modules and modules <= listed, (layout, sorted(modules - listed))
