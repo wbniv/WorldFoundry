@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/a0f498101) | Plan index: add the Night halo plan; drop the three triage lines the hook captured |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/375051376) | Plan index: add the missing row for the device performance tier plan |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/32787a91d) | Plan index: the season calendar adoption |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b32fce747) | Plan: stop tracking built levels and mesh pieces (for Will's review) |
@@ -145,6 +146,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+a0f498101	author	Will Norris
+a0f498101	added	1
+a0f498101	deleted	0
+a0f498101	files	1
+a0f498101	body	Its "Out of scope" items are Will's decisions (one colour for all, nothing drawn in a\nscreensaver) and the capture-only hold, which already has its own parked item.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 375051376	author	Will Norris
 375051376	added	2
 375051376	deleted	0
