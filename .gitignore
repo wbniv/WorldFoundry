@@ -133,3 +133,18 @@ build-uitests/
 
 # Mip texture pages the level cook writes beside Perm.tga; every level build makes them again.
 wflevels/*/Perm.miptex*.tga
+
+# .blend files a level build writes. Blender stores uninitialised memory and heap addresses in them, so no two builds
+# match and a rebuild always shows as a change (levels census 2026-12-19, docs/plans/2026-12-18-stop-tracking-built-levels.md).
+# Source .blend files that people edit by hand stay tracked.
+/wflevels/bamboo_tipper_pond/bamboo_tipper_pond.blend
+/wflevels/corolla_gauge/corolla_gauge.blend
+/wflevels/hour_tree/hour_tree.blend
+/wflevels/lava_lamp/lava_lamp.blend
+/wflevels/lighthouse/lighthouse.blend
+/wflevels/metronome_forest/metronome_forest.blend
+/wflevels/mirror_haze/mirror_haze.blend
+/wflevels/moon_lantern/moon_lantern.blend
+/wflevels/triple_axis_tourbillon/triple_axis_tourbillon.blend
+/wflevels/advent_24_buildings/advent_24_buildings.blend
+/wflevels/advent_24_buildings_screensaver/advent_24_buildings_screensaver.blend

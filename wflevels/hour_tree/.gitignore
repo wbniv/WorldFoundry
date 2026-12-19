@@ -2,7 +2,6 @@
 !.gitignore
 !*.py
 !*.sh
-!hour_tree.blend
 !hour_tree_art.blend
 !bark-source.png
 !landscape-source.png

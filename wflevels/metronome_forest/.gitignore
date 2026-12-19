@@ -8,3 +8,5 @@
 !settings-capabilities.json
 !*.blend
 !*-source.png
+# the level build writes it and Blender never writes it the same way twice (levels census 2026-12-19)
+metronome_forest.blend
