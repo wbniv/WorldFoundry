@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>The Midnight Painters · Open village lane</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3e8;color:#182941;font:15px/1.4 system-ui,sans-serif}
+main{max-width:1520px;margin:auto;padding:10px 3vw 26px}
+header,.line,.tools,.legend,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #b5b9ac;padding-bottom:14px;margin-bottom:14px}
+h1{font:normal clamp(28px,3.2vw,48px)/1.06 Georgia,serif;margin:0 auto 0 0}
+.kicker, h2{font:bold 12px/1.35 system-ui;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.kicker{color:#85621c}h2{margin-right:auto}
+button,input{font:inherit;cursor:pointer;accent-color:#243e70}
+button{background:transparent;border:1px solid #a8b0aa;border-radius:4px;padding:5px 9px;color:inherit;font-size:14px}
+button:hover{background:#e3dfce}
+button[aria-pressed=true]{background:#233d68;color:white;border-color:#233d68}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:2.2vw}
+.line{min-height:35px;margin-bottom:8px}
+canvas{display:block;width:100%;height:auto}
+#map{border:1px solid #858f7a}
+#scene{background:#657da2}
+.legend,footer{font-size:13px;gap:14px;color:#485464}
+.legend{margin-top:9px}
+.legend i{display:inline-block;width:11px;height:11px;background:var(--c);margin-right:5px}
+.tools{margin:6px 0;gap:7px}
+.tools label{margin-left:auto;font-size:14px}
+#caption{margin:4px 0;min-height:40px;font-size:15px}
+#distance{font:14px system-ui}
+#layers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+#layers button{padding:8px 6px;border-radius:3px;text-align:left}
+#layers b,#layers span{display:block;padding-left:5px}
+#layers b:before{content:'○ ';color:inherit}
+#layers [aria-pressed=true] b:before{content:'● ';color:#ebca4b}
+#layers span{font-size:13px;margin-top:4px}
+.control{display:grid;grid-template-columns:116px 1fr 73px;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+input[type=range]{width:100%;margin:0}output{text-align:right;font-variant-numeric:tabular-nums}
+.divider{border-top:1px solid #b5b9ac;padding-top:6px;margin-top:6px}
+footer{border-top:1px solid #b5b9ac;margin-top:12px;padding-top:10px}
+#view.big{position:fixed;inset:0;z-index:2;overflow:auto;background:#f6f3e8;padding:15px 6vw}
+#view.big canvas{max-width:min(100%,131vh);margin:auto}
+#view.big .options{max-width:850px;margin:auto}
+@media(max-width:920px){.grid{display:block}#view{margin-top:20px}#view.big{margin:0}main{padding:14px}header{align-items:start}#layers span{font-size:12px}.tools label{margin-left:0}}
+#painting{display:block;width:100%;max-height:52vh;object-fit:contain;background:#182941;margin-top:8px}
+#source summary{color:#224775;cursor:pointer;font-size:14px}
+#source p{margin:6px 0}
+#layers span{font-size:12px}
+#readout,small{font-size:13px;color:#45536a}
+@media(max-width:650px){#layers{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header><h1>The Midnight Painters</h1><span class="kicker">Auvers &nbsp; / &nbsp; Café and farmsteads</span><button id="reset">Reset</button></header>
+<div class="grid">
+<section>
+<div class="line"><button id="country">Countryside</button><button id="town">Village</button><span id="distance"></span><label><input id="route" type="checkbox" checked> Journey</label><label><input id="numbers" type="checkbox"> Sites</label></div>
+<canvas id="map" width="1536" height="1600" aria-label="Overhead plan, rising fields to the north and the show camera at the south"></canvas>
+<div class="legend"><span><i style="--c:#344768"></i>Cottages</span><span><i style="--c:#ebca4b"></i>Wheat stacks</span><span><i style="--c:#fdf3ce"></i>Lanes</span><span><i style="--c:#a35332"></i>Farms</span><span><i style="--c:#173f3b"></i>Cypresses</span><span>◆ Painters</span><span>– – Journey</span></div>
+</section>
+<section id="view">
+<div class="line"><h2>Camera study</h2><span id="lens">60° vertical · 16∶9</span><button id="expand">Enlarge ↗</button></div>
+<canvas id="scene" width="1440" height="810" aria-label="Perspective rendering of the current layout"></canvas>
+<div class="options">
+<div class="tools" id="cameras"><label><input id="wire" type="checkbox"> Wireframe</label></div>
+<div id="caption"></div>
+<details id="source"><summary>Compare with <em id="work"></em></summary><img id="painting" alt=""><p id="comparison"></p></details>
+<div class="control"><label for="slide">Move sideways</label><input id="slide" type="range" min="-4" max="4" value="0" step=".05"><output id="pos"></output></div>
+<div class="divider"><div class="line"><h2>Haystack layers</h2><span id="total"></span></div>
+<div id="layers"></div>
+<div id="readout" aria-live="polite"></div></div>
+<div class="divider line"><h2>Level settings</h2><button id="defaults">Use defaults</button></div>
+<div class="control"><label for="cypresses">Cypresses</label><input type="range" id="cypresses" min="0"><output id="trees"></output></div>
+<div class="control"><label for="houses">Houses</label><input type="range" id="houses" min="0"><output id="count"></output></div><small id="summary"></small>
+</div></section>
+</div>
+<footer>Front at bottom · All sites shown initially · Distances in metres · Shaded layout study</footer>
+</main>
+<script>
+'use strict'
+const paintings=@@paintings@@;
+const L=@@layout.json@@;
+@@plan.js@@
+@@scene.js@@
+@@controls.js@@
+</script></html>

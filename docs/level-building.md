@@ -332,6 +332,8 @@ build scripts should use the same two-line preamble.
 
 ### Adding a level to the main cd.iff
 
+Check that the generated `.lvl` byte length modulo 2048 is at most 2040 so the [sector read includes the settings table](level-design-troubleshooting.md#lvl-sector).
+
 The main bundle, `wfsource/source/game/cd.iff`, is packed from one list:
 [`wflevels/main-cd.manifest`](../wflevels/main-cd.manifest). A level's position in that file is its
 TOC index, and `task build-cd-iff` (`scripts/build-main-cd.py`), `wflevels/baseline/verify.py` and

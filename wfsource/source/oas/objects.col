@@ -88,6 +88,7 @@ int collisionTable[] =
         	0,	// TigerBarbsSettings
         	0,	// MinuteMachineSettings
         	0,	// BaselineSettings
+        	0,	// MidnightPaintersSettings
 	
 };
 

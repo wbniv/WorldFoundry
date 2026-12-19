@@ -144,6 +144,8 @@
 #include "minutemachinesettings.hp"
         	
 #include "baselinesettings.hp"
+        	
+#include "midnightpainterssettings.hp"
 
 
 

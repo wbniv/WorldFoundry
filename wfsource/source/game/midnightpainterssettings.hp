@@ -1,0 +1,15 @@
+#ifndef _MidnightPaintersSettings_HP
+#define _MidnightPaintersSettings_HP
+#include "actor.hp"
+class MidnightPaintersSettings : public Actor {
+public:
+    MidnightPaintersSettings(const SObjectStartupData* startupData);
+    virtual ~MidnightPaintersSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadMidnightPaintersSettings(const SObjectStartupData* startupData);
+#endif

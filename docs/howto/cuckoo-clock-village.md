@@ -295,6 +295,8 @@ A new village joins the end of the roster, so it sits at the end of the biggest 
 
 ### Pitfalls the engine does not explain
 
+Check the [last sector of the level](../level-design-troubleshooting.md#lvl-sector) if an unrelated script change breaks settings at load time.
+
 - **Keep every actor inside its room, even when hidden.** A director that parks an actor outside the room's bounds makes the engine abort with no message, only at the clock times when it does so. Clamp parked positions, and make the reference model's self-test assert every position lies in the room. Full entry in the [troubleshooting FAQ](../level-design-troubleshooting.md#parked-actor-outside-room); [Cloudgate Gompa's](../../wflevels/monastery_village/timeline.py) and [Yule Lads' Cove's](../../wflevels/iceland_cuckoo_village/timeline.py) self-tests do it.
 - **Repeating patterns, not unbounded counters.** Anything that cycles (vultures, smoke, a waterfall's streaks) should use a period that divides 3600 s and `t` (seconds since the hour), not seconds since midnight: a 32-bit float second of the day is only good to 8 ms, which is centimetres of a circling bird. A sawtooth that wraps by exactly one pattern period is not a jump; compare it modulo the period in the VM test.
 - **Frame budget on cast1 (Lantern Bridge's pass).** Draw only the sky layers each moment needs (night alone, day alone, all three only while crossfading), make solid models single-sided, and keep models built from loose flat faces (wings, wheels, leaves) on a double-sided material.

@@ -1,0 +1,126 @@
+"""Exercise the shipped director in the engine's zForth interpreter, including clock jumps."""
+
+import json
+import sys
+from unittest.mock import patch
+from pathlib import Path
+
+import pytest
+import level_modules
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "wflevels/midnight_painters"
+
+
+def test_midnight_painters_director(tmp_path):
+    # The existing clock VM harness imports several levels by unqualified name.
+    with (
+        patch.dict(sys.modules),
+        patch.object(sys, "path", list(sys.path)),
+        pytest.MonkeyPatch.context() as monkeypatch,
+    ):
+        check_director(tmp_path, monkeypatch)
+
+
+def check_director(tmp_path, monkeypatch):
+    import verify_cuckoo_village_forth as village_vm
+
+    monkeypatch.delitem(sys.modules, "layout_data", raising=False)
+    layout, tl, _, director = level_modules.load(
+        "midnight_painters", "layout", "timeline", "forth", "director"
+    )
+    ix = json.loads((HERE / "actor-map.json").read_text())["indices"]
+    owner = json.loads(
+        (
+            ROOT
+            / "android/screensaver/src/clocks/assets/midnight-painters-settings.json"
+        ).read_text()
+    )["objects"][0]
+    fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
+    vm = village_vm.mm
+
+    class Painters:
+        @staticmethod
+        def default_indices():
+            return ix
+
+        @staticmethod
+        def definitions(indices):
+            return director.script(indices, fields).rsplit("mc-tick", 1)[0]
+
+    monkeypatch.setattr(vm, "forth", Painters)
+    monkeypatch.setattr(
+        vm, "HOST", village_vm.HOST.replace('eval("cv-tick")', 'eval("mc-tick")')
+    )
+    monkeypatch.setattr(vm, "CONSTANTS", village_vm.CONSTANTS)
+    ids, _ = vm.build(tmp_path)
+    with (tmp_path / "bootstrap.fth").open("a") as f:
+        f.write("\n: property@ 178 sys ;\n")
+    host = vm.Host(tmp_path, ids)
+    try:
+
+        def sample(hour, minute, second):
+            err, before, after, writes = host.frame(hour * 3600 + minute * 60 + second)
+            assert (err, before, after) == (0, 0, 0)
+            return {
+                (name, axis): writes[index, ids[axis]]
+                for name, index in ix.items()
+                for axis in ("X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B")
+                if (index, ids[axis]) in writes
+            }
+
+        def cell(index):
+            host.proc.stdin.write(f"R {index}\n")
+            host.proc.stdin.flush()
+            return float(host.proc.stdout.readline().split()[-1])
+
+        def set_field(key, value):
+            host.proc.stdin.write(f"P {owner['owner']} {fields[key]} {value}\n")
+
+        for hour, minute, second in [
+            (9, 59, 59),
+            (10, 0, 10),
+            (10, 30, 4),
+            (23, 59, 59),
+            (0, 0, 17),
+            (1, 0, 3),
+            (10, 8, 0),
+        ]:
+            p = sample(hour, minute, second)
+            expected = tl.camera(minute, second, False)
+            assert [p["Camera", a + "_POS"] for a in "XYZ"] == pytest.approx(
+                expected[:3], abs=0.01
+            )
+            assert p["HandMinute", "ROTATION_B"] == pytest.approx(
+                (minute + second / 60) / 60
+            )
+            assert p["HandHour", "ROTATION_B"] == pytest.approx(
+                (hour % 12 + minute / 60 + second / 3600) / 12
+            )
+            assert cell(540) == int(
+                minute == 0 and 1 <= second < 1 + 1.4 * (hour % 12 or 12)
+            )
+        for minute in (15, 30, 45, 0):
+            p = sample(10, minute, 4 if minute else 10)
+            for i in range(4):
+                assert (p[f"Panel{i}", "Z_POS"] > 1) == (minute in (0, (i + 1) * 15))
+                assert p[f"Panel{i}", "X_POS"] == p[f"Painter{i}", "X_POS"]
+        for key, start, maximum in [
+            ("Houses", layout.HOUSES, 24),
+            ("Cypresses", layout.TREES, 96),
+            ("Haystacks", layout.WHEAT, 2),
+        ]:
+            for value in (maximum, 0, maximum // 2):
+                set_field(key, value)
+                sample(10, 8, 0)
+                assert [cell(start + k) for k in range(maximum)] == [
+                    int(k < value) for k in range(maximum)
+                ]
+        set_field("Camera motion", 1)
+        set_field("Time of day", 4)
+        p = sample(10, 8, 0)
+        assert p["Camera", "Y_POS"] == layout.FRONT[1]
+        assert cell(layout.SKY[0]) == 1
+        assert p["HandMinute", "ROTATION_B"] == pytest.approx(8 / 60)
+    finally:
+        host.close()

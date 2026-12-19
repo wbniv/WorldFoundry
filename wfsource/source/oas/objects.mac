@@ -94,6 +94,7 @@ OBJECTSHEADER
         OBJECTENTRY(TigerBarbsSettings,0)
         OBJECTENTRY(MinuteMachineSettings,0)
         OBJECTENTRY(BaselineSettings,0)
+        OBJECTENTRY(MidnightPaintersSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

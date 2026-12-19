@@ -1,0 +1,14 @@
+Codex image generation, 19 December 2026
+Visual sources from ../van-gogh-reference/art/ in order of use
+809.jpg (F809)
+799.jpg (F799)
+612.jpg (F612)
+563.jpg (F563)
+
+Recompose these four Vincent van Gogh paintings into a single new original landscape, a wide full-bleed 16:9 oil painting for a village clock screensaver. Paint as Van Gogh at Auvers in July 1890, with the glowing blue night of Saint-Rémy. Keep the FIRST reference's extraordinarily free, almost abstract handling of paint THROUGHOUT. A real painting reaching to all four edges. Every object formed out of conspicuous thick marks and exposed ground. No 3D render, no miniature diorama, no illustration outlines around perfect objects, no realism, no cute characters, no text, no border.
+
+A wide eye-level view from the edge of a wheat field at blue dusk. Dramatic foreground (lower third and sweeping up the left): as in image 1, great wildly irregular yellow heaps of wheat, almost breaking apart into coils and writhing waves of sulphur yellow, ochre, green, black and violet. Their ragged silhouettes melt into the field. No literal straw or tied bundles or neat cones. One huge cropped wave of hay at left, a low group of two further back at right with a vivid blue-violet mass of shadow as in image 4. Small distant stacks and horizontal fields beyond. Strong depth through overlap and thinning bands of colour for a travelling camera. Between the stacks a strip of pale winding road leads straight to the evening performance.
+
+Across the middle, a whole low village of northern France following image 2, uneven blue slate roofs and pale chalk cottages with dark crooked windows and dashes of yellow light, running horizontally into green fields and a low ridge. No Italian hilltown, no red tile roofs. Just right of centre the largest pale gabled village clock house faces us. Its ONE bold round luminous pale butter-yellow clock face fills the upper gable, diameter about one eighth of the height of the whole picture, two strong dark hands indicating 10:08 and simple strokes for hour marks. A little ochre owl silhouetted in its dark open hatch just above the dial. Directly below on a clear stretch of lane four small walking painters in single file, little gestural silhouettes with hats, each carrying a small square of blue canvas with a flash of yellow, painted in just a few dabs like figures in a Van Gogh landscape. Keep them visible in the gap between the stacks. No large close-up people.
+
+Above them, a broad ultramarine sky with long rolling broken strokes of cobalt, turquoise and pale blue, stars with yellow halos and a crescent moon, in the language of image 3. A bent dark tree at the far right. The same force that curls the sky courses through the straw and the road. Aim for a compelling asymmetric composition with the incandescent yellow stacks and the luminous dial playing against one another.
