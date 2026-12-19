@@ -283,19 +283,23 @@ elif [ ! -f "$wt/scripts/levels-build.py" ]; then
     echo "not run: ${sha:0:12} has no scripts/levels-build.py (its levels are committed)" >"$out/levels-build.log"
     record levels-build "SKIP (levels committed)" 0
 else
-    s=$SECONDS rc=0
-    {
-        mapfile -t docs_inputs < <(cd "$wt" && python3 scripts/level_producers.py docs-inputs)
-        if [ ${#docs_inputs[@]} -gt 0 ]; then
-            git -C "$wt" sparse-checkout add "${docs_inputs[@]/#//}"
-            log "added ${#docs_inputs[@]} docs/ files level builds read to the sparse checkout"
+    # A function with explicit returns: errexit does not apply inside a list followed by ||.
+    levels_build_step() {
+        local docs_inputs
+        docs_inputs="$(cd "$wt" && python3 scripts/level_producers.py docs-inputs)" || return
+        if [ -n "$docs_inputs" ]; then
+            mapfile -t docs_inputs_list <<<"$docs_inputs"
+            git -C "$wt" sparse-checkout add "${docs_inputs_list[@]/#//}" || return
+            log "added ${#docs_inputs_list[@]} docs/ files level builds read to the sparse checkout"
         fi
         # Seed the container's crate cache from the runner's, so the clone does not download every crate.
         if [ -d "$root/build-docker/cargo-home" ]; then
-            mkdir -p "$wt/build-docker" && cp -a "$root/build-docker/cargo-home" "$wt/build-docker/cargo-home"
+            mkdir -p "$wt/build-docker" && cp -a "$root/build-docker/cargo-home" "$wt/build-docker/cargo-home" || return
         fi
         (cd "$wt" && WF_CONTAINER_MEMORY="${WF_CI_LEVELS_MEMORY:-12g}" python3 scripts/levels-build.py)
-    } >"$out/levels-build.log" 2>&1 || rc=$?
+    }
+    s=$SECONDS rc=0
+    levels_build_step >"$out/levels-build.log" 2>&1 || rc=$?
     if [ "$rc" -eq 0 ]; then record levels-build PASS $((SECONDS - s))
     else record levels-build FAIL $((SECONDS - s)); fi
 fi
