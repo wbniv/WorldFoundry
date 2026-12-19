@@ -114,3 +114,9 @@ def test_snowgoons_producers_run_before_the_rosters_that_read_their_folder():
     order = [p["name"] for p in plan]
     for first in lp.SETTLE_FIRST:
         assert order.index(first) < order.index("aquarium") and order.index(first) < order.index("clocks")
+
+
+def test_midnight_painters_is_built_with_the_rotation_timer():
+    plan, _ = lp.build_plan(ROOT)
+    prod = next(p for p in plan if p["name"] == "wflevels/midnight_painters/build.sh")
+    assert prod["env"] == {"WF_ROTATION_TIMER": "1"}

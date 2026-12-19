@@ -190,6 +190,14 @@ STANDALONE_ONLY = {"style_flat_anime", "style_flat_realistic", "style_geom_anime
                    "yak_gait_study"}
 
 
+# Environment a level's build.sh is run with, beyond its own defaults. The Midnight Painters is a
+# standalone 3D clock outside the clocks manifest; its committed level carries the screensaver
+# rotation timer (WF_ROTATION_TIMER=1, as scripts/clocks-levels.sh runs every clock). Built without
+# it, its LVL chunk came out 148 bytes short, the size of the wf-rotation-tick word (2026-12-19),
+# and with it both level files match the commit byte for byte.
+BUILD_SH_ENV = {"midnight_painters": {"WF_ROTATION_TIMER": "1"}}
+
+
 def level_outputs(level: str) -> list[str]:
     s = f"wflevels/{level}-standalone.iff"
     return [s] if level in STANDALONE_ONLY else [f"wflevels/{level}.iff", s]
@@ -245,7 +253,7 @@ def producers(root: Path, per_level_rosters: bool = True) -> list[dict]:
         if name in covered:
             continue
         rel = f"wflevels/{name}/build.sh"
-        add(rel, [name], ["bash", rel], task=task_for(tasks, rel))
+        add(rel, [name], ["bash", rel], task=task_for(tasks, rel), env=BUILD_SH_ENV.get(name))
         covered.add(name)
     for build in sorted(root.glob("wflevels/*/build.py")):
         name = build.parent.name
