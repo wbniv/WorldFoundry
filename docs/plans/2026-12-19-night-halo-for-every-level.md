@@ -1,6 +1,6 @@
 # The Night halo for every level, and no loading screen in a screensaver
 
-**Status (2026‑12‑19): built, tested, and run on cast1 for the app and the preview paths; the halo's look and the real system screensaver (`DreamService`) are not seen on a device.** Will, 2026‑12‑19: "yes, but don't show the progress indicator when it's loading a screensaver; screen should stay how it was until the frame that screensaver is ready to show the world." Code in commits `50a359937` and the preview-activity change after it. The TODO item stays `[verify T3]` for the two open points.
+**Status (2026‑12‑19): built, tested, and seen on cast1: the Night halo on two levels, the loading screen held 2 s in the app, none in the preview. The real system screensaver (`DreamService`) started on the device but its loading path is not logged.** Will, 2026‑12‑19: "yes, but don't show the progress indicator when it's loading a screensaver; screen should stay how it was until the frame that screensaver is ready to show the world." Code in `50a359937` and the preview-activity change after it. The TODO item stays `[verify T3]` for the Dream's log, the Aquarium APK and the Pixel.
 
 ## Context
 
@@ -115,7 +115,15 @@ Install J‑719c5071155f put `clocks-halo.apk` on cast1 (the coordinator's recor
 12-19 14:10:39.151 WFLoading: completed indicator drawn; draws=6 draw-fps=20.066889
 ```
 
-**PASS for the loading screen being drawn in the app, for one level. NOT SEEN: the halo itself.** The log does not name the style, and no picture exists: a `check` job's captures start about 8 s after the launch (14:10:46 against a load at 14:10:38), a `record` job's first frame already shows the running level, and the loading screen is gone 2 s after its first draw. Photographing it needs the parked capture-only hold (`TODO.md`). The style choice is checked by the Java and Python tests (steps 1 and 2) and shown in the mock-up above. Not run: three levels, an Aquarium tank.
+That run could not show the picture: a `check` job's captures start about 8 s after the launch, and a `record` job's first frame is already the running level. **The halo is on the device, seen by starting the level from the menu inside a `record` job** (an `input_script` presses OK at 2 s into the run, so the video contains the whole load). Jobs J‑9c1807bf1842 (Minute Machine) and J‑97b7ff2f734b (Tide Harbour, one Down then OK), the same APK, cast1:
+
+[![Minute Machine's loading screen on cast1: the Night halo at "Ready"](2026-12-19-night-halo-for-every-level/device-halo-minute-machine.png)](2026-12-19-night-halo-for-every-level/device-halo-minute-machine-sequence.png)
+
+[![Tide Harbour's loading screen on cast1: the halo part-filled](2026-12-19-night-halo-for-every-level/device-halo-tide-harbour-filling.png)](2026-12-19-night-halo-for-every-level/device-halo-tide-harbour-sequence.png)
+
+Each picture links to the sequence of video frames around it (the menu, the loading screen, the running level). In both, the lit crack fills left to right with the halo at its head ("Starting scene…", "Drawing first frame…", "Ready"), the finished screen stays up for about 1.9 s (the 2 s title hold), and then the level appears. Tide Harbour's load took about 1 s (`loading: start` 15:19:10.398, completed indicator 15:19:11.315), so its part-filled halo shows on the device too.
+
+**PASS for two levels** (Minute Machine, Tide Harbour) in the app. Not run: a third level, an Aquarium tank, the Aquarium APK.
 
 5. **A screensaver draws nothing.** Start the Clocks Dream on cast1 and let its Random queue rotate through at least three levels. For each level the logcat shows `loading: start` and `presented`, and **no** `WFLoading: artwork drawn` line. Tell Will before any key-press job.
 
@@ -127,7 +135,9 @@ Run for the preview path only: the same level started through `ScreensaverPrevie
 # lines containing 'WFLoading: artwork drawn': 0
 ```
 
-**PASS for the preview path, one level**: the level is started and presented 0.25 s later and no loading screen is drawn, against the app's run of the same level in step 4. **NOT RUN for the Dream itself** (`ClocksDreamService`, the `DreamService` branch of the check) and not for three levels or a rotation: `screensaver-trigger` and `screensaver-show` keep no logcat, and no job reads one from a running system Dream. Nothing here was a key-press job.
+**PASS for the preview path, one level**: the level is started and presented 0.25 s later and no loading screen is drawn, against the app's run of the same level in step 4.
+
+The real system screensaver: `screensaver-trigger` (J‑a4f488c6a9f8) started it on cast1, and its evidence names the Dream: `observed_component` is `org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService`, and the foreground dump shows `DreamActivity` in process `org.worldfoundry.game.clocks:dream`. The job keeps no logcat, so **the Dream's loading path is not read from a log**: that the loading screen is skipped there rests on `view.getContext() instanceof DreamService` (the service itself is the context its view is built with) and on the preview's identical result. The job's own cleanup could not return to the Home screen at first (`foreground-restore-failure.json`: its `am start` of the launcher exceeded 30 s); a later screenshot shows the Google TV Home, so cast1 was left in a good state. **NOT RUN** for the Dream: a rotation over several levels, and any log of the skip. Nothing here needed a key press except the menu OK in step 4.
 
 6. **The Pixel.** Repeat 4 and 5 (Dream through **Start now**). **NOT RUN**: the Pixel was disconnected when checked (2026‑12‑19), and the tablet likewise.
 
@@ -138,12 +148,12 @@ Run for the preview path only: the same level started through `ScreensaverPrevie
 - [x] **Regression guard.** n/a — this is a feature change, but `shownIn` and the `TankPlayer` call are pinned by the tests above, so the screensaver rule cannot be dropped silently.
 - [x] **Baseline failures.** None seen in the three test sets run.
 - [x] **Generated files fresh.** n/a — no generated files; the mock-up is built by `build_halo_mock.py` and its PNG by headless Chrome.
-- [ ] **Real target.** cast1 for steps 4 and 5 (jobs J‑a62458fcf126, J‑833c743f2c7a); not the Pixel, not the system Dream.
-- [ ] **Before and after evidence.** Logcat excerpts of the app launch (loading screen drawn) and the preview launch (none drawn), saved beside this plan. No device picture of the halo.
-- [x] **Shared state restored.** cast1 had `clocks-3b5e799f2.apk` (sha256 `c9180891…`) with the Clocks Dream selected, idle timeout 600 000 ms, stay-on 0. No setting was changed. The restore install, J‑6974a6b0ea72, reports the installed APK as `c91808912700169a…64ab28.apk`, the same hash, and `screensaver-list` after it reads the same selection, idle timeout and stay-on as before.
+- [x] **Real target.** cast1 (Chromecast HD): the app (jobs J‑9c1807bf1842, J‑97b7ff2f734b), the preview (J‑833c743f2c7a) and the system Dream starting (J‑a4f488c6a9f8). Not the Pixel; the Dream's loading path is not logged.
+- [x] **Before and after evidence.** Device stills and frame sequences of the halo on two levels, and logcat excerpts of the app launch (drawn) and the preview launch (none drawn), all beside this plan.
+- [x] **Shared state restored.** cast1 had `clocks-3b5e799f2.apk` (sha256 `c9180891…`) with the Clocks Dream selected, idle timeout 600 000 ms, stay-on 0. No setting was changed. The new build went on twice (J‑719c5071155f, J‑13016ea015c1) and the old one came back twice: J‑6974a6b0ea72 and J‑2edad46f1824, whose installation record reads `c91808912700169a…64ab28.apk`, the same hash. `screensaver-list` after the first restore read the same selection, idle timeout and stay-on; after the system Dream was triggered, cast1 showed the Google TV Home in a screenshot and the selection was unchanged.
 - [x] **Docs.** [Loading screen and load time](../howto/cuckoo-clock-village/loading-and-load-time.md), the [pack HOWTO](../howto/combine-levels-chooser-and-screensaver-launch.md) and `loading_art.py`'s header say the Night halo is the default and a screensaver shows none.
 - [x] **TODO.** The item is `[verify T3]` and links the HOWTO; it now links this plan.
 - [x] **Commits.** `50a359937`, pushed to `2026-new-level`.
 - [x] **Cleanup.** n/a — no worktrees or scratch left.
 
-**Not verified:** the halo itself on a device (no picture exists; see step 4); that the system Dream (`ClocksDreamService`) draws nothing, which rests on the same one-line check as the preview, and what the display shows between the previous frame and the first frame on each device; a screensaver rotation over several levels; three levels and an Aquarium tank in the app; the Aquarium APK (not built); the Pixel and the tablet (disconnected). The coordinator's `check` and `record` jobs cannot see the loading screen (they start after it), so the picture and the Dream logcat need either the parked capture-only hold (`TODO.md`) or a log line for the style and the context.
+**Not verified:** a log line from the system Dream showing the loading screen skipped (the coordinator keeps no logcat of a triggered Dream; a log line in the skip path would not change that, so the options are a debug-only on-screen marker or a `check`-style job that can host a Dream); a Dream rotation over several levels; a third level and an Aquarium tank in the app; the Aquarium APK (not built); the Pixel and the tablet (disconnected). The part-filled halo was seen on one level (Tide Harbour) and the finished one on two.

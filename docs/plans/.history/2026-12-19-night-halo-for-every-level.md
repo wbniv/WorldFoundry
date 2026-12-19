@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/d61065532) | Night halo plan: cast1 restored to its previous Clocks APK and read back |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/10cc252ad) | Loading screens: the screensaver preview draws none either; device results in the plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/f26219a5a) | Plan: the Night halo for every level, and no loading screen in a screensaver |
 
 <!--history-meta v1
+d61065532	author	Will Norris
+d61065532	added	1
+d61065532	deleted	1
+d61065532	files	1
+d61065532	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 10cc252ad	author	Will Norris
 10cc252ad	added	45
 10cc252ad	deleted	12
