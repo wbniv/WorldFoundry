@@ -1,6 +1,6 @@
 | Date | Change |
 |------|--------|
-| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/94f68129f) | Plan index: the season calendar adoption |
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/32787a91d) | Plan index: the season calendar adoption |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b32fce747) | Plan: stop tracking built levels and mesh pieces (for Will's review) |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/22ca51d7b) | Day-night module: five villages call it, and it is the standard for every village |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/2f9e7bd28) | Plan index: every row in one of the seven categories; pages show their source file |
@@ -144,11 +144,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
-94f68129f	author	Will Norris
-94f68129f	added	1
-94f68129f	deleted	0
-94f68129f	files	1
-94f68129f	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
+32787a91d	author	Will Norris
+32787a91d	added	1
+32787a91d	deleted	0
+32787a91d	files	1
+32787a91d	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 b32fce747	author	Will Norris
 b32fce747	added	1
 b32fce747	deleted	0
