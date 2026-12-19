@@ -17,9 +17,11 @@ run in, come from scripts/level_producers.py (the census's producer map):
      untracked and not ignored) under: the level's folder and any wflevels/<dir>/ or docs/ path
      its scripts name; scripts/, wftools/wf_blender, wfsource/source/oas,
      wftools/wf_oad/tests/fixtures and docker/Dockerfile.blender; the tool binaries. Built files
-     are left out (mesh pieces, .lvl, textile's Room*/Perm pages, .blend, logs; the .lev too, except for task build-level,
-     whose input it is). The node's identity also holds the Blender image's ID. This is coarser
-     than the rosters' audited lists: a change to anything under scripts/ rebuilds every one.
+     are left out (mesh pieces, .lvl, textile's Room*/Perm pages, .blend, logs, and the
+     producer's own <level>.lev, except for task build-level, whose input it is; a link to a piece
+     the producer writes itself). The node's identity also holds the Blender image's ID. This is
+     coarser than the rosters' audited lists: a change to anything under scripts/ rebuilds every
+     one, and a file a script reaches by a path it builds at run time is not seen.
 
 A producer whose inputs, command, environment and outputs are unchanged is skipped
 (`up to date`); a missing output always rebuilds. A producer that writes a level file listed in
@@ -54,8 +56,8 @@ SHARED_INPUTS = ["scripts", "wftools/wf_blender", "wfsource/source/oas", "wftool
 TOOL_INPUTS = ["wftools/iffcomp-rs/target/release/iffcomp", "wftools/levcomp-rs/target/release/levcomp",
                "wftools/textile-rs/target/release/textile", "wftools/wf_py/target/release/libwf_core.so",
                "wftools/wf_attr_edit/target/release/catalog"]
-# Basenames that are build output or noise wherever they appear (a symlinked .iff is kept: it is a
-# tracked link to another level's piece, and its target's bytes are what the build reads).
+# Basenames that are build output or noise wherever they appear (a symlinked .iff is kept when it
+# links to a piece of a folder outside the producer's own: its target's bytes are what the build reads).
 BUILT = re.compile(r"(\.iff|\.lvl|\.blend|\.blend1|\.log|\.log\.htm|\.pyc|\.md)$"
                    r"|(^|/)(Room\d+|Perm)\.(tga|ruv|cyc)$")   # textile-rs's room and perm pages
 ENVIRONMENT = ["WF_LEVELS_BLENDER_IMAGE", "WF_LEVCOMP_ARGS"]
@@ -81,13 +83,16 @@ def referenced_paths(root: Path, prod: dict) -> list[str]:
     found = set(dirs)
     for text in texts:
         found |= {f"wflevels/{d}" for d in re.findall(r"wflevels/([A-Za-z0-9_.-]+)/", text)}
+        found |= {f"wflevels/{d}" for d in re.findall(r"""['"]wflevels['"],\s*['"]([A-Za-z0-9_.-]+)['"]""", text)}
         found |= set(re.findall(r"(docs/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)", text))
     return sorted(p for p in found if (root / p).exists())
 
 
 def node_inputs(root: Path, prod: dict) -> list[Path]:
     """The files a wrapped producer's node fingerprints (see the module docstring)."""
-    paths = SHARED_INPUTS + referenced_paths(root, prod)
+    own = referenced_paths(root, prod)
+    paths = SHARED_INPUTS + own
+    own_dirs = [(root / d).resolve() for d in own if (root / d).is_dir()]
     listed = subprocess.run(["git", "ls-files", "-z", "-co", "--exclude-standard", "--", *paths], cwd=root,
                             check=True, capture_output=True, text=True).stdout.split("\0")
     keep_lev = prod["name"].startswith("build-level:")
@@ -98,10 +103,11 @@ def node_inputs(root: Path, prod: dict) -> list[Path]:
         p = root / rel
         if not os.path.lexists(p):
             continue      # deleted in the work tree
-        if BUILT.search(rel) and not (rel.endswith(".iff") and p.is_symlink()):
-            continue
-        if rel.endswith(".lev") and not keep_lev:
-            continue
+        if BUILT.search(rel) and not (rel.endswith(".iff") and p.is_symlink()
+                                      and not any(p.resolve().is_relative_to(d) for d in own_dirs)):
+            continue      # built, or a link to a piece this producer writes itself
+        if rel.endswith(".lev") and not keep_lev and Path(rel).stem in prod["levels"]:
+            continue      # the .lev this producer generates
         files.add(rel)
     files -= set(prod["outputs"])
     return [Path(f) for f in sorted(files)] + [Path(t) for t in TOOL_INPUTS]
