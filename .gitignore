@@ -148,3 +148,9 @@ wflevels/*/Perm.miptex*.tga
 /wflevels/triple_axis_tourbillon/triple_axis_tourbillon.blend
 /wflevels/advent_24_buildings/advent_24_buildings.blend
 /wflevels/advent_24_buildings_screensaver/advent_24_buildings_screensaver.blend
+
+# Mesh pieces: the .iff files a level's build writes beside it (wflevels/NAME/piece.iff). They are rebuilt, not committed
+# (levels census 2026-12-19, docs/plans/2026-12-18-stop-tracking-built-levels.md, Phase 1). Pieces that were already tracked stay
+# tracked: some folders hold hand-made ones, and tests read a few (ar_body, discus, blob, liquid, cube) until they get them
+# from a build. Add a new piece you want committed with git add -f.
+wflevels/*/*.iff
