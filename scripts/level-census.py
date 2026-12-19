@@ -54,7 +54,6 @@ import json
 import os
 import re
 import shutil
-import signal
 import subprocess
 import sys
 import time
@@ -64,7 +63,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build-docker" / "level-census"
 FIXED_NS = 946_684_800 * 1_000_000_000  # 2000-01-01T00:00:00Z: "not written by this producer"
-IMAGE = "wf-blender:local"
 GLYPH = {"identical": "●", "different": "◆", "failed": "✗", "none": "○"}
 LABEL = {"identical": "rebuilds identical", "different": "rebuilds different",
          "failed": "producer failed", "none": "no producer"}
@@ -109,189 +107,23 @@ def mb(n: int) -> str:
     return f"{n / 1e6:,.1f} MB"
 
 
-# ── Kinds ──────────────────────────────────────────────────────────────────────────────
-def kind_of(path: str) -> str:
-    parts = path.split("/")
-    if parts[0] != "wflevels":
-        return "fixture"
-    if len(parts) == 2:
-        return "standalone" if parts[1].endswith("-standalone.iff") else "level"
-    stem = parts[-1][:-len(".iff")]
-    if len(parts) == 3 and (stem.endswith("-standalone") or stem == parts[1]):
-        return "subfolder"
-    return "piece"
-
-
-def level_of(path: str) -> str | None:
-    """The level name a file belongs to: wflevels/NAME(-standalone).iff, wflevels/NAME/…"""
-    parts = path.split("/")
-    if parts[0] != "wflevels":
-        return None
-    if len(parts) == 2:
-        stem = parts[1][:-len(".iff")]
-        return stem[:-len("-standalone")] if stem.endswith("-standalone") else stem
-    return parts[1]
-
-
-# ── Producers ──────────────────────────────────────────────────────────────────────────
-def in_blender(script: str) -> list[str]:
-    """A bash script run in the Blender image, in the clone (the repo is /src there)."""
-    return ["scripts/in-linux-container.sh", "bash", "-c", "set -euo pipefail\n" + script]
-
-
-BLENDER_ENV = {"WF_CONTAINER_IMAGE": "blender", "WF_CONTAINER_NETWORK": "host",
-               "WF_CONTAINER_ENV": "CARGO_HOME=/build/cargo-home"}
-
-
-def taskfile_index(clone: Path) -> list[tuple[str, str]]:
-    """(task name, its text) for every task of Taskfile.yml and its balcony include."""
-    tasks: list[tuple[str, str]] = []
-    for name, prefix in (("Taskfile.yml", ""), ("Taskfile.balcony.yml", "balcony:")):
-        path = clone / name
-        if not path.is_file():
-            continue
-        current, body = None, []
-        for line in path.read_text().splitlines():
-            m = re.match(r"^  ([A-Za-z0-9:_.-]+):\s*$", line)
-            if m:
-                if current:
-                    tasks.append((prefix + current, "\n".join(body)))
-                current, body = m.group(1), []
-            elif current:
-                body.append(line)
-        if current:
-            tasks.append((prefix + current, "\n".join(body)))
-    return tasks
-
-
-def task_for(tasks, *snippets: str) -> str | None:
-    for name, body in tasks:
-        if any(s in body for s in snippets):
-            return name
-    return None
-
-
-def manifest_ids(clone: Path, manifest: str) -> list[str]:
-    code = ("import sys; sys.path.insert(0, 'scripts'); import level_manifest; "
-            f"print('\\n'.join(level_manifest.read({manifest!r}).ids))")
-    return subprocess.run([sys.executable, "-c", code], cwd=clone, check=True, capture_output=True,
-                          text=True).stdout.split()
-
-
-# Levels made by a Blender script and then build_level_binary.sh, as their task (or
-# scripts/sweep_blender_levels.py) runs them. name -> (task, blender script, blender args, env)
-BLENDER_SCRIPT_LEVELS = {
-    "moon_site01": (None, "wflevels/moon_site01/blender_create_moon.py", "", ""),
-    "qbert_practice": ("build-level", "wflevels/qbert_practice/blender_create_qbert.py", "", ""),
-    "smb_w1_1": (None, "wflevels/smb_w1_1/blender_create_smb.py", "", ""),
-    "smb_w1_2": (None, "wflevels/smb_w1_2/blender_create_smb_w1_2.py", "", ""),
-    "smb_w1_3": (None, "wflevels/smb_w1_3/blender_create_smb_w1_3.py", "", ""),
-    "smb_w1_4": (None, "wflevels/smb_w1_4/blender_create_smb_w1_4.py", "", ""),
-    "treemap": (None, "wflevels/treemap/blender_treemap.py", "", ""),
-    "filesys": (None, "wflevels/filesys/blender_filesys.py", "", ""),
-    "filelight": (None, "wflevels/filelight/blender_filelight.py", "", ""),
-    "dome": (None, "wflevels/dome/blender_dome.py", "", ""),
-    "mm_practice_blender": (None, "wflevels/mm_practice/blender_create_mm_practice.py", "", ""),
-    "mm_practice_blender_rt": (None, "wflevels/mm_practice_blender/blender_roundtrip_mm_practice_blender.py", "", ""),
-    "pilot_demo": ("pilot-demo-level", "wflevels/pilot_demo/blender_create_pilot_demo.py", "", ""),
-    "aquarium_idle": ("aquarium-idle-level", "wflevels/aquarium_idle/blender_create_aquarium_idle.py", "", ""),
-    # The condo's source .blend lives outside the repository (~/docs/aircon), as in its tasks.
-    "condo_639_640": ("condo-level", "wflevels/condo_639_640/blender_create_condo.py", "{condo_blend}", ""),
-    "condo_639_640_touch": ("condo-touch", "wflevels/condo_639_640/blender_create_condo.py", "{condo_blend}",
-                            "CONDO_CAMERA_PROFILE=touch CONDO_LEVEL=condo_639_640_touch"),
-    "condo_639_640_tour": ("tour-condo-639", "wflevels/condo_639_640/blender_create_condo.py", "{condo_blend}",
-                           "CONDO_TOUR=wflevels/condo_639_640/tour-639.path.json CONDO_LEVEL=condo_639_640_tour"),
-}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# The producer map and "run one producer" are shared with scripts/levels-build.py.
+from level_producers import (BLENDER_ENV, IMAGE, build_level_producer, error_line, in_blender,  # noqa: E402
+                             kind_of, level_of, producers)
+from level_producers import run as run_one  # noqa: E402
 
 
 def candidates(clone: Path, tracked: dict) -> tuple[list[dict], list[dict]]:
     """The producers to run, in order, and the candidates skipped (with the reason)."""
-    tasks = taskfile_index(clone)
     tracked_levels = {level_of(p) for p in tracked} - {None}
     out: list[dict] = []
     skipped: list[dict] = []
-    covered: set[str] = set()
-
-    def add(name, levels, command, task=None, env=None, note=None, retry=None):
-        if not set(levels) & tracked_levels:
-            skipped.append({"name": name, "levels": levels, "reason": "no tracked .iff of its level"})
-            return
-        out.append({"name": name, "levels": levels, "command": command, "task": task,
-                    "env": env or {}, "note": note, "retry": retry})
-
-    def build_sh(level, task, prefix=()):
-        """The roster's regenerate route for one level, tried when its update route fails.
-        PREFIX is what that route puts before build.sh (the clocks' WF_ROTATION_TIMER=1)."""
-        rel = f"wflevels/{level}/build.sh"
-        if not (clone / rel).is_file():
-            return None
-        return {"name": rel, "levels": [level], "command": [*prefix, "bash", rel], "task": task, "env": {},
-                "note": "retry: the update route failed; this is the regenerate route's per-level step"}
-
-    aquarium = manifest_ids(clone, "wflevels/aquarium-menu.manifest")
-    for t in aquarium:
-        add(f"aquarium:{t}", [t], ["bash", "scripts/aquarium-levels.sh", "update", t],
-            task="aquarium-update" if t != "aquarium" else "aquarium-level",
-            retry=build_sh(t, "aquarium-regenerate"))
-    clocks = manifest_ids(clone, "wflevels/clocks-menu.manifest")
-    for c in clocks:
-        add(f"clocks:{c}", [c], ["bash", "scripts/clocks-levels.sh", "update", c], task="clocks-update",
-            # scripts/clocks-levels.sh runs each clock's build.sh with the screensaver rotation timer
-            # injected (WF_ROTATION_TIMER=1); without it the level lacks wf-rotation-tick.
-            retry=build_sh(c, "clocks-regenerate", ("env", "WF_ROTATION_TIMER=1")))
-    covered |= set(aquarium) | set(clocks)
-    if (clone / "scripts/advent-levels.sh").is_file():
-        add("advent", ["advent_24_buildings", "advent_24_buildings_screensaver"],
-            ["bash", "scripts/advent-levels.sh", "update"], task="advent-update")
-        covered |= {"advent_24_buildings", "advent_24_buildings_screensaver"}
-    for build in sorted(clone.glob("wflevels/*/build.sh")):
-        name = build.parent.name
-        if name in covered:
-            continue
-        rel = f"wflevels/{name}/build.sh"
-        add(rel, [name], ["bash", rel], task=task_for(tasks, rel))
-        covered.add(name)
-    for build in sorted(clone.glob("wflevels/*/build.py")):
-        name = build.parent.name
-        if name in covered:
-            continue
-        rel = f"wflevels/{name}/build.py"
-        add(rel, [name], in_blender(f"python3 {rel}"), task=task_for(tasks, rel), env=BLENDER_ENV)
-        covered.add(name)
-    if (clone / "wflevels/snowgoons-blender/make_yard.py").is_file():
-        add("snowgoons", ["snowgoons"], in_blender(
-            "python3 wflevels/snowgoons-blender/make_yard.py --lev\n"
-            "python3 wflevels/snowgoons-blender/make_snowgoon.py\n"
-            "WF_LEVEL_DIR=wflevels/snowgoons-blender WF_TEXTILE_OUT_DIR=classic-atlas "
-            "bash wftools/wf_blender/build_level_binary.sh snowgoons"), task="snowgoons-level", env=BLENDER_ENV)
-        covered.add("snowgoons")
-    condo_blend = os.path.expanduser("~/docs/aircon/units-639-640.blend")
-    for name, (task, script, args, env) in BLENDER_SCRIPT_LEVELS.items():
-        if name in covered or not (clone / script).is_file():
-            continue
-        args = args.format(condo_blend=condo_blend)
-        # task condo-textures, a dependency of the condo tasks
-        pre = ("python3 wflevels/condo_639_640/make_site_textures.py render\n"
-               if name.startswith("condo_") and (clone / "wflevels/condo_639_640/make_site_textures.py").is_file() else "")
-        add(f"blender:{name}", [name], in_blender(
-            f"{pre}{env + ' ' if env else ''}blender --background --python-exit-code 1 --python {script}"
-            f"{' -- ' + args if args else ''}\n"
-            f"bash wftools/wf_blender/build_level_binary.sh {name}"),
-            task=task or task_for(tasks, script), env=BLENDER_ENV,
-            note="scripts/sweep_blender_levels.py recipe" if not task else None)
-        covered.add(name)
-    if (clone / "scripts/build-seahorse-grid-level.py").is_file():
-        add("scripts/build-seahorse-grid-level.py", ["seahorse_grid"],
-            in_blender("python3 scripts/build-seahorse-grid-level.py"),
-            task=task_for(tasks, "build-seahorse-grid-level.py"), env=BLENDER_ENV)
-        covered.add("seahorse_grid")
-    if (clone / "scripts/build-style-flat-scene.py").is_file():
-        levels = ["style_geom_realistic", "style_geom_anime", "style_flat_realistic", "style_flat_anime"]
-        add("scripts/build-style-*-scene.py", levels, in_blender(
-            "python3 scripts/build-style-geometry-scene.py --build\n"
-            "python3 scripts/build-style-flat-scene.py --build"),
-            task=task_for(tasks, "build-style-geometry-scene.py"), env=BLENDER_ENV)
-        covered |= set(levels)
+    for prod in producers(clone, per_level_rosters=True):
+        if not set(prod["levels"]) & tracked_levels:
+            skipped.append({"name": prod["name"], "levels": prod["levels"], "reason": "no tracked .iff of its level"})
+        else:
+            out.append(prod)
     return out, skipped
 
 
@@ -306,9 +138,7 @@ def fallback(clone: Path, tracked: dict, written_ok: set[str]) -> list[dict]:
         own = [p for p in tracked if level_of(p) == name and kind_of(p) != "piece"]
         if not own or any(p in written_ok for p in own):
             continue
-        out.append({"name": f"build-level:{name}", "levels": [name], "task": "build-level",
-                    "command": in_blender(f"bash wftools/wf_blender/build_level_binary.sh {name}"),
-                    "env": BLENDER_ENV, "note": "fallback: committed .lev, no producer built this level"})
+        out.append(build_level_producer(name, "fallback: committed .lev, no producer built this level"))
     return out
 
 
@@ -336,26 +166,8 @@ def run_producer(prod: dict, clone: Path, tracked: dict, sha: str, args, run_id:
     slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", prod["name"])
     logf = OUT / "logs" / f"{slug}.log"
     reset(clone, tracked)
-    env = dict(os.environ, **prod["env"], WF_CONTAINER_LABELS=f"wf-level-census={run_id}")
-    env.pop("WF_IN_CONTAINER", None)
     t0 = time.monotonic()
-    rc: int | str
-    with open(logf, "w") as f:
-        f.write(f"{now()} {prod['name']}: {' '.join(prod['command'])}\n")
-        f.flush()
-        proc = subprocess.Popen(prod["command"], cwd=clone, env=env, stdout=f, stderr=subprocess.STDOUT,
-                                stdin=subprocess.DEVNULL, start_new_session=True)
-        try:
-            rc = proc.wait(timeout=args.timeout)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGTERM)
-            ids = subprocess.run(["docker", "ps", "-q", "--filter", f"label=wf-level-census={run_id}"],
-                                 capture_output=True, text=True).stdout.split()
-            if ids:
-                subprocess.run(["docker", "kill", *ids], capture_output=True)
-            proc.wait()
-            rc = "timeout"
-        f.write(f"\n{now()} exit {rc}\n")
+    rc = run_one(prod, clone, logf, timeout=args.timeout, labels=f"wf-level-census={run_id}")
     seconds = time.monotonic() - t0
     identical, different, deleted = [], [], []
     diffs = {}
@@ -389,11 +201,7 @@ def run_producer(prod: dict, clone: Path, tracked: dict, sha: str, args, run_id:
         dest = keep / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(clone / path, dest, follow_symlinks=False)
-    tail = ""
-    if rc != 0:
-        lines = [l for l in logf.read_text(errors="replace").splitlines() if l.strip()]
-        hits = [l for l in lines if re.search(r"Error|error:|Traceback|FAILED|No such file|not found", l)]
-        tail = (hits[-1] if hits else (lines[-2] if len(lines) > 1 else "")).strip()[:300]
+    tail = error_line(logf) if rc != 0 else ""
     return {**{k: prod.get(k) for k in ("name", "levels", "task", "note")}, "command": prod["command"],
             "status": "ok" if rc == 0 else "failed", "rc": rc, "seconds": round(seconds, 1),
             "log": str(logf.relative_to(ROOT)), "error": tail,

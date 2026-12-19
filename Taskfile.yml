@@ -1926,6 +1926,16 @@ tasks:
     cmds:
       - python3 scripts/level-census.py {{.CLI_ARGS}}
 
+  levels-build:
+    desc: "Build every level that can be rebuilt into this tree, in the Blender image, from the census's producer map (scripts/level_producers.py); skips a level whose inputs are unchanged (build nodes in build-docker/build-nodes/), always rebuilds a missing one, and names each level it does not build (wflevels/tracked-levels.txt, D2). task levels-build [-- --only NAME,... --list]; plan docs/plans/2026-12-18-stop-tracking-built-levels.md, Phase 2"
+    cmds:
+      - python3 scripts/levels-build.py {{.CLI_ARGS}}
+
+  levels-check:
+    desc: "Build every level twice from one commit in fresh clones (build-docker/levels-check/) and compare sha256 of each level file; fails naming a level that is not reproducible, and a tracked level that wflevels/tracked-levels.txt does not list. Long: two full level builds. task levels-check [-- --ref REF --only NAME,... --keep --guard-only]"
+    cmds:
+      - python3 scripts/levels-check.py {{.CLI_ARGS}}
+
   bundles-check:
     desc: "Build game and screensaver bundles twice from committed inputs and compare their hashes (offline Cargo cache required)."
     cmds:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# local-ci.sh: the local CI. Builds wf_game and runs the renderer-freshness, snowgoons
+# local-ci.sh: the local CI. Builds wf_game and the levels, and runs the renderer-freshness, snowgoons
 # arena-faces and village HOWTO tests on one commit, in a throwaway sparse clone, in the Linux test container;
 # when their inputs changed, also the Aquarium-outputs check and the Blender add-on test
 # in the Blender image (these replaced two GitHub workflows on 2026-11-27).
@@ -17,6 +17,10 @@ checkout. Every build and test runs in a container: wf-linux-test, or wf-blender
 Blender steps.
 
 Steps:   build            the engine, by --builder (below)
+         levels-build     scripts/levels-build.py in the clone (Blender image): every level the
+                          tests and bundles read, since levels are build output; first adds the
+                          docs/ files level builds read to the sparse checkout. "SKIP (levels
+                          committed)" on a commit from before levels-build, which is not a failure
          arena-faces-up   tests/test_snowgoons_arena_faces_up.py
          village-howto    the tests beside the village HOWTO's shared modules
                           (docs/howto/cuckoo-clock-village), which compare them with the
@@ -67,6 +71,7 @@ Environment:
   WF_CI_BRANCH        branch polled on origin (default 2026-new-level)
   WF_CI_BUILDER       default for --builder (dev)
   WF_CONTAINER_MEMORY container memory cap (default here 8g)
+  WF_CI_LEVELS_MEMORY container memory cap for levels-build (default 12g: the Thai reef tanks)
 EOF2
 }
 
@@ -224,7 +229,7 @@ failed=()
 record() {   # name result seconds
     printf '%s\t%s\t%s\n' "$1" "$2" "$3" >>"$out/result.tsv"
     log "$1: $2 (${3} s)"
-    case "$2" in PASS|"SKIP (not touched)"|"SKIP (not selected)") ;; *) failed+=("$1") ;; esac
+    case "$2" in PASS|"SKIP (not touched)"|"SKIP (not selected)"|"SKIP (levels committed)") ;; *) failed+=("$1") ;; esac
 }
 # A pytest step passes only on exit 0 with at least one pass and no skip.
 pytest_verdict() {   # rc logfile
@@ -265,6 +270,34 @@ else
     record build FAIL $((SECONDS - s))
     built=0
 fi
+fi
+
+# Levels are build output (docs/plans/2026-12-18-stop-tracking-built-levels.md, Phase 2): build
+# them in the clone, in the Blender image, before any test reads one. The sparse checkout leaves
+# out docs/plans and docs/diagnostics, so first add the files there that level builds read. A
+# commit from before levels-build still tracks its levels and needs none built.
+if ! selected levels-build; then
+    echo "not run: --only $only" >"$out/levels-build.log"
+    record levels-build "SKIP (not selected)" 0
+elif [ ! -f "$wt/scripts/levels-build.py" ]; then
+    echo "not run: ${sha:0:12} has no scripts/levels-build.py (its levels are committed)" >"$out/levels-build.log"
+    record levels-build "SKIP (levels committed)" 0
+else
+    s=$SECONDS rc=0
+    {
+        mapfile -t docs_inputs < <(cd "$wt" && python3 scripts/level_producers.py docs-inputs)
+        if [ ${#docs_inputs[@]} -gt 0 ]; then
+            git -C "$wt" sparse-checkout add "${docs_inputs[@]/#//}"
+            log "added ${#docs_inputs[@]} docs/ files level builds read to the sparse checkout"
+        fi
+        # Seed the container's crate cache from the runner's, so the clone does not download every crate.
+        if [ -d "$root/build-docker/cargo-home" ]; then
+            mkdir -p "$wt/build-docker" && cp -a "$root/build-docker/cargo-home" "$wt/build-docker/cargo-home"
+        fi
+        (cd "$wt" && WF_CONTAINER_MEMORY="${WF_CI_LEVELS_MEMORY:-12g}" python3 scripts/levels-build.py)
+    } >"$out/levels-build.log" 2>&1 || rc=$?
+    if [ "$rc" -eq 0 ]; then record levels-build PASS $((SECONDS - s))
+    else record levels-build FAIL $((SECONDS - s)); fi
 fi
 
 if selected arena-faces-up; then
