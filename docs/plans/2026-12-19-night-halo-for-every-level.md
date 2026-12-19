@@ -179,4 +179,8 @@ The preview activity through a `record` job (J‑e5fd5fda625d, exact build `78c0
 - [x] **Commits.** `50a359937`, pushed to `2026-new-level`.
 - [x] **Cleanup.** n/a — no worktrees or scratch left.
 
+### Deployed, 2026‑12‑19
+
+After the testing, the finished builds went onto the devices (Will: "why is that a question?"): **cast1** has the Clocks APK `672a17de…` (J‑bf1c08363d23; built after repacking the bundle from the committed levels, and it passes the fresh-levels check that the first build failed) and the Aquarium APK `dcb1f82a…` (J‑9ff2eb9e4373), both read back by installed hash. The jobs carry the coordinator's new requester name, `claude-code:WorldFoundry-wbniv:ecad7bcf`. **The Pixel is still on `c9180891…`**: its install (J‑0c9f520f02d3, and again J‑ee4474e6bdf8) failed `device-locked`, and the install workflow does not wait for an unlock, so it needs the phone unlocked and then a resubmit. cast1's saved Clocks level is Lantern Bridge (set the same day).
+
 **Not verified:** a log line from the system Dream showing the loading screen skipped (the coordinator's `screensaver-trigger` keeps no logcat; requested in the [coordinator handoff](/home/will/chromecast-coordinator/docs/handoffs/2026-12-19-job-owner-names-request.md)); a Dream rotation over several levels; the Dream on the Pixel (**Start now**); the tablet; a picture of the halo on the Pixel; the Clocks APK as a deployable build (its bundle was stale, see step 3).

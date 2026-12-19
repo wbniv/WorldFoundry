@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/9cae52e41) | Night halo plan: the Aquarium and the Pixel checked, the stale Clocks bundle noted |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/cc2776aaf) | Night halo plan: the halo seen on cast1, the system Dream started, cast1 restored |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/d61065532) | Night halo plan: cast1 restored to its previous Clocks APK and read back |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/10cc252ad) | Loading screens: the screensaver preview draws none either; device results in the plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/f26219a5a) | Plan: the Night halo for every level, and no loading screen in a screensaver |
 
 <!--history-meta v1
+9cae52e41	author	Will Norris
+9cae52e41	added	31
+9cae52e41	deleted	8
+9cae52e41	files	1
+9cae52e41	body	The halo is on cast1 for an Aquarium tank too; on the Pixel the app draws the loading screen\nand the preview draws none. cast1 and the Pixel are back on their previous APKs, read back by\nhash. The Clocks APK tested had a bundle older than five of its levels (Gradle does not repack),\nso it is not a deployable build; that is now written down, and the item's open point is one log\nfrom the system Dream.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 cc2776aaf	author	Will Norris
 cc2776aaf	added	17
 cc2776aaf	deleted	7
