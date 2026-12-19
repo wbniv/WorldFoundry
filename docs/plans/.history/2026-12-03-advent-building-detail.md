@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/92b2eeebf) | Advent and Yule Lads' Cove on the Pixel: step 5 passes there, Dusk and Night skies are clean |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/2ba26c02e) | Advent roof tops: the four roofs seen on cast1, two launches over 30 fps |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/78620685d) | Advent: Will accepts the new roof tops and the corrected houses |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/593db14e9) | Advent roof tops: installed on cast1 at 37 fps; days 1 and 2 accepted |
@@ -46,6 +47,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+92b2eeebf	author	Will Norris
+92b2eeebf	added	13
+92b2eeebf	deleted	5
+92b2eeebf	files	1
+92b2eeebf	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 2ba26c02e	author	Will Norris
 2ba26c02e	added	3
 2ba26c02e	deleted	1

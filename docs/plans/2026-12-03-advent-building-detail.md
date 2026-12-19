@@ -65,6 +65,8 @@ Day 17 gave back 270: it lost the square frames round its arched iron centre, wh
 
 **The distance at which detail is dropped goes from 90 m to 97 m** (`layout.DETAIL_LOD_DISTANCE`). At the ends of the orbit the far houses are up to 91.9 m away, and 94.4 m at the remote's 40°, so they lost their frames, and would have lost their side walls, just when the camera turned to them. The 90 had no recorded reason. Zoomed all the way out (106 m) the far houses still drop it.
 
+**Detail LOD seen in the desktop engine, 2026‑12‑19** (rebuilt Advent level, 1920 × 1080, Linux container, `scripts/capture-engine-feature-shots.py --lod-far`): the camera held at the far end of the remote's range (Down and Right held: 12 m back, 40° round), both shots at 18:00:40 on the level clock. With **Detail LOD on, 21 of the 24 houses are drawn with detail; days 1, 2 and 9 drop it** (their side walls and window relief); with it off, all 24 keep it. At the usual camera distance, and at every view of the Dream tour and orbit (checked at five clocks), all 24 keep their detail either way, as the 97 m cutoff intends. The difference is small in the wide shot: the back-row cream house (day 2) has a plain white side wall with LOD on and a painted one with it off. Pictures: [LOD on](../diagnostics/engine-feature-shots-2026-12-19/lod-far-lod1-view.png), [LOD off](../diagnostics/engine-feature-shots-2026-12-19/lod-far-lod0-view.png). Not looked at on the TV.
+
 ### Sweep of all 24, 2026‑12‑16
 
 Each model square‑on in the desktop engine (doors shut, Dusk), beside its painted front: [days 1 to 12](2026-12-03-advent-building-detail/sweep-2026-12-16-1.png), [days 13 to 24](2026-12-03-advent-building-detail/sweep-2026-12-16-2.png).
