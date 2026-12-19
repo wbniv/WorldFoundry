@@ -341,7 +341,16 @@ def build_plan(root: Path) -> tuple[list[dict], list[tuple[str, str]]]:
             continue
         p["outputs"] = [f for lvl in p["levels"] for f in level_outputs(lvl)]
         plan.append(p)
+    # The two Snowgoons producers write into wflevels/snowgoons-blender/ (.lvl, textile pages,
+    # pieces), which every Aquarium tank and clock node lists as an input. Run after the rosters,
+    # they changed the rosters' inputs, so the next levels-build rebuilt every tank and clock once
+    # more (seen 2026-12-19: "building: tank-aquarium_arowana (changed: wflevels/snowgoons-blender)").
+    # Run first, the rosters see the folder already settled.
+    plan.sort(key=lambda p: p["name"] not in SETTLE_FIRST)
     return plan, skipped
+
+
+SETTLE_FIRST = {"snowgoons", "build-level:snowgoons-blender"}
 
 
 # ── Running one producer ───────────────────────────────────────────────────────────────

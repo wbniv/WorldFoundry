@@ -107,3 +107,10 @@ def test_guard_names_a_tracked_level_that_is_ignored_and_not_listed(tmp_path):
     git(tmp_path, "commit", "-q", "-am", "stale list entry")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp_path, capture_output=True, text=True).stdout.strip()
     assert any("not tracked: wflevels/gone.iff" in p for p in check.guard(tmp_path, sha))
+
+
+def test_snowgoons_producers_run_before_the_rosters_that_read_their_folder():
+    plan, _ = lp.build_plan(ROOT)
+    order = [p["name"] for p in plan]
+    for first in lp.SETTLE_FIRST:
+        assert order.index(first) < order.index("aquarium") and order.index(first) < order.index("clocks")
