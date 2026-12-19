@@ -298,6 +298,8 @@ Will looked at days 1 and 2 on the TV (the slates and the eaves of `76c1a3da4`):
 
 **The second set of keys.** On 2026‑12‑16 the second press of OK in a run did not open the settings in two launches (`new-2`, `merged-2`). Looked at with three ideas, none of which holds: slow or missing frames (the key was down for 1 493 to 1 513 ms and no gap was longer than 50 ms, in the good and the bad launches alike); a key left pressed in the app (every way in releases what it presses); a lost release (every key edge was accepted on time). In these three launches it worked each time, and in the desktop engine’s live checks too. The cause is not known. What is missing is the form’s state and the pressed buttons, logged on the device during a press that fails.
 
+**Rerun, 2026‑12‑19.** Will asked whether he had used the remote; he had not. The `detail` recipe on `advent-roof-tops.apk` (sha256 `811d875c…`), four launches on cast1 with nobody touching the remote, gave Building detail on, off, on of 31.8, 30.1, 30.0 (J‑fead1c53ff78), 32.5, 31.1, 30.7 (J‑f4ab13c0dcca), 30.4, 40.0, 30.1 (J‑a0180d7c4ea0) and 32.6, 30.1, 30.6 (J‑16ce96dade75). Only the third switched Building detail off (the middle window reads about 40 when it does); the capture at the off moment of the first shows the frame counter at 31.1 and no form. So the presses failed in 3 of 4 launches, and not only the second set. Every launch's `input-timeline.csv` has all 40 events delivered, the passing one included. Ruled out now: a person on the remote, and key delivery. Still unexplained. Evidence is in `~/tmp/ok-press-rerun-2026-12-19/` (not committed).
+
 **Not verified:**
 
 - The frame rate in a door’s close‑up, and the Dream on a device. The Dream level has the same sources and triangles.

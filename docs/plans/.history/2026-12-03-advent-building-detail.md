@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/1205c4c8f) | TODO: close Advent building detail and Yule Lads' Cove; split off the OK-press bug |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/43216bb10) | Advent building detail plan: record the Detail LOD capture |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/92b2eeebf) | Advent and Yule Lads' Cove on the Pixel: step 5 passes there, Dusk and Night skies are clean |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/2ba26c02e) | Advent roof tops: the four roofs seen on cast1, two launches over 30 fps |
@@ -48,6 +49,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+1205c4c8f	author	Will Norris
+1205c4c8f	added	4
+1205c4c8f	deleted	2
+1205c4c8f	files	1
+1205c4c8f	body	Advent building detail is built, merged and accepted: the tablet step is dropped,\nthe second-press-of-OK anomaly becomes its own T4 item, and the TV look at Detail\nLOD and mip maps is listed under Not verified in the night-sky plan. Yule Lads'\nCove is closed at Will's request; the plan lists the sky crossfades on other GPUs,\nthe river look and the Acceptance boxes as not verified.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 43216bb10	author	Will Norris
 43216bb10	added	2
 43216bb10	deleted	0
