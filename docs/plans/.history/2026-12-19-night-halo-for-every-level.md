@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/48c836e7a) | Night halo: the fresh Clocks and Aquarium builds are on cast1; the Pixel needs an unlock |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/9cae52e41) | Night halo plan: the Aquarium and the Pixel checked, the stale Clocks bundle noted |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/cc2776aaf) | Night halo plan: the halo seen on cast1, the system Dream started, cast1 restored |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/d61065532) | Night halo plan: cast1 restored to its previous Clocks APK and read back |
@@ -7,6 +8,11 @@
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/f26219a5a) | Plan: the Night halo for every level, and no loading screen in a screensaver |
 
 <!--history-meta v1
+48c836e7a	author	Will Norris
+48c836e7a	added	4
+48c836e7a	deleted	0
+48c836e7a	files	1
+48c836e7a	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 9cae52e41	author	Will Norris
 9cae52e41	added	31
 9cae52e41	deleted	8
