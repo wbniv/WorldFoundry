@@ -84,9 +84,9 @@ def test_input_changed_while_recording_is_not_marked_fresh(tmp_path, monkeypatch
                str(source), str(output), str(finished)]
     original = node.fingerprint
     changed = False
-    def mutate_after_snapshot(paths, excludes=None):
+    def mutate_after_snapshot(paths, excludes=None, skip=frozenset()):
         nonlocal changed
-        result = original(paths, excludes)
+        result = original(paths, excludes, skip)
         if finished.exists() and source in paths and not changed:
             source.write_text("after")
             changed = True
@@ -104,9 +104,9 @@ def test_output_changed_while_recording_is_not_marked_fresh(tmp_path, monkeypatc
                str(output)]
     original = node.fingerprint
     changed = False
-    def mutate_after_snapshot(paths, excludes=None):
+    def mutate_after_snapshot(paths, excludes=None, skip=frozenset()):
         nonlocal changed
-        result = original(paths, excludes)
+        result = original(paths, excludes, skip)
         if output in paths and output.exists() and not changed:
             output.write_text("altered")
             changed = True
@@ -338,3 +338,25 @@ def test_traced_build_rejects_new_exported_class_even_without_a_schema_open(tmp_
     with pytest.raises(node.FullSchemaViewRequired) as error:
         node.run(state, [], [output], command, [], schema_level=level, trace_schemas=True)
     assert error.value.missing == {"newclass"}
+
+
+def test_an_output_inside_an_input_directory_is_not_one_of_its_inputs(tmp_path):
+    """wftools/prep/prep is written inside the input directory wftools/prep: the node used to fail every fresh tree with
+    'build inputs changed while the command was running', which stopped task clocks-check and task aquarium-check
+    before they built a level (found by the 2026-12-19 levels census)."""
+    source = tmp_path / "tool"
+    source.mkdir()
+    (source / "main.c").write_bytes(b"first")
+    output = source / "tool"                       # the binary, inside its own source directory
+    state = tmp_path / "state.json"
+    count = tmp_path / "count"
+    code = ("from pathlib import Path; import sys; s,o,n=map(Path,sys.argv[1:]); "
+            "n.write_text(str(int(n.read_text())+1) if n.exists() else '1'); o.write_bytes(b'bin:'+s.read_bytes())")
+    command = [sys.executable, "-c", code, str(source / "main.c"), str(output), str(count)]
+    call = lambda: node.run(state, [source], [output], command, [])
+    assert call() and output.read_bytes() == b"bin:first"        # a fresh tree: no output yet, and no failure
+    assert not call() and count.read_text() == "1"               # fresh the second time: the output is not an input
+    (source / "main.c").write_bytes(b"second")
+    assert call() and output.read_bytes() == b"bin:second"       # a source change still rebuilds
+    output.unlink()
+    assert call() and count.read_text() == "3"                   # a missing output still rebuilds

@@ -230,3 +230,21 @@ def test_the_standalone_wrapper_is_a_build_dependency():
     """It holds the level's memory sizes. Without it here a raised arena was never built in (Hour Tree, 2026-12-15)."""
     for clock in deps.ENTRYPOINTS:
         assert ROOT / f"wflevels/{clock}/{clock}-standalone.iff.txt" in deps.dependencies(clock), clock
+
+
+def test_every_clock_of_the_roster_has_an_audited_source_set():
+    """`clocks-levels.sh update` refuses a clock whose generators import a module the audit does not know. It refused six
+    after day_night and season_calendar arrived on 2026-12-18 (found by the levels census, 2026-12-19)."""
+    ids = [line.split()[1].removesuffix("-standalone.iff") for line in (ROOT / "wflevels/clocks-menu.manifest").read_text().splitlines()
+           if line.startswith("level ")]
+    assert len(ids) >= 19
+    for clock in ids:
+        assert deps.dependencies(clock), clock
+
+
+def test_corolla_declares_the_palette_json_its_build_writes():
+    """palette_assets.py writes tulip-palettes.json while the build runs; listed as an input instead, it made the update fail
+    'inputs changed while the command was running' in every fresh tree."""
+    declared = (ROOT / "wflevels/corolla_gauge/generated-assets.txt").read_text().split()
+    assert "tulip-palettes.json" in declared
+    assert ROOT / "wflevels/corolla_gauge/tulip-palettes.json" not in deps.dependencies("corolla_gauge")

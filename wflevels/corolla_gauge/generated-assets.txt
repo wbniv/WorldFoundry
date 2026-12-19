@@ -3,3 +3,4 @@ petal-rose-index.png
 petal-ivory-index.png
 petal-rose-fold-index.png
 petal-ivory-fold-index.png
+tulip-palettes.json

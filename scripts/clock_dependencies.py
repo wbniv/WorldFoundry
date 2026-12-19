@@ -31,7 +31,10 @@ SHARED = {"moon_phase": "wflevels/clock_common/moon_phase.py",
           "clock_mesh": "wflevels/clock_common/clock_mesh.py",
           "clockexpr": "wflevels/clock_common/clockexpr.py",
           "sky_dome": "wflevels/clock_common/sky_dome.py",
-          "time_of_day": "wflevels/clock_common/time_of_day.py"}
+          "time_of_day": "wflevels/clock_common/time_of_day.py",
+          # the village HOWTO's shared modules, which five generators and two timelines import (2026-12-18)
+          "day_night": "docs/howto/cuckoo-clock-village/day-night-and-sky/day_night.py",
+          "season_calendar": "docs/howto/cuckoo-clock-village/seasonal-events/season_calendar.py"}
 CROSS_LEVEL = {"cuckoo_village": {
                    "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py",
                    "flowers": "wflevels/cuckoo_village_assets/flowers.py"},

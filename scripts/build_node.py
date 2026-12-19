@@ -46,17 +46,20 @@ def report_schema_retry(error: FullSchemaViewRequired) -> int:
     return 75
 
 
-def fingerprint(paths: list[Path], excludes: list[str] | None = None) -> str:
+def fingerprint(paths: list[Path], excludes: list[str] | None = None, skip: frozenset | set = frozenset()) -> str:
+    """Digest of paths and their contents. `skip` is paths left out wherever they appear, below a directory too: a
+    node's own declared outputs, which can sit inside an input directory (wftools/prep/prep inside wftools/prep) and
+    would otherwise change that directory's digest while the command writes them."""
     digest = hashlib.sha256()
     for path in sorted(paths, key=str):
-        if any(fnmatch.fnmatchcase(path.name, pattern) for pattern in (excludes or [])):
+        if path in skip or any(fnmatch.fnmatchcase(path.name, pattern) for pattern in (excludes or [])):
             continue
         digest.update(os.fsencode(str(path)) + b"\0")
         if not path.exists():
             digest.update(b"missing\0")
         elif path.is_dir():
             digest.update(b"dir\0")
-            digest.update(fingerprint(list(path.iterdir()), excludes).encode())
+            digest.update(fingerprint(list(path.iterdir()), excludes, skip).encode())
         elif path.is_file():
             digest.update(b"file\0")
             with path.open("rb") as source:
@@ -114,11 +117,12 @@ def run(state: Path, inputs: list[Path], outputs: list[Path], command: list[str]
         # Inputs that are also declared outputs may be deliberately refreshed by
         # a recipe. Other explicit inputs must remain stable until it finishes.
         stable_inputs = [path for path in inputs if path not in outputs]
-        stable_before = fingerprint(stable_inputs, excludes)
-        input_details = {str(path): fingerprint([path], excludes) for path in active_inputs}
+        own_outputs = frozenset(outputs)   # an output inside an input directory is not one of that directory's inputs
+        stable_before = fingerprint(stable_inputs, excludes, own_outputs)
+        input_details = {str(path): fingerprint([path], excludes, own_outputs) for path in active_inputs}
         identity = {"version": CACHE_FORMAT_VERSION, "command": command,
                     "environment": {k: os.environ.get(k) for k in sorted(names)},
-                    "excludes": excludes or [], "inputs": fingerprint(active_inputs, excludes)}
+                    "excludes": excludes or [], "inputs": fingerprint(active_inputs, excludes, own_outputs)}
         if schema_level is not None:
             identity["schema_level"] = str(schema_level)
         if artifact_level is not None:
@@ -207,9 +211,9 @@ def run(state: Path, inputs: list[Path], outputs: list[Path], command: list[str]
         # assets as part of generation. Capture the final identity before the
         # stability check: a later edit must not be recorded against this output.
         active_inputs = current_inputs()
-        final_inputs = fingerprint(active_inputs, excludes)
-        final_details = {str(path): fingerprint([path], excludes) for path in active_inputs}
-        if fingerprint(stable_inputs, excludes) != stable_before:
+        final_inputs = fingerprint(active_inputs, excludes, own_outputs)
+        final_details = {str(path): fingerprint([path], excludes, own_outputs) for path in active_inputs}
+        if fingerprint(stable_inputs, excludes, own_outputs) != stable_before:
             raise RuntimeError("build inputs changed while the command was running; retry")
         if fingerprint(active_outputs) != final_outputs:
             raise RuntimeError("build outputs changed while the result was being recorded; retry")
