@@ -140,7 +140,7 @@ Run for the preview path only: the same level started through `ScreensaverPrevie
 - [x] **Generated files fresh.** n/a — no generated files; the mock-up is built by `build_halo_mock.py` and its PNG by headless Chrome.
 - [ ] **Real target.** cast1 for steps 4 and 5 (jobs J‑a62458fcf126, J‑833c743f2c7a); not the Pixel, not the system Dream.
 - [ ] **Before and after evidence.** Logcat excerpts of the app launch (loading screen drawn) and the preview launch (none drawn), saved beside this plan. No device picture of the halo.
-- [ ] **Shared state restored.** cast1 had `clocks-3b5e799f2.apk` (sha256 `c9180891…`) with the Clocks Dream selected, idle timeout 600 000 ms, stay-on 0. No setting was changed; the restore install is J‑6974a6b0ea72 (queued at the time of writing, to be read back).
+- [x] **Shared state restored.** cast1 had `clocks-3b5e799f2.apk` (sha256 `c9180891…`) with the Clocks Dream selected, idle timeout 600 000 ms, stay-on 0. No setting was changed. The restore install, J‑6974a6b0ea72, reports the installed APK as `c91808912700169a…64ab28.apk`, the same hash, and `screensaver-list` after it reads the same selection, idle timeout and stay-on as before.
 - [x] **Docs.** [Loading screen and load time](../howto/cuckoo-clock-village/loading-and-load-time.md), the [pack HOWTO](../howto/combine-levels-chooser-and-screensaver-launch.md) and `loading_art.py`'s header say the Night halo is the default and a screensaver shows none.
 - [x] **TODO.** The item is `[verify T3]` and links the HOWTO; it now links this plan.
 - [x] **Commits.** `50a359937`, pushed to `2026-new-level`.

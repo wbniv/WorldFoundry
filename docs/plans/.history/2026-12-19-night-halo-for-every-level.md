@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/10cc252ad) | Loading screens: the screensaver preview draws none either; device results in the plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/f26219a5a) | Plan: the Night halo for every level, and no loading screen in a screensaver |
 
 <!--history-meta v1
+10cc252ad	author	Will Norris
+10cc252ad	added	45
+10cc252ad	deleted	12
+10cc252ad	files	1
+10cc252ad	body	The first version tested DreamService alone, and the preview activity (what\nscreensaver-show starts) is an ordinary activity that still drew the loading screen.\nTankPlayer.setScreensaver(true) is now called by ScreensaverPreviewActivity.\n\nOn cast1 with the new Clocks APK: the app draws the loading screen (Minute Machine);\nthe preview activity logs loading start and presented with no artwork drawn. Not seen\non a device: the halo's look (check and record jobs start after the loading screen),\nthe system Dream, the Aquarium APK, the Pixel.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 f26219a5a	author	Will Norris
 f26219a5a	added	116
 f26219a5a	deleted	0
