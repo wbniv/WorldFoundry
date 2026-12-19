@@ -310,6 +310,9 @@ def fallback(clone: Path, tracked: dict, written_ok: set[str]) -> list[dict]:
 # ── Running ────────────────────────────────────────────────────────────────────────────
 def reset(clone: Path, tracked: dict) -> None:
     git("reset", "-q", "--hard", cwd=clone)
+    # Content-addressed build state (scripts/build_node.py) from an earlier producer would let a
+    # later one skip a node and leave its outputs unwritten; every producer starts without it.
+    shutil.rmtree(clone / "build-docker" / "build-nodes", ignore_errors=True)
     for path in tracked:
         p = clone / path
         if os.path.lexists(p):
@@ -371,7 +374,16 @@ def run_producer(prod: dict, clone: Path, tracked: dict, sha: str, args, run_id:
                            "first_difference": None if link or info["symlink"] else first_difference(p, committed)}
     status = git("status", "--porcelain", "--untracked-files=all", cwd=clone).splitlines()
     new_iff = sum(1 for s in status if s.startswith("??") and s.endswith(".iff"))
-    other_modified = sum(1 for s in status if not s.startswith("??") and not s.endswith(".iff"))
+    other_modified = sorted(s[3:] for s in status if not s.startswith("??") and not s.endswith(".iff"))
+    # Keep what the producer built for every file that differs from the commit (the .iff and the
+    # other tracked outputs beside it: .lev, .lvl, .blend, actor maps), so the differences can be
+    # read chunk by chunk after the clone is reset: build-docker/level-census/built/<producer>/<path>.
+    keep = OUT / "built" / slug
+    shutil.rmtree(keep, ignore_errors=True)
+    for path in different + [p for p in other_modified if os.path.isfile(clone / p)]:
+        dest = keep / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(clone / path, dest, follow_symlinks=False)
     tail = ""
     if rc != 0:
         lines = [l for l in logf.read_text(errors="replace").splitlines() if l.strip()]
@@ -381,7 +393,9 @@ def run_producer(prod: dict, clone: Path, tracked: dict, sha: str, args, run_id:
             "status": "ok" if rc == 0 else "failed", "rc": rc, "seconds": round(seconds, 1),
             "log": str(logf.relative_to(ROOT)), "error": tail,
             "wrote_identical": sorted(identical), "wrote_different": sorted(different), "diffs": diffs,
-            "deleted": sorted(deleted), "untracked_new_iff": new_iff, "other_tracked_changed": other_modified}
+            "deleted": sorted(deleted), "untracked_new_iff": new_iff,
+            "other_tracked_changed": len(other_modified), "other_tracked_changed_paths": other_modified,
+            "built_copies": str(keep.relative_to(ROOT)) if (different or other_modified) else None}
 
 
 # ── Report ─────────────────────────────────────────────────────────────────────────────
@@ -416,6 +430,9 @@ def main() -> int:
         print(f"level-census: no such commit: {args.ref}", file=sys.stderr)
         return 2
     OUT.mkdir(parents=True, exist_ok=True)
+    # Logs and built copies describe one run; an earlier run's would be read as this one's.
+    for stale in ("logs", "built"):
+        shutil.rmtree(OUT / stale, ignore_errors=True)
     (OUT / "logs").mkdir(exist_ok=True)
     clone = OUT / f"clone-{sha[:12]}"
     run_id = f"{os.getpid()}-{int(time.time())}"
