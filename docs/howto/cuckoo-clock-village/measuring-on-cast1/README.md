@@ -18,6 +18,8 @@ python3 docs/howto/cuckoo-clock-village/measuring-on-cast1/frame_profile.py --co
 python3 docs/howto/cuckoo-clock-village/measuring-on-cast1/presented.py --baseline <A> --candidate <B> --baseline-again <A2> --trim 20
 ```
 
+**Used by.** [`scripts/summarize-dream-fps.py`](../../../../scripts/summarize-dream-fps.py) (the pack HOWTO's Dream FPS step) reads its windows with `frame_profile.py`; [`scripts/flowers-profile-report.py`](../../../../scripts/flowers-profile-report.py) takes its statistics and gate from `presented.py`; the village [plan template](../plan-template.md)'s cost section points at both.
+
 **Running the tests** (in the container, never on the host):
 
 ```
@@ -27,7 +29,7 @@ scripts/in-linux-container.sh python3 -m pytest -q -p no:cacheprovider docs/howt
 **Not extracted** (gaps):
 
 - **Window pairing by lap phase** was done by hand in the Gompa yak-coat and prayer-flag plans, whose logcats were not kept. `frame_profile.py --paired` implements the method as those plans describe it (window ends within 2 s of the same phase, median of the pairs' differences), tested on made-up windows and on one run paired with itself; it has **not** been checked against their published +0.33 and +0.30 ms.
-- **The flowers report's extras** (a frame-time histogram PNG, level facts from `git show`, side-by-side captures) stay in `scripts/flowers-profile-report.py`; `presented.py` keeps the statistics and the gate.
+- **The flowers report's extras** (a frame-time histogram PNG, level facts from `git show`, side-by-side captures, its 59 fps floor and the wording of each check) stay in `scripts/flowers-profile-report.py`; `presented.py` keeps the statistics and the gate, and the report imports them from it. Run on the same synthetic evidence, its `report.md`, `report.json` and histogram came out byte for byte as before (15 runs: pass, fail, drift, low fps and a trimmed menu, each at the default and a 29.5 fps floor, and with a 20 s trim).
 - **Perfetto scheduler traces and the page-flip scopes** were one-off engine patches and trace queries; nothing reusable was kept beyond their method, which the sub-HOWTO records.
 - **The VRAM probe** (`gl-vram-probe` in the WF Native Tests app) is Android code outside this tree; the sub-HOWTO gives its numbers.
 

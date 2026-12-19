@@ -115,7 +115,11 @@ For Android Dream FPS samples, a test APK can add `--frame-profile` to its
 coordinator while recording the sequence: the screensaver-list workflow keeps
 only a bounded log tail, so a single collection at the end can miss earlier
 windows. Run `python3 scripts/summarize-dream-fps.py <engine-log> ...` to
-report the frame counts divided by their measured monotonic window durations.
+report the frame counts divided by their measured monotonic window durations;
+it reads the windows with the shared
+[cast1 measurement module](cuckoo-clock-village/measuring-on-cast1.md)'s `frame_profile.py`, so a
+coordinator logcat can be given as collected, and that script also gives the CPU time and
+the A/B/A comparison.
 These are engine frame rates, not presented-FPS measurements. Keep the test
 APK's digest, sample windows and any gaps with the evidence, and restore the
 device's previous APK and settings after the test.

@@ -143,6 +143,8 @@ How triangles, draws and overdraw will be measured on cast1, and the budget they
 a measured number the plan has not measured. Candle glow, marigolds, water and other independently benchmarkable
 features each get their own live switch, compared by the [pack HOWTO's procedure](../combine-levels-chooser-and-screensaver-launch.md#2-use-the-same-list-in-a-screensaver) (one APK, repeatable view, FPS visible, several timed windows, transitions excluded).
 
+Measure with the [cast1 measurement module](measuring-on-cast1.md): `frame_profile.py` for the engine's windows and the A/B/A comparison, `presented.py` for a `profile` job's presented frames and its gate. Fill in its [measurement log](measuring-on-cast1/measurement-log.md) for each effect and report the numbers in the module's table shape, so plans stay comparable.
+
 ### Minified surfaces
 
 A table of the village's big tiled surfaces (ground, terraces, hillside, roofs, long walls, water): the surface, the view it is seen from (the held view, which Journey keyframes), whether its texture is minified there (more texels than screen pixels), the mip and atlas risk (bleeding at lower mips, alpha cutouts, palettes), and the A/B/A measurement planned in Phase 0: the global Mipmapping setting off and on in the same build on cast1, presented FPS, frame pacing and GPU memory (HOWTO, "Minified surfaces"). If no surface is minified, say why.

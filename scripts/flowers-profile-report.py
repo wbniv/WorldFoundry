@@ -17,115 +17,77 @@ Off sets agree with each other to within 0.5 ms (otherwise the run drifted and i
 
 `--trim N` drops the first N seconds of every run and recomputes the statistics from the per-frame present times, for runs
 whose first seconds are the menu and the settings form that set the field.
+
+The statistics (loading runs, percentiles, the trim, PSS, thermal status) and the gate's arithmetic are the shared cast1
+measurement module's, docs/howto/cuckoo-clock-village/measuring-on-cast1/presented.py (the standard in
+docs/howto/cuckoo-clock-village/measuring-on-cast1.md); this script keeps what is the flowers report's own: the 59 fps
+default floor, the wording of each check, the level facts, the histogram and the pictures.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import importlib.util
 import json
-import re
-import statistics
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GATE = dict(frame_ms=1.0, fps_floor=59.0, fps_delta=0.5, missed_points=2.0, drift_ms=0.5)
-METRICS = ("fps", "p50_ms", "p90_ms", "p95_ms", "p99_ms", "worst_ms", "missed_refresh_percent")
 
 
-def load_runs(folder: Path) -> list[dict]:
-    runs = []
-    for path in sorted(folder.glob("run-*/summary.json")):
-        data = json.loads(path.read_text())
-        data["_dir"] = path.parent
-        runs.append(data)
-    if not runs:
-        raise SystemExit(f"{folder}: no run-*/summary.json (is this a profile job's evidence folder?)")
-    return runs
+def _shared_module():
+    """The shared cast1 measurement module's presented-frames reader, loaded from the HOWTO's attached resources."""
+    path = ROOT / "docs/howto/cuckoo-clock-village/measuring-on-cast1/presented.py"
+    spec = importlib.util.spec_from_file_location("measuring_presented", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def percentile(sorted_vals: list[float], q: float) -> float:
-    """Nearest-rank percentile of an ascending list, q in 0..100."""
-    return sorted_vals[min(len(sorted_vals) - 1, max(0, int(round(q / 100 * len(sorted_vals) + 0.5)) - 1))]
-
-
-def trimmed(run: dict, trim: float) -> dict:
-    """The run's statistics recomputed from its per-frame present times with the first `trim` seconds dropped (the menu and
-    the settings form, which a scripted run cannot keep out of its window). A missed refresh is an interval over 1.5
-    refresh periods, which matches the profile job's own count. Without a trim, or without present times, the job's own
-    summary is used unchanged."""
-    path = run["_dir"] / "presents-ns.json"
-    if trim <= 0 or not path.exists():
-        return run
-    ts = json.loads(path.read_text())
-    cut = ts[0] + trim * 1e9
-    kept = [t for t in ts if t >= cut]
-    if len(kept) < 31:
-        raise SystemExit(f"{run['_dir']}: only {len(kept)} frames after the first {trim} s: nothing left to measure")
-    iv = [(b - a) / 1e6 for a, b in zip(kept, kept[1:])]
-    srt = sorted(iv)
-    refresh = float(run.get("refresh_ms") or 16.683)
-    out = dict(run)
-    out.update(fps=len(iv) / ((kept[-1] - kept[0]) / 1e9), p50_ms=percentile(srt, 50), p90_ms=percentile(srt, 90), p95_ms=percentile(srt, 95),
-               p99_ms=percentile(srt, 99), worst_ms=srt[-1], missed_refresh_percent=100.0 * sum(1 for v in iv if v > 1.5 * refresh) / len(iv))
-    return out
-
-
-def median(runs: list[dict], key: str) -> float:
-    return statistics.median(float(r[key]) for r in runs)
+presented = _shared_module()
+GATE = dict(presented.GATE, fps_floor=59.0)    # the flowers are a 60 fps check; the module's own floor is 29.5 for a 30 fps scene
+METRICS = presented.METRICS
+load_runs = presented.load_runs
+percentile = presented.percentile
+trimmed = presented.trimmed
+pss = presented.pss
+thermal = presented.thermal
 
 
 def summarise(runs: list[dict], trim: float = 0.0) -> dict:
-    runs = [trimmed(r, trim) for r in runs]
-    out = {k: median(runs, k) for k in METRICS}
-    out["runs"] = len(runs)
-    out["pss_kib"] = statistics.median(v for v in (pss(r["_dir"]) for r in runs) if v is not None) if any(pss(r["_dir"]) is not None for r in runs) else None
-    out["thermal_max"] = max([t for r in runs for t in thermal(r["_dir"])] or [None], key=lambda x: -1 if x is None else x)
+    """The module's per-set summary, without its GL mtrack column (this report's table and report.json never carried it)."""
+    out = presented.summarise(runs, trim)
+    out.pop("gl_mtrack_kib", None)
     return out
-
-
-def pss(run_dir: Path) -> int | None:
-    """Total PSS in KiB from the run's meminfo (`TOTAL PSS:` or the `TOTAL` row of `dumpsys meminfo`)."""
-    path = run_dir / "meminfo.txt"
-    if not path.exists():
-        return None
-    text = path.read_text(errors="replace")
-    m = re.search(r"TOTAL PSS:\s*(\d+)", text) or re.search(r"^\s*TOTAL\s+(\d+)", text, re.M)
-    return int(m.group(1)) if m else None
-
-
-def thermal(run_dir: Path) -> list[int]:
-    path = run_dir / "thermal.txt"
-    return [int(x) for x in re.findall(r"Thermal Status:\s*(\d+)", path.read_text(errors="replace"))] if path.exists() else []
 
 
 def intervals_ms(runs: list[dict], trim: float = 0.0) -> list[float]:
     out: list[float] = []
     for r in runs:
-        path = r["_dir"] / "presents-ns.json"
-        if path.exists():
-            t = json.loads(path.read_text())
-            if trim > 0:
-                t = [x for x in t if x >= t[0] + trim * 1e9]
+        t = presented.presents(r, trim)
+        if t is not None:
             out += [(b - a) / 1e6 for a, b in zip(t, t[1:])]
     return out
 
 
 def verdict(off: dict, on: dict, off2: dict, fps_floor: float = GATE["fps_floor"]) -> tuple[bool, list[tuple[bool, str]]]:
+    """Whether each check passes comes from the shared module's gate (in order: the Off sets agree, p50, p95, the fps floor,
+    the fps difference, missed refreshes); the wording of each is this report's."""
+    _, checks = presented.verdict(off, on, off2, dict(GATE, fps_floor=fps_floor))
+    passes = [ok for ok, _ in checks]
     off_mean = {k: (off[k] + off2[k]) / 2 for k in METRICS}
-    rows = []
     drift = abs(off["p50_ms"] - off2["p50_ms"])
-    rows.append((drift <= GATE["drift_ms"], f"the two Off sets agree: p50 {off['p50_ms']:.2f} and {off2['p50_ms']:.2f} ms differ by {drift:.2f} ms (at most {GATE['drift_ms']})"))
+    dfps = abs(on["fps"] - off_mean["fps"])
+    dm = on["missed_refresh_percent"] - off_mean["missed_refresh_percent"]
+    texts = [f"the two Off sets agree: p50 {off['p50_ms']:.2f} and {off2['p50_ms']:.2f} ms differ by {drift:.2f} ms (at most {GATE['drift_ms']})"]
     for key in ("p50_ms", "p95_ms"):
         d = on[key] - off_mean[key]
-        rows.append((d <= GATE["frame_ms"], f"{key.replace('_ms', '')} with the flowers: {on[key]:.2f} ms against {off_mean[key]:.2f} ms Off, difference {d:+.2f} ms (at most +{GATE['frame_ms']})"))
-    rows.append((on["fps"] >= fps_floor, f"fps with the flowers {on['fps']:.2f} (at least {fps_floor:g})"))
-    dfps = abs(on["fps"] - off_mean["fps"])
-    rows.append((dfps <= GATE["fps_delta"], f"fps differs from Off by {dfps:.2f} (at most {GATE['fps_delta']})"))
-    dm = on["missed_refresh_percent"] - off_mean["missed_refresh_percent"]
-    rows.append((dm <= GATE["missed_points"], f"missed refreshes {on['missed_refresh_percent']:.1f} % against {off_mean['missed_refresh_percent']:.1f} % Off, difference {dm:+.1f} points (at most +{GATE['missed_points']})"))
-    return all(ok for ok, _ in rows), rows
+        texts.append(f"{key.replace('_ms', '')} with the flowers: {on[key]:.2f} ms against {off_mean[key]:.2f} ms Off, difference {d:+.2f} ms (at most +{GATE['frame_ms']})")
+    texts += [f"fps with the flowers {on['fps']:.2f} (at least {fps_floor:g})",
+              f"fps differs from Off by {dfps:.2f} (at most {GATE['fps_delta']})",
+              f"missed refreshes {on['missed_refresh_percent']:.1f} % against {off_mean['missed_refresh_percent']:.1f} % Off, difference {dm:+.1f} points (at most +{GATE['missed_points']})"]
+    return all(passes), list(zip(passes, texts))
 
 
 def level_facts(level_ref: str | None) -> list[str]:

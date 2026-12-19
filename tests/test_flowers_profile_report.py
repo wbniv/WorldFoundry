@@ -141,3 +141,32 @@ def test_a_thirty_fps_scene_passes_with_a_thirty_fps_floor_and_fails_the_sixty_f
     base = ["--off", str(dirs[0]), "--on", str(dirs[1]), "--off-again", str(dirs[2])]
     assert report.main(base + ["--out", str(tmp_path / "default")]) == 1
     assert report.main(base + ["--out", str(tmp_path / "thirty"), "--fps-floor", "29.5"]) == 0
+
+
+# ---- the report sits on the shared cast1 measurement module (docs/howto/cuckoo-clock-village/measuring-on-cast1/presented.py)
+
+def test_the_statistics_and_the_gate_come_from_the_shared_module(tmp_path):
+    """The report keeps no second copy of the statistics: its checks pass or fail exactly where the module's gate does, for
+    every input the report is run on, and the 59 fps floor is the report's own setting on the module's gate."""
+    shared = report.presented
+    assert report.load_runs is shared.load_runs and report.trimmed is shared.trimmed and report.pss is shared.pss
+    assert report.GATE == dict(shared.GATE, fps_floor=59.0) and shared.GATE["fps_floor"] == 29.5
+    cases = {"cheap": ((16.7, 18.0), (17.0, 18.6), (16.8, 18.1)), "costly": ((16.7, 18.0), (18.2, 20.5), (16.8, 18.1)),
+             "drift": ((16.7, 18.0), (16.9, 18.2), (17.6, 19.0)), "slow": ((16.7, 18.0), dict(p50=16.8, p95=18.0, fps=58.0, missed=4.5), (16.7, 18.0))}
+    for name, (a, b, c) in cases.items():
+        sets = [report.summarise(report.load_runs(make(tmp_path / name / n, *x) if isinstance(x, tuple) else make(tmp_path / name / n, **x)))
+                for n, x in (("off", a), ("on", b), ("off2", c))]
+        for floor in (59.0, 29.5):
+            ok, rows = report.verdict(*sets, fps_floor=floor)
+            result, checks = shared.verdict(*sets, dict(report.GATE, fps_floor=floor))
+            assert [g for g, _ in rows] == [g for g, _ in checks], (name, floor)
+            assert ok == (result == "PASS"), (name, floor)
+
+
+def test_the_report_files_keep_their_shape(tmp_path):
+    """The module's summary has a GL mtrack column the flowers report never had: report.json and the table do not grow it."""
+    code, out = run(tmp_path, (16.7, 18.0), (17.0, 18.6), (16.8, 18.1))
+    sets = json.loads((out / "report.json").read_text())["sets"]
+    assert code == 0 and list(sets["On"]) == ["fps", "p50_ms", "p90_ms", "p95_ms", "p99_ms", "worst_ms", "missed_refresh_percent",
+                                              "runs", "pss_kib", "thermal_max"]
+    assert "GL mtrack" not in (out / "report.md").read_text()

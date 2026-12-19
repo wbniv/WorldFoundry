@@ -1,31 +1,39 @@
 #!/usr/bin/env python3
-"""Summarize five-second engine frame windows collected during an Android Dream."""
+"""Summarize five-second engine frame windows collected during an Android Dream.
+
+Reads the windows with the shared cast1 measurement module, `frame_profile.py`
+(docs/howto/cuckoo-clock-village/measuring-on-cast1/): engine frames divided by the
+window's steady-clock length. A logcat's repeated lines are merged and its prefixes
+are ignored, so a coordinator log can be given as it is. For the CPU time of those
+frames, or an A/B/A comparison, use `frame_profile.py` itself.
+"""
 
 import argparse
-import re
+import importlib.util
 from pathlib import Path
 
-WINDOW = re.compile(r"^frame-window: start-ns=(\d+) end-ns=(\d+)$")
-TOTAL = re.compile(r"^frame-profile: total frames=(\d+)\b")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _frame_profile():
+    path = ROOT / "docs/howto/cuckoo-clock-village/measuring-on-cast1/frame_profile.py"
+    spec = importlib.util.spec_from_file_location("measuring_frame_profile", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+frame_profile = _frame_profile()
 
 
 def frame_rates(path):
-    window = None
-    for line in path.read_text(errors="replace").splitlines():
-        match = WINDOW.match(line)
-        if match:
-            window = tuple(map(int, match.groups()))
-            continue
-        match = TOTAL.match(line)
-        if match and window:
-            start, end = window
-            if end > start:
-                yield int(match.group(1)) * 1_000_000_000 / (end - start)
-            window = None
+    for window in frame_profile.windows(path.read_text(errors="replace")):
+        if window["seconds"] > 0:
+            yield window["fps"]
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("logs", nargs="+", type=Path)
     args = parser.parse_args()
     print("| Engine log | Windows | Min FPS | Max FPS |")
