@@ -7,6 +7,10 @@ SharedArrayBuffer — so **no COOP/COEP headers are required**.
 Plan: [docs/plans/2026-06-11-web-canvas-port.md](../docs/plans/2026-06-11-web-canvas-port.md) ·
 Feasibility: [docs/investigations/2026-06-11-web-canvas-embedding.md](../docs/investigations/2026-06-11-web-canvas-embedding.md)
 
+For an experimental JavaScript build, see [Run World Foundry in a browser
+without native WebAssembly](../docs/howto/wf-game-without-webassembly.md).
+It reuses the web build and still requires WebGL 2.
+
 ## Build & run locally
 
 ```sh
