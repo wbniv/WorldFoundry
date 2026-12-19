@@ -1,11 +1,17 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/855f939ff) | TODO and plan: Phase 1 of stop-tracking is done; two corrections to the census proposal |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/fbece2288) | TODO and plan: the level drift is closed, Phase 0 is done, Phase 1 is next |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/a3bbde3be) | Stop-tracking plan: Phase 0 census results |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/c7fbd9cb2) | Level plan: D1 and D2 decided; list the 66 levels behind the 123 files |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b32fce747) | Plan: stop tracking built levels and mesh pieces (for Will's review) |
 
 <!--history-meta v1
+855f939ff	author	Will Norris
+855f939ff	added	5
+855f939ff	deleted	0
+855f939ff	files	1
+855f939ff	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 fbece2288	author	Will Norris
 fbece2288	added	4
 fbece2288	deleted	0
