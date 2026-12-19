@@ -1922,7 +1922,7 @@ tasks:
       - python3 scripts/pack-clocks-bundle.py
 
   levels-census:
-    desc: "Census of every tracked .iff: kind, the producer that writes it (found by running every level build in a fresh clone, in the Blender image) and whether it rebuilds byte for byte → build-docker/level-census/census.json; long (every Blender level build). task levels-census [-- --ref REF --only NAME,... --keep-clone]; plan docs/plans/2026-12-18-stop-tracking-built-levels.md, Phase 0"
+    desc: "Census of every tracked .iff: kind, the producer that writes it (found by running every level build in a fresh clone, in the Blender image) and whether it rebuilds byte for byte → build-docker/level-census/census.json; long (every Blender level build). task levels-census [-- --ref REF --only NAME,... --keep-clone --reuse-clone --update]; plan docs/plans/2026-12-18-stop-tracking-built-levels.md, Phase 0"
     cmds:
       - python3 scripts/level-census.py {{.CLI_ARGS}}
 

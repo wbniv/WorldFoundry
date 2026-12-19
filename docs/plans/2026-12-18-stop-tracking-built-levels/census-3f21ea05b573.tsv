@@ -1,0 +1,1359 @@
+# level census of 3f21ea05b5736a6adf5a72076feac1e3ad1f9c76 (2026-12-19T09:13:46Z to 2026-12-19T10:35:05Z), image wf-blender:local 32a0a1a28a9b; scripts/level-census.py, docs/plans/2026-12-18-stop-tracking-built-levels.md Phase 0
+path	kind	result	symlink	committed_size	built_size	producers	failed_producers
+android/app/src/condo/assets/cd.iff	fixture	none	../../../../../wflevels/condo-cd.iff	0			
+android/app/src/qbert/assets/cd.iff	fixture	none	../../../../../wflevels/qbert-cd.iff	0			
+android/app/src/smb/assets/cd.iff	fixture	none	../../../../../wflevels/smb-menu-cd.iff	0			
+android/app/src/snowgoons/assets/cd.iff	fixture	none	../../../../../wflevels/snowgoons-cd.iff	0			
+android/screensaver/src/aquarium/assets/cd.iff	fixture	none	../../../../../wflevels/aquarium-screensaver-cd.iff	0			
+android/screensaver/src/aquarium/assets/menu-cd.iff	fixture	none	../../../../../wflevels/aquarium-menu-cd.iff	0			
+android/screensaver/src/clocks/assets/cd.iff	fixture	none	../../../../../wflevels/clocks-cd.iff	0			
+android/screensaver/src/planted/assets/cd.iff	fixture	none	../../../../../wflevels/planted-screensaver-cd.iff	0			
+android/screensaver/src/seahorse/assets/cd.iff	fixture	none	../../../../../wflevels/seahorse-screensaver-cd.iff	0			
+docs/diagnostics/t4-teleport-audit/fixture-fixed/teleport_regression-standalone.iff	fixture	none		65536			
+docs/diagnostics/t4-teleport-audit/fixture-follow/teleport_regression-standalone.iff	fixture	none		65536			
+docs/diagnostics/unloaded-actor/fixture/teleport_regression-standalone.iff	fixture	none		65536			
+wflevels/anamorphic_shards-standalone.iff	standalone	identical		2969600		clocks:anamorphic_shards	
+wflevels/anamorphic_shards.iff	level	identical		88064		clocks:anamorphic_shards	
+wflevels/aquarium-standalone.iff	standalone	identical		6531072		aquarium:aquarium	
+wflevels/aquarium.iff	level	identical		194560		aquarium:aquarium	
+wflevels/aquarium/anemone.iff	piece	identical		4304		aquarium:aquarium	
+wflevels/aquarium/anemone_tent_back_c.iff	piece	identical		5768		aquarium:aquarium	
+wflevels/aquarium/anemone_tent_back_l.iff	piece	identical		4664		aquarium:aquarium	
+wflevels/aquarium/anemone_tent_back_r.iff	piece	identical		4664		aquarium:aquarium	
+wflevels/aquarium/anemone_tent_front_c.iff	piece	identical		3560		aquarium:aquarium	
+wflevels/aquarium/anemone_tent_front_l.iff	piece	identical		4664		aquarium:aquarium	
+wflevels/aquarium/anemone_tent_front_r.iff	piece	identical		4664		aquarium:aquarium	
+wflevels/aquarium/clownfish_body.iff	piece	identical		8728		aquarium:aquarium	
+wflevels/aquarium/clownfish_dorsal.iff	piece	identical		1568		aquarium:aquarium	
+wflevels/aquarium/clownfish_hull.iff	piece	identical		8728		aquarium:aquarium	
+wflevels/aquarium/clownfish_pec_far.iff	piece	identical		1248		aquarium:aquarium	
+wflevels/aquarium/clownfish_pec_near.iff	piece	identical		1248		aquarium:aquarium	
+wflevels/aquarium/clownfish_tail.iff	piece	identical		1728		aquarium:aquarium	
+wflevels/aquarium/rock.iff	piece	identical		1712		aquarium:aquarium	
+wflevels/aquarium/room_backdrop.iff	piece	identical		408		aquarium:aquarium	
+wflevels/aquarium/sand.iff	piece	identical		10008		aquarium:aquarium	
+wflevels/aquarium/stand.iff	piece	identical		848		aquarium:aquarium	
+wflevels/aquarium/tank_front_collider.iff	piece	identical		584		aquarium:aquarium	
+wflevels/aquarium/tank_rim.iff	piece	identical		1360		aquarium:aquarium	
+wflevels/aquarium/tank_shell.iff	piece	identical		19376		aquarium:aquarium	
+wflevels/aquarium/tiger_barb_mesh.iff	piece	none		3144			
+wflevels/aquarium/tiger_barb_quad.iff	piece	none		408			
+wflevels/aquarium/tiger_barb_refined.iff	piece	none		4024			
+wflevels/aquarium_arowana-standalone.iff	standalone	identical		3233792		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana.iff	level	identical		352256		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_anal.iff	piece	identical		5824		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_barbel_far.iff	piece	identical		1384		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_barbel_near.iff	piece	identical		1384		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_body.iff	piece	identical		126216		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_dorsal.iff	piece	identical		5824		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_pec_far.iff	piece	identical		2704		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_pec_near.iff	piece	identical		2704		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_pelvic_far.iff	piece	identical		2704		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_pelvic_near.iff	piece	identical		2704		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/ar_tail.iff	piece	identical		6416		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/back_air.iff	piece	identical		424		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/floor.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/front_collider.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/player_hull.iff	piece	identical		126216		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/rim.iff	piece	identical		1256		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/room_backdrop.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/stand.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/tank_base.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/tank_end_1.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/tank_end__1.iff	piece	identical		584		aquarium:aquarium_arowana	
+wflevels/aquarium_arowana/water_back.iff	piece	identical		4688		aquarium:aquarium_arowana	
+wflevels/aquarium_betta-standalone.iff	standalone	identical		3110912		aquarium:aquarium_betta	
+wflevels/aquarium_betta.iff	level	identical		229376		aquarium:aquarium_betta	
+wflevels/aquarium_betta/anal.iff	piece	identical		15592		aquarium:aquarium_betta	
+wflevels/aquarium_betta/back_air.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/body.iff	piece	identical		31240		aquarium:aquarium_betta	
+wflevels/aquarium_betta/broad_leaf_plants.iff	piece	identical		18824		aquarium:aquarium_betta	
+wflevels/aquarium_betta/dorsal.iff	piece	identical		14312		aquarium:aquarium_betta	
+wflevels/aquarium_betta/far_pectoral.iff	piece	identical		6696		aquarium:aquarium_betta	
+wflevels/aquarium_betta/far_pelvic.iff	piece	identical		8360		aquarium:aquarium_betta	
+wflevels/aquarium_betta/floor.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/front_collider.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/near_pectoral.iff	piece	identical		6696		aquarium:aquarium_betta	
+wflevels/aquarium_betta/near_pelvic.iff	piece	identical		8360		aquarium:aquarium_betta	
+wflevels/aquarium_betta/player_hull.iff	piece	identical		8024		aquarium:aquarium_betta	
+wflevels/aquarium_betta/rim.iff	piece	identical		1256		aquarium:aquarium_betta	
+wflevels/aquarium_betta/room_backdrop.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/siam_pavilion.iff	piece	identical		23936		aquarium:aquarium_betta	
+wflevels/aquarium_betta/stand.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/tail.iff	piece	identical		21960		aquarium:aquarium_betta	
+wflevels/aquarium_betta/tank_base.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/tank_end_1.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/tank_end__1.iff	piece	identical		584		aquarium:aquarium_betta	
+wflevels/aquarium_betta/water_back.iff	piece	identical		4688		aquarium:aquarium_betta	
+wflevels/aquarium_blue_shrimp-standalone.iff	standalone	identical		3209216		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp.iff	level	identical		327680		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/back_air.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/branching_wood.iff	piece	identical		3912		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/front_collider.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/jelly_antennae.iff	piece	identical		2664		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/jelly_body.iff	piece	identical		5624		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/jelly_legs_far.iff	piece	identical		3496		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/jelly_legs_near.iff	piece	identical		3496		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/jelly_tail.iff	piece	identical		6112		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/moss_patches.iff	piece	identical		28208		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/plants.iff	piece	identical		114440		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/rock_0.iff	piece	identical		1248		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/rock_1.iff	piece	identical		1248		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/rock_2.iff	piece	identical		1248		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/room_backdrop.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/sand.iff	piece	identical		18056		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/shrimp_antennae.iff	piece	identical		2640		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/shrimp_body.iff	piece	identical		5008		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/shrimp_hull.iff	piece	identical		5008		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/shrimp_legs_far.iff	piece	identical		3472		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/shrimp_legs_near.iff	piece	identical		3472		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/shrimp_tail.iff	piece	identical		4160		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/stand.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/tank_base.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/tank_end_1.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/tank_end__1.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/tank_rim.iff	piece	identical		1448		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_0.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_1.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_10.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_11.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_2.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_3.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_4.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_5.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_6.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_7.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_8.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_blue_shrimp/water_back_9.iff	piece	identical		584		aquarium:aquarium_blue_shrimp	
+wflevels/aquarium_discus-standalone.iff	standalone	identical		3592192		aquarium:aquarium_discus	
+wflevels/aquarium_discus.iff	level	identical		700416		aquarium:aquarium_discus	
+wflevels/aquarium_discus/discus.iff	piece	identical		8448		aquarium:aquarium_discus	
+wflevels/aquarium_discus/room_backdrop.iff	piece	identical		408		aquarium:aquarium_discus	
+wflevels/aquarium_discus/sand.iff	piece	identical		10008		aquarium:aquarium_discus	
+wflevels/aquarium_discus/stand.iff	piece	identical		848		aquarium:aquarium_discus	
+wflevels/aquarium_discus/tank_front_collider.iff	piece	identical		584		aquarium:aquarium_discus	
+wflevels/aquarium_discus/tank_rim.iff	piece	identical		1360		aquarium:aquarium_discus	
+wflevels/aquarium_discus/tank_shell.iff	piece	identical		19376		aquarium:aquarium_discus	
+wflevels/aquarium_idle-standalone.iff	standalone	different		79872	86016	blender:aquarium_idle	
+wflevels/aquarium_idle.iff	level	different		75776	81920	blender:aquarium_idle	
+wflevels/aquarium_jellyfish-standalone.iff	standalone	identical		3024896		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish.iff	level	identical		143360		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/arms.iff	piece	identical		4988		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/back_air.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/bell.iff	piece	identical		9736		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/floor.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/fringe.iff	piece	none		5264			
+wflevels/aquarium_jellyfish/front_collider.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/jelly_full.iff	piece	identical		14408		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/player_hull.iff	piece	identical		9736		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/rim.iff	piece	identical		1256		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/room_backdrop.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/rounded_display.iff	piece	identical		10856		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/stand.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/tank_base.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/tank_end_1.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/tank_end__1.iff	piece	identical		584		aquarium:aquarium_jellyfish	
+wflevels/aquarium_jellyfish/water_back.iff	piece	identical		4688		aquarium:aquarium_jellyfish	
+wflevels/aquarium_lionfish-standalone.iff	standalone	identical		3491840		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish.iff	level	identical		610304		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/back_air.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/body.iff	piece	none		10904			
+wflevels/aquarium_lionfish/far_fin.iff	piece	none		2536			
+wflevels/aquarium_lionfish/floor.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/front_collider.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/goldfish.iff	piece	identical		3096		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/lionfish.iff	piece	identical		143636		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/low_rock_0.iff	piece	identical		1168		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/low_rock_1.iff	piece	identical		1168		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/low_rock_2.iff	piece	identical		1168		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/low_rock_3.iff	piece	identical		1168		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/lower_mouth.iff	piece	none		2672			
+wflevels/aquarium_lionfish/near_fin.iff	piece	none		2536			
+wflevels/aquarium_lionfish/player_hull.iff	piece	identical		93568		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/rim.iff	piece	identical		1256		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/room_backdrop.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/stand.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/tail.iff	piece	none		1776			
+wflevels/aquarium_lionfish/tank_base.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/tank_end_1.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/tank_end__1.iff	piece	identical		584		aquarium:aquarium_lionfish	
+wflevels/aquarium_lionfish/upper_mouth.iff	piece	none		2672			
+wflevels/aquarium_lionfish/water_back.iff	piece	identical		4688		aquarium:aquarium_lionfish	
+wflevels/aquarium_plants-standalone.iff	standalone	identical		4585472		aquarium:aquarium_plants	
+wflevels/aquarium_plants.iff	level	identical		1703936		aquarium:aquarium_plants	
+wflevels/aquarium_plants/back_air.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/floor.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/front_collider.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/goby_grazing_rock_0.iff	piece	identical		2904		aquarium:aquarium_plants	
+wflevels/aquarium_plants/goby_grazing_rock_1.iff	piece	identical		2904		aquarium:aquarium_plants	
+wflevels/aquarium_plants/goby_grazing_rock_2.iff	piece	identical		2904		aquarium:aquarium_plants	
+wflevels/aquarium_plants/navigation_target.iff	piece	none		584			
+wflevels/aquarium_plants/plant_broad_groups.iff	piece	none		24896			
+wflevels/aquarium_plants/plant_chunk_00.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_01.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_02.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_03.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_04.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_05.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_06.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_chunk_07.iff	piece	identical		408		aquarium:aquarium_plants	
+wflevels/aquarium_plants/plant_foreground.iff	piece	none		14960			
+wflevels/aquarium_plants/plant_rear_stems.iff	piece	none		19712			
+wflevels/aquarium_plants/rainbow_goby_body.iff	piece	identical		10168		aquarium:aquarium_plants	
+wflevels/aquarium_plants/rainbow_goby_fins.iff	piece	identical		8412		aquarium:aquarium_plants	
+wflevels/aquarium_plants/rim.iff	piece	identical		1256		aquarium:aquarium_plants	
+wflevels/aquarium_plants/room_backdrop.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/sea_urchin.iff	piece	identical		79976		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_branch.iff	piece	identical		5016		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_f_body.iff	piece	identical		193784		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_f_fins.iff	piece	identical		2396		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_m_body.iff	piece	identical		193784		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_m_fins.iff	piece	identical		2396		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_post_2.iff	piece	identical		4096		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_post_3.iff	piece	identical		4096		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_post_4.iff	piece	identical		4096		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_post_5.iff	piece	identical		4096		aquarium:aquarium_plants	
+wflevels/aquarium_plants/seahorse_whip.iff	piece	identical		4096		aquarium:aquarium_plants	
+wflevels/aquarium_plants/stand.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/tank_base.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/tank_end_1.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/tank_end__1.iff	piece	identical		584		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_0.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_1.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_2.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_3.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_4.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_5.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_6.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_spine_7.iff	piece	identical		1456		aquarium:aquarium_plants	
+wflevels/aquarium_plants/urchin_tube_foot.iff	piece	identical		1796		aquarium:aquarium_plants	
+wflevels/aquarium_plants/water_back.iff	piece	identical		4688		aquarium:aquarium_plants	
+wflevels/aquarium_sea_stars-standalone.iff	standalone	identical		4874240		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars.iff	level	identical		1992704		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_grass.iff	piece	identical		27176		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_ledge.iff	piece	identical		1160		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_player_hull.iff	piece	identical		584		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_rock_proxy0.iff	piece	identical		584		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_rock_proxy1.iff	piece	identical		584		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_rock_proxy2.iff	piece	identical		584		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_rocks.iff	piece	identical		51128		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/sea_shell.iff	piece	identical		1208		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/star_brittle.iff	piece	identical		466788		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/star_chip.iff	piece	identical		111716		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/star_cushion.iff	piece	identical		70744		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/star_fromia.iff	piece	identical		103932		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/star_linckia.iff	piece	identical		168892		aquarium:aquarium_sea_stars	
+wflevels/aquarium_sea_stars/star_sand.iff	piece	identical		200572		aquarium:aquarium_sea_stars	
+wflevels/aquarium_thai_reef-standalone.iff	standalone	identical		9547776		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef.iff	level	identical		6666240		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/featherdusters.iff	piece	identical		66464		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/featherstar.iff	piece	identical		330776		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/flowerpotcoral.iff	piece	identical		248496		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/giantclam.iff	piece	identical		41580		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/guardcrab.iff	piece	identical		27000		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/hermitcrab.iff	piece	identical		16056		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/kit_crust.iff	piece	identical		2000		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/kit_cups.iff	piece	identical		12920		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/kit_zoanthid.iff	piece	identical		19528		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/leathercoral.iff	piece	identical		83648		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/nudibranch.iff	piece	identical		41424		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/player_hull.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_arch.iff	piece	identical		180888		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_boxfish.iff	piece	identical		19892		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_hard_left.iff	piece	identical		374928		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_hard_right.iff	piece	identical		122072		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_humbug.iff	piece	identical		9592		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_ledge.iff	piece	identical		49200		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_left.iff	piece	identical		192008		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_life_arch.iff	piece	identical		331288		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_life_left.iff	piece	identical		395896		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_life_left_1.iff	piece	identical		108960		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_life_right.iff	piece	identical		396744		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_life_right_1.iff	piece	identical		84792		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_pillars.iff	piece	identical		55608		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_right.iff	piece	identical		201552		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_shell.iff	piece	identical		43392		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/reef_tall.iff	piece	identical		54528		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/rockcolliderarch.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/rockcolliderledge.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/rockcolliderleft.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/rockcolliderpillars.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/rockcolliderright.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/rockcollidertall.iff	piece	identical		584		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/seafan.iff	piece	identical		46848		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/shrimpone.iff	piece	identical		23144		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/shrimptwo.iff	piece	identical		23144		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef/wormcrowns.iff	piece	identical		170556		aquarium:aquarium_thai_reef	
+wflevels/aquarium_thai_reef_anime-standalone.iff	standalone	identical		9324544		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime.iff	level	identical		6443008		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/featherdusters.iff	piece	identical		66464		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/featherstar.iff	piece	identical		330776		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/flowerpotcoral.iff	piece	identical		248496		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/giantclam.iff	piece	identical		41580		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/guardcrab.iff	piece	identical		106264		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/hermitcrab.iff	piece	identical		16056		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/kit_crust.iff	piece	identical		2000		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/kit_cups.iff	piece	identical		12920		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/kit_zoanthid.iff	piece	identical		19528		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/leathercoral.iff	piece	identical		83648		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/nudibranch.iff	piece	identical		41424		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/player_hull.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_arch.iff	piece	identical		93808		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_boxfish.iff	piece	identical		47348		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_hard_left.iff	piece	identical		699400		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_hard_right.iff	piece	identical		262088		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_humbug.iff	piece	identical		24840		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_ledge.iff	piece	identical		24464		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_left.iff	piece	identical		104192		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_life_arch.iff	piece	identical		189832		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_life_left.iff	piece	identical		217696		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_life_left_1.iff	piece	identical		59808		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_life_right.iff	piece	identical		210432		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_life_right_1.iff	piece	identical		46728		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_pillars.iff	piece	identical		23472		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_right.iff	piece	identical		109056		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_shell.iff	piece	identical		43392		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/reef_tall.iff	piece	identical		24672		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/rockcolliderarch.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/rockcolliderledge.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/rockcolliderleft.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/rockcolliderpillars.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/rockcolliderright.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/rockcollidertall.iff	piece	identical		584		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/seafan.iff	piece	identical		46848		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/shrimpone.iff	piece	identical		92328		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/shrimptwo.iff	piece	identical		92328		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_thai_reef_anime/wormcrowns.iff	piece	identical		170556		aquarium:aquarium_thai_reef_anime	
+wflevels/aquarium_tiger_barbs-standalone.iff	standalone	identical		3119104		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs.iff	level	identical		237568		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/room_backdrop.iff	piece	identical		408		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/sand.iff	piece	identical		10008		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/stand.iff	piece	identical		848		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/tank_front_collider.iff	piece	identical		584		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/tank_rim.iff	piece	identical		1360		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/tank_shell.iff	piece	identical		19376		aquarium:aquarium_tiger_barbs	
+wflevels/aquarium_tiger_barbs/tiger_barb_refined.iff	piece	identical		4024		aquarium:aquarium_tiger_barbs	
+wflevels/balcony_window-standalone.iff	standalone	different		2564096	2566144	build-level:balcony_window	wflevels/balcony_window/build.py
+wflevels/balcony_window.iff	level	different		2560000	2562048	build-level:balcony_window	wflevels/balcony_window/build.py
+wflevels/balcony_window/battery_bms.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_catch1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_catch2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_catchbase.iff	piece	failed		3368			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_catchpad1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_catchpad2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_fill60.iff	piece	failed		616			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_fixings.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_magnets.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_mesh.iff	piece	failed		424			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_pv60.iff	piece	failed		1152			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_pvsection.iff	piece	failed		2192			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_pvstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_rain.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_raincaps.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_rainsection.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_rainstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_rim.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_rimadapter.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screen.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screen_section.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screenbase.iff	piece	failed		6440			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screenlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screenlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screenlowerlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_screenlowerlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_seals.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_seatpads.iff	piece	failed		1832			wflevels/balcony_window/build.py
+wflevels/balcony_window/c1_shoes.iff	piece	failed		1352			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_catch1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_catch2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_catchbase.iff	piece	failed		3368			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_catchpad1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_catchpad2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_fill60.iff	piece	failed		616			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_fixings.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_magnets.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_mesh.iff	piece	failed		424			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_pv60.iff	piece	failed		1152			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_pvsection.iff	piece	failed		2192			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_pvstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_rain.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_raincaps.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_rainsection.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_rainstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_rim.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_rimadapter.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screen.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screen_section.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screenbase.iff	piece	failed		6440			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screenlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screenlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screenlowerlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_screenlowerlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_seals.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_seatpads.iff	piece	failed		1832			wflevels/balcony_window/build.py
+wflevels/balcony_window/c2_shoes.iff	piece	failed		1352			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_catch1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_catch2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_catchbase.iff	piece	failed		3368			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_catchpad1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_catchpad2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_fill60.iff	piece	failed		616			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_fixings.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_magnets.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_mesh.iff	piece	failed		424			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_pv60.iff	piece	failed		1152			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_pvsection.iff	piece	failed		2192			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_pvstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_rain.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_raincaps.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_rainsection.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_rainstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_rim.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_rimadapter.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screen.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screen_section.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screenbase.iff	piece	failed		6440			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screenlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screenlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screenlowerlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_screenlowerlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_seals.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_seatpads.iff	piece	failed		1832			wflevels/balcony_window/build.py
+wflevels/balcony_window/c3_shoes.iff	piece	failed		1352			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_catch1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_catch2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_catchbase.iff	piece	failed		3368			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_catchpad1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_catchpad2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_fill60.iff	piece	failed		616			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_fixings.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_magnets.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_mesh.iff	piece	failed		424			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_pv60.iff	piece	failed		1152			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_pvsection.iff	piece	failed		2192			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_pvstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_rain.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_raincaps.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_rainsection.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_rainstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_rim.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_rimadapter.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screen.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screen_section.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screenbase.iff	piece	failed		6440			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screenlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screenlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screenlowerlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_screenlowerlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_seals.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_seatpads.iff	piece	failed		1832			wflevels/balcony_window/build.py
+wflevels/balcony_window/c4_shoes.iff	piece	failed		1352			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_catch1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_catch2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_catchbase.iff	piece	failed		3368			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_catchpad1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_catchpad2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_fill60.iff	piece	failed		616			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_fixings.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_magnets.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_mesh.iff	piece	failed		424			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_pv60.iff	piece	failed		1152			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_pvsection.iff	piece	failed		2192			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_pvstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_rain.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_raincaps.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_rainsection.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_rainstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_rim.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_rimadapter.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screen.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screen_section.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screenbase.iff	piece	failed		6440			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screenlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screenlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screenlowerlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_screenlowerlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_seals.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_seatpads.iff	piece	failed		1832			wflevels/balcony_window/build.py
+wflevels/balcony_window/c5_shoes.iff	piece	failed		1352			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_catch1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_catch2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_catchbase.iff	piece	failed		3368			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_catchpad1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_catchpad2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_fill60.iff	piece	failed		616			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_fixings.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_magnets.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_mesh.iff	piece	failed		424			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_pv60.iff	piece	failed		1152			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_pvsection.iff	piece	failed		2192			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_pvstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_rain.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_raincaps.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_rainsection.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_rainstrike.iff	piece	failed		2408			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_rim.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_rimadapter.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screen.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screen_section.iff	piece	failed		2216			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screenbase.iff	piece	failed		6440			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screenlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screenlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screenlowerlock1.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_screenlowerlock2.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_seals.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_seatpads.iff	piece	failed		1832			wflevels/balcony_window/build.py
+wflevels/balcony_window/c6_shoes.iff	piece	failed		1352			wflevels/balcony_window/build.py
+wflevels/balcony_window/dc12v.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/dc24v.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/dc_wiring.iff	piece	failed		3536			wflevels/balcony_window/build.py
+wflevels/balcony_window/existing24vstrip.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/floor.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/headgapwitness.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/headlegend.iff	piece	failed		600			wflevels/balcony_window/build.py
+wflevels/balcony_window/highlight1.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/highlight2.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/highlight3.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/highlight4.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/highlight5.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/highlight6.iff	piece	failed		1256			wflevels/balcony_window/build.py
+wflevels/balcony_window/insertrail.iff	piece	failed		824			wflevels/balcony_window/build.py
+wflevels/balcony_window/inspectionfooter.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/inspectionkeys.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/jointlegend.iff	piece	failed		600			wflevels/balcony_window/build.py
+wflevels/balcony_window/labels.iff	piece	failed		1976			wflevels/balcony_window/build.py
+wflevels/balcony_window/liftwitness.iff	piece	failed		1448			wflevels/balcony_window/build.py
+wflevels/balcony_window/metreruler.iff	piece	failed		3656			wflevels/balcony_window/build.py
+wflevels/balcony_window/mppt.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/outerstops.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/overviewlegend.iff	piece	failed		648			wflevels/balcony_window/build.py
+wflevels/balcony_window/perimeter.iff	piece	failed		3272			wflevels/balcony_window/build.py
+wflevels/balcony_window/player.iff	piece	failed		6864			wflevels/balcony_window/build.py
+wflevels/balcony_window/protection.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/pv_connected.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/balcony_window/pv_isolated.iff	piece	failed		824			wflevels/balcony_window/build.py
+wflevels/balcony_window/pvlegend.iff	piece	failed		600			wflevels/balcony_window/build.py
+wflevels/balcony_window/screenlegend.iff	piece	failed		744			wflevels/balcony_window/build.py
+wflevels/balcony_window/screenlift.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/screenliftwitness.iff	piece	failed		1160			wflevels/balcony_window/build.py
+wflevels/balcony_window/screenrelease.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/silllegend.iff	piece	failed		600			wflevels/balcony_window/build.py
+wflevels/balcony_window/solarhandling.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/steplegend0.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/steplegend1.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/steplegend2.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/steplegend3.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/steplegend4.iff	piece	failed		408			wflevels/balcony_window/build.py
+wflevels/balcony_window/studiobackdrop.iff	piece	failed		872			wflevels/balcony_window/build.py
+wflevels/balcony_window/taga.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagb.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagc.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagd.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tage.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagf.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagg.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagj.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/tagrim.iff	piece	failed		784			wflevels/balcony_window/build.py
+wflevels/balcony_window/wallcontext.iff	piece	failed		584			wflevels/balcony_window/build.py
+wflevels/bamboo_tipper_pond-standalone.iff	standalone	identical		5394432		clocks:bamboo_tipper_pond	
+wflevels/bamboo_tipper_pond.iff	level	identical		559104		clocks:bamboo_tipper_pond	
+wflevels/baseline-standalone.iff	standalone	failed		1384448			wflevels/baseline/build.py
+wflevels/baseline.iff	level	failed		1380352			wflevels/baseline/build.py
+wflevels/basic/basic.iff	subfolder	failed		73728			build-level:basic
+wflevels/cd_full.iff	level	none		4734976			
+wflevels/condo_639_640-standalone.iff	standalone	different		2435072	2437120	build-level:condo_639_640	blender:condo_639_640
+wflevels/condo_639_640.iff	level	different		2430976	2433024	build-level:condo_639_640	blender:condo_639_640
+wflevels/condo_639_640/639_balcony_north_jamb.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_pony_wall.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_bar.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_cassette.iff	piece	failed		1808			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_guide_n.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_guide_s.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_0.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_1.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_2.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_3.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_4.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_5.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_6.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_slat_7.iff	piece	failed		952			blender:condo_639_640
+wflevels/condo_639_640/639_balcony_shade_switch.iff	piece	failed		1136			blender:condo_639_640
+wflevels/condo_639_640/639_bath_n_e_wall.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_bath_s_e_wall_doo_9132.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_bath_s_e_wall_jamb0.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_bath_s_e_wall_jamb1.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_bath_s_n_wall.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_consumer_unit.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_daikin_18k_guest_b546.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_daikin_18k_guest_d870.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_daikin_drain.iff	piece	failed		4640			blender:condo_639_640
+wflevels/condo_639_640/639_daikin_lineset.iff	piece	failed		4136			blender:condo_639_640
+wflevels/condo_639_640/639_daikin_power.iff	piece	failed		4136			blender:condo_639_640
+wflevels/condo_639_640/639_front_strip_s_wal_6196.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_front_strip_s_wal_97eb.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_front_strip_s_wal_9daf.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_front_strip_s_wal_a77d.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_front_strip_s_wal_f6c7.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_guest_project_wall.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_kitchen_n_wall_do_8213.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_kitchen_n_wall_do_c21b.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_kitchen_n_wall_jamb0.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_kitchen_n_wall_jamb1.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_kitchen_n_wall_jamb2.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/639_patio_grass.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/639_project_door_panel_0.iff	piece	failed		11024			blender:condo_639_640
+wflevels/condo_639_640/639_project_door_panel_1.iff	piece	failed		2256			blender:condo_639_640
+wflevels/condo_639_640/639_project_door_panel_2.iff	piece	failed		2256			blender:condo_639_640
+wflevels/condo_639_640/639_window_1.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_closet_divider.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_closet_s_wal_0083.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_closet_s_wal_200d.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_closet_s_wal_5139.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_closet_s_wal_61af.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_closet_s_wal_724f.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_s_w_wall_doo_9831.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_s_w_wall_jamb0.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_bath_s_w_wall_jamb1.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_consumer_unit.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_curve_window_1.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_curve_window_2.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_curve_window_3.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_curve_window_4.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_curve_window_5.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_curve_window_6.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_living_nw_column.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_master_bed_s_door_9839.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_master_bed_s_wall_e.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_master_bed_s_wall_w.iff	piece	failed		992			blender:condo_639_640
+wflevels/condo_639_640/640_master_bed_s_wall_w2.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_midea_24k_master_219b.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_midea_24k_master_94f8.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_midea_drain_a_clo_57b6.iff	piece	failed		1616			blender:condo_639_640
+wflevels/condo_639_640/640_midea_lineset_a_c_09f9.iff	piece	failed		4640			blender:condo_639_640
+wflevels/condo_639_640/640_midea_power_a_clo_39bb.iff	piece	failed		6152			blender:condo_639_640
+wflevels/condo_639_640/640_nong_ice_s_wall.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_nong_ice_w_wall_d_9703.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_nong_ice_w_wall_jamb0.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_nong_ice_w_wall_jamb1.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_room_s_of_master_b087.iff	piece	failed		992			blender:condo_639_640
+wflevels/condo_639_640/640_room_s_of_master_f291.iff	piece	failed		992			blender:condo_639_640
+wflevels/condo_639_640/640_window_0.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_xiaomi_18k_nongic_4c79.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_xiaomi_18k_nongic_e8a4.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_xiaomi_condensate_pump.iff	piece	failed		728			blender:condo_639_640
+wflevels/condo_639_640/640_xiaomi_drain.iff	piece	failed		2264			blender:condo_639_640
+wflevels/condo_639_640/640_xiaomi_lineset.iff	piece	failed		2024			blender:condo_639_640
+wflevels/condo_639_640/640_xiaomi_power.iff	piece	failed		2024			blender:condo_639_640
+wflevels/condo_639_640/corridor.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/corridor_parapet.iff	piece	failed		584			blender:condo_639_640
+wflevels/condo_639_640/player.iff	piece	failed		5152			blender:condo_639_640
+wflevels/condo_639_640/site_buildings.iff	piece	failed		32600			blender:condo_639_640
+wflevels/condo_639_640/site_ground.iff	piece	failed		6072			blender:condo_639_640
+wflevels/condo_639_640/site_map.iff	piece	failed		408			blender:condo_639_640
+wflevels/condo_639_640/site_podium.iff	piece	failed		4936			blender:condo_639_640
+wflevels/condo_639_640/skydome.iff	piece	failed		47312			blender:condo_639_640
+wflevels/condo_639_640/unit_639.iff	piece	failed		43776			blender:condo_639_640
+wflevels/condo_639_640/unit_640.iff	piece	failed		44648			blender:condo_639_640
+wflevels/condo_639_640/west_facade_ledge.iff	piece	failed		5200			blender:condo_639_640
+wflevels/condo_639_640_touch-standalone.iff	standalone	different		2430976	2439168	build-level:condo_639_640_touch	blender:condo_639_640_touch
+wflevels/condo_639_640_touch.iff	level	different		2426880	2435072	build-level:condo_639_640_touch	blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_north_jamb.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_pony_wall.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_bar.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_cassette.iff	piece	failed		1808			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_guide_n.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_guide_s.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_0.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_1.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_2.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_3.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_4.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_5.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_6.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_slat_7.iff	piece	failed		552			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_balcony_shade_switch.iff	piece	failed		1136			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_bath_n_e_wall.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_bath_s_e_wall_doo_9132.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_bath_s_e_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_bath_s_e_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_bath_s_n_wall.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_consumer_unit.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_daikin_18k_guest_b546.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_daikin_18k_guest_d870.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_daikin_drain.iff	piece	failed		4640			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_daikin_lineset.iff	piece	failed		4136			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_daikin_power.iff	piece	failed		4136			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_front_strip_s_wal_6196.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_front_strip_s_wal_97eb.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_front_strip_s_wal_9daf.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_front_strip_s_wal_a77d.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_front_strip_s_wal_f6c7.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_guest_project_wall.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_kitchen_n_wall_do_8213.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_kitchen_n_wall_do_c21b.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_kitchen_n_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_kitchen_n_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_kitchen_n_wall_jamb2.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_patio_grass.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_project_door_panel_0.iff	piece	failed		9880			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_project_door_panel_1.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_project_door_panel_2.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/639_window_1.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_closet_divider.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_closet_s_wal_0083.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_closet_s_wal_200d.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_closet_s_wal_5139.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_closet_s_wal_61af.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_closet_s_wal_724f.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_s_w_wall_doo_9831.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_s_w_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_bath_s_w_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_consumer_unit.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_curve_window_1.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_curve_window_2.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_curve_window_3.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_curve_window_4.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_curve_window_5.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_curve_window_6.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_living_nw_column.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_master_bed_s_door_9839.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_master_bed_s_wall_e.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_master_bed_s_wall_w.iff	piece	failed		992			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_master_bed_s_wall_w2.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_midea_24k_master_219b.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_midea_24k_master_94f8.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_midea_drain_a_clo_57b6.iff	piece	failed		1616			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_midea_lineset_a_c_09f9.iff	piece	failed		4640			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_midea_power_a_clo_39bb.iff	piece	failed		6152			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_nong_ice_s_wall.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_nong_ice_w_wall_d_9703.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_nong_ice_w_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_nong_ice_w_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_room_s_of_master_b087.iff	piece	failed		992			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_room_s_of_master_f291.iff	piece	failed		992			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_window_0.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_xiaomi_18k_nongic_4c79.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_xiaomi_18k_nongic_e8a4.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_xiaomi_condensate_pump.iff	piece	failed		728			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_xiaomi_drain.iff	piece	failed		2264			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_xiaomi_lineset.iff	piece	failed		2024			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/640_xiaomi_power.iff	piece	failed		2024			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/camera_mode_0.iff	piece	failed		4064			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/camera_mode_1.iff	piece	failed		4536			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/camera_mode_2.iff	piece	failed		4248			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/corridor.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/corridor_parapet.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/player.iff	piece	failed		5152			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/site_buildings.iff	piece	failed		32600			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/site_map.iff	piece	failed		408			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/site_podium.iff	piece	failed		584			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/skydome.iff	piece	failed		47312			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/unit_639.iff	piece	failed		43776			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/unit_640.iff	piece	failed		44648			blender:condo_639_640_touch
+wflevels/condo_639_640_touch/west_facade_ledge.iff	piece	failed		5200			blender:condo_639_640_touch
+wflevels/condo_639_640_tour-standalone.iff	standalone	different		2420736	2426880	build-level:condo_639_640_tour	blender:condo_639_640_tour
+wflevels/condo_639_640_tour.iff	level	different		2416640	2422784	build-level:condo_639_640_tour	blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_north_jamb.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_pony_wall.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_bar.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_cassette.iff	piece	failed		1808			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_guide_n.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_guide_s.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_0.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_1.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_2.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_3.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_4.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_5.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_6.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_slat_7.iff	piece	failed		552			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_balcony_shade_switch.iff	piece	failed		1136			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_bath_n_e_wall.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_bath_s_e_wall_doo_9132.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_bath_s_e_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_bath_s_e_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_bath_s_n_wall.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_consumer_unit.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_daikin_18k_guest_b546.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_daikin_18k_guest_d870.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_daikin_drain.iff	piece	failed		4640			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_daikin_lineset.iff	piece	failed		4136			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_daikin_power.iff	piece	failed		4136			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_front_strip_s_wal_6196.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_front_strip_s_wal_97eb.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_front_strip_s_wal_9daf.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_front_strip_s_wal_a77d.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_front_strip_s_wal_f6c7.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_guest_project_wall.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_kitchen_n_wall_do_8213.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_kitchen_n_wall_do_c21b.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_kitchen_n_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_kitchen_n_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_kitchen_n_wall_jamb2.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_patio_grass.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_project_door_panel_0.iff	piece	failed		9880			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_project_door_panel_1.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_project_door_panel_2.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/639_window_1.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_closet_divider.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_closet_s_wal_0083.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_closet_s_wal_200d.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_closet_s_wal_5139.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_closet_s_wal_61af.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_closet_s_wal_724f.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_s_w_wall_doo_9831.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_s_w_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_bath_s_w_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_consumer_unit.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_curve_window_1.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_curve_window_2.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_curve_window_3.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_curve_window_4.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_curve_window_5.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_curve_window_6.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_living_nw_column.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_master_bed_s_door_9839.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_master_bed_s_wall_e.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_master_bed_s_wall_w.iff	piece	failed		992			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_master_bed_s_wall_w2.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_midea_24k_master_219b.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_midea_24k_master_94f8.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_midea_drain_a_clo_57b6.iff	piece	failed		1616			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_midea_lineset_a_c_09f9.iff	piece	failed		4640			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_midea_power_a_clo_39bb.iff	piece	failed		6152			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_nong_ice_s_wall.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_nong_ice_w_wall_d_9703.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_nong_ice_w_wall_jamb0.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_nong_ice_w_wall_jamb1.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_room_s_of_master_b087.iff	piece	failed		992			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_room_s_of_master_f291.iff	piece	failed		992			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_window_0.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_xiaomi_18k_nongic_4c79.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_xiaomi_18k_nongic_e8a4.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_xiaomi_condensate_pump.iff	piece	failed		728			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_xiaomi_drain.iff	piece	failed		2264			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_xiaomi_lineset.iff	piece	failed		2024			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/640_xiaomi_power.iff	piece	failed		2024			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/corridor.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/corridor_parapet.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/player.iff	piece	failed		5152			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/site_buildings.iff	piece	failed		32600			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/site_ground.iff	piece	failed		6072			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/site_map.iff	piece	failed		408			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/site_podium.iff	piece	failed		584			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/skydome.iff	piece	failed		47312			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/unit_639.iff	piece	failed		43776			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/unit_640.iff	piece	failed		44648			blender:condo_639_640_tour
+wflevels/condo_639_640_tour/west_facade_ledge.iff	piece	failed		5200			blender:condo_639_640_tour
+wflevels/corolla_gauge-standalone.iff	standalone	identical		9762816		wflevels/corolla_gauge/build.sh	clocks:corolla_gauge
+wflevels/corolla_gauge.iff	level	identical		4921344		wflevels/corolla_gauge/build.sh	clocks:corolla_gauge
+wflevels/cube/cube.iff	subfolder	failed		167936			build-level:cube
+wflevels/cuckoo_village-standalone.iff	standalone	identical		14151680		wflevels/cuckoo_village/build.sh	clocks:cuckoo_village
+wflevels/cuckoo_village.iff	level	identical		9316352		wflevels/cuckoo_village/build.sh	clocks:cuckoo_village
+wflevels/cyber/cyber.iff	subfolder	failed		737280			build-level:cyber
+wflevels/dome-standalone.iff	standalone	different		61440	63488	blender:dome	
+wflevels/dome.iff	level	different		57344	59392	blender:dome	
+wflevels/dome/actboxor.iff	piece	different		584	584	blender:dome	
+wflevels/dome/band1template.iff	piece	different		968	968	blender:dome	
+wflevels/dome/band2template.iff	piece	different		968	968	blender:dome	
+wflevels/dome/band3template.iff	piece	different		968	968	blender:dome	
+wflevels/dome/captemplate.iff	piece	different		1088	1088	blender:dome	
+wflevels/dome/floor.iff	piece	different		584	584	blender:dome	
+wflevels/dome/player.iff	piece	different		24816	24816	blender:dome	
+wflevels/dome/room01.iff	piece	different		584	584	blender:dome	
+wflevels/dutch_cuckoo_village-standalone.iff	standalone	identical		13105152		wflevels/dutch_cuckoo_village/build.sh	clocks:dutch_cuckoo_village
+wflevels/dutch_cuckoo_village.iff	level	identical		8269824		wflevels/dutch_cuckoo_village/build.sh	clocks:dutch_cuckoo_village
+wflevels/filelight-standalone.iff	standalone	different		61440	63488	blender:filelight	
+wflevels/filelight.iff	level	different		57344	59392	blender:filelight	
+wflevels/filelight/actboxor.iff	piece	different		584	584	blender:filelight	
+wflevels/filelight/disktemplate.iff	piece	different		2264	2264	blender:filelight	
+wflevels/filelight/floor.iff	piece	different		584	584	blender:filelight	
+wflevels/filelight/player.iff	piece	different		24816	24816	blender:filelight	
+wflevels/filelight/ring1template.iff	piece	different		744	744	blender:filelight	
+wflevels/filelight/ring2template.iff	piece	different		744	744	blender:filelight	
+wflevels/filelight/ring3template.iff	piece	different		744	744	blender:filelight	
+wflevels/filelight/room01.iff	piece	different		584	584	blender:filelight	
+wflevels/filesys-standalone.iff	standalone	different		59392	61440	blender:filesys	
+wflevels/filesys.iff	level	different		55296	57344	blender:filesys	
+wflevels/filesys/actboxor.iff	piece	different		584	584	blender:filesys	
+wflevels/filesys/connectortemplate.iff	piece	different		584	584	blender:filesys	
+wflevels/filesys/dirtemplate.iff	piece	different		584	584	blender:filesys	
+wflevels/filesys/filetemplate.iff	piece	different		584	584	blender:filesys	
+wflevels/filesys/floor.iff	piece	different		584	584	blender:filesys	
+wflevels/filesys/player.iff	piece	different		24816	24816	blender:filesys	
+wflevels/filesys/room01.iff	piece	different		584	584	blender:filesys	
+wflevels/filesys/sphere.iff	piece	none		21392			
+wflevels/full_cd/L0.iff	piece	none		167936			
+wflevels/full_cd/L1.iff	piece	none		73728			
+wflevels/full_cd/L2.iff	piece	none		737280			
+wflevels/full_cd/L3.iff	piece	none		83968			
+wflevels/full_cd/L4.iff	piece	none		163840			
+wflevels/full_cd/L5.iff	piece	none		3358720			
+wflevels/full_cd/L6.iff	piece	none		131072			
+wflevels/globe_sun_ring-standalone.iff	standalone	identical		6182912		clocks:globe_sun_ring	
+wflevels/globe_sun_ring.iff	level	identical		1347584		clocks:globe_sun_ring	
+wflevels/hour_tree-standalone.iff	standalone	identical		6729728		clocks:hour_tree	
+wflevels/hour_tree.iff	level	identical		1894400		clocks:hour_tree	
+wflevels/iceland_cuckoo_village-standalone.iff	standalone	identical		8388608		wflevels/iceland_cuckoo_village/build.sh	clocks:iceland_cuckoo_village
+wflevels/iceland_cuckoo_village.iff	level	identical		3553280		wflevels/iceland_cuckoo_village/build.sh	clocks:iceland_cuckoo_village
+wflevels/lantern_bridge-standalone.iff	standalone	identical		5957632		wflevels/lantern_bridge/build.sh	clocks:lantern_bridge
+wflevels/lantern_bridge.iff	level	identical		3076096		wflevels/lantern_bridge/build.sh	clocks:lantern_bridge
+wflevels/lava_lamp-standalone.iff	standalone	identical		5445632		clocks:lava_lamp	
+wflevels/lava_lamp.iff	level	identical		610304		clocks:lava_lamp	
+wflevels/lava_lamp/blob.iff	piece	identical		50620		clocks:lava_lamp	
+wflevels/lava_lamp/liquid.iff	piece	identical		48052		clocks:lava_lamp	
+wflevels/lighthouse-standalone.iff	standalone	identical		6457344		clocks:lighthouse	
+wflevels/lighthouse.iff	level	identical		1622016		clocks:lighthouse	
+wflevels/main_game/main_game.iff	subfolder	failed		3358720			build-level:main_game
+wflevels/marble-madness-2-standalone.iff	standalone	different		51200	59392	build-level:marble-madness-2	
+wflevels/marble-madness-2.iff	level	different		47104	55296	build-level:marble-madness-2	
+wflevels/marble-madness-2/marble-madness-2-standalone.iff	subfolder	none		51200			
+wflevels/marble-madness-2/mm1_corner.iff	piece	none		568			
+wflevels/marble-madness-2/mm1_goal.iff	piece	none		568			
+wflevels/marble-madness-2/mm1_landing.iff	piece	none		568			
+wflevels/marble-madness-2/mm1_ledge.iff	piece	none		424			
+wflevels/marble-madness-2/mm1_ramp1.iff	piece	none		568			
+wflevels/marble-madness-2/mm1_ramp2.iff	piece	none		568			
+wflevels/marble-madness-2/mm1_shelf.iff	piece	none		424			
+wflevels/marble-madness-2/mm1_slope1.iff	piece	none		424			
+wflevels/marble-madness-2/mm1_slope2.iff	piece	none		424			
+wflevels/marble-madness-2/mm1_start.iff	piece	none		568			
+wflevels/marble-madness-2/mm1_xbridge.iff	piece	none		568			
+wflevels/marble-madness-2/ramp.iff	piece	none	../mm_practice/ramp.iff	0			
+wflevels/marble-madness-2/sphere.iff	piece	none		21392			
+wflevels/marble-madness-3d-astra-standalone.iff	standalone	none		272384			
+wflevels/marble-madness-standalone.iff	standalone	different		47104	53248	build-level:marble-madness	
+wflevels/marble-madness.iff	level	different		43008	49152	build-level:marble-madness	
+wflevels/marble-madness/actboxor.iff	piece	none		584			
+wflevels/marble-madness/beginner_path.iff	piece	none		2352			
+wflevels/marble-madness/floor.iff	piece	none		408			
+wflevels/marble-madness/intermediate_path.iff	piece	none		1136			
+wflevels/marble-madness/mm_fromscratch-standalone.iff	subfolder	none		49152			
+wflevels/marble-madness/mm_fromscratch.iff	piece	none		45056			
+wflevels/marble-madness/mm_intermediate-standalone.iff	subfolder	none		47104			
+wflevels/marble-madness/mm_intermediate.iff	piece	none		43008			
+wflevels/marble-madness/mm_practice_rom-standalone.iff	subfolder	none		51200			
+wflevels/marble-madness/mm_practice_rom.iff	piece	none		47104			
+wflevels/marble-madness/player.iff	piece	none	../mm_practice_blender/player.iff	0			
+wflevels/marble-madness/practice_path.iff	piece	none		3056			
+wflevels/marble-madness/ramp.iff	piece	none		408			
+wflevels/marble-madness/room01.iff	piece	none		584			
+wflevels/marble-madness/sphere.iff	piece	none		21392			
+wflevels/metronome_forest-standalone.iff	standalone	identical		5562368		clocks:metronome_forest	
+wflevels/metronome_forest.iff	level	identical		731136		clocks:metronome_forest	
+wflevels/mexican_cuckoo_village-standalone.iff	standalone	identical		653312		wflevels/mexican_cuckoo_village/build.sh	
+wflevels/mexican_cuckoo_village.iff	level	identical		649216		wflevels/mexican_cuckoo_village/build.sh	
+wflevels/minute_machine-standalone.iff	standalone	identical		4216832		clocks:minute_machine	
+wflevels/minute_machine.iff	level	identical		212992		clocks:minute_machine	
+wflevels/mirror_haze-standalone.iff	standalone	identical		5058560		clocks:mirror_haze	
+wflevels/mirror_haze.iff	level	identical		223232		clocks:mirror_haze	
+wflevels/mm_practice-standalone.iff	standalone	different		26624	32768	build-level:mm_practice	
+wflevels/mm_practice.iff	level	different		22528	28672	build-level:mm_practice	
+wflevels/mm_practice/house.iff	piece	none		18488			
+wflevels/mm_practice/mm_practice-standalone.iff	subfolder	none		26624			
+wflevels/mm_practice/mm_practice_blender-standalone.iff	subfolder	none		28672			
+wflevels/mm_practice/player.iff	piece	different		584	584	blender:mm_practice_blender,blender:mm_practice_blender_rt	
+wflevels/mm_practice/quadpatch01.iff	piece	none		22000			
+wflevels/mm_practice/ramp.iff	piece	different		424	672	blender:mm_practice_blender	
+wflevels/mm_practice/tree02.iff	piece	none		10024			
+wflevels/mm_practice/tree03.iff	piece	none		10024			
+wflevels/mm_practice_blender-standalone.iff	standalone	different		28672	34816	blender:mm_practice_blender	
+wflevels/mm_practice_blender.iff	level	different		24576	30720	blender:mm_practice_blender	
+wflevels/mm_practice_blender/player.iff	piece	none	../mm_practice/player.iff	0			
+wflevels/mm_practice_blender/ramp.iff	piece	different		672	672	blender:mm_practice_blender_rt	
+wflevels/mm_practice_blender_rt-standalone.iff	standalone	different		28672	34816	blender:mm_practice_blender_rt	
+wflevels/mm_practice_blender_rt.iff	level	different		24576	30720	blender:mm_practice_blender_rt	
+wflevels/mm_practice_blender_rt/player.iff	piece	none	../mm_practice_blender/player.iff	0			
+wflevels/mm_practice_blender_rt/ramp.iff	piece	none	../mm_practice_blender/ramp.iff	0			
+wflevels/monastery_village-standalone.iff	standalone	identical		63295488		wflevels/monastery_village/build.sh	clocks:monastery_village
+wflevels/monastery_village.iff	level	identical		60729344		wflevels/monastery_village/build.sh	clocks:monastery_village
+wflevels/moon_lantern-standalone.iff	standalone	identical		5875712		clocks:moon_lantern	
+wflevels/moon_lantern.iff	level	identical		1040384		clocks:moon_lantern	
+wflevels/moon_site01-standalone.iff	standalone	different		2996224	3979264	build-level:moon_site01	blender:moon_site01
+wflevels/moon_site01.iff	level	different		2992128	3975168	build-level:moon_site01	blender:moon_site01
+wflevels/moon_site01/artemis_lander.iff	piece	failed		14592			blender:moon_site01
+wflevels/moon_site01/blue_moon_mk1.iff	piece	failed		18328			blender:moon_site01
+wflevels/moon_site01/earth.iff	piece	failed		12272			blender:moon_site01
+wflevels/moon_site01/entry_trigger_1.iff	piece	failed		728			blender:moon_site01
+wflevels/moon_site01/entry_trigger_2.iff	piece	failed		728			blender:moon_site01
+wflevels/moon_site01/entry_trigger_3.iff	piece	failed		728			blender:moon_site01
+wflevels/moon_site01/fsh.iff	piece	failed		8048			blender:moon_site01
+wflevels/moon_site01/fsp_reactor.iff	piece	failed		7208			blender:moon_site01
+wflevels/moon_site01/lunar_cruiser.iff	piece	failed		10000			blender:moon_site01
+wflevels/moon_site01/lunar_cruiser_0.iff	piece	failed		10000			blender:moon_site01
+wflevels/moon_site01/lunar_terrain.iff	piece	failed		397112			blender:moon_site01
+wflevels/moon_site01/moon_racer.iff	piece	failed		7488			blender:moon_site01
+wflevels/moon_site01/player.iff	piece	failed		24816			blender:moon_site01
+wflevels/moon_site01/skydome.iff	piece	failed		21392			blender:moon_site01
+wflevels/moon_site01/sun_disc.iff	piece	failed		5712			blender:moon_site01
+wflevels/moon_site01/vsat_tower.iff	piece	failed		3160			blender:moon_site01
+wflevels/oad/actbox.iff	piece	none		9704			
+wflevels/oad/actboxor.iff	piece	none		8632			
+wflevels/oad/alias.iff	piece	none		164			
+wflevels/oad/camera.iff	piece	none		8536			
+wflevels/oad/camshot.iff	piece	none		10468			
+wflevels/oad/destroy.iff	piece	none		8552			
+wflevels/oad/director.iff	piece	none		8260			
+wflevels/oad/disabled.iff	piece	none		52			
+wflevels/oad/enemy.iff	piece	none		8968			
+wflevels/oad/explode.iff	piece	none		8492			
+wflevels/oad/generato.iff	piece	none		9356			
+wflevels/oad/gold.iff	piece	none		9308			
+wflevels/oad/levelobj.iff	piece	none		9260			
+wflevels/oad/light.iff	piece	none		9260			
+wflevels/oad/matte.iff	piece	none		8888			
+wflevels/oad/missile.iff	piece	none		8636			
+wflevels/oad/objects.iff	piece	none		1353			
+wflevels/oad/platform.iff	piece	none		8260			
+wflevels/oad/player.iff	piece	none		8540			
+wflevels/oad/room.iff	piece	none		3052			
+wflevels/oad/shadow.iff	piece	none		8252			
+wflevels/oad/shield.iff	piece	none		8648			
+wflevels/oad/spike.iff	piece	none		9644			
+wflevels/oad/statplat.iff	piece	none		8276			
+wflevels/oad/target.iff	piece	none		8224			
+wflevels/oad/test.iff	piece	none		7892			
+wflevels/oad/tool.iff	piece	none		9840			
+wflevels/oad/warp.iff	piece	none		8876			
+wflevels/pilot_demo-standalone.iff	standalone	different		26624	32768	blender:pilot_demo	
+wflevels/pilot_demo.iff	level	different		22528	28672	blender:pilot_demo	
+wflevels/primitives/geosphere01.iff	piece	failed		23292			build-level:primitives
+wflevels/primitives/primitives.iff	subfolder	failed		83968			build-level:primitives
+wflevels/qbert_practice-standalone.iff	standalone	different		370688	372736	blender:qbert_practice	
+wflevels/qbert_practice.iff	level	different		366592	368640	blender:qbert_practice	
+wflevels/qbert_practice/coily_egg_2_mesh.iff	piece	identical		1944		blender:qbert_practice	
+wflevels/qbert_practice/coily_egg_mesh.iff	piece	identical		1944		blender:qbert_practice	
+wflevels/qbert_practice/coily_snake_mesh.iff	piece	identical		24792		blender:qbert_practice	
+wflevels/qbert_practice/cube.iff	piece	identical		1112		blender:qbert_practice	
+wflevels/qbert_practice/curse_bubble.iff	piece	identical		2400		blender:qbert_practice	
+wflevels/qbert_practice/disc_flash_ring_mesh.iff	piece	identical		2856		blender:qbert_practice	
+wflevels/qbert_practice/disc_mesh.iff	piece	identical		1624		blender:qbert_practice	
+wflevels/qbert_practice/greenball.iff	piece	identical		1944		blender:qbert_practice	
+wflevels/qbert_practice/player.iff	piece	identical		12096		blender:qbert_practice	
+wflevels/qbert_practice/popup_100.iff	piece	identical		26696		blender:qbert_practice	
+wflevels/qbert_practice/popup_25.iff	piece	identical		22440		blender:qbert_practice	
+wflevels/qbert_practice/popup_300.iff	piece	identical		43792		blender:qbert_practice	
+wflevels/qbert_practice/popup_50.iff	piece	identical		23584		blender:qbert_practice	
+wflevels/qbert_practice/popup_500.iff	piece	identical		35784		blender:qbert_practice	
+wflevels/qbert_practice/qbert_practice-standalone.iff	subfolder	none		272384			
+wflevels/qbert_practice/qbert_practice.iff	subfolder	none		1927168			
+wflevels/qbert_practice/redball.iff	piece	identical		1944		blender:qbert_practice	
+wflevels/qbert_practice/sam_mesh.iff	piece	identical		14824		blender:qbert_practice	
+wflevels/qbert_practice/slick_mesh.iff	piece	identical		14824		blender:qbert_practice	
+wflevels/qbert_practice/ugg_mesh.iff	piece	identical		16512		blender:qbert_practice	
+wflevels/qbert_practice/wrongway_mesh.iff	piece	identical		16512		blender:qbert_practice	
+wflevels/seahorse_grid-standalone.iff	standalone	different		1093632	964608	scripts/build-seahorse-grid-level.py	
+wflevels/seahorse_grid.iff	level	different		1089536	960512	scripts/build-seahorse-grid-level.py	
+wflevels/smb/abor_coin.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/bowser_fireball_template.iff	piece	different		584	584	blender:smb_w1_4	
+wflevels/smb/coin_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/debris_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/fireball_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_4	
+wflevels/smb/firebar_seg.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/flagpole_pole.iff	piece	different		2360	2360	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/goomba.iff	piece	different		6616	6616	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3	
+wflevels/smb/koopa_green.iff	piece	different		4920	4920	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/koopa_red.iff	piece	different		4920	4920	blender:smb_w1_2	
+wflevels/smb/oneup_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/paratroopa.iff	piece	different		6048	6048	blender:smb_w1_3	
+wflevels/smb/pipe_exit_warp.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/piranha.iff	piece	different		4200	4200	blender:smb_w1_2	
+wflevels/smb/player.iff	piece	different		6232	6232	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/popup_score.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/powerup_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/spark_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/star_template.iff	piece	different		584	584	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/tex_box_brick_tex_tga.iff	piece	different		872	872	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/tex_box_qblock_tex_tga.iff	piece	different		872	872	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/unit_box_smb_axe.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/unit_box_smb_castle.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/unit_box_smb_castle_001.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/unit_box_smb_castle_door.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/unit_box_smb_cr_floor.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/unit_box_smb_flag.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/unit_box_smb_hard_block.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3	
+wflevels/smb/unit_box_smb_lava.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/unit_box_smb_pipe_green.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2	
+wflevels/smb/unit_box_smb_pole.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/unit_box_smb_tree_stem.iff	piece	different		728	728	blender:smb_w1_3	
+wflevels/smb/unit_box_smb_treetop_green.iff	piece	different		728	728	blender:smb_w1_3	
+wflevels/smb/unit_box_smb_trigger.iff	piece	different		728	728	blender:smb_w1_1,blender:smb_w1_2,blender:smb_w1_3,blender:smb_w1_4	
+wflevels/smb/unit_box_smb_ug_ceiling.iff	piece	different		728	728	blender:smb_w1_2	
+wflevels/smb/unit_box_smb_warp_sign.iff	piece	different		728	728	blender:smb_w1_2	
+wflevels/smb/w1_1_abor_surface.iff	piece	different		728	728	blender:smb_w1_1	
+wflevels/smb/w1_1_ground_0.iff	piece	different		920	920	blender:smb_w1_1	
+wflevels/smb/w1_1_ground_1.iff	piece	different		920	920	blender:smb_w1_1	
+wflevels/smb/w1_1_ground_2.iff	piece	different		920	920	blender:smb_w1_1	
+wflevels/smb/w1_1_pipe_entry_sense.iff	piece	different		728	728	blender:smb_w1_1	
+wflevels/smb/w1_1_pit_death_0.iff	piece	different		728	728	blender:smb_w1_1	
+wflevels/smb/w1_1_pit_death_1.iff	piece	different		728	728	blender:smb_w1_1	
+wflevels/smb/w1_2_abor_surface.iff	piece	different		728	728	blender:smb_w1_2	
+wflevels/smb/w1_2_ground_0.iff	piece	different		920	920	blender:smb_w1_2	
+wflevels/smb/w1_2_ground_1.iff	piece	different		920	920	blender:smb_w1_2	
+wflevels/smb/w1_2_ground_2.iff	piece	different		920	920	blender:smb_w1_2	
+wflevels/smb/w1_2_pipe_entry_sense.iff	piece	different		728	728	blender:smb_w1_2	
+wflevels/smb/w1_2_pit_death_0.iff	piece	different		728	728	blender:smb_w1_2	
+wflevels/smb/w1_2_pit_death_1.iff	piece	different		728	728	blender:smb_w1_2	
+wflevels/smb/w1_3_abor_surface.iff	piece	different		728	728	blender:smb_w1_3	
+wflevels/smb/w1_3_ground_0.iff	piece	different		920	920	blender:smb_w1_3	
+wflevels/smb/w1_3_ground_1.iff	piece	different		920	920	blender:smb_w1_3	
+wflevels/smb/w1_3_pit_death_0.iff	piece	different		728	728	blender:smb_w1_3	
+wflevels/smb/w1_4_abor_surface.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/w1_4_boss_bridge.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb/w1_4_boss_death.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/w1_4_boss_pit_death.iff	piece	none		728			
+wflevels/smb/w1_4_corr_floor.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb/w1_4_entry_floor.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb/w1_4_fallback_death.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/w1_4_pit1_death.iff	piece	different		728	728	blender:smb_w1_4	
+wflevels/smb/w1_4_pit1_pit_death.iff	piece	none		728			
+wflevels/smb/w1_4_plat1.iff	piece	none		920			
+wflevels/smb/w1_4_plat1_0.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb/w1_4_plat1_1.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb/w1_4_plat1_2.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb/w1_4_toad_floor.iff	piece	different		920	920	blender:smb_w1_4	
+wflevels/smb_w1_1-standalone.iff	standalone	different		151552	155648	blender:smb_w1_1	
+wflevels/smb_w1_1.iff	level	different		147456	151552	blender:smb_w1_1	
+wflevels/smb_w1_2-standalone.iff	standalone	different		165888	169984	blender:smb_w1_2	
+wflevels/smb_w1_2.iff	level	different		161792	165888	blender:smb_w1_2	
+wflevels/smb_w1_3-standalone.iff	standalone	different		137216	139264	blender:smb_w1_3	
+wflevels/smb_w1_3.iff	level	different		133120	135168	blender:smb_w1_3	
+wflevels/smb_w1_4-standalone.iff	standalone	different		131072	133120	blender:smb_w1_4	
+wflevels/smb_w1_4.iff	level	different		126976	129024	blender:smb_w1_4	
+wflevels/snowgoons-blender-standalone.iff	standalone	different		167936	174080	build-level:snowgoons-blender	
+wflevels/snowgoons-blender.iff	level	different		163840	169984	build-level:snowgoons-blender	
+wflevels/snowgoons-blender/box01.iff	piece	none		18628			
+wflevels/snowgoons-blender/box02.iff	piece	none		724			
+wflevels/snowgoons-blender/ground01.iff	piece	none		552			
+wflevels/snowgoons-blender/house.iff	piece	none		18488			
+wflevels/snowgoons-blender/ngon02.iff	piece	none		6452			
+wflevels/snowgoons-blender/player.iff	piece	none		584			
+wflevels/snowgoons-blender/player01.iff	piece	none		728			
+wflevels/snowgoons-blender/quadpatch01.iff	piece	none		22000			
+wflevels/snowgoons-blender/snowgoon.iff	piece	identical		6904		snowgoons	
+wflevels/snowgoons-blender/snowgoons-standalone.iff	subfolder	none		167936			
+wflevels/snowgoons-blender/snowman01.iff	piece	none		6904			
+wflevels/snowgoons-blender/sphere01.iff	piece	none		9784			
+wflevels/snowgoons-blender/sphere02.iff	piece	none		9784			
+wflevels/snowgoons-blender/sphere03.iff	piece	none		9784			
+wflevels/snowgoons-blender/sphere04.iff	piece	none		9784			
+wflevels/snowgoons-blender/tree01.iff	piece	none		10164			
+wflevels/snowgoons-blender/tree02.iff	piece	none		10024			
+wflevels/snowgoons-blender/tree03.iff	piece	none		10024			
+wflevels/snowgoons-blender/tree04.iff	piece	none		10164			
+wflevels/snowgoons-blender/yard01.iff	piece	identical		34848		snowgoons	
+wflevels/snowgoons-standalone.iff	standalone	different		206848	212992	snowgoons	
+wflevels/snowgoons.iff	level	different		202752	208896	snowgoons	
+wflevels/style_flat_anime-standalone.iff	standalone	different		4591616	3198976	scripts/build-style-*-scene.py	
+wflevels/style_flat_anime/featherdusters.iff	piece	none	../style_geom_anime/featherdusters.iff	0			
+wflevels/style_flat_anime/featherstar.iff	piece	none	../style_geom_anime/featherstar.iff	0			
+wflevels/style_flat_anime/flowerpotcoral.iff	piece	none	../style_geom_anime/flowerpotcoral.iff	0			
+wflevels/style_flat_anime/giantclam.iff	piece	none	../style_geom_anime/giantclam.iff	0			
+wflevels/style_flat_anime/guardcrab.iff	piece	none	../style_geom_anime/guardcrab.iff	0			
+wflevels/style_flat_anime/hermitcrab.iff	piece	none	../style_geom_anime/hermitcrab.iff	0			
+wflevels/style_flat_anime/kit_crust.iff	piece	none	../style_geom_anime/kit_crust.iff	0			
+wflevels/style_flat_anime/kit_cups.iff	piece	none	../style_geom_anime/kit_cups.iff	0			
+wflevels/style_flat_anime/kit_zoanthid.iff	piece	none	../style_geom_anime/kit_zoanthid.iff	0			
+wflevels/style_flat_anime/leathercoral.iff	piece	none	../style_geom_anime/leathercoral.iff	0			
+wflevels/style_flat_anime/nudibranch.iff	piece	none	../style_geom_anime/nudibranch.iff	0			
+wflevels/style_flat_anime/player_hull.iff	piece	none	../style_geom_anime/player_hull.iff	0			
+wflevels/style_flat_anime/reef_arch.iff	piece	none	../style_geom_anime/reef_arch.iff	0			
+wflevels/style_flat_anime/reef_boxfish.iff	piece	none	../style_geom_anime/reef_boxfish.iff	0			
+wflevels/style_flat_anime/reef_hard_left.iff	piece	none	../style_geom_anime/reef_hard_left.iff	0			
+wflevels/style_flat_anime/reef_hard_right.iff	piece	none	../style_geom_anime/reef_hard_right.iff	0			
+wflevels/style_flat_anime/reef_humbug.iff	piece	none	../style_geom_anime/reef_humbug.iff	0			
+wflevels/style_flat_anime/reef_ledge.iff	piece	none	../style_geom_anime/reef_ledge.iff	0			
+wflevels/style_flat_anime/reef_left.iff	piece	none	../style_geom_anime/reef_left.iff	0			
+wflevels/style_flat_anime/reef_life_arch.iff	piece	none	../style_geom_anime/reef_life_arch.iff	0			
+wflevels/style_flat_anime/reef_life_left.iff	piece	none	../style_geom_anime/reef_life_left.iff	0			
+wflevels/style_flat_anime/reef_life_left_1.iff	piece	none	../style_geom_anime/reef_life_left_1.iff	0			
+wflevels/style_flat_anime/reef_life_right.iff	piece	none	../style_geom_anime/reef_life_right.iff	0			
+wflevels/style_flat_anime/reef_life_right_1.iff	piece	none	../style_geom_anime/reef_life_right_1.iff	0			
+wflevels/style_flat_anime/reef_pillars.iff	piece	none	../style_geom_anime/reef_pillars.iff	0			
+wflevels/style_flat_anime/reef_right.iff	piece	none	../style_geom_anime/reef_right.iff	0			
+wflevels/style_flat_anime/reef_shell.iff	piece	none	../style_geom_anime/reef_shell.iff	0			
+wflevels/style_flat_anime/reef_tall.iff	piece	none	../style_geom_anime/reef_tall.iff	0			
+wflevels/style_flat_anime/rockcolliderarch.iff	piece	none	../style_geom_anime/rockcolliderarch.iff	0			
+wflevels/style_flat_anime/rockcolliderledge.iff	piece	none	../style_geom_anime/rockcolliderledge.iff	0			
+wflevels/style_flat_anime/rockcolliderleft.iff	piece	none	../style_geom_anime/rockcolliderleft.iff	0			
+wflevels/style_flat_anime/rockcolliderpillars.iff	piece	none	../style_geom_anime/rockcolliderpillars.iff	0			
+wflevels/style_flat_anime/rockcolliderright.iff	piece	none	../style_geom_anime/rockcolliderright.iff	0			
+wflevels/style_flat_anime/rockcollidertall.iff	piece	none	../style_geom_anime/rockcollidertall.iff	0			
+wflevels/style_flat_anime/seafan.iff	piece	none	../style_geom_anime/seafan.iff	0			
+wflevels/style_flat_anime/shrimpone.iff	piece	none	../style_geom_anime/shrimpone.iff	0			
+wflevels/style_flat_anime/shrimptwo.iff	piece	none	../style_geom_anime/shrimptwo.iff	0			
+wflevels/style_flat_anime/style_flat_shell.iff	piece	identical		65608		scripts/build-style-*-scene.py	
+wflevels/style_flat_anime/wormcrowns.iff	piece	none	../style_geom_anime/wormcrowns.iff	0			
+wflevels/style_flat_realistic-standalone.iff	standalone	different		4880384	3465216	scripts/build-style-*-scene.py	
+wflevels/style_flat_realistic/featherdusters.iff	piece	none	../style_geom_realistic/featherdusters.iff	0			
+wflevels/style_flat_realistic/featherstar.iff	piece	none	../style_geom_realistic/featherstar.iff	0			
+wflevels/style_flat_realistic/flowerpotcoral.iff	piece	none	../style_geom_realistic/flowerpotcoral.iff	0			
+wflevels/style_flat_realistic/giantclam.iff	piece	none	../style_geom_realistic/giantclam.iff	0			
+wflevels/style_flat_realistic/guardcrab.iff	piece	none	../style_geom_realistic/guardcrab.iff	0			
+wflevels/style_flat_realistic/hermitcrab.iff	piece	none	../style_geom_realistic/hermitcrab.iff	0			
+wflevels/style_flat_realistic/kit_crust.iff	piece	none	../style_geom_realistic/kit_crust.iff	0			
+wflevels/style_flat_realistic/kit_cups.iff	piece	none	../style_geom_realistic/kit_cups.iff	0			
+wflevels/style_flat_realistic/kit_zoanthid.iff	piece	none	../style_geom_realistic/kit_zoanthid.iff	0			
+wflevels/style_flat_realistic/leathercoral.iff	piece	none	../style_geom_realistic/leathercoral.iff	0			
+wflevels/style_flat_realistic/nudibranch.iff	piece	none	../style_geom_realistic/nudibranch.iff	0			
+wflevels/style_flat_realistic/player_hull.iff	piece	none	../style_geom_realistic/player_hull.iff	0			
+wflevels/style_flat_realistic/reef_arch.iff	piece	none	../style_geom_realistic/reef_arch.iff	0			
+wflevels/style_flat_realistic/reef_boxfish.iff	piece	none	../style_geom_realistic/reef_boxfish.iff	0			
+wflevels/style_flat_realistic/reef_hard_left.iff	piece	none	../style_geom_realistic/reef_hard_left.iff	0			
+wflevels/style_flat_realistic/reef_hard_right.iff	piece	none	../style_geom_realistic/reef_hard_right.iff	0			
+wflevels/style_flat_realistic/reef_humbug.iff	piece	none	../style_geom_realistic/reef_humbug.iff	0			
+wflevels/style_flat_realistic/reef_ledge.iff	piece	none	../style_geom_realistic/reef_ledge.iff	0			
+wflevels/style_flat_realistic/reef_left.iff	piece	none	../style_geom_realistic/reef_left.iff	0			
+wflevels/style_flat_realistic/reef_life_arch.iff	piece	none	../style_geom_realistic/reef_life_arch.iff	0			
+wflevels/style_flat_realistic/reef_life_left.iff	piece	none	../style_geom_realistic/reef_life_left.iff	0			
+wflevels/style_flat_realistic/reef_life_left_1.iff	piece	none	../style_geom_realistic/reef_life_left_1.iff	0			
+wflevels/style_flat_realistic/reef_life_right.iff	piece	none	../style_geom_realistic/reef_life_right.iff	0			
+wflevels/style_flat_realistic/reef_life_right_1.iff	piece	none	../style_geom_realistic/reef_life_right_1.iff	0			
+wflevels/style_flat_realistic/reef_pillars.iff	piece	none	../style_geom_realistic/reef_pillars.iff	0			
+wflevels/style_flat_realistic/reef_right.iff	piece	none	../style_geom_realistic/reef_right.iff	0			
+wflevels/style_flat_realistic/reef_shell.iff	piece	none	../style_geom_realistic/reef_shell.iff	0			
+wflevels/style_flat_realistic/reef_tall.iff	piece	none	../style_geom_realistic/reef_tall.iff	0			
+wflevels/style_flat_realistic/rockcolliderarch.iff	piece	none	../style_geom_realistic/rockcolliderarch.iff	0			
+wflevels/style_flat_realistic/rockcolliderledge.iff	piece	none	../style_geom_realistic/rockcolliderledge.iff	0			
+wflevels/style_flat_realistic/rockcolliderleft.iff	piece	none	../style_geom_realistic/rockcolliderleft.iff	0			
+wflevels/style_flat_realistic/rockcolliderpillars.iff	piece	none	../style_geom_realistic/rockcolliderpillars.iff	0			
+wflevels/style_flat_realistic/rockcolliderright.iff	piece	none	../style_geom_realistic/rockcolliderright.iff	0			
+wflevels/style_flat_realistic/rockcollidertall.iff	piece	none	../style_geom_realistic/rockcollidertall.iff	0			
+wflevels/style_flat_realistic/seafan.iff	piece	none	../style_geom_realistic/seafan.iff	0			
+wflevels/style_flat_realistic/shrimpone.iff	piece	none	../style_geom_realistic/shrimpone.iff	0			
+wflevels/style_flat_realistic/shrimptwo.iff	piece	none	../style_geom_realistic/shrimptwo.iff	0			
+wflevels/style_flat_realistic/style_flat_shell.iff	piece	identical		65608		scripts/build-style-*-scene.py	
+wflevels/style_flat_realistic/wormcrowns.iff	piece	none	../style_geom_realistic/wormcrowns.iff	0			
+wflevels/style_geom_anime-standalone.iff	standalone	different		4569088	3176448	scripts/build-style-*-scene.py	
+wflevels/style_geom_anime/featherdusters.iff	piece	none	../aquarium_thai_reef_anime/featherdusters.iff	0			
+wflevels/style_geom_anime/featherstar.iff	piece	none	../aquarium_thai_reef_anime/featherstar.iff	0			
+wflevels/style_geom_anime/flowerpotcoral.iff	piece	none	../aquarium_thai_reef_anime/flowerpotcoral.iff	0			
+wflevels/style_geom_anime/giantclam.iff	piece	none	../aquarium_thai_reef_anime/giantclam.iff	0			
+wflevels/style_geom_anime/guardcrab.iff	piece	none	../aquarium_thai_reef_anime/guardcrab.iff	0			
+wflevels/style_geom_anime/hermitcrab.iff	piece	none	../aquarium_thai_reef_anime/hermitcrab.iff	0			
+wflevels/style_geom_anime/kit_crust.iff	piece	none	../aquarium_thai_reef_anime/kit_crust.iff	0			
+wflevels/style_geom_anime/kit_cups.iff	piece	none	../aquarium_thai_reef_anime/kit_cups.iff	0			
+wflevels/style_geom_anime/kit_zoanthid.iff	piece	none	../aquarium_thai_reef_anime/kit_zoanthid.iff	0			
+wflevels/style_geom_anime/leathercoral.iff	piece	none	../aquarium_thai_reef_anime/leathercoral.iff	0			
+wflevels/style_geom_anime/nudibranch.iff	piece	none	../aquarium_thai_reef_anime/nudibranch.iff	0			
+wflevels/style_geom_anime/player_hull.iff	piece	none	../aquarium_thai_reef_anime/player_hull.iff	0			
+wflevels/style_geom_anime/reef_arch.iff	piece	none	../aquarium_thai_reef_anime/reef_arch.iff	0			
+wflevels/style_geom_anime/reef_boxfish.iff	piece	none	../aquarium_thai_reef_anime/reef_boxfish.iff	0			
+wflevels/style_geom_anime/reef_hard_left.iff	piece	none	../aquarium_thai_reef_anime/reef_hard_left.iff	0			
+wflevels/style_geom_anime/reef_hard_right.iff	piece	none	../aquarium_thai_reef_anime/reef_hard_right.iff	0			
+wflevels/style_geom_anime/reef_humbug.iff	piece	none	../aquarium_thai_reef_anime/reef_humbug.iff	0			
+wflevels/style_geom_anime/reef_ledge.iff	piece	none	../aquarium_thai_reef_anime/reef_ledge.iff	0			
+wflevels/style_geom_anime/reef_left.iff	piece	none	../aquarium_thai_reef_anime/reef_left.iff	0			
+wflevels/style_geom_anime/reef_life_arch.iff	piece	none	../aquarium_thai_reef_anime/reef_life_arch.iff	0			
+wflevels/style_geom_anime/reef_life_left.iff	piece	none	../aquarium_thai_reef_anime/reef_life_left.iff	0			
+wflevels/style_geom_anime/reef_life_left_1.iff	piece	none	../aquarium_thai_reef_anime/reef_life_left_1.iff	0			
+wflevels/style_geom_anime/reef_life_right.iff	piece	none	../aquarium_thai_reef_anime/reef_life_right.iff	0			
+wflevels/style_geom_anime/reef_life_right_1.iff	piece	none	../aquarium_thai_reef_anime/reef_life_right_1.iff	0			
+wflevels/style_geom_anime/reef_pillars.iff	piece	none	../aquarium_thai_reef_anime/reef_pillars.iff	0			
+wflevels/style_geom_anime/reef_right.iff	piece	none	../aquarium_thai_reef_anime/reef_right.iff	0			
+wflevels/style_geom_anime/reef_shell.iff	piece	none	../aquarium_thai_reef_anime/reef_shell.iff	0			
+wflevels/style_geom_anime/reef_tall.iff	piece	none	../aquarium_thai_reef_anime/reef_tall.iff	0			
+wflevels/style_geom_anime/rockcolliderarch.iff	piece	none	../aquarium_thai_reef_anime/rockcolliderarch.iff	0			
+wflevels/style_geom_anime/rockcolliderledge.iff	piece	none	../aquarium_thai_reef_anime/rockcolliderledge.iff	0			
+wflevels/style_geom_anime/rockcolliderleft.iff	piece	none	../aquarium_thai_reef_anime/rockcolliderleft.iff	0			
+wflevels/style_geom_anime/rockcolliderpillars.iff	piece	none	../aquarium_thai_reef_anime/rockcolliderpillars.iff	0			
+wflevels/style_geom_anime/rockcolliderright.iff	piece	none	../aquarium_thai_reef_anime/rockcolliderright.iff	0			
+wflevels/style_geom_anime/rockcollidertall.iff	piece	none	../aquarium_thai_reef_anime/rockcollidertall.iff	0			
+wflevels/style_geom_anime/seafan.iff	piece	none	../aquarium_thai_reef_anime/seafan.iff	0			
+wflevels/style_geom_anime/shrimpone.iff	piece	none	../aquarium_thai_reef_anime/shrimpone.iff	0			
+wflevels/style_geom_anime/shrimptwo.iff	piece	none	../aquarium_thai_reef_anime/shrimptwo.iff	0			
+wflevels/style_geom_anime/wormcrowns.iff	piece	none	../aquarium_thai_reef_anime/wormcrowns.iff	0			
+wflevels/style_geom_realistic-standalone.iff	standalone	different		4857856	3442688	scripts/build-style-*-scene.py	
+wflevels/style_geom_realistic/featherdusters.iff	piece	none	../aquarium_thai_reef/featherdusters.iff	0			
+wflevels/style_geom_realistic/featherstar.iff	piece	none	../aquarium_thai_reef/featherstar.iff	0			
+wflevels/style_geom_realistic/flowerpotcoral.iff	piece	none	../aquarium_thai_reef/flowerpotcoral.iff	0			
+wflevels/style_geom_realistic/giantclam.iff	piece	none	../aquarium_thai_reef/giantclam.iff	0			
+wflevels/style_geom_realistic/guardcrab.iff	piece	none	../aquarium_thai_reef/guardcrab.iff	0			
+wflevels/style_geom_realistic/hermitcrab.iff	piece	none	../aquarium_thai_reef/hermitcrab.iff	0			
+wflevels/style_geom_realistic/kit_crust.iff	piece	none	../aquarium_thai_reef/kit_crust.iff	0			
+wflevels/style_geom_realistic/kit_cups.iff	piece	none	../aquarium_thai_reef/kit_cups.iff	0			
+wflevels/style_geom_realistic/kit_zoanthid.iff	piece	none	../aquarium_thai_reef/kit_zoanthid.iff	0			
+wflevels/style_geom_realistic/leathercoral.iff	piece	none	../aquarium_thai_reef/leathercoral.iff	0			
+wflevels/style_geom_realistic/nudibranch.iff	piece	none	../aquarium_thai_reef/nudibranch.iff	0			
+wflevels/style_geom_realistic/player_hull.iff	piece	none	../aquarium_thai_reef/player_hull.iff	0			
+wflevels/style_geom_realistic/reef_arch.iff	piece	none	../aquarium_thai_reef/reef_arch.iff	0			
+wflevels/style_geom_realistic/reef_boxfish.iff	piece	none	../aquarium_thai_reef/reef_boxfish.iff	0			
+wflevels/style_geom_realistic/reef_hard_left.iff	piece	none	../aquarium_thai_reef/reef_hard_left.iff	0			
+wflevels/style_geom_realistic/reef_hard_right.iff	piece	none	../aquarium_thai_reef/reef_hard_right.iff	0			
+wflevels/style_geom_realistic/reef_humbug.iff	piece	none	../aquarium_thai_reef/reef_humbug.iff	0			
+wflevels/style_geom_realistic/reef_ledge.iff	piece	none	../aquarium_thai_reef/reef_ledge.iff	0			
+wflevels/style_geom_realistic/reef_left.iff	piece	none	../aquarium_thai_reef/reef_left.iff	0			
+wflevels/style_geom_realistic/reef_life_arch.iff	piece	none	../aquarium_thai_reef/reef_life_arch.iff	0			
+wflevels/style_geom_realistic/reef_life_left.iff	piece	none	../aquarium_thai_reef/reef_life_left.iff	0			
+wflevels/style_geom_realistic/reef_life_left_1.iff	piece	none	../aquarium_thai_reef/reef_life_left_1.iff	0			
+wflevels/style_geom_realistic/reef_life_right.iff	piece	none	../aquarium_thai_reef/reef_life_right.iff	0			
+wflevels/style_geom_realistic/reef_life_right_1.iff	piece	none	../aquarium_thai_reef/reef_life_right_1.iff	0			
+wflevels/style_geom_realistic/reef_pillars.iff	piece	none	../aquarium_thai_reef/reef_pillars.iff	0			
+wflevels/style_geom_realistic/reef_right.iff	piece	none	../aquarium_thai_reef/reef_right.iff	0			
+wflevels/style_geom_realistic/reef_shell.iff	piece	none	../aquarium_thai_reef/reef_shell.iff	0			
+wflevels/style_geom_realistic/reef_tall.iff	piece	none	../aquarium_thai_reef/reef_tall.iff	0			
+wflevels/style_geom_realistic/rockcolliderarch.iff	piece	none	../aquarium_thai_reef/rockcolliderarch.iff	0			
+wflevels/style_geom_realistic/rockcolliderledge.iff	piece	none	../aquarium_thai_reef/rockcolliderledge.iff	0			
+wflevels/style_geom_realistic/rockcolliderleft.iff	piece	none	../aquarium_thai_reef/rockcolliderleft.iff	0			
+wflevels/style_geom_realistic/rockcolliderpillars.iff	piece	none	../aquarium_thai_reef/rockcolliderpillars.iff	0			
+wflevels/style_geom_realistic/rockcolliderright.iff	piece	none	../aquarium_thai_reef/rockcolliderright.iff	0			
+wflevels/style_geom_realistic/rockcollidertall.iff	piece	none	../aquarium_thai_reef/rockcollidertall.iff	0			
+wflevels/style_geom_realistic/seafan.iff	piece	none	../aquarium_thai_reef/seafan.iff	0			
+wflevels/style_geom_realistic/shrimpone.iff	piece	none	../aquarium_thai_reef/shrimpone.iff	0			
+wflevels/style_geom_realistic/shrimptwo.iff	piece	none	../aquarium_thai_reef/shrimptwo.iff	0			
+wflevels/style_geom_realistic/wormcrowns.iff	piece	none	../aquarium_thai_reef/wormcrowns.iff	0			
+wflevels/teleport_regression-standalone.iff	standalone	none		65536			
+wflevels/tide_harbour-standalone.iff	standalone	identical		6604800		wflevels/tide_harbour/build.sh	clocks:tide_harbour
+wflevels/tide_harbour.iff	level	identical		1767424		wflevels/tide_harbour/build.sh	clocks:tide_harbour
+wflevels/train_loops-standalone.iff	standalone	identical		5142528		clocks:train_loops	
+wflevels/train_loops.iff	level	identical		307200		clocks:train_loops	
+wflevels/treemap-standalone.iff	standalone	different		55296	57344	blender:treemap	
+wflevels/treemap.iff	level	different		51200	53248	blender:treemap	
+wflevels/treemap/actboxor.iff	piece	different		584	584	blender:treemap	
+wflevels/treemap/boxtemplate.iff	piece	different		584	584	blender:treemap	
+wflevels/treemap/floor.iff	piece	different		584	584	blender:treemap	
+wflevels/treemap/player.iff	piece	different		24816	24816	blender:treemap	
+wflevels/treemap/room01.iff	piece	different		584	584	blender:treemap	
+wflevels/triple_axis_tourbillon-standalone.iff	standalone	identical		6055936		clocks:triple_axis_tourbillon	
+wflevels/triple_axis_tourbillon.iff	level	identical		1220608		clocks:triple_axis_tourbillon	
+wflevels/unloaded_actor_regression-standalone.iff	standalone	none		65536			
+wflevels/whitestar/whitestar-level.iff	piece	failed		131072			build-level:whitestar
+wflevels/whitestar/whitestar.iff	subfolder	failed		71452			build-level:whitestar
+wflevels/yak_gait_study-standalone.iff	standalone	different		1458176	1460224	wflevels/yak_gait_study/build.sh	
+wfsource/levels.src/oad/actbox.iff	fixture	none		14752			
+wfsource/levels.src/oad/actboxor.iff	fixture	none		13628			
+wfsource/levels.src/oad/alias.iff	fixture	none		192			
+wfsource/levels.src/oad/camera.iff	fixture	none		13340			
+wfsource/levels.src/oad/camshot.iff	fixture	none		14984			
+wfsource/levels.src/oad/destroy.iff	fixture	none		13520			
+wfsource/levels.src/oad/destroyer.iff	fixture	none		13520			
+wfsource/levels.src/oad/director.iff	fixture	none		12672			
+wfsource/levels.src/oad/disabled.iff	fixture	none		52			
+wfsource/levels.src/oad/enemy.iff	fixture	none		12664			
+wfsource/levels.src/oad/explode.iff	fixture	none		12896			
+wfsource/levels.src/oad/generato.iff	fixture	none		13800			
+wfsource/levels.src/oad/generator.iff	fixture	none		13800			
+wfsource/levels.src/oad/levelobj.iff	fixture	none		30132			
+wfsource/levels.src/oad/light.iff	fixture	none		13676			
+wfsource/levels.src/oad/matte.iff	fixture	none		12664			
+wfsource/levels.src/oad/missile.iff	fixture	none		13052			
+wfsource/levels.src/oad/platform.iff	fixture	none		12672			
+wfsource/levels.src/oad/player.iff	fixture	none		12664			
+wfsource/levels.src/oad/room.iff	fixture	none		2324			
+wfsource/levels.src/oad/shadow.iff	fixture	none		12664			
+wfsource/levels.src/oad/shield.iff	fixture	none		13060			
+wfsource/levels.src/oad/spike.iff	fixture	none		13492			
+wfsource/levels.src/oad/statplat.iff	fixture	none		12688			
+wfsource/levels.src/oad/target.iff	fixture	none		12636			
+wfsource/levels.src/oad/tool.iff	fixture	none		14360			
+wfsource/levels.src/oad/warp.iff	fixture	none		13476			
+wfsource/source/game/qbert_practice-standalone.iff	fixture	none		278528			
+wfsource/source/game/smb_w1_1-standalone.iff	fixture	none		67584			
+wfsource/source/game/snowgoons.iff	fixture	none		167936			
+wfsource/source/gfx/torus.iff	fixture	none		12844			
+wfsource/source/hal/dftest.iff	fixture	none		112640			
+wfsource/source/streams/strtest.iff	fixture	none		3642			
+wftools/iffcomp-rs/testdata/all_features.iff	fixture	none		460			
+wftools/iffcomp-rs/testdata/expected.iff	fixture	none		292			
+wftools/iffdump/datatype.iff	fixture	none		1881			
+wftools/textile/crow/crow.iff	fixture	none		56			
