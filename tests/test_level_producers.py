@@ -120,3 +120,13 @@ def test_midnight_painters_is_built_with_the_rotation_timer():
     plan, _ = lp.build_plan(ROOT)
     prod = next(p for p in plan if p["name"] == "wflevels/midnight_painters/build.sh")
     assert prod["env"] == {"WF_ROTATION_TIMER": "1"}
+
+
+def test_a_link_to_a_piece_the_producer_writes_is_not_an_input():
+    # wflevels/mm_practice_blender/player.iff links to wflevels/mm_practice/player.iff, which the
+    # mm_practice_blender build rewrites; as an input it failed the build with "build inputs changed
+    # while the command was running" (2026-12-19).
+    plan, _ = lp.build_plan(ROOT)
+    prod = next(p for p in plan if p["name"] == "blender:mm_practice_blender")
+    assert (ROOT / "wflevels/mm_practice_blender/player.iff").is_symlink()
+    assert "wflevels/mm_practice_blender/player.iff" not in {str(p) for p in build.node_inputs(ROOT, prod)}
