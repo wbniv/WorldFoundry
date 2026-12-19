@@ -6,6 +6,10 @@
 
 ## Desktop engine review
 
+[Painted texture catalogue](../../wflevels/midnight_painters/textures/README.md) · [Renderer feasibility study](../investigations/midnight-painters-rendering.md)
+
+The four painters [leave their bays](2026-12-19-midnight-painters/engine/walk.png), [raise their canvases](2026-12-19-midnight-painters/engine/lift.png) and close ranks. Each canvas shows part of the same painted sky. A star moves across the joined picture while the owl counts the hour. The current standalone has 173 actors and 41,567 model triangles excluding the three sky mattes. The desktop checks cover the performance, seven views and a sampled Journey. Device performance remains unmeasured.
+
 ![Four painters join their panels below the owl at 22:00](2026-12-19-midnight-painters/engine/hour.png)
 
 [10:08](2026-12-19-midnight-painters/engine/day.png) · [Dusk](2026-12-19-midnight-painters/engine/dusk.png) · [Half past](2026-12-19-midnight-painters/engine/solo2.png) · [Café terrace](2026-12-19-midnight-painters/engine/Cafe.png) · [Western farm](2026-12-19-midnight-painters/engine/Farm.png)

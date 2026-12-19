@@ -2,6 +2,8 @@
 
 import json
 import math
+import numpy as np
+import subprocess
 from pathlib import Path
 import sys
 
@@ -15,7 +17,8 @@ import layout as L  # noqa: E402
 import timeline as tl  # noqa: E402
 import director  # noqa: E402
 from scene import build  # noqa: E402
-from materials import SIZE, material_for, pixels, uv_material  # noqa: E402
+import sky_dome
+from materials import SWATCHES, paint_uv, SIZE, material_for, pixels, uv_material  # noqa: E402
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
@@ -131,44 +134,78 @@ holder = actor(
     **{"Editor Label": "The Midnight Painters"},
 )
 
+# Separate pigment atlas so the dial and other flat accents keep exact colours.
+paint = material.copy()
+paint.name = "Paint"
+atlas = bpy.data.images.load(str(HERE / "textures/atlas.png"))
+atlas.scale(1024, 1024)
+atlas.filepath_raw = str(HERE / "impasto.tga")
+atlas.file_format = "TARGA_RAW"
+atlas.save()
+next(n for n in paint.node_tree.nodes if n.type == "TEX_IMAGE").image = atlas
+
+sky_dome.build(
+    ROOT,
+    HERE,
+    "textures/day.png",
+    "PaintSky",
+    L.SKY,
+    radius=80,
+    centre_z=0,
+    height=42,
+    horizon_v=0.80,
+)
+# Keep the shared matte layers, opacity curves and lighting. The stars have
+# their own painted map because tinting the day clouds cannot reveal them.
+night = bpy.data.images["PaintSkyNight"]
+source = bpy.data.images.load(str(HERE / "textures/night.png"))
+night.scale(2048, 512)
+source.scale(*night.size)
+rgba = np.empty(night.size[0] * night.size[1] * 4, dtype=np.float32)
+source.pixels.foreach_get(rgba)
+night.pixels.foreach_set(
+    sky_dome._seamless(rgba.reshape(night.size[1], night.size[0], 4)).ravel()
+)
+night.save()
+# Frame the cluster between the two eddies behind the tower. Rotate the
+# matte geometry only, keeping the painter panels on the same original UVs.
+from mathutils import Matrix
+
+bpy.data.objects["PaintSkyNight"].data.transform(
+    Matrix.Rotation(-0.19 * math.tau, 4, "Z")
+)
+
+picture = glow.copy()
+picture.name = "JoinedNight"
+next(n for n in picture.node_tree.nodes if n.type == "TEX_IMAGE").image = night
 scene = build()
 for name, (m, at, cell) in scene.models.items():
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
     mesh.materials.append({"glow": glow, "plain": material}[material_for(name)])
+    surfaces = {}
+    for key, mat in [("glass", glow), ("canvas", picture), ("oil", paint)]:
+        if key in m.colors or (key == "oil" and set(m.colors).intersection(SWATCHES)):
+            surfaces[key] = len(mesh.materials)
+            mesh.materials.append(mat)
     uv = mesh.uv_layers.new(name="UVMap")
-    for poly, color in zip(mesh.polygons, m.colors):
+    for poly, color in zip(mesh.polygons, m.colors, strict=True):
+        mapped = color in SWATCHES
+        poly.material_index = surfaces.get("oil" if mapped else color, 0)
         for i in poly.loop_indices:
-            atlas_u, atlas_v = uv_material(
-                color, *m.vertices[mesh.loops[i].vertex_index]
-            )
-            uv.data[i].uv = (
-                atlas_u,
-                1 - atlas_v,
-            )  # textile writes rows in image order (row 0 at the top)
+            j = mesh.loops[i].vertex_index
+            if color == "canvas":
+                u, v = m.uvs[j]
+            elif mapped:
+                u, v = paint_uv(color, *m.uvs[j])
+            else:
+                u, v = uv_material(
+                    "amber" if color == "glass" else color, *m.vertices[j]
+                )
+            uv.data[i].uv = (u, 1 - v)
     actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
 
-import sky_dome, subprocess
-from materials import panorama, starlight
-
-source = bpy.data.images.new("sky.tga", width=1024, height=256, alpha=False)
-source.pixels.foreach_set(panorama())
-source.filepath_raw = str(HERE / "sky.tga")
-source.file_format = "TARGA_RAW"
-source.save()
-sky_dome.build(
-    ROOT,
-    HERE,
-    "sky.tga",
-    "PaintSky",
-    L.SKY,
-    radius=80,
-    centre_z=0,
-    height=70,
-    horizon_v=0.74,
-)
-starlight(bpy.data.images["PaintSkyNight"])
 catalog = json.loads(
     subprocess.check_output(
         [

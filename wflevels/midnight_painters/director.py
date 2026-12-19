@@ -7,7 +7,12 @@ import timeline as tl
 from forth import CELL0, Cells, common, n
 
 CELLS = [
-    "t",
+    "px",
+    "py",
+    "stride",
+    "turn",
+    "open",
+    "spark",
     "sc",
     "mi",
     "tq",
@@ -103,6 +108,12 @@ import time_of_day as tod
 import day_night
 from forth import bump
 
+# Preserve the shared sunrise and dusk curves while leaving more headroom
+# in the day highlights and enough moonlight on the four faces.
+LIGHTS = (
+    ("Sun", (0.25, 0.28, 0.42), (0.54, 0.52, 0.48), (0.12, 0.04, 0)),
+    ("Ambient", (0.41, 0.43, 0.59), (0.59, 0.58, 0.60), (0.05, 0.01, 0)),
+)
 ACTORS = ["Camera", "LookAt", "cs_main", "HandMinute", "HandHour", "Owl"]
 
 
@@ -117,6 +128,17 @@ def cast(ix):
         f"{get('mi')} 0 = {t} 1 >= & {get('beat')} {get('calls')} < & if 1 else 0 then 540 mc!",
         f"{bump(get('beat') + ' mc-frac', 0, 0.35, 0.42, 0.45)} .18 * 6.43 + {ix['Owl']} mc-wz",
     ]
+    # The shutters lead the first call and follow the final one. No event
+    # queue is needed after a jump across midnight or a suspended session.
+    out += [
+        f"{get('mi')} 0 = if {t} mc-sm 1 {t} 1 - {get('calls')} 1.4 * - mc-sm - * else 0 then {put('open')}",
+        f"{get('open')} -.57 * 4.71 + {ix['Hatch0']} mc-wx",
+        f"{get('open')} .57 * 5.29 + {ix['Hatch1']} mc-wx",
+        f"{get('mi')} 0 = {t} 8 >= & {t} 18 < & if 1 else 0 then 541 mc!",
+        f"{t} 8 - 10 / mc-sm {put('spark')}",
+        f"{get('spark')} 3.88 * 2.54 - {ix['Star']} mc-wx",
+        f"{get('spark')} 1.5 * sin-rev .18 * 2.08 + {ix['Star']} mc-wz",
+    ]
     for i, ((x, y), (u, v)) in enumerate(zip(L.D.bays, L.D.marks)):
         arm = ix[f"Arms{i}"]
         painter, panel = ix[f"Painter{i}"], ix[f"Panel{i}"]
@@ -126,12 +148,23 @@ def cast(ix):
                 f"{get('mi')} {(i + 1) * 15} = if {bump(t, 0, 2.6, 5.4, 2.6)} {bump(t, 2.6, 1, 4.4, 1)} else 0 0 then then",
                 f"{put('lift')} {put('travel')}",
                 f"{get('travel')} {n(u - x)} * {n(x)} +",
-                f"{get('mi')} 0 = if {get('lift')} {n((i - 1.5) * (1.08 - 2.6))} * + then dup {painter} mc-wx dup {arm} mc-wx {panel} mc-wx",
-                f"{get('travel')} {n(v - y + 0.4)} * {n(y - 0.4)} + dup {painter} mc-wy dup {arm} mc-wy .32 - {panel} mc-wy",
-                f"{get('lift')} 1.18 * .55 + {panel} mc-wz",
-                f"{get('lift')} -.39 * -.06 + {arm} mc-wa",
+                f"{get('mi')} 0 = if {get('lift')} {n((i - 1.5) * (1.08 - 2.6))} * + then {put('px')}",
+                f"{get('travel')} {n(v - y + 0.4)} * {n(y - 0.4)} + {put('py')}",
+                # The steps reverse on return. Both feet come to rest at the marks.
+                f"{get('travel')} {5 + i} * sin-rev .072 * {get('lift')} 2 * sin-rev .029 * + {put('stride')}",
+                f"{get('lift')} -.39 * -.06 + {put('turn')}",
             ]
         )
+        for part in (painter, arm, ix[f"Leg{i}0"], ix[f"Leg{i}1"]):
+            out += [f"{get('px')} {part} mc-wx {get('py')} {part} mc-wy"]
+        out += [
+            f"{get('stride')} dup {ix[f'Leg{i}0']} mc-wa -1 * {ix[f'Leg{i}1']} mc-wa",
+            f"{get('turn')} {arm} mc-wa",
+            f"{get('px')} {panel} mc-wx",
+            # Arc centred at the shoulder. The hand grips the bottom rail.
+            f"{get('py')} {get('turn')} sin-rev .59 * + .096 - {panel} mc-wy",
+            f"1.14 {get('turn')} cos-rev .59 * - {panel} mc-wz",
+        ]
     return out + [";"]
 
 
@@ -141,9 +174,7 @@ def script(ix, fields):
     out += tod.choice_word("mc", who, fields[tod.FIELD]) + tod.seconds_word(
         "mc", "mc-hr mc@ 3600 * mc-mi mc@ 60 * + mc-sc mc@ +"
     )
-    out += day_night.sky_forth(
-        "mc-sky", "mc", ix, "PaintSky", day_night.LIGHTS_DUTCH, L.SKY
-    )
+    out += day_night.sky_forth("mc-sky", "mc", ix, "PaintSky", LIGHTS, L.SKY)
     out += camera_words(ix) + cast(ix)
 
     def setting(label, default):

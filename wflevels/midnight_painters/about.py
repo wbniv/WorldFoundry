@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import about_art  # noqa: E402
 
 NAME = "The Midnight Painters"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 ART = ROOT / "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png"
 
 

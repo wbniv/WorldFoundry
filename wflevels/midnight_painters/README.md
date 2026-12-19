@@ -1,6 +1,6 @@
 # The Midnight Painters
 
-The standalone 3D clock follows the [Auvers plan](../../docs/plans/2026-12-19-midnight-painters.md). The [concept and catalogue](../../docs/investigations/van-gogh-clock-concept.md) explain the paintings behind the village. This first pass uses procedural brush textures and geometric figures. The Android clock roster is unchanged.
+The standalone 3D clock follows the [Auvers plan](../../docs/plans/2026-12-19-midnight-painters.md). The [concept and catalogue](../../docs/investigations/van-gogh-clock-concept.md) explain the paintings behind the village. Version 0.2.0 uses [painted maps](textures/README.md), jointed painters and sliding owl shutters. The [renderer study](../../docs/investigations/midnight-painters-rendering.md) evaluates further work. The Android clock roster is unchanged.
 
 ![The owl and the painters at ten at night](../../docs/plans/2026-12-19-midnight-painters/engine/hour.png)
 

@@ -105,6 +105,28 @@ def check_director(tmp_path, monkeypatch):
             for i in range(4):
                 assert (p[f"Panel{i}", "Z_POS"] > 1) == (minute in (0, (i + 1) * 15))
                 assert p[f"Panel{i}", "X_POS"] == p[f"Painter{i}", "X_POS"]
+        # Hand, shoulder, hip and two shoe pivots stay together through an
+        # interrupted show. The star crosses the four canvases only at the hold.
+        for second in (0, 1.8, 6.5, 9, 17, 20, 24, 9):
+            p = sample(10, 0, second)
+            assert cell(541) == int(8 <= second < 18)
+            for i in range(4):
+                for part in ("Arms", "Leg"):
+                    name = part + str(i) + ("0" if part == "Leg" else "")
+                    for axis in ("X_POS", "Y_POS"):
+                        assert p[name, axis] == p[f"Painter{i}", axis]
+                stride = p[f"Leg{i}0", "ROTATION_A"]
+                assert stride == pytest.approx(-p[f"Leg{i}1", "ROTATION_A"])
+                if second in (0, 9, 17, 24):
+                    assert stride == pytest.approx(0, abs=1e-5)
+                if second == 1.8:
+                    assert abs(stride) > 0.001
+            if second == 9:
+                earlier = p["Star", "X_POS"]
+                assert p["Hatch1", "X_POS"] - p["Hatch0", "X_POS"] > 1.5
+            if second == 17:
+                assert p["Star", "X_POS"] > earlier + 3
+                assert p["Hatch1", "X_POS"] - p["Hatch0", "X_POS"] < 0.6
         for key, start, maximum in [
             ("Houses", layout.HOUSES, 24),
             ("Cypresses", layout.TREES, 96),
@@ -124,3 +146,32 @@ def check_director(tmp_path, monkeypatch):
         assert p["HandMinute", "ROTATION_B"] == pytest.approx(8 / 60)
     finally:
         host.close()
+
+
+def test_painted_sites():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        sys.modules.pop("layout_data", None)
+        layout, scene = level_modules.load("midnight_painters", "layout", "scene")
+        layout.D.validate()
+        models = scene.build().models
+        assert len([k for k in models if k.startswith("Cypress")]) == 96
+        assert len([k for k in models if k.startswith("House")]) == 24
+        for name, (mesh, origin, cell) in models.items():
+            assert len(mesh.faces) == len(mesh.colors)
+            assert len(mesh.vertices) == len(mesh.uvs)
+            assert all(0 <= t <= 1 for pair in mesh.uvs for t in pair)
+            for point in mesh.vertices:
+                assert all(
+                    layout.ROOM[i] < origin[i] + point[i] < layout.ROOM[i + 3]
+                    for i in range(3)
+                ), name
+            if name.startswith("Cypress"):
+                assert set(mesh.colors) == {"needles"}
+            if name.startswith("Harvest"):
+                assert set(mesh.colors) == {"hay"}
+                west, south, east, north = layout.D.village
+                for x, y, z in mesh.vertices:
+                    assert not (
+                        west <= x + origin[0] <= east
+                        and south <= y + origin[1] <= north
+                    )

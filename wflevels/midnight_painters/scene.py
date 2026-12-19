@@ -16,10 +16,30 @@ class Mesh:
     faces: list = field(default_factory=list)
     colors: list = field(default_factory=list)  # one palette key per face
 
-    def poly(self, pts, key):
+    uvs: list = field(default_factory=list)
+
+    def poly(self, pts, key, uv=None):
         """A convex polygon, wound counter-clockwise seen from its front, as a triangle fan."""
         base = len(self.vertices)
         pts = [tuple(float(c) for c in p) for p in pts]
+        # Unwrap before triangulating. On walls and roofs the first edge
+        # runs along the eaves, so all triangles share the same courses.
+        if uv is None:
+            uv = (
+                [(0, 0), (1, 0), (1, 1), (0, 1)]
+                if len(pts) == 4
+                else [(0, 0), (1, 0), (0.5, 1)]
+                if len(pts) == 3
+                else [
+                    (
+                        0.5 + 0.49 * math.cos(math.tau * i / len(pts)),
+                        0.5 + 0.49 * math.sin(math.tau * i / len(pts)),
+                    )
+                    for i in range(len(pts))
+                ]
+            )
+        assert len(uv) == len(pts)
+        self.uvs.extend(uv)
         self.vertices += pts
         for i in range(1, len(pts) - 1):
             a, b, c = pts[0], pts[i], pts[i + 1]
@@ -75,11 +95,19 @@ def box(m, cx, cy, z0, w, d, h, rot, key, top=True):
         m.poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], key)
 
 
-def gable_roof(m, cx, cy, z0, w, d, rh, rot, key, end_key=None):
+def gable_roof(m, cx, cy, z0, w, d, rh, rot, key, end_key=None, front_gable=False):
     """Ridge along local x, eaves overhanging 0.3 m; the gable ends in end_key (the walls' tone)."""
     P = _turn(cx, cy, rot)
     o = 0.3
     x0, x1, y0, y1, zr = -w / 2 - o, w / 2 + o, -d / 2 - o, d / 2 + o, z0 + rh
+    # Close the soffits visible from the café and the low road views.
+    # The hand pivots and dial project from the front gable. Stop the
+    # horizontal soffit at its plaster face so it cannot cut through the dial.
+    eave = -w / 2 if front_gable else x0
+    m.poly([P(eave, y0, z0), P(eave, y1, z0), P(x1, y1, z0), P(x1, y0, z0)], "wood")
+    for side in (-1, 1):
+        u, v, b = P(0, side * (d / 2 + o), z0 - 0.062)
+        box(m, u, v, b, w + 2 * o, 0.075, 0.085, rot, "ink")
     m.poly([P(x0, y0, z0), P(x1, y0, z0), P(x1, 0, zr), P(x0, 0, zr)], key)
     m.poly([P(x1, y1, z0), P(x0, y1, z0), P(x0, 0, zr), P(x1, 0, zr)], key)
     m.poly(
@@ -127,7 +155,7 @@ def landscape(s):
                     (u, v, D.ground(v))
                     for u, v in [(x, a), (x + 15, a), (x + 15, b), (x, b)]
                 ],
-                key,
+                "grass" if key in ("green", "olive", "lime") else "hay",
             )
     s.add("Fields", m)
     m = Mesh()
@@ -139,7 +167,7 @@ def landscape(s):
                 a = i * math.tau / 12
                 v = y + w * 0.5 * math.sin(a)
                 ring.append((x + w * 0.5 * math.cos(a), v, D.ground(v) + 0.062))
-            m.poly(ring, "road")
+            m.poly(ring, "paving")
         for (x, y), (u, v) in zip(path, path[1:]):
             length = math.hypot(u - x, v - y)
             dx, dy = (y - v) * w / (2 * length), (u - x) * w / (2 * length)
@@ -155,7 +183,13 @@ def landscape(s):
             for k in range(steps):
                 a, b = edge(k)
                 c, d = edge(k + 1)
-                m.poly([a, c, d, b], "road")
+                # Mirror the strip every few metres to avoid a visible UV jump.
+                t = lambda i: abs((i / 5) % 2 - 1)
+                m.poly(
+                    [a, c, d, b],
+                    "paving",
+                    [(0, t(k)), (0, t(k + 1)), (1, t(k + 1)), (1, t(k))],
+                )
     s.add("Roads", m)
 
 
@@ -164,13 +198,7 @@ def house(s, site, name, cell=1):
     m = Mesh()
     z = D.ground(y)
     P = _turn(x, y, a)
-    wall = {
-        "farm": "cream",
-        "cafe": "straw",
-        "clock": "cream",
-        "wing": "cream",
-        "loft": "ivory",
-    }.get(kind, "road")
+    wall = "yellow" if kind == "cafe" else "stucco"
     roof = h * (0.32 if kind != "wing" else 0.21)
     box(m, x, y, z, w, d, h - roof, a, wall)
     gable_roof(
@@ -182,13 +210,25 @@ def house(s, site, name, cell=1):
         w if kind == "clock" else d,
         roof,
         a + 90 if kind == "clock" else a,
-        "tile" if kind == "farm" else "slate",
+        "terracotta" if kind == "farm" else "shingle",
         wall,
+        front_gable=kind == "clock",
     )
 
     def detail(u, v, b, W, D, H, c):
         box(m, *P(u, v, z + b), W, D, H, a, c)
 
+    # Cornice, low plinth and a continuous timber fascia.
+    if kind != "clock":
+        detail(0, 0, h - roof - 0.09, w + 0.16, d + 0.16, 0.11, "ink")
+    else:
+        for sign in (-1, 1):
+            detail(
+                sign * (w / 2 - 0.12), -d / 2 - 0.03, 0, 0.20, 0.17, h - roof, "cream"
+            )
+        detail(0, -d / 2 - 0.11, 1.97, 1.5, 0.26, 0.14, "shutter")
+        detail(0.36, -d / 2 - 0.13, 0.94, 0.1, 0.12, 0.12, "amber")
+    detail(0, 0, 0, w + 0.09, d + 0.09, 0.22, "earth")
     if kind != "wing":
         detail(
             0, -d / 2 - 0.04, 0, min(w * 0.23, 1.1), 0.12, min(1.98, h * 0.45), "wood"
@@ -196,9 +236,32 @@ def house(s, site, name, cell=1):
         for side in (-1, 1):
             for offset in [0.22, 0.39] if kind == "farm" else [0.32]:
                 u = side * w * offset
-                detail(u, -d / 2 - 0.04, 0.86, 0.69, 0.12, 0.92, "teal")
-                detail(u, -d / 2 - 0.12, 0.95, 0.43, 0.06, 0.74, "sun")
+                detail(u, -d / 2 - 0.04, 0.86, 0.69, 0.12, 0.92, "shutter")
+                detail(u, -d / 2 - 0.13, 0.81, 0.81, 0.26, 0.09, "ivory")
+                detail(u, -d / 2 - 0.16, 1.29, 0.48, 0.08, 0.055, "wood")
+                detail(u, -d / 2 - 0.16, 0.95, 0.045, 0.08, 0.74, "wood")
+                detail(u, -d / 2 - 0.12, 0.95, 0.43, 0.06, 0.74, "glass")
             detail(side * w / 2, 0, 0.93, 0.12, 0.76, 0.8, "blue")
+        if kind in ("farm", "loft", "cafe") and h - roof > 2.58:
+            for t in (-1, 1):
+                detail(
+                    t * 0.26 * w,
+                    -d / 2 - 0.045,
+                    h - roof - 0.72,
+                    0.49,
+                    0.12,
+                    0.5,
+                    "shutter",
+                )
+                detail(
+                    t * 0.26 * w,
+                    -d / 2 - 0.12,
+                    h - roof - 0.64,
+                    0.3,
+                    0.05,
+                    0.32,
+                    "glass",
+                )
         if kind != "clock":
             detail(0.29 * w, 0.16 * d, h * 0.78, 0.38, 0.46, h * 0.29, "earth")
     if kind == "farm":
@@ -211,14 +274,21 @@ def house(s, site, name, cell=1):
 
 def terrace(s):
     m = Mesh()
-    box(m, -4.9, 2.52, 0.03, 4.6, 2.7, 0.08, 0, "ochre")
+    box(m, -4.9, 2.52, 0.03, 4.6, 2.7, 0.08, 0, "paving")
     for x, y in D.tables:
+        prism(m, x, y, 0.1, 0.20, 0.06, 10, "ink")
+        prism(m, x, y, 0.81, 0.096, 0.02, 10, "cream")
+        prism(m, x, y, 0.83, 0.063, 0.11, 10, "ivory")
+        prism(m, x, y, 0.94, 0.05, 0.006, 10, "wood")
         prism(m, x, y, 0.1, 0.07, 0.64, 6, "ink")
         prism(m, x, y, 0.74, 0.34, 0.07, 10, "ivory")
         for t in (-1, 1):
-            box(m, x + t * 0.49, y, 0.44, 0.34, 0.34, 0.08, 0, "earth")
-            box(m, x + t * 0.64, y, 0.1, 0.06, 0.34, 0.84, 0, "wood")
-            box(m, x + t * 0.36, y, 0.1, 0.06, 0.34, 0.34, 0, "wood")
+            prism(m, x + t * 0.50, y, 0.45, 0.20, 0.06, 9, "ochre")
+            for j in (-1, 1):
+                prism(m, x + t * 0.38, y + j * 0.112, 0.10, 0.025, 0.36, 5, "wood")
+                prism(m, x + t * 0.63, y + j * 0.112, 0.10, 0.025, 0.88, 5, "wood")
+            for z in (0.72, 0.90):
+                box(m, x + t * 0.63, y, z, 0.052, 0.26, 0.063, 0, "earth")
     for x in (-7.06, -2.74):
         box(m, x, 1.41, 0.08, 0.09, 0.09, 2.35, 0, "wood")
     s.add("Terrace", m)
@@ -226,44 +296,87 @@ def terrace(s):
     for i in range(15):
         x = -7.2 + (i + 0.5) * 0.31
         box(m, x, 2.62, 2.35, 0.31, 2.62, 0.12, 0, "sun" if i % 2 else "straw")
-        box(m, x, 1.32, 2.2, 0.31, 0.06, 0.2, 0, "amber" if i % 2 else "sun")
+        box(m, x, 1.32, 2.25, 0.31, 0.06, 0.14, 0, "amber" if i % 2 else "sun")
+        disc(m, x, 1.28, 2.25, 0.15, 12, "straw" if i % 2 else "sun")
     for x in (-6.65, -5.55, -4.25, -3.15):
-        box(m, x, 3.65, 1.9, 0.18, 0.18, 0.32, 0, "sun")
+        prism(m, x, 3.59, 1.87, 0.13, 0.34, 8, "sun")
+        prism(m, x, 3.59, 2.2, 0.17, 0.05, 8, "ink")
+        prism(m, x, 3.59, 1.83, 0.15, 0.05, 8, "earth")
+        prism(m, x, 3.59, 2.25, 0.022, 0.11, 5, "ink")
     s.add("LampAwning", m)
 
 
 def tuft(m, site, tree=False):
+    """F717 flame-shaped branches and F809 slumped stacks with sweeping skirts."""
     x, y, r, h = site
-    colors = (
-        ("ink", "teal", "cypress", "cypress", "green")
-        if tree
-        else ("ochre", "amber", "straw", "sun", "straw")
-    )
+    n = 8 if tree else 14
     rings = (
-        [(-0.04, 0.36), (0.18, 0.96), (0.6, 0.66), (0.82, 0.39), (1, 0.04)]
+        [
+            (-0.05, 0.32),
+            (0.14, 0.78),
+            (0.37, 0.84),
+            (0.60, 0.61),
+            (0.77, 0.48),
+            (0.90, 0.25),
+            (1, 0.035),
+        ]
         if tree
-        else [(-0.05, 1), (0.28, 0.92), (0.62, 0.77), (0.89, 0.49), (1, 0.12)]
+        else [
+            (-0.08, 1),
+            (0.10, 0.97),
+            (0.34, 0.88),
+            (0.57, 0.80),
+            (0.78, 0.63),
+            (0.93, 0.37),
+            (1, 0.085),
+        ]
     )
-    n = 7 if tree else 13
+    key = "needles" if tree else "hay"
 
     def point(i, j):
         a = math.tau * i / n
         f, w = rings[j]
-        bend = 0.18 * math.sin(x + 6 * f) * f
-        radius = r * w * (0.89 + 0.09 * math.cos(3 * a + j))
+        lean = (0.29 * math.sin(x + 7 * f) if tree else 0.52 * math.sin(x)) * f
+        radius = (
+            r
+            * w
+            * (0.88 + 0.09 * math.cos(3 * a + j * 0.5) + 0.03 * math.sin(5 * a + x))
+        )
         return (
-            x + r * bend + radius * math.cos(a),
+            x + r * lean + radius * math.cos(a),
             y + radius * math.sin(a),
-            D.ground(y) + h * f * (1 + 0.044 * math.sin(2 * a + x)),
+            D.ground(y) + h * f * (1 + 0.07 * math.sin(a + x) * (1 - f)),
         )
 
     for i in range(n):
-        for j in range(4):
+        for j in range(len(rings) - 1):
+            corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
             m.poly(
-                [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)],
-                colors[(i + j // 2) % 5 if tree else j + i % 2],
+                [point(k, b) for k, b in corners],
+                key,
+                [(abs(1 - 2 * k / n), max(0, rings[b][0])) for k, b in corners],
             )
-    m.poly([point(i, 4) for i in range(n)], colors[-1])
+    m.poly([point(i, len(rings) - 1) for i in range(n)], key)
+    # Short, tapered branches and loose locks break the contour of the core.
+    for k in range(4 if tree else 8):
+        a = k * 2.40 + x
+        f = 0.19 + 0.11 * k if tree else 0.02
+        width = 0.24 if tree else 0.18
+
+        def lock(t, side):
+            reach = (
+                (0.47 + 0.4 * math.sin(t * 2.4)) * (1 - 0.65 * f)
+                if tree
+                else 0.95 - 0.38 * t * t
+            )
+            return (
+                x + r * (reach * math.cos(a) - side * width * math.sin(a)),
+                y + r * (reach * math.sin(a) + side * width * math.cos(a)),
+                D.ground(y) + h * (f + t * (0.39 + 0.09 * math.cos(k))),
+            )
+
+        m.poly([lock(0, -1), lock(0, 1), lock(0.62, 0.65), lock(0.62, -0.65)], key)
+        m.poly([lock(0.62, -0.65), lock(0.62, 0.65), lock(1, 0)], key)
 
 
 def build():
@@ -290,6 +403,7 @@ def build():
                 tuft(m, site)
         s.add(f"Harvest{i}", m, L.WHEAT + i)
     clock(s)
+    flowers(s)
     troupe(s)
     return s
 
@@ -322,12 +436,28 @@ def clock(s):
     x, y, z = D.hatch
     box(m, x, y, z - 0.51, 1.14, 0.12, 1.02, 0, "ink")
     for t in (-1, 1):
-        box(m, x + t * 0.78, y, z - 0.51, 0.37, 0.14, 1.02, 0, "teal")
+        shutter = Mesh()
+        box(shutter, 0, 0, 0, 0.57, 0.095, 1.03, 0, "shutter")
+        for h in (0.14, 0.81):
+            box(shutter, 0, -0.065, h, 0.55, 0.05, 0.085, 0, "ink")
+        s.models[f"Hatch{int(t > 0)}"] = (
+            shutter,
+            (x + t * 0.29, y - 0.30, z - 0.51),
+            1,
+        )
+    box(m, x, y - 0.10, z - 0.57, 1.34, 0.36, 0.1, 0, "wood")
     for u, v in D.bays:
         box(m, u, v, 0, 1.14, 0.16, 1.93, 0, "ink")
     s.add("Doorways", m)
     m = Mesh()
-    disc(m, 0, 0, 0, 0.385, 13, "ochre")
+    oval(m, 0, 0.14, -0.055, 0.405, 0.18, 0.395, "ochre")
+    disc(m, 0, 0, -0.155, 0.25, 12, "cream")
+    for t in (-1, 1):
+        oval(m, 0.34 * t, 0.06, -0.14, 0.106, 0.12, 0.23, "earth")
+        for k in (0, 1):
+            disc(
+                m, t * (0.098 + 0.05 * k), -0.014, -0.215 - 0.077 * k, 0.036, 6, "ochre"
+            )
     for t in (-1, 1):
         disc(m, t * 0.16, -0.03, 0.074, 0.17, 12, "sun")
         disc(m, t * 0.16, -0.055, 0.074, 0.085, 10, "ink")
@@ -339,42 +469,122 @@ def clock(s):
     s.models["Owl"] = (m, (x, y - 0.12, z), 540)
 
 
+def oval(m, x, y, z, rx, ry, rz, key):
+    """Six latitude sections around a local centre."""
+
+    def point(i, j):
+        a = i * math.tau / 10
+        b = (j - 3) * math.pi / 6
+        return (
+            x + rx * math.cos(a) * math.cos(b),
+            y + ry * math.sin(a) * math.cos(b),
+            z + rz * math.sin(b),
+        )
+
+    for i in range(10):
+        for j in range(6):
+            m.poly(
+                [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)],
+                key,
+            )
+
+
+def flowers(s):
+    """Gold heads tipped at different angles along the two grass verges."""
+    m = Mesh()
+    for k in range(36):
+        t = (-1) ** k
+        x = t * (2.7 + (k % 9) * 0.62) + 0.39 * math.sin(k * 5)
+        y = -6.7 + (k % 7) * 0.44
+        h = 0.22 + 0.17 * (1 + math.sin(k * 4))
+        prism(m, x, y, 0, 0.015, h, 4, "green")
+        for f in (-1, 1):
+            m.poly(
+                [
+                    (x, y, 0.36 * h),
+                    (x + 0.13 * f, y - 0.02, 0.56 * h),
+                    (x, y, 0.57 * h),
+                ],
+                "teal",
+            )
+        petal = ("straw", "cream", "amber", "red", "lake")[k % 5]
+        for j in range(6):
+            a = j * math.tau / 6
+            disc(
+                m, x + 0.048 * math.cos(a), y, h + 0.048 * math.sin(a), 0.034, 5, petal
+            )
+        disc(m, x, y - 0.018, h, 0.035, 6, "earth")
+    s.add("Flowers", m)
+
+
 def troupe(s):
     for i, (x, y) in enumerate(D.bays):
+        coat = ("blue", "red", "teal", "ochre")[i]
+        for j, t in enumerate((-1, 1)):
+            leg = Mesh()
+            prism(leg, t * 0.115, 0, -0.48, 0.096, 0.51, 7, "ink")
+            oval(leg, t * 0.115, -0.056, -0.485, 0.104, 0.164, 0.08, "wood")
+            s.models[f"Leg{i}{j}"] = (leg, (x, y - 0.4, 0.63), 1)
         m = Mesh()
+        oval(m, 0, 0, 0.835, 0.293, 0.185, 0.404, coat)
+        prism(m, 0, 0, 0.49, 0.258, 0.18, 9, coat)
+        prism(m, 0, 0, 1.075, 0.151, 0.14, 8, "road")
+        oval(m, 0, 0, 1.341, 0.217, 0.21, 0.234, "road")
+        oval(m, 0, 0.075, 1.4, 0.23, 0.19, 0.213, "wood")
         for t in (-1, 1):
-            box(m, t * 0.115, 0, 0, 0.13, 0.2, 0.54, 0, "ink")
-            box(m, t * 0.115, -0.06, 0, 0.16, 0.33, 0.13, 0, "wood")
-
-        box(m, 0, 0, 0.48, 0.51, 0.34, 0.67, 0, ("blue", "red", "teal", "ochre")[i])
-        prism(m, 0, 0, 1.12, 0.217, 0.39, 9, "road")
-        for t in (-1, 1):
-            disc(m, t * 0.09, -0.218, 1.35, 0.067 if i == 2 else 0.033, 8, "ink")
-        prism(
-            m,
-            0,
-            0,
-            1.48,
-            (0.39, 0.24, 0.28, 0.23)[i],
-            0.078,
-            10,
-            ("straw", "red", "blue", "wood")[i],
-        )
-        prism(m, 0, 0, 1.55, 0.19, 0.105, 9, "straw" if i == 0 else "ink")
+            oval(m, t * 0.194, -0.014, 1.324, 0.047, 0.053, 0.059, "road")
+            if i == 2:
+                disc(m, t * 0.09, -0.216, 1.35, 0.077, 12, "ink")
+                disc(m, t * 0.09, -0.221, 1.35, 0.059, 12, "ivory")
+            disc(m, t * 0.09, -0.233, 1.35, 0.028, 8, "ink")
+        oval(m, 0, -0.201, 1.295, 0.046, 0.054, 0.057, "ochre")
+        box(m, 0, -0.192, 1.215, 0.093, 0.023, 0.022, 0, "earth")
+        if i == 0:
+            prism(m, 0, 0, 1.486, 0.38, 0.043, 14, "straw")
+            oval(m, 0, 0, 1.539, 0.221, 0.216, 0.128, "straw")
+            prism(m, 0, 0, 1.532, 0.227, 0.046, 12, "earth")
+            # Folded easel visible behind the brim.
+            for side in (-1, 1):
+                box(m, side * 0.18, 0.23, 0.28, 0.057, 0.064, 1.14, 0, "ochre")
+            box(m, 0, 0.24, 0.81, 0.5, 0.08, 0.07, 0, "wood")
+        elif i == 1:
+            prism(m, 0, 0, 1.449, 0.24, 0.12, 11, "red")
+            oval(m, 0.21, 0.03, 1.52, 0.09, 0.09, 0.083, "red")
+            box(m, 0.265, 0.06, 1.215, 0.085, 0.07, 0.3, 0, "red")
+            prism(m, -0.275, -0.08, 0.76, 0.024, 0.78, 5, "earth")
+            oval(m, -0.275, -0.08, 1.58, 0.048, 0.045, 0.089, "lake")
+        elif i == 2:
+            oval(m, -0.049, 0, 1.52, 0.297, 0.257, 0.101, "blue")
+            prism(m, -0.068, 0, 1.605, 0.036, 0.05, 6, "ink")
+            box(m, 0, -0.219, 1.34, 0.055, 0.025, 0.02, 0, "ink")
+        else:
+            box(m, 0, -0.175, 0.48, 0.34, 0.06, 0.55, 0, "straw")
+            oval(m, 0, 0, 1.501, 0.239, 0.222, 0.107, "wood")
+            box(m, 0.257, -0.08, 0.42, 0.13, 0.13, 0.19, 0, "glass")
+            for z in (0.385, 0.61):
+                box(m, 0.257, -0.08, z, 0.16, 0.16, 0.04, 0, "wood")
         s.models[f"Painter{i}"] = (m, (x, y - 0.4, 0.08), 1)
         m = Mesh()
         for t in (-1, 1):
-            box(m, t * 0.32, -0.06, -0.59, 0.14, 0.16, 0.64, 0, "blue")
-            box(m, t * 0.32, -0.09, -0.68, 0.14, 0.18, 0.15, 0, "road")
+            prism(m, t * 0.302, 0, -0.54, 0.09, 0.54, 7, coat)
+            oval(m, t * 0.302, 0, -0.59, 0.081, 0.09, 0.105, "road")
         s.models[f"Arms{i}"] = (m, (x, y - 0.4, 1.14), 1)
         m = Mesh()
-        box(m, 0, 0, 0, 1.08, 0.055, 0.78, 0, "cream")
-        box(m, 0, -0.04, 0.035, 1.02, 0.04, 0.71, 0, "slate")
-        for j in range(10):
-            v = 0.37 + 0.2 * math.sin((i * 10 + j) * 0.26)
-            disc(m, -0.45 + j * 0.10, -0.08, v, 0.085, 7, "lake")
-        if i == 0:
-            box(m, -0.19, -0.11, 0.08, 0.13, 0.04, 0.48, 0, "teal")
-        if i == 3:
-            disc(m, 0.22, -0.11, 0.51, 0.16, 12, "sun")
+        box(m, 0, 0, 0, 1.078, 0.055, 0.78, 0, "cream")
+        # A single continuous painted sky, divided into four portable canvases.
+        a, b = 0.08 + i * 0.21, 0.08 + (i + 1) * 0.21
+        m.poly(
+            [
+                (-0.524, -0.035, 0.03),
+                (0.524, -0.035, 0.03),
+                (0.524, -0.035, 0.75),
+                (-0.524, -0.035, 0.75),
+            ],
+            "canvas",
+            [(a, 0.13), (b, 0.13), (b, 0.87), (a, 0.87)],
+        )
         s.models[f"Panel{i}"] = (m, (x, y - 0.68, 0.54), 1)
+    m = Mesh()
+    disc(m, 0, 0, 0, 0.135, 12, "amber")
+    disc(m, 0, -0.016, 0, 0.098, 12, "sun")
+    s.models["Star"] = (m, (0, -1.32, 2.1), 541)
