@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/a3bbde3be) | Stop-tracking plan: Phase 0 census results |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/c7fbd9cb2) | Level plan: D1 and D2 decided; list the 66 levels behind the 123 files |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b32fce747) | Plan: stop tracking built levels and mesh pieces (for Will's review) |
 
 <!--history-meta v1
+a3bbde3be	author	Will Norris
+a3bbde3be	added	144
+a3bbde3be	deleted	1
+a3bbde3be	files	1
+a3bbde3be	body	The census of 3f21ea05b (2026-new-level c963480bd plus the census) accounts for all\n1,357 tracked .iff: 368 rebuild identical, 149 different, 524 producer failed, 316\nno producer. All 19 clocks and 14 Aquarium tanks rebuild byte for byte: the drift in\nthe TODO item was the Mipmapping global (5d2c651b9), the one-room perm cook\n(b7ebf8f5d) and the Gompa About card (52e3ee0b5), since committed. What is broken\nis the rebuild tooling: clocks-levels.sh update refuses six clocks (day_night and\nseason_calendar not audited), Corolla's update fails in a fresh tree\n(tulip-palettes.json), and clocks-check/aquarium-check fail on the prep node before\nbuilding anything. The other different levels are stale but deterministic; the\n.blend files Blender writes hold process memory and never repeat. D2 list and what\nPhase 1 would untrack included; per-file table in census-3f21ea05b573.tsv.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 c7fbd9cb2	author	Will Norris
 c7fbd9cb2	added	37
 c7fbd9cb2	deleted	2
