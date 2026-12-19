@@ -401,18 +401,28 @@ def error_line(logf: Path) -> str:
 DOCS_PATTERN = r"docs/(plans|diagnostics|papers|reference)/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+"
 
 
+EXCLUDED_DOCS = ("docs/plans", "docs/diagnostics", "docs/papers", "docs/reference")
+
+
 def docs_inputs(root: Path, rev: str = "HEAD") -> list[str]:
-    """Files of REV under the docs/ folders a sparse checkout leaves out that a level build may read:
-    every such path that the scripts, level generators, the exporter or the village HOWTO modules
-    name (the About cards' concept art, layout data, reference pictures). A superset is harmless."""
+    """Files of REV under the docs/ folders a sparse checkout leaves out (EXCLUDED_DOCS) that a level
+    build may read, for scripts/local-ci.sh:
+
+    - every Python file there: generators import a plan's modules after a sys.path insert of the
+      plan's folder (wflevels/mexican_cuckoo_village/layout.py: `import layout_data` from
+      docs/plans/2026-12-12-mexican-cuckoo-village/), which no text search follows; 358 files, 2.7 MB;
+    - every file there that the scripts, the level generators, the exporter, the village HOWTO
+      modules or those Python files name by path with its extension (the About cards' concept art,
+      layout data, reference pictures).
+    A superset is harmless. tests/test_level_producers.py checks it against the dependency audits."""
+    files = set(git("ls-tree", "-r", "--name-only", rev, "--", *EXCLUDED_DOCS, cwd=root).split("\n")) - {""}
+    python = {f for f in files if f.endswith(".py")}
     named = subprocess.run(["git", "grep", "-ohE", DOCS_PATTERN, rev, "--", "scripts/*.py", "scripts/*.sh",
-                            "wflevels/*.py", "wflevels/*.sh", "wftools/wf_blender/*.py", "docs/howto/*.py"],
+                            "wflevels/*.py", "wflevels/*.sh", "wftools/wf_blender/*.py", "docs/*.py"],
                            cwd=root, capture_output=True, text=True)
     if named.returncode not in (0, 1):
         raise RuntimeError(f"git grep failed: {named.stderr.strip()}")
-    files = set(git("ls-tree", "-r", "--name-only", rev, "--", "docs/plans", "docs/diagnostics", "docs/papers",
-                    "docs/reference", cwd=root).split("\n"))
-    return sorted({p.split(":", 1)[-1] for p in named.stdout.split()} & files)
+    return sorted(python | ({p.split(":", 1)[-1] for p in named.stdout.split()} & files))
 
 
 def main() -> int:
