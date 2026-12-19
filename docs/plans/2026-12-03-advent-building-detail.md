@@ -15,7 +15,7 @@
 | 2 Window relief | Frame, reveal and sill on the 21 buildings that are not round | Nothing |
 | 3 Landmarks | Day 10 awning, day 14 curved roofs and skirts, day 7 hood, dormers and beams; Will approved days 3, 7, 10, 14 and 24 on 2026‑12‑04 | Nothing |
 | 4 Frames not square | The yaw (at most 0.8°) and the plinth; **since 2026‑12‑16 also the bevels, the batter and the ridge sag** (`fronts.Soft`), always on | Nothing. The bevel and the batter had been left out on purpose, because the painting is flat over the full width and would have floated at a bevelled corner; it is now folded round the corner |
-| 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Step 5: the tablet (the Pixel passed) |
+| 5 Finish | The Building detail checkbox, its distance level of detail, tests, releases, verification steps 1 to 4 ([record](#verification)) | Nothing. Step 5 passed on the Pixel; the tablet check was dropped 2026‑12‑19 (same APK, same step) |
 | 6 Side walls (added 2026‑12‑16) | Windows, bands and quoins of the front carried round the corner on all 24, in [`sides.py`](../../wflevels/advent_24_buildings/sides.py), behind Building detail ([what each costs](#side-walls-what-each-building-got)) | Nothing |
 
 **Triangles:** 37 974 of 38 000 in the app level (`actor-map.json`) since the [painted roof tops](#painted-roof-tops-days-5-9-14-and-23-20261217), so **26 are left**: anything more has to be paid for by taking something away. It was 37 774 on 2026‑12‑16 and 35 882 before this work. With Building detail off it draws 27 079 of them (27 295 on 2026‑12‑16, 27 085 before this work); the rest stay in memory, so the cap counts them either way.
@@ -677,7 +677,9 @@ Run on 2026‑12‑16 at commit `4f2fcf4ca`, in the containers and on cast1.
 **Not verified:**
 
 - The frame rate of the previous build beside the new one (step 4).
-- The tablet (step 5). On the Pixel: steering the view by touch.
+- The tablet (step 5), dropped 2026‑12‑19 by Will's decision: the Pixel passed the same step with the same build. On the Pixel: steering the view by touch.
+- The cause of the second press of OK that did not open the settings on cast1 (see "The second set of keys"): its own TODO item since 2026‑12‑19, not shown to come from this work.
+- Detail LOD and the mip maps on the TV: the LOD was captured in the desktop engine only (see the 2026‑12‑19 note on the 97 m cutoff); the look on cast1 is listed under Not verified in the [night-sky plan](2026-12-13-advent-night-sky.md).
 - The Dream on a device. The Dream level is built from the same sources, with the same 37 774 triangles, and passes the desktop capture set.
 - Frame rate during a door's close‑up or with the stars on. The default view was measured: Dusk, snow, moving camera.
 - Will has not seen any of this yet.

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b99665ae0) | Load-time docs: point at the shared loading module; A2 inflate costs re-measured |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/fef9656df) | Yule Lads' Cove: the wider river is on cast1 and the Pixel |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/3b5e799f2) | Yule Lads' Cove: the river swings wide of the church too |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/903ed112c) | Yule Lads' Cove: the new river is on the Pixel and cast1 |
@@ -39,6 +40,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+b99665ae0	author	Will Norris
+b99665ae0	added	1
+b99665ae0	deleted	1
+b99665ae0	files	1
+b99665ae0	body	The level guide's "How to measure", the FAQ entry and the pack HOWTO's\n"Loading screens" now use load_seek_replay.py (A2 by default),\nload_timeline.py and loading_art.py from\ndocs/howto/cuckoo-clock-village/loading-and-load-time/ instead of the\nYule Lads' Cove plan's replay (pre-A2 default) and build_loading_mock.py.\nThe compressed-bundle rule's per-asset growth (13 MB of inflate per MB in\nfront of a level) is replaced by the A2 costs, re-measured with the module\non the committed Clocks levels; the raw output is in the sub-HOWTO. The\nplan's replay mention names the shared copy. TODO item moved to Done.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 fef9656df	author	Will Norris
 fef9656df	added	1
 fef9656df	deleted	1

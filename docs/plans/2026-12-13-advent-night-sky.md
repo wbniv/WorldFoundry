@@ -553,5 +553,5 @@ Run on 2026‑12‑16 in the `linux-test` container with the desktop engine (Mes
 - How much room is left above 30 fps on cast1. (More than one launch was measured on 2026‑12‑17.)
 - ~~How bright the moon and how clear the faint stars look on a TV; the captures were judged on a monitor.~~ Accepted by Will on cast1, 2026‑12‑17.
 - The twinkle in motion by eye. Its steps and its steadiness were measured from frames.
-- Detail LOD and the mip maps, which this work did not touch; now under Advent building detail in `TODO.md`.
+- Detail LOD and the mip maps on the TV, which this work did not touch. Detail LOD was captured in the desktop engine on 2026‑12‑19 ([Advent building detail plan](2026-12-03-advent-building-detail.md)); the mip maps and both on cast1 have not been looked at. One short cast1 job would do it; no TODO item, by Will's choice.
 - The moon's direction of light for the southern hemisphere: the level shows the northern view everywhere.

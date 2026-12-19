@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/43216bb10) | Advent building detail plan: record the Detail LOD capture |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/92b2eeebf) | Advent and Yule Lads' Cove on the Pixel: step 5 passes there, Dusk and Night skies are clean |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/2ba26c02e) | Advent roof tops: the four roofs seen on cast1, two launches over 30 fps |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/78620685d) | Advent: Will accepts the new roof tops and the corrected houses |
@@ -47,6 +48,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+43216bb10	author	Will Norris
+43216bb10	added	2
+43216bb10	deleted	0
+43216bb10	files	1
+43216bb10	body	The far end of the camera's range drops detail on days 1, 2 and 9 with\nDetail LOD on (21 of 24 drawn); with it off all 24 keep it. Pictures\nare in docs/diagnostics/engine-feature-shots-2026-12-19.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 92b2eeebf	author	Will Norris
 92b2eeebf	added	13
 92b2eeebf	deleted	5

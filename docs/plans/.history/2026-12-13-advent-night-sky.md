@@ -1,5 +1,8 @@
 | Date | Change |
 |------|--------|
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/5d36acbcd) | Restore TODO.md and the night sky plan that d792cd874 overwrote |
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/d792cd874) | Advent night sky closed; Gompa measured at 24 houses on cast1 |
+| [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/bd0450889) | Advent: Will accepts Inspect houses, the chimney smoke and the moon; both items done |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/7054c0951) | Advent: Will approved the natural stars |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/f2fa0c289) | Advent plans: verified on the desktop engine and on cast1 |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/875033ece) | Advent 24 Buildings: both levels rebuilt, with tests and before/after pictures |
@@ -10,6 +13,21 @@
 | [2026-12-13](https://github.com/wbniv/WorldFoundry/commit/fdf4f0e97) | Add Advent night sky and live scene controls |
 
 <!--history-meta v1
+5d36acbcd	author	Will Norris
+5d36acbcd	added	6
+5d36acbcd	deleted	6
+5d36acbcd	files	1
+5d36acbcd	body	d792cd874 was built from files read before bd0450889 and undid its\nInspect houses and night sky closures. Both files are bd0450889's again.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
+d792cd874	author	Will Norris
+d792cd874	added	6
+d792cd874	deleted	6
+d792cd874	files	1
+d792cd874	body	Will said the open look at the smoke and moon is already done. Layout 2's\nstep 6, re-run on layout 3: about 28 fps at Houses 24, under the 30 floor.\nThe cloud sea default is still Will's to pick.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqMvLbCk1N6KgKCsoio
+bd0450889	author	Will Norris
+bd0450889	added	4
+bd0450889	deleted	4
+bd0450889	files	1
+bd0450889	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQVYey3ZE9Gs2g3nNQ
 7054c0951	author	Will Norris
 7054c0951	added	4
 7054c0951	deleted	2
