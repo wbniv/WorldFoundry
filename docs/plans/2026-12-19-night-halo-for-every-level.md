@@ -1,6 +1,6 @@
 # The Night halo for every level, and no loading screen in a screensaver
 
-**Status (2026‑12‑19): built, tested, and seen on cast1: the Night halo on two levels, the loading screen held 2 s in the app, none in the preview. The real system screensaver (`DreamService`) started on the device but its loading path is not logged.** Will, 2026‑12‑19: "yes, but don't show the progress indicator when it's loading a screensaver; screen should stay how it was until the frame that screensaver is ready to show the world." Code in `50a359937` and the preview-activity change after it. The TODO item stays `[verify T3]` for the Dream's log, the Aquarium APK and the Pixel.
+**Status (2026‑12‑19): built, tested, and seen on cast1 and the Pixel: the Night halo on two Clocks levels and an Aquarium tank, the loading screen held 2 s in the app, none in the preview on either device. The real system screensaver (`DreamService`) started on cast1 but its loading path is not logged.** Will, 2026‑12‑19: "yes, but don't show the progress indicator when it's loading a screensaver; screen should stay how it was until the frame that screensaver is ready to show the world." Code in `50a359937` and the preview-activity change after it. The TODO item stays `[verify T3]` for the one thing left: a log from the system Dream.
 
 ## Context
 
@@ -102,7 +102,7 @@ $ python3 scripts/check-screensaver-apk-assets.py clocks android/screensaver/bui
 verified clocks APK bundle, roster and loading art (21 entries), level bundles stored: android/screensaver/build/outputs/apk/clocks/release/screensaver-clocks-release.apk
 ```
 
-**PASS for Clocks** (sha256 `78c087b5…`, 234 179 126 bytes), which compiles the `TankPlayer` and preview-activity change. **NOT RUN for the Aquarium flavor.**
+**PASS for Clocks** (sha256 `78c087b5…`, 234 179 126 bytes), which compiles the `TankPlayer` and preview-activity change. **PASS for the Aquarium** (`./gradlew :screensaver:assembleAquariumRelease`, BUILD SUCCESSFUL in 51 s; `check-screensaver-apk-assets.py aquarium` verified; sha256 `dcb1f82a…`, 107 420 845 bytes). **One correction:** the Clocks APK was built with Gradle directly, which copies the bundle on disk without repacking it, and that bundle was dated 2026‑12‑15 while five of its 19 levels (Anamorphic Shards, Dutch Cuckoo Village, Cloudgate Gompa, Lantern Bridge, Yule Lads' Cove) were newer in git. The levels used below (Minute Machine, Tide Harbour) were current in it, so the results stand, but the build was not a clean release candidate. `check-screensaver-apk-assets.py` now fails on such a bundle (see the [bundles HOWTO](../howto/rebuilding-screensaver-bundles.md)); an APK for deployment needs `task bundles-build` and a rebuild.
 
 4. **The app shows the halo on other levels.** Install the Clocks pack on cast1; start three levels from the chooser (a village, a clock and an aquarium tank from the Aquarium pack); read the logcat for `WFLoading: artwork drawn` and `completed indicator drawn`, and take a capture of the half-filled halo if a long enough load can be had.
 
@@ -123,7 +123,11 @@ That run could not show the picture: a `check` job's captures start about 8 s a
 
 Each picture links to the sequence of video frames around it (the menu, the loading screen, the running level). In both, the lit crack fills left to right with the halo at its head ("Starting scene…", "Drawing first frame…", "Ready"), the finished screen stays up for about 1.9 s (the 2 s title hold), and then the level appears. Tide Harbour's load took about 1 s (`loading: start` 15:19:10.398, completed indicator 15:19:11.315), so its part-filled halo shows on the device too.
 
-**PASS for two levels** (Minute Machine, Tide Harbour) in the app. Not run: a third level, an Aquarium tank, the Aquarium APK.
+**PASS for two Clocks levels** (Minute Machine, Tide Harbour) in the app. The Aquarium, with `aquarium-halo.apk` installed on cast1 (J‑ebb66c5b8e11; before it `944b99a3…`), through the same menu-launch recording:
+
+[![The Aquarium's Blue Shrimp loading screen on cast1: the Night halo over the title art](2026-12-19-night-halo-for-every-level/device-halo-aquarium-blue-shrimp-sequence.png)](2026-12-19-night-halo-for-every-level/device-halo-aquarium-blue-shrimp-sequence.png)
+
+J‑e67c97198e8e (one Down, then OK) started Blue Shrimp (`loading: start level=1` 16:04:06.332, completed indicator 16:04:06.932): "Reading level…", "Drawing first frame…", "Ready", the halo at the head of the crack, held about 1.9 s, then the tank. J‑13d6701eac88 (OK on the first entry) logged `artwork drawn` and `completed indicator drawn` too. **PASS for one tank.**
 
 5. **A screensaver draws nothing.** Start the Clocks Dream on cast1 and let its Random queue rotate through at least three levels. For each level the logcat shows `loading: start` and `presented`, and **no** `WFLoading: artwork drawn` line. Tell Will before any key-press job.
 
@@ -139,21 +143,40 @@ Run for the preview path only: the same level started through `ScreensaverPrevie
 
 The real system screensaver: `screensaver-trigger` (J‑a4f488c6a9f8) started it on cast1, and its evidence names the Dream: `observed_component` is `org.worldfoundry.game.clocks/org.worldfoundry.screensaver.ClocksDreamService`, and the foreground dump shows `DreamActivity` in process `org.worldfoundry.game.clocks:dream`. The job keeps no logcat, so **the Dream's loading path is not read from a log**: that the loading screen is skipped there rests on `view.getContext() instanceof DreamService` (the service itself is the context its view is built with) and on the preview's identical result. The job's own cleanup could not return to the Home screen at first (`foreground-restore-failure.json`: its `am start` of the launcher exceeded 30 s); a later screenshot shows the Google TV Home, so cast1 was left in a good state. **NOT RUN** for the Dream: a rotation over several levels, and any log of the skip. Nothing here needed a key press except the menu OK in step 4.
 
-6. **The Pixel.** Repeat 4 and 5 (Dream through **Start now**). **NOT RUN**: the Pixel was disconnected when checked (2026‑12‑19), and the tablet likewise.
+6. **The Pixel.** Repeat 4 and 5 (Dream through **Start now**).
+
+The Pixel 8 Pro (Android 17) was reachable after a routine `readd` (it had dropped off the network twice, `device-not-found-on-network` and `transport-unavailable`). The `check` job (J‑ffbd09a018c3) installed `78c087b5…` itself (`apk-installations.json`: before `c9180891…`, `different-hash`, verified) and started Minute Machine by id:
+
+```
+15:53:52.284 wf_dream: loading: start level=0 generation=1
+15:53:52.302 WFLoading: artwork drawn uptime-ms=671862
+15:53:52.321 wf_dream: loading: presented generation=1
+15:53:52.326 WFLoading: completed indicator drawn; draws=3
+```
+
+The preview activity through a `record` job (J‑e5fd5fda625d, exact build `78c087b5…` reused):
+
+```
+1797670696.854 wf_dream: loading: start level=0 generation=1
+1797670696.891 wf_dream: loading: presented generation=1
+# lines containing 'WFLoading: artwork drawn': 0
+```
+
+**PASS on the Pixel for the app (loading screen drawn) and the preview (none drawn; started and presented 37 ms apart).** A phone refuses scripted captures and timed input, so no picture of the halo, and **NOT RUN**: the system Dream (**Start now**) on the Pixel, and the tablet (its coordinator control was unavailable).
 
 ### Checklist
 
-- [x] **Steps recorded.** Steps 1 to 5 have output (3: Clocks only; 4 and 5: one level each, 5 the preview path only); step 6 is not run.
+- [x] **Steps recorded.** Steps 1 to 6 have output: 3 Clocks and Aquarium; 4 two Clocks levels and one tank on cast1; 5 the preview path on cast1 and the Dream starting; 6 the Pixel's app and preview paths.
 - [x] **Tests.** `LoadingIndicatorTest` updated (default, `shownIn`), `tests/test_loading_art.py` and `loading-and-load-time/test_loading.py` updated; counts above.
 - [x] **Regression guard.** n/a — this is a feature change, but `shownIn` and the `TankPlayer` call are pinned by the tests above, so the screensaver rule cannot be dropped silently.
 - [x] **Baseline failures.** None seen in the three test sets run.
 - [x] **Generated files fresh.** n/a — no generated files; the mock-up is built by `build_halo_mock.py` and its PNG by headless Chrome.
-- [x] **Real target.** cast1 (Chromecast HD): the app (jobs J‑9c1807bf1842, J‑97b7ff2f734b), the preview (J‑833c743f2c7a) and the system Dream starting (J‑a4f488c6a9f8). Not the Pixel; the Dream's loading path is not logged.
+- [x] **Real target.** cast1 (Chromecast HD): the app (J‑9c1807bf1842, J‑97b7ff2f734b, J‑13d6701eac88, J‑e67c97198e8e), the preview (J‑833c743f2c7a) and the system Dream starting (J‑a4f488c6a9f8). The Pixel 8 Pro: the app (J‑ffbd09a018c3) and the preview (J‑e5fd5fda625d). Not the tablet; the Dream's loading path is not logged.
 - [x] **Before and after evidence.** Device stills and frame sequences of the halo on two levels, and logcat excerpts of the app launch (drawn) and the preview launch (none drawn), all beside this plan.
-- [x] **Shared state restored.** cast1 had `clocks-3b5e799f2.apk` (sha256 `c9180891…`) with the Clocks Dream selected, idle timeout 600 000 ms, stay-on 0. No setting was changed. The new build went on twice (J‑719c5071155f, J‑13016ea015c1) and the old one came back twice: J‑6974a6b0ea72 and J‑2edad46f1824, whose installation record reads `c91808912700169a…64ab28.apk`, the same hash. `screensaver-list` after the first restore read the same selection, idle timeout and stay-on; after the system Dream was triggered, cast1 showed the Google TV Home in a screenshot and the selection was unchanged.
+- [x] **Shared state restored.** cast1's Clocks APK `c9180891…` (J‑6974a6b0ea72, J‑2edad46f1824) and its Aquarium APK `944b99a3…` (J‑36cd86cfa1de) came back and read back by installed hash; the Pixel's Clocks APK `c9180891…` (J‑645ce2225a11) likewise. Settings were unchanged (Clocks Dream selected, idle 600 000 ms, stay-on 0 on cast1); after the system Dream was triggered cast1 showed the Google TV Home. Separately, at Will's request, cast1's saved Clocks level was changed from Yule Lads' Cove to Lantern Bridge and read back (`clock` = `lantern_bridge`).
 - [x] **Docs.** [Loading screen and load time](../howto/cuckoo-clock-village/loading-and-load-time.md), the [pack HOWTO](../howto/combine-levels-chooser-and-screensaver-launch.md) and `loading_art.py`'s header say the Night halo is the default and a screensaver shows none.
 - [x] **TODO.** The item is `[verify T3]` and links the HOWTO; it now links this plan.
 - [x] **Commits.** `50a359937`, pushed to `2026-new-level`.
 - [x] **Cleanup.** n/a — no worktrees or scratch left.
 
-**Not verified:** a log line from the system Dream showing the loading screen skipped (the coordinator keeps no logcat of a triggered Dream; a log line in the skip path would not change that, so the options are a debug-only on-screen marker or a `check`-style job that can host a Dream); a Dream rotation over several levels; a third level and an Aquarium tank in the app; the Aquarium APK (not built); the Pixel and the tablet (disconnected). The part-filled halo was seen on one level (Tide Harbour) and the finished one on two.
+**Not verified:** a log line from the system Dream showing the loading screen skipped (the coordinator's `screensaver-trigger` keeps no logcat; requested in the [coordinator handoff](/home/will/chromecast-coordinator/docs/handoffs/2026-12-19-job-owner-names-request.md)); a Dream rotation over several levels; the Dream on the Pixel (**Start now**); the tablet; a picture of the halo on the Pixel; the Clocks APK as a deployable build (its bundle was stale, see step 3).

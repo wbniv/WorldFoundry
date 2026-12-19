@@ -1,10 +1,16 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/cc2776aaf) | Night halo plan: the halo seen on cast1, the system Dream started, cast1 restored |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/d61065532) | Night halo plan: cast1 restored to its previous Clocks APK and read back |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/10cc252ad) | Loading screens: the screensaver preview draws none either; device results in the plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/f26219a5a) | Plan: the Night halo for every level, and no loading screen in a screensaver |
 
 <!--history-meta v1
+cc2776aaf	author	Will Norris
+cc2776aaf	added	17
+cc2776aaf	deleted	7
+cc2776aaf	files	1
+cc2776aaf	body	Starting a level from the menu inside a record job puts the whole load in the\nvideo: Minute Machine and Tide Harbour show the lit crack filling with the halo at its\nhead, the finished screen held about 1.9 s, then the level. Device stills and frame\nsequences are saved beside the plan. The system Dream started on cast1\n(ClocksDreamService) but the trigger job keeps no logcat, so the skip there is not\nlogged. The previous Clocks APK is back and read back by hash.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 d61065532	author	Will Norris
 d61065532	added	1
 d61065532	deleted	1
