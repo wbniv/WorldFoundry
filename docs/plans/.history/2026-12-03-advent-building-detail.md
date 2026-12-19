@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/409a4eaf2) | TODO: the OK-press failure reproduces with nobody on the remote (3 of 4 launches) |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/1205c4c8f) | TODO: close Advent building detail and Yule Lads' Cove; split off the OK-press bug |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/43216bb10) | Advent building detail plan: record the Detail LOD capture |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/92b2eeebf) | Advent and Yule Lads' Cove on the Pixel: step 5 passes there, Dusk and Night skies are clean |
@@ -49,6 +50,11 @@
 | [2026-12-03](https://github.com/wbniv/WorldFoundry/commit/81f708b00) | Plan: Advent building detail (fitted fronts, outline roofs, relief, landmarks); sweep of all 24; Will's decisions |
 
 <!--history-meta v1
+409a4eaf2	author	Will Norris
+409a4eaf2	added	2
+409a4eaf2	deleted	0
+409a4eaf2	files	1
+409a4eaf2	body	Will asked whether he had used the remote during the 2026-12-16 failures. A rerun of\nthe Advent detail recipe on cast1 with no one touching it failed 3 of 4 times, with\nall key events delivered, so it is neither a hand on the remote nor key delivery.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 1205c4c8f	author	Will Norris
 1205c4c8f	added	4
 1205c4c8f	deleted	2
