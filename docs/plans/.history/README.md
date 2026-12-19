@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/375051376) | Plan index: add the missing row for the device performance tier plan |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/32787a91d) | Plan index: the season calendar adoption |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b32fce747) | Plan: stop tracking built levels and mesh pieces (for Will's review) |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/22ca51d7b) | Day-night module: five villages call it, and it is the standard for every village |
@@ -144,6 +145,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+375051376	author	Will Norris
+375051376	added	2
+375051376	deleted	0
+375051376	files	1
+375051376	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 32787a91d	author	Will Norris
 32787a91d	added	1
 32787a91d	deleted	0
