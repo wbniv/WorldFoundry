@@ -15,6 +15,13 @@ Will decides) · **Display name:** <name> · **Concept art:** [link](<bundle>/co
 Two or three sentences: the place, the occasion, the mood, what calls the hour. Quote the brief in Will's words and
 link the concept art. Say what is invented and what is real.
 
+## Artist research and catalogue
+
+If an artist inspired this village, complete this section before writing the first concept prompt, whatever the medium.
+Link the searchable catalogue and give its sources, access date, coverage, gaps and attribution issues.
+For each selected work, link the reference, describe what you observed and name the design decision it guides.
+Carry the references into the relevant sections below and record how the mockups compare with them.
+
 ## Region and cultural care
 
 - **Inspiration:** one or two real places, each with cited public sources. Candidates only, none verified until a

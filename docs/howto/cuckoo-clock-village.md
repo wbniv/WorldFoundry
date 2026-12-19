@@ -163,6 +163,16 @@ Mipmaps do not provide geometry LOD. Record whether distance-based mesh variants
 
 For scenery changes, compare original and optimized geometry from both the Still view and the Journey, including close views. Verify that a reduction in hidden faces preserves the visible cliff profile, stone scale, paths, building foundations and walker clearance; measure the device memory cost of keeping both versions available for live comparison.
 
+## Artist research and catalogue
+
+**Standard (Will, 2026‑12‑19).** When an artist inspires a village, research the artist and build a catalogue of their work **before the first concept or prompt**. This applies to every medium, including painting, sculpture, architecture, music and performance.
+
+1. Start with a catalogue raisonné, artist archive, museum collection or equivalent primary source. Aim to cover the artist's full body of work. Save a searchable list alongside the research or plan and link it from the plan. Record titles, dates, medium, place where relevant, identifiers and source links. State the sources, access date, coverage, gaps and disputed attributions. Distinguish versions, casts, performances or impressions where the source does.
+2. Inspect the works themselves. Pull together a small selection with linked images, recordings, scores or other evidence appropriate to the medium. Compare several treatments of the same subject and identify the period and place that fit the brief. Separate observed details from the village's inventions.
+3. Carry those references forward. Cite specific works in the brief, prompts and modelling or sound notes. Explain what each contributes to the layout, silhouettes, materials, colour, movement or timing. Compare each mockup with the selected works and record what needs to change. Check rights separately before using any source material as an asset.
+
+For example, the [Van Gogh catalogue and visual study](../investigations/van-gogh-reference/index.html) compares wheat stacks in Arles, Saint-Rémy and Auvers. The changing contours, fields of colour and direction of the marks guide the shape of each stack and the spacing of the landscape layers.
+
 ## Concept art
 
 - Codex paints it, with `gpt-6.1-terra` at high effort (Will, 2026‑12‑01). Pass the model and effort on the command line.
@@ -196,7 +206,7 @@ For scenery changes, compare original and optimized geometry from both the Still
 
 ## Process
 
-1. **Plan**, starting with the concept art and its **[palette study](#palette-study)**, with mockups (day, night, performance, settings form), grey-box and wireframe views, the generated and catalogued texture maps, and diagrams. Start from the [attached files](#starting-a-village-the-attached-files), including the [plan template](cuckoo-clock-village/plan-template.md). The plan stops at "awaiting review"; the level is built after approval.
+1. **Plan.** For a village inspired by an artist, start with the [artist research and catalogue](#artist-research-and-catalogue). Make the concept art and its **[palette study](#palette-study)**, then mockups (day, night, performance, settings form), grey-box and wireframe views, the generated and catalogued texture maps, and diagrams. Start from the [attached files](#starting-a-village-the-attached-files), including the [plan template](cuckoo-clock-village/plan-template.md). The plan stops at "awaiting review"; the level is built after approval.
 2. **Spike what is risky first**, on a device (many animated cloths, translucent steam, a very tall layout), before committing the design to it. **Grey-box** the sightlines and camera route.
 3. **Clock first:** `timeline.py`, director and VM test; the day and night through the shared [`day_night.py`](cuckoo-clock-village/day-night-and-sky/day_night.py), never a copy.
 4. **Dress** the troupe and animal, then the village.
@@ -293,6 +303,7 @@ A new village joins the end of the roster, so it sits at the end of the biggest 
 
 ## Acceptance checklist
 
+- [ ] If an artist inspired the village, the plan links the catalogue and selected works, and the review compares the result with those references.
 - [ ] 10:08 reads correctly by day and at dusk.
 - [ ] Each quarter solo, a one-call hour and a twelve-call hour are captured.
 - [ ] Entry at `09:59:59`, `10:00:10`, `10:30:04` and `23:59:59`, and clock jumps both ways, give correct poses and no call burst.

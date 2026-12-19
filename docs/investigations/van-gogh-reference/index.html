@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vincent van Gogh · Fields, villages and skies</title>
+<style>
+*{box-sizing:border-box}html{background:#faf7ee;color:#1c2e3f;scroll-padding-top:16px}body{max-width:1290px;margin:auto;padding:0 4% 70px;font:17px/1.5 system-ui,sans-serif}a{color:#174e7e;text-underline-offset:4px}nav,header,footer,.filters,.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #a7a894;font-size:15px}nav b{margin-right:auto;letter-spacing:.12em;text-transform:uppercase;font-size:12px}header{justify-content:space-between;margin:28px 0}h1,h2,h3{font:normal 46px/1.1 Georgia,serif;margin:0}h2{font-size:36px;margin:40px 0 14px}h3{font-size:26px}header p{max-width:480px;margin:0}p{max-width:79ch;margin:10px 0 17px}small,figcaption span,footer{font-size:14px;color:#475767}figure{margin:0}img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;background:#ede8d9;cursor:zoom-in}figcaption{padding:13px 0 18px}figcaption span{display:block;margin:5px 0}figcaption a{font-size:14px;margin-right:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pair img{height:min(36vw,465px)}.lead{background:#132d47;color:white}.lead figcaption{padding:18px 24px}.lead a,.lead span{color:#f9d67c}.lead img{background:#132d47;max-height:59vh}.lead p{margin-bottom:6px}section{margin-top:24px;border-top:1px solid #a7a894}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #a7a894;padding:8px 10px;border-radius:4px;max-width:100%}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#183d5f;color:white}.filters,.bar{font-size:15px;gap:8px;margin:14px 0}input{flex:1;min-width:min(220px,100%)}.scroll{overflow:auto;max-height:69vh}table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}th{position:sticky;top:0;background:#183d5f;color:white;white-space:nowrap}td,th{padding:10px}td{border-bottom:1px solid #d8d4c9}tr:nth-child(even){background:#f2efe5}td a{font-weight:bold}td span{display:block;font-size:13px;color:#526278}footer{margin-top:26px}summary{cursor:pointer;font-weight:bold}details{margin:1em 0}details p{font-size:15px}#count{margin-right:auto}#catalogue{scroll-margin-top:8px}@media(max-width:760px){.pair{display:block}.pair img{height:auto}h1{font-size:36px}nav{gap:10px}nav b{width:100%}body{font-size:16px}}
+</style>
+<nav id="top"><b>World Foundry &nbsp; / &nbsp; Artist studies</b><a href="#stacks">Stacks</a><a href="#fields">Fields</a><a href="#houses">Buildings</a><a href="#skies">Skies</a><a href="#catalogue">Works index ↓</a></nav>
+<header><h1>Vincent van Gogh</h1><p>Twelve works from Arles, Saint-Rémy and Auvers. Start with the stacks. Follow the marks from the ground into the sky.</p></header>
+<main>
+<div id="stacks"></div>
+<section id="fields"><h2>Depth across the plain</h2><p>Follow the white track in one picture and the horizontal strips of farmland in the other. Each gives a different way of judging distance.</p></section>
+<section id="houses"><h2>Where the village sits</h2><p>Arles and Auvers-sur-Oise are different places. Compare the street corner in southern France with the strip of roofs tucked under the fields north of Paris.</p></section>
+<section id="skies"><h2>The same hand in the sky and on the ground</h2></section>
+<section id="catalogue">
+<h2>Works index</h2>
+<p>Search 2,168 catalogue records by title, place, year, F number or available JH number. Select a title to open its Van Gogh Worldwide record. The initial view includes 2,096 entries that name Van Gogh as maker.</p>
+<div class="bar"><button id="straw">Stacks &amp; sheaves</button><button id="selected">Twelve references</button><button id="reset">All records</button><a href="works.csv" download>Download full CSV</a></div>
+<div class="filters">
+<input id="search" aria-label="Search catalogue" placeholder="Try wheat, Auvers, F425 or JH 1442">
+<select id="type" aria-label="Type"><option value="">All types</option></select>
+<select id="place" aria-label="Place"><option value="">All places</option></select>
+<select id="status" aria-label="Attribution"><option value="">All attributions</option><option value="Listed" selected>Listed maker</option><option>Questionable</option><option>Former</option><option>Unspecified</option></select>
+<select id="order" aria-label="Order"><option value="catalogue">Catalogue order</option><option value="title">Title A–Z</option><option value="date">Earliest first</option></select>
+</div>
+<div class="bar"><b id="count" aria-live="polite"></b><a href="#notes">Coverage &amp; sources</a></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Place made</th><th>Date</th><th>Attribution</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="notes">
+<h2>Coverage and sources</h2>
+<p>Snapshot of <a href="https://vangoghworldwide.org/about">Van Gogh Worldwide</a>, 19 December 2026. The <a href="https://rest.spinque.com/4/vangoghworldwide/api/platform/e/artworks/results?count=10">public works index</a> supplied 2,169 results. Two institutions list F847, counted once here. The distinct IDs match the 2,097 records in the <a href="https://data.spinque.com/ld/data/vangoghworldwide/de_la_faille_1970/">1970 De la Faille catalogue</a> and 71 in the <a href="https://data.spinque.com/ld/data/vangoghworldwide/works_after_1970/">supplement</a>. The numbers refer to records. Individual sides of sheets and impressions of prints can have separate IDs.</p>
+<p>The index separates 23 questionable and 46 former attributions. Three further records lack a clear maker in the result. F836r, F836v and F1638a have no supplied title. A dash indicates missing data. Use the linked record for current attribution, exact medium and related versions.</p>
+<details><summary>How the list and image selection were made</summary>
+<p>The list favours English titles, retains alternative catalogue titles for searching and uses De la Faille titles for F1622r and F1644r. Types group related terms. Many works in watercolour fall under drawings. Dates use supplied labels or the years bounding the record. The filters follow the index, which can contain outdated information.</p>
+<p>Two place labels use additional evidence. F1425 follows the <a href="https://www.christies.com/en/lot/lot-6341124">illustrated sale catalogue</a> placing the harvest scene in Arles, where the index gives Antwerp. F717 uses <a href="https://www.metmuseum.org/art/collection/search/436535">the Met’s account</a> of Saint-Rémy. F563 follows the revised Kröller-Müller dating. The two short display titles for F809 and F1425 are searchable too.</p>
+<p>All twelve works are by Vincent van Gogh. The public domain reproductions come from Wikimedia Commons. Each image opens at a larger size and its file page gives the reproduction source. The observations and suggested use of depth are our interpretation.</p></details>
+</div></section>
+</main>
+<footer><a href="#top">Back to the paintings ↑</a> <a href="https://vangoghletters.org/vg/">Van Gogh’s letters</a> <a href="https://vangoghworldwide.org/">Van Gogh Worldwide</a></footer>
+<script src="works.js"></script>
+<script src="study.js"></script>
+</html>
