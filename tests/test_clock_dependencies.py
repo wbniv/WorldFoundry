@@ -248,3 +248,30 @@ def test_corolla_declares_the_palette_json_its_build_writes():
     declared = (ROOT / "wflevels/corolla_gauge/generated-assets.txt").read_text().split()
     assert "tulip-palettes.json" in declared
     assert ROOT / "wflevels/corolla_gauge/tulip-palettes.json" not in deps.dependencies("corolla_gauge")
+
+
+def test_the_check_exports_everything_the_audit_says_a_clock_reads():
+    """`clocks-levels.sh check` rebuilds in a copy made from a list of committed paths. A shared module a generator imports
+    but the list lacks stops the rebuild with ModuleNotFoundError (season_calendar did, 2026-12-19), so every audited
+    dependency of every clock must be covered by the static list, the per-clock folders or the About art the script adds."""
+    import subprocess
+    script = (ROOT / "scripts/clocks-levels.sh").read_text()
+    array = re.search(r"INPUTS=\((.*?)\n\)", script, re.S).group(1)
+    exported = {token for token in re.findall(r"(?<![\w:])([\w./-]+)(?=\s|$)", array) if "/" in token or token in ("wftools", "scripts", "docker")}
+    exported |= {"wfsource/source", "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png",
+                 "docs/plans/2026-11-23-train-loops/concept-mockup.png"}
+    ids = [line.split()[1].removesuffix("-standalone.iff") for line in (ROOT / "wflevels/clocks-menu.manifest").read_text().splitlines()
+           if line.startswith("level ")]
+    exported |= {f"wflevels/{clock}" for clock in ids}
+    from clock_about import CARDS
+    exported |= {artwork for _, _, artwork in CARDS.values()}
+    missing = []
+    for clock in ids:
+        for path in deps.dependencies(clock):
+            try:
+                rel = path.relative_to(ROOT).as_posix()
+            except ValueError:
+                continue                                  # system fonts and the like
+            if not any(rel == item or rel.startswith(item + "/") for item in exported):
+                missing.append(f"{rel} (read by {clock})")
+    assert not missing, "not exported by clocks-levels.sh check: " + ", ".join(sorted(set(missing)))

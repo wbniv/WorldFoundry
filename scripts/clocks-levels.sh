@@ -34,12 +34,18 @@ where the lab registry is unreachable).
 EOF
 }
 
-# The committed inputs a rebuild reads (git pathspecs); check archives exactly these. Minute Machine still
+# The committed inputs a rebuild reads (git pathspecs); check archives exactly these. A generator's import of a shared
+# module has to be listed here or the scratch copy cannot build (tests/test_clock_dependencies.py checks every clock). Minute Machine still
 # imports the Snowgoons scaffold (its baseline retrofit is a TODO item), so that level is an input too.
 INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wflevels/clocks-menu.manifest
         docs/howto/cuckoo-clock-village/village_layout_checks.py
         docs/howto/cuckoo-clock-village/cloth/cloth_strings.py
         docs/howto/cuckoo-clock-village/cloth/cloth_texture.py
+        docs/howto/cuckoo-clock-village/day-night-and-sky/day_night.py
+        docs/howto/cuckoo-clock-village/seasonal-events/season_calendar.py
+        docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py
+        docs/howto/cuckoo-clock-village/smoke-and-translucency/translucency.py
+        docs/howto/cuckoo-clock-village/water/water.py
         docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py
         docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png
         wflevels/clock_common wflevels/minute_machine wflevels/tide_harbour
