@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/3ef5276f0) | Features report: Engine strip shows Jolt, level of detail, lighting and live editing |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/24453c87c) | Translucency checked on macOS Metal and WebGL 2 against the Linux references |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/2f9e7bd28) | Plan index: every row in one of the seven categories; pages show their source file |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/193e5048a) | Report and press release in World Foundry's look: logo, colours, fonts, picture rows |
@@ -14,6 +15,11 @@
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/03dd5df23) | Investigations: every new World Foundry feature of 2026, by area, linked to its plan |
 
 <!--history-meta v1
+3ef5276f0	author	Will Norris
+3ef5276f0	added	1
+3ef5276f0	deleted	1
+3ef5276f0	files	1
+3ef5276f0	body	Replaces the Engine picture (all panels but the shrimp) with two rows of\nreal captures: mipmapping, shrimp, Jolt (the Astra marble), the editor\nwith the live level, the object picker, key lighting before and after,\nand Advent's distance LOD on and off. The LOD pair is new: the rebuilt\nAdvent level with the camera held at its far limit, shot at the same\nsecond of the level clock. scripts/capture-engine-feature-shots.py takes\nit and scripts/build-engine-strip.py composes the strip.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 24453c87c	author	Will Norris
 24453c87c	added	1
 24453c87c	deleted	1

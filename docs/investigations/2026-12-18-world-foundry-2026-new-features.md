@@ -14,13 +14,13 @@ Where a plan has no status line and the feature is in use in the repository, it 
 | Area | Headline |
 |---|---|
 | Engine | Jolt Physics finished, frame-step and mutation APIs, translucency, production mipmapping, 4K on Android, frame rate and display mailboxes, a lifetime-diagnostics layer, 43.7 % of the old source removed |
-| Scripting | zForth is the level language, with standard, trig and math words; Lua, Fennel, Wren, QuickJS, JerryScript and WebAssembly were tried as compile-time options |
-| Platforms | Android phones and tablets, Chromecast with Google TV (60 fps release build), macOS and iOS through Metal, the web through Emscripten |
+| Scripting | The debug bridge writes mailboxes, sends input and swaps scripts while a level runs. zForth is the level language, with standard, trig and math words. |
+| Platforms | Play in a browser through Emscripten and WebGL 2, on Chromecast with Google TV or on Android phones and tablets. macOS and iOS use Metal. |
 | Tools | Rust rewrites of the level tools, a Blender add-on with a round trip, a licensed-asset browser, Blender in a container, apt packages, local CI |
 | Editor | `wf-edit`: a level editor several people can work in at once, each on their own computer, seeing each other's changes as they happen; voice and video calls built in; also runs in a web browser |
 | Settings | A standard Level Settings form for every level: field types, touch, mouse, hold-to-repeat, Show framerate, Time of day, About sheets |
 | Apps | WF Clocks (19 clocks), Aquarium (12 tanks), Advent 24 Buildings, the condo walkthrough, screensavers on Google TV |
-| Content | Super Mario Bros. World 1-1 to 1-4 rebuilt in 3D after the originals (their layouts and main pieces, not exact copies), Q\*bert, Marble Madness, a lunar site, filesystem viewers |
+| Content | A multi-level menu, the lunar south-pole site, Snowgoons and four filesystem views |
 
 ## Engine
 
@@ -63,11 +63,11 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 | Date | Feature | Status |
 |---|---|---|
+| 2026‑05‑03 | [Debug bridge](../plans/2026-05-03-debug-bridge-gap-features.md): mailbox writes, input injection, script hot-swap | ✅ |
 | 2026‑04‑14 | [Forth as a scripting engine](../plans/2026-04-14-forth-scripting-engine.md): zForth by default, five other Forths as options | ✅ zForth is the level language |
 | 2026‑11‑21 | [Trig words](../plans/2026-11-21-forth-trig-words.md) and [exponentials, logarithms and rounding](../plans/2026-11-26-forth-math-words.md) on the hardware FPU | ✅ |
 | 2026‑05‑17 | [Standard Forth words, tiers 1 and 2](../plans/2026-05-17-add-tier-1-2-standard-forth-words-to-the-wf-zforth.md) | ✅ |
 | 2026‑04‑16 | [Each script says which language it is in](../plans/2026-04-16-script-language-oad-field.md), as a field of its object, instead of the engine guessing | ✅ |
-| 2026‑05‑03 | [Debug bridge](../plans/2026-05-03-debug-bridge-gap-features.md): mailbox writes, input injection, script hot-swap | ✅ |
 | 2026‑04‑13 to 04-16 | [Lua 5.4](../plans/2026-04-13-lua-interpreter-spike.md), [Fennel](../plans/2026-04-14-fennel-on-lua.md), [Wren](../plans/2026-04-14-wren-scripting-engine.md), [QuickJS and JerryScript](../plans/2026-04-14-pluggable-scripting-engine.md), [wasm3](../plans/2026-04-14-wasm3-scripting-engine.md) then [WAMR](../plans/2026-04-14-wamr-dev-aot-ship.md) | ✅ landed as compile-time options; new levels use zForth only; wasm3 ✗ replaced |
 | 2026‑05‑22 | [neural-forth](../plans/2026-05-22-neural-forth.md): fuzzy logic and neural networks for game AI | 🟡 core and tests shipped, in-game use deferred |
 | 2026‑05‑10 | [Lua remote step debugger](../plans/2026-05-10-lua-default-on-linux-debug.md) | ✅ |
@@ -76,17 +76,17 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## Platforms
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/platforms.png" width="2400" alt="The aquarium through Metal on macOS, the iPad simulator, a Google TV banner, the screensaver chooser on the TV, and a Pixel phone">
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/platforms.png" width="2400" alt="Google TV, Web, Android, macOS, iOS, Linux, Steam (integration pending) and Jolt Physics">
 
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑04‑23 | [Chromecast with Google TV](../plans/2026-04-23-chromecast-google-tv-port.md): the remote's [OK is button A](../plans/2026-10-01-chromecast-ok-button.md); the release APK holds 60 fps on a Chromecast HD | ✅ |
+| 2026‑06‑11 | [Web port](../plans/2026-06-11-web-canvas-port.md) through Emscripten and WebGL 2 | ✅ [Play in a browser](https://worldfoundry.org/v2/play/) |
 | 2026‑04‑16 | [Android port](../plans/2026-04-16-android-port.md): arm64 APK, GLES 3, touch and gamepad; [HAL lifecycle](../plans/2026-04-17-android-phase-2.md), [size trims](../plans/2026-04-18-android-size-trim-iter-2.md), [adaptive icons](../plans/2026-04-18-android-launcher-polish.md) | ✅ |
 | 2026‑10‑17 | [Screensavers (Dreams) on Google TV](../plans/2026-10-17-aquarium-screensaver.md), [landscape by default](../plans/2026-10-24-screensaver-landscape-orientation.md), a [shared 3D Clocks app](../plans/2026-11-21-screensaver-app-and-remediation.md), [random rotation](../plans/2026-12-03-random-screensaver-rotation.md) and a ["use for screensaver" chooser](../plans/2026-11-27-screensaver-chooser.md) | ✅ |
 | 2026‑05‑26 | [macOS runtime](../plans/2026-05-26-macos-port-runtime-bringup.md) and the [Metal renderer](../plans/2026-09-20-macos-metal-renderer.md), pixel-matching Linux; [clean quit paths](../plans/2026-09-21-macos-close-paths.md) | 🟡 no real Mac yet |
 | 2026‑04‑21 | [iOS through Codemagic](../plans/2026-04-21-ios-port-codemagic.md); [iOS CI revived](../plans/2026-09-30-ios-ci-revival.md) on iPhone and iPad simulators | 🟡 simulators only |
 | 2026‑10‑29 | [Touch settings on phones and tablets](../plans/2026-10-29-touch-settings-phone-tablet.md), [touch controls over story cards](../plans/2026-11-01-touch-controls-over-cards.md), an [on-screen controller](../plans/2026-11-22-aquarium-clocks-touch-controls.md) | ✅ |
-| 2026‑06‑11 | [Web port](../plans/2026-06-11-web-canvas-port.md) through Emscripten and WebGL 2 | ✅ builds |
 | 2026‑10‑01 | [One Android app per game](../plans/2026-10-01-split-cd-iff-one-app-per-game.md), [new launcher icons and TV banners](../plans/2026-10-01-android-icons.md), a [World Foundry badge](../plans/2026-10-02-android-wflogo-badge.md), a [window icon](../plans/2026-09-21-world-foundry-window-icon.md) | ✅ |
 | 2026‑11‑25 | [4K rendering on Android](../plans/2026-11-25-android-4k-rendering.md) with [verified fallback](../plans/2026-11-25-android-4k-verification-and-fallback.md) | 🟡 verification open |
 | 2026‑11‑26 | [32-bit ARMv8 build](../plans/2026-11-26-armv8-32bit-build.md) for the Chromecasts; a [route to run native tests on devices](../plans/2026-11-26-device-native-test-route.md) | ✅ |
@@ -94,10 +94,11 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## Level settings (the standard form)
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/settings.png" width="2400" alt="The Level Settings form on a TV, Show framerate, hold to repeat, Advent's settings and the form on a phone">
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/settings.png" width="2400" alt="TV field controls, the Clock Time page, Blue Shrimp Display settings, the Cloudgate Gompa About page and phone field controls">
 
 | Date | Feature | Status |
 |---|---|---|
+| 2026‑12‑15 | [Shared settings pages](../level-building.md#standard-level-settings) put Show framerate and Mipmapping under [Display](../plans/2026-12-15-aquarium-about/display-sheets.png). About shows the level name, version and artwork. [All 19 clocks](2026-12-14-clocks-common-settings.md) also include camera movement and a time-of-day preview. | ✅ |
 | 2026‑11‑01 | [Field presentations](../plans/2026-11-01-field-presentations.md): a distinct control for every field type | ✅ |
 | 2026‑10‑11 | [Property catalog](../plans/2026-10-11-rp02-property-catalog.md): one schema, per-owner values | ✅ |
 | 2026‑12‑15 | [Time of day on every Clocks level](../plans/2026-12-15-clocks-time-of-day-all-levels.md) | ✅ |
@@ -111,7 +112,7 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## Tools and pipeline
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/tools.png" width="2400" alt="The baseline level, the Utah teapot ladder, the licensed-asset browser, and Blender studies of the hour tree and the yaks">
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/tools.png" width="2400" alt="Cloudgate Gompa’s PERM texture map flanks the baseline level, teapot detail levels, licensed-asset browser and a nested IFF diagram of the monastery level">
 
 | Date | Feature | Status |
 |---|---|---|
@@ -132,14 +133,14 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ## The collaborative editor, `wf-edit`
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/wf-edit.png" width="2400" alt="wf-edit: two people editing together, the docked editor, the gizmo, the grouped outliner and the browser version">
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/wf-edit.png" width="2400" alt="Collaborators, the docked editor, the transform gizmo and two live WebRTC test-pattern video tiles in the browser">
 
 | Date | Feature | Status |
 |---|---|---|
 | 2026‑05‑21 | [Several people editing the same level at once](../plans/2026-05-21-realtime-coediting.md); [see what the others have selected and where each one is looking](../plans/2026-05-31-shared-cursors-b2-viewport-rings-frustums.md) | ✅ |
 | 2026‑05‑18 | The shared level document: [a library that merges everyone's edits without conflicts](../plans/2026-05-18-yrs-c-abi-binding.md), [made safe to use from the engine's code](../plans/2026-05-19-wfcrdt-cpp-raii-wrapper.md), and [every change to the document shown at once in the running level](../plans/2026-05-20-crdt-engine-bridge.md), [however deep in the level it is](../plans/2026-05-25-observe-deep-bridge.md) | ✅ |
 | 2026‑05‑20 | [The editor window](../plans/2026-05-20-editor-app-shell.md), with the live game in the middle, [property panel](../plans/2026-05-20-editor-property-panel.md) with [sections](../plans/2026-05-22-property-panel-displayname-sections.md) and [collapsible sheets](../plans/2026-05-31-collapsible-property-sheets.md) | ✅ |
-| 2026‑06‑12 | [`wf-edit` in the browser](../plans/2026-06-12-wf-edit-in-the-browser.md), with [voice and video](../plans/2026-06-13-web-editor-audio-video.md) | ✅ |
+| 2026‑06‑12 | [`wf-edit` in the browser](../plans/2026-06-12-wf-edit-in-the-browser.md), with [voice and video](../plans/2026-06-13-web-editor-audio-video.md) ([live test streams](../plans/screenshots/2026-06-13-web-av-video-overlay.png)) | ✅ |
 | 2026‑05‑21 | [Save round trip](../plans/2026-05-21-editor-save-roundtrip.md), [lossless schema](../plans/2026-05-21-lossless-doc-schema.md), [add and delete actors](../plans/2026-05-22-add-actor.md), [grouped outliner](../plans/2026-05-31-outliner-prefix-grouping.md) | ✅ |
 | 2026‑05‑21 | [Voice and video calls](../plans/2026-05-21-voice-video-collab.md), [over the Internet, not only at home](../plans/2026-05-26-internet-voice-video-webrtc.md), [through strict home and office networks](../plans/2026-05-27-webrtc-phase3-turn-generic-client.md), ["share a link" tunnels](../plans/2026-05-27-webrtc-phase4-quick-tunnel-reachability.md), [named tunnels](../plans/2026-05-30-quick-tunnel-named-tunnel.md), [video that recovers quickly after a glitch](../plans/2026-06-13-rtcp-pli-keyframe-request.md) | ✅ |
 | 2026‑04‑29 | [Live editor bridge](../plans/2026-04-29-live-editor-bridge.md): play in editor, scene debugger, remote device debugging | ✅ |
@@ -151,39 +152,52 @@ Where a plan has no status line and the feature is in use in the repository, it 
 
 ### WF Clocks: 19 clocks that tell the real time
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/clocks.png" width="2400" alt="Minute Machine, Cloudgate Gompa, Yule Lads' Cove at dusk, Dutch Cuckoo Village and Lantern Bridge at night">
-
 [Tide Harbour](../plans/2026-11-21-tide-harbour-clock.md) started the bundle on 2026‑11‑21; the roster is in [clocks-menu.manifest](../../wflevels/clocks-menu.manifest).
 
-| Clock | Plan |
-|---|---|
-| Tide Harbour, with [Loy Krathong](../plans/2026-11-24-tide-harbour-loy-krathong.md), [panel numerals](../plans/2026-11-24-tide-panel-numeral-design.md) and [scenery up to the concept art](../plans/2026-12-15-tide-harbour-scenery-fidelity.md) | [plan](../plans/2026-11-21-tide-harbour-clock.md) |
-| Cuckoo Village: a glockenspiel clock, with [models](../plans/2026-11-21-cuckoo-village-models.md), [candle flicker](../plans/2026-11-22-cuckoo-village-candle-flicker.md), [flowers](../plans/2026-11-22-cuckoo-village-flowers.md), [Alpine hills](../plans/2026-11-24-german-cuckoo-village-alpine-hills.md), [day and night](../plans/2026-11-24-german-cuckoo-village-day-night.md) | [plan](../plans/2026-11-21-cuckoo-village.md) |
-| Cloudgate Gompa: a monastery above the clouds; [layout 3, the village is the climb](../plans/2026-12-15-gompa-village-climb.md), [yaks that walk](../plans/2026-12-15-yak-walk-on-the-climb.md), [a loading screen](../plans/2026-12-06-gompa-loading-screen.md) | [plan](../plans/2026-12-02-himalayan-monastery-cuckoo-village.md) 🟡 layout 3 in verification |
-| Yule Lads' Cove: an Icelandic village, its river round the houses | [plan](../plans/2026-12-02-icelandic-cuckoo-village.md) 🟡 in verification |
-| Dutch Cuckoo Village (Tulpenkade), with a [coffeeshop](../plans/2026-12-04-dutch-village-coffeeshop.md) | [plan](../plans/2026-11-24-dutch-cuckoo-village.md) |
-| Lantern Bridge: a Chinese water town | [plan](../plans/2026-12-02-chinese-water-town-cuckoo-village.md) |
-| Minute Machine: a sixty-second chain reaction | [plan](../plans/2026-11-21-sixty-second-chain-reaction.md) |
-| Triple-axis Tourbillon | [plan](../plans/2026-11-24-triple-axis-tourbillon.md) |
-| Lighthouse, with [moving water](../plans/2026-11-24-lighthouse-water-motion.md) | [plan](../plans/2026-11-24-lighthouse.md) |
-| Train Loops | [plan](../plans/2026-11-23-train-loops.md) |
-| Globe in a 24-hour Sun Ring | [plan](../plans/2026-11-23-globe-sun-ring.md) |
-| Lava lamp, [with the time in its base](../plans/2026-11-26-lava-lamp.md) | [plan](../plans/2026-11-24-lava-lamp-digits.md) |
-| Bamboo Tipper and Pond | [plan](../plans/2026-11-24-bamboo-tipper-pond.md) |
-| Metronome Forest | [plan](../plans/2026-11-24-metronome-forest.md) |
-| Moon Lantern | [plan](../plans/2026-11-24-moon-lantern.md) |
-| Hour Tree | [plan](../plans/2026-11-23-hour-tree.md) |
-| Anamorphic Shards | [plan](../plans/2026-11-23-anamorphic-shards-clock.md) |
-| Mirror and Haze | [plan](../plans/2026-11-24-mirror-haze.md) |
-| The Corolla Gauge | [plan](../plans/2026-11-24-corolla-gauge.md) |
+| Screenshot | Clock | Plan |
+|---|---|---|
+| <img src="../diagnostics/tide-scenery-fidelity-2026-12-15/day-1080p.png" width="280" alt="Tide Harbour"> | Tide Harbour, with [Loy Krathong](../plans/2026-11-24-tide-harbour-loy-krathong.md), [panel numerals](../plans/2026-11-24-tide-panel-numeral-design.md) and [scenery up to the concept art](../plans/2026-12-15-tide-harbour-scenery-fidelity.md) | [plan](../plans/2026-11-21-tide-harbour-clock.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/cuckoo_village-120000.png" width="280" alt="Cuckoo Village"> | Cuckoo Village: a glockenspiel clock, with [models](../plans/2026-11-21-cuckoo-village-models.md), [candle flicker](../plans/2026-11-22-cuckoo-village-candle-flicker.md), [flowers](../plans/2026-11-22-cuckoo-village-flowers.md), [Alpine hills](../plans/2026-11-24-german-cuckoo-village-alpine-hills.md), [day and night](../plans/2026-11-24-german-cuckoo-village-day-night.md) | [plan](../plans/2026-11-21-cuckoo-village.md) |
+| <img src="../plans/2026-12-15-gompa-village-climb/engine/still.png" width="280" alt="Cloudgate Gompa"> | Cloudgate Gompa: a monastery above the clouds; [layout 3, the village is the climb](../plans/2026-12-15-gompa-village-climb.md), [yaks that walk](../plans/2026-12-15-yak-walk-on-the-climb.md), [a loading screen](../plans/2026-12-06-gompa-loading-screen.md) | [plan](../plans/2026-12-02-himalayan-monastery-cuckoo-village.md) 🟡 layout 3 in verification |
+| <img src="../diagnostics/yule-pc-review-2026-12-14/18-00-00-stillrevised.png" width="280" alt="Yule Lads' Cove"> | Yule Lads' Cove: an Icelandic village, its river round the houses | [plan](../plans/2026-12-02-icelandic-cuckoo-village.md) 🟡 in verification |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/dutch_cuckoo_village-120000.png" width="280" alt="Dutch Cuckoo Village (Tulpenkade)"> | Dutch Cuckoo Village (Tulpenkade), with the [De Dampkring coffeeshop](../plans/2026-12-04-dutch-village-coffeeshop.md) and the [Vleminckx fry shop](../plans/2026-12-04-dutch-village-coffeeshop.md#vleminckx-as-it-is-today-and-its-menus-2026-12-06) | [plan](../plans/2026-11-24-dutch-cuckoo-village.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lantern_bridge-120000.png" width="280" alt="Lantern Bridge"> | Lantern Bridge: a Chinese water town | [plan](../plans/2026-12-02-chinese-water-town-cuckoo-village.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/minute_machine-120000.png" width="280" alt="Minute Machine"> | Minute Machine: a sixty-second chain reaction | [plan](../plans/2026-11-21-sixty-second-chain-reaction.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/triple_axis_tourbillon-120000.png" width="280" alt="Triple-axis Tourbillon"> | Triple-axis Tourbillon | [plan](../plans/2026-11-24-triple-axis-tourbillon.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lighthouse-120000.png" width="280" alt="Lighthouse"> | Lighthouse, with [moving water](../plans/2026-11-24-lighthouse-water-motion.md) | [plan](../plans/2026-11-24-lighthouse.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/train_loops-120000.png" width="280" alt="Train Loops"> | Train Loops | [plan](../plans/2026-11-23-train-loops.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/globe_sun_ring-120000.png" width="280" alt="Globe in a 24-hour Sun Ring"> | Globe in a 24-hour Sun Ring | [plan](../plans/2026-11-23-globe-sun-ring.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/lava_lamp-120000.png" width="280" alt="Lava lamp"> | Lava lamp, [with the time in its base](../plans/2026-11-26-lava-lamp.md) | [plan](../plans/2026-11-24-lava-lamp-digits.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/bamboo_tipper_pond-120000.png" width="280" alt="Bamboo Tipper and Pond"> | Bamboo Tipper and Pond | [plan](../plans/2026-11-24-bamboo-tipper-pond.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/metronome_forest-120000.png" width="280" alt="Metronome Forest"> | Metronome Forest | [plan](../plans/2026-11-24-metronome-forest.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/moon_lantern-120000.png" width="280" alt="Moon Lantern"> | Moon Lantern | [plan](../plans/2026-11-24-moon-lantern.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/hour_tree-120000.png" width="280" alt="Hour Tree"> | Hour Tree | [plan](../plans/2026-11-23-hour-tree.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/anamorphic_shards-120000.png" width="280" alt="Anamorphic Shards"> | Anamorphic Shards | [plan](../plans/2026-11-23-anamorphic-shards-clock.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/mirror_haze-120000.png" width="280" alt="Mirror and Haze"> | Mirror and Haze | [plan](../plans/2026-11-24-mirror-haze.md) |
+| <img src="../diagnostics/clocks-checklist-2026-12-13/clock-boundaries-pc/corolla_gauge-120000.png" width="280" alt="The Corolla Gauge"> | The Corolla Gauge | [plan](../plans/2026-11-24-corolla-gauge.md) |
 
 Not in the bundle: [Versailles topiary clock](../plans/2026-11-24-versailles-topiary-clock.md) (see plan), [Marigold Plaza](../plans/2026-12-12-mexican-cuckoo-village.md) (open), [Moon Colony](../plans/2026-12-01-moon-colony-cuckoo-village.md) ⏸ and [Yukemuri Onsen](../plans/2026-12-02-japanese-onsen-cuckoo-village.md) ⏸.
 
 ### Aquarium: 12 tanks
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/aquarium.png" width="2400" alt="The clownfish school, the Blue Shrimp tank, the lionfish with goldfish, and the Discus tank through Metal">
+The [Aquarium menu](../../wflevels/aquarium-menu.manifest) lists these 12 tanks.
 
-Clownfish and Sea Anemone, Blue Shrimp, Calm Betta, Jellyfish, Lionfish, Planted Tank, Asian Arowana, Tiger Barbs, Gulf of Thailand Reef (realistic and anime), Sea Stars and Discus ([aquarium-menu.manifest](../../wflevels/aquarium-menu.manifest)).
+| Screenshot | Tank | Plan |
+|---|---|---|
+| <img src="../diagnostics/2026-12-06-aquarium-first-level/clownfish-profile/screenshot.png" width="280" alt="Clownfish & Sea Anemone"> | Clownfish & Sea Anemone | [plan](../plans/2026-09-30-aquarium-level.md) |
+| <img src="../diagnostics/2026-12-06-blue-shrimp-level/baseline/screenshot.png" width="280" alt="Blue Shrimp"> | Blue Shrimp | [plan](../plans/2026-10-02-aquarium-levels-blue-shrimp.md) |
+| <span style="display:block;width:280px;max-width:100%;aspect-ratio:16/9;overflow:hidden"><img src="../plans/2026-10-02-betta-poster-and-flowing-fins/engine/upgraded.png" width="280" alt="Calm Betta" style="display:block;width:100%;height:100%;margin:0;object-fit:cover;transform:scale(1.65)"></span> | Calm Betta | [plan](../plans/2026-10-02-betta-poster-and-flowing-fins.md) |
+| <img src="../diagnostics/2026-12-07-jellyfish-level/baseline/screenshot.png" width="280" alt="Jellyfish"> | Jellyfish | [plan](../plans/2026-10-02-aquarium-three-more-tanks.md) |
+| <span style="display:block;width:280px;max-width:100%;aspect-ratio:16/9;overflow:hidden"><img src="../plans/2026-10-05-lionfish-realism/runtime/chromecast2-final.png" width="280" alt="Lionfish" style="display:block;width:100%;height:100%;margin:0;object-fit:cover;transform:scale(2.6)"></span> | Lionfish | [plan](../plans/2026-10-05-lionfish-realism.md) |
+| <span style="display:block;width:280px;max-width:100%;aspect-ratio:16/9;overflow:hidden"><img src="../plans/2026-10-03-aquarium-dense-planted-tank/engine/plants/rest-after-crawl.png" width="280" alt="Planted Tank" style="display:block;width:100%;height:100%;margin:0;object-fit:cover;transform:scale(1)"></span> | Planted Tank | [plan](../plans/2026-10-02-aquarium-three-more-tanks.md) |
+| <img src="../diagnostics/2026-12-07-arowana-level/one-slot-device-fixed/screenshot.png" width="280" alt="Asian Arowana"> | Asian Arowana | [plan](../plans/2026-10-02-asian-arowana.md) |
+| <img src="../diagnostics/2026-12-07-tiger-barbs-level/device-fixed/screenshot.png" width="280" alt="Tiger Barbs"> | Tiger Barbs | [plan](../plans/2026-10-02-aquarium-tiger-barbs.md) |
+| <img src="../diagnostics/2026-12-07-thai-reef-level/device/screenshot.png" width="280" alt="Gulf of Thailand Reef"> | Gulf of Thailand Reef | [plan](../plans/2026-11-02-gulf-of-thailand-reef-tank.md) |
+| <img src="../diagnostics/2026-12-07-thai-reef-anime-level/device/screenshot.png" width="280" alt="Gulf of Thailand Reef - Anime"> | Gulf of Thailand Reef - Anime | [plan](../plans/2026-11-08-reef-tanks-finish.md) |
+| <img src="../diagnostics/2026-12-07-sea-stars-level/device-retry/screenshot.png" width="280" alt="Sea Stars"> | Sea Stars | [plan](../plans/2026-11-10-starfish-tank.md) |
+| <img src="../diagnostics/aquarium-discus-2026-11-22/macos-discus-0.png" width="280" alt="Discus"> | Discus | [plan](../plans/2026-11-22-discus-tank.md) |
+
+#### Aquarium features
 
 | Date | Feature |
 |---|---|
@@ -210,24 +224,19 @@ A [walkthrough of two condo units](../plans/2026-09-19-condo-639-640-level.md) w
 
 ## Games and other levels
 
-<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/games.png" width="2400" alt="Super Mario Bros. World 1-1 and 1-2, Q*bert, the lunar site, the snowgoons yard and Marble Madness">
+<img class="wf-strip" src="2026-12-18-world-foundry-2026-new-features/games.png" width="2400" alt="WF Aquarium tank selector, lunar launch, Snowgoons backyard, filesystem browser and treemap">
 
 | Date | Feature | Status |
 |---|---|---|
-| 2026‑05‑17 to 06-04 | Super Mario Bros. World [1-1](../plans/2026-05-30-smb-w1-1-faithful-expansion.md), [1-2](../plans/2026-06-01-smb-fireworks-rework-and-faithful-w1-2.md), [1-3](../plans/2026-06-03-build-faithful-smb-w1-3.md) and [1-4](../plans/2026-06-03-build-faithful-smb-w1-4.md): scrolling camera, `?` blocks, power-ups, enemies, fireballs, flagpole, pipes, scoring | ✅ |
 | 2026‑10‑01 | [A level menu for multi-level bundles](../plans/2026-10-01-level-menu-selector.md) | ✅ |
 | 2026‑05‑30 | A [walkable lunar south-pole site](../plans/2026-05-30-moon-surface-tier2.md) with a [lander](../plans/2026-05-31-moon-artemis-lander.md), [launch sequence](../plans/2026-06-02-moon-lander-launch-sequence.md), [vehicles](../plans/2026-06-03-moon-ground-clamping-extra-cruisers-entry-exit.md) and a [minimap](../plans/2026-05-31-position-display-hud-overlay-on-the-moon-level-tex.md) | ✅; [chunk streaming](../plans/2026-06-04-moon-overhead-map-and-chunk-texture-streaming.md) 🟡 phase 1 of 5 |
-| 2026‑05‑05 | Q\*bert: [autopilot](../plans/2026-05-05-qbert-autopilot-script-qbert-practice.md), [enemies](../plans/2026-05-11-distinct-enemy-meshes-slick-sam-ugg-wrong-way-coily.md), [difficulty scaling](../plans/2026-05-15-qbert-per-round-difficulty-scaling.md), a [16-round test](../plans/2026-05-16-qbert-16round-test.md) | ✅ |
-| 2026‑05‑01 | [Marble Madness](../plans/2026-05-01-marble-madness-faithful.md), and [Astra in cd.iff](../plans/2026-09-21-add-marble-astra-to-cd-iff.md) | ✅ |
 | 2026‑11‑13 | Snowgoons: a [one-acre backyard](../plans/2026-11-13-snowgoons-one-acre-arena.md) and a [rigged snowgoon](../plans/2026-11-14-snowgoon-character.md) | ✅ |
 | 2026‑06‑12 | Filesystem viewers: [FSN-style browser](../plans/2026-06-12-filesys-browser-level.md), [sunburst](../plans/2026-06-13-filesystem-viz-on-a-flat-table-forth-policy-core-f.md), [treemap](../plans/2026-06-13-kdirstat-treemap-view.md), [planetarium dome](../plans/2026-06-13-planetarium-dome-view.md) | ✅ |
-| 2026‑04‑22 | [Party Games platform](../plans/2026-04-22-party-games-platform-phase-1.md), later [its own repository](../plans/2026-05-22-party-games-new-repo.md); [Bomberman online](../plans/2026-10-04-bomberman-online-multiplayer.md) | see plans |
-| 2026‑04‑28 | [Joust clone](../plans/2026-04-28-joust-clone-plan.md) | see plan |
 
 ## Notes on this report
 
 - It lists features, not fixes or investigations: the 141 plans the index files as Fix, Investigation or Docs are left out.
 - Every plan has one of the index's seven categories. Until 2026‑12‑18, 13 hand-written rows had drifted to labels outside that list (Proposal, Engine, Infrastructure, Build) or had none; they are corrected, and [check-plan-index.sh](https://github.com/wbniv/python-tui-lib/blob/main/scripts/check-plan-index.sh), run after every commit, now reports any row whose category is not one of the declared seven.
 - "See plan" means the plan has no status line, and I did not check the code to decide whether it shipped.
-- The rows of pictures are the plans' own captures, joined by [`scripts/make-photo-strip.py`](../../scripts/make-photo-strip.py). The page is styled by [`scripts/wf-brand-html.py`](../../scripts/wf-brand-html.py) with the [brand kit](../brand/README.md).
+- The pictures come from the plans, test captures and the monastery level’s packed `Perm.tga`. The platform symbols follow [Indri’s device icons](https://indri.studio/) using [Google Material Symbols](https://github.com/google/material-design-icons) under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The [Jolt Physics logo](https://github.com/jrouwe/JoltPhysics/blob/master/Docs/LogoDark.png) comes from the project’s repository. The page uses [World Foundry’s stylesheet](../../scripts/wf-brand-html.py) and [brand kit](../brand/README.md).
 - Duplicate plans for the same feature (for example two Chromecast port plans) are linked once.
