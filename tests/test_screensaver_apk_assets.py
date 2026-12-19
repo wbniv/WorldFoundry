@@ -31,15 +31,15 @@ def test_detects_missing_or_stale_packaged_assets(tmp_path, flavor):
     with ZipFile(apk, "w") as archive:
         for member, source in check.ASSETS[flavor].items():
             write_aligned(archive, member, (tmp_path / source).read_bytes())
-    check.verify(apk, flavor, tmp_path)
+    check.verify(apk, flavor, tmp_path, check_levels=False)
     source = next(iter(check.ASSETS[flavor].values()))
     (tmp_path / source).write_bytes(b"changed")
     with pytest.raises(ValueError, match="differs"):
-        check.verify(apk, flavor, tmp_path)
+        check.verify(apk, flavor, tmp_path, check_levels=False)
     with ZipFile(apk, "w"):
         pass
     with pytest.raises(ValueError, match="missing"):
-        check.verify(apk, flavor, tmp_path)
+        check.verify(apk, flavor, tmp_path, check_levels=False)
 
 
 @pytest.mark.parametrize('flavor', ['clocks', 'aquarium'])
@@ -67,10 +67,10 @@ def test_rotation_timer_is_required_in_each_packaged_level(tmp_path, flavor):
                 write_aligned(archive, member, values.get(member, member.encode()))
 
     package(timer)
-    check.verify(tmp_path / 'test.apk', flavor, tmp_path)
+    check.verify(tmp_path / 'test.apk', flavor, tmp_path, check_levels=False)
     package(b'level without timer')
     with pytest.raises(ValueError, match='rotation timer missing from second'):
-        check.verify(tmp_path / 'test.apk', flavor, tmp_path)
+        check.verify(tmp_path / 'test.apk', flavor, tmp_path, check_levels=False)
 
 
 def _apk(path, compress, members=('assets/cd.iff',)):
@@ -112,7 +112,7 @@ def test_verify_requires_stored_bundles(tmp_path):
     with ZipFile(apk, "w") as archive:
         archive.writestr("assets/cd.iff", b"GAME bundle", compress_type=ZIP_DEFLATED)
     with pytest.raises(ValueError, match="is compressed"):
-        check.verify(apk, "seahorse", tmp_path)
+        check.verify(apk, "seahorse", tmp_path, check_levels=False)
 
 
 swap_spec = importlib.util.spec_from_file_location("swap_apk_assets", ROOT / "scripts/swap-apk-assets.py")
@@ -130,3 +130,68 @@ def test_swap_writes_level_bundles_stored_and_keeps_other_compression(tmp_path):
         assert archive.read("assets/cd.iff") == b"GAME new"
     assert kinds == {"classes.dex": ZIP_DEFLATED, "assets/cd.iff": ZIP_STORED,
                      "assets/menu-cd.iff": ZIP_STORED, "assets/wf_args.txt": ZIP_STORED}
+
+
+# ---- the packaged bundle must hold the committed levels (2026-12-19: five of 19 Clocks levels were stale and nothing failed)
+
+LEVEL_BUNDLE = {"clocks": ("assets/cd.iff", "wflevels/clocks-menu.manifest"),
+                "aquarium": ("assets/menu-cd.iff", "wflevels/aquarium-menu.manifest")}
+
+
+def roster_root(tmp_path, flavor, level_bytes):
+    """A root whose manifest names two levels, whose bundle holds `level_bytes` of them, and an APK built from it."""
+    member, manifest = LEVEL_BUNDLE[flavor]
+    (tmp_path / "wflevels").mkdir(exist_ok=True)
+    (tmp_path / manifest).write_bytes(b"level first-standalone.iff | First\nlevel second-standalone.iff | Second\n")
+    first = b"FORM" + bytes(range(256)) * 4 + b"first level"
+    second = b"FORM" + bytes(range(255, -1, -1)) * 4 + b"second level"
+    (tmp_path / "wflevels/first-standalone.iff").write_bytes(first)
+    (tmp_path / "wflevels/second-standalone.iff").write_bytes(second)
+    bundle = b"HEAD" + level_bytes(first, second) + b"TAIL"
+    timer = b": wf-rotation-tick timer ;\nwf-rotation-tick"
+    values = {"assets/cd.iff": timer + bundle, "assets/menu-cd.iff": bundle + timer}
+    apk = tmp_path / "test.apk"
+    with ZipFile(apk, "w") as archive:
+        for m, source in check.ASSETS[flavor].items():
+            data = (tmp_path / source).read_bytes() if (tmp_path / source).exists() else values.get(m, m.encode())
+            if m == member or m == "assets/cd.iff":
+                data = values[m]
+            path = tmp_path / source
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            write_aligned(archive, m, data)
+    return apk
+
+
+@pytest.mark.parametrize("flavor", ["clocks", "aquarium"])
+def test_a_bundle_holding_every_committed_level_passes(tmp_path, monkeypatch, flavor):
+    monkeypatch.setattr(check, "verify_rotation", lambda bundle, manifest: None)   # the rotation timer has its own tests
+    apk = roster_root(tmp_path, flavor, lambda first, second: first + second)
+    check.verify(apk, flavor, tmp_path)
+
+
+@pytest.mark.parametrize("flavor", ["clocks", "aquarium"])
+def test_a_bundle_older_than_a_level_is_refused_and_names_it(tmp_path, monkeypatch, flavor):
+    monkeypatch.setattr(check, "verify_rotation", lambda bundle, manifest: None)
+    apk = roster_root(tmp_path, flavor, lambda first, second: first + second)
+    level = tmp_path / "wflevels/second-standalone.iff"
+    level.write_bytes(level.read_bytes() + b"changed after the bundle was packed")
+    with pytest.raises(ValueError, match=r"does not hold the committed levels second\b.*bundles-build"):
+        check.verify(apk, flavor, tmp_path)
+    check.verify(apk, flavor, tmp_path, check_levels=False)           # the opt-out the placeholder tests use
+
+
+def test_a_level_that_is_not_built_is_named(tmp_path):
+    manifest = tmp_path / "m.manifest"
+    manifest.write_bytes(b"level gone-standalone.iff | Gone\n")
+    assert check.stale_levels(b"anything", manifest) == ["gone (no gone-standalone.iff)"]
+
+
+def test_a_level_whose_head_is_in_the_bundle_but_whose_tail_differs_is_stale(tmp_path):
+    manifest = tmp_path / "m.manifest"
+    manifest.write_bytes(b"level one-standalone.iff | One\n")
+    level = b"HEAD" * 100 + b"the new end"
+    (tmp_path / "one-standalone.iff").write_bytes(level)
+    assert check.stale_levels(b"xx" + b"HEAD" * 100 + b"the OLD end", manifest) == ["one"]
+    assert check.stale_levels(b"xx" + level + b"yy", manifest) == []
+    assert check.stale_levels(b"xx" + b"HEAD" * 100 + b"the OLD end" + level, manifest) == []   # a later copy counts

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify an APK packages the current bundle and roster bytes, with its level bundles stored.
 
-    check-screensaver-apk-assets.py FLAVOR APK     # bytes, roster, loading art, stored bundles
+    check-screensaver-apk-assets.py FLAVOR APK     # bytes, roster, loading art, stored bundles, fresh levels
     check-screensaver-apk-assets.py --audit [APK|DIR ...]
         # storage only, for every APK given or found (default: ~/tmp/wf-apk-frozen and the
         # Gradle outputs under android/*/build/outputs/apk); exits 1 if any .iff is deflated
@@ -10,6 +10,11 @@ Level bundles (`assets/*.iff`) must be STORED (uncompressed) and 4-byte aligned.
 seeks around in them through AAsset, and Android serves a deflated asset with a streaming
 inflater that re-inflates from byte 0 on every backward seek (11.5 s of a 14 s load on cast1).
 See docs/level-building.md "Load time on Android: bundle compression and level position".
+
+A roster bundle (Clocks `cd.iff`, the Aquarium's `menu-cd.iff`) holds every committed `<id>-standalone.iff`
+of its manifest byte for byte, so the check also requires each one to be inside the packaged bundle. Gradle
+does not repack a bundle: it copies whichever `wflevels/*cd.iff` is on disk, and one made before a level
+changed used to pass every other check here (2026-12-19: five of 19 Clocks levels were three days old).
 """
 from __future__ import annotations
 
@@ -22,6 +27,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 GRADLE = ROOT / "android/screensaver/build.gradle.kts"
+sys.path.insert(0, str(ROOT / "scripts"))
+import level_manifest  # noqa: E402
 
 
 def loading_art(flavor: str, gradle: Path = GRADLE) -> dict[str, str]:
@@ -47,6 +54,28 @@ ASSETS = {
     "planted": {"assets/cd.iff": "wflevels/planted-screensaver-cd.iff",
                 "assets/planted-settings.json": "android/screensaver/src/planted/assets/planted-settings.json"},
 }
+
+
+# The packaged bundle that holds the manifest's standalone levels verbatim, by flavor.
+LEVEL_BUNDLES = {"clocks": "assets/cd.iff", "aquarium": "assets/menu-cd.iff"}
+
+
+def stale_levels(bundle: bytes, manifest: Path) -> list[str]:
+    """The ids of the manifest's levels whose committed `<id>-standalone.iff` is not inside `bundle` byte for byte."""
+    stale = []
+    for entry in level_manifest.read(manifest).entries:
+        level = manifest.parent / entry.file
+        if not level.is_file():
+            stale.append(f"{entry.id} (no {entry.file})")
+            continue
+        data = level.read_bytes()
+        head = data[:256]
+        at = bundle.find(head)
+        while at >= 0 and bundle[at:at + len(data)] != data:
+            at = bundle.find(head, at + 1)
+        if at < 0:
+            stale.append(entry.id)
+    return stale
 
 
 def verify_rotation(bundle: bytes, manifest: bytes) -> None:
@@ -135,7 +164,7 @@ def default_audit_paths() -> list[Path]:
     return [p for p in [Path.home() / 'tmp/wf-apk-frozen', *ROOT.glob('android/*/build/outputs/apk')] if p.exists()]
 
 
-def verify(apk: Path, flavor: str, root: Path = ROOT) -> None:
+def verify(apk: Path, flavor: str, root: Path = ROOT, check_levels: bool = True) -> None:
     verify_bundle_storage(apk)
     with zipfile.ZipFile(apk) as archive:
         packaged = {}
@@ -149,6 +178,13 @@ def verify(apk: Path, flavor: str, root: Path = ROOT) -> None:
             packaged[member] = actual
         if flavor in ('clocks', 'aquarium'):
             verify_rotation(packaged['assets/cd.iff'], packaged['assets/levels.manifest'])
+        if check_levels and flavor in LEVEL_BUNDLES:
+            member = LEVEL_BUNDLES[flavor]
+            stale = stale_levels(packaged[member], root / ASSETS[flavor]['assets/levels.manifest'])
+            if stale:
+                raise ValueError(f"{apk}: {member} does not hold the committed levels {', '.join(stale)}: the bundle on disk is "
+                                 "older than they are. Run task bundles-build (or python3 scripts/pack-clocks-bundle.py), "
+                                 "then rebuild the APK")
 
 
 def main() -> None:
