@@ -1,0 +1,5 @@
+# J-a62458fcf126: check, Minute Machine started by id in the app (clocks-halo.apk, sha256 78c087b5…, cast1, 2026-12-19)
+12-19 14:10:38.763 24883 24914 I wf_dream: loading: start level=0 generation=1
+12-19 14:10:38.852 24883 24883 I WFLoading: artwork drawn uptime-ms=21637668
+12-19 14:10:39.111 24883 24914 I wf_dream: loading: presented generation=1
+12-19 14:10:39.151 24883 24883 I WFLoading: completed indicator drawn; draws=6 draw-fps=20.066889

@@ -44,6 +44,8 @@ final class TankPlayer implements SurfaceHolder.Callback {
     private final boolean tvDevice;
     private int requestedWidth;
     private int requestedHeight;
+    /** True when this player shows the screensaver's content outside a DreamService (the preview activity). */
+    private boolean screensaver;
     private GompaLoadingView gompaLoading;
     private GompaLoadingView loadedTitle;
     private final LoadingGeneration loadingGeneration = new LoadingGeneration();
@@ -221,6 +223,11 @@ final class TankPlayer implements SurfaceHolder.Callback {
         launchOverrideTriples = triples;
     }
 
+    /** The preview activity shows the Dream's content on demand: like the Dream, it draws no loading screen. */
+    void setScreensaver(boolean on) {
+        screensaver = on;
+    }
+
     void stop() {
         started = false;
         ++loadingEpoch;
@@ -239,7 +246,7 @@ final class TankPlayer implements SurfaceHolder.Callback {
             if (!started || epoch != loadingEpoch || !loadingGeneration.start(generation)) return;
             clearLoadingOverlay();
             // A screensaver must not flash a loading screen: the display stays as it was until the level's first frame.
-            if (!LoadingIndicator.shownIn(view.getContext() instanceof android.service.dreams.DreamService)) return;
+            if (!LoadingIndicator.shownIn(screensaver || view.getContext() instanceof android.service.dreams.DreamService)) return;
             try {
                 LevelCatalog catalog = TankChoice.catalog(view.getContext());
                 if (index < 0 || index >= catalog.size()) return;

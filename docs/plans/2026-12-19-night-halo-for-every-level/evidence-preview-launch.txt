@@ -1,0 +1,4 @@
+# J-833c743f2c7a: record, the same level through ScreensaverPreviewActivity (same APK, same device)
+         1797665260.269 28912 28935 I wf_dream: loading: start level=0 generation=1
+         1797665260.523 28912 28935 I wf_dream: loading: presented generation=1
+# lines containing 'WFLoading: artwork drawn': 0

@@ -155,7 +155,9 @@ def test_indicator_styles_are_keyed_by_level():
     # A screensaver shows no loading screen: the player asks, and the app is the only place it is drawn.
     assert "static boolean shownIn(boolean screensaver) {\n        return !screensaver;" in text
     player = (ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/TankPlayer.java").read_text()
-    assert "LoadingIndicator.shownIn(view.getContext() instanceof android.service.dreams.DreamService)" in player
+    assert "LoadingIndicator.shownIn(screensaver || view.getContext() instanceof android.service.dreams.DreamService)" in player
+    preview = (ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/ScreensaverPreviewActivity.java").read_text()
+    assert "player.setScreensaver(true);" in preview      # the preview is the Dream's content on demand
 
 
 def test_view_draws_each_style_and_no_bar_for_the_lava_level():

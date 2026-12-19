@@ -18,6 +18,7 @@ public final class ScreensaverPreviewActivity extends Activity {
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
         DreamOrientation.apply(this, OrientationSettings.load(this));
         player = new TankPlayer(this);
+        player.setScreensaver(true);
         setContentView(player.view());
     }
 
