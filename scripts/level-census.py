@@ -41,6 +41,8 @@ Options:
   --timeout SECONDS  per-producer limit (default 5400); a producer past it is killed and failed
   --min-free-gb N    stop when free space on the build-docker filesystem drops below N GB
                      (default 100)
+  --update           with --only: run those producers again (same commit, usually with
+                     --reuse-clone) and replace only their results in the existing census.json
 Exit status: 0 when the four rows add up to the tracked .iff count of REF, 1 otherwise,
 2 on a usage or setup error.
 """
@@ -217,12 +219,13 @@ def candidates(clone: Path, tracked: dict) -> tuple[list[dict], list[dict]]:
         out.append({"name": name, "levels": levels, "command": command, "task": task,
                     "env": env or {}, "note": note, "retry": retry})
 
-    def build_sh(level, task):
-        """The roster's regenerate route for one level, tried when its update route fails."""
+    def build_sh(level, task, prefix=()):
+        """The roster's regenerate route for one level, tried when its update route fails.
+        PREFIX is what that route puts before build.sh (the clocks' WF_ROTATION_TIMER=1)."""
         rel = f"wflevels/{level}/build.sh"
         if not (clone / rel).is_file():
             return None
-        return {"name": rel, "levels": [level], "command": ["bash", rel], "task": task, "env": {},
+        return {"name": rel, "levels": [level], "command": [*prefix, "bash", rel], "task": task, "env": {},
                 "note": "retry: the update route failed; this is the regenerate route's per-level step"}
 
     aquarium = manifest_ids(clone, "wflevels/aquarium-menu.manifest")
@@ -233,7 +236,9 @@ def candidates(clone: Path, tracked: dict) -> tuple[list[dict], list[dict]]:
     clocks = manifest_ids(clone, "wflevels/clocks-menu.manifest")
     for c in clocks:
         add(f"clocks:{c}", [c], ["bash", "scripts/clocks-levels.sh", "update", c], task="clocks-update",
-            retry=build_sh(c, "clocks-regenerate"))
+            # scripts/clocks-levels.sh runs each clock's build.sh with the screensaver rotation timer
+            # injected (WF_ROTATION_TIMER=1); without it the level lacks wf-rotation-tick.
+            retry=build_sh(c, "clocks-regenerate", ("env", "WF_ROTATION_TIMER=1")))
     covered |= set(aquarium) | set(clocks)
     if (clone / "scripts/advent-levels.sh").is_file():
         add("advent", ["advent_24_buildings", "advent_24_buildings_screensaver"],
@@ -422,7 +427,11 @@ def main() -> int:
     ap.add_argument("--keep-clone", action="store_true")
     ap.add_argument("--timeout", type=int, default=5400)
     ap.add_argument("--min-free-gb", type=float, default=100.0)
+    ap.add_argument("--update", action="store_true")
     args = ap.parse_args()
+    if args.update and not args.only:
+        print("level-census: --update needs --only (the producers to run again)", file=sys.stderr)
+        return 2
 
     try:
         sha = git("rev-parse", "--verify", f"{args.ref}^{{commit}}").strip()
@@ -430,9 +439,21 @@ def main() -> int:
         print(f"level-census: no such commit: {args.ref}", file=sys.stderr)
         return 2
     OUT.mkdir(parents=True, exist_ok=True)
-    # Logs and built copies describe one run; an earlier run's would be read as this one's.
-    for stale in ("logs", "built"):
-        shutil.rmtree(OUT / stale, ignore_errors=True)
+    previous = None
+    if args.update:
+        try:
+            previous = json.loads((OUT / "census.json").read_text())
+        except (OSError, ValueError) as e:
+            print(f"level-census: --update needs an earlier census.json: {e}", file=sys.stderr)
+            return 2
+        if previous.get("commit") != sha:
+            print(f"level-census: census.json is of {str(previous.get('commit'))[:12]}, not {sha[:12]}; "
+                  "--update only replaces producers of the same commit", file=sys.stderr)
+            return 2
+    else:
+        # Logs and built copies describe one run; an earlier run's would be read as this one's.
+        for stale in ("logs", "built"):
+            shutil.rmtree(OUT / stale, ignore_errors=True)
     (OUT / "logs").mkdir(exist_ok=True)
     clone = OUT / f"clone-{sha[:12]}"
     run_id = f"{os.getpid()}-{int(time.time())}"
@@ -501,6 +522,12 @@ def main() -> int:
 
     results: list[dict] = []
     stopped = None
+    if previous:
+        # Keep the earlier run's results except those of the producers run again (and their retries).
+        again = {p["name"] for p in plan} | {p["retry"]["name"] for p in plan if p.get("retry")}
+        results = [r for r in previous["producers"] if r["name"] not in again]
+        log(f"--update: {len(results)} results kept from the run started {previous['started']}; "
+            f"running again: {', '.join(sorted(again))}")
 
     def run_all(producers):
         nonlocal stopped
@@ -560,7 +587,9 @@ def main() -> int:
     uncovered = [p for p, f in files.items() if f["result"] == "none" and f["kind"] != "fixture"]
     census = {
         "plan": "docs/plans/2026-12-18-stop-tracking-built-levels.md",
-        "ref": args.ref, "commit": sha, "started": started, "finished": now(),
+        "ref": args.ref, "commit": sha, "started": previous["started"] if previous else started, "finished": now(),
+        "updates": (previous.get("updates", []) if previous else [])
+                   + ([{"started": started, "only": sorted(only)}] if previous else []),
         "image": {"tag": IMAGE, "id": image_id}, "clone": str(clone.relative_to(ROOT)),
         "stopped": stopped, "tools_seconds": round(tools_seconds, 1),
         "total_seconds": round(total_seconds, 1), "producer_seconds": round(producer_seconds, 1),
