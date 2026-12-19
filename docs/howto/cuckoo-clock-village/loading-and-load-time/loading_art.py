@@ -6,7 +6,7 @@ replays GompaLoadingView.onDraw (android/screensaver/src/main/java/org/worldfoun
 the art decoded as RGB_565 and fitted to the screen; unit = max(1, fitted width / 800); a 150-unit
 gradient panel along the lower edge (transparent, 0xbb101719, 0xe6101719, evenly spaced); the cream
 title at 21 units and the label at 15 units; and the plain BAR indicator, 5 units high, colour
-(226, 205, 164). That BAR is what every level not named in LoadingIndicator.STYLES gets. DejaVu Sans
+(226, 205, 164). That BAR was what every level not named in LoadingIndicator.STYLES got until 2026-12-19; those levels now get the Night halo, which this mock does not draw. DejaVu Sans
 stands in for Android's Roboto, so text widths are close, not exact.
 
     loading_art.py make SOURCE.png TARGET.png [--size 1280x720]   # Lanczos resize, optimised PNG

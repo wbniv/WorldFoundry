@@ -256,7 +256,7 @@ def test_host_facts():
     assert 'artwork drawn uptime-ms=' in view and 'completed indicator drawn; draws=' in view
     ind = (JAVA / 'LoadingIndicator.java').read_text()
     assert 'enum Style { BAR, PRAYER_FLAGS, LAVA_HALO }' in ind
-    assert 'return style == null ? Style.BAR : style;' in ind
+    assert 'return style == null ? Style.LAVA_HALO : style;' in ind
     prog = (JAVA / 'LoadingProgress.java').read_text()
     assert 'filled = Math.max(filled, Math.min(.99f,' in prog    # never moves backwards; the last 1 % waits for the first frame
     assert 'nextStage < stage) return filled;' in prog           # nor does a late report of an earlier stage

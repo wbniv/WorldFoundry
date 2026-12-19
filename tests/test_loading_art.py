@@ -146,11 +146,16 @@ def test_title_hold_times():
 
 
 def test_indicator_styles_are_keyed_by_level():
-    # Yule Lads' Cove draws the lava crack with a halo, Gompa keeps its flags, every other level the bar.
+    # Yule Lads' Cove draws the lava crack with a halo, Gompa keeps its flags, every other level the Night halo.
     styles = indicator_styles()
     assert styles == {"monastery_village": "PRAYER_FLAGS", "iceland_cuckoo_village": "LAVA_HALO"}
     assert set(styles) <= set(roster_ids())
-    assert "return style == null ? Style.BAR : style;" in INDICATOR.read_text()
+    text = INDICATOR.read_text()
+    assert "return style == null ? Style.LAVA_HALO : style;" in text
+    # A screensaver shows no loading screen: the player asks, and the app is the only place it is drawn.
+    assert "static boolean shownIn(boolean screensaver) {\n        return !screensaver;" in text
+    player = (ROOT / "android/screensaver/src/main/java/org/worldfoundry/screensaver/TankPlayer.java").read_text()
+    assert "LoadingIndicator.shownIn(view.getContext() instanceof android.service.dreams.DreamService)" in player
 
 
 def test_view_draws_each_style_and_no_bar_for_the_lava_level():

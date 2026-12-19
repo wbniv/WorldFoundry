@@ -13,8 +13,10 @@ public final class LoadingIndicatorTest {
         equal(LoadingIndicator.forLevel("iceland_cuckoo_village"), LoadingIndicator.Style.LAVA_HALO);
         equal(LoadingIndicator.forLevel("monastery_village"), LoadingIndicator.Style.PRAYER_FLAGS);
         for (String other : new String[]{"minute_machine", "cuckoo_village", "dutch_cuckoo_village", "lantern_bridge", "", "unknown"})
-            equal(LoadingIndicator.forLevel(other), LoadingIndicator.Style.BAR);
-        equal(LoadingIndicator.forLevel(null), LoadingIndicator.Style.BAR);
+            equal(LoadingIndicator.forLevel(other), LoadingIndicator.Style.LAVA_HALO);   // the Night halo for every other level
+        equal(LoadingIndicator.forLevel(null), LoadingIndicator.Style.LAVA_HALO);
+        equal(LoadingIndicator.shownIn(false), true);    // the app shows the loading screen
+        equal(LoadingIndicator.shownIn(true), false);    // a screensaver shows none
         equal(LoadingIndicator.STYLES.size(), 2);
         // CSS hsl(): red, orange and the variation's three stops at phase 0 and 1.
         equal(LoadingIndicator.hsl(0, 1, .5f), 0xffff0000);

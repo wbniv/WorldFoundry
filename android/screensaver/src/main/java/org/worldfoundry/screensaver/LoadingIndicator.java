@@ -7,10 +7,19 @@ import java.util.Map;
 /**
  * Which progress indicator each level's loading screen draws, and the lava-halo colours.
  * Plain Java (no Android types) so task test-screensaver-loading-state can check it.
- * A level not in STYLES gets the plain bar. To give another level a style, add its id here.
+ * A level not in STYLES gets the Night halo (variation 4.13, picked for Yule Lads' Cove, Will 2026-12-19, for every other
+ * level). To give a level another style, add its id here.
+ *
+ * A screensaver (a DreamService) shows no loading screen at all, so nothing appears on the display until the level's first
+ * frame: see shownIn.
  */
 final class LoadingIndicator {
     enum Style { BAR, PRAYER_FLAGS, LAVA_HALO }
+
+    /** Whether the loading screen (artwork, title and indicator) is shown: in the app, not in a screensaver. */
+    static boolean shownIn(boolean screensaver) {
+        return !screensaver;
+    }
 
     static final Map<String, Style> STYLES;
     static {
@@ -22,7 +31,7 @@ final class LoadingIndicator {
 
     static Style forLevel(String levelId) {
         Style style = STYLES.get(levelId);
-        return style == null ? Style.BAR : style;
+        return style == null ? Style.LAVA_HALO : style;
     }
 
     // Lava-halo tuning, in the view's `unit` (image width / 800) unless noted.

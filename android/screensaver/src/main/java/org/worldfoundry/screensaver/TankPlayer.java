@@ -238,6 +238,8 @@ final class TankPlayer implements SurfaceHolder.Callback {
         view.post(() -> {
             if (!started || epoch != loadingEpoch || !loadingGeneration.start(generation)) return;
             clearLoadingOverlay();
+            // A screensaver must not flash a loading screen: the display stays as it was until the level's first frame.
+            if (!LoadingIndicator.shownIn(view.getContext() instanceof android.service.dreams.DreamService)) return;
             try {
                 LevelCatalog catalog = TankChoice.catalog(view.getContext());
                 if (index < 0 || index >= catalog.size()) return;

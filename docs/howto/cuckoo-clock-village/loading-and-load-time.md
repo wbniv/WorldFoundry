@@ -9,7 +9,7 @@ A supplement to [How to build a cuckoo clock village](../cuckoo-clock-village.md
 1. **Every `.iff` bundle in an APK is stored, never deflated.** `androidResources { noCompress += ".iff" }` in both Android projects covers every flavor; `python3 scripts/check-screensaver-apk-assets.py FLAVOR APK` fails on a deflated or misaligned bundle, and `--audit` checks every APK on the machine. Check it on every pack before it is installed.
 2. **The engine reads a level forward.** The permanent chunk (PERM) is one seek and one read, parsed in memory; disk reads continue from the current position without a seek; nothing reads a bundle piecewise in a loop. A new engine reader keeps to this.
 3. **A village's load cost is its own bytes**, not its place in the roster: about the PERM chunk read once, plus converting and uploading its texture pages, plus its first frame. Measure it on cast1 ([below](#measuring-load-phases-on-cast1)).
-4. **One loading image per village**: 1280 × 720 PNG, about 2&nbsp;MB, made from concept art that matches the built scene, with the title panel over a calm part of the picture. Plain bar unless the plan asks for a styled indicator.
+4. **One loading image per village**: 1280 × 720 PNG, about 2&nbsp;MB, made from concept art that matches the built scene, with the title panel over a calm part of the picture. The Night halo is the indicator for every level unless the plan asks for another; a screensaver (Dream) shows no loading screen.
 5. **The indicator is honest**: one fill runs across the engine's six loading stages ([measured progress](#the-loading-screen), since 2026‑12‑14), never moves backwards, keeps its last 1 % for the first frame, and the overlay stays until the first complete frame is swapped.
 6. **No test hold in normal builds.** The capture-only hold exists on macOS and iOS for CI captures, off by default; Android has none. The Aquarium and WF Clocks keep the title up for a 2 s minimum since 2026‑12‑17 ("How long it stays", below).
 
@@ -213,7 +213,7 @@ sequenceDiagram
 
 [![An earlier plain-bar mock over Yule Lads' Cove's art at 1920 × 1080](loading-and-load-time/example-panel.png)](loading-and-load-time/example-panel.png)
 
-The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Cove's art (that level ships the Night halo instead; this is what a level without a style gets).
+The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Cove's art (that level ships the Night halo instead, and since 2026‑12‑19 so does every level without a style: the mock still draws only the bar, so judge the title panel's room from it, not the indicator).
 
 **How long it stays** (Will, 2026‑12‑17). At least 2&nbsp;s from its first draw, however fast the level loads; any key dismisses it once the level has loaded. The level runs underneath meanwhile. This is `loading_title_min_ms` in `android/screensaver/src/clocks/res/values/loading.xml`, the same in the Aquarium ([Loading screens](../combine-levels-chooser-and-screensaver-launch.md#loading-screens)). So judge a village's loading art as a picture the viewer has 2&nbsp;s to look at. A measured load time is still the engine's `loading: presented`, not the moment the title leaves.
 
@@ -223,7 +223,7 @@ The worked example: `loading_art.py mock` draws the plain bar over Yule Lads' Co
 - `unit` = max(1, fitted width / 800): 2.4&nbsp;px when 16:9 art fills a 1080p screen;
 - a 150-unit gradient panel along the bottom, from clear to `0xe6101719`;
 - the title from `levels.manifest`, cream, 21 units, bold; the 15-unit label names the current engine stage, such as “Loading assets…” or “Drawing first frame…”;
-- the indicator chosen by `LoadingIndicator.STYLES`: `BAR` (5 units, tan) for every level not listed, `PRAYER_FLAGS` for Cloudgate Gompa, `LAVA_HALO` (the Night halo) for Yule Lads' Cove;
+- the indicator chosen by `LoadingIndicator.STYLES`: `PRAYER_FLAGS` for Cloudgate Gompa and `LAVA_HALO` (the Night halo) for every other level, Yule Lads' Cove's pick (since 2026‑12‑19); `BAR` (5 units, tan) is no level's default any more;
 - animation on one 67&nbsp;ms tick, about 15 draws a second (measured 14.9 to 15.3 on cast1; the Night halo costs no more than the bar).
 
 **The art.**
