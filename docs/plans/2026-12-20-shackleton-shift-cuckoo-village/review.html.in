@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shackleton Shift · Lunar village studies</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101112;color:#f4eee2;font:16px/1.5 system-ui;max-width:1680px}header,nav,footer,.strip,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,nav,section{padding:16px 4%}header{border-bottom:1px solid #43413c}h1,h2,p{margin:0}h1{font-size:clamp(23px,2.3vw,38px);letter-spacing:-.04em;font-weight:580}small,b,.tag{font:600 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:#efb33c}
+header span,footer,p{color:#bebcb6}button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}button{border:0;background:transparent;padding:8px 13px;border-radius:4px;color:#bebcb6}button:hover,button:focus-visible{background:#333537;color:white}button[aria-pressed=true]{color:#13171b;background:#efb33c}
+nav{padding-block:10px;gap:4px;justify-content:start;font-size:14px}nav a{margin-left:auto}main{position:relative;background:black}#frame{position:relative;width:min(100%,calc((100vh - 246px)*1.77778));min-width:min(100%,560px);margin:auto}img,canvas{display:block;width:100%}#clock{position:absolute;width:9.5%;transform:translate(-50%,-50%);border-radius:50%}#caption{display:flex;gap:22px;align-items:baseline;padding:16px 4%;background:#1e1f21}#caption strong{white-space:nowrap}section{padding-block:32px}section p{max-width:76ch;margin:8px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}article img{aspect-ratio:16/10;object-fit:contain;background:#080808;margin:14px 0}article p{font-size:15px}footer{border-top:1px solid #444;font-size:14px;padding-bottom:38px}#map{max-height:calc(max(310px,100vh - 295px));object-fit:contain}#tools{padding:8px 4%;font-size:14px;background:#1a1d20}#tools button{padding:6px 10px}#tools span{display:inline-block;margin-right:14px}#tools input{vertical-align:middle;accent-color:#efb33c}#panel{max-width:1200px;margin:auto;background:#152023;padding:4%;display:grid;grid-template-columns:27% 1fr;gap:5%}#panel button{display:block;width:100%;text-align:left;padding:10px}#panel button span{float:right}#panel img{width:256px}#panel img:fullscreen{width:100%;object-fit:contain}#panel h2{margin-bottom:18px}#panel button:focus{background:#f4eee2;color:#151719}[hidden]{display:none!important}@media(max-width:760px){#caption{display:block}nav a{margin-left:12px}header span{display:none}#panel{font-size:13px;grid-template-columns:30% 1fr}button{padding:7px}}
+</style>
+<header><div><small>World Foundry &nbsp; / &nbsp; South polar ridge &nbsp; • &nbsp; Study 02</small><h1>Shackleton Shift</h1></div><span>Moon Base Village &nbsp; / &nbsp; 3D Clocks</span></header>
+<nav id="tabs"></nav>
+<main>
+<div id="frame"><img id="art" alt=""><canvas id="clock" width="400" height="400"></canvas></div>
+<div id="tools" hidden></div><canvas id="map" width="1600" height="820" hidden></canvas>
+<div id="panel" hidden><div id="sheets"></div><div id="fields"></div></div>
+</main>
+<div id="caption"></div>
+<section id="research">
+<b>Field notes &nbsp; / &nbsp; 01</b><h2>A town built one delivery at a time</h2>
+<p>Follow the paired tyre tracks uphill. First come the cargo pallets and repair stands, then the bright airlock where crews change shifts. Above the sleeping quarters, a line of narrow solar wings catches the last light on the ridge.</p>
+<div class="grid">
+<article><img src="../screenshots/ref_fsh.png" alt="Surface habitat reference"><b>01 &nbsp; / &nbsp; Living quarters</b><p>Keep the rigid service deck under a wider insulated upper storey. Three of these upright volumes anchor the town. Smaller horizontal pressure vessels extend along the benches in the hillside.</p><a href="https://ntrs.nasa.gov/citations/20240000265">NASA habitat study ↗</a></article>
+<article><img src="../screenshots/ref_vsat_tower.jpg" alt="Vertical solar array reference"><b>02 &nbsp; / &nbsp; Power ridge</b><p>Give each mast a deployment joint, a base and a visible cable run. Separate the five wings enough to see the broken skyline between them. The ridge can stay sunlit while the apron is dark.</p><a href="https://ntrs.nasa.gov/citations/20240004914">Vertical array mechanisms ↗</a></article>
+<article><img src="../screenshots/ref_lunar_cruiser.jpg" alt="Pressurized rover reference"><b>03 &nbsp; / &nbsp; Long traverse</b><p>Use the enclosed six-wheel vehicle for the long haul. An open two-seat vehicle waits by the suits. A small excavator with opposing drums works the cut beyond the cargo yard.</p><a href="https://www.nasa.gov/moonbase-phases/">NASA surface vehicles and IPEx ↗</a></article>
+<article><img src="../screenshots/ref_blue_moon_mk1.jpg" alt="Cargo lander reference"><b>04 &nbsp; / &nbsp; Receiving yard</b><p>The lander stays beyond the inhabited area. Its deliveries leave evidence here in the form of tied-down crates, empty pallet frames and two deep wheel tracks leading out of sight.</p><a href="https://www.nasa.gov/reference/moonbase-environment/">South polar conditions ↗</a></article>
+</div>
+</section>
+<footer>Fictional settlement &nbsp; / &nbsp; Moon Site 01 reference collection<a href="palette-study/palette-study.html">Palette</a><a href="prompts.md">Art prompts</a><a href="../2026-12-20-shackleton-shift-cuckoo-village.md">Design notes</a></footer>
+<script>
+const L=@@layout.json@@
+const $=id=>document.getElementById(id)
+const views=[
+['Shift change','The last light','Work lamps pick out the four carts as the crew returns. This is the proposed combination of the hillside settlement and the airlock clock.','shift.png',1114,280,79],
+['Sunlit apron','The hour show','From left to right, the survey camera, cable reel, manipulator and sample carrier roll out. The dial above the hatch shows your local time.','apron-day.png',898,279,76],
+['Ridge traverse','The approach','Keep this winding approach and the scale of the rover. The trial clock on the lab is too small for the show. Only the airlock gets a clock in the combined design.','switchback-day.png'],
+['Site plan','200 × 135 m','The amber route serves freight. Mint dashes trace the four-minute camera tour. Change Houses to see which modules arrive next.'],
+['3D study','Maximum build','Watch the sample carrier lead the carts out. The inspection head under the clock nods twelve times. This silent rehearsal uses simplified terrain and blocks.'],
+['Level settings','TV controls','Select a sheet and use the arrows to change a value. About opens the full painting. These controls preview the form only.']]
+let view=0
+function buttons(items,selected,fn){
+ return items.map((t,i)=>'<button aria-pressed="'+(i===selected)+'" onclick="'+fn+'('+i+')">'+t+'</button>').join('')
+}
+function show(i){
+ view=i
+ $('tabs').innerHTML=buttons(views.map(v=>v[0]),i,'show')+'<a href="#research">Hardware ↓</a>'
+ $('frame').hidden=i>=3
+ $('map').hidden=$('tools').hidden=i!==3&&i!==4
+ $('panel').hidden=i!==5
+ const [name,title,detail,file,x,y,r]=views[i]
+ $('caption').innerHTML='<strong>'+title+'</strong><p>'+detail+'</p>'
+ if(file){
+  $('art').src=file;$('art').alt=detail
+  $('clock').hidden=!r
+  if(r)Object.assign($('clock').style,{left:x/16.72+'%',top:y/9.41+'%',width:r/8.36+'%'})
+  $('caption').innerHTML+='<a href="'+file+'">Original</a>'
+ }else if(i===5)sheet(0)
+ else draw()
+}
+function tick(){
+ if(view<2){
+ const c=$('clock').getContext('2d'), date=new Date(), s=date.getSeconds()+date.getMilliseconds()/1000,m=date.getMinutes()+s/60,h=date.getHours()+m/60
+ c.setTransform(1,0,0,1,200,200);c.fillStyle='#13171b';c.fillRect(-200,-200,400,400)
+ function line(turn,a,b,w,col='#f4eee2'){c.save();c.rotate(turn*2*Math.PI);c.fillStyle=col;c.fillRect(-w/2,-b,w,b-a);c.restore()}
+ for(let i=0;i<60;i++)line(i/60,i%5?181:157,191,i%5?2:10)
+ line(h/12,-23,100,19);line(m/60,-24,145,12);line(s/60,-36,161,5,'#efb33c')
+ c.beginPath();c.arc(0,0,13,0,7);c.fillStyle='#efb33c';c.fill()
+ }
+ requestAnimationFrame(tick)
+}
+@@draw.js@@
+show(0);tick()
+</script></html>

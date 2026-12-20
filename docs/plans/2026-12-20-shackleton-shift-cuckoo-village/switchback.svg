@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="800" fill="#151a20"/>
+<polyline points="30,742 30,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="90,742 90,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="150,742 150,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="210,742 210,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="270,742 270,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="330,742 330,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="390,742 390,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="450,742 450,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="510,742 510,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="570,742 570,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="630,742 630,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="690,742 690,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="750,742 750,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="810,742 810,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="870,742 870,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="930,742 930,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="990,742 990,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="1050,742 1050,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="1110,742 1110,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="1170,742 1170,64" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,742 1170,742" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,682 1170,682" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,622 1170,622" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,562 1170,562" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,502 1170,502" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,442 1170,442" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,382 1170,382" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,322 1170,322" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,262 1170,262" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,202 1170,202" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,142 1170,142" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="30,82 1170,82" fill="none" stroke="#222c33" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="222" y="46" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#e9b864">02   /   SWITCHBACK</text>
+<text x="972" y="46" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">SOUTH POLAR RIDGE     /     PLAN VIEW</text>
+<polyline points="72,730 792,682 894,610 834,550 390,532 222,448 366,352 1092,196" fill="none" stroke="#655746" stroke-width="28" stroke-linejoin="round" stroke-dasharray="none"/>
+<polyline points="72,730 792,682 894,610 834,550 390,532 222,448 366,352 1092,196" fill="none" stroke="#ad9478" stroke-width="1" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="222.0" y="190.60000000000002" width="60" height="10.8" rx="3" fill="#748de0"/>
+<rect x="246.0" y="187.0" width="12" height="18" rx="3" fill="#9eaece"/>
+<rect x="384.0" y="176.01999999999998" width="60" height="10.8" rx="3" fill="#748de0"/>
+<rect x="408.0" y="172.42000000000002" width="12" height="18" rx="3" fill="#9eaece"/>
+<rect x="546.0" y="161.44" width="60" height="10.8" rx="3" fill="#748de0"/>
+<rect x="570.0" y="157.84000000000003" width="12" height="18" rx="3" fill="#9eaece"/>
+<rect x="708.0" y="146.86" width="60" height="10.8" rx="3" fill="#748de0"/>
+<rect x="732.0" y="143.26" width="12" height="18" rx="3" fill="#9eaece"/>
+<rect x="870.0" y="132.28000000000003" width="60" height="10.8" rx="3" fill="#748de0"/>
+<rect x="894.0" y="128.68" width="12" height="18" rx="3" fill="#9eaece"/>
+<text x="570" y="124" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">VERTICAL SOLAR ARRAYS   /   RIDGE</text>
+<polyline points="252,196 900,137.68 972,202 984,316 648,382 600,430" fill="none" stroke="#df9c53" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="447.0" y="423.94" width="54" height="24" rx="12" fill="#bac4ce"/>
+<text x="474" y="464.74" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">01</text>
+<rect x="381.0" y="418.48" width="54" height="24" rx="12" fill="#bac4ce"/>
+<text x="408" y="459.28" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">02</text>
+<rect x="309.0" y="414.15999999999997" width="54" height="24" rx="12" fill="#bac4ce"/>
+<text x="336" y="454.96" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">03</text>
+<rect x="243.0" y="402.7" width="54" height="24" rx="12" fill="#bac4ce"/>
+<text x="270" y="443.5" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">04</text>
+<rect x="705.0" y="368.92" width="54" height="24" rx="12" fill="#bac4ce"/>
+<text x="732" y="409.72" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">05</text>
+<rect x="777.0" y="337.24" width="54" height="24" rx="12" fill="#bac4ce"/>
+<text x="804" y="378.03999999999996" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">06</text>
+<rect x="849.0" y="305.56" width="54" height="24" rx="12" fill="#637384"/>
+<text x="876" y="346.36" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">07</text>
+<rect x="921.0" y="273.88" width="54" height="24" rx="12" fill="#637384"/>
+<text x="948" y="314.68000000000006" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">08</text>
+<rect x="405.0" y="305.92" width="54" height="24" rx="12" fill="#637384"/>
+<text x="432" y="346.72" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">09</text>
+<rect x="321.0" y="309.88" width="54" height="24" rx="12" fill="#637384"/>
+<text x="348" y="350.68" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">10</text>
+<rect x="747.0" y="228.94" width="54" height="24" rx="12" fill="#637384"/>
+<text x="774" y="269.74" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">11</text>
+<rect x="837.0" y="193.84000000000003" width="54" height="24" rx="12" fill="#637384"/>
+<text x="864" y="234.64" text-anchor="middle" font-family="DejaVu Sans" font-size="12" fill="#bdc9d4">12</text>
+<rect x="526.5" y="416.5" width="39.0" height="39.0" rx="24" fill="#f3efe6"/>
+<polyline points="546,436 600,436 600,478" fill="none" stroke="#ddd7c3" stroke-width="9" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="634.5" y="416.5" width="39.0" height="39.0" rx="24" fill="#f3efe6"/>
+<polyline points="654,436 600,436 600,478" fill="none" stroke="#ddd7c3" stroke-width="9" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="580.5" y="356.5" width="39.0" height="39.0" rx="24" fill="#f3efe6"/>
+<polyline points="600,376 600,436 600,478" fill="none" stroke="#ddd7c3" stroke-width="9" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="579.0" y="475.0" width="42" height="18" rx="3" fill="#f5ad51"/>
+<text x="600" y="322" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">HABITATS</text>
+<rect x="537.9" y="499.9" width="16.200000000000003" height="16.200000000000003" rx="3" fill="#f2cb8f"/>
+<rect x="564.9" y="499.9" width="16.200000000000003" height="16.200000000000003" rx="3" fill="#f2cb8f"/>
+<rect x="618.9" y="499.9" width="16.200000000000003" height="16.200000000000003" rx="3" fill="#f2cb8f"/>
+<rect x="645.9" y="499.9" width="16.200000000000003" height="16.200000000000003" rx="3" fill="#f2cb8f"/>
+<rect x="180.0" y="499.0" width="24" height="18" rx="3" fill="#c39763"/>
+<rect x="210.0" y="499.0" width="24" height="18" rx="3" fill="#c39763"/>
+<rect x="240.0" y="499.0" width="24" height="18" rx="3" fill="#c39763"/>
+<rect x="180.0" y="469.0" width="24" height="18" rx="3" fill="#c39763"/>
+<rect x="210.0" y="469.0" width="24" height="18" rx="3" fill="#c39763"/>
+<rect x="240.0" y="469.0" width="24" height="18" rx="3" fill="#c39763"/>
+<text x="216" y="448" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">FREIGHT</text>
+<text x="600" y="544" text-anchor="middle" font-family="DejaVu Sans" font-size="13" fill="#ffcf86">EVA CLOCK   /   FOUR BAYS</text>
+<text x="1032" y="388" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">RELAY</text>
+<rect x="1023.0" y="415.0" width="18" height="18" rx="12" fill="#dbe5ef"/>
+<text x="180" y="610" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">TO LANDING ZONE</text>
+<text x="870" y="640" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">ROVER TRAVERSE</text>
+<polyline points="564,490 600,604 636,490" fill="none" stroke="#7dcfc3" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="600" y="634" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#7dcfc3">HOLD</text>
+<polyline points="72,724 192,724" fill="none" stroke="#e0e5ea" stroke-width="4" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="132" y="706" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">20 m</text>
+<text x="840" y="730" text-anchor="middle" font-family="DejaVu Sans" font-size="15" fill="#e5e7e9">CONCEPT   /   TWO BENCHES</text>
+</svg>
