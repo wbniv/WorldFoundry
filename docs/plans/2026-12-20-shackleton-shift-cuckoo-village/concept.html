@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{margin:auto;background:#101112;color:#f4eee2;font:16px/1.5 system-ui;max-width:1680px}header,nav,footer,.strip,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header,footer,nav,section{padding:16px 4%}header{border-bottom:1px solid #43413c}h1,h2,p{margin:0}h1{font-size:clamp(23px,2.3vw,38px);letter-spacing:-.04em;font-weight:580}small,b,.tag{font:600 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:#efb33c}
 header span,footer,p{color:#bebcb6}button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}button{border:0;background:transparent;padding:8px 13px;border-radius:4px;color:#bebcb6}button:hover,button:focus-visible{background:#333537;color:white}button[aria-pressed=true]{color:#13171b;background:#efb33c}
-nav{padding-block:10px;gap:4px;justify-content:start;font-size:14px}nav a{margin-left:auto}main{position:relative;background:black}#frame{position:relative;width:min(100%,calc((100vh - 246px)*1.77778));min-width:min(100%,560px);margin:auto}img,canvas{display:block;width:100%}#clock{position:absolute;width:9.5%;transform:translate(-50%,-50%);border-radius:50%}#caption{display:flex;gap:22px;align-items:baseline;padding:16px 4%;background:#1e1f21}#caption strong{white-space:nowrap}section{padding-block:32px}section p{max-width:76ch;margin:8px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}article img{aspect-ratio:16/10;object-fit:contain;background:#080808;margin:14px 0}article p{font-size:15px}footer{border-top:1px solid #444;font-size:14px;padding-bottom:38px}#map{max-height:calc(max(310px,100vh - 295px));object-fit:contain}#tools{padding:8px 4%;font-size:14px;background:#1a1d20}#tools button{padding:6px 10px}#tools span{display:inline-block;margin-right:14px}#tools input{vertical-align:middle;accent-color:#efb33c}#panel{max-width:1200px;margin:auto;background:#152023;padding:4%;display:grid;grid-template-columns:27% 1fr;gap:5%}#panel button{display:block;width:100%;text-align:left;padding:10px}#panel button span{float:right}#panel img{width:256px}#panel img:fullscreen{width:100%;object-fit:contain}#panel h2{margin-bottom:18px}#panel button:focus{background:#f4eee2;color:#151719}[hidden]{display:none!important}@media(max-width:760px){#caption{display:block}nav a{margin-left:12px}header span{display:none}#panel{font-size:13px;grid-template-columns:30% 1fr}button{padding:7px}}
+nav{padding-block:10px;gap:4px;justify-content:start;font-size:14px}nav a:first-of-type{margin-left:auto}main{position:relative;background:black}#frame{position:relative;width:min(100%,calc((100vh - 246px)*1.77778));min-width:min(100%,560px);margin:auto}img,canvas{display:block;width:100%}#clock{position:absolute;width:9.5%;transform:translate(-50%,-50%);border-radius:50%}#caption{display:flex;gap:22px;align-items:baseline;padding:16px 4%;background:#1e1f21}#caption strong{white-space:nowrap}section{padding-block:32px}section p{max-width:76ch;margin:8px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}article img{aspect-ratio:16/10;object-fit:contain;background:#080808;margin:14px 0}article p{font-size:15px}footer{border-top:1px solid #444;font-size:14px;padding-bottom:38px}#map{max-height:calc(max(310px,100vh - 295px));object-fit:contain}#tools{padding:8px 4%;font-size:14px;background:#1a1d20}#tools button{padding:6px 10px}#tools span{display:inline-block;margin-right:14px}#tools input{vertical-align:middle;accent-color:#efb33c}#panel{max-width:1200px;margin:auto;background:#152023;padding:4%;display:grid;grid-template-columns:27% 1fr;gap:5%}#panel button{display:block;width:100%;text-align:left;padding:10px}#panel button span{float:right}#panel img{width:256px}#panel img:fullscreen{width:100%;object-fit:contain}#panel h2{margin-bottom:18px}#panel button:focus{background:#f4eee2;color:#151719}[hidden]{display:none!important}@media(max-width:760px){#caption{display:block}nav a{margin-left:12px}header span{display:none}#panel{font-size:13px;grid-template-columns:30% 1fr}button{padding:7px}}
 </style>
 <header><div><small>World Foundry &nbsp; / &nbsp; South polar ridge &nbsp; • &nbsp; Study 02</small><h1>Shackleton Shift</h1></div><span>Moon Base Village &nbsp; / &nbsp; 3D Clocks</span></header>
 <nav id="tabs"></nav>
@@ -395,7 +395,7 @@ function buttons(items,selected,fn){
 }
 function show(i){
  view=i
- $('tabs').innerHTML=buttons(views.map(v=>v[0]),i,'show')+'<a href="#research">Hardware ↓</a>'
+ $('tabs').innerHTML=buttons(views.map(v=>v[0]),i,'show')+'<a href="motion.html">Movement ↗</a><a href="#research">Hardware ↓</a>'
  $('frame').hidden=i>=3
  $('map').hidden=$('tools').hidden=i!==3&&i!==4
  $('panel').hidden=i!==5
@@ -559,11 +559,12 @@ function changeMode(i){mode=i;draw()}
 function rotate(i){angle=i;draw()}
 function styleMode(i){wire=!!i;draw()}
 const on=['On','Off'],options=[
- [['Camera motion',['Journey','Still']],['Time of day',['Local','Dawn','Day','Dusk','Night']],['Houses',Array.from({length:13},(_,i)=>i),6],['Window lights',on],['Sound',on],['Numerals',['Marks','Arabic','Roman']],['Rover traffic',on],['Work lamps',on]],
+ [['Camera motion',['Journey','Still']],['Time of day',['Local','Dawn','Day','Dusk','Night']],['Houses',Array.from({length:13},(_,i)=>i),6],['Window lights',on],['Sound',on,1],['Parade',on],['Numerals',['Marks','Arabic','Roman']],['Rover traffic',on],['Work lamps',on],['Seasonal events',on]],
+ [['Cargo handling',on],['Excavation',on],['EVA crew',on],['Relay tracking',on],['Airlock cycle',on],['Bay gestures',on]],
  [['Show framerate',on],['Mipmapping',on]],[]]
 function sheet(i){
- $('sheets').innerHTML='<h2>Level Settings</h2>'+buttons(['Village','Global','About'],i,'sheet')
- $('fields').innerHTML=i===2?'<h2>Shackleton Shift</h2><p>Version 1.0.0</p><button onclick="this.firstChild.requestFullscreen()"><img src="shift.png" alt="Open full artwork"></button>':'<h2>Shackleton Shift</h2>'
+ $('sheets').innerHTML='<h2>Level Settings</h2>'+buttons(['Village','Movement','Global','About'],i,'sheet')
+ $('fields').innerHTML=i===3?'<h2>Shackleton Shift</h2><p>Version 1.0.0</p><button onclick="this.firstChild.requestFullscreen()"><img src="shift.png" alt="Open full artwork"></button>':'<h2>Shackleton Shift</h2>'
  options[i].forEach(row=>{
   const b=document.createElement('button')
   function update(d){row[2]=((row[2]||0)+d+row[1].length)%row[1].length;b.innerHTML='<span>◀ &nbsp; '+row[1][row[2]]+' &nbsp; ▶</span>'+row[0]+(row[0]==='Houses'?' &nbsp; <meter max="12" value="'+row[2]+'"></meter>':'')}
@@ -572,6 +573,28 @@ function sheet(i){
   update(0);$('fields').append(b)
  })
  $('fields').querySelector('button').focus({preventScroll:true})
+}
+
+function nightStudy(){
+ // The held view uses the same projection as scene(0).
+ const [x,y,z]=L.eye, pitch=Math.atan2(3.6-z,-y)
+ function at([a,b,h]){
+  const dy=b-y,dz=h-z,k=410/Math.tan(30*rad)/(dy*Math.cos(pitch)+dz*Math.sin(pitch))
+  return [800+(a-x)*k,410-(dz*Math.cos(pitch)-dy*Math.sin(pitch))*k,k]
+ }
+ c.fillStyle='rgba(6,9,16,.77)';c.fillRect(0,0,1600,820)
+ for(const p of [...L.marks.map(([a,b])=>[a,b,.62]),[-3,0,3],[3,0,3],[-9,6,5],[9,6,5]]){
+  const [u,v,k]=at(p),g=c.createRadialGradient(u,v,1,u,v,1.7*k)
+  g.addColorStop(0,'#ffd998a0');g.addColorStop(1,'#efb33c00')
+  c.fillStyle=g;c.fillRect(u-2*k,v-2*k,4*k,4*k)
+  c.fillStyle=ivory;c.fillRect(u-k*.21,v-k*.06,k*.42,k*.12)
+ }
+ const [u,v,k]=at(L.dial)
+ for(let i=0;i<12;i++){
+  c.save();c.translate(u,v);c.rotate(i*Math.PI/6)
+  c.fillStyle=ivory;c.fillRect(-2,-k*1.55,4,k*.24);c.restore()
+ }
+ stroke([[u,v],[u,v-1.23*k]],ivory,7)
 }
 
 show(0);tick()

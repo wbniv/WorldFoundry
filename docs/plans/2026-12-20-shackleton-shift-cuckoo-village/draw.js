@@ -137,11 +137,12 @@ function changeMode(i){mode=i;draw()}
 function rotate(i){angle=i;draw()}
 function styleMode(i){wire=!!i;draw()}
 const on=['On','Off'],options=[
- [['Camera motion',['Journey','Still']],['Time of day',['Local','Dawn','Day','Dusk','Night']],['Houses',Array.from({length:13},(_,i)=>i),6],['Window lights',on],['Sound',on],['Numerals',['Marks','Arabic','Roman']],['Rover traffic',on],['Work lamps',on]],
+ [['Camera motion',['Journey','Still']],['Time of day',['Local','Dawn','Day','Dusk','Night']],['Houses',Array.from({length:13},(_,i)=>i),6],['Window lights',on],['Sound',on,1],['Parade',on],['Numerals',['Marks','Arabic','Roman']],['Rover traffic',on],['Work lamps',on],['Seasonal events',on]],
+ [['Cargo handling',on],['Excavation',on],['EVA crew',on],['Relay tracking',on],['Airlock cycle',on],['Bay gestures',on]],
  [['Show framerate',on],['Mipmapping',on]],[]]
 function sheet(i){
- $('sheets').innerHTML='<h2>Level Settings</h2>'+buttons(['Village','Global','About'],i,'sheet')
- $('fields').innerHTML=i===2?'<h2>Shackleton Shift</h2><p>Version 1.0.0</p><button onclick="this.firstChild.requestFullscreen()"><img src="shift.png" alt="Open full artwork"></button>':'<h2>Shackleton Shift</h2>'
+ $('sheets').innerHTML='<h2>Level Settings</h2>'+buttons(['Village','Movement','Global','About'],i,'sheet')
+ $('fields').innerHTML=i===3?'<h2>Shackleton Shift</h2><p>Version 1.0.0</p><button onclick="this.firstChild.requestFullscreen()"><img src="shift.png" alt="Open full artwork"></button>':'<h2>Shackleton Shift</h2>'
  options[i].forEach(row=>{
   const b=document.createElement('button')
   function update(d){row[2]=((row[2]||0)+d+row[1].length)%row[1].length;b.innerHTML='<span>◀ &nbsp; '+row[1][row[2]]+' &nbsp; ▶</span>'+row[0]+(row[0]==='Houses'?' &nbsp; <meter max="12" value="'+row[2]+'"></meter>':'')}
@@ -150,4 +151,26 @@ function sheet(i){
   update(0);$('fields').append(b)
  })
  $('fields').querySelector('button').focus({preventScroll:true})
+}
+
+function nightStudy(){
+ // The held view uses the same projection as scene(0).
+ const [x,y,z]=L.eye, pitch=Math.atan2(3.6-z,-y)
+ function at([a,b,h]){
+  const dy=b-y,dz=h-z,k=410/Math.tan(30*rad)/(dy*Math.cos(pitch)+dz*Math.sin(pitch))
+  return [800+(a-x)*k,410-(dz*Math.cos(pitch)-dy*Math.sin(pitch))*k,k]
+ }
+ c.fillStyle='rgba(6,9,16,.77)';c.fillRect(0,0,1600,820)
+ for(const p of [...L.marks.map(([a,b])=>[a,b,.62]),[-3,0,3],[3,0,3],[-9,6,5],[9,6,5]]){
+  const [u,v,k]=at(p),g=c.createRadialGradient(u,v,1,u,v,1.7*k)
+  g.addColorStop(0,'#ffd998a0');g.addColorStop(1,'#efb33c00')
+  c.fillStyle=g;c.fillRect(u-2*k,v-2*k,4*k,4*k)
+  c.fillStyle=ivory;c.fillRect(u-k*.21,v-k*.06,k*.42,k*.12)
+ }
+ const [u,v,k]=at(L.dial)
+ for(let i=0;i<12;i++){
+  c.save();c.translate(u,v);c.rotate(i*Math.PI/6)
+  c.fillStyle=ivory;c.fillRect(-2,-k*1.55,4,k*.24);c.restore()
+ }
+ stroke([[u,v],[u,v-1.23*k]],ivory,7)
 }
