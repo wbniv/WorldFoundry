@@ -83,6 +83,7 @@ TYPES = {
     "globe_sun_ring": "GlobeSunRingSettings", "lava_lamp": "LavaLampSettings", "monastery_village": "MonasterySettings",
     "lantern_bridge": "LanternBridgeSettings", "iceland_cuckoo_village": "IcelandVillageSettings",
     "mondriaan_cuckoo_village": "MondriaanSettings",
+    "midnight_painters": "MidnightPaintersSettings",
 }
 
 

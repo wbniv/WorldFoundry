@@ -75,6 +75,17 @@ def check_director(tmp_path, monkeypatch):
         def set_field(key, value):
             host.proc.stdin.write(f"P {owner['owner']} {fields[key]} {value}\n")
 
+        sample(12, 0, 0)
+        assert cell(574) == pytest.approx(0.95, abs=1e-4)
+        assert cell(578) == 1
+        set_field("Surface relief", 0)
+        sample(12, 0, 0)
+        assert cell(578) == 0 and cell(574) == pytest.approx(0.95, abs=1e-4)
+        set_field("Surface relief", 100)
+        visible = [site for i, site in enumerate(layout.D.houses) if cell(layout.HOUSES + i)]
+        assert len(visible) == layout.D.settings["Houses"]["default"] == 16
+        assert sum(site[-1] == "farm" for site in visible) == 4
+
         for hour, minute, second in [
             (9, 59, 59),
             (10, 0, 10),

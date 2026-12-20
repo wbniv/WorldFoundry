@@ -490,6 +490,7 @@ workflows:
           # More levels on the iPhone, for a look at their pictures: WF_IOS_LEVELS names them
           # (wflevels/NAME-standalone.iff), empty for none; about 1 Mac-minute each.
           # Informational like the aquarium, but a named level that cannot be packed says so.
+          if [ "${WF_METAL_IMPASTO:-0}" = 1 ]; then WF_IOS_LEVELS=midnight_painters; fi
           for level in ${WF_IOS_LEVELS:-}; do
             rm -rf "$CM_BUILD_DIR/level-app"; mkdir -p "$CM_BUILD_DIR/level-app"
             cp -R "$APP" "$CM_BUILD_DIR/level-app/wf_game.app"
@@ -499,6 +500,10 @@ workflows:
             fi
             find "$CM_BUILD_DIR/level-app/wf_game.app" -name cd.iff > level-cdiff.txt || true
             while IFS= read -r f; do cp "$CM_BUILD_DIR/level-app/cd.iff" "$f"; done < level-cdiff.txt
+            if [ "$level" = midnight_painters ]; then
+              printf '%s\n' --vram-width=4096 --vram-height=2048 --vram-slot-width=2048 --vram-slot-height=1024 \
+                --vram-perm-width=2048 --vram-perm-height=2048 > "$CM_BUILD_DIR/level-app/wf_game.app/wf_args.txt"
+            fi
             DEFAULT_APP="$APP"; APP="$CM_BUILD_DIR/level-app/wf_game.app"
             if [ -n "${IPHONE_ID:-}" ]; then run_device "level-$level" "$IPHONE_ID" "$IPHONE_NAME"; fi
             APP="$DEFAULT_APP"
@@ -506,6 +511,13 @@ workflows:
           done
           rm -rf "$CM_BUILD_DIR/level-app"
 
+          if [ "${WF_METAL_IMPASTO:-0}" = 1 ]; then
+            log=ios-level-midnight_painters-launch.log
+            grep -q 'alive_after_20s=yes' "$log"
+            grep -q 'Metal material IMPA bound for draw' "$log"
+            grep -q 'Metal material SKYI bound for draw' "$log"
+            test -s ios-level-midnight_painters-screenshot.png
+          fi
           echo "=== iOS simulator verdict (runtime ${RUNTIME:-none}) ==="
           rc=0
           for label in iphone ipad; do

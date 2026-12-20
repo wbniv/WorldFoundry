@@ -25,6 +25,8 @@ WIDTH, HEIGHT = 1280, 720
 
 def shots():
     out = {key.replace("é", "e"): dict(view=2 + k) for k, key in enumerate(L.REVIEW)}
+    for name in ("Detail", "Cafe", "Cypresses"):
+        out[name + "Flat"] = dict(out[name], setting="Surface relief=0")
     for name, clock in [
         ("walk", (22, 0, 1.8)),
         ("lift", (22, 0, 6.5)),

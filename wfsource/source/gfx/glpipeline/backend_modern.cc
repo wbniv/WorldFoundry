@@ -30,6 +30,7 @@
 #endif
 
 #include <gfx/renderer_backend.hp>
+#include <gfx/painted_sky.h>
 #include <gfx/glpipeline/compact_vertex.hp>
 #include <game/bitmap_text.hp>
 #include <hal/halbase.h>
@@ -638,33 +639,12 @@ public:
         Flush();
         _mipmapped = enabled;
     }
-#if defined(__LINUX__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
     bool SupportsPaintedSky() const override { return true; }
     void SetPaintedSky(float hour, float relief, float stars) override
     {
         Flush();
-        _skyHour = std::clamp(hour,0.f,24.f);
-        _skyRelief = std::clamp(relief,0.f,1.f);
-        _skyStars = std::clamp(stars,0.f,1.f);
-        // Interpolate once per frame in linear light, including the midnight seam.
-        struct Key { float h; int rgb[3]; };
-        static constexpr Key keys[] = {
-            {0,{20,38,91}}, {5,{20,38,91}}, {5.5,{37,62,128}},
-            {6.25,{100,154,198}}, {12,{67,143,202}}, {17.5,{56,107,171}},
-            {18.1,{48,73,134}}, {18.5,{32,55,110}}, {19,{20,38,91}}, {24,{20,38,91}}
-        };
-        const Key* b = keys+1;
-        while (b->h < _skyHour) ++b;
-        const Key& a = *(b-1);
-        float t = (_skyHour-a.h)/(b->h-a.h);
-        t = t*t*(3.f-2.f*t);
-        for (int i=0; i<3; ++i) {
-            float x = std::pow(a.rgb[i]/255.f,2.2f);
-            float y = std::pow(b->rgb[i]/255.f,2.2f);
-            _middleBlue[i] = std::pow(x+(y-x)*t,1.f/2.2f);
-        }
+        _sky.update(hour, relief, stars);
     }
-#endif
     void SetMaterialShader(const wfshader::Binding& shader) override
     {
         if (shader.code == wfshader::STND && _shader.code == wfshader::STND) return;
@@ -1471,7 +1451,7 @@ private:
     GLuint _noPaletteProg = 0;
     GLuint _skyProg = 0;
     ProgramUniforms _skyUniforms;
-    float _skyHour=0, _skyRelief=0, _skyStars=0, _middleBlue[3]={};
+    wfshader::PaintedSky _sky;
     GLuint _impastoProg = 0;
     ProgramUniforms _impastoUniforms;
     wfshader::Binding _shader;
@@ -1606,6 +1586,8 @@ private:
         if (_opaqueProg) glDeleteProgram(_opaqueProg);
         if (_opaqueTexProg) glDeleteProgram(_opaqueTexProg);
         if (_noPaletteProg) glDeleteProgram(_noPaletteProg);
+        if (_skyProg) glDeleteProgram(_skyProg);
+        _skyProg = 0;
         _opaqueProg = _opaqueTexProg = _noPaletteProg = 0;
         _opaqueUniforms = _opaqueTexUniforms = _noPaletteUniforms = ProgramUniforms{};
         _prog = LinkBuiltinProgram("");
@@ -1728,12 +1710,8 @@ private:
         // custom reloads stay on the programs they used before.
         const bool noPalette = opaqueTex && _batchPaletteKinds == kBatchOrdinary;
         const bool requested = _shader.code == wfshader::IMPA && _shader.relief && _shader.strength > 0;
-#if defined(__LINUX__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
         const bool paint = requested && noPalette && !_styleActive &&
                            !_indexedPaletteEnabled && !_curPrelit && !_mattePass && _lightingEnabled;
-#else
-        const bool paint = false;
-#endif
         if (requested && !paint) {
             static bool warned = false;
             if (!warned) std::fprintf(stderr,"IMPA unavailable for this backend, style or pass, using STND\n");
@@ -1745,6 +1723,7 @@ private:
             if (!_skyProg) {
                 _skyProg = LinkBuiltinProgram("#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n#define WF_SKYI 1\n");
                 _skyUniforms = FetchUniformLocations(_skyProg);
+                std::fprintf(stderr, "Material shader SKYI linked for draw\n");
             }
         }
         else if (paint)
@@ -1760,6 +1739,7 @@ private:
                     glDeleteShader(fs);
                 }
                 _impastoUniforms = FetchUniformLocations(_impastoProg);
+                std::fprintf(stderr, "Material shader IMPA linked for draw\n");
             }
         }
         else if (noPalette)
@@ -1781,8 +1761,8 @@ private:
                                         : opaque ? _opaqueUniforms : _uniforms;
         if (sky || paint) {
             if (sky) {
-                glUniform3fv(uniforms.middleBlue,1,_middleBlue);
-                glUniform3f(uniforms.impasto,_skyHour,_skyRelief*_shader.strength,_skyStars);
+                glUniform3fv(uniforms.middleBlue,1,_sky.middleBlue);
+                glUniform3f(uniforms.impasto,_sky.hour,_sky.relief*_shader.strength,_sky.stars);
             } else glUniform3f(uniforms.impasto, _shader.strength, _shader.gloss, _shader.roughness);
             glUniform4f(uniforms.reliefUV, _shader.scaleU, _shader.scaleV, _shader.offsetU, _shader.offsetV);
             glActiveTexture(GL_TEXTURE2);
@@ -1956,6 +1936,13 @@ void ModernBackendSimulateSurfaceLoss()
 {
     sModernBackend.OnSurfaceLost();
 }
+
+#if defined(__EMSCRIPTEN__)
+void ModernBackendContextLost()
+{
+    sModernBackend.OnSurfaceLost();
+}
+#endif
 
 #if defined(__ANDROID__)
 // Called from gfx/gl/android_window.cc's RebuildEglContext when the EGL

@@ -188,9 +188,10 @@ def script(ix, fields):
         f"mc-s mc@ {day_night.DAWN:g} - 3600 / mc-sm 1 mc-s mc@ {day_night.DUSK:g} - 3600 / mc-sm - * mc-f mc!",
         "mc-f mc@ 1 mc-f mc@ - * 4 * mc-w mc!",
         "mc-s mc@ 3600 / 573 mc!",
-        f"{setting('Sky relief', 20)} 100 / 574 mc!",
+        f"{setting('Sky relief', 95)} 100 / 574 mc!",
         "1 mc-s mc@ 18000 - 1800 / mc-sm - mc-s mc@ 66600 - 1800 / mc-sm +",
         f"{setting('Night stars', 1)} * 575 mc!",
+        f"{setting('Surface relief', 100)} 100 / 578 mc!",
         f"576 mc@ {setting('Painted sky', 1)} * {oil} mc!",
         f"{oil} mc@ if 0 {night} mc! 0 {day} mc! 0 {stars} mc! else",
         f"mc-f mc@ .999 < if 1 else 0 then {night} mc!",
@@ -209,7 +210,7 @@ def script(ix, fields):
     out += [": mc-visible > if 1 else 0 then ;", ": mc-density"]
     for label, count, start, default in [
         ("Cypresses", 96, L.TREES, 64),
-        ("Houses", 24, L.HOUSES, 12),
+        ("Houses", len(L.D.houses), L.HOUSES, L.D.settings["Houses"]["default"]),
         ("Haystacks", 2, L.WHEAT, 2),
     ]:
         out.append(setting(label, default))

@@ -43,6 +43,7 @@
 #include "runtime_profile.hp"
 #if defined(__EMSCRIPTEN__)
 #  include <emscripten.h>
+#  include <emscripten/html5_webgl.h>
 #endif
 #include <audio/music.hp>
 #include <audio/sfx_library.hp>
@@ -1138,6 +1139,8 @@ WFGame::RunLevelWeb(_DiskFile* levelFile)
 void
 WFGame::WebTick()
 {
+	// A pending animation frame can run before the contextlost event pauses the loop.
+	if (emscripten_is_webgl_context_lost(emscripten_webgl_get_current_context())) return;
 	// Same termination predicate as RunLevel's while condition; on the web -L
 	// path there is no next level, so we stop (the last frame stays presented).
 	if ( LevelDone() || !ContinueRequested() || HALWindowCloseRequested() )

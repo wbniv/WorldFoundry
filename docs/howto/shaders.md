@@ -72,11 +72,19 @@ PY
 
 See [the bridge implementation](../../engine/stubs/debug_server.cc), [Python client](../../tests/debug_bridge_client.py) and [reload regression tests](../../tests/test_phase_b.py).
 
+## Check impasto in the shipping renderer
+
+Desktop GL, Android GLES 3 and WebGL 2 share the built-in `IMPA` and `SKYI` programs. [Platform checks and Metal sequence](../plans/2026-12-20-impasto-all-platforms.md) track the port. Live controls work independently of desktop shader source reload.
+
+In The Midnight Painters, choose Still and Day. Switch **Surface relief** between 100 and 0. Watch the yellow café plaster while the dial and sky remain unchanged. The director writes a multiplier to mailbox 578. The renderer applies it only to `IMPA` before recording a draw. A value of 100 preserves each material’s own strength. Zero uses the ordinary program.
+
 ## Try the painted sky
 
 Run `wflevels/midnight_painters/run.sh` with the [current desktop build](../../wflevels/midnight_painters/README.md). In Level Settings select Still, then Night. Switch Painted sky between Prelit and Impasto. Vary Sky relief and toggle Night stars. Choose Day to check that stars and their halos disappear completely.
 
 The `SKYI` material uses an opaque prelit mesh matte. Its `RLF ` companion packs slopes in red and green and a star mask in blue. The material strength scales the live relief control. The Midnight Painters director writes effective hours, relief and star weight into mailboxes 573–575. The engine indicates support in 576. The prelit layers use the same camera-centred geometry and independent night timing. The scoped reload example below applies to `IMPA` only.
+
+Metal uses the same slope maps, material values and time palette. Its separate MSL variants bind a companion texture and three parameter vectors at fragment index 2. Run `python3 -m pytest -q tests/test_metal_style_variants.py` on a Mac with the macOS and iPhoneOS Metal tools to compile both variants. Compare the shipping engine at the same camera poses before signing off Apple rendering.
 
 ## Try the original impasto experiment on the haystacks and café
 

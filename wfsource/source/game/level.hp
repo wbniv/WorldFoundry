@@ -235,7 +235,8 @@ private:
 	bool _movingPositionWritten = false;
 	Color _backgroundColor = Color(0, 0, 0);
 	bool _hasBackgroundColor = false;
-	bool _paintedSky = false;
+	bool _hasPaintControls = false;
+    bool _paintedSky = false;
 	std::vector<Actor*> _meshMattes;		// farthest Distance first; equal Distances in level order
 	const PhysicalObject* _positionWrittenWatch = NULL;
 	void removePendingObjects();

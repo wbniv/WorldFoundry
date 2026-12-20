@@ -2,12 +2,13 @@ TYPEHEADER(Midnight Painters Settings,MidnightPaintersSettings)
     @include settings.inc
     PROPERTY_SHEET_HEADER(The Midnight Painters,1)
     TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Tour the fields or stay with the painters")
-    TYPEENTRYINT32(Houses,,0,24,12,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Two cottages and one farmhouse per group")
+    TYPEENTRYINT32(Houses,,0,24,16,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Village cottages and outlying farms")
     TYPEENTRYINT32(Cypresses,,0,96,64,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of cypress trees along the lanes and fields")
     TYPEENTRYINT32(Haystacks,,0,2,2,"Bare|Sparse|Full",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Harvest stacks in the fields")
-    TYPEENTRYINT32(Painted sky,,0,1,1,"Prelit|Impasto",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose prelit layers or the desktop painted sky")
-    TYPEENTRYINT32(Sky relief,,0,100,20,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Raised paint on the sky currents")
+    TYPEENTRYINT32(Painted sky,,0,1,1,"Prelit|Impasto",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Choose prelit layers or the dynamic painted sky")
+    TYPEENTRYINT32(Sky relief,,0,100,95,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Raised paint on the impasto sky")
     TYPEENTRYINT32(Night stars,,0,1,1,"Off|On",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Painted stars and halos after dusk")
+    TYPEENTRYINT32(Surface relief,,0,100,100,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Scale impasto on selected surfaces independently of the sky")
     PROPERTY_SHEET_FOOTER
     @include clocktime.inc
     @include global_settings.inc

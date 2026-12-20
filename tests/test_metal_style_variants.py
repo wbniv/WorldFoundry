@@ -100,3 +100,40 @@ def test_cutout_materials_have_their_own_program():
     setter = re.search(r"void SetAlphaCutout\(bool enabled\) override\s*\{(.*?)\n    \}", source, re.S).group(1)
     assert setter.index("Flush();") < setter.index("_alphaCutout = enabled;")
     assert "if (_alphaCutout && !_bitmapPass && u.use_tex != 0)" in source
+
+
+def test_paint_variants_only_use_their_own_inputs():
+    source = BACKEND.read_text()
+    base = preprocess(kmsl(), set())
+    for variant in ("WF_IMPASTO", "WF_SKYI"):
+        tokens = preprocess(kmsl(), {"WF_PAINT", variant})
+        assert "relief" in tokens and "paintSlope" in tokens
+        assert "texture ( 2 )" in " ".join(tokens)
+        assert "buffer ( 2 )" in " ".join(tokens)
+        assert ("paintEye" in tokens) == (variant == "WF_IMPASTO")
+        assert ("paintNormal" in tokens) == (variant == "WF_IMPASTO")
+        assert ("paintedSky" in tokens) == (variant == "WF_SKYI")
+        assert ("gradient2d" in tokens) == (variant == "WF_IMPASTO")
+        assert tokens.index("paintSlope") < tokens.index("wf_fs")
+    assert not {"relief", "paintEye", "paintSlope", "paintedSky"}.intersection(base)
+    assert "setFragmentTexture:HandleToTex(map) atIndex:2" in source
+    assert "setFragmentBytes:paint length:sizeof(paint) atIndex:2" in source
+    assert "return PaintPipeline(true) != nil" in source
+
+
+def test_compile_paint_variants_with_apple_toolchain(tmp_path):
+    import shutil
+    import subprocess
+    import pytest
+
+    if not shutil.which("xcrun"):
+        pytest.skip("requires Apple Metal tools")
+    shader = tmp_path / "paint.metal"
+    shader.write_text(kmsl())
+    for sdk in ("macosx", "iphoneos"):
+        for variant in ("WF_IMPASTO", "WF_SKYI"):
+            subprocess.run(
+                ["xcrun", "--sdk", sdk, "metal", "-c", "-DWF_PAINT=1", "-D" + variant + "=1",
+                 str(shader), "-o", str(tmp_path / f"{sdk}-{variant}.air")],
+                check=True, timeout=60,
+            )
