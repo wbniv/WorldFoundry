@@ -2,6 +2,28 @@
 import math
 
 
+def wreath(g, green, red):
+    """Closed evergreen ring around the spin axis, with a red wrap at the foot."""
+    # Alternate thick and thin sections to give the foliage a scalloped outline. The old
+    # discs were all in one plane and vanished for half of each revolution.
+    sections = []
+    for i in range(12):
+        angle = math.tau * i / 12
+        tube = .08 if i % 2 else .10
+        section = []
+        for j in range(6):
+            a = math.tau * j / 6
+            radius = .25 + tube * math.cos(a)
+            section.append((radius * math.cos(angle), tube * math.sin(a), radius * math.sin(angle)))
+        sections.append(section)
+    for i, section in enumerate(sections):
+        following = sections[(i + 1) % len(sections)]
+        colour = red if i in (8, 9) else green
+        for j in range(6):
+            k = (j + 1) % 6
+            g.face([section[j], section[k], following[k], following[j]], colour, snowy=False)
+
+
 def make(g, n, colour):
     red, gold = colour('#b83d32'), colour('#e2b94e')
     white, green = colour('#f3efe1'), colour('#315d3b')
@@ -62,9 +84,7 @@ def make(g, n, colour):
         for x in (-.16,.16):
             box(x,0,-.16,.22,.2,.42,white); box(x,0,-.28,.26,.16,.06,blue)
     elif n == 20:  # wreath
-        for i in range(12):
-            a=i*math.pi/6; disc(.25*math.cos(a),.25*math.sin(a),.10,green)
-        disc(0,-.25,.08,red)
+        wreath(g, green, red)
     elif n == 21:  # toy soldier
         box(0,0,-.19,.27,.22,.38,red); box(0,0,.19,.21,.2,.16,white); box(0,0,.34,.26,.22,.12,dark(colour))
         for x in (-.08,.08): box(x,0,-.38,.09,.13,.2,dark(colour))
