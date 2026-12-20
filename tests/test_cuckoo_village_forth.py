@@ -57,7 +57,8 @@ def test_time_of_day_moves_the_sky_the_lights_and_the_windows_and_nothing_else(t
     import verify_cuckoo_village_forth as v
     ids, ix = v.build(tmp_path)
     host = v.Host(tmp_path, ids, ix)
-    look = {ix[name] for name in ("SunLight", "AmbientLight", "AlpineSkyDay", "AlpineSkyWarm")}
+    look = {ix[name] for name in ("SunLight", "AmbientLight", "AlpineSkyDay", "AlpineSkyWarm",
+                                  "AlpineDomeDay", "AlpineDomeWarm")}
     day = v.day_of(2026, 12, 15)                     # in the season, so the candles are lit
 
     def frame(sod, choice):

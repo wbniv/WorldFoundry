@@ -1,6 +1,6 @@
 # Five villages on the shared day-night module
 
-**Status:** built 2026‑12‑18. TODO item: "Move the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa onto the shared day-night module." Will, the same day, added the German (Alpine) village ("why is it not included in the refactor/normalization?"), Marigold Plaza's plan, and the HOWTO: "this should be standard for all villages".
+**Status:** Shared day-night logic built 2026‑12‑18. German sky selector integrated 2026‑12‑20. TODO item: "Move the Dutch village, Yule Lads' Cove, Lantern Bridge and Cloudgate Gompa onto the shared day-night module." Will, the same day, added the German (Alpine) village ("why is it not included in the refactor/normalization?"), Marigold Plaza's plan, and the HOWTO: "this should be standard for all villages".
 
 The standard is [Day, night and the sky](../howto/cuckoo-clock-village/day-night-and-sky.md); its module is [`day_night.py`](../howto/cuckoo-clock-village/day-night-and-sky/day_night.py) ([README](../howto/cuckoo-clock-village/day-night-and-sky/README.md)). Its tests already proved that it reproduces each village's sky, lights and windows. This plan makes the villages call it, so the recipe lives in one place, and proves that no level changed.
 
@@ -8,7 +8,7 @@ The standard is [Day, night and the sky](../howto/cuckoo-clock-village/day-night
 
 | Village | File | Calls | Stays local, and why |
 |---|---|---|---|
-| German village (Cuckoo Village) | `daynight.py`, `forth.py`, `timeline.py` | `daynight.appearance` is `daylight` and `warmth` (wrapped to the day); `forth.py`'s `cv-daynight` takes the envelope's times, `OPACITY`, `RGB` and its light table, now the module's `LIGHTS_GERMAN`; `timeline.py` takes its dawn and dusk (`DAWN`, `DUSK`, `FADE`) for the windows | **The sky, `alpine_sky.py`**: see [below](#the-german-sky-stays-its-own). Its Forth form (`cv-light`, `cv-warm`, numbers by its `n`, all three domes always on in `cv-vis`), which `sky_forth` does not write; its window stagger, 13 steps of an hour, not Yule's 8 steps of 7.5 minutes |
+| German village (Cuckoo Village) | `daynight.py`, `forth.py`, `timeline.py` | `daynight.appearance` is `daylight` and `warmth` (wrapped to the day); `forth.py`'s `cv-daynight` takes the envelope's times, `OPACITY`, `RGB` and its light table, now the module's `LIGHTS_GERMAN`; `timeline.py` takes its dawn and dusk (`DAWN`, `DUSK`, `FADE`) for the windows | [Live sky choice](#the-german-sky-on-the-shared-builder-as-a-live-setting), custom Forth and 13 window groups |
 | Dutch village | `director.py` | `sky_words` returns `sky_forth('quay-sky', 'cv', …, all_layers=SKY_ALL)` | the windows' Forth (not in the module) |
 | Yule Lads' Cove | `timeline.py` | `daylight`, `warmth`, `sky` once for each Sky detail set (with `drawn`), `light_writes`, `window_lit` | the lane's lamps (17:20 to 05:45, not in the module); `director.py`'s Forth (the module's `sky_forth` reproduces only the Dutch form) |
 | Lantern Bridge | `timeline.py` | `daylight`, `warmth`, `sky`, `light_writes`, `window_lit` | the lanterns (17:20 to 05:45); `director.py`'s Forth, as Yule's |
@@ -29,33 +29,64 @@ flowchart LR
     LD --> LEV
 ```
 
-No visible surface: the change must not alter any level, so there are no mockups.
+The December 18 refactor kept every level visually unchanged. The later German sky selector adds a visible setting.
 
 Two optional arguments were added to the module, so a clockexpr level can call it (both default to the old behaviour): `daylight(…, smooth=sm)` and `sky(…, ite=None)`. A test builds a clockexpr programme from them and checks it against the plain recipe.
 
 Every level keeps its own `DAWN`, `DUSK` and `LIGHTS` in `layout.py` (Dutch: `director.py`) and passes them in; the module's tests pin them to the module's tables.
 
-## The German sky stays its own
+## The German sky on the shared builder, as a live setting
 
-`alpine_sky.py` predates the shared builder, and moving it would change how the German village looks, so it stays (Will's call if it should move). It differs from `sky_dome.build` in:
+In **Level Settings → Sky**, choose **Original** (default, 0) or **Shared** (1). Both use the Alpine panorama. The shared builder applies its own tints, seam fade and nadir flattening. The selector follows Trees in `CuckooVillageSettings`. All 297 previous actor indices are unchanged.
 
-- tints: night 0.20, 0.27, 0.40 (the builder 0.14, 0.20, 0.36); twilight × 0.90, 0.58, 0.36 + 0.05, 0.012, 0 (the builder × 0.95, 0.60, 0.38 + 0.06, 0.015, 0);
-- no seam fade and no nadir flattening;
-- the dome: radius 50, half-height 25, centred at z = 10 and its UV `0.65 − 0.75 φ/(π/2)`, where the builder's is `horizon_v − (horizon_v − 0.02) φ/(π/2)` about z = 0;
-- the layers are `platform` Mesh actors, not Mesh mattes drawn behind the world, and Day is on cell 284 and Night on 285 (the builder: Night 284, Day 285);
-- all three domes are always drawn.
+| Sky | Actors | Visibility cells | Drawing |
+|---|---|---|---|
+| Original | `AlpineSky` | Day 284, Night 285, Warm 286 | Three world meshes centred at z = 10 |
+| Shared | `AlpineDome` | Night 287, Day 288, Warm 289 | Camera-centred Mesh mattes behind the scene |
 
-Moving it would take a German sky on the builder (a Matte, the shared tints or a tint argument, a matching dome), new captures and Will's approval of the new look.
+The director updates the Day and Warm opacity of both sets every frame. It hides the unselected set. Shared draws Night when daylight < 0.999, Day when daylight > 0.001 and Warm when warmth > 0.005.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Original: default (Sky = 0)
+    Original --> Shared: Level Settings, Sky
+    Shared --> Original: Level Settings, Sky
+    state Original {
+        [*] --> A: AlpineSky Day, Night, Warm (284 to 286) drawn always, platform meshes in the world
+    }
+    state Shared {
+        [*] --> M: AlpineDome Night, Day, Warm (287 to 289), Mesh mattes behind the world, only the layers the moment needs
+    }
+```
+
+### Desktop verification on 2026-12-20
+
+At 18:00 on June 15 the live form switched Original → Shared → Original in one running player. Visibility cells 284–289 went from `111000` to `000111` and back to `111000`. [Player settings capture](2026-12-18-day-night-module-adoption/german-sky/live-settings.png) · [Design mockup](2026-12-18-day-night-module-adoption/german-sky/settings-sky.html)
+
+The standalone grew from 14,151,680 to 15,392,768 bytes (+1,241,088). Both builds exceed the 9 MiB budget in `tests/test_cuckoo_village_size.py`. The selector keeps both sets of assets available for live comparison.
+
+Matched frames use the same Linux player, June 15 with time frozen, Still camera, 1280 × 720, frame 20 at 20 Hz and no FPS overlay. Original looks consistent with the previous level, with small pixel differences. The table counts pixels where any RGB channel changed and gives the mean absolute channel difference over the whole frame on a 0–255 scale.
+
+| Local time | Previous vs Original pixels | Mean difference | Original vs Shared pixels | Mean difference |
+|---|---:|---:|---:|---:|
+| 06:00 | 1,126 | 0.0005 | 274,164 | 5.1610 |
+| 12:00 | 1,393 | 0.0007 | 271,431 | 7.9318 |
+| 18:00 | 1,136 | 0.0005 | 274,164 | 5.1610 |
+| 23:00 | 611 | 0.0003 | 273,533 | 2.8027 |
+
+Original is on the left and Shared on the right. Rows follow the table from dawn to night.
+
+![Alpine panorama at four times of day](2026-12-18-day-night-module-adoption/german-sky/comparison.jpg)
 
 ## Nadir flattening
 
 `sky_dome.build` takes `flat_nadir=True`. With `False` the bottom rows of each layer (day, its tints, and a painted dusk) keep the panorama's own pixels. The default is unchanged for every village, **Cloudgate Gompa included**: turning it off for the cloud sea changes how Gompa's sky looks, so it waits for Will's say. To try it, build Gompa with `GOMPA_FLAT_NADIR=0` (the generator reads it; `scripts/level-build.sh` forwards `GOMPA_*`). `check_sky_dome.py` checks both settings.
 
-## Proof that nothing changed
+## December 18 refactor before the sky selector
 
 Each level (five, with the Dutch village again after the German change, because its director uses the German `forth.py`'s words) was rebuilt in the Blender container (`bash wflevels/<level>/build.sh`) before and after the change, and the `.lev`, the `.iff` and the `-standalone.iff` compared byte for byte. Separately, every timeline's `frame()` was compared by `repr` (exact floats and dict order) at 504 moments with several settings, and each director's full Forth text, with a stand-in actor index: identical (`snap-before.txt` and `snap-after.txt`, both SHA-256 `d1ea70c26481b8d4…`). For the German village, which has no `frame()`, the same for `window_states` every 97 s, `all_poses` every 997 s, the director's Forth, and `daynight.appearance` every 37 s from −01:00 to 25:00: all identical except the envelope at 40 of 2530 samples, in the dusk half, by at most 2.2 × 10⁻¹⁶ (one unit in the last place: `warmth` is `4 d (1 − d)` of `d = 1 − q`, where the old code wrote `4 q (1 − q)`). `appearance` feeds only tests, never the level, which is byte-identical.
 
-Two builds of every level before the change were identical (the builds are deterministic). The rebuilt `.iff` files differ from the committed ones, and so does the German `.lev`, before any change: the open TODO item "The committed Clocks levels no longer match what their sources build". This work does not commit level outputs.
+Two builds of every level before the change were identical (the builds are deterministic). The rebuilt `.iff` files differ from the committed ones, and so does the German `.lev`, before any change: the open TODO item "The committed Clocks levels no longer match what their sources build". The refactor excluded generated levels. The December 20 integration includes the rebuilt German level.
 
 `bash wflevels/<level>/build.sh` on the unchanged tree (`before2`) and on the finished tree (`final`):
 

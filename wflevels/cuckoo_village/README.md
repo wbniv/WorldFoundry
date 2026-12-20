@@ -4,6 +4,8 @@ Plan: `docs/plans/2026-11-21-cuckoo-village.md` (on branch `2026-new-level`). Th
 (7242ba34) because the wall-clock mailboxes `WALL_HOUR/MINUTE/SECOND/DAY/UTC_OFFSET`, `WF_WALL_CLOCK` and the Forth math
 words (`cos-rev`, `asin-rev`, `atan2-rev`, ...) exist only there.
 
+**Level Settings → Sky** switches live between Original (default, Alpine world meshes) and Shared (camera-centred mattes from `clock_common/sky_dome.py`). Both follow Time of day. See the [comparison](../../docs/plans/2026-12-18-day-night-module-adoption.md#the-german-sky-on-the-shared-builder-as-a-live-setting).
+
 **The art is the layout prototype's** (`wflevels/cuckoo_village_layout/`, `wflevels/cuckoo_village_assets/`, imported
 unchanged from commit e5054ba2 of `feat/cuckoo-village-layout-tower`): hillside terrain, winding lanes, thirteen cottages,
 the carved glockenspiel tower with four pivoted figures and the bird. `blender_create_cuckoo_village.py` runs the layout's
@@ -34,7 +36,7 @@ the art therefore flows into this level, and a geometry change fails the build l
 
 - ~~cast1 with this art~~: installed in the Clocks APK and run on cast1 on 2026‑11‑22 (the plan's job `J‑946137df5b8f`).
 - The bird's door is hidden behind the carved alcove, so the bird is shown and hidden by a visibility mailbox.
-- Seasonal events other than the candles, audio (Bavaria mode and the scripted day-night lighting are built: see `bavaria.py`, `daynight.py` and the plan; the envelope, the light table `LIGHTS_GERMAN` and the windows' dusk and dawn come from the [shared day-night module](../../docs/howto/cuckoo-clock-village/day-night-and-sky/README.md) since 2026‑12‑18, while the sky stays `alpine_sky.py`),
+- Seasonal events other than the candles, audio (Bavaria mode and the scripted day-night lighting are built: see `bavaria.py`, `daynight.py` and the plan; the envelope, the light table `LIGHTS_GERMAN` and the windows' dusk and dawn come from the [shared day-night module](../../docs/howto/cuckoo-clock-village/day-night-and-sky/README.md) since 2026‑12‑18),
   a measured frame rate on cast1 (the tower alone is
   about 21,000 triangles), the 10% dial target on the device, and the desktop camera mismatch: in the container the engine
   camera did not follow the shot position, on the device it did. Cause not found.

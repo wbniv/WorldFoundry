@@ -205,7 +205,21 @@ def christmas_season(day: int) -> bool:
 
 # The settings object (CuckooVillageSettings, wfsource/source/oas/cuckoovillagesettings.oas): label -> (default, field read by the director).
 SETTINGS_DEFAULTS = {"Bavaria mode": 0, "Seasonal events": 1, "Candles all year": 0, "Window lights": 1, "Sound": 1, "Camera motion": 0,
-                     "Detailed flowers": 1, "Houses": 13, "Trees": 12}
+                     "Detailed flowers": 1, "Houses": 13, "Trees": 12, "Sky": 0}
+
+# The two skies (plan docs/plans/2026-12-18-day-night-module-adoption.md, "The German sky on the shared builder"): Sky 0, Original, is
+# alpine_sky.py's three platform domes (Day, Night, Warm on 284, 285, 286, all drawn); Sky 1, Shared, is the shared builder's three Mesh
+# mattes from the same panorama (Night, Day, Warm on 287, 288, 289), each drawn only while the moment needs it (day_night.sky).
+ALPINE_SKY_CELLS = (284, 285, 286)              # AlpineSkyDay, AlpineSkyNight, AlpineSkyWarm
+SHARED_SKY_PREFIX, SHARED_SKY_CELLS = "AlpineDome", (287, 288, 289)    # night, day, warm, as sky_dome.build and day_night.sky take them
+
+
+def sky_cells(sod: float, settings: Dict[str, int] = None) -> Dict[int, int]:
+    """Every sky cell at a second of the day: the Original domes all drawn, or the Shared mattes the module's `sky` draws."""
+    shared = (settings or SETTINGS_DEFAULTS).get("Sky", 0) == 1
+    day = DNS.daylight(sod % 86400)
+    _, vis = DNS.sky(day, DNS.warmth(day), SHARED_SKY_PREFIX, SHARED_SKY_CELLS, drawn=shared)
+    return {**{c: 0 if shared else 1 for c in ALPINE_SKY_CELLS}, **vis}
 
 
 def bavaria_sign(settings: Dict[str, int] = None) -> float:
