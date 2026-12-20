@@ -8,7 +8,7 @@
 
 ## Second consumer of the materials and renderer subsystem
 
-**Only the unsupported-renderer fallback remains to be verified.** Before starting Pier Boogie integration, run a valid Impasto material on a backend that lacks support for it. Compare against the ordinary base material across multiple draws and frames. Every affected surface must remain visible and the log must identify the unsupported shader exactly once. Record the backend, revision, comparison captures and log in the [shared shader plan](2026-12-20-material-shaders.md). A malformed material exercises a different failure path.
+**The [unsupported-renderer check](2026-12-20-material-shaders.md#unsupported-renderer-verification--20-december-2026) passed locally.** All 72 panel interiors matched the standard material and each run reported IMPA once. Use the integrated fallback fix when starting the standard-material comparison.
 
 The [evidence recorded in `eebddd8bc`](../diagnostics/midnight-painters-2026-12-20/deployment.md) covers Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Desktop GL also passed. Cast2 is queued behind personal use. Cast2 playback, hardware WebGL and physical iOS comparisons can proceed independently of Pier Boogie. Engine edits still require Will’s explicit approval.
 

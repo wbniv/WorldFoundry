@@ -49,6 +49,44 @@ int main(int argc, char** argv) {
     return lambda data,n: subprocess.run([exe,str(n)],input=data,capture_output=True)
 
 
+def test_unsupported_backend_reports_each_active_shader_once(tmp_path):
+    # Use the headless renderer's ordinary triangle counters and inherited
+    # material binding. Interleave resets and repeated draws across frames.
+    src = tmp_path / 'fallback.cc'
+    src.write_text(r"""
+#include <gfx/renderer_backend.hp>
+RendererBackend* HeadlessBackendInstance();
+int main() {
+    auto& renderer = *HeadlessBackendInstance();
+    wfshader::Binding paint;
+    paint.code = wfshader::IMPA;
+    renderer.SetMaterialShader({});
+    renderer.SetMaterialShader(paint); // zero relief is deliberately disabled
+    std::fprintf(stderr, "begin active draws\n");
+    for (int frame = 0; frame < 3; ++frame) {
+        for (unsigned code : {wfshader::IMPA, wfshader::SKYI, wfshader::IMPA}) {
+            paint.code = code;
+            paint.strength = 1.f;
+            renderer.SetMaterialShader(paint);
+            renderer.DrawTriangle({}, {}, {}, 0, 0, 1, nullptr);
+            renderer.SetMaterialShader({});
+        }
+        renderer.EndFrame();
+    }
+}
+""")
+    exe = tmp_path / 'fallback'
+    subprocess.run(['c++', '-std=c++17', '-DWF_TARGET_MACOS', '-I', GFX.parent,
+                    src, ROOT/'engine/stubs/renderer_stub.cc', '-o', exe], check=True)
+    result = subprocess.run([exe], check=True, capture_output=True, text=True)
+    assert result.stderr.splitlines() == [
+        'begin active draws',
+        'IMPA unavailable for this backend, using STND',
+        'SKYI unavailable for this backend, using STND',
+    ]
+    assert result.stdout.count('DrawTriangle=3 ') == 3
+
+
 def test_registry_and_default_path(monkeypatch):
     assert (GFX/'shader_codes.h').read_text() == sh.descriptor_header()
     assert sh.encode([({},2,'base.tga',1)],chunk,'panel') == b''

@@ -14,7 +14,9 @@
 #ifndef _RENDERER_BACKEND_HP
 #define _RENDERER_BACKEND_HP
 
+#include <cstdio>
 #include <string>
+#include <vector>
 #include <gfx/material_shader.h>
 
 class Matrix34;
@@ -145,13 +147,25 @@ public:
     // Opt-in albedo modulation; legacy materials retain replace-if-white.
     virtual void SetTextureModulation(bool /*enabled*/) {}
 
-    // Opt-in shared grayscale texture palette; disabled materials keep old rendering.
     virtual bool SupportsPaintedSky() const { return false; }
     virtual void SetPaintedSky(float /*hour*/, float /*relief*/, float /*stars*/) {}
     virtual void SetSurfaceRelief(float /*scale*/) {}
-    virtual void SetMaterialShader(const wfshader::Binding&) {}
+    // Backends without material programs keep drawing the base material.
+    // Report each unsupported FOURCC once over this renderer's lifetime.
+    virtual void SetMaterialShader(const wfshader::Binding& shader)
+    {
+        const unsigned code = shader.code;
+        if (code == wfshader::STND || (code == wfshader::IMPA && shader.strength <= 0))
+            return;
+        for (unsigned reported : _reportedShaders)
+            if (reported == code) return;
+        _reportedShaders.push_back(code);
+        std::fprintf(stderr, "%c%c%c%c unavailable for this backend, using STND\n",
+                     code & 255, (code >> 8) & 255, (code >> 16) & 255, (code >> 24) & 255);
+    }
     virtual bool ReloadMaterialShader(const std::string&, const std::string&, const std::string&, std::string& log)
     { log = "material reload unavailable on this backend"; return false; }
+    // Opt-in shared grayscale texture palette; disabled materials keep old rendering.
     virtual void SetTexturePalette(bool /*enabled*/, unsigned /*dark*/, unsigned /*light*/) {}
 
     // A material's atlas image encodes immutable indices; the active level
@@ -331,6 +345,9 @@ public:
     // The GPU bytes split into vertex buffers and index buffers (frame
     // counters static-gpu-vertex-bytes / static-gpu-index-bytes).
     virtual void StaticMeshGpuSplit(size_t& vertex, size_t& index) const { vertex = 0; index = 0; }
+
+private:
+    std::vector<unsigned> _reportedShaders;
 };
 
 // While a recorder is installed, RendererBackendGet() returns it instead of

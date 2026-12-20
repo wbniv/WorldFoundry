@@ -363,6 +363,8 @@ namespace
 		void SetLightingEnabled(bool) override {}
 		void SetFog(float, float, float, float, float) override {}
 		void SetFogEnabled(bool) override {}
+		// Baking records geometry. Shader selection happens on the real backend at draw time.
+		void SetMaterialShader(const wfshader::Binding&) override {}
 		void SetAlphaCutout(bool enabled) override { _alphaCutout = enabled; }
 		void SetTextureModulation(bool enabled) override { _modulate = enabled; }
 		void SetTexturePalette(bool enabled, unsigned dark, unsigned light) override

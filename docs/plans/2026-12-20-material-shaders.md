@@ -16,7 +16,20 @@ After the synthetic test, [Midnight Painters](../../wflevels/midnight_painters/R
 
 Mainline `417049bbd` includes the shared implementation from `43e332800` and the macOS launch fixes from `d4276698f`. [Platform results](../diagnostics/midnight-painters-2026-12-20/deployment.md) cover Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Both Metal programs rendered on Apple builds. The desktop reload test remains specific to GL.
 
-The 136-test regression run included registry and default material encoding, slot order, malformed record rejection by both readers, incompatible material rejection and WebGL context recovery. Before declaring the [Pier Boogie prerequisites](2026-12-20-pier-boogie-zero-textures.md) complete, verify that an unsupported backend draws the base material and reports the unsupported shader once. Cast2 playback, hardware WebGL and physical iOS comparisons remain open. See the [platform checklist](2026-12-20-impasto-all-platforms.md).
+The 136-test regression run included registry and default material encoding, slot order, malformed record rejection by both readers, incompatible material rejection and WebGL context recovery. The unsupported renderer check passed below. Cast2 playback, hardware WebGL and physical iOS comparisons remain open. See the [platform checklist](2026-12-20-impasto-all-platforms.md).
+
+### Unsupported renderer verification · 20 December 2026
+
+The Linux release build used `d4d79ef06` with the fallback fix applied locally. The tested Git blobs were `eebea9603` for the renderer header and `7f0b4d509` for the static mesh recorder. A test renderer used GL for rasterization and delegated shader binding to the shared default. A second run exercised GL's own unsupported unlit pass. Each reference forced STND under matching lighting. The six-panel fixture had four active IMPA slots, one ordinary slot and one zero-strength slot. Mailbox 578 was set to 1 to enable surface relief on the older fixture.
+
+| Renderer path | Streamed bindings | Static bindings | IMPA warnings per run |
+|---|---:|---:|---:|
+| Shared fallback | 48 | 64 | 1 |
+| GL unlit pass | 60 | 64 | 1 |
+
+All 72 panel interiors (120 × 240 pixels each, six panels across three frames in each of four runs) matched the ordinary material exactly. The supported GL reload and reset test emitted no fallback warnings. The [headless regression](../../tests/test_material_shaders.py) also verified one report each for IMPA and SKYI across three frames.
+
+Local evidence is in `build-docker/shader-test/fallback/`. The `default` and `unlit` captures use `-0` for streamed and `-1` for static geometry. Compare `default-1-frame0.png` with `default-reference-1-frame0.png` for example. The per-run logs and `result.log` record the binding and warning counts.
 
 ## What the experiment established
 
