@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/43e332800) | Bring live impasto to GLES, WebGL and Metal and add Midnight Painters to 3D Clocks |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/52fbbbd3a) | Use solid materials throughout Pier Boogie and preserve the textured reference |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/27a4f148c) | Raise the Midnight Painters spire to 25 m and render a time-driven painted sky on desktop GL |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/227d225fc) | Plan the two-slope church spire and time-dependent painted sky for Midnight Painters |
@@ -152,6 +153,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+43e332800	author	Will Norris
+43e332800	added	1
+43e332800	deleted	0
+43e332800	files	1
+43e332800	body	Keep sky and surface relief independently adjustable, restore WebGL resources after context loss, and exercise both paint pipelines in Apple CI.
 52fbbbd3a	author	Will Norris
 52fbbbd3a	added	1
 52fbbbd3a	deleted	0

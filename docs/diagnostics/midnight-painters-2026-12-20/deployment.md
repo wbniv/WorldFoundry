@@ -1,4 +1,6 @@
-# The Midnight Painters on Android, 20 December 2026
+# The Midnight Painters renderer checks, 20 December 2026
+
+## Android baseline before live relief
 
 Cast1 presented **38.7, 38.3 and 37.5 FPS** in successive ten-second windows after a 20-second warm-up. The coordinator measured 38.2 FPS overall. The clock followed the Journey camera at local time, with the panel hidden, 16 houses, 64 cypresses, full haystacks and night stars enabled. Android uses the prelit panorama. The 95/100 setting controls desktop GL.
 
@@ -35,3 +37,21 @@ On desktop GL, the same 1280 × 720 views at full and zero Surface relief differ
 ## WebGL 2
 
 The local Emscripten build included `midnight_painters-standalone` through `WF_WEB_EXTRA_LEVELS`. Chrome 158.0.8127.88 on Linux used ANGLE with SwiftShader. The full village selected both programs before and after a forced loss through `WEBGL_lose_context`. The first run found a queued animation frame after loss. After guarding that frame and restoring GL state, the second run logged both program links twice with no GL errors or assertions. The isolated pixel test also reproduced its samples after restoring the context. No public web bundle was published.
+
+## iOS Simulator
+
+[Codemagic build 30](https://codemagic.io/app/6aafa6886ab3f21cf431a6cb/build/6b2768c6ac0101bfdd179424) installed and launched The Midnight Painters. The app was still running after 20 seconds. The launch log recorded both `IMPA` and `SKYI` bound for Metal draws. The portrait screenshot shows the painted sky, church spire and part of the café behind the touch controls. Physical iPhone performance and landscape framing remain untested.
+
+## macOS Metal
+
+[Codemagic build 4](https://codemagic.io/app/6aafa6886ab3f21cf431a6cb/build/6b2773b5c819d9d0b96b295d) rendered all four Midnight Painters views at 1280 × 720 on revision `69a783846`. The macOS window needed the QuartzCore declarations for its loading overlay. Standalone launches also needed the UI atlas in the app bundle.
+
+The fixed camera at frame 20 showed a blue daytime sky and a darker night sky with gold stars. With Surface relief at 100 and Sky relief at 95, both materials logged draw bindings. Setting Surface relief to zero removed the IMPA binding. Setting Sky relief to zero kept SKYI active.
+
+| Change from the painted daytime frame | Changed RGB pixels | Excluding the bottom-right 110 × 40 FPS area |
+|---|---:|---:|
+| Surface relief to 0 | 13,002 | 12,933 |
+| Sky relief to 0 | 575,555 | 575,405 |
+| Night | 905,900 | 901,538 |
+
+Outside the counter area the two relief masks shared zero pixels. Four geometry and flat control captures repeated exactly. Both reef repeats differed only within the counter at x = 601–617 and y = 457–462. The full historical sweep was disabled.

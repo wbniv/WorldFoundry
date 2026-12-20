@@ -1844,10 +1844,9 @@ if(APPLE AND NOT IOS)
         # Deployment target — matches LSMinimumSystemVersion in Info.plist.
         CMAKE_OSX_DEPLOYMENT_TARGET  "12.0"
     )
-    # Bundle any assets that exist at configure time (cd.iff, level0.mid, sf2).
-    # The smoke test bypasses cd.iff via -L, so missing assets don't fail CI;
-    # they are needed for a normal launch.
-    set(MACOS_RESOURCES)
+    # Standalone -L runs still load the UI atlas through NSBundle even
+    # when the checkout has no packed cd.iff.
+    set(MACOS_RESOURCES ${CMAKE_SOURCE_DIR}/wfsource/source/game/ui-font.wfga)
     foreach(asset cd.iff level0.mid florestan-subset.sf2)
         set(path ${CMAKE_SOURCE_DIR}/wfsource/source/game/${asset})
         if(EXISTS ${path})

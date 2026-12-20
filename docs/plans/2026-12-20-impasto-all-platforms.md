@@ -12,7 +12,7 @@
 |---|---|---|
 | 1 · Android | Cast1 drew the village with both programs. Three ten-second windows measured 30.0, 30.5 and 30.6 FPS. Both Chromecasts verified the release hash. | Cast2 playback after personal use, Android lifecycle checks and fixed-camera performance sweeps |
 | 2 · WebGL 2 | Chrome ran the full local build and relinked both effects after forced context loss without GL errors. The isolated pixel test also passed. | Hardware GPU comparisons beyond SwiftShader |
-| 3 · Metal | The macOS and iOS backend now contains both MSL variants. Five source tests passed. | Apple compilation and playback. The native test skipped on Linux because the Apple toolchain is absent. |
+| 3 · Metal | Codemagic rendered both variants on macOS and iOS Simulator. The two macOS relief controls changed disjoint sets of scene pixels. | Physical iOS checks and matched comparisons against GL. |
 
 ## What changes on screen
 

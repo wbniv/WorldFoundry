@@ -24,7 +24,7 @@
 //=============================================================================
 
 #import <Cocoa/Cocoa.h>
-#import <QuartzCore/CAMetalLayer.h>
+#import <QuartzCore/QuartzCore.h>
 #include <game/loading_events.h>
 #include <game/loading_catalog.h>
 #import <Metal/Metal.h>
