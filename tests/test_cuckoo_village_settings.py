@@ -34,6 +34,7 @@ FIELDS = {
     "Detailed flowers": (0, 1, 1),
     "Houses": (0, 24, 13),
     "Trees": (0, 24, 12),
+    "Sky": (0, 1, 0),                        # 0 Original (the Alpine domes, the shipped look), 1 Shared (the shared builder's mattes)
     "Time of day": (0, 4, 0),                # the clocks' shared sheet, oas/clocktime.inc
 }
 TYPE = "CuckooVillageSettings"
@@ -83,6 +84,22 @@ def test_the_defaults_are_classic_mode_with_everything_else_on():
     assert FIELDS["Camera motion"][2] == 0, "0 is Journey, the shipped camera"
     assert all(FIELDS[k][2] == 1 for k in ("Seasonal events", "Window lights", "Sound", "Detailed flowers"))
     assert FIELDS["Candles all year"][2] == 0, "the candles are lit 1 Dec to 6 Jan regardless; the switch adds the rest of the year"
+    assert FIELDS["Sky"][2] == 0, "0 is Original, the Alpine sky the level shipped with, until Will chooses (2026-12-18)"
+
+
+SHOW_RADIO = 5    # engine/runtime_property_presentation.hpp ShowRadioButtons
+
+
+def test_sky_is_a_live_radio_original_then_shared_appended_after_trees():
+    """The Sky field (plan docs/plans/2026-12-18-day-night-module-adoption.md): appended after the last village field, so the
+    fields before it keep their ids; the phone and TV forms keep saved values by key, so ids after it may move."""
+    fields = catalog()["fields"]
+    by_key = {f["key"]: f for f in fields}
+    assert by_key["Sky"]["show"] == SHOW_RADIO and by_key["Sky"]["live"]
+    keys = [f["key"] for f in fields if f["key"] in FIELDS]
+    assert keys.index("Sky") == keys.index("Trees") + 1
+    oas = (OAS / "cuckoovillagesettings.oas").read_text()
+    assert '"Original|Shared"' in oas
 
 
 def test_help_text_has_no_commas_the_preprocessor_would_split_on():

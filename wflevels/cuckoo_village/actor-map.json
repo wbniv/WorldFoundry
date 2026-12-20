@@ -296,7 +296,10 @@
   "dial_24h_classic_late": 294,
   "dial_24h_bavaria_early": 295,
   "dial_24h_bavaria_late": 296,
-  "CuckooVillageSettings": 297
+  "CuckooVillageSettings": 297,
+  "AlpineDomeNight": 298,
+  "AlpineDomeDay": 299,
+  "AlpineDomeWarm": 300
  },
  "reference": 36502.0
 }

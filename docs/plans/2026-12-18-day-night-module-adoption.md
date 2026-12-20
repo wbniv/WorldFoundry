@@ -47,6 +47,34 @@ Every level keeps its own `DAWN`, `DUSK` and `LIGHTS` in `layout.py` (Dutch: `di
 
 Moving it would take a German sky on the builder (a Matte, the shared tints or a tint argument, a matching dome), new captures and Will's approval of the new look.
 
+## The German sky on the shared builder, as a live setting
+
+**Status:** in progress 2026‑12‑18. TODO item: "The German village's Alpine sky onto the shared sky builder". Will, 2026‑12‑18: "finish german village". The look is his call and he has not chosen, so both skies ship and a live **Sky** setting picks one ([unsure look → a level setting](../howto/cuckoo-clock-village.md#settings-and-sound)), with the **original Alpine sky as the default**, so the shipped look does not change until he chooses.
+
+**Design.** The generator builds both: `alpine_sky.build` exactly as before (Day 284, Night 285, Warm 286, `platform` meshes), and `sky_dome.build` from the same panorama with the prefix `AlpineDome` on three free cells (Night 287, Day 288, Warm 289), with a dome matching the Alpine one where the builder allows (radius 50, half-height 25, `horizon_v` 0.65; `centre_z` 10, which a Mesh matte ignores because it is drawn round the camera's eye). The builder's own tints, seam fade and nadir flattening apply; nothing in the builder changes, so no other village moves. The new actors are added after every existing one, so no existing actor's index moves. A new field **Sky** (`Original|Shared`, radio, live, default 0) is appended to `CuckooVillageSettings` after Trees (a pre-approved settings-holder change, by the Numerals chain). The director:
+
+- `cv-vis` writes the Alpine cells 284 to 286 as 1 while Sky is Original and 0 while it is Shared (they were always 1);
+- `cv-daynight` writes the envelope's opacities to both skies' Day and Warm layers, and the shared sky's cells as the module's `sky` does (night while daylight < 0.999, day while > 0.001, twilight while warmth > 0.005), times Sky = Shared.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Original: default (Sky = 0)
+    Original --> Shared: Level Settings, Sky
+    Shared --> Original: Level Settings, Sky
+    state Original {
+        [*] --> A: AlpineSky Day, Night, Warm (284 to 286) drawn always, platform meshes in the world
+    }
+    state Shared {
+        [*] --> M: AlpineDome Night, Day, Warm (287 to 289), Mesh mattes behind the world, only the layers the moment needs
+    }
+```
+
+[![Level Settings form replica, Sky focused](2026-12-18-day-night-module-adoption/german-sky/settings-sky.png)](2026-12-18-day-night-module-adoption/german-sky/settings-sky.html)
+
+**Rejected:** a build switch (a `CUCKOO_SKY` variable choosing one sky at build time, as `GOMPA_FLAT_NADIR` does). It would keep the default level byte-identical, but Will could only compare the two on a PC capture, not on the TV, and the HOWTO asks for a live setting when a look is undecided. Its cost, the second sky's textures and actors, is measured below. **Also rejected:** giving the builder a tint argument so the Alpine tints could be kept on the shared builder: that is a third look nobody asked for, and the comparison Will needs is the old sky against the standard one.
+
+**Proof that the default did not change.** A setting adds a field and six actors, so the level's bytes change; the default's look must not. Frames at dawn, noon, dusk and night from the level before the change and from the new level with Sky at its default are compared pixel for pixel, and the Forth that the default runs is compared with the old.
+
 ## Nadir flattening
 
 `sky_dome.build` takes `flat_nadir=True`. With `False` the bottom rows of each layer (day, its tints, and a painted dusk) keep the panorama's own pixels. The default is unchanged for every village, **Cloudgate Gompa included**: turning it off for the cloud sea changes how Gompa's sky looks, so it waits for Will's say. To try it, build Gompa with `GOMPA_FLAT_NADIR=0` (the generator reads it; `scripts/level-build.sh` forwards `GOMPA_*`). `check_sky_dome.py` checks both settings.

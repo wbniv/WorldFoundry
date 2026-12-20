@@ -44,7 +44,8 @@ assert HOST.count("cv-tick") == 1 and "line[0] == 'R'" in HOST and "(int)id == 1
 CONSTANTS = ["X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B", "ROTATION_C", "X_SCALE", "Y_SCALE", "Z_SCALE",
              "FACE_COLOR_TOP", "WALL_HOUR", "WALL_MINUTE", "WALL_SECOND", "WALL_DAY"]
 NAMES = ["tower_figure_1", "tower_figure_2", "tower_figure_3", "tower_figure_4", "tower_figure_b1", "tower_figure_b2", "tower_figure_b3", "tower_figure_b4", "tower_bird", "hour_hand", "minute_hand",
-         "cs_wide", "LookAt", "CuckooVillageSettings", "SunLight", "AmbientLight", "AlpineSkyDay", "AlpineSkyWarm"]
+         "cs_wide", "LookAt", "CuckooVillageSettings", "SunLight", "AmbientLight", "AlpineSkyDay", "AlpineSkyWarm",
+         "AlpineDomeDay", "AlpineDomeWarm"]
 FIELDS = {label: 129 + i for i, label in enumerate(tl.SETTINGS_DEFAULTS)}
 TIME_OF_DAY = 129 + len(FIELDS)                      # forth.director_script's default for the shared setting
 
@@ -74,7 +75,7 @@ class Host(mm.Host):
         super().__init__(tmp, ids)
         self.ix = ix
 
-    def frame_at(self, day: int, sod: float, candles=None, lights=None, flowers=None, bavaria=None, houses=None, trees=None, look=None):
+    def frame_at(self, day: int, sod: float, candles=None, lights=None, flowers=None, bavaria=None, houses=None, trees=None, look=None, sky=None):
         """One frame at local day `day` and second-of-day `sod`; candles: the Candles all year field (None: unanswered, so its default Off);
         bavaria: the Bavaria mode field likewise. Returns the director's actor-mailbox writes, {(actor index, mailbox id): value}."""
         self.proc.stdin.write("Q\n")
@@ -92,6 +93,8 @@ class Host(mm.Host):
             self.proc.stdin.write(f"P {self.ix['CuckooVillageSettings']} {FIELDS['Trees']} {trees}\n")
         if look is not None:
             self.proc.stdin.write(f"P {self.ix['CuckooVillageSettings']} {TIME_OF_DAY} {look}\n")
+        if sky is not None:
+            self.proc.stdin.write(f"P {self.ix['CuckooVillageSettings']} {FIELDS['Sky']} {sky}\n")
         h, m = int(sod // 3600) % 24, int(sod // 60) % 60
         for name, v in (("WALL_DAY", day), ("WALL_HOUR", h), ("WALL_MINUTE", m), ("WALL_SECOND", sod % 60.0)):
             self.proc.stdin.write(f"M {self.ids[name]} {v!r}\n")

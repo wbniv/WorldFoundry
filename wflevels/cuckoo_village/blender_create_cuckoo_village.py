@@ -356,10 +356,20 @@ if review_dir:
     bpy.data.objects.remove(sun, do_unlink=True)
     bpy.data.objects.remove(cam, do_unlink=True)
 
+# The Shared sky (plan docs/plans/2026-12-18-day-night-module-adoption.md, "The German sky on the shared builder"): the shared
+# builder's three Mesh mattes from the same panorama, beside the Alpine domes, chosen by the live Sky setting (default Original, the
+# Alpine domes). Added after every other actor, so no existing actor's index moves. The dome matches the Alpine one where the builder
+# allows (radius 50, half-height 25, horizon at v 0.65); a Mesh matte is drawn round the camera's eye, so centre_z does not move it.
+sys.path.insert(0, str(ROOT / 'wflevels/clock_common'))
+import sky_dome
+sky_dome.build(ROOT, HERE, 'alpine-panorama-source.png', tl.SHARED_SKY_PREFIX, tl.SHARED_SKY_CELLS,
+               radius=50, centre_z=10, height=25, horizon_v=.65)
+
 scene = bpy.context.scene
 objects = [o for o in scene.objects if o.get('wf_schema_path')]
 indices = {o.name: i + 1 for i, o in enumerate(objects)}
-assert all(name in indices for name in ('SunLight', 'AmbientLight', 'AlpineSkyDay', 'AlpineSkyWarm')), 'day/night actors missing'
+assert all(name in indices for name in ('SunLight', 'AmbientLight', 'AlpineSkyDay', 'AlpineSkyWarm',
+                                        *(tl.SHARED_SKY_PREFIX + k for k in ('Night', 'Day', 'Warm')))), 'day/night actors missing'
 for names in (tl.FIG_NAMES, tl.FIG_B_NAMES):
     for a, b in zip(names, names[1:]):
         assert indices[b] - indices[a] == 1, 'the four figures of a set must be contiguous'

@@ -160,6 +160,20 @@ def season_words() -> List[str]:
     return tl.SC.doy_window_forth("cv", tl.CHRISTMAS.start, tl.CHRISTMAS.end)
 
 
+def sky_words(ix: Dict[str, int]) -> List[str]:
+    """Inside cv-daynight, after cv-light and cv-warm: the Shared sky's opacities, and its cells as day_night.sky draws them, times
+    Sky = Shared (timeline.sky_cells is the reference). The opacities are written whichever sky is drawn, so a switch shows the right
+    moment at once."""
+    pre, (night, day, warm), (tn, td, tw) = tl.SHARED_SKY_PREFIX, tl.SHARED_SKY_CELLS, DNS.THRESHOLDS
+    return [
+        f"  cv-light cv@ {DNS.OPACITY} {ix.get(pre + 'Day', 0)} write-actor-mailbox",
+        f"  cv-warm cv@ .45 * {DNS.OPACITY} {ix.get(pre + 'Warm', 0)} write-actor-mailbox",
+        f"  cv-s-sky 1 = cv-light cv@ {n(tn)} < & if 1 else 0 then {night} cv!",
+        f"  cv-s-sky 1 = cv-light cv@ {n(td)} > & if 1 else 0 then {day} cv!",
+        f"  cv-s-sky 1 = cv-warm cv@ {n(tw)} > & if 1 else 0 then {warm} cv!",
+    ]
+
+
 def director_script(ix: Dict[str, int], fields: Dict[str, int] = None) -> str:
     """fields: settings label -> field index in CuckooVillageSettings (the catalog's index); None = made-up, for tests."""
     check_names()
@@ -219,19 +233,21 @@ def director_script(ix: Dict[str, int], fields: Dict[str, int] = None) -> str:
     L += hand_words(ix)
     L += [
         # the shared day-night module's envelope, mailboxes and this village's light table (LIGHTS_GERMAN), in this
-        # village's own Forth form (DNS.sky_forth writes the Dutch form); all three Alpine domes are always drawn (cv-vis)
+        # village's own Forth form (DNS.sky_forth writes the Dutch form); with Sky Original all three Alpine domes are drawn (cv-vis),
+        # with Sky Shared the builder's mattes are drawn as the module's sky() draws them (timeline.sky_cells)
         ": cv-daynight",
         f"  cv-sod cv@ {n(DNS.DAWN)} - {n(DNS.FADE)} / cv-sm  1 cv-sod cv@ {n(DNS.DUSK)} - {n(DNS.FADE)} / cv-sm - * cv-light cv!",
         "  cv-light cv@ 1 cv-light cv@ - * 4 * cv-warm cv!",
         f"  cv-light cv@ {DNS.OPACITY} {ix.get('AlpineSkyDay', 0)} write-actor-mailbox",
         f"  cv-warm cv@ .45 * {DNS.OPACITY} {ix.get('AlpineSkyWarm', 0)} write-actor-mailbox",
+        *sky_words(ix),
         *[f"  {n(base)} cv-light cv@ {n(day-base)} * + cv-warm cv@ {n(warm)} * + {cell} {ix.get(actor, 0)} write-actor-mailbox"
           for actor, base_rgb, day_rgb, warm_rgb in DNS.LIGHTS_GERMAN
           for cell, base, day, warm in zip(DNS.RGB, base_rgb, day_rgb, warm_rgb)],
         " ;",
         f": cv-vis  cv-s-bavaria-mode if 1 else 0 then {tl.BAVARIA_CELL} cv!  cv-s-bavaria-mode if 0 else 1 then {tl.CLASSIC_CELL} cv!",
         "  0 799 cv!",
-        "  1 284 cv! 1 285 cv! 1 286 cv!",
+        "  cv-s-sky 0 = if 1 else 0 then " + " ".join(f"dup {c} cv!" for c in tl.ALPINE_SKY_CELLS[:-1]) + f" {tl.ALPINE_SKY_CELLS[-1]} cv!",
         "  cv-s-bavaria-mode 0 = cv-hr cv@ 12 < & if 1 else 0 then 280 cv!",
         "  cv-s-bavaria-mode 0 = cv-hr cv@ 12 >= & if 1 else 0 then 281 cv!",
         "  cv-s-bavaria-mode 0 <> cv-hr cv@ 12 < & if 1 else 0 then 282 cv!",
