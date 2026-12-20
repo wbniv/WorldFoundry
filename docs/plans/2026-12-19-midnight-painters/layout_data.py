@@ -161,10 +161,21 @@ def seg_distance(pt, a, b):
 def building_sites():
     return [(x,y,math.hypot(w,d)/2,spire["tip"] if kind=="clock" else h) for x,y,w,d,h,_,kind in houses+[clock,cafe]+wings]
 
+def route_samples():
+    for a,b in zip(route,route[1:]):
+        for i in range(101):
+            yield [u+(v-u)*i/100 for u,v in zip(a,b)]
+
+def gap(pt,o):
+    return math.hypot(max(0,math.dist(pt[:2],o[:2])-o[2]),max(0,pt[2]-ground(o[1])-o[3]))
+
 def cypress_sites():
+    samples=list(route_samples())
     sites=[]
     occupied=building_sites()+sum(stacks.values(),[])+trees
-    for dx,dy,f in [(0,0,1),(1.86,.82,.74),(-1.7,-1.35,.63),(2.8,2.55,.86)]:
+    for dx,dy,f in [(0,0,1),(1.86,.82,.74),(-1.7,-1.35,.63),(2.8,2.55,.86),
+                    (-3.2,1.9,.82),(1.9,-3.1,.68),(-4.4,-1.7,.93),
+                    (4.6,.55,.72),(-.6,4.6,.74),(4.7,-3.7,.84)]:
         for i,(x,y,h) in enumerate(groups):
             x+=dx*(-1 if i%2 else 1)
             y+=dy
@@ -177,11 +188,14 @@ def cypress_sites():
                 continue
             if any(math.dist((x,y),v[0][:2])<r+2 for v in views.values()):
                 continue
+            site=(round(x,2),round(y,2),r,round(h*f,2))
+            if any(gap(p,site)<3 for p in samples):
+                continue
             # Leave the lane and its eastern approach open.
             if -9<x<13 and -14<y<6:
                 continue
-            sites.append((round(x,2),round(y,2),r,round(h*f,2)))
-            if len(sites)==96:
+            sites.append(site)
+            if len(sites)==192:
                 return sites
     return sites
 
@@ -195,7 +209,7 @@ def validate():
     share = checks.dial_fraction(eye,dial,radius)
     assert share >= .10
     objects = building_sites()
-    assert len(houses)==24 and len(cypresses)==96, len(cypresses)
+    assert len(houses)==24 and len(cypresses)==192, len(cypresses)
     assert min(math.dist(a[:2],b[:2]) for a,b in combinations(farms,2))>30
     for x,y,*_ in farms:
         assert math.hypot(max(0,abs(x)-24),max(0,-14-y,y-38))>=15
@@ -219,14 +233,10 @@ def validate():
                 if min(seg_distance(a[:2],s,t) for s,t in zip(path,path[1:]))<r+w/2:
                     problems.append(f'stack in road {a}')
     # Conservative clearance from full building cylinders to every camera segment.
-    def gap(pt,o):
-        return math.hypot(max(0,math.dist(pt[:2],o[:2])-o[2]),max(0,pt[2]-ground(o[1])-o[3]))
     clearance = 100
-    for a,b in zip(route,route[1:]):
-        for i in range(101):
-            p=[u+(v-u)*i/100 for u,v in zip(a,b)]
-            d=min([p[2]-ground(p[1])]+[gap(p,o) for o in objects+piles+trees+cypresses])
-            if d < clearance: clearance, closest = d,p
+    for p in route_samples():
+        d=min([p[2]-ground(p[1])]+[gap(p,o) for o in objects+piles+trees+cypresses])
+        if d < clearance: clearance, closest = d,p
     if clearance < 3: problems.append(f'camera clearance {clearance:.2f} at {closest}')
     # Include the four-metre front yard in each rotated farmhouse footprint.
     for x,y,w,d,h,rot,_ in farms:

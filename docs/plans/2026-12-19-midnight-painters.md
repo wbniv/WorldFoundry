@@ -40,7 +40,7 @@ The village combines places that Van Gogh painted at different times. The roofli
 
 | Setting | Range | Proposed default | Behaviour |
 |---|---|---|---|
-| Cypresses | 0–96 | 64 | Add individual trees in fixed order. First establish the skyline and bends, then fill in uneven groups. The count is independent of houses and round garden trees. |
+| Cypresses | 0–192 | 64 | Add individual trees in fixed order. First establish the skyline and bends, then fill in uneven groups. The count is independent of houses and round garden trees. |
 | Houses | 0–24 | 16 | The default shows twelve cottages and four farms. Sites 13–16 fill the village. Sites 17–24 alternate between outlying farms and cottages, up to sixteen cottages and eight farms. The café, clock house and four bays remain at zero. |
 
 The review opens at maximum density. **Use defaults** sets the two sliders without changing the camera. **Sites** shows placement numbers. F1–F8 on the map are farms in placement order. C numbers identify individual cypresses.

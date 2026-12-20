@@ -138,7 +138,7 @@ def check_director(tmp_path, monkeypatch):
                 assert p["Hatch1", "X_POS"] - p["Hatch0", "X_POS"] < 0.6
         for key, start, maximum in [
             ("Houses", layout.HOUSES, 24),
-            ("Cypresses", layout.TREES, 96),
+            ("Cypresses", layout.TREES, 192),
             ("Haystacks", layout.WHEAT, 2),
         ]:
             for value in (maximum, 0, maximum // 2):
@@ -220,13 +220,21 @@ def test_painted_sites():
         )
         layout.D.validate()
         models = scene.build().models
-        assert len([k for k in models if k.startswith("Cypress")]) == 96
+        assert len([k for k in models if k.startswith("Cypress")]) == 192
         assert len([k for k in models if k.startswith("House")]) == 24
         tower, origin, _ = models["Square0"]
         points = [
             (x + origin[0], y + origin[1], z + origin[2]) for x, y, z in tower.vertices
         ]
         assert max(p[2] for p in points) == 25.0
+        # At the base of the spire only the cornice should face upwards.
+        eave = layout.D.spire["eave"]
+        cap = [
+            color
+            for face, color in zip(tower.faces, tower.colors)
+            if all(abs(points[i][2] - eave) < 1e-8 for i in face)
+        ]
+        assert cap == ["ink", "ink"]
         for height, width in [(10, 1.2), (25.0, 0)]:
             xs = [x for x, y, z in points if z == height]
             assert max(xs) - min(xs) == pytest.approx(width)

@@ -268,7 +268,9 @@ def steeple(m, x):
     y, w = sp["centre_y"], sp["base"]
     front = y - w / 2
     box(m, x, y, 2.28, 3.9, w, 3.74, 0, "stucco")
-    box(m, x, y + 0.004, 6.02, w, w, sp["eave"] - 6.02, 0, "stucco")
+    # Only the dark cornice owns the horizontal face under the spire.
+    trim_z = sp["eave"] - 0.16
+    box(m, x, y + 0.004, 6.02, w, w, trim_z - 6.02, 0, "stucco", top=False)
     for side in (-1, 1):
         box(m, x + side * 1.88, front, 2.28, 0.12, 0.09, 3.74, 0, "ivory")
         # Sloping shoulders carry the broad clock face into the belfry.
@@ -295,7 +297,14 @@ def steeple(m, x):
                 t = math.pi * i / 8
                 arch.append(P(u + 0.21 * math.cos(t), v, 8.01 + 0.24 * math.sin(t)))
             m.poly(arch, "ink")
-    box(m, x, y, 8.34, 2.48, 2.48, 0.16, 0, "ink")
+    box(m, x, y, trim_z, 2.48, 2.48, 0.16, 0, "ink")
+    m.poly(
+        [
+            (x + a, y + b, trim_z)
+            for a, b in [(-1.24, -1.24), (-1.24, 1.24), (1.24, 1.24), (1.24, -1.24)]
+        ],
+        "ink",
+    )
 
     def ring(width, z):
         r = width / 2

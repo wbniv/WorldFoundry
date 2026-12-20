@@ -16,7 +16,7 @@ wflevels/midnight_painters/run.sh
 
 For the night show, launch with `WF_WALL_CLOCK=2026-12-19T21:59:58@1`. Without an override the director follows local time. The first three quarters feature soloists. All four painters lift their panels together on the hour. The owl counts from one to twelve.
 
-Journey makes four eased laps each quarter and holds at the clock during the show. Still keeps that composition. Houses starts at 16 with twelve village cottages and four outlying farms. At 24 all sixteen cottages and eight farms are visible. Cypresses adds individual trees up to 96. The 37 stacks stay beyond the village boundary in every mode. Time of day changes the sky and light independently of the clock.
+Journey makes four eased laps each quarter and holds at the clock during the show. Still keeps that composition. Houses starts at 16 with twelve village cottages and four outlying farms. At 24 all sixteen cottages and eight farms are visible. Cypresses adds individual trees up to 192. The 37 stacks stay beyond the village boundary in every mode. Time of day changes the sky and light independently of the clock.
 
 ## Selective impasto
 

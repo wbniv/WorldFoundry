@@ -209,7 +209,7 @@ def script(ix, fields):
 
     out += [": mc-visible > if 1 else 0 then ;", ": mc-density"]
     for label, count, start, default in [
-        ("Cypresses", 96, L.TREES, 64),
+        ("Cypresses", len(L.D.cypresses), L.TREES, L.D.settings["Cypresses"]["default"]),
         ("Houses", len(L.D.houses), L.HOUSES, L.D.settings["Houses"]["default"]),
         ("Haystacks", 2, L.WHEAT, 2),
     ]:
