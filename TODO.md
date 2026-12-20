@@ -2,7 +2,8 @@
 
 ## Open
 
-- [T4] **Pier Boogie · Mondriaan cuckoo village.** [Standalone and desktop review](docs/plans/2026-12-19-mondriaan-cuckoo-village.md). [ ] 0 device probes · [x] 1 grey-box · [x] 2 clock · [x] 3 signal keepers and bird · [x] 4 workshops · [x] 5 sea and lights · [ ] 6 settings and phones · [ ] 7 verification, pack and devices. [Bundle and device results](docs/diagnostics/mondriaan-2026-12-20/deployment.md).
+- [verify T4] **Pier Boogie · Mondriaan cuckoo village.** [Clock 20](docs/plans/2026-12-19-mondriaan-cuckoo-village.md) is in 3D Clocks. [Deployment and captures](docs/diagnostics/mondriaan-2026-12-20/deployment.md).
+  - [ ] Review the corrected tower, piers and plaza in motion on cast1. Check readability, sustained performance and phone controls. Check cast2 input and launcher when free, and install on the Lenovo tablet when reachable.
   - [ ] Compare the current village with a version using only coloured materials and zero scene textures. Use mesh numerals, flat paint and a sky made from colour bands or vertex colours. Keep loading and About artwork separate. Switch styles live in one build, hold the camera, time and settings fixed, and record FPS over equal A/B/A windows. Compare grain, sky transitions and dial legibility. Measure package size and texture memory separately with the unused assets removed.
 
 

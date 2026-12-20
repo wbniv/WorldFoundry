@@ -66,10 +66,14 @@ Two shipped forms; pick by the camera's distance and the look:
 
 | | Yule Lads' Cove: crossed cards in a turning wind | Cloudgate Gompa: crossed cards |
 |---|---|---|
-| Mesh | 2 crossed vertical cards 1.6 × 2.2 m, starting at the chimney top ([`crossed_cards`](smoke-and-translucency/translucency.py)) | 2 crossed vertical cards 1.6 × 2.2 m ([`crossed_cards`](smoke-and-translucency/translucency.py)) |
+| Mesh | 2 crossed vertical cards 1.6 × 2.2 m, extending 0.37 m below the cap ([`crossed_cards`](smoke-and-translucency/translucency.py)) | 2 crossed vertical cards 1.6 × 2.2 m ([`crossed_cards`](smoke-and-translucency/translucency.py)) |
 | Material | 128-pixel smoke texture, `wf_alpha_cutout`, `wf_opacity` **0.45**, lit and double-sided | 128-pixel smoke texture, `wf_alpha_cutout`, `wf_opacity` **0.82**, double-sided |
 | Motion | Every 9 s (phase 0.31 i): as Gompa's, peaking at 0.45 opacity, but the drift follows one wind shared by all chimneys, which turns once in 300 s, and each puff leans downwind ([`smoke_pose`](smoke-and-translucency/translucency.py) with `wind`) | Every 9 s (phase 0.31 i): drifts 1.6 m, rises 2.4 m, scales 0.5 to 1.7, opacity 0.75 × ease-in over the first fifth × ease-out over the last 45 % by mailbox 3051 ([`smoke_pose`](smoke-and-translucency/translucency.py)) |
 | Shown | With its house (the house's cell) | Mornings 05:00 to 10:00 and evenings 16:00 to 22:00, when its house is present and **Chimney smoke** is On ([`smoky`](smoke-and-translucency/translucency.py)) |
+
+**Check the packed smoke against the cap.** Yule Lads’ Cove uses the full height of a 128 × 128 tile. The bottom 21 rows are transparent after packing. At the authored size they span `2.2 × 21 / 128 = 0.361 m`. The lower edge of the mesh sits 0.37 m below the pivot, so the lowest nonzero row reaches the chimney cap within one texel. The source PNG contains faint alpha that the [texture converter](../../../wftools/textile-rs/src/bitmap.rs) discards. Measuring the source image alone gives a different boundary.
+
+After cropping a texture or changing its UVs, rebuild the standalone and run [the smoke test](smoke-and-translucency/test_translucency.py). It reads the packed tile, maps the bottom of the last nonzero row through the exported UVs and verifies the cap alignment for both wisps at all 19 chimneys. If the lower margin disappears, adjust the mesh origin or UVs so the smoke still starts at the cap. Review the motion separately.
 
 **Colour.** Yule's former untextured spheres used (226, 228, 230) at 0.45 after a darker grey nearly vanished at night. The current cards reuse Gompa's smoke texture; review them against both day and night skies.
 

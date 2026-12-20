@@ -353,7 +353,9 @@ The default draws 660 fewer triangles than before by day, and 482 fewer by night
 
 **Stuck puffs, fixed 2026‑12‑17, accepted by Will on cast1 the same day.** Will: "there's always a smoke puff stuck on many(all?) houses in lads cove". Every chimney had a
 fixed wisp (`SmokeBase`) beside its moving one. Now each has two moving wisps half a cycle apart (`layout.WISPS`), the same number of
-actors, and the smoke starts at the cap: the bottom 17 % of its picture is empty, so it used to start in mid-air.
+actors. Removing the fixed puff left the texture margin in place. The two moving cards start 0.37 m below the cap.
+
+**Packed texture check, 20 December 2026.** The 3D Clocks APK with Pier Boogie contains the same Yule Lads’ Cove standalone as the repository. Its 128-row smoke tile has 21 transparent bottom rows (16.4%). With the full vertical UV range, the lowest nonzero row reaches within one texel of the chimney pivot. The [smoke HOWTO](../howto/cuckoo-clock-village/smoke-and-translucency.md#1-chimney-smoke) explains the measurement and regression test.
 
 ![One smoke cycle, before on the left and after on the right](2026-12-02-icelandic-cuckoo-village/smoke-stuck-before-after.png)
 

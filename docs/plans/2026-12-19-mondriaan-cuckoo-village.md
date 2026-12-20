@@ -1,12 +1,12 @@
 # Pier Boogie · a Mondriaan cuckoo clock village
 
-**Standalone implemented · desktop review, 20 December 2026** · Level id `mondriaan_cuckoo_village` · Display name **Pier Boogie** · [Compare the paintings](2026-12-19-mondriaan-cuckoo-village/concept.html) · [Study the dial](2026-12-19-mondriaan-cuckoo-village/numerals.html) · [Explore the model](2026-12-19-mondriaan-cuckoo-village/show.html)
+**3D Clocks · clock 20 · deployed 20 December 2026** · Level id `mondriaan_cuckoo_village` · Display name **Pier Boogie** · [Compare the paintings](2026-12-19-mondriaan-cuckoo-village/concept.html) · [Study the dial](2026-12-19-mondriaan-cuckoo-village/numerals.html) · [Explore the model](2026-12-19-mondriaan-cuckoo-village/show.html)
 
 [Browse all 18 engine frames](../diagnostics/mondriaan-2026-12-20/index.html) · [Run the level](../../wflevels/mondriaan_cuckoo_village/README.md) · [Camera checks](../diagnostics/mondriaan-2026-12-20/summary.json)
 
 ![The hour parade with 50 workshops in the desktop engine](../diagnostics/mondriaan-2026-12-20/FullFront.png)
 
-The standalone follows Interrupted pier. The default is 30 workshops. The [full island](../diagnostics/mondriaan-2026-12-20/Full.png) has 50. The [night show](../diagnostics/mondriaan-2026-12-20/hour.png) keeps the dial, bird and props bright. The following sections preserve the design targets. Runtime changes are detailed under Build and gates.
+Pier Boogie uses the Interrupted pier design. The default is 30 workshops. The [full island](../diagnostics/mondriaan-2026-12-20/Full.png) has 50. The [night show](../diagnostics/mondriaan-2026-12-20/hour.png) keeps the dial, bird and props bright. The following sections preserve the design targets. Runtime changes are detailed under Build and gates.
 
 ![The two concepts](2026-12-19-mondriaan-cuckoo-village/concept.png)
 
@@ -275,11 +275,11 @@ Record actual `MIPMAP_TEXTURES` inputs, inspect generated levels and verify the 
 
 ## Build and gates
 
-The [standalone generator](../../wflevels/mondriaan_cuckoo_village/README.md) exported 154 actors and 19,678 model triangles before shared sky geometry. The painted atlas uses three cooked mip levels. The actual route runs four eased laps per quarter, about 219–223 seconds per lap, and returns to the front for the show. The blue shutters slide apart. The birthday blocks appear beside the usual caps. All 18 desktop captures matched the reference camera within 1 cm. The 2,001-point route check measured 3.81 m minimum clearance against the model envelopes. The generated settings, clock VM, geometry and embedded About image passed their checks. These desktop checks leave the following release work open.
+The [standalone generator](../../wflevels/mondriaan_cuckoo_village/README.md) exported 154 actors and 19,702 model triangles before shared sky geometry. The painted atlas uses three cooked mip levels. The actual route runs four eased laps per quarter, about 219–223 seconds per lap, and returns to the front for the show. The blue shutters slide apart. The birthday blocks appear beside the usual caps. All 18 desktop captures matched the reference camera within 1 cm. The 2,001-point route check measured 3.81 m minimum clearance against the model envelopes. The generated settings, clock VM, geometry and embedded About image passed their checks. The [geometry review](../diagnostics/mondriaan-2026-12-20/deployment.md#geometry-correction) covers the tower trim, pier joints, workshop sills and plaza.
 
 Map inputs and independently test no-op and selective rebuilds. Keep all poses, parked parts and camera extents in room bounds. Follow the [level guide](../level-building.md), [FAQ](../level-design-troubleshooting.md) and [pack procedure](../howto/combine-levels-chooser-and-screensaver-launch.md). Require “layout holds together”, timeline self-test, real VM parity and PC captures. The settings holder is pre-approved. Discuss any other engine change first.
 
-Append to the roster only after the id is agreed. Audit settings and clean-build artwork dependencies. Regenerate with rotation timer, bundle, freeze the APK locally and check its stored assets. Deploy only on Will’s instruction through coordinator-owned sessions. Check queue, watch each job, collect evidence, verify chooser, Dream and phone. Use cast2 for real held and released directions and WebView 91 compatibility.
+The rotation-enabled level ships at index 19 in the [20-clock roster](../../wflevels/clocks-menu.manifest). The corrected APK was installed on cast1, cast2 and the Pixel. Cast1 passed direct launch and screensaver preview. The automatic Dream check and 48.33 FPS baseline were on the earlier build. Cast2 was reserved during the background install. The Lenovo tablet was offline. See the [deployment report](../diagnostics/mondriaan-2026-12-20/deployment.md) for hashes, job IDs and captures.
 
 ## Implementation phases
 
@@ -328,23 +328,23 @@ flowchart LR
 ### General verification
 
 - [ ] **Steps recorded.** Every numbered step above has its raw output and a PASS/FAIL.
-- [ ] **Tests.** Added or updated, then run where the project runs them (its container, its CI). Record the command and the counts.
-- [ ] **Regression guard.** A fixed bug gets a test that fails before the fix and passes after.
+- [x] **Tests.** The [container test run](../diagnostics/mondriaan-2026-12-20/deployment.md#geometry-correction) passed the shared checks, village and dependency suites.
+- [x] **Regression guard.** The [pier test](../../tests/test_mondriaan_cuckoo_village.py) restores the old crossbar depth and checks that the export fails.
 - [ ] **Baseline failures.** Name any failure that already existed before the change, so nobody takes it for a new one.
 - [ ] **Generated files fresh.** Run the generator's `--check` or rebuild from a clean tree. Any drift is recorded and its cause is either explained or filed.
-- [ ] **Real target.** The change ran where it ships (device, browser, deployed host), not only in a simulation. Record the job or run IDs.
+- [x] **Real target.** Cast1 launched the corrected village in J‑8c3a767b08f9 and previewed it in J‑44449003bd76.
 - [ ] **Before and after evidence.** Anything visible has saved captures from both sides, with their paths.
 - [ ] **Shared state restored.** Anything changed for the test (settings, selections, a device's mode, test data) is put back and confirmed by reading it back.
 - [ ] **Docs.** Every document that describes the changed behaviour is updated in the same change: HOWTO, README, CLAUDE.md, script headers.
 - [ ] **TODO.** The item is moved to Done, or marked `[verify T<n>]`, and links this plan. Related items it settles are updated.
-- [ ] **Commits.** Only your own files are staged (`git diff --cached` checked). List the commits and push.
+- [x] **Commits.** Pushed [implementation](https://github.com/wbniv/WorldFoundry/commit/5c733a456) and [Cast1 results](https://github.com/wbniv/WorldFoundry/commit/d64ccc433).
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-Pier Boogie is clock 20 in the [Android roster](../../wflevels/clocks-menu.manifest). See the [deployment report and Cast1 baseline](../diagnostics/mondriaan-2026-12-20/deployment.md). Phone and TV controls, sustained performance, physical display readability and cultural review remain open.
+The remaining device checks include a full moving-camera flicker review, phone and TV controls, sustained performance and physical display readability.
 
 ## Risks and open questions
 
-- Working display name Pier Boogie and the Interrupted pier lighthouse were used for the standalone.
+- Compare the current painted surfaces with a [zero-texture scene](../diagnostics/mondriaan-2026-12-20/deployment.md#material-experiment) at a fixed camera and time.
 - The Dutch cultural reviewer is still to be arranged. Verify event terminology and shorebird design.
 - The 7 March roof treatment, oblique water, camera clearance, dial strokes at distance and sky texture seams remain visual test items.
 - Confirm source distribution terms before release. Add an original bird call only after audio review.

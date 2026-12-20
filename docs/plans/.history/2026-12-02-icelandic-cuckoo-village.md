@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/1205c4c8f) | TODO: close Advent building detail and Yule Lads' Cove; split off the OK-press bug |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/b99665ae0) | Load-time docs: point at the shared loading module; A2 inflate costs re-measured |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/fef9656df) | Yule Lads' Cove: the wider river is on cast1 and the Pixel |
 | [2026-12-17](https://github.com/wbniv/WorldFoundry/commit/3b5e799f2) | Yule Lads' Cove: the river swings wide of the church too |
@@ -40,6 +41,11 @@
 | [2026-12-09](https://github.com/wbniv/WorldFoundry/commit/53dfb2e89) | Add Yule Lads' Cove plan mockups and village HOWTO attachments |
 
 <!--history-meta v1
+1205c4c8f	author	Will Norris
+1205c4c8f	added	2
+1205c4c8f	deleted	0
+1205c4c8f	files	1
+1205c4c8f	body	Advent building detail is built, merged and accepted: the tablet step is dropped,\nthe second-press-of-OK anomaly becomes its own T4 item, and the TV look at Detail\nLOD and mip maps is listed under Not verified in the night-sky plan. Yule Lads'\nCove is closed at Will's request; the plan lists the sky crossfades on other GPUs,\nthe river look and the Acceptance boxes as not verified.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 b99665ae0	author	Will Norris
 b99665ae0	added	1
 b99665ae0	deleted	1

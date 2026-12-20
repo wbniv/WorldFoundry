@@ -2,6 +2,8 @@
 
 [Implementation plan](../../docs/plans/2026-12-19-mondriaan-cuckoo-village.md) · [Desktop gallery](../../docs/diagnostics/mondriaan-2026-12-20/index.html) · [Artwork](textures/PROVENANCE.md)
 
+Choose **Pier Boogie** in 3D Clocks, entry 20. The saved ID is `mondriaan_cuckoo_village`. The [deployment report](../../docs/diagnostics/mondriaan-2026-12-20/deployment.md) distinguishes the corrected build from the original performance baseline.
+
 Run the standalone from the repository root with a desktop engine built after MondriaanSettings was registered.
 
 ```sh
@@ -30,5 +32,7 @@ The [review layout](../../docs/plans/2026-12-19-mondriaan-cuckoo-village/layout.
 task linux-container -- python3 -m pytest -q tests/test_mondriaan_cuckoo_village.py
 scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 wflevels/mondriaan_cuckoo_village/capture.py /build/pier
 ```
+
+The generator runs [the shared coplanar face check](../../docs/howto/cuckoo-clock-village/smoke-and-translucency.md#6-coplanar-faces-and-stacked-layers) before exporting the opaque scenery. When it flags a joint, trim the faces to a shared edge or recess one part. Review the tower grid, pier rails and plaza sills from both sides on a moving camera. The static check covers one pose and cannot detect flicker between animation frames.
 
 Mailbox 690 offers inspection views. Use 0 for normal operation, 1 for front, 2 for overhead, 3 for west, and 4 or 5 for frontal numeral comparisons. These views leave the settings intact.

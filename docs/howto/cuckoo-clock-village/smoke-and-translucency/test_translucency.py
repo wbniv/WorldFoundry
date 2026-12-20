@@ -11,6 +11,7 @@ of the Dutch village and Lantern Bridge); and the engine facts the sub-HOWTO sta
 from __future__ import annotations
 
 import random
+import struct
 import re
 import sys
 from pathlib import Path
@@ -22,6 +23,8 @@ ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'wflevels' / 'clock_common'))
 sys.path.insert(0, str(ROOT / 'tests'))
+sys.path.insert(0, str(ROOT / 'scripts'))
+from audit_face_hand import chunks, find_models  # noqa: E402
 import translucency as TR  # noqa: E402
 import zfight as Z  # noqa: E402
 from clock_mesh import Mesh  # noqa: E402
@@ -111,19 +114,62 @@ def test_smoke_and_snow_motion_wrap_cleanly():
 
 
 # ---- the shipped villages, reproduced exactly ----------------------------------------------------------------------
+def cove_smoke_alignment():
+    """Measure the chimney end of the smoke in the shipped atlas and card UVs."""
+    data = (ROOT / 'wflevels/iceland_cuckoo_village-standalone.iff').read_bytes()
+    start = data.index(b'LVAS')
+    end = start + 8 + struct.unpack_from('<I', data, start + 4)[0]
+    perm, = [(a, b) for tag, _, a, b in chunks(data, start + 8, end) if tag == b'PERM']
+    assets = {struct.unpack_from('<I', data, a)[0]: data[a + 4:b]
+              for tag, _, a, b in chunks(data, *perm) if tag == b'ASS\0'}
+    atlas, table = assets[0x01ffffff], assets[0x05ffffff]
+    assert atlas[:3] == b'\0\0\2' and atlas[16] == 16 and table[:4] == b'rmuv'
+    stride, = struct.unpack_from('<H', atlas, 12)
+    texture = b'iceland-smoke.tga'
+    count, = struct.unpack_from('<I', table, 8)
+    entry, = [i for i in range(12, 12 + 48 * count, 48) if table.startswith(texture + b'\0', i)]
+    x, y, width, height = struct.unpack_from('<4H', table, entry + 34)
+    # Textile stores rows top first. Both bytes zero means transparent.
+    for row in reversed(range(height)):
+        offset = 18 + 2 * ((y + row) * stride + x)
+        if any(atlas[offset:offset + 2 * width]):
+            break
+    else:
+        pytest.fail('Smoke tile is entirely transparent')
+    edge_v = (row + 1) / height
+
+    cards = []
+    for _, model in find_models(data, start, end):
+        if texture not in model:
+            continue
+        vertices, = [model[a:b] for tag, _, a, b in chunks(model, 8, len(model)) if tag == b'VRTX']
+        # Each vertex holds 16.16 UV, colour and XYZ. Check both crossed quads.
+        endpoints = {(v / 65536, z / 65536) for v, z in struct.iter_unpack('<4xi12xi', vertices)}
+        (top_v, top), (bottom_v, bottom) = sorted(endpoints)
+        assert top_v < edge_v <= bottom_v and top > bottom
+        scale = (top - bottom) / (bottom_v - top_v)
+        assert abs(bottom + (bottom_v - edge_v) * scale) <= scale / height
+        cards.append(bottom)
+    return cards
+
+
 def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_uses_crossed_cards():
     L, S, M = level_modules.load('iceland_cuckoo_village', 'layout', 'scene', 'materials')
     models = S.build().models
     for name, (mesh, _, _) in models.items():
         if name.startswith(('House', 'Smoke')):
             assert Z.coplanar_overlaps(mesh) == [], name
+    bottoms = cove_smoke_alignment()
+    assert len(bottoms) == len(L.SMOKES) * len(L.WISPS)
+    assert len(set(bottoms)) == 1
     for i in L.SMOKES:
         mine = Mesh('s')
         TR.crossed_cards(mine, color='smoke')
-        # The transparent lower margin of the wisp sits below the cap.
-        mine.vertices = [(x, y, z - .37) for x, y, z in mine.vertices]
+        mine.vertices = [(x, y, z + bottoms[0]) for x, y, z in mine.vertices]
         for wisp, _ in L.WISPS:
-            _same(models[f'{wisp}{i + 1:02}'][0], mine)
+            mesh, origin, _ = models[f'{wisp}{i + 1:02}']
+            assert origin == L.chimney(i)
+            _same(mesh, mine, tol=1 / 65536)  # packed fixed-point precision
     m = S.Mesh('chimney')
     S.chimney(m, 0.0, 0.0, 2.0, 3.0)
     assert Z.coplanar_overlaps(m) == []

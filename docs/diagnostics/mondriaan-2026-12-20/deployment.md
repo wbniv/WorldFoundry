@@ -6,6 +6,14 @@ The Android package `org.worldfoundry.game.clocks` lists Pier Boogie last, at in
 
 ## Geometry correction
 
+The corrected standalone contains 154 actors and 19,702 model triangles before the shared sky. The 43 tests in the following container run passed for [the implementation](https://github.com/wbniv/WorldFoundry/commit/5c733a456).
+
+```sh
+scripts/in-linux-container.sh python3 -m pytest -q \
+    docs/howto/cuckoo-clock-village/smoke-and-translucency/test_translucency.py \
+    tests/test_mondriaan_cuckoo_village.py tests/test_clock_dependencies.py
+```
+
 [Front, overhead, west and rear views](geometry-review.jpg) were captured from the corrected bundle. The lintel now stops at the tower uprights, and the gold panel ends at the lintel. The rear crossbar is cut at both vertical rails. The lantern, stage panels and hatch shelf fit their neighbours. All 20 pier crossbars are recessed on both sides, and 50 doors now start above their sills. The plaza paving passed without edits.
 
 The shared export check compares convex faces in world space across the tower, dial, hatches, coast, pier lights, glints and all workshop models. Restoring the flush pier joints in the regression test causes the build to fail. Rebuilding the corrected standalone with the check enabled produced identical bytes. It rejects overlapping faces that point in the same direction. It allows opposite faces at internal joints. The animated figures, bird, hands and alternate numeral rings are outside this static pose check.
@@ -26,7 +34,7 @@ The release used the Gradle clocks asset override with a frozen copy of the stan
 - SHA-256 `6479b437e8766fc0d2c6063da75ce7e0a98bb2ba8fa33e390a951d2dc6432c1f`
 - Coordinator install batch `B-c773354631b0`
 
-## Verification
+### Initial verification
 
 A desktop launch of the frozen bundle at index 19 passed the daytime camera check. The dial showed marks with no numerals. The registry and village test run passed 112 tests, and the dependency and rotation run passed 28 tests with some overlap.
 
