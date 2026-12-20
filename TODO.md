@@ -2,6 +2,12 @@
 
 ## Open
 
+- [ ] **Explore smoother circles and curves with fewer polygons.** Keep the [baseline Utah teapot ladder](docs/plans/2026-10-31-baseline-utah-teapots.md) as the reference. Add one row per shader with the same eight input face counts aligned by column.
+  - [ ] **Surface shading.** Compare Gouraud and Phong shading. With geometry fixed, test analytic normals from the teapot’s 32 Bézier patches and normal mapping.
+  - [ ] **Silhouettes.** Compare [curved PN triangles](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Vlachos01.pdf) and adaptive Bézier tessellation on the body, handle and spout. Record both input and rendered triangle counts. Test ray marching a signed distance field (SDF) as a separate reference.
+  - [ ] **Ceramic glaze.** Compare Blinn–Phong and GGX highlights with the same geometry, normals and lighting.
+  - [ ] **Performance.** Use live switches to measure each row independently with the camera and lighting fixed. Record FPS over equal windows and the lowest rendered triangle count that looks smooth for each mesh technique.
+
 - [T4] **Pier Boogie · Mondriaan cuckoo village.** [Clock 20](docs/plans/2026-12-19-mondriaan-cuckoo-village.md) is in 3D Clocks. [Deployment and captures](docs/diagnostics/mondriaan-2026-12-20/deployment.md).
   - [x] Moving-camera review of the tower, piers and plaza, device verification and final visual review. Will tested and closed all three.
   - [x] [Verify solid materials and live hemisphere fill on desktop](docs/diagnostics/mondriaan-2026-12-20/fill/README.md) as the second consumer of the shared renderer.
