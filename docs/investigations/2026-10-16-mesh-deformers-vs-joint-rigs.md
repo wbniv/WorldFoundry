@@ -1,10 +1,12 @@
-# Mesh deformers or joint rigs?
+# Mesh deformers and joint rigs
 
-16 October 2026 · **Investigation, for a decision by Will.** This compares the implemented generic mesh deformer (the [seahorse plan](../plans/2026-10-16-saltwater-seahorses.md), Phase 1) with **joint rigs**: a skeleton of joints, per-vertex skin weights and joint animation clips. No code changes. Numbers marked *est.* are estimates; the rest cite the source or a measurement.
+**Decision · 21 December 2026.** World Foundry supports morph targets, weighted joint rigs and procedural deformation in one animation subsystem. Authors can use the stages individually or combine them on one mesh. The [implementation and channel reference](../plans/2026-12-21-unified-animation.md) includes a [swimming ray](../plans/2026-12-21-unified-animation/ray.mp4) that uses all three. The first milestone runs on the CPU. Existing species and curve deformers keep their own evaluators.
 
-## The question
+## October 2026 investigation
 
-Until now World Foundry has animated meshes in two ways: five per-species C++ deformers (fish, fin, swim, jelly, lion), and rigid actors posed one by one from Forth. It has no skeleton, no skinning and no parenting ([clownfish plan, M5–M7](../plans/2026-09-30-clownfish-idle-animation.md)). Phase 1 of the seahorse plan added:
+The comparison below records the October design, estimates and subsequent measurements. The [seahorse plan](../plans/2026-10-16-saltwater-seahorses.md) describes the original curve work. The final section records how the decision changed.
+
+Before the seahorse work, World Foundry used five species-specific C++ deformers (fish, fin, swim, jelly and lion) and rigid actors posed individually from Forth. It then lacked general skeletons, skinning and parenting ([clownfish plan, M5–M7](../plans/2026-09-30-clownfish-idle-animation.md)). Phase 1 of the seahorse plan added:
 
 - **one generic deformer slot** per actor (`MeshDeformer`), with the five existing kinds moved behind it and golden-tested;
 - **`DFRM` v1**, a data-driven deformer with two operators. The *rooted curve* drives the 35-joint tail; *weighted transforms* drive head and eyes. Both play pre-animated clips, and the curve adds runtime contact (gripping a post).
@@ -16,9 +18,7 @@ A **joint rig** is the standard alternative in game engines:
 - blending and inverse kinematics (IK);
 - **sockets** where other objects attach to a joint.
 
-Which should World Foundry's animated meshes use, now and later?
-
-## Short answer
+## October findings
 
 1. **They are not opposites.** `DFRM`'s rooted curve *is* a joint chain in which every vertex follows exactly one joint. A weighted transform is a one-joint skin group. A joint rig is the general case: branching trees, blended influences at bends, and sockets.
 2. **Keep the implemented Phase 1 design.** The seahorse needs a chain, clips and contact, and `DFRM` gives all three with the smallest engine change. One cheap design choice keeps the door open: make the evaluator's per-joint **frames** an explicit intermediate result, separate from vertex placement. A later skinning deformer can then reuse the pose stage instead of rebuilding it.
@@ -210,16 +210,11 @@ A joint rig on the CPU would need the same per-face normal update. On the GPU it
 
 The generic-deformation proposal says not to build "a full skeletal/morph system before demonstrating the need" ([proposal `:65`](../plans/2026-10-05-sea-anemone-realism/generic-deformation-proposal.md)). This document is that test. The need is **not** demonstrated for the aquarium animals; it **is** for the anemone and for any future character.
 
-## Recommendation
+## December decision and follow-up
 
-1. **Phase 1: no change of direction.** Ask the in-flight agent to keep the evaluator's per-joint frames as an explicit array between "pose" and "place vertices". That costs nothing now and lets a skinning deformer reuse the pose stage later.
-2. **Before Deformer phase 2, run a time-boxed joint-rig spike** on a throwaway worktree, T4. It would:
-    - add a CPU skinning deformer kind using Jolt's skeleton on the clownfish body, from a Blender armature with a procedural sine generator;
-    - add a GL-only GPU skinning path for the same mesh;
-    - measure both on Chromecast 1 against today's `fish-deform`.
-
-   D6's representation, `DFRM` waves or joint chains, follows from that table.
-3. **Make joint rigs a first-class feature when the first consumer needs a tree, soft skin, sockets or glTF import.** The sea anemone's revival is the likeliest trigger. At that point the E0 slot, the clip format and the curve's contact maths all carry over.
+1. **Give one actor control of the final geometry.** An optional `POSE` chunk selects the mesh's joint and wave stages and declares any `MRPH` input. A single submission starts from the bind pose, morphs the surface, skins it, adds model-space motion and updates normals once. See the [working reference](../plans/2026-12-21-unified-animation.md).
+2. **Keep specialized motion where it earns its place.** The seahorse's contact-aware curves and existing clips remain available through `DFRM`. The ray establishes the branching and soft-skin case. Reuse the same architecture for later procedural operators as consumers require them.
+3. **Test migrations separately.** Compare the established species motion with the corresponding wave and joint stages on identical geometry. The separate [GPU experiment](../plans/2026-10-16-gpu-skinning-chromecast-experiment.md) remains an independent deployment decision. General clip blending, sockets, retargeting and author-facing inspection are still open.
 
 ## Sources in this repository
 

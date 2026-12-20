@@ -15,6 +15,7 @@
 #include <renderassets/lionfish_deform.h>
 #include <renderassets/dfrm_deform.h>
 #include <renderassets/morph_deform.h>
+#include <renderassets/pose_deform.h>
 #include <renderassets/face_normal.h>
 
 #include <algorithm>
@@ -365,6 +366,47 @@ private:
     bool _posed = false;
 };
 
+// Stage results stay private until the full pose has succeeded. All geometry
+// changes share one normal pass, and only changed colours need a primitive refresh.
+class CompositeDeformer final : public MeshDeformer {
+public:
+    DeformKind Kind() const override { return DeformKind::Pose; }
+    int MaxChannels() const override { return wf_render::PoseMaxChannels; }
+    DeformStatus Check(const float*, int n) const override {
+        return n > 0 ? DeformStatus::Ok : DeformStatus::BadInput;
+    }
+    DeformStatus Bind(const DeformTarget& t, const float*, int) override {
+        const auto* data = t.object.GetPose();
+        return data && _evaluator.Bind(*data, t.object.GetMorph())
+            ? DeformStatus::Ok : DeformStatus::NoMetadata;
+    }
+    DeformStatus Pose(const DeformTarget& t, const float* c, int n) override {
+        if (_lastCount == n && std::equal(c, c + n, _last)) return DeformStatus::Ok;
+        if (!_evaluator.Evaluate(c, n) || int(_evaluator.Positions().size()) != t.count)
+            return DeformStatus::BadInput;
+        const auto& rgb = _evaluator.Colours();
+        bool refresh = false;
+        for (int i = 0; i < t.count; ++i) {
+            const auto& p = _evaluator.Positions()[i];
+            auto& v = t.vertices[i];
+            v.position = Vector3(Scalar(p[0]), Scalar(p[1]), Scalar(p[2]));
+            if (!rgb.empty()) {
+                const Color color(rgb[3*i], rgb[3*i+1], rgb[3*i+2]);
+                if (!(v.color == color)) { v.color = color; refresh = true; }
+            }
+        }
+        RecomputeFaceNormals(t);
+        if (refresh) t.object.RefreshPrimitives();
+        std::copy(c, c + n, _last);
+        _lastCount = n;
+        return DeformStatus::Ok;
+    }
+private:
+    wf_render::PoseEvaluator _evaluator;
+    float _last[wf_render::PoseMaxChannels];
+    int _lastCount = -1;
+};
+
 } // namespace
 
 std::unique_ptr<MeshDeformer> MakeDeformer(DeformKind kind)
@@ -376,6 +418,7 @@ std::unique_ptr<MeshDeformer> MakeDeformer(DeformKind kind)
         case DeformKind::Jelly: return std::unique_ptr<MeshDeformer>(new JellyDeformer);
         case DeformKind::Lion:  return std::unique_ptr<MeshDeformer>(new LionDeformer);
         case DeformKind::Dfrm:  return std::unique_ptr<MeshDeformer>(new DfrmDeformer);
+        case DeformKind::Pose:  return std::unique_ptr<MeshDeformer>(new CompositeDeformer);
         case DeformKind::Morph: return std::unique_ptr<MeshDeformer>(new MorphDeformer);
         default:                return nullptr;
     }

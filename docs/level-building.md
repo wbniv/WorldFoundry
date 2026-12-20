@@ -2087,6 +2087,12 @@ The `Actor::reset()` / `_InitTools()` pattern:
 - `_InitTools()` calls `ConstructTemplateObject()` for each tool slot, then `AddObject()`
 - Tools are added as temp objects (index >= `_levelData->objectCount`)
 
+## Combining shapes, joints and waves
+
+Set `wf_pose` on a mesh object to export an Armature modifier, point-domain `wf_wave_offset` vectors, or both. Add `morph_*` shape keys for an optional first stage. Submit the complete pose through `deform-block` kind 8. The engine starts at rest, applies shape changes, blends joint rotations and finally adds a travelling wave. Author bounds for the complete motion.
+
+See [the channel table and working ray](plans/2026-12-21-unified-animation.md) for bone order, neutral values, the wave delay attribute and test commands. A shape-only mesh still uses kind 7.
+
 ## Morph targets and the surface cap (the lava lamp)
 
 The lava lamp ([plan](plans/2026-11-26-lava-lamp.md)) replaced Codex's lava-lamp digits level and brought two tools any level can use:

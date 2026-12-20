@@ -54,6 +54,7 @@
 #include <renderassets/lionfish_deform.h>
 #include <renderassets/dfrm_deform.h>
 #include <renderassets/morph_deform.h>
+namespace wf_render { struct PoseData; }
 // deal only in tri's
 
 struct StaticMeshBake;		// gfx/glpipeline/static_mesh.cc (E3 phase 1)
@@ -84,6 +85,8 @@ public:
     const std::vector<wf_render::LionRig>& GetLionRig() const { return _lionRig; }
 	// Optional DFRM v1 rig (renderassets/dfrm_deform.h); NULL when absent or invalid.
 	const wf_render::DfrmData* GetDfrm() const { return _dfrm.get(); }
+	// Composite POSE stages and immutable bind geometry.
+	const wf_render::PoseData* GetPose() const { return _pose.get(); }
 	// Optional MRPH morph targets (renderassets/morph_deform.h); NULL when absent or invalid.
 	const wf_render::MorphData* GetMorph() const { return _morph.get(); }
 	// Rebuild the primitives from the current vertex colours (a deformer that
@@ -122,6 +125,7 @@ private:
     std::vector<wf_render::LionRig> _lionRig;
 	std::shared_ptr<const wf_render::DfrmData> _dfrm;
 	std::shared_ptr<const wf_render::MorphData> _morph;
+	std::shared_ptr<const wf_render::PoseData> _pose;
 	Primitive*	_primList[ORDER_TABLES];				// array of primitives, same # as face list
 	Material*	_materialList;	// non-const so SetMaterialColor() can mutate; for runtime per-face color override (qbert cube consolidation, 2026-05-10).
 	int			_materialCount;	// kept so SetMaterialColor() can range-check; populated by the on-disk constructor.

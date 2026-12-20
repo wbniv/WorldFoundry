@@ -37,6 +37,7 @@
 
 #include "rendacto.hp"
 #include <renderassets/box_color.h>
+#include <renderassets/pose_deform.h>
                                      
 //============================================================================
 
@@ -578,6 +579,14 @@ DeformStatus RenderActor3D::Deform(DeformKind kind, const float* channels, int n
     if (n < 0 || (n > 0 && !channels)) return DeformStatus::BadInput;
     for (int i = 0; i < n; ++i) if (!std::isfinite(channels[i])) return DeformStatus::NotFinite;
     if (_deformer && _deformer->Kind() != kind) return DeformStatus::OtherKindBound;
+    // A composite owns all writes, including its optional MRPH. Validate before
+    // taking writable vertices, which would permanently disable static baking.
+    if (const auto* pose = _object.GetPose()) {
+        if (kind != DeformKind::Pose) return DeformStatus::OtherKindBound;
+        if (!pose->Accepts(channels, n)) return DeformStatus::BadInput;
+    } else if (kind == DeformKind::Pose) {
+        return DeformStatus::NoMetadata;
+    }
     std::unique_ptr<MeshDeformer> fresh;
     MeshDeformer* deformer = _deformer.get();
     if (!deformer) {

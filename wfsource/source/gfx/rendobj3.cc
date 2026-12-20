@@ -34,6 +34,7 @@
 #include "callbacks.hp"
 #include <gfx/pixelmap.hp>
 #include <gfx/shader_slots.h>
+#include <renderassets/pose_deform.h>
 
 
 	#include <gfx/glpipeline/rendobj3.cc>
@@ -70,6 +71,7 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
     _lionRig=obj3d._lionRig;
 	_dfrm=obj3d._dfrm;
 	_morph=obj3d._morph;
+	_pose=obj3d._pose;
 	_materialList = obj3d._materialList;
 	_materialCount = obj3d._materialCount;
 
@@ -89,17 +91,16 @@ RenderObject3D::RenderObject3D( Memory& memory, const RenderObject3D& obj3d )
     }
 	_faceCount = obj3d._faceCount;
 	_faceList = obj3d._faceList;
-	if(_dfrm || _morph) {
-		// DFRM and MRPH write positions (MRPH also colours) and face normals: each copy needs its own.
+	if(_dfrm || _morph || _pose) {
+		// Composed poses, DFRM and MRPH need private positions, colours and face normals.
 		_vertexList=new(memory) Vertex3D[_vertexCount];
 		for(int i=0;i<_vertexCount;i++) _vertexList[i]=obj3d._vertexList[i];
 		_faceList=new(memory) TriFace[_faceCount+1];
 		for(int i=0;i<=_faceCount;i++) _faceList[i]=obj3d._faceList[i];
 	}
 
-#if defined(USE_ORDER_TABLES)
+	// ApplyMaterials writes each page on every backend, just as in Construct.
 	_InitPrimList( memory );
-#endif
 	ApplyMaterials(_materialList);
 	Validate();				// make sure we built a good one
 }
@@ -174,6 +175,9 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
 	Material* materials = NULL;
 	int materialCount = 0;
     std::vector<unsigned char> shaderBytes;
+    std::vector<uint8_t> poseBytes;
+    bool hasPose = false, badPose = false;
+    const char* morphError = nullptr;
     bool hasShaderSlots = false, badShaderSlots = false;
 	TriFace* faceList = NULL;
 	int faceCount = 0;
@@ -244,6 +248,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
 			}
             case IFFTAG('L','R','I','G'):
             {
+                badPose = true; // exclusive with POSE, even when this rig is malformed
                 // v1: version/count followed by region, weight and pivot XYZ (16.16).
                 // Invalid optional metadata is discarded, never partially applied.
                 uint32 version=0,count=0;
@@ -262,6 +267,7 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
             }
             case IFFTAG('D','F','R','M'):
             {
+                badPose = true; // exclusive with POSE, even when this rig is malformed
                 // DFRM v1 (renderassets/dfrm_deform.h). Same rule as LRIG: invalid
                 // optional metadata is discarded, never partially applied.
                 std::vector<uint8> bytes(chunkIter->BytesLeft());
@@ -284,7 +290,18 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 if(!_morph && wf_render::ParseMorph(bytes.data(),bytes.size(),vertexCount,*data,reason)) _morph=data;
                 else {
                     std::fprintf(stderr,"MRPH: chunk dropped (%s)\n",reason);
-                    AssertMsg(0,"MRPH chunk is invalid: " << reason);
+                    morphError = reason; // a composite will discard all its stages together
+                }
+                break;
+            }
+            case IFFTAG('P','O','S','E'):
+            {
+                // Wait for VRTX and optional MRPH before validating stage dependencies.
+                if (hasPose || chunkIter->BytesLeft() > wf_render::PoseMaxBytes) badPose = true;
+                hasPose = true;
+                if (!badPose) {
+                    poseBytes.resize(chunkIter->BytesLeft());
+                    if (!poseBytes.empty()) chunkIter->ReadBytes(poseBytes.data(), int(poseBytes.size()));
                 }
                 break;
             }
@@ -393,6 +410,34 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
 //		ciffread << "meshIter bytes left = " << meshIter.BytesLeft() << std::endl;
 	}
 	assert( meshIter.BytesLeft() == 0 );
+    if (hasPose) {
+        auto pose = std::make_shared<wf_render::PoseData>();
+        const char* reason = "duplicate, oversized or conflicting rig";
+        if (badPose || morphError ||
+            !wf_render::ParsePose(poseBytes.data(), poseBytes.size(), vertexCount, bool(_morph), *pose, reason)) {
+            std::fprintf(stderr, "POSE model %d dropped (%s)\n", userData, reason);
+            _morph.reset();  // never bind only part of a composite
+            _dfrm.reset();
+            _lionRig.clear();
+        } else {
+            pose->rest.resize(3 * vertexCount);
+            if (_morph) pose->colours.resize(3 * vertexCount);
+            for (int i = 0; i < vertexCount; ++i) {
+                const auto& v = vertexList[i];
+                pose->rest[3*i]   = v.position.X().AsFloat();
+                pose->rest[3*i+1] = v.position.Y().AsFloat();
+                pose->rest[3*i+2] = v.position.Z().AsFloat();
+                if (_morph) {
+                    pose->colours[3*i]   = uint8_t(v.color.Red());
+                    pose->colours[3*i+1] = uint8_t(v.color.Green());
+                    pose->colours[3*i+2] = uint8_t(v.color.Blue());
+                }
+            }
+            _pose = pose;
+        }
+    } else if (morphError) {
+        AssertMsg(0, "MRPH chunk is invalid: " << morphError);
+    }
     if (hasShaderSlots) {
         std::vector<wfshader::Slot> slots;
         unsigned tag = 0;
@@ -477,7 +522,7 @@ RenderObject3D::UpdateMaterialTextureRGBA8(int idx, int x, int y, int width, int
 // Level-owned runtime buffers; publication happens between scene renders.
 bool RenderObject3D::SetRuntimeGeometry(int vertices, Vertex3D* vertexList, int faces, TriFace* faceList, bool textured)
 {
- if(vertices<1||vertices>=32000||faces<1||faces>=32000||!vertexList||!faceList)return false;
+ if(_pose || vertices<1||vertices>=32000||faces<1||faces>=32000||!vertexList||!faceList)return false;
  for(int i=0;i<faces;i++)if(faceList[i].v1Index<0||faceList[i].v2Index<0||faceList[i].v3Index<0||faceList[i].v1Index>=vertices||faceList[i].v2Index>=vertices||faceList[i].v3Index>=vertices||faceList[i].materialIndex!=0)return false;
  _staticState=STATIC_RUNTIME_GEOMETRY;	// its vertices are rewritten in place each frame
  _runtimePrimitives.resize(size_t(faces)*ORDER_TABLES);

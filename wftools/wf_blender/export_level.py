@@ -701,7 +701,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
     Write a Blender mesh object as a World Foundry MODL binary .iff.
 
     Triangulates on the fly (does not modify the object).
-    Applies Blender Z-up → WF Y-up coordinate transform.
+    Positions and bind transforms use mesh-local Z-up coordinates.
     Return the complete bytes before assigning output names.
     """
     import bmesh as _bmesh
@@ -723,6 +723,14 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
             if not 0<=region<10 or not 0<=weight<=1 or not all(math.isfinite(v) for v in pivot):
                 raise ValueError('Invalid lionfish rig point metadata')
             rig.append((region,round(weight*65536),*(round(v*65536) for v in pivot)))
+
+    pose = None
+    if blobj.get('wf_pose', False):
+        try:
+            from . import pose_chunk
+        except ImportError:
+            import pose_chunk
+        pose = pose_chunk.collect(blobj)
 
     # DFRM: per-vertex binding is part of the vertex identity,
     # like LRIG; offsets are computed from the final positions after the merge.
@@ -798,7 +806,8 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
                 split_map[key] = len(split_verts)
                 split_verts.append((bm.verts[orig_vi].co.copy(), u, v, packed_color))
                 split_rig.append((rig[orig_vi] if rig is not None else ()) +
-                                 (dfrm_meta[orig_vi] if dfrm_meta is not None else ()))
+                                 (dfrm_meta[orig_vi] if dfrm_meta is not None else ()) +
+                                 (pose[2][orig_vi] if pose is not None else ()))
                 split_morph.append(morph_meta)
             tri.append(split_map[key])
         face_triples.append((tri[0], tri[1], tri[2], face.material_index))
@@ -931,6 +940,9 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
         positions=[[tuple(v/65536 for v in mm[6*t:6*t+3]) for mm in split_morph] for t in range(n)]
         shades=[[tuple(v/_mrph_module().SHADE_ONE for v in mm[6*t+3:6*t+6]) for mm in split_morph] for t in range(n)]
         mrph_chunk_bytes=_write_iff_chunk('MRPH',_mrph_module().encode(morph['names'],positions,shades,len(split_verts)))
+    pose_bytes = b''
+    if pose is not None:
+        pose_bytes = _write_iff_chunk('POSE', pose_chunk.encode(pose[0], pose[1], split_rig, morph is not None))
     mshd = b''
     if any(mat is not None and mat.get('wf_shader', 'STND') != 'STND' for mat in mats):
         mshd = _shader_module().encode(shader_slots, _write_iff_chunk, filepath)
@@ -938,7 +950,7 @@ def _encode_mesh_iff(blobj, filepath: str) -> bytes:
     inner = (
         _write_iff_chunk('VRTX', bytes(vrtx)) + lrig +
         _write_iff_chunk('MATL', matl) + opac + mshd +
-        _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes
+        _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes + pose_bytes
     )
     return _write_iff_chunk('MODL', inner)
 

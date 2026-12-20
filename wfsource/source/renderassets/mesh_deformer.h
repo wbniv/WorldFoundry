@@ -17,8 +17,9 @@
 // Values are what scripts see (deform/deform-block return them, and DFRM
 // writes them to block + 39): 0 ok, 1 no metadata, 2 another kind bound,
 // 3 posed but a joint clamped, 4 non-finite input, 5 bad input.
+// Pose (8) composes stages inside the one slot.
 // Morph (7): MRPH targets and prelit vertex colours, docs/plans/2026-11-26-lava-lamp.md E1.
-enum class DeformKind : uint8_t { Fish = 1, Fin, Swim, Jelly, Lion, Dfrm, Morph };
+enum class DeformKind : uint8_t { Fish = 1, Fin, Swim, Jelly, Lion, Dfrm, Morph, Pose };
 enum class DeformStatus : uint8_t { Ok = 0, NoMetadata = 1, OtherKindBound = 2, Clamped = 3, NotFinite = 4, BadInput = 5 };
 
 struct DeformTarget {                   // everything a deformer may touch
