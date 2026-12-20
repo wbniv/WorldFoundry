@@ -1,0 +1,2 @@
+garden.tga
+haze.tga

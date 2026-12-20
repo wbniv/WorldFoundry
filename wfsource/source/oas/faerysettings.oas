@@ -1,0 +1,21 @@
+TYPEHEADER(Faery Settings,FaerySettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Faery Garden,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Fly across the pond or stay by the tree")
+    TYPEENTRYINT32(Houses,,0,8,7,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Garden cottages")
+    TYPEENTRYINT32(Hour flowers,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Count the hours in flowers")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light cottage windows after dusk")
+    TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
+    PROPERTY_SHEET_FOOTER
+    PROPERTY_SHEET_HEADER(Movement,1)
+    TYPEENTRYINT32(Residents,,0,6,6,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Number of faeries in the garden")
+    TYPEENTRYINT32(Flight,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Travel between stations and beat wings")
+    TYPEENTRYINT32(Daily activities,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Carry tools and perform errands")
+    TYPEENTRYINT32(Fireflies,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Moving evening fireflies")
+    TYPEENTRYINT32(Water,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Ripples and falling water")
+    TYPEENTRYINT32(Foliage,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Swaying bellflowers")
+    PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

@@ -1,0 +1,15 @@
+#ifndef _FaerySettings_HP
+#define _FaerySettings_HP
+#include "actor.hp"
+class FaerySettings : public Actor {
+public:
+    FaerySettings(const SObjectStartupData* startupData);
+    virtual ~FaerySettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadFaerySettings(const SObjectStartupData* startupData);
+#endif

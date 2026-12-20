@@ -93,6 +93,7 @@
         ShackletonSettings_KIND,
         WindOrchardSettings_KIND,
         BruegelSettings_KIND,
+        FaerySettings_KIND,
 
 
 

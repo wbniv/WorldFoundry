@@ -26,6 +26,7 @@ def test_all_clock_about_art_sources_are_build_dependencies():
     for clock, artwork in {
         "midnight_painters": "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png",
         "bruegel_winter": "docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.jpg",
+        "faery_garden": "docs/plans/2026-12-21-faery-garden/loading.png",
         "train_loops": "docs/plans/2026-11-23-train-loops/concept-mockup.png",
         "monastery_village": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png",
         "iceland_cuckoo_village": "docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png",

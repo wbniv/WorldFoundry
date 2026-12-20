@@ -70,6 +70,7 @@ val clocksLoadingArt = listOf(
     "docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png" to "loading/iceland_cuckoo_village.png",
     "docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png" to "loading/shackleton_shift_cuckoo_village.png",
     "docs/plans/2026-12-20-bruegel-winter-village/loading.png" to "loading/bruegel_winter.png",
+    "docs/plans/2026-12-21-faery-garden/loading.png" to "loading/faery_garden.png",
     "docs/plans/2026-12-19-mondriaan-cuckoo-village/loading-1280x720.png" to "loading/mondriaan_cuckoo_village.png",
     "docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png" to "loading/midnight_painters.png",
 )

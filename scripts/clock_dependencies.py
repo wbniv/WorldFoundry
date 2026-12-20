@@ -23,6 +23,7 @@ ENTRYPOINTS = {
     "iceland_cuckoo_village": ("generate.py", "about.py"),
     "shackleton_shift_cuckoo_village": ("generate.py", "about.py", "materials.py"),
     "bruegel_winter": ("generate.py", "about.py", "materials.py"),
+    "faery_garden": ("generate.py", "about.py", "materials.py"),
     "midnight_painters": ("generate.py", "about.py"),
     "mondriaan_cuckoo_village": ("generate.py", "about.py"),
     "train_loops": ("generate.py", "about.py"),
@@ -67,6 +68,7 @@ CROSS_LEVEL["bruegel_winter"] = {
     "zfight": "docs/howto/cuckoo-clock-village/smoke-and-translucency/zfight.py",
     "about_art": "scripts/about_art.py",
     "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"}
+CROSS_LEVEL["faery_garden"] = CROSS_LEVEL["bruegel_winter"]
 CROSS_LEVEL["mondriaan_cuckoo_village"] = {
     "about_art": "scripts/about_art.py",
     "zfight": "docs/howto/cuckoo-clock-village/smoke-and-translucency/zfight.py",

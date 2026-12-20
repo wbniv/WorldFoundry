@@ -52,6 +52,7 @@ INPUTS=(wftools wfsource/source scripts docker wflevels/snowgoons-blender wfleve
         docs/plans/2026-12-19-midnight-painters/layout_data.py docs/investigations/cuckoo-village-concepts/van-gogh-auvers.png
         docs/plans/2026-12-19-mondriaan-cuckoo-village/beat.png docs/plans/2026-12-19-mondriaan-cuckoo-village/layout.json
         docs/plans/2026-12-20-shackleton-shift-cuckoo-village/shift.png docs/plans/2026-12-20-shackleton-shift-cuckoo-village/layout.json
+        docs/plans/2026-12-21-faery-garden/loading.png
         docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.jpg docs/plans/2026-12-20-bruegel-winter-village/bruegel-1565-rmfab-8724.json
         wflevels/clock_common wflevels/minute_machine wflevels/tide_harbour
         wflevels/cuckoo_village wflevels/cuckoo_village_layout wflevels/cuckoo_village_assets wflevels/monastery_village
@@ -117,7 +118,7 @@ regenerate_in_container() {
                 --input wftools/wf_oad/tests/fixtures
                 --input docker/Dockerfile.blender)
             case "$id" in
-                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter)
+                minute_machine|tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|cuckoo_village|moon_lantern|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|dutch_cuckoo_village|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|iceland_cuckoo_village|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden)
                     local discovered dependency
                     discovered="$(python3 scripts/clock_dependencies.py "$id")" || return
                     while IFS= read -r dependency; do [[ -z "$dependency" ]] || inputs+=(--input "$dependency"); done <<< "$discovered" ;;
@@ -147,7 +148,7 @@ regenerate_in_container() {
                 dutch_cuckoo_village) ;;
                 moon_lantern) inputs+=(--input wflevels/triple_axis_tourbillon/brass-source.png) ;;
                 iceland_cuckoo_village) inputs+=(--input wflevels/monastery_village/textures/src/chimney-smoke.png) ;;
-                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter) ;;
+                tide_harbour|train_loops|bamboo_tipper_pond|triple_axis_tourbillon|metronome_forest|lighthouse|anamorphic_shards|hour_tree|corolla_gauge|mirror_haze|globe_sun_ring|lava_lamp|monastery_village|lantern_bridge|mondriaan_cuckoo_village|midnight_painters|shackleton_shift_cuckoo_village|bruegel_winter|faery_garden) ;;
                 *) log "no audited dependency mapping for clock: $id"; return 1 ;;
             esac
             local excludes=(--exclude __pycache__ --exclude '*.pyc' --exclude '*.md' --exclude '*.log' --exclude '*.log.htm')
@@ -164,7 +165,7 @@ regenerate_in_container() {
                 generated_outputs+=(--output "$actor_map")
                 has_capabilities=1
             fi
-            if [[ "$id" == corolla_gauge || "$id" == monastery_village || "$id" == iceland_cuckoo_village || "$id" == mondriaan_cuckoo_village || "$id" == midnight_painters || "$id" == shackleton_shift_cuckoo_village || "$id" == bruegel_winter ]]; then
+            if [[ "$id" == corolla_gauge || "$id" == monastery_village || "$id" == iceland_cuckoo_village || "$id" == mondriaan_cuckoo_village || "$id" == midnight_painters || "$id" == shackleton_shift_cuckoo_village || "$id" == bruegel_winter || "$id" == faery_garden ]]; then
                 export WF_BUILD_PILLOW_VERSION
                 WF_BUILD_PILLOW_VERSION="$(python3 -c 'import PIL; print(PIL.__version__)')"
                 tool_environment+=(--env WF_BUILD_PILLOW_VERSION)

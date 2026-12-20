@@ -16,7 +16,7 @@ import java.util.Random;
  *
  * <p>Format, one entry per line: {@code # comment}, blank, {@code title <text>},
  * {@code prompt <text>}, {@code level <id>-standalone.iff | <menu name> [| <dream label>]}. Text is
- * printable ASCII, 1 to 60 characters (cdpack's rule). A level's id is its file name without
+ * supported UI glyphs, 1 to 60 UTF-8 bytes (cdpack's rule). A level's id is its file name without
  * {@code -standalone.iff}; its label is the Dream label, or the menu name when there is none. The
  * order is the bundle's level order, so {@link #indexOf} is the level's index in the bundle.
  *
@@ -132,15 +132,21 @@ final class LevelCatalog {
     }
 
     private static String checkText(String where, String what, String s) {
-        if (s.isEmpty() || s.length() > MAX_TEXT) {
+        int bytes = s.getBytes(StandardCharsets.UTF_8).length;
+        if (bytes == 0 || bytes > MAX_TEXT) {
             throw new IllegalArgumentException(where + ": " + what + " must be 1 to " + MAX_TEXT
-                    + " characters, got " + s.length() + ": \"" + s + "\"");
+                    + " UTF-8 bytes, got " + bytes + ": \"" + s + "\"");
         }
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
-            if (c < ' ' || c > '~') {
-                throw new IllegalArgumentException(where + ": " + what + " has a character that is not printable ASCII: \"" + s + "\"");
+            // Match cdpack and scripts/bake-ui-font.py.
+            if ((c >= 32 && c <= 126) ||
+                    (c >= 0xa0 && c <= 0xff && c != 0xad && c != 0xb5) ||
+                    c == 0x2013 || c == 0x2014 || c == 0x2018 || c == 0x2019 ||
+                    c == 0x201c || c == 0x201d || c == 0x2022 || c == 0x2026 || c == 0x2212) {
+                continue;
             }
+            throw new IllegalArgumentException(where + ": " + what + " has an unsupported UI glyph: \"" + s + "\"");
         }
         return s;
     }

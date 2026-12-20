@@ -154,6 +154,8 @@
 #include "windorchardsettings.hp"
         	
 #include "bruegelsettings.hp"
+        	
+#include "faerysettings.hp"
 
 
 
