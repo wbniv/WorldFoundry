@@ -1,6 +1,6 @@
 # Material shaders in World Foundry
 
-**20 December 2026 · Linux desktop GL milestone verified**
+**20 December 2026 · Desktop GL, Android GLES, WebGL 2 and Metal playback verified**
 
 An artist should be able to put thick, glossy paint on a haystack, a thinner coat on the café, and an ordinary luminous dial on the tower. All three should share one camera, one sky and the same moving sun. Changing the haystack's roughness should leave the other two surfaces alone.
 
@@ -10,7 +10,13 @@ An artist should be able to put thick, glossy paint on a haystack, a thinner coa
 
 **PASS · Linux desktop GL, 20 December 2026.** The [reproduction steps](../howto/shaders.md#verify-material-shaders-on-desktop-gl) exercise Blender export and import, Textile packing, model loading and live GL rendering. The six panel interiors matched exactly between static and streamed draws. Reloading `IMPA` changed only the four active slots. Invalid GLSL, missing uniforms, incorrect uniform types and an unknown FOURCC left the working shader intact. Reset reproduced the original panel pixels.
 
-After the synthetic test, [Midnight Painters](../../wflevels/midnight_painters/README.md#selective-impasto) gained nine material assignments. The standalone build grew by 12 KiB. Five fixed-camera views showed relief changes against a zero-strength control. Performance measurements and other backends remain open. The Cast1 presentation test used a separate build made before this work.
+After the synthetic test, [Midnight Painters](../../wflevels/midnight_painters/README.md#selective-impasto) gained nine material assignments. The standalone build grew by 12 KiB. Five fixed-camera views showed relief changes against a zero-strength control.
+
+## Cross-platform verification
+
+Mainline `417049bbd` includes the shared implementation from `43e332800` and the macOS launch fixes from `d4276698f`. [Platform results](../diagnostics/midnight-painters-2026-12-20/deployment.md) cover Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Both Metal programs rendered on Apple builds. The desktop reload test remains specific to GL.
+
+The 136-test regression run included registry and default material encoding, slot order, malformed record rejection by both readers, incompatible material rejection and WebGL context recovery. Before declaring the [Pier Boogie prerequisites](2026-12-20-pier-boogie-zero-textures.md) complete, verify that an unsupported backend draws the base material and reports the unsupported shader once. Cast2 playback, hardware WebGL and physical iOS comparisons remain open. See the [platform checklist](2026-12-20-impasto-all-platforms.md).
 
 ## What the experiment established
 

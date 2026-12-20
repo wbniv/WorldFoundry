@@ -55,3 +55,12 @@ The fixed camera at frame 20 showed a blue daytime sky and a darker night sky wi
 | Night | 905,900 | 901,538 |
 
 Outside the counter area the two relief masks shared zero pixels. Four geometry and flat control captures repeated exactly. Both reef repeats differed only within the counter at x = 601–617 and y = 457–462. The full historical sweep was disabled.
+
+## Mainline deployment at `417049bbd`
+
+Cast1 and Pixel 8 Pro verified the same 21-clock APK with SHA-256 `af5e655b050c5a3aaec2f7d4f88de1bfae12dfdb30e8b3fc717a9af18fe4f404`. The standalone village in the bundle matched the committed level. Both previews reported 64 cypresses with a live range of 0–192. The new mesh removes overlapping paving and the duplicate top face below the spire. Still captures establish scene selection and framing. Flicker during camera movement needs a separate check.
+
+| Device | Install or check | Midnight Painters preview |
+|---|---|---|
+| Cast1 | J‑1c673f784ff3 | J‑d528d49d20e3 |
+| Pixel 8 Pro | J‑5b54c8c9d50f logged both IMPA and SKYI linked for draw | J‑6480f32c1cd9 |
