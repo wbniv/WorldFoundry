@@ -1,5 +1,5 @@
 // Frame-profile regression: the backend draws a frame's last batch in
-// EndFrame (PageFlip), after Level::RenderScene has closed the profile frame.
+// EndFrame (RenderEnd), after Level::RenderScene has closed the profile frame.
 // That batch's draws and triangles must count in the frame they belong to.
 // Each case below is a frame whose only batch is the one EndFrame flushes.
 // Run on private Xvfb.

@@ -328,6 +328,13 @@ MeasureAndAdvance(struct timeval& clockLastTime)
 }
 
 Scalar
+Display::SkipFrame()
+{
+    // Metal presents in RenderEnd. PageFlip only paces the simulation.
+    return PageFlip();
+}
+
+Scalar
 Display::PageFlip()
 {
     // No vsync / swap — rate-limit to ~60 fps and return the measured delta.

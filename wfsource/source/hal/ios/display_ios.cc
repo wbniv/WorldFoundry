@@ -187,6 +187,13 @@ MeasureAndAdvance(struct timeval& last)
 }
 
 Scalar
+Display::SkipFrame()
+{
+    // Metal presents in RenderEnd. PageFlip only paces the simulation.
+    return PageFlip();
+}
+
+Scalar
 Display::PageFlip()
 {
     // Pace to the display: wait for the CADisplayLink tick. The timeout keeps

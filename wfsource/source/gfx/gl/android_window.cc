@@ -288,7 +288,7 @@ bool InitWindow(int /*xPos*/, int /*yPos*/, int /*xSize*/, int /*ySize*/)
     return gEglDisplay != EGL_NO_DISPLAY;
 }
 
-// Polled once per frame by Display::PageFlip. native_app_entry.cc sets the
+// Polled on both rendered and skipped steps. native_app_entry.cc sets the
 // pumping hook below; if unset, this is a no-op.
 extern "C" void WFAndroidPumpEvents();
 

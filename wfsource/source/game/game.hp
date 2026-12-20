@@ -62,10 +62,9 @@ public:
 	WFGame( const int nStartingLevel = 0 );
 	~WFGame();
 
-	// One-tick result. Rendered = normal frame ran; Suspended = platform
-	// backgrounded us (Android onPause), no render/PageFlip happened;
-	// Done = level reported done() (caller should stop the loop).
-	enum class FrameResult { Rendered, Suspended, Done };
+	// Skipped means simulation ran without a valid camera view. Suspended
+	// skips simulation too. Done takes precedence when the level ends.
+	enum class FrameResult { Rendered, Skipped, Suspended, Done };
 
 	// Per-level lifecycle. RunLevel = LoadLevel + while-loop + UnloadLevel
 	// for standalone wf_game. Hosts (editor, replay driver, test harness)
@@ -85,8 +84,8 @@ public:
 	void WebTick();
 #endif
 
-	// One tick of the inner game loop. do_swap=true (default) drives
-	// _display->PageFlip(); do_swap=false uses _display->MeasureDelta()
+	// One tick of the inner game loop. do_swap=true (default) pumps
+	// events and presents only a completed frame. do_swap=false uses MeasureDelta()
 	// so a host that swaps its own buffers (editor compositing widgets
 	// on top of the engine draw) still gets an honest deltaTime.
 	// out_dt, if non-null, receives the deltaTime for this frame.

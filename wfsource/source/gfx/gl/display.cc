@@ -831,13 +831,6 @@ Display::~Display()
 {
     if (gActiveDisplay == this) gActiveDisplay = nullptr;
     Validate();
-    // Skip final PageFlips if the X window was already destroyed by HALCloseWindow().
-    if (!HALWindowCloseRequested()) {
-        if(_drawPage == 0)
-            PageFlip();
-
-        PageFlip();
-    }
 
 #if defined(USE_ORDER_TABLES)
     for(int index=ORDER_TABLES-1;index>= 0;--index)
@@ -983,9 +976,12 @@ Display::RenderBegin()
 void
 Display::RenderEnd()
 {
+    // Drain queued draws while the level is alive, including when the host
+    // owns presentation. Neither unload nor display destruction needs a swap.
+    RendererBackendGet().EndFrame();
 #if DESIGNER_CHEATS && defined(__LINUX__)
     // Count BACKEND frames, not presents. RenderEnd runs inside WFGame::
-    // StepFrame's `camera()->ValidView()` gate (game.cc:584), which is the
+    // StepFrame's `camera()->ValidView()` gate, which is the
     // same gate the macOS display counts behind — so frame N here and frame N
     // there are the same simulation instant. Counting presents instead is what
     // made the Phase 2 Linux reference incomparable.
@@ -1203,6 +1199,23 @@ CaptureFrame(int xSize, int ySize, int liveW, int liveH)
 
 #endif // DESIGNER_CHEATS && __LINUX__
 
+static void PumpFrameEvents()
+{
+#if defined(__LINUX__) || defined(__ANDROID__)
+    XEventLoop();
+#endif
+#if defined(WF_ENABLE_STEAM)
+    _SteamRunCallbacks();
+#endif
+}
+
+Scalar
+Display::SkipFrame()
+{
+    PumpFrameEvents();
+    return MeasureDelta();
+}
+
 Scalar
 Display::PageFlip()
 {
@@ -1228,13 +1241,7 @@ Display::PageFlip()
     }
 #endif
 
-#if defined(__LINUX__) || defined(__ANDROID__)
-    XEventLoop();
-#endif
-#if defined(WF_ENABLE_STEAM)
-    _SteamRunCallbacks();
-#endif
-
+    PumpFrameEvents();
     Validate();
 
 //FntPrint("\nWorld Foundry Display: page %d\n",_drawPage);
@@ -1308,7 +1315,6 @@ Display::PageFlip()
 #endif // 0
 
 
-    RendererBackendGet().EndFrame();
     if((planted::state().active||wfprops::host().modal) && levelmenu::Drawer()){int w=0,h=0;GetSurfaceSize(w,h);std::vector<PhonepadRect> rects;std::vector<bitmaptext::Quad> glyphs;planted::buildUI(w,h,rects,&glyphs);levelmenu::Drawer()(rects.data(),int(rects.size()),w,h);wfui::DrawAboutArtwork(w,h);wfui::Draw(glyphs,w,h);}
 
 

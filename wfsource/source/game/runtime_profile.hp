@@ -57,7 +57,7 @@ struct State {
     std::array<unsigned long,CounterCount> maxima{};
     std::chrono::steady_clock::time_point last;
     // end_frame closes a frame's timing, but the backend draws its last batch
-    // later (EndFrame's flush at PageFlip), so the frame's counters stay open
+    // later (EndFrame's flush at RenderEnd), so the frame's counters stay open
     // until the next begin_frame (or end_frame) folds them: `closed` holds the
     // closed frame's sections until then.
     bool pending = false;

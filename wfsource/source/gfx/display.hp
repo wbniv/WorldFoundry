@@ -100,7 +100,8 @@ public:
 	void RenderBegin();
 	void RenderEnd();
 
-	Scalar PageFlip();					// switch to other page, and start rendering, returns how much real-time passed since last call
+	Scalar PageFlip();					// present a completed frame and return elapsed time
+	Scalar SkipFrame();					// service platform events and timing without presenting
 	Scalar MeasureDelta();				// same delta PageFlip returns, but without swapping buffers; for hosts that drive their own swap
 	void ResetTime();					// used to reset delta timer for PageFlip
 

@@ -465,11 +465,6 @@ WFGame::UnloadLevel()
 	assert(_curLevel);
 	assert(_gameMailboxes);
 
-	// Flush any in-flight ordertable renderings before tearing down the level.
-	// (Previously the trailing pair of PageFlips at the end of RunLevel.)
-	_display->PageFlip();
-	_display->PageFlip();
-
 	RestApi_Stop();
 #ifndef WF_RUNTIME_DIAGNOSTICS
 	DebugServer_Stop();
@@ -745,6 +740,7 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 	RendererBackendGet().SetMipmappingEnabled(wfglobals::mipmappingEnabled());
 	DBSTREAM2( cflow << "WFGame::update: render scene" << std::endl; )
 
+	bool rendered = false;
 	if(_curLevel->camera() && _curLevel->camera()->ValidView())
 	{
 		_display->RenderBegin();
@@ -766,6 +762,7 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 		wfloading::rendered();
 		if (firstFrame) wfloading::progress(WFLoadingStage::FirstFrame, 1000, 1000);
 		_display->RenderEnd();
+		rendered = true;
 	}
 #if DO_ASSERTIONS
 	else if(_curLevel->camera())
@@ -874,10 +871,16 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 			}
 		}
 #endif
-	_deltaTime = do_swap ? _display->PageFlip() : _display->MeasureDelta();
+	if (!do_swap)
+		_deltaTime = _display->MeasureDelta();
+	else if (rendered)
+		_deltaTime = _display->PageFlip();
+	else
+		_deltaTime = _display->SkipFrame();
+
 	if (HALIsSuspended())
 		_frameRate.Reset();
-	else
+	else if (rendered)
 		_frameRate.EndFrame(FrameRateSampler::Clock::now(), HALLifecycleGeneration());
 
 	// Host stalls (editor paused on a modal, breakpoint hit, GL hiccup)
@@ -896,7 +899,8 @@ WFGame::StepFrame(bool do_swap, Scalar* out_dt)
 	assert(HALScratchLmalloc.Empty());		// make sure everyone remembered to free their scratch memory
 
 	if (out_dt) *out_dt = _deltaTime;
-	return _curLevel->done() ? FrameResult::Done : FrameResult::Rendered;
+	if (_curLevel->done()) return FrameResult::Done;
+	return rendered ? FrameResult::Rendered : FrameResult::Skipped;
 }
 
 //-----------------------------------------------------------------------------

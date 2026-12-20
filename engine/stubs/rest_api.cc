@@ -308,6 +308,11 @@ void RestApi_Start()
     // listen() via gServer->stop(). Mirrors the debug-bridge listener fix.
     gServerThread.detach();
 
+    // A level can unload before its first draw. stop() has no effect before
+    // listen() starts, and clearing gServer then would race the worker above.
+    // This also returns if binding the port failed.
+    gServer->wait_until_ready();
+
     static bool atexitRegistered = false;
     if (!atexitRegistered) {
         sys_atexit([](int) { RestApi_Stop(); });
