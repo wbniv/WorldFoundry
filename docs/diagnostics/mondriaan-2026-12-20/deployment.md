@@ -2,15 +2,25 @@
 
 20 December 2026 · [Implementation](../../plans/2026-12-19-mondriaan-cuckoo-village.md) · [Desktop gallery](index.html)
 
-The [21-clock release and hemisphere fill results](fill/README.md#release-verification) supersede the original 20-clock build described below.
+## Current release · 21 clocks
+
+Pier Boogie is entry 20 (index 19). The 5,726,208-byte standalone uses zero scene textures and defaults to 50% hemisphere fill. [Compare the lighting](fill/index.html) · [Performance windows](fill/README.md#cast1--live-comparison) · [Release hashes and captures](fill/README.md#release-verification)
+
+| Device | Coordinator job | Release result |
+|---|---|---|
+| Cast1 | J‑b3148e6dac12 | Installed and launched. The Journey camera advanced and the [settings capture](fill/release/input-frame-004.png) confirmed 50% fill and no numerals. |
+| Pixel 8 Pro | J‑5ede48ef557e | Installation and launcher verification passed. |
+| Cast2 | J‑ca70b4365ae7 | Background installation verified. Launcher verification queued behind personal use at the last check. |
+
+All three installation receipts matched the same release APK. The following sections preserve the original 20-clock evidence.
 
 ## Original deployment
 
-The Android package `org.worldfoundry.game.clocks` lists Pier Boogie last, at index 19. Its saved level ID is `mondriaan_cuckoo_village`. The first 19 standalones came from revision `6129513fd` to isolate concurrent Lantern Bridge edits. The new standalone with rotation enabled is 19,390,464 bytes.
+The Android package `org.worldfoundry.game.clocks` listed Pier Boogie last, at index 19. Its saved level ID is `mondriaan_cuckoo_village`. The first 19 standalones came from revision `6129513fd` to isolate concurrent Lantern Bridge edits. The original standalone with rotation enabled was 19,390,464 bytes.
 
 ## Review outcome
 
-Will confirmed that he tested the corrected village and closed the moving-camera flicker review, device verification and final visual review. The device results below describe the earlier coordinator runs. The [zero-texture experiment](../../plans/2026-12-20-pier-boogie-zero-textures.md) remains open.
+Will confirmed that he tested the corrected village and closed the moving-camera flicker review, device verification and final visual review. The device results below describe the earlier coordinator runs. The [solid-material release](../../plans/2026-12-20-pier-boogie-zero-textures.md) followed this review.
 
 ## Geometry correction
 

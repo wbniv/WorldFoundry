@@ -1,16 +1,18 @@
 # Pier Boogie with zero scene textures
 
-**Experiment plan · 20 December 2026 · 3D Clocks, slot 20**
+**Release results and experiment plan · 20 December 2026 · 3D Clocks, slot 20**
 
 [Current village](2026-12-19-mondriaan-cuckoo-village.md) · [Device results](../diagnostics/mondriaan-2026-12-20/deployment.md)
 
-**Question.** Can a palette of solid materials carry the whole village, including the sky, while keeping the dial readable and the camera tour smooth? The five texture images in the original release take **12.625 MiB**, or **68.3%** of the standalone. The largest opportunity is the paint page. The main visual risk is losing the changing light at the horizon.
+**Shipped in the 21-clock bundle.** The standalone shrank from 19,390,464 to 5,726,208 bytes, a **70.5% reduction**. The five original images accounted for 12.625 MiB. The [original PERM maps](#original-release-perm-texture-map) and [matched views](#desktop-reference-before-integration) preserve the painted reference.
+
+[Cast1](../diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison) measured **59.33 → 59.24 → 59.62 engine FPS** at 0% → 100% → 0% fill. Both surfaces and sky stayed solid. The [release checks](../diagnostics/mondriaan-2026-12-20/fill/README.md#release-verification) cover desktop GL, macOS Metal, hardware WebGL 2 and Android.
 
 ## Second consumer of the materials and renderer subsystem
 
 **50% fill selected.** Pier Boogie now uses the standard material on top of the [verified fallback](2026-12-20-material-shaders.md#unsupported-renderer-verification--20-december-2026) in `44e64469f`. Its new **Hemisphere fill** slider defaults to 50%. [Compare 0%, 50% and 100%](../diagnostics/mondriaan-2026-12-20/fill/index.html) · [Reproduction and results](../diagnostics/mondriaan-2026-12-20/fill/README.md)
 
-The [evidence recorded in `eebddd8bc`](../diagnostics/midnight-painters-2026-12-20/deployment.md) covers Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Desktop GL also passed. Cast2 is queued behind personal use. Cast2 playback, hardware WebGL and physical iOS comparisons can proceed independently of Pier Boogie. Engine edits still require Will’s explicit approval.
+The earlier [Impasto evidence recorded in `eebddd8bc`](../diagnostics/midnight-painters-2026-12-20/deployment.md) covers Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Desktop GL also passed. Pier Boogie’s hardware WebGL result applies to the standard material. Impasto uses separate shaders.
 
 1. **Standard path verified.** The unchanged village reproduced the reference images outside the FPS counter. The re-export before adding the setting reproduced the standalone hash. The packed regression checks colour bytes, flags and slot order for all 144 meshes. No dummy images are authored. Metal still uses its shared fallback binding for unused texture slots.
 2. **Live lighting implemented.** Only lit, untextured standard surfaces receive the fill. The renderer uses the face normal relative to world up to tint ambient light. Compare the shaded walls against the underside of the piers. Direct lighting, opacity, hard edges, prelit surfaces and the palette stay fixed. Review the results for washed-out primaries, clipped ivory or dark blue that reads as black.
@@ -18,7 +20,7 @@ The [evidence recorded in `eebddd8bc`](../diagnostics/midnight-painters-2026-12-
 
 ## Desktop reference before integration
 
-Run D already exists as a level-only build on the existing renderer. The packed audit found **zero scene texture references** in 423 material records across 144 models, including all three sky domes. The standalone fell from 19,390,464 to 5,724,160 bytes (70.5%). Empty packing records remain. This reference predates the lighting control. The original 20-clock APK used the textured village.
+The first solid build used the existing renderer with solid surfaces and sky (variant D). The packed audit found **zero scene texture references** in 423 material records across 144 models, including all three sky domes. The standalone fell from 19,390,464 to 5,724,160 bytes (70.5%). Empty packing records remain. This reference predates the lighting control. The original 20-clock APK used the textured village.
 
 The solid version loses the wood grain and the horizon gradient, most visibly at dusk. The sky still fades between three prelit colours. [Capture settings](../diagnostics/mondriaan-2026-12-20/solid/summary.json) · Solid standalone at `52fbbbd3a` · SHA-256 `e311fd84ec9ad1768057c2eaf611abddebce1116968f14b764cf6a46f96e67bc`
 
@@ -32,7 +34,7 @@ The solid version loses the wood grain and the horizon gradient, most visibly at
 
 ## Original release PERM texture map
 
-These are the actual cooked pages from revision `5c733a456`. The same bytes occur in the deployed APK with SHA-256 beginning `edd959fa4c6e`. The figures use the game's row order, with the origin at top left. Solid black outside the tiles is unused space. The [interactive viewer](2026-12-20-pier-boogie-zero-textures/atlas.html) shows the full pages, the paint tile alone and each mip. Click to pin a pixel sample.
+These are the actual cooked pages from revision `5c733a456`. The same bytes occur in the original APK with SHA-256 beginning `edd959fa4c6e`. The figures use the game's row order, with the origin at top left. Solid black outside the tiles is unused space. The [interactive viewer](2026-12-20-pier-boogie-zero-textures/atlas.html) shows the full pages, the paint tile alone and each mip. Click to pin a pixel sample.
 
 ### Page 0 · Sky
 

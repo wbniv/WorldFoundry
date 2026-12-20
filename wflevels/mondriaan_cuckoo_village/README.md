@@ -1,10 +1,10 @@
 # Pier Boogie
 
-[Implementation plan](../../docs/plans/2026-12-19-mondriaan-cuckoo-village.md) · [Desktop gallery](../../docs/diagnostics/mondriaan-2026-12-20/index.html) · [Artwork](textures/PROVENANCE.md)
+[Implementation plan](../../docs/plans/2026-12-19-mondriaan-cuckoo-village.md) · [Current lighting gallery](../../docs/diagnostics/mondriaan-2026-12-20/fill/index.html) · [Original desktop gallery](../../docs/diagnostics/mondriaan-2026-12-20/index.html) · [Artwork](textures/PROVENANCE.md)
 
-Choose **Pier Boogie** in 3D Clocks, entry 20. The saved ID is `mondriaan_cuckoo_village`. The [deployment report](../../docs/diagnostics/mondriaan-2026-12-20/deployment.md) distinguishes the corrected build from the original performance baseline.
+Choose **Pier Boogie** in 3D Clocks, entry 20 of 21. The saved ID is `mondriaan_cuckoo_village`. The [deployment report](../../docs/diagnostics/mondriaan-2026-12-20/deployment.md) distinguishes the corrected build from the original performance baseline.
 
-Run the standalone from the repository root with a desktop engine built after MondriaanSettings was registered.
+Run the standalone from the repository root with a desktop engine built from `5e363709e` or later to include hemisphere fill.
 
 ```sh
 scripts/in-linux-container.sh scripts/build-wf-game-container.sh

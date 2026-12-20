@@ -2,9 +2,11 @@
 
 **3D Clocks · clock 20 · deployed 20 December 2026** · Level id `mondriaan_cuckoo_village` · Display name **Pier Boogie** · [Compare the paintings](2026-12-19-mondriaan-cuckoo-village/concept.html) · [Study the dial](2026-12-19-mondriaan-cuckoo-village/numerals.html) · [Explore the model](2026-12-19-mondriaan-cuckoo-village/show.html)
 
-[Browse all 18 engine frames](../diagnostics/mondriaan-2026-12-20/index.html) · [Run the level](../../wflevels/mondriaan_cuckoo_village/README.md) · [Camera checks](../diagnostics/mondriaan-2026-12-20/summary.json)
+**Current release · 21 clocks.** Pier Boogie uses solid materials throughout, including the sky. Hemisphere fill defaults to 50%. [Compare the lighting](../diagnostics/mondriaan-2026-12-20/fill/index.html) · [Cast1 measurements and platform checks](../diagnostics/mondriaan-2026-12-20/fill/README.md)
 
-![The hour parade with 50 workshops in the desktop engine](../diagnostics/mondriaan-2026-12-20/FullFront.png)
+[Browse the original 18 engine frames](../diagnostics/mondriaan-2026-12-20/index.html) · [Run the level](../../wflevels/mondriaan_cuckoo_village/README.md) · [Camera checks](../diagnostics/mondriaan-2026-12-20/summary.json)
+
+![The hour parade with 50 workshops in the desktop engine](../diagnostics/mondriaan-2026-12-20/fill/half/FullFront.png)
 
 Pier Boogie uses the Interrupted pier design. The default is 30 workshops. The [full island](../diagnostics/mondriaan-2026-12-20/Full.png) has 50. The [night show](../diagnostics/mondriaan-2026-12-20/hour.png) keeps the dial, bird and props bright. The following sections preserve the design targets. Runtime changes are detailed under Build and gates.
 
@@ -183,6 +185,8 @@ Test both boundaries, enabled and disabled, year crossings, entry inside the eve
 
 ## Models and texture maps
 
+The texture inventory below documents the original painted version. The [original PERM pages](2026-12-20-pier-boogie-zero-textures.md#original-release-perm-texture-map) remain available for comparison. The current generator assigns colours directly and keeps the dial marks as geometry.
+
 [Provenance](../../wflevels/mondriaan_cuckoo_village/textures/PROVENANCE.md) · 2.86 MiB of original texture PNGs. Triangle estimates are per instance before batching. P denotes the paint sheet, H the horizon sheet.
 
 | Part | Triangles | Material and construction |
@@ -241,11 +245,14 @@ flowchart LR
     Phone[Phone capabilities] --> Holder
     Holder --> Read[Director property read]
     Read --> Cells[Visibility and movement]
+    Read --> Fill[Normalized hemisphere fill]
+    Fill --> Mailbox[Mailbox 579]
+    Mailbox --> Lighting[Standard material ambient light]
 ```
 
 ```mermaid
 flowchart LR
-    Art[Paint and sky] --> Cook[Blender and textile]
+    Art[Solid palette and prelit sky] --> Cook[Blender export]
     Layout[Layout and shared modules] --> Cook
     Cook --> Level[Standalone]
     Scripts[Scripts and settings] --> Level
@@ -256,9 +263,13 @@ flowchart LR
 
 ## Cost and budget
 
-**30 FPS minimum in every steady default Journey window on cast1, 60 FPS target.** No runtime measurements yet. Start with planning budgets of 25,000 visible triangles and 150 draws. Count actual submitted triangles and draws with `frame_profile.py`, inspect overlapping layers and compare the same view with each effect disabled. No direct GPU timing claim.
+**30 FPS minimum in every steady default Journey window on cast1, 60 FPS target.** The [Still, Day comparison](../diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison) measured 59.33 → 59.24 → 59.62 engine FPS at 0% → 100% → 0% fill with 30 houses. These fixed-camera results do not establish a minimum for Journey. Start with planning budgets of 25,000 visible triangles and 150 draws. Count actual submitted triangles and draws with `frame_profile.py`, inspect overlapping layers and compare the same view with each effect disabled. No direct GPU timing claim.
 
 Use the [measurement log](../howto/cuckoo-clock-village/measuring-on-cast1/measurement-log.md) per switch. Record frozen APK hash, build options, local windows, read-back settings, device, resolution and jobs. Run Still at 1080p, FPS visible. Hold all else constant. For each window lights, water glints, pier lights, seasonal blocks, parade, houses and numeral comparison, run A/B/A with at least three steady five-second windows per leg. Match the event phase on repeated hours when required. Drop warm-up, form and transition windows. Compare drift, medians, range and worst window. Report presented FPS from `presented.py` alongside engine FPS, PSS and GL mtrack. Repeat full Journey under default settings, then worst date at maximum density. Restore and verify settings.
+
+### Original texture budget
+
+The following budget and minification checks apply only to the painted version. Solid colours have no image to downsample.
 
 Start with a 2048 × 2048 permanent page (16 MiB before mips), 1024 square paint plus three 1024 × 256 sky strips. Check room slots, padding and the 64 MiB engine arena separately. Probe 4096 square (64 MiB before mips) for finer grain and horizon detail. Textile can grow to 4096. The engine ceiling is 8192. Measure the largest stable cook with sustained runs, memory and GL errors. Page capacity trials require separate cooks. Make visual feature comparisons live within each cook.
 
@@ -275,11 +286,11 @@ Record actual `MIPMAP_TEXTURES` inputs, inspect generated levels and verify the 
 
 ## Build and gates
 
-The [standalone generator](../../wflevels/mondriaan_cuckoo_village/README.md) exported 154 actors and 19,702 model triangles before shared sky geometry. The painted atlas uses three cooked mip levels. The actual route runs four eased laps per quarter, about 219–223 seconds per lap, and returns to the front for the show. The blue shutters slide apart. The birthday blocks appear beside the usual caps. All 18 desktop captures matched the reference camera within 1 cm. The 2,001-point route check measured 3.81 m minimum clearance against the model envelopes. The generated settings, clock VM, geometry and embedded About image passed their checks. The [geometry review](../diagnostics/mondriaan-2026-12-20/deployment.md#geometry-correction) covers the tower trim, pier joints, workshop sills and plaza.
+The [standalone generator](../../wflevels/mondriaan_cuckoo_village/README.md) exported 154 actors and 19,702 model triangles before shared sky geometry. Only the original painted atlas used three cooked mip levels. The actual route runs four eased laps per quarter, about 219–223 seconds per lap, and returns to the front for the show. The blue shutters slide apart. The birthday blocks appear beside the usual caps. All 18 desktop captures matched the reference camera within 1 cm. The 2,001-point route check measured 3.81 m minimum clearance against the model envelopes. The generated settings, clock VM, geometry and embedded About image passed their checks. The [geometry review](../diagnostics/mondriaan-2026-12-20/deployment.md#geometry-correction) covers the tower trim, pier joints, workshop sills and plaza.
 
 Map inputs and independently test no-op and selective rebuilds. Keep all poses, parked parts and camera extents in room bounds. Follow the [level guide](../level-building.md), [FAQ](../level-design-troubleshooting.md) and [pack procedure](../howto/combine-levels-chooser-and-screensaver-launch.md). Require “layout holds together”, timeline self-test, real VM parity and PC captures. The settings holder is pre-approved. Discuss any other engine change first.
 
-The rotation-enabled level ships at index 19 in the [20-clock roster](../../wflevels/clocks-menu.manifest). The corrected APK was installed on cast1, cast2 and the Pixel. Cast1 passed direct launch and screensaver preview. The automatic Dream check and 48.33 FPS baseline were on the earlier build. Cast2 was reserved during the background install. The Lenovo tablet was offline. See the [deployment report](../diagnostics/mondriaan-2026-12-20/deployment.md) for hashes, job IDs and captures.
+The rotation-enabled level remains at index 19 in the [21-clock roster](../../wflevels/clocks-menu.manifest). The [deployment report](../diagnostics/mondriaan-2026-12-20/deployment.md) separates the release checks from the original 20-clock preview and Dream runs.
 
 ## Implementation phases
 
@@ -352,6 +363,6 @@ The original test checklist below records the proposed checks. The [deployment r
 
 ## Risks and open questions
 
-- Compare the current painted surfaces with a [zero-texture scene](2026-12-20-pier-boogie-zero-textures.md) at a fixed camera and time.
+- [Matched painted and solid views](2026-12-20-pier-boogie-zero-textures.md#desktop-reference-before-integration) document the visual change. Separate performance costs for the old paint and sky remain unmeasured.
 - The Dutch cultural reviewer is still to be arranged. Verify event terminology and shorebird design.
 - Confirm source distribution terms before release. Add an original bird call only after audio review.
