@@ -2,6 +2,10 @@
 
 Status (2026‑12‑17): in the WF Clocks pack (`scripts/clocks-levels.sh`), which TODO.md records as installed on cast1 2026‑12‑15; cast1 profiled it at 49.9 FPS on 2026‑12‑15 ([evidence](../diagnostics/clocks-aquarium-cast1-2026-12-15/README.md)); this plan records no other device check.
 
+## Proposed mesh reuse test · 20 December 2026
+
+Use [the offline mesh reuse plan](2026-12-20-offline-mesh-reuse.md) to share two pendulum mesh datablocks across the 60 plain and 60 green actors. Preserve the minute selection, per-actor rotation, pivots and zero-amplitude deformation calls for the first comparison. Measure packed bytes first. Test rigid rendering separately with fresh actors because requesting writable vertices changes static mesh eligibility. No GPU instancing is required for this test.
+
 ## Experience and reading
 
 Sixty vintage metronomes stand in twelve distinct columns of five on one flat rectangular platform, viewed from an elevated diagonal angle as in the original project illustration. The first hour-count columns are brass; the remaining columns are gray. Twelve brass columns represent 12, so noon and midnight are not confused with a missing display. The first `minute` weights are green, counted in groups of five down each column from left to right; the remaining weights are neutral. At 10:08 there are ten brass columns, and the first column has five green weights while the next has three. A slow camera journey reveals the forest while recurring wide views keep the count legible. Camera drift can be switched off. The motion is silent.

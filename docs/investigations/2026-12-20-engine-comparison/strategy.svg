@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 504" font-family="DejaVu Sans, sans-serif"><title>Shared foundations, project-specific systems and delivery checks</title><rect width="1100" height="504" fill="#142f3e"/>
+<text x="33" y="47" font-size="28" fill="#fff9ea" font-weight="700" text-anchor="start">Which investments help several games?</text>
+<text x="34" y="93" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">BUILD ONCE</text>
+<rect x="32" y="111" width="1036" height="66" rx="6" fill="#285361"/>
+<text x="550" y="152" font-size="21" fill="white" font-weight="700" text-anchor="middle">Asset identity     ·     Debugging     ·     Project tools     ·     Release tests</text>
+<text x="34" y="232" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">ADD WHEN THE PRODUCT NEEDS IT</text>
+<rect x="33" y="251" width="240" height="86" rx="9" fill="#fdf5e5"/>
+<text x="153.0" y="286" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Character game</text>
+<text x="153.0" y="314" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Rigging + AI</text>
+<path d="M153 179 L153 207" stroke="#92e3c4" stroke-width="3"/>
+<path d="M153 207 L158.96256165412484 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M153 207 L147.03743834587516 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M153 339 L153 374" stroke="#ffc565" stroke-width="3"/>
+<path d="M153 374 L158.96256165412484 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<path d="M153 374 L147.03743834587516 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<rect x="298" y="251" width="240" height="86" rx="9" fill="#fdf5e5"/>
+<text x="418.0" y="286" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Simulation</text>
+<text x="418.0" y="314" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Scheduling + scale</text>
+<path d="M418 179 L418 207" stroke="#92e3c4" stroke-width="3"/>
+<path d="M418 207 L423.96256165412484 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M418 207 L412.03743834587516 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M418 339 L418 374" stroke="#ffc565" stroke-width="3"/>
+<path d="M418 374 L423.96256165412484 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<path d="M418 374 L412.03743834587516 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<rect x="563" y="251" width="240" height="86" rx="9" fill="#fdf5e5"/>
+<text x="683.0" y="286" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Online game</text>
+<text x="683.0" y="314" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Authority + recovery</text>
+<path d="M683 179 L683 207" stroke="#92e3c4" stroke-width="3"/>
+<path d="M683 207 L688.9625616541248 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M683 207 L677.0374383458751 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M683 339 L683 374" stroke="#ffc565" stroke-width="3"/>
+<path d="M683 374 L688.9625616541248 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<path d="M683 374 L677.0374383458751 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<rect x="828" y="251" width="240" height="86" rx="9" fill="#fdf5e5"/>
+<text x="948.0" y="286" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">2D game</text>
+<text x="948.0" y="314" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Sprites + tile tools</text>
+<path d="M948 179 L948 207" stroke="#92e3c4" stroke-width="3"/>
+<path d="M948 207 L953.9625616541248 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M948 207 L942.0374383458751 196.5861698438682" stroke="#92e3c4" stroke-width="3"/>
+<path d="M948 339 L948 374" stroke="#ffc565" stroke-width="3"/>
+<path d="M948 374 L953.9625616541248 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<path d="M948 374 L942.0374383458751 363.5861698438682" stroke="#ffc565" stroke-width="3"/>
+<rect x="32" y="381" width="1036" height="83" rx="6" fill="#285361"/>
+<text x="550" y="414" font-size="21" fill="#ffc565" font-weight="700" text-anchor="middle">Prove the result on a second project</text>
+<text x="550" y="444" font-size="17" fill="white" font-weight="400" text-anchor="middle">Measure author time, shipping quality, support cost and the ability to migrate.</text>
+</svg>

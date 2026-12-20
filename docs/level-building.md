@@ -481,6 +481,14 @@ For runtime use Taskfile entries: `task run-level -- wflevels/<level>.iff` (no b
 
 ## Authoring conventions
 
+### Repeated meshes
+
+For repeated geometry with the same material bindings, use linked duplicates in Blender or reuse the same mesh datablock in the generator. In a text level, give each actor the same **Mesh Name**, for example `tree.iff`. Keep position, orientation, scale and behaviour on the actor. Verify that the exported references actually agree.
+
+The [compiler](../wftools/levcomp-rs/src/asset_registry.rs) registers a filename once per asset slot, ignoring ASCII case. Different slots have separate lifetimes. This saves packed assets. Each mesh actor still gets its own runtime render object. For scenery that never moves or switches independently, consider merging compatible geometry in small spatial groups offline. Check culling, material runs, collision and references before accepting the change.
+
+**Proposed exporter behaviour.** Leave Mesh Name blank on real geometry to request automatic naming and exact content reuse. An explicit filename would still be checked for conflicting data. Today independently authored duplicates can still produce separate files. See the [mesh reuse plan](plans/2026-12-20-offline-mesh-reuse.md) for the matching rules and imported helper exclusions.
+
 ### Labels for runtime-editable objects
 
 Runtime object editing is in development. An object is listed for editing when

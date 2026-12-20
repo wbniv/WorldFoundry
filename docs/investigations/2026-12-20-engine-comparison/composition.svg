@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" font-family="DejaVu Sans, sans-serif"><title>How each engine represents a reusable interactive object</title><rect width="1100" height="550" fill="#142f3e"/>
+<text x="34" y="49" font-size="29" fill="#fff9ea" font-weight="700" text-anchor="start">One door, six ways to build it</text>
+<text x="36" y="96" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">ENGINE</text>
+<text x="243" y="96" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">REUSABLE UNIT</text>
+<text x="537" y="96" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">LOGIC</text>
+<text x="826" y="96" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">INTERACTION</text>
+<rect x="20" y="112" width="1060" height="54" rx="4" fill="#225257"/>
+<text x="36" y="146" font-size="18" fill="#ffc565" font-weight="700" text-anchor="start">World Foundry</text>
+<text x="243" y="146" font-size="18" fill="white" font-weight="400" text-anchor="start">Authored actor set</text>
+<text x="537" y="146" font-size="18" fill="white" font-weight="400" text-anchor="start">Script + mailboxes</text>
+<text x="826" y="146" font-size="18" fill="white" font-weight="400" text-anchor="start">Activation volume</text>
+<text x="489" y="147" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="774" y="147" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<rect x="20" y="175" width="1060" height="54" rx="4" fill="#1c3e4d"/>
+<text x="36" y="209" font-size="18" fill="#ffc565" font-weight="700" text-anchor="start">Unreal Engine</text>
+<text x="243" y="209" font-size="18" fill="white" font-weight="400" text-anchor="start">Actor Blueprint</text>
+<text x="537" y="209" font-size="18" fill="white" font-weight="400" text-anchor="start">Graph or C++</text>
+<text x="826" y="209" font-size="18" fill="white" font-weight="400" text-anchor="start">Overlap event</text>
+<text x="489" y="210" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="774" y="210" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<rect x="20" y="238" width="1060" height="54" rx="4" fill="#1c3e4d"/>
+<text x="36" y="272" font-size="18" fill="#ffc565" font-weight="700" text-anchor="start">Unity</text>
+<text x="243" y="272" font-size="18" fill="white" font-weight="400" text-anchor="start">Prefab</text>
+<text x="537" y="272" font-size="18" fill="white" font-weight="400" text-anchor="start">C# component</text>
+<text x="826" y="272" font-size="18" fill="white" font-weight="400" text-anchor="start">Trigger callback</text>
+<text x="489" y="273" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="774" y="273" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<rect x="20" y="301" width="1060" height="54" rx="4" fill="#1c3e4d"/>
+<text x="36" y="335" font-size="18" fill="#ffc565" font-weight="700" text-anchor="start">Godot</text>
+<text x="243" y="335" font-size="18" fill="white" font-weight="400" text-anchor="start">Instanced scene</text>
+<text x="537" y="335" font-size="18" fill="white" font-weight="400" text-anchor="start">Node script</text>
+<text x="826" y="335" font-size="18" fill="white" font-weight="400" text-anchor="start">Area signal</text>
+<text x="489" y="336" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="774" y="336" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<rect x="20" y="364" width="1060" height="54" rx="4" fill="#1c3e4d"/>
+<text x="36" y="398" font-size="18" fill="#ffc565" font-weight="700" text-anchor="start">PlayCanvas</text>
+<text x="243" y="398" font-size="18" fill="white" font-weight="400" text-anchor="start">Entity template</text>
+<text x="537" y="398" font-size="18" fill="white" font-weight="400" text-anchor="start">Script component</text>
+<text x="826" y="398" font-size="18" fill="white" font-weight="400" text-anchor="start">Trigger event</text>
+<text x="489" y="399" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="774" y="399" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<rect x="20" y="427" width="1060" height="54" rx="4" fill="#1c3e4d"/>
+<text x="36" y="461" font-size="18" fill="#ffc565" font-weight="700" text-anchor="start">Bevy</text>
+<text x="243" y="461" font-size="18" fill="white" font-weight="400" text-anchor="start">Spawned entities</text>
+<text x="537" y="461" font-size="18" fill="white" font-weight="400" text-anchor="start">ECS system</text>
+<text x="826" y="461" font-size="18" fill="white" font-weight="400" text-anchor="start">Query + game state</text>
+<text x="489" y="462" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="774" y="462" font-size="24" fill="#92e3c4" font-weight="400" text-anchor="start">→</text>
+<text x="35" y="520" font-size="17" fill="#d0e1e7" font-weight="400" text-anchor="start">Illustrative design choices. The same gameplay rule can live in a graph, script or data query.</text>
+</svg>

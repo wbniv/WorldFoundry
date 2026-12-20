@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 496" font-family="DejaVu Sans, sans-serif"><title>Separate model files that contain byte-identical data</title><rect width="1100" height="496" fill="#142f3e"/>
+<text x="38" y="49" font-size="28" fill="white" font-weight="700" text-anchor="start">What the filenames hide</text>
+<rect x="42" y="77" width="21" height="15" rx="3" fill="#92e3c4"/>
+<text x="74" y="91" font-size="17" fill="white" font-weight="400" text-anchor="start">One per distinct payload</text>
+<rect x="385" y="77" width="21" height="15" rx="3" fill="#ffc565"/>
+<text x="417" y="91" font-size="17" fill="white" font-weight="400" text-anchor="start">Extra copies</text>
+<text x="1050" y="91" font-size="17" fill="white" font-weight="600" text-anchor="end">Extra / files</text>
+<text x="40" y="142" font-size="18" fill="white" font-weight="400" text-anchor="start">Metronome Forest</text>
+<rect x="260" y="124" width="70.0" height="22" rx="2" fill="#92e3c4"/>
+<rect x="330.0" y="124" width="295.0" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="142" font-size="18" fill="white" font-weight="700" text-anchor="end">118 / 146</text>
+<text x="40" y="185" font-size="18" fill="white" font-weight="400" text-anchor="start">Tide Harbour</text>
+<rect x="260" y="167" width="350.0" height="22" rx="2" fill="#92e3c4"/>
+<rect x="610.0" y="167" width="270.0" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="185" font-size="18" fill="white" font-weight="700" text-anchor="end">108 / 248</text>
+<text x="40" y="228" font-size="18" fill="white" font-weight="400" text-anchor="start">Yule Lads’ Cove</text>
+<rect x="260" y="210" width="295.0" height="22" rx="2" fill="#92e3c4"/>
+<rect x="555.0" y="210" width="162.5" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="228" font-size="18" fill="white" font-weight="700" text-anchor="end">65 / 183</text>
+<text x="40" y="271" font-size="18" fill="white" font-weight="400" text-anchor="start">Pier Boogie</text>
+<rect x="260" y="253" width="205.0" height="22" rx="2" fill="#92e3c4"/>
+<rect x="465.0" y="253" width="155.0" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="271" font-size="18" fill="white" font-weight="700" text-anchor="end">62 / 144</text>
+<text x="40" y="314" font-size="18" fill="white" font-weight="400" text-anchor="start">Lantern Bridge</text>
+<rect x="260" y="296" width="167.5" height="22" rx="2" fill="#92e3c4"/>
+<rect x="427.5" y="296" width="50.0" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="314" font-size="18" fill="white" font-weight="700" text-anchor="end">20 / 87</text>
+<text x="40" y="357" font-size="18" fill="white" font-weight="400" text-anchor="start">Cloudgate Gompa</text>
+<rect x="260" y="339" width="372.5" height="22" rx="2" fill="#92e3c4"/>
+<rect x="632.5" y="339" width="30.0" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="357" font-size="18" fill="white" font-weight="700" text-anchor="end">12 / 161</text>
+<text x="40" y="400" font-size="18" fill="white" font-weight="400" text-anchor="start">Cuckoo Village</text>
+<rect x="260" y="382" width="545.0" height="22" rx="2" fill="#92e3c4"/>
+<rect x="805.0" y="382" width="0.0" height="22" rx="2" fill="#ffc565"/>
+<text x="1048" y="400" font-size="18" fill="white" font-weight="700" text-anchor="end">0 / 218</text>
+<text x="40" y="460" font-size="17" fill="#d0e1e7" font-weight="400" text-anchor="start">Exact model bytes within each standalone. The counts include dormant variants and ignore runtime state.</text>
+</svg>

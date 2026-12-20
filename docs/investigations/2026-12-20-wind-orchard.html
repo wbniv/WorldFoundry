@@ -1,0 +1,410 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Foundry · Wind Orchard · Next screensaver proposal</title>
+<style>:root{--ink:#112f3b;--paper:#fbfaf6;--jade:#07675d;--line:#ced9d6;--rust:#ae3c25;--pale:#e9f2ee;color:var(--ink);background:var(--paper);font:18px/1.64 "DejaVu Sans",sans-serif;scroll-padding-top:74px}
+*{box-sizing:border-box}body,figure,h1,h2,h3{margin:0}a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--rust)}
+strong,b,h1,h2,h3{font-weight:700}p,li{max-width:88ch}p{margin:1.1em auto}ol{max-width:88ch;margin:1em auto;padding-left:1.5em}li{padding:.28em 0 .28em .4em}li::marker{color:var(--rust);font-weight:bold}
+code{font: .9em "DejaVu Sans Mono",monospace;background:#e5ebe8;padding:2px 4px;overflow-wrap:anywhere}
+main,.wrap{width:min(1160px,92%);margin:auto}
+header{background:#0c2936;color:white}
+.meta,.labhead,nav,.label,.eyebrow{font:700 12px/1.4 'DejaVu Sans',sans-serif;text-transform:uppercase;letter-spacing:.115em}
+.meta,.labhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a0ddcb;padding:25px 0}
+.meta{border-bottom:1px solid #335361}.meta span:last-child{color:#fff0cc}
+.hero{display:grid;grid-template-columns: .94fr 1.08fr;align-items:center;gap:38px;padding:46px 0 52px}
+h1,h2,h3{font-family:Georgia,"DejaVu Serif",serif;letter-spacing:-.04em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,4.5vw,65px);color:#fff9e9}
+.hero p{font-size:18px;line-height:1.6;color:#d6e7eb;margin:22px 0 0}.hero strong{color:#ffc66c}
+nav{background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.065em}
+nav div{display:flex;overflow:auto;align-items:center;justify-content:space-between;gap:22px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:18px 0 15px;border-bottom:3px solid transparent}nav a:hover,nav a.active{border-color:var(--rust);color:var(--rust)}
+section{padding:66px 0 36px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(36px,4.3vw,54px);margin:0 0 34px}h3{font-size:clamp(26px,3vw,35px);margin:46px 0 22px}
+.eyebrow{display:block;margin:0 0 13px;color:var(--rust);letter-spacing:.16em}
+figure{margin:30px auto;max-width:1050px}img,svg{display:block;width:100%;height:auto}
+figure img{border-radius:5px}figure a{cursor:zoom-in}figcaption,.lab p{font-size:14px;color:#455f69;line-height:1.55;margin:10px auto 0;max-width:100ch}
+header figure{margin:0}header figcaption,header a,.lab p{color:#c2d8db}header figcaption{font-size:13px}header a:hover{color:white}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px auto;max-width:1050px}.pair figure{margin:0}.pair figcaption{grid-column:1/-1;margin:0 auto}
+.jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{padding:5px 14px;background:#e0eee9;border:1px solid #b5d7c8;font-size:14px;font-weight:bold;border-radius:5px;text-decoration:none}
+.scroller{margin:26px 0 34px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:740px;font-size:15px;line-height:1.55;table-layout:fixed;background:white}
+th,td{text-align:left;vertical-align:top;padding:15px 16px;border-right:1px solid var(--line);overflow-wrap:anywhere}th{color:white;background:var(--ink)}td{border-top:1px solid var(--line)}
+tr:nth-child(even) td{background:#f1f5f2}td:first-child{font-weight:bold;color:#173944}tr>:last-child{border-right:none}
+tr>*:first-child{width:20%}#evidence tr>*:nth-child(2){width:17%}#evidence tr>*:first-child{width:32%}
+#priorities tr>*:first-child{width:66px}#priorities td:first-child{color:var(--rust);font-size:23px;text-align:center}
+.five{min-width:1080px}.five tr>*:first-child{width:14%}
+#engines h3{margin-top:60px;padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:0}
+#engines figure:has(img[src$="godot.png"]){max-width:683px}
+#engines figure:has(img[src$="unity.jpg"]){max-width:850px}
+.lab{background:#0c2936;border-radius:8px;color:#fff;padding:0 24px 20px;margin:28px 0 8px}
+.labhead span{font-weight:normal;letter-spacing:.05em;color:#efffff;text-transform:none;font-size:14px}
+.measures,.controls{display:flex;gap:18px;justify-content:space-around;align-items:center;flex-wrap:wrap}
+.measures{padding:18px 0 24px}.measures span{font-size:15px;color:#c9dfdf}.measures b{font-size:26px;display:block;color:#ffc66c;font-variant-numeric:tabular-nums}
+.controls{padding:15px;background:#1c414d;border-radius:5px}label{font-size:15px}input,button,select{accent-color:#ffbd73;font:inherit;vertical-align:middle;cursor:pointer}select,button{background:#f8f5ea;padding:5px 9px;border:0;border-radius:4px;color:var(--ink);font-size:15px}
+input,select{margin-left:10px}.lab p{max-width:none}.controls button{background:#98dec6;font-weight:bold}
+#decision p:last-child,#next p:last-child,#orchard>p:has(em){font-size:15px;color:#415c60;max-width:none}
+#next{margin-bottom:48px}#next p:last-child{border-top:1px solid var(--line);margin-top:38px;padding-top:20px}
+#decision{padding-top:44px}
+@media(max-width:850px){:root{font-size:16px}.hero{grid-template-columns:1fr;gap:24px;padding:27px 0}header figure{max-width:620px}.meta{font-size:10px}.hero p{font-size:16px}section{padding:42px 0 24px}.lab{padding:0 10px 14px}.controls,.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px}.measures{padding:12px}.labhead{font-size:10px}.labhead span{font-size:11px}input,select{display:block;max-width:95%;margin:4px 0 0}figure{margin:18px 0}td:first-child,th:first-child{position:sticky;left:0;background:#e3efeb!important;color:var(--ink)}th,td{padding:11px}.pair{gap:7px}h3{margin-top:34px}#engines h3{margin-top:36px}.scroller{border-right:3px solid #76ae9f}}
+@media print{nav,.jump,.controls{display:none}body{font-size:11pt}.hero{display:block}header,header a,.hero p,.hero strong,header figure figcaption,.meta span:last-child,h1,.meta{color:black;background:white}figure,img,.pair,.lab,tr{break-inside:avoid}h2,h3{break-after:avoid}table,.five{min-width:0;font-size:8pt}th,td{padding:6px}.scroller{overflow:visible}*{print-color-adjust:exact}section{break-before:page;padding-top:12px}}
+@media(max-width:560px){.meta{display:block;line-height:1.9}.meta span{display:block}nav div{gap:16px}nav a{padding:13px 0 10px}}
+.choose{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 0}.choose span{font-size:15px;font-weight:bold;margin-right:8px}.choose button{border:1px solid #a5c4b9;background:#edf4ef;font-size:14px}.choose button[aria-pressed=true]{color:white;background:var(--jade)}
+.choose+.scroller{margin-top:12px}.five{font-size:14px;min-width:1158px}.five tr>*{padding:12px 10px}.five tr>*:first-child{width:12%}.five tr>*:nth-child(2){background:#dcf0e9;color:var(--ink);width:17%}.five.compact{font-size:16px;min-width:0}.five.compact tr>*{padding:16px}.five.compact tr>*:nth-child(2){width:41%}.five.compact tr>*:first-child{width:18%}
+#engines figure:has(img[src$="unity-editor.png"]){max-width:820px}
+#position{padding-top:40px}#position p:last-child,#strategy p:last-child{font-size:15px;color:#415c60;max-width:none}
+@media(max-width:660px){.five.compact{font-size:13px}.five.compact tr>*{padding:9px 6px;hyphens:auto}.five.compact tr>*:first-child{width:24%}.five.compact tr>*:nth-child(2){width:38%}.choose span{width:100%}.choose button{font-size:13px}.choose{gap:5px}}
+@media print{.choose{display:none}.five td[hidden],.five th[hidden]{display:table-cell!important}.five,.five.compact{min-width:0;font-size:7pt}.five.compact tr>*:nth-child(2){width:16%}.five.compact tr>*{padding:4px}}
+@media screen and (max-width:660px){
+.five.compact,.five.compact thead,.five.compact tbody{display:block;width:100%}
+.five.compact tr{display:grid;grid-template-columns:1fr 1fr}
+.five.compact tr>*:not([hidden]){display:block;width:100%!important;font-size:14px}
+.five.compact tr>:first-child{grid-column:1/-1;position:static;background:#204655!important;color:white}
+.five.compact thead tr>:first-child{display:none}
+}
+</style></head>
+<body id="top"><header><div class="wrap">
+<div class="meta"><span>World Foundry &nbsp; / &nbsp; Screensaver proposal</span><span>20 DEC 2026 &nbsp; · &nbsp; Wind Orchard</span></div>
+<div class="hero"><div><h1>Wind Orchard</h1><p><strong>Build the field from one shared rotor mesh.</strong> Each pinwheel keeps its own motion. The level creator places linked copies, the exporter can prepare fixed scenery, and the existing player can draw the first version. Measure that version before considering GPU instancing.</p></div><figure><a href="../plans/2026-12-15-gompa-village-climb/engine/still-24.png" rel="noopener" target="_blank" title="Open full size"><img alt="Cloudgate Gompa in World Foundry, with the clock tower above repeated houses and prayer flags" src="../plans/2026-12-15-gompa-village-climb/engine/still-24.png"/></a><figcaption>World Foundry · Cloudgate Gompa · <a href="../plans/2026-12-15-gompa-village-climb.md">PC engine capture</a>. Look at the recurring houses, then at the unique cliff under them. Those two workloads deserve different treatment.</figcaption></figure></div></div></header>
+<nav aria-label="Chapters"><div class="wrap"><a href="#orchard">Design</a><a href="#priorities">Features</a><a href="#evidence">21 clocks</a><a href="#alternatives">Examples</a><a href="#renderer">Renderer</a><a href="#test">Validation</a><a href="#next">Decision</a></div></nav><main>
+
+
+
+<section id="orchard"><span class="eyebrow">01 &nbsp; / &nbsp; Design</span><h2>A clock in the wind</h2>
+<p><strong>A clock without a village.</strong> Above a sea of blue-green slopes, tiny folded blades catch sunlight in ribbons of saffron, coral and ivory. At ground level one wheel fills the frame. As the camera rises, its neighbours reveal the outline of a clock. Twelve taller brass markers ring a quiet clearing. Two dark hands keep the time legible even when every wheel is still.</p>
+<div class="lab">
+ <div class="labhead"><b>WIND ORCHARD &nbsp; / &nbsp; PLAN VIEW</b><span>Illustration · one opaque rotor type</span></div>
+ <div id="field"><img src="2026-12-20-wind-orchard/orchard.svg" alt="Wind Orchard model"></div>
+ <div class="measures" aria-live="polite"><span><b id="visible"></b> inside frame</span><span><b id="submitted"></b> rotors sent</span><span><b id="excess"></b> outside frame</span><span><b id="batches"></b> modelled draws</span></div>
+ <div class="controls">
+ <label>Rotors <select id="density"><option>64</option><option>128</option><option selected>256</option><option>512</option></select></label>
+ <label>Group by <select id="grid"><option value="1">Whole field</option><option value="2">2 × 2</option><option selected value="4">4 × 4</option><option value="8">8 × 8</option><option value="16">16 × 16</option></select></label>
+ <label>Camera position<input id="pan" type="range" min="0" max="100" value="24"></label>
+ <button type="button" id="restore">Reset</button>
+ </div>
+ <p>Move the white camera frame. This hypothetical model assumes one draw per occupied cell the frame touches. Ordinary independent actors can require more draws. The count uses centres only and ignores posts, shadows, occlusion and capacity limits.</p>
+</div>
+<script>
+(function(){
+const get=id=>document.getElementById(id);
+let seed=271;
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+const points=[],colors=['#ffc158','#fe9067','#ff6f5c','#fff1cb','#75e5d1'];
+for(let j=0;j<21;j++)for(let i=0;i<36;i++){
+ const x=(i+.5+(rand()-.5)*.54)*30, y=(j+.5+(rand()-.5)*.54)*25;
+ if(Math.hypot(x-540,y-262)<120 || Math.abs(x-545-155*Math.sin(y/99-2.58))<30)continue;
+ const k=Math.floor(6+y*.012+.92*Math.sin(x/144)+rand()*.82)%5;
+ points.push([x,y,Math.floor(rand()*90),colors[k]]);
+}
+for(let i=points.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[points[i],points[j]]=[points[j],points[i]]}
+function draw(){
+const n=+get('density').value,g=+get('grid').value, x0=672*get('pan').value/100, y0=124,w=408,h=277;
+let s='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top down pinwheel orchard with a dial at 10:08, a white camera frame and teal active cells" viewBox="0 0 1080 525"><defs><g id="wheel">'+[0,90,180,270].map(a=>'<g transform="rotate('+a+')"><path d="M0 0L-3 -9L6 -8L4 -3Z" fill="currentColor"/><path d="M0 0L6 -8L4 -3Z" fill="#0f2734" fill-opacity=".42"/></g>').join('')+'<circle r="1.6" fill="#ffeaa9"/></g></defs><rect width="1080" height="525" fill="#112e37"/>';
+for(let i=0;i<12;i++)s+='<path d="M0 '+(i*54-90)+'q240 110 485 20t595 45" fill="none" stroke="#366063" opacity=".34" stroke-width="2"/>';
+let cw=1080/g,ch=525/g, cells=new Set(),used=new Set(),inside=0,sent=0;
+for(let i=0;i<g;i++)for(let j=0;j<g;j++){
+ let a=i*cw,b=j*ch, on=(a<x0+w&&a+cw>x0&&b<y0+h&&b+ch>y0);
+ if(on)cells.add(i*g+j);
+ s+='<rect x="'+a+'" y="'+b+'" width="'+cw+'" height="'+ch+'" stroke="#8ca9aa" stroke-opacity=".32" fill="'+(on?'#205958':'none')+'" fill-opacity=".9"/>';
+}
+for(let [x,y,r,c] of points.slice(0,n)){
+ const k=Math.floor(x/cw)*g+Math.floor(y/ch),hit=cells.has(k);
+ if(hit){sent++;used.add(k)}
+ if(x>=x0&&x<x0+w&&y>=y0&&y<y0+h)inside++;
+ s+='<use href="#wheel" style="color:'+c+'" opacity="'+(hit?1:.48)+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+r+')"/>';
+}
+s+='<g transform="translate(540 262)"><circle r="106" fill="#092535" stroke="#c99956" stroke-width="2"/><circle r="83" fill="#f7e7be"/>';
+for(let i=0;i<12;i++)s+='<rect x="-3" y="-101" width="6" height="13" rx="3" transform="rotate('+i*30+')" fill="#ffc565"/>';
+s+='<path d="M-39 -26L0 0L54 -49" fill="none" stroke="#0b3443" stroke-width="11" stroke-linecap="round"/><circle r="8" fill="#dd6247"/></g><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" stroke="white" stroke-width="3" fill="none"/></svg>';
+get('field').innerHTML=s;
+get('visible').textContent=inside;get('submitted').textContent=sent;get('excess').textContent=sent-inside;get('batches').textContent=used.size
+}
+for(let id of ['density','grid','pan'])get(id).oninput=draw;
+get('restore').onclick=()=>{get('density').value=256;get('grid').value=4;get('pan').value=24;draw()};draw()
+})()
+</script>
+<p><em>Original plan view · a design study for the proposed level, 20 December 2026. The <a href="2026-12-20-wind-orchard.html#orchard">browser study</a> lets you move the camera window, change density and vary cell size. Its numbers describe geometry and groups, never predicted FPS.</em></p>
+
+<p><strong>Give the motion a reason.</strong> The short hand points at the hour sector. A travelling ripple follows the minute hand around the field. On the hour, the ripple reaches all twelve brass markers, then recedes. Wind changes blade phase, never clock accuracy. In the Journey view the camera crosses a ridge, slips along a deliberately empty lane and climbs to reveal the dial. At night, use high contrast on the hands and low-intensity tips on the blades. A future bloom experiment can use the same scene.</p>
+<p><strong>Keep the prototype small.</strong> Generate one folded, closed rotor mesh and one stationary post. Keep the posts separate for the baseline. Prepare a second version with stationary posts merged by cell. Use one opaque rotor material with vertex colour and a single neutral tint for the first comparison. Give the posts and rotors clearance at all phases. Use a deterministic list with well-spaced early entries so 64, 128, 256 and 512 placements preserve the original positions. Reserve an area for the dial and a camera lane. Keep hero markers, hands and camera as normal actors.</p>
+<p><strong>Start offline.</strong> Follow the <a href="../plans/2026-12-20-offline-mesh-reuse.md">mesh reuse plan</a>. First share source geometry and verify the packed assets. Then compare separate and merged posts with the rotors still moving. Merging the rotors themselves would lock their relative poses. Only a remaining measured bottleneck could justify further runtime work.</p>
+</section><section id="priorities"><span class="eyebrow">02 &nbsp; / &nbsp; Features</span><h2>Choosing a feature</h2>
+<p>These priorities reflect the scattered-object brief. The ranking changes if the goal becomes bringing light and depth to existing villages. Effort describes which systems would change, without assuming a delivery schedule.</p>
+<div aria-label="02 · Choosing a feature" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Rank</th>
+<th>Feature and visual payoff</th>
+<th>Existing foundation → missing step</th>
+<th>Risk and useful first test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><strong>Reuse rotor geometry and merge stationary posts offline.</strong></td>
+<td>Linked meshes and existing Mesh Name references → deterministic duplicate reporting and optional static merges.</td>
+<td>Compare package size and visible work separately. Keep rotors independently animated.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><strong>Measure the ordinary renderer.</strong></td>
+<td>Use existing FPS, draw, triangle and upload counters.</td>
+<td>Request additional instrumentation only if the measurements cannot explain the bottleneck.</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td><strong>Scatter and density controls</strong>. Fields feel arranged even at low counts.</td>
+<td>Python placement → linked prototypes, stable seed, exclusion zones and inspection in Blender.</td>
+<td>Tooling first. Test nested density presets and camera clearance without changing a backend.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td><strong>Contact shading and baked occlusion</strong>. Buildings sit on the ground and eaves read at noon.</td>
+<td>Vertex colour and fill → shared bake workflow, then a separate occlusion channel only if required.</td>
+<td>Art first. Check seams, moving objects, day and night, texture budget and double darkening.</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><strong>Material animation</strong>. Convey motion in water, signs and cloth without moving whole actors.</td>
+<td><a href="../../wfsource/source/game/actor.cc">Opacity currently writes slot 0</a> → <a href="../plans/2026-12-12-material-animation-mailboxes.md">UV offsets and indexed controls</a>.</td>
+<td>Medium. Verify atlas boundaries, mip seams, phase reset and batch breaks at the Gompa waterfall.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><strong>Smooth surfaces and LOD</strong>. Curved pottery and flowers survive close camera passes.</td>
+<td>Mesh normals and scripted swaps → smooth normal authoring, footprint-based detail and hysteresis.</td>
+<td>Medium. Use the <a href="../plans/2026-10-31-baseline-utah-teapots.md">teapot ladder</a>. Shading smooths the interior. Curved outlines need geometry or a different representation.</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td><strong>Bloom and glow</strong>. Bright objects bleed gently into the night sky.</td>
+<td>Luminous artwork → downsample, blur and composite with controlled exposure.</td>
+<td>High bandwidth risk. Compare inexpensive halos against a half-resolution pass with a readable dial.</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td><strong>Reusable effects and artist tools</strong>. Smoke, glow insects and spray can move between scenes.</td>
+<td>Existing emitters, deformers and translucent compositor → lifetime curves, preview and budgets.</td>
+<td>Sorting and overdraw can dominate. Begin with one reusable effect and test against the current one.</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td><strong>Scene interchange and visual authoring</strong>. Bring in a decorated scene with fewer manual steps.</td>
+<td><a href="../plans/2026-04-16-blender-level-roundtrip.md">Blender round trip</a> → <a href="../plans/2026-07-05-gltf-import-export.md">glTF proposal</a>, reusable scene templates and parameter previews.</td>
+<td>Broad scope. Start with transforms and materials on one prototype. Round-trip and compare before adding animation.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why defer a general shader graph, virtualized geometry and real-time GI?</strong> Each would create a large renderer or tooling commitment before we know which constraint the next landscape hits. If a day/night art trial shows that contact shading transforms more scenes than object density, move rank 4 to the front. If a fixed-view trace shows texture or fill pressure, prioritize sampling and overdraw over submission.</p>
+<h3>Evidence that could overturn the recommendation</h3>
+<p><strong>19.98 → 29.74 → 19.97 presented FPS</strong> on Cast1 in <a href="2026-12-12-gompa-30-fps-and-snow-summary.md">Cloudgate Gompa’s terrace experiment</a>. Three fixed-view runs used 20 seconds of warm-up and 30 seconds of measurement each, with atlas mipmaps off, on and off. Reducing terrace triangles alone did little. A different experiment cut waterfall draws from about 287 to 228 while two representative engine windows changed only from 18.87 to 19.97 FPS. These were earlier builds. They illustrate why draw counts alone make a poor success criterion.</p>
+<p><strong>59.33 → 59.24 → 59.62 engine FPS</strong> in <a href="../diagnostics/mondriaan-2026-12-20/fill/README.md#cast1--live-comparison">Pier Boogie’s fill experiment</a>. Cast1, Still, Day, 30 houses, 0% → 100% → 0% fill, six complete five-second windows per setting. The difference was smaller than baseline drift. That experiment measures fill strength. The <a href="../plans/2026-12-20-pier-boogie-zero-textures.md">independent texture-removal comparison</a> is a separate question. Neither experiment measures instancing or compares engines.</p>
+</section><section id="evidence"><span class="eyebrow">03 &nbsp; / &nbsp; 21 clocks</span><h2>What the 21 clocks reveal</h2>
+<p>Source snapshot <code>c12e24bcc</code> · <a href="../../wflevels/clocks-menu.manifest">Clocks roster</a> · 20 December 2026.</p>
+<p>I counted reuse twice. The answer depends on where you look.</p>
+<div aria-label="03 · What the 21 clocks reveal" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th style="text-align:right">Result</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many objects reference a model file?</td>
+<td style="text-align:right"><strong>2,162</strong></td>
+<td>Includes hidden variants, helpers with meshes and off-camera objects.</td>
+</tr>
+<tr>
+<td>How many names are distinct within their own levels?</td>
+<td style="text-align:right"><strong>2,033</strong></td>
+<td>Only <strong>3 of 21</strong> levels already reuse names. An offline export audit can find repeated geometry under different names.</td>
+</tr>
+<tr>
+<td>How many packed model payloads are distinct within those levels?</td>
+<td style="text-align:right"><strong>1,554</strong></td>
+<td><strong>15 of 21</strong> levels contain byte-identical models under separate asset IDs.</td>
+</tr>
+<tr>
+<td>How many copies beyond the first?</td>
+<td style="text-align:right"><strong>479</strong></td>
+<td>23.6% of the 2,033 model records, totalling <strong>1,889,584 bytes</strong> before packaging effects. This is a lead for investigation, not an APK saving or draw count.</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="2026-12-20-wind-orchard/mesh-reuse.svg" rel="noopener" target="_blank" title="Open full size"><img alt="Bar chart of grouped references versus references used once for seven levels" src="2026-12-20-wind-orchard/mesh-reuse.svg"/></a></figure>
+<figure><a href="2026-12-20-wind-orchard/payloads.svg" rel="noopener" target="_blank" title="Open full size"><img alt="Stacked bars showing the duplicate binary model records within seven clocks" src="2026-12-20-wind-orchard/payloads.svg"/></a></figure>
+<p><strong>The reversal is useful.</strong> Cuckoo Village shares the same house file across 24 references. Its packed models contain no further exact duplicates. Pier Boogie has 144 names for 144 references, yet only 82 distinct model payloads. Lantern Bridge has 87 names and 67 unique payloads. That does not tell us which trees can share a draw. It tells us to examine the actual model and its material state.</p>
+<figure><a href="../plans/2026-11-24-metronome-forest/day-lamps-off.png" rel="noopener" target="_blank" title="Open full size"><img alt="Metronome Forest day view with twelve columns of five metronomes" src="../plans/2026-11-24-metronome-forest/day-lamps-off.png"/></a><figcaption>World Foundry · <a href="../plans/2026-11-24-metronome-forest.md">Metronome Forest on PC</a>. Sixty visible pendulums can show a phase wave even though only two pendulum variants need inspection.</figcaption></figure>
+
+<h3>A better first test than a new landscape</h3>
+<p>The <a href="../../wflevels/metronome_forest/generate.py">Metronome Forest generator</a> creates a fresh Blender mesh for each actor. It builds <strong>60 plain and 60 green pendulums</strong> and selects one variant at each position according to the minute. The <a href="../../wftools/wf_blender/export_level.py">exporter</a> reuses a mesh when objects share a Blender datablock. Creating fresh datablocks sidesteps that optimization. The binary audit finds two identical groups of 60, each internally equal. At minute 08 the script selects eight green and 52 plain. We should see 60 pendulums, never 120.</p>
+<p><strong>The hidden cost comes before drawing.</strong> The <a href="../../wflevels/metronome_forest/metronome_forest.lev">exported director</a> contains <strong>144 zero-amplitude fish deformation calls</strong> across 120 pendulum variants and 24 case columns. The <a href="../../engine/stubs/scripting_zforth.cc">zForth binding</a> passes both zeroes through. For valid actors, <a href="../../wfsource/source/renderassets/rendacto.cc">RenderActor3D::Deform</a> requests <a href="../../wfsource/source/gfx/rendobj3.hpi">writable vertices</a>, setting <code>STATIC_DEFORMED</code>. The <a href="../../wfsource/source/renderassets/mesh_deformer.cc">fish code</a> still writes positions and recomputes normals. The <a href="../../wfsource/source/gfx/glpipeline/static_mesh.cc">static path</a> requires <code>STATIC_BAKEABLE</code>. That is a source finding. The 144 call sites do not measure execution cost or prove how many draws occur.</p>
+<ol>
+<li><strong>Share source meshes first.</strong> Keep the 120 actors, scripts, rotations, visibility and all deformation calls unchanged. Reuse one plain mesh and one green mesh. Compare packed models and reference images. Expect 118 fewer model records if both sets share one asset slot.</li>
+<li><strong>Isolate zero-amplitude deformation separately.</strong> Hold mesh reuse fixed. Compare fresh actors with and without the calls, checking positions, normals, lighting and static eligibility. Disabling calls on already modified actors does not restore the original static state.</li>
+<li><strong>Measure ordinary rendering.</strong> If it meets the target, stop. Consider an instanced comparison only if submission still limits independent motion. At minute 08, eight green and 52 plain pendulums must remain visible across every rendering variant.</li>
+</ol>
+<p><strong>Reproduce the census.</strong> Run <code>python3 docs/investigations/2026-12-20-wind-orchard/mesh_census.py c12e24bcc</code> in the checkout. <a href="2026-12-20-wind-orchard/mesh_census.py">Script</a> · <a href="2026-12-20-wind-orchard/mesh_census.csv">21-row CSV</a> · <a href="../../wftools/levcomp-rs/src/lev_parser.rs">level compiler lookup</a> · <a href="../../wftools/levcomp-rs/src/lvl_writer.rs">asset registration</a>.</p>
+<p>The script reads the first Mesh Name field per exported object, matching the compiler’s first-field lookup. It scans the committed standalones for bounded model assets with a vertex block, checks length fields, drops the outer asset ID and compares complete model bytes. For every clock the number of matched records equals the distinct source name count. This is a check on this exporter and roster, not a general binary parser. It misses geometric lookalikes with different vertex order, baked positions or materials. Counts restart per level. Reusing a file, reusing GPU storage and submitting one draw are three separate decisions.</p>
+</section><section id="alternatives"><span class="eyebrow">04 &nbsp; / &nbsp; Examples</span><h2>How other engines draw repeated objects</h2>
+<h3>Placement and variation</h3>
+<p>Unreal separates <strong>where</strong> to place things from <strong>how</strong> to draw them. Its <a href="https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview-for-unreal-engine" rel="noopener" target="_blank">Procedural Content Generation framework</a> processes points with attributes such as density. A designer can reject a steep slope, thin the field beside a path and keep a manually placed centrepiece. Static Mesh Foliage and <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine" rel="noopener" target="_blank">ISM or HISM components</a> organize repeated meshes. Per-instance data can change a material without creating a material for every object.</p>
+<p><strong>Trade-off.</strong> HISM’s static hierarchy suits large stationary populations. Movement changes that calculation. Unreal’s <a href="https://dev.epicgames.com/documentation/unreal-engine/rendering-features-reference" rel="noopener" target="_blank">mobile rendering table</a> excludes Nanite and Lumen on the listed standard mobile paths. A desktop rock vista says little about a Chromecast. For a browser, distinguish <a href="https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-in-unreal-engine" rel="noopener" target="_blank">Pixel Streaming</a> from World Foundry’s local WebGL execution. Streaming adds a rendering host and a network dependency.</p>
+<h3>Drawing in groups</h3>
+<figure><a href="2026-12-20-wind-orchard/unity.jpg" rel="noopener" target="_blank" title="Open full size"><img alt="Unity instanced spheres demo and its statistics overlay" src="2026-12-20-wind-orchard/unity.jpg"/></a><figcaption>Unity Technologies · <a href="https://docs.unity3d.com/2019.4/Documentation/Manual/GPUInstancing.html" rel="noopener" target="_blank">GPU instancing demo, archived 2019.4 manual</a>. The historical screenshot illustrates the statistics overlay. The API assessment uses Unity 6.</figcaption></figure>
+
+<p>Unity gives both the artist and programmer a route to repeated geometry. Terrain details expose variation while <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/GPUInstancing.html" rel="noopener" target="_blank">GPU instancing</a> and <a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Graphics.RenderMeshInstanced.html" rel="noopener" target="_blank">RenderMeshInstanced</a> give more explicit control. The latter culls and sorts a group by its bounds. A visible corner can keep a large group alive. The <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/FrameDebugger.html" rel="noopener" target="_blank">Frame Debugger</a> complements the <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/Profiler.html" rel="noopener" target="_blank">Profiler</a> by showing which events built an individual frame.</p>
+<p><strong>Trade-off.</strong> The <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/SRPBatcher.html" rel="noopener" target="_blank">SRP Batcher</a> reduces state setup costs. Instancing reduces repeated submissions. These optimizations are distinct, and pipeline compatibility decides which path runs. Unity 6.0’s <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/urp/gpu-resident-drawer.html" rel="noopener" target="_blank">URP GPU Resident Drawer</a> requires Forward+ and compute support and excludes OpenGL ES. Ordinary supported instancing is the more useful reference for this project.</p>
+<p><strong>Useful diagnostic.</strong> Have the build report list candidate groups, object names, materials, estimated runs and why each excluded object must remain independent. Compare these estimates with actual frame counters.</p>
+<h3>A portable starting point</h3>
+<figure><a href="2026-12-20-wind-orchard/godot.png" rel="noopener" target="_blank" title="Open full size"><img alt="Godot 3D editor showing a target surface populated with tree meshes" src="2026-12-20-wind-orchard/godot.png"/></a><figcaption>Godot contributors · <a href="https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html" rel="noopener" target="_blank">Populate in MultiMeshInstance3D</a>. The artist chooses a source object, target surface, count and variation.</figcaption></figure>
+
+<p><a href="https://docs.godotengine.org/en/stable/classes/class_multimesh.html" rel="noopener" target="_blank">MultiMesh</a> gives a mesh a collection of transforms, colours and custom data. The <a href="https://docs.godotengine.org/en/stable/tutorials/performance/vertex_animation/animating_thousands_of_fish.html" rel="noopener" target="_blank">fish tutorial</a> passes individual phases and speed into a shared vertex animation. That maps directly to a gust rolling across pinwheels. This explicit interface fits World Foundry’s generators and limited set of shader families.</p>
+<p><strong>Trade-off.</strong> Godot’s <a href="https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html" rel="noopener" target="_blank">automatic instancing</a> is specific to Forward+ in the cited documentation. The <a href="https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html" rel="noopener" target="_blank">web renderer</a> uses Compatibility. Explicit MultiMesh has <a href="https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html" rel="noopener" target="_blank">group visibility</a>. Partition large fields by space and measure how many extra objects each visible cell draws.</p>
+<p><strong>Useful distinction.</strong> World Foundry already records the mesh and transform on each actor. Use those existing fields as the source of truth. Only consider a compiled group representation if later measurements justify a backend change.</p>
+<p><a href="https://developer.playcanvas.com/user-manual/graphics/advanced-rendering/hardware-instancing/" rel="noopener" target="_blank">PlayCanvas hardware instancing</a> exposes the buffer directly. A matrix is easy to inspect. Compact position and scale data become worthwhile only after measuring upload or memory pressure. Its <a href="https://playcanvas.com/products/editor" rel="noopener" target="_blank">browser editor</a> also makes real-time collaboration an everyday authoring workflow, an important competitor for <code>wf-edit</code>.</p>
+<p>Bevy’s <a href="https://bevy.org/examples/shaders/automatic-instancing/" rel="noopener" target="_blank">automatic instancing example</a> uses shared mesh and material handles on ordinary entities. A tag supplies an index for per-instance variation. The artist or level script need not manage every draw. Its <a href="https://bevy.org/" rel="noopener" target="_blank">Rust ECS</a> separates simulation identity from rendering decisions.</p>
+</section><section id="renderer"><span class="eyebrow">05 &nbsp; / &nbsp; Renderer</span><h2>What can be done offline?</h2>
+<figure><a href="2026-12-20-wind-orchard/paths.svg" rel="noopener" target="_blank" title="Open full size"><img alt="Creator and exporter prepare shared assets and static scenery before any optional GPU work" src="2026-12-20-wind-orchard/paths.svg"/></a></figure>
+<p><strong>Proposed Blender workflow.</strong> Leave Mesh Name blank on real rotor geometry. The exporter would write one file per distinct exported model and fill in the references automatically. If one matching rotor is named <code>rotor.iff</code>, prefer that name. Repeated explicit names must agree byte for byte or fail before overwriting anything. Imported helper boxes remain excluded. The <a href="../plans/2026-12-20-offline-mesh-reuse.md">export plan</a> covers conflicts and order-independent tests.</p>
+<p><strong>Reusing <code>rotor.iff</code> is sufficient for asset reuse in one slot.</strong> The <a href="../../wftools/wf_blender/export_level.py">exporter</a> reuses linked mesh datablocks. The <a href="../../wftools/levcomp-rs/src/asset_registry.rs">compiler</a> looks up the lowercased filename and room slot. A hundred references in that slot can resolve to one packed model. The creator supplies placement and independent behaviour with existing actors.</p>
+<p><a href="../../wfsource/source/game/actor.cc">Actor binding</a> still constructs an individual render object. The <a href="../../wfsource/source/gfx/rendobj3.cc">mesh reader</a> allocates its own vertex and material arrays. On GL, changing the model-view matrix flushes pending geometry. Packed size, live geometry memory and draw count therefore need separate measurements.</p>
+<div aria-label="05 · What can be done offline?" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Work done before launch</th>
+<th>Player impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Link identical geometry and place each copy independently.</td>
+<td>Existing actors and ordinary draws.</td>
+</tr>
+<tr>
+<td>Export</td>
+<td>Proposed exact duplicate detection with full byte and binding checks. Bake compatible fixed decorations in small cells.</td>
+<td>Existing meshes. A static merge trades independent control and potentially memory for fewer submissions.</td>
+</tr>
+<tr>
+<td>Compile</td>
+<td>Preserve asset slot lifetimes and validate dependencies. Report candidate groups and exclusions offline.</td>
+<td>No runtime duplicate search.</td>
+</tr>
+<tr>
+<td>Only if justified</td>
+<td>Prepare group membership, bounds and fixed transforms offline for an approved instancing experiment.</td>
+<td>The renderer must still handle changing poses, view visibility, exceptional state and actual GPU submission.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Conditional renderer experiment</h3>
+<p>The following notes apply only if ordinary rendering misses the target because of draw submission. They are outside the initial level work. A memory bottleneck alone would call for evaluating immutable geometry sharing separately.</p>
+<p><strong>The obstacle is the index list.</strong> Inspect <a href="../../wfsource/source/gfx/renderer_backend.hp">the backend contract</a>, <a href="../../wfsource/source/gfx/glpipeline/static_mesh.cc">static mesh selection</a>, <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL submission</a> and <a href="../../wfsource/source/gfx/metal/backend_metal.mm">Metal submission</a>. The shared GL path streams triangles or reuses baked vertices. For eligible baked runs the CPU can still test faces against the current view, upload surviving indices and call <code>glDrawElements</code>. The streamed path calls <code>glDrawArrays</code>. Metal submits its own triangle batches. The inspected interface has no corresponding instanced draw operation.</p>
+<p>Rotate two identical pinwheels differently. A face can point towards the camera in one and away in the other. Reusing the first pinwheel’s surviving triangle list for the entire field would make pieces disappear. <strong>Start with a complete shared index list and test hardware face culling against the ordinary reference.</strong> Verify winding, coordinate conversion and double-sided behaviour. Keep mirrored scales, dynamic deformation, cutouts, transparency, mattes and unverified custom programs on their existing paths initially.</p>
+<div aria-label="Conditional renderer experiment" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Proposed change</th>
+<th>Boundary and correctness condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compiler group identity</td>
+<td>Prepare candidates offline by mesh, slot, texture page, shader, pass, lighting, palette, LOD and depth and cull state. Preserve ordering barriers.</td>
+</tr>
+<tr>
+<td>Placement data</td>
+<td>Begin with translation, rotation and positive uniform scale. Transform normals consistently. Keep tint optional and default to white. Use a stable ID independent of draw order. Validate bounds over the full spin.</td>
+</tr>
+<tr>
+<td>Runtime visibility</td>
+<td>Use prepared cell membership. Reject invisible cells, update moving poses and fall back to ordinary draws for changed or incompatible state. Respect backend limits.</td>
+</tr>
+<tr>
+<td>GL, GLES and WebGL 2</td>
+<td>Use an instanced attribute stream and <a href="https://docs.gl/es3/glDrawElementsInstanced" rel="noopener" target="_blank">indexed instanced draws</a>. Check available attributes and reset <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext/vertexAttribDivisor" rel="noopener" target="_blank">divisors</a> on ordinary draws. Rebuild buffers on context loss. <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext/drawElementsInstanced" rel="noopener" target="_blank">WebGL 2 call</a>.</td>
+</tr>
+<tr>
+<td>Metal</td>
+<td>Provide a separate per-instance buffer and <a href="https://developer.apple.com/documentation/metal/mtlrendercommandencoder/drawprimitives%28type%3Avertexstart%3Avertexcount%3Ainstancecount%3Abaseinstance%3A%29" rel="noopener" target="_blank">instance count</a>. Retain storage until in-flight frames finish. Check matrix convention and GPU capture independently.</td>
+</tr>
+<tr>
+<td>Fallback and counters</td>
+<td>Unsupported backends submit ordinary copies using the same placement list. Never silently lose an object. Extend <a href="../../wfsource/source/game/runtime_profile.hp">existing counters</a> with submitted copies, groups, bytes updated, skipped cells and reasons for splits. Count real backend draws.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Where smaller groups pay off</h3>
+<figure><a href="2026-12-20-wind-orchard/cells.svg" rel="noopener" target="_blank" title="Open full size"><img alt="A fixed viewport over 450 objects, comparing one cell, a four by four grid and a twelve by twelve grid" src="2026-12-20-wind-orchard/cells.svg"/></a></figure>
+<p>In this top-down model, 65 centres lie inside the orange window. One group sends all 450 objects. Six occupied visible cells send 158. Forty send 117. The last split saves 41 copies but adds 34 batches. The winner depends on mesh complexity and driver cost. The model uses points. Real cells must include the extent of blades and all their animation.</p>
+<p><strong>A hand-checkable budget.</strong> Assume 512 identical rotors, 48 triangles each, one opaque run, all visible, eight occupied cells and no capacity split. A separate draw per rotor means 512 rotor draws. One instanced draw per cell means eight. Both describe <strong>24,576 triangles</strong> before face tests. A 64-byte matrix per placement occupies 32 KiB. Rewriting all matrices at 60 updates per second moves 1.875 MiB/s before overhead. A second material or pass may multiply draws. Static merged geometry could also reach eight draws, at the expense of repeated vertices and independent transforms. These are arithmetic examples. The engine’s existing batching, culling and upload behaviour must be measured.</p>
+</section><section id="test"><span class="eyebrow">06 &nbsp; / &nbsp; Validation</span><h2>A test that can reject the idea</h2>
+<div aria-label="06 · A test that can reject the idea" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Hold fixed</th>
+<th>Change live</th>
+<th>Evidence to keep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source reuse</td>
+<td>Identical Metronome Forest actors, scripts and poses.</td>
+<td>For offline comparison build distinct and linked source variants separately.</td>
+<td>Actor references, packed IDs, bytes and matching views at 10:08:22, 10:59:59 and 11:00:00.</td>
+</tr>
+<tr>
+<td>Static batching</td>
+<td>Same moving rotors, camera and seed.</td>
+<td>Separate → merged → separate stationary posts.</td>
+<td>FPS windows, draws, triangles, uploads, cell visibility and visual parity.</td>
+</tr>
+<tr>
+<td>Conditional instancing</td>
+<td>Shared rigid prototypes and unchanged poses.</td>
+<td>Ordinary → instanced → ordinary. Force fallback.</td>
+<td>Visible faces, lighting, colour, pivots and restoration.</td>
+</tr>
+<tr>
+<td>Conditional submission test</td>
+<td>Wind Orchard, Still, Day, frozen phase.</td>
+<td>Change drawing mode alone at each density.</td>
+<td>Presented and engine FPS, draws, triangles, upload bytes and memory.</td>
+</tr>
+<tr>
+<td>Conditional motion test</td>
+<td>Same placement IDs, clock, amplitude and pose function.</td>
+<td>CPU ordinary vs CPU instanced. Then CPU vs shader motion with submission fixed.</td>
+<td>Phase and tip-position error, update CPU, bytes changed, illumination and motion through a full revolution.</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>Fixed density and scene time, identical camera rail and start offset.</td>
+<td>One group vs several cell sizes.</td>
+<td>FPS by camera segment, cells touched, copies submitted, culling errors and any visible popping.</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>Normal defaults, frame counter, both Still and Journey, Day, dusk and night.</td>
+<td>Exercise live count, wind and draw mode, then restore.</td>
+<td>Android Dream entry and wake, camera clearances, hardware WebGL 2 context recovery, desktop GL, macOS Metal and iOS Simulator. Record device and simulator separately.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Measurement rule.</strong> Compare file size on separate clean builds. For runtime comparisons switch prepared variants in the same running build. Expose post grouping, count, cell size, wind, camera, time and FPS as live controls. Add instancing and motion controls only for approved experiments. Measure isolated memory on fresh loads since two resident variants distort the result. Reset pose and camera to the same anchor. Warm up for 20 seconds after each switch. Record six complete five-second FPS windows per leg, A → B → A, twice. Run Cast1 and Cast2 through the <a href="../device-coordinator.md">coordinator</a> when available. Log resolution, refresh rate, clock, seed, feature values, thermal drift and capture method. Separate engine FPS from presented FPS. If reporting CPU time, normalize to scanlines at the recorded reference refresh and scanline count and label them as equivalents, not physical scanout.</p>
+<p><strong>Proposed go/no-go.</strong> Require the same visible objects, no new silhouette holes or material leaks, correct fallback and stable memory after repeated scene reloads. Aim for at least <strong>30 presented FPS in every complete five-second Journey window</strong> on each target TV at the selected default. For the instancing decision, require a repeatable gain beyond the two baselines’ drift or a higher density that still passes that floor. If both paths hit the refresh cap, compare sustainable density and render CPU before claiming any speedup. Reduce the default count if needed. If batching loses to a simpler alternative, retain the artwork and the cheaper path.</p>
+</section><section id="next"><span class="eyebrow">07 &nbsp; / &nbsp; Decision</span><h2>The next decision</h2>
+<p><strong>Start with the level creator and exporter.</strong> Validate two linked pendulum meshes in Metronome Forest, then test linked rotors and offline post batches in Wind Orchard. Keep the existing Mesh Name field and asset format. If the result meets the target, stop there. Any later proposal for shared runtime buffers or instanced draws needs measurements and explicit engine approval.</p>
+<p><strong>If the best next image is a single beautiful close-up</strong>, start with contact shading or the teapot normals comparison instead. Instancing can make room for more objects. It cannot make one facet round, make a shadow touch the ground or make a composition interesting.</p>
+<p><em>Design proposal only. The interactive drawing is a geometric model. The FPS measurements come from separate earlier experiments. No instancing implementation or benchmark is claimed.</em></p>
+</section></main><script>
+const links=document.querySelectorAll('nav a');
+function updateNav(){let active=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<125)active=i});if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=links.length-1;links.forEach((a,i)=>a.classList.toggle('active',i===active))}
+addEventListener("scroll",updateNav,{passive:true});updateNav()
+</script></body></html>

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/af034a2c0) | Expand Shackleton Shift with illustrated layouts, material references and a movement rehearsal |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/93b97f764) | Document the Lantern Bridge desktop rebuild and separate earlier Android evidence |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/abe032272) | Classify the completed Pier Boogie material work as a feature in the plan index |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/bb9fb7818) | Record Pier Boogie fill comparisons, platform checks and 21-clock deployment |
@@ -160,6 +161,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+af034a2c0	author	Will Norris
+af034a2c0	added	1
+af034a2c0	deleted	0
+af034a2c0	files	1
 93b97f764	author	Will Norris
 93b97f764	added	1
 93b97f764	deleted	1

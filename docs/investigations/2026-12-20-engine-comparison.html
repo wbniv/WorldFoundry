@@ -1,0 +1,868 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Foundry · Competitive analysis of six game engines</title>
+<style>:root{--ink:#112f3b;--paper:#fbfaf6;--jade:#07675d;--line:#ced9d6;--rust:#ae3c25;--pale:#e9f2ee;color:var(--ink);background:var(--paper);font:18px/1.64 "DejaVu Sans",sans-serif;scroll-padding-top:74px}
+*{box-sizing:border-box}body,figure,h1,h2,h3{margin:0}a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--rust)}
+strong,b,h1,h2,h3{font-weight:700}p,li{max-width:88ch}p{margin:1.1em auto}ol{max-width:88ch;margin:1em auto;padding-left:1.5em}li{padding:.28em 0 .28em .4em}li::marker{color:var(--rust);font-weight:bold}
+code{font: .9em "DejaVu Sans Mono",monospace;background:#e5ebe8;padding:2px 4px;overflow-wrap:anywhere}
+main,.wrap{width:min(1160px,92%);margin:auto}
+header{background:#0c2936;color:white}
+.meta,.labhead,nav,.label,.eyebrow{font:700 12px/1.4 'DejaVu Sans',sans-serif;text-transform:uppercase;letter-spacing:.115em}
+.meta,.labhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a0ddcb;padding:25px 0}
+.meta{border-bottom:1px solid #335361}.meta span:last-child{color:#fff0cc}
+.hero{display:grid;grid-template-columns: .94fr 1.08fr;align-items:center;gap:38px;padding:46px 0 52px}
+h1,h2,h3{font-family:Georgia,"DejaVu Serif",serif;letter-spacing:-.04em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,4.5vw,65px);color:#fff9e9}
+.hero p{font-size:18px;line-height:1.6;color:#d6e7eb;margin:22px 0 0}.hero strong{color:#ffc66c}
+nav{background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.065em}
+nav div{display:flex;overflow:auto;align-items:center;justify-content:space-between;gap:22px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:18px 0 15px;border-bottom:3px solid transparent}nav a:hover,nav a.active{border-color:var(--rust);color:var(--rust)}
+section{padding:66px 0 36px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(36px,4.3vw,54px);margin:0 0 34px}h3{font-size:clamp(26px,3vw,35px);margin:46px 0 22px}
+.eyebrow{display:block;margin:0 0 13px;color:var(--rust);letter-spacing:.16em}
+figure{margin:30px auto;max-width:1050px}img,svg{display:block;width:100%;height:auto}
+figure img{border-radius:5px}figure a{cursor:zoom-in}figcaption,.lab p{font-size:14px;color:#455f69;line-height:1.55;margin:10px auto 0;max-width:100ch}
+header figure{margin:0}header figcaption,header a,.lab p{color:#c2d8db}header figcaption{font-size:13px}header a:hover{color:white}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px auto;max-width:1050px}.pair figure{margin:0}.pair figcaption{grid-column:1/-1;margin:0 auto}
+.jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{padding:5px 14px;background:#e0eee9;border:1px solid #b5d7c8;font-size:14px;font-weight:bold;border-radius:5px;text-decoration:none}
+.scroller{margin:26px 0 34px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:740px;font-size:15px;line-height:1.55;table-layout:fixed;background:white}
+th,td{text-align:left;vertical-align:top;padding:15px 16px;border-right:1px solid var(--line);overflow-wrap:anywhere}th{color:white;background:var(--ink)}td{border-top:1px solid var(--line)}
+tr:nth-child(even) td{background:#f1f5f2}td:first-child{font-weight:bold;color:#173944}tr>:last-child{border-right:none}
+tr>*:first-child{width:20%}#evidence tr>*:nth-child(2){width:17%}#evidence tr>*:first-child{width:32%}
+#priorities tr>*:first-child{width:66px}#priorities td:first-child{color:var(--rust);font-size:23px;text-align:center}
+.five{min-width:1080px}.five tr>*:first-child{width:14%}
+#engines h3{margin-top:60px;padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:0}
+#engines figure:has(img[src$="godot.png"]){max-width:683px}
+#engines figure:has(img[src$="unity.jpg"]){max-width:850px}
+.lab{background:#0c2936;border-radius:8px;color:#fff;padding:0 24px 20px;margin:28px 0 8px}
+.labhead span{font-weight:normal;letter-spacing:.05em;color:#efffff;text-transform:none;font-size:14px}
+.measures,.controls{display:flex;gap:18px;justify-content:space-around;align-items:center;flex-wrap:wrap}
+.measures{padding:18px 0 24px}.measures span{font-size:15px;color:#c9dfdf}.measures b{font-size:26px;display:block;color:#ffc66c;font-variant-numeric:tabular-nums}
+.controls{padding:15px;background:#1c414d;border-radius:5px}label{font-size:15px}input,button,select{accent-color:#ffbd73;font:inherit;vertical-align:middle;cursor:pointer}select,button{background:#f8f5ea;padding:5px 9px;border:0;border-radius:4px;color:var(--ink);font-size:15px}
+input,select{margin-left:10px}.lab p{max-width:none}.controls button{background:#98dec6;font-weight:bold}
+#decision p:last-child,#next p:last-child,#orchard>p:has(em){font-size:15px;color:#415c60;max-width:none}
+#next{margin-bottom:48px}#next p:last-child{border-top:1px solid var(--line);margin-top:38px;padding-top:20px}
+#decision{padding-top:44px}
+@media(max-width:850px){:root{font-size:16px}.hero{grid-template-columns:1fr;gap:24px;padding:27px 0}header figure{max-width:620px}.meta{font-size:10px}.hero p{font-size:16px}section{padding:42px 0 24px}.lab{padding:0 10px 14px}.controls,.measures{display:grid;grid-template-columns:1fr 1fr;gap:12px}.measures{padding:12px}.labhead{font-size:10px}.labhead span{font-size:11px}input,select{display:block;max-width:95%;margin:4px 0 0}figure{margin:18px 0}td:first-child,th:first-child{position:sticky;left:0;background:#e3efeb!important;color:var(--ink)}th,td{padding:11px}.pair{gap:7px}h3{margin-top:34px}#engines h3{margin-top:36px}.scroller{border-right:3px solid #76ae9f}}
+@media print{nav,.jump,.controls{display:none}body{font-size:11pt}.hero{display:block}header,header a,.hero p,.hero strong,header figure figcaption,.meta span:last-child,h1,.meta{color:black;background:white}figure,img,.pair,.lab,tr{break-inside:avoid}h2,h3{break-after:avoid}table,.five{min-width:0;font-size:8pt}th,td{padding:6px}.scroller{overflow:visible}*{print-color-adjust:exact}section{break-before:page;padding-top:12px}}
+@media(max-width:560px){.meta{display:block;line-height:1.9}.meta span{display:block}nav div{gap:16px}nav a{padding:13px 0 10px}}
+.choose{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 0}.choose span{font-size:15px;font-weight:bold;margin-right:8px}.choose button{border:1px solid #a5c4b9;background:#edf4ef;font-size:14px}.choose button[aria-pressed=true]{color:white;background:var(--jade)}
+.choose+.scroller{margin-top:12px}.five{font-size:14px;min-width:1158px}.five tr>*{padding:12px 10px}.five tr>*:first-child{width:12%}.five tr>*:nth-child(2){background:#dcf0e9;color:var(--ink);width:17%}.five.compact{font-size:16px;min-width:0}.five.compact tr>*{padding:16px}.five.compact tr>*:nth-child(2){width:41%}.five.compact tr>*:first-child{width:18%}
+#engines figure:has(img[src$="unity-editor.png"]){max-width:820px}
+#position{padding-top:40px}#position p:last-child,#strategy p:last-child{font-size:15px;color:#415c60;max-width:none}
+@media(max-width:660px){.five.compact{font-size:13px}.five.compact tr>*{padding:9px 6px;hyphens:auto}.five.compact tr>*:first-child{width:24%}.five.compact tr>*:nth-child(2){width:38%}.choose span{width:100%}.choose button{font-size:13px}.choose{gap:5px}}
+@media print{.choose{display:none}.five td[hidden],.five th[hidden]{display:table-cell!important}.five,.five.compact{min-width:0;font-size:7pt}.five.compact tr>*:nth-child(2){width:16%}.five.compact tr>*{padding:4px}}
+@media screen and (max-width:660px){
+.five.compact,.five.compact thead,.five.compact tbody{display:block;width:100%}
+.five.compact tr{display:grid;grid-template-columns:1fr 1fr}
+.five.compact tr>*:not([hidden]){display:block;width:100%!important;font-size:14px}
+.five.compact tr>:first-child{grid-column:1/-1;position:static;background:#204655!important;color:white}
+.five.compact thead tr>:first-child{display:none}
+}
+</style></head>
+<body id="top"><header><div class="wrap">
+<div class="meta"><span>World Foundry &nbsp; / &nbsp; Engine research</span><span>20 DEC 2026 &nbsp; · &nbsp; Six engines</span></div>
+<div class="hero"><div><h1>World Foundry and the game engine market</h1><p><strong>Competitive analysis · six engines.</strong> World Foundry’s strongest case is a team that wants to build, edit and inspect a running 3D world together. Its biggest disadvantage is the amount of engineering a new team must supply before artists and designers can work independently.</p></div><figure><a href="../../tests/screenshots/wfedit_gizmo.png" rel="noopener" target="_blank" title="Open full size"><img alt="The World Foundry editor with a selected object, transform gizmo, scene list and properties" src="../../tests/screenshots/wfedit_gizmo.png"/></a><figcaption>World Foundry · <a href="../plans/2026-05-22-viewport-gizmo.md">Viewport editing</a>. The running scene, object hierarchy and editable properties share one window.</figcaption></figure></div></div></header>
+<nav aria-label="Chapters"><div class="wrap"><a href="#position">Position</a><a href="#engines">Engines</a><a href="#authoring">Authoring</a><a href="#systems">Gameplay</a><a href="#graphics">Rendering</a><a href="#delivery">Delivery</a><a href="#economics">Economics</a><a href="#strategy">Strategy</a></div></nav><main>
+
+
+
+<section id="position"><span class="eyebrow">01 &nbsp; / &nbsp; Position</span><h2>Where World Foundry can compete</h2>
+<p><strong>Godot is the closest overall competitor.</strong> It combines source access with a general editor, established 2D and 3D workflows, scripting and a broad export story. <strong>PlayCanvas is the closest competitor for browser collaboration.</strong> Unreal and Unity set a higher standard for production across disciplines. Bevy poses a different question for programmers who want to own the architecture. How much of a custom engine can they assemble from existing parts?</p>
+<p>World Foundry has an unusual combination of reusable object descriptions, a running game inside a shared editor, script and property changes during play, and the ability to package and test a project on several device families. Its best pitch is to show one design change travelling from author to teammate to target device, then demonstrate that the result survives a rebuild. That last step needs proof for each type of change.</p>
+<h3>Which engine would I shortlist?</h3>
+<div aria-label="Which engine would I shortlist?" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Project and constraint</th>
+<th>First comparison</th>
+<th>Decision test for World Foundry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small-team 3D puzzle, arcade or exploration game</td>
+<td>World Foundry and Godot</td>
+<td>Can a second designer create a moving obstacle, tune collisions and publish a level without touching the engine?</td>
+</tr>
+<tr>
+<td>Sprite platformer or strategy game with extensive UI</td>
+<td>Godot and Unity</td>
+<td>Price the missing tile, animation, layout and localization tools before committing to a custom pipeline.</td>
+</tr>
+<tr>
+<td>Character action game with a large animation library</td>
+<td>Unreal and Unity</td>
+<td>Import and retarget locomotion, blend actions and debug a foot sliding on a slope. Include the animator’s time.</td>
+</tr>
+<tr>
+<td>Large streaming world or high-end virtual production</td>
+<td>Unreal</td>
+<td>Demonstrate streaming, lighting, terrain, cinematics and multi-artist revision control on a representative set.</td>
+</tr>
+<tr>
+<td>Mobile product with store services and frequent updates</td>
+<td>Unity and Godot</td>
+<td>Test account recovery, purchases, localization, save migration and a content-only patch on a low-memory phone.</td>
+</tr>
+<tr>
+<td>Browser configurator, educational scene or shared review</td>
+<td>PlayCanvas and World Foundry</td>
+<td>Measure cold start, time to first edit, reconnection and independent hosting. Include an external collaborator.</td>
+</tr>
+<tr>
+<td>Simulation with many interacting entities and custom rendering</td>
+<td>Bevy and World Foundry</td>
+<td>Compare deterministic test inputs, iteration cost, CPU scaling, replay and observability. Verify determinism separately.</td>
+</tr>
+<tr>
+<td>Authoritative online game</td>
+<td>Unreal, Unity or Godot</td>
+<td>Require a headless match, late join, loss recovery and server-side validation. Shared editor state alone proves none of these.</td>
+</tr>
+<tr>
+<td>Embedded 3D viewer, exhibition or offline installation</td>
+<td>World Foundry and Godot</td>
+<td>Test host control, startup, clean shutdown, device loss and unattended recovery for a full operating shift.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Market evidence and its limits</h3>
+<p>In <a href="https://gdconf.com/state-of-the-game-industry-november-2026/" rel="noopener" target="_blank">GDC’s November 2026 survey preview</a>, 35% of responding developers reported using Unreal and 28% Unity. Another 23% used proprietary engines. The <a href="https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/" rel="noopener" target="_blank">earlier 2026 release</a> described different adoption patterns at large studios and established independent teams. These are survey responses. They do not measure shipped titles, revenue, hiring cost or the share held by any one custom engine.</p>
+<p>The practical consequence is a procurement question. For a mainstream engine, ask which available plugins and experienced contractors cover the difficult parts of the game. For World Foundry, identify the maintainer responsible for each part, the example that teaches it and the test that prevents a regression. The survey cannot tell us how quickly a new hire becomes productive.</p>
+<h3>Scope and evidence</h3>
+<p>20 December 2026 · World Foundry branch <code>2026-new-level</code>, baseline <code>c12e24bcc</code> · Unreal Engine 5 family · Unity 6.0 · Godot 4 stable · PlayCanvas Engine 2.25.0 for the local capture · Bevy’s public documentation and examples. These are product families with different release cycles. Screenshot captions identify older visual material.</p>
+<p>I reviewed World Foundry implementation files, build configuration, test captures and project reports. I used vendor manuals, examples and terms for the other engines. <strong>Implemented</strong> means there is a relevant code path. <strong>Demonstrated</strong> means there is a concrete example or test. <strong>Gap</strong> means I found no comparable supported workflow in the audited paths. Library features, community plugins and proposals receive separate treatment. No matched performance or usability trial was conducted.</p>
+</section><section id="engines"><span class="eyebrow">02 &nbsp; / &nbsp; Engines</span><h2>Six different production models</h2><div class="jump"><a href="#engine-0">World Foundry</a><a href="#engine-1">Unreal</a><a href="#engine-2">Unity</a><a href="#engine-3">Godot</a><a href="#engine-4">PlayCanvas</a><a href="#engine-5">Bevy</a></div>
+<h3 id="engine-0">World Foundry — a shared running world</h3>
+<figure><a href="../../tests/screenshots/wfedit_shared_cursors_b2_live_three_C.png" rel="noopener" target="_blank" title="Open full size"><img alt="World Foundry editor with shared cursors, selection and peer views" src="../../tests/screenshots/wfedit_shared_cursors_b2_live_three_C.png"/></a><figcaption>World Foundry · <a href="../../tests/screenshot_three_peer_b2.sh">Three-peer editing test</a>. The other participants’ viewpoints and selections are visible inside the editor.</figcaption></figure>
+
+<p><strong>What a team buys into.</strong> A C++ runtime with actor types and named properties, a Blender pipeline, compiled level assets and an editor that can <a href="../plans/2026-05-18-engine-frame-step-api.md">step the running game</a> and <a href="../plans/2026-05-19-engine-mutation-api.md">mutate it</a>. A designer can edit values using a generated form while a colleague sees the scene. A supporting engineer can inspect a target via the <a href="../reference/runtime-diagnostics-bridge.md">diagnostics bridge</a>.</p>
+<p><strong>Competitive advantage.</strong> A team building a family of related 3D applications can invest once in object schemas, tooling and deployment. The same field can carry a name, type and presentation through several tools. The <a href="../plans/2026-04-28-blender-asset-browser-plugin.md">asset browser</a> also brings provenance into content acquisition.</p>
+<p><strong>Exposure.</strong> The Blender source, generated level, shared document and running instance can represent different moments in time. Make ownership explicit. A change visible to another participant still needs a save, rebuild and reload check. General scene import, character tools and a self-service path from project creation to release are less developed.</p>
+<h3 id="engine-1">Unreal Engine — coordinating a large 3D production</h3>
+<figure><a href="2026-12-20-engine-comparison/unreal.png" rel="noopener" target="_blank" title="Open full size"><img alt="Epic Valley of the Ancient editor view with the instanced rock assembly highlighted" src="2026-12-20-engine-comparison/unreal.png"/></a><figcaption>Epic Games · <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine" rel="noopener" target="_blank">Valley of the Ancient in the Unreal editor</a>. The highlighted assembly shows how a few reusable rocks become one irregular cliff.</figcaption></figure>
+
+<p><strong>Why a studio picks it.</strong> Actors and components give designers and C++ programmers shared concepts. <a href="https://dev.epicgames.com/documentation/unreal-engine/blueprint-foundations" rel="noopener" target="_blank">Blueprints</a>, material graphs, Animation Blueprints and Niagara give specialists control of behaviour and presentation. <a href="https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine" rel="noopener" target="_blank">World Partition</a> addresses the production problem of working on and streaming a large map. <a href="https://dev.epicgames.com/documentation/unreal-engine/multiuser-editing-overview-for-unreal-engine" rel="noopener" target="_blank">Multi-User Editing</a> provides another collaboration model.</p>
+<p><strong>Where World Foundry has room.</strong> A team with a constrained content vocabulary may prefer a small set of controlled asset types and generated forms. Benchmark build iteration, dependency management and low-end rendering before accepting the cost of a general high-end production pipeline. An Unreal desktop feature demonstration cannot establish mobile feasibility.</p>
+<p><strong>Lesson.</strong> Give each specialist a way to author and debug a feature without asking a runtime programmer to translate every change.</p>
+<h3 id="engine-2">Unity — component reuse and production integration</h3>
+<figure><a href="2026-12-20-engine-comparison/unity-editor.png" rel="noopener" target="_blank" title="Open full size"><img alt="Unity editor showing hierarchy, scene, game view, inspector and project assets" src="2026-12-20-engine-comparison/unity-editor.png"/></a><figcaption>Unity Technologies · <a href="https://docs.unity3d.com/2022.3/Documentation/Manual/UsingTheEditor.html" rel="noopener" target="_blank">Editor interface, 2022.3 manual</a>. The scene and game views distinguish editing from the player’s view. The feature assessment uses Unity 6.</figcaption></figure>
+
+<p><strong>Why a studio picks it.</strong> A C# team can package an object hierarchy, scripts and inspector values as a <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html" rel="noopener" target="_blank">prefab</a>, reuse it in multiple scenes and review overrides. Production tools extend through packages for testing, content delivery, input, navigation, localization and multiplayer. Profiling and the frame debugger connect high-level scenes to runtime work.</p>
+<p><strong>Where World Foundry has room.</strong> A vertically integrated pipeline can keep project-specific validation, device defaults and asset generation together. Unity users must choose a render pipeline, validate package compatibility and manage upgrades. World Foundry users must build and maintain more of the missing integrations themselves. Compare the costs on a real release branch.</p>
+<p><strong>Lesson.</strong> Make reuse visible. A designer should see which values come from the original object, which were overridden and what would happen on reimport.</p>
+<h3 id="engine-3">Godot — an open engine with an integrated editor</h3>
+<figure><a href="2026-12-20-engine-comparison/godot-editor.webp" rel="noopener" target="_blank" title="Open full size"><img alt="Godot's 2D workspace showing a tile-based level, the scene tree and inspector" src="2026-12-20-engine-comparison/godot-editor.webp"/></a><figcaption>Godot contributors · <a href="https://docs.godotengine.org/en/stable/getting_started/introduction/first_look_at_the_editor.html" rel="noopener" target="_blank">Editor tour</a>. The dedicated 2D workspace is an important difference for a sprite or tile-based game.</figcaption></figure>
+
+<p><strong>Why a studio picks it.</strong> <a href="https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html" rel="noopener" target="_blank">Scenes and nodes</a> scale from individual UI elements to complete levels. A designer can combine them in the same editor used to animate, script and debug. <a href="https://godotengine.org/features/" rel="noopener" target="_blank">Godot’s feature set</a> spans both 2D and 3D, with GDScript, C# and native extension options. Renderer and language support vary by export target.</p>
+<p><strong>Where World Foundry has room.</strong> The tighter connection between its shared level document, schema-driven controls and runtime inspection has value when authors and QA work on the same live scene. To compete with Godot on a new game, prove that this saves more effort than Godot’s existing scene, animation, UI and import tools save over a full project.</p>
+<p><strong>Lesson.</strong> A reusable scene should carry its children, behaviour and editable properties into a new context, with a clear boundary for local changes.</p>
+<h3 id="engine-4">PlayCanvas — browser-native production and review</h3>
+<figure><a href="2026-12-20-engine-comparison/playcanvas-editor.webp" rel="noopener" target="_blank" title="Open full size"><img alt="PlayCanvas browser editor with hierarchy, viewport, assets and inspector" src="2026-12-20-engine-comparison/playcanvas-editor.webp"/></a><figcaption>PlayCanvas · <a href="https://developer.playcanvas.com/user-manual/editor/interface/" rel="noopener" target="_blank">Editor interface</a>. A browser session combines asset management, spatial editing and property inspection.</figcaption></figure>
+
+<p><strong>Why a team picks it.</strong> The <a href="https://playcanvas.com/products/editor" rel="noopener" target="_blank">collaborative editor</a> and <a href="https://developer.playcanvas.com/user-manual/engine/" rel="noopener" target="_blank">engine</a> target web delivery directly. An interactive product catalogue or training scene benefits when a reviewer can open a URL and inspect the result. The JavaScript runtime can also be used outside the hosted editor.</p>
+<p><strong>Where World Foundry has room.</strong> It combines a <a href="../plans/2026-06-12-wf-edit-in-the-browser.md">browser editor</a> and <a href="../plans/2026-06-11-web-canvas-port.md">WebAssembly player</a> with native builds and a local content toolchain. Test cold load, reconnect, offline deployment and the ability to keep assets on infrastructure the customer controls. Real-time collaboration alone cannot distinguish these two products.</p>
+<p><strong>Lesson.</strong> Treat opening a project, inviting a reviewer and publishing a preview as part of the authoring experience.</p>
+<h3 id="engine-5">Bevy — a programmable engine assembled from systems</h3>
+<figure><a href="2026-12-20-engine-comparison/many_foxes.png" rel="noopener" target="_blank" title="Open full size"><img alt="Bevy Many Foxes animated stress scene with concentric rings of foxes" src="2026-12-20-engine-comparison/many_foxes.png"/></a><figcaption>Bevy contributors · <a href="https://bevy.org/examples/stress-tests/many-foxes/" rel="noopener" target="_blank">Many Foxes</a> · <a href="https://github.com/bevyengine/bevy-website/blob/main/static/screenshots/Stress%20Tests/many_foxes.png" rel="noopener" target="_blank">published screenshot</a>. The stress scene exposes animation and character count as separate concerns from drawing a single model.</figcaption></figure>
+
+<p><strong>Why a team picks it.</strong> Bevy’s <a href="https://bevy.org/learn/quick-start/getting-started/ecs/" rel="noopener" target="_blank">Rust entity component system</a> organizes data and behaviour separately. A system queries matching components. <a href="https://bevy.org/learn/quick-start/getting-started/plugins/" rel="noopener" target="_blank">Plugins</a> package related systems and resources. Its <a href="https://bevy.org/" rel="noopener" target="_blank">render graph and asset model</a> support projects that need custom rendering, simulation and control over the application.</p>
+<p><strong>Where World Foundry has room.</strong> An existing visual pipeline, device controls and collaborative editing reduce the number of tools an engineering team must assemble. A Bevy team should evaluate its chosen editor, physics and networking integrations against the <a href="https://bevy.org/learn/migration-guides/" rel="noopener" target="_blank">migration guides</a>. A World Foundry team should similarly price maintenance of its private engine changes.</p>
+<p><strong>Lesson.</strong> Give optional systems explicit data dependencies and small, executable examples. A team should be able to test a feature without loading the entire game.</p>
+</section><section id="authoring"><span class="eyebrow">03 &nbsp; / &nbsp; Authoring</span><h2>How teams build and change a game</h2>
+<p>An engine’s architecture determines the unit of work that can be reused, reviewed and tested. Consider a locked door with an animated handle, spatial sound, an access rule and a multiplayer state. A mesh solves only the shape. The production question is whether the entire door can travel between levels and remain updatable.</p>
+<figure><a href="2026-12-20-engine-comparison/composition.svg" rel="noopener" target="_blank" title="Open full size"><img alt="Six rows showing how the six engines connect an authored unit to behaviour and a running result" src="2026-12-20-engine-comparison/composition.svg"/></a></figure>
+<h3>Reuse and changes</h3>
+<div aria-label="Reuse and changes" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>How the door gets built</th>
+<th>Where changes can go wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Foundry</td>
+<td>Author geometry in Blender. Use an actor, activation volume, mailbox values and a script. A generator can emit a family of doors.</td>
+<td>A script may refer to a particular object or index. A regenerated level can overwrite edits outside its source. Test reference stability and the save path.</td>
+</tr>
+<tr>
+<td>Unreal</td>
+<td>Compose an Actor Blueprint from components and expose properties. Use a child or instance override for a particular lock.</td>
+<td>A change to the base graph can propagate widely. Check construction logic, dependency chains and replication authority.</td>
+</tr>
+<tr>
+<td>Unity</td>
+<td>Put the components on a prefab with a C# behaviour. Nest a shared handle and make variants for access rules.</td>
+<td>Check which overrides belong to the scene, variant or original prefab. Test script and asset changes after a merge.</td>
+</tr>
+<tr>
+<td>Godot</td>
+<td>Save the node subtree as a scene. Expose properties and connect signals. Instantiate the scene in several rooms.</td>
+<td>Test resource sharing versus local state. Changing a shared material or data resource can affect multiple copies.</td>
+</tr>
+<tr>
+<td>PlayCanvas</td>
+<td>Use an entity hierarchy with script components and a template. Assign model and audio assets in the editor.</td>
+<td>Reimport the model and check template overrides, asset IDs and asynchronous loading order.</td>
+</tr>
+<tr>
+<td>Bevy</td>
+<td>Spawn entities with components and put access decisions in a system. Encapsulate the reusable behaviour in a plugin.</td>
+<td>Asset handles, event order and system scheduling are part of the design. Supply authoring tools for non-programmers.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The World Foundry workflow under a microscope</h3>
+<figure><a href="2026-12-20-engine-comparison/workflow.svg" rel="noopener" target="_blank" title="Open full size"><img alt="Blender and the shared editor feed a compiled level and a running game, with separate routes for persistence and live inspection" src="2026-12-20-engine-comparison/workflow.svg"/></a></figure>
+<p><a href="../reference/2026-04-13-oas-oad-format.md">Object attribute schemas</a> describe object fields. The compiled descriptors feed tools and <a href="../plans/2026-10-16-runtime-object-editing.md">runtime forms</a>. An actor’s mailboxes are named or numbered values that scripts and engine systems read or write. Sharing these contracts reduces UI duplication. It also couples the authoring tools, compiler, scripts and runtime whenever a field changes meaning.</p>
+<div aria-label="The World Foundry workflow under a microscope" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Production step</th>
+<th>World Foundry evidence</th>
+<th>Competitive reference and practical gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start a project</td>
+<td><a href="../../wflevels/baseline/README.md">Baseline scene</a>, <a href="../plans/2026-04-28-blender-addon-packaging.md">Blender add-on</a> and repository tasks.</td>
+<td>Compare the time for a new user to build a first interactive project in Godot or Unity. Document the exact prerequisites and provide a known-good project template outside the main source tree.</td>
+</tr>
+<tr>
+<td>Bring in art</td>
+<td><a href="../plans/2026-04-16-blender-level-roundtrip.md">Blender round trip</a> and <a href="../../wftools/wf_blender/export_level.py">export code</a>.</td>
+<td>Blender can read formats that the engine editor cannot. Compare <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/index.html" rel="noopener" target="_blank">Godot’s scene importer</a> and <a href="https://developer.playcanvas.com/user-manual/editor/assets/import-pipeline/" rel="noopener" target="_blank">PlayCanvas model import</a>. Direct <a href="../plans/2026-07-05-gltf-import-export.md">glTF editor interchange</a> is a proposal in the evidence reviewed.</td>
+</tr>
+<tr>
+<td>Find and revise assets</td>
+<td>Licensed-asset browser, project files and generated outputs.</td>
+<td>Unreal’s <a href="https://dev.epicgames.com/documentation/unreal-engine/asset-registry-in-unreal-engine" rel="noopener" target="_blank">Asset Registry</a> makes assets discoverable without loading all of them. Expose ownership, references, source hash and the impact of a rename before changing a file.</td>
+</tr>
+<tr>
+<td>Edit together</td>
+<td><a href="../../engine/crdt/wfcrdt.hpp">Shared document</a>, <a href="../../engine/wf_edit/collab_session.cc">session layer</a>, presence, undo, chat and <a href="../plans/2026-05-21-voice-video-collab.md">voice/video</a>.</td>
+<td>Compare against PlayCanvas collaboration and Unreal sessions. Test conflicting edits, delete versus move, stale assets, host exit and reconnect. Converging on the same values does not guarantee a valid level.</td>
+</tr>
+<tr>
+<td>Save and rebuild</td>
+<td><a href="../plans/2026-05-21-editor-save-roundtrip.md">Native save round trip</a> and <a href="../plans/2026-06-12-wf-edit-in-the-browser.md">browser synchronization</a> have different evidence.</td>
+<td>Verify browser save and mixed native/web sessions independently. Make preview-only overrides obvious. Reject a release if a clean build loses accepted edits.</td>
+</tr>
+<tr>
+<td>Script and extend</td>
+<td><a href="../../CMakeLists.txt">Build options</a> and <a href="../../engine/stubs/scripting_zforth.cc">runtime bindings</a> support a specialist scripting workflow. Multiple interpreters exist in source.</td>
+<td>A compiled option alone does not establish identical bindings, debugger coverage or support on every platform. Pick a documented primary language, publish examples and test the contract across targets.</td>
+</tr>
+<tr>
+<td>Diagnose a broken action</td>
+<td><a href="../plans/2026-05-03-debug-bridge-gap-features.md">Live debugging</a>, <a href="../plans/2026-05-03-script-debugger-dap.md">script debugger proposal</a> and <a href="../plans/2026-11-13-engine-lifetime-diagnostics.md">lifetime diagnostics</a>.</td>
+<td>Compare <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-debugging-example-in-unreal-engine" rel="noopener" target="_blank">Blueprint breakpoints</a>, <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/ManagedCodeDebugging.html" rel="noopener" target="_blank">Unity managed debugging</a> and <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html" rel="noopener" target="_blank">Godot’s debugger</a>. The missing link is a trace from an object value to the writer, source line and previous value.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why this matters.</strong> Changing the door’s tint is cheap in most engines. Replacing its model after another designer has edited its lock and a programmer has changed the script is the expensive operation. A reliable, comprehensible reimport will benefit almost every 3D project. The test should include an interrupted save and a clean checkout by someone else.</p>
+</section><section id="systems"><span class="eyebrow">04 &nbsp; / &nbsp; Gameplay</span><h2>Gameplay, simulation and player experience</h2>
+<p>The matrix focuses on what a team can actually author. A library can provide the underlying maths or transport while leaving collision setup, debugging, replication rules and content tools to a developer.</p>
+<h3>Gameplay systems across all six engines</h3>
+<div aria-label="Gameplay systems across all six engines" class="scroller" role="region" tabindex="0"><table class="five">
+<thead>
+<tr>
+<th>Capability</th>
+<th>World Foundry today</th>
+<th>Unreal Engine</th>
+<th>Unity</th>
+<th>Godot</th>
+<th>PlayCanvas</th>
+<th>Bevy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene composition</td>
+<td>Blender, Python generators, actors and object schemas. Reuse often lives in source code.</td>
+<td>Actors, components, Blueprints, foliage and PCG graphs.</td>
+<td>GameObjects, components, <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html" rel="noopener" target="_blank">prefabs</a> and terrain painting.</td>
+<td><a href="https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html" rel="noopener" target="_blank">Nodes and reusable scenes</a>, resources and editor tools.</td>
+<td>Entities, components and linked templates in the web editor.</td>
+<td>Entity hierarchies, components and reuse through spawn functions or plugins.</td>
+</tr>
+<tr>
+<td>Logic and iteration</td>
+<td>C++ runtime, zForth directors, mailboxes, <a href="../plans/2026-05-03-debug-bridge-gap-features.md">debug bridge</a>. Fast parameter edits, specialist scripting knowledge.</td>
+<td>C++ and <a href="https://dev.epicgames.com/documentation/unreal-engine/blueprint-foundations" rel="noopener" target="_blank">Blueprint visual scripting</a>. Strong designer ownership.</td>
+<td>C# component scripts, inspector fields and a broad package workflow.</td>
+<td>GDScript, C# and native extensions. Check <a href="https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html" rel="noopener" target="_blank">web export limitations</a> before choosing a language.</td>
+<td>JavaScript, script components and a browser development loop.</td>
+<td>Rust systems, resources and plugins. Check build turnaround on the team’s machines.</td>
+</tr>
+<tr>
+<td>2D games</td>
+<td>Images, text, overlays and camera-constrained 3D can produce 2D gameplay. No comparable tile, sprite and 2D physics workspace identified.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/how-to-import-and-use-paper-2d-sprites-in-unreal-engine" rel="noopener" target="_blank">Paper 2D sprites</a> inside a predominantly 3D workflow.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/Unity2D.html" rel="noopener" target="_blank">2D tools</a>, sprites, tilemaps and separate 2D physics.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/2d/index.html" rel="noopener" target="_blank">Dedicated 2D</a> renderer, editor, canvas nodes and physics.</td>
+<td>Sprites and screen or world elements within the engine.</td>
+<td>Dedicated 2D rendering, <a href="https://bevy.org/examples/2d-rendering/sprite-sheet/" rel="noopener" target="_blank">sprite sheets</a> and texture atlases.</td>
+</tr>
+<tr>
+<td>Collision and simulation</td>
+<td><a href="../../wfsource/source/physics/jolt/jolt_backend.cc">Jolt backend</a>, virtual characters, contacts and wheeled vehicle code.</td>
+<td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-in-unreal-engine" rel="noopener" target="_blank">Chaos</a> for rigid bodies, destruction and related physics systems.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/PhysicsSection.html" rel="noopener" target="_blank">Physics modules</a> expose bodies, colliders, joints and queries.</td>
+<td>Body nodes and collision shapes. <a href="https://docs.godotengine.org/en/stable/tutorials/physics/using_jolt_physics.html" rel="noopener" target="_blank">Jolt</a> is available for 3D.</td>
+<td>Ammo.js integration for collision, bodies and constraints.</td>
+<td>Choose a physics integration and test its update schedule.</td>
+</tr>
+<tr>
+<td>AI and navigation</td>
+<td><a href="../../wfsource/source/movement/movepath.cc">Path following</a>, triggers, scripts and <a href="../plans/2026-05-22-neural-forth.md">neural Forth work</a>. No demonstrated general navigation bake and agent workflow.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---overview" rel="noopener" target="_blank">Behaviour Trees and Blackboards</a> plus navigation tools.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.ai.navigation.html" rel="noopener" target="_blank">AI Navigation package</a> provides NavMesh surfaces, links and obstacles. Decision logic is separate.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html" rel="noopener" target="_blank">Navigation maps, regions and agents</a>. Game code chooses behaviour.</td>
+<td>Choose navigation data and agent code for the project.</td>
+<td>Choose a navigation plugin or integrate a solver with ECS.</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td><a href="../../wfsource/source/anim/">Channels and paths</a>, pose scripts, mesh deformation and morph targets. General rig retargeting and a designer blend editor remain gaps.</td>
+<td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine" rel="noopener" target="_blank">Animation Blueprints</a> and <a href="https://dev.epicgames.com/documentation/unreal-engine/animation-retargeting-in-unreal-engine" rel="noopener" target="_blank">retargeting</a>.</td>
+<td>Animator controllers, <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/Retargeting.html" rel="noopener" target="_blank">humanoid retargeting</a> and Timeline.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html" rel="noopener" target="_blank">AnimationTree</a> and <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html" rel="noopener" target="_blank">skeleton retargeting</a>.</td>
+<td>Animation state system and imported clips.</td>
+<td>Skeletal animation, blend shapes and animation blending.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td><a href="../../wfsource/source/input/inputdig.cc">Digital inputs</a>, touch, gamepad, remote and <a href="../../wfsource/source/hal/phonepad/">phone controls</a>.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-engines-systems-and-workflows-overview-for-unity-developers" rel="noopener" target="_blank">Enhanced Input</a> actions, contexts and mappings.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.inputsystem.html" rel="noopener" target="_blank">Input System</a> devices, actions and control schemes.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/inputs/inputevent.html" rel="noopener" target="_blank">Input events and action mapping</a>.</td>
+<td>Browser pointer, touch, keyboard and gamepad APIs through the engine.</td>
+<td>Input resources and systems. Evaluate action mapping plugins if required.</td>
+</tr>
+<tr>
+<td>Runtime UI</td>
+<td>Generated forms, HUD, menus, text and selection controls. General reusable layout authoring remains weaker.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-engines-systems-and-workflows-overview-for-unity-developers" rel="noopener" target="_blank">UMG and Slate</a> for widgets and tools.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/UIToolkits.html" rel="noopener" target="_blank">UI Toolkit and Unity UI</a> offer alternative runtime workflows.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/ui/index.html" rel="noopener" target="_blank">Controls, containers and themes</a> inside scenes.</td>
+<td>Screen, element and layout components.</td>
+<td>UI entities, layout and text. Verify tools for designer iteration.</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td><a href="../../wfsource/source/audio/linux/device.cc">Audio device</a>, <a href="../../wfsource/source/audio/linux/music.cc">music</a> and <a href="../../wfsource/source/audio/sfx_library.hp">indexed WAV effects</a>. The indexed call is non-positional.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/audio-in-unreal-engine-5" rel="noopener" target="_blank">Audio engine</a>, spatialization, mixing and MetaSounds.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/Audio.html" rel="noopener" target="_blank">Sources, clips and mixers</a>.</td>
+<td>Playback nodes and <a href="https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html" rel="noopener" target="_blank">bus effects</a>.</td>
+<td>Sound components and browser playback constraints.</td>
+<td>Audio playback entities and assets. Test platform-specific behaviour.</td>
+</tr>
+<tr>
+<td>Networked play</td>
+<td>Collaboration and device communication are real. No equivalent general replication framework verified in the runtime.</td>
+<td><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine" rel="noopener" target="_blank">Authority and actor replication</a> are integrated with the gameplay model.</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.netcode.gameobjects.html" rel="noopener" target="_blank">Netcode for GameObjects</a> is a package choice. Verify its version and transport separately.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html" rel="noopener" target="_blank">High-level multiplayer</a>, RPCs and scene replication.</td>
+<td>Client scripts with an external server integration such as Colyseus.</td>
+<td>Select networking plugins or integrate server and transport code.</td>
+</tr>
+<tr>
+<td>Save and restore</td>
+<td>Editor persistence and app preferences exist. <a href="../plans/2026-11-27-persist-level-settings.md">General settings persistence</a> is documented as a draft. Verify each product’s actual storage.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/saving-and-loading-your-game-in-unreal-engine" rel="noopener" target="_blank">SaveGame</a> objects and slots.</td>
+<td>Project-defined serialized game data and preferences.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html" rel="noopener" target="_blank">File and serialization APIs</a> with game-defined persistence.</td>
+<td>Choose browser storage or a backend and define versioning.</td>
+<td>Define serializable game data and platform storage.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>PlayCanvas and Bevy in the same assessment</h3>
+<div aria-label="PlayCanvas and Bevy in the same assessment" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>PlayCanvas</th>
+<th>Bevy</th>
+<th>What to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game objects and UI</td>
+<td><a href="https://developer.playcanvas.com/user-manual/engine/" rel="noopener" target="_blank">Entities, components, scripts, screens and world-space interfaces</a>.</td>
+<td><a href="https://bevy.org/" rel="noopener" target="_blank">ECS, sprite sheets, UI and asset handles</a>, with executable <a href="https://bevy.org/examples/" rel="noopener" target="_blank">examples</a>.</td>
+<td>Give a designer a controller-driven inventory and ask them to add a localized item.</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>Rigid-body integration via <a href="https://github.com/playcanvas/engine" rel="noopener" target="_blank">Ammo.js</a>. Navigation and decisions require an explicit solution.</td>
+<td>Evaluate physics, AI and navigation plugins as project dependencies through the <a href="https://bevy.org/assets/" rel="noopener" target="_blank">ecosystem directory</a>.</td>
+<td>Verify contacts, fast projectiles, path rebuilding, fixed updates and debug drawing in the actual build.</td>
+</tr>
+<tr>
+<td>Animation and sound</td>
+<td>Animation state systems and audio components with browser delivery constraints.</td>
+<td>Skeletal animation, blending, morphs and audio entities.</td>
+<td>Test retargeting, foot placement, streaming, mixer controls and recovery after suspend.</td>
+</tr>
+<tr>
+<td>Multiplayer</td>
+<td>The <a href="https://developer.playcanvas.com/en/tutorials/real-time-multiplayer-colyseus/" rel="noopener" target="_blank">Colyseus tutorial</a> illustrates adding a separate game server.</td>
+<td>Select networking plugins or design a protocol. Test schedule and authority choices together.</td>
+<td>Ask who owns matchmaking, reconnects and save conflicts, and what remains operational if a service shuts down.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Three distinctions that change a buying decision</h3>
+<ol>
+<li><strong>Physics and gameplay tools.</strong> The earlier <a href="2026-04-28-engine-capabilities-survey.md">April survey</a> predates World Foundry’s <a href="../../wfsource/source/movement/movevehicle.cc">vehicle movement</a>. The <a href="../plans/2026-06-03-moon-ground-clamping-extra-cruisers-entry-exit.md">lunar cruiser implementation</a> includes entering, driving and leaving vehicles. A racing team still needs suspension editing, telemetry, surface tuning, replay and a vehicle authoring workflow. Ask for a working car and a designer-led change.</li>
+<li><strong>Editing and online authority.</strong> A shared document merges edits from collaborators. A competitive multiplayer server decides which moves are legal, owns time and resolves conflicting inputs. The <a href="../plans/2026-10-04-bomberman-online-multiplayer.md">online multiplayer proposal</a> defines a game-specific problem. It does not demonstrate engine-wide replication, prediction or rollback. Those need separate tests.</li>
+<li><strong>A usable menu and an accessible product.</strong> Runtime fields solve a large part of settings work. Test mixed scripts, text expansion, text direction, focus, remapping, contrast, captions and non-audio cues across the whole game. Compare <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.localization.html" rel="noopener" target="_blank">Unity Localization</a> and <a href="https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html" rel="noopener" target="_blank">Godot internationalization</a>. None of the six earns accessibility approval solely from a feature list.</li>
+</ol>
+</section><section id="graphics"><span class="eyebrow">05 &nbsp; / &nbsp; Rendering</span><h2>Rendering, animation and world scale</h2>
+<p><strong>World Foundry already has a working multi-backend renderer.</strong> Its limits show up when an artist wants to add an unfamiliar material, change how an entire environment is lit or scale a scene beyond its authored rooms. Separate what the engine draws from what artists can create and what a target device sustains.</p>
+<div aria-label="05 · Rendering, animation and world scale" class="scroller" role="region" tabindex="0"><table class="five">
+<thead>
+<tr>
+<th>Capability</th>
+<th>World Foundry today</th>
+<th>Unreal Engine</th>
+<th>Unity</th>
+<th>Godot</th>
+<th>PlayCanvas</th>
+<th>Bevy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface design</td>
+<td>Registered shader families, texture atlases, prelit or lit surfaces, cutout, palette and opacity controls.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide" rel="noopener" target="_blank">Material Editor</a> and parameterized instances.</td>
+<td>Shader Graph, authored shaders and pipeline-specific materials.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/shaders/visual_shaders.html" rel="noopener" target="_blank">VisualShaders</a>, shader code and standard materials.</td>
+<td>Standard materials, physically based shading and custom shader code.</td>
+<td>Standard material and custom shaders with an extensible render graph.</td>
+</tr>
+<tr>
+<td>Lighting and depth</td>
+<td>Ambient, directional and hemisphere lighting, authored shading, fog and <a href="../plans/2026-12-16-mesh-mattes.md">mesh mattes</a>.</td>
+<td>Mobile light maps, shadows and standard bloom within feature limits. High-end renderer has more options.</td>
+<td>URP offers lights, baking, shadows and post effects with a <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/urp/understand-performance.html" rel="noopener" target="_blank">performance budget</a>.</td>
+<td>LightmapGI, probes, real-time lights and environment effects vary by renderer.</td>
+<td>Clustered lighting, shadows and environment lighting.</td>
+<td>3D lights, shadows and configurable render passes.</td>
+</tr>
+<tr>
+<td>Motion and effects</td>
+<td>Scripted poses, existing <a href="../../wfsource/source/particle/emitter.hp">emitters</a>, <a href="../../wfsource/source/renderassets/mesh_deformer.cc">mesh deformers</a> and composited translucency.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine" rel="noopener" target="_blank">Niagara</a> and <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine" rel="noopener" target="_blank">Animation Blueprints</a>.</td>
+<td>Particle System, Animator controllers, Timeline and <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.visualeffectgraph.html" rel="noopener" target="_blank">VFX Graph</a> on supported targets.</td>
+<td>Particle nodes, AnimationPlayer, <a href="https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html" rel="noopener" target="_blank">AnimationTree</a> and vertex animation.</td>
+<td>Particles, animation and custom shader effects.</td>
+<td>Animation systems, custom passes and optional VFX plugins.</td>
+</tr>
+<tr>
+<td>Many copies</td>
+<td>Mesh file sharing, merged scenery and cached vertices. No general instanced submission found.</td>
+<td>ISM, HISM, foliage, custom instance data.</td>
+<td>Terrain details and explicit instancing. Automatic choices depend on the pipeline.</td>
+<td>MultiMesh with a direct script API. Forward+ can also batch suitable nodes.</td>
+<td>Explicit instancing buffers with a chosen data layout.</td>
+<td>Automatic instancing for compatible shared assets.</td>
+</tr>
+<tr>
+<td>Visibility and detail</td>
+<td>Rooms, back-face tests, <a href="../plans/2026-12-03-advent-building-detail.md">level-scripted model swaps</a>.</td>
+<td>Hierarchical visibility and LOD for suitable static populations.</td>
+<td>LOD Groups and bounds-based explicit batches.</td>
+<td>Mesh LOD, visibility ranges, occlusion options and MultiMesh groups.</td>
+<td>Test culling bounds per mesh and per instance group.</td>
+<td>Visibility systems, bounds and project-specific detail policies.</td>
+</tr>
+<tr>
+<td>Large environments</td>
+<td><a href="../../wfsource/source/room/actrooms.cc">Room activation</a> and compiled assets. No comparable end-to-end terrain and world-partition editor identified.</td>
+<td>World Partition and <a href="https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview-for-unreal-engine" rel="noopener" target="_blank">procedural generation</a> support large environment workflows.</td>
+<td>Terrain tools, multiple scenes and <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.addressables.html" rel="noopener" target="_blank">Addressables</a> can support a project-defined streaming design.</td>
+<td>Scene composition, <a href="https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html" rel="noopener" target="_blank">visibility ranges and LOD</a>. Choose an additional terrain or streaming solution if required.</td>
+<td>Design a streaming strategy around downloadable assets and browser memory.</td>
+<td>Select scene partitioning, asset loading and streaming systems.</td>
+</tr>
+<tr>
+<td>Profiling</td>
+<td>Live A/B controls, FPS, <a href="../../wfsource/source/game/runtime_profile.hp">render counters</a>, captures and device automation. Weak attribution to individual objects.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine" rel="noopener" target="_blank">Unreal Insights and profiling tools</a>.</td>
+<td>CPU and GPU profiler modules plus frame event inspection.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html" rel="noopener" target="_blank">Built-in profiler</a>, monitors and rendering diagnostics.</td>
+<td><a href="https://developer.playcanvas.com/user-manual/optimization/profiler/" rel="noopener" target="_blank">Web profiler</a> and browser developer tools.</td>
+<td><a href="https://bevy.org/examples/diagnostics/log-diagnostics/" rel="noopener" target="_blank">Diagnostic plugins</a> and instrumented app systems.</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../diagnostics/2026-12-07-thai-reef-level/frames/on-scene.jpg" rel="noopener" target="_blank" title="Open full size"><img alt="World Foundry Thai Reef with fish, coral and the textured seabed" src="../diagnostics/2026-12-07-thai-reef-level/frames/on-scene.jpg"/></a><figcaption>World Foundry · <a href="../diagnostics/2026-12-07-thai-reef-level/README.md">Thai Reef device capture</a>. The audit tracks texture sampling, memory and presentation separately. The counter in this frame is a snapshot. Use the recorded windows for performance analysis.</figcaption></figure>
+
+<h3>Lighting changes the art pipeline</h3>
+<div class="pair"><figure><a href="2026-12-20-engine-comparison/gi_none.webp" rel="noopener" target="_blank" title="Open full size"><img alt="Godot interior without global illumination" src="2026-12-20-engine-comparison/gi_none.webp"/></a></figure><figure><a href="2026-12-20-engine-comparison/gi_lightmap_gi_direct_and_indirect.webp" rel="noopener" target="_blank" title="Open full size"><img alt="The same Godot interior with direct and indirect light baked into a lightmap" src="2026-12-20-engine-comparison/gi_lightmap_gi_direct_and_indirect.webp"/></a></figure><figcaption>Godot contributors · <a href="https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html" rel="noopener" target="_blank">Global illumination comparison</a>. First, no GI. Second, <a href="https://docs.godotengine.org/en/stable/_images/gi_lightmap_gi_direct_and_indirect.webp" rel="noopener" target="_blank">baked direct and indirect light</a> using <a href="https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html" rel="noopener" target="_blank">LightmapGI</a>. Notice the warmer wall beside the opening and the difference in perceived depth behind the sphere.</figcaption></div>
+
+
+<p>What looks like a rendering feature is also an asset requirement. A baked lighting workflow needs UVs, a bake step, budgets and a way to preview stale lighting after a scene edit. A dynamic solution needs shadow quality controls and an answer for lower-end devices. For World Foundry, first compare contact shading, a lightmap and a moving shadow on the same character, staircase and interior. Keep camera, geometry and exposure constant.</p>
+<p>World Foundry’s <a href="../plans/2026-12-20-material-shaders.md">material shader implementation</a> verifies standard surfaces, painted relief, skies and fallback. It has <a href="../plans/2026-10-02-condo-translucency.md">translucency</a> and <a href="../plans/2026-12-06-production-mipmapping.md">mip generation</a>. I found no comparable general PBR material authoring suite, dynamic shadow production workflow, probe baker or configurable chain of screen effects in the <a href="../../wfsource/source/gfx/renderer_backend.hp">backend interface</a>, <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL backend</a> and <a href="../../wfsource/source/gfx/metal/backend_metal.mm">Metal backend</a>. A custom effect on one surface shows that extension is possible. Repeatable artist control takes more work.</p>
+<figure><a href="2026-12-20-engine-comparison/bloom.png" rel="noopener" target="_blank" title="Open full size"><img alt="Bevy bloom example with luminous coloured spheres and parameter readout" src="2026-12-20-engine-comparison/bloom.png"/></a><figcaption>Bevy contributors · <a href="https://bevy.org/examples/3d-rendering/bloom-3d/" rel="noopener" target="_blank">3D Bloom</a> · <a href="https://github.com/bevyengine/bevy-website/blob/main/static/screenshots/3D%20Rendering/bloom_3d.png" rel="noopener" target="_blank">published screenshot</a>. Interactive controls let an artist judge light spread and exposure against a dark background.</figcaption></figure>
+
+<p><a href="https://bevy.org/" rel="noopener" target="_blank">Bevy’s render graph</a> is useful for engineering teams that want to compose passes in code. <a href="https://github.com/playcanvas/engine" rel="noopener" target="_blank">PlayCanvas</a> provides physically based materials, clustered lighting, shadows and WebGL 2 or WebGPU rendering. Those two engines expose different ways to customize the pipeline. A team building a browser-based product viewer should test material fidelity after import, shader compilation delay, image-based reflections and colour management before optimizing geometry.</p>
+<h3>From an object to a world</h3>
+<figure><a href="2026-12-20-engine-comparison/grass.png" rel="noopener" target="_blank" title="Open full size"><img alt="Unity terrain covered in grasses among rocks and hills" src="2026-12-20-engine-comparison/grass.png"/></a><figcaption>Unity Technologies · <a href="https://docs.unity3d.com/2022.3/Documentation/Manual/terrain-Grass.html" rel="noopener" target="_blank">Terrain with grass, Unity 2022.3 manual</a>. The terrain tools are the authoring example. The image alone does not establish which rendering mode was used.</figcaption></figure>
+
+<p>A grass field, a crowded street and an animated crowd stress different systems. Terrain grass needs cheap distant detail and controlled overdraw. Buildings need visibility and streaming. Characters add skinning, animation evaluation and AI. Test them separately.</p>
+<ul>
+<li><strong>Drawing many rigid objects.</strong> Unreal’s <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine" rel="noopener" target="_blank">instanced components</a>, <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/GPUInstancing.html" rel="noopener" target="_blank">Unity instancing</a>, <a href="https://docs.godotengine.org/en/stable/classes/class_multimesh.html" rel="noopener" target="_blank">Godot MultiMesh</a>, <a href="https://developer.playcanvas.com/user-manual/graphics/advanced-rendering/hardware-instancing/" rel="noopener" target="_blank">PlayCanvas buffers</a> and <a href="https://bevy.org/examples/shaders/automatic-instancing/" rel="noopener" target="_blank">Bevy automatic batching</a> solve related submission problems. World Foundry’s <a href="../../wfsource/source/gfx/glpipeline/static_mesh.cc">static meshes</a> cache geometry but can select a different set of faces per view. The <a href="../../wftools/levcomp-rs/src/asset_registry.rs">compiler</a> already shares a mesh filename within an asset slot. The <a href="../../wfsource/source/gfx/rendobj3.cc">loader</a> allocates per-object geometry and <a href="../../wfsource/source/gfx/glpipeline/backend_modern.cc">GL</a> flushes batches at transform changes. Evaluate <a href="../plans/2026-12-20-offline-mesh-reuse.md">offline reuse and static merging</a> before adding runtime machinery. Independent motion rules out a simple static merge.</li>
+<li><strong>Animating characters.</strong> A fish or cloth deformer solves a specific motion. A human character pipeline needs skeleton import, retargeting, animation blending, events, root motion and pose inspection. The <a href="2026-10-16-mesh-deformers-vs-joint-rigs.md">local rig comparison</a> explains why the existing technique and a reusable character pipeline serve different needs.</li>
+<li><strong>Scaling down.</strong> Unreal’s <a href="https://dev.epicgames.com/documentation/unreal-engine/rendering-features-reference" rel="noopener" target="_blank">standard mobile paths</a> exclude desktop features such as Nanite and Lumen. Unity 6.0’s <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/urp/gpu-resident-drawer.html" rel="noopener" target="_blank">URP GPU Resident Drawer</a> excludes OpenGL ES. Godot’s <a href="https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html" rel="noopener" target="_blank">Compatibility renderer</a> is the web path. Choose the minimum target before commissioning materials.</li>
+</ul>
+<figure><a href="2026-12-20-engine-comparison/playcanvas.png" rel="noopener" target="_blank" title="Open full size"><img alt="Chrome WebGL 2 capture of the PlayCanvas instancing example with many metallic cylinders" src="2026-12-20-engine-comparison/playcanvas.png"/></a><figcaption>Local screenshot · Chrome with SwiftShader, PlayCanvas Engine 2.25.0 · <a href="https://github.com/playcanvas/engine/blob/main/examples/src/examples/graphics/instancing-basic/example.mjs" rel="noopener" target="_blank">official Instancing Basic example</a>. I ran the sample locally with its environment atlas, a local import map and WebGL 2 selected. The 1,000 cylinders share a material and a static matrix buffer. This is a software-rendered appearance check.</figcaption></figure>
+
+<h3>What a defensible performance comparison requires</h3>
+<p>Use the same assets, transforms, resolution, camera path, simulation inputs and target hardware. Run two comparisons. First match output using features the candidates share. Then let each team tune to the same art brief and record how much work that took. This distinguishes a renderer comparison from a production comparison.</p>
+<div aria-label="What a defensible performance comparison requires" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Control or sweep</th>
+<th>Publish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprite arena and menu</td>
+<td>Sprite count, UI text and atlas changes</td>
+<td>Presented FPS over time, worst scrolling sections, draw events and input response.</td>
+</tr>
+<tr>
+<td>Interior and outdoor scene</td>
+<td>Same lights, shadow targets, camera and materials</td>
+<td>FPS by camera segment, shader compilation stalls, texture residency and images of the same views.</td>
+</tr>
+<tr>
+<td>Characters and vehicles</td>
+<td>Same number of active bodies, bones, contacts and AI updates</td>
+<td>FPS over time, simulation work per update, memory and behavioural differences.</td>
+</tr>
+<tr>
+<td>Streaming and recovery</td>
+<td>Repeat an area transition, background/resume, context recreation and repeated reload</td>
+<td>Peak memory, steady-state drift, missing assets, recovery failures and time to useful interaction.</td>
+</tr>
+<tr>
+<td>Online match</td>
+<td>Same network conditions, update frequency and participant count</td>
+<td>Client FPS, server capacity, correction frequency, bandwidth and recovery under packet loss.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Record engine version, build flags, hardware, renderer, refresh, quality settings and exact windows. Separate presented and engine FPS. Use warm-up, complete windows and repeated baselines. Change independently tested features live where supported. Record packaging or restart boundaries where they prevent that. If timing is expressed in scanlines, state the reference refresh and scanline count and distinguish normalized equivalents from physical scanout.</p>
+</section><section id="delivery"><span class="eyebrow">06 &nbsp; / &nbsp; Delivery</span><h2>Platforms, collaboration and release engineering</h2>
+<h3>Platform reach</h3>
+<p>“Supported” means a documented path exists for the named target. It does not guarantee store approval, sustained performance, identical shaders or a working third-party plugin. The World Foundry column of evidence reflects this checkout.</p>
+<div aria-label="Platform reach" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Desktop and mobile</th>
+<th>Browser</th>
+<th>Console, XR and special cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Foundry</td>
+<td><a href="../../CMakeLists.txt">Linux, Android, macOS and iOS build paths</a>. <a href="../plans/2026-12-20-impasto-all-platforms.md">Metal evidence</a> distinguishes macOS from iOS Simulator. No contemporary Windows release verified here.</td>
+<td>Emscripten and WebGL 2 player plus a collaborative editor.</td>
+<td><a href="../plans/2026-05-18-engine-external-gl-context.md">Embedding</a> and <a href="../../android/screensaver/README.md">Android TV</a> are concrete uses. No current console certification or production XR path verified.</td>
+</tr>
+<tr>
+<td>Unreal Engine</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project" rel="noopener" target="_blank">Packaging</a> for desktop, mobile and authorized consoles. Verify target toolchains.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-in-unreal-engine" rel="noopener" target="_blank">Pixel Streaming</a> sends a remote render to a browser. It requires a host, bandwidth and an input round trip.</td>
+<td><a href="https://dev.epicgames.com/documentation/unreal-engine/developing-for-xr-experiences-in-unreal-engine" rel="noopener" target="_blank">OpenXR workflows</a> and established platform integrations. Check the specific headset and SDK.</td>
+</tr>
+<tr>
+<td>Unity</td>
+<td><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/system-requirements.html" rel="noopener" target="_blank">Unity 6 player requirements</a> cover major desktop and mobile systems.</td>
+<td>Local web player with platform restrictions. Check plug-ins, threading and browser memory.</td>
+<td><a href="https://unity.com/solutions/console" rel="noopener" target="_blank">Console eligibility</a> and <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.xr.openxr.html" rel="noopener" target="_blank">OpenXR package</a> must be validated for the release.</td>
+</tr>
+<tr>
+<td>Godot</td>
+<td>Native desktop and mobile exports.</td>
+<td><a href="https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html" rel="noopener" target="_blank">Local web export</a> uses Compatibility. Check C# and web hosting requirements before choosing the stack.</td>
+<td><a href="https://godotengine.org/consoles/" rel="noopener" target="_blank">Console ports and providers</a> and <a href="https://docs.godotengine.org/en/stable/tutorials/xr/index.html" rel="noopener" target="_blank">XR documentation</a>. Plan the console route explicitly.</td>
+</tr>
+<tr>
+<td>PlayCanvas</td>
+<td>Desktop and mobile browsers. Native distribution needs a host or packaging strategy.</td>
+<td>Web-native delivery and integration with page UI. Test real mobile browser limits.</td>
+<td><a href="https://developer.playcanvas.com/user-manual/engine/" rel="noopener" target="_blank">WebXR</a> where supported. Confirm device, browser and permission behaviour.</td>
+</tr>
+<tr>
+<td>Bevy</td>
+<td><a href="https://bevy.org/" rel="noopener" target="_blank">Windows, macOS, Linux, iOS and Android</a>. Test plugins on every selected target.</td>
+<td><a href="https://bevy.org/examples/" rel="noopener" target="_blank">WebGL 2 examples</a> demonstrate a local web path.</td>
+<td>Treat console or XR as a separate port and support assessment. No production support assumed from desktop compatibility.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What happens after a developer presses Play?</h3>
+<div aria-label="What happens after a developer presses Play?" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>World Foundry</th>
+<th>Comparison and acceptance test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collaboration</td>
+<td><a href="../../engine/crdt/wfcrdt_sync_test.cpp">CRDT synchronization tests</a>, <a href="../plans/2026-05-21-voice-video-collab.md">presence and calls</a>.</td>
+<td>Compare a concurrent editor session with a Git-based prefab or subscene workflow. Record lost edits, conflict resolution effort and restoration from history. Include binary art changes.</td>
+</tr>
+<tr>
+<td>Build and test</td>
+<td>CMake, <a href="../plans/2026-11-14-local-ci.md">local CI</a>, <a href="../plans/2026-05-21-blender-version-test-matrix.md">Blender compatibility tests</a> and device jobs.</td>
+<td>Compare <a href="https://dev.epicgames.com/documentation/unreal-engine/gauntlet-automation-framework-overview-in-unreal-engine" rel="noopener" target="_blank">Unreal Gauntlet</a> and <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.test-framework.html" rel="noopener" target="_blank">Unity Test Framework</a>. Require a clean checkout to build, launch a level and report a content failure.</td>
+</tr>
+<tr>
+<td>Inspect a frame</td>
+<td><a href="../../wfsource/source/game/runtime_profile.hp">Runtime counters</a>, image capture and object diagnostics.</td>
+<td>Match <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/FrameDebugger.html" rel="noopener" target="_blank">Unity Frame Debugger</a> or <a href="https://developer.playcanvas.com/user-manual/optimization/profiler/" rel="noopener" target="_blank">PlayCanvas profiler</a> on a concrete question. Identify the object, material or script responsible for a regression.</td>
+</tr>
+<tr>
+<td>Ship content</td>
+<td>Compiled level packages and manifests, platform-specific hosts.</td>
+<td>Compare full replacement with a small asset patch. Record download size, atomic activation, cache cleanup, recovery after interruption and rollback to a known version.</td>
+</tr>
+<tr>
+<td>Run a service</td>
+<td>The <a href="../device-coordinator.md">device coordinator</a> manages shared test hardware.</td>
+<td>Production identities, entitlement checks, matchmaking, telemetry, consent, crash symbolication and player support need separate owners. Test loss of connectivity and a backend outage.</td>
+</tr>
+<tr>
+<td>Sustain a product</td>
+<td>Source is available to the team. Maintainers own ports, regressions and documentation.</td>
+<td>Assign who upgrades an OS SDK, fixes a driver regression and migrates saved games. Test an engine upgrade on a release branch before planning a wider migration.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two release risks stand out for World Foundry.</strong> First, prove a supported Windows build and distribution path before targeting mainstream PC games. A Linux executable and an earlier <a href="../plans/2026-04-17-steam.md">Steam plan</a> do not settle Windows compatibility, Steamworks integration or controller certification. Second, build an external adoption test. A developer unfamiliar with the repository should be able to install the tools, open an example, change a mechanic, diagnose an error and export a working build using published instructions.</p>
+</section><section id="economics"><span class="eyebrow">07 &nbsp; / &nbsp; Economics</span><h2>Licensing, ecosystem and total cost</h2>
+<h3>Who owns which obligations?</h3>
+<div aria-label="Who owns which obligations?" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Source and commercial model</th>
+<th>Budget for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World Foundry</td>
+<td>The <a href="../../wfsource/source/game/level.cc">core source notice</a> specifies <a href="../../wfsource/COPYING">GPL version 2</a>. Check other modules, linked dependencies and content separately.</td>
+<td>Distribution review, dependency inventory, platform maintenance, documentation and support. Assess intended distribution before choosing closed SDKs or middleware.</td>
+</tr>
+<tr>
+<td>Unreal Engine</td>
+<td><a href="https://www.unrealengine.com/ue-on-github" rel="noopener" target="_blank">Source access</a> under Epic’s terms. <a href="https://www.unrealengine.com/license" rel="noopener" target="_blank">Licensing</a> distinguishes royalty-bearing products and seat arrangements.</td>
+<td>Determine the applicable product category, reporting duties, seats and console access. Include source-fork merges and build infrastructure.</td>
+</tr>
+<tr>
+<td>Unity</td>
+<td>Proprietary <a href="https://unity.com/products" rel="noopener" target="_blank">plans and eligibility</a>. Public C# reference material differs from <a href="https://unity.com/products/source-code" rel="noopener" target="_blank">engine source access</a>.</td>
+<td>Eligible seats, source support if required, platform entitlements, commercial plugins and upgrade testing.</td>
+</tr>
+<tr>
+<td>Godot</td>
+<td><a href="https://godotengine.org/license/" rel="noopener" target="_blank">MIT-licensed engine</a>. Third-party packages and artwork may differ.</td>
+<td>Porting providers, specialist support and ownership of local engine modifications.</td>
+</tr>
+<tr>
+<td>PlayCanvas</td>
+<td><a href="https://github.com/playcanvas/engine" rel="noopener" target="_blank">MIT runtime</a> with separately priced <a href="https://playcanvas.com/pricing" rel="noopener" target="_blank">editor and hosting plans</a>.</td>
+<td>Private projects, team permissions, storage, bandwidth and a self-hosting or data export plan.</td>
+</tr>
+<tr>
+<td>Bevy</td>
+<td><a href="https://bevy.org/" rel="noopener" target="_blank">MIT or Apache 2.0</a> for the engine. Review each Rust crate and asset.</td>
+<td>Tooling integration, plugin maintenance, release migration and training in Rust and ECS design.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Treat this as a procurement checklist. Obtain current terms for the product, organization, distribution channel and jurisdiction before release. An engine licence cannot grant rights to all imported models, sounds, fonts or marketplace packages.</p>
+<h3>Ecosystem depth is an engineering cost</h3>
+<p><a href="https://www.fab.com/" rel="noopener" target="_blank">Fab</a> and the <a href="https://assetstore.unity.com/" rel="noopener" target="_blank">Unity Asset Store</a> give teams commercial sourcing options. Godot’s <a href="https://docs.godotengine.org/en/stable/community/asset_library/what_is_assetlib.html" rel="noopener" target="_blank">Asset Library</a> and the <a href="https://bevy.org/assets/" rel="noopener" target="_blank">Bevy ecosystem</a> provide different discovery and support models. PlayCanvas teams can use the web ecosystem along with engine-specific components. World Foundry can benefit from Blender’s ecosystem, but an imported mesh does not bring along a working inventory, vehicle controller or quest editor.</p>
+<p>For any plugin, check licence, source availability, supported engine versions, test coverage, target compatibility, release history, maintainer response and the cost of removing it. For internal World Foundry tools apply the same test. One experienced maintainer can unblock work rapidly and also become the only person able to fix a release.</p>
+<h3>Compare the cost of the same deliverable</h3>
+<p>Estimate <strong>total cost over the planned support period</strong> as labour for development, tools, onboarding, migration and maintenance, plus seats or royalties, plugins, infrastructure, service operation, external ports and QA. Separate one-time work from recurring work. Calculate low, likely and high cases with the team’s own rates and release forecasts.</p>
+<div aria-label="Compare the cost of the same deliverable" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cost driver</th>
+<th>Evidence to collect</th>
+<th>What can reverse a decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing investment</td>
+<td>Reusable art, scripts, build recipes, tests and work needed to port them.</td>
+<td>Ignore sunk effort that cannot be reused. Include the future cost of replacing working tools.</td>
+</tr>
+<tr>
+<td>Iteration</td>
+<td>Hours for a new user and an experienced user to make the same change.</td>
+<td>A small bypassed handoff repeated hundreds of times may outweigh a licence charge.</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Release branches, upgrade rehearsals, average time to resolve an issue and number of qualified maintainers.</td>
+<td>A support contract or maintained package may be cheaper than carrying a custom fork.</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>Build machines, hosting, storage, egress and concurrent streamed sessions.</td>
+<td>Local browser execution and remotely rendered sessions have fundamentally different cost curves.</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>Export source art, materials, logic, assets, saved games, test evidence and build documentation.</td>
+<td>An engine can expose source while its project data still makes a migration expensive.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Illustrative break-even.</strong> Suppose a reusable import tool costs 20 engineer-days and two days per release to maintain. If it saves six days of manual work per release, it breaks even at five releases. If it saves only three days, break-even moves to twenty releases. These are hypothetical inputs. Measure saved labour and maintenance on a small project before funding a tool used across the portfolio.</p>
+</section><section id="strategy"><span class="eyebrow">08 &nbsp; / &nbsp; Strategy</span><h2>A general strategy for World Foundry</h2>
+<p><strong>Compete on the distance between an idea, a shared edit and a verified build.</strong> The highest-return investments are the ones that help unrelated projects, make existing capability easier to discover and reduce dependence on a specialist.</p>
+<figure><a href="2026-12-20-engine-comparison/strategy.svg" rel="noopener" target="_blank" title="Open full size"><img alt="World Foundry priorities arranged as common foundations, genre-specific investments and release evidence" src="2026-12-20-engine-comparison/strategy.svg"/></a></figure>
+<h3>Invest once across projects</h3>
+<div aria-label="Invest once across projects" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Capability</th>
+<th>What would count as progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>A reliable project and asset workflow.</strong> Stable references, reusable object hierarchies, inspectable overrides, dependency tracking and predictable reimport.</td>
+<td>Replace an asset used by ten objects across two levels. Preserve intentional local changes and produce an actionable report for broken references.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Debugging from scene to source.</strong> Link a selected object to its owner, live state, active script, last writes and draw events.</td>
+<td>An unfamiliar developer diagnoses a wrong collision flag and a rendering regression using tools and documentation alone.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Portable project creation and release.</strong> A documented starter project, reproducible tool versions, automated export and platform support matrix.</td>
+<td>A second machine produces working builds from a fresh checkout. Publish results by OS, architecture, renderer and real-device coverage.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Reusable player-facing systems.</strong> Input actions and rebinding, focus navigation, localization, save schemas, migrations and audio groups.</td>
+<td>A second game reuses a controller menu, language switch and save upgrade without duplicating game-specific code.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Collaborative editing that survives production failures.</strong> Track source ownership, asset versions, offline changes, conflicts and rebuilds.</td>
+<td>Disconnect one author, change a shared asset, reconnect, save and rebuild. Both users see the same valid scene or a clear recoverable conflict.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Select deeper capabilities by product</h3>
+<div aria-label="Select deeper capabilities by product" class="scroller" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>If the product needs…</th>
+<th>Invest or integrate</th>
+<th>Evidence before making it a general engine commitment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Illustrated 3D and product visualization</td>
+<td>A material model with predictable colour, authorable lighting, shadows, animation and scalable post effects.</td>
+<td>Two visually distinct scenes survive interchange and meet quality targets on the weakest renderer.</td>
+</tr>
+<tr>
+<td>Platformers and adventure games</td>
+<td>Character animation, camera tools, collision visualization, navigation and AI inspection.</td>
+<td>Two body types share motion clips and a designer can debug an unreachable destination.</td>
+</tr>
+<tr>
+<td>Large scenes and simulation</td>
+<td>Linked assets, offline batching, spatial visibility, streaming, LOD and scheduling. Consider GPU instancing for measured submission bottlenecks.</td>
+<td>A measured workload establishes which resource limits scale. Demonstrate recovery after unloading and revisiting an area.</td>
+</tr>
+<tr>
+<td>Multiplayer</td>
+<td>Choose authority, transport, prediction, persistence and service boundaries together.</td>
+<td>Replay a recorded match under latency, packet loss, reconnect and incompatible client versions.</td>
+</tr>
+<tr>
+<td>2D-first production</td>
+<td>Evaluate importing a focused toolkit, adding a dedicated 2D path or using an existing 2D engine for that product.</td>
+<td>Compare a tile editor, animated sprites, collision layers and UI on a complete playable level.</td>
+</tr>
+<tr>
+<td>Console, XR or regulated deployment</td>
+<td>Establish rights, target hardware access, input constraints and certification obligations first.</td>
+<td>A partner-supported build passes the relevant lifecycle and distribution requirements.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How to make the comparison falsifiable</h3>
+<p>Run a small selection trial with World Foundry and the strongest alternative for the proposed product. Use the same art and behaviour brief, an experienced user and a newcomer, matching target devices and a clean starting environment. Disclose prior knowledge and allow onboarding. Separate setup time from repeated edits.</p>
+<ol>
+<li><strong>Create.</strong> Build a small room with a locked door, moving character, four sound cues and a controller-driven menu. Save, exit and reload.</li>
+<li><strong>Change.</strong> Replace the door asset, move an activation volume, add a second language and fix an injected script error. Record handoffs and lost overrides.</li>
+<li><strong>Collaborate.</strong> Have two authors edit related objects, go offline, reconcile and rebuild from version control.</li>
+<li><strong>Deliver.</strong> Package two targets, capture the same gameplay, patch one asset and restore an older save. Record failures and recovery work.</li>
+<li><strong>Decide.</strong> Eliminate candidates that fail a non-negotiable platform, licence or workflow requirement. Compare the remaining options on delivered quality, iteration, operating cost, release risk and ability to exit. Publish raw results with assumptions.</li>
+</ol>
+<p><strong>Conclusion.</strong> For a new general-purpose engine evaluation, start with Godot as the broad open-source reference, Unity for integration and production tooling, and Unreal for complex 3D production. Include PlayCanvas where the browser is the product and Bevy where architecture ownership drives the choice. Keep World Foundry on the shortlist wherever its live collaboration, controlled content pipeline and native deployment can be shown to save a team time across multiple releases.</p>
+<p><em>Evidence record · The editor and game images come from this repository or the credited engine publishers. The PlayCanvas cylinder scene was captured locally. The diagrams are original interpretations. The <a href="2026-04-29-world-foundry-vs-godot.md">April technical comparison</a> and <a href="2026-07-07-competitive-landscape.md">July collaborative-editor study</a> provide historical context. Feature claims above use the newer code and linked documentation. No new cross-engine benchmark, platform certification or licensing opinion is implied.</em></p>
+</section></main><script>
+const links=document.querySelectorAll('nav a');
+function updateNav(){let active=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<125)active=i});if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=links.length-1;links.forEach((a,i)=>a.classList.toggle('active',i===active))}
+addEventListener("scroll",updateNav,{passive:true});updateNav()
+</script><script>
+for(const t of document.querySelectorAll('table.five')){
+ const bar=document.createElement('div');
+ bar.className='choose';
+ const engineNames=Array.from(t.rows[0].cells).slice(2).map(c=>c.textContent);
+ const label=document.createElement('span');
+ label.textContent="World Foundry vs.";
+ bar.appendChild(label);
+ function show(index){
+   for(const row of t.rows)Array.from(row.cells).forEach((c,i)=>c.hidden=i>1&&index!==-1&&i!==index+2);
+   t.classList.toggle('compact',index!==-1);
+   Array.from(bar.querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',String(i-1===index)));
+   t.parentNode.scrollLeft=0;
+ }
+ ['All five',...engineNames].forEach((e,i)=>{
+   const button=document.createElement('button');button.textContent=e;button.type='button';
+   button.addEventListener('click',()=>show(i-1));bar.appendChild(button);
+ });
+ t.parentNode.before(bar);
+ show(window.innerWidth<1160?2:-1);
+}
+</script>
+</body></html>

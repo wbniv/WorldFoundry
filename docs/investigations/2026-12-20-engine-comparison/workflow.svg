@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 526" font-family="DejaVu Sans, sans-serif"><title>World Foundry content production and live editing</title><rect width="1100" height="526" fill="#eef3ef"/>
+<text x="34" y="45" font-size="28" fill="#142f3e" font-weight="700" text-anchor="start">What persists after an edit?</text>
+<text x="35" y="84" font-size="15" fill="#08786c" font-weight="700" text-anchor="start">SAVED CONTENT</text>
+<rect x="28" y="103" width="240" height="86" rx="9" fill="#142f3e"/>
+<text x="148.0" y="138" font-size="19" fill="white" font-weight="700" text-anchor="middle">Blender or generator</text>
+<text x="148.0" y="166" font-size="16" fill="#92e3c4" font-weight="400" text-anchor="middle">Models and actors</text>
+<rect x="295" y="103" width="240" height="86" rx="9" fill="#142f3e"/>
+<text x="415.0" y="138" font-size="19" fill="white" font-weight="700" text-anchor="middle">Level source</text>
+<text x="415.0" y="166" font-size="16" fill="#92e3c4" font-weight="400" text-anchor="middle">Object fields</text>
+<path d="M270 146 L291 146" stroke="#08786c" stroke-width="3"/>
+<path d="M291 146 L280.5861698438682 140.03743834587516" stroke="#08786c" stroke-width="3"/>
+<path d="M291 146 L280.5861698438682 151.96256165412484" stroke="#08786c" stroke-width="3"/>
+<rect x="562" y="103" width="240" height="86" rx="9" fill="#142f3e"/>
+<text x="682.0" y="138" font-size="19" fill="white" font-weight="700" text-anchor="middle">Build tools</text>
+<text x="682.0" y="166" font-size="16" fill="#92e3c4" font-weight="400" text-anchor="middle">Compile and pack</text>
+<path d="M537 146 L558 146" stroke="#08786c" stroke-width="3"/>
+<path d="M558 146 L547.5861698438682 140.03743834587516" stroke="#08786c" stroke-width="3"/>
+<path d="M558 146 L547.5861698438682 151.96256165412484" stroke="#08786c" stroke-width="3"/>
+<rect x="829" y="103" width="240" height="86" rx="9" fill="#142f3e"/>
+<text x="949.0" y="138" font-size="19" fill="white" font-weight="700" text-anchor="middle">Game package</text>
+<text x="949.0" y="166" font-size="16" fill="#92e3c4" font-weight="400" text-anchor="middle">Load on device</text>
+<path d="M804 146 L825 146" stroke="#08786c" stroke-width="3"/>
+<path d="M825 146 L814.5861698438682 140.03743834587516" stroke="#08786c" stroke-width="3"/>
+<path d="M825 146 L814.5861698438682 151.96256165412484" stroke="#08786c" stroke-width="3"/>
+<rect x="28" y="283" width="240" height="86" rx="9" fill="white"/>
+<text x="148.0" y="318" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Object schemas</text>
+<text x="148.0" y="346" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Types and labels</text>
+<rect x="295" y="283" width="240" height="86" rx="9" fill="white"/>
+<text x="415.0" y="318" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Shared editor</text>
+<text x="415.0" y="346" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Synchronized changes</text>
+<rect x="562" y="283" width="240" height="86" rx="9" fill="white"/>
+<text x="682.0" y="318" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Preview</text>
+<text x="682.0" y="346" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Runtime mutation</text>
+<rect x="829" y="283" width="240" height="86" rx="9" fill="white"/>
+<text x="949.0" y="318" font-size="19" fill="#142f3e" font-weight="700" text-anchor="middle">Running game</text>
+<text x="949.0" y="346" font-size="16" fill="#506570" font-weight="400" text-anchor="middle">Inspect live state</text>
+<path d="M415 281 L415 194" stroke="#08786c" stroke-width="3"/>
+<path d="M415 194 L409.03743834587516 204.4138301561318" stroke="#08786c" stroke-width="3"/>
+<path d="M415 194 L420.96256165412484 204.4138301561318" stroke="#08786c" stroke-width="3"/>
+<text x="430" y="239" font-size="17" fill="#08786c" font-weight="700" text-anchor="start">Save</text>
+<path d="M949 192 L949 279" stroke="#08786c" stroke-width="3"/>
+<path d="M949 279 L954.9625616541248 268.5861698438682" stroke="#08786c" stroke-width="3"/>
+<path d="M949 279 L943.0374383458751 268.5861698438682" stroke="#08786c" stroke-width="3"/>
+<text x="964" y="239" font-size="17" fill="#08786c" font-weight="700" text-anchor="start">Load</text>
+<path d="M269 326 L291 326" stroke="#08786c" stroke-width="3"/>
+<path d="M291 326 L280.5861698438682 320.03743834587516" stroke="#08786c" stroke-width="3"/>
+<path d="M291 326 L280.5861698438682 331.96256165412484" stroke="#08786c" stroke-width="3"/>
+<path d="M536 326 L558 326" stroke="#08786c" stroke-width="3"/>
+<path d="M558 326 L547.5861698438682 320.03743834587516" stroke="#08786c" stroke-width="3"/>
+<path d="M558 326 L547.5861698438682 331.96256165412484" stroke="#08786c" stroke-width="3"/>
+<path d="M803 326 L825 326" stroke="#08786c" stroke-width="3"/>
+<path d="M825 326 L814.5861698438682 320.03743834587516" stroke="#08786c" stroke-width="3"/>
+<path d="M825 326 L814.5861698438682 331.96256165412484" stroke="#08786c" stroke-width="3"/>
+<rect x="28" y="400" width="1041" height="98" rx="6" fill="#d7e8e1"/>
+<text x="52" y="438" font-size="21" fill="#142f3e" font-weight="700" text-anchor="start">Live changes can disappear after reload.</text>
+<text x="52" y="471" font-size="17" fill="#142f3e" font-weight="400" text-anchor="start">A durable change must reach the source used by the next build. Check generated assets separately.</text>
+</svg>

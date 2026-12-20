@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 490" font-family="DejaVu Sans, sans-serif"><title>Mesh references by level in the Clocks roster</title><rect width="1100" height="490" fill="#eef3ef"/>
+<text x="38" y="49" font-size="28" fill="#142f3e" font-weight="700" text-anchor="start">Where a shared mesh already exists</text>
+<rect x="42" y="77" width="21" height="15" rx="3" fill="#08786c"/>
+<text x="74" y="91" font-size="17" fill="#142f3e" font-weight="400" text-anchor="start">Part of a repeated group</text>
+<rect x="372" y="77" width="21" height="15" rx="3" fill="#abbec1"/>
+<text x="404" y="91" font-size="17" fill="#142f3e" font-weight="400" text-anchor="start">Used once within the level</text>
+<text x="1050" y="91" font-size="17" fill="#506570" font-weight="600" text-anchor="end">Grouped / total</text>
+<text x="40" y="142" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Cuckoo Village</text>
+<rect x="260" y="124" width="617.05" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="124" width="154.79999999999998" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="142" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">72 / 287</text>
+<text x="40" y="185" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Cloudgate Gompa</text>
+<rect x="260" y="167" width="455.79999999999995" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="167" width="129.0" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="185" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">60 / 212</text>
+<text x="40" y="228" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Lava lamp</text>
+<rect x="260" y="210" width="133.29999999999998" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="210" width="21.5" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="228" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">10 / 62</text>
+<text x="40" y="271" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Midnight Painters</text>
+<rect x="260" y="253" width="559.0" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="253" width="0.0" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="271" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">0 / 260</text>
+<text x="40" y="314" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Metronome Forest</text>
+<rect x="260" y="296" width="313.9" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="296" width="0.0" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="314" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">0 / 146</text>
+<text x="40" y="357" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Pier Boogie</text>
+<rect x="260" y="339" width="309.59999999999997" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="339" width="0.0" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="357" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">0 / 144</text>
+<text x="40" y="400" font-size="18" fill="#142f3e" font-weight="400" text-anchor="start">Lantern Bridge</text>
+<rect x="260" y="382" width="187.04999999999998" height="22" rx="2" fill="#abbec1"/>
+<rect x="260" y="382" width="0.0" height="22" rx="2" fill="#08786c"/>
+<text x="1048" y="400" font-size="18" fill="#142f3e" font-weight="700" text-anchor="end">0 / 87</text>
+<text x="40" y="460" font-size="17" fill="#506570" font-weight="400" text-anchor="start">Seven of 21 clocks shown. The other 14 also had zero repeated names. Each bar counts references.</text>
+</svg>

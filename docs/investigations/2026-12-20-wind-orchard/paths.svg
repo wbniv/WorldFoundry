@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 492" font-family="DejaVu Sans, sans-serif"><title>Offline mesh reuse and optional runtime work</title><rect width="1100" height="492" fill="#142f3e"/>
+<text x="38" y="48" font-size="28" fill="white" font-weight="700" text-anchor="start">One mesh, many placements</text>
+<text x="40" y="98" font-size="16" fill="#ffc565" font-weight="700" text-anchor="start">01   FIRST PASS   /   EXISTING PLAYER</text>
+<rect x="40" y="114" width="222" height="88" rx="8" fill="#254756"/>
+<text x="151" y="149" font-size="19" fill="white" font-weight="700" text-anchor="middle">Level creator</text>
+<text x="151" y="178" font-size="17" fill="#ffc565" font-weight="400" text-anchor="middle">Link mesh data</text>
+<text x="283" y="168" font-size="29" fill="#ffc565" font-weight="400" text-anchor="middle">→</text>
+<rect x="305" y="114" width="222" height="88" rx="8" fill="#254756"/>
+<text x="416" y="149" font-size="19" fill="white" font-weight="700" text-anchor="middle">Exporter</text>
+<text x="416" y="178" font-size="17" fill="#ffc565" font-weight="400" text-anchor="middle">Bake fixed groups</text>
+<text x="548" y="168" font-size="29" fill="#ffc565" font-weight="400" text-anchor="middle">→</text>
+<rect x="570" y="114" width="222" height="88" rx="8" fill="#254756"/>
+<text x="681" y="149" font-size="19" fill="white" font-weight="700" text-anchor="middle">Compiler</text>
+<text x="681" y="178" font-size="17" fill="#ffc565" font-weight="400" text-anchor="middle">One ID per slot¹</text>
+<text x="813" y="168" font-size="29" fill="#ffc565" font-weight="400" text-anchor="middle">→</text>
+<rect x="835" y="114" width="222" height="88" rx="8" fill="#254756"/>
+<text x="946" y="149" font-size="19" fill="white" font-weight="700" text-anchor="middle">Player</text>
+<text x="946" y="178" font-size="17" fill="#ffc565" font-weight="400" text-anchor="middle">Ordinary draws</text>
+<text x="40" y="262" font-size="16" fill="#92e3c4" font-weight="700" text-anchor="start">02   OPTIONAL   /   ONLY AFTER MEASUREMENT</text>
+<rect x="40" y="278" width="222" height="88" rx="8" fill="#254756"/>
+<text x="151" y="313" font-size="19" fill="white" font-weight="700" text-anchor="middle">Shared geometry</text>
+<text x="151" y="342" font-size="17" fill="#92e3c4" font-weight="400" text-anchor="middle">Rigid, opaque</text>
+<text x="283" y="332" font-size="29" fill="#92e3c4" font-weight="400" text-anchor="middle">→</text>
+<rect x="305" y="278" width="222" height="88" rx="8" fill="#254756"/>
+<text x="416" y="313" font-size="19" fill="white" font-weight="700" text-anchor="middle">Compiler groups</text>
+<text x="416" y="342" font-size="17" fill="#92e3c4" font-weight="400" text-anchor="middle">Bounds and poses</text>
+<text x="548" y="332" font-size="29" fill="#92e3c4" font-weight="400" text-anchor="middle">→</text>
+<rect x="570" y="278" width="222" height="88" rx="8" fill="#254756"/>
+<text x="681" y="313" font-size="19" fill="white" font-weight="700" text-anchor="middle">Visible cells</text>
+<text x="681" y="342" font-size="17" fill="#92e3c4" font-weight="400" text-anchor="middle">Update motion</text>
+<text x="813" y="332" font-size="29" fill="#92e3c4" font-weight="400" text-anchor="middle">→</text>
+<rect x="835" y="278" width="222" height="88" rx="8" fill="#254756"/>
+<text x="946" y="313" font-size="19" fill="white" font-weight="700" text-anchor="middle">Instanced draw</text>
+<text x="946" y="342" font-size="17" fill="#92e3c4" font-weight="400" text-anchor="middle">Per matching run</text>
+<path d="M680 366 L680 402" stroke="#92e3c4" stroke-width="2"/>
+<path d="M680 402 L710 402" stroke="#92e3c4" stroke-width="2"/>
+<text x="720" y="409" font-size="19" fill="#92e3c4" font-weight="700" text-anchor="start">Unsupported → ordinary draws</text>
+<text x="40" y="461" font-size="17" fill="#d0e1e7" font-weight="400" text-anchor="start">¹ One ID per normalized filename in each asset slot. Keep independently moving objects separate.</text>
+</svg>
