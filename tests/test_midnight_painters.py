@@ -185,6 +185,33 @@ def check_director(tmp_path, monkeypatch):
         host.close()
 
 
+def test_paving_has_no_overlapping_triangles():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        sys.modules.pop("layout_data", None)
+        layout, scene = level_modules.load("midnight_painters", "layout", "scene")
+        site = scene.Scene()
+        scene.landscape(site)
+        mesh, origin, _ = site.models["Roads"]
+        points = np.asarray(mesh.vertices) + origin
+        ground = np.array([layout.D.ground(y) for y in points[:, 1]])
+        np.testing.assert_allclose(points[:, 2] - ground, 0.055, atol=1e-9)
+        triangles = points[mesh.faces, :2]
+
+    # Only compare intersecting bounding boxes. Touching along an edge
+    # is fine, but every pair must have a separating axis in plan view.
+    lo, hi = triangles.min(axis=1), triangles.max(axis=1)
+    pairs = []
+    for i in range(len(triangles)):
+        hits = np.all((lo[:i] < hi[i]) & (hi[:i] > lo[i]), axis=1)
+        pairs.extend((i, j) for j in np.flatnonzero(hits))
+    a, b = triangles[np.asarray(pairs)].transpose(1, 0, 2, 3)
+    edges = np.concatenate([p - np.roll(p, 1, axis=1) for p in (a, b)], axis=1)
+    axes = edges[:, :, ::-1] * [-1, 1]
+    pa, pb = [p @ axes.transpose(0, 2, 1) for p in (a, b)]
+    gap = np.maximum(pa.min(axis=1) - pb.max(axis=1), pb.min(axis=1) - pa.max(axis=1))
+    assert np.all(gap.max(axis=1) >= -1e-9)
+
+
 def test_painted_sites():
     with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
         sys.modules.pop("layout_data", None)

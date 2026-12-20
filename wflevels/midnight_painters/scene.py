@@ -140,6 +140,105 @@ def disc(m, cx, cy, cz, r, n, key):
     )
 
 
+def _split(poly, a, b):
+    """Split a convex XYUV polygon along a directed edge, interpolating UVs."""
+
+    def side(p):
+        d = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+        return 0 if abs(d) < 1e-10 else d
+
+    left, right = [], []
+    prev = poly[-1]
+    d = side(prev)
+    for p in poly:
+        e = side(p)
+        if d * e < 0:
+            cut = tuple(x + (y - x) * d / (d - e) for x, y in zip(prev, p))
+            left.append(cut)
+            right.append(cut)
+        if e >= 0:
+            left.append(p)
+        if e <= 0:
+            right.append(p)
+        prev, d = p, e
+    return left, right
+
+
+def _outside(poly, cutter):
+    """Keep the portion outside a counterclockwise convex footprint."""
+    for a, b in zip(cutter, cutter[1:] + cutter[:1]):
+        poly, outside = _split(poly, a, b)
+        if len(outside) >= 3:
+            yield outside
+        if len(poly) < 3:
+            return
+
+
+def _bounds(poly):
+    xs, ys = zip(*(p[:2] for p in poly))
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _pave(m, paths):
+    # Give earlier strips priority at intersections. Round caps fill only
+    # uncovered gaps, so each point has exactly one paving texture.
+    covered = []
+
+    def pave(poly):
+        x0, y0, x1, y1 = _bounds(poly)
+        parts = [poly]
+        for (l, b, r, t), cutter in covered:
+            if x0 < r and y0 < t and x1 > l and y1 > b:
+                parts = [q for p in parts for q in _outside(p, cutter)]
+                if not parts:
+                    return
+        # Follow both creases in the terrain, including oblique crossings.
+        for y in (D.rise_start, D.village[3]):
+            if y0 < y < y1:
+                parts = [
+                    q for p in parts for q in _split(p, (0, y), (1, y)) if len(q) >= 3
+                ]
+        for part in parts:
+            m.poly(
+                [(x, y, D.ground(y) + 0.055) for x, y, u, v in part],
+                "paving",
+                [(u, v) for x, y, u, v in part],
+            )
+
+    for w, path in paths:
+        for (x, y), (u, v) in zip(path, path[1:]):
+            length = math.hypot(u - x, v - y)
+            dx, dy = (y - v) * w / (2 * length), (u - x) * w / (2 * length)
+            steps = math.ceil(length / 0.7)
+
+            def edge(k):
+                X, Y = x + k * (u - x) / steps, y + k * (v - y) / steps
+                # Mirror the strip every few metres to avoid a UV jump.
+                tex = abs((k / 5) % 2 - 1)
+                return [(X - dx, Y - dy, 0, tex), (X + dx, Y + dy, 1, tex)]
+
+            for k in range(steps):
+                a, b = edge(k)
+                c, d = edge(k + 1)
+                pave([a, c, d, b])
+            a, b = edge(0)
+            c, d = edge(steps)
+            footprint = [a, c, d, b]
+            covered.append((_bounds(footprint), footprint))
+
+    for w, path in paths:
+        for x, y in path:
+            ring = []
+            for i in range(12):
+                a = i * math.tau / 12
+                c, s = math.cos(a), math.sin(a)
+                ring.append(
+                    (x + w * 0.5 * c, y + w * 0.5 * s, 0.5 + 0.49 * c, 0.5 + 0.49 * s)
+                )
+            pave(ring)
+            covered.append((_bounds(ring), ring))
+
+
 def landscape(s):
     m = Mesh()
     edges = [-145, -58, -42, -27, -14, -4, 7, 14, 22, 31, 38, 51, 64, 80, 98, 145]
@@ -159,37 +258,7 @@ def landscape(s):
             )
     s.add("Fields", m)
     m = Mesh()
-    for w, path in D.roads + D.drives:
-        # Round off the outside of each bend where adjacent strips diverge.
-        for x, y in path:
-            ring = []
-            for i in range(12):
-                a = i * math.tau / 12
-                v = y + w * 0.5 * math.sin(a)
-                ring.append((x + w * 0.5 * math.cos(a), v, D.ground(v) + 0.062))
-            m.poly(ring, "paving")
-        for (x, y), (u, v) in zip(path, path[1:]):
-            length = math.hypot(u - x, v - y)
-            dx, dy = (y - v) * w / (2 * length), (u - x) * w / (2 * length)
-            steps = math.ceil(length / 0.7)
-
-            def edge(k):
-                X, Y = x + k * (u - x) / steps, y + k * (v - y) / steps
-                return [
-                    (X + t * dx, Y + t * dy, D.ground(Y + t * dy) + 0.055)
-                    for t in (-1, 1)
-                ]
-
-            for k in range(steps):
-                a, b = edge(k)
-                c, d = edge(k + 1)
-                # Mirror the strip every few metres to avoid a visible UV jump.
-                t = lambda i: abs((i / 5) % 2 - 1)
-                m.poly(
-                    [a, c, d, b],
-                    "paving",
-                    [(0, t(k)), (0, t(k + 1)), (1, t(k + 1)), (1, t(k))],
-                )
+    _pave(m, D.roads + D.drives)
     s.add("Roads", m)
 
 
