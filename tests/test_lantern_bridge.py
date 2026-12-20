@@ -26,6 +26,18 @@ TYPE = "LanternBridgeSettings"
 FIELDS = {"Camera motion": (0, 1, 0), "Window and lantern lights": (0, 1, 1), "Time of day": (0, 4, 0)}
 
 
+def test_clock_tower_trim_has_no_coplanar_overlaps(monkeypatch):
+    """The stone plinth and plaster once shared both jamb faces inside every bay."""
+    monkeypatch.syspath_prepend(str(ROOT / "docs/howto/cuckoo-clock-village/smoke-and-translucency"))
+    from zfight import coplanar_overlaps
+    _, town = level_modules.load("lantern_bridge", "layout", "town")
+    scene = town.Town()
+    town.back_wall(scene)
+    wall = scene.models["BackWall"][0]
+    assert {"stone", "white", "red"} <= set(wall.colors)
+    assert coplanar_overlaps(wall) == []
+
+
 def test_the_reference_model_checks_itself():
     tl = level_modules.load("lantern_bridge", "layout", "timeline")[1]
     tl.selftest()

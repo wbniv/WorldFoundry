@@ -144,23 +144,26 @@ def back_wall(t):
             if b > a + 1e-6:
                 box(w, a, y0, z0, b, y1, top, 'white')
 
+    # Start the piers on top of the stone. Extending plaster down to the
+    # paving puts it on the same plane as the stone inside every opening.
+    plinth_top = 0.35
     x = -10.0
     for name, cx, bw, bh in sorted(L.BAYS, key=lambda b: b[1]):
         a, b = cx - bw / 2, cx + bw / 2
-        solid(x, a, 0)                                                          # the pier before the bay
+        solid(x, a, plinth_top)                                                 # the pier before the bay
         solid(a, b, bh)                                                         # above the opening
         box(w, a, y1, 0, b, y1 + 0.2, bh, 'red')                               # the bay's lacquered back
         for xx in (a, b - 0.12):                                                # red frame posts and lintel
             box(w, xx, y0 - 0.06, 0, xx + 0.12, y0 + 0.1, bh, 'red')
-        box(w, a, y0 - 0.06, bh - 0.12, b, y0 + 0.1, bh + 0.05, 'red')
+        box(w, a - 0.04, y0 - 0.06, bh - 0.12, b + 0.04, y0 + 0.1, bh + 0.05, 'red')
         box(w, a + 0.2, y0 - 0.07, bh + 0.15, b - 0.2, y0 + 0.02, bh + 0.32, 'gold')
         x = b
-    solid(x, 10.0, 0)
+    solid(x, 10.0, plinth_top)
     edges = [-10.0] + [e for _, cx, bw, _ in sorted(L.BAYS, key=lambda b: b[1]) for e in (cx - bw / 2, cx + bw / 2)] + [10.0]
     for a, b in zip(edges[0::2], edges[1::2]):                                  # the plinth, between the openings
-        box(w, a, y0 - 0.04, 0, b, y1 + 0.02, 0.35, 'stone')
+        box(w, a, y0 - 0.04, 0, b, y1 + 0.02, plinth_top, 'stone')
     # the eave over the side walls, dark tiles with upturned ends
-    for xa, xb in ((-10.4, -4.0), (4.0, 10.4)):
+    for xa, xb in ((-10.4, gx0 + 0.04), (gx1 - 0.04, 10.4)):
         prism(w, [(xa, y0 - 0.75, L.WALL_H - 0.05), (xa, y1 + 0.3, L.WALL_H + 0.65), (xa, y1 + 0.3, L.WALL_H - 0.05)],
               (xb - xa, 0, 0), 'tile')
         end = xa if xa < 0 else xb
@@ -178,7 +181,7 @@ def back_wall(t):
               (0, g['y1'] - g['y0'] + 1.0, 0), 'tile')
         bar(w, (s * (g['x1'] + 0.7), g['y0'] - 0.5, g['eave'] - 0.32), (s * (g['x1'] + 1.15), g['y0'] - 0.75, g['eave']),
             0.2, 'ridge')
-    box(w, -0.2, g['y0'] - 0.5, g['apex'] + 0.2, 0.2, g['y1'] + 0.5, g['apex'] + 0.5, 'ridge')
+    box(w, -0.2, g['y0'] - 0.54, g['apex'] + 0.2, 0.2, g['y1'] + 0.54, g['apex'] + 0.5, 'ridge')
     # a little tiled hood over the dial, and a balcony rail under it
     box(w, -2.6, g['y0'] - 0.25, 5.9, 2.6, g['y0'], 6.05, 'red')
     for i in range(14):
