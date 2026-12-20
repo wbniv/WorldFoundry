@@ -313,6 +313,8 @@ def _read_iff_chunks(data: bytes) -> dict:
         size = struct.unpack_from('<I', data, off + 4)[0]
         off += 8
         payload = data[off:off + size]
+        if tag == 'MSHD' and (tag in chunks or len(payload) != size):
+            raise ValueError('Duplicate or truncated MSHD')
         chunks[tag] = payload
         off += size
         if size % 4:
@@ -399,6 +401,8 @@ def _load_mesh_iff(filepath: str):
             if value > 65536:
                 raise ValueError('OPAC opacity outside 0..1')
             material['opacity'] = value / 65536
+    if 'MSHD' in chunks:
+        _shader_module().decode(chunks['MSHD'], materials, filepath)
     return verts, faces, uvs, face_mat_idxs, materials
 
 
@@ -412,6 +416,8 @@ def _make_blender_material(name: str, mat_info: dict, tex_path: str | None):
     g = ((mat_info['color'] >>  8) & 0xFF) / 255.0
     b = ( mat_info['color']        & 0xFF) / 255.0
     bsdf.inputs['Base Color'].default_value = (r, g, b, 1.0)
+    for key, value in mat_info.get('shader', {}).items():
+        mat[key] = value
     opacity = mat_info.get('opacity', 1.0)
     if opacity < 1.0:
         mat['wf_opacity'] = opacity
@@ -447,6 +453,14 @@ def _actor_refs_module():
     except ImportError:          # loaded outside the add-on package (tests, scripts)
         import actor_refs
     return actor_refs
+
+
+def _shader_module():
+    try:
+        from . import material_shaders
+    except ImportError:
+        import material_shaders
+    return material_shaders
 
 
 def _dfrm_module():
@@ -495,7 +509,7 @@ def _texture_file_name(image) -> str:
 def _packed_texture_writes(objects, directory: str):
     """Pictures packed in the .blend that the exported meshes use: ({file name: bytes}, [errors])."""
     used = {}
-    palette_files = set()
+    companion_files = set()
     for obj in objects:
         if not (_has_mesh(obj) and getattr(obj.data, 'polygons', None)):
             continue
@@ -503,11 +517,13 @@ def _packed_texture_writes(objects, directory: str):
             image = _material_image(mat)
             if image is not None and image.packed_file:
                 used[image.name_full] = image
+            if mat is not None and mat.get('wf_shader') == 'IMPA':
+                companion_files.add(str(mat.get('wf_relief', '')))
             if mat is not None and mat.get('wf_texture_palette', False):
-                palette_files.add(str(mat.get('wf_palette_texture', '')))
-    if palette_files:
+                companion_files.add(str(mat.get('wf_palette_texture', '')))
+    if companion_files:
         for image in bpy.data.images:
-            if image.packed_file and _texture_file_name(image) in palette_files:
+            if image.packed_file and _texture_file_name(image) in companion_files:
                 used[image.name_full] = image
     errors, pictures = [], []
     for name, image in sorted(used.items()):
@@ -877,6 +893,7 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
     mats = blobj.data.materials if blobj.data and blobj.data.materials else []
     matl = b''
     opacities = []
+    shader_slots = []
     if mats:
         for mat in mats:
             mat_flags, mat_color, mat_tex = _extract_mat_info(mat)
@@ -884,6 +901,7 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
             if not 0.0 <= opacity <= 1.0:
                 raise ValueError(f'Material opacity outside 0..1: {opacity}')
             opacities.append(round(opacity * 65536))
+            shader_slots.append((mat, mat_flags, mat_tex, opacity))
             tex_bytes = mat_tex.encode('ascii', errors='replace')[:255].ljust(256, b'\x00')
             matl += struct.pack('<iI', mat_flags, mat_color) + tex_bytes
     else:
@@ -913,10 +931,13 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
         positions=[[tuple(v/65536 for v in mm[6*t:6*t+3]) for mm in split_morph] for t in range(n)]
         shades=[[tuple(v/_mrph_module().SHADE_ONE for v in mm[6*t+3:6*t+6]) for mm in split_morph] for t in range(n)]
         mrph_chunk_bytes=_write_iff_chunk('MRPH',_mrph_module().encode(morph['names'],positions,shades,len(split_verts)))
+    mshd = b''
+    if any(mat is not None and mat.get('wf_shader', 'STND') != 'STND' for mat in mats):
+        mshd = _shader_module().encode(shader_slots, _write_iff_chunk, filepath)
     # Assemble MODL
     inner = (
         _write_iff_chunk('VRTX', bytes(vrtx)) + lrig +
-        _write_iff_chunk('MATL', matl) + opac +
+        _write_iff_chunk('MATL', matl) + opac + mshd +
         _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes
     )
     modl = _write_iff_chunk('MODL', inner)

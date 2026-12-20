@@ -34,6 +34,7 @@
 #include <gfx/color.hp>
 #include <gfx/vertex.hp>
 #include <gfx/rmuv.hp>
+#include <gfx/material_shader.h>
 
 //============================================================================
 
@@ -93,6 +94,7 @@ public:
 	Material(Color color, int materialType,const Texture& texture, const PixelMap* texturePixelMap);
 	Material(const _MaterialOnDisk& mod,const Texture& texture, const PixelMap* texturePixelMap);
 	const Color& GetColor() const;
+    const wfshader::Binding& Shader() const { return _shader; }
     float GetOpacity() const { return _opacity; }
     void SetOpacity(float opacity) { assert(opacity >= 0.0f && opacity <= 1.0f); _opacity = opacity; }
 	const Color& SetColor(const Color& color);
@@ -175,6 +177,7 @@ private:
 	int _materialFlags;
 	Texture _texture;
     const PixelMap* _texturePixelMap;
+    wfshader::Binding _shader;
     float _opacity = 1.0f;
     unsigned _paletteDark=0, _paletteLight=0xffffff;
 };

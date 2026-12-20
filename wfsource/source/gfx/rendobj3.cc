@@ -32,6 +32,8 @@
 #include "handle.hp"
 #include "material.hp"
 #include "callbacks.hp"
+#include <gfx/pixelmap.hp>
+#include <gfx/shader_slots.h>
 
 
 	#include <gfx/glpipeline/rendobj3.cc>
@@ -171,6 +173,8 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
 	Vertex3D* vertexList = NULL;
 	Material* materials = NULL;
 	int materialCount = 0;
+    std::vector<unsigned char> shaderBytes;
+    bool hasShaderSlots = false, badShaderSlots = false;
 	TriFace* faceList = NULL;
 	int faceCount = 0;
 	_handleCount = 0;
@@ -284,6 +288,14 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
                 }
                 break;
             }
+            case IFFTAG('M','S','H','D'):
+            {
+                if (hasShaderSlots) { badShaderSlots = true; break; }
+                hasShaderSlots = true;
+                shaderBytes.resize(chunkIter->BytesLeft());
+                if (!shaderBytes.empty()) chunkIter->ReadBytes(shaderBytes.data(),int(shaderBytes.size()));
+                break;
+            }
             case IFFTAG('O','P','A','C'):
             {
                 uint32 version, count;
@@ -381,6 +393,42 @@ RenderObject3D::RenderObject3D(Memory& memory, binistream& input,int32 userData,
 //		ciffread << "meshIter bytes left = " << meshIter.BytesLeft() << std::endl;
 	}
 	assert( meshIter.BytesLeft() == 0 );
+    if (hasShaderSlots) {
+        std::vector<wfshader::Slot> slots;
+        unsigned tag = 0;
+        if (badShaderSlots || !wfshader::decode(shaderBytes.data(),shaderBytes.size(),materialCount,slots,tag)) {
+            std::fprintf(stderr,"MSHD model %d slot %zu invalid tag 0x%08x, using STND\n",userData,slots.size(),tag);
+        } else {
+            for (int i=0; i<materialCount; ++i) {
+                const auto& slot = slots[i];
+                if (slot.code == wfshader::STND || !slot.strength) continue;
+                Material& mat = materials[i];
+                const auto& base = mat._texture;
+                if (!mat._texturePixelMap || base.w<2 || base.h<2 || mat.GetOpacity()!=1 ||
+                    mat.GetMaterialFlags() & (Material::TEXTURE_PALETTE | Material::TEXTURE_INDEXED |
+                        Material::LIGHTING_PRELIT | Material::TEXTURE_MODULATE | Material::ALPHA_CUTOUT)) {
+                    std::fprintf(stderr,"MSHD model %d slot %d incompatible IMPA surface, using STND\n",userData,i);
+                    continue;
+                }
+                const auto map = callbacks.LookupTexture(slot.relief,userData);
+                const auto& r = map.texture;
+                if (r.w<2 || r.h<2) continue;
+                // Material::InitPrimitive maps each axis to origin + UV * (size-1).
+                // Undo that transform before applying the companion atlas rectangle.
+                auto& b = mat._shader;
+                b.code = slot.code;
+                b.relief = &map.texturePixelMap;
+                b.strength = slot.strength / 65536.f;
+                b.gloss = slot.gloss / 65536.f;
+                b.roughness = slot.roughness / 65536.f;
+                const float u = float(r.w-1)/(base.w-1), v = float(r.h-1)/(base.h-1);
+                b.scaleU = u * mat._texturePixelMap->GetBaseXSize() / b.relief->GetBaseXSize();
+                b.scaleV = v * mat._texturePixelMap->GetBaseYSize() / b.relief->GetBaseYSize();
+                b.offsetU = (r.u - u*base.u) / b.relief->GetBaseXSize();
+                b.offsetV = (r.v - v*base.v) / b.relief->GetBaseYSize();
+            }
+        }
+    }
 	assert(vertexCount > 0);
 	assert(faceCount > 0);
 	_materialCount = materialCount;	// captured for SetMaterialColor() range checks

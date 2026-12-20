@@ -1,0 +1,176 @@
+# How to try and integrate a World Foundry shader
+
+**Start with a disposable desktop preview.** You can change a running scene through the debug bridge without rebuilding the engine. To give individual surfaces different shaders in a shipped level, follow the [material shader implementation plan](../plans/2026-12-20-material-shaders.md).
+
+| What you want to do | Available path |
+|---|---|
+| Test a GLSL idea in a running scene | Use the mainline GL debug bridge below |
+| Watch raised paint respond to light | Use the separate `midnight-impasto` worktree |
+| Add a built-in effect to an engine build | Follow the integration checklist below after engine approval |
+| Select a shader by FOURCC per Blender material or reload just one shader | [Verified on Linux desktop GL](#verify-material-shaders-on-desktop-gl) |
+
+## Try a UV diagnostic in five minutes
+
+This test colours the surfaces by texture coordinates. Red increases with U, green with V. A sudden colour jump can reveal a UV seam. A solid patch can be a fixed palette coordinate. Expect the scene to lose its ordinary lighting, texturing and fog during the test. The replacement affects draws using the general GL program.
+
+Run from the repository root on Linux. Use a free local port and a separate preview window. The example uses the built Midnight Painters level, its launcher, and Python 3.10 or newer. If the local desktop engine is missing, build it first with the project's Linux container.
+
+```sh
+scripts/in-linux-container.sh scripts/build-wf-game-container.sh
+```
+
+In terminal one, launch the level. Leave this process running.
+
+```sh
+WF_WALL_CLOCK=10:08:00@0 bash wflevels/midnight_painters/run.sh \
+  '--property=MidnightPaintersSettings.Camera motion=1' \
+  --debug-bind 127.0.0.1 --debug-port 18941
+```
+
+In terminal two, from the same checkout, send a complete vertex and fragment pair. The Python client handles JSON escaping and the newline framing. The renderer supplies the GLSL version and precision header.
+
+```sh
+PYTHONPATH=tests python3 - <<'PY'
+from debug_bridge_client import BridgeClient
+
+vert = """
+layout(location=0) in vec3 a_pos;
+layout(location=2) in vec2 a_uv;
+uniform mat4 u_mvp;
+out vec2 uv;
+void main() {
+    gl_Position = u_mvp * vec4(a_pos, 1.0);
+    uv = a_uv;
+}
+"""
+frag = """
+in vec2 uv;
+out vec4 frag;
+void main() {
+    frag = vec4(fract(uv), 0.22, 1.0);
+}
+"""
+client = BridgeClient(port=18941, timeout=30)
+try:
+    client.send(dict(op="set_shader", vert=vert, frag=frag))
+    reply = client.wait_for(
+        lambda m: m.get("op") in ("shader_reloaded", "error"), timeout=20
+    )
+    if reply is None:
+        raise SystemExit("No shader reply. Check the port and engine log.")
+    if reply["op"] == "error":
+        raise SystemExit(reply.get("log") or str(reply))
+    print(reply["op"])
+finally:
+    client.close()
+PY
+```
+
+**Check the result.** Look for `shader_reloaded` and a coloured scene. UVs on a packed page may cover only a narrow colour range. To magnify them, change `fract(uv)` to `fract(uv * 16.0)` and send the pair again.
+
+**Test recovery.** Replace `0.22` with an undefined name such as `missingBlue` and resend. Expect a compiler log and the last working image. The bridge swaps programs only after a successful compile and link. A successful custom reload disables the built-in specializations, including the experimental paint path. **Close and relaunch the preview** to restore the built-ins. Disconnecting the client leaves the replacement active.
+
+See [the bridge implementation](../../engine/stubs/debug_server.cc), [Python client](../../tests/debug_bridge_client.py) and [reload regression tests](../../tests/test_phase_b.py).
+
+## Try impasto on the haystacks and café
+
+These commands assume the existing experimental worktree and its local build. Start from the main checkout. The three extra controls and the comparison captures live in that worktree.
+
+```sh
+cd .worktrees/midnight-impasto
+xdg-open "$PWD/docs/investigations/impasto/index.html"
+WF_WALL_CLOCK=10:08:00@1 bash wflevels/midnight_painters/run.sh \
+  '--property=MidnightPaintersSettings.Camera motion=1' \
+  '--property=MidnightPaintersSettings.Impasto relief=60' \
+  '--property=MidnightPaintersSettings.Sun bearing=90' \
+  '--property=MidnightPaintersSettings.Sweep light=1'
+```
+
+| Live control | Default | How to use it |
+|---|---:|---|
+| Impasto relief | 0% | Start at 60%. Set zero for the ordinary material program. |
+| Sun bearing | 58° | Hold at 30°, then 150° to compare opposite edges. |
+| Sweep light | Off | Oscillate ±65° about the bearing over 20 seconds. Keep the clock advancing. |
+
+1. In the browser choose **Haystack** and drag the divider through one gold stroke. Change bearing and follow its edges. The highlights should move across the stroke while the underlying colour stays attached to the mesh.
+2. Choose **Café**. Inspect the plaster and compare the dial at the same bearing. The dial should remain identical across relief settings. The actual sun also changes ordinary lighting, so compare each raised image with the flat one at the same angle.
+3. Choose **Farm**. Look for fine highlights breaking up in the distance. Review the moving preview for shimmer. Still frames alone cannot test stability.
+4. From the worktree root run `python3 docs/investigations/impasto/check.py` to check the saved pairs. The worktree's `docs/investigations/impasto/README.md` gives the capture and live sweep commands.
+
+The experiment derives slopes and a gloss mask from the pigment image. The shading changes inside each silhouette. A gap between straw pieces, a hard outline or a mismatched stroke scale needs mesh or UV work. Colour-derived ridges can also misread a dark painted mark as a depression. For deliberate control, author a separate height field.
+
+## Read a material by FOURCC
+
+The [implementation plan](../plans/2026-12-20-material-shaders.md) uses a FOURCC, a four-byte ASCII code, to identify a shader and each of its inputs. The unscoped diagnostic above replaces the general GL program. The scoped command below targets the impasto program.
+
+In Blender, open **Material Properties → World Foundry Shader** on a lit, opaque, textured wall. Choose **Impasto** and enter the relief filename. The model stores `IMPA`. A second wall can use the same shader with a lower strength.
+
+| Blender control | FOURCC | What to check in the exported material |
+|---|---|---|
+| Shader | `IMPA` | The shader chunk for this material slot |
+| Base colour | `DIFF` | The slot's existing texture in `MATL` |
+| Relief texture | `'RLF '` | A separate relief map. The fourth byte is a space. |
+| Strength | `STRN` | 0.60 before 16.16 encoding |
+| Gloss | `GLOS` | 30% sets the reflected intensity |
+| Roughness | `RGHN` | 80% spreads the highlight |
+
+**When inspecting an IFF dump**, match the children of `MSHD` to `MATL` slots in order. Two adjacent `IMPA` chunks can represent different materials. Within each slot, look up the inputs by tag. An empty `STND` chunk selects ordinary shading. If all slots are ordinary, the exporter omits `MSHD`.
+
+**When targeting a reload**, the scoped command takes `IMPA`. It updates every material using that shader. To adjust just one wall, change that material's `STRN` value. Preserve all four bytes when copying a code, especially the trailing space in `"RLF "`.
+
+## Verify material shaders on desktop GL
+
+Use Linux, Blender 5, Pillow, a built Midnight Painters level and the Linux build container. Run these commands from the checkout root. The fixture copies the level into `build-docker/shader-test/` before replacing the road mesh in that copy.
+
+```sh
+cargo build --offline --release --manifest-path wftools/textile-rs/Cargo.toml
+bash tests/build_material_shader_fixture.sh
+scripts/in-linux-container.sh scripts/build-wf-game-container.sh
+scripts/in-linux-container.sh xvfb-run -a -s "-screen 0 1280x720x24" python3 tests/material_shader_gl.py /build/wf-game/src/engine/wf_game
+```
+
+The [Blender fixture](../../tests/material_shader_fixture.py) puts six slots on one mesh. Its base texture is 64 × 64 and its relief map is 128 × 128. Supply linear data in the relief map. Red and green encode U and V slopes with neutral 128 and scale 120. Blue masks the highlights. The shader derives the tangent directions from UVs and fades relief at a distance. Use ordinary shading for transparent, palette, repeating or prelit surfaces.
+
+The [live test](../../tests/material_shader_gl.py) compares panel interiors in static and streamed draws. Inspect `static-before.png`, `static-green.png`, `static-after-error.png` and `static-reset.png` in the test directory. The four middle panels turn green. Invalid replacements leave them green. Reset restores the original shading. Insert `env WF_STATIC_MESH_TEST=loss:9` before `python3` in the final command to exercise simulated resource loss.
+
+For your own preview, pass a complete source pair and a distinct request ID to the connected bridge client. The live test includes a minimal diagnostic pair.
+
+```python
+client.material_shader("IMPA", "preview-1", vertex_source, fragment_source)
+client.material_shader("IMPA", "restore-1")  # Restore the built-in program
+```
+
+The linked program must keep `u_mvp` (mat4), `u_impasto` (vec3), `u_reliefUV` (vec4), `u_tex` and `u_relief` (both sampler2D) active. The three impasto components are strength, gloss and roughness. To regenerate the FOURCC header after editing the registry, run `python3 wftools/wf_blender/material_shaders.py`.
+
+## Integrate a built-in shader
+
+Engine changes require prior discussion and explicit approval. Start a proposal with one scene, the affected surfaces, the texture inputs, a zero-effect reference and the fallback on each backend. The following checklist describes the existing code paths.
+
+| Step | Where to work | What to verify |
+|---|---|---|
+| Choose the scope | [Game camera](../../wfsource/source/game/camera.cc), [graphics camera](../../wfsource/source/gfx/camera.cc) | Use camera style state for scene-wide effects. Surface-specific effects need a material selector. |
+| Define the inputs | [Blender exporter](../../wftools/wf_blender/export_level.py), [material loader](../../wfsource/source/gfx/rendobj3.cc) | Identify the material slot, texture pages, UV transforms and colour spaces. Check the exported mesh and packed page. |
+| Carry draw state | [Backend interface](../../wfsource/source/gfx/renderer_backend.hp), [wrapper](../../wfsource/source/gfx/glpipeline/backend_factory.cc) | Keep queued geometry with its original state. Forward changes through recording and replay. |
+| Submit geometry | [Streaming](../../wfsource/source/gfx/glpipeline/rendobj3.cc), [static meshes](../../wfsource/source/gfx/glpipeline/static_mesh.cc) | Exercise both paths, including compact normals. Split batches when bindings or program state differ. |
+| Build and select GL variants | [Modern GL](../../wfsource/source/gfx/glpipeline/backend_modern.cc) | Follow `kVS`, `kFS`, `LinkBuiltinProgram`, `FetchUniformLocations` and `Flush`. Handle style switches, custom reload and context recreation. |
+| Match other targets | [Metal backend](../../wfsource/source/gfx/metal/backend_metal.mm) | Verify the matching MSL implementation and explicitly test fallback on unsupported paths. |
+
+### Keep the shader contract intact
+
+- Desktop GL injects GLSL 330 core. Android GLES and WebGL 2 inject GLSL ES 300 with high precision for floats and integers. Omit `#version` in bridge sources.
+- The built-in vertex locations are 0 position, 1 colour, 2 UV, 3 normal, 4 opacity, 5 dark palette and 6 light palette. Read the current declarations in `kVS` before copying an example. The compact mesh path decodes normals before lighting.
+- Keep light vectors and normals in the same space. Perturb the normal before fog and preserve opacity, palette handling and cutouts. Never sample a relief map for an unrelated material.
+- The bridge binds uniforms the backend knows about. A new sampler or slider needs host-side binding. Use a constant for a first diagnostic.
+- For a level setting, follow the existing OAS registration and generated header/schema workflow. Expose each independently tested feature live. Hold camera and lighting steady for comparisons.
+
+### Troubleshooting
+
+| Symptom | Check first |
+|---|---|
+| No response | Verify the localhost port, both nonempty sources, and a running render loop. |
+| Compilation or link error | Read the returned log. Remove duplicate headers and match varying names, types and precision across stages. |
+| A reload succeeds but everything changes | The bridge replaced the general program. Restart before evaluating built-in variants. |
+| One object changes when another appears | Compare batch keys, texture bindings and the static and streaming paths. |
+| The relief looks inverted | Inspect V orientation after export, mirrored UVs and the slope sign with a known ridge. |
+| Moving light stands still | A frozen clock uses `@0`. Use `@1` and enable the sweep in the experimental build. |
+| Good on desktop, absent elsewhere | Check the active backend and feature support. Desktop captures establish no TV performance result. |

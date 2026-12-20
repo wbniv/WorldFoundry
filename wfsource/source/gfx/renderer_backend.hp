@@ -15,6 +15,7 @@
 #define _RENDERER_BACKEND_HP
 
 #include <string>
+#include <gfx/material_shader.h>
 
 class Matrix34;
 class PixelMap;
@@ -145,6 +146,9 @@ public:
     virtual void SetTextureModulation(bool /*enabled*/) {}
 
     // Opt-in shared grayscale texture palette; disabled materials keep old rendering.
+    virtual void SetMaterialShader(const wfshader::Binding&) {}
+    virtual bool ReloadMaterialShader(const std::string&, const std::string&, const std::string&, std::string& log)
+    { log = "material reload unavailable on this backend"; return false; }
     virtual void SetTexturePalette(bool /*enabled*/, unsigned /*dark*/, unsigned /*light*/) {}
 
     // A material's atlas image encodes immutable indices; the active level

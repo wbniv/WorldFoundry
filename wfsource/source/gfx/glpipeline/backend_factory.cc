@@ -33,6 +33,7 @@
 class CompositingBackend : public RendererBackend
 {
     struct State {
+        wfshader::Binding shader;
         float ambient[3];
         float light[RB_MAX_LIGHTS][6];
         float fog[5];
@@ -80,6 +81,7 @@ class CompositingBackend : public RendererBackend
             _backend.SetTexturePalette(state.paletteEnabled!=0,state.paletteDark,state.paletteLight);
             return;
         }
+        _backend.SetMaterialShader(state.shader);
         _backend.SetAmbient(state.ambient[0], state.ambient[1], state.ambient[2]);
         for (int32 i = 0; i < RB_MAX_LIGHTS; ++i) {
             const float* l = state.light[i];
@@ -167,6 +169,11 @@ public:
     void SetAlphaCutout(bool e) override { _state.cutout=e; _backend.SetAlphaCutout(e); }
     void SetTextureModulation(bool e) override
     { _state.textureModulation=e; _backend.SetTextureModulation(e); }
+    void SetMaterialShader(const wfshader::Binding& shader) override
+    { _state.shader = shader; _backend.SetMaterialShader(shader); }
+    bool ReloadMaterialShader(const std::string& code, const std::string& v,
+                              const std::string& f, std::string& log) override
+    { Drain(); return _backend.ReloadMaterialShader(code,v,f,log); }
     void SetTexturePalette(bool e,unsigned d,unsigned l) override
     { _state.paletteEnabled=e; _state.paletteDark=d; _state.paletteLight=l; _backend.SetTexturePalette(e,d,l); }
     void SetIndexedPalette(bool e) override
@@ -220,6 +227,7 @@ public:
     void EndFrame() override
     {
         Drain(); _backend.EndFrame();
+        if (_state.shader.relief) SetMaterialShader({});
         if (StaticMeshEndFrame())   // E3 per-frame reset; true = test hook asks for a simulated surface loss
             SimulateSurfaceLoss();
     }

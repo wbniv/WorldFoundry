@@ -13,6 +13,7 @@ import os
 import bpy
 import wf_core
 from . import debug_bridge as _db_mod
+from . import material_shaders as shaders
 from .operators import (
     SCHEMA_PATH_KEY, SECTION_OPEN_PREFIX,
     _prop_key, _section_key, _get_schema, _seed_defaults,
@@ -362,14 +363,56 @@ class WF_PT_live_bridge(bpy.types.Panel):
 
 # ── registration ──────────────────────────────────────────────────────────────
 
-_CLASSES = [WF_PT_attributes, WF_PT_level, WF_PT_live_bridge]
+class WF_PT_material_shader(bpy.types.Panel):
+    bl_label = "World Foundry Shader"
+    bl_space_type = "PROPERTIES"
+    bl_region_type = "WINDOW"
+    bl_context = "material"
+
+    @classmethod
+    def poll(cls, context):
+        return context.material is not None
+
+    def draw(self, context):
+        mat = context.material
+        self.layout.prop(mat, 'wf_shader_picker')
+        if mat.get('wf_shader') == 'IMPA':
+            self.layout.prop(mat, 'wf_relief')
+            if not mat.get('wf_relief'):
+                self.layout.label(text="Relief texture required", icon='ERROR')
+            for code in shaders.CONTROLS:
+                self.layout.prop(mat, 'wf_' + code, slider=True)
+            self.layout.label(text="Preview in World Foundry")
+
+
+_CODES = tuple(shaders.SHADERS)
+_CLASSES = [WF_PT_material_shader, WF_PT_attributes, WF_PT_level, WF_PT_live_bridge]
 
 
 def register():
+    material = bpy.types.Material
+    material.wf_shader_picker = bpy.props.EnumProperty(
+        name="Shader", items=[(k, v, k) for k, v in shaders.SHADERS.items()],
+        get=lambda mat: _CODES.index(mat.get('wf_shader', 'STND')),
+        set=lambda mat, i: mat.__setitem__('wf_shader', _CODES[i]))
+    material.wf_relief = bpy.props.StringProperty(
+        name="Relief filename", get=lambda mat: mat.get("wf_relief", ""),
+        set=lambda mat, name: mat.__setitem__("wf_relief", name))
+
+    def control(key, label, value):
+        return bpy.props.FloatProperty(
+            name=label, min=0, max=1, subtype='FACTOR',
+            get=lambda mat: float(mat.get(key, value)),
+            set=lambda mat, v: mat.__setitem__(key, v))
+
+    for code, (label, value) in shaders.CONTROLS.items():
+        setattr(material, 'wf_' + code, control('wf_' + code, label, value))
     for cls in _CLASSES:
         bpy.utils.register_class(cls)
 
 
 def unregister():
+    for prop in ['wf_shader_picker', 'wf_relief'] + ['wf_' + code for code in shaders.CONTROLS]:
+        delattr(bpy.types.Material, prop)
     for cls in reversed(_CLASSES):
         bpy.utils.unregister_class(cls)

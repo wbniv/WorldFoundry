@@ -1004,6 +1004,7 @@ RenderObject3D::RenderStatic(const Matrix34& position)
 		// The state calls StreamFaces makes at the start of a material run.
 		backend.SetAlphaCutout(mat.IsAlphaCutout());
 		backend.SetTextureModulation((mat.GetMaterialFlags() & Material::TEXTURE_MODULATE) != 0);
+		backend.SetMaterialShader(mat.Shader());
 		backend.SetTexturePalette((mat.GetMaterialFlags() & Material::TEXTURE_PALETTE) != 0, mat.PaletteDark(), mat.PaletteLight());
 		backend.SetIndexedPalette((mat.GetMaterialFlags() & Material::TEXTURE_INDEXED) != 0);
 		backend.SetMipmapped(mat.HasMipLevels());

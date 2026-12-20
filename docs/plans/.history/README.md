@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/5c733a456) | Add Pier Boogie to 3D Clocks and catch coplanar village faces before export |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/6129513fd) | Plan index: add the Midnight Painters plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/a0f498101) | Plan index: add the Night halo plan; drop the three triage lines the hook captured |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/375051376) | Plan index: add the missing row for the device performance tier plan |
@@ -147,6 +148,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+5c733a456	author	Will Norris
+5c733a456	added	1
+5c733a456	deleted	0
+5c733a456	files	1
 6129513fd	author	Will Norris
 6129513fd	added	2
 6129513fd	deleted	0

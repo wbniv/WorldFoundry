@@ -84,6 +84,9 @@ static const char* kVS =
     "out float v_opacity;\n"
     "out vec4 v_palette_dark;\n"
     "out vec3 v_palette_light;\n"
+    "#ifdef WF_IMPASTO\n"
+    "out vec3 v_paintEye, v_paintNormal;\n"
+    "#endif\n"
     "uniform mat4 u_mvp;\n"
     "uniform mat4 u_mv;\n"
     "uniform int  u_lighting;\n"
@@ -121,6 +124,10 @@ static const char* kVS =
     "            sourceNormal = normalize(decoded);\n"
     "        }\n"
     "        vec3 N = normalize((u_mv * vec4(sourceNormal, 0.0)).xyz);\n"
+    "#ifdef WF_IMPASTO\n"
+    "        v_paintEye = (u_mv * vec4(a_pos, 1.0)).xyz;\n"
+    "        v_paintNormal = N;\n"
+    "#endif\n"
     "        vec3 lit = u_ambient;\n"
     "        for (int i = 0; i < 3; ++i) {\n"
     "            lit += u_light_color[i] * max(0.0, dot(N, u_light_dir[i]));\n"
@@ -167,6 +174,49 @@ static const char* kFS =
     "in vec3 v_palette_light;\n"
     "out vec4 frag;\n"
     "uniform sampler2D u_tex;\n"
+    "\n"
+    "#ifdef WF_IMPASTO\n"
+    "in vec3 v_paintEye, v_paintNormal;\n"
+    "uniform vec3 u_light_dir[3], u_light_color[3];\n"
+    "uniform vec3 u_impasto;\n"
+    "uniform sampler2D u_relief;\n"
+    "uniform vec4 u_reliefUV;\n"
+    "\n"
+    "vec3 impasto(vec3 albedo) {\n"
+    "    vec2 uv = v_uv * u_reliefUV.xy + u_reliefUV.zw;\n"
+    "    vec2 size = vec2(textureSize(u_relief, 0));\n"
+    "    vec2 dx = dFdx(uv), dy = dFdy(uv);\n"
+    "    vec3 px = dFdx(v_paintEye), py = dFdy(v_paintEye);\n"
+    "    float footprint = max(length(size * dx), length(size * dy));\n"
+    "    float amount = u_impasto.x * (1.0 - smoothstep(1.5, 8.0, footprint));\n"
+    "    float det = dx.x * dy.y - dx.y * dy.x;\n"
+    "    if (amount <= 0.0 || abs(det) < 1e-12)\n"
+    "        return vec3(0.0);\n"
+    "\n"
+    "    // Invert the UV Jacobian up to a positive scale, retaining mirrored UVs.\n"
+    "    vec3 N = normalize(v_paintNormal);\n"
+    "    vec3 T = (px * dy.y - py * dx.y) * sign(det);\n"
+    "    vec3 B = (py * dx.x - px * dy.x) * sign(det);\n"
+    "    T -= N * dot(T, N);\n"
+    "    B -= N * dot(B, N);\n"
+    "    if (min(dot(T,T), dot(B,B)) < 1e-24) return vec3(0.0);\n"
+    "    vec3 data = textureGrad(u_relief, uv, dx, dy).rgb;\n"
+    "    // Linear RGB555 expands by shifting left three bits. 128 is neutral.\n"
+    "    vec2 slope = (255.0 * data.xy - 128.0) / 120.0;\n"
+    "    vec3 raised = normalize(N + amount * 1.7 * (normalize(T) * slope.x + normalize(B) * slope.y));\n"
+    "    vec3 V = normalize(-v_paintEye);\n"
+    "    vec3 delta = vec3(0.0);\n"
+    "    for (int i = 0; i < 3; ++i) {\n"
+    "        vec3 L = u_light_dir[i];\n"
+    "        float diffuse = max(0.0, dot(raised, L));\n"
+    "        vec3 H = L + V;\n"
+    "        float gloss = max(0.0, dot(raised, H) * inversesqrt(max(dot(H,H), 1e-6)));\n"
+    "        float glint = u_impasto.y * amount * data.b * diffuse * pow(gloss, mix(96.0, 8.0, u_impasto.z));\n"
+    "        delta += u_light_color[i] * (albedo * (diffuse - max(0.0, dot(N, L))) + glint);\n"
+    "    }\n"
+    "    return delta;\n"
+    "}\n"
+    "#endif\n"
     "uniform sampler2D u_index_palette;\n"
     "uniform int u_indexed;\n"
     "uniform int u_use_tex;\n"
@@ -235,6 +285,9 @@ static const char* kFS =
     "        vec3 albedo = v_palette_dark.a > 0.5 ? mix(v_palette_dark.rgb, v_palette_light, clamp((texel.r - 0.08) / 0.85, 0.0, 1.0)) : ((WF_TEX_MODE & 2) != 0 ? texel.rgb * v_color : mix(v_color, texel.rgb, is_white));\n"
     "#endif\n"
     "        c = vec4(albedo * WF_LIT, 1.0);\n"
+    "#ifdef WF_IMPASTO\n"
+    "        c.rgb += impasto(albedo) * is_white;\n"
+    "#endif\n"
     "    }\n"
     "    if (u_fog != 0) c.rgb = mix(u_fog_color, c.rgb, WF_FOG_FACTOR);\n"
     "    c.a = v_opacity;\n"
@@ -556,6 +609,13 @@ public:
         if (_mipmapped == enabled) return;
         Flush();
         _mipmapped = enabled;
+    }
+    void SetMaterialShader(const wfshader::Binding& shader) override
+    {
+        if (shader.code == wfshader::STND && _shader.code == wfshader::STND) return;
+        if (shader == _shader) return;
+        Flush();
+        _shader = shader;
     }
     void SetMipmappingEnabled(bool enabled) override
     {
@@ -967,6 +1027,74 @@ public:
         return error == GL_NO_ERROR;
     }
 
+    // The bridge can receive a command while the camera is still waiting
+    // for its first shot. A current context suffices to initialise GL here.
+    bool ReadyForReload(std::string& log)
+    {
+        if (!_inited && !glGetString(GL_VERSION)) {
+            log = "no current GL context";
+            return false;
+        }
+        LazyInit();
+        Flush();
+        return true;
+    }
+
+    // There is one IMPA program for both streamed and compact geometry.
+    // The legacy whole-program override remains independent.
+    bool ReloadMaterialShader(const std::string& code, const std::string& vert,
+                              const std::string& frag, std::string& log) override
+    {
+#if !defined(__LINUX__) || defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+        log = "material reload requires desktop GL";
+        return false;
+#else
+        if (code != "IMPA" || _customProgram) {
+            log = "expected IMPA on an initialized desktop GL renderer without a global override";
+            return false;
+        }
+        if (!ReadyForReload(log)) return false;
+        if (vert.empty() && frag.empty()) {
+            if (_impastoProg) glDeleteProgram(_impastoProg);
+            _impastoProg = 0;
+            _paintVS.clear();
+            _paintFS.clear();
+            return true;
+        }
+        GLuint vs = TryCompileShader(GL_VERTEX_SHADER, vert.c_str(), log);
+        if (!vs) { log = "IMPA vertex: " + log; return false; }
+        GLuint fs = TryCompileShader(GL_FRAGMENT_SHADER, frag.c_str(), log);
+        if (!fs) { glDeleteShader(vs); log = "IMPA fragment: " + log; return false; }
+        GLuint program = TryLinkProgram(vs, fs, log);
+        glDeleteShader(vs);
+        glDeleteShader(fs);
+        if (!program) { log = "IMPA link: " + log; return false; }
+        // A same-name uniform of the wrong type links successfully but
+        // would fail at the first upload. Keep the previous program intact.
+        const char* names[] = {"u_mvp", "u_tex", "u_relief", "u_reliefUV", "u_impasto"};
+        const GLint types[] = {GL_FLOAT_MAT4, GL_SAMPLER_2D, GL_SAMPLER_2D, GL_FLOAT_VEC4, GL_FLOAT_VEC3};
+        GLuint indices[5];
+        glGetUniformIndices(program, 5, names, indices);
+        for (int i=0; i<5; ++i) {
+            GLint type = 0;
+            if (indices[i] != GL_INVALID_INDEX)
+                glGetActiveUniformsiv(program, 1, &indices[i], GL_UNIFORM_TYPE, &type);
+            if (type != types[i] || glGetUniformLocation(program,names[i]) < 0) {
+                log = std::string("IMPA missing or incompatible uniform ") + names[i];
+                glDeleteProgram(program);
+                return false;
+            }
+        }
+        const auto uniforms = FetchUniformLocations(program);
+        if (_impastoProg) glDeleteProgram(_impastoProg);
+        _impastoProg = program;
+        _impastoUniforms = uniforms;
+        _paintVS = vert;
+        _paintFS = frag;
+        return true;
+#endif
+    }
+
     // Hot-reload the program from new GLSL. Called from the game thread
     // (which is also the GL thread); safe to call any time DrainQueue runs
     // because it Flush()es first and then atomically swaps _prog. On failure
@@ -974,14 +1102,7 @@ public:
     bool ReloadProgram(const char* vert, const char* frag,
                        std::string& log_out) override
     {
-        if (!_inited)
-        {
-            // No GL context yet — nothing to reload, and we don't have a
-            // valid context to compile in either.
-            log_out = "renderer not yet initialised";
-            return false;
-        }
-        Flush();
+        if (!ReadyForReload(log_out)) return false;
         GLuint vs = TryCompileShader(GL_VERTEX_SHADER,   vert, log_out);
         if (!vs) return false;
         GLuint fs = TryCompileShader(GL_FRAGMENT_SHADER, frag, log_out);
@@ -1036,7 +1157,7 @@ public:
         _prog        = 0;
         _opaqueProg = 0;
         _opaqueTexProg = 0;
-        _noPaletteProg = 0;
+        _impastoProg = _noPaletteProg = 0;
         _indexedPaletteTexture = 0;
         _indexedPaletteRevision = 0;
         _uniforms = ProgramUniforms{};
@@ -1277,6 +1398,7 @@ private:
     GLuint _prog     = 0;
     struct ProgramUniforms
     {
+        GLint impasto=-1, relief=-1, reliefUV=-1;
         GLint mvp=-1, mv=-1, tex=-1, useTex=-1, alphaCutout=-1;
         GLint indexed=-1, indexPalette=-1;
         GLint lighting=-1, compact=-1, ambient=-1, lightDir=-1, lightColor=-1;
@@ -1292,6 +1414,12 @@ private:
     // PrepareNoPaletteProgram when the level opts in); levels whose eligible
     // batches all carry palette geometry never create it.
     GLuint _noPaletteProg = 0;
+    GLuint _impastoProg = 0;
+    ProgramUniforms _impastoUniforms;
+    wfshader::Binding _shader;
+    std::string _paintVS, _paintFS;
+    static constexpr const char* PaintDefines =
+        "#define WF_OPAQUE 1\n#define WF_TEX_MODE 1\n#define WF_NO_PALETTE 1\n#define WF_IMPASTO 1\n";
     // Palette kinds of the geometry actually queued in the pending batch: set
     // by surviving streaming triangles and non-empty static submissions only,
     // cleared by Flush. Palette changes do not flush; a mixed batch stays one
@@ -1388,15 +1516,18 @@ private:
         uniforms.absorb     = glGetUniformLocation(program, "u_absorb");
         uniforms.toonBands  = glGetUniformLocation(program, "u_toon_bands");
         uniforms.caustic    = glGetUniformLocation(program, "u_caustic");
+        uniforms.impasto = glGetUniformLocation(program, "u_impasto");
+        uniforms.relief = glGetUniformLocation(program, "u_relief");
+        uniforms.reliefUV = glGetUniformLocation(program, "u_reliefUV");
         return uniforms;
     }
 
-    // A built-in program from kVS and kFS, the fragment shader specialised by
+    // A built-in program from kVS and kFS, both stages specialised by
     // `defines`. While a style is active both stages also get WF_STYLE.
     GLuint LinkBuiltinProgram(const char* defines)
     {
         const std::string style = _styleActive ? "#define WF_STYLE 1\n" : "";
-        const std::string vsSource = style + kVS;
+        const std::string vsSource = style + defines + kVS;
         const std::string fsSource = style + defines + kFS;
         GLuint vs = CompileShader(GL_VERTEX_SHADER, vsSource.c_str());
         GLuint fs = CompileShader(GL_FRAGMENT_SHADER, fsSource.c_str());
@@ -1537,7 +1668,34 @@ private:
         // palette change never costs a draw. Modulation, cutout, blending and
         // custom reloads stay on the programs they used before.
         const bool noPalette = opaqueTex && _batchPaletteKinds == kBatchOrdinary;
-        if (noPalette)
+        const bool requested = _shader.code == wfshader::IMPA && _shader.relief && _shader.strength > 0;
+#if defined(__LINUX__) && !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
+        const bool paint = requested && noPalette && !_styleActive &&
+                           !_indexedPaletteEnabled && !_curPrelit && !_mattePass && _lightingEnabled;
+#else
+        const bool paint = false;
+#endif
+        if (requested && !paint) {
+            static bool warned = false;
+            if (!warned) std::fprintf(stderr,"IMPA unavailable for this backend, style or pass, using STND\n");
+            warned = true;
+        }
+        if (paint)
+        {
+            if (!_impastoProg)
+            {
+                if (_paintVS.empty()) _impastoProg = LinkBuiltinProgram(PaintDefines);
+                else {
+                    GLuint vs = CompileShader(GL_VERTEX_SHADER, _paintVS.c_str());
+                    GLuint fs = CompileShader(GL_FRAGMENT_SHADER, _paintFS.c_str());
+                    _impastoProg = LinkProgram(vs,fs);
+                    glDeleteShader(vs);
+                    glDeleteShader(fs);
+                }
+                _impastoUniforms = FetchUniformLocations(_impastoProg);
+            }
+        }
+        else if (noPalette)
         {
             InitNoPaletteProgram("lazy");
             wf_profile::count(wf_profile::NoPaletteDraws);
@@ -1549,10 +1707,19 @@ private:
                 wf_profile::count(wf_profile::MixedPaletteDraws);
         }
         else if (opaque) InitOpaqueProgram();
-        glUseProgram(noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
-        const ProgramUniforms& uniforms = noPalette ? _noPaletteUniforms
+        glUseProgram(paint ? _impastoProg : noPalette ? _noPaletteProg : opaqueTex ? _opaqueTexProg : opaque ? _opaqueProg : _prog);
+        const ProgramUniforms& uniforms = paint ? _impastoUniforms
+                                        : noPalette ? _noPaletteUniforms
                                         : opaqueTex ? _opaqueTexUniforms
                                         : opaque ? _opaqueUniforms : _uniforms;
+        if (paint) {
+            glUniform3f(uniforms.impasto, _shader.strength, _shader.gloss, _shader.roughness);
+            glUniform4f(uniforms.reliefUV, _shader.scaleU, _shader.scaleV, _shader.offsetU, _shader.offsetV);
+            glActiveTexture(GL_TEXTURE2);
+            _shader.relief->SetGLTexture();
+            glUniform1i(uniforms.relief, 2);
+            glActiveTexture(GL_TEXTURE0);
+        }
         if (drawOpacity < 1.0f) {
             glEnable(GL_BLEND);
             glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);

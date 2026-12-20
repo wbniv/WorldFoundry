@@ -42,6 +42,37 @@ fn in_texture_list(names: &[String], name: &str) -> bool {
     names.iter().any(|n| n == name)
 }
 
+// MSHD contains ordered slot chunks. Repeated IMPA slots can share a map.
+fn relief_maps(mut slots: &[u8]) -> Option<Vec<String>> {
+    fn take<'a>(bytes: &mut &'a [u8]) -> Option<(&'a [u8], &'a [u8])> {
+        let tag = bytes.get(..4)?;
+        let size = u32::from_le_bytes(bytes.get(4..8)?.try_into().ok()?) as usize;
+        if size % 4 != 0 { return None; }
+        let end = size.checked_add(8)?;
+        let payload = bytes.get(8..end)?;
+        *bytes = &bytes[end..];
+        Some((tag, payload))
+    }
+    let mut maps = Vec::new();
+    while !slots.is_empty() {
+        let (shader, mut inputs) = take(&mut slots)?;
+        if shader == b"STND" && inputs.is_empty() { continue; }
+        if shader != b"IMPA" { return None; }
+        let mut relief = None;
+        while !inputs.is_empty() {
+            let (tag, value) = take(&mut inputs)?;
+            if tag == b"RLF " {
+                if relief.is_some() || value.len() != MATERIAL_NAME_LEN || value[255] != 0 || value[0] == 0 {
+                    return None;
+                }
+                relief = cstr_to_string(value);
+            }
+        }
+        maps.push(relief?);
+    }
+    Some(maps)
+}
+
 /// Parse MODL chunk payload: series of (tag[4] + size: u32 LE + payload) sub-chunks.
 /// Looks for MATL sub-chunks containing _MaterialOnDisk entries.
 fn parse_modl(
@@ -65,6 +96,16 @@ fn parse_modl(
             eprintln!("  [MODL] tag={} size={}", String::from_utf8_lossy(tag), size);
         }
 
+        if tag == b"MSHD" {
+            let maps = data.get(payload_start..payload_end).and_then(relief_maps)
+                .expect("invalid MSHD shader slots or relief map");
+            for name in maps {
+                if !in_texture_list(texture_names, &name) {
+                    texture_names.push(name);
+                    texture_dirs.push(obj_dir.to_string());
+                }
+            }
+        }
         if tag == b"MATL" && payload_end <= data.len() {
             assert_eq!(size % ENTRY, 0, "MATL size not a multiple of material entry size");
             let n = size / ENTRY;

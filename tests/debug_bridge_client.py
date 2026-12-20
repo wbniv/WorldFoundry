@@ -59,6 +59,19 @@ class BridgeClient:
         assert self._sock is not None
         self._sock.sendall(line)
 
+    def material_shader(self, code: str, request_id: str, vert: str = "", frag: str = "") -> dict:
+        """Reload one material. Omitting both stages restores the built-in program."""
+        if len(code) != 4 or not code.isascii() or not code.isprintable() or not request_id:
+            raise ValueError("Expected a FOURCC and request ID")
+        if bool(vert) != bool(frag):
+            raise ValueError("Both shader stages are required")
+        self.send({"op": "set_shader", "shader": code, "backend": "gl", "request_id": request_id,
+                   "action": "reload" if vert else "reset", "vert": vert, "frag": frag})
+        reply = self.wait_for(lambda m: m.get("request_id") == request_id and m.get("shader") == code, timeout=15)
+        if reply is None:
+            raise TimeoutError(f"No response for {code!r} ({request_id})")
+        return reply
+
     def ping(self) -> None:
         self.send({"op": "ping"})
 

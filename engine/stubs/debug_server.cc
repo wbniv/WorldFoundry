@@ -273,6 +273,7 @@ struct PendingUpdate {
     float  ray_dx, ray_dy, ray_dz;  // PICK: ray direction (unit)
     int    mailbox_idx;             // WATCH / UNWATCH / SET_MAILBOX: mailbox number
     int    duration_frames;         // INJECT_INPUT: 0=this frame, N>0=N frames, -1=sticky
+    std::string shader, shaderRequest, shaderBackend;
     std::string vert_src;           // SET_SHADER: vertex shader GLSL
     std::string frag_src;           // SET_SHADER: fragment shader GLSL
     std::string script_src;         // RELOAD_SCRIPT: zForth source
@@ -466,9 +467,13 @@ static void handle_client(int fd)
             } else if (op == "set_shader") {
                 PendingUpdate u{};
                 u.kind     = PendingUpdate::SET_SHADER;
+                u.shader = parse_jstr(line, "shader");
+                u.shaderRequest = parse_jstr(line, "request_id");
+                u.shaderBackend = parse_jstr(line, "backend");
                 u.vert_src = parse_jstr(line, "vert");
                 u.frag_src = parse_jstr(line, "frag");
-                if (!u.vert_src.empty() && !u.frag_src.empty()) {
+                if ((!u.vert_src.empty() && !u.frag_src.empty()) ||
+                    (!u.shader.empty() && parse_jstr(line, "action") == "reset")) {
                     std::lock_guard<std::mutex> lk(gQueueMutex);
                     gQueue.push(u);
                 }
@@ -923,8 +928,15 @@ void DebugServer_DrainQueue(Level& level)
 
         } else if (u.kind == PendingUpdate::SET_SHADER) {
             std::string log;
-            bool ok = RendererBackendGet().ReloadProgram(
-                u.vert_src.c_str(), u.frag_src.c_str(), log);
+            bool ok;
+            if (u.shader.empty()) {
+                ok = RendererBackendGet().ReloadProgram(u.vert_src.c_str(),u.frag_src.c_str(),log);
+            } else if (!u.shaderBackend.empty() && u.shaderBackend != "gl") {
+                log = "expected desktop gl";
+                ok = false;
+            } else {
+                ok = RendererBackendGet().ReloadMaterialShader(u.shader,u.vert_src,u.frag_src,log);
+            }
             std::string reply;
             if (ok) {
                 reply = "{\"op\":\"shader_reloaded\"}\n";
@@ -932,6 +944,9 @@ void DebugServer_DrainQueue(Level& level)
                 reply = "{\"op\":\"error\","
                       + json_str("what", "shader_compile") + ","
                       + json_str("log", log) + "}\n";
+            }
+            if (!u.shader.empty()) {
+                reply.insert(reply.size()-2, "," + json_str("shader",u.shader) + "," + json_str("request_id",u.shaderRequest));
             }
             std::lock_guard<std::mutex> lk(gQueueMutex);
             send_all_locked(reply);
