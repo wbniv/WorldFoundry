@@ -4,11 +4,13 @@
 
 [Current village](2026-12-19-mondriaan-cuckoo-village.md) · [Device results](../diagnostics/mondriaan-2026-12-20/deployment.md)
 
-**Question.** Can a palette of solid materials carry the whole village, including the sky, while keeping the dial readable and the camera tour smooth? The deployed five texture images take **12.625 MiB**, or **68.3%** of the standalone. The largest opportunity is the paint page. The main visual risk is losing the changing light at the horizon.
+**Question.** Can a palette of solid materials carry the whole village, including the sky, while keeping the dial readable and the camera tour smooth? The five texture images in the original release take **12.625 MiB**, or **68.3%** of the standalone. The largest opportunity is the paint page. The main visual risk is losing the changing light at the horizon.
 
 ## Second consumer of the materials and renderer subsystem
 
-**Waiting for Impasto and the full [shared subsystem](2026-12-20-material-shaders.md).** Resume once the first consumer works end to end and the authoring, export, loading, shader selection, binding and backend fallback tests pass. Record the integrated revision and test results. Leave shader IDs, interfaces and renderer changes to that work. Any additional engine edits need Will’s explicit approval.
+**Only the unsupported-renderer fallback remains to be verified.** Before starting Pier Boogie integration, run a valid Impasto material on a backend that lacks support for it. Compare against the ordinary base material across multiple draws and frames. Every affected surface must remain visible and the log must identify the unsupported shader exactly once. Record the backend, revision, comparison captures and log in the [shared shader plan](2026-12-20-material-shaders.md). A malformed material exercises a different failure path.
+
+The [evidence recorded in `eebddd8bc`](../diagnostics/midnight-painters-2026-12-20/deployment.md) covers Cast1, Pixel 8 Pro, Chrome with SwiftShader, macOS and iOS Simulator. Desktop GL also passed. Cast2 is queued behind personal use. Cast2 playback, hardware WebGL and physical iOS comparisons can proceed independently of Pier Boogie. Engine edits still require Will’s explicit approval.
 
 1. **Test the standard path first.** Run the solid desktop reference below unchanged, then re-export it with the integrated tools. Follow the final contract for standard materials. Check slot order, colour bytes, lit and prelit flags, the tower’s 11 slots and the sky fades on mailbox 3051. Verify that plain draws need no image or dummy texture. Compare captures and draw counts on supported backends. Report discrepancies to the subsystem owner before adjusting the artwork.
 2. **Try one lighting improvement.** Test whether a little light from the sky and ground makes shaded walls easier to distinguish from the underside of the piers. Use the vertical component of the world-space face normal to blend sky and ground fill derived from the current light colours. Blend this into the existing ambient term with one live strength control, default zero. Keep direct lighting, opacity, hard edges, prelit surfaces and the palette fixed. Add no texture maps. Reject washed-out primaries, clipped ivory or dark blue that reads as black.
@@ -16,7 +18,7 @@
 
 ## Desktop reference before integration
 
-Run D already exists as a level-only build on the existing renderer. The packed audit found **zero scene texture references** in 423 material records across 144 models, including all three sky domes. The standalone fell from 19,390,464 to 5,724,160 bytes (70.5%). Empty packing records remain. Runtime allocations, live switches and device performance are unverified. The deployed APK still uses the textured village.
+Run D already exists as a level-only build on the existing renderer. The packed audit found **zero scene texture references** in 423 material records across 144 models, including all three sky domes. The standalone fell from 19,390,464 to 5,724,160 bytes (70.5%). Empty packing records remain. Runtime allocations, live switches and device performance are unverified. The original 20-clock APK used the textured village.
 
 The solid version loses the wood grain and the horizon gradient, most visibly at dusk. The sky still fades between three prelit colours. [Capture settings](../diagnostics/mondriaan-2026-12-20/solid/summary.json) · [Solid standalone](../../wflevels/mondriaan_cuckoo_village-standalone.iff) · SHA-256 `e311fd84ec9ad1768057c2eaf611abddebce1116968f14b764cf6a46f96e67bc`
 
@@ -96,7 +98,7 @@ The desktop reference covers the solid assets. Open checks include integration, 
 
 - [x] Audit every scene model in the packed standalone, including hidden houses, all numeral rings and all three domes. Require zero textured material flags, empty texture names, zero scene texture registrations and no populated scene pages or mips in permanent or room assets. Reject any white texture used as a colour multiplier.
 - [ ] Check whether the loader still reserves or uploads empty pages. Report those allocations independently. If an engine change is needed to eliminate them, document the exact dependency and seek approval first.
-- [ ] Rebuild from clean inputs with rotation enabled. Verify the standalone bytes inside the 20-clock APK, its stored alignment, loading art and settings. Launch directly and through the chooser and screensaver preview. Preserve the level ID, position and saved preferences.
+- [ ] Rebuild from clean inputs with rotation enabled. Verify the standalone bytes inside the 21-clock APK, its stored alignment, loading art and settings. Launch directly and through the chooser and screensaver preview. Preserve the level ID, position and saved preferences.
 
 ## Compare on cast1 after integration
 

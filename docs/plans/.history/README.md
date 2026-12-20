@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/eebddd8bc) | Record cross-platform shader verification and Cast1 and Pixel deployment evidence |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/d4276698f) | Restore macOS Metal standalone launches and record Apple impasto verification |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/43e332800) | Bring live impasto to GLES, WebGL and Metal and add Midnight Painters to 3D Clocks |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/52fbbbd3a) | Use solid materials throughout Pier Boogie and preserve the textured reference |
@@ -154,6 +155,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+eebddd8bc	author	Will Norris
+eebddd8bc	added	1
+eebddd8bc	deleted	1
+eebddd8bc	files	1
 d4276698f	author	Will Norris
 d4276698f	added	1
 d4276698f	deleted	1

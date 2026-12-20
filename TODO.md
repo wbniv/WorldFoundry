@@ -4,7 +4,7 @@
 
 - [T4] **Pier Boogie · Mondriaan cuckoo village.** [Clock 20](docs/plans/2026-12-19-mondriaan-cuckoo-village.md) is in 3D Clocks. [Deployment and captures](docs/diagnostics/mondriaan-2026-12-20/deployment.md).
   - [x] Moving-camera review of the tower, piers and plaza, device verification and final visual review. Will tested and closed all three.
-  - [ ] [Test solid materials in Pier Boogie](docs/plans/2026-12-20-pier-boogie-zero-textures.md) as the second consumer after Impasto and the full materials and renderer subsystem are complete. Desktop zero-texture reference captured. Verify standard rendering first, then compare plain-material lighting with live controls and matched FPS windows.
+  - [ ] [Test solid materials in Pier Boogie](docs/plans/2026-12-20-pier-boogie-zero-textures.md) as the second consumer once an unsupported renderer has been shown to draw the base material and report the unsupported shader once. Desktop zero-texture reference captured. Verify standard rendering first, then compare plain-material lighting with live controls and matched FPS windows.
 
 
 
