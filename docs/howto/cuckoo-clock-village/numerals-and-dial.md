@@ -40,6 +40,11 @@ The [worked example](numerals-and-dial/example_dial.py), drawn from the module's
 
 ### The Numerals setting (optional)
 
+Only **Roman** and **Arabic** are global numeral styles (Will, 2026‑12‑19).
+Choose any additional script for its connection to the particular village.
+**None** hides the labels and leaves the hands and hour marks visible.
+It is the default for Mondriaan.
+
 A village with more than one fitting style may offer them as a live radio setting. Yule Lads' Cove's, on its settings holder:
 
 ```
@@ -47,7 +52,7 @@ TYPEENTRYINT32(Numerals,,0,2,0,"Runes|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS
 ```
 
 - **Append the field after the existing ones**, so earlier fields' saved values stay where they were.
-- The radio order is the value the director reads, and it equals the module's `STYLES` order (a test pins both).
+- The director reads the radio index. Pin the mapping in a test. Yule Lads’ Cove uses the module’s `STYLES` order. Villages with their own list map indices to the selected styles explicitly and hide every label ring for None.
 - The director reads it with `property@` and falls back to the `.oas` default when the holder or the field is absent.
 - Each 24-hour style has its own two ring actors and visibility cells, Roman I–XII one (Yule Lads' Cove: Runes 287 and 288, Arabic 281 and 282, and Roman 289); only one ring of one style shows.
 - **Cost:** only one ring is drawn in every style, so draws do not change; triangles per ring (from Yule Lads' Cove's meshes) are Arabic 1 452 / 1 140, Runes 66 / 88 (early / late), and Roman I–XII 70. Hidden ring actors draw nothing but do count as actors.

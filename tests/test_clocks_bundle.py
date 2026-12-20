@@ -36,7 +36,7 @@ def test_roster_has_the_intended_browsing_order():
         'triple_axis_tourbillon', 'cuckoo_village', 'moon_lantern', 'metronome_forest',
         'lighthouse', 'anamorphic_shards', 'hour_tree', 'corolla_gauge', 'dutch_cuckoo_village',
         'mirror_haze', 'globe_sun_ring', 'lava_lamp', 'monastery_village',
-        'lantern_bridge', 'iceland_cuckoo_village',
+        'lantern_bridge', 'iceland_cuckoo_village', 'mondriaan_cuckoo_village',
     ]
 
 

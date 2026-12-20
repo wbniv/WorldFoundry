@@ -285,6 +285,10 @@ ConstructOadObject(int32 type, const SObjectStartupData* startData)
 			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
 				object = OadMidnightPaintersSettings(startData); 
 			break;
+        	case Actor::MondriaanSettings_KIND:
+			if(!(startData->objectData->oadFlags & (1<<OADFLAG_TEMPLATE_OBJECT))) 
+				object = OadMondriaanSettings(startData); 
+			break;
 
 
 
@@ -555,6 +559,9 @@ ConstructTemplateObject(int32 type, const SObjectStartupData* startData)
 			break;
         	case Actor::MidnightPaintersSettings_KIND:
 			object = OadMidnightPaintersSettings(startData); 
+			break;
+        	case Actor::MondriaanSettings_KIND:
+			object = OadMondriaanSettings(startData); 
 			break;
 
 

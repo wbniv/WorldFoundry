@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>Mondriaan • the shoreline and the beat</title>
+<style>body{max-width:1100px;margin:4vw auto;padding:0 3vw;color:#192334;background:#f8f6ee;font:17px/1.5 system-ui}h1{border-top:12px solid #192334;font-size:3em;line-height:1.05;padding-top:20px}a{color:#173e96}#study{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}img{width:100%;height:190px;object-fit:contain;background:white}article{border-top:5px solid #192334;padding-top:8px}input{font:inherit;width:65%;padding:10px}td{padding:9px;border-bottom:1px solid #aaa;vertical-align:top}table{font-size:14px;border-collapse:collapse}h2{border-left:14px solid #f6c332;padding-left:10px}</style>
+<h1>Piet Mondriaan<br>The shoreline and the beat</h1>
+<p>Start on Walcheren in 1908–11. Look at how the tower sheds its brickwork, then follow the marks across the water in 1914–15. Jump to New York for one question. How little colour can carry a beat?</p>
+<div id=study></div>
+<h2>Reading the catalogue</h2>
+<p>19 December 2026 · <a href="https://pietmondrian.rkdstudies.nl/contents/">RKD Studies</a> · <a href="https://pietmondrian.rkdstudies.nl/foreword/notes-to-readers/">Welsh / Joosten numbering</a> · <a href="works.csv">CSV</a>.
+All 1,450 illustrated record slots from 53 populated chapters including additions, 1,449 distinct record links. A 741 · B 470 · C 158 · U 27 · UA 52 · two unnumbered. Keep repeated entries, variants, sketchbook sheets, uncertain dates and unknown locations. U and UA are unresolved references. A59a is attributed, A33, A133, C33 and B126a credit other makers. These counts describe listings, not authenticated originals.</p>
+<p>Search by number, maker, title, place, date or chapter slug. Dates split mechanically from titles may remain there. Locations follow the index and may have changed. Blank medium means check the individual record. Cross-checks for oil on canvas come from Kunstmuseum <a href="https://www.kunstmuseum.nl/en/collection/lighthouse-westkapelle-0">0334300</a> (1909–10 versus RKD 1909), <a href="https://www.kunstmuseum.nl/en/collection/lighthouse-westkapelle-1">0334301</a> and <a href="https://www.moma.org/collection/works/78682">MoMA 73.1943</a>. Images load from RKD for comparison only. No reproduction rights assumed.</p>
+<input id=q type=search aria-label="Search works" placeholder="Try Westkapelle, B70, 1942 or attributed"> <output id=count></output>
+<table><thead><tr><th>Cat.</th><th>Work / artist</th><th>Date / medium</th><th>Location</th><th>RKD</th></tr></thead><tbody id=list></tbody></table>
+<script src="works.js"></script><script>
+const notes={
+A495:"Dark trees and their reflection almost meet. Leave a thin break of sunset at the horizon.",
+A682:"Gather the long violet buttresses around one vertical light. Keep the cloud edges away from the dial.",
+A683:"Brown masonry, small paired openings. Keep the mass but lose the brick pattern at viewing distance.",
+A684:"Pink strokes dissolve into a dotted blue field. Use that vibration on the sunny side only.",
+A687:"A bright edge runs almost the whole height. Borrow the narrow ribs for the lantern shaft.",
+A700:"Gold strips cross a cool shore at an angle. Keep a broad, quiet approach through the dunes.",
+A709:"A blue mound with a few pale crests. Give the low roofs an even lower backdrop.",
+B67:"A heavy stem from below meets scattered bars. Make the walkway the stem.",
+B70:"The crosses become fine and air gathers between them. Separate the piles, leave gaps in the surf.",
+B78:"The central strokes multiply but the edges go quiet. Concentrate moving marks near the pier.",
+B220:"Yellow sits in one corner. Counterweight the clock with one large field of empty wall.",
+B323:"Small blocks interrupt long yellow runs. Pass a signal from one player to the next.",
+B324:"A tipped square crowds the centre with short offsets. Test this density only at the climax."};
+for(const [n,note] of Object.entries(notes)){
+ const r=works.find(w=>w[0]===n),a=document.createElement('article')
+ a.innerHTML='<a href="'+r[6]+'"><img src="'+r[7]+'" alt="'+n+'"><br>'+n+' · '+r[2]+'</a><p>'+note+'</p>'
+ study.append(a)
+}
+function draw(){
+ list.textContent=''
+ const words=q.value.toLowerCase().trim().split(/\s+/)
+ const rows=works.filter(r=>words.every(w=>r.join(' ').toLowerCase().includes(w)))
+ count.value=rows.length+' entries'
+ for(const [n,m,t,d,k,l,u,i,c] of rows){
+  const tr=list.insertRow()
+  for (const s of [n||'—',t+' · '+m,[d,k].filter(Boolean).join(' · '),l])tr.insertCell().textContent=s
+  tr.insertCell().innerHTML='<a href="'+u+'">record</a> <a href="'+c+'">chapter</a> <a href="'+i+'">image</a>'
+ }
+}
+q.oninput=draw; draw()
+</script>

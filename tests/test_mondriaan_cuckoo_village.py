@@ -1,0 +1,218 @@
+"""Exercise the shipped director in the engine's zForth interpreter, including clock jumps."""
+
+import json
+import sys
+from unittest.mock import patch
+from pathlib import Path
+
+import pytest
+import level_modules
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "wflevels/mondriaan_cuckoo_village"
+
+
+def test_mondriaan_cuckoo_village_director(tmp_path):
+    # The existing clock VM harness imports several levels by unqualified name.
+    with (
+        patch.dict(sys.modules),
+        patch.object(sys, "path", list(sys.path)),
+        pytest.MonkeyPatch.context() as monkeypatch,
+    ):
+        check_director(tmp_path, monkeypatch)
+
+
+def check_director(tmp_path, monkeypatch):
+    import verify_cuckoo_village_forth as village_vm
+
+    monkeypatch.delitem(sys.modules, "layout_data", raising=False)
+    layout, tl, _, director = level_modules.load(
+        "mondriaan_cuckoo_village", "layout", "timeline", "forth", "director"
+    )
+    ix = json.loads((HERE / "actor-map.json").read_text())["indices"]
+    owner = json.loads(
+        (
+            ROOT / "android/screensaver/src/clocks/assets/mondriaan-cuckoo-village-settings.json"
+        ).read_text()
+    )["objects"][0]
+    fields = {s["key"]: int(s["id"]) for s in owner["settings"]}
+    vm = village_vm.mm
+
+    class Pier:
+        @staticmethod
+        def default_indices():
+            return ix
+
+        @staticmethod
+        def definitions(indices):
+            return director.script(indices, fields).rsplit("mc-tick", 1)[0]
+
+    monkeypatch.setattr(vm, "forth", Pier)
+    monkeypatch.setattr(
+        vm, "HOST", village_vm.HOST.replace('eval("cv-tick")', 'eval("mc-tick")')
+    )
+    monkeypatch.setattr(vm, "CONSTANTS", village_vm.CONSTANTS)
+    ids, _ = vm.build(tmp_path)
+    with (tmp_path / "bootstrap.fth").open("a") as f:
+        f.write("\n: property@ 178 sys ;\n")
+    host = vm.Host(tmp_path, ids)
+    try:
+
+        def sample(hour, minute, second):
+            err, before, after, writes = host.frame(hour * 3600 + minute * 60 + second)
+            assert (err, before, after) == (0, 0, 0)
+            return {
+                (name, axis): writes[index, ids[axis]]
+                for name, index in ix.items()
+                for axis in ("X_POS", "Y_POS", "Z_POS", "ROTATION_A", "ROTATION_B")
+                if (index, ids[axis]) in writes
+            }
+
+        def cell(index):
+            host.proc.stdin.write(f"R {index}\n")
+            host.proc.stdin.flush()
+            return float(host.proc.stdout.readline().split()[-1])
+
+        def set_field(key, value):
+            host.proc.stdin.write(f"P {owner['owner']} {fields[key]} {value}\n")
+
+        for hour, minute, second in [
+            (9, 59, 59),
+            (10, 0, 10),
+            (10, 30, 4),
+            (23, 59, 59),
+            (0, 0, 17),
+            (1, 0, 3),
+            (10, 8, 0),
+        ]:
+            p = sample(hour, minute, second)
+            expected = tl.camera(minute, second, False)
+            assert [p["Camera", a + "_POS"] for a in "XYZ"] == pytest.approx(
+                expected[:3], abs=0.01
+            )
+            assert p["HandMinute", "ROTATION_B"] == pytest.approx(
+                (minute + second / 60) / 60
+            )
+            assert p["HandHour", "ROTATION_B"] == pytest.approx(
+                (hour % 12 + minute / 60 + second / 3600) / 12
+            )
+            assert cell(540) == int(
+                minute == 0 and 1 <= second < 1 + 1.4 * (hour % 12 or 12)
+            )
+        for minute in (15, 30, 45, 0):
+            for second in (0, 1.7, 4, 6.8, 9, 12, 17, 20, 24, 4):
+                p = sample(10, minute, second)
+                for i in range(4):
+                    x, y, lift = tl.keeper(i, minute, second)
+                    for part in ("Keeper{}", "Arm{}0", "Arm{}1", "Leg{}0", "Leg{}1"):
+                        assert p[part.format(i), "X_POS"] == pytest.approx(x, abs=0.001)
+                        assert p[part.format(i), "Y_POS"] == pytest.approx(y, abs=0.001)
+                    assert p[f"Arm{i}0", "ROTATION_A"] == pytest.approx(
+                        -0.045 + lift * [-0.16, -0.12, -0.15, -0.41][i], abs=0.001
+                    )
+        # First-frame poses must not depend on which side of the jump we came from.
+        for hour in (1, 12, 0):
+            count = hour % 12 or 12
+            for beat in range(count):
+                t = 1.5 + 1.4 * beat
+                sample(9, 59, 59)
+                p = sample(hour, 0, t)
+                assert p["Bird", "Y_POS"] == pytest.approx(-0.85)
+                assert p["Bill", "Y_POS"] == p["Bird", "Y_POS"]
+                assert p["Bird", "Z_POS"] > 7.89
+                assert p["Bill", "ROTATION_B"] > 0.05
+                assert cell(layout.BIRD) == 1
+            sample(hour, 0, 1.1 + count * 1.4)
+            assert cell(layout.BIRD) == 0
+        set_field("Camera motion", 1)
+        p = sample(10, 8, 0)
+        assert [p["Camera", a + "_POS"] for a in "XYZ"] == pytest.approx(
+            layout.FRONT[:3]
+        )
+        set_field("Parade", 0)
+        assert sample(12, 0, 10)["Keeper0", "Y_POS"] == pytest.approx(-0.88)
+        assert cell(layout.BIRD) == 1
+        for style in (0, 1, 2, 0):
+            set_field("Numerals", style)
+            for hour in (0, 11, 12, 23):
+                sample(hour, 8, 0)
+                assert [cell(k) for k in (layout.ROMAN, layout.EARLY, layout.LATE)] == [
+                    style == 1,
+                    style == 2 and hour < 12,
+                    style == 2 and hour >= 12,
+                ]
+        for count in (30, 50, 0, 1, 17):
+            set_field("Houses", count)
+            for time_mode in (2, 4):
+                set_field("Time of day", time_mode)
+                sample(8, 0, 0)
+                for i in range(50):
+                    assert cell(layout.HOUSES + i) == (i < count)
+                    assert cell(layout.WINDOWS + i) == (time_mode == 4 and i < count)
+        set_field("Houses", 50)
+        import season_calendar as season
+
+        for year in range(2024, 2028):
+            for day in (6, 7, 8):
+                date = season.day_number(year, 3, day)
+                host.proc.stdin.write(f"M {ids['WALL_DAY']} {date}\n")
+                sample(10, 8, 0)
+                assert bool(cell(layout.BIRTHDAY)) == bool(
+                    season.active(tl.EVENTS, date, 0)
+                )
+        for key, index in [
+            ("Water glints", layout.GLINTS),
+            ("Pier lights", layout.PULSE),
+            ("Window lights", layout.WINDOWS),
+        ]:
+            for enabled in (0, 1):
+                set_field(key, enabled)
+                sample(22, 8, 0)
+                assert cell(index) == enabled
+    finally:
+        host.close()
+
+
+def test_build_rejects_flush_pier_crossbars():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        _, scene = level_modules.load("mondriaan_cuckoo_village", "layout", "scene")
+        block = scene.block
+
+        def old_joint(mesh, x, y, z, w, d, h, color):
+            if (w, h, color) == (1.2, 0.08, "ink"):
+                d = 0.1
+            block(mesh, x, y, z, w, d, h, color)
+
+        with patch.object(scene, "block", old_joint):
+            with pytest.raises(ValueError, match=r"coplanar face overlaps\nCoast"):
+                scene.build()
+
+
+def test_pier_boogie_geometry():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        layout, tl, scene = level_modules.load(
+            "mondriaan_cuckoo_village", "layout", "timeline", "scene"
+        )
+        tl.selftest()
+        models = scene.build().models
+        assert len(layout.D["houses"]) == 50
+        assert layout.D["default_houses"] == 30
+        for i in range(50):
+            assert models[f"House{i}"][2] == layout.HOUSES + i
+            assert models[f"Window{i}"][2] == layout.WINDOWS + i
+        for name, (mesh, origin, _) in models.items():
+            assert len(mesh.faces) == len(mesh.colors) > 0
+            for vertex in mesh.vertices:
+                assert all(
+                    layout.ROOM[i] < p + origin[i] < layout.ROOM[i + 3]
+                    for i, p in enumerate(vertex)
+                ), name
+        assert set(models["Dial"][0].colors) == {"+black", "+face"}
+
+
+def test_pier_boogie_about():
+    with patch.dict(sys.modules), patch.object(sys, "path", list(sys.path)):
+        about = level_modules.load("mondriaan_cuckoo_village", "about")
+        data = (HERE.parent / "mondriaan_cuckoo_village-standalone.iff").read_bytes()
+        assert about.about_art.extract(data)[:4] == ("Pier Boogie", "1.0.0", 256, 144)
+        assert data.endswith(about.chunk())

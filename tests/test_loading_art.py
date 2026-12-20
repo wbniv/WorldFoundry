@@ -32,6 +32,7 @@ EXPECTED_SIZE = {
     "dutch_cuckoo_village": (1672, 941), "mirror_haze": (1536, 1024),
     "globe_sun_ring": (1672, 941), "lava_lamp": (1672, 941),
     "lantern_bridge": (1280, 720), "iceland_cuckoo_village": (1280, 720),
+    "mondriaan_cuckoo_village": (1280, 720),
 }
 GOMPA = ("assets/gompa-loading.png", "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png")
 

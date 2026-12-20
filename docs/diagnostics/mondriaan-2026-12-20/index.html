@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pier Boogie · desktop captures</title>
+<style>
+body{margin:2rem auto;padding:0 2%;max-width:1280px;background:#f5f1e9;color:#211e1f;font:16px system-ui}
+header,nav,footer{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,40px);margin:0 auto .5em 0;border-left:14px solid #e72913;padding-left:.4em}
+img{width:100%;display:block;background:#c8d6e5;margin:.8em 0;aspect-ratio:16/9}
+button{font:inherit;cursor:pointer;border:1px solid #211e1f;background:transparent;padding:.35em .75em}
+button[aria-pressed=true]{background:#211e1f;color:white;box-shadow:inset 0 -4px #fcd047}
+a{color:#113aa9}strong{margin-right:auto}
+</style>
+<header><h1>Pier Boogie</h1>Desktop engine · 1280 × 720 · 20 December 2026</header>
+<nav aria-label="Review frames"></nav>
+<a id="original"><img alt="" id="frame"></a>
+<footer><strong id="caption" aria-live="polite"></strong>← → to compare · <a href="summary.json">Camera checks</a></footer>
+<p>These are fixed-clock captures. The FPS counter includes startup and capture overhead. Use the coordinator profile for sustained performance.</p>
+<script>
+const shots=[
+ ['FullFront','Parade','50 workshops · 10:00:12'],
+ ['day','Default','30 workshops · 10:08 · no numerals'],
+ ['Empty','Empty','0 workshops · 10:08'],
+ ['Full','Overhead','50 workshops · birthday roof blocks on 7 March'],
+ ['West','West quay','The western approach'],
+ ['journey','Journey','On the rear leg of the camera route'],
+ ['dusk','Dusk','Staggered window lighting · 18:08'],
+ ['hour','Night','Ten calls · 22:00:10'],
+ ['one','One','One call · 01:00:01.5'],
+ ['noon','Noon','Twelfth call · 12:00:16.7'],
+ ['walk','March','Stepping out of the bays'],
+ ['lift','Lift','Raising the four signals'],
+ ['solo1','Mast','Quarter past · upright'],
+ ['solo2','Tide','Half past · crossbar'],
+ ['solo3','Window','Quarter to · square'],
+ ['Roman','Roman','I–XII · 10:05'],
+ ['Arabic','Arabic AM','00–11 · 10:05'],
+ ['NightArabic','Arabic PM','12–23 · 22:08']
+]
+const nav=document.querySelector('nav'),pic=document.querySelector('img')
+let current=0
+function show(i){
+ current=(i+shots.length)%shots.length
+ const [name,label,description]=shots[current]
+ pic.src=document.getElementById('original').href=name+'.png'
+ pic.alt=document.getElementById('caption').textContent=label+' · '+description
+ Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===current))
+}
+shots.forEach((s,i)=>{
+ const b=document.createElement('button')
+ b.textContent=s[1]
+ b.onclick=()=>show(i)
+ nav.appendChild(b)
+})
+onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)}
+show(0)
+</script></html>

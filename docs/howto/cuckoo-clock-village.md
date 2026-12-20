@@ -103,6 +103,15 @@ Guideline: let the tour reveal several districts with something happening in eac
     - It has no other buildings or villages, no obvious mirroring or seams and no black gaps, and it never competes with the dial.
     - Its texture pages and memory are counted in the village’s budget.
 
+### Prevent flicker before export
+
+Run [`zfight.check_scene`](cuckoo-clock-village/smoke-and-translucency/zfight.py) on the opaque scenery in the generator before exporting to Blender. Include the tower, dial, trim, paving, piers, houses and sills together so intersections between actors are visible to the check. Two parts can use the same colour and still sample different texture coordinates. A material-only village needs the same check.
+
+- Supply one simultaneously visible pose at a time. Include closed and open shutters in separate runs. Bake rotation and scale into the vertices first. See the [example and tolerances](cuckoo-clock-village/smoke-and-translucency.md#6-coplanar-faces-and-stacked-layers).
+- End a panel at its frame, split a crossing strip at the uprights, or recess a rail inside its post. Check closely stacked paving and water effects separately with `stacked_problems`.
+- Include the checker in [build dependencies](../../scripts/clock_dependencies.py) and [clean build inputs](../../scripts/clocks-levels.sh). Test the production build path by deliberately restoring a bad joint and expecting the check to fail. [Pier Boogie’s regression test](../../tests/test_mondriaan_cuckoo_village.py) does this for the pier crossbars.
+- Inspect a moving daylight camera on cast1, including distant and grazing views of both sides of the tower and the ground. A still can hide alternating pixels. Repeat at night for lit geometry.
+
 ### Day, night and the skydome
 
 Day, night and the skydome have their own standard: [Day, night and the sky](cuckoo-clock-village/day-night-and-sky.md), with attached resources in [`day-night-and-sky/`](cuckoo-clock-village/day-night-and-sky/README.md): the daylight and warmth recipe and light tables, the shared sky builder `wflevels/clock_common/sky_dome.py` and its parameters per village, drawing only the domes a moment needs, a painted dusk, prelit windows and lamps, and the Time of day preview override.
@@ -234,7 +243,7 @@ A new village starts from this page and the files in [`cuckoo-clock-village/`](c
 | [water/water.py](cuckoo-clock-village/water/water.py) | Builds the water as one face, glints and rain-ring frames, and the streak layers of a falling sheet with their fall; the sway and bob formulas; the height constants. |
 | [water/example_water.py](cuckoo-clock-village/water/example_water.py) | The worked example (a canal with glints and rain, a simplified waterfall) and its picture; [test_water.py](cuckoo-clock-village/water/test_water.py) proves the module rebuilds Lantern Bridge, the Dutch village and Gompa exactly. |
 | [smoke-and-translucency.md](cuckoo-clock-village/smoke-and-translucency.md) | The sub-HOWTO for smoke, steam, cloud seas, snow and translucent sheets: how the engine sorts and draws translucency, the four material properties, coplanar and stacked-layer rules, measured costs, settings and pitfalls. |
-| [smoke-and-translucency/zfight.py](cuckoo-clock-village/smoke-and-translucency/zfight.py) | The depth checks: coplanar overlaps within a model, and flat layers stacked less than 3 cm apart across models. |
+| [smoke-and-translucency/zfight.py](cuckoo-clock-village/smoke-and-translucency/zfight.py) | Depth checks for coplanar faces within and across models and flat layers less than 3 cm apart. |
 | [smoke-and-translucency/translucency.py](cuckoo-clock-village/smoke-and-translucency/translucency.py) | Smoke (puff column or crossed cards, rise and fade), cloud sea, snow groups and their motion, and how stacked translucent layers add up; [test_translucency.py](cuckoo-clock-village/smoke-and-translucency/test_translucency.py) proves them against Yule Lads' Cove and Gompa. |
 | [numerals-and-dial.md](cuckoo-clock-village/numerals-and-dial.md) | The sub-HOWTO for the dial: D1, scene-level day/night cues, 24-hour Arabic and runic rings, Roman I–XII, label styles and the Numerals setting, legibility, numerals composited by script, hands. |
 | [numerals-and-dial/dial_numerals.py](cuckoo-clock-village/numerals-and-dial/dial_numerals.py) | Hour labels, runes and Roman strokes, seven-segment digits, fit checks, ring cells, an optional day-night aperture, continuous hands, a pixel-height estimate and compositing. [Tests](cuckoo-clock-village/numerals-and-dial/README.md) cover the helpers; the Yule comparison covers its Roman I–XII ring. |

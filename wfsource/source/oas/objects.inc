@@ -146,6 +146,8 @@
 #include "baselinesettings.hp"
         	
 #include "midnightpainterssettings.hp"
+        	
+#include "mondriaansettings.hp"
 
 
 

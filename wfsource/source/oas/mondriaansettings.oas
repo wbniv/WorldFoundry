@@ -1,0 +1,16 @@
+TYPEHEADER(Mondriaan Settings,MondriaanSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Pier Boogie,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Tour both quays or hold the front view")
+    TYPEENTRYINT32(Houses,,0,50,30,"",SHOW_AS_SLIDER|SHOW_AS_LIVE,"Workshops along both shores")
+    TYPEENTRYINT32(Parade,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Quarter solos and the hour parade")
+    TYPEENTRYINT32(Window lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Light workshop windows after dusk")
+    TYPEENTRYINT32(Water glints,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Moving reflections among the piles")
+    TYPEENTRYINT32(Pier lights,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Run a beat along the pier")
+    TYPEENTRYINT32(Seasonal events,,0,1,1,"",SHOW_AS_CHECKBOX|SHOW_AS_LIVE,"Birthday blocks on March 7")
+    TYPEENTRYINT32(Numerals,,0,2,0,"None|Roman|Arabic",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Marks only, Roman I to XII or Arabic 00 to 23")
+    PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

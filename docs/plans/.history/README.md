@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/6129513fd) | Plan index: add the Midnight Painters plan |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/a0f498101) | Plan index: add the Night halo plan; drop the three triage lines the hook captured |
 | [2026-12-19](https://github.com/wbniv/WorldFoundry/commit/375051376) | Plan index: add the missing row for the device performance tier plan |
 | [2026-12-18](https://github.com/wbniv/WorldFoundry/commit/32787a91d) | Plan index: the season calendar adoption |
@@ -146,6 +147,11 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+6129513fd	author	Will Norris
+6129513fd	added	2
+6129513fd	deleted	0
+6129513fd	files	1
+6129513fd	body	Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqQ9uDjrg9ufGTdbTgg
 a0f498101	author	Will Norris
 a0f498101	added	1
 a0f498101	deleted	0

@@ -33,7 +33,7 @@ def check_director(tmp_path, monkeypatch):
     owner = json.loads(
         (
             ROOT
-            / "android/screensaver/src/clocks/assets/midnight-painters-settings.json"
+            / "wflevels/midnight_painters/settings-capabilities.json"
         ).read_text()
     )["objects"][0]
     fields = {s["key"]: int(s["id"]) for s in owner["settings"]}

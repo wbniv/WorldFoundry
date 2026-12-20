@@ -1,0 +1,112 @@
+{
+ "shots": {
+  "Full": {
+   "view": 2,
+   "date": "2026-03-07",
+   "clock": "10:05:00.000",
+   "camera_error_mm": 0.0
+  },
+  "West": {
+   "view": 3,
+   "date": "2026-12-20",
+   "clock": "10:05:00.000",
+   "camera_error_mm": 0.0
+  },
+  "Roman": {
+   "view": 4,
+   "date": "2026-12-20",
+   "clock": "10:05:00.000",
+   "camera_error_mm": 0.0
+  },
+  "Arabic": {
+   "view": 5,
+   "date": "2026-12-20",
+   "clock": "10:05:00.000",
+   "camera_error_mm": 0.0
+  },
+  "Empty": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "NightArabic": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "22:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "FullFront": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:00:12.000",
+   "camera_error_mm": 0.0
+  },
+  "walk": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "22:00:01.800",
+   "camera_error_mm": 0.0
+  },
+  "lift": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "22:00:06.500",
+   "camera_error_mm": 0.0
+  },
+  "hour": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "22:00:10.200",
+   "camera_error_mm": 0.0
+  },
+  "day": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "10:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "dusk": {
+   "view": 1,
+   "date": "2026-12-20",
+   "clock": "18:08:00.000",
+   "camera_error_mm": 0.0
+  },
+  "one": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "01:00:01.500",
+   "camera_error_mm": 0.0
+  },
+  "noon": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "12:00:16.700",
+   "camera_error_mm": 0.0
+  },
+  "solo1": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "10:15:04.000",
+   "camera_error_mm": 0.0
+  },
+  "solo2": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "10:30:04.000",
+   "camera_error_mm": 0.0
+  },
+  "solo3": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "10:45:04.000",
+   "camera_error_mm": 0.0
+  },
+  "journey": {
+   "view": 0,
+   "date": "2026-12-20",
+   "clock": "10:02:00.000",
+   "camera_error_mm": 0.0017602737401034574
+  }
+ }
+}

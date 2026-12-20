@@ -87,6 +87,7 @@ enum EActorKind {
         MinuteMachineSettings_KIND,
         BaselineSettings_KIND,
         MidnightPaintersSettings_KIND,
+        MondriaanSettings_KIND,
 	};
 
 

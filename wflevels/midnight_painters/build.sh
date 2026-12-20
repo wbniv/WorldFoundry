@@ -27,5 +27,5 @@ fi
 python3 scripts/gen-settings-capabilities.py --oad wfsource/source/oas/midnightpainterssettings.oad \
     --inherited-oad wfsource/source/oas/actor.oad --actor-map wflevels/midnight_painters/actor-map.json \
     --actor-name MidnightPaintersSettings --type MidnightPaintersSettings --title "The Midnight Painters" \
-    --out android/screensaver/src/clocks/assets/midnight-painters-settings.json
+    --out wflevels/midnight_painters/settings-capabilities.json
 python3 wflevels/midnight_painters/about.py wflevels/midnight_painters-standalone.iff

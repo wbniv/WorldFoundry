@@ -59,6 +59,33 @@ def test_coplanar_check_finds_a_cap_flush_with_its_stack_and_passes_the_fix():
     assert Z.coplanar_overlaps(same) == []
 
 
+def test_scene_check_uses_world_space_and_checks_matching_colours_and_undersides():
+    panel, lintel = Mesh('panel'), Mesh('lintel')
+    panel.face([(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)], 'gold')
+    lintel.face([(0, 0, 0), (2, 0, 0), (2, 0, .07), (0, 0, .07)], 'ink')
+    base = ('Tower', panel, (2, 0, 8))
+    Z.check_scene([base, ('Bar', lintel, (2, 0, 9))])  # edge contact
+    Z.check_scene([base, ('Bar', lintel, (2, .05, 8.91))])
+    with pytest.raises(ValueError, match=r'Tower\[0\] gold and Bar\[0\] ink'):
+        Z.check_scene([base, ('Bar', lintel, (2, 0, 8.91))])
+    sill = Mesh('sill')
+    sill.face([(0, 0, 0), (0, 1, 0), (1, 0, 0)], 'sand')
+    with pytest.raises(ValueError, match='coplanar'):
+        Z.check_scene([('A', sill, (0, 0, 0)), ('B', sill, (.1, .1, 0))])
+
+
+def test_scene_check_clips_sloped_triangles_and_allows_opposite_normals():
+    tile = Mesh('tile')
+    points = [(0, 0, 0), (1, 0, 1), (0, 1, 0)]
+    tile.face(points, 'ink')
+    tile.face(points[::-1], 'ink')
+    tile.face([(1, 1, 1), (0, 1, 0), (1, 0, 1)], 'ink')
+    Z.check_scene([('Roof', tile, (0, 0, 0))])
+    tile.face(points, 'ink')
+    with pytest.raises(ValueError, match='coplanar'):
+        Z.check_scene([('Roof', tile, (0, 0, 0))])
+
+
 def test_stacked_check_flags_a_decal_a_centimetre_up_and_passes_three():
     water, decal = Mesh('water'), Mesh('decal')
     water.face([(0, 0, 0), (4, 0, 0), (4, 2, 0), (0, 2, 0)], 'water')
@@ -93,7 +120,10 @@ def test_yule_lads_cove_houses_and_smoke_pass_and_its_smoke_uses_crossed_cards()
     for i in L.SMOKES:
         mine = Mesh('s')
         TR.crossed_cards(mine, color='smoke')
-        _same(models[f'Smoke{i + 1:02}'][0], mine)
+        # The transparent lower margin of the wisp sits below the cap.
+        mine.vertices = [(x, y, z - .37) for x, y, z in mine.vertices]
+        for wisp, _ in L.WISPS:
+            _same(models[f'{wisp}{i + 1:02}'][0], mine)
     m = S.Mesh('chimney')
     S.chimney(m, 0.0, 0.0, 2.0, 3.0)
     assert Z.coplanar_overlaps(m) == []

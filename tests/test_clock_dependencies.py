@@ -27,10 +27,16 @@ def test_all_clock_about_art_sources_are_build_dependencies():
         "train_loops": "docs/plans/2026-11-23-train-loops/concept-mockup.png",
         "monastery_village": "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png",
         "iceland_cuckoo_village": "docs/plans/2026-12-02-icelandic-cuckoo-village/village-day.png",
+        "mondriaan_cuckoo_village": "docs/plans/2026-12-19-mondriaan-cuckoo-village/beat.png",
     }.items():
         paths = deps.dependencies(clock)
         assert ROOT / artwork in paths, clock
         assert ROOT / "scripts/about_art.py" in paths, clock
+
+
+def test_mondriaan_tracks_layout_numerals_and_material_sources():
+    names = {path.name for path in deps.dependencies("mondriaan_cuckoo_village")}
+    assert {"layout.json", "dial_numerals.py", "zfight.py", "paint.png", "horizon.png"} <= names
 
 
 def test_bamboo_tracks_used_textures_not_unrelated_art():

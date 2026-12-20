@@ -68,6 +68,7 @@ val clocksLoadingArt = listOf(
     "docs/plans/2026-12-02-himalayan-monastery-cuckoo-village/bridge-view.png" to "gompa-loading.png",
     "docs/plans/2026-12-17-aquarium-title-concept-art/art/lantern_bridge.png" to "loading/lantern_bridge.png",
     "docs/plans/2026-12-02-icelandic-cuckoo-village/loading-1280x720.png" to "loading/iceland_cuckoo_village.png",
+    "docs/plans/2026-12-19-mondriaan-cuckoo-village/loading-1280x720.png" to "loading/mondriaan_cuckoo_village.png",
 )
 val copyClocksLoadingArt by tasks.registering(Copy::class) {
     clocksLoadingArt.forEach { (source, asset) ->

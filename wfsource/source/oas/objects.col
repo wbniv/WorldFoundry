@@ -89,6 +89,7 @@ int collisionTable[] =
         	0,	// MinuteMachineSettings
         	0,	// BaselineSettings
         	0,	// MidnightPaintersSettings
+        	0,	// MondriaanSettings
 	
 };
 

@@ -95,6 +95,7 @@ OBJECTSHEADER
         OBJECTENTRY(MinuteMachineSettings,0)
         OBJECTENTRY(BaselineSettings,0)
         OBJECTENTRY(MidnightPaintersSettings,0)
+        OBJECTENTRY(MondriaanSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

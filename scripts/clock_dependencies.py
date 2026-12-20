@@ -21,6 +21,7 @@ ENTRYPOINTS = {
         "globe_sun_ring", "lava_lamp", "monastery_village", "lantern_bridge", "dutch_cuckoo_village",
         "iceland_cuckoo_village")},
     "iceland_cuckoo_village": ("generate.py", "about.py"),
+    "mondriaan_cuckoo_village": ("generate.py", "about.py"),
     "train_loops": ("generate.py", "about.py"),
 }
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".ttf", ".otf", ".fth", ".json", ".csv", ".blend"}
@@ -54,6 +55,10 @@ CROSS_LEVEL = {"cuckoo_village": {
                    "layout_data": "docs/plans/2026-12-02-icelandic-cuckoo-village/layout_data.py",
                    "village_layout_checks": "docs/howto/cuckoo-clock-village/village_layout_checks.py"}}
 CROSS_LEVEL["train_loops"] = {"about_art": "scripts/about_art.py"}
+CROSS_LEVEL["mondriaan_cuckoo_village"] = {
+    "about_art": "scripts/about_art.py",
+    "zfight": "docs/howto/cuckoo-clock-village/smoke-and-translucency/zfight.py",
+    "dial_numerals": "docs/howto/cuckoo-clock-village/numerals-and-dial/dial_numerals.py"}
 
 
 def executed_nodes(tree: ast.AST, is_entrypoint: bool):

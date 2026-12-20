@@ -6,6 +6,7 @@ tests can run them on the generator's output before a Blender build.
 
     import sys; sys.path.insert(0, '<repo>/docs/howto/cuckoo-clock-village/smoke-and-translucency')
     import zfight as Z
+    Z.check_scene([('Tower', mesh, (0, 0, 0))])                  # strict export check
     assert Z.coplanar_overlaps(mesh) == []                          # within one model
     assert Z.stacked_problems(Z.upward_faces(water, colors={'water'}), Z.upward_faces(glints)) == []
 
@@ -66,6 +67,47 @@ def _clip(subject, clipper):
 
 def _area(poly):
     return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def check_scene(models):
+    """Reject overlapping, equally oriented faces within and across solid models.
+
+    Supply (name, mesh, world origin) for one simultaneously visible pose.
+    Apply rotations and scale to vertices first. Faces must be convex and planar.
+    Check even matching colours (UVs can differ) and downward-facing polygons.
+    """
+    faces = []
+    for name, mesh, origin in models:
+        for index, face in enumerate(mesh.faces):
+            points = [tuple(p + offset for p, offset in zip(mesh.vertices[i], origin)) for i in face]
+            normal = _normal(points)
+            if normal is None:
+                continue
+            bounds = tuple((min(axis), max(axis)) for axis in zip(*points))
+            faces.append((bounds, normal, points, f'{name}[{index}] {mesh.colors[index]}'))
+
+    # Sweep in X. Bounding boxes include the plane tolerance so bucket
+    # boundaries cannot hide a nearly flush pair.
+    active = []
+    errors = []
+    for bounds, normal, points, label in sorted(faces, key=lambda item: item[0][0][0]):
+        x = bounds[0][0]
+        active = [f for f in active if f[0][0][1] >= x - PLANE]
+        y0, y1 = bounds[1]
+        z0, z1 = bounds[2]
+        for (_, (v0, v1), (w0, w1)), n, pts, tag in active:
+            if y1 < v0 - PLANE or v1 < y0 - PLANE or z1 < w0 - PLANE or w1 < z0 - PLANE:
+                continue
+            if sum(a * b for a, b in zip(normal, n)) < 1 - 1e-8:
+                continue
+            if any(abs(sum((p[k] - points[0][k]) * normal[k] for k in range(3))) > PLANE for p in pts):
+                continue
+            overlap = _area(_clip(_project(points, normal), _project(pts, normal)))
+            if overlap > AREA:
+                errors.append(f'{tag} and {label} near {points[0]} (projected overlap {overlap:.6g} m^2)')
+        active.append((bounds, normal, points, label))
+    if errors:
+        raise ValueError(f'{len(errors)} coplanar face overlaps\n' + '\n'.join(errors[:12]))
 
 
 # ---- within one model ------------------------------------------------------------------------------------------------

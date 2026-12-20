@@ -104,10 +104,26 @@ Two failures look alike on the TV:
 
 | Failure | Cause | Fix | Check |
 |---|---|---|---|
-| **Coplanar faces** flicker between their colours as the camera moves | Two faces of different colours in one plane, facing the same way and overlapping (a chimney stack's top in the plane of its cap's top) | End one inside the other (the stack stops half-way up the cap), or omit a face no camera sees | [`zfight.coplanar_overlaps`](smoke-and-translucency/zfight.py) on every opaque model (Yule Lads' Cove's check, unchanged) |
+| **Coplanar faces** shimmer as the camera moves | Two overlapping outward faces share a plane, even if their paint matches | Trim the panel at the rail, split the strip or omit a hidden face | [`zfight.check_scene`](smoke-and-translucency/zfight.py) before export |
 | **Stacked layers** flicker or show gaps | Two flat layers a centimetre apart, closer than the device separates at 25 m (glints 1 cm over water, a lake 1 cm under a canal, paving 1 cm over its block, a stair landing flush with a terrace) | Lift the upper layer **3 cm or more** (water decals 3 to 4.5 cm, paving 5 cm, doors 5 cm proud of their plinth) | [`zfight.stacked_problems`](smoke-and-translucency/zfight.py) across models, from `upward_faces` |
 
-The coplanar check skips faces pointing straight down (bottoms resting on something) and allows same-coloured pairs (they sample the same atlas tile). The stacked check's 3 cm is **what worked, not a measured threshold**: layers 1 to 2 cm apart flickered on cast1, and every fixed layer stands 3 cm or more apart.
+In the generator, put this directory on the Python import path and check all opaque parts together after placement. For a scene storing `(mesh, origin, visibility)` per model, use the following pattern.
+
+```python
+import zfight
+
+zfight.check_scene(
+    (name, mesh, origin)
+    for name, (mesh, origin, _) in scene.models.items()
+    if name in opaque_names_for_this_pose
+)
+```
+
+The check raises `ValueError` with model names, face indices, materials and coordinates. Inputs are convex planar polygons or triangles in metres. Apply scale and rotation before passing the world origin. Test mutually exclusive poses separately. Matching colours and undersides count. Edge contact and opposing normals at an internal joint are allowed. The plane tolerance is 0.0001 m and the minimum projected overlap is 0.000001 m^2. This test cannot certify visibility, screen-space depth precision, or motion between sampled poses.
+
+For horizontal layers, also pass the lower and upper surfaces to `stacked_problems`. The 3 cm gap reflects cast1 observations. Layers 1 to 2 cm apart flickered at distance. Use each model’s world origin and distinct name with `upward_faces`.
+
+The historical single-mesh `coplanar_overlaps` survey below skips matching colours and by default skips downward faces. Its counts cover fewer cases than the export check.
 
 **Run on the shipped villages** (opaque and translucent models alike; translucent layers do not depth-fight, so their pairs are harmless):
 
@@ -180,7 +196,7 @@ The documented export list in level-building.md names `wf_texture_palette`, `wf_
 
 ## Verification
 
-1. **Geometry tests** (plain Python, the Linux container): `coplanar_overlaps` returns nothing for every opaque model that matters (houses, chimneys, the dial); `stacked_problems` returns nothing for decals, paving and sills; only the intended models take a translucent material (Yule Lads' Cove's `test_the_smoke_alone_is_translucent` is the pattern); the faded material is slot 0. [`test_translucency.py`](smoke-and-translucency/test_translucency.py) shows each.
+1. **Geometry tests** (plain Python, the Linux container): `check_scene` passes for each visible set of opaque models; `stacked_problems` returns nothing for decals, paving and sills; only the intended models take a translucent material (Yule Lads' Cove's `test_the_smoke_alone_is_translucent` is the pattern); the faded material is slot 0. [`test_translucency.py`](smoke-and-translucency/test_translucency.py) shows each.
 2. **The VM test.** Compare the smoke, snow and cloud poses modulo their periods with `timeline.py` in the real zForth VM.
 3. **The cost, A/B/A on cast1** for each setting (smoke, snow, cloud sea): frame time, draws, triangles, five-second windows; read the draw counters before and after making something translucent.
 4. **Capture checklist** (desktop engine under Xvfb, then cast1): smoke by day, dusk and night against sky and roof; a smoke fade over a whole period; the cloud sea from the held view and the lowest Journey point (the rock fades into it); snow in front of a dark wall and the sky; every chimney top and plinth from a grazing view (no flicker); glass from both sides.
