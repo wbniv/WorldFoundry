@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/bb9fb7818) | Record Pier Boogie fill comparisons, platform checks and 21-clock deployment |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/44e64469f) | Report unsupported material shaders once per renderer and skip warnings during mesh baking |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/d4d79ef06) | Clarify the remaining shader fallback check before Pier Boogie integration |
 | [2026-12-20](https://github.com/wbniv/WorldFoundry/commit/eebddd8bc) | Record cross-platform shader verification and Cast1 and Pixel deployment evidence |
@@ -157,6 +158,10 @@
 | [2026-06-26](https://github.com/wbniv/WorldFoundry/commit/16d72fa69) | docs: add plan index (docs/plans/README.md) |
 
 <!--history-meta v1
+bb9fb7818	author	Will Norris
+bb9fb7818	added	1
+bb9fb7818	deleted	1
+bb9fb7818	files	1
 44e64469f	author	Will Norris
 44e64469f	added	1
 44e64469f	deleted	1
