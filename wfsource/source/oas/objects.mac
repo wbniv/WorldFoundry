@@ -98,6 +98,7 @@ OBJECTSHEADER
         OBJECTENTRY(MondriaanSettings,0)
         OBJECTENTRY(ShackletonSettings,0)
         OBJECTENTRY(WindOrchardSettings,0)
+        OBJECTENTRY(BruegelSettings,0)
 OBJECTSFOOTER
 
 @*============================================================================

@@ -92,6 +92,7 @@ int collisionTable[] =
         	0,	// MondriaanSettings
         	0,	// ShackletonSettings
         	0,	// WindOrchardSettings
+        	0,	// BruegelSettings
 	
 };
 

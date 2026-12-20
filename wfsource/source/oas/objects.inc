@@ -152,6 +152,8 @@
 #include "shackletonsettings.hp"
         	
 #include "windorchardsettings.hp"
+        	
+#include "bruegelsettings.hp"
 
 
 

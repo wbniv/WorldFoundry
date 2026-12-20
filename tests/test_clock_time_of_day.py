@@ -84,6 +84,7 @@ TYPES = {
     "lantern_bridge": "LanternBridgeSettings", "iceland_cuckoo_village": "IcelandVillageSettings",
     "mondriaan_cuckoo_village": "MondriaanSettings",
     "shackleton_shift_cuckoo_village": "ShackletonSettings",
+    "bruegel_winter": "BruegelSettings",
     "midnight_painters": "MidnightPaintersSettings",
 }
 

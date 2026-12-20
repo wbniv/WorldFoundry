@@ -90,6 +90,7 @@ enum EActorKind {
         MondriaanSettings_KIND,
         ShackletonSettings_KIND,
         WindOrchardSettings_KIND,
+        BruegelSettings_KIND,
 	};
 
 
