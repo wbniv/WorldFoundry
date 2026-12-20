@@ -13,6 +13,34 @@ Format per entry:
 
 ---
 
+## GL swapped buffers before the first camera view and during teardown — 2026-12-20
+
+**Status:** FIXED [`66361db79`](https://github.com/wbniv/WorldFoundry/commit/66361db791434cc386434502539270945a201f97)
+
+**Symptom:** Two five-step runs of Lantern Bridge under Linux GLX produced six scene clears and sixteen buffer swaps. Each run swapped twice before drawing and twice at unload. Destroying the display added two more swaps. Qbert Practice reproduced the same sequence.
+
+**Root cause:** The [original game loop](https://github.com/wbniv/WorldFoundry/blob/a2784f6ef/wfsource/source/game/game.cc#L281-L343) gated drawing on `ValidView()` but called `PageFlip()` after the gate. It also flipped twice after the loop to flush order tables. The [GL destructor](https://github.com/wbniv/WorldFoundry/blob/a2784f6ef/wfsource/source/gfx/gl/display.cc#L376-L382) repeated the operation. On Linux [each flip submitted a swap](https://github.com/wbniv/WorldFoundry/blob/a2784f6ef/wfsource/source/gfx/gl/display.cc#L689-L697). All three paths were present in the first Git import on 2010-05-01, before the 2026 frame-step refactor.
+
+**Why dormant:** Once the camera has a valid shot, ordinary steps draw before swapping. Counting rendered frames alone misses extra swaps at the boundaries. A trace of GL clears, event polls and swaps exposed them.
+
+**Fix:** Drain queued draws at `RenderEnd()`. On a skipped step, keep polling events and advancing time. Remove the teardown flips. The same ten steps now produce six clears and six swaps, or zero engine swaps when the host owns presentation.
+
+**Diff** (presentation decision in `wfsource/source/game/game.cc`, [full patch](https://github.com/wbniv/WorldFoundry/commit/66361db791434cc386434502539270945a201f97.diff)):
+
+```diff
+-	_deltaTime = do_swap ? _display->PageFlip() : _display->MeasureDelta();
++	if (!do_swap)
++		_deltaTime = _display->MeasureDelta();
++	else if (rendered)
++		_deltaTime = _display->PageFlip();
++	else
++		_deltaTime = _display->SkipFrame();
+```
+
+**Investigation:** [Lantern Bridge quadrant flash and GLX regression trace](investigations/2026-12-20-lantern-bridge-quadrant-flash.md). The reported Cast1 flash during continuous playback remains unexplained.
+
+---
+
 ## Actor teardown reclaimed NonStatPlatData without running its destructor — 2026-11-13
 
 **Status:** FIXED in the working tree (`wfsource/source/game/actor.cc`); not yet committed.
