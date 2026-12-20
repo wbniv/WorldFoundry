@@ -1,6 +1,10 @@
 # Lantern Bridge: a Chinese water-town cuckoo clock
 
-**Status: built, deployed in the 3D Clocks package and accepted, 2026‑12‑02** ([Acceptance](#acceptance): all six pass) (Will: "implement clock", then "deploy"; [Built](#built)). Roster index 17, bundle and APK from a clean clone of `e12e3b44f`, its `cd.iff` byte-identical to `wflevels/clocks-cd.iff`; installed on cast1 (`J‑6280cf1f3c38`) and the tablet (`J‑8ef8650a4a51`), and shown from the package on cast1 (`J‑bd733da822c6`). The Pixel's first install (`J‑d350c9100fa4`) stopped when its Wireless debugging dropped; it now runs the later Gompa build `gompa3-3afde1452`, which carries Lantern Bridge too (`J‑be79c8ed5ee1`). Cast2 is unreachable. Idea 21 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md) ("Chinese water town · Dragon dance and lion dancers · Golden carp leaps"), following the [cuckoo village HOWTO](../howto/cuckoo-clock-village.md). A Codex session began this plan; Claude took it over at Will's request ("you do it") and added the layout drawings, the live 3D mockups, the concept art, the decisions and the diagrams. "Lantern Bridge" is the working name of a fictional town, inspired by Jiangnan rather than copied from a real place.
+**20 December 2026 · Bridge and willow rebuilt and checked on desktop.** [Compare the engine captures](../diagnostics/lantern-bridge-2026-12-20/README.md#bridge-and-willow) · [Build and capture instructions](../../wflevels/lantern_bridge/README.md)
+
+Lantern Bridge is entry 18 (index 17) in 3D Clocks. The [original acceptance](#acceptance) and [Cast1 presentation checks](../diagnostics/lantern-bridge-2026-12-20/README.md#presentation-fix-on-cast1) cover earlier builds. The new bridge and willow are in the rebuilt level files. Android deployment of this revision is pending.
+
+Idea 21 on the [village ideas list](../investigations/2026-12-01-cuckoo-village-ideas.md) ("Chinese water town · Dragon dance and lion dancers · Golden carp leaps"), following the [cuckoo village HOWTO](../howto/cuckoo-clock-village.md). A Codex session began this plan; Claude took it over at Will's request ("you do it") and added the layout drawings, the live 3D mockups, the concept art, the decisions and the diagrams. "Lantern Bridge" is the working name of a fictional town, inspired by Jiangnan rather than copied from a real place.
 
 ## The idea
 
@@ -129,6 +133,16 @@ Rebuild everything with `python3 layout_data.py && python3 build_layout.py && py
 
 ## Built
 
+### Current desktop build · 20 December 2026
+
+[Revision 60a6a05d7](https://github.com/wbniv/WorldFoundry/commit/60a6a05d7) has 78 actors and 14,308 town triangles before the sky. The bridge uses 1,300 triangles, up from 1,040. Its continuous deck follows the arch, with open stone rails and a projecting ring of arch stones. Nine willow forks carry 54 curved sprays in the three existing sway groups.
+
+The 512 × 256 foliage texture fits on the existing 1024 × 1024 permanent page beside the 512 × 512 town atlas and three sky layers. The packed-level test checks double-sided alpha cutouts and verifies transparent and visible pixels in each of the four sprays.
+
+### Original build · 2 December 2026
+
+The 3D Clocks package built from `e12e3b44f` reproduced the tracked `cd.iff` byte for byte. Cast1 and the tablet installed it in J‑6280cf1f3c38 and J‑8ef8650a4a51. Cast1 showed Lantern Bridge in J‑bd733da822c6. The first Pixel install lost wireless debugging in J‑d350c9100fa4. The later Gompa build `gompa3-3afde1452` included Lantern Bridge and installed on the Pixel in J‑be79c8ed5ee1. Cast2 was unreachable during that deployment.
+
 The level is [`wflevels/lantern_bridge/`](../../wflevels/lantern_bridge/README.md), built as the Dutch village is (a Python model exported by Blender, then levcomp and iffcomp): 78 actors, 14 024 town triangles plus the skydome, one room, `'SLOT' 1`, a 512² material atlas and the three 1024 × 256 sky layers, within D8's pages. The settings holder `LanternBridgeSettings` (Camera motion, Window and lantern lights, and the global Show framerate) is registered after `BalconySettings`, as the HOWTO's six pieces require.
 
 | | |
@@ -206,7 +220,7 @@ Checked 2026‑12‑02 on the shipped build (`e12e3b44f` level data). Desktop fr
     - **Hour** (`J‑ba1efe623e3a`, 19:57 to 20:08): median **56.4 fps**. The 20:00 show (eight leaps, dragon, lions, drummer) ran 55.1 fps with 8.8 % missed, against 57.3 fps and 4.5 % in the 70 s after it.
     - **Slow run.** The first hour run, 19:57 to 19:59, dropped to 49 to 52 fps. It wasn't heat (thermal status 0, chip at 45 °C) and it wasn't the scene: the same Journey stretch 15 min earlier, the quarter job's first run, held 56.6. The cause is unknown.
     - **Memory:** 90 MB proportional share, 25 MB of it graphics.
-    - **Counts:** 78 actors; 14 024 town triangles plus the skydome; a 512² material atlas and three 1024 × 256 sky layers.
+    - **Original build counts.** 78 actors; 14 024 town triangles plus the skydome; a 512² material atlas and three 1024 × 256 sky layers.
     - **Baseline:** 43.7 fps before the budget pass, and 59.7 fps for the Advent grey box on the same device.
     - **Unavailable:** cast2, Wireless debugging not advertising.
 

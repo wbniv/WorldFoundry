@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/5be9979af) | Lantern Bridge: acceptance pass, all six checks met |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/bd096c69a) | Lantern Bridge and Gompa: the Pixel runs the gompa3 Clocks build |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/e21fa016c) | Lantern Bridge: deployed in the 3D Clocks package (cast1, tablet) |
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/8af98ca5f) | Lantern Bridge: cast1 budget pass and Will's fixes (doors, water, dragon through the wall) |
@@ -8,6 +9,11 @@
 | [2026-12-02](https://github.com/wbniv/WorldFoundry/commit/44abad632) | Plan the Lantern Bridge Chinese water-town cuckoo clock (idea 21) |
 
 <!--history-meta v1
+5be9979af	author	Will Norris
+5be9979af	added	28
+5be9979af	deleted	7
+5be9979af	files	1
+5be9979af	body	Desktop frames for 10:08, dusk, night, lights off, all four solo cases, the one- and\ntwelve-leap hours and the return home (capture.py gains --property and --tag). cast1:\nquarter median 56.1 fps (J‑8715c74b093b), hour 56.4 fps (J‑ba1efe623e3a); the 20:00\nshow runs 55.1 fps against 57.3 after it; 90 MB PSS. TODO item moved to Done.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPppk9jKe5BWyufKyH
 bd096c69a	author	Will Norris
 bd096c69a	added	1
 bd096c69a	deleted	1

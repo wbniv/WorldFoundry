@@ -1,4 +1,19 @@
-# Lantern Bridge · Cast1 quadrant flash
+# Lantern Bridge · 20 December 2026
+
+## Bridge and willow
+
+These desktop captures use matching Journey times before and after [the geometry update](https://github.com/wbniv/WorldFoundry/commit/60a6a05d7). The [level guide](../../../wflevels/lantern_bridge/README.md) includes the capture command. Use the default Journey camera.
+
+| Journey time | Before | After |
+|---|---|---|
+| 10:03:38 · Stone bridge | [![Stepped deck](bridge/before.png)](bridge/before.png) | [![Curved deck and open rails](bridge/after.png)](bridge/after.png) |
+| 10:03:14 · Willow landing | [![Solid hanging bars](willow/before.png)](willow/before.png) | [![Layered leaf sprays](willow/after.png)](willow/after.png) |
+
+All 11 [Lantern Bridge tests](../../../tests/test_lantern_bridge.py) passed, including deck continuity, coplanar faces and packed leaf cutouts. The build measured 0.93 m minimum camera clearance and 17,388 clear near-plane rays. Sampling the underside of the arch at 17 points across the boat’s beam gave 0.88 m minimum headroom with bobbing included.
+
+## Earlier Cast1 quadrant flash
+
+The Android checks below predate the new bridge and willow. They document the presentation fix for the earlier level.
 
 Will reported on 20 December 2026 that the lower-right quarter of the screen appeared to be replaced for one or a few frames. The camera faced the clock tower. No recording of the original event is available. The separate overlap inside the five tower bays has its own geometry regression in [test_lantern_bridge.py](../../tests/test_lantern_bridge.py).
 
