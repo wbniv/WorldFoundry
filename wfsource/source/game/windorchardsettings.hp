@@ -1,0 +1,15 @@
+#ifndef _WindOrchardSettings_HP
+#define _WindOrchardSettings_HP
+#include "actor.hp"
+class WindOrchardSettings : public Actor {
+public:
+    WindOrchardSettings(const SObjectStartupData* startupData);
+    virtual ~WindOrchardSettings() {}
+    virtual EActorKind kind() const;
+    virtual void update();
+    virtual bool CanRender() const;
+    virtual bool CanUpdate() const;
+    virtual void OnPropertiesChanged(const std::uint32_t*, size_t) override {}
+};
+Actor* OadWindOrchardSettings(const SObjectStartupData* startupData);
+#endif

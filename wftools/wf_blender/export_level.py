@@ -696,19 +696,19 @@ def _collect_dfrm_rig(blobj):
     return {'chains': chains, 'transforms': transforms, 'bindings': bindings, 'clips': clips}
 
 
-def _write_mesh_iff(blobj, filepath: str) -> bool:
+def _encode_mesh_iff(blobj, filepath: str) -> bytes:
     """
     Write a Blender mesh object as a World Foundry MODL binary .iff.
 
     Triangulates on the fly (does not modify the object).
     Applies Blender Z-up → WF Y-up coordinate transform.
-    Returns True on success.
+    Return the complete bytes before assigning output names.
     """
     import bmesh as _bmesh
     import math
     mesh = blobj.data
     if mesh is None or not hasattr(mesh, 'vertices'):
-        return False
+        return b""
 
     rig = None
     if blobj.get('wf_lion_rig', False):
@@ -940,8 +940,13 @@ def _write_mesh_iff(blobj, filepath: str) -> bool:
         _write_iff_chunk('MATL', matl) + opac + mshd +
         _write_iff_chunk('FACE', bytes(face_data)) + dfrm_chunk_bytes + mrph_chunk_bytes
     )
-    modl = _write_iff_chunk('MODL', inner)
+    return _write_iff_chunk('MODL', inner)
 
+
+def _write_mesh_iff(blobj, filepath: str) -> bool:
+    modl = _encode_mesh_iff(blobj, filepath)
+    if not modl:
+        return False
     try:
         with open(filepath, 'wb') as f:
             f.write(modl)
@@ -1192,6 +1197,8 @@ class WF_OT_import_level(bpy.types.Operator, ImportHelper):
             # fallback still gives them mesh data in Blender, but the
             # exporter must not re-emit a Mesh Name for them.
             blobj["wf_original_mesh_name"] = mesh_name
+            if not mesh_geo:
+                mesh["wf_bbox_proxy"] = True
 
             # Preserve the authored bbox so round-trip emits the exact same
             # BOX3.  Original .lev files often have bboxes wider than the
@@ -1395,14 +1402,88 @@ def meshless_mesh_matte_names(objects) -> list[str]:
             and not (getattr(o, "data", None) is not None and getattr(o.data, "polygons", None))]
 
 
+def _resolve_mesh_names(records):
+    """Resolve (actor, requested name, automatic name, bytes) before touching files."""
+    by_actor, outputs, owners, canonical = {}, {}, {}, {}
+    ordered = sorted(records)
+    # Reserve explicit names first. Byte keys check equality even on hash collisions.
+    for actor, requested, auto, data in ordered:
+        if not requested:
+            continue
+        name = requested.lower()
+        if name in outputs and outputs[name] != data:
+            other = outputs[name]
+            offset = next((i for i, (a, b) in enumerate(zip(other, data)) if a != b),
+                          min(len(data), len(other)))
+            raise ValueError(f"{name}: {owners[name]} and {actor} differ at mesh byte {offset}")
+        if data in canonical and name not in outputs:
+            print(f"Identical mesh under distinct explicit names: {canonical[data]}, {name}")
+        outputs[name] = data
+        owners[name] = actor
+        by_actor[actor] = name
+        canonical[data] = min(name, canonical.get(data, name))
+    for actor, requested, auto, data in ordered:
+        if requested:
+            continue
+        if data not in canonical:
+            name = auto.lower()
+            i = 0
+            while name in outputs:
+                i += 1
+                name = f"{auto[:-4].lower()}_{i}.iff"
+            outputs[name] = data
+            canonical[data] = name
+        by_actor[actor] = canonical[data]
+    return by_actor, outputs
+
+
+def _plan_mesh_exports(objects, mesh_dir, level_dir):
+    records, external = [], set()
+    directory = mesh_dir or level_dir
+    for obj in objects:
+        requested = obj.get(_prop_key("Mesh Name"), obj.get("wf_original_mesh_name", "")).strip()
+        renderable = (_has_mesh(obj) and getattr(obj.data, 'polygons', None)
+                      and not obj.data.get("wf_bbox_proxy"))
+        if not requested and not renderable:
+            continue
+        stem = obj.data.name if mesh_dir and obj.data else obj.name
+        auto = ((_sanitize_mesh_name(stem) or "mesh") if mesh_dir else stem) + ".iff"
+        name = requested or auto
+        if any(c in name for c in '/\\":\r\n') or not name.lower().endswith('.iff') or len(name) <= 4:
+            raise ValueError(f"{obj.name}: invalid mesh filename {name!r}")
+        if not renderable:
+            path = _find_file_nocase(directory, requested)
+            if not path:
+                raise ValueError(f"{obj.name}: missing external mesh {requested}")
+            with open(path, 'rb') as source:
+                records.append((obj.name, requested, auto, source.read()))
+            external.add(requested.lower())
+            continue
+        # Even linked datablocks may have different object-specific deformation data.
+        data = _encode_mesh_iff(obj, requested or auto)
+        if not data:
+            raise ValueError(f"{obj.name}: cannot encode mesh")
+        records.append((obj.name, requested, auto, data))
+    names, outputs = _resolve_mesh_names(records)
+    for name in external:
+        outputs.pop(name)
+    if mesh_dir:
+        # A shared library can contain files owned by other scenes.
+        for name in list(outputs):
+            path = _find_file_nocase(mesh_dir, name)
+            if path:
+                with open(path, 'rb') as previous:
+                    if previous.read() != outputs[name]:
+                        raise ValueError(f"{name}: conflicts with shared library mesh {path}")
+                del outputs[name]
+    return names, outputs
+
+
 def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[bool, str]:
     """Write the current Blender scene to a .lev text IFF. Returns (ok, message).
 
-    When `mesh_dir` is given (e.g. a game-wide shared mesh library), per-mesh .iff
-    files are written there and named by their canonical DATABLOCK name (so identical
-    actors dedup to one clean-named file game-wide) instead of into the level dir named
-    after the first instance. Empty `mesh_dir` (the default) keeps the historical
-    behaviour, so non-shared-dir levels export byte-identically.
+    Blank Mesh Name selects automatic naming and byte-exact reuse. Explicit
+    filenames are reserved before automatic names, independent of scene order.
     """
     objects = [o for o in context.scene.objects if o.get(SCHEMA_PATH_KEY)]
     if not objects:
@@ -1428,20 +1509,12 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     if texture_errors:
         return False, "Export refused: " + "; ".join(texture_errors)
 
-    os.makedirs(level_dir, exist_ok=True)
-    lines = ["{ 'LVL' "]
-    if mesh_dir:
-        os.makedirs(mesh_dir, exist_ok=True)
     try:
-        _packed_textures_module().write_files(texture_writes, mesh_out_dir)
-    except OSError as e:
-        return False, f"Cannot write packed texture: {e}"
+        mesh_names, mesh_outputs = _plan_mesh_exports(objects, mesh_dir, level_dir)
+    except (OSError, ValueError) as exc:
+        return False, f"Export refused: {exc}"
 
-    # Mesh dedup: objects sharing one Blender mesh datablock export ONE .iff (named for
-    # the first user) and the rest reference it — so N identical actors cost one room-pool
-    # mesh, not N (was: one .iff per object → cbRoom OOM). Keyed by datablock.
-    _mesh_iff_by_datablock = {}
-
+    lines = ["{ 'LVL' "]
     for obj in objects:
         schema_path = obj[SCHEMA_PATH_KEY]
         typename = os.path.splitext(os.path.basename(bpy.path.abspath(schema_path)))[0]
@@ -1520,31 +1593,9 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
             label = label.replace('\n', '\\n').replace('\r', '\\r').replace('\t', '\\t')
             lines.append(f'\t\t{{ \'STR\' {{ \'NAME\' "Editor Label" }} {{ \'STR\' "{label}" }} }}')
 
-        orig_mesh = obj.get("wf_original_mesh_name", None)
-        has_mesh = _has_mesh(obj)
-        mesh_filename = ""
-        model_type    = 0  # 0=None/Box
-        if has_mesh and obj.data and obj.data.polygons:
-            _dbkey = obj.data.name   # objects sharing this datablock share one .iff
-            if _dbkey in _mesh_iff_by_datablock:
-                mesh_filename = _mesh_iff_by_datablock[_dbkey]   # reference the already-written mesh
-                model_type = 1
-            else:
-                if orig_mesh:
-                    mesh_filename = orig_mesh.lower()
-                elif mesh_dir:
-                    # Shared-library mode: canonical datablock name → one clean-named
-                    # file per unique mesh, game-wide (not per first-instance object).
-                    mesh_filename = _sanitize_mesh_name(obj.data.name) + ".iff"
-                else:
-                    mesh_filename = (obj.name + ".iff").lower()
-                mesh_out = os.path.join(mesh_out_dir, mesh_filename)
-                if _write_mesh_iff(obj, mesh_out):
-                    model_type = 1  # Mesh
-                    _mesh_iff_by_datablock[_dbkey] = mesh_filename
-                else:
-                    mesh_filename = ""
-
+        has_mesh = obj.name in mesh_names
+        mesh_filename = mesh_names.get(obj.name, "")
+        model_type = 1 if mesh_filename else 0
         if has_mesh and model_type == 1 and is_mesh_matte(obj):
             model_type = 5  # Matte: a Mesh matte
         if has_mesh:
@@ -1581,7 +1632,7 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
         try:
             resolved = bpy.path.abspath(schema_path)
             schema = wf_core.load_schema(resolved)
-            emitted = _emit_lev_fields(obj, schema, fp, refs)
+            emitted = _emit_lev_fields(obj, schema, fp, refs, mesh_emitted=has_mesh)
             for fl in emitted:
                 lines.append("\t\t" + fl)
             if typename.lower() == "light":
@@ -1633,12 +1684,19 @@ def export_scene_to_lev(context, filepath: str, mesh_dir: str = "") -> tuple[boo
     text = "\n".join(lines) + "\n"
 
     try:
+        os.makedirs(level_dir, exist_ok=True)
+        os.makedirs(mesh_out_dir, exist_ok=True)
+        _packed_textures_module().write_files(texture_writes, mesh_out_dir)
+        for name, data in mesh_outputs.items():
+            with open(os.path.join(mesh_out_dir, name), "wb") as output:
+                output.write(data)
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(text)
     except OSError as e:
         return False, f"Cannot write file: {e}"
 
-    message = f"Exported {len(objects)} objects to {filepath}"
+    message = (f"Exported {len(objects)} objects to {filepath}; "
+               f"{len(mesh_names)} mesh references, {len(mesh_outputs)} files written")
     if texture_writes:
         message += f"; wrote {len(texture_writes)} packed textures: " + ", ".join(sorted(texture_writes))
     return True, message
@@ -1868,7 +1926,7 @@ def _warn_if_light_fields_missing(obj, emitted, resolved_schema_path) -> None:
     )
 
 
-def _emit_lev_fields(obj, schema, fp, refs=None) -> list[str]:
+def _emit_lev_fields(obj, schema, fp, refs=None, *, mesh_emitted=False) -> list[str]:
     """Walk every visible schema field and emit its value as a text-IFF
     chunk line matching the .lev format that iffcomp / levcomp-rs consume.
 
@@ -1897,6 +1955,8 @@ def _emit_lev_fields(obj, schema, fp, refs=None) -> list[str]:
 
     lines = []
     for field in schema.fields():
+        if mesh_emitted and field.key in ("Mesh Name", "Model Type"):
+            continue
         kind = field.kind
         if kind in ("Section", "Group", "GroupEnd"):
             continue

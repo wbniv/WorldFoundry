@@ -1,6 +1,12 @@
 # Wind Orchard
 
-**Build the field from one shared rotor mesh.** Each pinwheel keeps its own motion. The level creator places linked copies, the exporter can prepare fixed scenery, and the existing player can draw the first version. Measure that version before considering GPU instancing.
+**Desktop prototype · 20 December 2026.** Wind Orchard uses one folded paper rotor for 512 independent pinwheels. At the default count of 256, the median engine FPS with moving rotors was 23.36 → 27.58 → 23.54 for separate → grouped → separate posts. Grouping saved 178 draws. The frozen run was slower with grouping, so the default remains separate. No renderer changes were needed.
+
+![Wind Orchard in Day lighting](2026-12-20-wind-orchard/day.png)
+
+![Wind Orchard at Night](2026-12-20-wind-orchard/night.png)
+
+The [desktop measurements](2026-12-20-wind-orchard/results.md) cover all 21 previous clocks, the new exporter and live post switching. The original design and alternatives follow.
 
 ![Cloudgate Gompa in World Foundry, with the clock tower above repeated houses and prayer flags](../plans/2026-12-15-gompa-village-climb/engine/still-24.png)
 
@@ -121,7 +127,7 @@ Bevy’s [automatic instancing example](https://bevy.org/examples/shaders/automa
 
 ![Creator and exporter prepare shared assets and static scenery before any optional GPU work](2026-12-20-wind-orchard/paths.svg)
 
-**Proposed Blender workflow.** Leave Mesh Name blank on real rotor geometry. The exporter would write one file per distinct exported model and fill in the references automatically. If one matching rotor is named `rotor.iff`, prefer that name. Repeated explicit names must agree byte for byte or fail before overwriting anything. Imported helper boxes remain excluded. The [export plan](../plans/2026-12-20-offline-mesh-reuse.md) covers conflicts and order-independent tests.
+**Blender workflow.** Leave Mesh Name blank on real rotor geometry. The exporter writes one file per distinct exported model and fill in the references automatically. If one matching rotor is named `rotor.iff`, prefer that name. Repeated explicit names must agree byte for byte or fail before overwriting anything. Imported helper boxes remain excluded. The [export plan](../plans/2026-12-20-offline-mesh-reuse.md) covers conflicts and order-independent tests.
 
 **Reusing `rotor.iff` is sufficient for asset reuse in one slot.** The [exporter](../../wftools/wf_blender/export_level.py) reuses linked mesh datablocks. The [compiler](../../wftools/levcomp-rs/src/asset_registry.rs) looks up the lowercased filename and room slot. A hundred references in that slot can resolve to one packed model. The creator supplies placement and independent behaviour with existing actors.
 
@@ -130,7 +136,7 @@ Bevy’s [automatic instancing example](https://bevy.org/examples/shaders/automa
 | Step | Work done before launch | Player impact |
 |---|---|---|
 | Author | Link identical geometry and place each copy independently. | Existing actors and ordinary draws. |
-| Export | Proposed exact duplicate detection with full byte and binding checks. Bake compatible fixed decorations in small cells. | Existing meshes. A static merge trades independent control and potentially memory for fewer submissions. |
+| Export | Implemented exact duplicate detection with full byte and binding checks. Bake compatible fixed decorations in small cells. | Existing meshes. A static merge trades independent control and potentially memory for fewer submissions. |
 | Compile | Preserve asset slot lifetimes and validate dependencies. Report candidate groups and exclusions offline. | No runtime duplicate search. |
 | Only if justified | Prepare group membership, bounds and fixed transforms offline for an approved instancing experiment. | The renderer must still handle changing poses, view visibility, exceptional state and actual GPU submission. |
 
@@ -177,8 +183,4 @@ In this top-down model, 65 centres lie inside the orange window. One group sends
 
 ## 07 · The next decision
 
-**Start with the level creator and exporter.** Validate two linked pendulum meshes in Metronome Forest, then test linked rotors and offline post batches in Wind Orchard. Keep the existing Mesh Name field and asset format. If the result meets the target, stop there. Any later proposal for shared runtime buffers or instanced draws needs measurements and explicit engine approval.
-
-**If the best next image is a single beautiful close-up**, start with contact shading or the teapot normals comparison instead. Instancing can make room for more objects. It cannot make one facet round, make a shadow touch the ground or make a composition interesting.
-
-*Design proposal only. The interactive drawing is a geometric model. The FPS measurements come from separate earlier experiments. No instancing implementation or benchmark is claimed.*
+**Keep reuse offline.** The 21-clock comparison passed. The first Wind Orchard build uses the ordinary renderer with separate rotating actors and a switch for grouping stationary posts. A runtime cache or instanced drawing would need target-device evidence of a remaining bottleneck.

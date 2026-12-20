@@ -90,6 +90,7 @@
         BaselineSettings_KIND,
         MidnightPaintersSettings_KIND,
         MondriaanSettings_KIND,
+        WindOrchardSettings_KIND,
 
 
 

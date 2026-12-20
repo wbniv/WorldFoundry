@@ -106,8 +106,7 @@ def actor(name, cls, mesh=None, pos=(0,0,0), fields=None, bounds=None):
     values.update(fields or {})
     for key,value in values.items(): obj['wf_'+key] = value
     if data:
-        obj['wf_Mesh Name'] = name+'.iff'
-        obj['wf_original_mesh_name'] = name+'.iff'
+        obj['wf_Mesh Name'] = ''  # automatic mesh naming and content reuse
     if bounds or not data:
         obj['wf_original_bbox'] = tuple(bounds or (-.05,-.05,-.05,.05,.05,.05))
         obj['wf_had_authored_bbox'] = True

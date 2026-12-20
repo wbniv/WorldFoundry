@@ -17,6 +17,7 @@ Headless-safe: no UI calls, no operator file dialogs.
 import os
 import sys
 import traceback
+from pathlib import Path
 
 import bpy
 import addon_utils
@@ -59,6 +60,17 @@ def main() -> None:
 
     if not hasattr(bpy.ops.wf, "export_level"):
         _fail("bpy.ops.wf.export_level not registered after enabling wf_blender")
+
+    # The fixture was saved in the build container. Resolve its checked-in
+    # schemas in this checkout even when Blender runs on the host.
+    schemas = Path(__file__).resolve().parents[2] / "wftools/wf_oad/tests/fixtures"
+    for obj in bpy.context.scene.objects:
+        path = Path(obj.get("wf_schema_path", ""))
+        if path.parent == Path("/src/wftools/wf_oad/tests/fixtures"):
+            local = schemas / path.name
+            if not local.is_file():
+                _fail(f"Missing fixture schema {local}")
+            obj["wf_schema_path"] = str(local)
 
     print(f"run_export: exporting to {out_path}", flush=True)
     try:

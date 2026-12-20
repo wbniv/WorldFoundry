@@ -15,6 +15,7 @@ CARDS = {
     "cuckoo_village": ("Cuckoo Village", "1.1.0", "docs/plans/2026-11-21-cuckoo-village/whole-village.png"),
     "moon_lantern": ("Moon Lantern", "1.1.0", "docs/plans/2026-11-24-moon-lantern/concept-mockup.png"),
     "metronome_forest": ("Metronome Forest", "1.1.0", "docs/plans/2026-11-24-metronome-forest/concept-mockup.png"),
+    "wind_orchard": ("Wind Orchard", "1.0.0", "docs/investigations/2026-12-20-wind-orchard/day.png"),
     "lighthouse": ("Lighthouse", "1.1.0", "docs/plans/2026-11-24-lighthouse/concept-mockup.png"),
     "anamorphic_shards": ("Anamorphic Shards", "1.1.0", "docs/plans/2026-12-17-aquarium-title-concept-art/art/anamorphic_shards.png"),
     "hour_tree": ("Hour Tree", "1.1.0", "docs/plans/2026-11-23-hour-tree/concept-mockup.png"),

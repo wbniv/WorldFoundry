@@ -1,0 +1,12 @@
+TYPEHEADER(Wind Orchard Settings,WindOrchardSettings)
+    @include settings.inc
+    PROPERTY_SHEET_HEADER(Wind Orchard,1)
+    TYPEENTRYINT32(Camera motion,,0,1,0,"Journey|Still",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Glide across the orchard or hold the clock in view")
+    TYPEENTRYINT32(Pinwheels,,0,3,2,"64|128|256|512",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Add more pinwheels without moving the first ones")
+    TYPEENTRYINT32(Wind,,0,2,2,"Calm|Steady|Gusts",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Stop the rotors or let waves pass through the orchard")
+    TYPEENTRYINT32(Posts,,0,1,0,"Separate|Grouped",SHOW_AS_RADIOBUTTONS|SHOW_AS_LIVE,"Draw individual posts or combine nearby posts")
+    PROPERTY_SHEET_FOOTER
+    @include clocktime.inc
+    @include global_settings.inc
+    @include about_settings.inc
+TYPEFOOTER

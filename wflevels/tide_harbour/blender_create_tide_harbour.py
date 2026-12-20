@@ -94,8 +94,7 @@ def actor(name, cls, data=None, pos=(0.0, 0.0, 0.0), fields=None, bounds=None):
     if data:
         filename = name + '.iff'
         assert len(filename) <= 30, filename
-        obj['wf_Mesh Name'] = filename
-        obj['wf_original_mesh_name'] = filename
+        obj['wf_Mesh Name'] = ''  # automatic mesh naming and content reuse
     box = bounds or ((-.05, -.05, -.05, .05, .05, .05) if not data else None)
     if box:
         obj['wf_original_bbox'] = tuple(box)
