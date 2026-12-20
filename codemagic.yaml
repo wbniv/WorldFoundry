@@ -105,8 +105,6 @@ workflows:
       xcode: latest
       vars:
         WF_LOADING_CI_FIXTURE: "1"
-        # Levels to run and photograph after the checks, e.g. "baseline lantern_bridge".
-        WF_IOS_LEVELS: ""
 
     # python-tui-lib submodule points at a local dev path; not needed for engine
     # build, so skip submodule init on CI.
