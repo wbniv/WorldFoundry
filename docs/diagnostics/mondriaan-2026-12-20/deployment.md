@@ -14,6 +14,8 @@ The shared export check compares convex faces in world space across the tower, d
 - SHA-256 `edd959fa4c6e836108db88e60f6872ae8d814289a881461821f01a269406bce6`
 - Coordinator batch `B-44c08eb55b15`
 
+Cast1 again refused the in-place update for insufficient storage (J‑6e45247d2f31). J‑c69fb3025bdd replaced only 3D Clocks, resetting local app data, and verified the corrected hash. J‑8c3a767b08f9 launched index 19 of 20 and logged its first presentation. J‑44449003bd76 showed the village in the screensaver preview with ClocksDreamService still selected. The [launcher and preview frames](cast1-corrected.jpg) confirm both paths. A moving-camera flicker review remains open.
+
 J‑f6c2b506b283 verified the corrected APK on the Pixel. J‑f34646fa7e1e installed it on cast2 in the background with launcher verification held by the reservation.
 
 ## Initial deployment
