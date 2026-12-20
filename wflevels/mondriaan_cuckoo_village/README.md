@@ -25,8 +25,8 @@ The default uses the local clock and 30 workshops. The live Numerals field selec
 The [review layout](../../docs/plans/2026-12-19-mondriaan-cuckoo-village/layout.json) supplies sites, marks, camera keyframes and dial centre. Rebuild it by running layout_data.py from the plan directory after editing the layout. The level build uses the existing clock conventions for Blender export, the Hermite camera, zForth helpers and the engine capture bridge from Midnight Painters.
 
 - layout.py and timeline.py define the route and show. director.py emits the script with time_of_day and day_night. The VM test compares keeper poses, calendar dates, clock jumps and live changes.
-- scene.py uses dial_numerals and the layout. generate.py maps the paint atlas, separates the three sky bands, calls sky_dome and exports the level and actor map. The single sea surface carries twenty independently drawn strokes in one moving mesh.
-- The binary pipeline cooks the paint texture with three mip levels. The standalone wrapper supplies the RAM allocation. about.py embeds the original daytime concept and its card. The settings schema and actor map supply the Android capabilities file. Pier Boogie occupies slot 20 in the [3D Clocks roster](../clocks-menu.manifest).
+- scene.py uses dial_numerals and the layout. generate.py assigns solid palette materials, builds three prelit sky layers with sky_dome and exports the level and actor map. The single sea surface carries twenty independently drawn strokes in one moving mesh.
+- The [desktop experiment](../../docs/plans/2026-12-20-pier-boogie-zero-textures.md) uses zero scene textures. The deployed APK retains the paint atlas, its three mip levels and the textured sky. The standalone wrapper supplies the RAM allocation. about.py embeds the original daytime concept and its card. The settings schema and actor map supply the Android capabilities file. Pier Boogie occupies slot 20 in the [3D Clocks roster](../clocks-menu.manifest).
 
 ```sh
 task linux-container -- python3 -m pytest -q tests/test_mondriaan_cuckoo_village.py

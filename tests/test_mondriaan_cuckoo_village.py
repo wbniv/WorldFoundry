@@ -1,6 +1,7 @@
 """Exercise the shipped director in the engine's zForth interpreter, including clock jumps."""
 
 import json
+import struct
 import sys
 from unittest.mock import patch
 from pathlib import Path
@@ -216,3 +217,38 @@ def test_pier_boogie_about():
         data = (HERE.parent / "mondriaan_cuckoo_village-standalone.iff").read_bytes()
         assert about.about_art.extract(data)[:4] == ("Pier Boogie", "1.0.0", 256, 144)
         assert data.endswith(about.chunk())
+
+
+def test_packed_scene_has_only_solid_materials(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from audit_face_hand import chunks, find_models
+
+    data = (HERE.parent / (HERE.name + "-standalone.iff")).read_bytes()
+    start = data.index(b"LVAS")
+    end = start + 8 + struct.unpack_from("<I", data, start + 4)[0]
+    models = list(find_models(data, start, end))
+    assert len(models) == 144  # 141 village models and three sky domes
+    materials = set()
+    for _, model in models:
+        table, = [model[a:b] for tag, _, a, b in chunks(model, 8, len(model)) if tag == b"MATL"]
+        assert table
+        for flags, color, name in struct.iter_unpack("<II256s", table):
+            assert flags in (0, 4) and not name.strip(b"\0")
+            materials.add((flags, color))
+    assert {(4, 0xEFEFEF), (4, 0x212121), (0, 0xE62908), (4, 0x083AA5)} <= materials
+
+    # The packer may emit blank page headers and a minimal empty permanent page.
+    tables = 0
+    for tag, _, a, b in chunks(data, start + 8, end):
+        if tag not in (b"PERM", b"RM0\0"):
+            continue
+        for kind, _, i, j in chunks(data, a, b):
+            if kind != b"ASS\0":
+                continue
+            asset_type = data[i + 3]
+            if asset_type == 5:
+                assert data[i + 4:j] == struct.pack("<4sII", b"rmuv", 4, 0)
+                tables += 1
+            elif asset_type == 1:
+                assert not any(data[i + 4 + 18:j])  # no painted pixels
+    assert tables == 2

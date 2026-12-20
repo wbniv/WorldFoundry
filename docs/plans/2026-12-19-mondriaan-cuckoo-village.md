@@ -309,6 +309,16 @@ flowchart LR
 
 ## Acceptance
 
+**Will completed the following reviews and closed them after testing.**
+
+- [x] Check the tower, piers and plaza for flicker in motion.
+- [x] Complete device verification.
+- [x] Review dial readability, nighttime lighting and the hourly performance.
+
+The original test checklist below records the proposed checks. The [deployment report](../diagnostics/mondriaan-2026-12-20/deployment.md) lists the evidence from the automated runs.
+
+### Original test checklist
+
 
 - [ ] If an artist inspired the village, the plan links the catalogue and selected works, and the review compares the result with those references.
 - [ ] 10:08 reads correctly by day and at dusk.
@@ -340,11 +350,8 @@ flowchart LR
 - [x] **Commits.** Pushed [implementation](https://github.com/wbniv/WorldFoundry/commit/5c733a456) and [Cast1 results](https://github.com/wbniv/WorldFoundry/commit/d64ccc433).
 - [ ] **Cleanup.** Worktrees, branches, scratch files and test builds are removed, or kept with a reason.
 
-The remaining device checks include a full moving-camera flicker review, phone and TV controls, sustained performance and physical display readability.
-
 ## Risks and open questions
 
-- Compare the current painted surfaces with a [zero-texture scene](../diagnostics/mondriaan-2026-12-20/deployment.md#material-experiment) at a fixed camera and time.
+- Compare the current painted surfaces with a [zero-texture scene](2026-12-20-pier-boogie-zero-textures.md) at a fixed camera and time.
 - The Dutch cultural reviewer is still to be arranged. Verify event terminology and shorebird design.
-- The 7 March roof treatment, oblique water, camera clearance, dial strokes at distance and sky texture seams remain visual test items.
 - Confirm source distribution terms before release. Add an original bird call only after audio review.

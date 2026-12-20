@@ -17,30 +17,10 @@ class Mesh:
     faces: list = field(default_factory=list)
     colors: list = field(default_factory=list)  # one palette key per face
 
-    uvs: list = field(default_factory=list)
-
-    def poly(self, pts, key, uv=None):
+    def poly(self, pts, key):
         """A convex polygon, wound counter-clockwise seen from its front, as a triangle fan."""
         base = len(self.vertices)
         pts = [tuple(float(c) for c in p) for p in pts]
-        # Unwrap before triangulating. On walls and roofs the first edge
-        # runs along the eaves, so all triangles share the same courses.
-        if uv is None:
-            uv = (
-                [(0, 0), (1, 0), (1, 1), (0, 1)]
-                if len(pts) == 4
-                else [(0, 0), (1, 0), (0.5, 1)]
-                if len(pts) == 3
-                else [
-                    (
-                        0.5 + 0.49 * math.cos(math.tau * i / len(pts)),
-                        0.5 + 0.49 * math.sin(math.tau * i / len(pts)),
-                    )
-                    for i in range(len(pts))
-                ]
-            )
-        assert len(uv) == len(pts)
-        self.uvs.extend(uv)
         self.vertices += pts
         for i in range(1, len(pts) - 1):
             a, b, c = pts[0], pts[i], pts[i + 1]
@@ -142,7 +122,13 @@ def oval(m, x, y, z, rx, ry, rz, key):
 
 import dial_numerals as dn
 
-SWATCHES = "ivory stone sea red gold blue ink sand brown".split()
+# Median RGB555 samples from the original paint tile, expanded to RGB8.
+PALETTE = {
+    "ivory": (255, 230, 197), "stone": (230, 214, 197), "sea": (197, 206, 222),
+    "red": (230, 41, 8), "gold": (255, 206, 58), "blue": (8, 58, 165),
+    "ink": (33, 33, 33), "sand": (189, 156, 140), "brown": (99, 66, 58),
+    "face": (239, 239, 239), "black": (33, 33, 33),
+}
 
 
 def block(m, x, y, z, w, d, h, color):

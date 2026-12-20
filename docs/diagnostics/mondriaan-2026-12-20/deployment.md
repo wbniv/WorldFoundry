@@ -4,6 +4,10 @@
 
 The Android package `org.worldfoundry.game.clocks` lists Pier Boogie last, at index 19. Its saved level ID is `mondriaan_cuckoo_village`. The first 19 standalones came from revision `6129513fd` to isolate concurrent Lantern Bridge edits. The new standalone with rotation enabled is 19,390,464 bytes.
 
+## Review outcome
+
+Will confirmed that he tested the corrected village and closed the moving-camera flicker review, device verification and final visual review. The device results below describe the earlier coordinator runs. The [zero-texture experiment](../../plans/2026-12-20-pier-boogie-zero-textures.md) remains open.
+
 ## Geometry correction
 
 The corrected standalone contains 154 actors and 19,702 model triangles before the shared sky. The 43 tests in the following container run passed for [the implementation](https://github.com/wbniv/WorldFoundry/commit/5c733a456).
@@ -22,7 +26,7 @@ The shared export check compares convex faces in world space across the tower, d
 - SHA-256 `edd959fa4c6e836108db88e60f6872ae8d814289a881461821f01a269406bce6`
 - Coordinator batch `B-44c08eb55b15`
 
-Cast1 again refused the in-place update for insufficient storage (J‑6e45247d2f31). J‑c69fb3025bdd replaced only 3D Clocks, resetting local app data, and verified the corrected hash. J‑8c3a767b08f9 launched index 19 of 20 and logged its first presentation. J‑44449003bd76 showed the village in the screensaver preview with ClocksDreamService still selected. The [launcher and preview frames](cast1-corrected.jpg) confirm both paths. A moving-camera flicker review remains open.
+Cast1 again refused the in-place update for insufficient storage (J‑6e45247d2f31). J‑c69fb3025bdd replaced only 3D Clocks, resetting local app data, and verified the corrected hash. J‑8c3a767b08f9 launched index 19 of 20 and logged its first presentation. J‑44449003bd76 showed the village in the screensaver preview with ClocksDreamService still selected. The [launcher and preview frames](cast1-corrected.jpg) confirm both paths.
 
 J‑f6c2b506b283 verified the corrected APK on the Pixel. J‑f34646fa7e1e installed it on cast2 in the background with launcher verification held by the reservation.
 

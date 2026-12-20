@@ -34,9 +34,10 @@ def test_all_clock_about_art_sources_are_build_dependencies():
         assert ROOT / "scripts/about_art.py" in paths, clock
 
 
-def test_mondriaan_tracks_layout_numerals_and_material_sources():
+def test_mondriaan_tracks_layout_numerals_and_solid_sky():
     names = {path.name for path in deps.dependencies("mondriaan_cuckoo_village")}
-    assert {"layout.json", "dial_numerals.py", "zfight.py", "paint.png", "horizon.png"} <= names
+    assert {"layout.json", "dial_numerals.py", "zfight.py", "sky_dome.py"} <= names
+    assert names.isdisjoint({"paint.png", "horizon.png"})
 
 
 def test_bamboo_tracks_used_textures_not_unrelated_art():

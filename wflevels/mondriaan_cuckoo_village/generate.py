@@ -2,7 +2,6 @@
 
 import json
 import math
-import numpy as np
 import subprocess
 from pathlib import Path
 import sys
@@ -18,7 +17,7 @@ import timeline as tl  # noqa: E402
 import director  # noqa: E402
 from scene import build  # noqa: E402
 import sky_dome
-from scene import SWATCHES  # noqa: E402
+from scene import PALETTE  # noqa: E402
 import wf_blender  # noqa: E402
 import wf_core  # noqa: E402
 from wf_blender.export_level import _seed_defaults  # noqa: E402
@@ -28,32 +27,16 @@ tl.selftest()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 wf_blender.register()
-image = bpy.data.images.load(str(HERE / "textures/src/paint.png"))
-image.scale(1024, 1024)
-# Reserve two neutral swatches inside the first tile for every dial mode.
-rgba = np.empty(1024 * 1024 * 4, dtype=np.float32)
-image.pixels.foreach_get(rgba)
-atlas = rgba.reshape(1024, 1024, 4)
-atlas[-96:, :96, :3] = 238 / 255
-atlas[-96:, 96:192, :3] = 32 / 255
-image.pixels.foreach_set(rgba)
-image.filepath_raw = str(HERE / "paint.tga")
-image.file_format = "TARGA_RAW"
-image.save()
-material = bpy.data.materials.new("Basswood")
-material.use_nodes = True
-tex = material.node_tree.nodes.new("ShaderNodeTexImage")
-tex.image = image
-bsdf = next(nd for nd in material.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
-material.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-material["wf_double_sided"] = (
-    False  # solid models single-sided (HOWTO frame-budget pitfall)
-)
-glow = material.copy()
-glow.name = "Basswood-glow"
-glow["wf_prelit"] = (
-    True  # the dial keeps its colour and light (and is the capture's key)
-)
+
+
+def solid(key):
+    mat = bpy.data.materials.new(key)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    rgb = PALETTE[key.lstrip("+")]
+    bsdf.inputs["Base Color"].default_value = tuple(c / 255 for c in rgb) + (1.0,)
+    mat["wf_prelit"] = key.startswith("+")
+    return mat
 
 
 def actor(name, cls, at=(0, 0, 0), data=None, bounds=None, **fields):
@@ -141,57 +124,27 @@ holder = actor(
     **{"Editor Label": "Pier Boogie"},
 )
 
-# Blender stores pixel rows bottom first. Skip the bands between skies.
-source = bpy.data.images.load(str(HERE / "textures/src/horizon.png"))
-w, h = source.size
-rgba = np.empty(w * h * 4, dtype=np.float32)
-source.pixels.foreach_get(rgba)
-for name, top, end in [("day", 2, 293), ("warm", 298, 587), ("night", 594, 886)]:
-    layer = rgba.reshape(h, w, 4)[h - end : h - top]
-    sky_dome._save(HERE, name, layer.copy(), (1024, 256))
+# Night, day and twilight retain their individual opacity and visibility controls.
 sky_dome.build(
-    ROOT,
-    HERE,
-    "day.tga",
-    "PierSky",
-    L.SKY,
-    radius=80,
-    centre_z=0,
-    height=42,
-    horizon_v=0.8,
-    dusk_source="warm.tga",
+    ROOT, HERE, None, "PierSky", L.SKY,
+    radius=80, centre_z=0, height=42, horizon_v=0.8,
+    solid_colors=((16, 39, 107), (148, 189, 239), (255, 202, 145)),
 )
-night = bpy.data.images["PierSkyNight"]
-night.pixels.foreach_set(
-    sky_dome._seamless(
-        np.array(bpy.data.images["night"].pixels[:], dtype=np.float32).reshape(
-            256, 1024, 4
-        )
-    ).ravel()
-)
-night.save()
 
+materials = {}
 scene = build()
 for name, (m, at, cell) in scene.models.items():
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(m.vertices, [], m.faces)
     mesh.update()
-    mesh.materials.append(material)
-    mesh.materials.append(glow)
-    uv = mesh.uv_layers.new(name="UVMap")
+    slots = {}
     for poly, key in zip(mesh.polygons, m.colors, strict=True):
-        poly.material_index = int(key.startswith("+"))
-        key = key.lstrip("+")
-        for i in poly.loop_indices:
-            u, v = m.uvs[mesh.loops[i].vertex_index]
-            if key in ("face", "black"):
-                uv.data[i].uv = ((0.125 if key == "black" else 0.04), 0.05)
-            else:
-                row, col = divmod(SWATCHES.index(key), 3)
-                uv.data[i].uv = (
-                    (col + 0.09 + 0.82 * u) / 3,
-                    (row + 0.34 + 0.55 * v) / 3,
-                )
+        if key not in slots:
+            if key not in materials:
+                materials[key] = solid(key)
+            slots[key] = len(mesh.materials)
+            mesh.materials.append(materials[key])
+        poly.material_index = slots[key]
     actor(name, "platform", at, mesh, **{"Visibility Mailbox": cell})
 
 catalog = json.loads(

@@ -83,8 +83,9 @@ def _save(here, name, pixels, size):
 
 
 def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v, dusk_source=None, alternate=None,
-          layer_scales=None, transparent_base=False, flat_nadir=True):
+          layer_scales=None, transparent_base=False, flat_nadir=True, solid_colors=None):
     """Add <prefix>Night, <prefix>Day and <prefix>Warm actors; cells are their visibility mailboxes.
+    solid_colors: optional RGB8 triples for Night, Day and Warm instead of image sources.
     dusk_source: an optional separately painted dusk panorama of the same composition for the Warm layer (otherwise a tint of the day).
     alternate: optional (prefix, cells, segments, rings) for a second mesh resolution sharing the same images and materials.
     layer_scales: optional night/day/warm scales, ordered from outermost to innermost.
@@ -98,45 +99,55 @@ def build(root, here, source, prefix, cells, radius, centre_z, height, horizon_v
     if layer_scales is not None and (len(layer_scales) != 3 or not 1 >= layer_scales[0] >= layer_scales[1] >= layer_scales[2] > 0
                                      or (not transparent_base and not layer_scales[0] > layer_scales[1] > layer_scales[2])):
         raise ValueError('sky layer scales must descend in (0, 1]; equality requires a transparent base')
-    day = bpy.data.images.load(str(here/source), check_existing=True)
-    day.scale(1024, 256)
-    pixels = np.empty(1024*256*4, dtype=np.float32)
-    day.pixels.foreach_get(pixels)
-    flatten = _flat_nadir if flat_nadir else (lambda p: p)
-    day_pixels = flatten(_seamless(pixels.reshape((256, 1024, 4))))
-    night_pixels = day_pixels.copy()
-    night_pixels[..., :3] *= np.array((.14, .20, .36), dtype=np.float32)
-    warm_pixels = day_pixels.copy()
-    warm_pixels[..., :3] = np.clip(warm_pixels[..., :3]*np.array((.95, .60, .38), dtype=np.float32)
-                                   + np.array((.06, .015, 0), dtype=np.float32), 0, 1)
-    if dusk_source:
-        dusk = bpy.data.images.load(str(here/dusk_source), check_existing=True)
-        dusk.scale(1024, 256)
-        dpix = np.empty(1024*256*4, dtype=np.float32)
-        dusk.pixels.foreach_get(dpix)
-        warm_pixels = flatten(_seamless(dpix.reshape((256, 1024, 4))))
+    if solid_colors is not None:
+        if source or dusk_source or len(solid_colors) != 3:
+            raise ValueError('Supply three solid sky colours without image sources')
+        layers = (('Night', None, None, 1.0, None), ('Day', None, None, .997, .999),
+                  ('Warm', None, None, .994, .999))
+    else:
+        day = bpy.data.images.load(str(here/source), check_existing=True)
+        day.scale(1024, 256)
+        pixels = np.empty(1024*256*4, dtype=np.float32)
+        day.pixels.foreach_get(pixels)
+        flatten = _flat_nadir if flat_nadir else (lambda p: p)
+        day_pixels = flatten(_seamless(pixels.reshape((256, 1024, 4))))
+        night_pixels = day_pixels.copy()
+        night_pixels[..., :3] *= np.array((.14, .20, .36), dtype=np.float32)
+        warm_pixels = day_pixels.copy()
+        warm_pixels[..., :3] = np.clip(warm_pixels[..., :3]*np.array((.95, .60, .38), dtype=np.float32)
+                                       + np.array((.06, .015, 0), dtype=np.float32), 0, 1)
+        if dusk_source:
+            dusk = bpy.data.images.load(str(here/dusk_source), check_existing=True)
+            dusk.scale(1024, 256)
+            dpix = np.empty(1024*256*4, dtype=np.float32)
+            dusk.pixels.foreach_get(dpix)
+            warm_pixels = flatten(_seamless(dpix.reshape((256, 1024, 4))))
+        layers = (('Night', night_pixels, (1024, 256), 1.0, None),
+                  ('Day', day_pixels, (1024, 256), .997, .999),
+                  ('Warm', warm_pixels, (512, 256), .994, .999))
     mesh = _dome(prefix.lower(), radius, 0, height, horizon_v)
     alternate_mesh = (_dome(alternate[0].lower(), radius, 0, height, horizon_v, alternate[2], alternate[3])
                       if alternate else None)
-    layers = (('Night', night_pixels, (1024, 256), 1.0, None),
-              ('Day', day_pixels, (1024, 256), .997, .999),
-              ('Warm', warm_pixels, (512, 256), .994, .999))
     for layer_index, ((kind, data, size, scale, opacity), cell) in enumerate(zip(layers, cells)):
         if layer_scales is not None:
             scale = layer_scales[layer_index]
         if layer_index == 0 and transparent_base:
             opacity = .999
         name = prefix + kind
-        image = _save(here, name, data, size)
+        image = _save(here, name, data, size) if solid_colors is None else None
         mat = bpy.data.materials.new(name)
         mat.use_nodes = True
         mat.diffuse_color = (1, 1, 1, 1)
         mat['wf_prelit'] = True
         if opacity:
             mat['wf_opacity'] = opacity
-        tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
-        tex.image = image
-        mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+        base = mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color']
+        if image is None:
+            base.default_value = tuple(c / 255 for c in solid_colors[layer_index]) + (1.0,)
+        else:
+            tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+            tex.image = image
+            mat.node_tree.links.new(tex.outputs['Color'], base)
         variants = [(name, mesh, cell)]
         if alternate:
             variants.append((alternate[0] + kind, alternate_mesh, alternate[1][('Night', 'Day', 'Warm').index(kind)]))
